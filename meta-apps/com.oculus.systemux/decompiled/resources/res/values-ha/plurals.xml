@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s da wani 1</item>
+        <item quantity="other">%1$s da wasu guda %2$d</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s da wani mutum 1</item>
+        <item quantity="other">%1$s da wasu %2$d</item>
+    </plurals>
+</resources>

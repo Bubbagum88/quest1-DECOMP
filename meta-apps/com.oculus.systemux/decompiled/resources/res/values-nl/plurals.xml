@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">%1$d persoon</item>
+        <item quantity="other">%1$d personen</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">%1$d persoon</item>
+        <item quantity="other">%1$d personen</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d app is vergrendeld</item>
+        <item quantity="other">%1$d apps zijn vergrendeld</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">%1$d app is ontgrendeld</item>
+        <item quantity="other">%1$d apps zijn ontgrendeld</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="other">Het kan %1$d minuten of langer duren voordat de installatie van deze app is voltooid.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">%1$d app vergrendelen</item>
+        <item quantity="other">%1$d apps vergrendelen</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">%1$d app vergrendelen?</item>
+        <item quantity="other">%1$dapps vergrendelen?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="other">1-%1$d personen</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="one">%1$d app ontgrendelen</item>
+        <item quantity="other">%1$d apps ontgrendelen</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">%1$d app ontgrendelen?</item>
+        <item quantity="other">%1$d apps ontgrendelen?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d vriend in Meta Horizon</item>
+        <item quantity="other">%1$d vrienden in Meta Horizon</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d openstaand volgverzoek</item>
+        <item quantity="other">%1$d openstaande volgverzoeken</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d volger</item>
+        <item quantity="other">%1$d volgers</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s en 1 andere persoon</item>
+        <item quantity="other">%1$s en %2$d</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s en 1 andere persoon</item>
+        <item quantity="other">%1$s en %2$d anderen</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">%1$d dag geleden</item>
+        <item quantity="other">%1$d dagen geleden</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="other">%1$d uur geleden</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">%1$d minuut geleden</item>
+        <item quantity="other">%1$d minuten geleden</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">%1$d week geleden</item>
+        <item quantity="other">%1$d weken geleden</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="one">Moet minder dan %1$d cijfer zijn</item>
+        <item quantity="other">Moet minder dan %1$d cijfers zijn</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">Pincode moet minimaal %1$d cijfer bevatten</item>
+        <item quantity="other">Pincode moet minimaal %1$d cijfers bevatten</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">Probeer het over %1$d seconde opnieuw</item>
+        <item quantity="other">Probeer het over %1$d seconden opnieuw</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d verzoek</item>
+        <item quantity="other">%1$d verzoeken</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">%1$d van %2$d app toegestaan</item>
+        <item quantity="other">%1$d van %2$d apps toegestaan</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d profiel geblokkeerd</item>
+        <item quantity="other">%1$d profielen geblokkeerd</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">%1$d geselecteerd</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">%1$d app verwijderen</item>
+        <item quantity="other">%1$d apps verwijderen</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">%1$d omgeving verwijderen</item>
+        <item quantity="other">%1$d omgevingen verwijderen</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">%1$d bestand verwijderen</item>
+        <item quantity="other">%1$d bestanden verwijderen</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">%1$d afbeelding verwijderen</item>
+        <item quantity="other">%1$d afbeeldingen verwijderen</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">%1$d onbekende bron verwijderen</item>
+        <item quantity="other">%1$d onbekende bronnen verwijderen</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">%1$d video verwijderen</item>
+        <item quantity="other">%1$d video&apos;s verwijderen</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">Maximaal %1$d speler</item>
+        <item quantity="other">Maximaal %1$d spelers</item>
+    </plurals>
+</resources>

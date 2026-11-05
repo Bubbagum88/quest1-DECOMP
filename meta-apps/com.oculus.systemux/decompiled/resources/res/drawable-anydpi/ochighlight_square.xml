@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="center"
+        android:id="@+id/blur">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp"/>
+            <stroke
+                android:width="8dp"
+                android:color="@color/oc_blue_30"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="center"
+        android:id="@+id/rectangle"
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp"/>
+            <stroke
+                android:width="4dp"
+                android:color="?attr/ocTabActiveBadge"/>
+        </shape>
+    </item>
+</layer-list>

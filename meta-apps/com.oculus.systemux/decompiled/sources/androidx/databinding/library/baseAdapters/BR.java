@@ -1,0 +1,57 @@
+package androidx.databinding.library.baseAdapters;
+
+/* loaded from: classes2.dex */
+public class BR {
+    public static final int calibrationIndicatorText = 33;
+    public static final int captureAllowed = 37;
+    public static final int castingAllowed = 42;
+    public static final int castingText = 45;
+    public static final int confirmButtonText = 51;
+    public static final int continueButtonText = 54;
+    public static final int currMappingMode = 58;
+    public static final int currentItem = 62;
+    public static final int duplicateMapping = 85;
+    public static final int hasExceededFileSizeLimit = 126;
+    public static final int instructionText = 151;
+    public static final int isAcceptButtonVisible = 156;
+    public static final int isBackButtonVisible = 158;
+    public static final int isCalibrateButtonVisible = 159;
+    public static final int isCalibrationIndicatorVisible = 160;
+    public static final int isClearButtonVisible = 162;
+    public static final int isConfirmButtonVisible = 163;
+    public static final int isForgotStepsVisible = 169;
+    public static final int isInfoTextVisible = 173;
+    public static final int isNextButtonEnabled = 177;
+    public static final int isNextButtonVisible = 178;
+    public static final int isRestartButtonVisible = 189;
+    public static final int isSetLockButtonsEnabled = 194;
+    public static final int isSkipButtonVisible = 196;
+    public static final int isSliderVisible = 197;
+    public static final int isThumbstickBackgroundCrosshairVisible = 198;
+    public static final int isUpAngleArrowVisible = 201;
+    public static final int leftEnabled = 212;
+    public static final int livestreamAllowed = 213;
+    public static final int livestreamingText = 214;
+    public static final int manualCalibrationResult = 219;
+    public static final int mappedKeys = 220;
+    public static final int rangeProgressIndicator = 291;
+    public static final int recordingIcon = 300;
+    public static final int recordingText = 301;
+    public static final int rightEnabled = 313;
+    public static final int secondaryButtonText = 323;
+    public static final int selected = 331;
+    public static final int selectedFileDateAdded = 332;
+    public static final int selectedFileDimensions = 333;
+    public static final int selectedFileDuration = 334;
+    public static final int selectedFileName = 335;
+    public static final int selectedFilePath = 336;
+    public static final int selectedFileTypeAndSize = 337;
+    public static final int subtitle = 382;
+    public static final int subtitleText = 384;
+    public static final int title = 397;
+    public static final int triggerMissing = 409;
+    public static final int upAngleResult = 410;
+    public static final int validMapping = 418;
+    public static final int value = 419;
+    public static final int videoRecordingButtonEnabled = 425;
+}

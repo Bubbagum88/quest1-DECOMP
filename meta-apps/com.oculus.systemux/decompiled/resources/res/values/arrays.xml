@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="anytime_ui_draggable">
+        <item>name:draggable</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="anytime_ui_dropTargetLayer">
+        <item>name:dropTargetLayer</item>
+    </array>
+    <array name="anytime_ui_layers">
+        <item>@array/anytime_ui_main</item>
+        <item>@array/anytime_ui_dropTargetLayer</item>
+        <item>@array/anytime_ui_tooltip</item>
+        <item>@array/anytime_ui_toast</item>
+        <item>@array/anytime_ui_draggable</item>
+    </array>
+    <array name="anytime_ui_main">
+        <item>name:#main</item>
+    </array>
+    <array name="anytime_ui_toast">
+        <item>name:toast</item>
+        <item>InhibitCapture</item>
+        <item>RemoveCaptureProxy</item>
+    </array>
+    <array name="anytime_ui_tooltip">
+        <item>name:tooltip</item>
+    </array>
+    <array name="app_menu_draggable">
+        <item>name:draggable</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="app_menu_layers">
+        <item>@array/app_menu_main</item>
+        <item>@array/app_menu_draggable</item>
+    </array>
+    <array name="app_menu_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="auiinternalsettings_draggable">
+        <item>name:draggable</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="auiinternalsettings_layers">
+        <item>@array/auiinternalsettings_main</item>
+        <item>@array/auiinternalsettings_draggable</item>
+    </array>
+    <array name="auiinternalsettings_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="caption_panel_layers">
+        <item>@array/caption_panel_main</item>
+    </array>
+    <array name="caption_panel_main">
+        <item>name:#main</item>
+    </array>
+    <array name="control_bar_controlbar1">
+        <item>name:controlbar1</item>
+    </array>
+    <array name="control_bar_controlbar2">
+        <item>name:controlbar2</item>
+    </array>
+    <array name="control_bar_controlbar3">
+        <item>name:controlbar3</item>
+    </array>
+    <array name="control_bar_controlbar4">
+        <item>name:controlbar4</item>
+    </array>
+    <array name="control_bar_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="control_bar_panel_layers">
+        <item>@array/control_bar_main</item>
+        <item>@array/control_bar_controlbar1</item>
+        <item>@array/control_bar_controlbar2</item>
+        <item>@array/control_bar_controlbar3</item>
+        <item>@array/control_bar_controlbar4</item>
+    </array>
+    <array name="destinationui_layers">
+        <item>@array/destinationui_main</item>
+    </array>
+    <array name="destinationui_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="file_viewer_images">
+        <item>name:images</item>
+    </array>
+    <array name="file_viewer_layers">
+        <item>@array/file_viewer_videos</item>
+        <item>@array/file_viewer_images</item>
+        <item>@array/file_viewer_main</item>
+    </array>
+    <array name="file_viewer_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="file_viewer_videos">
+        <item>name:videos</item>
+    </array>
+    <array name="images">
+        <item>name:images</item>
+    </array>
+    <array name="library_draggable">
+        <item>name:draggable</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="library_layers">
+        <item>@array/library_main</item>
+        <item>@array/library_draggable</item>
+    </array>
+    <array name="library_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="notifications_layers">
+        <item>@array/notifications_main</item>
+    </array>
+    <array name="notifications_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="profile_layers">
+        <item>@array/profile_main</item>
+    </array>
+    <array name="profile_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="quicksettings_layers">
+        <item>@array/quicksettings_main</item>
+    </array>
+    <array name="quicksettings_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="settings_layers">
+        <item>@array/settings_main</item>
+    </array>
+    <array name="settings_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="sharing_layers">
+        <item>@array/sharing_main</item>
+    </array>
+    <array name="sharing_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="video_demo_layers">
+        <item>@array/videos</item>
+        <item>@array/images</item>
+        <item>@array/video_demo_main</item>
+    </array>
+    <array name="video_demo_main">
+        <item>name:#main</item>
+        <item>ZeroCopyTW</item>
+    </array>
+    <array name="videos">
+        <item>name:videos</item>
+    </array>
+    <array name="virtual_object_layers">
+        <item>@array/virtual_objects_main</item>
+        <item>@array/virtual_objects_mirror</item>
+        <item>@array/virtual_objects_portal</item>
+    </array>
+    <array name="virtual_objects_main">
+        <item>name:#main</item>
+    </array>
+    <array name="virtual_objects_mirror">
+        <item>name:mirror</item>
+    </array>
+    <array name="virtual_objects_portal">
+        <item>name:portal</item>
+    </array>
+</resources>

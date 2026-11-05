@@ -1,0 +1,709 @@
+{
+  "AbuseReportDemarcationNuxMutation": {
+    "operation_name": "AbuseReportDemarcationNuxMutation",
+    "operation_name_hash": "2915801514",
+    "operation_text_hash": "5393159476291468675",
+    "client_doc_id": "29158015145393159476291468675",
+    "schema": "oculus"
+  },
+  "AbuseReportDemarcationNuxQuery": {
+    "operation_name": "AbuseReportDemarcationNuxQuery",
+    "operation_name_hash": "3597207167",
+    "operation_text_hash": "15788862278902891510",
+    "client_doc_id": "359720716715788862278902891510",
+    "schema": "oculus"
+  },
+  "AcceptFollowRequestMutation": {
+    "operation_name": "AcceptFollowRequestMutation",
+    "operation_name_hash": "1963137323",
+    "operation_text_hash": "4202664828736288930",
+    "client_doc_id": "19631373234202664828736288930",
+    "schema": "oculus"
+  },
+  "AppGroupingRestrictions": {
+    "operation_name": "AppGroupingRestrictions",
+    "operation_name_hash": "2074514791",
+    "operation_text_hash": "16671624887405350883",
+    "client_doc_id": "207451479116671624887405350883",
+    "schema": "oculus"
+  },
+  "AppSubdestinationsQuery": {
+    "operation_name": "AppSubdestinationsQuery",
+    "operation_name_hash": "4166181671",
+    "operation_text_hash": "3899726551561136853",
+    "client_doc_id": "41661816713899726551561136853",
+    "schema": "oculus"
+  },
+  "ApplicationVersionCheck": {
+    "operation_name": "ApplicationVersionCheck",
+    "operation_name_hash": "2325661373",
+    "operation_text_hash": "188430996224344597",
+    "client_doc_id": "2325661373188430996224344597",
+    "schema": "oculus"
+  },
+  "AudienceAndVisibilityQuery": {
+    "operation_name": "AudienceAndVisibilityQuery",
+    "operation_name_hash": "613216091",
+    "operation_text_hash": "10325713900990271988",
+    "client_doc_id": "61321609110325713900990271988",
+    "schema": "oculus"
+  },
+  "BlendedFollowersQuery": {
+    "operation_name": "BlendedFollowersQuery",
+    "operation_name_hash": "2601674830",
+    "operation_text_hash": "7536454713361542901",
+    "client_doc_id": "26016748307536454713361542901",
+    "schema": "oculus"
+  },
+  "BlendedFollowsQuery": {
+    "operation_name": "BlendedFollowsQuery",
+    "operation_name_hash": "2726715041",
+    "operation_text_hash": "13016464334786770358",
+    "client_doc_id": "272671504113016464334786770358",
+    "schema": "oculus"
+  },
+  "BlendedMultiplayerGamesQuery": {
+    "operation_name": "BlendedMultiplayerGamesQuery",
+    "operation_name_hash": "3593730866",
+    "operation_text_hash": "1832109384700981414",
+    "client_doc_id": "35937308661832109384700981414",
+    "schema": "oculus"
+  },
+  "BlockUserMutation": {
+    "operation_name": "BlockUserMutation",
+    "operation_name_hash": "2269009107",
+    "operation_text_hash": "8708819342294826080",
+    "client_doc_id": "22690091078708819342294826080",
+    "schema": "oculus"
+  },
+  "CancelFollowRequestMutation": {
+    "operation_name": "CancelFollowRequestMutation",
+    "operation_name_hash": "3947605867",
+    "operation_text_hash": "7853758733394731161",
+    "client_doc_id": "39476058677853758733394731161",
+    "schema": "oculus"
+  },
+  "CapabilitiesQuery": {
+    "operation_name": "CapabilitiesQuery",
+    "operation_name_hash": "4294778856",
+    "operation_text_hash": "14605641938720040879",
+    "client_doc_id": "429477885614605641938720040879",
+    "schema": "oculus"
+  },
+  "CoPresenceDemoUpsellVideoQuery": {
+    "operation_name": "CoPresenceDemoUpsellVideoQuery",
+    "operation_name_hash": "3077565420",
+    "operation_text_hash": "3686103247883743884",
+    "client_doc_id": "30775654203686103247883743884",
+    "schema": "oculus"
+  },
+  "CreateParcoInvitationMutation": {
+    "operation_name": "CreateParcoInvitationMutation",
+    "operation_name_hash": "2733996417",
+    "operation_text_hash": "17729285012473501758",
+    "client_doc_id": "273399641717729285012473501758",
+    "schema": "oculus"
+  },
+  "CreateParcoScreenTimeBundleMutation": {
+    "operation_name": "CreateParcoScreenTimeBundleMutation",
+    "operation_name_hash": "3528618868",
+    "operation_text_hash": "15417571508011747999",
+    "client_doc_id": "352861886815417571508011747999",
+    "schema": "oculus"
+  },
+  "CreateParcoScreenTimeMutation": {
+    "operation_name": "CreateParcoScreenTimeMutation",
+    "operation_name_hash": "2111700787",
+    "operation_text_hash": "12297873768399174234",
+    "client_doc_id": "211170078712297873768399174234",
+    "schema": "oculus"
+  },
+  "CurrentRosterUsersQuery": {
+    "operation_name": "CurrentRosterUsersQuery",
+    "operation_name_hash": "3747813923",
+    "operation_text_hash": "1284069836430128235",
+    "client_doc_id": "37478139231284069836430128235",
+    "schema": "oculus"
+  },
+  "DeletePersonalMapDataMutation": {
+    "operation_name": "DeletePersonalMapDataMutation",
+    "operation_name_hash": "2504574897",
+    "operation_text_hash": "14795485614420365487",
+    "client_doc_id": "250457489714795485614420365487",
+    "schema": "oculus"
+  },
+  "EducationTipQuery": {
+    "operation_name": "EducationTipQuery",
+    "operation_name_hash": "2373242795",
+    "operation_text_hash": "6858922266208378037",
+    "client_doc_id": "23732427956858922266208378037",
+    "schema": "oculus"
+  },
+  "FXLinkedIdentitiesQuery": {
+    "operation_name": "FXLinkedIdentitiesQuery",
+    "operation_name_hash": "3002817560",
+    "operation_text_hash": "5760817361442150595",
+    "client_doc_id": "30028175605760817361442150595",
+    "schema": "oculus"
+  },
+  "FamilySendShareToSmartphoneNotification": {
+    "operation_name": "FamilySendShareToSmartphoneNotification",
+    "operation_name_hash": "1879313826",
+    "operation_text_hash": "8905114996499647408",
+    "client_doc_id": "18793138268905114996499647408",
+    "schema": "oculus"
+  },
+  "FetchHorizonProfileIdentitySyncedQuery": {
+    "operation_name": "FetchHorizonProfileIdentitySyncedQuery",
+    "operation_name_hash": "4218228580",
+    "operation_text_hash": "14376243821935280805",
+    "client_doc_id": "421822858014376243821935280805",
+    "schema": "oculus"
+  },
+  "FetchMultipleUserProfilesQuery": {
+    "operation_name": "FetchMultipleUserProfilesQuery",
+    "operation_name_hash": "2007884517",
+    "operation_text_hash": "10905968781714240400",
+    "client_doc_id": "200788451710905968781714240400",
+    "schema": "oculus"
+  },
+  "FetchPartyLeaderHomeInstance": {
+    "operation_name": "FetchPartyLeaderHomeInstance",
+    "operation_name_hash": "3342033488",
+    "operation_text_hash": "14595470621303323397",
+    "client_doc_id": "334203348814595470621303323397",
+    "schema": "oculus"
+  },
+  "GetDeviceManifestQuery": {
+    "operation_name": "GetDeviceManifestQuery",
+    "operation_name_hash": "1666081049",
+    "operation_text_hash": "12746880681204095382",
+    "client_doc_id": "166608104912746880681204095382",
+    "schema": "oculus"
+  },
+  "HandleGroupLaunchMutation": {
+    "operation_name": "HandleGroupLaunchMutation",
+    "operation_name_hash": "953342581",
+    "operation_text_hash": "2328200342143807950",
+    "client_doc_id": "9533425812328200342143807950",
+    "schema": "oculus"
+  },
+  "HideAppGrouping": {
+    "operation_name": "HideAppGrouping",
+    "operation_name_hash": "2745955557",
+    "operation_text_hash": "10266138206640565458",
+    "client_doc_id": "274595555710266138206640565458",
+    "schema": "oculus"
+  },
+  "HorizonHomeWorldQuery": {
+    "operation_name": "HorizonHomeWorldQuery",
+    "operation_name_hash": "2315240609",
+    "operation_text_hash": "5982436205992696125",
+    "client_doc_id": "23152406095982436205992696125",
+    "schema": "oculus"
+  },
+  "IntegrityResourcesRestrictedLaunchQuery": {
+    "operation_name": "IntegrityResourcesRestrictedLaunchQuery",
+    "operation_name_hash": "419541792",
+    "operation_text_hash": "15757754792674558062",
+    "client_doc_id": "41954179215757754792674558062",
+    "schema": "oculus"
+  },
+  "InviteUserToPartyMutation": {
+    "operation_name": "InviteUserToPartyMutation",
+    "operation_name_hash": "2577957180",
+    "operation_text_hash": "6185985025903699155",
+    "client_doc_id": "25779571806185985025903699155",
+    "schema": "oculus"
+  },
+  "LinkedIdentities": {
+    "operation_name": "LinkedIdentities",
+    "operation_name_hash": "4190416934",
+    "operation_text_hash": "17965606201430928863",
+    "client_doc_id": "419041693417965606201430928863",
+    "schema": "oculus"
+  },
+  "MostRecentPresenceQuery": {
+    "operation_name": "MostRecentPresenceQuery",
+    "operation_name_hash": "3044925267",
+    "operation_text_hash": "4236217728732158850",
+    "client_doc_id": "30449252674236217728732158850",
+    "schema": "oculus"
+  },
+  "MvanAskForAccessMutation": {
+    "operation_name": "MvanAskForAccessMutation",
+    "operation_name_hash": "2527455778",
+    "operation_text_hash": "6826569795761540344",
+    "client_doc_id": "25274557786826569795761540344",
+    "schema": "oculus"
+  },
+  "MvanLaunchRestrictionDataQuery": {
+    "operation_name": "MvanLaunchRestrictionDataQuery",
+    "operation_name_hash": "2857001052",
+    "operation_text_hash": "6771312270560891856",
+    "client_doc_id": "28570010526771312270560891856",
+    "schema": "oculus"
+  },
+  "MvanResourcesRestrictedLaunchQuery": {
+    "operation_name": "MvanResourcesRestrictedLaunchQuery",
+    "operation_name_hash": "696808842",
+    "operation_text_hash": "6301027711011558210",
+    "client_doc_id": "6968088426301027711011558210",
+    "schema": "oculus"
+  },
+  "OCChatsOldSendMessageMutation": {
+    "operation_name": "OCChatsOldSendMessageMutation",
+    "operation_name_hash": "1989322646",
+    "operation_text_hash": "18225579387430904122",
+    "client_doc_id": "198932264618225579387430904122",
+    "schema": "oculus"
+  },
+  "OCChatsUnreadThreadsCount": {
+    "operation_name": "OCChatsUnreadThreadsCount",
+    "operation_name_hash": "2905702412",
+    "operation_text_hash": "16811995035695151849",
+    "client_doc_id": "290570241216811995035695151849",
+    "schema": "oculus"
+  },
+  "OCCommunicatorMessageSendMutation": {
+    "operation_name": "OCCommunicatorMessageSendMutation",
+    "operation_name_hash": "219634981",
+    "operation_text_hash": "3843365596368985136",
+    "client_doc_id": "2196349813843365596368985136",
+    "schema": "oculus"
+  },
+  "OCFetchBlendedPeopleList": {
+    "operation_name": "OCFetchBlendedPeopleList",
+    "operation_name_hash": "1158258141",
+    "operation_text_hash": "582324762837276262",
+    "client_doc_id": "1158258141582324762837276262",
+    "schema": "oculus"
+  },
+  "OCFetchBlendedPeopleSearch": {
+    "operation_name": "OCFetchBlendedPeopleSearch",
+    "operation_name_hash": "2994003932",
+    "operation_text_hash": "8111998685237616829",
+    "client_doc_id": "29940039328111998685237616829",
+    "schema": "oculus"
+  },
+  "OCFetchPYMK": {
+    "operation_name": "OCFetchPYMK",
+    "operation_name_hash": "3094425023",
+    "operation_text_hash": "13917832415514084102",
+    "client_doc_id": "309442502313917832415514084102",
+    "schema": "oculus"
+  },
+  "OCFollowRequestsLiveQuery": {
+    "operation_name": "OCFollowRequestsLiveQuery",
+    "operation_name_hash": "2349140748",
+    "operation_text_hash": "14223822026210984839",
+    "client_doc_id": "234914074814223822026210984839",
+    "schema": "oculus"
+  },
+  "OCFollowRequestsQuery": {
+    "operation_name": "OCFollowRequestsQuery",
+    "operation_name_hash": "1995382621",
+    "operation_text_hash": "14935709535231942102",
+    "client_doc_id": "199538262114935709535231942102",
+    "schema": "oculus"
+  },
+  "OCFriendRequestAcceptMutation": {
+    "operation_name": "OCFriendRequestAcceptMutation",
+    "operation_name_hash": "2609870208",
+    "operation_text_hash": "1376833861675702831",
+    "client_doc_id": "26098702081376833861675702831",
+    "schema": "oculus"
+  },
+  "OCFriendRequestCancel": {
+    "operation_name": "OCFriendRequestCancel",
+    "operation_name_hash": "3833899435",
+    "operation_text_hash": "14646267638642249301",
+    "client_doc_id": "383389943514646267638642249301",
+    "schema": "oculus"
+  },
+  "OCFriendRequestLiveQuery": {
+    "operation_name": "OCFriendRequestLiveQuery",
+    "operation_name_hash": "893851917",
+    "operation_text_hash": "7823086910645857254",
+    "client_doc_id": "8938519177823086910645857254",
+    "schema": "oculus"
+  },
+  "OCFriendRequestQuery": {
+    "operation_name": "OCFriendRequestQuery",
+    "operation_name_hash": "883827936",
+    "operation_text_hash": "3995257909375945760",
+    "client_doc_id": "8838279363995257909375945760",
+    "schema": "oculus"
+  },
+  "OCFriendRequestRejectMutation": {
+    "operation_name": "OCFriendRequestRejectMutation",
+    "operation_name_hash": "50543277",
+    "operation_text_hash": "17126093334001308250",
+    "client_doc_id": "5054327717126093334001308250",
+    "schema": "oculus"
+  },
+  "OCGroupCreateMutation": {
+    "operation_name": "OCGroupCreateMutation",
+    "operation_name_hash": "935721892",
+    "operation_text_hash": "3784870542212561359",
+    "client_doc_id": "9357218923784870542212561359",
+    "schema": "oculus"
+  },
+  "OCPartyCreateMutation": {
+    "operation_name": "OCPartyCreateMutation",
+    "operation_name_hash": "3231950665",
+    "operation_text_hash": "6731997635814633435",
+    "client_doc_id": "32319506656731997635814633435",
+    "schema": "oculus"
+  },
+  "OCSendRequestToJoin": {
+    "operation_name": "OCSendRequestToJoin",
+    "operation_name_hash": "3666948126",
+    "operation_text_hash": "6843778002398973054",
+    "client_doc_id": "36669481266843778002398973054",
+    "schema": "oculus"
+  },
+  "OCUnFriendMutation": {
+    "operation_name": "OCUnFriendMutation",
+    "operation_name_hash": "2893514919",
+    "operation_text_hash": "9070588695783012615",
+    "client_doc_id": "28935149199070588695783012615",
+    "schema": "oculus"
+  },
+  "OculusFollowCountsQuery": {
+    "operation_name": "OculusFollowCountsQuery",
+    "operation_name_hash": "3653406633",
+    "operation_text_hash": "13527689356940316054",
+    "client_doc_id": "365340663313527689356940316054",
+    "schema": "oculus"
+  },
+  "OculusFollowRequestsReceived": {
+    "operation_name": "OculusFollowRequestsReceived",
+    "operation_name_hash": "1514984816",
+    "operation_text_hash": "12536141067294581673",
+    "client_doc_id": "151498481612536141067294581673",
+    "schema": "oculus"
+  },
+  "OculusFollowersQuery": {
+    "operation_name": "OculusFollowersQuery",
+    "operation_name_hash": "1278706284",
+    "operation_text_hash": "18035915168395422429",
+    "client_doc_id": "127870628418035915168395422429",
+    "schema": "oculus"
+  },
+  "OculusFollowsQuery": {
+    "operation_name": "OculusFollowsQuery",
+    "operation_name_hash": "2524078447",
+    "operation_text_hash": "13120152499970040361",
+    "client_doc_id": "252407844713120152499970040361",
+    "schema": "oculus"
+  },
+  "OculusPartyQuery": {
+    "operation_name": "OculusPartyQuery",
+    "operation_name_hash": "1171889000",
+    "operation_text_hash": "3423778594813514397",
+    "client_doc_id": "11718890003423778594813514397",
+    "schema": "oculus"
+  },
+  "PartyApplicationsQuery": {
+    "operation_name": "PartyApplicationsQuery",
+    "operation_name_hash": "2934229521",
+    "operation_text_hash": "1193166245804857677",
+    "client_doc_id": "29342295211193166245804857677",
+    "schema": "oculus"
+  },
+  "PartyCreateMutation": {
+    "operation_name": "PartyCreateMutation",
+    "operation_name_hash": "932415036",
+    "operation_text_hash": "15871518343273056248",
+    "client_doc_id": "93241503615871518343273056248",
+    "schema": "oculus"
+  },
+  "PartyInviteFriendsQuery": {
+    "operation_name": "PartyInviteFriendsQuery",
+    "operation_name_hash": "1965107317",
+    "operation_text_hash": "2074832986296534413",
+    "client_doc_id": "19651073172074832986296534413",
+    "schema": "oculus"
+  },
+  "PartyInviteInfoWithDeeplinkTargetIdAndNonceQuery": {
+    "operation_name": "PartyInviteInfoWithDeeplinkTargetIdAndNonceQuery",
+    "operation_name_hash": "1578646058",
+    "operation_text_hash": "15118056031552834864",
+    "client_doc_id": "157864605815118056031552834864",
+    "schema": "oculus"
+  },
+  "PartyInviteInfoWithPartyIdQuery": {
+    "operation_name": "PartyInviteInfoWithPartyIdQuery",
+    "operation_name_hash": "3871279194",
+    "operation_text_hash": "7299146940499259164",
+    "client_doc_id": "38712791947299146940499259164",
+    "schema": "oculus"
+  },
+  "PartyInviteMultipleMutation": {
+    "operation_name": "PartyInviteMultipleMutation",
+    "operation_name_hash": "635940915",
+    "operation_text_hash": "3038680940398547060",
+    "client_doc_id": "6359409153038680940398547060",
+    "schema": "oculus"
+  },
+  "PartyJoinDialogInfoQuery": {
+    "operation_name": "PartyJoinDialogInfoQuery",
+    "operation_name_hash": "1679892809",
+    "operation_text_hash": "12284203829723945622",
+    "client_doc_id": "167989280912284203829723945622",
+    "schema": "oculus"
+  },
+  "PartySetDestination": {
+    "operation_name": "PartySetDestination",
+    "operation_name_hash": "1432757470",
+    "operation_text_hash": "11067800611264485410",
+    "client_doc_id": "143275747011067800611264485410",
+    "schema": "oculus"
+  },
+  "PreviousParties": {
+    "operation_name": "PreviousParties",
+    "operation_name_hash": "765202217",
+    "operation_text_hash": "17810907203502599325",
+    "client_doc_id": "76520221717810907203502599325",
+    "schema": "oculus"
+  },
+  "PrivacyAutoFollow": {
+    "operation_name": "PrivacyAutoFollow",
+    "operation_name_hash": "3651263418",
+    "operation_text_hash": "13596993783036318165",
+    "client_doc_id": "365126341813596993783036318165",
+    "schema": "oculus"
+  },
+  "PrivacyConceptMutation": {
+    "operation_name": "PrivacyConceptMutation",
+    "operation_name_hash": "1224713779",
+    "operation_text_hash": "3090527266852780612",
+    "client_doc_id": "12247137793090527266852780612",
+    "schema": "oculus"
+  },
+  "PrivacyDiscoverability": {
+    "operation_name": "PrivacyDiscoverability",
+    "operation_name_hash": "3661635536",
+    "operation_text_hash": "16032739298790276326",
+    "client_doc_id": "366163553616032739298790276326",
+    "schema": "oculus"
+  },
+  "PrivacySocialBlockedUsersQuery": {
+    "operation_name": "PrivacySocialBlockedUsersQuery",
+    "operation_name_hash": "598383687",
+    "operation_text_hash": "13617056649413908998",
+    "client_doc_id": "59838368713617056649413908998",
+    "schema": "oculus"
+  },
+  "PrivacySocialUnblockUserMutation": {
+    "operation_name": "PrivacySocialUnblockUserMutation",
+    "operation_name_hash": "475036984",
+    "operation_text_hash": "2485187545622139205",
+    "client_doc_id": "4750369842485187545622139205",
+    "schema": "oculus"
+  },
+  "PrivacyStandardsAndPolicies": {
+    "operation_name": "PrivacyStandardsAndPolicies",
+    "operation_name_hash": "2152784785",
+    "operation_text_hash": "2506877647085109459",
+    "client_doc_id": "21527847852506877647085109459",
+    "schema": "oculus"
+  },
+  "PrivateProfile": {
+    "operation_name": "PrivateProfile",
+    "operation_name_hash": "4135851447",
+    "operation_text_hash": "13113750189000835671",
+    "client_doc_id": "413585144713113750189000835671",
+    "schema": "oculus"
+  },
+  "PrivateProfileMutation": {
+    "operation_name": "PrivateProfileMutation",
+    "operation_name_hash": "3519335244",
+    "operation_text_hash": "6571422431485718838",
+    "client_doc_id": "35193352446571422431485718838",
+    "schema": "oculus"
+  },
+  "RecentlyMetGroupsQuery": {
+    "operation_name": "RecentlyMetGroupsQuery",
+    "operation_name_hash": "673319776",
+    "operation_text_hash": "5527923032025747619",
+    "client_doc_id": "6733197765527923032025747619",
+    "schema": "oculus"
+  },
+  "RecentlyMetQuery": {
+    "operation_name": "RecentlyMetQuery",
+    "operation_name_hash": "3913672246",
+    "operation_text_hash": "2191036679729878549",
+    "client_doc_id": "39136722462191036679729878549",
+    "schema": "oculus"
+  },
+  "RecentlyMetRosterQuery": {
+    "operation_name": "RecentlyMetRosterQuery",
+    "operation_name_hash": "757201025",
+    "operation_text_hash": "12570064559170247463",
+    "client_doc_id": "75720102512570064559170247463",
+    "schema": "oculus"
+  },
+  "RecentlyMetWithRelationShipsQuery": {
+    "operation_name": "RecentlyMetWithRelationShipsQuery",
+    "operation_name_hash": "2085524569",
+    "operation_text_hash": "1721676369694677824",
+    "client_doc_id": "20855245691721676369694677824",
+    "schema": "oculus"
+  },
+  "RejectFollowRequestMutation": {
+    "operation_name": "RejectFollowRequestMutation",
+    "operation_name_hash": "4261803923",
+    "operation_text_hash": "3571764864251178835",
+    "client_doc_id": "42618039233571764864251178835",
+    "schema": "oculus"
+  },
+  "RemoveFollowerMutation": {
+    "operation_name": "RemoveFollowerMutation",
+    "operation_name_hash": "2212786695",
+    "operation_text_hash": "14630652743546529193",
+    "client_doc_id": "221278669514630652743546529193",
+    "schema": "oculus"
+  },
+  "RestrictedApps": {
+    "operation_name": "RestrictedApps",
+    "operation_name_hash": "2661717320",
+    "operation_text_hash": "7701103290730447528",
+    "client_doc_id": "26617173207701103290730447528",
+    "schema": "oculus"
+  },
+  "RosterUsersQuery": {
+    "operation_name": "RosterUsersQuery",
+    "operation_name_hash": "1966455756",
+    "operation_text_hash": "18185463630610786069",
+    "client_doc_id": "196645575618185463630610786069",
+    "schema": "oculus"
+  },
+  "SendFollowRequestMutation": {
+    "operation_name": "SendFollowRequestMutation",
+    "operation_name_hash": "3049148366",
+    "operation_text_hash": "16425990246752911757",
+    "client_doc_id": "304914836616425990246752911757",
+    "schema": "oculus"
+  },
+  "SendFriendRequestMutation": {
+    "operation_name": "SendFriendRequestMutation",
+    "operation_name_hash": "1765270298",
+    "operation_text_hash": "708745148782329160",
+    "client_doc_id": "1765270298708745148782329160",
+    "schema": "oculus"
+  },
+  "SendTravelNotificationMutation": {
+    "operation_name": "SendTravelNotificationMutation",
+    "operation_name_hash": "3975938774",
+    "operation_text_hash": "4423211710678726645",
+    "client_doc_id": "39759387744423211710678726645",
+    "schema": "oculus"
+  },
+  "SetMediaAutoSyncStatusMutation": {
+    "operation_name": "SetMediaAutoSyncStatusMutation",
+    "operation_name_hash": "2383041003",
+    "operation_text_hash": "11152167299632494491",
+    "client_doc_id": "238304100311152167299632494491",
+    "schema": "oculus"
+  },
+  "SetNuxFlagForUser": {
+    "operation_name": "SetNuxFlagForUser",
+    "operation_name_hash": "3288008104",
+    "operation_text_hash": "12178453378233222271",
+    "client_doc_id": "328800810412178453378233222271",
+    "schema": "oculus"
+  },
+  "SocialPartiesPreviousParties": {
+    "operation_name": "SocialPartiesPreviousParties",
+    "operation_name_hash": "2754583004",
+    "operation_text_hash": "16202802631121497307",
+    "client_doc_id": "275458300416202802631121497307",
+    "schema": "oculus"
+  },
+  "SubmitSurveyMutation": {
+    "operation_name": "SubmitSurveyMutation",
+    "operation_name_hash": "2479286139",
+    "operation_text_hash": "11140218773372672445",
+    "client_doc_id": "247928613911140218773372672445",
+    "schema": "oculus"
+  },
+  "SubmitTessaEventMutation": {
+    "operation_name": "SubmitTessaEventMutation",
+    "operation_name_hash": "3747144193",
+    "operation_text_hash": "11363692276716709258",
+    "client_doc_id": "374714419311363692276716709258",
+    "schema": "oculus"
+  },
+  "SuggestedDestinations": {
+    "operation_name": "SuggestedDestinations",
+    "operation_name_hash": "1485651261",
+    "operation_text_hash": "9063032971533266276",
+    "client_doc_id": "14856512619063032971533266276",
+    "schema": "oculus"
+  },
+  "SurveyQuery": {
+    "operation_name": "SurveyQuery",
+    "operation_name_hash": "2494112838",
+    "operation_text_hash": "15786865216390437037",
+    "client_doc_id": "249411283815786865216390437037",
+    "schema": "oculus"
+  },
+  "TravelToHomeQuery": {
+    "operation_name": "TravelToHomeQuery",
+    "operation_name_hash": "2205460506",
+    "operation_text_hash": "7104600656229710027",
+    "client_doc_id": "22054605067104600656229710027",
+    "schema": "oculus"
+  },
+  "UnentitledAppQuery": {
+    "operation_name": "UnentitledAppQuery",
+    "operation_name_hash": "1540335411",
+    "operation_text_hash": "15321172400664432520",
+    "client_doc_id": "154033541115321172400664432520",
+    "schema": "oculus"
+  },
+  "UnfollowMutation": {
+    "operation_name": "UnfollowMutation",
+    "operation_name_hash": "928707178",
+    "operation_text_hash": "6748424955088154911",
+    "client_doc_id": "9287071786748424955088154911",
+    "schema": "oculus"
+  },
+  "UnhideAppGrouping": {
+    "operation_name": "UnhideAppGrouping",
+    "operation_name_hash": "1871965058",
+    "operation_text_hash": "15421529122410642610",
+    "client_doc_id": "187196505815421529122410642610",
+    "schema": "oculus"
+  },
+  "UpdateMediaLastAutoSyncedTimeMutation": {
+    "operation_name": "UpdateMediaLastAutoSyncedTimeMutation",
+    "operation_name_hash": "2060621999",
+    "operation_text_hash": "7085274241269638096",
+    "client_doc_id": "20606219997085274241269638096",
+    "schema": "oculus"
+  },
+  "UserAccountApplicationGroupingCapabilitesQuery": {
+    "operation_name": "UserAccountApplicationGroupingCapabilitesQuery",
+    "operation_name_hash": "2162695032",
+    "operation_text_hash": "15733937520605695017",
+    "client_doc_id": "216269503215733937520605695017",
+    "schema": "oculus"
+  },
+  "UserAccountCapabilitesQuery": {
+    "operation_name": "UserAccountCapabilitesQuery",
+    "operation_name_hash": "3613515857",
+    "operation_text_hash": "11316183049064392113",
+    "client_doc_id": "361351585711316183049064392113",
+    "schema": "oculus"
+  },
+  "UserAccountQuery": {
+    "operation_name": "UserAccountQuery",
+    "operation_name_hash": "317727697",
+    "operation_text_hash": "5851168129396965880",
+    "client_doc_id": "3177276975851168129396965880",
+    "schema": "oculus"
+  }
+}

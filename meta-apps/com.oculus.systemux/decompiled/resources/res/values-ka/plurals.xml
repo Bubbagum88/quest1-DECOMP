@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s და 1 სხვა</item>
+        <item quantity="other">%1$s და %2$d სხვა</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s და კიდევ 1</item>
+        <item quantity="other">%1$s და კიდევ %2$d ადამიანი</item>
+    </plurals>
+</resources>

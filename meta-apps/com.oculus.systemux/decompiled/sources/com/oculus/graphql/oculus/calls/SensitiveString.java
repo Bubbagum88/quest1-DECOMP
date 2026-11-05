@@ -1,0 +1,13 @@
+package com.oculus.graphql.oculus.calls;
+
+import com.facebook.graphql.calls.GraphQlCallInput;
+import com.facebook.redex.annotations.MethodMeta;
+
+/* loaded from: classes.dex */
+public final class SensitiveString extends GraphQlCallInput {
+    @MethodMeta(constantTypes = "S", constantValues = "sensitive_string_value")
+    public SensitiveString setSensitiveStringValue(String str) {
+        put("sensitive_string_value", str);
+        return this;
+    }
+}

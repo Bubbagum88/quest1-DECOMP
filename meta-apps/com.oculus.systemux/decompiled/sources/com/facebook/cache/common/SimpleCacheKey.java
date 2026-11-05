@@ -1,0 +1,49 @@
+package com.facebook.cache.common;
+
+import com.facebook.common.internal.Preconditions;
+import com.facebook.infer.annotation.Nullsafe;
+import javax.annotation.Nullable;
+
+@Nullsafe(Nullsafe.Mode.STRICT)
+/* loaded from: classes.dex */
+public class SimpleCacheKey implements CacheKey {
+    final boolean mIsResourceIdForDebugging;
+    final String mKey;
+
+    public SimpleCacheKey(String str) {
+        this(str, false);
+    }
+
+    public SimpleCacheKey(String str, boolean z) {
+        this.mKey = (String) Preconditions.checkNotNull(str);
+        this.mIsResourceIdForDebugging = z;
+    }
+
+    public String toString() {
+        return this.mKey;
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof SimpleCacheKey) {
+            return this.mKey.equals(((SimpleCacheKey) obj).mKey);
+        }
+        return false;
+    }
+
+    public int hashCode() {
+        return this.mKey.hashCode();
+    }
+
+    @Override // com.facebook.cache.common.CacheKey
+    public String getUriString() {
+        return this.mKey;
+    }
+
+    @Override // com.facebook.cache.common.CacheKey
+    public boolean isResourceIdForDebugging() {
+        return this.mIsResourceIdForDebugging;
+    }
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s و 1 دانەی تریش</item>
+        <item quantity="other">%1$s و %2$dی تر</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s و 1 کەسی دیکە</item>
+        <item quantity="other">%1$s و %2$d دیکە</item>
+    </plurals>
+</resources>

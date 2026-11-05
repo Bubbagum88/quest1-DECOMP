@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.oculus.panelapp.assistant.dialogs.components.RemoteImageViewComponent
+            android:id="@+id/icon"
+            android:visibility="gone"
+            android:layout_width="24dp"
+            android:layout_height="24dp"/>
+        <com.oculus.panelapp.assistant.dialogs.components.TextComponent
+            android:gravity="center"
+            android:id="@+id/ordinal_number"
+            android:visibility="gone"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignRight="@+id/icon"/>
+    </RelativeLayout>
+    <com.oculus.panelapp.assistant.dialogs.components.TextComponent
+        android:id="@+id/text_primary"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:layout_gravity="center"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.oculus.panelapp.assistant.dialogs.components.RemoteImageViewComponent
+            android:id="@+id/icon_secondary"
+            android:visibility="gone"
+            android:layout_width="16dp"
+            android:layout_height="16dp"/>
+        <com.oculus.panelapp.assistant.dialogs.components.TextComponent
+            android:id="@+id/text_secondary"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <corners android:radius="@dimen/occard_border_radius_non_qds"/>
+            <stroke
+                android:width="3dp"
+                android:color="?attr/ocPrimaryButtonBackground"/>
+        </shape>
+    </item>
+    <item android:state_hovered="true">
+        <shape>
+            <corners android:radius="@dimen/occard_border_radius_non_qds"/>
+            <stroke
+                android:width="3dp"
+                android:color="?attr/ocCardHoverOutline"/>
+        </shape>
+    </item>
+</selector>

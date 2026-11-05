@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="other">Пользователи: %1$d</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="other">Пользователи: %1$d</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d приложение заблокировано</item>
+        <item quantity="few">%1$d приложения заблокированы</item>
+        <item quantity="other">%1$d приложений заблокировано</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">%1$d приложение разблокировано</item>
+        <item quantity="few">%1$d приложения разблокированы</item>
+        <item quantity="other">%1$d приложений разблокировано</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="one">Установка этого приложения может занять %1$d минуту или более.</item>
+        <item quantity="few">Установка этого приложения может занять %1$d минуты или более.</item>
+        <item quantity="other">Установка этого приложения может занять %1$d минут или более.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">заблокировать %1$d приложение</item>
+        <item quantity="few">заблокировать %1$d приложения</item>
+        <item quantity="other">заблокировать %1$d приложений</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Заблокировать %1$d приложение?</item>
+        <item quantity="few">Заблокировать %1$d приложения?</item>
+        <item quantity="other">Заблокировать %1$d приложений?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="one">От 1 до %1$d человека</item>
+        <item quantity="other">От 1 до %1$d человек</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="one">разблокировать %1$d приложение</item>
+        <item quantity="few">разблокировать %1$d приложения</item>
+        <item quantity="other">разблокировать %1$d приложений</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">Разблокировать %1$d приложение?</item>
+        <item quantity="few">Разблокировать %1$d приложения?</item>
+        <item quantity="other">Разблокировать %1$d приложений?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="other">Друзей в Meta Horizon: %1$d</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d запрос на подписку на рассмотрении</item>
+        <item quantity="few">%1$d запроса на подписку на рассмотрении</item>
+        <item quantity="other">%1$d запросов на подписку на рассмотрении</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d подписчик</item>
+        <item quantity="few">%1$d подписчика</item>
+        <item quantity="other">%1$d подписчиков</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="other">%1$s и еще %2$d</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="other">%1$s и ещё %2$d</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="other">%1$d дней назад</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="one">%1$d час назад</item>
+        <item quantity="few">%1$d часа назад</item>
+        <item quantity="other">%1$d часов назад</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">%1$d минуту назад</item>
+        <item quantity="few">%1$d минуты назад</item>
+        <item quantity="other">%1$d минут назад</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">%1$d неделю назад</item>
+        <item quantity="few">%1$d недели назад</item>
+        <item quantity="other">%1$d недель назад</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="other">Может содержать не более %1$d цифры</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">PIN-код должен содержать хотя бы %1$d цифру</item>
+        <item quantity="few">PIN-код должен содержать хотя бы %1$d цифры</item>
+        <item quantity="other">PIN-код должен содержать хотя бы %1$d цифр</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="other">Повторите попытку через %1$d с</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d запрос</item>
+        <item quantity="few">%1$d запроса</item>
+        <item quantity="other">%1$d запросов</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="other">Приложения, у которых есть разрешение: %1$d из %2$d</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d профиль заблокирован</item>
+        <item quantity="few">%1$d профиля заблокированы</item>
+        <item quantity="other">%1$d профилей заблокированы</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">Удалить %1$d приложение</item>
+        <item quantity="few">Удалить %1$d приложения</item>
+        <item quantity="other">Удалить %1$d приложений</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">Удалить %1$d среду</item>
+        <item quantity="few">Удалить %1$d среды</item>
+        <item quantity="other">Удалить %1$d сред</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">Удалить %1$d файл</item>
+        <item quantity="few">Удалить %1$d файла</item>
+        <item quantity="other">Удалить %1$d файлов</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">Удалить %1$d изображение</item>
+        <item quantity="few">Удалить %1$d изображения</item>
+        <item quantity="other">Удалить %1$d изображений</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">Удалить %1$d неизвестный источник</item>
+        <item quantity="few">Удалить %1$d неизвестных источника</item>
+        <item quantity="other">Удалить %1$d неизвестных источников</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="other">Удалить %1$d видео</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">До %1$d игрока</item>
+        <item quantity="other">До %1$d игроков</item>
+    </plurals>
+</resources>

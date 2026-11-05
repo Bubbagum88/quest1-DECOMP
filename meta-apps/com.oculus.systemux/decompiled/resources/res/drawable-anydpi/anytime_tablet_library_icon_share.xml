@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="100dp"
+        android:width="180dp"
+        android:drawable="@drawable/vector_sharing_gradient"/>
+    <item
+        android:gravity="center_vertical"
+        android:height="40dp"
+        android:width="40dp"
+        android:drawable="@drawable/vector_sharing_big"
+        android:left="21dp"/>
+    <item
+        android:gravity="center_vertical"
+        android:height="15dp"
+        android:width="52dp"
+        android:drawable="@drawable/vector_sharing_text"
+        android:left="96.5dp"/>
+</layer-list>

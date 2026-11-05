@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:id="@+id/group_header"
+    android:tag="layout/library_group_header_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.oculus.ocui.OCTextView
+        android:textSize="@dimen/octypography_body1_font_size"
+        android:textColor="?attr/ocPrimaryText"
+        android:id="@+id/header_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"/>
+</LinearLayout>

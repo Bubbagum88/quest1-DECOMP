@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.virtualobjects.ControlPanelView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/control_panel_view_0"
+    android:background="@drawable/ocpanel_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.oculus.ocui.OCButton
+        android:textSize="11sp"
+        android:id="@+id/show_hide_mirror_btn"
+        android:tag="binding_1"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginBottom="10dp"
+        android:minWidth="120dp"
+        android:drawableTint="?attr/ocPrimaryIcon"
+        app:layout_constraintBottom_toTopOf="@+id/show_hide_portal_btn"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintWidth_percent="0.5"
+        app:mode="primary"/>
+    <com.oculus.ocui.OCButton
+        android:textSize="11sp"
+        android:id="@+id/show_hide_portal_btn"
+        android:tag="binding_2"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginBottom="10dp"
+        android:minWidth="120dp"
+        android:drawableTint="?attr/ocPrimaryIcon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintWidth_percent="0.5"
+        app:mode="primary"/>
+</com.oculus.panelapp.virtualobjects.ControlPanelView>

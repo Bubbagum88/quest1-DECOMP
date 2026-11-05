@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="@dimen/messenger_tablet_leftbar_groups_thread_create_compose_button_radius"/>
+            <solid android:color="?attr/ocPrimaryButtonBackground"/>
+        </shape>
+    </item>
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <shape>
+                    <corners android:radius="@dimen/messenger_tablet_leftbar_groups_thread_create_compose_button_radius"/>
+                    <solid android:color="?attr/ocPressedOverlay"/>
+                </shape>
+            </item>
+            <item android:state_hovered="true">
+                <shape>
+                    <corners android:radius="@dimen/messenger_tablet_leftbar_groups_thread_create_compose_button_radius"/>
+                    <solid android:color="?attr/ocHoverOverlay"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

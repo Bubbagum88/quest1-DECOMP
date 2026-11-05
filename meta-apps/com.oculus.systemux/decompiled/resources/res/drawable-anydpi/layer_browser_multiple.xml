@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android" android:paddingBottom="4dp">
+    <item
+        android:id="@+id/browser_back"
+        android:drawable="@drawable/anytime_bar_icon_browser_multi_back"
+        android:left="4dp"/>
+    <item
+        android:gravity="center"
+        android:bottom="16dp">
+        <shape
+            android:id="@+id/browser_back_overlay"
+            android:shape="rectangle">
+            <solid android:color="#80000000"/>
+            <corners android:radius="?attr/ocAppTileBorderRadius"/>
+            <size
+                android:height="40dp"
+                android:width="40dp"/>
+        </shape>
+    </item>
+    <item
+        android:id="@+id/browser_middle"
+        android:drawable="@drawable/anytime_bar_icon_browser_multi_mid"
+        android:left="2dp"
+        android:top="4dp"/>
+    <item
+        android:gravity="center"
+        android:bottom="4dp">
+        <shape
+            android:id="@+id/browser_middle_overlay"
+            android:shape="rectangle">
+            <solid android:color="#40000000"/>
+            <corners android:radius="?attr/ocAppTileBorderRadius"/>
+            <size
+                android:height="44dp"
+                android:width="44dp"/>
+        </shape>
+    </item>
+    <item
+        android:id="@+id/browser_front"
+        android:drawable="@drawable/anytime_bar_icon_browser"
+        android:top="8dp"/>
+</layer-list>

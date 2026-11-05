@@ -1,0 +1,1366 @@
+{
+  "contents": [
+    {
+      "key": "airlink_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "airlink_certificate",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "airlink_certificate_private_key",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "airlink_paired_pc_fingerprint",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "airlink_paired_pc_service_name",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "ari_home_network_ssid",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "quest_link_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capability_system_oculus_link",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "app_sharing_upsell_key",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "aui_onboarding_tutorial_state",
+      "type": "string",
+      "default": "not_started",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "interim_aui_onboarding_should_show",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "has_seen_quest_move_setup_dialog",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "copresence_contextual_tutorial_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_override_frequency",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_override_version",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "temperature_unit",
+      "type": "integer",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_bar_apps_history",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_bar_apps_pinned",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "multi_user_accounts_nux_pref_key",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "closed_captions_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_ondevice_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_text_size",
+      "type": "integer",
+      "default": "100",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_text_color",
+      "type": "string",
+      "default": "#FFFFFF",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_bg_color",
+      "type": "string",
+      "default": "#000000",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_window_color",
+      "type": "string",
+      "default": "#00000000",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "closed_captions_used",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "multi_user_lock_pattern_prompt_seen_key",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "multi_user_show_add_account_tooltip_key",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "multi_user_show_switch_account_tooltip_key",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_sensitivity",
+      "type": "double",
+      "default": "3",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "mouse_scroll_speed",
+      "type": "double",
+      "default": "5",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "mouse_invert_scroll",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_swap_primary_btn",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_cursor_scale",
+      "type": "double",
+      "default": "5",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "keyboard_dictation_federated_learning",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "keyboard_autocorrect_disabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "physical_tracked_local_keyboard",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "physical_tracked_remote_keyboard",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "physical_tracked_keyboard_in_shell_enabled",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "passthrough_hands_contrast",
+      "type": "double",
+      "default": "12.0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_launch_together_tooltip",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_mivr_app_split_tooltip",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_multitask_tutorial_dialogs",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_panel_adaptability_tutorial_dialogs",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_destination_ui_home_tutorial_dialogs",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_has_seen_app_menu_tutorial_dialog",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_multi_window_tutorial_dialogs_v2_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "auto_mute_microphone",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "desk_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "store_voice_recordings",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "store_voice_transcripts",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "device_privacy_identifier",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "experimental_120hz_support_enabled",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "display_management_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "destination_ui_recording_button_oga_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "destination_ui_invite_button_oga_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "destination_ui_friending_tooltip_oga_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_always_show_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_ui_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_area_sensitivity",
+      "type": "double",
+      "default": "5.5",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_boundary_sensitivity",
+      "type": "double",
+      "default": "5.5",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_distance",
+      "type": "integer",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_has_seen_nux",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "link_connection_dialog_disabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "local_account_mode_enabled_v1",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "settings_assistant_json",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "profile_uri",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "world_from_imu_y_offset",
+      "type": "float",
+      "default": "0.0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "system_color_filter",
+      "type": "integer",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "system_color_filter_opt_in",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "passthrough_button_user_transition",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "aui_show_full_settings_tooltip",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "show_settings_grid_icon_tooltip",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "unlock_browser_password_autofill",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "night_shift_activated",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "night_shift_auto_mode",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "night_shift_custom_start_time",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "night_shift_custom_end_time",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "night_shift_color_temperature",
+      "type": "integer",
+      "default": "2856",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "vrs_rewind_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrs_rewind_configuration",
+      "type": "string",
+      "default": "default",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "disable_all_backup",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "right_thumbstick_up_angle_offset",
+      "type": "float",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "left_thumbstick_up_angle_offset",
+      "type": "float",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_right_thumbstick_up_angle_offset_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_left_thumbstick_up_angle_offset_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_right_thumbstick_range_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_left_thumbstick_range_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_right_thumbstick_deadzone_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_left_thumbstick_deadzone_set",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "is_messenger_signed_out",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "environment_customization",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_transition_user_preference",
+      "type": "integer",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_launch_check_locked_apps",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_launch_check_apps_lock_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_launch_check_launch_locked_app",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "et_consented",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "ft_consented",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "et_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "ft_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "capture_eye_selection",
+      "type": "string",
+      "default": "left",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capture_image_stabilization",
+      "type": "string",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capture_video_resolution",
+      "type": "string",
+      "default": "1024:1024",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capture_video_frame_rate",
+      "type": "string",
+      "default": "24",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capture_video_bitrate",
+      "type": "string",
+      "default": "5000000",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "experimental_capture_advanced_setting_key",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "camera_rebrand_notification_opened",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capture_education_dui_last_opened_date",
+      "type": "long",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "casting_education_dui_opened",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "controller_emulation_mode",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "display_contrast",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "calibration_nux_fit_adjustment_consented",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "calibration_nux_has_seen_fit_adjustment",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "orthofit_marginal_user_status",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "non_essential_data_opted_in_value",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "non_essential_data_opted_in_last_updated",
+      "type": "long",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "is_non_essential_consent_synced",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "browser_analytics_opted_in_value",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "browser_analytics_opted_in_last_updated",
+      "type": "long",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "is_browser_analytics_consent_synced",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "display_brightness_last_changed",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "is_simile_login_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "app_lock_filter",
+      "type": "string",
+      "default": "All",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+        "key": "direct_touch_enabled",
+        "type": "boolean",
+        "default": "false",
+        "hasWritePermission": true,
+        "scope": "user",
+        "isOwner": true
+    },
+    {
+      "key": "direct_touch_tablet_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "direct_touch_tablet_z_distance",
+      "type": "float",
+      "default": "0.5",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "direct_touch_nux_show",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "persist_notifications_by_default",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "audio_responses_from_assistant",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "assistant_output_captions",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "user_transcription",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "tts_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "tts_hover_duration",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "controller_key_mapping",
+      "type": "string",
+      "default": "{\"0\":0,\"1\":1,\"2\":2,\"3\":3,\"4\":4,\"5\":5,\"6\":6,\"7\":7,\"8\":8,\"9\":9,\"10\":10,\"11\":11}",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "share_panel_media_sync_nux_seen",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "share_panel_media_auto_sync_nux_state",
+      "type": "string",
+      "default": "NEVER_SEEN",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "share_panel_media_auto_sync_nux_last_seen",
+      "type": "long",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "media_sync_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "default_enable_auto_sync_notification_opened",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "media_sync_last_enabled_date_in_days",
+      "type": "long",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "universal_share_sheet_last_opened_date",
+      "type": "long",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "sharing_panel_education_tooltip_dismissed",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "exclusive_vista_env_unlocked",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "controller_key_mapping_mode",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "xros_audio_enable_background_audio_playback",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "your_activity_break_reminder_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "your_activity_break_time_interval",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "assistant_tooltip_exposures",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "abuse_video_buffer_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "assistant_tooltip_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "bug_report_buffer_is_recording",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "anchor_persistence_cloud_anchor_service_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "voice_controller_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "voice_controller_click_on_dwell_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "head_controller_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "idle_shutdown_time",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "swap_controller_thumbsticks_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "lying_down_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "immersive_do_not_disturb",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "copresence_update_environment_in_multiplayer_home",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ -1, 0, 1 ],
+      "ui_description": "Enable changing Home environment while in a co-presence session. -1: default, 0: disable, 1: enable"
+    },
+    {
+      "key": "double_tap_hand_autotransition",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "twilight_reauth_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "re_auth_session_active",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "re_auth_session_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "re_auth_session_title",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "re_auth_session_description",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "shellenv_mirrors",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "shellenv_portals",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "resumable_upload_status_map",
+      "type": "string",
+      "default": "{}",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    }
+  ]
+}

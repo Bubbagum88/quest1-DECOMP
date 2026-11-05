@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/anytime_bar_view_app_tile_highlight_outer_radius"/>
+            <stroke
+                android:width="@dimen/anytime_bar_view_app_tile_highlight_border_width"
+                android:color="@color/oc_blue_50"/>
+        </shape>
+    </item>
+    <item
+        android:left="@dimen/anytime_bar_view_app_tile_highlight_border_width"
+        android:top="@dimen/anytime_bar_view_app_tile_highlight_border_width"
+        android:right="@dimen/anytime_bar_view_app_tile_highlight_border_width"
+        android:bottom="@dimen/anytime_bar_view_app_tile_highlight_border_width">
+        <shape android:shape="rectangle">
+            <corners android:radius="?attr/ocAppTileBorderRadius"/>
+            <stroke
+                android:width="@dimen/anytime_bar_view_app_tile_highlight_border_width"
+                android:color="?attr/ocPanelBackground"/>
+        </shape>
+    </item>
+</layer-list>

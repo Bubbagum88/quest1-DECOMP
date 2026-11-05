@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">%1$d pessoa</item>
+        <item quantity="other">%1$d pessoas</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">%1$d pessoa</item>
+        <item quantity="other">%1$d pessoas</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d app foi bloqueado</item>
+        <item quantity="other">%1$d apps foram bloqueados</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">%1$d app foi desbloqueado</item>
+        <item quantity="other">%1$d apps foram desbloqueados</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="one">Esse aplicativo pode levar %1$d minuto ou mais para concluir a instalação.</item>
+        <item quantity="other">Esse aplicativo pode levar %1$d minutos ou mais para concluir a instalação.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">bloquear%1$d app</item>
+        <item quantity="other">bloquear%1$d apps</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Bloquear %1$d app?</item>
+        <item quantity="other">Bloquear %1$d apps?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="other">1 a %1$d pessoas</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="other">desbloquear %1$d apps</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">Desbloquear %1$d app?</item>
+        <item quantity="other">Desbloquear %1$d apps?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d amigo no Meta Horizon</item>
+        <item quantity="other">%1$d amigos no Meta Horizon</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d solicitação para seguir pendente</item>
+        <item quantity="other">%1$d solicitações para seguir pendentes</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d seguidor</item>
+        <item quantity="other">%1$d seguidores</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s e 1 outra pessoa</item>
+        <item quantity="other">%1$s e outras %2$d pessoas</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s e 1 outra pessoa</item>
+        <item quantity="other">%1$s e outras %2$d pessoas</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">Há %1$d dia</item>
+        <item quantity="other">Há %1$d dias</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="other">Há %1$d horas</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">Há %1$d minuto</item>
+        <item quantity="other">Há %1$d minutos</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">Há %1$d semana</item>
+        <item quantity="other">Há %1$d semanas</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="one">Deve ter menos de %1$d dígito</item>
+        <item quantity="other">Deve ter menos de %1$d dígitos</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">O PIN deve conter pelo menos %1$d dígito</item>
+        <item quantity="other">O PIN deve conter pelo menos %1$d dígitos</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">Tente novamente em %1$d segundo</item>
+        <item quantity="other">Tente novamente em %1$d segundos</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d solicitação</item>
+        <item quantity="other">%1$d solicitações</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">%1$d de %2$d app permitido</item>
+        <item quantity="other">%1$d de %2$d apps permitidos</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d perfil bloqueado</item>
+        <item quantity="other">%1$d perfis bloqueados</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="one">%1$d selecionado</item>
+        <item quantity="other">%1$d selecionados</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">Desinstalar %1$d aplicativo</item>
+        <item quantity="other">Desinstalar %1$d aplicativos</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">Desinstalar %1$d ambiente</item>
+        <item quantity="other">Desinstalar %1$d ambientes</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">Excluir %1$d arquivo</item>
+        <item quantity="other">Excluir %1$d arquivos</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">Excluir %1$d imagem</item>
+        <item quantity="other">Excluir %1$d imagens</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">Excluir %1$d origem desconhecida</item>
+        <item quantity="other">Excluir %1$d origens desconhecidas</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">Excluir %1$d vídeo</item>
+        <item quantity="other">Excluir %1$d vídeos</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">Até %1$d jogador</item>
+        <item quantity="other">Até %1$d jogadores</item>
+    </plurals>
+</resources>

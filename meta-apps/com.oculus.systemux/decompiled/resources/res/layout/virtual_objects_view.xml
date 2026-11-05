@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.virtualobjects.PortalDoorView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/virtual_objects_view_0"
+    android:background="@android:color/transparent"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.oculus.ocui.OCTextView
+        android:textStyle="bold"
+        android:id="@+id/status_message"
+        android:tag="binding_1"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_percent="0.5"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.5"/>
+    <com.oculus.ocui.OCButton
+        android:id="@+id/action_button"
+        android:tag="binding_2"
+        android:layout_width="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginBottom="40dp"
+        android:maxWidth="120dp"
+        android:minWidth="120dp"
+        android:drawableTint="?attr/ocPrimaryIcon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintWidth_percent="0.5"
+        app:mode="primary"/>
+    <com.oculus.ocui.OCProgressBar
+        android:id="@+id/progress_bar"
+        android:tag="binding_3"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:layout_marginLeft="55dp"
+        android:layout_marginRight="55dp"
+        android:progressDrawable="@drawable/anytime_tablet_progress_bar"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+</com.oculus.panelapp.virtualobjects.PortalDoorView>

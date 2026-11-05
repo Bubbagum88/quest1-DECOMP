@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="@dimen/rectangular_button_icon_size"
+        android:width="@dimen/rectangular_button_icon_size"
+        android:drawable="@drawable/oc_icon_oculus_link_filled_24_d2d2d2"/>
+</layer-list>

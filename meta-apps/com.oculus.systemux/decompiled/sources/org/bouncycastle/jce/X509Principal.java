@@ -1,0 +1,41 @@
+package org.bouncycastle.jce;
+
+import java.io.IOException;
+import java.security.Principal;
+import org.bouncycastle.asn1.ASN1InputStream;
+import org.bouncycastle.asn1.ASN1Sequence;
+import org.bouncycastle.asn1.x500.X500Name;
+import org.bouncycastle.asn1.x509.X509Name;
+
+/* loaded from: classes.dex */
+public class X509Principal extends X509Name implements Principal {
+    public X509Principal(X500Name x500Name) {
+        super((ASN1Sequence) x500Name.toASN1Primitive());
+    }
+
+    public X509Principal(byte[] bArr) throws IOException {
+        super(readSequence(new ASN1InputStream(bArr)));
+    }
+
+    private static ASN1Sequence readSequence(ASN1InputStream aSN1InputStream) throws IOException {
+        try {
+            return ASN1Sequence.getInstance(aSN1InputStream.readObject());
+        } catch (IllegalArgumentException e) {
+            throw new IOException("not an ASN.1 Sequence: " + e);
+        }
+    }
+
+    @Override // org.bouncycastle.asn1.ASN1Object
+    public byte[] getEncoded() {
+        try {
+            return getEncoded("DER");
+        } catch (IOException e) {
+            throw new RuntimeException(e.toString());
+        }
+    }
+
+    @Override // java.security.Principal
+    public String getName() {
+        return toString();
+    }
+}

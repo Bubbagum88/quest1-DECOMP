@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/follow_tab_radius"/>
+            <solid android:color="?attr/ocSecondaryButtonBackground"/>
+        </shape>
+    </item>
+    <item>
+        <selector>
+            <item android:state_pressed="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/follow_tab_radius"/>
+                    <solid android:color="?attr/ocPressedOverlay"/>
+                </shape>
+            </item>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/follow_tab_radius"/>
+                    <solid android:color="?attr/ocTabActiveBackground"/>
+                </shape>
+            </item>
+            <item android:state_hovered="true">
+                <shape>
+                    <corners android:radius="@dimen/follow_tab_radius"/>
+                    <solid android:color="?attr/ocHoverOverlay"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

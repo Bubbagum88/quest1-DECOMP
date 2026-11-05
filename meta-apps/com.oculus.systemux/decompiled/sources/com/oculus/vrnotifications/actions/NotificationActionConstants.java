@@ -1,0 +1,63 @@
+package com.oculus.vrnotifications.actions;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/* loaded from: classes.dex */
+public class NotificationActionConstants {
+    public static final String ACTION_HANDLER_KEY = "action_handler";
+    public static final String ACTION_NAME_KEY = "action_name";
+    public static final String ACTION_TYPE_KEY = "action_type";
+    public static final String COMPONENT_NAME_KEY = "component_name";
+    public static final String COUNT_DOWN_DURATION_KEY = "count_down_duration";
+    public static final String DESTINATION_ACTION_COMPONENT_NAME = "com.oculus.headlesshorizon.notifications.receivers.AUINotificationReceiver";
+    public static final String DESTINATION_ACTION_EXTRA_CUSTOM_DATA = "extra_custom_data";
+    public static final String DESTINATION_ACTION_PACKAGE = "com.oculus.horizon";
+    public static final String DESTINATION_RECEIVER_ACTION = "com.oculus.horizon.AUI_NOTIFICATION_CTA";
+    public static final String DISMISS_ACTION_COMPONENT_NAME = "com.oculus.headlesshorizon.notifications.receivers.NotificationDismissActionReceiver";
+    public static final String DISMISS_ACTION_PACKAGE = "com.oculus.horizon";
+    public static final String DISMISS_RECEIVER_ACTION = "com.oculus.vrnotifications.intent.action.DISMISS_RECEIVER_ACTION_DOING_NOTHING";
+    private static final String DRAWABLE_DESTINATION = "R.drawable.destination_outline";
+    private static final String DRAWABLE_DISMISS_CALL = "R.drawable.dismiss_call";
+    private static final String DRAWABLE_FOLLOW_ACCEPT = "R.drawable.follow_accept";
+    private static final String DRAWABLE_FOLLOW_REJECT = "R.drawable.follow_reject";
+    private static final String DRAWABLE_FRIENDS = "R.drawable.friends";
+    private static final String DRAWABLE_FRIENDS_ADD = "R.drawable.friends_add";
+    private static final String DRAWABLE_INFO = "R.drawable.info";
+    private static final String DRAWABLE_INVITE_ACCEPT = "R.drawable.invite_accept";
+    private static final String DRAWABLE_INVITE_CLOSE = "R.drawable.invite_close";
+    private static final String DRAWABLE_PARTY = "R.drawable.party";
+    private static final String DRAWABLE_PHONE_CALL = "R.drawable.phone_call";
+    private static final String DRAWABLE_PLAY = "R.drawable.play";
+    private static final String DRAWABLE_TRASH = "R.drawable.trash";
+    public static final String EXTRA_DATA_KEY = "extra_data";
+    public static final String ICONABLE = "ICONABLE";
+    public static final String ICONABLE_COLORLESS = "ICONABLE_COLORLESS";
+    public static final String ICONABLE_PRIMARY = "ICONABLE_PRIMARY";
+    public static final String ICON_KEY = "icon";
+    public static final String NOTIFICATION_ACTION_DISPLAY_TYPE_KEY = "oculus_notification_action_display_type";
+    public static final String PACKAGE_MINIMUM_VERSION_KEY = "package_minimum_version";
+    public static final String PACKAGE_NAME_KEY = "package_name";
+    public static final String RAW_ACTION_EXTRA_DATA_KEY = "extra_data";
+    public static final String RAW_ACTION_NOTIF_ID_KEY = "notif_id";
+    public static final String RAW_ACTION_NOTIF_PROPERTIES_KEY = "notif_properties";
+    public static final String TEXT_ONLY = "TEXT_ONLY";
+    public static final String TITLE_KEY = "title";
+    public static final Map<String, Integer> actionIconResourceMap = new HashMap<String, Integer>() { // from class: com.oculus.vrnotifications.actions.NotificationActionConstants.1
+        {
+            put(NotificationActionConstants.DRAWABLE_INVITE_ACCEPT, Integer.valueOf(R.drawable.invite_accept));
+            put(NotificationActionConstants.DRAWABLE_INVITE_CLOSE, Integer.valueOf(R.drawable.invite_close));
+            put(NotificationActionConstants.DRAWABLE_DESTINATION, Integer.valueOf(R.drawable.destination_outline));
+            put(NotificationActionConstants.DRAWABLE_FRIENDS_ADD, Integer.valueOf(R.drawable.friends_add));
+            put(NotificationActionConstants.DRAWABLE_PHONE_CALL, Integer.valueOf(R.drawable.phone_call));
+            put(NotificationActionConstants.DRAWABLE_DISMISS_CALL, Integer.valueOf(R.drawable.dismiss_call));
+            put(NotificationActionConstants.DRAWABLE_INFO, Integer.valueOf(R.drawable.info));
+            put(NotificationActionConstants.DRAWABLE_PARTY, Integer.valueOf(R.drawable.party));
+            put(NotificationActionConstants.DRAWABLE_PLAY, Integer.valueOf(R.drawable.play));
+            put(NotificationActionConstants.DRAWABLE_FOLLOW_ACCEPT, Integer.valueOf(R.drawable.follow_accept));
+            put(NotificationActionConstants.DRAWABLE_FOLLOW_REJECT, Integer.valueOf(R.drawable.follow_reject));
+            put(NotificationActionConstants.DRAWABLE_TRASH, Integer.valueOf(R.drawable.trash));
+            put(NotificationActionConstants.DRAWABLE_FRIENDS, Integer.valueOf(R.drawable.friends));
+        }
+    };
+}

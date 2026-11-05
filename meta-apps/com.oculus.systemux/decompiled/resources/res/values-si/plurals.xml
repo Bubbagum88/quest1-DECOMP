@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s සහ තවත් 1 අයිතමයක්</item>
+        <item quantity="other">%1$s සහ තවත් අයිතම %2$dක්</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s සහ තවත් 1 අයෙක්</item>
+        <item quantity="other">%1$s සහ තවත් අය %2$d දෙනෙක්</item>
+    </plurals>
+</resources>

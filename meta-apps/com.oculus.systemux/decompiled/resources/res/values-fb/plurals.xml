@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">[%1$d person#676b9f589cc93ed1fcb3307c480847ec:1]</item>
+        <item quantity="other">[%1$d people#688bd841d9e3ffa9037ccda77e5a9fe2:1]</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">[%1$d person#676b9f589cc93ed1fcb3307c480847ec:1]</item>
+        <item quantity="other">[%1$d people#688bd841d9e3ffa9037ccda77e5a9fe2:1]</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">[%1$d app have been locked#d278d49130138ee72640ac7dacbe07ed:1]</item>
+        <item quantity="other">[%1$d apps have been locked#0737716ff9c9d7df3cdf7da49e925eb0:1]</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">[%1$d app have been unlocked#29f106ea9f780e9d3586a24b25affa68:1]</item>
+        <item quantity="other">[%1$d apps have been unlocked#a9a2b37abcbe186d8cba313b7109cf85:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="one">[This app can take %1$d minute or longer to finish installing.#9f09130e26149819cf8a9dfba8f44b46:1]</item>
+        <item quantity="other">[This app can take %1$d minutes or longer to finish installing.#a06882b79240125c382234490e378d79:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">[lock %1$d app#eb3d2990c9861e39b82c89f3874b4069:1]</item>
+        <item quantity="other">[lock %1$d apps#6adbe5b38dbd0b39449278800b31bc5b:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">[Lock %1$d App?#4b3abc6107780c793ea99a1821a1f023:1]</item>
+        <item quantity="other">[Lock %1$d Apps?#5a914a566c611b4098795c80821f94eb:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="other">[1-%1$d people#e2785e00fc29ac6319ffcdd9afaf7dae:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="one">[unlock %1$d app#23e63fdecc244a8a917921a3367dc815:1]</item>
+        <item quantity="other">[unlock %1$d apps#c6fa0d202cee5d14953ca6a993ac021f:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">[Unlock %1$d App?#0b9e1a9fcf8177cfc9bfcbeef1293935:1]</item>
+        <item quantity="other">[Unlock %1$d Apps?#806f141b21b4ce8218aef8fb145364fa:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">[%1$d Friend in Meta Horizon#e3a648f307a00dd42823ef0bc669cdb8:1]</item>
+        <item quantity="other">[%1$d Friends in Meta Horizon#48cdc8782882dd3d7afc39265822d94c:1]</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">[%1$d pending Follow Request#4e84120f67df763fc9c1af8035393f52:1]</item>
+        <item quantity="other">[%1$d pending Follow Requests#44e562c5d59a3e5752512623ec4e0be9:1]</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">[%1$s and 1 other#69f5490289411ea3ef92e18b09f1dffb:1]</item>
+        <item quantity="other">[%1$s and %2$d others#4b1aa34f18c441d03b9c302332b23979:1]</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">[%1$s and 1 other#b83f434a6da5fe075d6534518c09733f:1]</item>
+        <item quantity="other">[%1$s and %2$d others#3e6fab1c7174aa1a189a540a0e5a256a:1]</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">[%1$d day ago#9373cc950195abd0eb1c514bfd9c10ea:1]</item>
+        <item quantity="other">[%1$d days ago#d954d9f0788fb7fee1e85f682cb8400f:1]</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="one">[%1$d hour ago#98ce079c0beae83fbfc7a235a66d22f6:1]</item>
+        <item quantity="other">[%1$d hours ago#e998fbd60027ffac8a496690535ab0da:1]</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">[%1$d minute ago#b501b4b704af5e91784e4869a7166ef2:1]</item>
+        <item quantity="other">[%1$d minutes ago#3e5026daf090fb8784fe4d6ba5e29a81:1]</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">[%1$d week ago#24b2901282df9301b6df4aca259cafc5:1]</item>
+        <item quantity="other">[%1$d weeks ago#9830a56a780ad43b95ee614d0be269ed:1]</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="one">[Must be fewer than %1$d digit#4f502d36d1fd591c93b10c0a3f5a253e:1]</item>
+        <item quantity="other">[Must be fewer than %1$d digits#55c3dbdb1ee5a8b527ec6f642f0bd00b:1]</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">[PIN must contain at least %1$d digit#d41d5f96c28d5cce1219c1cdafc82b35:1]</item>
+        <item quantity="other">[PIN must be at least %1$d digits#d1589fce58d881c8cde50a66b0566ccd:1]</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">[Try again in %1$d Second#d5101c9e22b50dd621f60d90e06bd12f:1]</item>
+        <item quantity="other">[Try again in %1$d Seconds#8a456c6c0e19f54d0a3faf08f7661bd0:1]</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">[%1$d Selected#a95ce1225623a6544fdf8f54f92de908:1]</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">[%1$d of %2$d app allowed#c5ce79543b84e7b6438311b4881b7a2e:1]</item>
+        <item quantity="other">[%1$d of %2$d apps allowed#674606e217b03a1ec4793cd7126cc7dc:1]</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">[%1$d profile blocked#ca08358d579a6d0e525233831c9d4845:1]</item>
+        <item quantity="other">[%1$d profiles blocked#f18a38ca3d24043c58840da5be27aac4:1]</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">[%1$d Selected#a95ce1225623a6544fdf8f54f92de908:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">[Uninstall %1$d App#92e85538f5e56affa9fc003e0e59edab:1]</item>
+        <item quantity="other">[Uninstall %1$d Apps#ebcadcf8853b284f60f13da29a500489:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">[Uninstall %1$d Environment#554270147e88bc3cc936b78c505b5446:1]</item>
+        <item quantity="other">[Uninstall %1$d Environments#67ebb433089945903b7432e1a5a56e3f:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">[Delete %1$d File#e52b71634d01bbfa81161ad30f36b746:1]</item>
+        <item quantity="other">[Delete %1$d Files#75db9672bcf52d4b7123c10d832dc2cd:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">[Delete %1$d Image#5e259f042f77ab1bb5f94fbb2df69a6c:1]</item>
+        <item quantity="other">[Delete %1$d Images#2aa8f644b3ed58ef0598a6538208a4e3:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">[Delete %1$d Unknown Source#2a95bee916067ffda14045d3afdeca62:1]</item>
+        <item quantity="other">[Delete %1$d Unknown Sources#e0a7d4b8dbf84392ef3ece4a9077b40d:1]</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">[Delete %1$d Video#b95d5fb50f05708389631b88a1e6b6c8:1]</item>
+        <item quantity="other">[Delete %1$d Videos#e44d8f9bd789eaa00ffb7e5e79849afa:1]</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">[Up to %1$d player#7a681df1f6548110432929cf155405f9:1]</item>
+        <item quantity="other">[Up to %1$d players#ce3865ac0e593aec72949088f82ae6ab:1]</item>
+    </plurals>
+</resources>

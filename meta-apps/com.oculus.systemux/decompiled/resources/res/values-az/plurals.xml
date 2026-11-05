@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s və daha 1 element</item>
+        <item quantity="other">%1$s və daha %2$d element</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s və daha 1 nəfər</item>
+        <item quantity="other">%1$s və daha %2$d nəfər</item>
+    </plurals>
+</resources>

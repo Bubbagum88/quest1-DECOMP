@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/anytime_bar_library_tile_ia_0"
+    android:layout_width="@dimen/anytime_bar_library_tile_layout_width_ia"
+    android:layout_height="@dimen/anytime_bar_height_ia"
+    android:minWidth="@dimen/anytime_bar_library_tile_layout_width_ia">
+    <ImageView
+        android:id="@+id/library_button_background"
+        android:background="@drawable/anytime_bar_running_library_tile_background_ia"
+        android:layout_width="@dimen/anytime_bar_view_app_tile_size_ia"
+        android:layout_height="@dimen/anytime_bar_height_ia"
+        app:layout_constraintStart_toStartOf="@+id/button_icon"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <ImageView
+        android:id="@+id/button_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:src="@drawable/anytime_bar_icon_library_ia"
+        android:tint="?attr/ocPrimaryIcon"
+        android:layout_marginStart="4dp"
+        app:layout_constraintStart_toStartOf="@+id/navigation_button_library"
+        app:layout_constraintTop_toTopOf="@+id/navigation_button_library"/>
+    <com.oculus.ocui.OCHighlight
+        android:id="@+id/library_highlight"
+        android:visibility="gone"
+        android:layout_width="@dimen/anytime_bar_view_tile_tutorial_highlight_size_ia"
+        android:layout_height="@dimen/anytime_bar_view_tile_tutorial_highlight_size_ia"
+        app:layout_constraintBottom_toBottomOf="@+id/button_icon"
+        app:layout_constraintEnd_toEndOf="@+id/button_icon"
+        app:layout_constraintStart_toStartOf="@+id/button_icon"
+        app:layout_constraintTop_toTopOf="@+id/button_icon"
+        app:ocHighlightBorderRadius="?attr/ocAppTileBorderRadius"/>
+    <com.oculus.ocui.OCButton
+        android:gravity="center"
+        android:id="@+id/navigation_button_library"
+        android:background="@android:color/transparent"
+        android:layout_width="@dimen/anytime_bar_view_library_tile_hit_target_width_ia"
+        android:layout_height="@dimen/anytime_bar_height_ia"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="100dp"
+        android:width="180dp"
+        android:drawable="@drawable/vector_people_gradient"/>
+    <item
+        android:gravity="center_horizontal"
+        android:height="@dimen/anytime_tablet_library_app_tile_icon_height"
+        android:width="@dimen/anytime_tablet_library_app_tile_icon_width"
+        android:drawable="@drawable/vector_people_big"
+        android:top="@dimen/anytime_tablet_library_app_tile_icon_margin_top"/>
+    <item
+        android:gravity="center_horizontal"
+        android:height="@dimen/anytime_tablet_library_app_tile_text_height"
+        android:width="53dp"
+        android:drawable="@drawable/vector_people_text"
+        android:top="@dimen/anytime_tablet_library_app_tile_text_margin_top"/>
+</layer-list>

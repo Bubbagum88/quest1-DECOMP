@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="center"
+        android:height="20dp"
+        android:width="20dp"
+        android:drawable="@drawable/oc_icon_apps_filled_24"/>
+    <item
+        android:height="40dp"
+        android:width="40dp">
+        <shape>
+            <solid android:color="?attr/ocSecondaryButtonBackground"/>
+            <corners android:radius="?attr/ocAppTileBorderRadius"/>
+        </shape>
+    </item>
+</layer-list>

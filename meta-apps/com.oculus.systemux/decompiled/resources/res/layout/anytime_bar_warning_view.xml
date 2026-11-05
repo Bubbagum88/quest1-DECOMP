@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.anytimeui.bar.warning.WarningView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/warning_view"
+    android:tag="layout/anytime_bar_warning_view_0"
+    android:background="@drawable/anytime_bar_warning_section_background"
+    android:paddingTop="@dimen/anytime_bar_call_bar_active_call_bar_padding_top"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/warning_view_height"
+    android:minWidth="420dp">
+    <com.oculus.ocui.OCButton
+        android:textSize="@dimen/octypography_body1_font_size"
+        android:textColor="?attr/ocPrimaryText"
+        android:id="@+id/warning_button"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="@string/warning_view_unsupported_build_button"
+        android:layout_weight="1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+</com.oculus.panelapp.anytimeui.bar.warning.WarningView>

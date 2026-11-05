@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:id="@+id/library_background"
+    android:tag="layout/anytime_bar_library_tile_draggable_view_0"
+    android:background="@drawable/anytime_bar_library_button_background"
+    android:padding="0dp"
+    android:layout_width="@dimen/anytime_bar_view_app_tile_size"
+    android:layout_height="@dimen/anytime_bar_view_app_tile_size">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/button_icon"
+        android:tag="binding_1"
+        android:background="@drawable/anytime_bar_library_button_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="center"
+        android:tint="?attr/ocPrimaryIcon"
+        android:backgroundTint="?attr/ocSecondaryButtonBackground"/>
+</FrameLayout>
