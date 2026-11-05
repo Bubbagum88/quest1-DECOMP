@@ -1,4 +1,4 @@
-name: Build APK
+name: Build
 
 on:
   push:
@@ -16,11 +16,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Build
+      - name: Build Developer Options app
+        working-directory: apps/devoptions
         run: gradle --no-daemon :app:assembleDebug
-      - name: Name the APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk devoptions-${{ github.run_number }}.apk
+      - name: Collect APKs and pack Magisk modules
+        run: |
+          mkdir -p out
+          cp apps/devoptions/app/build/outputs/apk/debug/app-debug.apk out/devoptions-${{ github.run_number }}.apk
+          for m in fixes/*/module; do
+            fix=$(basename "$(dirname "$m")")
+            (cd "$m" && zip -r -X "$GITHUB_WORKSPACE/out/$fix.zip" .)
+          done
+          ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: devoptions-${{ github.run_number }}
-          path: devoptions-${{ github.run_number }}.apk
+          name: quest1-os-fixes-${{ github.run_number }}
+          path: out/
