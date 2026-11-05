@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.assistant.caption.CaptionView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/caption_view_root"
+    android:background="@android:color/transparent"
+    android:layout_width="@dimen/caption_min_width"
+    android:layout_height="@dimen/caption_min_height">
+    <View
+        android:background="@android:color/transparent"
+        android:layout_width="@dimen/caption_min_width"
+        android:layout_height="@dimen/caption_min_height"/>
+</com.oculus.panelapp.assistant.caption.CaptionView>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/divider"
+    android:tag="layout/anytime_bar_divider_0"
+    android:layout_width="@dimen/anytime_bar_divider_width"
+    android:layout_height="match_parent"
+    android:src="@drawable/anytime_bar_divider_drawable"/>

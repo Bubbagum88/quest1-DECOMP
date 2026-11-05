@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d app has been locked</item>
+        <item quantity="other">%1$d apps have been locked</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Lock %1$d app?</item>
+        <item quantity="other">Lock %1$d apps?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">Unlock %1$d app?</item>
+        <item quantity="other">Unlock %1$d apps?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d friend in Meta Horizon</item>
+        <item quantity="other">%1$d friends in Meta Horizon</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d pending follow request</item>
+        <item quantity="other">%1$d pending follow requests</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d follower</item>
+        <item quantity="other">%1$d followers</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">Try again in %1$d second</item>
+        <item quantity="other">Try again in %1$d seconds</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d request</item>
+        <item quantity="other">%1$d requests</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+</resources>

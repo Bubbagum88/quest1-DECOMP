@@ -1,0 +1,107 @@
+package androidx.core.content.res;
+
+import android.content.res.ColorStateList;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.util.AttributeSet;
+import android.util.TypedValue;
+import androidx.annotation.AnyRes;
+import androidx.annotation.ColorInt;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
+import androidx.annotation.StyleableRes;
+import org.xmlpull.v1.XmlPullParser;
+
+@RestrictTo
+/* loaded from: classes.dex */
+public class TypedArrayUtils {
+    public static boolean hasAttribute(@NonNull XmlPullParser xmlPullParser, @NonNull String str) {
+        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
+    }
+
+    public static float getNamedFloat(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i, float f) {
+        return !hasAttribute(xmlPullParser, str) ? f : typedArray.getFloat(i, f);
+    }
+
+    public static boolean getNamedBoolean(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i, boolean z) {
+        return !hasAttribute(xmlPullParser, str) ? z : typedArray.getBoolean(i, z);
+    }
+
+    public static int getNamedInt(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i, int i2) {
+        return !hasAttribute(xmlPullParser, str) ? i2 : typedArray.getInt(i, i2);
+    }
+
+    @ColorInt
+    public static int getNamedColor(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i, @ColorInt int i2) {
+        return !hasAttribute(xmlPullParser, str) ? i2 : typedArray.getColor(i, i2);
+    }
+
+    public static ComplexColorCompat getNamedComplexColor(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @Nullable Resources.Theme theme, @NonNull String str, @StyleableRes int i, @ColorInt int i2) {
+        if (hasAttribute(xmlPullParser, str)) {
+            TypedValue typedValue = new TypedValue();
+            typedArray.getValue(i, typedValue);
+            if (typedValue.type >= 28 && typedValue.type <= 31) {
+                return ComplexColorCompat.from(typedValue.data);
+            }
+            ComplexColorCompat complexColorCompatInflate = ComplexColorCompat.inflate(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+            if (complexColorCompatInflate != null) {
+                return complexColorCompatInflate;
+            }
+        }
+        return ComplexColorCompat.from(i2);
+    }
+
+    @Nullable
+    public static ColorStateList getNamedColorStateList(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @Nullable Resources.Theme theme, @NonNull String str, @StyleableRes int i) {
+        if (!hasAttribute(xmlPullParser, str)) {
+            return null;
+        }
+        TypedValue typedValue = new TypedValue();
+        typedArray.getValue(i, typedValue);
+        if (typedValue.type == 2) {
+            throw new UnsupportedOperationException("Failed to resolve attribute at index " + i + ": " + typedValue);
+        }
+        if (typedValue.type >= 28 && typedValue.type <= 31) {
+            return getNamedColorStateListFromInt(typedValue);
+        }
+        return ColorStateListInflaterCompat.inflate(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
+    }
+
+    @NonNull
+    private static ColorStateList getNamedColorStateListFromInt(@NonNull TypedValue typedValue) {
+        return ColorStateList.valueOf(typedValue.data);
+    }
+
+    @AnyRes
+    public static int getNamedResourceId(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i, @AnyRes int i2) {
+        return !hasAttribute(xmlPullParser, str) ? i2 : typedArray.getResourceId(i, i2);
+    }
+
+    @Nullable
+    public static String getNamedString(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, @StyleableRes int i) {
+        if (hasAttribute(xmlPullParser, str)) {
+            return typedArray.getString(i);
+        }
+        return null;
+    }
+
+    @Nullable
+    public static TypedValue peekNamedValue(@NonNull TypedArray typedArray, @NonNull XmlPullParser xmlPullParser, @NonNull String str, int i) {
+        if (hasAttribute(xmlPullParser, str)) {
+            return typedArray.peekValue(i);
+        }
+        return null;
+    }
+
+    @NonNull
+    public static TypedArray obtainAttributes(@NonNull Resources resources, @Nullable Resources.Theme theme, @NonNull AttributeSet attributeSet, @NonNull int[] iArr) {
+        if (theme == null) {
+            return resources.obtainAttributes(attributeSet, iArr);
+        }
+        return theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+    }
+
+    private TypedArrayUtils() {
+    }
+}

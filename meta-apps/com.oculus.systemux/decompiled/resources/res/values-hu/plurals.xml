@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s és még egy másik</item>
+        <item quantity="other">%1$s és még %2$d egyéb</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s és további 1 ember</item>
+        <item quantity="other">%1$s és további %2$d ember</item>
+    </plurals>
+</resources>

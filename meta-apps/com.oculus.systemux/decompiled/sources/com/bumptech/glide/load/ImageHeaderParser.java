@@ -1,0 +1,39 @@
+package com.bumptech.glide.load;
+
+import androidx.annotation.NonNull;
+import com.bumptech.glide.load.engine.bitmap_recycle.ArrayPool;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.ByteBuffer;
+
+/* loaded from: classes.dex */
+public interface ImageHeaderParser {
+    int getOrientation(@NonNull InputStream inputStream, @NonNull ArrayPool arrayPool) throws IOException;
+
+    @NonNull
+    ImageType getType(@NonNull InputStream inputStream) throws IOException;
+
+    @NonNull
+    ImageType getType(@NonNull ByteBuffer byteBuffer) throws IOException;
+
+    public enum ImageType {
+        GIF(true),
+        JPEG(false),
+        RAW(false),
+        PNG_A(true),
+        PNG(false),
+        WEBP_A(true),
+        WEBP(false),
+        UNKNOWN(false);
+
+        private final boolean hasAlpha;
+
+        ImageType(boolean z) {
+            this.hasAlpha = z;
+        }
+
+        public boolean hasAlpha() {
+            return this.hasAlpha;
+        }
+    }
+}

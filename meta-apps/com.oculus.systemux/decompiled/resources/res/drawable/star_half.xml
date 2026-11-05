@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="40dp"
+        android:width="40dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/ocIconButtonBackground"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="center"
+        android:height="24dp"
+        android:width="24dp"
+        android:drawable="@drawable/oc_icon_star_half_filled_24"/>
+</layer-list>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d personer</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">%1$d person</item>
+        <item quantity="other">%1$d personer</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d app har låsts</item>
+        <item quantity="other">%1$d appar har låsts</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">%1$d app har låsts upp</item>
+        <item quantity="other">%1$d appar har låsts upp</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="other">Det kan ta %1$d minuter eller mer att installera den här appen.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">lås %1$d app</item>
+        <item quantity="other">lås %1$d appar</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Vill du låsa %1$d app?</item>
+        <item quantity="other">Vill du låsa %1$d appar?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="other">1–%1$d personer</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="one">lås upp %1$d app</item>
+        <item quantity="other">lås upp %1$d appar</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">Vill du låsa %1$d app?</item>
+        <item quantity="other">Vill du låsa upp %1$d appar?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d vän i Meta Horizon</item>
+        <item quantity="other">%1$d vänner i Meta Horizon</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d väntande följförfrågan</item>
+        <item quantity="other">%1$d väntande följförfrågningar</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="other">%1$d följare</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s och 1 till</item>
+        <item quantity="other">%1$s och %2$d till</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s och 1 annan</item>
+        <item quantity="other">%1$s och %2$d andra</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">För %1$d dag sedan</item>
+        <item quantity="other">För %1$d dagar sedan</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="one">För %1$d timme sedan</item>
+        <item quantity="other">För %1$d timmar sedan</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">För %1$d minut sedan</item>
+        <item quantity="other">För %1$d minuter sedan</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">För %1$d vecka sedan</item>
+        <item quantity="other">För %1$d veckor sedan</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="one">Måste vara färre än %1$d siffra</item>
+        <item quantity="other">Måste vara färre än %1$d siffror</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">Pinkoden måste innehålla minst %1$d siffra</item>
+        <item quantity="other">Pinkoden måste innehålla minst %1$d siffror</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">Försök igen om %1$d sekund</item>
+        <item quantity="other">Försök igen om %1$d sekunder</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d förfrågan</item>
+        <item quantity="other">%1$d förfrågningar</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">%1$d vald</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">%1$d av %2$d app tillåts</item>
+        <item quantity="other">%1$d av %2$d appar tillåts</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d blockerad profil</item>
+        <item quantity="other">%1$d blockerade profiler</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">%1$d vald</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">Avinstallera %1$d app</item>
+        <item quantity="other">Avinstallera %1$d appar</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">Avinstallera %1$d miljö</item>
+        <item quantity="other">Avinstallera %1$d miljöer</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">Ta bort %1$d fil</item>
+        <item quantity="other">Ta bort %1$d filer</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">Ta bort %1$d bild</item>
+        <item quantity="other">Ta bort %1$d bilder</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">Ta bort %1$d okänd källa</item>
+        <item quantity="other">Ta bort %1$d okända källor</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">Ta bort %1$d video</item>
+        <item quantity="other">Ta bort %1$d videor</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="other">Upp till %1$d spelare</item>
+    </plurals>
+</resources>

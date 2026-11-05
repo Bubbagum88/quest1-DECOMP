@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:tag="layout/follow_main_view_0"
+    android:background="?attr/ocPanelBackground"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.oculus.common.follow.views.FollowTopBarView
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/follow_main_view_margin"
+        android:layout_marginStart="@dimen/follow_main_view_margin"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.oculus.ocui.OCSearchBar
+        android:id="@+id/search_bar"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/follow_component_vertical_gap"
+        android:hint="@string/follow_search_bar_hint"
+        android:layout_marginHorizontal="@dimen/follow_main_view_margin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/top_bar"/>
+    <com.oculus.ocui.OCSpinner
+        android:id="@+id/loading_spinner"
+        android:tag="binding_1"
+        android:layout_width="@dimen/follow_progress_bar_size"
+        android:layout_height="@dimen/follow_progress_bar_size"
+        android:layout_marginEnd="@dimen/follow_component_vertical_gap"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/search_bar"/>
+    <com.oculus.ocui.OCRecyclerView
+        android:id="@+id/follow_list"
+        android:tag="binding_2"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/follow_component_vertical_gap"
+        app:layoutManager="LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/search_bar"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

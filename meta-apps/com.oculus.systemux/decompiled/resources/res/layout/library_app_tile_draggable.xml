@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_view"
+    android:tag="layout/library_app_tile_draggable_0"
+    android:layout_width="@dimen/anytime_tablet_library_app_tile_width"
+    android:layout_height="@dimen/anytime_tablet_library_app_tile_height"
+    app:cardCornerRadius="?attr/ocCardBorderRadius"
+    app:cardElevation="0dp">
+    <ImageView
+        android:id="@+id/image_view"
+        android:background="@drawable/anytime_tablet_library_app_tile_fallback"
+        android:layout_width="@dimen/anytime_tablet_library_app_tile_width"
+        android:layout_height="@dimen/anytime_tablet_library_app_tile_height"/>
+</androidx.cardview.widget.CardView>

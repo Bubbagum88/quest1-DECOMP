@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:androidprv="http://schemas.android.com/apk/res-auto">
+    <com.oculus.ocui.OCTextView
+        android:textStyle="bold"
+        android:textColor="?attr/ocPrimaryText"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/main_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/ocbutton_height"
+        android:text="@string/lockscreen_draw_unlock"
+        android:layout_marginHorizontal="45dp"
+        style="@style/H2"/>
+    <com.oculus.ocui.OCTextView
+        android:textColor="?attr/ocSecondaryText"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/help_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="50dp"
+        style="@style/Body2"/>
+    <com.oculus.panelapp.androiddialog.dialogs.security.lockpatternview.OculusLockPatternView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/oculus_lock_pattern_view"
+        android:clipToPadding="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        androidprv:aspect="lock_width"
+        androidprv:errorColor="?attr/ocNegative"
+        androidprv:regularColor="?attr/ocAccent"
+        androidprv:successColor="?attr/ocAccent"
+        androidprv:unselectedColor="?attr/ocPrimaryIcon"/>
+</merge>

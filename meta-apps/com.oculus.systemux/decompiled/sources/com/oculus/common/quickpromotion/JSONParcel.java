@@ -1,0 +1,43 @@
+package com.oculus.common.quickpromotion;
+
+import android.util.Log;
+import com.oculus.common.logutilities.LoggingUtil;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/* loaded from: classes.dex */
+public abstract class JSONParcel {
+    private static final String TAG = LoggingUtil.tag(JSONParcel.class);
+
+    public abstract void setFromJSONObject(JSONObject jSONObject);
+
+    protected static final <T extends JSONParcel> ArrayList<T> convertJSONArrayToParcelList(JSONArray jSONArray, Class<T> cls) throws IllegalAccessException, InstantiationException {
+        if (jSONArray == null) {
+            Log.e(TAG, "Null array cannot be converted to parcel list");
+            return null;
+        }
+        ArrayList<T> arrayList = new ArrayList<>();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            try {
+                T tNewInstance = cls.newInstance();
+                tNewInstance.setFromJSONObject(jSONArray.optJSONObject(i));
+                arrayList.add(tNewInstance);
+            } catch (IllegalAccessException | InstantiationException unused) {
+            }
+        }
+        return arrayList;
+    }
+
+    protected static final ArrayList<String> convertJSONArrayToStringList(JSONArray jSONArray) {
+        if (jSONArray == null) {
+            Log.e(TAG, "Null array cannot be converted to string list");
+            return null;
+        }
+        ArrayList<String> arrayList = new ArrayList<>();
+        for (int i = 0; i < jSONArray.length(); i++) {
+            arrayList.add(jSONArray.optString(i));
+        }
+        return arrayList;
+    }
+}

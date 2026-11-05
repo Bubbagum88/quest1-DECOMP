@@ -1,0 +1,85 @@
+package com.oculus.common.airlink;
+
+/* loaded from: classes2.dex */
+public class R {
+
+    public static class string {
+        public static final int airlink_benchmarking_160_MHz_text = 0x7f10002c;
+        public static final int airlink_benchmarking_20_MHz_text = 0x7f10002d;
+        public static final int airlink_benchmarking_40_MHz_text = 0x7f10002e;
+        public static final int airlink_benchmarking_80_MHz_text = 0x7f10002f;
+        public static final int airlink_benchmarking_button_troubleshoot = 0x7f100030;
+        public static final int airlink_benchmarking_connected_text = 0x7f100032;
+        public static final int airlink_benchmarking_connection_quality_excellent_text = 0x7f100033;
+        public static final int airlink_benchmarking_connection_quality_fair_text = 0x7f100034;
+        public static final int airlink_benchmarking_connection_quality_poor_text = 0x7f100035;
+        public static final int airlink_benchmarking_connection_quality_text = 0x7f100036;
+        public static final int airlink_benchmarking_network_band_2_4_GHz_text = 0x7f100039;
+        public static final int airlink_benchmarking_network_band_3_65_GHz_text = 0x7f10003a;
+        public static final int airlink_benchmarking_network_band_4_9_GHz_text = 0x7f10003b;
+        public static final int airlink_benchmarking_network_band_5_GHz_text = 0x7f10003c;
+        public static final int airlink_benchmarking_network_band_60_GHz_text = 0x7f10003d;
+        public static final int airlink_benchmarking_network_band_6_GHz_text = 0x7f10003e;
+        public static final int airlink_benchmarking_network_band_900_MHz_text = 0x7f10003f;
+        public static final int airlink_benchmarking_none_text = 0x7f100041;
+        public static final int airlink_benchmarking_rssi_quality_bad_text = 0x7f100043;
+        public static final int airlink_benchmarking_rssi_quality_fair_text = 0x7f100044;
+        public static final int airlink_benchmarking_rssi_quality_good_text = 0x7f100045;
+        public static final int airlink_benchmarking_unknown_text = 0x7f100048;
+        public static final int oculus_airlink_ari_device_name_text = 0x7f1003ee;
+        public static final int oculus_airlink_no_wifi_dialog_body = 0x7f1003ef;
+        public static final int oculus_airlink_no_wifi_dialog_cancel_button = 0x7f1003f0;
+        public static final int oculus_airlink_no_wifi_dialog_title = 0x7f1003f1;
+        public static final int oculus_airlink_no_wifi_dialog_wifi_settings_button = 0x7f1003f2;
+        public static final int oculus_airlink_pairing_dialog_available_computers_item_connected = 0x7f1003f3;
+        public static final int oculus_airlink_pairing_dialog_available_computers_item_disconnected = 0x7f1003f4;
+        public static final int oculus_airlink_pairing_dialog_available_computers_title = 0x7f1003f5;
+        public static final int oculus_airlink_pairing_dialog_button_close = 0x7f1003f6;
+        public static final int oculus_airlink_pairing_dialog_button_launch = 0x7f1003f7;
+        public static final int oculus_airlink_pairing_dialog_button_open_wifi = 0x7f1003f8;
+        public static final int oculus_airlink_pairing_dialog_button_pair = 0x7f1003f9;
+        public static final int oculus_airlink_pairing_dialog_confirm_pairing_code_body = 0x7f1003fa;
+        public static final int oculus_airlink_pairing_dialog_confirm_pairing_code_cancel = 0x7f1003fb;
+        public static final int oculus_airlink_pairing_dialog_confirm_pairing_code_continue = 0x7f1003fc;
+        public static final int oculus_airlink_pairing_dialog_confirm_pairing_code_title = 0x7f1003fd;
+        public static final int oculus_airlink_pairing_dialog_error_button_ok = 0x7f1003fe;
+        public static final int oculus_airlink_pairing_dialog_error_canceled_on_hmd_message = 0x7f1003ff;
+        public static final int oculus_airlink_pairing_dialog_error_canceled_on_hmd_title = 0x7f100400;
+        public static final int oculus_airlink_pairing_dialog_error_connection_failed_message = 0x7f100401;
+        public static final int oculus_airlink_pairing_dialog_error_connection_failed_title = 0x7f100402;
+        public static final int oculus_airlink_pairing_dialog_error_failed_to_start_message = 0x7f100403;
+        public static final int oculus_airlink_pairing_dialog_error_failed_to_start_title = 0x7f100404;
+        public static final int oculus_airlink_pairing_dialog_error_incompatible_gpu_message = 0x7f100405;
+        public static final int oculus_airlink_pairing_dialog_error_incompatible_gpu_title = 0x7f100406;
+        public static final int oculus_airlink_pairing_dialog_error_invalid_certificate_message = 0x7f100407;
+        public static final int oculus_airlink_pairing_dialog_error_invalid_certificate_title = 0x7f100408;
+        public static final int oculus_airlink_pairing_dialog_error_outdated_gpu_driver_message = 0x7f100409;
+        public static final int oculus_airlink_pairing_dialog_error_outdated_gpu_driver_title = 0x7f10040a;
+        public static final int oculus_airlink_pairing_dialog_error_pairing_unknown_message = 0x7f10040b;
+        public static final int oculus_airlink_pairing_dialog_error_pairing_unknown_title = 0x7f10040c;
+        public static final int oculus_airlink_pairing_dialog_error_rejected_message = 0x7f10040d;
+        public static final int oculus_airlink_pairing_dialog_error_rejected_title = 0x7f10040e;
+        public static final int oculus_airlink_pairing_dialog_error_timed_out_message = 0x7f10040f;
+        public static final int oculus_airlink_pairing_dialog_error_timed_out_title = 0x7f100410;
+        public static final int oculus_airlink_pairing_dialog_error_unable_to_connect_message = 0x7f100411;
+        public static final int oculus_airlink_pairing_dialog_error_unable_to_connect_title = 0x7f100412;
+        public static final int oculus_airlink_pairing_dialog_error_unknown_message = 0x7f100413;
+        public static final int oculus_airlink_pairing_dialog_error_unknown_title = 0x7f100414;
+        public static final int oculus_airlink_pairing_dialog_searching_description_line1 = 0x7f100415;
+        public static final int oculus_airlink_pairing_dialog_searching_description_line2 = 0x7f100416;
+        public static final int oculus_airlink_pairing_dialog_searching_description_line3 = 0x7f100417;
+        public static final int oculus_airlink_pairing_dialog_searching_title = 0x7f100418;
+        public static final int oculus_airlink_pairing_dialog_title = 0x7f100419;
+        public static final int oculus_airlink_unsecure_networks_warning_dialog_accept_button = 0x7f10041a;
+        public static final int oculus_airlink_unsecure_networks_warning_dialog_body1 = 0x7f10041b;
+        public static final int oculus_airlink_unsecure_networks_warning_dialog_cancel_button = 0x7f10041c;
+        public static final int oculus_airlink_unsecure_networks_warning_dialog_title = 0x7f10041d;
+        public static final int oculus_link_button_cta = 0x7f10043a;
+        public static final int quest_link_dialog_title = 0x7f1004d7;
+        public static final int quest_link_empty_cable_device_information_text = 0x7f1004e8;
+        public static final int quest_link_empty_device_information_text = 0x7f1004e9;
+        public static final int quest_link_no_wifi_information_text = 0x7f1004ea;
+        public static final int quest_link_use_airlink_switch_label = 0x7f1004eb;
+        public static final int quest_link_use_airlink_switch_text = 0x7f1004ec;
+    }
+}

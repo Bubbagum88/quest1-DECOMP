@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/footer_view"
+    android:tag="layout/list_template_footer_view_0"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/list_footer_base_height"/>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/list_template_title_view_0"
+    android:paddingTop="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/list_title_height"
+    android:paddingStart="16dp">
+    <com.oculus.ocui.OCTextView
+        android:textStyle="bold"
+        android:id="@+id/list_template_title"
+        android:tag="binding_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/H3"/>
+</LinearLayout>

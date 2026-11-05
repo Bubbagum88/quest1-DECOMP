@@ -1,0 +1,9 @@
+{
+  "FetchFRLLinkedSSOToken": {
+    "operation_name": "FetchFRLLinkedSSOToken",
+    "operation_name_hash": "3184985307",
+    "operation_text_hash": "15057025453532054550",
+    "client_doc_id": "318498530715057025453532054550",
+    "schema": "frl"
+  }
+}

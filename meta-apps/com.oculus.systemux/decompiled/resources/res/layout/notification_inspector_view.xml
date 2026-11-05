@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.notificationinspector.NotificationInspectorView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/notification_inspector_view"
+    android:tag="layout/notification_inspector_view_0"
+    android:background="@drawable/ocpanel_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="32dp"
+    android:paddingVertical="28dp">
+    <com.oculus.ocui.OCBackButton
+        android:id="@+id/back_button"
+        android:layout_width="36dp"
+        android:layout_height="36dp"/>
+    <com.oculus.ocui.OCTextView
+        android:textStyle="bold"
+        android:id="@+id/title"
+        android:paddingLeft="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/notifications_inspect"
+        app:layout_constraintLeft_toRightOf="@+id/back_button"
+        style="@style/H3"/>
+    <ImageView
+        android:id="@+id/loading_error_image"
+        android:tag="binding_1"
+        android:layout_width="184dp"
+        android:layout_height="104dp"
+        android:src="@drawable/error_empty_state"
+        app:layout_constraintBottom_toTopOf="@+id/loading_error_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+    <com.oculus.ocui.OCTextView
+        android:textSize="@dimen/octypography_body1_font_size"
+        android:textStyle="bold"
+        android:textColor="?attr/ocPrimaryText"
+        android:id="@+id/loading_error_title"
+        android:tag="binding_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/profile_error_title"
+        app:layout_constraintBottom_toTopOf="@+id/loading_error_subtitle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/loading_error_image"/>
+    <com.oculus.ocui.OCTextView
+        android:textSize="@dimen/octypography_body1_font_size"
+        android:textColor="?attr/ocPrimaryText"
+        android:id="@+id/loading_error_subtitle"
+        android:tag="binding_3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/profile_error_subtitle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/loading_error_title"/>
+    <com.oculus.ocui.OCSpinner
+        android:id="@+id/loading_spinner"
+        android:tag="binding_4"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.oculus.ocui.OCScrollView
+        android:scrollbarStyle="insideOverlay"
+        android:id="@+id/viewScroll"
+        android:tag="binding_5"
+        android:paddingTop="20dp"
+        android:scrollbars="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:paddingHorizontal="15dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/back_button">
+        <LinearLayout
+            android:orientation="vertical"
+            android:id="@+id/infoLayout"
+            android:tag="binding_6"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.oculus.ocui.OCTextView
+                android:textStyle="bold"
+                android:paddingBottom="@dimen/notification_inspector_title_padding_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notification_inspector_oncall"
+                style="@style/H3"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <View
+                android:layout_marginBottom="@dimen/notification_inspector_item_margin_bottom"
+                style="@style/HorizontalDivider"/>
+            <com.oculus.ocui.OCTextView
+                android:textStyle="bold"
+                android:paddingBottom="@dimen/notification_inspector_title_padding_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notification_inspector_metadata"
+                style="@style/H3"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <View
+                android:layout_marginBottom="@dimen/notification_inspector_item_margin_bottom"
+                style="@style/HorizontalDivider"/>
+            <com.oculus.ocui.OCTextView
+                android:textStyle="bold"
+                android:paddingBottom="@dimen/notification_inspector_title_padding_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/notification_inspector_contents"
+                style="@style/H3"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+            <include layout="@layout/notification_inspector_item"/>
+        </LinearLayout>
+    </com.oculus.ocui.OCScrollView>
+</com.oculus.panelapp.notificationinspector.NotificationInspectorView>

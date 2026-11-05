@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="@dimen/social_tablet_facepile_active_badge_size"
+        android:width="@dimen/social_tablet_facepile_active_badge_size">
+        <shape android:shape="oval">
+            <solid android:color="?attr/ocPositive"/>
+        </shape>
+    </item>
+</layer-list>

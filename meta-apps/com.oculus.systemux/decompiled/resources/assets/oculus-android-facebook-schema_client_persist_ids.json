@@ -1,0 +1,16 @@
+{
+  "FBCloudGamingNegotiateSDP": {
+    "operation_name": "FBCloudGamingNegotiateSDP",
+    "operation_name_hash": "3922241424",
+    "operation_text_hash": "18339745462144408842",
+    "client_doc_id": "392224142418339745462144408842",
+    "schema": "facebook"
+  },
+  "FBCloudGamingSpeedTestTarget": {
+    "operation_name": "FBCloudGamingSpeedTestTarget",
+    "operation_name_hash": "2240692560",
+    "operation_text_hash": "4116249445490126792",
+    "client_doc_id": "22406925604116249445490126792",
+    "schema": "facebook"
+  }
+}

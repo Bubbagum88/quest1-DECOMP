@@ -1,0 +1,24 @@
+package androidx.room;
+
+import androidx.annotation.RequiresApi;
+import androidx.room.FtsOptions;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+
+@Target({ElementType.TYPE})
+@RequiresApi(16)
+@Retention(RetentionPolicy.CLASS)
+/* loaded from: classes.dex */
+public @interface Fts4 {
+    Class<?> contentEntity() default Object.class;
+
+    String languageId() default "";
+
+    FtsOptions.MatchInfo matchInfo() default FtsOptions.MatchInfo.FTS4;
+
+    FtsOptions.Order order() default FtsOptions.Order.ASC;
+
+    String tokenizer() default "simple";
+}

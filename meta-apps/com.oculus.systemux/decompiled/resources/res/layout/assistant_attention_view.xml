@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.assistant.attentionui.AssistantAttentionView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_gravity="bottom"
+    android:id="@+id/assistant_attention_view_root"
+    android:background="@android:color/transparent"
+    android:layout_width="@dimen/attention_system_width"
+    android:layout_height="@dimen/attention_system_height"
+    android:animateLayoutChanges="true">
+    <FrameLayout
+        android:layout_gravity="bottom"
+        android:id="@+id/size_container"
+        android:background="@android:color/transparent"
+        android:layout_width="420dp"
+        android:layout_height="@dimen/attention_system_max_height_v1"/>
+</com.oculus.panelapp.assistant.attentionui.AssistantAttentionView>

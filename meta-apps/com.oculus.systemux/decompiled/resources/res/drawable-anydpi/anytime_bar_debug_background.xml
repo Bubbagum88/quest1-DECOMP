@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="?attr/ocPanelBorderRadius"
+                android:bottomLeftRadius="?attr/ocPanelBorderRadius"/>
+            <solid android:color="?attr/ocPanelBackground"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:topLeftRadius="?attr/ocPanelBorderRadius"
+                android:bottomLeftRadius="?attr/ocPanelBorderRadius"/>
+            <solid android:color="?attr/ocPanelSideNavBackground"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,8 +1,16 @@
-# Quest 1 OS fixes
+# Quest 1 OS modding
 
-Fixes for a rooted Oculus Quest 1 (Android 10, Meta build
-`user-49845030443200410`, Magisk), each with the scripts that apply and undo
-it, collected so an OS patcher can be built from them later.
+Everything for modding a rooted Oculus Quest 1's OS (Android 10, Meta build
+`user-49845030443200410`, Magisk), working toward an OS patcher:
+
+- `fixes/`: each fix with the scripts that apply and undo it.
+- `meta-apps/`: Meta's system apps, one folder each, decompiled, with notes on
+  their hidden panels and feature flags. Private: the decompiled code is
+  Meta's.
+- `apps/`: our own helper apps.
+- `tools/`: `pull-apks.ps1` (copy apps off the headset into `work\apks`) and
+  `decompile.ps1` (jadx into `meta-apps\<package>\decompiled`). `work/` is
+  local only.
 
 Every fix has its own folder under `fixes/` with:
 
@@ -12,7 +20,6 @@ Every fix has its own folder under `fixes/` with:
   folder. They take `-Adb` (default `.\adb.exe`) and `-Device` (default
   `192.168.1.95:5555`) and check their own result.
 
-Small helper apps live under `apps/`.
 
 ## Fixes
 

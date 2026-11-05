@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="48dp"
+        android:width="48dp">
+        <color android:color="@color/oc_black"/>
+    </item>
+    <item
+        android:gravity="center"
+        android:height="27dp"
+        android:width="27dp"
+        android:drawable="@drawable/vector_ic_bubble"/>
+    <item
+        android:gravity="center"
+        android:height="9dp"
+        android:width="16.5dp"
+        android:drawable="@drawable/vector_ic_bolt"/>
+</layer-list>

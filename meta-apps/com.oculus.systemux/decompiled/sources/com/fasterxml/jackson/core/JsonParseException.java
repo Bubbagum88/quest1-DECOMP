@@ -1,0 +1,10 @@
+package com.fasterxml.jackson.core;
+
+/* loaded from: classes.dex */
+public class JsonParseException extends JsonProcessingException {
+    static final long serialVersionUID = 123;
+
+    public JsonParseException(String str, JsonLocation jsonLocation) {
+        super(str, jsonLocation);
+    }
+}

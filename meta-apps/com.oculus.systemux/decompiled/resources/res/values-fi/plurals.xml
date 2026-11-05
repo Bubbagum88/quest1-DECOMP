@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">%1$d ihminen</item>
+        <item quantity="other">%1$d henkilöä</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">%1$d ihminen</item>
+        <item quantity="other">%1$d henkilöä</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d sovellus on lukittu</item>
+        <item quantity="other">%1$d sovellusta on lukittu</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="other">%1$d sovelluksen lukitus on avattu</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="one">Tämän sovelluksen asennuksen viimeistelemiseen voi mennä %1$d minuutti tai enemmän.</item>
+        <item quantity="other">Tämän sovelluksen asennuksen viimeistelemiseen voi mennä %1$d minuuttia tai enemmän.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">Lukitse %1$d sovellus</item>
+        <item quantity="other">Lukitse %1$d sovellusta</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Lukitaanko %1$d sovellus?</item>
+        <item quantity="other">Lukitaanko %1$d sovellusta?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="other">1-%1$d ihmistä</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="other">Avaa %1$d sovelluksen lukitus</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="other">Avataanko %1$d sovelluksen lukitus?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d kaveri Meta Horizonissa</item>
+        <item quantity="other">%1$d kaveria Meta Horizonissa</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d odottava seuraamispyyntö</item>
+        <item quantity="other">%1$d odottavaa seuraamispyyntöä</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d seuraaja</item>
+        <item quantity="other">%1$d seuraajaa</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s ja 1 muu</item>
+        <item quantity="other">%1$s ja %2$d muuta</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s ja 1 muu</item>
+        <item quantity="other">%1$s ja %2$d muuta</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">%1$d päivä sitten</item>
+        <item quantity="other">%1$d päivää sitten</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="one">%1$d tunti sitten</item>
+        <item quantity="other">%1$d tuntia sitten</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">%1$d minuutti sitten</item>
+        <item quantity="other">%1$d minuuttia sitten</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">%1$d viikko sitten</item>
+        <item quantity="other">%1$d viikkoa sitten</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="one">On oltava alle %1$d numero</item>
+        <item quantity="other">On oltava alle %1$d numeroa</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">PIN-koodissa on oltava ainakin %1$d numero</item>
+        <item quantity="other">PIN-koodissa on oltava ainakin %1$d numeroa</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="other">Yritä uudelleen %1$d sekunnin kuluttua</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d pyyntö</item>
+        <item quantity="other">%1$d pyyntöä</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="other">%1$d valittu</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">%1$d / %2$d sallittu sovellus</item>
+        <item quantity="other">%1$d / %2$d sallittua sovellusta</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d profiili estettiin</item>
+        <item quantity="other">%1$d profiilia estettiin</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="other">%1$d valittu</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">Poista %1$d sovellus</item>
+        <item quantity="other">Poista %1$d sovellusta</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="one">Poista %1$d ympäristö</item>
+        <item quantity="other">Poista %1$d ympäristöä</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">Poista %1$d tiedosto</item>
+        <item quantity="other">Poista %1$d tiedostoa</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">Poista %1$d kuva</item>
+        <item quantity="other">Poista %1$d kuvaa</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">Poista %1$d tuntematon lähde</item>
+        <item quantity="other">Poista %1$d tuntematonta lähdettä</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">Poista %1$d video</item>
+        <item quantity="other">Poista %1$d videota</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">Enintään %1$d pelaaja</item>
+        <item quantity="other">Enintään %1$d pelaajaa</item>
+    </plurals>
+</resources>

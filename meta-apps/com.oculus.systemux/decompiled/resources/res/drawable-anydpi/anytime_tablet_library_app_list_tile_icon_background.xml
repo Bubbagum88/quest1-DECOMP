@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size
+                android:height="@dimen/anytime_tablet_library_app_list_tile_image_size"
+                android:width="@dimen/anytime_tablet_library_app_list_tile_image_size"/>
+            <solid android:color="?attr/ocCardBackground"/>
+            <corners android:radius="?attr/ocAppTileBorderRadius"/>
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="anytime_bar_active_call_bar_messenger_mic_switcher_use_call_audio_tooltip_subtitle">
+        <item quantity="one">%1$d člověk</item>
+        <item quantity="few">%1$d lidé</item>
+        <item quantity="other">%1$d lidí</item>
+    </plurals>
+    <plurals name="anytime_bar_active_call_bar_party_button_tooltip_subtitle">
+        <item quantity="one">%1$d člověk</item>
+        <item quantity="few">%1$d lidé</item>
+        <item quantity="other">%1$d lidí</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_locked_toast_description">
+        <item quantity="one">%1$d aplikace byla odemknuta</item>
+        <item quantity="few">%1$d aplikace byly odemknuty</item>
+        <item quantity="other">%1$d aplikací bylo odemknuto</item>
+    </plurals>
+    <plurals name="anytime_library_app_multiple_unlocked_toast_description">
+        <item quantity="one">%1$d aplikace byla zamknuta</item>
+        <item quantity="few">%1$d aplikace byly zamknuty</item>
+        <item quantity="other">%1$d aplikací bylo zamknuto</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_install_warning_tooltip">
+        <item quantity="one">Může %1$d minutu nebo i déle trvat, než se tao aplikace doinstaluje.</item>
+        <item quantity="few">Může %1$d minuty nebo i déle trvat, než se tao aplikace doinstaluje.</item>
+        <item quantity="other">Může %1$d minut nebo i déle trvat, než se tao aplikace doinstaluje.</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_description">
+        <item quantity="one">zamknout %1$d aplikaci</item>
+        <item quantity="few">zamknout %1$d aplikace</item>
+        <item quantity="other">zamknout %1$d aplikací</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_lock_bulk_action_title">
+        <item quantity="one">Zamknout %1$d aplikaci?</item>
+        <item quantity="few">Zamknout %1$d aplikace?</item>
+        <item quantity="other">Zamknout %1$d aplikací?</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_tile_subtitle_supports_players">
+        <item quantity="one">1–%1$d člověk</item>
+        <item quantity="few">1–%1$d lidé</item>
+        <item quantity="other">1–%1$d lidí</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_description">
+        <item quantity="one">odemknout %1$d aplikaci</item>
+        <item quantity="few">odemknout %1$d aplikace</item>
+        <item quantity="other">odemknout %1$d aplikací</item>
+    </plurals>
+    <plurals name="anytime_tablet_library_app_unlock_bulk_action_title">
+        <item quantity="one">Odemknout %1$d aplikaci?</item>
+        <item quantity="few">Odemknout %1$d aplikace?</item>
+        <item quantity="other">Odemknout %1$d aplikací?</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_oculus_friend_count">
+        <item quantity="one">%1$d přítel v Meta Horizonu</item>
+        <item quantity="few">%1$d přátelé v Meta Horizonu</item>
+        <item quantity="other">%1$d přátel v Meta Horizonu</item>
+    </plurals>
+    <plurals name="anytime_tablet_profile_pending_follow_request_confirm_title">
+        <item quantity="one">%1$d nevyřízená žádost o povolení sledování</item>
+        <item quantity="few">%1$d nevyřízené žádosti o povolení sledování</item>
+        <item quantity="other">%1$d nevyřízených žádostí o povolení sledování</item>
+    </plurals>
+    <plurals name="follower_view_pill_title">
+        <item quantity="one">%1$d sledující</item>
+        <item quantity="few">%1$d sledující</item>
+        <item quantity="other">%1$d sledujících</item>
+    </plurals>
+    <plurals name="i18n_list_joiner_and_n_others">
+        <item quantity="one">%1$s a 1 další</item>
+        <item quantity="other">%1$s a další (%2$d)</item>
+    </plurals>
+    <plurals name="i18n_list_of_people_joiner_and_n_others">
+        <item quantity="one">%1$s a %2$d další</item>
+        <item quantity="few">%1$s a %2$d další</item>
+        <item quantity="other">%1$s a %2$d dalších</item>
+    </plurals>
+    <plurals name="last_played_with_time_days">
+        <item quantity="one">před %1$d dnem</item>
+        <item quantity="other">před %1$d dny</item>
+    </plurals>
+    <plurals name="last_played_with_time_hours">
+        <item quantity="one">před %1$d hodinou</item>
+        <item quantity="other">před %1$d hodinami</item>
+    </plurals>
+    <plurals name="last_played_with_time_minutes">
+        <item quantity="one">před %1$d minutou</item>
+        <item quantity="other">před %1$d minutami</item>
+    </plurals>
+    <plurals name="last_played_with_time_weeks">
+        <item quantity="one">před %1$d týdnem</item>
+        <item quantity="other">před %1$d týdny</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_long">
+        <item quantity="other">Musí se skládat z méně než %1$d číslic</item>
+    </plurals>
+    <plurals name="lockpassword_pin_too_short">
+        <item quantity="one">PIN se musí skládat alespoň z %1$d číslice</item>
+        <item quantity="few">PIN se musí skládat alespoň ze %1$d číslic</item>
+        <item quantity="other">PIN se musí skládat alespoň z %1$d číslic</item>
+    </plurals>
+    <plurals name="lockscreen_try_countdown">
+        <item quantity="one">Zkuste to znovu za %1$d sekundu</item>
+        <item quantity="few">Zkuste to znovu za %1$d sekundy</item>
+        <item quantity="other">Zkuste to znovu za %1$d sekund</item>
+    </plurals>
+    <plurals name="request_view_pill_title">
+        <item quantity="one">%1$d žádost</item>
+        <item quantity="few">%1$d žádosti</item>
+        <item quantity="other">%1$d žádostí</item>
+    </plurals>
+    <plurals name="settings_apps_lock_selected_items_text">
+        <item quantity="one">%1$d vybrána</item>
+        <item quantity="few">%1$d vybrány</item>
+        <item quantity="other">%1$d vybráno</item>
+    </plurals>
+    <plurals name="settings_permissions_apps_granted_subtitle">
+        <item quantity="one">Povolena %1$d aplikace z %2$d</item>
+        <item quantity="few">Povoleny %1$d aplikace z %2$d</item>
+        <item quantity="other">Povoleno %1$d aplikací z %2$d</item>
+    </plurals>
+    <plurals name="settings_privacy_unblock_users_subtitle">
+        <item quantity="one">%1$d profil blokován</item>
+        <item quantity="few">%1$d profily blokovány</item>
+        <item quantity="other">%1$d profilů blokováno</item>
+    </plurals>
+    <plurals name="settings_storage_selected_items_text">
+        <item quantity="one">%1$d vybrána</item>
+        <item quantity="few">%1$d vybrány</item>
+        <item quantity="other">%1$d vybráno</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_apps_title">
+        <item quantity="one">Odinstalovat %1$d aplikaci</item>
+        <item quantity="few">Odinstalovat %1$d aplikace</item>
+        <item quantity="other">Odinstalovat %1$d aplikací</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_environments_title">
+        <item quantity="other">Odinstalovat %1$d prostředí</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_files_title">
+        <item quantity="one">Odstranit %1$d soubor</item>
+        <item quantity="few">Odstranit %1$d soubory</item>
+        <item quantity="other">Odstranit %1$d souborů</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_images_title">
+        <item quantity="one">Odstranit %1$d obrázek</item>
+        <item quantity="few">Odstranit %1$d obrázky</item>
+        <item quantity="other">Odstranit %1$d obrázků</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_unknown_sources_title">
+        <item quantity="one">Odstranit %1$d neznámý zdroj</item>
+        <item quantity="few">Odstranit %1$d neznámé zdroje</item>
+        <item quantity="other">Odstranit %1$d neznámých zdrojů</item>
+    </plurals>
+    <plurals name="settings_storage_uninstall_dialog_multiple_videos_title">
+        <item quantity="one">Odstranit %1$d video</item>
+        <item quantity="few">Odstranit %1$d videa</item>
+        <item quantity="other">Odstranit %1$d videí</item>
+    </plurals>
+    <plurals name="subdestination_max_users">
+        <item quantity="one">Až %1$d hráč</item>
+        <item quantity="few">Až %1$d hráči</item>
+        <item quantity="other">Až %1$d hráčů</item>
+    </plurals>
+</resources>

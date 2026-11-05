@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/settings_privacy_activity_status_preview_app_tile_0"
+    android:layout_width="@dimen/settings_privacy_tile_size"
+    android:layout_height="@dimen/settings_privacy_tile_size">
+    <ImageView
+        android:id="@+id/appImage"
+        android:layout_width="@dimen/settings_privacy_app_size"
+        android:layout_height="@dimen/settings_privacy_app_size"/>
+    <ImageView
+        android:layout_gravity="bottom|right"
+        android:id="@+id/profileBadge"
+        android:layout_width="@dimen/settings_privacy_badge_size"
+        android:layout_height="@dimen/settings_privacy_badge_size"/>
+</FrameLayout>

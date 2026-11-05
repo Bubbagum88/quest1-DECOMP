@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.flexbox.FlexboxLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/category"
+    android:tag="layout/settings_storage_category_item_0"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/octypography_body2_line_height"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="12dp"
+    android:layout_marginStart="24dp"
+    android:layout_marginEnd="24dp"
+    app:alignItems="center"
+    app:flexDirection="row"
+    app:flexWrap="wrap"/>
