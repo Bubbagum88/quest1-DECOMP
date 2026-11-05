@@ -20,8 +20,9 @@ public class LaunchActivity extends Activity {
         super.onCreate(savedInstanceState);
         Intent intent = new Intent(Intent.ACTION_MAIN);
         intent.setClassName(SETTINGS, PAGE);
-        // A fresh task, so an old Settings panel left open is not just brought back.
-        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        // Always a new task: reusing an old Settings task whose panel is in the
+        // background starts the page there, where the shell never shows it.
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
         try {
             startActivity(intent);
             Log.i(TAG, "Opened " + SETTINGS + "/" + PAGE);
