@@ -47,4 +47,4 @@ powershell -ExecutionPolicy Bypass -File "<project-folder>\quest1-REWORKED\fixes
 ## Builds
 
 GitHub Actions builds the apps and packs every Magisk module into a zip on
-each push (Actions tab, artifact `quest1-quest1-REWORKED-N`).
+each push (Actions tab, artifact `quest1-REWORKED-N`).
