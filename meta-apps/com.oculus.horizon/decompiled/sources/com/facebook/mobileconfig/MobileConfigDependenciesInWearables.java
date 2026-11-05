@@ -1,0 +1,28 @@
+package com.facebook.mobileconfig;
+
+import android.content.res.AssetManager;
+import com.facebook.common.jniexecutors.AndroidAsyncExecutorFactory;
+import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.jni.HybridData;
+import com.facebook.proguard.annotations.DoNotStrip;
+import com.facebook.tigon.iface.TigonServiceHolder;
+import java.util.Map;
+import javax.annotation.Nullable;
+import kotlin.C05650kE;
+
+@DoNotStrip
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes2.dex */
+public class MobileConfigDependenciesInWearables {
+
+    @DoNotStrip
+    public final HybridData mHybridData;
+
+    private native MobileConfigManagerHolderImpl createManagerInternal(String str, String str2, String str3, String str4, String str5, @Nullable AssetManager assetManager, boolean z, @Nullable MobileConfigManagerParamsHolder mobileConfigManagerParamsHolder, Map<String, String> map);
+
+    public static native HybridData initHybrid(@Nullable AndroidAsyncExecutorFactory androidAsyncExecutorFactory, @Nullable TigonServiceHolder tigonServiceHolder, boolean z, @Nullable MobileConfigCxxLogger mobileConfigCxxLogger);
+
+    static {
+        C05650kE.A02("mobileconfig-jni");
+    }
+}

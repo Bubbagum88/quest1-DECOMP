@@ -1,0 +1,13 @@
+package com.oculus.legacygraphql.methods.model;
+
+import com.google.common.collect.ImmutableList;
+import javax.annotation.Nullable;
+
+/* loaded from: classes2.dex */
+public class CurrentPrivacyState {
+    public final IdentityInSearchPrivacyState identityInSearchState;
+
+    @Nullable
+    public final ImmutableList<String> includedUsers;
+    public final PrivacyState state;
+}

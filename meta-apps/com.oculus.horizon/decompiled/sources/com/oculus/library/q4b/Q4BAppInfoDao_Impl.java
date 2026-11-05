@@ -1,0 +1,21 @@
+package com.oculus.library.q4b;
+
+import kotlin.AnonymousClass253;
+import kotlin.AnonymousClass295;
+import kotlin.C23o;
+
+/* loaded from: classes2.dex */
+public final class Q4BAppInfoDao_Impl implements Q4BAppInfoDao {
+    public final ConfigHeaderConverter __configHeaderConverter = new ConfigHeaderConverter();
+    public final AnonymousClass295 __db;
+    public final C23o<Q4BAppInfo> __insertionAdapterOfQ4BAppInfo;
+    public final AnonymousClass253 __preparedStmtOfDropAllApps;
+
+    public Q4BAppInfoDao_Impl(AnonymousClass295 anonymousClass295) {
+        this.__db = anonymousClass295;
+        this.__insertionAdapterOfQ4BAppInfo = new C23o<Q4BAppInfo>(anonymousClass295) { // from class: com.oculus.library.q4b.Q4BAppInfoDao_Impl.1
+        };
+        this.__preparedStmtOfDropAllApps = new AnonymousClass253(anonymousClass295) { // from class: com.oculus.library.q4b.Q4BAppInfoDao_Impl.2
+        };
+    }
+}

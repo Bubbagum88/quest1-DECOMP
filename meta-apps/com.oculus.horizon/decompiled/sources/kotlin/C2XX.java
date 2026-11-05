@@ -1,0 +1,17 @@
+package kotlin;
+
+import java.io.Serializable;
+import java.lang.reflect.Constructor;
+
+/* renamed from: X.2XX, reason: invalid class name */
+/* loaded from: classes2.dex */
+public final class C2XX implements Serializable {
+    public static final long serialVersionUID = 1;
+    public Class<?>[] args;
+    public Class<?> clazz;
+
+    public C2XX(Constructor<?> constructor) {
+        this.clazz = constructor.getDeclaringClass();
+        this.args = constructor.getParameterTypes();
+    }
+}

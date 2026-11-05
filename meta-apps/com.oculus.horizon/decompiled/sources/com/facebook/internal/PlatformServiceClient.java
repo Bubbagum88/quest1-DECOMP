@@ -1,0 +1,120 @@
+package com.facebook.internal;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Message;
+import android.os.Messenger;
+import android.os.RemoteException;
+import kotlin.AnonymousClass000;
+
+/* loaded from: classes2.dex */
+public abstract class PlatformServiceClient implements ServiceConnection {
+    public final String applicationId;
+    public final Context context;
+    public final Handler handler;
+    public CompletedListener listener;
+    public final int protocolVersion;
+    public int replyMessage;
+    public int requestMessage;
+    public boolean running;
+    public Messenger sender;
+
+    public interface CompletedListener {
+        void completed(Bundle bundle);
+    }
+
+    public void cancel() {
+        this.running = false;
+    }
+
+    @Override // android.content.ServiceConnection
+    public void onServiceDisconnected(ComponentName componentName) {
+        this.sender = null;
+        try {
+            this.context.unbindService(this);
+        } catch (IllegalArgumentException unused) {
+        }
+        callback(null);
+    }
+
+    public abstract void populateRequestBundle(Bundle bundle);
+
+    private void callback(Bundle bundle) {
+        if (this.running) {
+            this.running = false;
+            CompletedListener completedListener = this.listener;
+            if (completedListener != null) {
+                completedListener.completed(bundle);
+            }
+        }
+    }
+
+    public void handleMessage(Message message) {
+        if (message.what == this.replyMessage) {
+            Bundle data = message.getData();
+            if (data.getString(NativeProtocol.STATUS_ERROR_TYPE) != null) {
+                data = null;
+            }
+            callback(data);
+            this.context.unbindService(this);
+        }
+    }
+
+    @Override // android.content.ServiceConnection
+    public void onServiceConnected(ComponentName componentName, IBinder iBinder) throws RemoteException {
+        this.sender = new Messenger(iBinder);
+        sendMessage();
+    }
+
+    public boolean start() {
+        Intent intentCreatePlatformServiceIntent;
+        if (this.running || NativeProtocol.getLatestAvailableProtocolVersionForService(this.protocolVersion) == -1 || (intentCreatePlatformServiceIntent = NativeProtocol.createPlatformServiceIntent(this.context)) == null) {
+            return false;
+        }
+        this.running = true;
+        this.context.bindService(intentCreatePlatformServiceIntent, this, 1);
+        return true;
+    }
+
+    public PlatformServiceClient(Context context, int i, int i2, int i3, String str) {
+        Context applicationContext = context.getApplicationContext();
+        this.context = applicationContext != null ? applicationContext : context;
+        this.requestMessage = i;
+        this.replyMessage = i2;
+        this.applicationId = str;
+        this.protocolVersion = i3;
+        this.handler = new Handler() { // from class: com.facebook.internal.PlatformServiceClient.1
+            @Override // android.os.Handler
+            public void handleMessage(Message message) {
+                PlatformServiceClient.this.handleMessage(message);
+            }
+        };
+    }
+
+    private void sendMessage() throws RemoteException {
+        Bundle bundleA06 = AnonymousClass000.A06();
+        bundleA06.putString(NativeProtocol.EXTRA_APPLICATION_ID, this.applicationId);
+        Message messageObtain = Message.obtain((Handler) null, this.requestMessage);
+        messageObtain.arg1 = this.protocolVersion;
+        messageObtain.setData(bundleA06);
+        messageObtain.replyTo = new Messenger(this.handler);
+        try {
+            this.sender.send(messageObtain);
+        } catch (RemoteException unused) {
+            callback(null);
+        }
+    }
+
+    public Context getContext() {
+        return this.context;
+    }
+
+    public void setCompletedListener(CompletedListener completedListener) {
+        this.listener = completedListener;
+    }
+}

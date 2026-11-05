@@ -1,0 +1,93 @@
+package retrofit;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.concurrent.Executor;
+import kotlin.AnonymousClass000;
+import retrofit.client.Request;
+import retrofit.client.Response;
+import retrofit.mime.TypedByteArray;
+import retrofit.mime.TypedInput;
+import retrofit.mime.TypedOutput;
+
+/* loaded from: classes2.dex */
+public final class Utils {
+    public static final int BUFFER_SIZE = 4096;
+
+    public static Response readBodyToBytesIfNecessary(Response response) throws IOException {
+        TypedInput typedInput = response.body;
+        if (typedInput == null || (typedInput instanceof TypedByteArray)) {
+            return response;
+        }
+        String strMimeType = typedInput.mimeType();
+        InputStream inputStreamIn = typedInput.in();
+        try {
+            Response responseReplaceResponseBody = replaceResponseBody(response, new TypedByteArray(strMimeType, streamToBytes(inputStreamIn)));
+            if (inputStreamIn != null) {
+                try {
+                    inputStreamIn.close();
+                } catch (IOException unused) {
+                }
+            }
+            return responseReplaceResponseBody;
+        } catch (Throwable th) {
+            if (inputStreamIn != null) {
+                try {
+                    inputStreamIn.close();
+                } catch (IOException unused2) {
+                }
+            }
+            throw th;
+        }
+    }
+
+    public static Response replaceResponseBody(Response response, TypedInput typedInput) {
+        return new Response(response.url, response.status, response.reason, response.headers, typedInput);
+    }
+
+    public static byte[] streamToBytes(InputStream inputStream) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        if (inputStream != null) {
+            byte[] bArr = new byte[4096];
+            while (true) {
+                int i = inputStream.read(bArr);
+                if (i == -1) {
+                    break;
+                }
+                byteArrayOutputStream.write(bArr, 0, i);
+            }
+        }
+        return byteArrayOutputStream.toByteArray();
+    }
+
+    public static class SynchronousExecutor implements Executor {
+        @Override // java.util.concurrent.Executor
+        public void execute(Runnable runnable) {
+            runnable.run();
+        }
+    }
+
+    public static <T> void validateServiceClass(Class<T> cls) {
+        String str;
+        if (!cls.isInterface()) {
+            str = "Only interface endpoint definitions are supported.";
+        } else if (cls.getInterfaces().length <= 0) {
+            return;
+        } else {
+            str = "Interface definitions must not extend other interfaces.";
+        }
+        throw AnonymousClass000.A0H(str);
+    }
+
+    public static Request readBodyToBytesIfNecessary(Request request) throws IOException {
+        TypedOutput typedOutput = request.body;
+        if (typedOutput != null && !(typedOutput instanceof TypedByteArray)) {
+            String strMimeType = typedOutput.mimeType();
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            typedOutput.writeTo(byteArrayOutputStream);
+            return new Request(request.method, request.url, request.headers, new TypedByteArray(strMimeType, byteArrayOutputStream.toByteArray()));
+        }
+        return request;
+    }
+}
