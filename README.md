@@ -38,13 +38,13 @@ Every fix has its own folder under `fixes/` with:
 ## Running a script
 
 From PowerShell in the `platform-tools` folder, with this repository at
-`E:\Projects\quest1-root-project\os-fixes` (adjust if it is elsewhere):
+`E:\Projects\quest1-root-project\quest1-REWORKED` (adjust if it is elsewhere):
 
 ```
-powershell -ExecutionPolicy Bypass -File "E:\Projects\quest1-root-project\os-fixes\fixes\03-devsettings-selinux\apply.ps1"
+powershell -ExecutionPolicy Bypass -File "E:\Projects\quest1-root-project\quest1-REWORKED\fixes\03-devsettings-selinux\apply.ps1"
 ```
 
 ## Builds
 
 GitHub Actions builds the apps and packs every Magisk module into a zip on
-each push (Actions tab, artifact `quest1-os-fixes-N`).
+each push (Actions tab, artifact `quest1-quest1-REWORKED-N`).
