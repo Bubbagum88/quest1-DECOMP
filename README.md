@@ -26,7 +26,7 @@ Small helper apps live under `apps/`.
 
 | App | What it does | Status |
 | --- | --- | --- |
-| [devoptions](apps/devoptions) | "Developer Options" icon in the app library | Built by CI, not yet tested on headset |
+| [devoptions](apps/devoptions) | "Developer Options" icon in the app library | Opens the page on the headset (2026-11-05, devoptions-1) |
 
 ## Running a script
 
