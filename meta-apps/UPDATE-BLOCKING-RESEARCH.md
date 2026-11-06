@@ -1,5 +1,18 @@
 # Update blocking: what the decompiled Meta apps show
 
+## Settings to keep track of (state on isaac's Quest 1, 2026-11-06)
+
+| Setting | Current value | Blocks | Check with |
+|---|---|---|---|
+| `persist.ovr.ota.enabled` (persistent prop) | `false` | OS update checks (OSUpdater) | `adb shell getprop persist.ovr.ota.enabled` |
+| `persist.debug.oculus.disableota` | not set | second OS-update off switch | `adb shell getprop persist.debug.oculus.disableota` |
+| `com.oculus.updater` | disabled-user | OS OTA | `adb shell pm list packages -d` |
+| `com.oculus.ocms` | disabled-user | app auto-updates, and also Store installs | same |
+| `com.oculus.socialplatform` | disabled-user | crash loop after OCMS updated it | same |
+
+A factory reset or a stock reflash clears all of these. An update that had already downloaded before these were set
+still installs (see section 1). Re-check after any reboot, reflash or Magisk change.
+
 Written 2026-11-06 from the jadx output in this folder (OSUpdater 455911438, OCMS 455911499, Store 386301592).
 Headset values below came from read-only `getprop` and `dumpsys package`. Nothing on the headset was changed.
 
