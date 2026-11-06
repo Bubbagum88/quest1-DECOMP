@@ -70,8 +70,15 @@ It is self-learning and self-limiting:
   setup.)
 - It only engages on a socket whose learned peer is a private LAN address
   (10/8, 172.16/12, 192.168/16, 169.254/16).
-- Hooks are refreshed once, when `liboculus_p2p.so` loads, not on every
-  `dlopen`.
+- **Only `liboculus_p2p.so` is patched** (v3). Horizon loads its native
+  libraries straight out of `Horizon.apk`, mapped at a non-zero file offset,
+  and xHook's `/proc/self/maps` scanner skips those, so v1/v2 never reached
+  WebRTC. v3 finds the library through `dl_iterate_phdr()` (a watcher thread
+  polls every 0.5 s until it is loaded), patches its GOT once with xHook's ELF
+  patcher, logs `patched … N/5 hooks`, and exits. `dlopen` is no longer hooked
+  at all: a `dlopen` proxy changes which linker namespace a load happens in,
+  and v1/v2 shim-loaded sessions saw Horizon's cast encoder abort in the
+  Adreno shader compiler.
 
 A healthy connection (party, voice, data channel, or a single-homed receiver)
 always replies from the address we sent to, so the source already matches and the

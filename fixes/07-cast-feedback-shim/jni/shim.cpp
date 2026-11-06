@@ -39,14 +39,23 @@
 // receiver that caused the bug. It never changes payload, port, or length, and
 // never touches the send path.
 //
-// Hooking
-// -------
-// Zygisk's own PLT hook stops working after postAppSpecialize, and
-// liboculus_p2p.so is loaded lazily (when a cast starts) AFTER that. So we use
-// xHook (our own code, keeps working): register GOT hooks for the libc socket
-// calls, then a short-lived thread calls xhook_refresh() until the cast library
-// is mapped and hooked. GOT hooking only patches call sites that import the
-// symbol, so unrelated libraries are untouched.
+// Hooking (v3)
+// ------------
+// Only liboculus_p2p.so's GOT is patched, so only Horizon's WebRTC sockets ever
+// pass through this code; every other library (the GPU driver included) is
+// untouched. That library is loaded lazily (when casting is first set up) and
+// straight out of Horizon.apk, so:
+//   * a small thread watches dl_iterate_phdr() until liboculus_p2p.so appears,
+//     then patches its GOT once with xHook's ELF patcher (xh_elf_*), using the
+//     load address the linker reports, and exits.
+//   * xHook's /proc/self/maps scanner (xhook_register/xhook_refresh) is NOT
+//     used: it skips mappings with a non-zero file offset, which is exactly how
+//     a library loaded from inside an APK is mapped, so v1/v2 never reached
+//     liboculus_p2p.so at all.
+//   * dlopen/android_dlopen_ext are NOT hooked: the linker picks the namespace
+//     from dlopen's caller, so a dlopen proxy made vendor libraries (the Adreno
+//     driver loading its compiler) look like they were loaded by us. v1/v2 did
+//     that and Horizon's cast encoder aborted in its first shader compile.
 //
 // Safety
 // ------
@@ -65,10 +74,12 @@
 #include <dlfcn.h>
 #include <time.h>
 #include <string.h>
+#include <unistd.h>
+#include <link.h>
 #include <atomic>
 
 #include "zygisk.hpp"
-#include "xhook.h"
+#include "xh_elf.h"     // xHook's ELF GOT patcher (MIT), used directly
 
 #define LOG_TAG "QECastShim"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
@@ -242,16 +253,12 @@ typedef ssize_t (*recvmsg_t)(int, msghdr *, int);
 typedef ssize_t (*sendto_t)(int, const void *, size_t, int, const sockaddr *, socklen_t);
 typedef ssize_t (*sendmsg_t)(int, const msghdr *, int);
 typedef int     (*close_t)(int);
-typedef void   *(*adlopen_t)(const char *, int, const void *);
-typedef void   *(*dlopen_t)(const char *, int);
 
 static recvfrom_t o_recvfrom = nullptr;
 static recvmsg_t  o_recvmsg  = nullptr;
 static sendto_t   o_sendto   = nullptr;
 static sendmsg_t  o_sendmsg  = nullptr;
 static close_t    o_close    = nullptr;
-static adlopen_t  o_adlopen  = nullptr;
-static dlopen_t   o_dlopen   = nullptr;
 
 static ssize_t h_recvfrom(int fd, void *buf, size_t n, int flags,
                           sockaddr *src, socklen_t *src_len) {
@@ -312,66 +319,90 @@ static int h_close(int fd) {
     return o_close(fd);
 }
 
-// The cast library (liboculus_p2p.so) loads lazily when a cast starts, AFTER our
-// install. Re-hook ONLY when that specific library loads -- not on every dlopen.
-// (The previous code refreshed on every library load, a storm of GOT re-scans
-// right during the timing-sensitive cast handshake; that is gone.)
-static bool is_cast_lib(const char *path) {
-    return path != nullptr && strstr(path, "oculus_p2p") != nullptr;
-}
-
-static void *h_android_dlopen_ext(const char *path, int flags, const void *extinfo) {
-    void *h = o_adlopen(path, flags, extinfo);
-    if (h && is_cast_lib(path)) xhook_refresh(1);   // async refresh, off the linker lock
-    return h;
-}
-
-static void *h_dlopen(const char *path, int flags) {
-    void *h = o_dlopen(path, flags);
-    if (h && is_cast_lib(path)) xhook_refresh(1);
-    return h;
-}
-
 // ---------------------------------------------------------------------------
-// Install. ".*" matches every loaded ELF; xHook only patches call sites that
-// actually import each symbol, so unrelated libraries are untouched. Hooking
-// the dlopen family means a cast started minutes after launch is still caught.
+// Install: patch ONLY liboculus_p2p.so (Horizon's WebRTC), once it is loaded.
 // ---------------------------------------------------------------------------
+#define CAST_LIB "liboculus_p2p.so"
+
 template <class T> static void seed(T &p, const char *name) {
     p = reinterpret_cast<T>(dlsym(RTLD_DEFAULT, name));
 }
 
-static void register_all() {
-    xhook_register(".*", "recvfrom", (void *)h_recvfrom, (void **)&o_recvfrom);
-    xhook_register(".*", "recvmsg",  (void *)h_recvmsg,  (void **)&o_recvmsg);
-    xhook_register(".*", "sendto",   (void *)h_sendto,   (void **)&o_sendto);
-    xhook_register(".*", "sendmsg",  (void *)h_sendmsg,  (void **)&o_sendmsg);
-    xhook_register(".*", "close",    (void *)h_close,    (void **)&o_close);
-    xhook_register(".*", "android_dlopen_ext", (void *)h_android_dlopen_ext, (void **)&o_adlopen);
-    xhook_register(".*", "dlopen",   (void *)h_dlopen,   (void **)&o_dlopen);
+struct LibInfo { uintptr_t base; char name[512]; };
+
+// dl_iterate_phdr callback: find the cast library and the address of its ELF
+// header (load bias + vaddr of the first PT_LOAD at file offset 0). For a
+// library loaded from inside an APK, dlpi_name is "<apk>!/lib/<abi>/<name>".
+static int find_cast_lib(struct dl_phdr_info *info, size_t, void *data) {
+    if (info->dlpi_name == nullptr || strstr(info->dlpi_name, CAST_LIB) == nullptr) return 0;
+    for (int i = 0; i < info->dlpi_phnum; i++) {
+        const ElfW(Phdr) &ph = info->dlpi_phdr[i];
+        if (ph.p_type == PT_LOAD && ph.p_offset == 0) {
+            LibInfo *li = static_cast<LibInfo *>(data);
+            li->base = (uintptr_t)(info->dlpi_addr + ph.p_vaddr);
+            strncpy(li->name, info->dlpi_name, sizeof(li->name) - 1);
+            li->name[sizeof(li->name) - 1] = '\0';
+            return 1;                                   // stop iterating
+        }
+    }
+    return 0;
+}
+
+static void patch_cast_lib(const LibInfo &li) {
+    static xh_elf_t elf;                               // xh_elf keeps pointers into li.name
+    static char name[512];
+    memcpy(name, li.name, sizeof(name));
+    if (xh_elf_init(&elf, li.base, name) != 0) {
+        LOGW("%s found but its ELF could not be parsed; shim inactive", name);
+        return;
+    }
+    // Originals stay the dlsym'd libc functions (seeded in install_hooks), so the
+    // proxies never call back into a GOT entry.
+    struct { const char *sym; void *fn; } hooks[] = {
+        {"recvfrom", (void *)h_recvfrom},
+        {"recvmsg",  (void *)h_recvmsg},
+        {"sendto",   (void *)h_sendto},
+        {"sendmsg",  (void *)h_sendmsg},
+        {"close",    (void *)h_close},
+    };
+    int ok = 0;
+    char done[96] = {0};
+    for (auto &h : hooks) {
+        if (xh_elf_hook(&elf, h.sym, h.fn, nullptr) == 0) {
+            ok++;
+            strncat(done, " ", sizeof(done) - strlen(done) - 1);
+            strncat(done, h.sym, sizeof(done) - strlen(done) - 1);
+        }
+    }
+    LOGI("patched %s: %d/5 hooks (%s )", name, ok, done);
+}
+
+// Waits (cheaply) for the cast library to be loaded, patches it once, exits.
+static void *watch_for_cast_lib(void *) {
+    for (;;) {
+        LibInfo li = {};
+        if (dl_iterate_phdr(find_cast_lib, &li) && li.base != 0) {
+            patch_cast_lib(li);
+            return nullptr;
+        }
+        usleep(500 * 1000);
+    }
 }
 
 static void install_hooks() {
-    // Resolve the real functions first, so a proxy that runs before xHook has
-    // written its old_func still calls through a valid pointer (never by name).
     seed(o_recvfrom, "recvfrom");
     seed(o_recvmsg,  "recvmsg");
     seed(o_sendto,   "sendto");
     seed(o_sendmsg,  "sendmsg");
     seed(o_close,    "close");
-    seed(o_adlopen,  "android_dlopen_ext");
-    seed(o_dlopen,   "dlopen");
     if (!o_recvfrom || !o_recvmsg || !o_sendto || !o_sendmsg || !o_close) {
         LOGW("could not resolve libc socket calls; shim not installed");
         return;
     }
-
-    xhook_enable_sigsegv_protection(1);         // recover if a GOT rewrite faults, don't crash Horizon
-    xhook_ignore(".*libqecastshim\\.so$", nullptr);   // never hook ourselves
-    register_all();
     refresh_gate();
-    xhook_refresh(0);                           // hook what's loaded now (incl. the dlopen path)
-    LOGI("installed in com.oculus.horizon (set debug.qe.cast_shim 1 to enable)");
+    pthread_t t;
+    if (pthread_create(&t, nullptr, watch_for_cast_lib, nullptr) == 0) pthread_detach(t);
+    LOGI("installed in com.oculus.horizon, waiting for %s (set debug.qe.cast_shim 1 to enable)", CAST_LIB);
 }
 
 // ---------------------------------------------------------------------------
