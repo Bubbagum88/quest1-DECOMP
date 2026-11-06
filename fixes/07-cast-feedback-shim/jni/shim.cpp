@@ -302,7 +302,7 @@ static close_t    o_close    = nullptr;
 
 // Tally what the classifier decided (for the 10 s stats line).
 static void tally(bool rewrote, const char *cls, bool v4) {
-    if (v5) c_recv_v4.fetch_add(1, std::memory_order_relaxed);
+    if (v4) c_recv_v4.fetch_add(1, std::memory_order_relaxed);
     if (rewrote) { c_rewrite.fetch_add(1, std::memory_order_relaxed); return; }
     if (cls == nullptr) return;
     if      (cls[0] == 's') c_stun.fetch_add(1, std::memory_order_relaxed);     // "stun"
