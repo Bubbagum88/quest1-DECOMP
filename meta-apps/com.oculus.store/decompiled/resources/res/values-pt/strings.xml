@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Navegar para cima</string>
+    <string name="_name_removed__res_0x7f100001">Concluído</string>
+    <string name="_name_removed__res_0x7f100002">DESATIVADO</string>
+    <string name="_name_removed__res_0x7f100003">ATIVADO</string>
+    <string name="_name_removed__res_0x7f100004">Pesquisar…</string>
+    <string name="_name_removed__res_0x7f100005">Limpar consulta</string>
+    <string name="_name_removed__res_0x7f100006">Pesquisar</string>
+    <string name="_name_removed__res_0x7f100007">Enviar consulta</string>
+    <string name="_name_removed__res_0x7f100008">Pesquisa por voz</string>
+    <string name="_name_removed__res_0x7f100009">Recolher</string>
+    <string name="_name_removed__res_0x7f10000a">Alerta</string>
+    <string name="_name_removed__res_0x7f10000c">Criar link</string>
+    <string name="app_name">Store</string>
+    <string name="_name_removed__res_0x7f10000f">Abre o appid fornecido na loja. Deve ser usado em cenários nos quais o usuário deseja abrir um app que não está instalado; nesse caso, precisamos redirecioná-lo para a loja para instalá-lo.</string>
+    <string name="_name_removed__res_0x7f100030">Caixa de combinação</string>
+    <string name="_name_removed__res_0x7f100032">Imagem</string>
+    <string name="_name_removed__res_0x7f100033">Botão, imagem</string>
+    <string name="_name_removed__res_0x7f100034">Link</string>
+    <string name="_name_removed__res_0x7f100035">Menu</string>
+    <string name="_name_removed__res_0x7f100036">Barra do menu</string>
+    <string name="_name_removed__res_0x7f100037">Item do menu</string>
+    <string name="_name_removed__res_0x7f100038">Boletim informativo</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d%%</string>
+    <string name="_name_removed__res_0x7f10003e">Reproduza ou pause o vídeo</string>
+    <string name="_name_removed__res_0x7f10003f">Progresso do vídeo</string>
+    <string name="_name_removed__res_0x7f100040">Barra de progresso</string>
+    <string name="_name_removed__res_0x7f100041">Botão de grupo de opções</string>
+    <string name="_name_removed__res_0x7f100043">Aba</string>
+    <string name="_name_removed__res_0x7f100044">Barra de rolamento</string>
+    <string name="_name_removed__res_0x7f100045">Voltar 15 segundos</string>
+    <string name="_name_removed__res_0x7f100046">Avançar 15 segundos</string>
+    <string name="_name_removed__res_0x7f100047">Botão de rotação</string>
+    <string name="_name_removed__res_0x7f100048">ocupado</string>
+    <string name="_name_removed__res_0x7f100049">misto</string>
+    <string name="_name_removed__res_0x7f10004a">desmarcados</string>
+    <string name="_name_removed__res_0x7f10004b">Resumo</string>
+    <string name="_name_removed__res_0x7f10004c">Lista de abas</string>
+    <string name="_name_removed__res_0x7f10004d">Temporizador</string>
+    <string name="_name_removed__res_0x7f10004e">Barra de ferramentas</string>
+    <string name="_name_removed__res_0x7f10004f">Controle do volume</string>
+    <string name="_name_removed__res_0x7f100050">Notificações</string>
+    <string name="_name_removed__res_0x7f100051">Notificações gerais</string>
+    <string name="_name_removed__res_0x7f100052">Notificações importantes</string>
+    <string name="_name_removed__res_0x7f100053">Notificações que aparecem como alertas de aviso</string>
+</resources>

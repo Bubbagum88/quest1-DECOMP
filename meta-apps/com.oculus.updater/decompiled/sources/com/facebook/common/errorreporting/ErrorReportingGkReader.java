@@ -1,0 +1,12 @@
+package com.facebook.common.errorreporting;
+
+import com.facebook.common.util.TriState;
+import javax.annotation.concurrent.ThreadSafe;
+
+@ThreadSafe
+/* loaded from: classes.dex */
+public interface ErrorReportingGkReader {
+    TriState isFailHarderFatalDisabled();
+
+    TriState isSoftErrorReportingDisabled();
+}

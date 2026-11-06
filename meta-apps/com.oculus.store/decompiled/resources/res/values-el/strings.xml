@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Πλοήγηση προς τα επάνω</string>
+    <string name="_name_removed__res_0x7f100001">Τέλος</string>
+    <string name="_name_removed__res_0x7f100002">ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ</string>
+    <string name="_name_removed__res_0x7f100003">ΕΝΕΡΓΟΠΟΙΗΣΗ</string>
+    <string name="_name_removed__res_0x7f100004">Αναζήτηση…</string>
+    <string name="_name_removed__res_0x7f100005">Διαγραφή ερωτήματος</string>
+    <string name="_name_removed__res_0x7f100006">Αναζήτηση</string>
+    <string name="_name_removed__res_0x7f100007">Υποβολή ερωτήματος</string>
+    <string name="_name_removed__res_0x7f100008">Φωνητική αναζήτηση</string>
+    <string name="_name_removed__res_0x7f100009">Σύμπτυξη</string>
+    <string name="_name_removed__res_0x7f10000a">Ειδοποίηση</string>
+    <string name="_name_removed__res_0x7f10000c">Δημιουργία συνδέσμου</string>
+    <string name="_name_removed__res_0x7f10000f">Ανοίγει το συγκεκριμένο αναγνωριστικό εφαρμογής στο κατάστημα. Πρέπει να χρησιμοποιείται σε σενάρια όπου ο χρήστης θέλει να ανοίξει μια εφαρμογή, αλλά δεν είναι εγκατεστημένη. Σε αυτή την περίπτωση, πρέπει να τον ανακατεθύνουμε στο κατάστημα για να την εγκαταστήσει.</string>
+    <string name="_name_removed__res_0x7f100030">Συνδυαστικό κουτάκι</string>
+    <string name="_name_removed__res_0x7f100032">Εικόνα</string>
+    <string name="_name_removed__res_0x7f100033">Κουμπί, εικόνα</string>
+    <string name="_name_removed__res_0x7f100034">Σύνδεσμος</string>
+    <string name="_name_removed__res_0x7f100035">Μενού</string>
+    <string name="_name_removed__res_0x7f100036">Γραμμή μενού</string>
+    <string name="_name_removed__res_0x7f100037">Στοιχείο μενού</string>
+    <string name="_name_removed__res_0x7f100038">Ενημερωτικό δελτίο</string>
+    <string name="_name_removed__res_0x7f10003e">Αναπαραγωγή ή παύση βίντεο</string>
+    <string name="_name_removed__res_0x7f10003f">Πρόοδος βίντεο</string>
+    <string name="_name_removed__res_0x7f100040">Γραμμή προόδου</string>
+    <string name="_name_removed__res_0x7f100041">Ομάδα κουμπιών επιλογής</string>
+    <string name="_name_removed__res_0x7f100043">Καρτέλα</string>
+    <string name="_name_removed__res_0x7f100044">Γραμμή κύλισης</string>
+    <string name="_name_removed__res_0x7f100045">Μετάβαση 15 δευτερόλεπτα πίσω</string>
+    <string name="_name_removed__res_0x7f100046">Μετάβαση 15 δευτερόλεπτα μπροστά</string>
+    <string name="_name_removed__res_0x7f100047">Κουμπί περιστροφής</string>
+    <string name="_name_removed__res_0x7f100048">απασχολημένος/η</string>
+    <string name="_name_removed__res_0x7f100049">συνδυασμός</string>
+    <string name="_name_removed__res_0x7f10004a">μη επιλεγμένα</string>
+    <string name="_name_removed__res_0x7f10004b">Σύνοψη</string>
+    <string name="_name_removed__res_0x7f10004c">Λίστα καρτελών</string>
+    <string name="_name_removed__res_0x7f10004d">Χρονόμετρο</string>
+    <string name="_name_removed__res_0x7f10004e">Γραμμή εργαλείων</string>
+    <string name="_name_removed__res_0x7f10004f">Ρύθμιση έντασης ήχου</string>
+    <string name="_name_removed__res_0x7f100050">Ειδοποιήσεις</string>
+    <string name="_name_removed__res_0x7f100051">Γενικές ειδοποιήσεις</string>
+    <string name="_name_removed__res_0x7f100052">Σημαντικές ειδοποιήσεις</string>
+    <string name="_name_removed__res_0x7f100053">Ειδοποιήσεις που εμφανίζονται ως επείγουσες προειδοποιήσεις</string>
+</resources>

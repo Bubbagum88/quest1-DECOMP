@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="abc_ab_share_pack_mtrl_alpha">r/lq.9.png</drawable>
+    <drawable name="abc_btn_check_to_on_mtrl_000">r/lr.png</drawable>
+    <drawable name="abc_btn_check_to_on_mtrl_015">r/ls.png</drawable>
+    <drawable name="abc_btn_radio_to_on_mtrl_000">r/lt.png</drawable>
+    <drawable name="abc_btn_radio_to_on_mtrl_015">r/lu.png</drawable>
+    <drawable name="abc_btn_switch_to_on_mtrl_00001">r/lv.9.png</drawable>
+    <drawable name="abc_btn_switch_to_on_mtrl_00012">r/lw.9.png</drawable>
+    <drawable name="abc_cab_background_top_mtrl_alpha">r/lx.9.png</drawable>
+    <drawable name="abc_ic_commit_search_api_mtrl_alpha">r/ly.png</drawable>
+    <drawable name="abc_list_divider_mtrl_alpha">r/lz.9.png</drawable>
+    <drawable name="abc_list_focused_holo">r/l0.9.png</drawable>
+    <drawable name="abc_list_longpressed_holo">r/l1.9.png</drawable>
+    <drawable name="abc_list_pressed_holo_dark">r/l2.9.png</drawable>
+    <drawable name="abc_list_pressed_holo_light">r/l3.9.png</drawable>
+    <drawable name="abc_list_selector_disabled_holo_dark">r/l4.9.png</drawable>
+    <drawable name="abc_list_selector_disabled_holo_light">r/l5.9.png</drawable>
+    <drawable name="abc_menu_hardkey_panel_mtrl_mult">r/l6.9.png</drawable>
+    <drawable name="abc_popup_background_mtrl_mult">r/l7.9.png</drawable>
+    <drawable name="abc_scrubber_control_off_mtrl_alpha">r/l8.png</drawable>
+    <drawable name="abc_scrubber_control_to_pressed_mtrl_000">r/l9.png</drawable>
+    <drawable name="abc_scrubber_control_to_pressed_mtrl_005">r/l_.png</drawable>
+    <drawable name="abc_scrubber_primary_mtrl_alpha">r/l-.9.png</drawable>
+    <drawable name="abc_scrubber_track_mtrl_alpha">r/ma.9.png</drawable>
+    <drawable name="abc_spinner_mtrl_am_alpha">r/mb.9.png</drawable>
+    <drawable name="abc_switch_track_mtrl_alpha">r/mc.9.png</drawable>
+    <drawable name="abc_tab_indicator_mtrl_alpha">r/md.9.png</drawable>
+    <drawable name="abc_text_select_handle_left_mtrl">r/me.png</drawable>
+    <drawable name="abc_text_select_handle_middle_mtrl">r/mf.png</drawable>
+    <drawable name="abc_text_select_handle_right_mtrl">r/mg.png</drawable>
+    <drawable name="abc_textfield_activated_mtrl_alpha">r/mh.9.png</drawable>
+    <drawable name="abc_textfield_default_mtrl_alpha">r/mi.9.png</drawable>
+    <drawable name="abc_textfield_search_activated_mtrl_alpha">r/mj.9.png</drawable>
+    <drawable name="abc_textfield_search_default_mtrl_alpha">r/mk.9.png</drawable>
+</resources>

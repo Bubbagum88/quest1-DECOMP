@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator
+        android:interpolator="@anim/_name_removed__res_0x7f010019"
+        android:duration="@integer/_name_removed__res_0x7f0b0005"
+        android:repeatCount="@integer/_name_removed__res_0x7f0b0006"
+        android:valueFrom="0"
+        android:valueTo="6"
+        android:valueType="floatType"
+        android:propertyName="trimPathStart"/>
+    <objectAnimator
+        android:interpolator="@anim/_name_removed__res_0x7f010018"
+        android:duration="@integer/_name_removed__res_0x7f0b0005"
+        android:repeatCount="@integer/_name_removed__res_0x7f0b0006"
+        android:valueFrom="0"
+        android:valueTo="6"
+        android:valueType="floatType"
+        android:propertyName="trimPathEnd"/>
+    <objectAnimator
+        android:interpolator="@anim/_name_removed__res_0x7f010017"
+        android:duration="@integer/_name_removed__res_0x7f0b0005"
+        android:repeatCount="@integer/_name_removed__res_0x7f0b0006"
+        android:valueFrom="?attr/_name_removed__res_0x7f04020c"
+        android:valueTo="?attr/_name_removed__res_0x7f04020e"
+        android:valueType="colorType"
+        android:propertyName="strokeColor"/>
+</set>

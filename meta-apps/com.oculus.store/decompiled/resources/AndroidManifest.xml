@@ -1,0 +1,622 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:horizonos="http://schemas.horizonos/sdk"
+    android:versionCode="386301592"
+    android:versionName="341.0.0.4.301"
+    android:compileSdkVersion="37"
+    android:compileSdkVersionCodename="17"
+    package="com.oculus.store"
+    platformBuildVersionCode="37"
+    platformBuildVersionName="17">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="34"/>
+    <uses-horizonos-sdk
+        horizonos:minSdkVersion="204"
+        horizonos:targetSdkVersion="204"/>
+    <uses-horizonos-supplement
+        horizonos:minSupplementVersion="1"
+        horizonos:name="meta_supplement_staging"
+        horizonos:targetSupplementVersion="1"/>
+    <permission
+        android:name="com.oculus.iap.IAPResultPermission"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.iap.IAPResultPermission"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="horizonos.permission.LAUNCH_IN_NAVIGATOR"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS_DEBUG"/>
+    <uses-permission android:name="horizonos.permission.READ_FOCUS_STATE"/>
+    <uses-permission android:name="com.oculus.permission.TASKS_BEFORE_POWER_OFF"/>
+    <uses-permission android:name="com.oculus.vrshell.permission.ACCESS_PRIVATE_IPC"/>
+    <uses-permission android:name="horizonos.permission.DUMP_ON_DEMAND"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <uses-permission android:name="com.oculus.ocms.updates.permission.UPDATE_NOW"/>
+    <uses-permission android:name="com.oculus.vrshell.permission.ACCESS_MULTILAYER_IPC"/>
+    <uses-permission android:name="com.oculus.ocms.am.service.permission.ACCESS"/>
+    <uses-permission android:name="com.oculus.vrshell.systemdialog.launchcheck.permission.SHOW_LOW_STORAGE_DIALOG"/>
+    <uses-permission android:name="com.oculus.panelapp.androiddialog.permission.SHOW_MAS_LAUNCH_RESTRICTED_DIALOG"/>
+    <uses-permission android:name="com.oculus.panelapp.androiddialog.permission.SHOW_MVAN_LAUNCH_RESTRICTED_DIALOG"/>
+    <uses-permission android:name="horizonos.permission.ACCESS_WORLD_MANAGER_SERVICE"/>
+    <uses-permission android:name="horizonos.permission.READ_WORLD_STATE"/>
+    <uses-permission android:name="horizonos.permission.APPACTIONS_REGISTRATION"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_SYSTEM_UX_NOTIFICATION_SHARE_ACTION"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="com.meta.credentialsmanager.permission.ACCESS_CREDENTIALS_SERVICE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED"/>
+    <uses-horizonos-sdk
+        horizonos:library="com.meta.ocui"
+        horizonos:minSdkVersion="204"
+        horizonos:targetSdkVersion="204"/>
+    <uses-horizonos-sdk
+        android:minSdkVersion="74"
+        android:targetSdkVersion="83"
+        horizonos:library="com.meta.ocui"/>
+    <library-uses-horizonos-sdk-supplement
+        library="AttestationModule"
+        horizonos:minSupplementVersion="1"
+        horizonos:name="meta_supplement_staging"
+        horizonos:targetSupplementVersion="1"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="horizonos.permission.READ_CONTROLLER_STATUS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.BIND_PRESENCE_SERVICE"/>
+    <library-uses-horizonos-sdk-supplement
+        library="com.oculus.auth.libraries.accountauth"
+        horizonos:minSupplementVersion="1"
+        horizonos:name="meta_supplement_staging"
+        horizonos:targetSupplementVersion="1"/>
+    <uses-permission android:name="horizonos.permission.METADEVICECONFIG_RECEIVE_FROM_SERVICE"/>
+    <uses-permission android:name="horizonos.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <permission
+        android:name="com.oculus.store.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.oculus.store.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:name="com.oculus.store.StoreApplication"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/fb_network_security_config"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.facebook.mobileconfig.params_map"
+            android:value="true"/>
+        <meta-data
+            android:name="com.google.android.ALLOW_PHISHING_DETECTION"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.build_rule"
+            android:value="store_arm64_release_fbsign"/>
+        <meta-data
+            android:name="com.facebook.package_type"
+            android:value="release"/>
+        <meta-data
+            android:name="com.facebook.build_time"
+            android:value="1793608731000L"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.branch"
+            android:value="master"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.revision"
+            android:value="MASTER"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="1105694110"/>
+        <uses-library
+            android:name="com.android.extensions.appfunctions"
+            android:required="false"/>
+        <meta-data
+            android:name="oculus_preferences"
+            android:resource="@raw/ocstore_preferences_schema"/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.version_upgrade_block_opt_out"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.dependency.required_os_version_name"
+            android:value="204.0.0.0.0"/>
+        <property
+            android:name="horizonos.appactions.ACTIONS_MANIFEST"
+            android:resource="@xml/_name_removed__res_0x7f130003"/>
+        <service
+            android:label="RNPanelAppDumpsys:com.oculus.store"
+            android:name="com.facebook.react.panelapp.DumpsysTurbomoduleDumpService"
+            android:permission="android.permission.DUMP"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="horizonos.os.ondemanddump.action.DUMP"/>
+            </intent-filter>
+        </service>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f1100c2"
+            android:label="@string/app_name"
+            android:icon="@mipmap/ic_launcher"
+            android:name="com.oculus.store.StoreActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+            android:roundIcon="@mipmap/ic_launcher">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="640dp"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.free_resizing_limits"
+                android:value="800,1600,500,960"/>
+            <meta-data
+                android:name="com.oculus.vrdesktop.control_bar_config"
+                android:value="{&apos;show_title&apos;:true,&apos;with_back_button&apos;:false}"/>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/_name_removed__res_0x7f03000b"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="com.oculus.intent.category.2D"/>
+            </intent-filter>
+            <intent-filter
+                android:priority="2"
+                android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:host="www.meta.com"/>
+                <data android:pathPrefix="/experiences"/>
+                <data android:pathPrefix="/experiences/app"/>
+            </intent-filter>
+            <intent-filter
+                android:priority="2"
+                android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:host="horizon.meta.com"/>
+                <data android:pathPrefix="/world"/>
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:icon="@drawable/store_app_icon"
+            android:name="com.oculus.store.PanelService"
+            android:targetActivity="com.oculus.store.StoreActivity"/>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f1100bb"
+            android:label="@string/_name_removed__res_0x7f100038"
+            android:name="com.oculus.store.NewsletterActivity"
+            android:permission="com.oculus.vrshell.permission.ACCESS_PRIVATE_IPC"
+            android:exported="true"
+            android:taskAffinity="com.oculus.store.NewsletterActivity"
+            android:launchMode="singleTask"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard">
+            <layout
+                android:defaultWidth="@dimen/_name_removed__res_0x7f070026"
+                android:defaultHeight="@dimen/_name_removed__res_0x7f070025"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+                <category android:name="com.oculus.intent.category.NAVIGATOR_APP"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+        </activity>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f110073"
+            android:label="@string/app_name"
+            android:name="com.oculus.store.IAPActivity"
+            android:exported="true"
+            android:process=":iap"
+            android:launchMode="singleInstancePerTask"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="640dp"/>
+            <meta-data
+                android:name="com.oculus.vrdesktop.control_bar_config"
+                android:value="{&apos;show_title&apos;:true,&apos;show_report_bug&apos;:false,&apos;with_back_button&apos;:false}"/>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.meta.vr.display_mode"
+                android:value="exclusive_system_dialog"/>
+        </activity>
+        <activity-alias
+            android:name="com.oculus.store.IAPService"
+            android:exported="true"
+            android:targetActivity="com.oculus.store.IAPActivity"/>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f1100bb"
+            android:label="@string/app_name"
+            android:name="com.oculus.store.ContextualRateAndReviewActivity"
+            android:exported="true"
+            android:process=":iap"
+            android:taskAffinity="com.oculus.store.ContextualRateAndReviewActivity"
+            android:launchMode="singleInstancePerTask"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="640dp"/>
+            <meta-data
+                android:name="com.oculus.vrdesktop.control_bar_config"
+                android:value="{&apos;show_title&apos;:true,&apos;show_report_bug&apos;:false,&apos;with_back_button&apos;:false}"/>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f110073"
+            android:label="@string/app_name"
+            android:name="com.oculus.store.ContextualIAPActivity"
+            android:exported="true"
+            android:process=":iap"
+            android:taskAffinity="com.oculus.store.ContextualIAPActivity"
+            android:launchMode="singleInstancePerTask"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="640dp"/>
+            <meta-data
+                android:name="com.oculus.vrdesktop.control_bar_config"
+                android:value="{&apos;show_title&apos;:true,&apos;show_report_bug&apos;:false,&apos;with_back_button&apos;:false}"/>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/_name_removed__res_0x7f1100bf"
+            android:label="@string/app_name"
+            android:name="com.oculus.store.InTaskIAPActivity"
+            android:exported="true"
+            android:process=":iap"
+            android:taskAffinity=""
+            android:launchMode="standard"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|keyboardHidden|keyboard">
+            <layout
+                android:defaultWidth="1024dp"
+                android:defaultHeight="640dp"/>
+            <meta-data
+                android:name="com.oculus.vrdesktop.control_bar_config"
+                android:value="{&apos;show_title&apos;:false,&apos;show_report_bug&apos;:false,&apos;with_back_button&apos;:false}"/>
+            <meta-data
+                android:name="com.oculus.magic.magic_island_support"
+                android:value="true"/>
+        </activity>
+        <receiver
+            android:name="com.oculus.store.GraphQLPrefetchReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.store.ControllerPairingReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="horizonos.os.controllers.action.PAIRED_CONTROLLERS_CHANGED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.react.ota.QuestJsAutoUpdatePreShutdownTask.QueryTaskBeforeShutdownReceiver"
+            android:permission="com.oculus.permission.TASKS_BEFORE_POWER_OFF"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.QUERY_TASKS_BEFORE_SHUTDOWN"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.react.ota.QuestJsAutoUpdatePreShutdownTask.RunTaskReceiver"
+            android:permission="com.oculus.permission.TASKS_BEFORE_POWER_OFF"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.RUN_JS_AUTO_UPDATE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.react.ota.OCMSAutoUpdateBroadcastReceiver"
+            android:permission="com.oculus.ocms.updates.permission.UPDATE_NOW"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.updates.intent.action.UPDATE_NOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.store.StoreAppActionReceiver"
+            android:permission="horizonos.permission.APPACTIONS_QUERY_AND_EXECUTE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="horizonos.appactions.OPEN_APP_IN_STORE"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.store.GraphQLPrefetchJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.oculus.store.StoreOfflineCacheJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.oculus.react.ota.QuestUpdateService"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.oculus.messagequeue.doctor"
+            android:value="true"/>
+        <provider
+            android:name="com.oculus.messagequeue.MessageQueueDoctorInitProvider"
+            android:exported="false"
+            android:authorities="com.oculus.store.provider.messagequeue.doctor"
+            android:initOrder="100"/>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:exported="false"
+            android:authorities="com.oculus.store.linkpreviewprovider"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/_name_removed__res_0x7f130001"/>
+        </provider>
+        <service
+            android:name="com.oculus.store.appfunctions.StoreAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:exported="true">
+            <property
+                android:name="android.app.appfunctions"
+                android:value="app_functions.xml"/>
+            <property
+                android:name="android.app.appfunctions.schema"
+                android:value="app_functions_schema.xsd"/>
+            <property
+                android:name="android.app.appfunctions.v2"
+                android:value="app_functions_v2.xml"/>
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService"/>
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="hzos.splashScreenOverride"
+            android:value="true"/>
+        <uses-library
+            android:name="horizonos.rdk"
+            android:required="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/_name_removed__res_0x7f0b0002"/>
+        <profileable android:shell="true"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.oculus.store.androidx-startup">
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <service
+            android:name="com.facebook.video.heroplayer.service.HeroKeepAliveService"
+            android:exported="false"/>
+        <meta-data
+            android:name="oculus_preferences_assistant_dictation"
+            android:resource="@raw/assistant_dictation_preferences_schema"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.oculus.assistant.api.PermissionRequestActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"/>
+        <meta-data
+            android:name="com.meta.libraries.appmanager.CLIENT_VERSION"
+            android:value="1"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/_name_removed__res_0x7f050002"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/_name_removed__res_0x7f050002"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientDebugReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_EXPORT_CLIENT_ACCESS_LOG"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_EXPORT_CLIENT_CACHE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_CLIENT_HISTORY"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_CLIENT_PREDICT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_CLIENT_TROUBLESHOOT"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.facebook.analytics2.logger.service.LollipopUploadSafeService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.facebook.analytics2.logger.legacy.uploader.LollipopUploadService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.facebook.analytics2.logger.legacy.uploader.Analytics2UploadService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.facebook.analytics2.logger.legacy.uploader.AlarmBasedUploadService"
+            android:exported="false"/>
+        <receiver
+            android:name="com.facebook.analytics2.logger.legacy.uploader.HighPriUploadRetryReceiver"
+            android:exported="false"/>
+        <activity
+            android:name="com.facebook.react.devsupport.DevSettingsActivity"
+            android:exported="false"/>
+        <service
+            android:name="androidx.appfunctions.service.PlatformAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:enabled="@bool/_name_removed__res_0x7f050001"
+            android:exported="true">
+            <property
+                android:name="android.app.appfunctions"
+                android:value="app_functions.xml"/>
+            <property
+                android:name="android.app.appfunctions.schema"
+                android:value="app_functions_schema.xsd"/>
+            <property
+                android:name="android.app.appfunctions.v2"
+                android:value="app_functions_v2.xml"/>
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="androidx.appfunctions.service.ExtensionAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:enabled="@bool/_name_removed__res_0x7f050000"
+            android:exported="true">
+            <property
+                android:name="android.app.appfunctions"
+                android:value="app_functions.xml"/>
+            <property
+                android:name="android.app.appfunctions.schema"
+                android:value="app_functions_schema.xsd"/>
+            <property
+                android:name="android.app.appfunctions.v2"
+                android:value="app_functions_v2.xml"/>
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService"/>
+            </intent-filter>
+        </service>
+        <uses-library
+            android:name="androidx.window.extensions"
+            android:required="false"/>
+        <uses-library
+            android:name="androidx.window.sidecar"
+            android:required="false"/>
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <activity-alias
+            android:name="com.facebook.secure.packagefinder.PackageFinderActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:targetActivity="com.oculus.store.StoreActivity">
+            <intent-filter>
+                <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity-alias>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_PHONE_ID"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_UNIQUE_ID"/>
+        </intent>
+    </queries>
+</manifest>

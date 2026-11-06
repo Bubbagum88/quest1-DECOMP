@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Navigera uppåt</string>
+    <string name="_name_removed__res_0x7f100001">Klar</string>
+    <string name="_name_removed__res_0x7f100002">AV</string>
+    <string name="_name_removed__res_0x7f100003">PÅ</string>
+    <string name="_name_removed__res_0x7f100004">Sök …</string>
+    <string name="_name_removed__res_0x7f100005">Ta bort frågan</string>
+    <string name="_name_removed__res_0x7f100006">Sök</string>
+    <string name="_name_removed__res_0x7f100007">Skicka fråga</string>
+    <string name="_name_removed__res_0x7f100008">Röstsökning</string>
+    <string name="_name_removed__res_0x7f100009">Komprimera</string>
+    <string name="_name_removed__res_0x7f10000a">Avisering</string>
+    <string name="_name_removed__res_0x7f10000c">Skapa länk</string>
+    <string name="app_name">Butiken</string>
+    <string name="_name_removed__res_0x7f10000f">Öppnar aktuellt app-id i butiken. Bör användas när användaren vill öppna en app som inte är installerad. Användaren omdirigeras till butiken för att installera appen.</string>
+    <string name="_name_removed__res_0x7f100030">Kombinationsruta</string>
+    <string name="_name_removed__res_0x7f100032">Bild</string>
+    <string name="_name_removed__res_0x7f100033">Knapp, bild</string>
+    <string name="_name_removed__res_0x7f100034">Länk</string>
+    <string name="_name_removed__res_0x7f100035">Meny</string>
+    <string name="_name_removed__res_0x7f100036">Menyfält</string>
+    <string name="_name_removed__res_0x7f100037">Menyobjekt</string>
+    <string name="_name_removed__res_0x7f100038">Nyhetsbrev</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Spela upp eller pausa video</string>
+    <string name="_name_removed__res_0x7f10003f">Videoförlopp</string>
+    <string name="_name_removed__res_0x7f100040">Förloppsfält</string>
+    <string name="_name_removed__res_0x7f100041">Radiogrupp</string>
+    <string name="_name_removed__res_0x7f100043">Flik</string>
+    <string name="_name_removed__res_0x7f100044">Bläddringslist</string>
+    <string name="_name_removed__res_0x7f100045">Hoppa tillbaka 15 sekunder</string>
+    <string name="_name_removed__res_0x7f100046">Hoppa fram 15 sekunder</string>
+    <string name="_name_removed__res_0x7f100047">Rotationsknapp</string>
+    <string name="_name_removed__res_0x7f100048">upptagen</string>
+    <string name="_name_removed__res_0x7f100049">blandad</string>
+    <string name="_name_removed__res_0x7f10004a">avmarkerad</string>
+    <string name="_name_removed__res_0x7f10004b">Sammanfattning</string>
+    <string name="_name_removed__res_0x7f10004c">Fliklista</string>
+    <string name="_name_removed__res_0x7f10004e">Verktygsfält</string>
+    <string name="_name_removed__res_0x7f10004f">Volymkontroll</string>
+    <string name="_name_removed__res_0x7f100050">Aviseringar</string>
+    <string name="_name_removed__res_0x7f100051">Allmänna aviseringar</string>
+    <string name="_name_removed__res_0x7f100052">Viktiga aviseringar</string>
+    <string name="_name_removed__res_0x7f100053">Aviseringar som visas som förhandsaviseringar</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_enabled="false"
+        android:color="?attr/_name_removed__res_0x7f04008e"
+        android:alpha="?android:attr/disabledAlpha"/>
+    <item
+        android:state_checked="true"
+        android:color="?attr/_name_removed__res_0x7f04008c"/>
+    <item android:color="?attr/_name_removed__res_0x7f04008e"/>
+</selector>

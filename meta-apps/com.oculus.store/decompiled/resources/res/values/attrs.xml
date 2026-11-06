@@ -1,0 +1,2392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="_name_removed__res_0x7f040002" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040003" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040004" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040005" format="dimension">
+        <enum name="wrap_content" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040006" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040007" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040008" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040009" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04000a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04000b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04000c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04000d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04000e" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040010" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040011" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040012" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040013" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040014" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040015" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040016" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040017" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040018" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040019" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001e" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04001f" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040020" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040021" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040022" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040026" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040027" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040029">
+        <enum name="center" value="4" />
+        <enum name="centerCrop" value="6" />
+        <enum name="centerInside" value="5" />
+        <enum name="fitBottomStart" value="8" />
+        <enum name="fitCenter" value="2" />
+        <enum name="fitEnd" value="3" />
+        <enum name="fitStart" value="1" />
+        <enum name="fitXY" value="0" />
+        <enum name="focusCrop" value="7" />
+        <enum name="none" value="-1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04002b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04002c" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04002d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04002e" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04002f" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040030" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040031" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040034">
+        <enum name="antiClockwise" value="3" />
+        <enum name="bestChoice" value="0" />
+        <enum name="clockwise" value="2" />
+        <enum name="closest" value="1" />
+        <enum name="constraint" value="4" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040035" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040036" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040038" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040039" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04003a" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04003c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04003d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04003e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04003f" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040040" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040041">
+        <enum name="none" value="0" />
+        <enum name="uniform" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040044" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040045" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040046" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040047" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040048" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040049" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04004a">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04004b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04004c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04004d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04004e" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04004f" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040050">
+        <enum name="bottom" value="3" />
+        <enum name="end" value="6" />
+        <enum name="left" value="0" />
+        <enum name="right" value="1" />
+        <enum name="start" value="5" />
+        <enum name="top" value="2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040051" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040053" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040056" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040057" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040058" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040059" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04005a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04005b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04005c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04005d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04005f" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040060">
+        <flag name="bottom" value="0x50" />
+        <flag name="center_vertical" value="0x10" />
+        <flag name="top" value="0x30" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040061" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040062" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040063" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040064" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040066" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040067">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040068" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040073" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040074" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040075" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040076">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040077" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040078" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040079" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04007a" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04007b" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04007c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04007d" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04007e" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040081" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040082" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040083" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040084" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040085" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040086" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040087" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040088" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040089" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04008f" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040090" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040091" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040092" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040093" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040095" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040098" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040099" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04009a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04009b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04009d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04009e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04009f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a3" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a4" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400a5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400aa" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ab" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ac" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ad" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ae" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400af" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b0" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b3" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b5" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b8" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400b9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ba" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400bb" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400bd">
+        <flag name="disableHome" value="0x20" />
+        <flag name="homeAsUp" value="0x4" />
+        <flag name="none" value="0" />
+        <flag name="showCustom" value="0x10" />
+        <flag name="showHome" value="0x2" />
+        <flag name="showTitle" value="0x8" />
+        <flag name="useLogo" value="0x1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400be" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400bf" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c5">
+        <enum name="asConfigured" value="4" />
+        <enum name="deltaRelative" value="3" />
+        <enum name="none" value="0" />
+        <enum name="path" value="1" />
+        <enum name="pathRelative" value="2" />
+        <enum name="rectangles" value="5" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c6" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c7" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400c9" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ca" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400cb" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400cc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400cd" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ce" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400cf">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d0" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d5" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d6" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d7" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d8" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400d9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400da" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400dc" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400df" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e0" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e3" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e4">
+        <enum name="gradient" value="1" />
+        <enum name="solidODS1" value="0" />
+        <enum name="solidQDS" value="2" />
+        <enum name="solidRing" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e6" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e7">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e8" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400e9">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ea">
+        <enum name="center" value="2" />
+        <enum name="end" value="1" />
+        <enum name="start" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400eb" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ec" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ed">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ee" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ef">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f0" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f1">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f2" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f3">
+        <enum name="baseline" value="3" />
+        <enum name="bottom" value="1" />
+        <enum name="center" value="2" />
+        <enum name="top" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f4" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f6">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f7">
+        <enum name="aligned" value="2" />
+        <enum name="chain" value="1" />
+        <enum name="chain2" value="3" />
+        <enum name="none" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f8" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400f9" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400fa" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400fb" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400fc" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0400fd">
+        <enum name="async" value="1" />
+        <enum name="blocking" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400fe" format="integer">
+        <enum name="forever" value="-1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0400ff" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040100" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040101" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040102">
+        <enum name="italic" value="1" />
+        <enum name="normal" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040103" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040104" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040106" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040107" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040108" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040109" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040115" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040118" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040119" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011a" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011b" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04011f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040120" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040121" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040123" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040126" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04012c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040131" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040132" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040134" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040135" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040136" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040138" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040139" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04013a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04013c" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04013d" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04013e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04013f" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040140" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040142" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040143" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040144" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040145" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040146" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040147" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040148" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040149" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04014a" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04014b" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04014c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04014d" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04014e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04014f" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040150" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040151" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040152" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040153" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040154" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040155" format="string|dimension">
+        <enum name="match_constraint" value="-3" />
+        <enum name="match_parent" value="-1" />
+        <enum name="wrap_content" value="-2" />
+        <enum name="wrap_content_constrained" value="-4" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040156">
+        <enum name="percent" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="wrap" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040157" format="dimension">
+        <enum name="wrap" value="-2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040158" format="dimension">
+        <enum name="wrap" value="-2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040159" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04015a" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04015b">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04015c" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04015d" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04015e" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04015f" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040160" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040161" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040162" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040163" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040164" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040165" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040166" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040167" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040168" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040169" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04016a">
+        <enum name="packed" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="spread_inside" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04016b" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04016c" format="string|dimension">
+        <enum name="match_constraint" value="-3" />
+        <enum name="match_parent" value="-1" />
+        <enum name="wrap_content" value="-2" />
+        <enum name="wrap_content_constrained" value="-4" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04016d">
+        <enum name="percent" value="2" />
+        <enum name="spread" value="0" />
+        <enum name="wrap" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04016e" format="dimension">
+        <enum name="wrap" value="-2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04016f" format="dimension">
+        <enum name="wrap" value="-2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040170" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040171" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040172" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040173" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040174" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040175" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040176" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040177" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040178" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040179" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04017a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04017b">
+        <flag name="barrier" value="2" />
+        <flag name="cache_measures" value="256" />
+        <flag name="chains" value="4" />
+        <flag name="dependency_ordering" value="512" />
+        <flag name="dimensions" value="8" />
+        <flag name="direct" value="1" />
+        <flag name="graph" value="64" />
+        <flag name="graph_wrap" value="128" />
+        <flag name="grouping" value="1024" />
+        <flag name="groups" value="32" />
+        <flag name="legacy" value="0" />
+        <flag name="none" value="0" />
+        <flag name="ratio" value="16" />
+        <flag name="standard" value="257" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04017c">
+        <enum name="horizontal_only" value="1" />
+        <enum name="included" value="0" />
+        <enum name="skipped" value="3" />
+        <enum name="vertical_only" value="2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04017d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04017f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040180" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040181" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040182" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040183" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040184" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040186" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040187" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040188" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040189" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04018f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040190" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040191" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040193" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040194" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040196" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040197" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040198" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040199" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04019a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04019b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401a2">
+        <enum name="borderless" value="3" />
+        <enum name="borderlessOnMedia" value="4" />
+        <enum name="danger" value="5" />
+        <enum name="primary" value="0" />
+        <enum name="secondary" value="1" />
+        <enum name="secondaryOnMedia" value="2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ad" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ae" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401af" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b0" format="reference|string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b4" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b5" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b6" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b7">
+        <enum name="listMode" value="1" />
+        <enum name="normal" value="0" />
+        <enum name="tabMode" value="2" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0401b9" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ba" format="integer">
+    </attr>
+    <attr name="ocBackgroundAccentPrimary" format="color">
+    </attr>
+    <attr name="ocBackgroundAccentSecondary" format="color">
+    </attr>
+    <attr name="ocBackgroundAccentSelected" format="color">
+    </attr>
+    <attr name="ocBackgroundDisabled" format="color">
+    </attr>
+    <attr name="ocBackgroundFillOnMedia" format="color">
+    </attr>
+    <attr name="ocBackgroundFillPrimary" format="color">
+    </attr>
+    <attr name="ocBackgroundNegative" format="color">
+    </attr>
+    <attr name="ocBackgroundNotification" format="color">
+    </attr>
+    <attr name="ocBackgroundPlaceholder" format="color">
+    </attr>
+    <attr name="ocBackgroundPlaceholderGlint" format="color">
+    </attr>
+    <attr name="ocBackgroundPositive" format="color">
+    </attr>
+    <attr name="ocBackgroundPrimaryOnMedia" format="color">
+    </attr>
+    <attr name="ocBackgroundPrimaryStop1" format="color">
+    </attr>
+    <attr name="ocBackgroundPrimaryStop2" format="color">
+    </attr>
+    <attr name="ocBackgroundSecondary" format="color">
+    </attr>
+    <attr name="ocBackgroundSecondaryOnMedia" format="color">
+    </attr>
+    <attr name="ocBackgroundSelected" format="color">
+    </attr>
+    <attr name="ocBorderDivider" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401d0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401d1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401d2" format="reference">
+    </attr>
+    <attr name="ocCheckboxBackgroundDefault" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401d7" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401d9" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401da" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401db" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401dc" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401dd" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401de" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401df" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e0" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e1" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e2" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e3" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e4" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e5" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e6" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e7" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e8" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401e9" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ea" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401eb" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ec" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ed" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ee" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ef" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f0" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f1" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f2" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f3" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f4" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f5" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f6" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f7" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f8" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401f9" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401fa" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401fb" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401fc" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401fd" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401fe" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0401ff" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040200" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040201" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040202" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040203" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040204" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040205" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040206" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040207" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040208" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040209" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04020f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040210" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040211" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040212" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040213" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040214" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040215" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040216" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040217" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040218" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040219" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04021f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040220" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040221" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040222" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040223" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040224" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040225" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040226" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040227" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040228" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040229" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04022f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040230" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040231" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040232" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040233" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040234" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040235" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040236" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040237" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040238" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040239" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04023f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040240" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040241" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040242" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040243" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040244" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040245" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040246" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040247" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040248" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040249" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04024f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040250" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040251" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040252" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040253" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040254" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040255" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040256" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040257" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040258" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040259" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04025f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040260" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040261" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040262" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040263" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040264" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040265" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040266" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040267" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040268" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040269" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026a" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026b" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026d" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04026f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040271" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040272" format="dimension">
+    </attr>
+    <attr name="ocIconDisabled" format="color">
+    </attr>
+    <attr name="ocIconOnAccent" format="color">
+    </attr>
+    <attr name="ocIconPlaceholder" format="color">
+    </attr>
+    <attr name="ocIconPrimary" format="color">
+    </attr>
+    <attr name="ocIconPrimaryOnMedia" format="color">
+    </attr>
+    <attr name="ocIconPrimarySelected" format="color">
+    </attr>
+    <attr name="ocIconSecondary" format="color">
+    </attr>
+    <attr name="ocIconSecondaryOnMedia" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040281" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040282" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040283" format="boolean">
+    </attr>
+    <attr name="ocMediaControlsTrackBackground" format="color">
+    </attr>
+    <attr name="ocOverlayAccentPrimaryHover" format="color">
+    </attr>
+    <attr name="ocOverlayAccentPrimaryPressed" format="color">
+    </attr>
+    <attr name="ocOverlayDarkenHover" format="color">
+    </attr>
+    <attr name="ocOverlayDarkenPressed" format="color">
+    </attr>
+    <attr name="ocOverlayHover" format="color">
+    </attr>
+    <attr name="ocOverlayOnMediaHover" format="color">
+    </attr>
+    <attr name="ocOverlayOnMediaPressed" format="color">
+    </attr>
+    <attr name="ocOverlayPressed" format="color">
+    </attr>
+    <attr name="ocOverlayScrim" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040293" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04029c" format="reference">
+    </attr>
+    <attr name="ocProgressBarBackground" format="color">
+    </attr>
+    <attr name="ocProgressBarFillStop1" format="color">
+    </attr>
+    <attr name="ocProgressBarFillStop2" format="color">
+    </attr>
+    <attr name="ocProgressBarFillStop3" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402a1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402a2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402a3">
+        <enum name="current" value="3" />
+        <enum name="spatial" value="0" />
+    </attr>
+    <attr name="ocRadioButtonsBackgroundDefault" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402a5" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402a6" format="reference">
+    </attr>
+    <attr name="ocSearchInputBackgroundDefault" format="color">
+    </attr>
+    <attr name="ocSegmentedControlBackgroundDefault" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ab" format="reference">
+    </attr>
+    <attr name="ocShadowBeveledLeft" format="color">
+    </attr>
+    <attr name="ocShadowBeveledRight" format="color">
+    </attr>
+    <attr name="ocShadowDropShadowInnerShadowRight" format="color">
+    </attr>
+    <attr name="ocShadowDropShadowOuterShadowBottom" format="color">
+    </attr>
+    <attr name="ocShadowDropShadowOuterShadowTop" format="color">
+    </attr>
+    <attr name="ocSliderBackground" format="color">
+    </attr>
+    <attr name="ocSliderHandleBackgroundDefault" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402b5" format="reference">
+    </attr>
+    <attr name="ocSocialButtonFillStop1" format="color">
+    </attr>
+    <attr name="ocSocialButtonFillStop2" format="color">
+    </attr>
+    <attr name="ocSocialButtonFillStop3" format="color">
+    </attr>
+    <attr name="ocSocialButtonFillStop4" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ba">
+        <enum name="primary" value="0" />
+        <enum name="secondary" value="1" />
+    </attr>
+    <attr name="ocStatusNegative" format="color">
+    </attr>
+    <attr name="ocStatusNotification" format="color">
+    </attr>
+    <attr name="ocStatusOnline" format="color">
+    </attr>
+    <attr name="ocStatusPositive" format="color">
+    </attr>
+    <attr name="ocStatusPrivacy" format="color">
+    </attr>
+    <attr name="ocStatusScreenshare" format="color">
+    </attr>
+    <attr name="ocStatusWarning" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402c3" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402c5" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402c6" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402c8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402c9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ca" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402cb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402cc" format="dimension">
+    </attr>
+    <attr name="ocTextDisabled" format="color">
+    </attr>
+    <attr name="ocTextLink" format="color">
+    </attr>
+    <attr name="ocTextLinkHoverOverlay" format="color">
+    </attr>
+    <attr name="ocTextLinkPressedOverlay" format="color">
+    </attr>
+    <attr name="ocTextOnAccent" format="color">
+    </attr>
+    <attr name="ocTextPlaceholder" format="color">
+    </attr>
+    <attr name="ocTextPrimary" format="color">
+    </attr>
+    <attr name="ocTextPrimaryOnMedia" format="color">
+    </attr>
+    <attr name="ocTextPrimarySelected" format="color">
+    </attr>
+    <attr name="ocTextSecondary" format="color">
+    </attr>
+    <attr name="ocTextSecondaryOnMedia" format="color">
+    </attr>
+    <attr name="ocTextSecondarySelected" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402e0" format="dimension">
+    </attr>
+    <attr name="ocToggleBackgroundDefault" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402e2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402e3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402e8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402e9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ea" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402eb" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ec" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ed" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ee" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ef" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f0" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402f9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402fa" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402fb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402fc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402fd" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402fe" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0402ff" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040300" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040301" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040302" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040303" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040304" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040305" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040306" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040307" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040308" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040309" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04030f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040310" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040311" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040312" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040313" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040314" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040315" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040316" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040317" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040318" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040319" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04031f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040320" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040321" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040322" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040323" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040324" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040325" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040326" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040327" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040328" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040329" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04032f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040330" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040331" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040332" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040333" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040334" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040335" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040336" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040337" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040338" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040339" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04033f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040340" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040341" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040342" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040343" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040344" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040345" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040346" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040347" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040348" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040349" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034a" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034b" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034c" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034d" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034e" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04034f" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040350" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040351" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040352" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040353" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040354" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040355" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040356" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040357" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040358" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040359" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035a" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035b" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04035f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040360" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040361" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040362" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040363" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040364" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040365" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040366" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040367" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040368" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040369" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04036f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040370" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040371" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040372" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040373" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040374" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040375" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040376" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040377" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040378" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040379" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04037f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040380" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040381" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040382" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040383" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040384" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040385" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040386" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040387" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040388" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040389" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04038f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040390" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040391" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040392" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040393" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040394" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040395" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040396" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040397" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040398" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040399" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04039f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403a9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403aa" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ab" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ac" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ad" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ae" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403af" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403b9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ba" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403bb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403bc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403bd" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403be" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403bf" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403c9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ca" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403cb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403cc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403cd" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ce" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403cf" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403d9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403da" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403db" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403dc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403dd" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403de" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403df" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403e9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ea" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403eb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ec" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ed" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ee" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ef" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f0" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f1" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f2" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f5" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f7" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f8" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403f9" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403fa" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403fb" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403fc" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403fd" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403fe" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0403ff" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040400" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040401" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040402" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040403" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040404" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040405" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040406" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040407" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040408" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040409" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04040f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040410" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040411" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040412" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040413" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040414" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040415" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040416" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040417" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040418" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040419" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041a" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04041f" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040420" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040421" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040422" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040423" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040424" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040425" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040426" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040427" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040428" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040429" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04042f" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040430" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040431" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040432" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040433" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040434" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040435" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040436" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040437" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040438" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040439" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04043a" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04043f" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040442" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040443" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040445" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040446" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040447" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040448" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040449" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04044a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04044b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04044c" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04044f" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040450">
+        <enum name="above" value="5" />
+        <enum name="below" value="4" />
+        <enum name="flip" value="3" />
+        <enum name="none" value="0" />
+        <enum name="startHorizontal" value="2" />
+        <enum name="startVertical" value="1" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040455" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040456" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04045a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04045b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04045c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04045d" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04045e" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04045f" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040465" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040469" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04046a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04046b" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04046c">
+        <enum name="indeterminateBar" value="4" />
+        <enum name="indeterminateRing" value="5" />
+        <enum name="linear" value="0" />
+        <enum name="rightHanging" value="1" />
+        <enum name="step" value="2" />
+        <enum name="stepFractional" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04046d" format="reference|string">
+        <enum name="bounce" value="4" />
+        <enum name="easeIn" value="1" />
+        <enum name="easeInOut" value="0" />
+        <enum name="easeOut" value="2" />
+        <enum name="linear" value="3" />
+        <enum name="overshoot" value="5" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04046e" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04046f" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f040470" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040473" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040474" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040475" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040476" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04047b" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04047c" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04047d" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f04047e" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040481" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040483" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040493" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f040496" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040497" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040498" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040499" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04049a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04049b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04049e" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04049f" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404a2">
+        <flag name="beginning" value="1" />
+        <flag name="end" value="4" />
+        <flag name="middle" value="2" />
+        <flag name="none" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404a5" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404a6" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404a7" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404a9" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404aa">
+        <enum name="large" value="48" />
+        <enum name="medium" value="36" />
+        <enum name="small" value="24" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ac">
+        <enum name="large" value="1" />
+        <enum name="small" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ad" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ae" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404af" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404b1" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404b2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404b4" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404b6" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404b7" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404bd" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404be" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c0" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c4" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c5" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c6" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404c9" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ca" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404cb" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404cc" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404cd" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ce" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404cf" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d0" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d1" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d2" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d7" format="reference|boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d8" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404d9" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404da" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404db" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404dc" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404dd" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404de" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404df" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404e5" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404e6" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404e8" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ed" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f2" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f3" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f4" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f5" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f6">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f7" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f8" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404f9">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404fa" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404fb">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f0404fc" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404fe" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f0404ff" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040500" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040501" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040502" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040503" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040504" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040505" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040507" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040508" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040509" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04050a" format="reference|color">
+    </attr>
+    <attr name="_name_removed__res_0x7f04050b" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040510" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040511" format="dimension">
+    </attr>
+    <attr name="_name_removed__res_0x7f040512" format="color">
+    </attr>
+    <attr name="_name_removed__res_0x7f040513">
+        <enum name="add" value="16" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="src_atop" value="9" />
+        <enum name="src_in" value="5" />
+        <enum name="src_over" value="3" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040514" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040516" format="string">
+        <enum name="accelerate" value="1" />
+        <enum name="decelerate" value="2" />
+        <enum name="linear" value="3" />
+        <enum name="standard" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040518" format="float">
+    </attr>
+    <attr name="_name_removed__res_0x7f04051c" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04051d" format="integer">
+    </attr>
+    <attr name="_name_removed__res_0x7f04051f" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040521">
+        <enum name="negative" value="2" />
+        <enum name="positive" value="1" />
+        <enum name="primary" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f040524" format="string">
+    </attr>
+    <attr name="_name_removed__res_0x7f040529">
+        <enum name="ignore" value="1" />
+        <enum name="normal" value="0" />
+    </attr>
+    <attr name="_name_removed__res_0x7f04052a" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f040532" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040533" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040534" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f040535" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f040536" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f040537" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f040538" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f040539" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f04053a" format="dimension|fraction">
+    </attr>
+    <attr name="_name_removed__res_0x7f04053b" format="boolean">
+    </attr>
+    <attr name="_name_removed__res_0x7f04053c" format="reference">
+    </attr>
+    <attr name="_name_removed__res_0x7f04053d" format="color">
+    </attr>
+</resources>

@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455911499"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.ocms"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="23"/>
+    <uses-feature
+        android:glEsVersion="0x20000"
+        android:required="true"/>
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="true"
+        android:version="1"/>
+    <uses-permission android:name="com.oculus.horizon.permission.ACCESS"/>
+    <uses-permission android:name="com.oculus.horizon.auth"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+    <uses-permission android:name="android.permission.BACKUP"/>
+    <uses-permission android:name="com.oculus.permission.READ_FOCUS_STATE"/>
+    <uses-permission android:name="com.oculus.permission.INSTALL_DOWNGRADED_PACKAGES"/>
+    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+    <uses-permission android:name="com.oculus.horizon.permission.OVR_PLATFORM_BROADCAST"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <permission
+        android:name="com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.permission.Q4B_STATUS"/>
+    <permission
+        android:name="com.oculus.ocms.antipiracy.internal.REQUEST_DEVELOPER_STATUS"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.permission.CONNECT_TO_DUMPSYSPROXY"/>
+    <permission
+        android:name="com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.DELETE_PACKAGES"/>
+    <permission
+        android:name="com.oculus.ocms.BINARY_CHECK_UPDATE"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.ocms.BINARY_REMOVAL"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.permission.RECEIVE_THIRD_PARTY_PACKAGE_STARTED"/>
+    <uses-permission android:name="android.permission.CLEAR_APP_USER_DATA"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="com.oculus.permission.GET_Q4B_REMOTE_CONFIG"/>
+    <permission
+        android:name="com.oculus.ocms.libraryservice.permission.ACCESS"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.ocms.locationservices.permission.ACCESS"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.ocms.locationservices.permission.ACCESS"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.NETWORK_SETTINGS"/>
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES"/>
+    <uses-permission android:name="oculus.permission.CONTROL_DEVICE_IDLE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.oculus.permission.Q4B_CONFIG_PROCESSED"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.ocms.app.OCMSApplication"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.google.android.ALLOW_PHISHING_DETECTION"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.build_rule"
+            android:value="ocms_arm64_release_fbsign"/>
+        <meta-data
+            android:name="com.facebook.package_type"
+            android:value="release"/>
+        <meta-data
+            android:name="com.facebook.build_time"
+            android:value="1678684996000L"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.branch"
+            android:value="master"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.revision"
+            android:value="MASTER"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911499"/>
+        <service
+            android:name="com.facebook.secure.packagefinder.PackageFinderService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <receiver android:name="com.oculus.appmanager.downloader.OculusDownloadManagerReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_COMPLETE"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.appmanager.downloader.OculusDownloadService"
+            android:enabled="true"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appmanager.installer.notification.InstallerNotificationService"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.auth.receiver.AuthBroadcastReceiver"
+            android:permission="com.oculus.horizon.auth">
+            <intent-filter>
+                <action android:name="com.oculus.auth.BROADCAST_LOGIN"/>
+                <action android:name="com.oculus.auth.BROADCAST_LOGOUT"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.auth.receiver.LoginHandlersService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.auth.BROADCAST_LOGIN"/>
+                <action android:name="com.oculus.auth.BROADCAST_LOGOUT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.autoupdates.AutoUpdateJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.oculus.autoupdates.AutoUpdateNightOwlJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver android:name="com.oculus.autoupdates.AutoUpdateAlarmReceiver"/>
+        <service
+            android:name="com.oculus.library.job.LibraryJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver
+            android:name="com.oculus.library.receivers.Q4BRemoteConfigReceiver"
+            android:permission="com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.Q4B_REMOTE_CONFIG_UPDATE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.library.receivers.Q4BActionReceiver"
+            android:permission="com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.Q4B_GET_CURRENT_STATUS"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.library.receivers.Q4BPackageStatusReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="oculus.intent.action.Q4B_PACKAGE_STATUS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.mobileconfig.updater.MobileConfigUpdaterJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.ocms.antipiracy.internal.AntiPiracyIntentService"
+            android:permission="com.oculus.ocms.antipiracy.internal.REQUEST_DEVELOPER_STATUS"
+            android:exported="true"/>
+        <service
+            android:name="com.oculus.ocms.antipiracy.internal.AntiPiracyJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.ocms.defaultapps.DefaultAppsHighPriorityJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.ocms.defaultapps.DefaultAppsSetupJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.oculus.ocms.defaultapps.DefaultAppsPostNUXInstallJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <receiver
+            android:name="com.oculus.ocms.defaultapps.DefaultAppsBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.preloader.INSTALL_COMPLETE"/>
+                <action android:name="com.oculus.preloader.ALL_INSTALLS_COMPLETE"/>
+                <action android:name="com.oculus.nux.ota.NUX_OTA_DOWNLOAD_HIGH_PRI_APPS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.ocms.dumpsysproxy.OCMSDumpService"
+            android:exported="false"/>
+        <provider
+            android:name="com.oculus.ocms.entitlements.contentprovider.LibraryAppDataContentProvider"
+            android:exported="true"
+            android:authorities="com.oculus.ocms.entitlements.libraryappdata"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <service
+            android:name="com.oculus.ocms.installer2.service.Installer2Service"
+            android:permission="com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.installer2.Installer2Service"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.oculus.ocms.installer2.service.Installer2StatusReceiver"
+            android:permission="com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.installer2.PACKAGE_INSTALL_STATUS"/>
+                <action android:name="com.oculus.ocms.installer2.PACKAGE_UNINSTALL_STATUS"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.oculus.ocms.library.provider.LibraryProvider"
+            android:exported="true"
+            android:authorities="com.oculus.ocms.library"/>
+        <provider
+            android:name="com.oculus.ocms.library.provider.PublicLibraryProvider"
+            android:exported="true"
+            android:authorities="com.oculus.ocms.publiclibrary"/>
+        <service
+            android:name="com.oculus.ocms.library.service.BinaryCheckUpdateIntentService"
+            android:permission="com.oculus.ocms.BINARY_CHECK_UPDATE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.BINARY_CHECK_UPDATE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.ocms.library.service.BinaryRemovalIntentService"
+            android:permission="com.oculus.ocms.BINARY_REMOVAL"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.BINARY_REMOVAL"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.ocms.library.service.ThirdPartyPackageWarnOrBlockIntentService"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.ocms.library.receiver.PackageRemovedReceiver"
+            android:permission="android.permission.BROADCAST_PACKAGE_REMOVED"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.ocms.library.receiver.ThirdPartyPackageStartedReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.action.THIRD_PARTY_PACKAGE_STARTED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.ocms.library.receiver.InstallExistingReceiver"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.ocms.library.receiver.Q4BAppActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.Q4B_APP_ACTION"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.ocms.libraryservice.LibraryService"
+            android:permission="com.oculus.ocms.libraryservice.permission.ACCESS"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.ocms.librarymanagerservice.LibraryService.BIND"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.ocms.locationservices.LocationService"
+            android:permission="com.oculus.ocms.locationservices.permission.ACCESS"
+            android:exported="true"/>
+        <provider
+            android:name="com.oculus.ocms.testing.TestProvider"
+            android:exported="true"
+            android:authorities="com.oculus.ocms.testing"/>
+        <receiver
+            android:name="com.oculus.common.packagescache.PackagesCacheReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.oculus.appmanager.installer.service.InstallerService"/>
+        <service
+            android:name="com.oculus.appmanager.installer.service.ConsistencyJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appmanager.installer.service.DozeDelayService"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_DEVICE_AUTH"
+            android:value=""/>
+        <receiver
+            android:name="com.oculus.appmanager.uninstaller.receivers.UninstallBroadcastReceiver"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.appmanager.installer.boot.InstallerServiceBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.dumpsysledger.DumpsysLedgerService"
+            android:exported="true"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_unifiedlogging_utils"
+            android:resource="@raw/unifiedlogging_utils_preferences"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.oculus.ocms.androidx-startup">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_PHONE_ID"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_UNIQUE_ID"/>
+        </intent>
+    </queries>
+</manifest>

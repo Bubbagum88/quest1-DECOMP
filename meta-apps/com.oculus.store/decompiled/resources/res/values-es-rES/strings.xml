@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f10000a">Alerta</string>
+    <string name="_name_removed__res_0x7f10000c">Crear enlace</string>
+    <string name="app_name">Tienda</string>
+    <string name="_name_removed__res_0x7f10000f">Abre el identificador de aplicación en la tienda. Debe usarse cuando el usuario quiera abrir una aplicación que no está instalada. En ese caso, se le redirige a la tienda para que la instale.</string>
+    <string name="_name_removed__res_0x7f100030">Cuadro combinado</string>
+    <string name="_name_removed__res_0x7f100032">Imagen</string>
+    <string name="_name_removed__res_0x7f100033">Botón, imagen</string>
+    <string name="_name_removed__res_0x7f100034">Enlace</string>
+    <string name="_name_removed__res_0x7f100035">Menú</string>
+    <string name="_name_removed__res_0x7f100036">Barra de menú</string>
+    <string name="_name_removed__res_0x7f100037">Elemento del menú</string>
+    <string name="_name_removed__res_0x7f100038">Boletín de noticias</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Reproducir o pausar vídeo</string>
+    <string name="_name_removed__res_0x7f10003f">Progreso del vídeo</string>
+    <string name="_name_removed__res_0x7f100040">Barra de progreso</string>
+    <string name="_name_removed__res_0x7f100041">Grupo de botones de radio</string>
+    <string name="_name_removed__res_0x7f100043">Pestaña</string>
+    <string name="_name_removed__res_0x7f100044">Barra de desplazamiento</string>
+    <string name="_name_removed__res_0x7f100045">Retroceder 15 segundos</string>
+    <string name="_name_removed__res_0x7f100046">Avanzar 15 segundos</string>
+    <string name="_name_removed__res_0x7f100047">Botón de selección</string>
+    <string name="_name_removed__res_0x7f100048">ocupado</string>
+    <string name="_name_removed__res_0x7f100049">mezclado</string>
+    <string name="_name_removed__res_0x7f10004a">sin seleccionar</string>
+    <string name="_name_removed__res_0x7f10004b">Resumen</string>
+    <string name="_name_removed__res_0x7f10004c">Lista de pestañas</string>
+    <string name="_name_removed__res_0x7f10004d">Temporizador</string>
+    <string name="_name_removed__res_0x7f10004e">Barra de herramientas</string>
+    <string name="_name_removed__res_0x7f10004f">Control de volumen</string>
+    <string name="_name_removed__res_0x7f100050">Notificaciones</string>
+    <string name="_name_removed__res_0x7f100051">Notificaciones generales</string>
+    <string name="_name_removed__res_0x7f100052">Notificaciones importantes</string>
+    <string name="_name_removed__res_0x7f100053">Notificaciones que se muestran como alertas anticipadas</string>
+</resources>
