@@ -19,7 +19,8 @@ else
     n=$(( $(od -An -N2 -tu2 /dev/urandom) % $# + 1 ))
     eval PICK=\${$n}
     i=$((i + 1))
-    cmp -s "$PICK" "$LOGO" || [ $# -eq 1 ] || [ $i -ge 10 ] || continue
+    # same as the logo in place: try again (up to 10 times)
+    if cmp -s "$PICK" "$LOGO" && [ $# -gt 1 ] && [ $i -lt 10 ]; then continue; fi
     break
   done
 fi
