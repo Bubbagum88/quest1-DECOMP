@@ -46,4 +46,4 @@ desktop) next to the script:
     .\apply.ps1      # installs the module and reboots
     .\undo.ps1       # removes it and reboots
 
-Status: v1 installed 2026-11-06 (overlay confirmed, cold boot shows stock logo, see above). v2 adds random logos.
+Status: v2 installed 2026-11-06; confirmed on headset: pick.sh n64 + soft restart showed the N64 logo. v3 fixes the random pick (not yet installed). Cold boot still shows stock (timing, see above).
