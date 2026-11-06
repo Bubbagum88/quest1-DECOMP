@@ -10,6 +10,13 @@
 | `com.oculus.ocms` | disabled-user | app auto-updates, and also Store installs | same |
 | `com.oculus.socialplatform` | disabled-user | crash loop after OCMS updated it | same |
 
+Other things on the headset that matter here:
+- QuestEnhancer (`org.codeberg.anonymous950.questenhancer`, running through the `zygisk_vector` Magisk module) overrides SystemUX's
+  server-side feature toggles. It doesn't touch OCMS or OSUpdater, so it doesn't affect the blocks above.
+- With OCMS disabled, the Settings pages for app permissions, storage use and app lock may not work for sideloaded apps.
+  LucentW's systemux-accountless "shims OCMS" to fix this without an account. The other fix is to re-enable OCMS for a while.
+- The community firmware-sideload guide (v17 then v50) begins with `fastboot erase userdata`, which wipes every setting in this table.
+
 A factory reset or a stock reflash clears all of these. An update that had already downloaded before these were set
 still installs (see section 1). Re-check after any reboot, reflash or Magisk change.
 
