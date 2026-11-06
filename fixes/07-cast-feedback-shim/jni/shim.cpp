@@ -302,7 +302,7 @@ static close_t    o_close    = nullptr;
 
 // Tally what the classifier decided (for the 10 s stats line).
 static void tally(bool rewrote, const char *cls, bool v4) {
-    if (v4) c_recv_v4.fetch_add(1, std::memory_order_relaxed);
+    if (v5) c_recv_v4.fetch_add(1, std::memory_order_relaxed);
     if (rewrote) { c_rewrite.fetch_add(1, std::memory_order_relaxed); return; }
     if (cls == nullptr) return;
     if      (cls[0] == 's') c_stun.fetch_add(1, std::memory_order_relaxed);     // "stun"
@@ -410,6 +410,12 @@ static bool patch_cast_lib(const LibInfo &li) {
     static char name[512];
     memcpy(name, li.name, sizeof(name));
     status("found %s at base %p", name, (void *)li.base);
+    // xh_elf looks the GOT page up in /proc/self/maps by this name before it
+    // mprotects it. For a library inside an APK the linker's name is
+    // "<apk>!/lib/<abi>/<lib>", but maps only shows "<apk>", so no line matched
+    // and every imported symbol failed with XH_ERRNO_SEGVERR (1009) in v3/v4.
+    // Use the APK path; the address range still picks the right mapping.
+    if (char *bang = strstr(name, "!/")) *bang = '\0';
     int rc = xh_elf_init(&elf, li.base, name);
     if (rc != 0) {
         status("ERROR: xh_elf_init failed (rc %d) for %s; shim inactive", rc, name);
@@ -424,16 +430,24 @@ static bool patch_cast_lib(const LibInfo &li) {
         {"sendmsg",  (void *)h_sendmsg},
         {"close",    (void *)h_close},
     };
+    // xh_elf_hook returns 0 both when it patched the GOT and when the library
+    // does not import the symbol at all, so tell them apart by whether it
+    // handed back the previous GOT value.
     int ok = 0;
-    char res[160] = {0};
+    char res[256] = {0};
     for (auto &h : hooks) {
-        int hr = xh_elf_hook(&elf, h.sym, h.fn, nullptr);
-        if (hr == 0) ok++;
-        char one[32];
-        snprintf(one, sizeof(one), " %s=%d", h.sym, hr);
+        void *prev = nullptr;
+        int hr = xh_elf_hook(&elf, h.sym, h.fn, &prev);
+        const char *what;
+        char err[16];
+        if (hr != 0)            { snprintf(err, sizeof(err), "err%d", hr); what = err; }
+        else if (prev != nullptr) { what = "hooked"; ok++; }
+        else                     what = "not-imported";
+        char one[48];
+        snprintf(one, sizeof(one), " %s=%s", h.sym, what);
         strncat(res, one, sizeof(res) - strlen(res) - 1);
     }
-    status("patched %s: %d/5 hooks (rc:%s) -- 0 = hooked", name, ok, res);
+    status("patched %s (%s): %d hooked:%s", CAST_LIB, name, ok, res);
     return ok > 0;
 }
 
@@ -500,7 +514,7 @@ static void install_hooks() {
         return;
     }
     refresh_gate();
-    status("installed in com.oculus.horizon (v4), cast_shim=%d log=%d",
+    status("installed in com.oculus.horizon (v5), cast_shim=%d log=%d",
            g_enabled.load() ? 1 : 0, g_log.load() ? 1 : 0);
     pthread_t t;
     int pr = pthread_create(&t, nullptr, watch_for_cast_lib, nullptr);
