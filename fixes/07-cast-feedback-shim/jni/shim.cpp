@@ -73,6 +73,8 @@
 #include <pthread.h>
 #include <dlfcn.h>
 #include <time.h>
+#include <stdio.h>
+#include <stdarg.h>
 #include <string.h>
 #include <unistd.h>
 #include <link.h>
@@ -84,6 +86,44 @@
 #define LOG_TAG "QECastShim"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
 #define LOGW(...) __android_log_print(ANDROID_LOG_WARN, LOG_TAG, __VA_ARGS__)
+
+// ---------------------------------------------------------------------------
+// Diagnostics that can't scroll away: every status line also goes to a small
+// file in Horizon's own data dir (readable with su), truncated at each Horizon
+// start and capped in size. Only called from install and the watcher thread,
+// never from the socket hot path.
+// ---------------------------------------------------------------------------
+#define STATUS_FILE "/data/data/com.oculus.horizon/files/qecastshim.log"
+#define STATUS_CAP  (256 * 1024)
+
+static pthread_mutex_t g_file_lock = PTHREAD_MUTEX_INITIALIZER;
+
+static void status(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
+static void status(const char *fmt, ...) {
+    char line[512];
+    va_list ap;
+    va_start(ap, fmt);
+    vsnprintf(line, sizeof(line), fmt, ap);
+    va_end(ap);
+    __android_log_print(ANDROID_LOG_INFO, LOG_TAG, "%s", line);
+
+    pthread_mutex_lock(&g_file_lock);
+    FILE *f = fopen(STATUS_FILE, "a");
+    if (f) {
+        if (ftell(f) < STATUS_CAP) {
+            struct timespec ts; clock_gettime(CLOCK_REALTIME, &ts);
+            struct tm tm; localtime_r(&ts.tv_sec, &tm);
+            fprintf(f, "%02d:%02d:%02d.%03ld pid %d  %s\n", tm.tm_hour, tm.tm_min, tm.tm_sec,
+                    ts.tv_nsec / 1000000, (int)getpid(), line);
+        }
+        fclose(f);
+    }
+    pthread_mutex_unlock(&g_file_lock);
+}
+
+// Traffic counters (relaxed atomics; read by the watcher thread every 10 s).
+static std::atomic<uint32_t> c_recv{0}, c_recv_v4{0}, c_send{0};
+static std::atomic<uint32_t> c_rewrite{0}, c_stun{0}, c_nocast{0}, c_nolan{0}, c_xsub{0};
 
 // ---------------------------------------------------------------------------
 // Runtime gate (cached; refreshed every ~2 s so setprop takes effect live).
@@ -260,10 +300,22 @@ static sendto_t   o_sendto   = nullptr;
 static sendmsg_t  o_sendmsg  = nullptr;
 static close_t    o_close    = nullptr;
 
+// Tally what the classifier decided (for the 10 s stats line).
+static void tally(bool rewrote, const char *cls, bool v4) {
+    if (v4) c_recv_v4.fetch_add(1, std::memory_order_relaxed);
+    if (rewrote) { c_rewrite.fetch_add(1, std::memory_order_relaxed); return; }
+    if (cls == nullptr) return;
+    if      (cls[0] == 's') c_stun.fetch_add(1, std::memory_order_relaxed);     // "stun"
+    else if (cls[0] == 'l') c_nocast.fetch_add(1, std::memory_order_relaxed);   // "local/non-cast"
+    else if (cls[0] == 'n') c_nolan.fetch_add(1, std::memory_order_relaxed);    // "non-lan"
+    else if (cls[0] == 'c') c_xsub.fetch_add(1, std::memory_order_relaxed);     // "cross-subnet"
+}
+
 static ssize_t h_recvfrom(int fd, void *buf, size_t n, int flags,
                           sockaddr *src, socklen_t *src_len) {
     refresh_gate();
     ssize_t r = o_recvfrom(fd, buf, n, flags, src, src_len);
+    if (r >= 0) c_recv.fetch_add(1, std::memory_order_relaxed);
     if (r >= 0 && src && src_len) {
         sockaddr_in before = {};
         if (*src_len >= (socklen_t)sizeof(sockaddr_in) && src->sa_family == AF_INET)
@@ -272,6 +324,7 @@ static ssize_t h_recvfrom(int fd, void *buf, size_t n, int flags,
         // The received bytes ARE the classifier's payload (buf..buf+r), so STUN is
         // recognised from the real packet and never rewritten.
         bool rewrote = fixup_src(fd, src, *src_len, buf, (r > 0) ? (size_t)r : 0, &cls);
+        tally(rewrote, cls, before.sin_family == AF_INET);
         maybe_log(before.sin_addr.s_addr,
                   reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr,
                   before.sin_port, rewrote ? "tv-feedback" : cls);
@@ -282,6 +335,7 @@ static ssize_t h_recvfrom(int fd, void *buf, size_t n, int flags,
 static ssize_t h_recvmsg(int fd, msghdr *msg, int flags) {
     refresh_gate();
     ssize_t r = o_recvmsg(fd, msg, flags);
+    if (r >= 0) c_recv.fetch_add(1, std::memory_order_relaxed);
     if (r >= 0 && msg && msg->msg_name && msg->msg_namelen >= (socklen_t)sizeof(sockaddr_in)) {
         sockaddr *src = reinterpret_cast<sockaddr *>(msg->msg_name);
         sockaddr_in before = {};
@@ -295,6 +349,7 @@ static ssize_t h_recvmsg(int fd, msghdr *msg, int flags) {
         }
         const char *cls = nullptr;
         bool rewrote = fixup_src(fd, src, msg->msg_namelen, data, datalen, &cls);
+        tally(rewrote, cls, before.sin_family == AF_INET);
         maybe_log(before.sin_addr.s_addr,
                   reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr,
                   before.sin_port, rewrote ? "tv-feedback" : cls);
@@ -304,11 +359,13 @@ static ssize_t h_recvmsg(int fd, msghdr *msg, int flags) {
 
 static ssize_t h_sendto(int fd, const void *buf, size_t n, int flags,
                         const sockaddr *dst, socklen_t dst_len) {
+    c_send.fetch_add(1, std::memory_order_relaxed);
     record_dest(fd, dst, dst_len);
     return o_sendto(fd, buf, n, flags, dst, dst_len);
 }
 
 static ssize_t h_sendmsg(int fd, const msghdr *msg, int flags) {
+    c_send.fetch_add(1, std::memory_order_relaxed);
     if (msg && msg->msg_name)
         record_dest(fd, reinterpret_cast<const sockaddr *>(msg->msg_name), msg->msg_namelen);
     return o_sendmsg(fd, msg, flags);
@@ -348,13 +405,15 @@ static int find_cast_lib(struct dl_phdr_info *info, size_t, void *data) {
     return 0;
 }
 
-static void patch_cast_lib(const LibInfo &li) {
-    static xh_elf_t elf;                               // xh_elf keeps pointers into li.name
+static bool patch_cast_lib(const LibInfo &li) {
+    static xh_elf_t elf;                               // xh_elf keeps a pointer to the name
     static char name[512];
     memcpy(name, li.name, sizeof(name));
-    if (xh_elf_init(&elf, li.base, name) != 0) {
-        LOGW("%s found but its ELF could not be parsed; shim inactive", name);
-        return;
+    status("found %s at base %p", name, (void *)li.base);
+    int rc = xh_elf_init(&elf, li.base, name);
+    if (rc != 0) {
+        status("ERROR: xh_elf_init failed (rc %d) for %s; shim inactive", rc, name);
+        return false;
     }
     // Originals stay the dlsym'd libc functions (seeded in install_hooks), so the
     // proxies never call back into a GOT entry.
@@ -366,43 +425,87 @@ static void patch_cast_lib(const LibInfo &li) {
         {"close",    (void *)h_close},
     };
     int ok = 0;
-    char done[96] = {0};
+    char res[160] = {0};
     for (auto &h : hooks) {
-        if (xh_elf_hook(&elf, h.sym, h.fn, nullptr) == 0) {
-            ok++;
-            strncat(done, " ", sizeof(done) - strlen(done) - 1);
-            strncat(done, h.sym, sizeof(done) - strlen(done) - 1);
-        }
+        int hr = xh_elf_hook(&elf, h.sym, h.fn, nullptr);
+        if (hr == 0) ok++;
+        char one[32];
+        snprintf(one, sizeof(one), " %s=%d", h.sym, hr);
+        strncat(res, one, sizeof(res) - strlen(res) - 1);
     }
-    LOGI("patched %s: %d/5 hooks (%s )", name, ok, done);
+    status("patched %s: %d/5 hooks (rc:%s) -- 0 = hooked", name, ok, res);
+    return ok > 0;
 }
 
-// Waits (cheaply) for the cast library to be loaded, patches it once, exits.
+// Logs, once, every library the linker reports from inside an APK, so if the
+// name match ever fails we can see the real names in one run.
+static int list_apk_libs(struct dl_phdr_info *info, size_t, void *) {
+    if (info->dlpi_name && (strstr(info->dlpi_name, ".apk") || strstr(info->dlpi_name, "p2p")))
+        status("  linker reports: %s", info->dlpi_name);
+    return 0;
+}
+
+static void stats_tick() {
+    static uint32_t last_recv = 0, last_send = 0;
+    uint32_t r = c_recv.load(std::memory_order_relaxed), s = c_send.load(std::memory_order_relaxed);
+    if (r == last_recv && s == last_send) return;              // only while there's traffic
+    last_recv = r; last_send = s;
+    status("stats: shim=%d recv %u (ipv4 %u) send %u | rewrites %u, stun-left %u, "
+           "non-cast %u, non-lan %u, cross-subnet %u",
+           g_enabled.load() ? 1 : 0, r, c_recv_v4.load(), s, c_rewrite.load(), c_stun.load(),
+           c_nocast.load(), c_nolan.load(), c_xsub.load());
+}
+
+// Waits (cheaply) for the cast library, patches it once, then writes a stats
+// line every 10 s while it carries traffic (counters are cumulative).
 static void *watch_for_cast_lib(void *) {
-    for (;;) {
+    status("watcher started, polling for %s every 0.5 s", CAST_LIB);
+    for (unsigned polls = 1;; polls++) {
         LibInfo li = {};
         if (dl_iterate_phdr(find_cast_lib, &li) && li.base != 0) {
-            patch_cast_lib(li);
-            return nullptr;
+            status("%s appeared after %u polls", CAST_LIB, polls);
+            if (!patch_cast_lib(li)) dl_iterate_phdr(list_apk_libs, nullptr);
+            break;
+        }
+        if (polls == 60) {                                       // 30 s: show what IS loaded
+            status("still waiting for %s after 30 s; APK libraries the linker reports:", CAST_LIB);
+            dl_iterate_phdr(list_apk_libs, nullptr);
+        } else if (polls % 600 == 0) {
+            status("still waiting for %s (%u s)", CAST_LIB, polls / 2);
         }
         usleep(500 * 1000);
     }
+    for (;;) {
+        sleep(10);
+        refresh_gate();
+        stats_tick();
+    }
+    return nullptr;
 }
 
 static void install_hooks() {
+    {   // fresh status file for this Horizon process
+        pthread_mutex_lock(&g_file_lock);
+        FILE *f = fopen(STATUS_FILE, "w");
+        if (f) fclose(f);
+        pthread_mutex_unlock(&g_file_lock);
+    }
     seed(o_recvfrom, "recvfrom");
     seed(o_recvmsg,  "recvmsg");
     seed(o_sendto,   "sendto");
     seed(o_sendmsg,  "sendmsg");
     seed(o_close,    "close");
     if (!o_recvfrom || !o_recvmsg || !o_sendto || !o_sendmsg || !o_close) {
-        LOGW("could not resolve libc socket calls; shim not installed");
+        status("ERROR: could not resolve libc socket calls; shim not installed");
         return;
     }
     refresh_gate();
+    status("installed in com.oculus.horizon (v4), cast_shim=%d log=%d",
+           g_enabled.load() ? 1 : 0, g_log.load() ? 1 : 0);
     pthread_t t;
-    if (pthread_create(&t, nullptr, watch_for_cast_lib, nullptr) == 0) pthread_detach(t);
-    LOGI("installed in com.oculus.horizon, waiting for %s (set debug.qe.cast_shim 1 to enable)", CAST_LIB);
+    int pr = pthread_create(&t, nullptr, watch_for_cast_lib, nullptr);
+    if (pr == 0) pthread_detach(t);
+    else status("ERROR: watcher thread not started (%d)", pr);
 }
 
 // ---------------------------------------------------------------------------
@@ -417,6 +520,9 @@ public:
         if (args && args->nice_name) {
             const char *name = env_->GetStringUTFChars(args->nice_name, nullptr);
             mine_ = name && strcmp(name, "com.oculus.horizon") == 0;
+            if (name && strstr(name, "oculus.horizon"))
+                LOGI("preAppSpecialize: %s (uid %d) -> %s", name, args->uid,
+                     mine_ ? "installing" : "skipped");
             if (name) env_->ReleaseStringUTFChars(args->nice_name, name);
         }
         // Don't request DLCLOSE when we're going to hook: our code must stay mapped.
