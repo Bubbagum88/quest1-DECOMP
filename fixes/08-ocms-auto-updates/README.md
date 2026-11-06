@@ -1,5 +1,16 @@
 # 08: Keep Meta's app auto-updates off
 
+**What keeps updates off (keep all of these in mind):**
+
+| # | Setting | Blocks | Where |
+| - | ------- | ------ | ----- |
+| 1 | `persist.ovr.ota.enabled=false` | OS updates (OSUpdater checks it before every check) | set by PrivateQuest setup |
+| 2 | `com.oculus.updater` disabled (`pm disable-user --user 0`) | OS updates, second block | 2026-11-06 19:59 |
+| 3 | Account "auto-update apps" (`auto_updates_enabled`) OFF | App updates, Meta's own apps included | Meta Horizon phone app |
+| 4 | QuestEnhancer `OcmsUpdateHooks` (scope `com.oculus.ocms`) | App updates even if Meta turns 3 back on | this fix |
+
+Gap: an OS update already downloaded before 1/2 were set still installs.
+
 **Problem.** On 2026-11-06 at 19:39 OCMS (`com.oculus.ocms`) auto-updated Chats
 (`com.oculus.socialplatform`) from the stock v155 to v295, which needs a class the
 Quest 1 firmware doesn't have, and re-enabled it: a crash loop (see 02).
