@@ -62,6 +62,16 @@ It is self-learning and self-limiting:
   rewrites the reported source IP to the IP we sent to. `GetConnection` then
   matches the existing writable connection and the packet is delivered. A
   cross-subnet source (e.g. a relayed peer) is left untouched.
+- **STUN is never rewritten.** A packet carrying the STUN magic cookie
+  (`0x2112A442` at bytes 4–7, the same test WebRTC's own demux uses) passes
+  through as-is, so the ICE handshake for the TV, parties and everything else
+  completes natively. Only non-STUN media (RTP/RTCP), the traffic WebRTC was
+  dropping, is ever a rewrite candidate. (v1 rewrote STUN too and broke cast
+  setup.)
+- It only engages on a socket whose learned peer is a private LAN address
+  (10/8, 172.16/12, 192.168/16, 169.254/16).
+- Hooks are refreshed once, when `liboculus_p2p.so` loads, not on every
+  `dlopen`.
 
 A healthy connection (party, voice, data channel, or a single-homed receiver)
 always replies from the address we sent to, so the source already matches and the

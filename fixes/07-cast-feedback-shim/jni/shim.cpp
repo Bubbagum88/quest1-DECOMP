@@ -138,10 +138,49 @@ static void forget_fd(int fd) {
     pthread_mutex_unlock(&g_lock);
 }
 
-// If the inbound packet came on a port we have sent to but from a different IP,
-// rewrite the reported source IP to the IP we sent to on that port. Returns true
-// if it rewrote (for logging).
-static bool fixup_src(int fd, sockaddr *addr, socklen_t len) {
+// A private/LAN IPv4 address (RFC1918 + link-local). The dual-homed receiver we
+// fix is always on the LAN; a public/relayed source is never our target, so we
+// only ever engage when the peer we learned is private. Argument in network order.
+static bool is_private_v4(uint32_t ip_net) {
+    uint32_t h = ntohl(ip_net);
+    if ((h & 0xFF000000u) == 0x0A000000u) return true;            // 10.0.0.0/8
+    if ((h & 0xFFF00000u) == 0xAC100000u) return true;            // 172.16.0.0/12
+    if ((h & 0xFFFF0000u) == 0xC0A80000u) return true;            // 192.168.0.0/16
+    if ((h & 0xFFFF0000u) == 0xA9FE0000u) return true;            // 169.254.0.0/16 link-local
+    return false;
+}
+
+// STUN detection, mirroring WebRTC's own demux (port.cc): a UDP payload is a STUN
+// message when its first two bits are 0 and the magic cookie 0x2112A442 sits at
+// bytes 4-7. ICE binding requests/responses/indications match this; RTP/RTCP media
+// never do (RTP's first byte is 0x80+, version 2). We must leave STUN UNTOUCHED so
+// the ICE handshake completes natively for every peer; only non-STUN media is ever
+// a rewrite candidate -- which is exactly the traffic WebRTC was dropping as
+// "non-STUN packet from unknown address".
+static bool is_stun(const void *data, size_t n) {
+    if (data == nullptr || n < 8) return false;
+    const unsigned char *b = reinterpret_cast<const unsigned char *>(data);
+    if ((b[0] & 0xC0) != 0x00) return false;                      // top 2 bits must be 0
+    return b[4] == 0x21 && b[5] == 0x12 && b[6] == 0xA4 && b[7] == 0x42;
+}
+
+// Classify an inbound datagram and, if it is the dual-homed TV's media feedback,
+// rewrite its reported source IP to the address we negotiated against so WebRTC's
+// exact-match lookup (Port::GetConnection) succeeds. Returns true if it rewrote;
+// *cls is set to a short classification for logging in every case we examined.
+//
+// Rewrite ONLY when ALL hold:
+//   * the feature is enabled,
+//   * this fd has a recorded cast peer we have sent to (so the connection is being
+//     / has been established on this fd) and that peer is a private LAN address,
+//   * the packet is NOT STUN (ICE stays native),
+//   * the source is the same /24 as the recorded peer but a different host octet
+//     and the same port (the dual-homed-receiver signature).
+// Anything else -- party/voice/data replies that already match, cross-subnet or
+// public sources, non-cast fds, STUN -- passes through verbatim.
+static bool fixup_src(int fd, sockaddr *addr, socklen_t len,
+                      const void *data, size_t datalen, const char **cls) {
+    *cls = nullptr;
     if (!g_enabled.load(std::memory_order_relaxed)) return false;
     if (fd < 0 || fd >= FD_CAP || addr == nullptr || len < (socklen_t)sizeof(sockaddr_in)) return false;
     if (addr->sa_family != AF_INET) return false;
@@ -159,16 +198,24 @@ static bool fixup_src(int fd, sockaddr *addr, socklen_t len) {
     }
     pthread_mutex_unlock(&g_lock);
 
-    if (want == 0 || want == ip) return false;     // unknown port, or already matches
-    // Only the dual-homed-LAN signature: same /24, differing host octet. A
-    // legitimately cross-subnet source (e.g. a relayed peer) is left alone.
-    if ((want & htonl(0xFFFFFF00u)) != (ip & htonl(0xFFFFFF00u))) return false;
+    if (want == 0) { *cls = "local/non-cast"; return false; }     // not a fd we send on this port
+    if (!is_private_v4(want)) { *cls = "non-lan"; return false; } // relayed/public peer: never ours
+    if (want == ip) return false;                                // already matches (healthy: party/voice/single-homed)
+    // Same /24, differing host octet, same port == dual-homed-LAN signature.
+    if ((want & htonl(0xFFFFFF00u)) != (ip & htonl(0xFFFFFF00u))) { *cls = "cross-subnet"; return false; }
+    if (is_stun(data, datalen)) { *cls = "stun"; return false; } // leave ICE alone -- the critical guard
+
     in->sin_addr.s_addr = want;
+    *cls = "tv-feedback";
     return true;
 }
 
-static void maybe_log(uint32_t from, uint32_t to, uint16_t port) {
+// Rate-limited diagnostic (setprop debug.qe.cast_shim_log 1). Logs the rewrite we
+// made, and -- when the same-/24 dual-homed case arrived as STUN -- logs that we
+// correctly left it alone, so on-device we can see the classifier working.
+static void maybe_log(uint32_t from, uint32_t to, uint16_t port, const char *cls) {
     if (!g_log.load(std::memory_order_relaxed)) return;
+    if (cls == nullptr) return;
     static std::atomic<time_t> last{0};
     time_t now = time(nullptr);
     time_t prev = last.load(std::memory_order_relaxed);
@@ -177,7 +224,10 @@ static void maybe_log(uint32_t from, uint32_t to, uint16_t port) {
     char a[INET_ADDRSTRLEN], b[INET_ADDRSTRLEN];
     inet_ntop(AF_INET, &from, a, sizeof(a));
     inet_ntop(AF_INET, &to,   b, sizeof(b));
-    LOGI("cast feedback: src %s -> %s (port %u) so WebRTC accepts it", a, b, ntohs(port));
+    if (strcmp(cls, "tv-feedback") == 0)
+        LOGI("classified tv-feedback: src %s -> %s (port %u) rewritten so WebRTC accepts it", a, b, ntohs(port));
+    else if (strcmp(cls, "stun") == 0)
+        LOGI("classified stun: src %s (port %u) left untouched (ICE stays native)", a, ntohs(port));
 }
 
 // ---------------------------------------------------------------------------
@@ -211,9 +261,13 @@ static ssize_t h_recvfrom(int fd, void *buf, size_t n, int flags,
         sockaddr_in before = {};
         if (*src_len >= (socklen_t)sizeof(sockaddr_in) && src->sa_family == AF_INET)
             before = *reinterpret_cast<sockaddr_in *>(src);
-        if (fixup_src(fd, src, *src_len))
-            maybe_log(before.sin_addr.s_addr,
-                      reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr, before.sin_port);
+        const char *cls = nullptr;
+        // The received bytes ARE the classifier's payload (buf..buf+r), so STUN is
+        // recognised from the real packet and never rewritten.
+        bool rewrote = fixup_src(fd, src, *src_len, buf, (r > 0) ? (size_t)r : 0, &cls);
+        maybe_log(before.sin_addr.s_addr,
+                  reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr,
+                  before.sin_port, rewrote ? "tv-feedback" : cls);
     }
     return r;
 }
@@ -225,9 +279,18 @@ static ssize_t h_recvmsg(int fd, msghdr *msg, int flags) {
         sockaddr *src = reinterpret_cast<sockaddr *>(msg->msg_name);
         sockaddr_in before = {};
         if (src->sa_family == AF_INET) before = *reinterpret_cast<sockaddr_in *>(src);
-        if (fixup_src(fd, src, msg->msg_namelen))
-            maybe_log(before.sin_addr.s_addr,
-                      reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr, before.sin_port);
+        // A datagram's header bytes are in the first iovec; use them to classify.
+        const void *data = nullptr; size_t datalen = 0;
+        if (msg->msg_iov && msg->msg_iovlen > 0) {
+            data = msg->msg_iov[0].iov_base;
+            datalen = msg->msg_iov[0].iov_len;
+            if ((size_t)r < datalen) datalen = (size_t)r;   // never read past what arrived
+        }
+        const char *cls = nullptr;
+        bool rewrote = fixup_src(fd, src, msg->msg_namelen, data, datalen, &cls);
+        maybe_log(before.sin_addr.s_addr,
+                  reinterpret_cast<sockaddr_in *>(src)->sin_addr.s_addr,
+                  before.sin_port, rewrote ? "tv-feedback" : cls);
     }
     return r;
 }
@@ -249,18 +312,23 @@ static int h_close(int fd) {
     return o_close(fd);
 }
 
-// A library just loaded (e.g. the cast library when a cast starts): re-run the
-// hooks so its GOT gets patched too. Async, so this never does work under the
-// linker lock.
+// The cast library (liboculus_p2p.so) loads lazily when a cast starts, AFTER our
+// install. Re-hook ONLY when that specific library loads -- not on every dlopen.
+// (The previous code refreshed on every library load, a storm of GOT re-scans
+// right during the timing-sensitive cast handshake; that is gone.)
+static bool is_cast_lib(const char *path) {
+    return path != nullptr && strstr(path, "oculus_p2p") != nullptr;
+}
+
 static void *h_android_dlopen_ext(const char *path, int flags, const void *extinfo) {
     void *h = o_adlopen(path, flags, extinfo);
-    if (h) xhook_refresh(1);
+    if (h && is_cast_lib(path)) xhook_refresh(1);   // async refresh, off the linker lock
     return h;
 }
 
 static void *h_dlopen(const char *path, int flags) {
     void *h = o_dlopen(path, flags);
-    if (h) xhook_refresh(1);
+    if (h && is_cast_lib(path)) xhook_refresh(1);
     return h;
 }
 
