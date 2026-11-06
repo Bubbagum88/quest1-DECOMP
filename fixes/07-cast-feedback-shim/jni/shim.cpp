@@ -160,6 +160,9 @@ static bool fixup_src(int fd, sockaddr *addr, socklen_t len) {
     pthread_mutex_unlock(&g_lock);
 
     if (want == 0 || want == ip) return false;     // unknown port, or already matches
+    // Only the dual-homed-LAN signature: same /24, differing host octet. A
+    // legitimately cross-subnet source (e.g. a relayed peer) is left alone.
+    if ((want & htonl(0xFFFFFF00u)) != (ip & htonl(0xFFFFFF00u))) return false;
     in->sin_addr.s_addr = want;
     return true;
 }

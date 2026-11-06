@@ -58,9 +58,10 @@ It is self-learning and self-limiting:
 
 - On `sendto()` / `sendmsg()` it records, per socket fd, the `(ip,port)` we send to.
 - On `recvfrom()` / `recvmsg()`, if a packet arrives on a **port we have sent to**
-  but from a **different IP** than the one we sent to on that port, it rewrites the
-  reported source IP to the IP we sent to. `GetConnection` then matches the
-  existing writable connection and the packet is delivered.
+  but from a **different IP in the same /24** (the dual-homed-LAN signature), it
+  rewrites the reported source IP to the IP we sent to. `GetConnection` then
+  matches the existing writable connection and the packet is delivered. A
+  cross-subnet source (e.g. a relayed peer) is left untouched.
 
 A healthy connection (party, voice, data channel, or a single-homed receiver)
 always replies from the address we sent to, so the source already matches and the
