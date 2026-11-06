@@ -43,4 +43,4 @@ dormant once setup is complete. Controller firmware is a separate updater.
 (OCMS stays enabled; disable it with `pm disable-user --user 0 com.oculus.ocms`
 if you want no app installs at all).
 
-**Status.** Written 2026-11-06, not yet on the headset.
+**Status.** Installed 2026-11-06 21:49 (QuestEnhancer CI run 19, 9c0c34d). Log: `auto-updates blocked`, then `auto-update run blocked (OCMS would have allowed it)` 3 s after OCMS started. No crashes since.
