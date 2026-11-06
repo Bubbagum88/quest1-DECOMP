@@ -35,6 +35,12 @@ OS updates are separate and already off (`persist.ovr.ota.enabled=false`).
 **Check.** Open the Store once (starts OCMS with the hook), run `06-questenhancer/qe-check.sh` and look for
 `QuestEnhancer/OcmsUpdates: auto-updates blocked`.
 
+**Test it any time** (run from `E:\Projects\quest1-root-project`, adb = `.\tools\platform-tools\adb.exe -s 192.168.1.95:5555`):
+1. Force OCMS's auto-update job (id 1828726819): `adb shell "su -c 'cmd jobscheduler run -f com.oculus.ocms 1828726819'"`
+2. After ~10 s: `adb logcat -d | findstr OcmsUpdates` shows a new `auto-update run blocked` line.
+3. Scope still has OCMS: `adb shell "su -c 'sh /data/adb/modules/zygisk_vector/cli scope ls org.codeberg.anonymous950.questenhancer'"`
+Verified this way 2026-11-06 21:51:09. Re-check after updating/removing QuestEnhancer, changing Vector/Zygisk, or a factory reset.
+
 **Not covered.** The Store app updates its own React Native code over the air.
 The setup-time core-app installer (CoreAppManager) ignores the setting but is
 dormant once setup is complete. Controller firmware is a separate updater.
