@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Navigate up</string>
+    <string name="_name_removed__res_0x7f100001">Done</string>
+    <string name="_name_removed__res_0x7f100002">OFF</string>
+    <string name="_name_removed__res_0x7f100003">ON</string>
+    <string name="_name_removed__res_0x7f100004">Search…</string>
+    <string name="_name_removed__res_0x7f100005">Clear query</string>
+    <string name="_name_removed__res_0x7f100006">Search</string>
+    <string name="_name_removed__res_0x7f100007">Submit query</string>
+    <string name="_name_removed__res_0x7f100008">Voice search</string>
+    <string name="_name_removed__res_0x7f100009">Collapse</string>
+    <string name="_name_removed__res_0x7f10000c">Create link</string>
+    <string name="_name_removed__res_0x7f10000f">Opens given app ID in the store. Should be used in scenarios where the user wants to open an app, but is not installed; in this case, we should redirect them to the store to install it.</string>
+    <string name="_name_removed__res_0x7f100030">Combo box</string>
+    <string name="_name_removed__res_0x7f100033">Button, image</string>
+    <string name="_name_removed__res_0x7f100036">Menu bar</string>
+    <string name="_name_removed__res_0x7f100037">Menu item</string>
+    <string name="_name_removed__res_0x7f100040">Progress bar</string>
+    <string name="_name_removed__res_0x7f100041">Radio group</string>
+    <string name="_name_removed__res_0x7f100044">Scroll bar</string>
+    <string name="_name_removed__res_0x7f100045">Skip backwards 15 seconds</string>
+    <string name="_name_removed__res_0x7f100046">Skip forwards 15 seconds</string>
+    <string name="_name_removed__res_0x7f100047">Spin button</string>
+    <string name="_name_removed__res_0x7f10004c">Tab list</string>
+    <string name="_name_removed__res_0x7f10004e">Tool bar</string>
+    <string name="_name_removed__res_0x7f100052">Important notifications</string>
+</resources>

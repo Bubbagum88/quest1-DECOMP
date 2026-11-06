@@ -1,0 +1,427 @@
+{
+  "prefetchableEntrypoints": {
+    "StoreCommerceIAP.entrypoint": [
+      {
+        "queryID": "29067888029474131",
+        "queryName": "StorePurchaseDialogCreateOrderQuery",
+        "variables": {
+          "appId": {
+            "type": "route_param",
+            "name": "appID"
+          },
+          "sku": {
+            "type": "route_param",
+            "name": "sku"
+          },
+          "__relay_internal__pv__IsLightweightCheckoutEnabledrelayprovider": {
+            "type": "config_backed",
+            "paramType": "boolean",
+            "name": "oculus_store:enable_lightweight_checkout"
+          }
+        },
+        "metadata": {
+          "is_distillery": false
+        }
+      }
+    ],
+    "StorePDP.entrypoint": [
+      {
+        "queryID": "39669935249317706",
+        "queryName": "HomeStorePDPRootQuery",
+        "variables": {
+          "itemID": {
+            "type": "route_param",
+            "name": "itemID"
+          },
+          "imageScale": {
+            "type": "custom",
+            "name": "react_native_pixel_ratio"
+          },
+          "isControllerConnected": {
+            "type": "op_ternary",
+            "condition": {
+              "type": "op_eq",
+              "left": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:enable_store_view_filter"
+              },
+              "right": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "ifTrue": {
+              "type": "null",
+              "value": null
+            },
+            "ifFalse": {
+              "type": "op_ternary",
+              "condition": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:enable_controller_status_on_prefetch"
+              },
+              "ifTrue": {
+                "type": "custom",
+                "name": "store_controller_connected"
+              },
+              "ifFalse": {
+                "type": "null",
+                "value": null
+              }
+            }
+          },
+          "viewerNeedsController": {
+            "type": "op_and",
+            "left": {
+              "type": "config_backed",
+              "paramType": "boolean",
+              "name": "oculus_store:enable_controller_status_on_prefetch"
+            },
+            "right": {
+              "type": "op_ternary",
+              "condition": {
+                "type": "custom",
+                "name": "store_controller_connected"
+              },
+              "ifTrue": {
+                "type": "boolean",
+                "value": false
+              },
+              "ifFalse": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:controllers_sold_separately"
+              }
+            }
+          },
+          "__relay_internal__pv__shouldShowPromotionsOnVRPDPrelayprovider": {
+            "type": "config_backed",
+            "paramType": "boolean",
+            "name": "oculus_store:is_vr_promo_code_pdp_enabled"
+          },
+          "__relay_internal__pv__isPDPReleaseChannelSelectorEnabledrelayprovider": {
+            "type": "config_backed",
+            "paramType": "boolean",
+            "name": "oculus_store:enable_pdp_release_channel_selector"
+          },
+          "__relay_internal__pv__isPreOrderBundleEnabledrelayprovider": {
+            "type": "config_backed",
+            "paramType": "boolean",
+            "name": "oculus_store:is_pre_order_bundle_enabled"
+          },
+          "__relay_internal__pv__isSubscriptionReferralEnabledrelayprovider": {
+            "type": "config_backed",
+            "paramType": "boolean",
+            "name": "oculus_store:subscription_referrals_enabled"
+          }
+        },
+        "metadata": {
+          "is_distillery": false
+        }
+      },
+      {
+        "queryID": "26515078594856877",
+        "queryName": "StoreTopMainHeaderQuery",
+        "variables": {
+          "onboardingMilestoneID": {
+            "type": "string",
+            "value": "2644361039148753"
+          },
+          "hmdType": {
+            "type": "string",
+            "value": "MONTEREY"
+          },
+          "useTestStore": {
+            "type": "boolean",
+            "value": false
+          },
+          "storeIDOverride": {
+            "type": "null",
+            "value": null
+          },
+          "__relay_internal__pv__HomeDiscoStoreToolbarAccountButtonShouldShowCreditBalancerelayprovider": {
+            "type": "op_eq",
+            "left": {
+              "type": "config_backed",
+              "paramType": "boolean",
+              "name": "oculus_store:enable_meta_credit_pill"
+            },
+            "right": {
+              "type": "boolean",
+              "value": false
+            }
+          }
+        },
+        "metadata": {
+          "is_distillery": false
+        }
+      }
+    ],
+    "StoreHome.entrypoint": [
+      {
+        "queryID": "28906929635639039",
+        "queryName": "StoreHomeRootPageQuery",
+        "variables": {
+          "isOsDefaultApp": {
+            "type": "boolean",
+            "value": false
+          },
+          "shouldOnlyReturnFirstView": {
+            "type": "boolean",
+            "value": true
+          },
+          "storeViewTypes": {
+            "type": "array",
+            "value": [
+              {
+                "type": "string",
+                "value": "LANDING_MENU_3D"
+              }
+            ]
+          },
+          "hmdType": {
+            "type": "string",
+            "value": "MONTEREY"
+          },
+          "useTestStore": {
+            "type": "boolean",
+            "value": false
+          },
+          "storeIDOverride": {
+            "type": "null",
+            "value": null
+          },
+          "cursor": {
+            "type": "null",
+            "value": null
+          },
+          "count": {
+            "type": "double",
+            "value": 3
+          },
+          "imageScale": {
+            "type": "custom",
+            "name": "react_native_pixel_ratio"
+          },
+          "seedID": {
+            "type": "null",
+            "value": null
+          },
+          "storeViewFilter": {
+            "type": "op_ternary",
+            "condition": {
+              "type": "op_eq",
+              "left": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:enable_store_view_filter"
+              },
+              "right": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "ifTrue": {
+              "type": "null",
+              "value": null
+            },
+            "ifFalse": {
+              "type": "object",
+              "value": {
+                "request_viewer_default": {
+                  "type": "boolean",
+                  "value": true
+                }
+              }
+            }
+          },
+          "isControllerConnected": {
+            "type": "op_ternary",
+            "condition": {
+              "type": "op_eq",
+              "left": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:enable_store_view_filter"
+              },
+              "right": {
+                "type": "boolean",
+                "value": false
+              }
+            },
+            "ifTrue": {
+              "type": "null",
+              "value": null
+            },
+            "ifFalse": {
+              "type": "op_ternary",
+              "condition": {
+                "type": "config_backed",
+                "paramType": "boolean",
+                "name": "oculus_store:enable_controller_status_on_prefetch"
+              },
+              "ifTrue": {
+                "type": "custom",
+                "name": "store_controller_connected"
+              },
+              "ifFalse": {
+                "type": "null",
+                "value": null
+              }
+            }
+          }
+        },
+        "enableForOfflineCacheJob": {
+          "type": "boolean",
+          "value": true
+        },
+        "includeIf": {
+          "type": "boolean",
+          "value": true
+        },
+        "metadata": {
+          "is_distillery": false
+        }
+      },
+      {
+        "queryID": "26515078594856877",
+        "queryName": "StoreTopMainHeaderQuery",
+        "variables": {
+          "onboardingMilestoneID": {
+            "type": "string",
+            "value": "2644361039148753"
+          },
+          "hmdType": {
+            "type": "string",
+            "value": "MONTEREY"
+          },
+          "useTestStore": {
+            "type": "boolean",
+            "value": false
+          },
+          "storeIDOverride": {
+            "type": "null",
+            "value": null
+          },
+          "__relay_internal__pv__HomeDiscoStoreToolbarAccountButtonShouldShowCreditBalancerelayprovider": {
+            "type": "op_eq",
+            "left": {
+              "type": "config_backed",
+              "paramType": "boolean",
+              "name": "oculus_store:enable_meta_credit_pill"
+            },
+            "right": {
+              "type": "boolean",
+              "value": false
+            }
+          }
+        },
+        "enableForOfflineCacheJob": {
+          "type": "boolean",
+          "value": true
+        },
+        "metadata": {
+          "is_distillery": false
+        }
+      }
+    ]
+  },
+  "customVariables": {
+    "StoreCommerceIAP.entrypoint": [
+      {
+        "type": "route_param",
+        "name": "appID"
+      },
+      {
+        "type": "route_param",
+        "name": "sku"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_lightweight_checkout"
+      }
+    ],
+    "StorePDP.entrypoint": [
+      {
+        "type": "route_param",
+        "name": "itemID"
+      },
+      {
+        "type": "custom",
+        "name": "react_native_pixel_ratio"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_store_view_filter"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_controller_status_on_prefetch"
+      },
+      {
+        "type": "custom",
+        "name": "store_controller_connected"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:controllers_sold_separately"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:is_vr_promo_code_pdp_enabled"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_pdp_release_channel_selector"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:is_pre_order_bundle_enabled"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:subscription_referrals_enabled"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_meta_credit_pill"
+      }
+    ],
+    "StoreHome.entrypoint": [
+      {
+        "type": "custom",
+        "name": "react_native_pixel_ratio"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_store_view_filter"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_controller_status_on_prefetch"
+      },
+      {
+        "type": "custom",
+        "name": "store_controller_connected"
+      },
+      {
+        "type": "config_backed",
+        "paramType": "boolean",
+        "name": "oculus_store:enable_meta_credit_pill"
+      }
+    ]
+  }
+}

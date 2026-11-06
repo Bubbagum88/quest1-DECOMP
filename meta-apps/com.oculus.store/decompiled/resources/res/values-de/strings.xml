@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Nach oben</string>
+    <string name="_name_removed__res_0x7f100001">Fertig</string>
+    <string name="_name_removed__res_0x7f100002">AUS</string>
+    <string name="_name_removed__res_0x7f100003">AN</string>
+    <string name="_name_removed__res_0x7f100004">Suchen…</string>
+    <string name="_name_removed__res_0x7f100005">Suchanfrage löschen</string>
+    <string name="_name_removed__res_0x7f100006">Suche</string>
+    <string name="_name_removed__res_0x7f100007">Anfrage senden</string>
+    <string name="_name_removed__res_0x7f100008">Sprachsuche</string>
+    <string name="_name_removed__res_0x7f100009">Minimieren</string>
+    <string name="_name_removed__res_0x7f10000a">Warnhinweis</string>
+    <string name="_name_removed__res_0x7f10000c">Link erstellen</string>
+    <string name="_name_removed__res_0x7f10000f">Öffnet die jeweilige App-ID im Store. Sollte in Fällen verwendet werden, wenn der Nutzer eine App öffnen möchte, diese aber nicht installiert ist. In diesem Fall leiten wir den Nutzer zum Store weiter, damit er die App installieren kann.</string>
+    <string name="_name_removed__res_0x7f100030">Kombinationsfeld</string>
+    <string name="_name_removed__res_0x7f100032">Bild</string>
+    <string name="_name_removed__res_0x7f100033">Button, Bild</string>
+    <string name="_name_removed__res_0x7f100035">Menü</string>
+    <string name="_name_removed__res_0x7f100036">Menüleiste</string>
+    <string name="_name_removed__res_0x7f100037">Menüpunkt</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Video abspielen oder anhalten</string>
+    <string name="_name_removed__res_0x7f10003f">Video-Status</string>
+    <string name="_name_removed__res_0x7f100040">Statusanzeige</string>
+    <string name="_name_removed__res_0x7f100041">Gruppe von Buttons</string>
+    <string name="_name_removed__res_0x7f100044">Scroll-Leiste</string>
+    <string name="_name_removed__res_0x7f100045">15 Sekunden zurückspulen</string>
+    <string name="_name_removed__res_0x7f100046">15 Sekunden vorspulen</string>
+    <string name="_name_removed__res_0x7f100047">Auswahl-Button</string>
+    <string name="_name_removed__res_0x7f100048">in Gebrauch</string>
+    <string name="_name_removed__res_0x7f100049">gemischt</string>
+    <string name="_name_removed__res_0x7f10004a">nicht ausgewählt</string>
+    <string name="_name_removed__res_0x7f10004b">Übersicht</string>
+    <string name="_name_removed__res_0x7f10004c">Tab-Liste</string>
+    <string name="_name_removed__res_0x7f10004e">Symbolleiste</string>
+    <string name="_name_removed__res_0x7f10004f">Lautstärkeregler</string>
+    <string name="_name_removed__res_0x7f100050">Benachrichtigungen</string>
+    <string name="_name_removed__res_0x7f100051">Allgemeine Benachrichtigungen</string>
+    <string name="_name_removed__res_0x7f100052">Wichtige Benachrichtigungen</string>
+    <string name="_name_removed__res_0x7f100053">Benachrichtigungen, die als Vorwarnungen angezeigt werden</string>
+</resources>

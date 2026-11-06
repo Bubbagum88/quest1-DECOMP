@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="_name_removed__res_0x7f030000">
+        <item>name:dynamicsurface1</item>
+    </array>
+    <array name="_name_removed__res_0x7f030001">
+        <item>name:dynamicsurface2</item>
+    </array>
+    <array name="_name_removed__res_0x7f030002">
+        <item>name:dynamicsurface3</item>
+    </array>
+    <array name="_name_removed__res_0x7f030003">
+        <item>name:dynamicsurface4</item>
+    </array>
+    <array name="_name_removed__res_0x7f030004">
+        <item>name:dynamicsurface5</item>
+    </array>
+    <array name="_name_removed__res_0x7f030005">
+        <item>name:dynamicsurface6</item>
+    </array>
+    <array name="_name_removed__res_0x7f030006">
+        <item>name:dynamicsurface7</item>
+    </array>
+    <array name="_name_removed__res_0x7f030007">
+        <item>name:dynamicsurface8</item>
+    </array>
+    <array name="_name_removed__res_0x7f030008">
+        <item>name:images</item>
+    </array>
+    <array name="_name_removed__res_0x7f030009">
+        <item>name:logbox</item>
+    </array>
+    <array name="_name_removed__res_0x7f03000a">
+        <item>name:#main</item>
+    </array>
+    <array name="_name_removed__res_0x7f03000b">
+        <item>@array/_name_removed__res_0x7f030008</item>
+        <item>@array/_name_removed__res_0x7f03000d</item>
+        <item>@array/_name_removed__res_0x7f030000</item>
+        <item>@array/_name_removed__res_0x7f030001</item>
+        <item>@array/_name_removed__res_0x7f030002</item>
+        <item>@array/_name_removed__res_0x7f030003</item>
+        <item>@array/_name_removed__res_0x7f030004</item>
+        <item>@array/_name_removed__res_0x7f030005</item>
+        <item>@array/_name_removed__res_0x7f030006</item>
+        <item>@array/_name_removed__res_0x7f030007</item>
+        <item>@array/_name_removed__res_0x7f03000a</item>
+        <item>@array/_name_removed__res_0x7f030009</item>
+        <item>@array/_name_removed__res_0x7f03000c</item>
+    </array>
+    <array name="_name_removed__res_0x7f03000c">
+        <item>name:redbox</item>
+    </array>
+    <array name="_name_removed__res_0x7f03000d">
+        <item>name:videos</item>
+    </array>
+</resources>

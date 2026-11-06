@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cornerRadius="?attr/_name_removed__res_0x7f040312"
+    app:solidBgColor="?attr/ocBackgroundPrimaryStop1"
+    class="com.oculus.ocui.view.drawable.OCPanelBackgroundDrawable"/>

@@ -1,0 +1,58 @@
+{
+  "ActiveEntitlement": {
+    "operation_name": "ActiveEntitlement",
+    "operation_name_hash": "1879998810",
+    "operation_text_hash": "11297509502692936722",
+    "client_doc_id": "187999881011297509502692936722",
+    "schema": "oculus"
+  },
+  "AppBinaryCombinedQuery": {
+    "operation_name": "AppBinaryCombinedQuery",
+    "operation_name_hash": "235148032",
+    "operation_text_hash": "7388027933101141400",
+    "client_doc_id": "2351480327388027933101141400",
+    "schema": "oculus"
+  },
+  "AssetListAndBinaryIdQuery": {
+    "operation_name": "AssetListAndBinaryIdQuery",
+    "operation_name_hash": "1283518552",
+    "operation_text_hash": "8778831439261297037",
+    "client_doc_id": "12835185528778831439261297037",
+    "schema": "oculus"
+  },
+  "DefaultApps": {
+    "operation_name": "DefaultApps",
+    "operation_name_hash": "4016348057",
+    "operation_text_hash": "15793995535096265853",
+    "client_doc_id": "401634805715793995535096265853",
+    "schema": "oculus"
+  },
+  "DefaultAppsConfig": {
+    "operation_name": "DefaultAppsConfig",
+    "operation_name_hash": "1620448100",
+    "operation_text_hash": "554479660193067486",
+    "client_doc_id": "1620448100554479660193067486",
+    "schema": "oculus"
+  },
+  "EntitlementInstallData": {
+    "operation_name": "EntitlementInstallData",
+    "operation_name_hash": "3837577919",
+    "operation_text_hash": "8158817235455175847",
+    "client_doc_id": "38375779198158817235455175847",
+    "schema": "oculus"
+  },
+  "LowBatteryNotification": {
+    "operation_name": "LowBatteryNotification",
+    "operation_name_hash": "2863952962",
+    "operation_text_hash": "2011187919438742135",
+    "client_doc_id": "28639529622011187919438742135",
+    "schema": "oculus"
+  },
+  "OculusACSIssueQuery": {
+    "operation_name": "OculusACSIssueQuery",
+    "operation_name_hash": "2527310106",
+    "operation_text_hash": "11189556172957396490",
+    "client_doc_id": "252731010611189556172957396490",
+    "schema": "oculus"
+  }
+}

@@ -1,0 +1,17 @@
+package X;
+
+import java.util.Set;
+
+/* renamed from: X.0pG, reason: invalid class name and case insensitive filesystem */
+/* loaded from: classes.dex */
+public abstract class AbstractC16700pG {
+    public static final Set<String> A00;
+
+    static {
+        String[] strArr = new String[75];
+        System.arraycopy(new String[]{"bluetooth.BluetoothMapContentObserver.action.MESSAGE_DELIVERY", "bluetooth.BluetoothMapContentObserver.action.MESSAGE_SENT", "bluetooth.btservice.action.ALARM_WAKEUP", "bluetooth.gatt.REFRESH_BATCHED_SCAN", "bluetooth.map.USER_CONFIRM_TIMEOUT", "bluetooth.pbap.authcancelled", "bluetooth.pbap.authchall", "bluetooth.pbap.authresponse", "bluetooth.pbap.userconfirmtimeout", "bluetooth.sap.action.DISCONNECT_ACTION", "bluetooth.sap.USER_CONFIRM_TIMEOUT", "cellbroadcastreceiver.GET_LATEST_CB_AREA_INFO", "content.pm.action.CAN_INTERACT_ACROSS_PROFILES_CHANGED", "ims.ACTION_PRESENCE_CHANGED", "ims.ACTION_PUBLISH_STATUS_CHANGED", "ims.ACTION_RCS_SERVICE_AVAILABLE", "ims.ACTION_RCS_SERVICE_DIED", "ims.ACTION_RCS_SERVICE_UNAVAILABLE", "ims.IMS_INCOMING_CALL", "ims.IMS_SERVICE_DOWN", "ims.IMS_SERVICE_UP", "ims.internal.uce.UCE_SERVICE_DOWN", "ims.internal.uce.UCE_SERVICE_UP", "imsconnection.DISCONNECTED", "intent.action.IMS_CONFIG_CHANGED", "intent.action.IMS_FEATURE_CHANGED", "intent.isim_refresh"}, 0, strArr, 0, 27);
+        System.arraycopy(new String[]{"internal.action.EUICC_FACTORY_RESET", "internal.action.EUICC_REMOVE_INVISIBLE_SUBSCRIPTIONS", "internal.intent.action.BUGREPORT_REQUESTED", "internal.location.ALARM_TIMEOUT", "internal.location.ALARM_WAKEUP", "internal.provider.action.VOICEMAIL_SMS_RECEIVED", "internal.stk.alpha_notify", "internal.stk.command", "internal.stk.icc_status_change", "internal.stk.session_end", "internal.telephony.ACTION_CARRIER_CERTIFICATE_DOWNLOAD", "internal.telephony.ACTION_LINE1_NUMBER_ERROR_DETECTED", "internal.telephony.ACTION_TEST_OVERRIDE_CARRIER_ID", "internal.telephony.ACTION_VOWIFI_ENABLED", "internal.telephony.action.COUNTRY_OVERRIDE", "internal.telephony.carrier_key_download_alarm", "internal.telephony.CARRIER_SIGNAL_DEFAULT_NETWORK_AVAILABLE", "internal.telephony.CARRIER_SIGNAL_PCO_VALUE", "internal.telephony.CARRIER_SIGNAL_REDIRECTED", "internal.telephony.CARRIER_SIGNAL_REQUEST_NETWORK_FAILED", "internal.telephony.CARRIER_SIGNAL_RESET", "internal.telephony.CARRIER_VVM_PACKAGE_INSTALLED", "internal.telephony.data-restart-trysetup", "internal.telephony.data-stall", "internal.telephony.OPEN_DEFAULT_SMS_APP", "internal.telephony.PROVISION", "internal.telephony.provisioning_apn_alarm"}, 0, strArr, 27, 27);
+        System.arraycopy(new String[]{"nfc_extras.action.AID_SELECTED", "nfc_extras.action.RF_FIELD_OFF_DETECTED", "nfc_extras.action.RF_FIELD_ON_DETECTED", "nfc.action.LLCP_DOWN", "nfc.action.LLCP_UP", "nfc.cardemulation.action.CLOSE_TAP_DIALOG", "nfc.handover.action.ALLOW_CONNECT", "nfc.handover.action.CANCEL_HANDOVER_TRANSFER", "nfc.handover.action.DENY_CONNECT", "nfc.handover.action.TIMEOUT_CONNECT", "phone.settings.CARRIER_PROVISIONING", "phone.settings.TRIGGER_CARRIER_PROVISIONING", "phone.SIP_ADD_PHONE", "phone.vvm.ACTION_VISUAL_VOICEMAIL_SERVICE_EVENT", "phone.vvm.omtp.sms.REQUEST_SENT", "settings.bluetooth.ACTION_DISMISS_PAIRING", "settings.location.MODE_CHANGING", "settings.network.DELETE_SUBSCRIPTION", "settings.network.SWITCH_TO_SUBSCRIPTION", "settings.wifi.action.NETWORK_REQUEST", "sync.SYNC_CONN_STATUS_CHANGED"}, 0, strArr, 54, 21);
+        A00 = AbstractC11460en.A03(strArr);
+    }
+}

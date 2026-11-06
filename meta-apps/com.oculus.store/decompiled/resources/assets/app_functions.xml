@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<appfunctions>
+    <appfunction>
+        <function_id>com.oculus.store.appfunctions.functions.OpenAppInStoreFunction#openAppInStore</function_id>
+        <schema_category>action</schema_category>
+        <schema_name>openAppInStoreAction</schema_name>
+        <schema_version>1</schema_version>
+        <enabled_by_default>true</enabled_by_default>
+    </appfunction>
+</appfunctions>
+
