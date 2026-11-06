@@ -7,7 +7,8 @@
 | `persist.ovr.ota.enabled` (persistent prop) | `false` | OS update checks (OSUpdater) | `adb shell getprop persist.ovr.ota.enabled` |
 | `persist.debug.oculus.disableota` | not set | second OS-update off switch | `adb shell getprop persist.debug.oculus.disableota` |
 | `com.oculus.updater` | disabled-user | OS OTA | `adb shell pm list packages -d` |
-| `com.oculus.ocms` | disabled-user | app auto-updates, and also Store installs | same |
+| `com.oculus.ocms` | **enabled** (re-enabled 21:46) | must stay on: with it disabled SystemUX crash-loops (`Unknown authority com.oculus.ocms.library` in `SystemUXApplication.initEntitlements`) | same |
+| account "auto-update apps" (`auto_updates_enabled`) | should be off (Meta Horizon phone app) | app auto-updates, Meta's own apps included | phone app |
 | `com.oculus.socialplatform` | disabled-user | crash loop after OCMS updated it | same |
 
 Other things on the headset that matter here:
