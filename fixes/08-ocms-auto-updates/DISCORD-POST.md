@@ -1,4 +1,17 @@
-Draft for the FreeXR Discord. Two messages, each under 2000 characters.
+Draft for the FreeXR Discord.
+
+## Short version (one message)
+
+**[v50] Blocking Meta app auto-updates on a rooted Quest 1**
+OCMS (Meta's app manager) auto-updated Chats to v295, which needs a class v50 doesn't have, so it crash-looped. OS-update blocking (PQ OTA toggle / disabling `com.oculus.updater`) doesn't cover app updates.
+Disabling OCMS stops the updates, but SystemUX reads its app list from OCMS, so then you get "SystemUX keeps stopping". **Don't disable OCMS.**
+**Finding:** every OCMS auto-update run goes through `AutoUpdateScheduler.A01()`. That only checks your account's "auto-update apps" setting. Meta's own apps aren't skipped, and there's no per-app skip list.
+**Patch:** a QuestEnhancer (Vector) hook that makes `A01` return false. Store installs and manual updates still work.
+Install the build, add `com.oculus.ocms` to its scope, and keep OCMS enabled.
+**Tested:** I forced the update job (`cmd jobscheduler run -f com.oculus.ocms 1828726819`). The log shows `OcmsUpdates: auto-update run blocked`, and none of the 61 Meta app versions changed.
+Build: https://github.com/Bubbagum88/QuestEnhancer
+
+## Long version (two messages, each under 2000 characters)
 
 ---
 
