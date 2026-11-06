@@ -61,6 +61,8 @@ Back up both boot slots first (`dd` of `boot_a`/`boot_b` from
     .\adb shell "su -c 'dd if=/dev/block/bootdevice/by-name/boot_a of=/sdcard/Download/boot_a.img'"
     .\adb push boot-image\build-boot-image.sh /data/local/tmp/
     .\adb shell "su -c 'sh /data/local/tmp/build-boot-image.sh'"
+    # logos are read from /data/adb/modules/quest1_boot_logo/logos/ (this fix's module);
+    # without the module, use any folder: su -c 'LOGOS=/sdcard/logos sh build-boot-image.sh'
     # optional RAM-only test over USB: .\adb reboot bootloader, then
     #   .\fastboot boot boot_a_logo.img (after pulling it)
     .\adb shell "su -c 'dd if=/sdcard/Download/boot_a_logo.img of=/dev/block/bootdevice/by-name/boot_a bs=4M; sync; sha256sum /sdcard/Download/boot_a_logo.img /dev/block/bootdevice/by-name/boot_a'"
@@ -73,7 +75,8 @@ boot_a and run the script again.
 
 Status: flashed to boot_a 2026-11-06 01:24 (v50 build 49845030443200410, Magisk 30.7).
 Confirmed on headset: cold boots show the Meta logo (XBL, below), then a random logo
-(Honda, Apple) for the whole animation.
+(Honda, Apple) for the whole animation. Game Boy logo redrawn on black (2026-11-06 01:51):
+every logo must be on black, like the stock one.
 
 ## Where the first Meta logo comes from (checked 2026-11-06)
 
