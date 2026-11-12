@@ -54,10 +54,24 @@ def build_info(model_name: str, language: str) -> Info:
     )
 
 
-def post_wav(url: str, wav_bytes: bytes, language: str, timeout: float) -> str:
+def audio_ctx_for(seconds: float, margin: int) -> int:
+    """Encoder context for this much audio (whisper.cpp: 1500 = 30 s, 50 per second).
+
+    Whisper pads every request to 30 s, so a 3 s command costs as much as a 30 s
+    one. Shrinking the context to the audio's length (plus a margin, rounded up
+    to a multiple of 64) makes short commands several times faster.
+    """
+    ctx = int(seconds * 50) + margin
+    ctx = ((ctx + 63) // 64) * 64
+    return max(256, min(1500, ctx))
+
+
+def post_wav(url: str, wav_bytes: bytes, language: str, timeout: float, audio_ctx: int) -> str:
     """Send one WAV to whisper-server's /inference endpoint, return the text."""
     boundary = uuid.uuid4().hex
     fields = {"response_format": "json", "temperature": "0.0", "language": language}
+    if audio_ctx > 0:
+        fields["audio_ctx"] = str(audio_ctx)
     body = io.BytesIO()
     for name, value in fields.items():
         body.write(
@@ -119,16 +133,26 @@ class Handler(AsyncEventHandler):
                 wav_file.writeframes(bytes(self.audio))
 
             seconds = len(self.audio) / (RATE * WIDTH * CHANNELS)
+            audio_ctx = 0 if self.args.full_context else audio_ctx_for(seconds, self.args.ctx_margin)
             start = time.monotonic()
             try:
                 text = await asyncio.to_thread(
-                    post_wav, self.args.whisper_url, wav.getvalue(), self.language, self.args.timeout
+                    post_wav,
+                    self.args.whisper_url,
+                    wav.getvalue(),
+                    self.language,
+                    self.args.timeout,
+                    audio_ctx,
                 )
             except Exception as err:  # noqa: BLE001 - report and send an empty transcript
                 _LOGGER.error("whisper-server request failed: %s", err)
                 text = ""
             _LOGGER.info(
-                "%.1f s of audio -> %.1f s: %r", seconds, time.monotonic() - start, text
+                "%.1f s of audio (ctx %s) -> %.1f s: %r",
+                seconds,
+                audio_ctx or "full",
+                time.monotonic() - start,
+                text,
             )
             await self.write_event(Transcript(text=text, language=self.language).event())
             return False
@@ -143,6 +167,8 @@ async def main() -> None:
     parser.add_argument("--language", default="en")
     parser.add_argument("--model-name", default="base.en")
     parser.add_argument("--timeout", type=float, default=60.0)
+    parser.add_argument("--ctx-margin", type=int, default=64, help="extra encoder context beyond the audio's length")
+    parser.add_argument("--full-context", action="store_true", help="always use the full 30 s window (slow, original behaviour)")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
 
