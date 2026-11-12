@@ -67,7 +67,13 @@ def audio_ctx_for(seconds: float, margin: int) -> int:
 
 
 def post_wav(
-    url: str, wav_bytes: bytes, language: str, timeout: float, audio_ctx: int, temperature_inc: float
+    url: str,
+    wav_bytes: bytes,
+    language: str,
+    timeout: float,
+    audio_ctx: int,
+    temperature_inc: float,
+    prompt: str,
 ) -> str:
     """Send one WAV to whisper-server's /inference endpoint, return the text."""
     boundary = uuid.uuid4().hex
@@ -80,7 +86,12 @@ def post_wav(
         "temperature": "0.0",
         "temperature_inc": str(temperature_inc),
         "language": language,
+        # Do not turn breaths and room noise into words ("you", "War.").
+        "suppress_nst": "true",
     }
+    if prompt:
+        # Biases Whisper towards the words a smart speaker hears.
+        fields["prompt"] = prompt
     if audio_ctx > 0:
         fields["audio_ctx"] = str(audio_ctx)
     body = io.BytesIO()
@@ -144,6 +155,10 @@ class Handler(AsyncEventHandler):
                 wav_file.writeframes(bytes(self.audio))
 
             seconds = len(self.audio) / (RATE * WIDTH * CHANNELS)
+            if seconds < self.args.min_seconds:
+                _LOGGER.info("%.1f s of audio: too short, ignored", seconds)
+                await self.write_event(Transcript(text="", language=self.language).event())
+                return False
             audio_ctx = 0 if self.args.full_context else audio_ctx_for(seconds, self.args.ctx_margin)
             start = time.monotonic()
             try:
@@ -155,6 +170,7 @@ class Handler(AsyncEventHandler):
                     self.args.timeout,
                     audio_ctx,
                     self.args.fallback_step,
+                    self.args.prompt,
                 )
             except Exception as err:  # noqa: BLE001 - report and send an empty transcript
                 _LOGGER.error("whisper-server request failed: %s", err)
@@ -179,12 +195,23 @@ async def main() -> None:
     parser.add_argument("--language", default="en")
     parser.add_argument("--model-name", default="base.en")
     parser.add_argument("--timeout", type=float, default=60.0)
-    parser.add_argument("--ctx-margin", type=int, default=64, help="extra encoder context beyond the audio's length")
+    parser.add_argument("--ctx-margin", type=int, default=128, help="extra encoder context beyond the audio's length")
     parser.add_argument(
         "--fallback-step",
         type=float,
         default=0.6,
         help="whisper temperature_inc: 0.6 = two tries (default), 0 = one try, 0.2 = whisper's six",
+    )
+    parser.add_argument(
+        "--min-seconds", type=float, default=1.0, help="ignore shorter audio instead of transcribing it"
+    )
+    parser.add_argument(
+        "--prompt",
+        default=(
+            "Voice commands to a smart speaker. What time is it? Set a timer for five minutes. "
+            "What's the weather? Turn on the kitchen lights. Who are you?"
+        ),
+        help="hint text for Whisper ('' to turn off)",
     )
     parser.add_argument("--full-context", action="store_true", help="always use the full 30 s window (slow, original behaviour)")
     parser.add_argument("--debug", action="store_true")
