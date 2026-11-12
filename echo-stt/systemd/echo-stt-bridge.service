@@ -1,12 +1,12 @@
 [Unit]
-Description=Wyoming bridge from Home Assistant to whisper.cpp (TCP 10300)
+Description=echo-stt: Wyoming speech-to-text for Home Assistant (TCP 10300)
 After=network.target echo-stt-whisper.service
-Requires=echo-stt-whisper.service
 
 [Service]
 User=echo-stt
 EnvironmentFile=/etc/echo-stt.conf
-ExecStart=/opt/echo-stt/venv/bin/python /opt/echo-stt/bridge.py --uri tcp://0.0.0.0:10300 --language ${LANGUAGE} --model-name ${MODEL}
+ExecStart=/opt/echo-stt/venv/bin/python /opt/echo-stt/bridge.py --uri tcp://0.0.0.0:10300 \
+  --engine ${ENGINE} --language ${LANGUAGE} --threads ${THREADS} --moonshine-dir ${MOONSHINE_DIR}
 Restart=on-failure
 RestartSec=5
 
