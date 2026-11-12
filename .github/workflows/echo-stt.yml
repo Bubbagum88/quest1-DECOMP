@@ -15,7 +15,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) glibc requires x86-64-v3
     steps:
       - uses: actions/checkout@v4
 
