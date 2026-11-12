@@ -28,7 +28,11 @@ jobs:
       - name: Build whisper.cpp (AVX only)
         working-directory: whisper.cpp
         run: |
+          gcc --version | head -1
+          # The runner's compiler may default to a newer x86-64 level; pin the N5050's CPU.
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+            -DCMAKE_C_FLAGS="-march=sandybridge -mtune=generic" \
+            -DCMAKE_CXX_FLAGS="-march=sandybridge -mtune=generic" \
             -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=ON \
             -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF \
             -DGGML_AVX512=OFF -DGGML_AVX_VNNI=OFF -DGGML_OPENMP=OFF \
@@ -44,7 +48,7 @@ jobs:
             # FMA, F16C, BMI1/2, AVX2 integer/permute/gather, AVX-512
             n=$(grep -cP '\s(vfn?m(add|sub)\w*|vcvtph2ps|vcvtps2ph|vpbroadcast\w*|vperm2i128|vpermq|vpermd|vpermps|vinserti128|vextracti128|v?p?gather\w*|pdep|pext|shlx|shrx|sarx|rorx|bzhi|mulx|andn)\s|%zmm|\svp(?!test|erm2f128|ermil)\w+\s.*%ymm' "$b.dis" || true)
             echo "$b: $n forbidden instructions"
-            [ "$n" -eq 0 ] || { grep -P '\s(vfn?m(add|sub)|vcvtph2ps|vpbroadcast|pdep|shlx)' "$b.dis" | head; bad=1; }
+            [ "$n" -eq 0 ] || { grep -P '\s(vfn?m(add|sub)|vcvtph2ps|vpbroadcast|pdep|shlx)' "$b.dis" | head -5 || true; bad=1; }
           done
           exit $bad
 
