@@ -23,6 +23,7 @@ import io
 import json
 import logging
 import math
+import re
 import time
 import urllib.request
 import uuid
@@ -91,6 +92,51 @@ def to_wav(pcm: bytes) -> bytes:
         wav_file.setnchannels(CHANNELS)
         wav_file.writeframes(pcm)
     return out.getvalue()
+
+
+# --------------------------------------------------------------------------- corrections
+
+# Known mishearings of smart-speaker phrases, fixed before Home Assistant sees
+# the text. Moonshine takes no hint prompt, so "set a timer" can come out as
+# "set up for". Add your own in /etc/echo-stt-fixes.txt, one per line:
+#     wrong words => right words        (a Python regex, case is ignored)
+_NUMBER = r"(?:\d|an? |half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)"
+DEFAULT_FIXES = [
+    (r"^(?:set|said|sit|sat|send) (?:up|a time|at time|up a|a tie|uh|of|it) (?:for|to) (?=" + _NUMBER + ")", "set a timer for "),
+    (r"^(?:set|start) (?:up|a) timer\b", "set a timer"),
+    (r"^(?:set|said|sit) (?:alarm|an alarm|a larm)\b", "set an alarm"),
+    (r"\bcancel (?:the|my) time\b", r"cancel the timer"),
+    (r"\b(?:how much|how long) time is (?:left|lift) on (?:the|my) time\b", "how much time is left on the timer"),
+    (r"\bwhat(?:'s| is) the (?:whether|wetter|leather)\b", "what's the weather"),
+]
+
+
+def load_fixes(path: str) -> list:
+    rules = list(DEFAULT_FIXES)
+    file = Path(path)
+    if file.is_file():
+        for number, line in enumerate(file.read_text().splitlines(), 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=>" not in line:
+                _LOGGER.warning("%s line %d has no '=>', skipped", path, number)
+                continue
+            wrong, right = (part.strip() for part in line.split("=>", 1))
+            rules.append((wrong, right))
+    compiled = []
+    for wrong, right in rules:
+        try:
+            compiled.append((re.compile(wrong, re.IGNORECASE), right))
+        except re.error as err:
+            _LOGGER.warning("bad fix %r skipped: %s", wrong, err)
+    return compiled
+
+
+def apply_fixes(text: str, fixes: list) -> str:
+    for pattern, right in fixes:
+        text = pattern.sub(right, text)
+    return text
 
 
 # --------------------------------------------------------------------------- engines
@@ -230,8 +276,9 @@ class Queue:
 
 
 class Handler(AsyncEventHandler):
-    def __init__(self, info: Info, engine, queue: Queue, args: argparse.Namespace, *rest) -> None:
+    def __init__(self, info: Info, engine, queue: Queue, fixes: list, args: argparse.Namespace, *rest) -> None:
         super().__init__(*rest)
+        self.fixes = fixes
         self.info = info
         self.engine = engine
         self.queue = queue
@@ -297,6 +344,10 @@ class Handler(AsyncEventHandler):
             except Exception as err:  # noqa: BLE001 - report and send an empty transcript
                 _LOGGER.error("transcription failed: %s", err)
                 text, note = "", "error"
+        fixed = apply_fixes(text, self.fixes)
+        if fixed != text:
+            note = (note + ", " if note else "") + f"fixed from {text!r}"
+            text = fixed
         extra = f", {note}" if note else ""
         wait = f", waited {waited:.1f} s" if waited >= 0.5 else ""
         _LOGGER.info(
@@ -320,6 +371,7 @@ async def main() -> None:
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--min-seconds", type=float, default=0.5, help="ignore shorter speech (after trimming)")
     parser.add_argument("--max-seconds", type=float, default=15.0, help="transcribe at most this much speech")
+    parser.add_argument("--fixes", default="/etc/echo-stt-fixes.txt", help="extra 'wrong => right' corrections")
     parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
     # moonshine
     parser.add_argument("--moonshine-dir", default="/opt/echo-stt/models/moonshine-base-en")
@@ -350,7 +402,9 @@ async def main() -> None:
     info = build_info(engine, model_name, args.language)
     _LOGGER.info("Listening on %s, engine %s (%s)", args.uri, args.engine, model_name)
     server = AsyncServer.from_uri(args.uri)
-    await server.run(partial(Handler, info, engine, Queue(), args))
+    fixes = load_fixes(args.fixes)
+    _LOGGER.info("%d text corrections loaded", len(fixes))
+    await server.run(partial(Handler, info, engine, Queue(), fixes, args))
 
 
 if __name__ == "__main__":
