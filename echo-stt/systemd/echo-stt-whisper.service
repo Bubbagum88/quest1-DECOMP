@@ -1,0 +1,14 @@
+[Unit]
+Description=whisper.cpp server for the Echo's speech to text (127.0.0.1:8910)
+After=network.target
+
+[Service]
+User=echo-stt
+EnvironmentFile=/etc/echo-stt.conf
+ExecStart=/opt/echo-stt/bin/whisper-server -m /opt/echo-stt/models/ggml-${MODEL}.bin -l ${LANGUAGE} -t ${THREADS} -nt --host 127.0.0.1 --port 8910
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
