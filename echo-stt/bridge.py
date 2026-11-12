@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Wyoming speech-to-text server that hands audio to a local whisper.cpp server.
+"""Wyoming speech-to-text server for the Echo Dot, tuned for the N5050 laptop.
 
 Home Assistant talks Wyoming to this bridge (TCP 10300). For each request the
-bridge collects the audio, wraps it in a WAV file and posts it to
-whisper.cpp's `whisper-server` (HTTP, 127.0.0.1 only), which keeps the model
-loaded so each request only pays for the transcription itself.
+bridge collects the audio, trims the silence off both ends and hands it to one
+of two engines:
+
+  moonshine (default)  Moonshine v2 through sherpa-onnx, inside this process.
+                       Built for short live commands: its cost grows with the
+                       length of the speech, not a fixed 30 s window.
+  whisper              whisper.cpp's whisper-server on 127.0.0.1:8910 (the
+                       previous setup, kept as a fallback).
+
+Only one request is transcribed at a time. When a newer request arrives while
+an older one is still waiting its turn, the older one is dropped (it gets an
+empty transcript), so a stuck long recording cannot make the next question
+wait behind it.
 """
 
 import argparse
@@ -12,11 +22,14 @@ import asyncio
 import io
 import json
 import logging
+import math
 import time
 import urllib.request
 import uuid
 import wave
+from array import array
 from functools import partial
+from pathlib import Path
 
 from wyoming.asr import Transcribe, Transcript
 from wyoming.audio import AudioChunk, AudioChunkConverter, AudioStart, AudioStop
@@ -27,18 +40,165 @@ from wyoming.server import AsyncEventHandler, AsyncServer
 _LOGGER = logging.getLogger("echo-stt")
 
 RATE, WIDTH, CHANNELS = 16000, 2, 1
+BYTES_PER_SECOND = RATE * WIDTH * CHANNELS
 
 
-def build_info(model_name: str, language: str) -> Info:
-    attribution = Attribution(name="ggml-org", url="https://github.com/ggml-org/whisper.cpp")
+# --------------------------------------------------------------------------- audio
+
+
+def trim_silence(
+    pcm: bytes,
+    frame_ms: int = 30,
+    pad_before: float = 0.3,
+    pad_after: float = 0.4,
+    min_level: float = 150.0,
+) -> bytes:
+    """Cut the quiet parts off both ends of 16 kHz 16-bit mono audio.
+
+    A frame counts as speech when its loudness (RMS) is well above the
+    recording's own background level (its quietest tenth) and above a small
+    absolute floor. Everything from the first to the last speech frame is kept,
+    plus a little padding. If nothing qualifies the audio is returned as is, so
+    a quiet speaker is never cut to nothing.
+    """
+    samples = array("h")
+    samples.frombytes(pcm[: len(pcm) - len(pcm) % 2])
+    frame = RATE * frame_ms // 1000
+    count = len(samples) // frame
+    if count < 4:
+        return pcm
+    levels = []
+    for i in range(count):
+        chunk = samples[i * frame : (i + 1) * frame]
+        levels.append(math.sqrt(sum(s * s for s in chunk) / frame))
+    ordered = sorted(levels)
+    background = ordered[count // 10]
+    peak = ordered[-1]
+    threshold = max(min_level, background * 3.0, peak * 0.08)
+    voiced = [i for i, level in enumerate(levels) if level >= threshold]
+    if not voiced:
+        return pcm
+    first = max(0, voiced[0] * frame - int(pad_before * RATE))
+    last = min(len(samples), (voiced[-1] + 1) * frame + int(pad_after * RATE))
+    return samples[first:last].tobytes()
+
+
+def to_wav(pcm: bytes) -> bytes:
+    out = io.BytesIO()
+    with wave.open(out, "wb") as wav_file:
+        wav_file.setframerate(RATE)
+        wav_file.setsampwidth(WIDTH)
+        wav_file.setnchannels(CHANNELS)
+        wav_file.writeframes(pcm)
+    return out.getvalue()
+
+
+# --------------------------------------------------------------------------- engines
+
+
+class MoonshineEngine:
+    """Moonshine v2 (sherpa-onnx), loaded once and kept in memory."""
+
+    program = "moonshine"
+    description = "Moonshine v2 via sherpa-onnx, on the N5050"
+    url = "https://github.com/moonshine-ai/moonshine"
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        import sherpa_onnx  # imported here so the whisper engine does not need it
+
+        folder = Path(args.moonshine_dir)
+        for name in ("encoder_model.ort", "decoder_model_merged.ort", "tokens.txt"):
+            if not (folder / name).is_file():
+                raise SystemExit(f"Moonshine model file missing: {folder / name}")
+        start = time.monotonic()
+        self.recognizer = sherpa_onnx.OfflineRecognizer.from_moonshine_v2(
+            encoder=str(folder / "encoder_model.ort"),
+            decoder=str(folder / "decoder_model_merged.ort"),
+            tokens=str(folder / "tokens.txt"),
+            num_threads=args.threads,
+        )
+        _LOGGER.info("Moonshine model %s loaded in %.1f s", folder.name, time.monotonic() - start)
+
+    def transcribe(self, pcm: bytes, seconds: float, language: str) -> tuple[str, str]:
+        samples = array("h")
+        samples.frombytes(pcm)
+        floats = [s / 32768.0 for s in samples]
+        stream = self.recognizer.create_stream()
+        stream.accept_waveform(RATE, floats)
+        self.recognizer.decode_stream(stream)
+        return stream.result.text.strip(), ""
+
+
+class WhisperEngine:
+    """whisper.cpp's whisper-server over HTTP on 127.0.0.1 (the previous setup)."""
+
+    program = "whisper.cpp"
+    description = "whisper.cpp built for the N5050 (AVX only)"
+    url = "https://github.com/ggml-org/whisper.cpp"
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        self.args = args
+
+    @staticmethod
+    def audio_ctx_for(seconds: float, margin: int) -> int:
+        """Encoder context for this much audio (1500 = 30 s, 50 per second).
+
+        Whisper pads every request to 30 s, so a 3 s command costs as much as a
+        30 s one. Shrinking the context to the audio's length (plus a margin,
+        rounded up to a multiple of 64) makes short commands several times faster.
+        """
+        ctx = int(seconds * 50) + margin
+        ctx = ((ctx + 63) // 64) * 64
+        return max(256, min(1500, ctx))
+
+    def transcribe(self, pcm: bytes, seconds: float, language: str) -> tuple[str, str]:
+        args = self.args
+        audio_ctx = 0 if args.full_context else self.audio_ctx_for(seconds, args.ctx_margin)
+        # Temperature fallback: 0.6 = two tries (0.0 and 0.6); 0 = one try.
+        fields = {
+            "response_format": "json",
+            "temperature": "0.0",
+            "temperature_inc": str(args.fallback_step),
+            "language": language,
+            "suppress_nst": "true",  # breaths and room noise are not words
+        }
+        if args.prompt:
+            fields["prompt"] = args.prompt
+        if audio_ctx > 0:
+            fields["audio_ctx"] = str(audio_ctx)
+        boundary = uuid.uuid4().hex
+        body = io.BytesIO()
+        for name, value in fields.items():
+            body.write(
+                f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
+            )
+        body.write(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
+            "Content-Type: audio/wav\r\n\r\n".encode()
+        )
+        body.write(to_wav(pcm))
+        body.write(f"\r\n--{boundary}--\r\n".encode())
+        request = urllib.request.Request(
+            args.whisper_url,
+            data=body.getvalue(),
+            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=args.timeout) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        return str(result.get("text", "")).strip(), f"ctx {audio_ctx or 'full'}"
+
+
+def build_info(engine, model_name: str, language: str) -> Info:
+    attribution = Attribution(name=engine.program, url=engine.url)
     return Info(
         asr=[
             AsrProgram(
-                name="whisper.cpp",
-                description="whisper.cpp built for the N5050 (AVX only)",
+                name=engine.program,
+                description=engine.description,
                 attribution=attribution,
                 installed=True,
-                version="1.0",
+                version="4.0",
                 models=[
                     AsrModel(
                         name=model_name,
@@ -46,7 +206,7 @@ def build_info(model_name: str, language: str) -> Info:
                         attribution=attribution,
                         installed=True,
                         languages=[language],
-                        version="1.0",
+                        version="4.0",
                     )
                 ],
             )
@@ -54,77 +214,34 @@ def build_info(model_name: str, language: str) -> Info:
     )
 
 
-def audio_ctx_for(seconds: float, margin: int) -> int:
-    """Encoder context for this much audio (whisper.cpp: 1500 = 30 s, 50 per second).
-
-    Whisper pads every request to 30 s, so a 3 s command costs as much as a 30 s
-    one. Shrinking the context to the audio's length (plus a margin, rounded up
-    to a multiple of 64) makes short commands several times faster.
-    """
-    ctx = int(seconds * 50) + margin
-    ctx = ((ctx + 63) // 64) * 64
-    return max(256, min(1500, ctx))
+# --------------------------------------------------------------------------- server
 
 
-def post_wav(
-    url: str,
-    wav_bytes: bytes,
-    language: str,
-    timeout: float,
-    audio_ctx: int,
-    temperature_inc: float,
-    prompt: str,
-) -> str:
-    """Send one WAV to whisper-server's /inference endpoint, return the text."""
-    boundary = uuid.uuid4().hex
-    # Temperature fallback: on an unsure decode whisper re-decodes at
-    # temperature 0, inc, 2*inc, ... up to 1.0. Its default (0.2) means up to 6
-    # tries, which on the N5050 turned a 3 s "Who are you?" into a 60 s
-    # timeout. 0.6 = two tries (0.0 and 0.6); 0 = one try.
-    fields = {
-        "response_format": "json",
-        "temperature": "0.0",
-        "temperature_inc": str(temperature_inc),
-        "language": language,
-        # Do not turn breaths and room noise into words ("you", "War.").
-        "suppress_nst": "true",
-    }
-    if prompt:
-        # Biases Whisper towards the words a smart speaker hears.
-        fields["prompt"] = prompt
-    if audio_ctx > 0:
-        fields["audio_ctx"] = str(audio_ctx)
-    body = io.BytesIO()
-    for name, value in fields.items():
-        body.write(
-            f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
-        )
-    body.write(
-        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
-        "Content-Type: audio/wav\r\n\r\n".encode()
-    )
-    body.write(wav_bytes)
-    body.write(f"\r\n--{boundary}--\r\n".encode())
+class Queue:
+    """One transcription at a time; a waiting request is dropped if a newer one arrives."""
 
-    request = urllib.request.Request(
-        url,
-        data=body.getvalue(),
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        result = json.loads(response.read().decode("utf-8"))
-    return str(result.get("text", "")).strip()
+    def __init__(self) -> None:
+        self.lock = asyncio.Lock()
+        self.newest = 0
+
+    def ticket(self) -> int:
+        self.newest += 1
+        return self.newest
 
 
 class Handler(AsyncEventHandler):
-    def __init__(self, info: Info, args: argparse.Namespace, *rest) -> None:
+    def __init__(self, info: Info, engine, queue: Queue, args: argparse.Namespace, *rest) -> None:
         super().__init__(*rest)
         self.info = info
+        self.engine = engine
+        self.queue = queue
         self.args = args
         self.language = args.language
         self.converter = AudioChunkConverter(rate=RATE, width=WIDTH, channels=CHANNELS)
         self.audio = bytearray()
+
+    async def reply(self, text: str) -> None:
+        await self.write_event(Transcript(text=text, language=self.language).event())
 
     async def handle_event(self, event: Event) -> bool:
         if Describe.is_type(event.type):
@@ -147,64 +264,70 @@ class Handler(AsyncEventHandler):
             return True
 
         if AudioStop.is_type(event.type):
-            wav = io.BytesIO()
-            with wave.open(wav, "wb") as wav_file:
-                wav_file.setframerate(RATE)
-                wav_file.setsampwidth(WIDTH)
-                wav_file.setnchannels(CHANNELS)
-                wav_file.writeframes(bytes(self.audio))
-
-            seconds = len(self.audio) / (RATE * WIDTH * CHANNELS)
-            if seconds < self.args.min_seconds:
-                _LOGGER.info("%.1f s of audio: too short, ignored", seconds)
-                await self.write_event(Transcript(text="", language=self.language).event())
-                return False
-            audio_ctx = 0 if self.args.full_context else audio_ctx_for(seconds, self.args.ctx_margin)
-            start = time.monotonic()
-            try:
-                text = await asyncio.to_thread(
-                    post_wav,
-                    self.args.whisper_url,
-                    wav.getvalue(),
-                    self.language,
-                    self.args.timeout,
-                    audio_ctx,
-                    self.args.fallback_step,
-                    self.args.prompt,
-                )
-            except Exception as err:  # noqa: BLE001 - report and send an empty transcript
-                _LOGGER.error("whisper-server request failed: %s", err)
-                text = ""
-            _LOGGER.info(
-                "%.1f s of audio (ctx %s) -> %.1f s: %r",
-                seconds,
-                audio_ctx or "full",
-                time.monotonic() - start,
-                text,
-            )
-            await self.write_event(Transcript(text=text, language=self.language).event())
+            await self.finish(bytes(self.audio))
             return False
 
         return True
 
+    async def finish(self, pcm: bytes) -> None:
+        args = self.args
+        heard = len(pcm) / BYTES_PER_SECOND
+        if not args.no_trim:
+            pcm = trim_silence(pcm)
+        limit = int(args.max_seconds * BYTES_PER_SECOND)
+        if len(pcm) > limit:
+            pcm = pcm[:limit]
+        seconds = len(pcm) / BYTES_PER_SECOND
+        if seconds < args.min_seconds:
+            _LOGGER.info("%.1f s of audio (%.1f s after trim): too short, ignored", heard, seconds)
+            await self.reply("")
+            return
+
+        ticket = self.queue.ticket()
+        arrived = time.monotonic()
+        async with self.queue.lock:
+            if ticket != self.queue.newest:
+                _LOGGER.info("%.1f s of audio: dropped, a newer request is waiting", heard)
+                await self.reply("")
+                return
+            waited = time.monotonic() - arrived
+            start = time.monotonic()
+            try:
+                text, note = await asyncio.to_thread(self.engine.transcribe, pcm, seconds, self.language)
+            except Exception as err:  # noqa: BLE001 - report and send an empty transcript
+                _LOGGER.error("transcription failed: %s", err)
+                text, note = "", "error"
+        extra = f", {note}" if note else ""
+        wait = f", waited {waited:.1f} s" if waited >= 0.5 else ""
+        _LOGGER.info(
+            "%.1f s heard -> %.1f s speech%s -> %.1f s%s: %r",
+            heard,
+            seconds,
+            extra,
+            time.monotonic() - start,
+            wait,
+            text,
+        )
+        await self.reply(text)
+
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--uri", default="tcp://0.0.0.0:10300")
-    parser.add_argument("--whisper-url", default="http://127.0.0.1:8910/inference")
+    parser.add_argument("--engine", choices=["moonshine", "whisper"], default="moonshine")
     parser.add_argument("--language", default="en")
-    parser.add_argument("--model-name", default="base.en")
+    parser.add_argument("--model-name", default="", help="name shown in Home Assistant")
+    parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--min-seconds", type=float, default=0.5, help="ignore shorter speech (after trimming)")
+    parser.add_argument("--max-seconds", type=float, default=15.0, help="transcribe at most this much speech")
+    parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
+    # moonshine
+    parser.add_argument("--moonshine-dir", default="/opt/echo-stt/models/moonshine-base-en")
+    # whisper
+    parser.add_argument("--whisper-url", default="http://127.0.0.1:8910/inference")
     parser.add_argument("--timeout", type=float, default=60.0)
-    parser.add_argument("--ctx-margin", type=int, default=128, help="extra encoder context beyond the audio's length")
-    parser.add_argument(
-        "--fallback-step",
-        type=float,
-        default=0.6,
-        help="whisper temperature_inc: 0.6 = two tries (default), 0 = one try, 0.2 = whisper's six",
-    )
-    parser.add_argument(
-        "--min-seconds", type=float, default=1.0, help="ignore shorter audio instead of transcribing it"
-    )
+    parser.add_argument("--ctx-margin", type=int, default=128)
+    parser.add_argument("--fallback-step", type=float, default=0.6)
     parser.add_argument(
         "--prompt",
         default=(
@@ -213,15 +336,21 @@ async def main() -> None:
         ),
         help="hint text for Whisper ('' to turn off)",
     )
-    parser.add_argument("--full-context", action="store_true", help="always use the full 30 s window (slow, original behaviour)")
+    parser.add_argument("--full-context", action="store_true")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
-    info = build_info(args.model_name, args.language)
-    _LOGGER.info("Listening on %s, forwarding to %s", args.uri, args.whisper_url)
+    if args.engine == "moonshine":
+        engine = MoonshineEngine(args)
+        model_name = args.model_name or Path(args.moonshine_dir).name
+    else:
+        engine = WhisperEngine(args)
+        model_name = args.model_name or "base.en"
+    info = build_info(engine, model_name, args.language)
+    _LOGGER.info("Listening on %s, engine %s (%s)", args.uri, args.engine, model_name)
     server = AsyncServer.from_uri(args.uri)
-    await server.run(partial(Handler, info, args))
+    await server.run(partial(Handler, info, engine, Queue(), args))
 
 
 if __name__ == "__main__":

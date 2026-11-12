@@ -11,6 +11,8 @@ on:
   workflow_dispatch:
 
 env:
+  PYTHON_VERSION: "3.14"   # the laptop's Python (python3 --version); sherpa-onnx wheels are per version
+  MOONSHINE_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-en-quantized-2026-02-27.tar.bz2
   WHISPER_CPP_REF: d2c6f05a46dacf663e357bcf0ed40f542a72825d
 
 jobs:
@@ -52,27 +54,60 @@ jobs:
           done
           exit $bad
 
-      - name: Python wheel for the bridge
-        run: |
-          pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: End-to-end test on an emulated Sandy Bridge CPU
+      - name: Python wheels for the bridge (laptop's Python version)
+        run: |
+          python --version
+          pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
+          pip download sherpa-onnx --only-binary=:all: --implementation cp \
+            --python-version "$PYTHON_VERSION" \
+            --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux_2_28_x86_64 \
+            -d wheels
+          ls -l wheels
+
+      - name: Test files
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user
+          python -m venv venv && venv/bin/pip install -q --no-index --find-links wheels wyoming sherpa-onnx
           curl -fsSL -o ggml-tiny.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin
-          python -m venv venv && venv/bin/pip install -q --no-index wheels/*.whl
+          curl -fsSL -o moonshine.tar.bz2 "$MOONSHINE_URL"
+          mkdir moonshine && tar -xjf moonshine.tar.bz2 -C moonshine --strip-components=1 && ls -l moonshine
+          # jfk.wav with 8 s of silence after it, like a satellite that kept listening
+          python - <<'PY'
+          import wave
+          w = wave.open("whisper.cpp/samples/jfk.wav"); p = w.getparams(); a = w.readframes(w.getnframes())
+          o = wave.open("jfk-long.wav", "wb"); o.setparams(p); o.writeframes(a + b"\0\0" * p.framerate * 8); o.close()
+          PY
+
+      - name: Moonshine bridge on an emulated Sandy Bridge CPU
+        run: |
+          # The whole Python process (sherpa-onnx + onnxruntime) under qemu with the N5050's CPU model:
+          # SIGILL here = the wheel uses instructions the i3-2330M lacks.
+          qemu-x86_64 -cpu SandyBridge venv/bin/python echo-stt/bridge.py --engine moonshine \
+            --moonshine-dir moonshine --uri tcp://127.0.0.1:10300 > moonshine.log 2>&1 &
+          for i in $(seq 1 180); do (exec 3<>/dev/tcp/127.0.0.1/10300) 2>/dev/null && break; sleep 1; done
+          cat moonshine.log
+          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav | tee m1.txt
+          venv/bin/python echo-stt/test_client.py jfk-long.wav | tee m2.txt
+          cat moonshine.log
+          grep -qi "country" m1.txt && grep -qi "country" m2.txt
+          kill %1
+
+      - name: whisper.cpp on an emulated Sandy Bridge CPU (fallback engine)
+        run: |
           B=whisper.cpp/build/bin
-          # 1) the binary itself under qemu with the N5050's CPU model: SIGILL here = wrong build
           timeout 900 qemu-x86_64 -cpu SandyBridge "$B/whisper-cli" -m ggml-tiny.en.bin -t 2 -nt -np \
             -f whisper.cpp/samples/jfk.wav | tee cli.txt
           grep -qi "country" cli.txt
-          # 2) whisper-server + bridge, as installed on the laptop, through the Wyoming protocol
           qemu-x86_64 -cpu SandyBridge "$B/whisper-server" -m ggml-tiny.en.bin -l en -t 2 -nt \
             --host 127.0.0.1 --port 8910 > server.log 2>&1 &
           for i in $(seq 1 120); do curl -s -o /dev/null 127.0.0.1:8910 && break; sleep 2; done
-          venv/bin/python echo-stt/bridge.py --uri tcp://127.0.0.1:10300 --model-name tiny.en --timeout 600 > bridge.log 2>&1 &
+          venv/bin/python echo-stt/bridge.py --engine whisper --uri tcp://127.0.0.1:10301 --timeout 600 > bridge.log 2>&1 &
           sleep 3
-          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav | tee client.txt
+          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav --uri tcp://127.0.0.1:10301 | tee client.txt
           grep -qi "country" client.txt
           cat bridge.log
 
