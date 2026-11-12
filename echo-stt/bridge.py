@@ -24,6 +24,7 @@ import json
 import logging
 import math
 import re
+from difflib import SequenceMatcher, get_close_matches
 import time
 import urllib.request
 import uuid
@@ -102,6 +103,7 @@ def to_wav(pcm: bytes) -> bytes:
 #     wrong words => right words        (a Python regex, case is ignored)
 _NUMBER = r"(?:\d|an? |half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)"
 DEFAULT_FIXES = [
+    (r"\bwhats\b", "what's"),
     (r"^(?:set|said|sit|sat|send) (?:up|a time|at time|up a|a tie|uh|of|it) (?:for|to) (?=" + _NUMBER + ")", "set a timer for "),
     (r"^(?:set|start) (?:up|a) timer\b", "set a timer"),
     (r"^(?:set|said|sit) (?:alarm|an alarm|a larm)\b", "set an alarm"),
@@ -137,6 +139,97 @@ def apply_fixes(text: str, fixes: list) -> str:
     for pattern, right in fixes:
         text = pattern.sub(right, text)
     return text
+
+
+# --------------------------------------------------------------------------- fuzzy snapping
+
+# Start-of-command phrases Home Assistant's built-in commands understand. A
+# transcript whose first words are close to one of these (but not exact) has
+# them replaced; the rest of the sentence is kept. Add your own command starts
+# in /etc/echo-stt-phrases.txt, and device/room names (one per line, under a
+# "[names]" line) so "turn on the kitchen like" snaps to "kitchen light".
+DEFAULT_PHRASES = [
+    "set a timer for", "cancel the timer", "cancel my timer", "pause the timer",
+    "resume the timer", "how much time is left on the timer", "how much time is left",
+    "turn on the", "turn off the", "turn on", "turn off",
+    "what's the weather", "what is the weather", "what's the temperature",
+    "what time is it", "what's the date", "what day is it",
+    "pause the music", "resume the music", "stop the music", "next track", "previous track",
+    "volume up", "volume down", "set the volume to",
+    "add", "remove",
+]
+
+
+def _words(text: str) -> list:
+    return re.sub(r"[^\w' ]+", " ", text.lower()).split()
+
+
+class Snapper:
+    def __init__(self, path: str, threshold: float, margin: float = 0.04) -> None:
+        self.threshold = threshold
+        self.margin = margin
+        phrases, names = list(DEFAULT_PHRASES), []
+        file = Path(path)
+        if file.is_file():
+            target = phrases
+            for line in file.read_text().splitlines():
+                line = line.strip().lower()
+                if not line or line.startswith("#"):
+                    continue
+                if line == "[names]":
+                    target = names
+                    continue
+                if line == "[phrases]":
+                    target = phrases
+                    continue
+                target.append(line)
+        self.phrases = sorted({" ".join(_words(p)) for p in phrases if _words(p)}, key=len, reverse=True)
+        self.names = sorted({" ".join(_words(n)) for n in names if _words(n)})
+
+    def snap(self, text: str) -> str:
+        if self.threshold <= 0:
+            return text
+        words = _words(text)
+        if not words:
+            return text
+        joined = " ".join(words)
+        # Already starts with a real command: leave the start alone.
+        if any(joined == p or joined.startswith(p + " ") for p in self.phrases if " " in p):
+            return self.snap_name(words, text)
+        scored = []
+        for phrase in self.phrases:
+            if " " not in phrase:
+                continue  # single words ("add") are too easy to match wrongly
+            size = len(phrase.split())
+            best = (0.0, 0)
+            for take in (size - 1, size, size + 1):
+                if take < 1 or take > len(words):
+                    continue
+                ratio = SequenceMatcher(None, " ".join(words[:take]), phrase).ratio()
+                best = max(best, (ratio, take))
+            scored.append((best[0], phrase, best[1]))
+        scored.sort(reverse=True)
+        if not scored or scored[0][0] < self.threshold:
+            return self.snap_name(words, text)
+        if len(scored) > 1 and scored[0][0] - scored[1][0] < self.margin and scored[1][1] != scored[0][1]:
+            if not (scored[0][1].startswith(scored[1][1]) or scored[1][1].startswith(scored[0][1])):
+                return self.snap_name(words, text)  # two different commands about equally close
+        _, phrase, take = scored[0]
+        return self.snap_name(phrase.split() + words[take:], text)
+
+    def snap_name(self, words: list, original: str) -> str:
+        """Snap the words after 'turn on/off (the)' to the closest known name."""
+        if self.names:
+            for lead in (["turn", "on", "the"], ["turn", "off", "the"], ["turn", "on"], ["turn", "off"]):
+                if words[: len(lead)] == lead and len(words) > len(lead):
+                    rest = " ".join(words[len(lead):])
+                    if rest not in self.names:
+                        match = get_close_matches(rest, self.names, n=1, cutoff=0.8)
+                        if match:
+                            words = lead + match[0].split()
+                    break
+        new = " ".join(words)
+        return original if new == " ".join(_words(original)) else new
 
 
 # --------------------------------------------------------------------------- engines
@@ -276,9 +369,12 @@ class Queue:
 
 
 class Handler(AsyncEventHandler):
-    def __init__(self, info: Info, engine, queue: Queue, fixes: list, args: argparse.Namespace, *rest) -> None:
+    def __init__(
+        self, info: Info, engine, queue: Queue, fixes: list, snapper: "Snapper", args: argparse.Namespace, *rest
+    ) -> None:
         super().__init__(*rest)
         self.fixes = fixes
+        self.snapper = snapper
         self.info = info
         self.engine = engine
         self.queue = queue
@@ -344,7 +440,7 @@ class Handler(AsyncEventHandler):
             except Exception as err:  # noqa: BLE001 - report and send an empty transcript
                 _LOGGER.error("transcription failed: %s", err)
                 text, note = "", "error"
-        fixed = apply_fixes(text, self.fixes)
+        fixed = self.snapper.snap(apply_fixes(text, self.fixes))
         if fixed != text:
             note = (note + ", " if note else "") + f"fixed from {text!r}"
             text = fixed
@@ -372,6 +468,10 @@ async def main() -> None:
     parser.add_argument("--min-seconds", type=float, default=0.5, help="ignore shorter speech (after trimming)")
     parser.add_argument("--max-seconds", type=float, default=15.0, help="transcribe at most this much speech")
     parser.add_argument("--fixes", default="/etc/echo-stt-fixes.txt", help="extra 'wrong => right' corrections")
+    parser.add_argument("--phrases", default="/etc/echo-stt-phrases.txt", help="extra command starts and [names]")
+    parser.add_argument(
+        "--fuzzy", type=float, default=0.85, help="how close a command start must be to snap (0 turns snapping off)"
+    )
     parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
     # moonshine
     parser.add_argument("--moonshine-dir", default="/opt/echo-stt/models/moonshine-base-en")
@@ -404,7 +504,9 @@ async def main() -> None:
     server = AsyncServer.from_uri(args.uri)
     fixes = load_fixes(args.fixes)
     _LOGGER.info("%d text corrections loaded", len(fixes))
-    await server.run(partial(Handler, info, engine, Queue(), fixes, args))
+    snapper = Snapper(args.phrases, args.fuzzy)
+    _LOGGER.info("fuzzy snapping: %d phrases, %d names", len(snapper.phrases), len(snapper.names))
+    await server.run(partial(Handler, info, engine, Queue(), fixes, snapper, args))
 
 
 if __name__ == "__main__":
