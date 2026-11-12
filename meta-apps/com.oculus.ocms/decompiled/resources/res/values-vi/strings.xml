@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notifications_download_failed_message">Không thể tải xuống \"%1$s\"</string>
+    <string name="notifications_install_failed_message">Không thể cài đặt \"%1$s\"</string>
+    <string name="obb_display_title">%1$s (File mở rộng)</string>
+</resources>

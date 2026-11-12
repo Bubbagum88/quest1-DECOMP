@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Gå op</string>
+    <string name="_name_removed__res_0x7f100001">Udfør</string>
+    <string name="_name_removed__res_0x7f100002">FRA</string>
+    <string name="_name_removed__res_0x7f100003">TIL</string>
+    <string name="_name_removed__res_0x7f100004">Søg…</string>
+    <string name="_name_removed__res_0x7f100005">Ryd forespørgsel</string>
+    <string name="_name_removed__res_0x7f100006">Søg</string>
+    <string name="_name_removed__res_0x7f100007">Indsend forespørgsel</string>
+    <string name="_name_removed__res_0x7f100008">Talesøgning</string>
+    <string name="_name_removed__res_0x7f100009">Skjul</string>
+    <string name="_name_removed__res_0x7f10000a">Underretning</string>
+    <string name="_name_removed__res_0x7f10000c">Opret link</string>
+    <string name="app_name">Butik</string>
+    <string name="_name_removed__res_0x7f10000f">Åbner det givne app-id i butikken. Bør bruges i tilfælde, hvor brugeren ønsker at åbne en app, men den er ikke installeret. I dette tilfælde bør vi omdirigere dem til butikken, så de kan installere den.</string>
+    <string name="_name_removed__res_0x7f100030">Kombinationsboks</string>
+    <string name="_name_removed__res_0x7f100032">Billede</string>
+    <string name="_name_removed__res_0x7f100033">Knap, billede</string>
+    <string name="_name_removed__res_0x7f100036">Menulinje</string>
+    <string name="_name_removed__res_0x7f100037">Menupunkt</string>
+    <string name="_name_removed__res_0x7f100038">Nyhedsbrev</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Afspil video, eller sæt den på pause</string>
+    <string name="_name_removed__res_0x7f10003f">Videoforløb</string>
+    <string name="_name_removed__res_0x7f100040">Statuslinje</string>
+    <string name="_name_removed__res_0x7f100041">Radiogruppe</string>
+    <string name="_name_removed__res_0x7f100043">Fane</string>
+    <string name="_name_removed__res_0x7f100044">Rullelinje</string>
+    <string name="_name_removed__res_0x7f100045">Spring 15 sekunder tilbage</string>
+    <string name="_name_removed__res_0x7f100046">Spring 15 sekunder frem</string>
+    <string name="_name_removed__res_0x7f100047">Snurreknap</string>
+    <string name="_name_removed__res_0x7f100048">optaget</string>
+    <string name="_name_removed__res_0x7f100049">blandet</string>
+    <string name="_name_removed__res_0x7f10004a">fravalgt</string>
+    <string name="_name_removed__res_0x7f10004b">Oversigt</string>
+    <string name="_name_removed__res_0x7f10004c">Liste over faner</string>
+    <string name="_name_removed__res_0x7f10004e">Værktøjslinje</string>
+    <string name="_name_removed__res_0x7f10004f">Lydstyrkekontrol</string>
+    <string name="_name_removed__res_0x7f100050">Notifikationer</string>
+    <string name="_name_removed__res_0x7f100051">Generelle notifikationer</string>
+    <string name="_name_removed__res_0x7f100052">Vigtige notifikationer</string>
+    <string name="_name_removed__res_0x7f100053">Notifikationer, der vises som underretninger</string>
+</resources>

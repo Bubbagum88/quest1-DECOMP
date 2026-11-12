@@ -1,0 +1,8 @@
+package com.oculus.userserver.api;
+
+/* loaded from: classes.dex */
+public final class AccountAlreadyOnDeviceException extends Exception {
+    public AccountAlreadyOnDeviceException(String str) {
+        super(str);
+    }
+}

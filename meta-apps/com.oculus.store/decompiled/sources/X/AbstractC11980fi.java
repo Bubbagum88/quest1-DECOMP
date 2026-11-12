@@ -1,0 +1,7 @@
+package X;
+
+@Deprecated
+/* renamed from: X.0fi, reason: invalid class name and case insensitive filesystem */
+/* loaded from: classes.dex */
+public abstract class AbstractC11980fi extends AnonymousClass282<C29B> {
+}

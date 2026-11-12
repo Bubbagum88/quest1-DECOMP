@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="binary_check_notification_content">Tuntemattomista lähteistä peräisin olevat sovellukset saattavat asettaa laitteesi ja tilisi alttiiksi uhille.</string>
+    <string name="binary_check_notification_title">Epävirallinen %1$s asennettu</string>
+    <string name="notifications_download_canceled_title">Lataus peruutettu</string>
+    <string name="notifications_download_failed_message">Sovellusta %1$s ei voitu ladata</string>
+    <string name="notifications_download_failed_title">Lataus epäonnistui</string>
+    <string name="notifications_download_in_progress_message">Ladataan sovellusta %1$s…</string>
+    <string name="notifications_downloading_and_installing_apps">Ladataan ja asennetaan sovelluksia…</string>
+    <string name="notifications_head_install_failed_message">Asennus epäonnistui</string>
+    <string name="notifications_head_installed_message">Asennettu</string>
+    <string name="notifications_head_installing_message">Asennetaan</string>
+    <string name="notifications_install_failed_message">Sovellusta %1$s ei voitu asentaa</string>
+    <string name="notifications_version_message">Versio %1$s</string>
+    <string name="obb_display_title">%1$s (laajennustiedosto)</string>
+</resources>

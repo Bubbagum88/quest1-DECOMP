@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="_name_removed__res_0x7f110070" parent="@style/_name_removed__res_0x7f11006e">
+        <item name="android:isLightTheme">false</item>
+    </style>
+</resources>

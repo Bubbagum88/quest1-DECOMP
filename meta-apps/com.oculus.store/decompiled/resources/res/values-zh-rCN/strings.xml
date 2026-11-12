@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">转到上一层级</string>
+    <string name="_name_removed__res_0x7f100001">完成</string>
+    <string name="_name_removed__res_0x7f100002">关闭</string>
+    <string name="_name_removed__res_0x7f100003">开启</string>
+    <string name="_name_removed__res_0x7f100004">搜索…</string>
+    <string name="_name_removed__res_0x7f100005">清除查询</string>
+    <string name="_name_removed__res_0x7f100006">搜索</string>
+    <string name="_name_removed__res_0x7f100007">提交查询</string>
+    <string name="_name_removed__res_0x7f100008">语音搜索</string>
+    <string name="_name_removed__res_0x7f100009">收起</string>
+    <string name="_name_removed__res_0x7f10000a">提醒</string>
+    <string name="_name_removed__res_0x7f10000c">创建链接</string>
+    <string name="app_name">商店</string>
+    <string name="_name_removed__res_0x7f10000f">在商店中打开指定应用编号。应在以下情况中使用：用户想打开的应用尚未安装；在这种情况下，我们应让用户跳转到商店来安装应用。</string>
+    <string name="_name_removed__res_0x7f100030">组合框</string>
+    <string name="_name_removed__res_0x7f100032">图片</string>
+    <string name="_name_removed__res_0x7f100033">按钮，图片</string>
+    <string name="_name_removed__res_0x7f100034">链接</string>
+    <string name="_name_removed__res_0x7f100035">菜单</string>
+    <string name="_name_removed__res_0x7f100036">菜单栏</string>
+    <string name="_name_removed__res_0x7f100037">菜单项目</string>
+    <string name="_name_removed__res_0x7f100038">电子简报</string>
+    <string name="_name_removed__res_0x7f10003e">播放或暂停视频</string>
+    <string name="_name_removed__res_0x7f10003f">视频进度</string>
+    <string name="_name_removed__res_0x7f100040">进度条</string>
+    <string name="_name_removed__res_0x7f100041">单选组</string>
+    <string name="_name_removed__res_0x7f100043">选项卡</string>
+    <string name="_name_removed__res_0x7f100044">滚动条</string>
+    <string name="_name_removed__res_0x7f100045">倒退 15 秒</string>
+    <string name="_name_removed__res_0x7f100046">快进 15 秒</string>
+    <string name="_name_removed__res_0x7f100047">旋转按钮</string>
+    <string name="_name_removed__res_0x7f100048">忙碌中</string>
+    <string name="_name_removed__res_0x7f100049">混合</string>
+    <string name="_name_removed__res_0x7f10004a">未选中</string>
+    <string name="_name_removed__res_0x7f10004b">摘要</string>
+    <string name="_name_removed__res_0x7f10004c">选项卡列表</string>
+    <string name="_name_removed__res_0x7f10004d">倒计时</string>
+    <string name="_name_removed__res_0x7f10004e">工具栏</string>
+    <string name="_name_removed__res_0x7f10004f">音量控制</string>
+    <string name="_name_removed__res_0x7f100050">通知</string>
+    <string name="_name_removed__res_0x7f100051">一般通知</string>
+    <string name="_name_removed__res_0x7f100052">重要通知</string>
+    <string name="_name_removed__res_0x7f100053">弹出式提醒通知</string>
+</resources>

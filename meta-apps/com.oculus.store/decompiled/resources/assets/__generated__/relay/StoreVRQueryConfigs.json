@@ -1,0 +1,41 @@
+{
+  "$generated": "@generated SignedSource<<2a8581440cafa4a0b97a8fd697392d3e>>",
+  "StoreHomeRootPageQuery": {
+    "id": "28906929635639039",
+    "variables": [
+      "shouldOnlyReturnFirstView",
+      "storeViewTypes",
+      "storeIDOverride",
+      "cursor",
+      "count",
+      "imageScale",
+      "useTestStore",
+      "hmdType",
+      "seedID",
+      "isOsDefaultApp",
+      "storeViewFilter",
+      "isControllerConnected"
+    ],
+    "requiredVariables": [
+      "count",
+      "useTestStore",
+      "hmdType"
+    ]
+  },
+  "StoreTopMainHeaderQuery": {
+    "id": "26515078594856877",
+    "variables": [
+      "storeIDOverride",
+      "useTestStore",
+      "hmdType",
+      "onboardingMilestoneID",
+      "__relay_internal__pv__HomeDiscoStoreToolbarAccountButtonShouldShowCreditBalancerelayprovider"
+    ],
+    "requiredVariables": [
+      "useTestStore",
+      "hmdType",
+      "onboardingMilestoneID",
+      "__relay_internal__pv__HomeDiscoStoreToolbarAccountButtonShouldShowCreditBalancerelayprovider"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Revenir en haut de la page</string>
+    <string name="_name_removed__res_0x7f100001">OK</string>
+    <string name="_name_removed__res_0x7f100002">NON</string>
+    <string name="_name_removed__res_0x7f100003">OUI</string>
+    <string name="_name_removed__res_0x7f100004">Rechercher…</string>
+    <string name="_name_removed__res_0x7f100005">Effacer la requête</string>
+    <string name="_name_removed__res_0x7f100006">Rechercher</string>
+    <string name="_name_removed__res_0x7f100007">Envoyer la requête</string>
+    <string name="_name_removed__res_0x7f100008">Recherche vocale</string>
+    <string name="_name_removed__res_0x7f100009">Réduire</string>
+    <string name="_name_removed__res_0x7f10000a">Alerte</string>
+    <string name="_name_removed__res_0x7f10000c">Créer un lien</string>
+    <string name="_name_removed__res_0x7f10000f">Ouvre l’ID d’une application donnée dans le Store. L’utilisateur(ice) doit avoir recours à cette option lorsqu’il ou elle souhaite ouvrir une application qui n’est pas installée afin que nous le ou la redirigions vers le Store pour la télécharger.</string>
+    <string name="_name_removed__res_0x7f100030">Liste déroulante</string>
+    <string name="_name_removed__res_0x7f100033">Bouton, image</string>
+    <string name="_name_removed__res_0x7f100034">Lien</string>
+    <string name="_name_removed__res_0x7f100036">Barre de menu</string>
+    <string name="_name_removed__res_0x7f100037">Élément du menu</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Lire la vidéo ou la mettre en pause</string>
+    <string name="_name_removed__res_0x7f10003f">Progression de la vidéo</string>
+    <string name="_name_removed__res_0x7f100040">Barre de progression</string>
+    <string name="_name_removed__res_0x7f100041">Groupe de boutons radio</string>
+    <string name="_name_removed__res_0x7f100043">Onglet</string>
+    <string name="_name_removed__res_0x7f100044">Barre de défilement</string>
+    <string name="_name_removed__res_0x7f100045">Reculer de 15 secondes</string>
+    <string name="_name_removed__res_0x7f100046">Avancer de 15 secondes</string>
+    <string name="_name_removed__res_0x7f100047">Toupie</string>
+    <string name="_name_removed__res_0x7f100048">opération en cours</string>
+    <string name="_name_removed__res_0x7f100049">mixte</string>
+    <string name="_name_removed__res_0x7f10004a">désélectionné(s)</string>
+    <string name="_name_removed__res_0x7f10004b">Récapitulatif</string>
+    <string name="_name_removed__res_0x7f10004c">Liste d’onglets</string>
+    <string name="_name_removed__res_0x7f10004d">Minuteur</string>
+    <string name="_name_removed__res_0x7f10004e">Barre d’outils</string>
+    <string name="_name_removed__res_0x7f10004f">Contrôle du volume</string>
+    <string name="_name_removed__res_0x7f100051">Notifications générales</string>
+    <string name="_name_removed__res_0x7f100052">Notifications importantes</string>
+    <string name="_name_removed__res_0x7f100053">Notifications qui apparaissent comme des alertes de rappel</string>
+</resources>

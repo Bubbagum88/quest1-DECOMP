@@ -1,0 +1,326 @@
+package X;
+
+import java.lang.reflect.Field;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.security.PrivilegedExceptionAction;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import sun.misc.Unsafe;
+
+/* renamed from: X.2UZ, reason: invalid class name */
+/* loaded from: classes.dex */
+public final class C2UZ {
+    public static final long A00;
+    public static final AbstractC48482Uc A01;
+    public static final Unsafe A02 = A03();
+    public static final boolean A03;
+    public static final boolean A04;
+    public static final boolean A05;
+    public static final boolean A06;
+    public static final Class<?> A07;
+
+    static {
+        Class<?> cls = AbstractC41721zL.A00;
+        A07 = cls;
+        A05 = A06(Long.TYPE);
+        boolean zA06 = A06(Integer.TYPE);
+        final Unsafe unsafe = A02;
+        AbstractC48482Uc abstractC48482Uc = null;
+        if (unsafe != null) {
+            if (cls == null || AbstractC41721zL.A01) {
+                abstractC48482Uc = new AbstractC48482Uc(unsafe) { // from class: X.2Ue
+                    @Override // X.AbstractC48482Uc
+                    public final byte A01(Object target, long offset) {
+                        return this.A00.getByte(target, offset);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final double A02(Object target, long offset) {
+                        return this.A00.getDouble(target, offset);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final float A03(Object target, long offset) {
+                        return this.A00.getFloat(target, offset);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final void A09(Object target, long offset, byte value) {
+                        this.A00.putByte(target, offset, value);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final void A0A(Object target, long offset, double value) {
+                        this.A00.putDouble(target, offset, value);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final void A0B(Object target, long offset, float value) {
+                        this.A00.putFloat(target, offset, value);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final void A0F(Object target, long offset, boolean value) {
+                        this.A00.putBoolean(target, offset, value);
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final boolean A0H() {
+                        if (!super.A0H()) {
+                            return false;
+                        }
+                        try {
+                            Class<?> cls2 = this.A00.getClass();
+                            Class cls3 = Long.TYPE;
+                            cls2.getMethod("getByte", Object.class, cls3);
+                            cls2.getMethod("putByte", Object.class, cls3, Byte.TYPE);
+                            cls2.getMethod("getBoolean", Object.class, cls3);
+                            cls2.getMethod("putBoolean", Object.class, cls3, Boolean.TYPE);
+                            cls2.getMethod("getFloat", Object.class, cls3);
+                            cls2.getMethod("putFloat", Object.class, cls3, Float.TYPE);
+                            cls2.getMethod("getDouble", Object.class, cls3);
+                            cls2.getMethod("putDouble", Object.class, cls3, Double.TYPE);
+                            return true;
+                        } catch (Throwable th) {
+                            C2UZ.A04(th);
+                            return false;
+                        }
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final boolean A0I() {
+                        if (!super.A0I()) {
+                            return false;
+                        }
+                        try {
+                            Class<?> cls2 = this.A00.getClass();
+                            Class cls3 = Long.TYPE;
+                            cls2.getMethod("getByte", cls3);
+                            cls2.getMethod("putByte", cls3, Byte.TYPE);
+                            cls2.getMethod("getInt", cls3);
+                            cls2.getMethod("putInt", cls3, Integer.TYPE);
+                            cls2.getMethod("getLong", cls3);
+                            cls2.getMethod("putLong", cls3, cls3);
+                            cls2.getMethod("copyMemory", cls3, cls3, cls3);
+                            cls2.getMethod("copyMemory", Object.class, cls3, Object.class, cls3, cls3);
+                            return true;
+                        } catch (Throwable th) {
+                            C2UZ.A04(th);
+                            return false;
+                        }
+                    }
+
+                    @Override // X.AbstractC48482Uc
+                    public final boolean A0J(Object target, long offset) {
+                        return this.A00.getBoolean(target, offset);
+                    }
+                };
+            } else if (A05) {
+                abstractC48482Uc = new AbstractC48482Uc(unsafe) { // from class: X.2Ub
+                    @Override // X.AbstractC48482Uc
+                    public final boolean A0I() {
+                        return false;
+                    }
+                };
+            } else if (zA06) {
+                abstractC48482Uc = new AbstractC48482Uc(unsafe) { // from class: X.2Ug
+                    @Override // X.AbstractC48482Uc
+                    public final boolean A0I() {
+                        return false;
+                    }
+                };
+            }
+        }
+        A01 = abstractC48482Uc;
+        A04 = abstractC48482Uc == null ? false : abstractC48482Uc.A0I();
+        AbstractC48482Uc abstractC48482Uc2 = A01;
+        A03 = abstractC48482Uc2 == null ? false : abstractC48482Uc2.A0H();
+        A00 = A00(byte[].class);
+        A00(boolean[].class);
+        boolean z = A03;
+        if (z) {
+            abstractC48482Uc2.A08(boolean[].class);
+        }
+        A00(int[].class);
+        if (z) {
+            abstractC48482Uc2.A08(int[].class);
+        }
+        A00(long[].class);
+        if (z) {
+            abstractC48482Uc2.A08(long[].class);
+        }
+        A00(float[].class);
+        if (z) {
+            abstractC48482Uc2.A08(float[].class);
+        }
+        A00(double[].class);
+        if (z) {
+            abstractC48482Uc2.A08(double[].class);
+        }
+        A00(Object[].class);
+        if (z) {
+            abstractC48482Uc2.A08(Object[].class);
+        }
+        Field fieldA02 = A02();
+        if (fieldA02 != null && abstractC48482Uc2 != null) {
+            abstractC48482Uc2.A0G(fieldA02);
+        }
+        A06 = AnonymousClass000.A1X(ByteOrder.nativeOrder(), ByteOrder.BIG_ENDIAN);
+    }
+
+    public static int A00(Class<?> clazz) {
+        if (A03) {
+            return A01.A04(clazz);
+        }
+        return -1;
+    }
+
+    public static <T> T A01(Class<T> cls) {
+        try {
+            return (T) A02.allocateInstance(cls);
+        } catch (InstantiationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0009  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public static java.lang.reflect.Field A02() {
+        /*
+            java.lang.Class<?> r0 = X.AbstractC41721zL.A00
+            if (r0 == 0) goto L9
+            boolean r1 = X.AbstractC41721zL.A01
+            r0 = 1
+            if (r1 == 0) goto La
+        L9:
+            r0 = 0
+        La:
+            if (r0 == 0) goto L19
+            java.lang.Class<java.nio.Buffer> r1 = java.nio.Buffer.class
+            java.lang.String r0 = "effectiveDirectAddress"
+            java.lang.reflect.Field r2 = r1.getDeclaredField(r0)     // Catch: java.lang.Throwable -> L15
+            goto L16
+        L15:
+            r2 = 0
+        L16:
+            if (r2 == 0) goto L19
+            return r2
+        L19:
+            java.lang.Class<java.nio.Buffer> r1 = java.nio.Buffer.class
+            java.lang.String r0 = "address"
+            java.lang.reflect.Field r2 = r1.getDeclaredField(r0)     // Catch: java.lang.Throwable -> L22
+            goto L23
+        L22:
+            r2 = 0
+        L23:
+            if (r2 == 0) goto L2e
+            java.lang.Class r1 = r2.getType()
+            java.lang.Class r0 = java.lang.Long.TYPE
+            if (r1 != r0) goto L2e
+            return r2
+        L2e:
+            r2 = 0
+            return r2
+        */
+        throw new UnsupportedOperationException("Method not decompiled: X.C2UZ.A02():java.lang.reflect.Field");
+    }
+
+    public static Unsafe A03() {
+        try {
+            return (Unsafe) AccessController.doPrivileged(new PrivilegedExceptionAction() { // from class: X.1nn
+                @Override // java.security.PrivilegedExceptionAction
+                public final /* bridge */ /* synthetic */ Object run() throws IllegalAccessException, SecurityException, IllegalArgumentException {
+                    Object obj;
+                    Field[] declaredFields = Unsafe.class.getDeclaredFields();
+                    int length = declaredFields.length;
+                    int i = 0;
+                    while (true) {
+                        obj = null;
+                        if (i >= length) {
+                            break;
+                        }
+                        Field field = declaredFields[i];
+                        field.setAccessible(true);
+                        obj = field.get(null);
+                        if (obj instanceof Unsafe) {
+                            break;
+                        }
+                        i++;
+                    }
+                    return obj;
+                }
+            });
+        } catch (Throwable unused) {
+            return null;
+        }
+    }
+
+    public static void A04(Throwable e) {
+        Logger.getLogger(C2UZ.class.getName()).log(Level.WARNING, AnonymousClass003.A0c("platform method missing - proto runtime falling back to safer methods: ", e));
+    }
+
+    public static void A05(byte[] target, byte index, long value) {
+        A01.A09(target, A00 + value, index);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:6:0x000b  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct add '--show-bad-code' argument
+    */
+    public static boolean A06(java.lang.Class<?> r8) {
+        /*
+            java.lang.Class<byte[]> r4 = byte[].class
+            java.lang.Class<?> r0 = X.AbstractC41721zL.A00
+            if (r0 == 0) goto Lb
+            boolean r1 = X.AbstractC41721zL.A01
+            r0 = 1
+            if (r1 == 0) goto Lc
+        Lb:
+            r0 = 0
+        Lc:
+            r7 = 0
+            if (r0 != 0) goto L10
+            return r7
+        L10:
+            java.lang.Class<?> r3 = X.C2UZ.A07     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "peekLong"
+            java.lang.Class r6 = java.lang.Boolean.TYPE     // Catch: java.lang.Throwable -> L64
+            r5 = 1
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r6}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "pokeLong"
+            java.lang.Class r0 = java.lang.Long.TYPE     // Catch: java.lang.Throwable -> L64
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r0, r6}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "pokeInt"
+            java.lang.Class r2 = java.lang.Integer.TYPE     // Catch: java.lang.Throwable -> L64
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r2, r6}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "peekInt"
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r6}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "pokeByte"
+            java.lang.Class r0 = java.lang.Byte.TYPE     // Catch: java.lang.Throwable -> L64
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r0}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "peekByte"
+            java.lang.Class[] r0 = new java.lang.Class[]{r8}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "pokeByteArray"
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r4, r2, r2}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            java.lang.String r1 = "peekByteArray"
+            java.lang.Class[] r0 = new java.lang.Class[]{r8, r4, r2, r2}     // Catch: java.lang.Throwable -> L64
+            r3.getMethod(r1, r0)     // Catch: java.lang.Throwable -> L64
+            return r5
+        L64:
+            return r7
+        */
+        throw new UnsupportedOperationException("Method not decompiled: X.C2UZ.A06(java.lang.Class):boolean");
+    }
+}

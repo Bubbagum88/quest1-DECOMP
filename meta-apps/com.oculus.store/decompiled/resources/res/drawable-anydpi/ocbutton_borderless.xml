@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<drawable xmlns:android="http://schemas.android.com/apk/res/android" class="com.oculus.ocui.view.drawable.OCInteractionOverlayDrawable">
+    <shape android:shape="rectangle">
+        <corners android:radius="?attr/_name_removed__res_0x7f0401d0"/>
+        <solid android:color="@android:color/transparent"/>
+    </shape>
+</drawable>

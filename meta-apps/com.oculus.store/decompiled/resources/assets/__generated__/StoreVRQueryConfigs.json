@@ -1,0 +1,21 @@
+{
+  "$generated": "@generated SignedSource<<0ab4bae188982d2afc67d6bd2c70932a>>",
+  "HomeDiscoStoreLandingViewContainerQuery": {
+    "id": "8102575613190640",
+    "variables": [
+      "hmdType",
+      "shouldOnlyReturnFirstView",
+      "storeIDOverride",
+      "storeViewID",
+      "storeViewTypes",
+      "useTestStore",
+      "cursor",
+      "count",
+      "imageScale",
+      "showRatingInDenseShelf",
+      "deferHomeSubsectionsEnabled",
+      "swapIconImage",
+      "enableNavigationOptimization"
+    ]
+  }
+}

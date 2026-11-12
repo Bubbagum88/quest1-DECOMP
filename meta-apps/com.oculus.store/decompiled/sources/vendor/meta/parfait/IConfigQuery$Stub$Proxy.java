@@ -1,0 +1,14 @@
+package vendor.meta.parfait;
+
+import android.os.IBinder;
+import android.os.IInterface;
+
+/* loaded from: classes.dex */
+public final class IConfigQuery$Stub$Proxy implements IInterface {
+    public IBinder A00;
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.A00;
+    }
+}

@@ -1,0 +1,50 @@
+package com.oculus.graphql.facebook.calls;
+
+/* loaded from: classes.dex */
+public @interface BlockSource {
+    public static final String BLOCK_VIA_EMAIL = "BLOCK_VIA_EMAIL";
+    public static final String BREAKUP = "BREAKUP";
+    public static final String BREAKUP_CANCEL = "BREAKUP_CANCEL";
+    public static final String CAMPUS_PROFILE = "CAMPUS_PROFILE";
+    public static final String COMMENT_MODERATION = "COMMENT_MODERATION";
+    public static final String COMMUNITY_MESSAGING = "COMMUNITY_MESSAGING";
+    public static final String COMMUNITY_PROFILE_MIGRATION = "COMMUNITY_PROFILE_MIGRATION";
+    public static final String DEVICE_BLOCK_PROPAGATION = "DEVICE_BLOCK_PROPAGATION";
+    public static final String FB_APP_MESSAGING_INBOX = "FB_APP_MESSAGING_INBOX";
+    public static final String FRIEND_LIST = "FRIEND_LIST";
+    public static final String FRIEND_REQUEST_REJECTED = "FRIEND_REQUEST_REJECTED";
+    public static final String FRX = "FRX";
+    public static final String GRAPH_API = "GRAPH_API";
+    public static final String GROUP_FOLLOWER_LIST = "GROUP_FOLLOWER_LIST";
+    public static final String GROUP_FOLLOWING_LIST = "GROUP_FOLLOWING_LIST";
+    public static final String GROUP_FOLLOW_LIST = "GROUP_FOLLOW_LIST";
+    public static final String HUDDLE = "HUDDLE";
+    public static final String INSTAGRAM_PROACTIVE_WARNING = "INSTAGRAM_PROACTIVE_WARNING";
+    public static final String INSTAGRAM_STORIES = "INSTAGRAM_STORIES";
+    public static final String INTERNAL_TOOL = "INTERNAL_TOOL";
+    public static final String LIVE_VIDEO = "LIVE_VIDEO";
+    public static final String LOCAL_COMMUNITIES = "LOCAL_COMMUNITIES";
+    public static final String MARKETPLACE = "MARKETPLACE";
+    public static final String MENTORSHIP = "MENTORSHIP";
+    public static final String MESSENGER = "MESSENGER";
+    public static final String MESSENGER_FACEWEB = "MESSENGER_FACEWEB";
+    public static final String MIGRATION_JOB = "MIGRATION_JOB";
+    public static final String NFX = "NFX";
+    public static final String NOTIFICATIONS = "NOTIFICATIONS";
+    public static final String PLATFORM_TOOL = "PLATFORM_TOOL";
+    public static final String PRIVACY_CENTER = "PRIVACY_CENTER";
+    public static final String PRIVACY_INSIGHTS = "PRIVACY_INSIGHTS";
+    public static final String PRIVACY_NATIVE_BLOCKING = "PRIVACY_NATIVE_BLOCKING";
+    public static final String PRIVACY_SETTINGS_PAGE = "PRIVACY_SETTINGS_PAGE";
+    public static final String PROFILE = "PROFILE";
+    public static final String SEV_RECOVERY_BACKFILL = "SEV_RECOVERY_BACKFILL";
+    public static final String SOAP_BLOCK_PROPAGATION = "SOAP_BLOCK_PROPAGATION";
+    public static final String SRT_ABUSE_PREVENTION = "SRT_ABUSE_PREVENTION";
+    public static final String SUPPORT_INBOX = "SUPPORT_INBOX";
+    public static final String SYNC_GROUP_BLOCK_TO_PROFILE = "SYNC_GROUP_BLOCK_TO_PROFILE";
+    public static final String TEST = "TEST";
+    public static final String UNKNOWN = "UNKNOWN";
+    public static final String VALIDATION = "VALIDATION";
+    public static final String VOLUNTEERING = "VOLUNTEERING";
+    public static final String WHITEHAT_FBDL = "WHITEHAT_FBDL";
+}

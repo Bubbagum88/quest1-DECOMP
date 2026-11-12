@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Gå opp</string>
+    <string name="_name_removed__res_0x7f100001">Ferdig</string>
+    <string name="_name_removed__res_0x7f100002">AV</string>
+    <string name="_name_removed__res_0x7f100003">PÅ</string>
+    <string name="_name_removed__res_0x7f100004">Søk</string>
+    <string name="_name_removed__res_0x7f100005">Slett søket</string>
+    <string name="_name_removed__res_0x7f100006">Søk</string>
+    <string name="_name_removed__res_0x7f100007">Utfør søket</string>
+    <string name="_name_removed__res_0x7f100008">Talesøk</string>
+    <string name="_name_removed__res_0x7f100009">Skjul</string>
+    <string name="_name_removed__res_0x7f10000a">Varsel</string>
+    <string name="_name_removed__res_0x7f10000c">Opprett lenke</string>
+    <string name="app_name">Butikk</string>
+    <string name="_name_removed__res_0x7f10000f">Åpner gitt app-ID i butikken. Bør brukes i scenarioer der brukeren ønsker å åpne en app, men ikke har den installert. I dette tilfellet bør vi omdirigere dem til butikken for å installere den.</string>
+    <string name="_name_removed__res_0x7f100030">Kombinasjonsboks</string>
+    <string name="_name_removed__res_0x7f100032">Bilde</string>
+    <string name="_name_removed__res_0x7f100033">Knapp, bilde</string>
+    <string name="_name_removed__res_0x7f100034">Lenke</string>
+    <string name="_name_removed__res_0x7f100035">Meny</string>
+    <string name="_name_removed__res_0x7f100036">Menyfelt</string>
+    <string name="_name_removed__res_0x7f100037">Menyelement</string>
+    <string name="_name_removed__res_0x7f100038">Nyhetsbrev</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Spill av eller sett video på pause</string>
+    <string name="_name_removed__res_0x7f10003f">Videofremdrift</string>
+    <string name="_name_removed__res_0x7f100040">Fremdriftslinje</string>
+    <string name="_name_removed__res_0x7f100041">Radiogruppe</string>
+    <string name="_name_removed__res_0x7f100043">Fane</string>
+    <string name="_name_removed__res_0x7f100044">Rullelinje</string>
+    <string name="_name_removed__res_0x7f100045">Hopp 15 sekunder bakover</string>
+    <string name="_name_removed__res_0x7f100046">Hopp 15 sekunder fremover</string>
+    <string name="_name_removed__res_0x7f100047">Rotasjonsknapp</string>
+    <string name="_name_removed__res_0x7f100048">opptatt</string>
+    <string name="_name_removed__res_0x7f100049">blandet</string>
+    <string name="_name_removed__res_0x7f10004a">valgt bort</string>
+    <string name="_name_removed__res_0x7f10004b">Sammendrag</string>
+    <string name="_name_removed__res_0x7f10004c">Faneliste</string>
+    <string name="_name_removed__res_0x7f10004d">Tidtaker</string>
+    <string name="_name_removed__res_0x7f10004e">Verktøylinje</string>
+    <string name="_name_removed__res_0x7f10004f">Volumkontroll</string>
+    <string name="_name_removed__res_0x7f100050">Varsler</string>
+    <string name="_name_removed__res_0x7f100051">Generelle varsler</string>
+    <string name="_name_removed__res_0x7f100052">Viktige varsler</string>
+    <string name="_name_removed__res_0x7f100053">Varsler som vises som varsler som dukker opp</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Omhoog navigeren</string>
+    <string name="_name_removed__res_0x7f100001">Klaar</string>
+    <string name="_name_removed__res_0x7f100002">UIT</string>
+    <string name="_name_removed__res_0x7f100003">AAN</string>
+    <string name="_name_removed__res_0x7f100004">Zoeken…</string>
+    <string name="_name_removed__res_0x7f100005">Zoekopdracht wissen</string>
+    <string name="_name_removed__res_0x7f100006">Zoeken</string>
+    <string name="_name_removed__res_0x7f100007">Zoekopdracht verzenden</string>
+    <string name="_name_removed__res_0x7f100008">Gesproken zoekopdracht</string>
+    <string name="_name_removed__res_0x7f100009">Samenvouwen</string>
+    <string name="_name_removed__res_0x7f10000a">Waarschuwing</string>
+    <string name="_name_removed__res_0x7f10000c">Link maken</string>
+    <string name="_name_removed__res_0x7f10000f">Opent de betreffende app-ID in de Store. Moet worden gebruikt in scenario\'s waarbij de gebruiker een app wil openen die niet is geïnstalleerd. In dit geval moeten we de gebruiker doorsturen naar de Store om de app te installeren.</string>
+    <string name="_name_removed__res_0x7f100030">Combivak</string>
+    <string name="_name_removed__res_0x7f100032">Afbeelding</string>
+    <string name="_name_removed__res_0x7f100033">Knop, afbeelding</string>
+    <string name="_name_removed__res_0x7f100036">Menubalk</string>
+    <string name="_name_removed__res_0x7f100037">Menu-item</string>
+    <string name="_name_removed__res_0x7f100038">Nieuwsbrief</string>
+    <string name="_name_removed__res_0x7f10003e">Video afspelen of pauzeren</string>
+    <string name="_name_removed__res_0x7f10003f">Voortgang van video</string>
+    <string name="_name_removed__res_0x7f100040">Voortgangsbalk</string>
+    <string name="_name_removed__res_0x7f100041">Keuzegroep</string>
+    <string name="_name_removed__res_0x7f100043">Tabblad</string>
+    <string name="_name_removed__res_0x7f100044">Scrollbalk</string>
+    <string name="_name_removed__res_0x7f100045">15 seconden terugspoelen</string>
+    <string name="_name_removed__res_0x7f100046">15 seconden doorspoelen</string>
+    <string name="_name_removed__res_0x7f100047">Draaiknop</string>
+    <string name="_name_removed__res_0x7f100048">bezig</string>
+    <string name="_name_removed__res_0x7f100049">gemengd</string>
+    <string name="_name_removed__res_0x7f10004a">gedeselecteerd</string>
+    <string name="_name_removed__res_0x7f10004b">Samenvatting</string>
+    <string name="_name_removed__res_0x7f10004c">Lijst met tabbladen</string>
+    <string name="_name_removed__res_0x7f10004e">Werkbalk</string>
+    <string name="_name_removed__res_0x7f10004f">Volumeregeling</string>
+    <string name="_name_removed__res_0x7f100050">Meldingen</string>
+    <string name="_name_removed__res_0x7f100051">Algemene meldingen</string>
+    <string name="_name_removed__res_0x7f100052">Belangrijke meldingen</string>
+    <string name="_name_removed__res_0x7f100053">Meldingen die worden weergegeven als heads-upwaarschuwingen</string>
+</resources>
