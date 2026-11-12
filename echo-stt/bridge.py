@@ -69,7 +69,15 @@ def audio_ctx_for(seconds: float, margin: int) -> int:
 def post_wav(url: str, wav_bytes: bytes, language: str, timeout: float, audio_ctx: int) -> str:
     """Send one WAV to whisper-server's /inference endpoint, return the text."""
     boundary = uuid.uuid4().hex
-    fields = {"response_format": "json", "temperature": "0.0", "language": language}
+    # temperature_inc 0: no temperature fallback. On an unsure decode whisper
+    # otherwise re-decodes up to 5 more times, which on the N5050 turned a 3 s
+    # "Who are you?" into a 60 s timeout.
+    fields = {
+        "response_format": "json",
+        "temperature": "0.0",
+        "temperature_inc": "0.0",
+        "language": language,
+    }
     if audio_ctx > 0:
         fields["audio_ctx"] = str(audio_ctx)
     body = io.BytesIO()
