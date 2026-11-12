@@ -49,7 +49,8 @@ jobs:
           exit $bad
 
       - name: Python wheel for the bridge
-        run: pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
+        run: |
+          pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
 
       - name: End-to-end test on an emulated Sandy Bridge CPU
         run: |
