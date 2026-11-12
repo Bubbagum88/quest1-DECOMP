@@ -1,0 +1,87 @@
+name: echo-stt
+
+# whisper.cpp for the N5050's i3-2330M (Sandy Bridge: AVX, but no AVX2/FMA/F16C/BMI2)
+# plus the Wyoming bridge, packed for echo-stt/install.sh.
+
+on:
+  push:
+    paths:
+      - "echo-stt/**"
+      - ".github/workflows/echo-stt.yml"
+  workflow_dispatch:
+
+env:
+  WHISPER_CPP_REF: d2c6f05a46dacf663e357bcf0ed40f542a72825d
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: ggml-org/whisper.cpp
+          ref: ${{ env.WHISPER_CPP_REF }}
+          path: whisper.cpp
+
+      - name: Build whisper.cpp (AVX only)
+        working-directory: whisper.cpp
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
+            -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=ON \
+            -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF \
+            -DGGML_AVX512=OFF -DGGML_AVX_VNNI=OFF -DGGML_OPENMP=OFF \
+            -DWHISPER_BUILD_TESTS=OFF
+          cmake --build build --target whisper-server whisper-cli -j"$(nproc)"
+
+      - name: Check for instructions the i3-2330M lacks
+        working-directory: whisper.cpp/build/bin
+        run: |
+          bad=0
+          for b in whisper-server whisper-cli; do
+            objdump -d --no-show-raw-insn "$b" > "$b.dis"
+            # FMA, F16C, BMI1/2, AVX2 integer/permute/gather, AVX-512
+            n=$(grep -cP '\s(vfn?m(add|sub)\w*|vcvtph2ps|vcvtps2ph|vpbroadcast\w*|vperm2i128|vpermq|vpermd|vpermps|vinserti128|vextracti128|v?p?gather\w*|pdep|pext|shlx|shrx|sarx|rorx|bzhi|mulx|andn)\s|%zmm|\svp(?!test|erm2f128|ermil)\w+\s.*%ymm' "$b.dis" || true)
+            echo "$b: $n forbidden instructions"
+            [ "$n" -eq 0 ] || { grep -P '\s(vfn?m(add|sub)|vcvtph2ps|vpbroadcast|pdep|shlx)' "$b.dis" | head; bad=1; }
+          done
+          exit $bad
+
+      - name: Python wheel for the bridge
+        run: pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
+
+      - name: End-to-end test on an emulated Sandy Bridge CPU
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user
+          curl -fsSL -o ggml-tiny.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin
+          python -m venv venv && venv/bin/pip install -q --no-index wheels/*.whl
+          B=whisper.cpp/build/bin
+          # 1) the binary itself under qemu with the N5050's CPU model: SIGILL here = wrong build
+          timeout 900 qemu-x86_64 -cpu SandyBridge "$B/whisper-cli" -m ggml-tiny.en.bin -t 2 -nt -np \
+            -f whisper.cpp/samples/jfk.wav | tee cli.txt
+          grep -qi "country" cli.txt
+          # 2) whisper-server + bridge, as installed on the laptop, through the Wyoming protocol
+          qemu-x86_64 -cpu SandyBridge "$B/whisper-server" -m ggml-tiny.en.bin -l en -t 2 -nt \
+            --host 127.0.0.1 --port 8910 > server.log 2>&1 &
+          for i in $(seq 1 120); do curl -s -o /dev/null 127.0.0.1:8910 && break; sleep 2; done
+          venv/bin/python echo-stt/bridge.py --uri tcp://127.0.0.1:10300 --model-name tiny.en --timeout 600 > bridge.log 2>&1 &
+          sleep 3
+          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav | tee client.txt
+          grep -qi "country" client.txt
+          cat bridge.log
+
+      - name: Pack
+        run: |
+          mkdir -p out/echo-stt
+          cp whisper.cpp/build/bin/whisper-server whisper.cpp/build/bin/whisper-cli out/echo-stt/
+          cp -r echo-stt/bridge.py echo-stt/test_client.py echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels out/echo-stt/
+          cp whisper.cpp/samples/jfk.wav out/echo-stt/
+          chmod +x out/echo-stt/install.sh out/echo-stt/whisper-server out/echo-stt/whisper-cli
+          tar -C out -czf echo-stt-${{ github.run_number }}.tar.gz echo-stt
+          ls -l echo-stt-*.tar.gz
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: echo-stt-${{ github.run_number }}
+          path: echo-stt-${{ github.run_number }}.tar.gz

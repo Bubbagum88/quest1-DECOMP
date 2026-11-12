@@ -38,6 +38,12 @@ Every fix has its own folder under `fixes/` with:
 | --- | --- | --- |
 | [devoptions](apps/devoptions) | "Developer Options" icon in the app library | Opens the page on the headset (2026-11-05, devoptions-1) |
 
+## Other
+
+| Folder | What it does | Status |
+| --- | --- | --- |
+| [echo-stt](echo-stt) | whisper.cpp speech to text for the rooted Echo Dot's Home Assistant, built for the N5050's AVX-only CPU | Built and tested in CI under an emulated Sandy Bridge CPU; not yet on the laptop |
+
 ## Running a script
 
 From PowerShell in the `platform-tools` folder, with this repository at

@@ -1,0 +1,14 @@
+[Unit]
+Description=Wyoming bridge from Home Assistant to whisper.cpp (TCP 10300)
+After=network.target echo-stt-whisper.service
+Requires=echo-stt-whisper.service
+
+[Service]
+User=echo-stt
+EnvironmentFile=/etc/echo-stt.conf
+ExecStart=/opt/echo-stt/venv/bin/python /opt/echo-stt/bridge.py --uri tcp://0.0.0.0:10300 --language ${LANGUAGE} --model-name ${MODEL}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
