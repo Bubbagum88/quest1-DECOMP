@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Principais serviços móveis Oculus</string>
+    <string name="binary_check_notification_content">Aplicativos de fontes desconhecidas podem colocar sua conta e seu dispositivo em risco.</string>
+    <string name="binary_check_notification_title">O aplicativo %1$s não oficial foi instalado</string>
+    <string name="notifications_download_canceled_title">Download cancelado</string>
+    <string name="notifications_download_failed_message">Não foi possível baixar \"%1$s\"</string>
+    <string name="notifications_download_failed_title">Falha ao baixar</string>
+    <string name="notifications_download_in_progress_message">Baixando %1$s...</string>
+    <string name="notifications_downloading_and_installing_apps">Baixando e instalando aplicativos...</string>
+    <string name="notifications_head_install_failed_message">Falha na instalação</string>
+    <string name="notifications_head_installed_message">Instalado</string>
+    <string name="notifications_head_installing_message">Instalando</string>
+    <string name="notifications_install_failed_message">Não foi possível instalar \"%1$s\"</string>
+    <string name="obb_display_title">%1$s (arquivo de expansão)</string>
+</resources>

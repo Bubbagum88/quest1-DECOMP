@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appactions xmlns:android="http://schemas.android.com/apk/res/android">
+    <action
+        appFunctionId="com.oculus.store.appfunctions.functions.OpenAppInStoreFunction#openAppInStore"
+        description="@string/_name_removed__res_0x7f10000f"
+        fbid="646699561739598"
+        name="horizonos.appactions.OPEN_APP_IN_STORE">
+        <parameter
+            isOptional="false"
+            name="app_id_key"
+            ontology="horizonos.appcontext.STORE_APP_ID"
+            type="long"/>
+    </action>
+</appactions>

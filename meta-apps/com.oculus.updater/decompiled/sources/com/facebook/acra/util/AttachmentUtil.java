@@ -1,0 +1,114 @@
+package com.facebook.acra.util;
+
+import android.util.Base64;
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
+
+/* loaded from: classes.dex */
+public class AttachmentUtil {
+    public static String loadAttachment(InputStream inputStream, int i) throws IOException {
+        byte[] bArr = new byte[i];
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            int i4 = i - i2;
+            if (i4 <= 0 || (i3 = inputStream.read(bArr, i2, i4)) == -1) {
+                break;
+            }
+            i2 += i3;
+        }
+        return i3 == 0 ? "" : compressToBase64String(bArr);
+    }
+
+    public static String compressToBase64String(byte[] bArr) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(byteArrayOutputStream);
+        try {
+            gZIPOutputStream.write(bArr, 0, bArr.length);
+            gZIPOutputStream.finish();
+            String strEncodeToString = Base64.encodeToString(byteArrayOutputStream.toByteArray(), 0);
+            gZIPOutputStream.close();
+            return strEncodeToString;
+        } catch (Throwable th) {
+            try {
+                gZIPOutputStream.close();
+            } catch (Throwable unused) {
+            }
+            throw th;
+        }
+    }
+
+    public static File[] sortPruneOldFiles(File[] fileArr, int i) {
+        if (fileArr.length == 0) {
+            return fileArr;
+        }
+        Arrays.sort(fileArr, new Comparator<File>() { // from class: com.facebook.acra.util.AttachmentUtil.1
+            @Override // java.util.Comparator
+            public int compare(File file, File file2) {
+                return Long.valueOf(file2.lastModified()).compareTo(Long.valueOf(file.lastModified()));
+            }
+        });
+        if (fileArr.length > i) {
+            while (i < fileArr.length) {
+                fileArr[i].delete();
+                fileArr[i] = null;
+                i++;
+            }
+        }
+        return fileArr;
+    }
+
+    public static File[] sortPruneOldFiles(File file, int i) {
+        return sortPruneOldFiles(file.listFiles(), i);
+    }
+
+    public static boolean validateGzip(File file) throws IOException {
+        try {
+            FileInputStream fileInputStream = new FileInputStream(file);
+            try {
+                GZIPInputStream gZIPInputStream = new GZIPInputStream(fileInputStream);
+                try {
+                    BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(gZIPInputStream));
+                    while (bufferedReader.ready()) {
+                        try {
+                            bufferedReader.readLine();
+                        } catch (Throwable th) {
+                            try {
+                                bufferedReader.close();
+                            } catch (Throwable unused) {
+                            }
+                            throw th;
+                        }
+                    }
+                    bufferedReader.close();
+                    gZIPInputStream.close();
+                    fileInputStream.close();
+                    return true;
+                } catch (Throwable th2) {
+                    try {
+                        gZIPInputStream.close();
+                    } catch (Throwable unused2) {
+                    }
+                    throw th2;
+                }
+            } catch (Throwable th3) {
+                try {
+                    fileInputStream.close();
+                } catch (Throwable unused3) {
+                }
+                throw th3;
+            }
+        } catch (IOException unused4) {
+            return false;
+        }
+    }
+}

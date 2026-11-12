@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Przejdź wyżej</string>
+    <string name="_name_removed__res_0x7f100001">Gotowe</string>
+    <string name="_name_removed__res_0x7f100002">WYŁ.</string>
+    <string name="_name_removed__res_0x7f100003">WŁ.</string>
+    <string name="_name_removed__res_0x7f100004">Szukaj…</string>
+    <string name="_name_removed__res_0x7f100005">Wyczyść zapytanie</string>
+    <string name="_name_removed__res_0x7f100006">Szukaj</string>
+    <string name="_name_removed__res_0x7f100007">Wyślij zapytanie</string>
+    <string name="_name_removed__res_0x7f100008">Wyszukiwanie głosowe</string>
+    <string name="_name_removed__res_0x7f100009">Zwiń</string>
+    <string name="_name_removed__res_0x7f10000c">Utwórz link</string>
+    <string name="app_name">Sklep</string>
+    <string name="_name_removed__res_0x7f10000f">Otwiera określony identyfikator aplikacji w sklepie. Należy używać w sytuacjach, gdy użytkownik chce otworzyć aplikację, ale nie jest ona zainstalowana; w takim przypadku należy przekierować użytkownika do sklepu, aby ją zainstalować.</string>
+    <string name="_name_removed__res_0x7f100030">Pole kombi</string>
+    <string name="_name_removed__res_0x7f100032">Obraz</string>
+    <string name="_name_removed__res_0x7f100033">Przycisk, obraz</string>
+    <string name="_name_removed__res_0x7f100036">Pasek menu</string>
+    <string name="_name_removed__res_0x7f100037">Pozycja menu</string>
+    <string name="_name_removed__res_0x7f100038">Biuletyn</string>
+    <string name="_name_removed__res_0x7f10003e">Odtwórz lub wstrzymaj film</string>
+    <string name="_name_removed__res_0x7f10003f">Postęp filmu</string>
+    <string name="_name_removed__res_0x7f100040">Pasek postępu</string>
+    <string name="_name_removed__res_0x7f100041">Grupa przycisków radiowych</string>
+    <string name="_name_removed__res_0x7f100043">Karta</string>
+    <string name="_name_removed__res_0x7f100044">Pasek przewijania</string>
+    <string name="_name_removed__res_0x7f100045">Przewiń do tyłu o 15 sekund</string>
+    <string name="_name_removed__res_0x7f100046">Przewiń do przodu o 15 sekund</string>
+    <string name="_name_removed__res_0x7f100047">Przycisk kręcenia</string>
+    <string name="_name_removed__res_0x7f100048">zajęte</string>
+    <string name="_name_removed__res_0x7f100049">mieszane</string>
+    <string name="_name_removed__res_0x7f10004a">nie wybrano</string>
+    <string name="_name_removed__res_0x7f10004b">Podsumowanie</string>
+    <string name="_name_removed__res_0x7f10004c">Lista kart</string>
+    <string name="_name_removed__res_0x7f10004d">Czasomierz</string>
+    <string name="_name_removed__res_0x7f10004e">Pasek narzędzi</string>
+    <string name="_name_removed__res_0x7f10004f">Regulacja głośności</string>
+    <string name="_name_removed__res_0x7f100050">Powiadomienia</string>
+    <string name="_name_removed__res_0x7f100051">Powiadomienia ogólne</string>
+    <string name="_name_removed__res_0x7f100052">Ważne powiadomienia</string>
+    <string name="_name_removed__res_0x7f100053">Powiadomienia wyświetlane jako alerty</string>
+</resources>

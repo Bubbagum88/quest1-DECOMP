@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shorten_millions">%1$s daqiiqo</string>
+    <string name="shorten_millions_capitalized">%1$sMilyan</string>
+    <string name="shorten_thousands_capitalized">%1$s K</string>
+</resources>

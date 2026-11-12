@@ -1,0 +1,51 @@
+{
+  "OCOnDemandQuickPromotion": {
+    "operation_name": "OCOnDemandQuickPromotion",
+    "operation_name_hash": "3310251214",
+    "operation_text_hash": "13189633147973285497",
+    "client_doc_id": "331025121413189633147973285497",
+    "schema": "oculus"
+  },
+  "OCQuickPromotionSurfaceQuery": {
+    "operation_name": "OCQuickPromotionSurfaceQuery",
+    "operation_name_hash": "877391257",
+    "operation_text_hash": "17158787253671231131",
+    "client_doc_id": "87739125717158787253671231131",
+    "schema": "oculus"
+  },
+  "OcAppAttestationAndroidKeyAttestationChallengeCreate": {
+    "operation_name": "OcAppAttestationAndroidKeyAttestationChallengeCreate",
+    "operation_name_hash": "48684449",
+    "operation_text_hash": "13993642355385506882",
+    "client_doc_id": "4868444913993642355385506882",
+    "schema": "oculus"
+  },
+  "OcAppAttestationAndroidKeyAttestationChallengeValidate": {
+    "operation_name": "OcAppAttestationAndroidKeyAttestationChallengeValidate",
+    "operation_name_hash": "4269440945",
+    "operation_text_hash": "227737113279954725",
+    "client_doc_id": "4269440945227737113279954725",
+    "schema": "oculus"
+  },
+  "OcAppAttestationAndroidKeyStoreKeyNonceCreateMutation": {
+    "operation_name": "OcAppAttestationAndroidKeyStoreKeyNonceCreateMutation",
+    "operation_name_hash": "1243819458",
+    "operation_text_hash": "670598139572828425",
+    "client_doc_id": "1243819458670598139572828425",
+    "schema": "oculus"
+  },
+  "OcAppAttestationGkCheckQuery": {
+    "operation_name": "OcAppAttestationGkCheckQuery",
+    "operation_name_hash": "3776544491",
+    "operation_text_hash": "1899677213443380755",
+    "client_doc_id": "37765444911899677213443380755",
+    "schema": "oculus"
+  },
+  "StoreSyncPairedControllersMutation": {
+    "operation_name": "StoreSyncPairedControllersMutation",
+    "operation_name_hash": "1687002331",
+    "operation_text_hash": "400903904660464503",
+    "client_doc_id": "1687002331400903904660464503",
+    "schema": "oculus"
+  }
+}

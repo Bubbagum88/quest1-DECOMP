@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Yukarı git</string>
+    <string name="_name_removed__res_0x7f100001">Bitti</string>
+    <string name="_name_removed__res_0x7f100002">KAPAT</string>
+    <string name="_name_removed__res_0x7f100003">AÇ</string>
+    <string name="_name_removed__res_0x7f100004">Ara…</string>
+    <string name="_name_removed__res_0x7f100005">Sorguyu temizle</string>
+    <string name="_name_removed__res_0x7f100006">Ara</string>
+    <string name="_name_removed__res_0x7f100007">Sorguyu gönder</string>
+    <string name="_name_removed__res_0x7f100008">Sesli arama</string>
+    <string name="_name_removed__res_0x7f100009">Daralt</string>
+    <string name="_name_removed__res_0x7f10000a">Uyarı</string>
+    <string name="_name_removed__res_0x7f10000c">Bağlantı Oluştur</string>
+    <string name="app_name">Mağaza</string>
+    <string name="_name_removed__res_0x7f10000f">Mağazada belirtilen appid\'yi açar. Kullanıcının açmak istediği uygulama yüklü değilse kullanılmalıdır. Bu durumda kullanıcı, uygulamayı yükleyebilmesi için mağazaya yönlendirilir.</string>
+    <string name="_name_removed__res_0x7f100030">Karma Kutu</string>
+    <string name="_name_removed__res_0x7f100032">Görsel</string>
+    <string name="_name_removed__res_0x7f100033">Düğme, Görsel</string>
+    <string name="_name_removed__res_0x7f100034">Bağlantı</string>
+    <string name="_name_removed__res_0x7f100035">Menü</string>
+    <string name="_name_removed__res_0x7f100036">Menü Çubuğu</string>
+    <string name="_name_removed__res_0x7f100037">Menü Seçeneği</string>
+    <string name="_name_removed__res_0x7f100038">Bülten</string>
+    <string name="_name_removed__res_0x7f10003a">%%%1$d</string>
+    <string name="_name_removed__res_0x7f10003e">Videoyu oynat veya duraklat</string>
+    <string name="_name_removed__res_0x7f10003f">Video ilerlemesi</string>
+    <string name="_name_removed__res_0x7f100040">İlerleme Çubuğu</string>
+    <string name="_name_removed__res_0x7f100041">Radyo Grubu</string>
+    <string name="_name_removed__res_0x7f100043">Sekme</string>
+    <string name="_name_removed__res_0x7f100044">Kaydırma Çubuğu</string>
+    <string name="_name_removed__res_0x7f100045">15 saniye geri sar</string>
+    <string name="_name_removed__res_0x7f100046">15 saniye ileri sar</string>
+    <string name="_name_removed__res_0x7f100047">Döndürme Düğmesi</string>
+    <string name="_name_removed__res_0x7f100048">meşgul</string>
+    <string name="_name_removed__res_0x7f100049">karışık</string>
+    <string name="_name_removed__res_0x7f10004a">seçili değil</string>
+    <string name="_name_removed__res_0x7f10004b">Özet</string>
+    <string name="_name_removed__res_0x7f10004c">Sekme Listesi</string>
+    <string name="_name_removed__res_0x7f10004d">Zamanlayıcı</string>
+    <string name="_name_removed__res_0x7f10004e">Araç Çubuğu</string>
+    <string name="_name_removed__res_0x7f10004f">Ses düzeyi kontrolü</string>
+    <string name="_name_removed__res_0x7f100050">Bildirimler</string>
+    <string name="_name_removed__res_0x7f100051">Genel bildirimler</string>
+    <string name="_name_removed__res_0x7f100052">Önemli Bildirimler</string>
+    <string name="_name_removed__res_0x7f100053">Anlık uyarı olarak görünen bildirimler</string>
+</resources>

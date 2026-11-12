@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Navighează în sus</string>
+    <string name="_name_removed__res_0x7f100001">Gata</string>
+    <string name="_name_removed__res_0x7f100002">DEZACTIVAT</string>
+    <string name="_name_removed__res_0x7f100003">ACTIVAT</string>
+    <string name="_name_removed__res_0x7f100004">Caută…</string>
+    <string name="_name_removed__res_0x7f100005">Șterge interogarea</string>
+    <string name="_name_removed__res_0x7f100006">Caută</string>
+    <string name="_name_removed__res_0x7f100007">Trimite interogarea</string>
+    <string name="_name_removed__res_0x7f100008">Căutare vocală</string>
+    <string name="_name_removed__res_0x7f100009">Restrânge</string>
+    <string name="_name_removed__res_0x7f10000a">Alertă</string>
+    <string name="_name_removed__res_0x7f10000c">Creează un link</string>
+    <string name="app_name">Magazin</string>
+    <string name="_name_removed__res_0x7f10000f">Deschide un anumit ID de aplicaţie în magazin. Ar trebui folosit în situaţiile în care utilizatorul doreşte să deschidă o aplicaţie care nu este instalată. În acest caz, ar trebui să-l redirecţionăm către magazin pentru a o instala.</string>
+    <string name="_name_removed__res_0x7f100030">Casetă combo</string>
+    <string name="_name_removed__res_0x7f100032">Imagine</string>
+    <string name="_name_removed__res_0x7f100033">Buton, imagine</string>
+    <string name="_name_removed__res_0x7f100035">Meniu</string>
+    <string name="_name_removed__res_0x7f100036">Bară meniu</string>
+    <string name="_name_removed__res_0x7f100037">Element din meniu</string>
+    <string name="_name_removed__res_0x7f100038">Buletin informativ</string>
+    <string name="_name_removed__res_0x7f10003e">Redă sau pune în pauză clipul video</string>
+    <string name="_name_removed__res_0x7f10003f">Progres clip video</string>
+    <string name="_name_removed__res_0x7f100040">Bară de progres</string>
+    <string name="_name_removed__res_0x7f100041">Grup de butoane radio</string>
+    <string name="_name_removed__res_0x7f100043">Filă</string>
+    <string name="_name_removed__res_0x7f100044">Bară de derulare</string>
+    <string name="_name_removed__res_0x7f100045">Înapoi cu 15 secunde</string>
+    <string name="_name_removed__res_0x7f100046">Înainte cu 15 secunde</string>
+    <string name="_name_removed__res_0x7f100047">Buton de incrementare</string>
+    <string name="_name_removed__res_0x7f100048">ocupat</string>
+    <string name="_name_removed__res_0x7f100049">combinat</string>
+    <string name="_name_removed__res_0x7f10004a">neselectat</string>
+    <string name="_name_removed__res_0x7f10004b">Rezumat</string>
+    <string name="_name_removed__res_0x7f10004c">Listă file</string>
+    <string name="_name_removed__res_0x7f10004e">Bară de instrumente</string>
+    <string name="_name_removed__res_0x7f10004f">Control volum</string>
+    <string name="_name_removed__res_0x7f100050">Notificări</string>
+    <string name="_name_removed__res_0x7f100051">Notificări generale</string>
+    <string name="_name_removed__res_0x7f100052">Notificări importante</string>
+    <string name="_name_removed__res_0x7f100053">Notificări care apar ca alerte heads-up</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Siirry ylös</string>
+    <string name="_name_removed__res_0x7f100001">Valmis</string>
+    <string name="_name_removed__res_0x7f100002">POIS PÄÄLTÄ</string>
+    <string name="_name_removed__res_0x7f100003">PÄÄLLÄ</string>
+    <string name="_name_removed__res_0x7f100004">Haku…</string>
+    <string name="_name_removed__res_0x7f100005">Tyhjennä kysely</string>
+    <string name="_name_removed__res_0x7f100006">Haku</string>
+    <string name="_name_removed__res_0x7f100007">Lähetä kysely</string>
+    <string name="_name_removed__res_0x7f100008">Puhehaku</string>
+    <string name="_name_removed__res_0x7f100009">Tiivistä</string>
+    <string name="_name_removed__res_0x7f10000a">Hälytys</string>
+    <string name="_name_removed__res_0x7f10000c">Luo linkki</string>
+    <string name="app_name">Kauppa</string>
+    <string name="_name_removed__res_0x7f10000f">Avaa annetun sovellustunnuksen kaupassa. Tätä tulisi käyttää skenaarioissa, joissa käyttäjä haluaa avata asentamattoman sovelluksen. Tässä tapauksessa käyttäjä tulisi ohjata kauppaan sovelluksen asentamiseksi.</string>
+    <string name="_name_removed__res_0x7f100030">Yhdistelmäruutu</string>
+    <string name="_name_removed__res_0x7f100032">Kuva</string>
+    <string name="_name_removed__res_0x7f100033">Painike, kuva</string>
+    <string name="_name_removed__res_0x7f100034">Linkki</string>
+    <string name="_name_removed__res_0x7f100035">Valikko</string>
+    <string name="_name_removed__res_0x7f100036">Valikkopalkki</string>
+    <string name="_name_removed__res_0x7f100037">Valikkokohde</string>
+    <string name="_name_removed__res_0x7f100038">Uutiskirje</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Toista tai keskeytä video</string>
+    <string name="_name_removed__res_0x7f10003f">Videon edistyminen</string>
+    <string name="_name_removed__res_0x7f100040">Edistymispalkki</string>
+    <string name="_name_removed__res_0x7f100041">Valintanappiryhmä</string>
+    <string name="_name_removed__res_0x7f100043">Välilehti</string>
+    <string name="_name_removed__res_0x7f100044">Vierityspalkki</string>
+    <string name="_name_removed__res_0x7f100045">Hyppää taaksepäin 15 sekuntia</string>
+    <string name="_name_removed__res_0x7f100046">Hyppää eteenpäin 15 sekuntia</string>
+    <string name="_name_removed__res_0x7f100047">Pyörityspainike</string>
+    <string name="_name_removed__res_0x7f100048">varattu</string>
+    <string name="_name_removed__res_0x7f100049">yhdistetty</string>
+    <string name="_name_removed__res_0x7f10004a">ei valittu</string>
+    <string name="_name_removed__res_0x7f10004b">Yhteenveto</string>
+    <string name="_name_removed__res_0x7f10004c">Välilehtilista</string>
+    <string name="_name_removed__res_0x7f10004d">Ajastin</string>
+    <string name="_name_removed__res_0x7f10004e">Työkalupalkki</string>
+    <string name="_name_removed__res_0x7f10004f">Äänenvoimakkuuden hallinta</string>
+    <string name="_name_removed__res_0x7f100050">Ilmoitukset</string>
+    <string name="_name_removed__res_0x7f100051">Yleiset ilmoitukset</string>
+    <string name="_name_removed__res_0x7f100052">Tärkeät ilmoitukset</string>
+    <string name="_name_removed__res_0x7f100053">Ilmoitukset, jotka näkyvät hälytyksinä</string>
+</resources>

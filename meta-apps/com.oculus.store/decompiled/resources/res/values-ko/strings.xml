@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">위로 이동</string>
+    <string name="_name_removed__res_0x7f100001">완료</string>
+    <string name="_name_removed__res_0x7f100002">사용 중지</string>
+    <string name="_name_removed__res_0x7f100003">사용</string>
+    <string name="_name_removed__res_0x7f100004">검색...</string>
+    <string name="_name_removed__res_0x7f100005">검색어 삭제</string>
+    <string name="_name_removed__res_0x7f100006">검색</string>
+    <string name="_name_removed__res_0x7f100007">검색어 보내기</string>
+    <string name="_name_removed__res_0x7f100008">음성 검색</string>
+    <string name="_name_removed__res_0x7f100009">접기</string>
+    <string name="_name_removed__res_0x7f10000a">알림</string>
+    <string name="_name_removed__res_0x7f10000c">링크 만들기</string>
+    <string name="app_name">스토어</string>
+    <string name="_name_removed__res_0x7f10000f">스토어에서 지정된 앱 ID를 엽니다. 사용자가 앱을 열고 싶어 하지만 설치되지 않은 경우에 사용해야 합니다. 이 경우 Meta는 사용자를 스토어로 리디렉션하여 앱을 설치하도록 안내합니다.</string>
+    <string name="_name_removed__res_0x7f100030">콤보 상자</string>
+    <string name="_name_removed__res_0x7f100032">이미지</string>
+    <string name="_name_removed__res_0x7f100033">버튼, 이미지</string>
+    <string name="_name_removed__res_0x7f100034">링크</string>
+    <string name="_name_removed__res_0x7f100035">메뉴</string>
+    <string name="_name_removed__res_0x7f100036">메뉴 표시줄</string>
+    <string name="_name_removed__res_0x7f100037">메뉴 항목</string>
+    <string name="_name_removed__res_0x7f100038">뉴스레터</string>
+    <string name="_name_removed__res_0x7f10003e">동영상 재생 또는 일시 정지</string>
+    <string name="_name_removed__res_0x7f10003f">동영상 진행률</string>
+    <string name="_name_removed__res_0x7f100040">진행률 표시줄</string>
+    <string name="_name_removed__res_0x7f100041">라디오 그룹</string>
+    <string name="_name_removed__res_0x7f100043">탭</string>
+    <string name="_name_removed__res_0x7f100044">스크롤 바</string>
+    <string name="_name_removed__res_0x7f100045">15초 뒤로 건너뛰기</string>
+    <string name="_name_removed__res_0x7f100046">15초 앞으로 건너뛰기</string>
+    <string name="_name_removed__res_0x7f100047">회전 버튼</string>
+    <string name="_name_removed__res_0x7f100048">처리 중</string>
+    <string name="_name_removed__res_0x7f100049">혼합</string>
+    <string name="_name_removed__res_0x7f10004a">선택되지 않음</string>
+    <string name="_name_removed__res_0x7f10004b">요약</string>
+    <string name="_name_removed__res_0x7f10004c">탭 리스트</string>
+    <string name="_name_removed__res_0x7f10004d">타이머</string>
+    <string name="_name_removed__res_0x7f10004e">도구 표시줄</string>
+    <string name="_name_removed__res_0x7f10004f">볼륨 조정</string>
+    <string name="_name_removed__res_0x7f100050">알림</string>
+    <string name="_name_removed__res_0x7f100051">일반 알림</string>
+    <string name="_name_removed__res_0x7f100052">중요 알림</string>
+    <string name="_name_removed__res_0x7f100053">화면에 즉시 표시되는 알림</string>
+</resources>

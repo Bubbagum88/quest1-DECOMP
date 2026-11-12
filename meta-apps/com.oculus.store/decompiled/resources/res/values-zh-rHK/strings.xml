@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">向上瀏覽</string>
+    <string name="_name_removed__res_0x7f100001">完成</string>
+    <string name="_name_removed__res_0x7f100002">關閉</string>
+    <string name="_name_removed__res_0x7f100003">開啟</string>
+    <string name="_name_removed__res_0x7f100004">搜尋…</string>
+    <string name="_name_removed__res_0x7f100005">清除查詢</string>
+    <string name="_name_removed__res_0x7f100006">搜尋</string>
+    <string name="_name_removed__res_0x7f100007">提交查詢</string>
+    <string name="_name_removed__res_0x7f100008">語音搜尋</string>
+    <string name="_name_removed__res_0x7f100009">收合</string>
+    <string name="_name_removed__res_0x7f10000a">提醒</string>
+    <string name="_name_removed__res_0x7f10000c">建立連結</string>
+    <string name="app_name">商店</string>
+    <string name="_name_removed__res_0x7f10000f">在商店中開啟指定應用程式編號。應該在用戶想開啟應用程式，但該應用程式尚未安裝時使用；在這種情況下，我們應該將用戶重新導向商店以安裝應用程式。</string>
+    <string name="_name_removed__res_0x7f100030">下拉式方塊</string>
+    <string name="_name_removed__res_0x7f100032">圖像</string>
+    <string name="_name_removed__res_0x7f100033">圖像，按鈕</string>
+    <string name="_name_removed__res_0x7f100034">連結</string>
+    <string name="_name_removed__res_0x7f100035">選單</string>
+    <string name="_name_removed__res_0x7f100036">選單列</string>
+    <string name="_name_removed__res_0x7f100037">選單項目</string>
+    <string name="_name_removed__res_0x7f100038">電子通訊</string>
+    <string name="_name_removed__res_0x7f10003e">播放或暫停影片</string>
+    <string name="_name_removed__res_0x7f10003f">影片進度</string>
+    <string name="_name_removed__res_0x7f100040">進度列</string>
+    <string name="_name_removed__res_0x7f100041">選項按鈕群組</string>
+    <string name="_name_removed__res_0x7f100043">分頁</string>
+    <string name="_name_removed__res_0x7f100044">捲軸</string>
+    <string name="_name_removed__res_0x7f100045">倒轉 15 秒</string>
+    <string name="_name_removed__res_0x7f100046">快轉 15 秒</string>
+    <string name="_name_removed__res_0x7f100047">微調按鈕</string>
+    <string name="_name_removed__res_0x7f100048">忙碌中</string>
+    <string name="_name_removed__res_0x7f100049">混合</string>
+    <string name="_name_removed__res_0x7f10004a">已取消選取</string>
+    <string name="_name_removed__res_0x7f10004b">摘要</string>
+    <string name="_name_removed__res_0x7f10004c">分頁清單</string>
+    <string name="_name_removed__res_0x7f10004d">計時器</string>
+    <string name="_name_removed__res_0x7f10004e">工具列</string>
+    <string name="_name_removed__res_0x7f10004f">音量控制</string>
+    <string name="_name_removed__res_0x7f100050">通知</string>
+    <string name="_name_removed__res_0x7f100051">一般通知</string>
+    <string name="_name_removed__res_0x7f100052">重要通知</string>
+    <string name="_name_removed__res_0x7f100053">以提醒形式顯示的通知</string>
+</resources>

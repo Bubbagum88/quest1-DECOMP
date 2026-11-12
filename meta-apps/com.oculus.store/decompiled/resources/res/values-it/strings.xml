@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Torna indietro</string>
+    <string name="_name_removed__res_0x7f100001">Fine</string>
+    <string name="_name_removed__res_0x7f100002">OFF</string>
+    <string name="_name_removed__res_0x7f100003">ON</string>
+    <string name="_name_removed__res_0x7f100004">Cerca…</string>
+    <string name="_name_removed__res_0x7f100005">Cancella query</string>
+    <string name="_name_removed__res_0x7f100006">Cerca</string>
+    <string name="_name_removed__res_0x7f100007">Invia query</string>
+    <string name="_name_removed__res_0x7f100008">Ricerca vocale</string>
+    <string name="_name_removed__res_0x7f100009">Comprimi</string>
+    <string name="_name_removed__res_0x7f10000a">Avviso</string>
+    <string name="_name_removed__res_0x7f10000c">Crea link</string>
+    <string name="_name_removed__res_0x7f10000f">Apre un determinato ID dell\'app nello Store. Deve essere usato in scenari in cui l\'utente vuole aprire un\'app che non è installata; in questo caso, reindirizzeremo l\'utente allo Store per installarla.</string>
+    <string name="_name_removed__res_0x7f100030">Casella combinata</string>
+    <string name="_name_removed__res_0x7f100032">Immagine</string>
+    <string name="_name_removed__res_0x7f100033">Pulsante, Immagine</string>
+    <string name="_name_removed__res_0x7f100036">Barra dei menu</string>
+    <string name="_name_removed__res_0x7f100037">Elemento del menu</string>
+    <string name="_name_removed__res_0x7f10003e">Riproduci o metti in pausa il video</string>
+    <string name="_name_removed__res_0x7f10003f">Avanzamento del video</string>
+    <string name="_name_removed__res_0x7f100040">Barra di avanzamento</string>
+    <string name="_name_removed__res_0x7f100041">Gruppo radio</string>
+    <string name="_name_removed__res_0x7f100044">Barra di scorrimento</string>
+    <string name="_name_removed__res_0x7f100045">Manda indietro di 15 secondi</string>
+    <string name="_name_removed__res_0x7f100046">Manda avanti di 15 secondi</string>
+    <string name="_name_removed__res_0x7f100047">Pulsante girevole</string>
+    <string name="_name_removed__res_0x7f100048">occupato</string>
+    <string name="_name_removed__res_0x7f100049">misto</string>
+    <string name="_name_removed__res_0x7f10004a">non selezionato</string>
+    <string name="_name_removed__res_0x7f10004b">Riepilogo</string>
+    <string name="_name_removed__res_0x7f10004c">Lista delle tab</string>
+    <string name="_name_removed__res_0x7f10004e">Barra degli strumenti</string>
+    <string name="_name_removed__res_0x7f10004f">Controllo del volume</string>
+    <string name="_name_removed__res_0x7f100050">Notifiche</string>
+    <string name="_name_removed__res_0x7f100051">Notifiche generali</string>
+    <string name="_name_removed__res_0x7f100052">Notifiche importanti</string>
+    <string name="_name_removed__res_0x7f100053">Notifiche che vengono visualizzate come avvisi di anteprima</string>
+</resources>

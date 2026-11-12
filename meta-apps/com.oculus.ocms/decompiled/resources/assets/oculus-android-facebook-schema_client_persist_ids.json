@@ -1,0 +1,16 @@
+{
+  "OculusACSConfigQuery": {
+    "operation_name": "OculusACSConfigQuery",
+    "operation_name_hash": "730333261",
+    "operation_text_hash": "6403356046535459868",
+    "client_doc_id": "7303332616403356046535459868",
+    "schema": "facebook"
+  },
+  "OculusWpsAnonymousLocalIndexQuery": {
+    "operation_name": "OculusWpsAnonymousLocalIndexQuery",
+    "operation_name_hash": "3584505269",
+    "operation_text_hash": "12992607102248545836",
+    "client_doc_id": "358450526912992607102248545836",
+    "schema": "facebook"
+  }
+}

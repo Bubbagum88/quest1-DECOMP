@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "date": "06/13/2022",
+  "contents": [
+    {
+      "key": "bug_report_add_vision_logs",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "enterprise_auto_ota",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "managed_device",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "device_ent_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "headset_ota_session_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "ota_session_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "ota_preboot_version",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    }
+  ]
+}

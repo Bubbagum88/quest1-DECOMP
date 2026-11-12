@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Перейти вверх</string>
+    <string name="_name_removed__res_0x7f100001">Готово</string>
+    <string name="_name_removed__res_0x7f100002">ВЫКЛ</string>
+    <string name="_name_removed__res_0x7f100003">ВКЛ</string>
+    <string name="_name_removed__res_0x7f100004">Введите запрос</string>
+    <string name="_name_removed__res_0x7f100005">Удалить запрос</string>
+    <string name="_name_removed__res_0x7f100006">Поиск</string>
+    <string name="_name_removed__res_0x7f100007">Отправить запрос</string>
+    <string name="_name_removed__res_0x7f100008">Голосовой поиск</string>
+    <string name="_name_removed__res_0x7f100009">Свернуть</string>
+    <string name="_name_removed__res_0x7f10000a">Оповещение</string>
+    <string name="_name_removed__res_0x7f10000c">Создать ссылку</string>
+    <string name="app_name">Магазин</string>
+    <string name="_name_removed__res_0x7f10000f">Открывает приложение с указанным ID в Магазине. Следует использовать, когда пользователь хочет открыть приложение, но оно не установлено. В этом случае нужно перенаправить пользователя в Магазин для установки приложения.</string>
+    <string name="_name_removed__res_0x7f100030">Комбинированный список</string>
+    <string name="_name_removed__res_0x7f100032">Изображение</string>
+    <string name="_name_removed__res_0x7f100033">Кнопка, изображение</string>
+    <string name="_name_removed__res_0x7f100034">Ссылка</string>
+    <string name="_name_removed__res_0x7f100035">Меню</string>
+    <string name="_name_removed__res_0x7f100036">Панель меню</string>
+    <string name="_name_removed__res_0x7f100037">Элемент меню</string>
+    <string name="_name_removed__res_0x7f100038">Рассылка</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Воспроизвести или приостановить видео</string>
+    <string name="_name_removed__res_0x7f10003f">Индикатор воспроизведения видео</string>
+    <string name="_name_removed__res_0x7f100040">Индикатор прогресса</string>
+    <string name="_name_removed__res_0x7f100041">Группа кнопок-переключателей</string>
+    <string name="_name_removed__res_0x7f100043">Вкладка</string>
+    <string name="_name_removed__res_0x7f100044">Полоса прокрутки</string>
+    <string name="_name_removed__res_0x7f100045">Назад на 15 секунд</string>
+    <string name="_name_removed__res_0x7f100046">Вперед на 15 секунд</string>
+    <string name="_name_removed__res_0x7f100047">Кнопка кольцевого списка</string>
+    <string name="_name_removed__res_0x7f100048">занято</string>
+    <string name="_name_removed__res_0x7f100049">смешано</string>
+    <string name="_name_removed__res_0x7f10004a">не выбрано</string>
+    <string name="_name_removed__res_0x7f10004b">Сводка</string>
+    <string name="_name_removed__res_0x7f10004c">Список вкладок</string>
+    <string name="_name_removed__res_0x7f10004d">Таймер</string>
+    <string name="_name_removed__res_0x7f10004e">Панель инструментов</string>
+    <string name="_name_removed__res_0x7f10004f">Регулятор громкости</string>
+    <string name="_name_removed__res_0x7f100050">Уведомления</string>
+    <string name="_name_removed__res_0x7f100051">Общие уведомления</string>
+    <string name="_name_removed__res_0x7f100052">Важные уведомления</string>
+    <string name="_name_removed__res_0x7f100053">Уведомления, которые показываются как оповещения</string>
+</resources>

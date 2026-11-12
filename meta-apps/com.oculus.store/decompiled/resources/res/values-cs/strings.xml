@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="_name_removed__res_0x7f100000">Přejít nahoru</string>
+    <string name="_name_removed__res_0x7f100001">Hotovo</string>
+    <string name="_name_removed__res_0x7f100002">VYP</string>
+    <string name="_name_removed__res_0x7f100003">ZAP</string>
+    <string name="_name_removed__res_0x7f100004">Vyhledat…</string>
+    <string name="_name_removed__res_0x7f100005">Smazat dotaz</string>
+    <string name="_name_removed__res_0x7f100006">Hledat</string>
+    <string name="_name_removed__res_0x7f100007">Odeslat dotaz</string>
+    <string name="_name_removed__res_0x7f100008">Hlasové vyhledávání</string>
+    <string name="_name_removed__res_0x7f100009">Sbalit</string>
+    <string name="_name_removed__res_0x7f10000a">Výstraha</string>
+    <string name="_name_removed__res_0x7f10000c">Vytvořit odkaz</string>
+    <string name="app_name">Obchod</string>
+    <string name="_name_removed__res_0x7f10000f">Otevře dané ID aplikace v obchodě. Použije se v případech, kdy chce uživatel otevřít aplikaci, která není nainstalovaná. V takovém případě ho přesměrujeme do obchodu, kde si ji nainstaluje.</string>
+    <string name="_name_removed__res_0x7f100030">Kombinované pole</string>
+    <string name="_name_removed__res_0x7f100032">Obrázek</string>
+    <string name="_name_removed__res_0x7f100033">Tlačítko, obrázek</string>
+    <string name="_name_removed__res_0x7f100034">Odkaz</string>
+    <string name="_name_removed__res_0x7f100035">Nabídka</string>
+    <string name="_name_removed__res_0x7f100036">Panel nabídky</string>
+    <string name="_name_removed__res_0x7f100037">Položka nabídky</string>
+    <string name="_name_removed__res_0x7f10003a">%1$d %%</string>
+    <string name="_name_removed__res_0x7f10003e">Přehrát nebo pozastavit video</string>
+    <string name="_name_removed__res_0x7f10003f">Průběh videa</string>
+    <string name="_name_removed__res_0x7f100040">Ukazatel postupu</string>
+    <string name="_name_removed__res_0x7f100041">Skupina přepínačů</string>
+    <string name="_name_removed__res_0x7f100043">Karta</string>
+    <string name="_name_removed__res_0x7f100044">Posuvník</string>
+    <string name="_name_removed__res_0x7f100045">Přeskočit o 15 sekund zpět</string>
+    <string name="_name_removed__res_0x7f100046">Přeskočit o 15 sekund dopředu</string>
+    <string name="_name_removed__res_0x7f100047">Číselník</string>
+    <string name="_name_removed__res_0x7f100048">zaneprázdněno</string>
+    <string name="_name_removed__res_0x7f100049">oboje</string>
+    <string name="_name_removed__res_0x7f10004a">nevybráno</string>
+    <string name="_name_removed__res_0x7f10004b">Přehled</string>
+    <string name="_name_removed__res_0x7f10004c">Seznam karet</string>
+    <string name="_name_removed__res_0x7f10004d">Časovač</string>
+    <string name="_name_removed__res_0x7f10004e">Panel nástrojů</string>
+    <string name="_name_removed__res_0x7f10004f">Ovládání hlasitosti</string>
+    <string name="_name_removed__res_0x7f100050">Upozornění</string>
+    <string name="_name_removed__res_0x7f100051">Obecná upozornění</string>
+    <string name="_name_removed__res_0x7f100052">Důležitá upozornění</string>
+    <string name="_name_removed__res_0x7f100053">Upozornění, která se zobrazují jako výstrahy</string>
+</resources>

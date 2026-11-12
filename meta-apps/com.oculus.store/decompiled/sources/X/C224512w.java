@@ -1,0 +1,7 @@
+package X;
+
+/* renamed from: X.12w, reason: invalid class name and case insensitive filesystem */
+/* loaded from: classes.dex */
+public final class C224512w {
+    public final C229615e A00 = AbstractC229515d.A00(AbstractC220410t.A0c);
+}

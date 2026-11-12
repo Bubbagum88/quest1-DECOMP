@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <drawable name="destination_outline">r/i.png</drawable>
+    <drawable name="dismiss_call">r/j.png</drawable>
+    <drawable name="follow_accept">r/k.png</drawable>
+    <drawable name="follow_reject">r/l.png</drawable>
+    <drawable name="friends">r/m.png</drawable>
+    <drawable name="friends_add">r/n.png</drawable>
+    <drawable name="info">r/o.png</drawable>
+    <drawable name="invite_accept">r/p.png</drawable>
+    <drawable name="invite_close">r/q.png</drawable>
+    <drawable name="party">r/r.png</drawable>
+    <drawable name="phone_call">r/s.png</drawable>
+    <drawable name="play">r/t.png</drawable>
+    <drawable name="trash">r/u.png</drawable>
+</resources>

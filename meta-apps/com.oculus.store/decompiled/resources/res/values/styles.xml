@@ -1,0 +1,1875 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="_name_removed__res_0x7f110000" parent="@style/_name_removed__res_0x7f110006">
+    </style>
+    <style name="_name_removed__res_0x7f110001" parent="@style/_name_removed__res_0x7f110000">
+    </style>
+    <style name="_name_removed__res_0x7f110002" parent="@style/_name_removed__res_0x7f110007">
+    </style>
+    <style name="_name_removed__res_0x7f110003" parent="@style/_name_removed__res_0x7f110008">
+    </style>
+    <style name="_name_removed__res_0x7f110005" parent="@android:style/Widget.TextView">
+        <item name="android:textColor">?attr/ocTextPrimary</item>
+        <item name="android:fontFamily">?attr/_name_removed__res_0x7f04041a</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="_name_removed__res_0x7f110006" parent="@android:style/Widget">
+        <item name="android:layout">@layout/_name_removed__res_0x7f0d0006</item>
+        <item name="_name_removed__res_0x7f040061">@dimen/_name_removed__res_0x7f070007</item>
+        <item name="_name_removed__res_0x7f040184">@layout/_name_removed__res_0x7f0d001f</item>
+        <item name="_name_removed__res_0x7f040186">@layout/_name_removed__res_0x7f0d0016</item>
+        <item name="_name_removed__res_0x7f0401b4">@layout/_name_removed__res_0x7f0d0020</item>
+        <item name="_name_removed__res_0x7f0404a9">@layout/_name_removed__res_0x7f0d0021</item>
+    </style>
+    <style name="_name_removed__res_0x7f110007" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/_name_removed__res_0x7f010001</item>
+        <item name="android:windowExitAnimation">@anim/_name_removed__res_0x7f010002</item>
+    </style>
+    <style name="_name_removed__res_0x7f110008" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/_name_removed__res_0x7f010000</item>
+        <item name="android:windowExitAnimation">@anim/_name_removed__res_0x7f010003</item>
+    </style>
+    <style name="_name_removed__res_0x7f110009" parent="@android:style/Widget">
+        <item name="android:textAppearance">@style/_name_removed__res_0x7f1100a5</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:scrollHorizontally">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f11000a" parent="@android:style/Widget">
+        <item name="android:background">@null</item>
+        <item name="android:paddingLeft">?attr/_name_removed__res_0x7f0400ba</item>
+        <item name="android:paddingTop">@dimen/_name_removed__res_0x7f070012</item>
+        <item name="android:paddingRight">?attr/_name_removed__res_0x7f0400ba</item>
+    </style>
+    <style name="_name_removed__res_0x7f11000b" parent="@android:style/TextAppearance.Material">
+    </style>
+    <style name="_name_removed__res_0x7f11000c" parent="@android:style/TextAppearance.Material.Body1">
+    </style>
+    <style name="_name_removed__res_0x7f11000d" parent="@android:style/TextAppearance.Material.SearchResult.Subtitle">
+    </style>
+    <style name="_name_removed__res_0x7f11000e" parent="@android:style/TextAppearance.Material.SearchResult.Title">
+    </style>
+    <style name="_name_removed__res_0x7f11000f" parent="@android:style/TextAppearance.Material.Subhead">
+    </style>
+    <style name="_name_removed__res_0x7f110010" parent="@android:style/TextAppearance.Material.Title">
+    </style>
+    <style name="_name_removed__res_0x7f110011" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Menu">
+    </style>
+    <style name="_name_removed__res_0x7f110012" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Subtitle">
+    </style>
+    <style name="_name_removed__res_0x7f110013" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
+    </style>
+    <style name="_name_removed__res_0x7f110014" parent="@android:style/TextAppearance.Material.Widget.ActionMode.Subtitle">
+    </style>
+    <style name="_name_removed__res_0x7f110015" parent="@android:style/TextAppearance.Material.Widget.ActionMode.Title">
+    </style>
+    <style name="_name_removed__res_0x7f110016" parent="@android:style/TextAppearance.Material.Widget.Button">
+    </style>
+    <style name="_name_removed__res_0x7f110017" parent="@style/_name_removed__res_0x7f11009e">
+        <item name="android:textSize">@dimen/_name_removed__res_0x7f07001e</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="_name_removed__res_0x7f110018" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Large">
+    </style>
+    <style name="_name_removed__res_0x7f110019" parent="@android:style/TextAppearance.Material.Widget.PopupMenu.Small">
+    </style>
+    <style name="_name_removed__res_0x7f11001a" parent="@android:style/TextAppearance.Material.Button">
+    </style>
+    <style name="_name_removed__res_0x7f11001b" parent="@style/_name_removed__res_0x7f11002e">
+    </style>
+    <style name="_name_removed__res_0x7f11001c" parent="">
+        <item name="android:listViewStyle">@style/_name_removed__res_0x7f1100f5</item>
+        <item name="android:windowAnimationStyle">@style/_name_removed__res_0x7f110003</item>
+        <item name="android:itemTextAppearance">?android:attr/textAppearanceMedium</item>
+    </style>
+    <style name="_name_removed__res_0x7f11001e" parent="@style/_name_removed__res_0x7f11002f">
+    </style>
+    <style name="_name_removed__res_0x7f11001f" parent="@style/_name_removed__res_0x7f11008a">
+    </style>
+    <style name="_name_removed__res_0x7f110020" parent="@style/_name_removed__res_0x7f11001f">
+        <item name="_name_removed__res_0x7f04008e">?android:attr/textColorPrimary</item>
+        <item name="_name_removed__res_0x7f040498">@style/_name_removed__res_0x7f1100fc</item>
+    </style>
+    <style name="_name_removed__res_0x7f110021" parent="@style/_name_removed__res_0x7f110026">
+    </style>
+    <style name="_name_removed__res_0x7f110022" parent="@style/_name_removed__res_0x7f110021">
+        <item name="android:windowMinWidthMajor">@dimen/_name_removed__res_0x7f07000f</item>
+        <item name="android:windowMinWidthMinor">@dimen/_name_removed__res_0x7f070010</item>
+    </style>
+    <style name="_name_removed__res_0x7f110023" parent="@style/_name_removed__res_0x7f110030">
+        <item name="android:colorControlNormal">?attr/_name_removed__res_0x7f04008e</item>
+        <item name="android:colorControlActivated">?attr/_name_removed__res_0x7f04008c</item>
+        <item name="android:colorButtonNormal">?attr/_name_removed__res_0x7f04008a</item>
+        <item name="android:colorControlHighlight">?attr/_name_removed__res_0x7f04008d</item>
+        <item name="android:colorPrimary">?attr/_name_removed__res_0x7f040090</item>
+        <item name="android:colorPrimaryDark">?attr/_name_removed__res_0x7f040091</item>
+        <item name="android:colorAccent">?attr/_name_removed__res_0x7f040087</item>
+        <item name="_name_removed__res_0x7f040002">?android:attr/actionBarDivider</item>
+        <item name="_name_removed__res_0x7f040003">@drawable/abc_action_bar_item_background_material</item>
+        <item name="_name_removed__res_0x7f040005">?android:attr/actionBarSize</item>
+        <item name="_name_removed__res_0x7f04000d">?android:attr/actionButtonStyle</item>
+        <item name="_name_removed__res_0x7f040012">?android:attr/actionModeBackground</item>
+        <item name="_name_removed__res_0x7f040015">?android:attr/actionModeCloseDrawable</item>
+        <item name="_name_removed__res_0x7f040057">?android:attr/borderlessButtonStyle</item>
+        <item name="_name_removed__res_0x7f040063">?android:attr/buttonStyle</item>
+        <item name="_name_removed__res_0x7f040064">?android:attr/buttonStyleSmall</item>
+        <item name="_name_removed__res_0x7f040077">?android:attr/checkboxStyle</item>
+        <item name="_name_removed__res_0x7f040078">?android:attr/checkedTextViewStyle</item>
+        <item name="_name_removed__res_0x7f0400bf">?android:attr/dividerHorizontal</item>
+        <item name="_name_removed__res_0x7f0400c1">?android:attr/dividerVertical</item>
+        <item name="_name_removed__res_0x7f0400d6">@drawable/abc_edit_text_material</item>
+        <item name="_name_removed__res_0x7f0400d7">?android:attr/editTextColor</item>
+        <item name="_name_removed__res_0x7f040120">?android:attr/homeAsUpIndicator</item>
+        <item name="_name_removed__res_0x7f040180">?android:attr/listChoiceBackgroundIndicator</item>
+        <item name="_name_removed__res_0x7f04018b">?android:attr/listPreferredItemHeightSmall</item>
+        <item name="_name_removed__res_0x7f040473">?android:attr/radioButtonStyle</item>
+        <item name="_name_removed__res_0x7f040474">?android:attr/ratingBarStyle</item>
+        <item name="_name_removed__res_0x7f04049a">?android:attr/selectableItemBackground</item>
+        <item name="_name_removed__res_0x7f04049b">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="_name_removed__res_0x7f0404b4">?android:attr/spinnerStyle</item>
+        <item name="_name_removed__res_0x7f0404d8">?android:attr/textAppearanceLargePopupMenu</item>
+        <item name="_name_removed__res_0x7f0404df">?android:attr/textAppearanceSmallPopupMenu</item>
+    </style>
+    <style name="_name_removed__res_0x7f110025" parent="@style/_name_removed__res_0x7f110032">
+        <item name="android:colorControlNormal">?attr/_name_removed__res_0x7f04008e</item>
+        <item name="android:colorControlActivated">?attr/_name_removed__res_0x7f04008c</item>
+        <item name="android:colorButtonNormal">?attr/_name_removed__res_0x7f04008a</item>
+        <item name="android:colorControlHighlight">?attr/_name_removed__res_0x7f04008d</item>
+        <item name="android:colorPrimary">?attr/_name_removed__res_0x7f040090</item>
+        <item name="android:colorPrimaryDark">?attr/_name_removed__res_0x7f040091</item>
+        <item name="android:colorAccent">?attr/_name_removed__res_0x7f040087</item>
+        <item name="_name_removed__res_0x7f040002">?android:attr/actionBarDivider</item>
+        <item name="_name_removed__res_0x7f040003">@drawable/abc_action_bar_item_background_material</item>
+        <item name="_name_removed__res_0x7f040005">?android:attr/actionBarSize</item>
+        <item name="_name_removed__res_0x7f04000d">?android:attr/actionButtonStyle</item>
+        <item name="_name_removed__res_0x7f040012">?android:attr/actionModeBackground</item>
+        <item name="_name_removed__res_0x7f040015">?android:attr/actionModeCloseDrawable</item>
+        <item name="_name_removed__res_0x7f040057">?android:attr/borderlessButtonStyle</item>
+        <item name="_name_removed__res_0x7f040063">?android:attr/buttonStyle</item>
+        <item name="_name_removed__res_0x7f040064">?android:attr/buttonStyleSmall</item>
+        <item name="_name_removed__res_0x7f040077">?android:attr/checkboxStyle</item>
+        <item name="_name_removed__res_0x7f040078">?android:attr/checkedTextViewStyle</item>
+        <item name="_name_removed__res_0x7f0400bf">?android:attr/dividerHorizontal</item>
+        <item name="_name_removed__res_0x7f0400c1">?android:attr/dividerVertical</item>
+        <item name="_name_removed__res_0x7f0400d6">@drawable/abc_edit_text_material</item>
+        <item name="_name_removed__res_0x7f0400d7">?android:attr/editTextColor</item>
+        <item name="_name_removed__res_0x7f040120">?android:attr/homeAsUpIndicator</item>
+        <item name="_name_removed__res_0x7f040180">?android:attr/listChoiceBackgroundIndicator</item>
+        <item name="_name_removed__res_0x7f04018b">?android:attr/listPreferredItemHeightSmall</item>
+        <item name="_name_removed__res_0x7f040473">?android:attr/radioButtonStyle</item>
+        <item name="_name_removed__res_0x7f040474">?android:attr/ratingBarStyle</item>
+        <item name="_name_removed__res_0x7f04049a">?android:attr/selectableItemBackground</item>
+        <item name="_name_removed__res_0x7f04049b">?android:attr/selectableItemBackgroundBorderless</item>
+        <item name="_name_removed__res_0x7f0404b4">?android:attr/spinnerStyle</item>
+        <item name="_name_removed__res_0x7f0404d8">?android:attr/textAppearanceLargePopupMenu</item>
+        <item name="_name_removed__res_0x7f0404df">?android:attr/textAppearanceSmallPopupMenu</item>
+    </style>
+    <style name="_name_removed__res_0x7f110026" parent="@style/_name_removed__res_0x7f110033">
+        <item name="android:windowElevation">@dimen/_name_removed__res_0x7f070016</item>
+    </style>
+    <style name="_name_removed__res_0x7f110027" parent="@style/_name_removed__res_0x7f110023">
+        <item name="_name_removed__res_0x7f04001c">?android:attr/actionModeShareDrawable</item>
+        <item name="_name_removed__res_0x7f0400d6">?android:attr/editTextBackground</item>
+    </style>
+    <style name="_name_removed__res_0x7f110028" parent="@style/_name_removed__res_0x7f110025">
+        <item name="_name_removed__res_0x7f04001c">?android:attr/actionModeShareDrawable</item>
+        <item name="_name_removed__res_0x7f0400d6">?android:attr/editTextBackground</item>
+    </style>
+    <style name="_name_removed__res_0x7f110029" parent="@style/_name_removed__res_0x7f110027">
+        <item name="_name_removed__res_0x7f040003">?android:attr/actionBarItemBackground</item>
+        <item name="_name_removed__res_0x7f040010">?android:attr/actionMenuTextAppearance</item>
+        <item name="_name_removed__res_0x7f040011">?android:attr/actionMenuTextColor</item>
+        <item name="_name_removed__res_0x7f040021">?android:attr/actionOverflowButtonStyle</item>
+        <item name="_name_removed__res_0x7f0400a4">@drawable/abc_control_background_material</item>
+        <item name="_name_removed__res_0x7f040475">?android:attr/ratingBarStyleIndicator</item>
+        <item name="_name_removed__res_0x7f040476">?android:attr/ratingBarStyleSmall</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002a" parent="@style/_name_removed__res_0x7f110028">
+        <item name="_name_removed__res_0x7f040003">?android:attr/actionBarItemBackground</item>
+        <item name="_name_removed__res_0x7f040010">?android:attr/actionMenuTextAppearance</item>
+        <item name="_name_removed__res_0x7f040011">?android:attr/actionMenuTextColor</item>
+        <item name="_name_removed__res_0x7f040021">?android:attr/actionOverflowButtonStyle</item>
+        <item name="_name_removed__res_0x7f0400a4">@drawable/abc_control_background_material</item>
+        <item name="_name_removed__res_0x7f040475">?android:attr/ratingBarStyleIndicator</item>
+        <item name="_name_removed__res_0x7f040476">?android:attr/ratingBarStyleSmall</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002b" parent="@style/_name_removed__res_0x7f110029">
+        <item name="_name_removed__res_0x7f04008f">?android:attr/colorError</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002c" parent="@style/_name_removed__res_0x7f11002a">
+        <item name="_name_removed__res_0x7f04008f">?android:attr/colorError</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002d" parent="@style/_name_removed__res_0x7f110034">
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="android:keyboardNavigationCluster">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002e" parent="@style/_name_removed__res_0x7f11002b">
+        <item name="_name_removed__res_0x7f0400b9">?android:attr/dialogCornerRadius</item>
+    </style>
+    <style name="_name_removed__res_0x7f11002f" parent="@style/_name_removed__res_0x7f11002c">
+        <item name="_name_removed__res_0x7f0400b9">?android:attr/dialogCornerRadius</item>
+    </style>
+    <style name="_name_removed__res_0x7f110030" parent="@style/_name_removed__res_0x7f110088">
+        <item name="android:panelBackground">@android:color/transparent</item>
+        <item name="android:dropDownListViewStyle">@style/_name_removed__res_0x7f1100f4</item>
+        <item name="android:textViewStyle">@style/_name_removed__res_0x7f110101</item>
+        <item name="android:dropDownItemStyle">@style/_name_removed__res_0x7f1100e5</item>
+        <item name="android:spinnerItemStyle">@style/_name_removed__res_0x7f110102</item>
+        <item name="android:textAppearanceButton">@style/_name_removed__res_0x7f1100ab</item>
+        <item name="_name_removed__res_0x7f040002">?attr/_name_removed__res_0x7f0400c1</item>
+        <item name="_name_removed__res_0x7f040003">?attr/_name_removed__res_0x7f04049b</item>
+        <item name="_name_removed__res_0x7f040004">@null</item>
+        <item name="_name_removed__res_0x7f040005">@dimen/_name_removed__res_0x7f070002</item>
+        <item name="_name_removed__res_0x7f040006">?attr/_name_removed__res_0x7f040007</item>
+        <item name="_name_removed__res_0x7f040007">@style/_name_removed__res_0x7f1100d2</item>
+        <item name="_name_removed__res_0x7f040008">@style/_name_removed__res_0x7f110051</item>
+        <item name="_name_removed__res_0x7f040009">@style/_name_removed__res_0x7f1100d4</item>
+        <item name="_name_removed__res_0x7f04000a">@style/_name_removed__res_0x7f1100d3</item>
+        <item name="_name_removed__res_0x7f04000b">@style/_name_removed__res_0x7f1100c3</item>
+        <item name="_name_removed__res_0x7f04000c">@null</item>
+        <item name="_name_removed__res_0x7f04000d">@style/_name_removed__res_0x7f1100d5</item>
+        <item name="_name_removed__res_0x7f04000e">@style/_name_removed__res_0x7f110100</item>
+        <item name="_name_removed__res_0x7f040010">@style/_name_removed__res_0x7f1100a6</item>
+        <item name="_name_removed__res_0x7f040011">?android:attr/textColorPrimaryDisableOnly</item>
+        <item name="_name_removed__res_0x7f040012">@drawable/abc_cab_background_top_material</item>
+        <item name="_name_removed__res_0x7f040013">@style/_name_removed__res_0x7f1100d6</item>
+        <item name="_name_removed__res_0x7f040014">@string/_name_removed__res_0x7f100001</item>
+        <item name="_name_removed__res_0x7f040015">@drawable/abc_ic_ab_back_material</item>
+        <item name="_name_removed__res_0x7f040016">@drawable/abc_ic_menu_copy_mtrl_am_alpha</item>
+        <item name="_name_removed__res_0x7f040017">@drawable/abc_ic_menu_cut_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f040019">@drawable/abc_ic_menu_paste_mtrl_am_alpha</item>
+        <item name="_name_removed__res_0x7f04001b">@drawable/abc_ic_menu_selectall_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f04001c">@drawable/abc_ic_menu_share_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f04001d">?attr/_name_removed__res_0x7f040091</item>
+        <item name="_name_removed__res_0x7f04001e">@style/_name_removed__res_0x7f1100d8</item>
+        <item name="_name_removed__res_0x7f04001f">?attr/_name_removed__res_0x7f04000b</item>
+        <item name="_name_removed__res_0x7f040021">@style/_name_removed__res_0x7f1100d7</item>
+        <item name="_name_removed__res_0x7f040022">@style/_name_removed__res_0x7f1100f7</item>
+        <item name="_name_removed__res_0x7f040026">@style/_name_removed__res_0x7f1100d9</item>
+        <item name="_name_removed__res_0x7f04002c">false</item>
+        <item name="_name_removed__res_0x7f04002d">@style/_name_removed__res_0x7f110000</item>
+        <item name="_name_removed__res_0x7f04002e">@style/_name_removed__res_0x7f1100c5</item>
+        <item name="_name_removed__res_0x7f04003c">@style/_name_removed__res_0x7f1100da</item>
+        <item name="_name_removed__res_0x7f040057">@style/_name_removed__res_0x7f1100dc</item>
+        <item name="_name_removed__res_0x7f040059">@style/_name_removed__res_0x7f1100de</item>
+        <item name="_name_removed__res_0x7f04005a">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005b">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005c">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005d">@style/_name_removed__res_0x7f110046</item>
+        <item name="_name_removed__res_0x7f040063">@style/_name_removed__res_0x7f1100db</item>
+        <item name="_name_removed__res_0x7f040064">@style/_name_removed__res_0x7f1100df</item>
+        <item name="_name_removed__res_0x7f040077">@style/_name_removed__res_0x7f1100e1</item>
+        <item name="_name_removed__res_0x7f040078">?android:attr/checkedTextViewStyle</item>
+        <item name="_name_removed__res_0x7f040087">@color/_name_removed__res_0x7f06000d</item>
+        <item name="_name_removed__res_0x7f040089">@color/_name_removed__res_0x7f06000f</item>
+        <item name="_name_removed__res_0x7f04008a">@color/_name_removed__res_0x7f060011</item>
+        <item name="_name_removed__res_0x7f04008c">?attr/_name_removed__res_0x7f040087</item>
+        <item name="_name_removed__res_0x7f04008d">@color/_name_removed__res_0x7f060027</item>
+        <item name="_name_removed__res_0x7f04008e">?android:attr/textColorSecondary</item>
+        <item name="_name_removed__res_0x7f04008f">@color/_name_removed__res_0x7f060014</item>
+        <item name="_name_removed__res_0x7f040090">@color/_name_removed__res_0x7f060022</item>
+        <item name="_name_removed__res_0x7f040091">@color/_name_removed__res_0x7f060007</item>
+        <item name="_name_removed__res_0x7f040092">@color/_name_removed__res_0x7f06002b</item>
+        <item name="_name_removed__res_0x7f0400a4">?attr/_name_removed__res_0x7f04049b</item>
+        <item name="_name_removed__res_0x7f0400b9">@dimen/_name_removed__res_0x7f07000e</item>
+        <item name="_name_removed__res_0x7f0400ba">@dimen/_name_removed__res_0x7f070011</item>
+        <item name="_name_removed__res_0x7f0400bb">@style/_name_removed__res_0x7f1100c4</item>
+        <item name="_name_removed__res_0x7f0400bf">@drawable/abc_list_divider_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f0400c1">@drawable/abc_list_divider_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f0400d1">@style/_name_removed__res_0x7f1100e4</item>
+        <item name="_name_removed__res_0x7f0400d2">?android:attr/dropDownListViewStyle</item>
+        <item name="_name_removed__res_0x7f0400d3">?attr/_name_removed__res_0x7f04018b</item>
+        <item name="_name_removed__res_0x7f0400d6">@drawable/abc_edit_text_material</item>
+        <item name="_name_removed__res_0x7f0400d7">?android:attr/textColorPrimary</item>
+        <item name="_name_removed__res_0x7f0400d8">@style/_name_removed__res_0x7f1100e6</item>
+        <item name="_name_removed__res_0x7f040120">@drawable/abc_ic_ab_back_material</item>
+        <item name="_name_removed__res_0x7f04012c">@style/_name_removed__res_0x7f1100e7</item>
+        <item name="_name_removed__res_0x7f040135">false</item>
+        <item name="_name_removed__res_0x7f040180">@drawable/abc_list_selector_holo_dark</item>
+        <item name="_name_removed__res_0x7f040183">@null</item>
+        <item name="_name_removed__res_0x7f040187">@style/_name_removed__res_0x7f1100f2</item>
+        <item name="_name_removed__res_0x7f040188">@style/_name_removed__res_0x7f1100f3</item>
+        <item name="_name_removed__res_0x7f040189">@dimen/_name_removed__res_0x7f070018</item>
+        <item name="_name_removed__res_0x7f04018a">@dimen/_name_removed__res_0x7f070017</item>
+        <item name="_name_removed__res_0x7f04018b">@dimen/_name_removed__res_0x7f070007</item>
+        <item name="_name_removed__res_0x7f04018c">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018d">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018e">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018f">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f040449">@drawable/abc_menu_hardkey_panel_mtrl_mult</item>
+        <item name="_name_removed__res_0x7f04044a">@style/_name_removed__res_0x7f1100b4</item>
+        <item name="_name_removed__res_0x7f04044b">@dimen/_name_removed__res_0x7f07001a</item>
+        <item name="_name_removed__res_0x7f04045b">@style/_name_removed__res_0x7f1100f6</item>
+        <item name="_name_removed__res_0x7f040473">@style/_name_removed__res_0x7f1100e2</item>
+        <item name="_name_removed__res_0x7f040474">@style/_name_removed__res_0x7f1100f8</item>
+        <item name="_name_removed__res_0x7f040475">@style/_name_removed__res_0x7f1100f9</item>
+        <item name="_name_removed__res_0x7f040476">@style/_name_removed__res_0x7f1100fa</item>
+        <item name="_name_removed__res_0x7f040498">@style/_name_removed__res_0x7f1100fb</item>
+        <item name="_name_removed__res_0x7f040499">@style/_name_removed__res_0x7f1100fd</item>
+        <item name="_name_removed__res_0x7f04049a">@drawable/abc_item_background_holo_dark</item>
+        <item name="_name_removed__res_0x7f04049b">?attr/_name_removed__res_0x7f04049a</item>
+        <item name="_name_removed__res_0x7f0404b2">@style/_name_removed__res_0x7f1100e5</item>
+        <item name="_name_removed__res_0x7f0404b4">@style/_name_removed__res_0x7f1100fe</item>
+        <item name="_name_removed__res_0x7f0404d0">@style/_name_removed__res_0x7f1100e3</item>
+        <item name="_name_removed__res_0x7f0404d8">@style/_name_removed__res_0x7f1100ad</item>
+        <item name="_name_removed__res_0x7f0404d9">@style/_name_removed__res_0x7f1100a4</item>
+        <item name="_name_removed__res_0x7f0404da">@style/_name_removed__res_0x7f11009f</item>
+        <item name="_name_removed__res_0x7f0404db">@style/_name_removed__res_0x7f1100a4</item>
+        <item name="_name_removed__res_0x7f0404dc">@style/_name_removed__res_0x7f1100ac</item>
+        <item name="_name_removed__res_0x7f0404dd">@style/_name_removed__res_0x7f1100a2</item>
+        <item name="_name_removed__res_0x7f0404de">@style/_name_removed__res_0x7f1100a3</item>
+        <item name="_name_removed__res_0x7f0404df">@style/_name_removed__res_0x7f1100ae</item>
+        <item name="_name_removed__res_0x7f0404e5">@color/_name_removed__res_0x7f060003</item>
+        <item name="_name_removed__res_0x7f0404e6">@color/_name_removed__res_0x7f060005</item>
+        <item name="_name_removed__res_0x7f040508">@style/_name_removed__res_0x7f110104</item>
+        <item name="_name_removed__res_0x7f040509">@style/_name_removed__res_0x7f110103</item>
+        <item name="_name_removed__res_0x7f04050a">@color/_name_removed__res_0x7f060007</item>
+        <item name="_name_removed__res_0x7f04050b">@drawable/tooltip_frame_light</item>
+        <item name="_name_removed__res_0x7f040532">true</item>
+        <item name="_name_removed__res_0x7f040533">false</item>
+        <item name="_name_removed__res_0x7f040534">false</item>
+        <item name="_name_removed__res_0x7f040535">@null</item>
+        <item name="_name_removed__res_0x7f040536">@null</item>
+        <item name="_name_removed__res_0x7f040537">@null</item>
+        <item name="_name_removed__res_0x7f040538">@null</item>
+        <item name="_name_removed__res_0x7f04053b">false</item>
+    </style>
+    <style name="_name_removed__res_0x7f110032" parent="@style/_name_removed__res_0x7f110089">
+        <item name="android:panelBackground">@android:color/transparent</item>
+        <item name="android:dropDownListViewStyle">@style/_name_removed__res_0x7f1100f4</item>
+        <item name="android:textViewStyle">@style/_name_removed__res_0x7f110101</item>
+        <item name="android:dropDownItemStyle">@style/_name_removed__res_0x7f1100e5</item>
+        <item name="android:spinnerItemStyle">@style/_name_removed__res_0x7f110102</item>
+        <item name="android:textAppearanceButton">@style/_name_removed__res_0x7f1100ab</item>
+        <item name="_name_removed__res_0x7f040002">?attr/_name_removed__res_0x7f0400c1</item>
+        <item name="_name_removed__res_0x7f040003">?attr/_name_removed__res_0x7f04049b</item>
+        <item name="_name_removed__res_0x7f040004">@null</item>
+        <item name="_name_removed__res_0x7f040005">@dimen/_name_removed__res_0x7f070002</item>
+        <item name="_name_removed__res_0x7f040006">?attr/_name_removed__res_0x7f040007</item>
+        <item name="_name_removed__res_0x7f040007">@style/_name_removed__res_0x7f1100e8</item>
+        <item name="_name_removed__res_0x7f040008">@style/_name_removed__res_0x7f1100e9</item>
+        <item name="_name_removed__res_0x7f040009">@style/_name_removed__res_0x7f1100eb</item>
+        <item name="_name_removed__res_0x7f04000a">@style/_name_removed__res_0x7f1100ea</item>
+        <item name="_name_removed__res_0x7f04000b">@style/_name_removed__res_0x7f1100c3</item>
+        <item name="_name_removed__res_0x7f04000c">@null</item>
+        <item name="_name_removed__res_0x7f04000d">@style/_name_removed__res_0x7f1100ec</item>
+        <item name="_name_removed__res_0x7f04000e">@style/_name_removed__res_0x7f1100f1</item>
+        <item name="_name_removed__res_0x7f040010">@style/_name_removed__res_0x7f1100a6</item>
+        <item name="_name_removed__res_0x7f040011">?android:attr/textColorPrimaryDisableOnly</item>
+        <item name="_name_removed__res_0x7f040012">@drawable/abc_cab_background_top_material</item>
+        <item name="_name_removed__res_0x7f040013">@style/_name_removed__res_0x7f1100d6</item>
+        <item name="_name_removed__res_0x7f040014">@string/_name_removed__res_0x7f100001</item>
+        <item name="_name_removed__res_0x7f040015">@drawable/abc_ic_ab_back_material</item>
+        <item name="_name_removed__res_0x7f040016">@drawable/abc_ic_menu_copy_mtrl_am_alpha</item>
+        <item name="_name_removed__res_0x7f040017">@drawable/abc_ic_menu_cut_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f040019">@drawable/abc_ic_menu_paste_mtrl_am_alpha</item>
+        <item name="_name_removed__res_0x7f04001b">@drawable/abc_ic_menu_selectall_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f04001c">@drawable/abc_ic_menu_share_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f04001d">?attr/_name_removed__res_0x7f040091</item>
+        <item name="_name_removed__res_0x7f04001e">@style/_name_removed__res_0x7f1100d8</item>
+        <item name="_name_removed__res_0x7f04001f">?attr/_name_removed__res_0x7f04000b</item>
+        <item name="_name_removed__res_0x7f040021">@style/_name_removed__res_0x7f1100ed</item>
+        <item name="_name_removed__res_0x7f040022">@style/_name_removed__res_0x7f1100ef</item>
+        <item name="_name_removed__res_0x7f040026">@style/_name_removed__res_0x7f1100d9</item>
+        <item name="_name_removed__res_0x7f04002c">false</item>
+        <item name="_name_removed__res_0x7f04002d">@style/_name_removed__res_0x7f110001</item>
+        <item name="_name_removed__res_0x7f04002e">@style/_name_removed__res_0x7f1100c5</item>
+        <item name="_name_removed__res_0x7f04003c">@style/_name_removed__res_0x7f1100da</item>
+        <item name="_name_removed__res_0x7f040057">@style/_name_removed__res_0x7f1100dc</item>
+        <item name="_name_removed__res_0x7f040059">@style/_name_removed__res_0x7f1100de</item>
+        <item name="_name_removed__res_0x7f04005a">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005b">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005c">?attr/_name_removed__res_0x7f040059</item>
+        <item name="_name_removed__res_0x7f04005d">@style/_name_removed__res_0x7f110046</item>
+        <item name="_name_removed__res_0x7f040063">@style/_name_removed__res_0x7f1100db</item>
+        <item name="_name_removed__res_0x7f040064">@style/_name_removed__res_0x7f1100df</item>
+        <item name="_name_removed__res_0x7f040077">@style/_name_removed__res_0x7f1100e1</item>
+        <item name="_name_removed__res_0x7f040087">@color/_name_removed__res_0x7f06000e</item>
+        <item name="_name_removed__res_0x7f040089">@color/_name_removed__res_0x7f060010</item>
+        <item name="_name_removed__res_0x7f04008a">@color/_name_removed__res_0x7f060012</item>
+        <item name="_name_removed__res_0x7f04008c">?attr/_name_removed__res_0x7f040087</item>
+        <item name="_name_removed__res_0x7f04008d">@color/_name_removed__res_0x7f060028</item>
+        <item name="_name_removed__res_0x7f04008e">?android:attr/textColorSecondary</item>
+        <item name="_name_removed__res_0x7f04008f">@color/_name_removed__res_0x7f060015</item>
+        <item name="_name_removed__res_0x7f040090">@color/_name_removed__res_0x7f060023</item>
+        <item name="_name_removed__res_0x7f040091">@color/_name_removed__res_0x7f060021</item>
+        <item name="_name_removed__res_0x7f040092">@color/_name_removed__res_0x7f06002c</item>
+        <item name="_name_removed__res_0x7f0400a4">?attr/_name_removed__res_0x7f04049b</item>
+        <item name="_name_removed__res_0x7f0400b9">@dimen/_name_removed__res_0x7f07000e</item>
+        <item name="_name_removed__res_0x7f0400ba">@dimen/_name_removed__res_0x7f070011</item>
+        <item name="_name_removed__res_0x7f0400bb">@style/_name_removed__res_0x7f1100c4</item>
+        <item name="_name_removed__res_0x7f0400bf">@drawable/abc_list_divider_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f0400c1">@drawable/abc_list_divider_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f0400d1">@style/_name_removed__res_0x7f1100e4</item>
+        <item name="_name_removed__res_0x7f0400d2">?android:attr/dropDownListViewStyle</item>
+        <item name="_name_removed__res_0x7f0400d3">?attr/_name_removed__res_0x7f04018b</item>
+        <item name="_name_removed__res_0x7f0400d6">@drawable/abc_edit_text_material</item>
+        <item name="_name_removed__res_0x7f0400d7">?android:attr/textColorPrimary</item>
+        <item name="_name_removed__res_0x7f0400d8">@style/_name_removed__res_0x7f1100e6</item>
+        <item name="_name_removed__res_0x7f040120">@drawable/abc_ic_ab_back_material</item>
+        <item name="_name_removed__res_0x7f04012c">@style/_name_removed__res_0x7f1100e7</item>
+        <item name="_name_removed__res_0x7f040135">true</item>
+        <item name="_name_removed__res_0x7f040180">@drawable/abc_list_selector_holo_light</item>
+        <item name="_name_removed__res_0x7f040183">@null</item>
+        <item name="_name_removed__res_0x7f040187">@style/_name_removed__res_0x7f1100f2</item>
+        <item name="_name_removed__res_0x7f040188">@style/_name_removed__res_0x7f1100f3</item>
+        <item name="_name_removed__res_0x7f040189">@dimen/_name_removed__res_0x7f070018</item>
+        <item name="_name_removed__res_0x7f04018a">@dimen/_name_removed__res_0x7f070017</item>
+        <item name="_name_removed__res_0x7f04018b">@dimen/_name_removed__res_0x7f070007</item>
+        <item name="_name_removed__res_0x7f04018c">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018d">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018e">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f04018f">@dimen/_name_removed__res_0x7f070019</item>
+        <item name="_name_removed__res_0x7f040449">@drawable/abc_menu_hardkey_panel_mtrl_mult</item>
+        <item name="_name_removed__res_0x7f04044a">@style/_name_removed__res_0x7f1100b4</item>
+        <item name="_name_removed__res_0x7f04044b">@dimen/_name_removed__res_0x7f07001a</item>
+        <item name="_name_removed__res_0x7f04045b">@style/_name_removed__res_0x7f1100ee</item>
+        <item name="_name_removed__res_0x7f040473">@style/_name_removed__res_0x7f1100e2</item>
+        <item name="_name_removed__res_0x7f040474">@style/_name_removed__res_0x7f1100f8</item>
+        <item name="_name_removed__res_0x7f040475">@style/_name_removed__res_0x7f1100f9</item>
+        <item name="_name_removed__res_0x7f040476">@style/_name_removed__res_0x7f1100fa</item>
+        <item name="_name_removed__res_0x7f040498">@style/_name_removed__res_0x7f1100f0</item>
+        <item name="_name_removed__res_0x7f040499">@style/_name_removed__res_0x7f1100fd</item>
+        <item name="_name_removed__res_0x7f04049a">@drawable/abc_item_background_holo_light</item>
+        <item name="_name_removed__res_0x7f04049b">?attr/_name_removed__res_0x7f04049a</item>
+        <item name="_name_removed__res_0x7f0404b2">@style/_name_removed__res_0x7f1100e5</item>
+        <item name="_name_removed__res_0x7f0404b4">@style/_name_removed__res_0x7f1100fe</item>
+        <item name="_name_removed__res_0x7f0404d0">@style/_name_removed__res_0x7f1100e3</item>
+        <item name="_name_removed__res_0x7f0404d8">@style/_name_removed__res_0x7f1100a0</item>
+        <item name="_name_removed__res_0x7f0404d9">@style/_name_removed__res_0x7f1100a4</item>
+        <item name="_name_removed__res_0x7f0404da">@style/_name_removed__res_0x7f11009f</item>
+        <item name="_name_removed__res_0x7f0404db">@style/_name_removed__res_0x7f1100a4</item>
+        <item name="_name_removed__res_0x7f0404dc">@style/_name_removed__res_0x7f1100ac</item>
+        <item name="_name_removed__res_0x7f0404dd">@style/_name_removed__res_0x7f1100a2</item>
+        <item name="_name_removed__res_0x7f0404de">@style/_name_removed__res_0x7f1100a3</item>
+        <item name="_name_removed__res_0x7f0404df">@style/_name_removed__res_0x7f1100a1</item>
+        <item name="_name_removed__res_0x7f0404e5">@color/_name_removed__res_0x7f060004</item>
+        <item name="_name_removed__res_0x7f0404e6">@color/_name_removed__res_0x7f060005</item>
+        <item name="_name_removed__res_0x7f040508">@style/_name_removed__res_0x7f110104</item>
+        <item name="_name_removed__res_0x7f040509">@style/_name_removed__res_0x7f110103</item>
+        <item name="_name_removed__res_0x7f04050a">@color/_name_removed__res_0x7f060010</item>
+        <item name="_name_removed__res_0x7f04050b">@drawable/tooltip_frame_dark</item>
+        <item name="_name_removed__res_0x7f040532">true</item>
+        <item name="_name_removed__res_0x7f040533">false</item>
+        <item name="_name_removed__res_0x7f040534">false</item>
+        <item name="_name_removed__res_0x7f040535">@null</item>
+        <item name="_name_removed__res_0x7f040536">@null</item>
+        <item name="_name_removed__res_0x7f040537">@null</item>
+        <item name="_name_removed__res_0x7f040538">@null</item>
+        <item name="_name_removed__res_0x7f04053b">false</item>
+    </style>
+    <style name="_name_removed__res_0x7f110033" parent="@style/_name_removed__res_0x7f11001f">
+        <item name="android:colorBackground">?attr/_name_removed__res_0x7f040089</item>
+        <item name="android:windowBackground">@drawable/abc_dialog_material_background</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowTitleStyle">@style/_name_removed__res_0x7f110090</item>
+        <item name="android:windowTitleBackgroundStyle">@style/_name_removed__res_0x7f11000a</item>
+        <item name="android:windowAnimationStyle">@style/_name_removed__res_0x7f110002</item>
+        <item name="android:listDivider">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowSoftInputMode">0x20</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:borderlessButtonStyle">@style/_name_removed__res_0x7f1100dc</item>
+        <item name="android:buttonBarStyle">@style/_name_removed__res_0x7f1100e0</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="_name_removed__res_0x7f04018d">24dp</item>
+        <item name="_name_removed__res_0x7f04018e">24dp</item>
+        <item name="_name_removed__res_0x7f040532">false</item>
+        <item name="_name_removed__res_0x7f040534">true</item>
+        <item name="_name_removed__res_0x7f040535">@null</item>
+        <item name="_name_removed__res_0x7f040536">@null</item>
+        <item name="_name_removed__res_0x7f040537">@null</item>
+        <item name="_name_removed__res_0x7f040538">@null</item>
+    </style>
+    <style name="_name_removed__res_0x7f110034" parent="@android:style/Widget">
+        <item name="android:paddingLeft">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:paddingRight">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:minHeight">?attr/_name_removed__res_0x7f040005</item>
+        <item name="android:paddingStart">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:paddingEnd">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="_name_removed__res_0x7f040060">top</item>
+        <item name="_name_removed__res_0x7f040083">@string/_name_removed__res_0x7f100009</item>
+        <item name="_name_removed__res_0x7f040084">?attr/_name_removed__res_0x7f040120</item>
+        <item name="_name_removed__res_0x7f0400a1">16dp</item>
+        <item name="_name_removed__res_0x7f0400a2">@dimen/_name_removed__res_0x7f070001</item>
+        <item name="_name_removed__res_0x7f040193">@dimen/_name_removed__res_0x7f070002</item>
+        <item name="_name_removed__res_0x7f0404c9">@style/_name_removed__res_0x7f1100b0</item>
+        <item name="_name_removed__res_0x7f0404fe">4dp</item>
+        <item name="_name_removed__res_0x7f040504">@style/_name_removed__res_0x7f1100b1</item>
+    </style>
+    <style name="_name_removed__res_0x7f110035" parent="">
+        <item name="android:gravity">0x10</item>
+        <item name="_name_removed__res_0x7f04000d">@style/_name_removed__res_0x7f1100d5</item>
+        <item name="_name_removed__res_0x7f040021">@style/_name_removed__res_0x7f1100d7</item>
+        <item name="_name_removed__res_0x7f040045">@null</item>
+        <item name="_name_removed__res_0x7f040047">@null</item>
+        <item name="_name_removed__res_0x7f040048">@null</item>
+        <item name="_name_removed__res_0x7f04009d">@dimen/_name_removed__res_0x7f070000</item>
+        <item name="_name_removed__res_0x7f0400a1">@dimen/_name_removed__res_0x7f070000</item>
+        <item name="_name_removed__res_0x7f0400a2">@dimen/_name_removed__res_0x7f070001</item>
+        <item name="_name_removed__res_0x7f0400bd">showTitle</item>
+        <item name="_name_removed__res_0x7f0400be">?attr/_name_removed__res_0x7f0400c1</item>
+        <item name="_name_removed__res_0x7f0400d9">@dimen/_name_removed__res_0x7f070004</item>
+        <item name="_name_removed__res_0x7f040118">?attr/_name_removed__res_0x7f040005</item>
+        <item name="_name_removed__res_0x7f04045c">?attr/_name_removed__res_0x7f040004</item>
+        <item name="_name_removed__res_0x7f0404cb">@style/_name_removed__res_0x7f1100a7</item>
+        <item name="_name_removed__res_0x7f040507">@style/_name_removed__res_0x7f1100a8</item>
+    </style>
+    <style name="_name_removed__res_0x7f110036" parent="@style/_name_removed__res_0x7f110035">
+        <item name="_name_removed__res_0x7f040045">?attr/_name_removed__res_0x7f040090</item>
+        <item name="_name_removed__res_0x7f040047">?attr/_name_removed__res_0x7f040090</item>
+        <item name="_name_removed__res_0x7f040048">?attr/_name_removed__res_0x7f040090</item>
+    </style>
+    <style name="_name_removed__res_0x7f110037" parent="">
+        <item name="_name_removed__res_0x7f0400be">?attr/_name_removed__res_0x7f040002</item>
+        <item name="_name_removed__res_0x7f0400c0">8dp</item>
+        <item name="_name_removed__res_0x7f0404a2">middle</item>
+    </style>
+    <style name="_name_removed__res_0x7f110038" parent="@android:style/Widget.Material.ActionBar.TabText">
+    </style>
+    <style name="_name_removed__res_0x7f110039" parent="@android:style/Widget.Material.ActionBar.TabView">
+    </style>
+    <style name="_name_removed__res_0x7f11003a" parent="@android:style/Widget.Material.ActionButton">
+    </style>
+    <style name="_name_removed__res_0x7f11003b" parent="@android:style/Widget.Material.ActionButton.CloseMode">
+        <item name="android:minWidth">56dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f11003c" parent="@android:style/Widget.Material.ActionButton.Overflow">
+    </style>
+    <style name="_name_removed__res_0x7f11003d" parent="">
+        <item name="android:paddingLeft">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:paddingRight">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:minHeight">?attr/_name_removed__res_0x7f040005</item>
+        <item name="android:paddingStart">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="android:paddingEnd">@dimen/_name_removed__res_0x7f070003</item>
+        <item name="_name_removed__res_0x7f040045">?attr/_name_removed__res_0x7f040012</item>
+        <item name="_name_removed__res_0x7f040047">?attr/_name_removed__res_0x7f04001d</item>
+        <item name="_name_removed__res_0x7f040060">top</item>
+        <item name="_name_removed__res_0x7f040082">@layout/_name_removed__res_0x7f0d0004</item>
+        <item name="_name_removed__res_0x7f0400a1">16dp</item>
+        <item name="_name_removed__res_0x7f0400a2">@dimen/_name_removed__res_0x7f070001</item>
+        <item name="_name_removed__res_0x7f040118">?attr/_name_removed__res_0x7f040005</item>
+        <item name="_name_removed__res_0x7f040193">@dimen/_name_removed__res_0x7f070002</item>
+        <item name="_name_removed__res_0x7f0404cb">@style/_name_removed__res_0x7f1100a9</item>
+        <item name="_name_removed__res_0x7f0404fe">4dp</item>
+        <item name="_name_removed__res_0x7f040507">@style/_name_removed__res_0x7f1100aa</item>
+    </style>
+    <style name="_name_removed__res_0x7f11003e" parent="">
+        <item name="android:gravity">0x11</item>
+        <item name="android:background">@drawable/abc_ab_share_pack_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f0400be">?attr/_name_removed__res_0x7f0400c1</item>
+        <item name="_name_removed__res_0x7f0400c0">6dp</item>
+        <item name="_name_removed__res_0x7f0404a2">middle</item>
+    </style>
+    <style name="_name_removed__res_0x7f11003f" parent="@android:style/Widget.Material.AutoCompleteTextView">
+        <item name="android:background">?attr/_name_removed__res_0x7f0400d6</item>
+    </style>
+    <style name="_name_removed__res_0x7f110040" parent="@android:style/Widget.Material.Button">
+    </style>
+    <style name="_name_removed__res_0x7f110041" parent="@android:style/Widget.Material.Button.Borderless">
+    </style>
+    <style name="_name_removed__res_0x7f110042" parent="@android:style/Widget.Material.Button.Borderless.Colored">
+    </style>
+    <style name="_name_removed__res_0x7f110043" parent="@style/_name_removed__res_0x7f1100dd">
+        <item name="android:minWidth">64dp</item>
+        <item name="android:minHeight">@dimen/_name_removed__res_0x7f070006</item>
+    </style>
+    <style name="_name_removed__res_0x7f110044" parent="@android:style/Widget.Material.Button.Small">
+    </style>
+    <style name="_name_removed__res_0x7f110045" parent="@android:style/Widget.Material.ButtonBar">
+    </style>
+    <style name="_name_removed__res_0x7f110046" parent="@style/_name_removed__res_0x7f110045">
+    </style>
+    <style name="_name_removed__res_0x7f110047" parent="@android:style/Widget.Material.CompoundButton.CheckBox">
+    </style>
+    <style name="_name_removed__res_0x7f110048" parent="@android:style/Widget.Material.CompoundButton.RadioButton">
+    </style>
+    <style name="_name_removed__res_0x7f110049" parent="@android:style/Widget.CompoundButton">
+        <item name="android:background">?attr/_name_removed__res_0x7f0400a4</item>
+        <item name="android:textOn">@string/_name_removed__res_0x7f100003</item>
+        <item name="android:textOff">@string/_name_removed__res_0x7f100002</item>
+        <item name="android:thumb">@drawable/abc_switch_thumb_material</item>
+        <item name="_name_removed__res_0x7f0404a6">false</item>
+        <item name="_name_removed__res_0x7f0404cf">@dimen/_name_removed__res_0x7f07001d</item>
+        <item name="_name_removed__res_0x7f0404d1">@style/_name_removed__res_0x7f1100af</item>
+        <item name="_name_removed__res_0x7f040510">@drawable/abc_switch_track_mtrl_alpha</item>
+    </style>
+    <style name="_name_removed__res_0x7f11004a" parent="@style/_name_removed__res_0x7f11004b">
+        <item name="_name_removed__res_0x7f04004d">18dp</item>
+        <item name="_name_removed__res_0x7f0400cc">24dp</item>
+        <item name="_name_removed__res_0x7f040106">3dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f11004b" parent="">
+        <item name="_name_removed__res_0x7f040038">8dp</item>
+        <item name="_name_removed__res_0x7f040039">16dp</item>
+        <item name="_name_removed__res_0x7f040085">?android:attr/textColorSecondary</item>
+        <item name="_name_removed__res_0x7f0404b1">true</item>
+        <item name="_name_removed__res_0x7f0404f3">2dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f11004c" parent="@android:style/Widget.Material.DropDownItem.Spinner">
+    </style>
+    <style name="_name_removed__res_0x7f11004d" parent="@android:style/Widget.Material.EditText">
+        <item name="android:breakStrategy">0</item>
+        <item name="android:hyphenationFrequency">0</item>
+    </style>
+    <style name="_name_removed__res_0x7f11004e" parent="@android:style/Widget.Material.ImageButton">
+    </style>
+    <style name="_name_removed__res_0x7f11004f" parent="@style/_name_removed__res_0x7f110035">
+        <item name="_name_removed__res_0x7f04000d">@style/_name_removed__res_0x7f1100ec</item>
+        <item name="_name_removed__res_0x7f040021">@style/_name_removed__res_0x7f1100ed</item>
+    </style>
+    <style name="_name_removed__res_0x7f110050" parent="@style/_name_removed__res_0x7f11004f">
+        <item name="_name_removed__res_0x7f040045">?attr/_name_removed__res_0x7f040090</item>
+        <item name="_name_removed__res_0x7f040047">?attr/_name_removed__res_0x7f040090</item>
+        <item name="_name_removed__res_0x7f040048">?attr/_name_removed__res_0x7f040090</item>
+    </style>
+    <style name="_name_removed__res_0x7f110051" parent="@style/_name_removed__res_0x7f110037">
+    </style>
+    <style name="_name_removed__res_0x7f110052" parent="@android:style/Widget.Material.Light.ActionBar.TabText">
+    </style>
+    <style name="_name_removed__res_0x7f110053" parent="@android:style/Widget.Material.Light.ActionBar.TabView">
+    </style>
+    <style name="_name_removed__res_0x7f110054" parent="@android:style/Widget.Material.Light.PopupMenu">
+    </style>
+    <style name="_name_removed__res_0x7f110055" parent="@style/_name_removed__res_0x7f110054">
+        <item name="android:dropDownHorizontalOffset">-4dp</item>
+        <item name="android:overlapAnchor">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f110056" parent="@android:style/Widget">
+        <item name="_name_removed__res_0x7f0404c4">@drawable/abc_ic_arrow_drop_right_black_24dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f110057" parent="@android:style/Widget.Material.ListPopupWindow">
+    </style>
+    <style name="_name_removed__res_0x7f110058" parent="@android:style/Widget.Material.ListView">
+    </style>
+    <style name="_name_removed__res_0x7f110059" parent="@android:style/Widget.Material.ListView.DropDown">
+    </style>
+    <style name="_name_removed__res_0x7f11005a" parent="@style/_name_removed__res_0x7f110058">
+    </style>
+    <style name="_name_removed__res_0x7f11005b" parent="@android:style/Widget.Material.PopupMenu">
+    </style>
+    <style name="_name_removed__res_0x7f11005c" parent="@style/_name_removed__res_0x7f11005b">
+        <item name="android:dropDownHorizontalOffset">-4dp</item>
+        <item name="android:overlapAnchor">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f11005d" parent="@android:style/Widget.Material.RatingBar">
+    </style>
+    <style name="_name_removed__res_0x7f11005e" parent="@android:style/Widget.Material.RatingBar.Indicator">
+    </style>
+    <style name="_name_removed__res_0x7f11005f" parent="@android:style/Widget.Material.RatingBar.Small">
+    </style>
+    <style name="_name_removed__res_0x7f110060" parent="@android:style/Widget">
+        <item name="_name_removed__res_0x7f040081">@drawable/abc_ic_clear_material</item>
+        <item name="_name_removed__res_0x7f040093">@drawable/abc_ic_commit_search_api_mtrl_alpha</item>
+        <item name="_name_removed__res_0x7f040107">@drawable/abc_ic_go_search_api_material</item>
+        <item name="_name_removed__res_0x7f04013f">@layout/_name_removed__res_0x7f0d0015</item>
+        <item name="_name_removed__res_0x7f040470">@drawable/abc_textfield_search_material</item>
+        <item name="_name_removed__res_0x7f040496">@drawable/abc_ic_search_api_material</item>
+        <item name="_name_removed__res_0x7f040497">@drawable/abc_ic_search_api_material</item>
+        <item name="_name_removed__res_0x7f0404c5">@drawable/abc_textfield_search_material</item>
+        <item name="_name_removed__res_0x7f0404cc">@layout/_name_removed__res_0x7f0d0014</item>
+        <item name="_name_removed__res_0x7f04052a">@drawable/abc_ic_voice_search_api_material</item>
+    </style>
+    <style name="_name_removed__res_0x7f110061" parent="@style/_name_removed__res_0x7f110060">
+        <item name="_name_removed__res_0x7f0400b5">@string/_name_removed__res_0x7f100004</item>
+        <item name="_name_removed__res_0x7f040470">@null</item>
+        <item name="_name_removed__res_0x7f040496">@null</item>
+        <item name="_name_removed__res_0x7f0404c5">@null</item>
+    </style>
+    <style name="_name_removed__res_0x7f110062" parent="@android:style/Widget.Material.SeekBar">
+    </style>
+    <style name="_name_removed__res_0x7f110063" parent="@android:style/Widget.Material.Spinner">
+    </style>
+    <style name="_name_removed__res_0x7f110064" parent="@android:style/Widget.Material.TextView">
+        <item name="android:breakStrategy">1</item>
+        <item name="android:hyphenationFrequency">0</item>
+    </style>
+    <style name="_name_removed__res_0x7f110065" parent="@android:style/Widget.Material.TextView.SpinnerItem">
+    </style>
+    <style name="_name_removed__res_0x7f110066" parent="@style/_name_removed__res_0x7f11002d">
+    </style>
+    <style name="_name_removed__res_0x7f110067" parent="@android:style/Widget.Material.Toolbar.Button.Navigation">
+    </style>
+    <style name="_name_removed__res_0x7f110068" parent="@style/_name_removed__res_0x7f110005">
+        <item name="android:textSize">?attr/_name_removed__res_0x7f040410</item>
+        <item name="android:letterSpacing">?attr/_name_removed__res_0x7f040412</item>
+        <item name="android:lineHeight">?attr/_name_removed__res_0x7f040413</item>
+    </style>
+    <style name="_name_removed__res_0x7f110069" parent="@style/_name_removed__res_0x7f110005">
+        <item name="android:textSize">?attr/_name_removed__res_0x7f040414</item>
+        <item name="android:letterSpacing">?attr/_name_removed__res_0x7f040416</item>
+        <item name="android:lineHeight">?attr/_name_removed__res_0x7f040417</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006a" parent="@android:style/Widget.Button">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:background">@drawable/ocbutton_primary</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:layout_width">-2</item>
+        <item name="android:layout_height">-2</item>
+        <item name="android:minWidth">30dp</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006b" parent="">
+        <item name="android:windowEnterAnimation">@anim/_name_removed__res_0x7f010010</item>
+        <item name="android:windowExitAnimation">@anim/_name_removed__res_0x7f010011</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006c" parent="">
+        <item name="android:windowEnterAnimation">@anim/_name_removed__res_0x7f010015</item>
+        <item name="android:windowExitAnimation">@anim/_name_removed__res_0x7f010014</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006d" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:colorBackground">?attr/ocBackgroundPrimaryStop1</item>
+        <item name="android:windowBackground">?attr/ocBackgroundPrimaryStop1</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:dropDownListViewStyle">@style/_name_removed__res_0x7f110106</item>
+        <item name="android:textColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:textColorHint">?attr/ocTextPlaceholder</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:candidatesTextStyleSpans">candidates</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/oc_selectable_item_background</item>
+        <item name="android:editTextColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:contextPopupMenuStyle">@style/_name_removed__res_0x7f110105</item>
+        <item name="_name_removed__res_0x7f0401d1">@style/_name_removed__res_0x7f110076</item>
+        <item name="_name_removed__res_0x7f0402a2">@style/_name_removed__res_0x7f11007f</item>
+        <item name="_name_removed__res_0x7f0402a6">@style/_name_removed__res_0x7f110081</item>
+        <item name="_name_removed__res_0x7f0402ab">@style/_name_removed__res_0x7f110083</item>
+        <item name="_name_removed__res_0x7f0402c6">@style/_name_removed__res_0x7f110085</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006e" parent="@style/_name_removed__res_0x7f1100b7">
+        <item name="android:buttonStyle">@style/_name_removed__res_0x7f11006a</item>
+        <item name="android:windowBackground">?attr/ocBackgroundPrimaryStop1</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:scrollbarThumbHorizontal">@drawable/oscrollview_thumb</item>
+        <item name="android:scrollbarThumbVertical">@drawable/oscrollview_thumb</item>
+        <item name="android:dropDownListViewStyle">@style/_name_removed__res_0x7f110106</item>
+        <item name="android:textColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:textColorHint">?attr/ocTextPlaceholder</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:soundEffectsEnabled">false</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/oc_selectable_item_background</item>
+        <item name="android:editTextColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:contextPopupMenuStyle">@style/_name_removed__res_0x7f110105</item>
+        <item name="_name_removed__res_0x7f0401d2">@style/_name_removed__res_0x7f110075</item>
+        <item name="_name_removed__res_0x7f0401d7">@style/_name_removed__res_0x7f110078</item>
+        <item name="_name_removed__res_0x7f040271">@style/_name_removed__res_0x7f11007a</item>
+        <item name="_name_removed__res_0x7f04029c">@style/_name_removed__res_0x7f11007e</item>
+        <item name="_name_removed__res_0x7f0402a5">@style/_name_removed__res_0x7f110080</item>
+        <item name="_name_removed__res_0x7f0402ab">@style/_name_removed__res_0x7f110083</item>
+        <item name="_name_removed__res_0x7f0402b5">@style/_name_removed__res_0x7f110084</item>
+    </style>
+    <style name="_name_removed__res_0x7f11006f" parent="@style/_name_removed__res_0x7f110070">
+        <item name="android:fontFamily">@string/_name_removed__res_0x7f10003b</item>
+        <item name="_name_removed__res_0x7f0401d0">?attr/_name_removed__res_0x7f0402f2</item>
+        <item name="_name_removed__res_0x7f040272">?attr/_name_removed__res_0x7f040321</item>
+        <item name="_name_removed__res_0x7f040293">?attr/_name_removed__res_0x7f0403cc</item>
+        <item name="_name_removed__res_0x7f0402a3">current</item>
+        <item name="_name_removed__res_0x7f0402e0">?attr/_name_removed__res_0x7f0402fb</item>
+        <item name="_name_removed__res_0x7f0402e2">?attr/_name_removed__res_0x7f0403f5</item>
+        <item name="_name_removed__res_0x7f0402e3">?attr/_name_removed__res_0x7f0403fb</item>
+        <item name="_name_removed__res_0x7f0402e8">@dimen/_name_removed__res_0x7f070013</item>
+    </style>
+    <style name="_name_removed__res_0x7f110070" parent="@style/_name_removed__res_0x7f11006e">
+    </style>
+    <style name="_name_removed__res_0x7f110073" parent="@style/_name_removed__res_0x7f11006d">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f110075" parent="">
+        <item name="android:textSize">?attr/_name_removed__res_0x7f040410</item>
+        <item name="android:textColor">@null</item>
+        <item name="android:ellipsize">4</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:paddingLeft">?attr/_name_removed__res_0x7f0402fa</item>
+        <item name="android:paddingRight">?attr/_name_removed__res_0x7f0402fa</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:marqueeRepeatLimit">-1</item>
+    </style>
+    <style name="_name_removed__res_0x7f110076" parent="">
+        <item name="android:ellipsize">4</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:background">@drawable/ocbuttonshelf_primary_background</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:drawablePadding">@dimen/_name_removed__res_0x7f070004</item>
+        <item name="android:marqueeRepeatLimit">-1</item>
+        <item name="_name_removed__res_0x7f04049e">@color/_name_removed__res_0x7f060020</item>
+        <item name="_name_removed__res_0x7f04049f">@color/_name_removed__res_0x7f060020</item>
+    </style>
+    <style name="_name_removed__res_0x7f110078" parent="">
+        <item name="android:textSize">?attr/_name_removed__res_0x7f040410</item>
+        <item name="android:textColor">@color/_name_removed__res_0x7f06001c</item>
+        <item name="android:ellipsize">4</item>
+        <item name="android:gravity">0x800013</item>
+        <item name="android:background">@null</item>
+        <item name="android:button">@drawable/occheckbox</item>
+        <item name="android:scrollHorizontally">true</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:marqueeRepeatLimit">-1</item>
+    </style>
+    <style name="_name_removed__res_0x7f11007a" parent="">
+        <item name="_name_removed__res_0x7f040126">?attr/_name_removed__res_0x7f040314</item>
+        <item name="_name_removed__res_0x7f040139">@drawable/occontext_menu_item</item>
+        <item name="_name_removed__res_0x7f0404ed">?attr/_name_removed__res_0x7f04031d</item>
+    </style>
+    <style name="_name_removed__res_0x7f11007c" parent="">
+        <item name="_name_removed__res_0x7f040281">?attr/ocOverlayHover</item>
+        <item name="_name_removed__res_0x7f040282">?attr/ocOverlayPressed</item>
+        <item name="_name_removed__res_0x7f040283">false</item>
+    </style>
+    <style name="_name_removed__res_0x7f11007e" parent="">
+        <item name="android:paddingRight">@dimen/_name_removed__res_0x7f07000e</item>
+        <item name="android:paddingBottom">@dimen/_name_removed__res_0x7f07000e</item>
+        <item name="android:scaleType">6</item>
+        <item name="_name_removed__res_0x7f040036">@dimen/_name_removed__res_0x7f07001b</item>
+        <item name="_name_removed__res_0x7f040044">@dimen/_name_removed__res_0x7f070016</item>
+        <item name="_name_removed__res_0x7f04004b">@dimen/_name_removed__res_0x7f07000e</item>
+        <item name="_name_removed__res_0x7f04044c">?attr/ocBackgroundPositive</item>
+        <item name="_name_removed__res_0x7f04044f">@dimen/_name_removed__res_0x7f07001b</item>
+        <item name="_name_removed__res_0x7f040455">@dimen/_name_removed__res_0x7f07002b</item>
+    </style>
+    <style name="_name_removed__res_0x7f11007f" parent="@style/_name_removed__res_0x7f110075">
+        <item name="android:background">@drawable/oc_progress_button_primary_bar</item>
+        <item name="android:minHeight">?attr/_name_removed__res_0x7f0402f3</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:drawablePadding">?attr/_name_removed__res_0x7f0402f5</item>
+        <item name="_name_removed__res_0x7f0401a2">primary</item>
+    </style>
+    <style name="_name_removed__res_0x7f110080" parent="">
+        <item name="android:scrollbarSize">12dp</item>
+        <item name="android:scrollbarThumbVertical">@drawable/ocrecyclerview_thumb_vertical</item>
+        <item name="android:scrollbarStyle">0x1000000</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:inputType">0x0</item>
+        <item name="android:fadeScrollbars">false</item>
+    </style>
+    <style name="_name_removed__res_0x7f110081" parent="@style/_name_removed__res_0x7f110069">
+        <item name="android:textColor">?attr/ocTextPrimaryOnMedia</item>
+        <item name="android:ellipsize">0</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:background">@drawable/ocbadge_rounded</item>
+        <item name="android:paddingLeft">5dp</item>
+        <item name="android:paddingRight">5dp</item>
+        <item name="android:minWidth">24dp</item>
+        <item name="android:minHeight">24dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="_name_removed__res_0x7f110083" parent="">
+        <item name="_name_removed__res_0x7f040079">@drawable/oc_icon_chevron_down_filled_24</item>
+        <item name="_name_removed__res_0x7f0401a2">secondary</item>
+    </style>
+    <style name="_name_removed__res_0x7f110084" parent="@android:style/Widget.SeekBar">
+        <item name="android:background">@null</item>
+        <item name="android:splitTrack">false</item>
+        <item name="_name_removed__res_0x7f040136">false</item>
+        <item name="_name_removed__res_0x7f0404ac">small</item>
+    </style>
+    <style name="_name_removed__res_0x7f110085" parent="">
+        <item name="android:background">@drawable/octablayout_background</item>
+        <item name="android:padding">?attr/_name_removed__res_0x7f040398</item>
+        <item name="_name_removed__res_0x7f0402c3">@drawable/octablayout_tab_background</item>
+        <item name="_name_removed__res_0x7f0402c5">@drawable/octablayout_tab_indicator</item>
+        <item name="_name_removed__res_0x7f0402c8">?attr/_name_removed__res_0x7f040394</item>
+        <item name="_name_removed__res_0x7f0402c9">?attr/_name_removed__res_0x7f040396</item>
+        <item name="_name_removed__res_0x7f0402ca">?attr/_name_removed__res_0x7f040393</item>
+        <item name="_name_removed__res_0x7f0402cb">?attr/_name_removed__res_0x7f040394</item>
+        <item name="_name_removed__res_0x7f0402cc">?attr/_name_removed__res_0x7f040398</item>
+    </style>
+    <style name="_name_removed__res_0x7f110088" parent="@style/_name_removed__res_0x7f11008b">
+    </style>
+    <style name="_name_removed__res_0x7f110089" parent="@style/_name_removed__res_0x7f11008c">
+    </style>
+    <style name="_name_removed__res_0x7f11008a" parent="">
+        <item name="android:colorControlNormal">?attr/_name_removed__res_0x7f04008e</item>
+        <item name="android:colorControlActivated">?attr/_name_removed__res_0x7f04008c</item>
+        <item name="android:colorButtonNormal">?attr/_name_removed__res_0x7f04008a</item>
+        <item name="android:colorControlHighlight">?attr/_name_removed__res_0x7f04008d</item>
+        <item name="android:colorPrimary">?attr/_name_removed__res_0x7f040090</item>
+        <item name="android:colorPrimaryDark">?attr/_name_removed__res_0x7f040091</item>
+        <item name="android:colorAccent">?attr/_name_removed__res_0x7f040087</item>
+    </style>
+    <style name="_name_removed__res_0x7f11008b" parent="@android:style/Theme.Material.NoActionBar">
+    </style>
+    <style name="_name_removed__res_0x7f11008c" parent="@android:style/Theme.Material.Light.NoActionBar">
+    </style>
+    <style name="_name_removed__res_0x7f110090" parent="@style/_name_removed__res_0x7f110009">
+        <item name="android:textAlignment">5</item>
+    </style>
+    <style name="_name_removed__res_0x7f110091" parent="@android:style/Widget">
+        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f110098" parent="@android:style/Widget">
+        <item name="android:paddingStart">@dimen/_name_removed__res_0x7f07000a</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+    <style name="_name_removed__res_0x7f110099" parent="@android:style/Widget">
+        <item name="android:layout_alignParentStart">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f11009a" parent="@android:style/Widget">
+        <item name="android:layout_toStartOf">@id/edit_query</item>
+    </style>
+    <style name="_name_removed__res_0x7f11009b" parent="@android:style/Widget">
+        <item name="android:layout_alignParentEnd">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f11009c" parent="@style/_name_removed__res_0x7f11004c">
+        <item name="android:layout_toStartOf">@android:id/icon2</item>
+        <item name="android:layout_toEndOf">@android:id/icon1</item>
+    </style>
+    <style name="_name_removed__res_0x7f11009d" parent="@android:style/Widget">
+        <item name="android:layout_marginStart">@dimen/_name_removed__res_0x7f07000a</item>
+    </style>
+    <style name="_name_removed__res_0x7f11009e" parent="@style/_name_removed__res_0x7f11000b">
+    </style>
+    <style name="_name_removed__res_0x7f11009f" parent="@style/_name_removed__res_0x7f11000c">
+    </style>
+    <style name="_name_removed__res_0x7f1100a0" parent="@style/_name_removed__res_0x7f1100ad">
+    </style>
+    <style name="_name_removed__res_0x7f1100a1" parent="@style/_name_removed__res_0x7f1100ae">
+    </style>
+    <style name="_name_removed__res_0x7f1100a2" parent="@style/_name_removed__res_0x7f11000d">
+    </style>
+    <style name="_name_removed__res_0x7f1100a3" parent="@style/_name_removed__res_0x7f11000e">
+    </style>
+    <style name="_name_removed__res_0x7f1100a4" parent="@style/_name_removed__res_0x7f11000f">
+    </style>
+    <style name="_name_removed__res_0x7f1100a5" parent="@style/_name_removed__res_0x7f110010">
+    </style>
+    <style name="_name_removed__res_0x7f1100a6" parent="@style/_name_removed__res_0x7f110011">
+    </style>
+    <style name="_name_removed__res_0x7f1100a7" parent="@style/_name_removed__res_0x7f110012">
+    </style>
+    <style name="_name_removed__res_0x7f1100a8" parent="@style/_name_removed__res_0x7f110013">
+    </style>
+    <style name="_name_removed__res_0x7f1100a9" parent="@style/_name_removed__res_0x7f110014">
+    </style>
+    <style name="_name_removed__res_0x7f1100aa" parent="@style/_name_removed__res_0x7f110015">
+    </style>
+    <style name="_name_removed__res_0x7f1100ab" parent="@style/_name_removed__res_0x7f110016">
+    </style>
+    <style name="_name_removed__res_0x7f1100ac" parent="@style/_name_removed__res_0x7f110017">
+    </style>
+    <style name="_name_removed__res_0x7f1100ad" parent="@style/_name_removed__res_0x7f110018">
+    </style>
+    <style name="_name_removed__res_0x7f1100ae" parent="@style/_name_removed__res_0x7f110019">
+    </style>
+    <style name="_name_removed__res_0x7f1100af" parent="@style/_name_removed__res_0x7f11001a">
+    </style>
+    <style name="_name_removed__res_0x7f1100b0" parent="@style/_name_removed__res_0x7f110012">
+    </style>
+    <style name="_name_removed__res_0x7f1100b1" parent="@style/_name_removed__res_0x7f110013">
+    </style>
+    <style name="_name_removed__res_0x7f1100b2" parent="">
+    </style>
+    <style name="_name_removed__res_0x7f1100b3" parent="@style/_name_removed__res_0x7f11001b">
+    </style>
+    <style name="_name_removed__res_0x7f1100b4" parent="@style/_name_removed__res_0x7f11001c">
+    </style>
+    <style name="_name_removed__res_0x7f1100b6" parent="@style/_name_removed__res_0x7f11001e">
+    </style>
+    <style name="_name_removed__res_0x7f1100b7" parent="@style/_name_removed__res_0x7f1100b3">
+        <item name="_name_removed__res_0x7f040532">false</item>
+        <item name="_name_removed__res_0x7f04053b">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100bb" parent="@style/_name_removed__res_0x7f11006d">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100bc" parent="@style/_name_removed__res_0x7f1100b2">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100bd" parent="@style/_name_removed__res_0x7f1100bc">
+        <item name="android:windowAnimationStyle">@style/_name_removed__res_0x7f11006b</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100be" parent="@style/_name_removed__res_0x7f1100bc">
+        <item name="android:windowAnimationStyle">@style/_name_removed__res_0x7f11006c</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100bf" parent="@android:style/Theme.Translucent.NoTitleBar.Fullscreen">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100c0" parent="@style/_name_removed__res_0x7f1100c1">
+    </style>
+    <style name="_name_removed__res_0x7f1100c1" parent="">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowSplashScreenBehavior">1</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100c2" parent="@style/_name_removed__res_0x7f1100c0">
+    </style>
+    <style name="_name_removed__res_0x7f1100c3" parent="@style/_name_removed__res_0x7f110020">
+    </style>
+    <style name="_name_removed__res_0x7f1100c4" parent="@style/_name_removed__res_0x7f110021">
+    </style>
+    <style name="_name_removed__res_0x7f1100c5" parent="@style/_name_removed__res_0x7f110022">
+    </style>
+    <style name="_name_removed__res_0x7f1100c6" parent="">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100c7" parent="">
+        <item name="ocBackgroundAccentPrimary">#ffffffff</item>
+        <item name="ocBackgroundAccentSelected">#ffffffff</item>
+        <item name="ocBackgroundFillOnMedia">#ffffffff</item>
+        <item name="ocBackgroundFillPrimary">#ffffffff</item>
+        <item name="ocBackgroundPrimaryOnMedia">#ffffffff</item>
+        <item name="ocBackgroundPrimaryStop1">#ff414141</item>
+        <item name="ocBackgroundPrimaryStop2">#ff272727</item>
+        <item name="ocBackgroundSelected">#ffffffff</item>
+        <item name="ocProgressBarBackground">#17000000</item>
+        <item name="ocSliderBackground">#17000000</item>
+        <item name="ocToggleBackgroundDefault">#ff272727</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100c8" parent="@style/_name_removed__res_0x7f1100c7">
+    </style>
+    <style name="_name_removed__res_0x7f1100c9" parent="">
+        <item name="ocBackgroundFillOnMedia">#ffffffff</item>
+        <item name="ocBackgroundPrimaryOnMedia">#ffffffff</item>
+        <item name="ocBackgroundPrimaryStop1">#ffffffff</item>
+        <item name="ocBackgroundPrimaryStop2">#fff2f2f2</item>
+        <item name="ocProgressBarBackground">#17000000</item>
+        <item name="ocSliderBackground">#0a000000</item>
+        <item name="ocToggleBackgroundDefault">#ffa7a7a7</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100ca" parent="@style/_name_removed__res_0x7f1100ce">
+        <item name="ocBackgroundAccentPrimary">#ccffffff</item>
+        <item name="ocBackgroundAccentSecondary">#33ffffff</item>
+        <item name="ocBackgroundFillOnMedia">#99ffffff</item>
+        <item name="ocBackgroundFillPrimary">#99ffffff</item>
+        <item name="ocBackgroundNegative">#cce3193b</item>
+        <item name="ocBackgroundPlaceholder">#0dffffff</item>
+        <item name="ocBackgroundPlaceholderGlint">#1affffff</item>
+        <item name="ocBackgroundPositive">#ff3cbc22</item>
+        <item name="ocBackgroundPrimaryOnMedia">#e6ffffff</item>
+        <item name="ocBackgroundPrimaryStop1">#ff332d1e</item>
+        <item name="ocBackgroundPrimaryStop2">#ff1f1b12</item>
+        <item name="ocBackgroundSecondary">#1a000000</item>
+        <item name="ocBackgroundSelected">#26ffffff</item>
+        <item name="ocIconDisabled">#80ffffff</item>
+        <item name="ocIconOnAccent">#ff181819</item>
+        <item name="ocIconPlaceholder">#b3ffffff</item>
+        <item name="ocIconPrimary">#ffe9eaeb</item>
+        <item name="ocIconPrimaryOnMedia">#e6ffffff</item>
+        <item name="ocIconSecondary">#ffc4c6c9</item>
+        <item name="ocIconSecondaryOnMedia">#b3ffffff</item>
+        <item name="ocOverlayHover">#338f9296</item>
+        <item name="ocOverlayPressed">#668f9296</item>
+        <item name="ocOverlayScrim">#66000000</item>
+        <item name="ocProgressBarFillStop1">#99ffffff</item>
+        <item name="ocProgressBarFillStop2">#99ffffff</item>
+        <item name="ocProgressBarFillStop3">#99ffffff</item>
+        <item name="ocStatusNegative">#fffb7d87</item>
+        <item name="ocStatusNotification">#ff65b4fe</item>
+        <item name="ocStatusOnline">#ff5adf88</item>
+        <item name="ocStatusPositive">#ff3cbc22</item>
+        <item name="ocStatusPrivacy">#ffa197ff</item>
+        <item name="ocStatusWarning">#fffd9537</item>
+        <item name="ocTextDisabled">#80ffffff</item>
+        <item name="ocTextLink">#e6ffffff</item>
+        <item name="ocTextOnAccent">#ff181819</item>
+        <item name="ocTextPlaceholder">#b3ffffff</item>
+        <item name="ocTextPrimary">#ffe9eaeb</item>
+        <item name="ocTextSecondary">#ffc4c6c9</item>
+        <item name="ocTextSecondaryOnMedia">#b3ffffff</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100cb" parent="@style/_name_removed__res_0x7f1100ca">
+    </style>
+    <style name="_name_removed__res_0x7f1100cc" parent="">
+        <item name="ocBackgroundPrimaryStop1">@android:color/transparent</item>
+        <item name="ocBackgroundPrimaryStop2">@android:color/transparent</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100cd" parent="">
+        <item name="_name_removed__res_0x7f0402e9">4dp</item>
+        <item name="_name_removed__res_0x7f0402ea">100</item>
+        <item name="_name_removed__res_0x7f0402eb">200</item>
+        <item name="_name_removed__res_0x7f0402ec">0</item>
+        <item name="_name_removed__res_0x7f0402ed">300</item>
+        <item name="_name_removed__res_0x7f0402ee">500</item>
+        <item name="_name_removed__res_0x7f0402ef">1000</item>
+        <item name="_name_removed__res_0x7f0402f0">2500</item>
+        <item name="_name_removed__res_0x7f0402f1">24dp</item>
+        <item name="_name_removed__res_0x7f0402f2">22dp</item>
+        <item name="_name_removed__res_0x7f0402f3">44dp</item>
+        <item name="_name_removed__res_0x7f0402f4">32dp</item>
+        <item name="_name_removed__res_0x7f0402f5">8dp</item>
+        <item name="_name_removed__res_0x7f0402f6">24dp</item>
+        <item name="_name_removed__res_0x7f0402f7">16dp</item>
+        <item name="_name_removed__res_0x7f0402f8">300dp</item>
+        <item name="_name_removed__res_0x7f0402f9">48dp</item>
+        <item name="_name_removed__res_0x7f0402fa">16dp</item>
+        <item name="_name_removed__res_0x7f0402fb">8dp</item>
+        <item name="_name_removed__res_0x7f0402fc">100dp</item>
+        <item name="_name_removed__res_0x7f0402fd">4dp</item>
+        <item name="_name_removed__res_0x7f0402fe">24dp</item>
+        <item name="_name_removed__res_0x7f0402ff">16dp</item>
+        <item name="_name_removed__res_0x7f040300">176dp</item>
+        <item name="_name_removed__res_0x7f040301">8dp</item>
+        <item name="_name_removed__res_0x7f040302">32dp</item>
+        <item name="_name_removed__res_0x7f040303">32dp</item>
+        <item name="_name_removed__res_0x7f040304">0dp</item>
+        <item name="_name_removed__res_0x7f040305">8dp</item>
+        <item name="_name_removed__res_0x7f040306">16dp</item>
+        <item name="_name_removed__res_0x7f040307">16dp</item>
+        <item name="_name_removed__res_0x7f040308">16dp</item>
+        <item name="_name_removed__res_0x7f040309">12dp</item>
+        <item name="_name_removed__res_0x7f04030a">8dp</item>
+        <item name="_name_removed__res_0x7f04030b">8dp</item>
+        <item name="_name_removed__res_0x7f04030c">4dp</item>
+        <item name="_name_removed__res_0x7f04030d">44dp</item>
+        <item name="_name_removed__res_0x7f04030e">44dp</item>
+        <item name="_name_removed__res_0x7f04030f">20dp</item>
+        <item name="_name_removed__res_0x7f040310">12dp</item>
+        <item name="_name_removed__res_0x7f040311">20dp</item>
+        <item name="_name_removed__res_0x7f040312">16dp</item>
+        <item name="_name_removed__res_0x7f040313">24dp</item>
+        <item name="_name_removed__res_0x7f040314">10dp</item>
+        <item name="_name_removed__res_0x7f040315">8dp</item>
+        <item name="_name_removed__res_0x7f040316">48dp</item>
+        <item name="_name_removed__res_0x7f040317">48dp</item>
+        <item name="_name_removed__res_0x7f040318">10dp</item>
+        <item name="_name_removed__res_0x7f040319">4dp</item>
+        <item name="_name_removed__res_0x7f04031a">8dp</item>
+        <item name="_name_removed__res_0x7f04031b">12dp</item>
+        <item name="_name_removed__res_0x7f04031c">12dp</item>
+        <item name="_name_removed__res_0x7f04031d">12dp</item>
+        <item name="_name_removed__res_0x7f04031e">10dp</item>
+        <item name="_name_removed__res_0x7f04031f">240dp</item>
+        <item name="_name_removed__res_0x7f040320">24dp</item>
+        <item name="_name_removed__res_0x7f040321">24dp</item>
+        <item name="_name_removed__res_0x7f040322">44dp</item>
+        <item name="_name_removed__res_0x7f040323">8dp</item>
+        <item name="_name_removed__res_0x7f040324">154dp</item>
+        <item name="_name_removed__res_0x7f040325">164dp</item>
+        <item name="_name_removed__res_0x7f040326">12dp</item>
+        <item name="_name_removed__res_0x7f040327">320dp</item>
+        <item name="_name_removed__res_0x7f040328">48dp</item>
+        <item name="_name_removed__res_0x7f040329">500dp</item>
+        <item name="_name_removed__res_0x7f04032a">48dp</item>
+        <item name="_name_removed__res_0x7f04032b">8dp</item>
+        <item name="_name_removed__res_0x7f04032c">48dp</item>
+        <item name="_name_removed__res_0x7f04032d">24dp</item>
+        <item name="_name_removed__res_0x7f04032e">8dp</item>
+        <item name="_name_removed__res_0x7f04032f">24dp</item>
+        <item name="_name_removed__res_0x7f040330">12dp</item>
+        <item name="_name_removed__res_0x7f040331">6dp</item>
+        <item name="_name_removed__res_0x7f040332">4dp</item>
+        <item name="_name_removed__res_0x7f040333">20dp</item>
+        <item name="_name_removed__res_0x7f040334">32dp</item>
+        <item name="_name_removed__res_0x7f040335">12dp</item>
+        <item name="_name_removed__res_0x7f040336">24dp</item>
+        <item name="_name_removed__res_0x7f040337">384dp</item>
+        <item name="_name_removed__res_0x7f040338">550dp</item>
+        <item name="_name_removed__res_0x7f040339">17dp</item>
+        <item name="_name_removed__res_0x7f04033a">14dp</item>
+        <item name="_name_removed__res_0x7f04033b">16dp</item>
+        <item name="_name_removed__res_0x7f04033c">12dp</item>
+        <item name="_name_removed__res_0x7f04033d">12dp</item>
+        <item name="_name_removed__res_0x7f04033e">24dp</item>
+        <item name="_name_removed__res_0x7f04033f">120dp</item>
+        <item name="_name_removed__res_0x7f040340">1000</item>
+        <item name="_name_removed__res_0x7f040341">800</item>
+        <item name="_name_removed__res_0x7f040342">100</item>
+        <item name="_name_removed__res_0x7f040343">70</item>
+        <item name="_name_removed__res_0x7f040344">200</item>
+        <item name="_name_removed__res_0x7f040345">140</item>
+        <item name="_name_removed__res_0x7f040346">500</item>
+        <item name="_name_removed__res_0x7f040347">400</item>
+        <item name="_name_removed__res_0x7f040348">600</item>
+        <item name="_name_removed__res_0x7f040349">500</item>
+        <item name="_name_removed__res_0x7f04034a">300</item>
+        <item name="_name_removed__res_0x7f04034b">240</item>
+        <item name="_name_removed__res_0x7f04034c">400</item>
+        <item name="_name_removed__res_0x7f04034d">300</item>
+        <item name="_name_removed__res_0x7f04034e">0</item>
+        <item name="_name_removed__res_0x7f04034f">0.1</item>
+        <item name="_name_removed__res_0x7f040350">1</item>
+        <item name="_name_removed__res_0x7f040351">0.2</item>
+        <item name="_name_removed__res_0x7f040352">90dp</item>
+        <item name="_name_removed__res_0x7f040353">0</item>
+        <item name="_name_removed__res_0x7f040354">1</item>
+        <item name="_name_removed__res_0x7f040355">0.95</item>
+        <item name="_name_removed__res_0x7f040356">none</item>
+        <item name="_name_removed__res_0x7f040357">0dp</item>
+        <item name="_name_removed__res_0x7f040358">72dp</item>
+        <item name="_name_removed__res_0x7f040359">8dp</item>
+        <item name="_name_removed__res_0x7f04035a">0.35</item>
+        <item name="_name_removed__res_0x7f04035b">1</item>
+        <item name="_name_removed__res_0x7f04035c">24dp</item>
+        <item name="_name_removed__res_0x7f04035d">0dp</item>
+        <item name="_name_removed__res_0x7f04035e">0dp</item>
+        <item name="_name_removed__res_0x7f04035f">12dp</item>
+        <item name="_name_removed__res_0x7f040360">10dp</item>
+        <item name="_name_removed__res_0x7f040361">12dp</item>
+        <item name="_name_removed__res_0x7f040362">8dp</item>
+        <item name="_name_removed__res_0x7f040363">16dp</item>
+        <item name="_name_removed__res_0x7f040364">8dp</item>
+        <item name="_name_removed__res_0x7f040365">0dp</item>
+        <item name="_name_removed__res_0x7f040366">24dp</item>
+        <item name="_name_removed__res_0x7f040367">16dp</item>
+        <item name="_name_removed__res_0x7f040368">10dp</item>
+        <item name="_name_removed__res_0x7f040369">0dp</item>
+        <item name="_name_removed__res_0x7f04036a">36dp</item>
+        <item name="_name_removed__res_0x7f04036b">38dp</item>
+        <item name="_name_removed__res_0x7f04036c">48dp</item>
+        <item name="_name_removed__res_0x7f04036d">68dp</item>
+        <item name="_name_removed__res_0x7f04036e">24dp</item>
+        <item name="_name_removed__res_0x7f04036f">0dp</item>
+        <item name="_name_removed__res_0x7f040370">10dp</item>
+        <item name="_name_removed__res_0x7f040371">0dp</item>
+        <item name="_name_removed__res_0x7f040372">0dp</item>
+        <item name="_name_removed__res_0x7f040373">14dp</item>
+        <item name="_name_removed__res_0x7f040374">10dp</item>
+        <item name="_name_removed__res_0x7f040375">16dp</item>
+        <item name="_name_removed__res_0x7f040376">3000</item>
+        <item name="_name_removed__res_0x7f040377">0.35</item>
+        <item name="_name_removed__res_0x7f040378">0.2</item>
+        <item name="_name_removed__res_0x7f040379">12dp</item>
+        <item name="_name_removed__res_0x7f04037a">8dp</item>
+        <item name="_name_removed__res_0x7f04037b">12dp</item>
+        <item name="_name_removed__res_0x7f04037c">48dp</item>
+        <item name="_name_removed__res_0x7f04037d">32dp</item>
+        <item name="_name_removed__res_0x7f04037e">24dp</item>
+        <item name="_name_removed__res_0x7f04037f">8dp</item>
+        <item name="_name_removed__res_0x7f040380">4dp</item>
+        <item name="_name_removed__res_0x7f040381">4dp</item>
+        <item name="_name_removed__res_0x7f040382">8dp</item>
+        <item name="_name_removed__res_0x7f040383">8dp</item>
+        <item name="_name_removed__res_0x7f040384">8dp</item>
+        <item name="_name_removed__res_0x7f040385">16dp</item>
+        <item name="_name_removed__res_0x7f040386">16dp</item>
+        <item name="_name_removed__res_0x7f040387">1000dp</item>
+        <item name="_name_removed__res_0x7f040388">8dp</item>
+        <item name="_name_removed__res_0x7f040389">44dp</item>
+        <item name="_name_removed__res_0x7f04038a">32dp</item>
+        <item name="_name_removed__res_0x7f04038b">32dp</item>
+        <item name="_name_removed__res_0x7f04038c">14dp</item>
+        <item name="_name_removed__res_0x7f04038d">4dp</item>
+        <item name="_name_removed__res_0x7f04038e">4dp</item>
+        <item name="_name_removed__res_0x7f04038f">16dp</item>
+        <item name="_name_removed__res_0x7f040390">999dp</item>
+        <item name="_name_removed__res_0x7f040391">999dp</item>
+        <item name="_name_removed__res_0x7f040392">32dp</item>
+        <item name="_name_removed__res_0x7f040393">12dp</item>
+        <item name="_name_removed__res_0x7f040394">8dp</item>
+        <item name="_name_removed__res_0x7f040395">14dp</item>
+        <item name="_name_removed__res_0x7f040396">12dp</item>
+        <item name="_name_removed__res_0x7f040397">40dp</item>
+        <item name="_name_removed__res_0x7f040398">4dp</item>
+        <item name="_name_removed__res_0x7f040399">24dp</item>
+        <item name="_name_removed__res_0x7f04039a">20dp</item>
+        <item name="_name_removed__res_0x7f04039b">12dp</item>
+        <item name="_name_removed__res_0x7f04039c">20dp</item>
+        <item name="_name_removed__res_0x7f04039d">12dp</item>
+        <item name="_name_removed__res_0x7f04039e">48dp</item>
+        <item name="_name_removed__res_0x7f04039f">48dp</item>
+        <item name="_name_removed__res_0x7f0403a0">8dp</item>
+        <item name="_name_removed__res_0x7f0403a1">999dp</item>
+        <item name="_name_removed__res_0x7f0403a2">999dp</item>
+        <item name="_name_removed__res_0x7f0403a3">1dp</item>
+        <item name="_name_removed__res_0x7f0403a4">0dp</item>
+        <item name="_name_removed__res_0x7f0403a5">22dp</item>
+        <item name="_name_removed__res_0x7f0403a6">24dp</item>
+        <item name="_name_removed__res_0x7f0403a7">24dp</item>
+        <item name="_name_removed__res_0x7f0403a8">56dp</item>
+        <item name="_name_removed__res_0x7f0403a9">56dp</item>
+        <item name="_name_removed__res_0x7f0403aa">44dp</item>
+        <item name="_name_removed__res_0x7f0403ab">24dp</item>
+        <item name="_name_removed__res_0x7f0403ac">10dp</item>
+        <item name="_name_removed__res_0x7f0403ad">10dp</item>
+        <item name="_name_removed__res_0x7f0403ae">8dp</item>
+        <item name="_name_removed__res_0x7f0403af">12dp</item>
+        <item name="_name_removed__res_0x7f0403b0">8dp</item>
+        <item name="_name_removed__res_0x7f0403b1">8dp</item>
+        <item name="_name_removed__res_0x7f0403b2">44dp</item>
+        <item name="_name_removed__res_0x7f0403b3">108dp</item>
+        <item name="_name_removed__res_0x7f0403b4">20dp</item>
+        <item name="_name_removed__res_0x7f0403b5">32dp</item>
+        <item name="_name_removed__res_0x7f0403b6">20dp</item>
+        <item name="_name_removed__res_0x7f0403b7">272dp</item>
+        <item name="_name_removed__res_0x7f0403b8">44dp</item>
+        <item name="_name_removed__res_0x7f0403b9">26dp</item>
+        <item name="_name_removed__res_0x7f0403ba">18dp</item>
+        <item name="_name_removed__res_0x7f0403bb">24dp</item>
+        <item name="_name_removed__res_0x7f0403bc">256dp</item>
+        <item name="_name_removed__res_0x7f0403bd">332dp</item>
+        <item name="_name_removed__res_0x7f0403be">306</item>
+        <item name="_name_removed__res_0x7f0403bf">0dp</item>
+        <item name="_name_removed__res_0x7f0403c0">24dp</item>
+        <item name="_name_removed__res_0x7f0403c1">36dp</item>
+        <item name="_name_removed__res_0x7f0403c2">8dp</item>
+        <item name="_name_removed__res_0x7f0403c3">0dp</item>
+        <item name="_name_removed__res_0x7f0403c4">36dp</item>
+        <item name="_name_removed__res_0x7f0403c5">8dp</item>
+        <item name="_name_removed__res_0x7f0403c6">0dp</item>
+        <item name="_name_removed__res_0x7f0403c7">8dp</item>
+        <item name="_name_removed__res_0x7f0403c8">8dp</item>
+        <item name="_name_removed__res_0x7f0403c9">8dp</item>
+        <item name="_name_removed__res_0x7f0403ca">12dp</item>
+        <item name="_name_removed__res_0x7f0403cb">12dp</item>
+        <item name="_name_removed__res_0x7f0403cc">20dp</item>
+        <item name="_name_removed__res_0x7f0403cd">768dp</item>
+        <item name="_name_removed__res_0x7f0403ce">24dp</item>
+        <item name="_name_removed__res_0x7f0403cf">340dp</item>
+        <item name="_name_removed__res_0x7f0403d0">40dp</item>
+        <item name="_name_removed__res_0x7f0403d1">32dp</item>
+        <item name="_name_removed__res_0x7f0403d2">160dp</item>
+        <item name="_name_removed__res_0x7f0403d3">171dp</item>
+        <item name="_name_removed__res_0x7f0403d4">6dp</item>
+        <item name="_name_removed__res_0x7f0403d5">52dp</item>
+        <item name="_name_removed__res_0x7f0403d6">24dp</item>
+        <item name="_name_removed__res_0x7f0403d7">552dp</item>
+        <item name="_name_removed__res_0x7f0403d8">4dp</item>
+        <item name="_name_removed__res_0x7f0403d9">12dp</item>
+        <item name="_name_removed__res_0x7f0403da">2dp</item>
+        <item name="_name_removed__res_0x7f0403db">20dp</item>
+        <item name="_name_removed__res_0x7f0403dc">2dp</item>
+        <item name="_name_removed__res_0x7f0403dd">8dp</item>
+        <item name="_name_removed__res_0x7f0403de">12dp</item>
+        <item name="_name_removed__res_0x7f0403df">8dp</item>
+        <item name="_name_removed__res_0x7f0403e0">8dp</item>
+        <item name="_name_removed__res_0x7f0403e1">10dp</item>
+        <item name="_name_removed__res_0x7f0403e2">12dp</item>
+        <item name="_name_removed__res_0x7f0403e3">16dp</item>
+        <item name="_name_removed__res_0x7f0403e4">8dp</item>
+        <item name="_name_removed__res_0x7f0403e5">6dp</item>
+        <item name="_name_removed__res_0x7f0403e6">18dp</item>
+        <item name="_name_removed__res_0x7f0403e7">16dp</item>
+        <item name="_name_removed__res_0x7f0403e8">4dp</item>
+        <item name="_name_removed__res_0x7f0403e9">0dp</item>
+        <item name="_name_removed__res_0x7f0403ea">8dp</item>
+        <item name="_name_removed__res_0x7f0403eb">8dp</item>
+        <item name="_name_removed__res_0x7f0403ec">12dp</item>
+        <item name="_name_removed__res_0x7f0403ed">8dp</item>
+        <item name="_name_removed__res_0x7f0403ee">16dp</item>
+        <item name="_name_removed__res_0x7f0403ef">14dp</item>
+        <item name="_name_removed__res_0x7f0403f0">36dp</item>
+        <item name="_name_removed__res_0x7f0403f1">28dp</item>
+        <item name="_name_removed__res_0x7f0403f2">6dp</item>
+        <item name="_name_removed__res_0x7f0403f3">10dp</item>
+        <item name="_name_removed__res_0x7f0403f4">4dp</item>
+        <item name="_name_removed__res_0x7f0403f5">2dp</item>
+        <item name="_name_removed__res_0x7f0403f6">6dp</item>
+        <item name="_name_removed__res_0x7f0403f7">4dp</item>
+        <item name="_name_removed__res_0x7f0403f8">30dp</item>
+        <item name="_name_removed__res_0x7f0403f9">24dp</item>
+        <item name="_name_removed__res_0x7f0403fa">12dp</item>
+        <item name="_name_removed__res_0x7f0403fb">20dp</item>
+        <item name="_name_removed__res_0x7f0403fc">48dp</item>
+        <item name="_name_removed__res_0x7f0403fd">40dp</item>
+        <item name="_name_removed__res_0x7f0403fe">8dp</item>
+        <item name="_name_removed__res_0x7f0403ff">6dp</item>
+        <item name="_name_removed__res_0x7f040400">16dp</item>
+        <item name="_name_removed__res_0x7f040401">8dp</item>
+        <item name="_name_removed__res_0x7f040402">8dp</item>
+        <item name="_name_removed__res_0x7f040403">24dp</item>
+        <item name="_name_removed__res_0x7f040404">12dp</item>
+        <item name="_name_removed__res_0x7f040405">8dp</item>
+        <item name="_name_removed__res_0x7f040406">24dp</item>
+        <item name="_name_removed__res_0x7f040407">140dp</item>
+        <item name="_name_removed__res_0x7f040408">288dp</item>
+        <item name="_name_removed__res_0x7f040409">88dp</item>
+        <item name="_name_removed__res_0x7f04040a">120dp</item>
+        <item name="_name_removed__res_0x7f04040b">56dp</item>
+        <item name="_name_removed__res_0x7f04040c">16dp</item>
+        <item name="_name_removed__res_0x7f04040d">8dp</item>
+        <item name="_name_removed__res_0x7f04040e">172dp</item>
+        <item name="_name_removed__res_0x7f04040f">224dp</item>
+        <item name="_name_removed__res_0x7f040410">14sp</item>
+        <item name="_name_removed__res_0x7f040411">500dp</item>
+        <item name="_name_removed__res_0x7f040412">0</item>
+        <item name="_name_removed__res_0x7f040413">20sp</item>
+        <item name="_name_removed__res_0x7f040414">12sp</item>
+        <item name="_name_removed__res_0x7f040415">500dp</item>
+        <item name="_name_removed__res_0x7f040416">0</item>
+        <item name="_name_removed__res_0x7f040417">16sp</item>
+        <item name="_name_removed__res_0x7f040418">optimistic</item>
+        <item name="_name_removed__res_0x7f040419">700dp</item>
+        <item name="_name_removed__res_0x7f04041a">optimistic</item>
+        <item name="_name_removed__res_0x7f04041b">20sp</item>
+        <item name="_name_removed__res_0x7f04041c">26sp</item>
+        <item name="_name_removed__res_0x7f04041d">32sp</item>
+        <item name="_name_removed__res_0x7f04041e">700dp</item>
+        <item name="_name_removed__res_0x7f04041f">-0.025</item>
+        <item name="_name_removed__res_0x7f040420">40sp</item>
+        <item name="_name_removed__res_0x7f040421">26sp</item>
+        <item name="_name_removed__res_0x7f040422">33sp</item>
+        <item name="_name_removed__res_0x7f040423">16sp</item>
+        <item name="_name_removed__res_0x7f040424">22sp</item>
+        <item name="_name_removed__res_0x7f040425">20sp</item>
+        <item name="_name_removed__res_0x7f040426">700dp</item>
+        <item name="_name_removed__res_0x7f040427">-0.01</item>
+        <item name="_name_removed__res_0x7f040428">26sp</item>
+        <item name="_name_removed__res_0x7f040429">16sp</item>
+        <item name="_name_removed__res_0x7f04042a">22sp</item>
+        <item name="_name_removed__res_0x7f04042b">15sp</item>
+        <item name="_name_removed__res_0x7f04042c">20sp</item>
+        <item name="_name_removed__res_0x7f04042d">17sp</item>
+        <item name="_name_removed__res_0x7f04042e">700dp</item>
+        <item name="_name_removed__res_0x7f04042f">-0.0117</item>
+        <item name="_name_removed__res_0x7f040430">22sp</item>
+        <item name="_name_removed__res_0x7f040431">15sp</item>
+        <item name="_name_removed__res_0x7f040432">20sp</item>
+        <item name="_name_removed__res_0x7f040433">11sp</item>
+        <item name="_name_removed__res_0x7f040434">400dp</item>
+        <item name="_name_removed__res_0x7f040435">0</item>
+        <item name="_name_removed__res_0x7f040436">16sp</item>
+        <item name="_name_removed__res_0x7f040437">12sp</item>
+        <item name="_name_removed__res_0x7f040438">700dp</item>
+        <item name="_name_removed__res_0x7f040439">0</item>
+        <item name="_name_removed__res_0x7f04043a">16sp</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100ce" parent="@style/_name_removed__res_0x7f1100d1">
+        <item name="ocBackgroundAccentPrimary">#ccffffff</item>
+        <item name="ocBackgroundAccentSecondary">#0dffffff</item>
+        <item name="ocBackgroundAccentSelected">#ccffffff</item>
+        <item name="ocBackgroundDisabled">#ff5a5a5a</item>
+        <item name="ocBackgroundFillOnMedia">#ccffffff</item>
+        <item name="ocBackgroundFillPrimary">#ccffffff</item>
+        <item name="ocBackgroundNegative">#ffdd1535</item>
+        <item name="ocBackgroundNotification">#ff0173ec</item>
+        <item name="ocBackgroundPlaceholder">#0dffffff</item>
+        <item name="ocBackgroundPlaceholderGlint">#1affffff</item>
+        <item name="ocBackgroundPositive">#ff0b8a1b</item>
+        <item name="ocBackgroundPrimaryOnMedia">#ccffffff</item>
+        <item name="ocBackgroundPrimaryStop1">#ff28292b</item>
+        <item name="ocBackgroundPrimaryStop2">#ff1f1f20</item>
+        <item name="ocBackgroundSecondary">#0dffffff</item>
+        <item name="ocBackgroundSecondaryOnMedia">#ff272727</item>
+        <item name="ocBackgroundSelected">#ccffffff</item>
+        <item name="ocBorderDivider">#33ffffff</item>
+        <item name="ocCheckboxBackgroundDefault">#ff5a5a5a</item>
+        <item name="ocIconDisabled">#4dffffff</item>
+        <item name="ocIconOnAccent">#ff272727</item>
+        <item name="ocIconPlaceholder">#4dffffff</item>
+        <item name="ocIconPrimary">#ffffffff</item>
+        <item name="ocIconPrimaryOnMedia">#ffffffff</item>
+        <item name="ocIconPrimarySelected">#ff272727</item>
+        <item name="ocIconSecondary">#b3ffffff</item>
+        <item name="ocIconSecondaryOnMedia">#b3ffffff</item>
+        <item name="ocMediaControlsTrackBackground">#4dffffff</item>
+        <item name="ocOverlayAccentPrimaryHover">#36000000</item>
+        <item name="ocOverlayAccentPrimaryPressed">#52000000</item>
+        <item name="ocOverlayDarkenHover">#36000000</item>
+        <item name="ocOverlayDarkenPressed">#52000000</item>
+        <item name="ocOverlayHover">#1affffff</item>
+        <item name="ocOverlayOnMediaHover">#1affffff</item>
+        <item name="ocOverlayOnMediaPressed">#33ffffff</item>
+        <item name="ocOverlayPressed">#33ffffff</item>
+        <item name="ocOverlayScrim">#ad000000</item>
+        <item name="ocProgressBarBackground">#36000000</item>
+        <item name="ocProgressBarFillStop1">#ff6441d2</item>
+        <item name="ocProgressBarFillStop2">#ff148bfd</item>
+        <item name="ocProgressBarFillStop3">#fff671c2</item>
+        <item name="ocRadioButtonsBackgroundDefault">#ff5a5a5a</item>
+        <item name="ocSearchInputBackgroundDefault">#2b000000</item>
+        <item name="ocSegmentedControlBackgroundDefault">#17000000</item>
+        <item name="ocShadowBeveledLeft">#1affffff</item>
+        <item name="ocShadowBeveledRight">#17000000</item>
+        <item name="ocShadowDropShadowInnerShadowRight">#36000000</item>
+        <item name="ocShadowDropShadowOuterShadowBottom">#36000000</item>
+        <item name="ocShadowDropShadowOuterShadowTop">#17000000</item>
+        <item name="ocSliderBackground">#26ffffff</item>
+        <item name="ocSliderHandleBackgroundDefault">#fff2f2f2</item>
+        <item name="ocSocialButtonFillStop1">#ff89eb6a</item>
+        <item name="ocSocialButtonFillStop2">#ff00787d</item>
+        <item name="ocSocialButtonFillStop3">#ff00787d</item>
+        <item name="ocSocialButtonFillStop4">#ff04a1a1</item>
+        <item name="ocStatusNegative">#fff7818c</item>
+        <item name="ocStatusNotification">#ff64b5ff</item>
+        <item name="ocStatusOnline">#ff3adf95</item>
+        <item name="ocStatusPositive">#ff2ad116</item>
+        <item name="ocStatusPrivacy">#ff9c94f8</item>
+        <item name="ocStatusScreenshare">#ff2bdac7</item>
+        <item name="ocStatusWarning">#fffc9435</item>
+        <item name="ocTextDisabled">#4dffffff</item>
+        <item name="ocTextLink">#ff64b5ff</item>
+        <item name="ocTextLinkHoverOverlay">#ff96ccff</item>
+        <item name="ocTextLinkPressedOverlay">#ffc0dfff</item>
+        <item name="ocTextOnAccent">#ff272727</item>
+        <item name="ocTextPlaceholder">#b3ffffff</item>
+        <item name="ocTextPrimary">#ffffffff</item>
+        <item name="ocTextPrimaryOnMedia">#ffffffff</item>
+        <item name="ocTextPrimarySelected">#ff272727</item>
+        <item name="ocTextSecondary">#b3ffffff</item>
+        <item name="ocTextSecondaryOnMedia">#b3ffffff</item>
+        <item name="ocTextSecondarySelected">#99000000</item>
+        <item name="ocToggleBackgroundDefault">#ff5a5a5a</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100cf" parent="@style/_name_removed__res_0x7f1100ce">
+    </style>
+    <style name="_name_removed__res_0x7f1100d0" parent="@style/_name_removed__res_0x7f1100d1">
+        <item name="ocBackgroundAccentPrimary">#ff272727</item>
+        <item name="ocBackgroundAccentSecondary">#0a000000</item>
+        <item name="ocBackgroundAccentSelected">#ff272727</item>
+        <item name="ocBackgroundDisabled">#ffc0c0c0</item>
+        <item name="ocBackgroundFillOnMedia">#ccffffff</item>
+        <item name="ocBackgroundFillPrimary">#ff272727</item>
+        <item name="ocBackgroundNegative">#ffdd1535</item>
+        <item name="ocBackgroundNotification">#ff0173ec</item>
+        <item name="ocBackgroundPlaceholder">#17000000</item>
+        <item name="ocBackgroundPlaceholderGlint">#0a000000</item>
+        <item name="ocBackgroundPositive">#ff0b8a1b</item>
+        <item name="ocBackgroundPrimaryOnMedia">#ccffffff</item>
+        <item name="ocBackgroundPrimaryStop1">#fff3f4f5</item>
+        <item name="ocBackgroundPrimaryStop2">#ffe9eaeb</item>
+        <item name="ocBackgroundSecondary">#0a000000</item>
+        <item name="ocBackgroundSecondaryOnMedia">#ff272727</item>
+        <item name="ocBackgroundSelected">#ff272727</item>
+        <item name="ocBorderDivider">#17000000</item>
+        <item name="ocCheckboxBackgroundDefault">#ffd9d9d9</item>
+        <item name="ocIconDisabled">#42000000</item>
+        <item name="ocIconOnAccent">#ffffffff</item>
+        <item name="ocIconPlaceholder">#52000000</item>
+        <item name="ocIconPrimary">#ff272727</item>
+        <item name="ocIconPrimaryOnMedia">#ffffffff</item>
+        <item name="ocIconPrimarySelected">#ffffffff</item>
+        <item name="ocIconSecondary">#99000000</item>
+        <item name="ocIconSecondaryOnMedia">#b3ffffff</item>
+        <item name="ocMediaControlsTrackBackground">#4dffffff</item>
+        <item name="ocOverlayAccentPrimaryHover">#33ffffff</item>
+        <item name="ocOverlayAccentPrimaryPressed">#4dffffff</item>
+        <item name="ocOverlayDarkenHover">#36000000</item>
+        <item name="ocOverlayDarkenPressed">#52000000</item>
+        <item name="ocOverlayHover">#17000000</item>
+        <item name="ocOverlayOnMediaHover">#1affffff</item>
+        <item name="ocOverlayOnMediaPressed">#33ffffff</item>
+        <item name="ocOverlayPressed">#36000000</item>
+        <item name="ocOverlayScrim">#ad000000</item>
+        <item name="ocProgressBarBackground">#17000000</item>
+        <item name="ocProgressBarFillStop1">#ff6441d2</item>
+        <item name="ocProgressBarFillStop2">#ff148bfd</item>
+        <item name="ocProgressBarFillStop3">#fff671c2</item>
+        <item name="ocRadioButtonsBackgroundDefault">#ffd9d9d9</item>
+        <item name="ocSearchInputBackgroundDefault">#0a000000</item>
+        <item name="ocSegmentedControlBackgroundDefault">#0a000000</item>
+        <item name="ocShadowBeveledLeft">#ffffffff</item>
+        <item name="ocShadowBeveledRight">#0a000000</item>
+        <item name="ocShadowDropShadowInnerShadowRight">#0a000000</item>
+        <item name="ocShadowDropShadowOuterShadowBottom">#0a000000</item>
+        <item name="ocShadowDropShadowOuterShadowTop">#0a000000</item>
+        <item name="ocSliderBackground">#17000000</item>
+        <item name="ocSliderHandleBackgroundDefault">#ff272727</item>
+        <item name="ocSocialButtonFillStop1">#ff89eb6a</item>
+        <item name="ocSocialButtonFillStop2">#ff00787d</item>
+        <item name="ocSocialButtonFillStop3">#ff00787d</item>
+        <item name="ocSocialButtonFillStop4">#ff04a1a1</item>
+        <item name="ocStatusNegative">#ffdd1535</item>
+        <item name="ocStatusNotification">#ff0173ec</item>
+        <item name="ocStatusOnline">#ff19b26e</item>
+        <item name="ocStatusPositive">#ff0b8a1b</item>
+        <item name="ocStatusPrivacy">#ff755be4</item>
+        <item name="ocStatusScreenshare">#ff00787d</item>
+        <item name="ocStatusWarning">#ffa94302</item>
+        <item name="ocTextDisabled">#42000000</item>
+        <item name="ocTextLink">#ff0173ec</item>
+        <item name="ocTextLinkHoverOverlay">#ff014ed0</item>
+        <item name="ocTextLinkPressedOverlay">#ff00268e</item>
+        <item name="ocTextOnAccent">#ffffffff</item>
+        <item name="ocTextPlaceholder">#99000000</item>
+        <item name="ocTextPrimary">#ff272727</item>
+        <item name="ocTextPrimaryOnMedia">#ffffffff</item>
+        <item name="ocTextPrimarySelected">#ffffffff</item>
+        <item name="ocTextSecondary">#99000000</item>
+        <item name="ocTextSecondaryOnMedia">#b3ffffff</item>
+        <item name="ocTextSecondarySelected">#b3ffffff</item>
+        <item name="ocToggleBackgroundDefault">#ffa7a7a7</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100d1" parent="@style/_name_removed__res_0x7f1100cd">
+        <item name="_name_removed__res_0x7f0401d9">#e6000000</item>
+        <item name="_name_removed__res_0x7f0401da">#00ffffff</item>
+        <item name="_name_removed__res_0x7f0401db">#1affffff</item>
+        <item name="_name_removed__res_0x7f0401dc">#26ffffff</item>
+        <item name="_name_removed__res_0x7f0401dd">#33ffffff</item>
+        <item name="_name_removed__res_0x7f0401de">#40ffffff</item>
+        <item name="_name_removed__res_0x7f0401df">#4dffffff</item>
+        <item name="_name_removed__res_0x7f0401e0">#59ffffff</item>
+        <item name="_name_removed__res_0x7f0401e1">#66ffffff</item>
+        <item name="_name_removed__res_0x7f0401e2">#73ffffff</item>
+        <item name="_name_removed__res_0x7f0401e3">#80ffffff</item>
+        <item name="_name_removed__res_0x7f0401e4">#8cffffff</item>
+        <item name="_name_removed__res_0x7f0401e5">#0dffffff</item>
+        <item name="_name_removed__res_0x7f0401e6">#99ffffff</item>
+        <item name="_name_removed__res_0x7f0401e7">#a6ffffff</item>
+        <item name="_name_removed__res_0x7f0401e8">#b3ffffff</item>
+        <item name="_name_removed__res_0x7f0401e9">#bfffffff</item>
+        <item name="_name_removed__res_0x7f0401ea">#ccffffff</item>
+        <item name="_name_removed__res_0x7f0401eb">#d9ffffff</item>
+        <item name="_name_removed__res_0x7f0401ec">#e6ffffff</item>
+        <item name="_name_removed__res_0x7f0401ed">#f2ffffff</item>
+        <item name="_name_removed__res_0x7f0401ee">#00000000</item>
+        <item name="_name_removed__res_0x7f0401ef">#0a000000</item>
+        <item name="_name_removed__res_0x7f0401f0">#0f000000</item>
+        <item name="_name_removed__res_0x7f0401f1">#17000000</item>
+        <item name="_name_removed__res_0x7f0401f2">#2b000000</item>
+        <item name="_name_removed__res_0x7f0401f3">#36000000</item>
+        <item name="_name_removed__res_0x7f0401f4">#42000000</item>
+        <item name="_name_removed__res_0x7f0401f5">#52000000</item>
+        <item name="_name_removed__res_0x7f0401f6">#61000000</item>
+        <item name="_name_removed__res_0x7f0401f7">#73000000</item>
+        <item name="_name_removed__res_0x7f0401f8">#99000000</item>
+        <item name="_name_removed__res_0x7f0401f9">#ad000000</item>
+        <item name="_name_removed__res_0x7f0401fa">#c4000000</item>
+        <item name="_name_removed__res_0x7f0401fb">#e3000000</item>
+        <item name="_name_removed__res_0x7f0401fc">#f0000000</item>
+        <item name="_name_removed__res_0x7f0401fd">#ffe8f3ff</item>
+        <item name="_name_removed__res_0x7f0401fe">#ff000a49</item>
+        <item name="_name_removed__res_0x7f0401ff">#ffc0dfff</item>
+        <item name="_name_removed__res_0x7f040200">#ff96ccff</item>
+        <item name="_name_removed__res_0x7f040201">#ff64b5ff</item>
+        <item name="_name_removed__res_0x7f040202">#ff3ca0fc</item>
+        <item name="_name_removed__res_0x7f040203">#ff148bfd</item>
+        <item name="_name_removed__res_0x7f040204">#ff0173ec</item>
+        <item name="_name_removed__res_0x7f040205">#ff014ed0</item>
+        <item name="_name_removed__res_0x7f040206">#ff00268e</item>
+        <item name="_name_removed__res_0x7f040207">#ffdcfafe</item>
+        <item name="_name_removed__res_0x7f040208">#ff001326</item>
+        <item name="_name_removed__res_0x7f040209">#ff9af2fe</item>
+        <item name="_name_removed__res_0x7f04020a">#ff60e4f9</item>
+        <item name="_name_removed__res_0x7f04020b">#ff31d3f3</item>
+        <item name="_name_removed__res_0x7f04020c">#ff08bee6</item>
+        <item name="_name_removed__res_0x7f04020d">#ff0098ca</item>
+        <item name="_name_removed__res_0x7f04020e">#ff0075a9</item>
+        <item name="_name_removed__res_0x7f04020f">#ff025585</item>
+        <item name="_name_removed__res_0x7f040210">#ff002f50</item>
+        <item name="_name_removed__res_0x7f040211">#fff2f2f2</item>
+        <item name="_name_removed__res_0x7f040212">#ff0d0d0d</item>
+        <item name="_name_removed__res_0x7f040213">#ffd9d9d9</item>
+        <item name="_name_removed__res_0x7f040214">#ffc0c0c0</item>
+        <item name="_name_removed__res_0x7f040215">#ffa7a7a7</item>
+        <item name="_name_removed__res_0x7f040216">#ff8e8e8e</item>
+        <item name="_name_removed__res_0x7f040217">#ff747474</item>
+        <item name="_name_removed__res_0x7f040218">#ff5a5a5a</item>
+        <item name="_name_removed__res_0x7f040219">#ff414141</item>
+        <item name="_name_removed__res_0x7f04021a">#ff272727</item>
+        <item name="_name_removed__res_0x7f04021b">#ffe6fdeb</item>
+        <item name="_name_removed__res_0x7f04021c">#ff00140b</item>
+        <item name="_name_removed__res_0x7f04021d">#ffb9f5aa</item>
+        <item name="_name_removed__res_0x7f04021e">#ff89eb6a</item>
+        <item name="_name_removed__res_0x7f04021f">#ff59dd33</item>
+        <item name="_name_removed__res_0x7f040220">#ff2ad116</item>
+        <item name="_name_removed__res_0x7f040221">#ff0eb21e</item>
+        <item name="_name_removed__res_0x7f040222">#ff0b8a1b</item>
+        <item name="_name_removed__res_0x7f040223">#ff006622</item>
+        <item name="_name_removed__res_0x7f040224">#ff003d1e</item>
+        <item name="_name_removed__res_0x7f040225">#ff000000</item>
+        <item name="_name_removed__res_0x7f040226">#ffffffff</item>
+        <item name="_name_removed__res_0x7f040227">#fffff5eb</item>
+        <item name="_name_removed__res_0x7f040228">#ff240500</item>
+        <item name="_name_removed__res_0x7f040229">#fffed0a3</item>
+        <item name="_name_removed__res_0x7f04022a">#fffcb064</item>
+        <item name="_name_removed__res_0x7f04022b">#fffc9435</item>
+        <item name="_name_removed__res_0x7f04022c">#ffed780e</item>
+        <item name="_name_removed__res_0x7f04022d">#ffce5b05</item>
+        <item name="_name_removed__res_0x7f04022e">#ffa94302</item>
+        <item name="_name_removed__res_0x7f04022f">#ff832e00</item>
+        <item name="_name_removed__res_0x7f040230">#ff501600</item>
+        <item name="_name_removed__res_0x7f040231">#fffff0fa</item>
+        <item name="_name_removed__res_0x7f040232">#ff26001f</item>
+        <item name="_name_removed__res_0x7f040233">#fffdbfe9</item>
+        <item name="_name_removed__res_0x7f040234">#fffc91d5</item>
+        <item name="_name_removed__res_0x7f040235">#fff671c2</item>
+        <item name="_name_removed__res_0x7f040236">#ffdf5cae</item>
+        <item name="_name_removed__res_0x7f040237">#ffc34297</item>
+        <item name="_name_removed__res_0x7f040238">#ffa72a82</item>
+        <item name="_name_removed__res_0x7f040239">#ff8d1572</item>
+        <item name="_name_removed__res_0x7f04023a">#ff640055</item>
+        <item name="_name_removed__res_0x7f04023b">#ffeeedfd</item>
+        <item name="_name_removed__res_0x7f04023c">#ff120335</item>
+        <item name="_name_removed__res_0x7f04023d">#ffd2d2ff</item>
+        <item name="_name_removed__res_0x7f04023e">#ffb6b5f7</item>
+        <item name="_name_removed__res_0x7f04023f">#ff9c94f8</item>
+        <item name="_name_removed__res_0x7f040240">#ff8773ff</item>
+        <item name="_name_removed__res_0x7f040241">#ff755be4</item>
+        <item name="_name_removed__res_0x7f040242">#ff6441d2</item>
+        <item name="_name_removed__res_0x7f040243">#ff4e27b2</item>
+        <item name="_name_removed__res_0x7f040244">#ff340c85</item>
+        <item name="_name_removed__res_0x7f040245">#ffffeef0</item>
+        <item name="_name_removed__res_0x7f040246">#ff270101</item>
+        <item name="_name_removed__res_0x7f040247">#ffffc7cb</item>
+        <item name="_name_removed__res_0x7f040248">#fffba1a9</item>
+        <item name="_name_removed__res_0x7f040249">#fff7818c</item>
+        <item name="_name_removed__res_0x7f04024a">#fff45b6b</item>
+        <item name="_name_removed__res_0x7f04024b">#ffec374e</item>
+        <item name="_name_removed__res_0x7f04024c">#ffdd1535</item>
+        <item name="_name_removed__res_0x7f04024d">#ffaa0a1e</item>
+        <item name="_name_removed__res_0x7f04024e">#ff6d020a</item>
+        <item name="_name_removed__res_0x7f04024f">#ffd9fbf8</item>
+        <item name="_name_removed__res_0x7f040250">#ff00131a</item>
+        <item name="_name_removed__res_0x7f040251">#ffa5f0e6</item>
+        <item name="_name_removed__res_0x7f040252">#ff60e8d4</item>
+        <item name="_name_removed__res_0x7f040253">#ff2bdac7</item>
+        <item name="_name_removed__res_0x7f040254">#ff12c0b7</item>
+        <item name="_name_removed__res_0x7f040255">#ff04a1a1</item>
+        <item name="_name_removed__res_0x7f040256">#ff00787d</item>
+        <item name="_name_removed__res_0x7f040257">#ff01555e</item>
+        <item name="_name_removed__res_0x7f040258">#ff01333d</item>
+        <item name="_name_removed__res_0x7f040259">#ffb6fbdc</item>
+        <item name="_name_removed__res_0x7f04025a">#ff004d2a</item>
+        <item name="_name_removed__res_0x7f04025b">#ff8cf2c5</item>
+        <item name="_name_removed__res_0x7f04025c">#ff62eaad</item>
+        <item name="_name_removed__res_0x7f04025d">#ff3adf95</item>
+        <item name="_name_removed__res_0x7f04025e">#ff22c37b</item>
+        <item name="_name_removed__res_0x7f04025f">#ff19b26e</item>
+        <item name="_name_removed__res_0x7f040260">#ff169c60</item>
+        <item name="_name_removed__res_0x7f040261">#ff0b874f</item>
+        <item name="_name_removed__res_0x7f040262">#ff066b3d</item>
+        <item name="_name_removed__res_0x7f040263">#fffff9d3</item>
+        <item name="_name_removed__res_0x7f040264">#ff1a0700</item>
+        <item name="_name_removed__res_0x7f040265">#ffffe87a</item>
+        <item name="_name_removed__res_0x7f040266">#ffface03</item>
+        <item name="_name_removed__res_0x7f040267">#ffe4ae00</item>
+        <item name="_name_removed__res_0x7f040268">#ffc58d00</item>
+        <item name="_name_removed__res_0x7f040269">#ffa76f00</item>
+        <item name="_name_removed__res_0x7f04026a">#ff8b5301</item>
+        <item name="_name_removed__res_0x7f04026b">#ff6e3901</item>
+        <item name="_name_removed__res_0x7f04026c">#ff421c00</item>
+        <item name="_name_removed__res_0x7f04026d">#ff000000</item>
+        <item name="_name_removed__res_0x7f04026e">#00ffffff</item>
+        <item name="_name_removed__res_0x7f04026f">#ffffffff</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100d2" parent="@style/_name_removed__res_0x7f110036">
+    </style>
+    <style name="_name_removed__res_0x7f1100d3" parent="@style/_name_removed__res_0x7f110038">
+    </style>
+    <style name="_name_removed__res_0x7f1100d4" parent="@style/_name_removed__res_0x7f110039">
+    </style>
+    <style name="_name_removed__res_0x7f1100d5" parent="@style/_name_removed__res_0x7f11003a">
+    </style>
+    <style name="_name_removed__res_0x7f1100d6" parent="@style/_name_removed__res_0x7f11003b">
+    </style>
+    <style name="_name_removed__res_0x7f1100d7" parent="@style/_name_removed__res_0x7f11003c">
+    </style>
+    <style name="_name_removed__res_0x7f1100d8" parent="@style/_name_removed__res_0x7f11003d">
+    </style>
+    <style name="_name_removed__res_0x7f1100d9" parent="@style/_name_removed__res_0x7f11003e">
+    </style>
+    <style name="_name_removed__res_0x7f1100da" parent="@style/_name_removed__res_0x7f11003f">
+    </style>
+    <style name="_name_removed__res_0x7f1100db" parent="@style/_name_removed__res_0x7f110040">
+    </style>
+    <style name="_name_removed__res_0x7f1100dc" parent="@style/_name_removed__res_0x7f110041">
+    </style>
+    <style name="_name_removed__res_0x7f1100dd" parent="@style/_name_removed__res_0x7f110042">
+    </style>
+    <style name="_name_removed__res_0x7f1100de" parent="@style/_name_removed__res_0x7f110043">
+    </style>
+    <style name="_name_removed__res_0x7f1100df" parent="@style/_name_removed__res_0x7f110044">
+    </style>
+    <style name="_name_removed__res_0x7f1100e0" parent="@style/_name_removed__res_0x7f110046">
+    </style>
+    <style name="_name_removed__res_0x7f1100e1" parent="@style/_name_removed__res_0x7f110047">
+    </style>
+    <style name="_name_removed__res_0x7f1100e2" parent="@style/_name_removed__res_0x7f110048">
+    </style>
+    <style name="_name_removed__res_0x7f1100e3" parent="@style/_name_removed__res_0x7f110049">
+    </style>
+    <style name="_name_removed__res_0x7f1100e4" parent="@style/_name_removed__res_0x7f11004a">
+        <item name="_name_removed__res_0x7f040085">?attr/_name_removed__res_0x7f04008e</item>
+    </style>
+    <style name="_name_removed__res_0x7f1100e5" parent="@style/_name_removed__res_0x7f11009c">
+    </style>
+    <style name="_name_removed__res_0x7f1100e6" parent="@style/_name_removed__res_0x7f11004d">
+    </style>
+    <style name="_name_removed__res_0x7f1100e7" parent="@style/_name_removed__res_0x7f11004e">
+    </style>
+    <style name="_name_removed__res_0x7f1100e8" parent="@style/_name_removed__res_0x7f110050">
+    </style>
+    <style name="_name_removed__res_0x7f1100e9" parent="@style/_name_removed__res_0x7f110051">
+    </style>
+    <style name="_name_removed__res_0x7f1100ea" parent="@style/_name_removed__res_0x7f110052">
+    </style>
+    <style name="_name_removed__res_0x7f1100eb" parent="@style/_name_removed__res_0x7f110053">
+    </style>
+    <style name="_name_removed__res_0x7f1100ec" parent="@style/_name_removed__res_0x7f1100d5">
+    </style>
+    <style name="_name_removed__res_0x7f1100ed" parent="@style/_name_removed__res_0x7f1100d7">
+    </style>
+    <style name="_name_removed__res_0x7f1100ee" parent="@style/_name_removed__res_0x7f110054">
+    </style>
+    <style name="_name_removed__res_0x7f1100ef" parent="@style/_name_removed__res_0x7f110055">
+    </style>
+    <style name="_name_removed__res_0x7f1100f0" parent="@style/_name_removed__res_0x7f1100fb">
+    </style>
+    <style name="_name_removed__res_0x7f1100f1" parent="@style/_name_removed__res_0x7f110100">
+    </style>
+    <style name="_name_removed__res_0x7f1100f2" parent="@style/_name_removed__res_0x7f110056">
+    </style>
+    <style name="_name_removed__res_0x7f1100f3" parent="@style/_name_removed__res_0x7f110057">
+    </style>
+    <style name="_name_removed__res_0x7f1100f4" parent="@style/_name_removed__res_0x7f110059">
+    </style>
+    <style name="_name_removed__res_0x7f1100f5" parent="@style/_name_removed__res_0x7f11005a">
+    </style>
+    <style name="_name_removed__res_0x7f1100f6" parent="@style/_name_removed__res_0x7f11005b">
+    </style>
+    <style name="_name_removed__res_0x7f1100f7" parent="@style/_name_removed__res_0x7f11005c">
+    </style>
+    <style name="_name_removed__res_0x7f1100f8" parent="@style/_name_removed__res_0x7f11005d">
+    </style>
+    <style name="_name_removed__res_0x7f1100f9" parent="@style/_name_removed__res_0x7f11005e">
+    </style>
+    <style name="_name_removed__res_0x7f1100fa" parent="@style/_name_removed__res_0x7f11005f">
+    </style>
+    <style name="_name_removed__res_0x7f1100fb" parent="@style/_name_removed__res_0x7f110060">
+    </style>
+    <style name="_name_removed__res_0x7f1100fc" parent="@style/_name_removed__res_0x7f110061">
+    </style>
+    <style name="_name_removed__res_0x7f1100fd" parent="@style/_name_removed__res_0x7f110062">
+    </style>
+    <style name="_name_removed__res_0x7f1100fe" parent="@style/_name_removed__res_0x7f110063">
+    </style>
+    <style name="_name_removed__res_0x7f1100ff" parent="@style/_name_removed__res_0x7f1100fe">
+    </style>
+    <style name="_name_removed__res_0x7f110100" parent="@style/_name_removed__res_0x7f1100ff">
+    </style>
+    <style name="_name_removed__res_0x7f110101" parent="@style/_name_removed__res_0x7f110064">
+    </style>
+    <style name="_name_removed__res_0x7f110102" parent="@style/_name_removed__res_0x7f110065">
+    </style>
+    <style name="_name_removed__res_0x7f110103" parent="@style/_name_removed__res_0x7f110066">
+    </style>
+    <style name="_name_removed__res_0x7f110104" parent="@style/_name_removed__res_0x7f110067">
+    </style>
+    <style name="_name_removed__res_0x7f110105" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/occontext_menu</item>
+    </style>
+    <style name="_name_removed__res_0x7f110106" parent="@android:style/Widget.Material.ListView.DropDown">
+        <item name="android:padding">12dp</item>
+        <item name="android:divider">@android:color/transparent</item>
+        <item name="android:dividerHeight">2dp</item>
+    </style>
+</resources>
