@@ -66,16 +66,19 @@ def audio_ctx_for(seconds: float, margin: int) -> int:
     return max(256, min(1500, ctx))
 
 
-def post_wav(url: str, wav_bytes: bytes, language: str, timeout: float, audio_ctx: int) -> str:
+def post_wav(
+    url: str, wav_bytes: bytes, language: str, timeout: float, audio_ctx: int, temperature_inc: float
+) -> str:
     """Send one WAV to whisper-server's /inference endpoint, return the text."""
     boundary = uuid.uuid4().hex
-    # temperature_inc 0: no temperature fallback. On an unsure decode whisper
-    # otherwise re-decodes up to 5 more times, which on the N5050 turned a 3 s
-    # "Who are you?" into a 60 s timeout.
+    # Temperature fallback: on an unsure decode whisper re-decodes at
+    # temperature 0, inc, 2*inc, ... up to 1.0. Its default (0.2) means up to 6
+    # tries, which on the N5050 turned a 3 s "Who are you?" into a 60 s
+    # timeout. 0.6 = two tries (0.0 and 0.6); 0 = one try.
     fields = {
         "response_format": "json",
         "temperature": "0.0",
-        "temperature_inc": "0.0",
+        "temperature_inc": str(temperature_inc),
         "language": language,
     }
     if audio_ctx > 0:
@@ -151,6 +154,7 @@ class Handler(AsyncEventHandler):
                     self.language,
                     self.args.timeout,
                     audio_ctx,
+                    self.args.fallback_step,
                 )
             except Exception as err:  # noqa: BLE001 - report and send an empty transcript
                 _LOGGER.error("whisper-server request failed: %s", err)
@@ -176,6 +180,12 @@ async def main() -> None:
     parser.add_argument("--model-name", default="base.en")
     parser.add_argument("--timeout", type=float, default=60.0)
     parser.add_argument("--ctx-margin", type=int, default=64, help="extra encoder context beyond the audio's length")
+    parser.add_argument(
+        "--fallback-step",
+        type=float,
+        default=0.6,
+        help="whisper temperature_inc: 0.6 = two tries (default), 0 = one try, 0.2 = whisper's six",
+    )
     parser.add_argument("--full-context", action="store_true", help="always use the full 30 s window (slow, original behaviour)")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
