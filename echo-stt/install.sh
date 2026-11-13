@@ -8,6 +8,7 @@
 #   KOKORO=auto (default)  downloads the int8 and full models once, times both here, keeps the faster
 #   KOKORO=int8 | fp32     just that one          TTS=off      speech-to-text only
 #   TTS_VOICE=af_heart  TTS_SPEED=1.1  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
+#   TTS_NOISE=0.8 TTS_NOISE_W=0.9   Piper's liveliness (pitch, rhythm); defaults 0.667 and 0.8
 #   PERF_GOVERNOR=0        leave the CPU's power-saving clock alone
 # Safe to run again: it updates the files and restarts the service.
 set -euo pipefail
@@ -25,7 +26,11 @@ TTS="${TTS:-${OLD_TTS:-on}}"
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_amy}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium en_US-lessac-high}"
+OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
+OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
+TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
+TTS_NOISE_W="${TTS_NOISE_W:-${OLD_NOISE_W:-0.8}}"
 [ "${OLD_SPEED:-}" = 1.1 ] && OLD_SPEED=1.2   # v17's default; v19 is a little faster
 TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.2}}"
 OLD_THREADS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_THREADS=//p' /etc/echo-stt.conf || true)"
@@ -139,11 +144,14 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
     fi
   done
   chown -R echo-stt:echo-stt "$DEST/models/piper"
-  echo "== Timing Piper (amy) on this CPU"
   systemctl stop echo-stt-bridge.service 2>/dev/null || true
-  sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
-    --piper-dir "$DEST/models/piper" --tts-voice piper_amy --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" 2>&1 \
-    | grep -E "RTF|warm-up|for [0-9.]+ s:" | sed 's/^/     /' || echo "   (Piper timing failed; see above)"
+  for pv in piper_amy piper_lessac_high; do
+    echo "== Timing $pv on this CPU"
+    sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
+      --piper-dir "$DEST/models/piper" --tts-voice "$pv" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" \
+      --tts-noise "$TTS_NOISE" --tts-noise-w "$TTS_NOISE_W" 2>&1 \
+      | grep -E "RTF" | sed 's/^/     /' || echo "   (timing failed)"
+  done
 fi
 
 if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",kokoro,"* ]]; then
@@ -208,9 +216,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service

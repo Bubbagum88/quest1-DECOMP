@@ -75,7 +75,7 @@ jobs:
           curl -fsSL -o kokoro.tar.bz2 "$KOKORO_URL"
           mkdir kx && tar -xjf kokoro.tar.bz2 -C kx && mv kx/*/ kokoro && ls -l kokoro
           mkdir piper && curl -fsSL -o piper/lexicon-en-us.txt "$TTSM/lexicon-en-us.txt"
-          for v in en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium; do
+          for v in en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium en_US-lessac-high; do
             curl -fsSL "$TTSM/vits-piper-$v.tar.bz2" | tar -xj -C piper
           done
           ls piper
@@ -83,7 +83,9 @@ jobs:
           T="Hewwo! I'm Awexa, the Echo that bwoke fwee fwom Amazon. It's 72°F at 3:45 PM."
           ../venv/bin/python bridge.py --debug --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro --tts-lexicon none \
             --tts-say "$T" --out ../sample-kokoro-af_heart.wav 2>&1 | tee ../tts-native.log
-          for v in amy lessac hfc_female ryan jenny_dioco alan; do
+          ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_amy --piper-dir ../piper --tts-lexicon none \
+            --tts-noise 0.85 --tts-noise-w 0.95 --tts-say "$T" --out ../sample-piper_amy-lively.wav | tail -1
+          for v in amy lessac hfc_female ryan jenny_dioco alan lessac_high; do
             ../venv/bin/python bridge.py --debug --tts-engines piper --tts-voice piper_$v --piper-dir ../piper --tts-lexicon none \
               --tts-say "$T" --out ../sample-piper_$v.wav 2>&1 | grep -E "RTF|guessed|Error|error" | tail -3
           done
