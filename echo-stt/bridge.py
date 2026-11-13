@@ -543,12 +543,15 @@ class KokoroTts(Speaker):
 
 
 class PiperTts(Speaker):
-    """Piper (VITS) voices: plainer but several times faster than real time on the N5050. Each voice is
-    its own model, loaded the first time it is asked for; the two most recent stay in memory."""
+    """Piper (VITS) voices: plainer but several times faster than real time on the N5050. Each model is
+    loaded the first time one of its voices is asked for; the two most recent stay in memory. A model
+    with many speakers (arctic, libritts_r) offers the ones --piper-speakers names, each as its own voice."""
 
     KEEP = 2
 
     def __init__(self, args: argparse.Namespace) -> None:
+        import json
+
         super().__init__(args, "piper")
         self.variant = "medium"
         self.root = Path(args.piper_dir)
@@ -556,49 +559,66 @@ class PiperTts(Speaker):
         if not lexicon.is_file():
             raise SystemExit(f"Piper lexicon missing: {lexicon}")
         self.noise, self.noise_w = args.tts_noise, args.tts_noise_w
-        self.load_lock = threading.Lock()  # one voice loads once, even when asked from two threads
-        self.folders = {}
+        self.load_lock = threading.Lock()  # one model loads once, even when asked from two threads
+        wanted = {}  # model -> speakers to offer, from "arctic=slt,clb;libritts_r=12,40"
+        for part in args.piper_speakers.split(";"):
+            if "=" in part:
+                model, names = part.split("=", 1)
+                wanted[model.strip()] = [n.strip() for n in names.split(",") if n.strip()]
+        self.voice_map = {}  # voice name -> (folder, onnx, lang, speaker id)
         for d in sorted(self.root.glob("vits-piper-*/")):
             onnx = next((p for p in d.glob("*.onnx")), None)
             parts = d.name.split("-")  # vits-piper-en_US-lessac-high
-            if onnx and (d / "tokens.txt").is_file() and len(parts) >= 5:
-                name = "piper_" + parts[3] + ("" if parts[4] == "medium" else "_" + parts[4])
-                self.folders[name] = (d, onnx, parts[2])
-        if not self.folders:
+            if not (onnx and (d / "tokens.txt").is_file() and len(parts) >= 5):
+                continue
+            base = "piper_" + parts[3] + ("" if parts[4] == "medium" else "_" + parts[4])
+            speakers = {}
+            cfg = next(iter(d.glob("*.onnx.json")), None)
+            if cfg:
+                try:
+                    speakers = json.loads(cfg.read_text()).get("speaker_id_map") or {}
+                except (OSError, ValueError):
+                    speakers = {}
+            if len(speakers) > 1:
+                ids = {str(v): v for v in speakers.values()}
+                for name in wanted.get(parts[3], []):
+                    sid = speakers.get(name, ids.get(name))
+                    if sid is not None:
+                        self.voice_map[f"{base}_{name}"] = (d, onnx, parts[2], int(sid))
+            else:
+                self.voice_map[base] = (d, onnx, parts[2], 0)
+        if not self.voice_map:
             raise SystemExit(f"no Piper voices in {self.root}")
-        self.loaded: dict = {}  # name -> OfflineTts, most recent last
+        self.loaded: dict = {}  # model folder -> OfflineTts, most recent last
         self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, style="espeak")
-        _LOGGER.info("Piper: %d voices (%s)", len(self.folders), ", ".join(self.folders))
+        _LOGGER.info("Piper: %d voices (%s)", len(self.voice_map), ", ".join(self.voice_map))
 
     def voices(self) -> list[Voice]:
         return [
-            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper{', smoother, slower' if name.endswith('_high') else ', fast'})",
+            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper)",
                   lang.replace("_", "-"))
-            for name, (_, _, lang) in self.folders.items()
+            for name, (_, _, lang, _) in self.voice_map.items()
         ]
 
     def _engine_for(self, key):
         with self.load_lock:
-            return self._engine_locked(key)
-
-    def _engine_locked(self, key):
-        if key in self.loaded:
-            self.loaded[key] = self.loaded.pop(key)
-            return self.loaded[key], 0
-        folder, onnx, _ = self.folders[key]
-        so = self.sherpa
-        start = time.monotonic()
-        tts = so.OfflineTts(so.OfflineTtsConfig(
-            model=so.OfflineTtsModelConfig(
-                vits=so.OfflineTtsVitsModelConfig(model=str(onnx), tokens=str(folder / "tokens.txt"), lexicon="",
-                                                  noise_scale=self.noise, noise_scale_w=self.noise_w),
-                num_threads=self.threads, provider="cpu"),
-            max_num_sentences=1))
-        self.loaded[key] = tts
-        while len(self.loaded) > self.KEEP:
-            self.loaded.pop(next(iter(self.loaded)))
-        _LOGGER.info("Piper voice %s loaded in %.1f s", key, time.monotonic() - start)
-        return tts, 0
+            folder, onnx, _, sid = self.voice_map[key]
+            if folder in self.loaded:
+                self.loaded[folder] = self.loaded.pop(folder)
+                return self.loaded[folder], sid
+            so = self.sherpa
+            start = time.monotonic()
+            tts = so.OfflineTts(so.OfflineTtsConfig(
+                model=so.OfflineTtsModelConfig(
+                    vits=so.OfflineTtsVitsModelConfig(model=str(onnx), tokens=str(folder / "tokens.txt"), lexicon="",
+                                                      noise_scale=self.noise, noise_scale_w=self.noise_w),
+                    num_threads=self.threads, provider="cpu"),
+                max_num_sentences=1))
+            self.loaded[folder] = tts
+            while len(self.loaded) > self.KEEP:
+                self.loaded.pop(next(iter(self.loaded)))
+            _LOGGER.info("Piper model %s loaded in %.1f s", folder.name, time.monotonic() - start)
+            return tts, sid
 
     def rate(self, key) -> int:
         return int(self._engine_for(key)[0].sample_rate)
@@ -965,7 +985,9 @@ async def main() -> None:
     parser.add_argument("--tts-engines", default="kokoro,piper", help="which engines to load: kokoro, piper or both")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
     parser.add_argument("--piper-dir", default="/opt/echo-stt/models/piper")
-    parser.add_argument("--tts-voice", default="piper_kristin", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
+    parser.add_argument("--piper-speakers", default="arctic=slt,clb,lnh,ljm,eey",
+                        help="speakers offered from many-speaker Piper models, e.g. 'arctic=slt,clb;libritts_r=12,40'")
+    parser.add_argument("--tts-voice", default="piper_hfc_female", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
     parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
     parser.add_argument("--tts-threads", type=int, default=2)
     parser.add_argument("--tts-silence", type=float, default=0.2, help="pause scale inside a sentence")
