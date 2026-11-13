@@ -20,8 +20,11 @@ if [ -f /etc/echo-stt.conf ]; then
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-af_heart}}"
-TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.1}}"
-TTS_THREADS="${TTS_THREADS:-2}"
+[ "${OLD_SPEED:-}" = 1.1 ] && OLD_SPEED=1.2   # v17's default; v19 is a little faster
+TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.2}}"
+OLD_THREADS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_THREADS=//p' /etc/echo-stt.conf || true)"
+THREADS_GIVEN="${TTS_THREADS:-}"
+TTS_THREADS="${TTS_THREADS:-${OLD_THREADS:-2}}"
 KOKORO="${KOKORO:-auto}"
 TTSM=https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models
 KOKORO_INT8_URL="$TTSM/kokoro-int8-multi-lang-v1_0.tar.bz2"
@@ -53,7 +56,11 @@ echo "== User and folders"
 id echo-stt >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/bin/nologin echo-stt
 install -d "$DEST/models" "$DEST/wheels"
 install -m 644 "$HERE/bridge.py" "$HERE/tts_text.py" "$HERE/test_client.py" "$HERE/test_tts.py" "$HERE/jfk.wav" "$DEST/"
-[ -f /etc/echo-stt-tts-phrases.txt ] || install -m 644 "$HERE/tts-phrases.txt" /etc/echo-stt-tts-phrases.txt
+if [ -f /etc/echo-stt-tts-phrases.txt ]; then   # add the new shipped lines, keep yours
+  grep -vxF -f /etc/echo-stt-tts-phrases.txt "$HERE/tts-phrases.txt" >> /etc/echo-stt-tts-phrases.txt || true
+else
+  install -m 644 "$HERE/tts-phrases.txt" /etc/echo-stt-tts-phrases.txt
+fi
 [ -f /etc/echo-stt-lexicon.txt ] || printf '%s\n' "# Extra words for Kokoro: word, then its phonemes (Kokoro's phone set), e.g." \
   "# awexa ə w ˈ ɛ k s ə" > /etc/echo-stt-lexicon.txt
 rm -f "$DEST"/wheels/*.whl
@@ -145,6 +152,14 @@ if [ "$TTS" = on ]; then
     rm -rf "$DEST/models/kokoro"
     mv "$DEST/models/kokoro-$KEEP" "$DEST/models/kokoro"
   fi
+  if [ -z "$THREADS_GIVEN" ] && ! grep -q '^TTS_THREADS_TIMED=1' /etc/echo-stt.conf 2>/dev/null; then
+    echo "== Timing 2 and 4 threads (the i3 has 2 cores, 4 hyperthreads); TTS_THREADS=N to choose yourself"
+    systemctl stop echo-stt-bridge.service 2>/dev/null || true
+    TTS_THREADS=2; echo "   2 threads:"; T2="$(bench "$DEST/models/kokoro")"
+    TTS_THREADS=4; echo "   4 threads:"; T4="$(bench "$DEST/models/kokoro")"
+    if awk "BEGIN{exit !($T4 < $T2 * 0.95)}"; then TTS_THREADS=4; else TTS_THREADS=2; fi
+    echo "   2 threads RTF $T2, 4 threads RTF $T4: using $TTS_THREADS"
+  fi
   avail_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   echo "== Memory now: ${avail_mb} MB available (Kokoro adds about 200-400 MB once loaded)"
 fi
@@ -168,7 +183,7 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
   "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
@@ -194,6 +209,6 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", Kokoro voice $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: kokoro, voice kokoro-en, and pick a speaker."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: kokoro, and pick a voice (af_heart, af_bella, bf_emma, ...)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"

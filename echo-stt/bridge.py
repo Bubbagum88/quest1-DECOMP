@@ -103,6 +103,10 @@ def trim_silence(
 #     wrong words => right words        (a Python regex, case is ignored)
 _NUMBER = r"(?:\d|an? |half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)"
 DEFAULT_FIXES = [
+    # leftovers of the wake word and filler at the start ("So, tell me a joke", "Alexa, ...") keep a command
+    # from matching Home Assistant's sentences, which then hands it to the AI agent
+    (r"^\W*(?:(?:so|um+|uh+|er+|hmm+|okay|ok|hey|well|oh|and|brian|alexa|awexa|alexis|echo)\b[\s,.!?-]*)+(?=\w)", ""),
+    (r"[\s,]+please\W*$", ""),
     (r"\bwhats\b", "what's"),
     (r"^(?:set|said|sit|sat|send) (?:up|a time|at time|up a|a tie|uh|of|it) (?:for|to) (?=" + _NUMBER + ")", "set a timer for "),
     (r"^(?:set|start) (?:up|a) timer\b", "set a timer"),
@@ -370,19 +374,47 @@ class KokoroTts:
                 _LOGGER.warning("tts cache off: %s", err)
                 self.cache_dir = None
         self.lock = threading.Lock()  # one sentence at a time across all requests
+        self.live = 0  # live requests now: the background cache-making waits for them
+        self.live_lock = threading.Lock()
+        self.last_live = 0.0
+        self.sec_per_char = 0.15  # seconds of making per character, learned as it goes (playback buffer)
         _LOGGER.info(
             "Kokoro %s loaded in %.1f s: %d Hz, voice %s, speed %.2f, %s, %d threads",
             self.variant, time.monotonic() - start, self.rate, KOKORO_SPEAKERS[self.default_sid], self.speed,
             "own phonemes" if self.use_phonemes else "sherpa's lexicon (unknown words dropped)", args.tts_threads,
         )
 
-    def sid_for(self, speaker: str | None) -> int:
-        if speaker and speaker in KOKORO_SPEAKERS:
-            return KOKORO_SPEAKERS.index(speaker)
+    def sid_for(self, voice) -> int:
+        """Home Assistant picks a speaker as the voice's name (one voice per speaker), or as a speaker."""
+        for name in ((voice.name, voice.speaker) if voice else ()):
+            if name and name in KOKORO_SPEAKERS:
+                return KOKORO_SPEAKERS.index(name)
         return self.default_sid
 
     def pieces(self, text: str) -> list[str]:
-        return self.text.sentences(self.text.prepare(text))
+        """Sentences, with very short ones joined to the next: each piece costs over a second however short."""
+        out: list[str] = []
+        for p in self.text.sentences(self.text.prepare(text)):
+            if out and (len(out[-1].split()) < 4 or len(p.split()) < 3) and len(out[-1]) + len(p) < 140:
+                out[-1] = out[-1] + " " + p
+            else:
+                out.append(p)
+        return out
+
+    def begin_live(self) -> None:
+        with self.live_lock:
+            self.live += 1
+
+    def end_live(self) -> None:
+        with self.live_lock:
+            self.live -= 1
+            self.last_live = time.monotonic()
+
+    def estimate(self, piece: str, sid: int) -> float:
+        """Seconds it will take to make this piece (0 when it is cached)."""
+        if self.cache_dir and self._key(piece, sid).is_file():
+            return 0.0
+        return len(piece) * self.sec_per_char
 
     def _key(self, sentence: str, sid: int) -> Path:
         h = hashlib.sha1(f"{self.variant}|{sid}|{self.speed}|{self.silence}|{sentence}".encode()).hexdigest()
@@ -401,6 +433,8 @@ class KokoroTts:
             start = time.monotonic()
             pcm, guessed = self._generate(sentence, sid)
             took = time.monotonic() - start
+        if sentence:
+            self.sec_per_char = 0.7 * self.sec_per_char + 0.3 * (took / len(sentence))
         if guessed:
             _LOGGER.debug("tts guessed: %s", ", ".join(guessed))
         if path and pcm:
@@ -431,9 +465,24 @@ class KokoroTts:
             audio = self.tts.generate(text, gc)
         except (AttributeError, TypeError):
             audio = self.tts.generate(sentence, sid=sid, speed=self.speed)
-        samples = audio.samples
-        pcm = array("h", (max(-32767, min(32767, int(x * 32767))) for x in samples))
-        return pcm.tobytes(), guessed
+        return self._pcm(audio.samples), guessed
+
+    def _pcm(self, samples) -> bytes:
+        """Float samples to 16-bit PCM, with the silence at both ends cut (leaving a short natural pause)."""
+        rate = self.rate
+        try:
+            import numpy as np
+
+            a = np.asarray(samples, dtype=np.float32)
+            loud = np.flatnonzero(np.abs(a) > 0.01)
+            if loud.size:
+                a = a[max(0, loud[0] - int(0.04 * rate)) : loud[-1] + int(0.12 * rate)]
+            return (np.clip(a, -1.0, 1.0) * 32767).astype("<i2").tobytes()
+        except ImportError:
+            loud = [i for i, x in enumerate(samples) if abs(x) > 0.01]
+            if loud:
+                samples = samples[max(0, loud[0] - int(0.04 * rate)) : loud[-1] + int(0.12 * rate)]
+            return array("h", (max(-32767, min(32767, int(x * 32767))) for x in samples)).tobytes()
 
     def prune_cache(self) -> None:
         if not self.cache_dir:
@@ -463,6 +512,9 @@ class KokoroTts:
         for line in lines:
             for piece in self.pieces(line):
                 if self.cache_dir and not self._key(piece, self.default_sid).is_file():
+                    # never hold up Awexa: wait while she is busy, and a few seconds after
+                    while self.live > 0 or time.monotonic() - self.last_live < 5:
+                        time.sleep(0.5)
                     self.make(piece, self.default_sid)
                     made += 1
         if made:
@@ -502,14 +554,14 @@ def build_info(engine, model_name: str, language: str, tts: "KokoroTts | None" =
                     version="17",
                     voices=[
                         TtsVoice(
-                            name="kokoro-en",
-                            description="Kokoro English",
+                            name=n,
+                            description=("American " if n[0] == "a" else "British ") + ("woman " if n[1] == "f" else "man ") + n[3:].title(),
                             attribution=Attribution(name="hexgrad", url="https://huggingface.co/hexgrad/Kokoro-82M"),
                             installed=True,
                             version="1.0",
-                            languages=["en", "en-US", "en-GB"],
-                            speakers=[TtsVoiceSpeaker(name=n) for n in KOKORO_SPEAKERS],
+                            languages=["en-US" if n[0] == "a" else "en-GB", "en"],
                         )
+                        for n in KOKORO_SPEAKERS
                     ],
                     supports_synthesize_streaming=True,
                 )
@@ -598,28 +650,24 @@ class Handler(AsyncEventHandler):
             if self.streaming:
                 return True  # sent alongside a stream for older clients; the stream carries the text
             syn = Synthesize.from_event(event)
-            sid = self.tts.sid_for(syn.voice.speaker if syn.voice else None)
+            sid = self.tts.sid_for(syn.voice)
             await self.speak(syn.text, sid, one_block=True)
             return True
         if SynthesizeStart.is_type(event.type):
             start = SynthesizeStart.from_event(event)
             self.streaming = True
             self.stream_text = ""
-            self.stream_sid = self.tts.sid_for(start.voice.speaker if start.voice else None)
+            self.stream_sid = self.tts.sid_for(start.voice)
             self.stream_started = time.monotonic()
             self.stream_stats = [0, 0.0]
             return True
         if SynthesizeChunk.is_type(event.type):
+            # the agent writes far faster than this laptop speaks: collect it all, then speak it smoothly
             self.stream_text += SynthesizeChunk.from_event(event).text
-            # say every whole sentence now; keep the unfinished end for later
-            parts = re.split(r"(?<=[.!?…])\s+", self.stream_text)
-            if len(parts) > 1:
-                self.stream_text = parts[-1]
-                await self.speak(" ".join(parts[:-1]), self.stream_sid, one_block=False)
             return True
         if SynthesizeStop.is_type(event.type):
             if self.stream_text.strip():
-                await self.speak(self.stream_text, self.stream_sid, one_block=False)
+                await self.speak(self.stream_text, self.stream_sid, one_block=True)
             self.stream_text = ""
             self.streaming = False
             await self.write_event(SynthesizeStopped().event())
@@ -627,39 +675,47 @@ class Handler(AsyncEventHandler):
         return None
 
     async def speak(self, text: str, sid: int, one_block: bool) -> None:
-        """Make the text one sentence at a time and send each as soon as it is ready.
-        one_block: one audio-start ... audio-stop for all of it (a plain request); else one per sentence (a stream)."""
+        """Make the text one piece at a time, holding the start back just long enough that the rest
+        will be ready before the Echo needs it: it then plays without gaps (a playback buffer)."""
         tts = self.tts
         pieces = tts.pieces(text)
         began = time.monotonic()
-        first = None
-        audio_seconds = 0.0
+        rate2 = 2 * tts.rate
+        held: list[bytes] = []  # made, not sent yet
+        sending = False
+        play_start = 0.0  # when the Echo started playing what we sent
+        sent_seconds = 0.0
         notes = []
-        started = False
-        step = 2048  # bytes per chunk (1024 samples)
-        for i, piece in enumerate(pieces):
-            pcm, how = await asyncio.to_thread(tts.make, piece, sid)
-            notes.append(how)
-            if not pcm:
-                continue
-            if not started or not one_block:
-                await self.write_event(AudioStart(rate=tts.rate, width=2, channels=1).event())
-                started = True
-            if first is None:
-                first = time.monotonic() - began
-            for k in range(0, len(pcm), step):
-                await self.write_event(AudioChunk(rate=tts.rate, width=2, channels=1, audio=pcm[k : k + step]).event())
-            audio_seconds += len(pcm) / (2 * tts.rate)
-            if not one_block:
-                await self.write_event(AudioStop().event())
-        if one_block:
-            if not started:
-                await self.write_event(AudioStart(rate=tts.rate, width=2, channels=1).event())
+        first = None
+        step = 4096
+        tts.begin_live()
+        try:
+            await self.write_event(AudioStart(rate=tts.rate, width=2, channels=1).event())
+            for i, piece in enumerate(pieces):
+                pcm, how = await asyncio.to_thread(tts.make, piece, sid)
+                notes.append(how)
+                if pcm:
+                    held.append(pcm)
+                if not sending:
+                    held_seconds = sum(len(p) for p in held) / rate2
+                    still_to_make = sum(tts.estimate(p, sid) for p in pieces[i + 1 :])
+                    if held_seconds >= still_to_make + 0.3 or i == len(pieces) - 1:
+                        sending = True
+                        play_start = time.monotonic()
+                        first = play_start - began
+                if sending:
+                    for pcm in held:
+                        for k in range(0, len(pcm), step):
+                            await self.write_event(AudioChunk(rate=tts.rate, width=2, channels=1, audio=pcm[k : k + step]).event())
+                        sent_seconds += len(pcm) / rate2
+                    held = []
             await self.write_event(AudioStop().event())
+        finally:
+            tts.end_live()
         total = time.monotonic() - began
         _LOGGER.info(
-            "tts %s: %d piece(s), first sound after %.2f s, %.2f s for %.1f s of speech [%s]: %r",
-            KOKORO_SPEAKERS[sid], len(pieces), first or 0.0, total, audio_seconds, "; ".join(notes), text[:120],
+            "tts %s: %d piece(s), starts after %.2f s, all made in %.2f s, %.1f s of speech [%s]: %r",
+            KOKORO_SPEAKERS[sid], len(pieces), first or 0.0, total, sent_seconds, "; ".join(notes), text[:120],
         )
 
     async def finish(self, pcm: bytes) -> None:
@@ -733,7 +789,7 @@ async def main() -> None:
     parser.add_argument("--tts", choices=["on", "off"], default="off", help="also speak, with Kokoro")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
     parser.add_argument("--tts-voice", default="af_heart", help="Kokoro speaker, e.g. af_heart, af_bella, bf_emma")
-    parser.add_argument("--tts-speed", type=float, default=1.1, help="1.0 normal; higher is faster (and cheaper)")
+    parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
     parser.add_argument("--tts-threads", type=int, default=2)
     parser.add_argument("--tts-silence", type=float, default=0.2, help="pause scale inside a sentence")
     parser.add_argument("--tts-lexicon", default="/etc/echo-stt-lexicon.txt", help="extra 'word phonemes' lines")

@@ -88,6 +88,7 @@ jobs:
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "First sentence here. Second one now. A third to finish." --stream --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_tts.py "Hi. I am Bella with a British friend." --speaker af_bella --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_client.py ../jfk.wav --uri tcp://127.0.0.1:10301
           kill %1 || true
           cat ../tts-server.log

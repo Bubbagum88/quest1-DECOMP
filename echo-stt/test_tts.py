@@ -42,7 +42,7 @@ async def main() -> int:
                     return 1
                 break
 
-    voice = SynthesizeVoice(name="kokoro-en", speaker=args.speaker) if args.speaker else None
+    voice = SynthesizeVoice(name=args.speaker) if args.speaker else None
     pcm, rate, first = bytearray(), 24000, None
     start = time.monotonic()
     async with AsyncClient.from_uri(args.uri) as client:
