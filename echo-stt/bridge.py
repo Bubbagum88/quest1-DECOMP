@@ -402,7 +402,7 @@ class Speaker:
             cls.last_live = time.monotonic()
 
     def _key(self, sentence: str, key) -> Path:
-        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{sentence}".encode()).hexdigest()
+        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{Speaker.loudness}|{sentence}".encode()).hexdigest()
         return self.cache_dir / h[:2] / (h + ".pcm")
 
     def cached(self, sentence: str, key) -> bool:
@@ -459,9 +459,12 @@ class Speaker:
             audio = tts.generate(sentence, sid=sid, speed=self.speed)
         return self._pcm(audio.samples, int(audio.sample_rate)), guessed
 
-    @staticmethod
-    def _pcm(samples, rate: int) -> bytes:
-        """Float samples to 16-bit PCM, with the silence at both ends cut (leaving a short natural pause)."""
+    loudness = -16.0  # dBFS RMS every piece is brought to (0: leave as made); set from --tts-loudness
+
+    @classmethod
+    def _pcm(cls, samples, rate: int) -> bytes:
+        """Float samples to 16-bit PCM: silence cut at both ends (leaving a short natural pause), and every
+        piece brought to one loudness, so all voices and sentences play equally loud, peaks kept under clipping."""
         try:
             import numpy as np
 
@@ -469,6 +472,14 @@ class Speaker:
             loud = np.flatnonzero(np.abs(a) > 0.01)
             if loud.size:
                 a = a[max(0, loud[0] - int(0.04 * rate)) : loud[-1] + int(0.12 * rate)]
+            if cls.loudness < 0 and a.size:
+                voiced = a[np.abs(a) > 0.02]  # loudness of the speech, not the pauses
+                rms = float(np.sqrt(np.mean(voiced**2))) if voiced.size else 0.0
+                if rms > 1e-4:
+                    gain = (10 ** (cls.loudness / 20)) / rms
+                    peak = float(np.max(np.abs(a)))
+                    gain = min(gain, 0.97 / peak if peak > 0 else gain, 8.0)
+                    a = a * gain
             return (np.clip(a, -1.0, 1.0) * 32767).astype("<i2").tobytes()
         except ImportError:
             loud = [i for i, x in enumerate(samples) if abs(x) > 0.01]
@@ -964,6 +975,7 @@ async def main() -> None:
     parser.add_argument("--tts-phrases", default="/etc/echo-stt-tts-phrases.txt", help="replies to make ahead at start")
     parser.add_argument("--tts-noise", type=float, default=0.667, help="Piper: pitch/tone variation (0.667 default, 0.8-0.9 livelier)")
     parser.add_argument("--tts-noise-w", type=float, default=0.8, help="Piper: rhythm variation (0.8 default, 0.9-1.0 more natural)")
+    parser.add_argument("--tts-loudness", type=float, default=-16.0, help="bring speech to this loudness, dBFS RMS (0: off)")
     parser.add_argument("--tts-max-chars", type=int, default=300, help="speak at most this much of a reply (0: all)")
     parser.add_argument("--keep-words", default="stop,pause,resume,cancel,next,previous,skip,yes,no,yeah,nope,thanks,help,louder,quieter,mute,unmute,goodnight",
                         help="one-word requests that are passed on; other single words are ignored as noise")
@@ -973,6 +985,7 @@ async def main() -> None:
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
+    Speaker.loudness = args.tts_loudness
     if args.tts_say:  # a timing run for install.sh and CI, without the server or speech-to-text
         args.tts_cache = ""
         hub = TtsHub(args)
