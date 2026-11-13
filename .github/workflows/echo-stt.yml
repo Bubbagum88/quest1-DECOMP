@@ -1,7 +1,7 @@
 name: echo-stt
 
-# whisper.cpp for the N5050's i3-2330M (Sandy Bridge: AVX, but no AVX2/FMA/F16C/BMI2)
-# plus the Wyoming bridge, packed for echo-stt/install.sh.
+# The Echo's speech-to-text bridge (Parakeet via sherpa-onnx), packed for echo-stt/install.sh
+# and tested on an emulated Sandy Bridge CPU (the N5050's i3-2330M: AVX, no AVX2/FMA).
 
 on:
   push:
@@ -13,56 +13,20 @@ on:
 env:
   PYTHON_VERSION: "3.14"   # the laptop's Python (python3 --version); sherpa-onnx wheels are per version
   P110_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2
-  PARAKEET_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2
-  MOONSHINE_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-base-en-quantized-2026-02-27.tar.bz2
-  WHISPER_CPP_REF: d2c6f05a46dacf663e357bcf0ed40f542a72825d
+  JFK_URL: https://raw.githubusercontent.com/ggml-org/whisper.cpp/d2c6f05a46dacf663e357bcf0ed40f542a72825d/samples/jfk.wav
 
 jobs:
   build:
-    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) glibc requires x86-64-v3
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/checkout@v4
-        with:
-          repository: ggml-org/whisper.cpp
-          ref: ${{ env.WHISPER_CPP_REF }}
-          path: whisper.cpp
-
-      - name: Build whisper.cpp (AVX only)
-        working-directory: whisper.cpp
-        run: |
-          gcc --version | head -1
-          # The runner's compiler may default to a newer x86-64 level; pin the N5050's CPU.
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF \
-            -DCMAKE_C_FLAGS="-march=sandybridge -mtune=generic" \
-            -DCMAKE_CXX_FLAGS="-march=sandybridge -mtune=generic" \
-            -DGGML_NATIVE=OFF -DGGML_SSE42=ON -DGGML_AVX=ON \
-            -DGGML_AVX2=OFF -DGGML_BMI2=OFF -DGGML_FMA=OFF -DGGML_F16C=OFF \
-            -DGGML_AVX512=OFF -DGGML_AVX_VNNI=OFF -DGGML_OPENMP=OFF \
-            -DWHISPER_BUILD_TESTS=OFF
-          cmake --build build --target whisper-server whisper-cli -j"$(nproc)"
-
-      - name: Check for instructions the i3-2330M lacks
-        working-directory: whisper.cpp/build/bin
-        run: |
-          bad=0
-          for b in whisper-server whisper-cli; do
-            objdump -d --no-show-raw-insn "$b" > "$b.dis"
-            # FMA, F16C, BMI1/2, AVX2 integer/permute/gather, AVX-512
-            n=$(grep -cP '\s(vfn?m(add|sub)\w*|vcvtph2ps|vcvtps2ph|vpbroadcast\w*|vperm2i128|vpermq|vpermd|vpermps|vinserti128|vextracti128|v?p?gather\w*|pdep|pext|shlx|shrx|sarx|rorx|bzhi|mulx|andn)\s|%zmm|\svp(?!test|erm2f128|ermil)\w+\s.*%ymm' "$b.dis" || true)
-            echo "$b: $n forbidden instructions"
-            [ "$n" -eq 0 ] || { grep -P '\s(vfn?m(add|sub)|vcvtph2ps|vpbroadcast|pdep|shlx)' "$b.dis" | head -5 || true; bad=1; }
-          done
-          exit $bad
 
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Python wheels for the bridge (laptop's Python version)
+      - name: Python wheels for the laptop's Python version
         run: |
-          python --version
           pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
           pip download sherpa-onnx --only-binary=:all: --implementation cp \
             --python-version "$PYTHON_VERSION" \
@@ -74,68 +38,37 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user
           python -m venv venv && venv/bin/pip install -q --no-index --find-links wheels wyoming sherpa-onnx
-          curl -fsSL -o ggml-tiny.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.en.bin
-          curl -fsSL -o moonshine.tar.bz2 "$MOONSHINE_URL"
-          mkdir moonshine && tar -xjf moonshine.tar.bz2 -C moonshine --strip-components=1 && ls -l moonshine
+          curl -fsSL -o jfk.wav "$JFK_URL"
           # jfk.wav with 8 s of silence after it, like a satellite that kept listening
           python - <<'PY'
           import wave
-          w = wave.open("whisper.cpp/samples/jfk.wav"); p = w.getparams(); a = w.readframes(w.getnframes())
+          w = wave.open("jfk.wav"); p = w.getparams(); a = w.readframes(w.getnframes())
           o = wave.open("jfk-long.wav", "wb"); o.setparams(p); o.writeframes(a + b"\0\0" * p.framerate * 8); o.close()
           PY
 
-      - name: Moonshine bridge on an emulated Sandy Bridge CPU
-        run: |
-          # The whole Python process (sherpa-onnx + onnxruntime) under qemu with the N5050's CPU model:
-          # SIGILL here = the wheel uses instructions the i3-2330M lacks.
-          qemu-x86_64 -cpu SandyBridge venv/bin/python echo-stt/bridge.py --engine moonshine \
-            --moonshine-dir moonshine --uri tcp://127.0.0.1:10300 > moonshine.log 2>&1 &
-          for i in $(seq 1 180); do (exec 3<>/dev/tcp/127.0.0.1/10300) 2>/dev/null && break; sleep 1; done
-          cat moonshine.log
-          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav | tee m1.txt
-          venv/bin/python echo-stt/test_client.py jfk-long.wav | tee m2.txt
-          cat moonshine.log
-          grep -qi "country" m1.txt && grep -qi "country" m2.txt
-          kill %1
-
-      # Parakeet 0.6B passed this test in run 12 (101 s under qemu); skipped now to keep CI short.
+      # Parakeet 0.6B (ENGINE=parakeet) passed this test in run 12 (101 s under qemu); not repeated here.
       - name: Parakeet 110M bridge on an emulated Sandy Bridge CPU
         timeout-minutes: 30
         run: |
           curl -fsSL -o p110.tar.bz2 "$P110_URL"
           mkdir p110 && tar -xjf p110.tar.bz2 -C p110 --strip-components=1 && ls -l p110
+          # The whole Python process (sherpa-onnx + onnxruntime) under qemu with the N5050's CPU model:
+          # SIGILL here = the wheel uses instructions the i3-2330M lacks.
           qemu-x86_64 -cpu SandyBridge venv/bin/python echo-stt/bridge.py --engine parakeet110m \
-            --parakeet110m-dir p110 --uri tcp://127.0.0.1:10303 > p110.log 2>&1 &
-          for i in $(seq 1 300); do (exec 3<>/dev/tcp/127.0.0.1/10303) 2>/dev/null && break; sleep 1; done
+            --parakeet110m-dir p110 --uri tcp://127.0.0.1:10300 > p110.log 2>&1 &
+          for i in $(seq 1 300); do (exec 3<>/dev/tcp/127.0.0.1/10300) 2>/dev/null && break; sleep 1; done
           cat p110.log
-          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav --uri tcp://127.0.0.1:10303 | tee q1.txt
-          venv/bin/python echo-stt/test_client.py jfk-long.wav --uri tcp://127.0.0.1:10303 | tee q2.txt
+          venv/bin/python echo-stt/test_client.py jfk.wav | tee q1.txt
+          venv/bin/python echo-stt/test_client.py jfk-long.wav | tee q2.txt
           cat p110.log
           grep -qi "country" q1.txt && grep -qi "country" q2.txt
           kill %1
 
-      - name: whisper.cpp on an emulated Sandy Bridge CPU (fallback engine)
-        run: |
-          B=whisper.cpp/build/bin
-          timeout 900 qemu-x86_64 -cpu SandyBridge "$B/whisper-cli" -m ggml-tiny.en.bin -t 2 -nt -np \
-            -f whisper.cpp/samples/jfk.wav | tee cli.txt
-          grep -qi "country" cli.txt
-          qemu-x86_64 -cpu SandyBridge "$B/whisper-server" -m ggml-tiny.en.bin -l en -t 2 -nt \
-            --host 127.0.0.1 --port 8910 > server.log 2>&1 &
-          for i in $(seq 1 120); do curl -s -o /dev/null 127.0.0.1:8910 && break; sleep 2; done
-          venv/bin/python echo-stt/bridge.py --engine whisper --uri tcp://127.0.0.1:10301 --timeout 600 > bridge.log 2>&1 &
-          sleep 3
-          venv/bin/python echo-stt/test_client.py whisper.cpp/samples/jfk.wav --uri tcp://127.0.0.1:10301 | tee client.txt
-          grep -qi "country" client.txt
-          cat bridge.log
-
       - name: Pack
         run: |
           mkdir -p out/echo-stt
-          cp whisper.cpp/build/bin/whisper-server whisper.cpp/build/bin/whisper-cli out/echo-stt/
-          cp -r echo-stt/bridge.py echo-stt/test_client.py echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels out/echo-stt/
-          cp whisper.cpp/samples/jfk.wav out/echo-stt/
-          chmod +x out/echo-stt/install.sh out/echo-stt/whisper-server out/echo-stt/whisper-cli
+          cp -r echo-stt/bridge.py echo-stt/test_client.py echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels jfk.wav out/echo-stt/
+          chmod +x out/echo-stt/install.sh
           tar -C out -czf echo-stt-${{ github.run_number }}.tar.gz echo-stt
           ls -l echo-stt-*.tar.gz
 

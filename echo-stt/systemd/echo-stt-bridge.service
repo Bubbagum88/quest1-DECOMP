@@ -1,12 +1,13 @@
 [Unit]
-Description=echo-stt: Wyoming speech-to-text for Home Assistant (TCP 10300)
-After=network.target echo-stt-whisper.service
+Description=echo-stt: Wyoming speech-to-text (Parakeet) for Home Assistant (TCP 10300)
+After=network.target
 
 [Service]
 User=echo-stt
 EnvironmentFile=/etc/echo-stt.conf
 ExecStart=/opt/echo-stt/venv/bin/python /opt/echo-stt/bridge.py --uri tcp://0.0.0.0:10300 \
-  --engine ${ENGINE} --language ${LANGUAGE} --threads ${THREADS} --moonshine-dir ${MOONSHINE_DIR} --parakeet-dir ${PARAKEET_DIR} --parakeet110m-dir ${P110_DIR}
+  --engine ${ENGINE} --language ${LANGUAGE} --threads ${THREADS} \
+  --parakeet-dir ${PARAKEET_DIR} --parakeet110m-dir ${P110_DIR}
 Restart=on-failure
 RestartSec=5
 

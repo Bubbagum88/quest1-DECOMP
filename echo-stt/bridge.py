@@ -2,16 +2,12 @@
 """Wyoming speech-to-text server for the Echo Dot, tuned for the N5050 laptop.
 
 Home Assistant talks Wyoming to this bridge (TCP 10300). For each request the
-bridge collects the audio, trims the silence off both ends and hands it to one
-of two engines:
+bridge collects the audio, trims the silence off both ends, transcribes it with
+NVIDIA Parakeet through sherpa-onnx (inside this process), and fixes known
+mishearings before sending the text back:
 
-  moonshine (default)  Moonshine v2 through sherpa-onnx, inside this process.
-  parakeet             Parakeet TDT 0.6B v3 through sherpa-onnx: most accurate, ~1 GB, slower.
-  parakeet110m         Parakeet TDT-CTC 110M through sherpa-onnx: close to it, ~300-400 MB, fast.
-                       Built for short live commands: its cost grows with the
-                       length of the speech, not a fixed 30 s window.
-  whisper              whisper.cpp's whisper-server on 127.0.0.1:8910 (the
-                       previous setup, kept as a fallback).
+  parakeet110m (default)  Parakeet TDT-CTC 110M: fast, ~300-400 MB.
+  parakeet                Parakeet TDT 0.6B v3: most accurate, ~1 GB, slower.
 
 Only one request is transcribed at a time. When a newer request arrives while
 an older one is still waiting its turn, the older one is dropped (it gets an
@@ -21,16 +17,11 @@ wait behind it.
 
 import argparse
 import asyncio
-import io
-import json
 import logging
 import math
 import re
 from difflib import SequenceMatcher, get_close_matches
 import time
-import urllib.request
-import uuid
-import wave
 from array import array
 from functools import partial
 from pathlib import Path
@@ -87,20 +78,10 @@ def trim_silence(
     return samples[first:last].tobytes()
 
 
-def to_wav(pcm: bytes) -> bytes:
-    out = io.BytesIO()
-    with wave.open(out, "wb") as wav_file:
-        wav_file.setframerate(RATE)
-        wav_file.setsampwidth(WIDTH)
-        wav_file.setnchannels(CHANNELS)
-        wav_file.writeframes(pcm)
-    return out.getvalue()
-
-
 # --------------------------------------------------------------------------- corrections
 
 # Known mishearings of smart-speaker phrases, fixed before Home Assistant sees
-# the text. Moonshine takes no hint prompt, so "set a timer" can come out as
+# the text. The speech models take no hint prompt, so "set a timer" can come out as
 # "set up for". Add your own in /etc/echo-stt-fixes.txt, one per line:
 #     wrong words => right words        (a Python regex, case is ignored)
 _NUMBER = r"(?:\d|an? |half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)"
@@ -237,41 +218,8 @@ class Snapper:
 # --------------------------------------------------------------------------- engines
 
 
-class MoonshineEngine:
-    """Moonshine v2 (sherpa-onnx), loaded once and kept in memory."""
-
-    program = "moonshine"
-    description = "Moonshine v2 via sherpa-onnx, on the N5050"
-    url = "https://github.com/moonshine-ai/moonshine"
-
-    def __init__(self, args: argparse.Namespace) -> None:
-        import sherpa_onnx  # imported here so the whisper engine does not need it
-
-        folder = Path(args.moonshine_dir)
-        for name in ("encoder_model.ort", "decoder_model_merged.ort", "tokens.txt"):
-            if not (folder / name).is_file():
-                raise SystemExit(f"Moonshine model file missing: {folder / name}")
-        start = time.monotonic()
-        self.recognizer = sherpa_onnx.OfflineRecognizer.from_moonshine_v2(
-            encoder=str(folder / "encoder_model.ort"),
-            decoder=str(folder / "decoder_model_merged.ort"),
-            tokens=str(folder / "tokens.txt"),
-            num_threads=args.threads,
-        )
-        _LOGGER.info("Moonshine model %s loaded in %.1f s", folder.name, time.monotonic() - start)
-
-    def transcribe(self, pcm: bytes, seconds: float, language: str) -> tuple[str, str]:
-        samples = array("h")
-        samples.frombytes(pcm)
-        floats = [s / 32768.0 for s in samples]
-        stream = self.recognizer.create_stream()
-        stream.accept_waveform(RATE, floats)
-        self.recognizer.decode_stream(stream)
-        return stream.result.text.strip(), ""
-
-
 class ParakeetEngine:
-    """NVIDIA Parakeet TDT 0.6B v3 (int8) via sherpa-onnx: the most accurate local option, heavier than Moonshine."""
+    """NVIDIA Parakeet TDT 0.6B v3 (int8) via sherpa-onnx: the most accurate option here, ~1 GB."""
 
     program = "parakeet"
     description = "Parakeet TDT 0.6B v3 via sherpa-onnx, on the N5050"
@@ -335,66 +283,6 @@ class Parakeet110mEngine:
         stream.accept_waveform(RATE, [s / 32768.0 for s in samples])
         self.recognizer.decode_stream(stream)
         return stream.result.text.strip(), ""
-
-
-class WhisperEngine:
-    """whisper.cpp's whisper-server over HTTP on 127.0.0.1 (the previous setup)."""
-
-    program = "whisper.cpp"
-    description = "whisper.cpp built for the N5050 (AVX only)"
-    url = "https://github.com/ggml-org/whisper.cpp"
-
-    def __init__(self, args: argparse.Namespace) -> None:
-        self.args = args
-
-    @staticmethod
-    def audio_ctx_for(seconds: float, margin: int) -> int:
-        """Encoder context for this much audio (1500 = 30 s, 50 per second).
-
-        Whisper pads every request to 30 s, so a 3 s command costs as much as a
-        30 s one. Shrinking the context to the audio's length (plus a margin,
-        rounded up to a multiple of 64) makes short commands several times faster.
-        """
-        ctx = int(seconds * 50) + margin
-        ctx = ((ctx + 63) // 64) * 64
-        return max(256, min(1500, ctx))
-
-    def transcribe(self, pcm: bytes, seconds: float, language: str) -> tuple[str, str]:
-        args = self.args
-        audio_ctx = 0 if args.full_context else self.audio_ctx_for(seconds, args.ctx_margin)
-        # Temperature fallback: 0.6 = two tries (0.0 and 0.6); 0 = one try.
-        fields = {
-            "response_format": "json",
-            "temperature": "0.0",
-            "temperature_inc": str(args.fallback_step),
-            "language": language,
-            "suppress_nst": "true",  # breaths and room noise are not words
-        }
-        if args.prompt:
-            fields["prompt"] = args.prompt
-        if audio_ctx > 0:
-            fields["audio_ctx"] = str(audio_ctx)
-        boundary = uuid.uuid4().hex
-        body = io.BytesIO()
-        for name, value in fields.items():
-            body.write(
-                f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode()
-            )
-        body.write(
-            f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="audio.wav"\r\n'
-            "Content-Type: audio/wav\r\n\r\n".encode()
-        )
-        body.write(to_wav(pcm))
-        body.write(f"\r\n--{boundary}--\r\n".encode())
-        request = urllib.request.Request(
-            args.whisper_url,
-            data=body.getvalue(),
-            headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=args.timeout) as response:
-            result = json.loads(response.read().decode("utf-8"))
-        return str(result.get("text", "")).strip(), f"ctx {audio_ctx or 'full'}"
 
 
 def build_info(engine, model_name: str, language: str) -> Info:
@@ -530,7 +418,7 @@ class Handler(AsyncEventHandler):
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--uri", default="tcp://0.0.0.0:10300")
-    parser.add_argument("--engine", choices=["moonshine", "parakeet", "parakeet110m", "whisper"], default="moonshine")
+    parser.add_argument("--engine", choices=["parakeet110m", "parakeet"], default="parakeet110m")
     parser.add_argument("--language", default="en")
     parser.add_argument("--model-name", default="", help="name shown in Home Assistant")
     parser.add_argument("--threads", type=int, default=2)
@@ -545,41 +433,19 @@ async def main() -> None:
         help="fuzzy snapping: how close a command start must be to snap, e.g. 0.85 (default 0: off)",
     )
     parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
-    # moonshine
-    parser.add_argument("--moonshine-dir", default="/opt/echo-stt/models/moonshine-base-en")
     # parakeet
     parser.add_argument("--parakeet-dir", default="/opt/echo-stt/models/parakeet-v3")
     parser.add_argument("--parakeet110m-dir", default="/opt/echo-stt/models/parakeet-110m")
-    # whisper
-    parser.add_argument("--whisper-url", default="http://127.0.0.1:8910/inference")
-    parser.add_argument("--timeout", type=float, default=60.0)
-    parser.add_argument("--ctx-margin", type=int, default=128)
-    parser.add_argument("--fallback-step", type=float, default=0.6)
-    parser.add_argument(
-        "--prompt",
-        default=(
-            "Voice commands to a smart speaker. What time is it? Set a timer for five minutes. "
-            "What's the weather? Turn on the kitchen lights. Who are you?"
-        ),
-        help="hint text for Whisper ('' to turn off)",
-    )
-    parser.add_argument("--full-context", action="store_true")
     parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
-    if args.engine == "moonshine":
-        engine = MoonshineEngine(args)
-        model_name = args.model_name or Path(args.moonshine_dir).name
-    elif args.engine == "parakeet":
+    if args.engine == "parakeet":
         engine = ParakeetEngine(args)
         model_name = args.model_name or Path(args.parakeet_dir).name
-    elif args.engine == "parakeet110m":
+    else:
         engine = Parakeet110mEngine(args)
         model_name = args.model_name or Path(args.parakeet110m_dir).name
-    else:
-        engine = WhisperEngine(args)
-        model_name = args.model_name or "base.en"
     info = build_info(engine, model_name, args.language)
     _LOGGER.info("Listening on %s, engine %s (%s)", args.uri, args.engine, model_name)
     server = AsyncServer.from_uri(args.uri)
