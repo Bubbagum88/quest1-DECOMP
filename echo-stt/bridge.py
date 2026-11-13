@@ -340,6 +340,7 @@ class Speaker:
     live requests before the background cache, and the learned speed for the playback buffer."""
 
     lock = threading.Lock()  # the CPU makes one piece at a time, whichever engine
+    newest = 0  # number of the newest reply: an older one still being made stops
     live = 0
     live_lock = threading.Lock()
     last_live = 0.0
@@ -808,10 +809,24 @@ class Handler(AsyncEventHandler):
             return True
         return None
 
+    def cap(self, text: str) -> str:
+        """At most --tts-max-chars of speech, ending at a sentence (a runaway answer would talk for a minute)."""
+        limit = self.args.tts_max_chars
+        if limit <= 0 or len(text) <= limit:
+            return text
+        cut = max(text.rfind(". ", 0, limit), text.rfind("! ", 0, limit), text.rfind("? ", 0, limit))
+        if cut < limit // 3:
+            cut = text.rfind(" ", 0, limit)
+        _LOGGER.info("tts: reply cut from %d to %d characters", len(text), cut + 1)
+        return text[: cut + 1]
+
     async def speak(self, text: str, voice: "Voice", one_block: bool) -> None:
         """Make the text one piece at a time, holding the start back just long enough that the rest
         will be ready before the Echo needs it: it then plays without gaps (a playback buffer)."""
         eng, key = voice.engine, voice.key
+        Speaker.newest += 1
+        mine = Speaker.newest
+        text = self.cap(text)
         pieces = eng.pieces(text)
         began = time.monotonic()
         rate = await asyncio.to_thread(eng.rate, key)
@@ -826,6 +841,9 @@ class Handler(AsyncEventHandler):
         try:
             await self.write_event(AudioStart(rate=rate, width=2, channels=1).event())
             for i, piece in enumerate(pieces):
+                if mine != Speaker.newest:  # a newer question came in: this answer is no longer wanted
+                    notes.append("stopped: newer request")
+                    break
                 pcm, how = await asyncio.to_thread(eng.make, piece, key)
                 notes.append(how)
                 if pcm:
@@ -882,6 +900,11 @@ class Handler(AsyncEventHandler):
         if fixed != text:
             note = (note + ", " if note else "") + f"fixed from {text!r}"
             text = fixed
+        words = re.findall(r"[A-Za-z']+", text)
+        keep = {w.strip().lower() for w in args.keep_words.split(",") if w.strip()}
+        if len(words) == 1 and words[0].lower() not in keep:
+            note = (note + ", " if note else "") + f"ignored one-word {text!r} as noise"
+            text = ""
         extra = f", {note}" if note else ""
         wait = f", waited {waited:.1f} s" if waited >= 0.5 else ""
         _LOGGER.info(
@@ -930,6 +953,9 @@ async def main() -> None:
     parser.add_argument("--tts-cache", default="/var/cache/echo-stt/tts", help="'' for no cache")
     parser.add_argument("--tts-cache-mb", type=float, default=300)
     parser.add_argument("--tts-phrases", default="/etc/echo-stt-tts-phrases.txt", help="replies to make ahead at start")
+    parser.add_argument("--tts-max-chars", type=int, default=300, help="speak at most this much of a reply (0: all)")
+    parser.add_argument("--keep-words", default="stop,pause,resume,cancel,next,previous,skip,yes,no,yeah,nope,thanks,help,louder,quieter,mute,unmute,goodnight",
+                        help="one-word requests that are passed on; other single words are ignored as noise")
     parser.add_argument("--tts-say", default="", help="make this text, print the timing, write --out, and exit")
     parser.add_argument("--out", default="", help="WAV file for --tts-say")
     parser.add_argument("--debug", action="store_true")
