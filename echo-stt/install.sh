@@ -22,11 +22,13 @@ if [ -f /etc/echo-stt.conf ]; then
   OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
-case "${OLD_VOICE:-}" in af_heart|piper_amy|piper_lessac|piper_lessac_high) OLD_VOICE=piper_kristin;; esac   # earlier defaults / voices no longer shipped
-TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_kristin}}"
+case "${OLD_VOICE:-}" in af_*|piper_amy|piper_lessac*|piper_kristin|piper_ljspeech*|piper_kathleen*|piper_ryan|piper_jenny*|piper_alan) OLD_VOICE=piper_hfc_female;; esac   # voices no longer shipped
+TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_hfc_female}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-kristin-medium en_US-hfc_female-medium en_US-ljspeech-high en_US-kathleen-low}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-arctic-medium en_US-libritts_r-medium}"
+OLD_SPEAKERS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_SPEAKERS=//p' /etc/echo-stt.conf || true)"
+PIPER_SPEAKERS="${PIPER_SPEAKERS:-${OLD_SPEAKERS:-arctic=slt,clb,lnh,ljm,eey}}"
 OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
 OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
 TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
@@ -150,11 +152,11 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   done
   chown -R echo-stt:echo-stt "$DEST/models/piper"
   systemctl stop echo-stt-bridge.service 2>/dev/null || true
-  for pv in piper_kristin piper_ljspeech_high; do
+  for pv in piper_hfc_female piper_arctic_slt; do
     echo "== Timing $pv on this CPU"
     sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
       --piper-dir "$DEST/models/piper" --tts-voice "$pv" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" \
-      --tts-noise "$TTS_NOISE" --tts-noise-w "$TTS_NOISE_W" 2>&1 \
+      --tts-noise "$TTS_NOISE" --tts-noise-w "$TTS_NOISE_W" --piper-speakers "$PIPER_SPEAKERS" 2>&1 \
       | grep -E "RTF" | sed 's/^/     /' || echo "   (timing failed)"
   done
 fi
@@ -221,9 +223,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -239,7 +241,7 @@ echo "== Test: transcribing jfk.wav through the bridge"
 sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_client.py" "$DEST/jfk.wav" || {
   echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
 if [ "$TTS" = on ]; then
-  echo "== Test: Kokoro speaking through the bridge"
+  echo "== Test: speaking through the bridge"
   sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_tts.py" "Hewwo! Awexa is weady to talk." --out /tmp/echo-tts-test.wav || {
     echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
 fi
@@ -247,6 +249,6 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_amy is fast; af_heart is Kokoro, nicer but slower)."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_arctic_slt, ...)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"
