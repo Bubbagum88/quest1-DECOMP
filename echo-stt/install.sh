@@ -2,12 +2,30 @@
 # Installs or updates echo-stt on the N5050 (Arch). Run from the unpacked release folder:
 #   sudo ./install.sh                     # Parakeet TDT-CTC 110M (default): fast, ~300-400 MB
 #   sudo ENGINE=parakeet ./install.sh     # Parakeet TDT 0.6B v3: most accurate, ~1 GB, slower
+# Text to speech (Kokoro) is on by default:
+#   KOKORO=auto (default)  downloads the int8 and full models once, times both here, keeps the faster
+#   KOKORO=int8 | fp32     just that one          TTS=off      speech-to-text only
+#   TTS_VOICE=af_heart  TTS_SPEED=1.1  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
+#   PERF_GOVERNOR=0        leave the CPU's power-saving clock alone
 # Safe to run again: it updates the files and restarts the service.
 set -euo pipefail
 
 ENGINE="${ENGINE:-parakeet110m}"
 LANGUAGE="${LANGUAGE:-en}"
 THREADS="${THREADS:-2}"
+# earlier choices of voice and speed stay unless given again
+if [ -f /etc/echo-stt.conf ]; then
+  OLD_VOICE="$(sed -n 's/^TTS_VOICE=//p' /etc/echo-stt.conf)"; OLD_SPEED="$(sed -n 's/^TTS_SPEED=//p' /etc/echo-stt.conf)"
+  OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
+fi
+TTS="${TTS:-${OLD_TTS:-on}}"
+TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-af_heart}}"
+TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.1}}"
+TTS_THREADS="${TTS_THREADS:-2}"
+KOKORO="${KOKORO:-auto}"
+TTSM=https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models
+KOKORO_INT8_URL="$TTSM/kokoro-int8-multi-lang-v1_0.tar.bz2"
+KOKORO_FP32_URL="$TTSM/kokoro-multi-lang-v1_0.tar.bz2"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEST=/opt/echo-stt
 ASR=https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models
@@ -34,7 +52,10 @@ rm -f "$DEST"/models/ggml-*.bin
 echo "== User and folders"
 id echo-stt >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/bin/nologin echo-stt
 install -d "$DEST/models" "$DEST/wheels"
-install -m 644 "$HERE/bridge.py" "$HERE/test_client.py" "$HERE/jfk.wav" "$DEST/"
+install -m 644 "$HERE/bridge.py" "$HERE/tts_text.py" "$HERE/test_client.py" "$HERE/test_tts.py" "$HERE/jfk.wav" "$DEST/"
+[ -f /etc/echo-stt-tts-phrases.txt ] || install -m 644 "$HERE/tts-phrases.txt" /etc/echo-stt-tts-phrases.txt
+[ -f /etc/echo-stt-lexicon.txt ] || printf '%s\n' "# Extra words for Kokoro: word, then its phonemes (Kokoro's phone set), e.g." \
+  "# awexa ə w ˈ ɛ k s ə" > /etc/echo-stt-lexicon.txt
 rm -f "$DEST"/wheels/*.whl
 install -m 644 "$HERE"/wheels/*.whl "$DEST/wheels/"
 
@@ -63,8 +84,9 @@ fetch_model() {   # url, folder name under models/, a file that must be inside
     echo "   unpacking (can take a few minutes on this CPU)"
     tar -xjf "$tmp/model.tar.bz2" -C "$tmp"
     rm -rf "$DEST/models/$2"
-    src="$(ls -d "$tmp"/sherpa-onnx-*/ "$tmp"/*/sherpa-onnx-*/ 2>/dev/null | head -1 || true)"
-    [ -n "$src" ] || { echo "   unexpected archive layout"; ls -R "$tmp" | head; exit 1; }
+    marker="$(ls "$tmp"/*/"$3" "$tmp"/*/*/"$3" 2>/dev/null | head -1 || true)"
+    [ -n "$marker" ] || { echo "   unexpected archive layout"; ls -R "$tmp" | head; exit 1; }
+    src="$(dirname "$marker")"
     mv "$src" "$DEST/models/$2"
     rm -rf "$tmp"
   fi
@@ -85,9 +107,70 @@ else
 fi
 chown -R echo-stt:echo-stt "$DEST"
 
+BENCH_TEXT="Hewwo! I'm Awexa. It's seventy two degrees and sunny, with a light breeze this afternoon."
+bench() {   # model folder -> prints the real-time factor (lower is faster), or 99 if it failed
+  out="$(sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" \
+         --kokoro-dir "$1" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" 2>&1)" || { echo "$out" >&2; echo 99; return; }
+  echo "$out" | sed 's/^/     /' >&2
+  echo "$out" | sed -n 's/.*(RTF \([0-9.]*\)).*/\1/p' | tail -1
+}
+if [ "$TTS" = on ]; then
+  case "$KOKORO" in auto|int8|fp32) ;; *) echo "KOKORO must be auto, int8 or fp32"; exit 1;; esac
+  if [ "$KOKORO" = auto ] && [ -s "$DEST/models/kokoro/voices.bin" ] && [ "${REBENCH:-0}" != 1 ]; then
+    echo "== Kokoro: keeping the model chosen before ($(ls "$DEST/models/kokoro" | grep -o 'model[^ ]*onnx')); REBENCH=1 to time again"
+  else
+    # the bridge holds Parakeet in memory: stop it while Kokoro is timed
+    systemctl stop echo-stt-bridge.service 2>/dev/null || true
+    if [ "$KOKORO" != fp32 ]; then
+      echo "== Kokoro int8 model (about 130 MB download)"
+      fetch_model "$KOKORO_INT8_URL" kokoro-int8 voices.bin
+    fi
+    if [ "$KOKORO" != int8 ]; then
+      echo "== Kokoro full model (about 350 MB download)"
+      fetch_model "$KOKORO_FP32_URL" kokoro-fp32 voices.bin
+    fi
+    chown -R echo-stt:echo-stt "$DEST/models"
+    if [ "$KOKORO" = auto ]; then
+      echo "== Timing both on this CPU (the same sentence; RTF = seconds to make 1 s of speech)"
+      echo "   int8:"; R8="$(bench "$DEST/models/kokoro-int8")"
+      echo "   full:"; R32="$(bench "$DEST/models/kokoro-fp32")"
+      echo "   int8 RTF $R8, full RTF $R32"
+      if awk "BEGIN{exit !($R8 <= $R32)}"; then KEEP=int8; DROP=fp32; else KEEP=fp32; DROP=int8; fi
+      echo "   keeping $KEEP"
+      rm -rf "$DEST/models/kokoro-$DROP"
+    else
+      KEEP="$KOKORO"
+      echo "== Timing Kokoro $KEEP on this CPU"; bench "$DEST/models/kokoro-$KEEP" >/dev/null
+    fi
+    rm -rf "$DEST/models/kokoro"
+    mv "$DEST/models/kokoro-$KEEP" "$DEST/models/kokoro"
+  fi
+  avail_mb=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+  echo "== Memory now: ${avail_mb} MB available (Kokoro adds about 200-400 MB once loaded)"
+fi
+
+if [ "${PERF_GOVERNOR:-1}" != 0 ] && ls /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor >/dev/null 2>&1; then
+  echo "== CPU clock: performance (plugged-in laptop; PERF_GOVERNOR=0 to skip)"
+  cat > /etc/systemd/system/echo-stt-governor.service <<'UNIT'
+[Unit]
+Description=echo-stt: keep the CPU at full clock so replies start without a ramp-up
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do echo performance > "$g"; done'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+  systemctl daemon-reload
+  systemctl enable --now echo-stt-governor.service || echo "   (could not set it; carrying on)"
+fi
+
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\n' \
-  "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" > /etc/echo-stt.conf
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\n' \
+  "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -102,8 +185,15 @@ done
 echo "== Test: transcribing jfk.wav through the bridge"
 sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_client.py" "$DEST/jfk.wav" || {
   echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
+if [ "$TTS" = on ]; then
+  echo "== Test: Kokoro speaking through the bridge"
+  sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_tts.py" "Hewwo! Awexa is weady to talk." --out /tmp/echo-tts-test.wav || {
+    echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
+fi
 
 echo
-echo "Done ($ENGINE). Home Assistant keeps using the same Wyoming entry (192.168.122.1:10300);"
-echo "if it still names the old engine, reload the Wyoming integration."
-echo "Text fixes: /etc/echo-stt-fixes.txt   Logs: journalctl -u echo-stt-bridge -f"
+echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", Kokoro voice $TTS_VOICE at speed $TTS_SPEED"))."
+echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: kokoro, voice kokoro-en, and pick a speaker."
+echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
+echo "Logs: journalctl -u echo-stt-bridge -f"

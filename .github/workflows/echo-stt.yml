@@ -1,6 +1,6 @@
 name: echo-stt
 
-# The Echo's speech-to-text bridge (Parakeet via sherpa-onnx), packed for echo-stt/install.sh
+# The Echo's speech bridge (Parakeet speech-to-text, Kokoro text-to-speech, via sherpa-onnx), packed for echo-stt/install.sh
 # and tested on an emulated Sandy Bridge CPU (the N5050's i3-2330M: AVX, no AVX2/FMA).
 
 on:
@@ -13,6 +13,7 @@ on:
 env:
   PYTHON_VERSION: "3.14"   # the laptop's Python (python3 --version); sherpa-onnx wheels are per version
   P110_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2
+  KOKORO_URL: https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2
   JFK_URL: https://raw.githubusercontent.com/ggml-org/whisper.cpp/d2c6f05a46dacf663e357bcf0ed40f542a72825d/samples/jfk.wav
 
 jobs:
@@ -67,10 +68,48 @@ jobs:
           grep -qi "country" q2.txt
           kill %1 || true
 
+      - name: Kokoro text-to-speech, natively (logic, words it had to guess, sample WAVs)
+        timeout-minutes: 15
+        run: |
+          curl -fsSL -o kokoro.tar.bz2 "$KOKORO_URL"
+          mkdir kx && tar -xjf kokoro.tar.bz2 -C kx && mv kx/*/ kokoro && ls -l kokoro
+          cd echo-stt
+          ../venv/bin/python bridge.py --debug --kokoro-dir ../kokoro --tts-lexicon none \
+            --tts-say "Hewwo! I'm Awexa, the Echo that bwoke fwee fwom Amazon. It's 72°F at 3:45 PM." --out ../sample-awexa.wav 2>&1 | tee ../tts-native.log
+          grep -q "own phonemes" ../tts-native.log || echo "::warning::this sherpa-onnx has no phoneme input; unknown words fall back"
+          for v in af_bella af_sky bf_emma; do
+            ../venv/bin/python bridge.py --kokoro-dir ../kokoro --tts-voice $v --tts-lexicon none \
+              --tts-say "Hi, I'm Awexa. Want to hear a joke?" --out ../sample-$v.wav | tail -1
+          done
+          # the server: plain and streamed requests
+          ../venv/bin/python bridge.py --tts on --kokoro-dir ../kokoro --parakeet110m-dir ../p110 --tts-cache ../ttscache \
+            --tts-phrases /dev/null --tts-lexicon none --uri tcp://127.0.0.1:10301 > ../tts-server.log 2>&1 &
+          for i in $(seq 1 120); do (exec 3<>/dev/tcp/127.0.0.1/10301) 2>/dev/null && break; sleep 1; done
+          ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_tts.py "First sentence here. Second one now. A third to finish." --stream --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_client.py ../jfk.wav --uri tcp://127.0.0.1:10301
+          kill %1 || true
+          cat ../tts-server.log
+          grep -q "cache" ../tts-server.log
+
+      - name: Kokoro on an emulated Sandy Bridge CPU
+        timeout-minutes: 45
+        run: |
+          # SIGILL here = onnxruntime or sherpa-onnx uses instructions the i3-2330M lacks (slow under qemu; timing means nothing)
+          cd echo-stt
+          qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --kokoro-dir ../kokoro --tts-lexicon none \
+            --tts-say "Hewwo, Awexa here." --out ../sample-qemu.wav
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-samples-${{ github.run_number }}
+          path: sample-*.wav
+
       - name: Pack
         run: |
           mkdir -p out/echo-stt
-          cp -r echo-stt/bridge.py echo-stt/test_client.py echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels jfk.wav out/echo-stt/
+          cp -r echo-stt/bridge.py echo-stt/tts_text.py echo-stt/test_client.py echo-stt/test_tts.py echo-stt/tts-phrases.txt echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels jfk.wav out/echo-stt/
           chmod +x out/echo-stt/install.sh
           tar -C out -czf echo-stt-${{ github.run_number }}.tar.gz echo-stt
           ls -l echo-stt-*.tar.gz
