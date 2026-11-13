@@ -264,6 +264,10 @@ class Parakeet110mEngine:
         import sherpa_onnx
 
         folder = Path(args.parakeet110m_dir)
+        if not (folder / "tokens.txt").is_file():   # some archives hold one more folder level
+            inner = [d for d in folder.glob("*/") if (d / "tokens.txt").is_file()]
+            if inner:
+                folder = inner[0]
         model = folder / "model.int8.onnx"
         if not model.is_file():
             model = folder / "model.onnx"
