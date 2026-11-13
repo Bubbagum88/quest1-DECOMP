@@ -69,13 +69,13 @@ jobs:
           grep -qi "country" q2.txt
           kill %1 || true
 
-      - name: Text-to-speech natively (Kokoro and Piper; words it guessed; sample WAVs)
-        timeout-minutes: 20
+      - name: Text-to-speech natively (Kokoro and Piper; voices ranked by pitch; sample WAVs)
+        timeout-minutes: 40
         run: |
           curl -fsSL -o kokoro.tar.bz2 "$KOKORO_URL"
           mkdir kx && tar -xjf kokoro.tar.bz2 -C kx && mv kx/*/ kokoro && ls -l kokoro
           mkdir piper && curl -fsSL -o piper/lexicon-en-us.txt "$TTSM/lexicon-en-us.txt"
-          for v in en_US-hfc_female-medium en_US-arctic-medium en_US-libritts_r-medium; do
+          for v in en_US-hfc_female-medium en_US-libritts_r-medium; do
             curl -fsSL "$TTSM/vits-piper-$v.tar.bz2" | tar -xj -C piper
           done
           ls piper
@@ -83,14 +83,14 @@ jobs:
           T="Hewwo! I'm Awexa, the Echo that bwoke fwee fwom Amazon. It's 72°F at 3:45 PM."
           ../venv/bin/python bridge.py --debug --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro --tts-lexicon none \
             --tts-say "$T" --out ../sample-kokoro-af_heart.wav 2>&1 | tee ../tts-native.log
-          # hfc_female, the five American women of CMU Arctic, and 24 LibriTTS-R speakers to choose from by ear
-          LIB=$(seq -s, 0 23)
-          SPK="arctic=slt,clb,lnh,ljm,eey;libritts_r=$LIB"
-          for v in hfc_female arctic_slt arctic_clb arctic_lnh arctic_ljm arctic_eey $(seq -f "libritts_r_%g" 0 23); do
-            ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_$v --piper-dir ../piper --tts-lexicon none \
-              --piper-speakers "$SPK" --tts-say "Hi! I'm Awexa, your home assistant. It's 72 degrees and sunny." \
-              --out ../sample-piper_$v.wav 2>&1 | grep -E "RTF|Error|error" | tail -1
-          done
+          # every LibriTTS-R voice says the same line; the 16 highest-pitched become the default voice list
+          ../venv/bin/python rank_voices.py --model-dir ../piper/vits-piper-en_US-libritts_r-medium \
+            --lexicon ../piper/lexicon-en-us.txt --top 16 --samples ../samples --list ../piper-speakers.txt
+          cat ../piper-speakers.txt
+          ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper --tts-lexicon none \
+            --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female.wav | tail -1
+          ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper --tts-lexicon none \
+            --tts-pitch 2 --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female-pitch+2.wav | tail -1
           # the server with both engines: plain, cached, streamed, and per-voice requests
           ../venv/bin/python bridge.py --tts on --tts-engines kokoro,piper --kokoro-dir ../kokoro --piper-dir ../piper --tts-voice piper_hfc_female \
             --parakeet110m-dir ../p110 --tts-cache ../ttscache --tts-phrases /dev/null --tts-lexicon none \
@@ -99,13 +99,13 @@ jobs:
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "First sentence here. Second one now. A third to finish." --stream --uri tcp://127.0.0.1:10301
-          ../venv/bin/python test_tts.py "Hi, I am from Piper." --speaker piper_arctic_slt --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_tts.py "Hi, I am from Piper." --speaker piper_hfc_female --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "Hi, I am Bella from Kokoro." --speaker af_bella --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_client.py ../jfk.wav --uri tcp://127.0.0.1:10301
           kill %1 || true
           cat ../tts-server.log
           grep -q "cache" ../tts-server.log
-          grep -q "piper_arctic_slt" ../tts-server.log
+          grep -q "piper_hfc_female" ../tts-server.log
 
       - name: Piper and Kokoro on an emulated Sandy Bridge CPU
         timeout-minutes: 45
@@ -120,11 +120,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: voice-samples-${{ github.run_number }}
-          path: sample-*.wav
+          path: samples/*.wav
 
       - name: Pack
         run: |
           mkdir -p out/echo-stt
+          cp piper-speakers.txt out/echo-stt/ 2>/dev/null || true
           cp -r echo-stt/bridge.py echo-stt/tts_text.py echo-stt/test_client.py echo-stt/test_tts.py echo-stt/tts-phrases.txt echo-stt/install.sh echo-stt/systemd echo-stt/README.md wheels jfk.wav out/echo-stt/
           chmod +x out/echo-stt/install.sh
           tar -C out -czf echo-stt-${{ github.run_number }}.tar.gz echo-stt

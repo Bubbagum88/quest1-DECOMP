@@ -402,7 +402,7 @@ class Speaker:
             cls.last_live = time.monotonic()
 
     def _key(self, sentence: str, key) -> Path:
-        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{Speaker.loudness}|{sentence}".encode()).hexdigest()
+        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{Speaker.loudness}|{Speaker.pitch}|{sentence}".encode()).hexdigest()
         return self.cache_dir / h[:2] / (h + ".pcm")
 
     def cached(self, sentence: str, key) -> bool:
@@ -439,13 +439,16 @@ class Speaker:
         seconds = len(pcm) / (2 * self.rate(key)) if pcm else 0
         return pcm, f"{took:.2f} s for {seconds:.1f} s"
 
+    pitch = 0.0  # semitones up (or down) for every voice; set from --tts-pitch
+
     def _generate(self, sentence: str, key) -> tuple[bytes, list[str]]:
         tts, sid = self._engine_for(key)
         so = self.sherpa
         guessed: list[str] = []
+        shift = 2 ** (Speaker.pitch / 12)  # made this much slower, then played this much faster: same pace, higher voice
         try:
             gc = so.GenerationConfig()
-            gc.sid, gc.speed, gc.silence_scale = sid, self.speed, self.silence
+            gc.sid, gc.speed, gc.silence_scale = sid, self.speed / shift, self.silence
             text = sentence
             if self.use_phonemes:
                 ipa, guessed = self.phon.phonemes(sentence)
@@ -456,8 +459,17 @@ class Speaker:
                 text = " ".join(w if self.phon.known(re.sub(r"[^\w']", "", w)) else w.replace("w", "r") for w in sentence.split())
             audio = tts.generate(text, gc)
         except (AttributeError, TypeError):
-            audio = tts.generate(sentence, sid=sid, speed=self.speed)
-        return self._pcm(audio.samples, int(audio.sample_rate)), guessed
+            audio = tts.generate(sentence, sid=sid, speed=self.speed / shift)
+        samples = audio.samples
+        if shift != 1.0:
+            try:
+                import numpy as np
+
+                a = np.asarray(samples, dtype=np.float32)
+                samples = np.interp(np.arange(0, len(a) - 1, shift), np.arange(len(a)), a).astype(np.float32)
+            except ImportError:
+                pass
+        return self._pcm(samples, int(audio.sample_rate)), guessed
 
     loudness = -16.0  # dBFS RMS every piece is brought to (0: leave as made); set from --tts-loudness
 
@@ -985,7 +997,7 @@ async def main() -> None:
     parser.add_argument("--tts-engines", default="kokoro,piper", help="which engines to load: kokoro, piper or both")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
     parser.add_argument("--piper-dir", default="/opt/echo-stt/models/piper")
-    parser.add_argument("--piper-speakers", default="arctic=slt,clb,lnh,ljm,eey",
+    parser.add_argument("--piper-speakers", default="",
                         help="speakers offered from many-speaker Piper models, e.g. 'arctic=slt,clb;libritts_r=12,40'")
     parser.add_argument("--tts-voice", default="piper_hfc_female", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
     parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
@@ -997,6 +1009,7 @@ async def main() -> None:
     parser.add_argument("--tts-phrases", default="/etc/echo-stt-tts-phrases.txt", help="replies to make ahead at start")
     parser.add_argument("--tts-noise", type=float, default=0.667, help="Piper: pitch/tone variation (0.667 default, 0.8-0.9 livelier)")
     parser.add_argument("--tts-noise-w", type=float, default=0.8, help="Piper: rhythm variation (0.8 default, 0.9-1.0 more natural)")
+    parser.add_argument("--tts-pitch", type=float, default=0.0, help="raise (or lower, negative) every voice by this many semitones")
     parser.add_argument("--tts-loudness", type=float, default=-16.0, help="bring speech to this loudness, dBFS RMS (0: off)")
     parser.add_argument("--tts-max-chars", type=int, default=300, help="speak at most this much of a reply (0: all)")
     parser.add_argument("--keep-words", default="stop,pause,resume,cancel,next,previous,skip,yes,no,yeah,nope,thanks,help,louder,quieter,mute,unmute,goodnight",
@@ -1008,6 +1021,7 @@ async def main() -> None:
 
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
     Speaker.loudness = args.tts_loudness
+    Speaker.pitch = args.tts_pitch
     if args.tts_say:  # a timing run for install.sh and CI, without the server or speech-to-text
         args.tts_cache = ""
         hub = TtsHub(args)
