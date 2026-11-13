@@ -506,7 +506,10 @@ async def main() -> None:
     parser.add_argument("--fixes", default="/etc/echo-stt-fixes.txt", help="extra 'wrong => right' corrections")
     parser.add_argument("--phrases", default="/etc/echo-stt-phrases.txt", help="extra command starts and [names]")
     parser.add_argument(
-        "--fuzzy", type=float, default=0.85, help="how close a command start must be to snap (0 turns snapping off)"
+        "--fuzzy",
+        type=float,
+        default=0.0,
+        help="fuzzy snapping: how close a command start must be to snap, e.g. 0.85 (default 0: off)",
     )
     parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
     # moonshine
