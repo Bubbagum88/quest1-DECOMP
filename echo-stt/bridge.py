@@ -402,7 +402,7 @@ class Speaker:
             cls.last_live = time.monotonic()
 
     def _key(self, sentence: str, key) -> Path:
-        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{sentence}".encode()).hexdigest()
+        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{sentence}".encode()).hexdigest()
         return self.cache_dir / h[:2] / (h + ".pcm")
 
     def cached(self, sentence: str, key) -> bool:
@@ -544,11 +544,15 @@ class PiperTts(Speaker):
         lexicon = self.root / "lexicon-en-us.txt"
         if not lexicon.is_file():
             raise SystemExit(f"Piper lexicon missing: {lexicon}")
+        self.noise, self.noise_w = args.tts_noise, args.tts_noise_w
+        self.load_lock = threading.Lock()  # one voice loads once, even when asked from two threads
         self.folders = {}
         for d in sorted(self.root.glob("vits-piper-*/")):
             onnx = next((p for p in d.glob("*.onnx")), None)
-            if onnx and (d / "tokens.txt").is_file():
-                self.folders["piper_" + d.name.split("-")[3]] = (d, onnx, d.name.split("-")[2])
+            parts = d.name.split("-")  # vits-piper-en_US-lessac-high
+            if onnx and (d / "tokens.txt").is_file() and len(parts) >= 5:
+                name = "piper_" + parts[3] + ("" if parts[4] == "medium" else "_" + parts[4])
+                self.folders[name] = (d, onnx, parts[2])
         if not self.folders:
             raise SystemExit(f"no Piper voices in {self.root}")
         self.loaded: dict = {}  # name -> OfflineTts, most recent last
@@ -557,12 +561,16 @@ class PiperTts(Speaker):
 
     def voices(self) -> list[Voice]:
         return [
-            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper, fast)",
+            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper{', smoother, slower' if name.endswith('_high') else ', fast'})",
                   lang.replace("_", "-"))
             for name, (_, _, lang) in self.folders.items()
         ]
 
     def _engine_for(self, key):
+        with self.load_lock:
+            return self._engine_locked(key)
+
+    def _engine_locked(self, key):
         if key in self.loaded:
             self.loaded[key] = self.loaded.pop(key)
             return self.loaded[key], 0
@@ -571,7 +579,8 @@ class PiperTts(Speaker):
         start = time.monotonic()
         tts = so.OfflineTts(so.OfflineTtsConfig(
             model=so.OfflineTtsModelConfig(
-                vits=so.OfflineTtsVitsModelConfig(model=str(onnx), tokens=str(folder / "tokens.txt"), lexicon=""),
+                vits=so.OfflineTtsVitsModelConfig(model=str(onnx), tokens=str(folder / "tokens.txt"), lexicon="",
+                                                  noise_scale=self.noise, noise_scale_w=self.noise_w),
                 num_threads=self.threads, provider="cpu"),
             max_num_sentences=1))
         self.loaded[key] = tts
@@ -953,6 +962,8 @@ async def main() -> None:
     parser.add_argument("--tts-cache", default="/var/cache/echo-stt/tts", help="'' for no cache")
     parser.add_argument("--tts-cache-mb", type=float, default=300)
     parser.add_argument("--tts-phrases", default="/etc/echo-stt-tts-phrases.txt", help="replies to make ahead at start")
+    parser.add_argument("--tts-noise", type=float, default=0.667, help="Piper: pitch/tone variation (0.667 default, 0.8-0.9 livelier)")
+    parser.add_argument("--tts-noise-w", type=float, default=0.8, help="Piper: rhythm variation (0.8 default, 0.9-1.0 more natural)")
     parser.add_argument("--tts-max-chars", type=int, default=300, help="speak at most this much of a reply (0: all)")
     parser.add_argument("--keep-words", default="stop,pause,resume,cancel,next,previous,skip,yes,no,yeah,nope,thanks,help,louder,quieter,mute,unmute,goodnight",
                         help="one-word requests that are passed on; other single words are ignored as noise")
