@@ -104,3 +104,25 @@ What has hands but can't clap? Say 'what's the answer' when you give up!
 It's A clock!
 The more you take, the more you leave behind. What am I? Say 'what's the answer' when you give up!
 It's Footsteps!
+# Home Assistant's own common replies
+Done.
+Sorry, I couldn't understand that.
+Sorry, I am not aware of any device called that.
+Turned on the lights.
+Turned off the lights.
+Turned on the light.
+Turned off the light.
+Timer cancelled.
+Timer paused.
+Timer resumed.
+No timers are running.
+Okay.
+Timer set for 2 minutes.
+Timer set for 3 minutes.
+Timer set for 5 minutes.
+Timer set for 10 minutes.
+Timer set for 15 minutes.
+Timer set for 20 minutes.
+Timer set for 30 minutes.
+Timer set for 1 minute.
+Timer set for 30 seconds.
