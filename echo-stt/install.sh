@@ -28,6 +28,14 @@ TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_hfc_female}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
 PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-libritts_r-medium}"
+# Raw Piper voices from Hugging Face (x.onnx + x.onnx.json), added as voice NAME: "name=URL-of-onnx ...".
+# Your own finds go in PIPER_EXTRA the same way; a name left out of both lists is removed.
+CHAR_VOICES="kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx
+wheatley=https://huggingface.co/davet2001/wheatley1/resolve/main/wheatley1.onnx
+pda=https://huggingface.co/Aquaaa123/piper-tts-pda-subnautica/resolve/main/pda.onnx"
+OLD_EXTRA="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_EXTRA=//p' /etc/echo-stt.conf || true)"
+PIPER_EXTRA="${PIPER_EXTRA:-${OLD_EXTRA:-}}"
+CUSTOM_VOICES="$CHAR_VOICES $PIPER_EXTRA"
 OLD_SPEAKERS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_SPEAKERS=//p' /etc/echo-stt.conf || true)"
 case "$OLD_SPEAKERS" in *arctic*) OLD_SPEAKERS="";; esac   # Arctic is no longer shipped
 # the build measured every LibriTTS-R voice's pitch and listed the highest (piper-speakers.txt)
@@ -74,7 +82,7 @@ rm -f "$DEST"/models/ggml-*.bin
 echo "== User and folders"
 id echo-stt >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/bin/nologin echo-stt
 install -d "$DEST/models" "$DEST/wheels"
-install -m 644 "$HERE/bridge.py" "$HERE/tts_text.py" "$HERE/test_client.py" "$HERE/test_tts.py" "$HERE/jfk.wav" "$DEST/"
+install -m 644 "$HERE/bridge.py" "$HERE/tts_text.py" "$HERE/test_client.py" "$HERE/test_tts.py" "$HERE/piper_import.py" "$HERE/jfk.wav" "$DEST/"
 if [ -f /etc/echo-stt-tts-phrases.txt ]; then   # add the new shipped lines, keep yours
   grep -vxF -f /etc/echo-stt-tts-phrases.txt "$HERE/tts-phrases.txt" >> /etc/echo-stt-tts-phrases.txt || true
 else
@@ -145,10 +153,21 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   if [ ! -s "$DEST/models/piper/lexicon-en-us.txt" ]; then
     curl -fsSL --retry 3 -o "$DEST/models/piper/lexicon-en-us.txt" "$TTSM/lexicon-en-us.txt"
   fi
+  KEEP_NAMES=" $PIPER_VOICES "
+  for cv in $CUSTOM_VOICES; do KEEP_NAMES="$KEEP_NAMES en_US-${cv%%=*}-medium "; done
   for d in "$DEST"/models/piper/vits-piper-*/; do   # voices dropped from the list go
     [ -d "$d" ] || continue
     n="$(basename "$d")"; n="${n#vits-piper-}"
-    case " $PIPER_VOICES " in *" $n "*) ;; *) echo "   removing voice $n"; rm -rf "$d";; esac
+    case "$KEEP_NAMES" in *" $n "*) ;; *) echo "   removing voice $n"; rm -rf "$d";; esac
+  done
+  for cv in $CUSTOM_VOICES; do
+    name="${cv%%=*}"; url="${cv#*=}"; dir="$DEST/models/piper/vits-piper-en_US-$name-medium"
+    if [ ! -s "$dir/tokens.txt" ]; then
+      echo "== Piper voice $name (from $url)"
+      install -d "$dir"
+      if curl -fL --retry 3 -o "$dir/$name.onnx" "$url" && curl -fsSL --retry 3 -o "$dir/$name.onnx.json" "$url.json" \
+         && python3 "$HERE/piper_import.py" "$dir"; then :; else echo "   could not add $name (skipped)"; rm -rf "$dir"; fi
+    fi
   done
   for v in $PIPER_VOICES; do
     if [ ! -s "$DEST/models/piper/vits-piper-$v/tokens.txt" ]; then
@@ -229,9 +248,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -255,6 +274,6 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_kronk, piper_wheatley, piper_pda, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"
