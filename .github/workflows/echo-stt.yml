@@ -30,7 +30,7 @@ jobs:
       - name: Python wheels for the laptop's Python version
         run: |
           pip download "wyoming>=1.5" --no-deps --only-binary=:all: -d wheels
-          pip download sherpa-onnx --only-binary=:all: --implementation cp \
+          pip download sherpa-onnx numpy --only-binary=:all: --implementation cp \
             --python-version "$PYTHON_VERSION" \
             --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64 --platform manylinux_2_28_x86_64 \
             -d wheels
@@ -39,7 +39,7 @@ jobs:
       - name: Test files
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-user
-          python -m venv venv && venv/bin/pip install -q --no-index --find-links wheels wyoming sherpa-onnx
+          python -m venv venv && venv/bin/pip install -q --no-index --find-links wheels wyoming sherpa-onnx numpy
           curl -fsSL -o jfk.wav "$JFK_URL"
           # jfk.wav with 8 s of silence after it, like a satellite that kept listening
           python - <<'PY'
@@ -112,7 +112,7 @@ jobs:
         run: |
           # SIGILL here = onnxruntime or sherpa-onnx uses instructions the i3-2330M lacks (slow under qemu; timing means nothing)
           cd echo-stt
-          qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper \
+          qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper --tts-pitch 1 \
             --tts-lexicon none --tts-say "Hewwo, Awexa here." --out ../sample-qemu-piper.wav
           qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro \
             --tts-lexicon none --tts-say "Hewwo, Awexa here." --out ../sample-qemu-kokoro.wav

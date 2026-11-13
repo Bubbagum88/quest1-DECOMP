@@ -99,7 +99,7 @@ if ! "$DEST/venv/bin/python" -c 'import sys' 2>/dev/null \
   rm -rf "$DEST/venv"
   python3 -m venv "$DEST/venv"
 fi
-"$DEST/venv/bin/pip" install --quiet --no-index --find-links "$DEST/wheels" --upgrade wyoming sherpa-onnx
+"$DEST/venv/bin/pip" install --quiet --no-index --find-links "$DEST/wheels" --upgrade wyoming sherpa-onnx numpy
 echo "== Checking sherpa-onnx loads on this CPU (a crash here = wrong build)"
 "$DEST/venv/bin/python" -c 'import sherpa_onnx; print("   sherpa-onnx", getattr(sherpa_onnx, "__version__", "?"), "OK")'
 
