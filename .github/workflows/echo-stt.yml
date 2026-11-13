@@ -75,7 +75,7 @@ jobs:
           curl -fsSL -o kokoro.tar.bz2 "$KOKORO_URL"
           mkdir kx && tar -xjf kokoro.tar.bz2 -C kx && mv kx/*/ kokoro && ls -l kokoro
           mkdir piper && curl -fsSL -o piper/lexicon-en-us.txt "$TTSM/lexicon-en-us.txt"
-          for v in en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium en_US-lessac-high; do
+          for v in en_US-kristin-medium en_US-hfc_female-medium en_US-ryan-medium en_US-ljspeech-high; do
             curl -fsSL "$TTSM/vits-piper-$v.tar.bz2" | tar -xj -C piper
           done
           ls piper
@@ -83,9 +83,9 @@ jobs:
           T="Hewwo! I'm Awexa, the Echo that bwoke fwee fwom Amazon. It's 72°F at 3:45 PM."
           ../venv/bin/python bridge.py --debug --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro --tts-lexicon none \
             --tts-say "$T" --out ../sample-kokoro-af_heart.wav 2>&1 | tee ../tts-native.log
-          ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_amy --piper-dir ../piper --tts-lexicon none \
-            --tts-noise 0.85 --tts-noise-w 0.95 --tts-say "$T" --out ../sample-piper_amy-lively.wav | tail -1
-          for v in amy lessac hfc_female ryan jenny_dioco alan lessac_high; do
+          ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_kristin --piper-dir ../piper --tts-lexicon none \
+            --tts-noise 0.85 --tts-noise-w 0.95 --tts-say "$T" --out ../sample-piper_kristin-lively.wav | tail -1
+          for v in kristin hfc_female ryan ljspeech_high; do
             ../venv/bin/python bridge.py --debug --tts-engines piper --tts-voice piper_$v --piper-dir ../piper --tts-lexicon none \
               --tts-say "$T" --out ../sample-piper_$v.wav 2>&1 | grep -E "RTF|guessed|Error|error" | tail -3
           done
@@ -97,20 +97,20 @@ jobs:
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "Hewwo! Awexa is weady. Number two. And three." --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "First sentence here. Second one now. A third to finish." --stream --uri tcp://127.0.0.1:10301
-          ../venv/bin/python test_tts.py "Hi, I am Jenny from Piper." --speaker piper_jenny_dioco --uri tcp://127.0.0.1:10301
+          ../venv/bin/python test_tts.py "Hi, I am Ryan from Piper." --speaker piper_ryan --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_tts.py "Hi, I am Bella from Kokoro." --speaker af_bella --uri tcp://127.0.0.1:10301
           ../venv/bin/python test_client.py ../jfk.wav --uri tcp://127.0.0.1:10301
           kill %1 || true
           cat ../tts-server.log
           grep -q "cache" ../tts-server.log
-          grep -q "piper_jenny_dioco" ../tts-server.log
+          grep -q "piper_ryan" ../tts-server.log
 
       - name: Piper and Kokoro on an emulated Sandy Bridge CPU
         timeout-minutes: 45
         run: |
           # SIGILL here = onnxruntime or sherpa-onnx uses instructions the i3-2330M lacks (slow under qemu; timing means nothing)
           cd echo-stt
-          qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_amy --piper-dir ../piper \
+          qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_kristin --piper-dir ../piper \
             --tts-lexicon none --tts-say "Hewwo, Awexa here." --out ../sample-qemu-piper.wav
           qemu-x86_64 -cpu SandyBridge ../venv/bin/python bridge.py --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro \
             --tts-lexicon none --tts-say "Hewwo, Awexa here." --out ../sample-qemu-kokoro.wav

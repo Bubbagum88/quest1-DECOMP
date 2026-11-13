@@ -22,11 +22,11 @@ if [ -f /etc/echo-stt.conf ]; then
   OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
-[ "${OLD_VOICE:-}" = af_heart ] && OLD_VOICE=piper_amy   # v17-v19's default; v20 starts on the fast engine
-TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_amy}}"
+case "${OLD_VOICE:-}" in af_heart|piper_amy|piper_lessac|piper_lessac_high) OLD_VOICE=piper_kristin;; esac   # earlier defaults / voices no longer shipped
+TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_kristin}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium en_US-lessac-high}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-kristin-medium en_US-hfc_female-medium en_US-ryan-medium en_US-ljspeech-high}"
 OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
 OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
 TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
@@ -137,6 +137,11 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   if [ ! -s "$DEST/models/piper/lexicon-en-us.txt" ]; then
     curl -fsSL --retry 3 -o "$DEST/models/piper/lexicon-en-us.txt" "$TTSM/lexicon-en-us.txt"
   fi
+  for d in "$DEST"/models/piper/vits-piper-*/; do   # voices dropped from the list go
+    [ -d "$d" ] || continue
+    n="$(basename "$d")"; n="${n#vits-piper-}"
+    case " $PIPER_VOICES " in *" $n "*) ;; *) echo "   removing voice $n"; rm -rf "$d";; esac
+  done
   for v in $PIPER_VOICES; do
     if [ ! -s "$DEST/models/piper/vits-piper-$v/tokens.txt" ]; then
       echo "== Piper voice $v (about 65 MB)"
@@ -145,7 +150,7 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   done
   chown -R echo-stt:echo-stt "$DEST/models/piper"
   systemctl stop echo-stt-bridge.service 2>/dev/null || true
-  for pv in piper_amy piper_lessac_high; do
+  for pv in piper_kristin piper_ljspeech_high; do
     echo "== Timing $pv on this CPU"
     sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
       --piper-dir "$DEST/models/piper" --tts-voice "$pv" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" \
