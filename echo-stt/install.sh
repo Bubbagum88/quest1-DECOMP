@@ -9,6 +9,7 @@
 #   KOKORO=int8 | fp32     just that one          TTS=off      speech-to-text only
 #   TTS_VOICE=af_heart  TTS_SPEED=1.1  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
 #   TTS_NOISE=0.8 TTS_NOISE_W=0.9   Piper's liveliness (pitch, rhythm); defaults 0.667 and 0.8
+#   TTS_PITCH=2           raise every voice by 2 semitones (same speed); PIPER_SPEAKERS="libritts_r=12,40" to choose voices
 #   PERF_GOVERNOR=0        leave the CPU's power-saving clock alone
 # Safe to run again: it updates the files and restarts the service.
 set -euo pipefail
@@ -26,9 +27,14 @@ case "${OLD_VOICE:-}" in af_*|piper_amy|piper_lessac*|piper_kristin|piper_ljspee
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_hfc_female}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-arctic-medium en_US-libritts_r-medium}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-libritts_r-medium}"
 OLD_SPEAKERS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_SPEAKERS=//p' /etc/echo-stt.conf || true)"
-PIPER_SPEAKERS="${PIPER_SPEAKERS:-${OLD_SPEAKERS:-arctic=slt,clb,lnh,ljm,eey}}"
+case "$OLD_SPEAKERS" in *arctic*) OLD_SPEAKERS="";; esac   # Arctic is no longer shipped
+# the build measured every LibriTTS-R voice's pitch and listed the highest (piper-speakers.txt)
+HIGH="$(cat "$(dirname "$0")/piper-speakers.txt" 2>/dev/null || true)"
+PIPER_SPEAKERS="${PIPER_SPEAKERS:-${OLD_SPEAKERS:-$HIGH}}"
+OLD_PITCH="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_PITCH=//p' /etc/echo-stt.conf || true)"
+TTS_PITCH="${TTS_PITCH:-${OLD_PITCH:-0}}"
 OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
 OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
 TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
@@ -152,7 +158,7 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   done
   chown -R echo-stt:echo-stt "$DEST/models/piper"
   systemctl stop echo-stt-bridge.service 2>/dev/null || true
-  for pv in piper_hfc_female piper_arctic_slt; do
+  for pv in piper_hfc_female; do
     echo "== Timing $pv on this CPU"
     sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
       --piper-dir "$DEST/models/piper" --tts-voice "$pv" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" \
@@ -223,9 +229,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -249,6 +255,6 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_arctic_slt, ...)."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"
