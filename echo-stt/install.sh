@@ -26,7 +26,7 @@ case "${OLD_VOICE:-}" in af_heart|piper_amy|piper_lessac|piper_lessac_high) OLD_
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_kristin}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-kristin-medium en_US-hfc_female-medium en_US-ryan-medium en_US-ljspeech-high}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-kristin-medium en_US-hfc_female-medium en_US-ljspeech-high en_US-kathleen-low}"
 OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
 OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
 TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
