@@ -63,7 +63,7 @@ fetch_model() {   # url, folder name under models/, a file that must be inside
     echo "   unpacking (can take a few minutes on this CPU)"
     tar -xjf "$tmp/model.tar.bz2" -C "$tmp"
     rm -rf "$DEST/models/$2"
-    src="$(ls -d "$tmp"/sherpa-onnx-*/ "$tmp"/*/sherpa-onnx-*/ 2>/dev/null | head -1)"
+    src="$(ls -d "$tmp"/sherpa-onnx-*/ "$tmp"/*/sherpa-onnx-*/ 2>/dev/null | head -1 || true)"
     [ -n "$src" ] || { echo "   unexpected archive layout"; ls -R "$tmp" | head; exit 1; }
     mv "$src" "$DEST/models/$2"
     rm -rf "$tmp"
