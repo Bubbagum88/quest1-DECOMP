@@ -2,7 +2,9 @@
 # Installs or updates echo-stt on the N5050 (Arch). Run from the unpacked release folder:
 #   sudo ./install.sh                     # Parakeet TDT-CTC 110M (default): fast, ~300-400 MB
 #   sudo ENGINE=parakeet ./install.sh     # Parakeet TDT 0.6B v3: most accurate, ~1 GB, slower
-# Text to speech (Kokoro) is on by default:
+# Text to speech is on by default, with two engines Home Assistant can pick voices from:
+#   Piper (fast, plainer: amy, lessac, hfc_female, ryan, jenny_dioco, alan) and Kokoro (natural, slow here)
+#   TTS_ENGINES=piper | kokoro | kokoro,piper (default)
 #   KOKORO=auto (default)  downloads the int8 and full models once, times both here, keeps the faster
 #   KOKORO=int8 | fp32     just that one          TTS=off      speech-to-text only
 #   TTS_VOICE=af_heart  TTS_SPEED=1.1  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
@@ -19,7 +21,11 @@ if [ -f /etc/echo-stt.conf ]; then
   OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
-TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-af_heart}}"
+[ "${OLD_VOICE:-}" = af_heart ] && OLD_VOICE=piper_amy   # v17-v19's default; v20 starts on the fast engine
+TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_amy}}"
+OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
+TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
+PIPER_VOICES="${PIPER_VOICES:-en_US-amy-medium en_US-lessac-medium en_US-hfc_female-medium en_US-ryan-medium en_GB-jenny_dioco-medium en_GB-alan-medium}"
 [ "${OLD_SPEED:-}" = 1.1 ] && OLD_SPEED=1.2   # v17's default; v19 is a little faster
 TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.2}}"
 OLD_THREADS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_THREADS=//p' /etc/echo-stt.conf || true)"
@@ -116,12 +122,31 @@ chown -R echo-stt:echo-stt "$DEST"
 
 BENCH_TEXT="Hewwo! I'm Awexa. It's seventy two degrees and sunny, with a light breeze this afternoon."
 bench() {   # model folder -> prints the real-time factor (lower is faster), or 99 if it failed
-  out="$(sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" \
+  out="$(sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines kokoro --tts-voice af_heart \
          --kokoro-dir "$1" --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" 2>&1)" || { echo "$out" >&2; echo 99; return; }
   echo "$out" | sed 's/^/     /' >&2
   echo "$out" | sed -n 's/.*(RTF \([0-9.]*\)).*/\1/p' | tail -1
 }
-if [ "$TTS" = on ]; then
+if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
+  install -d "$DEST/models/piper"
+  if [ ! -s "$DEST/models/piper/lexicon-en-us.txt" ]; then
+    curl -fsSL --retry 3 -o "$DEST/models/piper/lexicon-en-us.txt" "$TTSM/lexicon-en-us.txt"
+  fi
+  for v in $PIPER_VOICES; do
+    if [ ! -s "$DEST/models/piper/vits-piper-$v/tokens.txt" ]; then
+      echo "== Piper voice $v (about 65 MB)"
+      fetch_model "$TTSM/vits-piper-$v.tar.bz2" "piper/vits-piper-$v" tokens.txt
+    fi
+  done
+  chown -R echo-stt:echo-stt "$DEST/models/piper"
+  echo "== Timing Piper (amy) on this CPU"
+  systemctl stop echo-stt-bridge.service 2>/dev/null || true
+  sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/bridge.py" --tts-say "$BENCH_TEXT" --tts-engines piper \
+    --piper-dir "$DEST/models/piper" --tts-voice piper_amy --tts-speed "$TTS_SPEED" --tts-threads "$TTS_THREADS" 2>&1 \
+    | grep -E "RTF|warm-up|for [0-9.]+ s:" | sed 's/^/     /' || echo "   (Piper timing failed; see above)"
+fi
+
+if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",kokoro,"* ]]; then
   case "$KOKORO" in auto|int8|fp32) ;; *) echo "KOKORO must be auto, int8 or fp32"; exit 1;; esac
   if [ "$KOKORO" = auto ] && [ -s "$DEST/models/kokoro/voices.bin" ] && [ "${REBENCH:-0}" != 1 ]; then
     echo "== Kokoro: keeping the model chosen before ($(ls "$DEST/models/kokoro" | grep -o 'model[^ ]*onnx')); REBENCH=1 to time again"
@@ -183,9 +208,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -207,8 +232,8 @@ if [ "$TTS" = on ]; then
 fi
 
 echo
-echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", Kokoro voice $TTS_VOICE at speed $TTS_SPEED"))."
+echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: kokoro, and pick a voice (af_heart, af_bella, bf_emma, ...)."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_amy is fast; af_heart is Kokoro, nicer but slower)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"

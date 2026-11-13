@@ -105,7 +105,7 @@ _NUMBER = r"(?:\d|an? |half|one|two|three|four|five|six|seven|eight|nine|ten|ele
 DEFAULT_FIXES = [
     # leftovers of the wake word and filler at the start ("So, tell me a joke", "Alexa, ...") keep a command
     # from matching Home Assistant's sentences, which then hands it to the AI agent
-    (r"^\W*(?:(?:so|um+|uh+|er+|hmm+|okay|ok|hey|well|oh|and|brian|alexa|awexa|alexis|echo)\b[\s,.!?-]*)+(?=\w)", ""),
+    (r"^\W*(?:(?:so|um+|uh+|er+|hmm+|okay|ok|hey|well|oh|brian|alexa|awexa|alexis|echo)\b[\s,.!?-]*)+(?=\w)", ""),
     (r"[\s,]+please\W*$", ""),
     (r"\bwhats\b", "what's"),
     (r"^(?:set|said|sit|sat|send) (?:up|a time|at time|up a|a tie|uh|of|it) (?:for|to) (?=" + _NUMBER + ")", "set a timer for "),
@@ -328,43 +328,33 @@ def find_model_folder(folder: Path, marker: str) -> Path:
     return folder
 
 
-class KokoroTts:
-    """Kokoro-82M through sherpa-onnx, one sentence at a time, with a cache of what it has said."""
+class Voice:
+    """One voice Home Assistant can pick: which engine makes it and how."""
 
-    def __init__(self, args: argparse.Namespace) -> None:
+    def __init__(self, name: str, engine, key, description: str, language: str) -> None:
+        self.name, self.engine, self.key, self.description, self.language = name, engine, key, description, language
+
+
+class Speaker:
+    """What Kokoro and Piper share: the text pipeline, the cache, one sentence at a time across both,
+    live requests before the background cache, and the learned speed for the playback buffer."""
+
+    lock = threading.Lock()  # the CPU makes one piece at a time, whichever engine
+    live = 0
+    live_lock = threading.Lock()
+    last_live = 0.0
+
+    def __init__(self, args: argparse.Namespace, label: str) -> None:
         import sherpa_onnx
         import tts_text
 
         self.sherpa = sherpa_onnx
         self.text = tts_text
-        folder = find_model_folder(Path(args.kokoro_dir), "voices.bin")
-        model = next((folder / m for m in ("model.int8.onnx", "model.onnx") if (folder / m).is_file()), None)
-        lexicon = folder / "lexicon-us-en.txt"
-        for path in (model, folder / "voices.bin", folder / "tokens.txt", lexicon):
-            if path is None or not path.is_file():
-                raise SystemExit(f"Kokoro model file missing in {folder}: {path}")
-        self.variant = "int8" if model.name == "model.int8.onnx" else "fp32"
-        start = time.monotonic()
-        config = sherpa_onnx.OfflineTtsConfig(
-            model=sherpa_onnx.OfflineTtsModelConfig(
-                kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(
-                    model=str(model), voices=str(folder / "voices.bin"), tokens=str(folder / "tokens.txt"), lexicon=str(lexicon)
-                ),
-                num_threads=args.tts_threads,
-                provider="cpu",
-            ),
-            max_num_sentences=1,
-        )
-        self.tts = sherpa_onnx.OfflineTts(config)
-        self.rate = int(self.tts.sample_rate)
-        self.phon = tts_text.Phonemizer([str(lexicon)], extra=args.tts_lexicon)
-        try:
-            self.use_phonemes = hasattr(sherpa_onnx.GenerationConfig(), "phoneme_codepoints")
-        except AttributeError:
-            self.use_phonemes = False
+        self.label = label
         self.speed = args.tts_speed
         self.silence = args.tts_silence
-        self.default_sid = KOKORO_SPEAKERS.index(args.tts_voice) if args.tts_voice in KOKORO_SPEAKERS else 3
+        self.threads = args.tts_threads
+        self.sec_per_char = 0.15
         self.cache_dir = Path(args.tts_cache) if args.tts_cache else None
         self.cache_bytes = int(args.tts_cache_mb * 1024 * 1024)
         if self.cache_dir:
@@ -373,65 +363,65 @@ class KokoroTts:
             except OSError as err:
                 _LOGGER.warning("tts cache off: %s", err)
                 self.cache_dir = None
-        self.lock = threading.Lock()  # one sentence at a time across all requests
-        self.live = 0  # live requests now: the background cache-making waits for them
-        self.live_lock = threading.Lock()
-        self.last_live = 0.0
-        self.sec_per_char = 0.15  # seconds of making per character, learned as it goes (playback buffer)
-        _LOGGER.info(
-            "Kokoro %s loaded in %.1f s: %d Hz, voice %s, speed %.2f, %s, %d threads",
-            self.variant, time.monotonic() - start, self.rate, KOKORO_SPEAKERS[self.default_sid], self.speed,
-            "own phonemes" if self.use_phonemes else "sherpa's lexicon (unknown words dropped)", args.tts_threads,
-        )
+        try:
+            self.use_phonemes = hasattr(sherpa_onnx.GenerationConfig(), "phoneme_codepoints")
+        except AttributeError:
+            self.use_phonemes = False
 
-    def sid_for(self, voice) -> int:
-        """Home Assistant picks a speaker as the voice's name (one voice per speaker), or as a speaker."""
-        for name in ((voice.name, voice.speaker) if voice else ()):
-            if name and name in KOKORO_SPEAKERS:
-                return KOKORO_SPEAKERS.index(name)
-        return self.default_sid
+    # ---- what each engine provides
+    def rate(self, key) -> int: ...
+    def _engine_for(self, key): ...  # (OfflineTts, sid)
+    variant = ""
 
+    # ---- shared
     def pieces(self, text: str) -> list[str]:
-        """Sentences, with very short ones joined to the next: each piece costs over a second however short."""
+        """Sentences; very short ones joined to the next (each piece has a fixed cost); a long first
+        piece cut at its first comma so the voice starts sooner."""
         out: list[str] = []
         for p in self.text.sentences(self.text.prepare(text)):
             if out and (len(out[-1].split()) < 4 or len(p.split()) < 3) and len(out[-1]) + len(p) < 140:
                 out[-1] = out[-1] + " " + p
             else:
                 out.append(p)
+        if out and len(out[0]) > 70:
+            cut = out[0].find(", ", 20, 70)
+            if cut > 0:
+                out[0:1] = [out[0][: cut + 1], out[0][cut + 2 :]]
         return out
 
-    def begin_live(self) -> None:
-        with self.live_lock:
-            self.live += 1
+    @classmethod
+    def begin_live(cls) -> None:
+        with cls.live_lock:
+            cls.live += 1
 
-    def end_live(self) -> None:
-        with self.live_lock:
-            self.live -= 1
-            self.last_live = time.monotonic()
+    @classmethod
+    def end_live(cls) -> None:
+        with cls.live_lock:
+            cls.live -= 1
+            cls.last_live = time.monotonic()
 
-    def estimate(self, piece: str, sid: int) -> float:
-        """Seconds it will take to make this piece (0 when it is cached)."""
-        if self.cache_dir and self._key(piece, sid).is_file():
-            return 0.0
-        return len(piece) * self.sec_per_char
-
-    def _key(self, sentence: str, sid: int) -> Path:
-        h = hashlib.sha1(f"{self.variant}|{sid}|{self.speed}|{self.silence}|{sentence}".encode()).hexdigest()
+    def _key(self, sentence: str, key) -> Path:
+        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{sentence}".encode()).hexdigest()
         return self.cache_dir / h[:2] / (h + ".pcm")
 
-    def make(self, sentence: str, sid: int) -> tuple[bytes, str]:
-        """16-bit PCM for one sentence, and how it was got (cache / made in N s)."""
-        path = self._key(sentence, sid) if self.cache_dir else None
+    def cached(self, sentence: str, key) -> bool:
+        return bool(self.cache_dir) and self._key(sentence, key).is_file()
+
+    def estimate(self, piece: str, key) -> float:
+        return 0.0 if self.cached(piece, key) else len(piece) * self.sec_per_char
+
+    def make(self, sentence: str, key) -> tuple[bytes, str]:
+        """16-bit PCM for one piece, and how it was got (cache / made in N s)."""
+        path = self._key(sentence, key) if self.cache_dir else None
         if path and path.is_file():
             try:
                 os.utime(path)
                 return path.read_bytes(), "cache"
             except OSError:
                 pass
-        with self.lock:
+        with Speaker.lock:
             start = time.monotonic()
-            pcm, guessed = self._generate(sentence, sid)
+            pcm, guessed = self._generate(sentence, key)
             took = time.monotonic() - start
         if sentence:
             self.sec_per_char = 0.7 * self.sec_per_char + 0.3 * (took / len(sentence))
@@ -445,10 +435,11 @@ class KokoroTts:
                 tmp.replace(path)
             except OSError as err:
                 _LOGGER.debug("tts cache write failed: %s", err)
-        seconds = len(pcm) / (2 * self.rate) if pcm else 0
+        seconds = len(pcm) / (2 * self.rate(key)) if pcm else 0
         return pcm, f"{took:.2f} s for {seconds:.1f} s"
 
-    def _generate(self, sentence: str, sid: int) -> tuple[bytes, list[str]]:
+    def _generate(self, sentence: str, key) -> tuple[bytes, list[str]]:
+        tts, sid = self._engine_for(key)
         so = self.sherpa
         guessed: list[str] = []
         try:
@@ -462,14 +453,14 @@ class KokoroTts:
                 gc.phoneme_codepoints = [[ord(c) for c in ipa]]
             else:  # old sherpa-onnx: swap words its lexicon lacks for the nearest known ones
                 text = " ".join(w if self.phon.known(re.sub(r"[^\w']", "", w)) else w.replace("w", "r") for w in sentence.split())
-            audio = self.tts.generate(text, gc)
+            audio = tts.generate(text, gc)
         except (AttributeError, TypeError):
-            audio = self.tts.generate(sentence, sid=sid, speed=self.speed)
-        return self._pcm(audio.samples), guessed
+            audio = tts.generate(sentence, sid=sid, speed=self.speed)
+        return self._pcm(audio.samples, int(audio.sample_rate)), guessed
 
-    def _pcm(self, samples) -> bytes:
+    @staticmethod
+    def _pcm(samples, rate: int) -> bytes:
         """Float samples to 16-bit PCM, with the silence at both ends cut (leaving a short natural pause)."""
-        rate = self.rate
         try:
             import numpy as np
 
@@ -494,35 +485,179 @@ class KokoroTts:
             total -= p.stat().st_size
             p.unlink(missing_ok=True)
 
-    def warm(self, phrases_path: str) -> None:
-        """At start, in a low-priority thread: one tiny sentence (the first one is slow), then the phrases file."""
-        try:
-            os.setpriority(os.PRIO_PROCESS, threading.get_native_id(), 15)
-        except (AttributeError, OSError):
-            pass
+
+class KokoroTts(Speaker):
+    """Kokoro-82M: the most natural voices, about twice slower than real time on the N5050."""
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        super().__init__(args, "kokoro")
+        so = self.sherpa
+        folder = find_model_folder(Path(args.kokoro_dir), "voices.bin")
+        model = next((folder / m for m in ("model.int8.onnx", "model.onnx") if (folder / m).is_file()), None)
+        lexicon = folder / "lexicon-us-en.txt"
+        for path in (model, folder / "voices.bin", folder / "tokens.txt", lexicon):
+            if path is None or not path.is_file():
+                raise SystemExit(f"Kokoro model file missing in {folder}: {path}")
+        self.variant = "int8" if model.name == "model.int8.onnx" else "fp32"
         start = time.monotonic()
-        self._generate("Hi.", self.default_sid)
-        _LOGGER.info("tts warm-up %.1f s", time.monotonic() - start)
-        try:
-            lines = [l.strip() for l in open(phrases_path, encoding="utf-8") if l.strip() and not l.startswith("#")]
-        except OSError:
-            return
-        made = 0
-        start = time.monotonic()
-        for line in lines:
-            for piece in self.pieces(line):
-                if self.cache_dir and not self._key(piece, self.default_sid).is_file():
-                    # never hold up Awexa: wait while she is busy, and a few seconds after
-                    while self.live > 0 or time.monotonic() - self.last_live < 5:
-                        time.sleep(0.5)
-                    self.make(piece, self.default_sid)
-                    made += 1
-        if made:
-            _LOGGER.info("tts cache: %d phrases made ahead in %.0f s", made, time.monotonic() - start)
-        self.prune_cache()
+        config = so.OfflineTtsConfig(
+            model=so.OfflineTtsModelConfig(
+                kokoro=so.OfflineTtsKokoroModelConfig(
+                    model=str(model), voices=str(folder / "voices.bin"), tokens=str(folder / "tokens.txt"), lexicon=str(lexicon)
+                ),
+                num_threads=self.threads,
+                provider="cpu",
+            ),
+            max_num_sentences=1,
+        )
+        self.tts = so.OfflineTts(config)
+        self._rate = int(self.tts.sample_rate)
+        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon)
+        _LOGGER.info("Kokoro %s loaded in %.1f s (%s)", self.variant, time.monotonic() - start,
+                     "own phonemes" if self.use_phonemes else "sherpa's lexicon: unknown words dropped")
+
+    def voices(self) -> list[Voice]:
+        return [
+            Voice(n, self, i, ("American " if n[0] == "a" else "British ") + ("woman " if n[1] == "f" else "man ") + n[3:].title() + " (Kokoro)",
+                  "en-US" if n[0] == "a" else "en-GB")
+            for i, n in enumerate(KOKORO_SPEAKERS)
+        ]
+
+    def rate(self, key) -> int:
+        return self._rate
+
+    def _engine_for(self, key):
+        return self.tts, key
 
 
-def build_info(engine, model_name: str, language: str, tts: "KokoroTts | None" = None) -> Info:
+class PiperTts(Speaker):
+    """Piper (VITS) voices: plainer but several times faster than real time on the N5050. Each voice is
+    its own model, loaded the first time it is asked for; the two most recent stay in memory."""
+
+    KEEP = 2
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        super().__init__(args, "piper")
+        self.variant = "medium"
+        self.root = Path(args.piper_dir)
+        lexicon = self.root / "lexicon-en-us.txt"
+        if not lexicon.is_file():
+            raise SystemExit(f"Piper lexicon missing: {lexicon}")
+        self.folders = {}
+        for d in sorted(self.root.glob("vits-piper-*/")):
+            onnx = next((p for p in d.glob("*.onnx")), None)
+            if onnx and (d / "tokens.txt").is_file():
+                self.folders["piper_" + d.name.split("-")[3]] = (d, onnx, d.name.split("-")[2])
+        if not self.folders:
+            raise SystemExit(f"no Piper voices in {self.root}")
+        self.loaded: dict = {}  # name -> OfflineTts, most recent last
+        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, style="espeak")
+        _LOGGER.info("Piper: %d voices (%s)", len(self.folders), ", ".join(self.folders))
+
+    def voices(self) -> list[Voice]:
+        return [
+            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper, fast)",
+                  lang.replace("_", "-"))
+            for name, (_, _, lang) in self.folders.items()
+        ]
+
+    def _engine_for(self, key):
+        if key in self.loaded:
+            self.loaded[key] = self.loaded.pop(key)
+            return self.loaded[key], 0
+        folder, onnx, _ = self.folders[key]
+        so = self.sherpa
+        start = time.monotonic()
+        tts = so.OfflineTts(so.OfflineTtsConfig(
+            model=so.OfflineTtsModelConfig(
+                vits=so.OfflineTtsVitsModelConfig(model=str(onnx), tokens=str(folder / "tokens.txt"), lexicon=""),
+                num_threads=self.threads, provider="cpu"),
+            max_num_sentences=1))
+        self.loaded[key] = tts
+        while len(self.loaded) > self.KEEP:
+            self.loaded.pop(next(iter(self.loaded)))
+        _LOGGER.info("Piper voice %s loaded in %.1f s", key, time.monotonic() - start)
+        return tts, 0
+
+    def rate(self, key) -> int:
+        return int(self._engine_for(key)[0].sample_rate)
+
+
+class TtsHub:
+    """All the voices, by the name Home Assistant uses, and the background cache-making."""
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        self.engines = []
+        engines = [e.strip() for e in args.tts_engines.split(",") if e.strip()]
+        for name in engines:
+            try:
+                self.engines.append(KokoroTts(args) if name == "kokoro" else PiperTts(args))
+            except SystemExit as err:
+                _LOGGER.warning("tts engine %s not available: %s", name, err)
+        if not self.engines:
+            raise SystemExit("no text-to-speech engine could be loaded")
+        self.voices = {v.name: v for e in self.engines for v in e.voices()}
+        self.default = self.voices.get(args.tts_voice) or next(iter(self.voices.values()))
+        self.state = Path(args.tts_cache) / "last-voice" if args.tts_cache else None
+        self.last = self.default
+        if self.state and self.state.is_file():
+            self.last = self.voices.get(self.state.read_text().strip(), self.default)
+        self.phrases = args.tts_phrases
+        _LOGGER.info("tts: %d voices; default %s, last used %s, speed %.2f, %d threads",
+                     len(self.voices), self.default.name, self.last.name, args.tts_speed, args.tts_threads)
+
+    def voice_for(self, wanted) -> Voice:
+        for name in ((wanted.name, wanted.speaker) if wanted else ()):
+            if name and name in self.voices:
+                v = self.voices[name]
+                break
+        else:
+            v = self.default
+        if v is not self.last:
+            self.last = v
+            try:
+                if self.state:
+                    self.state.write_text(v.name)
+            except OSError:
+                pass
+        return v
+
+    def warm(self) -> None:
+        """Background: one tiny sentence per engine (the first is slow), then the phrases file in whichever
+        voice Home Assistant last used, whenever the speaker has been quiet for a while; again if it changes."""
+        for e in self.engines:
+            v = next(v for v in self.voices.values() if v.engine is e)
+            start = time.monotonic()
+            with Speaker.lock:
+                e._generate("Hi.", v.key)
+            _LOGGER.info("tts %s warm-up %.1f s", e.label, time.monotonic() - start)
+        done_for = None
+        while True:
+            v = self.last
+            if v is not done_for:
+                try:
+                    lines = [l.strip() for l in open(self.phrases, encoding="utf-8") if l.strip() and not l.startswith("#")]
+                except OSError:
+                    lines = []
+                made, start = 0, time.monotonic()
+                for line in lines:
+                    for piece in v.engine.pieces(line):
+                        if v is not self.last:
+                            break
+                        if v.engine.cache_dir and not v.engine.cached(piece, v.key):
+                            while Speaker.live > 0 or time.monotonic() - Speaker.last_live < 5:
+                                time.sleep(0.5)
+                            v.engine.make(piece, v.key)
+                            made += 1
+                if v is self.last:
+                    done_for = v
+                    if made:
+                        _LOGGER.info("tts cache: %d phrases made ahead for %s in %.0f s", made, v.name, time.monotonic() - start)
+                    v.engine.prune_cache()
+            time.sleep(10)
+
+
+def build_info(engine, model_name: str, language: str, tts: "TtsHub | None" = None) -> Info:
     attribution = Attribution(name=engine.program, url=engine.url)
     return Info(
         asr=[
@@ -547,21 +682,21 @@ def build_info(engine, model_name: str, language: str, tts: "KokoroTts | None" =
         tts=(
             [
                 TtsProgram(
-                    name="kokoro",
-                    description=f"Kokoro-82M ({tts.variant}) via sherpa-onnx, on the N5050",
-                    attribution=Attribution(name="hexgrad", url="https://huggingface.co/hexgrad/Kokoro-82M"),
+                    name="echo-tts",
+                    description="Kokoro and Piper via sherpa-onnx, on the N5050",
+                    attribution=Attribution(name="hexgrad / rhasspy", url="https://github.com/k2-fsa/sherpa-onnx"),
                     installed=True,
-                    version="17",
+                    version="20",
                     voices=[
                         TtsVoice(
-                            name=n,
-                            description=("American " if n[0] == "a" else "British ") + ("woman " if n[1] == "f" else "man ") + n[3:].title(),
-                            attribution=Attribution(name="hexgrad", url="https://huggingface.co/hexgrad/Kokoro-82M"),
+                            name=v.name,
+                            description=v.description,
+                            attribution=Attribution(name=v.engine.label, url="https://github.com/k2-fsa/sherpa-onnx"),
                             installed=True,
                             version="1.0",
-                            languages=["en-US" if n[0] == "a" else "en-GB", "en"],
+                            languages=[v.language, "en"],
                         )
-                        for n in KOKORO_SPEAKERS
+                        for v in tts.voices.values()
                     ],
                     supports_synthesize_streaming=True,
                 )
@@ -650,14 +785,13 @@ class Handler(AsyncEventHandler):
             if self.streaming:
                 return True  # sent alongside a stream for older clients; the stream carries the text
             syn = Synthesize.from_event(event)
-            sid = self.tts.sid_for(syn.voice)
-            await self.speak(syn.text, sid, one_block=True)
+            await self.speak(syn.text, self.tts.voice_for(syn.voice), one_block=True)
             return True
         if SynthesizeStart.is_type(event.type):
             start = SynthesizeStart.from_event(event)
             self.streaming = True
             self.stream_text = ""
-            self.stream_sid = self.tts.sid_for(start.voice)
+            self.stream_sid = self.tts.voice_for(start.voice)
             self.stream_started = time.monotonic()
             self.stream_stats = [0, 0.0]
             return True
@@ -674,48 +808,46 @@ class Handler(AsyncEventHandler):
             return True
         return None
 
-    async def speak(self, text: str, sid: int, one_block: bool) -> None:
+    async def speak(self, text: str, voice: "Voice", one_block: bool) -> None:
         """Make the text one piece at a time, holding the start back just long enough that the rest
         will be ready before the Echo needs it: it then plays without gaps (a playback buffer)."""
-        tts = self.tts
-        pieces = tts.pieces(text)
+        eng, key = voice.engine, voice.key
+        pieces = eng.pieces(text)
         began = time.monotonic()
-        rate2 = 2 * tts.rate
-        held: list[bytes] = []  # made, not sent yet
+        rate = await asyncio.to_thread(eng.rate, key)
+        rate2 = 2 * rate
+        held: list[bytes] = []
         sending = False
-        play_start = 0.0  # when the Echo started playing what we sent
         sent_seconds = 0.0
         notes = []
         first = None
         step = 4096
-        tts.begin_live()
+        Speaker.begin_live()
         try:
-            await self.write_event(AudioStart(rate=tts.rate, width=2, channels=1).event())
+            await self.write_event(AudioStart(rate=rate, width=2, channels=1).event())
             for i, piece in enumerate(pieces):
-                pcm, how = await asyncio.to_thread(tts.make, piece, sid)
+                pcm, how = await asyncio.to_thread(eng.make, piece, key)
                 notes.append(how)
                 if pcm:
                     held.append(pcm)
                 if not sending:
                     held_seconds = sum(len(p) for p in held) / rate2
-                    still_to_make = sum(tts.estimate(p, sid) for p in pieces[i + 1 :])
+                    still_to_make = sum(eng.estimate(p, key) for p in pieces[i + 1 :])
                     if held_seconds >= still_to_make + 0.3 or i == len(pieces) - 1:
                         sending = True
-                        play_start = time.monotonic()
-                        first = play_start - began
+                        first = time.monotonic() - began
                 if sending:
                     for pcm in held:
                         for k in range(0, len(pcm), step):
-                            await self.write_event(AudioChunk(rate=tts.rate, width=2, channels=1, audio=pcm[k : k + step]).event())
+                            await self.write_event(AudioChunk(rate=rate, width=2, channels=1, audio=pcm[k : k + step]).event())
                         sent_seconds += len(pcm) / rate2
                     held = []
             await self.write_event(AudioStop().event())
         finally:
-            tts.end_live()
-        total = time.monotonic() - began
+            Speaker.end_live()
         _LOGGER.info(
             "tts %s: %d piece(s), starts after %.2f s, all made in %.2f s, %.1f s of speech [%s]: %r",
-            KOKORO_SPEAKERS[sid], len(pieces), first or 0.0, total, sent_seconds, "; ".join(notes), text[:120],
+            voice.name, len(pieces), first or 0.0, time.monotonic() - began, sent_seconds, "; ".join(notes), text[:120],
         )
 
     async def finish(self, pcm: bytes) -> None:
@@ -786,9 +918,11 @@ async def main() -> None:
     parser.add_argument("--parakeet-dir", default="/opt/echo-stt/models/parakeet-v3")
     parser.add_argument("--parakeet110m-dir", default="/opt/echo-stt/models/parakeet-110m")
     # text to speech
-    parser.add_argument("--tts", choices=["on", "off"], default="off", help="also speak, with Kokoro")
+    parser.add_argument("--tts", choices=["on", "off"], default="off", help="also speak")
+    parser.add_argument("--tts-engines", default="kokoro,piper", help="which engines to load: kokoro, piper or both")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
-    parser.add_argument("--tts-voice", default="af_heart", help="Kokoro speaker, e.g. af_heart, af_bella, bf_emma")
+    parser.add_argument("--piper-dir", default="/opt/echo-stt/models/piper")
+    parser.add_argument("--tts-voice", default="piper_amy", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
     parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
     parser.add_argument("--tts-threads", type=int, default=2)
     parser.add_argument("--tts-silence", type=float, default=0.2, help="pause scale inside a sentence")
@@ -804,26 +938,28 @@ async def main() -> None:
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.INFO)
     if args.tts_say:  # a timing run for install.sh and CI, without the server or speech-to-text
         args.tts_cache = ""
-        tts = KokoroTts(args)
+        hub = TtsHub(args)
+        v = hub.default
         warm = time.monotonic()
-        tts._generate("Hi.", tts.default_sid)  # the first sentence pays a one-time setup cost
-        print(f"  warm-up {time.monotonic() - warm:.2f} s")
+        v.engine._generate("Hi.", v.key)  # the first piece pays a one-time setup cost
+        print(f"  {v.name}: warm-up {time.monotonic() - warm:.2f} s")
         start = time.monotonic()
         pcm = b""
-        for piece in tts.pieces(args.tts_say):
-            part, how = tts.make(piece, tts.default_sid)
+        for piece in v.engine.pieces(args.tts_say):
+            part, how = v.engine.make(piece, v.key)
             pcm += part
             print(f"  {how}: {piece}")
         took = time.monotonic() - start
-        seconds = len(pcm) / (2 * tts.rate)
-        print(f"TTS {tts.variant}: {took:.2f} s for {seconds:.2f} s of speech (RTF {took / max(seconds, 0.01):.2f})")
+        rate = v.engine.rate(v.key)
+        seconds = len(pcm) / (2 * rate)
+        print(f"TTS {v.name}: {took:.2f} s for {seconds:.2f} s of speech (RTF {took / max(seconds, 0.01):.2f})")
         if args.out:
             import wave
 
             with wave.open(args.out, "wb") as w:
                 w.setnchannels(1)
                 w.setsampwidth(2)
-                w.setframerate(tts.rate)
+                w.setframerate(rate)
                 w.writeframes(pcm)
         raise SystemExit(0 if seconds > 0.3 else 1)
 
@@ -837,8 +973,8 @@ async def main() -> None:
     if args.tts == "on":
         if TtsProgram is None:
             raise SystemExit("this wyoming package has no text-to-speech events; update it")
-        tts = KokoroTts(args)
-        threading.Thread(target=tts.warm, args=(args.tts_phrases,), daemon=True).start()
+        tts = TtsHub(args)
+        threading.Thread(target=tts.warm, daemon=True).start()
     info = build_info(engine, model_name, args.language, tts)
     _LOGGER.info("Listening on %s, engine %s (%s)", args.uri, args.engine, model_name)
     server = AsyncServer.from_uri(args.uri)

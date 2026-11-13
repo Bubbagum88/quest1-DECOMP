@@ -209,16 +209,31 @@ BUILTIN = {
 }
 
 
+# Kokoro's phone set (misaki) writes diphthongs as one capital letter; Piper's (espeak IPA) spells them out
+_TO_ESPEAK = {"A": "eɪ", "I": "aɪ", "O": "oʊ", "W": "aʊ", "Y": "ɔɪ", "ʧ": "tʃ", "ʤ": "dʒ", "ᵊ": "ə", "Q": "əʊ"}
+
+
+def to_espeak(phones: str) -> str:
+    return "".join(_TO_ESPEAK.get(c, c) for c in phones)
+
+
 class Phonemizer:
-    def __init__(self, lexicon_paths: list[str], extra: str | None = None) -> None:
-        self.lex: dict[str, str] = dict(BUILTIN)
+    """style "misaki" for Kokoro (its lexicon-us-en.txt), "espeak" for Piper (lexicon-en-us.txt, "word || phones")."""
+
+    def __init__(self, lexicon_paths: list[str], extra: str | None = None, style: str = "misaki") -> None:
+        self.style = style
+        self.lex: dict[str, str] = {k: (to_espeak(v) if style == "espeak" else v) for k, v in BUILTIN.items()}
         for path in lexicon_paths + ([extra] if extra else []):
             try:
                 with open(path, encoding="utf-8") as f:
                     for line in f:
                         if line.startswith("#"):
                             continue
-                        word, _, phones = line.rstrip("\n").partition(" ")
+                        line = line.rstrip("\n")
+                        if " || " in line:
+                            word, _, phones = line.partition(" || ")
+                        else:
+                            word, _, phones = line.partition(" ")
                         if word and phones and " " not in word.strip():
                             self.lex[word.lower()] = phones.replace(" ", "")
             except FileNotFoundError:
@@ -278,7 +293,8 @@ class Phonemizer:
             a, b = w[:k], w[k:]
             if a in self.lex and b in self.lex and len(b) >= 3:
                 return self.lex[a] + self.lex[b], "compound"
-        return _letters(w), "letters"
+        guess = _letters(w)
+        return (to_espeak(guess) if self.style == "espeak" else guess), "letters"
 
     def _word_no_lisp(self, w: str) -> str | None:
         for end, fn in (("s", self._plural), ("ing", lambda p: p + "ɪŋ"), ("ed", self._past), ("d", self._past), ("y", lambda p: p + "i")):
