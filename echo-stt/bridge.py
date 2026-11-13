@@ -965,7 +965,7 @@ async def main() -> None:
     parser.add_argument("--tts-engines", default="kokoro,piper", help="which engines to load: kokoro, piper or both")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
     parser.add_argument("--piper-dir", default="/opt/echo-stt/models/piper")
-    parser.add_argument("--tts-voice", default="piper_amy", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
+    parser.add_argument("--tts-voice", default="piper_kristin", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
     parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
     parser.add_argument("--tts-threads", type=int, default=2)
     parser.add_argument("--tts-silence", type=float, default=0.2, help="pause scale inside a sentence")
