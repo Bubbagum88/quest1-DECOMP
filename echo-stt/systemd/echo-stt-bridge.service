@@ -6,7 +6,7 @@ After=network.target echo-stt-whisper.service
 User=echo-stt
 EnvironmentFile=/etc/echo-stt.conf
 ExecStart=/opt/echo-stt/venv/bin/python /opt/echo-stt/bridge.py --uri tcp://0.0.0.0:10300 \
-  --engine ${ENGINE} --language ${LANGUAGE} --threads ${THREADS} --moonshine-dir ${MOONSHINE_DIR}
+  --engine ${ENGINE} --language ${LANGUAGE} --threads ${THREADS} --moonshine-dir ${MOONSHINE_DIR} --parakeet-dir ${PARAKEET_DIR}
 Restart=on-failure
 RestartSec=5
 

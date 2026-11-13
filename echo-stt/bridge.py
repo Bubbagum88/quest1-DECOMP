@@ -6,6 +6,7 @@ bridge collects the audio, trims the silence off both ends and hands it to one
 of two engines:
 
   moonshine (default)  Moonshine v2 through sherpa-onnx, inside this process.
+  parakeet             Parakeet TDT 0.6B v3 through sherpa-onnx: more accurate, ~1 GB, slower.
                        Built for short live commands: its cost grows with the
                        length of the speech, not a fixed 30 s window.
   whisper              whisper.cpp's whisper-server on 127.0.0.1:8910 (the
@@ -268,6 +269,41 @@ class MoonshineEngine:
         return stream.result.text.strip(), ""
 
 
+class ParakeetEngine:
+    """NVIDIA Parakeet TDT 0.6B v3 (int8) via sherpa-onnx: the most accurate local option, heavier than Moonshine."""
+
+    program = "parakeet"
+    description = "Parakeet TDT 0.6B v3 via sherpa-onnx, on the N5050"
+    url = "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        import sherpa_onnx
+
+        folder = Path(args.parakeet_dir)
+        names = ("encoder.int8.onnx", "decoder.int8.onnx", "joiner.int8.onnx", "tokens.txt")
+        for name in names:
+            if not (folder / name).is_file():
+                raise SystemExit(f"Parakeet model file missing: {folder / name}")
+        start = time.monotonic()
+        self.recognizer = sherpa_onnx.OfflineRecognizer.from_transducer(
+            encoder=str(folder / names[0]),
+            decoder=str(folder / names[1]),
+            joiner=str(folder / names[2]),
+            tokens=str(folder / names[3]),
+            num_threads=args.threads,
+            model_type="nemo_transducer",
+        )
+        _LOGGER.info("Parakeet model %s loaded in %.1f s", folder.name, time.monotonic() - start)
+
+    def transcribe(self, pcm: bytes, seconds: float, language: str) -> tuple[str, str]:
+        samples = array("h")
+        samples.frombytes(pcm)
+        stream = self.recognizer.create_stream()
+        stream.accept_waveform(RATE, [s / 32768.0 for s in samples])
+        self.recognizer.decode_stream(stream)
+        return stream.result.text.strip(), ""
+
+
 class WhisperEngine:
     """whisper.cpp's whisper-server over HTTP on 127.0.0.1 (the previous setup)."""
 
@@ -461,7 +497,7 @@ class Handler(AsyncEventHandler):
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--uri", default="tcp://0.0.0.0:10300")
-    parser.add_argument("--engine", choices=["moonshine", "whisper"], default="moonshine")
+    parser.add_argument("--engine", choices=["moonshine", "parakeet", "whisper"], default="moonshine")
     parser.add_argument("--language", default="en")
     parser.add_argument("--model-name", default="", help="name shown in Home Assistant")
     parser.add_argument("--threads", type=int, default=2)
@@ -475,6 +511,8 @@ async def main() -> None:
     parser.add_argument("--no-trim", action="store_true", help="do not cut silence off the ends")
     # moonshine
     parser.add_argument("--moonshine-dir", default="/opt/echo-stt/models/moonshine-base-en")
+    # parakeet
+    parser.add_argument("--parakeet-dir", default="/opt/echo-stt/models/parakeet-v3")
     # whisper
     parser.add_argument("--whisper-url", default="http://127.0.0.1:8910/inference")
     parser.add_argument("--timeout", type=float, default=60.0)
@@ -496,6 +534,9 @@ async def main() -> None:
     if args.engine == "moonshine":
         engine = MoonshineEngine(args)
         model_name = args.model_name or Path(args.moonshine_dir).name
+    elif args.engine == "parakeet":
+        engine = ParakeetEngine(args)
+        model_name = args.model_name or Path(args.parakeet_dir).name
     else:
         engine = WhisperEngine(args)
         model_name = args.model_name or "base.en"
