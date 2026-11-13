@@ -3,6 +3,7 @@
 #   sudo ./install.sh                     # Moonshine base (default)
 #   sudo MOONSHINE=tiny ./install.sh      # Moonshine tiny: faster, a bit less accurate
 #   sudo ENGINE=parakeet ./install.sh     # Parakeet TDT 0.6B v3: most accurate, ~1 GB RAM, slower
+#   sudo ENGINE=parakeet110m ./install.sh # Parakeet TDT-CTC 110M: nearly as accurate, ~350 MB, fast
 #   sudo ENGINE=whisper ./install.sh      # back to whisper.cpp (base.en)
 # Safe to run again: it updates the files and restarts the services.
 set -euo pipefail
@@ -17,11 +18,13 @@ DEST=/opt/echo-stt
 MOONSHINE_DIR="moonshine-$MOONSHINE-en"
 MOONSHINE_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-moonshine-$MOONSHINE-en-quantized-2026-02-27.tar.bz2"
 PARAKEET_DIR="parakeet-v3"
+P110_DIR="parakeet-110m"
+P110_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_ctc_110m-en-36000-int8.tar.bz2"
 PARAKEET_URL="https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2"
 
 if [ "$(id -u)" -ne 0 ]; then echo "Run with sudo."; exit 1; fi
-case "$ENGINE" in moonshine|parakeet|whisper) ;; *) echo "ENGINE must be moonshine, parakeet or whisper"; exit 1;; esac
-SHERPA=no; case "$ENGINE" in moonshine|parakeet) SHERPA=yes;; esac
+case "$ENGINE" in moonshine|parakeet|parakeet110m|whisper) ;; *) echo "ENGINE must be moonshine, parakeet, parakeet110m or whisper"; exit 1;; esac
+SHERPA=no; case "$ENGINE" in moonshine|parakeet|parakeet110m) SHERPA=yes;; esac
 case "$MOONSHINE" in base|tiny) ;; *) echo "MOONSHINE must be base or tiny"; exit 1;; esac
 
 echo "== CPU check"
@@ -77,6 +80,9 @@ if [ "$ENGINE" = parakeet ]; then
   fi
   echo "== Model $PARAKEET_DIR (about 640 MB download)"
   fetch_model "$PARAKEET_URL" "$PARAKEET_DIR" encoder.int8.onnx
+elif [ "$ENGINE" = parakeet110m ]; then
+  echo "== Model $P110_DIR (about 100 MB download)"
+  fetch_model "$P110_URL" "$P110_DIR" tokens.txt
 elif [ "$ENGINE" = moonshine ]; then
   echo "== Model $MOONSHINE_DIR"
   if [ ! -s "$DEST/models/$MOONSHINE_DIR/encoder_model.ort" ]; then
@@ -98,8 +104,8 @@ fi
 chown -R echo-stt:echo-stt "$DEST"
 
 echo "== Services"
-printf 'ENGINE=%s\nMOONSHINE_DIR=%s\nPARAKEET_DIR=%s\nMODEL=%s\nLANGUAGE=%s\nTHREADS=%s\n' \
-  "$ENGINE" "$DEST/models/$MOONSHINE_DIR" "$DEST/models/$PARAKEET_DIR" "$MODEL" "$LANGUAGE" "$THREADS" > /etc/echo-stt.conf
+printf 'ENGINE=%s\nMOONSHINE_DIR=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nMODEL=%s\nLANGUAGE=%s\nTHREADS=%s\n' \
+  "$ENGINE" "$DEST/models/$MOONSHINE_DIR" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$MODEL" "$LANGUAGE" "$THREADS" > /etc/echo-stt.conf
 install -m 644 "$HERE"/systemd/echo-stt-*.service /etc/systemd/system/
 systemctl daemon-reload
 if [ "$ENGINE" = whisper ]; then
