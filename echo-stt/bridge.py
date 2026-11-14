@@ -516,6 +516,7 @@ class KokoroTts(Speaker):
     def __init__(self, args: argparse.Namespace) -> None:
         super().__init__(args, "kokoro")
         so = self.sherpa
+        self.only = {v.strip() for v in args.kokoro_voices.split(",") if v.strip()}  # empty: offer all
         folder = find_model_folder(Path(args.kokoro_dir), "voices.bin")
         model = next((folder / m for m in ("model.int8.onnx", "model.onnx") if (folder / m).is_file()), None)
         lexicon = folder / "lexicon-us-en.txt"
@@ -545,6 +546,7 @@ class KokoroTts(Speaker):
             Voice(n, self, i, ("American " if n[0] == "a" else "British ") + ("woman " if n[1] == "f" else "man ") + n[3:].title() + " (Kokoro)",
                   "en-US" if n[0] == "a" else "en-GB")
             for i, n in enumerate(KOKORO_SPEAKERS)
+            if not self.only or n in self.only
         ]
 
     def rate(self, key) -> int:
@@ -996,6 +998,7 @@ async def main() -> None:
     parser.add_argument("--tts", choices=["on", "off"], default="off", help="also speak")
     parser.add_argument("--tts-engines", default="kokoro,piper", help="which engines to load: kokoro, piper or both")
     parser.add_argument("--kokoro-dir", default="/opt/echo-stt/models/kokoro")
+    parser.add_argument("--kokoro-voices", default="", help="Kokoro voices to offer, e.g. af_sarah,af_heart (empty: all 28)")
     parser.add_argument("--piper-dir", default="/opt/echo-stt/models/piper")
     parser.add_argument("--piper-speakers", default="",
                         help="speakers offered from many-speaker Piper models, e.g. 'arctic=slt,clb;libritts_r=12,40'")

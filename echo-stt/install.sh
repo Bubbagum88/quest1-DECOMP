@@ -23,10 +23,13 @@ if [ -f /etc/echo-stt.conf ]; then
   OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
-case "${OLD_VOICE:-}" in af_*|piper_amy|piper_lessac*|piper_kristin|piper_ljspeech*|piper_kathleen*|piper_ryan|piper_jenny*|piper_alan) OLD_VOICE=piper_hfc_female;; esac   # voices no longer shipped
+case "${OLD_VOICE:-}" in piper_amy|piper_lessac*|piper_kristin|piper_ljspeech*|piper_kathleen*|piper_ryan|piper_jenny*|piper_alan) OLD_VOICE=piper_hfc_female;; esac   # voices no longer shipped
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_hfc_female}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
+case "$TTS_ENGINES" in *kokoro*) ;; *) case "$TTS_VOICE" in [ab][fm]_*) TTS_VOICE=piper_hfc_female;; esac;; esac
+OLD_KVOICES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^KOKORO_VOICES=//p' /etc/echo-stt.conf || true)"
+KOKORO_VOICES="${KOKORO_VOICES:-${OLD_KVOICES:-af_sarah,af_heart,af_bella,bf_emma,am_adam}}"
 PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-libritts_r-medium}"
 # Raw Piper voices from Hugging Face (x.onnx + x.onnx.json), added as voice NAME: "name=URL-of-onnx ...".
 # Your own finds go in PIPER_EXTRA the same way; a name left out of both lists is removed.
@@ -247,9 +250,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\nKOKORO_VOICES=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" "$KOKORO_VOICES" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
