@@ -175,6 +175,9 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   done
   for cv in $CUSTOM_VOICES; do
     name="${cv%%=*}"; url="${cv#*=}"; dir="$DEST/models/piper/vits-piper-en_US-$name-medium"
+    if [ -s "$dir/tokens.txt" ] && [ ! -f "$dir/.import-v2" ]; then   # converted by an older installer
+      python3 "$HERE/piper_import.py" "$dir" || echo "   could not update $name"
+    fi
     if [ ! -s "$dir/tokens.txt" ]; then
       echo "== Piper voice $name (from $url)"
       install -d "$dir"
