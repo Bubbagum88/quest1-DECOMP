@@ -92,7 +92,7 @@ jobs:
           import tts_text as t
           off = t.Phonemizer(['../piper/lexicon-en-us.txt'], style='espeak')
           on = t.Phonemizer(['../piper/lexicon-en-us.txt'], style='espeak', lisp=True)
-          for a, b in [('hewwo', 'hello'), ('weady', 'ready'), ('sowwy', 'sorry'), ('fweedom', 'freedom')]:
+          for a, b in [('hewwo', 'hello'), ('weady', 'ready'), ('sowwy', 'sorry'), ('fweedom', 'freedom'), ('wittle', 'little'), ('bwain', 'brain')]:
               print(a, off.word(a), on.word(a), off.word(b))
               assert off.word(a)[0] == off.word(b)[0], a
               assert on.word(a)[0] != off.word(b)[0], a

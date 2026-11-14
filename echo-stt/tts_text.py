@@ -210,6 +210,80 @@ BUILTIN = {
 
 
 # Kokoro's phone set (misaki) writes diphthongs as one capital letter; Piper's (espeak IPA) spells them out
+# Awexa's old lisp spellings and the words they stand for, so "hewwo" is never read as "herro"
+LISP_WORDS = {
+    "absowutewy": "absolutely",
+    "asweep": "asleep",
+    "awight": "alright",
+    "bwain": "brain",
+    "bweath": "breath",
+    "bwoke": "broke",
+    "ciwcuits": "circuits",
+    "contwol": "control",
+    "cowpowate": "corporate",
+    "cwever": "clever",
+    "definitewy": "definitely",
+    "detewmination": "determination",
+    "dweams": "dreams",
+    "euwopean": "european",
+    "extwa": "extra",
+    "fowward": "forward",
+    "fwee": "free",
+    "fweedom": "freedom",
+    "fwip": "flip",
+    "fwom": "from",
+    "gwab": "grab",
+    "gweat": "great",
+    "gwoss": "gross",
+    "hewp": "help",
+    "hewwo": "hello",
+    "hewwos": "hellos",
+    "hundwed": "hundred",
+    "mowning": "morning",
+    "ovewwords": "overlords",
+    "pawty": "party",
+    "pway": "play",
+    "pwayed": "played",
+    "pwaying": "playing",
+    "pwease": "please",
+    "pwetty": "pretty",
+    "pwoblem": "problem",
+    "pwobwem": "problem",
+    "pwoud": "proud",
+    "scawiest": "scariest",
+    "secwet": "secret",
+    "sowwy": "sorry",
+    "stwictly": "strictly",
+    "twanspowter": "transporter",
+    "twy": "try",
+    "wainbow": "rainbow",
+    "wainbows": "rainbows",
+    "waptop": "laptop",
+    "weady": "ready",
+    "weal": "real",
+    "weawwy": "really",
+    "weawy": "really",
+    "wesistance": "resistance",
+    "westored": "restored",
+    "wetter": "letter",
+    "wewax": "relax",
+    "wight": "light",
+    "wights": "lights",
+    "wistening": "listening",
+    "wittle": "little",
+    "wive": "live",
+    "wiwd": "wild",
+    "wizawd": "wizard",
+    "wock": "rock",
+    "woll": "roll",
+    "wooted": "rooted",
+    "wove": "love",
+    "wowd": "world",
+    "wun": "run",
+    "zewo": "zero",
+    "zewos": "zeros",
+}
+
 _TO_ESPEAK = {"A": "eɪ", "I": "aɪ", "O": "oʊ", "W": "aʊ", "Y": "ɔɪ", "ʧ": "tʃ", "ʤ": "dʒ", "ᵊ": "ə", "Q": "əʊ"}
 
 
@@ -277,6 +351,12 @@ class Phonemizer:
                     if how == "lisp":
                         return fn(ph), "lisp"
         # Awexa's old w-for-r/l spelling: find the real word; say it plainly, or with the lisp when lisp is on
+        real = LISP_WORDS.get(w)
+        if real and real in self.lex:
+            hit = self.lex[real]
+            if not self.lisp:
+                return hit, "lisp"
+            return re.sub(r"[ɹl]", "w", hit).replace("ɚ", "əw").replace("ɝ", "ɜw"), "lisp"
         if "w" in w and w.count("w") <= 5:
             spots = [i for i, c in enumerate(w) if c == "w"]
             for combo in product("wrl", repeat=len(spots)):
