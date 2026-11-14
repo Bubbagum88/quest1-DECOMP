@@ -79,9 +79,14 @@ jobs:
             curl -fsSL "$TTSM/vits-piper-$v.tar.bz2" | tar -xj -C piper
           done
           # raw Hugging Face voices, converted the same way install.sh does it
-          for cv in kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx \
+          # the standard Piper library, the same list install.sh fetches
+          eval "$(grep -E '^(PV|PIPER_FEMALE|PIPER_MALE)=' echo-stt/install.sh)"
+          LIB=""; for nq in $PIPER_FEMALE $PIPER_MALE; do n="${nq%%:*}"; q="${nq#*:}"; LIB="$LIB $n=$PV/$n/$q/en_US-$n-$q.onnx"; done
+          echo "$LIB" | tr ' ' '\n' | sed 's/=.*//' | grep . > library.txt
+          for cv in $LIB kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx \
                     pda=https://huggingface.co/Aquaaa123/piper-tts-pda-subnautica/resolve/main/pda.onnx; do
-            n="${cv%%=*}"; u="${cv#*=}"; d="piper/vits-piper-en_US-$n-medium"; mkdir -p "$d"
+            n="${cv%%=*}"; u="${cv#*=}"; d="piper/vits-piper-en_US-$n-medium"
+            [ -s "$d/tokens.txt" ] && continue; mkdir -p "$d"
             curl -fsSL -o "$d/$n.onnx" "$u" && curl -fsSL -o "$d/$n.onnx.json" "$u.json"
             python3 echo-stt/piper_import.py "$d"
           done
@@ -108,7 +113,7 @@ jobs:
             --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female.wav | tail -1
           ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper --tts-lexicon none \
             --tts-pitch 2 --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female-pitch+2.wav | tail -1
-          for cv in kronk pda; do
+          for cv in $(cat ../library.txt) kronk pda; do
             ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_$cv --piper-dir ../piper --tts-lexicon none \
               --tts-say "Hi! I'm Awexa, your home assistant. The lights are on." --out ../samples/sample-00-piper_$cv.wav 2>&1 | tail -2
             test -s ../samples/sample-00-piper_$cv.wav

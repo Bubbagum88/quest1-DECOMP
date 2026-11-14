@@ -23,21 +23,28 @@ if [ -f /etc/echo-stt.conf ]; then
   OLD_TTS="$(sed -n 's/^TTS=//p' /etc/echo-stt.conf)"
 fi
 TTS="${TTS:-${OLD_TTS:-on}}"
-case "${OLD_VOICE:-}" in piper_amy|piper_lessac*|piper_kristin|piper_ljspeech*|piper_kathleen*|piper_ryan|piper_jenny*|piper_alan) OLD_VOICE=piper_hfc_female;; esac   # voices no longer shipped
+case "${OLD_VOICE:-}" in piper_lessac_high|piper_ljspeech_high|piper_jenny*|piper_alan|piper_arctic*) OLD_VOICE=piper_hfc_female;; esac   # voices no longer shipped
 TTS_VOICE="${TTS_VOICE:-${OLD_VOICE:-piper_hfc_female}}"
 OLD_ENGINES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_ENGINES=//p' /etc/echo-stt.conf || true)"
 TTS_ENGINES="${TTS_ENGINES:-${OLD_ENGINES:-kokoro,piper}}"
 case "$TTS_ENGINES" in *kokoro*) ;; *) case "$TTS_VOICE" in [ab][fm]_*) TTS_VOICE=piper_hfc_female;; esac;; esac
 OLD_KVOICES="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^KOKORO_VOICES=//p' /etc/echo-stt.conf || true)"
 KOKORO_VOICES="${KOKORO_VOICES:-${OLD_KVOICES:-af_sarah,af_heart,af_bella,bf_emma,am_adam}}"
-PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-libritts_r-medium}"
+# The standard Piper library (huggingface.co/rhasspy/piper-voices, en_US), fetched straight from it.
+# name:quality. Women, then men; about 63 MB each (28 MB for low). Arctic, l2arctic and libritts are left out.
+PV="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US"
+PIPER_FEMALE="${PIPER_FEMALE:-hfc_female:medium amy:medium hifi_tts_92:medium kristin:medium lessac:medium ljspeech:medium kathleen:low}"
+PIPER_MALE="${PIPER_MALE:-hfc_male:medium ryan:medium joe:medium john:medium bryce:medium norman:medium kusal:medium mike:medium sam:medium reza_ibrahim:medium danny:low}"
+LIBRARY=""
+for nq in $PIPER_FEMALE $PIPER_MALE; do n="${nq%%:*}"; q="${nq#*:}"; LIBRARY="$LIBRARY $n=$PV/$n/$q/en_US-$n-$q.onnx"; done
+PIPER_VOICES="${PIPER_VOICES:-en_US-libritts_r-medium}"
 # Raw Piper voices from Hugging Face (x.onnx + x.onnx.json), added as voice NAME: "name=URL-of-onnx ...".
 # Your own finds go in PIPER_EXTRA the same way; a name left out of both lists is removed.
 CHAR_VOICES="kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx
 pda=https://huggingface.co/Aquaaa123/piper-tts-pda-subnautica/resolve/main/pda.onnx"
 OLD_EXTRA="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_EXTRA=//p' /etc/echo-stt.conf || true)"
 PIPER_EXTRA="${PIPER_EXTRA:-${OLD_EXTRA:-}}"
-CUSTOM_VOICES="$CHAR_VOICES $PIPER_EXTRA"
+CUSTOM_VOICES="$LIBRARY $CHAR_VOICES $PIPER_EXTRA"
 OLD_SPEAKERS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_SPEAKERS=//p' /etc/echo-stt.conf || true)"
 case "$OLD_SPEAKERS" in *arctic*) OLD_SPEAKERS="";; esac   # Arctic is no longer shipped
 # the build measured every LibriTTS-R voice's pitch and listed the highest (piper-speakers.txt)
@@ -176,7 +183,7 @@ if [ "$TTS" = on ] && [[ ",$TTS_ENGINES," == *",piper,"* ]]; then
   for v in $PIPER_VOICES; do
     if [ ! -s "$DEST/models/piper/vits-piper-$v/tokens.txt" ]; then
       echo "== Piper voice $v (about 65 MB)"
-      fetch_model "$TTSM/vits-piper-$v.tar.bz2" "piper/vits-piper-$v" tokens.txt
+      ( fetch_model "$TTSM/vits-piper-$v.tar.bz2" "piper/vits-piper-$v" tokens.txt ) || echo "   could not get $v (skipped)"
     fi
   done
   chown -R echo-stt:echo-stt "$DEST/models/piper"
