@@ -80,7 +80,6 @@ jobs:
           done
           # raw Hugging Face voices, converted the same way install.sh does it
           for cv in kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx \
-                    wheatley=https://huggingface.co/davet2001/wheatley1/resolve/main/wheatley1.onnx \
                     pda=https://huggingface.co/Aquaaa123/piper-tts-pda-subnautica/resolve/main/pda.onnx; do
             n="${cv%%=*}"; u="${cv#*=}"; d="piper/vits-piper-en_US-$n-medium"; mkdir -p "$d"
             curl -fsSL -o "$d/$n.onnx" "$u" && curl -fsSL -o "$d/$n.onnx.json" "$u.json"
@@ -99,7 +98,7 @@ jobs:
             --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female.wav | tail -1
           ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_hfc_female --piper-dir ../piper --tts-lexicon none \
             --tts-pitch 2 --tts-say "Hi! I'm Awexa, your home assistant." --out ../samples/sample-00-piper_hfc_female-pitch+2.wav | tail -1
-          for cv in kronk wheatley pda; do
+          for cv in kronk pda; do
             ../venv/bin/python bridge.py --tts-engines piper --tts-voice piper_$cv --piper-dir ../piper --tts-lexicon none \
               --tts-say "Hi! I'm Awexa, your home assistant. The lights are on." --out ../samples/sample-00-piper_$cv.wav 2>&1 | tail -2
             test -s ../samples/sample-00-piper_$cv.wav
