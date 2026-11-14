@@ -402,7 +402,7 @@ class Speaker:
             cls.last_live = time.monotonic()
 
     def _key(self, sentence: str, key) -> Path:
-        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{Speaker.loudness}|{Speaker.pitch}|{sentence}".encode()).hexdigest()
+        h = hashlib.sha1(f"{self.label}|{self.variant}|{key}|{self.speed}|{self.silence}|{getattr(self, 'noise', '')}|{getattr(self, 'noise_w', '')}|{Speaker.loudness}|{Speaker.pitch}|{getattr(getattr(self, 'phon', None), 'lisp', '')}|{sentence}".encode()).hexdigest()
         return self.cache_dir / h[:2] / (h + ".pcm")
 
     def cached(self, sentence: str, key) -> bool:
@@ -537,7 +537,7 @@ class KokoroTts(Speaker):
         )
         self.tts = so.OfflineTts(config)
         self._rate = int(self.tts.sample_rate)
-        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon)
+        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, lisp=args.tts_lisp == "on")
         _LOGGER.info("Kokoro %s loaded in %.1f s (%s)", self.variant, time.monotonic() - start,
                      "own phonemes" if self.use_phonemes else "sherpa's lexicon: unknown words dropped")
 
@@ -604,7 +604,7 @@ class PiperTts(Speaker):
         if not self.voice_map:
             raise SystemExit(f"no Piper voices in {self.root}")
         self.loaded: dict = {}  # model folder -> OfflineTts, most recent last
-        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, style="espeak")
+        self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, style="espeak", lisp=args.tts_lisp == "on")
         _LOGGER.info("Piper: %d voices (%s)", len(self.voice_map), ", ".join(self.voice_map))
 
     def voices(self) -> list[Voice]:
@@ -1005,6 +1005,7 @@ async def main() -> None:
     parser.add_argument("--tts-voice", default="piper_hfc_female", help="default voice: a Kokoro speaker (af_heart) or piper_<name>")
     parser.add_argument("--tts-speed", type=float, default=1.2, help="1.0 normal; higher is faster (and cheaper)")
     parser.add_argument("--tts-threads", type=int, default=2)
+    parser.add_argument("--tts-lisp", choices=["on", "off"], default="off", help="off: lisp spellings (hewwo) are said as the real word (hello)")
     parser.add_argument("--tts-silence", type=float, default=0.2, help="pause scale inside a sentence")
     parser.add_argument("--tts-lexicon", default="/etc/echo-stt-lexicon.txt", help="extra 'word phonemes' lines")
     parser.add_argument("--tts-cache", default="/var/cache/echo-stt/tts", help="'' for no cache")
