@@ -104,7 +104,7 @@ jobs:
             test -s ../samples/sample-00-piper_$cv.wav
           done
           # the server with both engines: plain, cached, streamed, and per-voice requests
-          ../venv/bin/python bridge.py --tts on --tts-engines kokoro,piper --kokoro-dir ../kokoro --piper-dir ../piper --tts-voice piper_hfc_female \
+          ../venv/bin/python bridge.py --tts on --tts-engines kokoro,piper --kokoro-dir ../kokoro --kokoro-voices af_sarah,af_heart,af_bella,bf_emma,am_adam --piper-dir ../piper --tts-voice piper_hfc_female \
             --parakeet110m-dir ../p110 --tts-cache ../ttscache --tts-phrases /dev/null --tts-lexicon none \
             --uri tcp://127.0.0.1:10301 > ../tts-server.log 2>&1 &
           for i in $(seq 1 120); do (exec 3<>/dev/tcp/127.0.0.1/10301) 2>/dev/null && break; sleep 1; done
