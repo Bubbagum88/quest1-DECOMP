@@ -556,6 +556,10 @@ class KokoroTts(Speaker):
         return self.tts, key
 
 
+PIPER_GENDER = {f"piper_{n}": ", woman" for n in "hfc_female amy hifi_tts_92 kristin lessac ljspeech kathleen pda".split()}
+PIPER_GENDER.update({f"piper_{n}": ", man" for n in "hfc_male ryan joe john bryce norman kusal mike sam reza_ibrahim danny kronk".split()})
+
+
 class PiperTts(Speaker):
     """Piper (VITS) voices: plainer but several times faster than real time on the N5050. Each model is
     loaded the first time one of its voices is asked for; the two most recent stay in memory. A model
@@ -609,7 +613,7 @@ class PiperTts(Speaker):
 
     def voices(self) -> list[Voice]:
         return [
-            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}, Piper)",
+            Voice(name, self, name, f"{name[6:].replace('_', ' ').title()} ({'American' if lang == 'en_US' else 'British'}{PIPER_GENDER.get(name, '')}, Piper)",
                   lang.replace("_", "-"))
             for name, (_, _, lang, _) in self.voice_map.items()
         ]
