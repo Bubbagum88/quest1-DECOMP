@@ -36,7 +36,8 @@ def main(folder: Path) -> None:
     ids = cfg["phoneme_id_map"]
     with open(folder / "tokens.txt", "w", encoding="utf-8") as f:
         for sym, num in ids.items():
-            f.write(f"{sym} {num[0]}\n")
+            if len(sym) == 1:  # sherpa-onnx reads one character per token; newer maps add a few joined ones it can't
+                f.write(f"{sym} {num[0]}\n")
     marker = folder / ".meta-added"
     if not marker.exists():
         meta = {
