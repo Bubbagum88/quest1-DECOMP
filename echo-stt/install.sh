@@ -31,7 +31,6 @@ PIPER_VOICES="${PIPER_VOICES:-en_US-hfc_female-medium en_US-libritts_r-medium}"
 # Raw Piper voices from Hugging Face (x.onnx + x.onnx.json), added as voice NAME: "name=URL-of-onnx ...".
 # Your own finds go in PIPER_EXTRA the same way; a name left out of both lists is removed.
 CHAR_VOICES="kronk=https://huggingface.co/russdill/kronk/resolve/main/en/en_US/kronk/medium/kronk-medium.onnx
-wheatley=https://huggingface.co/davet2001/wheatley1/resolve/main/wheatley1.onnx
 pda=https://huggingface.co/Aquaaa123/piper-tts-pda-subnautica/resolve/main/pda.onnx"
 OLD_EXTRA="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^PIPER_EXTRA=//p' /etc/echo-stt.conf || true)"
 PIPER_EXTRA="${PIPER_EXTRA:-${OLD_EXTRA:-}}"
@@ -274,6 +273,6 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_kronk, piper_wheatley, piper_pda, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
+[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_kronk, piper_pda, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"
