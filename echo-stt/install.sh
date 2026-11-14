@@ -7,7 +7,8 @@
 #   TTS_ENGINES=piper | kokoro | kokoro,piper (default)
 #   KOKORO=auto (default)  downloads the int8 and full models once, times both here, keeps the faster
 #   KOKORO=int8 | fp32     just that one          TTS=off      speech-to-text only
-#   TTS_VOICE=af_heart  TTS_SPEED=1.1  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
+#   TTS_VOICE=af_heart  TTS_THREADS=2   (kept from /etc/echo-stt.conf on later runs)
+#   TTS_SPEED=1.2   (speed, pitch, noise and lisp go back to normal on every install unless given here)
 #   TTS_NOISE=0.8 TTS_NOISE_W=0.9   Piper's liveliness (pitch, rhythm); defaults 0.667 and 0.8
 #   TTS_PITCH=2           raise every voice by 2 semitones (same speed); PIPER_SPEAKERS="libritts_r=12,40" to choose voices
 #   PERF_GOVERNOR=0        leave the CPU's power-saving clock alone
@@ -50,16 +51,13 @@ case "$OLD_SPEAKERS" in *arctic*) OLD_SPEAKERS="";; esac   # Arctic is no longer
 # the build measured every LibriTTS-R voice's pitch and listed the highest (piper-speakers.txt)
 HIGH="$(cat "$(dirname "$0")/piper-speakers.txt" 2>/dev/null || true)"
 PIPER_SPEAKERS="${PIPER_SPEAKERS:-${OLD_SPEAKERS:-$HIGH}}"
-OLD_PITCH="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_PITCH=//p' /etc/echo-stt.conf || true)"
-TTS_PITCH="${TTS_PITCH:-${OLD_PITCH:-0}}"
-OLD_LISP="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_LISP=//p' /etc/echo-stt.conf || true)"
-TTS_LISP="${TTS_LISP:-${OLD_LISP:-off}}"   # off: Awexa speaks plainly, even if a reply still says "hewwo"
-OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
-OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
-TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
-TTS_NOISE_W="${TTS_NOISE_W:-${OLD_NOISE_W:-0.8}}"
-[ "${OLD_SPEED:-}" = 1.1 ] && OLD_SPEED=1.2   # v17's default; v19 is a little faster
-TTS_SPEED="${TTS_SPEED:-${OLD_SPEED:-1.2}}"
+# Every install puts the voices back to normal: Piper's own speed, pitch and liveliness, no lisp.
+# Change one for a single install by giving it on the command line (TTS_SPEED=1.2 ./install.sh).
+TTS_PITCH="${TTS_PITCH:-0}"
+TTS_LISP="${TTS_LISP:-off}"
+TTS_NOISE="${TTS_NOISE:-0.667}"
+TTS_NOISE_W="${TTS_NOISE_W:-0.8}"
+TTS_SPEED="${TTS_SPEED:-1.0}"
 OLD_THREADS="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_THREADS=//p' /etc/echo-stt.conf || true)"
 THREADS_GIVEN="${TTS_THREADS:-}"
 TTS_THREADS="${TTS_THREADS:-${OLD_THREADS:-2}}"
@@ -94,6 +92,10 @@ echo "== User and folders"
 id echo-stt >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/bin/nologin echo-stt
 install -d "$DEST/models" "$DEST/wheels"
 install -m 644 "$HERE/bridge.py" "$HERE/tts_text.py" "$HERE/test_client.py" "$HERE/test_tts.py" "$HERE/piper_import.py" "$HERE/jfk.wav" "$DEST/"
+# old recordings were made with old voices and settings: start the voice cache fresh on every install
+systemctl stop echo-stt-bridge.service 2>/dev/null || true
+rm -rf /var/cache/echo-stt/tts
+echo "== Voice cache cleared (stock replies are re-recorded when the bridge starts)"
 if [ -f /etc/echo-stt-tts-phrases.txt ]; then   # add the new shipped lines, keep yours
   grep -vxF -f /etc/echo-stt-tts-phrases.txt "$HERE/tts-phrases.txt" >> /etc/echo-stt-tts-phrases.txt || true
 else
@@ -285,6 +287,7 @@ fi
 echo
 echo "Done ($ENGINE$([ "$TTS" = on ] && echo ", voices: $TTS_ENGINES, default $TTS_VOICE at speed $TTS_SPEED"))."
 echo "Home Assistant: Settings > Devices & services > Wyoming Protocol > the 10300 entry > ... > Reload."
-[ "$TTS" = on ] && echo "Then Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_kronk, piper_pda, piper_libritts_r_<n>: highest first in piper-speakers.txt)."
+[ "$TTS" = on ] && echo "Then in Home Assistant: Developer tools > Actions > 'Text-to-speech: Clear TTS cache' > Perform action (HA keeps its own copies of old replies),
+and Settings > Voice assistants > your assistant > Text-to-speech: echo-tts, and pick a voice (piper_hfc_female, piper_amy, piper_ryan, ... piper_kronk, piper_pda)."
 echo "Text fixes: /etc/echo-stt-fixes.txt   Extra words: /etc/echo-stt-lexicon.txt   Replies made ahead: /etc/echo-stt-tts-phrases.txt"
 echo "Logs: journalctl -u echo-stt-bridge -f"
