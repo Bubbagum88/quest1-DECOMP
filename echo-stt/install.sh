@@ -45,6 +45,8 @@ HIGH="$(cat "$(dirname "$0")/piper-speakers.txt" 2>/dev/null || true)"
 PIPER_SPEAKERS="${PIPER_SPEAKERS:-${OLD_SPEAKERS:-$HIGH}}"
 OLD_PITCH="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_PITCH=//p' /etc/echo-stt.conf || true)"
 TTS_PITCH="${TTS_PITCH:-${OLD_PITCH:-0}}"
+OLD_LISP="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_LISP=//p' /etc/echo-stt.conf || true)"
+TTS_LISP="${TTS_LISP:-${OLD_LISP:-off}}"   # off: Awexa speaks plainly, even if a reply still says "hewwo"
 OLD_NOISE="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE=//p' /etc/echo-stt.conf || true)"
 OLD_NOISE_W="$( [ -f /etc/echo-stt.conf ] && sed -n 's/^TTS_NOISE_W=//p' /etc/echo-stt.conf || true)"
 TTS_NOISE="${TTS_NOISE:-${OLD_NOISE:-0.667}}"
@@ -250,9 +252,9 @@ UNIT
 fi
 
 echo "== Service"
-printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\nKOKORO_VOICES=%s\n' \
+printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\nKOKORO_VOICES=%s\nTTS_LISP=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
-  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" "$KOKORO_VOICES" > /etc/echo-stt.conf
+  "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" "$KOKORO_VOICES" "$TTS_LISP" > /etc/echo-stt.conf
 install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
@@ -269,7 +271,7 @@ sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_client.py" "$DEST/jfk.wav" 
   echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
 if [ "$TTS" = on ]; then
   echo "== Test: speaking through the bridge"
-  sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_tts.py" "Hewwo! Awexa is weady to talk." --out /tmp/echo-tts-test.wav || {
+  sudo -u echo-stt "$DEST/venv/bin/python" "$DEST/test_tts.py" "Hello! Awexa is ready to talk." --out /tmp/echo-tts-test.wav || {
     echo "   Test failed. Logs:"; journalctl -u echo-stt-bridge -n 30 --no-pager; exit 1; }
 fi
 

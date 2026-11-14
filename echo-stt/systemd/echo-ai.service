@@ -1,0 +1,14 @@
+[Unit]
+Description=Echo AI fallback for Home Assistant: Gemini then ChatGPT (TCP 8920)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# install-ai.sh replaces this with the user who ran it (their ~/.codex has the ChatGPT sign-in)
+User=isaac
+ExecStart=/usr/bin/python3 /opt/echo-stt/ai_fallback.py --host 0.0.0.0 --port 8920 --config /etc/echo-ai.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

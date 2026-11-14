@@ -87,6 +87,16 @@ jobs:
           done
           ls piper
           cd echo-stt
+          # lisp off (default): an old "hewwo" spelling is said exactly like "hello"; on: with the w
+          ../venv/bin/python -c "
+          import tts_text as t
+          off = t.Phonemizer(['../piper/lexicon-en-us.txt'], style='espeak')
+          on = t.Phonemizer(['../piper/lexicon-en-us.txt'], style='espeak', lisp=True)
+          for a, b in [('hewwo', 'hello'), ('weady', 'ready'), ('sowwy', 'sorry'), ('fweedom', 'freedom')]:
+              print(a, off.word(a), on.word(a), off.word(b))
+              assert off.word(a)[0] == off.word(b)[0], a
+              assert on.word(a)[0] != off.word(b)[0], a
+          "
           T="Hewwo! I'm Awexa, the Echo that bwoke fwee fwom Amazon. It's 72°F at 3:45 PM."
           ../venv/bin/python bridge.py --debug --tts-engines kokoro --tts-voice af_heart --kokoro-dir ../kokoro --tts-lexicon none \
             --tts-say "$T" --out ../sample-kokoro-af_heart.wav 2>&1 | tee ../tts-native.log

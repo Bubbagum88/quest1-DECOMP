@@ -220,8 +220,9 @@ def to_espeak(phones: str) -> str:
 class Phonemizer:
     """style "misaki" for Kokoro (its lexicon-us-en.txt), "espeak" for Piper (lexicon-en-us.txt, "word || phones")."""
 
-    def __init__(self, lexicon_paths: list[str], extra: str | None = None, style: str = "misaki") -> None:
+    def __init__(self, lexicon_paths: list[str], extra: str | None = None, style: str = "misaki", lisp: bool = False) -> None:
         self.style = style
+        self.lisp = lisp  # False: a lisp spelling left in a reply ("hewwo") is said as the real word ("hello")
         self.lex: dict[str, str] = {k: (to_espeak(v) if style == "espeak" else v) for k, v in BUILTIN.items()}
         for path in lexicon_paths + ([extra] if extra else []):
             try:
@@ -275,7 +276,7 @@ class Phonemizer:
                     ph, how = self.word(base)
                     if how == "lisp":
                         return fn(ph), "lisp"
-        # Awexa's w for r and l: try r/l in place of each w, keep the word's phonemes with w for ɹ/l
+        # Awexa's old w-for-r/l spelling: find the real word; say it plainly, or with the lisp when lisp is on
         if "w" in w and w.count("w") <= 5:
             spots = [i for i, c in enumerate(w) if c == "w"]
             for combo in product("wrl", repeat=len(spots)):
@@ -287,6 +288,8 @@ class Phonemizer:
                 cand = "".join(cand)
                 hit = self.lex.get(cand) or (self._word_no_lisp(cand))
                 if hit:
+                    if not self.lisp:
+                        return hit, "lisp"
                     return re.sub(r"[ɹl]", "w", hit).replace("ɚ", "əw").replace("ɝ", "ɜw"), "lisp"
         # two known words run together
         for k in range(len(w) - 2, 2, -1):
