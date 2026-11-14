@@ -264,7 +264,10 @@ echo "== Service"
 printf 'ENGINE=%s\nPARAKEET_DIR=%s\nP110_DIR=%s\nLANGUAGE=%s\nTHREADS=%s\nTTS=%s\nKOKORO_DIR=%s\nTTS_VOICE=%s\nTTS_SPEED=%s\nTTS_THREADS=%s\nTTS_THREADS_TIMED=1\nTTS_ENGINES=%s\nPIPER_DIR=%s\nTTS_NOISE=%s\nTTS_NOISE_W=%s\nPIPER_SPEAKERS=%s\nTTS_PITCH=%s\nPIPER_EXTRA=%s\nKOKORO_VOICES=%s\nTTS_LISP=%s\n' \
   "$ENGINE" "$DEST/models/$PARAKEET_DIR" "$DEST/models/$P110_DIR" "$LANGUAGE" "$THREADS" \
   "$TTS" "$DEST/models/kokoro" "$TTS_VOICE" "$TTS_SPEED" "$TTS_THREADS" "$TTS_ENGINES" "$DEST/models/piper" "$TTS_NOISE" "$TTS_NOISE_W" "$PIPER_SPEAKERS" "$TTS_PITCH" "$PIPER_EXTRA" "$KOKORO_VOICES" "$TTS_LISP" > /etc/echo-stt.conf
-install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/
+# replace whatever is there (an old copy, a link left by systemctl link/mask, a leftover symlink)
+systemctl unmask echo-stt-bridge.service 2>/dev/null || true
+rm -f /etc/systemd/system/echo-stt-bridge.service
+install -m 644 "$HERE/systemd/echo-stt-bridge.service" /etc/systemd/system/echo-stt-bridge.service
 systemctl daemon-reload
 systemctl enable echo-stt-bridge.service
 systemctl restart echo-stt-bridge.service
