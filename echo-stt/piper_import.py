@@ -34,10 +34,20 @@ def main(folder: Path) -> None:
     onnx = next(p for p in folder.glob("*.onnx"))
     cfg = json.loads(Path(str(onnx) + ".json").read_text())
     ids = cfg["phoneme_id_map"]
+    # sherpa-onnx reads one character per token, but newer voices treat some pairs as one sound
+    # (diphthongs "aɪ", "oʊ", affricates "tʃ"). Each pair gets a private character in tokens.txt, and
+    # joined.json tells the bridge to send that character wherever the pair appears.
+    joined = {}
     with open(folder / "tokens.txt", "w", encoding="utf-8") as f:
         for sym, num in ids.items():
-            if len(sym) == 1:  # sherpa-onnx reads one character per token; newer maps add a few joined ones it can't
+            if len(sym) == 1:
                 f.write(f"{sym} {num[0]}\n")
+            elif sym:
+                pua = chr(0xE000 + len(joined))
+                joined[sym] = pua
+                f.write(f"{pua} {num[0]}\n")
+    (folder / "joined.json").write_text(json.dumps(joined, ensure_ascii=False))
+    (folder / ".import-v2").write_text("ok\n")
     marker = folder / ".meta-added"
     if not marker.exists():
         meta = {
@@ -53,7 +63,7 @@ def main(folder: Path) -> None:
             for k, v in meta.items():
                 f.write(meta_entry(k, v))
         marker.write_text("ok\n")
-    print(f"   {folder.name}: {len(ids)} tokens, {cfg.get('audio', {}).get('sample_rate')} Hz")
+    print(f"   {folder.name}: {len(ids)} tokens ({len(joined)} joined: {' '.join(joined)}), {cfg.get('audio', {}).get('sample_rate')} Hz")
 
 
 if __name__ == "__main__":

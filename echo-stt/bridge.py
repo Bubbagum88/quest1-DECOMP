@@ -441,6 +441,9 @@ class Speaker:
 
     pitch = 0.0  # semitones up (or down) for every voice; set from --tts-pitch
 
+    def _adapt(self, ipa: str, key) -> str:  # per-model phoneme tweaks (Piper: joined sounds)
+        return ipa
+
     def _generate(self, sentence: str, key) -> tuple[bytes, list[str]]:
         tts, sid = self._engine_for(key)
         so = self.sherpa
@@ -454,7 +457,7 @@ class Speaker:
                 ipa, guessed = self.phon.phonemes(sentence)
                 if not ipa:
                     return b"", guessed
-                gc.phoneme_codepoints = [[ord(c) for c in ipa]]
+                gc.phoneme_codepoints = [[ord(c) for c in self._adapt(ipa, key)]]
             else:  # old sherpa-onnx: swap words its lexicon lacks for the nearest known ones
                 text = " ".join(w if self.phon.known(re.sub(r"[^\w']", "", w)) else w.replace("w", "r") for w in sentence.split())
             audio = tts.generate(text, gc)
@@ -607,6 +610,15 @@ class PiperTts(Speaker):
                 self.voice_map[base] = (d, onnx, parts[2], 0)
         if not self.voice_map:
             raise SystemExit(f"no Piper voices in {self.root}")
+        self.joined = {}  # model folder -> [(pair, private char)], longest first, from piper_import's joined.json
+        for folder, _, _, _ in self.voice_map.values():
+            j = folder / "joined.json"
+            if folder not in self.joined and j.is_file():
+                try:
+                    pairs = json.loads(j.read_text(encoding="utf-8"))
+                    self.joined[folder] = sorted(pairs.items(), key=lambda kv: -len(kv[0]))
+                except (OSError, ValueError):
+                    pass
         self.loaded: dict = {}  # model folder -> OfflineTts, most recent last
         self.phon = self.text.Phonemizer([str(lexicon)], extra=args.tts_lexicon, style="espeak", lisp=args.tts_lisp == "on")
         _LOGGER.info("Piper: %d voices (%s)", len(self.voice_map), ", ".join(self.voice_map))
@@ -617,6 +629,11 @@ class PiperTts(Speaker):
                   lang.replace("_", "-"))
             for name, (_, _, lang, _) in self.voice_map.items()
         ]
+
+    def _adapt(self, ipa: str, key) -> str:
+        for pair, pua in self.joined.get(self.voice_map[key][0], ()):
+            ipa = ipa.replace(pair, pua)
+        return ipa
 
     def _engine_for(self, key):
         with self.load_lock:
