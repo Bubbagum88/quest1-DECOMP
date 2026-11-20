@@ -95,9 +95,11 @@ layers 2 and 3 link Meta's Android 10 system libraries.
    libraries) and VrDriver as blobs, with their SELinux domains, permissions
    (`com.oculus.permission.*`) and VINTF entries. Goal: tracking and a VR frame.
 3. Add VrShell/SystemUX/Guardian if needed for a usable home.
-Risk (inferred): these binaries may depend on Meta's changes to the Android
-framework itself (custom services in `framework.jar`/`services.jar`, which
-LineageOS doesn't have). Checking that is the first RE task.
+Risk: Meta adds to the Android framework. The stock `/system/framework` has
+`oculus-system-services.jar` and `com.oculus.os.platform.jar` beside AOSP's jars
+(read), and Meta may also have changed `framework.jar`/`services.jar` themselves
+(not checked). The apps on top probably need those services, so they come over
+too. Whether they load into LineageOS's `system_server` is the first RE task.
 
 **Phase B: replace one piece at a time**, keeping everything else on Meta's blobs:
 1. OpenXR loader: Khronos loader.
