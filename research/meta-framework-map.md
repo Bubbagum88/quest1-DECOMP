@@ -105,10 +105,108 @@ Meta's `libosutils`.
   dialogs drawn in VR, headset keys, thermal warnings. None of it needs
   Meta's names; an open stack needs its own version of each.
 
+## How an app is classed as VR or 2D (read 2026-11-20)
+
+`PackageParser` sets `ActivityInfo.oculusActivityType` from the activity's
+intent-filter categories:
+
+| Category | Value |
+|---|---|
+| none of these | 0 |
+| `com.oculus.intent.category.VR` | 1 (VR) |
+| `com.oculus.intent.category.TV` | 2 |
+| `com.oculus.intent.category.AR` | 3 |
+| `com.oculus.intent.category.MR` | 4 |
+| `com.oculus.intent.category.2D` | 5 (forced 2D) |
+
+Several categories log a warning; the last one wins.
+
+`oculus.internal.app.VrosPackageTypeHelper.isVrActivity` decides VR in this order:
+1. Type 1 means VR, and type 5 means 2D.
+2. Next, the old Gear VR metadata on the activity or application:
+   `com.samsung.android.vr.application.mode` = `vr_only` or `dual`.
+3. Last, a package-manager query for activities in that package that carry
+   category VR.
+
+The PMS resolver activity is marked type 1.
+
+**For route 3:** everything except the parceled field can be done by
+ordinary package-manager queries (category plus metadata) from a privileged
+app. No framework change is needed to tell VR apps from 2D apps. Only Meta's
+own apps need the field itself.
+
+## How a 2D app gets a panel (read 2026-11-20)
+
+1. `ActivityStarter` calls `Vr2dDisplayResolver.resolveDisplayIfNeeded` on
+   every start. The resolver exists only when the device has the feature
+   `oculus.hardware.standalone_vr`.
+2. The resolver does nothing in these cases:
+   - the launch comes from a VR activity of the same package
+   - the target is VR (unless DeviceConfig `vros:app_model`
+     `resolved_vrui_activities_in_2d` lists it)
+   - a display other than 0 was asked for
+   - the target is `noDisplay`
+3. A launch that wasn't started from an activity goes to the display where
+   the caller already has an activity.
+4. Otherwise the resolver wraps the launch in a PendingIntent and sends it
+   to the service named by the platform-res string
+   `config_vr2dDisplayResolverService` =
+   `com.oculus.vrshell/.DisplayResolverService`. That service must hold
+   `com.oculus.permission.BIND_VR2D_DISPLAY_RESOLVER_SERVICE`.
+   - With no resolver service, the activity launches on display 0 and a
+     warning is logged.
+5. VrShell's `DisplayResolverService` sends the launch to VrDesktop (the
+   panel in `apk://com.oculus.vrshell.desktop`, inside VrShell), passing a
+   `displayCallbackId`. Panel activities with a known display get that
+   display at once.
+6. VrDesktop asks the system service `VrDesktopService` for a container.
+   `VrDesktopContainer` then does three things:
+   - creates a `VirtualDisplay` on the Surface the shell passes in, with
+     flags 269 = PUBLIC | SECURE | OWN_CONTENT_ONLY |
+     DESTROY_CONTENT_ON_REMOVAL
+   - calls `WindowManager.setShouldShowIme(displayId, true)`
+   - injects input with `InputEvent.setDisplayId` and
+     `InputManager.injectInputEvent`
+7. The display id comes back to the framework, which sends the
+   PendingIntent again with `ActivityOptions.setLaunchDisplayId` and the
+   background-start allowlist.
+
+**For route 3:** steps 6 and 7 use only APIs that AOSP 10 already has (the
+same calls work on LineageOS 17.1 unmodified). Here is what an open VR home
+needs to show 2D apps:
+- privileged or platform-signed access (`createVirtualDisplay` with a
+  Surface, `INJECT_EVENTS`)
+- launches with `setLaunchDisplayId`
+- the Surface drawn as a quad by the compositor
+
+The only framework patch is the hook in `ActivityStarter`, which catches
+2D launches that *other* apps start (links, share sheets, notifications).
+It is one call site plus a small resolver class, and it can be written
+from this description without Meta's code.
+
+Other `standalone_vr` switches seen:
+- `RootActivityContainer` always takes the focused stack from display 0.
+- `WindowManagerService` never holds the screen-on wake lock.
+
+## Where VR rendering and tracking live (first look)
+
+`/system/priv-app/VrDriver` holds the runtime:
+- `com.oculus.vrruntimeservice.VrRuntimeService`
+- `com.oculus.vrapi.TrackingService`
+
+Its native libraries include:
+- `libvrruntimeservice.so`
+- `libvrapiimpl.so` (the compositor/VrApi side)
+- `libtrackingservicehost.so`
+- `libtrex_*` plugins (haptics, keyboard tracking)
+
+Apps load `/system/lib*/libvrapi.so`, which talks to that service. This is
+the part route 3 replaces with Monado; it has not been read yet.
+
 ## Next steps
-1. Read `Vr2dDisplayResolver` and `getOculusActivityTypeFromCategory`
-   closely: these two decide how VR and 2D apps run, and both route 2 and
-   route 3 need them.
+1. Read VrDriver's service interfaces (what `libvrapi` asks of the
+   runtime, and how tracking gets camera and IMU data from the vendor
+   side). This decides what Monado needs from the kernel and HALs.
 2. List what the 31 services call in AOSP that AOSP 10 doesn't have
    (anything missing would stop them loading on LineageOS).
 3. Same pass over `libosutils` and the native libraries that link it.
