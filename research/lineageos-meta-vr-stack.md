@@ -98,8 +98,20 @@ layers 2 and 3 link Meta's Android 10 system libraries.
 Risk: Meta adds to the Android framework. The stock `/system/framework` has
 `oculus-system-services.jar` and `com.oculus.os.platform.jar` beside AOSP's jars
 (read), and Meta may also have changed `framework.jar`/`services.jar` themselves
-(not checked). The apps on top probably need those services, so they come over
-too. Whether they load into LineageOS's `system_server` is the first RE task.
+Checked (read from the dex and ELF files):
+- `com.oculus.os.platform` is on the **boot classpath** (`boot-com.oculus.os.platform.oat`
+  in `/system/framework/arm64`).
+- Meta **patched `services.jar`** (system_server): 51 `Lcom/oculus/...` references
+  (`systemdialog` 40, `os` 15, `license` 3, `service/vr2ddisplayresolver` 2).
+  `framework.jar` itself has only 2.
+- Meta **patched native AOSP libraries**: `libandroid_runtime.so`, `libaudioflinger.so`
+  and the audio policy libraries link Meta's `libosutils.so`.
+
+So carrying Meta's apps onto LineageOS means re-creating Meta's system_server
+changes first (decompile `services.jar`, diff against AOSP 10). A stock-based ROM
+(Meta's own system image, modified and repacked) keeps them, which makes it the
+quicker route to Phase A. The draft blob list is
+`proprietary-files-meta-vr.txt` in the device tree repo.
 
 **Phase B: replace one piece at a time**, keeping everything else on Meta's blobs:
 1. OpenXR loader: Khronos loader.
