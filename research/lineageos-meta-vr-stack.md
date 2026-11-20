@@ -86,15 +86,27 @@ none has been tried on a Quest 1 yet.
 | VrShell, SystemUX, panels | Home, menus, 2D apps in VR | | An Android launcher in a Monado quad layer, or a new OpenXR home app. |
 | OCMS, Horizon, Store, updater | Account, store, updates | | Not needed. |
 
-### Order that makes sense (inferred)
-1. LineageOS 17.1 boots (flat). Prove the vendor sensors HAL starts and serves frames:
-   a small open test client for `ICameraProvider`/`IImu`/`IControllerProvider`.
-2. Monado on Android with its compositor drawing to the Quest 1 panel (3DoF from the IMU).
-3. Basalt head tracking (6DoF).
-4. Controller tracking (constellation).
+### Roadmap (isaac, 2026-11-20): run on Meta's blobs first, then replace them one by one
+
+**Phase A: LineageOS 17.1 with Meta's VR stack carried over.** Only 17.1 fits:
+layers 2 and 3 link Meta's Android 10 system libraries.
+1. Flat LineageOS 17.1 boots.
+2. Add layer 2 (the `/system/bin` daemons + their `.rc` files + `/system/lib64`
+   libraries) and VrDriver as blobs, with their SELinux domains, permissions
+   (`com.oculus.permission.*`) and VINTF entries. Goal: tracking and a VR frame.
+3. Add VrShell/SystemUX/Guardian if needed for a usable home.
+Risk (inferred): these binaries may depend on Meta's changes to the Android
+framework itself (custom services in `framework.jar`/`services.jar`, which
+LineageOS doesn't have). Checking that is the first RE task.
+
+**Phase B: replace one piece at a time**, keeping everything else on Meta's blobs:
+1. OpenXR loader: Khronos loader.
+2. Runtime + compositor: Monado (VrDriver/`vrapiserver` out).
+3. Head tracking: Basalt via Monado (`trackingservice` head part out).
+4. Controllers: constellation tracking (`trackingservice` fully out).
 5. Shell, Guardian, passthrough.
 
-Step 1's test client needs the HIDL `.hal` definitions of `vendor.oculus.hardware.sensors@1.0`,
+An open test client for the sensors HAL (useful in both phases) needs the HIDL `.hal` definitions of `vendor.oculus.hardware.sensors@1.0`,
 which Meta doesn't publish: they have to be reconstructed from the HIDL stubs in
 `/system/lib64/vendor.oculus.hardware.sensors@1.0.so`. That reconstruction is the first
 real reverse-engineering job, and its notes go in this repo.
