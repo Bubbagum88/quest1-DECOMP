@@ -1,19 +1,85 @@
-# Quest 1 OS modding: research
+# quest1-REWORKED
 
-Decompiled Meta system apps and research notes for a rooted Oculus Quest 1
-(Android 10, Meta build `user-49845030443200410`, Magisk). Private: the
-decompiled code is Meta's.
+Research for a rooted Oculus Quest 1: Meta's system apps, decompiled and
+annotated, and notes on how Meta's OS, shell and tracking fit together.
 
-**The fixes and our own apps now live in the public
-[QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)**
-(`fixes/`, `apps/`), moved there 2026-11-19 (PR #3).
+- Headset: Quest 1 (monterey), Android 10, Meta build `user-49845030443200410`
+  (v50), rooted with Magisk.
+- **Private.** The decompiled code is Meta's and never leaves this repository.
+  Research notes describe names and behaviour only.
+- All decompile work for the project goes here. Fixes and our own apps live in
+  the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
+  (moved there 2026-11-19, PR #3).
 
-- `meta-apps/`: Meta's system apps, one folder each, decompiled, with notes on
-  their hidden panels and feature flags.
-- `research/`: notes and comparisons.
-- `tools/`: `pull-apks.ps1` (copy apps off the headset into `work\apks`) and
-  `decompile.ps1` (jadx into `meta-apps\<package>\decompiled`). `work/` is
-  local only.
-- `fixes/05-boot-logo/module/logos/`: our boot logo pictures (kept here, not
-  in the public fork). Copy them into the fork's
-  `fixes/05-boot-logo/module/logos/` before building the boot logo.
+## Start here
+
+| If you want to know... | Read |
+| --- | --- |
+| How Meta's whole VR setup fits together, on one page | [research/meta-os/meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md) |
+| What Meta changed in Android's framework | [research/meta-os/meta-framework-map.md](research/meta-os/meta-framework-map.md) |
+| How 6DoF tracking works, sensor to pose | [research/tracking/tracking-map.md](research/tracking/tracking-map.md) |
+| What a Quest Shell feature must do (clean-room specs) | [research/shell/specs/](research/shell/specs/README.md) |
+| How Meta's updates are blocked | [research/updates-and-flags/update-blocking.md](research/updates-and-flags/update-blocking.md) |
+| What a given Meta app does | [meta-apps/](meta-apps/README.md) |
+
+## What's in each folder
+
+| Folder | What it holds |
+| --- | --- |
+| [`research/`](research/README.md) | Our notes, by topic: `meta-os/` (Meta's OS and VR stack), `tracking/`, `shell/` (Quest Shell plan and clean-room `specs/`), `updates-and-flags/`. Index in its README. |
+| [`meta-apps/`](meta-apps/README.md) | One folder per Meta system app: `NOTES.md` (what we found) and `decompiled/` (jadx output). |
+| [`tools/`](#tools) | Scripts to pull apps off the headset and decompile them. |
+| [`fixes/`](fixes/README.md) | Only the private boot logo pictures. The fixes themselves are in QuestEnhancer. |
+
+## Research index
+
+Each note marks what was **read** (seen in a file, image or decompile) and
+what was **inferred**. Nothing was tried on a headset unless the note says so.
+
+**Meta's OS and VR stack**
+- [meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md): the layers bottom to top, who does what, answers for Quest Shell (2026-11-30).
+- [meta-framework-map.md](research/meta-os/meta-framework-map.md): Meta's hooks into the framework, which AOSP code was changed, how apps are classed VR or 2D, how a 2D app gets a panel (2026-11-20, updated 11-30).
+- [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md): Meta's vendor HALs, native daemons and privileged apps, and open-source replacements, for the LineageOS port (2026-11-20).
+- [tracking-map.md](research/tracking/tracking-map.md): cameras, IMU and SyncBoss, kernel drivers, the sensors HAL, data flow, and the order for route 3 (Monado) (2026-11-30).
+
+**Quest Shell (our open-source home UI)**
+- [open-shell-spec.md](research/shell/open-shell-spec.md): what Meta's shell calls, where the account comes in, and the design for ours (2026-11-29).
+- [shell/specs/](research/shell/specs/README.md): clean-room behaviour specs, one per feature. Quest Shell code is written from these alone.
+
+**Updates and flags**
+- [update-blocking.md](research/updates-and-flags/update-blocking.md): OS updates, app auto-updates (OCMS), Store, controller firmware, and the settings to keep (2026-11-06).
+- [questenhancer-comparison.md](research/updates-and-flags/questenhancer-comparison.md): QuestEnhancer's flag hooks against our mobileconfig route (2026-11-05).
+
+**Meta apps**
+- Per-app notes: [SystemUX](meta-apps/com.oculus.systemux/NOTES.md), [VrShell](meta-apps/com.oculus.vrshell/NOTES.md), [Horizon](meta-apps/com.oculus.horizon/NOTES.md), [SystemActivities](meta-apps/com.oculus.systemactivities/NOTES.md).
+
+## Tools
+
+Both are PowerShell, run on the PC. `work/` holds their output and is local
+only (in `.gitignore`, along with `*.apk`).
+
+- [`tools/pull-apks.ps1`](tools/pull-apks.ps1): copy apps off the headset into
+  `work\apks`. Run from the platform-tools folder; `-Packages`, `-Device`.
+- [`tools/decompile.ps1`](tools/decompile.ps1): jadx 1.5.3 (downloaded on first
+  use, needs Java 11+) into `meta-apps\<package>\decompiled`.
+
+To add an app: pull it, decompile it, then add a `NOTES.md` (headset path,
+version, decompile date, what was found) and a row in
+[meta-apps/README.md](meta-apps/README.md).
+
+## Rules
+
+- Decompiled code, Meta binaries and the boot logos stay in this private repo.
+- Quest Shell is clean-room: decompile, then a behaviour spec in
+  `research/shell/specs/`, then code from the spec only.
+- Some paths here are cited from elsewhere (QuestEnhancer's
+  `fixes/08-ocms-auto-updates`, project notes): if you move a file, fix those
+  links too. The 2026-11-30 moves are listed in
+  [research/README.md](research/README.md#moved-2026-11-30).
+
+## Related repositories
+
+- [Bubbagum88/QuestEnhancer](https://github.com/Bubbagum88/QuestEnhancer): the
+  fixes, our apps, and Quest Shell (`shell` branch).
+- [Bubbagum88/lineage_device_oculus_monterey](https://github.com/Bubbagum88/lineage_device_oculus_monterey):
+  the LineageOS device tree these notes feed.
