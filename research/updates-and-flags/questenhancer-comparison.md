@@ -87,7 +87,7 @@ Two routes; I'd try the first.
    **not** cover (the dev-settings SELinux crash fix, fixed adb port, the
    Chats fix, the Developer Options app) — those are separate and don't
    overlap.
-2. **Port it.** If you'd rather have it in quest1-REWORKED and tuned for the
+2. **Port it.** If you'd rather have it in quest1-DECOMP and tuned for the
    Q1 (drop telemetry-risky flags, trim to what works), I can write our own
    small LSPosed module from the same DeviceConfigClient hook, using our flag
    catalogue. It would be GPL-3.0 (QuestEnhancer's licence) since it's derived
