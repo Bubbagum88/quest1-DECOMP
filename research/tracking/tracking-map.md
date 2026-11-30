@@ -1,8 +1,8 @@
 # How 6DoF tracking works on the stock Quest 1 (monterey)
 
 Written 2026-11-30 as groundwork for route 3 of the LineageOS plan (open VR on
-Monado, on LineageOS 17.1). Builds on [meta-framework-map.md](meta-framework-map.md)
-and [lineageos-meta-vr-stack.md](lineageos-meta-vr-stack.md).
+Monado, on LineageOS 17.1). Builds on [meta-framework-map.md](../meta-os/meta-framework-map.md)
+and [lineageos-meta-vr-stack.md](../meta-os/lineageos-meta-vr-stack.md).
 
 Sources: the stock firmware 49845030443200410 (`system.img` read with
 `debugfs`; the stock `boot.img` kernel and its appended device trees), read
