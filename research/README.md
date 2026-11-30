@@ -25,6 +25,7 @@ only: no Meta code or binaries. Each marks what was **read** and what was
 | --- | --- | --- |
 | [open-shell-spec.md](shell/open-shell-spec.md) | What Meta's shell calls, and a design for ours | 2026-11-29 |
 | [specs/](shell/specs/README.md) | Clean-room behaviour specs, one per feature; Quest Shell code is written from these alone | 2026-11-30 on |
+| [ui-layouts-survey.md](shell/ui-layouts-survey.md) | Newer Quest (Navigator), Pico, SteamVR, Lightning Launcher, QGO, ManageXR home UIs; what fits Quest 1 v50; a design for a layout switch | 2026-11-30 |
 
 ## updates-and-flags/
 
