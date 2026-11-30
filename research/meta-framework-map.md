@@ -204,7 +204,8 @@ Apps load `/system/lib*/libvrapi.so`, which talks to that service. This is
 the part route 3 replaces with Monado; it has not been read yet.
 
 ## Next steps
-1. Read VrDriver's service interfaces (what `libvrapi` asks of the
+1. (Tracking side done 2026-11-30: see [tracking-map.md](tracking-map.md).)
+   Read VrDriver's service interfaces (what `libvrapi` asks of the
    runtime, and how tracking gets camera and IMU data from the vendor
    side). This decides what Monado needs from the kernel and HALs.
 2. List what the 31 services call in AOSP that AOSP 10 doesn't have
