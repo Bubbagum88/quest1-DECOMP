@@ -1,0 +1,49 @@
+# Research notes
+
+Our own notes, written from the stock firmware image and the decompiles in
+[`../meta-apps`](../meta-apps/README.md). They describe names and behaviour
+only: no Meta code or binaries. Each marks what was **read** and what was
+**inferred**.
+
+## meta-os/: Meta's OS and VR stack
+
+| Note | What it covers | Written |
+| --- | --- | --- |
+| [meta-vr-setup-overview.md](meta-os/meta-vr-setup-overview.md) | One-page map of Meta's VR setup: layers, who does what, answers for Quest Shell. Start here. | 2026-11-30 |
+| [meta-framework-map.md](meta-os/meta-framework-map.md) | What Meta changed in Android's framework; VR vs 2D apps; how a 2D app gets a panel | 2026-11-20, updated 11-30 |
+| [lineageos-meta-vr-stack.md](meta-os/lineageos-meta-vr-stack.md) | Meta's HALs, daemons and privileged apps, and open replacements, for LineageOS | 2026-11-20 |
+
+## tracking/
+
+| Note | What it covers | Written |
+| --- | --- | --- |
+| [tracking-map.md](tracking/tracking-map.md) | 6DoF tracking from sensors to pose; plan for Monado (route 3) | 2026-11-30 |
+
+## shell/: Quest Shell, our open-source home UI
+
+| Note | What it covers | Written |
+| --- | --- | --- |
+| [open-shell-spec.md](shell/open-shell-spec.md) | What Meta's shell calls, and a design for ours | 2026-11-29 |
+| [specs/](shell/specs/README.md) | Clean-room behaviour specs, one per feature; Quest Shell code is written from these alone | 2026-11-30 on |
+
+## updates-and-flags/
+
+| Note | What it covers | Written |
+| --- | --- | --- |
+| [update-blocking.md](updates-and-flags/update-blocking.md) | OS updates, app auto-updates (OCMS), Store, controller firmware, and the headset settings that block them | 2026-11-06 |
+| [questenhancer-comparison.md](updates-and-flags/questenhancer-comparison.md) | QuestEnhancer's flag hooks vs our mobileconfig route | 2026-11-05 |
+
+## Moved 2026-11-30
+
+Old paths, for links written before the reorganisation:
+
+| Old path | New path |
+| --- | --- |
+| `research/meta-vr-setup-overview.md` | `research/meta-os/meta-vr-setup-overview.md` |
+| `research/meta-framework-map.md` | `research/meta-os/meta-framework-map.md` |
+| `research/lineageos-meta-vr-stack.md` | `research/meta-os/lineageos-meta-vr-stack.md` |
+| `research/tracking-map.md` | `research/tracking/tracking-map.md` |
+| `research/open-shell-spec.md` | `research/shell/open-shell-spec.md` |
+| `research/shell-specs/` | `research/shell/specs/` |
+| `research/questenhancer-comparison.md` | `research/updates-and-flags/questenhancer-comparison.md` |
+| `meta-apps/UPDATE-BLOCKING-RESEARCH.md` | `research/updates-and-flags/update-blocking.md` |
