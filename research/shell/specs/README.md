@@ -22,3 +22,4 @@ deliberate changes; Headset checks.
 | 03 | Quick settings (plain-Android parts) | [03-quick-settings.md](03-quick-settings.md) |
 | 04 | Dock Library button opens Quest Shell (QuestEnhancer hook) | [04-dock-library-button.md](04-dock-library-button.md) |
 | 05 | Settings, batch 1: brightness test, storage, Android's own pages | [05-settings-batch1.md](05-settings-batch1.md) |
+| 06 | Settings, batch 2 (root): status LED, backlight, controller pairing, Wi-Fi adb | [06-settings-root.md](06-settings-root.md) |
