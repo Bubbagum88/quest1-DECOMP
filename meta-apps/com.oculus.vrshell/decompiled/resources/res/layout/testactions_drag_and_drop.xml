@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.debug.testactions.DragAndDropActions xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/testactions_drag_and_drop"
+    android:background="@color/colorDebugPanelBackground"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.oculus.vrshell.panels.views.ShellButton
+        android:id="@+id/drag_start_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:text="Start Drag"/>
+</com.oculus.panelapp.debug.testactions.DragAndDropActions>

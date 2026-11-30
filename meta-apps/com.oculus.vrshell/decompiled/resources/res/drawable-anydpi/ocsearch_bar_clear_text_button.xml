@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item android:state_hovered="true">
+                <shape android:shape="rectangle">
+                    <size
+                        android:height="@dimen/ocsearch_bar_icon_background_height"
+                        android:width="@dimen/ocsearch_bar_icon_background_width"/>
+                    <corners android:radius="@dimen/ocbutton_border_radius_qds"/>
+                    <solid android:color="?attr/ocHoverOverlay"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <size
+                        android:height="@dimen/ocsearch_bar_icon_background_height"
+                        android:width="@dimen/ocsearch_bar_icon_background_width"/>
+                    <solid android:color="@android:color/transparent"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item
+        android:gravity="center"
+        android:height="@dimen/octoolbar_default_icon_size"
+        android:width="@dimen/octoolbar_default_icon_size"
+        android:drawable="@drawable/oc_icon_close_circle_filled_24"/>
+</layer-list>

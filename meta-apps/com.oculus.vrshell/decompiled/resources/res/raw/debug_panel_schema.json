@@ -1,0 +1,69 @@
+{
+  "contents": [
+    {
+      "key": "hmd_pairing_code",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "marauder_device_id",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "telemetry_state",
+      "type": "string",
+      "default": "on",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_opt_in",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "autotransition_hands_controllers",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "crash_reports_enabled",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "disable_all_backup",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false,
+      "ui_description": "Turns off cloud backup services for all users/apps."
+    }
+  ]
+}

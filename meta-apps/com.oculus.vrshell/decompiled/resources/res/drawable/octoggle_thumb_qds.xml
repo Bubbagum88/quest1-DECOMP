@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="center"
+        android:left="?attr/ocToggleKnobMargin"
+        android:right="?attr/ocToggleKnobMargin">
+        <shape android:shape="oval">
+            <size
+                android:height="?attr/ocToggleKnobSize"
+                android:width="?attr/ocToggleKnobSize"/>
+            <solid android:color="?attr/ocControlIcon"/>
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <selector>
+            <item android:state_checked="true">
+                <vector
+                    android:height="16dp"
+                    android:width="16dp"
+                    android:viewportWidth="24"
+                    android:viewportHeight="24">
+                    <path
+                        android:fillColor="?attr/ocControlBackgroundActive"
+                        android:pathData="M9 19l-6-5.98l1.42-1.4L9 16.17L19.58 5.63L21 7.03L9 19z"
+                        android:fillType="evenOdd"/>
+                </vector>
+            </item>
+        </selector>
+    </item>
+</layer-list>

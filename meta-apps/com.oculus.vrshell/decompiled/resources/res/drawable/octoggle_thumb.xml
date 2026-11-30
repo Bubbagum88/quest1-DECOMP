@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="center"
+        android:left="?attr/ocToggleKnobMargin"
+        android:right="?attr/ocToggleKnobMargin">
+        <shape android:shape="oval">
+            <size
+                android:height="?attr/ocToggleKnobSize"
+                android:width="?attr/ocToggleKnobSize"/>
+            <solid android:color="?attr/ocControlIcon"/>
+        </shape>
+    </item>
+</layer-list>

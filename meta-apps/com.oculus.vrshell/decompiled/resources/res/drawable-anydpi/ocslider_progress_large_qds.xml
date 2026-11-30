@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:gravity="center_vertical"
+        android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp"/>
+            <size android:height="32dp"/>
+            <solid android:color="?attr/ocSliderBackground"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="center_vertical"
+        android:id="@android:id/progress">
+        <scale
+            android:scaleWidth="100%"
+            android:useIntrinsicSizeAsMinimum="true">
+            <shape android:shape="rectangle">
+                <corners android:radius="16dp"/>
+                <size
+                    android:height="32dp"
+                    android:width="32dp"/>
+                <solid android:color="?attr/ocPrimarySlider"/>
+            </shape>
+        </scale>
+    </item>
+</layer-list>

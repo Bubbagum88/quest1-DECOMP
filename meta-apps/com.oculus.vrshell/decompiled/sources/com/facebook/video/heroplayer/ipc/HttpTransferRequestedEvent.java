@@ -1,0 +1,350 @@
+package com.facebook.video.heroplayer.ipc;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.video.heroplayer.common.CacheType;
+import com.facebook.video.heroplayer.ipc.ServiceEvent;
+
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes.dex */
+public final class HttpTransferRequestedEvent extends ServiceEvent implements Parcelable {
+    public static final Parcelable.Creator<HttpTransferRequestedEvent> CREATOR = new Parcelable.Creator<HttpTransferRequestedEvent>() { // from class: com.facebook.video.heroplayer.ipc.HttpTransferRequestedEvent.1
+        @Override // android.os.Parcelable.Creator
+        public final /* bridge */ /* synthetic */ HttpTransferRequestedEvent[] newArray(int i) {
+            return new HttpTransferRequestedEvent[i];
+        }
+
+        @Override // android.os.Parcelable.Creator
+        public final /* bridge */ /* synthetic */ HttpTransferRequestedEvent createFromParcel(Parcel parcel) {
+            return new HttpTransferRequestedEvent(parcel);
+        }
+    };
+    public final long avgBitrate;
+    public final int bufferedDurationMs;
+    public final int bufferedDurationMsAtDataSpecCreation;
+    public final CacheType cacheType;
+    public final long cdnResponseTime;
+    public final String codec;
+    public final long confidenceBasedBitrateEstimate;
+    public final int confidencePctForBitrateEstimate;
+    public final String contentType;
+    public final String dataSourceFactory;
+    public final long dataSpecCreationTimeMs;
+    public final String exceptionMessage;
+    public final int expectedPredictedNumber;
+    public final int firstChunkSize;
+    public final boolean inRewoundState;
+    public final boolean isChunkedTransfer;
+    public final boolean isFBMS;
+    public final boolean isFbPredictiveDASH;
+    public final boolean isFirstTimePlay;
+    public final boolean isInWarmup;
+    public final boolean isLowestBitrate;
+    public final boolean isManifestDynamic;
+    public final boolean isPredictedURL;
+    public final boolean isPrefetch;
+    public final boolean isSkipAheadChunk;
+    public final boolean isSpherical;
+    public final boolean isSponsored;
+    public final boolean isTemplatedManifest;
+    public final int latestSegmentId;
+    public final long manifestFirstSegmentStartTs;
+    public final long manifestLastSegmentEndTs;
+    public final long manifestNumSegments;
+    public final int minimumLoadPositionMs;
+    public final int networkPriority;
+    public final long numSegmentsToEndOfManifest;
+    public final String oneObserved;
+    public final String oneReqWave;
+    public final String oneResWave;
+    public final String oneVariant;
+    public final String playOrigin;
+    public final String playSubOrigin;
+    public final long playerId;
+    public final String playerType;
+    public final int positionInUnit;
+    public final int predictedNumberMapping;
+    public final String prefetchSource;
+    public final String qualityLabel;
+    public final long requestedLength;
+    public final int segmentDurationMs;
+    public final long segmentStartMs;
+    public final long startVideoBandwidth;
+    public final long startVideoTTFB;
+    public final long startingByteOffset;
+    public final int streamType;
+    public final long timeMs;
+    public final int transferSeqNum;
+    public final long upstreamTTFB;
+    public final String url;
+    public final String videoBandwidthEstimateStr;
+    public final String videoId;
+    public final String vpSessionId;
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public HttpTransferRequestedEvent(long j, String str, long j2, String str2, String str3, boolean z, String str4, int i, CacheType cacheType, boolean z2, boolean z3, String str5, long j3, long j4, int i2, long j5, int i3, String str6, String str7, int i4, long j6, boolean z4, int i5, long j7, long j8, boolean z5, boolean z6, boolean z7, String str8, long j9, long j10, long j11, long j12, int i6, long j13, String str9, boolean z8, boolean z9, boolean z10, boolean z11, boolean z12, boolean z13, boolean z14, int i7, int i8, long j14, String str10, long j15, String str11, int i9, long j16, int i10, int i11, String str12, String str13, String str14, String str15, String str16, int i12, String str17, int i13) {
+        super(ServiceEvent.EventType.HTTP_TRANSFER_REQUESTED);
+        this.timeMs = j;
+        this.videoId = str;
+        this.playerId = j2;
+        this.url = str2;
+        this.exceptionMessage = str3;
+        this.isPrefetch = z;
+        this.prefetchSource = str4;
+        this.transferSeqNum = i;
+        this.cacheType = cacheType;
+        this.isFirstTimePlay = z2;
+        this.isInWarmup = z3;
+        this.playOrigin = str5;
+        this.playSubOrigin = str9;
+        this.startingByteOffset = j3;
+        this.requestedLength = j4;
+        this.streamType = i2;
+        this.segmentStartMs = j5;
+        this.segmentDurationMs = i3;
+        this.dataSourceFactory = str6;
+        this.qualityLabel = str7;
+        this.networkPriority = i4;
+        this.avgBitrate = j6;
+        this.isLowestBitrate = z4;
+        this.bufferedDurationMs = i5;
+        this.startVideoBandwidth = j7;
+        this.startVideoTTFB = j8;
+        this.isSpherical = z5;
+        this.isSponsored = z6;
+        this.isTemplatedManifest = z7;
+        this.videoBandwidthEstimateStr = str8;
+        this.upstreamTTFB = j9;
+        this.manifestFirstSegmentStartTs = j10;
+        this.manifestLastSegmentEndTs = j11;
+        this.manifestNumSegments = j12;
+        this.bufferedDurationMsAtDataSpecCreation = i6;
+        this.dataSpecCreationTimeMs = j13;
+        this.isFBMS = z8;
+        this.isFbPredictiveDASH = z9;
+        this.isSkipAheadChunk = z10;
+        this.inRewoundState = z11;
+        this.isManifestDynamic = z12;
+        this.isChunkedTransfer = z13;
+        this.isPredictedURL = z14;
+        this.expectedPredictedNumber = i8;
+        this.predictedNumberMapping = i7;
+        this.numSegmentsToEndOfManifest = j14;
+        this.codec = str10;
+        this.cdnResponseTime = j15;
+        this.contentType = str11;
+        this.latestSegmentId = i9;
+        this.confidenceBasedBitrateEstimate = j16;
+        this.confidencePctForBitrateEstimate = i10;
+        this.minimumLoadPositionMs = i11;
+        this.oneReqWave = str12;
+        this.oneResWave = str13;
+        this.oneObserved = str14;
+        this.oneVariant = str15;
+        this.playerType = str16;
+        this.positionInUnit = i12;
+        this.vpSessionId = str17;
+        this.firstChunkSize = i13;
+    }
+
+    public HttpTransferRequestedEvent(Parcel parcel) {
+        super(ServiceEvent.EventType.HTTP_TRANSFER_REQUESTED);
+        this.timeMs = parcel.readLong();
+        this.videoId = nullsafeReadString(parcel);
+        this.playerId = parcel.readLong();
+        this.url = parcel.readString();
+        this.exceptionMessage = parcel.readString();
+        this.isPrefetch = parcel.readByte() == 1;
+        this.prefetchSource = nullsafeReadString(parcel);
+        this.transferSeqNum = parcel.readInt();
+        CacheType cacheType = (CacheType) parcel.readValue(CacheType.class.getClassLoader());
+        this.cacheType = cacheType == null ? CacheType.NOT_APPLY : cacheType;
+        this.isFirstTimePlay = parcel.readByte() == 1;
+        this.isInWarmup = parcel.readByte() == 1;
+        this.playOrigin = nullsafeReadString(parcel);
+        this.playSubOrigin = parcel.readString();
+        this.startingByteOffset = parcel.readLong();
+        this.requestedLength = parcel.readLong();
+        this.streamType = parcel.readInt();
+        this.segmentStartMs = parcel.readLong();
+        this.segmentDurationMs = parcel.readInt();
+        this.dataSourceFactory = nullsafeReadString(parcel);
+        this.qualityLabel = nullsafeReadString(parcel);
+        this.networkPriority = parcel.readInt();
+        this.avgBitrate = parcel.readLong();
+        this.isLowestBitrate = parcel.readByte() == 1;
+        this.bufferedDurationMs = parcel.readInt();
+        this.startVideoBandwidth = parcel.readLong();
+        this.startVideoTTFB = parcel.readLong();
+        this.isSpherical = parcel.readByte() == 1;
+        this.isSponsored = parcel.readByte() == 1;
+        this.isTemplatedManifest = parcel.readByte() == 1;
+        this.videoBandwidthEstimateStr = nullsafeReadString(parcel);
+        this.upstreamTTFB = parcel.readLong();
+        this.manifestFirstSegmentStartTs = parcel.readLong();
+        this.manifestLastSegmentEndTs = parcel.readLong();
+        this.manifestNumSegments = parcel.readLong();
+        this.bufferedDurationMsAtDataSpecCreation = parcel.readInt();
+        this.dataSpecCreationTimeMs = parcel.readLong();
+        this.isFBMS = parcel.readByte() == 1;
+        this.isFbPredictiveDASH = parcel.readByte() == 1;
+        this.isSkipAheadChunk = parcel.readByte() == 1;
+        this.inRewoundState = parcel.readByte() == 1;
+        this.isManifestDynamic = parcel.readByte() == 1;
+        this.isChunkedTransfer = parcel.readByte() == 1;
+        this.isPredictedURL = parcel.readByte() == 1;
+        this.expectedPredictedNumber = parcel.readInt();
+        this.predictedNumberMapping = parcel.readInt();
+        this.numSegmentsToEndOfManifest = parcel.readLong();
+        this.codec = parcel.readString();
+        this.cdnResponseTime = parcel.readLong();
+        this.contentType = nullsafeReadString(parcel);
+        this.latestSegmentId = parcel.readInt();
+        this.confidenceBasedBitrateEstimate = parcel.readLong();
+        this.confidencePctForBitrateEstimate = parcel.readInt();
+        this.minimumLoadPositionMs = parcel.readInt();
+        this.oneReqWave = parcel.readString();
+        this.oneResWave = parcel.readString();
+        this.oneObserved = parcel.readString();
+        this.oneVariant = parcel.readString();
+        this.playerType = parcel.readString();
+        this.positionInUnit = parcel.readInt();
+        this.vpSessionId = parcel.readString();
+        this.firstChunkSize = parcel.readInt();
+    }
+
+    private static String nullsafeReadString(Parcel parcel) {
+        String string = parcel.readString();
+        return string != null ? string : "";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeLong(this.timeMs);
+        parcel.writeString(this.videoId);
+        parcel.writeLong(this.playerId);
+        parcel.writeString(this.url);
+        parcel.writeString(this.exceptionMessage);
+        parcel.writeByte(this.isPrefetch ? (byte) 1 : (byte) 0);
+        parcel.writeString(this.prefetchSource);
+        parcel.writeInt(this.transferSeqNum);
+        parcel.writeValue(this.cacheType);
+        parcel.writeByte(this.isFirstTimePlay ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isInWarmup ? (byte) 1 : (byte) 0);
+        parcel.writeString(this.playOrigin);
+        parcel.writeString(this.playSubOrigin);
+        parcel.writeLong(this.startingByteOffset);
+        parcel.writeLong(this.requestedLength);
+        parcel.writeInt(this.streamType);
+        parcel.writeLong(this.segmentStartMs);
+        parcel.writeInt(this.segmentDurationMs);
+        parcel.writeString(this.dataSourceFactory);
+        parcel.writeString(this.qualityLabel);
+        parcel.writeInt(this.networkPriority);
+        parcel.writeLong(this.avgBitrate);
+        parcel.writeByte(this.isLowestBitrate ? (byte) 1 : (byte) 0);
+        parcel.writeInt(this.bufferedDurationMs);
+        parcel.writeLong(this.startVideoBandwidth);
+        parcel.writeLong(this.startVideoTTFB);
+        parcel.writeByte(this.isSpherical ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isSponsored ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isTemplatedManifest ? (byte) 1 : (byte) 0);
+        parcel.writeString(this.videoBandwidthEstimateStr);
+        parcel.writeLong(this.upstreamTTFB);
+        parcel.writeLong(this.manifestFirstSegmentStartTs);
+        parcel.writeLong(this.manifestLastSegmentEndTs);
+        parcel.writeLong(this.manifestNumSegments);
+        parcel.writeInt(this.bufferedDurationMsAtDataSpecCreation);
+        parcel.writeLong(this.dataSpecCreationTimeMs);
+        parcel.writeByte(this.isFBMS ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isFbPredictiveDASH ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isSkipAheadChunk ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.inRewoundState ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isManifestDynamic ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isChunkedTransfer ? (byte) 1 : (byte) 0);
+        parcel.writeByte(this.isPredictedURL ? (byte) 1 : (byte) 0);
+        parcel.writeInt(this.expectedPredictedNumber);
+        parcel.writeInt(this.predictedNumberMapping);
+        parcel.writeLong(this.numSegmentsToEndOfManifest);
+        parcel.writeString(this.codec);
+        parcel.writeLong(this.cdnResponseTime);
+        parcel.writeString(this.contentType);
+        parcel.writeInt(this.latestSegmentId);
+        parcel.writeLong(this.confidenceBasedBitrateEstimate);
+        parcel.writeInt(this.confidencePctForBitrateEstimate);
+        parcel.writeInt(this.minimumLoadPositionMs);
+        parcel.writeString(this.oneReqWave);
+        parcel.writeString(this.oneResWave);
+        parcel.writeString(this.oneObserved);
+        parcel.writeString(this.oneVariant);
+        parcel.writeString(this.playerType);
+        parcel.writeInt(this.positionInUnit);
+        parcel.writeString(this.vpSessionId);
+        parcel.writeInt(this.firstChunkSize);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("timeMs=" + this.timeMs);
+        sb.append(", videoId=" + this.videoId);
+        sb.append(", playerId=" + this.playerId);
+        sb.append(", url=" + this.url);
+        sb.append(", exception=" + this.exceptionMessage);
+        sb.append(", isPrefetch=" + this.isPrefetch);
+        sb.append(", prefetchSource=" + this.prefetchSource);
+        sb.append(", seqNum=" + this.transferSeqNum);
+        sb.append(", cacheType=" + this.cacheType.mName);
+        sb.append(", isFirstPlay=" + this.isFirstTimePlay);
+        sb.append(", playOrigin=" + this.playOrigin);
+        sb.append(", startingByteOffset=" + this.startingByteOffset);
+        sb.append(", requestedLength=" + this.requestedLength);
+        sb.append(", streamType=" + this.streamType);
+        sb.append(", segmentStart=" + this.segmentStartMs);
+        sb.append(", segmentDuration=" + this.segmentDurationMs);
+        sb.append(", dataSourceFactory=" + this.dataSourceFactory);
+        sb.append(", qualityLabel=" + this.qualityLabel);
+        sb.append(", networkPriority=" + this.networkPriority);
+        sb.append(", bufferedDurationMs=" + this.bufferedDurationMs);
+        sb.append(", startVideoBandwidth=" + this.startVideoBandwidth);
+        sb.append(", startVideoTTFB=" + this.startVideoTTFB);
+        sb.append(", videoBandwidthEstimateStr=" + this.videoBandwidthEstimateStr);
+        sb.append(", upstreamTTFB=" + this.upstreamTTFB);
+        sb.append(", manifestFirstSegmentStartTs=" + this.manifestFirstSegmentStartTs);
+        sb.append(", manifestLastSegmentEndTs=" + this.manifestLastSegmentEndTs);
+        sb.append(", manifestNumSegments=" + this.manifestNumSegments);
+        sb.append(", bufferedDurationMsAtDataSpecCreation=" + this.bufferedDurationMsAtDataSpecCreation);
+        sb.append(", dataSpecCreationTimeMs=" + this.dataSpecCreationTimeMs);
+        sb.append(", playSubOrigin=" + this.playSubOrigin);
+        sb.append(", isFBMS=" + this.isFBMS);
+        sb.append(", isFbPredictiveDASH=" + this.isFbPredictiveDASH);
+        sb.append(", isSkipAheadChunk=" + this.isSkipAheadChunk);
+        sb.append(", inRewoundState=" + this.inRewoundState);
+        sb.append(", isManifestDynamic=" + this.isManifestDynamic);
+        sb.append(", isChunkedTransfer=" + this.isChunkedTransfer);
+        sb.append(", isPredictedURL=" + this.isPredictedURL);
+        sb.append(", expectedPredictedNumber=" + this.expectedPredictedNumber);
+        sb.append(", predictedNumberMapping=" + this.predictedNumberMapping);
+        sb.append(", numSegmentsToEndOfManifest= " + this.numSegmentsToEndOfManifest);
+        sb.append(", codec= " + this.codec);
+        sb.append(", cdnResponseTime= " + this.cdnResponseTime);
+        sb.append(", contentType= " + this.contentType);
+        sb.append(", latestSegmentId= " + this.latestSegmentId);
+        sb.append(", confidenceBasedBitrateEstimate=" + this.confidenceBasedBitrateEstimate);
+        sb.append(", confidencePctForBitrateEstimate=" + this.confidencePctForBitrateEstimate);
+        sb.append(", minimumLoadPositionMs=" + this.minimumLoadPositionMs);
+        sb.append(", oneReqWave=" + this.oneReqWave);
+        sb.append(", oneResWave=" + this.oneResWave);
+        sb.append(", oneObserved=" + this.oneObserved);
+        sb.append(", oneVariant=" + this.oneVariant);
+        sb.append(", playerType=" + this.playerType);
+        sb.append(", positionInUnit=" + this.positionInUnit);
+        sb.append(", vpSessionId=" + this.vpSessionId);
+        sb.append(", firstChunkSize=" + this.firstChunkSize);
+        return sb.toString();
+    }
+}

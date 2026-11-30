@@ -1,0 +1,23 @@
+package com.google.android.exoplayer2.util;
+
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+
+/* loaded from: classes.dex */
+public final class XmlPullParserUtil {
+    public static boolean isEndTag(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {
+        return isEndTag(xmlPullParser) && xmlPullParser.getName().equals(str);
+    }
+
+    private static boolean isEndTag(XmlPullParser xmlPullParser) throws XmlPullParserException {
+        return xmlPullParser.getEventType() == 3;
+    }
+
+    public static boolean isStartTag(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {
+        return isStartTag(xmlPullParser) && xmlPullParser.getName().equals(str);
+    }
+
+    public static boolean isStartTag(XmlPullParser xmlPullParser) throws XmlPullParserException {
+        return xmlPullParser.getEventType() == 2;
+    }
+}

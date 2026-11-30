@@ -1,0 +1,668 @@
+{
+  "contents": [
+    {
+      "key": "mouse_sensitivity",
+      "type": "double",
+      "default": "3",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_scroll_speed",
+      "type": "double",
+      "default": "5",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_invert_scroll",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_swap_primary_btn",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "mouse_cursor_scale",
+      "type": "double",
+      "default": "5",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "keyboard_autocorrect_disabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "physical_tracked_local_keyboard",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "physical_tracked_remote_keyboard",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "physical_tracked_keyboard_in_shell_enabled",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "default_shell_application",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "continued_education_seen_recenter_education",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "continued_education_seen_show_taskbar_count",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "link_connection_dialog_disabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "assistant_panel_head_tethering",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "shell_configuration_type",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "controller_emulation_mode",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "automation_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "automation_ignore_app_upgrade_checks",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "automation_ignore_all_launch_checks",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "automation_enable_trusted_app_launch",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "local_account_mode_enabled_v1",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "airlink_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "airlink_paired_pc_service_name",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "quest_link_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "world_from_imu_y_offset",
+      "type": "float",
+      "default": "0.0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "passthrough_button_user_transition",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrs_rewind_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "do_not_disturb",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "immersive_do_not_disturb",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "immersive_dnd_boot_count",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "hand_tracking_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "hand_tracking_opt_in",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "autotransition_hands_controllers",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "environment_default",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "environment_selected",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "environment_customization",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "resolved_environment",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "passthrough_on_demand_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_ui_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_always_show_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_paused",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_allow_guardian",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_backfill_complete",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_pre_ota_complete",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_complete",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_guardian_setup_entered",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_guardian_setup_complete",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_quick_actions_menu_gk_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_multiapp_persistent_session_apps",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_openxr_overlay_override",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "vrshell_openxr_shell_override",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "has_seen_guidance_for_passthrough_nux",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "seen_stationary_guardian_update_nux",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "vrshell_quick_actions_menu_seen_nux",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "hand_tracking_override_version",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_launch_check_locked_apps",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "vrshell_launch_check_apps_lock_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "vrshell_launch_check_launch_locked_app",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "vrshell_color_space",
+      "type": "integer",
+      "default": "2",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 1, 2, 3 ],
+      "ui_description": "Determines which color space to use (experiment). (1 = Rec.2020, 2 = Rift CV1, 3 = Rec.709)"
+    },
+    {
+      "key": "capability_social_all",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capability_system_sideloaded_app",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "capability_system_oculus_link",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "orthofit_should_run_ui",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "display_brightness_last_changed",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "calibration_nux_fit_adjustment_consented",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "shell_home_ux_app_enabled",
+      "type": "boolean",
+      "default": "true",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "direct_touch_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "direct_touch_tablet_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "direct_touch_tablet_z_distance",
+      "type": "float",
+      "default": "0.5",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "persist_notifications_by_default",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "vrshell_display_preservation_preferences",
+      "type": "string",
+      "default": "{}",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "full_calibration_completed_or_declined",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "anchor_persistence_cloud_anchor_service_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "has_seen_spatial_data_sharing_notice",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true
+    },
+    {
+      "key": "shellenv_copresence_observer_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_description": "If activated, local user will become invisible to self and other Co-Presence participants, and hotspot conflict resolution will ignore them."
+    },
+    {
+      "key": "swap_enabled",
+      "type": "boolean",
+      "default": false,
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Creates a 1GB swap file on disk"
+    },
+    {
+      "key": "meta_account_checkpointed",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_description": "If enabled, prevents the user from launching immersive apps after being checkpointed."
+    },
+    {
+      "key": "head_controller_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": false,
+      "scope": "user",
+      "isOwner": false
+    },
+    {
+      "key": "integrity_apk_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "isOwner": false
+    },
+    {
+      "key": "shellenv_custom_locomotion_hotspots_enabled",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ -1, 0, 1 ],
+      "ui_description": "Enable showing custom locomotion hotspots in system Home -1: default, 0: disable, 1: enable"
+    },
+    {
+      "key": "copresence_update_environment_in_multiplayer_home",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ -1, 0, 1 ],
+      "ui_description": "Enable changing Home environment while in a co-presence session. -1: default, 0: disable, 1: enable"
+    },
+    {
+      "key": "managed_device",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": false,
+      "scope": "system",
+      "isOwner": false
+    }
+  ]
+}

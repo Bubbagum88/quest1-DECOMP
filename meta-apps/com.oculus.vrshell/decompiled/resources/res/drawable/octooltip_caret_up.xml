@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="@dimen/octooltip_arrow_half_size"
+    android:width="@dimen/octooltip_arrow_size"
+    android:viewportWidth="2"
+    android:viewportHeight="1">
+    <path
+        android:fillColor="?attr/ocTooltipBackground"
+        android:pathData="M0,1 L1,0 L2,1 Z"
+        android:strokeColor="?attr/ocTooltipBackground"/>
+</vector>

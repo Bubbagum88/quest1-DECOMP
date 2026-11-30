@@ -1,0 +1,28 @@
+{
+  "preload": "all",
+  "sounds": {
+    "close1": "apk://com.oculus.vrshell/assets/audio/sfx_back.ogg",
+    "hover1": "apk://com.oculus.vrshell/assets/audio/sfx_hover.ogg",
+    "scroll1": "apk://com.oculus.vrshell/assets/audio/sfx_scroll.ogg",
+    "select1": "apk://com.oculus.vrshell/assets/audio/sfx_release_main.ogg",
+    "select3": "apk://com.oculus.vrshell/assets/audio/ui_select_neg_m.ogg",
+    "success1": "apk://com.oculus.vrshell/assets/audio/ui_success_01.ogg",
+    "appear1": "apk://com.oculus.vrshell/assets/audio/ui_appear.ogg",
+    "disappear1": "apk://com.oculus.vrshell/assets/audio/ui_disappear.ogg",
+    "press1": "apk://com.oculus.vrshell/assets/audio/sfx_press.ogg",
+    "sysgesture1": "apk://com.oculus.vrshell/assets/audio/sfx_system_gesture.ogg",
+    "grab": "apk://com.oculus.vrshell/assets/audio/sfx_grab.ogg",
+    "drop": "apk://com.oculus.vrshell/assets/audio/sfx_drop.ogg",
+    "keyboardPress1": "apk://com.oculus.vrshell/assets/audio/kb_press.ogg",
+    "keyboardHover1": "apk://com.oculus.vrshell/assets/audio/kb_hover.ogg",
+    "keyboardBackspace1": "apk://com.oculus.vrshell/assets/audio/kb_backspace.ogg",
+    "keyboardLayout1": "apk://com.oculus.vrshell/assets/audio/kb_layout.ogg",
+    "keyboardTranscriptionDing1": "apk://com.oculus.vrshell/assets/audio/kb_transcribe_ding.ogg",
+    "directPress1": "apk://com.oculus.vrshell/assets/audio/vr_encanto_direct_press.ogg",
+    "directSelect1": "apk://com.oculus.vrshell/assets/audio/vr_encanto_direct_release.ogg",
+    "keyboardDirectBackspace": "apk://com.oculus.vrshell/assets/audio/vr_keyboard_delete.ogg",
+    "keyboardDirectPrimary": "apk://com.oculus.vrshell/assets/audio/vr_keyboard_primarykey.ogg",
+    "keyboardDirectSecondary": "apk://com.oculus.vrshell/assets/audio/vr_keyboard_secondarykey.ogg",
+    "keyboardDirectTypeahead": "apk://com.oculus.vrshell/assets/audio/vr_keyboard_accept.ogg"
+  }
+}

@@ -165,6 +165,8 @@ requirements not checked) and `lineage` (plain AOSP plus our own services).
 
 ## 7. Next steps (each needs isaac's OK)
 
+VrShell decompiled 2026-11-30: `meta-apps/com.oculus.vrshell/NOTES.md`. Short answer: the bar is a compiled-in SystemUX component in VrShell's native code, so replacing the dock in place needs a patch, not just a new panel app.
+
 1. **Decompile VrShell** (`/system/priv-app/VrShell/VrShell.apk`, pulled
    2026-11-05 to `research\meta-settings\` on isaac's PC) into
    `meta-apps/com.oculus.vrshell`: route table, how the bar is chosen,
