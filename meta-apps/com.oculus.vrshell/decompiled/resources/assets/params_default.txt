@@ -1,0 +1,7 @@
+@generated SignedSource<<038cce0b94c5d3b9b6b62fa1b3153ac8>>
+DeviceConfig,params_default.txt,V1
+oculus_shared_systemshell:oculus_copresence_environment_loading_fake_progress_millis=5000
+oculus_systemshell:oc_keyboard_dictation_silence_timeout_ms=-1
+oculus_systemshell:oculus_vrshell_qam_ptod_enabled=true
+oculus_systemshell:oc_library_app_lock=true
+oculus_systemshell:xr_spatial_anchor_sharing_privacy_dialog=true

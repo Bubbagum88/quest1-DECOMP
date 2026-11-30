@@ -1,0 +1,129 @@
+package com.oculus.vrshell.panels.accessibility;
+
+import android.graphics.Rect;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Objects;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* loaded from: classes.dex */
+public final class PanelAccessibilityNode {
+    public final List<PanelAccessibilityNode> children;
+    public final Info info;
+
+    public PanelAccessibilityNode(Info info, List<PanelAccessibilityNode> list) {
+        this.info = info;
+        this.children = list;
+    }
+
+    public final JSONObject toJSONObject() throws JSONException {
+        JSONObject jSONObject = this.info.toJSONObject();
+        try {
+            JSONArray jSONArray = new JSONArray();
+            Iterator<PanelAccessibilityNode> it = this.children.iterator();
+            while (it.hasNext()) {
+                jSONArray.put(it.next().toJSONObject());
+            }
+            jSONObject.put("children", jSONArray);
+        } catch (JSONException unused) {
+        }
+        return jSONObject;
+    }
+
+    public final String toString() {
+        try {
+            return toJSONObject().toString(2);
+        } catch (JSONException unused) {
+            return toJSONObject().toString();
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof PanelAccessibilityNode)) {
+            return false;
+        }
+        if (obj == this) {
+            return true;
+        }
+        PanelAccessibilityNode panelAccessibilityNode = (PanelAccessibilityNode) obj;
+        return this.info.equals(panelAccessibilityNode.info) && this.children.equals(panelAccessibilityNode.children);
+    }
+
+    public final int hashCode() {
+        return Objects.hash(this.info, this.children);
+    }
+
+    public static class Info {
+        public final Rect bounds;
+        public final String contentDescription;
+        public final String id;
+
+        Info(String str, String str2, Rect rect) {
+            this.id = str;
+            this.contentDescription = str2;
+            this.bounds = rect;
+        }
+
+        public final JSONObject toJSONObject() throws JSONException {
+            JSONObject jSONObject = new JSONObject();
+            try {
+                jSONObject.put("id", this.id);
+                jSONObject.putOpt("label", this.contentDescription);
+                if (this.bounds != null) {
+                    JSONObject jSONObject2 = new JSONObject();
+                    JSONObject jSONObject3 = new JSONObject();
+                    JSONObject jSONObject4 = new JSONObject();
+                    jSONObject4.put("left", this.bounds.left);
+                    jSONObject4.put("top", this.bounds.top);
+                    jSONObject4.put("right", this.bounds.right);
+                    jSONObject4.put("bottom", this.bounds.bottom);
+                    jSONObject3.put("type", "rect");
+                    jSONObject3.put("shape", jSONObject4);
+                    jSONObject2.put("collider", jSONObject3);
+                    jSONObject.put("interact2dComponent", jSONObject2);
+                }
+            } catch (JSONException unused) {
+            }
+            return jSONObject;
+        }
+
+        public final String toString() {
+            try {
+                return toJSONObject().toString(2);
+            } catch (JSONException unused) {
+                return toJSONObject().toString();
+            }
+        }
+
+        public final boolean equals(Object obj) {
+            if (!(obj instanceof Info)) {
+                return false;
+            }
+            if (obj == this) {
+                return true;
+            }
+            Info info = (Info) obj;
+            return this.id.equals(info.id) && Objects.equals(this.contentDescription, info.contentDescription) && Objects.equals(this.bounds, info.bounds);
+        }
+
+        public final int hashCode() {
+            return Objects.hash(this.id, this.bounds);
+        }
+
+        public static class Builder {
+            Rect bounds;
+            String contentDescription;
+            private final String id;
+
+            Builder(String str) {
+                this.id = str;
+            }
+
+            public final Info build() {
+                return new Info(this.id, this.contentDescription, this.bounds);
+            }
+        }
+    }
+}

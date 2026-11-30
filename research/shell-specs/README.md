@@ -1,0 +1,22 @@
+# Quest Shell behaviour specs
+
+Clean-room specs for Quest Shell (open source, `shell` branch of
+Bubbagum88/QuestEnhancer). Each spec says what a feature of Meta's shell
+does, from reading the SystemUX decompile in this repo, in behaviour terms
+only: what the user sees, states, edge cases, and which plain Android APIs
+can give the same result. No Meta code, class names, method names, string
+resources or structure are carried over.
+
+The Quest Shell code for a feature is written from its spec alone; the code
+PR cites the spec, never the decompile. (Limit: the same agent writes both
+halves, so this is a discipline, not a two-person clean room.)
+
+Each spec has the same sections: Purpose; What the user sees and does;
+States and edge cases; Data (stock source vs ours); Permissions; Our
+deliberate changes; Headset checks.
+
+| # | Feature | Spec |
+| --- | --- | --- |
+| 01 | Library v2: sort, filter, search, details | [01-library.md](01-library.md) |
+| 02 | Dock recents | [02-dock-recents.md](02-dock-recents.md) |
+| 03 | Quick settings (plain-Android parts) | [03-quick-settings.md](03-quick-settings.md) |

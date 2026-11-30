@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.ocui.OCTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textColor="?attr/ocPrimaryButtonText"
+    android:gravity="center"
+    android:id="@+id/overflow_circle"
+    android:background="@drawable/ocbutton_secondary_circle"
+    android:layout_width="@dimen/ocfacepile_icon_border_diameter"
+    android:layout_height="@dimen/ocfacepile_icon_border_diameter"
+    android:maxLength="2"
+    android:textAlignment="center"/>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.dogfood.tabs.DogfoodAppManagementTab xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/dogfood_app_management_tab"
+    android:paddingLeft="26dp"
+    android:paddingTop="26dp"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="16sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="App Mgmt Debug Panel Tab"/>
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:id="@+id/dogfood_app_mgmt_button_bar"
+        android:background="@drawable/dogfood_bottom_background"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+        <Button
+            android:textSize="11sp"
+            android:id="@+id/dogfood_app_management_set_ocms_status_view"
+            android:background="@drawable/button_background_secondary"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
+            android:text="OCMS status"/>
+        <Button
+            android:textSize="11sp"
+            android:id="@+id/dogfood_app_management_set_app_page_view"
+            android:background="@drawable/button_background_secondary"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
+            android:text="App Page"/>
+        <Button
+            android:textSize="11sp"
+            android:id="@+id/dogfood_app_management_set_progress_view"
+            android:background="@drawable/button_background_secondary"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
+            android:text="Progress"/>
+        <Button
+            android:textSize="11sp"
+            android:id="@+id/dogfood_app_management_set_sandbox_view"
+            android:background="@drawable/button_background_secondary"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginRight="10dp"
+            android:text="Sandbox"/>
+    </LinearLayout>
+    <FrameLayout
+        android:id="@+id/dogfood_app_management_view_switch"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include layout="@layout/dogfood_app_management_ocms_status_view"/>
+        <include layout="@layout/dogfood_app_management_app_page_view"/>
+        <include layout="@layout/dogfood_app_management_progress_view"/>
+        <include layout="@layout/dogfood_app_management_sandbox_view"/>
+    </FrameLayout>
+</com.oculus.panelapp.dogfood.tabs.DogfoodAppManagementTab>

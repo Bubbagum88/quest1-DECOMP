@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.shellhomeux.MirrorCTAView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/constraintLayout"
+        android:clipToPadding="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mirrorTagContainer"
+            android:background="@drawable/rounded_mirror_cta_rect"
+            android:paddingTop="@dimen/editAvatarTopPadding"
+            android:paddingBottom="@dimen/editAvatarBottomPadding"
+            android:clipToPadding="false"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/mirrorCTAContainerHeight"
+            android:paddingHorizontal="@dimen/editAvatarHorizontalPadding"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+            <com.oculus.ocui.OCTextView
+                android:ellipsize="end"
+                android:id="@+id/mirrorCTATextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxWidth="500dp"
+                android:text="@string/mirror_edit_avatar_cta"
+                android:maxLines="1"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                style="@style/Body1"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.oculus.panelapp.shellhomeux.MirrorCTAView>

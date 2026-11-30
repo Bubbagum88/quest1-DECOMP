@@ -1,0 +1,139 @@
+package okhttp3.internal.connection;
+
+import java.io.IOException;
+import java.lang.ref.Reference;
+import java.net.Proxy;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.SynchronousQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import okhttp3.Address;
+import okhttp3.Route;
+import okhttp3.internal.Util;
+import okhttp3.internal.connection.Transmitter;
+import okhttp3.internal.platform.Platform;
+
+/* loaded from: classes.dex */
+public final class RealConnectionPool {
+    static final /* synthetic */ boolean $assertionsDisabled = false;
+    static final Executor executor = new ThreadPoolExecutor(0, Integer.MAX_VALUE, 60, TimeUnit.SECONDS, new SynchronousQueue(), Util.threadFactory("OkHttp ConnectionPool", true));
+    boolean cleanupRunning;
+    private final long keepAliveDurationNs;
+    final int maxIdleConnections;
+    final Runnable cleanupRunnable = new Runnable() { // from class: okhttp3.internal.connection.-$$Lambda$RealConnectionPool$Cy61BJKpsrwSB_hQmB_R9MngVNU
+        @Override // java.lang.Runnable
+        public final void run() throws IOException {
+            this.f$0.lambda$new$0$RealConnectionPool();
+        }
+    };
+    final Deque<RealConnection> connections = new ArrayDeque();
+    final RouteDatabase routeDatabase = new RouteDatabase();
+
+    public /* synthetic */ void lambda$new$0$RealConnectionPool() throws IOException {
+        while (true) {
+            long jCleanup = cleanup(System.nanoTime());
+            if (jCleanup == -1) {
+                return;
+            }
+            if (jCleanup > 0) {
+                long j = jCleanup / 1000000;
+                long j2 = jCleanup - (1000000 * j);
+                synchronized (this) {
+                    try {
+                        wait(j, (int) j2);
+                    } catch (InterruptedException unused) {
+                    }
+                }
+            }
+        }
+    }
+
+    public RealConnectionPool(int i, long j, TimeUnit timeUnit) {
+        this.maxIdleConnections = i;
+        this.keepAliveDurationNs = timeUnit.toNanos(j);
+        if (j > 0) {
+            return;
+        }
+        throw new IllegalArgumentException("keepAliveDuration <= 0: " + j);
+    }
+
+    final boolean transmitterAcquirePooledConnection(Address address, Transmitter transmitter, List<Route> list, boolean z) {
+        for (RealConnection realConnection : this.connections) {
+            if (!z || realConnection.isMultiplexed()) {
+                if (realConnection.isEligible(address, list)) {
+                    transmitter.acquireConnectionNoEvents(realConnection);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private long cleanup(long j) throws IOException {
+        int size;
+        synchronized (this) {
+            long j2 = Long.MIN_VALUE;
+            RealConnection realConnection = null;
+            int i = 0;
+            int i2 = 0;
+            for (RealConnection realConnection2 : this.connections) {
+                List<Reference<Transmitter>> list = realConnection2.transmitters;
+                int i3 = 0;
+                while (true) {
+                    if (i3 < list.size()) {
+                        Reference<Transmitter> reference = list.get(i3);
+                        if (reference.get() == null) {
+                            Platform.PLATFORM.logCloseableLeak("A connection to " + realConnection2.route.address.url + " was leaked. Did you forget to close a response body?", ((Transmitter.TransmitterReference) reference).callStackTrace);
+                            list.remove(i3);
+                            realConnection2.noNewExchanges = true;
+                            if (list.isEmpty()) {
+                                realConnection2.idleAtNanos = j - this.keepAliveDurationNs;
+                                size = 0;
+                                break;
+                            }
+                        } else {
+                            i3++;
+                        }
+                    } else {
+                        size = list.size();
+                        break;
+                    }
+                }
+                if (size > 0) {
+                    i2++;
+                } else {
+                    i++;
+                    long j3 = j - realConnection2.idleAtNanos;
+                    if (j3 > j2) {
+                        realConnection = realConnection2;
+                        j2 = j3;
+                    }
+                }
+            }
+            if (j2 < this.keepAliveDurationNs && i <= this.maxIdleConnections) {
+                if (i > 0) {
+                    return this.keepAliveDurationNs - j2;
+                }
+                if (i2 > 0) {
+                    return this.keepAliveDurationNs;
+                }
+                this.cleanupRunning = false;
+                return -1L;
+            }
+            this.connections.remove(realConnection);
+            Util.closeQuietly(realConnection.socket);
+            return 0L;
+        }
+    }
+
+    public final void connectFailed(Route route, IOException iOException) {
+        if (route.proxy.type() != Proxy.Type.DIRECT) {
+            Address address = route.address;
+            address.proxySelector.connectFailed(address.url.uri(), route.proxy.address(), iOException);
+        }
+        this.routeDatabase.failed(route);
+    }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <selector>
+            <item
+                android:state_enabled="false"
+                android:alpha="@dimen/ocopacity_disabled_opacity">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/key_corner_radius_qds2"/>
+                    <solid android:color="?attr/ocContextMenuBackground"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/key_corner_radius_qds2"/>
+                    <solid android:color="?attr/ocContextMenuBackground"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item>
+        <selector>
+            <item
+                android:state_enabled="false"
+                android:drawable="@android:color/transparent"/>
+            <item android:state_hovered="true">
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/key_corner_radius_qds2"/>
+                    <solid android:color="?attr/ocKeyboardPressedOverlay"/>
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent"/>
+        </selector>
+    </item>
+</layer-list>

@@ -1,0 +1,69 @@
+package com.oculus.android.exoplayer2.decoder;
+
+import java.nio.ByteBuffer;
+
+/* loaded from: classes.dex */
+public class DecoderInputBuffer extends Buffer {
+    public final int bufferReplacementMode;
+    public final CryptoInfo cryptoInfo = new CryptoInfo();
+    public ByteBuffer data;
+    public long timeUs;
+
+    public static DecoderInputBuffer newFlagsOnlyInstance() {
+        return new DecoderInputBuffer(0);
+    }
+
+    public DecoderInputBuffer(int i) {
+        this.bufferReplacementMode = i;
+    }
+
+    public final void ensureSpaceForWrite(int i) throws IllegalStateException {
+        ByteBuffer byteBuffer = this.data;
+        if (byteBuffer == null) {
+            this.data = createReplacementByteBuffer(i);
+            return;
+        }
+        int iCapacity = byteBuffer.capacity();
+        int iPosition = this.data.position();
+        int i2 = i + iPosition;
+        if (iCapacity >= i2) {
+            return;
+        }
+        ByteBuffer byteBufferCreateReplacementByteBuffer = createReplacementByteBuffer(i2);
+        if (iPosition > 0) {
+            this.data.position(0);
+            this.data.limit(iPosition);
+            byteBufferCreateReplacementByteBuffer.put(this.data);
+        }
+        this.data = byteBufferCreateReplacementByteBuffer;
+    }
+
+    public final boolean isEncrypted() {
+        return getFlag(1073741824);
+    }
+
+    public final void flip() {
+        this.data.flip();
+    }
+
+    @Override // com.oculus.android.exoplayer2.decoder.Buffer
+    public void clear() {
+        super.clear();
+        ByteBuffer byteBuffer = this.data;
+        if (byteBuffer != null) {
+            byteBuffer.clear();
+        }
+    }
+
+    private ByteBuffer createReplacementByteBuffer(int i) {
+        int i2 = this.bufferReplacementMode;
+        if (i2 == 1) {
+            return ByteBuffer.allocate(i);
+        }
+        if (i2 == 2) {
+            return ByteBuffer.allocateDirect(i);
+        }
+        ByteBuffer byteBuffer = this.data;
+        throw new IllegalStateException("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+    }
+}

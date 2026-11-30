@@ -1,0 +1,665 @@
+{
+  "contents": [
+    {
+      "key": "debug_toggle_copresence_audio_latency_measurement",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_description": "Toggle Co-Presence audio latency measurement"
+    },
+    {
+      "key": "debug_hide_injected_views_this_frame",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Temporarily disable debug view injection (for visualizing geometry)."
+    },
+    {
+      "key": "debug_render_show_panel_mips",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turn on/off the rendering flag for showing mip map levels used when rendering a panel layer."
+    },
+    {
+      "key": "debug_render_visualize_swaps",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turn on/off the rendering flag for changing the color on the layer every time a new update is copied. This can be used to find invalidation issues."
+    },
+    {
+      "key": "debug_render_show_scene_mips",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on/off the mip color visualizations for the 3D scene."
+    },
+    {
+      "key": "debug_log_surface_rendering_details",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on/off debug logging for 3D surfaces."
+    },
+    {
+      "key": "debug_panels_toggle_on_oculus_button",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Enables panel visibility and re-centering toggling on oculus button press."
+    },
+    {
+      "key": "debug_ignore_environment_changes",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on/off the ability for panel apps to show a new environment."
+    },
+    {
+      "key": "debug_log_shell_to_panel_ipc",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on logging of Shell commands sent to panels."
+    },
+    {
+      "key": "debug_log_panel_to_shell_ipc",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on logging of Panel commands sent to the Shell."
+    },
+    {
+      "key": "debug_log_shell_to_panel_ipc_filter",
+      "type": "string",
+      "default": ".*",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Regex applied to logged IPC commands from Shell to panel. Only log IPC commands that match the regex."
+    },
+    {
+      "key": "debug_log_panel_to_shell_ipc_filter",
+      "type": "string",
+      "default": ".*",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Regex applied to logged IPC commands from panel to Shell. Only log IPC commands that match the regex."
+    },
+    {
+      "key": "debug_ignore_device_mount_state",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns off application notification of HMD mounted/unmounted events."
+    },
+    {
+      "key": "debug_log_android_key_messages",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on logging of the Android key event messages from the MainActivity. This comes from either a Bluetooth keyboard or Joypad."
+    },
+    {
+      "key": "debug_disable_ipc_security",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns off the SecurityInvariant checks on the IPC parser allowing applications to use otherwise restricted commands. This is useful for testing exploring commands that require a security review."
+    },
+    {
+      "key": "debug_force_display_refresh_rate",
+      "type": "float",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces the configured display refresh rate to the specified value. Does not guarantee the compositor will grant the request."
+    },
+    {
+      "key": "debug_force_floor_height_offset",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces the floor height offset used by NUX post-OTA."
+    },
+    {
+      "key": "debug_force_suggested_media_fps",
+      "type": "float",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces the media FPS rate to a given value that will be used to derive a display refresh rate."
+    },
+    {
+      "key": "debug_automation_view_ids",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on/off display of tooltips containing the automation view id for the hovered element."
+    },
+    {
+      "key": "debug_videosdk_debug_surface",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turns on/off a debug surface within the Video SDK to show a debug overlay."
+    },
+    {
+      "key": "debug_multiapp_enable_dragdrop",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Enable generalized drag drop."
+    },
+    {
+      "key": "debug_multiapp_persistent_session",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Persist multi-app session when recovering from restart and crash."
+    },
+    {
+      "key": "debug_multi_task_experimental_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Controls various experimental features in multi-tasking mode."
+    },
+    {
+      "key": "debug_keyboard_remote_input",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the feature for keyboard allowing you to send text from your phone."
+    },
+    {
+      "key": "debug_keyboard_transcription",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the feature for transcription."
+    },
+    {
+      "key": "debug_keyboard_tracking_on",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the feature for tracked physical keyboards."
+    },
+    {
+      "key": "debug_keyboard_typeahead",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the feature for type-ahead."
+    },
+    {
+      "key": "debug_keyboard_autocorrect",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the feature for auto-correct."
+    },
+    {
+      "key": "debug_keyboard_v3_layout",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces on the v3 keyboard layout."
+    },
+    {
+      "key": "debug_allow_override_pixel_density",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines if the pixel density settings should be used to override the system default."
+    },
+    {
+      "key": "debug_override_display_density",
+      "type": "integer",
+      "default": "20",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 ],
+      "ui_description": "Sets the number of display pixels per visual degree."
+    },
+    {
+      "key": "debug_override_render_density",
+      "type": "float",
+      "default": "1.0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 1.0, 1.25, 1.5, 1.75, 2.0 ],
+      "ui_description": "Sets a scale factor for increasing the size of rendered textures."
+    },
+    {
+      "key": "debug_vrdesktop_enable_customization",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines if VRDesktop customization settings should be applied."
+    },
+    {
+      "key": "debug_vrdesktop_override_width",
+      "type": "integer",
+      "default": "1920",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines the VRDesktop initialization width."
+    },
+    {
+      "key": "debug_vrdesktop_override_height",
+      "type": "integer",
+      "default": "1080",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines the VRDesktop initialization height."
+    },
+    {
+      "key": "debug_vrdesktop_override_density",
+      "type": "integer",
+      "default": "160",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines the VRDesktop display density."
+    },
+    {
+      "key": "debug_vrdesktop_override_panel_shape",
+      "type": "integer",
+      "default": "2",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 1, 2, 3 ],
+      "ui_description": "Determines the VRDesktop panel shape. (1 = flat, 2 = cylinder, 3 = cylinder portrait)"
+    },
+    {
+      "key": "debug_vrdesktop_override_panel_screenscale",
+      "type": "float",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines the VRDesktop VirtualDisplay screen scale, layer scale density."
+    },
+    {
+      "key": "debug_vrdesktop_enable_supersampling",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines if VRDesktop layer should be super-sampled."
+    },
+    {
+      "key": "debug_launch_next_app_with_target",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ -1, 0, 1, 2, 3 ],
+      "ui_description": "Force target of next application launch, resetting to default after launch (-1 = no override, 0 = default, 1 = self, 2 = other, 3 = modal)"
+    },
+    {
+      "key": "debug_force_render_layers_as_surfaces",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Force VR layers to render as surfaces instead. Does not impact Direct-to-timewarp layers."
+    },
+    {
+      "key": "debug_force_shell_video_player_drm",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Forces all content to play as if DRM protected. Used to debug DRM differences without access to DRM content."
+    },
+    {
+      "key": "debug_input_rendering_mode",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 0, 1, 2 ],
+      "ui_description": "Determines the input rendering mode. (0 = use GK, 1 = shellenv, 2 = vrshell)"
+    },
+    {
+      "key": "debug_ignore_layer_config_option_inhibit_capture",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Disables InhibitCapture flag in the layers.xml when specified by a panel app"
+    },
+    {
+      "key": "debug_override_layer_config_option_zero_copy_tw",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines the zero copy tw mode. (0 = use Default, 1 = Force On, 2 = Force Off)"
+    },
+    {
+      "key": "debug_disable_library_refresh_on_launch",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Disables the library refresh on app launch to debug consistency issues."
+    },
+    {
+      "key": "debug_select_color_profile",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_values": [ 0, 1, 2, 3, 4 ],
+      "ui_description": "Determines which color profile to use. (0 = Default, 1 = Rec.2020, 2 = P3, 3 = Rec.709, 4 = Rift CV1)"
+    },
+    {
+      "key": "debug_passthrough_hand_mask",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determines whether debugging the passthrough hand mask is enabled"
+    },
+    {
+      "key": "debug_passthrough_hand_mask_override_fade_intensity",
+      "type": "float",
+      "default": "0.75",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Controls the cellFadeIntensity parameter to the hand mask shader"
+    },
+    {
+      "key": "debug_passthrough_hand_mask_override_falloff",
+      "type": "float",
+      "default": "4.0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Controls the cellFalloff parameter to the hand mask shader"
+    },
+    {
+      "key": "debug_passthrough_hand_mask_override_intensity",
+      "type": "float",
+      "default": "12.0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Controls the cellIntensity parameter to the hand mask shader"
+    },
+    {
+      "key": "debug_check_sdcard_for_shell_assets",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "debug_vr_shell_input_visualizations",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "debug_shaka_force_legacy_this_frame",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "debug_shaka_touch_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "debug_shaka_target_assist_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "ptk_debug_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Turn on/off the PTK Service override locations"
+    },
+    {
+      "key": "ptk_debug_asset_package",
+      "type": "string",
+      "default": "com.oculus.vrshell",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Package name where the asset is stored"
+    },
+    {
+      "key": "ptk_debug_rendermodel_path",
+      "type": "string",
+      "default": "logitech_k830.glb",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Path within the package to the render asset"
+    },
+    {
+      "key": "ptk_debug_trackingmodel_path",
+      "type": "string",
+      "default": "logitech_k830.json",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Path within the package to the tracking asset"
+    },
+    {
+      "key": "ptk_debug_keyboard_name",
+      "type": "string",
+      "default": "k830",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Name of the keyboard"
+    },
+    {
+      "key": "debug_override_customized_avatar",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Override whether the Avatar has been updated by the user. (0: No Override, -1: Uncustomized, 1: Customized)"
+    },
+    {
+      "key": "debug_override_copresence_travel_flow_timeout",
+      "type": "integer",
+      "default": "60",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determine the timeout, in seconds, for how long the copresence travel flow is active."
+    },
+    {
+      "key": "debug_override_connection_on_failure",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Determine if you should continue connecting even on failure/timeout of the copresence travel flow."
+    },
+    {
+      "key": "debug_override_copresence_destination_uri",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Specify a custom destination URI for travel."
+    },
+    {
+      "key": "debug_disable_copresence_seamless_mode",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Disables the seamless connection flow so the party leader can go through the destination UI travel flow."
+    },
+    {
+      "key": "shellenv_cubic_filtering",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ 0, 1, 2 ],
+      "ui_description": "0: no override of swapchain filtering mode, 1: force cubic filtering on, 2: force cubic filtering off"
+    },
+    {
+      "key": "shellenv_debug_avatars_spawn_count",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ 0, 1, 2, 3, 4, 5, 6, 7, 8 ],
+      "ui_description": "numbers of debug avatars to show"
+    },
+    {
+      "key": "shellenv_enable_avatar_hand_tracking",
+      "type": "integer",
+      "default": "-1",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_values": [ -1, 0, 1 ],
+      "ui_description": "-1: no override, 0: disable', 1: enable"
+    },
+    {
+      "key": "shellenv_portal_demo",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_description": "Enable the 3D portal demo in Home, requires the installation of an additional data package."
+    },
+    {
+      "key": "shellenv_portal_demo_free_teleport",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": false,
+      "ui_description": "Enable free teleport without hotspots in Home"
+    },
+    {
+      "key": "debug_social_presence_setup_check",
+      "type": "boolean",
+      "default": false,
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Enable the Social Presence Setup flow for any launch."
+    },
+    {
+      "key": "debug_enable_boot_configuration_overrides",
+      "type": "boolean",
+      "default": false,
+      "hasWritePermission": true,
+      "scope": "user",
+      "isOwner": true,
+      "ui_description": "Enables a partial boot configuration template to be loaded from /sdcard/boot_config.json"
+    }
+  ]
+}

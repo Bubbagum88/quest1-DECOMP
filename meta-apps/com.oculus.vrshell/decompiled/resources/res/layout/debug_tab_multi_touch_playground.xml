@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.debug.MultiTouchPlayground xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/debug_tab_multi_touch_playground"
+    android:background="@color/colorDebugPanelBackground"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

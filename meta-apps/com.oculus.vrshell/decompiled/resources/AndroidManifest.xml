@@ -1,0 +1,1069 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455911078"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="internalOnly"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.vrshell"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="com.oculus.horizon.auth"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.PLAY_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.HANDLE_SYSTEM_KEYS"/>
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
+    <uses-permission android:name="com.oculus.assistant.BROADCAST_PERMISSION"/>
+    <uses-permission android:name="com.oculus.permission.SET_FOREGROUND_PANEL_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.STATUS_BAR_SERVICE"/>
+    <uses-permission android:name="com.oculus.notification_proxy.ACCESS_NOTIFICATIONS"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_HEAD_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_INPUT_TRACKING"/>
+    <uses-permission android:name="com.oculus.updater.core.os.OTA_OPERATION"/>
+    <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+    <uses-permission android:name="android.permission.GET_DETAILED_TASKS"/>
+    <uses-permission android:name="android.permission.START_TASKS_FROM_RECENTS"/>
+    <uses-permission android:name="android.permission.BACKUP"/>
+    <uses-permission android:name="com.oculus.permission.SUBMIT_BUG_REPORT"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="android.permission.SET_ACTIVITY_WATCHER"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.MODIFY_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.READ_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.XRS_OBSERVE_STATE"/>
+    <uses-permission android:name="com.oculus.mediadownloader.ACCESS_DOWNLOADER"/>
+    <uses-permission android:name="com.oculus.permission.UPDATE_TELEMETRY_SESSIONS"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="com.oculus.horizon.permission.OVR_PLATFORM_BROADCAST"/>
+    <uses-permission android:name="com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_CLEAR_ACTIVITY"/>
+    <uses-permission android:name="com.oculus.permission.TRACKED_KEYBOARD"/>
+    <uses-permission android:name="com.oculus.permission.RENDER_OS_PANEL_DIALOG"/>
+    <uses-permission android:name="com.oculus.permission.MANAGE_LOCKSCREEN"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="com.oculus.permission.CONNECT_TO_DUMPSYSPROXY"/>
+    <uses-permission android:name="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"/>
+    <uses-permission android:name="com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS"/>
+    <uses-permission android:name="com.oculus.permission.READ_FOCUS_STATE"/>
+    <uses-permission android:name="com.oculus.permission.TOUCH_CONTROLLER_PRO"/>
+    <uses-permission android:name="com.oculus.vrshell.permission.FOREGROUND_DESKTOP"/>
+    <permission
+        android:name="com.oculus.vrshell.OVERLAY_HOST"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.vrshell.ShellControlProtectedReceiverPermission"
+        android:protectionLevel="preinstalled|signature"/>
+    <permission
+        android:name="com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.vrshell.VrNotificationServicePermission"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.common.navigation.PERMISSION"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="com.oculus.vrshell.permission.FOREGROUND_DESKTOP"
+        android:protectionLevel="signatureOrSystem"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.DUMPER"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.PANEL_SHOT"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.QUEUE_COMMAND"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SEND_KEYS"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SHELL_ACTION"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SEND_TEST_NOTIF"/>
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="false"
+        android:version="1"/>
+    <uses-feature android:name="android.hardware.camera"/>
+    <uses-feature android:name="android.hardware.camera.autofocus"/>
+    <uses-feature android:name="android.hardware.usb.host"/>
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true"/>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-feature
+        android:name="oculus.software.trackedkeyboard"
+        android:required="false"/>
+    <uses-feature
+        android:name="oculus.software.touch_controller_pro"
+        android:required="false"/>
+    <uses-feature
+        android:name="com.oculus.feature.RENDER_MODEL"
+        android:required="true"/>
+    <uses-permission android:name="com.oculus.permission.RENDER_MODEL"/>
+    <uses-permission android:name="com.oculus.horizon.receivers.permission.REQUEST_TO_JOIN_ACTION"/>
+    <uses-permission android:name="com.oculus.horizon.receivers.permission.APPLICATION_INVITE_ACTION"/>
+    <uses-permission android:name="com.oculus.panelapp.people.permission.SOCIAL_REQUEST_ACTION"/>
+    <uses-permission android:name="com.oculus.permission.BIND_PRESENCE_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <meta-data
+        android:name="com.oculus.panelapp.debug.PARAMS_MAP_PATH"
+        android:value=""/>
+    <uses-permission android:name="com.oculus.ocms.libraryservice.permission.ACCESS"/>
+    <original-package android:name="jp.co.omronsoft.iwnnime.ml"/>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+    </queries>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.DUMPER"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.PANEL_SHOT"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.QUEUE_COMMAND"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SEND_KEYS"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SHELL_ACTION"/>
+    <protected-broadcast android:name="com.oculus.vrshell.intent.action.SEND_TEST_NOTIF"/>
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.vrshell.ShellApplication"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:requestLegacyExternalStorage="true">
+        <meta-data
+            android:name="com.oculus.use_restricted_memory"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.FRIEND_LIST_CONTENT_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.livingroom.fbpermission.ACCESS_DOWNLOADER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.vr_launcher"
+            android:value="true"/>
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="com.oculus.supportedDevices"
+            android:value="all"/>
+        <meta-data
+            android:name="com.oculus.vrshell.central_launcher"
+            android:value="1"/>
+        <meta-data
+            android:name="com.oculus.vrshell.assistant_shell_version"
+            android:value="2"/>
+        <meta-data
+            android:name="com.oculus.handtracking.version"
+            android:value="v2.0"/>
+        <meta-data
+            android:name="com.oculus.presence.fbpermission.GROUPING"
+            android:value=""/>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/app_name"
+            android:name="com.oculus.vrshell.MainActivity"
+            android:launchMode="singleInstance"
+            android:screenOrientation="landscape"
+            android:configChanges="layoutDirection|screenSize|orientation|navigation|keyboardHidden|keyboard|locale">
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="oculusstore"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/NoAnimAndTitleBar"
+            android:label="@string/app_name"
+            android:name="com.oculus.vrshell.intents.AndroidIntentsRelayActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:screenOrientation="landscape"
+            android:configChanges="layoutDirection|screenSize|orientation|navigation|keyboardHidden|keyboard|locale"
+            android:noHistory="true">
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APN_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.LOCATION_SOURCE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.LOCATION_CONTROLLER_EXTRA_PACKAGE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.LOCATION_SCANNING_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.USER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.WIRELESS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.TETHER_PROVISIONING_UI"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.AIRPLANE_MODE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MOBILE_DATA_USAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VOICE_CONTROL_AIRPLANE_MODE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACCESSIBILITY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACCESSIBILITY_DETAILS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.USAGE_ACCESS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SECURITY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_UNKNOWN_APP_SOURCES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_CROSS_PROFILE_ACCESS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="com.android.settings.APP_OPEN_BY_DEFAULT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="com.android.settings.TRUSTED_CREDENTIALS_USER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="com.android.settings.MONITORING_CERT_INFO"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.PRIVACY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VPN_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.WIFI_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.WIFI_IP_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.PROCESS_WIFI_EASY_CONNECT_URI"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DATA_USAGE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.BLUETOOTH_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APP_SEARCH_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ASSIST_GESTURE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.FINGERPRINT_ENROLL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.BIOMETRIC_ENROLL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.CAST_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DATE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SOUND_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DISPLAY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NIGHT_DISPLAY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DARK_THEME_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.LOCALE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VOICE_INPUT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.INPUT_METHOD_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.INPUT_METHOD_SUBTYPE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.USER_DICTIONARY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.HARD_KEYBOARD_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="com.android.settings.USER_DICTIONARY_INSERT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APPLICATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APPLICATION_DEVELOPMENT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.QUICK_LAUNCH_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_APPLICATIONS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.action.MANAGE_OVERLAY_PERMISSION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_APP_OVERLAY_PERMISSION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.action.MANAGE_WRITE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.action.APP_USAGE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APPLICATION_DETAILS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.FOREGROUND_SERVICES_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VIEW_ADVANCED_POWER_USAGE_DETAIL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APP_OPS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SYSTEM_UPDATE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGED_PROFILE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SYNC_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ADD_ACCOUNT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DATA_SAVER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NETWORK_OPERATOR_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DATA_ROAMING_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.INTERNAL_STORAGE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MEMORY_CARD_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.search.action.SEARCH_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DEVICE_INFO_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NFC_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NFCSHARING_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NFC_PAYMENT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.DREAM_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_ASSISTANT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_LISTENER_DETAIL_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_POLICY_ACCESS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_POLICY_ACCESS_DETAIL_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_CONDITION_PROVIDER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.CAPTIONING_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_PRINT_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_PRIORITY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_AUTOMATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VOICE_CONTROL_DO_NOT_DISTURB_MODE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_SCHEDULE_RULE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_EVENT_RULE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ZEN_MODE_EXTERNAL_RULE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.PAIRING_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.BATTERY_SAVER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VOICE_CONTROL_BATTERY_SAVER_MODE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.HOME_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_DEFAULT_APPS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_MORE_DEFAULT_APPS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.CONVERSATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.NOTIFICATION_HISTORY"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ALL_APPS_NOTIFICATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APP_NOTIFICATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.CHANNEL_NOTIFICATION_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.APP_NOTIFICATION_BUBBLE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_APP_NOTIFICATION_REDACTION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_POWER_MENU_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_DEVICE_CONTROLS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ACTION_MEDIA_CONTROLS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SHOW_REMOTE_BUGREPORT_DIALOG"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.VR_LISTENER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.PICTURE_IN_PICTURE_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.STORAGE_MANAGER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.WEBVIEW_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ENTERPRISE_PRIVACY_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.SHOW_WORK_POLICY_INFO"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.REQUEST_SET_AUTOFILL_SERVICE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.QUICK_ACCESS_WALLET_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.STORAGE_VOLUME_ACCESS_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.REQUEST_ENABLE_CONTENT_CAPTURE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_DOMAIN_URLS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.TETHER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.ENABLE_MMS_DATA_REQUEST"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MMS_MESSAGE_SETTING"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.WIFI_ADD_NETWORKS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.BUGREPORT_HANDLER_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_ALL_FILES_ACCESS_PERMISSION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.CHOOSER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="com.google.android.gms.actions.SEARCH_ACTION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.WEB_SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="http"/>
+                <data android:scheme="https"/>
+                <data android:mimeType="text/html"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/xhtml+xml"/>
+                <data android:mimeType="application/vnd.wap.xhtml+xml"/>
+            </intent-filter>
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="image/jpeg"/>
+                <data android:mimeType="image/gif"/>
+                <data android:mimeType="image/png"/>
+                <data android:mimeType="image/webp"/>
+                <data android:mimeType="video/mpeg"/>
+                <data android:mimeType="video/mp4"/>
+                <data android:mimeType="video/3gpp"/>
+                <data android:mimeType="video/3gpp2"/>
+                <data android:mimeType="video/x-matroska"/>
+                <data android:mimeType="video/webm"/>
+                <data android:mimeType="video/mp2ts"/>
+                <data android:mimeType="video/avi"/>
+                <data android:mimeType="video/x-ms-wmv"/>
+                <data android:mimeType="video/x-ms-asf"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name="com.oculus.vrshell.ShellOverlayService"
+            android:permission="com.oculus.vrshell.OVERLAY_HOST"
+            android:exported="true"
+            android:process=":Overlay">
+            <meta-data
+                android:name="com.oculus.persistent_service"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.vrshell.ShellEnvOverlayService"
+            android:permission="com.oculus.vrshell.OVERLAY_HOST"
+            android:exported="true"/>
+        <service
+            android:name="com.oculus.vrshell.VrNotificationService"
+            android:permission="com.oculus.vrshell.VrNotificationServicePermission"
+            android:process=":Overlay">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.notifications.aidl.V2PROVIDER"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.keyboardv2.KeyboardPanelService"
+            android:process=":Keyboard">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/keyboard_panel_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_multi_cursor"
+                android:value="true"/>
+        </service>
+        <service
+            android:label="@string/keyboard_name"
+            android:name="com.oculus.panelapp.keyboardv2.KeyboardInputMethodService"
+            android:permission="android.permission.BIND_INPUT_METHOD"
+            android:process=":Overlay">
+            <intent-filter>
+                <action android:name="android.view.InputMethod"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.keyboardv2.KeyboardInputMethodService.KeyboardInputMethodCallbackService"
+            android:process=":Overlay">
+            <intent-filter>
+                <action android:name="com.oculus.panelapp.keyboardv2.IKeyboardInputMethodInterface"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.debug.ShellDebugPanelService"
+            android:process=":DebugPanel">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/debug_panel_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_multi_cursor"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.debug.ShellDebugMultiInstanceService"
+            android:process=":DebugPanel">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_multi_instance"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.dogfood.DogfoodPanelService"
+            android:process=":Dogfood">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.gauntlettest.GauntletTestPanelService"
+            android:process=":GauntletTest">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.gauntlettest.GauntletTestPanelServiceSecondary"
+            android:process=":GauntletTest2">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.vrshell.dumpsys.ShellDumpService"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.vrshell.dumpsys.OverlayDumpService"
+            android:exported="false"
+            android:process=":Overlay"/>
+        <service
+            android:name="com.oculus.vrshell.dumpsys.VrNotificationsDumpService"
+            android:exported="false"
+            android:process=":Overlay"/>
+        <service
+            android:name="com.oculus.vrshell.DisplayResolverService"
+            android:permission="com.oculus.permission.BIND_VR2D_DISPLAY_RESOLVER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.Vr2dDisplayResolverService"/>
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.oculus.vrshell.ShellControlBroadcastReceiver"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED"/>
+                <action android:name="android.bluetooth.device.action.BOND_STATE_CHANGED"/>
+                <action android:name="android.intent.action.LOCALE_CHANGED"/>
+                <action android:name="com.oculus.horizon.ACCESS_TOKEN_CHANGED"/>
+                <action android:name="com.oculus.systemactivities.LOCAL_STREAM_PRIVACY_CHECK"/>
+                <action android:name="com.oculus.systemactivities.CAPTURE_STATE_UPDATE"/>
+                <action android:name="com.oculus.vrshell.intent.action.CONTINUE_ABUSE_REPORT"/>
+                <action android:name="com.oculus.vrshell.intent.action.DUMPER"/>
+                <action android:name="com.oculus.vrshell.intent.action.ENTITLEMENT_SHARING_WARNING"/>
+                <action android:name="com.oculus.vrshell.intent.action.LAUNCH"/>
+                <action android:name="com.oculus.vrshell.intent.action.OVERLAY"/>
+                <action android:name="com.oculus.vrshell.intent.action.PANEL_SHOT"/>
+                <action android:name="com.oculus.vrshell.intent.action.QUEUE_COMMAND"/>
+                <action android:name="com.oculus.vrshell.intent.action.SEND_KEYS"/>
+                <action android:name="com.oculus.vrshell.intent.action.SEND_TEST_NOTIF"/>
+                <action android:name="com.oculus.vrshell.intent.action.SHELL_ACTION"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.ShellOverlayBroadcastReceiver"
+            android:enabled="true"
+            android:process=":Overlay">
+            <intent-filter>
+                <action android:name="com.oculus.assistant.LAUNCH"/>
+                <action android:name="com.oculus.assistant.COMMAND"/>
+                <action android:name="com.oculus.caption.COMMAND"/>
+                <action android:name="com.oculus.vrshell.OVERLAY_COMMAND"/>
+                <action android:name="com.oculus.vrshell.OVERLAY_SHUTDOWN"/>
+                <action android:name="com.oculus.horizon.ACCESS_TOKEN_CHANGED"/>
+                <action android:name="com.oculus.systemactivities.CAPTURE_STATE_UPDATE"/>
+                <action android:name="com.oculus.vrshell.intent.action.DIALOG"/>
+                <action android:name="com.oculus.vrshell.intent.action.DISMISS_NOTIFICATION"/>
+                <action android:name="com.oculus.vrshell.intent.action.GUARDIAN"/>
+                <action android:name="com.oculus.vrshell.intent.action.QUEUE_COMMAND"/>
+                <action android:name="com.oculus.vrshell.intent.action.TOAST_NOTIFICATION"/>
+                <action android:name="com.oculus.vrshell.intent.action.OVERLAY_HANDS_AFFORDANCE"/>
+                <action android:name="com.oculus.vrshell.intent.action.WIDGET"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.ShellControlProtectedReceiver"
+            android:permission="com.oculus.vrshell.ShellControlProtectedReceiverPermission"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.intent.action.TOAST_NOTIFICATION"/>
+                <action android:name="com.oculus.vrshell.intent.action.DISMISS_NOTIFICATION"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.ShellWidgetBroadcastReceiver"
+            android:permission="com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission"
+            android:enabled="true"
+            android:process=":Overlay">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.intent.action.WIDGET"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.AssistantBroadcastReceiver"
+            android:permission="com.oculus.assistant.BROADCAST_PERMISSION"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="com.oculus.assistant.LAUNCH"/>
+                <action android:name="com.oculus.assistant.COMMAND"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.CaptionReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.caption.COMMAND"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.vrshell.DesktopForegrounderReceiver"
+            android:permission="com.oculus.vrshell.permission.FOREGROUND_DESKTOP"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.action.FOREGROUND_DESKTOP"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.oculus.vrshell.AssistantContentProvider"
+            android:permission="com.oculus.assistant.PANEL"
+            android:exported="true"
+            android:authorities="com.oculus.vrshell.assistant"/>
+        <provider
+            android:name="com.oculus.common.navigation.NavigationRouterContentProvider"
+            android:permission="com.oculus.common.navigation.PERMISSION"
+            android:exported="true"
+            android:authorities="com.oculus.common.navigation"/>
+        <meta-data
+            android:name="oculus_preferences_shellcore"
+            android:resource="@raw/preferences_vrshell_schema"/>
+        <meta-data
+            android:name="oculus_preferences_shelldebug"
+            android:resource="@raw/debug_settings_schema"/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.198.257.5025c7980ad9 2023_03_12_22_22"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911078"/>
+        <meta-data
+            android:name="fetch_feed_notifications"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_debugpanel"
+            android:resource="@raw/debug_panel_schema"/>
+        <meta-data
+            android:name="oculus_preferences_dogfood_panel"
+            android:resource="@raw/dogfood_preferences"/>
+        <meta-data
+            android:name="oculus_preferences_keyboardpanel"
+            android:resource="@raw/keyboard_panelapp_schema"/>
+        <service
+            android:name="com.oculus.panelapp.shellhomeux.ShellHomeUXPanelService"
+            android:exported="true"
+            android:process=":ShellHomeUX">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/nametag_layers"/>
+        </service>
+        <service
+            android:name="com.facebook.video.heroplayer.service.MainProcHeroService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.facebook.video.nxplayer.service.HeroPlayerService"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.facebook.video.heroplayer.service.HeroKeepAliveService"
+            android:exported="false"/>
+    </application>
+</manifest>

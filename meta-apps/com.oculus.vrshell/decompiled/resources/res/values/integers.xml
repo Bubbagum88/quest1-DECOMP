@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="abc_config_activityDefaultDur">220</integer>
+    <integer name="abc_config_activityShortDur">150</integer>
+    <integer name="cancel_button_image_alpha">127</integer>
+    <integer name="config_tooltipAnimTime">150</integer>
+    <integer name="ocanimation_fast1">100</integer>
+    <integer name="ocanimation_fast2">200</integer>
+    <integer name="ocanimation_instant">0</integer>
+    <integer name="ocanimation_medium1">300</integer>
+    <integer name="ocanimation_medium2">500</integer>
+    <integer name="ocanimation_slow1">1000</integer>
+    <integer name="ocanimation_slow2">2500</integer>
+    <integer name="ocinteractions_fast_fade_in">100</integer>
+    <integer name="ocinteractions_fast_fade_out">70</integer>
+    <integer name="ocinteractions_instant">0</integer>
+    <integer name="ocinteractions_medium_1_in">300</integer>
+    <integer name="ocinteractions_medium_1_out">240</integer>
+    <integer name="ocinteractions_medium_2_in">500</integer>
+    <integer name="ocinteractions_medium_2_out">360</integer>
+    <integer name="ocspinner_animation_duration">6000</integer>
+    <integer name="ocspinner_animation_repeat_infinity">-1</integer>
+    <integer name="status_bar_notification_info_maxnum">999</integer>
+</resources>
