@@ -1,0 +1,306 @@
+package androidx.appcompat.view.menu;
+
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewConfiguration;
+import android.view.ViewGroup;
+import android.widget.AbsListView;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.TextView;
+import androidx.appcompat.R;
+import androidx.appcompat.view.menu.MenuView;
+import androidx.appcompat.widget.TintTypedArray;
+import androidx.core.view.ViewCompat;
+import jp.co.omronsoft.iwnnime.ml.iwnn.iWnnEngine;
+
+/* loaded from: classes.dex */
+public class ListMenuItemView extends LinearLayout implements AbsListView.SelectionBoundsAdjuster, MenuView.ItemView {
+    private Drawable mBackground;
+    private CheckBox mCheckBox;
+    private LinearLayout mContent;
+    private boolean mForceShowIcon;
+    private ImageView mGroupDivider;
+    private boolean mHasListDivider;
+    private ImageView mIconView;
+    private LayoutInflater mInflater;
+    private MenuItemImpl mItemData;
+    private boolean mPreserveIconSpacing;
+    private RadioButton mRadioButton;
+    private TextView mShortcutView;
+    private Drawable mSubMenuArrow;
+    private ImageView mSubMenuArrowView;
+    private int mTextAppearance;
+    private Context mTextAppearanceContext;
+    private TextView mTitleView;
+
+    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    public final boolean prefersCondensedTitle() {
+        return false;
+    }
+
+    public ListMenuItemView(Context context, AttributeSet attributeSet) {
+        this(context, attributeSet, R.attr.listMenuViewStyle);
+    }
+
+    public ListMenuItemView(Context context, AttributeSet attributeSet, int i) {
+        super(context, attributeSet);
+        TintTypedArray tintTypedArrayObtainStyledAttributes = TintTypedArray.obtainStyledAttributes(getContext(), attributeSet, R.styleable.MenuView, i, 0);
+        this.mBackground = tintTypedArrayObtainStyledAttributes.getDrawable(R.styleable.MenuView_android_itemBackground);
+        this.mTextAppearance = tintTypedArrayObtainStyledAttributes.getResourceId(R.styleable.MenuView_android_itemTextAppearance, -1);
+        this.mPreserveIconSpacing = tintTypedArrayObtainStyledAttributes.getBoolean(R.styleable.MenuView_preserveIconSpacing, false);
+        this.mTextAppearanceContext = context;
+        this.mSubMenuArrow = tintTypedArrayObtainStyledAttributes.getDrawable(R.styleable.MenuView_subMenuArrow);
+        TypedArray typedArrayObtainStyledAttributes = context.getTheme().obtainStyledAttributes(null, new int[]{android.R.attr.divider}, R.attr.dropDownListViewStyle, 0);
+        this.mHasListDivider = typedArrayObtainStyledAttributes.hasValue(0);
+        tintTypedArrayObtainStyledAttributes.mWrapped.recycle();
+        typedArrayObtainStyledAttributes.recycle();
+    }
+
+    @Override // android.view.View
+    protected void onFinishInflate() {
+        super.onFinishInflate();
+        ViewCompat.setBackground(this, this.mBackground);
+        this.mTitleView = (TextView) findViewById(R.id.title);
+        int i = this.mTextAppearance;
+        if (i != -1) {
+            this.mTitleView.setTextAppearance(this.mTextAppearanceContext, i);
+        }
+        this.mShortcutView = (TextView) findViewById(R.id.shortcut);
+        this.mSubMenuArrowView = (ImageView) findViewById(R.id.submenuarrow);
+        ImageView imageView = this.mSubMenuArrowView;
+        if (imageView != null) {
+            imageView.setImageDrawable(this.mSubMenuArrow);
+        }
+        this.mGroupDivider = (ImageView) findViewById(R.id.group_divider);
+        this.mContent = (LinearLayout) findViewById(R.id.content);
+    }
+
+    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    public final void initialize$d691a1f(MenuItemImpl menuItemImpl) {
+        String string;
+        this.mItemData = menuItemImpl;
+        setVisibility(menuItemImpl.isVisible() ? 0 : 8);
+        setTitle(menuItemImpl.getTitleForItemView(this));
+        setCheckable(menuItemImpl.isCheckable());
+        boolean zShouldShowShortcut = menuItemImpl.shouldShowShortcut();
+        menuItemImpl.getShortcut();
+        int i = (zShouldShowShortcut && this.mItemData.shouldShowShortcut()) ? 0 : 8;
+        if (i == 0) {
+            TextView textView = this.mShortcutView;
+            MenuItemImpl menuItemImpl2 = this.mItemData;
+            char shortcut = menuItemImpl2.getShortcut();
+            if (shortcut == 0) {
+                string = "";
+            } else {
+                Resources resources = menuItemImpl2.mMenu.mContext.getResources();
+                StringBuilder sb = new StringBuilder();
+                if (ViewConfiguration.get(menuItemImpl2.mMenu.mContext).hasPermanentMenuKey()) {
+                    sb.append(resources.getString(R.string.abc_prepend_shortcut_label));
+                }
+                int i2 = menuItemImpl2.mMenu.isQwertyMode() ? menuItemImpl2.mShortcutAlphabeticModifiers : menuItemImpl2.mShortcutNumericModifiers;
+                MenuItemImpl.appendModifier(sb, i2, 65536, resources.getString(R.string.abc_menu_meta_shortcut_label));
+                MenuItemImpl.appendModifier(sb, i2, iWnnEngine.CorrectType.CORRECT_YOSOKU_ON, resources.getString(R.string.abc_menu_ctrl_shortcut_label));
+                MenuItemImpl.appendModifier(sb, i2, 2, resources.getString(R.string.abc_menu_alt_shortcut_label));
+                MenuItemImpl.appendModifier(sb, i2, 1, resources.getString(R.string.abc_menu_shift_shortcut_label));
+                MenuItemImpl.appendModifier(sb, i2, 4, resources.getString(R.string.abc_menu_sym_shortcut_label));
+                MenuItemImpl.appendModifier(sb, i2, 8, resources.getString(R.string.abc_menu_function_shortcut_label));
+                if (shortcut == '\b') {
+                    sb.append(resources.getString(R.string.abc_menu_delete_shortcut_label));
+                } else if (shortcut == '\n') {
+                    sb.append(resources.getString(R.string.abc_menu_enter_shortcut_label));
+                } else if (shortcut == ' ') {
+                    sb.append(resources.getString(R.string.abc_menu_space_shortcut_label));
+                } else {
+                    sb.append(shortcut);
+                }
+                string = sb.toString();
+            }
+            textView.setText(string);
+        }
+        if (this.mShortcutView.getVisibility() != i) {
+            this.mShortcutView.setVisibility(i);
+        }
+        setIcon(menuItemImpl.getIcon());
+        setEnabled(menuItemImpl.isEnabled());
+        setSubMenuArrowVisible(menuItemImpl.hasSubMenu());
+        setContentDescription(menuItemImpl.getContentDescription());
+    }
+
+    private void addContentView(View view, int i) {
+        LinearLayout linearLayout = this.mContent;
+        if (linearLayout != null) {
+            linearLayout.addView(view, i);
+        } else {
+            addView(view, i);
+        }
+    }
+
+    public void setForceShowIcon(boolean z) {
+        this.mForceShowIcon = z;
+        this.mPreserveIconSpacing = z;
+    }
+
+    public void setTitle(CharSequence charSequence) {
+        if (charSequence != null) {
+            this.mTitleView.setText(charSequence);
+            if (this.mTitleView.getVisibility() != 0) {
+                this.mTitleView.setVisibility(0);
+                return;
+            }
+            return;
+        }
+        if (this.mTitleView.getVisibility() != 8) {
+            this.mTitleView.setVisibility(8);
+        }
+    }
+
+    @Override // androidx.appcompat.view.menu.MenuView.ItemView
+    public MenuItemImpl getItemData() {
+        return this.mItemData;
+    }
+
+    public void setCheckable(boolean z) {
+        CompoundButton compoundButton;
+        CompoundButton compoundButton2;
+        if (!z && this.mRadioButton == null && this.mCheckBox == null) {
+            return;
+        }
+        if (this.mItemData.isExclusiveCheckable()) {
+            if (this.mRadioButton == null) {
+                insertRadioButton();
+            }
+            compoundButton = this.mRadioButton;
+            compoundButton2 = this.mCheckBox;
+        } else {
+            if (this.mCheckBox == null) {
+                insertCheckBox();
+            }
+            compoundButton = this.mCheckBox;
+            compoundButton2 = this.mRadioButton;
+        }
+        if (z) {
+            compoundButton.setChecked(this.mItemData.isChecked());
+            if (compoundButton.getVisibility() != 0) {
+                compoundButton.setVisibility(0);
+            }
+            if (compoundButton2 == null || compoundButton2.getVisibility() == 8) {
+                return;
+            }
+            compoundButton2.setVisibility(8);
+            return;
+        }
+        CheckBox checkBox = this.mCheckBox;
+        if (checkBox != null) {
+            checkBox.setVisibility(8);
+        }
+        RadioButton radioButton = this.mRadioButton;
+        if (radioButton != null) {
+            radioButton.setVisibility(8);
+        }
+    }
+
+    public void setChecked(boolean z) {
+        CompoundButton compoundButton;
+        if (this.mItemData.isExclusiveCheckable()) {
+            if (this.mRadioButton == null) {
+                insertRadioButton();
+            }
+            compoundButton = this.mRadioButton;
+        } else {
+            if (this.mCheckBox == null) {
+                insertCheckBox();
+            }
+            compoundButton = this.mCheckBox;
+        }
+        compoundButton.setChecked(z);
+    }
+
+    private void setSubMenuArrowVisible(boolean z) {
+        ImageView imageView = this.mSubMenuArrowView;
+        if (imageView != null) {
+            imageView.setVisibility(z ? 0 : 8);
+        }
+    }
+
+    public void setIcon(Drawable drawable) {
+        boolean z = this.mItemData.mMenu.mOptionalIconsVisible || this.mForceShowIcon;
+        if (z || this.mPreserveIconSpacing) {
+            if (this.mIconView == null && drawable == null && !this.mPreserveIconSpacing) {
+                return;
+            }
+            if (this.mIconView == null) {
+                this.mIconView = (ImageView) getInflater().inflate(R.layout.abc_list_menu_item_icon, (ViewGroup) this, false);
+                addContentView(this.mIconView, 0);
+            }
+            if (drawable != null || this.mPreserveIconSpacing) {
+                ImageView imageView = this.mIconView;
+                if (!z) {
+                    drawable = null;
+                }
+                imageView.setImageDrawable(drawable);
+                if (this.mIconView.getVisibility() != 0) {
+                    this.mIconView.setVisibility(0);
+                    return;
+                }
+                return;
+            }
+            this.mIconView.setVisibility(8);
+        }
+    }
+
+    @Override // android.widget.LinearLayout, android.view.View
+    protected void onMeasure(int i, int i2) {
+        if (this.mIconView != null && this.mPreserveIconSpacing) {
+            ViewGroup.LayoutParams layoutParams = getLayoutParams();
+            LinearLayout.LayoutParams layoutParams2 = (LinearLayout.LayoutParams) this.mIconView.getLayoutParams();
+            if (layoutParams.height > 0 && layoutParams2.width <= 0) {
+                layoutParams2.width = layoutParams.height;
+            }
+        }
+        super.onMeasure(i, i2);
+    }
+
+    private void insertRadioButton() {
+        this.mRadioButton = (RadioButton) getInflater().inflate(R.layout.abc_list_menu_item_radio, (ViewGroup) this, false);
+        addContentView(this.mRadioButton, -1);
+    }
+
+    private void insertCheckBox() {
+        this.mCheckBox = (CheckBox) getInflater().inflate(R.layout.abc_list_menu_item_checkbox, (ViewGroup) this, false);
+        addContentView(this.mCheckBox, -1);
+    }
+
+    private LayoutInflater getInflater() {
+        if (this.mInflater == null) {
+            this.mInflater = LayoutInflater.from(getContext());
+        }
+        return this.mInflater;
+    }
+
+    public void setGroupDividerEnabled(boolean z) {
+        ImageView imageView = this.mGroupDivider;
+        if (imageView != null) {
+            imageView.setVisibility((this.mHasListDivider || !z) ? 8 : 0);
+        }
+    }
+
+    @Override // android.widget.AbsListView.SelectionBoundsAdjuster
+    public void adjustListItemSelectionBounds(Rect rect) {
+        ImageView imageView = this.mGroupDivider;
+        if (imageView == null || imageView.getVisibility() != 0) {
+            return;
+        }
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) this.mGroupDivider.getLayoutParams();
+        rect.top += this.mGroupDivider.getHeight() + layoutParams.topMargin + layoutParams.bottomMargin;
+    }
+}

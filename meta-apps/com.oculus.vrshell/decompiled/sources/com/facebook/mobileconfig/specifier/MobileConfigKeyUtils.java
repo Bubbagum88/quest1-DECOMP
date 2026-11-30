@@ -1,0 +1,47 @@
+package com.facebook.mobileconfig.specifier;
+
+import com.facebook.infer.annotation.Nullsafe;
+
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes.dex */
+public final class MobileConfigKeyUtils {
+    public static boolean replacedConfigName(String str) {
+        if (str.isEmpty()) {
+            return false;
+        }
+        if (str.startsWith("_")) {
+            for (char c : str.substring(1).toCharArray()) {
+                if (!Character.isDigit(c)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        for (char c2 : str.substring(0).toCharArray()) {
+            if (!Character.isDigit(c2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean replacedParamName(String str) {
+        if (str.isEmpty()) {
+            return false;
+        }
+        if (str.startsWith("_")) {
+            for (char c : str.substring(1).toCharArray()) {
+                if (!Character.isDigit(c)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        for (char c2 : str.substring(0).toCharArray()) {
+            if (!Character.isDigit(c2)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

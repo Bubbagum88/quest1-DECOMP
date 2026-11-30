@@ -1,0 +1,66 @@
+package com.oculus.systemdialog;
+
+import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* loaded from: classes.dex */
+public final class DialogProgressIndicator {
+    private static final String TAG = "DialogProgressIndicator";
+    private final float mProgress;
+    private final ProgressIndicatorType mType;
+
+    public enum ProgressIndicatorType {
+        BAR("bar"),
+        SPINNER("spinner");
+
+        private final String mIPCString;
+
+        ProgressIndicatorType(String str) {
+            this.mIPCString = str;
+        }
+
+        public final String getIPCString() {
+            return this.mIPCString;
+        }
+    }
+
+    public static DialogProgressIndicator Bar(float f) {
+        return new DialogProgressIndicator(ProgressIndicatorType.BAR, f);
+    }
+
+    public static DialogProgressIndicator Spinner() {
+        return new DialogProgressIndicator(ProgressIndicatorType.SPINNER, 0.0f);
+    }
+
+    private DialogProgressIndicator(ProgressIndicatorType progressIndicatorType, float f) {
+        this.mType = progressIndicatorType;
+        this.mProgress = f;
+    }
+
+    public final JSONObject getDialogProgressIndicatorConfigurationIPCParcel() throws JSONException {
+        try {
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("type", this.mType.getIPCString());
+            if (AnonymousClass1.$SwitchMap$com$oculus$systemdialog$DialogProgressIndicator$ProgressIndicatorType[this.mType.ordinal()] == 1) {
+                jSONObject.put("progress", this.mProgress);
+            }
+            return jSONObject;
+        } catch (JSONException e) {
+            Log.e(TAG, "Unable to get dialog progress indicator configuration JSON.", e);
+            throw e;
+        }
+    }
+
+    /* renamed from: com.oculus.systemdialog.DialogProgressIndicator$1, reason: invalid class name */
+    static /* synthetic */ class AnonymousClass1 {
+        static final /* synthetic */ int[] $SwitchMap$com$oculus$systemdialog$DialogProgressIndicator$ProgressIndicatorType = new int[ProgressIndicatorType.values().length];
+
+        static {
+            try {
+                $SwitchMap$com$oculus$systemdialog$DialogProgressIndicator$ProgressIndicatorType[ProgressIndicatorType.BAR.ordinal()] = 1;
+            } catch (NoSuchFieldError unused) {
+            }
+        }
+    }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.oculus.panelapp.dogfood.tabs.DogfoodConsentHubTab xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/dogfood_consent_hub_tab"
+    android:paddingLeft="26dp"
+    android:paddingTop="26dp"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:textSize="16sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:text="Consent Hub"/>
+    <TableLayout
+        android:paddingLeft="13dp"
+        android:paddingRight="13dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:stretchColumns="1">
+        <TableRow>
+            <TextView
+                android:textColor="@color/deprecated_oc_white_fix_me"
+                android:padding="3dp"
+                android:text="Launch NUX:"/>
+            <com.oculus.vrshell.panels.views.ShellButton
+                android:enabled="true"
+                android:gravity="right"
+                android:id="@+id/dogfood_consent_hub_launch_nux"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Launch NUX"/>
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:textColor="@color/deprecated_oc_white_fix_me"
+                android:padding="3dp"
+                android:text="Toggle ET:"/>
+            <com.oculus.vrshell.panels.views.ShellButton
+                android:enabled="true"
+                android:gravity="right"
+                android:id="@+id/dogfood_consent_hub_toggle_et"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unavailable"/>
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:textColor="@color/deprecated_oc_white_fix_me"
+                android:padding="3dp"
+                android:text="Toggle FT:"/>
+            <com.oculus.vrshell.panels.views.ShellButton
+                android:enabled="true"
+                android:gravity="right"
+                android:id="@+id/dogfood_consent_hub_toggle_ft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Unavailable"/>
+        </TableRow>
+    </TableLayout>
+</com.oculus.panelapp.dogfood.tabs.DogfoodConsentHubTab>

@@ -1,0 +1,316 @@
+package okio;
+
+import java.io.EOFException;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* loaded from: classes.dex */
+final class RealBufferedSource implements BufferedSource {
+    public final Buffer buffer = new Buffer();
+    boolean closed;
+    public final Source source;
+
+    RealBufferedSource(Source source) {
+        if (source == null) {
+            throw new NullPointerException("source == null");
+        }
+        this.source = source;
+    }
+
+    @Override // okio.BufferedSource
+    public final Buffer buffer() {
+        return this.buffer;
+    }
+
+    @Override // okio.BufferedSource
+    public final Buffer getBuffer() {
+        return this.buffer;
+    }
+
+    @Override // okio.Source
+    public final long read(Buffer buffer, long j) throws IOException {
+        if (buffer == null) {
+            throw new IllegalArgumentException("sink == null");
+        }
+        if (j < 0) {
+            throw new IllegalArgumentException("byteCount < 0: " + j);
+        }
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        if (this.buffer.size == 0 && this.source.read(this.buffer, 8192L) == -1) {
+            return -1L;
+        }
+        return this.buffer.read(buffer, Math.min(j, this.buffer.size));
+    }
+
+    @Override // okio.BufferedSource
+    public final boolean exhausted() throws IOException {
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        return this.buffer.exhausted() && this.source.read(this.buffer, 8192L) == -1;
+    }
+
+    @Override // okio.BufferedSource
+    public final void require(long j) throws IOException {
+        if (!request(j)) {
+            throw new EOFException();
+        }
+    }
+
+    private boolean request(long j) throws IOException {
+        if (j < 0) {
+            throw new IllegalArgumentException("byteCount < 0: " + j);
+        }
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        while (this.buffer.size < j) {
+            if (this.source.read(this.buffer, 8192L) == -1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // okio.BufferedSource
+    public final byte readByte() throws IOException {
+        require(1L);
+        return this.buffer.readByte();
+    }
+
+    @Override // okio.BufferedSource
+    public final ByteString readByteString(long j) throws IOException {
+        require(j);
+        return this.buffer.readByteString(j);
+    }
+
+    @Override // okio.BufferedSource
+    public final int select(Options options) throws IOException {
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        do {
+            int iSelectPrefix = this.buffer.selectPrefix(options, true);
+            if (iSelectPrefix == -1) {
+                return -1;
+            }
+            if (iSelectPrefix != -2) {
+                this.buffer.skip(options.byteStrings[iSelectPrefix].size());
+                return iSelectPrefix;
+            }
+        } while (this.source.read(this.buffer, 8192L) != -1);
+        return -1;
+    }
+
+    @Override // okio.BufferedSource
+    public final byte[] readByteArray(long j) throws IOException {
+        require(j);
+        return this.buffer.readByteArray(j);
+    }
+
+    @Override // okio.BufferedSource
+    public final int read(byte[] bArr) throws IOException {
+        long length = bArr.length;
+        Util.checkOffsetAndCount(bArr.length, 0L, length);
+        if (this.buffer.size == 0 && this.source.read(this.buffer, 8192L) == -1) {
+            return -1;
+        }
+        return this.buffer.read(bArr, 0, (int) Math.min(length, this.buffer.size));
+    }
+
+    @Override // okio.BufferedSource
+    public final void readFully(byte[] bArr) throws IOException {
+        try {
+            require(bArr.length);
+            this.buffer.readFully(bArr);
+        } catch (EOFException e) {
+            int i = 0;
+            while (this.buffer.size > 0) {
+                Buffer buffer = this.buffer;
+                int i2 = buffer.read(bArr, i, (int) buffer.size);
+                if (i2 == -1) {
+                    throw new AssertionError();
+                }
+                i += i2;
+            }
+            throw e;
+        }
+    }
+
+    @Override // java.nio.channels.ReadableByteChannel
+    public final int read(ByteBuffer byteBuffer) throws IOException {
+        if (this.buffer.size == 0 && this.source.read(this.buffer, 8192L) == -1) {
+            return -1;
+        }
+        return this.buffer.read(byteBuffer);
+    }
+
+    @Override // okio.BufferedSource
+    public final String readString(Charset charset) throws IOException {
+        if (charset == null) {
+            throw new IllegalArgumentException("charset == null");
+        }
+        this.buffer.writeAll(this.source);
+        return this.buffer.readString(charset);
+    }
+
+    @Override // okio.BufferedSource
+    public final String readUtf8LineStrict() throws IOException {
+        return readUtf8LineStrict(Long.MAX_VALUE);
+    }
+
+    @Override // okio.BufferedSource
+    public final String readUtf8LineStrict(long j) throws IOException {
+        if (j < 0) {
+            throw new IllegalArgumentException("limit < 0: " + j);
+        }
+        long j2 = j == Long.MAX_VALUE ? Long.MAX_VALUE : j + 1;
+        long jIndexOf = indexOf((byte) 10, 0L, j2);
+        if (jIndexOf != -1) {
+            return this.buffer.readUtf8Line(jIndexOf);
+        }
+        if (j2 < Long.MAX_VALUE && request(j2) && this.buffer.getByte(j2 - 1) == 13 && request(1 + j2) && this.buffer.getByte(j2) == 10) {
+            return this.buffer.readUtf8Line(j2);
+        }
+        Buffer buffer = new Buffer();
+        Buffer buffer2 = this.buffer;
+        buffer2.copyTo(buffer, 0L, Math.min(32L, buffer2.size));
+        throw new EOFException("\\n not found: limit=" + Math.min(this.buffer.size, j) + " content=" + buffer.readByteString().hex() + (char) 8230);
+    }
+
+    @Override // okio.BufferedSource
+    public final short readShort() throws IOException {
+        require(2L);
+        return this.buffer.readShort();
+    }
+
+    @Override // okio.BufferedSource
+    public final short readShortLe() throws IOException {
+        require(2L);
+        return this.buffer.readShortLe();
+    }
+
+    @Override // okio.BufferedSource
+    public final int readInt() throws IOException {
+        require(4L);
+        return this.buffer.readInt();
+    }
+
+    @Override // okio.BufferedSource
+    public final int readIntLe() throws IOException {
+        require(4L);
+        return this.buffer.readIntLe();
+    }
+
+    @Override // okio.BufferedSource
+    public final long readDecimalLong() throws IOException {
+        byte b;
+        require(1L);
+        int i = 0;
+        while (true) {
+            int i2 = i + 1;
+            if (!request(i2)) {
+                break;
+            }
+            b = this.buffer.getByte(i);
+            if ((b < 48 || b > 57) && !(i == 0 && b == 45)) {
+                break;
+            }
+            i = i2;
+        }
+        if (i == 0) {
+            throw new NumberFormatException(String.format("Expected leading [0-9] or '-' character but was %#x", Byte.valueOf(b)));
+        }
+        return this.buffer.readDecimalLong();
+    }
+
+    @Override // okio.BufferedSource
+    public final long readHexadecimalUnsignedLong() throws IOException {
+        byte b;
+        require(1L);
+        int i = 0;
+        while (true) {
+            int i2 = i + 1;
+            if (!request(i2)) {
+                break;
+            }
+            b = this.buffer.getByte(i);
+            if ((b < 48 || b > 57) && ((b < 97 || b > 102) && (b < 65 || b > 70))) {
+                break;
+            }
+            i = i2;
+        }
+        if (i == 0) {
+            throw new NumberFormatException(String.format("Expected leading [0-9a-fA-F] character but was %#x", Byte.valueOf(b)));
+        }
+        return this.buffer.readHexadecimalUnsignedLong();
+    }
+
+    @Override // okio.BufferedSource
+    public final void skip(long j) throws IOException {
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        while (j > 0) {
+            if (this.buffer.size == 0 && this.source.read(this.buffer, 8192L) == -1) {
+                throw new EOFException();
+            }
+            long jMin = Math.min(j, this.buffer.size);
+            this.buffer.skip(jMin);
+            j -= jMin;
+        }
+    }
+
+    @Override // okio.BufferedSource
+    public final long indexOf(byte b) throws IOException {
+        return indexOf((byte) 0, 0L, Long.MAX_VALUE);
+    }
+
+    private long indexOf(byte b, long j, long j2) throws IOException {
+        if (this.closed) {
+            throw new IllegalStateException("closed");
+        }
+        if (j2 < 0) {
+            throw new IllegalArgumentException(String.format("fromIndex=%s toIndex=%s", 0L, Long.valueOf(j2)));
+        }
+        while (j < j2) {
+            long jIndexOf = this.buffer.indexOf(b, j, j2);
+            if (jIndexOf != -1) {
+                return jIndexOf;
+            }
+            long j3 = this.buffer.size;
+            if (j3 >= j2 || this.source.read(this.buffer, 8192L) == -1) {
+                break;
+            }
+            j = Math.max(j, j3);
+        }
+        return -1L;
+    }
+
+    @Override // java.nio.channels.Channel
+    public final boolean isOpen() {
+        return !this.closed;
+    }
+
+    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable, okio.Source
+    public final void close() throws IOException {
+        if (this.closed) {
+            return;
+        }
+        this.closed = true;
+        this.source.close();
+        this.buffer.clear();
+    }
+
+    @Override // okio.Source
+    public final Timeout timeout() {
+        return this.source.timeout();
+    }
+
+    public final String toString() {
+        return "buffer(" + this.source + ")";
+    }
+}

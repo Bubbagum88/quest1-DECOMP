@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dogfood_app_management_app_sandbox_main"
+    android:paddingLeft="13dp"
+    android:paddingTop="8dp"
+    android:paddingRight="13dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:stretchColumns="1">
+    <TextView
+        android:textSize="12sp"
+        android:textColor="@color/deprecated_oc_white_fix_me"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/dogfood_app_management_app_sandbox_main_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="15dp"
+        android:text="Sandbox"/>
+</TableLayout>

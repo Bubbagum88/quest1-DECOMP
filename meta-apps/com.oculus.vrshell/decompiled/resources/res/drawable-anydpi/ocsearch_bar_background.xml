@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <size android:height="@dimen/ocsearch_bar_height"/>
+            <corners android:radius="@dimen/ocsearch_bar_border_radius"/>
+            <solid android:color="?attr/ocTextInputBackground"/>
+        </shape>
+    </item>
+    <item>
+        <selector>
+            <item android:state_focused="true">
+                <shape android:shape="rectangle">
+                    <size android:height="@dimen/ocsearch_bar_height"/>
+                    <corners android:radius="@dimen/ocsearch_bar_border_radius"/>
+                    <stroke
+                        android:width="@dimen/ocsearch_bar_border_width"
+                        android:color="?attr/ocTextInputSelectedOutline"/>
+                    <solid android:color="@android:color/transparent"/>
+                </shape>
+            </item>
+            <item android:state_pressed="true">
+                <shape android:shape="rectangle">
+                    <size android:height="@dimen/ocsearch_bar_height"/>
+                    <corners android:radius="@dimen/ocsearch_bar_border_radius"/>
+                    <solid android:color="?attr/ocPressedOverlay"/>
+                </shape>
+            </item>
+            <item android:state_hovered="true">
+                <shape android:shape="rectangle">
+                    <size android:height="@dimen/ocsearch_bar_height"/>
+                    <corners android:radius="@dimen/ocsearch_bar_border_radius"/>
+                    <solid android:color="?attr/ocHoverOverlay"/>
+                </shape>
+            </item>
+            <item android:drawable="@android:color/transparent"/>
+        </selector>
+    </item>
+</layer-list>

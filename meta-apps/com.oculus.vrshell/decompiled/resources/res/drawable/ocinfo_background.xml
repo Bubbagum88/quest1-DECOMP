@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/ocinfo_border_radius_qds"/>
+    <solid android:color="?attr/ocPanelSideNavBackground"/>
+    <padding
+        android:left="@dimen/ocinfo_container_horizontal_margin_qds"
+        android:top="@dimen/ocinfo_container_margin"
+        android:right="@dimen/ocinfo_container_horizontal_margin_qds"
+        android:bottom="@dimen/ocinfo_container_margin"/>
+</shape>
