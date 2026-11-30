@@ -3,11 +3,11 @@
 Written 2026-11-30 as a one-page map that ties the other notes together.
 Every point comes from reading the stock image or the decompiles. None of
 it was tried on a headset unless it says so. Details and evidence:
-- `research/meta-framework-map.md` (framework, 2D panels, runtime)
-- `meta-apps/com.oculus.systemux/NOTES.md` (panels, feature flags)
-- `meta-apps/com.oculus.vrshell/NOTES.md` (the host)
-- `meta-apps/com.oculus.horizon/` (flag service)
-- `research/open-shell-spec.md` (dock, Library, settings data sources)
+- [meta-framework-map.md](meta-framework-map.md) (framework, 2D panels, runtime)
+- [meta-apps/com.oculus.systemux/NOTES.md](../../meta-apps/com.oculus.systemux/NOTES.md) (panels, feature flags)
+- [meta-apps/com.oculus.vrshell/NOTES.md](../../meta-apps/com.oculus.vrshell/NOTES.md) (the host)
+- [meta-apps/com.oculus.horizon/](../../meta-apps/com.oculus.horizon/NOTES.md) (flag service)
+- [shell/open-shell-spec.md](../shell/open-shell-spec.md) (dock, Library, settings data sources)
 
 ## The layers, bottom to top
 
