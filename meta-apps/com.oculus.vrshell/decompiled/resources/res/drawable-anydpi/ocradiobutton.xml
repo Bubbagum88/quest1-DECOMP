@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:height="@dimen/ocradio_radio_button_height"
+        android:width="@dimen/ocradio_radio_button_width">
+        <selector>
+            <item android:state_checked="true">
+                <shape android:shape="oval">
+                    <solid android:color="?attr/ocControlBackgroundActive"/>
+                </shape>
+            </item>
+            <item android:state_pressed="true">
+                <shape android:shape="oval">
+                    <solid android:color="?attr/ocPressedOverlay"/>
+                </shape>
+            </item>
+            <item android:state_hovered="true">
+                <shape android:shape="oval">
+                    <solid android:color="?attr/ocHoverOverlay"/>
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="?attr/ocControlBackgroundInactive"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item android:gravity="center">
+        <selector>
+            <item android:state_checked="true">
+                <shape android:shape="oval">
+                    <size
+                        android:height="@dimen/ocradio_radio_button_active_height"
+                        android:width="@dimen/ocradio_radio_button_active_width"/>
+                    <solid android:color="?attr/ocControlIcon"/>
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

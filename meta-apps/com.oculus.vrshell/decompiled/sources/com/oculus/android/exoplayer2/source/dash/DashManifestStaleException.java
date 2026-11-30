@@ -1,0 +1,7 @@
+package com.oculus.android.exoplayer2.source.dash;
+
+import java.io.IOException;
+
+/* loaded from: classes.dex */
+public final class DashManifestStaleException extends IOException {
+}

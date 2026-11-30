@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/oc_circle_background"
+    android:layout_width="@dimen/ocfacepile_icon_border_diameter"
+    android:layout_height="@dimen/ocfacepile_icon_border_diameter">
+    <ImageView
+        android:id="@+id/profile"
+        android:layout_width="@dimen/ocfacepile_icon_diameter"
+        android:layout_height="@dimen/ocfacepile_icon_diameter"
+        android:layout_centerInParent="true"/>
+</RelativeLayout>

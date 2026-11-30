@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Keyboard xmlns:custom="http://schemas.android.com/apk/res-auto"
+    custom:altTextColor="@color/keyboard_key_alt_text_v3"
+    custom:horizontalGap="3dp"
+    custom:ime="simple"
+    custom:keyHeight="46dp"
+    custom:keySubTextSize="11dp"
+    custom:keyTextColor="@color/keyboard_key_text_v3"
+    custom:keyTextSize="16dp"
+    custom:keyWidth="48dp"
+    custom:verticalGap="3dp">
+    <Row>
+        <Key
+            custom:keyEdgeFlags="left"
+            custom:keyLabel="r"
+            custom:keyOutputText="r"
+            custom:shiftKeyLabel="R"
+            custom:shiftKeyOutputText="R"/>
+        <Key
+            custom:keyEdgeFlags="right"
+            custom:keyLabel="4"
+            custom:keyOutputText="4"/>
+    </Row>
+</Keyboard>

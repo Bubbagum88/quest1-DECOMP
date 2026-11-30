@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dogfood_app_management_app_table"
+    android:paddingLeft="13dp"
+    android:paddingTop="8dp"
+    android:paddingRight="13dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:stretchColumns="1">
+    <Button
+        android:textSize="11sp"
+        android:id="@+id/dogfood_app_management_prev_page_app"
+        android:background="@drawable/button_background_secondary"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:layout_width="50dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginRight="10dp"
+        android:text="Prev Page"/>
+    <Button
+        android:textSize="11sp"
+        android:id="@+id/dogfood_app_management_next_page_app"
+        android:background="@drawable/button_background_secondary"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:layout_width="50dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginRight="10dp"
+        android:text="Next Page"/>
+    <TextView
+        android:textSize="11sp"
+        android:textColor="@color/deprecated_oc_white_fix_me"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/dogfood_app_management_page_info"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="15dp"/>
+    <ListView
+        android:id="@+id/dogfood_app_management_app_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@null"
+        android:dividerHeight="0dp"/>
+</TableLayout>
