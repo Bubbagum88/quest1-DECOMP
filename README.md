@@ -1,4 +1,6 @@
-# quest1-REWORKED
+# quest1-DECOMP
+
+(Renamed from quest1-REWORKED on 2026-11-30.)
 
 Research for a rooted Oculus Quest 1: Meta's system apps, decompiled and
 annotated, and notes on how Meta's OS, shell and tracking fit together.
