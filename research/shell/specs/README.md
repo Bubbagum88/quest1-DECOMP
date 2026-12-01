@@ -53,3 +53,4 @@ deliberate changes; Headset checks.
 | 29 | VrShell launching, routing and 2D windows (Java side): the LAUNCH request, trust, overlay or home, navigation provider, display resolver | [29-vrshell-launch-routing.md](29-vrshell-launch-routing.md) |
 | 30 | The system keyboard: the keyboard panel, the Android input method, their broadcast and binder, panel keyboard lines | [30-keyboard.md](30-keyboard.md) |
 | 31 | VrShell's two runtimes: the home service ShellEnv binds, and the over-game overlay service (Java side) | [31-shell-services.md](31-shell-services.md) |
+| 32 | ShellEnv, the home app: Android's HOME activity, its connection to VrShell, its VR APIs and OpenXR extensions | [32-shellenv-home-app.md](32-shellenv-home-app.md) |
