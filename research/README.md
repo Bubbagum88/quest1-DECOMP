@@ -11,6 +11,7 @@ only: no Meta code or binaries. Each marks what was **read** and what was
 | --- | --- | --- |
 | [meta-vr-setup-overview.md](meta-os/meta-vr-setup-overview.md) | One-page map of Meta's VR setup: layers, who does what, answers for Quest Shell. Start here. | 2026-11-30 |
 | [meta-framework-map.md](meta-os/meta-framework-map.md) | What Meta changed in Android's framework; VR vs 2D apps; how a 2D app gets a panel | 2026-11-20, updated 11-30 |
+| [system-apps-inventory.md](meta-os/system-apps-inventory.md) | All 61 Meta packages: what each does, Settings pages and their data, telemetry, dependencies, how replaceable | 2026-11-30 |
 | [lineageos-meta-vr-stack.md](meta-os/lineageos-meta-vr-stack.md) | Meta's HALs, daemons and privileged apps, and open replacements, for LineageOS | 2026-11-20 |
 
 ## tracking/
@@ -25,6 +26,7 @@ only: no Meta code or binaries. Each marks what was **read** and what was
 | --- | --- | --- |
 | [open-shell-spec.md](shell/open-shell-spec.md) | What Meta's shell calls, and a design for ours | 2026-11-29 |
 | [specs/](shell/specs/README.md) | Clean-room behaviour specs, one per feature; Quest Shell code is written from these alone | 2026-11-30 on |
+| [replacement-roadmap.md](shell/replacement-roadmap.md) | Order for replacing Meta's apps with Quest Shell; Quest Settings page by page; customization Meta never offered | 2026-11-30 |
 | [ui-layouts-survey.md](shell/ui-layouts-survey.md) | Newer Quest (Navigator), Pico, SteamVR, Lightning Launcher, QGO, ManageXR home UIs; what fits Quest 1 v50; a design for a layout switch | 2026-11-30 |
 
 ## updates-and-flags/
