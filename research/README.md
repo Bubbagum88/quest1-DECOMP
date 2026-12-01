@@ -20,6 +20,12 @@ only: no Meta code or binaries. Each marks what was **read** and what was
 | --- | --- | --- |
 | [tracking-map.md](tracking/tracking-map.md) | 6DoF tracking from sensors to pose; plan for Monado (route 3) | 2026-11-30 |
 
+## privacy/
+
+| Note | What it covers | Written |
+| --- | --- | --- |
+| [telemetry-map.md](privacy/telemetry-map.md) | Where Meta's telemetry goes and the switches Meta already has; groundwork for Quest Shell's privacy page | 2026-11-30 |
+
 ## shell/: Quest Shell, our open-source home UI
 
 | Note | What it covers | Written |
