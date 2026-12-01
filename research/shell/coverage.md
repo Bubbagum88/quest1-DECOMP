@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 40%** (6 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 43%** (6.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 68%** (20.5 of 30) | |
+| **Both together** | **about 70%** (21 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -105,14 +105,14 @@ own share is lower, not measured.
 | Home process and OpenXR session lifecycle | 0.5 | spec 31 (Java: ShellEnv binds the home service); native session not read |
 | Panel placement and compositor layers | 0 | plan only |
 | Input: pointer, controllers, hands | 0 | |
-| Over-game overlay (`:Overlay`) | 0.5 | spec 31 (Java: overlay service, its events); its receiver didn't decompile, native not read |
+| Over-game overlay (`:Overlay`) | 0.5 | specs 31, 33 (Java: overlay service, its events; the compositor's overlay client rule, from strings); its receiver didn't decompile, native not read |
 | Environment (ShellEnv swapchain) | 0 | |
-| 2D app windows (DisplayResolverService, VrDesktop) | 0.5 | spec 29 (display resolver); the desktop panel is native, not read |
+| 2D app windows (DisplayResolverService, VrDesktop) | 0.5 | specs 29, 33 (display resolver; the framework's VrDesktop service); the desktop panel is native, not read |
 | Keyboard (IME and keyboard panel) | 0.5 | spec 30 (both halves, Java); drawing and composition in `libvrshellkeyboardv2.so` not read |
 | Guardian setup flows and dialogs | 0 | strings only |
 | System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
-| Being the home (runtime's `start_shell`, signature checks) | 0 | plan only |
-| **Total** | **6 of 15** | |
+| Being the home (runtime's `start_shell`, signature checks) | 0.5 | specs 32, 33 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell); the runtime's `start_shell` not read |
+| **Total** | **6.5 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
