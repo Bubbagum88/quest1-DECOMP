@@ -104,9 +104,9 @@ message 2 and the first `inputFrame`:
 3. `layerVisibility #main 1` — `Setting panel layer visibility of layer
    #main to visible`.
 
-With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`)
-and there was **no 900-frame hang** — r33's hang was the unsized `#main`
-starving input, not a missing per-frame reply.
+With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`).
+(The 900-frame hang has two causes: an unsized `#main`, and — the main one,
+found in r42 below — not replying to each input batch.)
 
 ### No `commitFrame` for a reprojected panel (read (capture), r36)
 
@@ -116,16 +116,41 @@ Unknown Command") and exit the panel ~0.7 s in with `exit` on the socket. So
 activity on v50** (the word is in `libpanelappsdk.so`, but the "Unknown
 Command" dispatch is VrShell's `libshell.so`, not read; `commitFrame` likely
 belongs to an offscreen / non-reprojected present path). A reprojected
-panel's virtual display is backed by its own Surface (spec 11), so the
-compositor presents each buffer swap — **no per-frame socket word is
-needed**. Betta 0.15 drops `commitFrame`.
+panel's virtual display is backed by its own Surface (spec 11), so drawing
+goes through the Surface, not a `commitFrame`. Betta 0.15 drops `commitFrame`.
+
+### Input is paced by the panel's reply (read (capture), r36→r42)
+
+Drawing needs no `commitFrame`, but **input does need a per-batch reply**.
+VrShell sends `inputFrame` + `layeredInput #main ...` pairs at ~72 Hz, one
+batch, then waits. With no reply (0.15) it sent exactly one more batch and
+declared the panel hung 900 frames later (the r33 symptom, now understood:
+the throttle is the panel's reply, not the surface size — though an unsized
+`#main` also starves it). With a reply to every read that carried an
+`inputFrame`/`layeredInput` (0.16, r42), the panel stayed up past 40 s.
+
+The reply is **any command VrShell accepts** — there is no dedicated ack word
+in `libpanelappsdk.so` (no `frameDone`/`ack`/heartbeat). 0.16 used
+`layerVisibility #main 1`, which works but logs a line each batch. Lightest
+quiet ack is still open (below).
+
+### Re-send layer geometry on `foreground` (read (capture), r42)
+
+`foreground` and `background` are incoming words. On each background→
+foreground transition (e.g. `userAction`, `hmdDismount`) VrShell resets the
+surface: `ResetSurface #main 0 x 0`. So the panel must **re-send `configure`
++ `layerResize #main` + `layerVisibility #main 1` on `foreground`**, not only
+at startup. Betta 0.16 does this (not yet seen exercised on the rig).
 
 ## Open (confirm on the rig, then fold back here)
 
-- That 0.15 (no `commitFrame`) stays alive and renders — i.e. a reprojected
-  panel needs no per-frame socket word at all (expected; not yet seen).
-- Whether `input` / `layeredInput` needs any reply once `#main` is sized
-  (r33's backlog is explained by the unsized surface, so likely not).
+- The lightest valid per-batch ack. Try, in order: `layerWaitForUpdate
+  #main` (name fits a per-frame token); a repeated identical command VrShell
+  may dedupe (the library self-suppresses an unchanged `layerSupersample` —
+  "no changes"); an empty flush (likely a no-op: the writer concatenates
+  *queued* commands and probably skips `write()` with none). `layerVisibility
+  #main 1` is the known-good fallback; its log lines are cosmetic.
+- That the `foreground` re-send clears the post-dismount `ResetSurface 0 x 0`.
 - The three trailing `configure` zeros, and whether a stereo/shaped layer
   uses them (only the flat 1024×640 case is seen).
 - A non-reprojected (dummy-surface) panel, where `commitFrame` may be the
