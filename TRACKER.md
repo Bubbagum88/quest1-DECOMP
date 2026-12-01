@@ -7,9 +7,20 @@ Every Meta app and system component on the Quest 1 (firmware
 and what replaces it. The goal: replace Meta's telemetry and system apps
 with open-source ones. Names and behaviour only; no Meta code.
 
-The 61 installed Meta packages come from the headset dump of 2026-11-09
-(`artifacts\logs\meta-versions\meta-versions-20261109.txt` on the PC);
-the framework, daemons, HALs and firmware from the stock image notes.
+## Baseline: which versions this repo describes
+
+- **Firmware:** `user-49845030443200410`, v50 (system apps 50.0.0.198.257), Android 10. The framework, daemons,
+  HALs and system apps below were read from this build's stock image.
+- **Installed apps:** 61 Meta packages, read from the headset on
+  2026-11-09 (`artifacts\logs\meta-versions\meta-versions-20261109.txt` on
+  the PC). Every version is in [tracker/versions.csv](tracker/versions.csv).
+- **Studied:** the version our notes were read from (a versionCode, or
+  `firmware` for the stock image's copy). When it differs from the installed
+  version the row is flagged ⚠: the notes may no longer match.
+
+To move to a new firmware or app version: take a new package dump, replace
+versions.csv, update `FIRMWARE` in tools/tracker.py if the build changed,
+and rerun the script. Every ⚠ row then needs a re-read.
 
 ## Progress
 
@@ -28,6 +39,14 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | [Vendor HALs](#vendor-hals) | 7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | 17% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 23% |
 | **All** | 100 | `███░░░░░░░░░░░░░░░░░` 17/100 | `███░░░░░░░░░░░░░░░░░` 16/100 | `░░░░░░░░░░░░░░░░░░░░` 2/100 | `░░░░░░░░░░░░░░░░░░░░` 1/100 | 14% |
+
+Rows whose notes were read from another version: **0**
+
+Version notes:
+
+- `com.oculus.integrity`: 999999999 is the code OCMS treats as never update
+- `com.oculus.socialplatform`: Rolled back to the stock v155 and enabled on 2026-11-30; its version code was not re-read
+- `com.oculus.store`: Factory copy in /system/app/Store is 366600279 / 147.0.0.14.119
 
 Components by stage:
 
@@ -67,7 +86,8 @@ QuestEnhancer hook; **Patch** = a change to VrShell's native code;
 ## How to update
 
 1. Edit a row in [tracker/components.csv](tracker/components.csv): `stage`,
-   `target`, `replacement`, `research` (paths separated by `;`), `notes`.
+   `studied` (the versionCode you read, or `firmware`), `target`,
+   `replacement`, `research` (paths separated by `;`), `notes`.
 2. Run `python3 tools/tracker.py` and commit both files.
 3. Move a component to **Replaced** only when the code is built, and to
    **Verified** only when it was seen working on the headset.
@@ -78,140 +98,140 @@ Meta code.
 
 ## Shell and UI
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemux` | /system/priv-app/SystemUX | Specced | replace | App, Patch | Quest Shell 0.8 (Library, dock pins and recents, quick settings, Settings batches 1-2); built, not yet verified on the headset | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS) |
-| `com.oculus.vrshell` | /system/priv-app/VrShell | Mapped | replace | Patch, Lineage | Quest Shell as a window today; QE dock-button hook (spec 04); a real dock needs a libshell.so patch | [com.oculus.vrshell/NOTES.md](meta-apps/com.oculus.vrshell/NOTES.md)<br>[meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)<br>[open-shell-spec.md](research/shell/open-shell-spec.md) | The 3D home; logic in native libshell.so. Is Android's home |
-| `com.oculus.vrshell.home` | /system/app/VrHome | Listed | keep | Root | Custom homes are standalone APKs; Quest1HomeManager switches them | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Name only |
-| `com.oculus.vrshell.desktop` | /system/priv-app/ReprojectedAndroidPanelApp | Surveyed | keep | Lineage | Our own 2D display path on LineageOS | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Puts 2D apps on virtual displays as panels; Quest Shell needs it on stock |
-| `com.oculus.shellenv` | /system/priv-app/ShellEnv | Surveyed | keep | Root, Lineage | Environment pick through Quest1HomeManager | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[meta-apps/README.md](meta-apps/README.md) | Pulled, not decompiled |
-| `com.oculus.environment.prod.dome` | /system/app/EnvironmentDome | Listed | keep | Root | Any home APK picked with Quest1HomeManager | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The only stock environment on Quest 1 |
-| `com.oculus.systemactivities` | /system/app/SystemActivities | Mapped | keep | Lineage |  | [com.oculus.systemactivities/NOTES.md](meta-apps/com.oculus.systemactivities/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Native platform dialogs; target of Android settings intents |
-| `com.oculus.systemsearch` | /system/app/SystemSearch | Listed | replace | App | Quest Shell Library search (apps only so far) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.os.vrlockscreen` | /system/priv-app/VrLockscreen | Surveyed | replace | Root, Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | LockscreenService is one of Meta's system services. Next decompile candidate |
-| `com.oculus.os.clearactivity` | /system/priv-app/ClearActivity | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.firsttimenux` | /system/app/FirstTimeNuxMonterey | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | First-time setup; already done on this headset. Disable only after a test |
-| `com.oculus.guidebook` | /data/app | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Tips and guides |
-| `com.oculus.explore` | /data/app | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Explore feed; account |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `com.oculus.systemux` | /system/priv-app/SystemUX | 50.0.0.198.257 (455910822) | Specced | replace | App, Patch | Quest Shell 0.8 (Library, dock pins and recents, quick settings, Settings batches 1-2); built, not yet verified on the headset | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS) |
+| `com.oculus.vrshell` | /system/priv-app/VrShell | 50.0.0.198.257 (455911078) | Mapped | replace | Patch, Lineage | Quest Shell as a window today; QE dock-button hook (spec 04); a real dock needs a libshell.so patch | [com.oculus.vrshell/NOTES.md](meta-apps/com.oculus.vrshell/NOTES.md)<br>[meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)<br>[open-shell-spec.md](research/shell/open-shell-spec.md) | The 3D home; logic in native libshell.so. Is Android's home |
+| `com.oculus.vrshell.home` | /system/app/VrHome | 50.0.0.198.257 (455911008) | Listed | keep | Root | Custom homes are standalone APKs; Quest1HomeManager switches them | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Name only |
+| `com.oculus.vrshell.desktop` | /system/priv-app/ReprojectedAndroidPanelApp | 20.0.0.199.453 (455911085) | Surveyed | keep | Lineage | Our own 2D display path on LineageOS | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Puts 2D apps on virtual displays as panels; Quest Shell needs it on stock |
+| `com.oculus.shellenv` | /system/priv-app/ShellEnv | 50.0.0.198.257 (455910949) | Surveyed | keep | Root, Lineage | Environment pick through Quest1HomeManager | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[meta-apps/README.md](meta-apps/README.md) | Pulled, not decompiled |
+| `com.oculus.environment.prod.dome` | /system/app/EnvironmentDome | 20190221_env2_02defau... (3) | Listed | keep | Root | Any home APK picked with Quest1HomeManager | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The only stock environment on Quest 1 |
+| `com.oculus.systemactivities` | /system/app/SystemActivities | 50.0.0.198.257 (455911121) | Mapped | keep | Lineage |  | [com.oculus.systemactivities/NOTES.md](meta-apps/com.oculus.systemactivities/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Native platform dialogs; target of Android settings intents |
+| `com.oculus.systemsearch` | /system/app/SystemSearch | 11.0.0.0.107 (318000305) | Listed | replace | App | Quest Shell Library search (apps only so far) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.os.vrlockscreen` | /system/priv-app/VrLockscreen | 10 (29) | Surveyed | replace | Root, Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | LockscreenService is one of Meta's system services. Next decompile candidate |
+| `com.oculus.os.clearactivity` | /system/priv-app/ClearActivity | 10 (29) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.firsttimenux` | /system/app/FirstTimeNuxMonterey | 50.0.0.185.257 (450917339) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | First-time setup; already done on this headset. Disable only after a test |
+| `com.oculus.guidebook` | /data/app | 122.0.0.0.300 (331101542) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Tips and guides |
+| `com.oculus.explore` | /data/app | 294.0.0.17.333 (345600893) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Explore feed; account |
 
 ## VR runtime and hardware apps
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | Surveyed | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The VR runtime: compositor, VrApi, tracking host |
-| `com.oculus.guardian` | /system/priv-app/Guardian | Surveyed | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Next decompile candidate |
-| `com.oculus.guardianresources` | /system/app/GuardianResources | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
-| `com.oculus.os.chargecontrol` | /system/priv-app/ChargeControl | Listed | undecided | Root | Power page in Quest Settings (charging LED already ours via questled) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Next decompile candidate |
-| `com.oculus.os.vrusb` | /system/priv-app/VrUsbApp | Surveyed | undecided | Root, App | QE hook for MTP auto-accept today | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | USB mode dialog |
-| `com.oculus.linefrequencyservice` | /system/app/LineFrequencyService | Listed | undecided | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Inferred: 50/60 Hz camera anti-flicker. Next decompile candidate |
-| `com.oculus.externalstorage` | /system/priv-app/ExternalStorage | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.systemresource` | /system/priv-app/SystemResource | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.systemutilities` | /system/priv-app/SystemUtilities | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.bodyapiservice` | /system/priv-app/BodyApiService | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Apps may use it |
-| `com.facebook.spatial_persistence_service` | /system/priv-app/SpatialPersistenceService | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Spatial anchors; apps may use it |
-| `com.oculus.vralertservice` | /system/priv-app/VrAlertService | Surveyed | keep | App | Our own alerts later | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Overheat and battery alerts |
-| `com.oculus.micservice` | /system/priv-app/MicService | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.xrstreamingclient` | /system/app/xrstreamingclient | Listed | keep | Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Link / Air Link client side, with xrspd |
-| `com.oculus.metacam` | /system/app/Metacam | Surveyed | keep | App | A capture button (MediaProjection) later | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Screenshots and video |
-| `com.oculus.vrcast` | /system/app/VrCastService | Decompiled | keep | Root | QE cast fixes (TDLS, stop-crash guard) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled during the casting work; APK on branch vrcast-apk, no NOTES.md yet |
-| `com.oculus.yadi` | /system/priv-app/com.oculus.yadi.YADI | Listed | undecided |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Not studied |
-| `com.oculus.cvp` | /system/app/OculusXrCvpPlugin | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Inferred: an OpenXR plugin |
-| `com.oculus.notification_proxy` | /system/priv-app/NotificationProxy | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Quest Shell's own notifications panel is roadmap step 6 |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Surveyed | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The VR runtime: compositor, VrApi, tracking host |
+| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Surveyed | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Next decompile candidate |
+| `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
+| `com.oculus.os.chargecontrol` | /system/priv-app/ChargeControl | 10 (29) | Listed | undecided | Root | Power page in Quest Settings (charging LED already ours via questled) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Next decompile candidate |
+| `com.oculus.os.vrusb` | /system/priv-app/VrUsbApp | 10 (29) | Surveyed | undecided | Root, App | QE hook for MTP auto-accept today | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | USB mode dialog |
+| `com.oculus.linefrequencyservice` | /system/app/LineFrequencyService | 10 (29) | Listed | undecided | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Inferred: 50/60 Hz camera anti-flicker. Next decompile candidate |
+| `com.oculus.externalstorage` | /system/priv-app/ExternalStorage | 10 (29) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.systemresource` | /system/priv-app/SystemResource | 20.0.0.163.453 (454885336) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.systemutilities` | /system/priv-app/SystemUtilities | 50.0.0.198.257 (455910804) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.bodyapiservice` | /system/priv-app/BodyApiService | 50.0.0.199.453 (455910912) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Apps may use it |
+| `com.facebook.spatial_persistence_service` | /system/priv-app/SpatialPersistenceService | 50.0.0.198.257 (1) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Spatial anchors; apps may use it |
+| `com.oculus.vralertservice` | /system/priv-app/VrAlertService | 10 (29) | Surveyed | keep | App | Our own alerts later | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Overheat and battery alerts |
+| `com.oculus.micservice` | /system/priv-app/MicService | 10 (29) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.xrstreamingclient` | /system/app/xrstreamingclient | 50.0.0.198.257 (455911241) | Listed | keep | Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Link / Air Link client side, with xrspd |
+| `com.oculus.metacam` | /system/app/Metacam | 50.0.0.163.454 (454884045) | Surveyed | keep | App | A capture button (MediaProjection) later | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Screenshots and video |
+| `com.oculus.vrcast` | /system/app/VrCastService | 10 (29) | Decompiled | keep | Root | QE cast fixes (TDLS, stop-crash guard) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled during the casting work; APK on branch vrcast-apk, no NOTES.md yet |
+| `com.oculus.yadi` | /system/priv-app/com.oculus.yadi.YADI | 10 (29) | Listed | undecided |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Not studied |
+| `com.oculus.cvp` | /system/app/OculusXrCvpPlugin | 9.0.0.163.453 (454883976) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Inferred: an OpenXR plugin |
+| `com.oculus.notification_proxy` | /system/priv-app/NotificationProxy | 10 (29) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Quest Shell's own notifications panel is roadmap step 6 |
 
 ## Account, store, updates, social
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.horizon` | /system/app/Horizon | Mapped | keep | Root | QE forces its feature flags | [com.oculus.horizon/NOTES.md](meta-apps/com.oculus.horizon/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | Account, mobileconfig flags; SystemUX needs its flags |
-| `com.oculus.ocms` | /system/priv-app/OCMS | Mapped | keep | Root | App auto-updates blocked (QE fixes/08), verified | [com.oculus.ocms/NOTES.md](meta-apps/com.oculus.ocms/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) | Must stay enabled: SystemUX crashes without it |
-| `com.oculus.updater (OSUpdater)` | /system/priv-app/OSUpdater | Mapped | unneeded | Root | Disabled; update blocking verified on the headset | [com.oculus.updater/NOTES.md](meta-apps/com.oculus.updater/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
-| `com.oculus.nux.ota` | /system/priv-app/NuxOta | Listed | unneeded |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `com.oculus.store` | /data/app | Mapped | unneeded | App | Quest Shell's Meta's Library button covers the library | [com.oculus.store/NOTES.md](meta-apps/com.oculus.store/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
-| `com.oculus.socialplatform` | /data/app | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Must stay at the stock v155 (v295 crash-looped) |
-| `com.oculus.presence` | /system/priv-app/PresenceService | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.userserver2` | /system/priv-app/UserServer2 | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.identitymanagement.service` | /system/priv-app/IdentityManagement | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.deviceauthserver` | /system/priv-app/DeviceAuthServer | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.gatekeeperservice` | /system/priv-app/GatekeeperService | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.integrity` | /system/priv-app/Integrity | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.appsafety` | /system/priv-app/AppSafety | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
-| `com.oculus.websafety` | /system/app/WebSafety | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.meta.AccountsCenter.pwa` | /system/app/AccountsCenterPWA | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.companion.server` | /system/priv-app/CompanionServer | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Phone app link; isaac does not use it |
-| `com.oculus.assistant` | /system/priv-app/Assistant | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.preloader` | /system/priv-app/Preloader | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.avatareditor` | /system/app/AvatarEditor | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
-| `com.oculus.fitnesstracker` | /system/app/FitnessTracker | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
-| `com.oculus.gamingactivity` | /system/app/GamingActivity | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
-| `com.oculus.browser` | /data/app | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
-| `com.oculus.location.geocoder` | /system/priv-app/OculusGeocoder | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Study |
-| `com.facebook.wearable.system.location.service` | /system/priv-app/LocationService | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Study |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `com.oculus.horizon` | /system/app/Horizon | 50.0.0.198.257 (455911393) | Mapped | keep | Root | QE forces its feature flags | [com.oculus.horizon/NOTES.md](meta-apps/com.oculus.horizon/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | Account, mobileconfig flags; SystemUX needs its flags |
+| `com.oculus.ocms` | /system/priv-app/OCMS | 50.0.0.198.257 (455911499) | Mapped | keep | Root | App auto-updates blocked (QE fixes/08), verified | [com.oculus.ocms/NOTES.md](meta-apps/com.oculus.ocms/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) | Must stay enabled: SystemUX crashes without it |
+| `com.oculus.updater (OSUpdater)` | /system/priv-app/OSUpdater | 50.0.0.198.257 (455911438) | Mapped | unneeded | Root | Disabled; update blocking verified on the headset | [com.oculus.updater/NOTES.md](meta-apps/com.oculus.updater/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
+| `com.oculus.nux.ota` | /system/priv-app/NuxOta | 10 (29) | Listed | unneeded |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `com.oculus.store` | /data/app | 341.0.0.4.301 (386301592) | Mapped | unneeded | App | Quest Shell's Meta's Library button covers the library | [com.oculus.store/NOTES.md](meta-apps/com.oculus.store/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
+| `com.oculus.socialplatform` | /data/app | 295.0.0.2.636 (506002655) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Must stay at the stock v155 (v295 crash-looped) |
+| `com.oculus.presence` | /system/priv-app/PresenceService | 50.0.0.198.257 (455911143) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.userserver2` | /system/priv-app/UserServer2 | 50.0.0.198.257 (455911315) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.identitymanagement.service` | /system/priv-app/IdentityManagement | 50.0.0.162.106 (454883565) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.deviceauthserver` | /system/priv-app/DeviceAuthServer | 10 (29) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.gatekeeperservice` | /system/priv-app/GatekeeperService | 10 (29) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.integrity` | /system/priv-app/Integrity | 3.0.0.0.147 (999999999) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.appsafety` | /system/priv-app/AppSafety | 10 (29) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
+| `com.oculus.websafety` | /system/app/WebSafety | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.meta.AccountsCenter.pwa` | /system/app/AccountsCenterPWA | 1.0.0.370722790 (370722790) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.companion.server` | /system/priv-app/CompanionServer | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Phone app link; isaac does not use it |
+| `com.oculus.assistant` | /system/priv-app/Assistant | 129.0.0.1.200 (330201355) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.preloader` | /system/priv-app/Preloader | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.avatareditor` | /system/app/AvatarEditor | 4.0.0.0.335 (1) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
+| `com.oculus.fitnesstracker` | /system/app/FitnessTracker | 78.0.0.15.119 (328900291) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
+| `com.oculus.gamingactivity` | /system/app/GamingActivity | 72.0.0.12.112 (328300367) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
+| `com.oculus.browser` | /data/app | 154.1.0.32.54.1101200317 (570800940) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |
+| `com.oculus.location.geocoder` | /system/priv-app/OculusGeocoder | 10 (29) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Study |
+| `com.facebook.wearable.system.location.service` | /system/priv-app/LocationService | 2.0.0.163.453 (454885602) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Study |
 
 ## Telemetry
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.statscollector` | /system/priv-app/StatsCollector | Listed | unneeded | Root | Quest Settings Telemetry page (spec 09, read only) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md)<br>[09-telemetry-page.md](research/shell/specs/09-telemetry-page.md) | Next decompile candidate |
-| `com.oculus.qplservice` | /system/app/QplService | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | Meta's quick performance logger. Next decompile candidate |
-| `com.oculus.bugreportservice` | /system/priv-app/BugReportService | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.backuptransportservice` | /system/priv-app/BackupTransportService | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Cloud backup |
-| `com.oculus.unifiedtelemetry` | not installed | Listed | unneeded |  |  | [telemetry-map.md](research/privacy/telemetry-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Named in Horizon's code as where events go; not in the 11-09 package dump. Confirm with pm path |
-| `UnifiedTelemetryLogger (com.oculus.os, boot classpath)` | /system/framework | Mapped | replace | Lineage | Not used by Quest Shell's own pages | [telemetry-map.md](research/privacy/telemetry-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Every Meta Settings change is logged through it |
-| `Telemetry schedulers (4, in system_server)` | oculus-system-services.jar | Surveyed | replace | Lineage | Dropped on our OS | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
-| `telemetry (native daemon)` | /system/etc/init | Listed | replace | Root, Lineage | Stop it (research) or drop it on our OS | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | What it sends: not read |
-| `perfstream (native daemon)` | /system/etc/init | Listed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `com.oculus.statscollector` | /system/priv-app/StatsCollector | 1.0 (1) | Listed | unneeded | Root | Quest Settings Telemetry page (spec 09, read only) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md)<br>[09-telemetry-page.md](research/shell/specs/09-telemetry-page.md) | Next decompile candidate |
+| `com.oculus.qplservice` | /system/app/QplService | 50.0.0.198.257 (455910974) | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | Meta's quick performance logger. Next decompile candidate |
+| `com.oculus.bugreportservice` | /system/priv-app/BugReportService | 10 (29) | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `com.oculus.backuptransportservice` | /system/priv-app/BackupTransportService | 10 (29) | Listed | unneeded | Root | Telemetry page | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Cloud backup |
+| `com.oculus.unifiedtelemetry` | not installed | firmware | Listed | unneeded |  |  | [telemetry-map.md](research/privacy/telemetry-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Named in Horizon's code as where events go; not in the 11-09 package dump. Confirm with pm path |
+| `UnifiedTelemetryLogger (com.oculus.os, boot classpath)` | /system/framework | firmware | Mapped | replace | Lineage | Not used by Quest Shell's own pages | [telemetry-map.md](research/privacy/telemetry-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Every Meta Settings change is logged through it |
+| `Telemetry schedulers (4, in system_server)` | oculus-system-services.jar | firmware | Surveyed | replace | Lineage | Dropped on our OS | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
+| `telemetry (native daemon)` | /system/etc/init | firmware | Listed | replace | Root, Lineage | Stop it (research) or drop it on our OS | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | What it sends: not read |
+| `perfstream (native daemon)` | /system/etc/init | firmware | Listed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 
 ## Android framework (Meta's changes)
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.os.platform.jar` | /system/framework (boot classpath) | Mapped | replace | Lineage | Re-create the needed parts as our own code | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
-| `com.oculus.os.platform-res.apk` | /system/framework | Surveyed | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | Loaded by a patched AssetManager |
-| `oculus.platform` | framework resources APK | Listed | keep | Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `oculus-system-services.jar (31 services)` | /system/framework, system_server | Mapped | replace | Lineage | Only the services our OS needs, rewritten | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | Window manager, VrDesktop, lockscreen, power, licence and more |
-| `services.jar patches (59 AOSP classes)` | /system/framework | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | VR checks, VrShell as home, VR dialogs, licensing, 2D display resolver |
-| `framework.jar patches (17 AOSP classes)` | /system/framework | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | oculusActivityType field, app quirks |
-| `Native AOSP patches (libandroid_runtime, audioflinger: libosutils)` | /system/lib64 | Surveyed | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `Features and privileged permissions (oculus.* XMLs)` | /system/etc/permissions | Mapped | keep | Lineage | Copied as files | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
-| `libvrapi.so and OpenXR forward loader` | /system/lib64 | Surveyed | replace | Lineage | Khronos OpenXR loader pointing at Monado; no VrApi counterpart | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `com.oculus.os.platform.jar` | /system/framework (boot classpath) | firmware | Mapped | replace | Lineage | Re-create the needed parts as our own code | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
+| `com.oculus.os.platform-res.apk` | /system/framework | firmware | Surveyed | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | Loaded by a patched AssetManager |
+| `oculus.platform` | framework resources APK | firmware | Listed | keep | Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
+| `oculus-system-services.jar (31 services)` | /system/framework, system_server | firmware | Mapped | replace | Lineage | Only the services our OS needs, rewritten | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | Window manager, VrDesktop, lockscreen, power, licence and more |
+| `services.jar patches (59 AOSP classes)` | /system/framework | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | VR checks, VrShell as home, VR dialogs, licensing, 2D display resolver |
+| `framework.jar patches (17 AOSP classes)` | /system/framework | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | oculusActivityType field, app quirks |
+| `Native AOSP patches (libandroid_runtime, audioflinger: libosutils)` | /system/lib64 | firmware | Surveyed | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `Features and privileged permissions (oculus.* XMLs)` | /system/etc/permissions | firmware | Mapped | keep | Lineage | Copied as files | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
+| `libvrapi.so and OpenXR forward loader` | /system/lib64 | firmware | Surveyed | replace | Lineage | Khronos OpenXR loader pointing at Monado; no VrApi counterpart | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 
 ## Native daemons
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `trackingservice` | /system/bin | Mapped | replace | Lineage | Basalt (head) and constellation tracking (controllers) via Monado | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | 6DoF head and controllers, Guardian |
-| `vrapiserver` | /system/bin | Surveyed | replace | Lineage | Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Clocks, performance levels, thread priority |
-| `mrsystemservice` | /system/bin | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) | Passthrough from the tracking cameras |
-| `cameramuxmodeservice` | /system/bin | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) |  |
-| `calibrationserver` | /system/bin | Surveyed | replace | Lineage | Read Meta's stored calibration and convert it for Basalt | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) |  |
-| `vrfocusserver` | /system/bin | Surveyed | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `runtimeipcbroker` | /system/bin | Surveyed | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `settingsserver (oculuspreferences, Meta settings store)` | /system/bin | Surveyed | keep | Root | Quest Shell core/MetaStore reads and writes it (roadmap step 2, no spec yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Backs SettingsManager and PreferencesManager |
-| `xrspd` | /system/bin | Surveyed | keep | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: Link and Air Link |
-| `vr_bootanimation` | /system/bin | Surveyed | replace | Lineage | Our own boot animation | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) |  |
-| `cdxserver` | /system/bin | Listed | undecided |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `gpuprofserver` | /system/bin | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `voiceassistantserver` | /system/bin | Listed | replace | Lineage | Dropped | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `trackingservice` | /system/bin | firmware | Mapped | replace | Lineage | Basalt (head) and constellation tracking (controllers) via Monado | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | 6DoF head and controllers, Guardian |
+| `vrapiserver` | /system/bin | firmware | Surveyed | replace | Lineage | Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Clocks, performance levels, thread priority |
+| `mrsystemservice` | /system/bin | firmware | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) | Passthrough from the tracking cameras |
+| `cameramuxmodeservice` | /system/bin | firmware | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) |  |
+| `calibrationserver` | /system/bin | firmware | Surveyed | replace | Lineage | Read Meta's stored calibration and convert it for Basalt | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) |  |
+| `vrfocusserver` | /system/bin | firmware | Surveyed | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `runtimeipcbroker` | /system/bin | firmware | Surveyed | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `settingsserver (oculuspreferences, Meta settings store)` | /system/bin | firmware | Surveyed | keep | Root | Quest Shell core/MetaStore reads and writes it (roadmap step 2, no spec yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Backs SettingsManager and PreferencesManager |
+| `xrspd` | /system/bin | firmware | Surveyed | keep | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: Link and Air Link |
+| `vr_bootanimation` | /system/bin | firmware | Surveyed | replace | Lineage | Our own boot animation | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) |  |
+| `cdxserver` | /system/bin | firmware | Listed | undecided |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `gpuprofserver` | /system/bin | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `voiceassistantserver` | /system/bin | firmware | Listed | replace | Lineage | Dropped | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 
 ## Vendor HALs
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Cameras, controllers (SyncBoss) and IMU |
-| `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: lens distance (IPD) |
-| `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Meta's composer extension |
-| `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `vendor.oculus.hardware.catty@1.0, devicecert@1.0` | /vendor/bin/hw | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `adjust_panel_colorspace` | /vendor | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Panel colour service |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | firmware | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Cameras, controllers (SyncBoss) and IMU |
+| `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: lens distance (IPD) |
+| `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Meta's composer extension |
+| `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `vendor.oculus.hardware.catty@1.0, devicecert@1.0` | /vendor/bin/hw | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `adjust_panel_colorspace` | /vendor | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Panel colour service |
 
 ## Kernel, boot and firmware
 
-| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `Kernel (stock binary; Meta's source)` | boot.img | Surveyed | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [tracking-map.md](research/tracking/tracking-map.md) | Meta's source lacks drivers/staging/oculus/internal |
-| `Boot logo (second logo, boot image)` | boot.img | Verified | replace | Root | Random-logo Magisk overlay (fixes/05-boot-logo), seen on the headset 2026-11-06 | [fixes/README.md](fixes/README.md) | A Settings boot-logo picker waits for LineageOS |
-| `XBL / bootloader (first Meta logo)` | signed XBL | Listed | never |  |  | [replacement-roadmap.md](research/shell/replacement-roadmap.md) | Never flashed: hard-brick risk |
-| `SyncBoss MCU firmware` | MCU | Listed | keep |  |  | [tracking-map.md](research/tracking/tracking-map.md) | Controllers, IMU, proximity |
-| `Controller firmware` | controllers | Listed | keep |  | Updates blocked | [update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
+| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `Kernel (stock binary; Meta's source)` | boot.img | firmware | Surveyed | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [tracking-map.md](research/tracking/tracking-map.md) | Meta's source lacks drivers/staging/oculus/internal |
+| `Boot logo (second logo, boot image)` | boot.img | firmware | Verified | replace | Root | Random-logo Magisk overlay (fixes/05-boot-logo), seen on the headset 2026-11-06 | [fixes/README.md](fixes/README.md) | A Settings boot-logo picker waits for LineageOS |
+| `XBL / bootloader (first Meta logo)` | signed XBL | firmware | Listed | never |  |  | [replacement-roadmap.md](research/shell/replacement-roadmap.md) | Never flashed: hard-brick risk |
+| `SyncBoss MCU firmware` | MCU | firmware | Listed | keep |  |  | [tracking-map.md](research/tracking/tracking-map.md) | Controllers, IMU, proximity |
+| `Controller firmware` | controllers | firmware | Listed | keep |  | Updates blocked | [update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
