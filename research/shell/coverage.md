@@ -12,10 +12,10 @@ Betta's code from), not Betta's code and not headset checks.
 
 | Part | Specced | Method |
 | --- | --- | --- |
-| SystemUX | **about 41%** (6.2 of 15 parts; 49% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
+| SystemUX | **about 48%** (7.2 of 15 parts; 59% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
 | VrShell | **about 27%** (4 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 34%** (10.2 of 30) | |
+| **Both together** | **about 37%** (11.2 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -37,7 +37,7 @@ are scored.
 | Quick settings | 22 | 1 | 03, 14 |
 | Settings | 301 | 0.2 | 08 (structure); sections below |
 | Android dialogs (system dialogs, permission and keyboard dialogs) | 113 | 1 | 18 |
-| Destination UI (pause screen, home options, environment loading) | 99 | 0 | |
+| Destination UI (pause screen, home options, environment loading) | 99 | 1 | 19 |
 | Control bar (the in-app bar) | 36 | 0 | |
 | Controller settings (mapping, calibration, dead zones) | 35 | 0 | |
 | Sharing (capture, cast) | 22 | 0 | |
@@ -45,7 +45,7 @@ are scored.
 | App menu | 18 | 0 | |
 | File viewer (photos, videos) | 14 | 0 | |
 | Caption | 9 | 0 | |
-| **Total** | **975** | **6.2 of 15** | 479 of 975 files weighted = 49% |
+| **Total** | **975** | **7.2 of 15** | 578 of 975 files weighted = 59% |
 
 Dropped (Meta account, voice assistant, Meta's own testing):
 
@@ -132,7 +132,7 @@ dump services, device-config and assistant receivers.
 
 1. Finish spec 17 (PR #30, owned by the Rewrite-SystemUX thread).
 2. SystemUX Java panels, one spec each, largest first: Android dialogs
-   (spec 18, done), Destination UI (pause screen), Control bar, Controller settings, Sharing,
+   (spec 18, done), Destination UI (spec 19, done), Control bar, Controller settings, Sharing,
    File viewer, App menu, Virtual objects, Caption. Java only, no blocker.
 3. Settings: confirm the triage above by reading, then the needed sections
    in batches of about eight.
