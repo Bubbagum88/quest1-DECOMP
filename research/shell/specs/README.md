@@ -11,7 +11,8 @@ The Quest Shell code for a feature is written from its spec alone; the code
 PR cites the spec, never the decompile. (Limit: the same agent writes both
 halves, so this is a discipline, not a two-person clean room.)
 
-Each spec has the same sections: Purpose; What the user sees and does;
+Each spec names the firmware build and the app versionCodes it was read
+from (see the repository README's Versions section). Each spec has the same sections: Purpose; What the user sees and does;
 States and edge cases; Data (stock source vs ours); Permissions; Our
 deliberate changes; Headset checks.
 
