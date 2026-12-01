@@ -55,11 +55,11 @@ Argument formats (read (native)):
 - `layeredInput %128s %f %f %lli %lli %f %f %f` — layer name, u, v, two
   timestamps, three floats.
 
-Then VrShell sends nothing more until the panel replies. In r33 the panel
-replied nothing; after ~900 queued frames (~12.5 s at 72 Hz) VrShell logged
-"Failed to send input for 900 frames" and killed the panel ("App 10s Hang").
-So **VrShell throttles input on the panel's per-frame reply**: no reply, the
-queue backs up and the panel is declared hung (read (capture)).
+Then VrShell sent nothing more. In r33 (before the panel sized `#main`),
+after ~900 queued frames (~12.5 s at 72 Hz) VrShell logged "Failed to send
+input for 900 frames" and killed the panel ("App 10s Hang"). The r36 capture
+(below) showed this was the **unsized `#main` starving input**, not a missing
+per-frame reply: once `#main` was sized and visible, the hang did not recur.
 
 ## Outgoing line formats (panel → VrShell) (read (native))
 
@@ -69,7 +69,7 @@ writer). `%s` is a layer name such as `#main`.
 | Purpose | Line format |
 | --- | --- |
 | Configure / announce geometry | `configure 3 %lu %lu %lu %lu %lu` |
-| Commit a drawn frame | `commitFrame` |
+| Commit a drawn frame (offscreen path; rejected by a reprojected panel, see below) | `commitFrame` |
 | Show a layer | `layerShow` (plus geometry, built per-field; see below) |
 | Resize a layer | `layerResize %s %lu %lu %lu %lu` |
 | Layer visible on/off | `layerVisibility %s %d` |
@@ -89,38 +89,44 @@ writer). `%s` is a layer name such as `#main`.
 as literal text, not through a library formatter) — further evidence the wire
 is plain text a clean-room panel can write directly.
 
-## The minimum a live panel must send (best read — confirm on the rig)
+## Startup a reprojected panel needs (read (capture), r36)
 
-From the formats above plus the r33 failure (no size on `#main`, hung on no
-per-frame reply). **Not yet proven on a working panel**; the values marked `?`
-are the ones to confirm with Betta's send-capable diagnostic.
+Confirmed on the headset with Betta 0.14 (capture r36). Sent once, after
+message 2 and the first `inputFrame`:
 
-Startup, once, after message 2 and the first `inputFrame`:
-1. `configure 3 <?> <?> <?> <?> <?>` — the five `%lu` almost certainly
-   describe `#main`'s geometry/shape (width, height, and three more; "Failed
-   to format configure message. Exiting." makes it mandatory). Confirm the
-   five fields on the rig.
-2. `layerResize #main <w> <h> <d> <e>` — give `#main` a non-zero size (r33
-   stuck at `ResetSurface #main 0 x 0`). Use the env's `panelActivityWidthPx`
-   / `panelActivityHeightPx` (spec 11) for w, h; the last two `%lu` (`d`,`e`)
-   unknown, try 0 0 first.
-3. `layerVisibility #main 1`.
+1. `configure 3 <w> <h> 0 0 0` — the five `%lu` are **width, height, 0, 0,
+   0**. `configure 3 1024 640 0 0 0` parsed. (The leading `3` is a literal in
+   the format, not a field; the last three `%lu` were 0 and accepted — their
+   meaning past "unused for a flat reprojected panel" is not pinned.)
+2. `layerResize #main <w> <h> 0 0` — the trailing two `%lu` are **0 0**.
+   `layerResize #main 1024 640 0 0` gave `Resize layer #main to size 1024 x
+   640 shape: 0 stereo: 0`.
+3. `layerVisibility #main 1` — `Setting panel layer visibility of layer
+   #main to visible`.
 
-Per frame, every frame:
-4. draw into `panelSurface`, then send `commitFrame`.
-5. (likely) echo/consume the latest `input`/`layeredInput` so VrShell's queue
-   drains — whether `commitFrame` alone drains it, or input needs its own
-   acknowledgement, is the open question the rig answers.
+With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`)
+and there was **no 900-frame hang** — r33's hang was the unsized `#main`
+starving input, not a missing per-frame reply.
 
-If, with 1–4, `#main` gets a real `ResetSurface w x h` and the 900-frame hang
-goes away, the handshake is `configure` + size + `commitFrame` per frame. If
-the hang stays, input needs an explicit reply (watch for the library's
-`onInputFrame` / a per-device ack).
+### No `commitFrame` for a reprojected panel (read (capture), r36)
+
+Sending `commitFrame` made VrShell reject it ("Command failure in Panel ...
+Unknown Command") and exit the panel ~0.7 s in with `exit` on the socket. So
+**`commitFrame` is not a VrShell socket command for a reprojected panel
+activity on v50** (the word is in `libpanelappsdk.so`, but the "Unknown
+Command" dispatch is VrShell's `libshell.so`, not read; `commitFrame` likely
+belongs to an offscreen / non-reprojected present path). A reprojected
+panel's virtual display is backed by its own Surface (spec 11), so the
+compositor presents each buffer swap — **no per-frame socket word is
+needed**. Betta 0.15 drops `commitFrame`.
 
 ## Open (confirm on the rig, then fold back here)
 
-- The five `configure` fields (dump them from a `configure` Betta sends, then
-  read how VrShell reacts).
-- `layerShow` / `layerResize`'s trailing `%lu` meanings.
-- Whether `commitFrame` alone clears the input backlog, or input needs an ack.
-- Incoming framing confirmed as NUL-terminated for multi-command reads.
+- That 0.15 (no `commitFrame`) stays alive and renders — i.e. a reprojected
+  panel needs no per-frame socket word at all (expected; not yet seen).
+- Whether `input` / `layeredInput` needs any reply once `#main` is sized
+  (r33's backlog is explained by the unsized surface, so likely not).
+- The three trailing `configure` zeros, and whether a stereo/shaped layer
+  uses them (only the flat 1024×640 case is seen).
+- A non-reprojected (dummy-surface) panel, where `commitFrame` may be the
+  real present word — out of scope until Betta needs that form.
