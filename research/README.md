@@ -12,6 +12,8 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | Note | What it covers | Written |
 | --- | --- | --- |
 | [meta-vr-setup-overview.md](meta-os/meta-vr-setup-overview.md) | One-page map of Meta's VR setup: layers, who does what, answers for Quest Shell. Start here. | 2026-11-30 |
+| [ipc-map.md](meta-os/ipc-map.md) | How the system apps talk to each other: Horizon (account, flags), OCMS (library), VrShell (launch), SystemUX (panels), the framework layer they share | 2026-12-01 |
+| [ipc-interfaces.md](meta-os/ipc-interfaces.md) | Generated tables behind it: every provider, service, receiver and permission, and which apps name it (`tools/ipc_map.py`) | 2026-12-01 |
 | [meta-framework-map.md](meta-os/meta-framework-map.md) | What Meta changed in Android's framework; VR vs 2D apps; how a 2D app gets a panel | 2026-11-20, updated 11-30 |
 | [system-apps-inventory.md](meta-os/system-apps-inventory.md) | All 61 Meta packages: what each does, Settings pages and their data, telemetry, dependencies, how replaceable | 2026-11-30 |
 | [lineageos-meta-vr-stack.md](meta-os/lineageos-meta-vr-stack.md) | Meta's HALs, daemons and privileged apps, and open replacements, for LineageOS | 2026-11-20 |
