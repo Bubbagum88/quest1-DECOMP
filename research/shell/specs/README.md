@@ -47,3 +47,4 @@ deliberate changes; Headset checks.
 | 23 | The small panels: app menu, virtual objects (mirror, portal), captions | [23-small-panels.md](23-small-panels.md) |
 | 24 | Settings, the catalogue: all 274 items by section, Betta's keep/drop plan | [24-settings-catalogue.md](24-settings-catalogue.md) |
 | 25 | Settings batch 1: display and accessibility, each setting and its store | [25-settings-display-accessibility.md](25-settings-display-accessibility.md) |
+| 26 | Settings batch 2: Guardian, tracking, hands (Guardian config numbers) | [26-settings-tracking-guardian.md](26-settings-tracking-guardian.md) |
