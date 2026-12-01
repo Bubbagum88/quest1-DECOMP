@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""Build research/meta-os/ipc-interfaces.md from the decompiled manifests.
+
+    python3 tools/ipc_map.py          # rewrite the file
+    python3 tools/ipc_map.py --check  # exit 1 if the file is out of date
+
+Reads meta-apps/<package>/decompiled/resources/AndroidManifest.xml for every
+decompiled app, lists what each one offers to other apps (content providers,
+services and receivers with intent actions, permissions it declares), then
+looks for each of those names as a string literal in the other apps'
+decompiled sources. Writes names and counts only, never code.
+
+A string found in another app means that app names the interface. It does not
+prove the call is made at run time. Python 3 standard library only; uses `rg`
+(ripgrep) if it is installed, else a slower pure-Python search.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APPS = os.path.join(ROOT, "meta-apps")
+OUT = os.path.join(ROOT, "research", "meta-os", "ipc-interfaces.md")
+A = "{http://schemas.android.com/apk/res/android}"
+FIRMWARE = "user-49845030443200410"
+
+# Framework classes (com.oculus.os.*, on the boot class path) worth counting.
+FRAMEWORK = [
+    "PreferencesManager", "SettingsManager", "UnifiedTelemetryLogger",
+    "AnalyticsEvent", "VrAccountManager", "DeviceAuth", "LockscreenManager",
+    "VrFocusManager", "SystemResourceManager", "VrApiManager", "Controllers",
+    "ICompanionServer", "CMController", "VrsRewindService",
+    "NightShiftController", "Backlight",
+]
+# Generic actions every app has; they say nothing about Meta's wiring.
+SKIP_PREFIX = ("android.", "androidx.", "com.facebook.secure.")
+
+
+def short(app):
+    return app.replace("com.oculus.", "")
+
+
+def load_apps():
+    apps = {}
+    for app in sorted(os.listdir(APPS)):
+        path = os.path.join(APPS, app, "decompiled", "resources", "AndroidManifest.xml")
+        if not os.path.exists(path):
+            continue
+        root = ET.parse(path).getroot()
+        appl = root.find("application")
+        comps = []
+        for c in appl:
+            if c.tag not in ("provider", "service", "receiver", "activity", "activity-alias"):
+                continue
+            actions = [x.get(A + "name") for f in c.findall("intent-filter") for x in f.findall("action")]
+            exported = c.get(A + "exported")
+            if exported is None:
+                exported = "yes (filter)" if actions else "no"
+            else:
+                exported = "yes" if exported == "true" else "no"
+            comps.append({
+                "type": c.tag, "name": c.get(A + "name") or "",
+                "exported": exported,
+                "perm": c.get(A + "permission") or c.get(A + "readPermission") or "",
+                "auth": c.get(A + "authorities") or "",
+                "process": c.get(A + "process") or "",
+                "actions": actions,
+            })
+        apps[app] = {
+            "version": root.get(A + "versionCode"),
+            "shared_uid": root.get(A + "sharedUserId") or "",
+            "perm_decl": [(p.get(A + "name"), p.get(A + "protectionLevel") or "normal")
+                          for p in root.findall("permission")],
+            "comps": comps,
+        }
+    return apps
+
+
+_cache = {}
+
+
+def files_naming(app, literal, regex=False):
+    """Number of .java files in app's decompile that contain the string."""
+    key = (app, literal, regex)
+    if key in _cache:
+        return _cache[key]
+    src = os.path.join(APPS, app, "decompiled")
+    if shutil.which("rg"):
+        args = ["rg", "-l", "-g", "*.java"] + ([] if regex else ["-F"]) + ["--", literal, src]
+        out = subprocess.run(args, capture_output=True, text=True).stdout
+        n = len([l for l in out.splitlines() if l])
+    else:
+        pat = re.compile(literal if regex else re.escape(literal))
+        n = 0
+        for dirpath, _, names in os.walk(src):
+            for name in names:
+                if name.endswith(".java"):
+                    with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as f:
+                        if pat.search(f.read()):
+                            n += 1
+    _cache[key] = n
+    return n
+
+
+def users(apps, owner, literal, provider=False):
+    """Apps naming the exact string: "NAME", or for a provider "AUTH",
+    "AUTH/..." or "content://AUTH..." (so com.oculus.horizon does not also
+    match com.oculus.horizon.social)."""
+    esc = re.escape(literal)
+    pat = rf'"(content://)?{esc}["/]' if provider else rf'"{esc}"'
+    found = []
+    for app in apps:
+        if app == owner:
+            continue
+        n = files_naming(app, pat, regex=True)
+        if n:
+            found.append(f"{short(app)} ({n})")
+    return ", ".join(found)
+
+
+def build():
+    apps = load_apps()
+    L = []
+    w = L.append
+    w("# Meta app interfaces (generated)")
+    w("")
+    w("Generated by `tools/ipc_map.py` from the decompiled manifests in "
+      "[`meta-apps/`](../../meta-apps/README.md). Do not edit by hand; rerun the "
+      "script. Read it with [ipc-map.md](ipc-map.md), which explains what the "
+      "tables mean.")
+    w("")
+    w(f"Firmware `{FIRMWARE}` (v50). Names and counts only, no code.")
+    w("")
+    w("**Used by** = other decompiled apps whose Java sources contain the exact name "
+      "as a string literal (a provider also as `content://` or followed by a path), "
+      "with the number of files. It shows the app knows the "
+      "interface, not that the call happens at run time. Apps not decompiled "
+      "yet are not searched.")
+    w("")
+    w("## Apps read")
+    w("")
+    w("| Package | versionCode | Shared user id | Components | Permissions declared |")
+    w("| --- | --- | --- | --- | --- |")
+    for app, v in apps.items():
+        w(f"| `{app}` | {v['version']} | {('`' + v['shared_uid'] + '`') if v['shared_uid'] else ''} "
+          f"| {len(v['comps'])} | {len(v['perm_decl'])} |")
+    w("")
+
+    w("## Content providers")
+    w("")
+    w("| Owner | Authority | Exported | Permission | Used by |")
+    w("| --- | --- | --- | --- | --- |")
+    for app, v in apps.items():
+        for c in v["comps"]:
+            if c["type"] != "provider":
+                continue
+            for auth in c["auth"].split(";"):
+                w(f"| {short(app)} | `{auth}` | {c['exported']} | {('`' + c['perm'] + '`') if c['perm'] else 'none'} "
+                  f"| {users(apps, app, auth, provider=True)} |")
+    w("")
+
+    for kind, title in (("service", "Services with intent actions"),
+                        ("receiver", "Broadcast receivers"),
+                        ("activity", "Activities with Meta actions")):
+        w(f"## {title}")
+        w("")
+        w("| Owner | Component | Process | Exported | Permission | Action | Used by |")
+        w("| --- | --- | --- | --- | --- | --- | --- |")
+        for app, v in apps.items():
+            for c in v["comps"]:
+                if c["type"] != kind and not (kind == "activity" and c["type"] == "activity-alias"):
+                    continue
+                acts = [a for a in c["actions"] if not a.startswith(SKIP_PREFIX)]
+                if not acts or c["exported"] == "no":
+                    continue
+                for a in acts:
+                    w(f"| {short(app)} | `{c['name'].split('.')[-1]}` | {c['process'] or 'main'} "
+                      f"| {c['exported']} | {('`' + c['perm'] + '`') if c['perm'] else 'none'} "
+                      f"| `{a}` | {users(apps, app, a)} |")
+        w("")
+
+    w("## Permissions declared")
+    w("")
+    w("| Owner | Permission | Protection | Used by |")
+    w("| --- | --- | --- | --- |")
+    for app, v in apps.items():
+        for name, level in v["perm_decl"]:
+            w(f"| {short(app)} | `{name}` | {level} | {users(apps, app, name)} |")
+    w("")
+
+    w("## Framework classes used (`com.oculus.os.*`)")
+    w("")
+    w("Files that import the class, per app. These classes live on the boot class "
+      "path (`com.oculus.os.platform.jar`), see "
+      "[meta-framework-map.md](meta-framework-map.md).")
+    w("")
+    w("| Class | " + " | ".join(short(a) for a in apps) + " |")
+    w("| --- |" + " --- |" * len(apps))
+    for cls in FRAMEWORK:
+        cells = [str(files_naming(a, rf"import com\.oculus\.os\.{cls};", regex=True)) for a in apps]
+        w(f"| `{cls}` | " + " | ".join(cells) + " |")
+    w("")
+
+    w("## Content URIs named in code")
+    w("")
+    w("`content://` authorities written as literals in the decompiled sources, "
+      "with the apps that name them. Authorities built at run time are missed.")
+    w("")
+    uris = {}
+    pat = re.compile(r'"content://([A-Za-z0-9_.]+)')
+    for app in apps:
+        src = os.path.join(APPS, app, "decompiled")
+        for dirpath, _, names in os.walk(src):
+            for name in names:
+                if not name.endswith(".java"):
+                    continue
+                with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as f:
+                    for m in set(pat.findall(f.read())):
+                        uris.setdefault(m, {}).setdefault(app, 0)
+                        uris[m][app] += 1
+    owned = {a for v in apps.values() for c in v["comps"] for a in c["auth"].split(";") if a}
+    w("| Authority | Owner decompiled here? | Named by |")
+    w("| --- | --- | --- |")
+    for auth in sorted(uris):
+        by = ", ".join(f"{short(a)} ({n})" for a, n in sorted(uris[auth].items()))
+        w(f"| `{auth}` | {'yes' if auth in owned else 'no'} | {by} |")
+    w("")
+    return "\n".join(L)
+
+
+def main():
+    text = build()
+    if "--check" in sys.argv:
+        old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
+        if old != text:
+            print("ipc-interfaces.md is out of date: run python3 tools/ipc_map.py")
+            sys.exit(1)
+        return
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote", os.path.relpath(OUT, ROOT))
+
+
+if __name__ == "__main__":
+    main()
