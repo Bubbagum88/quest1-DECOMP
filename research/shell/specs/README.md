@@ -1,7 +1,8 @@
 # Quest Shell behaviour specs
 
-Clean-room specs for Quest Shell (open source, `shell` branch of
-Bubbagum88/QuestEnhancer). Each spec says what a feature of Meta's shell
+Clean-room specs for Quest Shell, now Betta (open source,
+[Bubbagum88/betta-quest](https://github.com/Bubbagum88/betta-quest); until
+2026-12-01 the `shell` branch of Bubbagum88/QuestEnhancer). Each spec says what a feature of Meta's shell
 does, from reading the SystemUX decompile in this repo, in behaviour terms
 only: what the user sees, states, edge cases, and which plain Android APIs
 can give the same result. No Meta code, class names, method names, string
