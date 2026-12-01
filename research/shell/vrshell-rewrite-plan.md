@@ -152,6 +152,18 @@ core (`PanelLink`). No separate protocol work here.
 Only if `XR_FB_overlay` is offered to a priv-app (step 1 tells us). If not,
 this waits for step 6.
 
+### 6a. Taking Android's HOME slot (hard; before 6)
+
+Spec 32 (quest1-DECOMP PR #47, from the decomp thread) reads ShellEnv
+(`com.oculus.shellenv`) as Android's HOME activity and the immersive home.
+It binds VrShell's `ShellEnvOverlayService` (`OVERLAY_HOST`,
+signatureOrSystem) with a session id and a messenger. If that holds, Betta
+Home could ask to be the HOME activity (`cmd package set-home-activity`)
+without hiding any Meta package, and the way back is one command over adb.
+What else the runtime and VrShell expect from the home (the overlay session,
+`start_shell`) has to be read first. **Risk: a broken home.** Test only with
+adb connected, the undo tested, and isaac told before.
+
 ### 6. Taking over `com.oculus.vrshell` (hard, last)
 
 The runtime and framework call VrShell by name, so becoming the real home
