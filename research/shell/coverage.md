@@ -12,10 +12,10 @@ Betta's code from), not Betta's code and not headset checks.
 
 | Part | Specced | Method |
 | --- | --- | --- |
-| SystemUX | **about 35%** (5.2 of 15 parts; 38% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 23%** (3.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| SystemUX | **about 41%** (6.2 of 15 parts; 49% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
+| VrShell | **about 27%** (4 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 30%** (8.7 of 30) | |
+| **Both together** | **about 34%** (10.2 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -36,7 +36,7 @@ are scored.
 | Profile | 36 | 1 | 16 |
 | Quick settings | 22 | 1 | 03, 14 |
 | Settings | 301 | 0.2 | 08 (structure); sections below |
-| Android dialogs (system dialogs, permission and keyboard dialogs) | 113 | 0 | |
+| Android dialogs (system dialogs, permission and keyboard dialogs) | 113 | 1 | 18 |
 | Destination UI (pause screen, home options, environment loading) | 99 | 0 | |
 | Control bar (the in-app bar) | 36 | 0 | |
 | Controller settings (mapping, calibration, dead zones) | 35 | 0 | |
@@ -45,7 +45,7 @@ are scored.
 | App menu | 18 | 0 | |
 | File viewer (photos, videos) | 14 | 0 | |
 | Caption | 9 | 0 | |
-| **Total** | **975** | **5.2 of 15** | 366 of 975 files weighted = 38% |
+| **Total** | **975** | **6.2 of 15** | 479 of 975 files weighted = 49% |
 
 Dropped (Meta account, voice assistant, Meta's own testing):
 
@@ -109,9 +109,9 @@ own share is lower, not measured.
 | 2D app windows (DisplayResolverService, VrDesktop) | 0 | framework map only |
 | Keyboard (IME and keyboard panel) | 0 | |
 | Guardian setup flows and dialogs | 0 | strings only |
-| System dialogs (`com.oculus.systemdialog`) | 0 | |
+| System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
 | Being the home (runtime's `start_shell`, signature checks) | 0 | plan only |
-| **Total** | **3.5 of 15** | |
+| **Total** | **4 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
@@ -131,8 +131,8 @@ dump services, device-config and assistant receivers.
 ## Order of work
 
 1. Finish spec 17 (PR #30, owned by the Rewrite-SystemUX thread).
-2. SystemUX Java panels, one spec each, largest first: Android dialogs,
-   Destination UI (pause screen), Control bar, Controller settings, Sharing,
+2. SystemUX Java panels, one spec each, largest first: Android dialogs
+   (spec 18, done), Destination UI (pause screen), Control bar, Controller settings, Sharing,
    File viewer, App menu, Virtual objects, Caption. Java only, no blocker.
 3. Settings: confirm the triage above by reading, then the needed sections
    in batches of about eight.
