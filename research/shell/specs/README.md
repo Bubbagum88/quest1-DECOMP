@@ -37,3 +37,4 @@ deliberate changes; Headset checks.
 | 13 | Notifications and toasts: VrShell's listener, toast rules, the provider service | [13-notifications-toasts.md](13-notifications-toasts.md) |
 | 14 | Quick settings, the Meta-side controls: where each control's state lives | [14-quick-settings-full.md](14-quick-settings-full.md) |
 | 15 | The Library's connections: how it is opened, what it launches and asks OCMS | [15-library-full.md](15-library-full.md) |
+| 16 | Profile: the stock panel and Betta's local stand-in | [16-profile.md](16-profile.md) |
