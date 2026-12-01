@@ -74,6 +74,22 @@ version, decompile date, what was found), a row in
 [meta-apps/README.md](meta-apps/README.md), and move its stage in
 [`tracker/components.csv`](tracker/components.csv).
 
+## Versions
+
+Everything here describes firmware `user-49845030443200410` (v50) and the app
+versions in [`tracker/versions.csv`](tracker/versions.csv) (read from the
+headset 2026-11-09). Meta can change behaviour between versions, so:
+
+- Every `meta-apps/<package>/NOTES.md` starts with the headset path,
+  versionName and versionCode, and the firmware build it was pulled from.
+- Every research note and spec names the firmware build, and the versionCode
+  of each app it was read from when that app was updated past the firmware's
+  copy (for example the Store, or socialplatform v155 against v295).
+- The tracker's `studied` column holds the versionCode each row's notes were
+  read from; [TRACKER.md](TRACKER.md) flags a row with ⚠ when the installed
+  version differs. On a new firmware or app update: new package dump, replace
+  `tracker/versions.csv`, rerun `tools/tracker.py`, re-read the ⚠ rows.
+
 ## Rules
 
 - Decompiled code, Meta binaries and the boot logos stay in this private repo.
