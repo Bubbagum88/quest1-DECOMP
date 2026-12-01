@@ -49,3 +49,4 @@ deliberate changes; Headset checks.
 | 25 | Settings batch 1: display and accessibility, each setting and its store | [25-settings-display-accessibility.md](25-settings-display-accessibility.md) |
 | 26 | Settings batch 2: Guardian, tracking, hands (Guardian config numbers) | [26-settings-tracking-guardian.md](26-settings-tracking-guardian.md) |
 | 27 | Settings batch 3: system (sound, do not disturb, power, language, about, developer) | [27-settings-system.md](27-settings-system.md) |
+| 28 | Settings batch 4: Bluetooth, mouse, capture, keyboard, security and app locks, permissions, library, home, breaks, experimental | [28-settings-rest.md](28-settings-rest.md) |
