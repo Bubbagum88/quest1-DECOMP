@@ -54,3 +54,4 @@ deliberate changes; Headset checks.
 | 30 | The system keyboard: the keyboard panel, the Android input method, their broadcast and binder, panel keyboard lines | [30-keyboard.md](30-keyboard.md) |
 | 31 | VrShell's two runtimes: the home service ShellEnv binds, and the over-game overlay service (Java side) | [31-shell-services.md](31-shell-services.md) |
 | 32 | ShellEnv, the home app: Android's HOME activity, its connection to VrShell, its VR APIs and OpenXR extensions | [32-shellenv-home-app.md](32-shellenv-home-app.md) |
+| 33 | What the runtime and framework expect: the home, runtime-to-VrShell broadcasts, the overlay client rule, the VrDesktop service and IContainer | [33-runtime-home-overlay-vrdesktop.md](33-runtime-home-overlay-vrdesktop.md) |
