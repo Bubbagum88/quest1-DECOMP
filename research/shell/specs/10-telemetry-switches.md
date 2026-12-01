@@ -41,8 +41,8 @@ On the Telemetry page, a **Meta's switches** group with four switches:
   then reads all four again and shows what the store now holds. If the
   value read back isn't what was set, the switch shows the stored value and
   a note: "Meta's store didn't keep this".
-- **Reset to Meta's defaults** runs `oculuspreferences --reset` on the four
-  keys, after asking.
+- No reset button in this version: `--reset` has no "active user" form
+  like `--setc`, so whose value it resets is not known yet (headset check 5).
 - Commands are built only from the four keys and their two values.
 
 ## States and edge cases
@@ -58,7 +58,7 @@ On the Telemetry page, a **Meta's switches** group with four switches:
 
 Quest Shell stores nothing. The values are Meta's settings, which the user
 chose: they stay if Quest Shell is uninstalled, like the adb port in spec
-06. The group says so, and points at Reset.
+06. The group says so; switching each one back undoes it.
 
 ## Headset checks
 
@@ -68,5 +68,7 @@ chose: they stay if Quest Shell is uninstalled, like the adb port in spec
    read back as `true` (not `"true"`)? Set it back.
 3. Does Meta's Settings > Privacy page show the same value for Share
    additional data after Quest Shell changes it?
+5. Does `oculuspreferences --reset crash_reports_enabled` (as root) reset
+   the active user's value, as read by `--getc`?
 4. With telemetry off: does the logcat show Meta's logging dropping events
    (to confirm what "off" does)? Read-only check, no capture of the room.
