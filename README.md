@@ -103,6 +103,9 @@ headset 2026-11-09). Meta can change behaviour between versions, so:
 ## Related repositories
 
 - [Bubbagum88/QuestEnhancer](https://github.com/Bubbagum88/QuestEnhancer): the
-  fixes, our apps, and Quest Shell (`shell` branch).
+  fixes and our apps.
+- [Bubbagum88/betta-quest](https://github.com/Bubbagum88/betta-quest): Betta
+  (the app is still called Quest Shell), our open-source replacement for
+  Meta's system UI. It was QuestEnhancer's `shell` branch until 2026-12-01.
 - [Bubbagum88/lineage_device_oculus_monterey](https://github.com/Bubbagum88/lineage_device_oculus_monterey):
   the LineageOS device tree these notes feed.
