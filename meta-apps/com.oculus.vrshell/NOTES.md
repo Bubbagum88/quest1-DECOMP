@@ -153,6 +153,10 @@ the app's page. Both untested.
 
 ## 6. Not done yet
 
+The dock-hosting chain (Java calls, uid check, panel protocol) is traced in
+[research/shell/vrshell-dock-host.md](../../research/shell/vrshell-dock-host.md).
+
+
 - Trace what native code does with `isPackageFirstPartyTrusted` and
   `isWellKnownApp` / `isSystemApp` (whether a third-party `SHELL_MAIN`
   panel gets limits).
