@@ -12,10 +12,10 @@ Betta's code from), not Betta's code and not headset checks.
 
 | Part | Specced | Method |
 | --- | --- | --- |
-| SystemUX | **about 92%** (13.85 of 15 parts; 79% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
+| SystemUX | **about 93%** (14 of 15 parts; 83% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
 | VrShell | **about 27%** (4 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 60%** (17.85 of 30) | |
+| **Both together** | **about 60%** (18 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -35,7 +35,7 @@ are scored.
 | Notifications | 32 | 1 | 13 |
 | Profile | 36 | 1 | 16 |
 | Quick settings | 22 | 1 | 03, 14 |
-| Settings | 301 | 0.35 | 08 (structure), 24 (catalogue and plan); item behaviour in batches |
+| Settings | 301 | 0.5 | 08 (structure), 24 (catalogue), 25 (batch 1 of 4) |
 | Android dialogs (system dialogs, permission and keyboard dialogs) | 113 | 1 | 18 |
 | Destination UI (pause screen, home options, environment loading) | 99 | 1 | 19 |
 | Control bar (the strip under each window) | 36 | 1 | 20 |
@@ -45,7 +45,7 @@ are scored.
 | App menu | 18 | 1 | 23 |
 | File viewer (photos, videos) | 14 | 1 | 22 |
 | Caption | 9 | 1 | 23 (dropped for now) |
-| **Total** | **975** | **13.85 of 15** | 768 of 975 files weighted = 79% |
+| **Total** | **975** | **14 of 15** | 813 of 975 files weighted = 83% |
 
 Dropped (Meta account, voice assistant, Meta's own testing):
 
