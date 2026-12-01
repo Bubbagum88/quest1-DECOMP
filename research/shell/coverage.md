@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 27%** (4 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 30%** (4.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 62%** (18.5 of 30) | |
+| **Both together** | **about 63%** (19 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -101,18 +101,18 @@ own share is lower, not measured.
 | Notifications and toasts service | 1 | spec 13 |
 | Panel socket wire protocol | 0.5 | spec 17; open items, PR #30 |
 | Bar and well-known panels table | 0.5 | spec 12 (messages); native placement not read |
-| Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 15 (Library side); NOTES section 5 |
+| Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 29 (Java side, all of it); spec 15; NOTES section 5; native handling not read |
 | Home process and OpenXR session lifecycle | 0 | plan only |
 | Panel placement and compositor layers | 0 | plan only |
 | Input: pointer, controllers, hands | 0 | |
 | Over-game overlay (`:Overlay`) | 0 | plan only |
 | Environment (ShellEnv swapchain) | 0 | |
-| 2D app windows (DisplayResolverService, VrDesktop) | 0 | framework map only |
+| 2D app windows (DisplayResolverService, VrDesktop) | 0.5 | spec 29 (display resolver); the desktop panel is native, not read |
 | Keyboard (IME and keyboard panel) | 0 | |
 | Guardian setup flows and dialogs | 0 | strings only |
 | System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
 | Being the home (runtime's `start_shell`, signature checks) | 0 | plan only |
-| **Total** | **4 of 15** | |
+| **Total** | **4.5 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.

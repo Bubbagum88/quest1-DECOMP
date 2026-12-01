@@ -50,3 +50,4 @@ deliberate changes; Headset checks.
 | 26 | Settings batch 2: Guardian, tracking, hands (Guardian config numbers) | [26-settings-tracking-guardian.md](26-settings-tracking-guardian.md) |
 | 27 | Settings batch 3: system (sound, do not disturb, power, language, about, developer) | [27-settings-system.md](27-settings-system.md) |
 | 28 | Settings batch 4: Bluetooth, mouse, capture, keyboard, security and app locks, permissions, library, home, breaks, experimental | [28-settings-rest.md](28-settings-rest.md) |
+| 29 | VrShell launching, routing and 2D windows (Java side): the LAUNCH request, trust, overlay or home, navigation provider, display resolver | [29-vrshell-launch-routing.md](29-vrshell-launch-routing.md) |
