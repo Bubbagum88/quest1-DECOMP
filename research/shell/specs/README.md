@@ -45,3 +45,4 @@ deliberate changes; Headset checks.
 | 21 | Controller settings: thumbstick calibration and button remapping | [21-controller-settings.md](21-controller-settings.md) |
 | 22 | Sharing (photo, video, cast, recent captures) and the file viewer | [22-sharing-and-file-viewer.md](22-sharing-and-file-viewer.md) |
 | 23 | The small panels: app menu, virtual objects (mirror, portal), captions | [23-small-panels.md](23-small-panels.md) |
+| 24 | Settings, the catalogue: all 274 items by section, Betta's keep/drop plan | [24-settings-catalogue.md](24-settings-catalogue.md) |
