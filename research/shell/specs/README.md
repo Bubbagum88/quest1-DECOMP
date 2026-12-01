@@ -26,3 +26,4 @@ deliberate changes; Headset checks.
 | 07 | Customizable dock: layouts, tile size, names, badges | [07-dock-layouts.md](07-dock-layouts.md) |
 | 08 | Quest Settings structure: pages, search, links, missing requirements | [08-settings-structure.md](08-settings-structure.md) |
 | 09 | Quest Settings Telemetry page (read only) | [09-telemetry-page.md](09-telemetry-page.md) |
+| 10 | Telemetry switches: Meta's own switches, set through root | [10-telemetry-switches.md](10-telemetry-switches.md) |
