@@ -102,13 +102,44 @@ An OpenXR app (C++ for the XR loop, Kotlin for Android parts) that:
 This is the compositor-and-input core, proven on the Quest 1 while Meta's
 home keeps working. Launched from Meta's Library like any game.
 
-### 3. Hosting other apps' 2D windows (medium)
+### 3. Hosting other apps' 2D windows (medium; root)
 
 Put another app's activity on a virtual display Betta Home owns and show it
-as a layer. Launching other apps onto a private display and injecting
-their input need privileged permissions (guess: `ACTIVITY_EMBEDDING`,
-`INJECT_EVENTS`; protection levels to read before coding). Betta as a
-priv-app may get the first; input may need root.
+as a layer, as Betta's own screen already is. Read 2026-12-01 in AOSP 10
+(`android10-release`), not yet tried on the headset:
+
+- **Launching onto our display.** `ActivityStackSupervisor.isCallerAllowedToLaunchOnDisplay`
+  lets a caller holding `INTERNAL_SYSTEM_WINDOW` launch anything on any
+  display. Without it, a launch onto a virtual display owned by another uid
+  (not `system`) needs the **target** activity to declare `allowEmbedded`,
+  plus `ACTIVITY_EMBEDDING` in the caller. Few apps declare `allowEmbedded`,
+  so a privileged app alone can't do it.
+- **Protection levels** (core `AndroidManifest.xml`): `ACTIVITY_EMBEDDING`
+  is `signature|privileged`; `INJECT_EVENTS`, `INTERNAL_SYSTEM_WINDOW`,
+  `MANAGE_ACTIVITY_STACKS` and `CAPTURE_VIDEO_OUTPUT` are `signature`.
+- **The shell uid has all of them** (`packages/Shell` manifest), and root
+  passes every check. `am start --display <id>` and `input -d <id>` exist
+  in Android 10. VrShell's 2D-launch hook ignores launches that ask for a
+  display other than 0 (read, [meta-framework-map.md](../meta-os/meta-framework-map.md)).
+- **How VrShell does it (read, Java):** it asks the framework's
+  `com.oculus.os.VrDesktopManager.startActivity(windowToken, surface, w, h,
+  dpi, intent)` for a container (`com.oculus.vrdesktop.IContainer`:
+  `getDisplayId`, `resize`, `pauseActivities`, `resumeTopActivity`,
+  `finish`). The display is created by a system service, so it is owned by
+  `system` and passes the check; the service injects input. Its permission
+  and input methods sit in the framework jar, **not read yet**.
+
+**Route chosen (root, AOSP APIs only):** a small root helper started by
+Betta with `su` (`app_process` running our own Java from Betta's APK, the
+pattern scrcpy uses). It listens on a local socket that accepts only
+Betta's uid, launches onto Home's display with `--display`, and injects
+pointer events with `InputManager.injectInputEvent` + `setDisplayId`. It
+runs the same on LineageOS. Needs a Magisk grant (pick "Forever") in the
+headset once. Leaves nothing behind: it lives in Betta's APK and dies with
+Betta.
+
+**Route kept open (no root):** `VrDesktopManager`, if Betta as a priv-app
+may call it. Read its permission first.
 
 ### 4. Hosting Betta's panels over the panel protocol (medium, after the spec)
 
@@ -120,6 +151,18 @@ core (`PanelLink`). No separate protocol work here.
 
 Only if `XR_FB_overlay` is offered to a priv-app (step 1 tells us). If not,
 this waits for step 6.
+
+### 6a. Taking Android's HOME slot (hard; before 6)
+
+Spec 32 (quest1-DECOMP PR #47, from the decomp thread) reads ShellEnv
+(`com.oculus.shellenv`) as Android's HOME activity and the immersive home.
+It binds VrShell's `ShellEnvOverlayService` (`OVERLAY_HOST`,
+signatureOrSystem) with a session id and a messenger. If that holds, Betta
+Home could ask to be the HOME activity (`cmd package set-home-activity`)
+without hiding any Meta package, and the way back is one command over adb.
+What else the runtime and VrShell expect from the home (the overlay session,
+`start_shell`) has to be read first. **Risk: a broken home.** Test only with
+adb connected, the undo tested, and isaac told before.
 
 ### 6. Taking over `com.oculus.vrshell` (hard, last)
 
