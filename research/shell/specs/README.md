@@ -34,3 +34,4 @@ deliberate changes; Headset checks.
 | 10 | Telemetry switches: Meta's own switches, set through root | [10-telemetry-switches.md](10-telemetry-switches.md) |
 | 11 | How VrShell hosts a panel: panel services, panel activities, the first-party check | [11-panel-hosting.md](11-panel-hosting.md) |
 | 12 | The menu bar and dock pins: stock behaviour, pin storage, bar messages | [12-bar-and-pins.md](12-bar-and-pins.md) |
+| 17 | Panel socket wire protocol (framing, handshake, line formats) | [17-panel-wire-protocol.md](17-panel-wire-protocol.md) |
