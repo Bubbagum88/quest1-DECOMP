@@ -7,6 +7,7 @@ it was tried on a headset unless it says so. Details and evidence:
 - [meta-apps/com.oculus.systemux/NOTES.md](../../meta-apps/com.oculus.systemux/NOTES.md) (panels, feature flags)
 - [meta-apps/com.oculus.vrshell/NOTES.md](../../meta-apps/com.oculus.vrshell/NOTES.md) (the host)
 - [meta-apps/com.oculus.horizon/](../../meta-apps/com.oculus.horizon/NOTES.md) (flag service)
+- [ipc-map.md](ipc-map.md) (how the apps talk to each other, 2026-12-01)
 - [shell/open-shell-spec.md](../shell/open-shell-spec.md) (dock, Library, settings data sources)
 
 ## The layers, bottom to top
