@@ -1,0 +1,149 @@
+# How far the SystemUX and VrShell specs are (2026-12-01)
+
+Measured 2026-12-01 for isaac: "what percentage is it at". Firmware
+`user-49845030443200410` (v50); SystemUX code 455910822, VrShell code
+455911078. Counts are from the decompiles in `meta-apps/` and from
+`libshell.so` of the same VrShell APK.
+
+This measures **specs** (behaviour written down in our words, enough to write
+Betta's code from), not Betta's code and not headset checks.
+
+## The number
+
+| Part | Specced | Method |
+| --- | --- | --- |
+| SystemUX | **about 35%** (5.2 of 15 parts; 38% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
+| VrShell | **about 23%** (3.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
+| **Both together** | **about 30%** (8.7 of 30) | |
+
+How a part is scored: 1 = a spec describes all of its stock behaviour a user
+or another app relies on; 0.5 = a spec covers some of it, or covers it with
+open questions left; 0 = no spec (notes or a plan don't count).
+
+## SystemUX: the panels
+
+SystemUX is 20 panel apps (`com.oculus.panelapp.*`, 1,106 Java files of
+Meta's own code; the rest of the APK's 8,686 files is libraries and generated
+code). Five are Meta-only and Betta drops them (bottom table); the other 15
+are scored.
+
+| Panel | Java files | Score | Specs |
+| --- | --- | --- | --- |
+| Menu bar (AnytimeUI): pins, recents, toasts | 115 | 1 | 02, 04, 07, 12, 13 |
+| Library | 101 | 1 | 01, 15 |
+| Notifications | 32 | 1 | 13 |
+| Profile | 36 | 1 | 16 |
+| Quick settings | 22 | 1 | 03, 14 |
+| Settings | 301 | 0.2 | 08 (structure); sections below |
+| Android dialogs (system dialogs, permission and keyboard dialogs) | 113 | 0 | |
+| Destination UI (pause screen, home options, environment loading) | 99 | 0 | |
+| Control bar (the in-app bar) | 36 | 0 | |
+| Controller settings (mapping, calibration, dead zones) | 35 | 0 | |
+| Sharing (capture, cast) | 22 | 0 | |
+| Virtual objects (mirror, portal door) | 22 | 0 | |
+| App menu | 18 | 0 | |
+| File viewer (photos, videos) | 14 | 0 | |
+| Caption | 9 | 0 | |
+| **Total** | **975** | **5.2 of 15** | 366 of 975 files weighted = 38% |
+
+Dropped (Meta account, voice assistant, Meta's own testing):
+
+| Panel | Java files | Why |
+| --- | --- | --- |
+| Assistant | 57 | Meta's voice assistant and wake word |
+| Bug reporter | 42 | uploads reports and recordings to Meta |
+| AUI internal settings | 12 | Meta's internal debug page |
+| Notification inspector | 13 | Meta's internal debug page |
+| Continuing education | 7 | Meta's tips |
+
+### Settings sections
+
+Settings has 65 sections (plus their base class). First triage, **from class names only (guess)**,
+to be confirmed by reading each one:
+
+- **Needed (43)**: AllPermissions, AppLock, AppPermissionGroup,
+  ApplicationPermissions, Applications, Bluetooth, Capture, ClosedCaptions,
+  ColorCorrection, Controller, DevicePermissions, DeviceSecurity,
+  DeviceStorage, Display, DoNotDisturb, Experimental, GuardianGeneral,
+  GuardianRoomscale, Hands, HeadsetTracking, Hearing, Keyboard, Language,
+  LibraryPersonalization, ManageSavedKeyboards, Mobility, Mouse,
+  NotificationsMyApps, NotifsAppSpecific, QuestLink, SoftwareUpdate (as an
+  information page: updates stay blocked), Sound, SystemAbout,
+  SystemDeveloper, SystemPower, SystemTime, TextPersonalization,
+  TextToSpeech, Theme, TrackedKeyboard, VirtualEnvironment,
+  VirtualEnvironmentCustomization, Vision.
+- **Dropped (22)**: AssistantVoiceActivity, AssistantVoiceStorage, Backup
+  (Meta cloud), ConnectedServices, DeviceAccounts, DeviceAccountsCenter,
+  EyeTracking and FaceTracking (Quest Pro), FitnessTrackerApp,
+  GuardianMixedReality, PTC (Meta's beta channel), PhoneNotifs (needs Meta's
+  phone app), PrivacyAudience, PrivacyBlockedUsers, PrivacyDataAndAnalytics
+  (replaced by specs 09 and 10), PrivacyHideAppActivity,
+  PrivacySafetyAndLegal, PrivacySocial, TipsSupport, VoiceCommands,
+  VirtualWorkspaceDesk, YourActivityManage.
+
+Specced so far: DeviceStorage (05) in full; Display (05 brightness, 06
+backlight), SystemDeveloper and Applications (05, links only) in part. That
+plus the structure (08) is the 0.2 above.
+
+## VrShell: the jobs
+
+VrShell's Java side is 142 files in `com.oculus.vrshell` plus 126 in its own
+panels; nearly all its logic is in `libshell.so` (6.7 MB, 32-bit ARM,
+stripped). Function count: 11,828 unwind-table entries (`.ARM.exidx`, 0x171a0
+bytes / 8); that includes linked-in libraries (libc++ and others), so Meta's
+own share is lower, not measured.
+
+| Job | Score | Where it is described |
+| --- | --- | --- |
+| Hosting a panel (services, activities, first-party check) | 1 | spec 11 |
+| Notifications and toasts service | 1 | spec 13 |
+| Panel socket wire protocol | 0.5 | spec 17; open items, PR #30 |
+| Bar and well-known panels table | 0.5 | spec 12 (messages); native placement not read |
+| Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 15 (Library side); NOTES section 5 |
+| Home process and OpenXR session lifecycle | 0 | plan only |
+| Panel placement and compositor layers | 0 | plan only |
+| Input: pointer, controllers, hands | 0 | |
+| Over-game overlay (`:Overlay`) | 0 | plan only |
+| Environment (ShellEnv swapchain) | 0 | |
+| 2D app windows (DisplayResolverService, VrDesktop) | 0 | framework map only |
+| Keyboard (IME and keyboard panel) | 0 | |
+| Guardian setup flows and dialogs | 0 | strings only |
+| System dialogs (`com.oculus.systemdialog`) | 0 | |
+| Being the home (runtime's `start_shell`, signature checks) | 0 | plan only |
+| **Total** | **3.5 of 15** | |
+
+Left out as unneeded: Meta's video player, dogfood, debug and test panels,
+dump services, device-config and assistant receivers.
+
+## What blocks the rest
+
+1. **Native reading.** Six of VrShell's ten zero rows live in
+   `libshell.so`. Reading them needs a Ghidra project of `libshell.so`
+   (none exists yet) and time; it is most of the remaining work.
+2. **The xr-probe logs** from the headset (betta-quest #8): which private
+   OpenXR extensions a non-Meta app gets decides how the overlay and home
+   rows are specced.
+3. **This repository is public** and holds about 31,800 decompiled Meta
+   files. Specs are our own words; the decompile is the risk. isaac decides
+   the visibility.
+
+## Order of work
+
+1. Finish spec 17 (PR #30, owned by the Rewrite-SystemUX thread).
+2. SystemUX Java panels, one spec each, largest first: Android dialogs,
+   Destination UI (pause screen), Control bar, Controller settings, Sharing,
+   File viewer, App menu, Virtual objects, Caption. Java only, no blocker.
+3. Settings: confirm the triage above by reading, then the needed sections
+   in batches of about eight.
+4. VrShell Java side: launching and routing, DisplayResolverService,
+   keyboard, system dialogs, the overlay service's Java half.
+5. VrShell native, with Ghidra: placement and layers, input, the bar's
+   placement, Guardian flows, session lifecycle.
+6. VrDriver: how the runtime starts the home (`start_shell`).
+
+Rough size: steps 2 to 4 are about 20 specs of the size already written;
+step 5 is the long one.
+
+Rerun this count when a spec lands: update the score in the table, and the
+totals.
