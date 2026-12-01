@@ -6,7 +6,10 @@ Clean-room specs for Quest Shell, now Betta (open source,
 does, from reading the SystemUX decompile in this repo, in behaviour terms
 only: what the user sees, states, edge cases, and which plain Android APIs
 can give the same result. No Meta code, class names, method names, string
-resources or structure are carried over.
+resources or structure are carried over. Where a spec describes an
+interface other apps rely on (spec 11 on), the identifiers interop needs are
+given as they are: intent actions, meta-data and extra keys, message numbers,
+command words, preference keys.
 
 The Quest Shell code for a feature is written from its spec alone; the code
 PR cites the spec, never the decompile. (Limit: the same agent writes both
@@ -29,3 +32,4 @@ deliberate changes; Headset checks.
 | 08 | Quest Settings structure: pages, search, links, missing requirements | [08-settings-structure.md](08-settings-structure.md) |
 | 09 | Quest Settings Telemetry page (read only) | [09-telemetry-page.md](09-telemetry-page.md) |
 | 10 | Telemetry switches: Meta's own switches, set through root | [10-telemetry-switches.md](10-telemetry-switches.md) |
+| 11 | How VrShell hosts a panel: panel services, panel activities, the first-party check | [11-panel-hosting.md](11-panel-hosting.md) |
