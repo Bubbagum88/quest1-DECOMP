@@ -104,9 +104,9 @@ message 2 and the first `inputFrame`:
 3. `layerVisibility #main 1` — `Setting panel layer visibility of layer
    #main to visible`.
 
-With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`)
-and there was **no 900-frame hang** — r33's hang was the unsized `#main`
-starving input, not a missing per-frame reply.
+With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`).
+(The 900-frame hang has two causes: an unsized `#main`, and — the main one,
+found in r42 below — not replying to each input batch.)
 
 ### No `commitFrame` for a reprojected panel (read (capture), r36)
 
@@ -116,16 +116,56 @@ Unknown Command") and exit the panel ~0.7 s in with `exit` on the socket. So
 activity on v50** (the word is in `libpanelappsdk.so`, but the "Unknown
 Command" dispatch is VrShell's `libshell.so`, not read; `commitFrame` likely
 belongs to an offscreen / non-reprojected present path). A reprojected
-panel's virtual display is backed by its own Surface (spec 11), so the
-compositor presents each buffer swap — **no per-frame socket word is
-needed**. Betta 0.15 drops `commitFrame`.
+panel's virtual display is backed by its own Surface (spec 11), so drawing
+goes through the Surface, not a `commitFrame`. Betta 0.15 drops `commitFrame`.
+
+### Input is paced by the panel's reply (read (capture), r36→r42)
+
+Drawing needs no `commitFrame`, but **input does need a per-batch reply**.
+VrShell sends `inputFrame` + `layeredInput #main ...` pairs at ~72 Hz, one
+batch, then waits. With no reply (0.15) it sent exactly one more batch and
+declared the panel hung 900 frames later (the r33 symptom, now understood:
+the throttle is the panel's reply, not the surface size — though an unsized
+`#main` also starves it). With a reply to every read that carried an
+`inputFrame`/`layeredInput` (0.16, r42), the panel stayed up past 40 s.
+
+The reply is **any command VrShell accepts** — there is no dedicated ack word
+in `libpanelappsdk.so` (no `frameDone`/`ack`/heartbeat). The lightest known
+reply is **`layerWaitForUpdate #main`** (read (capture), r54, Betta 0.19):
+VrShell accepts it silently, the input loop runs at ~72 Hz with one reply per
+`inputFrame`+`layeredInput` batch, no hang, and VrShell logs nothing. Use it
+as the per-batch ack. (`layerVisibility #main 1` also works but logs a line
+each batch.)
+
+### Re-send layer geometry on `foreground` (read (capture), r42)
+
+`foreground` and `background` are incoming words. On each background→
+foreground transition (e.g. `userAction`, `hmdDismount`) VrShell resets the
+surface: `ResetSurface #main 0 x 0`. So the panel must **re-send `configure`
++ `layerResize #main` + `layerVisibility #main 1` on `foreground`**, not only
+at startup. Betta 0.16 does this (not yet seen exercised on the rig).
+
+## A panel activity must not draw into `panelSurface` (read (capture), r54)
+
+For a **reprojected panel activity**, the virtual display VrShell creates
+(`VrDesktopDisplay@…`, owner `android`, 1024×640, 160 dpi,
+`FLAG_SECURE | OWN_CONTENT_ONLY`) uses **the `#main` `panelSurface` itself as
+its output** — the same `SurfaceTexture` (Betta 0.18). So the window Android
+renders onto that display already fills `panelSurface`.
+
+- A **panel activity** must therefore **not** draw into `panelSurface`
+  directly: doing so crashes hwui with "already connected to another API".
+  It draws its normal activity window; the display routes it to the surface.
+- Only a **panel service** (which owns no activity window) draws into
+  `panelSurface` itself.
+
+This reconciles spec 11's reprojected note. (Whether the window's content
+actually appears on `#main` in the headset is still unconfirmed by eye.)
 
 ## Open (confirm on the rig, then fold back here)
 
-- That 0.15 (no `commitFrame`) stays alive and renders — i.e. a reprojected
-  panel needs no per-frame socket word at all (expected; not yet seen).
-- Whether `input` / `layeredInput` needs any reply once `#main` is sized
-  (r33's backlog is explained by the unsized surface, so likely not).
+- That the `foreground` re-send clears the post-dismount `ResetSurface 0 x 0`.
+- That `#main` shows the activity window's content by eye (not just sized).
 - The three trailing `configure` zeros, and whether a stereo/shaped layer
   uses them (only the flat 1024×640 case is seen).
 - A non-reprojected (dummy-surface) panel, where `commitFrame` may be the
