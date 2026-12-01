@@ -12,6 +12,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(ROOT, "tracker", "components.csv")
+VERSIONS = os.path.join(ROOT, "tracker", "versions.csv")
+
+# The firmware every note in this repo was read from, unless it says otherwise.
+FIRMWARE = "user-49845030443200410"
+FIRMWARE_NAME = "v50 (system apps 50.0.0.198.257), Android 10"
 OUT = os.path.join(ROOT, "TRACKER.md")
 
 # Stages in order. Each one includes the ones before it.
@@ -58,21 +63,48 @@ def links(research):
     return "<br>".join(out)
 
 
+def load_versions():
+    with open(VERSIONS, newline="", encoding="utf-8") as f:
+        return {v["package"]: v for v in csv.DictReader(f)}
+
+
+def version_flag(row, versions):
+    """Say when our notes were read from another version than the one installed."""
+    v = versions.get(row["name"].split(" ")[0])
+    studied = row["studied"]
+    if not v or not studied:
+        return ""
+    if studied == "firmware":
+        if v["apk_path"].startswith("/data/app"):
+            return "⚠ notes from the firmware's copy; an update is installed"
+        return ""
+    if studied != v["version_code"]:
+        return f"⚠ notes from code {studied}; installed {v['version_code']}"
+    return ""
+
+
 def load():
     with open(CSV, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    versions = load_versions()
     errors = []
     for n, row in enumerate(rows, start=2):
         if row["stage"] not in STAGE_INDEX:
             errors.append(f"line {n}: unknown stage {row['stage']!r}")
         if row["target"] not in TARGETS:
             errors.append(f"line {n}: unknown target {row['target']!r}")
+        if row["studied"] not in ("", "firmware") and not row["studied"].isdigit():
+            errors.append(f"line {n}: studied must be empty, 'firmware' or a versionCode")
         for path in filter(None, row["research"].split(";")):
             if not os.path.exists(os.path.join(ROOT, path)):
                 errors.append(f"line {n}: research link not found: {path}")
+    names = {r["name"].split(" ")[0] for r in rows}
+    for package in versions:
+        if package not in names:
+            errors.append(f"versions.csv: {package} has no row in components.csv")
     if errors:
         sys.exit("\n".join(errors))
-    return rows
+    return rows, versions
 
 
 def at_least(rows, stage):
@@ -85,7 +117,17 @@ def score(rows):
     return sum(STAGE_INDEX[r["stage"]] for r in rows) / (top * len(rows)) if rows else 0
 
 
-def render(rows):
+def version_cell(row, versions):
+    v = versions.get(row["name"].split(" ")[0])
+    if not v:
+        return "firmware"
+    name = v["version_name"]
+    if len(name) > 24:
+        name = name[:21] + "..."
+    return f"{name} ({v['version_code']})"
+
+
+def render(rows, versions):
     layers = []
     for r in rows:
         if r["layer"] not in layers:
@@ -101,9 +143,20 @@ def render(rows):
         "and what replaces it. The goal: replace Meta's telemetry and system apps",
         "with open-source ones. Names and behaviour only; no Meta code.",
         "",
-        "The 61 installed Meta packages come from the headset dump of 2026-11-09",
-        "(`artifacts\\logs\\meta-versions\\meta-versions-20261109.txt` on the PC);",
-        "the framework, daemons, HALs and firmware from the stock image notes.",
+        "## Baseline: which versions this repo describes",
+        "",
+        f"- **Firmware:** `{FIRMWARE}`, {FIRMWARE_NAME}. The framework, daemons,",
+        "  HALs and system apps below were read from this build's stock image.",
+        f"- **Installed apps:** {len(versions)} Meta packages, read from the headset on",
+        "  2026-11-09 (`artifacts\\logs\\meta-versions\\meta-versions-20261109.txt` on",
+        "  the PC). Every version is in [tracker/versions.csv](tracker/versions.csv).",
+        "- **Studied:** the version our notes were read from (a versionCode, or",
+        "  `firmware` for the stock image's copy). When it differs from the installed",
+        "  version the row is flagged ⚠: the notes may no longer match.",
+        "",
+        "To move to a new firmware or app version: take a new package dump, replace",
+        "versions.csv, update `FIRMWARE` in tools/tracker.py if the build changed,",
+        "and rerun the script. Every ⚠ row then needs a re-read.",
         "",
         "## Progress",
         "",
@@ -122,6 +175,15 @@ def render(rows):
             done = at_least(group, stage)
             cols.append(f"{bar(done, len(group))} {done}/{len(group)}")
         lines.append(f"| {name} | {len(group)} | " + " | ".join(cols) + f" | {pct(score(group), 1)} |")
+
+    flagged = [r for r in rows if version_flag(r, versions)]
+    lines += ["", f"Rows whose notes were read from another version: **{len(flagged)}**"]
+    for r in flagged:
+        lines.append(f"- `{r['name']}`: {version_flag(r, versions)[2:]}")
+    extra = [v for v in versions.values() if v["note"]]
+    if extra:
+        lines += ["", "Version notes:", ""]
+        lines += [f"- `{v['package']}`: {v['note']}" for v in extra]
 
     lines += ["", "Components by stage:", ""]
     for key, label, _ in STAGES:
@@ -143,7 +205,8 @@ def render(rows):
         "## How to update",
         "",
         "1. Edit a row in [tracker/components.csv](tracker/components.csv): `stage`,",
-        "   `target`, `replacement`, `research` (paths separated by `;`), `notes`.",
+        "   `studied` (the versionCode you read, or `firmware`), `target`,",
+        "   `replacement`, `research` (paths separated by `;`), `notes`.",
         "2. Run `python3 tools/tracker.py` and commit both files.",
         "3. Move a component to **Replaced** only when the code is built, and to",
         "   **Verified** only when it was seen working on the headset.",
@@ -159,13 +222,16 @@ def render(rows):
             "",
             f"## {layer}",
             "",
-            "| Component | Where | Stage | Target | Tier | Our replacement | Research | Notes |",
-            "| --- | --- | --- | --- | --- | --- | --- | --- |",
+            "| Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
         for r in group:
             stage = STAGES[STAGE_INDEX[r["stage"]]][1]
+            flag = version_flag(r, versions)
+            if flag:
+                stage += " " + flag
             lines.append(
-                f"| `{cell(r['name'])}` | {cell(r['path'])} | {stage} | {r['target']} | "
+                f"| `{cell(r['name'])}` | {cell(r['path'])} | {cell(version_cell(r, versions))} | {stage} | {r['target']} | "
                 f"{cell(r['tier'])} | {cell(r['replacement'])} | {links(r['research'])} | {cell(r['notes'])} |"
             )
     return "\n".join(lines) + "\n"
@@ -177,7 +243,7 @@ def anchor(heading):
 
 
 def main():
-    text = render(load())
+    text = render(*load())
     if "--check" in sys.argv:
         with open(OUT, encoding="utf-8") as f:
             if f.read() != text:
