@@ -39,3 +39,4 @@ deliberate changes; Headset checks.
 | 15 | The Library's connections: how it is opened, what it launches and asks OCMS | [15-library-full.md](15-library-full.md) |
 | 16 | Profile: the stock panel and Betta's local stand-in | [16-profile.md](16-profile.md) |
 | 17 | Panel socket wire protocol (framing, handshake, line formats) | [17-panel-wire-protocol.md](17-panel-wire-protocol.md) |
+| 18 | System dialogs: the dialog panel, `dialog show` and results, the dialog catalogue | [18-system-dialogs.md](18-system-dialogs.md) |
