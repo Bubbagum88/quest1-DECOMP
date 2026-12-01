@@ -43,3 +43,4 @@ deliberate changes; Headset checks.
 | 19 | The pause screen (Resume, Quit, shortcuts) and the other Destination UI views | [19-pause-screen.md](19-pause-screen.md) |
 | 20 | The control bar: the strip under each window, its messages and actions | [20-control-bar.md](20-control-bar.md) |
 | 21 | Controller settings: thumbstick calibration and button remapping | [21-controller-settings.md](21-controller-settings.md) |
+| 22 | Sharing (photo, video, cast, recent captures) and the file viewer | [22-sharing-and-file-viewer.md](22-sharing-and-file-viewer.md) |
