@@ -43,10 +43,11 @@ Marked **[read]** (seen in the decompile) or **[inferred]**.
    unknown; `pm path com.oculus.unifiedtelemetry`). This answers what
    `telemetry_state=off` really stops, and whether
    `non_essential_data_opted_in_value` is checked locally.
-2. How to read and write these keys from outside Meta's apps:
-   `oculuspreferences` (backed by `settingsserver` /
-   `libpreferencesservice.so`) is the likely tool; its options need
-   `oculuspreferences --help` on the headset.
+2. ~~How to read and write these keys~~ Answered 2026-12-01 on isaac's
+   headset: `oculuspreferences` needs root; with root, `--getc` reads all
+   four keys from one store (`telemetry_state` "on",
+   `non_essential_data_opted_in_value` false, `browser_analytics_opted_in_value`
+   true, `crash_reports_enabled` false). Setting them: spec 10.
 3. The native `telemetry` service: its `.rc` entry and what it uploads.
 4. Then: which pieces belong in Quest Shell (a page that shows and flips
    Meta's own switches) and which in QuestEnhancer (hooks that stop
