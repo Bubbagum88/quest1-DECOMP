@@ -102,7 +102,7 @@ own share is lower, not measured.
 | Panel socket wire protocol | 0.5 | spec 17; open items, PR #30 |
 | Bar and well-known panels table | 0.5 | spec 12 (messages); native placement not read |
 | Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 29 (Java side, all of it); spec 15; NOTES section 5; native handling not read |
-| Home process and OpenXR session lifecycle | 0.5 | spec 31 (Java: ShellEnv binds the home service); native session not read |
+| Home process and OpenXR session lifecycle | 0.5 | specs 31, 34 (Java: ShellEnv binds the home service; the exact bind, the three messenger messages, and the separate RuntimeIPC render channel); native session not read |
 | Panel placement and compositor layers | 0 | plan only |
 | Input: pointer, controllers, hands | 0 | |
 | Over-game overlay (`:Overlay`) | 0.5 | specs 31, 33 (Java: overlay service, its events; the compositor's overlay client rule, from strings); its receiver didn't decompile, native not read |
