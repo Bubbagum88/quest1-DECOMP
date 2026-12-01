@@ -17,6 +17,7 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 
 | If you want to know... | Read |
 | --- | --- |
+| How far each Meta app and system component is decompiled, mapped and replaced | [TRACKER.md](TRACKER.md) (decomp tracker, built from `tracker/components.csv`) |
 | How Meta's whole VR setup fits together, on one page | [research/meta-os/meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md) |
 | What Meta changed in Android's framework | [research/meta-os/meta-framework-map.md](research/meta-os/meta-framework-map.md) |
 | How 6DoF tracking works, sensor to pose | [research/tracking/tracking-map.md](research/tracking/tracking-map.md) |
@@ -57,17 +58,21 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 
 ## Tools
 
-Both are PowerShell, run on the PC. `work/` holds their output and is local
+The first two are PowerShell, run on the PC. `work/` holds their output and is local
 only (in `.gitignore`, along with `*.apk`).
 
 - [`tools/pull-apks.ps1`](tools/pull-apks.ps1): copy apps off the headset into
   `work\apks`. Run from the platform-tools folder; `-Packages`, `-Device`.
 - [`tools/decompile.ps1`](tools/decompile.ps1): jadx 1.5.3 (downloaded on first
   use, needs Java 11+) into `meta-apps\<package>\decompiled`.
+- [`tools/tracker.py`](tools/tracker.py): rebuilds [TRACKER.md](TRACKER.md) from
+  [`tracker/components.csv`](tracker/components.csv) (Python 3; `--check` tells
+  you if it is out of date). Edit the CSV, never TRACKER.md.
 
 To add an app: pull it, decompile it, then add a `NOTES.md` (headset path,
-version, decompile date, what was found) and a row in
-[meta-apps/README.md](meta-apps/README.md).
+version, decompile date, what was found), a row in
+[meta-apps/README.md](meta-apps/README.md), and move its stage in
+[`tracker/components.csv`](tracker/components.csv).
 
 ## Rules
 
