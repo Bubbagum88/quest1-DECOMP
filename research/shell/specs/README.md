@@ -51,3 +51,4 @@ deliberate changes; Headset checks.
 | 27 | Settings batch 3: system (sound, do not disturb, power, language, about, developer) | [27-settings-system.md](27-settings-system.md) |
 | 28 | Settings batch 4: Bluetooth, mouse, capture, keyboard, security and app locks, permissions, library, home, breaks, experimental | [28-settings-rest.md](28-settings-rest.md) |
 | 29 | VrShell launching, routing and 2D windows (Java side): the LAUNCH request, trust, overlay or home, navigation provider, display resolver | [29-vrshell-launch-routing.md](29-vrshell-launch-routing.md) |
+| 30 | The system keyboard: the keyboard panel, the Android input method, their broadcast and binder, panel keyboard lines | [30-keyboard.md](30-keyboard.md) |
