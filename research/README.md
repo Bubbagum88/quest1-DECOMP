@@ -5,6 +5,8 @@ Our own notes, written from the stock firmware image and the decompiles in
 only: no Meta code or binaries. Each marks what was **read** and what was
 **inferred**.
 
+Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md).
+
 ## meta-os/: Meta's OS and VR stack
 
 | Note | What it covers | Written |
