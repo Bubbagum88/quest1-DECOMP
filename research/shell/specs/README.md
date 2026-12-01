@@ -41,3 +41,4 @@ deliberate changes; Headset checks.
 | 17 | Panel socket wire protocol (framing, handshake, line formats) | [17-panel-wire-protocol.md](17-panel-wire-protocol.md) |
 | 18 | System dialogs: the dialog panel, `dialog show` and results, the dialog catalogue | [18-system-dialogs.md](18-system-dialogs.md) |
 | 19 | The pause screen (Resume, Quit, shortcuts) and the other Destination UI views | [19-pause-screen.md](19-pause-screen.md) |
+| 20 | The control bar: the strip under each window, its messages and actions | [20-control-bar.md](20-control-bar.md) |
