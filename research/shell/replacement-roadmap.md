@@ -13,7 +13,8 @@ QuestEnhancer hook), **Patch** (VrShell native patch), **Lineage** (our own
 OS only).
 
 Nothing here is built yet beyond what Quest Shell 0.8 already has
-(`shell` branch of Bubbagum88/QuestEnhancer). Each step below gets its own
+(now [Bubbagum88/betta-quest](https://github.com/Bubbagum88/betta-quest),
+which was the `shell` branch of Bubbagum88/QuestEnhancer). Each step below gets its own
 clean-room spec in [specs/](specs/README.md) before code, as before. Spec
 numbers are taken when the spec is written (07 is the dock layouts spec,
 open as PR #15).
