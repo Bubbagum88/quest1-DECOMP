@@ -19,6 +19,7 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 | --- | --- |
 | How far each Meta app and system component is decompiled, mapped and replaced | [TRACKER.md](TRACKER.md) (decomp tracker, built from `tracker/components.csv`) |
 | How Meta's whole VR setup fits together, on one page | [research/meta-os/meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md) |
+| How Meta's system apps talk to each other (providers, services, broadcasts) | [research/meta-os/ipc-map.md](research/meta-os/ipc-map.md) |
 | What Meta changed in Android's framework | [research/meta-os/meta-framework-map.md](research/meta-os/meta-framework-map.md) |
 | How 6DoF tracking works, sensor to pose | [research/tracking/tracking-map.md](research/tracking/tracking-map.md) |
 | What a Quest Shell feature must do (clean-room specs) | [research/shell/specs/](research/shell/specs/README.md) |
@@ -41,6 +42,7 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 
 **Meta's OS and VR stack**
 - [meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md): the layers bottom to top, who does what, answers for Quest Shell (2026-11-30).
+- [ipc-map.md](research/meta-os/ipc-map.md): how Horizon, OCMS, VrShell, SystemUX, Store, OSUpdater and SystemActivities talk to each other, with generated tables in [ipc-interfaces.md](research/meta-os/ipc-interfaces.md) (2026-12-01).
 - [meta-framework-map.md](research/meta-os/meta-framework-map.md): Meta's hooks into the framework, which AOSP code was changed, how apps are classed VR or 2D, how a 2D app gets a panel (2026-11-20, updated 11-30).
 - [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md): Meta's vendor HALs, native daemons and privileged apps, and open-source replacements, for the LineageOS port (2026-11-20).
 - [tracking-map.md](research/tracking/tracking-map.md): cameras, IMU and SyncBoss, kernel drivers, the sensors HAL, data flow, and the order for route 3 (Monado) (2026-11-30).
@@ -68,8 +70,12 @@ only (in `.gitignore`, along with `*.apk`).
 - [`tools/tracker.py`](tools/tracker.py): rebuilds [TRACKER.md](TRACKER.md) from
   [`tracker/components.csv`](tracker/components.csv) (Python 3; `--check` tells
   you if it is out of date). Edit the CSV, never TRACKER.md.
+- [`tools/ipc_map.py`](tools/ipc_map.py): rebuilds
+  [research/meta-os/ipc-interfaces.md](research/meta-os/ipc-interfaces.md) from the
+  decompiled manifests (Python 3, uses `rg` if installed; `--check` as above).
+  Rerun it after adding a decompiled app.
 
-To add an app: pull it, decompile it, then add a `NOTES.md` (headset path,
+To add an app: pull it, decompile it, rerun `tools/ipc_map.py`, then add a `NOTES.md` (headset path,
 version, decompile date, what was found), a row in
 [meta-apps/README.md](meta-apps/README.md), and move its stage in
 [`tracker/components.csv`](tracker/components.csv).
