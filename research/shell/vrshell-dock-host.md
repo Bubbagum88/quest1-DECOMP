@@ -123,6 +123,14 @@ logging on the headset.
 3. **The redirect**, behind a switch that is off by default
    (a property, like `persist.qe.dock_library_questshell`), only for the bar
    component, and with the uid check passed only for Betta's uid.
+   Answering the check in the hook itself (returning "trusted" for Betta's
+   uid before Meta's verifier runs) also keeps VrShell from sending its
+   `oculus_server_auth` telemetry event for Betta (read, Java: the check
+   reports that event every time it runs the verifier).
+
+The binding and Message 0/2/3 side is specced separately (spec 11, panel
+hosting, in the Betta specs); the socket wire protocol gets its own spec
+number.
 
 Where the hook lives: QuestEnhancer already loads into VrShell, so the hook
 fits there (QE is a hooks project; Betta stays free of Meta code). A
