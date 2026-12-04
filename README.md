@@ -13,6 +13,18 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
 
+## Decomp progress
+
+![Shell spec progress](tracker/progress-badges.svg)
+
+![Shell spec progress treemap](tracker/progress.svg)
+
+How much of Meta's SystemUX and VrShell is written down as clean-room specs
+for Betta. One box per part; SystemUX panels are sized by their Java files,
+VrShell's jobs are equal (their logic is native). Scores and method:
+[research/shell/coverage.md](research/shell/coverage.md). The images are drawn
+by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
+
 ## Start here
 
 | If you want to know... | Read |
