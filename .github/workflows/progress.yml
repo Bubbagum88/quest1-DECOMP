@@ -1,0 +1,30 @@
+name: Progress graphic
+
+# Redraws tracker/progress.svg and tracker/progress-badges.svg from
+# research/shell/coverage.md whenever it changes on main.
+on:
+  push:
+    branches: [main]
+    paths:
+      - research/shell/coverage.md
+      - research/shell/specs/**
+      - tools/progress_svg.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/progress_svg.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- tracker/; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracker/progress.svg tracker/progress-badges.svg
+          git commit -m "Redraw progress graphic"
+          git push
