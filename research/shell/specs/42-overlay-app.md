@@ -115,6 +115,20 @@ candidate for Betta). `libshell.so` confirms only the VrShell side — a distinc
 `ShellOverlayApp` that submits its own frames; the gate that lets those frames
 composite over a game is the compositor's, still to be read in the runtime.
 
+**Headset finding (2026-12-04, xr-probe on runtime Oculus 50.198.0, app run
+as a user app, uid 10076):** setting `persist.oculus.multiclient=1` changed
+**nothing** — the probe's extension output was byte-identical and logcat had
+no `MultiClient` line. So spec 33's `persist.oculus.multiclient` override
+either needs more than the property or is not read on this build; it is **not**
+a working overlay-client path for Betta as it stands (this corrects spec 33's
+note). Separately, the two private extensions VrShell's overlay relies on —
+`XR_FB_overlay` and `XR_FBI_system_application_internal` — were withheld
+**silently** from the user app (no `skipping extension` line, unlike the
+manifest-gated ones), while the "experimental" gate logged `isFirstPartyApp=
+false isSystemApp=false`. So a non-system app is denied the overlay extensions
+quietly; the real unlock is being a first-party/system app (the priv-app
+module) or a custom runtime (Lineage/Monado), not the multiclient property.
+
 ## For Betta
 
 - **Stand up a second app for over-game UI.** Betta's over-game dialogs,
