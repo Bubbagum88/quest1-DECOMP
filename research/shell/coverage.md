@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 70%** (10.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 90%** (13.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **about 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 83%** (25 of 30) | |
+| **Both together** | **about 93%** (28 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -100,19 +100,19 @@ own share is lower, not measured.
 | Hosting a panel (services, activities, first-party check) | 1 | spec 11 |
 | Notifications and toasts service | 1 | spec 13 |
 | Panel socket wire protocol | 0.5 | spec 17; open items, PR #30 |
-| Bar and well-known panels table | 0.5 | spec 12 (messages); native placement not read |
-| Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 29 (Java side, all of it); spec 15; NOTES section 5; native handling not read |
+| Bar and well-known panels table | 1 | specs 12, 40 (spec 12 the socket messages; spec 40 the native side — the typed WellKnownPanelType table and the full `com.oculus.panelapp.*` service catalog, the dock composed by VrShell from control-bar + a multi-layer task bar + an overflow menu + AnytimeUI, and panel pose / `SetPanelTransform` / `distance_from_headset` placement); the per-vertex panel geometry math still native |
+| Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 1 | specs 29, 15, 44 (29/15 the Java side; spec 44 the native side — `ShellControl::BroadcastIntent::{Launch,Dialog,Guardian}` dispatches the broadcast by kind via the `intent_cmd` extra, and the shared `NavigationRouter` (`com.oculus.common.navigation`) parses `systemux://` URIs to destinations) |
 | Home process and OpenXR session lifecycle | 1 | specs 31, 34, 36 (ShellEnv binds the home service; the exact messenger contract; ShellEnv is the render server that owns the OpenXR session and composits VrShell's panel swapchains) |
 | Panel placement and compositor layers | 0.5 | spec 37 (panels carry no renderer; the layer* command set, VrShell's micro_ui quad views, panel pose / distance_from_headset, placement curves and the glass+cursor shader); the per-vertex geometry and compositor-layer submission still partly native |
 | Input: pointer, controllers, hands | 1 | spec 39 (VrShell owns all pointing — controllers, hands, gaze, pinch — via Meta's ISDK Ray/Poke interactors over a Shaka hit-testable scene graph; a layer opts in with `layerHittestable`; the panel only ever gets `focusStateChanged`/`inputFrame`/`layeredInput <layer> <x> <y> <id> <state> ...`; cursors are VrShell's own assets); the per-hit-testable score function is native, not read |
-| Over-game overlay (`:Overlay`) | 0.5 | specs 31, 33 (Java: overlay service, its events; the compositor's overlay client rule, from strings); its receiver didn't decompile, native not read |
-| Environment (ShellEnv swapchain) | 0.5 | spec 36 (ShellEnv is the render server; the `shellenvipc` swapchain/submitFrame/anchor/environment RPC surface, read); the scene.zip environment loader still native-untraced |
-| 2D app windows (DisplayResolverService, VrDesktop) | 0.5 | specs 29, 33 (display resolver; the framework's VrDesktop service); the desktop panel is native, not read |
+| Over-game overlay (`:Overlay`) | 1 | specs 31, 33, 42 (31/33 the Java service and the compositor's client rule from strings; spec 42 the native side — `ShellOverlayApp` is a second shell program with its own frame/submit loop and an `OverlayFlowController` of typed flows: os/exclusive dialog, keyboard (OverlayDraggable), guardian, desktop, non-modal, assistant; `setOverlayInputFocus`, OVERLAY_HANDS_AFFORDANCE, Process_OverlayCommand); the compositor's own overlay-client gate is still runtime-side |
+| Environment (ShellEnv swapchain) | 1 | specs 36, 41 (spec 36 ShellEnv is the render server and the `shellenvipc` RPC surface; spec 41 how the environment is chosen and loaded — each home is a `apk://com.oculus.environment.prod.<name>/assets/scene.zip` package, selected by preference, validated into an EnvironmentIR, app-overridable, sideloads skip entitlement); the scene.zip binary format itself not parsed |
+| 2D app windows (DisplayResolverService, VrDesktop) | 1 | specs 29, 33, 43 (29/33 the display resolver and the framework's VrDesktop service; spec 43 the native desktop panel — `DesktopPanelApp`/`DesktopPanelController` hosts a reprojected Android app on a virtual display, launched by `vrdesktop://{pkg}/{activity}`, PanelState Background/foreground = pause/resume, and VrShell forces a SECURE layer for reprojected apps — which explains Betta's empty frame); the DesktopType set and exact resize math still native |
 | Keyboard (IME and keyboard panel) | 1 | specs 30, 38 (both Java halves; the native panel app — IME logic, osk output, #main/popup layers — which carries no renderer, so VrShell draws it via spec 37); the JA/KO composition engines are new work, not a Meta read |
-| Guardian setup flows and dialogs | 0 | strings only |
-| System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
+| Guardian setup flows and dialogs | 0.5 | spec 44 (the routing + state side read — `ShellControl::BroadcastIntent::Guardian`, `GuardianController::ParseShellUri`, `shellGuardianState`, `GuardianPtodFlow`, the over-game `OverlayGuardianFlow` of spec 42 and the couch/desk entities of spec 41); the interactive boundary-setup/play-space wizard is still unread |
+| System dialogs (`com.oculus.systemdialog`) | 1 | specs 18, 44 (spec 18 the Java side; spec 44 the native side — `SystemDialogController` with typed dialogs, `IsSystemDialog`, modal vs `SystemDialogForNonModalHost`, launch gating via `SetLaunchCheckSystemDialogPendingLaunch`, the full `systemux://dialog/*` catalog, rendered by `AndroidDialogPanelService`) |
 | Being the home (runtime's `start_shell`, signature checks) | 1 | specs 32, 33, 35 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell; the runtime's Oculus-button / start_shell path, read) |
-| **Total** | **10.5 of 15** | |
+| **Total** | **13.5 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
