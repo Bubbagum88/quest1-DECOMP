@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 53%** (8 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 57%** (8.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **under 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 75%** (22.5 of 30) | |
+| **Both together** | **about 77%** (23 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -103,7 +103,7 @@ own share is lower, not measured.
 | Bar and well-known panels table | 0.5 | spec 12 (messages); native placement not read |
 | Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 0.5 | spec 29 (Java side, all of it); spec 15; NOTES section 5; native handling not read |
 | Home process and OpenXR session lifecycle | 1 | specs 31, 34, 36 (ShellEnv binds the home service; the exact messenger contract; ShellEnv is the render server that owns the OpenXR session and composits VrShell's panel swapchains) |
-| Panel placement and compositor layers | 0 | plan only |
+| Panel placement and compositor layers | 0.5 | spec 37 (panels carry no renderer; the layer* command set, VrShell's micro_ui quad views, panel pose / distance_from_headset, placement curves and the glass+cursor shader); the per-vertex geometry and compositor-layer submission still partly native |
 | Input: pointer, controllers, hands | 0 | |
 | Over-game overlay (`:Overlay`) | 0.5 | specs 31, 33 (Java: overlay service, its events; the compositor's overlay client rule, from strings); its receiver didn't decompile, native not read |
 | Environment (ShellEnv swapchain) | 0.5 | spec 36 (ShellEnv is the render server; the `shellenvipc` swapchain/submitFrame/anchor/environment RPC surface, read); the scene.zip environment loader still native-untraced |
@@ -112,7 +112,7 @@ own share is lower, not measured.
 | Guardian setup flows and dialogs | 0 | strings only |
 | System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
 | Being the home (runtime's `start_shell`, signature checks) | 1 | specs 32, 33, 35 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell; the runtime's Oculus-button / start_shell path, read) |
-| **Total** | **8 of 15** | |
+| **Total** | **8.5 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
