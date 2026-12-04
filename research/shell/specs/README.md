@@ -56,3 +56,4 @@ deliberate changes; Headset checks.
 | 32 | ShellEnv, the home app: Android's HOME activity, its connection to VrShell, its VR APIs and OpenXR extensions | [32-shellenv-home-app.md](32-shellenv-home-app.md) |
 | 33 | What the runtime and framework expect: the home, runtime-to-VrShell broadcasts, the overlay client rule, the VrDesktop service and IContainer | [33-runtime-home-overlay-vrdesktop.md](33-runtime-home-overlay-vrdesktop.md) |
 | 34 | The exact ShellEnv-to-VrShell connection: the bind intent, the three messenger messages and their payloads, and the separate RuntimeIPC channel that draws the panels | [34-shellenv-service-connection.md](34-shellenv-service-connection.md) |
+| 35 | The runtime's side of the Oculus button: the authorisation gate, the start_shell / start_aui / confirmQuit transition, and the LAUNCH broadcast it ends in | [35-runtime-system-button-start-shell.md](35-runtime-system-button-start-shell.md) |
