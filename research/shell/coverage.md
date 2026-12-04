@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 70%** (10.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 67%** (10 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **about 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 83%** (25 of 30) | |
+| **Both together** | **about 82%** (24.5 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -112,7 +112,7 @@ own share is lower, not measured.
 | Guardian setup flows and dialogs | 0 | strings only |
 | System dialogs (`com.oculus.systemdialog`) | 0.5 | spec 18; native routing not read |
 | Being the home (runtime's `start_shell`, signature checks) | 1 | specs 32, 33, 35 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell; the runtime's Oculus-button / start_shell path, read) |
-| **Total** | **10.5 of 15** | |
+| **Total** | **10 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
