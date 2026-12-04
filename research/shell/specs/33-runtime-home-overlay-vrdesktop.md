@@ -64,9 +64,14 @@ app):
   (`CreateClient: client does not have overlay permission`), checked
   natively per uid (`nativeClientHasOverlayPermission`, not read).
 - A debug switch lifts it: `persist.oculus.multiclient`
-  (`MultiClientDebugEnabled: allowed client %s as overlay`). **Worth a
-  headset check**: with root, setting it may let Betta's own process be an
-  overlay client without being VrShell.
+  (`MultiClientDebugEnabled: allowed client %s as overlay`).
+  **Headset result (2026-12-04, runtime Oculus 50.198.0):** setting
+  `persist.oculus.multiclient=1` with root changed nothing for a user-app
+  xr-probe — byte-identical extension output, no `MultiClient` line in
+  logcat. So on this build the property alone does **not** grant an overlay
+  client; it needs more, or is not read. Do not rely on it as Betta's overlay
+  path — the working unlock is being a first-party/system app (priv-app) or a
+  custom runtime. (See spec 42's headset finding.)
 
 ## 4. VrDesktop: 2D windows on virtual displays (read)
 
