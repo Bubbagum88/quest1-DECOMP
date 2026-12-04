@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="Shell spec progress treemap">
 <rect width="900" height="520" rx="8" fill="#0f172a"/>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 82% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 67% · 24.5 of 30 parts · 39 specs</tspan></text>
+<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 93% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 90% · 28 of 30 parts · 44 specs</tspan></text>
 <rect x="10" y="32" width="880" height="4" rx="2" fill="#1e293b"/>
-<rect x="10" y="32" width="718.7" height="4" rx="2" fill="#0d9488"/>
+<rect x="10" y="32" width="821.3" height="4" rx="2" fill="#0d9488"/>
 <rect x="10.0" y="44" width="435.0" height="440" rx="4" fill="#1e293b"/>
 <text x="16.0" y="57" font-size="11" font-weight="600" fill="#e2e8f0">SystemUX · 15 panels, sized by Java files</text>
 <clipPath id="c1"><rect x="12.0" y="62.0" width="183.9" height="303.9"/></clipPath>
@@ -80,13 +80,13 @@
 <text x="462.0" y="287.0" font-size="11" fill="#fff" clip-path="url(#c18)">Panel socket wir…</text>
 <text x="462.0" y="301.0" font-size="10" fill="#ffffffb3" clip-path="url(#c18)">0.5</text>
 <clipPath id="c19"><rect x="457.0" y="377.0" width="114.9" height="105.0"/></clipPath>
-<rect x="458.0" y="378.0" width="112.9" height="103.0" rx="3" fill="#d97706"><title>Bar and well-known panels table: 0.5</title></rect>
+<rect x="458.0" y="378.0" width="112.9" height="103.0" rx="3" fill="#0d9488"><title>Bar and well-known panels table: 1</title></rect>
 <text x="462.0" y="392.0" font-size="11" fill="#fff" clip-path="url(#c19)">Bar and well-kno…</text>
-<text x="462.0" y="406.0" font-size="10" fill="#ffffffb3" clip-path="url(#c19)">0.5</text>
+<text x="462.0" y="406.0" font-size="10" fill="#ffffffb3" clip-path="url(#c19)">1</text>
 <clipPath id="c20"><rect x="571.9" y="62.0" width="105.4" height="114.5"/></clipPath>
-<rect x="572.9" y="63.0" width="103.4" height="112.5" rx="3" fill="#d97706"><title>Launching and routing: 0.5</title></rect>
+<rect x="572.9" y="63.0" width="103.4" height="112.5" rx="3" fill="#0d9488"><title>Launching and routing: 1</title></rect>
 <text x="576.9" y="77.0" font-size="11" fill="#fff" clip-path="url(#c20)">Launching and …</text>
-<text x="576.9" y="91.0" font-size="10" fill="#ffffffb3" clip-path="url(#c20)">0.5</text>
+<text x="576.9" y="91.0" font-size="10" fill="#ffffffb3" clip-path="url(#c20)">1</text>
 <clipPath id="c21"><rect x="677.3" y="62.0" width="105.4" height="114.5"/></clipPath>
 <rect x="678.3" y="63.0" width="103.4" height="112.5" rx="3" fill="#0d9488"><title>Home process and OpenXR session lifecycle: 1</title></rect>
 <text x="682.3" y="77.0" font-size="11" fill="#fff" clip-path="url(#c21)">Home process a…</text>
@@ -100,29 +100,29 @@
 <text x="576.9" y="191.5" font-size="11" fill="#fff" clip-path="url(#c23)">Input: pointer, …</text>
 <text x="576.9" y="205.5" font-size="10" fill="#ffffffb3" clip-path="url(#c23)">1</text>
 <clipPath id="c24"><rect x="571.9" y="278.4" width="118.5" height="101.8"/></clipPath>
-<rect x="572.9" y="279.4" width="116.5" height="99.8" rx="3" fill="#d97706"><title>Over-game overlay: 0.5</title></rect>
+<rect x="572.9" y="279.4" width="116.5" height="99.8" rx="3" fill="#0d9488"><title>Over-game overlay: 1</title></rect>
 <text x="576.9" y="293.4" font-size="11" fill="#fff" clip-path="url(#c24)">Over-game overlay</text>
-<text x="576.9" y="307.4" font-size="10" fill="#ffffffb3" clip-path="url(#c24)">0.5</text>
+<text x="576.9" y="307.4" font-size="10" fill="#ffffffb3" clip-path="url(#c24)">1</text>
 <clipPath id="c25"><rect x="571.9" y="380.2" width="118.5" height="101.8"/></clipPath>
-<rect x="572.9" y="381.2" width="116.5" height="99.8" rx="3" fill="#d97706"><title>Environment: 0.5</title></rect>
+<rect x="572.9" y="381.2" width="116.5" height="99.8" rx="3" fill="#0d9488"><title>Environment: 1</title></rect>
 <text x="576.9" y="395.2" font-size="11" fill="#fff" clip-path="url(#c25)">Environment</text>
-<text x="576.9" y="409.2" font-size="10" fill="#ffffffb3" clip-path="url(#c25)">0.5</text>
+<text x="576.9" y="409.2" font-size="10" fill="#ffffffb3" clip-path="url(#c25)">1</text>
 <clipPath id="c26"><rect x="690.5" y="176.5" width="98.8" height="122.2"/></clipPath>
-<rect x="691.5" y="177.5" width="96.8" height="120.2" rx="3" fill="#d97706"><title>2D app windows: 0.5</title></rect>
+<rect x="691.5" y="177.5" width="96.8" height="120.2" rx="3" fill="#0d9488"><title>2D app windows: 1</title></rect>
 <text x="695.5" y="191.5" font-size="11" fill="#fff" clip-path="url(#c26)">2D app windows</text>
-<text x="695.5" y="205.5" font-size="10" fill="#ffffffb3" clip-path="url(#c26)">0.5</text>
+<text x="695.5" y="205.5" font-size="10" fill="#ffffffb3" clip-path="url(#c26)">1</text>
 <clipPath id="c27"><rect x="789.2" y="176.5" width="98.8" height="122.2"/></clipPath>
 <rect x="790.2" y="177.5" width="96.8" height="120.2" rx="3" fill="#0d9488"><title>Keyboard: 1</title></rect>
 <text x="794.2" y="191.5" font-size="11" fill="#fff" clip-path="url(#c27)">Keyboard</text>
 <text x="794.2" y="205.5" font-size="10" fill="#ffffffb3" clip-path="url(#c27)">1</text>
 <clipPath id="c28"><rect x="690.5" y="298.7" width="131.7" height="91.6"/></clipPath>
-<rect x="691.5" y="299.7" width="129.7" height="89.6" rx="3" fill="#475569"><title>Guardian setup flows and dialogs: 0</title></rect>
+<rect x="691.5" y="299.7" width="129.7" height="89.6" rx="3" fill="#d97706"><title>Guardian setup flows and dialogs: 0.5</title></rect>
 <text x="695.5" y="313.7" font-size="11" fill="#fff" clip-path="url(#c28)">Guardian setup flow…</text>
-<text x="695.5" y="327.7" font-size="10" fill="#ffffffb3" clip-path="url(#c28)">0</text>
+<text x="695.5" y="327.7" font-size="10" fill="#ffffffb3" clip-path="url(#c28)">0.5</text>
 <clipPath id="c29"><rect x="690.5" y="390.4" width="131.7" height="91.6"/></clipPath>
-<rect x="691.5" y="391.4" width="129.7" height="89.6" rx="3" fill="#d97706"><title>System dialogs: 0.5</title></rect>
+<rect x="691.5" y="391.4" width="129.7" height="89.6" rx="3" fill="#0d9488"><title>System dialogs: 1</title></rect>
 <text x="695.5" y="405.4" font-size="11" fill="#fff" clip-path="url(#c29)">System dialogs</text>
-<text x="695.5" y="419.4" font-size="10" fill="#ffffffb3" clip-path="url(#c29)">0.5</text>
+<text x="695.5" y="419.4" font-size="10" fill="#ffffffb3" clip-path="url(#c29)">1</text>
 <clipPath id="c30"><rect x="822.2" y="298.7" width="65.8" height="183.3"/></clipPath>
 <rect x="823.2" y="299.7" width="63.8" height="181.3" rx="3" fill="#0d9488"><title>Being the home: 1</title></rect>
 <text x="827.2" y="313.7" font-size="11" fill="#fff" clip-path="url(#c30)">Being th…</text>
