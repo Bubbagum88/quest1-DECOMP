@@ -101,12 +101,18 @@ message 2 and the first `inputFrame`:
 2. `layerResize #main <w> <h> 0 0` — the trailing two `%lu` are **0 0**.
    `layerResize #main 1024 640 0 0` gave `Resize layer #main to size 1024 x
    640 shape: 0 stereo: 0`.
+   **Corrected 2026-12-04 (capture below): the first trailing `%lu` is the
+   layer *shape*, and it must be `1` for a flat reprojected `#main` (`2` for
+   a control bar), not `0`. `shape: 0` sizes the layer but presents an empty
+   frame — the "only the background shows" blank-panel symptom. The full
+   format is `layerResize <layer> <w> <h> <shape> <stereo>`.**
 3. `layerVisibility #main 1` — `Setting panel layer visibility of layer
    #main to visible`.
 
-With 1–3, VrShell sized and showed `#main` (`ResetSurface #main 1024 x 640`).
-(The 900-frame hang has two causes: an unsized `#main`, and — the main one,
-found in r42 below — not replying to each input batch.)
+With 1–3, VrShell sized `#main` (`ResetSurface #main 1024 x 640`) — but with
+`shape: 0` the surface stayed empty (see the capture section below for the
+`shape = 1` fix). (The 900-frame hang has two causes: an unsized `#main`, and
+— the main one, found in r42 below — not replying to each input batch.)
 
 ### No `commitFrame` for a reprojected panel (read (capture), r36)
 
@@ -170,3 +176,99 @@ actually appears on `#main` in the headset is still unconfirmed by eye.)
   uses them (only the flat 1024×640 case is seen).
 - A non-reprojected (dummy-surface) panel, where `commitFrame` may be the
   real present word — out of scope until Betta needs that form.
+
+## Real SystemUX → VrShell capture (read (capture), 2026-12-04)
+
+Anonymous950 hooked `write()` inside Meta's `libpanelappsdk.so` on a v50
+headset and captured what **real SystemUX** sends to VrShell (the bar coming
+up, a hover, and opening the App Library). This is the ground truth the
+sections above were reaching for from the native read alone; where they
+differ, this capture wins. The captured bytes are the sender's; the format
+itself is interop (exact identifiers may be carried, no Meta code).
+
+### Framing confirmed, plus a `nop` trailer
+
+The sniff prints each command separated by ` | `, but the `write()` byte
+counts match the commands joined by a **single-byte** separator, not a
+three-byte ` | ` — i.e. the NUL framing above is right, and the tool renders
+each NUL as ` | ` for legibility. New: **every flush ends with a literal
+`nop` command** (`… | nop | ` in the sniff, i.e. `…\0nop\0`). `nop` is a
+real no-op the library appends to each write; emit it as the last command of
+every flush.
+
+### The shape field (the blank-panel fix)
+
+`layerResize <layer> <w> <h> <shape> <stereo>`. Real SystemUX sends:
+
+| Layer | Captured resize | shape |
+| --- | --- | --- |
+| `#main` (bar) | `layerResize #main 1329 88 1 0` | **1** |
+| `#main` (App Library panel) | `layerResize #main 800 500 1 0` | **1** |
+| `tooltip` | `layerResize tooltip 96 50 1 0` | **1** |
+| `controlbar4` | `layerResize controlbar4 800 40 2 0` | **2** |
+
+So a flat reprojected layer uses **shape 1**, a control bar **shape 2**.
+Betta sent shape `0`, which VrShell logs as `shape: 0`; it sizes the layer
+but leaves an empty frame (the blank-panel / "only the background shows"
+report, 2026-12-04). `stereo` stays `0`.
+
+### No `configure`
+
+Real SystemUX never sends `configure`. Each layer's bring-up starts straight
+at `layerVisibility <L> 0` then `layerResize …`. The `configure 3 …` line in
+the native read (and in Betta ≤0.15) is not part of the SystemUX handshake;
+drop it.
+
+### Per-layer bring-up sequence
+
+For `#main` (bar, fd 40), in one flush:
+
+```
+layerVisibility #main 0 | layerResize #main 1329 88 1 0 | layerHittestable #main 1 | layerCursor #main 1 default | layerTranslateInPanelSpace #main 0.000000 0.000000 | layerScaleDensity #main 1.000000 | cursor 1.0 | nop
+```
+
+then, once content is drawn, `layerVisibility #main 1 | nop`. A content panel
+(the App Library) ends its reveal with **`layerVisibility #main 1 | loading
+complete | nop`**. `cursor 1.0` and `loading complete` are raw text commands
+(as noted above). Each named sub-layer (`#main`, `tooltip`, `controlbar1`–
+`controlbar4`) is resized and shown with its own bring-up flush.
+
+### One socket per window
+
+Each window VrShell hosts has its **own fd**: the bar on fd 40; opening the
+Library opened a new fd (93) for the Library panel; its control bars on fds
+98 and 61. A `launch` on the bar opens the next window's socket; that window
+then runs its own bring-up.
+
+### Commands seen here but not in the tables above
+
+| Command | Captured form | Meaning |
+| --- | --- | --- |
+| `nop` | `nop` | per-flush no-op trailer |
+| `controlBarState` | `controlBarState {"displayName":"App Library"}` | the window's title-bar state |
+| `layerSurfaceGeometryBorderRadius` | `#main top 20`, `#main all 20`, `controlbar1 bottom 20` | rounded-corner radius per layer/edge |
+| `accessibilityInfo` | `{"layerName":"#main","data":{… colliders …}}` | per-layer 2D hit-test geometry (how taps map to buttons) |
+| `tooltip show` / `tooltip hide` | `tooltip show {"tooltipId":…,"text":"Magisk","position":"top","hostLayerName":"#main","hostLayerUCoordinate":…,"hostLayerVCoordinate":…}` | hover tooltip |
+| `audio stop` | `audio stop aui_onboarding_audio_id` | stop a sound (pairs with `audio play`) |
+| `launch` (bar form) | `launch {"componentName":"systemux://library","timestamp":67967,"skipDestinationUi":false}` | the bar opens a panel route as a JSON object (distinct from the native `launch %s _oc_launch_timestamp=…` form) |
+
+### App Library panel (fd 93)
+
+Opening it: the bar sends `launch systemux://library` → VrShell opens fd 93 →
+the Library panel's bring-up resizes `#main` to **800×500 shape 1**, sets
+`controlBarState {"displayName":"App Library"}` and `layerSurfaceGeometry
+BorderRadius #main top 20`, then `layerVisibility #main 1 | loading complete`.
+Its control bar (`controlbar4`, fd 98) comes up 800×40 shape 2 and shows the
+close and minimize buttons.
+
+### Real bar layout (from `accessibilityInfo` colliders) — ground truth for spec 12 / 40
+
+Bar height 68; icons sit top 14 – bottom 54. Left to right (px):
+
+- `settings_button` 278–305, `bug_button` 309–336, `dogfood_button`
+  278–305 (second row), `systemUsage` 318–326 — the dogfood/dev cluster.
+- `profile_button` hit 342–392, `notifications_button` hit 394–442,
+  `quick_settings_button` hit 444–559.
+- app tiles from **x=616 in 50 px steps** (`app_button` 616–664, 666–714,
+  728–776, 778–826, 828–876, 878–926), each tile glyph inset 4 px.
+- `navigation_button_library` 928–987 at the right end.
