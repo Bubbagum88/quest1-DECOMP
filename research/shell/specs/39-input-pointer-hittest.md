@@ -113,6 +113,40 @@ VrShell:
   was not confirmed by reading their writers; treat the first five fields
   (name, x, y, and the two ids) as the reliable part.
 
+### The button mask (read + headset, 2026-12-05/12-10)
+
+Corrected field layout, from Anonymous950's headset logs and Betta's working
+parser (`PanelInput`): after the layer name, `x` and `y` are the pointer's
+position on the layer in 0..1 (`y` counts up from the bottom), the **first**
+integer is the **button mask**, and the **second** integer is a state word
+whose bit 0 means "the pointer is on this layer" (pointer valid).
+
+Button bits. "Read" = named by the panel SDK's own button table (the
+`PanelButton` enum in VrShell/SystemUX's Java); "headset" = seen in live
+`layeredInput` lines.
+
+| Bit | Value | Meaning | Source |
+|---|---|---|---|
+| 0 | 1 | A | read, headset |
+| 1 | 2 | B | read, headset |
+| 2 | 4 | X | read, headset |
+| 3 | 8 | Y | read, headset |
+| 5 | 32 | Back | read |
+| 8 | 256 | Right trigger | read, headset |
+| 22 | 4194304 | Touch | read |
+| 31 | 2^31 | Remote touch | read |
+| 33 | 2^33 | Remote click; seen as the stick press on Quest controllers | read, headset |
+| 34 | 2^34 | Remote trigger; set together with bit 8 on a right-trigger pull | read, headset |
+| 35 | 2^35 | Home | read |
+| 36 | 2^36 | Stick moved | read |
+| 37 | 2^37 | Not in the SDK table; seen for the left trigger / grip | headset |
+
+The SDK groups them as: **back** = Back, B or Y; **click or trigger** = A, X,
+right trigger, remote click, remote trigger; **any action** = click or
+trigger plus touch. A panel that presses on "any action" and goes back on
+"back" behaves like stock panels. Other buttons set several bits at once and
+are not mapped yet.
+
 So the panel app's whole input surface is: "focus changed", "a frame ticked",
 and "a pointer is at (x, y) on your layer `<name>` with this id and state." It
 decides what that means for its own UI.
@@ -159,8 +193,8 @@ layer.
 1. Point at a panel and capture the socket (spec 17 capture): confirm
    `focusStateChanged`, `inputFrame`, and `layeredInput <#main> <x> <y> ...`
    as the pointer moves, and that the panel app itself sends no input.
-2. Press and release on a button: confirm the `layeredInput` id/state fields
-   change on Select/Unselect, and pin down the trailing `%f %f %.1f` meaning.
+2. Press and release on a button: the mask is done (table above); still pin
+   down the trailing `%f %f %.1f` meaning and the multi-bit buttons.
 3. Point at the window drag bar and drag: confirm the grab path
    (`ClickGrabHitTestableAdapter` / `GrabbableSurfaceComponent`) vs a plain
    click on a button layer.
