@@ -143,6 +143,13 @@ VrShell accepts it silently, the input loop runs at ~72 Hz with one reply per
 as the per-batch ack. (`layerVisibility #main 1` also works but logs a line
 each batch.)
 
+**Correction (headset, Anonymous950, 2026-12-05):** reply with **`nop`**,
+not `layerWaitForUpdate #main`. Sent every batch, `layerWaitForUpdate #main`
+keeps VrShell waiting for a new frame of `#main`, so a panel that draws
+through its Surface never shows (the transparent-panel symptom). Answering
+each input batch with `nop` keeps the input loop paced and lets the panel
+render; Betta does this since #43.
+
 ### Re-send layer geometry on `foreground` (read (capture), r42)
 
 `foreground` and `background` are incoming words. On each background→
