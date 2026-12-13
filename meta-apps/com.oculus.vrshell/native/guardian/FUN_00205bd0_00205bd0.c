@@ -1,0 +1,115 @@
+// libshell.so  00205bd0  depth=1
+// calls FUN_001d1f20
+
+int * FUN_00205bd0(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                  uint param_5,undefined4 param_6)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  int iVar5;
+  int iVar6;
+  
+  FUN_00208804(param_1,param_4,1,DAT_00205d8c + 0x205be6,param_5 ^ 1);
+  *param_1 = *(int *)(DAT_00205d90 + 0x205c00) + 8;
+  uVar1 = FUN_002088da(param_1);
+  FUN_00206d00(param_1 + 6,uVar1,param_2,param_6);
+  FUN_00208930(param_1 + 0x36);
+  iVar2 = DAT_00205d94;
+  iVar3 = 0;
+  iVar4 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  iVar5 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  iVar6 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  param_1[0x53] = 0;
+  param_1[0x54] = iVar4;
+  param_1[0x55] = iVar5;
+  param_1[0x56] = iVar6;
+  param_1[0x59] = 0;
+  param_1[0x5a] = iVar4;
+  param_1[0x5b] = iVar5;
+  param_1[0x5c] = iVar6;
+  param_1[0x5d] = 0;
+  param_1[0x5e] = iVar4;
+  param_1[0x5f] = iVar5;
+  param_1[0x60] = iVar6;
+  iVar2 = *(int *)(iVar2 + 0x205c40);
+  param_1[0x61] = 0;
+  param_1[0x62] = iVar4;
+  param_1[99] = iVar5;
+  param_1[100] = iVar6;
+  param_1[0x51] = 0;
+  param_1[0x52] = 0x3f800000;
+  *(undefined4 *)((int)param_1 + 0x193) = 0;
+  *(int *)((int)param_1 + 0x197) = iVar4;
+  *(int *)((int)param_1 + 0x19b) = iVar5;
+  *(int *)((int)param_1 + 0x19f) = iVar6;
+  param_1[0x57] = 0;
+  param_1[0x58] = 0x3f800000;
+  param_1[0x36] = iVar2 + 8;
+  FUN_00205d98(param_1 + 0x69,param_3);
+  param_1[0xa4] = 3;
+  param_1[0xa0] = 3;
+  param_1[0x76] = 0x3f800000;
+  param_1[0x77] = iVar3;
+  param_1[0x78] = iVar4;
+  param_1[0x79] = iVar5;
+  param_1[0x7a] = iVar6;
+  param_1[0x72] = iVar3;
+  param_1[0x73] = iVar4;
+  param_1[0x74] = iVar5;
+  param_1[0x75] = iVar6;
+  param_1[0x6d] = iVar3;
+  param_1[0x6e] = iVar4;
+  param_1[0x6f] = iVar5;
+  param_1[0x70] = iVar6;
+  param_1[0x87] = iVar3;
+  param_1[0x88] = iVar4;
+  param_1[0x89] = iVar5;
+  param_1[0x8a] = iVar6;
+  param_1[0x82] = iVar3;
+  param_1[0x83] = iVar4;
+  param_1[0x84] = iVar5;
+  param_1[0x85] = iVar6;
+  param_1[0x7d] = iVar3;
+  param_1[0x7e] = iVar4;
+  param_1[0x7f] = iVar5;
+  param_1[0x80] = iVar6;
+  param_1[0x97] = iVar3;
+  param_1[0x98] = iVar4;
+  param_1[0x99] = iVar5;
+  param_1[0x9a] = iVar6;
+  param_1[0x92] = iVar3;
+  param_1[0x93] = iVar4;
+  param_1[0x94] = iVar5;
+  param_1[0x95] = iVar6;
+  param_1[0x8d] = iVar3;
+  param_1[0x8e] = iVar4;
+  param_1[0x8f] = iVar5;
+  param_1[0x90] = iVar6;
+  param_1[0x71] = 0x3f800000;
+  param_1[0x8b] = 0x3f800000;
+  param_1[0x6c] = 0x3f800000;
+  param_1[0x86] = 0x3f800000;
+  param_1[0x81] = 0x3f800000;
+  param_1[0x9b] = 0x3f800000;
+  param_1[0x7b] = 0x3f800000;
+  param_1[0x7c] = 0x3f800000;
+  param_1[0x96] = 0x3f800000;
+  param_1[0x91] = 0x3f800000;
+  param_1[0xa8] = 0;
+  *(undefined2 *)(param_1 + 0xa7) = 0;
+  param_1[0xa6] = 0x3f800000;
+  param_1[0xa2] = 0;
+  param_1[0xa3] = 0;
+  param_1[0x9e] = 0;
+  param_1[0x9f] = 0;
+  param_1[0x8c] = 0x3f800000;
+  param_1[3] = 1;
+  FUN_001d1f20(param_1[1]);
+  FUN_00368680(param_1[2]);
+  FUN_00207530(param_1 + 6);
+  return param_1;
+}
+

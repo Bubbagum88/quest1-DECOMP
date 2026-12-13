@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guardian_btn_done">Xong</string>
+    <string name="guardian_btn_modify">Sửa đổi</string>
+    <string name="status_bar_notification_info_overflow">999+</string>
+</resources>
