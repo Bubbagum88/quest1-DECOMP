@@ -1,0 +1,377 @@
+# libshell.so: 188 matching strings, 185 functions dumped
+# string address <TAB> string <TAB> referencing functions
+00082f87	"guardian-clear-history"	FUN_002d8ca8@002d8ca8
+00084450	"guardian_adjust"	FUN_002d8ca8@002d8ca8
+00084623	"mr::MrGuardianBoundaryRequest"	FUN_0034c298@0034c298
+00084958	"GuardianSDKClient GuardianController Start"	FUN_002d38d0@002d38d0
+000849db	"flowController.GetGuardianController().SetupActive() || pendingLaunch->launchType == PendingLaunchType::BlockingBoot"	FUN_002bad40@002bad40
+00084eb2	"ForceShowGuardianEvent"	FUN_00271b30@00271b30
+00084ec9	"MrFreespaceGuardianEvent"	FUN_0028e8a0@0028e8a0, FUN_0028e8a0@0028e8a0, FUN_0028e0d4@0028e0d4, FUN_0028e0d4@0028e0d4
+00084ff2	"BroadcastInitGuardianServiceEvent"	FUN_002d4960@002d4960
+00085f98	"GuardianEnvironment: surface type not supported with 3d asset"	FUN_002e4320@002e4320
+000875d4	"GuardianController: UpdateAudio stopping all on-demand looping clips"	FUN_002d69a8@002d69a8
+00087a1c	"GuardianSurfaceTransforms"	FUN_002d1768@002d1768
+00087ab8	"GuardianParams"	FUN_002d4960@002d4960
+00087b7a	"guardian_setup_duration_in_ms"	FUN_002b9dfc@002b9dfc
+00088266	"GuardianParamValues"	FUN_002d2304@002d2304
+000888e9	"guardian-clear-surfaces"	FUN_002d8ca8@002d8ca8
+00088901	"XR_FB_swapchain_update_state_opengl_es"	(no refs)
+000892ab	"GuardianSDKClient IsControllerReady %s"	FUN_002d7c54@002d7c54, FUN_002d961c@002d961c
+0008967b	"GuardianEnvironment: pathname after reading desk is %s"	FUN_002e4320@002e4320
+000896d2	"GuardianEnvironment: pathname after reading couch is %s"	FUN_002e4320@002e4320
+0008aa68	"Guardian setup parsed URI, scheme = %s, host = %s, path = %s"	FUN_002d8ca8@002d8ca8
+0008ab12	"GuardianEnvironment: created entityID = %s, pathName = %s"	FUN_002e4b80@002e4b80
+0008acfa	"Unexpected Guardian Adjust dialog result: %s"	FUN_0029fcfc@0029fcfc
+0008af03	"GuardianEnvironment: about to render surface, pathname is: %s"	FUN_002e4320@002e4320
+0008b642	"GetShellGuardianState: %s"	FUN_002d7c54@002d7c54
+0008b96d	"Warning. Unknown or invalid Guardian URI received: %s"	FUN_002d8ca8@002d8ca8
+0008c265	"GuardianController::ParseShellUri: %s, %s"	FUN_002d8ca8@002d8ca8
+0008c28f	"SystemKeyboard::ParseShellUri: %s, %s"	FUN_002b42d4@002b42d4
+0008d6dc	"guardian-adjust-floor"	FUN_002d8ca8@002d8ca8
+0008d70d	"CustomizationBoundaryColor"	FUN_002d23b4@002d23b4
+0008da2f	"guardianserver"	FUN_002d99e0@002d99e0
+0008ec1c	"GuardianSetConfigParamReq"	FUN_002d1c68@002d1c68
+0008ecff	"Full guardian setup"	FUN_002d8ca8@002d8ca8
+0008ed36	"IsEnteringGuardianSetup"	FUN_002d31b8@002d31b8
+0008f06f	"arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianSetupFlow.cpp"	FUN_002e74b8@002e74b8, (no fn @002e7494)
+0008f13f	"arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp"	FUN_002e78f8@002e78f8, FUN_002e78f8@002e78f8, FUN_002e78f8@002e78f8, FUN_002e7a68@002e7a68, FUN_002e7a68@002e7a68, FUN_002e7b44@002e7b44, FUN_002e7b98@002e7b98, (no fn @002e7860), (no fn @002e7886), (no fn @002e7896)
+0008f381	"arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp"	FUN_002e903c@002e903c, FUN_002e8fd4@002e8fd4, (no fn @002e8e70), (no fn @002e8e9e), (no fn @002e8eae), FUN_002e8db8@002e8db8, FUN_002e8db8@002e8db8, FUN_002e8db8@002e8db8
+0008fb09	"arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"	FUN_002e61a8@002e61a8, FUN_002e62a4@002e62a4, FUN_002e62a4@002e62a4, FUN_002e59a0@002e59a0, FUN_002e4b80@002e4b80, FUN_002e4b80@002e4b80, FUN_002e4b80@002e4b80, FUN_002e4b80@002e4b80, FUN_002e4320@002e4320, FUN_002e4320@002e4320, FUN_002e4320@002e4320, FUN_002e4320@002e4320
+000916f5	"arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"	FUN_002d38d0@002d38d0, FUN_002d38d0@002d38d0, FUN_002d38d0@002d38d0, FUN_002d7c54@002d7c54, FUN_002d7c54@002d7c54, FUN_002d7c54@002d7c54, FUN_002d7e7c@002d7e7c, FUN_002d7e7c@002d7e7c, FUN_002d69a8@002d69a8, FUN_002d69a8@002d69a8, FUN_002d69a8@002d69a8, FUN_002d69a8@002d69a8, FUN_002d69a8@002d69a8, FUN_002d58e0@002d58e0, FUN_002d58e0@002d58e0, FUN_002d55b8@002d55b8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8ca8@002d8ca8, FUN_002d8024@002d8024, FUN_002d8398@002d8398, FUN_002d8398@002d8398, FUN_002d855c@002d855c, FUN_002d961c@002d961c
+000943aa	"GuardianController: UpdateAudio starting a new on-demand one-shot clip"	FUN_002d69a8@002d69a8
+000943f1	"GuardianController: UpdateAudio starting a new persistent clip"	FUN_002d69a8@002d69a8
+00094430	"GuardianController: UpdateAudio stopping persistent clip"	FUN_002d69a8@002d69a8
+00094469	"GuardianController: UpdateAudio starting a new on-demand looping clip"	FUN_002d69a8@002d69a8
+0009488a	"boundaryToleranceInRatio"	FUN_0034cb70@0034cb70
+000948f2	"GuardianAudio"	FUN_002d4960@002d4960
+00094936	"GuardianDialogInfo"	FUN_002d3100@002d3100
+000949e6	"GuardianPackageInfo"	FUN_002d1fc8@002d1fc8
+00095033	"PendingOnDemandOneShotGuardianAudioDefinition"	FUN_002d4960@002d4960
+00095061	"PendingPersistentGuardianAudioDefinition"	FUN_002d4960@002d4960
+0009508a	"PendingOnDemandLoopingGuardianAudioDefinition"	FUN_002d4960@002d4960
+000950b8	"PendingGuardianDialogDefinition"	FUN_002d4960@002d4960
+000960ef	"com.oculus.guardian"	FUN_002d99e0@002d99e0, FUN_002d99e0@002d99e0, FUN_002d99e0@002d99e0
+00096103	"MapHasGuardian"	FUN_002d4960@002d4960, FUN_002d2228@002d2228
+00096112	"ShellControl::BroadcastIntent::Guardian"	FUN_002e8418@002e8418
+0009613a	"GuardianEnvironment: failed deleting entity %s for Guardian"	FUN_002e59a0@002e59a0
+000962cb	"GuardianSurfaceTransform"	FUN_002d12ec@002d12ec
+00096495	"Received wake up notification from Guardian System"	FUN_002d8ca8@002d8ca8
+0009709e	"guardian-create-desk"	FUN_002d8ca8@002d8ca8
+000975b4	"OverlayGuardianFlow UpdatePrimaryPackage lastNonSystemPackage:%s isVrShellPackage%i"	FUN_002e7b98@002e7b98
+00097608	"GuardianPtodFlow UpdatePrimaryPackage lastNonSystemPackage:%s isVrShellPackage%i"	FUN_002e903c@002e903c
+00097750	"Activated guardianState:%i"	(no fn @00379cc8)
+00097c03	"OverlayGuardianFlow::ParseShellUri shellGuardianState = %i"	FUN_002e78f8@002e78f8, FUN_002e7a68@002e7a68, (no fn @002e7898)
+00097c3e	"GuardianPtodFlow::ParseShellUri shellGuardianState = %i"	(no fn @002e8eb0), FUN_002e8db8@002e8db8
+00097c76	"OverlayGuardianFlow::ParseShellUri IsRequestingActivation() = %i"	FUN_002e78f8@002e78f8, FUN_002e7a68@002e7a68, (no fn @002e7884)
+00097cb7	"GuardianPtodFlow::ParseShellUri IsRequestingActivation() = %i"	(no fn @002e8e9c), FUN_002e8db8@002e8db8
+00098040	"Guardian Parse result:  %i"	FUN_001af9ac@001af9ac, FUN_002e8638@002e8638
+00098b08	"Closing %s dialog in favor of guardian dialog"	FUN_002d58e0@002d58e0
+00098b36	"guardian dialog force closes streaming dialog"	FUN_002d58e0@002d58e0
+00098bbf	"GuardianController::SetHitDialog"	FUN_002d6340@002d6340
+00098bfc	"IsExitingGuardianDialog"	FUN_002d31b8@002d31b8
+00098c14	"IsEnteringGuardianDialog"	FUN_002d31b8@002d31b8
+00099488	"GuardianSettingsConfig"	FUN_002d23b4@002d23b4
+000994b1	"apk://com.oculus.guardianresources/assets/audio/gnux_background_loop_ambix.ogg"	FUN_002d38d0@002d38d0, FUN_002eac58@002eac58
+00099500	"apk://com.oculus.guardianresources/assets/audio/gnux_surface_draw.ogg"	FUN_002d38d0@002d38d0
+00099546	"apk://com.oculus.guardianresources/assets/audio/gnux_boundary_draw_loop.ogg"	FUN_002d38d0@002d38d0
+00099592	"apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_RoomboxCreation.ogg"	FUN_002d38d0@002d38d0
+000995e9	"apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_ObjectCreation.ogg"	FUN_002d38d0@002d38d0
+0009963f	"apk://com.oculus.guardianresources/assets/audio/gnux_boundary_complete.ogg"	FUN_002d38d0@002d38d0
+0009968a	"apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_RoomboxCreation_Complete.ogg"	FUN_002d38d0@002d38d0
+000996ea	"apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_ObjectCreation_Complete.ogg"	FUN_002d38d0@002d38d0
+0009a292	"guardianActive"	FUN_002b9dfc@002b9dfc
+0009a983	"OverlayGuardianFlow::Activate"	(no fn @002e78c0)
+0009a9a1	"GuardianPtodFlow::Activate"	FUN_002e8db8@002e8db8
+0009a9bc	"OverlayGuardianFlow Activate"	(no fn @002e7862)
+0009a9d9	"GuardianPtodFlow Activate"	FUN_002e8db8@002e8db8
+0009aa04	"XR_FB_swapchain_update_state"	(no refs)
+0009ad6a	"CurrentGuardianSystemAndMapState"	FUN_002d4960@002d4960
+0009ae09	"GuardianSystemState"	FUN_002d1e18@002d1e18
+0009b93c	"Guardian launches should not arrive here"	FUN_001981e4@001981e4
+0009c235	"guardianLaserBeam.gltf.ovrscene"	FUN_001d1f20@001d1f20
+0009c626	"GuardianController::BeginFrame"	FUN_002d551c@002d551c
+0009c67e	"GuardianController::EndFrame"	FUN_002d6340@002d6340
+0009ce92	"guardianSetupVisible"	FUN_003e909c@003e909c
+0009cea7	"IsGuardianVisible"	FUN_002d4960@002d4960
+0009cf3a	"persist.oculus.guardian_disable"	FUN_00388d14@00388d14
+0009db75	"guardianOverride"	FUN_002eac58@002eac58
+0009df83	"GuardianDistance"	FUN_002d4960@002d4960
+0009e09d	"com.oculus.vrguardianservice"	FUN_002d99e0@002d99e0
+0009e16b	"com.oculus.vrguardianservice.VrGuardianUserService"	FUN_002d99e0@002d99e0
+0009e1bd	"com.oculus.vrguardianservice.VrGuardianService"	FUN_002d99e0@002d99e0
+0009e40d	"XR_FB_swapchain_update_state_android_surface"	(no refs)
+0009e43a	"guardian-create-surface"	FUN_002d8ca8@002d8ca8
+0009f2e1	"GuardianEnvironment: duplicate entity id"	FUN_002e4b80@002e4b80
+0009f744	"InternalServiceClientImpl: MrFreespaceSetGuardianBoundary FAILED: not permitted"	FUN_00288334@00288334
+0009f7e7	"InternalServiceClientImpl: MrFreespaceSendGuardianEvent FAILED: not permitted"	FUN_00288464@00288464
+0009f920	"InternalServiceClientImpl: MrFreespaceSetGuardianSurfaces FAILED: not permitted"	FUN_002883cc@002883cc
+000a01ba	"GuardianSetupFlow Deactivated"	FUN_002e74b8@002e74b8
+000a01d8	"OverlayGuardianFlow Deactivated"	FUN_002e78f8@002e78f8
+000a0212	"GuardianPtodFlow Deactivated"	(no fn @002e8e72)
+000a022f	"GuardianSetupFlow Activated"	(no fn @002e7496)
+000a074e	"GuardianEnvironment: failed creating entity %s for Guardian failed"	FUN_002e4b80@002e4b80
+000a0791	"GuardianEnvironment: failed creating entity2 %s for Guardian failed"	FUN_002e4b80@002e4b80
+000a0ba4	"isGuardianEnabled"	FUN_002d6340@002d6340
+000a0f18	"GuardianController: path has changed"	FUN_002d55b8@002d55b8
+000a1048	"IsGuardianPausedOrSuspended"	FUN_002d2228@002d2228
+000a2bbe	"GetShellGuardianState: UNKNOWN STATE %d"	FUN_002d7c54@002d7c54
+000a368a	"ForceShowGuardianEventData"	FUN_00270584@00270584
+000a3783	"BroadcastInitGuardianServiceEventData"	FUN_002d19c0@002d19c0
+000a3a1a	"GuardianSurfaceData"	FUN_002d16b4@002d16b4
+000a4929	"GuardianSDKClient.InitClient SUCCESS"	FUN_002d38d0@002d38d0
+000a5d30	"InternalServiceClientImpl: MrFreespaceSetGuardianBoundary FAILED"	FUN_00288334@00288334
+000a5db5	"InternalServiceClientImpl: MrFreespaceSendGuardianEvent FAILED"	FUN_00288464@00288464
+000a5e2f	"GuardianSDKClient.InitClient FAILED"	FUN_002d38d0@002d38d0
+000a5ef9	"InternalServiceClientImpl: MrFreespaceSetGuardianSurfaces FAILED"	FUN_002883cc@002883cc
+000c72c0	"guardian_dialog_try_mixed_reality"	FUN_002d8024@002d8024
+000c7460	"MrFreespaceSetGuardianBoundary"	FUN_0028d5ec@0028d5ec, FUN_0028d5ec@0028d5ec, FUN_0028d5ec@0028d5ec, FUN_0028d5ec@0028d5ec
+000c76a0	"apk://com.oculus.guardianresources/assets/desk.clay"	_INIT_179@002e3bc4
+000c76d8	"apk://com.oculus.guardianresources/assets/couch.clay"	_INIT_179@002e3bc4
+000c7a10	"GuardianSetupFlow"	FUN_002e74f4@002e74f4
+000c7a68	"OverlayGuardianFlow"	FUN_002e79a4@002e79a4
+000c7b38	"GuardianPtodFlow"	FUN_002e8f0c@002e8f0c
+000c7e38	"shell_dialog_guardian_adjust"	_INIT_174@002a37f4
+000c7e58	"systemux://dialog/guardian-adjust"	_INIT_174@002a37f4
+000c8208	"MrFreespaceSendGuardianEvent"	FUN_0028e0d4@0028e0d4, FUN_0028e0d4@0028e0d4, FUN_0028e0d4@0028e0d4, FUN_0028e0d4@0028e0d4
+000c8610	"SetGuardianLaserPoseOffsetNoWait"	FUN_002e0378@002e0378, FUN_002e0378@002e0378, FUN_002e0378@002e0378, FUN_002e0378@002e0378
+000c8638	"StartGuardianSetupNoWait"	FUN_002de66c@002de66c, FUN_002de66c@002de66c, FUN_002de66c@002de66c, FUN_002de66c@002de66c, FUN_002de66c@002de66c
+000c8658	"GuardianSetConfigParamNoWait"	FUN_002ddd28@002ddd28, FUN_002ddd28@002ddd28, FUN_002ddd28@002ddd28, FUN_002ddd28@002ddd28
+000c8678	"SetGuardianHitDialogNoWait"	FUN_002dbd90@002dbd90, FUN_002dbd90@002dbd90, FUN_002dbd90@002dbd90, FUN_002dbd90@002dbd90
+000c8730	"ClearGuardianDataNoWait"	FUN_002dd0e0@002dd0e0, FUN_002dd0e0@002dd0e0, FUN_002dd0e0@002dd0e0, FUN_002dd0e0@002dd0e0, FUN_002dd0e0@002dd0e0
+000c94d0	"MrFreespaceSetGuardianSurfaces"	FUN_0028de78@0028de78, FUN_0028de78@0028de78, FUN_0028de78@0028de78, FUN_0028de78@0028de78
+000c9f60	"systemux://guardian/stationary-setup"	FUN_0029fcfc@0029fcfc
+000caa88	"com.oculus.guardian"	_INIT_199@0039002c
+000caaa0	"shellDebug setupGuardian"	_INIT_213@003f1004
+000cbe50	"oculus_systemshell:oculus_stationary_guardian_update"	FUN_0037d3e8@0037d3e8, FUN_0037c2d4@0037c2d4
+000cc350	"apk://com.oculus.guardianresources/assets/guardian_desk_v02.gltf.ovrscene"	_INIT_179@002e3bc4, _INIT_179@002e3bc4
+000cc3a0	"apk://com.oculus.guardianresources/assets/guardian_couch_v02.gltf.ovrscene"	_INIT_179@002e3bc4, _INIT_179@002e3bc4
+000cc778	"guardian_configurable"	_INIT_174@002a37f4
+000cc8c0	"systemux://guardian/switch-roomscale"	FUN_0029fcfc@0029fcfc
+000ccbf0	"SetGuardianMode"	FUN_002df998@002df998, FUN_002df998@002df998, FUN_002df998@002df998, FUN_002df998@002df998
+000ce6b8	"guardian_paused"	FUN_0037e680@0037e680
+000cf4d0	"GUARDIAN_SYSTEM_SETUP_NEEDS_VERIFY"	FUN_002d38d0@002d38d0
+000cf508	"GUARDIAN_SYSTEM_SHOULD_USE_GUARDIAN_RAY"	FUN_002d38d0@002d38d0
+000cf530	"GUARDIAN_SYSTEM_TRACKING_LOST"	FUN_002d38d0@002d38d0
+000cf658	"GUARDIAN_SYSTEM_EXITED_BOUNDS_REMOVE_HEADSET"	FUN_002d38d0@002d38d0
+000cf740	"GUARDIAN_SYSTEM_2_LOADING_DOTS"	FUN_002d38d0@002d38d0
+000cf8e8	"com.oculus.vrshell.intent.action.GUARDIAN"	_INIT_61@00211014
+000cf948	"GUARDIAN_SYSTEM_2_SHOULD_PUSH_BLACK"	FUN_002d38d0@002d38d0
+000cf9d8	"GUARDIAN_SYSTEM_2_SHOW_SWITCH_SPACE_DIALOG"	FUN_002d38d0@002d38d0
+000cfa58	"GUARDIAN_SYSTEM_PT_WARNING"	FUN_002d38d0@002d38d0
+000cfa78	"GUARDIAN_SYSTEM_PLAYSPACE_SCAN_WARNING"	FUN_002d38d0@002d38d0
+000cfab0	"GUARDIAN_SYSTEM_SETUP_ACTIVE"	FUN_002d38d0@002d38d0
+000cfad0	"GUARDIAN_SYSTEM_SURFACE_SETUP_ACTIVE"	FUN_002d38d0@002d38d0
+000cfaf8	"GUARDIAN_SYSTEM_ROOM_SCALE_ACTIVE"	FUN_002d38d0@002d38d0
+000cfb50	"GUARDIAN_SYSTEM_SYSTEM_PT_VISIBLE"	FUN_002d38d0@002d38d0
+000cfb78	"GUARDIAN_SYSTEM_GUARDIAN_VISIBLE"	FUN_002d38d0@002d38d0
+000cfcc8	"GUARDIAN_SYSTEM_PT_ONDEMAND"	FUN_002d38d0@002d38d0
+000cfce8	"GUARDIAN_SYSTEM_GUARDIAN_VALID"	FUN_002d38d0@002d38d0
+000cfd80	"GUARDIAN_SYSTEM_INTRUSION_DETECTION_ENABLED"	FUN_002d38d0@002d38d0
+000cfdb0	"GUARDIAN_SYSTEM_2_DIRECTIONAL_PASSTHROUGH_ENABLED"	FUN_002d38d0@002d38d0
+000d04b0	"systemux://guardian/"	_INIT_178@002e3964
+000db052	"NSt6__ndk115__word_boundaryIcNS_12regex_traitsIcEEEE"	(no fn @005823ac)
+000de299	"N7reflect12EventHandlerIN5rssdk26ForceShowGuardianEventDataEEE"	(no fn @005843dc)
+000de2d8	"NSt6__ndk120__shared_ptr_pointerIPN7reflect12EventHandlerIN5rssdk26ForceShowGuardianEventDataEEENS_10shared_ptrIS5_E27__shared_ptr_default_deleteIS5_S5_EENS_9allocatorIS5_EEEE"	(no fn @00584404)
+000de388	"NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5rssdk26ForceShowGuardianEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"	(no fn @00591228), (no fn @00272782)
+000e05fc	"SystemUXController::GuardianSetupTimeExceeded"	FUN_002b9dfc@002b9dfc
+000e158d	"guardianController"	FUN_002d6340@002d6340, FUN_002d6340@002d6340
+000e15a0	"N5gssdk17GuardianSDKClientE"	(no fn @00585d5c)
+000e15bc	"N7reflect12EventHandlerIN5gssdk37BroadcastInitGuardianServiceEventDataEEE"	(no fn @00585d7c)
+000e1606	"NSt6__ndk120__shared_ptr_pointerIPN7reflect12EventHandlerIN5gssdk37BroadcastInitGuardianServiceEventDataEEENS_10shared_ptrIS5_E27__shared_ptr_default_deleteIS5_S5_EENS_9allocatorIS5_EEEE"	(no fn @00585da4)
+000e16c1	"NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5gssdk37BroadcastInitGuardianServiceEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"	(no fn @00591a5c), (no fn @002d98c6)
+000e18d8	"N7reflect18TypeInfo_StdVectorIN5gssdk24GuardianSurfaceTransformEEE"	(no fn @00585e44)
+000e19f0	"17GuardianSetupFlow"	(no fn @00585f58)
+000e1a04	"19OverlayGuardianFlow"	(no fn @00585fbc)
+000e1a80	"16GuardianPtodFlow"	(no fn @00586200)
+000ec034	"22GuardianDialogProvider"	(no fn @0058a6c8)
+000ec4b8	"seen_stationary_guardian_update_nux"	FUN_0037e680@0037e680
+000ec678	"first_time_nux_allow_guardian"	FUN_0037e680@0037e680, FUN_002bb9e2@002bb9e2, FUN_002bb9e2@002bb9e2, FUN_002bb9e2@002bb9e2
+000ec6b0	"first_time_nux_guardian_setup_complete"	FUN_00382600@00382600, FUN_00382600@00382600, FUN_00382600@00382600, FUN_0037e680@0037e680
+000ec6d8	"first_time_nux_guardian_setup_entered"	FUN_0038265c@0038265c, FUN_0038265c@0038265c, FUN_0038265c@0038265c, FUN_0037e680@0037e680
+
+# function <TAB> depth (0 = references a string) <TAB> why
+FUN_002d8ca8_002d8ca8	depth=0	calls FUN_002d8024; calls FUN_002dd0e0; calls FUN_002de66c; calls FUN_002df998; refs "Full guardian setup"; refs "Guardian setup parsed URI, scheme = %s, host = %s, path = %s"; refs "GuardianController::ParseShellUri: %s, %s"; refs "Received wake up notification from Guardian System"; refs "Warning. Unknown or invalid Guardian URI received: %s"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"; refs "guardian-adjust-floor"; refs "guardian-clear-history"; refs "guardian-clear-surfaces"; refs "guardian-create-desk"; refs "guardian-create-surface"; refs "guardian_adjust"
+FUN_0034c298_0034c298	depth=0	refs "mr::MrGuardianBoundaryRequest"
+FUN_002d38d0_002d38d0	depth=0	calls FUN_002d4960; calls FUN_002d99e0; refs "GUARDIAN_SYSTEM_2_DIRECTIONAL_PASSTHROUGH_ENABLED"; refs "GUARDIAN_SYSTEM_2_LOADING_DOTS"; refs "GUARDIAN_SYSTEM_2_SHOULD_PUSH_BLACK"; refs "GUARDIAN_SYSTEM_2_SHOW_SWITCH_SPACE_DIALOG"; refs "GUARDIAN_SYSTEM_EXITED_BOUNDS_REMOVE_HEADSET"; refs "GUARDIAN_SYSTEM_GUARDIAN_VALID"; refs "GUARDIAN_SYSTEM_GUARDIAN_VISIBLE"; refs "GUARDIAN_SYSTEM_INTRUSION_DETECTION_ENABLED"; refs "GUARDIAN_SYSTEM_PLAYSPACE_SCAN_WARNING"; refs "GUARDIAN_SYSTEM_PT_ONDEMAND"; refs "GUARDIAN_SYSTEM_PT_WARNING"; refs "GUARDIAN_SYSTEM_ROOM_SCALE_ACTIVE"; refs "GUARDIAN_SYSTEM_SETUP_ACTIVE"; refs "GUARDIAN_SYSTEM_SETUP_NEEDS_VERIFY"; refs "GUARDIAN_SYSTEM_SHOULD_USE_GUARDIAN_RAY"; refs "GUARDIAN_SYSTEM_SURFACE_SETUP_ACTIVE"; refs "GUARDIAN_SYSTEM_SYSTEM_PT_VISIBLE"; refs "GUARDIAN_SYSTEM_TRACKING_LOST"; refs "GuardianSDKClient GuardianController Start"; refs "GuardianSDKClient.InitClient FAILED"; refs "GuardianSDKClient.InitClient SUCCESS"; refs "apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_ObjectCreation.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_ObjectCreation_Complete.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_RoomboxCreation.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/Oculus_Guardian_MR_RoomboxCreation_Complete.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/gnux_background_loop_ambix.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/gnux_boundary_complete.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/gnux_boundary_draw_loop.ogg"; refs "apk://com.oculus.guardianresources/assets/audio/gnux_surface_draw.ogg"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002bad40_002bad40	depth=0	calls FUN_002b9dfc; refs "flowController.GetGuardianController().SetupActive() || pendingLaunch->launchType == PendingLaunchType::BlockingBoot"
+FUN_00271b30_00271b30	depth=0	refs "ForceShowGuardianEvent"
+FUN_0028e8a0_0028e8a0	depth=0	refs "MrFreespaceGuardianEvent"
+FUN_0028e0d4_0028e0d4	depth=0	calls FUN_0028e3ec; refs "MrFreespaceGuardianEvent"; refs "MrFreespaceSendGuardianEvent"
+FUN_002d4960_002d4960	depth=0	refs "BroadcastInitGuardianServiceEvent"; refs "CurrentGuardianSystemAndMapState"; refs "GuardianAudio"; refs "GuardianDistance"; refs "GuardianParams"; refs "IsGuardianVisible"; refs "MapHasGuardian"; refs "PendingGuardianDialogDefinition"; refs "PendingOnDemandLoopingGuardianAudioDefinition"; refs "PendingOnDemandOneShotGuardianAudioDefinition"; refs "PendingPersistentGuardianAudioDefinition"
+FUN_002e4320_002e4320	depth=0	calls FUN_002e4b80; calls FUN_002e59a0; refs "GuardianEnvironment: about to render surface, pathname is: %s"; refs "GuardianEnvironment: pathname after reading couch is %s"; refs "GuardianEnvironment: pathname after reading desk is %s"; refs "GuardianEnvironment: surface type not supported with 3d asset"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"
+FUN_002d69a8_002d69a8	depth=0	refs "GuardianController: UpdateAudio starting a new on-demand looping clip"; refs "GuardianController: UpdateAudio starting a new on-demand one-shot clip"; refs "GuardianController: UpdateAudio starting a new persistent clip"; refs "GuardianController: UpdateAudio stopping all on-demand looping clips"; refs "GuardianController: UpdateAudio stopping persistent clip"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002d1768_002d1768	depth=0	calls FUN_002d12ec; refs "GuardianSurfaceTransforms"
+FUN_002b9dfc_002b9dfc	depth=0	calls FUN_002d961c; refs "SystemUXController::GuardianSetupTimeExceeded"; refs "guardianActive"; refs "guardian_setup_duration_in_ms"
+FUN_002d2304_002d2304	depth=0	calls FUN_002d23b4; refs "GuardianParamValues"
+FUN_002d7c54_002d7c54	depth=0	calls FUN_002e18e0; calls FUN_002e1a7c; calls FUN_002e1f28; calls FUN_002e20c4; refs "GetShellGuardianState: %s"; refs "GetShellGuardianState: UNKNOWN STATE %d"; refs "GuardianSDKClient IsControllerReady %s"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002d961c_002d961c	depth=0	calls FUN_002e1f28; calls FUN_002e20c4; refs "GuardianSDKClient IsControllerReady %s"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002e4b80_002e4b80	depth=0	refs "GuardianEnvironment: created entityID = %s, pathName = %s"; refs "GuardianEnvironment: duplicate entity id"; refs "GuardianEnvironment: failed creating entity %s for Guardian failed"; refs "GuardianEnvironment: failed creating entity2 %s for Guardian failed"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"
+FUN_0029fcfc_0029fcfc	depth=0	calls FUN_002d8024; calls FUN_002d8816; calls FUN_002d8ca8; refs "Unexpected Guardian Adjust dialog result: %s"; refs "systemux://guardian/stationary-setup"; refs "systemux://guardian/switch-roomscale"
+FUN_002b42d4_002b42d4	depth=0	refs "SystemKeyboard::ParseShellUri: %s, %s"
+FUN_002d23b4_002d23b4	depth=0	refs "CustomizationBoundaryColor"; refs "GuardianSettingsConfig"
+FUN_002d99e0_002d99e0	depth=0	refs "com.oculus.guardian"; refs "com.oculus.vrguardianservice"; refs "com.oculus.vrguardianservice.VrGuardianService"; refs "com.oculus.vrguardianservice.VrGuardianUserService"; refs "guardianserver"
+FUN_002d1c68_002d1c68	depth=0	refs "GuardianSetConfigParamReq"
+FUN_002d31b8_002d31b8	depth=0	refs "IsEnteringGuardianDialog"; refs "IsEnteringGuardianSetup"; refs "IsExitingGuardianDialog"
+FUN_002e74b8_002e74b8	depth=0	refs "GuardianSetupFlow Deactivated"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianSetupFlow.cpp"
+FUN_002e78f8_002e78f8	depth=0	calls FUN_002d7c54; calls FUN_002d7e7c; refs "OverlayGuardianFlow Deactivated"; refs "OverlayGuardianFlow::ParseShellUri IsRequestingActivation() = %i"; refs "OverlayGuardianFlow::ParseShellUri shellGuardianState = %i"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp"
+FUN_002e7a68_002e7a68	depth=0	calls FUN_002d7c54; calls FUN_002d7e7c; calls FUN_002d8ca8; refs "OverlayGuardianFlow::ParseShellUri IsRequestingActivation() = %i"; refs "OverlayGuardianFlow::ParseShellUri shellGuardianState = %i"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp"
+FUN_002e7b44_002e7b44	depth=0	refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp"
+FUN_002e7b98_002e7b98	depth=0	refs "OverlayGuardianFlow UpdatePrimaryPackage lastNonSystemPackage:%s isVrShellPackage%i"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp"
+FUN_002e903c_002e903c	depth=0	refs "GuardianPtodFlow UpdatePrimaryPackage lastNonSystemPackage:%s isVrShellPackage%i"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp"
+FUN_002e8fd4_002e8fd4	depth=0	refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp"
+FUN_002e8db8_002e8db8	depth=0	calls FUN_002d7c54; calls FUN_002d7e7c; refs "GuardianPtodFlow Activate"; refs "GuardianPtodFlow::Activate"; refs "GuardianPtodFlow::ParseShellUri IsRequestingActivation() = %i"; refs "GuardianPtodFlow::ParseShellUri shellGuardianState = %i"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp"
+FUN_002e61a8_002e61a8	depth=0	calls FUN_002e59a0; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"
+FUN_002e62a4_002e62a4	depth=0	calls FUN_002e59a0; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"
+FUN_002e59a0_002e59a0	depth=0	refs "GuardianEnvironment: failed deleting entity %s for Guardian"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp"
+FUN_002d7e7c_002d7e7c	depth=0	refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002d58e0_002d58e0	depth=0	calls FUN_002e1f28; calls FUN_002e20c4; refs "Closing %s dialog in favor of guardian dialog"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"; refs "guardian dialog force closes streaming dialog"
+FUN_002d55b8_002d55b8	depth=0	calls FUN_002e234c; calls FUN_002e24e8; calls FUN_002e4320; calls FUN_002e62a4; refs "GuardianController: path has changed"; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002d8024_002d8024	depth=0	calls FUN_002d8398; calls FUN_002d855c; calls FUN_002d8816; refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"; refs "guardian_dialog_try_mixed_reality"
+FUN_002d8398_002d8398	depth=0	refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_002d855c_002d855c	depth=0	refs "arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp"
+FUN_0034cb70_0034cb70	depth=0	refs "boundaryToleranceInRatio"
+FUN_002d3100_002d3100	depth=0	calls FUN_002d31b8; refs "GuardianDialogInfo"
+FUN_002d1fc8_002d1fc8	depth=0	refs "GuardianPackageInfo"
+FUN_002d2228_002d2228	depth=0	refs "IsGuardianPausedOrSuspended"; refs "MapHasGuardian"
+FUN_002e8418_002e8418	depth=0	calls FUN_002e8638; refs "ShellControl::BroadcastIntent::Guardian"
+FUN_002d12ec_002d12ec	depth=0	refs "GuardianSurfaceTransform"
+FUN_001af9ac_001af9ac	depth=0	calls FUN_002e7a68; calls FUN_002e8418; calls FUN_002e8638; calls FUN_002e9218; refs "Guardian Parse result:  %i"
+FUN_002e8638_002e8638	depth=0	calls FUN_002e7a68; calls FUN_002e9218; refs "Guardian Parse result:  %i"
+FUN_002d6340_002d6340	depth=0	calls FUN_002d6620; calls FUN_002d69a8; calls FUN_002dbd90; calls FUN_002e1f28; calls FUN_002e20c4; refs "GuardianController::EndFrame"; refs "GuardianController::SetHitDialog"; refs "guardianController"; refs "isGuardianEnabled"
+FUN_002eac58_002eac58	depth=0	refs "apk://com.oculus.guardianresources/assets/audio/gnux_background_loop_ambix.ogg"; refs "guardianOverride"
+FUN_002d1e18_002d1e18	depth=0	refs "GuardianSystemState"
+FUN_001981e4_001981e4	depth=0	calls FUN_002d7fce; refs "Guardian launches should not arrive here"
+FUN_001d1f20_001d1f20	depth=0	refs "guardianLaserBeam.gltf.ovrscene"
+FUN_002d551c_002d551c	depth=0	calls FUN_002d55b8; calls FUN_002d57ee; calls FUN_002d58e0; refs "GuardianController::BeginFrame"
+FUN_003e909c_003e909c	depth=0	refs "guardianSetupVisible"
+FUN_00388d14_00388d14	depth=0	refs "persist.oculus.guardian_disable"
+FUN_00288334_00288334	depth=0	calls FUN_0028d5ec; refs "InternalServiceClientImpl: MrFreespaceSetGuardianBoundary FAILED"; refs "InternalServiceClientImpl: MrFreespaceSetGuardianBoundary FAILED: not permitted"
+FUN_00288464_00288464	depth=0	calls FUN_0028e0d4; refs "InternalServiceClientImpl: MrFreespaceSendGuardianEvent FAILED"; refs "InternalServiceClientImpl: MrFreespaceSendGuardianEvent FAILED: not permitted"
+FUN_002883cc_002883cc	depth=0	calls FUN_0028de78; refs "InternalServiceClientImpl: MrFreespaceSetGuardianSurfaces FAILED"; refs "InternalServiceClientImpl: MrFreespaceSetGuardianSurfaces FAILED: not permitted"
+FUN_00270584_00270584	depth=0	refs "ForceShowGuardianEventData"
+FUN_002d19c0_002d19c0	depth=0	refs "BroadcastInitGuardianServiceEventData"
+FUN_002d16b4_002d16b4	depth=0	calls FUN_002d1768; refs "GuardianSurfaceData"
+FUN_0028d5ec_0028d5ec	depth=0	calls FUN_0034c298; refs "MrFreespaceSetGuardianBoundary"
+_INIT_179_002e3bc4	depth=0	refs "apk://com.oculus.guardianresources/assets/couch.clay"; refs "apk://com.oculus.guardianresources/assets/desk.clay"; refs "apk://com.oculus.guardianresources/assets/guardian_couch_v02.gltf.ovrscene"; refs "apk://com.oculus.guardianresources/assets/guardian_desk_v02.gltf.ovrscene"
+FUN_002e74f4_002e74f4	depth=0	refs "GuardianSetupFlow"
+FUN_002e79a4_002e79a4	depth=0	refs "OverlayGuardianFlow"
+FUN_002e8f0c_002e8f0c	depth=0	refs "GuardianPtodFlow"
+_INIT_174_002a37f4	depth=0	refs "guardian_configurable"; refs "shell_dialog_guardian_adjust"; refs "systemux://dialog/guardian-adjust"
+FUN_002e0378_002e0378	depth=0	refs "SetGuardianLaserPoseOffsetNoWait"
+FUN_002de66c_002de66c	depth=0	refs "StartGuardianSetupNoWait"
+FUN_002ddd28_002ddd28	depth=0	calls FUN_002d1c68; refs "GuardianSetConfigParamNoWait"
+FUN_002dbd90_002dbd90	depth=0	refs "SetGuardianHitDialogNoWait"
+FUN_002dd0e0_002dd0e0	depth=0	refs "ClearGuardianDataNoWait"
+FUN_0028de78_0028de78	depth=0	calls FUN_0034c298; refs "MrFreespaceSetGuardianSurfaces"
+_INIT_199_0039002c	depth=0	refs "com.oculus.guardian"
+_INIT_213_003f1004	depth=0	refs "shellDebug setupGuardian"
+FUN_0037d3e8_0037d3e8	depth=0	calls FUN_0037c2d4; refs "oculus_systemshell:oculus_stationary_guardian_update"
+FUN_0037c2d4_0037c2d4	depth=0	refs "oculus_systemshell:oculus_stationary_guardian_update"
+FUN_002df998_002df998	depth=0	refs "SetGuardianMode"
+FUN_0037e680_0037e680	depth=0	refs "first_time_nux_allow_guardian"; refs "first_time_nux_guardian_setup_complete"; refs "first_time_nux_guardian_setup_entered"; refs "guardian_paused"; refs "seen_stationary_guardian_update_nux"
+_INIT_61_00211014	depth=0	refs "com.oculus.vrshell.intent.action.GUARDIAN"
+_INIT_178_002e3964	depth=0	refs "systemux://guardian/"
+FUN_002bb9e2_002bb9e2	depth=0	refs "first_time_nux_allow_guardian"
+FUN_00382600_00382600	depth=0	refs "first_time_nux_guardian_setup_complete"
+FUN_0038265c_0038265c	depth=0	refs "first_time_nux_guardian_setup_entered"
+FUN_002ab89c_002ab89c	depth=1	calls FUN_002b42d4; calls FUN_002d8ca8
+FUN_0028dca8_0028dca8	depth=1	calls FUN_0034c298
+FUN_00378b60_00378b60	depth=1	calls FUN_002d38d0; calls FUN_00388d14
+Java_com_oculus_common_navigation_RssdkHelper_nativeRssdkInit_003f4ff8	depth=1	calls FUN_00271b30
+FUN_00270f38_00270f38	depth=1	calls FUN_00271b30
+FUN_0028e3ec_0028e3ec	depth=1	calls FUN_0028e8a0
+FUN_002dab0c_002dab0c	depth=1	calls FUN_002d2304
+FUN_002daca8_002daca8	depth=1	calls FUN_002d2304
+FUN_002e783a_002e783a	depth=1	calls FUN_002d7c54
+FUN_002e8d92_002e8d92	depth=1	calls FUN_002d7c54
+FUN_0021797a_0021797a	depth=1	calls FUN_002d7c54
+FUN_002e7474_002e7474	depth=1	calls FUN_002d7c54
+FUN_001ae0c8_001ae0c8	depth=1	calls FUN_002d7c54
+FUN_00217632_00217632	depth=1	calls FUN_002d7c54; calls FUN_002d7fce
+FUN_0029f2e4_0029f2e4	depth=1	calls FUN_0029fcfc
+FUN_002e9218_002e9218	depth=1	calls FUN_002b42d4
+FUN_002de49c_002de49c	depth=1	calls FUN_002d1c68
+FUN_0037971c_0037971c	depth=1	calls FUN_002e7b44; calls FUN_002e8fd4
+FUN_002e8b0c_002e8b0c	depth=1	calls FUN_002e7b98; calls FUN_002e903c
+FUN_002d5dc0_002d5dc0	depth=1	calls FUN_002e61a8
+FUN_002d8c5a_002d8c5a	depth=1	calls FUN_002d55b8
+FUN_002d94e4_002d94e4	depth=1	calls FUN_002d8024
+FUN_0034cac0_0034cac0	depth=1	calls FUN_0034cb70
+FUN_002e20c4_002e20c4	depth=1	calls FUN_002d3100
+FUN_002e1f28_002e1f28	depth=1	calls FUN_002d3100
+FUN_002e331c_002e331c	depth=1	calls FUN_002d1fc8
+FUN_002e34b8_002e34b8	depth=1	calls FUN_002d1fc8
+FUN_002d2170_002d2170	depth=1	calls FUN_002d2228
+FUN_001af034_001af034	depth=1	calls FUN_001af9ac
+FUN_002e8fb2_002e8fb2	depth=1	calls FUN_002d6340
+FUN_002e9a58_002e9a58	depth=1	calls FUN_002d6340
+FUN_002e7a46_002e7a46	depth=1	calls FUN_002d6340
+FUN_002e8114_002e8114	depth=1	calls FUN_002d6340
+FUN_0019f3a0_0019f3a0	depth=1	calls FUN_002e96dc; calls FUN_002e9a58; calls FUN_002eac58
+FUN_002e18e0_002e18e0	depth=1	calls FUN_002d1e18
+FUN_002e1a7c_002e1a7c	depth=1	calls FUN_002d1e18
+FUN_0019783c_0019783c	depth=1	calls FUN_001981e4
+FUN_00205bd0_00205bd0	depth=1	calls FUN_001d1f20
+FUN_0020860c_0020860c	depth=1	calls FUN_001d1f20
+FUN_00201500_00201500	depth=1	calls FUN_001d1f20
+FUN_002e805c_002e805c	depth=1	calls FUN_002d551c
+FUN_002e79dc_002e79dc	depth=1	calls FUN_002d551c
+FUN_002e96dc_002e96dc	depth=1	calls FUN_002d551c
+FUN_002e8f38_002e8f38	depth=1	calls FUN_002d551c
+FUN_003e8fe8_003e8fe8	depth=1	calls FUN_003e909c
+FUN_00272704_00272704	depth=1	calls FUN_00270584
+FUN_002d9848_002d9848	depth=1	calls FUN_002d19c0
+FUN_002e234c_002e234c	depth=1	calls FUN_002d16b4
+FUN_002e24e8_002e24e8	depth=1	calls FUN_002d16b4
+FUN_002d6620_002d6620	depth=1	calls FUN_002e0378
+FUN_002d8000_002d8000	depth=1	calls FUN_002de66c
+FUN_002d8816_002d8816	depth=1	calls FUN_002dab0c; calls FUN_002daca8; calls FUN_002ddd28
+FUN_002d7fce_002d7fce	depth=1	calls FUN_002ddd28
+FUN_002d762c_002d762c	depth=1	calls FUN_002dd0e0
+FUN_00215698_00215698	depth=1	calls FUN_0037c2d4; calls FUN_0037d3e8
+FUN_001a8590_001a8590	depth=1	calls FUN_00215698; calls FUN_0037e680
+ShellApp_00198b70	depth=1	calls FUN_00215698; calls FUN_002d7fce; calls FUN_00378b60; calls FUN_0037e680
+FUN_002bc090_002bc090	depth=1	calls FUN_002bb9e2
+FUN_002d57ee_002d57ee	depth=1	calls FUN_002e1f28; calls FUN_002e20c4; calls FUN_00382600; calls FUN_0038265c
+FUN_002ac07c_002ac07c	depth=2	calls FUN_002ab89c
+FUN_0028d848_0028d848	depth=2	calls FUN_0028dca8
+FUN_001aab74_001aab74	depth=2	calls FUN_00378b60
+VrPlatformOpenXr_002754f0	depth=2	calls FUN_00270f38
+FUN_002d62de_002d62de	depth=2	calls FUN_002dab0c; calls FUN_002daca8
+FUN_002d5ef4_002d5ef4	depth=2	calls FUN_002dab0c; calls FUN_002daca8; calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d8a54_002d8a54	depth=2	calls FUN_002dab0c; calls FUN_002daca8
+FUN_002d5748_002d5748	depth=2	calls FUN_002dab0c; calls FUN_002daca8; calls FUN_002e18e0; calls FUN_002e1a7c
+FUN_002d7f58_002d7f58	depth=2	calls FUN_002dab0c; calls FUN_002daca8
+FUN_002bb446_002bb446	depth=2	calls FUN_002e7474
+FUN_001abe28_001abe28	depth=2	calls FUN_001ae0c8
+FUN_0029ea5e_0029ea5e	depth=2	calls FUN_0029f2e4
+FUN_002ddfe4_002ddfe4	depth=2	calls FUN_002de49c
+FUN_001ab89c_001ab89c	depth=2	calls FUN_0037971c
+FUN_001aad84_001aad84	depth=2	calls FUN_002e8b0c
+FUN_001a1944_001a1944	depth=2	calls FUN_002d5dc0
+FUN_002bc168_002bc168	depth=2	calls FUN_002d8c5a
+FUN_002a0cc4_002a0cc4	depth=2	calls FUN_002d8816; calls FUN_002d94e4
+FUN_00290478_00290478	depth=2	calls FUN_0034cac0
+FUN_00290b34_00290b34	depth=2	calls FUN_0034cac0
+FUN_002d891a_002d891a	depth=2	calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d65b4_002d65b4	depth=2	calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d977e_002d977e	depth=2	calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d7bf0_002d7bf0	depth=2	calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d5ba4_002d5ba4	depth=2	calls FUN_002e1f28; calls FUN_002e20c4
+FUN_002d5ad0_002d5ad0	depth=2	calls FUN_002e331c; calls FUN_002e34b8
+FUN_002e37dc_002e37dc	depth=2	calls FUN_002d2170
+FUN_002e3640_002e3640	depth=2	calls FUN_002d2170
+FUN_001ab4a0_001ab4a0	depth=2	calls FUN_001af034
+FUN_0019bde0_0019bde0	depth=2	calls FUN_0019f3a0
+FUN_0019e474_0019e474	depth=2	calls FUN_0019783c
+FUN_00208530_00208530	depth=2	calls FUN_00205bd0
+FUN_001cb362_001cb362	depth=2	calls FUN_0020860c
+FUN_001cc224_001cc224	depth=2	calls FUN_00201500
+FUN_002c4de0_002c4de0	depth=2	calls FUN_003e8fe8
+FUN_002c4694_002c4694	depth=2	calls FUN_003e8fe8
+FUN_002d7672_002d7672	depth=2	calls FUN_002e234c; calls FUN_002e24e8
+FUN_002d77bc_002d77bc	depth=2	calls FUN_002e234c; calls FUN_002e24e8
+FUN_002d786c_002d786c	depth=2	calls FUN_002e234c; calls FUN_002e24e8
+FUN_0019d81c_0019d81c	depth=2	calls FUN_002d762c; calls FUN_002d8000
+FUN_002eb43c_002eb43c	depth=2	calls FUN_002d7fce
+FUN_001a7dcc_001a7dcc	depth=2	calls ShellApp

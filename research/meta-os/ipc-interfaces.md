@@ -10,6 +10,7 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 | Package | versionCode | Shared user id | Components | Permissions declared |
 | --- | --- | --- | --- | --- |
+| `com.oculus.guardian` | 455911167 |  | 4 | 1 |
 | `com.oculus.horizon` | 455911393 | `com.oculus.uid` | 102 | 17 |
 | `com.oculus.ocms` | 455911499 |  | 57 | 7 |
 | `com.oculus.store` | 386301592 |  | 42 | 2 |
@@ -25,20 +26,20 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 | horizon | `com.oculus.horizon.abuse_prevention.fileprovider` | no | none |  |
 | horizon | `com.oculus.horizon.fbconnect` | yes | `com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS` | systemux (3) |
 | horizon | `com.oculus.horizon.linkedaccounts` | yes | `com.oculus.horizon.LINKED_ACCOUNTS_READ_PERMISSION` |  |
-| horizon | `com.oculus.horizon` | yes | none | ocms (8), store (2), systemux (23), updater (1), vrshell (7) |
+| horizon | `com.oculus.horizon` | yes | none | guardian (1), ocms (8), store (2), systemux (23), updater (1), vrshell (7) |
 | horizon | `com.oculus.horizon.gatekeeper` | yes | none |  |
 | horizon | `com.oculus.horizon.platformsdk` | yes | none |  |
 | horizon | `com.oculus.horizon.sso` | yes | none |  |
 | horizon | `com.oculus.auth.control` | yes | none | ocms (1), store (1), systemux (1) |
 | horizon | `com.oculus.auth.authenticator.control` | yes | none |  |
-| horizon | `com.facebook.mobileconfigservice.contentprovider` | yes | none | ocms (1), store (1), systemux (1), vrshell (1) |
+| horizon | `com.facebook.mobileconfigservice.contentprovider` | yes | none | guardian (1), ocms (1), store (1), systemux (1), vrshell (1) |
 | horizon | `com.oculus.horizon.parties` | yes | none | systemux (1) |
 | horizon | `com.oculus.horizon.social` | yes | none | systemux (1) |
 | horizon | `com.oculus.horizon.auth.test` | yes | none |  |
 | horizon | `com.oculus.horizon.androidx-startup` | no | none |  |
 | ocms | `com.oculus.ocms.entitlements.libraryappdata` | yes | none |  |
 | ocms | `com.oculus.ocms.library` | yes | none | horizon (1), store (2), systemux (1), vrshell (2) |
-| ocms | `com.oculus.ocms.publiclibrary` | yes | none |  |
+| ocms | `com.oculus.ocms.publiclibrary` | yes | none | guardian (1) |
 | ocms | `com.oculus.ocms.testing` | yes | none |  |
 | ocms | `com.oculus.ocms.androidx-startup` | no | none |  |
 | store | `com.oculus.store.provider.messagequeue.doctor` | no | none |  |
@@ -115,6 +116,7 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 | Owner | Component | Process | Exported | Permission | Action | Used by |
 | --- | --- | --- | --- | --- | --- | --- |
+| guardian | `VrGuardianUserBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrguardianservice.DUMP_TABLE` |  |
 | horizon | `DeviceAuthTokenRefreshBroadcastReceiver` | main | yes | none | `com.oculus.deviceauthservice.NEW_TOKEN_AVAILABLE` | ocms (1) |
 | horizon | `OculusFbnsCallbackReceiver` | main | yes | none | `com.facebook.rti.fbns.intent.RECEIVE` |  |
 | horizon | `TestHorizonNotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.TEST_FBNS_NOTIFICATION` | `com.oculus.horizon.TEST_HORIZON_NOTIFICATION` |  |
@@ -128,7 +130,7 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 | horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.START_CASTING_FROM_TWILIGHT` |  |
 | horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.STOP_CASTING_FROM_TWILIGHT` |  |
 | horizon | `AccountSyncTriggerReceiver` | main | yes | none | `com.oculus.intent.action.MOUNT_STATE_CHANGED` | systemux (3), vrshell (1) |
-| horizon | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | ocms (1), systemux (1), vrshell (1) |
+| horizon | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), ocms (1), systemux (1), vrshell (1) |
 | horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | ocms (1), systemux (1) |
 | horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | ocms (1), systemux (1) |
 | ocms | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | horizon (1), systemux (1) |
@@ -141,14 +143,14 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 | ocms | `Installer2StatusReceiver` | main | yes | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | `com.oculus.ocms.installer2.PACKAGE_INSTALL_STATUS` | horizon (1) |
 | ocms | `Installer2StatusReceiver` | main | yes | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | `com.oculus.ocms.installer2.PACKAGE_UNINSTALL_STATUS` | horizon (1) |
 | ocms | `ThirdPartyPackageStartedReceiver` | main | yes | none | `com.oculus.action.THIRD_PARTY_PACKAGE_STARTED` |  |
-| ocms | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | horizon (1), systemux (1), vrshell (1) |
+| ocms | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), systemux (1), vrshell (1) |
 | store | `ControllerPairingReceiver` | main | yes | none | `horizonos.os.controllers.action.PAIRED_CONTROLLERS_CHANGED` |  |
 | store | `QueryTaskBeforeShutdownReceiver` | main | yes | `com.oculus.permission.TASKS_BEFORE_POWER_OFF` | `com.oculus.intent.action.QUERY_TASKS_BEFORE_SHUTDOWN` |  |
 | store | `RunTaskReceiver` | main | yes | `com.oculus.permission.TASKS_BEFORE_POWER_OFF` | `com.oculus.intent.action.RUN_JS_AUTO_UPDATE` |  |
 | store | `OCMSAutoUpdateBroadcastReceiver` | main | yes | `com.oculus.ocms.updates.permission.UPDATE_NOW` | `com.oculus.ocms.updates.intent.action.UPDATE_NOW` |  |
 | store | `StoreAppActionReceiver` | main | yes | `horizonos.permission.APPACTIONS_QUERY_AND_EXECUTE` | `horizonos.appactions.OPEN_APP_IN_STORE` |  |
-| store | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | horizon (1), ocms (1), systemux (1), vrshell (1) |
-| systemux | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | horizon (1), ocms (1), vrshell (1) |
+| store | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), systemux (1), vrshell (1) |
+| systemux | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), vrshell (1) |
 | systemux | `SharingUpsellReceiver` | :SystemUX | yes | none | `com.oculus.panelapp.intent.action.SHARING_UPSELL` | horizon (1) |
 | systemux | `BugReporterScreenshotBroadcastReceiver` | :SystemUX | yes (filter) | none | `com.oculus.systemux.action.SET_SCREENSHOT` | vrshell (1) |
 | systemux | `BugReporterScreenshotBroadcastReceiver` | :SystemUX | yes (filter) | none | `com.oculus.systemux.action.SET_VIDEO_BUFFER` |  |
@@ -186,7 +188,7 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 | vrshell | `AssistantBroadcastReceiver` | main | yes (filter) | `com.oculus.assistant.BROADCAST_PERMISSION` | `com.oculus.assistant.COMMAND` | systemux (2) |
 | vrshell | `CaptionReceiver` | main | yes | none | `com.oculus.caption.COMMAND` | systemux (1) |
 | vrshell | `DesktopForegrounderReceiver` | main | yes | `com.oculus.vrshell.permission.FOREGROUND_DESKTOP` | `com.oculus.vrshell.action.FOREGROUND_DESKTOP` |  |
-| vrshell | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | horizon (1), ocms (1), systemux (1) |
+| vrshell | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), systemux (1) |
 
 ## Activities with Meta actions
 
@@ -207,6 +209,7 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 | Owner | Permission | Protection | Used by |
 | --- | --- | --- | --- |
+| guardian | `com.oculus.permission.GUARDIAN_USER_CONTROL` | signature |  |
 | horizon | `com.oculus.horizon.permission.ACCESS` | signature |  |
 | horizon | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | signatureOrSystem |  |
 | horizon | `com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS` | signatureOrSystem |  |
@@ -245,24 +248,24 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 Files that import the class, per app. These classes live on the boot class path (`com.oculus.os.platform.jar`), see [meta-framework-map.md](meta-framework-map.md).
 
-| Class | horizon | ocms | store | systemactivities | systemux | updater | vrshell |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `PreferencesManager` | 16 | 3 | 5 | 0 | 104 | 4 | 19 |
-| `SettingsManager` | 7 | 5 | 0 | 0 | 34 | 2 | 2 |
-| `UnifiedTelemetryLogger` | 12 | 5 | 5 | 0 | 62 | 3 | 17 |
-| `AnalyticsEvent` | 12 | 5 | 9 | 0 | 70 | 2 | 13 |
-| `VrAccountManager` | 5 | 2 | 9 | 0 | 11 | 0 | 2 |
-| `DeviceAuth` | 6 | 5 | 2 | 0 | 0 | 4 | 0 |
-| `LockscreenManager` | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
-| `VrFocusManager` | 0 | 1 | 1 | 0 | 0 | 0 | 3 |
-| `SystemResourceManager` | 1 | 0 | 0 | 0 | 2 | 0 | 2 |
-| `VrApiManager` | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
-| `Controllers` | 2 | 2 | 0 | 0 | 3 | 0 | 0 |
-| `ICompanionServer` | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
-| `CMController` | 1 | 1 | 0 | 0 | 0 | 2 | 0 |
-| `VrsRewindService` | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
-| `NightShiftController` | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| `Backlight` | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Class | guardian | horizon | ocms | store | systemactivities | systemux | updater | vrshell |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PreferencesManager` | 1 | 16 | 3 | 5 | 0 | 104 | 4 | 19 |
+| `SettingsManager` | 0 | 7 | 5 | 0 | 0 | 34 | 2 | 2 |
+| `UnifiedTelemetryLogger` | 2 | 12 | 5 | 5 | 0 | 62 | 3 | 17 |
+| `AnalyticsEvent` | 2 | 12 | 5 | 9 | 0 | 70 | 2 | 13 |
+| `VrAccountManager` | 0 | 5 | 2 | 9 | 0 | 11 | 0 | 2 |
+| `DeviceAuth` | 0 | 6 | 5 | 2 | 0 | 0 | 4 | 0 |
+| `LockscreenManager` | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
+| `VrFocusManager` | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 3 |
+| `SystemResourceManager` | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 2 |
+| `VrApiManager` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
+| `Controllers` | 0 | 2 | 2 | 0 | 0 | 3 | 0 | 0 |
+| `ICompanionServer` | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `CMController` | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 0 |
+| `VrsRewindService` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
+| `NightShiftController` | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
+| `Backlight` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
 
 ## Content URIs named in code
 
@@ -272,7 +275,7 @@ Files that import the class, per app. These classes live on the boot class path 
 | --- | --- | --- |
 | `com.facebook.app.FacebookContentProvider` | no | horizon (1) |
 | `com.facebook.katana.provider.AttributionIdProvider` | no | horizon (1) |
-| `com.facebook.mobileconfigservice.contentprovider` | yes | horizon (1), ocms (1), store (1), systemux (1), vrshell (1) |
+| `com.facebook.mobileconfigservice.contentprovider` | yes | guardian (1), horizon (1), ocms (1), store (1), systemux (1), vrshell (1) |
 | `com.facebook.wakizashi.provider.AttributionIdProvider` | no | horizon (1) |
 | `com.oculus.horizon` | yes | horizon (1) |
 | `com.oculus.horizon.fbconnect` | yes | systemux (3) |
@@ -283,6 +286,7 @@ Files that import the class, per app. These classes live on the boot class path 
 | `com.oculus.hzosgallery.provider` | no | store (1) |
 | `com.oculus.identitymanagement.capabilities.contentprovider` | no | horizon (1), systemux (1) |
 | `com.oculus.messenger.service.provider` | no | horizon (1) |
+| `com.oculus.ocms.publiclibrary` | yes | guardian (1) |
 | `com.oculus.socialplatform.messenger.service.provider` | no | horizon (1) |
 | `com.oculus.socialplatform.messengervraccounts` | no | horizon (1), systemux (1) |
 | `com.oculus.socialplatform.partiesapi` | no | horizon (1), systemux (2) |

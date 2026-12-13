@@ -1,0 +1,125 @@
+{
+  "contents": [
+    {
+      "key": "intrusion_detection_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false,
+      "isMigrationSetting": true
+    },
+    {
+      "key": "intrusion_detection_area_sensitivity",
+      "type": "double",
+      "default": "5.5",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "intrusion_detection_boundary_sensitivity",
+      "type": "double",
+      "default": "5.5",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "intrusion_detection_distance",
+      "type": "integer",
+      "default": "1",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "intrusion_detection_has_seen_nux",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    },
+    {
+      "key": "debug_automation_guardian_status_output",
+      "type": "string",
+      "default": "",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": true
+    },
+    {
+      "key": "world_from_imu_y_offset",
+      "type": "float",
+      "default": "0.0",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "current_user",
+      "type": "integer",
+      "default": "0",
+      "hasWritePermission": true,
+      "scope": "system",
+      "isOwner": false
+    },
+    {
+      "key": "passthrough_on_demand_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_ui_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_debug_always_show_enabled",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "guardian_paused",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_allow_guardian",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "first_time_nux_complete",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": false
+    },
+    {
+      "key": "seen_room_capture_privacy_dialog",
+      "type": "boolean",
+      "default": "false",
+      "hasWritePermission": true,
+      "scope": "crossUser",
+      "isOwner": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+package com.oculus.vrguardianservice.guardiandialog.definitions;
+
+import android.content.Context;
+import com.oculus.deviceconfigclient.DeviceConfigClient;
+import com.oculus.deviceconfigclient.DeviceConfigHolder;
+import com.oculus.systemdialog.DialogButtonText;
+import com.oculus.systemdialog.DialogDefinitionCustom;
+import com.oculus.systemdialog.DialogIcon;
+import com.oculus.systemdialog.DialogInformationBox;
+import com.oculus.vrguardianservice.R;
+import com.oculus.vrguardianservice.guardiandialog.GuardianDialogActions;
+import com.oculus.vrguardianservice.guardiandialog.GuardianDialogDefinitions;
+import com.oculus.vrguardianservice.guardiandialog.GuardianDialogType;
+
+/* loaded from: classes.dex */
+public final class GuardianTrackingTooBrightQuitDialogDefinition extends GuardianTrackingErrorDialogDefinition {
+    public GuardianTrackingTooBrightQuitDialogDefinition(Context context) {
+        super(context, getDialogDefinition(context));
+    }
+
+    private static DialogDefinitionCustom getDialogDefinition(Context context) {
+        DeviceConfigClient deviceConfig = DeviceConfigHolder.getInstance(context);
+        boolean updateDialog = deviceConfig.getBoolean("oculus_guardian:oculus_guardian_ltd_tertiary_button");
+        int titleId = R.string.guardian_error_tracking;
+        int bodyId = R.string.guardian_tracking_too_bright_quit;
+        int buttonId = R.string.guardian_btn_quit_app;
+        if (updateDialog) {
+            titleId = R.string.guardian_error_tracking_too_bright_title;
+            bodyId = R.string.guardian_tracking_too_bright_continue_part1;
+            buttonId = R.string.guardian_btn_quit_app_2;
+        }
+        DialogDefinitionCustom dialogDefinition = new DialogDefinitionCustom(GuardianDialogDefinitions.getGuardianDialogId(GuardianDialogType.TRACKING_TOO_BRIGHT_QUIT), context.getResources().getString(titleId), context.getResources().getString(bodyId));
+        if (!updateDialog) {
+            dialogDefinition.setSecondaryButton(new DialogButtonText(GuardianDialogActions.QUIT_APPLICATION, context.getResources().getString(buttonId)));
+        } else {
+            dialogDefinition.setTertiaryButton(new DialogButtonText(GuardianDialogActions.QUIT_APPLICATION, context.getResources().getString(buttonId))).setProgressSpinner().setInformationBox(new DialogInformationBox(context.getResources().getString(R.string.guardian_tracking_too_dark_continue_part2), DialogIcon.InformationBox.INFO));
+        }
+        return dialogDefinition;
+    }
+}

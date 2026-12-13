@@ -163,3 +163,15 @@ The dock-hosting chain (Java calls, uid check, panel protocol) is traced in
 - Find who fills `panelAppManifestOverrides`.
 - The panel socket protocol (`libpanelappsdk.so`), only if front end B is
   worth it.
+
+## Native decompile (2026-12-13)
+
+`native/libshell/`: Ghidra 12.1.2's decompiled C of every function in
+`lib/armeabi-v7a/libshell.so` (10,633 functions, default auto-analysis,
+address order, files of at most ~5 MB) and `functions-index.tsv` (address,
+name, size, file, strings each function references). The library is
+stripped, so most names are Ghidra's `FUN_<address>`; trust the strings in
+the index more than names. `native/guardian/`: the functions that reference
+Guardian-related strings, plus their callers two levels up, one file each,
+with `index.txt` (string → functions). Used by spec 45. The `.so` itself is
+not in this repo.
