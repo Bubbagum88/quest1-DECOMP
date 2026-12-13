@@ -16,6 +16,7 @@ This repository is private; the decompiled code is Meta's and stays private.
 | [com.oculus.ocms](com.oculus.ocms/NOTES.md) | `/system/priv-app/OCMS/OCMS.apk` | Decompiled, used for update blocking | App auto-updates. `decompiled-badcode/` is jadx `--show-bad-code` output for the two classes the normal output leaves as stubs. Must stay enabled on the headset. |
 | [com.oculus.updater](com.oculus.updater/NOTES.md) | `/system/priv-app/OSUpdater/OSUpdater.apk` | Decompiled, used for update blocking | OS updates |
 | [com.oculus.store](com.oculus.store/NOTES.md) | `/data/app/...` (updated copy of `/system/app/Store`) | Decompiled, used for update blocking | The Store app |
+| [com.oculus.guardian](com.oculus.guardian/NOTES.md) | `/system/priv-app/Guardian/Guardian.apk` | Analysed | Guardian service: setup state machine and dialogs; native `libguardian.so` fully decompiled in `native/libguardian/`; spec 45 |
 | com.oculus.shellenv | `/system/priv-app/ShellEnv/ShellEnv.apk` | Pulled, not yet decompiled | |
 
 Across apps: [update-blocking.md](../research/updates-and-flags/update-blocking.md)

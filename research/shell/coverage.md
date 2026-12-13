@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 90%** (13.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell | **about 93%** (14 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
 | VrShell native code read | **about 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 93%** (28 of 30) | |
+| **Both together** | **about 95%** (28.5 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -109,10 +109,10 @@ own share is lower, not measured.
 | Environment (ShellEnv swapchain) | 1 | specs 36, 41 (spec 36 ShellEnv is the render server and the `shellenvipc` RPC surface; spec 41 how the environment is chosen and loaded — each home is a `apk://com.oculus.environment.prod.<name>/assets/scene.zip` package, selected by preference, validated into an EnvironmentIR, app-overridable, sideloads skip entitlement); the scene.zip binary format itself not parsed |
 | 2D app windows (DisplayResolverService, VrDesktop) | 1 | specs 29, 33, 43 (29/33 the display resolver and the framework's VrDesktop service; spec 43 the native desktop panel — `DesktopPanelApp`/`DesktopPanelController` hosts a reprojected Android app on a virtual display, launched by `vrdesktop://{pkg}/{activity}`, PanelState Background/foreground = pause/resume, and VrShell forces a SECURE layer for reprojected apps — which explains Betta's empty frame); the DesktopType set and exact resize math still native |
 | Keyboard (IME and keyboard panel) | 1 | specs 30, 38 (both Java halves; the native panel app — IME logic, osk output, #main/popup layers — which carries no renderer, so VrShell draws it via spec 37); the JA/KO composition engines are new work, not a Meta read |
-| Guardian setup flows and dialogs | 0.5 | spec 44 (the routing + state side read — `ShellControl::BroadcastIntent::Guardian`, `GuardianController::ParseShellUri`, `shellGuardianState`, `GuardianPtodFlow`, the over-game `OverlayGuardianFlow` of spec 42 and the couch/desk entities of spec 41); the interactive boundary-setup/play-space wizard is still unread |
+| Guardian setup flows and dialogs | 1 | specs 44, 45 (44 the routing + state side; 45 the setup dialogs end to end — Guardian's state bits (`SETUP_NEEDS_VERIFY` = 0x100), the `update_state` wake-up broadcast, Guardian building each `GuardianDialogType` as a custom system dialog published as `PendingGuardianDialogDefinition`, VrShell showing it through SystemUX's `AndroidDialogPanelService`, the button `action` back via `ForwardDialogResult` to `GuardianSetupStateMachine::HandleResult`); Guardian's own boundary painting is the Guardian service's, not the shell's |
 | System dialogs (`com.oculus.systemdialog`) | 1 | specs 18, 44 (spec 18 the Java side; spec 44 the native side — `SystemDialogController` with typed dialogs, `IsSystemDialog`, modal vs `SystemDialogForNonModalHost`, launch gating via `SetLaunchCheckSystemDialogPendingLaunch`, the full `systemux://dialog/*` catalog, rendered by `AndroidDialogPanelService`) |
 | Being the home (runtime's `start_shell`, signature checks) | 1 | specs 32, 33, 35 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell; the runtime's Oculus-button / start_shell path, read) |
-| **Total** | **13.5 of 15** | |
+| **Total** | **14 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
@@ -120,8 +120,8 @@ dump services, device-config and assistant receivers.
 ## What blocks the rest
 
 1. **Native reading.** Six of VrShell's ten zero rows live in
-   `libshell.so`. Reading them needs a Ghidra project of `libshell.so`
-   (none exists yet) and time; it is most of the remaining work.
+   `libshell.so`. Reading them needs `libshell.so` in Ghidra (a full
+   decompile is now in `meta-apps/com.oculus.vrshell/native/libshell/`, 2026-12-13) and time; it is most of the remaining work.
 2. **The xr-probe logs** from the headset (betta-quest #8): which private
    OpenXR extensions a non-Meta app gets decides how the overlay and home
    rows are specced.

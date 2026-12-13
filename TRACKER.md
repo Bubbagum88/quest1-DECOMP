@@ -31,14 +31,14 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | Layer | Components | Decompiled | Mapped | Specced | Replaced | Score |
 | --- | --: | --- | --- | --- | --- | --: |
 | [Shell and UI](#shell-and-ui) | 13 | `█████░░░░░░░░░░░░░░░` 3/13 | `█████░░░░░░░░░░░░░░░` 3/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 17% |
-| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `█░░░░░░░░░░░░░░░░░░░` 1/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 7% |
+| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `█░░░░░░░░░░░░░░░░░░░` 1/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 8% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 8% |
 | [Telemetry](#telemetry) | 9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 7% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `███████████░░░░░░░░░` 5/9 | `███████████░░░░░░░░░` 5/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 33% |
 | [Native daemons](#native-daemons) | 13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 15% |
 | [Vendor HALs](#vendor-hals) | 7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | 17% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 23% |
-| **All** | 100 | `███░░░░░░░░░░░░░░░░░` 17/100 | `███░░░░░░░░░░░░░░░░░` 16/100 | `░░░░░░░░░░░░░░░░░░░░` 2/100 | `░░░░░░░░░░░░░░░░░░░░` 1/100 | 14% |
+| **All** | 100 | `████░░░░░░░░░░░░░░░░` 18/100 | `███░░░░░░░░░░░░░░░░░` 17/100 | `░░░░░░░░░░░░░░░░░░░░` 2/100 | `░░░░░░░░░░░░░░░░░░░░` 1/100 | 14% |
 
 Rows whose notes were read from another version: **0**
 
@@ -51,9 +51,9 @@ Version notes:
 Components by stage:
 
 - Listed: 56
-- Surveyed: 27
+- Surveyed: 26
 - Decompiled: 1
-- Mapped: 14
+- Mapped: 15
 - Specced: 1
 - Replaced: 0
 - Verified: 1
@@ -119,7 +119,7 @@ Meta code.
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Surveyed | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The VR runtime: compositor, VrApi, tracking host |
-| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Surveyed | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Next decompile candidate |
+| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Mapped | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled 2026-12-13 (jadx + Ghidra); setup confirm flow in spec 45 |
 | `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
 | `com.oculus.os.chargecontrol` | /system/priv-app/ChargeControl | 10 (29) | Listed | undecided | Root | Power page in Quest Settings (charging LED already ours via questled) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Next decompile candidate |
