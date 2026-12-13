@@ -24,7 +24,9 @@ from a log/format string next to the code, not from following every branch.
 ## The one finding that matters
 
 **The confirm prompt is an ordinary system dialog drawn by SystemUX's
-dialog panel, and in betta mode VrShell refuses to talk to that panel.**
+dialog panel. In the first betta-mode boots VrShell refused to talk to that
+panel; once it accepted the panel, Betta still had nothing that drew the
+dialog.**
 Guardian decides *that* the user must confirm and *what* the dialog says;
 VrShell decides *when* to show it; SystemUX's
 `com.oculus.panelapp.androiddialog.AndroidDialogPanelService` draws it and
@@ -34,6 +36,15 @@ check ("Disconnecting unverified panel service"), then killed the panel as
 hung after 10 s, and started again, about every 13 s. The dialog text never
 reached Betta, so no prompt, and Guardian stayed at
 `GUARDIAN_SYSTEM_SETUP_NEEDS_VERIFY`.
+
+That refusal is already solved: QuestEnhancer's `SystemServerPanelTrust`
+hook (in `system_server`, Vector scope `system`, beta.6) makes
+PackageManager report a trusted certificate for `com.oculus.systemux`, and
+on 2026-12-05 try 2 VrShell logged `isTrusted=true` for all three of
+Betta's panels. Guardian still stayed at `SETUP_NEEDS_VERIFY` that boot,
+because Betta 0.37 had no host for dialog JSON (its dialog panel only
+logged `dialogShow`). Betta's `DialogFeature` (main after ade665b) is that
+host; whether it now shows this prompt is the first headset check below.
 
 ## 1. The parts (read)
 
@@ -197,8 +208,13 @@ boundary: it means a boundary exists (here `GUARDIAN_VALID` and
   (`PanelAppConnection.verifyFirstPartyUID` → `PanelVerifier`
   `checkApkSignature`; a "debug signatures" switch exists in the verifier
   and was off). Stock SystemUX passes by Meta's signature. Betta's build
-  cannot, so without a hook VrShell disconnects it — this is what both
-  betta-mode logs show, for the dialog panel and for the dock panels alike.
+  cannot, so without a hook VrShell disconnects it — this is what the
+  2026-12-04 log and 2026-12-05 try 1 show, for the dialog panel and for
+  the dock panels alike. VrShell is 32-bit and Zygisk does not inject it,
+  so the hook that works is not in VrShell: QuestEnhancer's
+  `SystemServerPanelTrust` hooks PackageManager in `system_server`, so the
+  signature VrShell reads is already a trusted one (needs Vector scope
+  `system`, not `android`, plus `persist.qe.betta_dock_trust=1`).
 - After a disconnect the panel host stays waiting, VrShell exits it as
   "App 10s Hang", and `GuardianSetupFlow` deactivates and immediately
   reactivates, creating the panel again: a loop, not a single failure.
@@ -220,11 +236,12 @@ In order, at 01:39:50 in `dock-trust-20261205/logcat.txt`:
    the flow restarts, step 2 again.
 
 Meanwhile Guardian keeps sending `update_state` every 10 s and the overlay
-keeps ignoring it (home in front). Try 2 adds one more problem: Betta's
-process took long enough to start that Android killed it with "failed to
-attach ... start timeout", taking the dialog panel down with it before the
-signature check was even reached. Not a Guardian problem, but it lands in
-the same place.
+keeps ignoring it (home in front). Try 2 (trust hook loaded) adds one more
+problem: at one start Betta's process took long enough that Android killed
+it with "failed to attach ... start timeout", taking the dialog panel down
+with it. Not a Guardian problem, but it lands in the same place. When the
+panels did connect in try 2 they were trusted; the prompt still did not
+show because Betta 0.37 had no dialog host (see the top).
 
 So the earlier note that `systemux://guardian/update_state` is "involved"
 is right, but it is only the wake-up; the missing piece was the dialog
@@ -235,11 +252,11 @@ panel connection.
 The minimum, in order:
 
 1. **VrShell must accept Betta's dialog panel.** Nothing Betta's own code
-   draws matters until VrShell keeps the connection. Either the VrShell-side
-   hook (QuestEnhancer's dock-trust work) makes `verifyFirstPartyUID` accept
-   Betta's signer for `com.oculus.systemux`, or betta mode must not be
-   entered. Without it, a headset that needs Guardian confirmation in betta
-   mode is stuck: no dock and no way to confirm the boundary.
+   draws matters until VrShell keeps the connection. QuestEnhancer's
+   `SystemServerPanelTrust` hook does this from `system_server` (seen
+   working on 2026-12-05 try 2); betta mode must not be entered without
+   it. Without it, a headset that needs Guardian confirmation in betta mode
+   is stuck: no dock and no way to confirm the boundary.
 2. **Answer `dialogShow` for custom dialogs whose `dialogId` starts with
    `GUARDIAN_`.** Show title, body and the primary/secondary/back buttons;
    send each button's `action` back unchanged in `systemDialogResult` with
@@ -266,7 +283,7 @@ and the buttons.
 
 ## Headset checks
 
-1. Betta mode with the VrShell trust hook on: draw a boundary and watch
+1. Betta mode with QuestEnhancer's `system_server` trust hook on: draw a boundary and watch
    for, in order, `ShowConfigurableDialog ... guardian_configurable`,
    `Betta/Dialog` receiving `dialogShow` with `GUARDIAN_BOUNDARY_CONFIRM`,
    the prompt on screen, `systemDialogResult` with `completeDrawing`, and
