@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="Shell spec progress treemap">
 <rect width="900" height="520" rx="8" fill="#0f172a"/>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 93% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 90% · 28 of 30 parts · 44 specs</tspan></text>
+<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 95% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 93% · 28.5 of 30 parts · 45 specs</tspan></text>
 <rect x="10" y="32" width="880" height="4" rx="2" fill="#1e293b"/>
-<rect x="10" y="32" width="821.3" height="4" rx="2" fill="#0d9488"/>
+<rect x="10" y="32" width="836.0" height="4" rx="2" fill="#0d9488"/>
 <rect x="10.0" y="44" width="435.0" height="440" rx="4" fill="#1e293b"/>
 <text x="16.0" y="57" font-size="11" font-weight="600" fill="#e2e8f0">SystemUX · 15 panels, sized by Java files</text>
 <clipPath id="c1"><rect x="12.0" y="62.0" width="183.9" height="303.9"/></clipPath>
@@ -116,9 +116,9 @@
 <text x="794.2" y="191.5" font-size="11" fill="#fff" clip-path="url(#c27)">Keyboard</text>
 <text x="794.2" y="205.5" font-size="10" fill="#ffffffb3" clip-path="url(#c27)">1</text>
 <clipPath id="c28"><rect x="690.5" y="298.7" width="131.7" height="91.6"/></clipPath>
-<rect x="691.5" y="299.7" width="129.7" height="89.6" rx="3" fill="#d97706"><title>Guardian setup flows and dialogs: 0.5</title></rect>
+<rect x="691.5" y="299.7" width="129.7" height="89.6" rx="3" fill="#0d9488"><title>Guardian setup flows and dialogs: 1</title></rect>
 <text x="695.5" y="313.7" font-size="11" fill="#fff" clip-path="url(#c28)">Guardian setup flow…</text>
-<text x="695.5" y="327.7" font-size="10" fill="#ffffffb3" clip-path="url(#c28)">0.5</text>
+<text x="695.5" y="327.7" font-size="10" fill="#ffffffb3" clip-path="url(#c28)">1</text>
 <clipPath id="c29"><rect x="690.5" y="390.4" width="131.7" height="91.6"/></clipPath>
 <rect x="691.5" y="391.4" width="129.7" height="89.6" rx="3" fill="#0d9488"><title>System dialogs: 1</title></rect>
 <text x="695.5" y="405.4" font-size="11" fill="#fff" clip-path="url(#c29)">System dialogs</text>
