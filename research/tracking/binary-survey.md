@@ -157,10 +157,10 @@ pays off:
 ## Ghidra pass (2026-12-14)
 
 Ghidra 11.4.2 auto-analysis of `libtrackingengines.so` took about 11 minutes
-and found **37,756 functions** (17.2 MB of function bodies). The function
-index, the module labels and the recovered vtables (no decompiled C) are in
-[`meta-native/libtrackingengines/`](../../meta-native/libtrackingengines/README.txt) and [`meta-native/libhexagon/`](../../meta-native/libhexagon/README.txt) (the decompiled C stays
-private); the scripts are in `tools/ghidra/`. This note
+and found **37,756 functions** (17.2 MB of function bodies). The decompile of
+every function, the module labels and the recovered vtables are in
+[`meta-native/libtrackingengines/`](../../meta-native/libtrackingengines/README.txt) and [`meta-native/libhexagon/`](../../meta-native/libhexagon/README.txt) (added at
+the maintainer's request, 2026-12-14); the scripts are in `tools/ghidra/`. This note
 gives counts and behaviour in our own words.
 
 ### Where the code goes **[read: counts; inferred: the labelling is approximate]**
