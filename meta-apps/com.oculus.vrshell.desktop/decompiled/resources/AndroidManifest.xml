@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455911085"
+    android:versionName="20.0.0.199.453"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    coreApp="true"
+    package="com.oculus.vrshell.desktop"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="com.oculus.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.oculus.permission.WIFI_LOCK"/>
+    <uses-permission android:name="com.oculus.permission.XRS_STREAM"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <application
+        android:label="VRDesktop"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.use_restricted_memory"
+            android:value="true"/>
+        <service android:name="com.oculus.vrshell.desktop.PanelService">
+            <meta-data
+                android:name="com.oculus.vrshell.initial_cooperative_state"
+                android:value="cooperative"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_multi_cursor"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="true"/>
+        </service>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="20.0.0.199.453.5025c7980ad9 2023_03_12_22_23"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911085"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+    </application>
+</manifest>

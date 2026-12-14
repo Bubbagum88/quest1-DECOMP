@@ -1,0 +1,1417 @@
+address	name	size	chunk	strings_referenced
+00139b65	FUN_00139b65	1	part001.c	
+00152964	__on_dlclose	12	part001.c	
+00152970	__emutls_unregister_key	4	part001.c	
+00152978	string<decltype(nullptr)>	152	part001.c	
+00152a10	LegacySettingsDbHelper	36	part001.c	
+00152a34	LegacySettingsDbHelper	384	part001.c	
+00152bb4	doesFileExist	188	part001.c	PreferencesService | close dir() failed, reason: %s
+00152c70	operator+	244	part001.c	
+00152d64	~LegacySettingsDbHelper	200	part001.c	
+00152e2c	~LegacySettingsDbHelper	36	part001.c	
+00152e50	isSystemDatabaseAvailable	16	part001.c	
+00152e60	isUserDatabaseAvailable	104	part001.c	
+00152ec8	getKVStoreByUserId	940	part001.c	PreferencesService | Legacy file does not exist: %d | %d is not a valid user | KV Store at cannot be created
+00153274	~shared_ptr	88	part001.c	
+001532cc	getSystemSetting	192	part001.c	
+0015338c	setSystemSetting	36	part001.c	
+001533b0	getUserSetting	268	part001.c	
+001534bc	setUserSetting	168	part001.c	
+00153564	deleteSystemDatabase	172	part001.c	
+00153610	deleteUserSettingsDb	432	part001.c	
+001537c0	deleteAllUserDbs	480	part001.c	PreferencesService | %d: legacy database is unable to be deleted
+001539a0	getUserIds	608	part001.c	PreferencesService | close dir() failed, reason: %s | Could not open legacy user db
+00153c00	deleteSystemAndAllUserDbs	56	part001.c	
+00153c38	~UserUtil	64	part001.c	
+00153c78	destroy	72	part001.c	
+00153cc0	~__hash_table	76	part001.c	
+00153d0c	~shared_ptr	88	part001.c	
+00153d64	~__hash_table	76	part001.c	
+00153db0	__remove_node_pointer	132	part001.c	
+00153e34	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+001541e8	__push_back_slow_path<int_const&>	284	part001.c	
+00154304	__swap_out_circular_buffer	120	part001.c	
+0015437c	find<int>	180	part001.c	
+00154430	~__shared_ptr_emplace	52	part001.c	
+00154464	~__shared_ptr_emplace	60	part001.c	
+001544a0	__on_zero_shared	12	part001.c	
+001544ac	__on_zero_shared_weak	4	part001.c	
+001544b0	__compressed_pair_elem<char_const*&&,std::string_const&,0ul,1ul>	156	part001.c	
+0015454c	__emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>	288	part001.c	
+0015466c	__insert_node_at	84	part001.c	
+001546c0	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00154858	reset	68	part001.c	
+0015489c	_GLOBAL__sub_I_LegacySettingsDbHelper.cpp	244	part001.c	/data/oculus/settings/ | system.db | system_settings | user_settings
+00154990	~ValueMutexBase	44	part001.c	
+001549bc	PreferencesKeyInfo	48	part001.c	
+001549ec	getPackageUid	8	part001.c	
+001549f4	getPackageName	12	part001.c	
+00154a00	getKey	12	part001.c	
+00154a0c	getType	8	part001.c	
+00154a14	getDefaultValue	12	part001.c	
+00154a20	isReadable	8	part001.c	
+00154a28	isWritable	8	part001.c	
+00154a30	getScope	8	part001.c	
+00154a38	isOwner	8	part001.c	
+00154a40	set	144	part001.c	
+00154ad0	insert_or_assign<std::string&>	144	part001.c	
+00154b60	get	152	part001.c	
+00154bf8	PreferencesKeyInfoBuilder	88	part001.c	
+00154c50	process	2028	part001.c	default | persist.ovr.prefs_default. | PreferencesService | Field Key value is missing | Default value is missing | hasWritePermission | scope | isOwner | integer | system | double | string | boolean | float | crossUser | Unable to process key from package; the mandatory values were not specified.
+0015543c	setKey	44	part001.c	
+00155468	setDefaultValue	44	part001.c	
+00155494	setType	12	part001.c	
+001554a0	setIsWritable	16	part001.c	
+001554b0	setScope	12	part001.c	
+001554bc	setIsOwner	16	part001.c	
+001554cc	setPackageUid	12	part001.c	
+001554d8	setPackageName	44	part001.c	
+00155504	setIsReadable	16	part001.c	
+00155514	operator.cast.to.unique_ptr&&	4	part001.c	
+00155518	build	16	part001.c	
+00155528	destroy	80	part001.c	
+00155578	__emplace_hint_unique_key_args<unsigned_int,unsigned_int_const&,std::string&>	176	part001.c	
+00155628	__find_equal<unsigned_int>	296	part001.c	
+00155750	__insert_node_at	84	part001.c	
+001557a4	__find_equal<unsigned_int>	96	part001.c	
+00155804	_GLOBAL__sub_I_PreferencesKeyInfo.cpp	60	part001.c	
+00155840	__cxx_global_var_init	272	part001.c	local_account_mode_enabled | managed_device | device_ent_id | telemetry_state
+00155950	__cxx_global_var_init.4	124	part001.c	
+001559cc	_GLOBAL__sub_I_PreferencesKeyManager.cpp	168	part001.c	com.oculus.permission.READ_SETTINGS | com.oculus.permission.WRITE_SETTINGS | current_user
+00155a74	set	100	part001.c	
+00155ad8	~set	8	part001.c	
+00155ae0	PreferencesKeyManager	136	part001.c	
+00155b68	PreferencesKeyManager	224	part001.c	thread constructor failed
+00155c48	callback	1032	part001.c	PreferencesService | get listeners has error, ignore callback on listeners
+00156050	~PreferencesKeyManager	320	part001.c	SentinelNode
+00156190	clear	96	part001.c	isTerminated_ | PreferencesService | Clearing an already terminated BlockingQueue
+001561f0	enqueue	120	part001.c	isTerminated_ | PreferencesService | Enqueueing an already terminated BlockingQueue
+00156268	terminate	100	part001.c	isTerminated_ | PreferencesService | Terminating an already terminated BlockingQueue
+001562cc	~PreferencesKeyManager	36	part001.c	
+001562f0	upgradeVersionFromV0ToV1	72	part001.c	PreferencesService | Failed to update system tables from V0 to V1.
+00156338	getDatabaseUserVersion	16	part001.c	
+00156348	upgradeVersionFromV1ToV2	72	part001.c	PreferencesService | Failed to update system tables from V1 to V2.
+00156390	process	616	part001.c	PreferencesService | Unable to unregister missing packages; this may interfere with valid schemas | Unable to clear existing owners for non-migration keys | fail to mark all expired
+001565f8	addLocked	1156	part001.c	PreferencesService | Unable to register package | Unable to clear existing permissions for %u, %s | %s: Unable to register %s. | %s: Unable to register %s in permission.
+00156a7c	removeLocked	132	part001.c	
+00156b00	setUser	108	part001.c	
+00156b6c	set	164	part001.c	PreferencesService | %d, %s: set denied, make sure app has set permission in AndroidManifest.xml
+00156c10	set	80	part001.c	
+00156c60	checkOsWritePermission	68	part001.c	PreferencesService | write permission denied.
+00156ca4	setWithoutCallback	756	part001.c	PreferencesService | %s, %s: set denied, make sure app has key defined | %s, %s: set denied due to lack of permission, check app key's permission field | %s, %s: set denied, can not be write to database | %s, %s: set denied due to wrong type, check app's method of call or key type definition
+00156f98	enqueue	120	part001.c	isTerminated_ | PreferencesService | Enqueueing an already terminated BlockingQueue
+00157010	setWithoutCallback	80	part001.c	
+00157060	isLegacyKey	112	part001.c	
+001570d0	getTypeLockedPermitted	44	part001.c	
+001570fc	getUser	108	part001.c	
+00157168	get	156	part001.c	PreferencesService | %s - %d: denied, make sure app has set permission in AndroidManifest.xml
+00157204	get	80	part001.c	
+00157254	checkOsReadPermission	68	part001.c	PreferencesService | read permission denied.
+00157298	getWithoutPermissionCheck	848	part001.c	PreferencesService | %s, %s: get denied, make sure app key is defined | %s, %s: get denied due to lack of permission, check app key's permission field | %s, %s: get denied, can not be read from database | %s, %s: get denied due to wrong type, check app's method of call or key type definition
+001575e8	getWithoutPermissionCheck	80	part001.c	
+00157638	getType	312	part001.c	
+00157770	registerListener	1348	part001.c	PreferencesService | %s, register listener denied, make sure app has set permission in AndroidManifest.xml | register_listener_error | has no read permission | %s, register listener denied, unable to register in database | register listener to db failed | %s, %s: register listener denied, make sure app key is defined | failed to retrieve permission | %s, %s: register listener denied due to lack of
+00157cb4	telemetryError	664	part001.c	
+00157f4c	toString	152	part001.c	
+00157fe4	unregisterListener	796	part001.c	PreferencesService | %s, unregister listener, make sure app has set permission in AndroidManifest.xml | unregister listener, can not find in database, %d | %s, unregister listener, can not find in database | unregister_listener_not_found
+00158300	unregisterListener	56	part001.c	
+00158338	reset	644	part001.c	PreferencesService | %s, key reset: make sure app has set permission in AndroidManifest.xml | %s, %s: get denied, make sure app key is defined | unable to clear key value %d, %s | %s, %s: get denied due to lack of permission, check app key's permission field
+001585bc	getCurrentUser	8	part001.c	
+001585c4	dump	548	part001.c	  PreferencesKeyManager properties:\n |       Database Exists:             %s\n |       Schema Queue Terminated:     %s\n |       Schema Thread Running:       %s\n |       Listener Info:\n |         uuid: %u\n |           pid: %u, uid: %u, uuid: %u\n |           keys: \n |             %s\n |             no keys\n
+001587e8	dumpDb	88	part001.c	
+00158840	dumpPreferences	88	part001.c	
+00158898	dequeue	340	part001.c	
+001589ec	vector<std::__tree_const_iterator<std::string,std::__tree_node<std::string,void*>*,long>>	196	part001.c	
+00158ab0	deleteUserData	108	part001.c	
+00158b1c	currentUser	156	part001.c	
+00158bb8	getCallingUid	20	part001.c	
+00158bcc	destroy	80	part001.c	
+00158c1c	destroy	80	part001.c	
+00158c6c	~__deque_base	72	part001.c	
+00158cb4	clear	300	part001.c	
+00158de0	~__split_buffer	48	part001.c	
+00158e10	destroy	80	part001.c	
+00158e60	operator=	76	part001.c	
+00158eac	__push_back_slow_path<android::String16>	256	part001.c	
+00158fac	__swap_out_circular_buffer	152	part001.c	
+00159044	~__split_buffer	80	part001.c	
+00159094	reportEvent	1364	part001.c	oculus_mobile_os_preferences_service_event | PreferencesService | Failed to create telemetry handler | Failed to create telemetry event | message | Telemetry report: %s
+001595e8	asSharedPtr<OSSDK::UnifiedTelemetry::v3::ITelemetryEvent>	112	part001.c	
+00159658	find<std::string>	268	part001.c	
+00159764	toShared<OSSDK::UnifiedTelemetry::v3::ITelemetryHandler>	116	part001.c	
+001597d8	create	96	part001.c	
+00159838	init	112	part001.c	
+001598a8	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v3::createTelemetryHandlerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createTelemetryHandler
+00159954	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00159a34	destroy	56	part001.c	
+00159a6c	init	112	part001.c	
+00159adc	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v3::createTelemetryHandlerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryHandler
+00159b88	ITelemetryHandler*)	4	part001.c	
+00159b8c	~__shared_ptr_pointer	36	part001.c	
+00159bb0	__on_zero_shared	12	part001.c	
+00159bbc	__on_zero_shared_weak	4	part001.c	
+00159bc0	toShared<OSSDK::UnifiedTelemetry::v3::ITelemetryEvent>	116	part001.c	
+00159c34	destroy	56	part001.c	
+00159c6c	init	112	part001.c	
+00159cdc	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v3::ITelemetryEvent::rawToPtr(OSSDK::UnifiedTelemetry::v3::ITelemetryEvent*)::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryEvent
+00159d88	ITelemetryEvent*)	4	part001.c	
+00159d8c	__on_zero_shared	12	part001.c	
+00159d98	__on_zero_shared_weak	4	part001.c	
+00159d9c	destroy	76	part001.c	
+00159de8	reverseLookup	132	part001.c	
+00159e6c	~__vector_base	56	part001.c	
+00159ea4	clear	84	part001.c	
+00159ef8	__emplace_hint_unique_key_args<std::string,std::string_const&>	164	part001.c	
+00159f9c	__find_equal<std::string>	728	part001.c	
+0015a274	__insert_node_at	84	part001.c	
+0015a2c8	__find_equal<std::string>	292	part001.c	
+0015a3ec	~__vector_base	108	part001.c	
+0015a458	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(OVR::OS::PreferencesKeyManager::*)(),OVR::OS::PreferencesKeyManager*>>	100	part001.c	
+0015a4bc	reset	60	part001.c	
+0015a4f8	push_back	184	part001.c	
+0015a5b0	__add_back_capacity	428	part001.c	
+0015a75c	push_back	288	part001.c	
+0015a87c	push_back	288	part001.c	
+0015a99c	push_front	280	part001.c	
+0015aab4	push_back	288	part001.c	
+0015abd4	push_front	280	part001.c	
+0015acec	__emplace_unique_key_args<std::pair<unsigned_int,std::string_const>,std::pair<unsigned_int,std::string_const>>	180	part001.c	
+0015ada0	__find_equal<std::pair<unsigned_int,std::string_const>>	336	part001.c	
+0015aef0	__insert_node_at	84	part001.c	
+0015af44	push_back	168	part001.c	
+0015afec	__emplace_unique_key_args<unsigned_int,unsigned_int&,android::sp<OVR::OS::PreferencesListener>&>	228	part001.c	
+0015b0d0	__construct_node<unsigned_int&,android::sp<OVR::OS::PreferencesListener>&>	100	part001.c	
+0015b134	__insert_node_at	84	part001.c	
+0015b188	__erase_unique<unsigned_int>	96	part001.c	
+0015b1e8	erase	68	part001.c	
+0015b22c	pop_front	160	part001.c	
+0015b2cc	__emplace_unique_key_args<std::string,std::string&>	172	part001.c	
+0015b378	__emplace_unique_key_args<unsigned_int,unsigned_int&,std::set<std::string,std::less<std::string>,std::allocator<std::string>>>	228	part001.c	
+0015b45c	__construct_node<unsigned_int&,std::set<std::string,std::less<std::string>,std::allocator<std::string>>>	136	part001.c	
+0015b4e4	__insert_node_at	84	part001.c	
+0015b538	__emplace_unique_key_args<std::string,std::string_const&>	172	part001.c	
+0015b5e4	insert<std::__tree_const_iterator<std::string,std::__tree_node<std::string,void*>*,long>>	160	part001.c	
+0015b684	__vallocate	80	part001.c	
+0015b6d4	__construct_range_forward<std::__tree_const_iterator<std::string,std::__tree_node<std::string,void*>*,long>,std::string*>	160	part001.c	
+0015b774	__cxx_global_var_init.5	272	part001.c	local_account_mode_enabled | managed_device | device_ent_id | telemetry_state
+0015b884	__cxx_global_var_init.10	124	part001.c	
+0015b900	_GLOBAL__sub_I_PreferencesLegacyKeysMigrationManager.cpp	204	part001.c	{   "add": true,   "restart": false,   "schemas": [       {       "version": "1.0",       "packageName": "oculus.preferences.service.core",       "date": "01/26/2021",       "contents": [           {           "key": "preferences_service_legacy_keys_migration_status_key",           "type": "integer",           "default": "1",           "hasWritePermission": true,           "scope": "system",      
+0015b9cc	PreferencesLegacyKeysMigrationManager	196	part001.c	
+0015ba90	PreferencesLegacyKeysMigrationManager	84	part001.c	
+0015bae4	migrateLegacyKeys	960	part001.c	PreferencesService | migration: failed to set migration status to not started | migration_statuskey_setto_notstarted_failed | migration: failed to migrate legacy key value | migration_legacykeys_value_migration_failed | migration: failed to remove old database | migration_legacy_database_files_deletion_failed | migration_successful_prefstore_running | migration modules missing | migration: failed 
+0015bea4	getLegacyKeysMigrationStatus	188	part001.c	
+0015bf60	injectKeys	196	part001.c	failed to generate legacy schema list | failed to inject legacy keys | PreferencesService
+0015c024	setLegacyKeysMigrationStatus	140	part001.c	
+0015c0b0	migrateLegacyKeyValue	196	part001.c	PreferencesService | migrate system settings failed | migrate user settings failed
+0015c174	migrateSystemSettings	496	part001.c	PreferencesService | can not find key index %d | can not find %s type
+0015c364	migrateUserSettings	548	part001.c	PreferencesService | can not find key index %d | can not find %s
+0015c588	setLegacyKeyValue	100	part001.c	
+0015c5ec	setLegacyKeyValue	80	part001.c	
+0015c63c	setLegacyKeyValue	228	part001.c	PreferencesService | failed to set legacy value on %s, %d
+0015c720	getLegacyKeyType	492	part001.c	PreferencesService | can not find key index %d in type | can not find key %s in type
+0015c90c	buildSchemaList	312	part001.c	PreferencesService | failed to parse schema list | failed to process schema list
+0015ca44	getLegacyKeyScope	472	part001.c	PreferencesService | can not find key index %d in scope | can not find key %s in scope
+0015cc1c	binary_search<82ul,OVR::OS::SettingName,char_const*>	116	part001.c	
+0015cc90	binary_search<82ul,OVR::OS::SettingName,OVR::OS::SettingDataType>	116	part001.c	
+0015cd04	~__deque_base	72	part001.c	
+0015cd4c	clear	300	part001.c	
+0015ce78	~__split_buffer	48	part001.c	
+0015cea8	~__deque_base	72	part001.c	
+0015cef0	clear	224	part001.c	
+0015cfd0	~__split_buffer	48	part001.c	
+0015d000	~__shared_ptr_emplace	52	part001.c	
+0015d034	~__shared_ptr_emplace	60	part001.c	
+0015d070	__on_zero_shared	12	part001.c	
+0015d07c	__on_zero_shared_weak	4	part001.c	
+0015d080	~__vector_base	112	part001.c	
+0015d0f0	reset	108	part001.c	
+0015d15c	~__vector_base	112	part001.c	
+0015d1cc	reset	60	part001.c	
+0015d208	~PreferencesKeyInfo	84	part001.c	
+0015d25c	PreferencesListener	608	part001.c	
+0015d4bc	DeathNotifier	128	part001.c	
+0015d53c	operator=	116	part001.c	
+0015d5b0	~PreferencesListener	400	part001.c	
+0015d740	clear	76	part001.c	
+0015d78c	clear	76	part001.c	
+0015d7d8	~PreferencesListener	36	part001.c	
+0015d7fc	getListener	8	part001.c	
+0015d804	getPid	8	part001.c	
+0015d80c	getUid	8	part001.c	
+0015d814	getUuid	8	part001.c	
+0015d81c	getKeys	8	part001.c	
+0015d824	DeathNotifier	132	part001.c	
+0015d8a8	binderDied	292	part001.c	connection_to_preferences_manager_lost | listener_promotion_failure | PreferencesService | Failed to promote client on binder death
+0015d9cc	~DeathNotifier	92	part001.c	
+0015da28	~DeathNotifier	44	part001.c	
+0015da54	~DeathNotifier	56	part001.c	
+0015da8c	~DeathNotifier	52	part001.c	
+0015dac0	~DeathNotifier	16	part001.c	
+0015dad0	~BpInterface	4	part001.c	
+0015dad4	__emplace_back_slow_path<std::string_const&>	336	part001.c	
+0015dc24	__split_buffer	116	part001.c	
+0015dc98	~__split_buffer	56	part001.c	
+0015dcd0	__destruct_at_end	84	part001.c	
+0015dd24	__sort<std::__less<std::string,std::string>&,std::string*>	2132	part001.c	
+0015e578	__sort3<std::__less<std::string,std::string>&,std::string*>	740	part001.c	
+0015e85c	__sort4<std::__less<std::string,std::string>&,std::string*>	548	part001.c	
+0015ea80	__sort5<std::__less<std::string,std::string>&,std::string*>	712	part001.c	
+0015ed48	__insertion_sort_3<std::__less<std::string,std::string>&,std::string*>	504	part001.c	
+0015ef40	__insertion_sort_incomplete<std::__less<std::string,std::string>&,std::string*>	840	part001.c	
+0015f288	__cxx_global_var_init.16	272	part001.c	local_account_mode_enabled | managed_device | device_ent_id | telemetry_state
+0015f398	__cxx_global_var_init.21	124	part001.c	
+0015f414	_GLOBAL__sub_I_PreferencesNativeServiceManager.cpp	720	part001.c	      {         "version": "1.0",         "packageName": "CrashReporterService",         "date": "12/07/2021",         "contents": [           {             "key": "crash-reporter-key-value-version",             "type": "integer",             "default": "0",             "hasWritePermission": true,             "scope": "system",             "isOwner": true           },           {             "key"
+0015f6e4	PreferencesNativeServiceManager	44	part001.c	
+0015f710	injectNativeServiceKeys	240	part001.c	inject_native_service_keys_failed | PreferencesService | failed to inject native service key(s)
+0015f800	buildSchemaList	948	part001.c	PreferencesService | Failed to parse string into Json: %s | native_service_keys_malformed | Failed to parse Json into PreferencesSchemaBuilder: %s | Failed to add schema to PreferencesSchemaListBuilder for native service keys
+0015fbb4	PreferencesNativeServiceManager	8	part001.c	
+0015fbbc	__emplace_back_slow_path<std::unique_ptr<OVR::OS::PreferencesSchema,std::default_delete<OVR::OS::PreferencesSchema>>>	336	part001.c	
+0015fd0c	~__split_buffer	84	part001.c	
+0015fd60	PreferencesPackageManager	8	part001.c	
+0015fd68	PreferencesPackageManager	280	part001.c	
+0015fe80	DeathNotifier	64	part001.c	
+0015fec0	operator=	116	part001.c	
+0015ff34	AppInfoListener	116	part001.c	
+0015ffa8	operator=	116	part001.c	
+0016001c	start	388	part001.c	thread constructor failed
+001601a0	ensureConnection	784	part001.c	PreferencesAppInfoInquirer
+001604b0	process	180	part001.c	
+00160564	stop	500	part001.c	
+00160758	operator=	116	part001.c	
+001607cc	operator=	116	part001.c	
+00160840	clear	96	part001.c	isTerminated_ | PreferencesService | Clearing an already terminated BlockingQueue
+001608a0	enqueue	120	part001.c	isTerminated_ | PreferencesService | Enqueueing an already terminated BlockingQueue
+00160918	onSchema	644	part001.c	PreferencesService | Incoming schema list format has error, ignore | onschema_json_error | Incoming schema list data process has error, ignore | onschema_schema_error
+00160b9c	dump	224	part001.c	  PreferencesPackageManager properties:\n |     Schema Queue Terminated:     %s\n |       Connection Thread Running:   %s\n |       AppInfoSerivce Connected:    %s\n |       Listening to AppInfoSerivce: %s\n
+00160c7c	deleteUserData	56	part001.c	
+00160cb4	currentUser	56	part001.c	
+00160cec	reconnect	304	part001.c	thread constructor failed
+00160e1c	getServiceManager	4	part001.c	
+00160e20	operator=	100	part001.c	
+00160e84	operator=	100	part001.c	
+00160ee8	dequeue	264	part001.c	
+00160ff0	~PreferencesPackageManager	244	part001.c	
+001610e4	~shared_ptr	88	part001.c	
+0016113c	~PreferencesPackageManager	36	part001.c	
+00161160	DeathNotifier	48	part001.c	
+00161190	binderDied	152	part001.c	PreferencesService | DeathNotifier::binderDied ... | connection_to_appinfo_service_lost
+00161228	~DeathNotifier	24	part001.c	
+00161240	~DeathNotifier	28	part001.c	
+0016125c	~DeathNotifier	44	part001.c	
+00161288	~DeathNotifier	60	part001.c	
+001612c4	~DeathNotifier	72	part001.c	
+0016130c	AppInfoListener	152	part001.c	
+001613a4	onSchema	8	part001.c	
+001613ac	deleteUserData	8	part001.c	
+001613b4	currentUser	8	part001.c	
+001613bc	~AppInfoListener	76	part001.c	
+00161408	~AppInfoListener	44	part001.c	
+00161434	~AppInfoListener	48	part001.c	
+00161464	~AppInfoListener	56	part001.c	
+0016149c	~AppInfoListener	52	part001.c	
+001614d0	~AppInfoListener	8	part001.c	
+001614d8	~AppInfoListener	16	part001.c	
+001614e8	onAsBinder	8	part001.c	
+001614f0	getInterfaceDescriptor	4	part001.c	
+001614f4	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesAppInfoListener
+00161590	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesAppInfoListener
+0016162c	getInterfaceDescriptor	8	part001.c	
+00161634	~__deque_base	72	part001.c	
+0016167c	clear	268	part001.c	
+00161788	~__split_buffer	48	part001.c	
+001617b8	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(OVR::OS::PreferencesPackageManager::*)(),OVR::OS::PreferencesPackageManager*>>	100	part001.c	
+0016181c	reset	60	part001.c	
+00161858	push_back	148	part001.c	
+001618ec	__add_back_capacity	428	part001.c	
+00161a98	push_back	288	part001.c	
+00161bb8	push_front	280	part001.c	
+00161cd0	push_back	288	part001.c	
+00161df0	push_front	280	part001.c	
+00161f08	pop_front	132	part001.c	
+00161f8c	version	4	part001.c	
+00161f90	uid	8	part001.c	
+00161f98	package	8	part001.c	
+00161fa0	revTime	8	part001.c	
+00161fa8	keyInfos	8	part001.c	
+00161fb0	operator[]	12	part001.c	
+00161fbc	size	16	part001.c	
+00161fcc	PreferencesSchemaBuilder	60	part001.c	
+00162008	process	1000	part001.c	packageName | version | contents
+001623f0	uid	12	part001.c	
+001623fc	package	44	part001.c	
+00162428	version	40	part001.c	
+00162450	revTime	44	part001.c	
+0016247c	keyInfos	120	part001.c	
+001624f4	keyInfo	84	part001.c	
+00162548	operator.cast.to.unique_ptr&&	4	part001.c	
+0016254c	build	16	part001.c	
+0016255c	getPackage	16	part001.c	
+0016256c	__emplace_back_slow_path<std::unique_ptr<OVR::OS::PreferencesKeyInfo,std::default_delete<OVR::OS::PreferencesKeyInfo>>>	336	part001.c	
+001626bc	~__split_buffer	84	part001.c	
+00162710	PreferencesSchemaList	16	part001.c	
+00162720	schemas	4	part001.c	
+00162724	operator[]	12	part001.c	
+00162730	size	16	part001.c	
+00162740	isInstalled	8	part001.c	
+00162748	isRestarted	8	part001.c	
+00162750	PreferencesSchemaListBuilder	52	part001.c	
+00162784	process	668	part001.c	restart | schemas
+00162a20	process	140	part001.c	
+00162aac	operator.cast.to.unique_ptr&&	4	part001.c	
+00162ab0	build	16	part001.c	
+00162ac0	__push_back_slow_path<std::unique_ptr<OVR::OS::PreferencesSchema,std::default_delete<OVR::OS::PreferencesSchema>>>	336	part001.c	
+00162c10	PreferencesService	220	part001.c	
+00162cec	PreferencesService	188	part001.c	
+00162da8	PreferencesService	192	part001.c	
+00162e68	PreferencesService	160	part001.c	
+00162f08	migrateLegacyKeys	128	part001.c	
+00162f88	injectNativeServiceKeys	80	part001.c	
+00162fd8	upgradeToLatestVersion	80	part001.c	
+00163028	setInteger	192	part001.c	
+001630e8	toString	100	part001.c	
+0016314c	setDouble	204	part001.c	
+00163218	setString	196	part001.c	
+001632dc	setLong	196	part001.c	
+001633a0	setBoolean	196	part001.c	
+00163464	setFloat	204	part001.c	
+00163530	getInteger	252	part001.c	
+0016362c	getDouble	252	part001.c	
+00163728	getString	268	part001.c	
+00163834	getLong	256	part001.c	
+00163934	getBoolean	368	part001.c	
+00163aa4	getFloat	252	part001.c	
+00163ba0	setIntegerCurrent	216	part001.c	
+00163c78	setDoubleCurrent	220	part001.c	
+00163d54	setStringCurrent	220	part001.c	
+00163e30	setLongCurrent	220	part001.c	
+00163f0c	setBooleanCurrent	220	part001.c	
+00163fe8	setFloatCurrent	220	part001.c	
+001640c4	getIntegerCurrent	276	part001.c	
+001641d8	getDoubleCurrent	276	part001.c	
+001642ec	getStringCurrent	292	part001.c	
+00164410	getLongCurrent	280	part001.c	
+00164528	getBooleanCurrent	392	part001.c	
+001646b0	getFloatCurrent	276	part001.c	
+001647c4	getType	184	part001.c	
+0016487c	registerListener	284	part001.c	
+00164998	unregisterListener	56	part001.c	
+001649d0	dump	548	part001.c	PreferencesStore properties:\n | --list |    wrong arguments. argument: all or <empty>, nodb, db, --list\n | lack of root privilege: adb root\n |   PreferencesService Service:\n |       KeyManager exists:           %s\n |       PackageManager exists:       %s\n
+00164bf4	dump	8	part001.c	
+00164bfc	setIntegerUser	208	part001.c	
+00164ccc	setDoubleUser	212	part001.c	
+00164da0	setStringUser	212	part001.c	
+00164e74	setLongUser	212	part001.c	
+00164f48	setBooleanUser	212	part001.c	
+0016501c	setFloatUser	212	part001.c	
+001650f0	getIntegerUser	268	part001.c	
+001651fc	getDoubleUser	268	part001.c	
+00165308	getStringUser	284	part001.c	
+00165424	getLongUser	272	part001.c	
+00165534	getBooleanUser	384	part001.c	
+001656b4	getFloatUser	268	part001.c	
+001657c0	reset	148	part001.c	
+00165854	onAsBinder	8	part001.c	
+0016585c	getInterfaceDescriptor	4	part001.c	
+00165860	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesService
+001658fc	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesService
+00165998	getInterfaceDescriptor	8	part001.c	
+001659a0	~PreferencesService	44	part001.c	
+001659cc	~PreferencesService	52	part001.c	
+00165a00	~PreferencesService	48	part001.c	
+00165a30	~PreferencesService	8	part001.c	
+00165a38	~PreferencesService	56	part001.c	
+00165a70	~PreferencesService	16	part001.c	
+00165a80	__push_back_slow_path<std::string>	352	part001.c	
+00165be0	~PreferencesService	124	part001.c	
+00165c5c	~__shared_ptr_emplace	52	part001.c	
+00165c90	~__shared_ptr_emplace	60	part001.c	
+00165ccc	__on_zero_shared	12	part001.c	
+00165cd8	__on_zero_shared_weak	4	part001.c	
+00165cdc	reset	68	part001.c	
+00165d20	~shared_ptr	88	part001.c	
+00165d78	_GLOBAL__sub_I_PreferencesService.cpp	676	part001.c	      {         "version": "1.0",         "packageName": "CrashReporterService",         "date": "12/07/2021",         "contents": [           {             "key": "crash-reporter-key-value-version",             "type": "integer",             "default": "0",             "hasWritePermission": true,             "scope": "system",             "isOwner": true           },           {             "key"
+0016601c	__cxx_global_var_init	272	part001.c	local_account_mode_enabled | managed_device | device_ent_id | telemetry_state
+0016612c	__cxx_global_var_init.4	124	part001.c	
+001661a8	_GLOBAL__sub_I_PreferencesVersionManager.cpp	124	part001.c	preferences_version | {   "add": true,   "restart": false,   "schemas": [       {       "version": "1.0",       "packageName": "oculus.preferences.service.core",       "date": "11/18/2021",       "contents": [           {           "key": "preferences_version",           "type": "integer",           "default": "1",           "hasWritePermission": true,           "scope": "system",           "isOwn
+00166224	PreferencesVersionManager	44	part001.c	
+00166250	upgradeToLatestVersion	8	part001.c	
+00166258	upgradeToVersion	636	part001.c	PreferencesService | Inject key: kPreferencesVersionSchemaList failed | inject_version_key_failed | upgradeVersionFromV0ToV1 failed | upgrading_version_v1_v2_failed | upgrading_version_v0_v1_failed | upgradeToVersion has wrong version set | writing version 2 failed | writing version 1 failed | writing_version_failed
+001664d4	getCurrentVersion	232	part001.c	PreferencesService | writing version %d failed | writing_version_failed
+001665bc	getPrefStoreVersion	184	part001.c	
+00166674	upgradeVersionFromV0ToV1	16	part001.c	
+00166684	injectKeys	192	part001.c	Failed to generate version key schema list. | Failed to inject version keys. | PreferencesService
+00166744	setVersion	136	part001.c	
+001667cc	upgradeVersionFromV1ToV2	16	part001.c	
+001667dc	buildSchemaList	312	part001.c	PreferencesService | failed to parse schema list | failed to process schema list
+00166914	dumpDatabases	172	part001.c	=== Start of Sqlite3PreferencesDb dump ===\n | PreferencesService | Unable to dump system DB. | Unable to dump user DB(s). | \n=== End of Sqlite3PreferencesDb dump ===\n
+001669c0	dumpSystemDb	188	part001.c	\n=== Start of system DB dump ===\n | === End of system DB dump ===\n
+00166a7c	dumpUserDbs	284	part001.c	PreferencesService | Unable to dump user database for user | Error encountered while dumping table %s: %s.\n | User Values | Unable to get user IDs
+00166b98	dumpPackagesTable	392	part001.c	\n=== Start of %s table dump ===\nSchema: %s\n-------------------\n | Packages | package_uid | package_name |   > Package: %u | %s\n | Error encountered while dumping table %s.\n | === End of %s table dump ===\n
+00166d20	dumpPermissionsTable	432	part001.c	\n=== Start of %s table dump ===\nSchema: %s\n-------------------\n | Permissions | key | package_uid | permission |   > Permission: %s | %u | %s\n | Error encountered while dumping table %s.\n | === End of %s table dump ===\n
+00166ed0	dumpValuesTable	612	part001.c	\n=== Start of %s table dump ===\nSchema: %s\n-------------------\n | key | current_value | User Values | Error encountered while dumping table %s: %s.\n | Preferences | Unable to initialize user DB |   > Value: %s | %s\n | Error encountered while dumping table %s.\n | PreferencesService | Unable to dump user values table: no id was provided. | No user ID provided | === End of %s table dump ===\n
+00167134	dumpListenersTable	420	part001.c	\n=== Start of %s table dump ===\nSchema: %s\n-------------------\n | Listeners | listener_uuid, key, package_uid |   > Listener: %u | %s | %u\n | Error encountered while dumping table %s.\n | === End of %s table dump ===\n
+001672d8	dumpUserDb	144	part001.c	\n=== Start of user %u DB dump ===\n | PreferencesService | Unable to dump user values table for user | === End of user %u DB dump ===\n
+00167368	dumpPreferencesTable	564	part001.c	\n=== Start of %s table dump ===\nSchema: %s\n-------------------\n | Preferences | key | type | scope | owner_package_uid | owner_package_name | default_value | expires_at | SELECT key, type, scope, owner_package_uid, owner_package_name, default_value, migration, expires_at FROM preferences | PreferencesService | Error initializing prepared statements: kQueryDumpPreferencesTable |   > Preference:
+0016759c	__emplace_unique_key_args<unsigned_int,std::piecewise_construct_t_const&,std::tuple<unsigned_int_const&>,std::tuple<>>	208	part001.c	
+0016766c	__insert_node_at	84	part001.c	
+001676c0	logRawQuery	4	part001.c	
+001676c4	logPreparedStatementQuery	40	part001.c	
+001676ec	logFailureToBuildQuery	160	part001.c	PreferencesService | Unable to prepare or bind statement (scope %s). Error: %s. Extended error code: %d. | DB for scope %s is null.
+0016778c	scopeToString	32	part001.c	
+001677ac	logFailureToExecutePreparedStatement	172	part001.c	PreferencesService | Failed to execute prepared statement (scope %s): %s. Error: %s. Extended error code: %d.
+00167858	operator[]	120	part001.c	!result | PreferencesService | lookup error
+001678d0	domainToString	32	part001.c	
+001678f0	typeToString	80	part001.c	PreferencesService | Invalid type provided to typeToString: %u | [unknown type]
+00167940	permissionToString	80	part001.c	PreferencesService | Unable to convert permissions %u to string. | Invalid Permissions
+00167990	stringVectorToString	420	part001.c	
+00167b34	~stringstream	140	part001.c	
+00167bc0	binary_search<3ul,OVR::OS::PreferencesKeyInfo::PreferenceScope,char_const*>	116	part001.c	
+00167c34	~stringstream	140	part001.c	
+00167cc0	~stringstream	148	part001.c	
+00167d54	~stringstream	148	part001.c	
+00167de8	~stringstream	148	part001.c	
+00167e7c	~stringstream	156	part001.c	
+00167f18	~stringbuf	64	part001.c	
+00167f58	~stringbuf	72	part001.c	
+00167fa0	seekoff	244	part001.c	
+00168094	seekpos	20	part001.c	
+001680a8	underflow	80	part001.c	
+001680f8	pbackfail	112	part001.c	
+00168168	overflow	384	part001.c	
+001682e8	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00168418	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+001685a8	str	312	part001.c	
+001686e0	reset	168	part001.c	Unable to reset DBs; failed to reset prepared statement(s), blocking dropping of tables. | Unable to reset DBs; failed to drop table(s). | Unable to reset DBs; failed to uninitialize. | Unable to reset DBs; failed to reinitialize. | PreferencesService
+00168788	resetPreparedStatements	1276	part001.c	
+00168c84	resetPreparedStatement	88	part001.c	PreferencesService | Unable to clear statement bindings.
+00168cdc	createSystemTables	556	part001.c	DROP TABLE IF EXISTS listeners | PreferencesService | Failed to remove all existing listeners. | CREATE TABLE IF NOT EXISTS preferences (key TEXT NOT NULL PRIMARY KEY, type INTEGER NOT NULL CHECK(type >= 0 AND type < 6), scope INTEGER NOT NULL CHECK(scope == 0 OR scope == 1 OR scope == 2), owner_package_uid INTEGER, owner_package_name TEXT, default_value TEXT, migration INTEGER NOT NULL DEFAULT 0,
+00168f08	createReapOrphanedPreferencesTrigger	84	part001.c	CREATE TRIGGER IF NOT EXISTS reap_orphaned_preferences AFTER DELETE ON permissions WHEN NOT EXISTS (SELECT 1 FROM permissions WHERE key = OLD.key) BEGIN DELETE FROM preferences WHERE key = OLD.key; END | PreferencesService | Failed to create trigger to reap orphaned preferences.
+00168f5c	upgradeVersionFromV0ToV1	180	part001.c	PRAGMA foreign_keys=OFF | Failed to turn foreign_keys off | BEGIN;CREATE TABLE IF NOT EXISTS preferences_bk (key TEXT NOT NULL PRIMARY KEY, type INTEGER NOT NULL CHECK(type >= 0 AND type < 6), scope INTEGER NOT NULL CHECK(scope == 0 OR scope == 1 OR scope == 2), owner_package_uid INTEGER, owner_package_name TEXT, default_value TEXT, expires_at TEXT);INSERT INTO preferences_bk SELECT * FROM prefere
+00169010	getDatabaseUserVersion	184	part001.c	
+001690c8	upgradeVersionFromV1ToV2	388	part001.c	PRAGMA foreign_keys=OFF | PreferencesService | Failed to turn foreign_keys off | BEGIN;ALTER TABLE preferences ADD migration INTEGER NOT NULL DEFAULT 0;COMMIT | Failed to upgrade system DB from version 1 to 2 | PRAGMA user_version=2 | failed to put a user version in database | PRAGMA foreign_keys=ON | Failed to turn foreign_keys on
+0016924c	createUserTable	172	part001.c	CREATE TABLE IF NOT EXISTS preference_values (key TEXT NOT NULL PRIMARY KEY, current_value TEXT) | PreferencesService | Failed to create values table in DB: %d.
+001692f8	dropTables	276	part001.c	PreferencesService | Unable to drop system tables. | Unable to dump user database
+0016940c	dropSystemTables	216	part001.c	DROP TABLE IF EXISTS preference_values | DROP TABLE IF EXISTS permissions | DROP TABLE IF EXISTS listeners | DROP TABLE IF EXISTS packages | DROP TABLE IF EXISTS preferences
+001694e4	dropTablesForUser	144	part001.c	DROP TABLE IF EXISTS preference_values
+00169574	dropReapOrphanedPreferencesTrigger	84	part001.c	DROP TRIGGER IF EXISTS reap_orphaned_preferences | PreferencesService | Failed to drop trigger to reap orphaned preferences.
+001695c8	getQueryCreatePreferencesMapTable	12	part001.c	CREATE TABLE IF NOT EXISTS preferences (key TEXT NOT NULL PRIMARY KEY, type INTEGER NOT NULL CHECK(type >= 0 AND type < 6), scope INTEGER NOT NULL CHECK(scope == 0 OR scope == 1 OR scope == 2), owner_package_uid INTEGER, owner_package_name TEXT, default_value TEXT, migration INTEGER NOT NULL DEFAULT 0, expires_at TEXT)
+001695d4	__cxx_global_var_init	272	part001.c	local_account_mode_enabled | managed_device | device_ent_id | telemetry_state
+001696e4	__cxx_global_var_init.4	124	part001.c	
+00169760	_GLOBAL__sub_I_DbUtils.cpp	72	part001.c	^user([0-9]+)\.db$
+001697a8	basic_regex	88	part001.c	
+00169800	~basic_regex	40	part001.c	
+00169828	getSystemDbPath	380	part001.c	/data/oculus/preferences/ | system
+001699a4	getUserDbPath	392	part001.c	/data/oculus/preferences/
+00169b2c	getUserIdsForExistingDbs	424	part001.c	/data/oculus/preferences/ | PreferencesService | Unable to get user IDs for existing DBs: failed to open directory.
+00169cd4	getDbForScope	204	part001.c	PreferencesService | Invalid Scope %u provided to getDbForScope. | Unable to get db for user scope as no user ID was provided.
+00169da0	executeRawQuery	1096	part001.c	scope= | , query=' | ', code=' | ', error=' | PreferencesService | Failed to execute raw query: %s | executerawquery_error_sqlite3_exec | Unable to execute raw query because DB (scope=%s) is not initialized.
+0016a1e8	removeInvalidUserData	300	part001.c	PreferencesService | Failed to delete data: %d
+0016a314	~shared_ptr	88	part001.c	
+0016a36c	regex_traits	72	part001.c	
+0016a3b4	__parse<char_const*>	408	part001.c	
+0016a54c	__parse_ecma_exp<char_const*>	296	part001.c	
+0016a674	__parse_basic_reg_exp<char_const*>	264	part001.c	
+0016a77c	__parse_extended_reg_exp<char_const*>	160	part001.c	
+0016a81c	__parse_grep<char_const*>	320	part001.c	
+0016a95c	__parse_egrep<char_const*>	320	part001.c	
+0016aa9c	__throw_regex_error<(std::regex_constants::error_type)8>	12	part001.c	
+0016aaa8	~__empty_non_own_state	4	part001.c	
+0016aaac	__exec	12	part001.c	
+0016aab8	~__node	4	part001.c	
+0016aabc	__on_zero_shared	24	part001.c	
+0016aad4	__on_zero_shared_weak	4	part001.c	
+0016aad8	~__begin_marked_subexpression	68	part001.c	
+0016ab1c	__exec	20	part001.c	
+0016ab30	~__owns_one_state	68	part001.c	
+0016ab74	__push_alternation	176	part001.c	
+0016ac24	__parse_term<char_const*>	148	part001.c	
+0016acb8	__parse_assertion<char_const*>	668	part001.c	
+0016af54	__parse_atom<char_const*>	504	part001.c	
+0016b14c	__parse_ERE_dupl_symbol<char_const*>	784	part001.c	
+0016b45c	__push_word_boundary	120	part001.c	
+0016b4d4	__push_lookahead	112	part001.c	
+0016b544	~__owns_one_state	44	part001.c	
+0016b570	__exec	64	part001.c	
+0016b5b0	__exec	56	part001.c	
+0016b5e8	~__word_boundary	92	part001.c	
+0016b644	~__word_boundary	88	part001.c	
+0016b69c	__exec	280	part001.c	
+0016b7b4	__lookahead	140	part001.c	
+0016b840	~__lookahead	104	part001.c	
+0016b8a8	~__lookahead	100	part001.c	
+0016b90c	__exec	452	part001.c	
+0016bad0	__init	112	part001.c	
+0016bb40	__match_at_start_ecma<std::allocator<std::sub_match<char_const*>>>	1000	part001.c	
+0016bf28	assign	360	part001.c	
+0016c090	__vallocate	80	part001.c	
+0016c0e0	resize	60	part001.c	
+0016c11c	resize	44	part001.c	
+0016c148	__push_back_slow_path<std::__state<char>>	336	part001.c	
+0016c298	__split_buffer	116	part001.c	
+0016c30c	__swap_out_circular_buffer	100	part001.c	
+0016c370	~__split_buffer	52	part001.c	
+0016c3a4	__construct_backward<std::__state<char>*>	144	part001.c	
+0016c434	clear	68	part001.c	
+0016c478	destroy	68	part001.c	
+0016c4bc	__append	376	part001.c	
+0016c634	__split_buffer	116	part001.c	
+0016c6a8	__swap_out_circular_buffer	120	part001.c	
+0016c720	__append	336	part001.c	
+0016c870	__swap_out_circular_buffer	120	part001.c	
+0016c8e8	vector	128	part001.c	
+0016c968	vector	100	part001.c	
+0016c9cc	__vallocate	68	part001.c	
+0016ca10	~__vector_base	116	part001.c	
+0016ca84	__parse_atom_escape<char_const*>	160	part001.c	
+0016cb24	__parse_bracket_expression<char_const*>	268	part001.c	
+0016cc30	__push_begin_marked_subexpression	100	part001.c	
+0016cc94	__push_end_marked_subexpression	92	part001.c	
+0016ccf0	__parse_pattern_character<char_const*>	104	part001.c	
+0016cd58	__parse_decimal_escape<char_const*>	188	part001.c	
+0016ce14	__parse_character_class_escape<char_const*>	200	part001.c	
+0016cedc	__parse_character_escape<char_const*>	668	part001.c	
+0016d178	__push_char	256	part001.c	
+0016d278	__push_back_ref	208	part001.c	
+0016d348	~__match_char_icase	92	part001.c	
+0016d3a4	~__match_char_icase	88	part001.c	
+0016d3fc	__exec	120	part001.c	
+0016d474	~__match_char_collate	92	part001.c	
+0016d4d0	~__match_char_collate	88	part001.c	
+0016d528	__exec	72	part001.c	
+0016d570	__exec	72	part001.c	
+0016d5b8	~__back_ref_icase	92	part001.c	
+0016d614	~__back_ref_icase	88	part001.c	
+0016d66c	__exec	264	part001.c	
+0016d774	~__back_ref_collate	92	part001.c	
+0016d7d0	~__back_ref_collate	88	part001.c	
+0016d828	__exec	152	part001.c	
+0016d8c0	__exec	192	part001.c	
+0016d980	__start_matching_list	100	part001.c	
+0016d9e4	__add_char	212	part001.c	
+0016dab8	__bracket_expression	328	part001.c	
+0016dc00	~__bracket_expression	156	part001.c	
+0016dc9c	~__bracket_expression	152	part001.c	
+0016dd34	__exec	2260	part001.c	
+0016e608	~__vector_base	116	part001.c	
+0016e67c	__destroy<std::pair<std::string,std::string>>	68	part001.c	
+0016e6c0	transform<char*>	284	part001.c	
+0016e7dc	__lookup_collatename<char*>	528	part001.c	
+0016e9ec	__transform_primary<char*>	380	part001.c	
+0016eb68	__push_back_slow_path<char>	248	part001.c	
+0016ec60	__swap_out_circular_buffer	120	part001.c	
+0016ecd8	__push_back_slow_path<char_const&>	248	part001.c	
+0016edd0	__parse_expression_term<char_const*>	876	part001.c	
+0016f13c	__parse_equivalence_class<char_const*>	504	part001.c	
+0016f334	__parse_character_class<char_const*>	244	part001.c	
+0016f428	__parse_collating_symbol<char_const*>	356	part001.c	
+0016f58c	__parse_class_escape<char_const*>	284	part001.c	
+0016f6a8	__parse_awk_escape<char_const*>	376	part001.c	
+0016f820	__add_range	1108	part001.c	
+0016fc74	__add_digraph	256	part001.c	
+0016fd74	__add_equivalence	76	part001.c	
+0016fdc0	__lookup_collatename<char_const*>	528	part001.c	
+0016ffd0	__transform_primary<std::__wrap_iter<char*>>	380	part001.c	
+0017014c	__push_back_slow_path<std::string_const&>	336	part001.c	
+0017029c	__lookup_classname<char_const*>	312	part001.c	
+001703d4	__add_neg_char	212	part001.c	
+001704a8	transform<std::__wrap_iter<char*>>	284	part001.c	
+001705c4	__push_back_slow_path<std::pair<std::string,std::string>>	280	part001.c	
+001706dc	__split_buffer	116	part001.c	
+00170750	__swap_out_circular_buffer	152	part001.c	
+001707e8	~__split_buffer	52	part001.c	
+0017081c	clear	68	part001.c	
+00170860	__push_back_slow_path<std::pair<char,char>>	268	part001.c	
+0017096c	__swap_out_circular_buffer	120	part001.c	
+001709e4	__exec	48	part001.c	
+00170a14	__exec	72	part001.c	
+00170a5c	__push_loop	244	part001.c	
+00170b50	__parse_DUP_COUNT<char_const*>	172	part001.c	
+00170bfc	~__owns_two_states	108	part001.c	
+00170c68	~__loop	104	part001.c	
+00170cd0	__exec	208	part001.c	
+00170da0	__exec_split	52	part001.c	
+00170dd4	~__owns_two_states	104	part001.c	
+00170e3c	__init_repeat	104	part001.c	
+00170ea4	__exec	20	part001.c	
+00170eb8	__exec	12	part001.c	
+00170ec4	__exec_split	32	part001.c	
+00170ee4	__exec	20	part001.c	
+00170ef8	__parse_simple_RE<char_const*>	136	part001.c	
+00170f80	__parse_nondupl_RE<char_const*>	280	part001.c	
+00171098	__parse_RE_dupl_symbol<char_const*>	492	part001.c	
+00171284	__parse_one_char_or_coll_elem_RE<char_const*>	260	part001.c	
+00171388	__parse_BACKREF<char_const*>	124	part001.c	
+00171404	__parse_QUOTED_CHAR<char_const*>	112	part001.c	
+00171474	__exec	64	part001.c	
+001714b4	__parse_ERE_branch<char_const*>	92	part001.c	
+00171510	__parse_ERE_expression<char_const*>	340	part001.c	
+00171664	__parse_one_char_or_coll_elem_ERE<char_const*>	184	part001.c	
+0017171c	__parse_ORD_CHAR_ERE<char_const*>	132	part001.c	
+001717a0	__parse_QUOTED_CHAR_ERE<char_const*>	164	part001.c	
+00171844	__search<std::allocator<std::sub_match<char_const*>>>	368	part001.c	
+001719b4	__match_at_start<std::allocator<std::sub_match<char_const*>>>	44	part001.c	
+001719e0	__match_at_start_posix_nosubs<std::allocator<std::sub_match<char_const*>>>	1244	part001.c	
+00171ebc	__match_at_start_posix_subs<std::allocator<std::sub_match<char_const*>>>	1332	part001.c	
+001723f0	push_back	276	part001.c	
+00172504	pop_back	192	part001.c	
+001725c4	push_front	264	part001.c	
+001726cc	~__deque_base	72	part001.c	
+00172714	__add_back_capacity	428	part001.c	
+001728c0	push_back	288	part001.c	
+001729e0	push_front	280	part001.c	
+00172af8	push_back	288	part001.c	
+00172c18	push_front	280	part001.c	
+00172d30	clear	308	part001.c	
+00172e64	__add_front_capacity	768	part001.c	
+00173164	push_front	280	part001.c	
+0017327c	~__split_buffer	48	part001.c	
+001732ac	assign<std::sub_match<char_const*>*>	392	part001.c	
+00173434	assign<std::pair<unsigned_long,char_const*>*>	300	part001.c	
+00173560	str	176	part001.c	
+00173610	__emplace_back_slow_path<unsigned_int&>	284	part001.c	
+0017372c	__swap_out_circular_buffer	120	part001.c	
+001737a4	registerPackage	360	part001.c	PreferencesService | Unable to register duplicate package.
+0017390c	unregisterPackage	380	part001.c	PreferencesService | Unable to unregister package: package does not in packages table.
+00173a88	clearPackageOwnership	280	part001.c	
+00173ba0	unregisterMissingPackages	456	part001.c	PreferencesService | Failed to unregister missing packages; could not get list of all known packages. | Unable to unregister missing package.
+00173d68	getAllPackages	592	part001.c	
+00173fb8	isPackageInDomain	796	part001.c	
+001742d4	__erase_unique<std::pair<unsigned_int,std::string_const>>	68	part001.c	
+00174318	find<std::pair<unsigned_int,std::string_const>>	328	part001.c	
+00174460	erase	64	part001.c	
+001744a0	markPreferencesForExpiration	620	part001.c	 seconds
+0017470c	markOrphanedPreferencesForExpiration	604	part001.c	 seconds
+00174968	unregisterExpiredPreferences	332	part001.c	PreferencesService | Unable to unregister %s: not found.
+00174ab4	getExpiredPreferences	544	part001.c	
+00174cd4	deleteExpiredPreferencesFromMapPermissions	192	part001.c	
+00174d94	markPreferencesReferencedOnlyByPackageForExpiration	576	part001.c	oculus.preferences.service
+00174fd4	clearExpiration	252	part001.c	
+001750d0	~__vector_base	56	part001.c	
+00175108	clear	84	part001.c	
+0017515c	__push_back_slow_path<std::pair<std::string,OVR::OS::PreferencesKeyInfo::PreferenceScope>const&>	264	part001.c	
+00175264	__swap_out_circular_buffer	136	part001.c	
+001752ec	~__split_buffer	56	part001.c	
+00175324	__destruct_at_end	84	part001.c	
+00175378	registerPreferenceListener	280	part001.c	PreferencesService | Unable to register listener; failed to get next listener UUID %d | registerpreferencelistener_error_new_uuid
+00175490	getNextlistenerUuid	232	part001.c	
+00175578	registerListener	556	part001.c	PreferencesService | Unable to insert duplicate listener, %s | registerpreferencelistener_error_duplicate_listener | Unable to register listener, %s is not registered | registerpreferencelistener_error_unregister_key
+001757a4	unregisterPreferenceListener	388	part001.c	unregisterpreferencelistener_error
+00175928	getPreferenceListenersForKey	360	part001.c	
+00175a90	getPreferenceListenersIdsForPackage	312	part001.c	
+00175bc8	cleanupDanglingListeners	192	part001.c	
+00175c88	__push_back_slow_path<std::pair<unsigned_int,unsigned_int>const&>	284	part001.c	
+00175da4	__swap_out_circular_buffer	120	part001.c	
+00175e1c	__push_back_slow_path<unsigned_int_const&>	284	part001.c	
+00175f38	getPreferenceOwner	544	part001.c	PreferencesService | Unable to get owner: %s does not exist. | getpreferenceowner_error_key_not_exist
+00176158	clearPreferenceOwnerForNonMigrationKeys	236	part001.c	
+00176244	setPreferenceOwner	532	part001.c	PreferencesService | Unable to set %s owner, either both owner id and name or neither must be specified. | Unable to set %s owner: key does not exist. | setpreferenceowner_error_key_not_exist
+00176458	__assign_from<std::__optional_move_assign_base<std::string,false>>	188	part001.c	
+00176514	setPreferencePermission	556	part001.c	PreferencesService | %s Invalid permission provided to registering permission: %u | setpreferencepermission_error_build_query | setpreferencepermission_error_prepared_statement
+00176740	updatePreferencePermission	460	part001.c	updatepreferencepermission_error_build_query | updatepreferencepermission_error_prepared_statement
+0017690c	getPreferencePermission	432	part001.c	getpreferencepermission_error_build_query | getpreferencepermission_error_prepared_statement
+00176abc	clearPermissionsForPackage	460	part001.c	clearpreferencepermission_error_build_query | PreferencesService | Failed to drop trigger to reap orphaned preferences prior to clearing permissions. | clearpreferencepermission_error_prepared_statement | Failed to re-create trigger to reap orphaned preferences after clearing permissions.
+00176c88	registerPreference	884	part001.c	PreferencesService | Unable to update %s; unable to clear expiration time. value will expire when it should not. | registerpreference_error_expiration_time | Failed to register new %s. | Unable to register/update %s; failed to determine if exists or to get current scope. req: %s | registerpreference_error_check_preference_exists | Unable to update %s; unable to get configuration. | updatepreferenc
+00176ffc	insertPreferenceInPreferencesMap	576	part001.c	PreferencesService | Unable to insert %s; either both owner package and name or neither must be specified. | Unable to insert duplicate row for %s.
+0017723c	getPreferenceConfiguration	680	part001.c	PreferencesService | %s, Unable to update existing %s; failed to get current type. | getPreferenceConfiguration_error_retrieve_type | %s, Unable to update existing %s; failed to get current owner %s. | getPreferenceConfiguration_error_retrieve_owner | %s, Unable to update existing %s; failed to get current default value. | getPreferenceConfiguration_error_retrieve_default_value
+001774e4	operator==	216	part001.c	
+001775bc	updateExistingPreference	472	part001.c	PreferencesService | Unable to update %s; unable to delete existing value. | updatepreference_error_delete_value_row
+00177794	processPreferenceOwnerChangeRequest	984	part001.c	oculus.preferences.service.legacy | oculus.preferences.service.core | PreferencesService | %s: Unable to update existing %s; failed to set new owner. | preferenceownerchange_error_set_owner | %s: Unable to update existing %s; already owned by (%s). | preferenceownerchange_error_already_owned | %s: Unable to update existing %s; failed to clear owner package. | preferenceownerchange_error_clear_owne
+00177b6c	processPreferenceScopeChangeRequest	612	part001.c	PreferencesService | %s: non-owning packages have different scope (%d) from that (%d) of owning package. Please correct. | Unable to update %s; unable to update from %s to %s. | preferencescopechange_error_update_scope | Unable to update existing %s; failed to change from %s to %s, requester %s is not the owner %s | preferencescopechange_error_not_owner
+00177dd0	processPreferenceTypeChangeRequest	596	part001.c	PreferencesService | %s, Unable to update %s; unable to update from %s to %s. | preferencestypechange_error_update_type | Unable to update existing %s; failed to change from %s to %s, requester %s is not the owner(%s). | preferencestypechange_error_not_owner
+00178024	processPreferenceDefaultValueChangeRequest	572	part001.c	PreferencesService | Unable to update existing %s; failed to change default value, requester %s is not the owner (%s). | preferencedefault_error_not_owner | %s: Unable to update %s; unable to update default value | preferencedefault_error
+00178260	operator!=	212	part001.c	
+00178334	getPreferenceScope	356	part001.c	PreferencesService | Unable to get scope: %s does not exist in table.
+00178498	updatePreferenceScope	296	part001.c	
+001785c0	downGradeScopeForPackage	192	part001.c	
+00178680	getPreferenceType	388	part001.c	PreferencesService | Unable to get scope: %s does not exist in table. | getpreferencetype_error_unregistered_key
+00178804	updatePreferenceType	352	part001.c	updatepreferencetype_error_unregistered_key
+00178964	getPreferenceValue	24	part001.c	
+0017897c	getPreferenceValue	544	part001.c	PreferencesService | Unable to get value: the scope could not be determined: %s | getpreferencevalue_error_scope_lookup | Unable to get value: failed to read current value. This should NOT happen, but attempting to read default value instead for fault tolerance. | getpreferencevalue_error_retrieve_value | Unable to get value: failed to read default value %s | getpreferencevalue_error_retrieve_defa
+00178b9c	getCurrentValue	636	part001.c	PreferencesService | Unable to get value %s: it is user-scoped but no user ID was provided. | The current value is null. This should NOT happen %s | getpreferencevalue_error_default_value_null
+00178e18	getDefaultValue	540	part001.c	PreferencesService | The default value is null. This should NOT happen %s | getpreferencevalue_error_default_value_null | Unable to set default: key does not exist in table %s
+00179034	setPreferenceValue	24	part001.c	
+0017904c	setPreferenceValue	16	part001.c	
+0017905c	updatePreferenceValue	1016	part001.c	PreferencesService | Unable to set value, scope could not be determined %s | updatepreferencevalue_error_retrieve_scope_lookup | Unable to update value: it is user-scoped but no user ID was provided %s | Unable to update value: failed to initialize user DB for user %s | default | current | Unable to set value: failed to insert value row for key. | updatepreferencevalue_error_insert_value_row | Una
+00179454	setPreferenceDefault	104	part001.c	
+001794bc	updatePreferenceValue	20	part001.c	
+001794d0	insertValueRow	400	part001.c	PreferencesService | Unable to insert value row: it is user-scoped but no user was provided. | Unable to insert duplicate value row for key.
+00179660	clearCurrentPreferenceValue	360	part001.c	PreferencesService | Unable to clear value: the scope could not be determined: %s | clearpreference_fail_to_revert_to_default | Invalid scope provided to clear current value: %u. | Unable to clear value: it is user-scoped but no user id was provided.
+001797c8	clearCurrentPreferenceValue	364	part001.c	PreferencesService | Unable to clear value: it is user-scoped but no ser ID was provided.
+00179934	clearCurrentPreferenceValueFromUserDbs	224	part001.c	
+00179a14	deletePreferenceFromValueTables	148	part001.c	PreferencesService | Invalid scope provided to delete value from tables: %u.
+00179aa8	deletePreferenceValueRow	440	part001.c	PreferencesService | Unable to delete value row for %s: it is user-scoped but no user was provided. | Unable to delete value row: value row for %s not found. this may be normal.
+00179c60	deletePreferenceValueRowFromUserDbs	328	part001.c	PreferencesService | Unable to initialize user database for %d while deleting values for %s
+00179da8	~Sqlite3PreferencesDb	112	part001.c	PreferencesService | Unable to uninitialize DB during destruction.
+00179e18	~Sqlite3PreferencesDb	36	part001.c	
+00179e3c	initialize	4	part001.c	
+00179e40	initializeSystemDb	672	part001.c	PreferencesService | Failed to open db | systemdbinit_error | Unable to initalize in memory DB. | systemdbinit_error_attach_in_mem_db | Unable to configure cache for system DB. | systemdbinit_error_cache | Failed to create system DB tables. | systemdbinit_error_tables_creation | Unable to enable foreign keys. Cascade deletion would fail, preventing cleanup of orphaned data. | systemdbinit_error_fo
+0017a0e0	uninitialize	496	part001.c	PreferencesService | Unable to uninitialize system DB. | Unable to uninitialize user DB for %d. | Failed to shutdown DB.
+0017a2d0	uninitializeSystemDb	108	part001.c	PreferencesService | Failed to close db system DB.
+0017a33c	uninitializeUserDb	436	part001.c	PreferencesService | Could not find an existing database connection for: %d | Failed to close db %d. | userdb_error_shutdown
+0017a4f0	initializeInMemDb	176	part001.c	ATTACH DATABASE ':memory:' as mem | PreferencesService | Failed to create in memory database | systemdbinit_error_attach_in_mem_db
+0017a5a0	configureSystemCache	116	part001.c	PRAGMA cache_size = 256 | PRAGMA page_size = 4096 | PreferencesService | Unable to configure database cache size of system database. Memory usage increase.
+0017a614	initializePreparedStatementsForSystemDb	1664	part001.c	PRAGMA foreign_keys | SELECT package_name, package_uid FROM packages | INSERT INTO packages (package_uid, package_name) VALUES (?, ?) | DELETE FROM packages WHERE package_uid = ? AND package_name = ? | UPDATE preferences SET owner_package_uid = NULL AND owner_package_name = NULL WHERE owner_package_uid = ? AND owner_package_name = ? | UPDATE preferences SET expires_at = datetime('now') WHERE   KEY
+0017ac94	configureForeignKeys	292	part001.c	PRAGMA foreign_keys = ON | PreferencesService | Foreign keys were not enabled. | Foreign keys are not supported due to incorrect compilation flags.
+0017adb8	initializeUserDb	1124	part001.c	PreferencesService | Failed to open db for %d, path %s: error: %d, %s | userdbinit_error | Unable to configure cache for %d | userdbinit_error_cache | Failed to create user DB table for: %d. | userdbinit_error_table | Failed to initialize prepared statements for: %d. | userdbinit_error_preparedstatements
+0017b21c	configureUserCache	248	part001.c	PRAGMA cache_size = 256 | PRAGMA page_size = 4096 | PreferencesService | Unable to configure database cache size for %d. 
+0017b314	initializePreparedStatementsForUserDb	780	part001.c	INSERT INTO preference_values (key) VALUES (?) | SELECT current_value FROM preference_values WHERE key = ? | UPDATE preference_values SET current_value = ? WHERE key = ? | DELETE FROM preference_values WHERE key = ? | SELECT key, current_value FROM preference_values | PreferencesService | Error initializing prepared statements for %d.
+0017b620	uninitializePreparedStatementsForSystemDb	600	part001.c	
+0017b878	uninitializePreparedStatementsForUserDb	392	part001.c	
+0017ba00	deleteUserData	328	part001.c	PreferencesService | Unable to uninitialize user DB for %d, in preparation for deleting the db
+0017bb48	destroy	80	part001.c	
+0017bb98	__push_back_slow_path<unsigned_int>	284	part001.c	
+0017bcb4	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int_const,std::unique_ptr<OVR::OS::UserDb,std::default_delete<OVR::OS::UserDb>>>>	212	part001.c	
+0017bd88	__erase_unique<unsigned_int>	96	part001.c	
+0017bde8	erase	64	part001.c	
+0017be28	Features	12	part001.c	
+0017be34	all	8	part001.c	
+0017be3c	strictMode	8	part001.c	
+0017be44	Reader	52	part001.c	
+0017be78	Reader	56	part001.c	
+0017beb0	parse	96	part001.c	
+0017bf10	parse	380	part001.c	A valid JSON document must be either an array or an object value.
+0017c08c	parse	156	part001.c	
+0017c128	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+0017c268	readValue	1260	part001.c	Syntax error: value, object or array expected.
+0017c754	skipCommentTokens	84	part001.c	
+0017c7a8	addError	148	part001.c	
+0017c83c	currentValue	40	part001.c	
+0017c864	readObject	920	part001.c	Missing '}' or object member name | Missing ':' after object member name | Missing ',' or '}' in object declaration
+0017cbfc	readArray	516	part001.c	Missing ',' or ']' in array declaration
+0017ce00	decodeNumber	300	part001.c	
+0017cf2c	decodeString	300	part001.c	
+0017d058	readToken	680	part001.c	
+0017d300	expectToken	176	part001.c	
+0017d3b0	skipSpaces	68	part001.c	
+0017d3f4	getNextChar	36	part001.c	
+0017d418	readString	100	part001.c	
+0017d47c	readComment	296	part001.c	
+0017d5a4	readNumber	84	part001.c	
+0017d5f8	match	80	part001.c	
+0017d648	readCStyleComment	92	part001.c	
+0017d6a4	readCppStyleComment	56	part001.c	
+0017d6dc	addComment	392	part001.c	
+0017d864	decodeString	892	part001.c	Bad escape sequence in string | Empty escape sequence in string
+0017dbe0	recoverFromError	96	part001.c	
+0017dc40	decodeNumber	812	part001.c	' is not a number.
+0017df6c	addErrorAndRecover	56	part001.c	
+0017dfa4	decodeDouble	720	part001.c	Unable to parse token length | ' is not a number.
+0017e274	decodeDouble	300	part001.c	
+0017e3a0	decodeUnicodeCodePoint	308	part001.c	additional six characters expected to parse unicode surrogate pair. | expecting another \u token to begin the second half of a unicode surrogate pair
+0017e4d4	decodeUnicodeEscapeSequence	352	part001.c	Bad unicode escape sequence in string: four digits expected. | Bad unicode escape sequence in string: hexadecimal digit expected.
+0017e634	push_back	212	part001.c	
+0017e708	resize	196	part001.c	
+0017e7cc	getLocationLineAndColumn	136	part001.c	
+0017e854	getLocationLineAndColumn	104	part001.c	
+0017e8bc	snprintf	156	part001.c	Line %d, Column %d
+0017e958	getFormatedErrorMessages	4	part001.c	
+0017e95c	getFormattedErrorMessages	812	part001.c	 for detail.\n
+0017ec88	getStructuredErrors	408	part001.c	
+0017ee20	pushError	244	part001.c	
+0017ef14	pushError	288	part001.c	
+0017f034	good	16	part001.c	
+0017f044	operator>>	300	part001.c	Error from reader: %s | reader error
+0017f170	pop_back	96	part001.c	
+0017f1d0	push_back	124	part001.c	
+0017f24c	__add_back_capacity	428	part001.c	
+0017f3f8	push_back	288	part001.c	
+0017f518	push_front	280	part001.c	
+0017f630	push_back	288	part001.c	
+0017f750	push_front	280	part001.c	
+0017f868	__add_back_capacity	428	part001.c	
+0017fa14	push_back	288	part001.c	
+0017fb34	push_front	280	part001.c	
+0017fc4c	push_back	288	part001.c	
+0017fd6c	push_front	280	part001.c	
+0017fe84	__append	232	part001.c	
+0017ff6c	__erase_to_end	600	part001.c	
+001801c4	__add_back_capacity	1012	part001.c	
+001805b8	operator+=	204	part001.c	
+00180684	__push_back_slow_path<Json::Reader::StructuredError_const&>	356	part001.c	
+001807e8	__split_buffer	116	part001.c	
+0018085c	~__split_buffer	56	part001.c	
+00180894	__destruct_at_end	84	part001.c	
+001808e8	ValueIteratorBase	16	part001.c	
+001808f8	ValueIteratorBase	16	part001.c	
+00180908	deref	12	part001.c	
+00180914	increment	4	part001.c	
+00180918	decrement	56	part001.c	
+00180950	computeDistance	136	part001.c	
+001809d8	isEqual	44	part001.c	
+00180a04	copy	20	part001.c	
+00180a18	key	196	part001.c	
+00180adc	c_str	8	part001.c	
+00180ae4	isStaticString	16	part001.c	
+00180af4	index	8	part001.c	
+00180afc	index	112	part001.c	
+00180b6c	memberName	28	part001.c	
+00180b88	ValueConstIterator	16	part001.c	
+00180b98	ValueConstIterator	16	part001.c	
+00180ba8	operator=	20	part001.c	
+00180bbc	ValueIterator	16	part001.c	
+00180bcc	ValueIterator	16	part001.c	
+00180bdc	ValueIterator	20	part001.c	
+00180bf0	ValueIterator	20	part001.c	
+00180c04	operator=	20	part001.c	
+00180c18	CommentInfo	8	part001.c	
+00180c20	~CommentInfo	16	part001.c	
+00180c30	setComment	212	part001.c	in Json::Value::setComment(): Comments must start with / | in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00180d04	CZString	12	part001.c	
+00180d10	CZString	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00180da8	CZString	180	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00180e5c	~CZString	32	part001.c	
+00180e7c	swap	36	part001.c	
+00180ea0	operator=	36	part001.c	
+00180ec4	operator<	60	part001.c	
+00180f00	operator==	60	part001.c	
+00180f3c	Value	132	part001.c	
+00180fc0	initBasic	40	part001.c	
+00180fe8	Value	36	part001.c	
+0018100c	Value	36	part001.c	
+00181030	Value	32	part001.c	
+00181050	Value	32	part001.c	
+00181070	Value	32	part001.c	
+00181090	Value	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00181128	Value	164	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+001811cc	Value	184	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00181284	Value	36	part001.c	
+001812a8	Value	40	part001.c	
+001812d0	Value	372	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00181444	~Value	156	part001.c	
+001814e0	operator=	36	part001.c	
+00181504	swap	112	part001.c	
+00181574	type	8	part001.c	
+0018157c	compare	64	part001.c	
+001815bc	operator<	320	part001.c	
+001816fc	operator>	16	part001.c	
+0018170c	operator<=	40	part001.c	
+00181734	operator>=	28	part001.c	
+00181750	operator==	472	part001.c	
+00181928	operator!=	28	part001.c	
+00181944	asCString	92	part001.c	in Json::Value::asCString(): requires stringValue
+001819a0	asString	204	part001.c	Type is not convertible to string
+00181a6c	asInt	296	part001.c	LargestInt out of Int range | Value is not convertible to Int. | double out of Int range | LargestUInt out of Int range
+00181b94	isInt	144	part001.c	
+00181c24	asUInt	276	part001.c	LargestInt out of UInt range | Value is not convertible to UInt. | double out of UInt range | LargestUInt out of UInt range
+00181d38	isUInt	120	part001.c	
+00181db0	asInt64	252	part001.c	Value is not convertible to Int64. | double out of Int64 range | LargestUInt out of Int64 range
+00181eac	isInt64	140	part001.c	
+00181f38	asUInt64	244	part001.c	Value is not convertible to UInt64. | double out of UInt64 range | LargestInt out of UInt64 range
+0018202c	isUInt64	132	part001.c	
+001820b0	asLargestInt	4	part001.c	
+001820b4	asLargestUInt	4	part001.c	
+001820b8	asDouble	160	part001.c	Value is not convertible to double.
+00182158	asFloat	164	part001.c	Value is not convertible to float.
+001821fc	asBool	144	part001.c	Value is not convertible to bool.
+0018228c	isConvertibleTo	632	part001.c	
+00182504	isNumeric	68	part001.c	
+00182548	size	108	part001.c	
+001825b4	empty	72	part001.c	
+001825fc	isNull	16	part001.c	
+0018260c	isArray	16	part001.c	
+0018261c	isObject	16	part001.c	
+0018262c	operator!	16	part001.c	
+0018263c	clear	144	part001.c	in Json::Value::clear(): requires complex value
+001826cc	resize	340	part001.c	in Json::Value::resize(): requires arrayValue
+00182820	operator[]	472	part001.c	in Json::Value::operator[](ArrayIndex): requires arrayValue
+001829f8	operator[]	72	part001.c	in Json::Value::operator[](int index): index cannot be negative
+00182a40	operator[]	200	part001.c	in Json::Value::operator[](ArrayIndex)const: requires arrayValue
+00182b08	operator[]	44	part001.c	in Json::Value::operator[](int index) const: index cannot be negative
+00182b34	operator[]	8	part001.c	
+00182b3c	resolveReference	480	part001.c	in Json::Value::resolveReference(): requires objectValue
+00182d1c	get	56	part001.c	
+00182d54	isValidIndex	40	part001.c	
+00182d7c	operator[]	200	part001.c	in Json::Value::operator[](char const*)const: requires objectValue
+00182e44	operator[]	24	part001.c	
+00182e5c	operator[]	20	part001.c	
+00182e70	operator[]	12	part001.c	
+00182e7c	append	160	part001.c	
+00182f1c	get	56	part001.c	
+00182f54	get	72	part001.c	
+00182f9c	removeMember	304	part001.c	in Json::Value::removeMember(): requires objectValue
+001830cc	removeMember	20	part001.c	
+001830e0	isMember	36	part001.c	
+00183104	isMember	52	part001.c	
+00183138	getMemberNames	412	part001.c	in Json::Value::getMemberNames(), value must be objectValue
+001832d4	reserve	244	part001.c	
+001833c8	isBool	16	part001.c	
+001833d8	isIntegral	56	part001.c	
+00183410	isDouble	68	part001.c	
+00183454	isString	16	part001.c	
+00183464	setComment	88	part001.c	
+001834bc	setComment	20	part001.c	
+001834d0	hasComment	32	part001.c	
+001834f0	getComment	36	part001.c	
+00183514	setOffsetStart	8	part001.c	
+0018351c	setOffsetLimit	8	part001.c	
+00183524	getOffsetStart	8	part001.c	
+0018352c	getOffsetLimit	8	part001.c	
+00183534	toStyledString	112	part001.c	
+001835a4	~StyledWriter	88	part001.c	
+001835fc	begin	48	part001.c	
+0018362c	end	48	part001.c	
+0018365c	begin	56	part001.c	
+00183694	end	56	part001.c	
+001836cc	PathArgument	12	part001.c	
+001836d8	PathArgument	20	part001.c	
+001836ec	PathArgument	44	part001.c	
+00183718	PathArgument	60	part001.c	
+00183754	Path	376	part001.c	
+001838cc	makePath	824	part001.c	
+00183c04	addPathInArg	136	part001.c	
+00183c8c	invalidPath	4	part001.c	
+00183c90	resolve	112	part001.c	
+00183d00	resolve	240	part001.c	
+00183df0	make	116	part001.c	
+00183e64	destroy	76	part001.c	
+00183eb0	__destroy<std::pair<Json::Value::CZString_const,Json::Value>>	68	part001.c	
+00183ef4	operator++	60	part001.c	
+00183f30	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	160	part001.c	
+00183fd0	__emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>	192	part001.c	
+00184090	__find_equal<Json::Value::CZString>	496	part001.c	
+00184280	__insert_node_at	84	part001.c	
+001842d4	__find_equal<Json::Value::CZString>	224	part001.c	
+001843b4	__lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	476	part001.c	
+00184590	__erase_unique<Json::Value::CZString>	68	part001.c	
+001845d4	find<Json::Value::CZString>	112	part001.c	
+00184644	erase	72	part001.c	
+0018468c	__lower_bound<Json::Value::CZString>	116	part001.c	
+00184700	__push_back_slow_path<Json::PathArgument_const*>	284	part001.c	
+0018481c	__swap_out_circular_buffer	120	part001.c	
+00184894	__push_back_slow_path<Json::PathArgument>	276	part001.c	
+001849a8	__swap_out_circular_buffer	136	part001.c	
+00184a30	~__split_buffer	56	part001.c	
+00184a68	__push_back_slow_path<Json::PathArgument_const&>	264	part001.c	
+00184b70	valueToString	160	part001.c	
+00184c10	valueToString	132	part001.c	
+00184c94	valueToString	8	part001.c	
+00184c9c	valueToString	136	part001.c	
+00184d24	valueToString	232	part001.c	%.16g | -1e+9999 | 1e+9999
+00184e0c	snprintf	152	part001.c	
+00184ea4	valueToString	32	part001.c	false
+00184ec4	valueToQuotedString	1060	part001.c	
+001852e8	~ostringstream	132	part001.c	
+0018536c	~Writer	4	part001.c	
+00185370	~Writer	4	part001.c	
+00185374	FastWriter	28	part001.c	
+00185390	enableYAMLCompatibility	12	part001.c	
+0018539c	dropNullPlaceholders	12	part001.c	
+001853a8	omitEndingLineFeed	12	part001.c	
+001853b4	write	108	part001.c	
+00185420	writeValue	828	part001.c	false
+0018575c	StyledWriter	60	part001.c	
+00185798	write	152	part001.c	
+00185830	writeCommentBeforeValue	332	part001.c	
+0018597c	writeValue	748	part001.c	false
+00185c68	writeCommentAfterValueOnSameLine	412	part001.c	
+00185e04	pushValue	116	part001.c	
+00185e78	writeArrayValue	552	part001.c	
+001860a0	writeWithIndent	64	part001.c	
+001860e0	indent	248	part001.c	
+001861d8	unindent	40	part001.c	
+00186200	isMultineArray	348	part001.c	
+0018635c	writeIndent	152	part001.c	
+001863f4	normalizeEOL	168	part001.c	
+0018649c	hasCommentForValue	84	part001.c	
+001864f0	StyledStreamWriter	64	part001.c	
+00186530	write	116	part001.c	
+001865a4	writeCommentBeforeValue	220	part001.c	
+00186680	writeValue	788	part001.c	false
+00186994	writeCommentAfterValueOnSameLine	420	part001.c	
+00186b38	pushValue	116	part001.c	
+00186bac	writeArrayValue	596	part001.c	
+00186e00	writeWithIndent	64	part001.c	
+00186e40	indent	40	part001.c	
+00186e68	unindent	56	part001.c	
+00186ea0	isMultineArray	336	part001.c	
+00186ff0	writeIndent	124	part001.c	
+0018706c	normalizeEOL	168	part001.c	
+00187114	hasCommentForValue	84	part001.c	
+00187168	operator<<	184	part001.c	
+00187220	~StyledStreamWriter	64	part001.c	
+00187260	~FastWriter	36	part001.c	
+00187284	~FastWriter	64	part001.c	
+001872c4	~StyledWriter	36	part001.c	
+001872e8	~ostringstream	140	part001.c	
+00187374	~ostringstream	140	part001.c	
+00187400	~ostringstream	148	part001.c	
+00187494	__android_log_dev_available	104	part001.c	
+001874fc	__android_log_cache_available	152	part001.c	
+00187594	__android_log_close	220	part001.c	
+00187670	__write_to_log_init	468	part001.c	stderr
+00187844	___android_log_write	20	part001.c	
+00187858	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+00187a34	snprintf	164	part001.c	
+00187ad8	___android_log_vprint	124	part001.c	
+00187b54	__android_log_print	188	part001.c	
+00187c10	__android_log_buf_print	204	part001.c	
+00187cdc	__android_log_assert	104	part001.c	
+00187d44	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+00187e4c	__android_log_buf_assert	80	part001.c	
+00187e9c	___android_log_bwrite	108	part001.c	
+00187f08	___android_log_stats_bwrite	108	part001.c	
+00187f74	___android_log_security_bwrite	108	part001.c	
+00187fe0	___android_log_btwrite	124	part001.c	
+0018805c	___android_log_bswrite	156	part001.c	
+001880f8	___android_log_security_bswrite	156	part001.c	
+00188194	android_set_log_transport	200	part001.c	
+0018825c	__write_to_log_null	64	part001.c	
+0018829c	__write_to_log_daemon	748	part001.c	
+00188588	android_get_log_transport	124	part001.c	
+00188604	check_log_uid_permissions	268	part001.c	
+00188710	__android_log_config_read	80	part001.c	
+00188760	__android_log_add_transport	204	part001.c	
+0018882c	__android_log_config_read_close	124	part001.c	
+001888a8	__android_log_config_write	200	part001.c	
+00188970	__android_log_add_transport	204	part001.c	
+00188a3c	__android_log_config_write_close	132	part001.c	
+00188ac0	__android_log_lock	12	part001.c	
+00188acc	__android_log_trylock	12	part001.c	
+00188ad8	__android_log_unlock	12	part001.c	
+00188ae4	stderrAvailable	28	part001.c	
+00188b00	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+00188c7c	stderrClose	76	part001.c	
+00188cc8	stderrWrite	480	part001.c	
+00188ea8	android_log_shouldPrintLine	104	part001.c	
+00188f10	android_log_format_new	88	part001.c	
+00188f68	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+00189024	android_log_setPrintFormat	224	part001.c	
+00189104	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+00189458	android_log_addFilterRule	408	part001.c	
+001895f0	android_log_addFilterString	188	part001.c	
+001896ac	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+0018981c	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00189b58	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+0018a82c	utf8_character_length	172	part001.c	
+0018a8d8	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0018b84c	convertPrintable	488	part001.c	
+0018ba34	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0018bb38	readSeconds	168	part001.c	
+0018bbe0	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0018be3c	find	128	part001.c	
+0018bebc	find	92	part001.c	
+0018bf18	find	92	part001.c	
+0018bf74	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0018c318	EventTagMap	84	part001.c	
+0018c36c	~EventTagMap	148	part001.c	
+0018c400	android_closeEventTagMap	44	part001.c	
+0018c42c	android_lookupEventTag_len	100	part001.c	
+0018c490	__getEventTag	304	part001.c	getEventTag id=%u
+0018c5c0	android_lookupEventFormat_len	100	part001.c	
+0018c624	android_lookupEventTag	96	part001.c	
+0018c684	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0018ca5c	endOfTag	100	part001.c	_.-@,
+0018cac0	~MapString	64	part001.c	
+0018cb00	MapString	92	part001.c	
+0018cb5c	MapString	112	part001.c	
+0018cbcc	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0018d06c	clear	84	part001.c	
+0018d0c0	__deallocate_node	80	part001.c	
+0018d110	clear	84	part001.c	
+0018d164	__deallocate_node	80	part001.c	
+0018d1b4	clear	84	part001.c	
+0018d208	__deallocate_node	60	part001.c	
+0018d244	~__hash_table	60	part001.c	
+0018d280	~__hash_table	60	part001.c	
+0018d2bc	~__hash_table	60	part001.c	
+0018d2f8	find<unsigned_int>	180	part001.c	
+0018d3ac	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0018d5d8	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+0018d648	rehash	228	part001.c	
+0018d72c	__rehash	368	part001.c	
+0018d89c	find<std::pair<MapString,MapString>>	336	part001.c	
+0018d9ec	operator()	536	part001.c	
+0018dc04	__hash_len_0_to_16	260	part001.c	
+0018dd08	__hash_len_17_to_32	184	part001.c	
+0018ddc0	__hash_len_33_to_64	192	part001.c	
+0018de80	operator==	112	part001.c	
+0018def0	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+0018e180	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+0018e1f0	rehash	228	part001.c	
+0018e2d4	__rehash	480	part001.c	
+0018e4b4	find<MapString>	308	part001.c	
+0018e5e8	remove	308	part001.c	
+0018e71c	reset	68	part001.c	
+0018e760	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+0018e9f8	rehash	228	part001.c	
+0018eadc	__rehash	440	part001.c	
+0018ec94	find<unsigned_int>	180	part001.c	
+0018ed48	find<std::pair<MapString,MapString>>	336	part001.c	
+0018ee98	find<MapString>	308	part001.c	
+0018efcc	__android_log_is_loggable_len	64	part001.c	
+0018f00c	__android_log_level	1040	part001.c	persist.log.tag.
+0018f41c	__android_log_is_loggable	108	part001.c	
+0018f488	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0018f570	refresh_cache	224	part001.c	
+0018f650	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0018f750	evaluate_persist_ro	24	part001.c	
+0018f768	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0018f85c	evaluate_security	44	part001.c	
+0018f888	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0018fa68	refresh_cache_property	88	part001.c	
+0018fac0	check_flag	132	part001.c	
+0018fb44	__android_logger_valid_buffer_size	200	part001.c	
+0018fc0c	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0018febc	evaluate_property_get_size	56	part001.c	
+0018fef4	property_get_size_from_cache	132	part001.c	
+0018ff78	android_log_id_to_name	36	part001.c	
+0018ff9c	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0019003c	pmsgAvailable	60	part001.c	/dev/pmsg0
+00190078	pmsgVersion	8	part001.c	
+00190080	pmsgClose	32	part001.c	
+001900a0	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+001904c0	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00190520	__android_log_pmsg_file_read	1968	part001.c	0123456789
+00190cd0	get_best_effective_uid	444	part001.c	
+00190e8c	pmsgAvailable	108	part001.c	/dev/pmsg0
+00190ef8	pmsgOpen	140	part001.c	/dev/pmsg0
+00190f84	pmsgClose	40	part001.c	
+00190fac	pmsgWrite	520	part001.c	
+001911b4	__android_log_pmsg_file_write	704	part001.c	
+00191474	logdAvailable	100	part001.c	/dev/socket/logdw
+001914d8	logdVersion	60	part001.c	
+00191514	logdClose	36	part001.c	
+00191538	logdRead	364	part001.c	
+001916a4	logdPoll	156	part001.c	
+00191740	logdClear	96	part001.c	clear %d
+001917a0	logdSetSize	132	part001.c	setLogSize %d %zu
+00191824	logdGetSize	120	part001.c	getLogSize %d
+0019189c	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+00191914	logdGetPrune	16	part001.c	getPruneList
+00191924	logdSetPrune	204	part001.c	setPruneList 
+001919f0	logdGetStats	256	part001.c	getStatistics |  pid=%u
+00191af0	__send_log_msg	20	part001.c	
+00191b04	send_log_msg	536	part001.c	
+00191d1c	socket_local_client	272	part001.c	/dev/socket/
+00191e2c	check_log_success	68	part001.c	success
+00191e70	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+00192250	caught_signal	4	part001.c	
+00192254	logdAvailable	108	part001.c	/dev/socket/logdw
+001922c0	logdOpen	376	part001.c	/dev/socket/logdw
+00192438	logdClose	40	part001.c	
+00192460	logdWrite	948	part001.c	liblog
+00192814	getInterfaceDescriptor	12	part001.c	
+00192820	asInterface	196	part001.c	
+001928e4	BpPreferencesAppInfoInquirer	144	part001.c	
+00192974	operator=	116	part001.c	
+001929e8	~unique_ptr	32	part001.c	
+00192a08	setDefaultImpl	80	part001.c	
+00192a58	getDefaultImpl	12	part001.c	
+00192a64	IPreferencesAppInfoInquirer	60	part001.c	
+00192aa0	~IPreferencesAppInfoInquirer	8	part001.c	
+00192aa8	~IPreferencesAppInfoInquirer	4	part001.c	
+00192aac	~IPreferencesAppInfoInquirer	4	part001.c	
+00192ab0	~IPreferencesAppInfoInquirer	4	part001.c	
+00192ab4	~IPreferencesAppInfoInquirer	4	part001.c	
+00192ab8	onAsBinder	8	part001.c	
+00192ac0	getFullPackageInfo	8	part001.c	
+00192ac8	registerPackageInfoListener	8	part001.c	
+00192ad0	unregisterPackageInfoListener	8	part001.c	
+00192ad8	BpPreferencesAppInfoInquirer	144	part001.c	
+00192b68	getFullPackageInfo	340	part001.c	
+00192cbc	registerPackageInfoListener	500	part001.c	
+00192eb0	unregisterPackageInfoListener	360	part001.c	
+00193018	onTransact	540	part001.c	
+00193234	readStrongBinder<oculus::internal::IPreferencesAppInfoListener>	192	part001.c	
+001932f4	onTransact	8	part001.c	
+001932fc	~IPreferencesAppInfoInquirerDefault	48	part001.c	
+0019332c	~IPreferencesAppInfoInquirerDefault	56	part001.c	
+00193364	~IPreferencesAppInfoInquirerDefault	60	part001.c	
+001933a0	~IPreferencesAppInfoInquirerDefault	68	part001.c	
+001933e4	onAsBinder	8	part001.c	
+001933ec	~BpPreferencesAppInfoInquirer	64	part001.c	
+0019342c	~BpPreferencesAppInfoInquirer	36	part001.c	
+00193450	~BpPreferencesAppInfoInquirer	8	part001.c	
+00193458	~BpPreferencesAppInfoInquirer	40	part001.c	
+00193480	~BpPreferencesAppInfoInquirer	16	part001.c	
+00193490	~BpPreferencesAppInfoInquirer	48	part001.c	
+001934c0	onAsBinder	8	part001.c	
+001934c8	getInterfaceDescriptor	12	part001.c	
+001934d4	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesAppInfoInquirer
+00193570	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesAppInfoInquirer
+0019360c	operator=	100	part001.c	
+00193670	_GLOBAL__sub_I_IPreferencesAppInfoInquirer.cpp	100	part001.c	
+001936d4	getInterfaceDescriptor	12	part001.c	
+001936e0	asInterface	196	part001.c	
+001937a4	operator=	116	part001.c	
+00193818	BpPreferencesAppInfoListener	144	part001.c	
+001938a8	operator=	116	part001.c	
+0019391c	setDefaultImpl	80	part001.c	
+0019396c	getDefaultImpl	12	part001.c	
+00193978	IPreferencesAppInfoListener	60	part001.c	
+001939b4	~IPreferencesAppInfoListener	8	part001.c	
+001939bc	~IPreferencesAppInfoListener	4	part001.c	
+001939c0	~IPreferencesAppInfoListener	4	part001.c	
+001939c4	~IPreferencesAppInfoListener	4	part001.c	
+001939c8	~IPreferencesAppInfoListener	4	part001.c	
+001939cc	onAsBinder	8	part001.c	
+001939d4	onSchema	8	part001.c	
+001939dc	deleteUserData	8	part001.c	
+001939e4	currentUser	8	part001.c	
+001939ec	BpPreferencesAppInfoListener	144	part001.c	
+00193a7c	onSchema	324	part001.c	
+00193bc0	deleteUserData	324	part001.c	
+00193d04	currentUser	324	part001.c	
+00193e48	onTransact	440	part001.c	
+00194000	onTransact	8	part001.c	
+00194008	~IPreferencesAppInfoListenerDefault	48	part001.c	
+00194038	~IPreferencesAppInfoListenerDefault	56	part001.c	
+00194070	~IPreferencesAppInfoListenerDefault	60	part001.c	
+001940ac	~IPreferencesAppInfoListenerDefault	68	part001.c	
+001940f0	~BpPreferencesAppInfoListener	64	part001.c	
+00194130	~BpPreferencesAppInfoListener	36	part001.c	
+00194154	~BpPreferencesAppInfoListener	8	part001.c	
+0019415c	~BpPreferencesAppInfoListener	40	part001.c	
+00194184	~BpPreferencesAppInfoListener	16	part001.c	
+00194194	~BpPreferencesAppInfoListener	48	part001.c	
+001941c4	_GLOBAL__sub_I_IPreferencesAppInfoListener.cpp	100	part001.c	
+00194228	getInterfaceDescriptor	12	part001.c	
+00194234	asInterface	196	part001.c	
+001942f8	operator=	116	part001.c	
+0019436c	BpPreferencesService	144	part001.c	
+001943fc	operator=	116	part001.c	
+00194470	setDefaultImpl	80	part001.c	
+001944c0	getDefaultImpl	12	part001.c	
+001944cc	IPreferencesService	60	part001.c	
+00194508	~IPreferencesService	8	part001.c	
+00194510	~IPreferencesService	4	part001.c	
+00194514	~IPreferencesService	4	part001.c	
+00194518	~IPreferencesService	4	part001.c	
+0019451c	~IPreferencesService	4	part001.c	
+00194520	onAsBinder	8	part001.c	
+00194528	setInteger	8	part001.c	
+00194530	setDouble	8	part001.c	
+00194538	setString	8	part001.c	
+00194540	setLong	8	part001.c	
+00194548	setBoolean	8	part001.c	
+00194550	setFloat	8	part001.c	
+00194558	getInteger	8	part001.c	
+00194560	getDouble	8	part001.c	
+00194568	getString	8	part001.c	
+00194570	getLong	8	part001.c	
+00194578	getBoolean	8	part001.c	
+00194580	getFloat	8	part001.c	
+00194588	setIntegerCurrent	8	part001.c	
+00194590	setDoubleCurrent	8	part001.c	
+00194598	setStringCurrent	8	part001.c	
+001945a0	setLongCurrent	8	part001.c	
+001945a8	setBooleanCurrent	8	part001.c	
+001945b0	setFloatCurrent	8	part001.c	
+001945b8	getIntegerCurrent	8	part001.c	
+001945c0	getDoubleCurrent	8	part001.c	
+001945c8	getStringCurrent	8	part001.c	
+001945d0	getLongCurrent	8	part001.c	
+001945d8	getBooleanCurrent	8	part001.c	
+001945e0	getFloatCurrent	8	part001.c	
+001945e8	getType	8	part001.c	
+001945f0	setIntegerUser	8	part001.c	
+001945f8	setDoubleUser	8	part001.c	
+00194600	setStringUser	8	part001.c	
+00194608	setLongUser	8	part001.c	
+00194610	setBooleanUser	8	part001.c	
+00194618	setFloatUser	8	part001.c	
+00194620	getIntegerUser	8	part001.c	
+00194628	getDoubleUser	8	part001.c	
+00194630	getStringUser	8	part001.c	
+00194638	getLongUser	8	part001.c	
+00194640	getBooleanUser	8	part001.c	
+00194648	getFloatUser	8	part001.c	
+00194650	reset	8	part001.c	
+00194658	registerListener	8	part001.c	
+00194660	unregisterListener	8	part001.c	
+00194668	BpPreferencesService	144	part001.c	
+001946f8	setInteger	404	part001.c	
+0019488c	setDouble	404	part001.c	
+00194a20	setString	404	part001.c	
+00194bb4	setLong	404	part001.c	
+00194d48	setBoolean	404	part001.c	
+00194edc	setFloat	404	part001.c	
+00195070	getInteger	396	part001.c	
+001951fc	getDouble	396	part001.c	
+00195388	getString	396	part001.c	
+00195514	getLong	396	part001.c	
+001956a0	getBoolean	396	part001.c	
+0019582c	getFloat	396	part001.c	
+001959b8	setIntegerCurrent	404	part001.c	
+00195b4c	setDoubleCurrent	404	part001.c	
+00195ce0	setStringCurrent	404	part001.c	
+00195e74	setLongCurrent	404	part001.c	
+00196008	setBooleanCurrent	404	part001.c	
+0019619c	setFloatCurrent	404	part001.c	
+00196330	getIntegerCurrent	396	part001.c	
+001964bc	getDoubleCurrent	396	part001.c	
+00196648	getStringCurrent	396	part001.c	
+001967d4	getLongCurrent	396	part001.c	
+00196960	getBooleanCurrent	396	part001.c	
+00196aec	getFloatCurrent	396	part001.c	
+00196c78	getType	396	part001.c	
+00196e04	setIntegerUser	432	part001.c	
+00196fb4	setDoubleUser	440	part001.c	
+0019716c	setStringUser	432	part001.c	
+0019731c	setLongUser	432	part001.c	
+001974cc	setBooleanUser	432	part001.c	
+0019767c	setFloatUser	440	part001.c	
+00197834	getIntegerUser	424	part001.c	
+001979dc	getDoubleUser	424	part001.c	
+00197b84	getStringUser	424	part001.c	
+00197d2c	getLongUser	424	part001.c	
+00197ed4	getBooleanUser	424	part001.c	
+0019807c	getFloatUser	424	part001.c	
+00198224	reset	368	part001.c	
+00198394	registerListener	544	part001.c	
+001985b4	unregisterListener	480	part001.c	
+00198794	onTransact	4352	part001.c	
+00199894	readStrongBinder<oculus::internal::IPreferencesListener>	192	part001.c	
+00199954	onTransact	8	part001.c	
+0019995c	~IPreferencesServiceDefault	48	part001.c	
+0019998c	~IPreferencesServiceDefault	56	part001.c	
+001999c4	~IPreferencesServiceDefault	60	part001.c	
+00199a00	~IPreferencesServiceDefault	68	part001.c	
+00199a44	~BpPreferencesService	64	part001.c	
+00199a84	~BpPreferencesService	36	part001.c	
+00199aa8	~BpPreferencesService	8	part001.c	
+00199ab0	~BpPreferencesService	40	part001.c	
+00199ad8	~BpPreferencesService	16	part001.c	
+00199ae8	~BpPreferencesService	48	part001.c	
+00199b18	operator=	100	part001.c	
+00199b7c	_GLOBAL__sub_I_IPreferencesService.cpp	100	part001.c	
+00199be0	getInterfaceDescriptor	12	part001.c	
+00199bec	asInterface	196	part001.c	
+00199cb0	operator=	116	part001.c	
+00199d24	BpPreferencesListener	144	part001.c	
+00199db4	operator=	116	part001.c	
+00199e28	setDefaultImpl	80	part001.c	
+00199e78	getDefaultImpl	12	part001.c	
+00199e84	IPreferencesListener	60	part001.c	
+00199ec0	~IPreferencesListener	8	part001.c	
+00199ec8	~IPreferencesListener	4	part001.c	
+00199ecc	~IPreferencesListener	4	part001.c	
+00199ed0	~IPreferencesListener	4	part001.c	
+00199ed4	~IPreferencesListener	4	part001.c	
+00199ed8	onAsBinder	8	part001.c	
+00199ee0	onChanged	8	part001.c	
+00199ee8	BpPreferencesListener	144	part001.c	
+00199f78	onChanged	324	part001.c	
+0019a0bc	onTransact	276	part001.c	
+0019a1d0	onTransact	8	part001.c	
+0019a1d8	~IPreferencesListenerDefault	48	part001.c	
+0019a208	~IPreferencesListenerDefault	56	part001.c	
+0019a240	~IPreferencesListenerDefault	60	part001.c	
+0019a27c	~IPreferencesListenerDefault	68	part001.c	
+0019a2c0	~BpPreferencesListener	64	part001.c	
+0019a300	~BpPreferencesListener	36	part001.c	
+0019a324	~BpPreferencesListener	8	part001.c	
+0019a32c	~BpPreferencesListener	40	part001.c	
+0019a354	~BpPreferencesListener	16	part001.c	
+0019a364	~BpPreferencesListener	48	part001.c	
+0019a394	onAsBinder	8	part001.c	
+0019a39c	getInterfaceDescriptor	12	part001.c	
+0019a3a8	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesListener
+0019a444	queryLocalInterface	156	part001.c	oculus.internal.IPreferencesListener
+0019a4e0	_GLOBAL__sub_I_IPreferencesListener.cpp	100	part001.c	
+0019a544	__cmptf2	212	part001.c	
+0019a618	__getf2	212	part001.c	
+0019a6ec	__unordtf2	72	part001.c	
+0019a734	__floatditf	116	part001.c	
+0019a7a8	__multf3	1248	part001.c	
+0019ac90	FUN_0019ac90	20	part001.c	

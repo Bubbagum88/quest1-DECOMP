@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455910912"
+    android:versionName="50.0.0.199.453"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.bodyapiservice"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="23"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_HEAD_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_INPUT_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.USE_RESERVED_CORE"/>
+    <uses-feature
+        android:name="oculus.software.eye_tracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.EYE_TRACKING"/>
+    <uses-feature
+        android:name="oculus.software.face_tracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.FACE_TRACKING"/>
+    <application
+        android:allowBackup="false"
+        android:multiArch="true">
+        <meta-data
+            android:name="com.oculus.reserved_core.enabled"
+            android:value="true"/>
+        <service
+            android:name="com.oculus.bodyapiservice.BodyApiService"
+            android:exported="true"
+            android:process="com.oculus.bodyapiservice">
+            <meta-data
+                android:name="com.oculus.RuntimeForegroundService"
+                android:value="true"/>
+        </service>
+        <activity
+            android:name="com.oculus.bodyapiservice.MainActivity"
+            android:exported="true"
+            android:process="com.oculus.bodyapiservice"
+            android:launchMode="singleTask"
+            android:singleUser="true"/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.199.453.5025c7980ad9 2023_03_12_22_21"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455910912"/>
+        <service
+            android:name="com.oculus.eyetrackingservice.EyeTrackingService"
+            android:exported="true"
+            android:process="com.oculus.eyetrackingservice">
+            <meta-data
+                android:name="com.oculus.RuntimeForegroundService"
+                android:value="true"/>
+        </service>
+    </application>
+</manifest>

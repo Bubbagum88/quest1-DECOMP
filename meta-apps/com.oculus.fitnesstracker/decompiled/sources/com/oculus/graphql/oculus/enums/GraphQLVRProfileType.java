@@ -1,0 +1,16 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLVRProfileType {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    OCULUS,
+    FACEBOOK,
+    FOLLOWERS,
+    FOLLOWING;
+
+    public static GraphQLVRProfileType fromString(String str) {
+        return (GraphQLVRProfileType) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

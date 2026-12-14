@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    package="com.oculus.nux.ota"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_SECURE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <permission
+        android:name="com.oculus.nux.ota.permission.SEND_INTENTS"
+        android:protectionLevel="preinstalled|signature"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <protected-broadcast android:name="com.oculus.nux.ota.NUX_OTA_DOWNLOAD_HIGH_PRI_APPS"/>
+    <protected-broadcast android:name="com.oculus.nux.ota.NUX_OTA_PROGRESS_UPDATE"/>
+    <application
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:directBootAware="true"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory"
+        android:usesNonSdkApi="true">
+        <meta-data
+            android:name="oculus_preferences_nuxota"
+            android:resource="@raw/preferences_store_schema"/>
+        <receiver
+            android:name="com.oculus.nux.ota.NuxOtaBootReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.nux.ota.NuxOtaService"
+            android:exported="true"
+            android:singleUser="true"/>
+        <service
+            android:name="com.oculus.nux.ota.NuxOtaIntentService"
+            android:permission="com.oculus.nux.ota.permission.SEND_INTENTS"
+            android:exported="true"
+            android:singleUser="true"/>
+    </application>
+</manifest>

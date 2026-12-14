@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455910949"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.shellenv"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="true"
+        android:version="1"/>
+    <uses-feature android:glEsVersion="0x30001"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-feature
+        android:name="com.oculus.feature.RENDER_MODEL"
+        android:required="true"/>
+    <uses-permission android:name="com.oculus.permission.RENDER_MODEL"/>
+    <uses-feature
+        android:name="oculus.software.touch_controller_pro"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.TOUCH_CONTROLLER_PRO"/>
+    <uses-feature
+        android:name="oculus.software.trackedkeyboard"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.TRACKED_KEYBOARD"/>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <uses-feature
+        android:name="oculus.software.face_tracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.FACE_TRACKING"/>
+    <uses-feature
+        android:name="oculus.software.eye_tracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.EYE_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_HEAD_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_INPUT_TRACKING"/>
+    <uses-permission android:name="com.oculus.presence.permissions.COWATCHING"/>
+    <uses-permission android:name="com.oculus.presence.permissions.DESTINATION_SESSION"/>
+    <uses-permission android:name="com.oculus.permission.BIND_PRESENCE_SERVICE"/>
+    <uses-permission android:name="com.oculus.horizon.LINKED_ACCOUNTS_READ_PERMISSION"/>
+    <uses-permission android:name="com.oculus.vrshell.OVERLAY_HOST"/>
+    <uses-permission android:name="com.oculus.permission.ALWAYS_CAPTURE_MIC_AUDIO_INPUT"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <application
+        android:label="ShellEnv"
+        android:hasCode="true"
+        android:allowBackup="false"
+        android:requestLegacyExternalStorage="true">
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="com.oculus.supportedDevices"
+            android:value="all"/>
+        <meta-data
+            android:name="com.oculus.shellenv.supports_per_user_connections"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.clay.data_version"
+            android:value="1029"/>
+        <activity
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:label="shellenv"
+            android:name="com.oculus.shellenv.ShellEnvActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="layoutDirection|density|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|locale"
+            android:resizeableActivity="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="shellenv"/>
+            <intent-filter android:priority="3">
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.oculus.shellenv.SHELL_ENV_CMD"/>
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="oculus_preferences_shellenv"
+            android:resource="@raw/shellenv_preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.handtracking.version"
+            android:value="v2.0"/>
+        <meta-data
+            android:name="com.oculus.presence.fbpermission.HOME"
+            android:value=""/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.198.257.5025c7980ad9 2023_03_12_22_44"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455910949"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

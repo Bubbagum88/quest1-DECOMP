@@ -1,0 +1,480 @@
+address	name	size	chunk	strings_referenced
+0010724a	FUN_0010724a	1	part001.c	
+0010dbdc	_start	8	part001.c	
+0010dbe4	_start_main	72	part001.c	
+0010dc2c	ConnectionManager	120	part001.c	
+0010dca4	FUN_0010dca4	116	part001.c	
+0010dd18	getNamesForUids	152	part001.c	VrFocus | No access to the PackageManager, package names unavailable for now...
+0010ddb0	initPackageManager	408	part001.c	package_native | Couldn't get native PackageManager service | Failed to cast binder to IPackageManagerNative | VrFocus
+0010df48	checkPermission	156	part001.c	VrFocus | Failed to initialize PermissionController
+0010dfe4	initPermissionController	408	part001.c	permission | Couldn't get PermissionController service | Failed to cast binder to IPermissionController | VrFocus
+0010e17c	onImmersiveAppChanged	148	part001.c	
+0010e210	initVrFocusHelper	408	part001.c	vrfocushelper | Couldn't get VrFocusHelper service | Failed to cast binder to IVrFocusHelper | VrFocus
+0010e3a8	onTopActivityChanged	148	part001.c	
+0010e43c	registerCallbacks	76	part001.c	
+0010e488	FUN_0010e488	144	part001.c	
+0010e518	connectToSystemServer	228	part001.c	VrFocus | Connecting to system_server process... | Connection success!
+0010e5fc	initActivityManager	516	part001.c	activity | VrFocus | Couldn't get ActivityManagerService | Failed to cast binder to IActivityManager
+0010e800	checkInterface	176	part001.c	
+0010e8b0	FUN_0010e8b0	100	part001.c	
+0010e914	operator=	116	part001.c	
+0010e988	operator=	116	part001.c	
+0010e9fc	operator=	100	part001.c	
+0010ea60	initProcessObserver	568	part001.c	VrFocus | Can't init process observer without ActivityManager!
+0010ec98	ProcessObserverWrapper	268	part001.c	
+0010eda4	initWindowLayoutObserver	508	part001.c	OculusWindowManager | VrFocus | Couldn' get OculusWindowManager service | Failed to cast binder to IOculusWindowManager
+0010efa0	WindowLayoutObserverWrapper	120	part001.c	
+0010f018	binderDied	8	part001.c	
+0010f020	~DeathNotifier	8	part001.c	
+0010f028	~DeathNotifier	40	part001.c	
+0010f050	~DeathNotifier	20	part001.c	
+0010f064	~DeathNotifier	48	part001.c	
+0010f094	~IVrFocusHelper	4	part001.c	
+0010f098	FUN_0010f098	8	part001.c	
+0010f0a0	getInterfaceDescriptor	4	part001.c	
+0010f0a4	queryLocalInterface	156	part001.c	android.app.IProcessObserver
+0010f140	queryLocalInterface	156	part001.c	android.app.IProcessObserver
+0010f1dc	getInterfaceDescriptor	8	part001.c	
+0010f1e4	~ProcessObserverWrapper	44	part001.c	
+0010f210	~ProcessObserverWrapper	52	part001.c	
+0010f244	onForegroundActivitiesChanged	56	part001.c	
+0010f27c	onForegroundServicesChanged	164	part001.c	
+0010f320	onProcessDied	4	part001.c	
+0010f324	~ProcessObserverWrapper	48	part001.c	
+0010f354	~ProcessObserverWrapper	8	part001.c	
+0010f35c	~ProcessObserverWrapper	56	part001.c	
+0010f394	~ProcessObserverWrapper	16	part001.c	
+0010f3a4	~ProcessObserverWrapper	544	part001.c	
+0010f5c4	FUN_0010f5c4	116	part001.c	
+0010f638	__throw_bad_optional_access	12	part001.c	
+0010f644	getInterfaceDescriptor	4	part001.c	
+0010f648	queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
+0010f6e4	queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
+0010f780	getInterfaceDescriptor	8	part001.c	
+0010f788	~WindowLayoutObserverWrapper	44	part001.c	
+0010f7b4	~WindowLayoutObserverWrapper	52	part001.c	
+0010f7e8	onFocusedWindowChanged	52	part001.c	
+0010f81c	~WindowLayoutObserverWrapper	48	part001.c	
+0010f84c	~WindowLayoutObserverWrapper	8	part001.c	
+0010f854	~WindowLayoutObserverWrapper	56	part001.c	
+0010f88c	~WindowLayoutObserverWrapper	16	part001.c	
+0010f89c	~WindowLayoutObserverWrapper	136	part001.c	
+0010f924	FUN_0010f924	108	part001.c	
+0010f990	__value_func	104	part001.c	
+0010f9f8	swap	352	part001.c	
+0010fb58	string<decltype(nullptr)>	152	part001.c	
+0010fbf0	set	100	part001.c	
+0010fc54	~set	8	part001.c	
+0010fc5c	~map	8	part001.c	
+0010fc64	~vector	4	part001.c	
+0010fc68	FocusPolicy	144	part001.c	
+0010fcf8	onNewWindowFocus	196	part001.c	
+0010fdbc	onClientForegroundActivityChanged	124	part001.c	
+0010fe38	onClientForegroundPanelAppChanged	124	part001.c	
+0010feb4	pruneCache	172	part001.c	
+0010ff60	computeFocusState	1564	part001.c	
+0011057c	getClientSet	160	part001.c	VrFocus | Failed to read UID for PID %d, focus allowlist may fail
+0011061c	isPermissiveFocus	72	part001.c	ro.debuggable | debug.ovr.vrfocus.permissive
+00110664	tryAddingFocusClient	1152	part001.c	
+00110ae4	setAppState	792	part001.c	com.oculus.vrshell
+00110dfc	setShellAsImmersiveApp	360	part001.c	com.oculus.shellenv
+00110f64	operator=	120	part001.c	
+00110fdc	getImmersiveApp	376	part001.c	com.oculus.shellenv | com.oculus.vrshell
+00111154	getTopActivity	520	part001.c	com.oculus.shellenv
+0011135c	getForegroundApps	304	part001.c	
+0011148c	dump	2736	part001.c	 = Window Focus =\n |   Process: %s UID: %d, PID: %d\n | \n = Top Activity =\n |   %s\n | \n = Foreground Activity = \n | \n = Foreground Panel App = \n | \n = Clients currently rendering = \n | \n = Primary Client = \n |  Clients rendering as overlays\n | \n = All Clients = \n |     Background Access: |  None |     Current Focus: | \n = Other = \n | false |   Permissive: %s\n
+00111f3c	dumpJson	2188	part001.c	windowFocus | topActivityPackage | foregroundActivities | foregroundPanelApps | primaryClient | overlayClients | allClients
+001127c8	toJson	700	part001.c	process | package | backgroundAccess | currentFocus
+00112a84	~FocusPolicy	272	part001.c	
+00112b94	~FocusPolicy	36	part001.c	
+00112bb8	setStateChangedCallback	8	part001.c	
+00112bc0	FUN_00112bc0	80	part001.c	
+00112c10	FUN_00112c10	72	part001.c	
+00112c58	insert<std::__tree_const_iterator<OVR::OS::FocusType,std::__tree_node<OVR::OS::FocusType,void*>*,long>>	160	part001.c	
+00112cf8	FUN_00112cf8	160	part001.c	
+00112d98	FUN_00112d98	296	part001.c	
+00112ec0	FUN_00112ec0	84	part001.c	
+00112f14	FUN_00112f14	96	part001.c	
+00112f74	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0011310c	FUN_0011310c	64	part001.c	
+0011314c	FUN_0011314c	120	part001.c	
+001131c4	__assign_from<std::__optional_move_assign_base<oculus::internal::ImmersiveApp,false>>	144	part001.c	
+00113254	operator=	144	part001.c	
+001132e4	~__vector_base	56	part001.c	
+0011331c	clear	84	part001.c	
+00113370	FUN_00113370	164	part001.c	
+00113414	FUN_00113414	728	part001.c	
+001136ec	FUN_001136ec	292	part001.c	
+00113810	FUN_00113810	172	part001.c	
+001138bc	FUN_001138bc	204	part001.c	
+00113988	FUN_00113988	296	part001.c	
+00113ab0	FUN_00113ab0	96	part001.c	
+00113b10	reset	68	part001.c	
+00113b54	FUN_00113b54	168	part001.c	
+00113bfc	FUN_00113bfc	124	part001.c	
+00113c78	FUN_00113c78	80	part001.c	
+00113cc8	FUN_00113cc8	108	part001.c	
+00113d34	__remove_node_pointer	132	part001.c	
+00113db8	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+0011416c	FUN_0011416c	104	part001.c	
+001141d4	FUN_001141d4	84	part001.c	
+00114228	FUN_00114228	392	part001.c	
+001143b0	~__split_buffer	88	part001.c	
+00114408	FUN_00114408	108	part001.c	
+00114474	FUN_00114474	200	part001.c	
+0011453c	FUN_0011453c	152	part001.c	
+001145d4	FUN_001145d4	124	part001.c	
+00114650	FUN_00114650	164	part001.c	
+001146f4	FUN_001146f4	380	part001.c	
+00114870	FUN_00114870	104	part001.c	
+001148d8	__node_insert_multi	120	part001.c	
+00114950	FUN_00114950	148	part001.c	
+001149e4	FUN_001149e4	240	part001.c	
+00114ad4	FUN_00114ad4	268	part001.c	
+00114be0	operator=	76	part001.c	
+00114c2c	FUN_00114c2c	256	part001.c	
+00114d2c	__swap_out_circular_buffer	152	part001.c	
+00114dc4	~__split_buffer	80	part001.c	
+00114e14	_GLOBAL__sub_I_FocusPolicy.cpp	784	part001.c	com.oculus.vrshell | com.oculus.shellenv | com.oculus.guardian | com.oculus.systemdriver | com.oculus.mrservice | /system/bin/mrsystemservice | com.oculus.permission.ACCESS_BACKGROUND_HEAD_TRACKING | com.oculus.permission.ACCESS_BACKGROUND_INPUT_TRACKING | com.oculus.permission.ACCESS_OVERLAY_RENDERING | HeadTracking | InputTracking | Visibility
+00115124	VrFocusService	588	part001.c	
+00115370	getClientFocusStatus	224	part001.c	
+00115450	setAppState	208	part001.c	
+00115520	notifyTopActivityListeners	616	part001.c	
+00115788	getImmersiveApp	288	part001.c	
+001158a8	getTopActivity	164	part001.c	
+0011594c	getForegroundApps	184	part001.c	
+00115a04	registerVrFocusListener	768	part001.c	VrFocus | entry for pid %d already exists
+00115d04	unregisterVrFocusListener	364	part001.c	VrFocus | can't find specified pid: %d
+00115e70	registerVrTopActivityListener	692	part001.c	VrFocus | entry for pid %d already exists
+00116124	unregisterVrTopActivityListener	256	part001.c	VrFocus | can't find specified pid: %d
+00116224	notifyListeners	480	part001.c	
+00116404	printDumpHelp	72	part001.c	Usage: \n |   dumpsys vrfocus [-a] Prints human readable state\n |   dumpsys vrfocus json Prints state in json format\n
+0011644c	dump	1508	part001.c	Error: unexpected number of arguments.\n | Error: unexpected argument: %s\n | listeners | types | focusPolicy | === VrFocusService ===\n | \n=== Clients ===\n |  Type: %d Num: %d PIDs:\n |   %d\n | \n=== Current State ===\n
+00116a30	dump	8	part001.c	
+00116a38	removeListenersForBinder	360	part001.c	
+00116ba0	binderDied	8	part001.c	
+00116ba8	onAsBinder	8	part001.c	
+00116bb0	getInterfaceDescriptor	4	part001.c	
+00116bb4	queryLocalInterface	156	part001.c	
+00116c50	queryLocalInterface	156	part001.c	
+00116cec	getInterfaceDescriptor	8	part001.c	
+00116cf4	~VrFocusService	44	part001.c	
+00116d20	~VrFocusService	52	part001.c	
+00116d54	~VrFocusService	48	part001.c	
+00116d84	~VrFocusService	8	part001.c	
+00116d8c	~VrFocusService	56	part001.c	
+00116dc4	~VrFocusService	16	part001.c	
+00116dd4	FUN_00116dd4	220	part001.c	
+00116eb0	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<int,android::sp<oculus::internal::IVrFocusListener>>,std::__tree_node<std::__value_type<int,android::sp<oculus::internal::IVrFocusListener>>,void*>*,long>>>	160	part001.c	
+00116f50	FUN_00116f50	144	part001.c	
+00116fe0	FUN_00116fe0	108	part001.c	
+0011704c	FUN_0011704c	92	part001.c	
+001170a8	~VrFocusService	180	part001.c	
+0011715c	FUN_0011715c	76	part001.c	
+001171a8	FUN_001171a8	84	part001.c	
+001171fc	~Writer	4	part001.c	
+00117200	~__func	4	part001.c	
+00117204	__clone	56	part001.c	
+0011723c	__clone	24	part001.c	
+00117254	operator()	8	part001.c	
+0011725c	__clone	56	part001.c	
+00117294	__clone	24	part001.c	
+001172ac	operator()	104	part001.c	
+00117314	__clone	56	part001.c	
+0011734c	__clone	24	part001.c	
+00117364	operator()	104	part001.c	
+001173cc	__clone	56	part001.c	
+00117404	__clone	24	part001.c	
+0011741c	operator()	108	part001.c	
+00117488	~__vector_base	112	part001.c	
+001174f8	FUN_001174f8	412	part001.c	
+00117694	FUN_00117694	108	part001.c	
+00117700	FUN_00117700	68	part001.c	
+00117744	~__vector_base	108	part001.c	
+001177b0	__vdeallocate	104	part001.c	
+00117818	FUN_00117818	228	part001.c	
+001178fc	FUN_001178fc	112	part001.c	
+0011796c	FUN_0011796c	168	part001.c	
+00117a14	FUN_00117a14	124	part001.c	
+00117a90	FUN_00117a90	120	part001.c	
+00117b08	FUN_00117b08	76	part001.c	
+00117b54	FUN_00117b54	116	part001.c	
+00117bc8	FUN_00117bc8	96	part001.c	
+00117c28	FUN_00117c28	68	part001.c	
+00117c6c	_GLOBAL__sub_I_VrFocusService.cpp	124	part001.c	com.oculus.permission.READ_FOCUS_STATE | android.permission.DUMP
+00117ce8	main	276	part001.c	vrfocus
+00117dfc	pair<char_const*,android::sp<OVR::OS::VrFocusService>&,false>	104	part001.c	
+00117e64	FUN_00117e64	96	part001.c	
+00117ec4	ServiceHost	308	part001.c	VrFocus | Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
+00117ff8	startThreadPool	116	part001.c	
+0011806c	~ConnectionManager	368	part001.c	
+001181dc	FUN_001181dc	60	part001.c	
+00118218	FUN_00118218	80	part001.c	
+00118268	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+001182d4	FUN_001182d4	624	part001.c	
+00118544	FUN_00118544	128	part001.c	
+001185c4	FUN_001185c4	228	part001.c	
+001186a8	operator()	536	part001.c	
+001188c0	__hash_len_0_to_16	260	part001.c	
+001189c4	__hash_len_17_to_32	184	part001.c	
+00118a7c	__hash_len_33_to_64	192	part001.c	
+00118b3c	operator()	112	part001.c	
+00118bac	compare	80	part001.c	
+00118bfc	FUN_00118bfc	468	part001.c	
+00118dd0	getInterfaceDescriptor	12	part001.c	
+00118ddc	asInterface	196	part001.c	
+00118ea0	BpActivityManager	144	part001.c	
+00118f30	~unique_ptr	32	part001.c	
+00118f50	registerProcessObserver	480	part001.c	
+00119130	unregisterProcessObserver	480	part001.c	
+00119310	hasForegroundPanelService	424	part001.c	
+001194b8	onAsBinder	8	part001.c	
+001194c0	~BpActivityManager	64	part001.c	
+00119500	~BpActivityManager	36	part001.c	
+00119524	~BpActivityManager	8	part001.c	
+0011952c	~BpActivityManager	40	part001.c	
+00119554	~BpActivityManager	16	part001.c	
+00119564	~BpActivityManager	48	part001.c	
+00119594	_GLOBAL__sub_I_IActivityManager.cpp	100	part001.c	
+001195f8	getInterfaceDescriptor	12	part001.c	
+00119604	IProcessObserver	60	part001.c	
+00119640	~IProcessObserver	8	part001.c	
+00119648	onTransact	508	part001.c	
+00119844	onTransact	8	part001.c	
+0011984c	_GLOBAL__sub_I_IProcessObserver.cpp	100	part001.c	
+001198b0	setComment	212	part001.c	in Json::Value::setComment(): Comments must start with / | in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00119984	CZString	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00119a1c	CZString	180	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00119ad0	Value	132	part001.c	
+00119b54	Value	36	part001.c	
+00119b78	Value	184	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00119c30	Value	372	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00119da4	~Value	156	part001.c	
+00119e40	operator=	36	part001.c	
+00119e64	swap	112	part001.c	
+00119ed4	type	8	part001.c	
+00119edc	asCString	92	part001.c	in Json::Value::asCString(): requires stringValue
+00119f38	asInt64	252	part001.c	Value is not convertible to Int64. | double out of Int64 range | LargestUInt out of Int64 range
+0011a034	isInt64	140	part001.c	
+0011a0c0	asUInt64	244	part001.c	Value is not convertible to UInt64. | double out of UInt64 range | LargestInt out of UInt64 range
+0011a1b4	isUInt64	132	part001.c	
+0011a238	asLargestInt	4	part001.c	
+0011a23c	asLargestUInt	4	part001.c	
+0011a240	asDouble	160	part001.c	Value is not convertible to double.
+0011a2e0	asBool	144	part001.c	Value is not convertible to bool.
+0011a370	size	108	part001.c	
+0011a3dc	isArray	16	part001.c	
+0011a3ec	isObject	16	part001.c	
+0011a3fc	operator[]	472	part001.c	in Json::Value::operator[](ArrayIndex): requires arrayValue
+0011a5d4	operator[]	200	part001.c	in Json::Value::operator[](ArrayIndex)const: requires arrayValue
+0011a69c	operator[]	44	part001.c	in Json::Value::operator[](int index) const: index cannot be negative
+0011a6c8	operator[]	8	part001.c	
+0011a6d0	resolveReference	480	part001.c	in Json::Value::resolveReference(): requires objectValue
+0011a8b0	operator[]	200	part001.c	in Json::Value::operator[](char const*)const: requires objectValue
+0011a978	operator[]	20	part001.c	
+0011a98c	append	160	part001.c	
+0011aa2c	getMemberNames	412	part001.c	in Json::Value::getMemberNames(), value must be objectValue
+0011abc8	FUN_0011abc8	244	part001.c	
+0011acbc	hasComment	32	part001.c	
+0011acdc	getComment	36	part001.c	
+0011ad00	toStyledString	112	part001.c	
+0011ad70	~StyledWriter	88	part001.c	
+0011adc8	FUN_0011adc8	76	part001.c	
+0011ae14	__destroy<std::pair<Json::Value::CZString_const,Json::Value>>	68	part001.c	
+0011ae58	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	160	part001.c	
+0011aef8	FUN_0011aef8	192	part001.c	
+0011afb8	FUN_0011afb8	496	part001.c	
+0011b1a8	FUN_0011b1a8	224	part001.c	
+0011b288	FUN_0011b288	112	part001.c	
+0011b2f8	FUN_0011b2f8	116	part001.c	
+0011b36c	__split_buffer	116	part001.c	
+0011b3e0	~__split_buffer	56	part001.c	
+0011b418	__destruct_at_end	84	part001.c	
+0011b46c	FUN_0011b46c	352	part001.c	
+0011b5cc	valueToString	160	part001.c	
+0011b66c	valueToString	232	part001.c	%.16g | -1e+9999 | 1e+9999
+0011b754	snprintf	152	part001.c	
+0011b7ec	valueToQuotedString	1060	part001.c	
+0011bc10	~ostringstream	132	part001.c	
+0011bc94	StyledWriter	60	part001.c	
+0011bcd0	write	152	part001.c	
+0011bd68	writeCommentBeforeValue	332	part001.c	
+0011beb4	writeValue	748	part001.c	false
+0011c1a0	writeCommentAfterValueOnSameLine	412	part001.c	
+0011c33c	pushValue	116	part001.c	
+0011c3b0	writeArrayValue	552	part001.c	
+0011c5d8	writeWithIndent	64	part001.c	
+0011c618	indent	248	part001.c	
+0011c710	unindent	40	part001.c	
+0011c738	isMultineArray	348	part001.c	
+0011c894	writeIndent	152	part001.c	
+0011c92c	normalizeEOL	168	part001.c	
+0011c9d4	~StyledWriter	36	part001.c	
+0011c9f8	~ostringstream	140	part001.c	
+0011ca84	~ostringstream	140	part001.c	
+0011cb10	~ostringstream	148	part001.c	
+0011cba4	~stringbuf	64	part001.c	
+0011cbe4	~stringbuf	72	part001.c	
+0011cc2c	seekoff	244	part001.c	
+0011cd20	seekpos	20	part001.c	
+0011cd34	underflow	80	part001.c	
+0011cd84	pbackfail	112	part001.c	
+0011cdf4	overflow	384	part001.c	
+0011cf74	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0011d0a4	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0011d234	str	312	part001.c	
+0011d36c	FUN_0011d36c	336	part001.c	
+0011d4bc	__android_log_cache_available	152	part001.c	
+0011d554	__android_log_close	220	part001.c	
+0011d630	__write_to_log_init	468	part001.c	stderr
+0011d804	___android_log_write	20	part001.c	
+0011d818	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+0011d9f4	snprintf	164	part001.c	
+0011da98	___android_log_vprint	124	part001.c	
+0011db14	__android_log_print	188	part001.c	
+0011dbd0	__android_log_buf_print	204	part001.c	
+0011dc9c	__android_log_assert	104	part001.c	
+0011dd04	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+0011de0c	__android_log_buf_assert	80	part001.c	
+0011de5c	___android_log_bwrite	108	part001.c	
+0011dec8	___android_log_btwrite	124	part001.c	
+0011df44	___android_log_bswrite	156	part001.c	
+0011dfe0	___android_log_security_bswrite	156	part001.c	
+0011e07c	__write_to_log_daemon	748	part001.c	
+0011e368	check_log_uid_permissions	268	part001.c	
+0011e474	__android_log_config_write	200	part001.c	
+0011e53c	__android_log_add_transport	204	part001.c	
+0011e608	__android_log_config_write_close	132	part001.c	
+0011e68c	__android_log_lock	12	part001.c	
+0011e698	__android_log_trylock	12	part001.c	
+0011e6a4	__android_log_unlock	12	part001.c	
+0011e6b0	stderrAvailable	28	part001.c	
+0011e6cc	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+0011e848	stderrClose	76	part001.c	
+0011e894	stderrWrite	480	part001.c	
+0011ea74	android_log_shouldPrintLine	104	part001.c	
+0011eadc	android_log_format_new	88	part001.c	
+0011eb34	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+0011ebf0	android_log_setPrintFormat	224	part001.c	
+0011ecd0	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+0011f024	android_log_addFilterRule	408	part001.c	
+0011f1bc	android_log_addFilterString	188	part001.c	
+0011f278	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+0011f3e8	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+0011f724	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+001203f8	FUN_001203f8	172	part001.c	
+001204a4	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+00121418	convertPrintable	488	part001.c	
+00121600	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+00121704	readSeconds	168	part001.c	
+001217ac	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+00121a08	find	128	part001.c	
+00121a88	find	92	part001.c	
+00121ae4	find	92	part001.c	
+00121b40	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+00121ee4	EventTagMap	84	part001.c	
+00121f38	~EventTagMap	148	part001.c	
+00121fcc	android_closeEventTagMap	44	part001.c	
+00121ff8	android_lookupEventTag_len	100	part001.c	
+0012205c	__getEventTag	304	part001.c	getEventTag id=%u
+0012218c	android_lookupEventFormat_len	100	part001.c	
+001221f0	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+001225c8	endOfTag	100	part001.c	_.-@,
+0012262c	~MapString	64	part001.c	
+0012266c	MapString	92	part001.c	
+001226c8	MapString	112	part001.c	
+00122738	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+00122bd8	FUN_00122bd8	84	part001.c	
+00122c2c	FUN_00122c2c	80	part001.c	
+00122c7c	FUN_00122c7c	84	part001.c	
+00122cd0	FUN_00122cd0	80	part001.c	
+00122d20	FUN_00122d20	84	part001.c	
+00122d74	FUN_00122d74	60	part001.c	
+00122db0	FUN_00122db0	60	part001.c	
+00122dec	FUN_00122dec	60	part001.c	
+00122e28	FUN_00122e28	60	part001.c	
+00122e64	FUN_00122e64	180	part001.c	
+00122f18	FUN_00122f18	556	part001.c	
+00123144	FUN_00123144	112	part001.c	
+001231b4	FUN_001231b4	228	part001.c	
+00123298	FUN_00123298	368	part001.c	
+00123408	FUN_00123408	336	part001.c	
+00123558	operator==	112	part001.c	
+001235c8	FUN_001235c8	656	part001.c	
+00123858	FUN_00123858	112	part001.c	
+001238c8	FUN_001238c8	228	part001.c	
+001239ac	FUN_001239ac	480	part001.c	
+00123b8c	FUN_00123b8c	308	part001.c	
+00123cc0	FUN_00123cc0	308	part001.c	
+00123df4	reset	68	part001.c	
+00123e38	FUN_00123e38	664	part001.c	
+001240d0	FUN_001240d0	228	part001.c	
+001241b4	FUN_001241b4	440	part001.c	
+0012436c	FUN_0012436c	336	part001.c	
+001244bc	FUN_001244bc	308	part001.c	
+001245f0	__android_log_is_loggable_len	64	part001.c	
+00124630	__android_log_level	1040	part001.c	persist.log.tag.
+00124a40	__android_log_is_loggable	108	part001.c	
+00124aac	__android_log_is_debuggable	232	part001.c	ro.debuggable
+00124b94	refresh_cache	224	part001.c	
+00124c74	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+00124d74	evaluate_persist_ro	24	part001.c	
+00124d8c	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+00124e80	evaluate_security	44	part001.c	
+00124eac	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0012508c	refresh_cache_property	88	part001.c	
+001250e4	check_flag	132	part001.c	
+00125168	__android_logger_valid_buffer_size	200	part001.c	
+00125230	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+001254e0	evaluate_property_get_size	56	part001.c	
+00125518	property_get_size_from_cache	132	part001.c	
+0012559c	android_log_id_to_name	36	part001.c	
+001255c0	android_name_to_log_id	160	part001.c	radio | tracking | audio
+00125660	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00125a80	__android_log_pmsg_file_read	1968	part001.c	0123456789
+00126230	get_best_effective_uid	444	part001.c	
+001263ec	pmsgAvailable	108	part001.c	/dev/pmsg0
+00126458	pmsgOpen	140	part001.c	/dev/pmsg0
+001264e4	pmsgClose	40	part001.c	
+0012650c	pmsgWrite	520	part001.c	
+00126714	__android_log_pmsg_file_write	704	part001.c	
+001269d4	__send_log_msg	20	part001.c	
+001269e8	send_log_msg	536	part001.c	
+00126c00	socket_local_client	272	part001.c	/dev/socket/
+00126d10	logdAvailable	108	part001.c	/dev/socket/logdw
+00126d7c	logdOpen	376	part001.c	/dev/socket/logdw
+00126ef4	logdClose	40	part001.c	
+00126f1c	logdWrite	948	part001.c	liblog
+001272d0	getInterfaceDescriptor	12	part001.c	
+001272dc	asInterface	196	part001.c	
+001273a0	BpOculusWindowManager	144	part001.c	
+00127430	registerWindowLayoutObserver	500	part001.c	
+00127624	unregisterWindowLayoutObserver	480	part001.c	
+00127804	registerSystemKeyEventHandler	500	part001.c	
+001279f8	unregisterSystemKeyEventHandler	500	part001.c	
+00127bec	~BpOculusWindowManager	64	part001.c	
+00127c2c	~BpOculusWindowManager	36	part001.c	
+00127c50	~BpOculusWindowManager	8	part001.c	
+00127c58	~BpOculusWindowManager	40	part001.c	
+00127c80	~BpOculusWindowManager	16	part001.c	
+00127c90	~BpOculusWindowManager	48	part001.c	
+00127cc0	_GLOBAL__sub_I_IOculusWindowManager.cpp	100	part001.c	
+00127d24	_GLOBAL__sub_I_ISystemKeyEventHandler.cpp	100	part001.c	
+00127d88	getInterfaceDescriptor	12	part001.c	
+00127d94	asInterface	196	part001.c	
+00127e58	BpVrFocusHelper	144	part001.c	
+00127ee8	onFocusChanged	324	part001.c	
+0012802c	onTopActivityChanged	324	part001.c	
+00128170	onImmersiveAppChanged	324	part001.c	
+001282b4	~BpVrFocusHelper	64	part001.c	
+001282f4	~BpVrFocusHelper	36	part001.c	
+00128318	~BpVrFocusHelper	8	part001.c	
+00128320	~BpVrFocusHelper	40	part001.c	
+00128348	~BpVrFocusHelper	16	part001.c	
+00128358	~BpVrFocusHelper	48	part001.c	
+00128388	_GLOBAL__sub_I_IVrFocusHelper.cpp	100	part001.c	
+001283ec	getInterfaceDescriptor	12	part001.c	
+001283f8	onTransact	348	part001.c	
+00128554	onTransact	8	part001.c	
+0012855c	_GLOBAL__sub_I_IWindowLayoutObserver.cpp	100	part001.c	
+001285c0	FUN_001285c0	20	part001.c	

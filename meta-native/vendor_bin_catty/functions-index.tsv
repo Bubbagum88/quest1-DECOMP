@@ -1,0 +1,20 @@
+address	name	size	chunk	strings_referenced
+00103194	_start	8	part001.c	
+0010319c	_start_main	72	part001.c	
+001031e4	~map	8	part001.c	
+001031ec	main	1360	part001.c	ERROR: select failed with error %i\n | Unable to get catty service interface\n | Unknown pipe '%s'\n | \nUsage: %s [-p <pipe>]\n |  p:  Selects the device to interact with. |      Current choices: |    %s\n | Unable to get register Printer. Err: %s\n
+0010373c	FUN_0010373c	80	part001.c	
+0010378c	FUN_0010378c	268	part001.c	
+00103898	isRemote	8	part001.c	
+001038a0	~CattyCliCallback	8	part001.c	
+001038a8	~CattyCliCallback	40	part001.c	
+001038d0	postLogLine	52	part001.c	
+00103904	~CattyCliCallback	20	part001.c	
+00103918	~CattyCliCallback	48	part001.c	
+00103948	FUN_00103948	172	part001.c	
+001039f4	FUN_001039f4	728	part001.c	
+00103ccc	FUN_00103ccc	84	part001.c	
+00103d20	FUN_00103d20	292	part001.c	
+00103e44	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00103fdc	_GLOBAL__sub_I_cattycli.cpp	188	part001.c	
+001040a0	FUN_001040a0	20	part001.c	

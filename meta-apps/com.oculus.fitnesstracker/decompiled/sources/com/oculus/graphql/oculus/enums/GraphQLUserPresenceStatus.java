@@ -1,0 +1,14 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLUserPresenceStatus {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    ONLINE,
+    OFFLINE;
+
+    public static GraphQLUserPresenceStatus fromString(String str) {
+        return (GraphQLUserPresenceStatus) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

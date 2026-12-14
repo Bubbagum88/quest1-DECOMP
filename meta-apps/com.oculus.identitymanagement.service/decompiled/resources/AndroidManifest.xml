@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="454883565"
+    android:versionName="50.0.0.162.106"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.identitymanagement.service"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="25"
+        android:targetSdkVersion="25"/>
+    <uses-permission android:name="com.oculus.identitymanagement.capabilities.CAPABILITY_UPDATED"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <permission
+        android:name="com.oculus.identitymanagement.capabilities.CAPABILITY_UPDATED"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        android:protectionLevel="signatureOrSystem"/>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <application
+        android:allowBackup="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="oculus_preferences_ims_prefs"
+            android:resource="@raw/imsservice_preferences_store_schema"/>
+        <meta-data
+            android:name="oculus_preferences_ims_local_account_mode_prefs"
+            android:resource="@raw/ims_local_account_mode_prefs"/>
+        <meta-data
+            android:name="oculus_preferences_ims_salsa_prefs"
+            android:resource="@raw/ims_salsa_prefs"/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <receiver
+            android:name="com.oculus.identitymanagement.service.receiver.IdentityManagementServiceReceiver"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="com.oculus.horizon.ACCESS_TOKEN_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.identitymanagement.service.receiver.MVanServiceReceiver"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="com.oculus.horizon.ACCESS_TOKEN_CHANGED"/>
+                <action android:name="com.oculus.intent.action.MOUNT_STATE_CHANGED"/>
+                <action android:name="com.oculus.identitymanagement.intent.action.UPLOAD_SCREENTIME_TEST"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.identitymanagement.service.receiver.CapabilitiesServiceReceiver"
+            android:permission="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"
+            android:enabled="true">
+            <meta-data
+                android:name="com.oculus.vrnotifications.datanotifications"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="com.oculus.horizon.ACCESS_TOKEN_CHANGED"/>
+                <action android:name="com.oculus.vrnotifications.intent.action.SILENT_PAYLOAD"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.identitymanagement.service.receiver.OnBootServiceReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/>
+                <action android:name="com.oculus.identitymanagement.common.salsa.SALSA_TEST"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.identitymanagement.service.job.IdentityManagementJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service
+            android:name="com.oculus.identitymanagement.service.IdentityManagementService"
+            android:exported="true"/>
+        <provider
+            android:name="com.oculus.identitymanagement.capabilities.contentprovider.CapabilitiesProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:authorities="com.oculus.identitymanagement.capabilities.contentprovider"/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.162.106.2324ec274ea6 2023_03_09_16_23"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="454883565"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

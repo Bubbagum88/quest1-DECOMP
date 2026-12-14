@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="internalOnly"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.facebook.spatial_persistence_service"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_TRACKING_ENV"/>
+    <uses-permission android:name="com.oculus.permission.COLOCATION_API_WRITE_MAP"/>
+    <uses-permission android:name="com.oculus.permission.COLOCATION_API_READ_MAP"/>
+    <uses-permission android:name="com.oculus.permission.COLOCATION_API_GET_MAP_UUID"/>
+    <uses-permission android:name="com.oculus.permission.IMPORT_EXPORT_IOT_MAP_DATA"/>
+    <uses-permission android:name="com.oculus.permission.USE_ANCHOR_API"/>
+    <uses-permission android:name="com.oculus.appsafety.READ_PACKAGE_INTEGRITY_PROVIDER"/>
+    <uses-permission android:name="com.oculus.permission.CONNECT_TO_DUMPSYSPROXY"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.permission.ACCESS_BACKGROUND_HEAD_TRACKING"/>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+    </queries>
+    <application
+        android:persistent="false"
+        android:exported="true"
+        android:allowBackup="false"
+        android:multiArch="true"
+        android:usesCleartextTraffic="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <service android:name="com.facebook.spatial_persistence_service.AnchorPersistenceService">
+            <meta-data
+                android:name="com.oculus.RuntimeForegroundService"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.facebook.spatial_persistence_service.AnchorPersistenceDurableService"
+            android:exported="true"
+            android:process="com.facebook.spatial_persistence_service">
+            <meta-data
+                android:name="com.oculus.persistent_service"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.facebook.spatial_persistence_service.AnchorPersistenceDumpService"
+            android:exported="true"
+            android:singleUser="false"
+            android:directBootAware="true">
+            <meta-data
+                android:name="com.oculus.persistent_service"
+                android:value="true"/>
+        </service>
+        <receiver
+            android:name="com.facebook.spatial_persistence_service.AnchorPersistenceBroadcastReceiver"
+            android:enabled="true"
+            android:process="com.facebook.spatial_persistence_service">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.facebook.spatial_persistence_service.AnchorPersistenceServiceSweeper"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_sps"
+            android:resource="@raw/sps_preference_store_schema"/>
+    </application>
+</manifest>

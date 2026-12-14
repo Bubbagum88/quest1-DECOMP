@@ -1,0 +1,43 @@
+package okhttp3;
+
+import java.net.InetSocketAddress;
+import java.net.Proxy;
+
+/* loaded from: classes.dex */
+public final class Route {
+    public final Address address;
+    public final InetSocketAddress inetSocketAddress;
+    public final Proxy proxy;
+
+    public Route(Address address, Proxy proxy, InetSocketAddress inetSocketAddress) {
+        if (address == null) {
+            throw new NullPointerException("address == null");
+        }
+        if (proxy == null) {
+            throw new NullPointerException("proxy == null");
+        }
+        if (inetSocketAddress != null) {
+            this.address = address;
+            this.proxy = proxy;
+            this.inetSocketAddress = inetSocketAddress;
+            return;
+        }
+        throw new NullPointerException("inetSocketAddress == null");
+    }
+
+    public boolean equals(Object obj) {
+        if (!(obj instanceof Route)) {
+            return false;
+        }
+        Route route = (Route) obj;
+        return this.address.equals(route.address) && this.proxy.equals(route.proxy) && this.inetSocketAddress.equals(route.inetSocketAddress);
+    }
+
+    public int hashCode() {
+        return ((((527 + this.address.hashCode()) * 31) + this.proxy.hashCode()) * 31) + this.inetSocketAddress.hashCode();
+    }
+
+    public String toString() {
+        return "Route{" + this.inetSocketAddress + "}";
+    }
+}

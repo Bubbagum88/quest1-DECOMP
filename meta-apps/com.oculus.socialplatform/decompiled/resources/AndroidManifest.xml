@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="365000824"
+    android:versionName="155.0.0.11.119"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.socialplatform"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"
+        android:maxSdkVersion="29"/>
+    <permission
+        android:name="com.oculus.socialplatform.permission.OVR_PLATFORM_BROADCAST"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.socialplatform.permission.OVR_PLATFORM_BROADCAST"/>
+    <uses-permission android:name="com.oculus.presence.permissions.HYPERSPACE_CALL"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.CONNECT_TO_DUMPSYSPROXY"/>
+    <permission
+        android:name="com.oculus.messenger.permission.ACCESS"
+        android:protectionLevel="signature"/>
+    <uses-permission android:name="com.oculus.permission.PLAY_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.RECORD_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="com.oculus.permission.PRIORITY_CAPTURE_MIC_AUDIO_INPUT"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.socialplatform.permissions.START_PARTY_SERVICE"/>
+    <permission
+        android:name="com.oculus.socialplatform.permissions.START_PARTY_SERVICE"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"/>
+    <uses-permission android:name="com.oculus.vrshell.VrNotificationServicePermission"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="com.oculus.horizon.auth"/>
+    <uses-permission android:name="com.oculus.permission.READ_FOCUS_STATE"/>
+    <uses-permission android:name="com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS"/>
+    <uses-permission android:name="com.oculus.permission.BIND_PRESENCE_SERVICE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <application
+        android:label="SocialPlatform"
+        android:name="com.oculus.socialplatform.app.SocialPlatformApplication"
+        android:debuggable="false"
+        android:exported="true"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:directBootAware="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.google.android.ALLOW_PHISHING_DETECTION"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.build_rule"
+            android:value="socialplatform64_xzso_arm64_release_fbsign"/>
+        <meta-data
+            android:name="com.facebook.package_type"
+            android:value="release"/>
+        <meta-data
+            android:name="com.facebook.build_time"
+            android:value="1670883321000L"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.branch"
+            android:value="master"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.revision"
+            android:value="MASTER"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="428341338"/>
+        <meta-data
+            android:name="com.oculus.socialplatform.fbpermission.PARTIES_API_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.dependency.required_build_version"
+            android:value="4906816.29100.400"/>
+        <meta-data
+            android:name="oculus_preferences_socialplatform_app"
+            android:resource="@raw/socialplatform_app_preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_META"
+            android:value=""/>
+        <service
+            android:name="com.oculus.socialplatform.dumpsys.SocialPlatformDumpService"
+            android:exported="false"/>
+        <service
+            android:name="com.facebook.secure.packagefinder.PackageFinderService"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.messenger.service.MessengerService"
+            android:permission="com.oculus.messenger.permission.ACCESS"
+            android:exported="true"/>
+        <provider
+            android:name="com.oculus.messenger.service.MessengerServiceProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.messenger.service.provider"/>
+        <provider
+            android:name="com.oculus.socialplatform.accounts.provider.MessengerVrAccountsContentProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.messengervraccounts"/>
+        <service android:name="com.oculus.socialplatform.dumpservice.SocialPlatformDumpService"/>
+        <service
+            android:name="com.oculus.socialplatform.partyservice.PartyService"
+            android:permission="com.oculus.socialplatform.permissions.START_PARTY_SERVICE"
+            android:exported="true"
+            android:foregroundServiceType="microphone"/>
+        <meta-data
+            android:name="com.oculus.presence.fbpermission.RTGQL"
+            android:value=""/>
+        <receiver
+            android:name="com.oculus.socialplatform.partyservice.BootCompletedReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false"/>
+        <provider
+            android:name="com.oculus.socialplatform.provider.PartiesApiProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.partiesapi"/>
+        <receiver
+            android:name="com.oculus.socialplatform.receivers.SilentNotificationsReceiver"
+            android:permission="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"
+            android:exported="true">
+            <meta-data
+                android:name="com.oculus.vrnotifications.datanotifications"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrnotifications.intent.action.SILENT_PAYLOAD"/>
+                <action android:name="com.oculus.presence.intent.action.CURRENT_USER_PARTY_LEAVE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.socialplatform.receivers.PartyNotifActionsReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.socialplatform.parties.intent.action.TRAVEL_BUTTON_CLICK"/>
+                <action android:name="com.oculus.socialplatform.parties.intent.action.PARTY_INVITE_ACCEPT_CLICK"/>
+                <action android:name="com.oculus.socialplatform.parties.intent.action.PARTY_TRY_BEFORE_YOU_BUY_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="com.oculus.use_restricted_memory"
+            android:value="true"/>
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_FACEBOOK"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.SYNC_ACCOUNTS"
+            android:value=""/>
+        <service
+            android:icon="@drawable/anytime_bar_icon_messenger"
+            android:name="com.oculus.panelapp.messenger.MessengerTabletPanelService"
+            android:process=":MessengerTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/messenger_tablet_panel_app_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.messenger.dump.MessengerTabletDumpService"
+            android:process=":MessengerTablet"/>
+        <service
+            android:name="com.oculus.panelapp.messenger.dump.CommunicatorTabletDumpService"
+            android:process=":CommunicatorTablet"/>
+        <service
+            android:name="com.oculus.panelapp.messenger.dump.OculusMessengerTabletDumpService"
+            android:process=":ChatsTablet"/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.messenger.OculusMessengerTabletPanelService"
+            android:process=":ChatsTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/messenger_tablet_panel_app_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.messenger.CommunicatorTabletPanelService"
+            android:process=":CommunicatorTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/messenger_tablet_panel_app_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <activity android:name="com.oculus.panelapp.messenger.PermissionsActivity"/>
+        <meta-data
+            android:name="oculus_preferences_messenger"
+            android:resource="@raw/messenger_preferences_store_schema"/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.messengercall.MessengerCallTabletPanelService"
+            android:process=":MessengerCallTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.messengercall.MessengerCallTabletDumpService"
+            android:process=":MessengerCallTablet"/>
+        <receiver
+            android:name="com.oculus.panelapp.messengercall.receivers.IncomingCallNotificationReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.panelapp.messengercall.INCOMING_CALL_RESPONSE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.panelapp.messengercall.receivers.IncomingMessengerCallReceiver"
+            android:permission="com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.facebook.hyperspace.notification.INCOMING_CALL"/>
+            </intent-filter>
+        </receiver>
+        <service android:name="com.oculus.panelapp.messengercall.service.MessengerCallNotificationService"/>
+        <receiver
+            android:name="com.oculus.panelapp.messengercall.receivers.MessengerCallStateEventReceiver"
+            android:permission="com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.facebook.hyperspace.notification.CALL_CONNECTED"/>
+                <action android:name="com.facebook.hyperspace.notification.CALL_DROPPED"/>
+                <action android:name="com.facebook.hyperspace.notification.PARTICIPANT_JOINED"/>
+                <action android:name="com.facebook.hyperspace.notification.PARTICIPANT_LEFT"/>
+                <action android:name="com.facebook.hyperspace.notification.NEW_E2EE_DEVICES"/>
+                <action android:name="com.facebook.hyperspace.notification.OUTGOING_CALL_RING"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.panelapp.oculuscommunicatorcall.OculusCommunicatorCallTabletPanelService"
+            android:process=":OculusCommunicatorCallTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <meta-data
+            android:name="com.oculus.socialplatform.fbpermission.FRIEND_LIST_CONTENT_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.presence.fbpermission.GROUPING"
+            android:value=""/>
+        <service
+            android:name="com.oculus.panelapp.parties.PartiesTabletDumpService"
+            android:process=":PartiesTablet"/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.parties.PartiesTabletPanelService"
+            android:process=":PartiesTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="oculus_preferences_parties_tablet"
+                android:resource="@raw/preferences_store_schema"/>
+        </service>
+        <receiver
+            android:name="com.oculus.panelapp.parties.notifications.ConcurrencyNotificationReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.panelapp.parties.intent.actions.CAME_ONLINE_PARTY_NOTIF_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.FRIEND_LIST_CONTENT_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.people.BlendedPeopleTabletPanelService"
+            android:process=":BlendedPeopleTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/people_tablet_panel_app_layers"/>
+        </service>
+        <meta-data
+            android:name="oculus_preferences_people_panelapp"
+            android:resource="@raw/people_panelapp_preferences_store_schema"/>
+        <receiver
+            android:name="com.oculus.panelapp.people.notifications.SocialNotificationsReceiver"
+            android:permission="com.oculus.panelapp.people.permission.SOCIAL_REQUEST_ACTION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.panelapp.people.intent.actions.SOCIAL_NOTIF_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.panelapp.people.notifications.PeopleNotificationsReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.panelapp.people.intent.actions.PEOPLE_TRY_BEFORE_YOU_BUY_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.panelapp.socialandroidbackpanel.SocialAndroidBackPanelService"
+            android:process=":SocialAndroidBackPanel">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.panelapp.socialandroidbackpanel.SocialAndroidBackPanelDumpService"
+            android:process=":SocialAndroidBackPanel"/>
+        <receiver
+            android:name="com.oculus.panelapp.socialandroidbackpanel.notifications.receivers.RequestToJoinNotifActionsReceiver"
+            android:permission="com.oculus.horizon.receivers.permission.REQUEST_TO_JOIN_ACTION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrnotifications.intent.actions.REQUEST_TO_JOIN_ACTION_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_social_android_back_panel"
+            android:resource="@raw/social_android_back_panel_preferences_store_schema"/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.socialparties.SocialPartiesTabletPanelService"
+            android:process=":SocialPartiesTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/social_parties_tablet_panel_app_layers"/>
+        </service>
+        <meta-data
+            android:name="com.oculus.socialplatform.fbpermission.MESSENGER_VR_ACCOUNTS_CONTENT_PROVIDER_WRITE_ONLY"
+            android:value=""/>
+        <service
+            android:icon="@drawable/people_app_icon"
+            android:name="com.oculus.panelapp.socialreauth.SocialReauthTabletPanelService"
+            android:process=":SocialReauthTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/social_reauth_tablet_panel_app_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <meta-data
+            android:name="oculus_preferences_social_reauth"
+            android:resource="@raw/social_reauth_preferences_store_schema"/>
+        <service
+            android:name="com.oculus.panelapp.socialsettings.SocialSettingsTabletPanelService"
+            android:process=":SocialSettingsTablet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/social_settings_tablet_panel_app_layers"/>
+        </service>
+        <meta-data
+            android:name="oculus_preferences_social_settings"
+            android:resource="@raw/social_reauth_preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.auth.receiver.AuthBroadcastReceiver"
+            android:permission="com.oculus.horizon.auth">
+            <intent-filter>
+                <action android:name="com.oculus.auth.BROADCAST_LOGIN"/>
+                <action android:name="com.oculus.auth.BROADCAST_LOGOUT"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.auth.receiver.LoginHandlersService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.auth.BROADCAST_LOGIN"/>
+                <action android:name="com.oculus.auth.BROADCAST_LOGOUT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.oculus.presence.fbpermission.GROUP_PROVIDER"
+            android:value=""/>
+        <service
+            android:name="com.oculus.horizon.vr_lifecycle.VRLifecycleJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="true"/>
+        <receiver android:name="com.oculus.horizon.vr_lifecycle.VRLifecycleStartUpBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.oculus.friendlistcontentprovider.FriendListContentProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.friendlist"/>
+        <meta-data
+            android:name="com.oculus.socialplatform.fbpermission.MESSENGER_VR_ACCOUNTS_CONTENT_PROVIDER_READ_ONLY"
+            android:value=""/>
+        <meta-data
+            android:name="oculus_preferences_social_tablet"
+            android:resource="@raw/preferences_store_schema"/>
+        <receiver
+            android:name="com.oculus.common.packagescache.PackagesCacheReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED"/>
+                <action android:name="android.intent.action.PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.PACKAGE_REMOVED"/>
+                <data android:scheme="package"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_unifiedlogging_utils"
+            android:resource="@raw/unifiedlogging_utils_preferences"/>
+        <provider
+            android:name="com.oculus.legacygraphql.methods.contract.SocialDBContractPartiesProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.parties"/>
+        <provider
+            android:name="com.oculus.legacygraphql.methods.contract.SocialDBContractSocialProvider"
+            android:exported="true"
+            android:authorities="com.oculus.socialplatform.social"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="com.oculus.socialplatform.androidx-startup">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_PHONE_ID"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_UNIQUE_ID"/>
+        </intent>
+    </queries>
+</manifest>

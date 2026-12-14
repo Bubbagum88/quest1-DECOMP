@@ -1,0 +1,55 @@
+package com.facebook.common.b.a;
+
+/* loaded from: classes.dex */
+public final class a {
+    public static final String A = "fbinternal";
+    public static final String B = "fb-service";
+    public static final String C = "fb-games";
+    public static final String D = "instagram";
+    public static final String E = "igtv";
+    public static final String F = "fb-messenger";
+    public static final String G = "fb-messenger-lite";
+    public static final String H = "fb-messenger-secure";
+    public static final String I = "fb-messenger-lite-secure";
+    public static final String J = "fb-messenger-sametask";
+    public static final String K = "portal";
+    public static final String L = "talk";
+    public static final String M = "crs";
+    public static final String N = "fb-biz-internal";
+    public static final String O = "fb-cs";
+    public static final String P = "FB4A";
+    public static final String Q = "http";
+    public static final String R = "https";
+    public static final String S = "dialtone";
+    public static final String T = "workplace";
+    public static final String[] U = new String[0];
+    public static final int V = 1;
+    public static final int W = 1;
+    public static final boolean X = false;
+    public static final boolean a = false;
+    public static final boolean b = false;
+    public static final boolean c = false;
+    public static final boolean d = false;
+    public static final boolean e = false;
+    public static final boolean f = false;
+    public static final boolean g = false;
+    public static final boolean h = false;
+    public static final boolean i = true;
+    public static final boolean j = false;
+    public static final boolean k = false;
+    public static final boolean l = false;
+    public static final boolean m = false;
+    public static final boolean n = false;
+    public static final boolean o = false;
+    public static final boolean p = false;
+    public static final boolean q = false;
+    public static final boolean r = false;
+    public static final boolean s = false;
+    public static final boolean t = false;
+    public static final boolean u = false;
+    public static final boolean v = false;
+    public static final boolean w = false;
+    public static final boolean x = false;
+    public static final String y = null;
+    public static final String z = "fb";
+}

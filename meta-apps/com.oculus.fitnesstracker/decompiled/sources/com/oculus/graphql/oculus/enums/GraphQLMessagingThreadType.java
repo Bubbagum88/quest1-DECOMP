@@ -1,0 +1,14 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLMessagingThreadType {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    ONE_TO_ONE,
+    GROUP;
+
+    public static GraphQLMessagingThreadType fromString(String str) {
+        return (GraphQLMessagingThreadType) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

@@ -1,0 +1,20 @@
+package androidx.core.view;
+
+import android.view.Menu;
+import android.view.MenuItem;
+import androidx.core.internal.view.SupportMenu;
+
+/* loaded from: classes.dex */
+public final class MenuCompat {
+    public static void setGroupDividerEnabled(Menu menu, boolean z) {
+        if (menu instanceof SupportMenu) {
+            ((SupportMenu) menu).setGroupDividerEnabled(z);
+        } else {
+            menu.setGroupDividerEnabled(z);
+        }
+    }
+
+    public static void setShowAsAction(MenuItem menuItem, int i) {
+        menuItem.setShowAsAction(i);
+    }
+}

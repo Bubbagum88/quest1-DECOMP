@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="11.0.0.0.0"
+    android:installLocation="auto"
+    android:compileSdkVersion="31"
+    android:compileSdkVersionCodename="12"
+    package="com.oculus.guidebook"
+    platformBuildVersionCode="31"
+    platformBuildVersionName="12">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"/>
+    <meta-data
+        android:name="com.oculus.dependency.required_build_version"
+        android:value="2121920.20.0"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.oculus.permission.ORTHOFIT_DATA"/>
+    <uses-permission android:name="com.oculus.permission.FACE_EYE_INTERNAL_API"/>
+    <uses-permission android:name="com.oculus.vrruntimeservice.SEND_ORTHOFIT_ACTION"/>
+    <uses-permission android:name="com.oculus.vrruntimeservice.SEND_FACE_EYE_TRACKING_COMMAND"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true"/>
+    <application android:allowBackup="false">
+        <meta-data
+            android:name="internalVersionName"
+            android:value="11.0.0.0.0.135693ac50f7 2022_08_12_16_28"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="389907852"/>
+    </application>
+</manifest>

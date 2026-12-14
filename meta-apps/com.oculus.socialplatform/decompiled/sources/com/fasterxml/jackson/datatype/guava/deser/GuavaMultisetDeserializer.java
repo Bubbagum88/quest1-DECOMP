@@ -1,0 +1,14 @@
+package com.fasterxml.jackson.datatype.guava.deser;
+
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import kotlin.C0vI;
+import kotlin.C1sX;
+import kotlin.C1ud;
+
+/* loaded from: classes2.dex */
+public abstract class GuavaMultisetDeserializer<T extends C0vI<Object>> extends GuavaCollectionDeserializer<T> {
+    /* JADX WARN: Incorrect types in method signature: (LX/1ud;LX/1sX;Lcom/fasterxml/jackson/databind/JsonDeserializer<*>;)V */
+    public GuavaMultisetDeserializer(JsonDeserializer jsonDeserializer, C1sX c1sX, C1ud c1ud) {
+        super(jsonDeserializer, c1sX, c1ud);
+    }
+}

@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="328900291"
+    android:versionName="78.0.0.15.119"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.fitnesstracker"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"
+        android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.fitnesstracker.PanelApplication"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/fb_network_security_config"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.google.android.ALLOW_PHISHING_DETECTION"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.build_rule"
+            android:value="fitnesstracker_arm64_release_fbsign"/>
+        <meta-data
+            android:name="com.facebook.package_type"
+            android:value="release"/>
+        <meta-data
+            android:name="com.facebook.build_time"
+            android:value="1670893622000L"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.branch"
+            android:value="master"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.revision"
+            android:value="MASTER"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="428381468"/>
+        <meta-data
+            android:name="oculus_preferences_fitnesstracker"
+            android:resource="@raw/preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_META"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.fitnesstracker.fbpermission.FITNESS_DATA_CONTENT_PROVIDER_WRITE_ONLY"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.fitnesstracker.fbpermission.FITNESS_DATA_CONTENT_PROVIDER_READ_ONLY"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.dependency.required_build_version"
+            android:value="4742170.91750.0"/>
+        <provider
+            android:name="com.oculus.fitnesstracker.provider.FitnessDataProvider"
+            android:exported="true"
+            android:process=":FitnessServices"
+            android:authorities="com.oculus.fitnesstracker.fitnessdata"/>
+        <service
+            android:icon="@drawable/default_notif_icon"
+            android:name="com.oculus.fitnesstracker.PanelService">
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.free_resizing_limits"
+                android:value="384,1600,500,640"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.loading_state_size"
+                android:value="800,500"/>
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.is_default_service"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/panel_app_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.fitnesstracker.FitnessWidgetService"
+            android:exported="true"
+            android:process=":FitnessServices"/>
+        <service
+            android:name="com.oculus.fitnesstracker.toolkit.FitnessToolkitService"
+            android:exported="true"
+            android:process=":FitnessToolkitService"/>
+        <meta-data
+            android:name="oculus_preferences_deviceutilities"
+            android:resource="@raw/oculus_deviceutilities_schema"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:name="com.facebook.react.devsupport.DevSettingsActivity"
+            android:exported="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="androidx.work.multiprocess.RemoteWorkManagerService"
+            android:exported="false"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_PHONE_ID"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_UNIQUE_ID"/>
+        </intent>
+    </queries>
+</manifest>

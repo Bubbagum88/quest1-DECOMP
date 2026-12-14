@@ -1,0 +1,173 @@
+package com.oculus.assistant.api.tts;
+
+import android.content.Context;
+import android.os.Bundle;
+import android.os.RemoteException;
+import android.util.Log;
+import com.oculus.assistant.api.IOculusAssistantSubscriber;
+import com.oculus.assistant.api.OculusAssistant;
+import com.oculus.assistant.api.OculusAssistantConnection;
+import com.oculus.assistant.api.OculusAssistantSubscription;
+import com.oculus.assistant.api.SafeServiceExecutor;
+import com.oculus.assistant.api.tts.FacebookTTSMessageTypes;
+import com.oculus.common.build.BuildConfig;
+import java.util.concurrent.atomic.AtomicBoolean;
+import javax.annotation.Nullable;
+
+/* loaded from: classes.dex */
+public class FacebookTextToSpeechSDK {
+    private static final String TAG = "OCAssistantTTSSDK";
+    private final Context mContext;
+
+    @Nullable
+    private TTSListener mCurrentListener;
+    private final SafeServiceExecutor mSafeServiceExecutor = new SafeServiceExecutor();
+    private final AtomicBoolean mIsConnecting = new AtomicBoolean();
+    private final AtomicBoolean mIsTTSActive = new AtomicBoolean();
+    private final OculusAssistantConnection mAssistantConnection = new OculusAssistantConnection() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK.1
+        @Override // com.oculus.assistant.api.OculusAssistantConnection
+        public void onAssistantConnected() {
+            FacebookTextToSpeechSDK.this.mSafeServiceExecutor.setReady(true);
+            FacebookTextToSpeechSDK.this.mIsConnecting.set(false);
+        }
+
+        @Override // com.oculus.assistant.api.OculusAssistantConnection
+        public void onAssistantDisconnected() {
+            FacebookTextToSpeechSDK.this.mSafeServiceExecutor.setReady(false);
+            FacebookTextToSpeechSDK.this.mIsTTSActive.set(false);
+        }
+    };
+    private final OculusAssistantSubscription mTTSAudioSubscriber = new OculusAssistantSubscription(FacebookTTSMessageTypes.AUDIO, new IOculusAssistantSubscriber.Stub() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK.2
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onMessage(String str, Bundle bundle) throws RemoteException {
+            if (bundle == null || FacebookTextToSpeechSDK.this.mCurrentListener == null) {
+                return;
+            }
+            FacebookTextToSpeechSDK.this.mCurrentListener.onAudioData(bundle.getByteArray("audioData"));
+        }
+
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onActivated(String str, String str2) throws RemoteException {
+            Log.d(FacebookTextToSpeechSDK.TAG, "Activated " + str);
+        }
+
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onDeactivated(String str, String str2) throws RemoteException {
+            Log.d(FacebookTextToSpeechSDK.TAG, "Deactivated " + str);
+        }
+    }, null);
+    private final OculusAssistantSubscription mTTSStateSubscriber = new OculusAssistantSubscription(FacebookTTSMessageTypes.STATE_CHANGED, new IOculusAssistantSubscriber.Stub() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK.3
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onMessage(String str, Bundle bundle) throws RemoteException {
+            if (bundle == null || FacebookTextToSpeechSDK.this.mCurrentListener == null) {
+                return;
+            }
+            String string = bundle.getString("speakingState", BuildConfig.PROVIDER_SUFFIX);
+            string.hashCode();
+            switch (string) {
+                case "SPEAKING":
+                    FacebookTextToSpeechSDK.this.mCurrentListener.onStartSpeaking();
+                    break;
+                case "INTERRUPTED":
+                    FacebookTextToSpeechSDK.this.mCurrentListener.onStopSpeaking(true);
+                    FacebookTextToSpeechSDK.this.unregisterCallback();
+                    break;
+                case "INACTIVE":
+                    FacebookTextToSpeechSDK.this.mCurrentListener.onStopSpeaking(false);
+                    FacebookTextToSpeechSDK.this.unregisterCallback();
+                    break;
+            }
+        }
+
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onActivated(String str, String str2) throws RemoteException {
+            Log.d(FacebookTextToSpeechSDK.TAG, "Activated " + str);
+        }
+
+        @Override // com.oculus.assistant.api.IOculusAssistantSubscriber
+        public void onDeactivated(String str, String str2) throws RemoteException {
+            Log.d(FacebookTextToSpeechSDK.TAG, "Deactivated " + str);
+        }
+    }, null);
+
+    public FacebookTextToSpeechSDK(Context context) {
+        this.mContext = context;
+    }
+
+    private void executeOrConnect(Runnable runnable) {
+        if (this.mSafeServiceExecutor.isReady()) {
+            runnable.run();
+            return;
+        }
+        if (!this.mIsConnecting.getAndSet(true)) {
+            OculusAssistant.bindService(this.mContext, this.mAssistantConnection);
+        }
+        this.mSafeServiceExecutor.safeExecute(runnable);
+    }
+
+    public void speak(final String str, final String str2, final boolean z, final TTSListener tTSListener) {
+        this.mIsTTSActive.set(true);
+        executeOrConnect(new Runnable() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK$$ExternalSyntheticLambda2
+            @Override // java.lang.Runnable
+            public final void run() {
+                FacebookTextToSpeechSDK.this.m18x5dcc8499(tTSListener, str, str2, z);
+            }
+        });
+    }
+
+    /* renamed from: lambda$speak$0$com-oculus-assistant-api-tts-FacebookTextToSpeechSDK, reason: not valid java name */
+    public /* synthetic */ void m18x5dcc8499(TTSListener tTSListener, String str, String str2, boolean z) {
+        registerCallback();
+        this.mCurrentListener = tTSListener;
+        Bundle bundle = new Bundle();
+        bundle.putString("message", str);
+        bundle.putString(FacebookTTSMessageTypes.StartProperties.VOICE, str2);
+        bundle.putBoolean(FacebookTTSMessageTypes.StartProperties.RETURN_AUDIO, z);
+        this.mAssistantConnection.post(FacebookTTSMessageTypes.CONVERT_TEXT_TO_SPEECH, bundle);
+    }
+
+    public void stopSpeaking() {
+        if (this.mIsTTSActive.getAndSet(false)) {
+            executeOrConnect(new Runnable() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK$$ExternalSyntheticLambda1
+                @Override // java.lang.Runnable
+                public final void run() {
+                    FacebookTextToSpeechSDK.this.m19xbdcd3ffe();
+                }
+            });
+        }
+    }
+
+    /* renamed from: lambda$stopSpeaking$1$com-oculus-assistant-api-tts-FacebookTextToSpeechSDK, reason: not valid java name */
+    public /* synthetic */ void m19xbdcd3ffe() {
+        this.mAssistantConnection.post(FacebookTTSMessageTypes.STOP, new Bundle());
+    }
+
+    public void shutdown() {
+        if (this.mSafeServiceExecutor.isReady() || this.mIsConnecting.get()) {
+            executeOrConnect(new Runnable() { // from class: com.oculus.assistant.api.tts.FacebookTextToSpeechSDK$$ExternalSyntheticLambda0
+                @Override // java.lang.Runnable
+                public final void run() {
+                    FacebookTextToSpeechSDK.this.m17x5361ba39();
+                }
+            });
+        }
+    }
+
+    /* renamed from: lambda$shutdown$2$com-oculus-assistant-api-tts-FacebookTextToSpeechSDK, reason: not valid java name */
+    public /* synthetic */ void m17x5361ba39() {
+        this.mSafeServiceExecutor.setReady(false);
+        this.mContext.unbindService(this.mAssistantConnection);
+        this.mCurrentListener = null;
+    }
+
+    private void registerCallback() {
+        this.mAssistantConnection.subscribe(this.mTTSAudioSubscriber);
+        this.mAssistantConnection.subscribe(this.mTTSStateSubscriber);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void unregisterCallback() {
+        this.mAssistantConnection.unsubscribe(this.mTTSAudioSubscriber);
+        this.mAssistantConnection.unsubscribe(this.mTTSStateSubscriber);
+    }
+}

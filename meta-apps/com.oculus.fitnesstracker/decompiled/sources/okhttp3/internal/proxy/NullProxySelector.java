@@ -1,0 +1,25 @@
+package okhttp3.internal.proxy;
+
+import X.AnonymousClass000;
+import java.io.IOException;
+import java.net.Proxy;
+import java.net.ProxySelector;
+import java.net.SocketAddress;
+import java.net.URI;
+import java.util.Collections;
+import java.util.List;
+
+/* loaded from: classes2.dex */
+public class NullProxySelector extends ProxySelector {
+    @Override // java.net.ProxySelector
+    public void connectFailed(URI uri, SocketAddress socketAddress, IOException iOException) {
+    }
+
+    @Override // java.net.ProxySelector
+    public List select(URI uri) {
+        if (uri != null) {
+            return Collections.singletonList(Proxy.NO_PROXY);
+        }
+        throw AnonymousClass000.A0E("uri must not be null");
+    }
+}

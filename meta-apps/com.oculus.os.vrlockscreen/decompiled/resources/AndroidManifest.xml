@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    coreApp="true"
+    package="com.oculus.os.vrlockscreen"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <permission
+        android:label="Launch the Lock Screen"
+        android:name="com.oculus.permission.LAUNCH_LOCK_SCREEN"
+        android:protectionLevel="preinstalled|signature"/>
+    <application
+        android:persistent="true"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:directBootAware="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:usesNonSdkApi="true">
+        <activity
+            android:theme="@style/Theme.LockscreenFullscreen"
+            android:name="com.oculus.os.vrlockscreen.LockscreenActivity"
+            android:permission="com.oculus.permission.LAUNCH_LOCK_SCREEN"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="fontScale|density|smallestScreenSize|screenSize|uiMode|screenLayout|orientation|navigation|keyboardHidden|keyboard|touchscreen|locale"/>
+        <service
+            android:name="com.oculus.os.vrlockscreen.keyguard.VrKeyguardService"
+            android:enabled="true"
+            android:exported="true"/>
+        <activity
+            android:name="com.oculus.os.vrlockscreen.SetNewPasswordActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter android:priority="1">
+                <action android:name="android.app.action.SET_NEW_PASSWORD"/>
+                <action android:name="android.app.action.SET_NEW_PARENT_PROFILE_PASSWORD"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

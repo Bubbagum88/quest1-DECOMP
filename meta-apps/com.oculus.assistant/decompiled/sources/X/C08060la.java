@@ -1,0 +1,31 @@
+package X;
+
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.concurrent.TimeUnit;
+
+/* renamed from: X.0la, reason: invalid class name and case insensitive filesystem */
+/* loaded from: classes2.dex */
+public final class C08060la {
+    public static C09110od A00;
+    public static final int A01;
+    public static final int A02;
+    public static final long A03;
+    public static final long A04 = C07720kl.A00("kotlinx.coroutines.scheduler.resolution.ns", 100000, 1, RecyclerView.FOREVER_NS);
+    public static final C0o3 A05;
+    public static final C0o3 A06;
+
+    static {
+        int i = C08380m9.A00;
+        if (i < 2) {
+            i = 2;
+        }
+        long j = 1;
+        A01 = (int) C07720kl.A00("kotlinx.coroutines.scheduler.core.pool.size", i, j, Integer.MAX_VALUE);
+        long j2 = 2097150;
+        A02 = (int) C07720kl.A00("kotlinx.coroutines.scheduler.max.pool.size", j2, j, j2);
+        A03 = TimeUnit.SECONDS.toNanos(C07720kl.A00("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, RecyclerView.FOREVER_NS));
+        A00 = C09110od.A00;
+        A06 = new C0o3(0);
+        A05 = new C0o3(1);
+    }
+}

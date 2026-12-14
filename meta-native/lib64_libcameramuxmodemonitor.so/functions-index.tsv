@@ -1,0 +1,199 @@
+address	name	size	chunk	strings_referenced
+0010dd9c	__on_dlclose	12	part001.c	
+0010dda8	__emutls_unregister_key	4	part001.c	
+0010ddb0	CameraMuxModeMonitor	364	part001.c	!connectSync() | CameraMuxModeMonitor | Could not connect to CameraMuxModeService.  Try running "adb root".
+0010df1c	connectSync	812	part001.c	CameraMuxModeMonitor | Connecting to '%s' | cameramuxmodeservice | Connected to 'cameramuxmodeservice' | Failed to register new client to '%s' | Could not connect to '%s'
+0010e248	~CameraMuxModeMonitor	312	part001.c	CameraMuxModeMonitor | reached CameraMuxModeMonitor::terminate()
+0010e380	disconnectSync	424	part001.c	
+0010e528	~CameraMuxMode	100	part001.c	
+0010e58c	~CameraMuxModeMonitor	36	part001.c	
+0010e5b0	getCurrentCameraMuxMode	56	part001.c	
+0010e5e8	shouldUseCameraMuxMode	80	part001.c	
+0010e638	shouldUseCameraMuxModeLocked	32	part001.c	
+0010e658	getConsumerFrameTypeHack	244	part001.c	frameTypes.count() != 1 | CameraMuxModeMonitor | %s: consumer '%s' has %zu frame types to consume, expected: 1 | getConsumerFrameTypeHack
+0010e74c	getConsumerFrameTypes	80	part001.c	
+0010e79c	operator[]	120	part001.c	!result | CameraMuxModeMonitor | lookup error
+0010e814	begin	60	part001.c	
+0010e850	getConsumerExposureControlledFrameTypes	188	part001.c	
+0010e90c	operator[]	120	part001.c	!result | CameraMuxModeMonitor | lookup error
+0010e984	getConsumerExposureControlledFrameTypes	300	part001.c	
+0010eab0	getConsumerExposurePrimaryPurpose	80	part001.c	
+0010eb00	getConsumerFrameTypes	124	part001.c	
+0010eb7c	getAllModes	108	part001.c	
+0010ebe8	getConsumerFrameTypesForAllModes	328	part001.c	
+0010ed30	operator[]	120	part001.c	!result | CameraMuxModeMonitor | lookup error
+0010eda8	getConsumerFrameTypesForAllModes	88	part001.c	
+0010ee00	getExposureControlFrameTypesForAllModes	432	part001.c	
+0010efb0	connectAsync	212	part001.c	thread constructor failed
+0010f084	operator=	100	part001.c	
+0010f0e8	operator=	116	part001.c	
+0010f15c	binderDied	40	part001.c	
+0010f184	onCameraMuxModeChanged	120	part001.c	
+0010f1fc	operator=	116	part001.c	
+0010f270	onCameraMuxModeChanged	40	part001.c	
+0010f298	setActiveCameraMuxMode	224	part001.c	CameraMuxModeMonitor | Could not set mux mode to %s
+0010f378	~BpInterface	4	part001.c	
+0010f37c	~DeathNotifier	8	part001.c	
+0010f384	~DeathNotifier	40	part001.c	
+0010f3ac	~DeathNotifier	20	part001.c	
+0010f3c0	~DeathNotifier	48	part001.c	
+0010f3f0	onAsBinder	8	part001.c	
+0010f3f8	getInterfaceDescriptor	4	part001.c	
+0010f3fc	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeClient
+0010f498	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeClient
+0010f534	getInterfaceDescriptor	8	part001.c	
+0010f53c	~CameraMuxModeClient	64	part001.c	
+0010f57c	~CameraMuxModeClient	72	part001.c	
+0010f5c4	~CameraMuxModeClient	72	part001.c	
+0010f60c	~CameraMuxModeClient	80	part001.c	
+0010f65c	~CameraMuxModeClient	72	part001.c	
+0010f6a4	~CameraMuxModeClient	80	part001.c	
+0010f6f4	~__hash_table	76	part001.c	
+0010f740	~__hash_table	60	part001.c	
+0010f77c	__deallocate_node	68	part001.c	
+0010f7c0	binary_search<9ul,oculus::internal::CameraMuxModeConsumer,char_const*>	116	part001.c	
+0010f834	binary_search<5ul,OSSDK::Sensors::v3::PrimaryPurpose,OVR::Sensors::FrameType>	116	part001.c	
+0010f8a8	binary_search<9ul,oculus::internal::CameraMuxModeConsumer,OVR::Sensors::FrameType>	116	part001.c	
+0010f91c	__assign_multi<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<oculus::internal::CameraMuxModeConsumer,std::vector<OVR::Sensors::FrameType,std::allocator<OVR::Sensors::FrameType>>>,void*>*>>	248	part001.c	
+0010fa14	__node_insert_multi_prepare	336	part001.c	
+0010fb64	__node_insert_multi_perform	240	part001.c	
+0010fc54	rehash	228	part001.c	
+0010fd38	__rehash	368	part001.c	
+0010fea8	__emplace_multi<std::pair<oculus::internal::CameraMuxModeConsumer_const,std::vector<OVR::Sensors::FrameType,std::allocator<OVR::Sensors::FrameType>>>const&>	116	part001.c	
+0010ff1c	vector	100	part001.c	
+0010ff80	__vallocate	68	part001.c	
+0010ffc4	__assign_multi<std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<OVR::Sensors::FrameType,OSSDK::Sensors::v3::PrimaryPurpose>,void*>*>>	220	part001.c	
+001100a0	__node_insert_multi_prepare	336	part001.c	
+001101f0	rehash	228	part001.c	
+001102d4	__rehash	368	part001.c	
+00110444	__emplace_multi<std::pair<OVR::Sensors::FrameType_const,OSSDK::Sensors::v3::PrimaryPurpose>const&>	100	part001.c	
+001104a8	assign<OVR::Sensors::FrameType*>	316	part001.c	
+001105e4	__value_func	104	part001.c	
+0011064c	__count_bool_true<std::__bitset<1ul,18ul>,true>	188	part001.c	
+00110708	~__vector_base	112	part001.c	
+00110778	find<oculus::internal::CameraMuxModeConsumer>	180	part001.c	
+0011082c	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::CameraMuxModeMonitor::connectAsync()::$_0>>	160	part001.c	CameraMuxModeMonitor | service connection thread started | CamMuxConnect | !connectSync() | Could not connect to CameraMuxModeService
+001108cc	~unique_ptr	64	part001.c	
+0011090c	reset	60	part001.c	
+00110948	__throw_bad_function_call	12	part001.c	
+00110954	getInterfaceDescriptor	12	part001.c	
+00110960	asInterface	196	part001.c	
+00110a24	operator=	116	part001.c	
+00110a98	BpCameraMuxModeClient	144	part001.c	
+00110b28	operator=	116	part001.c	
+00110b9c	~unique_ptr	32	part001.c	
+00110bbc	setDefaultImpl	80	part001.c	
+00110c0c	getDefaultImpl	12	part001.c	
+00110c18	ICameraMuxModeClient	60	part001.c	
+00110c54	~ICameraMuxModeClient	8	part001.c	
+00110c5c	~ICameraMuxModeClient	4	part001.c	
+00110c60	~ICameraMuxModeClient	4	part001.c	
+00110c64	~ICameraMuxModeClient	4	part001.c	
+00110c68	~ICameraMuxModeClient	4	part001.c	
+00110c6c	onAsBinder	8	part001.c	
+00110c74	onCameraMuxModeChanged	8	part001.c	
+00110c7c	BpCameraMuxModeClient	144	part001.c	
+00110d0c	onCameraMuxModeChanged	368	part001.c	
+00110e7c	onTransact	352	part001.c	
+00110fdc	onTransact	8	part001.c	
+00110fe4	~ICameraMuxModeClientDefault	48	part001.c	
+00111014	~ICameraMuxModeClientDefault	56	part001.c	
+0011104c	~ICameraMuxModeClientDefault	60	part001.c	
+00111088	~ICameraMuxModeClientDefault	68	part001.c	
+001110cc	onAsBinder	8	part001.c	
+001110d4	~BpCameraMuxModeClient	64	part001.c	
+00111114	~BpCameraMuxModeClient	36	part001.c	
+00111138	~BpCameraMuxModeClient	8	part001.c	
+00111140	~BpCameraMuxModeClient	40	part001.c	
+00111168	~BpCameraMuxModeClient	16	part001.c	
+00111178	~BpCameraMuxModeClient	48	part001.c	
+001111a8	_GLOBAL__sub_I_ICameraMuxModeClient.cpp	100	part001.c	
+0011120c	getInterfaceDescriptor	12	part001.c	
+00111218	asInterface	196	part001.c	
+001112dc	BpCameraMuxModeService	144	part001.c	
+0011136c	operator=	116	part001.c	
+001113e0	setDefaultImpl	80	part001.c	
+00111430	getDefaultImpl	12	part001.c	
+0011143c	ICameraMuxModeService	60	part001.c	
+00111478	~ICameraMuxModeService	8	part001.c	
+00111480	~ICameraMuxModeService	4	part001.c	
+00111484	~ICameraMuxModeService	4	part001.c	
+00111488	~ICameraMuxModeService	4	part001.c	
+0011148c	~ICameraMuxModeService	4	part001.c	
+00111490	onAsBinder	8	part001.c	
+00111498	registerClient	8	part001.c	
+001114a0	unregisterClient	8	part001.c	
+001114a8	setActiveCameraMuxMode	8	part001.c	
+001114b0	getAllMuxModes	8	part001.c	
+001114b8	BpCameraMuxModeService	144	part001.c	
+00111548	registerClient	480	part001.c	
+00111728	unregisterClient	480	part001.c	
+00111908	setActiveCameraMuxMode	396	part001.c	
+00111a94	getAllMuxModes	360	part001.c	
+00111bfc	readParcelableVector<oculus::internal::CameraMuxMode>	208	part001.c	
+00111ccc	onTransact	680	part001.c	
+00111f74	readStrongBinder<oculus::internal::ICameraMuxModeClient>	192	part001.c	
+00112034	writeParcelableVector<oculus::internal::CameraMuxMode>	132	part001.c	
+001120b8	onTransact	8	part001.c	
+001120c0	~ICameraMuxModeServiceDefault	48	part001.c	
+001120f0	~ICameraMuxModeServiceDefault	56	part001.c	
+00112128	~ICameraMuxModeServiceDefault	60	part001.c	
+00112164	~ICameraMuxModeServiceDefault	68	part001.c	
+001121a8	~BpCameraMuxModeService	64	part001.c	
+001121e8	~BpCameraMuxModeService	36	part001.c	
+0011220c	~BpCameraMuxModeService	8	part001.c	
+00112214	~BpCameraMuxModeService	40	part001.c	
+0011223c	~BpCameraMuxModeService	16	part001.c	
+0011224c	~BpCameraMuxModeService	48	part001.c	
+0011227c	onAsBinder	8	part001.c	
+00112284	getInterfaceDescriptor	12	part001.c	
+00112290	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeService
+0011232c	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeService
+001123c8	resize	136	part001.c	
+00112450	__append	448	part001.c	
+00112610	__split_buffer	116	part001.c	
+00112684	__swap_out_circular_buffer	152	part001.c	
+0011271c	~__split_buffer	88	part001.c	
+00112774	CameraMuxMode	132	part001.c	
+001127f8	__hash_table	116	part001.c	
+0011286c	__hash_table	116	part001.c	
+001128e0	operator=	100	part001.c	
+00112944	_GLOBAL__sub_I_ICameraMuxModeService.cpp	100	part001.c	
+001129a8	writeToParcel	384	part001.c	Null parcel
+00112b28	readFromParcel	856	part001.c	Null parcel
+00112e80	reset	40	part001.c	
+00112ea8	vector	76	part001.c	
+00112ef4	getHumanReadableString	1656	part001.c	Mode Name:  | FrameType Configuration:  | Invalid FrameType %d | Consumer To FrameTypes: | FrameType To Exposure Control Algorithm:
+0011356c	operator[]	116	part001.c	!result | lookup error
+001135e0	operator[]	116	part001.c	!result | lookup error
+00113654	~stringstream	140	part001.c	
+001136e0	isEmpty	32	part001.c	
+00113700	getConsumerFrameTypes	200	part001.c	
+001137c8	getConsumerExposurePrimaryPurpose	124	part001.c	
+00113844	~CameraMuxMode	36	part001.c	
+00113868	binary_search<18ul,OVR::Sensors::FrameType,char_const*>	116	part001.c	
+001138dc	binary_search<7ul,OSSDK::Sensors::v3::PrimaryPurpose,char_const*>	116	part001.c	
+00113950	~stringstream	140	part001.c	
+001139dc	~stringstream	148	part001.c	
+00113a70	~stringstream	148	part001.c	
+00113b04	~stringstream	148	part001.c	
+00113b98	~stringstream	156	part001.c	
+00113c34	~stringbuf	64	part001.c	
+00113c74	~stringbuf	72	part001.c	
+00113cbc	seekoff	244	part001.c	
+00113db0	seekpos	20	part001.c	
+00113dc4	underflow	80	part001.c	
+00113e14	pbackfail	112	part001.c	
+00113e84	overflow	384	part001.c	
+00114004	__push_back_slow_path<OVR::Sensors::FrameType>	284	part001.c	
+00114120	__swap_out_circular_buffer	120	part001.c	
+00114198	__emplace_unique_key_args<oculus::internal::CameraMuxModeConsumer,std::piecewise_construct_t_const&,std::tuple<oculus::internal::CameraMuxModeConsumer&&>,std::tuple<>>	580	part001.c	
+001143dc	__emplace_unique_key_args<OVR::Sensors::FrameType,std::piecewise_construct_t_const&,std::tuple<OVR::Sensors::FrameType&&>,std::tuple<>>	508	part001.c	
+001145d8	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00114708	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00114898	str	312	part001.c	
+001149d0	clear	84	part001.c	
+00114a24	clear	100	part001.c	
+00114a88	find<oculus::internal::CameraMuxModeConsumer>	180	part001.c	
+00114b3c	find<OVR::Sensors::FrameType>	180	part001.c	
+00114bf0	FUN_00114bf0	20	part001.c	

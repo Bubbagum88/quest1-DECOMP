@@ -1,0 +1,28 @@
+package com.facebook.quicklog;
+
+import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.quicklog.QuickPerformanceLogger;
+import javax.annotation.Nullable;
+
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes.dex */
+public class QuickPerformanceLoggerProvider {
+    private static QuickPerformanceLogger mQuickPerformanceLogger;
+    private static QuickPerformanceLogger.Builder mQuickPerformanceLoggerBuilder;
+    private static long sAppStartTime;
+
+    @Nullable
+    public static QuickPerformanceLogger getQPLInstance() {
+        QuickPerformanceLogger quickPerformanceLogger = mQuickPerformanceLogger;
+        if (quickPerformanceLogger != null) {
+            return quickPerformanceLogger;
+        }
+        QuickPerformanceLogger.Builder builder = mQuickPerformanceLoggerBuilder;
+        if (builder == null) {
+            return null;
+        }
+        QuickPerformanceLogger build = builder.build();
+        mQuickPerformanceLogger = build;
+        return build;
+    }
+}

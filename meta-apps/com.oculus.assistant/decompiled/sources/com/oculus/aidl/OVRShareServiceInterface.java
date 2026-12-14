@@ -1,0 +1,65 @@
+package com.oculus.aidl;
+
+import android.os.Binder;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* loaded from: classes.dex */
+public interface OVRShareServiceInterface extends IInterface {
+    public static final String DESCRIPTOR = "com.oculus.aidl.OVRShareServiceInterface";
+
+    /* loaded from: classes2.dex */
+    public class Default implements OVRShareServiceInterface {
+        @Override // android.os.IInterface
+        public IBinder asBinder() {
+            return null;
+        }
+    }
+
+    /* loaded from: classes2.dex */
+    public abstract class Stub extends Binder implements OVRShareServiceInterface {
+        @Override // android.os.IInterface
+        public IBinder asBinder() {
+            return this;
+        }
+
+        public class Proxy implements OVRShareServiceInterface {
+            public IBinder mRemote;
+
+            public String getInterfaceDescriptor() {
+                return OVRShareServiceInterface.DESCRIPTOR;
+            }
+
+            public Proxy(IBinder iBinder) {
+                this.mRemote = iBinder;
+            }
+
+            @Override // android.os.IInterface
+            public IBinder asBinder() {
+                return this.mRemote;
+            }
+        }
+
+        public static OVRShareServiceInterface asInterface(IBinder iBinder) {
+            if (iBinder == null) {
+                return null;
+            }
+            IInterface queryLocalInterface = iBinder.queryLocalInterface(OVRShareServiceInterface.DESCRIPTOR);
+            return (queryLocalInterface == null || !(queryLocalInterface instanceof OVRShareServiceInterface)) ? new Proxy(iBinder) : (OVRShareServiceInterface) queryLocalInterface;
+        }
+
+        public Stub() {
+            attachInterface(this, OVRShareServiceInterface.DESCRIPTOR);
+        }
+
+        @Override // android.os.Binder
+        public boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+            if (i != 1598968902) {
+                return super.onTransact(i, parcel, parcel2, i2);
+            }
+            parcel2.writeString(OVRShareServiceInterface.DESCRIPTOR);
+            return true;
+        }
+    }
+}

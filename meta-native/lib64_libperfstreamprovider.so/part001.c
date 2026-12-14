@@ -1,0 +1,13971 @@
+// lib64_libperfstreamprovider.so decompiled by Ghidra; functions in address order
+
+// ==== 0010fbc4  __on_dlclose  size=12
+
+void __on_dlclose(void)
+
+{
+  __cxa_finalize(&PTR_LOOP_0011e450);
+  return;
+}
+
+
+// ==== 0010fbd0  __emutls_unregister_key  size=4
+
+void __emutls_unregister_key(void)
+
+{
+  return;
+}
+
+
+// ==== 0010fbd8  ~sp  size=32
+
+/* android::sp<HealthInfoCallback>::~sp() */
+
+void __thiscall android::sp<HealthInfoCallback>::~sp(sp<HealthInfoCallback> *this)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+    return;
+  }
+  return;
+}
+
+
+// ==== 0010fbf8  ~sp  size=32
+
+/* android::sp<android::hardware::health::V2_0::IHealth>::~sp() */
+
+void __thiscall
+android::sp<android::hardware::health::V2_0::IHealth>::~sp
+          (sp<android::hardware::health::V2_0::IHealth> *this)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+    return;
+  }
+  return;
+}
+
+
+// ==== 0010fc18  name  size=12
+
+/* PerfStream::BatteryStats::name() */
+
+char * PerfStream::BatteryStats::name(void)
+
+{
+  return "BatteryStats";
+}
+
+
+// ==== 0010fc24  sampleRate  size=12
+
+/* PerfStream::BatteryStats::sampleRate() */
+
+undefined1  [16] PerfStream::BatteryStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 10000;
+  return auVar1;
+}
+
+
+// ==== 0010fc30  acquireResources  size=564
+
+/* PerfStream::BatteryStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&) */
+
+undefined4 PerfStream::BatteryStats::acquireResources(long param_1,__value_func *param_2)
+
+{
+  undefined *puVar1;
+  void *pvVar2;
+  long lVar3;
+  long *plVar4;
+  V2_0 *this;
+  HealthInfoCallback *pHVar5;
+  code *pcVar6;
+  undefined4 uVar7;
+  long *local_c0 [2];
+  void *local_b0;
+  int local_a8;
+  undefined4 uStack_a4;
+  undefined1 local_88;
+  __value_func<void()> a_Stack_80 [32];
+  __value_func<void()> *local_60;
+  long local_48;
+  
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  this = (V2_0 *)PerfStream::ClockReader::getSteadyTime();
+  *(V2_0 **)(param_1 + 0x728) = this;
+  if (DAT_00120f40 == (long *)0x0) {
+    android::hardware::health::V2_0::get_health_service(this);
+    android::sp<android::hardware::health::V2_0::IHealth>::operator=
+              ((sp<android::hardware::health::V2_0::IHealth> *)&DAT_00120f40,(sp *)&local_a8);
+    plVar4 = (long *)CONCAT44(uStack_a4,local_a8);
+    if (plVar4 != (long *)0x0) {
+      android::RefBase::decStrong((void *)((long)plVar4 + *(long *)(*plVar4 + -0x18)));
+    }
+    if (DAT_00120f40 == (long *)0x0) {
+      xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized or service died");
+      uVar7 = 0;
+      goto LAB_0010fe14;
+    }
+  }
+  pHVar5 = (HealthInfoCallback *)operator_new(0x50);
+  std::__function::__value_func<void()>::__value_func(a_Stack_80,param_2);
+  android::RefBase::RefBase((RefBase *)(pHVar5 + 0x40));
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)pHVar5 = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(pHVar5 + 0x40) = puVar1;
+  std::__function::__value_func<void()>::__value_func
+            ((__value_func<void()> *)(pHVar5 + 0x10),(__value_func *)a_Stack_80);
+  android::sp<HealthInfoCallback>::operator=((sp<HealthInfoCallback> *)&DAT_00120f38,pHVar5);
+  if (a_Stack_80 == local_60) {
+    pcVar6 = *(code **)(*(long *)local_60 + 0x20);
+LAB_0010fd2c:
+    (*pcVar6)();
+  }
+  else if (local_60 != (__value_func<void()> *)0x0) {
+    pcVar6 = *(code **)(*(long *)local_60 + 0x28);
+    goto LAB_0010fd2c;
+  }
+  plVar4 = DAT_00120f40;
+  local_c0[0] = DAT_00120f38;
+  if (DAT_00120f38 != (long *)0x0) {
+    android::RefBase::incStrong((void *)((long)DAT_00120f38 + *(long *)(*DAT_00120f38 + -0x18)));
+  }
+  (**(code **)(*plVar4 + 0x68))(&local_a8,plVar4,local_c0);
+  if (local_c0[0] != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)local_c0[0] + *(long *)(*local_c0[0] + -0x18)));
+  }
+  local_88 = 1;
+  if (local_a8 == 0) {
+    uVar7 = 1;
+    xrlogger::Log(1,"PerfStream","PerfStream successfully registered for health info notifications")
+    ;
+  }
+  else {
+    android::hardware::Status::description();
+    pvVar2 = (void *)((ulong)local_c0 | 1);
+    if (((ulong)local_c0[0] & 1) != 0) {
+      pvVar2 = local_b0;
+    }
+    xrlogger::Log(3,"PerfStream",
+                  "registerThermalCallback failed unable to registerCallback on healthInfo, status: %s"
+                  ,pvVar2);
+    if (((ulong)local_c0[0] & 1) != 0) {
+      operator_delete(local_b0);
+    }
+    uVar7 = 0;
+  }
+  android::hardware::details::return_status::~return_status((return_status *)&local_a8);
+LAB_0010fe14:
+  if (*(long *)(lVar3 + 0x28) == local_48) {
+    return uVar7;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0010fe64  operator=  size=100
+
+/* android::sp<android::hardware::health::V2_0::IHealth>::TEMPNAMEPLACEHOLDERVALUE(android::sp<android::hardware::health::V2_0::IHealth>&&)
+    */
+
+sp<android::hardware::health::V2_0::IHealth> * __thiscall
+android::sp<android::hardware::health::V2_0::IHealth>::operator=
+          (sp<android::hardware::health::V2_0::IHealth> *this,sp *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+  }
+  if (plVar1 != *(long **)this) {
+    android::sp_report_race();
+  }
+  *(undefined8 *)this = *(undefined8 *)param_1;
+  *(undefined8 *)param_1 = 0;
+  return this;
+}
+
+
+// ==== 0010fec8  operator=  size=116
+
+/* android::sp<HealthInfoCallback>::TEMPNAMEPLACEHOLDERVALUE(HealthInfoCallback*) */
+
+sp<HealthInfoCallback> * __thiscall
+android::sp<HealthInfoCallback>::operator=(sp<HealthInfoCallback> *this,HealthInfoCallback *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (param_1 != (HealthInfoCallback *)0x0) {
+    android::RefBase::incStrong(param_1 + *(long *)(*(long *)param_1 + -0x18));
+  }
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+  }
+  if (plVar1 != *(long **)this) {
+    android::sp_report_race();
+  }
+  *(HealthInfoCallback **)this = param_1;
+  return this;
+}
+
+
+// ==== 0010ff3c  sample  size=1076
+
+/* PerfStream::BatteryStats::sample(PerfStream::ClockReader&) */
+
+void __thiscall PerfStream::BatteryStats::sample(BatteryStats *this,ClockReader *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  long lVar3;
+  double dVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  char *pcVar9;
+  undefined8 *in_x8;
+  code *pcVar10;
+  long lVar11;
+  float fVar12;
+  long local_1b8;
+  int local_1ac;
+  int local_1a8 [8];
+  undefined1 local_188;
+  int local_184;
+  undefined8 local_180;
+  undefined8 uStack_178;
+  undefined8 local_170;
+  undefined8 local_168;
+  undefined1 uStack_160;
+  undefined7 uStack_15f;
+  undefined8 local_158;
+  int local_150 [8];
+  undefined8 local_130;
+  undefined8 uStack_128;
+  undefined8 uStack_120;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  undefined4 local_108;
+  undefined8 local_100;
+  undefined8 uStack_f8;
+  undefined8 local_f0;
+  undefined8 uStack_e8;
+  undefined **local_e0;
+  int *piStack_d8;
+  int *local_d0;
+  undefined ***local_c0;
+  undefined **local_b0;
+  int *piStack_a8;
+  long *local_a0;
+  undefined ***local_90;
+  long local_78;
+  
+  lVar3 = tpidr_el0;
+  local_78 = *(long *)(lVar3 + 0x28);
+  if (DAT_00120f40 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+    goto LAB_0010fffc;
+  }
+  (**(code **)(*DAT_00120f40 + 0x78))(local_1a8);
+  local_188 = 1;
+  if ((local_1a8[0] == 0) && (android::hardware::details::return_status::assertOk(), local_184 == 0)
+     ) {
+    lVar8 = PerfStream::ClockReader::getSteadyTime();
+    lVar11 = *(long *)(this + 0x728);
+    local_1ac = 0;
+    local_1b8 = -1;
+    if (DAT_00120f40 == (long *)0x0) {
+      pcVar9 = "BatteryStats: health not initialized";
+      goto LAB_0010ffc0;
+    }
+    piStack_a8 = &local_1ac;
+    local_a0 = &local_1b8;
+    local_b0 = &PTR____base_0011e630;
+    local_90 = &local_b0;
+    (**(code **)(*DAT_00120f40 + 0x88))(local_150,DAT_00120f40,&local_b0);
+    if (&local_b0 == local_90) {
+      pcVar10 = (code *)(*local_90)[4];
+LAB_001100bc:
+      (*pcVar10)();
+    }
+    else if (local_90 != (undefined ***)0x0) {
+      pcVar10 = (code *)(*local_90)[5];
+      goto LAB_001100bc;
+    }
+    local_130 = CONCAT71(local_130._1_7_,1);
+    if (local_1ac == 0 && local_150[0] == 0) {
+      android::hardware::details::return_status::~return_status((return_status *)local_150);
+      local_110 = 0;
+      uStack_128 = 0;
+      local_130 = 0;
+      uStack_118 = 0;
+      uStack_120 = 0;
+      local_150[2] = 0;
+      local_150[3] = 0;
+      local_150[0] = 0;
+      local_150[1] = 0;
+      local_150[6] = 0;
+      local_150[7] = 0;
+      local_150[4] = 0;
+      local_150[5] = 0;
+      android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_118);
+      local_108 = 0;
+      local_100 = 0;
+      local_f0 = 0;
+      uStack_e8 = 0x100000000;
+      uStack_f8 = 0x100000000;
+      if (DAT_00120f40 == (long *)0x0) {
+        xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+LAB_00110348:
+        *(undefined1 *)in_x8 = 0;
+        *(undefined1 *)(in_x8 + 6) = 0;
+      }
+      else {
+        piStack_d8 = &local_1ac;
+        local_e0 = &PTR____base_0011e678;
+        local_d0 = local_150;
+        local_c0 = &local_e0;
+        (**(code **)(*DAT_00120f40 + 0xc0))(&local_180,DAT_00120f40,&local_e0);
+        if (&local_e0 == local_c0) {
+          pcVar10 = (code *)(*local_c0)[4];
+LAB_001101c4:
+          (*pcVar10)();
+        }
+        else if (local_c0 != (undefined ***)0x0) {
+          pcVar10 = (code *)(*local_c0)[5];
+          goto LAB_001101c4;
+        }
+        uStack_160 = 1;
+        if (local_1ac == 0 && (int)local_180 == 0) {
+          android::hardware::details::return_status::~return_status((return_status *)&local_180);
+          dVar4 = DAT_0010afc0;
+          iVar1 = *(int *)(this + 0x78);
+          iVar2 = *(int *)(this + 0x7c);
+          fVar12 = *(float *)(this + 0x80);
+          *(float *)(this + (long)*(int *)(this + 0xdc) * 4 + 0x404) = (float)local_150[7];
+          *(float *)(this + (long)*(int *)(this + 0xdc) * 4 + 0xe4) =
+               (float)((double)local_1b8 / dVar4);
+          if (*(int *)(this + 0xe0) < 200) {
+            *(int *)(this + 0xe0) = *(int *)(this + 0xe0) + 1;
+          }
+          *(int *)(this + 0xdc) = (*(int *)(this + 0xdc) + 0xc9) % 200;
+          if ((lVar8 - lVar11 < 601000000000 &&
+              ((local_150[3] == iVar2 && local_150[4] == iVar1) && fVar12 == (float)local_150[6]))
+              && ((DAT_00120f48 ^ 0xff) & 1) == 0) goto LAB_00110348;
+          DAT_00120f48 = 1;
+          std::string::string<decltype(nullptr)>((string *)&local_180,"HealthInfo");
+          std::string::string<decltype(nullptr)>((string *)&local_168,"BatteryCollector");
+          uVar7 = local_170;
+          uVar6 = uStack_178;
+          uVar5 = local_180;
+          local_180 = 0;
+          uStack_178 = 0;
+          local_170 = 0;
+          in_x8[2] = uVar7;
+          in_x8[1] = uVar6;
+          *in_x8 = uVar5;
+          in_x8[5] = local_158;
+          in_x8[4] = CONCAT71(uStack_15f,uStack_160);
+          in_x8[3] = local_168;
+          *(undefined1 *)(in_x8 + 6) = 1;
+        }
+        else {
+          xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+          *(undefined1 *)in_x8 = 0;
+          *(undefined1 *)(in_x8 + 6) = 0;
+          android::hardware::details::return_status::~return_status((return_status *)&local_180);
+        }
+      }
+      android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+                ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&local_f0);
+      android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+                ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_100);
+      android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_118);
+    }
+    else {
+      xrlogger::Log(1,"PerfStream","getCurrentNow() failed");
+      *(undefined1 *)in_x8 = 0;
+      *(undefined1 *)(in_x8 + 6) = 0;
+      android::hardware::details::return_status::~return_status((return_status *)local_150);
+    }
+  }
+  else {
+    pcVar9 = "BatteryStats: health->update() failed";
+LAB_0010ffc0:
+    xrlogger::Log(3,"PerfStream",pcVar9);
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+  }
+  android::hardware::details::return_status::~return_status((return_status *)local_1a8);
+LAB_0010fffc:
+  if (*(long *)(lVar3 + 0x28) == local_78) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00110370  string<decltype(nullptr)>  size=152
+
+/* std::string::string<decltype(nullptr)>(char const*) */
+
+void * __thiscall std::string::string<decltype(nullptr)>(string *this,char *param_1)
+
+{
+  int iVar1;
+  int iVar2;
+  long lVar3;
+  size_t __n;
+  void *pvVar4;
+  long *plVar5;
+  long lVar6;
+  ulong in_x2;
+  code *pcVar7;
+  int iVar8;
+  int iVar9;
+  uint uVar10;
+  string *psVar11;
+  ulong uVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  float fVar19;
+  undefined1 auVar20 [16];
+  int iStack_1ac;
+  int aiStack_1a8 [8];
+  undefined1 uStack_188;
+  undefined8 uStack_180;
+  undefined8 uStack_178;
+  undefined8 uStack_170;
+  undefined8 uStack_168;
+  undefined8 uStack_160;
+  undefined8 uStack_158;
+  undefined8 uStack_150;
+  undefined8 uStack_148;
+  undefined8 uStack_140;
+  undefined4 uStack_138;
+  undefined8 uStack_130;
+  undefined8 uStack_128;
+  undefined8 uStack_120;
+  undefined8 uStack_118;
+  byte abStack_108 [16];
+  void *pvStack_f8;
+  byte bStack_f0;
+  void *pvStack_e0;
+  char cStack_d8;
+  undefined **ppuStack_d0;
+  int *piStack_c8;
+  undefined8 *puStack_c0;
+  undefined ***pppuStack_b0;
+  long lStack_98;
+  undefined1 *puStack_90;
+  code *pcStack_88;
+  
+  *(undefined8 *)this = 0;
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  __n = strlen(param_1);
+  if (__n < 0xfffffffffffffff0) {
+    if (__n < 0x17) {
+      psVar11 = this + 1;
+      *this = SUB41((int)__n << 1,0);
+      if (__n == 0) {
+        pvVar4 = (void *)0x0;
+        goto LAB_001103ec;
+      }
+    }
+    else {
+      uVar12 = __n + 0x10 & 0xfffffffffffffff0;
+      psVar11 = (string *)operator_new(uVar12);
+      *(size_t *)(this + 8) = __n;
+      *(string **)(this + 0x10) = psVar11;
+      *(ulong *)this = uVar12 | 1;
+    }
+    pvVar4 = memcpy(psVar11,param_1,__n);
+LAB_001103ec:
+    psVar11[__n] = (string)0x0;
+    return pvVar4;
+  }
+  auVar20 = std::__basic_string_common<true>::__throw_length_error();
+  plVar5 = auVar20._0_8_;
+  pcStack_88 = PerfStream::BatteryStats::snapshot;
+  lVar3 = tpidr_el0;
+  lStack_98 = *(long *)(lVar3 + 0x28);
+  puStack_90 = &stack0xffffffffffffffd0;
+  if ((in_x2 & 1) != 0) {
+    puStack_90 = &stack0xffffffffffffffd0;
+    xrlogger::Log(1,"PerfStream","BatteryStats: force sampled in snapshot");
+    (**(code **)(*plVar5 + 0x30))(abStack_108,plVar5,auVar20._8_8_);
+    if (cStack_d8 != '\0') {
+      if ((bStack_f0 & 1) != 0) {
+        operator_delete(pvStack_e0);
+      }
+      if ((abStack_108[0] & 1) != 0) {
+        operator_delete(pvStack_f8);
+      }
+    }
+  }
+  if ((int)plVar5[0x1c] == 0) {
+    uVar10 = 0;
+    goto LAB_0011088c;
+  }
+  iStack_1ac = 0;
+  uStack_140 = 0;
+  uStack_158 = 0;
+  uStack_160 = 0;
+  uStack_148 = 0;
+  uStack_150 = 0;
+  uStack_178 = 0;
+  uStack_180 = 0;
+  uStack_168 = 0;
+  uStack_170 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_148);
+  uStack_138 = 0;
+  uStack_130 = 0;
+  uStack_120 = 0;
+  uStack_128 = 0x100000000;
+  uStack_118 = 0x100000000;
+  if (DAT_00120f40 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+LAB_001105a8:
+    uVar10 = 0;
+  }
+  else {
+    piStack_c8 = &iStack_1ac;
+    ppuStack_d0 = &PTR____base_0011e678;
+    puStack_c0 = &uStack_180;
+    pppuStack_b0 = &ppuStack_d0;
+    (**(code **)(*DAT_00120f40 + 0xc0))(aiStack_1a8,DAT_00120f40,&ppuStack_d0);
+    if (&ppuStack_d0 == pppuStack_b0) {
+      pcVar7 = (code *)(*pppuStack_b0)[4];
+LAB_00110570:
+      (*pcVar7)();
+    }
+    else if (pppuStack_b0 != (undefined ***)0x0) {
+      pcVar7 = (code *)(*pppuStack_b0)[5];
+      goto LAB_00110570;
+    }
+    uStack_188 = 1;
+    if (iStack_1ac != 0 || aiStack_1a8[0] != 0) {
+      xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_1a8);
+      goto LAB_001105a8;
+    }
+    android::hardware::details::return_status::~return_status((return_status *)aiStack_1a8);
+    *(bool *)(plVar5 + 2) = uStack_178._4_4_ == 2 || uStack_178._4_4_ == 5;
+    *(int *)((long)plVar5 + 0x7c) = uStack_178._4_4_;
+    *(undefined4 *)(plVar5 + 0xf) = (undefined4)uStack_170;
+    std::string::assign((char *)(plVar5 + 0xc));
+    std::string::assign((char *)(plVar5 + 9));
+    if ((char)uStack_180 != '\0') {
+      PerfStream::append((string *)(plVar5 + 3),"AC");
+    }
+    if (uStack_180._1_1_ != '\0') {
+      PerfStream::append((string *)(plVar5 + 3),"USB");
+    }
+    if (uStack_180._2_1_ != '\0') {
+      PerfStream::append((string *)(plVar5 + 3),"WIRELESS");
+    }
+    psVar11 = (string *)(plVar5 + 3);
+    if (((byte)*psVar11 & 1) == 0) {
+      if ((byte)*psVar11 >> 1 == 0) {
+LAB_0011069c:
+        std::string::assign((char *)psVar11);
+      }
+    }
+    else if (plVar5[4] == 0) goto LAB_0011069c;
+    std::string::operator=((string *)(plVar5 + 6),psVar11);
+    fVar14 = *(float *)(plVar5 + 0x11);
+    *(int *)((long)plVar5 + 0x84) = (int)plVar5[0x10];
+    *(float *)(plVar5 + 0x10) = (float)(int)uStack_168;
+    fVar13 = (float)uStack_158._4_4_ / 1000.0;
+    if (fVar14 != fVar13) {
+      *(float *)(plVar5 + 0x11) = fVar13;
+      *(float *)((long)plVar5 + 0x8c) = fVar14;
+      fVar14 = fVar13;
+    }
+    fVar13 = *(float *)(plVar5 + 0x12);
+    fVar15 = (float)(int)uStack_150 / 1000.0;
+    if (fVar13 != fVar15) {
+      *(float *)(plVar5 + 0x12) = fVar15;
+      *(float *)((long)plVar5 + 0x94) = fVar13;
+      fVar13 = fVar15;
+    }
+    if ((DAT_00120f49 & 1) == 0) {
+      DAT_00120f49 = 1;
+      *(float *)((long)plVar5 + 0x84) = (float)(int)uStack_168;
+      *(float *)((long)plVar5 + 0x8c) = fVar14;
+      *(float *)((long)plVar5 + 0x94) = fVar13;
+    }
+    *(undefined8 *)((long)plVar5 + 0xc4) = 0;
+    *(undefined8 *)((long)plVar5 + 0xbc) = 0;
+    *(undefined8 *)((long)plVar5 + 0xd4) = 0;
+    *(undefined8 *)((long)plVar5 + 0xcc) = 0;
+    *(undefined4 *)(plVar5 + 0x13) = (undefined4)uStack_158;
+    iVar8 = (*(int *)((long)plVar5 + 0xdc) + 199) % 200;
+    iVar1 = (int)plVar5[0x1c];
+    fVar14 = *(float *)((long)plVar5 + (long)iVar8 * 4 + 0xe4);
+    *(ulong *)((long)plVar5 + 0xa4) = CONCAT44(fVar14,fVar14);
+    *(ulong *)((long)plVar5 + 0x9c) = CONCAT44(fVar14,fVar14);
+    fVar13 = *(float *)((long)plVar5 + (long)iVar8 * 4 + 0x404);
+    *(ulong *)((long)plVar5 + 0xb4) = CONCAT44(fVar13,fVar13);
+    *(ulong *)((long)plVar5 + 0xac) = CONCAT44(fVar13,fVar13);
+    fVar15 = fVar14;
+    fVar16 = fVar13;
+    if (1 < iVar1) {
+      iVar8 = iVar8 + 199;
+      iVar9 = iVar1 + -1;
+      fVar18 = fVar14;
+      fVar17 = fVar13;
+      do {
+        iVar2 = iVar8 % 200;
+        iVar8 = iVar8 + -1;
+        fVar15 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0xe4) + fVar15;
+        *(float *)(plVar5 + 0x15) = fVar15;
+        fVar19 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0xe4);
+        if (fVar18 <= fVar19) {
+          fVar19 = fVar18;
+        }
+        fVar18 = fVar19;
+        *(float *)((long)plVar5 + 0xa4) = fVar18;
+        fVar19 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0xe4);
+        if (fVar19 <= fVar14) {
+          fVar19 = fVar14;
+        }
+        fVar14 = fVar19;
+        *(float *)(plVar5 + 0x14) = fVar14;
+        fVar16 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0x404) + fVar16;
+        *(float *)(plVar5 + 0x17) = fVar16;
+        fVar19 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0x404);
+        if (fVar17 <= fVar19) {
+          fVar19 = fVar17;
+        }
+        fVar17 = fVar19;
+        *(float *)((long)plVar5 + 0xb4) = fVar17;
+        fVar19 = *(float *)((long)plVar5 + (long)iVar2 * 4 + 0x404);
+        if (fVar19 <= fVar13) {
+          fVar19 = fVar13;
+        }
+        fVar13 = fVar19;
+        iVar9 = iVar9 + -1;
+        *(float *)(plVar5 + 0x16) = fVar13;
+      } while (iVar9 != 0);
+    }
+    *(float *)(plVar5 + 0x15) = fVar15 / (float)iVar1;
+    *(float *)(plVar5 + 0x17) = fVar16 / (float)iVar1;
+    lVar6 = PerfStream::ClockReader::getSteadyTime();
+    plVar5[0xe5] = lVar6;
+    uVar10 = 1;
+  }
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&uStack_120);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&uStack_130);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_148);
+LAB_0011088c:
+  if (*(long *)(lVar3 + 0x28) == lStack_98) {
+    return (void *)(ulong)uVar10;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00110408  snapshot  size=1212
+
+/* PerfStream::BatteryStats::snapshot(PerfStream::ClockReader&, bool) */
+
+undefined4 __thiscall
+PerfStream::BatteryStats::snapshot(BatteryStats *this,ClockReader *param_1,bool param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  long lVar3;
+  float fVar4;
+  undefined8 uVar5;
+  code *pcVar6;
+  int iVar7;
+  int iVar8;
+  undefined4 uVar9;
+  string *psVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  int local_17c;
+  int aiStack_178 [8];
+  undefined1 local_158;
+  undefined8 local_150;
+  undefined8 uStack_148;
+  undefined8 local_140;
+  undefined8 local_138;
+  undefined8 local_130;
+  undefined8 uStack_128;
+  undefined8 local_120;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  undefined4 local_108;
+  undefined8 local_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  byte local_d8 [16];
+  void *local_c8;
+  byte local_c0;
+  void *local_b0;
+  char local_a8;
+  undefined **local_a0;
+  int *local_98;
+  undefined8 *puStack_90;
+  undefined ***local_80;
+  long local_68;
+  
+  lVar3 = tpidr_el0;
+  local_68 = *(long *)(lVar3 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","BatteryStats: force sampled in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_d8,this,param_1);
+    if (local_a8 != '\0') {
+      if ((local_c0 & 1) != 0) {
+        operator_delete(local_b0);
+      }
+      if ((local_d8[0] & 1) != 0) {
+        operator_delete(local_c8);
+      }
+    }
+  }
+  if (*(int *)(this + 0xe0) == 0) {
+    uVar9 = 0;
+    goto LAB_0011088c;
+  }
+  local_17c = 0;
+  local_110 = 0;
+  uStack_128 = 0;
+  local_130 = 0;
+  uStack_118 = 0;
+  local_120 = 0;
+  uStack_148 = 0;
+  local_150 = 0;
+  local_138 = 0;
+  local_140 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_118);
+  local_108 = 0;
+  local_100 = 0;
+  uStack_f0 = 0;
+  local_f8 = 0x100000000;
+  local_e8 = 0x100000000;
+  if (DAT_00120f40 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+LAB_001105a8:
+    uVar9 = 0;
+  }
+  else {
+    local_98 = &local_17c;
+    local_a0 = &PTR____base_0011e678;
+    puStack_90 = &local_150;
+    local_80 = &local_a0;
+    (**(code **)(*DAT_00120f40 + 0xc0))(aiStack_178,DAT_00120f40,&local_a0);
+    if (&local_a0 == local_80) {
+      pcVar6 = (code *)(*local_80)[4];
+LAB_00110570:
+      (*pcVar6)();
+    }
+    else if (local_80 != (undefined ***)0x0) {
+      pcVar6 = (code *)(*local_80)[5];
+      goto LAB_00110570;
+    }
+    local_158 = 1;
+    if (local_17c != 0 || aiStack_178[0] != 0) {
+      xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_178);
+      goto LAB_001105a8;
+    }
+    android::hardware::details::return_status::~return_status((return_status *)aiStack_178);
+    this[0x10] = (BatteryStats)(uStack_148._4_4_ == 2 || uStack_148._4_4_ == 5);
+    *(int *)(this + 0x7c) = uStack_148._4_4_;
+    *(undefined4 *)(this + 0x78) = (undefined4)local_140;
+    std::string::assign((char *)(this + 0x60));
+    std::string::assign((char *)(this + 0x48));
+    if ((char)local_150 != '\0') {
+      append((string *)(this + 0x18),"AC");
+    }
+    if (local_150._1_1_ != '\0') {
+      append((string *)(this + 0x18),"USB");
+    }
+    if (local_150._2_1_ != '\0') {
+      append((string *)(this + 0x18),"WIRELESS");
+    }
+    psVar10 = (string *)(this + 0x18);
+    if (((byte)*psVar10 & 1) == 0) {
+      if ((byte)*psVar10 >> 1 == 0) {
+LAB_0011069c:
+        std::string::assign((char *)psVar10);
+      }
+    }
+    else if (*(long *)(this + 0x20) == 0) goto LAB_0011069c;
+    std::string::operator=((string *)(this + 0x30),psVar10);
+    fVar12 = *(float *)(this + 0x88);
+    *(undefined4 *)(this + 0x84) = *(undefined4 *)(this + 0x80);
+    *(float *)(this + 0x80) = (float)(int)local_138;
+    fVar11 = (float)uStack_128._4_4_ / 1000.0;
+    if (fVar12 != fVar11) {
+      *(float *)(this + 0x88) = fVar11;
+      *(float *)(this + 0x8c) = fVar12;
+      fVar12 = fVar11;
+    }
+    fVar11 = *(float *)(this + 0x90);
+    fVar13 = (float)(int)local_120 / 1000.0;
+    if (fVar11 != fVar13) {
+      *(float *)(this + 0x90) = fVar13;
+      *(float *)(this + 0x94) = fVar11;
+      fVar11 = fVar13;
+    }
+    if ((DAT_00120f49 & 1) == 0) {
+      DAT_00120f49 = 1;
+      *(float *)(this + 0x84) = (float)(int)local_138;
+      *(float *)(this + 0x8c) = fVar12;
+      *(float *)(this + 0x94) = fVar11;
+    }
+    *(undefined8 *)(this + 0xc4) = 0;
+    *(undefined8 *)(this + 0xbc) = 0;
+    *(undefined8 *)(this + 0xd4) = 0;
+    *(undefined8 *)(this + 0xcc) = 0;
+    *(undefined4 *)(this + 0x98) = (undefined4)uStack_128;
+    iVar7 = (*(int *)(this + 0xdc) + 199) % 200;
+    iVar1 = *(int *)(this + 0xe0);
+    fVar12 = *(float *)(this + (long)iVar7 * 4 + 0xe4);
+    *(ulong *)(this + 0xa4) = CONCAT44(fVar12,fVar12);
+    *(ulong *)(this + 0x9c) = CONCAT44(fVar12,fVar12);
+    fVar11 = *(float *)(this + (long)iVar7 * 4 + 0x404);
+    *(ulong *)(this + 0xb4) = CONCAT44(fVar11,fVar11);
+    *(ulong *)(this + 0xac) = CONCAT44(fVar11,fVar11);
+    fVar13 = fVar12;
+    fVar14 = fVar11;
+    if (1 < iVar1) {
+      iVar7 = iVar7 + 199;
+      iVar8 = iVar1 + -1;
+      fVar16 = fVar12;
+      fVar15 = fVar11;
+      do {
+        iVar2 = iVar7 % 200;
+        iVar7 = iVar7 + -1;
+        fVar13 = *(float *)(this + (long)iVar2 * 4 + 0xe4) + fVar13;
+        *(float *)(this + 0xa8) = fVar13;
+        fVar4 = *(float *)(this + (long)iVar2 * 4 + 0xe4);
+        if (fVar16 <= *(float *)(this + (long)iVar2 * 4 + 0xe4)) {
+          fVar4 = fVar16;
+        }
+        fVar16 = fVar4;
+        *(float *)(this + 0xa4) = fVar16;
+        fVar4 = *(float *)(this + (long)iVar2 * 4 + 0xe4);
+        if (*(float *)(this + (long)iVar2 * 4 + 0xe4) <= fVar12) {
+          fVar4 = fVar12;
+        }
+        fVar12 = fVar4;
+        *(float *)(this + 0xa0) = fVar12;
+        fVar14 = *(float *)(this + (long)iVar2 * 4 + 0x404) + fVar14;
+        *(float *)(this + 0xb8) = fVar14;
+        fVar4 = *(float *)(this + (long)iVar2 * 4 + 0x404);
+        if (fVar15 <= *(float *)(this + (long)iVar2 * 4 + 0x404)) {
+          fVar4 = fVar15;
+        }
+        fVar15 = fVar4;
+        *(float *)(this + 0xb4) = fVar15;
+        fVar4 = *(float *)(this + (long)iVar2 * 4 + 0x404);
+        if (*(float *)(this + (long)iVar2 * 4 + 0x404) <= fVar11) {
+          fVar4 = fVar11;
+        }
+        fVar11 = fVar4;
+        iVar8 = iVar8 + -1;
+        *(float *)(this + 0xb0) = fVar11;
+      } while (iVar8 != 0);
+    }
+    *(float *)(this + 0xa8) = fVar13 / (float)iVar1;
+    *(float *)(this + 0xb8) = fVar14 / (float)iVar1;
+    uVar5 = PerfStream::ClockReader::getSteadyTime();
+    *(undefined8 *)(this + 0x728) = uVar5;
+    uVar9 = 1;
+  }
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&uStack_f0);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_100);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_118);
+LAB_0011088c:
+  if (*(long *)(lVar3 + 0x28) == local_68) {
+    return uVar9;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001108c4  append  size=320
+
+/* PerfStream::append(std::string&, char const*) */
+
+void PerfStream::append(string *param_1,char *param_2)
+
+{
+  ulong uVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  string sVar4;
+  long lVar5;
+  void *pvVar6;
+  string *psVar7;
+  string local_78 [16];
+  void *local_68;
+  string local_60 [16];
+  void *local_50;
+  undefined7 uStack_48;
+  undefined1 local_41;
+  undefined7 uStack_40;
+  long local_38;
+  
+  lVar5 = tpidr_el0;
+  local_38 = *(long *)(lVar5 + 0x28);
+  uVar1 = (ulong)((byte)*param_1 >> 1);
+  if (((byte)*param_1 & 1) != 0) {
+    uVar1 = *(ulong *)(param_1 + 8);
+  }
+  pcVar2 = &DAT_00120ec8;
+  if (uVar1 != 0) {
+    pcVar2 = "";
+  }
+  std::string::string<decltype(nullptr)>(local_60,pcVar2);
+  std::string::string<decltype(nullptr)>(local_78,param_2);
+  pvVar6 = (void *)((ulong)local_78 | 1);
+  if (((byte)local_78[0] & 1) != 0) {
+    pvVar6 = local_68;
+  }
+  psVar7 = (string *)std::string::append((char *)local_60,(ulong)pvVar6);
+  uVar3 = *(undefined8 *)(psVar7 + 0x10);
+  sVar4 = *psVar7;
+  uStack_40 = (undefined7)((ulong)*(undefined8 *)(psVar7 + 8) >> 8);
+  uStack_48 = (undefined7)*(undefined8 *)(psVar7 + 1);
+  local_41 = (undefined1)((ulong)*(undefined8 *)(psVar7 + 1) >> 0x38);
+  *(undefined8 *)psVar7 = 0;
+  *(undefined8 *)(psVar7 + 8) = 0;
+  *(undefined8 *)(psVar7 + 0x10) = 0;
+  if (((byte)*param_1 & 1) == 0) {
+    *(undefined2 *)param_1 = 0;
+  }
+  else {
+    **(undefined1 **)(param_1 + 0x10) = 0;
+    *(undefined8 *)(param_1 + 8) = 0;
+    if (((byte)*param_1 & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x10));
+      *(undefined8 *)param_1 = 0;
+    }
+  }
+  *param_1 = sVar4;
+  *(ulong *)(param_1 + 8) = CONCAT71(uStack_40,local_41);
+  *(undefined8 *)(param_1 + 0x10) = uVar3;
+  *(ulong *)(param_1 + 1) = CONCAT17(local_41,uStack_48);
+  uStack_40 = 0;
+  uStack_48 = 0;
+  local_41 = 0;
+  if (((byte)local_78[0] & 1) != 0) {
+    operator_delete(local_68);
+  }
+  if (((byte)local_60[0] & 1) != 0) {
+    operator_delete(local_50);
+  }
+  if (*(long *)(lVar5 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 00110a04  ~BatteryStats  size=116
+
+/* PerfStream::BatteryStats::~BatteryStats() */
+
+void __thiscall PerfStream::BatteryStats::~BatteryStats(BatteryStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f7c0 + 0x10;
+  if (((byte)this[0x60] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x70));
+  }
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  if (((byte)this[0x30] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x40));
+  }
+  if (((byte)this[0x18] & 1) == 0) {
+    return;
+  }
+  operator_delete(*(void **)(this + 0x28));
+  return;
+}
+
+
+// ==== 00110a78  ~BatteryStats  size=112
+
+/* PerfStream::BatteryStats::~BatteryStats() */
+
+void __thiscall PerfStream::BatteryStats::~BatteryStats(BatteryStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f7c0 + 0x10;
+  if (((byte)this[0x60] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x70));
+  }
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  if (((byte)this[0x30] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x40));
+  }
+  if (((byte)this[0x18] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x28));
+  }
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00110ae8  acquireResources  size=8
+
+/* PerfStream::Provider::acquireResources(PerfStream::NotificationRouter, PerfStream::ClockReader&)
+    */
+
+undefined8 PerfStream::Provider::acquireResources(void)
+
+{
+  return 1;
+}
+
+
+// ==== 00110af0  ~__base  size=4
+
+/* std::__function::__base<void (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&)>::~__base()
+    */
+
+void __thiscall
+std::__function::
+__base<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+::~__base(__base<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+          *this)
+
+{
+  return;
+}
+
+
+// ==== 00110af4  __value_func  size=104
+
+/* std::__function::__value_func<void ()>::__value_func(std::__function::__value_func<void ()>
+   const&) */
+
+void __thiscall
+std::__function::__value_func<void()>::__value_func
+          (__value_func<void()> *this,__value_func *param_1)
+
+{
+  undefined8 uVar1;
+  __value_func *p_Var2;
+  
+  p_Var2 = *(__value_func **)(param_1 + 0x20);
+  if (p_Var2 == (__value_func *)0x0) {
+    *(undefined8 *)(this + 0x20) = 0;
+  }
+  else {
+    if (param_1 == p_Var2) {
+      *(__value_func<void()> **)(this + 0x20) = this;
+                    /* WARNING: Could not recover jumptable at 0x00110b58. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (**(code **)(**(long **)(param_1 + 0x20) + 0x18))(*(long **)(param_1 + 0x20),this);
+      return;
+    }
+    uVar1 = (**(code **)(*(long *)p_Var2 + 0x10))(p_Var2);
+    *(undefined8 *)(this + 0x20) = uVar1;
+  }
+  return;
+}
+
+
+// ==== 00110b5c  isRemote  size=8
+
+/* android::hardware::thermal::V2_0::IThermalChangedCallback::isRemote() const */
+
+undefined8 android::hardware::thermal::V2_0::IThermalChangedCallback::isRemote(void)
+
+{
+  return 0;
+}
+
+
+// ==== 00110b64  ~HealthInfoCallback  size=104
+
+/* HealthInfoCallback::~HealthInfoCallback() */
+
+void __thiscall HealthInfoCallback::~HealthInfoCallback(HealthInfoCallback *this)
+
+{
+  undefined *puVar1;
+  HealthInfoCallback *pHVar2;
+  code *pcVar3;
+  
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)this = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(this + 0x40) = puVar1;
+  pHVar2 = *(HealthInfoCallback **)(this + 0x30);
+  if (this + 0x10 == pHVar2) {
+    pcVar3 = *(code **)(*(long *)pHVar2 + 0x20);
+  }
+  else {
+    if (pHVar2 == (HealthInfoCallback *)0x0) goto LAB_00110bbc;
+    pcVar3 = *(code **)(*(long *)pHVar2 + 0x28);
+  }
+  (*pcVar3)();
+LAB_00110bbc:
+  android::RefBase::~RefBase((RefBase *)(this + 0x40));
+  return;
+}
+
+
+// ==== 00110bcc  ~HealthInfoCallback  size=112
+
+/* HealthInfoCallback::~HealthInfoCallback() */
+
+void __thiscall HealthInfoCallback::~HealthInfoCallback(HealthInfoCallback *this)
+
+{
+  undefined *puVar1;
+  HealthInfoCallback *pHVar2;
+  code *pcVar3;
+  
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)this = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(this + 0x40) = puVar1;
+  pHVar2 = *(HealthInfoCallback **)(this + 0x30);
+  if (this + 0x10 == pHVar2) {
+    pcVar3 = *(code **)(*(long *)pHVar2 + 0x20);
+  }
+  else {
+    if (pHVar2 == (HealthInfoCallback *)0x0) goto LAB_00110c24;
+    pcVar3 = *(code **)(*(long *)pHVar2 + 0x28);
+  }
+  (*pcVar3)();
+LAB_00110c24:
+  android::RefBase::~RefBase((RefBase *)(this + 0x40));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00110c3c  healthInfoChanged  size=16
+
+/* HealthInfoCallback::healthInfoChanged(android::hardware::health::V2_0::HealthInfo const&) */
+
+void HealthInfoCallback::healthInfoChanged(HealthInfo *param_1)
+
+{
+  undefined8 *in_x8;
+  
+  *(undefined1 *)(in_x8 + 4) = 0;
+  in_x8[1] = 0;
+  *in_x8 = 0;
+  in_x8[3] = 0;
+  in_x8[2] = 0;
+  return;
+}
+
+
+// ==== 00110c4c  ~HealthInfoCallback  size=112
+
+/* virtual thunk to HealthInfoCallback::~HealthInfoCallback() */
+
+void __thiscall HealthInfoCallback::~HealthInfoCallback(HealthInfoCallback *this)
+
+{
+  undefined *puVar1;
+  HealthInfoCallback *pHVar2;
+  HealthInfoCallback *pHVar3;
+  code *pcVar4;
+  
+  pHVar2 = this + *(long *)(*(long *)this + -0x18);
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)pHVar2 = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(pHVar2 + 0x40) = puVar1;
+  pHVar3 = *(HealthInfoCallback **)(pHVar2 + 0x30);
+  if (pHVar2 + 0x10 == pHVar3) {
+    pcVar4 = *(code **)(*(long *)pHVar3 + 0x20);
+  }
+  else {
+    if (pHVar3 == (HealthInfoCallback *)0x0) goto LAB_00110cac;
+    pcVar4 = *(code **)(*(long *)pHVar3 + 0x28);
+  }
+  (*pcVar4)();
+LAB_00110cac:
+  android::RefBase::~RefBase((RefBase *)(pHVar2 + 0x40));
+  return;
+}
+
+
+// ==== 00110cbc  ~HealthInfoCallback  size=120
+
+/* virtual thunk to HealthInfoCallback::~HealthInfoCallback() */
+
+void __thiscall HealthInfoCallback::~HealthInfoCallback(HealthInfoCallback *this)
+
+{
+  undefined *puVar1;
+  HealthInfoCallback *pHVar2;
+  HealthInfoCallback *pHVar3;
+  code *pcVar4;
+  
+  pHVar2 = this + *(long *)(*(long *)this + -0x18);
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)pHVar2 = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(pHVar2 + 0x40) = puVar1;
+  pHVar3 = *(HealthInfoCallback **)(pHVar2 + 0x30);
+  if (pHVar2 + 0x10 == pHVar3) {
+    pcVar4 = *(code **)(*(long *)pHVar3 + 0x20);
+  }
+  else {
+    if (pHVar3 == (HealthInfoCallback *)0x0) goto LAB_00110d1c;
+    pcVar4 = *(code **)(*(long *)pHVar3 + 0x28);
+  }
+  (*pcVar4)();
+LAB_00110d1c:
+  android::RefBase::~RefBase((RefBase *)(pHVar2 + 0x40));
+  operator_delete(pHVar2);
+  return;
+}
+
+
+// ==== 00110d34  ~hidl_vec  size=120
+
+/* android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec() */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+          (hidl_vec<android::hardware::health::V2_0::StorageInfo> *this)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if ((this[0xc] != (hidl_vec<android::hardware::health::V2_0::StorageInfo>)0x0) &&
+     (lVar2 = *(long *)this, lVar2 != 0)) {
+    lVar1 = *(long *)(lVar2 + -8);
+    if (lVar1 != 0) {
+      lVar1 = lVar1 * 0x30;
+      do {
+        android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar2 + lVar1 + -0x10));
+        android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar2 + lVar1 + -0x28));
+        lVar1 = lVar1 + -0x30;
+      } while (lVar1 != 0);
+    }
+    operator_delete__((long *)(lVar2 + -8));
+  }
+  *(undefined8 *)this = 0;
+  return;
+}
+
+
+// ==== 00110dac  ~hidl_vec  size=104
+
+/* android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec() */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+          (hidl_vec<android::hardware::health::V2_0::DiskStats> *this)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if ((this[0xc] != (hidl_vec<android::hardware::health::V2_0::DiskStats>)0x0) &&
+     (lVar1 = *(long *)this, lVar1 != 0)) {
+    lVar2 = *(long *)(lVar1 + -8);
+    if (lVar2 != 0) {
+      lVar2 = lVar2 * 0x70;
+      do {
+        android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar1 + -0x10 + lVar2));
+        lVar2 = lVar2 + -0x70;
+      } while (lVar2 != 0);
+    }
+    operator_delete__((long *)(lVar1 + -8));
+  }
+  *(undefined8 *)this = 0;
+  return;
+}
+
+
+// ==== 00110e14  ~__func  size=4
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_2,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&)>::~__func()
+    */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_2,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+::~__func(__func<PerfStream::ThermalStats::sampleHAL()::__2,std::allocator<PerfStream::ThermalStats::sampleHAL()::__2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+          *this)
+
+{
+  (*(code *)PTR_operator_delete_0011f950)();
+  return;
+}
+
+
+// ==== 00110e18  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>, void
+   (android::hardware::health::V2_0::Result, int)>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>,void(android::hardware::health::V2_0::Result,int)>
+::__clone(__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0>,void(android::hardware::health::V2_0::Result,int)>
+          *this)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = (undefined8 *)operator_new(0x18);
+  *puVar1 = &PTR____base_0011e630;
+  uVar2 = *(undefined8 *)(this + 8);
+  puVar1[2] = *(undefined8 *)(this + 0x10);
+  puVar1[1] = uVar2;
+  return;
+}
+
+
+// ==== 00110e50  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>, void
+   (android::hardware::health::V2_0::Result, int)>::__clone(std::__function::__base<void
+   (android::hardware::health::V2_0::Result, int)>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>,void(android::hardware::health::V2_0::Result,int)>
+::__clone(__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0>,void(android::hardware::health::V2_0::Result,int)>
+          *this,__base *param_1)
+
+{
+  undefined8 uVar1;
+  
+  *(undefined ***)param_1 = &PTR____base_0011e630;
+  uVar1 = *(undefined8 *)(this + 8);
+  *(undefined8 *)(param_1 + 0x10) = *(undefined8 *)(this + 0x10);
+  *(undefined8 *)(param_1 + 8) = uVar1;
+  return;
+}
+
+
+// ==== 00110e68  operator()  size=28
+
+/* std::__function::__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>, void
+   (android::hardware::health::V2_0::Result,
+   int)>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::health::V2_0::Result&&, int&&) */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::$_0>,void(android::hardware::health::V2_0::Result,int)>
+::operator()(__func<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0,std::allocator<PerfStream::BatteryStats::sample(PerfStream::ClockReader&)::__0>,void(android::hardware::health::V2_0::Result,int)>
+             *this,Result *param_1,int *param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = *param_2;
+  **(undefined4 **)(this + 8) = *(undefined4 *)param_1;
+  **(long **)(this + 0x10) = (long)iVar1;
+  return;
+}
+
+
+// ==== 00110e84  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24, std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24>, void (android::hardware::health::V2_0::Result,
+   android::hardware::health::V2_0::HealthInfo const&)>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+::__clone(__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+          *this)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = (undefined8 *)operator_new(0x18);
+  *puVar1 = &PTR____base_0011e678;
+  uVar2 = *(undefined8 *)(this + 8);
+  puVar1[2] = *(undefined8 *)(this + 0x10);
+  puVar1[1] = uVar2;
+  return;
+}
+
+
+// ==== 00110ebc  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24, std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24>, void (android::hardware::health::V2_0::Result,
+   android::hardware::health::V2_0::HealthInfo const&)>::__clone(std::__function::__base<void
+   (android::hardware::health::V2_0::Result, android::hardware::health::V2_0::HealthInfo const&)>*)
+   const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+::__clone(__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+          *this,__base *param_1)
+
+{
+  undefined8 uVar1;
+  
+  *(undefined ***)param_1 = &PTR____base_0011e678;
+  uVar1 = *(undefined8 *)(this + 8);
+  *(undefined8 *)(param_1 + 0x10) = *(undefined8 *)(this + 0x10);
+  *(undefined8 *)(param_1 + 8) = uVar1;
+  return;
+}
+
+
+// ==== 00110ed4  operator()  size=300
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24, std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,
+   bool)::$_24>, void (android::hardware::health::V2_0::Result,
+   android::hardware::health::V2_0::HealthInfo
+   const&)>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::health::V2_0::Result&&,
+   android::hardware::health::V2_0::HealthInfo const&) */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::$_24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+::operator()(__func<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24,std::allocator<PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&,bool)::__24>,void(android::hardware::health::V2_0::Result,android::hardware::health::V2_0::HealthInfo_const&)>
+             *this,Result *param_1,HealthInfo *param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  long lVar3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  hidl_string ahStack_98 [16];
+  undefined4 local_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  long local_58;
+  
+  lVar3 = tpidr_el0;
+  local_58 = *(long *)(lVar3 + 0x28);
+  uVar10 = *(undefined8 *)(param_2 + 0x18);
+  uVar9 = *(undefined8 *)(param_2 + 0x10);
+  uVar6 = *(undefined8 *)(param_2 + 0x28);
+  uVar5 = *(undefined8 *)(param_2 + 0x20);
+  uVar1 = *(undefined4 *)(param_2 + 0x30);
+  uVar8 = *(undefined8 *)(param_2 + 8);
+  uVar7 = *(undefined8 *)param_2;
+  uVar2 = *(undefined4 *)param_1;
+  android::hardware::hidl_string::hidl_string(ahStack_98,(hidl_string *)(param_2 + 0x38));
+  local_88 = *(undefined4 *)(param_2 + 0x48);
+  local_80 = 0;
+  uStack_78 = 0x100000000;
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::operator=
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_80,
+             (hidl_vec *)(param_2 + 0x50));
+  local_70 = 0;
+  uStack_68 = 0x100000000;
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::operator=
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&local_70,
+             (hidl_vec *)(param_2 + 0x60));
+  **(undefined4 **)(this + 8) = uVar2;
+  puVar4 = *(undefined8 **)(this + 0x10);
+  puVar4[1] = uVar8;
+  *puVar4 = uVar7;
+  puVar4[3] = uVar10;
+  puVar4[2] = uVar9;
+  puVar4[5] = uVar6;
+  puVar4[4] = uVar5;
+  *(undefined4 *)(puVar4 + 6) = uVar1;
+  android::hardware::hidl_string::operator=((hidl_string *)(puVar4 + 7),ahStack_98);
+  *(undefined4 *)(puVar4 + 9) = local_88;
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::operator=
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)(puVar4 + 10),
+             (hidl_vec *)&local_80);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::operator=
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)(puVar4 + 0xc),
+             (hidl_vec *)&local_70);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&local_70);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_80);
+  android::hardware::hidl_string::~hidl_string(ahStack_98);
+  if (*(long *)(lVar3 + 0x28) == local_58) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00111000  operator=  size=140
+
+/* android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>
+   const&) */
+
+hidl_vec<android::hardware::health::V2_0::DiskStats> * __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::operator=
+          (hidl_vec<android::hardware::health::V2_0::DiskStats> *this,hidl_vec *param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if (this != (hidl_vec<android::hardware::health::V2_0::DiskStats> *)param_1) {
+    if ((this[0xc] != (hidl_vec<android::hardware::health::V2_0::DiskStats>)0x0) &&
+       (lVar1 = *(long *)this, lVar1 != 0)) {
+      lVar2 = *(long *)(lVar1 + -8);
+      if (lVar2 != 0) {
+        lVar2 = lVar2 * 0x70;
+        do {
+          android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar1 + -0x10 + lVar2));
+          lVar2 = lVar2 + -0x70;
+        } while (lVar2 != 0);
+      }
+      operator_delete__((long *)(lVar1 + -8));
+    }
+    copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>>
+              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+  }
+  return this;
+}
+
+
+// ==== 0011108c  operator=  size=148
+
+/* android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>
+   const&) */
+
+hidl_vec<android::hardware::health::V2_0::StorageInfo> * __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::operator=
+          (hidl_vec<android::hardware::health::V2_0::StorageInfo> *this,hidl_vec *param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if (this != (hidl_vec<android::hardware::health::V2_0::StorageInfo> *)param_1) {
+    if ((this[0xc] != (hidl_vec<android::hardware::health::V2_0::StorageInfo>)0x0) &&
+       (lVar2 = *(long *)this, lVar2 != 0)) {
+      lVar1 = *(long *)(lVar2 + -8);
+      if (lVar1 != 0) {
+        lVar1 = lVar1 * 0x30;
+        do {
+          android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar2 + lVar1 + -0x10));
+          android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar2 + lVar1 + -0x28));
+          lVar1 = lVar1 + -0x30;
+        } while (lVar1 != 0);
+      }
+      operator_delete__((long *)(lVar2 + -8));
+    }
+    copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>>
+              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+  }
+  return this;
+}
+
+
+// ==== 00111120  copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>>  size=256
+
+/* void 
+   android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>
+   >(android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats> const&, unsigned long)
+    */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::
+copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>>
+          (hidl_vec<android::hardware::health::V2_0::DiskStats> *this,hidl_vec *param_1,
+          ulong param_2)
+
+{
+  void *__dest;
+  void *__src;
+  undefined1 auVar1 [16];
+  ulong *puVar2;
+  ulong uVar3;
+  ulong *puVar4;
+  long lVar5;
+  long lVar6;
+  
+  *(int *)(this + 8) = (int)param_2;
+  this[0xc] = (hidl_vec<android::hardware::health::V2_0::DiskStats>)0x1;
+  if ((int)param_2 == 0) {
+    *(undefined8 *)this = 0;
+  }
+  else {
+    auVar1._8_8_ = 0;
+    auVar1._0_8_ = param_2;
+    uVar3 = param_2 * 0x70 | 8;
+    if (SUB168(auVar1 * ZEXT816(0x70),8) != 0) {
+      uVar3 = 0xffffffffffffffff;
+    }
+    puVar2 = (ulong *)operator_new__(uVar3);
+    puVar4 = puVar2 + 1;
+    *puVar2 = param_2;
+    if (param_2 == 0) {
+      *(ulong **)this = puVar4;
+    }
+    else {
+      puVar2 = puVar4;
+      do {
+        puVar2[9] = 0;
+        puVar2[8] = 0;
+        puVar2[0xb] = 0;
+        puVar2[10] = 0;
+        puVar2[5] = 0;
+        puVar2[4] = 0;
+        puVar2[7] = 0;
+        puVar2[6] = 0;
+        puVar2[1] = 0;
+        *puVar2 = 0;
+        puVar2[3] = 0;
+        puVar2[2] = 0;
+        puVar2[0xd] = 0;
+        *(undefined8 *)(puVar2 + 0xc) = 0;
+        android::hardware::hidl_string::hidl_string((hidl_string *)(puVar2 + 0xc));
+        puVar2 = puVar2 + 0xe;
+      } while (puVar2 != puVar4 + param_2 * 0xe);
+      *(ulong **)this = puVar4;
+      if (param_2 != 0) {
+        lVar5 = 0;
+        lVar6 = param_2 - 1;
+        while( true ) {
+          __dest = (void *)((long)puVar4 + lVar5);
+          __src = (void *)(*(long *)param_1 + lVar5);
+          memcpy(__dest,__src,0x58);
+          *(undefined2 *)((long)__dest + 0x58) = *(undefined2 *)((long)__src + 0x58);
+          android::hardware::hidl_string::operator=
+                    ((hidl_string *)((long)__dest + 0x60),(hidl_string *)((long)__src + 0x60));
+          if (lVar6 == 0) break;
+          puVar4 = *(ulong **)this;
+          lVar6 = lVar6 + -1;
+          lVar5 = lVar5 + 0x70;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 00111220  copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>>  size=284
+
+/* void 
+   android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>
+   >(android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo> const&, unsigned
+   long) */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::
+copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>>
+          (hidl_vec<android::hardware::health::V2_0::StorageInfo> *this,hidl_vec *param_1,
+          ulong param_2)
+
+{
+  undefined2 *puVar1;
+  undefined2 *puVar2;
+  ulong uVar3;
+  undefined2 uVar4;
+  undefined1 auVar5 [16];
+  ulong *puVar6;
+  ulong *puVar7;
+  long lVar8;
+  long lVar9;
+  
+  *(int *)(this + 8) = (int)param_2;
+  this[0xc] = (hidl_vec<android::hardware::health::V2_0::StorageInfo>)0x1;
+  if ((int)param_2 == 0) {
+    *(undefined8 *)this = 0;
+  }
+  else {
+    auVar5._8_8_ = 0;
+    auVar5._0_8_ = param_2;
+    uVar3 = param_2 * 0x30 | 8;
+    if (SUB168(auVar5 * ZEXT816(0x30),8) != 0) {
+      uVar3 = 0xffffffffffffffff;
+    }
+    puVar6 = (ulong *)operator_new__(uVar3);
+    puVar7 = puVar6 + 1;
+    *puVar6 = param_2;
+    if (param_2 == 0) {
+      *(ulong **)this = puVar7;
+    }
+    else {
+      puVar6 = puVar7;
+      do {
+        puVar6[1] = 0;
+        *puVar6 = 0;
+        puVar6[3] = 0;
+        puVar6[2] = 0;
+        puVar6[5] = 0;
+        *(undefined8 *)(puVar6 + 4) = 0;
+        android::hardware::hidl_string::hidl_string((hidl_string *)(puVar6 + 1));
+        android::hardware::hidl_string::hidl_string((hidl_string *)(puVar6 + 4));
+        puVar6 = puVar6 + 6;
+      } while (puVar6 != puVar7 + param_2 * 6);
+      *(ulong **)this = puVar7;
+      if (param_2 != 0) {
+        lVar9 = 0;
+        lVar8 = param_2 - 1;
+        while( true ) {
+          puVar1 = (undefined2 *)((long)puVar7 + lVar9);
+          puVar2 = (undefined2 *)(*(long *)param_1 + lVar9);
+          *puVar1 = *puVar2;
+          android::hardware::hidl_string::operator=
+                    ((hidl_string *)(puVar1 + 4),(hidl_string *)(puVar2 + 4));
+          uVar4 = puVar2[0xe];
+          *(undefined4 *)(puVar1 + 0xc) = *(undefined4 *)(puVar2 + 0xc);
+          puVar1[0xe] = uVar4;
+          android::hardware::hidl_string::operator=
+                    ((hidl_string *)(puVar1 + 0x10),(hidl_string *)(puVar2 + 0x10));
+          if (lVar8 == 0) break;
+          puVar7 = *(ulong **)this;
+          lVar8 = lVar8 + -1;
+          lVar9 = lVar9 + 0x30;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 0011133c  _GLOBAL__sub_I_BatteryStats.cpp  size=84
+
+void _GLOBAL__sub_I_BatteryStats_cpp(void)
+
+{
+  DAT_00120f38 = 0;
+  __cxa_atexit(PTR__sp_0011f7c8,&DAT_00120f38,&PTR_LOOP_0011e450);
+  DAT_00120f40 = 0;
+  __cxa_atexit(PTR__sp_0011f7d0,&DAT_00120f40,&PTR_LOOP_0011e450);
+  return;
+}
+
+
+// ==== 00111390  name  size=12
+
+/* PerfStream::BatteryStatsStates::name() */
+
+char * PerfStream::BatteryStatsStates::name(void)
+
+{
+  return "BatteryStatsStates";
+}
+
+
+// ==== 0011139c  sampleRate  size=12
+
+/* PerfStream::BatteryStatsStates::sampleRate() */
+
+undefined1  [16] PerfStream::BatteryStatsStates::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 60000;
+  return auVar1;
+}
+
+
+// ==== 001113a8  isCharging  size=16
+
+/* PerfStream::BatteryStatsStates::isCharging(PerfStream::BatteryState) */
+
+bool __thiscall PerfStream::BatteryStatsStates::isCharging(undefined8 param_1,uint param_2)
+
+{
+  return (param_2 | 2) == 3;
+}
+
+
+// ==== 001113b8  isActive  size=12
+
+/* PerfStream::BatteryStatsStates::isActive(PerfStream::BatteryState) */
+
+bool __thiscall PerfStream::BatteryStatsStates::isActive(undefined8 param_1,uint param_2)
+
+{
+  return param_2 < 2;
+}
+
+
+// ==== 001113c4  shutdownEvent  size=24
+
+/* PerfStream::BatteryStatsStates::shutdownEvent() */
+
+void PerfStream::BatteryStatsStates::shutdownEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::shutdownEvent()");
+  return;
+}
+
+
+// ==== 001113dc  chargeStartEvent  size=24
+
+/* PerfStream::BatteryStatsStates::chargeStartEvent() */
+
+void PerfStream::BatteryStatsStates::chargeStartEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::chargeStartEvent()");
+  return;
+}
+
+
+// ==== 001113f4  chargeEndEvent  size=24
+
+/* PerfStream::BatteryStatsStates::chargeEndEvent() */
+
+void PerfStream::BatteryStatsStates::chargeEndEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::chargeEndEvent()");
+  return;
+}
+
+
+// ==== 0011140c  activeStartEvent  size=24
+
+/* PerfStream::BatteryStatsStates::activeStartEvent() */
+
+void PerfStream::BatteryStatsStates::activeStartEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::activeStartEvent()");
+  return;
+}
+
+
+// ==== 00111424  activeEndEvent  size=24
+
+/* PerfStream::BatteryStatsStates::activeEndEvent() */
+
+void PerfStream::BatteryStatsStates::activeEndEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::activeEndEvent()");
+  return;
+}
+
+
+// ==== 0011143c  nullEvent  size=24
+
+/* PerfStream::BatteryStatsStates::nullEvent() */
+
+void PerfStream::BatteryStatsStates::nullEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::nullEvent()");
+  return;
+}
+
+
+// ==== 00111454  batteryFullEvent  size=24
+
+/* PerfStream::BatteryStatsStates::batteryFullEvent() */
+
+void PerfStream::BatteryStatsStates::batteryFullEvent(void)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::batteryFullEvent()");
+  return;
+}
+
+
+// ==== 0011146c  createFSM  size=3780
+
+/* PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&) */
+
+void PerfStream::BatteryStatsStates::createFSM(ClockReader *param_1)
+
+{
+  long lVar1;
+  long *plVar2;
+  undefined8 uVar3;
+  code *pcVar4;
+  long lVar5;
+  string local_1180 [16];
+  void *local_1170;
+  string local_1168 [16];
+  void *local_1158;
+  string local_1150 [16];
+  void *local_1140;
+  string local_1138 [16];
+  void *local_1128;
+  string local_1120 [16];
+  void *local_1110;
+  string local_1108 [16];
+  void *local_10f8;
+  string local_10f0 [16];
+  void *local_10e0;
+  undefined4 local_10d8;
+  string local_10d0 [16];
+  void *local_10c0;
+  undefined4 local_10b8;
+  string local_10b0 [16];
+  void *local_10a0;
+  undefined4 local_1098;
+  string local_1090 [16];
+  void *local_1080;
+  undefined4 local_1078;
+  string local_1070 [16];
+  void *local_1060;
+  undefined4 local_1058;
+  string local_1050 [16];
+  void *local_1040;
+  undefined4 local_1038;
+  string local_1030 [16];
+  void *local_1020;
+  undefined4 local_1018;
+  string local_1010 [16];
+  void *local_1000;
+  undefined4 local_ff8;
+  string local_ff0 [16];
+  void *local_fe0;
+  undefined4 local_fd8;
+  string local_fd0 [16];
+  void *local_fc0;
+  undefined4 local_fb8;
+  string local_fb0 [16];
+  void *local_fa0;
+  undefined4 local_f98;
+  string local_f90 [16];
+  void *local_f80;
+  undefined4 local_f78;
+  string local_f70 [16];
+  void *local_f60;
+  undefined4 local_f58;
+  string local_f50 [16];
+  void *local_f40;
+  undefined4 local_f38;
+  string local_f30 [16];
+  void *local_f20;
+  undefined4 local_f18;
+  string local_f10 [16];
+  void *local_f00;
+  undefined4 local_ef8;
+  string local_ef0 [16];
+  void *local_ee0;
+  undefined4 local_ed8;
+  string local_ed0 [16];
+  void *local_ec0;
+  undefined4 local_eb8;
+  string local_eb0 [16];
+  void *local_ea0;
+  undefined4 local_e98;
+  string local_e90 [16];
+  void *local_e80;
+  undefined4 local_e78;
+  string local_e70 [16];
+  void *local_e60;
+  undefined4 local_e58;
+  string local_e50 [16];
+  void *local_e40;
+  undefined4 local_e38;
+  undefined4 local_e30;
+  undefined **local_e20;
+  ClockReader *local_e18;
+  __value_func *local_e00;
+  undefined4 local_df0;
+  undefined **local_de0;
+  ClockReader *local_dd8;
+  __value_func *local_dc0;
+  undefined4 local_db0;
+  undefined **local_da0;
+  ClockReader *local_d98;
+  __value_func *local_d80;
+  undefined4 local_d70;
+  undefined **local_d60;
+  ClockReader *local_d58;
+  __value_func *local_d40;
+  undefined4 local_d30;
+  undefined **local_d20;
+  ClockReader *local_d18;
+  __value_func *local_d00;
+  undefined4 local_cf0;
+  undefined **local_ce0;
+  ClockReader *local_cd8;
+  __value_func *local_cc0;
+  undefined4 local_cb0;
+  undefined **local_ca0;
+  ClockReader *local_c98;
+  __value_func *local_c80;
+  undefined4 local_c70;
+  undefined **local_c60;
+  ClockReader *local_c58;
+  __value_func *local_c40;
+  undefined4 local_c30;
+  undefined **local_c20;
+  ClockReader *local_c18;
+  __value_func *local_c00;
+  undefined4 local_bf0;
+  undefined **local_be0;
+  ClockReader *local_bd8;
+  __value_func *local_bc0;
+  undefined4 local_bb0;
+  undefined **local_ba0;
+  ClockReader *local_b98;
+  __value_func *local_b80;
+  undefined4 local_b70;
+  undefined **local_b60;
+  ClockReader *local_b58;
+  __value_func *local_b40;
+  undefined4 local_b30;
+  undefined **local_b20;
+  ClockReader *local_b18;
+  __value_func *local_b00;
+  undefined4 local_af0;
+  undefined **local_ae0;
+  ClockReader *local_ad8;
+  __value_func *local_ac0;
+  undefined4 local_ab0;
+  undefined **local_aa0;
+  ClockReader *local_a98;
+  __value_func *local_a80;
+  undefined4 local_a70;
+  undefined **local_a60;
+  ClockReader *local_a58;
+  __value_func *local_a40;
+  undefined4 local_a30;
+  undefined **local_a20;
+  ClockReader *local_a18;
+  __value_func *local_a00;
+  undefined4 local_9f0;
+  undefined **local_9e0;
+  ClockReader *local_9d8;
+  __value_func *local_9c0;
+  undefined4 local_9b0;
+  undefined **local_9a0;
+  ClockReader *local_998;
+  __value_func *local_980;
+  undefined4 local_970;
+  undefined **local_960;
+  ClockReader *local_958;
+  __value_func *local_940;
+  undefined4 local_930;
+  undefined **local_920;
+  ClockReader *local_918;
+  byte abStack_910 [16];
+  __value_func *local_900 [2];
+  undefined4 local_8f0;
+  undefined **local_8e0;
+  ClockReader *local_8d8;
+  __value_func *local_8c0 [2];
+  string asStack_8b0 [24];
+  undefined4 local_898;
+  undefined4 local_890;
+  __value_func<void()> a_Stack_880 [48];
+  string asStack_850 [24];
+  undefined4 local_838;
+  undefined4 local_830;
+  __value_func<void()> a_Stack_820 [48];
+  string asStack_7f0 [24];
+  undefined4 local_7d8;
+  undefined4 local_7d0;
+  __value_func<void()> a_Stack_7c0 [48];
+  string asStack_790 [24];
+  undefined4 local_778;
+  undefined4 local_770;
+  __value_func<void()> a_Stack_760 [48];
+  string asStack_730 [24];
+  undefined4 local_718;
+  undefined4 local_710;
+  __value_func<void()> a_Stack_700 [48];
+  string asStack_6d0 [24];
+  undefined4 local_6b8;
+  undefined4 local_6b0;
+  __value_func<void()> a_Stack_6a0 [48];
+  string asStack_670 [24];
+  undefined4 local_658;
+  undefined4 local_650;
+  __value_func<void()> a_Stack_640 [48];
+  string asStack_610 [24];
+  undefined4 local_5f8;
+  undefined4 local_5f0;
+  __value_func<void()> a_Stack_5e0 [48];
+  string asStack_5b0 [24];
+  undefined4 local_598;
+  undefined4 local_590;
+  __value_func<void()> a_Stack_580 [48];
+  string asStack_550 [24];
+  undefined4 local_538;
+  undefined4 local_530;
+  __value_func<void()> a_Stack_520 [48];
+  string asStack_4f0 [24];
+  undefined4 local_4d8;
+  undefined4 local_4d0;
+  __value_func<void()> a_Stack_4c0 [48];
+  string asStack_490 [24];
+  undefined4 local_478;
+  undefined4 local_470;
+  __value_func<void()> a_Stack_460 [48];
+  string asStack_430 [24];
+  undefined4 local_418;
+  undefined4 local_410;
+  __value_func<void()> a_Stack_400 [48];
+  string asStack_3d0 [24];
+  undefined4 local_3b8;
+  undefined4 local_3b0;
+  __value_func<void()> a_Stack_3a0 [48];
+  string asStack_370 [24];
+  undefined4 local_358;
+  undefined4 local_350;
+  __value_func<void()> a_Stack_340 [48];
+  string asStack_310 [24];
+  undefined4 local_2f8;
+  undefined4 local_2f0;
+  __value_func<void()> a_Stack_2e0 [48];
+  string asStack_2b0 [24];
+  undefined4 local_298;
+  undefined4 local_290;
+  __value_func<void()> a_Stack_280 [48];
+  string asStack_250 [24];
+  undefined4 local_238;
+  undefined4 local_230;
+  __value_func<void()> a_Stack_220 [48];
+  string asStack_1f0 [24];
+  undefined4 local_1d8;
+  undefined4 local_1d0;
+  __value_func<void()> a_Stack_1c0 [48];
+  string asStack_190 [24];
+  undefined4 local_178;
+  undefined4 local_170;
+  __value_func<void()> a_Stack_160 [48];
+  string asStack_130 [24];
+  undefined4 local_118;
+  undefined4 local_110;
+  __value_func<void()> a_Stack_100 [48];
+  string local_d0 [24];
+  undefined4 local_b8;
+  undefined4 local_b0;
+  __value_func<void()> a_Stack_a0 [48];
+  pair apStack_70 [8];
+  long local_68;
+  
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  std::string::string<decltype(nullptr)>(local_1108,"PowerConnected");
+  std::string::string<decltype(nullptr)>(local_1120,"PowerDisconnected");
+  std::string::string<decltype(nullptr)>(local_1138,"ScreenOff");
+  std::string::string<decltype(nullptr)>(local_1150,"ScreenOn");
+  std::string::string<decltype(nullptr)>(local_1168,"BatteryLow");
+  std::string::string<decltype(nullptr)>(local_1180,"BatteryFull");
+  std::string::string(local_e50,local_1108);
+  local_e38 = 0;
+  local_8f0 = 1;
+  local_8e0 = &PTR____base_0011e718;
+  local_8d8 = param_1;
+  local_8c0[0] = (__value_func *)&local_8e0;
+  std::string::string(asStack_8b0,local_e50);
+  local_890 = local_8f0;
+  local_898 = local_e38;
+  std::__function::__value_func<void()>::__value_func(a_Stack_880,(__value_func *)&local_8e0);
+  std::string::string(local_e70,local_1120);
+  local_e58 = 0;
+  local_930 = 0;
+  local_920 = &PTR____base_0011e760;
+  local_918 = param_1;
+  local_900[0] = (__value_func *)&local_920;
+  std::string::string(asStack_850,local_e70);
+  local_830 = local_930;
+  local_838 = local_e58;
+  std::__function::__value_func<void()>::__value_func(a_Stack_820,(__value_func *)&local_920);
+  std::string::string(local_e90,local_1138);
+  local_e78 = 0;
+  local_970 = 2;
+  local_960 = &PTR____base_0011e7a8;
+  local_958 = param_1;
+  local_940 = (__value_func *)&local_960;
+  std::string::string(asStack_7f0,local_e90);
+  local_7d0 = local_970;
+  local_7d8 = local_e78;
+  std::__function::__value_func<void()>::__value_func(a_Stack_7c0,(__value_func *)&local_960);
+  std::string::string(local_eb0,local_1150);
+  local_e98 = 0;
+  local_9b0 = 0;
+  local_9a0 = &PTR____base_0011e760;
+  local_998 = param_1;
+  local_980 = (__value_func *)&local_9a0;
+  std::string::string(asStack_790,local_eb0);
+  local_778 = local_e98;
+  local_770 = local_9b0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_760,(__value_func *)&local_9a0);
+  std::string::string(local_ed0,local_1168);
+  local_eb8 = 0;
+  local_9f0 = 3;
+  local_9e0 = &PTR____base_0011e7f0;
+  local_9d8 = param_1;
+  local_9c0 = (__value_func *)&local_9e0;
+  std::string::string(asStack_730,local_ed0);
+  local_718 = local_eb8;
+  local_710 = local_9f0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_700,(__value_func *)&local_9e0);
+  std::string::string(local_ef0,local_1108);
+  local_ed8 = 2;
+  local_a30 = 3;
+  local_a20 = &PTR____base_0011e718;
+  local_a18 = param_1;
+  local_a00 = (__value_func *)&local_a20;
+  std::string::string(asStack_6d0,local_ef0);
+  local_6b8 = local_ed8;
+  local_6b0 = local_a30;
+  std::__function::__value_func<void()>::__value_func(a_Stack_6a0,(__value_func *)&local_a20);
+  std::string::string(local_f10,local_1120);
+  local_ef8 = 2;
+  local_a70 = 2;
+  local_a60 = &PTR____base_0011e760;
+  local_a58 = param_1;
+  local_a40 = (__value_func *)&local_a60;
+  std::string::string(asStack_670,local_f10);
+  local_658 = local_ef8;
+  local_650 = local_a70;
+  std::__function::__value_func<void()>::__value_func(a_Stack_640,(__value_func *)&local_a60);
+  std::string::string(local_f30,local_1138);
+  local_f18 = 2;
+  local_ab0 = 2;
+  local_aa0 = &PTR____base_0011e760;
+  local_a98 = param_1;
+  local_a80 = (__value_func *)&local_aa0;
+  std::string::string(asStack_610,local_f30);
+  local_5f8 = local_f18;
+  local_5f0 = local_ab0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_5e0,(__value_func *)&local_aa0);
+  std::string::string(local_f50,local_1150);
+  local_f38 = 2;
+  local_af0 = 0;
+  local_ae0 = &PTR____base_0011e838;
+  local_ad8 = param_1;
+  local_ac0 = (__value_func *)&local_ae0;
+  std::string::string(asStack_5b0,local_f50);
+  local_598 = local_f38;
+  local_590 = local_af0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_580,(__value_func *)&local_ae0);
+  std::string::string(local_f70,local_1168);
+  local_f58 = 2;
+  local_b30 = 3;
+  local_b20 = &PTR____base_0011e7f0;
+  local_b18 = param_1;
+  local_b00 = (__value_func *)&local_b20;
+  std::string::string(asStack_550,local_f70);
+  local_538 = local_f58;
+  local_530 = local_b30;
+  std::__function::__value_func<void()>::__value_func(a_Stack_520,(__value_func *)&local_b20);
+  std::string::string(local_f90,local_1108);
+  local_f78 = 1;
+  local_b70 = 1;
+  local_b60 = &PTR____base_0011e718;
+  local_b58 = param_1;
+  local_b40 = (__value_func *)&local_b60;
+  std::string::string(asStack_4f0,local_f90);
+  local_4d8 = local_f78;
+  local_4d0 = local_b70;
+  std::__function::__value_func<void()>::__value_func(a_Stack_4c0,(__value_func *)&local_b60);
+  std::string::string(local_fb0,local_1120);
+  local_f98 = 1;
+  local_bb0 = 0;
+  local_ba0 = &PTR____base_0011e880;
+  local_b98 = param_1;
+  local_b80 = (__value_func *)&local_ba0;
+  std::string::string(asStack_490,local_fb0);
+  local_478 = local_f98;
+  local_470 = local_bb0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_460,(__value_func *)&local_ba0);
+  std::string::string(local_fd0,local_1138);
+  local_fb8 = 1;
+  local_bf0 = 3;
+  local_be0 = &PTR____base_0011e7a8;
+  local_bd8 = param_1;
+  local_bc0 = (__value_func *)&local_be0;
+  std::string::string(asStack_430,local_fd0);
+  local_418 = local_fb8;
+  local_410 = local_bf0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_400,(__value_func *)&local_be0);
+  std::string::string(local_ff0,local_1150);
+  local_fd8 = 1;
+  local_c30 = 1;
+  local_c20 = &PTR____base_0011e760;
+  local_c18 = param_1;
+  local_c00 = (__value_func *)&local_c20;
+  std::string::string(asStack_3d0,local_ff0);
+  local_3b8 = local_fd8;
+  local_3b0 = local_c30;
+  std::__function::__value_func<void()>::__value_func(a_Stack_3a0,(__value_func *)&local_c20);
+  std::string::string(local_1010,local_1168);
+  local_ff8 = 1;
+  local_c70 = 3;
+  local_c60 = &PTR____base_0011e7f0;
+  local_c58 = param_1;
+  local_c40 = (__value_func *)&local_c60;
+  std::string::string(asStack_370,local_1010);
+  local_358 = local_ff8;
+  local_350 = local_c70;
+  std::__function::__value_func<void()>::__value_func(a_Stack_340,(__value_func *)&local_c60);
+  std::string::string(local_1030,local_1180);
+  local_1018 = 1;
+  local_cb0 = 1;
+  local_ca0 = &PTR____base_0011e8c8;
+  local_c98 = param_1;
+  local_c80 = (__value_func *)&local_ca0;
+  std::string::string(asStack_310,local_1030);
+  local_2f8 = local_1018;
+  local_2f0 = local_cb0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_2e0,(__value_func *)&local_ca0);
+  std::string::string(local_1050,local_1108);
+  local_1038 = 3;
+  local_cf0 = 3;
+  local_ce0 = &PTR____base_0011e718;
+  local_cd8 = param_1;
+  local_cc0 = (__value_func *)&local_ce0;
+  std::string::string(asStack_2b0,local_1050);
+  local_298 = local_1038;
+  local_290 = local_cf0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_280,(__value_func *)&local_ce0);
+  std::string::string(local_1070,local_1120);
+  local_1058 = 3;
+  local_d30 = 2;
+  local_d20 = &PTR____base_0011e880;
+  local_d18 = param_1;
+  local_d00 = (__value_func *)&local_d20;
+  std::string::string(asStack_250,local_1070);
+  local_238 = local_1058;
+  local_230 = local_d30;
+  std::__function::__value_func<void()>::__value_func(a_Stack_220,(__value_func *)&local_d20);
+  std::string::string(local_1090,local_1138);
+  local_1078 = 3;
+  local_d70 = 3;
+  local_d60 = &PTR____base_0011e760;
+  local_d58 = param_1;
+  local_d40 = (__value_func *)&local_d60;
+  std::string::string(asStack_1f0,local_1090);
+  local_1d8 = local_1078;
+  local_1d0 = local_d70;
+  std::__function::__value_func<void()>::__value_func(a_Stack_1c0,(__value_func *)&local_d60);
+  std::string::string(local_10b0,local_1150);
+  local_1098 = 3;
+  local_db0 = 1;
+  local_da0 = &PTR____base_0011e838;
+  local_d98 = param_1;
+  local_d80 = (__value_func *)&local_da0;
+  std::string::string(asStack_190,local_10b0);
+  local_178 = local_1098;
+  local_170 = local_db0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_160,(__value_func *)&local_da0);
+  std::string::string(local_10d0,local_1168);
+  local_10b8 = 3;
+  local_df0 = 3;
+  local_de0 = &PTR____base_0011e7f0;
+  local_dd8 = param_1;
+  local_dc0 = (__value_func *)&local_de0;
+  std::string::string(asStack_130,local_10d0);
+  local_118 = local_10b8;
+  local_110 = local_df0;
+  std::__function::__value_func<void()>::__value_func(a_Stack_100,(__value_func *)&local_de0);
+  std::string::string(local_10f0,local_1180);
+  local_10d8 = 3;
+  local_e30 = 3;
+  local_e20 = &PTR____base_0011e8c8;
+  local_e18 = param_1;
+  local_e00 = (__value_func *)&local_e20;
+  std::string::string(local_d0,local_10f0);
+  local_b8 = local_10d8;
+  local_b0 = local_e30;
+  std::__function::__value_func<void()>::__value_func(a_Stack_a0,(__value_func *)&local_e20);
+  std::
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  ::
+  __assign_unique<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const*>
+            ((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+              *)(param_1 + 0x18),(pair *)asStack_8b0,apStack_70);
+  lVar5 = 0x840;
+  do {
+    plVar2 = *(long **)((long)local_8c0 + lVar5);
+    if ((long *)((long)&local_8e0 + lVar5) == plVar2) {
+      pcVar4 = *(code **)(*plVar2 + 0x20);
+LAB_00111ce4:
+      (*pcVar4)();
+    }
+    else if (plVar2 != (long *)0x0) {
+      pcVar4 = *(code **)(*plVar2 + 0x28);
+      goto LAB_00111ce4;
+    }
+    if ((abStack_910[lVar5] & 1) != 0) {
+      operator_delete(*(void **)((long)local_900 + lVar5));
+    }
+    lVar5 = lVar5 + -0x60;
+  } while (lVar5 != 0);
+  if ((__value_func *)&local_e20 == local_e00) {
+    pcVar4 = *(code **)(*(long *)local_e00 + 0x20);
+LAB_00111d30:
+    (*pcVar4)();
+  }
+  else if (local_e00 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_e00 + 0x28);
+    goto LAB_00111d30;
+  }
+  if (((byte)local_10f0[0] & 1) != 0) {
+    operator_delete(local_10e0);
+  }
+  if ((__value_func *)&local_de0 == local_dc0) {
+    pcVar4 = *(code **)(*(long *)local_dc0 + 0x20);
+LAB_00111d70:
+    (*pcVar4)();
+  }
+  else if (local_dc0 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_dc0 + 0x28);
+    goto LAB_00111d70;
+  }
+  if (((byte)local_10d0[0] & 1) != 0) {
+    operator_delete(local_10c0);
+  }
+  if ((__value_func *)&local_da0 == local_d80) {
+    pcVar4 = *(code **)(*(long *)local_d80 + 0x20);
+LAB_00111db0:
+    (*pcVar4)();
+  }
+  else if (local_d80 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_d80 + 0x28);
+    goto LAB_00111db0;
+  }
+  if (((byte)local_10b0[0] & 1) != 0) {
+    operator_delete(local_10a0);
+  }
+  if ((__value_func *)&local_d60 == local_d40) {
+    pcVar4 = *(code **)(*(long *)local_d40 + 0x20);
+LAB_00111df0:
+    (*pcVar4)();
+  }
+  else if (local_d40 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_d40 + 0x28);
+    goto LAB_00111df0;
+  }
+  if (((byte)local_1090[0] & 1) != 0) {
+    operator_delete(local_1080);
+  }
+  if ((__value_func *)&local_d20 == local_d00) {
+    pcVar4 = *(code **)(*(long *)local_d00 + 0x20);
+LAB_00111e30:
+    (*pcVar4)();
+  }
+  else if (local_d00 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_d00 + 0x28);
+    goto LAB_00111e30;
+  }
+  if (((byte)local_1070[0] & 1) != 0) {
+    operator_delete(local_1060);
+  }
+  if ((__value_func *)&local_ce0 == local_cc0) {
+    pcVar4 = *(code **)(*(long *)local_cc0 + 0x20);
+LAB_00111e70:
+    (*pcVar4)();
+  }
+  else if (local_cc0 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_cc0 + 0x28);
+    goto LAB_00111e70;
+  }
+  if (((byte)local_1050[0] & 1) != 0) {
+    operator_delete(local_1040);
+  }
+  if ((__value_func *)&local_ca0 == local_c80) {
+    pcVar4 = *(code **)(*(long *)local_c80 + 0x20);
+LAB_00111eb0:
+    (*pcVar4)();
+  }
+  else if (local_c80 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_c80 + 0x28);
+    goto LAB_00111eb0;
+  }
+  if (((byte)local_1030[0] & 1) != 0) {
+    operator_delete(local_1020);
+  }
+  if ((__value_func *)&local_c60 == local_c40) {
+    pcVar4 = *(code **)(*(long *)local_c40 + 0x20);
+LAB_00111ef0:
+    (*pcVar4)();
+  }
+  else if (local_c40 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_c40 + 0x28);
+    goto LAB_00111ef0;
+  }
+  if (((byte)local_1010[0] & 1) != 0) {
+    operator_delete(local_1000);
+  }
+  if ((__value_func *)&local_c20 == local_c00) {
+    pcVar4 = *(code **)(*(long *)local_c00 + 0x20);
+LAB_00111f30:
+    (*pcVar4)();
+  }
+  else if (local_c00 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_c00 + 0x28);
+    goto LAB_00111f30;
+  }
+  if (((byte)local_ff0[0] & 1) != 0) {
+    operator_delete(local_fe0);
+  }
+  if ((__value_func *)&local_be0 == local_bc0) {
+    pcVar4 = *(code **)(*(long *)local_bc0 + 0x20);
+LAB_00111f70:
+    (*pcVar4)();
+  }
+  else if (local_bc0 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_bc0 + 0x28);
+    goto LAB_00111f70;
+  }
+  if (((byte)local_fd0[0] & 1) != 0) {
+    operator_delete(local_fc0);
+  }
+  if ((__value_func *)&local_ba0 == local_b80) {
+    pcVar4 = *(code **)(*(long *)local_b80 + 0x20);
+LAB_00111fb0:
+    (*pcVar4)();
+  }
+  else if (local_b80 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_b80 + 0x28);
+    goto LAB_00111fb0;
+  }
+  if (((byte)local_fb0[0] & 1) != 0) {
+    operator_delete(local_fa0);
+  }
+  if ((__value_func *)&local_b60 == local_b40) {
+    pcVar4 = *(code **)(*(long *)local_b40 + 0x20);
+LAB_00111ff0:
+    (*pcVar4)();
+  }
+  else if (local_b40 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_b40 + 0x28);
+    goto LAB_00111ff0;
+  }
+  if (((byte)local_f90[0] & 1) != 0) {
+    operator_delete(local_f80);
+  }
+  if ((__value_func *)&local_b20 == local_b00) {
+    pcVar4 = *(code **)(*(long *)local_b00 + 0x20);
+LAB_00112030:
+    (*pcVar4)();
+  }
+  else if (local_b00 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_b00 + 0x28);
+    goto LAB_00112030;
+  }
+  if (((byte)local_f70[0] & 1) != 0) {
+    operator_delete(local_f60);
+  }
+  if ((__value_func *)&local_ae0 == local_ac0) {
+    pcVar4 = *(code **)(*(long *)local_ac0 + 0x20);
+LAB_00112070:
+    (*pcVar4)();
+  }
+  else if (local_ac0 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_ac0 + 0x28);
+    goto LAB_00112070;
+  }
+  if (((byte)local_f50[0] & 1) != 0) {
+    operator_delete(local_f40);
+  }
+  if ((__value_func *)&local_aa0 == local_a80) {
+    pcVar4 = *(code **)(*(long *)local_a80 + 0x20);
+LAB_001120b0:
+    (*pcVar4)();
+  }
+  else if (local_a80 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_a80 + 0x28);
+    goto LAB_001120b0;
+  }
+  if (((byte)local_f30[0] & 1) != 0) {
+    operator_delete(local_f20);
+  }
+  if ((__value_func *)&local_a60 == local_a40) {
+    pcVar4 = *(code **)(*(long *)local_a40 + 0x20);
+LAB_001120f0:
+    (*pcVar4)();
+  }
+  else if (local_a40 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_a40 + 0x28);
+    goto LAB_001120f0;
+  }
+  if (((byte)local_f10[0] & 1) != 0) {
+    operator_delete(local_f00);
+  }
+  if ((__value_func *)&local_a20 == local_a00) {
+    pcVar4 = *(code **)(*(long *)local_a00 + 0x20);
+LAB_00112130:
+    (*pcVar4)();
+  }
+  else if (local_a00 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_a00 + 0x28);
+    goto LAB_00112130;
+  }
+  if (((byte)local_ef0[0] & 1) != 0) {
+    operator_delete(local_ee0);
+  }
+  if ((__value_func *)&local_9e0 == local_9c0) {
+    pcVar4 = *(code **)(*(long *)local_9c0 + 0x20);
+LAB_00112170:
+    (*pcVar4)();
+  }
+  else if (local_9c0 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_9c0 + 0x28);
+    goto LAB_00112170;
+  }
+  if (((byte)local_ed0[0] & 1) != 0) {
+    operator_delete(local_ec0);
+  }
+  if ((__value_func *)&local_9a0 == local_980) {
+    pcVar4 = *(code **)(*(long *)local_980 + 0x20);
+LAB_001121b0:
+    (*pcVar4)();
+  }
+  else if (local_980 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_980 + 0x28);
+    goto LAB_001121b0;
+  }
+  if (((byte)local_eb0[0] & 1) != 0) {
+    operator_delete(local_ea0);
+  }
+  if ((__value_func *)&local_960 == local_940) {
+    pcVar4 = *(code **)(*(long *)local_940 + 0x20);
+LAB_001121f0:
+    (*pcVar4)();
+  }
+  else if (local_940 != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_940 + 0x28);
+    goto LAB_001121f0;
+  }
+  if (((byte)local_e90[0] & 1) != 0) {
+    operator_delete(local_e80);
+  }
+  if ((__value_func *)&local_920 == local_900[0]) {
+    pcVar4 = *(code **)(*(long *)local_900[0] + 0x20);
+LAB_00112230:
+    (*pcVar4)();
+  }
+  else if (local_900[0] != (__value_func *)0x0) {
+    pcVar4 = *(code **)(*(long *)local_900[0] + 0x28);
+    goto LAB_00112230;
+  }
+  if (((byte)local_e70[0] & 1) != 0) {
+    operator_delete(local_e60);
+  }
+  if ((__value_func *)&local_8e0 == local_8c0[0]) {
+    pcVar4 = *(code **)(*(long *)local_8c0[0] + 0x20);
+  }
+  else {
+    if (local_8c0[0] == (__value_func *)0x0) goto LAB_00112274;
+    pcVar4 = *(code **)(*(long *)local_8c0[0] + 0x28);
+  }
+  (*pcVar4)();
+LAB_00112274:
+  if (((byte)local_e50[0] & 1) != 0) {
+    operator_delete(local_e40);
+  }
+  *(undefined4 *)(param_1 + 0x10) = 3;
+  uVar3 = PerfStream::ClockReader::getBootTime();
+  *(undefined8 *)(param_1 + 0x90) = uVar3;
+  if (((byte)local_1180[0] & 1) != 0) {
+    operator_delete(local_1170);
+  }
+  if (((byte)local_1168[0] & 1) != 0) {
+    operator_delete(local_1158);
+  }
+  if (((byte)local_1150[0] & 1) != 0) {
+    operator_delete(local_1140);
+  }
+  if (((byte)local_1138[0] & 1) != 0) {
+    operator_delete(local_1128);
+  }
+  if (((byte)local_1120[0] & 1) != 0) {
+    operator_delete(local_1110);
+  }
+  if (((byte)local_1108[0] & 1) != 0) {
+    operator_delete(local_10f8);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_68) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00112330  notify  size=668
+
+/* PerfStream::BatteryStatsStates::notify(std::string const&, std::string const&,
+   PerfStream::ClockReader&) */
+
+void PerfStream::BatteryStatsStates::notify(string *param_1,string *param_2,ClockReader *param_3)
+
+{
+  long lVar1;
+  ulong uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  code *pcVar5;
+  float fVar6;
+  int local_18c;
+  int aiStack_188 [8];
+  undefined1 local_168;
+  string *local_160;
+  undefined8 uStack_158;
+  undefined8 uStack_150;
+  undefined8 local_148;
+  undefined8 local_140;
+  undefined8 uStack_138;
+  undefined8 uStack_130;
+  undefined8 uStack_128;
+  undefined8 local_120;
+  undefined4 local_118;
+  undefined8 local_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  string local_f0 [16];
+  void *local_e0;
+  undefined4 local_d8;
+  undefined **local_d0;
+  int *local_c8;
+  string **ppsStack_c0;
+  undefined ***local_b0;
+  undefined4 local_a0;
+  __value_func<void()> a_Stack_90 [32];
+  __value_func<void()> *local_70;
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  std::string::string(local_f0,param_2);
+  local_d8 = *(undefined4 *)(param_1 + 0x10);
+  uVar2 = std::
+          __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+          ::__count_unique<std::pair<std::string,PerfStream::BatteryState>>
+                    ((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                      *)(param_1 + 0x18),(pair *)local_f0);
+  if (uVar2 == 0) goto LAB_00112588;
+  local_160 = local_f0;
+  lVar3 = std::
+          __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+          ::
+          __emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::piecewise_construct_t_const&,std::tuple<std::pair<std::string,PerfStream::BatteryState>const&>,std::tuple<>>
+                    ((pair *)(param_1 + 0x18),(piecewise_construct_t *)local_f0,
+                     (tuple *)&DAT_0010bd5a,(tuple *)&local_160);
+  local_a0 = *(undefined4 *)(lVar3 + 0x40);
+  std::__function::__value_func<void()>::__value_func(a_Stack_90,(__value_func *)(lVar3 + 0x50));
+  *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)(param_1 + 0x10);
+  *(undefined8 *)(param_1 + 0x98) = *(undefined8 *)(param_1 + 0x90);
+  uVar4 = PerfStream::ClockReader::getBootTime();
+  *(undefined8 *)(param_1 + 0x90) = uVar4;
+  *(undefined4 *)(param_1 + 0x10) = local_a0;
+  std::string::operator=(param_1 + 0x78,param_1 + 0x60);
+  std::string::assign((char *)(param_1 + 0x60));
+  local_18c = 0;
+  local_120 = 0;
+  uStack_138 = 0;
+  local_140 = 0;
+  uStack_128 = 0;
+  uStack_130 = 0;
+  uStack_158 = 0;
+  local_160 = (string *)0x0;
+  local_148 = 0;
+  uStack_150 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_128);
+  local_118 = 0;
+  local_110 = 0;
+  uStack_100 = 0;
+  local_108 = 0x100000000;
+  local_f8 = 0x100000000;
+  if (DAT_00120f58 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+  }
+  else {
+    local_c8 = &local_18c;
+    local_d0 = &PTR____base_0011e678;
+    ppsStack_c0 = &local_160;
+    local_b0 = &local_d0;
+    (**(code **)(*DAT_00120f58 + 0xc0))(aiStack_188,DAT_00120f58,&local_d0);
+    if (&local_d0 == local_b0) {
+      pcVar5 = (code *)(*local_b0)[4];
+LAB_001124c8:
+      (*pcVar5)();
+    }
+    else if (local_b0 != (undefined ***)0x0) {
+      pcVar5 = (code *)(*local_b0)[5];
+      goto LAB_001124c8;
+    }
+    local_168 = 1;
+    if (local_18c == 0 && aiStack_188[0] == 0) {
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_188);
+      fVar6 = (float)(int)local_148;
+      if (*(float *)(param_1 + 0xa0) != -1.0) {
+        fVar6 = *(float *)(param_1 + 0xa0);
+      }
+      *(float *)(param_1 + 0xa0) = (float)(int)local_148;
+      *(float *)(param_1 + 0xa4) = fVar6;
+      if (local_70 == (__value_func<void()> *)0x0) {
+                    /* WARNING: Subroutine does not return */
+        std::__throw_bad_cast();
+      }
+      (**(code **)(*(long *)local_70 + 0x30))();
+    }
+    else {
+      xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_188);
+    }
+  }
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&uStack_100);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_110);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_128);
+  if (a_Stack_90 == local_70) {
+    pcVar5 = *(code **)(*(long *)local_70 + 0x20);
+  }
+  else {
+    if (local_70 == (__value_func<void()> *)0x0) goto LAB_00112588;
+    pcVar5 = *(code **)(*(long *)local_70 + 0x28);
+  }
+  (*pcVar5)();
+LAB_00112588:
+  if (((byte)local_f0[0] & 1) != 0) {
+    operator_delete(local_e0);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_58) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001125cc  acquireResources  size=584
+
+/* PerfStream::BatteryStatsStates::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&) */
+
+undefined4
+PerfStream::BatteryStatsStates::acquireResources(ClockReader *param_1,__value_func *param_2)
+
+{
+  undefined *puVar1;
+  void *pvVar2;
+  long lVar3;
+  long *plVar4;
+  V2_0 *this;
+  HealthInfoCallback *pHVar5;
+  code *pcVar6;
+  undefined4 uVar7;
+  long *local_c0 [2];
+  void *local_b0;
+  int local_a8;
+  undefined4 uStack_a4;
+  undefined1 local_88;
+  __value_func<void()> a_Stack_80 [32];
+  __value_func<void()> *local_60;
+  long local_48;
+  
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  createFSM(param_1);
+  this = (V2_0 *)PerfStream::ClockReader::getSteadyTime();
+  *(V2_0 **)(param_1 + 200) = this;
+  if (DAT_00120f58 == (long *)0x0) {
+    android::hardware::health::V2_0::get_health_service(this);
+    android::sp<android::hardware::health::V2_0::IHealth>::operator=
+              ((sp<android::hardware::health::V2_0::IHealth> *)&DAT_00120f58,(sp *)&local_a8);
+    plVar4 = (long *)CONCAT44(uStack_a4,local_a8);
+    if (plVar4 != (long *)0x0) {
+      android::RefBase::decStrong((void *)((long)plVar4 + *(long *)(*plVar4 + -0x18)));
+    }
+    if (DAT_00120f58 == (long *)0x0) {
+      xrlogger::Log(3,"PerfStream","BatteryStatsStates: health not initialized or service died");
+      uVar7 = 0;
+      goto LAB_001127c4;
+    }
+  }
+  pHVar5 = (HealthInfoCallback *)operator_new(0x50);
+  std::__function::__value_func<void()>::__value_func(a_Stack_80,param_2);
+  android::RefBase::RefBase((RefBase *)(pHVar5 + 0x40));
+  puVar1 = PTR_vtable_0011f7b8 + 0xc0;
+  *(undefined **)pHVar5 = PTR_vtable_0011f7b8 + 0x18;
+  *(undefined **)(pHVar5 + 0x40) = puVar1;
+  std::__function::__value_func<void()>::__value_func
+            ((__value_func<void()> *)(pHVar5 + 0x10),(__value_func *)a_Stack_80);
+  android::sp<HealthInfoCallback>::operator=((sp<HealthInfoCallback> *)&DAT_00120f50,pHVar5);
+  if (a_Stack_80 == local_60) {
+    pcVar6 = *(code **)(*(long *)local_60 + 0x20);
+LAB_001126d4:
+    (*pcVar6)();
+  }
+  else if (local_60 != (__value_func<void()> *)0x0) {
+    pcVar6 = *(code **)(*(long *)local_60 + 0x28);
+    goto LAB_001126d4;
+  }
+  plVar4 = DAT_00120f58;
+  local_c0[0] = DAT_00120f50;
+  if (DAT_00120f50 != (long *)0x0) {
+    android::RefBase::incStrong((void *)((long)DAT_00120f50 + *(long *)(*DAT_00120f50 + -0x18)));
+  }
+  (**(code **)(*plVar4 + 0x68))(&local_a8,plVar4,local_c0);
+  if (local_c0[0] != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)local_c0[0] + *(long *)(*local_c0[0] + -0x18)));
+  }
+  local_88 = 1;
+  if (local_a8 == 0) {
+    uVar7 = 1;
+    xrlogger::Log(1,"PerfStream","PerfStream successfully registered for health info notifications")
+    ;
+    setInitialBatteryState((BatteryStatsStates *)param_1);
+  }
+  else {
+    android::hardware::Status::description();
+    pvVar2 = (void *)((ulong)local_c0 | 1);
+    if (((ulong)local_c0[0] & 1) != 0) {
+      pvVar2 = local_b0;
+    }
+    xrlogger::Log(3,"PerfStream",
+                  "registerThermalCallback failed unable to registerCallback on healthInfo, status: %s"
+                  ,pvVar2);
+    if (((ulong)local_c0[0] & 1) != 0) {
+      operator_delete(local_b0);
+    }
+    uVar7 = 0;
+  }
+  android::hardware::details::return_status::~return_status((return_status *)&local_a8);
+LAB_001127c4:
+  if (*(long *)(lVar3 + 0x28) == local_48) {
+    return uVar7;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00112814  setInitialBatteryState  size=532
+
+/* WARNING: Removing unreachable block (ram,0x0011299c) */
+/* WARNING: Removing unreachable block (ram,0x00112a10) */
+/* WARNING: Removing unreachable block (ram,0x001129a0) */
+/* PerfStream::BatteryStatsStates::setInitialBatteryState() */
+
+void __thiscall PerfStream::BatteryStatsStates::setInitialBatteryState(BatteryStatsStates *this)
+
+{
+  long lVar1;
+  ulong uVar2;
+  char *pcVar3;
+  undefined4 uVar4;
+  code *pcVar5;
+  int local_12c;
+  int aiStack_128 [8];
+  undefined1 local_108;
+  undefined8 local_100;
+  undefined8 uStack_f8;
+  undefined8 uStack_f0;
+  undefined8 uStack_e8;
+  undefined8 local_e0;
+  undefined8 uStack_d8;
+  undefined8 uStack_d0;
+  undefined8 uStack_c8;
+  undefined8 local_c0;
+  undefined4 local_b8;
+  undefined8 local_b0;
+  undefined8 uStack_a8;
+  undefined8 local_a0;
+  undefined8 uStack_98;
+  undefined **local_90;
+  int *piStack_88;
+  undefined8 *local_80;
+  undefined ***local_70;
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  if (DAT_00120f58 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStatsStates: health not initialized");
+    goto LAB_001129d8;
+  }
+  local_12c = 0;
+  local_c0 = 0;
+  uStack_d8 = 0;
+  local_e0 = 0;
+  uStack_c8 = 0;
+  uStack_d0 = 0;
+  uStack_f8 = 0;
+  local_100 = 0;
+  uStack_e8 = 0;
+  uStack_f0 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_c8);
+  local_a0 = 0;
+  uStack_98 = 0x100000000;
+  local_b8 = 0;
+  local_b0 = 0;
+  uStack_a8 = 0x100000000;
+  if (DAT_00120f58 == (long *)0x0) {
+    pcVar3 = "BatteryStats: health not initialized";
+LAB_001129b8:
+    xrlogger::Log(3,"PerfStream",pcVar3);
+  }
+  else {
+    piStack_88 = &local_12c;
+    local_90 = &PTR____base_0011e678;
+    local_80 = &local_100;
+    local_70 = &local_90;
+    (**(code **)(*DAT_00120f58 + 0xc0))(aiStack_128,DAT_00120f58,&local_90);
+    if (&local_90 == local_70) {
+      pcVar5 = (code *)(*local_70)[4];
+LAB_0011291c:
+      (*pcVar5)();
+    }
+    else if (local_70 != (undefined ***)0x0) {
+      pcVar5 = (code *)(*local_70)[5];
+      goto LAB_0011291c;
+    }
+    local_108 = 1;
+    if (local_12c == 0 && aiStack_128[0] == 0) {
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_128);
+      this[0xb0] = (BatteryStatsStates)(uStack_f8._4_4_ == 2 || uStack_f8._4_4_ == 5);
+      uVar2 = PerfStream::PowerManager::getIsInteractive((bool *)aiStack_128);
+      if ((uVar2 & 1) == 0) {
+        pcVar3 = "Unable to get isInteractive status";
+        goto LAB_001129b8;
+      }
+      if (this[0xb0] == (BatteryStatsStates)0x0) {
+        uVar4 = 2;
+      }
+      else {
+        uVar4 = 3;
+      }
+      *(undefined4 *)(this + 0x10) = uVar4;
+    }
+    else {
+      xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_128);
+    }
+  }
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&local_a0);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_b0);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_c8);
+LAB_001129d8:
+  if (*(long *)(lVar1 + 0x28) != local_58) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 00112a28  sample  size=660
+
+/* PerfStream::BatteryStatsStates::sample(PerfStream::ClockReader&) */
+
+void __thiscall
+PerfStream::BatteryStatsStates::sample(BatteryStatsStates *this,ClockReader *param_1)
+
+{
+  long lVar1;
+  ulong uVar2;
+  ulong uVar3;
+  void *pvVar4;
+  ulong uVar5;
+  ulong uVar6;
+  void *pvVar7;
+  ulong *in_x8;
+  code *pcVar8;
+  int local_184;
+  int local_180 [4];
+  void *local_170;
+  string local_168 [8];
+  undefined1 local_160;
+  void *local_158;
+  undefined8 local_150;
+  undefined8 uStack_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 local_130;
+  undefined8 uStack_128;
+  undefined8 uStack_120;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  undefined4 local_108;
+  undefined8 local_100;
+  undefined8 uStack_f8;
+  undefined8 local_f0;
+  undefined8 local_e8;
+  ulong local_d8;
+  ulong uStack_d0;
+  void *local_c8;
+  ulong local_c0;
+  ulong uStack_b8;
+  void *local_b0;
+  char local_a8;
+  undefined **local_a0;
+  int *local_98;
+  undefined8 *puStack_90;
+  undefined ***local_80;
+  long local_68;
+  
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  local_d8 = local_d8 & 0xffffffffffffff00;
+  local_a8 = '\0';
+  local_184 = 0;
+  local_110 = 0;
+  uStack_128 = 0;
+  local_130 = 0;
+  uStack_118 = 0;
+  uStack_120 = 0;
+  uStack_148 = 0;
+  local_150 = 0;
+  local_138 = 0;
+  uStack_140 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_118);
+  local_108 = 0;
+  local_100 = 0;
+  local_f0 = 0;
+  uStack_f8 = 0x100000000;
+  local_e8 = 0x100000000;
+  if (DAT_00120f58 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+    goto LAB_00112c48;
+  }
+  local_98 = &local_184;
+  local_a0 = &PTR____base_0011e678;
+  puStack_90 = &local_150;
+  local_80 = &local_a0;
+  (**(code **)(*DAT_00120f58 + 0xc0))(local_180,DAT_00120f58,&local_a0);
+  if (&local_a0 == local_80) {
+    pcVar8 = (code *)(*local_80)[4];
+LAB_00112b30:
+    (*pcVar8)();
+  }
+  else if (local_80 != (undefined ***)0x0) {
+    pcVar8 = (code *)(*local_80)[5];
+    goto LAB_00112b30;
+  }
+  local_160 = 1;
+  if (local_184 == 0 && local_180[0] == 0) {
+    android::hardware::details::return_status::~return_status((return_status *)local_180);
+    if (((*(int *)(this + 0xac) != -1) && (this[0xa8] == (BatteryStatsStates)0x0)) &&
+       (0x59 < (int)local_138)) {
+      std::string::string<decltype(nullptr)>((string *)local_180,"BatteryFull");
+      std::string::string<decltype(nullptr)>(local_168,"BatteryStateCollector");
+      std::optional<PerfStream::Notification>::operator=
+                ((optional<PerfStream::Notification> *)&local_d8,(Notification *)local_180);
+      if (((byte)local_168[0] & 1) != 0) {
+        operator_delete(local_158);
+      }
+      if (((byte)local_180[0]._0_1_ & 1) != 0) {
+        operator_delete(local_170);
+      }
+    }
+    pvVar7 = local_b0;
+    uVar6 = uStack_b8;
+    uVar5 = local_c0;
+    pvVar4 = local_c8;
+    uVar3 = uStack_d0;
+    uVar2 = local_d8;
+    *(int *)(this + 0xac) = (int)local_138;
+    this[0xa8] = (BatteryStatsStates)(0x59 < (int)local_138);
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+    if (local_a8 != '\0') {
+      uStack_d0 = 0;
+      local_c8 = (void *)0x0;
+      local_d8 = 0;
+      in_x8[2] = (ulong)pvVar4;
+      in_x8[1] = uVar3;
+      *in_x8 = uVar2;
+      uStack_b8 = 0;
+      local_b0 = (void *)0x0;
+      in_x8[5] = (ulong)pvVar7;
+      local_c0 = 0;
+      in_x8[4] = uVar6;
+      in_x8[3] = uVar5;
+      *(undefined1 *)(in_x8 + 6) = 1;
+    }
+  }
+  else {
+    xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+    android::hardware::details::return_status::~return_status((return_status *)local_180);
+  }
+LAB_00112c48:
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&local_f0);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_100);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_118);
+  if (local_a8 != '\0') {
+    if ((local_c0 & 1) != 0) {
+      operator_delete(local_b0);
+    }
+    if ((local_d8 & 1) != 0) {
+      operator_delete(local_c8);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_68) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00112cbc  operator=  size=260
+
+/* std::optional<PerfStream::Notification>&
+   std::optional<PerfStream::Notification>::TEMPNAMEPLACEHOLDERVALUE(PerfStream::Notification&&) */
+
+optional * __thiscall
+std::optional<PerfStream::Notification>::operator=
+          (optional<PerfStream::Notification> *this,Notification *param_1)
+
+{
+  optional<PerfStream::Notification> *poVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  if (this[0x30] == (optional<PerfStream::Notification>)0x0) {
+    uVar3 = *(undefined8 *)(param_1 + 8);
+    uVar2 = *(undefined8 *)param_1;
+    *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+    *(undefined8 *)(this + 8) = uVar3;
+    *(undefined8 *)this = uVar2;
+    uVar3 = *(undefined8 *)(param_1 + 0x20);
+    uVar2 = *(undefined8 *)(param_1 + 0x18);
+    *(undefined8 *)(param_1 + 8) = 0;
+    *(undefined8 *)(param_1 + 0x10) = 0;
+    *(undefined8 *)param_1 = 0;
+    *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+    *(undefined8 *)(this + 0x20) = uVar3;
+    *(undefined8 *)(this + 0x18) = uVar2;
+    *(undefined8 *)(param_1 + 0x20) = 0;
+    *(undefined8 *)(param_1 + 0x28) = 0;
+    *(undefined8 *)(param_1 + 0x18) = 0;
+    this[0x30] = (optional<PerfStream::Notification>)0x1;
+  }
+  else {
+    if (((byte)*this & 1) == 0) {
+      *(undefined2 *)this = 0;
+    }
+    else {
+      **(undefined1 **)(this + 0x10) = 0;
+      *(undefined8 *)(this + 8) = 0;
+      if (((byte)*this & 1) != 0) {
+        operator_delete(*(void **)(this + 0x10));
+        *(undefined8 *)this = 0;
+      }
+    }
+    uVar3 = *(undefined8 *)(param_1 + 8);
+    uVar2 = *(undefined8 *)param_1;
+    *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+    *(undefined8 *)(this + 8) = uVar3;
+    *(undefined8 *)this = uVar2;
+    *(undefined8 *)(param_1 + 8) = 0;
+    *(undefined8 *)(param_1 + 0x10) = 0;
+    *(undefined8 *)param_1 = 0;
+    poVar1 = this + 0x18;
+    if (((byte)*poVar1 & 1) == 0) {
+      *(undefined2 *)poVar1 = 0;
+    }
+    else {
+      **(undefined1 **)(this + 0x28) = 0;
+      *(undefined8 *)(this + 0x20) = 0;
+      if (((byte)this[0x18] & 1) != 0) {
+        operator_delete(*(void **)(this + 0x28));
+        *(undefined8 *)(this + 0x18) = 0;
+      }
+    }
+    uVar3 = *(undefined8 *)(param_1 + 0x20);
+    uVar2 = *(undefined8 *)(param_1 + 0x18);
+    *(undefined8 *)(this + 0x28) = *(undefined8 *)(param_1 + 0x28);
+    *(undefined8 *)(this + 0x20) = uVar3;
+    *(undefined8 *)poVar1 = uVar2;
+    *(undefined8 *)(param_1 + 0x20) = 0;
+    *(undefined8 *)(param_1 + 0x28) = 0;
+    *(undefined8 *)(param_1 + 0x18) = 0;
+  }
+  return (optional *)this;
+}
+
+
+// ==== 00112dc0  snapshot  size=828
+
+/* PerfStream::BatteryStatsStates::snapshot(PerfStream::ClockReader&, bool) */
+
+undefined4 __thiscall
+PerfStream::BatteryStatsStates::snapshot(BatteryStatsStates *this,ClockReader *param_1,bool param_2)
+
+{
+  ulong uVar1;
+  long lVar2;
+  int iVar3;
+  code *pcVar4;
+  undefined4 uVar5;
+  string *psVar6;
+  undefined8 uVar7;
+  int local_17c;
+  int aiStack_178 [8];
+  undefined1 local_158;
+  undefined8 local_150;
+  undefined8 uStack_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 local_130;
+  undefined4 uStack_128;
+  undefined4 uStack_124;
+  undefined4 uStack_120;
+  undefined4 uStack_11c;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  undefined4 local_108;
+  undefined8 local_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  byte local_d8 [16];
+  void *local_c8;
+  byte local_c0;
+  void *local_b0;
+  char local_a8;
+  undefined **local_a0;
+  int *local_98;
+  undefined8 *puStack_90;
+  undefined ***local_80;
+  long local_68;
+  
+  lVar2 = tpidr_el0;
+  local_68 = *(long *)(lVar2 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","BatteryStatsStates: force sampled in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_d8,this,param_1);
+    if (local_a8 != '\0') {
+      if ((local_c0 & 1) != 0) {
+        operator_delete(local_b0);
+      }
+      if ((local_d8[0] & 1) != 0) {
+        operator_delete(local_c8);
+      }
+    }
+  }
+  local_17c = 0;
+  local_110 = 0;
+  uStack_128 = 0;
+  uStack_124 = 0;
+  local_130 = 0;
+  uStack_118 = 0;
+  uStack_120 = 0;
+  uStack_11c = 0;
+  uStack_148 = 0;
+  local_150 = 0;
+  local_138 = 0;
+  uStack_140 = 0;
+  android::hardware::hidl_string::hidl_string((hidl_string *)&uStack_118);
+  local_108 = 0;
+  local_100 = 0;
+  uStack_f0 = 0;
+  local_f8 = 0x100000000;
+  local_e8 = 0x100000000;
+  if (DAT_00120f58 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","BatteryStats: health not initialized");
+  }
+  else {
+    local_98 = &local_17c;
+    local_a0 = &PTR____base_0011e678;
+    puStack_90 = &local_150;
+    local_80 = &local_a0;
+    (**(code **)(*DAT_00120f58 + 0xc0))(aiStack_178,DAT_00120f58,&local_a0);
+    if (&local_a0 == local_80) {
+      pcVar4 = (code *)(*local_80)[4];
+LAB_00112f14:
+      (*pcVar4)();
+    }
+    else if (local_80 != (undefined ***)0x0) {
+      pcVar4 = (code *)(*local_80)[5];
+      goto LAB_00112f14;
+    }
+    local_158 = 1;
+    if (local_17c == 0 && aiStack_178[0] == 0) {
+      android::hardware::details::return_status::~return_status((return_status *)aiStack_178);
+      this[0xb0] = (BatteryStatsStates)(uStack_148._4_4_ == 2 || uStack_148._4_4_ == 5);
+      if ((char)local_150 != '\0') {
+        append((string *)(this + 0x30),"AC");
+      }
+      if (local_150._1_1_ != '\0') {
+        append((string *)(this + 0x30),"USB");
+      }
+      if (local_150._2_1_ != '\0') {
+        append((string *)(this + 0x30),"WIRELESS");
+      }
+      psVar6 = (string *)(this + 0x30);
+      if (((byte)*psVar6 & 1) == 0) {
+        if ((byte)*psVar6 >> 1 == 0) {
+LAB_00112fe0:
+          std::string::assign((char *)psVar6);
+        }
+      }
+      else if (*(long *)(this + 0x38) == 0) goto LAB_00112fe0;
+      std::string::operator=((string *)(this + 0x48),psVar6);
+      psVar6 = (string *)(this + 0x60);
+      uVar1 = (ulong)((byte)*psVar6 >> 1);
+      if (((byte)*psVar6 & 1) != 0) {
+        uVar1 = *(ulong *)(this + 0x68);
+      }
+      if ((uVar1 == 0) &&
+         (iVar3 = std::string::compare((ulong)psVar6,0,(char *)0xffffffffffffffff,0x10bb04),
+         iVar3 == 0)) {
+        std::string::operator=(psVar6,(string *)(this + 0x48));
+      }
+      if (*(float *)(this + 0xa0) == -1.0) {
+        *(float *)(this + 0xa0) = (float)(int)local_138;
+      }
+      if (*(float *)(this + 0xa4) == -1.0) {
+        *(float *)(this + 0xa4) = (float)(int)local_138;
+      }
+      *(undefined8 *)(this + 0xbc) = *(undefined8 *)(this + 0xb4);
+      uVar7 = NEON_scvtf(CONCAT44(uStack_120,uStack_124),4);
+      *(ulong *)(this + 0xb4) =
+           CONCAT44((float)((ulong)uVar7 >> 0x20) / 1000.0,(float)uVar7 / 1000.0);
+      uVar7 = PerfStream::ClockReader::getSteadyTime();
+      *(undefined8 *)(this + 200) = uVar7;
+      uVar5 = 1;
+      goto LAB_001130ac;
+    }
+    xrlogger::Log(1,"PerfStream","getHealthInfo() failed");
+    android::hardware::details::return_status::~return_status((return_status *)aiStack_178);
+  }
+  uVar5 = 0;
+LAB_001130ac:
+  android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::StorageInfo> *)&uStack_f0);
+  android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>::~hidl_vec
+            ((hidl_vec<android::hardware::health::V2_0::DiskStats> *)&local_100);
+  android::hardware::hidl_string::~hidl_string((hidl_string *)&uStack_118);
+  if (*(long *)(lVar2 + 0x28) == local_68) {
+    return uVar5;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001130fc  append  size=320
+
+/* PerfStream::append(std::string&, char const*) */
+
+void PerfStream::append(string *param_1,char *param_2)
+
+{
+  ulong uVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  string sVar4;
+  long lVar5;
+  void *pvVar6;
+  string *psVar7;
+  string local_78 [16];
+  void *local_68;
+  string local_60 [16];
+  void *local_50;
+  undefined7 uStack_48;
+  undefined1 local_41;
+  undefined7 uStack_40;
+  long local_38;
+  
+  lVar5 = tpidr_el0;
+  local_38 = *(long *)(lVar5 + 0x28);
+  uVar1 = (ulong)((byte)*param_1 >> 1);
+  if (((byte)*param_1 & 1) != 0) {
+    uVar1 = *(ulong *)(param_1 + 8);
+  }
+  pcVar2 = (char *)0x120eca;
+  if (uVar1 != 0) {
+    pcVar2 = "";
+  }
+  std::string::string<decltype(nullptr)>(local_60,pcVar2);
+  std::string::string<decltype(nullptr)>(local_78,param_2);
+  pvVar6 = (void *)((ulong)local_78 | 1);
+  if (((byte)local_78[0] & 1) != 0) {
+    pvVar6 = local_68;
+  }
+  psVar7 = (string *)std::string::append((char *)local_60,(ulong)pvVar6);
+  uVar3 = *(undefined8 *)(psVar7 + 0x10);
+  sVar4 = *psVar7;
+  uStack_40 = (undefined7)((ulong)*(undefined8 *)(psVar7 + 8) >> 8);
+  uStack_48 = (undefined7)*(undefined8 *)(psVar7 + 1);
+  local_41 = (undefined1)((ulong)*(undefined8 *)(psVar7 + 1) >> 0x38);
+  *(undefined8 *)psVar7 = 0;
+  *(undefined8 *)(psVar7 + 8) = 0;
+  *(undefined8 *)(psVar7 + 0x10) = 0;
+  if (((byte)*param_1 & 1) == 0) {
+    *(undefined2 *)param_1 = 0;
+  }
+  else {
+    **(undefined1 **)(param_1 + 0x10) = 0;
+    *(undefined8 *)(param_1 + 8) = 0;
+    if (((byte)*param_1 & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x10));
+      *(undefined8 *)param_1 = 0;
+    }
+  }
+  *param_1 = sVar4;
+  *(ulong *)(param_1 + 8) = CONCAT71(uStack_40,local_41);
+  *(undefined8 *)(param_1 + 0x10) = uVar3;
+  *(ulong *)(param_1 + 1) = CONCAT17(local_41,uStack_48);
+  uStack_40 = 0;
+  uStack_48 = 0;
+  local_41 = 0;
+  if (((byte)local_78[0] & 1) != 0) {
+    operator_delete(local_68);
+  }
+  if (((byte)local_60[0] & 1) != 0) {
+    operator_delete(local_50);
+  }
+  if (*(long *)(lVar5 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0011323c  ~BatteryStatsStates  size=116
+
+/* PerfStream::BatteryStatsStates::~BatteryStatsStates() */
+
+void __thiscall PerfStream::BatteryStatsStates::~BatteryStatsStates(BatteryStatsStates *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f7d8 + 0x10;
+  if (((byte)this[0x78] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x88));
+  }
+  if (((byte)this[0x60] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x70));
+  }
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  if (((byte)this[0x30] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x40));
+  }
+  std::
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  ::destroy((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             *)(this + 0x18),*(__tree_node **)(this + 0x20));
+  return;
+}
+
+
+// ==== 001132b0  ~BatteryStatsStates  size=124
+
+/* PerfStream::BatteryStatsStates::~BatteryStatsStates() */
+
+void __thiscall PerfStream::BatteryStatsStates::~BatteryStatsStates(BatteryStatsStates *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f7d8 + 0x10;
+  if (((byte)this[0x78] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x88));
+  }
+  if (((byte)this[0x60] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x70));
+  }
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  if (((byte)this[0x30] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x40));
+  }
+  std::
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  ::destroy((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             *)(this + 0x18),*(__tree_node **)(this + 0x20));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0011332c  destroy  size=124
+
+/* std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> >
+   >::destroy(std::__tree_node<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::destroy(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+          *this,__tree_node *param_1)
+
+{
+  __tree_node *p_Var1;
+  code *pcVar2;
+  
+  if (param_1 == (__tree_node *)0x0) {
+    return;
+  }
+  destroy(this,*(__tree_node **)param_1);
+  destroy(this,*(__tree_node **)(param_1 + 8));
+  p_Var1 = *(__tree_node **)(param_1 + 0x70);
+  if (param_1 + 0x50 == p_Var1) {
+    pcVar2 = *(code **)(*(long *)p_Var1 + 0x20);
+  }
+  else {
+    if (p_Var1 == (__tree_node *)0x0) goto LAB_00113388;
+    pcVar2 = *(code **)(*(long *)p_Var1 + 0x28);
+  }
+  (*pcVar2)();
+LAB_00113388:
+  if (((byte)param_1[0x20] & 1) != 0) {
+    operator_delete(*(void **)(param_1 + 0x30));
+  }
+  operator_delete(param_1);
+  return;
+}
+
+
+// ==== 001133a8  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e718;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 001133e0  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e718;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 001133f8  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_16>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__16>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::chargeStartEvent()");
+  return;
+}
+
+
+// ==== 00113410  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e760;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113448  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e760;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113460  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_18>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__18>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::nullEvent()");
+  return;
+}
+
+
+// ==== 00113478  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e7a8;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 001134b0  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e7a8;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 001134c8  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_12>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__12>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::activeEndEvent()");
+  return;
+}
+
+
+// ==== 001134e0  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e7f0;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113518  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e7f0;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113530  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_20>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__20>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::shutdownEvent()");
+  return;
+}
+
+
+// ==== 00113548  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e838;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113580  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e838;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113598  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_19>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__19>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::activeStartEvent()");
+  return;
+}
+
+
+// ==== 001135b0  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e880;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 001135e8  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e880;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113600  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_17>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__17>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::chargeEndEvent()");
+  return;
+}
+
+
+// ==== 00113618  __clone  size=56
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>, void
+   ()>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21>,void()>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011e8c8;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113650  __clone  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>, void
+   ()>::__clone(std::__function::__base<void ()>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>,void()>
+::__clone(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21>,void()>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011e8c8;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 00113668  operator()  size=24
+
+/* std::__function::__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,
+   std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>, void
+   ()>::TEMPNAMEPLACEHOLDERVALUE() */
+
+void __thiscall
+std::__function::
+__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::$_21>,void()>
+::operator()(__func<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21,std::allocator<PerfStream::BatteryStatsStates::createFSM(PerfStream::ClockReader&)::__21>,void()>
+             *this)
+
+{
+  xrlogger::Log(1,"PerfStream","BatteryStatsStates::batteryFullEvent()");
+  return;
+}
+
+
+// ==== 00113680  __assign_unique<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const*>  size=284
+
+/* void std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__assign_unique<std::pair<std::pair<std::string,
+   PerfStream::BatteryState> const, PerfStream::BatteryStateTransition>
+   const*>(std::pair<std::pair<std::string, PerfStream::BatteryState> const,
+   PerfStream::BatteryStateTransition> const*, std::pair<std::pair<std::string,
+   PerfStream::BatteryState> const, PerfStream::BatteryStateTransition> const*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::
+__assign_unique<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const*>
+          (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+           *this,pair *param_1,pair *param_2)
+
+{
+  __tree_node *p_Var1;
+  bool bVar2;
+  __tree_node *p_Var3;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var4;
+  __tree_node *p_Var5;
+  
+  if (*(long *)(this + 0x10) != 0) {
+    p_Var3 = *(__tree_node **)this;
+    p_Var4 = this + 8;
+    *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+      **)this = p_Var4;
+    *(undefined8 *)(*(long *)p_Var4 + 0x10) = 0;
+    *(undefined8 *)(this + 0x10) = 0;
+    *(undefined8 *)p_Var4 = 0;
+    p_Var5 = *(__tree_node **)(p_Var3 + 8);
+    if (p_Var5 != (__tree_node *)0x0) {
+      p_Var3 = p_Var5;
+    }
+    bVar2 = p_Var3 != (__tree_node *)0x0;
+    p_Var5 = p_Var3;
+    if (param_1 != param_2) {
+      do {
+        p_Var3 = p_Var5;
+        if (p_Var5 == (__tree_node *)0x0) break;
+        std::string::operator=((string *)(p_Var5 + 0x20),(string *)param_1);
+        *(undefined4 *)(p_Var5 + 0x38) = *(undefined4 *)((string *)param_1 + 0x18);
+        *(undefined4 *)(p_Var5 + 0x40) = *(undefined4 *)((string *)param_1 + 0x20);
+        function<void()>::operator=
+                  ((function<void()> *)(p_Var5 + 0x50),(function *)((string *)param_1 + 0x30));
+        p_Var3 = (__tree_node *)__detach(p_Var5);
+        __node_insert_unique(this,p_Var5);
+        param_1 = (pair *)((string *)param_1 + 0x60);
+        bVar2 = p_Var3 != (__tree_node *)0x0;
+        p_Var5 = p_Var3;
+      } while (param_1 != param_2);
+    }
+    if (bVar2) {
+      p_Var5 = *(__tree_node **)(p_Var3 + 0x10);
+      while (p_Var1 = p_Var5, p_Var1 != (__tree_node *)0x0) {
+        p_Var3 = p_Var1;
+        p_Var5 = *(__tree_node **)(p_Var1 + 0x10);
+      }
+      destroy(this,p_Var3);
+    }
+  }
+  for (; param_1 != param_2; param_1 = param_1 + 0x60) {
+    __emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>
+              ((pair *)this,param_1);
+  }
+  return;
+}
+
+
+// ==== 0011379c  __detach  size=104
+
+/* std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> >
+   >::__detach(std::__tree_node<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, void*>*) */
+
+long * std::
+       __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+       ::__detach(__tree_node *param_1)
+
+{
+  long *plVar1;
+  undefined8 *puVar2;
+  long *plVar3;
+  
+  puVar2 = *(undefined8 **)(param_1 + 0x10);
+  if (puVar2 != (undefined8 *)0x0) {
+    if ((__tree_node *)*puVar2 == param_1) {
+      *puVar2 = 0;
+      plVar1 = *(long **)(param_1 + 0x10);
+      while (plVar3 = (long *)plVar1[1], (long *)plVar1[1] != (long *)0x0) {
+        do {
+          plVar1 = plVar3;
+          plVar3 = (long *)*plVar1;
+        } while ((long *)*plVar1 != (long *)0x0);
+      }
+    }
+    else {
+      puVar2[1] = 0;
+      plVar1 = *(long **)(param_1 + 0x10);
+      plVar3 = (long *)*plVar1;
+      while (plVar3 != (long *)0x0) {
+        do {
+          plVar1 = plVar3;
+          plVar3 = (long *)*plVar1;
+        } while ((long *)*plVar1 != (long *)0x0);
+        plVar3 = (long *)plVar1[1];
+      }
+    }
+    return plVar1;
+  }
+  return (long *)0x0;
+}
+
+
+// ==== 00113804  __node_insert_unique  size=140
+
+/* std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> >
+   >::__node_insert_unique(std::__tree_node<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>, void*>*) */
+
+__tree_node_base * __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::__node_insert_unique
+          (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+           *this,__tree_node *param_1)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  __tree_node *p_Var4;
+  __tree_end_node *local_40;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>
+                      (this,&local_40,(__value_type *)(param_1 + 0x20));
+  p_Var4 = (__tree_node *)*pp_Var3;
+  bVar1 = p_Var4 == (__tree_node *)0x0;
+  if (bVar1) {
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at(this,local_40,pp_Var3,(__tree_node_base *)param_1);
+    p_Var4 = param_1;
+  }
+  if (*(long *)(lVar2 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return (__tree_node_base *)p_Var4;
+}
+
+
+// ==== 00113890  operator=  size=144
+
+/* std::function<void ()>::TEMPNAMEPLACEHOLDERVALUE(std::function<void ()> const&) */
+
+function<void()> * __thiscall
+std::function<void()>::operator=(function<void()> *this,function *param_1)
+
+{
+  long lVar1;
+  code *pcVar2;
+  __value_func<void()> a_Stack_70 [32];
+  long *local_50;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  __function::__value_func<void()>::__value_func(a_Stack_70,(__value_func *)param_1);
+  __function::__value_func<void()>::swap(a_Stack_70,(__value_func *)this);
+  if (a_Stack_70 == (__value_func<void()> *)local_50) {
+    pcVar2 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_001138f4;
+    pcVar2 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar2)();
+LAB_001138f4:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return this;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00113920  swap  size=352
+
+/* std::__function::__value_func<void ()>::swap(std::__function::__value_func<void ()>&) */
+
+void __thiscall
+std::__function::__value_func<void()>::swap(__value_func<void()> *this,__value_func *param_1)
+
+{
+  long lVar1;
+  __value_func<void()> *p_Var2;
+  __value_func *p_Var3;
+  long local_60 [5];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  if (param_1 != (__value_func *)this) {
+    p_Var2 = *(__value_func<void()> **)(this + 0x20);
+    if (p_Var2 == this) {
+      if (*(__value_func **)(param_1 + 0x20) == param_1) {
+        (**(code **)(*(long *)p_Var2 + 0x18))(p_Var2,local_60);
+        (**(code **)(**(long **)(this + 0x20) + 0x20))();
+        *(undefined8 *)(this + 0x20) = 0;
+        (**(code **)(**(long **)(param_1 + 0x20) + 0x18))(*(long **)(param_1 + 0x20),this);
+        (**(code **)(**(long **)(param_1 + 0x20) + 0x20))();
+        *(undefined8 *)(param_1 + 0x20) = 0;
+        *(__value_func<void()> **)(this + 0x20) = this;
+        (**(code **)(local_60[0] + 0x18))(local_60,param_1);
+        (**(code **)(local_60[0] + 0x20))(local_60);
+      }
+      else {
+        (**(code **)(*(long *)p_Var2 + 0x18))(p_Var2,param_1);
+        (**(code **)(**(long **)(this + 0x20) + 0x20))();
+        *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
+      }
+      *(__value_func **)(param_1 + 0x20) = param_1;
+    }
+    else {
+      p_Var3 = *(__value_func **)(param_1 + 0x20);
+      if (param_1 == p_Var3) {
+        (**(code **)(*(long *)p_Var3 + 0x18))(p_Var3,this);
+        (**(code **)(**(long **)(param_1 + 0x20) + 0x20))();
+        *(undefined8 *)(param_1 + 0x20) = *(undefined8 *)(this + 0x20);
+        *(__value_func<void()> **)(this + 0x20) = this;
+      }
+      else {
+        *(__value_func **)(this + 0x20) = p_Var3;
+        *(__value_func<void()> **)(param_1 + 0x20) = p_Var2;
+      }
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00113a80  __find_equal<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>  size=452
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>,
+   std::__map_value_compare<std::pair<std::string, PerfStream::BatteryState>,
+   std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__find_equal<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>
+   >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition> const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::
+__find_equal<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>
+          (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+           *this,__tree_end_node **param_1,__value_type *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  __value_type *__s1;
+  int iVar3;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  _Var4;
+  int iVar5;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var6;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *__s2;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var7;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var8;
+  
+  p_Var6 = this + 8;
+  p_Var7 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             **)p_Var6;
+  if (p_Var7 == (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var6;
+  }
+  else {
+    iVar3 = *(int *)(param_2 + 0x18);
+    uVar2 = *(ulong *)(param_2 + 8);
+    __s1 = *(__value_type **)(param_2 + 0x10);
+    p_Var6 = this + 8;
+    if (((byte)*param_2 & 1) == 0) {
+      __s1 = param_2 + 1;
+      uVar2 = (ulong)((byte)*param_2 >> 1);
+    }
+    do {
+      while( true ) {
+        p_Var8 = p_Var7;
+        _Var4 = p_Var8[0x20];
+        uVar1 = (ulong)((byte)_Var4 >> 1);
+        if (((byte)_Var4 & 1) != 0) {
+          uVar1 = *(ulong *)(p_Var8 + 0x28);
+        }
+        __n = uVar1;
+        if (uVar2 <= uVar1) {
+          __n = uVar2;
+        }
+        if (__n == 0) break;
+        __s2 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                 **)(p_Var8 + 0x30);
+        p_Var7 = __s2;
+        if (((byte)_Var4 & 1) == 0) {
+          p_Var7 = p_Var8 + 0x21;
+        }
+        iVar5 = memcmp(__s1,p_Var7,__n);
+        if (iVar5 == 0) break;
+        if (iVar5 < 0) goto LAB_00113b6c;
+LAB_00113b2c:
+        p_Var7 = __s2;
+        if (((byte)_Var4 & 1) == 0) {
+          p_Var7 = p_Var8 + 0x21;
+        }
+        iVar5 = memcmp(p_Var7,__s1,__n);
+        if (iVar5 == 0) goto LAB_00113b54;
+        if (-1 < iVar5) goto LAB_00113b5c;
+LAB_00113b8c:
+        p_Var7 = __s2;
+        if (((byte)_Var4 & 1) == 0) {
+          p_Var7 = p_Var8 + 0x21;
+        }
+        iVar5 = memcmp(p_Var7,__s1,__n);
+        if (iVar5 == 0) {
+LAB_00113bac:
+          if (uVar2 <= uVar1) {
+            if (__n != 0) {
+              __s2 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                       **)(p_Var8 + 0x30);
+              goto LAB_00113bbc;
+            }
+LAB_00113bdc:
+            if (uVar1 <= uVar2) goto LAB_00113be0;
+            goto LAB_00113c1c;
+          }
+        }
+        else if (-1 < iVar5) {
+LAB_00113bbc:
+          if (((byte)_Var4 & 1) == 0) {
+            __s2 = p_Var8 + 0x21;
+          }
+          iVar5 = memcmp(__s1,__s2,__n);
+          if (iVar5 == 0) goto LAB_00113bdc;
+          if (iVar5 < 0) goto LAB_00113c1c;
+LAB_00113be0:
+          if (iVar3 <= *(int *)(p_Var8 + 0x38)) goto LAB_00113c1c;
+        }
+        p_Var6 = p_Var8 + 8;
+        p_Var7 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   **)p_Var6;
+        if (*(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+              **)p_Var6 ==
+            (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             *)0x0) goto LAB_00113c1c;
+      }
+      if (uVar1 <= uVar2) {
+        if (__n != 0) {
+          __s2 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   **)(p_Var8 + 0x30);
+          goto LAB_00113b2c;
+        }
+LAB_00113b54:
+        if (uVar2 <= uVar1) {
+LAB_00113b5c:
+          if (iVar3 < *(int *)(p_Var8 + 0x38)) goto LAB_00113b6c;
+        }
+        if (__n != 0) {
+          __s2 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   **)(p_Var8 + 0x30);
+          goto LAB_00113b8c;
+        }
+        goto LAB_00113bac;
+      }
+LAB_00113b6c:
+      p_Var6 = p_Var8;
+      p_Var7 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                 **)p_Var8;
+    } while (*(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+               **)p_Var8 !=
+             (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+              *)0x0);
+LAB_00113c1c:
+    *param_1 = (__tree_end_node *)p_Var8;
+  }
+  return (__tree_node_base **)p_Var6;
+}
+
+
+// ==== 00113c44  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> >
+   >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::__insert_node_at(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 00113c98  __tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* void 
+   std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
+   std::__tree_node_base<void*>*) */
+
+void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
+               (__tree_node_base *param_1,__tree_node_base *param_2)
+
+{
+  __tree_node_base _Var1;
+  __tree_node_base *p_Var2;
+  __tree_node_base *p_Var3;
+  long *plVar4;
+  long lVar5;
+  __tree_node_base *p_Var6;
+  
+  _Var1 = (__tree_node_base)(param_2 == param_1);
+  param_2[0x18] = _Var1;
+  do {
+    if (((bool)_Var1) ||
+       (p_Var3 = *(__tree_node_base **)(param_2 + 0x10), p_Var3[0x18] != (__tree_node_base)0x0)) {
+      return;
+    }
+    p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    p_Var6 = *(__tree_node_base **)p_Var2;
+    if (p_Var6 == p_Var3) {
+      if ((*(long *)(p_Var2 + 8) == 0) ||
+         (p_Var6 = (__tree_node_base *)(*(long *)(p_Var2 + 8) + 0x18),
+         *p_Var6 != (__tree_node_base)0x0)) {
+        if (*(__tree_node_base **)p_Var3 != param_2) {
+          p_Var6 = *(__tree_node_base **)(p_Var3 + 8);
+          lVar5 = *(long *)p_Var6;
+          *(long *)(p_Var3 + 8) = lVar5;
+          if (lVar5 != 0) {
+            *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
+            p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+          }
+          *(__tree_node_base **)(p_Var6 + 0x10) = p_Var2;
+          (*(undefined8 **)(p_Var3 + 0x10))
+          [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = p_Var6;
+          *(__tree_node_base **)p_Var6 = p_Var3;
+          *(__tree_node_base **)(p_Var3 + 0x10) = p_Var6;
+          p_Var2 = *(__tree_node_base **)(p_Var6 + 0x10);
+          p_Var3 = p_Var6;
+        }
+        p_Var3[0x18] = (__tree_node_base)0x1;
+        plVar4 = *(long **)p_Var2;
+        p_Var2[0x18] = (__tree_node_base)0x0;
+        lVar5 = plVar4[1];
+        *(long *)p_Var2 = lVar5;
+        if (lVar5 != 0) {
+          *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+        }
+        plVar4[2] = *(long *)(p_Var2 + 0x10);
+        (*(undefined8 **)(p_Var2 + 0x10))
+        [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
+        plVar4[1] = (long)p_Var2;
+LAB_00113e28:
+        *(long **)(p_Var2 + 0x10) = plVar4;
+        return;
+      }
+    }
+    else if ((p_Var6 == (__tree_node_base *)0x0) ||
+            (p_Var6 = p_Var6 + 0x18, *p_Var6 != (__tree_node_base)0x0)) {
+      if (*(__tree_node_base **)p_Var3 == param_2) {
+        lVar5 = *(long *)(param_2 + 8);
+        *(long *)p_Var3 = lVar5;
+        if (lVar5 != 0) {
+          *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
+          p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+        }
+        *(__tree_node_base **)(param_2 + 0x10) = p_Var2;
+        (*(undefined8 **)(p_Var3 + 0x10))
+        [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = param_2;
+        *(__tree_node_base **)(param_2 + 8) = p_Var3;
+        *(__tree_node_base **)(p_Var3 + 0x10) = param_2;
+        p_Var2 = *(__tree_node_base **)(param_2 + 0x10);
+        p_Var3 = param_2;
+      }
+      p_Var3[0x18] = (__tree_node_base)0x1;
+      plVar4 = *(long **)(p_Var2 + 8);
+      p_Var2[0x18] = (__tree_node_base)0x0;
+      lVar5 = *plVar4;
+      *(long *)(p_Var2 + 8) = lVar5;
+      if (lVar5 != 0) {
+        *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+      }
+      plVar4[2] = *(long *)(p_Var2 + 0x10);
+      (*(undefined8 **)(p_Var2 + 0x10))
+      [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
+      *plVar4 = (long)p_Var2;
+      goto LAB_00113e28;
+    }
+    _Var1 = (__tree_node_base)(p_Var2 == param_1);
+    p_Var3[0x18] = (__tree_node_base)0x1;
+    p_Var2[0x18] = _Var1;
+    *p_Var6 = (__tree_node_base)0x1;
+    param_2 = p_Var2;
+  } while( true );
+}
+
+
+// ==== 00113e30  __emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>  size=152
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>,
+   std::__tree_node<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__emplace_unique_key_args<std::pair<std::string,
+   PerfStream::BatteryState>, std::pair<std::pair<std::string, PerfStream::BatteryState> const,
+   PerfStream::BatteryStateTransition> const&>(std::pair<std::string, PerfStream::BatteryState>
+   const&, std::pair<std::pair<std::string, PerfStream::BatteryState> const,
+   PerfStream::BatteryStateTransition> const&) */
+
+void std::
+     __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+     ::
+     __emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>
+               (pair *param_1,pair *param_2)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  __tree_node_base *p_Var4;
+  __tree_end_node *local_58;
+  __tree_node_base *local_50;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::pair<std::string,PerfStream::BatteryState>>
+                      ((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                        *)param_1,&local_58,param_2);
+  p_Var4 = *pp_Var3;
+  bVar1 = p_Var4 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    __construct_node<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>
+              (param_1);
+    __insert_node_at((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                      *)param_1,local_58,pp_Var3,local_50);
+    p_Var4 = local_50;
+  }
+  if (*(long *)(lVar2 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(p_Var4,bVar1);
+  }
+  return;
+}
+
+
+// ==== 00113ec8  __find_equal<std::pair<std::string,PerfStream::BatteryState>>  size=548
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>,
+   std::__map_value_compare<std::pair<std::string, PerfStream::BatteryState>,
+   std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__find_equal<std::pair<std::string,
+   PerfStream::BatteryState> >(std::__tree_end_node<std::__tree_node_base<void*>*>*&,
+   std::pair<std::string, PerfStream::BatteryState> const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::__find_equal<std::pair<std::string,PerfStream::BatteryState>>
+          (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+           *this,__tree_end_node **param_1,pair *param_2)
+
+{
+  pair *ppVar1;
+  ulong uVar2;
+  ulong uVar3;
+  size_t __n;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var4;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  _Var5;
+  pair pVar6;
+  int iVar7;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var8;
+  pair *__s1;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var9;
+  __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+  *p_Var10;
+  
+  p_Var8 = this + 8;
+  p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             **)p_Var8;
+  if (p_Var9 == (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var8;
+  }
+  else {
+    pVar6 = *param_2;
+    uVar2 = (ulong)((byte)pVar6 >> 1);
+    if (((byte)pVar6 & 1) != 0) {
+      uVar2 = *(ulong *)(param_2 + 8);
+    }
+    ppVar1 = param_2 + 1;
+    p_Var8 = this + 8;
+    do {
+      while( true ) {
+        p_Var10 = p_Var9;
+        _Var5 = p_Var10[0x20];
+        uVar3 = (ulong)((byte)_Var5 >> 1);
+        if (((byte)_Var5 & 1) != 0) {
+          uVar3 = *(ulong *)(p_Var10 + 0x28);
+        }
+        __n = uVar3;
+        if (uVar2 <= uVar3) {
+          __n = uVar2;
+        }
+        if (__n == 0) break;
+        p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   **)(p_Var10 + 0x30);
+        __s1 = ppVar1;
+        if (((byte)pVar6 & 1) != 0) {
+          __s1 = *(pair **)(param_2 + 0x10);
+        }
+        p_Var4 = p_Var9;
+        if (((byte)_Var5 & 1) == 0) {
+          p_Var4 = p_Var10 + 0x21;
+        }
+        iVar7 = memcmp(__s1,p_Var4,__n);
+        if (iVar7 == 0) break;
+        if (iVar7 < 0) goto LAB_00113fe4;
+LAB_00113fa0:
+        p_Var4 = p_Var9;
+        if (((byte)_Var5 & 1) == 0) {
+          p_Var4 = p_Var10 + 0x21;
+        }
+        iVar7 = memcmp(p_Var4,__s1,__n);
+        if (iVar7 == 0) goto LAB_00113fcc;
+        if (-1 < iVar7) goto LAB_00113fd4;
+LAB_0011401c:
+        p_Var4 = p_Var9;
+        if (((byte)_Var5 & 1) == 0) {
+          p_Var4 = p_Var10 + 0x21;
+        }
+        iVar7 = memcmp(p_Var4,__s1,__n);
+        if (iVar7 == 0) {
+LAB_0011403c:
+          if (uVar2 <= uVar3) {
+            if (__n != 0) {
+              p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                         **)(p_Var10 + 0x30);
+              __s1 = ppVar1;
+              if (((byte)pVar6 & 1) != 0) {
+                __s1 = *(pair **)(param_2 + 0x10);
+              }
+              goto LAB_00114060;
+            }
+LAB_00114080:
+            if (uVar3 <= uVar2) goto LAB_00114088;
+            goto LAB_001140c4;
+          }
+        }
+        else if (-1 < iVar7) {
+LAB_00114060:
+          if (((byte)_Var5 & 1) == 0) {
+            p_Var9 = p_Var10 + 0x21;
+          }
+          iVar7 = memcmp(__s1,p_Var9,__n);
+          if (iVar7 == 0) goto LAB_00114080;
+          if (iVar7 < 0) goto LAB_001140c4;
+LAB_00114088:
+          if (*(int *)(param_2 + 0x18) <= *(int *)(p_Var10 + 0x38)) goto LAB_001140c4;
+        }
+        p_Var8 = p_Var10 + 8;
+        p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                   **)p_Var8;
+        if (*(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+              **)p_Var8 ==
+            (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+             *)0x0) goto LAB_001140c4;
+      }
+      if (uVar3 <= uVar2) {
+        if (__n != 0) {
+          p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                     **)(p_Var10 + 0x30);
+          __s1 = ppVar1;
+          if (((byte)pVar6 & 1) != 0) {
+            __s1 = *(pair **)(param_2 + 0x10);
+          }
+          goto LAB_00113fa0;
+        }
+LAB_00113fcc:
+        if (uVar2 <= uVar3) {
+LAB_00113fd4:
+          if (*(int *)(param_2 + 0x18) < *(int *)(p_Var10 + 0x38)) goto LAB_00113fe4;
+        }
+        if (__n != 0) {
+          p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                     **)(p_Var10 + 0x30);
+          __s1 = ppVar1;
+          if (((byte)pVar6 & 1) != 0) {
+            __s1 = *(pair **)(param_2 + 0x10);
+          }
+          goto LAB_0011401c;
+        }
+        goto LAB_0011403c;
+      }
+LAB_00113fe4:
+      p_Var8 = p_Var10;
+      p_Var9 = *(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                 **)p_Var10;
+    } while (*(__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+               **)p_Var10 !=
+             (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+              *)0x0);
+LAB_001140c4:
+    *param_1 = (__tree_end_node *)p_Var10;
+  }
+  return (__tree_node_base **)p_Var8;
+}
+
+
+// ==== 001140ec  __construct_node<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>  size=108
+
+/* std::unique_ptr<std::__tree_node<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>, void*>,
+   std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>, void*> > > >
+   std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__construct_node<std::pair<std::pair<std::string,
+   PerfStream::BatteryState> const, PerfStream::BatteryStateTransition>
+   const&>(std::pair<std::pair<std::string, PerfStream::BatteryState> const,
+   PerfStream::BatteryStateTransition> const&) */
+
+void std::
+     __tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+     ::
+     __construct_node<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>
+               (pair *param_1)
+
+{
+  void *pvVar1;
+  string *in_x1;
+  undefined8 *in_x8;
+  
+  pvVar1 = operator_new(0x80);
+  *in_x8 = pvVar1;
+  in_x8[1] = param_1 + 8;
+  std::string::string((string *)((long)pvVar1 + 0x20),in_x1);
+  *(undefined4 *)((long)pvVar1 + 0x38) = *(undefined4 *)(in_x1 + 0x18);
+  *(undefined4 *)((long)pvVar1 + 0x40) = *(undefined4 *)(in_x1 + 0x20);
+  __function::__value_func<void()>::__value_func
+            ((__value_func<void()> *)((long)pvVar1 + 0x50),(__value_func *)(in_x1 + 0x30));
+  *(undefined1 *)(in_x8 + 2) = 1;
+  return;
+}
+
+
+// ==== 00114158  __count_unique<std::pair<std::string,PerfStream::BatteryState>>  size=472
+
+/* unsigned long std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__count_unique<std::pair<std::string,
+   PerfStream::BatteryState> >(std::pair<std::string, PerfStream::BatteryState> const&) const */
+
+ulong __thiscall
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::__count_unique<std::pair<std::string,PerfStream::BatteryState>>
+          (__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+           *this,pair *param_1)
+
+{
+  pair *ppVar1;
+  ulong uVar2;
+  ulong uVar3;
+  size_t __n;
+  void *pvVar4;
+  byte bVar5;
+  pair pVar6;
+  int iVar7;
+  pair *__s1;
+  long *plVar8;
+  void *__s2;
+  
+  plVar8 = *(long **)(this + 8);
+  if (plVar8 != (long *)0x0) {
+    pVar6 = *param_1;
+    ppVar1 = param_1 + 1;
+    uVar2 = (ulong)((byte)pVar6 >> 1);
+    if (((byte)pVar6 & 1) != 0) {
+      uVar2 = *(ulong *)(param_1 + 8);
+    }
+    do {
+      bVar5 = *(byte *)(plVar8 + 4);
+      uVar3 = (ulong)(bVar5 >> 1);
+      if ((bVar5 & 1) != 0) {
+        uVar3 = plVar8[5];
+      }
+      __n = uVar3;
+      if (uVar2 <= uVar3) {
+        __n = uVar2;
+      }
+      if (__n == 0) {
+LAB_001141f8:
+        if (uVar3 <= uVar2) {
+          if (__n != 0) {
+            __s2 = (void *)plVar8[6];
+            __s1 = ppVar1;
+            if (((byte)pVar6 & 1) != 0) {
+              __s1 = *(pair **)(param_1 + 0x10);
+            }
+            goto LAB_00114218;
+          }
+LAB_00114244:
+          if (uVar2 <= uVar3) {
+LAB_0011424c:
+            if (*(int *)(param_1 + 0x18) < (int)plVar8[7]) goto LAB_001142fc;
+          }
+          if (__n != 0) {
+            __s2 = (void *)plVar8[6];
+            __s1 = ppVar1;
+            if (((byte)pVar6 & 1) != 0) {
+              __s1 = *(pair **)(param_1 + 0x10);
+            }
+            goto LAB_00114280;
+          }
+          goto LAB_001142a0;
+        }
+      }
+      else {
+        __s2 = (void *)plVar8[6];
+        __s1 = ppVar1;
+        if (((byte)pVar6 & 1) != 0) {
+          __s1 = *(pair **)(param_1 + 0x10);
+        }
+        pvVar4 = __s2;
+        if ((bVar5 & 1) == 0) {
+          pvVar4 = (void *)((long)plVar8 + 0x21);
+        }
+        iVar7 = memcmp(__s1,pvVar4,__n);
+        if (iVar7 == 0) goto LAB_001141f8;
+        if (iVar7 < 0) goto LAB_001142fc;
+LAB_00114218:
+        pvVar4 = __s2;
+        if ((bVar5 & 1) == 0) {
+          pvVar4 = (void *)((long)plVar8 + 0x21);
+        }
+        iVar7 = memcmp(pvVar4,__s1,__n);
+        if (iVar7 == 0) goto LAB_00114244;
+        if (-1 < iVar7) goto LAB_0011424c;
+LAB_00114280:
+        pvVar4 = __s2;
+        if ((bVar5 & 1) == 0) {
+          pvVar4 = (void *)((long)plVar8 + 0x21);
+        }
+        iVar7 = memcmp(pvVar4,__s1,__n);
+        if (iVar7 == 0) {
+LAB_001142a0:
+          if (uVar2 <= uVar3) {
+            if (__n != 0) {
+              __s2 = (void *)plVar8[6];
+              __s1 = ppVar1;
+              if (((byte)pVar6 & 1) != 0) {
+                __s1 = *(pair **)(param_1 + 0x10);
+              }
+              goto LAB_001142c0;
+            }
+LAB_001142e0:
+            if (uVar2 < uVar3) {
+              return 1;
+            }
+            goto LAB_001142e8;
+          }
+        }
+        else if (-1 < iVar7) {
+LAB_001142c0:
+          if ((bVar5 & 1) == 0) {
+            __s2 = (void *)((long)plVar8 + 0x21);
+          }
+          iVar7 = memcmp(__s1,__s2,__n);
+          if (iVar7 == 0) goto LAB_001142e0;
+          if (iVar7 < 0) {
+            return 1;
+          }
+LAB_001142e8:
+          if (*(int *)(param_1 + 0x18) <= (int)plVar8[7]) {
+            return 1;
+          }
+        }
+        plVar8 = plVar8 + 1;
+      }
+LAB_001142fc:
+      plVar8 = (long *)*plVar8;
+    } while (plVar8 != (long *)0x0);
+  }
+  return 0;
+}
+
+
+// ==== 00114330  __emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::piecewise_construct_t_const&,std::tuple<std::pair<std::string,PerfStream::BatteryState>const&>,std::tuple<>>  size=196
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::pair<std::string,
+   PerfStream::BatteryState>, PerfStream::BatteryStateTransition>,
+   std::__tree_node<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::__map_value_compare<std::pair<std::string,
+   PerfStream::BatteryState>, std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition>, std::less<std::pair<std::string, PerfStream::BatteryState>
+   >, true>, std::allocator<std::__value_type<std::pair<std::string, PerfStream::BatteryState>,
+   PerfStream::BatteryStateTransition> > >::__emplace_unique_key_args<std::pair<std::string,
+   PerfStream::BatteryState>, std::piecewise_construct_t const&, std::tuple<std::pair<std::string,
+   PerfStream::BatteryState> const&>, std::tuple<> >(std::pair<std::string,
+   PerfStream::BatteryState> const&, std::piecewise_construct_t const&,
+   std::tuple<std::pair<std::string, PerfStream::BatteryState> const&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+::
+__emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::piecewise_construct_t_const&,std::tuple<std::pair<std::string,PerfStream::BatteryState>const&>,std::tuple<>>
+          (pair *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  long lVar3;
+  __tree_node_base **pp_Var4;
+  __tree_node_base *p_Var5;
+  string *psVar6;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  pp_Var4 = __find_equal<std::pair<std::string,PerfStream::BatteryState>>
+                      ((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                        *)param_1,&local_50,(pair *)param_2);
+  p_Var5 = *pp_Var4;
+  bVar1 = p_Var5 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var5 = (__tree_node_base *)operator_new(0x80);
+    psVar6 = *(string **)param_4;
+    std::string::string((string *)(p_Var5 + 0x20),psVar6);
+    uVar2 = *(undefined4 *)(psVar6 + 0x18);
+    *(undefined8 *)(p_Var5 + 0x48) = 0;
+    *(undefined8 *)(p_Var5 + 0x40) = 0;
+    *(undefined8 *)(p_Var5 + 0x58) = 0;
+    *(undefined8 *)(p_Var5 + 0x50) = 0;
+    *(undefined4 *)(p_Var5 + 0x38) = uVar2;
+    *(undefined8 *)(p_Var5 + 0x68) = 0;
+    *(undefined8 *)(p_Var5 + 0x60) = 0;
+    *(undefined8 *)(p_Var5 + 0x78) = 0;
+    *(undefined8 *)(p_Var5 + 0x70) = 0;
+    pp_Var4 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::__map_value_compare<std::pair<std::string,PerfStream::BatteryState>,std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>,std::less<std::pair<std::string,PerfStream::BatteryState>>,true>,std::allocator<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>>
+                                *)param_1,local_50,pp_Var4,p_Var5);
+  }
+  if (*(long *)(lVar3 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var4,bVar1);
+  }
+  return p_Var5;
+}
+
+
+// ==== 001143f4  __throw_bad_cast  size=12
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* std::__throw_bad_cast() */
+
+void std::__throw_bad_cast(void)
+
+{
+                    /* WARNING: Subroutine does not return */
+  abort();
+}
+
+
+// ==== 00114400  _GLOBAL__sub_I_BatteryStatsStates.cpp  size=84
+
+void _GLOBAL__sub_I_BatteryStatsStates_cpp(void)
+
+{
+  DAT_00120f50 = 0;
+  __cxa_atexit(PTR__sp_0011f7c8,&DAT_00120f50,&PTR_LOOP_0011e450);
+  DAT_00120f58 = 0;
+  __cxa_atexit(PTR__sp_0011f7d0,&DAT_00120f58,&PTR_LOOP_0011e450);
+  return;
+}
+
+
+// ==== 00114454  BootInfo  size=84
+
+/* PerfStream::BootInfo::BootInfo() */
+
+void __thiscall PerfStream::BootInfo::BootInfo(BootInfo *this)
+
+{
+  undefined *puVar1;
+  long *plVar2;
+  
+  puVar1 = PTR_vtable_0011f7e0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined8 *)(this + 0x28) = 0;
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined **)this = puVar1 + 0x10;
+  *(undefined8 *)(this + 0x38) = 0;
+  *(undefined8 *)(this + 0x30) = 0;
+  plVar2 = (long *)operator_new(8);
+  *plVar2 = (long)(PTR_vtable_0011f7e8 + 0x10);
+  *(long **)(this + 0x40) = plVar2;
+  return;
+}
+
+
+// ==== 001144a8  BootInfo  size=156
+
+/* PerfStream::BootInfo::BootInfo(std::unique_ptr<PerfStream::IBootInfoSource,
+   std::default_delete<PerfStream::IBootInfoSource> >) */
+
+void __thiscall PerfStream::BootInfo::BootInfo(BootInfo *this,long *param_2)
+
+{
+  undefined *puVar1;
+  long *plVar2;
+  long *plVar3;
+  long lVar4;
+  
+  puVar1 = PTR_vtable_0011f7e0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined8 *)(this + 0x28) = 0;
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined8 *)(this + 0x38) = 0;
+  *(undefined8 *)(this + 0x30) = 0;
+  *(undefined **)this = puVar1 + 0x10;
+  lVar4 = *param_2;
+  *param_2 = 0;
+  *(long *)(this + 0x40) = lVar4;
+  if (lVar4 == 0) {
+    xrlogger::Log(3,"PerfStream","Invalid boot info source passed. Using Android default.");
+    plVar2 = (long *)operator_new(8);
+    *plVar2 = (long)(PTR_vtable_0011f7e8 + 0x10);
+    plVar3 = *(long **)(this + 0x40);
+    *(long **)(this + 0x40) = plVar2;
+    if (plVar3 != (long *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x00114540. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (**(code **)(*plVar3 + 8))();
+      return;
+    }
+  }
+  return;
+}
+
+
+// ==== 00114544  snapshot  size=408
+
+/* PerfStream::BootInfo::snapshot(PerfStream::ClockReader&, bool) */
+
+undefined8 PerfStream::BootInfo::snapshot(ClockReader *param_1,bool param_2)
+
+{
+  ulong uVar1;
+  long lVar2;
+  int iVar3;
+  undefined8 uVar4;
+  ClockReader *pCVar5;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  undefined8 local_60;
+  byte local_50;
+  undefined7 uStack_4f;
+  ulong uStack_48;
+  void *local_40;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  (**(code **)(**(long **)(param_1 + 0x40) + 0x10))(&local_50,*(long **)(param_1 + 0x40),param_2);
+  pCVar5 = param_1 + 0x10;
+  if (((byte)*pCVar5 & 1) == 0) {
+    *(undefined2 *)pCVar5 = 0;
+  }
+  else {
+    **(undefined1 **)(param_1 + 0x20) = 0;
+    *(undefined8 *)(param_1 + 0x18) = 0;
+    if (((byte)param_1[0x10] & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x20));
+      *(undefined8 *)(param_1 + 0x10) = 0;
+    }
+  }
+  *(void **)(param_1 + 0x20) = local_40;
+  *(ulong *)(param_1 + 0x18) = uStack_48;
+  *(ulong *)pCVar5 = CONCAT71(uStack_4f,local_50);
+  (**(code **)(**(long **)(param_1 + 0x40) + 0x18))(&local_50);
+  uVar1 = (ulong)(local_50 >> 1);
+  if ((local_50 & 1) != 0) {
+    uVar1 = uStack_48;
+  }
+  if ((uVar1 != 0) ||
+     (iVar3 = std::string::compare((ulong)&local_50,0,(char *)0xffffffffffffffff,0x10bb04),
+     iVar3 != 0)) {
+    parseHistory((string *)param_1);
+    std::
+    vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::
+    __vdeallocate((vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+                   *)(param_1 + 0x28));
+    *(undefined8 *)(param_1 + 0x30) = uStack_68;
+    *(undefined8 *)(param_1 + 0x28) = local_70;
+    *(undefined8 *)(param_1 + 0x38) = local_60;
+    uStack_68 = 0;
+    local_60 = 0;
+    local_70 = 0;
+    std::
+    __vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+    ::~__vector_base((__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+                      *)&local_70);
+  }
+  uVar1 = (ulong)((byte)param_1[0x10] >> 1);
+  if (((byte)param_1[0x10] & 1) != 0) {
+    uVar1 = *(ulong *)(param_1 + 0x18);
+  }
+  if ((uVar1 == 0) &&
+     (iVar3 = std::string::compare((ulong)pCVar5,0,(char *)0xffffffffffffffff,0x10bb04), iVar3 == 0)
+     ) {
+    xrlogger::Log(3,"PerfStream",
+                  "BootReason could not read reason from system property (sys.boot.reason)\n");
+    uVar4 = 0;
+  }
+  else {
+    uVar4 = 1;
+  }
+  if ((local_50 & 1) != 0) {
+    operator_delete(local_40);
+  }
+  if (*(long *)(lVar2 + 0x28) == local_38) {
+    return uVar4;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001146dc  parseHistory  size=620
+
+/* PerfStream::BootInfo::parseHistory(std::string&) */
+
+void PerfStream::BootInfo::parseHistory(string *param_1)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  string *this;
+  long lVar5;
+  char cVar6;
+  long *plVar7;
+  istream *piVar8;
+  string *in_x1;
+  vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+  *in_x8;
+  ulong local_1e0 [2];
+  void *local_1d0;
+  id local_1c8 [16];
+  void *local_1b8;
+  string local_1b0 [16];
+  void *local_1a0;
+  char local_198;
+  undefined *local_190;
+  undefined8 uStack_188;
+  undefined *local_180;
+  undefined *local_178;
+  byte abStack_170 [56];
+  ulong local_138;
+  undefined8 uStack_130;
+  void *local_128;
+  undefined8 uStack_120;
+  undefined4 local_118;
+  undefined *local_110 [17];
+  undefined8 local_88;
+  undefined4 local_80;
+  long local_78;
+  
+  puVar3 = PTR_vtable_0011f7f0;
+  lVar5 = tpidr_el0;
+  local_78 = *(long *)(lVar5 + 0x28);
+  local_190 = PTR_construction_vtable_0011f7f8 + 0x18;
+  puVar1 = PTR_vtable_0011f7f0 + 0x40;
+  local_110[0] = PTR_construction_vtable_0011f7f8 + 0x40;
+  *(undefined8 *)in_x8 = 0;
+  *(undefined8 *)(in_x8 + 8) = 0;
+  *(undefined8 *)(in_x8 + 0x10) = 0;
+  uStack_188 = 0;
+  local_180 = puVar1;
+  std::ios_base::init((ios *)local_110);
+  puVar2 = puVar3 + 0x18;
+  puVar3 = puVar3 + 0x68;
+  local_80 = 0xffffffff;
+  local_88 = 0;
+  local_190 = puVar2;
+  local_180 = puVar1;
+  local_110[0] = puVar3;
+  std::streambuf::streambuf((streambuf *)&local_178);
+  puVar4 = PTR_vtable_0011f800 + 0x10;
+  uStack_130 = 0;
+  local_138 = 0;
+  uStack_120 = 0;
+  local_128 = (void *)0x0;
+  local_118 = 0x18;
+  local_178 = puVar4;
+  std::stringbuf::str((stringbuf *)&local_178,in_x1);
+  if ((abStack_170[*(long *)(local_190 + -0x18)] >> 1 & 1) == 0) {
+    do {
+      local_1e0[1] = 0;
+      local_1d0 = (void *)0x0;
+      local_1e0[0] = 0;
+      std::ios_base::getloc();
+      plVar7 = (long *)std::locale::use_facet(local_1c8);
+      cVar6 = (**(code **)(*plVar7 + 0x38))(plVar7,10);
+      std::locale::~locale((locale *)local_1c8);
+      piVar8 = std::getline<char,std::char_traits<char>,std::allocator<char>>
+                         ((istream *)&local_190,(string *)local_1e0,cVar6);
+      pairReasonEntry((string *)piVar8);
+      if (local_198 != '\0') {
+        this = *(string **)(in_x8 + 8);
+        if (this == *(string **)(in_x8 + 0x10)) {
+          std::
+          vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+          ::__push_back_slow_path<std::pair<std::string,std::string>const&>(in_x8,(pair *)local_1c8)
+          ;
+        }
+        else {
+          std::string::string(this,(string *)local_1c8);
+          std::string::string(this + 0x18,local_1b0);
+          *(long *)(in_x8 + 8) = *(long *)(in_x8 + 8) + 0x30;
+        }
+        if (local_198 != '\0') {
+          if (((byte)local_1b0[0] & 1) != 0) {
+            operator_delete(local_1a0);
+          }
+          if (((byte)local_1c8[0] & 1) != 0) {
+            operator_delete(local_1b8);
+          }
+        }
+      }
+      if ((local_1e0[0] & 1) != 0) {
+        operator_delete(local_1d0);
+      }
+    } while ((abStack_170[*(long *)(local_190 + -0x18)] >> 1 & 1) == 0);
+  }
+  local_190 = puVar2;
+  local_180 = puVar1;
+  local_178 = puVar4;
+  local_110[0] = puVar3;
+  if ((local_138 & 1) != 0) {
+    operator_delete(local_128);
+  }
+  std::streambuf::~streambuf((streambuf *)&local_178);
+  std::iostream::~iostream((iostream *)&local_190);
+  std::ios::~ios((ios *)local_110);
+  if (*(long *)(lVar5 + 0x28) == local_78) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00114948  name  size=12
+
+/* PerfStream::BootInfo::name() */
+
+char * PerfStream::BootInfo::name(void)
+
+{
+  return "BootInfo";
+}
+
+
+// ==== 00114954  pairReasonEntry  size=484
+
+/* PerfStream::BootInfo::pairReasonEntry(std::string&) */
+
+void PerfStream::BootInfo::pairReasonEntry(string *param_1)
+
+{
+  string *psVar1;
+  long lVar2;
+  char *pcVar3;
+  undefined1 *puVar4;
+  string *in_x1;
+  ulong *in_x8;
+  ulong uVar5;
+  ulong uVar6;
+  ulong local_b0;
+  ulong uStack_a8;
+  undefined1 *local_a0;
+  ulong local_98;
+  ulong uStack_90;
+  ulong local_88;
+  ulong local_80;
+  ulong uStack_78;
+  undefined1 *local_70;
+  string local_60 [8];
+  ulong local_58;
+  char *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  psVar1 = *(string **)(in_x1 + 0x10);
+  uVar6 = *(ulong *)(in_x1 + 8);
+  if (((byte)*in_x1 & 1) == 0) {
+    psVar1 = in_x1 + 1;
+    uVar6 = (ulong)((byte)*in_x1 >> 1);
+  }
+  do {
+    uVar5 = uVar6;
+    if (uVar5 == 0) goto LAB_00114a24;
+    uVar6 = uVar5 - 1;
+  } while (psVar1[uVar5 - 1] != (string)0x2c);
+  if (uVar6 == 0xffffffffffffffff) {
+LAB_00114a24:
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+  }
+  else {
+    std::string::string(local_60,in_x1,0,uVar6,(allocator *)in_x1);
+    std::string::string((string *)&local_80,in_x1,uVar5,0xffffffffffffffff,(allocator *)in_x1);
+    uVar6 = local_80 >> 1 & 0x7f;
+    if ((local_80 & 1) != 0) {
+      uVar6 = uStack_78;
+    }
+    if (uVar6 == 0) {
+      std::string::string<decltype(nullptr)>((string *)&local_b0,"-1");
+      if ((local_80 & 1) != 0) {
+        *local_70 = 0;
+        uStack_78 = 0;
+        if ((local_80 & 1) != 0) {
+          operator_delete(local_70);
+        }
+      }
+      uStack_78 = uStack_a8;
+      local_80 = local_b0;
+      local_70 = local_a0;
+    }
+    pcVar3 = (char *)((ulong)local_60 | 1);
+    uVar6 = (ulong)((byte)local_60[0] >> 1);
+    if (((byte)local_60[0] & 1) != 0) {
+      pcVar3 = local_50;
+      uVar6 = local_58;
+    }
+    for (; uVar6 != 0; uVar6 = uVar6 - 1) {
+      if (*pcVar3 == ',') {
+        *pcVar3 = '_';
+      }
+      pcVar3 = pcVar3 + 1;
+    }
+    std::string::string((string *)&local_b0,local_60);
+    std::string::string((string *)&local_98,(string *)&local_80);
+    puVar4 = local_a0;
+    uVar5 = uStack_a8;
+    uVar6 = local_b0;
+    local_b0 = 0;
+    uStack_a8 = 0;
+    local_a0 = (undefined1 *)0x0;
+    in_x8[2] = (ulong)puVar4;
+    in_x8[1] = uVar5;
+    *in_x8 = uVar6;
+    in_x8[5] = local_88;
+    in_x8[4] = uStack_90;
+    in_x8[3] = local_98;
+    *(undefined1 *)(in_x8 + 6) = 1;
+    if ((local_80 & 1) != 0) {
+      operator_delete(local_70);
+    }
+    if (((byte)local_60[0] & 1) != 0) {
+      operator_delete(local_50);
+    }
+  }
+  if (*(long *)(lVar2 + 0x28) == local_48) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00114b38  ~stringstream  size=140
+
+/* std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  
+  puVar1 = PTR_vtable_0011f7f0 + 0x68;
+  puVar2 = PTR_vtable_0011f7f0 + 0x40;
+  puVar3 = PTR_vtable_0011f800 + 0x10;
+  *(undefined **)this = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this + 0x80) = puVar1;
+  *(undefined **)(this + 0x10) = puVar2;
+  *(undefined **)(this + 0x18) = puVar3;
+  if (((byte)this[0x58] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x68));
+  }
+  std::streambuf::~streambuf((streambuf *)(this + 0x18));
+  std::iostream::~iostream((iostream *)this);
+  std::ios::~ios((ios *)(this + 0x80));
+  return;
+}
+
+
+// ==== 00114bc4  ~BootInfo  size=100
+
+/* PerfStream::BootInfo::~BootInfo() */
+
+void __thiscall PerfStream::BootInfo::~BootInfo(BootInfo *this)
+
+{
+  undefined *puVar1;
+  long *plVar2;
+  
+  puVar1 = PTR_vtable_0011f7e0;
+  plVar2 = *(long **)(this + 0x40);
+  *(undefined8 *)(this + 0x40) = 0;
+  *(undefined **)this = puVar1 + 0x10;
+  if (plVar2 != (long *)0x0) {
+    (**(code **)(*plVar2 + 8))();
+  }
+  std::
+  __vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+  ::~__vector_base((__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+                    *)(this + 0x28));
+  if (((byte)this[0x10] & 1) == 0) {
+    return;
+  }
+  operator_delete(*(void **)(this + 0x20));
+  return;
+}
+
+
+// ==== 00114c28  ~BootInfo  size=96
+
+/* PerfStream::BootInfo::~BootInfo() */
+
+void __thiscall PerfStream::BootInfo::~BootInfo(BootInfo *this)
+
+{
+  undefined *puVar1;
+  long *plVar2;
+  
+  puVar1 = PTR_vtable_0011f7e0;
+  plVar2 = *(long **)(this + 0x40);
+  *(undefined8 *)(this + 0x40) = 0;
+  *(undefined **)this = puVar1 + 0x10;
+  if (plVar2 != (long *)0x0) {
+    (**(code **)(*plVar2 + 8))();
+  }
+  std::
+  __vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+  ::~__vector_base((__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+                    *)(this + 0x28));
+  if (((byte)this[0x10] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x20));
+  }
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00114c88  sample  size=12
+
+/* PerfStream::Provider::sample(PerfStream::ClockReader&) */
+
+void PerfStream::Provider::sample(ClockReader *param_1)
+
+{
+  undefined1 *in_x8;
+  
+  *in_x8 = 0;
+  in_x8[0x30] = 0;
+  return;
+}
+
+
+// ==== 00114c94  sampleRate  size=12
+
+/* PerfStream::Provider::sampleRate() */
+
+undefined1  [16] PerfStream::Provider::sampleRate(void)
+
+{
+  return ZEXT816(0);
+}
+
+
+// ==== 00114ca0  ~stringstream  size=140
+
+/* non-virtual thunk to std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  
+  puVar1 = PTR_vtable_0011f7f0;
+  *(undefined **)(this + -0x10) = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this + 0x70) = puVar1 + 0x68;
+  puVar2 = PTR_vtable_0011f800;
+  *(undefined **)this = puVar1 + 0x40;
+  *(undefined **)(this + 8) = puVar2 + 0x10;
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  std::streambuf::~streambuf((streambuf *)(this + 8));
+  std::iostream::~iostream((iostream *)(this + -0x10));
+  std::ios::~ios((ios *)(this + 0x70));
+  return;
+}
+
+
+// ==== 00114d2c  ~stringstream  size=148
+
+/* virtual thunk to std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  iostream *this_00;
+  undefined *puVar2;
+  
+  puVar2 = PTR_vtable_0011f7f0;
+  this_00 = (iostream *)(this + *(long *)(*(long *)this + -0x18));
+  puVar1 = PTR_vtable_0011f7f0 + 0x68;
+  *(undefined **)this_00 = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this_00 + 0x80) = puVar1;
+  puVar1 = PTR_vtable_0011f800;
+  *(undefined **)(this_00 + 0x10) = puVar2 + 0x40;
+  *(undefined **)(this_00 + 0x18) = puVar1 + 0x10;
+  if (((byte)this_00[0x58] & 1) != 0) {
+    operator_delete(*(void **)(this_00 + 0x68));
+  }
+  std::streambuf::~streambuf((streambuf *)(this_00 + 0x18));
+  std::iostream::~iostream(this_00);
+  std::ios::~ios((ios *)(this_00 + 0x80));
+  return;
+}
+
+
+// ==== 00114dc0  ~stringstream  size=148
+
+/* std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  
+  puVar1 = PTR_vtable_0011f7f0 + 0x68;
+  puVar2 = PTR_vtable_0011f7f0 + 0x40;
+  puVar3 = PTR_vtable_0011f800 + 0x10;
+  *(undefined **)this = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this + 0x80) = puVar1;
+  *(undefined **)(this + 0x10) = puVar2;
+  *(undefined **)(this + 0x18) = puVar3;
+  if (((byte)this[0x58] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x68));
+  }
+  std::streambuf::~streambuf((streambuf *)(this + 0x18));
+  std::iostream::~iostream((iostream *)this);
+  std::ios::~ios((ios *)(this + 0x80));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00114e54  ~stringstream  size=148
+
+/* non-virtual thunk to std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  iostream *this_00;
+  
+  puVar1 = PTR_vtable_0011f7f0;
+  this_00 = (iostream *)(this + -0x10);
+  *(undefined **)this_00 = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this + 0x70) = puVar1 + 0x68;
+  puVar2 = PTR_vtable_0011f800;
+  *(undefined **)this = puVar1 + 0x40;
+  *(undefined **)(this + 8) = puVar2 + 0x10;
+  if (((byte)this[0x48] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x58));
+  }
+  std::streambuf::~streambuf((streambuf *)(this + 8));
+  std::iostream::~iostream(this_00);
+  std::ios::~ios((ios *)(this + 0x70));
+  operator_delete(this_00);
+  return;
+}
+
+
+// ==== 00114ee8  ~stringstream  size=156
+
+/* virtual thunk to std::stringstream::~stringstream() */
+
+void __thiscall std::stringstream::~stringstream(stringstream *this)
+
+{
+  undefined *puVar1;
+  iostream *this_00;
+  undefined *puVar2;
+  
+  puVar2 = PTR_vtable_0011f7f0;
+  this_00 = (iostream *)(this + *(long *)(*(long *)this + -0x18));
+  puVar1 = PTR_vtable_0011f7f0 + 0x68;
+  *(undefined **)this_00 = PTR_vtable_0011f7f0 + 0x18;
+  *(undefined **)(this_00 + 0x80) = puVar1;
+  puVar1 = PTR_vtable_0011f800;
+  *(undefined **)(this_00 + 0x10) = puVar2 + 0x40;
+  *(undefined **)(this_00 + 0x18) = puVar1 + 0x10;
+  if (((byte)this_00[0x58] & 1) != 0) {
+    operator_delete(*(void **)(this_00 + 0x68));
+  }
+  std::streambuf::~streambuf((streambuf *)(this_00 + 0x18));
+  std::iostream::~iostream(this_00);
+  std::ios::~ios((ios *)(this_00 + 0x80));
+  operator_delete(this_00);
+  return;
+}
+
+
+// ==== 00114f84  ~stringbuf  size=64
+
+/* std::stringbuf::~stringbuf() */
+
+void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f800 + 0x10;
+  if (((byte)this[0x40] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x50));
+  }
+  std::streambuf::~streambuf((streambuf *)this);
+  return;
+}
+
+
+// ==== 00114fc4  ~stringbuf  size=72
+
+/* std::stringbuf::~stringbuf() */
+
+void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f800 + 0x10;
+  if (((byte)this[0x40] & 1) != 0) {
+    operator_delete(*(void **)(this + 0x50));
+  }
+  std::streambuf::~streambuf((streambuf *)this);
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0011500c  seekoff  size=244
+
+/* std::stringbuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
+
+undefined1  [16] __thiscall
+std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
+
+{
+  ulong uVar1;
+  undefined1 auVar2 [16];
+  ulong uVar3;
+  ulong uVar4;
+  ulong uVar5;
+  stringbuf *psVar6;
+  long lVar7;
+  long lVar8;
+  
+  uVar5 = *(ulong *)(this + 0x30);
+  uVar4 = *(ulong *)(this + 0x58);
+  if (*(ulong *)(this + 0x58) < uVar5) {
+    *(ulong *)(this + 0x58) = uVar5;
+    uVar4 = uVar5;
+  }
+  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
+    if (uVar4 == 0) {
+      lVar7 = 0;
+      if (param_3 != 0) goto LAB_00115070;
+LAB_0011505c:
+      lVar8 = 0;
+    }
+    else {
+      if (((byte)this[0x40] & 1) == 0) {
+        psVar6 = this + 0x41;
+      }
+      else {
+        psVar6 = *(stringbuf **)(this + 0x50);
+      }
+      lVar7 = uVar4 - (long)psVar6;
+      if (param_3 == 0) goto LAB_0011505c;
+LAB_00115070:
+      lVar8 = lVar7;
+      if (param_3 != 2) {
+        if (param_3 != 1) goto LAB_001150cc;
+        if ((param_4 >> 3 & 1) == 0) {
+          lVar8 = uVar5 - *(long *)(this + 0x28);
+        }
+        else {
+          lVar8 = *(long *)(this + 0x18) - *(long *)(this + 0x10);
+        }
+      }
+    }
+    uVar1 = lVar8 + param_1;
+    uVar3 = 0xffffffffffffffff;
+    if (((long)uVar1 < 0) || (lVar7 < (long)uVar1)) goto LAB_001150d0;
+    if ((uVar1 == 0) ||
+       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
+        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
+      if ((param_4 >> 3 & 1) != 0) {
+        *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar1;
+        *(ulong *)(this + 0x20) = uVar4;
+      }
+      uVar3 = uVar1;
+      if ((param_4 >> 4 & 1) != 0) {
+        *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar1;
+      }
+      goto LAB_001150d0;
+    }
+  }
+LAB_001150cc:
+  uVar3 = 0xffffffffffffffff;
+LAB_001150d0:
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = uVar3;
+  return auVar2 << 0x40;
+}
+
+
+// ==== 00115100  seekpos  size=20
+
+/* std::stringbuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
+
+void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_2,undefined8 param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00115110. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)this + 0x20))(this,param_3,0);
+  return;
+}
+
+
+// ==== 00115114  underflow  size=80
+
+/* std::stringbuf::underflow() */
+
+ulong __thiscall std::stringbuf::underflow(stringbuf *this)
+
+{
+  byte *pbVar1;
+  byte *pbVar2;
+  
+  pbVar2 = *(byte **)(this + 0x30);
+  pbVar1 = *(byte **)(this + 0x58);
+  if (*(byte **)(this + 0x58) < pbVar2) {
+    *(byte **)(this + 0x58) = pbVar2;
+    pbVar1 = pbVar2;
+  }
+  if (((byte)this[0x60] >> 3 & 1) != 0) {
+    pbVar2 = *(byte **)(this + 0x20);
+    if (*(byte **)(this + 0x20) < pbVar1) {
+      *(byte **)(this + 0x20) = pbVar1;
+      pbVar2 = pbVar1;
+    }
+    if (*(byte **)(this + 0x18) < pbVar2) {
+      return (ulong)**(byte **)(this + 0x18);
+    }
+  }
+  return 0xffffffff;
+}
+
+
+// ==== 00115164  pbackfail  size=112
+
+/* std::stringbuf::pbackfail(int) */
+
+int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
+
+{
+  ulong uVar1;
+  ulong uVar2;
+  
+  uVar2 = *(ulong *)(this + 0x30);
+  uVar1 = *(ulong *)(this + 0x58);
+  if (*(ulong *)(this + 0x58) < uVar2) {
+    *(ulong *)(this + 0x58) = uVar2;
+    uVar1 = uVar2;
+  }
+  uVar2 = *(ulong *)(this + 0x18);
+  if (*(ulong *)(this + 0x10) < uVar2) {
+    if (param_1 == -1) {
+      *(ulong *)(this + 0x18) = uVar2 - 1;
+      *(ulong *)(this + 0x20) = uVar1;
+      return 0;
+    }
+    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xffU))) {
+      *(ulong *)(this + 0x18) = uVar2 - 1;
+      *(ulong *)(this + 0x20) = uVar1;
+      *(char *)(uVar2 - 1) = (char)param_1;
+      return param_1;
+    }
+  }
+  return -1;
+}
+
+
+// ==== 001151d4  overflow  size=384
+
+/* std::stringbuf::overflow(int) */
+
+ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  ulong uVar3;
+  char cVar4;
+  stringbuf *psVar5;
+  stringbuf *psVar6;
+  stringbuf *psVar7;
+  stringbuf *psVar8;
+  long lVar9;
+  long lVar10;
+  stringbuf *local_58;
+  
+  if (param_1 == -1) {
+    uVar3 = 0;
+  }
+  else {
+    psVar8 = *(stringbuf **)(this + 0x30);
+    psVar5 = *(stringbuf **)(this + 0x38);
+    lVar1 = *(long *)(this + 0x10);
+    lVar2 = *(long *)(this + 0x18);
+    if (psVar8 == psVar5) {
+      if (((byte)this[0x60] >> 4 & 1) == 0) {
+        return 0xffffffff;
+      }
+      lVar9 = *(long *)(this + 0x28);
+      lVar10 = *(long *)(this + 0x58);
+      psVar5 = this + 0x40;
+      std::string::push_back((char)psVar5);
+      if (((byte)this[0x40] & 1) == 0) {
+        cVar4 = '\x16';
+      }
+      else {
+        cVar4 = ((byte)*(undefined8 *)psVar5 & 0xfe) - 1;
+      }
+      std::string::resize((ulong)psVar5,cVar4);
+      if (((byte)*psVar5 & 1) == 0) {
+        psVar7 = this + 0x41;
+        uVar3 = (ulong)((byte)*psVar5 >> 1);
+      }
+      else {
+        uVar3 = *(ulong *)(this + 0x48);
+        psVar7 = *(stringbuf **)(this + 0x50);
+      }
+      psVar5 = psVar7 + uVar3;
+      psVar8 = psVar7 + ((long)psVar8 - lVar9);
+      psVar6 = psVar7 + (lVar10 - lVar9);
+      *(stringbuf **)(this + 0x30) = psVar8;
+      *(stringbuf **)(this + 0x38) = psVar5;
+      *(stringbuf **)(this + 0x28) = psVar7;
+      *(stringbuf **)(this + 0x58) = psVar6;
+    }
+    else {
+      psVar6 = *(stringbuf **)(this + 0x58);
+    }
+    local_58 = psVar8 + 1;
+    psVar7 = this + 0x58;
+    if (psVar6 <= local_58) {
+      psVar7 = (stringbuf *)&local_58;
+    }
+    psVar7 = *(stringbuf **)psVar7;
+    *(stringbuf **)(this + 0x58) = psVar7;
+    if (((byte)this[0x60] >> 3 & 1) != 0) {
+      if (((byte)this[0x40] & 1) == 0) {
+        psVar6 = this + 0x41;
+      }
+      else {
+        psVar6 = *(stringbuf **)(this + 0x50);
+      }
+      *(stringbuf **)(this + 0x10) = psVar6;
+      *(stringbuf **)(this + 0x18) = psVar6 + (lVar2 - lVar1);
+      *(stringbuf **)(this + 0x20) = psVar7;
+    }
+    if (psVar8 == psVar5) {
+                    /* WARNING: Could not recover jumptable at 0x00115350. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      uVar3 = (**(code **)(*(long *)this + 0x68))(this,param_1 & 0xff);
+      return uVar3;
+    }
+    uVar3 = (ulong)(param_1 & 0xff);
+    *(stringbuf **)(this + 0x30) = local_58;
+    *psVar8 = SUB41(param_1,0);
+  }
+  return uVar3;
+}
+
+
+// ==== 00115354  getBootReason  size=148
+
+/* PerfStream::AndroidBootInfoSource::getBootReason() */
+
+void PerfStream::AndroidBootInfoSource::getBootReason(void)
+
+{
+  long lVar1;
+  string local_58 [16];
+  void *local_48;
+  string local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  std::string::string<decltype(nullptr)>(local_40,"sys.boot.reason");
+  std::string::string<decltype(nullptr)>(local_58,"");
+  android::base::GetProperty(local_40,local_58);
+  if (((byte)local_58[0] & 1) != 0) {
+    operator_delete(local_48);
+  }
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001153e8  getBootHistory  size=148
+
+/* PerfStream::AndroidBootInfoSource::getBootHistory() */
+
+void PerfStream::AndroidBootInfoSource::getBootHistory(void)
+
+{
+  long lVar1;
+  string local_58 [16];
+  void *local_48;
+  string local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  std::string::string<decltype(nullptr)>(local_40,"persist.sys.boot.reason.history");
+  std::string::string<decltype(nullptr)>(local_58,"");
+  android::base::GetProperty(local_40,local_58);
+  if (((byte)local_58[0] & 1) != 0) {
+    operator_delete(local_48);
+  }
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011547c  ~__vector_base  size=116
+
+/* std::__vector_base<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > > >::~__vector_base() */
+
+void __thiscall
+std::
+__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+::~__vector_base(__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+                 *this)
+
+{
+  void *pvVar1;
+  void *pvVar2;
+  void *pvVar3;
+  
+  pvVar3 = *(void **)this;
+  if (pvVar3 == (void *)0x0) {
+    return;
+  }
+  pvVar2 = *(void **)(this + 8);
+  pvVar1 = pvVar3;
+  if (pvVar2 != pvVar3) {
+    do {
+      pvVar2 = (void *)((long)pvVar2 + -0x30);
+      allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
+      ::__destroy<std::pair<std::string_const,std::string>>();
+    } while (pvVar3 != pvVar2);
+    pvVar1 = *(void **)this;
+  }
+  *(void **)(this + 8) = pvVar3;
+  operator_delete(pvVar1);
+  return;
+}
+
+
+// ==== 001154f0  __destroy<std::pair<std::string_const,std::string>>  size=68
+
+/* void std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,
+   std::string >, void*> > >::__destroy<std::pair<std::string const, std::string >
+   >(std::integral_constant<bool, false>,
+   std::allocator<std::__tree_node<std::__value_type<std::string, std::string >, void*> >&,
+   std::pair<std::string const, std::string >*) */
+
+void std::
+     allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
+     ::__destroy<std::pair<std::string_const,std::string>>
+               (undefined8 param_1,undefined8 param_2,byte *param_3)
+
+{
+  if ((param_3[0x18] & 1) != 0) {
+    operator_delete(*(void **)(param_3 + 0x28));
+  }
+  if ((*param_3 & 1) == 0) {
+    return;
+  }
+  operator_delete(*(void **)(param_3 + 0x10));
+  return;
+}
+
+
+// ==== 00115534  __vdeallocate  size=112
+
+/* std::vector<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > > >::__vdeallocate() */
+
+void __thiscall
+std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::
+__vdeallocate(vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+              *this)
+
+{
+  void *pvVar1;
+  void *pvVar2;
+  void *pvVar3;
+  
+  pvVar3 = *(void **)this;
+  if (pvVar3 != (void *)0x0) {
+    pvVar2 = *(void **)(this + 8);
+    pvVar1 = pvVar3;
+    if (pvVar2 != pvVar3) {
+      do {
+        pvVar2 = (void *)((long)pvVar2 + -0x30);
+        allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
+        ::__destroy<std::pair<std::string_const,std::string>>();
+      } while (pvVar3 != pvVar2);
+      pvVar1 = *(void **)this;
+    }
+    *(void **)(this + 8) = pvVar3;
+    operator_delete(pvVar1);
+    *(undefined8 *)this = 0;
+    *(undefined8 *)(this + 8) = 0;
+    *(undefined8 *)(this + 0x10) = 0;
+  }
+  return;
+}
+
+
+// ==== 001155a4  str  size=308
+
+/* std::stringbuf::str(std::string const&) */
+
+void __thiscall std::stringbuf::str(stringbuf *this,string *param_1)
+
+{
+  string *this_00;
+  string sVar1;
+  char cVar2;
+  stringbuf *psVar3;
+  ulong uVar4;
+  long lVar5;
+  stringbuf *psVar6;
+  ulong uVar7;
+  
+  this_00 = (string *)(this + 0x40);
+  std::string::operator=(this_00,param_1);
+  *(undefined8 *)(this + 0x58) = 0;
+  if ((*(uint *)(this + 0x60) >> 3 & 1) != 0) {
+    if (((byte)*this_00 & 1) == 0) {
+      psVar3 = this + 0x41;
+      psVar6 = psVar3 + ((byte)*this_00 >> 1);
+    }
+    else {
+      psVar3 = *(stringbuf **)(this + 0x50);
+      psVar6 = psVar3 + *(long *)(this + 0x48);
+    }
+    *(stringbuf **)(this + 0x58) = psVar6;
+    *(stringbuf **)(this + 0x10) = psVar3;
+    *(stringbuf **)(this + 0x18) = psVar3;
+    *(stringbuf **)(this + 0x20) = psVar6;
+  }
+  if ((*(uint *)(this + 0x60) >> 4 & 1) != 0) {
+    sVar1 = *this_00;
+    if (((byte)sVar1 & 1) == 0) {
+      uVar7 = (ulong)((byte)sVar1 >> 1);
+      *(string **)(this + 0x58) = this_00 + (ulong)((byte)sVar1 >> 1) + 1;
+      cVar2 = '\x16';
+    }
+    else {
+      uVar7 = *(ulong *)(this + 0x48);
+      cVar2 = ((byte)*(undefined8 *)(this + 0x40) & 0xfe) - 1;
+      *(ulong *)(this + 0x58) = *(long *)(this + 0x50) + uVar7;
+    }
+    std::string::resize((ulong)this_00,cVar2);
+    if (((byte)*this_00 & 1) == 0) {
+      psVar3 = this + 0x41;
+      uVar4 = (ulong)((byte)*this_00 >> 1);
+    }
+    else {
+      uVar4 = *(ulong *)(this + 0x48);
+      psVar3 = *(stringbuf **)(this + 0x50);
+    }
+    *(stringbuf **)(this + 0x28) = psVar3;
+    *(stringbuf **)(this + 0x30) = psVar3;
+    *(stringbuf **)(this + 0x38) = psVar3 + uVar4;
+    if (((byte)this[0x60] & 3) != 0) {
+      if (uVar7 >> 0x1f != 0) {
+        lVar5 = ((uVar7 - 0x80000000) / 0x7fffffff) * 0x80000000 - (uVar7 - 0x80000000) / 0x7fffffff
+        ;
+        psVar3 = psVar3 + lVar5 + 0x7fffffff;
+        uVar7 = (uVar7 - lVar5) - 0x7fffffff;
+        *(stringbuf **)(this + 0x30) = psVar3;
+      }
+      if (uVar7 != 0) {
+        *(stringbuf **)(this + 0x30) = psVar3 + (int)uVar7;
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 001156d8  getline<char,std::char_traits<char>,std::allocator<char>>  size=320
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* std::istream& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::istream&,
+   std::string&, char) */
+
+istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
+                    (istream *param_1,string *param_2,char param_3)
+
+{
+  byte *pbVar1;
+  long lVar2;
+  uint uVar3;
+  long *plVar4;
+  sentry local_50 [8];
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  std::istream::sentry::sentry(local_50,param_1,true);
+  if (local_50[0] != (sentry)0x0) {
+    if (((byte)*param_2 & 1) == 0) {
+      *(undefined2 *)param_2 = 0;
+    }
+    else {
+      **(undefined1 **)(param_2 + 0x10) = 0;
+      *(undefined8 *)(param_2 + 8) = 0;
+    }
+    do {
+      plVar4 = *(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28);
+      pbVar1 = (byte *)plVar4[3];
+      if (pbVar1 == (byte *)plVar4[4]) {
+        uVar3 = (**(code **)(*plVar4 + 0x50))();
+        if (uVar3 == 0xffffffff) goto LAB_001157d0;
+      }
+      else {
+        plVar4[3] = (long)(pbVar1 + 1);
+        uVar3 = (uint)*pbVar1;
+      }
+      if (((uVar3 & 0xff) == (uint)(byte)param_3) ||
+         ((std::string::push_back((char)param_2), ((byte)*param_2 & 1) != 0 &&
+          (*(long *)(param_2 + 8) == -0x11)))) goto LAB_001157d0;
+    } while( true );
+  }
+LAB_001157e8:
+  if (*(long *)(lVar2 + 0x28) == local_48) {
+    return param_1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+LAB_001157d0:
+  std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
+  goto LAB_001157e8;
+}
+
+
+// ==== 00115818  __push_back_slow_path<std::pair<std::string,std::string>const&>  size=256
+
+/* void std::vector<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > > >::__push_back_slow_path<std::pair<std::string, std::string >
+   const&>(std::pair<std::string, std::string > const&) */
+
+void __thiscall
+std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::
+__push_back_slow_path<std::pair<std::string,std::string>const&>
+          (vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+           *this,pair *param_1)
+
+{
+  ulong uVar1;
+  long lVar2;
+  string *psVar3;
+  ulong uVar4;
+  ulong uVar5;
+  ulong uVar6;
+  long lVar7;
+  __split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+  a_Stack_60 [16];
+  string *local_50;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  uVar4 = (*(long *)(this + 8) - *(long *)this >> 4) * -0x5555555555555555;
+  uVar1 = uVar4 + 1;
+  if (uVar1 < 0x555555555555556) {
+    lVar7 = *(long *)(this + 0x10) - *(long *)this >> 4;
+    uVar6 = 0x555555555555555;
+    if (((ulong)(lVar7 * -0x5555555555555555) < 0x2aaaaaaaaaaaaaa) &&
+       (uVar5 = lVar7 * 0x5555555555555556, uVar6 = uVar1, uVar1 <= uVar5)) {
+      uVar6 = uVar5;
+    }
+    __split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+    ::__split_buffer(a_Stack_60,uVar6,uVar4,(allocator *)(this + 0x10));
+    psVar3 = local_50;
+    std::string::string(local_50,(string *)param_1);
+    std::string::string(psVar3 + 0x18,(string *)(param_1 + 0x18));
+    local_50 = local_50 + 0x30;
+    __swap_out_circular_buffer(this,(__split_buffer *)a_Stack_60);
+    __split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+    ::~__split_buffer(a_Stack_60);
+    if (*(long *)(lVar2 + 0x28) == local_38) {
+      return;
+    }
+  }
+  else {
+    std::__vector_base_common<true>::__throw_length_error();
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00115918  __split_buffer  size=116
+
+/* std::__split_buffer<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > >&>::__split_buffer(unsigned long, unsigned long,
+   std::allocator<std::pair<std::string, std::string > >&) */
+
+void __thiscall
+std::
+__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+::__split_buffer(__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+                 *this,ulong param_1,ulong param_2,allocator *param_3)
+
+{
+  void *pvVar1;
+  void *pvVar2;
+  
+  *(undefined8 *)(this + 0x18) = 0;
+  *(allocator **)(this + 0x20) = param_3;
+  if (param_1 == 0) {
+    pvVar1 = (void *)0x0;
+  }
+  else {
+    if (0x555555555555555 < param_1) {
+                    /* WARNING: Subroutine does not return */
+      abort();
+    }
+    pvVar1 = operator_new(param_1 * 0x30);
+  }
+  pvVar2 = (void *)((long)pvVar1 + param_2 * 0x30);
+  *(void **)this = pvVar1;
+  *(void **)(this + 8) = pvVar2;
+  *(void **)(this + 0x10) = pvVar2;
+  *(void **)(this + 0x18) = (void *)((long)pvVar1 + param_1 * 0x30);
+  return;
+}
+
+
+// ==== 0011598c  __swap_out_circular_buffer  size=152
+
+/* std::vector<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > > >::__swap_out_circular_buffer(std::__split_buffer<std::pair<std::string,
+   std::string >, std::allocator<std::pair<std::string, std::string > >&>&) */
+
+void __thiscall
+std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::
+__swap_out_circular_buffer
+          (vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>
+           *this,__split_buffer *param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  
+  lVar1 = *(long *)this;
+  lVar4 = *(long *)(this + 8);
+  if (lVar4 == lVar1) {
+    lVar3 = *(long *)(param_1 + 8);
+  }
+  else {
+    lVar3 = *(long *)(param_1 + 8);
+    do {
+      uVar5 = *(undefined8 *)(lVar4 + -0x28);
+      uVar2 = *(undefined8 *)(lVar4 + -0x30);
+      *(undefined8 *)(lVar3 + -0x20) = *(undefined8 *)(lVar4 + -0x20);
+      *(undefined8 *)(lVar3 + -0x28) = uVar5;
+      *(undefined8 *)(lVar3 + -0x30) = uVar2;
+      uVar5 = *(undefined8 *)(lVar4 + -0x10);
+      uVar2 = *(undefined8 *)(lVar4 + -0x18);
+      *(undefined8 *)(lVar4 + -0x28) = 0;
+      *(undefined8 *)(lVar4 + -0x20) = 0;
+      *(undefined8 *)(lVar4 + -0x30) = 0;
+      *(undefined8 *)(lVar3 + -8) = *(undefined8 *)(lVar4 + -8);
+      *(undefined8 *)(lVar3 + -0x10) = uVar5;
+      *(undefined8 *)(lVar3 + -0x18) = uVar2;
+      *(undefined8 *)(lVar4 + -0x10) = 0;
+      *(undefined8 *)(lVar4 + -8) = 0;
+      *(undefined8 *)(lVar4 + -0x18) = 0;
+      lVar4 = lVar4 + -0x30;
+      lVar3 = *(long *)(param_1 + 8) + -0x30;
+      *(long *)(param_1 + 8) = lVar3;
+    } while (lVar1 != lVar4);
+    lVar1 = *(long *)this;
+  }
+  *(long *)this = lVar3;
+  *(long *)(param_1 + 8) = lVar1;
+  uVar2 = *(undefined8 *)(this + 8);
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(param_1 + 0x10) = uVar2;
+  uVar2 = *(undefined8 *)(this + 0x10);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(param_1 + 0x18) = uVar2;
+  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  return;
+}
+
+
+// ==== 00115a24  ~__split_buffer  size=52
+
+/* std::__split_buffer<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > >&>::~__split_buffer() */
+
+void __thiscall
+std::
+__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+::~__split_buffer(__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+                  *this)
+
+{
+  clear(this);
+  if (*(void **)this != (void *)0x0) {
+    operator_delete(*(void **)this);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00115a58  clear  size=68
+
+/* std::__split_buffer<std::pair<std::string, std::string >, std::allocator<std::pair<std::string,
+   std::string > >&>::clear() */
+
+void __thiscall
+std::
+__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+::clear(__split_buffer<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>&>
+        *this)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  lVar1 = *(long *)(this + 8);
+  lVar2 = *(long *)(this + 0x10);
+  while (lVar2 != lVar1) {
+    *(long *)(this + 0x10) = lVar2 + -0x30;
+    allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
+    ::__destroy<std::pair<std::string_const,std::string>>();
+    lVar2 = *(long *)(this + 0x10);
+  }
+  return;
+}
+
+
+// ==== 00115a9c  ~shared_ptr  size=88
+
+/* std::shared_ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::~shared_ptr() */
+
+void __thiscall
+std::shared_ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::~shared_ptr
+          (shared_ptr<OSSDK::InstructionSampler::v1::IInstructionSampler> *this)
+
+{
+  long *plVar1;
+  char cVar2;
+  bool bVar3;
+  long lVar4;
+  long *plVar5;
+  
+  plVar5 = *(long **)(this + 8);
+  if (plVar5 != (long *)0x0) {
+    plVar1 = plVar5 + 1;
+    do {
+      lVar4 = *plVar1;
+      cVar2 = '\x01';
+      bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+      if (bVar3) {
+        *plVar1 = lVar4 + -1;
+        cVar2 = ExclusiveMonitorsStatus();
+      }
+    } while (cVar2 != '\0');
+    if (lVar4 == 0) {
+      (**(code **)(*plVar5 + 0x10))(plVar5);
+      std::__shared_weak_count::__release_weak();
+      return;
+    }
+  }
+  return;
+}
+
+
+// ==== 00115af4  ~SampleConfiguration  size=100
+
+/* OSSDK::InstructionSampler::v1::SampleConfiguration::~SampleConfiguration() */
+
+void __thiscall
+OSSDK::InstructionSampler::v1::SampleConfiguration::~SampleConfiguration(SampleConfiguration *this)
+
+{
+  if (*(code **)(this + 100) != (code *)0x0) {
+    (**(code **)(this + 100))
+              (*(undefined8 *)(this + 0x4c),*(undefined8 *)(this + 0x54),
+               *(undefined8 *)(this + 0x5c));
+  }
+  if (*(code **)(this + 0x38) != (code *)0x0) {
+    (**(code **)(this + 0x38))
+              (*(undefined8 *)(this + 0x20),*(undefined8 *)(this + 0x28),
+               *(undefined8 *)(this + 0x30));
+  }
+  if (*(code **)(this + 0x18) != (code *)0x0) {
+                    /* WARNING: Could not recover jumptable at 0x00115b48. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(this + 0x18))
+              (*(undefined8 *)this,*(undefined8 *)(this + 8),*(undefined8 *)(this + 0x10));
+    return;
+  }
+  return;
+}
+
+
+// ==== 00115b58  ~unique_ptr  size=24
+
+/* std::unique_ptr<std::byte [], std::default_delete<std::byte []> >::~unique_ptr() */
+
+void __thiscall
+std::unique_ptr<std::byte[],std::default_delete<std::byte[]>>::~unique_ptr
+          (unique_ptr<std::byte[],std::default_delete<std::byte[]>> *this)
+
+{
+  void *pvVar1;
+  
+  pvVar1 = *(void **)this;
+  *(undefined8 *)this = 0;
+  if (pvVar1 != (void *)0x0) {
+    operator_delete__(pvVar1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00115b70  name  size=12
+
+/* PerfStream::CpuStats::name() */
+
+char * PerfStream::CpuStats::name(void)
+
+{
+  return "CpuStats";
+}
+
+
+// ==== 00115b7c  sampleRate  size=12
+
+/* PerfStream::CpuStats::sampleRate() */
+
+undefined1  [16] PerfStream::CpuStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 200;
+  return auVar1;
+}
+
+
+// ==== 00115b88  acquireResources  size=852
+
+/* WARNING: Removing unreachable block (ram,0x00115c28) */
+/* WARNING: Removing unreachable block (ram,0x00115c2c) */
+/* WARNING: Removing unreachable block (ram,0x00115c34) */
+/* WARNING: Removing unreachable block (ram,0x00115c3c) */
+/* WARNING: Removing unreachable block (ram,0x00115c40) */
+/* PerfStream::CpuStats::acquireResources(PerfStream::NotificationRouter, PerfStream::ClockReader&)
+    */
+
+undefined4
+PerfStream::CpuStats::acquireResources
+          (Factory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+           *param_1)
+
+{
+  long *plVar1;
+  char cVar2;
+  bool bVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined4 *puVar8;
+  undefined8 *puVar9;
+  ulong uVar10;
+  void *pvVar11;
+  void *pvVar12;
+  long lVar13;
+  long lVar14;
+  long *plVar15;
+  undefined4 uVar16;
+  ulong uVar17;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  code *pcStack_60;
+  
+  lVar4 = tpidr_el0;
+  lVar13 = *(long *)(lVar4 + 0x28);
+  OSSDK::internal::
+  Factory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+  ::create(param_1);
+  OSSDK::Ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::
+  toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>();
+  if (pcStack_60 != (code *)0x0) {
+    (*pcStack_60)(local_68);
+  }
+  puVar6 = PTR_instructionSampler__0011f818;
+  plVar15 = *(long **)(PTR_instructionSampler__0011f818 + 8);
+  *(undefined8 *)PTR_instructionSampler__0011f818 = local_78;
+  *(undefined8 *)(puVar6 + 8) = local_70;
+  if (plVar15 != (long *)0x0) {
+    plVar1 = plVar15 + 1;
+    do {
+      lVar14 = *plVar1;
+      cVar2 = '\x01';
+      bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+      if (bVar3) {
+        *plVar1 = lVar14 + -1;
+        cVar2 = ExclusiveMonitorsStatus();
+      }
+    } while (cVar2 != '\0');
+    if (lVar14 == 0) {
+      (**(code **)(*plVar15 + 0x10))(plVar15);
+      std::__shared_weak_count::__release_weak();
+    }
+  }
+  if (*(long *)puVar6 == 0) {
+    xrlogger::Log(2,"PerfStream","Failed to Create Instruction Sampler");
+  }
+  else {
+    puVar8 = (undefined4 *)operator_new(4);
+    *puVar8 = 1;
+    puVar9 = (undefined8 *)operator_new(0x18);
+    puVar7 = PTR_sampleConfiguration__0011f820;
+    *puVar9 = puVar8;
+    puVar9[1] = puVar8 + 1;
+    puVar9[2] = puVar8 + 1;
+    if (*(code **)(puVar7 + 0x18) != (code *)0x0) {
+      (**(code **)(puVar7 + 0x18))
+                (*(undefined8 *)puVar7,*(undefined8 *)(puVar7 + 8),*(undefined8 *)(puVar7 + 0x10));
+    }
+    *(undefined4 **)puVar7 = puVar8;
+    *(undefined8 *)(puVar7 + 8) = 1;
+    *(undefined8 **)(puVar7 + 0x10) = puVar9;
+    *(code **)(puVar7 + 0x18) =
+         OSSDK::Array<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>::
+         deleteExtra<std::vector<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo,std::allocator<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>>>
+    ;
+    if (*(code **)(puVar7 + 0x38) != (code *)0x0) {
+      (**(code **)(puVar7 + 0x38))
+                (*(undefined8 *)(puVar7 + 0x20),*(undefined8 *)(puVar7 + 0x28),
+                 *(undefined8 *)(puVar7 + 0x30));
+    }
+    uVar5 = DAT_0010afb8;
+    *(undefined8 *)(puVar7 + 0x28) = 0;
+    *(undefined8 *)(puVar7 + 0x20) = 0;
+    *(undefined8 *)(puVar7 + 0x38) = 0;
+    *(undefined8 *)(puVar7 + 0x30) = 0;
+    *(undefined8 *)(puVar7 + 0x40) = uVar5;
+    *(undefined4 *)(puVar7 + 0x48) = 1000;
+    if (*(code **)(puVar7 + 100) != (code *)0x0) {
+      (**(code **)(puVar7 + 100))
+                (*(undefined8 *)(puVar7 + 0x4c),*(undefined8 *)(puVar7 + 0x54),
+                 *(undefined8 *)(puVar7 + 0x5c));
+    }
+    plVar15 = *(long **)puVar6;
+    *(undefined8 *)(puVar7 + 100) = 0;
+    *(undefined8 *)(puVar7 + 0x5c) = 0;
+    *(undefined8 *)(puVar7 + 0x54) = 0;
+    *(undefined8 *)(puVar7 + 0x4c) = 0;
+    uVar10 = (**(code **)(*plVar15 + 0x10))(plVar15,puVar7);
+    if ((uVar10 & 1) == 0) {
+      xrlogger::Log(2,"PerfStream","Failed to begin instruction sampling session.");
+      plVar15 = *(long **)(puVar6 + 8);
+      *(undefined8 *)puVar6 = 0;
+      *(undefined8 *)(puVar6 + 8) = 0;
+      if (plVar15 != (long *)0x0) {
+        plVar1 = plVar15 + 1;
+        do {
+          lVar14 = *plVar1;
+          cVar2 = '\x01';
+          bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+          if (bVar3) {
+            *plVar1 = lVar14 + -1;
+            cVar2 = ExclusiveMonitorsStatus();
+          }
+        } while (cVar2 != '\0');
+        if (lVar14 == 0) {
+          (**(code **)(*plVar15 + 0x10))(plVar15);
+          std::__shared_weak_count::__release_weak();
+        }
+      }
+    }
+    else {
+      plVar15 = (long *)(**(code **)(**(long **)puVar6 + 0x18))();
+      *(long **)PTR_profileBuffer__0011f828 = plVar15;
+      if (plVar15 != (long *)0x0) {
+        lVar14 = plVar15[1];
+        *(long *)PTR_profileBufferSize__0011f830 = lVar14;
+        puVar6 = PTR_cpuExecutionTimesSize__0011f840;
+        uVar10 = (ulong)*(uint *)((long)plVar15 + 0x34);
+        if (*(uint *)((long)plVar15 + 0x34) == 0xffffffff) {
+          uVar10 = (ulong)*(byte *)(*plVar15 + 4);
+        }
+        uVar17 = -(uVar10 >> 0x1f) & 0xfffffff000000000 | uVar10 << 4;
+        *(int *)PTR_numCpus__0011f838 = (int)uVar10;
+        *(ulong *)puVar6 = uVar17;
+        pvVar11 = operator_new__(lVar14 * 10);
+        memset(pvVar11,0,lVar14 * 10);
+        pvVar12 = *(void **)PTR_circularPBBuffer__0011f848;
+        *(void **)PTR_circularPBBuffer__0011f848 = pvVar11;
+        if (pvVar12 != (void *)0x0) {
+          operator_delete__(pvVar12);
+          uVar17 = *(ulong *)puVar6;
+        }
+        pvVar11 = operator_new__(uVar17 * 0xf0);
+        memset(pvVar11,0,uVar17 * 0xf0);
+        pvVar12 = *(void **)PTR_circularCpuBuffer__0011f850;
+        *(void **)PTR_circularCpuBuffer__0011f850 = pvVar11;
+        if (pvVar12 != (void *)0x0) {
+          operator_delete__(pvVar12);
+        }
+        uVar16 = 1;
+        xrlogger::Log(1,"PerfStream","CpuStats buffer created of size %d, %d",(int)lVar14 * 10,
+                      (int)(uVar10 << 4) * 0xf0);
+        goto LAB_00115ea8;
+      }
+    }
+  }
+  uVar16 = 0;
+LAB_00115ea8:
+  if (*(long *)(lVar4 + 0x28) != lVar13) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return uVar16;
+}
+
+
+// ==== 00115edc  releaseResources  size=148
+
+/* PerfStream::CpuStats::releaseResources() */
+
+undefined8 PerfStream::CpuStats::releaseResources(void)
+
+{
+  long *plVar1;
+  char cVar2;
+  bool bVar3;
+  undefined *puVar4;
+  undefined8 uVar5;
+  long lVar6;
+  long *plVar7;
+  
+  puVar4 = PTR_instructionSampler__0011f818;
+  if (*(long **)PTR_instructionSampler__0011f818 == (long *)0x0) {
+    xrlogger::Log(2,"PerfStream","No instruction sampler available");
+    uVar5 = 0;
+  }
+  else {
+    (**(code **)(**(long **)PTR_instructionSampler__0011f818 + 0x28))();
+    plVar7 = *(long **)(puVar4 + 8);
+    *(undefined8 *)puVar4 = 0;
+    *(undefined8 *)(puVar4 + 8) = 0;
+    if (plVar7 != (long *)0x0) {
+      plVar1 = plVar7 + 1;
+      do {
+        lVar6 = *plVar1;
+        cVar2 = '\x01';
+        bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+        if (bVar3) {
+          *plVar1 = lVar6 + -1;
+          cVar2 = ExclusiveMonitorsStatus();
+        }
+      } while (cVar2 != '\0');
+      if (lVar6 == 0) {
+        (**(code **)(*plVar7 + 0x10))(plVar7);
+        std::__shared_weak_count::__release_weak();
+      }
+    }
+    uVar5 = 1;
+  }
+  return uVar5;
+}
+
+
+// ==== 00115f70  getProfileBuffer  size=16
+
+/* PerfStream::CpuStats::getProfileBuffer() const */
+
+undefined8 PerfStream::CpuStats::getProfileBuffer(void)
+
+{
+  return *(undefined8 *)PTR_profileBuffer__0011f828;
+}
+
+
+// ==== 00115f80  getIInstructionSampler  size=44
+
+/* PerfStream::CpuStats::getIInstructionSampler() const */
+
+void __thiscall PerfStream::CpuStats::getIInstructionSampler(CpuStats *this)
+
+{
+  long *plVar1;
+  long lVar2;
+  char cVar3;
+  bool bVar4;
+  undefined8 *in_x8;
+  
+  lVar2 = *(long *)(PTR_instructionSampler__0011f818 + 8);
+  *in_x8 = *(undefined8 *)PTR_instructionSampler__0011f818;
+  in_x8[1] = lVar2;
+  if (lVar2 != 0) {
+    plVar1 = (long *)(lVar2 + 8);
+    do {
+      cVar3 = '\x01';
+      bVar4 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+      if (bVar4) {
+        *plVar1 = *plVar1 + 1;
+        cVar3 = ExclusiveMonitorsStatus();
+      }
+    } while (cVar3 != '\0');
+  }
+  return;
+}
+
+
+// ==== 00115fac  getPBBufferCurrentDuration  size=48
+
+/* PerfStream::CpuStats::getPBBufferCurrentDuration() */
+
+long PerfStream::CpuStats::getPBBufferCurrentDuration(void)
+
+{
+  long lVar1;
+  
+  lVar1 = (long)*(int *)PTR_circularPBBufferIndex__0011f860 * 200;
+  if (*PTR_circularPBBufferFilled__0011f858 != '\0') {
+    lVar1 = 2000;
+  }
+  return lVar1;
+}
+
+
+// ==== 00115fdc  getCpuBufferCurrentDuration  size=64
+
+/* PerfStream::CpuStats::getCpuBufferCurrentDuration() */
+
+long PerfStream::CpuStats::getCpuBufferCurrentDuration(void)
+
+{
+  if (*PTR_circularCpuBufferFilled__0011f868 != '\0') {
+    return 0x1c20;
+  }
+  return (long)*(int *)PTR_circularCpuBufferIndex__0011f870 * 0x1e +
+         (long)*(int *)PTR_circularCpuBufferTicks__0011f878 * 2;
+}
+
+
+// ==== 0011601c  circularPBBufferSize  size=8
+
+/* PerfStream::CpuStats::circularPBBufferSize() */
+
+undefined8 PerfStream::CpuStats::circularPBBufferSize(void)
+
+{
+  return 10;
+}
+
+
+// ==== 00116024  circularCpuBufferSize  size=8
+
+/* PerfStream::CpuStats::circularCpuBufferSize() */
+
+undefined8 PerfStream::CpuStats::circularCpuBufferSize(void)
+
+{
+  return 0xf0;
+}
+
+
+// ==== 0011602c  circularPBBufferFilled  size=16
+
+/* PerfStream::CpuStats::circularPBBufferFilled() const */
+
+undefined1 PerfStream::CpuStats::circularPBBufferFilled(void)
+
+{
+  return *PTR_circularPBBufferFilled__0011f858;
+}
+
+
+// ==== 0011603c  circularCpuBufferFilled  size=16
+
+/* PerfStream::CpuStats::circularCpuBufferFilled() const */
+
+undefined1 PerfStream::CpuStats::circularCpuBufferFilled(void)
+
+{
+  return *PTR_circularCpuBufferFilled__0011f868;
+}
+
+
+// ==== 0011604c  readCircularPBBuffer  size=96
+
+/* PerfStream::CpuStats::readCircularPBBuffer(unsigned long) */
+
+long __thiscall PerfStream::CpuStats::readCircularPBBuffer(CpuStats *this,ulong param_1)
+
+{
+  if (*PTR_circularPBBufferFilled__0011f858 != '\0') {
+    return *(long *)PTR_circularPBBuffer__0011f848 +
+           (((long)*(int *)PTR_circularPBBufferIndex__0011f860 + param_1) % 10) *
+           *(long *)PTR_profileBufferSize__0011f830;
+  }
+  return 0;
+}
+
+
+// ==== 001160ac  readCircularCpuBuffer  size=96
+
+/* PerfStream::CpuStats::readCircularCpuBuffer(unsigned long) */
+
+long __thiscall PerfStream::CpuStats::readCircularCpuBuffer(CpuStats *this,ulong param_1)
+
+{
+  if (*PTR_circularCpuBufferFilled__0011f868 != '\0') {
+    return *(long *)PTR_circularCpuBuffer__0011f850 +
+           (((long)*(int *)PTR_circularCpuBufferIndex__0011f870 + param_1) % 0xf0) *
+           *(long *)PTR_cpuExecutionTimesSize__0011f840;
+  }
+  return 0;
+}
+
+
+// ==== 0011610c  accessCircularPBBuffer  size=72
+
+/* PerfStream::CpuStats::accessCircularPBBuffer(unsigned long) */
+
+long __thiscall PerfStream::CpuStats::accessCircularPBBuffer(CpuStats *this,ulong param_1)
+
+{
+  return *(long *)PTR_circularPBBuffer__0011f848 +
+         (((long)*(int *)PTR_circularPBBufferIndex__0011f860 + param_1) % 10) *
+         *(long *)PTR_profileBufferSize__0011f830;
+}
+
+
+// ==== 00116154  accessCircularCpuBuffer  size=72
+
+/* PerfStream::CpuStats::accessCircularCpuBuffer(unsigned long) */
+
+long __thiscall PerfStream::CpuStats::accessCircularCpuBuffer(CpuStats *this,ulong param_1)
+
+{
+  return *(long *)PTR_circularCpuBuffer__0011f850 +
+         (((long)*(int *)PTR_circularCpuBufferIndex__0011f870 + param_1) % 0xf0) *
+         *(long *)PTR_cpuExecutionTimesSize__0011f840;
+}
+
+
+// ==== 0011619c  sample  size=452
+
+/* PerfStream::CpuStats::sample(PerfStream::ClockReader&) */
+
+void PerfStream::CpuStats::sample(ClockReader *param_1)
+
+{
+  int iVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  undefined *puVar5;
+  undefined8 *puVar6;
+  void *pvVar7;
+  int iVar8;
+  undefined1 *in_x8;
+  long *plVar9;
+  uint uVar10;
+  
+  if (*(long **)PTR_instructionSampler__0011f818 != (long *)0x0) {
+    puVar6 = (undefined8 *)(**(code **)(**(long **)PTR_instructionSampler__0011f818 + 0x18))();
+    puVar2 = PTR_profileBuffer__0011f828;
+    *(undefined8 **)PTR_profileBuffer__0011f828 = puVar6;
+    puVar3 = PTR_circularPBBufferIndex__0011f860;
+    if (puVar6 != (undefined8 *)0x0) {
+      if ((ulong)puVar6[1] < 0x40) {
+        pvVar7 = (void *)0x0;
+      }
+      else {
+        pvVar7 = (void *)*puVar6;
+      }
+      memcpy((void *)(*(long *)PTR_circularPBBuffer__0011f848 +
+                     ((ulong)(long)*(int *)PTR_circularPBBufferIndex__0011f860 % 10) *
+                     *(size_t *)PTR_profileBufferSize__0011f830),pvVar7,
+             *(size_t *)PTR_profileBufferSize__0011f830);
+      puVar5 = PTR_circularCpuBufferTicks__0011f878;
+      puVar4 = PTR_circularCpuBufferIndex__0011f870;
+      iVar8 = *(int *)puVar3;
+      if (*(int *)PTR_circularCpuBufferTicks__0011f878 == 0 && iVar8 == 0) {
+        plVar9 = *(long **)puVar2;
+        uVar10 = *(uint *)((long)plVar9 + 0x2c);
+        if (uVar10 == 0xffffffff) {
+          uVar10 = *(uint *)(*plVar9 + 0x14);
+          if (uVar10 != 0) goto LAB_001162d8;
+LAB_001162ec:
+          pvVar7 = (void *)0x0;
+        }
+        else {
+          if (uVar10 == 0) goto LAB_001162ec;
+LAB_001162d8:
+          if ((ulong)plVar9[1] < (ulong)uVar10 + 0x10) goto LAB_001162ec;
+          pvVar7 = (void *)(*plVar9 + (ulong)uVar10);
+        }
+        memcpy((void *)(*(long *)PTR_circularCpuBuffer__0011f850 +
+                       ((ulong)(long)*(int *)PTR_circularCpuBufferIndex__0011f870 % 0xf0) *
+                       *(size_t *)PTR_cpuExecutionTimesSize__0011f840),pvVar7,
+               *(size_t *)PTR_cpuExecutionTimesSize__0011f840);
+        iVar8 = *(int *)puVar3;
+        *(int *)puVar4 = *(int *)puVar4 + 1;
+      }
+      *(int *)puVar3 = iVar8 + 1;
+      if (8 < iVar8) {
+        iVar1 = *(int *)puVar5;
+        *(undefined4 *)puVar3 = 0;
+        iVar8 = 0;
+        if (iVar1 < 0xe) {
+          iVar8 = iVar1 + 1;
+        }
+        *PTR_circularPBBufferFilled__0011f858 = 1;
+        *(int *)puVar5 = iVar8;
+      }
+      goto LAB_00116344;
+    }
+  }
+  xrlogger::Log(2,"PerfStream","CpuStats Sampling Failed.");
+LAB_00116344:
+  *in_x8 = 0;
+  in_x8[0x30] = 0;
+  return;
+}
+
+
+// ==== 00116360  snapshot  size=120
+
+/* PerfStream::CpuStats::snapshot(PerfStream::ClockReader&, bool) */
+
+bool __thiscall PerfStream::CpuStats::snapshot(CpuStats *this,ClockReader *param_1,bool param_2)
+
+{
+  long *plVar1;
+  undefined8 uVar2;
+  ClockReader *extraout_x1;
+  
+  if (param_2) {
+    xrlogger::Log(2,"PerfStream","CpuStats: unable to force sample in snapshot");
+    param_1 = extraout_x1;
+  }
+  plVar1 = *(long **)PTR_instructionSampler__0011f818;
+  if (plVar1 == (long *)0x0) {
+    xrlogger::Log(2,"PerfStream","CpuStats snapshot Failed.");
+  }
+  else {
+    uVar2 = (**(code **)(*plVar1 + 0x18))(plVar1,param_1);
+    *(undefined8 *)PTR_profileBuffer__0011f828 = uVar2;
+  }
+  return plVar1 != (long *)0x0;
+}
+
+
+// ==== 001163d8  toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>  size=116
+
+/* std::shared_ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>
+   OSSDK::Ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>()
+    */
+
+void OSSDK::Ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::
+     toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>(void)
+
+{
+  undefined *puVar1;
+  code *pcVar2;
+  long lVar3;
+  code *pcVar4;
+  long *in_x0;
+  long *plVar5;
+  long *in_x8;
+  
+  lVar3 = *in_x0;
+  pcVar4 = (code *)in_x0[1];
+  *in_x0 = 0;
+  in_x0[1] = 0;
+  if (pcVar4 == (code *)0x0 && lVar3 == 0) {
+    *in_x8 = 0;
+    in_x8[1] = 0;
+  }
+  else {
+    *in_x8 = lVar3;
+    plVar5 = (long *)operator_new(0x28);
+    pcVar2 = toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>()::
+             {lambda(OSSDK::InstructionSampler::v1::IInstructionSampler*)#1}::IInstructionSampler__;
+    if (pcVar4 != (code *)0x0) {
+      pcVar2 = pcVar4;
+    }
+    puVar1 = PTR_vtable_0011f880 + 0x10;
+    plVar5[2] = 0;
+    plVar5[3] = lVar3;
+    *plVar5 = (long)puVar1;
+    plVar5[1] = 0;
+    plVar5[4] = (long)pcVar2;
+    in_x8[1] = (long)plVar5;
+  }
+  return;
+}
+
+
+// ==== 0011644c  create  size=96
+
+/* OSSDK::internal::Factory<OSSDK::InstructionSampler::v1::IInstructionSampler,
+   OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,
+   OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName, 1l>::create() */
+
+void __thiscall
+OSSDK::internal::
+Factory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+::create(Factory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+         *this)
+
+{
+  long lVar1;
+  long *in_x8;
+  
+  MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+  ::init((MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+          *)&DAT_00120fb0);
+  if (DAT_00120fb0 != (code *)0x0) {
+    MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+    ::init((MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+            *)&DAT_00120fb0);
+    lVar1 = (*DAT_00120fb0)(1);
+    if (lVar1 != 0) {
+      *in_x8 = lVar1;
+      in_x8[1] = (long)PtrFactory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+                       ::destroy;
+      return;
+    }
+  }
+  *in_x8 = 0;
+  in_x8[1] = 0;
+  return;
+}
+
+
+// ==== 001164ac  init  size=112
+
+/* OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,
+   void* (long)>::init() */
+
+void __thiscall
+OSSDK::internal::
+MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>::
+init(MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+     *this)
+
+{
+  long lVar1;
+  MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>
+  *local_40;
+  undefined1 **local_38;
+  undefined1 *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  local_40 = this;
+  if (*(ulong *)(this + 8) != 0xffffffffffffffff) {
+    local_38 = &local_30;
+    local_30 = (undefined1 *)&local_40;
+    std::__call_once((ulong *)(this + 8),&local_38,
+                     std::
+                     __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>::init()::_lambda()_1_&&>>
+                    );
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011651c  __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>  size=172
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* void 
+   std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,
+   void* (long)>::init()::{lambda()#1}&&> >(void*) */
+
+void std::
+     __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>::init()::_lambda()_1_&&>>
+               (void *param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined8 *puVar3;
+  undefined1 auStack_50 [8];
+  undefined1 **local_48;
+  undefined1 *local_40;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  puVar3 = *(undefined8 **)**param_1;
+  if (DAT_00120fc0 != -1) {
+    local_48 = &local_40;
+    local_40 = auStack_50;
+    std::__call_once((ulong *)&DAT_00120fc0,&local_48,
+                     __call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::_lambda()_1_&&>>
+                    );
+  }
+  uVar2 = DAT_00120fc8;
+  dlerror();
+  uVar2 = dlsym(uVar2,"createInstructionSampler");
+  *puVar3 = uVar2;
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001165c8  __call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>  size=224
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* void 
+   std::__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>
+   >(void*) */
+
+void std::__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::_lambda()_1_&&>>
+               (void *param_1)
+
+{
+  long lVar1;
+  code *pcVar2;
+  long lVar3;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined8 uStack_40;
+  undefined8 uStack_38;
+  long local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pcVar2 = (code *)dlsym(0,"android_get_exported_namespace");
+  if ((pcVar2 == (code *)0x0) || (lVar3 = (*pcVar2)("default"), lVar3 == 0)) {
+    if (DAT_00120fc8 != 0) goto LAB_00116684;
+  }
+  else {
+    local_58 = 0x200;
+    uStack_48 = 0;
+    local_50 = 0;
+    uStack_38 = 0;
+    uStack_40 = 0;
+    local_30 = lVar3;
+    DAT_00120fc8 = android_dlopen_ext("libossdk.oculus.so",1,&local_58);
+    if (DAT_00120fc8 != 0) goto LAB_00116684;
+    DAT_00120fc8 = 0;
+  }
+  DAT_00120fc8 = dlopen("libossdk.oculus.so",1);
+  if (DAT_00120fc8 == 0) {
+    __android_log_print(6,"OsSdkLoader","libossdk not found");
+  }
+LAB_00116684:
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001166a8  destroy  size=56
+
+/* OSSDK::internal::PtrFactory<OSSDK::InstructionSampler::v1::IInstructionSampler,
+   OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,
+   1l>::destroy(OSSDK::InstructionSampler::v1::IInstructionSampler*) */
+
+void OSSDK::internal::
+     PtrFactory<OSSDK::InstructionSampler::v1::IInstructionSampler,OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,1l>
+     ::destroy(IInstructionSampler *param_1)
+
+{
+  MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>
+  ::init((MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>
+          *)&DAT_00120fd0);
+                    /* WARNING: Could not recover jumptable at 0x001166dc. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*DAT_00120fd0)(1,param_1);
+  return;
+}
+
+
+// ==== 001166e0  init  size=112
+
+/* OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,
+   void (long, void*)>::init() */
+
+void __thiscall
+OSSDK::internal::
+MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>
+::init(MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>
+       *this)
+
+{
+  long lVar1;
+  MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>
+  *local_40;
+  undefined1 **local_38;
+  undefined1 *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  local_40 = this;
+  if (*(ulong *)(this + 8) != 0xffffffffffffffff) {
+    local_38 = &local_30;
+    local_30 = (undefined1 *)&local_40;
+    std::__call_once((ulong *)(this + 8),&local_38,
+                     std::
+                     __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>::init()::_lambda()_1_&&>>
+                    );
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00116750  __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>  size=172
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* void 
+   std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,
+   void (long, void*)>::init()::{lambda()#1}&&> >(void*) */
+
+void std::
+     __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>::init()::_lambda()_1_&&>>
+               (void *param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined8 *puVar3;
+  undefined1 auStack_50 [8];
+  undefined1 **local_48;
+  undefined1 *local_40;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  puVar3 = *(undefined8 **)**param_1;
+  if (DAT_00120fc0 != -1) {
+    local_48 = &local_40;
+    local_40 = auStack_50;
+    std::__call_once((ulong *)&DAT_00120fc0,&local_48,
+                     __call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::_lambda()_1_&&>>
+                    );
+  }
+  uVar2 = DAT_00120fc8;
+  dlerror();
+  uVar2 = dlsym(uVar2,"destroyInstructionSampler");
+  *puVar3 = uVar2;
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001167fc  IInstructionSampler*)  size=4
+
+/* OSSDK::Ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>()::{lambda(OSSDK::InstructionSampler::v1::IInstructionSampler*)#1}::__invoke(OSSDK::InstructionSampler::v1::IInstructionSampler*)
+    */
+
+void OSSDK::Ptr<OSSDK::InstructionSampler::v1::IInstructionSampler>::
+     toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>()::
+     {lambda(OSSDK::InstructionSampler::v1::IInstructionSampler*)#1}::IInstructionSampler__(void)
+
+{
+  return;
+}
+
+
+// ==== 00116800  ~__shared_ptr_pointer  size=36
+
+/* std::__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*, void
+   (*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),
+   std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler> >::~__shared_ptr_pointer() */
+
+void __thiscall
+std::
+__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+::~__shared_ptr_pointer
+          (__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+           *this)
+
+{
+  std::__shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00116824  __on_zero_shared  size=12
+
+/* std::__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*, void
+   (*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),
+   std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler> >::__on_zero_shared() */
+
+void __thiscall
+std::
+__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+::__on_zero_shared(__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+                   *this)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0011682c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(this + 0x20))(*(undefined8 *)(this + 0x18));
+  return;
+}
+
+
+// ==== 00116830  __on_zero_shared_weak  size=4
+
+/* std::__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*, void
+   (*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),
+   std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler> >::__on_zero_shared_weak() */
+
+void __thiscall
+std::
+__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+::__on_zero_shared_weak
+          (__shared_ptr_pointer<OSSDK::InstructionSampler::v1::IInstructionSampler*,void(*)(OSSDK::InstructionSampler::v1::IInstructionSampler*),std::allocator<OSSDK::InstructionSampler::v1::IInstructionSampler>>
+           *this)
+
+{
+  (*(code *)PTR_operator_delete_0011f950)();
+  return;
+}
+
+
+// ==== 00116834  deleteExtra<std::vector<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo,std::allocator<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>>>  size=56
+
+/* void 
+   OSSDK::Array<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>::deleteExtra<std::vector<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo,
+   std::allocator<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo> >
+   >(OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo const*, unsigned long, void*) */
+
+void OSSDK::Array<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>::
+     deleteExtra<std::vector<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo,std::allocator<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>>>
+               (SampleInfo *param_1,ulong param_2,void *param_3)
+
+{
+  void *pvVar1;
+  
+  if (param_3 != (void *)0x0) {
+                    /* WARNING: Load size is inaccurate */
+    pvVar1 = *param_3;
+    if (pvVar1 != (void *)0x0) {
+      *(void **)((long)param_3 + 8) = pvVar1;
+      operator_delete(pvVar1);
+    }
+    operator_delete(param_3);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011686c  _GLOBAL__sub_I_CpuStats.cpp  size=124
+
+void _GLOBAL__sub_I_CpuStats_cpp(void)
+
+{
+  __cxa_atexit(PTR__shared_ptr_0011f888,PTR_instructionSampler__0011f818,&PTR_LOOP_0011e450);
+  __cxa_atexit(OSSDK::InstructionSampler::v1::SampleConfiguration::~SampleConfiguration,
+               PTR_sampleConfiguration__0011f820,&PTR_LOOP_0011e450);
+  __cxa_atexit(std::unique_ptr<std::byte[],std::default_delete<std::byte[]>>::~unique_ptr,
+               PTR_circularPBBuffer__0011f848,&PTR_LOOP_0011e450);
+  __cxa_atexit(std::unique_ptr<std::byte[],std::default_delete<std::byte[]>>::~unique_ptr,
+               PTR_circularCpuBuffer__0011f850,&PTR_LOOP_0011e450);
+  return;
+}
+
+
+// ==== 001168e8  name  size=12
+
+/* PerfStream::ProcessMemoryStats::name() */
+
+char * PerfStream::ProcessMemoryStats::name(void)
+
+{
+  return "ProcessMemoryStats";
+}
+
+
+// ==== 001168f4  sampleRate  size=16
+
+/* PerfStream::ProcessMemoryStats::sampleRate() */
+
+undefined1  [16] PerfStream::ProcessMemoryStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 900000;
+  return auVar1;
+}
+
+
+// ==== 00116904  sample  size=1328
+
+/* PerfStream::ProcessMemoryStats::sample(PerfStream::ClockReader&) */
+
+void __thiscall
+PerfStream::ProcessMemoryStats::sample(ProcessMemoryStats *this,ClockReader *param_1)
+
+{
+  undefined8 uVar1;
+  byte bVar2;
+  undefined1 uVar3;
+  long lVar4;
+  void *pvVar5;
+  bool bVar6;
+  undefined8 uVar7;
+  string *psVar8;
+  __time_t _Var9;
+  int iVar10;
+  long lVar11;
+  int *piVar12;
+  char *pcVar13;
+  DIR *__dirp;
+  dirent *pdVar14;
+  ulong *puVar15;
+  undefined8 *puVar16;
+  long lVar17;
+  ulong *in_x8;
+  byte *pbVar18;
+  ulong uVar19;
+  string *psVar20;
+  long lVar21;
+  ulong local_238;
+  undefined8 uStack_230;
+  void *local_228;
+  ulong local_220;
+  undefined8 uStack_218;
+  void *local_210;
+  byte local_200 [16];
+  void *local_1f0;
+  byte local_1e8 [16];
+  void *local_1d8;
+  ulong local_1d0;
+  ulong uStack_1c8;
+  void *local_1c0;
+  ProcFsParser aPStack_1b8 [32];
+  string local_198 [16];
+  void *local_188;
+  __tree_node **local_180;
+  __tree_node *local_178;
+  undefined8 uStack_170;
+  string *local_168;
+  string *local_160;
+  string *psStack_158;
+  ulong *local_148;
+  string local_140 [16];
+  void *local_130;
+  char local_128;
+  undefined7 uStack_120;
+  undefined1 local_119;
+  undefined7 uStack_118;
+  timespec local_110;
+  byte *local_100;
+  ulong local_f8;
+  ulong uStack_f0;
+  ulong local_e8;
+  int local_d4;
+  int local_c4;
+  int local_a8;
+  long local_78;
+  
+  lVar4 = tpidr_el0;
+  local_78 = *(long *)(lVar4 + 0x28);
+  this[0x38] = (ProcessMemoryStats)0x0;
+  lVar11 = PerfStream::ClockReader::getSystemTime();
+  iVar10 = clock_gettime(7,&local_110);
+  if (iVar10 == 0) {
+    lVar21 = local_110.tv_nsec + local_110.tv_sec * 1000000000;
+  }
+  else {
+    piVar12 = (int *)__errno();
+    pcVar13 = strerror(*piVar12);
+    __android_log_print(6,"PerfStream","error getting time: %s",pcVar13);
+    lVar21 = 0;
+  }
+  __dirp = opendir("/proc");
+  local_160 = (string *)0x0;
+  psStack_158 = (string *)0x0;
+  local_168 = (string *)0x0;
+  if (__dirp == (DIR *)0x0) {
+    xrlogger::Log(3,"PerfStream","Cannot open /proc");
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+  }
+  else {
+    pdVar14 = readdir(__dirp);
+    if (pdVar14 != (dirent *)0x0) {
+      do {
+        std::string::string<decltype(nullptr)>((string *)&local_110,pdVar14->d_name);
+        pbVar18 = (byte *)((ulong)&local_110 | 1);
+        uVar19 = (ulong)local_110.tv_sec >> 1 & 0x7f;
+        if ((local_110.tv_sec & 1U) != 0) {
+          pbVar18 = local_100;
+          uVar19 = local_110.tv_nsec;
+        }
+        if (uVar19 == 0) {
+LAB_00116a24:
+          if (local_160 == psStack_158) {
+            std::vector<std::string,std::allocator<std::string>>::
+            __push_back_slow_path<std::string_const&>
+                      ((vector<std::string,std::allocator<std::string>> *)&local_168,
+                       (string *)&local_110);
+          }
+          else {
+            std::string::string(local_160,(string *)&local_110);
+            local_160 = local_160 + 0x18;
+          }
+        }
+        else {
+          bVar6 = true;
+          do {
+            uVar19 = uVar19 - 1;
+            bVar2 = *pbVar18;
+            bVar6 = (bool)(bVar6 & bVar2 - 0x30 < 10);
+            if (uVar19 == 0) break;
+            pbVar18 = pbVar18 + 1;
+          } while (bVar2 - 0x30 < 10);
+          if (bVar6) goto LAB_00116a24;
+        }
+        if ((local_110.tv_sec & 1U) != 0) {
+          operator_delete(local_100);
+        }
+        pdVar14 = readdir(__dirp);
+      } while (pdVar14 != (dirent *)0x0);
+    }
+    closedir(__dirp);
+    psVar8 = local_160;
+    local_178 = (__tree_node *)0x0;
+    uStack_170 = 0;
+    local_180 = &local_178;
+    if (local_168 != local_160) {
+      psVar20 = local_168;
+      do {
+        std::string::string(local_198,psVar20);
+        procfsutils::ProcFsParser::ProcFsParser(aPStack_1b8);
+        iVar10 = std::stoi(local_198,(ulong *)0x0,10);
+        uVar19 = procfsutils::ProcFsParser::getProcessStatusData
+                           (aPStack_1b8,iVar10,(ProcessStatusData *)&local_110);
+        if ((local_d4 != 0) && ((uVar19 & 1) != 0)) {
+          iVar10 = std::stoi(local_198,(ulong *)0x0,10);
+          getProcessName(iVar10);
+          std::to_string(local_c4);
+          puVar15 = (ulong *)std::string::append((char *)local_1e8);
+          local_1c0 = (void *)puVar15[2];
+          uStack_1c8 = puVar15[1];
+          local_1d0 = *puVar15;
+          puVar15[1] = 0;
+          puVar15[2] = 0;
+          *puVar15 = 0;
+          std::to_string(local_a8);
+          pvVar5 = (void *)((ulong)local_200 | 1);
+          if ((local_200[0] & 1) != 0) {
+            pvVar5 = local_1f0;
+          }
+          puVar16 = (undefined8 *)std::string::append((char *)&local_1d0,(ulong)pvVar5);
+          uVar1 = puVar16[2];
+          uVar3 = *(undefined1 *)puVar16;
+          uStack_118 = (undefined7)((ulong)puVar16[1] >> 8);
+          uStack_120 = (undefined7)*(undefined8 *)((long)puVar16 + 1);
+          local_119 = (undefined1)((ulong)*(undefined8 *)((long)puVar16 + 1) >> 0x38);
+          *puVar16 = 0;
+          puVar16[1] = 0;
+          puVar16[2] = 0;
+          std::string::string<decltype(nullptr)>((string *)&local_238,(char *)&local_110);
+          pvVar5 = local_228;
+          uVar7 = uStack_230;
+          uVar19 = local_238;
+          if (local_128 == '\0') {
+            local_238 = 0;
+            uStack_230 = 0;
+            local_228 = (void *)0x0;
+            uStack_218 = uVar7;
+            local_220 = uVar19;
+            local_210 = pvVar5;
+          }
+          else {
+            std::string::string((string *)&local_220,local_140);
+          }
+          local_148 = &local_220;
+          lVar17 = std::
+                   __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                   ::
+                   __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                             ((string *)&local_180,(piecewise_construct_t *)&local_220,
+                              (tuple *)&DAT_0010bd5b,(tuple *)&local_148);
+          if ((*(byte *)(lVar17 + 0x38) & 1) == 0) {
+            *(undefined2 *)(lVar17 + 0x38) = 0;
+          }
+          else {
+            **(undefined1 **)(lVar17 + 0x48) = 0;
+            *(undefined8 *)(lVar17 + 0x40) = 0;
+            if ((*(byte *)(lVar17 + 0x38) & 1) != 0) {
+              operator_delete(*(void **)(lVar17 + 0x48));
+              *(undefined8 *)(lVar17 + 0x38) = 0;
+            }
+          }
+          *(undefined1 *)(lVar17 + 0x38) = uVar3;
+          *(ulong *)(lVar17 + 0x40) = CONCAT71(uStack_118,local_119);
+          *(undefined8 *)(lVar17 + 0x48) = uVar1;
+          *(ulong *)(lVar17 + 0x39) = CONCAT17(local_119,uStack_120);
+          uStack_118 = 0;
+          uStack_120 = 0;
+          local_119 = 0;
+          if ((local_220 & 1) != 0) {
+            operator_delete(local_210);
+          }
+          if ((local_238 & 1) != 0) {
+            operator_delete(local_228);
+          }
+          if ((local_200[0] & 1) != 0) {
+            operator_delete(local_1f0);
+          }
+          if ((local_1d0 & 1) != 0) {
+            operator_delete(local_1c0);
+          }
+          if ((local_1e8[0] & 1) != 0) {
+            operator_delete(local_1d8);
+          }
+          if ((local_128 != '\0') && (((byte)local_140[0] & 1) != 0)) {
+            operator_delete(local_130);
+          }
+        }
+        procfsutils::ProcFsParser::~ProcFsParser(aPStack_1b8);
+        if (((byte)local_198[0] & 1) != 0) {
+          operator_delete(local_188);
+        }
+        psVar20 = psVar20 + 0x18;
+      } while (psVar8 != psVar20);
+    }
+    iVar10 = clock_gettime(7,&local_110);
+    if (iVar10 == 0) {
+      lVar17 = local_110.tv_nsec + local_110.tv_sec * 1000000000;
+    }
+    else {
+      piVar12 = (int *)__errno();
+      pcVar13 = strerror(*piVar12);
+      __android_log_print(6,"PerfStream","error getting time: %s",pcVar13);
+      lVar17 = 0;
+    }
+    *(long *)(this + 0x10) = lVar11 / 1000000;
+    *(int *)(this + 0x18) = (int)((ulong)(lVar17 - lVar21) / 1000000);
+    if ((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+         *)(this + 0x20) !=
+        (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+         *)&local_180) {
+      std::
+      __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+      ::
+      __assign_multi<std::__tree_const_iterator<std::__value_type<std::string,std::string>,std::__tree_node<std::__value_type<std::string,std::string>,void*>*,long>>
+                ((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                  *)(this + 0x20),local_180,&local_178);
+    }
+    this[0x38] = (ProcessMemoryStats)0x1;
+    std::string::string<decltype(nullptr)>((string *)&local_110,"ProcessMemoryInfo");
+    std::string::string<decltype(nullptr)>((string *)&local_f8,"Memory snapshot");
+    pbVar18 = local_100;
+    lVar11 = local_110.tv_nsec;
+    _Var9 = local_110.tv_sec;
+    local_110.tv_sec = 0;
+    local_110.tv_nsec = 0;
+    local_100 = (byte *)0x0;
+    in_x8[2] = (ulong)pbVar18;
+    in_x8[1] = lVar11;
+    *in_x8 = _Var9;
+    in_x8[5] = local_e8;
+    in_x8[4] = uStack_f0;
+    in_x8[3] = local_f8;
+    *(undefined1 *)(in_x8 + 6) = 1;
+    std::
+    __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+    ::destroy((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+               *)&local_180,local_178);
+  }
+  std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
+            ((__vector_base<std::string,std::allocator<std::string>> *)&local_168);
+  if (*(long *)(lVar4 + 0x28) != local_78) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 00116e34  getProcessName  size=592
+
+/* PerfStream::ProcessMemoryStats::getProcessName(int) */
+
+void PerfStream::ProcessMemoryStats::getProcessName(int param_1)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  ulong uVar3;
+  char *pcVar4;
+  ulong *puVar5;
+  char *pcVar6;
+  int in_w1;
+  undefined8 *in_x8;
+  ulong local_2f0;
+  ulong uStack_2e8;
+  char *local_2e0;
+  string local_2d8;
+  undefined7 uStack_2d7;
+  undefined8 uStack_2d0;
+  void *local_2c8;
+  undefined *local_2c0;
+  ulong uStack_2b8;
+  void *local_2b0 [15];
+  FILE *local_238;
+  undefined4 local_218;
+  undefined *local_208 [17];
+  undefined8 local_180;
+  undefined4 local_178;
+  char acStack_168 [256];
+  long local_68;
+  
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  memset(acStack_168,0,0x100);
+  std::to_string(in_w1);
+  puVar5 = (ulong *)std::string::insert((ulong)&local_2d8,(char *)0x0);
+  uStack_2b8 = puVar5[1];
+  local_2c0 = (undefined *)*puVar5;
+  local_2b0[0] = (void *)puVar5[2];
+  *puVar5 = 0;
+  puVar5[1] = 0;
+  puVar5[2] = 0;
+  puVar5 = (ulong *)std::string::append((char *)&local_2c0);
+  local_2e0 = (char *)puVar5[2];
+  uStack_2e8 = puVar5[1];
+  local_2f0 = *puVar5;
+  puVar5[1] = 0;
+  puVar5[2] = 0;
+  *puVar5 = 0;
+  if (((ulong)local_2c0 & 1) != 0) {
+    operator_delete(local_2b0[0]);
+  }
+  if (((byte)local_2d8 & 1) != 0) {
+    operator_delete(local_2c8);
+  }
+  pcVar4 = local_2e0;
+  uVar3 = local_2f0;
+  local_208[0] = PTR_construction_vtable_0011f890 + 0x40;
+  local_2c0 = PTR_construction_vtable_0011f890 + 0x18;
+  uStack_2b8 = 0;
+  std::ios_base::init((ios *)local_208);
+  puVar2 = PTR_vtable_0011f898;
+  local_178 = 0xffffffff;
+  local_2c0 = PTR_vtable_0011f898 + 0x18;
+  local_208[0] = PTR_vtable_0011f898 + 0x40;
+  local_180 = 0;
+  std::filebuf::filebuf((filebuf *)local_2b0);
+  if (local_238 == (FILE *)0x0) {
+    pcVar6 = (char *)((ulong)&local_2f0 | 1);
+    if ((uVar3 & 1) != 0) {
+      pcVar6 = pcVar4;
+    }
+    local_238 = fopen(pcVar6,"r");
+    if (local_238 != (FILE *)0x0) {
+      local_218 = 8;
+      goto LAB_00116fb4;
+    }
+  }
+  std::ios_base::clear((int)&local_2c0 + (int)*(undefined8 *)(local_2c0 + -0x18));
+LAB_00116fb4:
+  std::istream::read((char *)&local_2c0,(long)acStack_168);
+  pcVar6 = strtok(acStack_168," ");
+  if ((long)uStack_2b8 < 1) {
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 3) = 0;
+  }
+  else {
+    std::string::string<decltype(nullptr)>(&local_2d8,pcVar6);
+    *(undefined1 *)(in_x8 + 3) = 1;
+    in_x8[2] = local_2c8;
+    in_x8[1] = uStack_2d0;
+    *in_x8 = CONCAT71(uStack_2d7,local_2d8);
+  }
+  local_2c0 = puVar2 + 0x18;
+  local_208[0] = puVar2 + 0x40;
+  std::filebuf::~filebuf((filebuf *)local_2b0);
+  std::istream::~istream((istream *)&local_2c0);
+  std::ios::~ios((ios *)local_208);
+  if ((uVar3 & 1) != 0) {
+    operator_delete(pcVar4);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_68) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00117084  snapshot  size=216
+
+/* PerfStream::ProcessMemoryStats::snapshot(PerfStream::ClockReader&, bool) */
+
+void __thiscall
+PerfStream::ProcessMemoryStats::snapshot(ProcessMemoryStats *this,ClockReader *param_1,bool param_2)
+
+{
+  ProcessMemoryStats PVar1;
+  long lVar2;
+  byte local_70 [16];
+  void *local_60;
+  byte local_58;
+  void *local_48;
+  char local_40;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","ProcessMemoryStats: force sampled in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_70,this,param_1);
+    if (local_40 != '\0') {
+      if ((local_58 & 1) != 0) {
+        operator_delete(local_48);
+      }
+      if ((local_70[0] & 1) != 0) {
+        operator_delete(local_60);
+      }
+    }
+  }
+  PVar1 = this[0x38];
+  if (PVar1 == (ProcessMemoryStats)0x0) {
+    xrlogger::Log(3,"PerfStream","ProcessMemoryStats snapshot failed because last sample failed");
+  }
+  if (*(long *)(lVar2 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(PVar1 != (ProcessMemoryStats)0x0);
+  }
+  return;
+}
+
+
+// ==== 0011715c  ~ifstream  size=84
+
+/* std::ifstream::~ifstream() */
+
+void __thiscall std::ifstream::~ifstream(ifstream *this)
+
+{
+  undefined *puVar1;
+  
+  puVar1 = PTR_vtable_0011f898 + 0x40;
+  *(undefined **)this = PTR_vtable_0011f898 + 0x18;
+  *(undefined **)(this + 0xb8) = puVar1;
+  filebuf::~filebuf((filebuf *)(this + 0x10));
+  std::istream::~istream((istream *)this);
+  std::ios::~ios((ios *)(this + 0xb8));
+  return;
+}
+
+
+// ==== 001171b0  ~ProcessMemoryStats  size=32
+
+/* PerfStream::ProcessMemoryStats::~ProcessMemoryStats() */
+
+void __thiscall PerfStream::ProcessMemoryStats::~ProcessMemoryStats(ProcessMemoryStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f8a8 + 0x10;
+  std::
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  ::destroy((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+             *)(this + 0x20),*(__tree_node **)(this + 0x28));
+  return;
+}
+
+
+// ==== 001171d0  ~ProcessMemoryStats  size=56
+
+/* PerfStream::ProcessMemoryStats::~ProcessMemoryStats() */
+
+void __thiscall PerfStream::ProcessMemoryStats::~ProcessMemoryStats(ProcessMemoryStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f8a8 + 0x10;
+  std::
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  ::destroy((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+             *)(this + 0x20),*(__tree_node **)(this + 0x28));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00117208  destroy  size=76
+
+/* std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::destroy(std::__tree_node<std::__value_type<std::string, std::string >, void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::destroy(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+          *this,__tree_node *param_1)
+
+{
+  undefined8 uVar1;
+  
+  if (param_1 != (__tree_node *)0x0) {
+    destroy(this,*(__tree_node **)param_1);
+    uVar1 = destroy(this,*(__tree_node **)(param_1 + 8));
+    allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
+    ::__destroy<std::pair<std::string_const,std::string>>(uVar1,this + 8,param_1 + 0x20);
+    operator_delete(param_1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00117254  ~ifstream  size=96
+
+/* virtual thunk to std::ifstream::~ifstream() */
+
+void __thiscall std::ifstream::~ifstream(ifstream *this)
+
+{
+  undefined *puVar1;
+  istream *this_00;
+  
+  this_00 = (istream *)(this + *(long *)(*(long *)this + -0x18));
+  puVar1 = PTR_vtable_0011f898 + 0x40;
+  *(undefined **)this_00 = PTR_vtable_0011f898 + 0x18;
+  *(undefined **)(this_00 + 0xb8) = puVar1;
+  filebuf::~filebuf((filebuf *)(this_00 + 0x10));
+  std::istream::~istream(this_00);
+  std::ios::~ios((ios *)(this_00 + 0xb8));
+  return;
+}
+
+
+// ==== 001172b4  ~ifstream  size=92
+
+/* std::ifstream::~ifstream() */
+
+void __thiscall std::ifstream::~ifstream(ifstream *this)
+
+{
+  undefined *puVar1;
+  
+  puVar1 = PTR_vtable_0011f898 + 0x40;
+  *(undefined **)this = PTR_vtable_0011f898 + 0x18;
+  *(undefined **)(this + 0xb8) = puVar1;
+  filebuf::~filebuf((filebuf *)(this + 0x10));
+  std::istream::~istream((istream *)this);
+  std::ios::~ios((ios *)(this + 0xb8));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00117310  ~ifstream  size=104
+
+/* virtual thunk to std::ifstream::~ifstream() */
+
+void __thiscall std::ifstream::~ifstream(ifstream *this)
+
+{
+  undefined *puVar1;
+  istream *this_00;
+  
+  this_00 = (istream *)(this + *(long *)(*(long *)this + -0x18));
+  puVar1 = PTR_vtable_0011f898 + 0x40;
+  *(undefined **)this_00 = PTR_vtable_0011f898 + 0x18;
+  *(undefined **)(this_00 + 0xb8) = puVar1;
+  filebuf::~filebuf((filebuf *)(this_00 + 0x10));
+  std::istream::~istream(this_00);
+  std::ios::~ios((ios *)(this_00 + 0xb8));
+  operator_delete(this_00);
+  return;
+}
+
+
+// ==== 00117378  ~filebuf  size=92
+
+/* std::filebuf::~filebuf() */
+
+void __thiscall std::filebuf::~filebuf(filebuf *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f8b0 + 0x10;
+  close(this);
+  if ((this[0xa0] != (filebuf)0x0) && (*(void **)(this + 0x40) != (void *)0x0)) {
+    operator_delete__(*(void **)(this + 0x40));
+  }
+  if ((this[0xa1] != (filebuf)0x0) && (*(void **)(this + 0x68) != (void *)0x0)) {
+    operator_delete__(*(void **)(this + 0x68));
+  }
+  std::streambuf::~streambuf((streambuf *)this);
+  return;
+}
+
+
+// ==== 001173d4  close  size=120
+
+/* std::filebuf::close() */
+
+FILE * __thiscall std::filebuf::close(filebuf *this)
+
+{
+  int iVar1;
+  int iVar2;
+  FILE *__stream;
+  
+  __stream = *(FILE **)(this + 0x78);
+  if (__stream != (FILE *)0x0) {
+    iVar1 = (**(code **)(*(long *)this + 0x30))();
+    iVar2 = fclose(__stream);
+    if (iVar2 == 0) {
+      __stream = (FILE *)this;
+      if (iVar1 != 0) {
+        __stream = (FILE *)0x0;
+      }
+      *(undefined8 *)(this + 0x78) = 0;
+    }
+    else {
+      __stream = (FILE *)0x0;
+    }
+    (**(code **)(*(long *)this + 0x18))(this,0,0);
+  }
+  return __stream;
+}
+
+
+// ==== 0011744c  ~filebuf  size=36
+
+/* std::filebuf::~filebuf() */
+
+void __thiscall std::filebuf::~filebuf(filebuf *this)
+
+{
+  ~filebuf(this);
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00117470  imbue  size=240
+
+/* std::filebuf::imbue(std::locale const&) */
+
+void __thiscall std::filebuf::imbue(filebuf *this,locale *param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  filebuf fVar3;
+  byte bVar4;
+  long *plVar5;
+  void *pvVar6;
+  
+  (**(code **)(*(long *)this + 0x30))();
+  plVar5 = (long *)std::locale::use_facet((id *)param_1);
+  *(long **)(this + 0x80) = plVar5;
+  fVar3 = this[0xa2];
+  bVar4 = (**(code **)(*plVar5 + 0x38))();
+  this[0xa2] = (filebuf)(bVar4 & 1);
+  if (fVar3 != (filebuf)(bVar4 & 1)) {
+    *(undefined8 *)(this + 0x28) = 0;
+    *(undefined8 *)(this + 0x20) = 0;
+    *(undefined8 *)(this + 0x38) = 0;
+    *(undefined8 *)(this + 0x30) = 0;
+    *(undefined8 *)(this + 0x18) = 0;
+    *(undefined8 *)(this + 0x10) = 0;
+    if ((bVar4 & 1) == 0) {
+      if ((this[0xa0] == (filebuf)0x0) && (*(filebuf **)(this + 0x40) != this + 0x58)) {
+        this[0xa1] = (filebuf)0x0;
+        *(filebuf **)(this + 0x68) = *(filebuf **)(this + 0x40);
+        *(ulong *)(this + 0x70) = *(ulong *)(this + 0x60);
+        pvVar6 = operator_new__(*(ulong *)(this + 0x60));
+        *(void **)(this + 0x40) = pvVar6;
+        this[0xa0] = (filebuf)0x1;
+      }
+      else {
+        *(ulong *)(this + 0x70) = *(ulong *)(this + 0x60);
+        pvVar6 = operator_new__(*(ulong *)(this + 0x60));
+        *(void **)(this + 0x68) = pvVar6;
+        this[0xa1] = (filebuf)0x1;
+      }
+    }
+    else {
+      if ((this[0xa0] != (filebuf)0x0) && (*(void **)(this + 0x40) != (void *)0x0)) {
+        operator_delete__(*(void **)(this + 0x40));
+      }
+      fVar3 = this[0xa1];
+      uVar1 = *(undefined8 *)(this + 0x68);
+      uVar2 = *(undefined8 *)(this + 0x70);
+      this[0xa1] = (filebuf)0x0;
+      *(undefined8 *)(this + 0x68) = 0;
+      *(undefined8 *)(this + 0x70) = 0;
+      this[0xa0] = fVar3;
+      *(undefined8 *)(this + 0x60) = uVar2;
+      *(undefined8 *)(this + 0x40) = uVar1;
+    }
+  }
+  return;
+}
+
+
+// ==== 00117560  setbuf  size=248
+
+/* std::filebuf::setbuf(char*, long) */
+
+filebuf * __thiscall std::filebuf::setbuf(filebuf *this,char *param_1,long param_2)
+
+{
+  filebuf fVar1;
+  void *pvVar2;
+  
+  *(undefined8 *)(this + 0x28) = 0;
+  *(undefined8 *)(this + 0x20) = 0;
+  *(undefined8 *)(this + 0x38) = 0;
+  *(undefined8 *)(this + 0x30) = 0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  if ((this[0xa0] != (filebuf)0x0) && (*(void **)(this + 0x40) != (void *)0x0)) {
+    operator_delete__(*(void **)(this + 0x40));
+  }
+  if ((this[0xa1] != (filebuf)0x0) && (*(void **)(this + 0x68) != (void *)0x0)) {
+    operator_delete__(*(void **)(this + 0x68));
+  }
+  *(long *)(this + 0x60) = param_2;
+  if ((ulong)param_2 < 9) {
+    fVar1 = this[0xa2];
+    *(filebuf **)(this + 0x40) = this + 0x58;
+    *(undefined8 *)(this + 0x60) = 8;
+    this[0xa0] = (filebuf)0x0;
+  }
+  else {
+    fVar1 = this[0xa2];
+    if ((param_1 != (char *)0x0) && (fVar1 != (filebuf)0x0)) {
+      *(char **)(this + 0x40) = param_1;
+      this[0xa0] = (filebuf)0x0;
+      goto LAB_001175f0;
+    }
+    pvVar2 = operator_new__(param_2);
+    *(void **)(this + 0x40) = pvVar2;
+    this[0xa0] = (filebuf)0x1;
+  }
+  if (fVar1 == (filebuf)0x0) {
+    if (param_2 < 9) {
+      param_2 = 8;
+    }
+    *(long *)(this + 0x70) = param_2;
+    if (param_1 != (char *)0x0) {
+      *(char **)(this + 0x68) = param_1;
+      this[0xa1] = (filebuf)0x0;
+      return this;
+    }
+    pvVar2 = operator_new__(param_2);
+    *(void **)(this + 0x68) = pvVar2;
+    this[0xa1] = (filebuf)0x1;
+    return this;
+  }
+LAB_001175f0:
+  this[0xa1] = (filebuf)0x0;
+  *(undefined8 *)(this + 0x68) = 0;
+  *(undefined8 *)(this + 0x70) = 0;
+  return this;
+}
+
+
+// ==== 00117658  seekoff  size=192
+
+/* std::filebuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
+
+undefined1  [16] std::filebuf::seekoff(long *param_1,long param_2,uint param_3)
+
+{
+  int iVar1;
+  int iVar2;
+  __off_t _Var3;
+  long lVar4;
+  undefined1 auVar5 [16];
+  
+  if ((long *)param_1[0x10] == (long *)0x0) {
+                    /* WARNING: Subroutine does not return */
+    __throw_bad_cast();
+  }
+  iVar1 = (**(code **)(*(long *)param_1[0x10] + 0x30))();
+  lVar4 = param_1[0xf];
+  if (lVar4 != 0) {
+    if ((param_2 == 0) || (0 < iVar1)) {
+      iVar2 = (**(code **)(*param_1 + 0x30))(param_1);
+      lVar4 = 0;
+      _Var3 = -1;
+      if ((iVar2 != 0) || (2 < param_3)) goto LAB_001176ec;
+      _Var3 = iVar1 * param_2;
+      if (iVar1 < 1) {
+        _Var3 = 0;
+      }
+      iVar1 = fseeko((FILE *)param_1[0xf],_Var3,param_3);
+      if (iVar1 == 0) {
+        _Var3 = ftello((FILE *)param_1[0xf]);
+        lVar4 = param_1[0x11];
+        goto LAB_001176ec;
+      }
+    }
+    lVar4 = 0;
+  }
+  _Var3 = -1;
+LAB_001176ec:
+  auVar5._8_8_ = _Var3;
+  auVar5._0_8_ = lVar4;
+  return auVar5;
+}
+
+
+// ==== 00117718  seekpos  size=112
+
+/* std::filebuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
+
+undefined1  [16] __thiscall std::filebuf::seekpos(filebuf *this,undefined8 param_2,__off_t param_3)
+
+{
+  int iVar1;
+  undefined1 auVar2 [16];
+  
+  if (((*(long *)(this + 0x78) == 0) || (iVar1 = (**(code **)(*(long *)this + 0x30))(), iVar1 != 0))
+     || (iVar1 = fseeko(*(FILE **)(this + 0x78),param_3,0), iVar1 != 0)) {
+    param_2 = 0;
+    param_3 = -1;
+  }
+  else {
+    *(undefined8 *)(this + 0x88) = param_2;
+  }
+  auVar2._8_8_ = param_3;
+  auVar2._0_8_ = param_2;
+  return auVar2;
+}
+
+
+// ==== 00117788  sync  size=496
+
+/* std::filebuf::sync() */
+
+undefined4 __thiscall std::filebuf::sync(filebuf *this)
+
+{
+  long lVar1;
+  bool bVar2;
+  int iVar3;
+  size_t sVar4;
+  undefined4 uVar5;
+  long lVar6;
+  size_t __n;
+  long local_50;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  if (*(long *)(this + 0x78) != 0) {
+    if (*(long **)(this + 0x80) == (long *)0x0) {
+                    /* WARNING: Subroutine does not return */
+      __throw_bad_cast();
+    }
+    if ((*(uint *)(this + 0x9c) >> 4 & 1) == 0) {
+      if ((*(uint *)(this + 0x9c) >> 3 & 1) != 0) {
+        local_50 = *(long *)(this + 0x90);
+        if (this[0xa2] == (filebuf)0x0) {
+          iVar3 = (**(code **)(**(long **)(this + 0x80) + 0x30))();
+          lVar6 = *(long *)(this + 0x50) - *(long *)(this + 0x48);
+          if (iVar3 < 1) {
+            if (*(long *)(this + 0x18) == *(long *)(this + 0x20)) {
+              bVar2 = false;
+            }
+            else {
+              iVar3 = (**(code **)(**(long **)(this + 0x80) + 0x40))
+                                (*(long **)(this + 0x80),&local_50,*(undefined8 *)(this + 0x40),
+                                 *(long *)(this + 0x48),
+                                 *(long *)(this + 0x18) - *(long *)(this + 0x10));
+              bVar2 = true;
+              lVar6 = ((*(long *)(this + 0x48) + lVar6) - (long)iVar3) - *(long *)(this + 0x40);
+            }
+          }
+          else {
+            bVar2 = false;
+            lVar6 = lVar6 + (*(long *)(this + 0x20) - *(long *)(this + 0x18)) * (long)iVar3;
+          }
+        }
+        else {
+          bVar2 = false;
+          lVar6 = *(long *)(this + 0x20) - *(long *)(this + 0x18);
+        }
+        iVar3 = fseeko(*(FILE **)(this + 0x78),-lVar6,1);
+        if (iVar3 != 0) goto LAB_00117918;
+        if (bVar2) {
+          *(long *)(this + 0x88) = local_50;
+        }
+        *(undefined4 *)(this + 0x9c) = 0;
+        *(undefined8 *)(this + 0x18) = 0;
+        *(undefined8 *)(this + 0x20) = 0;
+        *(undefined8 *)(this + 0x10) = 0;
+        *(undefined8 *)(this + 0x48) = *(undefined8 *)(this + 0x40);
+        *(undefined8 *)(this + 0x50) = *(undefined8 *)(this + 0x40);
+      }
+    }
+    else {
+      if (*(long *)(this + 0x30) != *(long *)(this + 0x28)) {
+        uVar5 = 0xffffffff;
+        iVar3 = (**(code **)(*(long *)this + 0x68))(this,0xffffffff);
+        if (iVar3 == -1) goto LAB_00117944;
+      }
+      do {
+        iVar3 = (**(code **)(**(long **)(this + 0x80) + 0x28))
+                          (*(long **)(this + 0x80),this + 0x88,*(long *)(this + 0x40),
+                           *(long *)(this + 0x40) + *(long *)(this + 0x60),&local_50);
+        __n = local_50 - (long)*(void **)(this + 0x40);
+        sVar4 = fwrite(*(void **)(this + 0x40),1,__n,*(FILE **)(this + 0x78));
+        if (sVar4 != __n) goto LAB_00117918;
+      } while (iVar3 == 1);
+      if ((iVar3 == 2) || (iVar3 = fflush(*(FILE **)(this + 0x78)), iVar3 != 0)) {
+LAB_00117918:
+        uVar5 = 0xffffffff;
+        goto LAB_00117944;
+      }
+    }
+  }
+  uVar5 = 0;
+LAB_00117944:
+  if (*(long *)(lVar1 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return uVar5;
+}
+
+
+// ==== 00117978  underflow  size=632
+
+/* std::filebuf::underflow() */
+
+void __thiscall std::filebuf::underflow(filebuf *this)
+
+{
+  filebuf *__ptr;
+  long lVar1;
+  bool bVar2;
+  int iVar3;
+  size_t sVar4;
+  long *plVar5;
+  ulong uVar6;
+  void *__src;
+  long lVar7;
+  byte *pbVar8;
+  filebuf *pfVar9;
+  byte *pbVar10;
+  long lVar11;
+  size_t __n;
+  byte *local_58;
+  undefined1 local_4c [4];
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  if (*(long *)(this + 0x78) == 0) {
+    uVar6 = 0xffffffff;
+    goto LAB_00117bb8;
+  }
+  if (((byte)this[0x9c] >> 3 & 1) == 0) {
+    *(undefined8 *)(this + 0x28) = 0;
+    *(undefined8 *)(this + 0x30) = 0;
+    lVar7 = 0x70;
+    if (this[0xa2] != (filebuf)0x0) {
+      lVar7 = 0x60;
+    }
+    *(undefined8 *)(this + 0x38) = 0;
+    lVar11 = 0x68;
+    if (this[0xa2] != (filebuf)0x0) {
+      lVar11 = 0x40;
+    }
+    lVar11 = *(long *)(this + lVar11);
+    lVar7 = *(long *)(this + lVar7);
+    *(undefined4 *)(this + 0x9c) = 8;
+    bVar2 = true;
+    pbVar8 = (byte *)(lVar11 + lVar7);
+    *(long *)(this + 0x10) = lVar11;
+    *(byte **)(this + 0x18) = pbVar8;
+    *(byte **)(this + 0x20) = pbVar8;
+    if (pbVar8 != (byte *)0x0) goto LAB_00117a14;
+LAB_00117a24:
+    pbVar8 = (byte *)((ulong)local_4c | 1);
+    *(undefined1 **)(this + 0x10) = local_4c;
+    *(byte **)(this + 0x18) = pbVar8;
+    *(byte **)(this + 0x20) = pbVar8;
+    if (bVar2) goto LAB_00117a18;
+LAB_00117a38:
+    pbVar10 = *(byte **)(this + 0x20);
+    lVar7 = (long)pbVar10 - *(long *)(this + 0x10);
+    if (lVar7 < 0) {
+      lVar7 = lVar7 + 1;
+    }
+    __n = lVar7 >> 1;
+    if (3 < __n) {
+      __n = 4;
+    }
+  }
+  else {
+    pbVar8 = *(byte **)(this + 0x18);
+    bVar2 = false;
+    if (pbVar8 == (byte *)0x0) goto LAB_00117a24;
+LAB_00117a14:
+    if (!bVar2) goto LAB_00117a38;
+LAB_00117a18:
+    pbVar10 = *(byte **)(this + 0x20);
+    __n = 0;
+  }
+  if (pbVar8 == pbVar10) {
+    memmove(*(void **)(this + 0x10),pbVar8 + -__n,__n);
+    if (this[0xa2] == (filebuf)0x0) {
+      __src = *(void **)(this + 0x48);
+      lVar7 = *(long *)(this + 0x50);
+      if (lVar7 - (long)__src != 0) {
+        memmove(*(void **)(this + 0x40),__src,lVar7 - (long)__src);
+        __src = *(void **)(this + 0x48);
+        lVar7 = *(long *)(this + 0x50);
+      }
+      pfVar9 = *(filebuf **)(this + 0x40);
+      __ptr = pfVar9 + (lVar7 - (long)__src);
+      *(filebuf **)(this + 0x48) = __ptr;
+      if (pfVar9 == this + 0x58) {
+        lVar7 = 8;
+      }
+      else {
+        lVar7 = *(long *)(this + 0x60);
+      }
+      sVar4 = (long)(pfVar9 + lVar7) - (long)__ptr;
+      *(filebuf **)(this + 0x50) = pfVar9 + lVar7;
+      *(undefined8 *)(this + 0x90) = *(undefined8 *)(this + 0x88);
+      if (*(long *)(this + 0x70) - __n <= sVar4) {
+        sVar4 = *(long *)(this + 0x70) - __n;
+      }
+      sVar4 = fread(__ptr,1,sVar4,*(FILE **)(this + 0x78));
+      if (sVar4 != 0) {
+        plVar5 = *(long **)(this + 0x80);
+        if (plVar5 == (long *)0x0) {
+                    /* WARNING: Subroutine does not return */
+          __throw_bad_cast();
+        }
+        *(size_t *)(this + 0x50) = *(long *)(this + 0x48) + sVar4;
+        iVar3 = (**(code **)(*plVar5 + 0x20))
+                          (plVar5,this + 0x88,*(undefined8 *)(this + 0x40),
+                           *(long *)(this + 0x48) + sVar4,this + 0x48,*(long *)(this + 0x10) + __n,
+                           *(long *)(this + 0x10) + *(long *)(this + 0x70),&local_58);
+        if (iVar3 == 3) {
+          pbVar8 = *(byte **)(this + 0x40);
+          local_58 = *(byte **)(this + 0x50);
+          *(byte **)(this + 0x10) = pbVar8;
+        }
+        else {
+          pbVar8 = (byte *)(*(long *)(this + 0x10) + __n);
+          if (local_58 == pbVar8) goto LAB_00117be0;
+        }
+LAB_00117b98:
+        *(byte **)(this + 0x18) = pbVar8;
+        *(byte **)(this + 0x20) = local_58;
+        goto LAB_00117b9c;
+      }
+    }
+    else {
+      sVar4 = fread((void *)(*(long *)(this + 0x10) + __n),1,
+                    (*(long *)(this + 0x20) - *(long *)(this + 0x10)) - __n,*(FILE **)(this + 0x78))
+      ;
+      if (sVar4 != 0) {
+        pbVar8 = (byte *)(*(long *)(this + 0x10) + __n);
+        local_58 = pbVar8 + sVar4;
+        goto LAB_00117b98;
+      }
+    }
+LAB_00117be0:
+    uVar6 = 0xffffffff;
+  }
+  else {
+LAB_00117b9c:
+    uVar6 = (ulong)*pbVar8;
+  }
+  if (*(undefined1 **)(this + 0x10) == local_4c) {
+    *(undefined8 *)(this + 0x10) = 0;
+    *(undefined8 *)(this + 0x18) = 0;
+    *(undefined8 *)(this + 0x20) = 0;
+  }
+LAB_00117bb8:
+  if (*(long *)(lVar1 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(uVar6);
+  }
+  return;
+}
+
+
+// ==== 00117bf0  pbackfail  size=96
+
+/* std::filebuf::pbackfail(int) */
+
+int __thiscall std::filebuf::pbackfail(filebuf *this,int param_1)
+
+{
+  ulong uVar1;
+  
+  if ((*(long *)(this + 0x78) != 0) &&
+     (uVar1 = *(ulong *)(this + 0x18), *(ulong *)(this + 0x10) < uVar1)) {
+    if (param_1 == -1) {
+      *(ulong *)(this + 0x18) = uVar1 - 1;
+      return 0;
+    }
+    if ((((byte)this[0x98] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar1 - 1) == (param_1 & 0xffU))) {
+      *(ulong *)(this + 0x18) = uVar1 - 1;
+      *(char *)(uVar1 - 1) = (char)param_1;
+      return param_1;
+    }
+  }
+  return -1;
+}
+
+
+// ==== 00117c50  overflow  size=476
+
+/* std::filebuf::overflow(int) */
+
+void __thiscall std::filebuf::overflow(filebuf *this,int param_1)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  uint uVar3;
+  int iVar4;
+  size_t sVar5;
+  long *plVar6;
+  size_t sVar7;
+  undefined1 *puVar8;
+  FILE *__s;
+  void *__ptr;
+  void *pvVar9;
+  void *local_70;
+  long local_68;
+  undefined1 local_5c [4];
+  long local_58;
+  
+  lVar2 = tpidr_el0;
+  local_58 = *(long *)(lVar2 + 0x28);
+  if (*(long *)(this + 0x78) != 0) {
+    __write_mode(this);
+    puVar8 = *(undefined1 **)(this + 0x30);
+    uVar1 = *(undefined8 *)(this + 0x38);
+    pvVar9 = *(void **)(this + 0x28);
+    __ptr = pvVar9;
+    if (param_1 != -1) {
+      if (puVar8 == (undefined1 *)0x0) {
+        puVar8 = local_5c;
+        *(undefined1 **)(this + 0x28) = puVar8;
+        *(undefined1 **)(this + 0x30) = puVar8;
+        *(ulong *)(this + 0x38) = (ulong)puVar8 | 1;
+      }
+      *puVar8 = (char)param_1;
+      puVar8 = (undefined1 *)(*(long *)(this + 0x30) + 1);
+      *(undefined1 **)(this + 0x30) = puVar8;
+      __ptr = *(void **)(this + 0x28);
+    }
+    sVar7 = (long)puVar8 - (long)__ptr;
+    if (sVar7 == 0) {
+LAB_00117cfc:
+      iVar4 = 0;
+      if (param_1 != -1) {
+        iVar4 = param_1;
+      }
+      goto LAB_00117de0;
+    }
+    if (this[0xa2] == (filebuf)0x0) {
+      local_68 = *(long *)(this + 0x40);
+      plVar6 = *(long **)(this + 0x80);
+      if (plVar6 == (long *)0x0) {
+LAB_00117e28:
+                    /* WARNING: Subroutine does not return */
+        __throw_bad_cast();
+      }
+      uVar3 = (**(code **)(*plVar6 + 0x18))
+                        (plVar6,this + 0x88,__ptr,puVar8,&local_70,local_68,
+                         local_68 + *(long *)(this + 0x60),&local_68);
+      __ptr = *(void **)(this + 0x28);
+      if (local_70 != __ptr) {
+        do {
+          if (uVar3 == 3) {
+            __s = *(FILE **)(this + 0x78);
+            sVar7 = *(long *)(this + 0x30) - (long)__ptr;
+            goto LAB_00117ce4;
+          }
+          if ((1 < uVar3) ||
+             (sVar5 = local_68 - (long)*(void **)(this + 0x40),
+             sVar7 = fwrite(*(void **)(this + 0x40),1,sVar5,*(FILE **)(this + 0x78)), sVar7 != sVar5
+             )) break;
+          if (uVar3 != 1) goto LAB_00117cf4;
+          plVar6 = *(long **)(this + 0x80);
+          *(void **)(this + 0x28) = local_70;
+          *(undefined8 *)(this + 0x38) = *(undefined8 *)(this + 0x30);
+          if (plVar6 == (long *)0x0) goto LAB_00117e28;
+          uVar3 = (**(code **)(*plVar6 + 0x18))
+                            (plVar6,this + 0x88,local_70,*(undefined8 *)(this + 0x30),&local_70,
+                             *(long *)(this + 0x40),*(long *)(this + 0x40) + *(long *)(this + 0x60),
+                             &local_68);
+          __ptr = *(void **)(this + 0x28);
+        } while (local_70 != __ptr);
+      }
+    }
+    else {
+      __s = *(FILE **)(this + 0x78);
+LAB_00117ce4:
+      sVar5 = fwrite(__ptr,1,sVar7,__s);
+      if (sVar5 == sVar7) {
+LAB_00117cf4:
+        *(void **)(this + 0x28) = pvVar9;
+        *(void **)(this + 0x30) = pvVar9;
+        *(undefined8 *)(this + 0x38) = uVar1;
+        goto LAB_00117cfc;
+      }
+    }
+  }
+  iVar4 = -1;
+LAB_00117de0:
+  if (*(long *)(lVar2 + 0x28) != local_58) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(iVar4);
+  }
+  return;
+}
+
+
+// ==== 00117e2c  __write_mode  size=104
+
+/* std::filebuf::__write_mode() */
+
+void __thiscall std::filebuf::__write_mode(filebuf *this)
+
+{
+  long lVar1;
+  
+  if (((byte)this[0x9c] >> 4 & 1) == 0) {
+    *(undefined8 *)(this + 0x10) = 0;
+    *(undefined8 *)(this + 0x18) = 0;
+    *(undefined8 *)(this + 0x20) = 0;
+    if (*(ulong *)(this + 0x60) < 9) {
+      *(undefined8 *)(this + 0x28) = 0;
+      *(undefined8 *)(this + 0x30) = 0;
+      *(undefined8 *)(this + 0x38) = 0;
+    }
+    else if (this[0xa2] == (filebuf)0x0) {
+      lVar1 = *(long *)(this + 0x68);
+      *(long *)(this + 0x28) = lVar1;
+      *(long *)(this + 0x30) = lVar1;
+      *(long *)(this + 0x38) = *(long *)(this + 0x70) + lVar1 + -1;
+    }
+    else {
+      lVar1 = *(long *)(this + 0x40);
+      *(long *)(this + 0x28) = lVar1;
+      *(long *)(this + 0x30) = lVar1;
+      *(ulong *)(this + 0x38) = *(ulong *)(this + 0x60) + lVar1 + -1;
+    }
+    *(undefined4 *)(this + 0x9c) = 0x10;
+  }
+  return;
+}
+
+
+// ==== 00117e94  ~__vector_base  size=56
+
+/* std::__vector_base<std::string, std::allocator<std::string > >::~__vector_base() */
+
+void __thiscall
+std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
+          (__vector_base<std::string,std::allocator<std::string>> *this)
+
+{
+  if (*(long *)this != 0) {
+    clear(this);
+    operator_delete(*(void **)this);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00117ecc  clear  size=84
+
+/* std::__vector_base<std::string, std::allocator<std::string > >::clear() */
+
+void __thiscall
+std::__vector_base<std::string,std::allocator<std::string>>::clear
+          (__vector_base<std::string,std::allocator<std::string>> *this)
+
+{
+  byte *pbVar1;
+  byte *pbVar2;
+  byte *pbVar3;
+  
+  pbVar1 = *(byte **)this;
+  pbVar3 = *(byte **)(this + 8);
+  while (pbVar2 = pbVar3, pbVar2 != pbVar1) {
+    pbVar3 = pbVar2 + -0x18;
+    if ((*pbVar3 & 1) != 0) {
+      operator_delete(*(void **)(pbVar2 + -8));
+    }
+  }
+  *(byte **)(this + 8) = pbVar1;
+  return;
+}
+
+
+// ==== 00117f20  __push_back_slow_path<std::string_const&>  size=336
+
+/* void std::vector<std::string, std::allocator<std::string > >::__push_back_slow_path<std::string
+   const&>(std::string const&) */
+
+void __thiscall
+std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string_const&>
+          (vector<std::string,std::allocator<std::string>> *this,string *param_1)
+
+{
+  ulong uVar1;
+  string *psVar2;
+  long lVar3;
+  ulong uVar4;
+  ulong uVar5;
+  ulong uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  string *local_60;
+  string *local_58;
+  string *local_50;
+  undefined8 local_48;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+  uVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
+  uVar1 = uVar4 + 1;
+  if (uVar1 < 0xaaaaaaaaaaaaaab) {
+    lVar7 = *(long *)(this + 0x10) - *(long *)this >> 3;
+    uVar6 = 0xaaaaaaaaaaaaaaa;
+    if (((ulong)(lVar7 * -0x5555555555555555) < 0x555555555555555) &&
+       (uVar5 = lVar7 * 0x5555555555555556, uVar6 = uVar1, uVar1 <= uVar5)) {
+      uVar6 = uVar5;
+    }
+    __split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
+              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,uVar4,
+               (allocator *)(this + 0x10));
+    std::string::string(local_50,param_1);
+    psVar2 = local_50 + 0x18;
+    local_60 = *(string **)this;
+    local_50 = *(string **)(this + 8);
+    if (local_50 != local_60) {
+      do {
+        uVar9 = *(undefined8 *)(local_50 + -0x10);
+        uVar8 = *(undefined8 *)(local_50 + -0x18);
+        *(undefined8 *)(local_58 + -8) = *(undefined8 *)(local_50 + -8);
+        *(undefined8 *)(local_58 + -0x10) = uVar9;
+        *(undefined8 *)(local_58 + -0x18) = uVar8;
+        *(undefined8 *)(local_50 + -0x10) = 0;
+        *(undefined8 *)(local_50 + -8) = 0;
+        *(undefined8 *)(local_50 + -0x18) = 0;
+        local_50 = local_50 + -0x18;
+        local_58 = local_58 + -0x18;
+      } while (local_60 != local_50);
+      local_60 = *(string **)this;
+      local_50 = *(string **)(this + 8);
+    }
+    *(string **)this = local_58;
+    *(string **)(this + 8) = psVar2;
+    uVar8 = *(undefined8 *)(this + 0x10);
+    *(undefined8 *)(this + 0x10) = local_48;
+    local_58 = local_60;
+    local_48 = uVar8;
+    __split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
+              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60);
+    if (*(long *)(lVar3 + 0x28) == local_38) {
+      return;
+    }
+  }
+  else {
+    std::__vector_base_common<true>::__throw_length_error();
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118070  __split_buffer  size=116
+
+/* std::__split_buffer<std::string, std::allocator<std::string >&>::__split_buffer(unsigned long,
+   unsigned long, std::allocator<std::string >&) */
+
+void __thiscall
+std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,ulong param_1,
+          ulong param_2,allocator *param_3)
+
+{
+  void *pvVar1;
+  void *pvVar2;
+  
+  *(undefined8 *)(this + 0x18) = 0;
+  *(allocator **)(this + 0x20) = param_3;
+  if (param_1 == 0) {
+    pvVar1 = (void *)0x0;
+  }
+  else {
+    if (0xaaaaaaaaaaaaaaa < param_1) {
+                    /* WARNING: Subroutine does not return */
+      abort();
+    }
+    pvVar1 = operator_new(param_1 * 0x18);
+  }
+  pvVar2 = (void *)((long)pvVar1 + param_2 * 0x18);
+  *(void **)this = pvVar1;
+  *(void **)(this + 8) = pvVar2;
+  *(void **)(this + 0x10) = pvVar2;
+  *(void **)(this + 0x18) = (void *)((long)pvVar1 + param_1 * 0x18);
+  return;
+}
+
+
+// ==== 001180e4  ~__split_buffer  size=56
+
+/* std::__split_buffer<std::string, std::allocator<std::string >&>::~__split_buffer() */
+
+void __thiscall
+std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
+          (__split_buffer<std::string,std::allocator<std::string>&> *this)
+
+{
+  __destruct_at_end(this,*(string **)(this + 8));
+  if (*(void **)this != (void *)0x0) {
+    operator_delete(*(void **)this);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011811c  __destruct_at_end  size=84
+
+/* std::__split_buffer<std::string, std::allocator<std::string >&>::__destruct_at_end(std::string*)
+    */
+
+void __thiscall
+std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,string *param_1)
+
+{
+  string *psVar1;
+  string *psVar2;
+  
+  psVar2 = *(string **)(this + 0x10);
+  while (psVar1 = psVar2, psVar1 != param_1) {
+    *(string **)(this + 0x10) = psVar1 + -0x18;
+    psVar2 = psVar1 + -0x18;
+    if (((byte)psVar1[-0x18] & 1) != 0) {
+      operator_delete(*(void **)(psVar1 + -8));
+      psVar2 = *(string **)(this + 0x10);
+    }
+  }
+  return;
+}
+
+
+// ==== 00118170  __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>  size=196
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::string, std::string >,
+   std::__tree_node<std::__value_type<std::string, std::string >, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::__emplace_unique_key_args<std::string, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>, std::tuple<> >(std::string const&, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::
+__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+          (string *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  __tree_node_base *p_Var6;
+  undefined8 uVar7;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::string>
+                      ((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                        *)param_1,&local_50,(string *)param_2);
+  p_Var6 = *pp_Var3;
+  bVar1 = p_Var6 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var6 = (__tree_node_base *)operator_new(0x50);
+    puVar4 = *(undefined8 **)param_4;
+    uVar7 = *puVar4;
+    uVar5 = puVar4[2];
+    *(undefined8 *)(p_Var6 + 0x28) = puVar4[1];
+    *(undefined8 *)(p_Var6 + 0x20) = uVar7;
+    *(undefined8 *)(p_Var6 + 0x30) = uVar5;
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = 0;
+    *(undefined8 *)(p_Var6 + 0x40) = 0;
+    *(undefined8 *)(p_Var6 + 0x48) = 0;
+    *(undefined8 *)(p_Var6 + 0x38) = 0;
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                                *)param_1,local_50,pp_Var3,p_Var6);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return p_Var6;
+}
+
+
+// ==== 00118234  __find_equal<std::string>  size=292
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string, std::string >,
+   std::__map_value_compare<std::string, std::__value_type<std::string, std::string >,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, std::string > >
+   >::__find_equal<std::string >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string
+   const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::__find_equal<std::string>
+          (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+           *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var6;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var7;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *__s1_00;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+    return (__tree_node_base **)p_Var5;
+  }
+  uVar2 = *(ulong *)(param_2 + 8);
+  __s1 = *(string **)(param_2 + 0x10);
+  p_Var5 = this + 8;
+  if (((byte)*param_2 & 1) == 0) {
+    __s1 = param_2 + 1;
+    uVar2 = (ulong)((byte)*param_2 >> 1);
+  }
+  do {
+    while( true ) {
+      p_Var7 = p_Var6;
+      _Var3 = p_Var7[0x20];
+      uVar1 = (ulong)((byte)_Var3 >> 1);
+      if (((byte)_Var3 & 1) != 0) {
+        uVar1 = *(ulong *)(p_Var7 + 0x28);
+      }
+      __n = uVar1;
+      if (uVar2 <= uVar1) {
+        __n = uVar2;
+      }
+      if (__n == 0) break;
+      __s1_00 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                  **)(p_Var7 + 0x30);
+      p_Var6 = __s1_00;
+      if (((byte)_Var3 & 1) == 0) {
+        p_Var6 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1,p_Var6,__n);
+      if (iVar4 == 0) break;
+      if (iVar4 < 0) goto LAB_001182cc;
+LAB_001182e4:
+      if (((byte)_Var3 & 1) == 0) {
+        __s1_00 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1_00,__s1,__n);
+      if (iVar4 == 0) goto LAB_00118304;
+      if (-1 < iVar4) goto LAB_00118320;
+LAB_0011830c:
+      p_Var5 = p_Var7 + 8;
+      p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                 **)p_Var5;
+      if (*(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+            **)p_Var5 ==
+          (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+           *)0x0) {
+LAB_00118320:
+        *param_1 = (__tree_end_node *)p_Var7;
+        return (__tree_node_base **)p_Var5;
+      }
+    }
+    if (uVar1 <= uVar2) {
+      if (__n != 0) {
+        __s1_00 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                    **)(p_Var7 + 0x30);
+        goto LAB_001182e4;
+      }
+LAB_00118304:
+      if (uVar2 <= uVar1) goto LAB_00118320;
+      goto LAB_0011830c;
+    }
+LAB_001182cc:
+    p_Var5 = p_Var7;
+    p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+               **)p_Var7;
+    if (*(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+          **)p_Var7 ==
+        (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+         *)0x0) {
+      *param_1 = (__tree_end_node *)p_Var7;
+      return (__tree_node_base **)p_Var7;
+    }
+  } while( true );
+}
+
+
+// ==== 00118358  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::__insert_node_at(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 001183ac  __assign_multi<std::__tree_const_iterator<std::__value_type<std::string,std::string>,std::__tree_node<std::__value_type<std::string,std::string>,void*>*,long>>  size=464
+
+/* void std::__tree<std::__value_type<std::string, std::string >,
+   std::__map_value_compare<std::string, std::__value_type<std::string, std::string >,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, std::string > >
+   >::__assign_multi<std::__tree_const_iterator<std::__value_type<std::string, std::string >,
+   std::__tree_node<std::__value_type<std::string, std::string >, void*>*, long>
+   >(std::__tree_const_iterator<std::__value_type<std::string, std::string >,
+   std::__tree_node<std::__value_type<std::string, std::string >, void*>*, long>,
+   std::__tree_const_iterator<std::__value_type<std::string, std::string >,
+   std::__tree_node<std::__value_type<std::string, std::string >, void*>*, long>) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::
+__assign_multi<std::__tree_const_iterator<std::__value_type<std::string,std::string>,std::__tree_node<std::__value_type<std::string,std::string>,void*>*,long>>
+          (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+           *this,long *param_2,long *param_3)
+
+{
+  long lVar1;
+  __tree_node *p_Var2;
+  bool bVar3;
+  __tree_node_base **pp_Var4;
+  __tree_node *p_Var5;
+  long *plVar6;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var7;
+  __tree_node *p_Var8;
+  long lVar9;
+  __tree_end_node *local_60;
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  if (*(long *)(this + 0x10) != 0) {
+    p_Var5 = *(__tree_node **)this;
+    p_Var7 = this + 8;
+    *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+      **)this = p_Var7;
+    *(undefined8 *)(*(long *)p_Var7 + 0x10) = 0;
+    *(undefined8 *)(this + 0x10) = 0;
+    *(undefined8 *)p_Var7 = 0;
+    p_Var8 = *(__tree_node **)(p_Var5 + 8);
+    if (p_Var8 != (__tree_node *)0x0) {
+      p_Var5 = p_Var8;
+    }
+joined_r0x00118410:
+    p_Var8 = p_Var5;
+    if (p_Var5 != (__tree_node *)0x0) {
+      do {
+        if (param_2 == param_3) {
+          p_Var5 = *(__tree_node **)(p_Var8 + 0x10);
+          while (p_Var2 = p_Var5, p_Var2 != (__tree_node *)0x0) {
+            p_Var8 = p_Var2;
+            p_Var5 = *(__tree_node **)(p_Var2 + 0x10);
+          }
+          destroy(this,p_Var8);
+          goto LAB_00118528;
+        }
+        std::string::operator=((string *)(p_Var8 + 0x20),(string *)(param_2 + 4));
+        std::string::operator=((string *)(p_Var8 + 0x38),(string *)(param_2 + 7));
+        p_Var5 = (__tree_node *)__detach(p_Var8);
+        pp_Var4 = (__tree_node_base **)__find_leaf_high(this,&local_60,(string *)(p_Var8 + 0x20));
+        __insert_node_at(this,local_60,pp_Var4,(__tree_node_base *)p_Var8);
+        plVar6 = (long *)param_2[1];
+        if ((long *)param_2[1] == (long *)0x0) {
+          plVar6 = param_2 + 2;
+          bVar3 = *(long **)*plVar6 == param_2;
+          param_2 = (long *)*plVar6;
+          if (bVar3) goto joined_r0x00118410;
+          do {
+            lVar9 = *plVar6;
+            plVar6 = (long *)(lVar9 + 0x10);
+            param_2 = (long *)*plVar6;
+          } while (*param_2 != lVar9);
+        }
+        else {
+          do {
+            param_2 = plVar6;
+            plVar6 = (long *)*param_2;
+          } while ((long *)*param_2 != (long *)0x0);
+        }
+        p_Var8 = p_Var5;
+        if (p_Var5 == (__tree_node *)0x0) break;
+      } while( true );
+    }
+  }
+  while (param_2 != param_3) {
+    __emplace_multi<std::pair<std::string_const,std::string>const&>(this,(pair *)(param_2 + 4));
+    plVar6 = (long *)param_2[1];
+    if ((long *)param_2[1] == (long *)0x0) {
+      plVar6 = param_2 + 2;
+      bVar3 = *(long **)*plVar6 != param_2;
+      param_2 = (long *)*plVar6;
+      if (bVar3) {
+        do {
+          lVar9 = *plVar6;
+          plVar6 = (long *)(lVar9 + 0x10);
+          param_2 = (long *)*plVar6;
+        } while (*param_2 != lVar9);
+      }
+    }
+    else {
+      do {
+        param_2 = plVar6;
+        plVar6 = (long *)*param_2;
+      } while ((long *)*param_2 != (long *)0x0);
+    }
+  }
+LAB_00118528:
+  if (*(long *)(lVar1 + 0x28) == local_58) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011857c  __detach  size=104
+
+/* std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::__detach(std::__tree_node<std::__value_type<std::string, std::string >, void*>*) */
+
+long * std::
+       __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+       ::__detach(__tree_node *param_1)
+
+{
+  long *plVar1;
+  undefined8 *puVar2;
+  long *plVar3;
+  
+  puVar2 = *(undefined8 **)(param_1 + 0x10);
+  if (puVar2 != (undefined8 *)0x0) {
+    if ((__tree_node *)*puVar2 == param_1) {
+      *puVar2 = 0;
+      plVar1 = *(long **)(param_1 + 0x10);
+      while (plVar3 = (long *)plVar1[1], (long *)plVar1[1] != (long *)0x0) {
+        do {
+          plVar1 = plVar3;
+          plVar3 = (long *)*plVar1;
+        } while ((long *)*plVar1 != (long *)0x0);
+      }
+    }
+    else {
+      puVar2[1] = 0;
+      plVar1 = *(long **)(param_1 + 0x10);
+      plVar3 = (long *)*plVar1;
+      while (plVar3 != (long *)0x0) {
+        do {
+          plVar1 = plVar3;
+          plVar3 = (long *)*plVar1;
+        } while ((long *)*plVar1 != (long *)0x0);
+        plVar3 = (long *)plVar1[1];
+      }
+    }
+    return plVar1;
+  }
+  return (long *)0x0;
+}
+
+
+// ==== 001185e4  __find_leaf_high  size=212
+
+/* std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::__find_leaf_high(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
+
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+* __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::__find_leaf_high(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                   *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+  *p_Var6;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+  }
+  else {
+    uVar2 = *(ulong *)(param_2 + 8);
+    __s1 = *(string **)(param_2 + 0x10);
+    if (((byte)*param_2 & 1) == 0) {
+      __s1 = param_2 + 1;
+      uVar2 = (ulong)((byte)*param_2 >> 1);
+    }
+    do {
+      while( true ) {
+        p_Var5 = p_Var6;
+        _Var3 = p_Var5[0x20];
+        uVar1 = (ulong)((byte)_Var3 >> 1);
+        if (((byte)_Var3 & 1) != 0) {
+          uVar1 = *(ulong *)(p_Var5 + 0x28);
+        }
+        __n = uVar1;
+        if (uVar2 <= uVar1) {
+          __n = uVar2;
+        }
+        if (__n == 0) break;
+        p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                   **)(p_Var5 + 0x30);
+        if (((byte)_Var3 & 1) == 0) {
+          p_Var6 = p_Var5 + 0x21;
+        }
+        iVar4 = memcmp(__s1,p_Var6,__n);
+        if (iVar4 == 0) break;
+        if (iVar4 < 0) goto LAB_00118670;
+LAB_0011865c:
+        p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                   **)(p_Var5 + 8);
+        if (*(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+              **)(p_Var5 + 8) ==
+            (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+             *)0x0) {
+          *param_1 = (__tree_end_node *)p_Var5;
+          return p_Var5 + 8;
+        }
+      }
+      if (uVar1 <= uVar2) goto LAB_0011865c;
+LAB_00118670:
+      p_Var6 = *(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+                 **)p_Var5;
+    } while (*(__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+               **)p_Var5 !=
+             (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+              *)0x0);
+    *param_1 = (__tree_end_node *)p_Var5;
+  }
+  return p_Var5;
+}
+
+
+// ==== 001186b8  __emplace_multi<std::pair<std::string_const,std::string>const&>  size=168
+
+/* std::__tree_iterator<std::__value_type<std::string, std::string >,
+   std::__tree_node<std::__value_type<std::string, std::string >, void*>*, long>
+   std::__tree<std::__value_type<std::string, std::string >, std::__map_value_compare<std::string,
+   std::__value_type<std::string, std::string >, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, std::string > >
+   >::__emplace_multi<std::pair<std::string const, std::string > const&>(std::pair<std::string
+   const, std::string > const&) */
+
+__tree_node_base * __thiscall
+std::
+__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+::__emplace_multi<std::pair<std::string_const,std::string>const&>
+          (__tree<std::__value_type<std::string,std::string>,std::__map_value_compare<std::string,std::__value_type<std::string,std::string>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::string>>>
+           *this,pair *param_1)
+
+{
+  long lVar1;
+  __tree_node_base *p_Var2;
+  __tree_node_base **pp_Var3;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  p_Var2 = (__tree_node_base *)operator_new(0x50);
+  std::string::string((string *)(p_Var2 + 0x20),(string *)param_1);
+  std::string::string((string *)(p_Var2 + 0x38),(string *)(param_1 + 0x18));
+  pp_Var3 = (__tree_node_base **)__find_leaf_high(this,&local_50,(string *)(p_Var2 + 0x20));
+  __insert_node_at(this,local_50,pp_Var3,p_Var2);
+  if (*(long *)(lVar1 + 0x28) == local_48) {
+    return p_Var2;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118760  filebuf  size=256
+
+/* std::filebuf::filebuf() */
+
+void __thiscall std::filebuf::filebuf(filebuf *this)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  byte bVar3;
+  ulong uVar4;
+  undefined8 uVar5;
+  locale alStack_40 [8];
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  std::streambuf::streambuf((streambuf *)this);
+  puVar1 = PTR_vtable_0011f8b0 + 0x10;
+  *(undefined8 *)(this + 0x48) = 0;
+  *(undefined8 *)(this + 0x50) = 0;
+  *(undefined8 *)(this + 0x40) = 0;
+  *(undefined8 *)(this + 0x68) = 0;
+  *(undefined8 *)(this + 0x60) = 0;
+  *(undefined8 *)(this + 0x78) = 0;
+  *(undefined8 *)(this + 0x70) = 0;
+  *(undefined8 *)(this + 0x88) = 0;
+  *(undefined8 *)(this + 0x80) = 0;
+  *(undefined8 *)(this + 0x98) = 0;
+  *(undefined8 *)(this + 0x90) = 0;
+  *(undefined4 *)(this + 0x9f) = 0;
+  *(undefined **)this = puVar1;
+  std::locale::locale(alStack_40,(locale *)(this + 8));
+  uVar4 = std::locale::has_facet((id *)alStack_40);
+  std::locale::~locale(alStack_40);
+  if ((uVar4 & 1) != 0) {
+    std::locale::locale(alStack_40,(locale *)(this + 8));
+    uVar5 = std::locale::use_facet((id *)alStack_40);
+    *(undefined8 *)(this + 0x80) = uVar5;
+    std::locale::~locale(alStack_40);
+    bVar3 = (**(code **)(**(long **)(this + 0x80) + 0x38))();
+    this[0xa2] = (filebuf)(bVar3 & 1);
+  }
+  (**(code **)(*(long *)this + 0x18))(this,0,0x1000);
+  if (*(long *)(lVar2 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118860  name  size=12
+
+/* PerfStream::StorageStats::name() */
+
+char * PerfStream::StorageStats::name(void)
+
+{
+  return "StorageStats";
+}
+
+
+// ==== 0011886c  sampleRate  size=16
+
+/* PerfStream::StorageStats::sampleRate() */
+
+undefined1  [16] PerfStream::StorageStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 3600000;
+  return auVar1;
+}
+
+
+// ==== 0011887c  sample  size=376
+
+/* PerfStream::StorageStats::sample(PerfStream::ClockReader&) */
+
+void PerfStream::StorageStats::sample(ClockReader *param_1)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ulong uVar6;
+  char *pcVar7;
+  undefined8 *in_x8;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined8 local_40;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  lVar5 = PerfStream::ClockReader::getSteadyTime();
+  if (lVar5 - *(long *)(param_1 + 0x30) < 3600000000000) {
+    xrlogger::Log(2,"PerfStream",
+                  "StorageStats snapshot failed since %llu ms less than %llu ms have passed since the last snapshot"
+                  ,(lVar5 - *(long *)(param_1 + 0x30)) / 1000000000,3600000);
+  }
+  else {
+    uVar6 = (**(code **)(*(long *)param_1 + 0x28))(param_1);
+    if ((uVar6 & 1) != 0) {
+      if (param_1[0x28] == (ClockReader)0x0) {
+        std::string::string<decltype(nullptr)>((string *)&local_68,"StorageHeartbeat");
+        pcVar7 = "1 Hour";
+      }
+      else {
+        std::string::string<decltype(nullptr)>((string *)&local_68,"LowStorage");
+        pcVar7 = "Equal to or larger than 90% Disk Usage";
+      }
+      std::string::string<decltype(nullptr)>((string *)&local_50,pcVar7);
+      uVar4 = local_58;
+      uVar3 = uStack_60;
+      uVar2 = local_68;
+      local_68 = 0;
+      uStack_60 = 0;
+      local_58 = 0;
+      in_x8[2] = uVar4;
+      in_x8[1] = uVar3;
+      *in_x8 = uVar2;
+      in_x8[5] = local_40;
+      in_x8[4] = uStack_48;
+      in_x8[3] = local_50;
+      *(undefined1 *)(in_x8 + 6) = 1;
+      goto LAB_001189cc;
+    }
+    xrlogger::Log(3,"PerfStream","Failed to get updated storage stats");
+  }
+  *(undefined1 *)in_x8 = 0;
+  *(undefined1 *)(in_x8 + 6) = 0;
+LAB_001189cc:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001189f4  snapshot  size=356
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* PerfStream::StorageStats::snapshot(PerfStream::ClockReader&, bool) */
+
+bool __thiscall
+PerfStream::StorageStats::snapshot(StorageStats *this,ClockReader *param_1,bool param_2)
+
+{
+  char *__file;
+  long lVar1;
+  int iVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined1 auVar5 [16];
+  double dVar6;
+  string local_f8 [16];
+  char *local_e8;
+  byte local_e0 [16];
+  void *local_d0;
+  byte local_c8;
+  void *local_b8;
+  char local_b0;
+  undefined1 local_a8 [112];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","StorageStats: force sampled in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_e0,this,param_1);
+    if (local_b0 != '\0') {
+      if ((local_c8 & 1) != 0) {
+        operator_delete(local_b8);
+      }
+      if ((local_e0[0] & 1) != 0) {
+        operator_delete(local_d0);
+      }
+    }
+  }
+  std::string::string<decltype(nullptr)>(local_f8,"/data");
+  __file = (char *)((ulong)local_f8 | 1);
+  if (((byte)local_f8[0] & 1) != 0) {
+    __file = local_e8;
+  }
+  iVar2 = statvfs(__file,(statvfs *)local_a8);
+  if (iVar2 == 0) {
+    auVar5 = NEON_ext(local_a8._24_16_,local_a8._24_16_,8,1);
+    lVar4 = auVar5._0_8_ * local_a8._0_8_;
+    *(long *)(this + 0x20) = auVar5._8_8_ * local_a8._0_8_;
+    *(long *)(this + 0x18) = lVar4;
+    dVar6 = (double)(long)(local_a8._16_8_ * local_a8._0_8_) * _DAT_0010afc8;
+    *(undefined8 *)(this + 0x10) = local_a8._16_8_ * local_a8._0_8_;
+    this[0x28] = (StorageStats)((double)lVar4 < dVar6);
+    uVar3 = PerfStream::ClockReader::getSteadyTime();
+    *(undefined8 *)(this + 0x30) = uVar3;
+  }
+  if (((byte)local_f8[0] & 1) != 0) {
+    operator_delete(local_e8);
+  }
+  if (*(long *)(lVar1 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return iVar2 == 0;
+}
+
+
+// ==== 00118b58  name  size=12
+
+/* PerfStream::SwapWriteStats::name() */
+
+char * PerfStream::SwapWriteStats::name(void)
+
+{
+  return "SwapWriteStats";
+}
+
+
+// ==== 00118b64  sampleRate  size=16
+
+/* PerfStream::SwapWriteStats::sampleRate() */
+
+undefined1  [16] PerfStream::SwapWriteStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 3600000;
+  return auVar1;
+}
+
+
+// ==== 00118b74  sample  size=132
+
+/* PerfStream::SwapWriteStats::sample(PerfStream::ClockReader&) */
+
+void PerfStream::SwapWriteStats::sample(ClockReader *param_1)
+
+{
+  undefined5 uVar1;
+  undefined5 uVar2;
+  undefined8 *in_x8;
+  undefined2 uStack_2a;
+  char cStack_28;
+  
+  uVar2 = s_SwapHeartbeat_0010b263._8_5_;
+  uVar1 = s_SwapHeartbeat_0010b263._0_5_;
+  uStack_2a = (undefined2)s_SwapHeartbeat_0010b263._5_3_;
+  cStack_28 = SUB31(s_SwapHeartbeat_0010b263._5_3_,2);
+  in_x8[4] = 0;
+  in_x8[3] = 0x72756f4820310c;
+  in_x8[2] = 0;
+  in_x8[5] = 0;
+  in_x8[1] = (ulong)CONCAT51(uVar2,cStack_28);
+  *in_x8 = CONCAT26(uStack_2a,CONCAT51(uVar1,0x1a));
+  *(undefined1 *)(in_x8 + 6) = 1;
+  return;
+}
+
+
+// ==== 00118bf8  snapshot  size=232
+
+/* PerfStream::SwapWriteStats::snapshot(PerfStream::ClockReader&, bool) */
+
+undefined4 PerfStream::SwapWriteStats::snapshot(ClockReader *param_1,bool param_2)
+
+{
+  long lVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  char *pcVar4;
+  undefined4 uVar5;
+  BlockDeviceStatData aBStack_e0 [48];
+  long local_b0;
+  long local_60;
+  ProcFsParser aPStack_58 [32];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  procfsutils::ProcFsParser::ProcFsParser(aPStack_58);
+  uVar2 = procfsutils::ProcFsParser::getVmStatData((VmStatData *)aPStack_58);
+  if ((uVar2 & 1) == 0) {
+    pcVar4 = "SwapWriteStats: failed to get vmstats";
+  }
+  else {
+    uVar2 = procfsutils::ProcFsParser::getBlockDeviceStatData(aPStack_58,"zram0",aBStack_e0);
+    if ((uVar2 & 1) != 0) {
+      uVar2 = local_60 * 0x400 - local_b0;
+      *(ulong *)(param_1 + 0x18) = uVar2 & ((long)uVar2 >> 0x3f ^ 0xffffffffffffffffU);
+      uVar3 = PerfStream::ClockReader::getBootTime();
+      *(undefined8 *)(param_1 + 0x10) = uVar3;
+      uVar5 = 1;
+      goto LAB_00118cac;
+    }
+    pcVar4 = "SwapWriteStats: failed to get block device stats";
+  }
+  xrlogger::Log(3,"PerfStream",pcVar4);
+  uVar5 = 0;
+LAB_00118cac:
+  procfsutils::ProcFsParser::~ProcFsParser(aPStack_58);
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar5;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118ce0  name  size=12
+
+/* PerfStream::SystemMemoryStats::name() */
+
+char * PerfStream::SystemMemoryStats::name(void)
+
+{
+  return "SystemMemoryStats";
+}
+
+
+// ==== 00118cec  sampleRate  size=16
+
+/* PerfStream::SystemMemoryStats::sampleRate() */
+
+undefined1  [16] PerfStream::SystemMemoryStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 300000;
+  return auVar1;
+}
+
+
+// ==== 00118cfc  sample  size=568
+
+/* PerfStream::SystemMemoryStats::sample(PerfStream::ClockReader&) */
+
+void __thiscall PerfStream::SystemMemoryStats::sample(SystemMemoryStats *this,ClockReader *param_1)
+
+{
+  long lVar1;
+  __time_t _Var2;
+  void *pvVar3;
+  int iVar4;
+  long lVar5;
+  int *piVar6;
+  char *pcVar7;
+  long lVar8;
+  ulong *in_x8;
+  long lVar9;
+  long lVar10;
+  long lVar11;
+  timespec local_a0;
+  void *local_90;
+  ulong local_88;
+  ulong uStack_80;
+  ulong local_78;
+  __tree_node **local_70;
+  __tree_node *local_68;
+  undefined8 uStack_60;
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  this[0x30] = (SystemMemoryStats)0x0;
+  lVar5 = PerfStream::ClockReader::getSystemTime();
+  iVar4 = clock_gettime(7,&local_a0);
+  if (iVar4 == 0) {
+    lVar10 = local_a0.tv_nsec + local_a0.tv_sec * 1000000000;
+  }
+  else {
+    piVar6 = (int *)__errno();
+    pcVar7 = strerror(*piVar6);
+    __android_log_print(6,"PerfStream","error getting time: %s",pcVar7);
+    lVar10 = 0;
+  }
+  local_70 = &local_68;
+  local_68 = (__tree_node *)0x0;
+  uStack_60 = 0;
+  std::string::string<decltype(nullptr)>((string *)&local_a0,"/proc/meminfo");
+  android::meminfo::SysMemInfo::ReadMemInfo((string *)&local_70);
+  if ((local_a0.tv_sec & 1U) != 0) {
+    operator_delete(local_90);
+  }
+  if (((DAT_00120fe8 & 1) == 0) && (iVar4 = __cxa_guard_acquire(&DAT_00120fe8), iVar4 != 0)) {
+    DAT_00120fe0 = android::meminfo::SysMemInfo::mem_total_kb((SysMemInfo *)&local_70);
+    __cxa_guard_release(&DAT_00120fe8);
+  }
+  lVar8 = android::meminfo::SysMemInfo::mem_available_kb((SysMemInfo *)&local_70);
+  lVar11 = DAT_00120fe0 - lVar8;
+  iVar4 = clock_gettime(7,&local_a0);
+  if (iVar4 == 0) {
+    lVar9 = local_a0.tv_nsec + local_a0.tv_sec * 1000000000;
+  }
+  else {
+    piVar6 = (int *)__errno();
+    pcVar7 = strerror(*piVar6);
+    __android_log_print(6,"PerfStream","error getting time: %s",pcVar7);
+    lVar9 = 0;
+  }
+  *(long *)(this + 0x20) = lVar8;
+  *(long *)(this + 0x28) = lVar11;
+  *(int *)(this + 0x18) = (int)((ulong)(lVar9 - lVar10) / 1000000);
+  *(long *)(this + 0x10) = lVar5 / 1000000;
+  this[0x30] = (SystemMemoryStats)0x1;
+  std::string::string<decltype(nullptr)>((string *)&local_a0,"SystemMemoryInfo");
+  std::string::string<decltype(nullptr)>((string *)&local_88,"Memory snapshot");
+  pvVar3 = local_90;
+  lVar5 = local_a0.tv_nsec;
+  _Var2 = local_a0.tv_sec;
+  local_a0.tv_sec = 0;
+  local_a0.tv_nsec = 0;
+  local_90 = (void *)0x0;
+  in_x8[2] = (ulong)pvVar3;
+  in_x8[1] = lVar5;
+  *in_x8 = _Var2;
+  in_x8[5] = local_78;
+  in_x8[4] = uStack_80;
+  in_x8[3] = local_88;
+  *(undefined1 *)(in_x8 + 6) = 1;
+  std::
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  ::destroy((__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+             *)&local_70,local_68);
+  if (*(long *)(lVar1 + 0x28) == local_58) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118f34  mem_total_kb  size=152
+
+/* android::meminfo::SysMemInfo::mem_total_kb() */
+
+undefined8 __thiscall android::meminfo::SysMemInfo::mem_total_kb(SysMemInfo *this)
+
+{
+  long lVar1;
+  long lVar2;
+  undefined8 uVar3;
+  string local_60 [16];
+  void *local_50;
+  undefined1 *local_40;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  std::string::string<decltype(nullptr)>(local_60,"MemTotal:");
+  local_40 = local_60;
+  lVar2 = std::
+          __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+          ::
+          __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                    ((string *)this,(piecewise_construct_t *)local_60,(tuple *)&DAT_0010bd5c,
+                     (tuple *)&local_40);
+  uVar3 = *(undefined8 *)(lVar2 + 0x38);
+  if (((byte)local_60[0] & 1) != 0) {
+    operator_delete(local_50);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00118fcc  mem_available_kb  size=152
+
+/* android::meminfo::SysMemInfo::mem_available_kb() */
+
+undefined8 __thiscall android::meminfo::SysMemInfo::mem_available_kb(SysMemInfo *this)
+
+{
+  long lVar1;
+  long lVar2;
+  undefined8 uVar3;
+  string local_60 [16];
+  void *local_50;
+  undefined1 *local_40;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  std::string::string<decltype(nullptr)>(local_60,"MemAvailable:");
+  local_40 = local_60;
+  lVar2 = std::
+          __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+          ::
+          __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                    ((string *)this,(piecewise_construct_t *)local_60,(tuple *)&DAT_0010bd5c,
+                     (tuple *)&local_40);
+  uVar3 = *(undefined8 *)(lVar2 + 0x38);
+  if (((byte)local_60[0] & 1) != 0) {
+    operator_delete(local_50);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00119064  snapshot  size=216
+
+/* PerfStream::SystemMemoryStats::snapshot(PerfStream::ClockReader&, bool) */
+
+void __thiscall
+PerfStream::SystemMemoryStats::snapshot(SystemMemoryStats *this,ClockReader *param_1,bool param_2)
+
+{
+  SystemMemoryStats SVar1;
+  long lVar2;
+  byte local_70 [16];
+  void *local_60;
+  byte local_58;
+  void *local_48;
+  char local_40;
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","ProcessMemoryStats: force sampled in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_70,this,param_1);
+    if (local_40 != '\0') {
+      if ((local_58 & 1) != 0) {
+        operator_delete(local_48);
+      }
+      if ((local_70[0] & 1) != 0) {
+        operator_delete(local_60);
+      }
+    }
+  }
+  SVar1 = this[0x30];
+  if (SVar1 == (SystemMemoryStats)0x0) {
+    xrlogger::Log(3,"PerfStream","SystemMemoryStats snapshot failed because last sample failed");
+  }
+  if (*(long *)(lVar2 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(SVar1 != (SystemMemoryStats)0x0);
+  }
+  return;
+}
+
+
+// ==== 0011913c  __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>  size=192
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::string, unsigned long>,
+   std::__tree_node<std::__value_type<std::string, unsigned long>, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::string, unsigned long>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, unsigned long>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, unsigned long> >
+   >::__emplace_unique_key_args<std::string, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>, std::tuple<> >(std::string const&, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+::
+__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+          (string *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  __tree_node_base *p_Var6;
+  undefined8 uVar7;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::string>
+                      ((__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                        *)param_1,&local_50,(string *)param_2);
+  p_Var6 = *pp_Var3;
+  bVar1 = p_Var6 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var6 = (__tree_node_base *)operator_new(0x40);
+    puVar4 = *(undefined8 **)param_4;
+    uVar7 = *puVar4;
+    uVar5 = puVar4[2];
+    *(undefined8 *)(p_Var6 + 0x28) = puVar4[1];
+    *(undefined8 *)(p_Var6 + 0x20) = uVar7;
+    *(undefined8 *)(p_Var6 + 0x30) = uVar5;
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = 0;
+    *(undefined8 *)(p_Var6 + 0x38) = 0;
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                                *)param_1,local_50,pp_Var3,p_Var6);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return p_Var6;
+}
+
+
+// ==== 001191fc  __find_equal<std::string>  size=292
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string, unsigned long>,
+   std::__map_value_compare<std::string, std::__value_type<std::string, unsigned long>,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, unsigned long> >
+   >::__find_equal<std::string >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string
+   const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+::__find_equal<std::string>
+          (__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+           *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  *p_Var6;
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  *p_Var7;
+  __tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+  *__s1_00;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+    return (__tree_node_base **)p_Var5;
+  }
+  uVar2 = *(ulong *)(param_2 + 8);
+  __s1 = *(string **)(param_2 + 0x10);
+  p_Var5 = this + 8;
+  if (((byte)*param_2 & 1) == 0) {
+    __s1 = param_2 + 1;
+    uVar2 = (ulong)((byte)*param_2 >> 1);
+  }
+  do {
+    while( true ) {
+      p_Var7 = p_Var6;
+      _Var3 = p_Var7[0x20];
+      uVar1 = (ulong)((byte)_Var3 >> 1);
+      if (((byte)_Var3 & 1) != 0) {
+        uVar1 = *(ulong *)(p_Var7 + 0x28);
+      }
+      __n = uVar1;
+      if (uVar2 <= uVar1) {
+        __n = uVar2;
+      }
+      if (__n == 0) break;
+      __s1_00 = *(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                  **)(p_Var7 + 0x30);
+      p_Var6 = __s1_00;
+      if (((byte)_Var3 & 1) == 0) {
+        p_Var6 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1,p_Var6,__n);
+      if (iVar4 == 0) break;
+      if (iVar4 < 0) goto LAB_00119294;
+LAB_001192ac:
+      if (((byte)_Var3 & 1) == 0) {
+        __s1_00 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1_00,__s1,__n);
+      if (iVar4 == 0) goto LAB_001192cc;
+      if (-1 < iVar4) goto LAB_001192e8;
+LAB_001192d4:
+      p_Var5 = p_Var7 + 8;
+      p_Var6 = *(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                 **)p_Var5;
+      if (*(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+            **)p_Var5 ==
+          (__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+           *)0x0) {
+LAB_001192e8:
+        *param_1 = (__tree_end_node *)p_Var7;
+        return (__tree_node_base **)p_Var5;
+      }
+    }
+    if (uVar1 <= uVar2) {
+      if (__n != 0) {
+        __s1_00 = *(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                    **)(p_Var7 + 0x30);
+        goto LAB_001192ac;
+      }
+LAB_001192cc:
+      if (uVar2 <= uVar1) goto LAB_001192e8;
+      goto LAB_001192d4;
+    }
+LAB_00119294:
+    p_Var5 = p_Var7;
+    p_Var6 = *(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+               **)p_Var7;
+    if (*(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+          **)p_Var7 ==
+        (__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+         *)0x0) {
+      *param_1 = (__tree_end_node *)p_Var7;
+      return (__tree_node_base **)p_Var7;
+    }
+  } while( true );
+}
+
+
+// ==== 00119320  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::string, unsigned long>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, unsigned long>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, unsigned long> >
+   >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+::__insert_node_at(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 00119374  destroy  size=80
+
+/* std::__tree<std::__value_type<std::string, unsigned long>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, unsigned long>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, unsigned long> >
+   >::destroy(std::__tree_node<std::__value_type<std::string, unsigned long>, void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+::destroy(__tree<std::__value_type<std::string,unsigned_long>,std::__map_value_compare<std::string,std::__value_type<std::string,unsigned_long>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,unsigned_long>>>
+          *this,__tree_node *param_1)
+
+{
+  if (param_1 != (__tree_node *)0x0) {
+    destroy(this,*(__tree_node **)param_1);
+    destroy(this,*(__tree_node **)(param_1 + 8));
+    if (((byte)param_1[0x20] & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x30));
+    }
+    operator_delete(param_1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 001193c4  ~sp  size=32
+
+/* android::sp<ThermalCallback>::~sp() */
+
+void __thiscall android::sp<ThermalCallback>::~sp(sp<ThermalCallback> *this)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+    return;
+  }
+  return;
+}
+
+
+// ==== 001193e4  ~sp  size=32
+
+/* android::sp<android::hardware::thermal::V2_0::IThermal>::~sp() */
+
+void __thiscall
+android::sp<android::hardware::thermal::V2_0::IThermal>::~sp
+          (sp<android::hardware::thermal::V2_0::IThermal> *this)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+    return;
+  }
+  return;
+}
+
+
+// ==== 00119404  name  size=12
+
+/* PerfStream::ThermalStats::name() */
+
+char * PerfStream::ThermalStats::name(void)
+
+{
+  return "ThermalStats";
+}
+
+
+// ==== 00119410  sampleRate  size=12
+
+/* PerfStream::ThermalStats::sampleRate() */
+
+undefined1  [16] PerfStream::ThermalStats::sampleRate(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 1;
+  auVar1._0_8_ = 10000;
+  return auVar1;
+}
+
+
+// ==== 0011941c  acquireResources  size=732
+
+/* PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&) */
+
+undefined4 PerfStream::ThermalStats::acquireResources(long param_1,__value_func *param_2)
+
+{
+  undefined *puVar1;
+  void *pvVar2;
+  long lVar3;
+  long *plVar4;
+  undefined8 uVar5;
+  ThermalCallback *pTVar6;
+  code *pcVar7;
+  undefined4 uVar8;
+  long *local_108 [2];
+  void *local_f8;
+  ulong local_f0 [2];
+  void *local_e0;
+  undefined1 local_d0;
+  int local_c8;
+  undefined4 uStack_c4;
+  hidl_string ahStack_c0 [16];
+  undefined **local_b0;
+  int *piStack_a8;
+  undefined ***local_90;
+  __value_func<void()> a_Stack_80 [32];
+  __value_func<void()> *local_60;
+  long local_48;
+  
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  uVar5 = PerfStream::ClockReader::getSteadyTime();
+  *(undefined8 *)(param_1 + 0xa8) = uVar5;
+  if (DAT_00120ff8 == (long *)0x0) {
+    local_f0[1] = 0;
+    local_e0 = (void *)0x0;
+    local_f0[0] = 0x746c75616665640e;
+    android::hardware::thermal::V2_0::IThermal::getService((string *)local_f0,false);
+    android::sp<android::hardware::thermal::V2_0::IThermal>::operator=
+              ((sp<android::hardware::thermal::V2_0::IThermal> *)&DAT_00120ff8,(sp *)&local_c8);
+    plVar4 = (long *)CONCAT44(uStack_c4,local_c8);
+    if (plVar4 != (long *)0x0) {
+      android::RefBase::decStrong((void *)((long)plVar4 + *(long *)(*plVar4 + -0x18)));
+    }
+    if ((local_f0[0] & 1) != 0) {
+      operator_delete(local_e0);
+    }
+    if (DAT_00120ff8 == (long *)0x0) {
+      xrlogger::Log(3,"PerfStream","Data provider unable to connect to thermal HAL");
+      uVar8 = 0;
+      goto LAB_00119688;
+    }
+  }
+  pTVar6 = (ThermalCallback *)operator_new(0x50);
+  std::__function::__value_func<void()>::__value_func(a_Stack_80,param_2);
+  android::RefBase::RefBase((RefBase *)(pTVar6 + 0x40));
+  puVar1 = PTR_vtable_0011f8c0 + 0xc0;
+  *(undefined **)pTVar6 = PTR_vtable_0011f8c0 + 0x18;
+  *(undefined **)(pTVar6 + 0x40) = puVar1;
+  std::__function::__value_func<void()>::__value_func
+            ((__value_func<void()> *)(pTVar6 + 0x10),(__value_func *)a_Stack_80);
+  android::sp<ThermalCallback>::operator=((sp<ThermalCallback> *)&DAT_00120ff0,pTVar6);
+  if (a_Stack_80 == local_60) {
+    pcVar7 = *(code **)(*(long *)local_60 + 0x20);
+LAB_00119558:
+    (*pcVar7)();
+  }
+  else if (local_60 != (__value_func<void()> *)0x0) {
+    pcVar7 = *(code **)(*(long *)local_60 + 0x28);
+    goto LAB_00119558;
+  }
+  android::hardware::hidl_string::hidl_string(ahStack_c0);
+  plVar4 = DAT_00120ff8;
+  local_108[0] = DAT_00120ff0;
+  if (DAT_00120ff0 != (long *)0x0) {
+    android::RefBase::incStrong((void *)((long)DAT_00120ff0 + *(long *)(*DAT_00120ff0 + -0x18)));
+  }
+  local_b0 = &PTR____base_0011f070;
+  piStack_a8 = &local_c8;
+  local_90 = &local_b0;
+  (**(code **)(*plVar4 + 0x90))(local_f0,plVar4,local_108,0,0,&local_b0);
+  if (&local_b0 == local_90) {
+    pcVar7 = (code *)(*local_90)[4];
+LAB_001195f0:
+    (*pcVar7)();
+  }
+  else if (local_90 != (undefined ***)0x0) {
+    pcVar7 = (code *)(*local_90)[5];
+    goto LAB_001195f0;
+  }
+  if (local_108[0] != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)local_108[0] + *(long *)(*local_108[0] + -0x18)));
+  }
+  local_d0 = 1;
+  if (((int)local_f0[0] == 0) && (local_c8 == 0)) {
+    uVar8 = 1;
+    xrlogger::Log(1,"PerfStream",
+                  "PerfStream successfully registered for thermal throttling notifications");
+  }
+  else {
+    android::hardware::Status::description();
+    pvVar2 = (void *)((ulong)local_108 | 1);
+    if (((ulong)local_108[0] & 1) != 0) {
+      pvVar2 = local_f8;
+    }
+    xrlogger::Log(3,"PerfStream",
+                  "registerThermalCallback failed unable to pushNotifications, status: %s",pvVar2);
+    if (((ulong)local_108[0] & 1) != 0) {
+      operator_delete(local_f8);
+    }
+    uVar8 = 0;
+  }
+  android::hardware::details::return_status::~return_status((return_status *)local_f0);
+  android::hardware::hidl_string::~hidl_string(ahStack_c0);
+LAB_00119688:
+  if (*(long *)(lVar3 + 0x28) == local_48) {
+    return uVar8;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 001196f8  operator=  size=100
+
+/* android::sp<android::hardware::thermal::V2_0::IThermal>::TEMPNAMEPLACEHOLDERVALUE(android::sp<android::hardware::thermal::V2_0::IThermal>&&)
+    */
+
+sp<android::hardware::thermal::V2_0::IThermal> * __thiscall
+android::sp<android::hardware::thermal::V2_0::IThermal>::operator=
+          (sp<android::hardware::thermal::V2_0::IThermal> *this,sp *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+  }
+  if (plVar1 != *(long **)this) {
+    android::sp_report_race();
+  }
+  *(undefined8 *)this = *(undefined8 *)param_1;
+  *(undefined8 *)param_1 = 0;
+  return this;
+}
+
+
+// ==== 0011975c  operator=  size=116
+
+/* android::sp<ThermalCallback>::TEMPNAMEPLACEHOLDERVALUE(ThermalCallback*) */
+
+sp<ThermalCallback> * __thiscall
+android::sp<ThermalCallback>::operator=(sp<ThermalCallback> *this,ThermalCallback *param_1)
+
+{
+  long *plVar1;
+  
+  plVar1 = *(long **)this;
+  if (param_1 != (ThermalCallback *)0x0) {
+    android::RefBase::incStrong(param_1 + *(long *)(*(long *)param_1 + -0x18));
+  }
+  if (plVar1 != (long *)0x0) {
+    android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
+  }
+  if (plVar1 != *(long **)this) {
+    android::sp_report_race();
+  }
+  *(ThermalCallback **)this = param_1;
+  return this;
+}
+
+
+// ==== 001197d0  sampleHAL  size=560
+
+/* PerfStream::ThermalStats::sampleHAL() */
+
+void __thiscall PerfStream::ThermalStats::sampleHAL(ThermalStats *this)
+
+{
+  long lVar1;
+  char *pcVar2;
+  void *pvVar3;
+  code *pcVar4;
+  return_status local_f0 [16];
+  void *local_e0;
+  int local_c8 [8];
+  undefined1 local_a8;
+  undefined **local_a0;
+  ThermalStats *pTStack_98;
+  undefined ***local_80;
+  undefined **local_70;
+  ThermalStats *pTStack_68;
+  undefined ***local_50;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  if (DAT_00120ff8 == (long *)0x0) {
+    xrlogger::Log(3,"PerfStream","thermal HAL connection failed to initialize.");
+    goto LAB_001199d8;
+  }
+  local_70 = &PTR____base_0011f0b8;
+  pTStack_68 = this;
+  local_50 = &local_70;
+  (**(code **)(*DAT_00120ff8 + 0x80))(local_c8,DAT_00120ff8,0,0xffffffff,&local_70);
+  if (&local_70 == local_50) {
+    pcVar4 = (code *)(*local_50)[4];
+LAB_00119874:
+    (*pcVar4)();
+  }
+  else if (local_50 != (undefined ***)0x0) {
+    pcVar4 = (code *)(*local_50)[5];
+    goto LAB_00119874;
+  }
+  local_a8 = 1;
+  if (local_c8[0] == 0) {
+    local_a0 = &PTR____base_0011f100;
+    pTStack_98 = this;
+    local_80 = &local_a0;
+    (**(code **)(*DAT_00120ff8 + 0xa0))(local_f0,DAT_00120ff8,0,2,&local_a0);
+    android::hardware::details::return_status::operator=((return_status *)local_c8,local_f0);
+    android::hardware::details::return_status::~return_status(local_f0);
+    if (&local_a0 == local_80) {
+      pcVar4 = (code *)(*local_80)[4];
+LAB_0011992c:
+      (*pcVar4)();
+    }
+    else if (local_80 != (undefined ***)0x0) {
+      pcVar4 = (code *)(*local_80)[5];
+      goto LAB_0011992c;
+    }
+    local_a8 = 1;
+    if (local_c8[0] != 0) {
+      android::hardware::Status::description();
+      pvVar3 = (void *)((ulong)local_f0 | 1);
+      if (((byte)local_f0[0] & 1) != 0) {
+        pvVar3 = local_e0;
+      }
+      pcVar2 = "ThermalHAL getCurrentCoolingDevices call failed: %s";
+      goto LAB_00119974;
+    }
+    if (*(int *)(this + 0xa0) < 300) {
+      *(int *)(this + 0xa0) = *(int *)(this + 0xa0) + 1;
+    }
+    *(int *)(this + 0xa4) = (*(int *)(this + 0xa4) + 1) % 300;
+  }
+  else {
+    android::hardware::Status::description();
+    pvVar3 = (void *)((ulong)local_f0 | 1);
+    if (((byte)local_f0[0] & 1) != 0) {
+      pvVar3 = local_e0;
+    }
+    pcVar2 = "ThermalHAL getCurrentTemperatures call failed: %s";
+LAB_00119974:
+    xrlogger::Log(3,"PerfStream",pcVar2,pvVar3);
+    if (((byte)local_f0[0] & 1) != 0) {
+      operator_delete(local_e0);
+    }
+  }
+  android::hardware::details::return_status::~return_status((return_status *)local_c8);
+LAB_001199d8:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00119a00  sample  size=324
+
+/* PerfStream::ThermalStats::sample(PerfStream::ClockReader&) */
+
+void __thiscall PerfStream::ThermalStats::sample(ThermalStats *this,ClockReader *param_1)
+
+{
+  long lVar1;
+  ulong uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  undefined8 *in_x8;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  double dVar8;
+  undefined7 uStack_8f;
+  char cStack_88;
+  undefined7 uStack_87;
+  byte local_60 [16];
+  void *local_50;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  sampleHAL(this);
+  lVar3 = PerfStream::ClockReader::getSteadyTime();
+  dVar8 = (double)(lVar3 - *(long *)(this + 0xa8)) / DAT_0010afb0;
+  if (dVar8 <= 120.0) {
+    *(undefined1 *)in_x8 = 0;
+    *(undefined1 *)(in_x8 + 6) = 0;
+  }
+  else {
+    uVar4 = PerfStream::ClockReader::getSteadyTime();
+    *(undefined8 *)(this + 0xa8) = uVar4;
+    uStack_87 = (undefined7)s_ThermalHeartbeat_0010b632._8_8_;
+    uVar2 = (ulong)s_ThermalHeartbeat_0010b632._8_8_ >> 0x38;
+    uStack_8f = (undefined7)s_ThermalHeartbeat_0010b632._0_8_;
+    cStack_88 = SUB81(s_ThermalHeartbeat_0010b632._0_8_,7);
+    std::to_string(dVar8);
+    puVar5 = (undefined8 *)std::string::append((char *)local_60);
+    uVar4 = puVar5[2];
+    uVar7 = puVar5[1];
+    uVar6 = *puVar5;
+    puVar5[1] = 0;
+    puVar5[2] = 0;
+    *puVar5 = 0;
+    in_x8[2] = uVar2;
+    in_x8[1] = CONCAT71(uStack_87,cStack_88);
+    *in_x8 = CONCAT71(uStack_8f,0x20);
+    in_x8[5] = uVar4;
+    in_x8[4] = uVar7;
+    in_x8[3] = uVar6;
+    *(undefined1 *)(in_x8 + 6) = 1;
+    if ((local_60[0] & 1) != 0) {
+      operator_delete(local_50);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_48) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00119b44  snapshot  size=1608
+
+/* PerfStream::ThermalStats::snapshot(PerfStream::ClockReader&, bool) */
+
+void __thiscall
+PerfStream::ThermalStats::snapshot(ThermalStats *this,ClockReader *param_1,bool param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  long lVar3;
+  float fVar4;
+  undefined8 uVar5;
+  int iVar6;
+  ThermalStats *pTVar7;
+  ThermalStats *pTVar8;
+  long lVar9;
+  ThermalStats *pTVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  piecewise_construct_t *local_b8;
+  byte local_b0 [16];
+  void *local_a0;
+  byte local_98;
+  void *local_88;
+  char local_80;
+  long local_78;
+  
+  lVar3 = tpidr_el0;
+  local_78 = *(long *)(lVar3 + 0x28);
+  if (param_2) {
+    xrlogger::Log(1,"PerfStream","ThermalStats: force sample in snapshot");
+    (**(code **)(*(long *)this + 0x30))(local_b0,this,param_1);
+    if (local_80 != '\0') {
+      if ((local_98 & 1) != 0) {
+        operator_delete(local_88);
+      }
+      if ((local_b0[0] & 1) != 0) {
+        operator_delete(local_a0);
+      }
+    }
+  }
+  iVar6 = *(int *)(this + 0xa0);
+  if (iVar6 == 0) {
+    sampleHAL(this);
+    iVar6 = *(int *)(this + 0xa0);
+    if (iVar6 == 0) {
+      uVar5 = 0;
+      goto LAB_0011a14c;
+    }
+  }
+  if (*(ThermalStats **)(this + 0xb0) != this + 0xb8) {
+    pTVar10 = *(ThermalStats **)(this + 0xb0);
+    while( true ) {
+      fVar11 = *(float *)(pTVar10 + 0x38);
+      local_b8 = (piecewise_construct_t *)(pTVar10 + 0x20);
+      iVar1 = 299;
+      if (*(int *)(this + 0xa4) != 0) {
+        iVar1 = *(int *)(this + 0xa4) + -1;
+      }
+      uVar2 = *(undefined4 *)(pTVar10 + 0x38 + (long)iVar1 * 4);
+      fVar13 = fVar11;
+      fVar14 = fVar11;
+      if (1 < iVar6) {
+        lVar9 = (long)iVar6 + -1;
+        pTVar7 = pTVar10 + 0x3c;
+        do {
+          fVar12 = *(float *)pTVar7;
+          fVar11 = fVar12 + fVar11;
+          fVar4 = fVar12;
+          if (fVar12 <= fVar14) {
+            fVar4 = fVar14;
+          }
+          fVar14 = fVar4;
+          if (fVar13 <= fVar12) {
+            fVar12 = fVar13;
+          }
+          fVar13 = fVar12;
+          lVar9 = lVar9 + -1;
+          pTVar7 = pTVar7 + 4;
+        } while (lVar9 != 0);
+      }
+      lVar9 = std::
+              __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+              ::
+              __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+                        ((string *)(this + 0x10),local_b8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8)
+      ;
+      *(undefined4 *)(lVar9 + 0x38) = uVar2;
+      *(float *)(lVar9 + 0x3c) = fVar14;
+      *(float *)(lVar9 + 0x40) = fVar13;
+      *(float *)(lVar9 + 0x44) = fVar11 / (float)iVar6;
+      pTVar7 = *(ThermalStats **)(pTVar10 + 8);
+      if (*(ThermalStats **)(pTVar10 + 8) == (ThermalStats *)0x0) {
+        pTVar7 = pTVar10 + 0x10;
+        pTVar8 = *(ThermalStats **)pTVar7;
+        if (*(ThermalStats **)pTVar8 != pTVar10) {
+          do {
+            lVar9 = *(long *)pTVar7;
+            pTVar7 = (ThermalStats *)(lVar9 + 0x10);
+            pTVar8 = *(ThermalStats **)pTVar7;
+          } while (*(long *)pTVar8 != lVar9);
+        }
+      }
+      else {
+        do {
+          pTVar8 = pTVar7;
+          pTVar7 = *(ThermalStats **)pTVar8;
+        } while (*(ThermalStats **)pTVar8 != (ThermalStats *)0x0);
+      }
+      if (pTVar8 == this + 0xb8) break;
+      iVar6 = *(int *)(this + 0xa0);
+      pTVar10 = pTVar8;
+    }
+  }
+  if (*(ThermalStats **)(this + 200) != this + 0xd0) {
+    pTVar10 = *(ThermalStats **)(this + 200);
+    do {
+      fVar11 = *(float *)(pTVar10 + 0x38);
+      iVar1 = *(int *)(this + 0xa0);
+      local_b8 = (piecewise_construct_t *)(pTVar10 + 0x20);
+      iVar6 = 299;
+      if (*(int *)(this + 0xa4) != 0) {
+        iVar6 = *(int *)(this + 0xa4) + -1;
+      }
+      uVar2 = *(undefined4 *)(pTVar10 + 0x38 + (long)iVar6 * 4);
+      fVar13 = fVar11;
+      fVar14 = fVar11;
+      if (1 < iVar1) {
+        lVar9 = (long)iVar1 + -1;
+        pTVar7 = pTVar10 + 0x3c;
+        do {
+          fVar12 = *(float *)pTVar7;
+          fVar11 = fVar12 + fVar11;
+          fVar4 = fVar12;
+          if (fVar12 <= fVar14) {
+            fVar4 = fVar14;
+          }
+          fVar14 = fVar4;
+          if (fVar13 <= fVar12) {
+            fVar12 = fVar13;
+          }
+          fVar13 = fVar12;
+          lVar9 = lVar9 + -1;
+          pTVar7 = pTVar7 + 4;
+        } while (lVar9 != 0);
+      }
+      lVar9 = std::
+              __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+              ::
+              __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+                        ((string *)(this + 0x28),local_b8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8)
+      ;
+      *(undefined4 *)(lVar9 + 0x38) = uVar2;
+      *(float *)(lVar9 + 0x3c) = fVar14;
+      *(float *)(lVar9 + 0x40) = fVar13;
+      *(float *)(lVar9 + 0x44) = fVar11 / (float)iVar1;
+      pTVar7 = *(ThermalStats **)(pTVar10 + 8);
+      if (*(ThermalStats **)(pTVar10 + 8) == (ThermalStats *)0x0) {
+        pTVar7 = pTVar10 + 0x10;
+        pTVar8 = *(ThermalStats **)pTVar7;
+        if (*(ThermalStats **)pTVar8 != pTVar10) {
+          do {
+            lVar9 = *(long *)pTVar7;
+            pTVar7 = (ThermalStats *)(lVar9 + 0x10);
+            pTVar8 = *(ThermalStats **)pTVar7;
+          } while (*(long *)pTVar8 != lVar9);
+        }
+      }
+      else {
+        do {
+          pTVar8 = pTVar7;
+          pTVar7 = *(ThermalStats **)pTVar8;
+        } while (*(ThermalStats **)pTVar8 != (ThermalStats *)0x0);
+      }
+      pTVar10 = pTVar8;
+    } while (pTVar8 != this + 0xd0);
+  }
+  if (*(ThermalStats **)(this + 0xe0) != this + 0xe8) {
+    pTVar10 = *(ThermalStats **)(this + 0xe0);
+    do {
+      fVar11 = *(float *)(pTVar10 + 0x38);
+      iVar1 = *(int *)(this + 0xa0);
+      local_b8 = (piecewise_construct_t *)(pTVar10 + 0x20);
+      iVar6 = 299;
+      if (*(int *)(this + 0xa4) != 0) {
+        iVar6 = *(int *)(this + 0xa4) + -1;
+      }
+      uVar2 = *(undefined4 *)(pTVar10 + 0x38 + (long)iVar6 * 4);
+      fVar13 = fVar11;
+      fVar14 = fVar11;
+      if (1 < iVar1) {
+        lVar9 = (long)iVar1 + -1;
+        pTVar7 = pTVar10 + 0x3c;
+        do {
+          fVar12 = *(float *)pTVar7;
+          fVar11 = fVar12 + fVar11;
+          fVar4 = fVar12;
+          if (fVar12 <= fVar14) {
+            fVar4 = fVar14;
+          }
+          fVar14 = fVar4;
+          if (fVar13 <= fVar12) {
+            fVar12 = fVar13;
+          }
+          fVar13 = fVar12;
+          lVar9 = lVar9 + -1;
+          pTVar7 = pTVar7 + 4;
+        } while (lVar9 != 0);
+      }
+      lVar9 = std::
+              __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+              ::
+              __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+                        ((string *)(this + 0x40),local_b8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8)
+      ;
+      *(undefined4 *)(lVar9 + 0x38) = uVar2;
+      *(float *)(lVar9 + 0x3c) = fVar14;
+      *(float *)(lVar9 + 0x40) = fVar13;
+      *(float *)(lVar9 + 0x44) = fVar11 / (float)iVar1;
+      pTVar7 = *(ThermalStats **)(pTVar10 + 8);
+      if (*(ThermalStats **)(pTVar10 + 8) == (ThermalStats *)0x0) {
+        pTVar7 = pTVar10 + 0x10;
+        pTVar8 = *(ThermalStats **)pTVar7;
+        if (*(ThermalStats **)pTVar8 != pTVar10) {
+          do {
+            lVar9 = *(long *)pTVar7;
+            pTVar7 = (ThermalStats *)(lVar9 + 0x10);
+            pTVar8 = *(ThermalStats **)pTVar7;
+          } while (*(long *)pTVar8 != lVar9);
+        }
+      }
+      else {
+        do {
+          pTVar8 = pTVar7;
+          pTVar7 = *(ThermalStats **)pTVar8;
+        } while (*(ThermalStats **)pTVar8 != (ThermalStats *)0x0);
+      }
+      pTVar10 = pTVar8;
+    } while (pTVar8 != this + 0xe8);
+  }
+  if (*(ThermalStats **)(this + 0xf8) != this + 0x100) {
+    pTVar10 = *(ThermalStats **)(this + 0xf8);
+    do {
+      fVar11 = *(float *)(pTVar10 + 0x38);
+      iVar1 = *(int *)(this + 0xa0);
+      local_b8 = (piecewise_construct_t *)(pTVar10 + 0x20);
+      iVar6 = 299;
+      if (*(int *)(this + 0xa4) != 0) {
+        iVar6 = *(int *)(this + 0xa4) + -1;
+      }
+      uVar2 = *(undefined4 *)(pTVar10 + 0x38 + (long)iVar6 * 4);
+      fVar13 = fVar11;
+      fVar14 = fVar11;
+      if (1 < iVar1) {
+        lVar9 = (long)iVar1 + -1;
+        pTVar7 = pTVar10 + 0x3c;
+        do {
+          fVar12 = *(float *)pTVar7;
+          fVar11 = fVar12 + fVar11;
+          fVar4 = fVar12;
+          if (fVar12 <= fVar14) {
+            fVar4 = fVar14;
+          }
+          fVar14 = fVar4;
+          if (fVar13 <= fVar12) {
+            fVar12 = fVar13;
+          }
+          fVar13 = fVar12;
+          lVar9 = lVar9 + -1;
+          pTVar7 = pTVar7 + 4;
+        } while (lVar9 != 0);
+      }
+      lVar9 = std::
+              __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+              ::
+              __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+                        ((string *)(this + 0x58),local_b8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8)
+      ;
+      *(undefined4 *)(lVar9 + 0x38) = uVar2;
+      *(float *)(lVar9 + 0x3c) = fVar14;
+      *(float *)(lVar9 + 0x40) = fVar13;
+      *(float *)(lVar9 + 0x44) = fVar11 / (float)iVar1;
+      pTVar7 = *(ThermalStats **)(pTVar10 + 8);
+      if (*(ThermalStats **)(pTVar10 + 8) == (ThermalStats *)0x0) {
+        pTVar7 = pTVar10 + 0x10;
+        pTVar8 = *(ThermalStats **)pTVar7;
+        if (*(ThermalStats **)pTVar8 != pTVar10) {
+          do {
+            lVar9 = *(long *)pTVar7;
+            pTVar7 = (ThermalStats *)(lVar9 + 0x10);
+            pTVar8 = *(ThermalStats **)pTVar7;
+          } while (*(long *)pTVar8 != lVar9);
+        }
+      }
+      else {
+        do {
+          pTVar8 = pTVar7;
+          pTVar7 = *(ThermalStats **)pTVar8;
+        } while (*(ThermalStats **)pTVar8 != (ThermalStats *)0x0);
+      }
+      pTVar10 = pTVar8;
+    } while (pTVar8 != this + 0x100);
+  }
+  if (*(ThermalStats **)(this + 0x110) != this + 0x118) {
+    pTVar10 = *(ThermalStats **)(this + 0x110);
+    do {
+      fVar11 = *(float *)(pTVar10 + 0x38);
+      iVar1 = *(int *)(this + 0xa0);
+      local_b8 = (piecewise_construct_t *)(pTVar10 + 0x20);
+      iVar6 = 299;
+      if (*(int *)(this + 0xa4) != 0) {
+        iVar6 = *(int *)(this + 0xa4) + -1;
+      }
+      uVar2 = *(undefined4 *)(pTVar10 + 0x38 + (long)iVar6 * 4);
+      fVar13 = fVar11;
+      fVar14 = fVar11;
+      if (1 < iVar1) {
+        lVar9 = (long)iVar1 + -1;
+        pTVar7 = pTVar10 + 0x3c;
+        do {
+          fVar12 = *(float *)pTVar7;
+          fVar11 = fVar12 + fVar11;
+          fVar4 = fVar12;
+          if (fVar12 <= fVar14) {
+            fVar4 = fVar14;
+          }
+          fVar14 = fVar4;
+          if (fVar13 <= fVar12) {
+            fVar12 = fVar13;
+          }
+          fVar13 = fVar12;
+          lVar9 = lVar9 + -1;
+          pTVar7 = pTVar7 + 4;
+        } while (lVar9 != 0);
+      }
+      lVar9 = std::
+              __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+              ::
+              __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+                        ((string *)(this + 0x70),local_b8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8)
+      ;
+      *(undefined4 *)(lVar9 + 0x38) = uVar2;
+      *(float *)(lVar9 + 0x3c) = fVar14;
+      *(float *)(lVar9 + 0x40) = fVar13;
+      *(float *)(lVar9 + 0x44) = fVar11 / (float)iVar1;
+      pTVar7 = *(ThermalStats **)(pTVar10 + 8);
+      if (*(ThermalStats **)(pTVar10 + 8) == (ThermalStats *)0x0) {
+        pTVar7 = pTVar10 + 0x10;
+        pTVar8 = *(ThermalStats **)pTVar7;
+        if (*(ThermalStats **)pTVar8 != pTVar10) {
+          do {
+            lVar9 = *(long *)pTVar7;
+            pTVar7 = (ThermalStats *)(lVar9 + 0x10);
+            pTVar8 = *(ThermalStats **)pTVar7;
+          } while (*(long *)pTVar8 != lVar9);
+        }
+      }
+      else {
+        do {
+          pTVar8 = pTVar7;
+          pTVar7 = *(ThermalStats **)pTVar8;
+        } while (*(ThermalStats **)pTVar8 != (ThermalStats *)0x0);
+      }
+      pTVar10 = pTVar8;
+    } while (pTVar8 != this + 0x118);
+  }
+  uVar5 = 1;
+LAB_0011a14c:
+  if (*(long *)(lVar3 + 0x28) == local_78) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(uVar5);
+}
+
+
+// ==== 0011a18c  ~ThermalStats  size=172
+
+/* PerfStream::ThermalStats::~ThermalStats() */
+
+void __thiscall PerfStream::ThermalStats::~ThermalStats(ThermalStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f8c8 + 0x10;
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0x110),*(__tree_node **)(this + 0x118));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xf8),*(__tree_node **)(this + 0x100));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xe0),*(__tree_node **)(this + 0xe8));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 200),*(__tree_node **)(this + 0xd0));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xb0),*(__tree_node **)(this + 0xb8));
+  std::
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  ::destroy((__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+             *)(this + 0x88),*(__tree_node **)(this + 0x90));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x70),*(__tree_node **)(this + 0x78));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x58),*(__tree_node **)(this + 0x60));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x40),*(__tree_node **)(this + 0x48));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x28),*(__tree_node **)(this + 0x30));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x10),*(__tree_node **)(this + 0x18));
+  return;
+}
+
+
+// ==== 0011a238  ~ThermalStats  size=180
+
+/* PerfStream::ThermalStats::~ThermalStats() */
+
+void __thiscall PerfStream::ThermalStats::~ThermalStats(ThermalStats *this)
+
+{
+  *(undefined **)this = PTR_vtable_0011f8c8 + 0x10;
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0x110),*(__tree_node **)(this + 0x118));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xf8),*(__tree_node **)(this + 0x100));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xe0),*(__tree_node **)(this + 0xe8));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 200),*(__tree_node **)(this + 0xd0));
+  std::
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  ::destroy((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             *)(this + 0xb0),*(__tree_node **)(this + 0xb8));
+  std::
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  ::destroy((__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+             *)(this + 0x88),*(__tree_node **)(this + 0x90));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x70),*(__tree_node **)(this + 0x78));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x58),*(__tree_node **)(this + 0x60));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x40),*(__tree_node **)(this + 0x48));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x28),*(__tree_node **)(this + 0x30));
+  std::
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  ::destroy((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             *)(this + 0x10),*(__tree_node **)(this + 0x18));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0011a2ec  ~ThermalCallback  size=104
+
+/* ThermalCallback::~ThermalCallback() */
+
+void __thiscall ThermalCallback::~ThermalCallback(ThermalCallback *this)
+
+{
+  undefined *puVar1;
+  ThermalCallback *pTVar2;
+  code *pcVar3;
+  
+  puVar1 = PTR_vtable_0011f8c0 + 0xc0;
+  *(undefined **)this = PTR_vtable_0011f8c0 + 0x18;
+  *(undefined **)(this + 0x40) = puVar1;
+  pTVar2 = *(ThermalCallback **)(this + 0x30);
+  if (this + 0x10 == pTVar2) {
+    pcVar3 = *(code **)(*(long *)pTVar2 + 0x20);
+  }
+  else {
+    if (pTVar2 == (ThermalCallback *)0x0) goto LAB_0011a344;
+    pcVar3 = *(code **)(*(long *)pTVar2 + 0x28);
+  }
+  (*pcVar3)();
+LAB_0011a344:
+  android::RefBase::~RefBase((RefBase *)(this + 0x40));
+  return;
+}
+
+
+// ==== 0011a354  ~ThermalCallback  size=112
+
+/* ThermalCallback::~ThermalCallback() */
+
+void __thiscall ThermalCallback::~ThermalCallback(ThermalCallback *this)
+
+{
+  undefined *puVar1;
+  ThermalCallback *pTVar2;
+  code *pcVar3;
+  
+  puVar1 = PTR_vtable_0011f8c0 + 0xc0;
+  *(undefined **)this = PTR_vtable_0011f8c0 + 0x18;
+  *(undefined **)(this + 0x40) = puVar1;
+  pTVar2 = *(ThermalCallback **)(this + 0x30);
+  if (this + 0x10 == pTVar2) {
+    pcVar3 = *(code **)(*(long *)pTVar2 + 0x20);
+  }
+  else {
+    if (pTVar2 == (ThermalCallback *)0x0) goto LAB_0011a3ac;
+    pcVar3 = *(code **)(*(long *)pTVar2 + 0x28);
+  }
+  (*pcVar3)();
+LAB_0011a3ac:
+  android::RefBase::~RefBase((RefBase *)(this + 0x40));
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0011a3c4  notifyThrottling  size=212
+
+/* ThermalCallback::notifyThrottling(android::hardware::thermal::V2_0::Temperature const&) */
+
+void ThermalCallback::notifyThrottling(Temperature *param_1)
+
+{
+  long lVar1;
+  long *plVar2;
+  long in_x1;
+  undefined8 *in_x8;
+  byte local_70 [16];
+  void *local_60;
+  byte local_58;
+  char acStack_57 [7];
+  char local_50;
+  char acStack_4f [7];
+  void *local_48;
+  undefined1 local_3c [4];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  local_58 = 0x1e;
+  acStack_4f = (char  [7])s_ThermalThrottle_0010b8bc._8_7_;
+  local_48 = (void *)0x0;
+  acStack_57 = (char  [7])s_ThermalThrottle_0010b8bc._0_7_;
+  local_50 = s_ThermalThrottle_0010b8bc[7];
+  android::hardware::hidl_string::operator_cast_to_string((hidl_string *)(in_x1 + 8));
+  local_3c[0] = 0;
+  plVar2 = *(long **)(param_1 + 0x30);
+  if (plVar2 == (long *)0x0) {
+                    /* WARNING: Subroutine does not return */
+    std::__throw_bad_cast();
+  }
+  (**(code **)(*plVar2 + 0x30))(plVar2,&local_58,local_70,local_3c);
+  if ((local_70[0] & 1) != 0) {
+    operator_delete(local_60);
+  }
+  if ((local_58 & 1) != 0) {
+    operator_delete(local_48);
+  }
+  *(undefined1 *)(in_x8 + 4) = 0;
+  in_x8[1] = 0;
+  *in_x8 = 0;
+  in_x8[3] = 0;
+  in_x8[2] = 0;
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011a498  ~ThermalCallback  size=112
+
+/* virtual thunk to ThermalCallback::~ThermalCallback() */
+
+void __thiscall ThermalCallback::~ThermalCallback(ThermalCallback *this)
+
+{
+  undefined *puVar1;
+  ThermalCallback *pTVar2;
+  ThermalCallback *pTVar3;
+  code *pcVar4;
+  
+  pTVar2 = this + *(long *)(*(long *)this + -0x18);
+  puVar1 = PTR_vtable_0011f8c0 + 0xc0;
+  *(undefined **)pTVar2 = PTR_vtable_0011f8c0 + 0x18;
+  *(undefined **)(pTVar2 + 0x40) = puVar1;
+  pTVar3 = *(ThermalCallback **)(pTVar2 + 0x30);
+  if (pTVar2 + 0x10 == pTVar3) {
+    pcVar4 = *(code **)(*(long *)pTVar3 + 0x20);
+  }
+  else {
+    if (pTVar3 == (ThermalCallback *)0x0) goto LAB_0011a4f8;
+    pcVar4 = *(code **)(*(long *)pTVar3 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0011a4f8:
+  android::RefBase::~RefBase((RefBase *)(pTVar2 + 0x40));
+  return;
+}
+
+
+// ==== 0011a508  ~ThermalCallback  size=120
+
+/* virtual thunk to ThermalCallback::~ThermalCallback() */
+
+void __thiscall ThermalCallback::~ThermalCallback(ThermalCallback *this)
+
+{
+  undefined *puVar1;
+  ThermalCallback *pTVar2;
+  ThermalCallback *pTVar3;
+  code *pcVar4;
+  
+  pTVar2 = this + *(long *)(*(long *)this + -0x18);
+  puVar1 = PTR_vtable_0011f8c0 + 0xc0;
+  *(undefined **)pTVar2 = PTR_vtable_0011f8c0 + 0x18;
+  *(undefined **)(pTVar2 + 0x40) = puVar1;
+  pTVar3 = *(ThermalCallback **)(pTVar2 + 0x30);
+  if (pTVar2 + 0x10 == pTVar3) {
+    pcVar4 = *(code **)(*(long *)pTVar3 + 0x20);
+  }
+  else {
+    if (pTVar3 == (ThermalCallback *)0x0) goto LAB_0011a568;
+    pcVar4 = *(code **)(*(long *)pTVar3 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0011a568:
+  android::RefBase::~RefBase((RefBase *)(pTVar2 + 0x40));
+  operator_delete(pTVar2);
+  return;
+}
+
+
+// ==== 0011a580  destroy  size=80
+
+/* std::__tree<std::__value_type<std::string, std::array<float, 300ul> >,
+   std::__map_value_compare<std::string, std::__value_type<std::string, std::array<float, 300ul> >,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, std::array<float,
+   300ul> > > >::destroy(std::__tree_node<std::__value_type<std::string, std::array<float, 300ul> >,
+   void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+::destroy(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+          *this,__tree_node *param_1)
+
+{
+  if (param_1 != (__tree_node *)0x0) {
+    destroy(this,*(__tree_node **)param_1);
+    destroy(this,*(__tree_node **)(param_1 + 8));
+    if (((byte)param_1[0x20] & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x30));
+    }
+    operator_delete(param_1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011a5d0  destroy  size=80
+
+/* std::__tree<std::__value_type<std::string, int>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, int>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, int> >
+   >::destroy(std::__tree_node<std::__value_type<std::string, int>, void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+::destroy(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+          *this,__tree_node *param_1)
+
+{
+  if (param_1 != (__tree_node *)0x0) {
+    destroy(this,*(__tree_node **)param_1);
+    destroy(this,*(__tree_node **)(param_1 + 8));
+    if (((byte)param_1[0x20] & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x30));
+    }
+    operator_delete(param_1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011a620  destroy  size=80
+
+/* std::__tree<std::__value_type<std::string, PerfStream::SampledData>,
+   std::__map_value_compare<std::string, std::__value_type<std::string, PerfStream::SampledData>,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string,
+   PerfStream::SampledData> > >::destroy(std::__tree_node<std::__value_type<std::string,
+   PerfStream::SampledData>, void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+::destroy(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+          *this,__tree_node *param_1)
+
+{
+  if (param_1 != (__tree_node *)0x0) {
+    destroy(this,*(__tree_node **)param_1);
+    destroy(this,*(__tree_node **)(param_1 + 8));
+    if (((byte)param_1[0x20] & 1) != 0) {
+      operator_delete(*(void **)(param_1 + 0x30));
+    }
+    operator_delete(param_1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011a670  __clone  size=56
+
+/* std::__function::__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0>, void (android::hardware::thermal::V1_0::ThermalStatus
+   const&)>::__clone() const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+::__clone(__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011f070;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011a6a8  __clone  size=24
+
+/* std::__function::__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0>, void (android::hardware::thermal::V1_0::ThermalStatus
+   const&)>::__clone(std::__function::__base<void (android::hardware::thermal::V1_0::ThermalStatus
+   const&)>*) const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+::__clone(__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011f070;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011a6c0  operator()  size=128
+
+/* std::__function::__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0,
+   std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,
+   PerfStream::ClockReader&)::$_0>, void (android::hardware::thermal::V1_0::ThermalStatus
+   const&)>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::thermal::V1_0::ThermalStatus const&) */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::$_0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+::operator()(__func<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0,std::allocator<PerfStream::ThermalStats::acquireResources(PerfStream::NotificationRouter,PerfStream::ClockReader&)::__0>,void(android::hardware::thermal::V1_0::ThermalStatus_const&)>
+             *this,ThermalStatus *param_1)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+  undefined4 *puVar3;
+  hidl_string ahStack_48 [16];
+  long local_38;
+  
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  uVar1 = *(undefined4 *)param_1;
+  android::hardware::hidl_string::hidl_string(ahStack_48,(hidl_string *)(param_1 + 8));
+  puVar3 = *(undefined4 **)(this + 8);
+  *puVar3 = uVar1;
+  android::hardware::hidl_string::operator=((hidl_string *)(puVar3 + 2),ahStack_48);
+  android::hardware::hidl_string::~hidl_string(ahStack_48);
+  if (*(long *)(lVar2 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011a740  __clone  size=56
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_1,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature> const&)>::__clone()
+   const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_1,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+::__clone(__func<PerfStream::ThermalStats::sampleHAL()::__1,std::allocator<PerfStream::ThermalStats::sampleHAL()::__1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011f0b8;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011a778  __clone  size=24
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_1,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>
+   const&)>::__clone(std::__function::__base<void (android::hardware::thermal::V1_0::ThermalStatus
+   const&, android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature> const&)>*)
+   const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_1,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+::__clone(__func<PerfStream::ThermalStats::sampleHAL()::__1,std::allocator<PerfStream::ThermalStats::sampleHAL()::__1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011f0b8;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011a790  operator()  size=580
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_1,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>
+   const&)>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature> const&) */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_1,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+::operator()(__func<PerfStream::ThermalStats::sampleHAL()::__1,std::allocator<PerfStream::ThermalStats::sampleHAL()::__1>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>const&)>
+             *this,ThermalStatus *param_1,hidl_vec *param_2)
+
+{
+  undefined4 *puVar1;
+  long lVar2;
+  undefined4 uVar3;
+  string *psVar4;
+  long lVar5;
+  long lVar6;
+  undefined4 *puVar7;
+  undefined8 uVar8;
+  piecewise_construct_t local_d8 [16];
+  void *local_c8;
+  piecewise_construct_t *local_b8;
+  undefined4 *local_b0;
+  ulong local_a8;
+  int local_a0;
+  hidl_string ahStack_98 [16];
+  undefined4 local_88;
+  hidl_string ahStack_80 [16];
+  undefined8 local_70;
+  long local_68;
+  
+  lVar2 = tpidr_el0;
+  local_68 = *(long *)(lVar2 + 0x28);
+  local_a0 = *(int *)param_1;
+  android::hardware::hidl_string::hidl_string(ahStack_98,(hidl_string *)(param_1 + 8));
+  local_b0 = (undefined4 *)0x0;
+  local_a8 = 0x100000000;
+  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
+            ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_b0,param_2);
+  if (local_a0 == 0) {
+    if ((int)local_a8 != 0) {
+      lVar6 = *(long *)(this + 8);
+      puVar1 = local_b0 + (local_a8 & 0xffffffff) * 8;
+      puVar7 = local_b0;
+      do {
+        local_88 = *puVar7;
+        android::hardware::hidl_string::hidl_string(ahStack_80,(hidl_string *)(puVar7 + 2));
+        uVar8 = *(undefined8 *)(puVar7 + 6);
+        local_70 = uVar8;
+        switch(local_88) {
+        case 0:
+          android::hardware::hidl_string::operator_cast_to_string(ahStack_80);
+          psVar4 = (string *)(lVar6 + 200);
+          break;
+        case 1:
+          android::hardware::hidl_string::operator_cast_to_string(ahStack_80);
+          psVar4 = (string *)(lVar6 + 0xe0);
+          break;
+        case 2:
+          android::hardware::hidl_string::operator_cast_to_string(ahStack_80);
+          psVar4 = (string *)(lVar6 + 0xb0);
+          break;
+        case 3:
+          android::hardware::hidl_string::operator_cast_to_string(ahStack_80);
+          psVar4 = (string *)(lVar6 + 0xf8);
+          break;
+        default:
+          goto switchD_0011a8a4_default;
+        }
+        local_b8 = local_d8;
+        lVar5 = __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                ::
+                __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                          (psVar4,local_d8,(tuple *)&DAT_0010bd61,(tuple *)&local_b8);
+        *(int *)(lVar5 + (long)*(int *)(lVar6 + 0xa4) * 4 + 0x38) = (int)uVar8;
+        if (((byte)local_d8[0] & 1) != 0) {
+          operator_delete(local_c8);
+        }
+switchD_0011a8a4_default:
+        uVar3 = local_70._4_4_;
+        android::hardware::hidl_string::operator_cast_to_string(ahStack_80);
+        local_b8 = local_d8;
+        lVar5 = __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                ::
+                __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                          ((string *)(lVar6 + 0x88),local_d8,(tuple *)&DAT_0010bd61,
+                           (tuple *)&local_b8);
+        *(undefined4 *)(lVar5 + 0x38) = uVar3;
+        if (((byte)local_d8[0] & 1) != 0) {
+          operator_delete(local_c8);
+        }
+        android::hardware::hidl_string::~hidl_string(ahStack_80);
+        puVar7 = puVar7 + 8;
+      } while (puVar7 != puVar1);
+    }
+  }
+  else {
+    xrlogger::Log(3,"PerfStream","Temps were not successfully read from the thermal HAL");
+  }
+  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
+            ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_b0);
+  android::hardware::hidl_string::~hidl_string(ahStack_98);
+  if (*(long *)(lVar2 + 0x28) != local_68) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0011a9d4  ~hidl_vec  size=100
+
+/* android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec() */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if ((this[0xc] != (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>)0x0) &&
+     (lVar1 = *(long *)this, lVar1 != 0)) {
+    lVar2 = *(long *)(lVar1 + -8);
+    if (lVar2 != 0) {
+      lVar2 = lVar2 << 5;
+      do {
+        android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar1 + -0x18 + lVar2));
+        lVar2 = lVar2 + -0x20;
+      } while (lVar2 != 0);
+    }
+    operator_delete__((long *)(lVar1 + -8));
+  }
+  *(undefined8 *)this = 0;
+  return;
+}
+
+
+// ==== 0011aa38  __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>  size=204
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::string, std::array<float, 300ul> >,
+   std::__tree_node<std::__value_type<std::string, std::array<float, 300ul> >, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::string, std::array<float, 300ul> >,
+   std::__map_value_compare<std::string, std::__value_type<std::string, std::array<float, 300ul> >,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, std::array<float,
+   300ul> > > >::__emplace_unique_key_args<std::string, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>, std::tuple<> >(std::string const&, std::piecewise_construct_t const&,
+   std::tuple<std::string&&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+::
+__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+          (string *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  __tree_node_base *p_Var6;
+  undefined8 uVar7;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::string>
+                      ((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                        *)param_1,&local_50,(string *)param_2);
+  p_Var6 = *pp_Var3;
+  bVar1 = p_Var6 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var6 = (__tree_node_base *)operator_new(0x4e8);
+    puVar4 = *(undefined8 **)param_4;
+    uVar7 = *puVar4;
+    uVar5 = puVar4[2];
+    *(undefined8 *)(p_Var6 + 0x28) = puVar4[1];
+    *(undefined8 *)(p_Var6 + 0x20) = uVar7;
+    *(undefined8 *)(p_Var6 + 0x30) = uVar5;
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = 0;
+    memset(p_Var6 + 0x38,0,0x4b0);
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                                *)param_1,local_50,pp_Var3,p_Var6);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return p_Var6;
+}
+
+
+// ==== 0011ab04  __find_equal<std::string>  size=292
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string, std::array<float,
+   300ul> >, std::__map_value_compare<std::string, std::__value_type<std::string, std::array<float,
+   300ul> >, std::less<std::string >, true>, std::allocator<std::__value_type<std::string,
+   std::array<float, 300ul> > > >::__find_equal<std::string
+   >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+::__find_equal<std::string>
+          (__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+           *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  *p_Var6;
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  *p_Var7;
+  __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+  *__s1_00;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+    return (__tree_node_base **)p_Var5;
+  }
+  uVar2 = *(ulong *)(param_2 + 8);
+  __s1 = *(string **)(param_2 + 0x10);
+  p_Var5 = this + 8;
+  if (((byte)*param_2 & 1) == 0) {
+    __s1 = param_2 + 1;
+    uVar2 = (ulong)((byte)*param_2 >> 1);
+  }
+  do {
+    while( true ) {
+      p_Var7 = p_Var6;
+      _Var3 = p_Var7[0x20];
+      uVar1 = (ulong)((byte)_Var3 >> 1);
+      if (((byte)_Var3 & 1) != 0) {
+        uVar1 = *(ulong *)(p_Var7 + 0x28);
+      }
+      __n = uVar1;
+      if (uVar2 <= uVar1) {
+        __n = uVar2;
+      }
+      if (__n == 0) break;
+      __s1_00 = *(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                  **)(p_Var7 + 0x30);
+      p_Var6 = __s1_00;
+      if (((byte)_Var3 & 1) == 0) {
+        p_Var6 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1,p_Var6,__n);
+      if (iVar4 == 0) break;
+      if (iVar4 < 0) goto LAB_0011ab9c;
+LAB_0011abb4:
+      if (((byte)_Var3 & 1) == 0) {
+        __s1_00 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1_00,__s1,__n);
+      if (iVar4 == 0) goto LAB_0011abd4;
+      if (-1 < iVar4) goto LAB_0011abf0;
+LAB_0011abdc:
+      p_Var5 = p_Var7 + 8;
+      p_Var6 = *(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                 **)p_Var5;
+      if (*(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+            **)p_Var5 ==
+          (__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+           *)0x0) {
+LAB_0011abf0:
+        *param_1 = (__tree_end_node *)p_Var7;
+        return (__tree_node_base **)p_Var5;
+      }
+    }
+    if (uVar1 <= uVar2) {
+      if (__n != 0) {
+        __s1_00 = *(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                    **)(p_Var7 + 0x30);
+        goto LAB_0011abb4;
+      }
+LAB_0011abd4:
+      if (uVar2 <= uVar1) goto LAB_0011abf0;
+      goto LAB_0011abdc;
+    }
+LAB_0011ab9c:
+    p_Var5 = p_Var7;
+    p_Var6 = *(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+               **)p_Var7;
+    if (*(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+          **)p_Var7 ==
+        (__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+         *)0x0) {
+      *param_1 = (__tree_end_node *)p_Var7;
+      return (__tree_node_base **)p_Var7;
+    }
+  } while( true );
+}
+
+
+// ==== 0011ac28  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::string, std::array<float, 300ul> >,
+   std::__map_value_compare<std::string, std::__value_type<std::string, std::array<float, 300ul> >,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string, std::array<float,
+   300ul> > > >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+::__insert_node_at(__tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 0011ac7c  __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>  size=192
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::string, int>,
+   std::__tree_node<std::__value_type<std::string, int>, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::string, int>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, int>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, int> > >::__emplace_unique_key_args<std::string,
+   std::piecewise_construct_t const&, std::tuple<std::string&&>, std::tuple<> >(std::string const&,
+   std::piecewise_construct_t const&, std::tuple<std::string&&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+::
+__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+          (string *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  undefined8 *puVar4;
+  undefined8 uVar5;
+  __tree_node_base *p_Var6;
+  undefined8 uVar7;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::string>
+                      ((__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                        *)param_1,&local_50,(string *)param_2);
+  p_Var6 = *pp_Var3;
+  bVar1 = p_Var6 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var6 = (__tree_node_base *)operator_new(0x40);
+    puVar4 = *(undefined8 **)param_4;
+    uVar7 = *puVar4;
+    uVar5 = puVar4[2];
+    *(undefined8 *)(p_Var6 + 0x28) = puVar4[1];
+    *(undefined8 *)(p_Var6 + 0x20) = uVar7;
+    *(undefined8 *)(p_Var6 + 0x30) = uVar5;
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = 0;
+    *(undefined4 *)(p_Var6 + 0x38) = 0;
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                                *)param_1,local_50,pp_Var3,p_Var6);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return p_Var6;
+}
+
+
+// ==== 0011ad3c  __find_equal<std::string>  size=292
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string, int>,
+   std::__map_value_compare<std::string, std::__value_type<std::string, int>, std::less<std::string
+   >, true>, std::allocator<std::__value_type<std::string, int> > >::__find_equal<std::string
+   >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+::__find_equal<std::string>
+          (__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+           *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  *p_Var6;
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  *p_Var7;
+  __tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+  *__s1_00;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+    return (__tree_node_base **)p_Var5;
+  }
+  uVar2 = *(ulong *)(param_2 + 8);
+  __s1 = *(string **)(param_2 + 0x10);
+  p_Var5 = this + 8;
+  if (((byte)*param_2 & 1) == 0) {
+    __s1 = param_2 + 1;
+    uVar2 = (ulong)((byte)*param_2 >> 1);
+  }
+  do {
+    while( true ) {
+      p_Var7 = p_Var6;
+      _Var3 = p_Var7[0x20];
+      uVar1 = (ulong)((byte)_Var3 >> 1);
+      if (((byte)_Var3 & 1) != 0) {
+        uVar1 = *(ulong *)(p_Var7 + 0x28);
+      }
+      __n = uVar1;
+      if (uVar2 <= uVar1) {
+        __n = uVar2;
+      }
+      if (__n == 0) break;
+      __s1_00 = *(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                  **)(p_Var7 + 0x30);
+      p_Var6 = __s1_00;
+      if (((byte)_Var3 & 1) == 0) {
+        p_Var6 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1,p_Var6,__n);
+      if (iVar4 == 0) break;
+      if (iVar4 < 0) goto LAB_0011add4;
+LAB_0011adec:
+      if (((byte)_Var3 & 1) == 0) {
+        __s1_00 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1_00,__s1,__n);
+      if (iVar4 == 0) goto LAB_0011ae0c;
+      if (-1 < iVar4) goto LAB_0011ae28;
+LAB_0011ae14:
+      p_Var5 = p_Var7 + 8;
+      p_Var6 = *(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                 **)p_Var5;
+      if (*(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+            **)p_Var5 ==
+          (__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+           *)0x0) {
+LAB_0011ae28:
+        *param_1 = (__tree_end_node *)p_Var7;
+        return (__tree_node_base **)p_Var5;
+      }
+    }
+    if (uVar1 <= uVar2) {
+      if (__n != 0) {
+        __s1_00 = *(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                    **)(p_Var7 + 0x30);
+        goto LAB_0011adec;
+      }
+LAB_0011ae0c:
+      if (uVar2 <= uVar1) goto LAB_0011ae28;
+      goto LAB_0011ae14;
+    }
+LAB_0011add4:
+    p_Var5 = p_Var7;
+    p_Var6 = *(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+               **)p_Var7;
+    if (*(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+          **)p_Var7 ==
+        (__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+         *)0x0) {
+      *param_1 = (__tree_end_node *)p_Var7;
+      return (__tree_node_base **)p_Var7;
+    }
+  } while( true );
+}
+
+
+// ==== 0011ae60  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::string, int>, std::__map_value_compare<std::string,
+   std::__value_type<std::string, int>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, int> >
+   >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+::__insert_node_at(__tree<std::__value_type<std::string,int>,std::__map_value_compare<std::string,std::__value_type<std::string,int>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,int>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 0011aeb4  operator=  size=136
+
+/* android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>
+   const&) */
+
+hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> * __thiscall
+android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,hidl_vec *param_1)
+
+{
+  long lVar1;
+  long lVar2;
+  
+  if (this != (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)param_1) {
+    if ((this[0xc] != (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>)0x0) &&
+       (lVar1 = *(long *)this, lVar1 != 0)) {
+      lVar2 = *(long *)(lVar1 + -8);
+      if (lVar2 != 0) {
+        lVar2 = lVar2 << 5;
+        do {
+          android::hardware::hidl_string::~hidl_string((hidl_string *)(lVar1 + -0x18 + lVar2));
+          lVar2 = lVar2 + -0x20;
+        } while (lVar2 != 0);
+      }
+      operator_delete__((long *)(lVar1 + -8));
+    }
+    copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>>
+              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+  }
+  return this;
+}
+
+
+// ==== 0011af3c  copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>>  size=224
+
+/* void 
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>
+   >(android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&, unsigned
+   long) */
+
+void __thiscall
+android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::
+copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>>
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,hidl_vec *param_1,
+          ulong param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  ulong uVar3;
+  ulong *puVar4;
+  ulong *puVar5;
+  long lVar6;
+  long lVar7;
+  
+  *(int *)(this + 8) = (int)param_2;
+  this[0xc] = (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>)0x1;
+  if ((int)param_2 == 0) {
+    *(undefined8 *)this = 0;
+  }
+  else {
+    uVar3 = param_2 << 5 | 8;
+    if (param_2 >> 0x3b != 0) {
+      uVar3 = 0xffffffffffffffff;
+    }
+    puVar4 = (ulong *)operator_new__(uVar3);
+    puVar5 = puVar4 + 1;
+    *puVar4 = param_2;
+    if (param_2 == 0) {
+      *(ulong **)this = puVar5;
+    }
+    else {
+      puVar4 = puVar5;
+      do {
+        puVar4[1] = 0;
+        *puVar4 = 0;
+        puVar4[3] = 0;
+        puVar4[2] = 0;
+        android::hardware::hidl_string::hidl_string((hidl_string *)(puVar4 + 1));
+        puVar4 = puVar4 + 4;
+      } while (puVar4 != puVar5 + param_2 * 4);
+      *(ulong **)this = puVar5;
+      if (param_2 != 0) {
+        lVar7 = 0;
+        lVar6 = param_2 - 1;
+        while( true ) {
+          puVar1 = (undefined4 *)((long)puVar5 + lVar7);
+          puVar2 = (undefined4 *)(*(long *)param_1 + lVar7);
+          *puVar1 = *puVar2;
+          android::hardware::hidl_string::operator=
+                    ((hidl_string *)(puVar1 + 2),(hidl_string *)(puVar2 + 2));
+          *(undefined8 *)(puVar1 + 6) = *(undefined8 *)(puVar2 + 6);
+          if (lVar6 == 0) break;
+          puVar5 = *(ulong **)this;
+          lVar6 = lVar6 + -1;
+          lVar7 = lVar7 + 0x20;
+        }
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 0011b01c  __clone  size=56
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_2,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&)>::__clone()
+   const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_2,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+::__clone(__func<PerfStream::ThermalStats::sampleHAL()::__2,std::allocator<PerfStream::ThermalStats::sampleHAL()::__2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+          *this)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)operator_new(0x10);
+  *puVar1 = &PTR____base_0011f100;
+  puVar1[1] = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011b054  __clone  size=24
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_2,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>
+   const&)>::__clone(std::__function::__base<void (android::hardware::thermal::V1_0::ThermalStatus
+   const&, android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&)>*)
+   const */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_2,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+::__clone(__func<PerfStream::ThermalStats::sampleHAL()::__2,std::allocator<PerfStream::ThermalStats::sampleHAL()::__2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+          *this,__base *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR____base_0011f100;
+  *(undefined8 *)(param_1 + 8) = *(undefined8 *)(this + 8);
+  return;
+}
+
+
+// ==== 0011b06c  operator()  size=376
+
+/* std::__function::__func<PerfStream::ThermalStats::sampleHAL()::$_2,
+   std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>, void
+   (android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>
+   const&)>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::thermal::V1_0::ThermalStatus const&,
+   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&) */
+
+void __thiscall
+std::__function::
+__func<PerfStream::ThermalStats::sampleHAL()::$_2,std::allocator<PerfStream::ThermalStats::sampleHAL()::$_2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+::operator()(__func<PerfStream::ThermalStats::sampleHAL()::__2,std::allocator<PerfStream::ThermalStats::sampleHAL()::__2>,void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>const&)>
+             *this,ThermalStatus *param_1,hidl_vec *param_2)
+
+{
+  undefined4 *puVar1;
+  unkuint9 Var2;
+  long lVar3;
+  long lVar4;
+  long lVar5;
+  undefined4 *puVar6;
+  piecewise_construct_t local_e8 [16];
+  void *local_d8;
+  piecewise_construct_t *local_c8;
+  undefined4 *local_c0;
+  ulong local_b8;
+  int local_b0;
+  hidl_string ahStack_a8 [16];
+  undefined4 local_98;
+  hidl_string ahStack_90 [16];
+  ulong local_80;
+  long local_78;
+  
+  lVar3 = tpidr_el0;
+  local_78 = *(long *)(lVar3 + 0x28);
+  local_b0 = *(int *)param_1;
+  android::hardware::hidl_string::hidl_string(ahStack_a8,(hidl_string *)(param_1 + 8));
+  local_c0 = (undefined4 *)0x0;
+  local_b8 = 0x100000000;
+  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
+            ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_c0,param_2);
+  if (local_b0 == 0) {
+    if ((int)local_b8 != 0) {
+      lVar5 = *(long *)(this + 8);
+      puVar1 = local_c0 + (local_b8 & 0xffffffff) * 8;
+      puVar6 = local_c0;
+      do {
+        local_98 = *puVar6;
+        android::hardware::hidl_string::hidl_string(ahStack_90,(hidl_string *)(puVar6 + 2));
+        local_80 = *(ulong *)(puVar6 + 6);
+        Var2 = (unkuint9)local_80;
+        android::hardware::hidl_string::operator_cast_to_string(ahStack_90);
+        local_c8 = local_e8;
+        lVar4 = __tree<std::__value_type<std::string,std::array<float,300ul>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::array<float,300ul>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::array<float,300ul>>>>
+                ::
+                __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>
+                          ((string *)(lVar5 + 0x110),local_e8,(tuple *)&DAT_0010bd61,
+                           (tuple *)&local_c8);
+        *(float *)(lVar4 + (long)*(int *)(lVar5 + 0xa4) * 4 + 0x38) = (float)(unkint9)Var2;
+        if (((byte)local_e8[0] & 1) != 0) {
+          operator_delete(local_d8);
+        }
+        android::hardware::hidl_string::~hidl_string(ahStack_90);
+        puVar6 = puVar6 + 8;
+      } while (puVar6 != puVar1);
+    }
+  }
+  else {
+    xrlogger::Log(3,"PerfStream","Cooling devices were not successfully read from the thermal HAL");
+  }
+  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
+            ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_c0);
+  android::hardware::hidl_string::~hidl_string(ahStack_a8);
+  if (*(long *)(lVar3 + 0x28) == local_78) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011b1e4  __emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>  size=176
+
+/* std::pair<std::__tree_iterator<std::__value_type<std::string, PerfStream::SampledData>,
+   std::__tree_node<std::__value_type<std::string, PerfStream::SampledData>, void*>*, long>, bool>
+   std::__tree<std::__value_type<std::string, PerfStream::SampledData>,
+   std::__map_value_compare<std::string, std::__value_type<std::string, PerfStream::SampledData>,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string,
+   PerfStream::SampledData> > >::__emplace_unique_key_args<std::string, std::piecewise_construct_t
+   const&, std::tuple<std::string const&>, std::tuple<> >(std::string const&,
+   std::piecewise_construct_t const&, std::tuple<std::string const&>&&, std::tuple<>&&) */
+
+__tree_node_base *
+std::
+__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+::
+__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>
+          (string *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+
+{
+  bool bVar1;
+  long lVar2;
+  __tree_node_base **pp_Var3;
+  __tree_node_base *p_Var4;
+  __tree_end_node *local_50;
+  long local_48;
+  
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pp_Var3 = __find_equal<std::string>
+                      ((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                        *)param_1,&local_50,(string *)param_2);
+  p_Var4 = *pp_Var3;
+  bVar1 = p_Var4 == (__tree_node_base *)0x0;
+  if (bVar1) {
+    p_Var4 = (__tree_node_base *)operator_new(0x48);
+    std::string::string((string *)(p_Var4 + 0x20),*(string **)param_4);
+    *(undefined8 *)(p_Var4 + 0x38) = 0;
+    *(undefined8 *)(p_Var4 + 0x40) = 0;
+    pp_Var3 = (__tree_node_base **)
+              __insert_node_at((__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                                *)param_1,local_50,pp_Var3,p_Var4);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(pp_Var3,bVar1);
+  }
+  return p_Var4;
+}
+
+
+// ==== 0011b294  __find_equal<std::string>  size=292
+
+/* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string,
+   PerfStream::SampledData>, std::__map_value_compare<std::string, std::__value_type<std::string,
+   PerfStream::SampledData>, std::less<std::string >, true>,
+   std::allocator<std::__value_type<std::string, PerfStream::SampledData> >
+   >::__find_equal<std::string >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string
+   const&) */
+
+__tree_node_base ** __thiscall
+std::
+__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+::__find_equal<std::string>
+          (__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+           *this,__tree_end_node **param_1,string *param_2)
+
+{
+  ulong uVar1;
+  size_t __n;
+  ulong uVar2;
+  string *__s1;
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  _Var3;
+  int iVar4;
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  *p_Var5;
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  *p_Var6;
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  *p_Var7;
+  __tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+  *__s1_00;
+  
+  p_Var5 = this + 8;
+  p_Var6 = *(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+             **)p_Var5;
+  if (p_Var6 == (__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                 *)0x0) {
+    *param_1 = (__tree_end_node *)p_Var5;
+    return (__tree_node_base **)p_Var5;
+  }
+  uVar2 = *(ulong *)(param_2 + 8);
+  __s1 = *(string **)(param_2 + 0x10);
+  p_Var5 = this + 8;
+  if (((byte)*param_2 & 1) == 0) {
+    __s1 = param_2 + 1;
+    uVar2 = (ulong)((byte)*param_2 >> 1);
+  }
+  do {
+    while( true ) {
+      p_Var7 = p_Var6;
+      _Var3 = p_Var7[0x20];
+      uVar1 = (ulong)((byte)_Var3 >> 1);
+      if (((byte)_Var3 & 1) != 0) {
+        uVar1 = *(ulong *)(p_Var7 + 0x28);
+      }
+      __n = uVar1;
+      if (uVar2 <= uVar1) {
+        __n = uVar2;
+      }
+      if (__n == 0) break;
+      __s1_00 = *(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                  **)(p_Var7 + 0x30);
+      p_Var6 = __s1_00;
+      if (((byte)_Var3 & 1) == 0) {
+        p_Var6 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1,p_Var6,__n);
+      if (iVar4 == 0) break;
+      if (iVar4 < 0) goto LAB_0011b32c;
+LAB_0011b344:
+      if (((byte)_Var3 & 1) == 0) {
+        __s1_00 = p_Var7 + 0x21;
+      }
+      iVar4 = memcmp(__s1_00,__s1,__n);
+      if (iVar4 == 0) goto LAB_0011b364;
+      if (-1 < iVar4) goto LAB_0011b380;
+LAB_0011b36c:
+      p_Var5 = p_Var7 + 8;
+      p_Var6 = *(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                 **)p_Var5;
+      if (*(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+            **)p_Var5 ==
+          (__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+           *)0x0) {
+LAB_0011b380:
+        *param_1 = (__tree_end_node *)p_Var7;
+        return (__tree_node_base **)p_Var5;
+      }
+    }
+    if (uVar1 <= uVar2) {
+      if (__n != 0) {
+        __s1_00 = *(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                    **)(p_Var7 + 0x30);
+        goto LAB_0011b344;
+      }
+LAB_0011b364:
+      if (uVar2 <= uVar1) goto LAB_0011b380;
+      goto LAB_0011b36c;
+    }
+LAB_0011b32c:
+    p_Var5 = p_Var7;
+    p_Var6 = *(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+               **)p_Var7;
+    if (*(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+          **)p_Var7 ==
+        (__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+         *)0x0) {
+      *param_1 = (__tree_end_node *)p_Var7;
+      return (__tree_node_base **)p_Var7;
+    }
+  } while( true );
+}
+
+
+// ==== 0011b3b8  __insert_node_at  size=84
+
+/* std::__tree<std::__value_type<std::string, PerfStream::SampledData>,
+   std::__map_value_compare<std::string, std::__value_type<std::string, PerfStream::SampledData>,
+   std::less<std::string >, true>, std::allocator<std::__value_type<std::string,
+   PerfStream::SampledData> >
+   >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
+   std::__tree_node_base<void*>*&, std::__tree_node_base<void*>*) */
+
+void __thiscall
+std::
+__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+::__insert_node_at(__tree<std::__value_type<std::string,PerfStream::SampledData>,std::__map_value_compare<std::string,std::__value_type<std::string,PerfStream::SampledData>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,PerfStream::SampledData>>>
+                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
+                  __tree_node_base *param_3)
+
+{
+  *(undefined8 *)param_3 = 0;
+  *(undefined8 *)(param_3 + 8) = 0;
+  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_2 = param_3;
+  if (**(long **)this != 0) {
+    *(long *)this = **(long **)this;
+    param_3 = *param_2;
+  }
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>
+            (*(__tree_node_base **)(this + 8),param_3);
+  *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
+  return;
+}
+
+
+// ==== 0011b40c  _GLOBAL__sub_I_ThermalStats.cpp  size=84
+
+void _GLOBAL__sub_I_ThermalStats_cpp(void)
+
+{
+  DAT_00120ff0 = 0;
+  __cxa_atexit(PTR__sp_0011f8d0,&DAT_00120ff0,&PTR_LOOP_0011e450);
+  DAT_00120ff8 = 0;
+  __cxa_atexit(PTR__sp_0011f8d8,&DAT_00120ff8,&PTR_LOOP_0011e450);
+  return;
+}
+
+
+// ==== 0011b460  get_health_service  size=412
+
+/* android::hardware::health::V2_0::get_health_service() */
+
+void __thiscall android::hardware::health::V2_0::get_health_service(V2_0 *this)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+  int iVar3;
+  undefined4 *puVar4;
+  ostream *poVar5;
+  size_t sVar6;
+  long *in_x8;
+  long *plVar7;
+  char *__s;
+  long lVar8;
+  char *local_80;
+  char *pcStack_78;
+  LogMessage aLStack_70 [8];
+  long local_68;
+  
+  lVar2 = tpidr_el0;
+  local_68 = *(long *)(lVar2 + 0x28);
+  pcStack_78 = "backup";
+  local_80 = "default";
+  IHealth::getService("default",false);
+  if (*in_x8 == 0) {
+    lVar8 = 0;
+    do {
+      iVar3 = android::base::GetMinimumLogSeverity();
+      if (iVar3 < 3) {
+        puVar4 = (undefined4 *)__errno();
+        uVar1 = *puVar4;
+        android::base::LogMessage::LogMessage
+                  (aLStack_70,
+                   "hardware/interfaces/health/2.0/utils/libhealthhalutils/HealthHalUtils.cpp",0x21,
+                   0,2,"HealthHalUtils",0xffffffff);
+        poVar5 = (ostream *)android::base::LogMessage::stream();
+        poVar5 = std::__put_character_sequence<char,std::char_traits<char>>
+                           (poVar5,"health: cannot get ",0x13);
+        __s = *(char **)((long)&local_80 + lVar8);
+        sVar6 = strlen(__s);
+        poVar5 = std::__put_character_sequence<char,std::char_traits<char>>(poVar5,__s,sVar6);
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar5," service",8);
+        android::base::LogMessage::~LogMessage(aLStack_70);
+        *puVar4 = uVar1;
+      }
+      plVar7 = (long *)*in_x8;
+      if (plVar7 != (long *)0x0) {
+        android::RefBase::decStrong((void *)((long)plVar7 + *(long *)(*plVar7 + -0x18)));
+      }
+      if (lVar8 == 8) {
+        *in_x8 = 0;
+        break;
+      }
+      IHealth::getService(*(char **)(aLStack_70 + lVar8 + -8),false);
+      lVar8 = lVar8 + 8;
+    } while (*in_x8 == 0);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_68) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0011b5fc  getService  size=264
+
+/* android::hardware::health::V2_0::IHealth::getService(char const*, bool) */
+
+void android::hardware::health::V2_0::IHealth::getService(char *param_1,bool param_2)
+
+{
+  char *__s;
+  long lVar1;
+  size_t __n;
+  void *__dest;
+  ulong uVar2;
+  ulong local_70;
+  size_t local_68;
+  void *local_60;
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  __s = "";
+  if (param_1 != (char *)0x0) {
+    __s = param_1;
+  }
+  local_68 = 0;
+  local_60 = (void *)0x0;
+  local_70 = 0;
+  __n = strlen(__s);
+  if (0xffffffffffffffef < __n) {
+    std::__basic_string_common<true>::__throw_length_error();
+    goto LAB_0011b700;
+  }
+  if (__n < 0x17) {
+    __dest = (void *)((ulong)&local_70 | 1);
+    local_70 = CONCAT71(local_70._1_7_,(char)((int)__n << 1));
+    if (__n != 0) goto LAB_0011b698;
+  }
+  else {
+    uVar2 = __n + 0x10 & 0xfffffffffffffff0;
+    __dest = operator_new(uVar2);
+    local_70 = uVar2 | 1;
+    local_68 = __n;
+    local_60 = __dest;
+LAB_0011b698:
+    memcpy(__dest,__s,__n);
+  }
+  *(undefined1 *)((long)__dest + __n) = 0;
+  android::hardware::health::V2_0::IHealth::getService((string *)&local_70,param_2);
+  if ((local_70 & 1) != 0) {
+    operator_delete(local_60);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_58) {
+    return;
+  }
+LAB_0011b700:
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011b704  __put_character_sequence<char,std::char_traits<char>>  size=304
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+/* std::ostream& std::__put_character_sequence<char, std::char_traits<char> >(std::ostream&, char
+   const*, unsigned long) */
+
+ostream * std::__put_character_sequence<char,std::char_traits<char>>
+                    (ostream *param_1,char *param_2,ulong param_3)
+
+{
+  ostream *poVar1;
+  char *pcVar2;
+  long lVar3;
+  uint uVar4;
+  long *plVar5;
+  long lVar6;
+  undefined8 uVar7;
+  sentry local_70 [16];
+  id aiStack_60 [8];
+  long local_58;
+  
+  lVar3 = tpidr_el0;
+  local_58 = *(long *)(lVar3 + 0x28);
+  std::ostream::sentry::sentry(local_70,param_1);
+  if (local_70[0] != (sentry)0x0) {
+    poVar1 = param_1 + *(long *)(*(long *)param_1 + -0x18);
+    uVar7 = *(undefined8 *)(poVar1 + 0x28);
+    pcVar2 = param_2 + param_3;
+    if ((*(uint *)(poVar1 + 8) & 0xb0) != 0x20) {
+      pcVar2 = param_2;
+    }
+    if (*(int *)(poVar1 + 0x90) == -1) {
+      std::ios_base::getloc();
+      plVar5 = (long *)std::locale::use_facet(aiStack_60);
+      uVar4 = (**(code **)(*plVar5 + 0x38))(plVar5,0x20);
+      std::locale::~locale((locale *)aiStack_60);
+      *(uint *)(poVar1 + 0x90) = uVar4 & 0xff;
+    }
+    lVar6 = __pad_and_output<char,std::char_traits<char>>
+                      (uVar7,param_2,pcVar2,param_2 + param_3,poVar1);
+    if (lVar6 == 0) {
+      std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
+    }
+  }
+  std::ostream::sentry::~sentry(local_70);
+  if (*(long *)(lVar3 + 0x28) == local_58) {
+    return param_1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011b834  __pad_and_output<char,std::char_traits<char>>  size=400
+
+/* std::ostreambuf_iterator<char, std::char_traits<char> > std::__pad_and_output<char,
+   std::char_traits<char> >(std::ostreambuf_iterator<char, std::char_traits<char> >, char const*,
+   char const*, char const*, std::ios_base&, char) */
+
+long * std::__pad_and_output<char,std::char_traits<char>>
+                 (long *param_1,long param_2,long param_3,long param_4,long param_5,int param_6)
+
+{
+  ulong __n;
+  long lVar1;
+  long lVar2;
+  ulong uVar3;
+  long lVar4;
+  void *pvVar5;
+  undefined8 local_80;
+  ulong local_78;
+  void *local_70;
+  long local_68;
+  
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  if (param_1 == (long *)0x0) goto LAB_0011b98c;
+  lVar4 = param_3 - param_2;
+  __n = *(long *)(param_5 + 0x18) - (param_4 - param_2);
+  if (__n == 0 || *(long *)(param_5 + 0x18) < param_4 - param_2) {
+    __n = 0;
+  }
+  if ((lVar4 < 1) || (lVar2 = (**(code **)(*param_1 + 0x60))(param_1,param_2,lVar4), lVar2 == lVar4)
+     ) {
+    if (0 < (long)__n) {
+      local_78 = 0;
+      local_70 = (void *)0x0;
+      local_80 = 0;
+      if (__n < 0x17) {
+        pvVar5 = (void *)((ulong)&local_80 | 1);
+        local_80 = (ulong)(byte)((int)__n << 1);
+      }
+      else {
+        uVar3 = __n + 0x10 & 0xfffffffffffffff0;
+        pvVar5 = operator_new(uVar3);
+        local_80 = uVar3 | 1;
+        local_78 = __n;
+        local_70 = pvVar5;
+      }
+      memset(pvVar5,param_6,__n);
+      *(undefined1 *)((long)pvVar5 + __n) = 0;
+      pvVar5 = local_70;
+      if ((local_80 & 1) == 0) {
+        pvVar5 = (void *)((long)&local_80 + 1);
+      }
+      uVar3 = (**(code **)(*param_1 + 0x60))(param_1,pvVar5,__n);
+      if ((local_80 & 1) != 0) {
+        operator_delete(local_70);
+      }
+      if (uVar3 != __n) goto LAB_0011b988;
+    }
+    param_4 = param_4 - param_3;
+    if ((param_4 < 1) ||
+       (lVar4 = (**(code **)(*param_1 + 0x60))(param_1,param_3,param_4), lVar4 == param_4)) {
+      *(undefined8 *)(param_5 + 0x18) = 0;
+      goto LAB_0011b98c;
+    }
+  }
+LAB_0011b988:
+  param_1 = (long *)0x0;
+LAB_0011b98c:
+  if (*(long *)(lVar1 + 0x28) == local_68) {
+    return param_1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011b9c4  ProcFsParser  size=24
+
+/* procfsutils::ProcFsParser::ProcFsParser() */
+
+void __thiscall procfsutils::ProcFsParser::ProcFsParser(ProcFsParser *this)
+
+{
+  *(undefined8 *)(this + 8) = 0;
+  *(undefined8 *)this = 0;
+  *(undefined8 *)(this + 0x18) = 0;
+  *(undefined8 *)(this + 0x10) = 0;
+  std::vector<char,std::allocator<char>>::__append
+            ((vector<char,std::allocator<char>> *)(this + 8),0x8000);
+  return;
+}
+
+
+// ==== 0011b9dc  ~ProcFsParser  size=68
+
+/* procfsutils::ProcFsParser::~ProcFsParser() */
+
+void __thiscall procfsutils::ProcFsParser::~ProcFsParser(ProcFsParser *this)
+
+{
+  void *pvVar1;
+  
+  if (*(DIR **)this != (DIR *)0x0) {
+    closedir(*(DIR **)this);
+    *(undefined8 *)this = 0;
+  }
+  pvVar1 = *(void **)(this + 8);
+  if (pvVar1 != (void *)0x0) {
+    *(void **)(this + 0x10) = pvVar1;
+    operator_delete(pvVar1);
+    return;
+  }
+  return;
+}
+
+
+// ==== 0011ba20  reset  size=68
+
+/* procfsutils::ProcFsParser::reset() */
+
+void __thiscall procfsutils::ProcFsParser::reset(ProcFsParser *this)
+
+{
+  DIR *__dirp;
+  
+  __dirp = *(DIR **)this;
+  if (__dirp == (DIR *)0x0) {
+    __dirp = opendir("/proc");
+    *(DIR **)this = __dirp;
+    if (__dirp == (DIR *)0x0) {
+      return;
+    }
+  }
+  rewinddir(__dirp);
+  return;
+}
+
+
+// ==== 0011ba64  openProcDir  size=68
+
+/* procfsutils::ProcFsParser::openProcDir() */
+
+bool __thiscall procfsutils::ProcFsParser::openProcDir(ProcFsParser *this)
+
+{
+  bool bVar1;
+  DIR *pDVar2;
+  
+  if (*(long *)this == 0) {
+    pDVar2 = opendir("/proc");
+    bVar1 = pDVar2 != (DIR *)0x0;
+    *(DIR **)this = pDVar2;
+  }
+  else {
+    bVar1 = true;
+  }
+  return bVar1;
+}
+
+
+// ==== 0011baa8  getNextPid  size=252
+
+/* procfsutils::ProcFsParser::getNextPid(int*) */
+
+void procfsutils::ProcFsParser::getNextPid(int *param_1)
+
+{
+  char *__nptr;
+  long lVar1;
+  int iVar2;
+  dirent *__dirp;
+  int *in_x1;
+  char *in_x2;
+  undefined1 auVar3 [16];
+  stat asStack_1d8 [2];
+  long local_58;
+  
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  *in_x1 = 0;
+  __dirp = *(dirent **)param_1;
+  if (__dirp == (dirent *)0x0) {
+    __dirp = (dirent *)opendir("/proc");
+    *(dirent **)param_1 = __dirp;
+    if (__dirp == (dirent *)0x0) goto LAB_0011bb74;
+  }
+  __dirp = readdir((DIR *)__dirp);
+  if (__dirp != (dirent *)0x0) {
+    do {
+      __nptr = __dirp->d_name;
+      auVar3 = internal::isNumber(__nptr);
+      if ((auVar3 & (undefined1  [16])0x1) != (undefined1  [16])0x0) {
+        snprintf((char *)(asStack_1d8[0].__unused + 1),auVar3._8_8_,in_x2,"%s/%s","/proc",__nptr);
+        iVar2 = stat((char *)(asStack_1d8[0].__unused + 1),asStack_1d8);
+        if ((-1 < iVar2) && (((uint)asStack_1d8[0].st_nlink & 0xf000) == 0x4000)) {
+          iVar2 = atoi(__nptr);
+          *in_x1 = iVar2;
+          __dirp = (dirent *)0x1;
+          goto LAB_0011bb74;
+        }
+      }
+      __dirp = readdir(*(DIR **)param_1);
+    } while (__dirp != (dirent *)0x0);
+    __dirp = (dirent *)0x0;
+  }
+LAB_0011bb74:
+  if (*(long *)(lVar1 + 0x28) != local_58) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(__dirp);
+  }
+  return;
+}
+
+
+// ==== 0011bba4  snprintf  size=152
+
+/* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
+
+void snprintf(char *param_1,ulong param_2,char *param_3,...)
+
+{
+  long lVar1;
+  int iVar2;
+  char *in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  long lVar3;
+  undefined8 local_90;
+  undefined8 uStack_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined1 *local_70;
+  undefined1 **ppuStack_68;
+  undefined8 *puStack_60;
+  undefined8 uStack_58;
+  
+  lVar1 = tpidr_el0;
+  lVar3 = *(long *)(lVar1 + 0x28);
+  ppuStack_68 = &local_70;
+  puStack_60 = &local_90;
+  uStack_58 = 0xffffff80ffffffe0;
+  local_90 = in_x4;
+  uStack_88 = in_x5;
+  local_80 = in_x6;
+  uStack_78 = in_x7;
+  local_70 = (undefined1 *)register0x00000008;
+  iVar2 = vsnprintf(param_1,0x100,in_x3,&local_70);
+  if (*(long *)(lVar1 + 0x28) == lVar3) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(iVar2);
+}
+
+
+// ==== 0011bc3c  getProcessStatusData  size=188
+
+/* procfsutils::ProcFsParser::getProcessStatusData(int, procfsutils::ProcessStatusData*) */
+
+void __thiscall
+procfsutils::ProcFsParser::getProcessStatusData
+          (ProcFsParser *this,int param_1,ProcessStatusData *param_2)
+
+{
+  long lVar1;
+  int iVar2;
+  ulong extraout_x1;
+  char *pcVar3;
+  char acStack_148 [256];
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  pcVar3 = (char *)0x98;
+  memset(param_2,0,0x98);
+  snprintf(acStack_148,extraout_x1,pcVar3,"%s/%d/status","/proc",(ulong)(uint)param_1);
+  iVar2 = internal::readFile(acStack_148,*(char **)(this + 8),
+                             *(int *)(this + 0x10) - (int)*(char **)(this + 8));
+  if (-1 < iVar2) {
+    internal::parseProcessStatusData(*(char **)(this + 8),iVar2,param_2);
+  }
+  if (*(long *)(lVar1 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(-1 < iVar2);
+  }
+  return;
+}
+
+
+// ==== 0011bcf8  getVmStatData  size=160
+
+/* procfsutils::ProcFsParser::getVmStatData(procfsutils::VmStatData*) */
+
+void procfsutils::ProcFsParser::getVmStatData(VmStatData *param_1)
+
+{
+  long lVar1;
+  int iVar2;
+  VmStatData *in_x1;
+  char *in_x2;
+  char acStack_138 [256];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  *(undefined8 *)in_x1 = 0;
+  *(undefined8 *)(in_x1 + 8) = 0;
+  snprintf(acStack_138,(ulong)in_x1,in_x2,"%s/vmstat","/proc");
+  iVar2 = internal::readFile(acStack_138,*(char **)(param_1 + 8),
+                             *(int *)(param_1 + 0x10) - (int)*(char **)(param_1 + 8));
+  if (-1 < iVar2) {
+    internal::parseVmStatData(*(char **)(param_1 + 8),iVar2,in_x1);
+  }
+  if (*(long *)(lVar1 + 0x28) != local_38) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(-1 < iVar2);
+  }
+  return;
+}
+
+
+// ==== 0011bd98  getBlockDeviceStatData  size=196
+
+/* procfsutils::ProcFsParser::getBlockDeviceStatData(char const*, procfsutils::BlockDeviceStatData*)
+    */
+
+void __thiscall
+procfsutils::ProcFsParser::getBlockDeviceStatData
+          (ProcFsParser *this,char *param_1,BlockDeviceStatData *param_2)
+
+{
+  long lVar1;
+  int iVar2;
+  undefined8 uVar3;
+  char acStack_138 [256];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  *(undefined8 *)(param_2 + 0x70) = 0;
+  *(undefined8 *)(param_2 + 0x58) = 0;
+  *(undefined8 *)(param_2 + 0x50) = 0;
+  *(undefined8 *)(param_2 + 0x68) = 0;
+  *(undefined8 *)(param_2 + 0x60) = 0;
+  *(undefined8 *)(param_2 + 0x38) = 0;
+  *(undefined8 *)(param_2 + 0x30) = 0;
+  *(undefined8 *)(param_2 + 0x48) = 0;
+  *(undefined8 *)(param_2 + 0x40) = 0;
+  *(undefined8 *)(param_2 + 0x18) = 0;
+  *(undefined8 *)(param_2 + 0x10) = 0;
+  *(undefined8 *)(param_2 + 0x28) = 0;
+  *(undefined8 *)(param_2 + 0x20) = 0;
+  *(undefined8 *)(param_2 + 8) = 0;
+  *(undefined8 *)param_2 = 0;
+  snprintf(acStack_138,(ulong)param_1,(char *)param_2,"/sys/block/%s/stat",param_1);
+  iVar2 = internal::readFile(acStack_138,*(char **)(this + 8),
+                             *(int *)(this + 0x10) - (int)*(char **)(this + 8));
+  if ((iVar2 < 0) ||
+     ((ulong)(*(long *)(this + 0x10) - *(long *)(this + 8)) < (ulong)(long)(iVar2 + 1))) {
+    uVar3 = 0;
+  }
+  else {
+    *(undefined1 *)(*(long *)(this + 8) + (long)iVar2) = 0;
+    internal::parseBlockDeviceStatData(*(char **)(this + 8),param_2);
+    uVar3 = 1;
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(uVar3);
+}
+
+
+// ==== 0011be5c  __append  size=300
+
+/* std::vector<char, std::allocator<char> >::__append(unsigned long) */
+
+void __thiscall
+std::vector<char,std::allocator<char>>::__append
+          (vector<char,std::allocator<char>> *this,ulong param_1)
+
+{
+  void *__src;
+  long lVar1;
+  undefined8 *puVar2;
+  void *__dest;
+  undefined8 *puVar3;
+  size_t __n;
+  undefined1 *puVar4;
+  undefined8 uVar5;
+  ulong uVar6;
+  ulong uVar7;
+  long lVar8;
+  undefined1 auVar9 [16];
+  void *local_70;
+  undefined1 *local_68;
+  undefined1 *local_60;
+  long local_58;
+  vector<char,std::allocator<char>> *pvStack_50;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  puVar4 = *(undefined1 **)(this + 8);
+  if (param_1 <= (ulong)(*(long *)(this + 0x10) - (long)puVar4)) {
+    do {
+      *puVar4 = 0;
+      param_1 = param_1 - 1;
+      puVar4 = (undefined1 *)(*(long *)(this + 8) + 1);
+      *(undefined1 **)(this + 8) = puVar4;
+    } while (param_1 != 0);
+    goto LAB_0011bf54;
+  }
+  pvStack_50 = this + 0x10;
+  lVar8 = (long)puVar4 - *(long *)this;
+  uVar7 = lVar8 + param_1;
+  if ((long)uVar7 < 0) {
+    auVar9 = std::__vector_base_common<true>::__throw_length_error();
+    puVar3 = auVar9._8_8_;
+    puVar2 = auVar9._0_8_;
+    __src = (void *)*puVar2;
+    __n = puVar2[1] - (long)__src;
+    __dest = (void *)(puVar3[1] - __n);
+    puVar3[1] = __dest;
+    if (0 < (long)__n) {
+      memcpy(__dest,__src,__n);
+      __dest = (void *)puVar3[1];
+    }
+    uVar5 = *puVar2;
+    *puVar2 = __dest;
+    puVar3[1] = uVar5;
+    uVar5 = puVar2[1];
+    puVar2[1] = puVar3[2];
+    puVar3[2] = uVar5;
+    uVar5 = puVar2[2];
+    puVar2[2] = puVar3[3];
+    puVar3[3] = uVar5;
+    *puVar3 = puVar3[1];
+    return;
+  }
+  uVar6 = *(long *)(this + 0x10) - *(long *)this;
+  if (uVar6 < 0x3fffffffffffffff) {
+    uVar6 = uVar6 * 2;
+    if (uVar7 <= uVar6) {
+      uVar7 = uVar6;
+    }
+    if (uVar7 != 0) goto LAB_0011befc;
+    local_70 = (void *)0x0;
+  }
+  else {
+    uVar7 = 0x7fffffffffffffff;
+LAB_0011befc:
+    local_58 = 0;
+    local_70 = operator_new(uVar7);
+  }
+  local_68 = (undefined1 *)((long)local_70 + lVar8);
+  local_58 = (long)local_70 + uVar7;
+  local_60 = local_68;
+  do {
+    *local_60 = 0;
+    param_1 = param_1 - 1;
+    local_60 = local_60 + 1;
+  } while (param_1 != 0);
+  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  if (local_60 != local_68) {
+    local_60 = local_68;
+  }
+  if (local_70 != (void *)0x0) {
+    operator_delete(local_70);
+  }
+LAB_0011bf54:
+  if (*(long *)(lVar1 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0011bf88  __swap_out_circular_buffer  size=120
+
+/* std::vector<char, std::allocator<char> >::__swap_out_circular_buffer(std::__split_buffer<char,
+   std::allocator<char>&>&) */
+
+void __thiscall
+std::vector<char,std::allocator<char>>::__swap_out_circular_buffer
+          (vector<char,std::allocator<char>> *this,__split_buffer *param_1)
+
+{
+  void *__src;
+  void *__dest;
+  size_t __n;
+  undefined8 uVar1;
+  
+  __src = *(void **)this;
+  __n = *(long *)(this + 8) - (long)__src;
+  __dest = (void *)(*(long *)(param_1 + 8) - __n);
+  *(void **)(param_1 + 8) = __dest;
+  if (0 < (long)__n) {
+    memcpy(__dest,__src,__n);
+    __dest = *(void **)(param_1 + 8);
+  }
+  uVar1 = *(undefined8 *)this;
+  *(void **)this = __dest;
+  *(undefined8 *)(param_1 + 8) = uVar1;
+  uVar1 = *(undefined8 *)(this + 8);
+  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
+  *(undefined8 *)(param_1 + 0x10) = uVar1;
+  uVar1 = *(undefined8 *)(this + 0x10);
+  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
+  *(undefined8 *)(param_1 + 0x18) = uVar1;
+  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  return;
+}
+
+
+// ==== 0011c000  getByteCount  size=236
+
+/* procfsutils::internal::getByteCount(char const*, int, int) */
+
+long procfsutils::internal::getByteCount(char *param_1,int param_2,int param_3)
+
+{
+  int iVar1;
+  long lVar2;
+  ulong uVar3;
+  byte *pbVar4;
+  
+  if (param_2 < param_3) {
+    pbVar4 = (byte *)(param_1 + param_2);
+    do {
+      if (*pbVar4 - 0x30 < 10) goto LAB_0011c038;
+      param_2 = param_2 + 1;
+      pbVar4 = pbVar4 + 1;
+    } while (param_3 != param_2);
+    lVar2 = 0;
+    param_2 = param_3;
+  }
+  else {
+LAB_0011c038:
+    if (param_2 < param_3) {
+      lVar2 = 0;
+      pbVar4 = (byte *)(param_1 + param_2);
+      iVar1 = param_2;
+      do {
+        param_2 = iVar1;
+        if (9 < (byte)(*pbVar4 - 0x30)) break;
+        iVar1 = param_2 + 1;
+        lVar2 = (ulong)*pbVar4 + lVar2 * 10 + -0x30;
+        pbVar4 = pbVar4 + 1;
+        param_2 = param_3;
+      } while (param_3 != iVar1);
+    }
+    else {
+      lVar2 = 0;
+    }
+  }
+  if (((int)((long)param_2 + 1) < param_3) &&
+     (uVar3 = (ulong)((byte)param_1[(long)param_2 + 1] - 0x47),
+     (byte)param_1[(long)param_2 + 1] - 0x47 < 0x27)) {
+    if ((1L << (uVar3 & 0x3f) & 0x100000001U) == 0) {
+      if ((1L << (uVar3 & 0x3f) & 0x1000000010U) != 0) {
+        return lVar2 << 10;
+      }
+      if ((1L << (uVar3 & 0x3f) & 0x4000000040U) != 0) {
+        return lVar2 << 0x14;
+      }
+    }
+    else {
+      lVar2 = lVar2 << 0x1e;
+    }
+  }
+  return lVar2;
+}
+
+
+// ==== 0011c0ec  getNumber  size=128
+
+/* procfsutils::internal::getNumber(char const*, int, int) */
+
+long procfsutils::internal::getNumber(char *param_1,int param_2,int param_3)
+
+{
+  long lVar1;
+  byte *pbVar2;
+  int iVar3;
+  
+  if (param_2 < param_3) {
+    pbVar2 = (byte *)(param_1 + param_2);
+    do {
+      if (*pbVar2 - 0x30 < 10) goto LAB_0011c120;
+      param_2 = param_2 + 1;
+      pbVar2 = pbVar2 + 1;
+    } while (param_3 != param_2);
+  }
+  else {
+LAB_0011c120:
+    if (param_2 < param_3) {
+      lVar1 = 0;
+      pbVar2 = (byte *)(param_1 + param_2);
+      iVar3 = param_3 - param_2;
+      do {
+        if (9 < (byte)(*pbVar2 - 0x30)) {
+          return lVar1;
+        }
+        iVar3 = iVar3 + -1;
+        lVar1 = (ulong)*pbVar2 + lVar1 * 10 + -0x30;
+        pbVar2 = pbVar2 + 1;
+      } while (iVar3 != 0);
+      return lVar1;
+    }
+  }
+  return 0;
+}
+
+
+// ==== 0011c16c  getString  size=200
+
+/* procfsutils::internal::getString(char const*, int, int, char*, int) */
+
+void procfsutils::internal::getString
+               (char *param_1,int param_2,int param_3,char *param_4,int param_5)
+
+{
+  long lVar1;
+  ulong uVar2;
+  char *pcVar3;
+  long lVar4;
+  
+  uVar2 = (ulong)(uint)param_3;
+  if (param_2 < param_3) {
+    pcVar3 = param_1 + param_2;
+    do {
+      if ((*pcVar3 != ' ') && (*pcVar3 != '\t')) goto LAB_0011c1a0;
+      param_2 = param_2 + 1;
+      pcVar3 = pcVar3 + 1;
+    } while (param_3 != param_2);
+  }
+  else {
+LAB_0011c1a0:
+    if (param_3 <= param_2) {
+LAB_0011c1dc:
+      lVar4 = 0;
+      if ((param_2 < (int)uVar2) && (0 < param_5 + -1)) {
+        lVar4 = 0;
+        do {
+          lVar1 = (long)param_2 + 1 + lVar4;
+          param_4[lVar4] = param_1[lVar4 + param_2];
+          lVar4 = lVar4 + 1;
+          if ((int)uVar2 <= lVar1) break;
+        } while (lVar4 < param_5 + -1);
+      }
+      goto LAB_0011c22c;
+    }
+    uVar2 = (ulong)param_3;
+    do {
+      if ((param_1[uVar2 - 1] != ' ') && (param_1[uVar2 - 1] != '\t')) goto LAB_0011c1dc;
+      uVar2 = uVar2 - 1;
+    } while ((long)param_2 < (long)uVar2);
+  }
+  lVar4 = 0;
+LAB_0011c22c:
+  param_4[lVar4] = '\0';
+  return;
+}
+
+
+// ==== 0011c234  isNumber  size=56
+
+/* procfsutils::internal::isNumber(char const*) */
+
+char * procfsutils::internal::isNumber(char *param_1)
+
+{
+  char cVar1;
+  char *pcVar2;
+  
+  if (param_1 != (char *)0x0) {
+    cVar1 = *param_1;
+    if (cVar1 == '\0') {
+      return (char *)0x0;
+    }
+    pcVar2 = param_1 + 1;
+    do {
+      if (9 < (byte)(cVar1 - 0x30U)) {
+        return (char *)0x0;
+      }
+      cVar1 = *pcVar2;
+      pcVar2 = pcVar2 + 1;
+    } while (cVar1 != '\0');
+    param_1 = (char *)0x1;
+  }
+  return param_1;
+}
+
+
+// ==== 0011c26c  readFile  size=96
+
+/* procfsutils::internal::readFile(char const*, char*, int) */
+
+int procfsutils::internal::readFile(char *param_1,char *param_2,int param_3)
+
+{
+  int __fd;
+  int iVar1;
+  ssize_t sVar2;
+  
+  __fd = __open_2(param_1,0);
+  if (__fd < 0) {
+    iVar1 = -1;
+  }
+  else {
+    sVar2 = read(__fd,param_2,(long)param_3);
+    iVar1 = (int)sVar2;
+    if (iVar1 < 0) {
+      iVar1 = -1;
+    }
+    close(__fd);
+  }
+  return iVar1;
+}
+
+
+// ==== 0011c2cc  parseProcessStatusData  size=20
+
+/* procfsutils::internal::parseProcessStatusData(char const*, int, procfsutils::ProcessStatusData*)
+    */
+
+void procfsutils::internal::parseProcessStatusData
+               (char *param_1,int param_2,ProcessStatusData *param_3)
+
+{
+  parse(param_1,param_2,(DataFileField *)&PTR_DAT_0011f138,0x1b,param_3);
+  return;
+}
+
+
+// ==== 0011c2e0  parse  size=920
+
+/* procfsutils::internal::parse(char const*, int, procfsutils::internal::DataFileField const*, int,
+   void*) */
+
+void procfsutils::internal::parse
+               (char *param_1,int param_2,DataFileField *param_3,int param_4,void *param_5)
+
+{
+  int iVar1;
+  ulong uVar2;
+  long lVar3;
+  int iVar4;
+  undefined4 uVar5;
+  ulong uVar6;
+  int iVar7;
+  int iVar8;
+  byte *pbVar9;
+  long lVar10;
+  ulong uVar11;
+  DataFileField *pDVar12;
+  int iVar13;
+  long local_70;
+  long local_68;
+  
+  lVar3 = tpidr_el0;
+  local_68 = *(long *)(lVar3 + 0x28);
+  if (0 < param_2) {
+    iVar7 = 0;
+    do {
+      iVar8 = iVar7;
+      if (iVar7 < param_2) {
+        pbVar9 = (byte *)(param_1 + iVar7);
+        lVar10 = (long)param_2 - (long)iVar7;
+        iVar1 = iVar7;
+        do {
+          if ((*pbVar9 < 0x3b) &&
+             (iVar8 = iVar1, (1L << ((ulong)*pbVar9 & 0x3f) & 0x400000100000400U) != 0)) break;
+          iVar1 = iVar1 + 1;
+          lVar10 = lVar10 + -1;
+          pbVar9 = pbVar9 + 1;
+          iVar8 = param_2;
+        } while (lVar10 != 0);
+      }
+      iVar1 = iVar8 + 1;
+      iVar13 = iVar1;
+      if (iVar1 < param_2) {
+        lVar10 = 0;
+        do {
+          if (param_1[lVar10 + iVar1] == '\n') {
+            iVar13 = iVar8 + (int)lVar10 + 1;
+            break;
+          }
+          lVar10 = lVar10 + 1;
+          iVar13 = param_2;
+        } while ((long)param_2 - (long)iVar1 != lVar10);
+        if (((iVar1 < iVar13) && (iVar7 < iVar8)) && (0 < param_4)) {
+          uVar11 = 0;
+          pDVar12 = param_3;
+          do {
+            iVar4 = strncmp(param_1 + iVar7,*(char **)pDVar12,(long)(iVar8 - iVar7));
+            if (iVar4 == 0) {
+              uVar11 = uVar11 & 0xffffffff;
+              switch(*(undefined4 *)(param_3 + uVar11 * 0x20 + 0x18)) {
+              case 0:
+                pDVar12 = param_3 + uVar11 * 0x20;
+                if (*(long *)(pDVar12 + 0x10) != 8) goto switchD_0011c494_default;
+                local_70 = getByteCount(param_1,iVar1,iVar13);
+                break;
+              case 1:
+                if (*(long *)(param_3 + uVar11 * 0x20 + 0x10) == 4) {
+                  uVar6 = getByteCount(param_1,iVar1,iVar13);
+                  if ((long)uVar6 < 0x20000000000) {
+                    uVar2 = uVar6 + 0x3ff;
+                    if (-1 < (long)uVar6) {
+                      uVar2 = uVar6;
+                    }
+                    uVar5 = (undefined4)(uVar2 >> 10);
+                  }
+                  else {
+                    uVar5 = 0xffffffff;
+                  }
+                  local_70 = CONCAT44(local_70._4_4_,uVar5);
+                  *(undefined4 *)((long)param_5 + *(long *)(param_3 + uVar11 * 0x20 + 8)) = uVar5;
+                }
+                goto switchD_0011c494_default;
+              case 2:
+                if (*(long *)(param_3 + uVar11 * 0x20 + 0x10) == 8) {
+                  lVar10 = getByteCount(param_1,iVar1,iVar13);
+                  local_70 = lVar10 + 0x3ff;
+                  if (-1 < lVar10) {
+                    local_70 = lVar10;
+                  }
+                  local_70 = local_70 >> 10;
+                  *(long *)((long)param_5 + *(long *)(param_3 + uVar11 * 0x20 + 8)) = local_70;
+                }
+                goto switchD_0011c494_default;
+              case 3:
+                if (*(long *)(param_3 + uVar11 * 0x20 + 0x10) == 4) {
+                  lVar10 = getNumber(param_1,iVar1,iVar13);
+                  uVar5 = (undefined4)lVar10;
+                  if (0x7fffffff < lVar10) {
+                    uVar5 = 0xffffffff;
+                  }
+                  local_70 = CONCAT44(local_70._4_4_,uVar5);
+                  *(undefined4 *)((long)param_5 + *(long *)(param_3 + uVar11 * 0x20 + 8)) = uVar5;
+                }
+                goto switchD_0011c494_default;
+              case 4:
+                pDVar12 = param_3 + uVar11 * 0x20;
+                if (*(long *)(pDVar12 + 0x10) != 8) goto switchD_0011c494_default;
+                local_70 = getNumber(param_1,iVar1,iVar13);
+                break;
+              case 5:
+                getString(param_1,iVar1,iVar13,
+                          (char *)((long)param_5 + *(long *)(param_3 + uVar11 * 0x20 + 8)),
+                          *(int *)(param_3 + uVar11 * 0x20 + 0x10));
+                goto switchD_0011c494_default;
+              case 6:
+                local_70 = CONCAT71(local_70._1_7_,0x20);
+                getString(param_1,iVar1,iVar13,(char *)&local_70,2);
+                *(undefined1 *)((long)param_5 + *(long *)(param_3 + uVar11 * 0x20 + 8)) =
+                     (undefined1)local_70;
+              default:
+                goto switchD_0011c494_default;
+              }
+              *(long *)((long)param_5 + *(long *)(pDVar12 + 8)) = local_70;
+              break;
+            }
+            uVar11 = uVar11 + 1;
+            pDVar12 = pDVar12 + 0x20;
+          } while ((uint)param_4 != uVar11);
+        }
+      }
+switchD_0011c494_default:
+      iVar7 = iVar13 + 1;
+    } while (iVar7 < param_2);
+  }
+  if (*(long *)(lVar3 + 0x28) != local_68) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0011c678  parseVmStatData  size=60
+
+/* procfsutils::internal::parseVmStatData(char const*, int, procfsutils::VmStatData*) */
+
+void procfsutils::internal::parseVmStatData(char *param_1,int param_2,VmStatData *param_3)
+
+{
+  parse(param_1,param_2,(DataFileField *)&PTR_s_pswpin_0011f498,2,param_3);
+  *(long *)(param_3 + 8) = *(long *)(param_3 + 8) << 2;
+  *(long *)param_3 = *(long *)param_3 << 2;
+  return;
+}
+
+
+// ==== 0011c6b4  parseBlockDeviceStatData  size=212
+
+/* procfsutils::internal::parseBlockDeviceStatData(char const*, procfsutils::BlockDeviceStatData*)
+    */
+
+void procfsutils::internal::parseBlockDeviceStatData(char *param_1,BlockDeviceStatData *param_2)
+
+{
+  BlockDeviceStatData *pBVar1;
+  BlockDeviceStatData *pBVar2;
+  BlockDeviceStatData *pBVar3;
+  int iVar4;
+  
+  pBVar1 = param_2 + 0x10;
+  pBVar2 = param_2 + 0x30;
+  pBVar3 = param_2 + 0x68;
+  iVar4 = sscanf(param_1,"%ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld",param_2,
+                 param_2 + 8,pBVar1,param_2 + 0x18,param_2 + 0x20,param_2 + 0x28,pBVar2,
+                 param_2 + 0x38,param_2 + 0x40,param_2 + 0x48,param_2 + 0x50,param_2 + 0x58,
+                 param_2 + 0x60,pBVar3,param_2 + 0x70);
+  if (iVar4 == 0xf) {
+    *(long *)pBVar1 = *(long *)pBVar1 << 9;
+    *(long *)pBVar2 = *(long *)pBVar2 << 9;
+    *(long *)pBVar3 = *(long *)pBVar3 << 9;
+  }
+  else {
+    *(undefined8 *)(param_2 + 0x70) = 0;
+    *(undefined8 *)(param_2 + 0x58) = 0;
+    *(undefined8 *)(param_2 + 0x50) = 0;
+    *(undefined8 *)(param_2 + 0x68) = 0;
+    *(undefined8 *)(param_2 + 0x60) = 0;
+    *(undefined8 *)(param_2 + 0x38) = 0;
+    *(undefined8 *)(param_2 + 0x30) = 0;
+    *(undefined8 *)(param_2 + 0x48) = 0;
+    *(undefined8 *)(param_2 + 0x40) = 0;
+    *(undefined8 *)(param_2 + 0x18) = 0;
+    *(undefined8 *)(param_2 + 0x10) = 0;
+    *(undefined8 *)(param_2 + 0x28) = 0;
+    *(undefined8 *)(param_2 + 0x20) = 0;
+    *(undefined8 *)(param_2 + 8) = 0;
+    *(undefined8 *)param_2 = 0;
+  }
+  return;
+}
+
+
+// ==== 0011c788  Log  size=148
+
+/* xrlogger::Log(xrlogger::LoggingSeverity, char const*, char const*, ...) */
+
+void xrlogger::Log(void...)
+
+{
+  long lVar1;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  long lVar2;
+  undefined1 auStack_a0 [8];
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined1 *local_70;
+  undefined1 **ppuStack_68;
+  undefined1 *puStack_60;
+  undefined8 uStack_58;
+  
+  lVar1 = tpidr_el0;
+  lVar2 = *(long *)(lVar1 + 0x28);
+  ppuStack_68 = &local_70;
+  puStack_60 = auStack_a0;
+  uStack_58 = 0xffffff80ffffffd8;
+  local_98 = in_x3;
+  uStack_90 = in_x4;
+  local_88 = in_x5;
+  uStack_80 = in_x6;
+  local_78 = in_x7;
+  local_70 = (undefined1 *)register0x00000008;
+  LogWriter::Write();
+  if (*(long *)(lVar1 + 0x28) == lVar2) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011c81c  Write  size=108
+
+/* xrlogger::LogWriter::Write(xrlogger::LoggingSeverity, char const*, char const*, std::__va_list)
+    */
+
+void xrlogger::LogWriter::Write
+               (uint param_1,undefined8 param_2,undefined8 param_3,undefined8 *param_4)
+
+{
+  long lVar1;
+  undefined4 uVar2;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined8 uStack_40;
+  undefined8 uStack_38;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if (param_1 < 5) {
+    uVar2 = *(undefined4 *)(&DAT_0010bd6c + (long)(int)param_1 * 4);
+  }
+  else {
+    uVar2 = 0;
+  }
+  uStack_48 = param_4[1];
+  local_50 = *param_4;
+  uStack_38 = param_4[3];
+  uStack_40 = param_4[2];
+  __android_log_vprint(uVar2,param_2,param_3,&local_50);
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0011c890  FUN_0011c890  size=20
+
+void FUN_0011c890(void)
+
+{
+  (*(code *)PTR_0011f8f0)();
+  return;
+}
+

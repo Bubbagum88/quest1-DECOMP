@@ -1,0 +1,15 @@
+package kotlinx.coroutines;
+
+import kotlin.Metadata;
+import kotlin.jvm.JvmField;
+import kotlinx.coroutines.internal.Symbol;
+import org.jetbrains.annotations.NotNull;
+
+@Metadata
+/* loaded from: classes.dex */
+public final class CancellableContinuationImplKt {
+
+    @JvmField
+    @NotNull
+    public static final Symbol RESUME_TOKEN = new Symbol("RESUME_TOKEN");
+}

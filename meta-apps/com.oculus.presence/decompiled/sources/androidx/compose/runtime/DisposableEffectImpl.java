@@ -1,0 +1,33 @@
+package androidx.compose.runtime;
+
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+
+/* loaded from: classes2.dex */
+public final class DisposableEffectImpl implements RememberObserver {
+    public final Function1 effect;
+    public DisposableEffectResult onDispose;
+
+    public DisposableEffectImpl(Function1 function1) {
+        Intrinsics.A03(function1, 1);
+        this.effect = function1;
+    }
+
+    @Override // androidx.compose.runtime.RememberObserver
+    public void onAbandoned() {
+    }
+
+    @Override // androidx.compose.runtime.RememberObserver
+    public void onForgotten() {
+        DisposableEffectResult disposableEffectResult = this.onDispose;
+        if (disposableEffectResult != null) {
+            disposableEffectResult.dispose();
+        }
+        this.onDispose = null;
+    }
+
+    @Override // androidx.compose.runtime.RememberObserver
+    public void onRemembered() {
+        this.onDispose = (DisposableEffectResult) this.effect.invoke(EffectsKt.InternalDisposableEffectScope);
+    }
+}

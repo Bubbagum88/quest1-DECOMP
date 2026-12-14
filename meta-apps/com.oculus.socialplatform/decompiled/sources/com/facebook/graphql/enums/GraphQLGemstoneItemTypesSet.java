@@ -1,0 +1,29 @@
+package com.facebook.graphql.enums;
+
+import com.facebook.infer.annotation.Nullsafe;
+import com.facebook.proguard.annotations.DoNotStrip;
+import com.oculus.graphql.facebook.calls.FriendingOrigin;
+import com.oculus.graphql.oculus.calls.JoinableVideoChatsVisibilityMode;
+import com.oculus.graphql.oculus.calls.TessaUXPhaseType;
+import java.util.Set;
+import kotlin.C1Gc;
+
+@DoNotStrip
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes2.dex */
+public class GraphQLGemstoneItemTypesSet {
+    public static Set<String> A00;
+
+    static {
+        String[] strArr = new String[74];
+        System.arraycopy(new String[]{"COLLEGE_ABOUT", "COMPANY_ABOUT", "CURRENT_CITY_ABOUT", "DATING_INTENTS", "DATING_QUESTIONS", "DRINKING_FREQUENCY", "EDUCATION_LEVEL", "GENDER_ABOUT", "GRAD_SCHOOL_ABOUT", "HAS_KIDS_DETAILS", "HEIGHT_DETAILS", "HIGH_SCHOOL_ABOUT", "HOBBIES", "HOMETOWN_ABOUT", TessaUXPhaseType.INTRO, "INSTAGRAM_PHOTO", "LANGUAGES", "OCCUPATION_ABOUT", "PROFILE_COVER_PHOTO", "PROFILE_OTHER_PHOTOS", "RELIGIOUS_VIEWS_DETAILS", "SMOKING_FREQUENCY", "SAVED_PIN_LOCATION", "SCHOOL_ABOUT", "AGE_ABOUT", "PROFILE_SONG", "SOCIAL_BADGE_COMPLIMENTS"}, 0, strArr, 0, 27);
+        System.arraycopy(new String[]{"MUTUAL_COMPANIES", "MUTUAL_DATING_INTENT", "MUTUAL_DRINKING_FREQUENCY", "MUTUAL_EVENTS", "MUTUAL_FEED_INTERESTS", "MUTUAL_FRIENDS", "MUTUAL_GROUPS", "MUTUAL_HAS_KIDS", "MUTUAL_HOBBIES", "MUTUAL_HOMETOWN", "MUTUAL_OCCUPATIONS", "MUTUAL_LANGUAGES", "MUTUAL_RELIGIOUS_VIEWS", "MUTUAL_SCHOOLS", "MUTUAL_SMOKING_FREQUENCY", "MUTUAL_MUSIC_ARTISTS", "COLLECTIVE_MUTUALITIES", "AGE_RANGE_PREFERENCE", "DISTANCE_PREFERENCE", "FOF_PREFERENCE", "HAS_KIDS_PREFERENCE", "HEIGHT_PREFERENCE", "INTERESTED_IN_GENDER_PREFERENCE", "RELIGIOUS_VIEWS_PREFERENCE", "AGE_RANGE_PREFERENCE_STRICTNESS", "DISTANCE_PREFERENCE_STRICTNESS", "STORY_CARD"}, 0, strArr, 27, 27);
+        System.arraycopy(new String[]{"FB_STORIES", "IG_STORIES", JoinableVideoChatsVisibilityMode.NONE, "CAMPAIGN", "INTEREST", FriendingOrigin.MESSAGE, "MESSAGE_PREVIEW", "SECRET_CRUSH", "POP_UP_INBOX_VIDEO_CHAT", "POP_UP_INBOX_SINGLE_SELECT", "POP_UP_INBOX_MULTI_SELECT", "MANUAL_INBOX_SINGLE_SELECT", "MANUAL_INBOX_MULTI_SELECT", "MANUAL_THREAD_SINGLE_SELECT", "MANUAL_THREAD_MULTI_SELECT", "XMAT_THREAD_VIDEO_CHAT", "XMAT_THREAD_SINGLE_SELECT", "XMAT_THREAD_MULTI_SELECT", "FRIENDING_HOBBIES", "FRIENDING_LIFE_STAGES"}, 0, strArr, 54, 20);
+        A00 = C1Gc.A12(strArr);
+    }
+
+    @DoNotStrip
+    public static Set<String> getSet() {
+        return A00;
+    }
+}

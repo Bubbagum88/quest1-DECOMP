@@ -1,0 +1,540 @@
+address	name	size	chunk	strings_referenced
+001092c0	FUN_001092c0	1	part001.c	
+00110c44	_start	8	part001.c	
+00110c4c	_start_main	72	part001.c	
+00110c94	main	456	part001.c	VrApiService | Error check CAP_SYS_NICE capability for process %d: %s | Successfully assign service process %d to have setsched capability | Error set cap %u for process %d:  %s | VrApi
+00110e5c	pair<char_const*,android::sp<OVR::OS::VrApiService>&,false>	104	part001.c	
+00110ec4	FUN_00110ec4	96	part001.c	
+00110f24	ServiceHost	308	part001.c	VrApiService | Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
+00111058	startThreadPool	116	part001.c	
+001110cc	FUN_001110cc	60	part001.c	
+00111108	FUN_00111108	80	part001.c	
+00111158	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+001111c4	FUN_001111c4	624	part001.c	
+00111434	FUN_00111434	128	part001.c	
+001114b4	FUN_001114b4	228	part001.c	
+00111598	operator()	536	part001.c	
+001117b0	__hash_len_0_to_16	260	part001.c	
+001118b4	__hash_len_17_to_32	184	part001.c	
+0011196c	__hash_len_33_to_64	192	part001.c	
+00111a2c	operator()	112	part001.c	
+00111a9c	compare	80	part001.c	
+00111aec	FUN_00111aec	468	part001.c	
+00111cc0	~unordered_map	4	part001.c	
+00111cc4	getDisplayParamsStub	128	part001.c	/system/etc/display.conf
+00111d44	getDevicePropsStub	64	part001.c	/system/etc/device_props.json
+00111d84	VrApiService	428	part001.c	display_ == nullptr | VrApiService | Invalid display | displayParams_ == nullptr | Invalid display config | deviceProperties_ == nullptr | Invalid device props
+00111f30	getPerformanceRange	248	part001.c	
+00112028	lockVrPerformance	380	part001.c	VrApiService | %s: Failure to request perf lock for client: %d (CLOCK_DOMAIN_CPU level %d) | lockVrPerformance | %s: Failure to request perf lock for client: %d (CLOCK_DOMAIN_GPU level %d) | %s: denied: process %d (uid %d) doesn't have the required permission | com.oculus.permission.SET_PERF_LEVEL
+001121a4	releaseVrPerformance	172	part001.c	VrApiService | %s: Failure to release perf lock for client: %d for CLOCK_DOMAIN_CPU | releaseVrPerformance | %s: Failure to release perf lock for client: %d for CLOCK_DOMAIN_GPU
+00112250	setThreadPolicy	492	part001.c	VrApiService | Error set scheduler for process %d thread %d to %d : %s (%d) | %s: policy %d or level %d out of range\n | setThreadPolicy | %s: denied: process %d invalid thread %d | %s: process %d (uid %d) doesn't own thread %d | com.oculus.permission.SET_THREAD_POLICY
+0011243c	getDeviceProperty	136	part001.c	
+001124c4	get<android::String16>	180	part001.c	
+00112578	setDeviceProperty	60	part001.c	
+001125b4	set<android::String16>	164	part001.c	
+00112658	setDisplayBrightness	92	part001.c	VrApiService | Error setting display brightness
+001126b4	getDisplayBrightness	132	part001.c	VrApiService | Invalid value read in getDisplayBrightness | returnValue == nullptr | display brightness return value is null
+00112738	getDisplayParams	136	part001.c	returnValue == nullptr | VrApiService | display params return value is null
+001127c0	getClockFrequencies	180	part001.c	
+00112874	getCurrentClockFrequency	392	part001.c	
+001129fc	vector	100	part001.c	
+00112a60	getCurrentClockPerfLevel	72	part001.c	
+00112aa8	getPowerLevelState	28	part001.c	
+00112ac4	getSupportedDisplayRefreshRates	148	part001.c	
+00112b58	setDisplayRefreshRate	84	part001.c	
+00112bac	reportDisplayRefreshRateChange	404	part001.c	oculus_mobile_os_display_refresh_rate_change | refresh_rate | success | VrApiService | Failed to create telemetry handler | Failed to create telemetry event
+00112d40	allowUidHighPriorityContext	312	part001.c	VrApiService | allowUidHighPriorityContext denied: uids must match | %s: denied: process %d (uid %d) doesn't have the required permission | canAllowUidMaximumPriority | com.oculus.permission.ALLOW_UID_HIGH_PRIORITY
+00112e78	allowTidMaximumPriorityContext	296	part001.c	VrApiService | %s: denied: process %d (uid %d) doesn't have the required permission | canAllowTidMaximumPriority | com.oculus.permission.ALLOW_TID_MAXIMUM_PRIORITY
+00112fa0	getThermalStatus	16	part001.c	
+00112fb0	getCurrentTemperatures	148	part001.c	
+00113044	getTemperatureThrottlingThresholds	148	part001.c	
+001130d8	getColorTemperatureMin	16	part001.c	
+001130e8	getColorTemperatureDefault	16	part001.c	
+001130f8	getColorTemperatureMax	16	part001.c	
+00113108	dump	1348	part001.c	System properties:\n |   %s: %s\n | Current system brightness: %d\n | Display parameters:\n |   Scanout direction: %d\n |   Shutter type: %d\n |   Front buffer swap timings: %s\n |   Swap buffer swap timings: %s\n | Supported performance ranges:\n |   CPU: %d - %d\n |   GPU: %d - %d\n | Supported refresh rates:\n |   %d fps\n | Thermal:\n |     Power Level : %d\n |   Thermal Status: %d\n
+0011364c	dump	28	part001.c	
+00113668	FUN_00113668	112	part001.c	
+001136d8	~ISettingsProxy	4	part001.c	
+001136dc	FUN_001136dc	8	part001.c	
+001136e4	getInterfaceDescriptor	4	part001.c	
+001136e8	queryLocalInterface	156	part001.c	oculus.internal.IVrApiService
+00113784	queryLocalInterface	156	part001.c	oculus.internal.IVrApiService
+00113820	getInterfaceDescriptor	8	part001.c	
+00113828	~VrApiService	44	part001.c	
+00113854	~VrApiService	52	part001.c	
+00113888	~VrApiService	48	part001.c	
+001138b8	~VrApiService	8	part001.c	
+001138c0	~VrApiService	56	part001.c	
+001138f8	~VrApiService	16	part001.c	
+00113908	string<decltype(nullptr)>	152	part001.c	
+001139a0	FUN_001139a0	60	part001.c	
+001139dc	FUN_001139dc	76	part001.c	
+00113a28	__destroy<std::pair<android::String16_const,std::string>>	48	part001.c	
+00113a58	isHeadless	116	part001.c	ro.surface_flinger.use_headless_mode
+00113acc	checkProcessOwnThread	320	part001.c	/proc/%d/task/%d | VrApiService | stat(%s) failed, reason: %s | /proc/%d/task
+00113c0c	snprintf	152	part001.c	
+00113ca4	FUN_00113ca4	316	part001.c	
+00113de0	FUN_00113de0	68	part001.c	
+00113e24	~ostringstream	132	part001.c	
+00113ea8	~ostringstream	140	part001.c	
+00113f34	~ostringstream	140	part001.c	
+00113fc0	~ostringstream	148	part001.c	
+00114054	~stringbuf	64	part001.c	
+00114094	~stringbuf	72	part001.c	
+001140dc	seekoff	244	part001.c	
+001141d0	seekpos	20	part001.c	
+001141e4	underflow	80	part001.c	
+00114234	pbackfail	112	part001.c	
+001142a4	overflow	384	part001.c	
+00114424	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00114554	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+001146e4	str	312	part001.c	
+0011481c	toShared<OSSDK::UnifiedTelemetry::v2::ITelemetryHandler>	116	part001.c	
+00114890	create	96	part001.c	
+001148f0	init	112	part001.c	
+00114960	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v2::createTelemetryHandlerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createTelemetryHandler
+00114a0c	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00114aec	destroy	56	part001.c	
+00114b24	init	112	part001.c	
+00114b94	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v2::createTelemetryHandlerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryHandler
+00114c40	ITelemetryHandler*)	4	part001.c	
+00114c44	~__shared_ptr_pointer	36	part001.c	
+00114c68	FUN_00114c68	12	part001.c	
+00114c74	~Temperature	4	part001.c	
+00114c78	~VrApiService	224	part001.c	
+00114d58	reset	60	part001.c	
+00114d94	reset	60	part001.c	
+00114dd0	FUN_00114dd0	60	part001.c	
+00114e0c	FUN_00114e0c	80	part001.c	
+00114e5c	__vallocate	68	part001.c	
+00114ea0	FUN_00114ea0	672	part001.c	
+00115140	FUN_00115140	108	part001.c	
+001151ac	FUN_001151ac	228	part001.c	
+00115290	FUN_00115290	548	part001.c	
+001154b4	FUN_001154b4	88	part001.c	
+0011550c	reset	60	part001.c	
+00115548	fromString	116	part001.c	
+001155bc	FUN_001155bc	360	part001.c	
+00115724	toString	104	part001.c	
+0011578c	assign<int*>	316	part001.c	
+001158c8	FUN_001158c8	112	part001.c	
+00115938	FUN_00115938	108	part001.c	
+001159a4	FUN_001159a4	112	part001.c	
+00115a14	FUN_00115a14	108	part001.c	
+00115a80	toShared<OSSDK::UnifiedTelemetry::v1::ITelemetryEvent>	116	part001.c	
+00115af4	destroy	56	part001.c	
+00115b2c	init	112	part001.c	
+00115b9c	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v1::ITelemetryEvent::rawToPtr(OSSDK::UnifiedTelemetry::v1::ITelemetryEvent*)::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryEvent
+00115c48	ITelemetryEvent*)	4	part001.c	
+00115c4c	_GLOBAL__sub_I_VrApiService.cpp	416	part001.c	device_model | ro.product.device | hmt_device_model | ro.product.variant | settings_uri | ro.ovr.settings_uri | global_cac | persist.ovr.global_cac
+00115dec	Android10Display	428	part001.c	default | composer == nullptr | VrApiService | Could not access Composer hal. | !ret.isOk() | Could not obtain refresh rates from device. | mSupportedRefreshRates.empty() | could not support any refresh-rates
+00115f98	setRefreshRate	592	part001.c	default | VrApiService | hardware composer failed to set the refresh-rate to %dHz | dynamic refresh-rate not supported | refresh-rate %dHz is not supported | Could not access Composer hal. | refresh-rate changed to %dHz
+001161e8	allowTidHighPriorityContext	244	part001.c	default | VrApiService | Couldn't set tid %d to high priority context
+001162dc	allowUidHighPriorityContext	244	part001.c	default | VrApiService | Couldn't set uid %d to high priority context
+001163d0	~IDisplay	40	part001.c	
+001163f8	~Android10Display	64	part001.c	
+00116438	getSupportedRefreshRates	12	part001.c	
+00116444	supportDynamicRefreshRate	8	part001.c	
+0011644c	~Parcelable	4	part001.c	
+00116450	__clone	56	part001.c	
+00116488	__clone	24	part001.c	
+001164a0	operator()	132	part001.c	
+00116524	operator.cast.to.vector	88	part001.c	
+0011657c	FUN_0011657c	76	part001.c	
+001165c8	Android10Thermal	104	part001.c	
+00116630	initThermalHal	824	part001.c	VrApiService | Unable to get Thermal HAL V2.0 | registerThermalCallback failed, status: %s
+00116968	initSensorThermalStatus	508	part001.c	VrApiService | initSensorThermalStatus failed, Thermal HAL not initialized | initSensorThermalStatus failed, Thermal HAL callback not initialized | getCurrentTemperatures failed, status: %s
+00116b64	FUN_00116b64	116	part001.c	
+00116bd8	FUN_00116bd8	100	part001.c	
+00116c3c	setSensorThermalStatus	268	part001.c	VrApiService | calculated an invalid thermal status: %d
+00116d48	~hidl_vec	100	part001.c	
+00116dac	getCurrentTemperatures	856	part001.c	VrApiService | Failed to normalize the temperature reading for domain %d
+00117104	~map	8	part001.c	
+0011710c	getTemperatureThrottlingThresholds	656	part001.c	
+0011739c	notifyThrottling	156	part001.c	
+00117438	isRemote	8	part001.c	
+00117440	~PowerHalDeathRecipient	8	part001.c	
+00117448	~PowerHalDeathRecipient	40	part001.c	
+00117470	~PowerHalDeathRecipient	20	part001.c	
+00117484	~PowerHalDeathRecipient	48	part001.c	
+001174b4	~Android10Thermal	156	part001.c	
+00117550	~Android10Thermal	36	part001.c	
+00117574	serviceDied	80	part001.c	VrApiService | IThermal HAL died
+001175c4	operator()	56	part001.c	
+001175fc	operator()	24	part001.c	
+00117614	operator()	328	part001.c	VrApiService | Failed to init the shutdown threshold map, %s
+0011775c	FUN_0011775c	64	part001.c	
+0011779c	FUN_0011779c	72	part001.c	
+001177e4	FUN_001177e4	60	part001.c	
+00117820	FUN_00117820	68	part001.c	
+00117864	__clone	56	part001.c	
+0011789c	__clone	24	part001.c	
+001178b4	operator()	128	part001.c	
+00117934	__clone	56	part001.c	
+0011796c	__clone	24	part001.c	
+00117984	operator()	56	part001.c	
+001179bc	operator=	136	part001.c	
+00117a44	copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>>	224	part001.c	
+00117b24	FUN_00117b24	784	part001.c	
+00117e34	FUN_00117e34	228	part001.c	
+00117f18	FUN_00117f18	600	part001.c	
+00118170	FUN_00118170	204	part001.c	
+0011823c	FUN_0011823c	84	part001.c	
+00118290	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00118428	__clone	56	part001.c	
+00118460	__clone	24	part001.c	
+00118478	operator()	328	part001.c	VrApiService | Failed to get current temperatures from HAL, %s
+001185c0	FUN_001185c0	372	part001.c	
+00118734	FUN_00118734	88	part001.c	
+0011878c	__clone	56	part001.c	
+001187c4	__clone	24	part001.c	
+001187dc	operator()	456	part001.c	VrApiService | Failed to init the shutdown threshold map, %s
+001189a4	FUN_001189a4	320	part001.c	
+00118ae4	reset	68	part001.c	
+00118b28	FUN_00118b28	284	part001.c	
+00118c44	__swap_out_circular_buffer	120	part001.c	
+00118cbc	FUN_00118cbc	296	part001.c	
+00118de4	FUN_00118de4	100	part001.c	
+00118e48	FUN_00118e48	100	part001.c	
+00118eac	FUN_00118eac	88	part001.c	
+00118f04	__construct_backward<oculus::internal::TemperatureThrottlingThresholds*>	156	part001.c	
+00118fa0	contains	28	part001.c	
+00118fbc	get	40	part001.c	
+00118fe4	createFromFile	796	part001.c	VrApiService | File %s not found | invalid value detected for %s\n
+00119300	FUN_00119300	88	part001.c	
+00119358	~ifstream	84	part001.c	
+001193ac	createStub	124	part001.c	
+00119428	FUN_00119428	116	part001.c	
+0011949c	~ifstream	96	part001.c	
+001194fc	~ifstream	92	part001.c	
+00119558	~ifstream	104	part001.c	
+001195c0	~filebuf	92	part001.c	
+0011961c	close	120	part001.c	
+00119694	~filebuf	36	part001.c	
+001196b8	imbue	240	part001.c	
+001197a8	setbuf	248	part001.c	
+001198a0	seekoff	192	part001.c	
+00119960	seekpos	112	part001.c	
+001199d0	sync	496	part001.c	
+00119bc0	underflow	632	part001.c	
+00119e38	pbackfail	96	part001.c	
+00119e98	overflow	476	part001.c	
+0011a074	__throw_bad_cast	12	part001.c	
+0011a080	__write_mode	104	part001.c	
+0011a0e8	~__vector_base	56	part001.c	
+0011a120	clear	84	part001.c	
+0011a174	filebuf	256	part001.c	
+0011a274	FUN_0011a274	672	part001.c	
+0011a514	FUN_0011a514	108	part001.c	
+0011a580	_GLOBAL__sub_I_DeviceProperties.cpp	68	part001.c	
+0011a5c4	Android10Scheduler	220	part001.c	/system/etc/threadpolicy.conf | loadThreadPolicyConfig(kConfigFile) != 0 | VrApiService | Failed to load scheduler configuration
+0011a6a0	loadThreadPolicyConfig	732	part001.c	VrApiService | Failed to open config file: %s | THREAD_POLICIES | BACKGROUND | COMPUTE | Failed to parse config file: %s | Configuration missing for policy: %s
+0011a97c	setThreadPolicy	312	part001.c	VrApiService | Failed to set affinity for thread %d, err: %d | Invalid policy: %d | Invalid thread: %d
+0011aab4	ThreadPolicyConfig	860	part001.c	policy | SCHED_OTHER | SCHED_FIFO | SCHED_RR | SCHED_BATCH | SCHED_IDLE | VrApiService | Unknown scheduling policy specified: %s | rtprio | cpuset
+0011ae10	~Android10Scheduler	20	part001.c	
+0011ae24	~Android10Scheduler	52	part001.c	
+0011ae58	FUN_0011ae58	72	part001.c	
+0011aea0	FUN_0011aea0	300	part001.c	
+0011afcc	FUN_0011afcc	48	part001.c	
+0011affc	FUN_0011affc	72	part001.c	
+0011b044	FUN_0011b044	224	part001.c	
+0011b124	FUN_0011b124	76	part001.c	
+0011b170	FUN_0011b170	180	part001.c	
+0011b224	FUN_0011b224	528	part001.c	
+0011b434	FUN_0011b434	228	part001.c	
+0011b518	FUN_0011b518	368	part001.c	
+0011b688	createDisplayParamsFromFile	1388	part001.c	VrApiService | File %s not found | DIRECTION | SHUTTER_TYPE | SWAP_TIMING_FRONT_BUFFER | SWAP_TIMING_SWAPPED_BUFFER | NIGHT_DISPLAY_AVAILABLE | NIGHT_DISPLAY_COLOR_TEMPERATURE_MIN | NIGHT_DISPLAY_COLOR_TEMPERATURE_DEFAULT | NIGHT_DISPLAY_COLOR_TEMPERATURE_MAX | Failed to parse display parameters from %s | %s contains %zu elements, expected %zu
+0011bbf4	getPowerHal	588	part001.c	
+0011be40	operator.cast.to.sp	76	part001.c	
+0011be8c	~Return	60	part001.c	
+0011bec8	operator=	116	part001.c	
+0011bf3c	sendPerfRequest	116	part001.c	%s: Failed to set cpu power hint | %s: Failed to set gpu power hint | VrApiService | sendPerfRequest
+0011bfb0	sendPerfRequest	272	part001.c	VrApiService | %s: Failed to set power hint for clock domain %d level %d | sendPerfRequest | %s: Could not contact power hint service
+0011c0c0	Power	144	part001.c	
+0011c150	~Power	108	part001.c	
+0011c1bc	getRequiredLevel	116	part001.c	
+0011c230	requestPerfLock	504	part001.c	VrApiService | %s: Requesting perfLock with invalid perf level : %d (clockDomain %d) | requestPerfLock | %s: Requesting perfLock for invalid clockDomain: %d.
+0011c428	releasePerfLock	440	part001.c	VrApiService | %s: Failed for pid %d, clockDomain %d | releasePerfLock | %s: Releasing perfLock for invalid clockDomain: %d. | %s: Unable to find perf client: %d
+0011c5e0	getAvailableFrequencies	636	part001.c	VrApiService | Couldn't connect to clocks interface. | Couldn't request available cpu frequencies | Couldn't request available gpu frequencies
+0011c85c	getPerfRanges	116	part001.c	
+0011c8d0	serviceDied	84	part001.c	
+0011c924	FUN_0011c924	60	part001.c	
+0011c960	FUN_0011c960	68	part001.c	
+0011c9a4	FUN_0011c9a4	592	part001.c	
+0011cbf4	operator()	76	part001.c	
+0011cc40	FUN_0011cc40	52	part001.c	
+0011cc74	FUN_0011cc74	112	part001.c	
+0011cce4	FUN_0011cce4	308	part001.c	
+0011ce18	__clone	56	part001.c	
+0011ce50	__clone	24	part001.c	
+0011ce68	operator()	132	part001.c	
+0011ceec	__clone	56	part001.c	
+0011cf24	__clone	24	part001.c	
+0011cf3c	operator()	136	part001.c	
+0011cfc4	Reader	52	part001.c	
+0011cff8	parse	96	part001.c	
+0011d058	parse	380	part001.c	A valid JSON document must be either an array or an object value.
+0011d1d4	parse	156	part001.c	
+0011d270	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+0011d3b0	readValue	1260	part001.c	Syntax error: value, object or array expected.
+0011d89c	skipCommentTokens	84	part001.c	
+0011d8f0	addError	148	part001.c	
+0011d984	readObject	920	part001.c	Missing '}' or object member name | Missing ':' after object member name | Missing ',' or '}' in object declaration
+0011dd1c	readArray	516	part001.c	Missing ',' or ']' in array declaration
+0011df20	decodeNumber	300	part001.c	
+0011e04c	decodeString	300	part001.c	
+0011e178	readToken	680	part001.c	
+0011e420	readString	100	part001.c	
+0011e484	readComment	296	part001.c	
+0011e5ac	readCStyleComment	92	part001.c	
+0011e608	addComment	392	part001.c	
+0011e790	decodeString	892	part001.c	Bad escape sequence in string | Empty escape sequence in string
+0011eb0c	recoverFromError	96	part001.c	
+0011eb6c	decodeNumber	812	part001.c	' is not a number.
+0011ee98	decodeDouble	720	part001.c	Unable to parse token length | ' is not a number.
+0011f168	decodeUnicodeCodePoint	308	part001.c	additional six characters expected to parse unicode surrogate pair. | expecting another \u token to begin the second half of a unicode surrogate pair
+0011f29c	decodeUnicodeEscapeSequence	352	part001.c	Bad unicode escape sequence in string: four digits expected. | Bad unicode escape sequence in string: hexadecimal digit expected.
+0011f3fc	FUN_0011f3fc	212	part001.c	
+0011f4d0	FUN_0011f4d0	196	part001.c	
+0011f594	getLocationLineAndColumn	136	part001.c	
+0011f61c	getLocationLineAndColumn	104	part001.c	
+0011f684	snprintf	156	part001.c	Line %d, Column %d
+0011f720	getFormattedErrorMessages	812	part001.c	 for detail.\n
+0011fa4c	operator>>	300	part001.c	Error from reader: %s | reader error
+0011fb78	FUN_0011fb78	96	part001.c	
+0011fbd8	FUN_0011fbd8	124	part001.c	
+0011fc54	FUN_0011fc54	428	part001.c	
+0011fe00	push_back	288	part001.c	
+0011ff20	FUN_0011ff20	280	part001.c	
+00120038	FUN_00120038	428	part001.c	
+001201e4	FUN_001201e4	232	part001.c	
+001202cc	FUN_001202cc	600	part001.c	
+00120524	FUN_00120524	1012	part001.c	
+00120918	operator+=	204	part001.c	
+001209e4	deref	12	part001.c	
+001209f0	increment	4	part001.c	
+001209f4	isEqual	44	part001.c	
+00120a20	setComment	212	part001.c	in Json::Value::setComment(): Comments must start with / | in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00120af4	CZString	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00120b8c	CZString	180	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00120c40	Value	132	part001.c	
+00120cc4	Value	32	part001.c	
+00120ce4	Value	32	part001.c	
+00120d04	Value	32	part001.c	
+00120d24	Value	184	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00120ddc	Value	40	part001.c	
+00120e04	Value	372	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00120f78	~Value	156	part001.c	
+00121014	operator=	36	part001.c	
+00121038	swap	112	part001.c	
+001210a8	asCString	92	part001.c	in Json::Value::asCString(): requires stringValue
+00121104	asString	204	part001.c	Type is not convertible to string
+001211d0	asInt	296	part001.c	LargestInt out of Int range | Value is not convertible to Int. | double out of Int range | LargestUInt out of Int range
+001212f8	isInt	144	part001.c	
+00121388	isInt64	140	part001.c	
+00121414	isUInt64	132	part001.c	
+00121498	asFloat	164	part001.c	Value is not convertible to float.
+0012153c	asBool	144	part001.c	Value is not convertible to bool.
+001215cc	isArray	16	part001.c	
+001215dc	isObject	16	part001.c	
+001215ec	operator[]	472	part001.c	in Json::Value::operator[](ArrayIndex): requires arrayValue
+001217c4	operator[]	72	part001.c	in Json::Value::operator[](int index): index cannot be negative
+0012180c	operator[]	8	part001.c	
+00121814	resolveReference	480	part001.c	in Json::Value::resolveReference(): requires objectValue
+001219f4	operator[]	200	part001.c	in Json::Value::operator[](char const*)const: requires objectValue
+00121abc	operator[]	24	part001.c	
+00121ad4	isMember	36	part001.c	
+00121af8	getMemberNames	412	part001.c	in Json::Value::getMemberNames(), value must be objectValue
+00121c94	FUN_00121c94	244	part001.c	
+00121d88	isBool	16	part001.c	
+00121d98	isDouble	68	part001.c	
+00121ddc	isString	16	part001.c	
+00121dec	setComment	88	part001.c	
+00121e44	setComment	20	part001.c	
+00121e58	setOffsetStart	8	part001.c	
+00121e60	setOffsetLimit	8	part001.c	
+00121e68	begin	56	part001.c	
+00121ea0	end	56	part001.c	
+00121ed8	FUN_00121ed8	76	part001.c	
+00121f24	__destroy<std::pair<Json::Value::CZString_const,Json::Value>>	68	part001.c	
+00121f68	operator++	60	part001.c	
+00121fa4	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	160	part001.c	
+00122044	FUN_00122044	192	part001.c	
+00122104	FUN_00122104	496	part001.c	
+001222f4	FUN_001222f4	224	part001.c	
+001223d4	FUN_001223d4	112	part001.c	
+00122444	FUN_00122444	116	part001.c	
+001224b8	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+0012286c	__split_buffer	116	part001.c	
+001228e0	~__split_buffer	56	part001.c	
+00122918	__destruct_at_end	84	part001.c	
+0012296c	__push_back_slow_path<std::string>	352	part001.c	
+00122acc	valueToString	160	part001.c	
+00122b6c	valueToString	132	part001.c	
+00122bf0	valueToString	232	part001.c	%.16g | -1e+9999 | 1e+9999
+00122cd8	snprintf	152	part001.c	
+00122d70	__push_back_slow_path<std::string_const&>	336	part001.c	
+00122ec0	__android_log_cache_available	152	part001.c	
+00122f58	__android_log_close	220	part001.c	
+00123034	__write_to_log_init	468	part001.c	stderr
+00123208	___android_log_write	20	part001.c	
+0012321c	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+001233f8	snprintf	164	part001.c	
+0012349c	___android_log_vprint	124	part001.c	
+00123518	__android_log_print	188	part001.c	
+001235d4	__android_log_buf_print	204	part001.c	
+001236a0	__android_log_assert	104	part001.c	
+00123708	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+00123810	__android_log_buf_assert	80	part001.c	
+00123860	___android_log_bwrite	108	part001.c	
+001238cc	___android_log_btwrite	124	part001.c	
+00123948	___android_log_bswrite	156	part001.c	
+001239e4	___android_log_security_bswrite	156	part001.c	
+00123a80	__write_to_log_daemon	748	part001.c	
+00123d6c	check_log_uid_permissions	268	part001.c	
+00123e78	__android_log_config_write	200	part001.c	
+00123f40	__android_log_add_transport	204	part001.c	
+0012400c	__android_log_config_write_close	132	part001.c	
+00124090	__android_log_lock	12	part001.c	
+0012409c	__android_log_trylock	12	part001.c	
+001240a8	__android_log_unlock	12	part001.c	
+001240b4	stderrAvailable	28	part001.c	
+001240d0	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+0012424c	stderrClose	76	part001.c	
+00124298	stderrWrite	480	part001.c	
+00124478	android_log_shouldPrintLine	104	part001.c	
+001244e0	android_log_format_new	88	part001.c	
+00124538	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+001245f4	android_log_setPrintFormat	224	part001.c	
+001246d4	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+00124a28	android_log_addFilterRule	408	part001.c	
+00124bc0	android_log_addFilterString	188	part001.c	
+00124c7c	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+00124dec	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00125128	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+00125dfc	FUN_00125dfc	172	part001.c	
+00125ea8	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+00126e1c	convertPrintable	488	part001.c	
+00127004	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+00127108	readSeconds	168	part001.c	
+001271b0	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0012740c	find	128	part001.c	
+0012748c	find	92	part001.c	
+001274e8	find	92	part001.c	
+00127544	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+001278e8	EventTagMap	84	part001.c	
+0012793c	~EventTagMap	148	part001.c	
+001279d0	android_closeEventTagMap	44	part001.c	
+001279fc	android_lookupEventTag_len	100	part001.c	
+00127a60	__getEventTag	304	part001.c	getEventTag id=%u
+00127b90	android_lookupEventFormat_len	100	part001.c	
+00127bf4	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+00127fcc	endOfTag	100	part001.c	_.-@,
+00128030	~MapString	64	part001.c	
+00128070	MapString	92	part001.c	
+001280cc	MapString	112	part001.c	
+0012813c	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+001285dc	FUN_001285dc	84	part001.c	
+00128630	FUN_00128630	80	part001.c	
+00128680	FUN_00128680	84	part001.c	
+001286d4	FUN_001286d4	80	part001.c	
+00128724	FUN_00128724	84	part001.c	
+00128778	FUN_00128778	60	part001.c	
+001287b4	FUN_001287b4	60	part001.c	
+001287f0	FUN_001287f0	60	part001.c	
+0012882c	FUN_0012882c	60	part001.c	
+00128868	FUN_00128868	180	part001.c	
+0012891c	FUN_0012891c	556	part001.c	
+00128b48	FUN_00128b48	112	part001.c	
+00128bb8	FUN_00128bb8	336	part001.c	
+00128d08	operator==	112	part001.c	
+00128d78	FUN_00128d78	656	part001.c	
+00129008	FUN_00129008	112	part001.c	
+00129078	FUN_00129078	228	part001.c	
+0012915c	FUN_0012915c	480	part001.c	
+0012933c	FUN_0012933c	308	part001.c	
+00129470	reset	68	part001.c	
+001294b4	FUN_001294b4	664	part001.c	
+0012974c	FUN_0012974c	228	part001.c	
+00129830	FUN_00129830	440	part001.c	
+001299e8	FUN_001299e8	336	part001.c	
+00129b38	FUN_00129b38	308	part001.c	
+00129c6c	__android_log_is_loggable_len	64	part001.c	
+00129cac	__android_log_level	1040	part001.c	persist.log.tag.
+0012a0bc	__android_log_is_loggable	108	part001.c	
+0012a128	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0012a210	refresh_cache	224	part001.c	
+0012a2f0	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0012a3f0	evaluate_persist_ro	24	part001.c	
+0012a408	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0012a4fc	evaluate_security	44	part001.c	
+0012a528	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0012a708	refresh_cache_property	88	part001.c	
+0012a760	check_flag	132	part001.c	
+0012a7e4	__android_logger_valid_buffer_size	200	part001.c	
+0012a8ac	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0012ab5c	evaluate_property_get_size	56	part001.c	
+0012ab94	property_get_size_from_cache	132	part001.c	
+0012ac18	android_log_id_to_name	36	part001.c	
+0012ac3c	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0012acdc	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0012b0fc	__android_log_pmsg_file_read	1968	part001.c	0123456789
+0012b8ac	get_best_effective_uid	444	part001.c	
+0012ba68	pmsgAvailable	108	part001.c	/dev/pmsg0
+0012bad4	pmsgOpen	140	part001.c	/dev/pmsg0
+0012bb60	pmsgClose	40	part001.c	
+0012bb88	pmsgWrite	520	part001.c	
+0012bd90	__android_log_pmsg_file_write	704	part001.c	
+0012c050	__send_log_msg	20	part001.c	
+0012c064	send_log_msg	536	part001.c	
+0012c27c	socket_local_client	272	part001.c	/dev/socket/
+0012c38c	logdAvailable	108	part001.c	/dev/socket/logdw
+0012c3f8	logdOpen	376	part001.c	/dev/socket/logdw
+0012c570	logdClose	40	part001.c	
+0012c598	logdWrite	948	part001.c	liblog
+0012c94c	getService	204	part001.c	settingsproxy
+0012ca18	getScreenBrightness	224	part001.c	%s() failed: %s | getScreenBrightness | could not find the settingsproxy service
+0012caf8	setScreenBrightness	236	part001.c	%s() failed: %s | setScreenBrightness | could not find the settingsproxy service
+0012cbe4	getInterfaceDescriptor	12	part001.c	
+0012cbf0	asInterface	196	part001.c	
+0012ccb4	BpSettingsProxy	144	part001.c	
+0012cd44	~unique_ptr	32	part001.c	
+0012cd64	getCurrentUserId	360	part001.c	
+0012cecc	registerUserSwitchListener	480	part001.c	
+0012d0ac	unregisterUserSwitchListener	480	part001.c	
+0012d28c	getScreenBrightness	360	part001.c	
+0012d3f4	setScreenBrightness	368	part001.c	
+0012d564	onAsBinder	8	part001.c	
+0012d56c	~BpSettingsProxy	64	part001.c	
+0012d5ac	~BpSettingsProxy	36	part001.c	
+0012d5d0	~BpSettingsProxy	8	part001.c	
+0012d5d8	~BpSettingsProxy	40	part001.c	
+0012d600	~BpSettingsProxy	16	part001.c	
+0012d610	~BpSettingsProxy	48	part001.c	
+0012d640	_GLOBAL__sub_I_ISettingsProxy.cpp	100	part001.c	
+0012d6a4	_GLOBAL__sub_I_IUserSwitchListener.cpp	100	part001.c	
+0012d708	readFromParcel	384	part001.c	
+0012d888	writeToParcel	244	part001.c	
+0012d97c	~DisplayParams	84	part001.c	
+0012d9d0	~DisplayParams	80	part001.c	
+0012da20	getInterfaceDescriptor	12	part001.c	
+0012da2c	IVrApiService	60	part001.c	
+0012da68	~IVrApiService	8	part001.c	
+0012da70	onTransact	2340	part001.c	
+0012e394	FUN_0012e394	112	part001.c	
+0012e404	FUN_0012e404	124	part001.c	
+0012e480	FUN_0012e480	124	part001.c	
+0012e4fc	onTransact	8	part001.c	
+0012e504	resize	44	part001.c	
+0012e530	__append	336	part001.c	
+0012e680	__swap_out_circular_buffer	120	part001.c	
+0012e6f8	_GLOBAL__sub_I_IVrApiService.cpp	100	part001.c	
+0012e75c	readFromParcel	168	part001.c	
+0012e804	writeToParcel	148	part001.c	
+0012e898	readFromParcel	168	part001.c	
+0012e940	writeToParcel	148	part001.c	
+0012e9d4	readFromParcel	204	part001.c	
+0012eaa0	writeToParcel	164	part001.c	
+0012eb44	~TemperatureThrottlingThresholds	84	part001.c	
+0012eb98	~TemperatureThrottlingThresholds	80	part001.c	
+0012ebf0	FUN_0012ebf0	20	part001.c	

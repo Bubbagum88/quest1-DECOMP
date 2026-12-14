@@ -1,0 +1,43 @@
+package androidx.media;
+
+import android.content.Context;
+import android.media.session.MediaSessionManager;
+import androidx.annotation.RequiresApi;
+import androidx.core.view.MotionEventCompat;
+import androidx.media.MediaSessionManager;
+import androidx.media.MediaSessionManagerImplBase;
+
+@RequiresApi(MotionEventCompat.AXIS_RELATIVE_Y)
+/* loaded from: classes.dex */
+class MediaSessionManagerImplApi28 extends MediaSessionManagerImplApi21 {
+    android.media.session.MediaSessionManager mObject;
+
+    MediaSessionManagerImplApi28(Context context) {
+        super(context);
+        this.mObject = (android.media.session.MediaSessionManager) context.getSystemService("media_session");
+    }
+
+    @Override // androidx.media.MediaSessionManagerImplApi21, androidx.media.MediaSessionManagerImplBase, androidx.media.MediaSessionManager.MediaSessionManagerImpl
+    public boolean isTrustedForMediaControl(MediaSessionManager.RemoteUserInfoImpl userInfo) {
+        return super.isTrustedForMediaControl(userInfo);
+    }
+
+    @RequiresApi(MotionEventCompat.AXIS_RELATIVE_Y)
+    static final class RemoteUserInfoImplApi28 extends MediaSessionManagerImplBase.RemoteUserInfoImplBase {
+        final MediaSessionManager.RemoteUserInfo mObject;
+
+        RemoteUserInfoImplApi28(String packageName, int pid, int uid) {
+            super(packageName, pid, uid);
+            this.mObject = new MediaSessionManager.RemoteUserInfo(packageName, pid, uid);
+        }
+
+        RemoteUserInfoImplApi28(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
+            super(remoteUserInfo.getPackageName(), remoteUserInfo.getPid(), remoteUserInfo.getUid());
+            this.mObject = remoteUserInfo;
+        }
+
+        static String getPackageName(MediaSessionManager.RemoteUserInfo remoteUserInfo) {
+            return remoteUserInfo.getPackageName();
+        }
+    }
+}

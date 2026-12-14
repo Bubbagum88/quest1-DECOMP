@@ -1,0 +1,88 @@
+package com.oculus.panelapp.people.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.VideoView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.databinding.Bindable;
+import com.oculus.ocui.OCButton;
+import com.oculus.ocui.OCTextView;
+import com.oculus.panelapp.people.views.CoPresenceDemoUpsellViewModel;
+import com.oculus.socialplatform.R;
+import kotlin.C3xa;
+
+/* loaded from: classes2.dex */
+public abstract class CoPresenceDemoUpsellBinding extends C3xa {
+
+    @NonNull
+    public final OCButton cta;
+
+    @NonNull
+    public final OCTextView description;
+
+    @NonNull
+    public final OCButton dismissButton;
+
+    @Bindable
+    public CoPresenceDemoUpsellViewModel mViewModel;
+
+    @NonNull
+    public final OCTextView title;
+
+    @NonNull
+    public final ConstraintLayout upsellView;
+
+    @NonNull
+    public final VideoView videoView;
+
+    public abstract void setViewModel(@Nullable CoPresenceDemoUpsellViewModel coPresenceDemoUpsellViewModel);
+
+    @Nullable
+    public CoPresenceDemoUpsellViewModel getViewModel() {
+        return this.mViewModel;
+    }
+
+    public CoPresenceDemoUpsellBinding(Object obj, View view, int i, OCButton oCButton, OCTextView oCTextView, OCButton oCButton2, OCTextView oCTextView2, ConstraintLayout constraintLayout, VideoView videoView) {
+        super(obj, view, i);
+        this.cta = oCButton;
+        this.description = oCTextView;
+        this.dismissButton = oCButton2;
+        this.title = oCTextView2;
+        this.upsellView = constraintLayout;
+        this.videoView = videoView;
+    }
+
+    @Deprecated
+    public static CoPresenceDemoUpsellBinding bind(@NonNull View view, @Nullable Object obj) {
+        return (CoPresenceDemoUpsellBinding) C3xa.bind(obj, view, R.layout.co_presence_demo_upsell);
+    }
+
+    @NonNull
+    @Deprecated
+    public static CoPresenceDemoUpsellBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z, @Nullable Object obj) {
+        return (CoPresenceDemoUpsellBinding) C3xa.A0B(layoutInflater, R.layout.co_presence_demo_upsell, viewGroup, z, obj);
+    }
+
+    public static CoPresenceDemoUpsellBinding bind(@NonNull View view) {
+        return bind(view, null);
+    }
+
+    @NonNull
+    public static CoPresenceDemoUpsellBinding inflate(@NonNull LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null);
+    }
+
+    @NonNull
+    @Deprecated
+    public static CoPresenceDemoUpsellBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable Object obj) {
+        return (CoPresenceDemoUpsellBinding) C3xa.A0C(layoutInflater, obj, R.layout.co_presence_demo_upsell);
+    }
+
+    @NonNull
+    public static CoPresenceDemoUpsellBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z) {
+        return inflate(layoutInflater, viewGroup, z, null);
+    }
+}

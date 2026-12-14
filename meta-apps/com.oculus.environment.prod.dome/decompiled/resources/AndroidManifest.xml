@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="3"
+    android:versionName="20190221_env2_02default.gltf.ovrscene_system_environment_dome_ambix_20200810.ogg"
+    package="com.oculus.environment.prod.dome">
+    <uses-sdk
+        android:minSdkVersion="25"
+        android:targetSdkVersion="25"/>
+    <application android:allowBackup="false"/>
+</manifest>

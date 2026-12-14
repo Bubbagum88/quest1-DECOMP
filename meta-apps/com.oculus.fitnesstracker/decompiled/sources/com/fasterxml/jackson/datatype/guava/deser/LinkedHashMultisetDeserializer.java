@@ -1,0 +1,24 @@
+package com.fasterxml.jackson.datatype.guava.deser;
+
+import X.C02J;
+import X.C0YT;
+import X.C0a1;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.google.common.collect.LinkedHashMultiset;
+
+/* loaded from: classes.dex */
+public final class LinkedHashMultisetDeserializer extends GuavaMultisetDeserializer {
+    @Override // com.fasterxml.jackson.datatype.guava.deser.GuavaCollectionDeserializer
+    public final GuavaCollectionDeserializer A0h(JsonDeserializer jsonDeserializer, C0a1 c0a1) {
+        return new LinkedHashMultisetDeserializer(jsonDeserializer, c0a1, this._containerType);
+    }
+
+    @Override // com.fasterxml.jackson.datatype.guava.deser.GuavaMultisetDeserializer
+    public final /* bridge */ /* synthetic */ C0YT A0j() {
+        return new LinkedHashMultiset();
+    }
+
+    public LinkedHashMultisetDeserializer(JsonDeserializer jsonDeserializer, C0a1 c0a1, C02J c02j) {
+        super(jsonDeserializer, c0a1, c02j);
+    }
+}

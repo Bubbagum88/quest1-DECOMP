@@ -1,0 +1,13 @@
+package com.oculus.common.devicelifecycle;
+
+import kotlin.AnonymousClass001;
+
+/* loaded from: classes2.dex */
+public final /* synthetic */ class DeviceLifecycleManager$$ExternalSyntheticBackport0 {
+    public static /* synthetic */ Object m(Object obj, String str) {
+        if (obj != null) {
+            return obj;
+        }
+        throw AnonymousClass001.A0O(str);
+    }
+}

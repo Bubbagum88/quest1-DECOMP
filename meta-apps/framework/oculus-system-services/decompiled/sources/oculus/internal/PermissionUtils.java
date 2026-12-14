@@ -1,0 +1,14 @@
+package oculus.internal;
+
+import android.content.Context;
+import android.os.Binder;
+import android.os.Process;
+
+/* loaded from: classes.dex */
+public class PermissionUtils {
+    public static void checkCallingPermission(String str, Context context, String str2) {
+        if (Process.myPid() != Binder.getCallingPid() && context.checkCallingPermission(str2) != 0) {
+            throw new SecurityException(String.format("%s: Permission denied: %s. callingUid: %d, callingPid: %d", str, str2, Integer.valueOf(Binder.getCallingUid()), Integer.valueOf(Binder.getCallingPid())));
+        }
+    }
+}

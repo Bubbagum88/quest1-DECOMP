@@ -1,0 +1,53 @@
+address	name	size	chunk	strings_referenced
+00104a4c	_start	8	part001.c	
+00104a54	_start_main	72	part001.c	
+00104a9c	Clocks	100	part001.c	
+00104b00	getAvailableCpuFrequencies	284	part001.c	CPUBigClusterMinFreq
+00104c1c	getSortedVrModeFrequencies	612	part001.c	
+00104e80	FUN_00104e80	88	part001.c	
+00104ed8	getAvailableGpuFrequencies	284	part001.c	GPUMinFreq
+00104ff4	isRemote	8	part001.c	
+00104ffc	~Clocks	56	part001.c	
+00105034	~Clocks	68	part001.c	
+00105078	~Clocks	68	part001.c	
+001050bc	~Clocks	80	part001.c	
+0010510c	FUN_0010510c	284	part001.c	
+00105228	FUN_00105228	120	part001.c	
+001052a0	~__vector_base	116	part001.c	
+00105314	__destroy<android::perfmgr::HintManager::NodeValue>	68	part001.c	
+00105358	__throw_bad_function_call	12	part001.c	
+00105364	operator=	80	part001.c	
+001053b4	copyFrom<std::vector<int,std::allocator<int>>>	172	part001.c	
+00105460	string<decltype(nullptr)>	152	part001.c	
+001054f8	Power	276	part001.c	thread constructor failed
+0010560c	setInteractive	16	part001.c	
+0010561c	powerHint	656	part001.c	android.hardware.power@1.3-service-libperfmgr | Received power hint: %d, data: 0x%08x before power HAL init completed | Ignoring non-VR SUSTAINED_PERFORMANCE hint: %d | LAUNCH | SUSTAINED_PERFORMANCE | launch | launch_lock
+001058ac	handleVrModeHint	676	part001.c	android.hardware.power@1.3-service-libperfmgr | Received VR_MODE hint with invalid data: %d, ignoring | CPU_PRIME | Requested invalid performance level: %d, domain: %s | Received VR_MODE hint for unsupported clock domain: %d, ignoring | VR_MODE_%s_%d
+00105b50	getPlatformLowPowerStats	256	part001.c	vendor/oculus/services/power/Power.cpp | android.hardware.power@1.3-service-libperfmgr | getPlatformLowPowerStats not supported. Use IPowerStats HAL.
+00105c50	~hidl_vec	120	part001.c	
+00105cc8	getSubsystemLowPowerStats	256	part001.c	vendor/oculus/services/power/Power.cpp | android.hardware.power@1.3-service-libperfmgr | getSubsystemLowPowerStats not supported. Use IPowerStats HAL.
+00105dc8	~hidl_vec	116	part001.c	
+00105e3c	powerHintAsync	12	part001.c	
+00105e48	powerHintAsync_1_2	144	part001.c	android.hardware.power@1.3-service-libperfmgr | Received power hint: %d, data: 0x%08x before power HAL init completed
+00105ed8	powerHintAsync_1_3	140	part001.c	android.hardware.power@1.3-service-libperfmgr | Received power hint: %d, data: 0x%08x before power HAL init completed
+00105f64	debug	468	part001.c	false | HintManager Running: %s\nLaunch hint active: %s\nSustained performance hint active: %s\nActive CPU hint: %s\nActive CPU Prime hint: %s\nActive GPU hint: %s\n | vendor/oculus/services/power/Power.cpp | android.hardware.power@1.3-service-libperfmgr | Failed to dump state to fd
+00106138	~Power	120	part001.c	
+001061b0	~Power	128	part001.c	
+00106230	~Power	128	part001.c	
+001062b0	~Power	136	part001.c	
+00106338	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>>	224	part001.c	vendor.powerhal.init | android.hardware.power@1.3-service-libperfmgr | Initialize PowerHAL
+00106418	~unique_ptr	64	part001.c	
+00106458	reset	60	part001.c	
+00106494	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+001065c4	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00106754	~hidl_vec	100	part001.c	
+001067b8	~hidl_vec	104	part001.c	
+00106820	main	988	part001.c	android.hardware.power@1.3-service-libperfmgr | Power HAL Service 1.3 is starting. | /vendor/etc/powerhint.json | Power Service is ready | Power Service is shutting down | powerStatus != OK | Could not register Power HAL service, exiting | clockStatus != OK | Could not register Clock HAL service, exiting | hm == nullptr | Failed to create hint manager from powerhint.json | powerService == nullptr 
+00106bfc	~HintManager	100	part001.c	
+00106c60	destroy	76	part001.c	
+00106cac	__destroy<std::pair<std::string_const,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>	60	part001.c	
+00106ce8	destroy	76	part001.c	
+00106d34	__destroy<std::pair<std::string_const,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>	68	part001.c	
+00106d78	~__shared_ptr_pointer	36	part001.c	
+00106d9c	FUN_00106d9c	56	part001.c	
+00106de0	FUN_00106de0	20	part001.c	

@@ -1,0 +1,65 @@
+package com.oculus.panelapp.people.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.databinding.Bindable;
+import com.oculus.ocui.OCRecyclerView;
+import com.oculus.panelapp.people.recentlymet.RecentlyMetAppFilterSelectorPopupViewModel;
+import com.oculus.socialplatform.R;
+import kotlin.C3xa;
+
+/* loaded from: classes2.dex */
+public abstract class RecentlyMetAppFilterSelectorPopupBinding extends C3xa {
+
+    @NonNull
+    public final OCRecyclerView appList;
+
+    @Bindable
+    public RecentlyMetAppFilterSelectorPopupViewModel mViewModel;
+
+    public abstract void setViewModel(@Nullable RecentlyMetAppFilterSelectorPopupViewModel recentlyMetAppFilterSelectorPopupViewModel);
+
+    @Nullable
+    public RecentlyMetAppFilterSelectorPopupViewModel getViewModel() {
+        return this.mViewModel;
+    }
+
+    public RecentlyMetAppFilterSelectorPopupBinding(Object obj, View view, int i, OCRecyclerView oCRecyclerView) {
+        super(obj, view, i);
+        this.appList = oCRecyclerView;
+    }
+
+    @Deprecated
+    public static RecentlyMetAppFilterSelectorPopupBinding bind(@NonNull View view, @Nullable Object obj) {
+        return (RecentlyMetAppFilterSelectorPopupBinding) C3xa.bind(obj, view, R.layout.recently_met_app_filter_selector_popup);
+    }
+
+    @NonNull
+    @Deprecated
+    public static RecentlyMetAppFilterSelectorPopupBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z, @Nullable Object obj) {
+        return (RecentlyMetAppFilterSelectorPopupBinding) C3xa.A0B(layoutInflater, R.layout.recently_met_app_filter_selector_popup, viewGroup, z, obj);
+    }
+
+    public static RecentlyMetAppFilterSelectorPopupBinding bind(@NonNull View view) {
+        return bind(view, null);
+    }
+
+    @NonNull
+    public static RecentlyMetAppFilterSelectorPopupBinding inflate(@NonNull LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null);
+    }
+
+    @NonNull
+    @Deprecated
+    public static RecentlyMetAppFilterSelectorPopupBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable Object obj) {
+        return (RecentlyMetAppFilterSelectorPopupBinding) C3xa.A0C(layoutInflater, obj, R.layout.recently_met_app_filter_selector_popup);
+    }
+
+    @NonNull
+    public static RecentlyMetAppFilterSelectorPopupBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z) {
+        return inflate(layoutInflater, viewGroup, z, null);
+    }
+}

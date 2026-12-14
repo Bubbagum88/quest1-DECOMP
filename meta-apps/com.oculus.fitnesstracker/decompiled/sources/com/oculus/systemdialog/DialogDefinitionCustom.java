@@ -1,0 +1,323 @@
+package com.oculus.systemdialog;
+
+import X.AnonymousClass001;
+import android.util.Log;
+import com.oculus.systemdialog.DialogProgressIndicator;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* loaded from: classes2.dex */
+public final class DialogDefinitionCustom extends DialogDefinitionBase {
+    public static final String DIALOG_AUTO_ACTION_KEY = "autoAction";
+    public static final String DIALOG_BACK_BUTTON_KEY = "backButton";
+    public static final String DIALOG_BODY_KEY = "body";
+    public static final String DIALOG_CONTROLLER_BACK_BUTTON_KEY = "controllerBackButton";
+    public static final String DIALOG_HERO_SPACE_KEY = "heroSpace";
+    public static final String DIALOG_HIGHLIGHTED_TEXT_KEY = "highlightedText";
+    public static final String DIALOG_ICON_BUTTON_KEY = "iconButton";
+    public static final String DIALOG_INFORMATION_BOX_KEY = "informationBox";
+    public static final String DIALOG_INLINE_BUTTONS_KEY = "inlineButtons";
+    public static final String DIALOG_LIST_KEY = "list";
+    public static final String DIALOG_PRIMARY_BUTTON_KEY = "primaryButton";
+    public static final String DIALOG_PROFILE_PHOTO_KEY = "profilePhoto";
+    public static final String DIALOG_PROGRESS_INDICATOR_KEY = "progressIndicator";
+    public static final String DIALOG_SECONDARY_BUTTON_KEY = "secondaryButton";
+    public static final String DIALOG_SWITCH_LIST_KEY = "switchList";
+    public static final String DIALOG_TERTIARY_BUTTON_KEY = "tertiaryButton";
+    public static final String DIALOG_TITLE_KEY = "title";
+    public static final String TAG = "DialogDefinitionCustom";
+    public AutoAction mAutoAction;
+    public DialogButton mDialogBackButton;
+    public String mDialogBody;
+    public DialogButton mDialogControllerBackButton;
+    public DialogHeroSpace mDialogHeroSpace;
+    public DialogButtonIcon mDialogIconButton;
+    public DialogInformationBox mDialogInformationBox;
+    public DialogList mDialogList;
+    public DialogButtonText mDialogPrimaryButton;
+    public DialogProgressIndicator mDialogProgressIndicator;
+    public DialogButtonText mDialogSecondaryButton;
+    public DialogSwitchList mDialogSwitchList;
+    public DialogButtonText mDialogTertiaryButton;
+    public String mDialogTitle;
+    public DialogInformationBox mHighlightedText;
+    public Boolean mInlineButtons;
+    public DialogProfilePhoto mProfilePhoto;
+
+    public String getPrimaryAction() {
+        DialogButtonText dialogButtonText = this.mDialogPrimaryButton;
+        if (dialogButtonText != null) {
+            return dialogButtonText.mButtonAction;
+        }
+        return null;
+    }
+
+    public String getSecondaryAction() {
+        DialogButtonText dialogButtonText = this.mDialogSecondaryButton;
+        if (dialogButtonText != null) {
+            return dialogButtonText.mButtonAction;
+        }
+        return null;
+    }
+
+    public String getTertiaryAction() {
+        DialogButtonText dialogButtonText = this.mDialogTertiaryButton;
+        if (dialogButtonText != null) {
+            return dialogButtonText.mButtonAction;
+        }
+        return null;
+    }
+
+    public DialogDefinitionCustom setAutoAction(String str, int i) {
+        this.mAutoAction = new AutoAction(str, i);
+        return this;
+    }
+
+    public DialogDefinitionCustom setBackButton(DialogButton dialogButton) {
+        this.mDialogBackButton = dialogButton;
+        return this;
+    }
+
+    public DialogDefinitionCustom setBody(String str) {
+        this.mDialogBody = str;
+        return this;
+    }
+
+    public DialogDefinitionCustom setControllerBackButton(DialogButton dialogButton) {
+        this.mDialogControllerBackButton = dialogButton;
+        return this;
+    }
+
+    public DialogDefinitionCustom setHeroImage(DialogHeroImage dialogHeroImage) {
+        this.mDialogHeroSpace = dialogHeroImage.mDialogHeroSpace;
+        return this;
+    }
+
+    public DialogDefinitionCustom setHeroSpace(DialogHeroSpace dialogHeroSpace) {
+        this.mDialogHeroSpace = dialogHeroSpace;
+        return this;
+    }
+
+    public DialogDefinitionCustom setHighlightedText(DialogInformationBox dialogInformationBox) {
+        this.mHighlightedText = dialogInformationBox;
+        return this;
+    }
+
+    public DialogDefinitionCustom setIconButton(DialogButtonIcon dialogButtonIcon) {
+        this.mDialogIconButton = dialogButtonIcon;
+        return this;
+    }
+
+    public DialogDefinitionCustom setInformationBox(DialogInformationBox dialogInformationBox) {
+        this.mDialogInformationBox = dialogInformationBox;
+        return this;
+    }
+
+    public DialogDefinitionCustom setInlineButtons(Boolean bool) {
+        this.mInlineButtons = bool;
+        return this;
+    }
+
+    public DialogDefinitionCustom setList(DialogList dialogList) {
+        this.mDialogList = dialogList;
+        return this;
+    }
+
+    public DialogDefinitionCustom setPrimaryButton(DialogButtonText dialogButtonText) {
+        this.mDialogPrimaryButton = dialogButtonText;
+        return this;
+    }
+
+    public DialogDefinitionCustom setProfilePhoto(DialogProfilePhoto dialogProfilePhoto) {
+        this.mProfilePhoto = dialogProfilePhoto;
+        return this;
+    }
+
+    public DialogDefinitionCustom setProgressBar(float f) {
+        this.mDialogProgressIndicator = new DialogProgressIndicator(DialogProgressIndicator.ProgressIndicatorType.BAR, f);
+        return this;
+    }
+
+    public DialogDefinitionCustom setSecondaryButton(DialogButtonText dialogButtonText) {
+        this.mDialogSecondaryButton = dialogButtonText;
+        return this;
+    }
+
+    public DialogDefinitionCustom setSwitchList(DialogSwitchList dialogSwitchList) {
+        this.mDialogSwitchList = dialogSwitchList;
+        return this;
+    }
+
+    public DialogDefinitionCustom setTertiaryButton(DialogButtonText dialogButtonText) {
+        this.mDialogTertiaryButton = dialogButtonText;
+        return this;
+    }
+
+    public DialogDefinitionCustom setTitle(String str) {
+        this.mDialogTitle = str;
+        return this;
+    }
+
+    public DialogDefinitionCustom setVideo(DialogVideo dialogVideo) {
+        this.mDialogHeroSpace = dialogVideo.mDialogHeroSpace;
+        return this;
+    }
+
+    public DialogDefinitionCustom(String str, String str2, String str3) {
+        super(str);
+        this.mDialogTitle = str2;
+        this.mDialogBody = str3;
+        this.mDialogSwitchList = new DialogSwitchList();
+        this.mInlineButtons = false;
+    }
+
+    public AutoAction getAutoAction() {
+        return this.mAutoAction;
+    }
+
+    public DialogButton getBackButton() {
+        return this.mDialogBackButton;
+    }
+
+    public String getBody() {
+        return this.mDialogBody;
+    }
+
+    public DialogButton getControllerBackButton() {
+        return this.mDialogControllerBackButton;
+    }
+
+    @Override // com.oculus.systemdialog.DialogDefinitionBase
+    public String getDialogConfigurationIPCParcel() {
+        try {
+            return getDialogConfigurationJson().toString();
+        } catch (JSONException e) {
+            Log.e(TAG, "Unable to get dialog configuration JSON.", e);
+            return "";
+        }
+    }
+
+    public JSONObject getDialogConfigurationJson() {
+        JSONObject A0T = AnonymousClass001.A0T();
+        A0T.put("type", DialogDefinitionBase.DIALOG_TYPE_CUSTOM_VALUE);
+        A0T.put("dialogId", this.mDialogId);
+        A0T.put("title", this.mDialogTitle);
+        A0T.put(DIALOG_BODY_KEY, this.mDialogBody);
+        A0T.put(DIALOG_INLINE_BUTTONS_KEY, this.mInlineButtons);
+        DialogInformationBox dialogInformationBox = this.mHighlightedText;
+        if (dialogInformationBox != null) {
+            A0T.put(DIALOG_HIGHLIGHTED_TEXT_KEY, dialogInformationBox.getDialogInformationBoxConfigurationIPCParcel());
+        }
+        DialogInformationBox dialogInformationBox2 = this.mDialogInformationBox;
+        if (dialogInformationBox2 != null) {
+            A0T.put(DIALOG_INFORMATION_BOX_KEY, dialogInformationBox2.getDialogInformationBoxConfigurationIPCParcel());
+        }
+        A0T.put(DIALOG_SWITCH_LIST_KEY, this.mDialogSwitchList.getDialogSwitchListConfigurationIPCParcel());
+        DialogList dialogList = this.mDialogList;
+        if (dialogList != null) {
+            A0T.put(DIALOG_LIST_KEY, dialogList.getDialogListConfigurationIPCParcel());
+        }
+        DialogHeroSpace dialogHeroSpace = this.mDialogHeroSpace;
+        if (dialogHeroSpace != null) {
+            A0T.put(DIALOG_HERO_SPACE_KEY, dialogHeroSpace.getDialogHeroSpaceConfigurationIPCParcel());
+        }
+        DialogButtonText dialogButtonText = this.mDialogPrimaryButton;
+        if (dialogButtonText != null) {
+            A0T.put(DIALOG_PRIMARY_BUTTON_KEY, dialogButtonText.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogButtonText dialogButtonText2 = this.mDialogSecondaryButton;
+        if (dialogButtonText2 != null) {
+            A0T.put(DIALOG_SECONDARY_BUTTON_KEY, dialogButtonText2.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogButtonText dialogButtonText3 = this.mDialogTertiaryButton;
+        if (dialogButtonText3 != null) {
+            A0T.put(DIALOG_TERTIARY_BUTTON_KEY, dialogButtonText3.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogButtonIcon dialogButtonIcon = this.mDialogIconButton;
+        if (dialogButtonIcon != null) {
+            A0T.put(DIALOG_ICON_BUTTON_KEY, dialogButtonIcon.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogButton dialogButton = this.mDialogBackButton;
+        if (dialogButton != null) {
+            A0T.put(DIALOG_BACK_BUTTON_KEY, dialogButton.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogButton dialogButton2 = this.mDialogControllerBackButton;
+        if (dialogButton2 != null) {
+            A0T.put(DIALOG_CONTROLLER_BACK_BUTTON_KEY, dialogButton2.getDialogButtonConfigurationIPCParcel());
+        }
+        DialogProgressIndicator dialogProgressIndicator = this.mDialogProgressIndicator;
+        if (dialogProgressIndicator != null) {
+            A0T.put(DIALOG_PROGRESS_INDICATOR_KEY, dialogProgressIndicator.getDialogProgressIndicatorConfigurationIPCParcel());
+        }
+        AutoAction autoAction = this.mAutoAction;
+        if (autoAction != null) {
+            A0T.put(DIALOG_AUTO_ACTION_KEY, autoAction.getAutoActionConfigurationIPCParcel());
+        }
+        DialogProfilePhoto dialogProfilePhoto = this.mProfilePhoto;
+        if (dialogProfilePhoto != null) {
+            A0T.put(DIALOG_PROFILE_PHOTO_KEY, dialogProfilePhoto.getDialogProfilePhotoConfigurationIPCParcel());
+        }
+        return A0T;
+    }
+
+    public DialogHeroSpace getHeroSpace() {
+        return this.mDialogHeroSpace;
+    }
+
+    public DialogInformationBox getHighlightedText() {
+        return this.mHighlightedText;
+    }
+
+    public DialogButtonIcon getIconButton() {
+        return this.mDialogIconButton;
+    }
+
+    public DialogInformationBox getInformationBox() {
+        return this.mDialogInformationBox;
+    }
+
+    public Boolean getInlineButtons() {
+        return this.mInlineButtons;
+    }
+
+    public DialogList getList() {
+        return this.mDialogList;
+    }
+
+    public DialogButtonText getPrimaryButton() {
+        return this.mDialogPrimaryButton;
+    }
+
+    public DialogProfilePhoto getProfilePhoto() {
+        return this.mProfilePhoto;
+    }
+
+    public DialogProgressIndicator getProgressIndicator() {
+        return this.mDialogProgressIndicator;
+    }
+
+    public DialogButtonText getSecondaryButton() {
+        return this.mDialogSecondaryButton;
+    }
+
+    public DialogSwitchList getSwitchList() {
+        return this.mDialogSwitchList;
+    }
+
+    public DialogButtonText getTertiaryButton() {
+        return this.mDialogTertiaryButton;
+    }
+
+    public String getTitle() {
+        return this.mDialogTitle;
+    }
+
+    public DialogDefinitionCustom setProgressSpinner() {
+        this.mDialogProgressIndicator = DialogProgressIndicator.Spinner();
+        return this;
+    }
+
+    public DialogDefinitionCustom(String str, String str2) {
+        this(str, str2, null);
+    }
+}

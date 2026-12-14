@@ -1,0 +1,184 @@
+address	name	size	chunk	strings_referenced
+00108144	_start	8	part001.c	
+0010814c	_start_main	72	part001.c	
+00108194	string<decltype(nullptr)>	152	part001.c	
+0010822c	readCameraMuxModesMapFromJson	708	part001.c	!cameraMuxMode | CameraMuxModeService | %s: Failed to parse mode %s | readCameraMuxModesMapFromJson | !parseResult || !root.isObject() | %s: Failed to parse json data: %s, error: %s
+001084f0	updateChannelConfig	240	part001.c	
+001085e0	watchConfigFile	192	part001.c	/system/etc/cameramuxmode/config.json
+001086a0	CameraMuxModeService	396	part001.c	default | thread constructor failed
+0010882c	~CameraMuxModeService	180	part001.c	
+001088e0	~CameraMuxModeService	44	part001.c	
+0010890c	~CameraMuxModeService	48	part001.c	
+0010893c	~CameraMuxModeService	56	part001.c	
+00108974	~CameraMuxModeService	52	part001.c	
+001089a8	~CameraMuxModeService	8	part001.c	
+001089b0	~CameraMuxModeService	16	part001.c	
+001089c0	registerClient	420	part001.c	CameraMuxModeService | Error sending current CameraMuxMode to client: %s
+00108b64	Client	424	part001.c	
+00108d0c	getCurrentCameraMuxMode	220	part001.c	currentCameraMuxModeName_.empty() | CameraMuxModeService | No CameraMuxMode configured. | iter == cameraMuxModesMap_.end() | CameraMuxMode name '%s' is not present in cameraMuxModeMap_.
+00108de8	~CameraMuxMode	100	part001.c	
+00108e4c	unregisterClient	260	part001.c	CameraMuxModeService | trying to unregister a client I don't have
+00108f50	removeRegisteredClient	260	part001.c	CameraMuxModeService | Failed to unregister client because client not found in registered list
+00109054	FUN_00109054	100	part001.c	
+001090b8	setActiveCameraMuxMode	456	part001.c	CameraMuxModeService | Error sending current CameraMuxMode to client: %s
+00109280	setCurrentCameraMuxMode	300	part001.c	CameraMuxModeService | Switching active CameraMuxMode from '%s' to '%s' | Can't find mode '%s'; current active mode remains '%s'. | currentCameraMuxModeName_.empty() | No CameraMuxMode configured.
+001093ac	dump	496	part001.c	Current mode:\n | Available modes:\n | ================================\n | Connected clients:\n |   %s\n
+0010959c	dump	28	part001.c	
+001095b8	CameraMuxMode	104	part001.c	
+00109620	getAllMuxModes	172	part001.c	
+001096cc	~ICameraMuxModeClient	4	part001.c	
+001096d0	FUN_001096d0	8	part001.c	
+001096d8	getInterfaceDescriptor	4	part001.c	
+001096dc	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeService
+00109778	queryLocalInterface	156	part001.c	oculus.internal.ICameraMuxModeService
+00109814	getInterfaceDescriptor	8	part001.c	
+0010981c	populateCameraMuxModeFromJson	296	part001.c	frameConfiguration | consumerToFrameTypesMap | frameTypeToExposureAlgorithmMap
+00109944	operator=	116	part001.c	
+001099b8	populateframeConfigurationArrayFromJson	376	part001.c	CameraMuxModeService | %s: Unknown frameType: %s | populateframeConfigurationArrayFromJson
+00109b30	populateConsumerToFrameTypesMapFromJson	704	part001.c	CameraMuxModeService | %s: Invalid frameType: %s | populateConsumerToFrameTypesMapFromJson | %s: Unknown consumer: %s
+00109df0	populateFrameTypeToExposureAlgorithmMapFromJson	520	part001.c	CameraMuxModeService | %s: Invalid exposureControlAlgorithm purpose: %s | populateFrameTypeToExposureAlgorithmMapFromJson | %s: Invalid frameType: %s
+00109ff8	reverseLookup	132	part001.c	
+0010a07c	FUN_0010a07c	284	part001.c	
+0010a198	__swap_out_circular_buffer	120	part001.c	
+0010a210	__throw_bad_optional_access	12	part001.c	
+0010a21c	reverseLookup	132	part001.c	
+0010a2a0	FUN_0010a2a0	580	part001.c	
+0010a4e4	FUN_0010a4e4	228	part001.c	
+0010a5c8	FUN_0010a5c8	368	part001.c	
+0010a738	reverseLookup	132	part001.c	
+0010a7bc	FUN_0010a7bc	508	part001.c	
+0010a9b8	CameraMuxMode	132	part001.c	
+0010aa3c	FUN_0010aa3c	116	part001.c	
+0010aab0	FUN_0010aab0	248	part001.c	
+0010aba8	FUN_0010aba8	68	part001.c	
+0010abec	__node_insert_multi_prepare	336	part001.c	
+0010ad3c	__node_insert_multi_perform	240	part001.c	
+0010ae2c	FUN_0010ae2c	116	part001.c	
+0010aea0	FUN_0010aea0	220	part001.c	
+0010af7c	FUN_0010af7c	100	part001.c	
+0010afe0	FUN_0010afe0	316	part001.c	
+0010b11c	FUN_0010b11c	68	part001.c	
+0010b160	~__vector_base	56	part001.c	
+0010b198	clear	84	part001.c	
+0010b1ec	~__deque_base	72	part001.c	
+0010b234	clear	300	part001.c	
+0010b360	~__split_buffer	48	part001.c	
+0010b390	~__deque_base	72	part001.c	
+0010b3d8	clear	224	part001.c	
+0010b4b8	~__split_buffer	48	part001.c	
+0010b4e8	FUN_0010b4e8	60	part001.c	
+0010b524	FUN_0010b524	76	part001.c	
+0010b570	__destroy<std::pair<std::string_const,oculus::internal::CameraMuxMode>>	60	part001.c	
+0010b5ac	FUN_0010b5ac	56	part001.c	
+0010b5e4	clear	84	part001.c	
+0010b638	DeathNotifier	96	part001.c	
+0010b698	FUN_0010b698	116	part001.c	
+0010b70c	~Client	420	part001.c	
+0010b8b0	~Client	36	part001.c	
+0010b8d4	binderDied	172	part001.c	CameraMuxModeService | Failed to promote client on binder death
+0010b980	~DeathNotifier	72	part001.c	
+0010b9c8	~DeathNotifier	84	part001.c	
+0010ba1c	~DeathNotifier	84	part001.c	
+0010ba70	~DeathNotifier	92	part001.c	
+0010bacc	FUN_0010bacc	76	part001.c	
+0010bb18	FUN_0010bb18	76	part001.c	
+0010bb64	FUN_0010bb64	60	part001.c	
+0010bba0	FUN_0010bba0	88	part001.c	
+0010bbf8	FUN_0010bbf8	88	part001.c	
+0010bc50	FUN_0010bc50	580	part001.c	
+0010be94	FUN_0010be94	504	part001.c	
+0010c08c	FUN_0010c08c	848	part001.c	
+0010c3dc	FUN_0010c3dc	228	part001.c	
+0010c4c0	operator()	536	part001.c	
+0010c6d8	__hash_len_0_to_16	260	part001.c	
+0010c7dc	__hash_len_17_to_32	184	part001.c	
+0010c894	__hash_len_33_to_64	192	part001.c	
+0010c954	FUN_0010c954	600	part001.c	
+0010cbac	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::CameraMuxModeService::CameraMuxModeService()::$_0>>	116	part001.c	
+0010cc20	~unique_ptr	64	part001.c	
+0010cc60	reset	60	part001.c	
+0010cc9c	~__func	4	part001.c	
+0010cca0	__clone	56	part001.c	
+0010ccd8	__clone	24	part001.c	
+0010ccf0	~__base	4	part001.c	
+0010ccf4	operator()	188	part001.c	
+0010cdb0	FUN_0010cdb0	160	part001.c	
+0010ce50	FUN_0010ce50	84	part001.c	
+0010cea4	FUN_0010cea4	356	part001.c	
+0010d008	FUN_0010d008	56	part001.c	
+0010d040	__destruct_at_end	80	part001.c	
+0010d090	FUN_0010d090	92	part001.c	
+0010d0ec	FUN_0010d0ec	448	part001.c	
+0010d2ac	operator=	76	part001.c	
+0010d2f8	FUN_0010d2f8	240	part001.c	
+0010d3e8	FUN_0010d3e8	116	part001.c	
+0010d45c	FUN_0010d45c	152	part001.c	
+0010d4f4	FUN_0010d4f4	88	part001.c	
+0010d54c	main	240	part001.c	cameramuxmodeservice
+0010d63c	pair<char_const*,android::sp<OVR::OS::CameraMuxModeService>&,false>	104	part001.c	
+0010d6a4	FUN_0010d6a4	96	part001.c	
+0010d704	ServiceHost	308	part001.c	CameraMuxModeService | Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
+0010d838	startThreadPool	116	part001.c	
+0010d8ac	FUN_0010d8ac	60	part001.c	
+0010d8e8	FUN_0010d8e8	80	part001.c	
+0010d938	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+0010d9a4	FUN_0010d9a4	624	part001.c	
+0010dc14	FUN_0010dc14	128	part001.c	
+0010dc94	FUN_0010dc94	228	part001.c	
+0010dd78	operator()	112	part001.c	
+0010dde8	compare	80	part001.c	
+0010de38	FUN_0010de38	468	part001.c	
+0010e00c	getCameraMuxModeConfigJsonFileContent	240	part001.c	/system/etc/cameramuxmode/config.json | !result | CameraMuxModeReader | Failed to read from %s
+0010e0fc	getInterfaceDescriptor	12	part001.c	
+0010e108	~unique_ptr	32	part001.c	
+0010e128	ICameraMuxModeService	60	part001.c	
+0010e164	~ICameraMuxModeService	8	part001.c	
+0010e16c	onTransact	680	part001.c	
+0010e414	FUN_0010e414	192	part001.c	
+0010e4d4	FUN_0010e4d4	132	part001.c	
+0010e558	onTransact	8	part001.c	
+0010e560	FUN_0010e560	100	part001.c	
+0010e5c4	FUN_0010e5c4	112	part001.c	
+0010e634	_GLOBAL__sub_I_ICameraMuxModeService.cpp	100	part001.c	
+0010e698	getInterfaceDescriptor	12	part001.c	
+0010e6a4	asInterface	196	part001.c	
+0010e768	BpCameraMuxModeClient	144	part001.c	
+0010e7f8	onCameraMuxModeChanged	368	part001.c	
+0010e968	onAsBinder	8	part001.c	
+0010e970	~BpCameraMuxModeClient	64	part001.c	
+0010e9b0	~BpCameraMuxModeClient	36	part001.c	
+0010e9d4	~BpCameraMuxModeClient	8	part001.c	
+0010e9dc	~BpCameraMuxModeClient	40	part001.c	
+0010ea04	~BpCameraMuxModeClient	16	part001.c	
+0010ea14	~BpCameraMuxModeClient	48	part001.c	
+0010ea44	_GLOBAL__sub_I_ICameraMuxModeClient.cpp	100	part001.c	
+0010eaa8	writeToParcel	384	part001.c	Null parcel
+0010ec28	readFromParcel	856	part001.c	Null parcel
+0010ef80	FUN_0010ef80	76	part001.c	
+0010efcc	getHumanReadableString	1656	part001.c	Mode Name:  | FrameType Configuration:  | Invalid FrameType %d | Consumer To FrameTypes: | FrameType To Exposure Control Algorithm:
+0010f644	operator[]	116	part001.c	!result | lookup error
+0010f6b8	operator[]	116	part001.c	!result | lookup error
+0010f72c	operator[]	116	part001.c	!result | lookup error
+0010f7a0	~stringstream	140	part001.c	
+0010f82c	~CameraMuxMode	36	part001.c	
+0010f850	binary_search<18ul,OVR::Sensors::FrameType,char_const*>	116	part001.c	
+0010f8c4	binary_search<9ul,oculus::internal::CameraMuxModeConsumer,char_const*>	116	part001.c	
+0010f938	binary_search<7ul,OSSDK::Sensors::v3::PrimaryPurpose,char_const*>	116	part001.c	
+0010f9ac	~stringstream	140	part001.c	
+0010fa38	~stringstream	148	part001.c	
+0010facc	~stringstream	148	part001.c	
+0010fb60	~stringstream	148	part001.c	
+0010fbf4	~stringstream	156	part001.c	
+0010fc90	~stringbuf	64	part001.c	
+0010fcd0	~stringbuf	72	part001.c	
+0010fd18	seekoff	244	part001.c	
+0010fe0c	seekpos	20	part001.c	
+0010fe20	underflow	80	part001.c	
+0010fe70	pbackfail	112	part001.c	
+0010fee0	overflow	384	part001.c	
+00110060	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00110190	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00110320	str	312	part001.c	
+00110458	FUN_00110458	84	part001.c	
+001104ac	FUN_001104ac	100	part001.c	
+00110510	FUN_00110510	20	part001.c	

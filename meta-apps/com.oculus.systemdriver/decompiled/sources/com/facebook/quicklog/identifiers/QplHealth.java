@@ -1,0 +1,67 @@
+package com.facebook.quicklog.identifiers;
+
+/* loaded from: classes.dex */
+public class QplHealth {
+    public static final int API_CALL = 27787270;
+    public static final int CRASH_RESILIENCE = 27787276;
+    public static final int LOCKLESS_IS_MARKER_ON_ACCURACY = 27787269;
+    public static final int LOSS_TRACKING_MARKER_RECEIVED = 27787272;
+    public static final int LOSS_TRACKING_MARKER_STARTED = 27787271;
+    public static final short MODULE_ID = 424;
+    public static final int ORANGE_BOX_ANNOTATIONS_HEALTH = 27801349;
+    public static final int ORANGE_BOX_FREQUENT_MARKERS = 27802751;
+    public static final int ORANGE_BOX_LOST_MARKER = 27791348;
+    public static final int ORANGE_BOX_STATS = 27794854;
+    public static final int QPL_CONFIG_LOAD = 27799150;
+    public static final int QPL_CONFIG_SAVE = 27791744;
+    public static final int QPL_HEARTBEAT_HARDCODED_CONFIG = 27792138;
+    public static final int QPL_HEARTBEAT_SEVER_CONFIG = 27803336;
+    public static final int TEST_NEW_MODULE_NAME = 27791194;
+    public static final int USAGE = 27791726;
+    public static final int ZERO_SAMPLE_RATE_DUE_MISSING_CONFIG = 27787268;
+    public static final int ZERO_SAMPLE_RATE_DUE_MISSING_EVENT_IN_CONFIG = 27787267;
+
+    public static String getMarkerName(int moduleInternalMarkerId) {
+        switch (moduleInternalMarkerId) {
+            case 3:
+                return "QPL_HEALTH_ZERO_SAMPLE_RATE_DUE_MISSING_EVENT_IN_CONFIG";
+            case 4:
+                return "QPL_HEALTH_ZERO_SAMPLE_RATE_DUE_MISSING_CONFIG";
+            case 5:
+                return "QPL_HEALTH_LOCKLESS_IS_MARKER_ON_ACCURACY";
+            case 6:
+                return "Api call wall time";
+            case 7:
+                return "QPL_HEALTH_LOSS_TRACKING_MARKER_STARTED";
+            case 8:
+                return "QPL_HEALTH_LOSS_TRACKING_MARKER_RECEIVED";
+            default:
+                switch (moduleInternalMarkerId) {
+                    case 12:
+                        return "QPL_HEALTH_CRASH_RESILIENCE";
+                    case 3930:
+                        return "QPL_HEALTH_TEST_NEW_MODULE_NAME";
+                    case 4084:
+                        return "QPL_HEALTH_ORANGE_BOX_LOST_MARKER";
+                    case 4462:
+                        return "QPL_HEALTH_USAGE";
+                    case 4480:
+                        return "QPL_HEALTH_QPL_CONFIG_SAVE";
+                    case 4874:
+                        return "QPL_HEALTH_QPL_HEARTBEAT_HARDCODED_CONFIG";
+                    case 7590:
+                        return "QPL_HEALTH_ORANGE_BOX_STATS";
+                    case 11886:
+                        return "QPL_HEALTH_QPL_CONFIG_LOAD";
+                    case 14085:
+                        return "QPL_HEALTH_ORANGE_BOX_ANNOTATIONS_HEALTH";
+                    case 15487:
+                        return "QPL_HEALTH_ORANGE_BOX_FREQUENT_MARKERS";
+                    case 16072:
+                        return "QPL_HEALTH_QPL_HEARTBEAT_SEVER_CONFIG";
+                    default:
+                        return "UNDEFINED_QPL_EVENT";
+                }
+        }
+    }
+}

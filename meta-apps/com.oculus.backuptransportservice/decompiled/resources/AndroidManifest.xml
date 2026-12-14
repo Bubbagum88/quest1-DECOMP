@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    package="com.oculus.backuptransportservice"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.BACKUP"/>
+    <uses-permission android:name="android.permission.DUMP"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.READ_FOCUS_STATE"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <application
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:usesNonSdkApi="true">
+        <meta-data
+            android:name="oculus_preferences"
+            android:resource="@raw/preferences"/>
+        <service
+            android:name="com.oculus.backuptransportservice.transport.OculusBackupTransportService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.backup.TRANSPORT_HOST"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.backuptransportservice.crypto.CustomPinManagerService"
+            android:permission="com.oculus.permission.MANAGE_CUSTOM_PIN"
+            android:exported="false"/>
+    </application>
+</manifest>

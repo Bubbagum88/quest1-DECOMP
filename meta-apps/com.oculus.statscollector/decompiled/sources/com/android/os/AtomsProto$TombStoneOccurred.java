@@ -1,0 +1,102 @@
+package com.android.os;
+
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.GeneratedMessageLite;
+import com.google.protobuf.InvalidProtocolBufferException;
+import com.google.protobuf.Parser;
+import com.oculus.statscollector.R;
+import java.io.IOException;
+
+/* loaded from: classes.dex */
+public final class AtomsProto$TombStoneOccurred extends GeneratedMessageLite<AtomsProto$TombStoneOccurred, Builder> implements AtomsProto$TombStoneOccurredOrBuilder {
+    private static final AtomsProto$TombStoneOccurred DEFAULT_INSTANCE = new AtomsProto$TombStoneOccurred();
+    private static volatile Parser<AtomsProto$TombStoneOccurred> PARSER;
+
+    public static final class Builder extends GeneratedMessageLite.Builder<AtomsProto$TombStoneOccurred, Builder> implements AtomsProto$TombStoneOccurredOrBuilder {
+        private Builder() {
+            super(AtomsProto$TombStoneOccurred.DEFAULT_INSTANCE);
+        }
+
+        /* synthetic */ Builder(AtomsProto$1 atomsProto$1) {
+            this();
+        }
+    }
+
+    static {
+        DEFAULT_INSTANCE.makeImmutable();
+    }
+
+    private AtomsProto$TombStoneOccurred() {
+    }
+
+    public static Parser<AtomsProto$TombStoneOccurred> parser() {
+        return DEFAULT_INSTANCE.getParserForType();
+    }
+
+    @Override // com.google.protobuf.GeneratedMessageLite
+    protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
+        AtomsProto$1 atomsProto$1 = null;
+        switch (AtomsProto$1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {
+            case 1:
+                return new AtomsProto$TombStoneOccurred();
+            case 2:
+                return DEFAULT_INSTANCE;
+            case 3:
+                return null;
+            case 4:
+                return new Builder(atomsProto$1);
+            case 5:
+                GeneratedMessageLite.MergeFromVisitor mergeFromVisitor = GeneratedMessageLite.MergeFromVisitor.INSTANCE;
+                return this;
+            case 6:
+                CodedInputStream codedInputStream = (CodedInputStream) obj;
+                boolean z = false;
+                while (!z) {
+                    try {
+                        try {
+                            int readTag = codedInputStream.readTag();
+                            if (readTag == 0 || !parseUnknownField(readTag, codedInputStream)) {
+                                z = true;
+                            }
+                        } catch (IOException e) {
+                            throw new RuntimeException(new InvalidProtocolBufferException(e.getMessage()).setUnfinishedMessage(this));
+                        }
+                    } catch (InvalidProtocolBufferException e2) {
+                        throw new RuntimeException(e2.setUnfinishedMessage(this));
+                    }
+                }
+                break;
+            case R.styleable.FontFamilyFont_fontVariationSettings /* 7 */:
+                break;
+            case R.styleable.FontFamilyFont_fontWeight /* 8 */:
+                if (PARSER == null) {
+                    synchronized (AtomsProto$TombStoneOccurred.class) {
+                        if (PARSER == null) {
+                            PARSER = new GeneratedMessageLite.DefaultInstanceBasedParser(DEFAULT_INSTANCE);
+                        }
+                    }
+                }
+                return PARSER;
+            default:
+                throw new UnsupportedOperationException();
+        }
+        return DEFAULT_INSTANCE;
+    }
+
+    @Override // com.google.protobuf.MessageLite
+    public int getSerializedSize() {
+        int i = this.memoizedSerializedSize;
+        if (i != -1) {
+            return i;
+        }
+        int serializedSize = this.unknownFields.getSerializedSize() + 0;
+        this.memoizedSerializedSize = serializedSize;
+        return serializedSize;
+    }
+
+    @Override // com.google.protobuf.MessageLite
+    public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
+        this.unknownFields.writeTo(codedOutputStream);
+    }
+}

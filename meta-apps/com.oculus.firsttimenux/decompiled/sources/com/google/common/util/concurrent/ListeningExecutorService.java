@@ -1,0 +1,17 @@
+package com.google.common.util.concurrent;
+
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+
+/* loaded from: classes.dex */
+public interface ListeningExecutorService extends ExecutorService {
+    ListenableFuture<?> submit(Runnable runnable);
+
+    <T> ListenableFuture<T> submit(Runnable runnable, T t);
+
+    <T> ListenableFuture<T> submit(Callable<T> callable);
+
+    /* renamed from: com.google.common.util.concurrent.ListeningExecutorService$-CC, reason: invalid class name */
+    public final /* synthetic */ class CC {
+    }
+}

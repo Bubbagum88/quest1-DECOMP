@@ -1,0 +1,13 @@
+package androidx.fragment.app;
+
+import android.view.View;
+import androidx.annotation.IdRes;
+import androidx.annotation.Nullable;
+
+/* loaded from: classes.dex */
+public abstract class FragmentContainer {
+    @Nullable
+    public abstract View onFindViewById(@IdRes int i);
+
+    public abstract boolean onHasView();
+}

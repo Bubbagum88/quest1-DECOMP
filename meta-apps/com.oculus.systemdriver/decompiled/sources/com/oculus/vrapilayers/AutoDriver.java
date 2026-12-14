@@ -1,0 +1,96 @@
+package com.oculus.vrapilayers;
+
+import android.content.Context;
+import android.util.Log;
+
+/* loaded from: classes.dex */
+public class AutoDriver {
+    private static final String TAG = AutoDriver.class.getSimpleName();
+    private static boolean sLayerStarted = false;
+
+    private static native void nativeBeginScene(int i);
+
+    private static native void nativeEndScene();
+
+    private static native boolean nativeInitialize(String str, int i);
+
+    private static native void nativeShutdown();
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static native void nativeShutdownHook();
+
+    private static native void nativeStartLayer(long j, long j2, ClassLoader classLoader);
+
+    private static class ShutdownHook extends Thread {
+        private ShutdownHook() {
+        }
+
+        @Override // java.lang.Thread, java.lang.Runnable
+        public void run() {
+            if (AutoDriver.sLayerStarted) {
+                Log.d(AutoDriver.TAG, "ShutdownHook");
+                AutoDriver.nativeShutdownHook();
+                boolean unused = AutoDriver.sLayerStarted = false;
+            }
+        }
+    }
+
+    public static boolean AutoDriverAppEnabled(Context appContext) {
+        String packageName = appContext.getPackageName();
+        String autoDriverApp = AndroidSystemProperties.getSystemPropertyString("debug.oculus.autoDriverApp", null);
+        return packageName.equals(autoDriverApp);
+    }
+
+    public static void StartLayer(long vrapi_fnptr, long vrapi_priv_fnptr, Context appContext) {
+        if (!AutoDriverAppEnabled(appContext)) {
+            return;
+        }
+        if (sLayerStarted) {
+            Log.w(TAG, "StartLayer: libautodriver.so already loaded");
+            return;
+        }
+        Log.d(TAG, "StartLayer: Loading libautodriver.so");
+        System.loadLibrary("autodriver");
+        nativeStartLayer(vrapi_fnptr, vrapi_priv_fnptr, AutoDriver.class.getClassLoader());
+        Log.d(TAG, "StartLayer: Registering AutoDriverBroadcastReceiver");
+        AutoDriverBroadcastReceiver.RegisterReceiver(appContext);
+        Runtime.getRuntime().addShutdownHook(new ShutdownHook());
+        sLayerStarted = true;
+    }
+
+    public static boolean Initialize(String name, int mode) {
+        Log.d(TAG, "Initialize: " + name + " " + mode);
+        if (!sLayerStarted) {
+            Log.e(TAG, "Layer not started");
+            return false;
+        }
+        return nativeInitialize(name, mode);
+    }
+
+    public static void BeginScene(int sceneID) {
+        Log.d(TAG, "BeginScene: " + sceneID);
+        if (!sLayerStarted) {
+            Log.e(TAG, "Layer not started");
+        } else {
+            nativeBeginScene(sceneID);
+        }
+    }
+
+    public static void EndScene() {
+        Log.d(TAG, "EndScene");
+        if (!sLayerStarted) {
+            Log.e(TAG, "Layer not started");
+        } else {
+            nativeEndScene();
+        }
+    }
+
+    public static void Shutdown() {
+        Log.d(TAG, "Shutdown");
+        if (!sLayerStarted) {
+            Log.e(TAG, "Layer not started");
+        } else {
+            nativeShutdown();
+        }
+    }
+}

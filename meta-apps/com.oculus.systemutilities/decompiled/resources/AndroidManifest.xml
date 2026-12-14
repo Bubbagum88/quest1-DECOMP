@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455910804"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.systemutilities"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.BLUETOOTH"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+    <uses-permission android:name="android.permission.GET_PACKAGE_SIZE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE"/>
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS"/>
+    <uses-permission android:name="com.oculus.horizon.LINKED_ACCOUNTS_WRITE_PERMISSION"/>
+    <uses-permission android:name="com.oculus.horizon.permission.OVR_PLATFORM_BROADCAST"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="com.oculus.permission.MODIFY_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.PLAY_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.READ_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.XRS_OBSERVE_STATE"/>
+    <uses-permission android:name="com.oculus.updater.core.os.OTA_OPERATION"/>
+    <uses-permission android:name="android.permission.CONTROL_DISPLAY_COLOR_TRANSFORMS"/>
+    <uses-permission android:name="android.permission.SET_ACTIVITY_WATCHER"/>
+    <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <permission
+        android:name="com.oculus.systemutilities.permission.OVR_PLATFORM_BROADCAST"
+        android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.oculus.systemutilities.permission.OVR_PLATFORM_BROADCAST"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_LOCK_SCREEN"/>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.systemutilities.SystemUtilitiesApplication"
+        android:allowBackup="false"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <uses-library
+            android:name="org.apache.http.legacy"
+            android:required="false"/>
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="com.oculus.vrshell.supports_layers"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.vrshell.required_panel_surfaces"
+            android:value="reactdebugsurface,videos,playerui,logbox,reactsplashscreen"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_FACEBOOK"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_META"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.livingroom.fbpermission.ACCESS_DOWNLOADER"
+            android:value=""/>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/app_name"
+            android:name="com.oculus.systemutilities.PanelActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:icon="@drawable/file_manager_app_icon"
+            android:name="com.oculus.systemutilities.FileManagerService"
+            android:exported="true"
+            android:process=":file_manager">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.is_default_service"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="reactdebugsurface,logbox,reactsplashscreen"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="true"
+                maxSizeX="1600"
+                maxSizeY="500"
+                minSizeX="384"
+                minSizeY="500"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_loading_state"
+                android:value="true"/>
+        </service>
+        <service
+            android:name="com.oculus.systemutilities.AbuseService"
+            android:exported="true"
+            android:process=":abuse">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="videos,playerui,reactdebugsurface,logbox"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <service
+            android:name="com.oculus.systemutilities.ShareSheetService"
+            android:exported="true"
+            android:process=":share_sheet">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="videos,playerui,reactdebugsurface,logbox"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+        </service>
+        <service
+            android:name="com.oculus.systemutilities.PrivacySettingsService"
+            android:exported="true"
+            android:process=":privacy_settings">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="videos,playerui,reactdebugsurface,logbox"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+        </service>
+        <service
+            android:name="com.oculus.systemutilities.ProfilePhotoService"
+            android:exported="true"
+            android:process=":profile_photo">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_multi_instance"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="videos,playerui,reactdebugsurface,logbox"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+        </service>
+        <service
+            android:name="com.oculus.systemutilities.LegacySocialService"
+            android:exported="true"
+            android:process=":legacy_social">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="videos,playerui,reactdebugsurface,logbox"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+        </service>
+        <meta-data
+            android:name="oculus_preferences_systemutilities"
+            android:resource="@raw/systemutilities_preferences"/>
+        <receiver
+            android:name="com.oculus.systemutilities.MediaSyncJobReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.oculus.systemux.manual_sync"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.oculus.systemux.auto_sync"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.oculus.systemux.default_enable"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.systemutilities.SharedMemoryService"
+            android:exported="true"
+            android:process=":legacy_social"/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.198.257.5025c7980ad9 2023_03_12_22_23"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455910804"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_deviceutilities"
+            android:resource="@raw/oculus_deviceutilities_schema"/>
+        <service
+            android:name="androidx.room.MultiInstanceInvalidationService"
+            android:exported="false"
+            android:directBootAware="true"/>
+        <meta-data
+            android:name="oculus_preferences_com_oculus_modules_usermanager"
+            android:resource="@raw/user_manager_preferences"/>
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:exported="false"
+            android:authorities="${applicationId}.androidx-startup">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"/>
+        </provider>
+        <service
+            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:enabled="@bool/enable_system_job_service_default"
+            android:exported="true"
+            android:directBootAware="false"/>
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:enabled="@bool/enable_system_foreground_service_default"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver"
+            android:enabled="true"
+            android:exported="false"
+            android:directBootAware="false"/>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+            android:enabled="false"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+            android:enabled="@bool/enable_system_alarm_service_default"
+            android:exported="false"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+            android:permission="android.permission.DUMP"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

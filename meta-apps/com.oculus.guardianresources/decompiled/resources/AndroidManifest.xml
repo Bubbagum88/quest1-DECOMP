@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455911179"
+    android:versionName="49.0.0.0.374"
+    android:installLocation="internalOnly"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.guardianresources"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <application
+        android:allowBackup="false"
+        android:supportsRtl="true">
+        <meta-data
+            android:name="internalVersionName"
+            android:value="49.0.0.0.374.5025c7980ad9 2023_03_12_22_23"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911179"/>
+    </application>
+</manifest>

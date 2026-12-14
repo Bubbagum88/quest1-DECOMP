@@ -1,0 +1,29 @@
+address	name	size	chunk	strings_referenced
+00102f0c	__on_dlclose	12	part001.c	
+00102f18	__emutls_unregister_key	4	part001.c	
+00102f20	ProcessingTimeMeasurer	28	part001.c	
+00102f3c	ProcessingTimeMeasurer	24	part001.c	
+00102f54	getCurrentTime	140	part001.c	error getting time: %s
+00102fe0	getTimeDelta	180	part001.c	Cannot get time difference because endTime is before startTime | error getting time: %s
+00103094	maxEventsRecorded	88	part001.c	
+001030ec	recordTimeMeasure	184	part001.c	
+001031a4	createProcessingTimeEvent	1072	part001.c	high_priority_event_throttle_min | high_priority_event_throttle_max | high_priority_event_throttle_avg | low_priority_event_throttle_min | low_priority_event_throttle_max | low_priority_event_throttle_avg | event_processing_time_min | event_processing_time_max | event_processing_time_avg | arvr_native_telemetry_service_performance
+001035d4	PersistableBundle	160	part001.c	
+00103674	~PersistableBundle	168	part001.c	
+0010371c	destroy	84	part001.c	
+00103770	destroy	84	part001.c	
+001037c4	~__vector_base	108	part001.c	
+00103830	destroy	76	part001.c	
+0010387c	destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>	48	part001.c	
+001038ac	destroy	76	part001.c	
+001038f8	destroy	76	part001.c	
+00103944	destroy	84	part001.c	
+00103998	destroy	84	part001.c	
+001039ec	destroy	72	part001.c	
+00103a34	destroy	72	part001.c	
+00103a7c	destroy	72	part001.c	
+00103ac4	destroy	72	part001.c	
+00103b0c	__push_back_slow_path<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry_const&>	300	part001.c	
+00103c38	__split_buffer	116	part001.c	
+00103cac	__swap_out_circular_buffer	120	part001.c	
+00103d30	FUN_00103d30	20	part001.c	

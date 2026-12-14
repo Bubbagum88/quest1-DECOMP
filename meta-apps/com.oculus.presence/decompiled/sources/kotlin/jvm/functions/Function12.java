@@ -1,0 +1,8 @@
+package kotlin.jvm.functions;
+
+import kotlin.Function;
+
+/* loaded from: classes.dex */
+public interface Function12 extends Function {
+    Object invoke(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object obj7, Object obj8, Object obj9, Object obj10, Object obj11, Object obj12);
+}

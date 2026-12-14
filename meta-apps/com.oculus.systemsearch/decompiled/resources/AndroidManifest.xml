@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="318000305"
+    android:versionName="11.0.0.0.107"
+    android:installLocation="internalOnly"
+    android:compileSdkVersion="30"
+    android:compileSdkVersionCodename="11"
+    package="com.oculus.systemsearch"
+    platformBuildVersionCode="30"
+    platformBuildVersionName="11">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.systemsearch.PanelApplication"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="com.oculus.version_upgrade_block_opt_out"
+            android:value="true"/>
+        <meta-data
+            android:name="com.oculus.dependency.required_build_version"
+            android:value="1700710.8660.0"/>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/app_name"
+            android:name="com.oculus.systemsearch.PanelActivity"
+            android:excludeFromRecents="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.INFO"/>
+            </intent-filter>
+        </activity>
+        <service android:name="com.oculus.systemsearch.PanelService">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.is_default_service"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+        </service>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="11.0.0.0.107.919934b7170f 2021_10_01_07_01"/>
+    </application>
+</manifest>

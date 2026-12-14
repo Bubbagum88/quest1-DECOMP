@@ -1,0 +1,14 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLPartyType {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    CLOSED,
+    JOINABLE_BY_FRIENDS;
+
+    public static GraphQLPartyType fromString(String str) {
+        return (GraphQLPartyType) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

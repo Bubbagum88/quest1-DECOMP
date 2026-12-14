@@ -1,0 +1,12 @@
+package com.facebook.secure.logger;
+
+import android.content.Intent;
+
+/* loaded from: classes.dex */
+public final class IntentLoggerHelper {
+    public static final IntentLogger DO_NOTHING = new IntentLoggerBase() { // from class: com.facebook.secure.logger.IntentLoggerHelper.1
+        @Override // com.facebook.secure.logger.IntentLogger
+        public void logIntent(String str, String str2, String str3, Intent intent) {
+        }
+    };
+}

@@ -1,0 +1,30 @@
+package com.facebook.quicklog.identifiers;
+
+/* loaded from: classes.dex */
+public class RtcMediaDrill {
+    public static final int H264_CODEC_DRILL = 12386309;
+    public static final int MEDIA_DRILL = 12386305;
+    public static final short MODULE_ID = 189;
+    public static final int OPUS_CODEC_DRILL = 12386307;
+    public static final int RESAMPLING_DRILL = 12386306;
+    public static final int VP8_CODEC_DRILL = 12386308;
+
+    public static String getMarkerName(int moduleInternalMarkerId) {
+        if (moduleInternalMarkerId == 1) {
+            return "RTC_MEDIA_DRILL_MEDIA_DRILL";
+        }
+        if (moduleInternalMarkerId == 2) {
+            return "RTC_MEDIA_DRILL_RESAMPLING_DRILL";
+        }
+        if (moduleInternalMarkerId == 3) {
+            return "RTC_MEDIA_DRILL_OPUS_CODEC_DRILL";
+        }
+        if (moduleInternalMarkerId == 4) {
+            return "RTC_MEDIA_DRILL_VP8_CODEC_DRILL";
+        }
+        if (moduleInternalMarkerId == 5) {
+            return "RTC_MEDIA_DRILL_H264_CODEC_DRILL";
+        }
+        return "UNDEFINED_QPL_EVENT";
+    }
+}

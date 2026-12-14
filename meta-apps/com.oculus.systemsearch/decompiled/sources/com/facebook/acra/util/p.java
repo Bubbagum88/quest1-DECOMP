@@ -1,0 +1,27 @@
+package com.facebook.acra.util;
+
+import com.facebook.infer.annotation.Nullsafe;
+import java.net.HttpURLConnection;
+import java.net.Proxy;
+import java.net.URL;
+
+@Nullsafe(Nullsafe.Mode.LOCAL)
+/* loaded from: classes.dex */
+public final class p implements g {
+    private final int a;
+    private final Proxy b;
+
+    public p(int i, Proxy proxy) {
+        this.a = i;
+        this.b = proxy;
+    }
+
+    @Override // com.facebook.acra.util.g
+    public final HttpURLConnection a(URL url) {
+        Proxy proxy = this.b;
+        HttpURLConnection httpURLConnection = (HttpURLConnection) (proxy != null ? url.openConnection(proxy) : url.openConnection());
+        httpURLConnection.setConnectTimeout(this.a);
+        httpURLConnection.setReadTimeout(this.a);
+        return httpURLConnection;
+    }
+}

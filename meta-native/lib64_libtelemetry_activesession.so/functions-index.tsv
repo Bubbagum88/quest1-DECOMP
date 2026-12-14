@@ -1,0 +1,322 @@
+address	name	size	chunk	strings_referenced
+0010f70c	__on_dlclose	12	part001.c	
+0010f718	__emutls_unregister_key	4	part001.c	
+0010f720	ActiveSessionManager	112	part001.c	
+0010f790	ActiveSessionManager	72	part001.c	
+0010f7d8	~shared_ptr	88	part001.c	
+0010f830	setInitialActiveSessionState	196	part001.c	TelemetryService | Unable to get isMounted status | Unable to get isInteractive status
+0010f8f4	recordScreenOn	72	part001.c	TelemetryService | Received notification of screen on
+0010f93c	recordScreenOff	72	part001.c	TelemetryService | Received notification of screen off
+0010f984	recordHeadsetMounted	72	part001.c	TelemetryService | Received notification of headset mounted
+0010f9cc	recordHeadsetUnmounted	72	part001.c	TelemetryService | Received notification of headset unmounted
+0010fa14	recordShutdown	60	part001.c	
+0010fa50	setHeadsetUsageState	128	part001.c	
+0010fad0	~ActiveSessionManager	76	part001.c	
+0010fb1c	~ActiveSessionManager	36	part001.c	
+0010fb40	connectToPowerManagerService	280	part001.c	power | TelemetryService | Failed to get the default service manager | Failed to connect to the service
+0010fc58	getIsMounted	276	part001.c	sys.hmt.mounted
+0010fd6c	getIsInteractive	148	part001.c	
+0010fe00	~UsageState	4	part001.c	
+0010fe04	~UsageState	4	part001.c	
+0010fe08	Features	12	part001.c	
+0010fe14	all	8	part001.c	
+0010fe1c	strictMode	8	part001.c	
+0010fe24	Reader	52	part001.c	
+0010fe58	Reader	56	part001.c	
+0010fe90	parse	96	part001.c	
+0010fef0	parse	380	part001.c	A valid JSON document must be either an array or an object value.
+0011006c	parse	156	part001.c	
+00110108	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+00110248	readValue	1260	part001.c	Syntax error: value, object or array expected.
+00110734	skipCommentTokens	84	part001.c	
+00110788	addError	148	part001.c	
+0011081c	string<decltype(nullptr)>	152	part001.c	
+001108b4	currentValue	40	part001.c	
+001108dc	readObject	920	part001.c	Missing '}' or object member name | Missing ':' after object member name | Missing ',' or '}' in object declaration
+00110c74	readArray	516	part001.c	Missing ',' or ']' in array declaration
+00110e78	decodeNumber	300	part001.c	
+00110fa4	decodeString	300	part001.c	
+001110d0	readToken	680	part001.c	
+00111378	expectToken	176	part001.c	
+00111428	skipSpaces	68	part001.c	
+0011146c	getNextChar	36	part001.c	
+00111490	readString	100	part001.c	
+001114f4	readComment	296	part001.c	
+0011161c	readNumber	84	part001.c	
+00111670	match	80	part001.c	
+001116c0	readCStyleComment	92	part001.c	
+0011171c	readCppStyleComment	56	part001.c	
+00111754	addComment	392	part001.c	
+001118dc	decodeString	892	part001.c	Bad escape sequence in string | Empty escape sequence in string
+00111c58	recoverFromError	96	part001.c	
+00111cb8	decodeNumber	812	part001.c	' is not a number.
+00111fe4	addErrorAndRecover	56	part001.c	
+0011201c	decodeDouble	720	part001.c	Unable to parse token length | ' is not a number.
+001122ec	decodeDouble	300	part001.c	
+00112418	decodeUnicodeCodePoint	308	part001.c	additional six characters expected to parse unicode surrogate pair. | expecting another \u token to begin the second half of a unicode surrogate pair
+0011254c	decodeUnicodeEscapeSequence	352	part001.c	Bad unicode escape sequence in string: four digits expected. | Bad unicode escape sequence in string: hexadecimal digit expected.
+001126ac	push_back	212	part001.c	
+00112780	resize	196	part001.c	
+00112844	getLocationLineAndColumn	136	part001.c	
+001128cc	getLocationLineAndColumn	104	part001.c	
+00112934	snprintf	156	part001.c	Line %d, Column %d
+001129d0	getFormatedErrorMessages	4	part001.c	
+001129d4	getFormattedErrorMessages	812	part001.c	 for detail.\n
+00112d00	getStructuredErrors	408	part001.c	
+00112e98	pushError	244	part001.c	
+00112f8c	pushError	288	part001.c	
+001130ac	good	16	part001.c	
+001130bc	operator>>	300	part001.c	Error from reader: %s | reader error
+001131e8	~__deque_base	72	part001.c	
+00113230	clear	300	part001.c	
+0011335c	~__split_buffer	48	part001.c	
+0011338c	~__deque_base	72	part001.c	
+001133d4	clear	224	part001.c	
+001134b4	~__split_buffer	48	part001.c	
+001134e4	pop_back	96	part001.c	
+00113544	push_back	124	part001.c	
+001135c0	__add_back_capacity	428	part001.c	
+0011376c	push_back	288	part001.c	
+0011388c	push_back	288	part001.c	
+001139ac	push_front	280	part001.c	
+00113ac4	push_back	288	part001.c	
+00113be4	push_front	280	part001.c	
+00113cfc	__add_back_capacity	428	part001.c	
+00113ea8	push_back	288	part001.c	
+00113fc8	push_front	280	part001.c	
+001140e0	push_back	288	part001.c	
+00114200	push_front	280	part001.c	
+00114318	__append	232	part001.c	
+00114400	__erase_to_end	600	part001.c	
+00114658	__add_back_capacity	1012	part001.c	
+00114a4c	operator+=	204	part001.c	
+00114b18	__push_back_slow_path<Json::Reader::StructuredError_const&>	356	part001.c	
+00114c7c	__split_buffer	116	part001.c	
+00114cf0	~__split_buffer	56	part001.c	
+00114d28	__destruct_at_end	84	part001.c	
+00114d7c	ValueIteratorBase	16	part001.c	
+00114d8c	ValueIteratorBase	16	part001.c	
+00114d9c	deref	12	part001.c	
+00114da8	increment	4	part001.c	
+00114dac	decrement	56	part001.c	
+00114de4	computeDistance	136	part001.c	
+00114e6c	isEqual	44	part001.c	
+00114e98	copy	20	part001.c	
+00114eac	key	196	part001.c	
+00114f70	c_str	8	part001.c	
+00114f78	isStaticString	16	part001.c	
+00114f88	index	8	part001.c	
+00114f90	index	112	part001.c	
+00115000	memberName	28	part001.c	
+0011501c	ValueConstIterator	16	part001.c	
+0011502c	ValueConstIterator	16	part001.c	
+0011503c	operator=	20	part001.c	
+00115050	ValueIterator	16	part001.c	
+00115060	ValueIterator	16	part001.c	
+00115070	ValueIterator	20	part001.c	
+00115084	ValueIterator	20	part001.c	
+00115098	operator=	20	part001.c	
+001150ac	CommentInfo	8	part001.c	
+001150b4	~CommentInfo	16	part001.c	
+001150c4	setComment	212	part001.c	in Json::Value::setComment(): Comments must start with / | in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00115198	CZString	12	part001.c	
+001151a4	CZString	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+0011523c	CZString	180	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+001152f0	~CZString	32	part001.c	
+00115310	swap	36	part001.c	
+00115334	operator=	36	part001.c	
+00115358	operator<	60	part001.c	
+00115394	operator==	60	part001.c	
+001153d0	Value	132	part001.c	
+00115454	initBasic	40	part001.c	
+0011547c	Value	36	part001.c	
+001154a0	Value	36	part001.c	
+001154c4	Value	32	part001.c	
+001154e4	Value	32	part001.c	
+00115504	Value	32	part001.c	
+00115524	Value	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+001155bc	Value	164	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00115660	Value	184	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00115718	Value	36	part001.c	
+0011573c	Value	40	part001.c	
+00115764	Value	372	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+001158d8	~Value	156	part001.c	
+00115974	operator=	36	part001.c	
+00115998	swap	112	part001.c	
+00115a08	type	8	part001.c	
+00115a10	compare	64	part001.c	
+00115a50	operator<	320	part001.c	
+00115b90	operator>	16	part001.c	
+00115ba0	operator<=	40	part001.c	
+00115bc8	operator>=	28	part001.c	
+00115be4	operator==	472	part001.c	
+00115dbc	operator!=	28	part001.c	
+00115dd8	asCString	92	part001.c	in Json::Value::asCString(): requires stringValue
+00115e34	asString	204	part001.c	Type is not convertible to string
+00115f00	asInt	296	part001.c	LargestInt out of Int range | Value is not convertible to Int. | double out of Int range | LargestUInt out of Int range
+00116028	isInt	144	part001.c	
+001160b8	asUInt	276	part001.c	LargestInt out of UInt range | Value is not convertible to UInt. | double out of UInt range | LargestUInt out of UInt range
+001161cc	isUInt	120	part001.c	
+00116244	asInt64	252	part001.c	Value is not convertible to Int64. | double out of Int64 range | LargestUInt out of Int64 range
+00116340	isInt64	140	part001.c	
+001163cc	asUInt64	244	part001.c	Value is not convertible to UInt64. | double out of UInt64 range | LargestInt out of UInt64 range
+001164c0	isUInt64	132	part001.c	
+00116544	asLargestInt	4	part001.c	
+00116548	asLargestUInt	4	part001.c	
+0011654c	asDouble	160	part001.c	Value is not convertible to double.
+001165ec	asFloat	164	part001.c	Value is not convertible to float.
+00116690	asBool	144	part001.c	Value is not convertible to bool.
+00116720	isConvertibleTo	632	part001.c	
+00116998	isNumeric	68	part001.c	
+001169dc	size	108	part001.c	
+00116a48	empty	72	part001.c	
+00116a90	isNull	16	part001.c	
+00116aa0	isArray	16	part001.c	
+00116ab0	isObject	16	part001.c	
+00116ac0	operator!	16	part001.c	
+00116ad0	clear	144	part001.c	in Json::Value::clear(): requires complex value
+00116b60	resize	340	part001.c	in Json::Value::resize(): requires arrayValue
+00116cb4	operator[]	472	part001.c	in Json::Value::operator[](ArrayIndex): requires arrayValue
+00116e8c	operator[]	72	part001.c	in Json::Value::operator[](int index): index cannot be negative
+00116ed4	operator[]	200	part001.c	in Json::Value::operator[](ArrayIndex)const: requires arrayValue
+00116f9c	operator[]	44	part001.c	in Json::Value::operator[](int index) const: index cannot be negative
+00116fc8	operator[]	8	part001.c	
+00116fd0	resolveReference	480	part001.c	in Json::Value::resolveReference(): requires objectValue
+001171b0	get	56	part001.c	
+001171e8	isValidIndex	40	part001.c	
+00117210	operator[]	200	part001.c	in Json::Value::operator[](char const*)const: requires objectValue
+001172d8	operator[]	24	part001.c	
+001172f0	operator[]	20	part001.c	
+00117304	operator[]	12	part001.c	
+00117310	append	160	part001.c	
+001173b0	get	56	part001.c	
+001173e8	get	72	part001.c	
+00117430	removeMember	304	part001.c	in Json::Value::removeMember(): requires objectValue
+00117560	removeMember	20	part001.c	
+00117574	isMember	36	part001.c	
+00117598	isMember	52	part001.c	
+001175cc	getMemberNames	412	part001.c	in Json::Value::getMemberNames(), value must be objectValue
+00117768	reserve	244	part001.c	
+0011785c	isBool	16	part001.c	
+0011786c	isIntegral	56	part001.c	
+001178a4	isDouble	68	part001.c	
+001178e8	isString	16	part001.c	
+001178f8	setComment	88	part001.c	
+00117950	setComment	20	part001.c	
+00117964	hasComment	32	part001.c	
+00117984	getComment	36	part001.c	
+001179a8	setOffsetStart	8	part001.c	
+001179b0	setOffsetLimit	8	part001.c	
+001179b8	getOffsetStart	8	part001.c	
+001179c0	getOffsetLimit	8	part001.c	
+001179c8	toStyledString	112	part001.c	
+00117a38	~StyledWriter	88	part001.c	
+00117a90	begin	48	part001.c	
+00117ac0	end	48	part001.c	
+00117af0	begin	56	part001.c	
+00117b28	end	56	part001.c	
+00117b60	PathArgument	12	part001.c	
+00117b6c	PathArgument	20	part001.c	
+00117b80	PathArgument	44	part001.c	
+00117bac	PathArgument	60	part001.c	
+00117be8	Path	376	part001.c	
+00117d60	makePath	824	part001.c	
+00118098	addPathInArg	136	part001.c	
+00118120	invalidPath	4	part001.c	
+00118124	resolve	112	part001.c	
+00118194	resolve	240	part001.c	
+00118284	make	116	part001.c	
+001182f8	destroy	76	part001.c	
+00118344	__destroy<std::pair<Json::Value::CZString_const,Json::Value>>	68	part001.c	
+00118388	~__vector_base	56	part001.c	
+001183c0	clear	84	part001.c	
+00118414	operator++	60	part001.c	
+00118450	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	160	part001.c	
+001184f0	__emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>	192	part001.c	
+001185b0	__find_equal<Json::Value::CZString>	496	part001.c	
+001187a0	__insert_node_at	84	part001.c	
+001187f4	__find_equal<Json::Value::CZString>	224	part001.c	
+001188d4	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00118a6c	__lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	476	part001.c	
+00118c48	__erase_unique<Json::Value::CZString>	68	part001.c	
+00118c8c	find<Json::Value::CZString>	112	part001.c	
+00118cfc	erase	72	part001.c	
+00118d44	__lower_bound<Json::Value::CZString>	116	part001.c	
+00118db8	__remove_node_pointer	132	part001.c	
+00118e3c	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+001191f0	__split_buffer	116	part001.c	
+00119264	~__split_buffer	56	part001.c	
+0011929c	__destruct_at_end	84	part001.c	
+001192f0	__push_back_slow_path<std::string>	352	part001.c	
+00119450	__push_back_slow_path<Json::PathArgument_const*>	284	part001.c	
+0011956c	__swap_out_circular_buffer	120	part001.c	
+001195e4	__push_back_slow_path<Json::PathArgument>	276	part001.c	
+001196f8	__swap_out_circular_buffer	136	part001.c	
+00119780	~__split_buffer	56	part001.c	
+001197b8	__destruct_at_end	84	part001.c	
+0011980c	__push_back_slow_path<Json::PathArgument_const&>	264	part001.c	
+00119914	valueToString	160	part001.c	
+001199b4	valueToString	132	part001.c	
+00119a38	valueToString	8	part001.c	
+00119a40	valueToString	136	part001.c	
+00119ac8	valueToString	232	part001.c	%.16g | -1e+9999 | 1e+9999
+00119bb0	snprintf	152	part001.c	
+00119c48	valueToString	32	part001.c	false
+00119c68	valueToQuotedString	1060	part001.c	
+0011a08c	~ostringstream	132	part001.c	
+0011a110	~Writer	4	part001.c	
+0011a114	~Writer	4	part001.c	
+0011a118	FastWriter	28	part001.c	
+0011a134	enableYAMLCompatibility	12	part001.c	
+0011a140	dropNullPlaceholders	12	part001.c	
+0011a14c	omitEndingLineFeed	12	part001.c	
+0011a158	write	108	part001.c	
+0011a1c4	writeValue	828	part001.c	false
+0011a500	StyledWriter	60	part001.c	
+0011a53c	write	152	part001.c	
+0011a5d4	writeCommentBeforeValue	332	part001.c	
+0011a720	writeValue	748	part001.c	false
+0011aa0c	writeCommentAfterValueOnSameLine	412	part001.c	
+0011aba8	pushValue	116	part001.c	
+0011ac1c	writeArrayValue	552	part001.c	
+0011ae44	writeWithIndent	64	part001.c	
+0011ae84	indent	248	part001.c	
+0011af7c	unindent	40	part001.c	
+0011afa4	isMultineArray	348	part001.c	
+0011b100	writeIndent	152	part001.c	
+0011b198	normalizeEOL	168	part001.c	
+0011b240	hasCommentForValue	84	part001.c	
+0011b294	StyledStreamWriter	64	part001.c	
+0011b2d4	write	116	part001.c	
+0011b348	writeCommentBeforeValue	220	part001.c	
+0011b424	writeValue	788	part001.c	false
+0011b738	writeCommentAfterValueOnSameLine	420	part001.c	
+0011b8dc	pushValue	116	part001.c	
+0011b950	writeArrayValue	596	part001.c	
+0011bba4	writeWithIndent	64	part001.c	
+0011bbe4	indent	40	part001.c	
+0011bc0c	unindent	56	part001.c	
+0011bc44	isMultineArray	336	part001.c	
+0011bd94	writeIndent	124	part001.c	
+0011be10	normalizeEOL	168	part001.c	
+0011beb8	hasCommentForValue	84	part001.c	
+0011bf0c	operator<<	184	part001.c	
+0011bfc4	~StyledStreamWriter	64	part001.c	
+0011c004	~FastWriter	36	part001.c	
+0011c028	~FastWriter	64	part001.c	
+0011c068	~StyledWriter	36	part001.c	
+0011c08c	~ostringstream	140	part001.c	
+0011c118	~ostringstream	140	part001.c	
+0011c1a4	~ostringstream	148	part001.c	
+0011c238	~stringbuf	64	part001.c	
+0011c278	~stringbuf	72	part001.c	
+0011c2c0	seekoff	244	part001.c	
+0011c3b4	seekpos	20	part001.c	
+0011c3c8	underflow	80	part001.c	
+0011c418	pbackfail	112	part001.c	
+0011c488	overflow	384	part001.c	
+0011c608	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0011c738	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0011c8c8	str	312	part001.c	
+0011ca00	__push_back_slow_path<std::string_const&>	336	part001.c	
+0011cb50	FUN_0011cb50	20	part001.c	

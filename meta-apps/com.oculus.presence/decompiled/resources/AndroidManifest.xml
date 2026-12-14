@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="455911143"
+    android:versionName="50.0.0.198.257"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.presence"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="com.oculus.permission.BIND_PRESENCE_SERVICE"/>
+    <uses-permission android:name="com.oculus.permission.PLAY_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.RECORD_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.PRIORITY_CAPTURE_MIC_AUDIO_INPUT"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
+    <permission android:name="com.oculus.presence.permissions.GAUNTLET_TESTS"/>
+    <permission android:name="com.oculus.presence.permissions.HYPERSPACE_CALL"/>
+    <permission
+        android:name="com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION"
+        android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.oculus.presence.permissions.COWATCHING"/>
+    <permission android:name="com.oculus.presence.permissions.DESTINATION_SESSION"/>
+    <uses-permission android:name="com.oculus.presence.permissions.DESTINATION_SESSION"/>
+    <uses-permission android:name="com.oculus.presence.permissions.HYPERSPACE_CALL"/>
+    <uses-permission android:name="com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION"/>
+    <uses-permission android:name="com.oculus.presence.permissions.COWATCHING"/>
+    <uses-permission android:name="android.permission.REAL_GET_TASKS"/>
+    <uses-permission android:name="android.permission.SET_ACTIVITY_WATCHER"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.GET_TASKS"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"/>
+    <uses-permission android:name="com.oculus.permission.CONNECT_TO_DUMPSYSPROXY"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.permission.UPDATE_TELEMETRY_SESSIONS"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="com.oculus.socialplatform.permissions.START_PARTY_SERVICE"/>
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <application
+        android:name="com.oculus.presence.PresenceApplication"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:networkSecurityConfig="@xml/fb_network_security_config"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.google.android.ALLOW_PHISHING_DETECTION"
+            android:value="false"/>
+        <meta-data
+            android:name="com.facebook.build_rule"
+            android:value="presence_service_xzso_arm64_release_fbsign"/>
+        <meta-data
+            android:name="com.facebook.package_type"
+            android:value="release"/>
+        <meta-data
+            android:name="com.facebook.build_time"
+            android:value="1678685079000L"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.branch"
+            android:value="master"/>
+        <meta-data
+            android:name="com.facebook.versioncontrol.revision"
+            android:value="MASTER"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911143"/>
+        <meta-data
+            android:name="oculus_preferences_presenceservice"
+            android:resource="@raw/presenceservice_preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.socialplatform.fbpermission.PARTIES_API_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.198.257.5025c7980ad9 2023_03_12_22_23"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="455911143"/>
+        <receiver android:name="com.oculus.presence.services.presence.BootCompletedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.presence.services.presence.PresenceService"
+            android:exported="true"
+            android:process="com.oculus.presence">
+            <intent-filter>
+                <action android:name="com.oculus.presence.services.presence.PresenceService"/>
+                <action android:name="com.oculus.presence.intent.action.COWATCHING_INVITE_ACCEPT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.presence.services.persistent.PresencePersistentService"
+            android:permission="com.oculus.permission.BIND_PRESENCE_SERVICE"
+            android:exported="true"
+            android:process="com.oculus.presence"
+            android:foregroundServiceType="dataSync">
+            <meta-data
+                android:name="com.oculus.persistent_service"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.RuntimeForegroundService"
+                android:value="true"/>
+            <intent-filter>
+                <action android:name="com.oculus.presence.services.persistent.PresencePersistentService"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.presence.services.dumpsys.PresenceDumpService"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.oculus.messagequeue.doctor"
+            android:value="true"/>
+        <provider
+            android:name="com.oculus.messagequeue.MessageQueueDoctorInitProvider"
+            android:exported="false"
+            android:authorities="com.oculus.presence.services.provider.messagequeue.doctor"
+            android:initOrder="100"/>
+        <receiver
+            android:name="com.oculus.presence.cowatching.CowatchingInviteNotifActionsReceiver"
+            android:permission="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrnotifications.intent.actions.COWATCHING_INVITE_ACTION_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.presence.notifreceivers.ApplicationInviteService"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.presence.notifreceivers.ApplicationInviteNotifActionsReceiver"
+            android:permission="com.oculus.horizon.receivers.permission.APPLICATION_INVITE_ACTION"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrnotifications.intent.actions.APPLICATION_INVITE_ACTION_CLICKS"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.presence.notifreceivers.CowatchingInviteNotifActionsReceiver"
+            android:permission="com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.vrnotifications.intent.actions.COWATCHING_INVITE_ACTION_CLICK"/>
+            </intent-filter>
+        </receiver>
+        <service
+            android:name="com.oculus.presence.realtimeinfra.RequestStreamService"
+            android:exported="false"/>
+        <receiver android:name="com.oculus.presence.services.realtimeinfra.BootCompletedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.USER_PRESENT"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+            android:exported="false"/>
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version"/>
+    </application>
+    <queries>
+        <intent>
+            <action android:name="android.media.browse.MediaBrowserService"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.secure.packagefinder.intent.ACTION_QUERY_PACKAGES"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_PHONE_ID"/>
+        </intent>
+        <intent>
+            <action android:name="com.facebook.GET_UNIQUE_ID"/>
+        </intent>
+    </queries>
+</manifest>

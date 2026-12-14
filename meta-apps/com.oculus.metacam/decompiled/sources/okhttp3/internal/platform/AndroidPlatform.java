@@ -1,0 +1,231 @@
+package okhttp3.internal.platform;
+
+import android.util.Log;
+import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.security.cert.Certificate;
+import java.security.cert.X509Certificate;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javax.net.ssl.SSLPeerUnverifiedException;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.X509TrustManager;
+import okhttp3.Protocol;
+import okhttp3.internal.Util;
+import okhttp3.internal.tls.CertificateChainCleaner;
+import okio.Buffer;
+
+/* loaded from: classes.dex */
+public class AndroidPlatform extends Platform {
+    public final Set<String> cleartextHostOverrides = new HashSet();
+    public final CloseGuard closeGuard;
+    public final OptionalMethod<Socket> getAlpnSelectedProtocol;
+    public final OptionalMethod<Socket> setAlpnProtocols;
+    public final OptionalMethod<Socket> setHostname;
+    public final OptionalMethod<Socket> setUseSessionTickets;
+    public final Class<?> sslParametersClass;
+
+    public static final class AndroidCertificateChainCleaner extends CertificateChainCleaner {
+        public final Method checkServerTrusted;
+        public final Object x509TrustManagerExtensions;
+
+        public int hashCode() {
+            return 0;
+        }
+
+        public AndroidCertificateChainCleaner(Object obj, Method method) {
+            this.x509TrustManagerExtensions = obj;
+            this.checkServerTrusted = method;
+        }
+
+        @Override // okhttp3.internal.tls.CertificateChainCleaner
+        public List<Certificate> clean(List<Certificate> list, String str) throws SSLPeerUnverifiedException {
+            try {
+                return (List) this.checkServerTrusted.invoke(this.x509TrustManagerExtensions, (X509Certificate[]) list.toArray(new X509Certificate[list.size()]), "RSA", str);
+            } catch (IllegalAccessException e) {
+                throw new AssertionError(e);
+            } catch (InvocationTargetException e2) {
+                SSLPeerUnverifiedException sSLPeerUnverifiedException = new SSLPeerUnverifiedException(e2.getMessage());
+                sSLPeerUnverifiedException.initCause(e2);
+                throw sSLPeerUnverifiedException;
+            }
+        }
+
+        public boolean equals(Object obj) {
+            return obj instanceof AndroidCertificateChainCleaner;
+        }
+    }
+
+    public static final class CloseGuard {
+        public final Method getMethod;
+        public final Method openMethod;
+        public final Method warnIfOpenMethod;
+
+        public CloseGuard(Method method, Method method2, Method method3) {
+            this.getMethod = method;
+            this.openMethod = method2;
+            this.warnIfOpenMethod = method3;
+        }
+    }
+
+    public AndroidPlatform(Class<?> cls, OptionalMethod<Socket> optionalMethod, OptionalMethod<Socket> optionalMethod2, OptionalMethod<Socket> optionalMethod3, OptionalMethod<Socket> optionalMethod4) {
+        Method method;
+        Method method2;
+        Method method3 = null;
+        try {
+            Class<?> cls2 = Class.forName("dalvik.system.CloseGuard");
+            Method method4 = cls2.getMethod("get", new Class[0]);
+            method2 = cls2.getMethod("open", String.class);
+            method = cls2.getMethod("warnIfOpen", new Class[0]);
+            method3 = method4;
+        } catch (Exception unused) {
+            method = method3;
+            method2 = method3;
+        }
+        this.closeGuard = new CloseGuard(method3, method2, method);
+        this.sslParametersClass = cls;
+        this.setUseSessionTickets = optionalMethod;
+        this.setHostname = optionalMethod2;
+        this.getAlpnSelectedProtocol = optionalMethod3;
+        this.setAlpnProtocols = optionalMethod4;
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public CertificateChainCleaner buildCertificateChainCleaner(X509TrustManager x509TrustManager) {
+        try {
+            Class<?> cls = Class.forName("android.net.http.X509TrustManagerExtensions");
+            return new AndroidCertificateChainCleaner(cls.getConstructor(X509TrustManager.class).newInstance(x509TrustManager), cls.getMethod("checkServerTrusted", X509Certificate[].class, String.class, String.class));
+        } catch (Exception unused) {
+            return super.buildCertificateChainCleaner(x509TrustManager);
+        }
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public void configureTlsExtensions(SSLSocket sSLSocket, String str, List<Protocol> list) {
+        if (str != null) {
+            this.setUseSessionTickets.invokeOptionalWithoutCheckedException(sSLSocket, true);
+            this.setHostname.invokeOptionalWithoutCheckedException(sSLSocket, str);
+        }
+        OptionalMethod<Socket> optionalMethod = this.setAlpnProtocols;
+        if (optionalMethod == null || !optionalMethod.isSupported(sSLSocket)) {
+            return;
+        }
+        Object[] objArr = new Object[1];
+        Buffer buffer = new Buffer();
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            Protocol protocol = list.get(i);
+            if (protocol != Protocol.HTTP_1_0) {
+                String protocol2 = protocol.toString();
+                buffer.writeByte(protocol2.length());
+                buffer.writeUtf8(protocol2);
+            }
+        }
+        objArr[0] = buffer.readByteArray();
+        optionalMethod.invokeWithoutCheckedException(sSLSocket, objArr);
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public void connectSocket(Socket socket, InetSocketAddress inetSocketAddress, int i) throws IOException {
+        try {
+            socket.connect(inetSocketAddress, i);
+        } catch (AssertionError e) {
+            if (!Util.isAndroidGetsocknameError(e)) {
+                throw e;
+            }
+            throw new IOException(e);
+        } catch (SecurityException e2) {
+            IOException iOException = new IOException("Exception in connect");
+            iOException.initCause(e2);
+            throw iOException;
+        }
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public String getSelectedProtocol(SSLSocket sSLSocket) {
+        byte[] bArr;
+        OptionalMethod<Socket> optionalMethod = this.getAlpnSelectedProtocol;
+        if (optionalMethod == null || !optionalMethod.isSupported(sSLSocket) || (bArr = (byte[]) optionalMethod.invokeWithoutCheckedException(sSLSocket, new Object[0])) == null) {
+            return null;
+        }
+        return new String(bArr, Util.UTF_8);
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public Object getStackTraceForCloseable(String str) {
+        CloseGuard closeGuard = this.closeGuard;
+        Method method = closeGuard.getMethod;
+        if (method != null) {
+            try {
+                Object invoke = method.invoke(null, new Object[0]);
+                closeGuard.openMethod.invoke(invoke, str);
+                return invoke;
+            } catch (Exception unused) {
+            }
+        }
+        return null;
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public boolean isCleartextTrafficPermitted(String str) {
+        if (this.cleartextHostOverrides.contains(str)) {
+            return true;
+        }
+        try {
+            Class<?> cls = Class.forName("android.security.NetworkSecurityPolicy");
+            return ((Boolean) cls.getMethod("isCleartextTrafficPermitted", String.class).invoke(cls.getMethod("getInstance", new Class[0]).invoke(null, new Object[0]), str)).booleanValue();
+        } catch (ClassNotFoundException | NoSuchMethodException unused) {
+            return super.isCleartextTrafficPermitted(str);
+        } catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException unused2) {
+            throw new AssertionError();
+        }
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public void log(int i, String str, Throwable th) {
+        int min;
+        int i2 = i != 5 ? 3 : 5;
+        if (th != null) {
+            str = str + '\n' + Log.getStackTraceString(th);
+        }
+        int i3 = 0;
+        int length = str.length();
+        while (i3 < length) {
+            int indexOf = str.indexOf(10, i3);
+            if (indexOf == -1) {
+                indexOf = length;
+            }
+            while (true) {
+                min = Math.min(indexOf, i3 + 4000);
+                Log.println(i2, "OkHttp", str.substring(i3, min));
+                if (min >= indexOf) {
+                    break;
+                } else {
+                    i3 = min;
+                }
+            }
+            i3 = min + 1;
+        }
+    }
+
+    @Override // okhttp3.internal.platform.Platform
+    public void logCloseableLeak(String str, Object obj) {
+        CloseGuard closeGuard = this.closeGuard;
+        boolean z = false;
+        if (obj != null) {
+            try {
+                closeGuard.warnIfOpenMethod.invoke(obj, new Object[0]);
+                z = true;
+            } catch (Exception unused) {
+            }
+        }
+        if (z) {
+            return;
+        }
+        log(5, str, null);
+    }
+}

@@ -1,0 +1,14 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLXFBXRSharedSessionState {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    ACTIVE,
+    TERMINATED;
+
+    public static GraphQLXFBXRSharedSessionState fromString(String str) {
+        return (GraphQLXFBXRSharedSessionState) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

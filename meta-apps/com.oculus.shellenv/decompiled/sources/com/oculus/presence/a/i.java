@@ -1,0 +1,36 @@
+package com.oculus.presence.a;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* loaded from: classes.dex */
+public final class i implements Parcelable {
+    public static final Parcelable.Creator c = new j();
+
+    /* renamed from: a, reason: collision with root package name */
+    public long f130a = 0;
+    public g b;
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        g gVar = this.b;
+        return ((gVar == null || !(gVar instanceof Parcelable)) ? 0 : gVar.describeContents()) | 0;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int dataPosition = parcel.dataPosition();
+        parcel.writeInt(0);
+        parcel.writeLong(this.f130a);
+        if (this.b != null) {
+            parcel.writeInt(1);
+            this.b.writeToParcel(parcel, 0);
+        } else {
+            parcel.writeInt(0);
+        }
+        int dataPosition2 = parcel.dataPosition();
+        parcel.setDataPosition(dataPosition);
+        parcel.writeInt(dataPosition2 - dataPosition);
+        parcel.setDataPosition(dataPosition2);
+    }
+}

@@ -1,0 +1,48 @@
+package okhttp3.internal.tls;
+
+import java.security.cert.X509Certificate;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
+import javax.security.auth.x500.X500Principal;
+
+/* loaded from: classes2.dex */
+public final class BasicTrustRootIndex implements TrustRootIndex {
+    public final Map subjectToCaCerts = new LinkedHashMap();
+
+    public boolean equals(Object obj) {
+        return obj == this || ((obj instanceof BasicTrustRootIndex) && ((BasicTrustRootIndex) obj).subjectToCaCerts.equals(this.subjectToCaCerts));
+    }
+
+    public int hashCode() {
+        return this.subjectToCaCerts.hashCode();
+    }
+
+    public BasicTrustRootIndex(X509Certificate... x509CertificateArr) {
+        for (X509Certificate x509Certificate : x509CertificateArr) {
+            X500Principal subjectX500Principal = x509Certificate.getSubjectX500Principal();
+            Set set = (Set) this.subjectToCaCerts.get(subjectX500Principal);
+            if (set == null) {
+                set = new LinkedHashSet(1);
+                this.subjectToCaCerts.put(subjectX500Principal, set);
+            }
+            set.add(x509Certificate);
+        }
+    }
+
+    @Override // okhttp3.internal.tls.TrustRootIndex
+    public X509Certificate findByIssuerAndSignature(X509Certificate x509Certificate) {
+        Set<X509Certificate> set = (Set) this.subjectToCaCerts.get(x509Certificate.getIssuerX500Principal());
+        if (set != null) {
+            for (X509Certificate x509Certificate2 : set) {
+                try {
+                    x509Certificate.verify(x509Certificate2.getPublicKey());
+                    return x509Certificate2;
+                } catch (Exception unused) {
+                }
+            }
+        }
+        return null;
+    }
+}

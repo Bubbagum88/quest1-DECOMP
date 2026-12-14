@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    package="com.oculus.appsafety"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.PACKAGE_VERIFICATION_AGENT"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.oculus.horizon.platformpush.permission.REMOTE_REMOVAL"/>
+    <uses-permission android:name="com.oculus.ocms.BINARY_CHECK_UPDATE"/>
+    <uses-permission android:name="com.oculus.ocms.BINARY_REMOVAL"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.USE_ACCOUNTS_OCULUS"/>
+    <uses-permission android:name="com.oculus.permission.USE_DEVICE_AUTH"/>
+    <uses-permission android:name="com.oculus.permission.VERIFY_USER_ACTION"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <permission
+        android:name="com.oculus.appsafety.READ_PACKAGE_INTEGRITY_PROVIDER"
+        android:protectionLevel="preinstalled|signature"/>
+    <permission
+        android:name="com.oculus.appsafety.PLATFORM_ATTESTATION"
+        android:protectionLevel="preinstalled|signature"/>
+    <application
+        android:label="AppSafety"
+        android:name="com.oculus.appsafety.AppSafetyApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:usesNonSdkApi="true">
+        <service
+            android:name="com.oculus.appsafety.AppSafetyService"
+            android:exported="false">
+            <intent-filter>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <action android:name="com.oculus.appsafety.VERIFY_PACKAGE"/>
+            </intent-filter>
+        </service>
+        <service
+            android:name="com.oculus.appsafety.PackagePartsUploadJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.MissingPackageInfoJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.SafetySignalCollectorJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.SafetySignalConfigurationUpdaterJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.RemovalJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.packageintegrity.PackageIntegritySyncJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <service
+            android:name="com.oculus.appsafety.PlatformAttestationService"
+            android:permission="com.oculus.appsafety.PLATFORM_ATTESTATION"
+            android:exported="true"/>
+        <service
+            android:name="com.oculus.appsafety.AttestationCertProvisionService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false"/>
+        <receiver
+            android:name="com.oculus.appsafety.PackageVerificationReceiver"
+            android:permission="android.permission.BIND_PACKAGE_VERIFIER"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_NEEDS_VERIFICATION"/>
+                <data android:mimeType="application/vnd.android.package-archive"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.appsafety.RemoteRemovalReceiver"
+            android:permission="com.oculus.horizon.platformpush.permission.REMOTE_REMOVAL"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.oculus.horizon.platformpush.REMOTE_REMOVAL"/>
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.oculus.appsafety.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <provider
+            android:name="com.oculus.appsafety.PackageIntegrityProvider"
+            android:permission="com.oculus.appsafety.READ_PACKAGE_INTEGRITY_PROVIDER"
+            android:exported="true"
+            android:authorities="com.oculus.appsafety.provider.packageintegrity"/>
+    </application>
+</manifest>

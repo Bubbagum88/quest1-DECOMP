@@ -1,0 +1,6 @@
+package com.facebook.secure.logger;
+
+/* loaded from: classes.dex */
+public interface Reporter {
+    void report(String str, String str2, Throwable th);
+}

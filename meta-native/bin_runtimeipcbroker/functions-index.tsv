@@ -1,0 +1,57 @@
+address	name	size	chunk	strings_referenced
+0010374c	_start	8	part001.c	
+00103754	_start_main	72	part001.c	
+0010379c	string<decltype(nullptr)>	152	part001.c	
+00103834	RuntimeIpcBroker	104	part001.c	
+0010389c	binderDied	136	part001.c	
+00103924	disconnect	76	part001.c	
+00103970	connect	1840	part001.c	permission | RuntimeIpcBroker | Cannot get permission service | package_native | package_native::getVersionNameForPackage failed: %s | Cannot get package_native service | native_process. | Failed to register death notification for client
+001040a0	~RuntimeIpcConnection	104	part001.c	
+00104108	getConnectionForCaller	104	part001.c	
+00104170	setFileDescriptor	124	part001.c	
+001041ec	getFileDescriptor	140	part001.c	
+00104278	clearFileDescriptor	116	part001.c	
+001042ec	setBinder	124	part001.c	
+00104368	getBinder	204	part001.c	
+00104434	clearBinder	116	part001.c	
+001044a8	dump	128	part001.c	********RuntimeIpcBroker********\n | Connections (%d):\n
+00104528	~RuntimeIpcBroker	60	part001.c	
+00104564	~RuntimeIpcBroker	36	part001.c	
+00104588	asBinder	216	part001.c	
+00104660	isRemote	8	part001.c	
+00104668	~Vector	48	part001.c	
+00104698	~Vector	56	part001.c	
+001046d0	do_construct	56	part001.c	
+00104708	do_destroy	56	part001.c	
+00104740	do_copy	76	part001.c	
+0010478c	do_splat	72	part001.c	
+001047d4	do_move_forward	36	part001.c	
+001047f8	do_move_backward	36	part001.c	
+0010481c	~RuntimeIpcConnection	36	part001.c	
+00104840	set	96	part001.c	frameworks/native/libs/binder/ndk/include_ndk/android/binder_auto_utils.h | Race detected.
+001048a0	FUN_001048a0	60	part001.c	
+001048dc	FUN_001048dc	60	part001.c	
+00104918	FUN_00104918	180	part001.c	
+001049cc	FUN_001049cc	108	part001.c	
+00104a38	FUN_00104a38	308	part001.c	
+00104b6c	reset	68	part001.c	
+00104bb0	FUN_00104bb0	572	part001.c	
+00104dec	FUN_00104dec	188	part001.c	
+00104ea8	FUN_00104ea8	228	part001.c	
+00104f8c	FUN_00104f8c	368	part001.c	
+001050fc	_GLOBAL__sub_I_RuntimeIpcBroker.cpp	124	part001.c	system_server | android.uid.system:1000
+00105178	RuntimeIpcConnection	120	part001.c	
+001051f0	initClientId	160	part001.c	
+00105290	shutdownClientId	80	part001.c	RuntimeIpcBroker | shutdownClientId: Already shutdown.
+001052e0	setFileDescriptor	68	part001.c	
+00105324	getFileDescriptor	24	part001.c	
+0010533c	clearFileDescriptor	28	part001.c	
+00105358	setBinder	28	part001.c	
+00105374	getBinder	24	part001.c	
+0010538c	clearBinder	28	part001.c	
+001053a8	dumpState	180	part001.c	ClientID: %u\n |     UID: %d\n |     PID: %d\n |     Package Name: %s\n |     Process Name: %s\n
+0010545c	main	212	part001.c	RuntimeIpcBroker
+00105530	CreateGlobalBinderRef	36	part001.c	
+00105554	DeleteGlobalBinderRef	4	part001.c	
+00105558	__invoke	20	part001.c	
+00105570	FUN_00105570	20	part001.c	

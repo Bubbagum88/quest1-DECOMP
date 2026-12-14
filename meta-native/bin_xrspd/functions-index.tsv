@@ -1,0 +1,638 @@
+address	name	size	chunk	strings_referenced
+0010b11b	FUN_0010b11b	1	part001.c	
+001145b4	_start	8	part001.c	
+001145bc	_start_main	72	part001.c	
+00114604	__atexit_handler_wrapper	12	part001.c	
+00114610	atexit	28	part001.c	
+0011462c	log_error_code_fatal_errno	96	part001.c	xrspd | failed: %s (%d)
+0011468c	getenv_or_log_error	88	part001.c	xrspd
+001146e4	propertyGetBool	28	part001.c	
+00114704	propertySetInt	96	part001.c	
+00114764	sprintf	164	part001.c	
+00114814	fileWrite	20	part001.c	
+00114828	fileRead	20	part001.c	
+00114840	exitWithReason	12	part001.c	
+0011484c	xrspdSleep	36	part001.c	
+00114870	xrspdTimeNow	4	part001.c	
+00114874	setDiscoveryCallback	196	part001.c	
+00114938	setCounterpart	272	part001.c	
+00114a48	getCounterpart	68	part001.c	
+00114a8c	forgetCounterpart	88	part001.c	
+00114ae4	restart	4	part001.c	
+00114ae8	~unique_ptr	8	part001.c	
+00114af0	FUN_00114af0	88	part001.c	
+00114b48	on_service_state_changed	80	part001.c	
+00114b98	alink_enabled	888	part001.c	xrspd | setAlinkEnabledCallback disabled, already using usb, ignoring | setAlinkEnabledCallback enabled with existing cert and key, ignoring | setAlinkEnabledCallback %i
+00114f10	mdns_discovery_callback	48	part001.c	
+00114f40	update_rtt	36	part001.c	
+00114f64	is_using_usb	20	part001.c	
+00114f78	start	976	part001.c	xrspd | FFS path available | thread constructor failed | failed
+00115348	wifiTelemetryThreadFunc	896	part001.c	wifiTelemetry | xrspd | starting thread wifiTelemetry | persist.ovr.xrs.disable_wifi_tel | Sending wifitelemetry | Failed to collect wifitelemetry | persist.ovr.xrs.wifi_tel_time_sec | exiting %s | wifiTelemetryThreadFunc
+001156c8	tcpPollThreadFunc	240	part001.c	tcpPoll | xrspd | starting thread tcpPoll | exiting %s | tcpPollThreadFunc
+001157b8	_ep0Thread_func	252	part001.c	xrspd-ep0 | xrspd | starting thread xrspd-ep0 | exiting %s | _ep0Thread_func
+001158b4	stop	24	part001.c	
+001158cc	signalTerminated	96	part001.c	
+0011592c	join	316	part001.c	
+00115a68	reset	60	part001.c	
+00115aa4	__invoke	24	part001.c	
+00115abc	__invoke	116	part001.c	
+00115b30	FUN_00115b30	144	part001.c	
+00115bc0	__value_func	104	part001.c	
+00115c28	swap	352	part001.c	
+00115d88	WifiTelemetryCollector	56	part001.c	
+00115dc0	~WifiTelemetryCollector	56	part001.c	
+00115df8	destroy	144	part001.c	
+00115e88	~__shared_ptr_emplace	48	part001.c	
+00115eb8	~__shared_ptr_emplace	56	part001.c	
+00115ef0	FUN_00115ef0	12	part001.c	
+00115efc	~__func	4	part001.c	
+00115f00	~TcpPollState	252	part001.c	
+00115ffc	~TcpPollState	36	part001.c	
+00116020	FUN_00116020	56	part001.c	
+00116058	FUN_00116058	24	part001.c	
+00116070	~__base	4	part001.c	
+00116074	FUN_00116074	12	part001.c	
+00116080	FUN_00116080	84	part001.c	
+001160d4	reset	60	part001.c	
+00116110	FUN_00116110	84	part001.c	
+00116164	FUN_00116164	84	part001.c	
+001161b8	_GLOBAL__sub_I_gadget.cpp	316	part001.c	
+001162f4	~$_0	48	part001.c	
+00116324	handshake_request_rtt_recalculation	88	part001.c	xrspd | requested RTT recalculation when helper instance is nullptr
+0011637c	handshake_stop	476	part001.c	xrspd | calling XrspdHelperStopAsync...
+00116558	handshake_handle_descriptor_availability_changed	1144	part001.c	xrspd | Stopping previous helpers | Waiting for previous helper to stop | Missing tcpState in the handshake | persist.xrs.testAlinkSession | persist.xrs.skipAirlinkPairing | calling XrspdHelperStart | invalid instance returned from XrspdHelper | Timeout when waiting for previous XrspdHelper to stop. Will exit to reset device
+001169d0	clearPairingResults	136	part001.c	
+00116a58	_handle_host_connecting	64	part001.c	xrspd | HOST CONNECTING (sessionName='%s')
+00116a98	_handle_host_connected	68	part001.c	xrspd | HOST CONNECTED (sessionName='%s')
+00116adc	_handle_host_disconnected	204	part001.c	xrspd | HOST DISCONNECTED (sessionName='%s') | thread constructor failed
+00116ba8	_provide_ip_addr	212	part001.c	xrspd | failed to obtain ip address, unable to establish handshake. Will exit
+00116c7c	_provide_file_descriptors	64	part001.c	xrspd | failed to obtain fds, unable to establish handshake. Will exit
+00116cbc	_set_aui4a_tcp_connection_info	128	part001.c	xrspd | AUI4A (nonce='%s', port=%d, candidate_addresses_length=%zu)
+00116d3c	_set_host_info	84	part001.c	xrspd | HostInfo (network adapter type='%d')
+00116d90	_handle_host_connection_failed_with_pairing_error_received_cb	36	part001.c	
+00116db4	_handleServerConfirmedPairing	208	part001.c	xrspd | Server confirmed pairing | handshakeSessionReceivedPairingConfirmationFunc? | handshakeSessionReceivedPairingConfirmationFunc start | handshakeSessionReceivedPairingConfirmationFunc end
+00116e84	_storePairedFingerprint	144	part001.c	xrspd | Invalid pairing state for _storePairedFingerprint
+00116f14	_handlePairingCodeGenerated	248	part001.c	xrspd | PairingCode Generated
+0011700c	_getCertAndKey	492	part001.c	xrspd | Invalid pairing state for _getCertAndKey | Certificate buffer not long enough, returning. Need size %ul, but size %ul given | Key buffer not long enough, returning
+001171f8	_getCertFingerprint	316	part001.c	xrspd | Invalid pairing state for getCertFingerprint | Fingerprint buffer not long enough, returning
+00117334	_getPairingResults	316	part001.c	xrspd | Invalid pairing state for _getPairingResults
+00117470	_handlePairingError	284	part001.c	xrspd | Pairing error received: %s | No specific handler for hanshake pairing error. Considering as host connection failure... | Unsupported error code received: %i
+0011758c	_storeStreamingPort	44	part001.c	xrspd | Invalid pairing state for _storeStreamingPort
+001175b8	_storeStreamingSecret	132	part001.c	xrspd | Storing streaming secret in tcp state %i | Invalid pairing state for _storeStreamingSecret
+0011763c	_get_is_gk_enabled	228	part001.c	xrspd | %s(): invalid xrsGk '%d' | xrs_gk_to_os_gk | oculus_mobile_xrse2ee
+00117720	_setRTT	20	part001.c	
+00117734	_logDebug	32	part001.c	xrspd
+00117754	_logInfo	32	part001.c	xrspd
+00117774	_logWarn	32	part001.c	xrspd
+00117794	_logError	32	part001.c	xrspd
+001177b4	_handle_helper_fail	200	part001.c	xrspd | Failed to connect to XrspdHelper | thread constructor failed
+0011787c	handshake_handle_usb_client_connected	832	part001.c	Stopping previous helpers | xrspd | Waiting for previous helper to stop | invalid instance returned from XrspdHelper | Timeout when waiting for previous XrspdHelper to stop. Will exit to reset device
+00117bbc	_handle_client_connecting	64	part001.c	xrspd | CLIENT CONNECTING (sessionName='%s')
+00117bfc	_handle_client_connected	68	part001.c	xrspd | CLIENT CONNECTED (sessionName='%s')
+00117c40	_handle_client_disconnected	204	part001.c	xrspd | CLIENT DISCONNECTED (sessionName='%s') | thread constructor failed
+00117d0c	_provide_client_usb_interface_identifiers	52	part001.c	
+00117d40	_handle_client_connection_failed	224	part001.c	xrspd | CLIENT CONNECTION FAILED: %s | thread constructor failed
+00117e20	FUN_00117e20	56	part001.c	
+00117e58	clear	104	part001.c	
+00117ec0	__invoke	224	part001.c	xrspd | XrspdHelperStopAsync completed... | ...XrspdHelperStopAsync all callbacks called
+00117fa0	__throw_bad_optional_access	12	part001.c	
+00117fac	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,_handle_host_disconnected(void*,char_const*)::$_7>>	80	part001.c	
+00117ffc	~unique_ptr	64	part001.c	
+0011803c	_handle_host_connection_failed	356	part001.c	xrspd | HOST CONNECTION FAILED: %s | Clearing pairing results on connection failure | clearing resolved addr on connection failure | thread constructor failed
+001181a0	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,_handle_host_connection_failed(void*,char_const*)::$_5>>	76	part001.c	
+001181ec	string<decltype(nullptr)>	152	part001.c	
+00118284	__clone	36	part001.c	
+001182a8	__clone	16	part001.c	
+001182b8	operator()	40	part001.c	
+001182e0	setStreamingSecret	220	part001.c	
+001183bc	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,_handle_helper_fail()::$_8>>	76	part001.c	
+00118408	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,_handle_client_disconnected(void*,char_const*)::$_9>>	80	part001.c	
+00118458	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,_handle_client_connection_failed(void*,char_const*)::$_10>>	76	part001.c	
+001184a4	__clone	56	part001.c	
+001184dc	__clone	24	part001.c	
+001184f4	operator()	8	part001.c	
+001184fc	FUN_001184fc	116	part001.c	
+00118570	FUN_00118570	100	part001.c	
+001185d4	FUN_001185d4	56	part001.c	
+0011860c	__construct_backward<std::function<void()>*>	140	part001.c	
+00118698	__destruct_at_end	104	part001.c	
+00118700	_GLOBAL__sub_I_handshake.cpp	60	part001.c	
+0011873c	~ValueMutexBase	60	part001.c	
+00118778	is_running	24	part001.c	
+00118790	is_client_device_attached	84	part001.c	
+001187e4	get_attached_device	120	part001.c	
+0011885c	stop	108	part001.c	
+001188c8	run	828	part001.c	host: performing initial scan for client devices | xrspd | host: discovery complete; polling | host: poll: active fds = %d | host: poll: usb event: %x | host: error polling for events: %d. errno: %d | host: exiting | host: failed to initialize usbhost
+00118c04	usb_device_added	1000	part001.c	xrspd | host: usb device added: %s | host: already attached to a device | host mode: usb iface %d: %x, %x, %x | host: expected usb endpoint descriptor. got descriptor type %x instead | host: XRSP client USB identifiers: vid %x, pid %x, iface %x, read ep %x, write ep %x | host: starting handshake with device %s | host: did not find XRSP interface on device %s | host: usb_device_open failed for %s\n
+00118fec	usb_device_removed	176	part001.c	xrspd | host: active attached device (%s) was removed
+0011909c	usb_discovery_done	44	part001.c	
+001190c8	__invoke	184	part001.c	
+00119180	_GLOBAL__sub_I_host.cpp	48	part001.c	
+001191b0	main	784	part001.c	persist.debug.oculus.xrs_hs | persist.ovr.xrspd.host_support | xrspd | xrspd host mode support enabled | thread constructor failed
+001194b4	FUN_001194b4	380	part001.c	xrspd | starting up in host mode | failed to start usb host state machine: %d | shutting down
+00119674	signal_handler_thread	88	part001.c	
+001196cc	setAui4aTcpConnection	28	part001.c	
+001196e8	update_rtt	4	part001.c	
+001196ec	_handle_service_state_changed	408	part001.c	ovr.xrspd.streaming_active | xrspd | client terminated unexpectedly, restarting USB endpoints | Could not close USB endpoints. Restarting xrspd. Error: %s | Could not get USB endpoints' file descriptor. Restarting xrspd.
+00119884	__invoke	64	part001.c	persist.xrs.testAlinkSession
+001198c4	__invoke	8	part001.c	
+001198cc	__invoke	24	part001.c	
+001198e4	__invoke	28	part001.c	
+00119900	sigint_handler	80	part001.c	
+00119950	FUN_00119950	56	part001.c	
+00119988	FUN_00119988	24	part001.c	
+001199a0	FUN_001199a0	20	part001.c	
+001199b4	FUN_001199b4	56	part001.c	
+001199ec	FUN_001199ec	24	part001.c	
+00119a04	FUN_00119a04	24	part001.c	
+00119a1c	__clone	36	part001.c	
+00119a40	__clone	16	part001.c	
+00119a50	operator()	64	part001.c	xrspd | client device detected; transitioning to host mode
+00119a90	__clone	36	part001.c	
+00119ab4	__clone	16	part001.c	
+00119ac4	operator()	92	part001.c	xrspd | client device detached; transitioning to client mode | persist.debug.oculus.xrs_hs
+00119b20	__clone	36	part001.c	
+00119b44	__clone	16	part001.c	
+00119b54	operator()	56	part001.c	xrspd | no client detected; transitioning to client mode
+00119b8c	_GLOBAL__sub_I_main.cpp	32	part001.c	
+00119bac	~ValueMutexBase	68	part001.c	
+00119bf0	Resolver	48	part001.c	
+00119c20	~Resolver	8	part001.c	
+00119c28	start	64	part001.c	
+00119c68	stop	52	part001.c	
+00119c9c	restart	8	part001.c	
+00119ca4	restart	60	part001.c	
+00119ce0	addCounterpart	12	part001.c	
+00119cec	addCounterpart	548	part001.c	xrspd | mdns: %s has been added
+00119f10	removeAllCounterparts	8	part001.c	
+00119f18	removeAllCounterparts	216	part001.c	
+00119ff0	setDiscoveryCallback	216	part001.c	
+0011a0c8	startUnprotected	308	part001.c	xrspd | mdns: start is requested but the worker is already running | mdns: Started the worker thread | thread constructor failed
+0011a1fc	api	96	part001.c	
+0011a25c	registerServiceDiscovery	252	part001.c	_oculusal_sp._tcp | xrspd | mdns: Failed to initialize secure service browser, error: %u | mdns: Created secure service browser | _oculusal._tcp | mdns: Failed to initialize service browser, error: %u | mdns: Created service browser
+0011a358	worker	156	part001.c	
+0011a3f4	DNSServiceRefDeallocate	8	part001.c	
+0011a3fc	DNSServiceRefSockFD	8	part001.c	
+0011a404	DNSServiceProcessResult	8	part001.c	
+0011a40c	DNSServiceQueryRecord	40	part001.c	
+0011a434	DNSServiceResolve	40	part001.c	
+0011a45c	DNSServiceBrowse	32	part001.c	
+0011a47c	select	24	part001.c	
+0011a494	launchMdnsd	184	part001.c	mdns: launching mdnsd | xrspd | mdns: failed to launch mdnsd
+0011a54c	browserCallbackStatic	8	part001.c	
+0011a554	browserCallback	664	part001.c	xrspd | mdns: Bonjour browser error occurred: %u |  (MORE) | mdns: browserCallback has been called with an argument set to nullptr | mdns: %s %s %s %s on interface %u %s
+0011a7ec	updateServerInfo	424	part001.c	xrspd | mdns: scheduling to resolve %s | mdns: DNSServiceResolve failed with %d, failed to resolve the network address for %s | mdns: DNSServiceProcessResult failed with %d, failed to resolve the network address for %s
+0011a994	~mDNSServerInfo	140	part001.c	
+0011aa20	resolvedCallbackStatic	612	part001.c	xrspd | mdns: DNSServiceResolveCallback failed with %d | mdns: Invalid txt record
+0011ac84	readMessage	484	part001.c	xrspd | mdns: mdnsd returned an invalid fd %i, scheduling restart | mdns: mdnsd seems to have died, scheduling restart of mdns::Resolver | mdns: Unexpected return from select on lookup
+0011ae68	record	384	part001.c	xrspd | mdns: Updating record for: %s
+0011afe8	queryIP	168	part001.c	xrspd | mdns: Failed to query IPv4 for %s, trying to query IPv6 | mdns: Failed to query IPv6 for %s
+0011b090	FUN_0011b090	788	part001.c	
+0011b3a4	FUN_0011b3a4	228	part001.c	
+0011b488	operator()	536	part001.c	
+0011b6a0	__hash_len_0_to_16	260	part001.c	
+0011b7a4	__hash_len_17_to_32	184	part001.c	
+0011b85c	__hash_len_33_to_64	192	part001.c	
+0011b91c	FUN_0011b91c	600	part001.c	
+0011bb74	__destroy<std::pair<std::string_const,std::string>>	68	part001.c	
+0011bbb8	FUN_0011bbb8	788	part001.c	
+0011becc	queryRecord	260	part001.c	xrspd | mdns: queryRecord: DNSServiceQueryRecord failed with %d
+0011bfd0	recordQueriedCallbackStatic	256	part001.c	xrspd | mdns: DNSServiceQueryRecordCallback failed with %d | mdns: Unknown record type is passed to recordQueriedCallbackStatic | mdns: Payload length is expected to be 4 bytes! Failed to resolve an IPv4 address | mdns: Payload length is expected to be 16 bytes! Failed to resolve an IPv6 address
+0011c0d0	toString	600	part001.c	mdns_name:  |  hostname: 
+0011c328	notifyUnprotected	420	part001.c	xrspd | mdns: Notifying about a paired counterpart state change: %s
+0011c4cc	FUN_0011c4cc	788	part001.c	
+0011c7e0	__destroy<std::pair<std::string_const,mdns::ResolverImpl::mDNSEntry>>	60	part001.c	
+0011c81c	FUN_0011c81c	256	part001.c	
+0011c91c	__node_insert_multi	160	part001.c	
+0011c9bc	FUN_0011c9bc	76	part001.c	
+0011ca08	__node_insert_multi_prepare	500	part001.c	
+0011cbfc	__node_insert_multi_perform	240	part001.c	
+0011ccec	FUN_0011ccec	180	part001.c	
+0011cda0	getSerializedAddress	656	part001.c	
+0011d030	FUN_0011d030	188	part001.c	
+0011d0ec	FUN_0011d0ec	448	part001.c	
+0011d2ac	FUN_0011d2ac	60	part001.c	
+0011d2e8	reportRecentlyAddedCounterparts	152	part001.c	
+0011d380	FUN_0011d380	448	part001.c	
+0011d540	clear	84	part001.c	
+0011d594	FUN_0011d594	100	part001.c	
+0011d5f8	stopUnprotected	104	part001.c	xrspd | mdns: Stopping the worker thread | mdns: Has been stopped | mdns: resolver wasn't running
+0011d660	FUN_0011d660	760	part001.c	
+0011d958	FUN_0011d958	272	part001.c	
+0011da68	FUN_0011da68	116	part001.c	
+0011dadc	FUN_0011dadc	88	part001.c	
+0011db34	FUN_0011db34	760	part001.c	
+0011de2c	FUN_0011de2c	108	part001.c	
+0011de98	FUN_0011de98	336	part001.c	
+0011dfe8	__split_buffer	116	part001.c	
+0011e05c	~__split_buffer	56	part001.c	
+0011e094	__destruct_at_end	84	part001.c	
+0011e0e8	FUN_0011e0e8	84	part001.c	
+0011e13c	FUN_0011e13c	76	part001.c	
+0011e188	operator=	140	part001.c	
+0011e214	ResolverImpl	304	part001.c	thread constructor failed
+0011e344	watchdog	268	part001.c	xrspd | mdns: watchdog thread has started | mdns: restart is requested, performing... | mdns: watchdog thread has exited
+0011e450	reset	60	part001.c	
+0011e48c	~ResolverImpl	272	part001.c	
+0011e59c	~__vector_base	56	part001.c	
+0011e5d4	FUN_0011e5d4	60	part001.c	
+0011e610	_GLOBAL__sub_I_mdns.cpp	28	part001.c	
+0011e62c	isSameClient	288	part001.c	
+0011e74c	binderDied	16	part001.c	
+0011e75c	binderDied	16	part001.c	
+0011e76c	handleStop	368	part001.c	xrspd | streaming session stopped (%d)
+0011e8dc	binderDied	12	part001.c	
+0011e8e8	removeObserver	116	part001.c	
+0011e95c	FUN_0011e95c	24	part001.c	
+0011e974	service_announce_is_plugged_in	276	part001.c	persist.ovr.xrs.enable_verbose_logging | false | xrspd | %s, pluggedIn=%s%.0s | void service_announce_is_plugged_in(bool) | dummy | No broker found
+0011ea88	handlePluggedIn	56	part001.c	
+0011eac0	service_announce_host_is_connecting	232	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, %.0s | void service_announce_host_is_connecting() | dummy
+0011eba8	service_announce_host_is_connected	252	part001.c	persist.ovr.xrs.enable_verbose_logging | false | xrspd | %s, connected=%s%.0s | void service_announce_host_is_connected(bool) | dummy
+0011eca4	handleHostConnected	80	part001.c	
+0011ecf4	service_announce_client_is_connecting	232	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, %.0s | void service_announce_client_is_connecting() | dummy
+0011eddc	service_announce_client_is_connected	252	part001.c	persist.ovr.xrs.enable_verbose_logging | false | xrspd | %s, connected=%s%.0s | void service_announce_client_is_connected(bool) | dummy
+0011eed8	handleClientConnected	92	part001.c	
+0011ef34	service_restart_resolver	212	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, %.0s | void service_restart_resolver() | dummy
+0011f008	service_set_host_info	160	part001.c	
+0011f0a8	serviceAnnouncePairingDisconnected	244	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, error=%d%.0s | void serviceAnnouncePairingDisconnected(int) | dummy
+0011f19c	serviceAnnouncePairingState	704	part001.c	ovr.xrspd.pairingstatus | xrspd | error while announcing connection state: %s
+0011f45c	serviceAnnouncePairingCodeGenerated	244	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, code=%s%.0s | void serviceAnnouncePairingCodeGenerated(const char *) | dummy
+0011f550	serviceAnnounecPairingReceivedServerConfirmation	228	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, %.0s | void serviceAnnounecPairingReceivedServerConfirmation() | dummy
+0011f634	serviceAnnouncePairingComplete	244	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, pairedFingerprint=%s%.0s | void serviceAnnouncePairingComplete(const char *) | dummy
+0011f728	serviceOverrideAlinkCounterpart	244	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, counterpartName=%s%.0s | void serviceOverrideAlinkCounterpart(const std::string &) | dummy
+0011f81c	serviceDebugSetCounterpartName	400	part001.c	
+0011f9ac	createBroker	748	part001.c	
+0011fc98	setTcpState	100	part001.c	
+0011fcfc	_serviceCreateUsbClientDeviceProviderFunc	244	part001.c	
+0011fdf0	service_terminate_loop	84	part001.c	persist.ovr.xrs.enable_verbose_logging | xrspd | %s, %.0s | void service_terminate_loop() | dummy
+0011fe44	service_start	792	part001.c	xrspd | Created broker | thread constructor failed
+0012015c	service_stop	48	part001.c	
+0012018c	service_set_tcp_state	216	part001.c	xrspd | set tcp state to the broker | not setting tcp state because the broker does not exist yet
+00120264	~IXrspStreamingHost	4	part001.c	
+00120268	~ClientAdapter	44	part001.c	
+00120294	~ClientAdapter	52	part001.c	
+001202c8	~ClientAdapter	56	part001.c	
+00120300	~ClientAdapter	64	part001.c	
+00120340	~HostAdapter	44	part001.c	
+0012036c	~HostAdapter	52	part001.c	
+001203a0	~HostAdapter	56	part001.c	
+001203d8	~HostAdapter	64	part001.c	
+00120418	~ObserverAdapter	44	part001.c	
+00120444	~ObserverAdapter	52	part001.c	
+00120478	~ObserverAdapter	56	part001.c	
+001204b0	~ObserverAdapter	64	part001.c	
+001204f0	announceConnectionState	624	part001.c	ovr.xrspd.status | xrspd | Disabling tcp polling for state changed | error while announcing connection state: %s | Resuming tcp polling after state changed
+00120760	FUN_00120760	116	part001.c	
+001207d4	FUN_001207d4	228	part001.c	
+001208b8	FUN_001208b8	128	part001.c	
+00120938	FUN_00120938	136	part001.c	
+001209c0	getTcpState	96	part001.c	
+00120a20	XrspBroker	652	part001.c	hard-coded name
+00120cac	FUN_00120cac	112	part001.c	
+00120d1c	FUN_00120d1c	8	part001.c	
+00120d24	getInterfaceDescriptor	4	part001.c	
+00120d28	queryLocalInterface	156	part001.c	oculus.internal.IXrspBroker
+00120dc4	queryLocalInterface	156	part001.c	oculus.internal.IXrspBroker
+00120e60	getInterfaceDescriptor	8	part001.c	
+00120e68	~XrspBroker	44	part001.c	
+00120e94	~XrspBroker	52	part001.c	
+00120ec8	startStreamingSession	1208	part001.c	xrspd | failed to start streaming session, session already in progress | Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | startStreamingSession | failed to start streaming session, cannot transition from state %d | persist.xrs.testAlinkSession | ipAddr: %s | Failed to start streaming session, ip addr invalid | fdReadRaw: %i, fdWriteRaw: %i | streaming session started | f
+00121380	stopStreamingSession	356	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | stopStreamingSession | xrspd
+001214e4	registerStateObserver	568	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | registerStateObserver | xrspd
+0012171c	unregisterStateObserver	344	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | unregisterStateObserver | xrspd
+00121874	getState	256	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getState | xrspd
+00121974	getPairingState	256	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getPairingState | xrspd
+00121a74	getConnectedHostName	300	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getConnectedHostName | xrspd
+00121ba0	getPairedCertFingerprint	452	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getPairedCertFingerprint | xrspd
+00121d64	getPairingCode	452	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getPairingCode | xrspd
+00121f28	getPairingName	328	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getPairingName | xrspd
+00122070	getStreamingSecret	508	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getStreamingSecret | xrspd
+0012226c	getHostNetworkAdapterType	256	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getHostNetworkAdapterType | xrspd
+0012236c	setCounterpart	504	part001.c	persist.xrs.testAlinkSession | xrspd | Counterpart name: %s | Missing tcpState_ in setCounterpart
+00122564	getCounterpart	168	part001.c	
+0012260c	forgetCounterpart	220	part001.c	
+001226e8	setALEnabled	316	part001.c	persist.xrs.testAlinkSession | xrspd | setALEnabled %i
+00122824	startPairing	352	part001.c	xrspd | virtual ::android::binder::Status XrspBroker::startPairing(const ::android::String16 &)
+00122984	setPairingResult	268	part001.c	xrspd | virtual ::android::binder::Status XrspBroker::setPairingResult(const ::android::String16 &, const ::android::String16 &, bool)
+00122a90	getRTT	404	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | getRTT | xrspd
+00122c24	startHostStreamingSession	752	part001.c	xrspd | failed to start host streaming session, host session already in progress | Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | startHostStreamingSession | failed to start host streaming session, cannot transition from state %d | failed to start host streaming session
+00122f14	stopHostStreamingSession	356	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | stopHostStreamingSession | xrspd
+00123078	calculateRTT	244	part001.c	Permission denial: cant %s from pid=%d, uid=%d (requires permission %s)\n | calculateRTT | xrspd
+0012316c	~XrspBroker	48	part001.c	
+0012319c	~XrspBroker	8	part001.c	
+001231a4	~XrspBroker	56	part001.c	
+001231dc	~XrspBroker	16	part001.c	
+001231ec	~XrspBroker	428	part001.c	XrspBroker destroy | xrspd
+00123398	~Discovery	56	part001.c	
+001233d0	linkToObjsDeath	260	part001.c	
+001234d4	FUN_001234d4	116	part001.c	
+00123548	__invoke	28	part001.c	
+00123564	~BaseAdapter	312	part001.c	
+0012369c	__clone	56	part001.c	
+001236d4	__clone	24	part001.c	
+001236ec	operator()	244	part001.c	
+001237e0	_stopHandshake	200	part001.c	
+001238a8	__invoke	52	part001.c	
+001238dc	reset	120	part001.c	
+00123954	Close	76	part001.c	
+001239a0	Tag	92	part001.c	
+001239fc	~__func	64	part001.c	
+00123a3c	~__func	88	part001.c	
+00123a94	__clone	72	part001.c	
+00123adc	__clone	40	part001.c	
+00123b04	destroy	52	part001.c	
+00123b38	destroy_deallocate	76	part001.c	
+00123b84	operator()	64	part001.c	
+00123bc4	__clone	36	part001.c	
+00123be8	__clone	16	part001.c	
+00123bf8	operator()	348	part001.c	
+00123d54	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,service_start::$_5>>	652	part001.c	xrspd-svc | xrspd | starting thread xrspd-svc | starting service '%s'\n | XrspBroker | failed to register service %s: %d | Successfully registered service %s | service is ready, will join thread...\n | service thread joined\n
+00123fe0	~unique_ptr	92	part001.c	
+0012403c	_GLOBAL__sub_I_service.cpp	180	part001.c	com.oculus.permission.XRS_STREAM | com.oculus.permission.XRS_OBSERVE_STATE
+001240f0	tcpPoll	240	part001.c	persist.xrs.alink_override_enabled | persist.xrs.testAlinkSession | persist.xrs.alink_addr
+001241e0	runTestOverrideCounterpartCb	160	part001.c	Test::Test
+00124280	setAddr	68	part001.c	
+001242c4	waitForPollingActive	144	part001.c	
+00124354	dnsResolvedCallback	536	part001.c	xrspd | Received callback from dns with name: %s, isRunning: %i, address: %s | ovr.xrspd.streaming_active | Resolved address: %s | No tcp callback available on the dns resolved callback
+0012456c	pauseTcpPolling	48	part001.c	
+0012459c	resumeTcpPolling	60	part001.c	
+001245d8	getStreamingAddr	480	part001.c	
+001247b8	setPairingConfirmed	44	part001.c	
+001247e4	_GLOBAL__sub_I_tcp.cpp	36	part001.c	
+00124808	telemetry_generate_token	324	part001.c	
+0012494c	_telemetry_handle_state_changed	128	part001.c	
+001249cc	telemetry_send_wifi_event	440	part001.c	oculus_mobile_wifi_telemetry | xrspd | Failed to create telemetry handler | Failed to create telemetry event
+00124b84	FUN_00124b84	112	part001.c	
+00124bf4	telemetry_handle_state_changed	140	part001.c	
+00124c80	_sendTelemetryEvent	412	part001.c	xrs_session_event | xrs_session_id | xrspd | Failed to create telemetry handler | Failed to create telemetry event
+00124e1c	telemetry_send_handshake_connection_failed_event	376	part001.c	xrs_client_session_handshake_connection_failed | reason | xrspd | Failed to create telemetry handler | Failed to create telemetry event
+00124f94	toShared<OSSDK::UnifiedTelemetry::v2::ITelemetryHandler>	112	part001.c	
+00125004	create	96	part001.c	
+00125064	init	112	part001.c	
+001250d4	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v2::createTelemetryHandlerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createTelemetryHandler
+00125180	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00125260	destroy	56	part001.c	
+00125298	init	112	part001.c	
+00125308	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v2::createTelemetryHandlerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryHandler
+001253b4	ITelemetryHandler*)	4	part001.c	
+001253b8	~__shared_ptr_pointer	36	part001.c	
+001253dc	FUN_001253dc	12	part001.c	
+001253e8	visitNodes	308	part001.c	
+0012551c	toShared<OSSDK::UnifiedTelemetry::v1::ITelemetryEvent>	112	part001.c	
+0012558c	destroy	56	part001.c	
+001255c4	init	112	part001.c	
+00125634	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v1::ITelemetryEvent::rawToPtr(OSSDK::UnifiedTelemetry::v1::ITelemetryEvent*)::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryEvent
+001256e0	ITelemetryEvent*)	4	part001.c	
+001256e4	__clone	56	part001.c	
+0012571c	__clone	24	part001.c	
+00125734	operator()	124	part001.c	xrspd | xrspd-telemetry: Unknown type is passed, check the soruce code
+001257b0	FUN_001257b0	148	part001.c	xrspd | std::any didn't contain a value or the type cast was wrong for %s, if you see this error please contact xrstreaming team
+00125844	FUN_00125844	148	part001.c	xrspd | std::any didn't contain a value or the type cast was wrong for %s, if you see this error please contact xrstreaming team
+001258d8	FUN_001258d8	148	part001.c	xrspd | std::any didn't contain a value or the type cast was wrong for %s, if you see this error please contact xrstreaming team
+0012596c	FUN_0012596c	164	part001.c	xrspd | std::any didn't contain a value or the type cast was wrong for %s, if you see this error please contact xrstreaming team
+00125a10	FUN_00125a10	56	part001.c	
+00125a48	FUN_00125a48	24	part001.c	
+00125a60	FUN_00125a60	16	part001.c	
+00125a70	_GLOBAL__sub_I_telemetry.cpp	36	part001.c	
+00125a94	usb_get_ffs_path	20	part001.c	XRSPD_FFS_PATH | xrspd cannot expose USB interface
+00125aa8	~UsbPollState	264	part001.c	xrspd | detaching from debounce thread | Shutting down debounce | Waiting for debounce thread to terminate | Debounce thread terminated
+00125bb0	debounce	504	part001.c	xrspd | Starting FUNCTIONFS_ENABLE/FUNCTIONFS_RESUME debounce | Debounce condition complete | Debounced - notifying USB is enabled | Aborting debounce - current event is %d | No callback to invoke
+00125da8	unlock	64	part001.c	unique_lock::unlock: not locked
+00125de8	set_event	616	part001.c	xrspd | Setting event %d | Debounce should have extended to %lld | Shutting down debounce - no longer in right state | Alternate setting selected by host (ENABLE event after %lld ms). Interpreted as intent to reset USB device, will exit | thread constructor failed
+00126050	FUN_00126050	88	part001.c	unique_lock::lock: references null mutex | unique_lock::lock: already locked
+001260a8	usb_poll_and_handle_ep0	420	part001.c	xrspd | unable to poll ep0: %s (%d) | unable to read event from ep0 | UNKNOWN (%d) | ep0 xrspd event %s\n | event.u.setup.bRequest == %d
+0012624c	usb_open_endpoints_or_exit	540	part001.c	verify CPU is little endian | xrspd | running %s "(.bMaxBurst = %d, .wBytesPerInterval = %d) | XRSP Interface | open ep0 at '%s' | write descriptors | Failed write strings: %s | Failed to open ep0 at '%s': %s | Failed write descriptors: %s | Cannot configure ep0 at '%s' (retry attempt %zu/%zu) | Failed to configure ffs endpoint ep0 at '%s' | write strings | ovr.xrspd.ffs.ready
+00126468	usb_obtain_fds	136	part001.c	
+001264f0	_open_ep_or_log_error	204	part001.c	%s/%s | xrspd | Failed to open '%s': %s
+001265bc	usb_cleanup	168	part001.c	ovr.xrspd.ffs.ready | xrspd | close ep | failed: %d
+00126664	snprintf	164	part001.c	
+00126708	FUN_00126708	100	part001.c	
+0012676c	__android_log_dev_available	104	part001.c	
+001267d4	__android_log_cache_available	152	part001.c	
+0012686c	__android_log_close	220	part001.c	
+00126948	__write_to_log_init	468	part001.c	stderr
+00126b1c	___android_log_write	20	part001.c	
+00126b30	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+00126d0c	___android_log_vprint	124	part001.c	
+00126d88	__android_log_print	188	part001.c	
+00126e44	__android_log_buf_print	204	part001.c	
+00126f10	__android_log_assert	104	part001.c	
+00126f78	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+00127080	__android_log_buf_assert	80	part001.c	
+001270d0	___android_log_bwrite	108	part001.c	
+0012713c	___android_log_stats_bwrite	108	part001.c	
+001271a8	___android_log_security_bwrite	108	part001.c	
+00127214	___android_log_btwrite	124	part001.c	
+00127290	___android_log_bswrite	156	part001.c	
+0012732c	___android_log_security_bswrite	156	part001.c	
+001273c8	android_set_log_transport	200	part001.c	
+00127490	__write_to_log_null	64	part001.c	
+001274d0	__write_to_log_daemon	748	part001.c	
+001277bc	android_get_log_transport	124	part001.c	
+00127838	check_log_uid_permissions	268	part001.c	
+00127944	__android_log_config_read	80	part001.c	
+00127994	__android_log_add_transport	204	part001.c	
+00127a60	__android_log_config_read_close	124	part001.c	
+00127adc	__android_log_config_write	200	part001.c	
+00127ba4	__android_log_add_transport	204	part001.c	
+00127c70	__android_log_config_write_close	132	part001.c	
+00127cf4	__android_log_lock	12	part001.c	
+00127d00	__android_log_trylock	12	part001.c	
+00127d0c	__android_log_unlock	12	part001.c	
+00127d18	stderrAvailable	28	part001.c	
+00127d34	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+00127eb0	stderrClose	76	part001.c	
+00127efc	stderrWrite	480	part001.c	
+001280dc	android_log_shouldPrintLine	104	part001.c	
+00128144	android_log_format_new	88	part001.c	
+0012819c	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+00128258	android_log_setPrintFormat	224	part001.c	
+00128338	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+0012868c	android_log_addFilterRule	408	part001.c	
+00128824	android_log_addFilterString	188	part001.c	
+001288e0	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+00128a50	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00128d8c	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+00129a60	utf8_character_length	172	part001.c	
+00129b0c	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0012aa80	convertPrintable	488	part001.c	
+0012ac68	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0012ad6c	readSeconds	168	part001.c	
+0012ae14	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0012b070	find	128	part001.c	
+0012b0f0	find	92	part001.c	
+0012b14c	find	92	part001.c	
+0012b1a8	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0012b54c	EventTagMap	84	part001.c	
+0012b5a0	~EventTagMap	148	part001.c	
+0012b634	android_closeEventTagMap	44	part001.c	
+0012b660	android_lookupEventTag_len	100	part001.c	
+0012b6c4	__getEventTag	304	part001.c	getEventTag id=%u
+0012b7f4	android_lookupEventFormat_len	100	part001.c	
+0012b858	android_lookupEventTag	96	part001.c	
+0012b8b8	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0012bc90	endOfTag	100	part001.c	_.-@,
+0012bcf4	~MapString	64	part001.c	
+0012bd34	MapString	92	part001.c	
+0012bd90	MapString	112	part001.c	
+0012be00	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0012c2a0	clear	84	part001.c	
+0012c2f4	__deallocate_node	80	part001.c	
+0012c344	clear	84	part001.c	
+0012c398	__deallocate_node	80	part001.c	
+0012c3e8	clear	84	part001.c	
+0012c43c	__deallocate_node	60	part001.c	
+0012c478	~__hash_table	60	part001.c	
+0012c4b4	~__hash_table	60	part001.c	
+0012c4f0	~__hash_table	60	part001.c	
+0012c52c	find<unsigned_int>	180	part001.c	
+0012c5e0	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0012c80c	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+0012c87c	rehash	228	part001.c	
+0012c960	__rehash	368	part001.c	
+0012cad0	find<std::pair<MapString,MapString>>	336	part001.c	
+0012cc20	operator==	112	part001.c	
+0012cc90	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+0012cf20	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+0012cf90	rehash	228	part001.c	
+0012d074	__rehash	480	part001.c	
+0012d254	find<MapString>	308	part001.c	
+0012d388	remove	308	part001.c	
+0012d4bc	reset	68	part001.c	
+0012d500	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+0012d798	rehash	228	part001.c	
+0012d87c	__rehash	440	part001.c	
+0012da34	find<unsigned_int>	180	part001.c	
+0012dae8	find<std::pair<MapString,MapString>>	336	part001.c	
+0012dc38	find<MapString>	308	part001.c	
+0012dd6c	__android_log_is_loggable_len	64	part001.c	
+0012ddac	__android_log_level	1040	part001.c	persist.log.tag.
+0012e1bc	__android_log_is_loggable	108	part001.c	
+0012e228	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0012e310	refresh_cache	224	part001.c	
+0012e3f0	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0012e4f0	evaluate_persist_ro	24	part001.c	
+0012e508	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0012e5fc	evaluate_security	44	part001.c	
+0012e628	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0012e808	refresh_cache_property	88	part001.c	
+0012e860	check_flag	132	part001.c	
+0012e8e4	__android_logger_valid_buffer_size	200	part001.c	
+0012e9ac	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0012ec5c	evaluate_property_get_size	56	part001.c	
+0012ec94	property_get_size_from_cache	132	part001.c	
+0012ed18	android_log_id_to_name	36	part001.c	
+0012ed3c	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0012eddc	pmsgAvailable	60	part001.c	/dev/pmsg0
+0012ee18	pmsgVersion	8	part001.c	
+0012ee20	pmsgClose	32	part001.c	
+0012ee40	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0012f260	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0012f2c0	__android_log_pmsg_file_read	1968	part001.c	0123456789
+0012fa70	get_best_effective_uid	444	part001.c	
+0012fc2c	pmsgAvailable	108	part001.c	/dev/pmsg0
+0012fc98	pmsgOpen	140	part001.c	/dev/pmsg0
+0012fd24	pmsgClose	40	part001.c	
+0012fd4c	pmsgWrite	520	part001.c	
+0012ff54	__android_log_pmsg_file_write	704	part001.c	
+00130214	logdAvailable	100	part001.c	/dev/socket/logdw
+00130278	logdVersion	60	part001.c	
+001302b4	logdClose	36	part001.c	
+001302d8	logdRead	364	part001.c	
+00130444	logdPoll	156	part001.c	
+001304e0	logdClear	96	part001.c	clear %d
+00130540	logdSetSize	132	part001.c	setLogSize %d %zu
+001305c4	logdGetSize	120	part001.c	getLogSize %d
+0013063c	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+001306b4	logdGetPrune	16	part001.c	getPruneList
+001306c4	logdSetPrune	204	part001.c	setPruneList 
+00130790	logdGetStats	256	part001.c	getStatistics |  pid=%u
+00130890	__send_log_msg	20	part001.c	
+001308a4	send_log_msg	536	part001.c	
+00130abc	socket_local_client	272	part001.c	/dev/socket/
+00130bcc	check_log_success	68	part001.c	success
+00130c10	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+00130ff0	caught_signal	4	part001.c	
+00130ff4	logdAvailable	108	part001.c	/dev/socket/logdw
+00131060	logdOpen	376	part001.c	/dev/socket/logdw
+001311d8	logdClose	40	part001.c	
+00131200	logdWrite	948	part001.c	liblog
+001315b4	getInterfaceDescriptor	12	part001.c	
+001315c0	~unique_ptr	32	part001.c	
+001315e0	IXrspBroker	60	part001.c	
+0013161c	~IXrspBroker	8	part001.c	
+00131624	onTransact	1844	part001.c	
+00131d58	FUN_00131d58	192	part001.c	
+00131e18	FUN_00131e18	192	part001.c	
+00131ed8	FUN_00131ed8	192	part001.c	
+00131f98	onTransact	8	part001.c	
+00131fa0	FUN_00131fa0	100	part001.c	
+00132004	_GLOBAL__sub_I_IXrspBroker.cpp	100	part001.c	
+00132068	getInterfaceDescriptor	12	part001.c	
+00132074	asInterface	196	part001.c	
+00132138	FUN_00132138	116	part001.c	
+001321ac	BpXrspStateObserver	144	part001.c	
+0013223c	onStateChanged	388	part001.c	
+001323c0	onPairingStateChange	452	part001.c	
+00132584	onAsBinder	8	part001.c	
+0013258c	~BpXrspStateObserver	64	part001.c	
+001325cc	~BpXrspStateObserver	36	part001.c	
+001325f0	~BpXrspStateObserver	8	part001.c	
+001325f8	~BpXrspStateObserver	40	part001.c	
+00132620	~BpXrspStateObserver	16	part001.c	
+00132630	~BpXrspStateObserver	48	part001.c	
+00132660	_GLOBAL__sub_I_IXrspStateObserver.cpp	100	part001.c	
+001326c4	getInterfaceDescriptor	12	part001.c	
+001326d0	asInterface	196	part001.c	
+00132794	BpXrspStreamingClient	144	part001.c	
+00132824	onSessionStarted	360	part001.c	
+0013298c	onTCPSessionStarted	324	part001.c	
+00132ad0	onSessionStopped	324	part001.c	
+00132c14	~BpXrspStreamingClient	64	part001.c	
+00132c54	~BpXrspStreamingClient	36	part001.c	
+00132c78	~BpXrspStreamingClient	8	part001.c	
+00132c80	~BpXrspStreamingClient	40	part001.c	
+00132ca8	~BpXrspStreamingClient	16	part001.c	
+00132cb8	~BpXrspStreamingClient	48	part001.c	
+00132ce8	_GLOBAL__sub_I_IXrspStreamingClient.cpp	100	part001.c	
+00132d4c	getInterfaceDescriptor	12	part001.c	
+00132d58	asInterface	196	part001.c	
+00132e1c	BpXrspStreamingHost	144	part001.c	
+00132eac	onSessionStarted	452	part001.c	
+00133070	onSessionStopped	324	part001.c	
+001331b4	~BpXrspStreamingHost	64	part001.c	
+001331f4	~BpXrspStreamingHost	36	part001.c	
+00133218	~BpXrspStreamingHost	8	part001.c	
+00133220	~BpXrspStreamingHost	40	part001.c	
+00133248	~BpXrspStreamingHost	16	part001.c	
+00133258	~BpXrspStreamingHost	48	part001.c	
+00133288	_GLOBAL__sub_I_IXrspStreamingHost.cpp	100	part001.c	
+001332ec	setAui4ATcpConnectionInfo	532	part001.c	aui4amanager | %s() failed: %s | setAui4ATcpConnectionInfo | could not find the aui4amanager service
+00133500	FUN_00133500	76	part001.c	
+0013354c	__vallocate	68	part001.c	
+00133590	~__vector_base	108	part001.c	
+001335fc	FUN_001335fc	256	part001.c	
+001336fc	__swap_out_circular_buffer	152	part001.c	
+00133794	~__split_buffer	80	part001.c	
+001337e4	getInterfaceDescriptor	12	part001.c	
+001337f0	asInterface	196	part001.c	
+001338b4	BpAui4AManager	144	part001.c	
+00133944	setAui4ATcpConnectionInfo	468	part001.c	
+00133b18	~BpAui4AManager	64	part001.c	
+00133b58	~BpAui4AManager	36	part001.c	
+00133b7c	~BpAui4AManager	8	part001.c	
+00133b84	~BpAui4AManager	40	part001.c	
+00133bac	~BpAui4AManager	16	part001.c	
+00133bbc	~BpAui4AManager	48	part001.c	
+00133bec	_GLOBAL__sub_I_IAui4AManager.cpp	100	part001.c	
+00133c50	__cmptf2	212	part001.c	
+00133d24	__gttf2	212	part001.c	
+00133df8	__unordtf2	72	part001.c	
+00133e40	__floatditf	116	part001.c	
+00133eb4	__multf3	1248	part001.c	
+00134394	__subtf3	28	part001.c	
+001343b0	__addtf3	1244	part001.c	
+0013488c	__fe_getround	44	part001.c	
+001348b8	__fe_raise_inexact	20	part001.c	
+001348cc	__CortexA53843419_19000	8	part001.c	
+001348e0	FUN_001348e0	20	part001.c	

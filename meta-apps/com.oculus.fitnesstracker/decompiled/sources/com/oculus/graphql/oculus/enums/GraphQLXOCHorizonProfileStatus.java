@@ -1,0 +1,14 @@
+package com.oculus.graphql.oculus.enums;
+
+import com.facebook.graphql.enums.EnumHelper;
+
+/* loaded from: classes2.dex */
+public enum GraphQLXOCHorizonProfileStatus {
+    UNSET_OR_UNRECOGNIZED_ENUM_VALUE,
+    PUBLIC_PROFILE,
+    PRIVATE_PROFILE;
+
+    public static GraphQLXOCHorizonProfileStatus fromString(String str) {
+        return (GraphQLXOCHorizonProfileStatus) EnumHelper.A00(str, UNSET_OR_UNRECOGNIZED_ENUM_VALUE);
+    }
+}

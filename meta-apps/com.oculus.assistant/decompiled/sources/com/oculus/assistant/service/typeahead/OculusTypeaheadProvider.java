@@ -1,0 +1,123 @@
+package com.oculus.assistant.service.typeahead;
+
+import X.AnonymousClass000;
+import X.C04880cj;
+import X.C05420dw;
+import X.C09640pe;
+import X.C0LX;
+import X.C0TG;
+import X.C10990tu;
+import X.InterfaceC04920co;
+import android.content.Context;
+import android.content.SharedPreferences;
+import androidx.recyclerview.widget.RecyclerView;
+import com.facebook.assistant.clientplatform.keyboard.learning.LearningListener;
+import com.facebook.assistant.clientplatform.keyboard.modeltypeahead.ByteLMWordTypeaheadProvider;
+import com.facebook.models.ModelLoader;
+import com.facebook.quicklog.QuickPerformanceLogger;
+import com.facebook.rldrive.RlDrive;
+import com.facebook.rldrive.api.SmartKeyboardApi;
+import com.facebook.rldrive.api.SyncApi;
+import com.oculus.os.SettingsManager;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* loaded from: classes2.dex */
+public final class OculusTypeaheadProvider {
+    public Context A00;
+    public C10990tu A01;
+    public LearningListener A02;
+    public ByteLMWordTypeaheadProvider A03;
+    public InterfaceC04920co A04;
+    public InterfaceC04920co A05;
+    public InterfaceC04920co A06;
+    public C04880cj A07 = C0TG.A00();
+    public ModelLoader A08;
+    public QuickPerformanceLogger A09;
+    public RlDrive A0A;
+    public SmartKeyboardApi A0B;
+    public SyncApi A0C;
+    public String A0D;
+    public String A0E;
+    public String A0F;
+    public List A0G;
+    public ScheduledExecutorService A0H;
+    public SettingsManager A0I;
+    public final byte A0J;
+    public final double A0K;
+    public final double A0L;
+    public final double A0M;
+    public final int A0N;
+    public final int A0O;
+    public final int A0P;
+    public final long A0Q;
+    public final String A0R;
+    public final String A0S;
+    public final String A0T;
+    public final String A0U;
+    public final String A0V;
+    public final String A0W;
+    public final String A0X;
+    public final String A0Y;
+    public final String A0Z;
+    public final String A0a;
+    public final AtomicBoolean A0b;
+    public final boolean A0c;
+    public final boolean A0d;
+    public final boolean A0e;
+    public final boolean A0f;
+    public final boolean A0g;
+    public final boolean A0h;
+
+    public OculusTypeaheadProvider(Context context, SettingsManager settingsManager, String str, String str2, String str3, String str4) {
+        int i;
+        SharedPreferences sharedPreferences = C05420dw.A00.A00;
+        this.A0V = sharedPreferences.getString("smart_keyboard_model_name", "assistant_oculus_smart_keyboard_litelm_lstm");
+        long j = sharedPreferences.getLong("smart_keyboard_model_version", 1L);
+        if (j >= -2147483648L && j <= 2147483647L) {
+            i = (int) j;
+        } else {
+            C0LX.A0U("com.oculus.assistant.service.typeahead.OculusTypeaheadProvider", "%d cannot be cast to int without changing its value.", Long.valueOf(j));
+            i = -1;
+        }
+        this.A0P = i;
+        this.A0U = sharedPreferences.getBoolean("is_in_aoo_expt_launch_holdout", false) ? "fl_task_1141_v1_old_torch" : sharedPreferences.getString("smart_keyboard_model_asset_name", "fl_context_v4_1");
+        this.A0O = sharedPreferences.getBoolean("is_in_aoo_expt_launch_holdout", false) ? 1 : sharedPreferences.getInt("evaluate_smart_keyboard_models", 15);
+        this.A0Z = sharedPreferences.getString("smart_keyboard_vocab_path", "raw/data/vocab.txt");
+        this.A0Y = sharedPreferences.getString("smart_keyboard_allow_list_path", "raw/data/vocab_allow_list_v0.txt");
+        this.A0X = sharedPreferences.getString("smart_keyboard_supplemental_vocab_path", "raw/data/supplemental_vocab_list.txt");
+        String string = sharedPreferences.getString("smart_keyboard_emoji_model_asset_name", "test_emoji_model_v1");
+        this.A0S = string != null ? string : "test_emoji_model_v1";
+        String string2 = sharedPreferences.getString("smart_keyboard_emoji_vocab_path", "raw/data/emojis_v0.txt");
+        this.A0R = string2 != null ? string2 : "raw/data/emojis_v0.txt";
+        this.A0T = sharedPreferences.getString("smart_keyboard_emoji_model_name", "assistant_oculus_smart_keyboard_emoji_model");
+        this.A0N = sharedPreferences.getInt("smart_keyboard_emoji_model_version", 1);
+        this.A0L = sharedPreferences.getFloat("smart_keyboard_emoji_triggering_threshold", 0.1f);
+        byte b = sharedPreferences.getBoolean("enable_smart_keyboard_emoji", false) ? (byte) 11 : (byte) 3;
+        this.A0J = sharedPreferences.getBoolean("smart_keyboard_use_custom_dictionary", false) ? (byte) (b | 4) : b;
+        this.A0g = sharedPreferences.getBoolean("smart_keyboard_use_two_stage_resource_loading", false);
+        this.A0K = sharedPreferences.getFloat("smart_keyboard_autocorrection_prune_threshold", RecyclerView.DECELERATION_RATE);
+        this.A0c = sharedPreferences.getBoolean("smart_keyboard_enable_personalization", false);
+        this.A0W = sharedPreferences.getString("smart_keyboard_personalization_model_name", "assistant_smart_keyboard_h2_2022");
+        this.A0Q = sharedPreferences.getLong("smart_keyboard_personalization_model_version", 2L);
+        this.A0M = sharedPreferences.getFloat("smart_keyboard_personalization_model_coeff", 0.06f);
+        this.A0e = sharedPreferences.getBoolean("smart_keyboard_use_people_static_suggestion", false);
+        this.A0d = sharedPreferences.getBoolean("smart_keyboard_use_browser_static_suggestion", false);
+        this.A0h = sharedPreferences.getBoolean("smart_keyboard_use_vanilla_trie", false);
+        this.A0f = sharedPreferences.getBoolean("smart_keyboard_use_suggestion_num_expansion", false);
+        this.A0b = new AtomicBoolean(false);
+        this.A0E = str;
+        this.A0D = str2;
+        this.A00 = context;
+        this.A0a = str3;
+        this.A0F = str4;
+        this.A0H = Executors.newSingleThreadScheduledExecutor();
+        this.A03 = null;
+        this.A02 = null;
+        this.A0G = AnonymousClass000.A0R();
+        this.A0I = settingsManager;
+        this.A09 = C09640pe.A00;
+    }
+}

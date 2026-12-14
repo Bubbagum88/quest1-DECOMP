@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    package="com.oculus.vralertservice"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-permission android:name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
+    <uses-permission android:name="android.permission.REBOOT"/>
+    <uses-permission android:name="android.permission.START_ACTIVITY_AS_CALLER"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_CLEAR_ACTIVITY"/>
+    <uses-permission android:name="com.oculus.permission.PLAY_AUDIO_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.RECEIVE_BROADCASTS_IN_BACKGROUND"/>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <application
+        android:label="VrAlertService"
+        android:name="com.oculus.vralertservice.AlertApplication"
+        android:allowBackup="false"
+        android:extractNativeLibs="true"
+        android:defaultToDeviceProtectedStorage="true"
+        android:directBootAware="true"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory"
+        android:usesNonSdkApi="true">
+        <receiver
+            android:name="com.oculus.vralertservice.AlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.battery_overheat"/>
+                <action android:name="com.oculus.intent.action.external_temp_overheat_warning"/>
+                <action android:name="com.oculus.intent.action.fan_malfunction"/>
+                <action android:name="com.oculus.os.cm.REMOTE_THERMAL_SHUTDOWN"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.vralertservice.ControllerOverheatActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.vralertservice.FanMalfunctionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.vralertservice.ExternalTempOverheatActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:name="com.oculus.vralertservice.chooser.ChooserActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true"
+            android:documentLaunchMode="never"
+            android:relinquishTaskIdentity="true"
+            android:visibleToInstantApps="true">
+            <intent-filter>
+                <action android:name="android.intent.action.CHOOSER"/>
+                <category android:name="android.intent.category.VOICE"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.vralertservice.BatteryOverheatActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.vralertservice.ThermalOverheatActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <service
+            android:name="com.oculus.vralertservice.CriticalOverheatService"
+            android:exported="false"/>
+    </application>
+</manifest>

@@ -1,0 +1,137 @@
+package androidx.appcompat.graphics.drawable;
+
+import android.annotation.SuppressLint;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.StateSet;
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RestrictTo;
+import androidx.appcompat.graphics.drawable.DrawableContainer;
+
+@SuppressLint({"RestrictedAPI"})
+@RestrictTo
+/* loaded from: classes.dex */
+class StateListDrawable extends DrawableContainer {
+    private boolean mMutated;
+    private StateListState mStateListState;
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer, android.graphics.drawable.Drawable
+    public boolean isStateful() {
+        return true;
+    }
+
+    StateListDrawable() {
+        this(null, null);
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer, android.graphics.drawable.Drawable
+    protected boolean onStateChange(int[] iArr) {
+        boolean onStateChange = super.onStateChange(iArr);
+        int indexOfStateSet = this.mStateListState.indexOfStateSet(iArr);
+        if (indexOfStateSet < 0) {
+            indexOfStateSet = this.mStateListState.indexOfStateSet(StateSet.WILD_CARD);
+        }
+        return selectDrawable(indexOfStateSet) || onStateChange;
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer, android.graphics.drawable.Drawable
+    @NonNull
+    public Drawable mutate() {
+        if (!this.mMutated && super.mutate() == this) {
+            this.mStateListState.mutate();
+            this.mMutated = true;
+        }
+        return this;
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer
+    public StateListState cloneConstantState() {
+        return new StateListState(this.mStateListState, this, null);
+    }
+
+    static class StateListState extends DrawableContainer.DrawableContainerState {
+        private int[][] mStateSets;
+
+        StateListState(StateListState stateListState, StateListDrawable stateListDrawable, Resources resources) {
+            super(stateListState, stateListDrawable, resources);
+            if (stateListState != null) {
+                this.mStateSets = stateListState.mStateSets;
+            } else {
+                this.mStateSets = new int[this.mDrawables.length][];
+            }
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.DrawableContainer.DrawableContainerState
+        void mutate() {
+            int[][] iArr = this.mStateSets;
+            int[][] iArr2 = new int[iArr.length][];
+            for (int length = iArr.length - 1; length >= 0; length--) {
+                int[][] iArr3 = this.mStateSets;
+                iArr2[length] = iArr3[length] != null ? (int[]) iArr3[length].clone() : null;
+            }
+            this.mStateSets = iArr2;
+        }
+
+        final int addStateSet(int[] iArr, Drawable drawable) {
+            int addChild = addChild(drawable);
+            this.mStateSets[addChild] = iArr;
+            return addChild;
+        }
+
+        final int indexOfStateSet(int[] iArr) {
+            int[][] iArr2 = this.mStateSets;
+            int i = this.mNumChildren;
+            for (int i2 = 0; i2 < i; i2++) {
+                if (StateSet.stateSetMatches(iArr2[i2], iArr)) {
+                    return i2;
+                }
+            }
+            return -1;
+        }
+
+        @Override // android.graphics.drawable.Drawable.ConstantState
+        @NonNull
+        public Drawable newDrawable() {
+            return new StateListDrawable(this, null);
+        }
+
+        @Override // android.graphics.drawable.Drawable.ConstantState
+        @NonNull
+        public Drawable newDrawable(Resources resources) {
+            return new StateListDrawable(this, resources);
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.DrawableContainer.DrawableContainerState
+        public final void growArray(int i, int i2) {
+            super.growArray(i, i2);
+            int[][] iArr = new int[i2][];
+            System.arraycopy(this.mStateSets, 0, iArr, 0, i);
+            this.mStateSets = iArr;
+        }
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer, android.graphics.drawable.Drawable
+    @RequiresApi(21)
+    public void applyTheme(@NonNull Resources.Theme theme) {
+        super.applyTheme(theme);
+        onStateChange(getState());
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainer
+    void setConstantState(@NonNull DrawableContainer.DrawableContainerState drawableContainerState) {
+        super.setConstantState(drawableContainerState);
+        if (drawableContainerState instanceof StateListState) {
+            this.mStateListState = (StateListState) drawableContainerState;
+        }
+    }
+
+    StateListDrawable(StateListState stateListState, Resources resources) {
+        setConstantState(new StateListState(stateListState, this, resources));
+        onStateChange(getState());
+    }
+
+    StateListDrawable(byte b) {
+    }
+}

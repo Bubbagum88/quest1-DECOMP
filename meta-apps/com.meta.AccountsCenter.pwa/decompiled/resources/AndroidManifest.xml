@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="370722790"
+    android:versionName="1.0.0.370722790"
+    android:compileSdkVersion="23"
+    android:compileSdkVersionCodename="6.0-2438415"
+    package="com.meta.AccountsCenter.pwa"
+    platformBuildVersionCode="31"
+    platformBuildVersionName="12">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="29"/>
+    <uses-feature
+        android:name="android.hardware.vr.headtracking"
+        android:required="false"
+        android:version="1"/>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <application
+        android:label="Accounts Center"
+        android:debuggable="false"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:extractNativeLibs="false">
+        <meta-data
+            android:name="web_manifest_url"
+            android:value="https://accountscenter.meta.com/"/>
+        <meta-data
+            android:name="com.oculus.pwa.START_URL"
+            android:value="https://accountscenter.meta.com/"/>
+        <meta-data
+            android:name="com.oculus.pwa.SCOPE"
+            android:value="https://accountscenter.meta.com/"/>
+        <meta-data
+            android:name="com.oculus.pwa.NAME"
+            android:value="Accounts Center"/>
+        <meta-data
+            android:name="com.oculus.pwa.APPID"
+            android:value="arvr/js/apps/ovr-platform-util/bin/ApkTool/apktool"/>
+        <meta-data
+            android:name="com.oculus.pwa.DISPLAY"
+            android:value="standalone"/>
+    </application>
+</manifest>

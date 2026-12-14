@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="29"
+    android:versionName="10"
+    android:compileSdkVersion="29"
+    android:compileSdkVersionCodename="10"
+    package="com.oculus.os.vrusb"
+    platformBuildVersionCode="29"
+    platformBuildVersionName="10">
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="29"/>
+    <uses-feature android:name="android.hardware.usb.host"/>
+    <application
+        android:label="VrUsb"
+        android:name="com.oculus.os.vrusb.VrUsbApplication"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:directBootAware="true"
+        android:usesNonSdkApi="true">
+        <receiver
+            android:name="com.oculus.os.vrusb.MtpReceiver"
+            android:exported="false"
+            directBootAware="true">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_STATE"/>
+                <action android:name="android.intent.action.MEDIA_SCANNER_STARTED"/>
+                <action android:name="android.intent.action.MEDIA_SCANNER_FINISHED"/>
+            </intent-filter>
+        </receiver>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.MtpAlertActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.USBDebuggingAlertActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.WifiDebuggingAlertActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.UsbPermissionActivity"
+            android:permission="android.permission.MANAGE_USB"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.UsbConfirmActivity"
+            android:permission="android.permission.MANAGE_USB"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.UsbResolverActivity"
+            android:permission="android.permission.MANAGE_USB"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.UsbAccessoryUriActivity"
+            android:permission="android.permission.MANAGE_USB"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.Material.Settings.BaseDialog"
+            android:name="com.oculus.os.vrusb.UsbContaminantActivity"
+            android:permission="android.permission.MANAGE_USB"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="landscape"
+            android:configChanges="screenSize|orientation|keyboardHidden|keyboard"
+            android:finishOnCloseSystemDialogs="true">
+            <intent-filter>
+                <action android:name="com.oculus.intent.action.VR_NO_OP"/>
+                <category android:name="com.oculus.intent.category.VR"/>
+            </intent-filter>
+        </activity>
+        <service android:name="oculus.internal.ui.VrPanelDialog$PanelDialogService"/>
+    </application>
+    <uses-feature
+        android:name="oculus.software.handtracking"
+        android:required="false"/>
+    <uses-permission android:name="com.oculus.permission.HAND_TRACKING"/>
+    <uses-feature android:name="android.hardware.usb.host"/>
+    <uses-permission android:name="com.oculus.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.RECEIVE_BROADCASTS_IN_BACKGROUND"/>
+    <uses-permission android:name="com.oculus.permission.SHOW_OS_PANEL_DIALOG"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="android.permission.MANAGE_DEBUGGING"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS"/>
+    <uses-permission android:name="android.permission.MANAGE_USB"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+</manifest>

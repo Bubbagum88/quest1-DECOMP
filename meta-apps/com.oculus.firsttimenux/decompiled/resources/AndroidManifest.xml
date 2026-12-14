@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="450917339"
+    android:versionName="50.0.0.185.257"
+    android:installLocation="auto"
+    android:compileSdkVersion="33"
+    android:compileSdkVersionCodename="13"
+    package="com.oculus.firsttimenux"
+    platformBuildVersionCode="33"
+    platformBuildVersionName="13">
+    <uses-sdk
+        android:minSdkVersion="28"
+        android:targetSdkVersion="28"/>
+    <uses-permission android:name="com.oculus.nux.ota.permission.SEND_INTENTS"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.oculus.companion.server.permission.SEND_INTENTS"/>
+    <uses-permission android:name="com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS"/>
+    <uses-permission android:name="com.oculus.permission.SUBMIT_BUG_REPORT"/>
+    <uses-permission android:name="com.oculus.permission.READ_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.MODIFY_CONTROLLER_STATUS"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_PROVISION"/>
+    <uses-feature
+        android:glEsVersion="0x30000"
+        android:required="true"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"/>
+    <uses-permission android:name="com.oculus.permission.REPORT_EVENTS"/>
+    <uses-permission android:name="com.oculus.permission.READ_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.WRITE_SETTINGS"/>
+    <uses-permission android:name="com.oculus.permission.LAUNCH_LOCK_SCREEN"/>
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+    <application
+        android:label="@string/app_name"
+        android:name="com.oculus.firsttimenux.PanelApplication"
+        android:allowBackup="false"
+        android:supportsRtl="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+        <meta-data
+            android:name="com.samsung.android.vr.application.mode"
+            android:value="vr_only"/>
+        <meta-data
+            android:name="oculus_preferences_usermanager"
+            android:resource="@raw/user_manager_preferences"/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.MANAGE_ACCOUNTS_WORK"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.MANAGE_ACCOUNTS_OCULUS"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.MANAGE_ACCOUNTS_META"
+            android:value=""/>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/app_name"
+            android:name="com.oculus.firsttimenux.PanelActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@android:style/Theme.NoDisplay"
+            android:label="@string/app_name"
+            android:name="com.oculus.firsttimenux.PostWebLoginActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="oculus"
+                    android:host="nux-post-web-login"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                    android:scheme="oculus"
+                    android:host="relogin-post-web-login"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:theme="@style/Theme.AppCompat.NoActionBar"
+            android:name="com.oculus.firsttimenux.QRCodeReaderActivity"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <service android:name="com.oculus.firsttimenux.PanelService">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.vrshell.is_default_service"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.use_restricted_memory"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.initial_cooperative_state"
+                android:value="immersive"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <service
+            android:name="com.oculus.firsttimenux.ReloginService"
+            android:exported="true"
+            android:process=":login">
+            <intent-filter>
+                <action android:name="com.oculus.vrshell.SHELL_MAIN"/>
+            </intent-filter>
+            <meta-data
+                android:name="com.oculus.use_restricted_memory"
+                android:value="false"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_ime_composition"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_layers"
+                android:value="true"/>
+            <meta-data
+                android:name="com.oculus.vrshell.required_panel_surfaces"
+                android:value="reactdebugsurface,videos,playerui,logbox,reactsplashscreen"/>
+            <meta-data
+                android:name="com.oculus.vrshell.layer_definition"
+                android:resource="@array/oculus_vrshell_layers"/>
+            <meta-data
+                android:name="com.oculus.vrshell.initial_cooperative_state"
+                android:value="exclusive"/>
+            <meta-data
+                android:name="com.oculus.vrshell.supports_free_resizing"
+                android:value="false"/>
+        </service>
+        <meta-data
+            android:name="internalVersionName"
+            android:value="50.0.0.185.257.b4aa5f3943e9 2023_02_28_12_40"/>
+        <meta-data
+            android:name="com.facebook.build_id"
+            android:value="450917339"/>
+        <meta-data
+            android:name="com.oculus.deviceconfig.PARAMS_MAP_PATH"
+            android:value="assets/params_map.txt"/>
+        <receiver
+            android:name="com.oculus.deviceconfigclient.DeviceConfigClientReceiver"
+            android:permission="com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="oculus.intent.action.DC_SET_CLIENT_VALUES"/>
+            </intent-filter>
+        </receiver>
+        <meta-data
+            android:name="oculus_preferences_deviceutilities"
+            android:resource="@raw/oculus_deviceutilities_schema"/>
+        <meta-data
+            android:name="oculus_preferences_com_oculus_modules_usermanager"
+            android:resource="@raw/user_manager_preferences"/>
+        <meta-data
+            android:name="oculus_preferences_firsttimenux"
+            android:resource="@raw/preferences_store_schema"/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_ACCOUNTS_WORK"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.horizon.fbpermission.SYNC_CONSENT"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.auth.fbpermission.USE_DEVICE_AUTH"
+            android:value=""/>
+        <meta-data
+            android:name="com.oculus.ocms.fbpermission.LIBRARY_PROVIDER"
+            android:value=""/>
+    </application>
+</manifest>

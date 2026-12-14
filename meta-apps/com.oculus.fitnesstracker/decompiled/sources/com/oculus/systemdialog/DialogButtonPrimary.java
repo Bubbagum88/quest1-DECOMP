@@ -1,0 +1,40 @@
+package com.oculus.systemdialog;
+
+import android.util.Log;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* loaded from: classes2.dex */
+public final class DialogButtonPrimary extends DialogButtonText {
+    public static final String DIALOG_BUTTON_PRIMARY_STYLE_KEY = "style";
+    public static final String TAG = "DialogButtonPrimary";
+    public final DialogPrimaryButtonStyle mStyle;
+
+    public DialogButtonPrimary(String str, String str2, DialogPrimaryButtonStyle dialogPrimaryButtonStyle) {
+        super(str, str2);
+        this.mStyle = dialogPrimaryButtonStyle;
+    }
+
+    @Override // com.oculus.systemdialog.DialogButtonText, com.oculus.systemdialog.DialogButton
+    public JSONObject getDialogButtonConfigurationIPCParcel() {
+        try {
+            JSONObject dialogButtonConfigurationIPCParcel = super.getDialogButtonConfigurationIPCParcel();
+            DialogPrimaryButtonStyle dialogPrimaryButtonStyle = this.mStyle;
+            if (!dialogPrimaryButtonStyle.equals(DialogPrimaryButtonStyle.PRIMARY)) {
+                dialogButtonConfigurationIPCParcel.put(DIALOG_BUTTON_PRIMARY_STYLE_KEY, dialogPrimaryButtonStyle.getIPCString());
+            }
+            return dialogButtonConfigurationIPCParcel;
+        } catch (JSONException e) {
+            Log.e(TAG, "Unable to get dialog primary button configuration JSON.", e);
+            throw e;
+        }
+    }
+
+    public DialogPrimaryButtonStyle getStyle() {
+        return this.mStyle;
+    }
+
+    public DialogButtonPrimary(String str, String str2) {
+        this(str, str2, DialogPrimaryButtonStyle.PRIMARY);
+    }
+}

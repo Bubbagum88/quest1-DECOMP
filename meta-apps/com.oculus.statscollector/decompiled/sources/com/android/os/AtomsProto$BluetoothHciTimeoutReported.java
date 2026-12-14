@@ -1,0 +1,125 @@
+package com.android.os;
+
+import android.bluetooth.hci.CommandEnum;
+import com.google.protobuf.CodedInputStream;
+import com.google.protobuf.CodedOutputStream;
+import com.google.protobuf.GeneratedMessageLite;
+import com.google.protobuf.InvalidProtocolBufferException;
+import com.google.protobuf.Parser;
+import com.oculus.statscollector.R;
+import java.io.IOException;
+
+/* loaded from: classes.dex */
+public final class AtomsProto$BluetoothHciTimeoutReported extends GeneratedMessageLite<AtomsProto$BluetoothHciTimeoutReported, Builder> implements AtomsProto$BluetoothHciTimeoutReportedOrBuilder {
+    private static final AtomsProto$BluetoothHciTimeoutReported DEFAULT_INSTANCE = new AtomsProto$BluetoothHciTimeoutReported();
+    private static volatile Parser<AtomsProto$BluetoothHciTimeoutReported> PARSER;
+    private int bitField0_;
+    private int hciCommand_ = 1048575;
+
+    public static final class Builder extends GeneratedMessageLite.Builder<AtomsProto$BluetoothHciTimeoutReported, Builder> implements AtomsProto$BluetoothHciTimeoutReportedOrBuilder {
+        private Builder() {
+            super(AtomsProto$BluetoothHciTimeoutReported.DEFAULT_INSTANCE);
+        }
+
+        /* synthetic */ Builder(AtomsProto$1 atomsProto$1) {
+            this();
+        }
+    }
+
+    static {
+        DEFAULT_INSTANCE.makeImmutable();
+    }
+
+    private AtomsProto$BluetoothHciTimeoutReported() {
+    }
+
+    public static Parser<AtomsProto$BluetoothHciTimeoutReported> parser() {
+        return DEFAULT_INSTANCE.getParserForType();
+    }
+
+    @Override // com.google.protobuf.GeneratedMessageLite
+    protected final Object dynamicMethod(GeneratedMessageLite.MethodToInvoke methodToInvoke, Object obj, Object obj2) {
+        AtomsProto$1 atomsProto$1 = null;
+        switch (AtomsProto$1.$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke[methodToInvoke.ordinal()]) {
+            case 1:
+                return new AtomsProto$BluetoothHciTimeoutReported();
+            case 2:
+                return DEFAULT_INSTANCE;
+            case 3:
+                return null;
+            case 4:
+                return new Builder(atomsProto$1);
+            case 5:
+                GeneratedMessageLite.Visitor visitor = (GeneratedMessageLite.Visitor) obj;
+                AtomsProto$BluetoothHciTimeoutReported atomsProto$BluetoothHciTimeoutReported = (AtomsProto$BluetoothHciTimeoutReported) obj2;
+                this.hciCommand_ = visitor.visitInt(hasHciCommand(), this.hciCommand_, atomsProto$BluetoothHciTimeoutReported.hasHciCommand(), atomsProto$BluetoothHciTimeoutReported.hciCommand_);
+                if (visitor == GeneratedMessageLite.MergeFromVisitor.INSTANCE) {
+                    this.bitField0_ |= atomsProto$BluetoothHciTimeoutReported.bitField0_;
+                }
+                return this;
+            case 6:
+                CodedInputStream codedInputStream = (CodedInputStream) obj;
+                boolean z = false;
+                while (!z) {
+                    try {
+                        int readTag = codedInputStream.readTag();
+                        if (readTag != 0) {
+                            if (readTag == 8) {
+                                int readEnum = codedInputStream.readEnum();
+                                if (CommandEnum.forNumber(readEnum) == null) {
+                                    super.mergeVarintField(1, readEnum);
+                                } else {
+                                    this.bitField0_ = 1 | this.bitField0_;
+                                    this.hciCommand_ = readEnum;
+                                }
+                            } else if (!parseUnknownField(readTag, codedInputStream)) {
+                            }
+                        }
+                        z = true;
+                    } catch (InvalidProtocolBufferException e) {
+                        throw new RuntimeException(e.setUnfinishedMessage(this));
+                    } catch (IOException e2) {
+                        throw new RuntimeException(new InvalidProtocolBufferException(e2.getMessage()).setUnfinishedMessage(this));
+                    }
+                }
+                break;
+            case R.styleable.FontFamilyFont_fontVariationSettings /* 7 */:
+                break;
+            case R.styleable.FontFamilyFont_fontWeight /* 8 */:
+                if (PARSER == null) {
+                    synchronized (AtomsProto$BluetoothHciTimeoutReported.class) {
+                        if (PARSER == null) {
+                            PARSER = new GeneratedMessageLite.DefaultInstanceBasedParser(DEFAULT_INSTANCE);
+                        }
+                    }
+                }
+                return PARSER;
+            default:
+                throw new UnsupportedOperationException();
+        }
+        return DEFAULT_INSTANCE;
+    }
+
+    @Override // com.google.protobuf.MessageLite
+    public int getSerializedSize() {
+        int i = this.memoizedSerializedSize;
+        if (i != -1) {
+            return i;
+        }
+        int computeEnumSize = ((this.bitField0_ & 1) == 1 ? 0 + CodedOutputStream.computeEnumSize(1, this.hciCommand_) : 0) + this.unknownFields.getSerializedSize();
+        this.memoizedSerializedSize = computeEnumSize;
+        return computeEnumSize;
+    }
+
+    public boolean hasHciCommand() {
+        return (this.bitField0_ & 1) == 1;
+    }
+
+    @Override // com.google.protobuf.MessageLite
+    public void writeTo(CodedOutputStream codedOutputStream) throws IOException {
+        if ((this.bitField0_ & 1) == 1) {
+            codedOutputStream.writeEnum(1, this.hciCommand_);
+        }
+        this.unknownFields.writeTo(codedOutputStream);
+    }
+}
