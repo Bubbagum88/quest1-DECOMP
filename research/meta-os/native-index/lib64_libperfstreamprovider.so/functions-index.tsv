@@ -1,0 +1,292 @@
+address	name	size	chunk	strings_referenced
+0010fbc4	__on_dlclose	12	part001.c	
+0010fbd0	__emutls_unregister_key	4	part001.c	
+0010fbd8	~sp	32	part001.c	
+0010fbf8	~sp	32	part001.c	
+0010fc18	name	12	part001.c	BatteryStats
+0010fc24	sampleRate	12	part001.c	
+0010fc30	acquireResources	564	part001.c	PerfStream | registerThermalCallback failed unable to registerCallback on healthInfo, status: %s | PerfStream successfully registered for health info notifications | BatteryStats: health not initialized or service died
+0010fe64	operator=	100	part001.c	
+0010fec8	operator=	116	part001.c	
+0010ff3c	sample	1076	part001.c	PerfStream | BatteryStats: health->update() failed | getCurrentNow() failed | getHealthInfo() failed | HealthInfo | BatteryCollector
+00110370	string<decltype(nullptr)>	152	part001.c	
+00110408	snapshot	1212	part001.c	PerfStream | BatteryStats: force sampled in snapshot | getHealthInfo() failed | WIRELESS
+001108c4	append	320	part001.c	
+00110a04	~BatteryStats	116	part001.c	
+00110a78	~BatteryStats	112	part001.c	
+00110ae8	acquireResources	8	part001.c	
+00110af0	~__base	4	part001.c	
+00110af4	__value_func	104	part001.c	
+00110b5c	isRemote	8	part001.c	
+00110b64	~HealthInfoCallback	104	part001.c	
+00110bcc	~HealthInfoCallback	112	part001.c	
+00110c3c	healthInfoChanged	16	part001.c	
+00110c4c	~HealthInfoCallback	112	part001.c	
+00110cbc	~HealthInfoCallback	120	part001.c	
+00110d34	~hidl_vec	120	part001.c	
+00110dac	~hidl_vec	104	part001.c	
+00110e14	~__func	4	part001.c	
+00110e18	__clone	56	part001.c	
+00110e50	__clone	24	part001.c	
+00110e68	operator()	28	part001.c	
+00110e84	__clone	56	part001.c	
+00110ebc	__clone	24	part001.c	
+00110ed4	operator()	300	part001.c	
+00111000	operator=	140	part001.c	
+0011108c	operator=	148	part001.c	
+00111120	copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::DiskStats>>	256	part001.c	
+00111220	copyFrom<android::hardware::hidl_vec<android::hardware::health::V2_0::StorageInfo>>	284	part001.c	
+0011133c	_GLOBAL__sub_I_BatteryStats.cpp	84	part001.c	
+00111390	name	12	part001.c	BatteryStatsStates
+0011139c	sampleRate	12	part001.c	
+001113a8	isCharging	16	part001.c	
+001113b8	isActive	12	part001.c	
+001113c4	shutdownEvent	24	part001.c	PerfStream | BatteryStatsStates::shutdownEvent()
+001113dc	chargeStartEvent	24	part001.c	PerfStream | BatteryStatsStates::chargeStartEvent()
+001113f4	chargeEndEvent	24	part001.c	PerfStream | BatteryStatsStates::chargeEndEvent()
+0011140c	activeStartEvent	24	part001.c	PerfStream | BatteryStatsStates::activeStartEvent()
+00111424	activeEndEvent	24	part001.c	PerfStream | BatteryStatsStates::activeEndEvent()
+0011143c	nullEvent	24	part001.c	PerfStream | BatteryStatsStates::nullEvent()
+00111454	batteryFullEvent	24	part001.c	PerfStream | BatteryStatsStates::batteryFullEvent()
+0011146c	createFSM	3780	part001.c	PowerConnected | PowerDisconnected | ScreenOff | ScreenOn | BatteryLow | BatteryFull
+00112330	notify	668	part001.c	PerfStream | getHealthInfo() failed
+001125cc	acquireResources	584	part001.c	PerfStream | registerThermalCallback failed unable to registerCallback on healthInfo, status: %s | PerfStream successfully registered for health info notifications | BatteryStatsStates: health not initialized or service died
+00112814	setInitialBatteryState	532	part001.c	PerfStream | BatteryStatsStates: health not initialized | getHealthInfo() failed | Unable to get isInteractive status
+00112a28	sample	660	part001.c	PerfStream | getHealthInfo() failed | BatteryFull | BatteryStateCollector
+00112cbc	operator=	260	part001.c	
+00112dc0	snapshot	828	part001.c	PerfStream | BatteryStatsStates: force sampled in snapshot | getHealthInfo() failed | WIRELESS
+001130fc	append	320	part001.c	
+0011323c	~BatteryStatsStates	116	part001.c	
+001132b0	~BatteryStatsStates	124	part001.c	
+0011332c	destroy	124	part001.c	
+001133a8	__clone	56	part001.c	
+001133e0	__clone	24	part001.c	
+001133f8	operator()	24	part001.c	PerfStream | BatteryStatsStates::chargeStartEvent()
+00113410	__clone	56	part001.c	
+00113448	__clone	24	part001.c	
+00113460	operator()	24	part001.c	PerfStream | BatteryStatsStates::nullEvent()
+00113478	__clone	56	part001.c	
+001134b0	__clone	24	part001.c	
+001134c8	operator()	24	part001.c	PerfStream | BatteryStatsStates::activeEndEvent()
+001134e0	__clone	56	part001.c	
+00113518	__clone	24	part001.c	
+00113530	operator()	24	part001.c	PerfStream | BatteryStatsStates::shutdownEvent()
+00113548	__clone	56	part001.c	
+00113580	__clone	24	part001.c	
+00113598	operator()	24	part001.c	PerfStream | BatteryStatsStates::activeStartEvent()
+001135b0	__clone	56	part001.c	
+001135e8	__clone	24	part001.c	
+00113600	operator()	24	part001.c	PerfStream | BatteryStatsStates::chargeEndEvent()
+00113618	__clone	56	part001.c	
+00113650	__clone	24	part001.c	
+00113668	operator()	24	part001.c	PerfStream | BatteryStatsStates::batteryFullEvent()
+00113680	__assign_unique<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const*>	284	part001.c	
+0011379c	__detach	104	part001.c	
+00113804	__node_insert_unique	140	part001.c	
+00113890	operator=	144	part001.c	
+00113920	swap	352	part001.c	
+00113a80	__find_equal<std::__value_type<std::pair<std::string,PerfStream::BatteryState>,PerfStream::BatteryStateTransition>>	452	part001.c	
+00113c44	__insert_node_at	84	part001.c	
+00113c98	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00113e30	__emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>	152	part001.c	
+00113ec8	__find_equal<std::pair<std::string,PerfStream::BatteryState>>	548	part001.c	
+001140ec	__construct_node<std::pair<std::pair<std::string,PerfStream::BatteryState>const,PerfStream::BatteryStateTransition>const&>	108	part001.c	
+00114158	__count_unique<std::pair<std::string,PerfStream::BatteryState>>	472	part001.c	
+00114330	__emplace_unique_key_args<std::pair<std::string,PerfStream::BatteryState>,std::piecewise_construct_t_const&,std::tuple<std::pair<std::string,PerfStream::BatteryState>const&>,std::tuple<>>	196	part001.c	
+001143f4	__throw_bad_cast	12	part001.c	
+00114400	_GLOBAL__sub_I_BatteryStatsStates.cpp	84	part001.c	
+00114454	BootInfo	84	part001.c	
+001144a8	BootInfo	156	part001.c	PerfStream | Invalid boot info source passed. Using Android default.
+00114544	snapshot	408	part001.c	PerfStream | BootReason could not read reason from system property (sys.boot.reason)\n
+001146dc	parseHistory	620	part001.c	
+00114948	name	12	part001.c	BootInfo
+00114954	pairReasonEntry	484	part001.c	
+00114b38	~stringstream	140	part001.c	
+00114bc4	~BootInfo	100	part001.c	
+00114c28	~BootInfo	96	part001.c	
+00114c88	sample	12	part001.c	
+00114c94	sampleRate	12	part001.c	
+00114ca0	~stringstream	140	part001.c	
+00114d2c	~stringstream	148	part001.c	
+00114dc0	~stringstream	148	part001.c	
+00114e54	~stringstream	148	part001.c	
+00114ee8	~stringstream	156	part001.c	
+00114f84	~stringbuf	64	part001.c	
+00114fc4	~stringbuf	72	part001.c	
+0011500c	seekoff	244	part001.c	
+00115100	seekpos	20	part001.c	
+00115114	underflow	80	part001.c	
+00115164	pbackfail	112	part001.c	
+001151d4	overflow	384	part001.c	
+00115354	getBootReason	148	part001.c	sys.boot.reason
+001153e8	getBootHistory	148	part001.c	persist.sys.boot.reason.history
+0011547c	~__vector_base	116	part001.c	
+001154f0	__destroy<std::pair<std::string_const,std::string>>	68	part001.c	
+00115534	__vdeallocate	112	part001.c	
+001155a4	str	308	part001.c	
+001156d8	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+00115818	__push_back_slow_path<std::pair<std::string,std::string>const&>	256	part001.c	
+00115918	__split_buffer	116	part001.c	
+0011598c	__swap_out_circular_buffer	152	part001.c	
+00115a24	~__split_buffer	52	part001.c	
+00115a58	clear	68	part001.c	
+00115a9c	~shared_ptr	88	part001.c	
+00115af4	~SampleConfiguration	100	part001.c	
+00115b58	~unique_ptr	24	part001.c	
+00115b70	name	12	part001.c	CpuStats
+00115b7c	sampleRate	12	part001.c	
+00115b88	acquireResources	852	part001.c	PerfStream | CpuStats buffer created of size %d, %d | Failed to Create Instruction Sampler | Failed to begin instruction sampling session.
+00115edc	releaseResources	148	part001.c	PerfStream | No instruction sampler available
+00115f70	getProfileBuffer	16	part001.c	
+00115f80	getIInstructionSampler	44	part001.c	
+00115fac	getPBBufferCurrentDuration	48	part001.c	
+00115fdc	getCpuBufferCurrentDuration	64	part001.c	
+0011601c	circularPBBufferSize	8	part001.c	
+00116024	circularCpuBufferSize	8	part001.c	
+0011602c	circularPBBufferFilled	16	part001.c	
+0011603c	circularCpuBufferFilled	16	part001.c	
+0011604c	readCircularPBBuffer	96	part001.c	
+001160ac	readCircularCpuBuffer	96	part001.c	
+0011610c	accessCircularPBBuffer	72	part001.c	
+00116154	accessCircularCpuBuffer	72	part001.c	
+0011619c	sample	452	part001.c	PerfStream | CpuStats Sampling Failed.
+00116360	snapshot	120	part001.c	PerfStream | CpuStats: unable to force sample in snapshot | CpuStats snapshot Failed.
+001163d8	toShared<OSSDK::InstructionSampler::v1::IInstructionSampler>	116	part001.c	
+0011644c	create	96	part001.c	
+001164ac	init	112	part001.c	
+0011651c	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createInstructionSampler
+001165c8	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+001166a8	destroy	56	part001.c	
+001166e0	init	112	part001.c	
+00116750	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::InstructionSampler::v1::createInstructionSamplerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyInstructionSampler
+001167fc	IInstructionSampler*)	4	part001.c	
+00116800	~__shared_ptr_pointer	36	part001.c	
+00116824	__on_zero_shared	12	part001.c	
+00116830	__on_zero_shared_weak	4	part001.c	
+00116834	deleteExtra<std::vector<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo,std::allocator<OSSDK::InstructionSampler::v1::SampleConfiguration::SampleInfo>>>	56	part001.c	
+0011686c	_GLOBAL__sub_I_CpuStats.cpp	124	part001.c	
+001168e8	name	12	part001.c	ProcessMemoryStats
+001168f4	sampleRate	16	part001.c	
+00116904	sample	1328	part001.c	PerfStream | error getting time: %s | /proc | Cannot open /proc | ProcessMemoryInfo | Memory snapshot
+00116e34	getProcessName	592	part001.c	/proc/ | /cmdline
+00117084	snapshot	216	part001.c	PerfStream | ProcessMemoryStats: force sampled in snapshot | ProcessMemoryStats snapshot failed because last sample failed
+0011715c	~ifstream	84	part001.c	
+001171b0	~ProcessMemoryStats	32	part001.c	
+001171d0	~ProcessMemoryStats	56	part001.c	
+00117208	destroy	76	part001.c	
+00117254	~ifstream	96	part001.c	
+001172b4	~ifstream	92	part001.c	
+00117310	~ifstream	104	part001.c	
+00117378	~filebuf	92	part001.c	
+001173d4	close	120	part001.c	
+0011744c	~filebuf	36	part001.c	
+00117470	imbue	240	part001.c	
+00117560	setbuf	248	part001.c	
+00117658	seekoff	192	part001.c	
+00117718	seekpos	112	part001.c	
+00117788	sync	496	part001.c	
+00117978	underflow	632	part001.c	
+00117bf0	pbackfail	96	part001.c	
+00117c50	overflow	476	part001.c	
+00117e2c	__write_mode	104	part001.c	
+00117e94	~__vector_base	56	part001.c	
+00117ecc	clear	84	part001.c	
+00117f20	__push_back_slow_path<std::string_const&>	336	part001.c	
+00118070	__split_buffer	116	part001.c	
+001180e4	~__split_buffer	56	part001.c	
+0011811c	__destruct_at_end	84	part001.c	
+00118170	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	196	part001.c	
+00118234	__find_equal<std::string>	292	part001.c	
+00118358	__insert_node_at	84	part001.c	
+001183ac	__assign_multi<std::__tree_const_iterator<std::__value_type<std::string,std::string>,std::__tree_node<std::__value_type<std::string,std::string>,void*>*,long>>	464	part001.c	
+0011857c	__detach	104	part001.c	
+001185e4	__find_leaf_high	212	part001.c	
+001186b8	__emplace_multi<std::pair<std::string_const,std::string>const&>	168	part001.c	
+00118760	filebuf	256	part001.c	
+00118860	name	12	part001.c	StorageStats
+0011886c	sampleRate	16	part001.c	
+0011887c	sample	376	part001.c	PerfStream | StorageStats snapshot failed since %llu ms less than %llu ms have passed since the last snapshot | LowStorage | Equal to or larger than 90% Disk Usage | Failed to get updated storage stats | StorageHeartbeat | 1 Hour
+001189f4	snapshot	356	part001.c	PerfStream | StorageStats: force sampled in snapshot | /data
+00118b58	name	12	part001.c	SwapWriteStats
+00118b64	sampleRate	16	part001.c	
+00118b74	sample	132	part001.c	SwapHeartbeat
+00118bf8	snapshot	232	part001.c	zram0 | PerfStream | SwapWriteStats: failed to get vmstats | SwapWriteStats: failed to get block device stats
+00118ce0	name	12	part001.c	SystemMemoryStats
+00118cec	sampleRate	16	part001.c	
+00118cfc	sample	568	part001.c	PerfStream | error getting time: %s | /proc/meminfo | SystemMemoryInfo | Memory snapshot
+00118f34	mem_total_kb	152	part001.c	MemTotal:
+00118fcc	mem_available_kb	152	part001.c	MemAvailable:
+00119064	snapshot	216	part001.c	PerfStream | ProcessMemoryStats: force sampled in snapshot | SystemMemoryStats snapshot failed because last sample failed
+0011913c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+001191fc	__find_equal<std::string>	292	part001.c	
+00119320	__insert_node_at	84	part001.c	
+00119374	destroy	80	part001.c	
+001193c4	~sp	32	part001.c	
+001193e4	~sp	32	part001.c	
+00119404	name	12	part001.c	ThermalStats
+00119410	sampleRate	12	part001.c	
+0011941c	acquireResources	732	part001.c	PerfStream | registerThermalCallback failed unable to pushNotifications, status: %s | Data provider unable to connect to thermal HAL | PerfStream successfully registered for thermal throttling notifications
+001196f8	operator=	100	part001.c	
+0011975c	operator=	116	part001.c	
+001197d0	sampleHAL	560	part001.c	PerfStream | thermal HAL connection failed to initialize. | ThermalHAL getCurrentTemperatures call failed: %s | ThermalHAL getCurrentCoolingDevices call failed: %s
+00119a00	sample	324	part001.c	ThermalHeartbeat |  seconds
+00119b44	snapshot	1608	part001.c	PerfStream | ThermalStats: force sample in snapshot
+0011a18c	~ThermalStats	172	part001.c	
+0011a238	~ThermalStats	180	part001.c	
+0011a2ec	~ThermalCallback	104	part001.c	
+0011a354	~ThermalCallback	112	part001.c	
+0011a3c4	notifyThrottling	212	part001.c	ThermalThrottle
+0011a498	~ThermalCallback	112	part001.c	
+0011a508	~ThermalCallback	120	part001.c	
+0011a580	destroy	80	part001.c	
+0011a5d0	destroy	80	part001.c	
+0011a620	destroy	80	part001.c	
+0011a670	__clone	56	part001.c	
+0011a6a8	__clone	24	part001.c	
+0011a6c0	operator()	128	part001.c	
+0011a740	__clone	56	part001.c	
+0011a778	__clone	24	part001.c	
+0011a790	operator()	580	part001.c	PerfStream | Temps were not successfully read from the thermal HAL
+0011a9d4	~hidl_vec	100	part001.c	
+0011aa38	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	204	part001.c	
+0011ab04	__find_equal<std::string>	292	part001.c	
+0011ac28	__insert_node_at	84	part001.c	
+0011ac7c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+0011ad3c	__find_equal<std::string>	292	part001.c	
+0011ae60	__insert_node_at	84	part001.c	
+0011aeb4	operator=	136	part001.c	
+0011af3c	copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>>	224	part001.c	
+0011b01c	__clone	56	part001.c	
+0011b054	__clone	24	part001.c	
+0011b06c	operator()	376	part001.c	PerfStream | Cooling devices were not successfully read from the thermal HAL
+0011b1e4	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>	176	part001.c	
+0011b294	__find_equal<std::string>	292	part001.c	
+0011b3b8	__insert_node_at	84	part001.c	
+0011b40c	_GLOBAL__sub_I_ThermalStats.cpp	84	part001.c	
+0011b460	get_health_service	412	part001.c	default | hardware/interfaces/health/2.0/utils/libhealthhalutils/HealthHalUtils.cpp | HealthHalUtils | health: cannot get  |  service
+0011b5fc	getService	264	part001.c	
+0011b704	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0011b834	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0011b9c4	ProcFsParser	24	part001.c	
+0011b9dc	~ProcFsParser	68	part001.c	
+0011ba20	reset	68	part001.c	/proc
+0011ba64	openProcDir	68	part001.c	/proc
+0011baa8	getNextPid	252	part001.c	/proc | %s/%s
+0011bba4	snprintf	152	part001.c	
+0011bc3c	getProcessStatusData	188	part001.c	%s/%d/status | /proc
+0011bcf8	getVmStatData	160	part001.c	%s/vmstat | /proc
+0011bd98	getBlockDeviceStatData	196	part001.c	/sys/block/%s/stat
+0011be5c	__append	300	part001.c	
+0011bf88	__swap_out_circular_buffer	120	part001.c	
+0011c000	getByteCount	236	part001.c	
+0011c0ec	getNumber	128	part001.c	
+0011c16c	getString	200	part001.c	
+0011c234	isNumber	56	part001.c	
+0011c26c	readFile	96	part001.c	
+0011c2cc	parseProcessStatusData	20	part001.c	
+0011c2e0	parse	920	part001.c	
+0011c678	parseVmStatData	60	part001.c	
+0011c6b4	parseBlockDeviceStatData	212	part001.c	%ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld %ld
+0011c788	Log	148	part001.c	
+0011c81c	Write	108	part001.c	
+0011c890	FUN_0011c890	20	part001.c	

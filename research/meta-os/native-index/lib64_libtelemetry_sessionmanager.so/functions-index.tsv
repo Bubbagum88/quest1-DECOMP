@@ -1,0 +1,571 @@
+address	name	size	chunk	strings_referenced
+0011f97c	__on_dlclose	12	part001.c	
+0011f988	__emutls_unregister_key	4	part001.c	
+0011f990	SessionManager	368	part001.c	
+0011fb00	SessionManager	500	part001.c	oculus_mobile_native_telemetry_sessions | oculus_mobile_native_telemetry_legacy_sess_disable | default_session_id
+0011fcf4	~shared_ptr	88	part001.c	
+0011fd4c	~shared_ptr	88	part001.c	
+0011fda4	string<decltype(nullptr)>	152	part001.c	
+0011fe3c	startSession	432	part001.c	session_name | session_id | event_type | START_SESSION
+0011ffec	startSessionWithUserSerialNumber	428	part001.c	telemetry | Invalid serial number, session %s failed to start. | Session %s failed to start.
+00120198	generatePrefixedSessionName	228	part001.c	unknown
+0012027c	getUserSerialNumber	80	part001.c	
+001202cc	PersistableBundle	160	part001.c	
+0012036c	~PersistableBundle	168	part001.c	
+00120414	stopSession	500	part001.c	session_name | session_id | event_type | STOP_SESSION
+00120608	stopSessionWithUserSerialNumber	412	part001.c	telemetry | Invalid serial number, session %s failed to stop. | Session %s failed to stop.
+001207a4	getAndUpdateSessions	72	part001.c	
+001207ec	checkActiveSessionState	136	part001.c	
+00120874	getSessionsWithUserSerialNumber	724	part001.c	telemetry | Invalid serial number, failed to get sessions.
+00120b48	getSessions	48	part001.c	
+00120b78	updateSessionsCacheMap	164	part001.c	
+00120c1c	~KeyValueDispatch	48	part001.c	
+00120c4c	getActiveSessionJsonCanonical	864	part001.c	active_session | session | destination: | destination | features
+00120fac	activeSessionTrackingEnabled	176	part001.c	oculus_mobile_native_telemetry_sessions
+0012105c	isActiveSessionStarted	20	part001.c	
+00121070	getDestinationSessionName	12	part001.c	destination:
+0012107c	legacySessionTrackingEnabled	176	part001.c	oculus_mobile_native_telemetry_legacy_sess_disable
+0012112c	transitionActiveSessionState	1396	part001.c	telemetry | Transitioning to session state: %s | active_session | destination:
+001216a0	markHeadsetUsage	504	part001.c	
+00121898	flushBatchedActiveSessionEvents	100	part001.c	telemetry | Flush unrecorded events
+001218fc	setActiveSessionDoffTimeout	60	part001.c	
+00121938	setActiveSessionShutdownTimeout	60	part001.c	
+00121974	stateToString	24	part001.c	
+0012198c	setDestination	1228	part001.c	destination:
+00121e58	operator==	180	part001.c	
+00121f0c	operator=	68	part001.c	
+00121f50	generateStartSessionEventWithRandomSessionId	416	part001.c	utl_realtime_ms | oculus_ut_session_event
+001220f0	push_back	92	part001.c	
+0012214c	generateStopSessionEvent	460	part001.c	utl_realtime_ms | oculus_ut_session_event
+00122318	notifyShutdown	264	part001.c	telemetry | Device Shutting down, flush unrecorded events
+00122420	getBootTime	180	part001.c	telemetry | error getting time: %s
+001224d4	~SessionManager	264	part001.c	
+001225dc	~SessionManager	36	part001.c	
+00122600	~ClockWrapper	4	part001.c	
+00122604	~ClockWrapper	4	part001.c	
+00122608	destroy	84	part001.c	
+0012265c	destroy	84	part001.c	
+001226b0	~__vector_base	108	part001.c	
+0012271c	destroy	76	part001.c	
+00122768	destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>	48	part001.c	
+00122798	destroy	76	part001.c	
+001227e4	destroy	76	part001.c	
+00122830	destroy	84	part001.c	
+00122884	destroy	84	part001.c	
+001228d8	destroy	72	part001.c	
+00122920	destroy	72	part001.c	
+00122968	destroy	72	part001.c	
+001229b0	destroy	72	part001.c	
+001229f8	~__hash_table	60	part001.c	
+00122a34	__deallocate_node	68	part001.c	
+00122a78	__throw_bad_optional_access	12	part001.c	
+00122a84	clear	124	part001.c	
+00122b00	~TimeSpent	80	part001.c	
+00122b50	destroy	76	part001.c	
+00122b9c	destroy	80	part001.c	
+00122bec	reset	60	part001.c	
+00122c28	~UserUtil	64	part001.c	
+00122c68	~shared_ptr	88	part001.c	
+00122cc0	~__hash_table	76	part001.c	
+00122d0c	~__hash_table	76	part001.c	
+00122d58	~__hash_table	60	part001.c	
+00122d94	__deallocate_node	60	part001.c	
+00122dd0	reset	60	part001.c	
+00122e0c	destroy	80	part001.c	
+00122e5c	~__vector_base	56	part001.c	
+00122e94	clear	84	part001.c	
+00122ee8	__emplace_unique_key_args<OVR::OS::Telemetry::StateType,std::piecewise_construct_t_const&,std::tuple<OVR::OS::Telemetry::StateType&&>,std::tuple<>>	212	part001.c	
+00122fbc	__insert_node_at	84	part001.c	
+00123010	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+001231a8	find<long>	180	part001.c	
+0012325c	__emplace_unique_key_args<long,std::piecewise_construct_t_const&,std::tuple<long_const&>,std::tuple<>>	612	part001.c	
+001234c0	rehash	228	part001.c	
+001235a4	__rehash	368	part001.c	
+00123714	reset	68	part001.c	
+00123758	__erase_unique<long>	108	part001.c	
+001237c4	remove	308	part001.c	
+001238f8	splice	84	part001.c	
+0012394c	PersistableBundle	392	part001.c	
+00123ad4	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,bool>,std::__tree_node<std::__value_type<android::String16,bool>,void*>*,long>>>	160	part001.c	
+00123b74	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,bool>const&>	204	part001.c	
+00123c40	__find_equal<android::String16>	560	part001.c	
+00123e70	__insert_node_at	84	part001.c	
+00123ec4	__find_equal<android::String16>	244	part001.c	
+00123fb8	reset	68	part001.c	
+00123ffc	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,int>,std::__tree_node<std::__value_type<android::String16,int>,void*>*,long>>>	160	part001.c	
+0012409c	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,int>const&>	204	part001.c	
+00124168	__find_equal<android::String16>	560	part001.c	
+00124398	__insert_node_at	84	part001.c	
+001243ec	__find_equal<android::String16>	244	part001.c	
+001244e0	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,long>,std::__tree_node<std::__value_type<android::String16,long>,void*>*,long>>>	160	part001.c	
+00124580	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,long>const&>	204	part001.c	
+0012464c	__find_equal<android::String16>	560	part001.c	
+0012487c	__insert_node_at	84	part001.c	
+001248d0	__find_equal<android::String16>	244	part001.c	
+001249c4	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,double>,std::__tree_node<std::__value_type<android::String16,double>,void*>*,long>>>	160	part001.c	
+00124a64	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,double>const&>	204	part001.c	
+00124b30	__find_equal<android::String16>	560	part001.c	
+00124d60	__insert_node_at	84	part001.c	
+00124db4	__find_equal<android::String16>	244	part001.c	
+00124ea8	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,android::String16>,std::__tree_node<std::__value_type<android::String16,android::String16>,void*>*,long>>>	160	part001.c	
+00124f48	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,android::String16>const&>	176	part001.c	
+00124ff8	__find_equal<android::String16>	560	part001.c	
+00125228	__insert_node_at	84	part001.c	
+0012527c	__find_equal<android::String16>	244	part001.c	
+00125370	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__tree_node<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,void*>*,long>>>	160	part001.c	
+00125410	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<bool,std::allocator<bool>>>const&>	176	part001.c	
+001254c0	__find_equal<android::String16>	560	part001.c	
+001256f0	__insert_node_at	84	part001.c	
+00125744	__find_equal<android::String16>	244	part001.c	
+00125838	vector	92	part001.c	
+00125894	__vallocate	68	part001.c	
+001258d8	__construct_at_end<std::__bit_iterator<std::vector<bool,std::allocator<bool>>,true,0ul>>	248	part001.c	
+001259d0	__copy_aligned<std::vector<bool,std::allocator<bool>>,true>	340	part001.c	
+00125b24	__copy_unaligned<std::vector<bool,std::allocator<bool>>,true>	640	part001.c	
+00125da4	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__tree_node<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,void*>*,long>>>	160	part001.c	
+00125e44	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<int,std::allocator<int>>>const&>	176	part001.c	
+00125ef4	__find_equal<android::String16>	560	part001.c	
+00126124	__insert_node_at	84	part001.c	
+00126178	__find_equal<android::String16>	244	part001.c	
+0012626c	vector	100	part001.c	
+001262d0	__vallocate	68	part001.c	
+00126314	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>*,long>>>	160	part001.c	
+001263b4	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<long,std::allocator<long>>>const&>	176	part001.c	
+00126464	__find_equal<android::String16>	560	part001.c	
+00126694	__insert_node_at	84	part001.c	
+001266e8	__find_equal<android::String16>	244	part001.c	
+001267dc	vector	100	part001.c	
+00126840	__vallocate	68	part001.c	
+00126884	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__tree_node<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,void*>*,long>>>	160	part001.c	
+00126924	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<double,std::allocator<double>>>const&>	176	part001.c	
+001269d4	__find_equal<android::String16>	560	part001.c	
+00126c04	__insert_node_at	84	part001.c	
+00126c58	__find_equal<android::String16>	244	part001.c	
+00126d4c	vector	100	part001.c	
+00126db0	__vallocate	68	part001.c	
+00126df4	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__tree_node<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,void*>*,long>>>	160	part001.c	
+00126e94	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<android::String16,std::allocator<android::String16>>>const&>	176	part001.c	
+00126f44	__find_equal<android::String16>	560	part001.c	
+00127174	__insert_node_at	84	part001.c	
+001271c8	__find_equal<android::String16>	244	part001.c	
+001272bc	vector	116	part001.c	
+00127330	__vallocate	68	part001.c	
+00127374	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,android::os::PersistableBundle>,std::__tree_node<std::__value_type<android::String16,android::os::PersistableBundle>,void*>*,long>>>	160	part001.c	
+00127414	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,android::os::PersistableBundle>const&>	176	part001.c	
+001274c4	__find_equal<android::String16>	560	part001.c	
+001276f4	__insert_node_at	84	part001.c	
+00127748	__find_equal<android::String16>	244	part001.c	
+0012783c	assign<android::os::PersistableBundle_const*>	148	part001.c	
+001278d0	operator=	220	part001.c	
+001279ac	insert<android::os::PersistableBundle_const*>	212	part001.c	
+00127a80	erase	140	part001.c	
+00127b0c	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,bool>,std::__tree_node<std::__value_type<android::String16,bool>,void*>*,long>>	456	part001.c	
+00127cd4	__detach	104	part001.c	
+00127d3c	__find_leaf_high	176	part001.c	
+00127dec	__emplace_multi<std::pair<android::String16_const,bool>const&>	196	part001.c	
+00127eb0	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,int>,std::__tree_node<std::__value_type<android::String16,int>,void*>*,long>>	456	part001.c	
+00128078	__detach	104	part001.c	
+001280e0	__find_leaf_high	176	part001.c	
+00128190	__emplace_multi<std::pair<android::String16_const,int>const&>	196	part001.c	
+00128254	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,long>,std::__tree_node<std::__value_type<android::String16,long>,void*>*,long>>	456	part001.c	
+0012841c	__detach	104	part001.c	
+00128484	__find_leaf_high	176	part001.c	
+00128534	__emplace_multi<std::pair<android::String16_const,long>const&>	196	part001.c	
+001285f8	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,double>,std::__tree_node<std::__value_type<android::String16,double>,void*>*,long>>	456	part001.c	
+001287c0	__detach	104	part001.c	
+00128828	__find_leaf_high	176	part001.c	
+001288d8	__emplace_multi<std::pair<android::String16_const,double>const&>	196	part001.c	
+0012899c	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,android::String16>,std::__tree_node<std::__value_type<android::String16,android::String16>,void*>*,long>>	464	part001.c	
+00128b6c	__detach	104	part001.c	
+00128bd4	__find_leaf_high	176	part001.c	
+00128c84	__emplace_multi<std::pair<android::String16_const,android::String16>const&>	168	part001.c	
+00128d2c	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__tree_node<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,void*>*,long>>	464	part001.c	
+00128efc	__detach	104	part001.c	
+00128f64	operator=	144	part001.c	
+00128ff4	__find_leaf_high	176	part001.c	
+001290a4	__emplace_multi<std::pair<android::String16_const,std::vector<bool,std::allocator<bool>>>const&>	168	part001.c	
+0012914c	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__tree_node<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,void*>*,long>>	456	part001.c	
+00129314	__detach	104	part001.c	
+0012937c	operator=	68	part001.c	
+001293c0	assign<int*>	316	part001.c	
+001294fc	__find_leaf_high	176	part001.c	
+001295ac	__emplace_multi<std::pair<android::String16_const,std::vector<int,std::allocator<int>>>const&>	168	part001.c	
+00129654	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>*,long>>	456	part001.c	
+0012981c	__detach	104	part001.c	
+00129884	operator=	68	part001.c	
+001298c8	assign<long*>	316	part001.c	
+00129a04	__find_leaf_high	176	part001.c	
+00129ab4	__emplace_multi<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>const&>	168	part001.c	
+00129b5c	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__tree_node<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,void*>*,long>>	456	part001.c	
+00129d24	__detach	104	part001.c	
+00129d8c	operator=	68	part001.c	
+00129dd0	assign<double*>	316	part001.c	
+00129f0c	__find_leaf_high	176	part001.c	
+00129fbc	__emplace_multi<std::pair<android::String16_const,std::vector<double,std::allocator<double>>>const&>	168	part001.c	
+0012a064	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__tree_node<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,void*>*,long>>	456	part001.c	
+0012a22c	__detach	104	part001.c	
+0012a294	operator=	68	part001.c	
+0012a2d8	assign<android::String16*>	364	part001.c	
+0012a444	__vdeallocate	104	part001.c	
+0012a4ac	__find_leaf_high	176	part001.c	
+0012a55c	__emplace_multi<std::pair<android::String16_const,std::vector<android::String16,std::allocator<android::String16>>>const&>	168	part001.c	
+0012a604	__assign_multi<std::__tree_const_iterator<std::__value_type<android::String16,android::os::PersistableBundle>,std::__tree_node<std::__value_type<android::String16,android::os::PersistableBundle>,void*>*,long>>	464	part001.c	
+0012a7d4	__detach	104	part001.c	
+0012a83c	__find_leaf_high	176	part001.c	
+0012a8ec	__emplace_multi<std::pair<android::String16_const,android::os::PersistableBundle>const&>	168	part001.c	
+0012a994	SessionTelemetryReporter	120	part001.c	
+0012aa0c	SessionTelemetryReporter	40	part001.c	
+0012aa34	reportTimeSpentEvent	1508	part001.c	active_session | destination | telemetry | Invalid timespent value: %lld | Failed to log time spent report event
+0012b018	~shared_ptr	88	part001.c	
+0012b070	reportSessionTransitionEvent	1308	part001.c	features | destination | telemetry | Failed to log session transition report event | Failed to send session transition event: event types are different | Error logging session transition: Unknown state type
+0012b58c	setSubSessionGroup	132	part001.c	
+0012b610	setSubSessionGroupKey	144	part001.c	
+0012b6a0	setSubSessionDestinationId	144	part001.c	
+0012b730	setSubSessionDestinationValue	144	part001.c	
+0012b7c0	setSubSessionSourceId	144	part001.c	
+0012b850	setSubSessionSourceValue	144	part001.c	
+0012b8e0	~SessionTransitionEvent	132	part001.c	
+0012b964	~SessionTelemetryReporter	20	part001.c	
+0012b978	~SessionTelemetryReporter	52	part001.c	
+0012b9ac	toShared<OSSDK::UnifiedTelemetry::v5::ITelemetryHandler>	116	part001.c	
+0012ba20	create	96	part001.c	
+0012ba80	init	112	part001.c	
+0012baf0	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v5::createTelemetryHandlerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createTelemetryHandler
+0012bb9c	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+0012bc7c	destroy	56	part001.c	
+0012bcb4	init	112	part001.c	
+0012bd24	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v5::createTelemetryHandlerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryHandler
+0012bdd0	ITelemetryHandler*)	4	part001.c	
+0012bdd4	~__shared_ptr_pointer	36	part001.c	
+0012bdf8	__on_zero_shared	12	part001.c	
+0012be04	__on_zero_shared_weak	4	part001.c	
+0012be08	~FastWriter	64	part001.c	
+0012be48	reset	148	part001.c	
+0012bedc	operator=	152	part001.c	
+0012bf74	__emplace_unique_key_args<OVR::OS::Telemetry::StateType,std::piecewise_construct_t_const&,std::tuple<OVR::OS::Telemetry::StateType&&>,std::tuple<>>	220	part001.c	
+0012c050	__insert_node_at	84	part001.c	
+0012c0a4	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+0012c164	__find_equal<std::string>	292	part001.c	
+0012c288	__insert_node_at	84	part001.c	
+0012c2dc	TimeSpent	120	part001.c	
+0012c354	TimeSpent	48	part001.c	
+0012c384	updateStateToTime	296	part001.c	active_session
+0012c4ac	updateCumulativeTimeToTimestamp	400	part001.c	
+0012c63c	flushState	344	part001.c	active_session
+0012c794	getTimeSpentReportingInterval	8	part001.c	
+0012c79c	__find_equal<OVR::OS::Telemetry::StateType>	96	part001.c	
+0012c7fc	find<std::string>	268	part001.c	
+0012c908	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<OVR::OS::Telemetry::StateType,std::map<std::string,std::chrono::duration<long_long,std::ratio<1l,1000000l>>,std::less<std::string>,std::allocator<std::pair<std::string_const,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>>>>,std::__tree_node<std::__value_type<OVR::OS::Telemetry::StateType,std::map<std::string,std::chrono::duration<long_long,std::ratio<1l,1000000l>>,std::less<std::string>,std::allocator<std::pair<std::string_const,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>>>>,void*>*,long>>>	160	part001.c	
+0012c9a8	__emplace_hint_unique_key_args<OVR::OS::Telemetry::StateType,std::pair<OVR::OS::Telemetry::StateType_const,std::map<std::string,std::chrono::duration<long_long,std::ratio<1l,1000000l>>,std::less<std::string>,std::allocator<std::pair<std::string_const,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>>>>const&>	188	part001.c	
+0012ca64	__find_equal<OVR::OS::Telemetry::StateType>	296	part001.c	
+0012cb8c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<std::string,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>,std::__tree_node<std::__value_type<std::string,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>,void*>*,long>>>	160	part001.c	
+0012cc2c	__emplace_hint_unique_key_args<std::string,std::pair<std::string_const,std::chrono::duration<long_long,std::ratio<1l,1000000l>>>const&>	172	part001.c	
+0012ccd8	__find_equal<std::string>	728	part001.c	
+0012cfb0	__emplace_unique_key_args<OVR::OS::Telemetry::StateType,std::piecewise_construct_t_const&,std::tuple<OVR::OS::Telemetry::StateType_const&>,std::tuple<>>	220	part001.c	
+0012d08c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string_const&>,std::tuple<>>	176	part001.c	
+0012d13c	__assign_multi<std::__tree_const_iterator<std::__value_type<OVR::OS::Telemetry::StateType,std::string>,std::__tree_node<std::__value_type<OVR::OS::Telemetry::StateType,std::string>,void*>*,long>>	392	part001.c	
+0012d2c4	__detach	104	part001.c	
+0012d32c	__node_insert_multi	120	part001.c	
+0012d3a4	__emplace_multi<std::pair<OVR::OS::Telemetry::StateType_const,std::string>const&>	164	part001.c	
+0012d448	Features	12	part001.c	
+0012d454	all	8	part001.c	
+0012d45c	strictMode	8	part001.c	
+0012d464	Reader	52	part001.c	
+0012d498	Reader	56	part001.c	
+0012d4d0	parse	96	part001.c	
+0012d530	parse	380	part001.c	A valid JSON document must be either an array or an object value.
+0012d6ac	parse	156	part001.c	
+0012d748	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+0012d888	readValue	1260	part001.c	Syntax error: value, object or array expected.
+0012dd74	skipCommentTokens	84	part001.c	
+0012ddc8	addError	148	part001.c	
+0012de5c	currentValue	40	part001.c	
+0012de84	readObject	920	part001.c	Missing '}' or object member name | Missing ':' after object member name | Missing ',' or '}' in object declaration
+0012e21c	readArray	516	part001.c	Missing ',' or ']' in array declaration
+0012e420	decodeNumber	300	part001.c	
+0012e54c	decodeString	300	part001.c	
+0012e678	readToken	680	part001.c	
+0012e920	expectToken	176	part001.c	
+0012e9d0	skipSpaces	68	part001.c	
+0012ea14	getNextChar	36	part001.c	
+0012ea38	readString	100	part001.c	
+0012ea9c	readComment	296	part001.c	
+0012ebc4	readNumber	84	part001.c	
+0012ec18	match	80	part001.c	
+0012ec68	readCStyleComment	92	part001.c	
+0012ecc4	readCppStyleComment	56	part001.c	
+0012ecfc	addComment	392	part001.c	
+0012ee84	decodeString	892	part001.c	Bad escape sequence in string | Empty escape sequence in string
+0012f200	recoverFromError	96	part001.c	
+0012f260	decodeNumber	812	part001.c	' is not a number.
+0012f58c	addErrorAndRecover	56	part001.c	
+0012f5c4	decodeDouble	720	part001.c	Unable to parse token length | ' is not a number.
+0012f894	decodeDouble	300	part001.c	
+0012f9c0	decodeUnicodeCodePoint	308	part001.c	additional six characters expected to parse unicode surrogate pair. | expecting another \u token to begin the second half of a unicode surrogate pair
+0012faf4	decodeUnicodeEscapeSequence	352	part001.c	Bad unicode escape sequence in string: four digits expected. | Bad unicode escape sequence in string: hexadecimal digit expected.
+0012fc54	push_back	212	part001.c	
+0012fd28	resize	196	part001.c	
+0012fdec	getLocationLineAndColumn	136	part001.c	
+0012fe74	getLocationLineAndColumn	104	part001.c	
+0012fedc	snprintf	156	part001.c	Line %d, Column %d
+0012ff78	getFormatedErrorMessages	4	part001.c	
+0012ff7c	getFormattedErrorMessages	812	part001.c	 for detail.\n
+001302a8	getStructuredErrors	408	part001.c	
+00130440	pushError	244	part001.c	
+00130534	pushError	288	part001.c	
+00130654	good	16	part001.c	
+00130664	operator>>	300	part001.c	Error from reader: %s | reader error
+00130790	~__deque_base	72	part001.c	
+001307d8	clear	300	part001.c	
+00130904	~__split_buffer	48	part001.c	
+00130934	~__deque_base	72	part001.c	
+0013097c	clear	224	part001.c	
+00130a5c	~__split_buffer	48	part001.c	
+00130a8c	pop_back	96	part001.c	
+00130aec	push_back	124	part001.c	
+00130b68	__add_back_capacity	428	part001.c	
+00130d14	push_back	288	part001.c	
+00130e34	push_back	288	part001.c	
+00130f54	push_front	280	part001.c	
+0013106c	push_back	288	part001.c	
+0013118c	push_front	280	part001.c	
+001312a4	__add_back_capacity	428	part001.c	
+00131450	push_back	288	part001.c	
+00131570	push_front	280	part001.c	
+00131688	push_back	288	part001.c	
+001317a8	push_front	280	part001.c	
+001318c0	__append	232	part001.c	
+001319a8	__erase_to_end	600	part001.c	
+00131c00	__add_back_capacity	1012	part001.c	
+00131ff4	operator+=	204	part001.c	
+001320c0	__push_back_slow_path<Json::Reader::StructuredError_const&>	356	part001.c	
+00132224	__split_buffer	116	part001.c	
+00132298	~__split_buffer	56	part001.c	
+001322d0	__destruct_at_end	84	part001.c	
+00132324	ValueIteratorBase	16	part001.c	
+00132334	ValueIteratorBase	16	part001.c	
+00132344	deref	12	part001.c	
+00132350	increment	4	part001.c	
+00132354	decrement	56	part001.c	
+0013238c	computeDistance	136	part001.c	
+00132414	isEqual	44	part001.c	
+00132440	copy	20	part001.c	
+00132454	key	196	part001.c	
+00132518	c_str	8	part001.c	
+00132520	isStaticString	16	part001.c	
+00132530	index	8	part001.c	
+00132538	index	112	part001.c	
+001325a8	memberName	28	part001.c	
+001325c4	ValueConstIterator	16	part001.c	
+001325d4	ValueConstIterator	16	part001.c	
+001325e4	operator=	20	part001.c	
+001325f8	ValueIterator	16	part001.c	
+00132608	ValueIterator	16	part001.c	
+00132618	ValueIterator	20	part001.c	
+0013262c	ValueIterator	20	part001.c	
+00132640	operator=	20	part001.c	
+00132654	CommentInfo	8	part001.c	
+0013265c	~CommentInfo	16	part001.c	
+0013266c	setComment	212	part001.c	in Json::Value::setComment(): Comments must start with / | in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132740	CZString	12	part001.c	
+0013274c	CZString	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+001327e4	CZString	180	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132898	~CZString	32	part001.c	
+001328b8	swap	36	part001.c	
+001328dc	operator=	36	part001.c	
+00132900	operator<	60	part001.c	
+0013293c	operator==	60	part001.c	
+00132978	Value	132	part001.c	
+001329fc	initBasic	40	part001.c	
+00132a24	Value	36	part001.c	
+00132a48	Value	36	part001.c	
+00132a6c	Value	32	part001.c	
+00132a8c	Value	32	part001.c	
+00132aac	Value	32	part001.c	
+00132acc	Value	152	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132b64	Value	164	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132c08	Value	184	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132cc0	Value	36	part001.c	
+00132ce4	Value	40	part001.c	
+00132d0c	Value	372	part001.c	in Json::Value::duplicateStringValue(): Failed to allocate string value buffer
+00132e80	~Value	156	part001.c	
+00132f1c	operator=	36	part001.c	
+00132f40	swap	112	part001.c	
+00132fb0	type	8	part001.c	
+00132fb8	compare	64	part001.c	
+00132ff8	operator<	320	part001.c	
+00133138	operator>	16	part001.c	
+00133148	operator<=	40	part001.c	
+00133170	operator>=	28	part001.c	
+0013318c	operator==	472	part001.c	
+00133364	operator!=	28	part001.c	
+00133380	asCString	92	part001.c	in Json::Value::asCString(): requires stringValue
+001333dc	asString	204	part001.c	Type is not convertible to string
+001334a8	asInt	296	part001.c	LargestInt out of Int range | Value is not convertible to Int. | double out of Int range | LargestUInt out of Int range
+001335d0	isInt	144	part001.c	
+00133660	asUInt	276	part001.c	LargestInt out of UInt range | Value is not convertible to UInt. | double out of UInt range | LargestUInt out of UInt range
+00133774	isUInt	120	part001.c	
+001337ec	asInt64	252	part001.c	Value is not convertible to Int64. | double out of Int64 range | LargestUInt out of Int64 range
+001338e8	isInt64	140	part001.c	
+00133974	asUInt64	244	part001.c	Value is not convertible to UInt64. | double out of UInt64 range | LargestInt out of UInt64 range
+00133a68	isUInt64	132	part001.c	
+00133aec	asLargestInt	4	part001.c	
+00133af0	asLargestUInt	4	part001.c	
+00133af4	asDouble	160	part001.c	Value is not convertible to double.
+00133b94	asFloat	164	part001.c	Value is not convertible to float.
+00133c38	asBool	144	part001.c	Value is not convertible to bool.
+00133cc8	isConvertibleTo	632	part001.c	
+00133f40	isNumeric	68	part001.c	
+00133f84	size	108	part001.c	
+00133ff0	empty	72	part001.c	
+00134038	isNull	16	part001.c	
+00134048	isArray	16	part001.c	
+00134058	isObject	16	part001.c	
+00134068	operator!	16	part001.c	
+00134078	clear	144	part001.c	in Json::Value::clear(): requires complex value
+00134108	resize	340	part001.c	in Json::Value::resize(): requires arrayValue
+0013425c	operator[]	472	part001.c	in Json::Value::operator[](ArrayIndex): requires arrayValue
+00134434	operator[]	72	part001.c	in Json::Value::operator[](int index): index cannot be negative
+0013447c	operator[]	200	part001.c	in Json::Value::operator[](ArrayIndex)const: requires arrayValue
+00134544	operator[]	44	part001.c	in Json::Value::operator[](int index) const: index cannot be negative
+00134570	operator[]	8	part001.c	
+00134578	resolveReference	480	part001.c	in Json::Value::resolveReference(): requires objectValue
+00134758	get	56	part001.c	
+00134790	isValidIndex	40	part001.c	
+001347b8	operator[]	200	part001.c	in Json::Value::operator[](char const*)const: requires objectValue
+00134880	operator[]	24	part001.c	
+00134898	operator[]	20	part001.c	
+001348ac	operator[]	12	part001.c	
+001348b8	append	160	part001.c	
+00134958	get	56	part001.c	
+00134990	get	72	part001.c	
+001349d8	removeMember	304	part001.c	in Json::Value::removeMember(): requires objectValue
+00134b08	removeMember	20	part001.c	
+00134b1c	isMember	36	part001.c	
+00134b40	isMember	52	part001.c	
+00134b74	getMemberNames	412	part001.c	in Json::Value::getMemberNames(), value must be objectValue
+00134d10	reserve	244	part001.c	
+00134e04	isBool	16	part001.c	
+00134e14	isIntegral	56	part001.c	
+00134e4c	isDouble	68	part001.c	
+00134e90	isString	16	part001.c	
+00134ea0	setComment	88	part001.c	
+00134ef8	setComment	20	part001.c	
+00134f0c	hasComment	32	part001.c	
+00134f2c	getComment	36	part001.c	
+00134f50	setOffsetStart	8	part001.c	
+00134f58	setOffsetLimit	8	part001.c	
+00134f60	getOffsetStart	8	part001.c	
+00134f68	getOffsetLimit	8	part001.c	
+00134f70	toStyledString	112	part001.c	
+00134fe0	~StyledWriter	88	part001.c	
+00135038	begin	48	part001.c	
+00135068	end	48	part001.c	
+00135098	begin	56	part001.c	
+001350d0	end	56	part001.c	
+00135108	PathArgument	12	part001.c	
+00135114	PathArgument	20	part001.c	
+00135128	PathArgument	44	part001.c	
+00135154	PathArgument	60	part001.c	
+00135190	Path	376	part001.c	
+00135308	makePath	824	part001.c	
+00135640	addPathInArg	136	part001.c	
+001356c8	invalidPath	4	part001.c	
+001356cc	resolve	112	part001.c	
+0013573c	resolve	240	part001.c	
+0013582c	make	116	part001.c	
+001358a0	destroy	76	part001.c	
+001358ec	__destroy<std::pair<Json::Value::CZString_const,Json::Value>>	68	part001.c	
+00135930	operator++	60	part001.c	
+0013596c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	160	part001.c	
+00135a0c	__emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>	192	part001.c	
+00135acc	__find_equal<Json::Value::CZString>	496	part001.c	
+00135cbc	__insert_node_at	84	part001.c	
+00135d10	__find_equal<Json::Value::CZString>	224	part001.c	
+00135df0	__lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>	476	part001.c	
+00135fcc	__erase_unique<Json::Value::CZString>	68	part001.c	
+00136010	find<Json::Value::CZString>	112	part001.c	
+00136080	erase	72	part001.c	
+001360c8	__lower_bound<Json::Value::CZString>	116	part001.c	
+0013613c	__remove_node_pointer	132	part001.c	
+001361c0	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+00136574	__split_buffer	116	part001.c	
+001365e8	~__split_buffer	56	part001.c	
+00136620	__destruct_at_end	84	part001.c	
+00136674	__push_back_slow_path<std::string>	352	part001.c	
+001367d4	__push_back_slow_path<Json::PathArgument_const*>	284	part001.c	
+001368f0	__swap_out_circular_buffer	120	part001.c	
+00136968	__push_back_slow_path<Json::PathArgument>	276	part001.c	
+00136a7c	__swap_out_circular_buffer	136	part001.c	
+00136b04	~__split_buffer	56	part001.c	
+00136b3c	__destruct_at_end	84	part001.c	
+00136b90	__push_back_slow_path<Json::PathArgument_const&>	264	part001.c	
+00136c98	valueToString	160	part001.c	
+00136d38	valueToString	132	part001.c	
+00136dbc	valueToString	8	part001.c	
+00136dc4	valueToString	136	part001.c	
+00136e4c	valueToString	232	part001.c	%.16g | -1e+9999 | 1e+9999
+00136f34	snprintf	152	part001.c	
+00136fcc	valueToString	32	part001.c	false
+00136fec	valueToQuotedString	1060	part001.c	
+00137410	~ostringstream	132	part001.c	
+00137494	~Writer	4	part001.c	
+00137498	~Writer	4	part001.c	
+0013749c	FastWriter	28	part001.c	
+001374b8	enableYAMLCompatibility	12	part001.c	
+001374c4	dropNullPlaceholders	12	part001.c	
+001374d0	omitEndingLineFeed	12	part001.c	
+001374dc	write	108	part001.c	
+00137548	writeValue	828	part001.c	false
+00137884	StyledWriter	60	part001.c	
+001378c0	write	152	part001.c	
+00137958	writeCommentBeforeValue	332	part001.c	
+00137aa4	writeValue	748	part001.c	false
+00137d90	writeCommentAfterValueOnSameLine	412	part001.c	
+00137f2c	pushValue	116	part001.c	
+00137fa0	writeArrayValue	552	part001.c	
+001381c8	writeWithIndent	64	part001.c	
+00138208	indent	248	part001.c	
+00138300	unindent	40	part001.c	
+00138328	isMultineArray	348	part001.c	
+00138484	writeIndent	152	part001.c	
+0013851c	normalizeEOL	168	part001.c	
+001385c4	hasCommentForValue	84	part001.c	
+00138618	StyledStreamWriter	64	part001.c	
+00138658	write	116	part001.c	
+001386cc	writeCommentBeforeValue	220	part001.c	
+001387a8	writeValue	788	part001.c	false
+00138abc	writeCommentAfterValueOnSameLine	420	part001.c	
+00138c60	pushValue	116	part001.c	
+00138cd4	writeArrayValue	596	part001.c	
+00138f28	writeWithIndent	64	part001.c	
+00138f68	indent	40	part001.c	
+00138f90	unindent	56	part001.c	
+00138fc8	isMultineArray	336	part001.c	
+00139118	writeIndent	124	part001.c	
+00139194	normalizeEOL	168	part001.c	
+0013923c	hasCommentForValue	84	part001.c	
+00139290	operator<<	184	part001.c	
+00139348	~StyledStreamWriter	64	part001.c	
+00139388	~FastWriter	64	part001.c	
+001393c8	~StyledWriter	36	part001.c	
+001393ec	~ostringstream	140	part001.c	
+00139478	~ostringstream	140	part001.c	
+00139504	~ostringstream	148	part001.c	
+00139598	~stringbuf	64	part001.c	
+001395d8	~stringbuf	72	part001.c	
+00139620	seekoff	244	part001.c	
+00139714	seekpos	20	part001.c	
+00139728	underflow	80	part001.c	
+00139778	pbackfail	112	part001.c	
+001397e8	overflow	384	part001.c	
+00139968	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00139a98	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00139c28	str	312	part001.c	
+00139d60	__push_back_slow_path<std::string_const&>	336	part001.c	
+00139eb0	KeyValueDispatch	68	part001.c	
+00139ef4	getValue	36	part001.c	
+00139f18	setValue	40	part001.c	
+00139f40	removeValue	36	part001.c	
+00139f64	listKeys	36	part001.c	
+00139f90	FUN_00139f90	20	part001.c	

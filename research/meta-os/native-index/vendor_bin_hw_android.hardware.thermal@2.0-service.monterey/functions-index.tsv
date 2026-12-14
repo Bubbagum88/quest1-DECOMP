@@ -1,0 +1,163 @@
+address	name	size	chunk	strings_referenced
+00108dac	_start	8	part001.c	
+00108db4	_start_main	72	part001.c	
+00108dfc	pollThrottlingStatus	1108	part001.c	LIGHT | MODERATE | SEVERE | CRITICAL | EMERGENCY | SHUTDOWN | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | Invalid throttling status received | ThermalHAL not initialized properly. | Failed to poll throttling status: Unable to get current temperatures
+00109250	start	248	part001.c	thread constructor failed
+00109348	Thermal	288	part001.c	Thermal
+00109468	getTemperatures	596	part001.c	Failure initializing thermal HAL | Failed to read thermal sensors. | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL not initialized properly.
+001096bc	~hidl_vec	104	part001.c	
+00109724	setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>	184	part001.c	
+001097dc	toString	296	part001.c	CRITICAL | MODERATE | SEVERE | LIGHT | EMERGENCY | SHUTDOWN
+00109904	sendThermalChangedCallback	660	part001.c	vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | Sending notification:  |  Type:  |  Name:  |  CurrentValue:  |  ThrottlingStatus: 
+00109b98	operator.cast.to.vector	140	part001.c	
+00109c24	~hidl_vec	100	part001.c	
+00109c88	getCpuUsages	488	part001.c	Failure initializing thermal HAL | Failed to get CPU usages.
+00109e70	~hidl_vec	104	part001.c	
+00109ed8	getCoolingDevices	720	part001.c	Failure initializing thermal HAL | Failed to read thermal sensors. | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL not initialized properly.
+0010a1a8	resize	316	part001.c	hidl_vec can't hold more than 2^32 elements.
+0010a2e4	getCurrentTemperatures	616	part001.c	Failure initializing thermal HAL | Failed to read thermal sensors. | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL not initialized properly.
+0010a54c	getTemperatureThresholds	616	part001.c	Failure initializing thermal HAL | Failed to read thermal sensors. | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL not initialized properly.
+0010a7b4	~hidl_vec	104	part001.c	
+0010a81c	getCurrentCoolingDevices	612	part001.c	Failure initializing thermal HAL | Failed to read thermal sensors. | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL not initialized properly.
+0010aa80	registerThermalChangedCallback	944	part001.c	Invalid nullptr callback | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | a callback has been registered to ThermalHAL, isFilter:  |  Type:  | Same callback registered already
+0010ae30	toString	344	part001.c	UNKNOWN | BCL_PERCENTAGE | BATTERY | BCL_VOLTAGE | USB_PORT | POWER_AMPLIFIER | BCL_CURRENT
+0010af88	unregisterThermalChangedCallback	668	part001.c	Invalid nullptr callback | The callback was not registered before | vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey
+0010b224	FUN_0010b224	148	part001.c	
+0010b2b8	debug	5400	part001.c	getTemperatures: | Failed to read thermal sensors. |  Type:  | UNKNOWN | BATTERY |  Name:  |  CurrentValue:  |  ThrottlingThreshold:  |  ShutdownThreshold:  |  VrThrottlingThreshold:  | getCpuUsages: | Failed to get CPU usages. |  Active:  |  Total:  |  IsOnline:  | getCurrentTemperatures: | Failed to getCurrentTemperatures. |  ThrottlingStatus:  | getTemperatureThresholds: | Failed to getTemperat
+0010c7d0	~ostringstream	120	part001.c	
+0010c848	isRemote	8	part001.c	
+0010c850	~IThermal	4	part001.c	
+0010c854	~IBase	8	part001.c	
+0010c85c	~IBase	40	part001.c	
+0010c884	~IBase	20	part001.c	
+0010c898	~IBase	48	part001.c	
+0010c8c8	~Thermal	44	part001.c	
+0010c8f4	~Thermal	52	part001.c	
+0010c928	~Thermal	56	part001.c	
+0010c960	~Thermal	16	part001.c	
+0010c970	threadLoop	404	part001.c	
+0010cb04	unlock	64	part001.c	unique_lock::unlock: not locked
+0010cb44	FUN_0010cb44	88	part001.c	unique_lock::lock: references null mutex | unique_lock::lock: already locked
+0010cb9c	__throw_bad_function_call	12	part001.c	
+0010cba8	FUN_0010cba8	100	part001.c	
+0010cc0c	reset	60	part001.c	
+0010cc48	string<decltype(nullptr)>	152	part001.c	
+0010cce0	toHexString<unsigned_int,unsigned_int>	360	part001.c	
+0010ce48	toHexString<int,int>	360	part001.c	
+0010cfb0	~ostringstream	128	part001.c	
+0010d030	~ostringstream	128	part001.c	
+0010d0b0	~ostringstream	136	part001.c	
+0010d138	~stringbuf	60	part001.c	
+0010d174	~stringbuf	68	part001.c	
+0010d1b8	seekoff	244	part001.c	
+0010d2ac	seekpos	20	part001.c	
+0010d2c0	underflow	80	part001.c	
+0010d310	pbackfail	112	part001.c	
+0010d380	overflow	384	part001.c	
+0010d500	~Thermal	80	part001.c	
+0010d550	~ThermalHelper	148	part001.c	
+0010d5e4	reset	60	part001.c	
+0010d620	~PeriodicTask	124	part001.c	
+0010d69c	stop	160	part001.c	
+0010d73c	FUN_0010d73c	56	part001.c	
+0010d774	clear	96	part001.c	
+0010d7d4	FUN_0010d7d4	80	part001.c	
+0010d824	destroy	80	part001.c	
+0010d874	destroy	80	part001.c	
+0010d8c4	FUN_0010d8c4	60	part001.c	
+0010d900	FUN_0010d900	76	part001.c	
+0010d94c	__destroy<std::pair<std::string_const,std::string>>	68	part001.c	
+0010d990	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0010dac0	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0010dc50	PeriodicTask<long_long,std::ratio<1l,1l>>	164	part001.c	
+0010dcf4	~__base	4	part001.c	
+0010dcf8	~__func	4	part001.c	
+0010dcfc	FUN_0010dcfc	64	part001.c	
+0010dd3c	FUN_0010dd3c	32	part001.c	
+0010dd5c	FUN_0010dd5c	28	part001.c	
+0010dd78	__value_func	104	part001.c	
+0010dde0	operator=	140	part001.c	
+0010de6c	copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>>	260	part001.c	
+0010df70	FUN_0010df70	88	part001.c	
+0010dfc8	FUN_0010dfc8	68	part001.c	
+0010e00c	FUN_0010e00c	112	part001.c	
+0010e07c	operator=	140	part001.c	
+0010e108	copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>>	300	part001.c	
+0010e234	operator=	136	part001.c	
+0010e2bc	copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>>	224	part001.c	
+0010e39c	operator=	136	part001.c	
+0010e424	copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>	224	part001.c	
+0010e504	operator=	140	part001.c	
+0010e590	copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>	288	part001.c	
+0010e6b0	FUN_0010e6b0	284	part001.c	
+0010e7cc	construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>	216	part001.c	
+0010e8a4	FUN_0010e8a4	120	part001.c	
+0010e91c	FUN_0010e91c	56	part001.c	
+0010e954	__destruct_at_end	92	part001.c	
+0010e9b0	operator()	456	part001.c	vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | a callback has been unregistered to ThermalHAL, isFilter:  |  Type: 
+0010eb78	operator=	100	part001.c	
+0010ebdc	__destruct_at_end	100	part001.c	
+0010ec40	operator()	272	part001.c	vendor/oculus/device/monterey/thermal/Thermal.cpp | android.hardware.thermal@2.0-service.monterey | a Thermal callback is dead, removed from callback list.
+0010ed50	str	312	part001.c	
+0010ee88	main	676	part001.c	vendor/oculus/device/monterey/thermal/service.cpp | android.hardware.thermal@2.0-service.monterey | Could not register service for ThermalHAL ( | Error creating an instance of Thermal HAL. Exiting... | Thermal HAL Service 2.0 starting... | Thermal HAL Service 2.0 started successfully.
+0010f12c	FUN_0010f12c	116	part001.c	
+0010f1a0	shutdown	176	part001.c	vendor/oculus/device/monterey/thermal/service.cpp | android.hardware.thermal@2.0-service.monterey | Thermal HAL Service is shutting down.
+0010f250	ThermalHelper	1228	part001.c	vendor.thermal.config | thermal_info_config.json | /vendor/etc/ | thermal_zone | cooling_device | vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | ThermalHAL could not be initialized properly.
+0010f71c	parseThermalPathMap	584	part001.c	/sys/devices/virtual/thermal | %s/%s/%s | %s/%s | vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | Failed to read from 
+0010f964	initializeSensorMap	760	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | Could not find  |  in sysfs | %s/%s | Could not add  | to sensors map
+0010fc5c	initializeCoolingDevices	1336	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | Could not find  |  in sysfs | %s/%s | cur_state | Could not add  | to cooling device map | max_state
+00110194	readCoolingDevice	716	part001.c	%s/%s | max_state | vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | readCoolingDevice: failed to read cooling_device:  | readCoolingDevice: failed to read max_state for cooling_device: | cooling device failure detected for: 
+00110460	readTemperature	504	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | readTemperature: sensor not found:  | readTemperature: failed to read sensor: 
+00110658	readTemperature	688	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | readTemperature: sensor not found:  | readTemperature: failed to read sensor: 
+00110908	getSeverityFromThresholds	140	part001.c	
+00110994	readTemperatureThreshold	416	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | readTemperatureThreshold | : sensor not found: 
+00110b34	fillTemperatures	508	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | fillTemperatures | : error reading temperature for sensor: 
+00110d30	resize	356	part001.c	hidl_vec can't hold more than 2^32 elements.
+00110e94	fillCurrentTemperatures	580	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | fillCurrentTemperatures | : error reading temperature for sensor: 
+001110d8	operator=	136	part001.c	
+00111160	fillTemperatureThresholds	600	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | fillTemperatureThresholds | : error reading temperature threshold for sensor: 
+001113b8	operator=	160	part001.c	
+00111458	fillCurrentCoolingDevices	572	part001.c	vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | fillCurrentCoolingDevices | : error reading cooling device: 
+00111694	fillCpuUsages	1784	part001.c	/proc/stat | %s/%s/%s | /sys/devices/system/cpu | online | vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | Unexpected cpu number:  | Could not open Cpu online file:  | Error reading Cpu usage file: 
+00111d8c	resize	348	part001.c	hidl_vec can't hold more than 2^32 elements.
+00111ee8	~__vector_base	56	part001.c	
+00111f20	clear	84	part001.c	
+00111f74	FUN_00111f74	212	part001.c	
+00112048	FUN_00112048	292	part001.c	
+0011216c	FUN_0011216c	84	part001.c	
+001121c0	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00112358	destroy	80	part001.c	
+001123a8	FUN_001123a8	76	part001.c	
+001123f4	~istringstream	120	part001.c	
+0011246c	~istringstream	128	part001.c	
+001124ec	~istringstream	128	part001.c	
+0011256c	~istringstream	136	part001.c	
+001125f4	str	308	part001.c	
+00112728	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+00112868	FUN_00112868	180	part001.c	
+0011291c	FUN_0011291c	176	part001.c	
+001129cc	FUN_001129cc	728	part001.c	
+00112ca4	__insert_node_at	84	part001.c	
+00112cf8	__find_equal<std::string>	292	part001.c	
+00112e1c	__find_equal<std::string>	292	part001.c	
+00112f40	__find_equal<std::string>	292	part001.c	
+00113064	FUN_00113064	240	part001.c	
+00113154	FUN_00113154	272	part001.c	
+00113264	FUN_00113264	172	part001.c	
+00113310	FUN_00113310	84	part001.c	
+00113364	FUN_00113364	112	part001.c	
+001133d4	FUN_001133d4	304	part001.c	
+00113504	FUN_00113504	120	part001.c	
+0011357c	FUN_0011357c	192	part001.c	
+0011363c	FUN_0011363c	84	part001.c	
+00113690	_GLOBAL__sub_I_thermal_helper.cpp	712	part001.c	/sys/devices/system/cpu/present | vendor/oculus/device/monterey/thermal/thermal-helper.cpp | android.hardware.thermal@2.0-service.monterey | Error parsing Cpu present min and max:  | Error reading Cpu present file:  | Error parsing Cpu present file content: 
+00113958	__cmptf2	212	part001.c	
+00113a2c	__gttf2	212	part001.c	
+00113b00	__unordtf2	72	part001.c	
+00113b48	__floatditf	116	part001.c	
+00113bbc	__multf3	1248	part001.c	
+0011409c	__subtf3	28	part001.c	
+001140b8	__addtf3	1244	part001.c	
+00114594	__fe_getround	44	part001.c	
+001145c0	__fe_raise_inexact	20	part001.c	
+001145e0	FUN_001145e0	20	part001.c	

@@ -1,0 +1,105 @@
+address	name	size	chunk	strings_referenced
+00107ba4	__on_dlclose	12	part001.c	
+00107bb0	__emutls_unregister_key	4	part001.c	
+00107bb8	ClientInfo	24	part001.c	
+00107bd0	ClientInfo	44	part001.c	
+00107bfc	ClientInfo	116	part001.c	
+00107c70	operator=	116	part001.c	
+00107ce4	operator=	144	part001.c	
+00107d74	operator=	100	part001.c	
+00107dd8	~ClientInfo	96	part001.c	
+00107e38	DeathRecipient	48	part001.c	
+00107e68	DeathRecipient	64	part001.c	
+00107ea8	serviceDied	156	part001.c	
+00107f44	handleServiceDeath	420	part001.c	
+001080e8	Iad	208	part001.c	
+001081b8	Iad	180	part001.c	
+0010826c	~Iad	240	part001.c	
+0010835c	~Iad	44	part001.c	
+00108388	~Iad	56	part001.c	
+001083c0	~Iad	52	part001.c	
+001083f4	~Iad	16	part001.c	
+00108404	getProperties	92	part001.c	
+00108460	prepareStream	804	part001.c	libiad | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+00108784	streamControl	848	part001.c	libiad | No stream registered for client: %d | Received unknown stream command: %d from client: %d | Client: %d: unable to disconnect an active stream
+00108ad4	iadEventHandler	612	part001.c	libiad | Failed to write IAD sensor data, dropping data! | The write pointer has become misaligned. Writing to the queue is no longer possible. | Failed to set write notification mask!
+00108d38	erase	188	part001.c	
+00108df4	debug	448	part001.c	Client info:\n |   client %zu: %s\n | stopped
+00108fb4	~IadSensorHandler	4	part001.c	
+00108fb8	~DeathRecipient	8	part001.c	
+00108fc0	~DeathRecipient	40	part001.c	
+00108fe8	~DeathRecipient	20	part001.c	
+00108ffc	~DeathRecipient	48	part001.c	
+0010902c	isRemote	8	part001.c	
+00109034	~IBase	8	part001.c	
+0010903c	~IBase	40	part001.c	
+00109064	~IBase	20	part001.c	
+00109078	~IBase	48	part001.c	
+001090a8	reset	60	part001.c	
+001090e4	~MessageQueue	116	part001.c	
+00109158	unmapGrantorDescr	176	part001.c	
+00109208	operator=	80	part001.c	
+00109258	copyFrom<android::hardware::hidl_vec<android::hardware::GrantorDescriptor>>	208	part001.c	
+00109328	reset	60	part001.c	
+00109364	~MQDescriptor	72	part001.c	
+001093ac	~__vector_base	108	part001.c	
+00109418	__throw_bad_function_call	12	part001.c	
+00109424	MessageQueue	144	part001.c	
+001094b4	initMemory	208	part001.c	
+00109584	MQDescriptor	104	part001.c	
+001095ec	operator=	200	part001.c	
+001096b4	MQDescriptor	212	part001.c	Grantor offsets need to be aligned
+00109788	resize	204	part001.c	hidl_vec can't hold more than 2^32 elements.
+00109854	mapGrantorDescr	248	part001.c	
+0010994c	__emplace_back_slow_path<android::hardware::EventFlag*&,std::unique_ptr<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::IadData,(android::hardware::MQFlavor)1>,std::default_delete<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::IadData,(android::hardware::MQFlavor)1>>>,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,unsigned_int_const&,unsigned_int_const&>	296	part001.c	
+00109a74	construct<vendor::oculus::hardware::sensors::V1_0::implementation::Iad::ClientInfo,android::hardware::EventFlag*&,std::unique_ptr<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::IadData,(android::hardware::MQFlavor)1>,std::default_delete<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::IadData,(android::hardware::MQFlavor)1>>>,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,unsigned_int_const&,unsigned_int_const&>	168	part001.c	
+00109b1c	__split_buffer	116	part001.c	
+00109b90	__swap_out_circular_buffer	152	part001.c	
+00109c28	~__split_buffer	80	part001.c	
+00109c78	~__base	4	part001.c	
+00109c7c	~__func	4	part001.c	
+00109c80	__clone	68	part001.c	
+00109cc4	__clone	36	part001.c	
+00109ce8	destroy	4	part001.c	
+00109cec	destroy_deallocate	4	part001.c	
+00109cf0	operator()	32	part001.c	
+00109d10	copyTo	196	part001.c	
+00109dd4	__push_back_slow_path<vendor::oculus::hardware::sensors::V1_0::implementation::Iad::StreamState>	284	part001.c	
+00109ef0	__swap_out_circular_buffer	120	part001.c	
+00109f68	_GLOBAL__sub_I_Iad.cpp	72	part001.c	
+00109fb0	enable	316	part001.c	IadReader
+0010a0ec	operator=	144	part001.c	
+0010a17c	start	248	part001.c	thread constructor failed
+0010a274	disable	128	part001.c	libiad | IAD polling already disabled
+0010a2f4	getIadFromSystemProperty	300	part001.c	vendor.ovr.mock_iad
+0010a420	debug	312	part001.c	Sensor info:\n |   Currently reporting IAD: %f\n |   Currently reporting IAD: null\n |   IAD mocked: %f\n |   IAD mocked: no\n |   current IAD (from sensor): %f\n |   current IAD (from sensor): null\n |   default IAD: %f\n
+0010a558	updateCurrentIad	408	part001.c	libiad | error getting time: %s
+0010a6f0	restart<long_long,std::ratio<1l,1000l>>	280	part001.c	thread constructor failed
+0010a808	~IadSensorHandler	100	part001.c	
+0010a86c	restart<long_long,std::ratio<1l,1000000l>>	272	part001.c	thread constructor failed
+0010a97c	threadLoop	404	part001.c	
+0010ab10	unlock	64	part001.c	unique_lock::unlock: not locked
+0010ab50	lock	88	part001.c	unique_lock::lock: references null mutex | unique_lock::lock: already locked
+0010aba8	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(OVR::OS::PeriodicTask::*)(),OVR::OS::PeriodicTask*>>	100	part001.c	
+0010ac0c	reset	60	part001.c	
+0010ac48	reset	60	part001.c	
+0010ac84	~PeriodicTask	124	part001.c	
+0010ad00	stop	160	part001.c	
+0010ada0	__value_func	104	part001.c	
+0010ae08	swap	352	part001.c	
+0010af68	PeriodicTask<long_long,std::ratio<1l,1000l>>	160	part001.c	
+0010b008	__clone	56	part001.c	
+0010b040	__clone	24	part001.c	
+0010b058	operator()	232	part001.c	
+0010b140	createEventFlagHandle	280	part001.c	libeventflaghelper | Failed to create handle | Failed to allocate memory: %s
+0010b258	createEventFlagFromHandle	132	part001.c	libeventflaghelper | Failed to create EventFlag from handle: %d
+0010b2dc	__eqtf2	212	part001.c	
+0010b3b0	__gttf2	212	part001.c	
+0010b484	__unordtf2	72	part001.c	
+0010b4cc	__floatditf	116	part001.c	
+0010b540	__multf3	1248	part001.c	
+0010ba20	__subtf3	28	part001.c	
+0010ba3c	__addtf3	1244	part001.c	
+0010bf18	__fe_getround	44	part001.c	
+0010bf44	__fe_raise_inexact	20	part001.c	
+0010bf60	FUN_0010bf60	20	part001.c	

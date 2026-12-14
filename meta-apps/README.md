@@ -20,10 +20,14 @@ system and vendor libraries are in [../meta-native/](../meta-native/README.md).
 | [com.oculus.updater](com.oculus.updater/NOTES.md) | `/system/priv-app/OSUpdater/OSUpdater.apk` | Decompiled, used for update blocking | OS updates |
 | [com.oculus.store](com.oculus.store/NOTES.md) | `/data/app/...` (updated copy of `/system/app/Store`) | Decompiled, used for update blocking | The Store app |
 | [com.oculus.guardian](com.oculus.guardian/NOTES.md) | `/system/priv-app/Guardian/Guardian.apk` | Analysed | Guardian service: setup state machine and dialogs; native `libguardian.so` fully decompiled in `native/libguardian/`; spec 45 |
-| com.oculus.shellenv | `/system/priv-app/ShellEnv/ShellEnv.apk` | Pulled, not yet decompiled | |
+| com.oculus.shellenv | `/system/priv-app/ShellEnv/ShellEnv.apk` | Decompiled locally (not in this repo), mapped | [map](../research/meta-os/map/system-apps.md) |
 
 Across apps: [update-blocking.md](../research/updates-and-flags/update-blocking.md)
 (what OCMS, OSUpdater and Store show about updates, and the headset settings
 that block them).
 
 More notes: [../research](../research/README.md).
+
+Every other Meta system app on the v50 image was decompiled on 2026-12-14 and
+kept locally (not in this repo); the map is
+[research/meta-os/map/system-apps.md](../research/meta-os/map/system-apps.md).

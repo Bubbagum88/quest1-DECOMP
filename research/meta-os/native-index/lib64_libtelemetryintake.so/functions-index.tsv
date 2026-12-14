@@ -1,0 +1,481 @@
+address	name	size	chunk	strings_referenced
+00112dc0	FUN_00112dc0	1	part001.c	
+0011951c	__on_dlclose	12	part001.c	
+00119528	__emutls_unregister_key	4	part001.c	
+00119530	IntakeThreadExecutor	356	part001.c	thread constructor failed
+00119694	run	308	part001.c	
+001197c8	dequeue	332	part001.c	
+00119914	lock	88	part001.c	unique_lock::lock: references null mutex | unique_lock::lock: already locked
+0011996c	unlock	64	part001.c	unique_lock::unlock: not locked
+001199ac	lowPriorityRun	352	part001.c	
+00119b0c	dequeue	464	part001.c	
+00119cdc	shouldThrottleClientEvent	624	part001.c	
+00119f4c	dispatch	388	part001.c	
+0011a0d0	operator=	144	part001.c	
+0011a160	~shared_ptr	88	part001.c	
+0011a1b8	enqueue	120	part001.c	isTerminated_ | TelemetryService | Enqueueing an already terminated BlockingQueue
+0011a230	~IntakeThreadExecutor	120	part001.c	
+0011a2a8	terminate	100	part001.c	isTerminated_ | TelemetryService | Terminating an already terminated BlockingQueue
+0011a30c	~IntakeThreadExecutor	36	part001.c	
+0011a330	~set	8	part001.c	
+0011a338	~__deque_base	72	part001.c	
+0011a380	clear	356	part001.c	
+0011a4e4	~__split_buffer	48	part001.c	
+0011a514	destroy	80	part001.c	
+0011a564	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::Telemetry::IntakeThreadExecutor::IntakeThreadExecutor(std::string)::$_0>>	80	part001.c	
+0011a5b4	~unique_ptr	64	part001.c	
+0011a5f4	reset	60	part001.c	
+0011a630	pop_front	132	part001.c	
+0011a6b4	operator=	140	part001.c	
+0011a740	destroy	84	part001.c	
+0011a794	__throw_bad_function_call	12	part001.c	
+0011a7a0	tryDequeue<long_long,std::ratio<1l,1000l>>	532	part001.c	
+0011a9b4	pop_front	240	part001.c	
+0011aaa4	__value_func	104	part001.c	
+0011ab0c	swap	352	part001.c	
+0011ac6c	~__shared_ptr_emplace	52	part001.c	
+0011aca0	~__shared_ptr_emplace	60	part001.c	
+0011acdc	__on_zero_shared	8	part001.c	
+0011ace4	__on_zero_shared_weak	4	part001.c	
+0011ace8	push_back	200	part001.c	
+0011adb0	__add_back_capacity	428	part001.c	
+0011af5c	push_back	288	part001.c	
+0011b07c	push_back	288	part001.c	
+0011b19c	push_front	280	part001.c	
+0011b2b4	push_back	288	part001.c	
+0011b3d4	push_front	280	part001.c	
+0011b4ec	__construct<OVR::OS::Telemetry::IntakeThreadExecutor::CallableWithPromiseExt,OVR::OS::Telemetry::IntakeThreadExecutor::CallableWithPromiseExt_const&>	100	part001.c	
+0011b550	find<std::string>	268	part001.c	
+0011b65c	__emplace_unique_key_args<std::string,std::string_const&>	172	part001.c	
+0011b708	__find_equal<std::string>	292	part001.c	
+0011b82c	__insert_node_at	84	part001.c	
+0011b880	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0011ba18	string<decltype(nullptr)>	152	part001.c	
+0011bab0	DefaultServiceLogger	24	part001.c	
+0011bac8	TelemetryIntake	668	part001.c	oculus_mobile_native_telemetry_throttle | TelemetryServiceExecutor__
+0011bd64	reportEvents	1672	part001.c	TelemetryService | Event [name: %s] has been dropped as there was an error while extracting the bundle.
+0011c3ec	shouldThrottle	120	part001.c	
+0011c464	PersistableBundle	392	part001.c	
+0011c5ec	function<OVR::OS::Telemetry::TelemetryIntake::reportEvents(android::os::PersistableBundle_const&,bool,unsigned_int)::$_0,void>	148	part001.c	
+0011c680	~shared_ptr	88	part001.c	
+0011c6d8	~PersistableBundle	168	part001.c	
+0011c780	constructProcessor	328	part001.c	
+0011c8c8	constructProcessorWithLogger	2608	part001.c	
+0011d2f8	logExposure	976	part001.c	
+0011d6c8	function<OVR::OS::Telemetry::TelemetryIntake::logExposure(android::String16_const&,android::String16_const&,android::os::PersistableBundle_const&,android::os::PersistableBundle_const&,bool,unsigned_int)::$_2,void>	136	part001.c	
+0011d750	startSession	516	part001.c	utl_realtime_ms | oculus_ut_session_event
+0011d954	stopSession	444	part001.c	utl_realtime_ms | oculus_ut_session_event
+0011db10	setDestination	212	part001.c	TelemetryService | setDestination: %s
+0011dbe4	isEventAllowed	292	part001.c	
+0011dd08	debugDump	116	part001.c	No DebugHandler registered\n
+0011dd7c	addDebugHandler	72	part001.c	
+0011ddc4	convertDebugArgs	236	part001.c	
+0011deb0	markHeadsetUsage	236	part001.c	TelemetryService | Headset is %sin use
+0011df9c	notifyShutdown	204	part001.c	TelemetryService | Device Shutting down, flush unrecorded events
+0011e068	~TelemetryIntake	176	part001.c	
+0011e118	~TelemetryIntake	36	part001.c	
+0011e13c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,bool>,std::__tree_node<std::__value_type<android::String16,bool>,void*>*,long>>>	160	part001.c	
+0011e1dc	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,bool>const&>	204	part001.c	
+0011e2a8	__find_equal<android::String16>	560	part001.c	
+0011e4d8	__insert_node_at	84	part001.c	
+0011e52c	__find_equal<android::String16>	244	part001.c	
+0011e620	reset	68	part001.c	
+0011e664	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,int>,std::__tree_node<std::__value_type<android::String16,int>,void*>*,long>>>	160	part001.c	
+0011e704	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,int>const&>	204	part001.c	
+0011e7d0	__find_equal<android::String16>	560	part001.c	
+0011ea00	__insert_node_at	84	part001.c	
+0011ea54	__find_equal<android::String16>	244	part001.c	
+0011eb48	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,long>,std::__tree_node<std::__value_type<android::String16,long>,void*>*,long>>>	160	part001.c	
+0011ebe8	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,long>const&>	204	part001.c	
+0011ecb4	__find_equal<android::String16>	560	part001.c	
+0011eee4	__insert_node_at	84	part001.c	
+0011ef38	__find_equal<android::String16>	244	part001.c	
+0011f02c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,double>,std::__tree_node<std::__value_type<android::String16,double>,void*>*,long>>>	160	part001.c	
+0011f0cc	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,double>const&>	204	part001.c	
+0011f198	__find_equal<android::String16>	560	part001.c	
+0011f3c8	__insert_node_at	84	part001.c	
+0011f41c	__find_equal<android::String16>	244	part001.c	
+0011f510	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,android::String16>,std::__tree_node<std::__value_type<android::String16,android::String16>,void*>*,long>>>	160	part001.c	
+0011f5b0	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,android::String16>const&>	176	part001.c	
+0011f660	__find_equal<android::String16>	560	part001.c	
+0011f890	__insert_node_at	84	part001.c	
+0011f8e4	__find_equal<android::String16>	244	part001.c	
+0011f9d8	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__tree_node<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,void*>*,long>>>	160	part001.c	
+0011fa78	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<bool,std::allocator<bool>>>const&>	176	part001.c	
+0011fb28	__find_equal<android::String16>	560	part001.c	
+0011fd58	__insert_node_at	84	part001.c	
+0011fdac	__find_equal<android::String16>	244	part001.c	
+0011fea0	vector	92	part001.c	
+0011fefc	__vallocate	68	part001.c	
+0011ff40	__construct_at_end<std::__bit_iterator<std::vector<bool,std::allocator<bool>>,true,0ul>>	248	part001.c	
+00120038	__copy_aligned<std::vector<bool,std::allocator<bool>>,true>	340	part001.c	
+0012018c	__copy_unaligned<std::vector<bool,std::allocator<bool>>,true>	640	part001.c	
+0012040c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__tree_node<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,void*>*,long>>>	160	part001.c	
+001204ac	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<int,std::allocator<int>>>const&>	176	part001.c	
+0012055c	__find_equal<android::String16>	560	part001.c	
+0012078c	__insert_node_at	84	part001.c	
+001207e0	__find_equal<android::String16>	244	part001.c	
+001208d4	vector	100	part001.c	
+00120938	__vallocate	68	part001.c	
+0012097c	destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>	48	part001.c	
+001209ac	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>*,long>>>	160	part001.c	
+00120a4c	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<long,std::allocator<long>>>const&>	176	part001.c	
+00120afc	__find_equal<android::String16>	560	part001.c	
+00120d2c	__insert_node_at	84	part001.c	
+00120d80	__find_equal<android::String16>	244	part001.c	
+00120e74	vector	100	part001.c	
+00120ed8	__vallocate	68	part001.c	
+00120f1c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__tree_node<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,void*>*,long>>>	160	part001.c	
+00120fbc	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<double,std::allocator<double>>>const&>	176	part001.c	
+0012106c	__find_equal<android::String16>	560	part001.c	
+0012129c	__insert_node_at	84	part001.c	
+001212f0	__find_equal<android::String16>	244	part001.c	
+001213e4	vector	100	part001.c	
+00121448	__vallocate	68	part001.c	
+0012148c	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__tree_node<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,void*>*,long>>>	160	part001.c	
+0012152c	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,std::vector<android::String16,std::allocator<android::String16>>>const&>	176	part001.c	
+001215dc	__find_equal<android::String16>	560	part001.c	
+0012180c	__insert_node_at	84	part001.c	
+00121860	__find_equal<android::String16>	244	part001.c	
+00121954	vector	116	part001.c	
+001219c8	__vallocate	68	part001.c	
+00121a0c	~__vector_base	108	part001.c	
+00121a78	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android::String16,android::os::PersistableBundle>,std::__tree_node<std::__value_type<android::String16,android::os::PersistableBundle>,void*>*,long>>>	160	part001.c	
+00121b18	__emplace_hint_unique_key_args<android::String16,std::pair<android::String16_const,android::os::PersistableBundle>const&>	176	part001.c	
+00121bc8	__find_equal<android::String16>	560	part001.c	
+00121df8	__insert_node_at	84	part001.c	
+00121e4c	__find_equal<android::String16>	244	part001.c	
+00121f40	destroy	84	part001.c	
+00121f94	destroy	84	part001.c	
+00121fe8	destroy	76	part001.c	
+00122034	destroy	76	part001.c	
+00122080	destroy	76	part001.c	
+001220cc	destroy	84	part001.c	
+00122120	destroy	84	part001.c	
+00122174	destroy	72	part001.c	
+001221bc	destroy	72	part001.c	
+00122204	destroy	72	part001.c	
+0012224c	destroy	72	part001.c	
+00122294	destroy	72	part001.c	
+001222dc	clear	124	part001.c	
+00122358	~shared_ptr	88	part001.c	
+001223b0	~shared_ptr	88	part001.c	
+00122408	~shared_ptr	88	part001.c	
+00122460	~shared_ptr	88	part001.c	
+001224b8	~shared_ptr	88	part001.c	
+00122510	~shared_ptr	88	part001.c	
+00122568	~shared_ptr	88	part001.c	
+001225c0	~shared_ptr	88	part001.c	
+00122618	~shared_ptr	88	part001.c	
+00122670	~shared_ptr	88	part001.c	
+001226c8	reset	60	part001.c	
+00122704	~DebugHandler	56	part001.c	
+0012273c	~shared_ptr	88	part001.c	
+00122794	~__hash_table	60	part001.c	
+001227d0	__deallocate_node	76	part001.c	
+0012281c	__destroy<std::pair<std::string_const,std::unique_ptr<OVR::OS::Telemetry::Debug::CommandHandler,std::default_delete<OVR::OS::Telemetry::Debug::CommandHandler>>>>	76	part001.c	
+00122868	reset	60	part001.c	
+001228a4	~__shared_ptr_pointer	36	part001.c	
+001228c8	__on_zero_shared	24	part001.c	
+001228e0	__on_zero_shared_weak	4	part001.c	
+001228e4	~__shared_ptr_emplace	80	part001.c	
+00122934	~__shared_ptr_emplace	88	part001.c	
+0012298c	__on_zero_shared	56	part001.c	
+001229c4	__on_zero_shared_weak	4	part001.c	
+001229c8	__compressed_pair_elem<std::shared_ptr<OVR::OS::Telemetry::TelemetrySettingsManager>&,0ul>	180	part001.c	
+00122a7c	~shared_ptr	88	part001.c	
+00122ad4	~__func	64	part001.c	
+00122b14	~__func	72	part001.c	
+00122b5c	__clone	64	part001.c	
+00122b9c	__clone	28	part001.c	
+00122bb8	destroy	52	part001.c	
+00122bec	destroy_deallocate	60	part001.c	
+00122c28	operator()	668	part001.c	
+00122ec4	__compressed_pair_elem<OVR::OS::Telemetry::TelemetryIntake::reportEvents(android::os::PersistableBundle_const&,bool,unsigned_int)::$_0_const&,0ul>	120	part001.c	
+00122f3c	logProcessedEvent	1220	part001.c	FAILED_TO_CONVERT_TO_JSON | FAILED_HANDOFF_TO_FFLOGGER | oculus_mobile_telemetry_avoid_json_serialization
+00123400	requireValue	68	part001.c	TelemetryService | %s:%u PANIC | requireValue
+00123444	instance	84	part001.c	
+00123498	logReportingErrorForEvent	808	part001.c	telemetry_service_reporting_error_event | --> reporting an error! | telemetry_service_reporting_error_event_name | telemetry_service_reporting_error_reason | telemetry_service_reporting_error_details | timestamp
+001237c0	~__base	4	part001.c	
+001237c4	~__func	4	part001.c	
+001237c8	__clone	36	part001.c	
+001237ec	__clone	16	part001.c	
+001237fc	operator()	184	part001.c	TelemetryService | Fallback logger failed to log internal event: %s
+001238b4	~__func	20	part001.c	
+001238c8	~__func	52	part001.c	
+001238fc	__clone	92	part001.c	
+00123958	__clone	60	part001.c	
+00123994	destroy	8	part001.c	
+0012399c	destroy_deallocate	40	part001.c	
+001239c4	operator()	8	part001.c	
+001239cc	__call<OVR::OS::Telemetry::DefaultServiceLogger&,std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>>	108	part001.c	
+00123a38	operator()	320	part001.c	
+00123b78	~__shared_ptr_emplace	52	part001.c	
+00123bac	~__shared_ptr_emplace	60	part001.c	
+00123be8	__on_zero_shared	8	part001.c	
+00123bf0	__on_zero_shared_weak	4	part001.c	
+00123bf4	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::IEventFilteringManager>const&,std::shared_ptr<OVR::OS::Telemetry::PackageInfoManager>const&,0ul,1ul,2ul>	340	part001.c	
+00123d48	~EventFilterMonitor	76	part001.c	
+00123d94	~IMonitor	4	part001.c	
+00123d98	~__shared_ptr_emplace	52	part001.c	
+00123dcc	~__shared_ptr_emplace	60	part001.c	
+00123e08	__on_zero_shared	8	part001.c	
+00123e10	__on_zero_shared_weak	4	part001.c	
+00123e14	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,0ul>	144	part001.c	
+00123ea4	~IMonitor	112	part001.c	
+00123f14	~__shared_ptr_emplace	52	part001.c	
+00123f48	~__shared_ptr_emplace	60	part001.c	
+00123f84	__on_zero_shared	8	part001.c	
+00123f8c	__on_zero_shared_weak	4	part001.c	
+00123f90	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::PackageInfoManager>const&,std::unique_ptr<OVR::OS::Telemetry::GatekeeperWrapper,std::default_delete<OVR::OS::Telemetry::GatekeeperWrapper>>&&,0ul,1ul,2ul>	368	part001.c	
+00124100	~shared_ptr	88	part001.c	
+00124158	__on_zero_shared	16	part001.c	
+00124168	__on_zero_shared_weak	4	part001.c	
+0012416c	~LowLatencyMonitor	76	part001.c	
+001241b8	~__shared_ptr_emplace	52	part001.c	
+001241ec	~__shared_ptr_emplace	60	part001.c	
+00124228	__on_zero_shared	8	part001.c	
+00124230	__on_zero_shared_weak	4	part001.c	
+00124234	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::IAccountCheckpointManager>const&,0ul,1ul>	248	part001.c	
+0012432c	~AccountCheckpointGuard	68	part001.c	
+00124370	~IGuard	112	part001.c	
+001243e0	~__shared_ptr_emplace	52	part001.c	
+00124414	~__shared_ptr_emplace	60	part001.c	
+00124450	__on_zero_shared	8	part001.c	
+00124458	__on_zero_shared_weak	4	part001.c	
+0012445c	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::IDynamicTelemetryManager>const&,0ul,1ul>	248	part001.c	
+00124554	~DynamicTelemetryGuard	68	part001.c	
+00124598	~__shared_ptr_emplace	80	part001.c	
+001245e8	~__shared_ptr_emplace	88	part001.c	
+00124640	__on_zero_shared	56	part001.c	
+00124678	__on_zero_shared_weak	4	part001.c	
+0012467c	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,0ul>	144	part001.c	
+0012470c	~__shared_ptr_emplace	52	part001.c	
+00124740	~__shared_ptr_emplace	60	part001.c	
+0012477c	__on_zero_shared	8	part001.c	
+00124784	__on_zero_shared_weak	4	part001.c	
+00124788	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::IEventFilteringManager>const&,0ul,1ul>	248	part001.c	
+00124880	~EventFilterGuard	68	part001.c	
+001248c4	~__shared_ptr_emplace	80	part001.c	
+00124914	~__shared_ptr_emplace	88	part001.c	
+0012496c	__on_zero_shared	56	part001.c	
+001249a4	__on_zero_shared_weak	4	part001.c	
+001249a8	__compressed_pair_elem<std::function<void(std::unique_ptr<OVR::OS::Telemetry::TelemetryEvent,std::default_delete<OVR::OS::Telemetry::TelemetryEvent>>)>&,std::shared_ptr<OVR::OS::Telemetry::TelemetrySettingsManager>const&,0ul,1ul>	260	part001.c	
+00124aac	operator()	72	part001.c	
+00124af4	~IApplier	36	part001.c	
+00124b18	~DeviceSettingApplier	88	part001.c	
+00124b70	~__shared_ptr_emplace	52	part001.c	
+00124ba4	~__shared_ptr_emplace	60	part001.c	
+00124be0	__on_zero_shared	8	part001.c	
+00124be8	__on_zero_shared_weak	4	part001.c	
+00124bec	__compressed_pair_elem<std::unique_ptr<OVR::OS::Telemetry::SystemPropertyApplier,std::default_delete<OVR::OS::Telemetry::SystemPropertyApplier>>&&,std::unique_ptr<OVR::OS::Telemetry::OSUtilsDeviceIdApplier,std::default_delete<OVR::OS::Telemetry::OSUtilsDeviceIdApplier>>&&,std::unique_ptr<OVR::OS::Telemetry::DeviceIDApplier,std::default_delete<OVR::OS::Telemetry::DeviceIDApplier>>&&,std::unique_ptr<OVR::OS::Telemetry::DeviceSettingApplier,std::default_delete<OVR::OS::Telemetry::DeviceSettingApplier>>&&,0ul,1ul,2ul,3ul>	244	part001.c	
+00124ce0	~DeviceInfoApplier	180	part001.c	
+00124d94	~PackageInfoApplier	88	part001.c	
+00124dec	~__shared_ptr_emplace	52	part001.c	
+00124e20	~__shared_ptr_emplace	60	part001.c	
+00124e5c	__on_zero_shared	8	part001.c	
+00124e64	__on_zero_shared_weak	4	part001.c	
+00124e68	__compressed_pair_elem<std::unique_ptr<OVR::OS::Telemetry::PackageInfoApplier,std::default_delete<OVR::OS::Telemetry::PackageInfoApplier>>&&,0ul>	108	part001.c	
+00124ed4	~ApplicationInfoApplier	108	part001.c	
+00124f40	~__shared_ptr_emplace	52	part001.c	
+00124f74	~__shared_ptr_emplace	60	part001.c	
+00124fb0	__on_zero_shared	8	part001.c	
+00124fb8	__on_zero_shared_weak	4	part001.c	
+00124fbc	__compressed_pair_elem<std::shared_ptr<OVR::OS::Telemetry::SequenceNumberManager>const&,0ul>	168	part001.c	
+00125064	~SequenceNumberApplier	88	part001.c	
+001250bc	~__shared_ptr_emplace	52	part001.c	
+001250f0	~__shared_ptr_emplace	60	part001.c	
+0012512c	__on_zero_shared	8	part001.c	
+00125134	__on_zero_shared_weak	4	part001.c	
+00125138	__compressed_pair_elem<std::shared_ptr<OVR::OS::Telemetry::AdjustedClock>const&,0ul>	168	part001.c	
+001251e0	~TimestampApplier	88	part001.c	
+00125238	~__shared_ptr_emplace	52	part001.c	
+0012526c	~__shared_ptr_emplace	60	part001.c	
+001252a8	__on_zero_shared	8	part001.c	
+001252b0	__on_zero_shared_weak	4	part001.c	
+001252b4	__compressed_pair_elem<std::shared_ptr<OVR::OS::Telemetry::IdentityManager>const&,0ul>	168	part001.c	
+0012535c	~IdentityApplier	88	part001.c	
+001253b4	~__shared_ptr_emplace	52	part001.c	
+001253e8	~__shared_ptr_emplace	60	part001.c	
+00125424	__on_zero_shared	8	part001.c	
+0012542c	__on_zero_shared_weak	4	part001.c	
+00125430	__compressed_pair_elem<std::shared_ptr<OVR::OS::Telemetry::SessionManager>const&,0ul>	168	part001.c	
+001254d8	~SessionsApplier	88	part001.c	
+00125530	~__func	72	part001.c	
+00125578	~__func	80	part001.c	
+001255c8	__clone	64	part001.c	
+00125608	__clone	28	part001.c	
+00125624	destroy	60	part001.c	
+00125660	destroy_deallocate	68	part001.c	
+001256a4	operator()	980	part001.c	
+00125a78	__compressed_pair_elem<OVR::OS::Telemetry::TelemetryIntake::logExposure(android::String16_const&,android::String16_const&,android::os::PersistableBundle_const&,android::os::PersistableBundle_const&,bool,unsigned_int)::$_2_const&,0ul>	112	part001.c	
+00125ae8	__push_back_slow_path<std::string>	352	part001.c	
+00125c48	__split_buffer	116	part001.c	
+00125cbc	~__split_buffer	56	part001.c	
+00125cf4	__destruct_at_end	84	part001.c	
+00125d48	_GLOBAL__sub_I_TelemetryIntake.cpp	68	part001.c	pigeon_reserved_keyword_
+00125d8c	__android_log_dev_available	104	part001.c	
+00125df4	__android_log_cache_available	152	part001.c	
+00125e8c	__android_log_close	220	part001.c	
+00125f68	__write_to_log_init	468	part001.c	stderr
+0012613c	___android_log_write	20	part001.c	
+00126150	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+0012632c	snprintf	164	part001.c	
+001263d0	___android_log_vprint	124	part001.c	
+0012644c	__android_log_print	188	part001.c	
+00126508	__android_log_buf_print	204	part001.c	
+001265d4	__android_log_assert	104	part001.c	
+0012663c	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+00126744	__android_log_buf_assert	80	part001.c	
+00126794	___android_log_bwrite	108	part001.c	
+00126800	___android_log_stats_bwrite	108	part001.c	
+0012686c	___android_log_security_bwrite	108	part001.c	
+001268d8	___android_log_btwrite	124	part001.c	
+00126954	___android_log_bswrite	156	part001.c	
+001269f0	___android_log_security_bswrite	156	part001.c	
+00126a8c	android_set_log_transport	200	part001.c	
+00126b54	__write_to_log_null	64	part001.c	
+00126b94	__write_to_log_daemon	748	part001.c	
+00126e80	android_get_log_transport	124	part001.c	
+00126efc	check_log_uid_permissions	268	part001.c	
+00127008	__android_log_config_read	80	part001.c	
+00127058	__android_log_add_transport	204	part001.c	
+00127124	__android_log_config_read_close	124	part001.c	
+001271a0	__android_log_config_write	200	part001.c	
+00127268	__android_log_add_transport	204	part001.c	
+00127334	__android_log_config_write_close	132	part001.c	
+001273b8	__android_log_lock	12	part001.c	
+001273c4	__android_log_trylock	12	part001.c	
+001273d0	__android_log_unlock	12	part001.c	
+001273dc	stderrAvailable	28	part001.c	
+001273f8	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+00127574	stderrClose	76	part001.c	
+001275c0	stderrWrite	480	part001.c	
+001277a0	android_log_shouldPrintLine	104	part001.c	
+00127808	android_log_format_new	88	part001.c	
+00127860	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+0012791c	android_log_setPrintFormat	224	part001.c	
+001279fc	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+00127d50	android_log_addFilterRule	408	part001.c	
+00127ee8	android_log_addFilterString	188	part001.c	
+00127fa4	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+00128114	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00128450	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+00129124	utf8_character_length	172	part001.c	
+001291d0	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0012a144	convertPrintable	488	part001.c	
+0012a32c	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0012a430	readSeconds	168	part001.c	
+0012a4d8	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0012a734	find	128	part001.c	
+0012a7b4	find	92	part001.c	
+0012a810	find	92	part001.c	
+0012a86c	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0012ac10	EventTagMap	84	part001.c	
+0012ac64	~EventTagMap	148	part001.c	
+0012acf8	android_closeEventTagMap	44	part001.c	
+0012ad24	android_lookupEventTag_len	100	part001.c	
+0012ad88	__getEventTag	304	part001.c	getEventTag id=%u
+0012aeb8	android_lookupEventFormat_len	100	part001.c	
+0012af1c	android_lookupEventTag	96	part001.c	
+0012af7c	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0012b354	endOfTag	100	part001.c	_.-@,
+0012b3b8	~MapString	64	part001.c	
+0012b3f8	MapString	92	part001.c	
+0012b454	MapString	112	part001.c	
+0012b4c4	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0012b964	clear	84	part001.c	
+0012b9b8	__deallocate_node	80	part001.c	
+0012ba08	clear	84	part001.c	
+0012ba5c	__deallocate_node	80	part001.c	
+0012baac	clear	84	part001.c	
+0012bb00	__deallocate_node	60	part001.c	
+0012bb3c	~__hash_table	60	part001.c	
+0012bb78	~__hash_table	60	part001.c	
+0012bbb4	~__hash_table	60	part001.c	
+0012bbf0	find<unsigned_int>	180	part001.c	
+0012bca4	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0012bed0	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+0012bf40	rehash	228	part001.c	
+0012c024	__rehash	368	part001.c	
+0012c194	find<std::pair<MapString,MapString>>	336	part001.c	
+0012c2e4	operator()	536	part001.c	
+0012c4fc	__hash_len_0_to_16	260	part001.c	
+0012c600	__hash_len_17_to_32	184	part001.c	
+0012c6b8	__hash_len_33_to_64	192	part001.c	
+0012c778	operator==	112	part001.c	
+0012c7e8	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+0012ca78	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+0012cae8	rehash	228	part001.c	
+0012cbcc	__rehash	480	part001.c	
+0012cdac	find<MapString>	308	part001.c	
+0012cee0	remove	308	part001.c	
+0012d014	reset	68	part001.c	
+0012d058	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+0012d2f0	rehash	228	part001.c	
+0012d3d4	__rehash	440	part001.c	
+0012d58c	find<unsigned_int>	180	part001.c	
+0012d640	find<std::pair<MapString,MapString>>	336	part001.c	
+0012d790	find<MapString>	308	part001.c	
+0012d8c4	__android_log_is_loggable_len	64	part001.c	
+0012d904	__android_log_level	1040	part001.c	persist.log.tag.
+0012dd14	__android_log_is_loggable	108	part001.c	
+0012dd80	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0012de68	refresh_cache	224	part001.c	
+0012df48	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0012e048	evaluate_persist_ro	24	part001.c	
+0012e060	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0012e154	evaluate_security	44	part001.c	
+0012e180	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0012e360	refresh_cache_property	88	part001.c	
+0012e3b8	check_flag	132	part001.c	
+0012e43c	__android_logger_valid_buffer_size	200	part001.c	
+0012e504	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0012e7b4	evaluate_property_get_size	56	part001.c	
+0012e7ec	property_get_size_from_cache	132	part001.c	
+0012e870	android_log_id_to_name	36	part001.c	
+0012e894	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0012e934	pmsgAvailable	60	part001.c	/dev/pmsg0
+0012e970	pmsgVersion	8	part001.c	
+0012e978	pmsgClose	32	part001.c	
+0012e998	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0012edb8	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0012ee18	__android_log_pmsg_file_read	1968	part001.c	0123456789
+0012f5c8	get_best_effective_uid	444	part001.c	
+0012f784	pmsgAvailable	108	part001.c	/dev/pmsg0
+0012f7f0	pmsgOpen	140	part001.c	/dev/pmsg0
+0012f87c	pmsgClose	40	part001.c	
+0012f8a4	pmsgWrite	520	part001.c	
+0012faac	__android_log_pmsg_file_write	704	part001.c	
+0012fd6c	logdAvailable	100	part001.c	/dev/socket/logdw
+0012fdd0	logdVersion	60	part001.c	
+0012fe0c	logdClose	36	part001.c	
+0012fe30	logdRead	364	part001.c	
+0012ff9c	logdPoll	156	part001.c	
+00130038	logdClear	96	part001.c	clear %d
+00130098	logdSetSize	132	part001.c	setLogSize %d %zu
+0013011c	logdGetSize	120	part001.c	getLogSize %d
+00130194	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+0013020c	logdGetPrune	16	part001.c	getPruneList
+0013021c	logdSetPrune	204	part001.c	setPruneList 
+001302e8	logdGetStats	256	part001.c	getStatistics |  pid=%u
+001303e8	__send_log_msg	20	part001.c	
+001303fc	send_log_msg	536	part001.c	
+00130614	socket_local_client	272	part001.c	/dev/socket/
+00130724	check_log_success	68	part001.c	success
+00130768	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+00130b48	caught_signal	4	part001.c	
+00130b4c	logdAvailable	108	part001.c	/dev/socket/logdw
+00130bb8	logdOpen	376	part001.c	/dev/socket/logdw
+00130d30	logdClose	40	part001.c	
+00130d58	logdWrite	948	part001.c	liblog
+0013110c	__netf2	212	part001.c	
+001311e0	__gttf2	212	part001.c	
+001312b4	__unordtf2	72	part001.c	
+001312fc	__floatditf	116	part001.c	
+00131370	__multf3	1248	part001.c	
+00131850	__subtf3	28	part001.c	
+0013186c	__addtf3	1244	part001.c	
+00131d48	__fe_getround	44	part001.c	
+00131d74	__fe_raise_inexact	20	part001.c	
+00131d90	FUN_00131d90	20	part001.c	

@@ -24,7 +24,7 @@ OUT_SVG = os.path.join(ROOT, "tracker", "tracker.svg")
 STAGES = [
     ("listed", "Listed", "Known by name only (package list, init script, file name)."),
     ("surveyed", "Surveyed", "Manifest, linked libraries, strings or version read from the stock image; no code read."),
-    ("decompiled", "Decompiled", "jadx or Ghidra output exists (Java apps: `meta-apps/<package>/decompiled/`)."),
+    ("decompiled", "Decompiled", "jadx or Ghidra output exists: in this repo (`meta-apps/`, `meta-native/`) or, since 2026-12-14, kept locally and rebuilt with `tools/decompile_firmware.sh` (function indexes in `research/meta-os/native-index/`); or the source is published (kernel)."),
     ("mapped", "Mapped", "Behaviour written up in our own words in `research/` or a `NOTES.md`."),
     ("specced", "Specced", "Clean-room behaviour spec in `research/shell/specs/` or `research/meta-os/specs/`."),
     ("replaced", "Replaced", "Our open-source replacement is built."),

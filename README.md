@@ -10,6 +10,9 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 - **Public.** The maintainer chose (2026-12-13) to keep decompiled code here; it is
   still Meta's (and Qualcomm's) code. Meta's binaries (APK, .so, images) are
   never committed. Clean-room specs describe names and behaviour only.
+- **From 2026-12-14 new decompiled output stays local** (the maintainer keeps it in a
+  local git repo on his PC, never pushed). This repo gets the scripts to rebuild
+  it, the function indexes, the maps and specs. The decompiles already here stay.
 - All decompile work for the project goes here. Fixes and our own apps live in
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
@@ -72,6 +75,7 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 - [binary-survey.md](research/tracking/binary-survey.md): the tracking binaries' sizes, surviving names, public libraries inside, DSP offload, and which reversing method fits each part, with the Ghidra pass results (2026-12-14).
 - [open-vio-comparison.md](research/tracking/open-vio-comparison.md): OpenVINS, HybVIO, SVO Pro and Basalt compared for the Quest 1 (2026-12-14).
 - [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md): what LineageOS needs from Meta (display, SyncBoss, cameras, Guardian, audio, thermal, power) and how readable each binary is (2026-12-14).
+- [meta-os/map/](research/meta-os/map/): every remaining Meta app, daemon, HAL and firmware image mapped in our own words: [system-apps.md](research/meta-os/map/system-apps.md), [native.md](research/meta-os/map/native.md), generated names-only [component-facts.md](research/meta-os/map/component-facts.md); function indexes in [native-index/](research/meta-os/native-index/) (2026-12-14).
 - [meta-os/specs/](research/meta-os/specs/): clean-room specs for LineageOS: SyncBoss protocol, display CAC/mura and the compositor surface, tracking-camera capture, Guardian boundary (2026-12-14). Decompiles behind them: [meta-native/](meta-native/README.md).
 
 **Quest Shell (our open-source home UI)**
@@ -104,6 +108,17 @@ only (in `.gitignore`, along with `*.apk`).
   [research/meta-os/ipc-interfaces.md](research/meta-os/ipc-interfaces.md) from the
   decompiled manifests (Python 3, uses `rg` if installed; `--check` as above).
   Rerun it after adding a decompiled app.
+
+- [`tools/decompile_firmware.sh`](tools/decompile_firmware.sh): decompiles every
+  file in [`tools/decompile-list.txt`](tools/decompile-list.txt) from your own
+  stock `system.img` (debugfs, jadx 1.5.1, Ghidra 11.4.2 headless with
+  [`tools/ghidra/FullDump.java`](tools/ghidra/FullDump.java); function names from
+  MiniDebugInfo via [`tools/mdi_symbols.py`](tools/mdi_symbols.py)). Output stays
+  in `work/decomp-v50`, never committed.
+- [`tools/component_facts.py`](tools/component_facts.py): names-only facts
+  (entry points, binder services, settings keys, flags, telemetry events, hosts)
+  from local jadx output; wrote
+  [component-facts.md](research/meta-os/map/component-facts.md).
 
 To add an app: pull it, decompile it, rerun `tools/ipc_map.py`, then add a `NOTES.md` (headset path,
 version, decompile date, what was found), a row in

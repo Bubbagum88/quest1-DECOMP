@@ -1,0 +1,57 @@
+address	name	size	chunk	strings_referenced
+0010414c	__on_dlclose	12	part001.c	
+00104158	__emutls_unregister_key	4	part001.c	
+00104160	PackageInfoLRU	24	part001.c	
+00104178	getAndMoveToFront	488	part001.c	
+00104360	erase	732	part001.c	
+0010463c	emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>	232	part001.c	
+00104724	getCached	68	part001.c	
+00104768	setCache	280	part001.c	
+00104880	pop_back	148	part001.c	
+00104914	size	48	part001.c	
+00104944	operator+	124	part001.c	
+001049c0	move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>	316	part001.c	
+00104afc	move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>	280	part001.c	
+00104c14	move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>	604	part001.c	
+00104e70	__destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>	68	part001.c	
+00104eb4	move<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>	468	part001.c	
+00105088	__add_front_capacity	760	part001.c	
+00105380	push_front	280	part001.c	
+00105498	push_front	280	part001.c	
+001055b0	push_back	288	part001.c	
+001056d0	push_back	288	part001.c	
+001057f0	PackageInfoManager	36	part001.c	
+00105814	getPackageInfo	980	part001.c	system
+00105be8	string<decltype(nullptr)>	152	part001.c	
+00105c80	getPackageNames	288	part001.c	system
+00105da0	vector	128	part001.c	
+00105e20	~PackageInfoManager	52	part001.c	
+00105e54	~PackageInfoManager	64	part001.c	
+00105e94	~__deque_base	72	part001.c	
+00105edc	clear	272	part001.c	
+00105fec	~__split_buffer	48	part001.c	
+0010601c	requireValue	64	part001.c	%s:%u PANIC | requireValue
+0010605c	requireValue	64	part001.c	%s:%u PANIC | requireValue
+0010609c	~__vector_base	56	part001.c	
+001060d4	clear	84	part001.c	
+00106128	__push_back_slow_path<std::string>	352	part001.c	
+00106288	__split_buffer	116	part001.c	
+001062fc	~__split_buffer	56	part001.c	
+00106334	__destruct_at_end	84	part001.c	
+00106388	__vallocate	80	part001.c	
+001063d8	getPackageManagerService	220	part001.c	package_native
+001064b4	getPermissionService	220	part001.c	permission
+00106590	getPackageNames	588	part001.c	
+001067dc	~Vector	52	part001.c	
+00106810	getVersionCodeFromPackageName	292	part001.c	Failed to retrieve version code from package manager: %s
+00106934	getVersionNameFromPackageName	316	part001.c	Failed to retrieve version name from package manager: %s
+00106a70	~PackageInfoProvider	4	part001.c	
+00106a74	~PackageInfoProvider	4	part001.c	
+00106a78	~Vector	60	part001.c	
+00106ab4	do_construct	56	part001.c	
+00106aec	do_destroy	56	part001.c	
+00106b24	do_copy	76	part001.c	
+00106b70	do_splat	72	part001.c	
+00106bb8	do_move_forward	36	part001.c	
+00106bdc	do_move_backward	36	part001.c	
+00106c00	FUN_00106c00	20	part001.c	

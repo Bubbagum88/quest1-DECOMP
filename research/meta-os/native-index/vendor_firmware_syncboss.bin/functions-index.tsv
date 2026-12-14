@@ -1,0 +1,924 @@
+address	name	size	chunk	strings_referenced
+00000400	FUN_00000400	24	part001.c	
+00000440	FUN_00000440	128	part001.c	
+000004b4	FUN_000004b4	4	part001.c	
+000004b8	FUN_000004b8	8	part001.c	
+000004c4	FUN_000004c4	14	part001.c	
+000004d8	FUN_000004d8	2	part001.c	
+000004dc	FUN_000004dc	4	part001.c	
+000004e0	FUN_000004e0	10	part001.c	
+000004f0	FUN_000004f0	28	part001.c	%d.%d.%d
+00000510	FUN_00000510	24	part001.c	
+0000052c	FUN_0000052c	216	part001.c	[rate_lim=%d] Failed to alloc msg for spi event (type: %i)\n | [rate_lim=%d] Failed to add to scheduler mail queue with error %i
+0000061c	FUN_0000061c	32	part001.c	
+0000063c	FUN_0000063c	32	part001.c	
+0000065c	FUN_0000065c	36	part001.c	
+00000680	FUN_00000680	32	part001.c	
+000006a0	FUN_000006a0	818	part001.c	Unexpected event type %i | MAG timestamp does not match interrupt timestamp (irq: %lu, imu: %lu).  Dropping data | Unknown event with type %i | bsp_imu_get_state() == IMU_STATE_IDLE | spi_thread.c | [rate_lim=%d] Repeated IMU timestamp: %lu | [rate_lim=%d] IMU timestamp does not match interrupt timestamp (irq: %lu, imu: %lu).  Dropping data | [rate_lim=%d] Big IMU diff (%ius) | Failed to acquire s
+00000bc0	FUN_00000bc0	122	part001.c	Failed to add to scheduler mail queue with error %i | Failed to alloc msg for bsp event (type: %i)\n
+00000bd0	FUN_00000bd0	10	part001.c	
+00000c34	FUN_00000c34	28	part001.c	
+00000c50	FUN_00000c50	10	part001.c	
+00000c60	FUN_00000c60	2	part001.c	
+00000c64	FUN_00000c64	2	part001.c	
+00000c68	FUN_00000c68	2	part001.c	
+00000c6c	FUN_00000c6c	1232	part001.c	%s called.  Data size: %i | pulsar_queue_get_value | Failed to get pulsar value with error %i | Found %i connected pulsar devices | pulsar_send_stats | send_power_stats | %s called | %s called: cam id: %hd | send_camera_serial | send_camera_params | Unknown item requested (item %i) | Invalid camera id %i | Failed to get raw prox value with error %i | Bad data size | app_interface.c | pdata && data
+00001688	FUN_00001688	96	part001.c	dispatch_cmd_camera_probe | cams_found=0x%x
+000016f8	FUN_000016f8	54	part001.c	dispatch_cmd_camera_release
+0000173c	FUN_0000173c	102	part001.c	%s: cam %hd | dispatch_cmd_camera_init | Invalid camera id %i
+00001798	FUN_00001798	98	part001.c	%s: cam %hd | dispatch_cmd_camera_deinit | Invalid camera id %i
+0000180c	FUN_0000180c	102	part001.c	%s: cam %hd | dispatch_cmd_camera_start_streaming | Invalid camera id %i
+00001868	FUN_00001868	98	part001.c	%s: cam %hd | dispatch_cmd_camera_stop_streaming | Invalid camera id %i
+000018dc	FUN_000018dc	100	part001.c	%s: %hu %hu %hu %hu. 0x%hx 0x%hx 0x%hx 0x%hx | dispatch_cmd_camera_set_exposure_gain | Unable to set exposure gain with status: %i
+00001950	FUN_00001950	124	part001.c	%s: cam: %hd, addr: %hx data: %hhx | dispatch_cmd_camera_reg_write | Invalid camera id %i
+000019bc	FUN_000019bc	160	part001.c	dispatch_cmd_camera_reg_read | %s: cam: %hd, addr: %hx | reg_value=%hx | Invalid camera id %i
+00001a70	FUN_00001a70	112	part001.c	dispatch_cmd_camera_testpattern | %s: cam %hd, %hd | Invalid camera id %i
+00001ad0	FUN_00001ad0	106	part001.c	%s: cam %hx, %hx, r=%hx, gr=%hx, gb=%hx, b=%hx | dispatch_cmd_camera_testpattern_solid_color | Invalid camera id %i
+00001b4c	FUN_00001b4c	56	part001.c	Failed to start IMU with error %li
+00001b8c	FUN_00001b8c	38	part001.c	Failed to stop IMU with error %i
+00001bbc	FUN_00001bbc	92	part001.c	Enabling mag streaming.  Temperature comp %s | disabled | enabled | Failed to start MAG with error %li
+00001c2c	FUN_00001c2c	38	part001.c	Failed to stop MAG with error %i
+00001c5c	FUN_00001c5c	66	part001.c	Enabling prox sensor | Failed to start prox with error %i
+00001cac	FUN_00001cac	90	part001.c	Failed to stop prox with error %i | %s prox wakeup | Disabling | Enabling
+00001ce0	FUN_00001ce0	38	part001.c	Failed to start Display with error %i
+00001d10	FUN_00001d10	38	part001.c	Failed to stop Display with error %i
+00001d40	FUN_00001d40	194	part001.c	%s called: frequency=%d, power=%d | dispatch_cmd_modulated_carrier
+00001d80	FUN_00001d80	142	part001.c	%s called: frequency=%d, power=%d | dispatch_cmd_clear_carrier
+00001dc0	FUN_00001dc0	86	part001.c	dispatch_cmd_disable_carrier | %s called
+00001df0	FUN_00001df0	36	part001.c	
+00001df8	FUN_00001df8	78	part001.c	Setting GPIO %i -> %i
+00001e50	FUN_00001e50	54	part001.c	dispatch_cmd_pulsar_start_bm | %s called
+00001e94	FUN_00001e94	54	part001.c	dispatch_cmd_pulsar_stop_bm | %s called
+00001ed8	FUN_00001ed8	36	part001.c	dispatch_cmd_pulsar_start_dmm | %s called
+00001f08	FUN_00001f08	56	part001.c	dispatch_cmd_pulsar_stop_dmm | %s called
+00001f38	FUN_00001f38	120	part001.c	dispatch_cmd_pulsar_dmm_connect | %s called | pulsar_dmm_connect already in progress
+00001fcc	FUN_00001fcc	82	part001.c	dispatch_cmd_pulsar_dmm_disconnect | %s called
+00001ffc	FUN_00001ffc	164	part001.c	dispatch_cmd_pulsar_pair | %s called | Secure pairing not supported | app_interface.c | Pairing with pulsar device %08lxxxxxxxxx
+00002050	FUN_00002050	64	part001.c	dispatch_cmd_pulsar_unpair | %s called
+0000209c	FUN_0000209c	42	part001.c	dispatch_cmd_pulsar_clear_blocklist | %s called
+000020d8	FUN_000020d8	170	part001.c	dispatch_cmd_camera_set_exposure_gain_tag | %s (%s): exp %hu %hu %hu %hu. gain 0x%hx 0x%hx 0x%hx 0x%hx . tag %d %d %d %d
+0000215c	FUN_0000215c	32	part001.c	
+0000217c	FUN_0000217c	98	part001.c	Failed to queue wireless device performance for uuid %08lxxxxxxxxx (%d)
+000021e8	FUN_000021e8	108	part001.c	      type = 0x%08lx |       rssi = %d |       packets_rx = %lu |       packets_missed = %lu
+00002270	FUN_00002270	712	part001.c	send_wireless_device_telemetry cache = %p | Freeing entry with entry_index = %d, metadata.uuid = %08lxxxxxxxxx, and metadata.connection_id = %lu |   %d: uuid = %08lxxxxxxxxx, device_type = 0x%lx, connection_id = %lu | Allocated entry with entry_index = %d for metadata with uuid = %08lxxxxxxxxx and connection_id = %lu | Found entry with entry_index = %d for metadata with for uuid = %08lxxxxxxxxx an
+00002564	FUN_00002564	140	part001.c	
+00002610	FUN_00002610	524	part001.c	channel map: %05X%08X, active channels: %d | {"uuid":"%08lxxxxxxxxx" | ", "n": %d | , "per": %3.2f | , "rssi": %d
+00002880	FUN_00002880	6	part001.c	
+00002888	FUN_00002888	52	part001.c	Enabling prox wakeup
+0000290c	FUN_0000290c	28	part001.c	Failed to acquire i2c mutex | i2c_thread.c
+00002934	FUN_00002934	88	part001.c	Good morning.  Prox is currently %s
+000029b0	FUN_000029b0	72	part001.c	Failed to get raw prox value with error %i | i2c_thread.c
+00002a10	FUN_00002a10	36	part001.c	
+00002a38	FUN_00002a38	34	part001.c	
+00002a60	FUN_00002a60	24	part001.c	
+00002a7c	FUN_00002a7c	148	part001.c	Unexpected event type %i
+00002b24	FUN_00002b24	28	part001.c	
+00002b44	FUN_00002b44	30	part001.c	
+00002b68	FUN_00002b68	28	part001.c	
+00002b88	FUN_00002b88	28	part001.c	
+00002ba8	FUN_00002ba8	24	part001.c	
+00002bc4	FUN_00002bc4	22	part001.c	
+00002c00	FUN_00002c00	28	part001.c	
+00002c40	FUN_00002c40	28	part001.c	
+00002c60	FUN_00002c60	32	part001.c	
+00002cac	FUN_00002cac	34	part001.c	
+00002cf8	FUN_00002cf8	60	part001.c	
+00002d38	FUN_00002d38	30	part001.c	
+00002d5c	FUN_00002d5c	28	part001.c	
+00002d78	FUN_00002d78	12	part001.c	
+00002d88	FUN_00002d88	56	part001.c	Hang while waiting for I2C transaction to complete | i2c_thread.c | osSignalWait() failed in unexpected way
+00002dcc	FUN_00002dcc	32	part001.c	Bad thread id | i2c_thread.c
+00002e38	FUN_00002e38	26	part001.c	
+00002e58	FUN_00002e58	740	part001.c	SyncBoss: v%d.%d.%d | Build Flavor: userdebug | Built on %s at %s | Compiled by %s v%s | Git SHA: %s | nRF Chip: %s | Assertion: %s |     flavor : %s |     file   : %s |     line   : %lu |     message: %s |     pc     : 0x%lx |     lr     : 0x%lx | Reset reason: pin reset | Reset reason: watchdog | Reset reason: soft reset | Reset reason: CPU lockup | Reset reason: GPIO wakeup (prox) | Reset reaso
+000031bc	FUN_000031bc	34	part001.c	
+000031e4	FUN_000031e4	24	part001.c	
+000032ec	FUN_000032ec	178	part001.c	
+000033a4	FUN_000033a4	40	part001.c	Signaling SyncBoss shutdown
+000033d8	FUN_000033d8	68	part001.c	
+0000341c	FUN_0000341c	372	part001.c	Shutting down | SyncBoss transitioning to system off state.  Goodnight! | Assert reporting failed to initialize | main.c
+00003618	FUN_00003618	26	part001.c	
+0000363c	FUN_0000363c	108	part001.c	Unexpected event type %i
+000036b4	FUN_000036b4	64	part001.c	v%d.%d.%d. Built %s %s by %s@%s with %s %s. Git SHA %s\n
+00003714	FUN_00003714	22	part001.c	Function not implemented.\n | Device not initialized.\n
+00003734	FUN_00003734	36	part001.c	Starting RF TX test\n
+00003760	FUN_00003760	30	part001.c	Starting RF RX test\n
+0000384c	FUN_0000384c	90	part001.c	
+000038f4	FUN_000038f4	36	part001.c	Signaling shutdown
+00003920	FUN_00003920	38	part001.c	Signaling AP sleep
+00003950	FUN_00003950	36	part001.c	Signaling AP wake
+000039cc	FUN_000039cc	48	part001.c	Num devices: %i\n
+00003a30	FUN_00003a30	82	part001.c	num_frequencies <= ARRAY_LENGTH(frequencies) | console_commands.c
+00003dd4	FUN_00003dd4	18	part001.c	
+00003de8	FUN_00003de8	8	part001.c	
+00003df0	FUN_00003df0	310	part001.c	host_if_queue | sched | sched_lowpri | console | telemetry | wireless | Failed to create semaphore | threads.c | Failed to create thread: wireless | Failed to create thread: telemetry | Failed to create thread: console | Failed to create thread: sched_lowpri | Failed to create thread: sched | Failed to create thread: host_if_queue | Failed to create thread: i2c | Failed to create thread: spi
+00003fc4	FUN_00003fc4	108	part001.c	threads_start called before threads_init | threads.c
+0000405c	FUN_0000405c	38	part001.c	threads_stop called before threads_init | threads.c
+00004094	FUN_00004094	30	part001.c	
+000040b8	FUN_000040b8	16	part001.c	
+000040cc	FUN_000040cc	50	part001.c	
+000040d8	FUN_000040d8	118	part001.c	Stopping pulsar before whitelist add | Adding device %08lxxxxxxxxx to whitelist | Failed to add device %08lxxxxxxxxx to whitelist with error %i | Re-starting pulsar after whitelist add
+00004164	FUN_00004164	54	part001.c	Device %08lxxxxxxxxx not found in whitelist.  Adding it now (since auto-whitelisting is enabled)
+000041a8	FUN_000041a8	24	part001.c	
+000041c4	FUN_000041c4	10	part001.c	
+000041d4	FUN_000041d4	12	part001.c	
+000041e0	FUN_000041e0	10	part001.c	
+000041ec	FUN_000041ec	26	part001.c	
+00004208	FUN_00004208	12	part001.c	
+00004214	FUN_00004214	26	part001.c	
+00004230	FUN_00004230	34	part001.c	
+00004260	FUN_00004260	34	part001.c	
+00004288	FUN_00004288	12	part001.c	
+00004294	FUN_00004294	50	part001.c	
+000042d0	FUN_000042d0	78	part001.c	invalid context | bsp.c
+00004388	FUN_00004388	66	part001.c	../common/bsp.c
+000043d4	FUN_000043d4	42	part001.c	
+00004408	FUN_00004408	16	part001.c	
+0000441c	FUN_0000441c	64	part001.c	Invalid parameter | nrf52_gpio.c
+0000443c	FUN_0000443c	738	part001.c	../common/bsp.c | AES key not found | bsp.c
+0000476c	FUN_0000476c	24	part001.c	
+00004784	FUN_00004784	18	part001.c	
+00004798	FUN_00004798	14	part001.c	
+000047a8	FUN_000047a8	14	part001.c	
+000047b8	FUN_000047b8	6	part001.c	
+000047c4	FUN_000047c4	4	part001.c	
+000047d0	FUN_000047d0	58	part001.c	Not initialized | bsp_imu.c | IMU_CHANNEL_ALL == channel
+0000481c	FUN_0000481c	130	part001.c	ICM2060X | Initialized IMU with VIMU driver %s | Detected IMU %s (configured range: %d mg, %d dps) | Failed to init IMU
+000048c8	FUN_000048c8	16	part001.c	
+000048e0	FUN_000048e0	172	part001.c	accel && gyro && temperature && localtime | bsp_imu.c | IMU not initialized
+000049a0	FUN_000049a0	36	part001.c	m_vimu | bsp_imu.c
+000049d8	FUN_000049d8	34	part001.c	IMU not initialized | bsp_imu.c
+00004a0c	FUN_00004a0c	6	part001.c	
+00004a18	FUN_00004a18	34	part001.c	IMU Self test not implemented.
+00004a44	FUN_00004a44	8	part001.c	
+00004a50	FUN_00004a50	4	part001.c	
+00004a54	FUN_00004a54	22	part001.c	IMU not initialized | bsp_imu.c
+00004a78	FUN_00004a78	32	part001.c	
+00004aec	FUN_00004aec	146	part001.c	
+00004bfc	FUN_00004bfc	34	part001.c	
+00004c28	FUN_00004c28	34	part001.c	
+00004c54	FUN_00004c54	120	part001.c	Bad parameter | bsp_mag.c
+00004cdc	FUN_00004cdc	16	part001.c	
+00004cf4	FUN_00004cf4	110	part001.c	Detected MAG BMM150 | Assuming MAG LISMDL existence due to IMU LSM6DSL detection | Failed to detect MAG HW
+00004d80	FUN_00004d80	42	part001.c	
+00004db8	FUN_00004db8	36	part001.c	
+00004de4	FUN_00004de4	36	part001.c	
+00004e10	FUN_00004e10	22	part001.c	(unknown)
+00004e30	FUN_00004e30	6	part001.c	
+00004e3c	FUN_00004e3c	54	part001.c	
+00004e7c	FUN_00004e7c	146	part001.c	Detected PROX %s | Prox sensor not detected (normal for pre-EVT headsets) | ../common/bsp_peripherals/bsp_prox.c | Failed to halt proximity sensor on init | bsp_prox.c
+00004f3c	FUN_00004f3c	8	part001.c	
+00004f48	FUN_00004f48	8	part001.c	
+00004f54	FUN_00004f54	46	part001.c	Skipping prox_set_calibration since prox wasn't found
+00004f94	FUN_00004f94	76	part001.c	Setting prox config version to %i | Invalid prox config version specified (%i).  Valid values [1,%i]
+00004ff0	FUN_00004ff0	78	part001.c	Skipping start_prox since prox wasn't found | Invalid prox config selected | bsp_prox.c
+0000505c	FUN_0000505c	34	part001.c	
+00005084	FUN_00005084	56	part001.c	Skipping stop_prox since prox wasn't found
+000050cc	FUN_000050cc	8	part001.c	
+000050d8	FUN_000050d8	128	part001.c	Current prox state: %s.  Configuring for wakeup on %s | Not setting prox wakeup since the prox sensor was not started
+00005170	FUN_00005170	414	part001.c	host_interface_stage_response_packet can only have a single producer | host_interface.c | [rate_lim=%d] TX overflow (type: %i, seq: %i, overflows: %lu) | [rate_lim=%d] Dropped response (type: %i, seq: %i, overflows: %lu) due to TX overflow | data size too big | no data
+0000534c	FUN_0000534c	126	part001.c	%04x: |  %02x
+000053e0	FUN_000053e0	484	part001.c	Bad chunk pointers returned | host_interface.c | [rate_lim=%d] RX overflow | Failed to set SPIS buffers: %d (%p, %p, %u, %p, %u)
+00005608	FUN_00005608	138	part001.c	Wrong num bytes %lu
+000056c0	FUN_000056c0	182	part001.c	init && init->transaction_callback | host_interface.c | NRF SPI init failed. Fatal!
+000057b8	FUN_000057b8	20	part001.c	
+000057d0	FUN_000057d0	20	part001.c	
+000057e8	FUN_000057e8	58	part001.c	Data length provided is too short | host_interface.c
+00005834	FUN_00005834	652	part001.c	%s called.  Data size: %i | pulsar_queue_set_value_lopri | pulsar_set_blocklist | %s called : %hu | %hu | camera_set_ctrl_exp_gain called. %hu/%hu | camera_set_bpp incorrect data_size=%d | camera_set_frame_rate incorrect data_size=%d | camera_set_ctrl_exp incorrect data_size=%d | pulsar_queue_set_value | %s called. on: %hu, off: %hu, cancellation: %hu | prox_set_calibration | Unknown item set requ
+00005858	FUN_00005858	986	part001.c	Bad magic number for spi packet (%lx) | spi_data_buf: | Dropping packet due to bad checksum (%u) | [rate_lim=%d] SPI transaction overflow | ECHO CMD: %s | [rate_lim=%d] Unrecognized command with id of %i | RX data possibly overwritten before we could process it.
+00005e54	FUN_00005e54	216	part001.c	Detected storage version %i and current version is %i.  Updating storage to current version | Persistent storage version is newer than we expected (version %i, expected %i).  This is most likely due to a firmware downgrade | Pulsar whitelist corrupted by firmware downgrade (known issue).  Converting old whitelist to v2 version | storage_manager.c
+00005f48	FUN_00005f48	236	part001.c	sync_trigger.c | Pulse width (%lu) must be greater than 1 | Initial period (%lu) must be greater than pulse width (%lu) | Pulse start CC (%d) and pulse end CC (%d) must not be the same | Num output pins (%hhu) must be 1 or 2
+00006048	FUN_00006048	272	part001.c	Failed to get current translator time: %d | sync_trigger.c | Failed to convert translator time (0x%08lx%08lx) to local time: %d
+00006164	FUN_00006164	46	part001.c	
+00006194	FUN_00006194	46	part001.c	
+000061c4	FUN_000061c4	4	part001.c	
+000061c8	FUN_000061c8	126	part001.c	Failed to get current time: %d | sync_helpers.c
+00006250	FUN_00006250	142	part001.c	Failed to convert translator time (0x%08lx%08lx) to local time: %d | sync_task.c
+000062e8	FUN_000062e8	86	part001.c	Failed to convert local time (%lu) to translator time: %d | sync_task.c
+00006348	FUN_00006348	108	part001.c	init->offset < (int32_t)init->period | sync_task.c | Timer precision must be 1 us, have %lu ticks/us
+000063c4	FUN_000063c4	82	part001.c	Period (%lu) must not be 0 | sync_task.c | Period (%lu) must be greater than abs(offset) (%ld)
+00006424	FUN_00006424	42	part001.c	
+00006450	FUN_00006450	34	part001.c	
+00006474	vector_16	110	part001.c	
+000064f0	FUN_000064f0	12	part001.c	
+00006500	FUN_00006500	14	part001.c	
+00006514	FUN_00006514	26	part001.c	
+00006538	FUN_00006538	654	part001.c	
+00006810	FUN_00006810	68	part001.c	
+00006858	FUN_00006858	110	part001.c	
+000068d4	FUN_000068d4	14	part001.c	
+000068e8	FUN_000068e8	174	part001.c	
+0000699c	FUN_0000699c	62	part001.c	
+000069e4	FUN_000069e4	32	part001.c	
+00006a08	FUN_00006a08	32	part001.c	
+00006a2c	FUN_00006a2c	22	part001.c	
+00006a48	FUN_00006a48	244	part001.c	
+00006b40	FUN_00006b40	186	part001.c	
+00006c04	FUN_00006c04	90	part001.c	
+00006c68	FUN_00006c68	104	part001.c	
+00006cd8	FUN_00006cd8	24	part001.c	
+00006cf4	vector_22	380	part001.c	
+00006e8c	FUN_00006e8c	16	part001.c	
+00006ea0	FUN_00006ea0	94	part001.c	
+00006f08	FUN_00006f08	48	part001.c	
+00006f40	FUN_00006f40	70	part001.c	
+00006f8c	FUN_00006f8c	40	part001.c	
+00006fbc	FUN_00006fbc	32	part001.c	
+00006fe4	FUN_00006fe4	32	part001.c	
+0000700c	FUN_0000700c	286	part001.c	
+00007130	FUN_00007130	298	part001.c	
+00007260	FUN_00007260	32	part001.c	
+00007280	vector_19	62	part001.c	
+000072cc	FUN_000072cc	30	part001.c	
+000072ec	FUN_000072ec	118	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/3rdparty/sdk/nordic/12//drivers_nrf/spi_slave/nrf_drv_spis.c
+00007368	FUN_00007368	378	part001.c	
+000074e8	FUN_000074e8	54	part001.c	
+00007524	vector_51	130	part001.c	
+000075b0	FUN_000075b0	834	part001.c	
+00007900	FUN_00007900	28	part001.c	
+00007920	FUN_00007920	378	part001.c	
+00007aa4	FUN_00007aa4	336	part001.c	
+00007bf8	vector_20	382	part001.c	
+00007dd0	FUN_00007dd0	196	part001.c	
+00007e98	FUN_00007e98	24	part001.c	
+00007eb4	FUN_00007eb4	8	part001.c	
+00007ebc	FUN_00007ebc	46	part001.c	
+00007efc	vector_42	92	part001.c	
+00007f10	vector_43	14	part001.c	
+00007ffc	FUN_00007ffc	188	part001.c	
+000080d8	FUN_000080d8	52	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/3rdparty/sdk/nordic/12//libraries/uart/app_uart_fifo.c
+00008120	FUN_00008120	54	part001.c	
+00008164	FUN_00008164	420	part001.c	pulsar_tl_host.c
+00008314	FUN_00008314	334	part001.c	
+00008468	FUN_00008468	18	part001.c	
+00008480	FUN_00008480	556	part001.c	
+000086b0	FUN_000086b0	72	part001.c	
+000086fc	vector_18	728	part001.c	
+000089e0	FUN_000089e0	30	part001.c	
+00008a00	FUN_00008a00	46	part001.c	
+00008a30	FUN_00008a30	42	part001.c	
+00008a5c	FUN_00008a5c	26	part001.c	
+00008a78	FUN_00008a78	18	part001.c	
+00008a8c	vector_29	82	part001.c	
+00008af0	FUN_00008af0	48	part001.c	
+00008b24	FUN_00008b24	64	part001.c	
+00008b68	FUN_00008b68	28	part001.c	
+00008b84	FUN_00008b84	70	part001.c	
+00008bd0	vector_03	38	part001.c	
+00008c04	FUN_00008c04	18	part001.c	
+00008c30	FUN_00008c30	58	part001.c	
+00008c74	FUN_00008c74	48	part001.c	
+00008cac	FUN_00008cac	10	part001.c	
+00008cbc	FUN_00008cbc	110	part001.c	
+00008d3c	FUN_00008d3c	164	part001.c	
+00008df0	FUN_00008df0	362	part001.c	
+00008f74	FUN_00008f74	166	part001.c	
+00009050	FUN_00009050	122	part001.c	
+000090dc	FUN_000090dc	78	part001.c	
+0000912c	FUN_0000912c	40	part001.c	
+00009154	FUN_00009154	14	part001.c	
+00009168	FUN_00009168	88	part001.c	
+000091c4	FUN_000091c4	114	part001.c	
+00009244	FUN_00009244	40	part001.c	
+00009270	FUN_00009270	58	part001.c	
+000092b0	FUN_000092b0	38	part001.c	
+000092d8	FUN_000092d8	64	part001.c	
+0000931c	FUN_0000931c	44	part001.c	
+00009348	FUN_00009348	154	part001.c	
+000093ec	FUN_000093ec	20	part001.c	
+00009400	FUN_00009400	34	part001.c	
+00009424	FUN_00009424	28	part001.c	
+00009440	FUN_00009440	70	part001.c	
+00009488	FUN_00009488	66	part001.c	
+000094cc	FUN_000094cc	24	part001.c	
+000094f0	FUN_000094f0	118	part001.c	
+00009568	FUN_00009568	42	part001.c	
+000095a8	FUN_000095a8	2	part001.c	
+000095ac	FUN_000095ac	50	part001.c	
+000095ec	FUN_000095ec	28	part001.c	
+00009610	FUN_00009610	88	part001.c	
+00009668	FUN_00009668	26	part001.c	
+00009684	FUN_00009684	40	part001.c	
+000096ac	FUN_000096ac	22	part001.c	
+000096c4	FUN_000096c4	162	part001.c	
+0000981c	FUN_0000981c	8	part001.c	
+00009824	FUN_00009824	14	part001.c	
+00009834	FUN_00009834	80	part001.c	
+00009884	FUN_00009884	228	part001.c	
+00009a08	FUN_00009a08	30	part001.c	
+00009a2c	FUN_00009a2c	74	part001.c	
+00009a94	FUN_00009a94	64	part001.c	
+00009af8	FUN_00009af8	80	part001.c	
+00009b4c	FUN_00009b4c	38	part001.c	
+00009b78	FUN_00009b78	28	part001.c	
+00009b94	FUN_00009b94	64	part001.c	
+00009bdc	FUN_00009bdc	118	part001.c	
+00009c5c	FUN_00009c5c	118	part001.c	
+00009ce0	FUN_00009ce0	18	part001.c	
+00009d8c	FUN_00009d8c	50	part001.c	
+00009dc8	FUN_00009dc8	20	part001.c	
+00009de0	FUN_00009de0	20	part001.c	
+00009df8	FUN_00009df8	22	part001.c	
+00009e40	FUN_00009e40	20	part001.c	
+00009e70	FUN_00009e70	90	part001.c	
+00009ffc	FUN_00009ffc	64	part001.c	
+0000a018	FUN_0000a018	38	part001.c	
+0000a0f8	FUN_0000a0f8	66	part001.c	
+0000a144	FUN_0000a144	20	part001.c	
+0000a15c	FUN_0000a15c	20	part001.c	
+0000a174	FUN_0000a174	20	part001.c	
+0000a268	FUN_0000a268	92	part001.c	
+0000a2a4	FUN_0000a2a4	22	part001.c	
+0000a2c0	FUN_0000a2c0	24	part001.c	
+0000a2dc	FUN_0000a2dc	40	part001.c	
+0000a380	FUN_0000a380	124	part001.c	
+0000a4c0	FUN_0000a4c0	62	part001.c	
+0000a52c	FUN_0000a52c	38	part001.c	
+0000a558	FUN_0000a558	44	part001.c	
+0000a6c8	FUN_0000a6c8	134	part001.c	
+0000a704	FUN_0000a704	134	part001.c	
+0000a720	FUN_0000a720	134	part001.c	
+0000a73c	FUN_0000a73c	58	part001.c	
+0000a750	FUN_0000a750	34	part001.c	
+0000a774	FUN_0000a774	16	part001.c	
+0000a784	FUN_0000a784	212	part001.c	
+0000a9dc	FUN_0000a9dc	12	part001.c	
+0000aa58	FUN_0000aa58	16	part001.c	
+0000aa68	FUN_0000aa68	46	part001.c	
+0000aa9c	FUN_0000aa9c	46	part001.c	TIMER
+0000aae0	FUN_0000aae0	6	part001.c	
+0000aaf0	FUN_0000aaf0	10	part001.c	
+0000ab00	FUN_0000ab00	62	part001.c	
+0000aba8	FUN_0000aba8	104	part001.c	
+0000abc8	FUN_0000abc8	24	part001.c	
+0000abe8	FUN_0000abe8	48	part001.c	
+0000ac1c	FUN_0000ac1c	32	part001.c	
+0000ac4c	FUN_0000ac4c	64	part001.c	%s (%s thread @ 0x%x) | rtx_error_handler.c
+0000aca4	FUN_0000aca4	6	part001.c	
+0000acb0	FUN_0000acb0	16	part001.c	OS_ERROR_NONE
+0000acc8	FUN_0000acc8	6	part001.c	
+0000acd4	FUN_0000acd4	134	part001.c	 Thread Name | Current State   | Max Stack Usage\n | -----------------------------------------------------\n | %5d words (of %d) | %-11s | %-15s
+0000ad8c	FUN_0000ad8c	132	part001.c	Invalid UHAL LF Clock source | nrf52_clock.c | LFCLK was requested before init
+0000ae28	FUN_0000ae28	68	part001.c	invalid clock | nrf52_clock.c
+0000ae78	FUN_0000ae78	124	part001.c	invalid clock | nrf52_clock.c
+0000af04	FUN_0000af04	100	part001.c	invalid clock | nrf52_clock.c | Invalid UHAL LF Clock source
+0000af78	FUN_0000af78	140	part001.c	
+0000b00c	FUN_0000b00c	132	part001.c	
+0000b098	FUN_0000b098	66	part001.c	
+0000b1a4	FUN_0000b1a4	152	part001.c	Flash page erase check must be page-aligned | nrf52_flash.c | Must be valid flash address
+0000b2b4	FUN_0000b2b4	110	part001.c	
+0000b2c8	FUN_0000b2c8	222	part001.c	
+0000b2e8	FUN_0000b2e8	32	part001.c	Invalid parameter | nrf52_gpio.c
+0000b310	FUN_0000b310	32	part001.c	Invalid parameter | nrf52_gpio.c
+0000b338	FUN_0000b338	32	part001.c	Invalid parameter | nrf52_gpio.c
+0000b390	FUN_0000b390	36	part001.c	Invalid parameter | nrf52_gpio.c
+0000b3c0	FUN_0000b3c0	34	part001.c	Invalid parameter | nrf52_gpio.c
+0000b3ec	FUN_0000b3ec	32	part001.c	Invalid parameter | nrf52_gpio.c
+0000b414	FUN_0000b414	46	part001.c	Invalid parameter | nrf52_gpio_evt.c
+0000b568	FUN_0000b568	74	part001.c	Invalid HW timer or timer not enabled in the config | nrf52_hw_timer.c | time overflows ticks | Timer not initialized
+0000b5cc	FUN_0000b5cc	56	part001.c	Invalid HW timer or timer not enabled in the config | nrf52_hw_timer.c | Timer not initialized
+0000b618	FUN_0000b618	194	part001.c	Invalid HW timer or timer not enabled in the config | nrf52_hw_timer.c | Failed to initialize timer | Invalid bit width | Invalid frequency | Timer already initialized | Invalid parameters
+0000b710	FUN_0000b710	88	part001.c	Invalid HW timer or timer not enabled in the config | nrf52_hw_timer.c | Timer not initialized
+0000b77c	FUN_0000b77c	168	part001.c	Unconfigured | nrf52_hw_timer.c | Unimplemented
+0000b83c	FUN_0000b83c	148	part001.c	
+0000b8c8	FUN_0000b8c8	16	part001.c	
+0000b8dc	FUN_0000b8dc	16	part001.c	
+0000b8f0	FUN_0000b8f0	272	part001.c	Failed to init gpiote | nrf52_hw_timer.c | CC already configured | PPI ch assign fail | PPI alloc fail | GPIOTE in init fail
+0000ba2c	FUN_0000ba2c	234	part001.c	Failed to init gpiote | nrf52_hw_timer.c | CC already configured | PPI ch assign fail | PPI alloc fail
+0000bb38	FUN_0000bb38	148	part001.c	CC not configured yet | nrf52_hw_timer.c | PPI fork assign fail | too many output pins
+0000bbe4	FUN_0000bbe4	58	part001.c	CC already configured | nrf52_hw_timer.c
+0000bc2c	FUN_0000bc2c	150	part001.c	
+0000bd00	FUN_0000bd00	198	part001.c	Invalid event | nrf52_i2c_controller.c | Bad chain ptr | Invalid chain type
+0000bde0	FUN_0000bde0	78	part001.c	
+0000be38	FUN_0000be38	64	part001.c	
+0000be80	FUN_0000be80	76	part001.c	Invalid I2CC | nrf52_i2c_controller.c | Invalid parameters | nRF only supports writing at most 255 bytes at a time
+0000bee0	FUN_0000bee0	326	part001.c	Invalid lock | nrf52_i2c_controller.c | Invalid I2CC | Failed to initialize I2CC | Invalid parameters
+0000c058	FUN_0000c058	166	part001.c	Invalid parameters | nrf52_i2c_controller.c | Invalid I2CC
+0000c114	FUN_0000c114	184	part001.c	Too much data for chain entry | nrf52_i2c_controller.c | Too many i2c transactions in chain | Bad transaction pointer
+0000c1e0	FUN_0000c1e0	112	part001.c	Invalid I2CC | nrf52_i2c_controller.c | Invalid parameters
+0000c264	FUN_0000c264	142	part001.c	Invalid parameters | nrf52_i2c_controller.c | Invalid I2CC
+0000c308	FUN_0000c308	154	part001.c	Invalid I2CC | nrf52_i2c_controller.c | Invalid parameters | Too long
+0000c3bc	FUN_0000c3bc	86	part001.c	
+0000c440	FUN_0000c440	144	part001.c	
+0000c4d0	FUN_0000c4d0	350	part001.c	
+0000c644	FUN_0000c644	56	part001.c	
+0000c7c4	FUN_0000c7c4	44	part001.c	
+0000c7fc	FUN_0000c7fc	66	part001.c	
+0000c84c	FUN_0000c84c	76	part001.c	
+0000c8a4	FUN_0000c8a4	10	part001.c	
+0000c8b4	FUN_0000c8b4	40	part001.c	
+0000c928	vector_36	20	part001.c	
+0000c944	vector_37	20	part001.c	
+0000c960	vector_38	20	part001.c	
+0000c97c	vector_39	20	part001.c	
+0000c998	vector_40	20	part001.c	
+0000c9b4	vector_41	20	part001.c	
+0000c9d0	FUN_0000c9d0	38	part001.c	
+0000ca00	FUN_0000ca00	10	part001.c	
+0000ca0c	FUN_0000ca0c	6	part001.c	
+0000ca14	FUN_0000ca14	6	part001.c	
+0000ca1c	FUN_0000ca1c	12	part001.c	
+0000ca28	FUN_0000ca28	12	part001.c	
+0000ca38	FUN_0000ca38	6	part001.c	
+0000ca40	FUN_0000ca40	10	part001.c	
+0000ca4c	FUN_0000ca4c	14	part001.c	
+0000ca60	FUN_0000ca60	98	part001.c	Unsupported SPI controller frequencey
+0000cae8	FUN_0000cae8	326	part001.c	Unsupported SPI controller polarity | Lock is not supported with this NRF SDK version | Invalid SPI instance | Invalid base SPI instance
+0000cc60	FUN_0000cc60	32	part001.c	Invalid SPI instance
+0000cc8c	FUN_0000cc8c	312	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/uhal//peripherals/nrf52/nrf52_spi_controller.c | Base SPI instance not initialized | Invalid base SPI instance | Invalid SPI instance | Uninitialized SPI transaction chain
+0000cde8	FUN_0000cde8	44	part001.c	
+0000ce14	FUN_0000ce14	52	part001.c	
+0000ce48	FUN_0000ce48	52	part001.c	
+0000ce7c	FUN_0000ce7c	126	part001.c	Invalid shared SPI | Base SPI instance for shared bus must not use a chip select. | Base SPI instance not initialized | Invalid base SPI instance
+0000cf18	FUN_0000cf18	8	part001.c	
+0000cf24	FUN_0000cf24	64	part001.c	
+0000cfac	FUN_0000cfac	56	part001.c	((len == 0) || (response != NULL)) && (len <= sizeof(m_instance.response.payload)) | pulsar_host.c
+0000cff4	FUN_0000cff4	162	part001.c	init->notification_handler | pulsar_host.c | init->connection_request_handler | init->connection_change_handler
+0000d0bc	FUN_0000d0bc	14	part001.c	
+0000d0d0	FUN_0000d0d0	30	part001.c	
+0000d0f4	FUN_0000d0f4	54	part001.c	
+0000d130	FUN_0000d130	54	part001.c	
+0000d16c	FUN_0000d16c	16	part001.c	
+0000d190	FUN_0000d190	144	part001.c	*pkts_missed >= consecutive_misses | pulsar_host.c | *pkts_missed >= slot_frames_slept
+0000d238	FUN_0000d238	28	part001.c	
+0000d258	FUN_0000d258	76	part001.c	len <= TL_HOST_MAX_PAYLOAD_LEN | pulsar_tl_host.c | data || (len == 0)
+0000d398	FUN_0000d398	266	part001.c	h: %u_%u_%u_%u_%u_%u, t: %u_%u_%u_%u_%u_%u | pulsar_tl_host.c
+0000d4b8	FUN_0000d4b8	222	part001.c	init->notification_handler | pulsar_tl_host.c | init->tx_complete_handler | init->tx_timeout_handler | init->connection_request_handler | init->connection_change_handler
+0000d5c4	FUN_0000d5c4	34	part001.c	
+0000d5ec	FUN_0000d5ec	76	part001.c	
+0000d644	FUN_0000d644	76	part001.c	
+0000d69c	FUN_0000d69c	8	part001.c	
+0000d6a4	FUN_0000d6a4	22	part001.c	
+0000d6bc	FUN_0000d6bc	4	part001.c	
+0000d6c0	FUN_0000d6c0	12	part001.c	
+0000d6cc	FUN_0000d6cc	20	part001.c	
+0000d6e0	FUN_0000d6e0	42	part001.c	
+0000d718	FUN_0000d718	6	part001.c	
+0000d724	FUN_0000d724	36	part001.c	pulsar_worker.c
+0000d758	FUN_0000d758	20	part001.c	
+0000d770	FUN_0000d770	70	part001.c	
+0000d7b8	FUN_0000d7b8	54	part001.c	
+0000d7f0	FUN_0000d7f0	168	part001.c	
+0000d89c	FUN_0000d89c	128	part001.c	
+0000d91c	FUN_0000d91c	130	part001.c	
+0000d9a4	FUN_0000d9a4	22	part001.c	
+0000d9cc	FUN_0000d9cc	142	part001.c	
+0000da60	FUN_0000da60	4	part001.c	
+0000da64	FUN_0000da64	22	part001.c	slot < (PULSAR_NUM_DEVICE_SLOTS + PULSAR_NUM_AUXILIARY_DEVICE_SLOTS) | pulsar_ll_common.c
+0000da88	FUN_0000da88	36	part001.c	timestamp < (1ULL << LL_BITS_IN_BEACON_TIMESTAMP) | pulsar_ll_common.c
+0000dab4	FUN_0000dab4	12	part001.c	logical_channel < PULSAR_NUM_CHANNELS | pulsar_ll_channels.c
+0000dac8	FUN_0000dac8	62	part001.c	
+0000db0c	FUN_0000db0c	18	part001.c	
+0000db24	FUN_0000db24	78	part001.c	
+0000db78	FUN_0000db78	10	part001.c	
+0000db84	FUN_0000db84	140	part001.c	
+0000dc10	FUN_0000dc10	62	part001.c	
+0000dc7c	FUN_0000dc7c	120	part001.c	
+0000dd04	FUN_0000dd04	40	part001.c	
+0000dd38	FUN_0000dd38	184	part001.c	0 == clock_release(NRF52_CLOCK_OSC_HFXTAL) | pulsar_phy.c
+0000de1c	FUN_0000de1c	10	part001.c	
+0000de2c	FUN_0000de2c	22	part001.c	
+0000de48	FUN_0000de48	12	part001.c	
+0000de58	FUN_0000de58	22	part001.c	
+0000de78	FUN_0000de78	128	part001.c	num <= MAX_RX_ADDRESSES | pulsar_phy.c
+0000df34	FUN_0000df34	26	part001.c	offset <= MAX_FREQUENCY_OFFSET | pulsar_phy.c
+0000df5c	FUN_0000df5c	36	part001.c	
+0000df88	FUN_0000df88	620	part001.c	PA RX and PA TX cannot be the same GPIO | pulsar_phy.c | Please pass in valid tx power on init | init->evt_handler | Invalid TX power | 0 == clock_request(NRF52_CLOCK_OSC_HFXTAL)
+0000e264	FUN_0000e264	8	part001.c	
+0000e270	FUN_0000e270	12	part001.c	
+0000e280	FUN_0000e280	12	part001.c	
+0000e290	FUN_0000e290	82	part001.c	
+0000e2f0	FUN_0000e2f0	122	part001.c	
+0000e388	FUN_0000e388	16	part001.c	
+0000e39c	FUN_0000e39c	234	part001.c	offset <= MAX_FREQUENCY_OFFSET | pulsar_phy.c
+0000e4d0	FUN_0000e4d0	8	part001.c	
+0000e4dc	FUN_0000e4dc	8	part001.c	
+0000e4e8	FUN_0000e4e8	10	part001.c	
+0000e4f8	FUN_0000e4f8	12	part001.c	
+0000e508	FUN_0000e508	42	part001.c	
+0000e540	FUN_0000e540	22	part001.c	
+0000e55c	vector_17	160	part001.c	
+0000e610	FUN_0000e610	92	part001.c	
+0000e67c	FUN_0000e67c	76	part001.c	m_sync_timer_initialized | pulsar_sync_timer.c
+0000e6f0	FUN_0000e6f0	50	part001.c	m_sync_timer_initialized | pulsar_sync_timer.c
+0000e73c	FUN_0000e73c	30	part001.c	
+0000e764	FUN_0000e764	34	part001.c	
+0000e794	FUN_0000e794	18	part001.c	
+0000e7b4	FUN_0000e7b4	18	part001.c	
+0000e7d4	vector_25	46	part001.c	
+0000e80c	FUN_0000e80c	48	part001.c	translator | time_translator.c
+0000e844	FUN_0000e844	44	part001.c	translator | time_translator.c
+0000e894	FUN_0000e894	262	part001.c	translator | time_translator.c
+0000e9a8	FUN_0000e9a8	44	part001.c	translator | time_translator.c
+0000e9dc	FUN_0000e9dc	258	part001.c	translator | time_translator.c
+0000eaec	FUN_0000eaec	12	part001.c	pktctr < (1ULL << PULSAR_CRYPTO_BITS_IN_PKTCTR) | pulsar_crypto.c
+0000eb00	FUN_0000eb00	22	part001.c	
+0000eb1c	FUN_0000eb1c	98	part001.c	!g_crypto_init | pulsar_crypto.c
+0000eba4	FUN_0000eba4	38	part001.c	
+0000ebdc	FUN_0000ebdc	12	part001.c	
+0000ebec	FUN_0000ebec	128	part001.c	Please provide handler ahead of calling this function | pulsar_crypto.c
+0000ec88	FUN_0000ec88	6	part001.c	
+0000ec94	vector_31	26	part001.c	
+0000ecb8	FUN_0000ecb8	42	part001.c	Unexpected translator error: %d | pulsar_time.c
+0000ed58	FUN_0000ed58	48	part001.c	
+0000edf8	FUN_0000edf8	66	part001.c	
+0000ee50	FUN_0000ee50	50	part001.c	translator | time_translator.c
+0000ee80	FUN_0000ee80	80	part001.c	
+0000eeb8	FUN_0000eeb8	62	part001.c	
+0000ef08	FUN_0000ef08	46	part001.c	
+0000ef60	FUN_0000ef60	520	part001.c	Unknown connection response | pulsar_cl_host.c
+0000f188	FUN_0000f188	198	part001.c	tx_beacon.len <= CL_HOST_MAX_PAYLOAD_LEN | pulsar_cl_host.c
+0000f264	FUN_0000f264	114	part001.c	metadata | pulsar_cl_host.c
+0000f2ec	FUN_0000f2ec	166	part001.c	init->prepare_beacon_handler | pulsar_cl_host.c | init->connection_request_handler | init->connection_change_handler | init->packet_rx_handler
+0000f3bc	FUN_0000f3bc	68	part001.c	
+0000f3e4	FUN_0000f3e4	42	part001.c	
+0000f3f8	FUN_0000f3f8	26	part001.c	
+0000f418	FUN_0000f418	148	part001.c	Invalid endpoint | endpoint_allocator.c | allocator->num_associated_slots[ep_to_index(i)] >= 1
+0000f428	FUN_0000f428	22	part001.c	
+0000f444	FUN_0000f444	12	part001.c	Invalid endpoint | endpoint_allocator.c
+0000f458	FUN_0000f458	26	part001.c	
+0000f490	FUN_0000f490	356	part001.c	
+0000f5f4	FUN_0000f5f4	64	part001.c	
+0000f634	FUN_0000f634	42	part001.c	
+0000f660	FUN_0000f660	88	part001.c	
+0000f750	FUN_0000f750	12	part001.c	
+0000f75c	FUN_0000f75c	48	part001.c	endpoint >= TRANSPORT_ENDPOINT_START | connection_tracker.c | endpoint < TRANSPORT_ENDPOINT_END
+0000f798	FUN_0000f798	50	part001.c	endpoint >= TRANSPORT_ENDPOINT_START | connection_tracker.c | endpoint < TRANSPORT_ENDPOINT_END
+0000f7d8	FUN_0000f7d8	46	part001.c	
+0000f808	FUN_0000f808	10	part001.c	
+0000f870	FUN_0000f870	82	part001.c	Free queue full after dispatch | pulsar_ll_host.c
+0000f8de	FUN_0000f8de	42	part001.c	No encrypted packet in queue | pulsar_ll_host.c
+0000f91c	FUN_0000f91c	380	part001.c	slot < PULSAR_NUM_DEVICE_SLOTS_TOTAL | pulsar_ll_host.c | Unable to get free packet for decryption | Free queue full | Decrypted packet queue full | Free packet queue full
+0000fad0	FUN_0000fad0	34	part001.c	Pulsar data set after lock period (%lu:%lu) | pulsar_ll_host.c
+0000fdec	FUN_0000fdec	388	part001.c	Beacon length too large: %d | pulsar_ll_host.c | Invalid timestamp %08lx%08lx; translator status: %i
+0000ff94	FUN_0000ff94	76	part001.c	Queue shouldn't be full | pulsar_ll_host.c
+000100f0	FUN_000100f0	234	part001.c	pulsar.ll.host | pulsar.ll.crypto | init->prepare_beacon_handler | pulsar_ll_host.c | init->mark_rx_mask | init->packet_rx_handler
+0001024c	FUN_0001024c	92	part001.c	
+00010284	FUN_00010284	68	part001.c	pulsar_ll_host.c
+000102d4	FUN_000102d4	8	part001.c	
+000102dc	FUN_000102dc	88	part001.c	
+00010338	FUN_00010338	20	part001.c	
+00010354	FUN_00010354	84	part001.c	slot < PULSAR_NUM_DEVICE_SLOTS_TOTAL | pulsar_ll_host.c
+000103b4	FUN_000103b4	4	part001.c	
+000103c4	FUN_000103c4	32	part001.c	slot < PULSAR_NUM_DEVICE_SLOTS_TOTAL | pulsar_ll_host.c
+000103f0	FUN_000103f0	54	part001.c	
+00010428	FUN_00010428	44	part001.c	
+00010504	FUN_00010504	64	part001.c	pulsar_device_performance.c
+0001054c	FUN_0001054c	70	part001.c	
+00010594	FUN_00010594	6	part001.c	
+000105a0	FUN_000105a0	6	part001.c	
+000105ac	FUN_000105ac	50	part001.c	
+000105e0	FUN_000105e0	328	part001.c	
+00010744	FUN_00010744	28	part001.c	
+00010760	FUN_00010760	24	part001.c	
+00010bc8	FUN_00010bc8	108	part001.c	pkt_id < PULSAR_DM_PKT_ID_MAX | pulsar_dm_host.c
+00010c44	FUN_00010c44	42	part001.c	
+00010df8	FUN_00010df8	96	part001.c	pulsar.dm.host | init->connection_change_handler | pulsar_dm_host.c | init->push_received_handler | init->tx_complete_handler
+00010e74	FUN_00010e74	10	part001.c	
+00010e84	FUN_00010e84	10	part001.c	
+00010e94	FUN_00010e94	80	part001.c	ssm_in_state(&m_instance.sm, sh_scanning) | pulsar_dm_host.c
+00010f18	FUN_00010f18	30	part001.c	
+00010f44	FUN_00010f44	98	part001.c	cmd_len <= PULSAR_DM_PKT_MAXLEN | pulsar_dm_host.c
+00010fbc	FUN_00010fbc	98	part001.c	cmd_len <= PULSAR_DM_PKT_MAXLEN | pulsar_dm_host.c
+0001107c	FUN_0001107c	94	part001.c	frequency >= PULSAR_TEST_MIN_FREQUENCY | pulsar_tm.c | frequency <= PULSAR_TEST_MAX_FREQUENCY
+00011294	FUN_00011294	28	part001.c	pulsar.tm
+000112c0	FUN_000112c0	102	part001.c	pulsar_tm.c
+00011340	FUN_00011340	74	part001.c	pulsar_tm.c
+000113a0	FUN_000113a0	46	part001.c	
+000113e0	FUN_000113e0	36	part001.c	!pulsar_tm_is_in_test() | pulsar_tm.c
+0001141c	FUN_0001141c	92	part001.c	 irqs =  |  crc_errors =  |  last_timestamp =  |  last_rx_pkt_len = 
+00011494	FUN_00011494	728	part001.c	 beacons_sent =  |  packets_sent =  |  packets_received =  |  corrupt_rx =  |  invalid_mics =  |  invalid_lens =  |  crc_fails =  |  rx_packets_dropped =  |  rx_packets_disappeared =  |  early_rx_time =  |  late_rx_time =  |  mismatched_slots =  |  slot_hits = [ |  slot_visits = [ |  slot_rssis = [ |  consecutive_misses = [ |  slot_frames_slept = [ |  hit_last_frame = [ |  hit_mask = [ |  samples_
+00011800	FUN_00011800	152	part001.c	 beacons_tx =  |  packets_rx =  |  connections_made =  |  connections_lost =  |  connections_accepted =  |  connections_rejected =  |  connection_request_responses = 
+000118c0	FUN_000118c0	292	part001.c	 beacons_tx =  |  idle_beacons =  |  broadcasts =  |  unicasts =  |  notifications =  |  packets_rx =  |  tx_timeouts =  |  tx_completes =  |  broadcast_cmds =  |  unicast_write_cmds =  |  unicast_read_cmds =  |  connections_made =  |  connections_lost =  |  connection_request_responses = 
+00011a58	FUN_00011a58	44	part001.c	
+00011a84	FUN_00011a84	54	part001.c	
+00011abc	FUN_00011abc	78	part001.c	
+00011b0c	FUN_00011b0c	6	part001.c	
+00011b14	FUN_00011b14	10	part001.c	
+00011b20	FUN_00011b20	14	part001.c	
+00011b30	FUN_00011b30	70	part001.c	
+00011b78	FUN_00011b78	56	part001.c	
+00011bb0	FUN_00011bb0	20	part001.c	
+00011bc4	FUN_00011bc4	12	part001.c	
+00011bd0	FUN_00011bd0	68	part001.c	simple_state_machine.c | instance->initialized
+00011c20	FUN_00011c20	38	part001.c	simple_state_machine.c
+00011c50	FUN_00011c50	20	part001.c	
+00011c64	FUN_00011c64	12	part001.c	
+00011c70	FUN_00011c70	4	part001.c	
+00011c74	FUN_00011c74	60	part001.c	simple_state_machine.c | instance != child
+00011cc0	FUN_00011cc0	316	part001.c	Got a TX timeout event when no requests were outstanding | Got a TX completion event when no requests were outstanding | [rate_lim=%d] TX timeout for register: %d | TX timeout for register: %d
+00011e1c	FUN_00011e1c	70	part001.c	Pulsar device %s %08lxxxxxxxxx (type: %lx, connection id: 0x%lx) | disconnected | connected
+00011e78	FUN_00011e78	68	part001.c	
+00011ec0	FUN_00011ec0	74	part001.c	
+00011f0c	FUN_00011f0c	68	part001.c	
+00011f50	FUN_00011f50	96	part001.c	Got a TX completion event when no requests were outstanding | m_req_context.read_val->data != NULL | wireless_host.c
+00011fc4	FUN_00011fc4	56	part001.c	
+00012004	FUN_00012004	84	part001.c	(len == 0) || (payload != NULL) | wireless_host.c
+000120e8	FUN_000120e8	42	part001.c	Attempted to schedule next pulsar transaction in non-idle mode | wireless_host.c
+00012124	FUN_00012124	70	part001.c	Bad mode | wireless_host.c
+0001217c	FUN_0001217c	188	part001.c	Pulsar wireless address: %08lx | pulsar_time_init( true) == PULSAR_TIME_SUCCESS | wireless_host.c
+00012274	FUN_00012274	84	part001.c	
+00012284	FUN_00012284	38	part001.c	Invalid TX power setting
+000122b4	FUN_000122b4	20	part001.c	
+000122c8	FUN_000122c8	208	part001.c	Device connection state changed while querying.  Trying again | Dropping %u out of %u device metadata because caller only provided space for %u.
+000123ac	FUN_000123ac	38	part001.c	
+000123e0	FUN_000123e0	20	part001.c	
+000123f8	FUN_000123f8	40	part001.c	
+00012440	FUN_00012440	268	part001.c	[rate_lim=%d] Failed to queue pulsar packet. Sequence number: %i | Payload too large: %u vs. %u max | wireless_host.c
+00012568	FUN_00012568	138	part001.c	[rate_lim=%d] Failed to queue lopri pulsar packet.
+00012604	FUN_00012604	892	part001.c	Reading reg %i in mode %i, seq: %i | Failed to get or set pulsar value for reg %u with error %i | [rate_lim=%d] Wireless request attempted when not in pending state | Register write failed (%d) | Register read failed (%d) | [rate_lim=%d] Failed to get or set pulsar value for reg %u with error %i | Writing reg %i in mode %i, data len: %i, seq: %i | [rate_lim=%d] Cannot perform write with wireless d
+00012a5c	FUN_00012a5c	6	part001.c	
+00012a68	FUN_00012a68	126	part001.c	frequencies && num_frequencies | wireless_host.c
+00012af4	FUN_00012af4	16	part001.c	
+00012b04	FUN_00012b04	58	part001.c	Cannot dmm connect when not in dm mode
+00012b50	FUN_00012b50	136	part001.c	Established dm connection to device | Failed to dm connect to device, timeout | Cannot dmm connect when not in dm mode
+00012c04	FUN_00012c04	76	part001.c	Adding pulsar device %08lxxxxxxxxx to whitelist | Failed to add device to whitelist with status %i
+00012cd8	FUN_00012cd8	126	part001.c	Failed to remove device from whitelist with status %i | Wireless started before idle | wireless_host.c | Bad mode
+00012d74	FUN_00012d74	14	part001.c	
+00012d88	FUN_00012d88	14	part001.c	
+00012d9c	FUN_00012d9c	124	part001.c	Invalid parameter passed to RF TX test | Already performing a test- test could not be started | Cannot perform operation when not in test mode
+00012e2c	FUN_00012e2c	120	part001.c	Invalid parameter passed to RF RX test | Already performing a test- test could not be started | Cannot perform operation when not in test mode
+00012ebc	FUN_00012ebc	28	part001.c	
+00012ee0	FUN_00012ee0	16	part001.c	
+00012ef8	FUN_00012ef8	28	part001.c	
+00012f14	FUN_00012f14	6	part001.c	
+00012f20	FUN_00012f20	46	part001.c	Pulsar device auto-whitelisting %s | disabled | enabled
+00012f64	FUN_00012f64	250	part001.c	Failed to commit new whitelist | Device %08lxxxxxxxxx already in whitelist | Cannot add to pulsar whitelist since it's already full
+00013070	FUN_00013070	306	part001.c	Pulsar device %08lxxxxxxxxx not found in whitelist, remove is a no-op | Failed to commit new whitelist
+000131b0	FUN_000131b0	94	part001.c	
+00013214	FUN_00013214	140	part001.c	Whitelist contains %i items (max is %i now).  Only converting the most recent entries
+00013324	FUN_00013324	150	part001.c	Failed to add to host if mail queue with error %i | Failed to queue packet of type %i (mailbox %i) | Data size too large, packet_type = %u, len = %u | host_interface_queue.c
+000133d4	FUN_000133d4	10	part001.c	
+000133e0	FUN_000133e0	80	part001.c	Unexpected event type %i
+0001343c	FUN_0001343c	42	part001.c	m_data_ready_handler | icm2060x_imu.c
+0001347c	FUN_0001347c	48	part001.c	
+000134bc	FUN_000134bc	34	part001.c	
+000134e8	FUN_000134e8	96	part001.c	icm2060x_imu.c
+00013558	FUN_00013558	98	part001.c	
+000135c4	FUN_000135c4	114	part001.c	icm2060x_imu.c
+000136c4	FUN_000136c4	50	part001.c	ICM20602 | ICM20601 | Invalid ICM model | icm2060x.c
+000136f4	FUN_000136f4	36	part001.c	
+0001371c	FUN_0001371c	138	part001.c	Took %i tries to write 0x%x to register 0x%x | Failed to write value to register | lsm6dsl_imu.c
+000137bc	FUN_000137bc	74	part001.c	Invalid mask or value given. | lsm6dsl_imu.c
+00013814	FUN_00013814	246	part001.c	
+0001391c	FUN_0001391c	26	part001.c	
+00013938	FUN_00013938	118	part001.c	x, y and z must all be allocated. | lsm6dsl_imu.c
+000139b8	FUN_000139b8	196	part001.c	x, y and z must all be allocated. | lsm6dsl_imu.c
+00013a8c	FUN_00013a8c	78	part001.c	MAG WHOAMI returned 0x%x but expected 0x%x
+00013ae4	FUN_00013ae4	38	part001.c	
+00013b14	FUN_00013b14	16	part001.c	
+00013b24	FUN_00013b24	38	part001.c	
+00013b54	FUN_00013b54	34	part001.c	
+00013b78	FUN_00013b78	116	part001.c	Invalid data rate requested: %dhz
+00013bfc	FUN_00013bfc	72	part001.c	
+00013c48	FUN_00013c48	50	part001.c	
+00013c80	FUN_00013c80	212	part001.c	Sample DRDY bit not set | Read failed with error %i | Invalid pointers | bmm150.c
+00013d70	FUN_00013d70	166	part001.c	x, y, z and rhall must all be allocated. | bmm150.c | Attempting to read temp compensated values without trim registers read | Hall resistance measured as zero
+00013e34	FUN_00013e34	178	part001.c	Invalid power mode. | bmm150.c
+00013ef8	FUN_00013ef8	80	part001.c	
+00013f5c	FUN_00013f5c	58	part001.c	
+00013f9c	FUN_00013f9c	398	part001.c	
+00014170	FUN_00014170	156	part001.c	Invalid axis requested. | Number of repetitions must be non-zero. | # of repetitions must be 1-256: requested=%d | # of repetitions must be odd 1-511: requested=%d
+00014224	FUN_00014224	186	part001.c	
+00014300	FUN_00014300	186	part001.c	
+000143dc	FUN_000143dc	156	part001.c	
+00014488	FUN_00014488	30	part001.c	
+000144ac	FUN_000144ac	30	part001.c	
+000144d0	FUN_000144d0	156	part001.c	Setting prox config: on: %hu, off: %hu, canc: %hu | Failed to write high threshold | Failed to write low threshold | Failed to write CANC with error %i
+00014584	FUN_00014584	52	part001.c	
+000145bc	FUN_000145bc	250	part001.c	Failed to write config with error %i | Failed to write prox sensor reg conf5 with error %i | Failed to start prox sensor with error %i | Failed to write prox sensor reg 3and4 with error %i | PROX_PERSISTENCE must be a value between 0 and 3 | vcnl36687s.c | PROX_PERIOD must be a value between 0 and 3
+000146d8	FUN_000146d8	52	part001.c	Failed to stop prox sensor with error %i
+00014728	FUN_00014728	68	part001.c	Failed to get prox value with error %i
+000147dc	FUN_000147dc	80	part001.c	Unexpected size | icm2060x.c
+00014838	FUN_00014838	70	part001.c	
+00014884	FUN_00014884	126	part001.c	
+00014908	FUN_00014908	72	part001.c	
+00014954	FUN_00014954	234	part001.c	IMU WHOAMI returned 0x%x but expected 0x%x | IMU WHOAMI returned 0, is the hardware connected?
+00014a84	FUN_00014a84	22	part001.c	Unconfigured | icm2060x.c
+00014aa8	FUN_00014aa8	348	part001.c	
+00014c28	FUN_00014c28	104	part001.c	
+00014ca0	FUN_00014ca0	6	part001.c	
+00014cac	FUN_00014cac	44	part001.c	
+00014d0c	FUN_00014d0c	24	part001.c	IMU not configured | icm2060x.c
+00014d30	FUN_00014d30	24	part001.c	IMU not configured | icm2060x.c
+00014dfc	FUN_00014dfc	106	part001.c	
+00014e70	FUN_00014e70	46	part001.c	
+00014ea8	FUN_00014ea8	28	part001.c	
+00014ee8	FUN_00014ee8	60	part001.c	
+00014f28	FUN_00014f28	64	part001.c	
+00014fb0	FUN_00014fb0	90	part001.c	
+00015018	FUN_00015018	32	part001.c	
+00015048	FUN_00015048	8	part001.c	
+00015054	FUN_00015054	8	part001.c	
+00015060	FUN_00015060	8	part001.c	
+0001506c	FUN_0001506c	380	part001.c	%7lu  | %s(%lu):  | Logging assert failed | logging_impl.c
+0001521c	FUN_0001521c	10	part001.c	
+00015230	FUN_00015230	22	part001.c	Logging assert failed | logging_impl.c
+00015254	FUN_00015254	8	part001.c	
+00015260	FUN_00015260	12	part001.c	
+00015270	FUN_00015270	8	part001.c	
+000152fc	FUN_000152fc	122	part001.c	Telem item too long | tiny_telemetry.c
+00015304	FUN_00015304	92	part001.c	
+00015368	FUN_00015368	104	part001.c	
+000153ec	FUN_000153ec	68	part001.c	
+00015478	FUN_00015478	8	part001.c	
+00015484	FUN_00015484	58	part001.c	
+000154c8	FUN_000154c8	42	part001.c	
+000154fc	FUN_000154fc	28	part001.c	
+00015518	FUN_00015518	58	part001.c	Available commands:\n |     %s - %s\n
+0001555c	FUN_0001555c	118	part001.c	Usage: %s |  [-%s]
+000155e4	FUN_000155e4	1070	part001.c	Error: Unknown command: "%s"\n | Error: Missing argument '%s'\n | Error: Invalid integer argument '%s'\n | Error: Unknown argument '%s'\n | Error: Invalid hex data at byte %d\n | Error: Hex data is not an even number of hex digits\n | Error: Too many arguments.\n | \nOptional arguments:\n | Shows this help message |   -%-*s  %s\n | \nPositional arguments:\n |   %-*s  %s\n | Error: Flag '%s' specif
+00015a60	FUN_00015a60	116	part001.c	\nError: Line too long\n
+00015ae8	FUN_00015ae8	18	part001.c	
+00015b04	FUN_00015b04	114	part001.c	%d out of range gain %hu | %d out of range exp %hu
+00015ba4	FUN_00015ba4	150	part001.c	[rate_lim=%d] Ctrl exp out of range.val:%hu,max:%hu
+00015c54	FUN_00015c54	68	part001.c	
+00015cd8	FUN_00015cd8	266	part001.c	Not all camera exposure operations completed before next set scheduled.  Skipping this exposure set. | System time went backwards | camera_interface.c
+00015e1c	FUN_00015e1c	188	part001.c	cam%d not found or not idle to write init registers; state = %d | camera(s) not found to write init registers.
+00015ee8	FUN_00015ee8	18	part001.c	
+00015f04	FUN_00015f04	18	part001.c	
+00015f20	FUN_00015f20	316	part001.c	%d: i2c rd fail | %d: i2c wr fail
+00016078	FUN_00016078	38	part001.c	
+000160ac	FUN_000160ac	70	part001.c	
+000160fc	FUN_000160fc	60	part001.c	Invalid BPP. | camera_interface.c
+00016150	FUN_00016150	68	part001.c	
+000161a0	FUN_000161a0	196	part001.c	cam%d not idle to start; state = %d | camera(s) not found to start.
+00016284	FUN_00016284	244	part001.c	cam%d not streaming to stop; state = %d | camera(s) not found to stop. | not all cameras are stopped
+000163a0	FUN_000163a0	68	part001.c	Frame tag mode is not enabled, cannot use this API.
+000163f4	FUN_000163f4	34	part001.c	
+00016418	FUN_00016418	62	part001.c	Ctrl gain out of range %hu
+00016464	FUN_00016464	120	part001.c	Ctrl gain %d out of range %hu | Frame tag mode is not enabled, cannot use this API.
+000164f0	FUN_000164f0	192	part001.c	bad frame rate %ld
+000165d4	FUN_000165d4	354	part001.c	CAMERA_CALC_SYNC_ON_SET_CONTROLLER_EXP == 0: FSIN synctrigger and synctask delay/offset will not be updated when controller exposure is changed. Default controller exposure: %huus | Enable callback not set | camera_interface.c | Disable callback not set
+00016788	FUN_00016788	232	part001.c	cam%d bad state=%d. Not reading OTP
+0001687c	FUN_0001687c	46	part001.c	
+000168ac	FUN_000168ac	20	part001.c	
+000168c4	FUN_000168c4	34	part001.c	
+000168ec	FUN_000168ec	4	part001.c	
+000168f4	FUN_000168f4	74	part001.c	
+00016944	FUN_00016944	322	part001.c	Cannot enable test pattern mode while frame tagging is enabled!
+00016aa4	FUN_00016aa4	406	part001.c	Invalid state | camera_interface.c
+00016c94	FUN_00016c94	152	part001.c	Cannot enable frame tag mode while streaming. | Cannot enable frame tag mode while test pattern mode is enabled!
+00016d50	FUN_00016d50	12	part001.c	
+00016d64	FUN_00016d64	104	part001.c	Incomplete I2C chain to configure the cameras | camera_control.c
+00016de4	FUN_00016de4	64	part001.c	Incomplete I2C chain to configure the cameras | camera_control.c
+00016e3c	FUN_00016e3c	64	part001.c	
+00016e80	FUN_00016e80	108	part001.c	
+00016ef0	FUN_00016ef0	184	part001.c	
+00016fac	FUN_00016fac	68	part001.c	
+00016ff4	FUN_00016ff4	38	part001.c	
+00017024	FUN_00017024	2	part001.c	
+00017028	FUN_00017028	8	part001.c	
+00017030	FUN_00017030	236	part001.c	
+00017124	FUN_00017124	64	part001.c	
+00017174	FUN_00017174	28	part001.c	
+00017198	FUN_00017198	36	part001.c	
+000171c4	FUN_000171c4	34	part001.c	
+000171f0	FUN_000171f0	40	part001.c	(unknown %i) | userdebug | userdev
+0001722c	FUN_0001722c	752	part001.c	
+00017530	FUN_00017530	34	part001.c	
+00017554	FUN_00017554	114	part001.c	
+000175d0	FUN_000175d0	124	part001.c	
+00017654	FUN_00017654	12	part001.c	
+000176c0	FUN_000176c0	114	part001.c	Unknown NRF SDK error | NRF SDK assert | NRF SDK error: %lu
+00017a54	FUN_00017a54	96	part001.c	hardfault | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/assert_reporting/assert_reporting_console.c | Unknown assert type "%s"\n | test uhal assert, str:"%s", int:%i | assert_reporting_console.c
+00017c08	FUN_00017c08	6	part001.c	
+00017c14	FUN_00017c14	216	part001.c	Committing config to idx %i (cfg counter %lu) |    Erasing flash page |    Writing flash page |    DONE
+00017c1c	FUN_00017c1c	30	part001.c	Deinitializing storage
+00017c44	FUN_00017c44	58	part001.c	Invalid persistent storage item id | persistent_storage.c
+00017c94	FUN_00017c94	52	part001.c	Invalid persistent storage item id | persistent_storage.c
+00017cdc	FUN_00017cdc	46	part001.c	Wiping persistent storage
+00017d18	FUN_00017d18	336	part001.c	Initializing persistent storage | Loading current config |    Config %lu: valid |    Config %lu: NOT valid | Using cfg idx %i (ctr: %lu)\n | No valid configs found | Initializing new empty persistent storage block | Creating empty config
+00017ea0	FUN_00017ea0	6	part001.c	
+00017eac	FUN_00017eac	8	part001.c	
+00017ed0	FUN_00017ed0	20	part001.c	
+00017f08	FUN_00017f08	78	part001.c	
+00017f68	FUN_00017f68	134	part001.c	
+00017ff8	FUN_00017ff8	34	part001.c	
+00018020	FUN_00018020	32	part001.c	
+0001804c	FUN_0001804c	548	part001.c	%s%d.%02d | cpu load cur=%s min=%s max=%s avg=%s
+000182ac	FUN_000182ac	362	part001.c	%s%d.%02d | cur %s\n | min %s\n | max %s\n | avg %s\n
+00018468	FUN_00018468	124	part001.c	
+000184e4	FUN_000184e4	76	part001.c	
+00018530	FUN_00018530	34	part001.c	
+00018558	FUN_00018558	34	part001.c	host failing to get wakeup reason in time | host_wakeup.c
+00018588	Reset_Handler	42	part001.c	
+000185b4	vector_04	2	part001.c	
+000185b6	vector_05	2	part001.c	
+000185b8	vector_06	2	part001.c	
+000185bc	vector_12	2	part001.c	
+000185c2	vector_21	2	part001.c	
+000185ca	FUN_000185ca	6	part001.c	
+00018620	vector_11	166	part001.c	
+000186c6	vector_14	96	part001.c	
+00018726	vector_15	10	part001.c	
+00018730	FUN_00018730	14	part001.c	
+0001875c	FUN_0001875c	194	part001.c	
+00018768	FUN_00018768	6	part001.c	
+00018774	FUN_00018774	170	part001.c	
+0001882c	FUN_0001882c	12	part001.c	
+0001883c	FUN_0001883c	56	part001.c	
+00018884	FUN_00018884	22	part001.c	
+0001889a	FUN_0001889a	16	part001.c	
+000188aa	FUN_000188aa	194	part001.c	
+0001896c	FUN_0001896c	102	part001.c	
+000189d4	FUN_000189d4	1128	part001.c	
+00018e54	FUN_00018e54	234	part001.c	
+00018f40	FUN_00018f40	540	part001.c	0123456789ABCDEF
+00019164	FUN_00019164	98	part001.c	
+000191cc	FUN_000191cc	56	part001.c	
+0001920c	FUN_0001920c	26	part001.c	
+00019226	FUN_00019226	20	part001.c	
+0001923a	FUN_0001923a	16	part001.c	
+0001924a	FUN_0001924a	36	part001.c	
+0001926e	FUN_0001926e	16	part001.c	
+0001927e	FUN_0001927e	42	part001.c	
+000192a8	FUN_000192a8	24	part001.c	
+000192c0	FUN_000192c0	40	part001.c	
+000192e8	FUN_000192e8	36	part001.c	
+0001930c	FUN_0001930c	246	part001.c	
+00019404	FUN_00019404	34	part001.c	
+00019430	FUN_00019430	244	part001.c	
+00019524	FUN_00019524	34	part001.c	
+00019550	FUN_00019550	362	part001.c	
+000196bc	FUN_000196bc	34	part001.c	
+000196e8	FUN_000196e8	88	part001.c	
+00019740	FUN_00019740	24	part001.c	
+0001975c	FUN_0001975c	150	part001.c	
+00019800	FUN_00019800	202	part001.c	
+000199a4	FUN_000199a4	204	part001.c	
+00019a78	FUN_00019a78	280	part001.c	
+00019b90	FUN_00019b90	2834	part001.c	Infinity
+0001a80c	FUN_0001a80c	332	part001.c	
+0001a860	FUN_0001a860	54	part001.c	
+0001a8b4	FUN_0001a8b4	44	part001.c	
+0001a8e0	FUN_0001a8e0	88	part001.c	
+0001a940	FUN_0001a940	110	part001.c	
+0001a9b8	FUN_0001a9b8	60	part001.c	
+0001a9f4	FUN_0001a9f4	6	part001.c	
+0001a9fc	FUN_0001a9fc	18	part001.c	
+0001aa18	FUN_0001aa18	72	part001.c	
+0001aa60	FUN_0001aa60	124	part001.c	
+0001aae0	FUN_0001aae0	10	part001.c	
+0001aaf0	FUN_0001aaf0	10	part001.c	
+0001ab30	FUN_0001ab30	158	part001.c	
+0001abd0	FUN_0001abd0	104	part001.c	
+0001ac38	FUN_0001ac38	46	part001.c	
+0001ac66	FUN_0001ac66	118	part001.c	
+0001acdc	FUN_0001acdc	62	part001.c	
+0001ad1a	FUN_0001ad1a	94	part001.c	
+0001ad78	FUN_0001ad78	18	part001.c	
+0001ad8a	FUN_0001ad8a	300	part001.c	
+0001aeb8	FUN_0001aeb8	150	part001.c	
+0001af54	FUN_0001af54	168	part001.c	
+0001affc	FUN_0001affc	52	part001.c	
+0001b030	FUN_0001b030	186	part001.c	
+0001b0ea	FUN_0001b0ea	158	part001.c	
+0001b188	FUN_0001b188	28	part001.c	
+0001b1a4	FUN_0001b1a4	150	part001.c	
+0001b240	FUN_0001b240	172	part001.c	
+0001b2f4	FUN_0001b2f4	180	part001.c	
+0001b3a8	FUN_0001b3a8	472	part001.c	#-0+  | efgEFG
+0001b594	FUN_0001b594	28	part001.c	
+0001b5b4	FUN_0001b5b4	34	part001.c	
+0001b5d6	FUN_0001b5d6	88	part001.c	
+0001b60e	FUN_0001b60e	36	part001.c	
+0001b698	FUN_0001b698	30	part001.c	
+0001b6bc	FUN_0001b6bc	28	part001.c	
+0001b6dc	FUN_0001b6dc	32	part001.c	
+0001b700	FUN_0001b700	50	part001.c	
+0001b732	FUN_0001b732	2	part001.c	
+0001b734	FUN_0001b734	2	part001.c	
+0001b736	FUN_0001b736	76	part001.c	
+0001b784	FUN_0001b784	32	part001.c	
+0001b7a8	FUN_0001b7a8	16	part001.c	
+0001b7b8	FUN_0001b7b8	12	part001.c	
+0001b7c8	FUN_0001b7c8	12	part001.c	
+0001b7d8	FUN_0001b7d8	10	part001.c	
+0001b7e8	FUN_0001b7e8	12	part001.c	
+0001b7f8	FUN_0001b7f8	20	part001.c	
+0001b814	FUN_0001b814	2	part001.c	
+0001b820	FUN_0001b820	4	part001.c	
+0001b824	FUN_0001b824	630	part001.c	
+0001ba9c	FUN_0001ba9c	30	part001.c	
+0001babc	FUN_0001babc	34	part001.c	
+0001bae0	FUN_0001bae0	66	part001.c	
+0001bb90	FUN_0001bb90	412	part001.c	
+0001bd6c	FUN_0001bd6c	184	part001.c	
+0001bde4	FUN_0001bde4	360	part001.c	
+0001bf52	FUN_0001bf52	98	part001.c	
+0001bfc4	FUN_0001bfc4	122	part001.c	
+0001c040	FUN_0001c040	14	part001.c	
+0001c050	FUN_0001c050	16	part001.c	
+0001c060	FUN_0001c060	18	part001.c	
+0001c074	FUN_0001c074	18	part001.c	
+0001c088	FUN_0001c088	18	part001.c	
+0001c09c	FUN_0001c09c	18	part001.c	
+0001c0b0	FUN_0001c0b0	18	part001.c	
+0001c0c4	FUN_0001c0c4	44	part001.c	
+0001c0f0	FUN_0001c0f0	78	part001.c	
+0001c140	FUN_0001c140	158	part001.c	
+0001c1e0	FUN_0001c1e0	160	part001.c	
+0001c280	FUN_0001c280	50	part001.c	
+0001c2b0	FUN_0001c2b0	716	part001.c	
+0001c580	FUN_0001c580	12	part001.c	
+0001c58c	FUN_0001c58c	12	part001.c	

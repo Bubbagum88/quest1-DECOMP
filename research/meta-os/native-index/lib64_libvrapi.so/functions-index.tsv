@@ -1,0 +1,604 @@
+address	name	size	chunk	strings_referenced
+00108d30	FUN_00108d30	20	part001.c	
+00108fa0	__on_dlclose	12	part001.c	
+00108fac	__emutls_unregister_key	4	part001.c	
+00108fb4	__atexit_handler_wrapper	12	part001.c	
+00108fc0	atexit	28	part001.c	
+00108fdc	pthread_atfork	12	part001.c	
+00108fe8	VRAPI_LOADER_API_LEVEL_V39	4	part001.c	
+00108fec	vrapi_Initialize	5236	part001.c	VrApiLoader | VrApi Loader Version: %s | com.oculus.systemdriver | com.oculus.systemdriver.DriverLoader | Missing Java Environment | vrapi_Initialize: Failed to load VrApi driver! %s | **** Missing reason for InitializationResult %i! | \n  {\n   "Command": "failMenu",\n   "OVRVersion": "%u.%u.%u.%u",\n   "extraData": {\n    "Reason": "%s",\n    "Tag": "VrAppLoader",\n    "Message": "%s",\n    "Req
+0010aa84	vrapi_SetTrackingTransform	56	part001.c	
+0010ab10	vrapi_RequestBoundaryVisible	16	part001.c	
+0010ab50	vrapi_CreateTextureSwapChain	16	part001.c	
+0010ab90	vrapi_CreateAndroidSurfaceSwapChain2	16	part001.c	
+0010abac	vrapi_SetAndroidSurfaceParameters	16	part001.c	
+0010ad60	vrapi_SetRemoteEmulation	16	part001.c	
+0010aed8	createPackageContext	208	part001.c	createPackageContext | (Ljava/lang/String;I)Landroid/content/Context;
+0010afc0	forName	252	part001.c	java/lang/Class | forName | (Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
+0010b0f0	CallStaticLongMethod	116	part001.c	
+0010b164	~Object	64	part001.c	
+0010b1cc	~Object	64	part001.c	
+0010b234	~Object	64	part001.c	
+0010b29c	Object	136	part001.c	
+0010b388	~GlobalObjectRef	48	part001.c	
+0010b3cc	__clang_call_terminate	12	part001.c	
+0010b3d8	Object	148	part001.c	
+0010b4d0	Object	148	part001.c	
+0010b5c8	~GlobalObjectRef	48	part001.c	
+0010b60c	~GlobalObjectRef	48	part001.c	
+0010b650	Intent	192	part001.c	<init>
+0010b78c	unflattenFromString	216	part001.c	android/content/ComponentName | unflattenFromString | (Ljava/lang/String;)Landroid/content/ComponentName;
+0010b898	setComponent	200	part001.c	setComponent | (Landroid/content/ComponentName;)Landroid/content/Intent;
+0010b978	putExtra	228	part001.c	putExtra | (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+0010ba74	~Object	64	part001.c	
+0010badc	exit	160	part001.c	java/lang/System
+0010bbb0	~Object	64	part001.c	
+0010bc18	~Object	64	part001.c	
+0010bc80	Object	84	part001.c	android/content/Intent
+0010bd24	~GlobalObjectRef	48	part001.c	
+0010bd68	Object	148	part001.c	
+0010be60	~GlobalObjectRef	48	part001.c	
+0010bea4	Object	136	part001.c	
+0010bf90	~GlobalObjectRef	48	part001.c	
+0010bfd4	__invoke	12	part001.c	
+0010bfe0	__invoke	12	part001.c	
+0010bfec	__invoke	12	part001.c	
+0010bff8	__invoke	12	part001.c	
+0010c004	__invoke	12	part001.c	
+0010c010	__invoke	12	part001.c	
+0010c01c	__invoke	12	part001.c	
+0010c028	__invoke	12	part001.c	
+0010c034	__invoke	12	part001.c	
+0010c040	__invoke	12	part001.c	
+0010c04c	__invoke	12	part001.c	
+0010c058	__invoke	12	part001.c	
+0010c064	__invoke	12	part001.c	
+0010c070	__invoke	12	part001.c	
+0010c07c	__invoke	12	part001.c	
+0010c088	__invoke	12	part001.c	
+0010c094	__invoke	12	part001.c	
+0010c0a0	__invoke	12	part001.c	
+0010c0ac	__invoke	12	part001.c	
+0010c0b8	__invoke	12	part001.c	
+0010c0c4	__invoke	12	part001.c	
+0010c0d0	__invoke	12	part001.c	
+0010c0dc	__invoke	12	part001.c	
+0010c0e8	__invoke	12	part001.c	
+0010c0f4	__invoke	12	part001.c	
+0010c100	__invoke	12	part001.c	
+0010c10c	__invoke	12	part001.c	
+0010c118	__invoke	12	part001.c	
+0010c124	__invoke	12	part001.c	
+0010c130	__invoke	12	part001.c	
+0010c13c	__invoke	12	part001.c	
+0010c148	__invoke	12	part001.c	
+0010c154	__invoke	12	part001.c	
+0010c160	__invoke	12	part001.c	
+0010c16c	__invoke	12	part001.c	
+0010c178	__invoke	12	part001.c	
+0010c184	__invoke	12	part001.c	
+0010c190	__invoke	12	part001.c	
+0010c19c	__invoke	12	part001.c	
+0010c1a8	__invoke	12	part001.c	
+0010c1b4	__invoke	12	part001.c	
+0010c1c0	__invoke	12	part001.c	
+0010c1cc	__invoke	12	part001.c	
+0010c1d8	__invoke	12	part001.c	
+0010c1e4	__invoke	12	part001.c	
+0010c1f0	__invoke	12	part001.c	
+0010c1fc	__invoke	12	part001.c	
+0010c208	__invoke	12	part001.c	
+0010c214	__invoke	12	part001.c	
+0010c220	__invoke	12	part001.c	
+0010c22c	__invoke	12	part001.c	
+0010c238	__invoke	12	part001.c	
+0010c244	__invoke	12	part001.c	
+0010c250	__invoke	12	part001.c	
+0010c25c	__invoke	12	part001.c	
+0010c268	__invoke	12	part001.c	
+0010c274	__invoke	12	part001.c	
+0010c280	__invoke	12	part001.c	
+0010c28c	__invoke	12	part001.c	
+0010c298	__invoke	12	part001.c	
+0010c2a4	__invoke	12	part001.c	
+0010c2b0	__invoke	12	part001.c	
+0010c2bc	__invoke	12	part001.c	
+0010c2c8	__invoke	12	part001.c	
+0010c2d4	__invoke	12	part001.c	
+0010c2e0	__invoke	12	part001.c	
+0010c2ec	__invoke	12	part001.c	
+0010c2f8	__invoke	12	part001.c	
+0010c304	__invoke	12	part001.c	
+0010c310	__invoke	12	part001.c	
+0010c31c	__invoke	12	part001.c	
+0010c328	__invoke	12	part001.c	
+0010c334	__invoke	12	part001.c	
+0010c340	__invoke	12	part001.c	
+0010c34c	__invoke	12	part001.c	
+0010c358	__invoke	12	part001.c	
+0010c364	__invoke	12	part001.c	
+0010c370	__invoke	12	part001.c	
+0010c37c	__invoke	12	part001.c	
+0010c388	__invoke	12	part001.c	
+0010c394	__invoke	12	part001.c	
+0010c3a0	__invoke	12	part001.c	
+0010c3ac	__invoke	12	part001.c	
+0010c3b8	__invoke	12	part001.c	
+0010c3c4	__invoke	12	part001.c	
+0010c3d0	__invoke	12	part001.c	
+0010c3dc	__invoke	12	part001.c	
+0010c3e8	__invoke	12	part001.c	
+0010c3f4	__invoke	12	part001.c	
+0010c400	__invoke	12	part001.c	
+0010c40c	__invoke	12	part001.c	
+0010c418	__invoke	12	part001.c	
+0010c424	__invoke	12	part001.c	
+0010c430	__invoke	12	part001.c	
+0010c43c	__invoke	12	part001.c	
+0010c448	__invoke	12	part001.c	
+0010c454	__invoke	12	part001.c	
+0010c460	__invoke	12	part001.c	
+0010c46c	__invoke	12	part001.c	
+0010c478	__invoke	12	part001.c	
+0010c484	__invoke	12	part001.c	
+0010c490	__invoke	12	part001.c	
+0010c49c	__invoke	12	part001.c	
+0010c4a8	__invoke	12	part001.c	
+0010c4b4	__invoke	12	part001.c	
+0010c4c0	__invoke	12	part001.c	
+0010c4cc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetVersionString
+0010c4f8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTimeInSeconds
+0010c524	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_Initialize
+0010c550	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_Shutdown
+0010c57c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt
+0010c5a8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloat
+0010c5d4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloatArray
+0010c600	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt64Array
+0010c62c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyString
+0010c658	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusInt
+0010c684	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusFloat
+0010c6b0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnterVrMode
+0010c6dc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_LeaveVrMode
+0010c708	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedDisplayTime
+0010c734	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking
+0010c760	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking2
+0010c78c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking3
+0010c7b8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RecenterPose
+0010c7e4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTrackingTransform
+0010c810	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTrackingTransform
+0010c83c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTrackingSpace
+0010c868	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTrackingSpace
+0010c894	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_LocateTrackingSpace
+0010c8c0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryGeometry
+0010c8ec	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryOrientedBoundingBox
+0010c918	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_TestPointIsInBoundary
+0010c944	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryTriggerState
+0010c970	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RequestBoundaryVisible
+0010c99c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryVisible
+0010c9c8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowKeyboardOverlay
+0010c9f4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CloseKeyboardOverlay
+0010ca20	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_AnchorKeyboardOverlay
+0010ca4c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain
+0010ca78	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain2
+0010caa4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain3
+0010cad0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain4
+0010cafc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain
+0010cb28	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain2
+0010cb54	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainAndroidSurface
+0010cb80	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetAndroidSurfaceParameters
+0010cbac	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainSamplerState
+0010cbd8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainSamplerState
+0010cc04	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChainCrossProcess
+0010cc30	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain3
+0010cc5c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainLength
+0010cc88	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainHandle
+0010ccb4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferVulkan
+0010cce0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferFoveationVulkan
+0010cd0c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainHandle
+0010cd38	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_DestroyTextureSwapChain
+0010cd64	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateSystemVulkan
+0010cd90	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_DestroySystemVulkan
+0010cdbc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInstanceExtensionsVulkan
+0010cde8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetDeviceExtensionsVulkan
+0010ce14	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_WaitFrame
+0010ce40	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BeginFrame
+0010ce6c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame
+0010ce98	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame2
+0010cec4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetClockLevels
+0010cef0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPerfThread
+0010cf1c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetExtraLatencyMode
+0010cf48	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetDisplayRefreshRate
+0010cf74	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BeginCaptureSection
+0010cfa0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EndCaptureSection
+0010cfcc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CaptureScalar
+0010cff8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | ovr_GetLocalPreferenceValueForKey
+0010d024	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | ovr_SetLocalPreferenceValueForKey
+0010d050	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateInputDevices
+0010d07c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInputDeviceCapabilities
+0010d0a8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationSimple
+0010d0d4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationBuffer
+0010d100	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState
+0010d12c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState2
+0010d158	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInputTrackingState
+0010d184	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RecenterInputPose
+0010d1b0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetRemoteEmulation
+0010d1dc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandSkeleton
+0010d208	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandMesh
+0010d234	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandPose
+0010d260	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes_V1
+0010d28c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType_V1
+0010d2b8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType_V1
+0010d2e4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes
+0010d310	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType
+0010d33c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType
+0010d368	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyConfigBodyTracking
+0010d394	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetSkeleton
+0010d3c0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetPose
+0010d3ec	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetState
+0010d418	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyOverridePoseInputs
+0010d444	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodySetOffsetPoseInputs
+0010d470	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPropertyInt
+0010d49c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPropertyFloat
+0010d4c8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPropertyInt
+0010d4f4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUI
+0010d520	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUIWithExtra
+0010d54c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ReturnToHome
+0010d578	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowFatalError
+0010d5a4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHmdColorDesc
+0010d5d0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetClientColorDesc
+0010d5fc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_UpdateHmdInfo
+0010d628	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_PollEvent
+0010d654	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetAADTLutData
+0010d680	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_UpdateFoveation
+0010d6ac	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetFrameMetric
+0010d6d8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SendTrexTestCommand
+0010d704	FatalError	128	part001.c	NativeJava
+0010d784	GetMethodID	92	part001.c	GetMethodID("%s", "%s") failed to locate Method!
+0010d7e0	GetStaticMethodID	92	part001.c	GetStaticMethodID("%s", "%s") failed to locate Method!
+0010d83c	GetObjectClass	28	part001.c	
+0010d858	NewGlobalRef	28	part001.c	
+0010d874	DeleteGlobalRef	28	part001.c	
+0010d890	DeleteLocalRef	28	part001.c	
+0010d8ac	NewObject	156	part001.c	
+0010d948	CallVoidMethod	156	part001.c	
+0010d9e4	CallObjectMethod	156	part001.c	
+0010da80	CallStaticVoidMethod	156	part001.c	
+0010db1c	CallStaticObjectMethod	156	part001.c	
+0010dbb8	ScopedEnv	68	part001.c	JavaBase::InitJni() called with null JNIEnv! | JavaBase::InitJni() called twice with a different JNIEnv!
+0010dbfc	~ScopedEnv	12	part001.c	
+0010dc08	ScopedFrame	20	part001.c	
+0010dc1c	~ScopedFrame	116	part001.c	ScopedFrame: Uncaught exception
+0010dc94	HandleExceptions	104	part001.c	
+0010dcfc	LocalClassRef	8	part001.c	
+0010dd04	LocalClassRef	80	part001.c	FindClass("%s") failed to locate Class!
+0010dd54	~LocalClassRef	44	part001.c	
+0010dd84	operator.cast.to._jclass*	8	part001.c	
+0010dd8c	operator.cast.to._jobject*	8	part001.c	
+0010dd94	CheckObjectClass	52	part001.c	
+0010ddc8	operator.cast.to._jobject*	8	part001.c	
+0010ddd0	ObjectRefBase	8	part001.c	
+0010ddd8	String	104	part001.c	
+0010de80	Object	168	part001.c	
+0010dfb4	~ObjectRefBase	36	part001.c	ObjectRef did clean itself up properly!
+0010dfdc	__getExceptionClass	8	part001.c	
+0010dfe4	__isOurExceptionClass	32	part001.c	
+0010e004	__cxa_allocate_exception	72	part001.c	
+0010e050	__cxa_throw	124	part001.c	
+0010e0cc	exception_cleanup_func	92	part001.c	
+0010e12c	failed_throw	32	part001.c	
+0010e14c	__cxa_begin_catch	144	part001.c	
+0010e1e0	__cxa_end_catch	212	part001.c	
+0010e2bc	__cxa_rethrow	224	part001.c	
+0010e3a0	__cxa_get_globals	144	part001.c	execute once failure in __cxa_get_globals_fast() | cannot allocate __cxa_eh_globals | std::__libcpp_tls_set failure in __cxa_get_globals()
+0010e430	__cxa_get_globals_fast	60	part001.c	execute once failure in __cxa_get_globals_fast()
+0010e46c	construct_	52	part001.c	cannot create thread specific key for __cxa_get_globals()
+0010e4a0	destruct_	52	part001.c	cannot zero out thread value for __cxa_get_globals()
+0010e4d4	__cxa_guard_acquire	188	part001.c	__cxa_guard_acquire condition variable wait failed | __cxa_guard_acquire failed to acquire mutex | __cxa_guard_acquire failed to release mutex
+0010e590	__cxa_guard_release	120	part001.c	__cxa_guard_release failed to acquire mutex | __cxa_guard_release failed to release mutex | __cxa_guard_release failed to broadcast condition variable
+0010e608	__cxa_guard_abort	116	part001.c	__cxa_guard_abort failed to acquire mutex | __cxa_guard_abort failed to release mutex | __cxa_guard_abort failed to broadcast condition variable
+0010e67c	get_unexpected	16	part001.c	
+0010e68c	terminate	60	part001.c	
+0010e6cc	__unexpected	24	part001.c	unexpected_handler unexpectedly returned
+0010e6e4	get_terminate	16	part001.c	
+0010e6f4	__terminate	28	part001.c	terminate_handler unexpectedly returned
+0010e734	__gxx_personality_v0	456	part001.c	
+0010e8fc	scan_eh_tab	1544	part001.c	
+0010ef04	call_terminate	44	part001.c	
+0010ef30	__cxa_call_unexpected	856	part001.c	
+0010f2a4	readEncodedPointer	340	part001.c	
+0010f3f8	__aligned_malloc_with_fallback	108	part001.c	
+0010f464	fallback_malloc	244	part001.c	
+0010f55c	__calloc_with_fallback	92	part001.c	
+0010f5b8	__aligned_free_with_fallback	40	part001.c	
+0010f5e0	fallback_free	248	part001.c	
+0010f6dc	__free_with_fallback	40	part001.c	
+0010f704	~exception	4	part001.c	
+0010f708	~bad_exception	4	part001.c	
+0010f70c	what	12	part001.c	std::bad_exception
+0010f718	operator.delete	12	part001.c	
+0010f724	abort_message	240	part001.c	libc++abi
+0010f814	demangling_terminate_handler	288	part001.c	terminating | uncaught | terminating with %s foreign exception | terminating with %s exception of type %s: %s | terminating with %s exception of type %s
+0010f934	demangling_unexpected_handler	28	part001.c	unexpected
+0010f950	__cxa_demangle	1548	part001.c	
+0010ffe4	parseEncoding	3596	part001.c	thread-local initialization routine for 
+00110df0	parseType	6580	part001.c	
+001127a4	parseName	3448	part001.c	
+0011351c	parseTemplateArg	616	part001.c	
+00113784	parseCallOffset	696	part001.c	
+00113a3c	hasRHSComponentSlow	8	part001.c	
+00113a44	hasArraySlow	8	part001.c	
+00113a4c	hasFunctionSlow	8	part001.c	
+00113a54	getSyntaxNode	4	part001.c	
+00113a58	printLeft	212	part001.c	
+00113b2c	printRight	4	part001.c	
+00113b30	getBaseName	12	part001.c	
+00113b3c	~SpecialName	4	part001.c	
+00113b40	printLeft	352	part001.c	construction vtable for 
+00113ca0	~CtorVtableSpecialName	4	part001.c	
+00113ca4	parseSubstitution	1108	part001.c	
+001140f8	parseTemplateArgs	1456	part001.c	
+001146c8	parseTemplateParam	680	part001.c	
+00114970	parseDecltype	316	part001.c	
+00114aac	parseCtorDtorName	684	part001.c	
+00114d58	parseAbiTags	384	part001.c	
+00114ed8	parseUnqualifiedName	1448	part001.c	
+00115488	printLeft	140	part001.c	
+00115514	getBaseName	12	part001.c	
+00115520	~NameType	4	part001.c	
+00115524	printLeft	244	part001.c	
+00115618	getBaseName	16	part001.c	
+00115628	~NestedName	4	part001.c	
+0011562c	hasRHSComponentSlow	104	part001.c	
+0011569c	hasArraySlow	104	part001.c	
+0011570c	hasFunctionSlow	104	part001.c	
+0011577c	getSyntaxNode	72	part001.c	
+001157cc	printLeft	64	part001.c	
+00115814	printRight	64	part001.c	
+0011585c	~ForwardTemplateReference	4	part001.c	
+00115860	parseExpr	8780	part001.c	
+00117ab4	parseExprPrimary	1864	part001.c	__int128 | signed char | unsigned __int128 | short | unsigned char | unsigned short
+001181fc	parseFunctionParam	800	part001.c	
+0011851c	parseFoldExpr	1528	part001.c	
+00118b14	parseBinaryExpr	188	part001.c	
+00118bd0	parseUnresolvedName	1748	part001.c	
+001192a4	parseBracedExpr	592	part001.c	
+001194f4	parseIntegerLiteral	348	part001.c	
+00119650	printLeft	740	part001.c	
+00119934	~IntegerLiteral	4	part001.c	
+00119938	printLeft	164	part001.c	
+001199dc	~BoolExpr	4	part001.c	
+001199e0	printLeft	480	part001.c	
+00119bc0	~FloatLiteralImpl	4	part001.c	
+00119bc4	printLeft	676	part001.c	
+00119e68	~FloatLiteralImpl	4	part001.c	
+00119e6c	printLeft	568	part001.c	
+0011a0a4	~FloatLiteralImpl	4	part001.c	
+0011a0a8	printLeft	360	part001.c	
+0011a210	~IntegerCastExpr	4	part001.c	
+0011a214	printLeft	224	part001.c	
+0011a2f4	~Node	4	part001.c	
+0011a2f8	~FunctionParam	4	part001.c	
+0011a2fc	printLeft	1880	part001.c	
+0011aa5c	~FoldExpr	4	part001.c	
+0011aa60	printLeft	416	part001.c	
+0011ac10	~ParameterPackExpansion	4	part001.c	
+0011ac14	printLeft	864	part001.c	
+0011af74	~BinaryExpr	4	part001.c	
+0011af78	printLeft	384	part001.c	
+0011b0f8	~PrefixExpr	4	part001.c	
+0011b0fc	printLeft	448	part001.c	
+0011b2bc	~CastExpr	4	part001.c	
+0011b2c0	printLeft	268	part001.c	
+0011b3cc	~CallExpr	4	part001.c	
+0011b3d0	printWithComma	276	part001.c	
+0011b4e4	makeNodeArray<(anonymous_namespace)::itanium_demangle::Node**>	220	part001.c	
+0011b5c0	printLeft	352	part001.c	
+0011b720	~ConversionExpr	4	part001.c	
+0011b724	printLeft	412	part001.c	
+0011b8c0	~DeleteExpr	4	part001.c	
+0011b8c4	parseUnresolvedType	276	part001.c	
+0011b9d8	parseBaseUnresolvedName	652	part001.c	
+0011bc64	parseSourceName	552	part001.c	
+0011be8c	printLeft	244	part001.c	
+0011bf80	getBaseName	16	part001.c	
+0011bf90	~QualifiedName	4	part001.c	
+0011bf94	parseOperatorName	5816	part001.c	operator%
+0011d658	printLeft	132	part001.c	
+0011d6dc	~DtorName	4	part001.c	
+0011d6e0	printLeft	200	part001.c	operator 
+0011d7a8	~ConversionOperatorType	4	part001.c	
+0011d7ac	printLeft	208	part001.c	operator"" 
+0011d87c	~LiteralOperator	4	part001.c	
+0011d880	printLeft	180	part001.c	
+0011d934	getBaseName	16	part001.c	
+0011d944	~GlobalQualifiedName	4	part001.c	
+0011d948	printLeft	264	part001.c	
+0011da50	~MemberExpr	4	part001.c	
+0011da54	printLeft	396	part001.c	
+0011dbe0	~ArraySubscriptExpr	4	part001.c	
+0011dbe4	printLeft	564	part001.c	
+0011de18	~BracedExpr	4	part001.c	
+0011de1c	printLeft	584	part001.c	
+0011e064	~BracedRangeExpr	4	part001.c	
+0011e068	printLeft	268	part001.c	
+0011e174	~InitListExpr	4	part001.c	
+0011e178	printLeft	360	part001.c	
+0011e2e0	~PostfixExpr	4	part001.c	
+0011e2e4	printLeft	868	part001.c	::operator 
+0011e648	~NewExpr	4	part001.c	
+0011e64c	printLeft	300	part001.c	
+0011e778	~EnclosingExpr	4	part001.c	
+0011e77c	printLeft	564	part001.c	
+0011e9b0	~ConditionalExpr	4	part001.c	
+0011e9b4	printLeft	308	part001.c	sizeof...(
+0011eaec	~SizeofParamPackExpr	4	part001.c	
+0011eaf0	printLeft	8	part001.c	
+0011eaf8	~NodeArrayNode	4	part001.c	
+0011eafc	printLeft	196	part001.c	
+0011ebc0	~ThrowExpr	4	part001.c	
+0011ebc4	printLeft	704	part001.c	std::basic_string<char, std::char_traits<char>, std::allocator<char> > | std::basic_ostream<char, std::char_traits<char> > | std::basic_istream<char, std::char_traits<char> > | std::allocator | std::basic_string | std::basic_iostream<char, std::char_traits<char> >
+0011ee84	getBaseName	120	part001.c	basic_string | allocator | basic_istream | basic_ostream | basic_iostream
+0011eefc	~ExpandedSpecialSubstitution	4	part001.c	
+0011ef00	printLeft	248	part001.c	
+0011eff8	~CtorDtorName	4	part001.c	
+0011effc	printLeft	336	part001.c	
+0011f14c	~AbiTagAttr	4	part001.c	
+0011f150	printLeft	316	part001.c	
+0011f28c	~UnnamedTypeName	4	part001.c	
+0011f290	printLeft	420	part001.c	
+0011f434	~ClosureTypeName	4	part001.c	
+0011f438	printLeft	200	part001.c	
+0011f500	~StructuredBindingName	4	part001.c	
+0011f504	printLeft	244	part001.c	
+0011f5f8	~LocalName	4	part001.c	
+0011f5fc	printLeft	688	part001.c	std::string | std::ostream | std::istream | std::allocator | std::basic_string | std::iostream
+0011f8ac	getBaseName	136	part001.c	basic_string | allocator | string | istream | ostream | iostream
+0011f934	~SpecialSubstitution	4	part001.c	
+0011f938	hasRHSComponentSlow	100	part001.c	
+0011f99c	hasArraySlow	100	part001.c	
+0011fa00	hasFunctionSlow	100	part001.c	
+0011fa64	getSyntaxNode	72	part001.c	
+0011faac	printLeft	72	part001.c	
+0011faf4	printRight	72	part001.c	
+0011fb3c	~ParameterPack	4	part001.c	
+0011fb40	printLeft	304	part001.c	
+0011fc70	~TemplateArgs	4	part001.c	
+0011fc74	printLeft	160	part001.c	
+0011fd14	getBaseName	16	part001.c	
+0011fd24	~NameWithTemplateArgs	4	part001.c	
+0011fd28	printLeft	196	part001.c	
+0011fdec	getBaseName	16	part001.c	
+0011fdfc	~StdQualifiedName	4	part001.c	
+0011fe00	printLeft	8	part001.c	
+0011fe08	~TemplateArgumentPack	4	part001.c	
+0011fe0c	printLeft	228	part001.c	 [enable_if:
+0011fef0	~EnableIfAttr	4	part001.c	
+0011fef4	hasRHSComponentSlow	8	part001.c	
+0011fefc	hasFunctionSlow	8	part001.c	
+0011ff04	printLeft	244	part001.c	
+0011fff8	printRight	812	part001.c	 volatile |  restrict
+00120324	~FunctionEncoding	4	part001.c	
+00120328	printLeft	356	part001.c	
+0012048c	~DotSuffix	4	part001.c	
+00120490	parseFunctionType	1552	part001.c	
+00120aa0	parseQualifiedType	1060	part001.c	
+00120ec4	parseClassEnumType	356	part001.c	struct
+00121028	printLeft	272	part001.c	noexcept(
+00121138	~NoexceptSpec	4	part001.c	
+0012113c	printLeft	220	part001.c	
+00121218	~DynamicExceptionSpec	4	part001.c	
+0012121c	hasRHSComponentSlow	8	part001.c	
+00121224	hasFunctionSlow	8	part001.c	
+0012122c	printLeft	128	part001.c	
+001212ac	printRight	888	part001.c	 volatile |  restrict
+00121624	~FunctionType	4	part001.c	
+00121628	printLeft	356	part001.c	
+0012178c	~ObjCProtoName	4	part001.c	
+00121790	printLeft	276	part001.c	
+001218a4	~VendorExtQualType	4	part001.c	
+001218a8	hasRHSComponentSlow	40	part001.c	
+001218d0	hasArraySlow	40	part001.c	
+001218f8	hasFunctionSlow	40	part001.c	
+00121920	printLeft	372	part001.c	 volatile |  restrict
+00121a94	printRight	16	part001.c	
+00121aa4	~QualType	4	part001.c	
+00121aa8	printLeft	324	part001.c	pixel vector[
+00121bec	~PixelVectorType	4	part001.c	
+00121bf0	printLeft	436	part001.c	
+00121da4	~VectorType	4	part001.c	
+00121da8	hasRHSComponentSlow	8	part001.c	
+00121db0	hasArraySlow	8	part001.c	
+00121db8	printLeft	16	part001.c	
+00121dc8	printRight	520	part001.c	
+00121fd0	~ArrayType	4	part001.c	
+00121fd4	hasRHSComponentSlow	40	part001.c	
+00121ffc	printLeft	436	part001.c	
+001221b0	printRight	212	part001.c	
+00122284	~PointerToMemberType	4	part001.c	
+00122288	printLeft	316	part001.c	
+001223c4	~ElaboratedTypeSpefType	4	part001.c	
+001223c8	hasRHSComponentSlow	40	part001.c	
+001223f0	printLeft	812	part001.c	objc_object
+0012271c	printRight	316	part001.c	objc_object
+00122858	~PointerType	4	part001.c	
+0012285c	hasRHSComponentSlow	40	part001.c	
+00122884	printLeft	560	part001.c	
+00122ac4	printRight	304	part001.c	
+00122c04	~ReferenceType	4	part001.c	
+00122c08	printLeft	160	part001.c	
+00122ca8	~PostfixQualifiedType	4	part001.c	
+00122cac	~__pointer_to_member_type_info	4	part001.c	
+00122cb0	noop1	4	part001.c	
+00122cb4	noop2	4	part001.c	
+00122cb8	~__class_type_info	36	part001.c	
+00122cdc	~__si_class_type_info	36	part001.c	
+00122d00	can_catch	220	part001.c	
+00122ddc	has_unambiguous_public_base	104	part001.c	
+00122e44	has_unambiguous_public_base	120	part001.c	
+00122ebc	__dynamic_cast	308	part001.c	
+00122ff0	search_below_dst	388	part001.c	
+00123174	search_below_dst	248	part001.c	
+0012326c	search_above_dst	288	part001.c	
+0012338c	search_above_dst	224	part001.c	
+0012346c	~type_info	4	part001.c	
+00123470	read_uleb128	40	part001.c	
+00123498	read_sleb128	64	part001.c	
+001234d8	read_encoded_value_with_base	240	part001.c	
+001235c8	init_dwarf_reg_size_table	276	part001.c	
+001236dc	_Unwind_SetSpColumn	60	part001.c	
+00123718	_Unwind_GetGR	88	part001.c	
+00123770	uw_install_context_1	268	part001.c	
+0012387c	_Unwind_GetCFA	8	part001.c	
+00123884	_Unwind_SetGR	88	part001.c	
+001238dc	_Unwind_GetIP	8	part001.c	
+001238e4	_Unwind_GetIPInfo	20	part001.c	
+001238f8	_Unwind_SetIP	8	part001.c	
+00123900	_Unwind_GetLanguageSpecificData	8	part001.c	
+00123908	_Unwind_GetRegionStart	8	part001.c	
+00123910	_Unwind_FindEnclosingFunction	40	part001.c	
+00123938	_Unwind_GetDataRelBase	8	part001.c	
+00123940	_Unwind_GetTextRelBase	8	part001.c	
+00123948	base_of_encoded_value	120	part001.c	
+001239c0	execute_cfa_program	1272	part001.c	
+00123eb8	uw_frame_state_for	1060	part001.c	
+001242dc	execute_stack_op	1460	part001.c	
+00124890	uw_update_context_1	524	part001.c	
+00124a9c	uw_init_context_1	220	part001.c	
+00124b78	uw_update_context	76	part001.c	
+00124bc4	_Unwind_RaiseException_Phase2	192	part001.c	
+00124c84	_Unwind_ForcedUnwind_Phase2	236	part001.c	
+00124d70	__frame_state_for	244	part001.c	
+00124e64	_Unwind_DebugHook	4	part001.c	
+00124e68	_Unwind_RaiseException	376	part001.c	
+00124fe0	_Unwind_ForcedUnwind	244	part001.c	
+001250d4	_Unwind_Resume	252	part001.c	
+001251d0	_Unwind_Resume_or_Rethrow	248	part001.c	
+001252c8	_Unwind_DeleteException	36	part001.c	
+001252ec	_Unwind_Backtrace	208	part001.c	
+001253bc	read_uleb128	40	part001.c	
+001253e4	read_sleb128	64	part001.c	
+00125424	fde_unencoded_compare	28	part001.c	
+00125440	frame_downheap	192	part001.c	
+00125500	frame_heapsort	180	part001.c	
+001255b4	size_of_encoded_value	96	part001.c	
+00125614	base_from_object	96	part001.c	
+00125674	base_from_cb_data	96	part001.c	
+001256d4	read_encoded_value_with_base	240	part001.c	
+001257c4	fde_single_encoding_compare	144	part001.c	
+00125854	get_cie_encoding	252	part001.c	
+00125950	linear_search_fdes	352	part001.c	
+00125ab0	get_fde_encoding	16	part001.c	
+00125ac0	_Unwind_IteratePhdrCallback	1052	part001.c	
+00125edc	fde_mixed_encoding_compare	156	part001.c	
+00125f78	classify_object_over_fdes	352	part001.c	
+001260d8	add_fdes	308	part001.c	
+0012620c	search_object	1392	part001.c	
+0012677c	__register_frame_info_bases	156	part001.c	
+00126818	__register_frame_info	12	part001.c	
+00126824	__register_frame	64	part001.c	
+00126864	__register_frame_info_table_bases	148	part001.c	
+001268f8	__register_frame_info_table	12	part001.c	
+00126904	__register_frame_table	44	part001.c	
+00126930	__deregister_frame_info_bases	256	part001.c	
+00126a34	__deregister_frame	36	part001.c	
+00126a58	_Unwind_Find_FDE	452	part001.c	

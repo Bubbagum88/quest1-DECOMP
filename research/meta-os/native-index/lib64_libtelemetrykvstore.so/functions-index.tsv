@@ -1,0 +1,36 @@
+address	name	size	chunk	strings_referenced
+00103c84	__on_dlclose	12	part001.c	
+00103c90	__emutls_unregister_key	4	part001.c	
+00103c98	KeyValueDispatch	68	part001.c	
+00103cdc	getValue	36	part001.c	
+00103d00	setValue	40	part001.c	
+00103d28	removeValue	36	part001.c	
+00103d4c	listKeys	36	part001.c	
+00103d70	obtainHandle	268	part001.c	
+00103e7c	getValue	208	part001.c	
+00103f4c	setValue	76	part001.c	
+00103f98	removeValue	68	part001.c	
+00103fdc	listKeys	68	part001.c	
+00104020	~StorageCache	84	part001.c	
+00104074	~StorageCache	36	part001.c	
+00104098	destroy	76	part001.c	
+001040e4	__destroy<std::pair<OVR::OS::Telemetry::StorageHandleKey_const,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>	76	part001.c	
+00104130	find<OVR::OS::Telemetry::StorageHandleKey>	212	part001.c	
+00104204	__lower_bound<OVR::OS::Telemetry::StorageHandleKey>	220	part001.c	
+001042e0	__emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>	188	part001.c	
+0010439c	__find_equal<OVR::OS::Telemetry::StorageHandleKey>	916	part001.c	
+00104730	__insert_node_at	84	part001.c	
+00104784	__find_equal<OVR::OS::Telemetry::StorageHandleKey>	328	part001.c	
+001048cc	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00104a64	~unordered_map	4	part001.c	
+00104a68	getStorageHandle	584	part001.c	vendor/oculus/services/telemetry/kvstoremanager/src/VROSKeyValueStorageStrategy.cpp | Telemetry | file: %s, line: %d : couldn't stat dir path\n | file: %s, line: %d : path wasn't a dir\n
+00104cb0	~IStorageStrategy	4	part001.c	
+00104cb4	~VROSKeyValueStorageStrategy	4	part001.c	
+00104cb8	~__hash_table	60	part001.c	
+00104cf4	__deallocate_node	68	part001.c	
+00104d38	__emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry::Store_const,std::string>const&>	584	part001.c	
+00104f80	rehash	228	part001.c	
+00105064	__rehash	368	part001.c	
+001051d4	find<OVR::OS::Telemetry::Store>	180	part001.c	
+00105288	_GLOBAL__sub_I_VROSKeyValueStorageStrategy.cpp	840	part001.c	/data/oculus/telemetry/ | session.db | setting.db
+001055d0	FUN_001055d0	20	part001.c	

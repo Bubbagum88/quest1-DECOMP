@@ -1,0 +1,6 @@
+address	name	size	chunk	strings_referenced
+00101af4	_start	8	part001.c	
+00101afc	_start_main	72	part001.c	
+00101b44	main	380	part001.c	DeviceCertServer | DeviceCertServer is starting | Could not register DeviceCertService (%d) | Unable to create instance of DeviceCertService | DeviceCertServer Service started successfully. | DeviceCertServer is shutting down
+00101cc0	DeviceCertService	108	part001.c	
+00101d30	FUN_00101d30	20	part001.c	
