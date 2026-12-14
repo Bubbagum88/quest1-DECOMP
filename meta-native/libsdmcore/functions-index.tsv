@@ -1,0 +1,849 @@
+address	name	size	chunk	strings_referenced
+00132cb4	__on_dlclose	12	part001.c	
+00132cc0	__emutls_unregister_key	4	part001.c	
+00132cc8	std::string::string<decltype(nullptr)>	152	part001.c	
+00132d60	sdm::CoreSingleton::~CoreSingleton	8	part001.c	
+00132d68	sdm::CoreInterface::CreateCore	16	part001.c	
+00132d78	sdm::CoreInterface::CreateCore	364	part001.c	CoreInterface::%s: Open interface handle = %p | CreateCore
+00132f14	sdm::CoreInterface::DestroyCore	152	part001.c	CoreInterface::%s: Close handle | DestroyCore
+00132fcc	sdm::Locker::~Locker	40	part001.c	
+00132ff8	__clang_call_terminate	12	part001.c	
+00133004	_GLOBAL__sub_I_core_interface.cpp	584	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0013324c	sdm::CoreImpl::CoreImpl	560	part001.c	
+00133500	sdm::CoreImpl::Init	520	part001.c	libsdmextension.so | CreateExtensionInterface | DestroyExtensionInterface | CoreImpl::%s: Unable to create interface | CoreImpl::%s: Unable to load = %s, error = %s | CoreImpl::%s: Unable to load symbols, error = %s | CoreImpl::%s: Unable creating color manager and continue without it.
+00133724	sdm::CoreImpl::Deinit	72	part001.c	
+00133788	sdm::CoreImpl::CreateDisplay	332	part001.c	CoreImpl::%s: Spurious display type %d | CreateDisplay
+0013390c	sdm::CoreImpl::DestroyDisplay	100	part001.c	
+0013398c	sdm::CoreImpl::SetMaxBandwidthMode	80	part001.c	
+001339f8	sdm::CoreImpl::GetFirstDisplayInterfaceType	16	part001.c	
+00133a08	sdm::CoreImpl::IsColorTransformSupported	16	part001.c	
+00133a18	sdm::CoreImpl::~CoreImpl	152	part001.c	
+00133ab0	sdm::CoreImpl::~CoreImpl	36	part001.c	
+00133ad4	sdm::CoreImpl::GetRevision	8	part001.c	
+00133adc	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::destroy	80	part001.c	
+00133b2c	_GLOBAL__sub_I_core_impl.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00133d38	sdm::DisplayBase::DisplayBase	496	part001.c	hal_native
+00133fb0	sdm::HWLayers::HWLayers	988	part001.c	
+0013438c	sdm::DisplayBase::Init	1156	part001.c	DisplayBase::%s: User mixer res. wxh = %dx%d | DisplayBase::%s: InitColorModes failed for display = %d | DisplayBase::%s: Unable to create ColorManagerProxy for display = %d | vendor.display.disable_hdr_lut_gen
+00134878	sdm::DisplayBase::SetMaxMixerStages	100	part001.c	
+001348f0	sdm::DisplayBase::InitializeColorModes	1076	part001.c	DisplayBase::%s: GetNumModes failed = %d count = %d | InitializeColorModes | DisplayBase::%s: Number of Color Modes = %d | DisplayBase::%s: Failed | DisplayBase::%s: Color Mode[%d]: Name = %s mode_id = %d | DisplayBase::%s: Failed for get attributes of mode_id = %d
+00134d80	sdm::DisplayBase::Deinit	192	part001.c	
+00134e54	sdm::DisplayBase::CheckMinMixerResolution	248	part001.c	DisplayBase::%s: Cap min mixer resolution | CheckMinMixerResolution
+00134f4c	sdm::DisplayBase::BuildLayerStackStats	244	part001.c	DisplayBase::%s: LayerStack layer_count: %d, app_layer_count: %d, gpu_target_index: %d, display type: %d | BuildLayerStackStats | DisplayBase::%s: Layer count is zero
+00135040	sdm::DisplayBase::ValidateGPUTargetParams	408	part001.c	DisplayBase::%s: Invalid src rect for GPU target layer | DisplayBase::%s: Invalid dst rect for GPU target layer | ValidateGPUTargetParams | DisplayBase::%s: GPU target layer dst rect is not with in limits gpu wxh %fx%f, mixer wxh %dx%d
+001351d8	sdm::DisplayBase::Prepare	476	part001.c	DisplayBase::%s: Entering Prepare for display type : %d | Prepare | DisplayBase::%s: HandleHDR failed | DisplayBase::%s: Exiting Prepare for display type : %d
+001353cc	sdm::DisplayBase::HandleHDR	524	part001.c	hal_hdr | DisplayBase::%s: Setting color mode = %s | HandleHDR
+001355f8	sdm::DisplayBase::Commit	532	part001.c	DisplayBase::%s: Commit: Corresponding Prepare() is not called for display = %d | Commit | DisplayBase::%s: Entering commit for display type : %d | DisplayBase::%s: ColorManager::Commit(...) isn't working | DisplayBase::%s: Exiting commit for display type : %d
+00135820	sdm::DisplayBase::CommitLayerParams	212	part001.c	
+001358f4	sdm::DisplayBase::PostCommitLayerParams	524	part001.c	
+00135b28	sdm::DisplayBase::Flush	284	part001.c	DisplayBase::%s: Unable to flush display = %d | Flush
+00135c58	sdm::DisplayBase::GetDisplayState	88	part001.c	
+00135cb0	sdm::DisplayBase::GetNumVariableInfoConfigs	88	part001.c	
+00135d1c	sdm::DisplayBase::GetConfig	256	part001.c	
+00135e30	sdm::DisplayBase::GetConfig	440	part001.c	
+0013603c	sdm::DisplayBase::GetActiveConfig	88	part001.c	
+001360a8	sdm::DisplayBase::GetVSyncState	96	part001.c	
+00136108	sdm::DisplayBase::SetDisplayState	704	part001.c	DisplayBase::%s: Set state = %d, display %d | SetDisplayState | DisplayBase::%s: Same state transition is requested. | DisplayBase::%s: Spurious state = %d transition requested.
+001363dc	sdm::DisplayBase::SetActiveConfig	384	part001.c	
+00136578	sdm::DisplayBase::ReconfigureDisplay	820	part001.c	DisplayBase::%s: Display reconfigured. | ReconfigureDisplay
+001368d4	sdm::DisplayBase::Dump	2840	part001.c	device type: |  state:  |  vsync on:  |  max. mixer stages:  |  num configs:  |  active config index:  |  res:  |  format:  |  dpi:  |  fps:  |  vsync period:  |  ROI(LTRB)# |  LEFT( |  RIGHT( |  Partial FB ROI(LTRB):( |  |-----|-------------|--------|----|--------|-------------|--------------------------|---------------------|------------ |  | Idx |  Comp Type  |  Split | WB |  Pipe  |    W x H    |          Format          |  Src Rect (L T R B) |  Dst Rect ( | Rot-1 | -     |  | %3s | %11s | %6s | %2s | 0x%04x | %4d x %4d | %24s | %4d %4d %4d %4d | %4d %4d %4d %4d | %2s | %10s | %9s | %2s | %3s | 0x%08x | %3d x %3d | Comp-1 |  No hardware layers programmed
+001374a8	sdm::DisplayBase::GetName	40	part001.c	UNKNOWN
+001374d0	snprintf	164	part001.c	
+00137574	std::ostringstream::~ostringstream	132	part001.c	
+001375f8	sdm::DisplayBase::ColorSVCRequestRoute	124	part001.c	
+00137688	sdm::DisplayBase::GetColorModeCount	164	part001.c	DisplayBase::%s: Number of modes from color manager = %d | GetColorModeCount
+00137740	sdm::DisplayBase::GetColorModes	308	part001.c	DisplayBase::%s: Color Mode[%d]: Name = %s mode_id = %d | GetColorModes
+0013788c	sdm::DisplayBase::GetColorModeAttr	232	part001.c	DisplayBase::%s: Failed: Mode %s without attribute | GetColorModeAttr
+00137988	sdm::DisplayBase::SetColorMode	816	part001.c	DisplayBase::%s: Failed: Forbid setting HDR Mode : %s when HDR playback off | SetColorMode
+00137cec	sdm::DisplayBase::IsSupportColorModeAttribute	64	part001.c	
+00137d2c	sdm::DisplayBase::GetValueOfModeAttribute	284	part001.c	
+00137e48	sdm::DisplayBase::SetColorModeInternal	324	part001.c	DisplayBase::%s: Color Mode = %s | SetColorModeInternal | DisplayBase::%s: Color Mode Name = %s corresponding mode_id = %d | DisplayBase::%s: Failed for mode id = %d | DisplayBase::%s: Failed: Unknown Mode : %s
+00137f8c	sdm::DisplayBase::GetHdrColorMode	1612	part001.c	DisplayBase::%s: corresponding hdr mode  = %s | GetHdrColorMode | DisplayBase::%s: First hdr mode = %s | DisplayBase::%s: Failed: Unknown Mode : %s
+0013864c	sdm::DisplayBase::SetColorTransform	120	part001.c	
+001386d8	sdm::DisplayBase::GetDefaultColorMode	288	part001.c	DisplayBase::%s: Failed for get default color mode id | GetDefaultColorMode
+00138810	sdm::DisplayBase::ApplyDefaultDisplayMode	84	part001.c	
+00138878	sdm::DisplayBase::SetCursorPosition	168	part001.c	
+00138934	sdm::DisplayBase::GetRefreshRateRange	220	part001.c	
+00138a28	sdm::DisplayBase::SetVSyncState	128	part001.c	
+00138abc	sdm::DisplayBase::SetMixerResolution	116	part001.c	
+00138b44	sdm::DisplayBase::ReconfigureMixer	236	part001.c	DisplayBase::%s: Reconfiguring mixer with width : %d, height : %d | ReconfigureMixer
+00138c48	sdm::DisplayBase::GetMixerResolution	120	part001.c	
+00138cc0	sdm::DisplayBase::NeedsDownScale	84	part001.c	
+00138d14	sdm::DisplayBase::NeedsMixerReconfiguration	904	part001.c	DisplayBase::%s: Required mixer width : %d, height : %d | NeedsMixerReconfiguration | DisplayBase::%s: Max area layer at index : %d
+001390dc	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::vector	100	part001.c	
+00139160	sdm::DisplayBase::SetFrameBufferConfig	416	part001.c	DisplayBase::%s: Unsupported resolution: (%dx%d) | SetFrameBufferConfig | DisplayBase::%s: New framebuffer resolution (%dx%d)
+00139318	sdm::DisplayBase::GetFrameBufferConfig	100	part001.c	
+0013937c	sdm::DisplayBase::SetDetailEnhancerData	104	part001.c	
+001393f8	sdm::DisplayBase::GetDisplayPort	88	part001.c	
+00139450	sdm::DisplayBase::IsPrimaryDisplay	56	part001.c	
+00139488	sdm::DisplayBase::SetCompositionState	92	part001.c	
+001394f8	std::vector<sdm::SDEDisplayMode,std::allocator<sdm::SDEDisplayMode>>::resize	68	part001.c	
+0013953c	sdm::DisplayBase::GetClientTargetSupport	332	part001.c	DisplayBase::%s: Unsupported width = %d height = %d | GetClientTargetSupport | DisplayBase::%s: Unsupported format = %d | DisplayBase::%s: Unsupported Transfer Request = %d Color Primary = %d | DisplayBase::%s: Unsupported Color Primary = %d
+00139688	sdm::DisplayBase::ValidateScaling	496	part001.c	
+001398c4	sdm::DisplayBase::ValidateDataspace	156	part001.c	DisplayBase::%s: Unsupported Color Primary = %d | ValidateDataspace | DisplayBase::%s: Unsupported Transfer Request = %d
+00139960	sdm::HWVirtual::SetMixerAttributes	8	part001.c	
+00139968	drm_utils::DRMLogger::~DRMLogger	4	part001.c	
+0013996c	sdm::HWDeviceDRM::SetAutoRefresh	8	part001.c	
+00139974	sdm::DisplayBase::~DisplayBase	208	part001.c	
+00139a44	sdm::HWDevice::~HWDevice	4	part001.c	
+00139a48	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::destroy	76	part001.c	
+00139a94	std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,void*>>>::__destroy<std::pair<std::string_const,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>	60	part001.c	
+00139ad0	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::destroy	80	part001.c	
+00139b20	std::__tree<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>>>::destroy	64	part001.c	
+00139b60	std::__vector_base<sdm::Layer,std::allocator<sdm::Layer>>::~__vector_base	152	part001.c	
+00139bf8	sdm::HWDisplayAttributes::operator!=	236	part001.c	
+00139ce4	std::ostringstream::~ostringstream	140	part001.c	
+00139d70	std::ostringstream::~ostringstream	140	part001.c	
+00139dfc	std::ostringstream::~ostringstream	148	part001.c	
+00139e90	std::stringbuf::~stringbuf	64	part001.c	
+00139ed0	std::stringbuf::~stringbuf	72	part001.c	
+00139f18	std::stringbuf::seekoff	244	part001.c	
+0013a00c	std::stringbuf::seekpos	20	part001.c	
+0013a020	std::stringbuf::underflow	80	part001.c	
+0013a070	std::stringbuf::pbackfail	112	part001.c	
+0013a0e0	std::stringbuf::overflow	384	part001.c	
+0013a26c	sdm::HWPanelInfo::operator!=	440	part001.c	
+0013a424	std::vector<unsigned_long,std::allocator<unsigned_long>>::assign<unsigned_long*>	316	part001.c	
+0013a560	std::vector<unsigned_long,std::allocator<unsigned_long>>::__vallocate	68	part001.c	
+0013a5a4	std::__throw_length_error	60	part001.c	
+0013a5f4	std::length_error::length_error	48	part001.c	
+0013a624	std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::vector	128	part001.c	
+0013a6bc	std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::__vallocate	80	part001.c	
+0013a70c	std::__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::~__vector_base	104	part001.c	
+0013a778	std::pair<std::string,std::string>::pair	48	part001.c	
+0013a7c4	std::allocator_traits<std::allocator<std::pair<std::string,std::string>>>::__destroy<std::pair<std::string,std::string>>	68	part001.c	
+0013a808	std::__put_character_sequence<char,std::char_traits<char>>	296	part001.c	
+0013a98c	std::__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0013ab38	std::stringbuf::str	312	part001.c	
+0013ac70	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::find<std::string>	268	part001.c	
+0013ad7c	std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::assign<std::pair<std::string,std::string>*>	432	part001.c	
+0013af30	std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::__vdeallocate	100	part001.c	
+0013af98	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::find<std::string>	268	part001.c	
+0013b0a4	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__vallocate	68	part001.c	
+0013b0e8	std::vector<unsigned_int,std::allocator<unsigned_int>>::__push_back_slow_path<unsigned_int_const&>	292	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0013b244	std::vector<unsigned_int,std::allocator<unsigned_int>>::__swap_out_circular_buffer	120	part001.c	
+0013b2bc	std::vector<sdm::SDEDisplayMode,std::allocator<sdm::SDEDisplayMode>>::__append	420	part001.c	
+0013b4b0	std::__split_buffer<sdm::SDEDisplayMode,std::allocator<sdm::SDEDisplayMode>&>::__split_buffer	128	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0013b530	std::vector<sdm::SDEDisplayMode,std::allocator<sdm::SDEDisplayMode>>::__swap_out_circular_buffer	120	part001.c	
+0013b5a8	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::erase	64	part001.c	
+0013b5e8	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__remove_node_pointer	132	part001.c	
+0013b66c	std::__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+0013ba20	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::__emplace_unique_impl<std::pair<char*,sdm::SDEDisplayMode*>>	176	part001.c	
+0013baf4	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::__construct_node<std::pair<char*,sdm::SDEDisplayMode*>>	92	part001.c	
+0013bb70	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::__find_equal<std::__value_type<std::string,sdm::SDEDisplayMode*>>	292	part001.c	
+0013bc94	std::__tree<std::__value_type<std::string,sdm::SDEDisplayMode*>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::SDEDisplayMode*>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::SDEDisplayMode*>>>::__insert_node_at	84	part001.c	
+0013bce8	std::__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0013be80	std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::string,sdm::SDEDisplayMode*>,void*>>>::operator()	76	part001.c	
+0013becc	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::__emplace_unique_impl<std::pair<char*,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>	176	part001.c	
+0013bfa0	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::__construct_node<std::pair<char*,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>	108	part001.c	
+0013c02c	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::__find_equal<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>	292	part001.c	
+0013c150	std::__tree<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>>>::__insert_node_at	84	part001.c	
+0013c1a4	std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>>,void*>>>::operator()	68	part001.c	
+0013c1e8	_GLOBAL__sub_I_display_base.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0013c3f4	sdm::DisplayPrimary::DisplayPrimary	152	part001.c	
+0013c4a0	sdm::DisplayPrimary::Init	364	part001.c	DisplayPrimary::%s: Retaining current display mode. Current = %d, Requested = %d | DisplayPrimary::%s: Failed to create hardware events interface. Error = %d
+0013c620	sdm::DisplayPrimary::Prepare	728	part001.c	
+0013c90c	sdm::DisplayPrimary::NeedsAVREnable	68	part001.c	
+0013c950	sdm::DisplayPrimary::Commit	292	part001.c	
+0013ca94	sdm::DisplayPrimary::SetDisplayState	100	part001.c	
+0013cb0c	sdm::DisplayPrimary::SetIdleTimeoutMs	96	part001.c	
+0013cb80	sdm::DisplayPrimary::SetDisplayMode	512	part001.c	DisplayPrimary::%s: Invalid panel mode parameters. Requested = %d | SetDisplayMode | DisplayPrimary::%s: Invalid display state = %d. Panel must be on. | DisplayPrimary::%s: Same display mode requested. Current = %d, Requested = %d | DisplayPrimary::%s: Retaining current display mode. Current = %d, Requested = %d
+0013cd94	sdm::DisplayPrimary::SetPanelBrightness	88	part001.c	
+0013ce00	sdm::DisplayPrimary::GetRefreshRateRange	132	part001.c	
+0013ce98	sdm::DisplayPrimary::SetRefreshRate	208	part001.c	DisplayPrimary::%s: Invalid Fps = %d request | SetRefreshRate
+0013cf80	sdm::DisplayPrimary::VSync	108	part001.c	
+0013cfec	sdm::DisplayPrimary::VSync	116	part001.c	
+0013d060	sdm::DisplayPrimary::IdleTimeout	72	part001.c	
+0013d0a8	sdm::DisplayPrimary::IdleTimeout	96	part001.c	
+0013d108	sdm::DisplayPrimary::ThermalEvent	92	part001.c	
+0013d178	sdm::DisplayPrimary::ThermalEvent	16	part001.c	
+0013d188	sdm::DisplayPrimary::IdlePowerCollapse	56	part001.c	
+0013d1d4	sdm::DisplayPrimary::IdlePowerCollapse	16	part001.c	
+0013d1e4	sdm::DisplayPrimary::GetPanelBrightness	88	part001.c	
+0013d250	sdm::DisplayPrimary::ControlPartialUpdate	256	part001.c	DisplayPrimary::%s: Same state transition is requested. | ControlPartialUpdate | DisplayPrimary::%s: partial update is not applicable for display=%d
+0013d364	sdm::DisplayPrimary::DisablePartialUpdateOneFrame	68	part001.c	
+0013d3a8	sdm::DisplayPrimary::SetDynamicDSIClock	344	part001.c	DisplayPrimary::%s: BitClk update is not supported for display=%d | SetDynamicDSIClock | DisplayPrimary::%s: Invalid setting %d, Clk. already set %d
+0013d51c	sdm::DisplayPrimary::GetDynamicDSIClock	88	part001.c	
+0013d588	sdm::DisplayPrimary::GetSupportedDSIClock	88	part001.c	
+0013d5f4	sdm::DisplayPrimary::~DisplayPrimary	84	part001.c	
+0013d648	sdm::DisplayPrimary::~DisplayPrimary	92	part001.c	
+0013d6a4	sdm::DisplayPrimary::~DisplayPrimary	92	part001.c	
+0013d700	sdm::DisplayPrimary::~DisplayPrimary	100	part001.c	
+0013d764	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::__vdeallocate	56	part001.c	
+0013d79c	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::clear	116	part001.c	
+0013d810	_GLOBAL__sub_I_display_primary.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0013da1c	sdm::DisplayHDMI::DisplayHDMI	256	part001.c	
+0013db3c	sdm::DisplayHDMI::Init	1472	part001.c	/vendor/resolutions.txt | DisplayHDMI::%s: Computing best resolution | vendor.display.hdmi_s3d_mode | DisplayHDMI::%s: Getting best resolution from file | DisplayHDMI::%s: DS enabled. User config = %d | DisplayHDMI::%s: Mixer wxh = %dx%d Display wxh= %dx%d | DisplayHDMI::%s: Failed to create hardware events interface. Error = %d
+0013e1a0	std::ifstream::open	76	part001.c	
+0013e1ec	sdm::DisplayHDMI::GetBestConfigFromFile	2312	part001.c	yuv422 | yuv422d | yuv420 | yuv420d | yuv444 | DisplayHDMI::%s: Num modes = %d | GetBestConfigFromFile | DisplayHDMI::%s: Hash found | DisplayHDMI::%s: Delimiter : not found | DisplayHDMI::%s: Colon found at %d | DisplayHDMI::%s: Invalid svd %d | DisplayHDMI::%s: Preferred format = %d | DisplayHDMI::%s: Display supports vic %d!.. index = %d | DisplayHDMI::%s: RGB not supported by Display attributes[%d] | DisplayHDMI::%s: Invalid color token %s | DisplayHDMI::%s: Display does not support vic %d  | DisplayHDMI::%s: YUV not supported by Display attributes[%d] | DisplayHDMI::%s: Invalid format %d | DisplayHDMI::%s: RGB is supported by Display attributes[%d] | DisplayHDMI::%s: YUV is supported by Display attributes[%d] | DisplayHDMI::%s: Unable to set RGB for 480p | DisplayHDMI::%s: 480p is not supported! | DisplayHDMI::%s: Selected 480p RGB, Display attributes[%d]
+0013ed14	sdm::DisplayHDMI::GetBestConfig	1184	part001.c	DisplayHDMI::%s: hdmi_modes val = %u | GetBestConfig | DisplayHDMI::%s: Number of modes = %d | DisplayHDMI::%s: Index = %d. wxh = %dx%d | DisplayHDMI::%s: Best index = %d .Best pixel clock = %d .Previous best was %d | DisplayHDMI::%s: Same pix clock. clock = %d . v1 = %d.. v2 = %d | DisplayHDMI::%s: Standard vic already selected | DisplayHDMI::%s: Selecting Standard vic now. Best index = %d | DisplayHDMI::%s: Best index = %d .Best xpixel  = %d .Previous best was %d | DisplayHDMI::%s: Best index = %d .Best ypixel  = %d .Previous best was %d | DisplayHDMI::%s: Best index = %d .Best vsync_period  = %d .Previous best was %d | DisplayHDMI::%s: %s, could not support S3D mode from EDID info. S3D mode is %d
+0013f200	sdm::DisplayHDMI::GetClosestConfig	436	part001.c	DisplayHDMI::%s: Closest config index = %d | GetClosestConfig
+0013f3ec	sdm::DisplayHDMI::GetScanSupport	232	part001.c	
+0013f4d4	std::ifstream::~ifstream	84	part001.c	
+0013f528	sdm::DisplayHDMI::Prepare	664	part001.c	
+0013f7d4	sdm::DisplayHDMI::SetS3DMode	308	part001.c	
+0013f908	sdm::DisplayHDMI::GetRefreshRateRange	132	part001.c	
+0013f9a0	sdm::DisplayHDMI::SetRefreshRate	120	part001.c	
+0013fa2c	sdm::DisplayHDMI::IsUnderscanSupported	64	part001.c	
+0013fa6c	sdm::DisplayHDMI::OnMinHdcpEncryptionLevelChange	88	part001.c	
+0013fad8	std::vector<unsigned_int,std::allocator<unsigned_int>>::vector	76	part001.c	
+0013fb44	std::vector<sdm::HWDisplayAttributes,std::allocator<sdm::HWDisplayAttributes>>::vector	88	part001.c	
+0013fbbc	sdm::DisplayHDMI::VSync	108	part001.c	
+0013fc28	sdm::DisplayHDMI::VSync	116	part001.c	
+0013fc9c	sdm::DisplayHDMI::~DisplayHDMI	104	part001.c	
+0013fd04	sdm::DisplayHDMI::~DisplayHDMI	112	part001.c	
+0013fd74	sdm::DisplayHDMI::~DisplayHDMI	120	part001.c	
+0013fdec	sdm::DisplayHDMI::~DisplayHDMI	128	part001.c	
+0013fe6c	std::__tree<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::__map_value_compare<sdm::LayerBufferS3DFormat,std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::less<sdm::LayerBufferS3DFormat>,true>,std::allocator<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>>>::destroy	64	part001.c	
+0013feac	std::ifstream::~ifstream	96	part001.c	
+0013ff0c	std::ifstream::~ifstream	92	part001.c	
+0013ff68	std::ifstream::~ifstream	104	part001.c	
+0013ffd0	std::filebuf::~filebuf	92	part001.c	
+0014004c	std::filebuf::close	120	part001.c	
+001400d8	std::filebuf::~filebuf	36	part001.c	
+001400fc	std::filebuf::imbue	240	part001.c	
+001401ec	std::filebuf::setbuf	248	part001.c	
+001402e4	std::filebuf::seekoff	192	part001.c	
+001403a4	std::filebuf::seekpos	112	part001.c	
+00140414	std::filebuf::sync	496	part001.c	
+00140604	std::filebuf::underflow	632	part001.c	
+0014087c	std::filebuf::pbackfail	96	part001.c	
+001408dc	std::filebuf::overflow	476	part001.c	
+00140ab8	std::__throw_bad_cast	52	part001.c	
+00140aec	std::filebuf::__write_mode	104	part001.c	
+00140b54	std::__tree<std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayInterfaceFormat>>>::destroy	80	part001.c	
+00140ba4	std::filebuf::filebuf	256	part001.c	
+00140ccc	std::filebuf::open	344	part001.c	
+00140e24	std::__tree<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::__map_value_compare<sdm::LayerBufferS3DFormat,std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::less<sdm::LayerBufferS3DFormat>,true>,std::allocator<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>>>::__emplace_unique_key_args<sdm::LayerBufferS3DFormat,std::pair<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>>	200	part001.c	
+00140eec	std::__tree<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::__map_value_compare<sdm::LayerBufferS3DFormat,std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>,std::less<sdm::LayerBufferS3DFormat>,true>,std::allocator<std::__value_type<sdm::LayerBufferS3DFormat,sdm::HWS3DMode>>>::__insert_node_at	84	part001.c	
+00140f40	std::vector<unsigned_int,std::allocator<unsigned_int>>::__vallocate	68	part001.c	
+00140f84	std::vector<sdm::HWDisplayAttributes,std::allocator<sdm::HWDisplayAttributes>>::__vallocate	84	part001.c	
+00140fd8	std::__tree<std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayInterfaceFormat>>>::__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+00141098	std::__tree<std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayInterfaceFormat>>>::__find_equal<std::string>	292	part001.c	
+001411bc	std::__tree<std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayInterfaceFormat>>>::__insert_node_at	84	part001.c	
+00141210	std::getline<char,std::char_traits<char>,std::allocator<char>>	324	part001.c	
+00141390	std::__tree<std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayInterfaceFormat>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayInterfaceFormat>>>::find<std::string>	268	part001.c	
+0014149c	_GLOBAL__sub_I_display_hdmi.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001416a8	sdm::DisplayVirtual::DisplayVirtual	76	part001.c	
+001416f4	sdm::DisplayVirtual::Init	540	part001.c	
+00141974	sdm::DisplayVirtual::GetNumVariableInfoConfigs	60	part001.c	
+001419b0	sdm::DisplayVirtual::GetConfig	84	part001.c	
+00141a04	sdm::DisplayVirtual::GetActiveConfig	56	part001.c	
+00141a3c	sdm::DisplayVirtual::SetActiveConfig	640	part001.c	DisplayVirtual::%s: Virtual display resolution changed to[%dx%d] | SetActiveConfig
+00141ce4	sdm::DisplayVirtual::Prepare	548	part001.c	
+00141f1c	sdm::DisplayVirtual::~DisplayVirtual	36	part001.c	
+00141f40	_GLOBAL__sub_I_display_virtual.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0014214c	sdm::CompManager::Init	320	part001.c	
+001422a8	sdm::CompManager::Deinit	100	part001.c	
+00142328	sdm::CompManager::RegisterDisplay	644	part001.c	CompManager::%s: registered display bit mask 0x%x, configured display bit mask 0x%x, display type %d | RegisterDisplay
+001425dc	sdm::CompManager::UnregisterDisplay	292	part001.c	CompManager::%s: registered display bit mask 0x%x, configured display bit mask 0x%x, display type %d | UnregisterDisplay
+00142720	sdm::CompManager::ReconfigureDisplay	392	part001.c	CompManager::%s: Unable to Reconfigure strategy. | ReconfigureDisplay
+001428c4	sdm::CompManager::PrepareStrategyConstraints	408	part001.c	CompManager::%s: Secure layer present for LET. Fallingback to GPU | PrepareStrategyConstraints
+00142a60	sdm::CompManager::PrePrepare	112	part001.c	
+00142aec	sdm::CompManager::SupportLayerAsCursor	184	part001.c	
+00142ba4	sdm::CompManager::Prepare	312	part001.c	CompManager::%s: Composition strategies exhausted for display = %d | Prepare
+00142d00	sdm::CompManager::PostPrepare	100	part001.c	
+00142d80	sdm::CompManager::Commit	88	part001.c	
+00142df4	sdm::CompManager::ReConfigure	224	part001.c	CompManager::%s: Reconfigure failed for display = %d | ReConfigure
+00142ef0	sdm::CompManager::PostCommit	208	part001.c	CompManager::%s: registered display bit mask 0x%x, configured display bit mask 0x%x, display type %d | PostCommit
+00142fe0	sdm::CompManager::Purge	72	part001.c	
+00143044	sdm::CompManager::SetIdleTimeoutMs	76	part001.c	
+001430ac	sdm::CompManager::ProcessIdleTimeout	56	part001.c	
+001430e8	sdm::CompManager::ProcessThermalEvent	68	part001.c	
+00143130	sdm::CompManager::ProcessIdlePowerCollapse	72	part001.c	
+00143194	sdm::CompManager::SetMaxMixerStages	100	part001.c	
+00143214	sdm::CompManager::ControlPartialUpdate	60	part001.c	
+00143254	sdm::CompManager::ValidateScaling	88	part001.c	
+001432ac	sdm::CompManager::ValidateAndSetCursorPosition	28	part001.c	
+001432c8	sdm::CompManager::SetMaxBandwidthMode	40	part001.c	
+001432f0	sdm::CompManager::GetScaleLutConfig	16	part001.c	
+00143300	sdm::CompManager::SetDetailEnhancerData	88	part001.c	
+00143374	sdm::CompManager::SetCompositionState	84	part001.c	
+001433e4	sdm::CompManager::ControlDpps	36	part001.c	
+00143408	sdm::CompManager::SetDisplayState	236	part001.c	CompManager::%s: configured_displays_ = 0x%x | SetDisplayState | CompManager::%s: safe_mode = %d | bitset reset argument out of range
+001434f8	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::assign<sdm::HWPipeCaps*>	316	part001.c	
+00143634	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::__vallocate	68	part001.c	
+00143678	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__assign_multi<std::__tree_const_iterator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__tree_node<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,void*>*,long>>	400	part001.c	
+00143848	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__detach	104	part001.c	
+001438b0	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__node_insert_multi	120	part001.c	
+00143928	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::assign<sdm::LayerBufferFormat*>	316	part001.c	
+00143a64	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::__vallocate	68	part001.c	
+00143aa8	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__insert_node_at	84	part001.c	
+00143afc	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__emplace_multi<std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>const&>	168	part001.c	
+00143ba4	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__construct_node<std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>const&>	88	part001.c	
+00143c1c	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::vector	100	part001.c	
+00143ca0	std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,void*>>>::operator()	76	part001.c	
+00143cec	std::__count_bool_true<std::__bitset<1ul,3ul>,true>	188	part001.c	
+00143da8	std::__equal_aligned<std::__bitset<1ul,3ul>,true,true>	228	part001.c	
+00143e8c	std::__throw_out_of_range	60	part001.c	
+00143edc	std::out_of_range::out_of_range	48	part001.c	
+00143f0c	_GLOBAL__sub_I_comp_manager.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00144118	sdm::Strategy::Strategy	292	part001.c	
+00144298	sdm::Strategy::Init	220	part001.c	Strategy::%s: Failed to create strategy
+00144374	sdm::Strategy::Deinit	88	part001.c	
+001443cc	sdm::Strategy::Start	196	part001.c	Strategy::%s: GPU composition is enabled and GPU target buffer not provided. | Start
+00144490	sdm::Strategy::GenerateROI	412	part001.c	
+0014462c	sdm::Strategy::Stop	24	part001.c	
+00144644	sdm::Strategy::GetNextStrategy	596	part001.c	
+00144928	sdm::Strategy::Reconfigure	268	part001.c	
+00144a34	sdm::Strategy::SetCompositionState	152	part001.c	Strategy::%s: composition type = %d, enable = %d | SetCompositionState
+00144acc	sdm::Strategy::Purge	24	part001.c	
+00144ae4	sdm::Strategy::SetIdleTimeoutMs	28	part001.c	
+00144b00	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::vector	100	part001.c	
+00144b84	std::map<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>,std::less<sdm::HWSubBlockType>,std::allocator<std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::map	56	part001.c	
+00144bd4	std::map<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>,std::less<sdm::HWSubBlockType>,std::allocator<std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__tree_node<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,void*>*,long>>>	160	part001.c	
+00144c74	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__emplace_hint_unique_key_args<sdm::HWSubBlockType,std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>const&>	144	part001.c	
+00144d04	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__find_equal<sdm::HWSubBlockType>	296	part001.c	
+00144e2c	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__find_equal<sdm::HWSubBlockType>	96	part001.c	
+00144e8c	std::vector<unsigned_long,std::allocator<unsigned_long>>::vector	100	part001.c	
+00144f10	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::vector	100	part001.c	
+00144f94	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__vallocate	68	part001.c	
+00144fd8	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::__push_back_slow_path<sdm::Layer_const&>	336	part001.c	
+00145170	std::__split_buffer<sdm::Layer,std::allocator<sdm::Layer>&>::__split_buffer	128	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+001451f0	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::__swap_out_circular_buffer	100	part001.c	
+00145254	std::__split_buffer<sdm::Layer,std::allocator<sdm::Layer>&>::~__split_buffer	136	part001.c	
+001452dc	std::allocator_traits<std::allocator<sdm::Layer>>::__construct_backward<sdm::Layer*>	248	part001.c	
+001453d4	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::assign<sdm::LayerRect_const*>	316	part001.c	
+00145510	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__push_back_slow_path<sdm::LayerRect>	296	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00145670	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__swap_out_circular_buffer	120	part001.c	
+001456e8	sdm::ResourceDefault::CreateResourceDefault	96	part001.c	
+0014575c	sdm::ResourceDefault::Init	604	part001.c	ResourceDefault::%s: hw_rev=%x, DMA=%d RGB=%d VIG=%d | ResourceDefault::%s: Max scaling setting is invalid! max_scale_down = %d, max_scale_up = %d | ResourceDefault::%s: Number of H/W pipes is Zero!
+001459b8	sdm::ResourceDefault::DestroyResourceDefault	36	part001.c	
+001459dc	sdm::ResourceDefault::Deinit	8	part001.c	
+001459e4	sdm::ResourceDefault::ResourceDefault	228	part001.c	
+00145b10	std::vector<sdm::ResourceDefault::SourcePipe,std::allocator<sdm::ResourceDefault::SourcePipe>>::resize	60	part001.c	
+00145b4c	sdm::ResourceDefault::RegisterDisplay	220	part001.c	ResourceDefault::%s: RegisterDisplay, invalid type %d | RegisterDisplay
+00145c28	sdm::ResourceDefault::UnregisterDisplay	72	part001.c	
+00145c70	sdm::ResourceDefault::ReconfigureDisplay	92	part001.c	
+00145cd0	sdm::ResourceDefault::Start	28	part001.c	
+00145cec	sdm::ResourceDefault::Stop	28	part001.c	
+00145d08	sdm::ResourceDefault::Prepare	968	part001.c	ResourceDefault::%s: ==== Resource reserving start: hw_block = %d ==== | Prepare | ResourceDefault::%s: More than one FB layers | ResourceDefault::%s: Resource config failed | ResourceDefault::%s: Not an FB layer | ResourceDefault::%s: Get left pipe failed: hw_block_id = %d, need_scale = %d | ResourceDefault::%s: 2 pipes acquired for FB layer, left_pipe = %x, right_pipe = %x | ResourceDefault::%s: Get right pipe failed: hw_block_id = %d, need_scale = %d | ResourceDefault::%s: Resource reserving failed! hw_block = %d | ResourceDefault::%s: 1 pipe acquired for FB layer, left_pipe = %x
+001460d0	sdm::ResourceDefault::Config	536	part001.c	ResourceDefault::%s: ==== FB layer Config ==== | Config | input layer src_rect | input layer dst_rect | cropped src_rect | cropped dst_rect | left pipe src | left pipe dst | right pipe src | right pipe dst
+001462e8	sdm::ResourceDefault::IsScalingNeeded	76	part001.c	
+00146334	sdm::ResourceDefault::GetPipe	128	part001.c	
+001463b4	sdm::ResourceDefault::ResourceStateLog	220	part001.c	ResourceDefault::%s: ==== resource manager pipe state ==== | ResourceStateLog | ResourceDefault::%s: index = %d, id = %x, hw_block = %d, owner = %s | kernel mode
+00146490	sdm::ResourceDefault::SetDecimationFactor	196	part001.c	ResourceDefault::%s: horizontal_decimation %d, vertical_decimation %d | SetDecimationFactor
+00146554	sdm::ResourceDefault::PostPrepare	48	part001.c	
+00146588	sdm::ResourceDefault::Commit	48	part001.c	
+001465bc	sdm::ResourceDefault::PostCommit	248	part001.c	ResourceDefault::%s: Resource for hw_block = %d, frame_count = %d | PostCommit
+001466d0	sdm::ResourceDefault::Purge	184	part001.c	ResourceDefault::%s: display id = %d | Purge
+001467a4	sdm::ResourceDefault::SetMaxMixerStages	48	part001.c	
+001467d8	sdm::ResourceDefault::SearchPipe	64	part001.c	
+00146818	sdm::ResourceDefault::NextPipe	140	part001.c	
+001468a4	sdm::ResourceDefault::SrcSplitConfig	332	part001.c	
+001469f0	sdm::ResourceDefault::SplitRect	192	part001.c	
+00146ab0	sdm::ResourceDefault::DisplaySplitConfig	532	part001.c	
+00146cc4	sdm::ResourceDefault::CalculateCropRects	368	part001.c	
+00146e34	sdm::ResourceDefault::ValidateLayerParams	320	part001.c	ResourceDefault::%s: Input ROI is not integral | ValidateLayerParams | input layer src_rect | input layer dst_rect | ResourceDefault::%s: Invalid input buffer format %d
+00146f74	sdm::ResourceDefault::ValidateDimensions	236	part001.c	ResourceDefault::%s: One pixel downscaling detected crop_w = %.0f, dst_w = %.0f, crop_h = %.0f, dst_h = %.0f | ValidateDimensions | Invalid crop rect | Invalid dst rect
+00147060	sdm::ResourceDefault::AlignPipeConfig	244	part001.c	ResourceDefault::%s: AlignPipeConfig failed | AlignPipeConfig | ResourceDefault::%s: left_pipe should not be invalid
+00147154	sdm::ResourceDefault::ValidatePipeParams	120	part001.c	
+001471cc	sdm::ResourceDefault::ValidateScaling	128	part001.c	
+0014724c	sdm::ResourceDefault::GetScaleFactor	56	part001.c	
+00147284	sdm::ResourceDefault::ValidateDownScaling	208	part001.c	ResourceDefault::%s: scale_x = %.4f, scale_y = %.4f | ValidateDownScaling | ResourceDefault::%s: Scaling down is over the limit: scale_x = %.0f, scale_y = %.0f, has_deci = %d
+00147354	sdm::ResourceDefault::ValidateUpScaling	224	part001.c	ResourceDefault::%s: Scaling up is over limit scale_x = %f | ResourceDefault::%s: Scaling up is over limit scale_y = %f | ValidateUpScaling | ResourceDefault::%s: scale_x = %.4f, scale_y = %.4f
+00147434	sdm::ResourceDefault::CalculateDecimation	136	part001.c	ResourceDefault::%s: Downscaling exceeds the maximum MDP downscale limit but decimation not enabled | CalculateDecimation
+001474bc	sdm::ResourceDefault::ValidateCursorConfig	8	part001.c	
+001474c4	sdm::ResourceDefault::ValidateAndSetCursorPosition	8	part001.c	
+001474cc	sdm::ResourceDefault::SetMaxBandwidthMode	8	part001.c	
+001474d4	sdm::ResourceDefault::GetScaleLutConfig	8	part001.c	
+001474dc	sdm::ResourceDefault::SetDetailEnhancerData	8	part001.c	
+001474e4	sdm::ResourceDefault::Perform	44	part001.c	
+00147510	sdm::ResourceDefault::~ResourceDefault	108	part001.c	
+0014757c	sdm::ResourceDefault::~ResourceDefault	116	part001.c	
+001475f0	std::vector<sdm::ResourceDefault::SourcePipe,std::allocator<sdm::ResourceDefault::SourcePipe>>::__append	372	part001.c	
+001477ac	std::__split_buffer<sdm::ResourceDefault::SourcePipe,std::allocator<sdm::ResourceDefault::SourcePipe>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00147828	std::vector<sdm::ResourceDefault::SourcePipe,std::allocator<sdm::ResourceDefault::SourcePipe>>::__swap_out_circular_buffer	120	part001.c	
+001478a0	_GLOBAL__sub_I_resource_default.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00147aac	sdm::HWResourceInfo::~HWResourceInfo	80	part001.c	
+00147afc	sdm::PPFeaturesConfig::Reset	88	part001.c	
+00147b54	sdm::PPFeaturesConfig::RetrieveNextFeature	92	part001.c	
+00147bb0	sdm::ColorManagerProxy::Init	376	part001.c	libsdm-color.so | CreateColorInterface | DestroyColorInterface | ColorManager::%s: Fail to load = %s | ColorManager::%s: Fail to retrieve = %s from %s
+00147d28	sdm::ColorManagerProxy::Deinit	12	part001.c	
+00147d34	sdm::ColorManagerProxy::ColorManagerProxy	88	part001.c	
+00147dd8	sdm::PPHWAttributes::PPHWAttributes	340	part001.c	generic_panel
+00147f54	sdm::PPFeaturesConfig::PPFeaturesConfig	92	part001.c	
+00147fb0	sdm::PPHWAttributes::~PPHWAttributes	96	part001.c	
+00148010	sdm::ColorManagerProxy::CreateColorManagerProxy	504	part001.c	ColorManager::%s: Fail to get DSPP feature versions | CreateColorManagerProxy | ColorManager::%s: Information for %s isn't available! | libsdm-color.so | ColorManager::%s: PAV2 version is versions = %d, version = %d  | ColorManager::%s: Unable to instantiate concrete ColorInterface from %s
+0014821c	sdm::PPHWAttributes::Set	336	part001.c	
+0014836c	sdm::ColorManagerProxy::~ColorManagerProxy	132	part001.c	
+0014840c	sdm::PPFeaturesConfig::~PPFeaturesConfig	92	part001.c	
+00148468	sdm::ColorManagerProxy::ColorSVCRequestRoute	28	part001.c	
+00148484	sdm::ColorManagerProxy::ApplyDefaultDisplayMode	24	part001.c	
+0014849c	sdm::ColorManagerProxy::NeedsPartialUpdateDisable	60	part001.c	
+001484dc	sdm::ColorManagerProxy::Commit	92	part001.c	
+00148554	snprintf	156	part001.c	
+001485f0	sdm::ColorManagerProxy::ColorMgrGetNumOfModes	36	part001.c	
+00148614	sdm::ColorManagerProxy::ColorMgrGetModes	40	part001.c	
+0014863c	sdm::ColorManagerProxy::ColorMgrSetMode	36	part001.c	
+00148660	sdm::ColorManagerProxy::ColorMgrGetModeInfo	40	part001.c	
+00148688	sdm::ColorManagerProxy::ColorMgrSetColorTransform	40	part001.c	
+001486b0	sdm::ColorManagerProxy::ColorMgrGetDefaultModeID	36	part001.c	
+001486d4	_GLOBAL__sub_I_color_manager.cpp	736	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001489dc	sdm::HWEventsInterface::Create	352	part001.c	SDM_EventThread | /sys/devices/virtual/graphics/fb
+00148ba4	sdm::HWEventsInterface::Destroy	64	part001.c	
+00148be4	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::destroy	64	part001.c	
+00148c24	_GLOBAL__sub_I_hw_events_interface.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00148e30	sdm::HWInfoInterface::Create	92	part001.c	
+00148ea0	sdm::HWInfoInterface::Destroy	36	part001.c	
+00148ec4	sdm::HWInterface::Create	368	part001.c	HWInterface::%s: Undefined display type | Create | HWInterface::%s: Init on HW Intf type %d failed
+00149054	sdm::HWInterface::Destroy	64	part001.c	
+00149094	_GLOBAL__sub_I_hw_interface.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001492a0	sdm::HWInfo::ParseString	184	part001.c	
+00149358	sdm::HWInfo::GetDynamicBWLimits	752	part001.c	/sys/devices/virtual/graphics/fb0/mdp/bw_mode_bitmap | :, =  | default_pipe | camera_pipe | vflip_pipe | hflip_pipe | default | camera | vflip | hflip | HWInfo::%s: File '%s' not found | GetDynamicBWLimits
+001496bc	std::fstream::fstream	212	part001.c	
+001497d0	std::fstream::~fstream	96	part001.c	
+00149830	sdm::HWInfo::GetHWResourceInfo	4528	part001.c	/sys/devices/virtual/graphics/fb | /mdp/caps | :, =  | mdp_version | hw_rev | rot_input_fmts | rot_output_fmts | wb_output_fmts | blending_stages | max_downscale_ratio | max_upscale_ratio | rot_dwnscale_max | max_bandwidth_low | max_bandwidth_high | max_mixer_width | max_pipe_width | max_cursor_size | max_pipe_bw | max_mdp_clk | clk_fudge_factor | fmt_mt_nv12_factor | fmt_mt_factor | fmt_linear_factor | scale_factor | xtra_ff_factor | amortizable_threshold | system_overhead_lines | wb_intf_index | dest_scaler_count | max_dest_scale_up | max_dest_scaler_input_width | max_dest_scaler_output_width | features | pipe_count | pipe_type | pipe_ndx | rects | fmts_supported | cursor | decimation | tile_format | src_split | non_scalar_rgb | perf_calc | dynamic_bw_limit | separate_rotator | qseed3 | has_ppp | concurrent_writeback | libsdmextension.so | HWInfo::%s: SDE Version = %d, SDE Revision = %x, RGB = %d, VIG = %d, DMA = %d, Cursor = %d | GetHWResourceInfo | HWInfo::%s: Upscale Ratio = %d, Downscale Ratio = %d, Blending Stages = %d | HWInfo::%s: SourceSplit = %d QSEED3 = %d | HWInfo::%s: BWC = %d, UBWC = %d, Decimation = %d, Tile Format = %d Concurrent Writeback = %d | HWInfo::%s: MaxLowBw = %lu , MaxHighBw = % lu | HWInfo::%s: MaxPipeBw = %lu KBps, MaxSDEClock = % lu Hz, ClockFudgeFactor = %f | HWInfo::%s: Prefill factors: Tiled_NV12 = %d, Tiled = %d, Linear = %d, Scale = %d, Fudge_factor = %d | HWInfo::%s: Failed to read dynamic band width info | HWInfo::%s: File '%s' not found | HWInfo::%s: Has Support for multiple bw limits shown below | HWInfo::%s: Mode-index=%d  total_bw_limit=%d and pipe_bw_limit=%d
+0014aac0	std::fstream::fstream	224	part001.c	
+0014abe0	sdm::HWInfo::InitSupportedFormatMap	108	part001.c	
+0014ac4c	sdm::HWInfo::ParseFormats	188	part001.c	
+0014ad1c	sdm::HWInfo::GetHWRotatorInfo	76	part001.c	
+0014ad68	sdm::HWInfo::GetMDSSRotatorInfo	584	part001.c	/sys/devices/virtual/rotator/mdss_rotator/caps | :, =  | wb_count | downscale | /dev/mdss_rotator | HWInfo::%s: MDSS Rotator: Count = %d, Downscale = %d, Min_downscale = %f | GetMDSSRotatorInfo | HWInfo::%s: File '%s' not found
+0014b024	sdm::HWInfo::GetV4L2RotatorInfo	1336	part001.c	/sys/class/video4linux/video | /name | sde_rotator | /dev/video | /device/caps | :, =  | downscale_compression | min_downscale | HWInfo::%s: V4L2 Rotator: Count = %d, Downscale = %d, Min_downscale = %f, Downscale_compression = %d | GetV4L2RotatorInfo
+0014b6c8	sdm::HWInfo::GetSDMFormat	32	part001.c	
+0014b6e8	sdm::HWInfo::PopulateSupportedFormatMap	296	part001.c	
+0014b850	sdm::HWInfo::GetFirstDisplayInterfaceType	560	part001.c	/sys/devices/virtual/graphics/fb0/msm_fb_type | dtv panel | dp panel | HWInfo::%s: First display is internal display | GetFirstDisplayInterfaceType | HWInfo::%s: First display is HDMI | /sys/devices/virtual/graphics/fb0/connected
+0014bae8	std::fstream::open	72	part001.c	
+0014bb30	sdm::HWInfo::~HWInfo	108	part001.c	
+0014bb9c	sdm::HWInfo::~HWInfo	36	part001.c	
+0014bbc0	std::fstream::~fstream	92	part001.c	
+0014bc1c	std::fstream::~fstream	104	part001.c	
+0014bc84	std::fstream::~fstream	104	part001.c	
+0014bcec	std::fstream::~fstream	100	part001.c	
+0014bd50	std::fstream::~fstream	112	part001.c	
+0014bdc0	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::__push_back_slow_path<sdm::HWPipeCaps_const&>	296	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0014bf20	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::__swap_out_circular_buffer	120	part001.c	
+0014bf98	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::__push_back_slow_path<sdm::LayerBufferFormat_const&>	292	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0014c0f4	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::__swap_out_circular_buffer	120	part001.c	
+0014c16c	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__erase_unique<sdm::HWSubBlockType>	96	part001.c	
+0014c1cc	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::erase	68	part001.c	
+0014c210	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__emplace_unique_key_args<sdm::HWSubBlockType,std::pair<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>	224	part001.c	
+0014c2f0	sdm::HWDevice::HWDevice	452	part001.c	/sys/devices/virtual/graphics/fb
+0014c4dc	sdm::HWDevice::Init	1432	part001.c	/dev/graphics/fb | /dev/fb | HWDevice::%s: access(%s), errno = %d, error = %s | HWDevice::%s: device type = %d should be present | HWDevice::%s: access(%s) successful | HWDevice::%s: access() failed for all possible paths | HWDevice::%s: open %s failed errno = %d, error = %s
+0014cb28	sdm::HWDevice::GetFBNodeIndex	360	part001.c	
+0014ccb0	sdm::HWDevice::PopulateHWPanelInfo	632	part001.c	HWDevice::%s: Device type = %d, Display Port = %d, Display Mode = %d, Device Node = %d, Is Primary = %d | PopulateHWPanelInfo | HWDevice::%s: Partial Update = %d, supported roi_count =%d, Dynamic FPS = %d | HWDevice::%s: Align: left = %d, width = %d, top = %d, height = %d | HWDevice::%s: ROI: min_width = %d, min_height = %d, need_merge = %d | HWDevice::%s: FPS: min = %d, max =%d | HWDevice::%s: Ping Pong Split = %d | HWDevice::%s: Left Split = %d, Right Split = %d
+0014cf28	sdm::HWDevice::PopulateBitClkRates	612	part001.c	%s%d/supported_bitclk | HWDevice::%s: Bit Clk string: %s | PopulateBitClkRates | HWDevice::%s: BitClk file open failed. | HWDevice::%s: %s: bitclk_modes file empty
+0014d18c	sdm::HWDevice::Deinit	96	part001.c	
+0014d1ec	sdm::HWDevice::GetActiveConfig	12	part001.c	
+0014d1f8	sdm::HWDevice::GetNumDisplayAttributes	16	part001.c	
+0014d208	sdm::HWDevice::GetDisplayAttributes	8	part001.c	
+0014d210	sdm::HWDevice::GetHWPanelInfo	88	part001.c	
+0014d268	sdm::HWDevice::SetDisplayAttributes	8	part001.c	
+0014d270	sdm::HWDevice::SetDisplayAttributes	8	part001.c	
+0014d278	sdm::HWDevice::GetConfigIndex	8	part001.c	
+0014d280	sdm::HWDevice::GetConfigIndex	8	part001.c	
+0014d288	sdm::HWDevice::PowerOn	284	part001.c	HWDevice | PowerOn | HWDevice::%s: Driver is processing shutdown sequence | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | FB_BLANK_UNBLANK
+0014d3cc	sdm::HWDevice::PowerOff	8	part001.c	
+0014d3d4	sdm::HWDevice::Doze	8	part001.c	
+0014d3dc	sdm::HWDevice::DozeSuspend	8	part001.c	
+0014d3e4	sdm::HWDevice::Standby	8	part001.c	
+0014d3ec	sdm::HWDevice::Validate	2840	part001.c	HWDevice | Validate | HWDevice::%s: ************************** %s Validate Input *********************** | HWDevice::%s: SDE layer count is %d | HWDevice::%s: left_roi: x = %d, y = %d, w = %d, h = %d | HWDevice::%s: right_roi: x = %d, y = %d, w = %d, h = %d | Right | HWDevice::%s: ******************* Layer[%d] %s pipe Input ****************** | HWDevice::%s: in_w %d, in_h %d, in_f %d | HWDevice::%s: plane_alpha %d, zorder %d, blending %d, horz_deci %d, vert_deci %d, pipe_id = 0x%x, mdp_flags 0x%x | HWDevice::%s: src_rect [%d, %d, %d, %d] | HWDevice::%s: dst_rect [%d, %d, %d, %d] | HWDevice::%s: ************************************************************* | HWDevice::%s: ********************* Output buffer Info ************************ | HWDevice::%s: out_w %d, out_h %d, out_f %d, wb_id %d | HWDevice::%s: ***************************************************************** | HWDevice::%s: ************************ DestScalar[%d] ************************** | HWDevice::%s: Mixer WxH %dx%d flags %x | HWDevice::%s: Panel ROI [%d, %d, %d, %d] | HWDevice::%s: Driver is processing shutdown sequence | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_ATOMIC_COMMIT
+0014df48	sdm::HWDevice::SetFormat	520	part001.c	HWDevice::%s: Unsupported format type %d | SetFormat
+0014e150	sdm::HWDevice::SetBlending	40	part001.c	
+0014e178	sdm::HWDevice::SetRect	60	part001.c	
+0014e1b4	sdm::HWDevice::SetMDPFlags	184	part001.c	
+0014e26c	sdm::HWDevice::SetCSC	80	part001.c	
+0014e2bc	sdm::HWDevice::SetIGC	128	part001.c	
+0014e33c	sdm::HWDevice::DumpLayerCommit	628	part001.c	HWDevice::%s: mdp_commit: flags = %x, release fence = %x | DumpLayerCommit | HWDevice::%s: left_roi: x = %d, y = %d, w = %d, h = %d | HWDevice::%s: right_roi: x = %d, y = %d, w = %d, h = %d | HWDevice::%s: Dest scalar index %d Mixer WxH %dx%d | HWDevice::%s: Panel ROI [%d, %d, %d, %d] | HWDevice::%s: Dest scalar Dst WxH %dx%d | HWDevice::%s: layer = %d, pipe_ndx = %x, z = %d, flags = %x | HWDevice::%s: src_width = %d, src_height = %d, src_format = %d | HWDevice::%s: src_rect: x = %d, y = %d, w = %d, h = %d | HWDevice::%s: dst_rect: x = %d, y = %d, w = %d, h = %d
+0014e5b0	sdm::HWDevice::Commit	1760	part001.c	HWDevice | Commit | HWDevice::%s: *************************** %s Commit Input ************************ | HWDevice::%s: SDE layer count is %d | HWDevice::%s: ****************** Layer[%d] %s pipe Input ******************* | HWDevice::%s: in_w %d, in_h %d, in_f %d, horz_deci %d, vert_deci %d | HWDevice::%s: in_buf_fd %d, in_buf_offset %d, in_buf_stride %d, in_plane_count %d, in_fence %d, layer count %d | HWDevice::%s: ************************************************************* | HWDevice::%s: ********************** Output buffer Info *********************** | HWDevice::%s: out_fd %d, out_offset %d, out_stride %d, acquire_fence %d | HWDevice::%s: ***************************************************************** | HWDevice::%s: retire_fence_fd %d | HWDevice::%s: ******************************************************************* | HWDevice::%s: Driver is processing shutdown sequence | HWDevice::%s: Invalid output buffer fd | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_ATOMIC_COMMIT
+0014ecd8	sdm::HWDevice::SetStride	240	part001.c	HWDevice::%s: Unsupported format type %d | SetStride
+0014edc8	sdm::HWDevice::Flush	340	part001.c	HWDevice::%s: Avoid flush for non-secure use cases | Flush | HWDevice::%s: Driver is processing shutdown sequence | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_ATOMIC_COMMIT
+0014ef1c	sdm::HWDevice::ResetDisplayParams	312	part001.c	
+0014f054	sdm::HWDevice::GetHWPanelInfoByNode	1896	part001.c	/msm_fb_panel_info | pu_en | xstart | walign | ystart | halign | min_w | min_h | roi_merge | dyn_fps_en | dfps_porch_mode | is_pingpong_split | min_fps | max_fps | primary_panel | is_pluggable | pu_roi_cnt | is_hdr_enabled | peak_brightness | average_brightness | blackness_level | white_chromaticity_x | white_chromaticity_y | red_chromaticity_x | red_chromaticity_y | green_chromaticity_x | green_chromaticity_y | blue_chromaticity_x | blue_chromaticity_y | panel_orientation | dyn_bitclk_en | HWDevice::%s: Failed to open msm_fb_panel_info node device node %d | GetHWPanelInfoByNode
+0014f874	sdm::HWDevice::IsFBNodeConnected	480	part001.c	/connected | HWDevice::%s: File not found %s | IsFBNodeConnected
+0014fb08	sdm::HWDevice::ParseLine	188	part001.c	
+0014fbc4	sdm::HWDevice::GetHWPanelNameByNode	568	part001.c	/msm_fb_panel_info | panel_name | HWDevice::%s: Failed to open msm_fb_panel_info node device node %d | GetHWPanelNameByNode
+0014feb4	sdm::HWDevice::ParseLine	200	part001.c	
+0014ff7c	sdm::HWDevice::GetHWDisplayPortAndMode	712	part001.c	/msm_fb_type | mipi dsi cmd panel | mipi dsi video panel | lvds panel | edp panel | dtv panel | writeback panel | dp panel | HWDevice::%s: File not found %s | GetHWDisplayPortAndMode
+001502f8	sdm::HWDevice::GetSplitInfo	524	part001.c	/msm_fb_split | HWDevice::%s: File not found %s | GetSplitInfo
+001505c0	sdm::HWDevice::GetHWPanelMaxBrightnessFromNode	428	part001.c	/sys/class/leds/lcd-backlight/max_brightness | HWDevice::%s: Max brightness level = %d | GetHWPanelMaxBrightnessFromNode | HWDevice::%s: Failed to open max brightness node = %s, error = %s | HWDevice::%s: Failed to read max brightness level. error = %s
+0015076c	sdm::HWDevice::EnableHotPlugDetection	380	part001.c	%s%d/hpd
+00150908	sdm::HWDevice::SysFsWrite	252	part001.c	HWDevice::%s: Write failed for path %s with value %s | SysFsWrite | HWDevice::%s: Open failed = %s
+00150a04	sdm::HWDevice::SetCursorPosition	440	part001.c	HWDevice | SetCursorPosition | HWDevice::%s: Driver is processing shutdown sequence | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_ASYNC_POSITION_UPDATE
+00150be4	sdm::HWDevice::GetPPFeaturesVersion	8	part001.c	
+00150bec	sdm::HWDevice::SetPPFeatures	8	part001.c	
+00150bf4	sdm::HWDevice::SetVSyncState	272	part001.c	HWDevice::%s: Driver is processing shutdown sequence | SetVSyncState | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_OVERLAY_VSYNC_CTRL
+00150d04	sdm::HWDevice::SetIdleTimeoutMs	4	part001.c	
+00150d08	sdm::HWDevice::SetDisplayMode	8	part001.c	
+00150d10	sdm::HWDevice::SetRefreshRate	8	part001.c	
+00150d18	sdm::HWDevice::SetPanelBrightness	8	part001.c	
+00150d20	sdm::HWDevice::GetHWScanInfo	8	part001.c	
+00150d28	sdm::HWDevice::GetVideoFormat	8	part001.c	
+00150d30	sdm::HWDevice::GetMaxCEAFormat	8	part001.c	
+00150d38	sdm::HWDevice::OnMinHdcpEncryptionLevelChange	8	part001.c	
+00150d40	sdm::HWDevice::GetPanelBrightness	8	part001.c	
+00150d48	sdm::HWDevice::SetS3DMode	8	part001.c	
+00150d50	sdm::HWDevice::SetScaleLutConfig	436	part001.c	HWDevice::%s: Driver is processing shutdown sequence | SetScaleLutConfig | HWDevice::%s: No support for QSEED3 luts | HWDevice::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_MDP_SET_CFG
+00150f04	sdm::HWDevice::SetMixerAttributes	876	part001.c	HWDevice::%s: Up scaling ratio exceeds for destination scalar upscale limit scale_x %f  max_scale_up %f | SetMixerAttributes | HWDevice::%s: Up scaling ratio exceeds for destination scalar upscale limit scale_y %f  max_scale_up %f | HWDevice::%s: Input mixer width exceeds display width! input: res %d display: res %d | HWDevice::%s: Input mixer height exceeds display height! input: res %d display: res %d | HWDevice::%s: Input width exceeds width limit! input_width %d width_limit %d | HWDevice::%s: Aspect ratio mismatch! input: res %dx%d display: res %dx%d | HWDevice::%s: New mixer wxh = %dx%d
+00151270	sdm::HWDevice::GetMixerAttributes	32	part001.c	
+00151290	sdm::HWDevice::SetDynamicDSIClock	8	part001.c	
+00151298	sdm::HWDevice::SetConfigAttributes	8	part001.c	
+001512a0	sdm::HWDevice::GetDynamicDSIClock	8	part001.c	
+001512a8	sdm::HWDevice::SetDisplayFormat	8	part001.c	
+001512b0	sdm::HWDevice::~HWDevice	128	part001.c	
+00151330	std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base	56	part001.c	
+00151368	std::__vector_base<std::string,std::allocator<std::string>>::clear	84	part001.c	
+001513bc	std::vector<unsigned_long,std::allocator<unsigned_long>>::__push_back_slow_path<unsigned_long>	292	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00151518	std::vector<unsigned_long,std::allocator<unsigned_long>>::__swap_out_circular_buffer	120	part001.c	
+00151590	_GLOBAL__sub_I_hw_device.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0015179c	sdm::HWPrimary::HWPrimary	132	part001.c	Primary Display Device
+00151820	sdm::HWPrimary::Init	160	part001.c	
+001518c0	std::vector<mdp_destination_scaler_data,std::allocator<mdp_destination_scaler_data>>::resize	60	part001.c	
+001518fc	sdm::HWPrimary::PopulateDisplayAttributes	752	part001.c	HWPrimary | PopulateDisplayAttributes | HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | FBIOGET_VSCREENINFO | HWPrimary::%s: Driver doesn't report panel physical width and height - defaulting to 320dpi | MSMFB_METADATA_GET
+00151c14	sdm::HWPrimary::UpdateMixerAttributes	48	part001.c	
+00151c44	sdm::HWPrimary::InitializeConfigs	948	part001.c	0/modes | HWPrimary::%s: Found mode %d x %d | InitializeConfigs | HWPrimary::%s: Active config index %u | HWPrimary::%s: Unable to process modes
+001520d0	sdm::HWPrimary::GetCurrentModeFromSysfs	572	part001.c	0/mode | HWPrimary::%s: Current Config: %u x %u | GetCurrentModeFromSysfs | HWPrimary::%s: Resolution switch not supported
+001523a4	sdm::HWPrimary::GetNumDisplayAttributes	32	part001.c	
+001523c4	sdm::HWPrimary::GetActiveConfig	20	part001.c	
+001523d8	sdm::HWPrimary::GetDisplayAttributes	208	part001.c	
+001524a8	sdm::HWPrimary::SetDisplayAttributes	708	part001.c	0/mode | HWPrimary::%s: Opening mode failed | SetDisplayAttributes | HWPrimary::%s: Successfully set config %u | HWPrimary::%s: Writing config index %u failed with error: %s
+001527b8	sdm::HWPrimary::SetRefreshRate	520	part001.c	%s%d/dynamic_fps | HWPrimary::%s: Setting refresh rate = %d | SetRefreshRate | HWPrimary::%s: Failed to open %s with error %s | HWPrimary::%s: Failed to write %d with error %s
+001529c0	sdm::HWPrimary::GetConfigIndex	4	part001.c	
+001529c4	sdm::HWPrimary::PowerOff	176	part001.c	HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | PowerOff | FB_BLANK_POWERDOWN
+00152a74	sdm::HWPrimary::Doze	168	part001.c	HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | FB_BLANK_NORMAL
+00152b1c	sdm::HWPrimary::DozeSuspend	168	part001.c	HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | DozeSuspend | FB_BLANK_VSYNC_SUSPEND
+00152bc4	sdm::HWPrimary::Validate	696	part001.c	HWPrimary::%s: ****************** Conc WB Output buffer Info ****************** | Validate | HWPrimary::%s: out_w %d, out_h %d, out_f %d, wb_id %d DSPP output %d | HWPrimary::%s: ****************************************************************
+00152e7c	sdm::HWPrimary::SetAVRFlags	48	part001.c	
+00152eac	sdm::HWPrimary::Commit	348	part001.c	HWPrimary::%s: ****************** Conc WB Output buffer Info **************** | Commit | HWPrimary::%s: out_fd %d, out_offset %d, out_stride %d | HWPrimary::%s: ************************************************************** | HWPrimary::%s: Invalid output buffer fd
+00153008	sdm::HWPrimary::SetIdleTimeoutMs	440	part001.c	HWPrimary::%s: Setting idle timeout to = %d ms | SetIdleTimeoutMs | %s%d/idle_time | HWPrimary::%s: Unable to write into %s, node %s | HWPrimary::%s: Unable to open %s, node %s
+001531c0	sdm::HWPrimary::SetVSyncState	128	part001.c	HWPrimary | SetVSyncState
+00153268	sdm::HWPrimary::SetDisplayMode	360	part001.c	HWPrimary::%s: Triggering display mode change to %d on next commit. | SetDisplayMode | HWPrimary::%s: Failed to translate SDE display mode %d to a MSMFB_LPM_ENABLE mode | HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_LPM_ENABLE
+001533d0	sdm::HWPrimary::SetPanelBrightness	484	part001.c	HWPrimary::%s: Set brightness level to %d | SetPanelBrightness | HWPrimary::%s: Failed to open node = %s, error = %s  | HWPrimary::%s: Failed to copy new brightness level = %d | HWPrimary::%s: Failed to write to node = %s, error = %s 
+001535b4	sdm::HWPrimary::GetPanelBrightness	392	part001.c	HWPrimary::%s: Brightness level = %d | GetPanelBrightness | HWPrimary::%s: Invalid input, null pointer. | HWPrimary::%s: Failed to open brightness node = %s, error = %s
+0015373c	sdm::HWPrimary::SetAutoRefresh	184	part001.c	
+001537f4	sdm::HWPrimary::GetPPFeaturesVersion	316	part001.c	HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | GetPPFeaturesVersion | MSMFB_MDP_PP_GET_FEATURE_VERSION
+00153930	sdm::HWPrimary::SetPPFeatures	400	part001.c	HWPrimary::%s: feature_id = %d | SetPPFeatures | HWPrimary::%s: ioctl %s, device = %d errno = %d, desc = %s | MSMFB_MDP_PP
+00153ac0	sdm::HWPrimary::SetMixerAttributes	28	part001.c	
+00153adc	sdm::HWPrimary::SetDynamicDSIClock	496	part001.c	%s%d/dynamic_bitclk | HWPrimary::%s: Setting bit clk to%lu | SetDynamicDSIClock | HWPrimary::%s: Failed to open %s with error %s | HWPrimary::%s: Failed to write %d with error %s
+00153ccc	sdm::HWPrimary::GetDynamicDSIClock	428	part001.c	%s%d/dynamic_bitclk | HWPrimary::%s: Failed to open %s with error %s | GetDynamicDSIClock | HWPrimary::%s: Failed to read bit clk with error %s
+00153e78	sdm::HWPrimary::SetActiveConfig	16	part001.c	
+00153e88	sdm::HWPrimary::GetHdmiMode	8	part001.c	
+00153e90	sdm::HWPrimary::~HWPrimary	76	part001.c	
+00153edc	sdm::HWPrimary::~HWPrimary	84	part001.c	
+00153f30	std::vector<mdp_destination_scaler_data,std::allocator<mdp_destination_scaler_data>>::__append	364	part001.c	
+001540e4	std::__split_buffer<mdp_destination_scaler_data,std::allocator<mdp_destination_scaler_data>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00154160	std::vector<mdp_destination_scaler_data,std::allocator<mdp_destination_scaler_data>>::__swap_out_circular_buffer	120	part001.c	
+001541d8	std::vector<sdm::DisplayConfigVariableInfo,std::allocator<sdm::DisplayConfigVariableInfo>>::__push_back_slow_path<sdm::DisplayConfigVariableInfo_const&>	296	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00154338	std::vector<sdm::DisplayConfigVariableInfo,std::allocator<sdm::DisplayConfigVariableInfo>>::__swap_out_circular_buffer	120	part001.c	
+001543b0	std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>	352	part001.c	
+00154510	std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0015458c	std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer	56	part001.c	
+001545c4	std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end	84	part001.c	
+00154618	_GLOBAL__sub_I_hw_primary.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00154824	sdm::HWHDMI::HWHDMI	164	part001.c	HDMI Display Device
+001548c8	sdm::HWHDMI::Init	416	part001.c	vendor_name | ro.product.manufacturer | product_description | ro.product.name
+00154a68	sdm::HWHDMI::SetSourceProductInformation	252	part001.c	%s%d/%s | HWHDMI::%s: Failed to write %s = %s | SetSourceProductInformation
+00154b64	sdm::HWHDMI::ReadEDIDInfo	544	part001.c	%s%d/edid_modes | HWHDMI::%s: EDID mode string: %s | ReadEDIDInfo | HWHDMI::%s: EDID file open failed. | HWHDMI::%s: %s: edid_modes file empty
+00154d84	sdm::HWHDMI::IsResolutionFilePresent	56	part001.c	
+00154dbc	sdm::HWHDMI::ReadTimingInfo	460	part001.c	HWHDMI::%s: Config=%d Mode %d: (%dx%d) @ %d, pixel formats %d | ReadTimingInfo | HWHDMI::%s: No timing information found.
+00154f88	sdm::HWHDMI::ReadScanInfo	576	part001.c	%s%d/scan_info | HWHDMI::%s: PT %d IT %d CEA %d | ReadScanInfo | HWHDMI::%s: File '%s' not found. | HWHDMI::%s: File %s%d/scan_info is empty. | HWHDMI::%s: Failed to parse scan info string %s
+001551c8	sdm::HWHDMI::GetPanelS3DMode	556	part001.c	%s%d/s3d_mode | HWHDMI::%s: HDMI panel S3D mode is not supported panel_s3d_mode = %d | GetPanelS3DMode | HWHDMI::%s: %s could not be opened : %s | HWHDMI::%s: Failed read s3d node: %s | HWHDMI::%s: Get HDMI panel s3d mode %d
+001553f4	sdm::HWHDMI::GetNumDisplayAttributes	36	part001.c	
+00155418	sdm::HWHDMI::GetActiveConfig	20	part001.c	
+0015542c	sdm::HWHDMI::SetActiveConfig	16	part001.c	
+0015543c	std::vector<msm_hdmi_mode_timing_info,std::allocator<msm_hdmi_mode_timing_info>>::resize	60	part001.c	
+00155478	std::vector<unsigned_int,std::allocator<unsigned_int>>::resize	44	part001.c	
+001554a4	sdm::HWHDMI::GetDisplayAttributes	464	part001.c	HWHDMI | GetDisplayAttributes | HWHDMI::%s: index = %d. x = %d. y=%d
+0015569c	sdm::HWHDMI::GetDisplayS3DSupport	696	part001.c	%s%d/edid_3d_modes | HWHDMI::%s: %s could not be opened : %s | GetDisplayS3DSupport
+00155954	sdm::HWHDMI::SetDisplayAttributes	1464	part001.c	HWHDMI | SetDisplayAttributes | HWHDMI::%s: GetInfo<Mode=%d %dx%d (%d,%d,%d),(%d,%d,%d) %dMHz> | HWHDMI::%s: ioctl %s, device = %d errno = %d, desc = %s | FBIOGET_VSCREENINFO | HWHDMI::%s: SetInfo<Mode=%d %dx%d (%d,%d,%d),(%d,%d,%d) %dMHz> | MSMFB_METADATA_SET | HWHDMI::%s: Invalid format! | MapHDMIDisplayTiming | FBIOPUT_VSCREENINFO
+00155f40	sdm::HWHDMI::UpdateMixerAttributes	36	part001.c	
+00155f64	sdm::HWHDMI::SetDisplayFormat	52	part001.c	
+00155f98	sdm::HWHDMI::SetConfigAttributes	120	part001.c	
+00156010	sdm::HWHDMI::GetConfigIndex	96	part001.c	
+00156070	sdm::HWHDMI::GetConfigIndex	176	part001.c	HWHDMI::%s: Config = %d not supported | GetConfigIndex | HWHDMI::%s: Index = %d for config = %d
+00156120	sdm::HWHDMI::Validate	44	part001.c	
+0015614c	sdm::HWHDMI::Commit	80	part001.c	
+0015619c	sdm::HWHDMI::UpdateHDRMetaData	1700	part001.c	%s%d/hdr_stream | HWHDMI::%s: kReset: HDR Stream: HDR_RESET | UpdateHDRMetaData | HWHDMI::%s: kNoOp: HDR Stream: HDR_DISABLE | HWHDMI::%s: Unknown Transfer: %d | GetEOTF | HWHDMI::%s: Unknown color primary = %d for YUV | GetColoriMetry | HWHDMI::%s: kSet: HDR Stream : MaxDisplayLuminance = %d MinDisplayLuminance = %d MaxContentLightLevel = %d MaxAverageLig | HWHDMI::%s: Failed to open %s with error %s | HWHDMI::%s: Failed to write hdr_metadata | HWHDMI::%s: New YUV format = %d, need to add support | GetPixelEncoding
+00156898	sdm::HWHDMI::GetHWScanInfo	44	part001.c	
+001568c4	sdm::HWHDMI::GetVideoFormat	48	part001.c	
+001568f4	sdm::HWHDMI::GetMaxCEAFormat	16	part001.c	
+00156904	sdm::HWHDMI::OnMinHdcpEncryptionLevelChange	364	part001.c	/sys/devices/virtual/hdcp/msm_hdcp/min_level_change | HWHDMI::%s: File '%s' could not be opened. | OnMinHdcpEncryptionLevelChange | HWHDMI::%s: Write failed, Error = %s
+00156a70	sdm::HWHDMI::MapHWScanSupport	16	part001.c	
+00156a80	sdm::HWHDMI::OpenResolutionFile	236	part001.c	%s%d/res_info | HWHDMI::%s: file '%s' not found : ret = %d err str: %s | OpenResolutionFile
+00156b6c	sdm::HWHDMI::RequestNewPage	292	part001.c	HWHDMI::%s: page=%s | RequestNewPage | HWHDMI::%s: Write to res_info failed (%s)
+00156c90	sdm::HWHDMI::ReadResolutionFile	160	part001.c	HWHDMI::%s: bytes_read = %d | ReadResolutionFile
+00156d30	sdm::HWHDMI::IsSupportedS3DMode	76	part001.c	
+00156d7c	sdm::HWHDMI::SetS3DMode	716	part001.c	HWHDMI::%s: S3D mode is not supported s3d_mode = %d | SetS3DMode | %s%d/s3d_mode | HWHDMI::%s: Set s3d mode %d | HWHDMI::%s: %s could not be opened : %s | HWHDMI::%s: Failed to write into s3d node: %s
+00157048	sdm::HWHDMI::GetDynamicFrameRateMode	580	part001.c	HWHDMI::%s: can't find timing info for active config index(%d) | GetDynamicFrameRateMode
+0015728c	sdm::HWHDMI::SetRefreshRate	1064	part001.c	%s%d/msm_fb_dfps_mode | %s%d/dynamic_fps | HWHDMI::%s: Setting dfps_mode  = %d | SetRefreshRate | HWHDMI::%s: Setting refresh rate = %d | HWHDMI::%s: Failed to open %s with error %s | HWHDMI::%s: Failed to enable dfps mode %d with error %s | %d %d %d %d %d | HWHDMI::%s: config_index(%d) Mode(%d) frame_rate(%d) | HWHDMI::%s: Failed to write %d with error %s
+001576b4	sdm::HWHDMI::GetHdmiMode	56	part001.c	
+001576ec	sdm::HWHDMI::~HWHDMI	112	part001.c	
+0015775c	sdm::HWHDMI::~HWHDMI	120	part001.c	
+001577d4	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::assign<sdm::LayerRect*>	316	part001.c	
+00157910	std::__tree<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::__map_value_compare<sdm::HWS3DMode,std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::less<sdm::HWS3DMode>,true>,std::allocator<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>>>::destroy	64	part001.c	
+00157950	std::__tree<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::__map_value_compare<sdm::HWS3DMode,std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::less<sdm::HWS3DMode>,true>,std::allocator<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>>>::__emplace_unique_key_args<sdm::HWS3DMode,std::pair<sdm::HWS3DMode,msm_hdmi_s3d_mode>>	200	part001.c	
+00157a18	std::__tree<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::__map_value_compare<sdm::HWS3DMode,std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>,std::less<sdm::HWS3DMode>,true>,std::allocator<std::__value_type<sdm::HWS3DMode,msm_hdmi_s3d_mode>>>::__insert_node_at	84	part001.c	
+00157a6c	std::vector<msm_hdmi_mode_timing_info,std::allocator<msm_hdmi_mode_timing_info>>::__append	372	part001.c	
+00157c28	std::__split_buffer<msm_hdmi_mode_timing_info,std::allocator<msm_hdmi_mode_timing_info>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00157ca4	std::vector<msm_hdmi_mode_timing_info,std::allocator<msm_hdmi_mode_timing_info>>::__swap_out_circular_buffer	120	part001.c	
+00157d1c	std::vector<unsigned_int,std::allocator<unsigned_int>>::__append	344	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00157eac	std::vector<sdm::HWS3DMode,std::allocator<sdm::HWS3DMode>>::__push_back_slow_path<sdm::HWS3DMode>	292	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00158008	std::vector<sdm::HWS3DMode,std::allocator<sdm::HWS3DMode>>::__swap_out_circular_buffer	120	part001.c	
+00158080	std::vector<unsigned_int,std::allocator<unsigned_int>>::assign<unsigned_int*>	316	part001.c	
+001581bc	_GLOBAL__sub_I_hw_hdmi.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001583c8	sdm::HWVirtual::HWVirtual	76	part001.c	Virtual Display Device
+00158414	sdm::HWVirtual::Init	4	part001.c	
+00158418	sdm::HWVirtual::Validate	44	part001.c	
+00158444	sdm::HWVirtual::GetMixerAttributes	60	part001.c	
+00158480	sdm::HWVirtual::SetDisplayAttributes	108	part001.c	
+001584ec	sdm::HWVirtual::GetDisplayAttributes	16	part001.c	
+001584fc	sdm::HWVirtual::SetActiveConfig	8	part001.c	
+00158504	sdm::HWVirtual::GetHdmiMode	8	part001.c	
+0015850c	sdm::HWVirtual::~HWVirtual	36	part001.c	
+00158530	_GLOBAL__sub_I_hw_virtual.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0015873c	sdm::HWColorManager::SetPCC	132	part001.c	HWColorManager::%s: kernel params version = %d, block = %d, flags = %d | SetPCC
+001587c0	sdm::HWColorManager::SetIGC	88	part001.c	
+00158818	sdm::HWColorManager::SetPGC	92	part001.c	
+00158874	sdm::HWColorManager::SetMixerGC	96	part001.c	
+001588d4	sdm::HWColorManager::SetPAV2	136	part001.c	HWColorManager::%s: kernel params version = %d, block = %d, flags = %d | SetPAV2
+0015895c	sdm::HWColorManager::SetDither	84	part001.c	
+001589b0	sdm::HWColorManager::SetGamut	84	part001.c	
+00158a04	sdm::HWColorManager::SetPADither	84	part001.c	
+00158a58	sdm::HWColorManager::SetCSCLegacy	304	part001.c	HWColorManager::%s: kernel mv[%d][0]=0x%x  mv[%d][1]=0x%x mv[%d][2]=0x%x  | SetCSCLegacy | HWColorManager::%s: kernel pre_bv[%d]=%x  | HWColorManager::%s: kernel post_bv[%d]=%x 
+00158b88	_GLOBAL__sub_I_hw_color_manager.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00158d94	sdm::HWScale::Create	144	part001.c	
+00158e24	sdm::HWScale::Destroy	36	part001.c	
+00158e48	sdm::HWScaleV1::SetHWScaleData	256	part001.c	array::at
+00158f48	sdm::HWScaleV1::GetScaleDataRef	60	part001.c	array::at
+00158f84	sdm::HWScaleV1::DumpScaleData	320	part001.c	HWScale::%s: Scale Enable = %d | DumpScaleData | HWScale::%s: Scale Data[%d] : Phase=[%x %x %x %x] Pixel_Ext=[%d %d %d %d] | HWScale::%s: Fetch=[%d %d %d %d]  Repeat=[%d %d %d %d]  roi_width = %d
+001590c4	sdm::HWScaleV2::SetHWScaleData	1096	part001.c	HWScale::%s: Invalid Scaling Filter | GetMDPScalingFilter | HWScale::%s: Invalid Alpha Interpolation | GetMDPAlphaInterpolation | array::at
+0015950c	sdm::HWScaleV2::GetMDPScalingFilter	80	part001.c	HWScale::%s: Invalid Scaling Filter | GetMDPScalingFilter
+0015955c	sdm::HWScaleV2::GetMDPAlphaInterpolation	84	part001.c	HWScale::%s: Invalid Alpha Interpolation | GetMDPAlphaInterpolation
+001595b0	sdm::HWScaleV2::GetScaleDataRef	156	part001.c	array::at
+0015964c	sdm::HWScaleV2::DumpScaleData	748	part001.c	HWScale::%s: Scale Enable = %d | DumpScaleData | HWScale::%s: Scale Data[%d]: Phase_init[x y]=[%x %x] Phase_step:[x y]=[%x %x] | HWScale::%s: Preload[x y]=[%x %x], Pixel Ext=[%d %d] Ovfetch=[%d %d %d %d] | HWScale::%s: Repeat=[%d %d %d %d] Src[w x h]=[%d %d] roi_width = %d | HWScale::%s: LUT flags = %d | HWScale::%s: y_rgb_filter=%d, uv_filter=%d, alpha_filter=%d, blend_cfg=%d | HWScale::%s: dir_lut=%d, y_rgb_cir=%d, uv_cir=%d, y_rgb_sep=%d, uv_sep=%d | HWScale::%s: Detail Enhance: enable: %d sharpen_level1: %d sharpen_level2: %d | HWScale::%s: clip: %d limit:%d thr_quiet: %d thr_dieout: %d | HWScale::%s: thr_low: %d thr_high: %d prec_shift: %d | HWScale::%s: adjust_a[%d]: %d adjust_b[%d]: %d adjust_c[%d]: %d
+00159938	sdm::HWScaleV1::ResetScaleParams	32	part001.c	
+00159958	sdm::DRMLoggerImpl::~DRMLoggerImpl	4	part001.c	
+0015995c	sdm::HWScaleV2::ResetScaleParams	64	part001.c	
+0015999c	sdm::HWScaleV2::~HWScaleV2	36	part001.c	
+001599c0	sdm::HWScaleV2::~HWScaleV2	64	part001.c	
+00159a00	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__assign_unique<std::pair<unsigned_int_const,mdp_scale_data_v2>const*>	276	part001.c	
+00159b50	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__detach	104	part001.c	
+00159bb8	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__node_insert_unique	156	part001.c	
+00159c54	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::destroy	64	part001.c	
+00159c94	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__insert_node_at	84	part001.c	
+00159ce8	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int_const,mdp_scale_data_v2>const&>	208	part001.c	
+00159db8	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,mdp_scale_data_v2>>	216	part001.c	
+00159e90	std::__tree<std::__value_type<unsigned_int,mdp_scale_data_v2>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,mdp_scale_data_v2>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,mdp_scale_data_v2>>>::__emplace_unique_key_args<unsigned_int,std::piecewise_construct_t_const&,std::tuple<unsigned_int_const&>,std::tuple<>>	220	part001.c	
+00159f6c	sdm::HWEvents::InitializePollFd	432	part001.c	HWEvents::%s: open failed for display=%d event=%s, error=%s | InitializePollFd
+0015a11c	snprintf	156	part001.c	%s%d/%s
+0015a1b8	sdm::HWEvents::SetEventParser	120	part001.c	
+0015a230	sdm::HWEvents::HandleVSync	96	part001.c	VSYNC=
+0015a290	sdm::HWEvents::HandleIdleTimeout	16	part001.c	
+0015a2a0	sdm::HWEvents::HandleThreadExit	4	part001.c	
+0015a2a4	sdm::HWEvents::HandleBlank	4	part001.c	
+0015a2a8	sdm::HWEvents::HandleThermal	148	part001.c	thermal_level= | HWEvents::%s: Received thermal notification with thermal level = %d | HandleThermal
+0015a33c	sdm::HWEvents::HandleIdlePowerCollapse	16	part001.c	
+0015a34c	sdm::HWEvents::PopulateHWEventData	364	part001.c	
+0015a4b8	sdm::HWEvents::Init	420	part001.c	HWEvents::%s: Failed to start %s, error = %s
+0015a690	std::vector<pollfd,std::allocator<pollfd>>::resize	44	part001.c	
+0015a6bc	sdm::HWEvents::DisplayEventThread	20	part001.c	
+0015a6d0	sdm::HWEvents::Deinit	332	part001.c	HWEvents::%s: Error triggering exit_fd_ (%d). write size = %d, error = %s | Deinit
+0015a81c	sdm::HWEvents::DisplayEventHandler	448	part001.c	HWEvents::%s: poll failed. error = %s | DisplayEventHandler
+0015a9dc	sdm::HWEvents::~HWEvents	128	part001.c	
+0015aa5c	sdm::HWEvents::~HWEvents	124	part001.c	
+0015aad8	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__emplace_unique_key_args<sdm::HWEvent,std::piecewise_construct_t_const&,std::tuple<sdm::HWEvent_const&>,std::tuple<>>	208	part001.c	
+0015aba8	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__insert_node_at	84	part001.c	
+0015abfc	std::vector<sdm::HWEvents::HWEventData,std::allocator<sdm::HWEvents::HWEventData>>::__push_back_slow_path<sdm::HWEvents::HWEventData_const&>	300	part001.c	
+0015ad70	std::__split_buffer<sdm::HWEvents::HWEventData,std::allocator<sdm::HWEvents::HWEventData>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0015adec	std::vector<sdm::HWEvents::HWEventData,std::allocator<sdm::HWEvents::HWEventData>>::__swap_out_circular_buffer	120	part001.c	
+0015ae64	std::vector<sdm::HWEvent,std::allocator<sdm::HWEvent>>::assign<sdm::HWEvent*>	316	part001.c	
+0015afa0	std::vector<sdm::HWEvent,std::allocator<sdm::HWEvent>>::__vallocate	68	part001.c	
+0015afe4	std::vector<pollfd,std::allocator<pollfd>>::__append	344	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0015b174	std::vector<pollfd,std::allocator<pollfd>>::__swap_out_circular_buffer	120	part001.c	
+0015b1ec	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__assign_unique<std::pair<sdm::HWEvent_const,char_const*>const*>	268	part001.c	
+0015b334	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__detach	104	part001.c	
+0015b39c	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__node_insert_unique	156	part001.c	
+0015b438	std::__tree<std::__value_type<sdm::HWEvent,char_const*>,std::__map_value_compare<sdm::HWEvent,std::__value_type<sdm::HWEvent,char_const*>,std::less<sdm::HWEvent>,true>,std::allocator<std::__value_type<sdm::HWEvent,char_const*>>>::__emplace_unique_key_args<sdm::HWEvent,std::pair<sdm::HWEvent_const,char_const*>const&>	200	part001.c	
+0015b500	_GLOBAL__sub_I_hw_events.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0015b70c	sdm::HWInfoDRM::HWInfoDRM	328	part001.c	HWInfoDRM::%s: Failed to load DRM Library | HWInfoDRM | HWInfoDRM::%s: Failed to acquire DRMMaster instance
+0015b85c	sdm::HWInfoDRM::~HWInfoDRM	164	part001.c	
+0015b904	sdm::HWInfoDRM::~HWInfoDRM	36	part001.c	
+0015b928	sdm::HWInfoDRM::GetDynamicBWLimits	32	part001.c	
+0015b948	sdm::HWInfoDRM::GetHWResourceInfo	1832	part001.c	libsdmextension.so | HWInfoDRM::%s: Max plane width = %d | GetHWResourceInfo | HWInfoDRM::%s: Max cursor width = %d | HWInfoDRM::%s: Max plane upscale = %d | HWInfoDRM::%s: Max plane downscale = %d | HWInfoDRM::%s: Has Decimation = %d | HWInfoDRM::%s: Max Blending Stages = %d | HWInfoDRM::%s: Has Source Split = %d | HWInfoDRM::%s: Has QSEED3 = %d | HWInfoDRM::%s: Has UBWC = %d | HWInfoDRM::%s: Has Concurrent Writeback = %d | HWInfoDRM::%s: Max Low Bw = %lu | HWInfoDRM::%s: Max High Bw = % lu | HWInfoDRM::%s: Max Pipe Bw = %lu KBps | HWInfoDRM::%s: MaxSDEClock = % lu Hz | HWInfoDRM::%s: Clock Fudge Factor = %f | HWInfoDRM::%s: Prefill factors: | HWInfoDRM::%s:  Tiled_NV12 = %d | HWInfoDRM::%s:  Tiled = %d | HWInfoDRM::%s:  Linear = %d | HWInfoDRM::%s:  Scale = %d | HWInfoDRM::%s:  Fudge_factor = %d | HWInfoDRM::%s: Has Support for multiple bw limits shown below | HWInfoDRM::%s: Mode-index=%d  total_bw_limit=%d and pipe_bw_limit=%d
+0015c0b8	sdm::HWInfoDRM::GetSystemInfo	140	part001.c	
+0015c144	sdm::HWInfoDRM::GetHWPlanesInfo	660	part001.c	CURSOR | HWInfoDRM::%s: Adding %s Pipe : Id %d | GetHWPlanesInfo
+0015c404	sdm::HWInfoDRM::GetWBInfo	348	part001.c	
+0015c5c8	sdm::HWInfoDRM::GetHWRotatorInfo	1928	part001.c	/sys/class/video4linux/video | /name | sde_rotator | /dev/video | /device/caps | downscale_compression= | min_downscale= | HWInfoDRM::%s: V4L2 Rotator: Count = %d, Downscale = %d, Min_downscale = %f, Downscale_compression = %d | GetHWRotatorInfo
+0015cf30	sdm::HWInfoDRM::PopulateSupportedFmts	260	part001.c	
+0015d070	sdm::HWInfoDRM::PopulatePipeCaps	64	part001.c	
+0015d0b0	sdm::HWInfoDRM::GetSDMFormat	1064	part001.c	
+0015d4d8	sdm::HWInfoDRM::GetSDMFormat	1188	part001.c	
+0015d97c	sdm::HWInfoDRM::GetRotatorFormatsForType	256	part001.c	
+0015da7c	sdm::HWInfoDRM::GetRotatorSupportedFormats	556	part001.c	/dev/video | HWInfoDRM::%s: Failed to open %s with error %d | GetRotatorSupportedFormats
+0015dd20	sdm::HWInfoDRM::GetFirstDisplayInterfaceType	20	part001.c	
+0015dd34	sdm::DRMLoggerImpl::Error	212	part001.c	
+0015de08	sdm::DRMLoggerImpl::Warning	212	part001.c	
+0015dedc	sdm::DRMLoggerImpl::Info	212	part001.c	
+0015dfb0	sdm::DRMLoggerImpl::Debug	212	part001.c	
+0015e084	std::__vector_base<std::pair<unsigned_int,sde_drm::DRMPlaneTypeInfo>,std::allocator<std::pair<unsigned_int,sde_drm::DRMPlaneTypeInfo>>>::~__vector_base	56	part001.c	
+0015e0bc	std::__vector_base<std::pair<unsigned_int,sde_drm::DRMPlaneTypeInfo>,std::allocator<std::pair<unsigned_int,sde_drm::DRMPlaneTypeInfo>>>::clear	84	part001.c	
+0015e110	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::__push_back_slow_path<sdm::HWPipeCaps>	296	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0015e270	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::assign<sdm::LayerBufferFormat_const*>	316	part001.c	
+0015e3ac	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::__push_back_slow_path<sdm::LayerBufferFormat>	292	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0015e508	sdm::HWDeviceDRM::Registry::RegisterCurrent	1364	part001.c	HWDeviceDRM::%s: Unsupported format %s | GetDRMFormat | HWDeviceDRM::%s: CreateFbId failed. width %d, height %d, format: %s, stride %u, error %d | RegisterCurrent | HWDeviceDRM::%s: Failed to acquire DRM Master instance
+0015ea5c	sdm::HWDeviceDRM::Registry::UnregisterNext	280	part001.c	HWDeviceDRM::%s: Removing fb_id %d failed with error %d | UnregisterNext | HWDeviceDRM::%s: Failed to acquire DRM Master instance
+0015eb74	sdm::HWDeviceDRM::Registry::Clear	36	part001.c	
+0015eb98	sdm::HWDeviceDRM::Registry::GetFbId	96	part001.c	
+0015ebf8	sdm::HWDeviceDRM::HWDeviceDRM	560	part001.c	Peripheral Display
+0015eea4	sdm::HWDeviceDRM::Init	704	part001.c	HWDeviceDRM::%s: RegisterDisplay failed | HWDeviceDRM::%s: Failed to load DRM Lib | HWDeviceDRM::%s: Setting up CRTC %d, Connector %d for %s failed | HWDeviceDRM::%s: Setup CRTC %d, Connector %d for %s | HWDeviceDRM::%s: Mixer WxH %dx%d for %s | UpdateMixerAttributes
+0015f164	sdm::HWDeviceDRM::InitializeConfigs	16	part001.c	
+0015f174	sdm::HWDeviceDRM::PopulateDisplayAttributes	388	part001.c	HWDeviceDRM::%s: Failed to acquire DRMResMgr instance | PopulateDisplayAttributes
+0015f2f8	sdm::HWDeviceDRM::PopulateHWPanelInfo	732	part001.c	Command | HWDeviceDRM::%s: %s, Panel Interface = %s, Panel Mode = %s, Is Primary = %d | PopulateHWPanelInfo | HWDeviceDRM::%s: Partial Update = %d, Dynamic FPS = %d | HWDeviceDRM::%s: Align: left = %d, width = %d, top = %d, height = %d | HWDeviceDRM::%s: ROI: min_width = %d, min_height = %d, need_merge = %d | HWDeviceDRM::%s: FPS: min = %d, max =%d | HWDeviceDRM::%s: Left Split = %d, Right Split = %d
+0015f5d4	sdm::HWDeviceDRM::UpdateMixerAttributes	96	part001.c	
+0015f634	sdm::HWDeviceDRM::Deinit	100	part001.c	
+0015f698	sdm::HWDeviceDRM::GetHWDisplayPortAndMode	224	part001.c	DisplayPort | Virtual
+0015f778	sdm::HWDeviceDRM::GetHWPanelMaxBrightness	464	part001.c	/sys/class/backlight/panel0-backlight/max_brightness | HWDeviceDRM::%s: Max brightness level = %d | GetHWPanelMaxBrightness | HWDeviceDRM::%s: Failed to open max brightness node = %s, error = %s | HWDeviceDRM::%s: Failed to read max brightness level. error = %s
+0015f964	sdm::HWDeviceDRM::GetActiveConfig	12	part001.c	
+0015f970	sdm::HWDeviceDRM::GetNumDisplayAttributes	16	part001.c	
+0015f980	sdm::HWDeviceDRM::GetDisplayAttributes	40	part001.c	
+0015f9a8	sdm::HWDeviceDRM::GetHWPanelInfo	88	part001.c	
+0015fa00	sdm::HWDeviceDRM::SetDisplayAttributes	8	part001.c	
+0015fa08	sdm::HWDeviceDRM::SetDisplayAttributes	8	part001.c	
+0015fa10	sdm::HWDeviceDRM::GetConfigIndex	8	part001.c	
+0015fa18	sdm::HWDeviceDRM::PowerOn	92	part001.c	HWDeviceDRM | PowerOn
+0015fa78	sdm::HWDeviceDRM::PowerOff	8	part001.c	
+0015fa80	sdm::HWDeviceDRM::Doze	8	part001.c	
+0015fa88	sdm::HWDeviceDRM::DozeSuspend	8	part001.c	
+0015fa90	sdm::HWDeviceDRM::Standby	8	part001.c	
+0015fa98	sdm::HWDeviceDRM::SetupAtomic	1052	part001.c	
+0015feb4	sdm::HWDeviceDRM::SetBlending	40	part001.c	
+0015fedc	sdm::HWDeviceDRM::SetRect	52	part001.c	
+0015ff10	sdm::HWDeviceDRM::SetSrcConfig	24	part001.c	
+0015ff28	sdm::HWDeviceDRM::Validate	216	part001.c	HWDeviceDRM | Validate | HWDeviceDRM::%s: failed with error %d for %s
+00160028	sdm::HWDeviceDRM::Commit	176	part001.c	HWDeviceDRM | Commit
+00160100	sdm::HWDeviceDRM::DefaultCommit	580	part001.c	HWDeviceDRM | DefaultCommit | HWDeviceDRM::%s: Failed to acquire DRMMaster instance | HWDeviceDRM::%s: Failed to acquire DRMResMgr instance | HWDeviceDRM::%s: drmModeSetCrtc failed dev fd %d, fb_id %d, crtc id %d, connector id %d, %s
+00160370	sdm::HWDeviceDRM::AtomicCommit	492	part001.c	HWDeviceDRM | AtomicCommit | HWDeviceDRM::%s: %s failed with error %d
+0016058c	sdm::HWDeviceDRM::Flush	8	part001.c	
+00160594	sdm::HWDeviceDRM::EnableHotPlugDetection	8	part001.c	
+0016059c	sdm::HWDeviceDRM::SetCursorPosition	92	part001.c	HWDeviceDRM | SetCursorPosition
+001605fc	sdm::HWDeviceDRM::GetPPFeaturesVersion	172	part001.c	
+001606a8	sdm::HWDeviceDRM::SetPPFeatures	328	part001.c	HWDeviceDRM::%s: feature_id = %d | SetPPFeatures | HWDeviceDRM::%s: GetDrmFeature is not valid for feature %d
+001607f0	sdm::HWDeviceDRM::SetVSyncState	8	part001.c	
+001607f8	sdm::HWDeviceDRM::SetIdleTimeoutMs	4	part001.c	
+001607fc	sdm::HWDeviceDRM::SetDisplayMode	8	part001.c	
+00160804	sdm::HWDeviceDRM::SetRefreshRate	8	part001.c	
+0016080c	sdm::HWDeviceDRM::SetPanelBrightness	408	part001.c	HWDeviceDRM::%s: Set brightness level to %d | SetPanelBrightness | /sys/class/backlight/panel0-backlight/brightness | HWDeviceDRM::%s: Failed to open node = %s, error = %s  | HWDeviceDRM::%s: Failed to write to node = %s, error = %s 
+001609a4	sdm::HWDeviceDRM::GetPanelBrightness	440	part001.c	/sys/class/backlight/panel0-backlight/brightness | HWDeviceDRM::%s: Brightness level = %d | GetPanelBrightness | HWDeviceDRM::%s: Invalid input, null pointer. | HWDeviceDRM::%s: Failed to open brightness node = %s, error = %s | HWDeviceDRM::%s: Failed to read panel brightness
+00160b5c	sdm::HWDeviceDRM::GetHWScanInfo	8	part001.c	
+00160b64	sdm::HWDeviceDRM::GetVideoFormat	8	part001.c	
+00160b6c	sdm::HWDeviceDRM::GetMaxCEAFormat	8	part001.c	
+00160b74	sdm::HWDeviceDRM::OnMinHdcpEncryptionLevelChange	8	part001.c	
+00160b7c	sdm::HWDeviceDRM::SetS3DMode	8	part001.c	
+00160b84	sdm::HWDeviceDRM::SetScaleLutConfig	120	part001.c	
+00160bfc	sdm::HWDeviceDRM::SetMixerAttributes	392	part001.c	HWDeviceDRM::%s: Input width exceeds width limit! input_width %d width_limit %d | SetMixerAttributes | HWDeviceDRM::%s: Input resolution exceeds display resolution! input: res %dx%d display: res %dx%d | HWDeviceDRM::%s: Aspect ratio mismatch! input: res %dx%d display: res %dx%d | HWDeviceDRM::%s: Up scaling ratio exceeds for destination scalar upscale limit scale_x %f scale_y %f max_scale_up %f
+00160d84	sdm::HWDeviceDRM::GetMixerAttributes	72	part001.c	
+00160dcc	sdm::HWDeviceDRM::SetDynamicDSIClock	8	part001.c	
+00160dd4	sdm::HWDeviceDRM::GetDynamicDSIClock	8	part001.c	
+00160ddc	sdm::HWDeviceDRM::SetActiveConfig	8	part001.c	
+00160de4	sdm::HWDeviceDRM::GetConfigIndex	8	part001.c	
+00160dec	sdm::HWDeviceDRM::SetConfigAttributes	8	part001.c	
+00160df4	sdm::HWDeviceDRM::GetHdmiMode	8	part001.c	
+00160dfc	sdm::HWDeviceDRM::SetDisplayFormat	8	part001.c	
+00160e04	sdm::HWDeviceDRM::~HWDeviceDRM	168	part001.c	
+00160eac	sdm::HWDeviceDRM::~HWDeviceDRM	36	part001.c	
+00160ed0	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::~__hash_table	76	part001.c	
+00160f1c	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::find<int>	180	part001.c	
+00160fd0	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>	504	part001.c	
+001611dc	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::rehash	228	part001.c	
+001612c0	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__rehash	376	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00161438	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::clear	100	part001.c	
+0016149c	_GLOBAL__sub_I_hw_device_drm.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001616a8	sdm::HWEventsDRM::InitializePollFd	440	part001.c	HWEventsDRM::%s: Failed to acquire DRMMaster instance | InitializePollFd
+00161860	sdm::HWEventsDRM::SetEventParser	176	part001.c	
+00161910	sdm::HWEventsDRM::HandleVSync	188	part001.c	HWEventsDRM::%s: drmHandleEvent failed: %i | HandleVSync
+001619cc	sdm::HWEventsDRM::HandleIdleTimeout	16	part001.c	
+001619dc	sdm::HWEventsDRM::HandleThreadExit	4	part001.c	
+001619e0	sdm::HWEventsDRM::HandleBlank	4	part001.c	
+001619e4	sdm::HWEventsDRM::HandleThermal	4	part001.c	
+001619e8	sdm::HWEventsDRM::HandleIdlePowerCollapse	16	part001.c	
+001619f8	sdm::HWEventsDRM::PopulateHWEventData	208	part001.c	
+00161ac8	sdm::HWEventsDRM::Init	368	part001.c	HWEventsDRM::%s: Failed to start %s, error = %s
+00161c6c	sdm::HWEventsDRM::DisplayEventThread	20	part001.c	
+00161c80	sdm::HWEventsDRM::Deinit	384	part001.c	HWEventsDRM::%s: Error triggering exit fd (%d). write size = %d, error = %s | Deinit
+00161e00	sdm::HWEventsDRM::CloseFds	220	part001.c	
+00161edc	sdm::HWEventsDRM::DisplayEventHandler	544	part001.c	HWEventsDRM::%s: poll failed. error = %s | DisplayEventHandler
+001620fc	sdm::HWEventsDRM::RegisterVSync	176	part001.c	HWEventsDRM::%s: drmWaitVBlank failed with err %d | RegisterVSync
+001621ac	sdm::HWEventsDRM::VSyncHandlerCallback	36	part001.c	
+001621d0	sdm::HWEventsDRM::~HWEventsDRM	100	part001.c	
+00162234	sdm::HWEventsDRM::~HWEventsDRM	96	part001.c	
+00162294	std::vector<sdm::HWEventsDRM::HWEventData,std::allocator<sdm::HWEventsDRM::HWEventData>>::__push_back_slow_path<sdm::HWEventsDRM::HWEventData>	300	part001.c	
+00162408	std::__split_buffer<sdm::HWEventsDRM::HWEventData,std::allocator<sdm::HWEventsDRM::HWEventData>&>::__split_buffer	124	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00162484	std::vector<sdm::HWEventsDRM::HWEventData,std::allocator<sdm::HWEventsDRM::HWEventData>>::__swap_out_circular_buffer	120	part001.c	
+001624fc	_GLOBAL__sub_I_hw_events_drm.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00162708	sdm::HWScaleDRM::SetPlaneScaler	16	part001.c	
+00162718	sdm::HWScaleDRM::SetPlaneScalerV2	500	part001.c	HWScaleDRM::%s: Invalid Alpha Interpolation | GetAlphaInterpolation
+0016290c	sdm::GetScalingFilter	72	part001.c	HWScaleDRM::%s: Invalid Scaling Filter | GetScalingFilter
+00162954	sdm::HWColorManagerDrm::GetDrmPCC	8	part001.c	
+0016295c	sdm::HWColorManagerDrm::GetDrmIGC	8	part001.c	
+00162964	sdm::HWColorManagerDrm::GetDrmPGC	8	part001.c	
+0016296c	sdm::HWColorManagerDrm::GetDrmMixerGC	8	part001.c	
+00162974	sdm::HWColorManagerDrm::GetDrmPAV2	8	part001.c	
+0016297c	sdm::HWColorManagerDrm::GetDrmDither	8	part001.c	
+00162984	sdm::HWColorManagerDrm::GetDrmGamut	8	part001.c	
+0016298c	sdm::HWColorManagerDrm::GetDrmPADither	8	part001.c	
+00162994	sdm::HWColorManagerDrm::FreeDrmFeatureData	16	part001.c	
+001629a4	sdm::HWColorManagerDrm::GetFeatureVersion	80	part001.c	
+001629f4	sdm::HWColorManagerDrm::ToDrmFeatureId	16	part001.c	
+00162a04	_GLOBAL__sub_I_hw_color_manager_drm.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00162c10	read_uleb128	40	part001.c	
+00162c38	read_sleb128	64	part001.c	
+00162c78	read_encoded_value_with_base	240	part001.c	
+00162d68	init_dwarf_reg_size_table	276	part001.c	
+00162e7c	_Unwind_SetSpColumn	60	part001.c	
+00162eb8	_Unwind_GetGR.localalias.0	88	part001.c	
+00162f10	uw_install_context_1	268	part001.c	
+0016301c	_Unwind_GetCFA	8	part001.c	
+00163024	_Unwind_SetGR	88	part001.c	
+0016307c	_Unwind_GetIP	8	part001.c	
+00163084	_Unwind_GetIPInfo	20	part001.c	
+00163098	_Unwind_SetIP	8	part001.c	
+001630a0	_Unwind_GetLanguageSpecificData	8	part001.c	
+001630a8	_Unwind_GetRegionStart	8	part001.c	
+001630b0	_Unwind_FindEnclosingFunction	40	part001.c	
+001630d8	_Unwind_GetDataRelBase	8	part001.c	
+001630e0	_Unwind_GetTextRelBase	8	part001.c	
+001630e8	base_of_encoded_value	120	part001.c	
+00163160	execute_cfa_program	1272	part001.c	
+00163658	uw_frame_state_for	1060	part001.c	
+00163a7c	execute_stack_op	1460	part001.c	
+00164030	uw_update_context_1	524	part001.c	
+0016423c	uw_init_context_1	220	part001.c	
+00164318	uw_update_context	76	part001.c	
+00164364	_Unwind_RaiseException_Phase2	192	part001.c	
+00164424	_Unwind_ForcedUnwind_Phase2	236	part001.c	
+00164510	__frame_state_for	244	part001.c	
+00164604	_Unwind_DebugHook	4	part001.c	
+00164608	_Unwind_RaiseException	376	part001.c	
+00164780	_Unwind_ForcedUnwind	244	part001.c	
+00164874	_Unwind_Resume	252	part001.c	
+00164970	_Unwind_Resume_or_Rethrow	248	part001.c	
+00164a68	_Unwind_DeleteException	36	part001.c	
+00164a8c	_Unwind_Backtrace	208	part001.c	
+00164b5c	read_uleb128	40	part001.c	
+00164b84	read_sleb128	64	part001.c	
+00164bc4	fde_unencoded_compare	28	part001.c	
+00164be0	frame_downheap	192	part001.c	
+00164ca0	frame_heapsort	180	part001.c	
+00164d54	size_of_encoded_value	96	part001.c	
+00164db4	base_from_object	96	part001.c	
+00164e14	base_from_cb_data	96	part001.c	
+00164e74	read_encoded_value_with_base	240	part001.c	
+00164f64	fde_single_encoding_compare	144	part001.c	
+00164ff4	get_cie_encoding	252	part001.c	
+001650f0	linear_search_fdes	352	part001.c	
+00165250	get_fde_encoding	16	part001.c	
+00165260	_Unwind_IteratePhdrCallback	1052	part001.c	
+0016567c	fde_mixed_encoding_compare	156	part001.c	
+00165718	classify_object_over_fdes	352	part001.c	
+00165878	add_fdes	308	part001.c	
+001659ac	search_object	1392	part001.c	
+00165f1c	__register_frame_info_bases	156	part001.c	
+00165fb8	__register_frame_info	12	part001.c	
+00165fc4	__register_frame	64	part001.c	
+00166004	__register_frame_info_table_bases	148	part001.c	
+00166098	__register_frame_info_table	12	part001.c	
+001660a4	__register_frame_table	44	part001.c	
+001660d0	__deregister_frame_info_bases	256	part001.c	
+001661d4	__deregister_frame	36	part001.c	
+001661f8	_Unwind_Find_FDE	452	part001.c	
+001663c0	FUN_001663c0	20	part001.c	
