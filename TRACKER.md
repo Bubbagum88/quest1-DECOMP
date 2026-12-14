@@ -31,14 +31,14 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | Layer | Components | Decompiled | Mapped | Specced | Replaced | Score |
 | --- | --: | --- | --- | --- | --- | --: |
 | [Shell and UI](#shell-and-ui) | 13 | `█████░░░░░░░░░░░░░░░` 3/13 | `█████░░░░░░░░░░░░░░░` 3/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 17% |
-| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `█░░░░░░░░░░░░░░░░░░░` 1/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 8% |
+| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `███░░░░░░░░░░░░░░░░░` 3/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 10% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 8% |
 | [Telemetry](#telemetry) | 9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 7% |
-| [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `███████████░░░░░░░░░` 5/9 | `███████████░░░░░░░░░` 5/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 33% |
+| [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `█████████████░░░░░░░` 6/9 | `█████████████░░░░░░░` 6/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 37% |
 | [Native daemons](#native-daemons) | 13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 15% |
-| [Vendor HALs](#vendor-hals) | 7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `███░░░░░░░░░░░░░░░░░` 1/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | `░░░░░░░░░░░░░░░░░░░░` 0/7 | 17% |
+| [Vendor HALs](#vendor-hals) | 12 | `████████░░░░░░░░░░░░` 5/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 28% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 23% |
-| **All** | 100 | `████░░░░░░░░░░░░░░░░` 18/100 | `███░░░░░░░░░░░░░░░░░` 17/100 | `░░░░░░░░░░░░░░░░░░░░` 2/100 | `░░░░░░░░░░░░░░░░░░░░` 1/100 | 14% |
+| **All** | 105 | `█████░░░░░░░░░░░░░░░` 24/105 | `████░░░░░░░░░░░░░░░░` 23/105 | `░░░░░░░░░░░░░░░░░░░░` 2/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 16% |
 
 Rows whose notes were read from another version: **0**
 
@@ -51,18 +51,18 @@ Version notes:
 Components by stage:
 
 - Listed: 56
-- Surveyed: 26
+- Surveyed: 25
 - Decompiled: 1
-- Mapped: 15
+- Mapped: 21
 - Specced: 1
 - Replaced: 0
 - Verified: 1
 
 Components by target:
 
-- **replace** (Replace with our own open code): 29
+- **replace** (Replace with our own open code): 30
 - **unneeded** (Make unneeded (accountless), then disable after a test): 23
-- **keep** (Keep Meta's (a blob or a dependency) for now): 42
+- **keep** (Keep Meta's (a blob or a dependency) for now): 46
 - **undecided** (Not decided; study first): 5
 - **never** (Never touch): 1
 
@@ -118,7 +118,7 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Surveyed | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | The VR runtime: compositor, VrApi, tracking host |
+| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Mapped | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | The VR runtime: compositor, VrApi, tracking host. Compositor display path mapped 2026-12-14: front-buffer EGL surface, distortion model, CAC and mura flags |
 | `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Mapped | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled 2026-12-13 (jadx + Ghidra); setup confirm flow in spec 45 |
 | `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
@@ -192,7 +192,7 @@ Meta code.
 | `oculus-system-services.jar (31 services)` | /system/framework, system_server | firmware | Mapped | replace | Lineage | Only the services our OS needs, rewritten | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | Window manager, VrDesktop, lockscreen, power, licence and more |
 | `services.jar patches (59 AOSP classes)` | /system/framework | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | VR checks, VrShell as home, VR dialogs, licensing, 2D display resolver |
 | `framework.jar patches (17 AOSP classes)` | /system/framework | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | oculusActivityType field, app quirks |
-| `Native AOSP patches (libandroid_runtime, audioflinger: libosutils)` | /system/lib64 | firmware | Surveyed | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `Native AOSP patches (libandroid_runtime, audioflinger: libosutils)` | /system/lib64 | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Also libgui + SurfaceFlinger: per-layer OvrState (CAC) and VR mura correction passed to the composer (2026-12-14) |
 | `Features and privileged permissions (oculus.* XMLs)` | /system/etc/permissions | firmware | Mapped | keep | Lineage | Copied as files | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
 | `libvrapi.so and OpenXR forward loader` | /system/lib64 | firmware | Surveyed | replace | Lineage | Khronos OpenXR loader pointing at Monado; no VrApi counterpart | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 
@@ -218,20 +218,25 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | firmware | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Cameras, controllers (SyncBoss) and IMU |
+| `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | firmware | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Cameras, controllers (SyncBoss) and IMU |
 | `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: lens distance (IPD) |
-| `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
-| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Meta's composer extension |
-| `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
+| `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Plain AOSP default composer service over the HWC1 module (hwc2on1adapter); nothing Meta-specific found |
+| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Mapped | replace | Lineage | Small rewrite: refresh rate + GPU context priority | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Meta's composer extension: refresh rate, GPU priority grants (kgsl), CAC writeback trigger; monterey impl only does refresh rate and priority |
+| `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Two methods: available CPU and GPU frequencies |
 | `vendor.oculus.hardware.catty@1.0, devicecert@1.0` | /vendor/bin/hw | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 | `adjust_panel_colorspace` | /vendor | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Panel colour service |
+| `hwcomposer.msm8998 (SDM display HAL)` | /vendor/lib64/hw | firmware | Mapped | keep | Lineage | Blob, or CAF's open SDM plus Meta's CAC/mura additions | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Qualcomm SDM with Meta hardware chromatic aberration correction (colour-layer split) and mura checks |
+| `libsyncboss.so (SyncBoss userspace protocol)` | /vendor/lib64 | firmware | Surveyed | keep | Lineage | Open library from the record types (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-map.md](research/tracking/tracking-map.md) | Plain C, 386 named local functions; API, IMU and pairing documented by Quest1-SteamOS |
+| `Tracking camera libraries (libqcameradriver, libqcameraoculushal, libqcamerahal, libcamerahal)` | /vendor/lib64 | firmware | Surveyed | keep | Lineage | Small V4L2 capture code (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | ~150 KB, all named; sensors are programmed by the SyncBoss MCU, not a Qualcomm sensor lib |
+| `audio.primary.msm8998 (CAF audio HAL) + CM7104 codec` | /vendor/lib64/hw | firmware | Surveyed | keep | Lineage | CAF's open audio HAL with the stock mixer configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Codec driver cm710x is GPL in the kernel; Quest1-SteamOS has audio working |
+| `thermal@2.0-service.monterey + power libperfmgr` | /vendor/bin/hw | firmware | Surveyed | keep | Lineage | AOSP thermal/libperfmgr source with the stock JSON configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Fan is cooling device oculus,fan (pwm-tach-fan.c, GPL) |
 
 ## Kernel, boot and firmware
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `Kernel (stock binary; Meta's source)` | boot.img | firmware | Surveyed | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [tracking-map.md](research/tracking/tracking-map.md) | Meta's source lacks drivers/staging/oculus/internal |
+| `Kernel (stock binary; Meta's source)` | boot.img | firmware | Surveyed | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Meta's GPL release (oculus-quest-kernel-master 6929f734) HAS drivers/staging/oculus/mcu (SyncBoss, SWD), syncboss_camera.c, panel DTs, MDP colour and mura layers |
 | `Boot logo (second logo, boot image)` | boot.img | firmware | Verified | replace | Root | Random-logo Magisk overlay (fixes/05-boot-logo), seen on the headset 2026-11-06 | [fixes/README.md](fixes/README.md) | A Settings boot-logo picker waits for LineageOS |
 | `XBL / bootloader (first Meta logo)` | signed XBL | firmware | Listed | never |  |  | [replacement-roadmap.md](research/shell/replacement-roadmap.md) | Never flashed: hard-brick risk |
-| `SyncBoss MCU firmware` | MCU | firmware | Listed | keep |  |  | [tracking-map.md](research/tracking/tracking-map.md) | Controllers, IMU, proximity |
+| `SyncBoss MCU firmware` | MCU | firmware | Listed | keep |  |  | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Controllers, IMU, proximity |
 | `Controller firmware` | controllers | firmware | Listed | keep |  | Updates blocked | [update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
