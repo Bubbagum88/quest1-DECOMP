@@ -35,10 +35,10 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `██░░░░░░░░░░░░░░░░░░` 2/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 49% |
 | [Telemetry](#telemetry) | 9 | `██████████████████░░` 8/9 | `██████████████████░░` 8/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 44% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `████████████████████` 9/9 | `████████████████████` 9/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 50% |
-| [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 50% |
-| [Vendor HALs](#vendor-hals) | 12 | `██████████████████░░` 11/12 | `██████████████████░░` 11/12 | `█████░░░░░░░░░░░░░░░` 3/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 50% |
+| [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 51% |
+| [Vendor HALs](#vendor-hals) | 12 | `██████████████████░░` 11/12 | `██████████████████░░` 11/12 | `███████░░░░░░░░░░░░░` 4/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 51% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████░░░░░░░░░░░░` 2/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 43% |
-| **All** | 105 | `███████████████████░` 101/105 | `███████████████████░` 98/105 | `██░░░░░░░░░░░░░░░░░░` 12/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 50% |
+| **All** | 105 | `███████████████████░` 101/105 | `███████████████████░` 98/105 | `███░░░░░░░░░░░░░░░░░` 14/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 50% |
 
 Rows whose notes were read from another version: **3**
 - `com.oculus.guidebook`: notes from code 1; installed 331101542
@@ -56,8 +56,8 @@ Components by stage:
 - Listed: 4
 - Surveyed: 0
 - Decompiled: 3
-- Mapped: 86
-- Specced: 11
+- Mapped: 84
+- Specced: 13
 - Replaced: 0
 - Verified: 1
 
@@ -206,7 +206,7 @@ Meta code.
 | `trackingservice` | /system/bin | firmware | Mapped | replace | Lineage | Basalt (head) and constellation tracking (controllers) via Monado | [tracking-map.md](research/tracking/tracking-map.md)<br>[binary-survey.md](research/tracking/binary-survey.md)<br>[README.txt](meta-native/libtrackingengines/README.txt)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | 6DoF head and controllers, Guardian |
 | `vrapiserver` | /system/bin | firmware | Mapped | replace | Lineage | Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_vrapiserver/README.txt) | Clocks, performance levels, thread priority |
 | `mrsystemservice` | /system/bin | firmware | Mapped | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_mrsystemservice/README.txt) | Passthrough from the tracking cameras |
-| `cameramuxmodeservice` | /system/bin | firmware | Mapped | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_cameramuxmodeservice/README.txt) |  |
+| `cameramuxmodeservice` | /system/bin | firmware | Specced | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_cameramuxmodeservice/README.txt)<br>[display-camera-services.md](research/meta-os/specs/interfaces/display-camera-services.md) |  |
 | `calibrationserver` | /system/bin | firmware | Mapped | replace | Lineage | Read Meta's stored calibration and convert it for Basalt | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_calibrationserver/README.txt) |  |
 | `vrfocusserver` | /system/bin | firmware | Mapped | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_vrfocusserver/README.txt) |  |
 | `runtimeipcbroker` | /system/bin | firmware | Mapped | replace | Lineage | Monado's IPC service | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_runtimeipcbroker/README.txt) |  |
@@ -222,7 +222,7 @@ Meta code.
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | firmware | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Cameras, controllers (SyncBoss) and IMU |
-| `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_bin_hw_vendor.oculus.hardware.sensors@1.0-iad/README.txt) | Lens distance (IPD) sensor (read in code) |
+| `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | firmware | Specced | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_bin_hw_vendor.oculus.hardware.sensors@1.0-iad/README.txt)<br>[display-camera-services.md](research/meta-os/specs/interfaces/display-camera-services.md) | Lens distance (IPD) sensor (read in code) |
 | `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Plain AOSP default composer service over the HWC1 module (hwc2on1adapter); nothing Meta-specific found |
 | `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Mapped | replace | Lineage | Small rewrite: refresh rate + GPU context priority | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[display-cac-and-compositor-surface.md](research/meta-os/specs/display-cac-and-compositor-surface.md) | Meta's composer extension: refresh rate, GPU priority grants (kgsl), CAC writeback trigger; monterey impl only does refresh rate and priority |
 | `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Two methods: available CPU and GPU frequencies |
