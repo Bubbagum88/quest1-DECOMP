@@ -154,6 +154,107 @@ pays off:
 3. **Tuning facts** (noise values, time offsets, keyframe rules) to make an
    open tracker behave like stock.
 
+## Ghidra pass (2026-12-14)
+
+Ghidra 11.4.2 auto-analysis of `libtrackingengines.so` took about 11 minutes
+and found **37,756 functions** (17.2 MB of function bodies). The decompiled
+output stays private (on isaac's PC and in the project files, never in this
+repo); only counts and behaviour are written here.
+
+### Where the code goes **[read: counts; inferred: the labelling is approximate]**
+
+Each function was labelled by (1) the class whose virtual table holds it
+(1,576 vtables were recovered from the relocations and the surviving type
+names), (2) the strings it uses (source paths, asserts, log text), then
+(3) spread to callees whose labelled callers all agree, and (4) to unlabelled
+functions sitting between two functions of the same label. Steps 3 and 4 are
+heuristics, so read these as estimates; about 6% stays unlabelled.
+
+| Part | Code | Functions |
+|---|---|---|
+| Head tracking and mapping (VIO, mapper, camera models, its optimizer, with inlined Eigen/Sophus) | ~7.1 MB (41%) | ~14,700 |
+| PyTorch Mobile runtime | ~4.2 MB (25%) | ~9,000 |
+| Hand tracking (IK, pose filters, network glue) | ~1.6 MB (9%) | ~2,800 |
+| Controller (constellation) tracking | ~0.8 MB (5%) | ~1,300 |
+| Engine shells, health monitors, telemetry | ~0.7 MB (4%) | ~1,900 |
+| Infrastructure (folly, boost, std, YAML, logging) | ~0.7 MB (4%) | ~2,700 |
+| DSP/CV glue (CPU reference and NEON kernels, FastRPC calls) | ~0.4 MB (2%) | ~1,100 |
+| SuiteSparse CHOLMOD | ~0.3 MB (2%) | ~300 |
+| Ocean helpers | ~0.1 MB | ~400 |
+
+The address layout backs this up: the library is laid out in long runs of
+one kind of code (head tracking in the first half, PyTorch at 9.5 to 15 MB,
+CHOLMOD around 17 MB, infrastructure at the end).
+
+### The odometry core is small **[read]**
+
+Starting from the functions that log the filter's own messages (MSCKF
+update and triangulation, preintegration, Schmidt marginalization, IMU
+saturation, the attitude filter) and following their calls, while leaving
+out PyTorch, CHOLMOD, infrastructure, hands and controllers, gives about
+**600 functions, 460 KB, 116,000 instructions**. That is the VIO estimator
+itself. Mapping, loop closure and relocalization are the bulk of the 7 MB
+and are not needed for odometry.
+
+### NEON is not the main obstacle **[read]**
+
+Share of instructions that use vector registers (SIMD) and scalar floating
+point, by part:
+
+| Part | SIMD | scalar FP |
+|---|---|---|
+| Head tracking and mapping | 7.9% | 9.7% |
+| VIO core (the 600 functions above) | 11.6% | 21.6% |
+| Controller tracking | 10.0% | 13.9% |
+| Hand tracking | 8.2% | 10.4% |
+| PyTorch | 3.9% | 2.9% |
+
+Most of the math is ordinary scalar code; vector code is mainly the
+compiler packing pairs of floats and Eigen's small fixed-size products.
+The hand-written NEON is concentrated in the image kernels (patch tracking,
+pyramids, Harris), which also have plain reference versions.
+
+### The VIO state **[read: decompiled control flow; inferred: meaning]**
+
+- The IMU preintegration code picks the size of each frame's state block
+  from a per-frame "odometry frame type": **3, 4, 9 or 15** (or 0). This is
+  the textbook layout: 15 = rotation, position, velocity, gyro bias and
+  accel bias (3 each); 9 = without the biases; 3 = rotation or position only.
+- The preintegrated IMU residual is **9-dimensional** (rotation, velocity,
+  position).
+- There are two IMU-factor variants: one with full IMU Jacobians and one for
+  an external IMU, so the same code serves other headsets.
+- The IMU noise model has the four standard parameters: gyro and accel
+  white-noise density, and gyro and accel bias random walk, plus nominal
+  rate and range. **These come from the IMU calibration**, so an open tracker
+  (Basalt or Kalibr-style config) can take them straight from
+  `imu_calibration.json` rather than from reversing.
+- The measurement update has several modes chosen by configuration: one
+  constraint per feature (tightly coupled), batched constraints with or
+  without calibration Jacobians, and a Schmidt variant that keeps
+  calibration states in the covariance without updating them.
+
+### libhexagon.so **[read]**
+
+About 180 small FastRPC stubs, one per exported DSP function, each packing
+its arguments and calling the DSP. They are the place to hook with Frida:
+inputs and outputs of every pyramid, corner, descriptor and patch-search
+call cross this boundary in shared (ION) memory.
+
+### What this changes
+
+- Reversing the **odometry alone** is roughly the size of a few hundred
+  functions of mostly scalar code that can be labelled by module. That is a
+  realistic clean-room project for one person over months, not years.
+- The rest of the 7 MB (mapping, relocalization, Guardian floor) can be left
+  to the open stack.
+- The calibration and noise parameters need no reversing at all.
+
+Next steps, if wanted: name the ~600 core functions by role (prediction,
+update, triangulation, marginalization) and write the estimator as a spec;
+decompile the FastRPC stubs to get each DSP method's argument layout for
+Frida tracing.
+
 ## Useful leads for later
 
 - The engine writes logs and recordings under `/data/misc/tracking/`
@@ -167,7 +268,6 @@ pays off:
 
 ## Open questions
 
-- How much of the 19.6 MB of code is PyTorch versus tracking.
 - Whether the SLPI's IMU drivers are used at all on this board.
-- Exact state size of the VIO filter and its noise parameters (needs
-  disassembly).
+- Default values the code uses when calibration or config leaves a
+  parameter out (track limits, keyframe rules).
