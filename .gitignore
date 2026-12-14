@@ -3,3 +3,23 @@ build/
 local.properties
 *.apk
 work/
+
+# Meta binaries (folders named after a binary, like meta-native/lib64_libvrapi.so/, stay tracked)
+*.so
+!*.so/
+*.jar
+*.dex
+*.odex
+*.vdex
+*.oat
+*.img
+# Creative assets (logos, art, audio, scene packages) stay out
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ktx
+*.ogg
+*.wav
+*.mp3
+*.zip
