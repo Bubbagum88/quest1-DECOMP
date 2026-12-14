@@ -10,7 +10,7 @@ extracted from `payload.bin`. Tools: `readelf`, `strings`, symbol and RTTI
 name tables, byte searches. **No disassembly or decompiling was done yet**,
 and the headset was not used. No Meta code or binary is in this repo; names
 below are kept to what identifies a file, an interface, or a public
-third-party library.
+third-party library. (The Ghidra decompile was added later; see below.)
 
 Marks: **[read]** seen directly in a file; **[inferred]** deduced from names
 or general knowledge.
@@ -157,9 +157,11 @@ pays off:
 ## Ghidra pass (2026-12-14)
 
 Ghidra 11.4.2 auto-analysis of `libtrackingengines.so` took about 11 minutes
-and found **37,756 functions** (17.2 MB of function bodies). The decompiled
-output stays private (on the maintainer's PC and in the project files, never in this
-repo); only counts and behaviour are written here.
+and found **37,756 functions** (17.2 MB of function bodies). The function
+index, the module labels and the recovered vtables (no decompiled C) are in
+[`meta-native/libtrackingengines/`](../../meta-native/libtrackingengines/README.txt) and [`meta-native/libhexagon/`](../../meta-native/libhexagon/README.txt) (the decompiled C stays
+private); the scripts are in `tools/ghidra/`. This note
+gives counts and behaviour in our own words.
 
 ### Where the code goes **[read: counts; inferred: the labelling is approximate]**
 
