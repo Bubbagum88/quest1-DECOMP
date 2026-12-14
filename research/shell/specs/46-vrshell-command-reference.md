@@ -220,11 +220,11 @@ a second word (a namespace), e.g. `video pause`.
 
 VrShell knows every hosted panel's **well-known panel type** (a number it
 assigns from the panel's service class; ordinary third-party panels have
-none). Several words are refused unless the sender is one particular type;
-a refusal answers "An application has executed a command to which it does
-not have permissions." and the command is dropped. A word VrShell doesn't
-know answers "An unsupported command was sent by the requesting panel
-application." The types that matter here (the number is what VrShell
+none). Several words are refused unless the sender is one particular type.
+A refusal is not answered on the socket: VrShell logs "An application has
+executed a command to which it does not have permissions." and **closes the
+sending panel**. A word VrShell doesn't know closes the panel too. Section
+5.4 has what happens on every kind of failure. The types that matter here (the number is what VrShell
 stores; service class in brackets):
 
 | # | Well-known panel | # | Well-known panel |
@@ -298,7 +298,7 @@ are space-separated unless the word takes a JSON object.
 | `showCentered` | `<axes>` | | Recentres on the named axes |
 | `resetCenter` | `[<affected axes>]` | | Recentres |
 | `systemux abortDeferredLaunch` / `systemux resumeDeferredLaunch` | — | the bar, destination UI, or a guidebook NUX | Cancels or continues a launch that was held for a check |
-| `systemux pauseStateResult` | — | — | Recognised but answered as unsupported on v50 |
+| `systemux pauseStateResult` | — | — | In the table but refused on v50: the sender is closed (section 5.4) |
 | `systemDialogResult` | JSON dialog result | Android dialog panel only | Returns a dialog's button to its caller (spec 18) |
 | `controlBarAction` | JSON | Control bar only | A press on a window's control bar (spec 20) |
 | `controlBarState` | JSON | | The panel's control-bar state (spec 20) |
@@ -362,6 +362,119 @@ Words VrShell sends (its outgoing table plus spec 17's capture):
 `cooperativeStateChanged` (with `panelOrder`), `nextFrameAction`,
 `automation command|activateView|queryView|queryLayer …` (section 6),
 `ResetSurface …` (spec 17), `exit`.
+
+### 5.4 When a command fails (read (native))
+
+Nothing in this section is answered on the socket. A panel learns about a
+failure only by being closed (below) or by reading logcat.
+
+**How a line is handled.** Each frame VrShell reads what the panel wrote,
+splits it at the NULs and runs the lines in order. For each line it:
+
+1. Looks the first word up in the word table. If that word is a namespace
+   (`audio`, `avatarMirror`, `dialog`, `drag`, `keyboard`, `loading`,
+   `systemux`, `tooltip`, `video`), it reads one more word and looks up
+   the pair (`video pause`).
+2. If panel-command logging is on (a debug setting with a regular-expression
+   filter; which preference sets it was not traced) and the line matches,
+   logs `Command from Panel <id> - <service>: <line>`.
+3. Runs the word's handler. The handler reads its arguments one at a time
+   (string, int, unsigned, float, rest of the line, JSON).
+4. If the handler recorded a failure, logs
+   `Command failure in Panel with id <id> and service name <service>`,
+   then the failure message, then `Original Command: <line>`.
+
+**Only the first failure counts.** A handler stops at its first bad
+argument. If code tries to record a second failure on the same line, VrShell
+keeps the first and logs "Incorrectly parsing another parameter after
+already receiving a failure." A bad argument is recorded as
+`Failure to parse parameter <name>`, where `<name>` is the handler's own
+label for that argument (e.g. `automation port`, `audio param id`).
+
+**A failure ends the rest of that read.** When a line fails, VrShell stops
+running the lines after it from the same read. They are not run later:
+the next frame reads the socket afresh. So one bad line can silently drop
+the lines a panel sent with it. This is true of every failure, including a
+plain bad argument.
+
+**Three failures also close the panel.** Besides the message, a failure
+can carry an exit reason. Only three are set by command handlers:
+
+| Exit reason | Number | Set when |
+| --- | --- | --- |
+| Unknown Command | 6 | The word, or the namespace + second word, is not in the table. Message: "An unknown command was sent by the requesting panel application." |
+| Unsupported Command | 7 | `systemux pauseStateResult` (in the table, refused on v50). Message: "An unsupported command was sent by the requesting panel application." |
+| Panel Sent Secured Command | 9 | A gated word from a panel that isn't allowed to send it (section 5.1). Message: "An application has executed a command to which it does not have permissions." |
+
+With an exit reason set, VrShell:
+
+- on a build whose `ro.build.type` is **not** `user` (userdebug or eng only;
+  retail Quests are `user`), opens a system dialog with id
+  `developer-error`, title "Unsupported IPC", and a body of the panel's
+  service name, the message and the original line, separated by blank
+  lines;
+- asks the panel to exit on the next frame with that reason, logging
+  "Exiting panel application <id> (<service>) on next frame with reason
+  <reason>." For these three reasons it first sends the panel the `exit`
+  word (section 5.3). If the panel was already exiting, the new reason is
+  dropped and logged ("We are losing an exit reason …").
+
+VrShell's exit reasons, for reading logs (the number is what it stores):
+
+| # | Reason | # | Reason |
+| --- | --- | --- | --- |
+| 0 | Success | 7 | Unsupported Command |
+| 1 | System Defined Closure | 8 | Bad Command Argument |
+| 2 | Insufficient Security Privileges | 9 | Panel Sent Secured Command |
+| 3 | User Requested Close | 10 | Service Launch Failure |
+| 4 | App Closed | 11 | Bad Socket Poll |
+| 5 | Bad Layer Size | 12 | Bad Socket |
+| 6 | Unknown Command | 13 | Bad Socket During Auth |
+
+The panel is sent `exit` first for every reason except 2 and 10 to 13.
+For those, the panel is closed without the word (the socket is already gone,
+or the panel was never allowed in). Reasons 5 and 8 are in the table, but no
+command handler in v50 sets them.
+
+The permission check can be turned off. The dispatcher has a "skip
+permission checks" switch, read from a shell setting at start-up. Which
+preference or property turns it on was **not traced**.
+
+**What each word refuses.** These failure messages are recorded (and the
+rest of the read dropped) but the panel is **not** closed. Layer words also
+fail with "Panel application is not configured to support layers." when the
+panel's `supports_layers` is off (spec 11).
+
+| Word | Fails when (message) |
+| --- | --- |
+| `configure` | version isn't `3` ("Invalid configuration version specified, other than version 3.") |
+| `controlBarState` | empty or not JSON ("Empty control bar state JSON." / "Invalid control bar state JSON: …") |
+| `contentDisplayName` | empty, not JSON, or no `displayName` |
+| `cooperativeState` | not `cooperative`/`exclusive`/`immersive` ("Invalid Cooperative State specified by Panel.") |
+| `adaptabilityModeRequest` | no JSON, bad JSON, or the shell has no adaptability support ("Could not get the AdaptabilityController.") |
+| `telemetry` | bad extras format; events are kept only from first-party apps ("Log Telemetry for 1st party apps") |
+| `drag start` | no or bad drag configuration |
+| `tooltip show` | bad JSON → the tooltip is hidden instead; unknown host layer is logged |
+| `layerResize` | zero width or height ("Surfaces must be configured to be of non-zero size"); unknown layer ("Failure to resize layer. Most likely layer not found.") |
+| `layerOptions` | both `superSample` and `superSampleNormal`, or both sharpen options; `viewDependentRendering` when the shell doesn't support it |
+| `layerSurfaceGeometryBorderRadius` | radius ≤ 0; unknown layer |
+| `layerScaleDensity`, `layerCursor`, `layerVisibility`, `layerHittestable` | unknown layer |
+| `layerTranslateInPanelSpace` | unknown layer; an equirect layer ("No current implementation for pixel to meter for equirect") |
+| `layerOrigin` | unknown origin name; this panel may not set that origin ("Panel app cannot configure origin."); unknown layer. One origin kind (number 6) is also behind the permission check, so a disallowed panel is **closed** (reason 9) |
+| `layerParent` | bad child, bad parent, bad parent type, or a named layer that doesn't exist |
+| `layerClipping` | no JSON, bad JSON, missing `layerName`/`width`/`height`, or unknown layer |
+| `getPanelPose` | sender isn't a guidebook NUX: this is the permission check, so the panel is **closed** (reason 9) and "GetPanelPose requested from a non-supported panel" is logged too |
+| `launchNew` | sender isn't the browser ("Old-style launchNew only supports browser.") |
+| `audio play` / `audioPreload` | bad sound URI ("An invalid sound URI was specified.") |
+| `automationPort` | `persist.ovr.automation` not set |
+| `automationResponse` | request id doesn't match the open request |
+| `recoverInstances` | a failed recovery is logged ("Failed to recover instances for …") |
+
+`keyboard keycode` is a special case. If it reaches the ordinary keyboard
+handler, VrShell treats it as impossible and **aborts the whole shell
+process** ("Keyboard Keycode should only be emitted from System Keyboard.").
+Which senders can reach that path was **not traced**. Don't send it from
+anything but a keyboard.
 
 ## 6. The automation server (debug) (read (native))
 
@@ -513,7 +626,14 @@ values specs 24–28 already list.)
 3. The same broadcast without root: refused by Android (protected).
 4. From Betta's panel, send `configure 3 1024 640 0 1 0`: the panel sizes
    with shape flat (confirms the field order in 5.2).
-5. Send `resetShellCenter` from a non-bar panel: VrShell answers with the
-   permissions error.
-6. Query `content://com.oculus.common.navigation/primaryPackage` as root:
+5. Send `resetShellCenter` from a non-bar test panel: logcat shows the
+   permissions message and "Exiting panel application … with reason Panel
+   Sent Secured Command", and the panel closes (5.4).
+6. From a test panel, send a made-up word: logcat shows "An unknown command
+   was sent …" and "Exiting panel application … with reason Unknown
+   Command", and the panel closes (5.4).
+7. From a visible test panel, send `layerResize #main 0 0 1 0` and then
+   `hide` in one write: the failure is logged, the panel stays visible
+   (the `hide` was dropped) and stays open (5.4).
+8. Query `content://com.oculus.common.navigation/primaryPackage` as root:
    one row naming the app in front.

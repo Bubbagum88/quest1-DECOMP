@@ -67,11 +67,11 @@ version code or update time changes.
 | `required_panel_surfaces` | comma list | none | extra named surfaces; names must be letters then letters/digits, or the panel is marked invalid (read (Java)) |
 | `supports_multi_instance` | bool | false | more than one copy can be open |
 | `supports_ime_composition` | bool | false | text input with composing (keyboard) |
-| `supports_free_resizing` | bool | **true** (notes) | user can resize |
-| `free_resizing_limits` | 4 ints | none | resize limits; Store's order reads as min width, max width, min height, max height (guess from values) |
+| `supports_free_resizing` | bool | **true** (read (bytecode), spec 47) | user can resize |
+| `free_resizing_limits` | 4 ints | none | resize limits: min width, max width, min height, max height (read (native), spec 47); clamped to 320..1600 wide and 500..960 high |
 | `supports_loading_state` | bool | false | VrShell shows a loading placeholder until the first frame |
 | `loading_state_size` | `w,h` | 0,0 | size of that placeholder |
-| `initial_cooperative_state` | string | none | values not read (native) |
+| `initial_cooperative_state` | string | none | `exclusive`, `cooperative` or `immersive` (deprecated) (read (native), spec 47) |
 | `supports_drop_target_move_event` | bool | false | receives drag-over events (the bar and internal settings use it) |
 | `supports_multi_cursor` | bool | false | both controllers can point at it (bar, Library) |
 

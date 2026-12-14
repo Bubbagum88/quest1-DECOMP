@@ -54,17 +54,23 @@ units (dp) into panel pixels: `px = round(layoutScale × dp)` (read
 
 | Value | Source | Override |
 | --- | --- | --- |
-| pixels per degree | system property `ro.ovr.displaydensity` (integer) | when the shell's debug override is on, a preference value clamped to **13..26** |
-| layout scale | system property `ro.ovr.layoutscale` (float) | when the debug override is on, a preference value clamped to **1.0..2.0** |
+| pixels per degree | system property `ro.ovr.displaydensity` (integer); **16** when the property is unset | when the shell's debug override is on, a preference value clamped to **13..26** |
+| layout scale | system property `ro.ovr.layoutscale` (float); **1.0** when unset | when the debug override is on, a preference value clamped to **1.0..2.0** |
 
 The preference names next to these in VrShell's preference table are
 `debug_allow_override_pixel_density` (the switch),
 `debug_override_display_density` and `debug_override_render_density`; which
 one feeds which value was not traced field by field (likely in that order).
 2D desktop windows have their own `debug_vrdesktop_override_density` and
-`debug_vrdesktop_override_panel_screenscale`. The value VrShell uses when
-the property is missing was not recovered: read both properties on the
-headset (check 1).
+`debug_vrdesktop_override_panel_screenscale`. The fallbacks 16 and 1.0
+were read from the machine code (each getter loads its default and
+tail-calls one shared "read property, else default" helper; Ghidra had
+merged the two getters, which hid the constants). Whether v50 sets the
+properties at all is check 1.
+
+Worked example with the fallbacks: one pixel is 1/16 degree, so a
+1024-pixel-wide window spans 64 degrees at any distance; at a 1.0 m radius
+that is about 1.12 m of arc, at 2.0 m about 2.23 m.
 
 A panel also receives its density as the launch extra
 `_oc_shell_pixel_density` (spec 46, section 2).
@@ -159,9 +165,14 @@ theater screen stops; a second app asking for it replaces the first.
 - `com.oculus.vrshell.free_resizing_limits` is a string of **exactly four
   comma-separated integers**, parsed with `Integer.parseInt`; any other
   count is ignored and a parse error is logged ("Failed parsing free
-  resize limits"). Their order is still not read natively (spec 11's
-  guess stands: min width, max width, min height, max height, in panel
-  pixels).
+  resize limits"). **Order, read (native):** `min width, max width,
+  min height, max height`, in panel pixels. VrShell copies the four into
+  its resize handles only when there are exactly four, then forces them
+  into a fixed window: min width at least **320**, max width at most
+  **1600**, min height at least **500**, max height at most **960**; a
+  max of 0 means "the cap" (1600 or 960). With no limits at all (four
+  zeros) a window can be resized from 320 × 500 to 1600 × 960. The Store's
+  `800,1600,500,960` (spec 11) sits exactly on those caps.
 - The user resizes with **corner handles** (four corner icons, drawn by
   VrShell, not the panel). The pointer also counts as on a resize edge
   when it is within **24 dp** (times layout scale) of the window's side,
@@ -218,6 +229,39 @@ VrShell is an ordinary OpenXR client of Meta's runtime (spec 33). Each
 frame it calls `xrWaitFrame`, `xrBeginFrame`, `xrLocateViews` and
 `xrLocateSpace`, builds one composition layer per visible shell layer, and
 ends with `xrEndFrame` (it logs only when the result changes).
+
+### The frame loop in detail (read (native))
+
+- **Skipped frames.** `xrWaitFrame` runs every frame. `xrBeginFrame`, the
+  locate calls and `xrEndFrame` run only when the runtime says
+  `shouldRender`. Otherwise nothing is submitted that frame.
+- **Views.** `xrLocateViews` asks for the primary stereo configuration
+  (2 views) in the shell's reference space at the predicted display time.
+  The shell can pass its own display time. When that time is not earlier
+  than the predicted one, VrShell uses it plus 1 ns instead (the reason
+  was not traced).
+- **End of frame.** `xrEndFrame` gets that display time, the **opaque**
+  environment blend mode, and the layers in the order the compositor
+  hands them over. OpenXR draws the first layer at the back. How the
+  compositor sorts them was not traced.
+- **Compositor states.** Uninitialized → FrameBegan → FrameEnded →
+  FrameBegan … A begin out of order is a fatal check.
+- **Keeping old frames alive.** After each submit, VrShell puts a GL fence
+  behind the frame and keeps that frame's layer resources and swapchain
+  references in a ring of **two** slots (`MAX_PREV_FRAMES`). At the next
+  frame it polls the fences without waiting. A slot is freed when its
+  fence has signalled. If both slots are still busy, the oldest is
+  released anyway. So a panel's swapchain can outlive its window by up
+  to two frames.
+- **Panel swapchains.** A panel's surface is made with
+  `xrCreateSwapchainAndroidSurfaceKHR`, at the layer's width and height,
+  with one mode word split three ways:
+  - bit 0 → `XR_SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT` (secure layers);
+  - bits 1–2 → `XrAndroidSurfaceSwapchainCreateInfoFB` flags
+    (synchronous, use timestamps).
+
+  Which layers set the two Android-surface flags was not traced.
+  VrShell's own texture swapchains log `Swapchain created: …` (three numbers, not decoded).
 
 Shell layer kinds and what each becomes (the kind is a number 0..13 on the
 layer; names are ours):
@@ -276,8 +320,9 @@ Meta-only extension except secure content and the private pair.
 2. Measure a stock window: its pixel size (from `dumpsys` or the panel's
    `configure` line, spec 17) against its width in degrees; should equal
    `W / ppd`.
-3. Set `free_resizing_limits` on a test panel to four distinct values and
-   drag the corner: which value stops which edge.
+3. Set `free_resizing_limits` on a test panel to `400,1200,520,900` and
+   drag the corners: width should stop at 400/1200 and height at 520/900;
+   then `100,3000,100,3000` should still stop at 320/1600 and 500/960.
 4. Read `vrshell_multiapp_persistent_session_apps` with two windows open
    and compare with section 5.
 5. Send `adaptabilityModeRequest` with `tablet` from a test panel; note
