@@ -1,0 +1,863 @@
+address	name	size	chunk	strings_referenced
+0013936c	__on_dlclose	12	part001.c	
+00139378	__emutls_unregister_key	4	part001.c	
+00139380	audio_extn_hidl_init	8	part001.c	
+00139388	~sp	32	part001.c	
+001393a8	audio_streaming_hint_start	32	part001.c	
+001393c8	powerHint	1332	part001.c	VSYNC | default | audio_hw_primary | Transaction error in linking to PowerHAL death: %s | Unable to get Power service | Connect to PowerHAL and link to death notification successfully | LOW_POWER | CAMERA_STREAMING | CAMERA_SHOT | INTERACTION | VIDEO_ENCODE | VIDEO_DECODE | SUSTAINED_PERFORMANCE | VR_MODE | LAUNCH | AUDIO_STREAMING | AUDIO_LOW_LATENCY | CAMERA_LAUNCH | powerHint failed, hint: %s, 
+001398fc	audio_streaming_hint_end	32	part001.c	
+0013991c	audio_low_latency_hint_start	32	part001.c	
+0013993c	audio_low_latency_hint_end	32	part001.c	
+0013995c	~sp	32	part001.c	
+0013997c	string<decltype(nullptr)>	152	part001.c	
+00139a14	operator=	100	part001.c	
+00139a78	operator=	116	part001.c	
+00139aec	operator=	116	part001.c	
+00139b60	serviceDied	84	part001.c	audio_hw_primary | PowerHAL just died
+00139bb4	~PowerHalDeathRecipient	8	part001.c	
+00139bbc	~PowerHalDeathRecipient	40	part001.c	
+00139be4	~PowerHalDeathRecipient	20	part001.c	
+00139bf8	~PowerHalDeathRecipient	48	part001.c	
+00139c28	toHexString<unsigned_int,unsigned_int>	376	part001.c	
+00139da0	~ostringstream	132	part001.c	
+00139e24	~ostringstream	140	part001.c	
+00139eb0	~ostringstream	140	part001.c	
+00139f3c	~ostringstream	148	part001.c	
+00139fd0	~stringbuf	64	part001.c	
+0013a010	~stringbuf	72	part001.c	
+0013a058	seekoff	244	part001.c	
+0013a14c	seekpos	20	part001.c	
+0013a160	underflow	80	part001.c	
+0013a1b0	pbackfail	112	part001.c	
+0013a220	overflow	384	part001.c	
+0013a3a0	str	312	part001.c	
+0013a4d8	_GLOBAL__sub_I_audio_perf.cpp	80	part001.c	
+0013a528	audio_hw_send_gain_dep_calibration	248	part001.c	adev->platform | audio_hw_primary | %s: %s is NULL | audio_hw_send_gain_dep_calibration | %s: called ...
+0013a620	audio_hw_get_gain_level_mapping	252	part001.c	audio_hw_primary | %s: adev is NULL ....  | audio_hw_get_gain_level_mapping | %s: enter ...  | %s: exit ... 
+0013a71c	audio_hw_send_qdsp_parameter	252	part001.c	audio_hw_primary | %s: enter ... | audio_hw_send_qdsp_parameter | %s: exit with ret %d
+0013a818	pcm_ioctl	188	part001.c	
+0013a8d4	enable_audio_route	868	part001.c	audio_hw_primary | %s: set custom mtmx params v1 | enable_audio_route | %s: apply mixer and update path: %s | fm_restore_volume=1 | %s: enter: usecase(%d) | %s: truncation on mixer path | %s: exit
+0013ac38	get_usecase_from_list	44	part001.c	
+0013ac64	is_offload_usecase	52	part001.c	
+0013ac98	disable_audio_route	620	part001.c	audio_hw_primary | %s: reset and update mixer path: %s | disable_audio_route | %s: reset custom mtmx params v1 | %s: enter: usecase(%d) | %s: truncation on mixer path | %s: exit
+0013af04	enable_snd_device	1232	part001.c	audio_hw_primary | %s: Invalid sound device %d | enable_snd_device | %s: snd_device(%d: %s) is already active | %s: spkr_start_processing failed | %s: Invalid sound device returned | %s: snd_device(%d: %s) |  fail to configure A2dp Sink control path  |  fail to configure A2dp Source control path  | BT SampleRate TX | BT SampleRate RX | BT SampleRate | KHZ_8 | KHZ_16 | %s: %d: napb: enabling native
+0013b3d4	audio_is_true_native_stream_active	404	part001.c	audio_hw_primary | %s:napb: (%d) (%s)id (%d) sr %d bw (%d) device %s | audio_is_true_native_stream_active | %s:napb:native stream detected | %s:napb: not in true mode or non hdphones device
+0013b568	adev_get_active_input	68	part001.c	
+0013b5ac	disable_snd_device	964	part001.c	audio_hw_primary | %s: Invalid sound device %d | disable_snd_device | %s: Invalid sound device returned | %s: device ref cnt is already 0 | %s: snd_device(%d: %s) | %s: %d: napb: disabling native mode in hardware | true-native-mode | %s: deinit ec ref loopback | %s: %d: disabling asrc mode in hardware | asrc-mode | hph-lowpower-mode | disable_asrc_mode
+0013b970	get_usecase_id_from_usecase_type	124	part001.c	audio_hw_primary | %s: usecase id %d | get_usecase_id_from_usecase_type
+0013b9ec	adev_get_dsp_bit_width_enforce_mode	72	part001.c	audio_hw_primary | %s: adev is null. Disable DSP bit width enforce mode.\n | adev_get_dsp_bit_width_enforce_mode
+0013ba34	audio_is_dsd_native_stream_active	144	part001.c	audio_hw_primary | %s:DSD playback is active | audio_is_dsd_native_stream_active
+0013bac4	is_btsco_device	32	part001.c	
+0013bae4	is_a2dp_device	12	part001.c	
+0013baf0	is_bt_soc_on	140	part001.c	BT SOC status | audio_hw_primary | BT SOC status: %d | %s: Could not get ctl for mixer cmd - %s | is_bt_soc_on
+0013bb7c	get_voice_communication_input	136	part001.c	
+0013bc04	select_devices	3960	part001.c	audio_hw_primary | %s for use case (%s) | select_devices | %s: Could not find the usecase(%d) | %s: stream.inout is NULL | %s: stream.out is NULL | %s: stream.in is NULL | force_device_switch | Force a2dp device switch to update new encoder config | Force stream_config_changed to update iec61937 transmission config | SCO/A2DP is selected but they are not connected/ready hence dont route | %s: chan
+0013cb7c	get_priority_input	224	part001.c	
+0013cc5c	check_usecases_codec_backend	1452	part001.c	audio_hw_primary | %s:becf: force routing %d | check_usecases_codec_backend | %s:becf: (%d) check_usecases curr device: %s, usecase device:%s backends match %d | %s failed to split snd_device %d | derive_playback_snd_device | %s:becf: check_usecases (%s) is active on (%s) - disabling .. | %s:becf: check_usecases num.of Usecases to switch %d | %s:becf: enabling usecase (%s) on (%s)
+0013d208	check_and_set_asrc_mode	784	part001.c	audio_hw_primary | %s:snd_dev %d usecase_backend_idx %d | check_and_set_asrc_mode | %s:DSD or native stream detected enabling asrcmode in hardware | %s:48K stream detected, disabling and enabling it with asrcmode in hardware | hph-true-highquality-mode | hph-highquality-mode | %s: Unable to split uc->out_snd_device: %d | %s snd device %d
+0013d518	check_and_enable_effect	172	part001.c	
+0013d5c4	out_standby_l	576	part001.c	audio_hw_primary | %s: enter: stream (%p) usecase(%d: %s) | out_standby_l | VOIP output entered standby | copl(%p):standby | %s: exit
+0013d804	start_input_stream	2108	part001.c	audio_hw_primary | %s: stream_in ptr is NULL | start_input_stream | %s: enter: stream(%p)usecase(%d: %s) | in->card_status or adev->card_status offline, try again | %s: exit: status(%d) | %s: use case assigned already in use, stream(%p)usecase(%d: %s) | %s: SCO profile is not ready, return error | %s: failed to start ext hw plugin | %s: Could not find PCM device id for the usecase(%d) | %s: exit |
+0013e040	stop_input_stream	508	part001.c	audio_hw_primary | %s: failed to stop ext hw plugin | stop_input_stream | %s: stream_in ptr is NULL | %s: Could not find the usecase (%d) in the list | %s: enter: usecase(%d: %s) | %s: exit: status(%d)
+0013e23c	lock_input_stream	52	part001.c	
+0013e270	lock_output_stream	52	part001.c	
+0013e2a4	is_interactive_usecase	52	part001.c	
+0013e2d8	pcm_open_prepare_helper	308	part001.c	audio_hw_primary | %s: %s | pcm_open_prepare_helper | %s: pcm_prepare returned %d
+0013e40c	start_output_stream	2816	part001.c	audio_hw_primary | %s: enter: stream(%p)usecase(%d: %s) devices(%#x) is_haptic_usecase(%d) | start_output_stream | %s: Incall music delivery usecase cannot be set error:%d | out->card_status or adev->card_status offline, try again | %s: SCO profile is not ready, return error | %s: A2DP profile is not ready, return error | %s: SCO is not connected, route it to speaker | %s: failed to start ext hw p
+0013ef0c	check_a2dp_restore_l	568	part001.c	audio_hw_primary | %s: enter: usecase(%d: %s) | check_a2dp_restore_l | %s: restoring A2dp and unmuting stream | %s: Could not find the usecase (%d) in the list | %s: selecting speaker and muting stream | %s: exit
+0013f144	out_set_mmap_volume	340	part001.c	Playback %d Volume | audio_hw_primary | %s: Left and right channel volume mismatch:%f,%f | out_set_mmap_volume | %s:ctl for mixer cmd - %s, volume %ld returned error | %s: Could not get ctl for mixer cmd - %s
+0013f298	snprintf	164	part001.c	
+0013f33c	out_set_voip_volume	268	part001.c	App Type Gain | audio_hw_primary | %s: Invalid stream volume for left=%f, right=%f | out_set_voip_volume | %s: Could not get ctl for mixer cmd - %s
+0013f448	out_set_pcm_volume	316	part001.c	Playback %d Volume | audio_hw_primary | %s : Could not get ctl for mixer cmd - %s | out_set_pcm_volume | %s: Could not set ctl, error:%d  | %s : Pcm set volume value %d left %f
+0013f584	audio_enable_asm_bit_width_enforce_mode	296	part001.c	ASM Bit Width | audio_hw_primary | %s: DSP bitwidth feature is disabled. | audio_enable_asm_bit_width_enforce_mode | %s: Could not get ctl for mixer cmd - %s | %s: Could not set ASM biwidth %d | %s DSP bit width feature status is %d width=%d
+0013f6ac	out_set_compr_volume	268	part001.c	Compress Playback %d Volume | audio_hw_primary | %s:ctl for mixer cmd - %s, left %f, right %f | out_set_compr_volume | %s: Could not get ctl for mixer cmd - %s
+0013f7b8	stop_output_stream	976	part001.c	audio_hw_primary | %s: failed to stop ext hw plugin | stop_output_stream | %s: Could not find the usecase (%d) in the list | audio-record-voip | %s: select_devices at usecase(%d: %s) after removing the usecase(%d: %s) | %s: enter: usecase(%d: %s) | %s: exit: status(%d) | Disable passthrough , reset mixer to pcm
+0013fb88	get_output_period_size	216	part001.c	audio_hw_primary | Invalid config duration %d sr %d bps %d ch %d
+0013fc60	stop_compressed_output_l	104	part001.c	
+0013fcc8	split_and_write_audio_haptic_data	548	part001.c	vendor.audio.test_haptic | audio_hw_primary | %s: failed to allocate mem for dev->haptic_buffer | split_and_write_audio_haptic_data
+0013feec	in_get_stream	48	part001.c	
+0013ff1c	out_get_stream	48	part001.c	
+0013ff4c	adev_open_output_stream	8664	part001.c	vendor.audio.feature.deepbuffer_as_primary.enable | vendor.audio.test_haptic | audio_hw_primary | %s: ignore set device to non existing USB card, use output device(%#x) | adev_open_output_stream | %s, output stream already opened | %s: enter: format(%#x) sample_rate(%d) channel_mask(%#x) devices(%#x) flags(%#x)        stream_handle(%p) address(%s) | vendor.audio.matrix.limiter.enable | plugged dev
+00142124	read_usb_sup_params_and_compare	972	part001.c	audio_hw_primary | %s: %s supported ch %d supported_channel_masks[%zu] %08x num_masks %d | read_usb_sup_channel_masks | %s %s %d | read_usb_sup_sample_rates | %s: %s supported format %d | read_usb_sup_formats
+001424f0	out_start	184	part001.c	audio_hw_primary | out_start
+001425a8	out_stop	180	part001.c	audio_hw_primary | out_stop
+0014265c	out_create_mmap_buffer	1112	part001.c	audio_hw_primary | out_create_mmap_buffer | %s: Opening PCM device card_id(%d) device_id(%d), channels %d | out->card_status or adev->card_status offline, try again | %s: info = %p, min_size_frames = %d | %s: usecase = %d, standby = %d | %s: %s %s | %s: %s - %d | %s: Invalid PCM device id(%d) for the usecase(%d) | %s: pcm_open failed errno:%d\n | persist.vendor.audio.out_mmap_delay_micros | mmap_t
+00142ab4	out_get_mmap_position	272	part001.c	audio_hw_primary | %s: called on %s | out_get_mmap_position | %s: %s
+00142bc4	get_stream_buffer_size	312	part001.c	
+00142cfc	out_pause	320	part001.c	audio_hw_primary | copl(%p):pause compress driver | out_pause | offload use case, pause passthru
+00142e3c	out_resume	268	part001.c	audio_hw_primary | copl(%p):resume compress driver | out_resume
+00142f48	out_flush	296	part001.c	audio_hw_primary | copl(%p):calling compress flush | %s called in invalid state %d | out_flush | copl(%p):out of compress flush
+00143070	out_set_callback	156	part001.c	audio_hw_primary | out_set_callback
+0014310c	out_drain	208	part001.c	audio_hw_primary | out_drain
+001431dc	get_offload_usecase	288	part001.c	audio_hw_primary | %s: num_usecase: %d | get_offload_usecase | %s: offload usecase is %d
+001432fc	check_and_set_gapless_mode	248	part001.c	vendor.audio.offload.gapless.enabled | Compress Gapless Playback | audio_hw_primary | %s: Could not get ctl for mixer cmd - %s | check_and_set_gapless_mode | %s: Could not set gapless mode %d
+001433f4	may_use_noirq_mode	108	part001.c	
+00143460	out_get_sample_rate	8	part001.c	
+00143468	out_set_sample_rate	8	part001.c	
+00143470	out_get_buffer_size	412	part001.c	
+0014360c	out_get_channels	8	part001.c	
+00143614	out_get_format	8	part001.c	
+0014361c	out_set_format	8	part001.c	
+00143624	out_standby	496	part001.c	audio_hw_primary | %s: enter: stream (%p) usecase(%d: %s) | out_standby | VOIP output entered standby | copl(%p):standby | %s: exit
+00143814	out_dump	164	part001.c	      Standby: %s\n |       Frames written: %lld\n |       
+001438b8	out_set_parameters	2092	part001.c	audio_hw_primary | %s: enter: usecase(%d: %s) kvpairs: %s | out_set_parameters | routing | %s: A2DP profile is not ready,routing to speaker only | out_set_parameters() ignoring rerouting to non existing USB card | %s: A2DP profile is not ready,ignoring routing request | %s, svc_int(%ld),reconfig(%d) | delay_samples | padding_samples | %s new encoder delay %u and padding %u | parse_compress_metadat
+001440e4	out_get_parameters	1232	part001.c	sup_channels | AUDIO_CHANNEL_OUT_STEREO | audio_hw_primary | out_get_parameters: failed to allocate mem for query or reply | is_direct_pcm_track | false | sup_formats | AUDIO_FORMAT_PCM_16_BIT | sup_sampling_rates | 32000 | supports_hw_suspend | %s: %s enter: keys - %s | out_get_parameters | %s: exit: returns - %s | in direct_pcm | not in direct_pcm
+001445b4	out_add_audio_effect	8	part001.c	
+001445bc	out_remove_audio_effect	8	part001.c	
+001445c4	out_get_latency	340	part001.c	audio_hw_primary | %s: Latency %d | out_get_latency
+00144718	out_set_volume	896	part001.c	audio_hw_primary | %s: called with left_vol=%f, right_vol=%f | out_set_volume | DSD Volume | %s: Could not get ctl for mixer cmd - %s | %s: compress mute %d | %s: MMAP set volume called
+00144a98	out_write	3780	part001.c	audio_hw_primary |  %s : Drop data as compress passthrough session is going on |  %s: sound card is not active/SSR state | out_write | %s: error %d, %s |  copl %s: sound card is not active/SSR state | %s: retry previous failed cal level set | copl(%p):send new gapless metadata | copl(%p):send next track params in gapless | Error written bytes %zu > %d (fragment_size) | %s: stream_size= %d, srate =
+0014595c	out_get_render_position	512	part001.c	audio_hw_primary | ERROR: previously sound card was offline,return error |  ERROR: sound card not active, return error |  ERROR: sound card not active Unable to get time stamp from compress driver |  ERROR: Unable to get time stamp from compress driver
+00145b5c	out_get_next_write_timestamp	8	part001.c	
+00145b64	out_get_presentation_position	676	part001.c	audio_hw_primary |  ERROR: sound card not active Unable to get time stamp from compress driver
+00145e08	register_format	76	part001.c	audio_hw_primary | %s: stream can not declare supporting its format %x | register_format
+00145e54	register_channel_mask	76	part001.c	audio_hw_primary | %s: stream can not declare supporting its channel_mask %x | register_channel_mask
+00145ea0	register_sample_rate	76	part001.c	audio_hw_primary | %s: stream can not declare supporting its sample rate %x | register_sample_rate
+00145eec	out_snd_mon_cb	380	part001.c	online | audio_hw_primary | out_snd_mon_cb for card %d usecase %s, status %s | %s: SSR/PDR occurred, end all calls\n | out_snd_mon_cb
+00146068	adev_close_output_stream	900	part001.c	audio_hw_primary | %s: enter:stream_handle(%s) | adev_close_output_stream | %s: Compress voip output cannot be closed, error:%d | %s, output stream already closed | %s: exit | %s: free Interactive usecase %d | free_interactive_usecase | %s: free offload usecase %d | free_offload_usecase
+001463ec	adev_create_audio_patch	8	part001.c	
+001463f4	adev_release_audio_patch	8	part001.c	
+001463fc	adev_get_audio_port	8	part001.c	
+00146404	adev_set_audio_port_config	8	part001.c	
+0014640c	check_a2dp_restore	136	part001.c	
+00146494	adev_on_battery_status_changed	124	part001.c	audio_hw_primary | %s: battery status changed to %scharging | adev_on_battery_status_changed
+00146510	enable_asrc_mode	104	part001.c	asrc-mode | audio_hw_primary | enable_asrc_mode
+00146578	enable_disable_effect	948	part001.c	audio_hw_primary | %s: effect_type:%d enable:%d | enable_disable_effect | %s: Invalid input stream | %s: Could not find the usecase (%d) in the list | %s Failed to get module id %d | %s: active input stream is NULL | update_effect_param_ecns | %s Failed to get effect params %d | Audio Effect | send_effect_enable_disable_mixer_ctl | %s: Could not get mixer ctl - %s | %s: %d %d usecase->id:%d usecas
+0014692c	adjust_mmap_period_count	196	part001.c	audio_hw_primary | %s original config.period_size = %d config.period_count = %d | adjust_mmap_period_count | %s requested config.period_count = %d
+001469f0	send_offload_cmd_l	124	part001.c	audio_hw_primary | failed to allocate mem for command 0x%x
+00146a6c	offload_thread_loop	1168	part001.c	Offload Callback | audio_hw_primary | %s: Compress handle is NULL | offload_thread_loop | %s RUNNING | copl(%p):calling compress_drain | copl(%p):out of compress_drain | %s unknown command received: %d | copl(%p):calling compress_partial_drain | copl(%p):out of compress_partial_drain | copl(%p):calling compress_wait | copl(%p):out of compress_wait | copl(%p): sending error callback to AF | %s: Nex
+00146efc	update_frames_written	364	part001.c	
+00147068	out_on_error	236	part001.c	audio_hw_primary | Setting previous card status if offline
+00147154	get_actual_pcm_frames_rendered	304	part001.c	
+00147284	parse_snd_card_status	208	part001.c	SND_CARD_STATUS | %d,%s
+00147354	adev_open	3004	part001.c	audio_hw_primary | %s: enter | adev_open | audio_hw_if | %s: returning existing instance of adev | %s: exit | vendor.audio.hal.maj.version | /vendor/lib/soundfx/libqcomvisualizer.so | visualizer_hal_start_output | visualizer_hal_stop_output | %s: Failed to init platform data, aborting. | %s: DLOPEN failed for %s | /vendor/lib/soundfx/libqcompostprocbundle.so | offload_effects_bundle_hal_start_outp
+00147f10	adev_close	296	part001.c	
+00148038	adev_init_check	8	part001.c	
+00148040	adev_set_voice_volume	88	part001.c	
+00148098	adev_set_master_volume	8	part001.c	
+001480a0	adev_get_master_volume	8	part001.c	
+001480a8	adev_set_master_mute	8	part001.c	
+001480b0	adev_get_master_mute	8	part001.c	
+001480b8	adev_set_mode	340	part001.c	audio_hw_primary | %s: mode %d\n | adev_set_mode
+0014820c	adev_set_mic_mute	140	part001.c	audio_hw_primary | %s state %d\n | adev_set_mic_mute
+00148298	adev_get_mic_mute	44	part001.c	
+001482c4	adev_set_parameters	2356	part001.c	audio_hw_primary | %s: enter: %s | adev_set_parameters | BT_SCO | A2dpSuspended | a2dp resumed, switch bt sco mic to handset mic | bt_headset_nrec | screen_state | rotation | %s: unexpected rotation of %d | bt_wbs | bt_swb | connect | %s: Failed to query disp type, ret:%d | disconnect | reconfigure a2dp... forcing device switch | Switching to speaker and muting the stream before select_devices | U
+00148bf8	adev_get_parameters	496	part001.c	audio_hw_primary | %s:%s | adev_get_parameters | vr_audio_mode_on | getting vr mode to %d | adev_get_parameters: failed to create query or reply | false | %s: exit: returns - %s
+00148de8	adev_get_input_buffer_size	148	part001.c	
+00148e7c	adev_open_input_stream	4988	part001.c	audio_hw_primary | %s: ignore set device to non existing USB card, use input device(%#x) | adev_open_input_stream | %s, input stream already opened | %s: enter: sample_rate(%d) channel_mask(%#x) devices(%#x)        stream_handle(%p) io_handle(%d) source(%d) format %x | vendor.audio.capture.pcm.32bit.enable | failed to allocate input stream | %s: USECASE_AUDIO_RECORD_MMAP | %s fail to allocate inpu
+0014a1f8	adev_close_input_stream	628	part001.c	audio_hw_primary | %s: enter:stream_handle(%p) | adev_close_input_stream | %s: Compress voip input cannot be closed, error:%d | %s, input stream already closed | %s: audio_stream_in ptr is NULL | %s: sound trigger pcm stop lab
+0014a46c	adev_dump	8	part001.c	
+0014a474	adev_get_microphones	88	part001.c	
+0014a4cc	adev_snd_mon_cb	308	part001.c	ext_audio_device
+0014a600	in_snd_mon_cb	296	part001.c	online | audio_hw_primary | in_snd_mon_cb for card %d usecase %s, status %s
+0014a728	in_standby	612	part001.c	audio_hw_primary | %s: enter: stream (%p) usecase(%d: %s) | in_standby | %s: sound trigger pcm stop lab | VOIP input entered standby | %s: exit:  status(%d) | pcm_in_close
+0014a98c	check_input_parameters	432	part001.c	audio_hw_primary | %s: unsupported channel count (%d) passed  Min / Max (%d / %d) | check_input_parameters
+0014ab3c	get_input_buffer_size	96	part001.c	
+0014ab9c	in_get_sample_rate	8	part001.c	
+0014aba4	in_set_sample_rate	8	part001.c	
+0014abac	in_get_buffer_size	340	part001.c	
+0014ad00	in_get_channels	8	part001.c	
+0014ad08	in_get_format	8	part001.c	
+0014ad10	in_set_format	8	part001.c	
+0014ad18	in_dump	184	part001.c	      Standby: %s\n |       Frames read: %lld\n |       Frames muted: %lld\n |       
+0014add0	in_set_parameters	980	part001.c	audio_hw_primary | %s: enter: kvpairs=%s | in_set_parameters | input_source | %s: Compress voip input cannot be opened, error:%d | routing | audio_stream_profile | in_set_parameters() ignoring rerouting to non existing USB | %s: exit: status(%d) | updating stream profile with value '%s' | update input routing change
+0014b1a4	in_get_parameters	888	part001.c	sup_channels | AUDIO_CHANNEL_OUT_STEREO | sup_formats | AUDIO_FORMAT_PCM_16_BIT | sup_sampling_rates | audio_hw_primary | in_get_parameters: failed to create query or reply | %s: enter: keys - %s %s  | in_get_parameters | %s: exit: returns - %s
+0014b51c	in_add_audio_effect	100	part001.c	audio_hw_primary | %s: effect %p | in_add_audio_effect
+0014b580	in_remove_audio_effect	100	part001.c	audio_hw_primary | %s: effect %p | in_remove_audio_effect
+0014b5e4	in_set_gain	300	part001.c	Capture %d Volume | audio_hw_primary | %s: Could not get ctl for mixer cmd - %s | in_set_gain | %s: gain %f
+0014b710	in_read	1632	part001.c	audio_hw_primary | %s: stream_in ptr is NULL | in_read | %s: force stopped catpure session, ignoring read request | persist.vendor.audio.va_concurrency_mute_enabled | %s: read failed status %d- sleeping for buffer duration
+0014bd70	in_get_input_frames_lost	8	part001.c	
+0014bd78	in_get_capture_position	288	part001.c	audio_hw_primary | %s stream in standby but pcm not NULL for non ST session | in_get_capture_position
+0014be98	in_get_active_microphones	208	part001.c	
+0014bf68	in_set_microphone_direction	24	part001.c	
+0014bf80	in_set_microphone_field_dimension	56	part001.c	
+0014bfb8	in_update_sink_metadata	352	part001.c	audio_hw_primary | %s: start voice call failed %d | in_update_sink_metadata | %s: in->usecase: %d, device: %x
+0014c118	in_start	188	part001.c	audio_hw_primary | %s in %p | in_start
+0014c1d4	in_stop	180	part001.c	audio_hw_primary | in_stop
+0014c288	in_create_mmap_buffer	1152	part001.c	audio_hw_primary | in->card_status or adev->card_status offline, try again | %s invalid argument info %p min_size_frames %d | in_create_mmap_buffer | %s: usecase = %d, standby = %d | %s: %s %s | %s: %s - %d | %s: Invalid PCM device id(%d) for the usecase(%d) | %s: pcm_open failed errno:%d\n | persist.vendor.audio.in_mmap_delay_micros | mmap_time_offset_micros = %d for input | %s: got mmap buffer a
+0014c708	in_get_mmap_position	228	part001.c	audio_hw_primary | %s: %s | in_get_mmap_position
+0014c7ec	add_remove_audio_effect	744	part001.c	audio_hw_primary | NS enable %d | AEC enable %d | %s: status %d in->standby %d enable:%d | add_remove_audio_effect
+0014cad4	in_update_effect_list	220	part001.c	audio_hw_primary | effect %p already exist | %s:fail to allocate memory | in_update_effect_list
+0014cbb0	get_platform_file_for_device	88	part001.c	audio_hw_acdb | failed to allocate memory for snd_card_name
+0014cc08	acdb_init	136	part001.c	audio_hw_acdb | invalid sound card number | %s: Unable to open the mixer card: %d | acdb_init
+0014cc90	acdb_init_v2	1064	part001.c	/vendor/etc/audio_platform_info.xml | libacdbloader.so | acdb_loader_init_v4 | audio_hw_acdb | %s: dlsym error %s for acdb_loader_init_v4 | acdb_init_v2 | acdb_loader_init_v3 | %s: dlsym error %s for acdb_loader_init_v3 | acdb_loader_init_v2 | %s: dlsym error %s for acdb_loader_init_v2 | acdb_loader_init_ACDB | CVD Version | %s: ERROR! mixer_ctl_get_array() failed to get CVD Version | Invalid mixe
+0014d0b8	acdb_set_metainfo_key	204	part001.c	audio_hw_acdb | %s: successfully added module %s and key %d to the list | acdb_set_metainfo_key | %s: Could not allocate memory for key %d
+0014d184	platform_info_init	636	part001.c	/vendor/etc/audio_platform_info.xml | platform_info | %s: Failed to open %s, using defaults. | platform_info_init | %s: Failed to create XML parser! | %s: XML_GetBuffer failed | %s: fread failed, bytes read = %d | %s: XML_ParseBuffer failed, for %s | %s: platform info file name is %s
+0014d400	start_tag	1908	part001.c	acdb_metainfo_key | param | bit_width_configs | acdb_ids | module_ids | pcm_ids | backend_names | config_params | operator_specific | interface_names | gain_db_to_level_mapping | app_types | microphone_characteristics | snd_devices | device_names | device | gain_level_map | usecase | microphone | input_snd_device | input_snd_device_mic_mapping
+0014db74	end_tag	540	part001.c	bit_width_configs | acdb_ids | module_ids | pcm_ids | backend_names | config_params | operator_specific | interface_names | gain_db_to_level_mapping | app_types | acdb_metainfo_key | microphone_characteristics | snd_devices | external_specific_dev | input_snd_device | input_snd_device_mic_mapping | custom_mtmx_params | custom_mtmx_param_coeffs | custom_mtmx_in_params | custom_mtmx_param_in_chs | d
+0014dd90	process_root	4	part001.c	
+0014dd94	process_acdb_id	276	part001.c	platform_info | %s: 'name' not found, no ACDB ID set! | process_acdb_id | acdb_id | %s: Device %s in platform info xml has no acdb_id, no ACDB ID set! | %s: Device %s in platform info xml not found, no ACDB ID set! | %s: Device %s, ACDB ID %d was not set!
+0014dea8	process_effect_aec	8	part001.c	
+0014deb0	process_effect_ns	8	part001.c	
+0014deb8	process_bit_width	276	part001.c	platform_info | %s: 'name' not found, no ACDB ID set! | process_bit_width | bit_width | %s: Device %s in platform info xml has no bit_width, no ACDB ID set! | %s: Device %s in platform info xml not found, no ACDB ID set! | %s: Device %s, ACDB ID %d was not set!
+0014dfcc	process_pcm_id	408	part001.c	platform_info | %s: 'name' not found, no pcm_id set! | process_pcm_id | %s: usecase type not mentioned | %s: usecase %s not found! | %s: type must be IN or OUT | %s: usecase id not mentioned | %s: usecase %s type %d id %d was not set!
+0014e164	process_backend_name	340	part001.c	platform_info | %s: 'name' not found, no ACDB ID set! | process_backend_name | backend | interface | %s: Device %s not found, no ACDB ID set! | %s: Device %s backend %s was not set!
+0014e2b8	process_interface_name	236	part001.c	platform_info | %s: 'name' not found, no Audio Interface set! | process_interface_name | interface | %s: Device %s has no Audio Interface set! | codec_type | %s: Device %s has no codec type set! | %s: Audio Interface not set!
+0014e3a4	process_config_params	184	part001.c	platform_info | %s: 'key' not found | value | %s: 'value' not found | process_config_params
+0014e45c	process_operator_specific	324	part001.c	platform_info | %s: 'name' not found | process_operator_specific | operator | %s: 'operator' not found | %s: Device %s in %s not found, no ACDB ID set! | /vendor/etc/audio_platform_info.xml | mixer_path | %s: 'mixer_path' not found | acdb_id | %s: 'acdb_id' not found
+0014e5a0	process_gain_db_to_level_map	352	part001.c	level | platform_info | %s: invalid attribute passed  %s %sexpected amp db level | process_gain_db_to_level_map | !(tbl_entry.level > 0) | vendor/qcom/msm8998/opensource/audio-hal/primary-hal/hal/platform_info.c:__LINE__ ASSERT_FATAL(tbl_entry.level > 0) failed. | %s: amp [%f]  db [%f] level [%d]
+0014e700	process_app_type	328	part001.c	uc_type | platform_info | %s: uc_type not found | %s: mode not found | bit_width | %s: bit_width not found | %s: id not found | max_rate | %s: max rate not found | process_app_type
+0014e848	process_acdb_metainfo_key	272	part001.c	platform_info | %s: 'name' not found | value | %s: 'value' not found | process_acdb_metainfo_key | %s: key %d was not set! | %s: unknown caller!
+0014e958	process_microphone_characteristic	2044	part001.c	valid_mask | platform_info | %s: valid_mask not found | device_id | %s: device_id not found | process_microphone_characteristic | %s: device_id %s is too long | %s: device not found | address | %s: address not found | %s: type %s in %s not found! | /vendor/etc/audio_platform_info.xml | %s, address %s is too long | bottom | location | %s: location not found | group | %s: group not found | %s: locat
+0014f154	process_snd_dev	156	part001.c	in_snd_device | platform_info | %s: snd_device not found | process_snd_dev | %s: Sound device not valid
+0014f1f0	process_mic_info	480	part001.c	mic_device_id | platform_info | %s: mic_device_id not found | channel_mapping | %s: channel_mapping not found | process_mic_info | AUDIO_MICROPHONE_CHANNEL_MAPPING_UNUSED | AUDIO_MICROPHONE_CHANNEL_MAPPING_DIRECT | %s: channel_mapping %s in %s not found! | /vendor/etc/audio_platform_info.xml
+0014f3d0	process_custom_mtmx_params	600	part001.c	param_id | platform_info | %s: 'param_id' not found | in_channel_count | %s: 'in_channel_count' not found | out_channel_count | %s: 'out_channel_count' not found | usecase | %s: 'usecase' not found | snd_device | %s: 'snd_device' not found | process_custom_mtmx_params | fe_id
+0014f628	process_custom_mtmx_param_coeffs	468	part001.c	out_channel_index | platform_info | %s: 'out_channel_index' not found | process_custom_mtmx_param_coeffs | values | %s: 'values' not found | %s: invalid out channel index(%d) | %s: invalid/malformed coefficient values | %s: mtmx params with given param info, not found
+0014f7fc	process_external_dev	276	part001.c	platform_info | %s: 'name' not found | process_external_dev | usbid | %s: 'usbid' not found | %s: Device %s in %s not found, no ACDB ID set! | /vendor/etc/audio_platform_info.xml | acdb_id | %s: 'acdb_id' not found
+0014f910	process_custom_mtmx_in_params	300	part001.c	usecase | platform_info | %s: 'usecase' not found | out_channel_count | %s: 'out_channel_count' not found | process_custom_mtmx_in_params
+0014fa3c	process_custom_mtmx_param_in_ch_info	520	part001.c	in_channel_index | platform_info | %s: 'in_channel_index' not found | %s: mtmx in params with given param info, not found | process_custom_mtmx_param_in_ch_info | %s: invalid input channel index(%d) | channel_count | %s: 'channel_count' not found | device | %s: 'device' not found | interface | %s: 'interface' not found | AUDIO_DEVICE_IN_BUILTIN_MIC | AUDIO_DEVICE_IN_LOOPBACK
+0014fc44	process_device_name	256	part001.c	platform_info | %s: 'name' not found, no alias set! | process_device_name | alias | %s: Device %s in platform info xml has no alias, no alias set! | %s: Device %s in platform info xml not found, no alias set! | %s: Device %s, alias %s was not set!
+0014fd44	process_audio_effect	660	part001.c	platform_info | %s: 'name' not found, no MODULE ID set! | process_audio_effect | module_id | %s: Device %s in platform info xml has no module_id, no MODULE ID set! | %s: Device %s in platform info xml not found, no MODULE ID set! | instance_id | %s: Device %s in platform info xml has no instance_id, no INSTANCE ID set! | param_id | %s: Device %s in platform info xml has no param_id, no PARAM ID se
+0014ffd8	find_enum_by_string	200	part001.c	platform_info | %s: table is NULL | find_enum_by_string | null key
+001500a0	is_operator_tmus	44	part001.c	
+001500cc	platform_send_gain_dep_cal	684	part001.c	msm8974_platform | %s: Voice call in progress .. ignore setting new cal | platform_send_gain_dep_cal | %s: dlsym error for acdb_send_gain_dep_cal | %s: Usecase list is empty | %s: my_data->acdb_send_gain_dep_cal failed  | %s: out device is %d | %s: Not Voice call usecase, apply new cal for level %d
+00150378	platform_get_snd_device_acdb_id	304	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_get_snd_device_acdb_id
+001504a8	platform_split_snd_device	1300	part001.c	msm8974_platform | %s: NULL pointer .. | platform_split_snd_device | %s: snd_device(%d) num devices(%d) new_snd_devices(%d)
+001509bc	platform_get_spkr_prot_acdb_id	148	part001.c	
+00150a50	platform_set_gsm_mode	196	part001.c	gsm-mode | msm8974_platform | %s: enabling gsm mode | platform_set_gsm_mode | %s: disabling gsm mode
+00150b14	platform_set_echo_reference	564	part001.c	echo-reference | -voip |  headphones-44.1 |  speaker-vbat |  display-port |  bt-sco-wb |  handset |  headphones |  usb-headphones | msm8974_platform | %s: enabling %s | platform_set_echo_reference |  bt-sco-swb |  bt-sco | %s: disabling %s
+00150d48	close_csd_client	56	part001.c	
+00150d80	get_cvd_version	188	part001.c	CVD Version | msm8974_platform | %s: ERROR! mixer_ctl_get_array() failed to get CVD Version | get_cvd_version | %s: Could not get ctl for mixer cmd - %s
+00150e3c	platform_get_snd_card_name_for_acdb_loader	252	part001.c	tashalite | tasha9326 | msm8974_platform | %s: using tasha ACDB files for tasha-lite | platform_get_snd_card_name_for_acdb_loader | tasha-snd-card
+00150f38	platform_init	14004	part001.c	msm8974_platform | %s: Opened sound card:%d | platform_init | sdm670-skuw-snd-card | sdm660-snd-card | sdm660-snd-card-skush | sdm670-360cam-snd-card | sdm660-snd-card-mtp | sdm670-mtp-snd-card | sm6150-qrd-snd-card | sm6150-idp-snd-card | qcs605-lc-snd-card | kona-mtp-snd-card | kona-qrd-snd-card | lito-mtp-snd-card | lito-qrd-snd-card | trinket-idp-snd-card | sdm439-sku1-snd-card | sdm439-snd-ca
+001545ec	platform_set_snd_device_acdb_id	192	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_set_snd_device_acdb_id | %s: acdb_device_table[%s]: old = %d new = %d
+001546ac	is_auto_snd_card	116	part001.c	sa6155-adp-star-snd-card | msm8974_platform | %s : Auto snd card detected: soundcard name is %s | is_auto_snd_card
+00154720	audio_hwdep_send_cal	980	part001.c	/dev/snd/hwC%uD%u | msm8974_platform | %s Opening device %s\n | hw_util_open | %s success | %s: cannot open device '%s'\n | acdb_loader_get_calibration | Vbat ADC data | %s: Vbat ADC output values: Dcp1: %d , Dcp2: %d | send_vbat_adc_data_to_acdb | vbat_cal | %s: Could not get ctl for mixer ctl name - %s | %s error in sending vbat adc data to acdb | send_codec_cal | anc_cal | %s: %s cal sent succe
+00154af4	platform_get_snd_device_backend_interface	172	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_get_snd_device_backend_interface | %s: hw_interface set for device %s\n | %s: no hw_interface set for device %d\n
+00154ba0	platform_get_mixer_control	100	part001.c	msm8974_platform | %s: mixer ctl not obtained | platform_get_mixer_control
+00154c04	platform_set_native_support	212	part001.c	msm8974_platform | %s:napb: native audio playback disabled | platform_set_native_support | Multiple_Mix_DSP | %s:napb: native audio playback enabled in (%s) mode
+00154cd8	platform_get_custom_mtmx_params	360	part001.c	msm8974_platform | %s: no matching param with id %d ip_ch %d op_ch %d uc_id %d snd_dev %d | platform_get_custom_mtmx_params | %s: Invalid params | %s: found params with ip_ch %d op_ch %d uc_id %d snd_dev %d
+00154e40	platform_add_custom_mtmx_params	404	part001.c	msm8974_platform | %s: adding mtmx params with id %d ip_ch %d op_ch %d snd_dev %d | platform_add_custom_mtmx_params | %s: supported usecase ids for added mtmx params %d | %s: Invalid params | %s: unusupported channels in %d, out %d | %s: failed to add custom mtmx params
+00154fd4	platform_get_custom_mtmx_in_params	276	part001.c	msm8974_platform | %s: no matching param with op_ch %d uc_id %d | platform_get_custom_mtmx_in_params | %s: Invalid params | %s: found params with op_ch %d uc_id %d
+001550e8	platform_add_custom_mtmx_in_params	372	part001.c	msm8974_platform | %s: unusupported channels in %d | platform_add_custom_mtmx_in_params | %s: Invalid params | %s: adding mtmx in params with op_ch %d | %s: supported usecase ids for added mtmx in params %d | %s: failed to add custom mtmx in params
+0015525c	platform_release_acdb_metainfo_key	76	part001.c	
+001552a8	platform_deinit	768	part001.c	
+001555a8	platform_snd_card_update	528	part001.c	msm8974_platform | %s: acdb initialized %d\n | platform_is_acdb_initialized | %s: acdb did not set common topology | platform_snd_card_update | Failed to allocate cvd version | Failed to get snd_card_name | ACDB initialization failed | %s: acdb initialization is failed | ACDB initialized
+001557b8	platform_get_snd_device_name	92	part001.c	
+00155814	platform_get_snd_device_name_extn	164	part001.c	
+001558b8	platform_add_backend_name	312	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_add_backend_name | -and-usb-headset-mic | %s: Not adding vbat speaker device to non voice use cases
+001559f0	platform_check_backends_match	392	part001.c	msm8974_platform | %s: Invalid snd_device = %s | platform_check_backends_match | %s: snd_device1 = %s, snd_device2 = %s | %s: be_itf1 = %s, be_itf2 = %s, match %d
+00155b78	platform_check_all_backends_match	268	part001.c	msm8974_platform | %s: Invalid snd_device = %s | platform_check_all_backends_match | %s: be_itf1 = %s, be_itf2 = %s, match %d
+00155c84	platform_get_pcm_device_id	96	part001.c	msm8974_platform | %s: invalid usecase case idx %d | platform_get_pcm_device_id
+00155ce4	platform_get_haptics_pcm_device_id	8	part001.c	
+00155cec	getQtime	8	part001.c	
+00155cf4	platform_get_delay	436	part001.c	ADSP Path Latency | %s %d | msm8974_platform | %s: Could not get val for mixer cmd - %s | platform_get_delay | %s: Path Delay: %d | %s: platform is NULL | %s: invalid pcm device id: %d | %s: Could not allocate memory | %s: Could not get ctl for mixer cmd - %s
+00155ea8	send_qtime	408	part001.c	msm8974_platform | %s: Send qtime msw: %u, lsw: %u | send_qtime | QTimer | %s %d | %s: Could not set array for mixer cmd - %s | %s: Could not allocate memory | %s: Could not get ctl for mixer cmd - %s
+00156040	platform_set_qtime	568	part001.c	msm8974_platform | %s: Audio Path Latency: %d | platform_set_qtime | %s: Haptic Path Latency: %d | %s: Set qtime: %llu microsecs\n | %s: Could not send qtime for audio session - %d | %s: platform is NULL | %s: Invalid pcm device id - %d | %s: error getting audio path latency: %d | %s: error getting haptic path latency: %d | %s: Could not send qtime for haptic session - %d
+00156278	platform_set_fluence_type	460	part001.c	dualmic | msm8974_platform | Invalid fluence value : %s | fluencepro | fluence | %s: Failed to set DUALMIC | platform_set_fluence_type | %s: fluence type:%d | fluence disabled | %s: Updating fluence_type to :%d | fluence dualmic feature enabled \n
+00156444	platform_get_fluence_type	132	part001.c	quadmic | trimic | dualmic
+001564c8	platform_get_snd_device_index	24	part001.c	SND_DEVICE_OUT_HANDSET
+001564e0	find_index	264	part001.c	msm8974_platform | %s: Could not find index for name = %s | find_index | %s: table is NULL | null key
+001565e8	platform_get_usecase_index	24	part001.c	USECASE_AUDIO_PLAYBACK_DEEP_BUFFER
+00156600	platform_add_operator_specific_device	284	part001.c	msm8974_platform | %s: device[%s] -> operator[%s] mixer_path[%s] acdb_id[%d] | platform_add_operator_specific_device | %s: memory allocation failed
+0015671c	platform_get_effect_config_data	248	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_get_effect_config_data | %s: Invalid effect_config | %s: snd_device = %d module_id = %d
+00156814	platform_add_external_specific_device	252	part001.c	msm8974_platform | %s: device[%s] usbid[%s] -> acdb_id[%d] | platform_add_external_specific_device | %s: memory allocation failed
+00156910	platform_set_effect_config_data	208	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_set_effect_config_data | %s 0x%x 0x%x 0x%x 0x%x
+001569e0	platform_set_acdb_metainfo_key	204	part001.c	msm8974_platform | %s: successfully added module %s and key %d to the list | platform_set_acdb_metainfo_key | %s: Could not allocate memory for key %d
+00156aac	platform_get_meta_info_key_from_list	192	part001.c	msm8974_platform | %s: Found key %d for module %s | platform_get_meta_info_key_from_list | %s: for module %s
+00156b6c	platform_get_default_app_type	24	part001.c	
+00156b84	platform_get_default_app_type_v2	108	part001.c	msm8974_platform | %s: Platform: %p, type: %d | platform_get_default_app_type_v2
+00156bf0	platform_get_spkr_prot_snd_device	204	part001.c	
+00156cbc	platform_set_snd_device_bit_width	88	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_set_snd_device_bit_width
+00156d14	platform_get_snd_device_bit_width	84	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_get_snd_device_bit_width
+00156d68	platform_check_codec_dsd_support	8	part001.c	
+00156d70	platform_check_codec_asrc_support	8	part001.c	
+00156d78	platform_get_native_support	140	part001.c	msm8974_platform | %s:napb: ui Prop enabled(%d) version(%d) | platform_get_native_support
+00156e04	native_audio_get_params	232	part001.c	audio.nat.codec.enabled | false | msm8974_platform | %s:napb: na_props.ui_na_prop_enabled: %d | %s:napb: native audio not supported: %d | native_audio_get_params
+00156eec	native_audio_set_params	656	part001.c	native_audio_mode | multiple_mix_codec | multiple_mix_dsp | msm8974_platform | %s:napb:native_audio_mode in platform info xml,invalid mode string | native_audio_set_params | %s:napb updating mode (%d) from XML | audio.nat.codec.enabled | %s:napb: native audio feature disabled from UI | %s:napb: triggering dynamic device switch for usecase %d, %s stream %p, device (%u) | %s:napb: native audio canno
+0015717c	check_hdset_combo_device	48	part001.c	
+001571ac	codec_device_supports_native_playback	20	part001.c	
+001571c0	platform_get_backend_index	620	part001.c	headphones-44.1 | headphones-hifi-filter | headphones-dsd | headphones | headset | display-port | usb-headphones | usb-headset | usb-headset-mic | bt-sco | msm8974_platform | %s:napb: Invalid device - %d  | platform_get_backend_index | spdif-in | hdmi-in | hdmi-arc-in | headset-mic | %s:napb: backend port - %d device - %d 
+0015742c	platform_send_audio_calibration	920	part001.c	msm8974_platform | %s: Could not find acdb id for device(%d) | platform_send_audio_calibration | Resetting app type for Tx path to default | %s: sending audio calibration for snd_device(%d) acdb_id(%d) | Reset backend cfg sample rate to 8KHz for spkr calib Tx use case
+001577c4	platform_get_codec_backend_cfg	212	part001.c	msm8974_platform | %s:becf: afe: bitwidth %d, samplerate %d channels %d format %d, backend_idx %d device (%s) | platform_get_codec_backend_cfg
+00157898	platform_switch_voice_call_device_pre	116	part001.c	msm8974_platform | %s: csd_client_disable_device, failed, error %d | platform_switch_voice_call_device_pre
+0015790c	platform_switch_voice_call_enable_device_config	264	part001.c	msm8974_platform | %s: csd_enable_device_config, failed, error %d | platform_switch_voice_call_enable_device_config | %s: Incorrect ACDB IDs (rx: %d tx: %d)
+00157a14	platform_switch_voice_call_device_post	288	part001.c	msm8974_platform | %s: dlsym error for acdb_send_voice_call | platform_switch_voice_call_device_post | %s: Incorrect ACDB IDs (rx: %d tx: %d)
+00157b34	platform_switch_voice_call_usecase_route_post	272	part001.c	msm8974_platform | %s: csd_enable_device, failed, error %d | platform_switch_voice_call_usecase_route_post | %s: Incorrect ACDB IDs (rx: %d tx: %d)
+00157c44	platform_start_voice_call	100	part001.c	msm8974_platform | %s: csd_start_voice error %d\n | platform_start_voice_call
+00157ca8	platform_stop_voice_call	100	part001.c	msm8974_platform | %s: csd_stop_voice error %d\n | platform_stop_voice_call
+00157d0c	platform_set_mic_break_det	132	part001.c	Voice Mic Break Enable | %s: Failed to set mixer ctl: %s | %s: Could not get ctl for mixer cmd - %s | msm8974_platform | platform_set_mic_break_det
+00157d90	platform_get_sample_rate	108	part001.c	msm8974_platform | %s: csd_get_sample_rate error %d\n | platform_get_sample_rate
+00157dfc	platform_set_speaker_gain_in_combo	132	part001.c	speaker-safe-gain-default | speaker-gain-default
+00157e80	platform_set_voice_volume	544	part001.c	Voice Rx Gain | Voice Rx Device Mute | msm8974_platform | %s: csd_volume error %d | platform_set_voice_volume | %s: Could not get ctl for mixer cmd - %s | %s: Setting voice volume index: %ld | %s: Setting RX Device Mute to: %ld
+001580a0	platform_set_mic_mute	392	part001.c	HFP Tx Mute | msm8974_platform | %s: Could not get ctl for mixer cmd - %s | platform_set_mic_mute | %s: csd_mic_mute error %d | %s Setting voice mute state: %d
+00158228	platform_set_device_mute	368	part001.c	msm8974_platform | %s: Invalid direction:%s | platform_set_device_mute | Voice Tx Device Mute | Voice Rx Device Mute | %s: Could not get ctl for mixer cmd - %s | %s: Setting device mute state: %d, mixer ctrl:%s
+00158398	platform_get_ext_disp_type	320	part001.c	msm8974_platform | %s: Returning cached ext disp type:%s | platform_get_ext_disp_type | External Display Type | %s: ext disp type:%s | %s: Could not get ctl for mixer cmd - %s | %s: Invalid external display type: %d
+001584d8	platform_get_output_snd_device	2600	part001.c	msm8974_platform | %s: Invalid output devices(%#x) | platform_get_output_snd_device | %s: Invalid TTY mode (%#x) | %s: Invalid combo device(%#x) | %s: Invalid disp_type %d | %s: enter: output devices(%#x) | %s: setting USB hadset channel capability(2) for Proxy | speaker-and-usb-headphones | %s: exit: snd_device(%s) | %s: Invalid output devices (%#x) | %s: Unknown device(s) %#x | %s: setting sink 
+00158f00	platform_get_input_snd_device	5256	part001.c	record_ambisonic | msm8974_platform | %s: Invalid TTY mode (%#x) | platform_get_input_snd_device | %s: invalid camera orientation %08x | %s: enter: out_device(%#x) in_device(%#x) channel_count (%d) channel_mask (0x%x) | %s: Could not find the record usecase | %s: snd device %d | %s: Unknown input device(s) %#x | %s: Using default handset-mic | %s: something wrong: source type (%d) channel_count (%
+0015a388	fixup_usb_headset_mic_snd_device	188	part001.c	
+0015a444	platform_set_hdmi_channels	276	part001.c	Display Port RX Channels | HDMI_RX Channels | msm8974_platform | %s: Invalid disp_type %d | platform_set_hdmi_channels | %s: Could not get ctl for mixer cmd - %s | Ext disp channel count: %s
+0015a558	platform_edid_get_max_channels	232	part001.c	msm8974_platform | %s:format %d channel %d | platform_edid_get_max_channels
+0015a640	platform_get_edid_info	496	part001.c	Display Port EDID | msm8974_platform | %s: mixer_ctl_get_array() failed to get EDID info | %s: Invalid disp_type %d | platform_get_edid_info | %s: Could not get ctl for mixer cmd - %s | %s: Failed to get extn disp sink capabilities | %s: return -EINVAL
+0015a830	platform_supports_true_32bit	12	part001.c	
+0015a83c	platform_set_parameters	4084	part001.c	st_enable | Slowtalk Enable | msm8974_platform | [%s] key-value pair is NULL | platform_set_parameters | [%s] failed to allocate memory | %s: Could not get ctl for mixer cmd - %s | platform_set_slowtalk | %s: csd_client_disable_device, failed, error %d | %s: Failed to set slow talk err: %d | hd_voice | %s: HD Voice already set to %d | HD Voice Enable | set_hd_voice | %s: Failed to set HD voice err
+0015b830	platform_set_incall_recording_session_id	308	part001.c	Voc VSID | msm8974_platform | %s: Could not get ctl for mixer cmd - %s | platform_set_incall_recording_session_id | %s: csd_client_start_record failed, error %d | Error: invalid session_id: %x
+0015b964	platform_stop_incall_recording_usecase	100	part001.c	msm8974_platform | %s: csd_client_stop_record failed, error %d | platform_stop_incall_recording_usecase
+0015b9c8	platform_start_incall_music_usecase	100	part001.c	msm8974_platform | %s: csd_client_start_playback failed, error %d | platform_start_incall_music_usecase
+0015ba2c	platform_stop_incall_music_usecase	100	part001.c	msm8974_platform | %s: csd_client_stop_playback failed, error %d | platform_stop_incall_music_usecase
+0015ba90	platform_update_lch	120	part001.c	
+0015bb08	platform_get_parameters	1504	part001.c	st_enable | hd_voice | volume_boost | dp_for_voice | false | dp_channel_mask | cal_data | msm8974_platform | [%s] received null pointer | get_audiocal | is_hw_dec_session_allowed | vendor.voice.playback.conc.disabled | audio/x-ms-wma | audio/x-ms-wma-lossless | Rejecting request for DSP only session from HAL during voice call/SSR state | [%s] Getting audio calibration for snd_device(%d) acdb_id(%d
+0015c0e8	platform_get_license	436	part001.c	vendor.audio.qaf.acdbid | msm8974_platform | %s, ret[%d], param_len[%d] line %d | platform_get_license | [%s] received null pointer %d  | [%s] Memory allocation failed for length %d | [%s] vendor.audio.qaf.acdbid is not set %d 
+0015c29c	platform_render_latency	112	part001.c	
+0015c30c	platform_update_usecase_from_source	100	part001.c	msm8974_platform | %s: input source :%d | platform_update_usecase_from_source
+0015c370	platform_listen_device_needs_event	56	part001.c	
+0015c3a8	platform_listen_usecase_needs_event	8	part001.c	
+0015c3b0	platform_sound_trigger_device_needs_event	56	part001.c	
+0015c3e8	platform_sound_trigger_usecase_needs_event	188	part001.c	persist.vendor.audio.ull_playback_bargein | persist.vendor.audio.ll_playback_bargein | msm8974_platform | %s:usecase_id[%d] no need to raise event. | platform_sound_trigger_usecase_needs_event
+0015c4a4	platform_get_compress_offload_buffer_size	832	part001.c	vendor.audio.offload.buffer.size.kb | msm8974_platform | %s:: Overwriting offload buffer size default:%d new:%d | platform_get_compress_offload_buffer_size | %s:: Overwriting offload buffer size with client requested size old:%d new:%d | vendor.audio.native.dsd.buffer.size.kb | %s: fragment_size %d | %s: offload fragment size reduced for AV streaming to %d | FLAC fragment size %d | DSD fragment si
+0015c7e4	platform_check_and_set_codec_backend_cfg	4464	part001.c	msm8974_platform | %s:becf: afe: bitwidth %d, samplerate %d channels %d, backend_idx %d usecase = %d device (%s) | platform_check_and_set_codec_backend_cfg | %s: new_snd_devices[%d] is %d | platform_check_codec_backend_cfg | %s:becf: afe:Use default bw and sr for voice/voip calls  | %s:napb: (%d) - (%s)id (%d) sr %d bw (%d) ch (%d) device %s | %s:becf: afe: port to run at 48k if combo device or in
+0015d954	platform_get_snd_device_backend_index	336	part001.c	msm8974_platform | %s: Invalid snd_device = %d | %s: no interface matching name %s\n | platform_get_snd_device_backend_index | %s: no hw_interface set for device %d\n | %s: BE DAI Name Table is not present\n | %s: enter with device %d\n
+0015daa4	platform_set_channel_map	964	part001.c	Backend Device Channel Map | Playback Channel Map%d | msm8974_platform | %s mixer_ctl_name:%s | platform_set_channel_map | %s chcnt %d > mixerctl elem size %d | %s: Invalid channel mapping or channel count value | %s: Could not get ctl for mixer cmd - %s | %s mixerctl elem size %d > AUDIO_MAX_DSP_CHANNELS %d | %s: set mapping(%ld %ld %ld %ld %ld %ld %ld %ld) for channel:%d | Playback Device Channe
+0015de68	platform_set_codec_backend_cfg	2096	part001.c	msm8974_platform | %s:becf: afe: bitwidth %d, samplerate %d channels %d format %d, backend_idx %d device (%s) | platform_set_codec_backend_cfg | S24_LE | S32_LE | S16_LE | %s:becf: afe: %s mixer set to %d bit for %x format | %s:becf: afe: fail for %s mixer set to %d bit for %x format | %s:becf: afe: %s set to %s | KHZ_48 | %s:becf: afe: %s set to %s  | Display Port RX Format | HDMI RX Format | %s:
+0015e698	platform_check_and_set_capture_codec_backend_cfg	1564	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_get_snd_device_bit_width | %s:txbecf: set bitwidth to %d from platform info | platform_check_and_set_capture_codec_backend_cfg | %s:txbecf: afe: bitwidth %d, samplerate %d, channel %d format %d, backend_idx %d usecase = %d device (%s) | %s:txbecf: afe: Codec selected backend: %d current bit width: %d and sample rate: %d, channels %d format 
+0015ecb4	platform_set_snd_device_backend	308	part001.c	msm8974_platform | %s: Invalid snd_device = %d | platform_set_snd_device_backend | %s: backend_tag_table[%s]: old = %s new = %s | %s: hw_interface_table[%d] = %s
+0015ede8	platform_set_usecase_pcm_id	232	part001.c	msm8974_platform | %s: invalid usecase case idx %d | platform_set_usecase_pcm_id | %s: invalid usecase type | %s: pcm_device_table[%d][%d] = %d
+0015eed0	platform_get_device_to_be_id_map	24	part001.c	
+0015eee8	platform_set_stream_pan_scale_params	552	part001.c	Audio Stream %d Pan Scale Control | msm8974_platform | %s mixer_ctl_name:%s | platform_set_stream_pan_scale_params | %s: Could not get ctl for mixer cmd - %s
+0015f110	platform_set_stream_downmix_params	568	part001.c	Audio Device %d Downmix Control | msm8974_platform | %s mixer_ctl_name:%s | platform_set_stream_downmix_params | %s: Could not get ctl for mixer cmd - %s
+0015f348	platform_set_stream_channel_map	668	part001.c	msm8974_platform | %s:: Channel Map channel_map[%d] - %d | platform_set_stream_channel_map | unsupported channels %d for setting channel map
+0015f5e4	platform_set_channel_allocation	280	part001.c	Display Port RX CA | HDMI RX CA | msm8974_platform | :%s channel allocation = 0x%x | platform_set_channel_allocation | %s: Could not set ctl, error:%d  | %s: Invalid disp_type %d | %s: Could not get ctl for mixer cmd - %s
+0015f6fc	platform_map_to_edid_format	660	part001.c	msm8974_platform | %s:AAC_ADTS | %s:invalid format: 0x%x | platform_map_to_edid_format | %s:E_AC3 | %s: AC3 | %s:IEC61937 | %s:DTS | %s:MAT | %s:AAC | %s:DTS_HD
+0015f990	platform_check_and_update_copp_sample_rate	276	part001.c	msm8974_platform | sn_device %d device sr %d stream sr %d copp sr %d
+0015faa4	platform_get_supported_copp_sampling_rate	188	part001.c	
+0015fb60	platform_add_app_type	360	part001.c	PCM_PLAYBACK | PCM_CAPTURE | msm8974_platform | %s failed to allocate mem for app type | platform_add_app_type | %s uc %s mode %s bw %d app_type %d max_rate %d
+0015fcc8	platform_reset_edid_info	144	part001.c	msm8974_platform | platform_reset_edid_info | %s :free edid
+0015fd58	platform_is_edid_supported_format	296	part001.c	msm8974_platform | %s:returns false %x | platform_is_edid_supported_format | %s invalid edid format mappting for :%x | %s:returns true %x
+0015fe80	platform_is_edid_supported_sample_rate	68	part001.c	
+0015fec4	platform_edid_get_highest_supported_sr	60	part001.c	
+0015ff00	platform_spkr_use_default_sample_rate	16	part001.c	
+0015ff10	platform_set_edid_channels_configuration	600	part001.c	msm8974_platform | %s: Invalid backend idx %d | platform_set_edid_channels_configuration | %s: invalid channel %d | %s:able to get HDMI/DP sink capabilities multi channel playback | %s:: Setting client selected CA %d
+0016016c	platform_invalidate_backend_config	132	part001.c	
+001601f0	platform_invalidate_hdmi_config	220	part001.c	
+001602cc	platform_set_mixer_control	152	part001.c	msm8974_platform | setting mixer ctl %s with value %s | %s: could not get ctl for mixer cmd - %s | platform_set_mixer_control
+00160364	platform_set_device_params	256	part001.c	Device PP Params | msm8974_platform | %s: Could not get ctl for mixer cmd - %s | platform_set_device_params | %s: Setting device pp params param: %d, value %d mixer ctrl:%s
+00160464	platform_can_enable_spkr_prot_on_device	60	part001.c	
+001604a0	platform_get_vi_feedback_snd_device	36	part001.c	
+001604c4	platform_spkr_prot_is_wsa_analog_mode	8	part001.c	
+001604cc	platform_set_audio_device_interface	352	part001.c	msm8974_platform | %s: Enter, device name:%s, intf name:%s | platform_set_audio_device_interface | AUDIO_DEVICE_IN_BUILTIN_MIC | AUDIO_DEVICE_IN_BACK_MIC | %s: Could not find matching device name %s | %s: Invalid input | %s: Matched device name:%s, overwrite intf name with %s | SLIMBUS_0
+0016062c	platform_set_snd_device_name	112	part001.c	msm8974_platform | %s:: Invalid snd_device = %d | platform_set_snd_device_name
+0016069c	platform_set_sidetone	436	part001.c	vendor.audio.usb.disable.sidetone | msm8974_platform | Debug: Disable sidetone | afe-sidetone | %s: sidetone out device(%d) mixer cmd = %s\n | platform_set_sidetone | %s: No USB sidetone supported, switching to AFE sidetone | %s: No device sidetone supported, switching to AFE sidetone
+00160850	platform_update_aanc_path	116	part001.c	msm8974_platform | %s: aanc out device(%d) mixer cmd = %s, enable = %d\n | platform_update_aanc_path
+001608c4	platform_make_cal_cfg	48	part001.c	
+001608f4	platform_send_audio_cal	192	part001.c	msm8974_platform | [%s] audio cal stored with success, ignore set cal failure | platform_send_audio_cal
+001609b4	platform_get_audio_cal	152	part001.c	
+00160a4c	platform_store_audio_cal	44	part001.c	
+00160a78	platform_retrieve_audio_cal	44	part001.c	
+00160aa4	platform_get_max_mic_count	8	part001.c	
+00160aac	ramp_speaker_gain	552	part001.c	Left Speaker Gain | Right Speaker Gain | msm8974_platform | %s: Could not get ctl for mixer cmd - %s or %s, not applying speaker gain ramp | %s: Unexpected num values for mixer cmd - %s or %s, not applying speaker gain ramp | ramp_speaker_gain | %s: error setting %s to %d during gain ramp | %s: error restoring left gain to %d | %s: error restoring right gain to %d
+00160cd4	platform_set_swap_mixer	300	part001.c	Swap channel | msm8974_platform | %s: Could not get ctl for mixer cmd - %s | platform_set_swap_mixer | %s: Could not set reverse cotrol %d | L --> R | platfor_force_swap_channel :: Channel orientation ( %s ) 
+00160e00	platform_check_and_set_swap_lr_channels	16	part001.c	
+00160e10	platform_set_swap_channels	380	part001.c	msm8974_platform | %s: will not swap due to audio mode %d | platform_set_swap_channels | %s: failed to allocate platform data | %s: will not swap due to it is not stereo spkr
+00160f8c	platform_add_gain_level_mapping	324	part001.c	msm8974_platform | %s: max entry reached max[%d] current index[%d]  .. rejecting | platform_add_gain_level_mapping | %s: num entry beyond valid step levels or corrupted..rejecting custom mapping | %s: value not in ascending order .. rejecting custom mapping | %s: enter .. add %f %f %d
+001610d0	platform_get_gain_level_mapping	316	part001.c	msm8974_platform | %s: empty or currupted gain_mapping_table | platform_get_gain_level_mapping | %s: added amp[%f] db[%f] level[%d] | platform_get_gain_level_mapping called 
+0016120c	platform_get_max_codec_backend	8	part001.c	
+00161214	platform_get_mmap_data_fd	284	part001.c	/dev/snd/hwC%uD%u | msm8974_platform | fe hw dep node open %d/%d failed | fe hw dep node ioctl failed
+00161330	platform_set_microphone_characteristic	132	part001.c	msm8974_platform | mic number is more than maximum number
+001613b4	platform_get_microphones	148	part001.c	
+00161448	platform_set_microphone_map	216	part001.c	msm8974_platform | %s: Sound device not valid | platform_set_microphone_map | %s: Microphone count is greater than max allowed value
+00161520	platform_get_active_microphones	480	part001.c	msm8974_platform | %s: No active microphones found | platform_get_active_microphones
+00161700	platform_get_license_by_product	8	part001.c	
+00161708	check_operator	344	part001.c	gsm.sim.operator.numeric | msm8974_platform | %s: tmus mccmnc %d | check_operator
+00161860	get_operator_specific_device	240	part001.c	gsm.sim.operator.numeric | 00000
+00161950	parse_audiocal_cfg	712	part001.c	cal_persist | cal_apptype | cal_caltype | cal_samplerate | cal_devid | cal_snddevid | cal_topoid | cal_moduleid | cal_paramid
+00161c18	platform_get_voice_call_backend	136	part001.c	
+00161ca0	voice_set_sidetone	308	part001.c	disable | voice | %s: %s, out_snd_device: %d\n | voice_set_sidetone | sidetone-headphones | sidetone-handset | %s: %d is not a sidetone device | voice_is_sidetone_device
+00161dd4	voice_check_and_update_aanc_path	216	part001.c	aanc-path | disable | voice | %s: %s, out_snd_device: %d\n | voice_check_and_update_aanc_path
+00161eac	voice_stop_usecase	612	part001.c	%s: enter usecase:%s | voice_stop_usecase | voice | audiohal_transit_wake_lock | %s: failed to release voicecall wake lock. ret: %d | %s: exit: status(%d) | %s: Could not find the usecase (%d) in the list | stop_call: couldn't find voice session
+00162110	voice_is_call_state_active	120	part001.c	
+00162188	voice_external_baseband_supported	308	part001.c	ro.baseband | hana55 | sm8150-pcie-snd-card
+001622bc	voice_update_pcm_config	212	part001.c	ro.baseband | sm8150-pcie-snd-card
+00162390	voice_start_usecase	1668	part001.c	%s: enter usecase:%s | voice_start_usecase | voice | %s: Invalid combo device(%#x) for voice call | start_call: couldn't allocate mem for audio_usecase | start_call: couldn't find voice session | %s: Invalid PCM devices (rx: %d tx: %d) for the usecase(%d) | platform_get_sample_rate error %d\n | voice_config.rate %d\n | audiohal_transit_wake_lock | %s: acquiring wake lock failed for voice call ret:
+00162a14	voice_set_mic_mute	236	part001.c	voice | %s: voice mute status=%d, use_device_mute flag=%d | voice_set_mic_mute
+00162b00	voice_set_volume	168	part001.c	
+00162ba8	voice_is_in_call	8	part001.c	
+00162bb0	voice_is_in_call_rec_stream	80	part001.c	voice | %s: input stream is NULL | voice_is_in_call_rec_stream
+00162c00	voice_get_active_session_id	100	part001.c	
+00162c64	voice_check_voicecall_usecases_active	128	part001.c	voice | %s: voice usecase:%s is active | voice_check_voicecall_usecases_active
+00162ce4	voice_check_and_set_incall_rec_usecase	532	part001.c	voice | %s: As voice call is not active, Incall rec usecase can't be                    selected for requested source:%d | voice_check_and_set_incall_rec_usecase | %s: voice call not active | %s: Update usecase to %d | %s: Source type %d doesnt match incall recording criteria
+00162ef8	voice_check_and_stop_incall_rec_usecase	112	part001.c	voice | %s: Stop In-call recording | voice_check_and_stop_incall_rec_usecase
+00162f68	voice_get_incall_rec_backend_device	116	part001.c	voice | %s: input stream is NULL | voice_get_incall_rec_backend_device | Invalid source %d
+00162fdc	voice_get_incall_rec_snd_device	196	part001.c	voice | %s: in_snd_device(%d: %s) incall_record_device(%d: %s) | voice_get_incall_rec_snd_device
+001630a0	voice_get_mic_mute	8	part001.c	
+001630a8	voice_set_device_mute_flag	112	part001.c	
+00163118	voice_start_call	80	part001.c	
+00163168	voice_stop_call	64	part001.c	
+001631ac	voice_set_parameters	672	part001.c	tty_mode | HACSetting | incall_music_enabled | voice | %s: exit with code(%d) | voice_set_parameters
+0016344c	voice_update_devices_for_all_voice_usecases	196	part001.c	voice | %s: updating device for usecase:%s | voice_update_devices_for_all_voice_usecases
+00163510	voice_init	128	part001.c	
+00163590	audio_extn_get_snd_card_split	12	part001.c	
+0016359c	audio_extn_set_snd_card_split	436	part001.c	audio_hw_extn | %s: snd_card_name(%s) device(%s) snd_card(%s) form_factor(%s) | audio_extn_set_snd_card_split | %s: called on invalid snd card name | %s: snd_card_name passed is NULL
+00163750	audio_extn_set_custom_mtmx_params_v2	1692	part001.c	audio_hw_extn | %s: ip_channels %d, op_channels %d, pcm_device_id %d | update_custom_mtmx_coefficients_v2 | Audio Stream %d Channel Mix Cfg | %s: coeff[%d] %d | %s %d %s %d | AudStr | ChMixer Weight Ch | %s: ERROR. Mixer ctl set failed | %s: ERROR. Could not get ctl for mixer cmd - %s | %s: ip_channels %d,op_channels %d,pcm_device_id %d,be_id %d | set_custom_mtmx_params_v2 | %s %d %s | ChMixer Cfg
+00163dec	audio_extn_set_custom_mtmx_params_v1	2068	part001.c	audio_hw_extn | %s: snd device %d | audio_extn_set_custom_mtmx_params_v1 | %s: unsupported usecase id:%d | %s: invalid input stream for capture usecase id:%d | %s: ip channels %d, op channels %d | %s: ip_channels %d, op_channels %d, pcm_device_id %d, usecase type %d, enable %d | update_custom_mtmx_coefficients_v1 | MultiMedia | %s %s | Channel Mixer | Disable | %s: ERROR. %s channel mixer failed |
+00164600	audio_extn_get_loopback_snd_device	308	part001.c	audio_hw_extn | %s: Unsupported mic channels %d | audio_extn_get_loopback_snd_device | %s: Invalid params | %s: Could not get in params for usecase %d, channels %d | %s: return snd device %d
+00164734	audio_extn_set_cpu_affinity	252	part001.c	audio_hw_extn | %s: CPU Affinity allocation failed for Capture thread | audio_extn_set_cpu_affinity | %s: Failed to set realtime priority | %s: Set CPU affinity for read thread
+00164830	vbat_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature VBAT is %s ---- | vbat_feature_init |  NOT ENABLED
+00164874	audio_extn_is_vbat_enabled	88	part001.c	audio_hw_extn | %s: status: %d | audio_extn_is_vbat_enabled
+001648cc	audio_extn_can_use_vbat	220	part001.c	persist.vendor.audio.vbat.enabled | audio_hw_extn | %s: vbat.enabled property is set to %s | audio_extn_can_use_vbat
+001649a8	audio_extn_is_bcl_enabled	88	part001.c	audio_hw_extn | %s: status: %d | audio_extn_is_bcl_enabled
+00164a00	audio_extn_can_use_bcl	220	part001.c	persist.vendor.audio.bcl.enabled | audio_hw_extn | %s: bcl.enabled property is set to %s | audio_extn_can_use_bcl
+00164adc	anc_headset_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature ANC_HEADSET is %s---- | anc_headset_feature_init | NOT ENABLED
+00164b20	audio_extn_get_anc_enabled	68	part001.c	audio_hw_extn | %s: anc_enabled:%d | audio_extn_get_anc_enabled
+00164b64	audio_extn_should_use_handset_anc	256	part001.c	persist.vendor.audio.aanc.enable | audio_hw_extn | %s: AANC enabled in the property | audio_extn_should_use_handset_anc
+00164c64	audio_extn_should_use_fb_anc	200	part001.c	feedforward | persist.vendor.audio.headset.anc.type | audio_hw_extn | %s: FB ANC headset type enabled\n | audio_extn_should_use_fb_anc
+00164d2c	audio_extn_set_aanc_noise_level	212	part001.c	aanc_noise_level | AANC Noise Level | audio_hw_extn | %s: Not able to get mixer ctl: %s | audio_extn_set_aanc_noise_level
+00164e00	audio_extn_set_anc_parameters	608	part001.c	anc_enabled | audio.nat.codec.enabled | false | audio_hw_extn | %s: param creation failed | %s: param creation failed for parms_disable_44_1 | audio_extn_set_anc_parameters | %s: anc_enabled:%d | %s: switching device completed
+00165060	audio_extn_set_afe_proxy_channel_mixer	1168	part001.c	vendor.audio.feature.afe_proxy.enable | %s: entry | audio_hw_extn | audio_extn_set_afe_proxy_channel_mixer | %s: channels = %d | %s: AFE_PROXY is disabled | PROXY_RX Channels | %s: could not get ctl for mixer cmd - %s | %s: set unsupported channel count(%d) | Backend Device Channel Map | %s: Could not get ctl for mixer cmd - %s, using default control | afe_proxy_set_channel_mapping | Playback Devi
+001654f0	audio_extn_set_afe_proxy_parameters	164	part001.c	wfd_channel_cap | audio_hw_extn | %s: channel capability set to: %d | audio_extn_set_afe_proxy_parameters
+00165594	audio_extn_get_afe_proxy_parameters	212	part001.c	can_open_proxy | audio_hw_extn | %s: called ... can_use_proxy %d | audio_extn_get_afe_proxy_parameters
+00165668	audio_extn_read_afe_proxy_channel_masks	280	part001.c	vendor.audio.feature.afe_proxy.enable | audio_hw_extn | %s: AFE_PROXY is disabled | audio_extn_read_afe_proxy_channel_masks | AFE PROXY does not support multi channel playback | %s: AFE PROXY supports 5.1 | %s: AFE PROXY supports 5.1 and 7.1 channels
+00165780	audio_extn_get_afe_proxy_channel_count	88	part001.c	vendor.audio.feature.afe_proxy.enable | audio_hw_extn | %s: AFE_PROXY is disabled | audio_extn_get_afe_proxy_channel_count
+001657d8	compress_meta_data_feature_init	16	part001.c	
+001657e8	if_compress_meta_data_feature_enabled	12	part001.c	
+001657f4	usb_offload_feature_init	92	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | usb_offload_feature_init
+00165850	usb_offload_burst_mode_feature_init	92	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | usb_offload_burst_mode_feature_init
+001658ac	usb_offload_sidetone_volume_feature_init	92	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | usb_offload_sidetone_volume_feature_init
+00165908	audio_extn_usb_is_sidetone_volume_enabled	12	part001.c	
+00165914	audio_extn_usb_init	20	part001.c	
+00165928	audio_extn_usb_deinit	20	part001.c	
+0016593c	audio_extn_usb_add_device	20	part001.c	
+00165950	audio_extn_usb_remove_device	20	part001.c	
+00165964	audio_extn_usb_is_config_supported	28	part001.c	
+00165980	audio_extn_usb_enable_sidetone	28	part001.c	
+0016599c	audio_extn_usb_set_sidetone_gain	20	part001.c	
+001659b0	audio_extn_usb_is_capture_supported	24	part001.c	
+001659c8	audio_extn_usb_get_max_channels	28	part001.c	
+001659e4	audio_extn_usb_get_max_bit_width	28	part001.c	
+00165a00	audio_extn_usb_get_sup_sample_rates	28	part001.c	
+00165a1c	audio_extn_usb_is_tunnel_supported	24	part001.c	
+00165a34	audio_extn_usb_alive	24	part001.c	
+00165a4c	audio_extn_usb_connected	24	part001.c	
+00165a64	audio_extn_usb_usbid	24	part001.c	
+00165a7c	audio_extn_usb_find_service_interval	44	part001.c	
+00165aa8	audio_extn_usb_altset_for_service_interval	40	part001.c	
+00165ad0	audio_extn_usb_set_service_interval	40	part001.c	
+00165af8	audio_extn_usb_get_service_interval	40	part001.c	
+00165b20	audio_extn_usb_check_and_set_svc_int	40	part001.c	
+00165b48	audio_extn_usb_is_reconfig_req	36	part001.c	
+00165b6c	audio_extn_usb_set_reconfig	36	part001.c	
+00165b90	spkr_prot_feature_init	732	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s, vendor_enhanced_info 0x%x | spkr_prot_feature_init | /vendor/lib64/libspkrprot.so | spkr_prot_init | spkr_prot_deinit | spkr_prot_start_processing | spkr_prot_stop_processing | spkr_prot_is_enabled | spkr_prot_calib_cancel | get_spkr_prot_snd_device | spkr_prot_set_parameters | %s: dlsym failed for spkr_prot_set_parameters | fbsp_set_parame
+00165e6c	audio_extn_spkr_prot_init	292	part001.c	
+00165f90	audio_extn_spkr_prot_deinit	20	part001.c	
+00165fa4	audio_extn_spkr_prot_start_processing	24	part001.c	
+00165fbc	audio_extn_spkr_prot_stop_processing	20	part001.c	
+00165fd0	audio_extn_spkr_prot_is_enabled	20	part001.c	
+00165fe4	audio_extn_spkr_prot_calib_cancel	20	part001.c	
+00165ff8	audio_extn_spkr_prot_set_parameters	20	part001.c	
+0016600c	audio_extn_fbsp_set_parameters	24	part001.c	
+00166024	audio_extn_fbsp_get_parameters	24	part001.c	
+0016603c	audio_extn_get_spkr_prot_snd_device	20	part001.c	
+00166050	external_qdsp_feature_init	448	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | external_qdsp_feature_init | /vendor/lib64/libextqdsp.so | ma_init | ma_deinit | set_state | set_device | set_parameters | supported_usb | %s:: ---- Feature EXTERNAL_QDSP is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature EXTERNAL_QDSP is disabled ----
+00166210	audio_extn_qdsp_init	20	part001.c	
+00166224	audio_extn_qdsp_deinit	20	part001.c	
+00166238	audio_extn_qdsp_set_state	28	part001.c	
+00166254	audio_extn_qdsp_set_device	20	part001.c	
+00166268	audio_extn_qdsp_set_parameters	20	part001.c	
+0016627c	audio_extn_qdsp_supported_usb	20	part001.c	
+00166290	external_speaker_feature_init	416	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | external_speaker_feature_init | /vendor/lib64/libextspkr.so | extspk_init | extspk_deinit | extspk_update | extspk_set_mode | extspk_set_voice_vol | %s:: ---- Feature EXTERNAL_SPKR is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature EXTERNAL_SPKR is disabled ----
+00166430	audio_extn_extspk_init	24	part001.c	
+00166448	audio_extn_extspk_deinit	20	part001.c	
+0016645c	audio_extn_extspk_update	20	part001.c	
+00166470	audio_extn_extspk_set_mode	20	part001.c	
+00166484	audio_extn_extspk_set_voice_vol	20	part001.c	
+00166498	external_speaker_tfa_feature_init	548	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | external_speaker_tfa_feature_init | /vendor/lib64/libextspkr_tfa.so | tfa_98xx_enable_speaker | tfa_98xx_disable_speaker | tfa_98xx_set_mode | tfa_98xx_set_mode_bt | tfa_98xx_update | tfa_98xx_set_voice_vol | tfa_98xx_init | tfa_98xx_deinit | tfa_98xx_is_supported | %s:: ---- Feature EXTERNAL_SPKR is Enabled ---- | %s: dlsym failed | %s: d
+001666bc	audio_extn_external_speaker_tfa_enable_speaker	20	part001.c	
+001666d0	audio_extn_external_speaker_tfa_disable_speaker	20	part001.c	
+001666e4	audio_extn_external_speaker_tfa_set_mode	40	part001.c	
+0016670c	audio_extn_external_speaker_tfa_update	20	part001.c	
+00166720	audio_extn_external_speaker_tfa_set_voice_vol	20	part001.c	
+00166734	audio_extn_external_tfa_speaker_init	24	part001.c	
+0016674c	audio_extn_external_speaker_tfa_deinit	20	part001.c	
+00166760	audio_extn_external_speaker_tfa_is_supported	20	part001.c	
+00166774	hwdep_cal_feature_init	272	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | hwdep_cal_feature_init | /vendor/lib64/libhwdepcal.so | hwdep_cal_send | %s:: ---- Feature HWDEP_CAL is Enabled ---- | %s: dlopen failed | %s: dlsym failed | :: %s: ---- Feature HWDEP_CAL is disabled ----
+00166884	audio_extn_hwdep_cal_send	20	part001.c	
+00166898	dsm_feedback_feature_init	272	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | dsm_feedback_feature_init | /vendor/lib64/libdsmfeedback.so | dsm_feedback_enable | %s:: ---- Feature DSM_FEEDBACK is Enabled ---- | %s: dlopen failed | %s: dlsym failed | :: %s: ---- Feature DSM_FEEDBACK is disabled ----
+001669a8	audio_extn_dsm_feedback_enable	24	part001.c	
+001669c0	snd_mon_feature_init	376	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | snd_mon_feature_init | /vendor/lib64/libsndmonitor.so | snd_mon_init | snd_mon_deinit | snd_mon_register_listener | snd_mon_unregister_listener | %s:: ---- Feature SND_MONITOR is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature SND_MONITOR is disabled ----
+00166b38	audio_extn_snd_mon_init	20	part001.c	
+00166b4c	audio_extn_snd_mon_deinit	20	part001.c	
+00166b60	audio_extn_snd_mon_register_listener	24	part001.c	
+00166b78	audio_extn_snd_mon_unregister_listener	24	part001.c	
+00166b90	src_trkn_feature_init	72	part001.c	audio_hw_extn | %s:: ---- Feature SOURCE_TRACKING is Enabled ---- | src_trkn_feature_init | :: %s: ---- Feature SOURCE_TRACKING is disabled ----
+00166bd8	audio_extn_get_soundfocus_data	24	part001.c	
+00166bf0	audio_extn_get_sourcetrack_data	24	part001.c	
+00166c08	audio_extn_set_soundfocus_data	24	part001.c	
+00166c20	audio_extn_source_track_set_parameters	20	part001.c	
+00166c34	audio_extn_source_track_get_parameters	20	part001.c	
+00166c48	ssrec_feature_init	616	part001.c	/vendor/lib64/libssrec.so | ssr_check_usecase | ssr_set_usecase | ssr_init | ssr_deinit | ssr_update_enabled | ssr_get_enabled | ssr_read | ssr_set_parameters | ssr_get_parameters | ssr_get_stream | audio_hw_extn | %s:: ---- Feature SSREC is Enabled ---- | ssrec_feature_init | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature SSREC is disabled ----
+00166eb0	audio_extn_ssr_check_usecase	32	part001.c	
+00166ed0	audio_extn_ssr_set_usecase	32	part001.c	
+00166ef0	audio_extn_ssr_init	32	part001.c	
+00166f10	audio_extn_ssr_deinit	32	part001.c	
+00166f30	audio_extn_ssr_update_enabled	28	part001.c	
+00166f4c	audio_extn_ssr_get_enabled	32	part001.c	
+00166f6c	audio_extn_ssr_read	32	part001.c	
+00166f8c	audio_extn_ssr_set_parameters	28	part001.c	
+00166fa8	audio_extn_ssr_get_parameters	28	part001.c	
+00166fc4	audio_extn_ssr_get_stream	32	part001.c	
+00166fe4	compr_cap_feature_init	420	part001.c	/vendor/lib64/libcomprcapture.so | compr_cap_init | compr_cap_deinit | compr_cap_enabled | compr_cap_format_supported | compr_cap_usecase_supported | compr_cap_get_buffer_size | compr_cap_read | audio_hw_extn | %s:: ---- Feature COMPRESS_CAPTURE is Enabled ---- | compr_cap_feature_init | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature COMPRESS_CAPTURE is disabled ----
+00167188	audio_extn_compr_cap_init	20	part001.c	
+0016719c	audio_extn_compr_cap_deinit	20	part001.c	
+001671b0	audio_extn_compr_cap_enabled	20	part001.c	
+001671c4	audio_extn_compr_cap_format_supported	24	part001.c	
+001671dc	audio_extn_compr_cap_usecase_supported	24	part001.c	
+001671f4	audio_extn_compr_cap_get_buffer_size	24	part001.c	
+0016720c	audio_extn_compr_cap_read	44	part001.c	
+00167238	audio_extn_init	64	part001.c	
+00167278	audio_extn_parse_compress_metadata	2340	part001.c	music_offload_wma_format_tag | music_offload_avg_bit_rate | music_offload_wma_block_align | music_offload_wma_bit_per_sample | music_offload_wma_channel_mask | music_offload_wma_encode_option | music_offload_wma_encode_option1 | music_offload_wma_encode_option2 | audio_hw_extn | WMA params: fmt %x, bit rate %x, balgn %x, sr %d, chmsk %x encop %x, op1 %x, op2 %x | music_offload_flac_min_blk_size | 
+00167b9c	audio_extn_check_and_set_multichannel_usecase	376	part001.c	
+00167d14	audio_extn_out_set_param_data	392	part001.c	audio_hw_extn | %s: enter: stream (%p) usecase(%d: %s) param_id %d | audio_extn_out_set_param_data | %s:: Invalid Param | %s:: unsupported param_id %d
+00167e9c	audio_extn_out_get_param_data	272	part001.c	audio_hw_extn | %s:: avdrift query failed error %d | %s:: Invalid Param | audio_extn_out_get_param_data | %s:: presentation position query failed error %d | %s:: unsupported param_id %d | %s: Could not find the usecase (%d) in the list
+00167fac	audio_ext_get_presentation_position	236	part001.c	audio_hw_extn | %s:: Invalid stream | audio_ext_get_presentation_position | %s frames %lld timestamp %lld
+00168098	audio_extn_set_device_cfg_params	536	part001.c	audio_hw_extn | %s:: Invalid Device (%#x) - Config is ignored | audio_extn_set_device_cfg_params | %s:: Invalid Param | %s:: device %d sample_rate %d snd_device %d backend_idx %d | %s:: Device Config Params from Client samplerate %d  channels %d bit_width %d  format %d  device %d  channel_map[0] %d channel_map[1] %d channel_map[2] %d channel_map[3] %d channel_map[4] %d channel_map[5] %d channel_al
+001682b0	fm_feature_init	68	part001.c	audio_hw_extn | %s: ---- Feature FM_POWER_OPT is %s---- | fm_feature_init | NOT ENABLED
+001682f4	audio_extn_fm_get_parameters	96	part001.c	audio_hw_extn | %s: Enter | audio_extn_fm_get_parameters
+00168354	audio_extn_fm_set_parameters	96	part001.c	audio_hw_extn | %s: Enter | audio_extn_fm_set_parameters
+001683b4	hdmi_edid_feature_init	376	part001.c	NOT Enabled | audio_hw_extn | %s: HDMI_EDID feature %s | hdmi_edid_feature_init | /vendor/lib64/libhdmiedid.so | edid_is_supported_sr | edid_is_supported_bps | edid_get_highest_supported_sr | edid_get_sink_caps | %s:: ---- Feature HDMI_EDID is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature HDMI_EDID is disabled ----
+0016852c	audio_extn_edid_is_supported_sr	24	part001.c	
+00168544	audio_extn_edid_is_supported_bps	24	part001.c	
+0016855c	audio_extn_edid_get_highest_supported_sr	24	part001.c	
+00168574	audio_extn_edid_get_sink_caps	24	part001.c	
+0016858c	keep_alive_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature KEEP_ALIVE is %s ---- | keep_alive_feature_init |  NOT ENABLED
+001685d0	audio_extn_keep_alive_init	20	part001.c	
+001685e4	audio_extn_keep_alive_deinit	20	part001.c	
+001685f8	audio_extn_keep_alive_start	20	part001.c	
+0016860c	audio_extn_keep_alive_stop	20	part001.c	
+00168620	audio_extn_keep_alive_is_active	8	part001.c	
+00168628	audio_extn_keep_alive_set_parameters	24	part001.c	
+00168640	hifi_audio_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature HIFI_AUDIO is %s ---- | hifi_audio_feature_init |  NOT ENABLED
+00168684	audio_extn_is_hifi_audio_enabled	108	part001.c	audio_hw_extn | %s: status: %d | audio_extn_is_hifi_audio_enabled
+001686f0	audio_extn_is_hifi_audio_supported	116	part001.c	persist.vendor.audio.hifi.int_codec | audio_hw_extn | %s: hifi audio supported on internal codec | audio_extn_is_hifi_audio_supported
+00168764	ras_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature RAS_FEATURE is %s ---- | ras_feature_init |  NOT ENABLED
+001687a8	audio_extn_is_ras_enabled	88	part001.c	audio_hw_extn | %s: status: %d | audio_extn_is_ras_enabled
+00168800	audio_extn_can_use_ras	124	part001.c	persist.vendor.audio.ras.enabled | audio_hw_extn | %s: ras.enabled property is set to %d | audio_extn_can_use_ras
+0016887c	kpi_optimize_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature KPI_OPTIMIZE is %s ---- | kpi_optimize_feature_init |  NOT ENABLED
+001688c0	audio_extn_perf_lock_init	312	part001.c	ro.vendor.extension_library | perf_lock_acq | perf_lock_rel | audio_hw_extn | %s: Perf lock handles Success \n | audio_extn_perf_lock_init | %s: Failed getting perf property \n | %s: Failed to open perf handle \n | %s: Perf lock Acquire NULL \n | %s: Perf lock Release NULL \n
+001689f8	audio_extn_perf_lock_acquire	168	part001.c	audio_hw_extn | %s: Incorrect params, Failed to acquire perf lock, err  | audio_extn_perf_lock_acquire | %s: Failed to acquire perf lock, err: %d\n
+00168aa0	audio_extn_perf_lock_release	116	part001.c	audio_hw_extn | %s: Perf lock release error \n | audio_extn_perf_lock_release
+00168b14	display_port_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature DISPLAY_PORT is %s ---- | display_port_feature_init |  NOT ENABLED
+00168b58	audio_extn_is_display_port_enabled	12	part001.c	
+00168b64	fluence_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature FLUENCE is %s ---- | fluence_feature_init |  NOT ENABLED
+00168ba8	audio_extn_is_fluence_enabled	12	part001.c	
+00168bb4	audio_extn_set_fluence_parameters	204	part001.c	fluence | audio_hw_extn | platform_set_fluence_type returned error: %d
+00168c80	audio_extn_get_fluence_parameters	260	part001.c	fluence | audio_hw_extn | %s: Fluence Type is %s | audio_extn_get_fluence_parameters
+00168d84	wsa_feature_init	16	part001.c	
+00168d94	audio_extn_is_wsa_enabled	12	part001.c	
+00168da0	custom_stereo_feature_init	68	part001.c	audio_hw_extn | :: %s: ---- Feature CUSTOM_STEREO is %s ---- | custom_stereo_feature_init |  NOT ENABLED
+00168de4	audio_extn_is_custom_stereo_enabled	12	part001.c	
+00168df0	audio_extn_customstereo_set_parameters	420	part001.c	stereo_as_dual_mono | Set Custom Stereo OnOff | audio_hw_extn | %s: Setting custom stereo state success | audio_extn_customstereo_set_parameters | %s: Could not get ctl for mixer cmd - %s | %s: Could not set custom stereo state %d
+00168f94	audio_extn_send_dual_mono_mixing_coefficients	492	part001.c	audio_hw_extn | %s: i/p channel count %d, o/p channel count %d, pcm id %d | audio_extn_send_dual_mono_mixing_coefficients | Audio Stream %d Channel Mix Cfg | %s: ERROR. Mixer ctl set failed | %s: ERROR. Could not get ctl for mixer cmd - %s
+00169180	a2dp_offload_feature_init	884	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | a2dp_offload_feature_init | /vendor/lib64/liba2dpoffload.so | a2dp_init | a2dp_start_playback | a2dp_stop_playback | a2dp_set_parameters | a2dp_get_parameters | a2dp_is_force_device_switch | a2dp_set_handoff_mode | a2dp_get_enc_sample_rate | a2dp_get_dec_sample_rate | a2dp_get_encoder_latency | a2dp_sink_is_ready | a2dp_source_is_ready | a
+001694f4	audio_extn_a2dp_init	36	part001.c	
+00169518	audio_extn_a2dp_start_playback	20	part001.c	
+0016952c	audio_extn_a2dp_stop_playback	20	part001.c	
+00169540	audio_extn_a2dp_set_parameters	24	part001.c	
+00169558	audio_extn_a2dp_get_parameters	24	part001.c	
+00169570	audio_extn_a2dp_is_force_device_switch	20	part001.c	
+00169584	audio_extn_a2dp_set_handoff_mode	24	part001.c	
+0016959c	audio_extn_a2dp_get_enc_sample_rate	20	part001.c	
+001695b0	audio_extn_a2dp_get_dec_sample_rate	20	part001.c	
+001695c4	audio_extn_a2dp_get_encoder_latency	20	part001.c	
+001695d8	audio_extn_a2dp_sink_is_ready	20	part001.c	
+001695ec	audio_extn_a2dp_source_is_ready	20	part001.c	
+00169600	audio_extn_a2dp_source_is_suspended	20	part001.c	
+00169614	audio_extn_a2dp_start_capture	20	part001.c	
+00169628	audio_extn_a2dp_stop_capture	20	part001.c	
+0016963c	audio_extn_sco_start_configuration	20	part001.c	
+00169650	audio_extn_sco_reset_configuration	20	part001.c	
+00169664	hfp_feature_init	632	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | hfp_feature_init | /vendor/lib64/libhfp.so | hfp_init | hfp_is_active | hfp_get_usecase | hfp_set_mic_mute | hfp_set_mic_mute2 | hfp_set_parameters | %s:: ---- Feature HFP is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature HFP is disabled ----
+001698dc	audio_extn_ext_hw_plugin_usecase_start	24	part001.c	
+001698f4	audio_extn_ext_hw_plugin_usecase_stop	24	part001.c	
+0016990c	audio_extn_hfp_is_active	24	part001.c	
+00169924	audio_extn_hfp_get_usecase	24	part001.c	
+0016993c	audio_extn_hfp_set_mic_mute	28	part001.c	
+00169958	audio_extn_hfp_set_parameters	20	part001.c	
+0016996c	audio_extn_hfp_set_mic_mute2	28	part001.c	
+00169988	ext_hw_plugin_feature_init	576	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | ext_hw_plugin_feature_init | /vendor/lib64/libexthwplugin.so | ext_hw_plugin_init | ext_hw_plugin_deinit | ext_hw_plugin_usecase_start | ext_hw_plugin_usecase_stop | ext_hw_plugin_set_parameters | ext_hw_plugin_get_parameters | ext_hw_plugin_set_mic_mute | ext_hw_plugin_get_mic_mute | ext_hw_plugin_set_audio_gain | %s:: ---- Feature EXT_HW
+00169bc8	audio_extn_ext_hw_plugin_init	32	part001.c	
+00169be8	audio_extn_ext_hw_plugin_deinit	24	part001.c	
+00169c00	audio_extn_ext_hw_plugin_set_parameters	24	part001.c	
+00169c18	audio_extn_ext_hw_plugin_get_parameters	24	part001.c	
+00169c30	audio_extn_ext_hw_plugin_set_mic_mute	28	part001.c	
+00169c4c	audio_extn_ext_hw_plugin_get_mic_mute	24	part001.c	
+00169c64	audio_extn_ext_hw_plugin_set_audio_gain	24	part001.c	
+00169c7c	record_play_concurency_feature_init	68	part001.c	audio_hw_extn | %s: ---- Feature RECORD_PLAY_CONCURRENCY is %s---- | record_play_concurency_feature_init | NOT ENABLED
+00169cc0	audio_extn_is_record_play_concurrency_enabled	12	part001.c	
+00169ccc	audio_extn_passthru_is_convert_supported	24	part001.c	
+00169ce4	audio_extn_passthru_is_passthrough_stream	24	part001.c	
+00169cfc	audio_extn_passthru_update_stream_configuration	4	part001.c	
+00169d00	audio_extn_passthru_is_passt_supported	8	part001.c	
+00169d08	audio_extn_passthru_get_buffer_size	24	part001.c	
+00169d20	audio_extn_passthru_set_volume	24	part001.c	
+00169d38	audio_extn_passthru_set_latency	24	part001.c	
+00169d50	audio_extn_passthru_is_supported_format	24	part001.c	
+00169d68	audio_extn_passthru_should_drop_data	24	part001.c	
+00169d80	audio_extn_passthru_on_start	20	part001.c	
+00169d94	audio_extn_passthru_on_stop	20	part001.c	
+00169da8	audio_extn_passthru_on_pause	20	part001.c	
+00169dbc	audio_extn_passthru_set_parameters	24	part001.c	
+00169dd4	audio_extn_passthru_is_enabled	20	part001.c	
+00169de8	audio_extn_passthru_is_active	20	part001.c	
+00169dfc	audio_extn_passthru_should_standby	24	part001.c	
+00169e14	audio_extn_passthru_get_channel_count	24	part001.c	
+00169e2c	audio_extn_passthru_update_dts_stream_configuration	24	part001.c	
+00169e44	audio_extn_passthru_is_direct_passthrough	24	part001.c	
+00169e5c	audio_extn_passthru_is_supported_backend_edid_cfg	24	part001.c	
+00169e74	audio_extn_is_hdmi_passthru_enabled	12	part001.c	
+00169e80	hdmi_passthrough_feature_init	1100	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | hdmi_passthrough_feature_init | /vendor/lib64/libhdmipassthru.so | passthru_init | passthru_is_convert_supported | passthru_is_passthrough_stream | passthru_get_buffer_size | passthru_set_volume | passthru_set_latency | passthru_is_supported_format | passthru_should_drop_data | passthru_on_start | passthru_on_stop | passthru_on_pause | pas
+0016a2cc	audio_extn_is_concurrent_capture_enabled	12	part001.c	
+0016a2d8	concurrent_capture_feature_init	68	part001.c	audio_hw_extn | %s: ---- Feature CONCURRENT_CAPTURE is %s---- | concurrent_capture_feature_init | NOT ENABLED
+0016a31c	compress_in_feature_init	68	part001.c	audio_hw_extn | %s: ---- Feature COMPRESS_IN is %s---- | compress_in_feature_init | NOT ENABLED
+0016a360	audio_extn_cin_applicable_stream	24	part001.c	
+0016a378	audio_extn_cin_attached_usecase	24	part001.c	
+0016a390	audio_extn_cin_format_supported	24	part001.c	
+0016a3a8	audio_extn_cin_get_buffer_size	24	part001.c	
+0016a3c0	audio_extn_cin_open_input_stream	24	part001.c	
+0016a3d8	audio_extn_cin_stop_input_stream	20	part001.c	
+0016a3ec	audio_extn_cin_close_input_stream	20	part001.c	
+0016a400	audio_extn_cin_free_input_stream_resources	20	part001.c	
+0016a414	audio_extn_cin_read	24	part001.c	
+0016a42c	audio_extn_cin_configure_input_stream	24	part001.c	
+0016a444	battery_listener_feature_init	276	part001.c	/vendor/lib64/libbatterylistener.so | battery_properties_listener_init | battery_properties_listener_deinit | battery_properties_is_charging | audio_hw_extn | %s: ---- Feature BATTERY_LISTENER is enabled ---- | battery_listener_feature_init | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature BATTERY_LISTENER is disabled ----
+0016a558	audio_extn_battery_properties_listener_init	20	part001.c	
+0016a56c	audio_extn_battery_properties_listener_deinit	20	part001.c	
+0016a580	audio_extn_battery_properties_is_charging	20	part001.c	
+0016a594	audio_extn_enable_hifi_filter	144	part001.c	HiFi Filter | audio_hw_extn | %s: mixer_value set %d | audio_extn_enable_hifi_filter | %s: Could not get ctl for mixer cmd - %s, using default control
+0016a624	audio_extn_hifi_filter_set_params	128	part001.c	hifi_filter
+0016a6a4	audio_extn_hifi_check_usecase_params	64	part001.c	
+0016a6e4	audio_extn_is_hifi_filter_enabled	396	part001.c	WCD9385 | WCD9375
+0016a870	audiozoom_feature_init	372	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | audiozoom_feature_init | /vendor/lib64/libaudiozoom.so | audiozoom_init | audiozoom_set_microphone_direction | audiozoom_set_microphone_field_dimension | %s:: ---- Feature AUDIOZOOM is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature AUDIOZOOM is disabled ----
+0016a9e4	audio_extn_is_audiozoom_enabled	12	part001.c	
+0016a9f0	audio_extn_audiozoom_init	32	part001.c	
+0016aa10	audio_extn_audiozoom_set_microphone_direction	24	part001.c	
+0016aa28	audio_extn_audiozoom_set_microphone_field_dimension	24	part001.c	
+0016aa40	maxx_audio_feature_init	476	part001.c	NOT Enabled | audio_hw_extn | %s: Called with feature %s | maxx_audio_feature_init | /vendor/lib64/libmaxxaudio.so | ma_init | ma_deinit | ma_set_state | ma_set_device | ma_set_parameters | ma_supported_usb | %s:: ---- Feature MAXX_AUDIO is Enabled ---- | %s: dlsym failed | %s: dlopen failed | :: %s: ---- Feature MAXX_AUDIO is disabled ----
+0016ac1c	audio_extn_is_maxx_audio_enabled	12	part001.c	
+0016ac28	audio_extn_ma_init	36	part001.c	
+0016ac4c	audio_extn_ma_deinit	20	part001.c	
+0016ac60	audio_extn_ma_set_state	28	part001.c	
+0016ac7c	audio_extn_ma_set_device	20	part001.c	
+0016ac90	audio_extn_ma_set_parameters	20	part001.c	
+0016aca4	audio_extn_ma_supported_usb	20	part001.c	
+0016acb8	audio_extn_feature_init	1692	part001.c	vendor.audio.feature.snd_mon.enable | vendor.audio.feature.compr_cap.enable | vendor.audio.feature.dsm_feedback.enable | vendor.audio.feature.ssrec.enable | vendor.audio.feature.src_trkn.enable | vendor.audio.feature.hdmi_edid.enable | vendor.audio.feature.keep_alive.enable |  NOT ENABLED | :: %s: ---- Feature KEEP_ALIVE is %s ---- | keep_alive_feature_init | audio_hw_extn | vendor.audio.feature.h
+0016b354	audio_extn_set_parameters	572	part001.c	connect | disconnect | audio_hw_extn | invalidate cached edid
+0016b590	audio_extn_get_parameters	592	part001.c	offload_num_active | audio_hw_extn | get_active_offload_usecases | %s: returns %s | audio_extn_get_parameters | %s, number of active offload usecases: %d
+0016b7e0	audio_extn_snd_device_in_get_parameters	292	part001.c	snd_device_in | audio_hw_extn | %s: Current input sound device: %s | audio_extn_snd_device_in_get_parameters | %s: Error(%d): audio_usecase == NULL
+0016b904	audio_extn_snd_device_out_get_parameters	320	part001.c	snd_device_out | audio_hw_extn | %s: Current output sound device: %s | audio_extn_snd_device_out_get_parameters | %s: Error(%d): audio_usecase == NULL
+0016ba44	update_audio_ack_state	1056	part001.c	External Display Audio Ack | Connect | audio_hw_extn | %s: could not get ctl for mixer cmd(%s), use sysfs node instead\n | update_audio_ack_state | /sys/class/graphics/fb%d/msm_fb_type | Ack_Enable | Disconnect | %s: Could not set ctl for mixer cmd - %s ret %d\n | %s: Invalid input parameter - 0x%x\n | %s, Unable to get the external display type, err:%d | update_ext_disp_sysfs_node | %s: Scanned t
+0016be64	cin_applicable_stream	20	part001.c	
+0016be78	cin_attached_usecase	68	part001.c	
+0016bebc	cin_format_supported	16	part001.c	
+0016becc	cin_get_buffer_size	116	part001.c	audio_hw_cin | %s: in %p, flags 0x%x, cin_data %p, size %zd | cin_get_buffer_size
+0016bf40	cin_open_input_stream	228	part001.c	audio_hw_cin | %s: %s | cin_open_input_stream | %s: in %p, cin_data %p
+0016c024	cin_stop_input_stream	108	part001.c	audio_hw_cin | %s: in %p, cin_data %p | cin_stop_input_stream
+0016c090	cin_close_input_stream	104	part001.c	audio_hw_cin | %s: in %p, cin_data %p | cin_close_input_stream
+0016c0f8	cin_free_input_stream_resources	260	part001.c	audio_hw_cin | %s: in %p, cin_data %p | cin_free_input_stream_resources | %s: free usecase %d | free_cin_usecase
+0016c1fc	cin_read	368	part001.c	audio_hw_cin | %s: failed error = %d, read = %zd, err_str %s | cin_read | %s: in %p, flags 0x%x, buf %p, bytes %zd, read_size %zd, ret %d
+0016c36c	cin_configure_input_stream	964	part001.c	vendor.audio.record.multiple.enabled | audio_hw_cin | %s, allocation for private data failed! | cin_configure_input_stream | %s, allocation for codec data failed! | %s, Max allowed compress record usecase reached! | %s: Setting latency mode to true | %s: format %d flags 0x%x SR %d CM 0x%x buf_size %d in %p | %s: num_usecase: %d | get_cin_usecase | %s: picked usecase: %d
+0016c730	fm_get_parameters	192	part001.c	fm_status | audio_hw_fm | %s: enter | fm_get_parameters
+0016c7f0	fm_set_parameters	1260	part001.c	SND_CARD_STATUS | OFFLINE | ONLINE | audio_hw_fm | sound card is OFFLINE, stop FM | routing | sound card is ONLINE, restart FM | handle_fm | %s: FM usecase | fm_set_parameters | fm_routing | fm_volume | %s: set_fm_volume usecase | fm_mute | fm_restore_volume | rec_play_conc_on | Record play concurrency OFF Forcing FM device reroute | %s: error in retrieving fm volume | %s: enter | %s: exit | %s: s
+0016ccdc	fm_stop	264	part001.c	audio_hw_fm | %s: enter | fm_stop | %s: exit: status(%d) | %s: Could not find the usecase (%d) in the list
+0016cde4	fm_start	776	part001.c	audio_hw_fm | %s: Start FM over output device %d  | fm_start | %s: exit: status(%d) | %s: Invalid PCM devices (rx: %d tx: %d) for the usecase(%d) | %s: %s | %s: Problem in FM start: status(%d) | %s: FM PCM devices (rx: %d tx: %d) for the usecase(%d) | %s: Opening PCM playback device card_id(%d) device_id(%d) | %s: Opening PCM capture device card_id(%d) device_id(%d)
+0016d0ec	fm_set_volume	560	part001.c	audio_hw_fm | %s: (%f)\n | fm_set_volume | %s: (%f) Under 0.0, assuming 0.0\n | %s: (%f) Over 1.0, assuming 1.0\n | %s: fm is muted, applying '0' volume instead of '%d'. | %s: Setting FM volume to %d \n | SLIMBUS_8 LOOPBACK Volume | %s: exit | %s: Could not get ctl for mixer cmd - %s | %s: entry | %s: FM not active, ignoring set_fm_volume call
+0016d31c	audio_extn_fm_route_on_selected_device	224	part001.c	audio_hw_fm | %s selected routing device %x current device %xare different, reroute on selected device | audio_extn_fm_route_on_selected_device
+0016d3fc	keep_alive_init	364	part001.c	vendor.audio.keep_alive.disabled | keep_alive | keep alive disabled | Failed to create keep_alive_thread | %s init done | keep_alive_init
+0016d568	keep_alive_loop	584	part001.c	keep_alive | write %d bytes of silence | %s: state changed to %x | keep_alive_loop
+0016d7b0	keep_alive_deinit	192	part001.c	keep_alive | %s deinit done | keep_alive_deinit
+0016d870	send_cmd_l	156	part001.c	keep_alive | %s: cmd is NULL | send_cmd_l
+0016d90c	get_device_id_from_mode	76	part001.c	
+0016d958	keep_alive_start	956	part001.c	keep_alive |  %s : Unexpected state %x | keep_alive_start |  %s : Already feeding silence to device %x |  %s : active devices %x, new device %x | opening pcm device for silence playback %x | %s: usecase is NULL | keep_alive_start_l | %s: keep_alive out is NULL | %s: %s | %s: mode %x
+0016dd14	keep_alive_stop	512	part001.c	keep_alive | %s: mode %x | keep_alive_stop |  %s : Can't stop, keep_alive |  %s : keep_alive is not running on device %x
+0016df14	keep_alive_set_parameters	152	part001.c	routing
+0016dfac	keep_alive_cleanup	308	part001.c	keep_alive | %s: Could not find keep alive usecase in the list | keep_alive_cleanup | %s: keep_alive state changed to %x
+0016e0e0	get_input_audio_device	104	part001.c	
+0016e148	get_soundfocus_data	16	part001.c	
+0016e158	get_soundfocus_sourcetracking_data	776	part001.c	Sound Focus | Source Tracking | source_track | %s: Could not get Sound Focus Params | %s: Could not get Source Tracking Params | get_soundfocus_sourcetracking_data | %s: mixer_ctl_get_array() failed to get Sound Focus Params | %s: mixer_ctl_get_array() failed to get Source Tracking Params | %s: Could not get ctl for mixer cmd - %s | %s: mixer_ctl_get_num_values() invalid sound focus data size | %s
+0016e460	get_sourcetrack_data	16	part001.c	
+0016e470	source_track_get_parameters	1752	part001.c	SoundFocus.start_angles | source_track | [%s] key-value pair is NULL | parse_soundfocus_sourcetracking_keys | %s: failed to allocate memory | SoundFocus.enable_sectors | SoundFocus.gain_step | SourceTrack.vad | SourceTrack.doa_speech | SourceTrack.doa_noise | SourceTrack.polar_activity | %d,%d,%d | %s: returning bitmask = %d
+0016eb4c	set_source_track_data	680	part001.c	Sound Focus | source_track | %s: Could not set Sound Focus Params:%d | set_source_track_data | %s: start_angles[%d] = %d | %s: enable_sectors[%d] = %d | %s: gain_step = %d | %s: mixer_ctl_set_array() failed to set Sound Focus Params:%d | %s: Could not get ctl for mixer cmd - %s | %s: mixer_ctl_get_num_values() invalid data size | %s: Mixer Ctl name: %s | %s: Setting Sound Focus Params
+0016edf4	source_track_set_parameters	700	part001.c	SoundFocus.start_angles | SoundFocus.enable_sectors | SoundFocus.gain_step | source_track | [%s] key-value pair is NULL | source_track_set_parameters | %s: failed to allocate memory | %s: SoundFocus.enable_sectors key not found | %s: SoundFocus.gain_step key not found
+0016f0b0	derive_mixer_ctl_from_usecase_intf	696	part001.c	Voice Tx | source_track | %s: mixer_ctl_name is NULL | Audio Tx | %s: No use case is active which supports Sound Focus/Source Tracking | derive_mixer_ctl_from_usecase_intf | %s: Sound Focus/Source Tracking not supported on the input sound device (%s) | SLIMBUS_0 | %s: Audio Device not found in the table | add_audio_intf_name_to_mixer_ctl
+0016f368	usb_set_sidetone_gain	176	part001.c	usb_sidetone_gain | audio_hw_usb | %s: sidetone gain(%s) decimal %d | usb_set_sidetone_gain
+0016f418	usb_enable_sidetone	456	part001.c	audio_hw_usb | %s: card_dev_type (0x%x), card_no(%d) | usb_enable_sidetone | %s: card_dev_type (0x%x), sidetone enable(%d) | %s: sidetone gain mixer command is not found | usb_set_sidetone_volume
+0016f5e0	usb_is_config_supported	1528	part001.c	audio_hw_usb | %s: card_dev_type (0x%x), card_no(%d) | usb_is_config_supported | %s: updated: bit-width(%d) sample_rate(%d) channels (%d) | %s: USB bw(%d), stream bw(%d), candidate(%d) | usb_get_best_match_for_bit_width | %s: list is empty,fall back to default setting | usb_audio_backend_apply_policy | %s: Found match bit-width (%d) | %s: USB ch(%d)bw(%d), stream ch(%d)bw(%d), candidate(%d) | usb_
+0016fbd8	usb_get_max_channels	236	part001.c	
+0016fcc4	usb_get_max_bit_width	236	part001.c	
+0016fdb0	usb_get_sup_sample_rates	216	part001.c	audio_hw_usb | %s supported_sample_rates_mask 0x%x | usb_get_sup_sample_rates
+0016fe88	usb_is_capture_supported	148	part001.c	audio_hw_usb | %s: USB device object is NULL | usb_is_capture_supported | %s: capture_supported %d
+0016ff1c	usb_is_tunnel_supported	8	part001.c	
+0016ff24	usb_add_device	2180	part001.c	vendor.audio.usb.enable.debug | audio_hw_usb | %s:device(0x%x), card(%d) | usb_add_device | %s: USB device object is NULL | %s: list has capability for card_dev_type (0x%x), card_no(%d) | parse card %d usbid fail | %s: could not get Playback capabilities from usb device | usb_get_device_pb_config | %s: error unable to allocate memory | usb_get_device_cap_config | %s: capability for device(0x%x), c
+001707a8	usb_get_usbid	324	part001.c	/proc/asound/card%u/usbid | audio_hw_usb | %s: failed on snprintf (%d) to path %s\n | usb_get_usbid | %s: error failed to open file %s error: %d\n | file read error\n
+001708ec	usb_print_active_device	324	part001.c	audio_hw_usb | usb_print_active_device | %s: card_dev_type (0x%x), card_no(%d), %s | %s: bit-width(%d) channel(%d) | %s: rate %d
+00170a30	usb_remove_device	788	part001.c	audio_hw_usb | %s: Invalid parameters device(0x%x), card(%d) | usb_remove_device | %s: USB device object is NULL | %s: bit-width(%d) channel(%d) | %s: rate %d | %s: card_dev_type (0x%x), card_no(%d) | %s: device(0x%x), card(%d)
+00170d44	usb_alive	148	part001.c	/proc/asound/card%u/stream0
+00170dd8	usb_find_service_interval	100	part001.c	
+00170e3c	usb_altset_for_service_interval	524	part001.c	
+00171048	usb_get_best_match_for_sample_rate	664	part001.c	audio_hw_usb | %s: USB ch(%d)bw(%d)sr(%d), stm ch(%d)bw(%d)sr(%d), candidate(%d) | usb_get_best_match_for_sample_rate | %s: USB ch(%d)bw(%d), stm ch(%d)bw(%d)sr(%d), candidate(%d) | %s: stm ch(%d)bw(%d)sr(%d), stream sample multiple of 8kHz(%d) | %s: No match found, use the best candidate sr(%d) | %s: Found match sample rate (%d)
+001712e0	usb_get_service_interval	200	part001.c	USB_AUDIO_RX service_interval | audio_hw_usb | %s not valid for capture | usb_get_service_interval | %s: could not get mixer %s
+001713a8	usb_set_service_interval	300	part001.c	USB_AUDIO_RX service_interval | audio_hw_usb | %s Unable to get current service interval | %s not valid for capture | usb_set_service_interval | %s: could not get mixer %s
+001714d4	usb_check_and_set_svc_int	484	part001.c	audio_hw_usb | %s: another ULL Stream in active use-case list burst mode = false. | usb_check_and_set_svc_int | %s:current ULL uc is the same as incoming uc_info                                    which means we are stopping the output stream,                                    we don't want to set burst mode to false | %s: enter: | %s: burst mode(%d).
+001716b8	usb_is_reconfig_req	16	part001.c	
+001716c8	usb_set_reconfig	20	part001.c	
+001716dc	usb_connected	176	part001.c	
+0017178c	usb_usbid	40	part001.c	
+001717b4	usb_init	140	part001.c	audio_hw_usb | %s: error unable to allocate memory | usb_init
+00171840	usb_deinit	44	part001.c	
+0017186c	usb_get_capability	2664	part001.c	/proc/asound/card%u/stream0 | Capture: | Playback: | Altset | Format:  | %s:end of line not found | S24_3 | %s: Could not find bit_width string | audio_hw_usb | usb_get_capability | Channels:  | Rates:  | continuous | %s: continuous sample rate supported_sample_rates[%d] %d | usb_get_sample_rates | %s: could not find Channels string | %s: cant find rates string | %s: end of line not found | %s: co
+001722d4	usb_set_dev_id_mixer_ctl	136	part001.c	audio_hw_usb | %s: Could not get ctl for mixer cmd - %s | usb_set_dev_id_mixer_ctl
+0017235c	usb_set_endian_mixer_ctl	164	part001.c	audio_hw_usb | %s: Could not get ctl for mixer cmd - %s | usb_set_endian_mixer_ctl | %s: endianness(%d) not supported
+00172400	usb_find_sample_rate_candidate	88	part001.c	
+00172458	audio_extn_utils_update_streams_cfg_lists	692	part001.c	/vendor/etc/audio_io_policy.conf | audio_hw_utils | %s: failed to open io config file(%s), trying older config file | audio_extn_utils_update_streams_cfg_lists | /vendor/etc/audio_output_policy.conf | outputs | %s: loading output %s | load_cfg_list | cfg_list, NULL config root | %s: could not load output, node is NULL | inputs | %s: loading input %s | %s: could not load input, node is NULL | %s: c
+0017270c	send_app_type_cfg	912	part001.c	App Type Config | audio_hw_utils | %s: mixer is null | send_app_type_cfg | %s: Could not get ctl for mixer cmd - %s | %s: num_app_types: %d
+00172a9c	audio_extn_utils_dump_streams_cfg_lists	96	part001.c	audio_hw_utils | audio_extn_utils_dump_streams_cfg_lists
+00172afc	audio_extn_utils_dump_streams_cfg_list	292	part001.c	audio_hw_utils | format-%x | sample rate-%d | %s: flags-%d, sample_rate-%d, bit_width-%d, app_type-%d | audio_extn_utils_dump_streams_cfg_list
+00172c20	audio_extn_utils_release_streams_cfg_lists	96	part001.c	audio_hw_utils | audio_extn_utils_release_streams_cfg_lists
+00172c80	audio_extn_utils_release_streams_cfg_list	212	part001.c	audio_hw_utils | audio_extn_utils_release_streams_cfg_list
+00172d54	audio_extn_utils_update_stream_input_app_type_cfg	352	part001.c	audio_hw_utils | %s: App type could not be selected. Falling back to default | audio_extn_utils_update_stream_input_app_type_cfg | %s: flags: 0x%x, format: 0x%x sample_rate %d, profile %s
+00172eb4	set_app_type_cfg	280	part001.c	audio_hw_utils | %s app_type_cfg->app_type %d, app_type_cfg->sample_rate %d, app_type_cfg->bit_width %d | set_app_type_cfg | %s Assuming sample rate. app_type_cfg->app_type %d, app_type_cfg->sample_rate %d, app_type_cfg->bit_width %d
+00172fcc	audio_extn_utils_update_stream_output_app_type_cfg	880	part001.c	audio_hw_utils | %s Allowing 24 and above bits playback on speaker ONLY at default sampling rate | audio_extn_utils_update_stream_output_app_type_cfg | vendor.audio.playback.mch.downsample | %s: MCH session defaulting sample rate to %d | %s: App type could not be selected. Falling back to default | %s Default to primary output: App type: %d sample_rate %d | %s: flags: %x, format: %x sample_rate %d
+0017333c	audio_extn_is_dsp_bit_width_enforce_mode_supported	44	part001.c	
+00173368	audio_extn_utils_update_stream_app_type_cfg_for_usecase	432	part001.c	audio_hw_utils | %s: app type cfg not supported for usecase type (%d) | audio_extn_utils_update_stream_app_type_cfg_for_usecase | %s Selected apptype: %d
+00173518	audio_extn_btsco_get_sample_rate	100	part001.c	audio_hw_utils | %s:Not a BT SCO device, need not update sampling rate\n | audio_extn_btsco_get_sample_rate
+0017357c	audio_extn_utils_get_app_sample_rate_for_device	712	part001.c	vendor.audio.playback.mch.downsample | vendor.audio.spkr_prot.tx.sampling_rate | audio_hw_utils | %s using %d sample rate rate for A2DP CoPP | audio_extn_utils_get_app_sample_rate_for_device
+00173844	audio_extn_utils_send_app_type_cfg	2044	part001.c	audio_hw_utils | %s: usecase->out_snd_device %s | audio_extn_utils_send_app_type_cfg | %s: usecase->in_snd_device %s | %s: not a playback/capture path, no need to cfg app type | send_app_type_cfg_for_device | Audio Stream Capture %d App Type Cfg | Audio Stream %d App Type Cfg | acdb id for voice call use case %d | %s: Couldn't get the backend index for snd device %s ret=%d | ULL doesnt need sendin
+00174040	read_line_from_file	128	part001.c	
+001740c0	alsa_format_to_hal	116	part001.c	audio_hw_utils | Incorrect ALSA format
+00174134	hal_format_to_alsa	92	part001.c	
+00174190	pcm_format_to_hal	80	part001.c	audio_hw_utils | Incorrect PCM format
+001741e0	hal_format_to_pcm	76	part001.c	
+0017422c	get_alsa_fragment_size	164	part001.c	audio_hw_utils | PCM offload Fragment size to %d bytes
+001742d0	audio_extn_utils_update_direct_pcm_fragment_size	368	part001.c	audio_hw_utils | enable conversion hal_input_fragment_size is %d src_format %x dst_format %x
+00174440	audio_extn_utils_convert_format_24_8_to_8_24	96	part001.c	audio_hw_utils | %s: wrong inout buffer! ... is not 32 bit aligned  | audio_extn_utils_convert_format_24_8_to_8_24
+001744a0	get_snd_codec_id	520	part001.c	audio_hw_utils | %s: Unsupported audio format :%x | get_snd_codec_id
+001746a8	audio_extn_utils_send_audio_calibration	204	part001.c	audio_hw_utils | %s: No audio calibration for usecase type = %d | audio_extn_utils_send_audio_calibration
+00174774	b64decode	664	part001.c	BCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/ | audio_hw_utils | [%s] received NULL pointer or zero length | b64decode | [%s] base64 decode failed. Invalid character found %s
+00174a0c	b64encode	372	part001.c	audio_hw_utils | [%s] received NULL pointer or zero input length | b64encode
+00174b80	audio_extn_utils_get_codec_version	256	part001.c	tasha | /proc/asound/card%d/codecs/tasha/version | audio_hw_utils | %s: codec version %s | audio_extn_utils_get_codec_version | %s: ERROR. cannot open %s
+00174c80	audio_extn_utils_get_codec_variant	292	part001.c	/proc/asound/card%d/codecs/wcd938x/variant | /proc/asound/card%d/codecs/wcd937x/variant | audio_hw_utils | %s: codec variant is %s | audio_extn_utils_get_codec_variant | %s: ERROR. cannot open %s
+00174da4	audio_extn_utils_get_avt_device_drift	508	part001.c	audio_hw_utils | %s: Invalid usecase | audio_extn_utils_get_avt_device_drift |  DRIFT | %s: mixer_ctl_get_array() failed to get drift_stats Params | %s: Unsupported device %d | %s: Could not get ctl for mixer cmd - %s | %s: mixer_ctl_get_num_values() invalid drift_stats data size | %s: Getting AV Timer vs Device Drift mixer ctrl name %s
+00174fa0	audio_extn_utils_compress_get_dsp_latency	260	part001.c	vendor.audio.playback.dsp.pathdelay | audio_hw_utils | %s:: Quering DSP delay %d | audio_extn_utils_compress_get_dsp_latency | %s:: Using Fix DSP delay | %s:: not supported for non offload session | %s:: Invalid compress handle,returning default dsp latency | %s:: delay in ms is %d
+001750a4	audio_extn_utils_compress_set_render_mode	160	part001.c	audio_hw_utils | %s:: render mode %d | audio_extn_utils_compress_set_render_mode | %s:: not supported for non offload session | %s:: Invalid compress handle
+00175144	audio_extn_utils_compress_set_clk_rec_mode	280	part001.c	audio_hw_utils | %s:: Invalid use case | audio_extn_utils_compress_set_clk_rec_mode | %s:: clk recovery mode %d | %s:: invalid stream | %s:: not supported for non offload session | %s:: clk recovery is only supported in STC render mode | %s:: Invalid compress handle
+0017525c	audio_extn_utils_compress_set_render_window	236	part001.c	audio_hw_utils | %s:: render window start 0x%lx end 0x%lx | audio_extn_utils_compress_set_render_window | %s:: Invalid render_window | %s:: not supported for non offload session | %s:: only supported in timestamp mode, current render mode mode %d | %s:: offload session not yet opened,render window will be configure later
+00175348	audio_extn_utils_compress_set_start_delay	236	part001.c	audio_hw_utils | %s:: render start delay 0x%lx  | audio_extn_utils_compress_set_start_delay | %s:: Invalid delay_param | %s:: not supported for non offload session | %s:: only supported in timestamp mode, current render mode mode %d | %s:: offload session not yet opened,start delay will be configure later
+00175434	audio_extn_utils_compress_get_dsp_presentation_pos	52	part001.c	audio_hw_utils | %s:: dsp presentation position not supported | audio_extn_utils_compress_get_dsp_presentation_pos
+00175468	audio_extn_utils_pcm_get_dsp_presentation_pos	52	part001.c	audio_hw_utils | %s:: dsp presentation position not supported | audio_extn_utils_pcm_get_dsp_presentation_pos
+0017549c	audio_extn_utils_resolve_config_file	148	part001.c	%s/%s | /vendor/etc
+00175530	audio_extn_utils_get_platform_info	244	part001.c	%s_%s_%s.xml | audio_platform_info | %s_%s.xml | audio_platform_info.xml
+00175624	audio_extn_utils_get_snd_card_num	100	part001.c	
+00175688	audio_extn_utils_open_snd_mixer	560	part001.c	audio_hw_utils | %s: snd_card_name: %s | audio_extn_utils_open_snd_mixer | %s: Failed to init hardware info, snd_card_num:%d | %s: retry, retry_num %d | invalid mixer handle | failed to allocate memory for snd_card_name\n | %s: Opened sound card:%d | %s: Unable to find correct sound card, aborting.
+001758b8	audio_extn_utils_close_snd_mixer	12	part001.c	
+001758c4	audio_extn_utils_compress_enable_drift_correction	196	part001.c	audio_hw_utils | %s:: drift enable %d | audio_extn_utils_compress_enable_drift_correction | %s:: Invalid param | %s:: not supported for non offload session | %s:: offload session not yet opened,start delay will be configure later
+00175988	audio_extn_utils_compress_correct_drift	212	part001.c	audio_hw_utils | %s:: adjust time 0x%lx  | audio_extn_utils_compress_correct_drift | %s:: Invalid drift_param | %s:: not supported for non offload session | %s:: offload session not yet opened | %s:: drift correction not enabled
+00175a5c	audio_extn_utils_set_channel_map	320	part001.c	audio_hw_utils | %s:: channel_map[%d]- %d | audio_extn_utils_set_channel_map | %s:: Invalid channel_map | %s:: Channels(%d) does not match stream channels(%d)
+00175b9c	audio_extn_utils_set_pan_scale_params	420	part001.c	audio_hw_utils | %s:: Invalid mix matrix or out param | audio_extn_utils_set_pan_scale_params
+00175d40	audio_extn_utils_set_downmix_params	504	part001.c	audio_hw_utils | %s:: Invalid mix matrix or out param | audio_extn_utils_set_downmix_params | %s: Get usecase list failed!
+00175f38	audio_extn_utils_is_dolby_format	52	part001.c	
+00175f6c	audio_extn_utils_get_bit_width_from_string	92	part001.c	S24_3LE | S32_LE
+00175fc8	audio_extn_utils_get_sample_rate_from_string	92	part001.c	KHZ_32 | KHZ_48
+00176024	audio_extn_utils_get_channels_from_string	92	part001.c	
+00176080	audio_extn_utils_release_snd_device	8	part001.c	
+00176088	audio_extn_utils_get_license_params	28	part001.c	
+001760a4	audio_extn_utils_send_app_type_gain	236	part001.c	App Type Gain | audio_hw_utils | %s: Could not get volume ctl mixer %s | audio_extn_utils_send_app_type_gain | %s app_type %d l(%d) r(%d)
+00176190	audio_extn_utils_is_vendor_enhanced_fwk	152	part001.c	audio_hw_utils | %s: is_vendor_enhanced_fwk %d | audio_extn_utils_is_vendor_enhanced_fwk | %s: default to non enhanced_fwk config
+00176228	audio_extn_utils_get_vendor_enhanced_info	144	part001.c	audio_hw_utils | %s: vendor_enhanced_info 0x%x | audio_extn_utils_get_vendor_enhanced_info | %s: default to vendor_enhanced_info 0x0
+001762b8	audio_extn_utils_get_perf_mode_flag	8	part001.c	
+001762c0	audio_extn_utils_get_input_buffer_size	664	part001.c	
+00176558	update_streams_cfg_list	1264	part001.c	flags | profile | formats | sampling_rates | bit_width | app_type | dynamic | audio_hw_utils | %s: format - %d | parse_format_names | %s: sample_rate - %d | parse_sample_rate_names | %s: memory allocation failure | parse_flag_names: flag - %x | %s: bit_width - %d | parse_bit_width_names | %s: app_type - %d | parse_app_type_names | failed to allocate mem for s_info list element | update_streams_cfg
+00176a48	string_to_enum	148	part001.c	audio_hw_utils | %s found %s | string_to_enum
+00176adc	set_stream_app_type_mixer_ctrl	360	part001.c	Audio Stream Capture %d App Type Cfg | Audio Stream %d App Type Cfg | audio_hw_utils | %s: Could not get ctl for mixer cmd - %s | set_stream_app_type_mixer_ctrl | %s: stream type %d app_type %d, acdb_dev_id %d sample rate %d, snd_device_be_idx %d
+00176c44	vndk_fwk_init	240	part001.c	/vendor/lib64/libqti_vndfwk_detect.so | isRunningWithVendorEnhancedFramework | getVendorEnhancedInfo | audio_hw_utils | %s: dlsym failed %s | vndk_fwk_init | %s: failed to dlopen VNDK_FWK_LIB %s
+00176d34	compress_voip_set_parameters	596	part001.c	voip_rate | compress_voip | %s: enter, rate=%d | voip_set_rate | Voip Rate Config | %s: exit | %s: Could not get ctl for mixer cmd - %s | dtx_on | %s: enter, enable=%d | voip_set_dtx | Voip Dtx Mode | compress_voip_set_parameters
+00176f88	compress_voip_get_parameters	188	part001.c	voip_out_stream_count | voip_sample_rate
+00177044	compress_voip_out_get_parameters	232	part001.c	compress_voip | %s: enter | compress_voip_out_get_parameters | voip_flag | %s: exit
+0017712c	compress_voip_in_get_parameters	264	part001.c	voip_flag | compress_voip | %s: enter | compress_voip_in_get_parameters | %s: exit: return - %s
+00177234	compress_voip_out_get_buffer_size	72	part001.c	
+0017727c	compress_voip_in_get_buffer_size	72	part001.c	
+001772c4	compress_voip_open_output_stream	308	part001.c	compress_voip | %s: enter | compress_voip_open_output_stream | %s: exit
+001773f8	voip_set_mode	312	part001.c	%s: enter, format=%d | compress_voip | voip_set_mode | %s: Derived mode = %d | Voip Mode Config | %s: Could not get ctl for mixer cmd - %s | %s: exit
+00177530	compress_voip_open_input_stream	308	part001.c	compress_voip | %s: enter | compress_voip_open_input_stream | %s: exit, ret=%d
+00177664	compress_voip_start_output_stream	368	part001.c	compress_voip | %s: enter | compress_voip_start_output_stream | %s: sound card is not active/SSR returning error %d  | %s: exit(%d): failed to get use case info | %s: SCO profile is not ready, return error | %s: exit: status(%d)
+001777d4	voip_start_call	884	part001.c	compress_voip | %s: enter | voip_start_call | %s: voip usecase is already enabled | %s: voip usecase is added to the list | %s: Opening PCM capture device card_id(%d) device_id(%d) | %s: Opening PCM playback device card_id(%d) device_id(%d) | failed to allocate voip usecase mem | %s: Invalid PCM devices (rx: %d tx: %d) for the usecase(%d) | No valid input output device return | %s: %s | %s: exit: 
+00177b48	compress_voip_start_input_stream	372	part001.c	compress_voip | %s: enter | compress_voip_start_input_stream | %s: sound card is not active/SSR returning error %d  | %s SCO is not ready return error %d | %s: exit: status(%d)
+00177cbc	compress_voip_close_output_stream	176	part001.c	compress_voip | %s: enter | compress_voip_close_output_stream | %s: exit: status(%d)
+00177d6c	voip_stop_call	540	part001.c	compress_voip | %s: enter, out_stream_count=%d, in_stream_count=%d | voip_stop_call | %s: Could not find the usecase (%d) in the list | %s: exit: status(%d) | %s: unexpected because out_stream_count=%d, in_stream_count=%d
+00177f88	compress_voip_close_input_stream	168	part001.c	compress_voip | %s: enter | compress_voip_close_input_stream | %s: exit: status(%d)
+00178030	compress_voip_set_volume	552	part001.c	Voip Rx Gain | compress_voip | %s: Could not get ctl for mixer cmd - %s | voip_set_volume | %s: enter | compress_voip_set_volume | %s: Setting voip volume index: %ld | %s: exit | %s: exit: status(%d)
+00178258	compress_voip_set_mic_mute	424	part001.c	Voip Tx Mute | compress_voip | %s: Could not get ctl for mixer cmd - %s | voip_set_mic_mute | %s: exit: status(%d) | compress_voip_set_mic_mute | %s: enter | %s: enter, state=%d | %s: exit
+00178400	compress_voip_pcm_prop_check	180	part001.c	vendor.voice.path.for.pcm.voip | compress_voip | %s: VoIP PCM property is enabled | compress_voip_pcm_prop_check
+001784b4	compress_voip_is_active	32	part001.c	
+001784d4	compress_voip_is_format_supported	44	part001.c	
+00178500	compress_voip_is_config_supported	172	part001.c	
+001785ac	compress_voip_is_started	72	part001.c	
+001785f4	voice_extn_get_active_session_id	76	part001.c	
+00178640	voice_extn_is_call_state_active	80	part001.c	
+00178690	dynamic_ecns_feature_init	68	part001.c	voice_extn | :: %s: ---- Feature DYNAMIC_ECNS is %s ---- | dynamic_ecns_feature_init | NOT ENABLED
+001786d4	voice_extn_is_dynamic_ecns_enabled	12	part001.c	
+001786e0	incall_music_feature_init	88	part001.c	voice_extn | %s: ---- Feature INCALL_MUSIC is %s---- | incall_music_feature_init | NOT ENABLED
+00178738	voice_extn_is_incall_music_enabled	12	part001.c	
+00178744	compr_voip_feature_init	88	part001.c	voice_extn | %s:: ---- Feature COMPRESS_VOIP is %s ---- | compr_voip_feature_init | NOT ENABLED
+0017879c	voice_extn_is_compress_voip_supported	12	part001.c	
+001787a8	multi_voice_session_feature_init	88	part001.c	voice_extn | %s:: ---- Feature MULTI VOICE SESSION is %s ---- | multi_voice_session_feature_init | NOT ENABLED
+00178800	voice_extn_is_multi_session_supported	12	part001.c	
+0017880c	voice_extn_feature_init	180	part001.c	vendor.audio.feature.compr_voip.enable | vendor.audio.feature.dynamic_ecns.enable | NOT ENABLED | voice_extn | :: %s: ---- Feature DYNAMIC_ECNS is %s ---- | dynamic_ecns_feature_init | vendor.audio.feature.incall_music.enable | vendor.audio.feature.multi_voice_session.enable
+001788c0	voice_extn_init	88	part001.c	
+00178918	voice_extn_get_session_from_use_case	220	part001.c	voice_extn | %s: Invalid usecase_id:%d\n | voice_extn_get_session_from_use_case
+001789f4	voice_extn_start_call	112	part001.c	voice_extn | %s: enter: | voice_extn_start_call
+00178a64	update_calls	888	part001.c	%s: enter: | voice_extn | update_calls | %s: Invalid voice session index\n | voice_extn_get_usecase_for_session_idx | %s: cur_state=%d new_state=%d vsid=%x | %s: ACTIVE/HOLD/LOCAL_HOLD -> INACTIVE vsid:%x | %s: INACTIVE -> ACTIVE vsid:%x | %s: voice_start_usecase() failed for usecase: %d\n | %s: CALL_ACTIVE -> HOLD vsid:%x | %s: ACTIVE/CALL_HOLD -> LOCAL_HOLD vsid:%x | %s: CALL_INACTIVE cannot be 
+00178ddc	voice_extn_stop_call	184	part001.c	voice_extn | %s: end all calls | voice_extn_stop_call | %s: enter:
+00178e94	voice_extn_set_parameters	1044	part001.c	call_state | voice_extn | %s: call_state key not found | %s: invalid vsid:%x or call_state:%d | voice_extn_set_parameters | %s is_call_active:%d in_call:%d, mode:%d\n | update_call_states | device_mute | direction | %s: Failed to set mute err:%d | %s: direction key not found | call_type | %s: call type is %s | %s: exit with code(%d)
+001792a8	voice_extn_get_parameters	404	part001.c	audio_mode | all_call_states | voice_extn | %s:value=%s | get_all_call_states_str
+0017943c	voice_extn_compress_voip_get_parameters	20	part001.c	
+00179450	voice_extn_out_get_parameters	20	part001.c	
+00179464	voice_extn_compress_voip_out_get_parameters	20	part001.c	
+00179478	voice_extn_in_get_parameters	20	part001.c	
+0017948c	voice_extn_compress_voip_in_get_parameters	20	part001.c	
+001794a0	voice_extn_check_and_set_incall_music_usecase	300	part001.c	voice_extn | %s: Invalid session id %x | voice_extn_check_and_set_incall_music_usecase | %s: mode=%d, usecase id=%d
+001795cc	voice_extn_compress_voip_set_parameters	24	part001.c	
+001795e4	voice_extn_compress_voip_out_get_buffer_size	24	part001.c	
+001795fc	voice_extn_compress_voip_in_get_buffer_size	24	part001.c	
+00179614	voice_extn_compress_voip_start_output_stream	24	part001.c	
+0017962c	voice_extn_compress_voip_start_input_stream	24	part001.c	
+00179644	voice_extn_compress_voip_close_output_stream	24	part001.c	
+0017965c	voice_extn_compress_voip_close_input_stream	24	part001.c	
+00179674	voice_extn_compress_voip_open_output_stream	24	part001.c	
+0017968c	voice_extn_compress_voip_open_input_stream	24	part001.c	
+001796a4	voice_extn_compress_voip_set_volume	24	part001.c	
+001796bc	voice_extn_compress_voip_set_mic_mute	28	part001.c	
+001796d8	voice_extn_compress_voip_pcm_prop_check	24	part001.c	
+001796f0	voice_extn_compress_voip_is_active	24	part001.c	
+00179708	voice_extn_compress_voip_is_format_supported	24	part001.c	
+00179720	voice_extn_compress_voip_is_config_supported	24	part001.c	
+00179738	voice_extn_compress_voip_is_started	24	part001.c	
+00179750	snprintf	164	part001.c	%d:%d,
+001797f4	hw_info_init	6368	part001.c	msm8974 | apq8074 | msm8974-taiko-mtp-snd-card | msm8974-taiko-cdp-snd-card | msm8974-taiko-fluid-snd-card | msm8974-taiko-liquid-snd-card | apq8074-taiko-db-snd-card | hardware_info | %s: Not an 8974 device | update_hardware_info_8974 | failed to allocate mem for hardware info | msm8226 | msm8226-tapan-snd-card | msm8226-tapan9302-snd-card | msm8226-tapan-skuf-snd-card | msm8226-tapan9302-skuf-sn
+0017b0d4	hw_info_deinit	4	part001.c	
+0017b0d8	hw_info_enable_wsa_combo_usecase_support	40	part001.c	hardware_info |  ERROR wsa combo update is called with invalid hw_info
+0017b100	hw_info_append_hw_type	452	part001.c	hardware_info | appending wsa extension to device %s | %s : device_name = %s | hw_info_append_hw_type | extract dev_extn device %d, extn = %s | !(strlcat(device_name, my_data->dev_extn, 128) < 128) | vendor/qcom/msm8998/opensource/audio-hal/primary-hal/hal/msm8974/hw_info.c:__LINE__ ASSERT_FATAL(strlcat(device_name, my_data->dev_extn, DEVICE_NAME_MAX_SIZE) < DEVICE_NAME_MAX_SIZE) failed.
+0017b2c4	hw_info_is_stereo_spkr	8	part001.c	
+0017b2cc	audio_hw_call_back	652	part001.c	soundtrigger | %s: Unknown event %d | audio_hw_call_back | %s: NULL config | %s: st_ses_info alloc failed | %s: st session opaque ptr %p not in the list! | %s: add capture_handle %d st session opaque ptr %p | %s: remove capture_handle %d st session opaque ptr %p
+0017b558	get_sound_trigger_info	152	part001.c	soundtrigger | %s: list empty %d capture_handle %d | get_sound_trigger_info
+0017b5f0	audio_extn_sound_trigger_read	548	part001.c	soundtrigger |  %s: Sound trigger is not active | audio_extn_sound_trigger_read | %s: read failed status %d - sleep
+0017b814	audio_extn_sound_trigger_stop_lab	232	part001.c	soundtrigger | %s: AUDIO_EVENT_STOP_LAB st sess %p | audio_extn_sound_trigger_stop_lab
+0017b8fc	audio_extn_sound_trigger_check_and_get_session	368	part001.c	soundtrigger | %s: list %d capture_handle %d | audio_extn_sound_trigger_check_and_get_session | %s: capture_handle %d is sound trigger
+0017ba6c	is_same_as_st_device	112	part001.c	soundtrigger | audio HAL using same device %d as ST
+0017badc	audio_extn_sound_trigger_check_ec_ref_enable	216	part001.c	soundtrigger | %s: st_dev NULL | audio_extn_sound_trigger_check_ec_ref_enable | %s: EC Reference is enabled | %s: EC Reference is disabled
+0017bbb4	audio_extn_sound_trigger_update_ec_ref_status	212	part001.c	soundtrigger | %s: update audio echo ref status %s | audio_extn_sound_trigger_update_ec_ref_status | %s: st_dev NULL
+0017bc88	audio_extn_sound_trigger_update_device_status	320	part001.c	soundtrigger | %s: device 0x%x of type %d for Event %d, with Raise=%d | audio_extn_sound_trigger_update_device_status | %s: invalid device 0x%x, for event %d | %s:invalid event %d for device 0x%x
+0017bdc8	audio_extn_sound_trigger_update_stream_status	708	part001.c	soundtrigger | %s: usecase is NULL!!! | audio_extn_sound_trigger_update_stream_status | %s: invalid input device 0x%x, for event %d | %s: unsupported usecase type %d | populate_usecase | %s:invalid event %d, for usecase %d | %s: uc_info->id %d of type %d for Event %d, with Raise=%d | audio HAL using same device %d as ST | %s: send event %d: usecase id %d, type %d
+0017c08c	audio_extn_sound_trigger_update_battery_status	112	part001.c	
+0017c0fc	audio_extn_sound_trigger_update_screen_status	116	part001.c	
+0017c170	audio_extn_sound_trigger_set_parameters	604	part001.c	SVA_NUM_SESSIONS | connect | soundtrigger | %s: str_params NULL | audio_extn_sound_trigger_set_parameters | disconnect | SVA_EXEC_MODE | SLPI_STATUS | OFFLINE | ONLINE | %s: unknown SLPI status
+0017c3cc	stdev_snd_mon_cb	384	part001.c	SND_CARD_STATUS | OFFLINE | ONLINE | CPE_STATUS | soundtrigger | %s: unknown snd_card_status | stdev_snd_mon_cb | %s: unknown CPE status
+0017c54c	audio_extn_sound_trigger_get_parameters	668	part001.c	SVA_EXEC_MODE_STATUS | soundtrigger |  %s SVA sm handle<=%d> | extract_sm_handle | st_channel_index | st_direction_of_arrival | %s input string<%s> | audio_extn_sound_trigger_get_parameters | %s input string <%s> param string <%s>
+0017c7e8	audio_extn_sound_trigger_init	656	part001.c	soundtrigger | %s: Enter | audio_extn_sound_trigger_init | msm8998 | %s: DLOPEN successful for %s | sound_trigger_hw_call_back | sthal_prop_api_version | %s: sthal is using proprietary API version 0x%04x | %s: ERROR. sound trigger alloc failed | %s: error %s | %s: %s not found. %s | %s: Incompatible API versions ahal:0x%x != sthal:0x%x
+0017ca78	audio_extn_sound_trigger_deinit	120	part001.c	soundtrigger | %s: Enter | audio_extn_sound_trigger_deinit
+0017caf0	snprintf	164	part001.c	/vendor/lib/hw/sound_trigger.primary.%s.so
+0017cb94	audio_extn_gef_init	540	part001.c	/vendor/lib/libqtigef.so | gef_init | audio_hw_generic_effect | %s: dlsym of %s failed with error %s | audio_extn_gef_init | %s: DLOPEN failed for %s with error %s | gef_deinit | gef_device_config_cb | %s: Enter with error | %s: Exit with error  | %s: DLOPEN successful for %s
+0017cdb0	audio_extn_gef_send_audio_cal	360	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_send_audio_cal | %s: Exit with error %d
+0017cf18	audio_extn_gef_get_audio_cal	352	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_get_audio_cal | %s: Exit with error %d
+0017d078	audio_extn_gef_store_audio_cal	352	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_store_audio_cal | %s: Exit with error %d
+0017d1d8	audio_extn_gef_retrieve_audio_cal	348	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_retrieve_audio_cal | %s: Exit with error %d
+0017d334	audio_extn_gef_notify_device_config	224	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_notify_device_config | %s: Exit
+0017d414	audio_extn_gef_deinit	208	part001.c	audio_hw_generic_effect | %s: Enter | audio_extn_gef_deinit | %s: Exit
+0017d4f0	FUN_0017d4f0	20	part001.c	

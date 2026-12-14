@@ -1,0 +1,174 @@
+address	name	size	chunk	strings_referenced
+00105640	FUN_00105640	1	part001.c	
+0010898c	_start	8	part001.c	
+00108994	_start_main	72	part001.c	
+001089dc	main	416	part001.c	Native service key intake failed. | PreferencesService | Failed to configure PreferenceService binder object. | Upgrading PrefStore to latest version failed. | Store migration failed, and is not booted up properly.
+00108b7c	pair<char_const*,android::sp<OVR::OS::PreferencesService>&,false>	104	part001.c	
+00108be4	FUN_00108be4	96	part001.c	
+00108c44	ServiceHost	300	part001.c	Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
+00108d70	startThreadPool	116	part001.c	
+00108de4	FUN_00108de4	60	part001.c	
+00108e20	FUN_00108e20	80	part001.c	
+00108e70	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+00108edc	FUN_00108edc	624	part001.c	
+0010914c	FUN_0010914c	128	part001.c	
+001091cc	FUN_001091cc	228	part001.c	
+001092b0	operator()	536	part001.c	
+001094c8	__hash_len_0_to_16	260	part001.c	
+001095cc	__hash_len_17_to_32	184	part001.c	
+00109684	__hash_len_33_to_64	192	part001.c	
+00109744	operator()	112	part001.c	
+001097b4	compare	80	part001.c	
+00109804	FUN_00109804	468	part001.c	
+001099d8	__android_log_dev_available	104	part001.c	
+00109a40	__android_log_cache_available	152	part001.c	
+00109ad8	__android_log_close	220	part001.c	
+00109bb4	__write_to_log_init	468	part001.c	stderr
+00109d88	___android_log_write	20	part001.c	
+00109d9c	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+00109f78	snprintf	164	part001.c	
+0010a01c	___android_log_vprint	124	part001.c	
+0010a098	__android_log_print	188	part001.c	
+0010a154	__android_log_buf_print	204	part001.c	
+0010a220	__android_log_assert	104	part001.c	
+0010a288	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+0010a390	__android_log_buf_assert	80	part001.c	
+0010a3e0	___android_log_bwrite	108	part001.c	
+0010a44c	___android_log_stats_bwrite	108	part001.c	
+0010a4b8	___android_log_security_bwrite	108	part001.c	
+0010a524	___android_log_btwrite	124	part001.c	
+0010a5a0	___android_log_bswrite	156	part001.c	
+0010a63c	___android_log_security_bswrite	156	part001.c	
+0010a6d8	android_set_log_transport	200	part001.c	
+0010a7a0	__write_to_log_null	64	part001.c	
+0010a7e0	__write_to_log_daemon	748	part001.c	
+0010aacc	android_get_log_transport	124	part001.c	
+0010ab48	check_log_uid_permissions	268	part001.c	
+0010ac54	__android_log_config_read	80	part001.c	
+0010aca4	__android_log_add_transport	204	part001.c	
+0010ad70	__android_log_config_read_close	124	part001.c	
+0010adec	__android_log_config_write	200	part001.c	
+0010aeb4	__android_log_add_transport	204	part001.c	
+0010af80	__android_log_config_write_close	132	part001.c	
+0010b004	__android_log_lock	12	part001.c	
+0010b010	__android_log_trylock	12	part001.c	
+0010b01c	__android_log_unlock	12	part001.c	
+0010b028	stderrAvailable	28	part001.c	
+0010b044	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+0010b1c0	stderrClose	76	part001.c	
+0010b20c	stderrWrite	480	part001.c	
+0010b3ec	android_log_shouldPrintLine	104	part001.c	
+0010b454	android_log_format_new	88	part001.c	
+0010b4ac	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+0010b568	android_log_setPrintFormat	224	part001.c	
+0010b648	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+0010b99c	android_log_addFilterRule	408	part001.c	
+0010bb34	android_log_addFilterString	188	part001.c	
+0010bbf0	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+0010bd60	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+0010c09c	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+0010cd70	utf8_character_length	172	part001.c	
+0010ce1c	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0010dd90	convertPrintable	488	part001.c	
+0010df78	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0010e07c	readSeconds	168	part001.c	
+0010e124	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0010e380	find	128	part001.c	
+0010e400	find	92	part001.c	
+0010e45c	find	92	part001.c	
+0010e4b8	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0010e85c	EventTagMap	84	part001.c	
+0010e8b0	~EventTagMap	148	part001.c	
+0010e944	android_closeEventTagMap	44	part001.c	
+0010e970	android_lookupEventTag_len	100	part001.c	
+0010e9d4	__getEventTag	304	part001.c	getEventTag id=%u
+0010eb04	android_lookupEventFormat_len	100	part001.c	
+0010eb68	android_lookupEventTag	96	part001.c	
+0010ebc8	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0010efa0	endOfTag	100	part001.c	_.-@,
+0010f004	~MapString	64	part001.c	
+0010f044	MapString	92	part001.c	
+0010f0a0	MapString	112	part001.c	
+0010f110	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0010f5b0	clear	84	part001.c	
+0010f604	__deallocate_node	80	part001.c	
+0010f654	clear	84	part001.c	
+0010f6a8	__deallocate_node	80	part001.c	
+0010f6f8	clear	84	part001.c	
+0010f74c	__deallocate_node	60	part001.c	
+0010f788	~__hash_table	60	part001.c	
+0010f7c4	~__hash_table	60	part001.c	
+0010f800	~__hash_table	60	part001.c	
+0010f83c	find<unsigned_int>	180	part001.c	
+0010f8f0	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0010fb1c	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+0010fb8c	rehash	228	part001.c	
+0010fc70	__rehash	368	part001.c	
+0010fde0	find<std::pair<MapString,MapString>>	336	part001.c	
+0010ff30	operator==	112	part001.c	
+0010ffa0	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+00110230	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+001102a0	rehash	228	part001.c	
+00110384	__rehash	480	part001.c	
+00110564	find<MapString>	308	part001.c	
+00110698	remove	308	part001.c	
+001107cc	reset	68	part001.c	
+00110810	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+00110aa8	rehash	228	part001.c	
+00110b8c	__rehash	440	part001.c	
+00110d44	find<unsigned_int>	180	part001.c	
+00110df8	find<std::pair<MapString,MapString>>	336	part001.c	
+00110f48	find<MapString>	308	part001.c	
+0011107c	__android_log_is_loggable_len	64	part001.c	
+001110bc	__android_log_level	1040	part001.c	persist.log.tag.
+001114cc	__android_log_is_loggable	108	part001.c	
+00111538	__android_log_is_debuggable	232	part001.c	ro.debuggable
+00111620	refresh_cache	224	part001.c	
+00111700	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+00111800	evaluate_persist_ro	24	part001.c	
+00111818	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0011190c	evaluate_security	44	part001.c	
+00111938	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+00111b18	refresh_cache_property	88	part001.c	
+00111b70	check_flag	132	part001.c	
+00111bf4	__android_logger_valid_buffer_size	200	part001.c	
+00111cbc	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+00111f6c	evaluate_property_get_size	56	part001.c	
+00111fa4	property_get_size_from_cache	132	part001.c	
+00112028	android_log_id_to_name	36	part001.c	
+0011204c	android_name_to_log_id	160	part001.c	radio | tracking | audio
+001120ec	pmsgAvailable	60	part001.c	/dev/pmsg0
+00112128	pmsgVersion	8	part001.c	
+00112130	pmsgClose	32	part001.c	
+00112150	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00112570	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+001125d0	__android_log_pmsg_file_read	1968	part001.c	0123456789
+00112d80	get_best_effective_uid	444	part001.c	
+00112f3c	pmsgAvailable	108	part001.c	/dev/pmsg0
+00112fa8	pmsgOpen	140	part001.c	/dev/pmsg0
+00113034	pmsgClose	40	part001.c	
+0011305c	pmsgWrite	520	part001.c	
+00113264	__android_log_pmsg_file_write	704	part001.c	
+00113524	logdAvailable	100	part001.c	/dev/socket/logdw
+00113588	logdVersion	60	part001.c	
+001135c4	logdClose	36	part001.c	
+001135e8	logdRead	364	part001.c	
+00113754	logdPoll	156	part001.c	
+001137f0	logdClear	96	part001.c	clear %d
+00113850	logdSetSize	132	part001.c	setLogSize %d %zu
+001138d4	logdGetSize	120	part001.c	getLogSize %d
+0011394c	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+001139c4	logdGetPrune	16	part001.c	getPruneList
+001139d4	logdSetPrune	204	part001.c	setPruneList 
+00113aa0	logdGetStats	256	part001.c	getStatistics |  pid=%u
+00113ba0	__send_log_msg	20	part001.c	
+00113bb4	send_log_msg	536	part001.c	
+00113dcc	socket_local_client	272	part001.c	/dev/socket/
+00113edc	check_log_success	68	part001.c	success
+00113f20	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+00114300	caught_signal	4	part001.c	
+00114304	logdAvailable	108	part001.c	/dev/socket/logdw
+00114370	logdOpen	376	part001.c	/dev/socket/logdw
+001144e8	logdClose	40	part001.c	
+00114510	logdWrite	948	part001.c	liblog
+001148d0	FUN_001148d0	20	part001.c	

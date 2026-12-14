@@ -1,0 +1,476 @@
+address	name	size	chunk	strings_referenced
+0010fcac	_start	8	part001.c	
+0010fcb4	_start_main	72	part001.c	
+0010fcfc	start	8	part001.c	
+0010fd04	pushNotification	208	part001.c	
+0010fdd4	string<decltype(nullptr)>	152	part001.c	
+0010fe6c	createIntent	220	part001.c	
+0010ff48	removeIntent	280	part001.c	PerfStream | Remove intent requested: %s -X %s\n
+00110060	setThrottlePeriod	88	part001.c	PerfStream | Request to set new quantize period: %d\n
+001100b8	setLocalOutput	212	part001.c	PerfStream | Streaming to local output at: %s \n
+0011018c	setPreventPush	116	part001.c	PerfStream | setting PreventPush to %x \n
+00110200	~BnInterface	4	part001.c	
+00110204	onAsBinder	8	part001.c	
+0011020c	getInterfaceDescriptor	4	part001.c	
+00110210	queryLocalInterface	156	part001.c	
+001102ac	queryLocalInterface	156	part001.c	
+00110348	getInterfaceDescriptor	8	part001.c	
+00110350	~PerfStream	116	part001.c	
+001103c4	~PerfStream	124	part001.c	
+00110440	~PerfStream	120	part001.c	
+001104b8	~PerfStream	128	part001.c	
+00110538	~PerfStream	128	part001.c	
+001105b8	~PerfStream	136	part001.c	
+00110640	main	808	part001.c	service has been started\n | PerfStream | oculus_mobile_perfstream_memory_collector | oculus_enable_flashswap
+00110968	pair<char_const*,android::sp<OVR::OS::PerfStream>&,false>	104	part001.c	
+001109d0	FUN_001109d0	96	part001.c	
+00110a30	ServiceHost	308	part001.c	PerfStream | Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
+00110b64	startThreadPool	116	part001.c	
+00110bd8	~unique_ptr	8	part001.c	
+00110be0	FUN_00110be0	60	part001.c	
+00110c1c	FUN_00110c1c	80	part001.c	
+00110c6c	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+00110cd8	reset	60	part001.c	
+00110d14	registerCollector<PerfStream::BatteryCollector>	288	part001.c	BatteryCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+00110e34	~container_buffer	4	part001.c	
+00110e38	name	12	part001.c	BatteryCollector
+00110e44	requiredProviders	96	part001.c	
+00110ea4	invoke	28	part001.c	
+00110ec0	~buffer	4	part001.c	
+00110ec4	id<PerfStream::BatteryStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00110f54	FUN_00110f54	216	part001.c	PerfStream | %s: Stats failed to be collected.
+0011102c	getProvider<PerfStream::BatteryStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+001110d0	buildEventStruct	1648	part001.c	
+00111740	record<facebook::arvr::structuredlogger::arvr_battery::ArvrBatteryEvent>	476	part001.c	
+0011191c	_ArvrBatteryEventBuilder	264	part001.c	
+00111a24	~ArvrBatteryEvent	180	part001.c	
+00111ad8	operator=	152	part001.c	
+00111b70	__throw_bad_optional_access	12	part001.c	
+00111b7c	find<std::string>	448	part001.c	
+00111d3c	operator()	536	part001.c	
+00111f54	__hash_len_0_to_16	260	part001.c	
+00112058	__hash_len_17_to_32	184	part001.c	
+00112110	__hash_len_33_to_64	192	part001.c	
+001121d0	FUN_001121d0	148	part001.c	
+00112264	FUN_00112264	184	part001.c	
+0011231c	__node_insert_unique	168	part001.c	
+001123c4	__node_insert_unique_prepare	424	part001.c	
+0011256c	__node_insert_unique_perform	184	part001.c	
+00112624	FUN_00112624	228	part001.c	
+00112708	FUN_00112708	600	part001.c	
+00112960	operator()	68	part001.c	
+001129a4	__destroy<std::pair<std::string_const,std::unique_ptr<PerfStream::Collector,std::default_delete<PerfStream::Collector>>>>	76	part001.c	
+001129f0	registerCollector<PerfStream::BatteryStateCollector>	288	part001.c	BatteryStateCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+00112b10	name	12	part001.c	BatteryStateCollector
+00112b1c	requiredProviders	96	part001.c	
+00112b7c	invoke	28	part001.c	
+00112b98	id<PerfStream::BatteryStatsStates>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00112c28	FUN_00112c28	216	part001.c	PerfStream | %s: Stats failed to be collected.
+00112d00	getProvider<PerfStream::BatteryStatsStates>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00112da4	buildEventStruct	1724	part001.c	
+00113460	record<facebook::arvr::structuredlogger::arvr_battery_state::ArvrBatteryStateEvent>	476	part001.c	
+0011363c	_ArvrBatteryStateEventBuilder	164	part001.c	
+001136e0	~ArvrBatteryStateEvent	180	part001.c	
+00113794	registerCollector<PerfStream::BootReason>	288	part001.c	BootReason | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+001138b4	name	12	part001.c	BootReason
+001138c0	requiredProviders	96	part001.c	
+00113920	invoke	28	part001.c	
+0011393c	id<PerfStream::BootInfo>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+001139cc	FUN_001139cc	264	part001.c	PerfStream | %s: Stats failed to be collected.
+00113ad4	getProvider<PerfStream::BootInfo>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00113b78	buildEventStruct	1312	part001.c	
+00114098	record<facebook::arvr::structuredlogger::arvr_boot_reason::ArvrBootReasonEvent>	476	part001.c	
+00114274	operator+	244	part001.c	
+00114368	reset	108	part001.c	
+001143d4	registerCollector<PerfStream::CpuResidencyCollector>	288	part001.c	CpuResidencyCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+001144f4	name	12	part001.c	CpuResidencyCollector
+00114500	requiredProviders	96	part001.c	
+00114560	invoke	28	part001.c	
+0011457c	id<PerfStream::CpuStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011460c	FUN_0011460c	304	part001.c	PerfStream | %s: Stats failed to be collected.
+0011473c	getProvider<PerfStream::CpuStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+001147e0	buildEventStruct	2396	part001.c	PerfStream | CpuResidencyCollector was called with context: %s event: %s\n
+0011513c	record<facebook::arvr::structuredlogger::arvr_cpu_residency::ArvrCpuResidencyEvent>	476	part001.c	
+00115318	setContext	144	part001.c	
+001153a8	setEvent	132	part001.c	
+0011542c	setLongCpuActive	144	part001.c	
+001154bc	setLongCpuIdle	144	part001.c	
+0011554c	setShortCpuActive	144	part001.c	
+001155dc	setShortCpuIdle	144	part001.c	
+0011566c	~ArvrCpuResidencyEvent	132	part001.c	
+001156f0	registerCollector<PerfStream::StorageCollector>	288	part001.c	StorageCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+00115810	name	12	part001.c	StorageCollector
+0011581c	requiredProviders	96	part001.c	
+0011587c	invoke	28	part001.c	
+00115898	id<PerfStream::StorageStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00115928	FUN_00115928	240	part001.c	PerfStream | %s: Stats failed to be collected.
+00115a18	getProvider<PerfStream::StorageStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00115abc	buildEventStruct	736	part001.c	
+00115d9c	record<facebook::arvr::structuredlogger::arvr_storage::ArvrStorageEvent>	476	part001.c	
+00115f78	reset	84	part001.c	
+00115fcc	registerCollector<PerfStream::ThermalCollector>	288	part001.c	ThermalCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+001160ec	name	12	part001.c	ThermalCollector
+001160f8	requiredProviders	120	part001.c	
+00116170	invoke	228	part001.c	PerfStream | ThermalStats or BatteryStats failed to be collected.
+00116254	id<PerfStream::ThermalStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+001162e4	getProvider<PerfStream::ThermalStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+00116388	buildEventStruct	3140	part001.c	oculus_mobile_perfstream_thermal_new_fields
+00116fcc	record<facebook::arvr::structuredlogger::arvr_thermal::ArvrThermalEvent>	476	part001.c	
+001171a8	apply<PerfStream::ThermalCollector::buildEventStruct(std::string_const&,std::string_const&,PerfStream::ThermalStats*,PerfStream::BatteryStats*)const::{lambda(auto:1&&)#1}>	140	part001.c	
+00117234	apply<PerfStream::ThermalCollector::buildEventStruct(std::string_const&,std::string_const&,PerfStream::ThermalStats*,PerfStream::BatteryStats*)const::{lambda(auto:1&&)#2}>	136	part001.c	
+001172bc	~unique_ptr	8	part001.c	
+001172c4	~ArvrThermalEvent	412	part001.c	
+00117460	reset	60	part001.c	
+0011749c	operator()	432	part001.c	
+0011764c	collateSensorGroup	1128	part001.c	
+00117ab4	setT200	144	part001.c	
+00117b44	setT400	144	part001.c	
+00117bd4	setT600	144	part001.c	
+00117c64	setT800	144	part001.c	
+00117cf4	~basic_memory_buffer	40	part001.c	
+00117d1c	grow	136	part001.c	
+00117da4	~basic_memory_buffer	64	part001.c	
+00117de4	grow	96	part001.c	
+00117e44	operator()	432	part001.c	
+00117ff4	setT1000	144	part001.c	
+00118084	setT1200	144	part001.c	
+00118114	setT1400	144	part001.c	
+001181a4	setT1600	144	part001.c	
+00118234	operator()	432	part001.c	
+001183e4	setT1800	144	part001.c	
+00118474	setT2000	144	part001.c	
+00118504	setGpuMin	144	part001.c	
+00118594	setGpuMax	144	part001.c	
+00118624	operator()	432	part001.c	
+001187d4	setSkinNames	144	part001.c	
+00118864	setSkinTemps	144	part001.c	
+001188f4	setSkinMin	144	part001.c	
+00118984	setSkinMax	144	part001.c	
+00118a14	operator()	432	part001.c	
+00118bc4	setCoolingNames	144	part001.c	
+00118c54	setCoolingTemps	144	part001.c	
+00118ce4	setCoolingMin	144	part001.c	
+00118d74	setCoolingMax	144	part001.c	
+00118e04	FUN_00118e04	268	part001.c	
+00118f10	__find_equal<std::string>	292	part001.c	
+00119034	reset	108	part001.c	
+001190a0	registerCollector<PerfStream::ThreadCollector>	288	part001.c	ThreadCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+001191c0	name	12	part001.c	ThreadCollector
+001191cc	invoke	28	part001.c	
+001191e8	FUN_001191e8	216	part001.c	PerfStream | %s: Stats failed to be collected.
+001192c0	buildEventStruct	5332	part001.c	PerfStream | ThreadCollector was called with context: %s event: %s\n | UNKNOWN | CpuStats snapshot Failed. | %s: telemetryOutput didn't have required keys in map:
+0011a794	record<facebook::arvr::structuredlogger::arvr_threads::ArvrThreadsEvent>	476	part001.c	
+0011a970	FUN_0011a970	196	part001.c	
+0011aa34	~ArvrThreadsEvent	228	part001.c	
+0011ab18	FUN_0011ab18	208	part001.c	
+0011abe8	FUN_0011abe8	84	part001.c	
+0011ac3c	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0011add4	FUN_0011add4	68	part001.c	
+0011ae18	__construct_range_forward<std::__map_iterator<std::__tree_iterator<std::__value_type<int,long>,std::__tree_node<std::__value_type<int,long>,void*>*,long>>,std::pair<int,long>*>	128	part001.c	
+0011ae98	FUN_0011ae98	180	part001.c	
+0011af4c	FUN_0011af4c	136	part001.c	
+0011afd4	FUN_0011afd4	216	part001.c	
+0011b0ac	FUN_0011b0ac	128	part001.c	
+0011b12c	FUN_0011b12c	284	part001.c	
+0011b248	__swap_out_circular_buffer	120	part001.c	
+0011b2c0	deleteExtra<std::vector<int,std::allocator<int>>>	56	part001.c	
+0011b2f8	FUN_0011b2f8	224	part001.c	
+0011b3d8	FUN_0011b3d8	64	part001.c	
+0011b418	FUN_0011b418	80	part001.c	
+0011b468	registerCollector<PerfStream::MemCollector>	288	part001.c	MemCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+0011b588	name	12	part001.c	MemCollector
+0011b594	requiredProviders	120	part001.c	
+0011b60c	invoke	320	part001.c	SystemMemoryInfo | ProcessMemoryInfo | PerfStream | SystemMemoryStats or ProcessMemoryStats failed to be collected
+0011b74c	id<PerfStream::ProcessMemoryStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011b7dc	id<PerfStream::SystemMemoryStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011b86c	FUN_0011b86c	240	part001.c	PerfStream | %s: Stats failed to be collected.
+0011b95c	getProvider<PerfStream::SystemMemoryStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011ba00	getProvider<PerfStream::ProcessMemoryStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011baa4	buildEventStruct	2172	part001.c	PerfStream | MemCollector was called with context: %s event: %s\n | ProcessMemory; | timestamp, | sample_time, | SystemMemory; | mem_available, | mem_used,
+0011c320	record<facebook::arvr::structuredlogger::vros_memory::VrosMemoryEvent>	476	part001.c	
+0011c4fc	buildEventStruct	1228	part001.c	PerfStream | MemCollector was called with context: %s event: %s\n | SystemMemory; | timestamp, | sample_time, | mem_available, | mem_used,
+0011c9c8	setSysMeminfo	196	part001.c	
+0011ca8c	setProcessName	200	part001.c	
+0011cb54	insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<std::string,std::string>,std::__tree_node<std::__value_type<std::string,std::string>,void*>*,long>>>	160	part001.c	
+0011cbf4	__emplace_hint_unique_key_args<std::string,std::pair<std::string_const,std::string>const&>	176	part001.c	
+0011cca4	__find_equal<std::string>	728	part001.c	
+0011cf7c	__insert_node_at	84	part001.c	
+0011cfd0	__find_equal<std::string>	292	part001.c	
+0011d0f4	__destroy<std::pair<std::string_const,std::string>>	68	part001.c	
+0011d138	destroy	76	part001.c	
+0011d184	registerCollector<PerfStream::SmartSwapWriteCollector>	288	part001.c	SmartSwapWriteCollector | PerfStream | Tried to registar collector %s but it has already been registred. | Using Collector: %s\n
+0011d2a4	name	12	part001.c	SmartSwapWriteCollector
+0011d2b0	requiredProviders	96	part001.c	
+0011d310	invoke	28	part001.c	
+0011d32c	id<PerfStream::SwapWriteStats>	144	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011d3bc	FUN_0011d3bc	240	part001.c	PerfStream | %s: Stats failed to be collected.
+0011d4ac	getProvider<PerfStream::SwapWriteStats>	164	part001.c	PerfStream | Provider was requested but it was not registered with the DataProvider.
+0011d550	buildEventStruct	676	part001.c	
+0011d7f4	record<facebook::arvr::structuredlogger::oculus_smart_swap_event::OculusSmartSwapEventEvent>	476	part001.c	
+0011d9d0	reset	84	part001.c	
+0011da24	registerProvider<PerfStream::BatteryStats>	436	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011dbd8	FUN_0011dbd8	284	part001.c	
+0011dcf4	FUN_0011dcf4	120	part001.c	
+0011dd6c	FUN_0011dd6c	280	part001.c	
+0011de84	FUN_0011de84	172	part001.c	
+0011df30	FUN_0011df30	52	part001.c	
+0011df64	clear	92	part001.c	
+0011dfc0	__handle	32	part001.c	
+0011e038	registerProvider<PerfStream::BatteryStatsStates>	468	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011e20c	__handle	32	part001.c	
+0011e284	registerProvider<PerfStream::BootInfo>	324	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011e3c8	__handle	32	part001.c	
+0011e440	registerProvider<PerfStream::CpuStats>	336	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011e590	__handle	32	part001.c	
+0011e608	registerProvider<PerfStream::StorageStats>	348	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011e764	__handle	32	part001.c	
+0011e7dc	registerProvider<PerfStream::ThermalStats>	472	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011e9b4	__handle	32	part001.c	
+0011ea2c	registerProvider<PerfStream::ProcessMemoryStats>	368	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011eb9c	__handle	32	part001.c	
+0011ec14	registerProvider<PerfStream::SystemMemoryStats>	348	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011ed70	__handle	32	part001.c	
+0011ede8	registerProvider<PerfStream::SwapWriteStats>	348	part001.c	PerfStream | More than the maximum number of providers have been registered. To increase the number of provides increase MaxProviders in ProviderInfo.h
+0011ef44	__handle	32	part001.c	
+0011efbc	FUN_0011efbc	624	part001.c	
+0011f22c	FUN_0011f22c	128	part001.c	
+0011f2ac	FUN_0011f2ac	228	part001.c	
+0011f390	operator()	112	part001.c	
+0011f400	compare	80	part001.c	
+0011f450	FUN_0011f450	468	part001.c	
+0011f624	VrosMemoryEventLogger	40	part001.c	
+0011f64c	createTelemetryEvent	1416	part001.c	arvr_battery | event | context | charging | battery_plugged_source | external_battery_source | battery_health | battery_level | battery_level_last | battery_capacity_remaining | battery_capacity_last | battery_cycles | current_to_battery_current | current_to_battery_min | current_to_battery_max | current_to_battery_avg | voltage_to_battery_current | voltage_to_battery_min | voltage_to_battery_max 
+0011fbd4	dumpString	2916	part001.c	{ "name": " | arvr_battery | event | context | charging | battery_plugged_source | external_battery_source | battery_health | battery_level | battery_level_last | battery_capacity_remaining | battery_capacity_last | battery_cycles | current_to_battery_current | current_to_battery_min | current_to_battery_max | current_to_battery_avg | voltage_to_battery_current | voltage_to_battery_min | voltage_t
+00120738	~stringstream	140	part001.c	
+001207c4	createSharedPtr	8	part001.c	
+001207cc	asSharedPtr<OSSDK::UnifiedTelemetry::v5::ITelemetryEvent>	112	part001.c	
+0012083c	~VrosMemoryEventLogger	20	part001.c	
+00120850	~VrosMemoryEventLogger	52	part001.c	
+00120884	~stringstream	140	part001.c	
+00120910	~stringstream	148	part001.c	
+001209a4	~stringstream	148	part001.c	
+00120a38	~stringstream	148	part001.c	
+00120acc	~stringstream	156	part001.c	
+00120b68	~stringbuf	64	part001.c	
+00120ba8	~stringbuf	72	part001.c	
+00120bf0	seekoff	244	part001.c	
+00120ce4	seekpos	20	part001.c	
+00120cf8	underflow	80	part001.c	
+00120d48	pbackfail	112	part001.c	
+00120db8	overflow	384	part001.c	
+00120f38	FUN_00120f38	88	part001.c	
+00120f90	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+001210c0	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00121250	str	312	part001.c	
+00121388	toShared<OSSDK::UnifiedTelemetry::v5::ITelemetryEvent>	116	part001.c	
+001213fc	destroy	56	part001.c	
+00121434	init	112	part001.c	
+001214a4	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v5::ITelemetryEvent::rawToPtr(OSSDK::UnifiedTelemetry::v5::ITelemetryEvent*)::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryEvent
+00121550	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00121630	ITelemetryEvent*)	4	part001.c	
+00121634	~__shared_ptr_pointer	36	part001.c	
+00121658	__on_zero_shared	12	part001.c	
+00121664	__on_zero_shared_weak	4	part001.c	
+00121668	createTelemetryEvent	1056	part001.c	arvr_battery_state | event | context | previous_charging | previous_activity | current_charging | current_activity | previous_state_duration_seconds | external_power_source | previous_external_power_source | previous_state_starting_battery_level | previous_state_ending_battery_level | previous_state_start_timestamp_ms | current_state_start_timestamp_ms | external_power_device_id | external_power_d
+00121a88	dumpString	2132	part001.c	{ "name": " | arvr_battery_state | event | context | previous_charging | previous_activity | current_charging | current_activity | previous_state_duration_seconds | external_power_source | previous_external_power_source | previous_state_starting_battery_level | previous_state_ending_battery_level | previous_state_start_timestamp_ms | current_state_start_timestamp_ms | external_power_device_id | ex
+001222dc	createTelemetryEvent	392	part001.c	arvr_boot_reason | context | reason | reason_history
+00122464	dumpString	736	part001.c	{ "name": " | arvr_boot_reason | context | reason | reason_history
+00122744	createTelemetryEvent	572	part001.c	arvr_cpu_residency | event | context | long_duration_sec | short_duration_ms | long_cpu_active | long_cpu_idle | short_cpu_active | short_cpu_idle
+00122980	dumpString	1088	part001.c	{ "name": " | arvr_cpu_residency | event | context | long_duration_sec | short_duration_ms | long_cpu_active | long_cpu_idle | short_cpu_active | short_cpu_idle
+00122dc0	createTelemetryEvent	460	part001.c	arvr_storage | event | context | storage_total_bytes_data | storage_available_bytes_data | storage_free_bytes_data | is_low_storage
+00122f8c	dumpString	852	part001.c	{ "name": " | arvr_storage | event | context | storage_total_bytes_data | storage_available_bytes_data | storage_free_bytes_data | is_low_storage
+001232e0	createTelemetryEvent	1344	part001.c	arvr_thermal | event | context | battery_names | battery_temps | battery_min | battery_max | cpu_names | cpu_temps | cpu_min | cpu_max | gpu_names | gpu_temps | gpu_min | gpu_max | skin_names | skin_temps | skin_min | skin_max | cooling_names | cooling_temps
+00123820	dumpString	2740	part001.c	{ "name": " | arvr_thermal | event | context | battery_names | battery_temps | battery_min | battery_max | cpu_names | cpu_temps | cpu_min | cpu_max | gpu_names | gpu_temps | gpu_min | gpu_max | skin_names | skin_temps | skin_min | skin_max | cooling_names
+001242d4	createTelemetryEvent	780	part001.c	arvr_threads | event | context | t1000 | t1200 | t1400 | t1600 | t1800 | t2000
+001245e0	dumpString	1536	part001.c	{ "name": " | arvr_threads | event | context | t1000 | t1200 | t1400 | t1600 | t1800 | t2000
+00124be0	createTelemetryEvent	400	part001.c	oculus_smart_swap_event | total_duration | total_bytes_written_to_swap | event | context
+00124d70	dumpString	724	part001.c	{ "name": " | oculus_smart_swap_event | total_duration | total_bytes_written_to_swap | event | context
+00125044	createTelemetryEvent	368	part001.c	vros_memory | sys_meminfo | process_name
+001251b4	dumpString	668	part001.c	{ "name": " | vros_memory | sys_meminfo | process_name
+00125450	Log	148	part001.c	
+001254e4	Write	108	part001.c	
+00125550	assert_fail	52	part001.c	%s:%d: assertion failed: %s
+00125584	safe_strerror	100	part001.c	
+001255e8	format_error_code	316	part001.c	error 
+00125724	report_error	184	part001.c	
+001257dc	fwrite_fully	4	part001.c	
+001257e0	~format_error	4	part001.c	
+001257e4	~format_error	36	part001.c	
+00125808	~system_error	4	part001.c	
+0012580c	~system_error	36	part001.c	
+00125830	init	304	part001.c	
+00125960	format_system_error	364	part001.c	{}: {}
+00125acc	to_string<char,500ul>	124	part001.c	
+00125b48	count_digits<4u,fmt::v7::detail::fallback_uintptr>	64	part001.c	
+00125b88	utf8_decode	280	part001.c	
+00125ca0	utf8_to_utf16	640	part001.c	
+00125f20	on_error	4	part001.c	
+00125f24	report_system_error	28	part001.c	
+00125f40	vformat	1380	part001.c	false
+001264a4	get	96	part001.c	
+00126504	vformat_to<char>	8	part001.c	
+0012650c	vprint	168	part001.c	
+001265b4	vprint	36	part001.c	
+001265d8	locale_ref<std::locale>	8	part001.c	
+001265e0	get<std::locale>	20	part001.c	
+001265f4	grouping_impl<char>	136	part001.c	
+0012667c	thousands_sep_impl<char>	136	part001.c	
+00126704	decimal_point_impl<char>	136	part001.c	
+0012678c	append<char>	124	part001.c	
+00126808	vformat_to<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>	876	part001.c	false
+00126b74	snprintf_float<double>	812	part001.c	
+00126ea0	snprintf_float<long_double>	812	part001.c	
+001271cc	format_float<double>	2220	part001.c	
+00127a78	assign_float_with_boundaries<double>	164	part001.c	
+00127b1c	assign_with_boundaries<double>	148	part001.c	
+00127bb0	normalize<0>	48	part001.c	
+00127be0	fallback_format<double>	1324	part001.c	
+0012810c	format_float<long_double>	2132	part001.c	
+00128960	fallback_format<long_double>	656	part001.c	
+00128bf0	grouping_impl<wchar_t>	136	part001.c	
+00128c78	thousands_sep_impl<wchar_t>	136	part001.c	
+00128d00	decimal_point_impl<wchar_t>	136	part001.c	
+00128d88	append<wchar_t>	124	part001.c	
+00128e04	operator()	188	part001.c	
+00128ec0	write<char,char*,int,0>	204	part001.c	
+00128f8c	write<char,char*,unsigned_int,0>	172	part001.c	
+00129038	write<char,char*,long_long,0>	216	part001.c	
+00129110	write<char,char*,unsigned_long_long,0>	184	part001.c	
+001291c8	write<char,char*,__int128,0>	476	part001.c	
+001293a4	write<char,char*,unsigned__int128,0>	444	part001.c	
+00129560	write<char,std::back_insert_iterator<std::string>,float,0>	564	part001.c	
+00129794	float_writer	128	part001.c	
+00129814	fill<char*,char>	120	part001.c	
+0012988c	prettify<fmt::v7::detail::counting_iterator>	560	part001.c	
+00129abc	prettify<char*>	976	part001.c	
+00129e8c	write_exponent<char,char*>	124	part001.c	
+00129f08	write<char,std::back_insert_iterator<std::string>,double,0>	556	part001.c	
+0012a134	write<char,std::back_insert_iterator<std::string>,long_double,0>	624	part001.c	
+0012a3a4	write<char,std::back_insert_iterator<std::string>>	72	part001.c	
+0012a3ec	write<char,std::back_insert_iterator<std::string>>	120	part001.c	
+0012a464	write_ptr<char,std::back_insert_iterator<std::string>,unsigned_long>	368	part001.c	
+0012a5d4	grow	152	part001.c	
+0012a66c	~basic_memory_buffer	44	part001.c	
+0012a698	~basic_memory_buffer	68	part001.c	
+0012a6dc	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,0>	304	part001.c	
+0012a80c	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_int,0>	264	part001.c	
+0012a914	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_long,0>	308	part001.c	
+0012aa48	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_long_long,0>	276	part001.c	
+0012ab5c	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,__int128,0>	524	part001.c	
+0012ad68	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned__int128,0>	480	part001.c	
+0012af48	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	120	part001.c	
+0012afc0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,float,0>	436	part001.c	
+0012b174	write_nonfinite<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	292	part001.c	
+0012b298	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,double,0>	432	part001.c	
+0012b448	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_double,0>	496	part001.c	
+0012b638	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	72	part001.c	
+0012b680	write_ptr<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_long>	348	part001.c	
+0012b7dc	on_text	116	part001.c	
+0012b850	parse_replacement_field<char,fmt::v7::detail::format_handler<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>&>	896	part001.c	false
+0012bbd0	operator()	148	part001.c	
+0012bc64	parse_arg_id<char,fmt::v7::detail::id_adapter<fmt::v7::detail::format_handler<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>&,char>&>	412	part001.c	
+0012be00	on_format_specs	792	part001.c	
+0012c118	get_id<char>	224	part001.c	
+0012c1f8	compare	72	part001.c	
+0012c240	parse_format_specs<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	328	part001.c	
+0012c388	parse_align<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	228	part001.c	
+0012c46c	parse_width<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	264	part001.c	
+0012c574	parse_precision<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	260	part001.c	
+0012c678	parse_arg_id<char,fmt::v7::detail::width_adapter<fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&,char>>	360	part001.c	
+0012c7e0	on_dynamic_width<fmt::v7::detail::auto_id>	156	part001.c	
+0012c87c	on_dynamic_width<int>	156	part001.c	
+0012c918	on_dynamic_width<fmt::v7::basic_string_view<char>>	160	part001.c	
+0012c9b8	get<char>	72	part001.c	
+0012ca00	parse_arg_id<char,fmt::v7::detail::precision_adapter<fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&,char>>	360	part001.c	
+0012cb68	on_dynamic_precision<fmt::v7::detail::auto_id>	156	part001.c	
+0012cc04	on_dynamic_precision<int>	156	part001.c	
+0012cca0	on_dynamic_precision<fmt::v7::basic_string_view<char>>	160	part001.c	
+0012cd40	operator()	76	part001.c	
+0012cd8c	operator()	80	part001.c	
+0012cddc	operator()	80	part001.c	
+0012ce2c	operator()	80	part001.c	
+0012ce7c	operator()	108	part001.c	
+0012cee8	operator()	64	part001.c	
+0012cf28	write_int<int>	180	part001.c	
+0012cfdc	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>&>	156	part001.c	
+0012d078	on_dec	112	part001.c	
+0012d0e8	on_hex	132	part001.c	
+0012d16c	on_bin	132	part001.c	
+0012d1f0	on_oct	132	part001.c	
+0012d274	on_num	956	part001.c	
+0012d630	on_chr	84	part001.c	
+0012d684	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0012d734	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	368	part001.c	
+0012d8a4	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_hex()::{lambda(char*)#1}>	396	part001.c	0123456789ABCDEF
+0012da30	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_bin()::{lambda(char*)#1}>	364	part001.c	
+0012db9c	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_oct()::{lambda(char*)#1}>	364	part001.c	
+0012dd08	write_int<unsigned_int>	148	part001.c	
+0012dd9c	write_int<long_long>	176	part001.c	
+0012de4c	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>&>	156	part001.c	
+0012dee8	on_dec	108	part001.c	
+0012df54	on_hex	132	part001.c	
+0012dfd8	on_bin	132	part001.c	
+0012e05c	on_oct	132	part001.c	
+0012e0e0	on_num	968	part001.c	
+0012e4a8	on_chr	84	part001.c	
+0012e4fc	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0012e5ac	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	380	part001.c	
+0012e728	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_hex()::{lambda(char*)#1}>	392	part001.c	0123456789ABCDEF
+0012e8b0	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_bin()::{lambda(char*)#1}>	364	part001.c	
+0012ea1c	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_oct()::{lambda(char*)#1}>	364	part001.c	
+0012eb88	write_int<unsigned_long_long>	144	part001.c	
+0012ec18	write_int<__int128>	184	part001.c	
+0012ecd0	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>&>	156	part001.c	
+0012ed6c	on_dec	268	part001.c	
+0012ee78	on_hex	140	part001.c	
+0012ef04	on_bin	140	part001.c	
+0012ef90	on_oct	148	part001.c	
+0012f024	on_num	1160	part001.c	
+0012f4ac	on_chr	84	part001.c	
+0012f500	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0012f5b0	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	440	part001.c	
+0012f768	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_hex()::{lambda(char*)#1}>	404	part001.c	0123456789ABCDEF
+0012f8fc	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_bin()::{lambda(char*)#1}>	372	part001.c	
+0012fa70	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_oct()::{lambda(char*)#1}>	372	part001.c	
+0012fbe4	write_int<unsigned__int128>	148	part001.c	
+0012fc78	write	124	part001.c	false
+0012fcf4	write<char,char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	272	part001.c	
+0012fe04	handle_char_specs<char,fmt::v7::detail::arg_formatter_base<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::error_handler>::char_spec_handler>	44	part001.c	
+0012fe30	on_char	268	part001.c	
+0012ff3c	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,float,0>	984	part001.c	
+00130314	parse_float_type_spec<fmt::v7::detail::error_handler,char>	228	part001.c	
+001303f8	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,double,0>	984	part001.c	
+001307d0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_double,0>	1048	part001.c	
+00130be8	write	92	part001.c	
+00130c44	handle_cstring_type_spec<char,fmt::v7::detail::arg_formatter_base<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::error_handler>::cstring_spec_handler>	84	part001.c	
+00130c98	write	116	part001.c	
+00130d0c	normalize<1>	48	part001.c	
+00130d3c	on_digit	284	part001.c	
+00130e58	round	96	part001.c	
+00130eb8	operator<<=	184	part001.c	
+00130f70	assign_pow10	228	part001.c	
+00131054	assign	116	part001.c	
+001310c8	divmod_assign	280	part001.c	
+001311e0	compare	160	part001.c	
+00131280	add_compare	276	part001.c	
+00131394	grow	152	part001.c	
+0013142c	~basic_memory_buffer	44	part001.c	
+00131458	~basic_memory_buffer	68	part001.c	
+0013149c	square	456	part001.c	
+00131664	remove_leading_zeros	100	part001.c	
+001316c8	move	144	part001.c	
+00131758	multiply	160	part001.c	
+001317f8	subtract_aligned	112	part001.c	
+00131868	multiply	140	part001.c	
+001318f4	on_start	140	part001.c	
+00131980	on_digit	280	part001.c	
+00131a98	__eqtf2	212	part001.c	
+00131b6c	__gttf2	212	part001.c	
+00131c40	__unordtf2	72	part001.c	
+00131c88	__subtf3	28	part001.c	
+00131ca4	__addtf3	1244	part001.c	
+00132180	__udivti3	8	part001.c	
+00132188	__udivmodti4	644	part001.c	
+0013240c	__fe_getround	44	part001.c	
+00132438	__fe_raise_inexact	20	part001.c	
+00132450	FUN_00132450	20	part001.c	

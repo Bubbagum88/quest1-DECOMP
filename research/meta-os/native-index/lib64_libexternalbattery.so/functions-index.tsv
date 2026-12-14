@@ -1,0 +1,174 @@
+address	name	size	chunk	strings_referenced
+0010b984	__on_dlclose	12	part001.c	
+0010b990	__emutls_unregister_key	4	part001.c	
+0010b998	ExternalBattery	336	part001.c	<3>External Battery: Error getting Molokini battery service
+0010bae8	DeathRecipient	64	part001.c	
+0010bb28	operator=	116	part001.c	
+0010bb9c	isConnected	136	part001.c	<3>External Battery: Current Molokini status is unknown
+0010bc24	isServiceConnected	16	part001.c	
+0010bc34	isChargerPlugged	128	part001.c	
+0010bcb4	getChargingStatus	136	part001.c	
+0010bd3c	getBatteryLevel	120	part001.c	
+0010bdb4	getCombinedBatteryLevel	64	part001.c	
+0010bdf4	DeathRecipient	48	part001.c	
+0010be24	serviceDied	8	part001.c	
+0010be2c	handleServiceDeath	328	part001.c	<6>External Battery: Battery service died, restarting... | <3>External Battery: Error getting Molokini battery service
+0010bf74	operator=	100	part001.c	
+0010bfd8	~BpInterface	4	part001.c	
+0010bfdc	~DeathRecipient	8	part001.c	
+0010bfe4	~DeathRecipient	40	part001.c	
+0010c00c	~DeathRecipient	20	part001.c	
+0010c020	~DeathRecipient	48	part001.c	
+0010c050	static_constructor	304	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010c180	set	140	part001.c	
+0010c20c	string<decltype(nullptr)>	152	part001.c	
+0010c2a4	set	140	part001.c	
+0010c330	static_destructor	208	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010c400	interfaceChain	220	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010c4dc	~hidl_vec	100	part001.c	
+0010c540	debug	16	part001.c	
+0010c550	interfaceDescriptor	148	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010c5e4	getHashChain	188	part001.c	
+0010c6a0	setHALInstrumentation	16	part001.c	
+0010c6b0	linkToDeath	32	part001.c	
+0010c6d0	ping	16	part001.c	
+0010c6e0	getDebugInfo	124	part001.c	
+0010c75c	notifySyspropsChanged	44	part001.c	
+0010c788	unlinkToDeath	32	part001.c	
+0010c7a8	castFrom	192	part001.c	
+0010c868	castFrom	164	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010c90c	castInterface<vendor::oculus::hardware::battery::V1_0::IBattery,android::hidl::base::V1_0::IBase,vendor::oculus::hardware::battery::V1_0::BpHwBattery>	484	part001.c	
+0010caf0	BpHwBattery	344	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010cc48	BpHwBattery	360	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010cdb0	_hidl_isChargerPlugged	644	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::isChargerPlugged::client
+0010d034	_hidl_getBatteryLevel	652	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::getBatteryLevel::client
+0010d2c0	_hidl_getStatus	652	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::getStatus::client
+0010d54c	isChargerPlugged	8	part001.c	
+0010d554	getBatteryLevel	8	part001.c	
+0010d55c	getStatus	8	part001.c	
+0010d564	interfaceChain	164	part001.c	
+0010d608	debug	24	part001.c	
+0010d620	interfaceDescriptor	164	part001.c	
+0010d6c4	getHashChain	164	part001.c	
+0010d768	setHALInstrumentation	16	part001.c	
+0010d778	linkToDeath	460	part001.c	
+0010d944	ping	16	part001.c	
+0010d954	getDebugInfo	164	part001.c	
+0010d9f8	notifySyspropsChanged	16	part001.c	
+0010da08	unlinkToDeath	432	part001.c	
+0010dbb8	BnHwBattery	480	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010dd98	operator=	116	part001.c	
+0010de0c	get	88	part001.c	
+0010de64	get	88	part001.c	
+0010debc	BnHwBattery	488	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010e0a4	~BnHwBattery	240	part001.c	
+0010e194	eraseIfEqual	160	part001.c	
+0010e234	~BnHwBattery	44	part001.c	
+0010e260	~BnHwBattery	48	part001.c	
+0010e290	~BnHwBattery	56	part001.c	
+0010e2c8	~BnHwBattery	52	part001.c	
+0010e2fc	~BnHwBattery	8	part001.c	
+0010e304	~BnHwBattery	16	part001.c	
+0010e314	_hidl_isChargerPlugged	400	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::isChargerPlugged::server
+0010e4a4	_hidl_getBatteryLevel	396	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::getBatteryLevel::server
+0010e630	_hidl_getStatus	396	part001.c	vendor.oculus.hardware.battery@1.0::IBattery | HIDL::IBattery::getStatus::server
+0010e7bc	ping	16	part001.c	
+0010e7cc	getDebugInfo	164	part001.c	
+0010e870	onTransact	484	part001.c	
+0010ea54	BsBattery	308	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010eb88	BsBattery	288	part001.c	vendor.oculus.hardware.battery@1.0 | IBattery
+0010eca8	addOnewayTask	180	part001.c	Passthrough oneway function queue exceeds maximum size.
+0010ed5c	tryGetService	12	part001.c	
+0010ed68	getServiceInternal<vendor::oculus::hardware::battery::V1_0::BpHwBattery,vendor::oculus::hardware::battery::V1_0::IBattery,void,void>	348	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010eec4	getService	12	part001.c	
+0010eed0	registerAsService	144	part001.c	
+0010ef60	registerForNotifications	264	part001.c	vendor.oculus.hardware.battery@1.0::IBattery
+0010f068	isRemote	8	part001.c	
+0010f070	~IBase	8	part001.c	
+0010f078	~IBase	40	part001.c	
+0010f0a0	~IBase	20	part001.c	
+0010f0b4	~IBase	48	part001.c	
+0010f0e4	onAsBinder	8	part001.c	
+0010f0ec	onAsBinder	8	part001.c	
+0010f0f4	isRemote	8	part001.c	
+0010f0fc	~BpHwBattery	172	part001.c	
+0010f1a8	~BpHwBattery	184	part001.c	
+0010f260	~BpHwBattery	160	part001.c	
+0010f300	~BpHwBattery	180	part001.c	
+0010f3b4	~BpHwBattery	160	part001.c	
+0010f454	~BpHwBattery	176	part001.c	
+0010f504	~BpHwBattery	156	part001.c	
+0010f5a0	~BpHwBattery	180	part001.c	
+0010f654	~BpHwBattery	180	part001.c	
+0010f708	~BpHwBattery	192	part001.c	
+0010f7c8	interfaceChain	400	part001.c	Null synchronous callback passed. | HIDL::IBattery::interfaceChain::passthrough
+0010f958	debug	324	part001.c	HIDL::IBattery::debug::passthrough
+0010fa9c	interfaceDescriptor	400	part001.c	Null synchronous callback passed. | HIDL::IBattery::interfaceDescriptor::passthrough
+0010fc2c	getHashChain	400	part001.c	Null synchronous callback passed. | HIDL::IBattery::getHashChain::passthrough
+0010fdbc	setHALInstrumentation	52	part001.c	
+0010fdf0	linkToDeath	376	part001.c	HIDL::IBattery::linkToDeath::passthrough
+0010ff68	ping	300	part001.c	HIDL::IBattery::ping::passthrough
+00110094	getDebugInfo	400	part001.c	Null synchronous callback passed. | HIDL::IBattery::getDebugInfo::passthrough
+00110224	notifySyspropsChanged	312	part001.c	HIDL::IBattery::notifySyspropsChanged::passthrough
+0011035c	unlinkToDeath	360	part001.c	HIDL::IBattery::unlinkToDeath::passthrough
+001104c4	~BsBattery	120	part001.c	
+0011053c	~BsBattery	128	part001.c	
+001105bc	isChargerPlugged	352	part001.c	HIDL::IBattery::isChargerPlugged::passthrough
+0011071c	getBatteryLevel	356	part001.c	HIDL::IBattery::getBatteryLevel::passthrough
+00110880	getStatus	356	part001.c	HIDL::IBattery::getStatus::passthrough
+001109e4	~BsBattery	108	part001.c	
+00110a50	~BsBattery	128	part001.c	
+00110ad0	~BsBattery	132	part001.c	
+00110b54	~BsBattery	140	part001.c	
+00110be0	~__vector_base	56	part001.c	
+00110c18	clear	96	part001.c	
+00110c78	__throw_bad_function_call	12	part001.c	
+00110c84	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+00110d44	__find_equal<std::string>	292	part001.c	
+00110e68	__insert_node_at	84	part001.c	
+00110ebc	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00111054	operator=	140	part001.c	
+001110e0	destroy	4	part001.c	
+001110e4	~__func	4	part001.c	
+001110e8	__clone	36	part001.c	
+0011110c	__clone	16	part001.c	
+0011111c	operator()	184	part001.c	
+001111d4	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+00111294	__find_equal<std::string>	292	part001.c	
+001113b8	__insert_node_at	84	part001.c	
+0011140c	__clone	36	part001.c	
+00111430	__clone	16	part001.c	
+00111440	operator()	184	part001.c	
+001114f8	__erase_unique<std::string>	68	part001.c	
+0011153c	find<std::string>	268	part001.c	
+00111648	erase	112	part001.c	
+001116b8	__remove_node_pointer	132	part001.c	
+0011173c	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+00111af0	__erase_unique<std::string>	68	part001.c	
+00111b34	find<std::string>	268	part001.c	
+00111c40	erase	112	part001.c	
+00111cb0	operator=	268	part001.c	hidl_vec can't hold more than 2^32 elements.
+00111dbc	operator=	200	part001.c	hidl_vec can't hold more than 2^32 elements.
+00111e84	StatusOf<bool,android::sp<vendor::oculus::hardware::battery::V1_0::IBattery>>	180	part001.c	cannot call statusOf on an OK Status or an unchecked status
+00111f38	__value_func	104	part001.c	
+00111fa0	__push_back_slow_path<android::sp<android::hardware::hidl_binder_death_recipient>>	336	part001.c	
+001120f0	~__split_buffer	56	part001.c	
+00112128	__destruct_at_end	92	part001.c	
+00112184	__destruct_at_end	100	part001.c	
+001121e8	operator=	100	part001.c	
+0011224c	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+001122c0	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+00112334	erase	68	part001.c	
+00112378	operator.cast.to.sp	76	part001.c	
+001123c4	~Return	60	part001.c	
+00112400	__clone	56	part001.c	
+00112438	__clone	24	part001.c	
+00112450	operator()	108	part001.c	
+001124bc	~__func	44	part001.c	
+001124e8	~__func	72	part001.c	
+00112530	__clone	88	part001.c	
+00112588	__clone	44	part001.c	
+001125b4	destroy	32	part001.c	
+001125d4	destroy_deallocate	60	part001.c	
+00112610	operator()	140	part001.c	
+001126a0	FUN_001126a0	20	part001.c	

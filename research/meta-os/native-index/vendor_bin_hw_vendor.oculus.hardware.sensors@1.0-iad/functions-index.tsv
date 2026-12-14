@@ -1,0 +1,16 @@
+address	name	size	chunk	strings_referenced
+001025d4	_start	8	part001.c	
+001025dc	_start_main	72	part001.c	
+00102624	MontereyIadSensorHandler	692	part001.c	/persist/IPD_MIN | /persist/IPD_MAX | vendor.oculus.hardware.sensors@1.0-iad | Unable to read calibration value from "%s" | /persist/IAD_MIN
+001028d8	readFloatValueFromFile	260	part001.c	vendor.oculus.hardware.sensors@1.0-iad | Unable to read "%s" contents | Unable to read float from file; make sure the file is formatted correctly
+001029dc	~MontereyIadSensorHandler	68	part001.c	
+00102a20	~IadSensorHandler	100	part001.c	
+00102a84	~MontereyIadSensorHandler	36	part001.c	
+00102aa8	getIad	516	part001.c	/sys/devices/soc/800f000.qcom,spmi/spmi-0/spmi0-00/800f000.qcom,spmi:qcom,pm8998@0:vadc@3100/ipd_sensor | Result:%li | Unable to read "%s" contents | Unable to find the adc value in the file contents "%s"; make sure the file is formatted correctly | vendor.oculus.hardware.sensors@1.0-iad | Unable to read the raw ADC value from "%s"
+00102cac	getProperties	8	part001.c	
+00102cb4	getDefaultIad	40	part001.c	
+00102cdc	reset	60	part001.c	
+00102d18	~PeriodicTask	124	part001.c	
+00102d94	stop	160	part001.c	
+00102e34	main	368	part001.c	vendor.oculus.hardware.sensors@1.0-iad | Cannot register the iad HAL service | Oculus IAD sensor HAL ready. | Oculus IAD sensor HAL failed to join thread pool.
+00102fb0	FUN_00102fb0	20	part001.c	

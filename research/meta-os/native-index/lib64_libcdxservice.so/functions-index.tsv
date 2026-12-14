@@ -1,0 +1,471 @@
+address	name	size	chunk	strings_referenced
+0011197d	FUN_0011197d	1	part001.c	
+00117cec	__on_dlclose	12	part001.c	
+00117cf8	__emutls_unregister_key	4	part001.c	
+00117d00	CdxCategory	164	part001.c	
+00117da4	~CdxCategory	132	part001.c	
+00117e28	~CdxCategory	36	part001.c	
+00117e4c	setOrAdd	252	part001.c	
+00117f48	remove	216	part001.c	
+00118020	getSinks	8	part001.c	
+00118028	getCategoryId	56	part001.c	
+00118060	getSourceId	56	part001.c	
+00118098	find	204	part001.c	
+00118164	abort	176	part001.c	
+00118214	dispatch	228	part001.c	
+001182f8	run	2548	part001.c	CdxSharedMemory | CdxService | unable to allocate shared memory
+00118cec	dump	288	part001.c	  Category: categoryId %d, sourceId %u, dispatching %d, resync %d\n |      ---sinks: |      ---abortList: |      ---number of pending tasks: %zu \n
+00118e0c	~shared_ptr	88	part001.c	
+00118e64	~RawSharedMemoryProviderBase	84	part001.c	
+00118eb8	~__hash_table	76	part001.c	
+00118f04	~RawArrayReverseSharedMemoryProvider	36	part001.c	
+00118f28	~shared_ptr	88	part001.c	
+00118f80	reset	120	part001.c	
+00118ff8	Close	76	part001.c	
+00119044	Tag	92	part001.c	
+001190a0	~__vector_base	56	part001.c	
+001190d8	clear	76	part001.c	
+00119124	clear	100	part001.c	
+00119188	find<unsigned_int>	180	part001.c	
+0011923c	__emplace_unique_key_args<unsigned_int,unsigned_int_const&>	504	part001.c	
+00119434	rehash	228	part001.c	
+00119518	__rehash	368	part001.c	
+00119688	__erase_unique<unsigned_int>	52	part001.c	
+001196bc	erase	96	part001.c	
+0011971c	remove	308	part001.c	
+00119850	__emplace_unique_key_args<unsigned_int,unsigned_int&>	504	part001.c	
+00119a48	__push_back_slow_path<std::unique_ptr<OVR::OS::CdxTaskInfo,std::default_delete<OVR::OS::CdxTaskInfo>>>	336	part001.c	
+00119b98	~__split_buffer	56	part001.c	
+00119bd0	__destruct_at_end	80	part001.c	
+00119c20	~__vector_base	108	part001.c	
+00119c8c	__assign_multi<std::__hash_const_iterator<std::__hash_node<unsigned_int,void*>*>>	212	part001.c	
+00119d60	__node_insert_multi_prepare	336	part001.c	
+00119eb0	__node_insert_multi_perform	240	part001.c	
+00119fa0	__emplace_multi<unsigned_int_const&>	96	part001.c	
+0011a000	__push_back_slow_path<std::shared_ptr<OVR::OS::CdxSession>>	248	part001.c	
+0011a0f8	__swap_out_circular_buffer	120	part001.c	
+0011a170	~__split_buffer	80	part001.c	
+0011a1c0	init	648	part001.c	CdxService | Failed to set protection on client shared memory %s: %s
+0011a448	mapMemory<unsigned_char>	128	part001.c	
+0011a4c8	~__shared_ptr_pointer	36	part001.c	
+0011a4ec	__on_zero_shared	12	part001.c	
+0011a4f8	__on_zero_shared_weak	4	part001.c	
+0011a4fc	CdxService	332	part001.c	
+0011a648	CdxService	300	part001.c	
+0011a774	setupSource	140	part001.c	
+0011a800	setupSink	140	part001.c	
+0011a88c	close	100	part001.c	
+0011a8f0	abort	108	part001.c	
+0011a95c	hasNewData	92	part001.c	
+0011a9b8	requestData	100	part001.c	
+0011aa1c	dump	104	part001.c	CdxService properties:\n
+0011aa84	dump	28	part001.c	
+0011aaa0	~BpInterface	4	part001.c	
+0011aaa4	onAsBinder	8	part001.c	
+0011aaac	getInterfaceDescriptor	4	part001.c	
+0011aab0	queryLocalInterface	156	part001.c	oculus.internal.cdx.ICdxService
+0011ab4c	queryLocalInterface	156	part001.c	oculus.internal.cdx.ICdxService
+0011abe8	getInterfaceDescriptor	8	part001.c	
+0011abf0	~CdxService	44	part001.c	
+0011ac1c	~CdxService	52	part001.c	
+0011ac50	~CdxService	48	part001.c	
+0011ac80	~CdxService	8	part001.c	
+0011ac88	~CdxService	56	part001.c	
+0011acc0	~CdxService	16	part001.c	
+0011acd0	~CdxService	124	part001.c	
+0011ad4c	~shared_ptr	88	part001.c	
+0011ada4	create	180	part001.c	
+0011ae58	getSelf	16	part001.c	
+0011ae68	CdxSession	260	part001.c	
+0011af6c	setup	464	part001.c	
+0011b13c	DeathNotifier	104	part001.c	
+0011b1a4	operator=	116	part001.c	
+0011b218	~CdxSession	188	part001.c	
+0011b2d4	close	332	part001.c	
+0011b420	~CdxSession	36	part001.c	
+0011b444	getUid	8	part001.c	
+0011b44c	getPid	8	part001.c	
+0011b454	getType	8	part001.c	
+0011b45c	getSessionId	8	part001.c	
+0011b464	getCategories	12	part001.c	
+0011b470	unordered_set	88	part001.c	
+0011b4c8	clear	76	part001.c	
+0011b514	clear	76	part001.c	
+0011b560	binderDied	160	part001.c	
+0011b600	onStartedSrc	168	part001.c	
+0011b6a8	onTypeSrc	196	part001.c	
+0011b76c	onSizeSrc	160	part001.c	
+0011b80c	onFdChanged	164	part001.c	
+0011b8b0	onFdSrc	160	part001.c	
+0011b950	onStreamSrc	184	part001.c	
+0011ba08	onEndedSrc	140	part001.c	
+0011ba94	onStartedSink	196	part001.c	
+0011bb58	onStreamSink	212	part001.c	
+0011bc2c	onFdSink	212	part001.c	
+0011bd00	onEndedSink	168	part001.c	
+0011bda8	dump	160	part001.c	  Session: sessionId: %u, uid: %d, pid: %d, type: %d\n |      ---category:
+0011be48	DeathNotifier	84	part001.c	
+0011be9c	binderDied	216	part001.c	CdxService | binderDied happened on %d | binderDied: session self has already died
+0011bf74	~DeathNotifier	36	part001.c	
+0011bf98	~DeathNotifier	68	part001.c	
+0011bfdc	~DeathNotifier	16	part001.c	
+0011bfec	~DeathNotifier	36	part001.c	
+0011c010	~DeathNotifier	48	part001.c	
+0011c040	~__hash_table	76	part001.c	
+0011c08c	__enable_weak_this<OVR::OS::CdxSessionManager,OVR::OS::CdxSessionManager>	176	part001.c	
+0011c13c	__on_zero_shared	24	part001.c	
+0011c154	__on_zero_shared_weak	4	part001.c	
+0011c158	shared_ptr<OVR::OS::CdxSession>	64	part001.c	
+0011c198	__throw_bad_weak_ptr	12	part001.c	
+0011c1a4	__emplace_unique_key_args<int,int_const&>	500	part001.c	
+0011c398	rehash	228	part001.c	
+0011c47c	__rehash	368	part001.c	
+0011c5ec	create	184	part001.c	
+0011c6a4	getSelf	16	part001.c	
+0011c6b4	add	220	part001.c	
+0011c790	add	1632	part001.c	
+0011cdf0	findCategoryLocked	108	part001.c	
+0011ce5c	~shared_ptr	88	part001.c	
+0011ceb4	removeLocked	392	part001.c	
+0011d03c	close	196	part001.c	
+0011d100	findSessionLocked	108	part001.c	
+0011d16c	hasNewData	356	part001.c	
+0011d2d0	hasNewData	8	part001.c	
+0011d2d8	requestData	364	part001.c	
+0011d444	requestData	8	part001.c	
+0011d44c	findSession	76	part001.c	
+0011d498	findSession	76	part001.c	
+0011d4e4	findSession	76	part001.c	
+0011d530	findCategory	76	part001.c	
+0011d57c	findCategory	76	part001.c	
+0011d5c8	tryToRemoveCategory	220	part001.c	
+0011d6a4	tryToRemoveCategory	8	part001.c	
+0011d6ac	dump	332	part001.c	CdxSessionManager: Sessions --\n | CdxSessionManager: Categories --\n
+0011d7f8	~CdxSessionManager	132	part001.c	
+0011d87c	~CdxSessionManager	36	part001.c	
+0011d8a0	~CdxSessionManager	8	part001.c	
+0011d8a8	~CdxSessionManager	40	part001.c	
+0011d8d0	~CdxSessionManager	8	part001.c	
+0011d8d8	~CdxSessionManager	40	part001.c	
+0011d900	destroy	72	part001.c	
+0011d948	destroy	72	part001.c	
+0011d990	__on_zero_shared	24	part001.c	
+0011d9a8	__on_zero_shared_weak	4	part001.c	
+0011d9ac	shared_ptr<OVR::OS::CdxSessionManager>	64	part001.c	
+0011d9ec	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int_const,std::shared_ptr<OVR::OS::CdxSession>>>	292	part001.c	
+0011db10	__insert_node_at	84	part001.c	
+0011db64	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0011dcfc	reset	68	part001.c	
+0011dd40	~__shared_ptr_emplace	52	part001.c	
+0011dd74	~__shared_ptr_emplace	60	part001.c	
+0011ddb0	__on_zero_shared	12	part001.c	
+0011ddbc	__on_zero_shared_weak	4	part001.c	
+0011ddc0	__compressed_pair_elem<std::shared_ptr<OVR::OS::CdxSessionManager>&&,int&,unsigned_int_const&,0ul,1ul,2ul>	176	part001.c	
+0011de70	__emplace_unique_key_args<int,int&,std::shared_ptr<OVR::OS::CdxCategory>>	296	part001.c	
+0011df98	__insert_node_at	84	part001.c	
+0011dfec	reset	68	part001.c	
+0011e030	__erase_unique<unsigned_int>	124	part001.c	
+0011e0ac	__remove_node_pointer	132	part001.c	
+0011e130	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+0011e4e4	find<int>	180	part001.c	
+0011e598	__erase_unique<int>	124	part001.c	
+0011e614	CdxTaskInfo	52	part001.c	
+0011e648	getUid	8	part001.c	
+0011e650	getType	8	part001.c	
+0011e658	getCategory	8	part001.c	
+0011e660	getJobId	8	part001.c	
+0011e668	getSessionId	8	part001.c	
+0011e670	CdxTaskInfoBuilder	88	part001.c	
+0011e6c8	setUid	12	part001.c	
+0011e6d4	setType	12	part001.c	
+0011e6e0	setCategory	12	part001.c	
+0011e6ec	setSessionId	12	part001.c	
+0011e6f8	setJobId	12	part001.c	
+0011e704	operator.cast.to.unique_ptr&&	4	part001.c	
+0011e708	build	16	part001.c	
+0011e718	CdxTaskManager	420	part001.c	thread constructor failed
+0011e8bc	process	268	part001.c	
+0011e9c8	isRunning	16	part001.c	
+0011e9d8	setRunning	24	part001.c	
+0011e9f0	hasNewData	136	part001.c	
+0011ea78	enqueue	120	part001.c	isTerminated_ | CdxService | Enqueueing an already terminated BlockingQueue
+0011eaf0	requestData	136	part001.c	
+0011eb78	abort	304	part001.c	
+0011eca8	getThreadCount	8	part001.c	
+0011ecb0	push	8	part001.c	
+0011ecb8	pop	128	part001.c	
+0011ed38	dequeue	272	part001.c	
+0011ee48	~CdxTaskManager	336	part001.c	
+0011ef98	clear	96	part001.c	isTerminated_ | CdxService | Clearing an already terminated BlockingQueue
+0011eff8	terminate	100	part001.c	isTerminated_ | CdxService | Terminating an already terminated BlockingQueue
+0011f05c	~shared_ptr	88	part001.c	
+0011f0b4	~CdxTaskManager	36	part001.c	
+0011f0d8	dump	56	part001.c	TaskManager: threadCount: %u, running: %d\n
+0011f110	~__deque_base	72	part001.c	
+0011f158	clear	272	part001.c	
+0011f268	~__split_buffer	48	part001.c	
+0011f298	operator()	68	part001.c	
+0011f2dc	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(OVR::OS::CdxTaskManager::*)(),OVR::OS::CdxTaskManager*>>	100	part001.c	
+0011f340	reset	60	part001.c	
+0011f37c	push_back	148	part001.c	
+0011f410	__add_back_capacity	428	part001.c	
+0011f5bc	push_back	288	part001.c	
+0011f6dc	push_back	288	part001.c	
+0011f7fc	push_front	280	part001.c	
+0011f914	push_back	288	part001.c	
+0011fa34	push_front	280	part001.c	
+0011fb4c	pop_front	136	part001.c	
+0011fbd4	__android_log_dev_available	104	part001.c	
+0011fc3c	__android_log_cache_available	152	part001.c	
+0011fcd4	__android_log_close	220	part001.c	
+0011fdb0	__write_to_log_init	468	part001.c	stderr
+0011ff84	___android_log_write	20	part001.c	
+0011ff98	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+00120174	snprintf	164	part001.c	
+00120218	___android_log_vprint	124	part001.c	
+00120294	__android_log_print	188	part001.c	
+00120350	__android_log_buf_print	204	part001.c	
+0012041c	__android_log_assert	104	part001.c	
+00120484	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+0012058c	__android_log_buf_assert	80	part001.c	
+001205dc	___android_log_bwrite	108	part001.c	
+00120648	___android_log_stats_bwrite	108	part001.c	
+001206b4	___android_log_security_bwrite	108	part001.c	
+00120720	___android_log_btwrite	124	part001.c	
+0012079c	___android_log_bswrite	156	part001.c	
+00120838	___android_log_security_bswrite	156	part001.c	
+001208d4	android_set_log_transport	200	part001.c	
+0012099c	__write_to_log_null	64	part001.c	
+001209dc	__write_to_log_daemon	748	part001.c	
+00120cc8	android_get_log_transport	124	part001.c	
+00120d44	check_log_uid_permissions	268	part001.c	
+00120e50	__android_log_config_read	80	part001.c	
+00120ea0	__android_log_add_transport	204	part001.c	
+00120f6c	__android_log_config_read_close	124	part001.c	
+00120fe8	__android_log_config_write	200	part001.c	
+001210b0	__android_log_add_transport	204	part001.c	
+0012117c	__android_log_config_write_close	132	part001.c	
+00121200	__android_log_lock	12	part001.c	
+0012120c	__android_log_trylock	12	part001.c	
+00121218	__android_log_unlock	12	part001.c	
+00121224	stderrAvailable	28	part001.c	
+00121240	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+001213bc	stderrClose	76	part001.c	
+00121408	stderrWrite	480	part001.c	
+001215e8	android_log_shouldPrintLine	104	part001.c	
+00121650	android_log_format_new	88	part001.c	
+001216a8	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+00121764	android_log_setPrintFormat	224	part001.c	
+00121844	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+00121b98	android_log_addFilterRule	408	part001.c	
+00121d30	android_log_addFilterString	188	part001.c	
+00121dec	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+00121f5c	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00122298	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+00122f6c	utf8_character_length	172	part001.c	
+00123018	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+00123f8c	convertPrintable	488	part001.c	
+00124174	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+00124278	readSeconds	168	part001.c	
+00124320	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0012457c	find	128	part001.c	
+001245fc	find	92	part001.c	
+00124658	find	92	part001.c	
+001246b4	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+00124a58	EventTagMap	84	part001.c	
+00124aac	~EventTagMap	148	part001.c	
+00124b40	android_closeEventTagMap	44	part001.c	
+00124b6c	android_lookupEventTag_len	100	part001.c	
+00124bd0	__getEventTag	304	part001.c	getEventTag id=%u
+00124d00	android_lookupEventFormat_len	100	part001.c	
+00124d64	android_lookupEventTag	96	part001.c	
+00124dc4	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0012519c	endOfTag	100	part001.c	_.-@,
+00125200	~MapString	64	part001.c	
+00125240	MapString	92	part001.c	
+0012529c	MapString	112	part001.c	
+0012530c	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+001257ac	clear	84	part001.c	
+00125800	__deallocate_node	80	part001.c	
+00125850	clear	84	part001.c	
+001258a4	__deallocate_node	80	part001.c	
+001258f4	clear	84	part001.c	
+00125948	__deallocate_node	60	part001.c	
+00125984	~__hash_table	60	part001.c	
+001259c0	~__hash_table	60	part001.c	
+001259fc	~__hash_table	60	part001.c	
+00125a38	find<unsigned_int>	180	part001.c	
+00125aec	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+00125d18	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+00125d88	rehash	228	part001.c	
+00125e6c	__rehash	368	part001.c	
+00125fdc	find<std::pair<MapString,MapString>>	336	part001.c	
+0012612c	operator()	536	part001.c	
+00126344	__hash_len_0_to_16	260	part001.c	
+00126448	__hash_len_17_to_32	184	part001.c	
+00126500	__hash_len_33_to_64	192	part001.c	
+001265c0	operator==	112	part001.c	
+00126630	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+001268c0	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+00126930	rehash	228	part001.c	
+00126a14	__rehash	480	part001.c	
+00126bf4	find<MapString>	308	part001.c	
+00126d28	remove	308	part001.c	
+00126e5c	reset	68	part001.c	
+00126ea0	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+00127138	rehash	228	part001.c	
+0012721c	__rehash	440	part001.c	
+001273d4	find<unsigned_int>	180	part001.c	
+00127488	find<std::pair<MapString,MapString>>	336	part001.c	
+001275d8	find<MapString>	308	part001.c	
+0012770c	__android_log_is_loggable_len	64	part001.c	
+0012774c	__android_log_level	1040	part001.c	persist.log.tag.
+00127b5c	__android_log_is_loggable	108	part001.c	
+00127bc8	__android_log_is_debuggable	232	part001.c	ro.debuggable
+00127cb0	refresh_cache	224	part001.c	
+00127d90	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+00127e90	evaluate_persist_ro	24	part001.c	
+00127ea8	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+00127f9c	evaluate_security	44	part001.c	
+00127fc8	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+001281a8	refresh_cache_property	88	part001.c	
+00128200	check_flag	132	part001.c	
+00128284	__android_logger_valid_buffer_size	200	part001.c	
+0012834c	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+001285fc	evaluate_property_get_size	56	part001.c	
+00128634	property_get_size_from_cache	132	part001.c	
+001286b8	android_log_id_to_name	36	part001.c	
+001286dc	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0012877c	pmsgAvailable	60	part001.c	/dev/pmsg0
+001287b8	pmsgVersion	8	part001.c	
+001287c0	pmsgClose	32	part001.c	
+001287e0	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00128c00	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00128c60	__android_log_pmsg_file_read	1968	part001.c	0123456789
+00129410	get_best_effective_uid	444	part001.c	
+001295cc	pmsgAvailable	108	part001.c	/dev/pmsg0
+00129638	pmsgOpen	140	part001.c	/dev/pmsg0
+001296c4	pmsgClose	40	part001.c	
+001296ec	pmsgWrite	520	part001.c	
+001298f4	__android_log_pmsg_file_write	704	part001.c	
+00129bb4	logdAvailable	100	part001.c	/dev/socket/logdw
+00129c18	logdVersion	60	part001.c	
+00129c54	logdClose	36	part001.c	
+00129c78	logdRead	364	part001.c	
+00129de4	logdPoll	156	part001.c	
+00129e80	logdClear	96	part001.c	clear %d
+00129ee0	logdSetSize	132	part001.c	setLogSize %d %zu
+00129f64	logdGetSize	120	part001.c	getLogSize %d
+00129fdc	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+0012a054	logdGetPrune	16	part001.c	getPruneList
+0012a064	logdSetPrune	204	part001.c	setPruneList 
+0012a130	logdGetStats	256	part001.c	getStatistics |  pid=%u
+0012a230	__send_log_msg	20	part001.c	
+0012a244	send_log_msg	536	part001.c	
+0012a45c	socket_local_client	272	part001.c	/dev/socket/
+0012a56c	check_log_success	68	part001.c	success
+0012a5b0	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+0012a990	caught_signal	4	part001.c	
+0012a994	logdAvailable	108	part001.c	/dev/socket/logdw
+0012aa00	logdOpen	376	part001.c	/dev/socket/logdw
+0012ab78	logdClose	40	part001.c	
+0012aba0	logdWrite	948	part001.c	liblog
+0012af54	getInterfaceDescriptor	12	part001.c	
+0012af60	asInterface	196	part001.c	
+0012b024	operator=	116	part001.c	
+0012b098	BpCdxService	144	part001.c	
+0012b128	operator=	116	part001.c	
+0012b19c	~unique_ptr	32	part001.c	
+0012b1bc	setDefaultImpl	80	part001.c	
+0012b20c	getDefaultImpl	12	part001.c	
+0012b218	ICdxService	60	part001.c	
+0012b254	~ICdxService	8	part001.c	
+0012b25c	~ICdxService	4	part001.c	
+0012b260	~ICdxService	4	part001.c	
+0012b264	~ICdxService	4	part001.c	
+0012b268	~ICdxService	4	part001.c	
+0012b26c	onAsBinder	8	part001.c	
+0012b274	setupSource	8	part001.c	
+0012b27c	setupSink	8	part001.c	
+0012b284	abort	8	part001.c	
+0012b28c	close	8	part001.c	
+0012b294	hasNewData	8	part001.c	
+0012b29c	requestData	8	part001.c	
+0012b2a4	BpCdxService	144	part001.c	
+0012b334	setupSource	536	part001.c	
+0012b54c	setupSink	564	part001.c	
+0012b780	abort	360	part001.c	
+0012b8e8	close	324	part001.c	
+0012ba2c	hasNewData	324	part001.c	
+0012bb70	requestData	360	part001.c	
+0012bcd8	onTransact	952	part001.c	
+0012c090	readStrongBinder<oculus::internal::cdx::ICdxListener>	192	part001.c	
+0012c150	onTransact	8	part001.c	
+0012c158	~ICdxServiceDefault	48	part001.c	
+0012c188	~ICdxServiceDefault	56	part001.c	
+0012c1c0	~ICdxServiceDefault	60	part001.c	
+0012c1fc	~ICdxServiceDefault	68	part001.c	
+0012c240	onAsBinder	8	part001.c	
+0012c248	~BpCdxService	64	part001.c	
+0012c288	~BpCdxService	36	part001.c	
+0012c2ac	~BpCdxService	8	part001.c	
+0012c2b4	~BpCdxService	40	part001.c	
+0012c2dc	~BpCdxService	16	part001.c	
+0012c2ec	~BpCdxService	48	part001.c	
+0012c31c	operator=	100	part001.c	
+0012c380	_GLOBAL__sub_I_ICdxService.cpp	100	part001.c	
+0012c3e4	getInterfaceDescriptor	12	part001.c	
+0012c3f0	asInterface	196	part001.c	
+0012c4b4	operator=	116	part001.c	
+0012c528	BpCdxListener	144	part001.c	
+0012c5b8	operator=	116	part001.c	
+0012c62c	setDefaultImpl	80	part001.c	
+0012c67c	getDefaultImpl	12	part001.c	
+0012c688	ICdxListener	60	part001.c	
+0012c6c4	~ICdxListener	8	part001.c	
+0012c6cc	~ICdxListener	4	part001.c	
+0012c6d0	~ICdxListener	4	part001.c	
+0012c6d4	~ICdxListener	4	part001.c	
+0012c6d8	~ICdxListener	4	part001.c	
+0012c6dc	onAsBinder	8	part001.c	
+0012c6e4	onStartedSrc	8	part001.c	
+0012c6ec	onTypeSrc	8	part001.c	
+0012c6f4	onSizeSrc	8	part001.c	
+0012c6fc	onFdChanged	8	part001.c	
+0012c704	onFdSrc	8	part001.c	
+0012c70c	onStreamSrc	8	part001.c	
+0012c714	onEndedSrc	8	part001.c	
+0012c71c	onStartedSink	8	part001.c	
+0012c724	onStreamSink	8	part001.c	
+0012c72c	onFdSink	8	part001.c	
+0012c734	onEndedSink	8	part001.c	
+0012c73c	BpCdxListener	144	part001.c	
+0012c7cc	onStartedSrc	360	part001.c	
+0012c934	onTypeSrc	360	part001.c	
+0012ca9c	onSizeSrc	360	part001.c	
+0012cc04	onFdChanged	432	part001.c	
+0012cdb4	onFdSrc	360	part001.c	
+0012cf1c	onStreamSrc	360	part001.c	
+0012d084	onEndedSrc	296	part001.c	
+0012d1ac	onStartedSink	424	part001.c	
+0012d354	onStreamSink	424	part001.c	
+0012d4fc	onFdSink	424	part001.c	
+0012d6a4	onEndedSink	360	part001.c	
+0012d80c	onTransact	1284	part001.c	
+0012dd10	onTransact	8	part001.c	
+0012dd18	~ICdxListenerDefault	48	part001.c	
+0012dd48	~ICdxListenerDefault	56	part001.c	
+0012dd80	~ICdxListenerDefault	60	part001.c	
+0012ddbc	~ICdxListenerDefault	68	part001.c	
+0012de00	~BpCdxListener	64	part001.c	
+0012de40	~BpCdxListener	36	part001.c	
+0012de64	~BpCdxListener	8	part001.c	
+0012de6c	~BpCdxListener	40	part001.c	
+0012de94	~BpCdxListener	16	part001.c	
+0012dea4	~BpCdxListener	48	part001.c	
+0012ded4	onAsBinder	8	part001.c	
+0012dedc	getInterfaceDescriptor	12	part001.c	
+0012dee8	queryLocalInterface	156	part001.c	oculus.internal.cdx.ICdxListener
+0012df84	queryLocalInterface	156	part001.c	oculus.internal.cdx.ICdxListener
+0012e020	_GLOBAL__sub_I_ICdxListener.cpp	100	part001.c	
+0012e090	FUN_0012e090	20	part001.c	

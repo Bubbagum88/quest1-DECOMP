@@ -1,0 +1,71 @@
+address	name	size	chunk	strings_referenced
+00104e24	__on_dlclose	12	part001.c	
+00104e30	__emutls_unregister_key	4	part001.c	
+00104e38	TelemetrySettingsManager	316	part001.c	telemetry_service_settings
+00104f74	syncSettings	620	part001.c	PreferencesService | managed_device | local_account_mode_enabled_v1 | meta_account_checkpointed | current_user | telemetry_state
+001051e0	~shared_ptr	88	part001.c	
+00105238	getAndSetTelemetryEnabled	100	part001.c	telemetry_state
+0010529c	getAndSetTelemetryDeviceId	172	part001.c	device_ent_id
+00105348	getAndSetMarauderDeviceId	640	part001.c	marauder_device_id | telemetry_marauder_device_id | telemetry | Failed to cache generated marauder ID to kvstore
+001055c8	getAndSetTelemetryManagedMode	64	part001.c	managed_device
+00105608	getAndSetTelemetryLocalAccountModeEnabled	68	part001.c	local_account_mode_enabled_v1
+0010564c	getAndSetAccountCheckpointed	68	part001.c	meta_account_checkpointed
+00105690	getAndSetCurrentUser	64	part001.c	current_user
+001056d0	isServiceRunning	260	part001.c	
+001057d4	~sp	32	part001.c	
+001057f4	onSettingChange	348	part001.c	telemetry_state | device_ent_id | marauder_device_id | managed_device | local_account_mode_enabled_v1 | meta_account_checkpointed | current_user
+00105950	~TelemetrySettingsManager	236	part001.c	telemetry_state | meta_account_checkpointed | current_user
+00105a3c	~TelemetrySettingsManager	8	part001.c	
+00105a44	~TelemetrySettingsManager	36	part001.c	
+00105a68	~TelemetrySettingsManager	40	part001.c	
+00105a90	isTelemetryEnabled	56	part001.c	
+00105ac8	isTelemetryEnabled	60	part001.c	
+00105b04	getTelemetryDeviceId	124	part001.c	
+00105b80	getTelemetryDeviceId	8	part001.c	
+00105b88	getMarauderDeviceId	124	part001.c	
+00105c04	getMarauderDeviceId	8	part001.c	
+00105c0c	getStringFromSettingsManager	152	part001.c	
+00105ca4	emplace<std::string&,void>	84	part001.c	
+00105cf8	string<decltype(nullptr)>	152	part001.c	
+00105d90	generateMarauderId	100	part001.c	
+00105df4	getTelemetryLocalAccountModeEnabled	56	part001.c	
+00105e2c	getTelemetryLocalAccountModeEnabled	60	part001.c	
+00105e68	getTelemetryManagedMode	52	part001.c	
+00105e9c	getTelemetryManagedMode	56	part001.c	
+00105ed4	setTelemetryLogLevel	164	part001.c	loglevel
+00105f78	setTelemetryLogLevel	8	part001.c	
+00105f80	getTelemetryLogLevel	216	part001.c	loglevel
+00106058	getTelemetryLogLevel	8	part001.c	
+00106060	getTelemetryClockAdjusted	220	part001.c	clockadjusted
+0010613c	getTelemetryClockAdjusted	8	part001.c	
+00106144	setTelemetryClockAdjusted	164	part001.c	clockadjusted
+001061e8	setTelemetryClockAdjusted	12	part001.c	
+001061f4	getTelemetryAdjustedCacheTime	220	part001.c	adjustedcachetime
+001062d0	getTelemetryAdjustedCacheTime	8	part001.c	
+001062d8	setTelemetryAdjustedCacheTime	164	part001.c	adjustedcachetime
+0010637c	setTelemetryAdjustedCacheTime	12	part001.c	
+00106388	getTelemetryTimeDistance	216	part001.c	timedistance
+00106460	getTelemetryTimeDistance	8	part001.c	
+00106468	setTelemetryTimeDistance	164	part001.c	timedistance
+0010650c	setTelemetryTimeDistance	8	part001.c	
+00106514	getAccountCheckpointed	56	part001.c	
+0010654c	getAccountCheckpointed	60	part001.c	
+00106588	getCurrentUser	52	part001.c	
+001065bc	getCurrentUser	56	part001.c	
+001065f4	toShared<OSSDK::Settings::v3::ISettingsManager>	116	part001.c	
+00106668	create	96	part001.c	
+001066c8	init	112	part001.c	
+00106738	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createSettingsManager
+001067e4	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+001068c4	destroy	56	part001.c	
+001068fc	init	112	part001.c	
+0010696c	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroySettingsManager
+00106a18	ISettingsManager*)	4	part001.c	
+00106a1c	~__shared_ptr_pointer	36	part001.c	
+00106a40	__on_zero_shared	12	part001.c	
+00106a4c	__on_zero_shared_weak	4	part001.c	
+00106a50	__throw_bad_optional_access	12	part001.c	
+00106a5c	~shared_ptr	88	part001.c	
+00106ab4	reset	60	part001.c	
+00106af0	~KeyValueDispatch	48	part001.c	
+00106b20	FUN_00106b20	20	part001.c	
