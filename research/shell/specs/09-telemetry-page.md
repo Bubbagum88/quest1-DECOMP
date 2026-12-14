@@ -16,7 +16,7 @@ Nothing was tried on a headset.
 
 ## Purpose
 
-the maintainer's goal is to replace Meta's telemetry. The first step is to let the
+The maintainer's goal is to replace Meta's telemetry. The first step is to let the
 user see it: what is installed and running, what Meta's own switches are
 set to, and where the data goes. Meta's own "Data and analytics" page
 shows one consent switch and logs the visit.

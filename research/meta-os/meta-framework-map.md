@@ -98,7 +98,7 @@ Meta's `libosutils`.
   platform-res asset path, the Vr2dDisplayResolver binding, the VR-dialog
   paths and the `standalone_vr` behaviour switches. Each is small, but
   there are 76+ files and the exact behaviour has to be read out of the
-  decompiled code. Not started; research only (the maintainer, 2026-11-20).
+  decompiled code. Not started; research only (maintainer, 2026-11-20).
 - **Route 3 (open VR stack):** the list above is the checklist of what
   Android has to do differently on a VR headset: VR versus 2D activities,
   2D apps on virtual displays, a VR home instead of a launcher, system

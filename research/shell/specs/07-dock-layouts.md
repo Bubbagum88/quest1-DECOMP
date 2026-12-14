@@ -1,6 +1,6 @@
 # 07: Customizable dock and dock layouts
 
-Written 2026-11-30. the maintainer asked (2026-11-30) for customizable docks and
+Written 2026-11-30. The maintainer asked (2026-11-30) for customizable docks and
 different dock layouts. Meta's dock has no layout options, so this is our
 own design, not a copy of Meta's behaviour. Nothing was tried on a headset.
 
