@@ -8,7 +8,7 @@ this repo. The code is Meta's and Qualcomm's; our own write-ups are the specs
 in [research/meta-os/specs/](../research/meta-os/specs/).
 
 Guardian's native library is already in `meta-apps/com.oculus.guardian/native/`.
-The tracking engine is covered by `research/tracking/`.
+The tracking engine's write-ups are in `research/tracking/` ([binary-survey.md](../research/tracking/binary-survey.md)).
 
 | Folder | Library | What | Functions | Spec |
 |---|---|---|---|---|
@@ -24,3 +24,5 @@ The tracking engine is covered by `research/tracking/`.
 | [`libossdk.oculus/`](libossdk.oculus/README.txt) | `/system/lib64/libossdk.oculus.so` | compositor surface manager | 161 (subset) | [spec](../research/meta-os/specs/display-cac-and-compositor-surface.md) |
 | [`libsurfaceflinger/`](libsurfaceflinger/README.txt) | `/system/lib64/libsurfaceflinger.so` | Meta OvrState/mura patches | 12 (subset) | [spec](../research/meta-os/specs/display-cac-and-compositor-surface.md) |
 | [`libgui/`](libgui/README.txt) | `/system/lib64/libgui.so` | Meta OvrState/mura patches | 8 (subset) | [spec](../research/meta-os/specs/display-cac-and-compositor-surface.md) |
+| [`libtrackingengines/`](libtrackingengines/README.txt) | `/system/lib64/libtrackingengines.so` | head (VIO + mapping), controller, hand and object tracking, loaded by `trackingservice`; plus module labels and recovered vtables | 37,756 (all) | [survey](../research/tracking/binary-survey.md) |
+| [`libhexagon/`](libhexagon/README.txt) | `/system/lib64/libhexagon.so` | FastRPC stubs for the tracking image kernels and networks on the aDSP | 164 (all) | [survey](../research/tracking/binary-survey.md) |
