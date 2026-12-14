@@ -4,21 +4,22 @@ local.properties
 *.apk
 work/
 
-# Decompiled Meta/Qualcomm code: kept in this folder on the maintainer's disk,
-# never pushed. Indexes (functions-index.tsv, README.txt), maps, specs, the
-# tracker and tools stay tracked.
-decomp-local/
-meta-apps/*/decompiled/
-meta-apps/*/decompiled-badcode/
-meta-apps/*/native/**/*.c
-meta-apps/*/native/guardian/index.txt
-meta-native/**/*.c
-research/**/*.c
-# Meta binaries
+# Meta binaries (folders named after a binary, like meta-native/lib64_libvrapi.so/, stay tracked)
 *.so
+!*.so/
 *.jar
 *.dex
 *.odex
 *.vdex
 *.oat
 *.img
+# Creative assets (logos, art, audio, scene packages) stay out
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ktx
+*.ogg
+*.wav
+*.mp3
+*.zip
