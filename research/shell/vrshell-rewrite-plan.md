@@ -176,7 +176,7 @@ well-known panels' bind. Unknowns: whether the runtime also checks
 Meta's signature (`isFirstPartyApp`), and whether the permission
 `BIND_VR2D_DISPLAY_RESOLVER_SERVICE` is signature-only. **If it fails there
 is no home**: test only with adb on, and the undo (remove the module over
-adb) is tested first. the maintainer gets a warning before every VrShell restart or
+adb) is tested first. The maintainer gets a warning before every VrShell restart or
 reboot.
 
 ## Blunt: what isn't feasible before LineageOS/Monado

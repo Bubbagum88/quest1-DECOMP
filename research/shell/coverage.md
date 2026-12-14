@@ -126,7 +126,7 @@ dump services, device-config and assistant receivers.
    OpenXR extensions a non-Meta app gets decides how the overlay and home
    rows are specced.
 3. **This repository is public** and holds about 31,800 decompiled Meta
-   files. Specs are our own words; the decompile is the risk. the maintainer decides
+   files. Specs are our own words; the decompile is the risk. The maintainer decides
    the visibility.
 
 ## Order of work

@@ -9,7 +9,7 @@ Sources: the stock firmware 49845030443200410 (`system.img` read with
 with `readelf`, `strings` and the HIDL symbol tables. Only names, paths and
 behaviour are written here: no Meta code or binaries are in this repo.
 The headset itself was **not** reachable this time (the session's shell could
-not reach <lan-ip>), so nothing here was checked on a running device.
+not reach the headset), so nothing here was checked on a running device.
 
 Each claim is marked **[read]** (seen directly in a file) or **[inferred]**
 (deduced from names, or general knowledge of the hardware).

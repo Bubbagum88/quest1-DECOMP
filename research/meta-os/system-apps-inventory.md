@@ -179,7 +179,7 @@ Enabled column: from the 11-09 dump (`0` = default/enabled, `1` = enabled,
 | `com.oculus.store` | Meta store. Read. | Account | Optional; Quest Shell's "Meta's Library" button covers it |
 | `com.oculus.socialplatform` | Social (profile, friends, parties). | **Must stay at the stock v155**: v295 was a crash loop (project memory). | Keep; no social in ours |
 | `com.oculus.presence`, `com.oculus.userserver2`, `com.oculus.identitymanagement.service`, `com.oculus.deviceauthserver`, `com.oculus.gatekeeperservice`, `com.oculus.integrity`, `com.oculus.appsafety`, `com.oculus.websafety`, `com.meta.AccountsCenter.pwa` | Account, sign-in, presence, safety checks. Inferred (names); UserServer2/DeviceAuthServer in stack note. | Unknown which ones SystemUX needs to start. | Keep until tested one by one (**Root** to disable, warn before each reboot) |
-| `com.oculus.companion.server` | Phone app link. Inferred. | the maintainer does not use the phone app. | Candidate to disable, test first |
+| `com.oculus.companion.server` | Phone app link. Inferred. | The maintainer does not use the phone app. | Candidate to disable, test first |
 | `com.oculus.assistant` | Voice assistant. Inferred; SystemUX has an `:Assistant` process too (read). | | Candidate to disable, test first |
 | `com.oculus.statscollector`, `com.oculus.qplservice`, `com.oculus.bugreportservice`, `com.oculus.backuptransportservice` | Telemetry, performance logs, bug reports, cloud backup. Inferred. | Unknown. | **Root** to disable, test first; our own Telemetry page reports state |
 | `com.oculus.preloader` | Inferred: preloads apps/content. | | Candidate to disable, test first |

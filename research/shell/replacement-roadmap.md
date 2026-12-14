@@ -86,7 +86,7 @@ route is not known yet, read or test first; **Lineage** = waits for our OS.
 | **Status LED**: colour, effect, brightness, speed, charging colour | `questled` (QE fix 09) | Root | **now**: built (Quest Shell 0.7), untested on headset |
 | LED for notifications, battery low, app running | same tool, driven by Quest Shell's own events | Root | **now** |
 | Charging sound, UI sounds on/off | QE fix (charging sound, listed for fixes/09+) | Root | **research** |
-| **Boot logo** picker inside Settings | the maintainer (2026-11-30): a baked-in boot logo setting waits for LineageOS. The random-logo Magisk overlay already works and stays as it is. The first Meta logo is in the signed XBL and cannot be changed; XBL is never flashed. | Lineage | **LineageOS phase** |
+| **Boot logo** picker inside Settings | The maintainer (2026-11-30): a baked-in boot logo setting waits for LineageOS. The random-logo Magisk overlay already works and stays as it is. The first Meta logo is in the signed XBL and cannot be changed; XBL is never flashed. | Lineage | **LineageOS phase** |
 | Boot animation (`vr_bootanimation`) | Replace on our OS | Lineage | **LineageOS phase** |
 | Start an app at boot, Wi-Fi adb at boot | Boot receiver; `persist.adb.tcp.port` | App / Root | **now** (Wi-Fi adb done) |
 

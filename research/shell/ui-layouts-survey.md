@@ -1,6 +1,6 @@
 # Headset home UIs: a survey, and a layout switch for Quest Shell
 
-Started 2026-11-30. the maintainer asked whether Quest Shell could one day offer the
+Started 2026-11-30. The maintainer asked whether Quest Shell could one day offer the
 newer Quest 3 UI, or other headsets' UIs, as a setting you pick by
 preference. The wider goal: make Quest Shell an open-source alternative to
 Meta's home apps that FreeXR people want to work on.
