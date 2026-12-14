@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="Shell spec progress treemap">
 <rect width="900" height="520" rx="8" fill="#0f172a"/>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
-<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 95% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 93% · 28.5 of 30 parts · 45 specs</tspan></text>
+<text x="14" y="22" font-size="15" font-weight="600" fill="#e2e8f0">Quest 1 shell specs: 98% <tspan fill="#94a3b8" font-weight="400">· SystemUX 97% · VrShell 100% · 29.5 of 30 parts · 49 specs</tspan></text>
 <rect x="10" y="32" width="880" height="4" rx="2" fill="#1e293b"/>
-<rect x="10" y="32" width="836.0" height="4" rx="2" fill="#0d9488"/>
+<rect x="10" y="32" width="865.3" height="4" rx="2" fill="#0d9488"/>
 <rect x="10.0" y="44" width="435.0" height="440" rx="4" fill="#1e293b"/>
 <text x="16.0" y="57" font-size="11" font-weight="600" fill="#e2e8f0">SystemUX · 15 panels, sized by Java files</text>
 <clipPath id="c1"><rect x="12.0" y="62.0" width="183.9" height="303.9"/></clipPath>
@@ -76,9 +76,9 @@
 <text x="462.0" y="182.0" font-size="11" fill="#fff" clip-path="url(#c17)">Notifications an…</text>
 <text x="462.0" y="196.0" font-size="10" fill="#ffffffb3" clip-path="url(#c17)">1</text>
 <clipPath id="c18"><rect x="457.0" y="272.0" width="114.9" height="105.0"/></clipPath>
-<rect x="458.0" y="273.0" width="112.9" height="103.0" rx="3" fill="#d97706"><title>Panel socket wire protocol: 0.5</title></rect>
+<rect x="458.0" y="273.0" width="112.9" height="103.0" rx="3" fill="#0d9488"><title>Panel socket wire protocol: 1</title></rect>
 <text x="462.0" y="287.0" font-size="11" fill="#fff" clip-path="url(#c18)">Panel socket wir…</text>
-<text x="462.0" y="301.0" font-size="10" fill="#ffffffb3" clip-path="url(#c18)">0.5</text>
+<text x="462.0" y="301.0" font-size="10" fill="#ffffffb3" clip-path="url(#c18)">1</text>
 <clipPath id="c19"><rect x="457.0" y="377.0" width="114.9" height="105.0"/></clipPath>
 <rect x="458.0" y="378.0" width="112.9" height="103.0" rx="3" fill="#0d9488"><title>Bar and well-known panels table: 1</title></rect>
 <text x="462.0" y="392.0" font-size="11" fill="#fff" clip-path="url(#c19)">Bar and well-kno…</text>
@@ -92,9 +92,9 @@
 <text x="682.3" y="77.0" font-size="11" fill="#fff" clip-path="url(#c21)">Home process a…</text>
 <text x="682.3" y="91.0" font-size="10" fill="#ffffffb3" clip-path="url(#c21)">1</text>
 <clipPath id="c22"><rect x="782.6" y="62.0" width="105.4" height="114.5"/></clipPath>
-<rect x="783.6" y="63.0" width="103.4" height="112.5" rx="3" fill="#d97706"><title>Panel placement and compositor layers: 0.5</title></rect>
+<rect x="783.6" y="63.0" width="103.4" height="112.5" rx="3" fill="#0d9488"><title>Panel placement and compositor layers: 1</title></rect>
 <text x="787.6" y="77.0" font-size="11" fill="#fff" clip-path="url(#c22)">Panel placemen…</text>
-<text x="787.6" y="91.0" font-size="10" fill="#ffffffb3" clip-path="url(#c22)">0.5</text>
+<text x="787.6" y="91.0" font-size="10" fill="#ffffffb3" clip-path="url(#c22)">1</text>
 <clipPath id="c23"><rect x="571.9" y="176.5" width="118.5" height="101.8"/></clipPath>
 <rect x="572.9" y="177.5" width="116.5" height="99.8" rx="3" fill="#0d9488"><title>Input: pointer, controllers, hands: 1</title></rect>
 <text x="576.9" y="191.5" font-size="11" fill="#fff" clip-path="url(#c23)">Input: pointer, …</text>
