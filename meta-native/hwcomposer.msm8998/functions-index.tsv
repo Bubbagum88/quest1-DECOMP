@@ -1,0 +1,644 @@
+address	name	size	chunk	strings_referenced
+0012d50c	__on_dlclose	12	part001.c	
+0012d518	__emutls_unregister_key	4	part001.c	
+0012d520	std::string::string<decltype(nullptr)>	152	part001.c	
+0012d5b8	sdm::HWCUEvent::~HWCUEvent	40	part001.c	
+0012d5e0	__cxx_global_array_dtor	72	part001.c	
+0012d628	_GLOBAL__sub_I_hwc_session.cpp	656	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0012d8b8	sdm::HWCUEvent::UEventThread	380	part001.c	HWC_UeventThread | HWCSession::%s: UEvent dropped. No uevent listener. | UEventThread | HWCSession::%s: Failed to init uevent with err %d
+0012da34	sdm::HWCUEvent::HWCUEvent	240	part001.c	thread constructor failed
+0012db24	sdm::HWCUEvent::Register	100	part001.c	HWCSession::%s: Set uevent listener = %p | Register
+0012db88	sdm::HWCSession::HWCSession	600	part001.c	
+0012dde0	sdm::HWCSession::Close	40	part001.c	
+0012de08	sdm::HWCSession::GetCapabilities	276	part001.c	vendor.display.disable_skip_validate
+0012df1c	sdm::HWCSession::GetFunction	740	part001.c	HWCSession::%s: Unknown/Unimplemented function descriptor: %d (%s) | GetFunction
+0012e200	sdm::HWCSession::HWCSession	352	part001.c	
+0012e360	sdm::HWCSession::Init	988	part001.c	display.qservice | %s::%s: Buffer allocaor initialization failed. Error = %d | HWCSession | %s::%s: Failed to acquire %s | %s::%s: Display core initialization failed. Error = %d | HWCSession::%s: Primary display type not recognized. Error = %d | HWCSession::%s: Failed to load HWCColorManager.
+0012e73c	sdm::HWCSession::CreateExternalDisplay	224	part001.c	
+0012e81c	sdm::HWCSession::CreateNullDisplay	28	part001.c	
+0012e838	sdm::HWCSession::Deinit	232	part001.c	Display core de-initialization failed. Error = %d
+0012e920	sdm::HWCSession::Open	172	part001.c	composer | %s::%s: Invalid parameters. | HWCSession
+0012e9cc	sdm::HWCSession::AcceptDisplayChanges	12	part001.c	
+0012e9d8	sdm::HWCSession::CallDisplayFunction<>	164	part001.c	
+0012ea7c	sdm::HWCSession::CreateLayer	28	part001.c	
+0012ea98	sdm::HWCSession::CallDisplayFunction<unsigned_long>	172	part001.c	
+0012eb44	sdm::HWCSession::CreateVirtualDisplay	424	part001.c	NoResources | Unsupported | HWCSession::%s: Failed to create virtual display: %s | CreateVirtualDisplay | HWCSession::%s: Created virtual display id:% lu with res: %dx%d
+0012ecec	sdm::HWCSession::CreateVirtualDisplayObject	80	part001.c	
+0012ed3c	sdm::HWCSession::DestroyLayer	16	part001.c	
+0012ed4c	sdm::HWCSession::DestroyVirtualDisplay	156	part001.c	HWCSession::%s: Destroying virtual display id:%lu | DestroyVirtualDisplay
+0012ede8	sdm::HWCSession::Dump	324	part001.c	
+0012ef2c	sdm::HWCSession::PresentDisplay	524	part001.c	HWCSession | PresentDisplay | HWCSession::%s: Process pending external display connection
+0012f138	android::Singleton<qdutils::CalcFps>::getInstance	88	part001.c	
+0012f190	sdm::HWCSession::ConnectDisplay	260	part001.c	HWCSession::%s: Display = %d | ConnectDisplay | HWCSession::%s: Invalid display type
+0012f294	sdm::HWCSession::HotPlug	128	part001.c	
+0012f314	sdm::HWCSession::RegisterCallback	388	part001.c	Unknown | HWCSession::%s: %s callback: %s | RegisterCallback | Registering
+0012f498	sdm::HWCSession::SetColorMode	32	part001.c	
+0012f4b8	sdm::HWCSession::CallDisplayFunction<unsigned_int>	172	part001.c	
+0012f564	sdm::HWCSession::SetColorTransform	40	part001.c	
+0012f58c	sdm::HWCSession::CallDisplayFunction<unsigned_long,unsigned_int>	188	part001.c	
+0012f648	sdm::HWCSession::SetOutputBuffer	136	part001.c	
+0012f6d0	sdm::HWCSession::SetPowerMode	16	part001.c	
+0012f6e0	sdm::HWCSession::ValidateDisplay	440	part001.c	HWCSession | ValidateDisplay | HWCSession::%s: panel is in bad state, resetting the panel
+0012f898	sdm::HWCSession::ResetPanel	344	part001.c	HWCSession::%s: Powering off primary | ResetPanel | HWCSession::%s: power-off on primary failed with error = %d | HWCSession::%s: Restoring power mode on primary | HWCSession::%s: Setting power mode = %d on primary failed with error = %d | HWCSession::%s: enabling vsync failed for primary with error = %d
+0012f9f0	sdm::HWCSession::Refresh	68	part001.c	
+0012fa34	sdm::GetActiveConfig	16	part001.c	
+0012fa44	sdm::GetChangedCompositionTypes	36	part001.c	
+0012fa68	sdm::GetClientTargetSupport	28	part001.c	
+0012fa84	sdm::GetColorModes	20	part001.c	
+0012fa98	sdm::GetDisplayAttribute	24	part001.c	
+0012fab0	sdm::GetDisplayConfigs	20	part001.c	
+0012fac4	sdm::GetDisplayName	20	part001.c	
+0012fad8	sdm::GetDisplayRequests	28	part001.c	
+0012faf4	sdm::GetDisplayType	16	part001.c	
+0012fb04	sdm::GetHdrCapabilities	60	part001.c	
+0012fb40	sdm::GetDozeSupport	24	part001.c	
+0012fb58	sdm::GetMaxVirtualDisplayCount	96	part001.c	vendor.display.support_writeback
+0012fbb8	sdm::GetReleaseFences	24	part001.c	
+0012fbd0	sdm::SetActiveConfig	16	part001.c	
+0012fbe0	sdm::SetClientTarget	60	part001.c	
+0012fc1c	sdm::SetCursorPosition	256	part001.c	
+0012fd1c	sdm::SetLayerBlendMode	252	part001.c	
+0012fe18	sdm::SetLayerBuffer	252	part001.c	
+0012ff14	sdm::SetLayerColor	236	part001.c	
+00130000	sdm::SetLayerCompositionType	236	part001.c	
+001300ec	sdm::SetLayerDataspace	236	part001.c	
+001301d8	sdm::SetLayerDisplayFrame	252	part001.c	
+001302d4	sdm::SetLayerPlaneAlpha	244	part001.c	
+001303c8	sdm::SetLayerSourceCrop	276	part001.c	
+001304dc	sdm::SetLayerSurfaceDamage	252	part001.c	
+001305d8	sdm::SetLayerTransform	236	part001.c	
+001306c4	sdm::SetLayerVisibleRegion	252	part001.c	
+001307c0	sdm::SetLayerZOrder	20	part001.c	
+001307d4	sdm::SetVsyncEnabled	16	part001.c	
+001307e4	sdm::SetLayerType	20	part001.c	
+001307f8	sdm::HWCSession::DisconnectDisplay	184	part001.c	HWCSession::%s: Display = %d | DisconnectDisplay | HWCSession::%s: Invalid display type
+001308b0	sdm::HWCSession::notifyCallback	1108	part001.c	HWCSession::%s: QService command = %d is not supported | notifyCallback | HWCSession::%s: QService command = %d: input_parcel and output_parcel needed. | HWCSession::%s: QService command = %d: input_parcel needed.
+00130d04	sdm::HWCSession::DynamicDebug	500	part001.c	HWCSession::%s: type = %d enable = %d | DynamicDebug
+00130ef8	sdm::HWCSession::SetFrameDumpConfig	292	part001.c	
+0013101c	sdm::HWCSession::SetMaxMixerStages	300	part001.c	
+00131148	sdm::HWCSession::SetDisplayMode	152	part001.c	
+001311e0	sdm::HWCSession::ConfigureRefreshRate	272	part001.c	HWCSession::%s: Invalid operation %d | ConfigureRefreshRate
+001312f0	sdm::HWCSession::QdcmCMDHandler	1144	part001.c	HWCSession::%s: pending action = %d | QdcmCMDHandler | HWCSession::%s: Invalid pending action = %d! | HWCSession::%s: Brightness value is Null
+00131768	sdm::HWCSession::HandleGetDisplayAttributesForConfig	304	part001.c	
+00131898	sdm::HWCSession::GetVisibleDisplayRect	240	part001.c	
+00131988	sdm::HWCSession::SetMixerResolution	296	part001.c	HWCSession::%s: Resoulution change not supported for this display %d | SetMixerResolution | HWCSession::%s: Primary display is not initialized
+00131ab0	sdm::HWCSession::SetColorModeOverride	108	part001.c	
+00131b1c	sdm::HWCSession::SetDsiClk	108	part001.c	
+00131b88	sdm::HWCSession::GetDsiClk	144	part001.c	
+00131c18	sdm::HWCSession::GetSupportedDsiClk	208	part001.c	
+00131ce8	sdm::HWCSession::getComposerStatus	8	part001.c	
+00131cf0	sdm::HWCSession::notifyCallback	8	part001.c	
+00131cf8	sdm::Locker::SequenceWaitScopeLock::SequenceWaitScopeLock	92	part001.c	
+00131d54	sdm::HWCSession::UEventHandler	416	part001.c	change@/devices/virtual/switch/hdmi | change@/devices/virtual/graphics/fb0 | HWCSession::%s: Uevent FB0 = %s | UEventHandler | PANEL_ALIVE= | HWCSession::%s: Uevent HDMI = %s | SWITCH_STATE= | HWCSession::%s: HDMI = %s | disconnected
+00131ef4	sdm::HWCSession::GetEventValue	136	part001.c	
+00131f7c	sdm::HWCSession::HotPlugHandler	932	part001.c	HWCSession::%s: Virtual display is connected, pending connection | HotPlugHandler | HWCSession::%s: Primary display is not connected. | HWCSession::%s: Display = %d | DisconnectDisplay | HWCSession::%s: Disconnect event before first commit | HWCSession::%s: External display is connected. Exit!!
+00132320	sdm::HWCSession::GetVsyncPeriod	176	part001.c	
+001323d0	sdm::DisplayNull::GetConfig	8	part001.c	
+001323d8	sdm::HWCDisplay::~HWCDisplay	4	part001.c	
+001323dc	android::hidl::base::V1_0::IBase::~IBase	8	part001.c	
+001323e4	android::hidl::base::V1_0::IBase::~IBase	40	part001.c	
+0013240c	android::hidl::base::V1_0::IBase::~IBase	20	part001.c	
+00132420	android::hidl::base::V1_0::IBase::~IBase	48	part001.c	
+00132450	android::BnInterface<qClient::IQClient>::onAsBinder	8	part001.c	
+00132458	android::BnInterface<qClient::IQClient>::getInterfaceDescriptor	4	part001.c	
+0013245c	android::BnInterface<qClient::IQClient>::queryLocalInterface	156	part001.c	
+001324f8	android::BnInterface<qClient::IQClient>::queryLocalInterface	156	part001.c	
+00132594	android::BnInterface<qClient::IQClient>::getInterfaceDescriptor	8	part001.c	
+0013259c	sdm::HWCSession::~HWCSession	152	part001.c	
+00132634	sdm::HWCSession::~HWCSession	168	part001.c	
+001326dc	sdm::HWCSession::~HWCSession	148	part001.c	
+00132770	sdm::HWCSession::~HWCSession	172	part001.c	
+0013281c	sdm::HWCSession::~HWCSession	148	part001.c	
+001328b0	sdm::HWCSession::~HWCSession	168	part001.c	
+00132958	sdm::HWCSession::~HWCSession	148	part001.c	
+001329ec	sdm::HWCSession::~HWCSession	168	part001.c	
+00132a94	sdm::HWCSession::~HWCSession	160	part001.c	
+00132b34	sdm::HWCSession::~HWCSession	176	part001.c	
+00132be4	sdm::SocketHandler::~SocketHandler	4	part001.c	
+00132be8	sdm::HWCSession::CallDisplayFunction<unsigned_int*,unsigned_long*,int*>	196	part001.c	
+00132cac	sdm::HWCSession::CallDisplayFunction<unsigned_int,unsigned_int,int,int>	212	part001.c	
+00132d80	sdm::HWCSession::CallDisplayFunction<unsigned_int*,unsigned_int*>	188	part001.c	
+00132e3c	sdm::HWCSession::CallDisplayFunction<unsigned_int,HWC2::Attribute,int*>	196	part001.c	
+00132f00	sdm::HWCSession::CallDisplayFunction<int*,unsigned_int*,unsigned_long*,int*>	212	part001.c	
+00132fd4	sdm::HWCSession::CallDisplayFunction<unsigned_int*,int*,float*,float*,float*>	216	part001.c	
+001330ac	sdm::HWCSession::CallDisplayFunction<native_handle_const*,int,int,hwc_region>	200	part001.c	
+00133174	sdm::HWCSession::CallDisplayFunction<unsigned_long,int,int>	196	part001.c	
+00133238	HWC2::to_string	44	part001.c	Unknown
+00133264	std::__fill_n_false<std::__bitset<1ul,3ul>>	184	part001.c	
+0013331c	std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(*)(sdm::HWCUEvent*),sdm::HWCUEvent*>>	84	part001.c	
+00133370	std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset	60	part001.c	
+001333ac	sdm::HWCSession::StartServices	200	part001.c	default | %s::%s: Could not register IDisplayConfig as service (%d). | HWCSession | StartServices | %s::%s: IDisplayConfig service registration completed.
+00133474	sdm::MapDisplayType	16	part001.c	
+00133484	sdm::MapExternalStatus	12	part001.c	
+00133490	sdm::HWCSession::isDisplayConnected	208	part001.c	
+00133560	std::function<void(int,bool)>::operator()	108	part001.c	
+001335cc	sdm::HWCSession::isDisplayConnected	8	part001.c	
+001335d4	sdm::HWCSession::SetSecondaryDisplayStatus	352	part001.c	HWCSession::%s: Invalid display = %d | SetSecondaryDisplayStatus | HWCSession::%s: Display = %d, Status = %d | HWCSession::%s: Not supported for this display | HWCSession::%s: Display is not connected
+00133734	sdm::HWCSession::setSecondayDisplayStatus	68	part001.c	
+00133778	sdm::HWCSession::setSecondayDisplayStatus	8	part001.c	
+00133780	sdm::HWCSession::configureDynRefeshRate	272	part001.c	HWCSession::%s: Invalid operation %d | configureDynRefeshRate
+00133890	sdm::HWCSession::configureDynRefeshRate	8	part001.c	
+00133898	sdm::HWCSession::GetConfigCount	224	part001.c	HWCSession::%s: Invalid display = %d | GetConfigCount
+00133978	sdm::HWCSession::getConfigCount	132	part001.c	
+001339fc	std::function<void(int,unsigned_int)>::operator()	100	part001.c	
+00133a60	sdm::HWCSession::getConfigCount	8	part001.c	
+00133a68	sdm::HWCSession::GetActiveConfigIndex	224	part001.c	HWCSession::%s: Invalid display = %d | GetActiveConfigIndex
+00133b48	sdm::HWCSession::getActiveConfig	132	part001.c	
+00133bcc	sdm::HWCSession::getActiveConfig	8	part001.c	
+00133bd4	sdm::HWCSession::SetActiveConfigIndex	240	part001.c	HWCSession::%s: Invalid display = %d | SetActiveConfigIndex
+00133cc4	sdm::HWCSession::setActiveConfig	60	part001.c	
+00133d00	sdm::HWCSession::setActiveConfig	64	part001.c	
+00133d40	sdm::HWCSession::getDisplayAttributes	300	part001.c	
+00133e6c	sdm::HWCSession::getDisplayAttributes	8	part001.c	
+00133e74	sdm::HWCSession::setPanelBrightness	208	part001.c	HWCSession::%s: Failed to set the panel brightness = %d. Error = %d | setPanelBrightness
+00133f44	sdm::HWCSession::setPanelBrightness	8	part001.c	
+00133f4c	sdm::HWCSession::GetPanelBrightness	188	part001.c	HWCSession::%s: Failed to get the panel brightness. Error = %d | GetPanelBrightness
+00134008	sdm::HWCSession::getPanelBrightness	120	part001.c	
+00134080	sdm::HWCSession::getPanelBrightness	124	part001.c	
+001340fc	sdm::HWCSession::MinHdcpEncryptionLevelChanged	372	part001.c	HWCSession::%s: Display %d | MinHdcpEncryptionLevelChanged | HWCSession::%s: Invalid display = %d | HWCSession::%s: Not supported for display | HWCSession::%s: Display is not connected
+00134270	sdm::HWCSession::minHdcpEncryptionLevelChanged	60	part001.c	
+001342ac	sdm::HWCSession::minHdcpEncryptionLevelChanged	64	part001.c	
+001342ec	sdm::HWCSession::refreshScreen	132	part001.c	
+00134370	sdm::HWCSession::refreshScreen	8	part001.c	
+00134378	sdm::HWCSession::ControlPartialUpdate	352	part001.c	HWCSession::%s: Invalid display = %d | HWCSession::%s: CONTROL_PARTIAL_UPDATE is not applicable for display = %d | ControlPartialUpdate | HWCSession::%s: primary display object is not instantiated
+001344d8	sdm::Locker::WaitFinite	216	part001.c	
+001345b0	sdm::HWCSession::controlPartialUpdate	64	part001.c	
+001345f0	sdm::HWCSession::controlPartialUpdate	68	part001.c	
+00134634	sdm::HWCSession::toggleScreenUpdate	212	part001.c	HWCSession::%s: Failed to toggle screen updates = %d. Error = %d | toggleScreenUpdate
+00134708	sdm::HWCSession::toggleScreenUpdate	12	part001.c	
+00134714	sdm::HWCSession::setIdleTimeout	160	part001.c	
+001347b4	sdm::HWCSession::setIdleTimeout	8	part001.c	
+001347bc	sdm::HWCSession::getHDRCapabilities	468	part001.c	HWCSession::%s: Invalid display id = %d | getHDRCapabilities | HWCSession::%s: Display = %d is not connected.
+00134990	android::hardware::hidl_vec<int>::resize	180	part001.c	hidl_vec can't hold more than 2^32 elements.
+00134a44	sdm::HWCSession::getHDRCapabilities	8	part001.c	
+00134a4c	sdm::HWCSession::setCameraLaunchStatus	228	part001.c	
+00134b30	sdm::HWCSession::setCameraLaunchStatus	8	part001.c	
+00134b38	sdm::HWCSession::DisplayBWTransactionPending	216	part001.c	HWCSession::%s: bw_transaction_release_fd is not yet signaled: err= %s | DisplayBWTransactionPending
+00134c10	sdm::HWCSession::displayBWTransactionPending	84	part001.c	
+00134c64	sdm::HWCSession::displayBWTransactionPending	88	part001.c	
+00134cbc	sdm::HWCSession::setDisplayAnimating	64	part001.c	
+00134cfc	sdm::HWCSession::CallDisplayFunction<bool>	172	part001.c	
+00134da8	sdm::HWCSession::setDisplayAnimating	64	part001.c	
+00134de8	sdm::HWCSession::setDisplayIndex	88	part001.c	HWCSession::%s: Not implemented. | setDisplayIndex
+00134e40	sdm::HWCSession::setDisplayIndex	88	part001.c	HWCSession::%s: Not implemented. | setDisplayIndex
+00134e98	sdm::HWCSession::controlIdlePowerCollapse	88	part001.c	HWCSession::%s: Not implemented. | controlIdlePowerCollapse
+00134ef0	sdm::HWCSession::controlIdlePowerCollapse	88	part001.c	HWCSession::%s: Not implemented. | controlIdlePowerCollapse
+00134f48	sdm::HWCSession::getWriteBackCapabilities	84	part001.c	HWCSession::%s: Not implemented. | getWriteBackCapabilities
+00134f9c	sdm::HWCSession::getWriteBackCapabilities	84	part001.c	HWCSession::%s: Not implemented. | getWriteBackCapabilities
+00134ff0	sdm::HWCSession::SetDisplayDppsAdROI	88	part001.c	HWCSession::%s: Not implemented. | SetDisplayDppsAdROI
+00135048	sdm::HWCSession::SetDisplayDppsAdROI	88	part001.c	HWCSession::%s: Not implemented. | SetDisplayDppsAdROI
+001350a0	sdm::HWCSession::updateVSyncSourceOnPowerModeOff	88	part001.c	HWCSession::%s: Not implemented. | updateVSyncSourceOnPowerModeOff
+001350f8	sdm::HWCSession::updateVSyncSourceOnPowerModeOff	88	part001.c	HWCSession::%s: Not implemented. | updateVSyncSourceOnPowerModeOff
+00135150	sdm::HWCSession::updateVSyncSourceOnPowerModeDoze	88	part001.c	HWCSession::%s: Not implemented. | updateVSyncSourceOnPowerModeDoze
+001351a8	sdm::HWCSession::updateVSyncSourceOnPowerModeDoze	88	part001.c	HWCSession::%s: Not implemented. | updateVSyncSourceOnPowerModeDoze
+00135200	sdm::HWCSession::setPowerMode	20	part001.c	
+00135214	sdm::HWCSession::setPowerMode	20	part001.c	
+00135228	sdm::HWCSession::isPowerModeOverrideSupported	16	part001.c	
+00135238	sdm::HWCSession::isPowerModeOverrideSupported	16	part001.c	
+00135248	sdm::HWCSession::isHDRSupported	268	part001.c	HWCSession::%s: Display = %d is not connected. | isHDRSupported
+00135354	sdm::HWCSession::isHDRSupported	8	part001.c	
+0013535c	sdm::HWCSession::isWCGSupported	12	part001.c	
+00135368	sdm::HWCSession::isWCGSupported	12	part001.c	
+00135374	sdm::HWCSession::setLayerAsMask	20	part001.c	
+00135388	sdm::HWCSession::setLayerAsMask	20	part001.c	
+0013539c	sdm::HWCSession::getDebugProperty	304	part001.c	vendor.display.
+001354cc	sdm::HWCSession::getDebugProperty	4	part001.c	
+001354d0	sdm::HWCSession::getActiveBuiltinDisplayAttributes	84	part001.c	HWCSession::%s: Not supported at present | getActiveBuiltinDisplayAttributes
+00135524	sdm::HWCSession::getActiveBuiltinDisplayAttributes	84	part001.c	HWCSession::%s: Not supported at present | getActiveBuiltinDisplayAttributes
+00135578	sdm::HWCSession::setPanelLuminanceAttributes	92	part001.c	HWCSession::%s: Not supported at present | setPanelLuminanceAttributes
+001355d4	sdm::HWCSession::setPanelLuminanceAttributes	92	part001.c	HWCSession::%s: Not supported at present | setPanelLuminanceAttributes
+00135630	sdm::HWCSession::isBuiltInDisplay	28	part001.c	
+0013564c	sdm::HWCSession::isBuiltInDisplay	28	part001.c	
+00135668	std::__throw_bad_cast	12	part001.c	
+00135674	_GLOBAL__sub_I_hwc_session_services.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00135880	sdm::HWCColorMode::HWCColorMode	44	part001.c	
+001358ac	sdm::HWCColorMode::Init	36	part001.c	
+001358d0	sdm::HWCColorMode::PopulateColorModes	3616	part001.c	HWCDisplay::%s: Color Modes supported count = %d | PopulateColorModes | identity | HWCDisplay::%s: Color Mode[%d] = %s | HWCDisplay::%s: color_gamut : %s, dynamic_range : %s, pic_quality : %s | HWCDisplay::%s: GetColorModeCount failed, use native color mode | native
+001366f0	sdm::HWCColorMode::ApplyDefaultColorMode	576	part001.c	
+00136930	sdm::HWCColorMode::DeInit	52	part001.c	
+00136964	sdm::HWCColorMode::GetColorModeCount	88	part001.c	HWCDisplay::%s: Supported color mode count = %d | GetColorModeCount
+001369bc	sdm::HWCColorMode::GetColorModes	256	part001.c	HWCDisplay::%s: Supports color mode[%d] = %d | GetColorModes
+00136abc	sdm::HWCColorMode::SetColorMode	284	part001.c	HWCDisplay::%s: Could not find mode: %d | SetColorMode | HWCDisplay::%s: failed for mode = %d | HWCDisplay::%s: Color mode %d successfully set.
+00136bd8	sdm::HWCColorMode::HandleColorModeTransform	476	part001.c	HWCDisplay::%s: Failed to set color_mode  = %d transform_hint = %d | HandleColorModeTransform | HWCDisplay::%s: Setting Color Mode = %d Transform Hint = %d Success | HWCDisplay::%s: Failed to set Color Transform Matrix
+00136db4	sdm::HWCColorMode::RestoreColorTransform	92	part001.c	HWCDisplay::%s: Failed to set Color Transform | RestoreColorTransform
+00136e10	sdm::HWCColorMode::SetColorTransform	284	part001.c	HWCDisplay | SetColorTransform | HWCDisplay::%s: failed for hint = %d
+00136f2c	sdm::HWCColorMode::PopulateTransform	1380	part001.c	
+00137490	std::vector<std::string,std::allocator<std::string>>::vector	80	part001.c	
+001374e0	sdm::HWCColorMode::Dump	776	part001.c	color modes supported:  | current mode:  | current transform: 
+001377e8	sdm::HWCDisplay::HWCDisplay	216	part001.c	
+001378c0	sdm::HWCDisplay::Init	640	part001.c	HWCDisplay::%s: Display create failed. Error = %d display_type %d event_handler %p disp_intf %p | vendor.display.hwc_disable_hdr | HWCDisplay::%s: HDR Handling disabled | vendor.debug.egl.swapinterval | vendor.display.disable_blit_comp | HWCDisplay::%s: Getting config count failed. Error = %d | HWCDisplay::%s: Display created with id: %d
+00137b40	sdm::HWCDisplay::ReadCACProperties	276	part001.c	vendor.display.cac_offset_x_scale | vendor.display.cac_offset_y_scale | vendor.display.cac_scale_red | vendor.display.cac_scale_blue
+00137c54	sdm::HWCDisplay::Deinit	356	part001.c	HWCDisplay::%s: Display destroy failed. Error = %d | Deinit
+00137db8	sdm::HWCDisplay::CreateLayer	208	part001.c	
+00137e88	sdm::HWCDisplay::GetHWCLayer	144	part001.c	HWCDisplay::%s: [%lu] GetLayer(%lu) failed: no such layer | GetHWCLayer
+00137f18	sdm::HWCDisplay::DestroyLayer	452	part001.c	HWCDisplay::%s: [%lu] destroyLayer(%lu) failed: no such layer | DestroyLayer
+001380dc	sdm::HWCDisplay::ValidateCAC	200	part001.c	
+001381a4	sdm::HWCDisplay::ValidateMura	140	part001.c	
+00138230	sdm::HWCDisplay::SplitRect	60	part001.c	
+0013826c	sdm::HWCDisplay::ConfigureLayerScalingForCAC	272	part001.c	
+0013837c	sdm::HWCDisplay::BuildLayerStack	1768	part001.c	
+00138a64	sdm::HWCDisplay::SanitizeRefreshRate	48	part001.c	
+00138a94	sdm::HWCDisplay::IsLayerUpdating	80	part001.c	
+00138ae4	sdm::HWCDisplay::MarkLayersForClientComposition	204	part001.c	HWCDisplay::%s: HWC Layers marked for GPU comp | MarkLayersForClientComposition
+00138bb0	sdm::HWCDisplay::BuildSolidFillStack	224	part001.c	
+00138c90	sdm::HWCDisplay::SetLayerType	152	part001.c	HWCDisplay::%s: [%lu] setLayerType failed to find layer | SetLayerType
+00138d28	sdm::HWCDisplay::SetLayerZOrder	424	part001.c	HWCDisplay::%s: [%lu] updateLayerZ failed to find layer | SetLayerZOrder | HWCDisplay::%s: [%lu] updateLayerZ failed to find layer on display
+00138ed0	sdm::HWCDisplay::SetVsyncEnabled	484	part001.c	Unknown | HWCDisplay::%s: Display ID: %d enabled: %s | SetVsyncEnabled | HWCDisplay::%s: Failed. enabled = %s, error = %d
+001390b4	sdm::HWCDisplay::SetPowerMode	508	part001.c	Unknown | HWCDisplay::%s: display = %d, mode = %s | SetPowerMode | HWCDisplay::%s: Set state failed. Error = %d
+001392b0	sdm::HWCDisplay::GetClientTargetSupport	228	part001.c	
+00139394	sdm::HWCDisplay::GetSDMFormat	680	part001.c	HWCDisplay::%s: Unsupported format type for UBWC %d | HWCDisplay::%s: Unsupported format type = %d | GetSDMFormat
+0013963c	sdm::HWCDisplay::GetColorModes	24	part001.c	
+00139654	sdm::HWCDisplay::GetDisplayConfigs	52	part001.c	
+00139688	sdm::HWCDisplay::GetDisplayAttribute	460	part001.c	HWCDisplay::%s: Get variable config failed | GetDisplayAttribute | Unknown | HWCDisplay::%s: Spurious attribute type = %s
+00139854	sdm::HWCDisplay::GetDisplayName	220	part001.c	Unknown
+00139930	sdm::HWCDisplay::GetDisplayType	44	part001.c	
+0013995c	sdm::HWCDisplay::GetActiveConfig	120	part001.c	
+001399d4	sdm::HWCDisplay::SetClientTarget	284	part001.c	HWCDisplay::%s: acquire_fence is zero | SetClientTarget
+00139af0	sdm::HWCDisplay::IsDummyClientTargetLayer	52	part001.c	
+00139b24	sdm::HWCDisplay::SetActiveConfig	120	part001.c	
+00139b9c	sdm::HWCDisplay::SetMixerResolution	8	part001.c	
+00139ba4	sdm::HWCDisplay::SetFrameDumpConfig	180	part001.c	HWCDisplay::%s: num_frame_dump %d, input_layer_dump_enable %d | SetFrameDumpConfig
+00139c58	sdm::HWCDisplay::GetLastPowerMode	8	part001.c	
+00139c60	sdm::HWCDisplay::VSync	60	part001.c	
+00139c9c	sdm::HWCDisplay::Refresh	8	part001.c	
+00139ca4	sdm::HWCDisplay::CECMessage	92	part001.c	HWCDisplay::%s: Qservice instance not available. | CECMessage
+00139d00	sdm::HWCDisplay::HandleEvent	160	part001.c	HWCDisplay::%s: Unknown event: %d | HandleEvent
+00139da0	sdm::HWCDisplay::PrepareLayerStack	784	part001.c	Starting | HWCDisplay::%s: SecureDisplay %s, Skip Prepare/Commit and Flush | PrepareLayerStack | HWCDisplay::%s: Prepare failed. Error = %d
+0013a0b0	sdm::HWCDisplay::MarkLayersForGPUBypass	176	part001.c	
+0013a160	sdm::HWCDisplay::AcceptDisplayChanges	372	part001.c	HWCDisplay::%s: Invalid layer: %lu | AcceptDisplayChanges
+0013a2d4	sdm::HWCDisplay::GetChangedCompositionTypes	264	part001.c	HWCDisplay::%s: Display is not validated | GetChangedCompositionTypes
+0013a3dc	sdm::HWCDisplay::GetReleaseFences	212	part001.c	
+0013a4b0	sdm::HWCDisplay::GetDisplayRequests	292	part001.c	HWCDisplay::%s: Display is not validated | GetDisplayRequests
+0013a5d4	sdm::HWCDisplay::GetHdrCapabilities	268	part001.c	HWCDisplay::%s: HDR is not supported | GetHdrCapabilities
+0013a6e0	sdm::HWCDisplay::CommitLayerStack	484	part001.c	HWCDisplay::%s: Display %d is not validated | CommitLayerStack | HWCDisplay::%s: Error handling HDR in ToneMapper | HWCDisplay::%s: Commit failed. Error = %d
+0013a8c4	sdm::HWCDisplay::CanSkipValidate	340	part001.c	HWCDisplay::%s: HDR content present with tone mapping enabled. Returning false. | HWCDisplay::%s: Framebuffer target needs validation. Returning false. | CanSkipValidate | HWCDisplay::%s: hwc_layer[%d] needs validation. Returning false. | HWCDisplay::%s: hwc_layer[%d] is GPU composed. Returning false.
+0013aa18	sdm::HWCDisplay::DumpInputBuffers	992	part001.c	HWCDisplay::%s: dump_frame_count %d dump_input_layers %d | DumpInputBuffers | invalid | %s/frame_dump_%s | /data/vendor/display | HWCDisplay::%s: Failed to create %s directory errno = %d, desc = %s | HWCDisplay::%s: Failed to change permissions on %s directory | HWCDisplay::%s: Dump layer[%d] of %d pvt_handle %x pvt_handle->base %x | %s/input_layer%d_%dx%d_%s_frame%d.raw | Successful | HWCDisplay::%s: Frame Dump %s: is %s | HWCDisplay::%s: Buffer handle is null | HWCDisplay::%s: Failed to unmap buffer, error = %d | HWCDisplay::%s: Failed to map buffer, error = %d
+0013adf8	sdm::HWCDisplay::PostCommitLayerStack	508	part001.c	
+0013aff4	sdm::HWCDisplay::SetIdleTimeoutMs	4	part001.c	
+0013aff8	sdm::HWCDisplay::SetMaxMixerStages	144	part001.c	
+0013b088	snprintf	152	part001.c	
+0013b120	sdm::HWCDisplay::GetDisplayString	40	part001.c	invalid
+0013b148	sdm::HWCDisplay::DumpOutputBuffer	672	part001.c	invalid | %s/frame_dump_%s | /data/vendor/display | HWCDisplay::%s: Failed to create %s directory errno = %d, desc = %s | DumpOutputBuffer | HWCDisplay::%s: Failed to change permissions on %s directory | %s/output_layer_%dx%d_%s_frame%d.raw | HWCDisplay::%s: Frame Dump of %s is %s | Successful | Failed | HWCDisplay::%s: sync_wait error errno = %d, desc = %s
+0013b3e8	sdm::HWCDisplay::SetFrameBufferResolution	588	part001.c	HWCDisplay::%s: Get frame buffer config failed. Error = %d | HWCDisplay::%s: Unsupported config: x_pixels=%d, y_pixels=%d | SetFrameBufferResolution | HWCDisplay::%s: Set frame buffer config failed. Error = %d | vendor.gralloc.disable_ubwc | HWCDisplay::%s: New framebuffer resolution (%dx%d)
+0013b634	sdm::HWCDisplay::GetFrameBufferResolution	132	part001.c	
+0013b6b8	sdm::HWCDisplay::GetMixerResolution	16	part001.c	
+0013b6c8	sdm::HWCDisplay::GetPanelResolution	164	part001.c	
+0013b76c	sdm::HWCDisplay::SetDisplayStatus	328	part001.c	HWCDisplay::%s: Invalid display status %d | SetDisplayStatus
+0013b8b4	sdm::HWCDisplay::SetCursorPosition	392	part001.c	HWCDisplay::%s: Cursor layer not present | SetCursorPosition | HWCDisplay::%s: Failed for x = %d y = %d, Error = %d
+0013ba3c	sdm::HWCDisplay::OnMinHdcpEncryptionLevelChange	256	part001.c	HWCDisplay::%s: Min hdcp level not changed! | OnMinHdcpEncryptionLevelChange | HWCDisplay::%s: Failed. Error = %d
+0013bb3c	sdm::HWCDisplay::ApplyScanAdjustment	4	part001.c	
+0013bb40	sdm::HWCDisplay::SetPanelBrightness	144	part001.c	
+0013bbd0	sdm::HWCDisplay::GetPanelBrightness	16	part001.c	
+0013bbe0	sdm::HWCDisplay::ToggleScreenUpdates	124	part001.c	
+0013bc5c	sdm::HWCDisplay::ColorSVCRequestRoute	28	part001.c	
+0013bc78	sdm::HWCDisplay::SolidFillPrepare	648	part001.c	
+0013bf00	sdm::HWCDisplay::SolidFillCommit	92	part001.c	
+0013bf5c	sdm::HWCDisplay::GetVisibleDisplayRect	148	part001.c	HWCDisplay::%s: Dpy = %d Visible Display Rect(%d %d %d %d) | GetVisibleDisplayRect
+0013bff0	sdm::HWCDisplay::SetSecureDisplay	104	part001.c	HWCDisplay::%s: SecureDisplay state changed from %d to %d Needs Flush!! | SetSecureDisplay
+0013c058	sdm::HWCDisplay::SetActiveDisplayConfig	120	part001.c	
+0013c0d0	sdm::HWCDisplay::GetActiveDisplayConfig	40	part001.c	
+0013c0f8	sdm::HWCDisplay::GetDisplayConfigCount	40	part001.c	
+0013c120	sdm::HWCDisplay::GetDisplayAttributesForConfig	40	part001.c	
+0013c148	sdm::HWCDisplay::GetUpdatingLayersCount	72	part001.c	
+0013c190	sdm::HWCDisplay::IsSurfaceUpdated	24	part001.c	
+0013c1a8	sdm::HWCDisplay::GetDisplayClass	8	part001.c	
+0013c1b0	sdm::HWCDisplay::CloseAcquireFds	200	part001.c	
+0013c278	sdm::HWCDisplay::Dump	1760	part001.c	 ------------HWC----------------  | HWC2 display_id:  | layer:  |  compositon:  | Unknown |  alpha:  |  format:  |  dataspace: |  transform:  |  buffer_id:  |   Layers added or removed but not reflected to SDM's layer stack yet  |  ----------Color Modes---------  |  ------------SDM---------------- 
+0013c958	std::ostringstream::~ostringstream	132	part001.c	
+0013c9dc	sdm::HWCDisplay::~HWCDisplay	112	part001.c	
+0013ca4c	sdm::HWCDisplay::SetState	8	part001.c	
+0013ca54	sdm::HWCDisplay::Perform	44	part001.c	
+0013ca80	sdm::HWCDisplay::FrameCaptureAsync	8	part001.c	
+0013ca88	sdm::HWCDisplay::GetFrameCaptureStatus	8	part001.c	
+0013ca90	sdm::HWCDisplay::HandleColorModeTransform	8	part001.c	
+0013ca98	sdm::HWCDisplay::SetDisplayAnimating	28	part001.c	
+0013cab4	std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>::insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<android_color_transform_t,std::string>,std::__tree_node<std::__value_type<android_color_transform_t,std::string>,void*>*,long>>>	160	part001.c	
+0013cb54	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__emplace_hint_unique_key_args<android_color_transform_t,std::pair<android_color_transform_t_const,std::string>const&>	172	part001.c	
+0013cc00	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__find_equal<android_color_transform_t>	296	part001.c	
+0013cd28	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__insert_node_at	84	part001.c	
+0013cd7c	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__find_equal<android_color_transform_t>	96	part001.c	
+0013cddc	std::__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0013cf74	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::destroy	80	part001.c	
+0013cfc4	std::__tree<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::__map_value_compare<android_color_mode_t,std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::less<android_color_mode_t>,true>,std::allocator<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>>>::destroy	76	part001.c	
+0013d010	std::ostringstream::~ostringstream	140	part001.c	
+0013d09c	std::ostringstream::~ostringstream	140	part001.c	
+0013d128	std::ostringstream::~ostringstream	148	part001.c	
+0013d1bc	std::stringbuf::~stringbuf	64	part001.c	
+0013d1fc	std::stringbuf::~stringbuf	72	part001.c	
+0013d244	std::stringbuf::seekoff	244	part001.c	
+0013d338	std::stringbuf::seekpos	20	part001.c	
+0013d34c	std::stringbuf::underflow	80	part001.c	
+0013d39c	std::stringbuf::pbackfail	112	part001.c	
+0013d40c	std::stringbuf::overflow	384	part001.c	
+0013d58c	std::__tree<std::__value_type<unsigned_long,HWC2::LayerRequest>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::LayerRequest>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::LayerRequest>>>::destroy	64	part001.c	
+0013d5cc	std::__tree<std::__value_type<unsigned_long,HWC2::Composition>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::Composition>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::Composition>>>::destroy	64	part001.c	
+0013d60c	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::destroy	64	part001.c	
+0013d64c	std::__tree<std::__value_type<unsigned_long,sdm::HWCLayer*>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,sdm::HWCLayer*>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,sdm::HWCLayer*>>>::destroy	64	part001.c	
+0013d68c	std::__tree<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::__map_value_compare<android_color_mode_t,std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::less<android_color_mode_t>,true>,std::allocator<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>>>::__emplace_unique_key_args<android_color_mode_t,std::piecewise_construct_t_const&,std::tuple<android_color_mode_t_const&>,std::tuple<>>	220	part001.c	
+0013d768	std::__tree<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::__map_value_compare<android_color_mode_t,std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>,std::less<android_color_mode_t>,true>,std::allocator<std::__value_type<android_color_mode_t,std::map<android_color_transform_t,std::string,std::less<android_color_transform_t>,std::allocator<std::pair<android_color_transform_t_const,std::string>>>>>>::__insert_node_at	84	part001.c	
+0013d7bc	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__emplace_unique_key_args<android_color_transform_t,std::piecewise_construct_t_const&,std::tuple<android_color_transform_t_const&>,std::tuple<>>	212	part001.c	
+0013d890	std::vector<std::string,std::allocator<std::string>>::__vallocate	80	part001.c	
+0013d8e0	std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base	56	part001.c	
+0013d918	std::__vector_base<std::string,std::allocator<std::string>>::clear	84	part001.c	
+0013d96c	std::__vector_base<std::pair<std::string,std::string>,std::allocator<std::pair<std::string,std::string>>>::~__vector_base	116	part001.c	
+0013d9e0	std::allocator_traits<std::allocator<std::pair<std::string,std::string>>>::__destroy<std::pair<std::string,std::string>>	68	part001.c	
+0013da24	std::__tree<std::__value_type<android_color_transform_t,std::string>,std::__map_value_compare<android_color_transform_t,std::__value_type<android_color_transform_t,std::string>,std::less<android_color_transform_t>,true>,std::allocator<std::__value_type<android_color_transform_t,std::string>>>::__emplace_unique_key_args<android_color_transform_t,std::piecewise_construct_t_const&,std::tuple<android_color_transform_t&&>,std::tuple<>>	212	part001.c	
+0013daf8	std::__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0013dc28	std::__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0013ddb8	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::__emplace_multi<sdm::HWCLayer*>	156	part001.c	
+0013de54	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::__insert_node_at	84	part001.c	
+0013dea8	std::__tree<std::__value_type<unsigned_long,sdm::HWCLayer*>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,sdm::HWCLayer*>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,sdm::HWCLayer*>>>::__emplace_unique_key_args<unsigned_long,std::pair<unsigned_long,sdm::HWCLayer*>>	200	part001.c	
+0013df70	std::__tree<std::__value_type<unsigned_long,sdm::HWCLayer*>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,sdm::HWCLayer*>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,sdm::HWCLayer*>>>::__insert_node_at	84	part001.c	
+0013dfc4	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::__remove_node_pointer	132	part001.c	
+0013e048	std::__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+0013e3fc	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::__equal_range_multi<sdm::HWCLayer*>	164	part001.c	
+0013e4a0	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__push_back_slow_path<sdm::Layer*const&>	284	part001.c	
+0013e5bc	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__swap_out_circular_buffer	120	part001.c	
+0013e634	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__push_back_slow_path<sdm::Layer*>	284	part001.c	
+0013e750	std::__tree<sdm::HWCLayer*,sdm::SortLayersByZ,std::allocator<sdm::HWCLayer*>>::__emplace_multi<sdm::HWCLayer*const&>	156	part001.c	
+0013e7ec	std::__tree<std::__value_type<unsigned_long,HWC2::LayerRequest>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::LayerRequest>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::LayerRequest>>>::__emplace_unique_key_args<unsigned_long,std::piecewise_construct_t_const&,std::tuple<unsigned_long&&>,std::tuple<>>	208	part001.c	
+0013e8bc	std::__tree<std::__value_type<unsigned_long,HWC2::LayerRequest>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::LayerRequest>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::LayerRequest>>>::__insert_node_at	84	part001.c	
+0013e910	std::__tree<std::__value_type<unsigned_long,HWC2::Composition>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::Composition>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::Composition>>>::__emplace_unique_key_args<unsigned_long,std::piecewise_construct_t_const&,std::tuple<unsigned_long&&>,std::tuple<>>	208	part001.c	
+0013e9e0	std::__tree<std::__value_type<unsigned_long,HWC2::Composition>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,HWC2::Composition>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,HWC2::Composition>>>::__insert_node_at	84	part001.c	
+0013ea34	std::__tree<std::__value_type<unsigned_long,sdm::HWCLayer*>,std::__map_value_compare<unsigned_long,std::__value_type<unsigned_long,sdm::HWCLayer*>,std::less<unsigned_long>,true>,std::allocator<std::__value_type<unsigned_long,sdm::HWCLayer*>>>::__emplace_unique_key_args<unsigned_long,std::piecewise_construct_t_const&,std::tuple<unsigned_long_const&>,std::tuple<>>	204	part001.c	
+0013eb00	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__push_back_slow_path<sdm::LayerRect_const&>	288	part001.c	
+0013ec20	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__swap_out_circular_buffer	120	part001.c	
+0013ec98	std::stringbuf::str	312	part001.c	
+0013edd0	_GLOBAL__sub_I_hwc_display.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0013efdc	sdm::HWCDisplayPrimary::Create	380	part001.c	vendor.display.fb_width | vendor.display.fb_height
+0013f158	sdm::HWCDisplayPrimary::Destroy	68	part001.c	
+0013f19c	sdm::HWCDisplayPrimary::HWCDisplayPrimary	300	part001.c	
+0013f2c8	sdm::HWCDisplayPrimary::Init	336	part001.c	vendor.display.disable_metadata_dynamic_fps | vendor.display.disable_dynamic_fps_idletimeout | vendor.display.enable_default_color_mode
+0013f418	sdm::HWCDisplayPrimary::ProcessBootAnimCompleted	448	part001.c	ro.crypto.state | unencrypted | ro.crypto.type | block | HWCDisplayPrimary::%s: Applying default mode | ProcessBootAnimCompleted | vold.decrypt
+0013f5d8	sdm::HWCDisplayPrimary::Validate	464	part001.c	
+0013f7a8	sdm::HWCDisplayPrimary::ToggleCPUHint	24	part001.c	
+0013f7c0	sdm::HWCDisplayPrimary::GetOptimalRefreshRate	64	part001.c	
+0013f800	sdm::HWCDisplayPrimary::Present	196	part001.c	HWCDisplayPrimary::%s: Flush failed. Error = %d | Present
+0013f8c4	sdm::HWCDisplayPrimary::HandleFrameOutput	28	part001.c	
+0013f8e0	sdm::HWCDisplayPrimary::GetColorModes	60	part001.c	
+0013f91c	sdm::HWCDisplayPrimary::SetColorMode	192	part001.c	HWCDisplayPrimary::%s: failed for mode = %d | SetColorMode
+0013f9dc	sdm::HWCDisplayPrimary::RestoreColorTransform	108	part001.c	HWCDisplayPrimary::%s: failed to RestoreColorTransform | RestoreColorTransform
+0013fa48	sdm::HWCDisplayPrimary::SetColorTransform	220	part001.c	HWCDisplayPrimary::%s: failed for hint = %d | SetColorTransform
+0013fb24	sdm::HWCDisplayPrimary::Perform	704	part001.c	vendor.display.disable_metadata_dynamic_fps | HWCDisplayPrimary::%s: Invalid operation %d | Perform
+0013fde4	sdm::HWCDisplayPrimary::SetMetaDataRefreshRateFlag	136	part001.c	vendor.display.disable_metadata_dynamic_fps
+0013fe6c	sdm::HWCDisplayPrimary::ForceRefreshRate	64	part001.c	
+0013feac	sdm::HWCDisplayPrimary::SetQDCMSolidFillInfo	16	part001.c	
+0013febc	sdm::HWCDisplayPrimary::SetDisplayMode	24	part001.c	
+0013fed4	sdm::HWCDisplayPrimary::SetSecureDisplay	188	part001.c	HWCDisplayPrimary::%s: SecureDisplay state changed from %d to %d Needs Flush!! | SetSecureDisplay
+0013ff90	sdm::HWCDisplayPrimary::Refresh	52	part001.c	
+0013ffc4	sdm::HWCDisplayPrimary::SetIdleTimeoutMs	108	part001.c	
+00140030	sdm::HWCDisplayPrimary::HandleFrameCapture	244	part001.c	
+00140124	sdm::HWCDisplayPrimary::HandleFrameDump	572	part001.c	HWCDisplayPrimary::%s: sync_wait error errno = %d, desc = %s | HandleFrameDump | HWCDisplayPrimary::%s: unmap failed with err %d | HWCDisplayPrimary::%s: FreeBuffer failed
+00140360	sdm::HWCDisplayPrimary::SetFrameDumpConfig	588	part001.c	HWCDisplayPrimary::%s: output_layer_dump_enable %d | SetFrameDumpConfig | HWCDisplayPrimary::%s: Buffer allocation failed | HWCDisplayPrimary::%s: mmap failed with err %d
+001405ac	sdm::HWCDisplayPrimary::FrameCaptureAsync	432	part001.c	HWCDisplayPrimary::%s: Buffer dimensions should not be less than panel resolution | HWCDisplayPrimary::%s: Invalid fd %d | FrameCaptureAsync | HWCDisplayPrimary::%s: Buffer dimensions should not be less than FB resolution
+0014075c	sdm::HWCDisplayPrimary::SetDetailEnhancerConfig	144	part001.c	
+001407ec	sdm::HWCDisplayPrimary::ControlPartialUpdate	148	part001.c	
+00140880	sdm::HWCDisplayPrimary::DisablePartialUpdateOneFrame	144	part001.c	
+00140910	sdm::HWCDisplayPrimary::SetMixerResolution	116	part001.c	
+00140984	sdm::HWCDisplayPrimary::GetMixerResolution	16	part001.c	
+00140994	sdm::HWCDisplayPrimary::SetDynamicDSIClock	28	part001.c	
+001409b0	sdm::HWCDisplayPrimary::GetDynamicDSIClock	28	part001.c	
+001409cc	sdm::HWCDisplayExternalTest::~HWCDisplayExternalTest	36	part001.c	
+001409f0	sdm::HWCDisplayPrimary::GetFrameCaptureStatus	8	part001.c	
+001409f8	sdm::DisplayNull::IsUnderscanSupported	8	part001.c	
+00140a00	_GLOBAL__sub_I_hwc_display_primary.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00140c0c	sdm::HWCDisplayExternal::Create	24	part001.c	
+00140c24	sdm::HWCDisplayExternal::Create	532	part001.c	vendor.display.enable_external_downscale
+00140e38	sdm::HWCDisplayExternal::Destroy	68	part001.c	
+00140e7c	sdm::HWCDisplayExternal::GetDownscaleResolution	52	part001.c	
+00140eb0	sdm::HWCDisplayExternal::HWCDisplayExternal	136	part001.c	
+00140f38	sdm::HWCDisplayExternal::Validate	128	part001.c	
+00140fb8	sdm::HWCDisplayExternal::Present	108	part001.c	
+00141024	sdm::HWCDisplayExternal::ApplyScanAdjustment	336	part001.c	HWCDisplayExternal::%s: Invalid mixer dimensions (%d, %d) | ApplyScanAdjustment
+00141174	sdm::HWCDisplayExternal::SetSecureDisplay	192	part001.c	HWCDisplayExternal::%s: Flush failed. Error = %d | SetSecureDisplay
+00141234	sdm::HWCDisplayExternal::SetState	704	part001.c	HWCDisplayExternal::%s: Display create failed. Error = %d display_type %d event_handler %p disp_intf %p | SetState | HWCDisplayExternal::%s: Display is already disconnected. | HWCDisplayExternal::%s: Display is already connected. | HWCDisplayExternal::%s: Get frame buffer config failed. Error = %d | HWCDisplayExternal::%s: Set frame buffer config failed. Error = %d | HWCDisplayExternal::%s: Display is disconnected successfully. | HWCDisplayExternal::%s: Display is connected successfully.
+001414f4	sdm::HWCDisplayExternal::GetUnderScanConfig	120	part001.c	vendor.display.external_action_safe_width | vendor.display.external_action_safe_height
+0014156c	sdm::HWCDisplayExternal::SetMixerResolution	116	part001.c	
+001415e0	sdm::HWCDisplayExternal::SetClientTarget	116	part001.c	HWCDisplayExternal::%s: Updated client target | SetClientTarget
+00141654	sdm::HWCDisplayDummy::~HWCDisplayDummy	4	part001.c	
+00141658	_GLOBAL__sub_I_hwc_display_external.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00141864	sdm::HWCDisplayVirtual::Create	556	part001.c	HWCDisplayVirtual::%s: Creating virtual display: w: %d h:%d format:0x%x | Create | HWCDisplayVirtual::%s: Failed to initialize virtual display | HWCDisplayVirtual::%s: Failed to set power mode on virtual display | HWCDisplayVirtual::%s: Failed to set virtual display FB resolution
+00141a90	sdm::HWCDisplayVirtual::Destroy	68	part001.c	
+00141ad4	sdm::HWCDisplayVirtual::SetConfig	116	part001.c	
+00141b48	sdm::HWCDisplayVirtual::HWCDisplayVirtual	96	part001.c	
+00141ba8	sdm::HWCDisplayVirtual::Init	160	part001.c	
+00141c48	sdm::HWCDisplayVirtual::Deinit	84	part001.c	
+00141c9c	sdm::HWCDisplayVirtual::Validate	172	part001.c	HWCDisplayVirtual::%s: Skipping Validate and Commit | Validate
+00141d48	sdm::HWCDisplayVirtual::Present	528	part001.c	HWCDisplayVirtual::%s: Flush failed. Error = %d | Present | HWCDisplayVirtual::%s: Failed to unmap buffer, error = %d | HWCDisplayVirtual::%s: Failed to map output buffer, error = %d
+00141f58	sdm::HWCDisplayVirtual::SetOutputBuffer	652	part001.c	HWCDisplayVirtual::%s: SetConfig failed custom WxH %dx%d | SetOutputBuffer
+001421e4	sdm::HWCDisplayVirtual::SetFrameDumpConfig	84	part001.c	
+00142238	_GLOBAL__sub_I_hwc_display_virtual.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+00142444	sdm::HWCDisplayDummy::Create	100	part001.c	
+001424a8	sdm::HWCDisplayDummy::Validate	76	part001.c	
+001424f4	sdm::HWCDisplayDummy::Present	204	part001.c	
+001425c0	sdm::HWCDisplayDummy::HWCDisplayDummy	268	part001.c	
+001426cc	_GLOBAL__sub_I_hwc_display_dummy.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001428d8	sdm::HWCColorManager::Get8BitsARGBColorValue	28	part001.c	
+001428f4	sdm::HWCColorManager::CreatePayloadFromParcel	180	part001.c	HWCColorManager::%s: Failing size checking, size = %d | CreatePayloadFromParcel
+001429a8	sdm::HWCColorManager::MarshallStructIntoParcel	76	part001.c	
+001429f4	sdm::HWCColorManager::CreateColorManager	508	part001.c	libsdm-disp-vndapis.so | display_color_apis_ftables | HWCColorManager::%s: Successfully loaded %s | CreateColorManager | libsdm-diag.so | QDCMDiagInit | QDCMDiagDeInit | HWCColorManager::%s: Successfully loaded %s and %s and diag_init'ed | HWCColorManager::%s: Unable to load = %s | HWCColorManager::%s: Fail to retrieve = %s from %s
+00142bf0	sdm::HWCColorManager::HWCColorManager	104	part001.c	
+00142c58	sdm::HWCColorManager::~HWCColorManager	56	part001.c	
+00142c90	sdm::HWCColorManager::DestroyColorManager	76	part001.c	
+00142cdc	sdm::HWCColorManager::EnableQDCMMode	68	part001.c	
+00142d20	sdm::HWCQDCMModeManager::CreateQDCMModeMgr	128	part001.c	HWCColorManager::%s: Unable to connect to dpps socket! | CreateQDCMModeMgr
+00142da0	sdm::HWCQDCMModeManager::EnableQDCMMode	112	part001.c	
+00142e10	sdm::HWCColorManager::SetSolidFill	284	part001.c	
+00142f2c	sdm::HWCColorManager::SetFrameCapture	728	part001.c	HWCColorManager::%s: GetFrameCaptureStatus failed. ret = %d | SetFrameCapture | HWCColorManager::%s: munmap failed. err = %d | HWCColorManager::%s: FreeBuffer failed. ret = %d | HWCColorManager::%s: Buffer allocation failed. ret: %d | HWCColorManager::%s: Pixel-format: %d NOT support. | HWCColorManager::%s: FrameCaptureAsync failed. ret = %d | HWCColorManager::%s: mmap failed. err = %d
+00143204	sdm::HWCColorManager::SetHWDetailedEnhancerConfig	424	part001.c	HWCColorManager::%s: SetDetailEnhancerConfig failed. err = %d | SetHWDetailedEnhancerConfig
+001433ac	sdm::HWCColorManager::SetColorModeDetailEnhancer	172	part001.c	
+00143458	sdm::HWCColorManager::SetDetailedEnhancer	80	part001.c	
+001434a8	sdm::HWCQDCMModeManager::~HWCQDCMModeManager	76	part001.c	
+001434f4	sdm::HWCQDCMModeManager::EnableActiveFeatures	568	part001.c	HWCColorManager::%s: No socket connection available! | EnableActiveFeatures | HWCColorManager::%s: Unable to send data over socket %s | HWCColorManager::%s: Unable to read data over socket %s
+0014372c	_GLOBAL__sub_I_hwc_color_manager.cpp	676	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+001439d0	sdm::SetCSC	272	part001.c	HWCLayer::%s: Unsupported CSC: %d | SetCSC
+00143ae0	sdm::GetColorPrimary	164	part001.c	HWCLayer::%s: Unsupported Standard Request = %d | GetColorPrimary
+00143b84	sdm::GetTransfer	172	part001.c	HWCLayer::%s: Unsupported Transfer Request = %d | GetTransfer
+00143c30	sdm::GetRange	96	part001.c	
+00143c90	sdm::IsBT2020	16	part001.c	
+00143ca0	sdm::GetSDMColorSpace	80	part001.c	
+00143cf0	sdm::HWCLayer::HWCLayer	416	part001.c	
+00143e90	sdm::HWCLayer::~HWCLayer	180	part001.c	
+00143f44	sdm::HWCLayer::SetLayerBuffer	564	part001.c	HWCLayer::%s: Invalid buffer handle: %p on layer: %d | SetLayerBuffer | HWCLayer::%s: acquire_fence is zero
+00144178	sdm::HWCLayer::GetSDMFormat	680	part001.c	HWCLayer::%s: Unsupported format type for UBWC %d | HWCLayer::%s: Unsupported format type = %d | GetSDMFormat
+00144420	sdm::HWCLayer::SetMetaData	504	part001.c	HWCLayer::%s: Unsupported IGC: %d | SetIGC
+00144618	sdm::HWCLayer::SetLayerSurfaceDamage	460	part001.c	
+001447e4	sdm::HWCLayer::SetRect	52	part001.c	
+00144818	sdm::HWCLayer::SetLayerBlendMode	84	part001.c	
+0014486c	sdm::HWCLayer::SetLayerColor	120	part001.c	HWCLayer::%s: [%lu][%lu] Layer color set to %x | SetLayerColor
+001448e4	sdm::HWCLayer::GetUint32Color	36	part001.c	
+00144908	sdm::HWCLayer::SetLayerCompositionType	36	part001.c	
+0014492c	sdm::HWCLayer::SetLayerDataspace	224	part001.c	HWCLayer::%s: Unsupported dataspace type %d | SetLayerDataspace
+00144a0c	sdm::HWCLayer::SetLayerDisplayFrame	112	part001.c	
+00144a7c	sdm::HWCLayer::SetCursorPosition	88	part001.c	
+00144ad4	sdm::HWCLayer::SetLayerPlaneAlpha	56	part001.c	
+00144b0c	sdm::HWCLayer::SetLayerSourceCrop	284	part001.c	HWCLayer::%s: Crop: LRTB %f %f %f %f | SetLayerSourceCrop
+00144c28	sdm::HWCLayer::SetRect	52	part001.c	
+00144c5c	sdm::HWCLayer::SetLayerTransform	224	part001.c	
+00144d3c	sdm::HWCLayer::SetLayerVisibleRegion	252	part001.c	
+00144e38	sdm::HWCLayer::SetLayerZOrder	36	part001.c	
+00144e5c	sdm::HWCLayer::SetLayerType	116	part001.c	
+00144ed0	sdm::HWCLayer::GetS3DFormat	104	part001.c	HWCLayer::%s: Invalid S3D format %d | GetS3DFormat
+00144f38	sdm::HWCLayer::SetIGC	92	part001.c	HWCLayer::%s: Unsupported IGC: %d | SetIGC
+00144f94	sdm::HWCLayer::RoundToStandardFPS	56	part001.c	
+00144fcc	sdm::HWCLayer::SupportLocalConversion	32	part001.c	
+00144fec	sdm::HWCLayer::ValidateAndSetCSC	68	part001.c	
+00145030	sdm::HWCLayer::SetComposition	64	part001.c	
+00145070	sdm::HWCLayer::PushReleaseFence	80	part001.c	
+001450c0	sdm::HWCLayer::PopReleaseFence	80	part001.c	
+00145110	sdm::HWCLayer::EnableLayerSplitForCAC	100	part001.c	
+00145174	sdm::HWCLayer::CreateLayerForCAC	208	part001.c	
+00145244	sdm::HWCLayer::GetSDMComposition	24	part001.c	
+0014525c	std::__deque_base<int,std::allocator<int>>::~__deque_base	72	part001.c	
+001452a4	std::__deque_base<int,std::allocator<int>>::clear	224	part001.c	
+00145384	std::__split_buffer<int*,std::allocator<int*>>::~__split_buffer	48	part001.c	
+001453b4	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::vector	100	part001.c	
+00145418	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__vallocate	68	part001.c	
+0014545c	std::__vector_base<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>,std::allocator<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>>>::~__vector_base	112	part001.c	
+001454cc	std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>::reset	100	part001.c	
+00145530	std::deque<int,std::allocator<int>>::push_back	124	part001.c	
+001455ac	std::deque<int,std::allocator<int>>::__add_back_capacity	428	part001.c	
+00145758	std::__split_buffer<int*,std::allocator<int*>>::push_back	288	part001.c	
+00145878	std::__split_buffer<int*,std::allocator<int*>>::push_back	288	part001.c	
+00145998	std::__split_buffer<int*,std::allocator<int*>>::push_front	280	part001.c	
+00145ab0	std::__split_buffer<int*,std::allocator<int*>&>::push_back	288	part001.c	
+00145bd0	std::__split_buffer<int*,std::allocator<int*>&>::push_front	280	part001.c	
+00145ce8	std::deque<int,std::allocator<int>>::pop_front	96	part001.c	
+00145d48	std::deque<int,std::allocator<int>>::push_back	124	part001.c	
+00145dc4	std::vector<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>,std::allocator<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>>>::__emplace_back_slow_path<sdm::Layer*&>	344	part001.c	
+00145f1c	std::__split_buffer<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>,std::allocator<std::unique_ptr<sdm::Layer,std::default_delete<sdm::Layer>>>&>::~__split_buffer	84	part001.c	
+00145f70	sdm::HWCCallbacks::Hotplug	44	part001.c	
+00145f9c	sdm::HWCCallbacks::Refresh	44	part001.c	
+00145fc8	sdm::HWCCallbacks::Vsync	44	part001.c	
+00145ff4	sdm::HWCCallbacks::Register	76	part001.c	
+00146040	sdm::DisplayNull::Commit	72	part001.c	
+00146088	sdm::DisplayNull::GetDisplayState	16	part001.c	
+00146098	sdm::DisplayNull::SetDisplayState	12	part001.c	
+001460a4	sdm::DisplayNull::SetFrameBufferConfig	16	part001.c	
+001460b4	sdm::DisplayNull::GetFrameBufferConfig	16	part001.c	
+001460c4	sdm::DisplayNull::Dump	12	part001.c	
+001460d0	sdm::HWCSocketHandler::~HWCSocketHandler	4	part001.c	
+001460d4	sdm::ToneMapSession::ToneMapSession	116	part001.c	
+00146148	sdm::SyncTask<sdm::ToneMapTaskCode>::SyncTask	252	part001.c	thread constructor failed
+00146244	std::vector<sdm::BufferInfo,std::allocator<sdm::BufferInfo>>::resize	68	part001.c	
+00146288	sdm::ToneMapSession::~ToneMapSession	160	part001.c	
+00146328	sdm::ToneMapSession::FreeIntermediateBuffers	108	part001.c	
+00146394	sdm::SyncTask<sdm::ToneMapTaskCode>::~SyncTask	92	part001.c	
+001463f0	sdm::ToneMapSession::~ToneMapSession	36	part001.c	
+00146414	sdm::ToneMapSession::OnTask	196	part001.c	
+001464d8	sdm::ToneMapSession::AllocateIntermediateBuffers	156	part001.c	
+00146574	sdm::ToneMapSession::UpdateBuffer	56	part001.c	
+001465ac	sdm::ToneMapSession::SetReleaseFence	72	part001.c	
+001465f4	sdm::ToneMapSession::SetToneMapConfig	56	part001.c	
+0014662c	sdm::ToneMapSession::IsSameToneMapConfig	144	part001.c	
+001466bc	sdm::HWCToneMapper::HandleToneMap	488	part001.c	HWCToneMapper::%s: Tonemapping for layer at index %d | HandleToneMap | HWCToneMapper::%s: Layer %d associated with session index %d
+001468a4	sdm::HWCToneMapper::AcquireToneMapSession	632	part001.c	HWCToneMapper::%s: Allocation of Intermediate Buffers failed! | AcquireToneMapSession | HWCToneMapper::%s: Invalid Lut Entries or lut dimension = %d | HWCToneMapper::%s: Get Tonemapper failed!
+00146b1c	sdm::HWCToneMapper::Terminate	96	part001.c	
+00146b7c	sdm::HWCToneMapper::ToneMap	368	part001.c	HWCToneMapper | ToneMap | GPU_TM_BLIT
+00146cec	sdm::HWCToneMapper::DumpToneMapOutput	452	part001.c	HWCToneMapper::%s: MapBuffer failed, base addr = %x | DumpToneMapOutput | /data/vendor/display | HWCToneMapper::%s: base addr = %x | HWCToneMapper::%s: sync_wait error errno = %d, desc = %s
+00146eb0	sdm::HWCToneMapper::PostCommit	392	part001.c	HWCToneMapper::%s: Tone map session %d closed. | PostCommit
+00147038	sdm::HWCToneMapper::SetFrameDumpConfig	88	part001.c	HWCToneMapper::%s: Dump FrameConfig count = %d | SetFrameDumpConfig
+00147090	snprintf	156	part001.c	%s/frame_dump_primary/tonemap_%dx%d_frame%d.raw
+0014712c	sdm::SyncTask<sdm::ToneMapTaskCode>::SyncTaskThread	12	part001.c	
+00147138	sdm::SyncTask<sdm::ToneMapTaskCode>::OnThreadCallback	268	part001.c	
+00147244	std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(*)(sdm::SyncTask<sdm::ToneMapTaskCode>*),sdm::SyncTask<sdm::ToneMapTaskCode>*>>	84	part001.c	
+00147298	sdm::SyncTask<sdm::ToneMapTaskCode>::PerformTask	200	part001.c	
+00147360	std::vector<sdm::BufferInfo,std::allocator<sdm::BufferInfo>>::__append	464	part001.c	
+00147530	std::__split_buffer<sdm::BufferInfo,std::allocator<sdm::BufferInfo>&>::__split_buffer	120	part001.c	
+001475a8	std::vector<sdm::BufferInfo,std::allocator<sdm::BufferInfo>>::__swap_out_circular_buffer	120	part001.c	
+00147620	std::vector<sdm::ToneMapSession*,std::allocator<sdm::ToneMapSession*>>::__push_back_slow_path<sdm::ToneMapSession*const&>	284	part001.c	
+0014773c	std::vector<sdm::ToneMapSession*,std::allocator<sdm::ToneMapSession*>>::__swap_out_circular_buffer	120	part001.c	
+001477b4	sdm::HWCDisplayExternalTest::Create	220	part001.c	HWCDisplayExternalTest::%s: EXTERNAL panel_bpp %d, pattern_type %d | Create
+00147890	sdm::HWCDisplayExternalTest::Destroy	68	part001.c	
+001478d4	sdm::HWCDisplayExternalTest::HWCDisplayExternalTest	156	part001.c	
+00147970	sdm::HWCDisplayExternalTest::Init	280	part001.c	HWCDisplayExternalTest::%s: HWCDisplayExternalTest::Init  status = %d  | HWCDisplayExternalTest::%s: HWCDisplayExternalTest:: set fb resolution status = %d 
+00147a88	sdm::HWCDisplayExternalTest::CreateLayerStack	596	part001.c	HWCDisplayExternalTest::%s: External :: CreateLayerStack %d | CreateLayerStack
+00147cdc	sdm::HWCDisplayExternalTest::Deinit	36	part001.c	
+00147d00	sdm::HWCDisplayExternalTest::DestroyLayerStack	204	part001.c	
+00147dcc	sdm::HWCDisplayExternalTest::Validate	188	part001.c	HWCDisplayExternalTest::%s: Prepare failed. Error = %d | Validate
+00147e88	sdm::HWCDisplayExternalTest::Present	204	part001.c	HWCDisplayExternalTest::%s: Commit failed. Error = %d | Present
+00147f54	sdm::HWCDisplayExternalTest::DumpInputBuffer	1608	part001.c	/data/vendor/display/frame_dump_external | HWCDisplayExternalTest::%s: Failed to create %s directory errno = %d, desc = %s | DumpInputBuffer | HWCDisplayExternalTest::%s: mmap failed. err = %d | HWCDisplayExternalTest::%s: Failed to change permissions on %s directory | /input_layer_ | HWCDisplayExternalTest::%s: Frame Dump %s: is successful | HWCDisplayExternalTest::%s: munmap failed. err = %d | HWCDisplayExternalTest::%s: File open failed %s
+0014859c	sdm::HWCDisplayExternalTest::PostCommit	176	part001.c	
+0014864c	sdm::HWCDisplayExternalTest::SetSecureDisplay	116	part001.c	
+001486c0	sdm::HWCDisplayExternalTest::Perform	44	part001.c	
+001486ec	std::fstream::open	72	part001.c	
+00148734	std::fstream::~fstream	96	part001.c	
+00148794	std::stringstream::~stringstream	140	part001.c	
+00148820	sdm::HWCDisplayExternalTest::CalcCRC	988	part001.c	
+00148bfc	sdm::HWCDisplayExternalTest::FillBuffer	304	part001.c	HWCDisplayExternalTest::%s: mmap failed. err = %d | HWCDisplayExternalTest::%s: munmap failed. err = %d | FillBuffer | HWCDisplayExternalTest::%s: Invalid Pattern type %d
+00148d2c	sdm::HWCDisplayExternalTest::GenerateColorRamp	872	part001.c	HWCDisplayExternalTest::%s: Unsupported format type %d | GetStride | HWCDisplayExternalTest::%s: CRC red %x | GenerateColorRamp | HWCDisplayExternalTest::%s: CRC green %x | HWCDisplayExternalTest::%s: CRC blue %x
+00149094	sdm::HWCDisplayExternalTest::GenerateBWVertical	592	part001.c	HWCDisplayExternalTest::%s: CRC red %x | GenerateBWVertical | HWCDisplayExternalTest::%s: CRC green %x | HWCDisplayExternalTest::%s: CRC blue %x | HWCDisplayExternalTest::%s: Unsupported format type %d | GetStride
+001492e4	sdm::HWCDisplayExternalTest::GenerateColorSquare	696	part001.c	HWCDisplayExternalTest::%s: CRC red %x | GenerateColorSquare | HWCDisplayExternalTest::%s: CRC green %x | HWCDisplayExternalTest::%s: CRC blue %x | HWCDisplayExternalTest::%s: Unsupported format type %d | GetStride
+0014959c	sdm::HWCDisplayExternalTest::GetStride	116	part001.c	HWCDisplayExternalTest::%s: Unsupported format type %d | GetStride
+00149610	sdm::HWCDisplayExternalTest::PixelCopy	288	part001.c	
+00149730	sdm::HWCDisplayExternalTest::InitLayer	620	part001.c	HWCDisplayExternalTest::%s: Buffer allocation failed. ret: %d | InitLayer | HWCDisplayExternalTest::%s: panel bpp not supported %d | HWCDisplayExternalTest::%s: Input buffer WxH %dx%d format %s size %d fd %d stride %d
+0014999c	sdm::HWCDisplayExternalTest::DeinitLayer	116	part001.c	HWCDisplayExternalTest::%s: Buffer deallocation failed. ret: %d | DeinitLayer
+00149a10	std::fstream::~fstream	92	part001.c	
+00149a6c	std::fstream::~fstream	104	part001.c	
+00149ad4	std::fstream::~fstream	104	part001.c	
+00149b3c	std::fstream::~fstream	100	part001.c	
+00149ba0	std::fstream::~fstream	112	part001.c	
+00149c10	std::filebuf::~filebuf	92	part001.c	
+00149c6c	std::filebuf::close	120	part001.c	
+00149ce4	std::filebuf::~filebuf	36	part001.c	
+00149d08	std::filebuf::imbue	240	part001.c	
+00149df8	std::filebuf::setbuf	248	part001.c	
+00149ef0	std::filebuf::seekoff	192	part001.c	
+00149fb0	std::filebuf::seekpos	112	part001.c	
+0014a020	std::filebuf::sync	496	part001.c	
+0014a210	std::filebuf::underflow	632	part001.c	
+0014a488	std::filebuf::pbackfail	96	part001.c	
+0014a4e8	std::filebuf::overflow	476	part001.c	
+0014a6c4	std::filebuf::__write_mode	104	part001.c	
+0014a72c	std::stringstream::~stringstream	140	part001.c	
+0014a7b8	std::stringstream::~stringstream	148	part001.c	
+0014a84c	std::stringstream::~stringstream	148	part001.c	
+0014a8e0	std::stringstream::~stringstream	148	part001.c	
+0014a974	std::stringstream::~stringstream	156	part001.c	
+0014aa10	std::filebuf::filebuf	256	part001.c	
+0014ab10	std::filebuf::open	344	part001.c	
+0014ac68	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::assign<sdm::Layer*const*>	316	part001.c	
+0014ada4	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__vallocate	68	part001.c	
+0014ade8	_GLOBAL__sub_I_hwc_display_external_test.cpp	524	part001.c	DynamicRange | ColorGamut | PictureQuality | native | dcip3 | display_p3 | vivid | sharp | standard
+0014aff4	sdm::HWCBufferAllocator::Init	280	part001.c	gralloc | HWCBufferAllocator::%s: FATAL: can not get GRALLOC module | HWCBufferAllocator::%s: FATAL: can not open GRALLOC device | HWCBufferAllocator::%s: FATAL: gralloc device is null
+0014b10c	sdm::HWCBufferAllocator::Deinit	84	part001.c	HWCBufferAllocator::%s: FATAL: can not close GRALLOC device | Deinit
+0014b160	sdm::HWCBufferAllocator::AllocateBuffer	352	part001.c	HWCBufferAllocator::%s: Failed to allocate memory | AllocateBuffer
+0014b2c0	sdm::HWCBufferAllocator::SetBufferInfo	524	part001.c	HWCBufferAllocator::%s: Unsupported format = 0x%x | SetBufferInfo
+0014b4cc	sdm::HWCBufferAllocator::FreeBuffer	64	part001.c	
+0014b50c	sdm::HWCBufferAllocator::GetCustomWidthAndHeight	32	part001.c	
+0014b52c	sdm::HWCBufferAllocator::GetAlignedWidthAndHeight	120	part001.c	
+0014b5a4	sdm::HWCBufferAllocator::GetBufferSize	212	part001.c	
+0014b678	sdm::HWCBufferAllocator::GetAllocatedBufferInfo	248	part001.c	
+0014b770	sdm::HWCBufferAllocator::GetBufferLayout	304	part001.c	HWCBufferAllocator::%s: GetBufferLayout failed | GetBufferLayout
+0014b8a0	sdm::HWCBufferAllocator::MapBuffer	116	part001.c	
+0014b914	sdm::HWCBufferAllocator::UnmapBuffer	12	part001.c	
+0014b920	sdm::HWCDebugHandler::DebugAll	60	part001.c	
+0014b95c	sdm::HWCDebugHandler::DebugResources	52	part001.c	
+0014b990	sdm::HWCDebugHandler::DebugStrategy	52	part001.c	
+0014b9c4	sdm::HWCDebugHandler::DebugCompManager	52	part001.c	
+0014b9f8	sdm::HWCDebugHandler::DebugDriverConfig	52	part001.c	
+0014ba2c	sdm::HWCDebugHandler::DebugRotator	52	part001.c	
+0014ba60	sdm::HWCDebugHandler::DebugScalar	52	part001.c	
+0014ba94	sdm::HWCDebugHandler::DebugQdcm	52	part001.c	
+0014bac8	sdm::HWCDebugHandler::DebugClient	52	part001.c	
+0014bafc	sdm::HWCDebugHandler::DebugDisplay	52	part001.c	
+0014bb30	sdm::HWCDebugHandler::Error	168	part001.c	
+0014bbd8	sdm::HWCDebugHandler::Warning	168	part001.c	
+0014bc80	sdm::HWCDebugHandler::Info	168	part001.c	
+0014bd28	sdm::HWCDebugHandler::Debug	168	part001.c	
+0014bdd0	sdm::HWCDebugHandler::Verbose	184	part001.c	
+0014be88	sdm::HWCDebugHandler::BeginTrace	196	part001.c	
+0014bf4c	snprintf	156	part001.c	%s::%s::%s
+0014bfe8	sdm::HWCDebugHandler::EndTrace	72	part001.c	
+0014c030	sdm::HWCDebugHandler::GetIdleTimeoutMs	52	part001.c	vendor.display.idle_time
+0014c064	sdm::HWCDebugHandler::GetProperty	120	part001.c	
+0014c0dc	sdm::HWCDebugHandler::GetProperty	44	part001.c	
+0014c108	sdm::HWCDebugHandler::SetProperty	40	part001.c	
+0014c130	sdm::HWCBufferSyncHandler::SyncWait	128	part001.c	HWCBufferSyncHandler::%s: sync_wait error errno = %d, desc = %s | SyncWait
+0014c1b0	sdm::HWCBufferSyncHandler::SyncMerge	208	part001.c	SyncMerge | HWCBufferSyncHandler::%s: Sync merge error! fd1 %d fd2 %d
+0014c280	sdm::HWCBufferSyncHandler::IsSyncSignaled	36	part001.c	
+0014c2a4	sdm::CPUHint::Init	492	part001.c	ro.vendor.extension_library | CPUHint::%s: Vendor Extension Library not enabled | vendor.display.perf_hint_window | CPUHint::%s: CPU Hint Pre-enable Window %d | perf_lock_acq | perf_lock_rel | CPUHint::%s: Successfully Loaded Vendor Extension Library symbols | CPUHint::%s: Invalid CPU Hint Pre-enable Window %d | CPUHint::%s: Failed to open %s : %s | CPUHint::%s: Failed to load symbols for Vendor Extension Library
+0014c490	sdm::CPUHint::Set	160	part001.c	
+0014c530	sdm::CPUHint::Reset	68	part001.c	
+0014c574	sdm::HWCSocketHandler::GetSocketFd	32	part001.c	
+0014c5a0	FUN_0014c5a0	20	part001.c	

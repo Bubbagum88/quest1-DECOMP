@@ -1,0 +1,592 @@
+address	name	size	chunk	strings_referenced
+00122000	__on_dlclose	12	part001.c	
+0012200c	__emutls_unregister_key	4	part001.c	
+00122014	CreateExtensionInterface	164	part001.c	ExtensionInterface::%s:  SDM-EXTENSION Version: Date: %s, Commit: %s, Change: %s | CreateExtensionInterface | 06/27/24 | 8e809d71 | I8a0364d144
+001220b8	DestroyExtensionInterface	44	part001.c	
+001220e4	sdm::ExtensionImpl::CreatePartialUpdate	192	part001.c	ExtensionImpl::%s: Partial Update is not instantiated for %d display | CreatePartialUpdate
+001221a4	sdm::ExtensionImpl::DestroyPartialUpdate	40	part001.c	
+001221cc	sdm::ExtensionImpl::CreateStrategyExtn	312	part001.c	sdm.strategy.blit
+00122304	sdm::ExtensionImpl::DestroyStrategyExtn	40	part001.c	
+0012232c	sdm::ExtensionImpl::CreateResourceExtn	296	part001.c	sdm.resource.blit
+00122454	sdm::ExtensionImpl::DestroyResourceExtn	40	part001.c	
+0012247c	sdm::ExtensionImpl::CreateDppsControlExtn	12	part001.c	
+00122488	sdm::ExtensionImpl::DestroyDppsControlExtn	40	part001.c	
+001224b0	sdm::ExtensionInterface::~ExtensionInterface	4	part001.c	
+001224b4	sdm::ExtensionImpl::~ExtensionImpl	4	part001.c	
+001224b8	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>>>::find<std::string>	268	part001.c	
+001225c4	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>>>::find<std::string>	268	part001.c	
+001226d0	sdm::PartialUpdateImpl::Create	308	part001.c	PartialUpdateImpl::%s: Instantiating Partial Update Source Split | Create | PartialUpdateImpl::%s: Instantiating Partial Update Dual Split
+00122804	sdm::PartialUpdateImpl::Destroy	64	part001.c	
+00122844	sdm::PartialUpdateImpl::Init	364	part001.c	
+001229b0	sdm::PartialUpdateImpl::IsDestScalingNeeded	40	part001.c	
+001229d8	sdm::PartialUpdateImpl::AllocDestScalarBlock	440	part001.c	PartialUpdateImpl::%s: Not enough HW resources to support destination scaling DestScalar Count %d | AllocDestScalarBlock
+00122b90	sdm::PartialUpdateImpl::InitDestScalarBlock	200	part001.c	
+00122c58	sdm::PartialUpdateImpl::Deinit	84	part001.c	
+00122cac	sdm::PartialUpdateImpl::DeallocDestScalarBlock	20	part001.c	
+00122cc0	sdm::PartialUpdateImpl::Start	16	part001.c	
+00122cd0	sdm::PartialUpdateImpl::IsValidPartialUpdate	560	part001.c	PartialUpdateImpl::%s: Partial Update not qualified as app layers exceed  | IsValidPartialUpdate | PartialUpdateImpl::%s: Partial Update Not qualified: no app layers | PartialUpdateImpl::%s: Partial Update not qualified pu:%d skip:%d enable_:%d roi_cnt:%d single_buffered_layer:%d | PartialUpdateImpl::%s: Partial Update not qualified secure display is enabled | PartialUpdateImpl::%s: qualified for cursor update on GC | PartialUpdateImpl::%s: UI layer needs rotation not supported | PartialUpdateImpl::%s: Partial Update not qualified geometry changed: %d
+00122f00	sdm::PartialUpdateImpl::NeedsScaling	332	part001.c	src_domain | dst_domain | in_rect | out_rect
+0012304c	sdm::PartialUpdateImpl::ScaleDisplayFrame	216	part001.c	src_domain | dst_domain | in_rect | out_rect
+00123124	sdm::PartialUpdateImpl::ApplyPanelRestriction	564	part001.c	
+00123358	sdm::PartialUpdateImpl::AlignROI	844	part001.c	PartialUpdateImpl::%s: Invalid panel alignment values. left_align: %d width_align: %d top_align: %d height_align: %d min | AlignROI
+001236a4	sdm::PartialUpdateImpl::ValidateROI	784	part001.c	src_domain | dst_domain | in_rect | out_rect | PartialUpdateImpl::%s: Layer[%d]:  | ValidateROI | visible_rect: | dst_rect:
+001239b4	sdm::PartialUpdateImpl::MapDisplayRect	104	part001.c	
+00123a1c	sdm::PartialUpdateImpl::ConfigureDestScaleData	1624	part001.c	PartialUpdateImpl::%s: Invalid input rectangle | ConfigureDestScaleData | PartialUpdateImpl::%s: Invalid output rectangle
+00124074	sdm::PartialUpdateImpl::MapDstDirtyRect	208	part001.c	
+00124144	sdm::HWRotatorV4L2::Validate	8	part001.c	
+0012414c	sdm::PartialUpdateImpl::~PartialUpdateImpl	144	part001.c	
+001241dc	sdm::PartialUpdateImpl::~PartialUpdateImpl	4	part001.c	
+001241e0	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::destroy	80	part001.c	
+00124230	std::vector<sdm::HWDestScaleInfo,std::allocator<sdm::HWDestScaleInfo>>::__push_back_slow_path<sdm::HWDestScaleInfo>	348	part001.c	
+0012438c	std::vector<sdm::LutState,std::allocator<sdm::LutState>>::__push_back_slow_path<sdm::LutState>	332	part001.c	
+001244d8	std::__tree_balance_after_insert<std::__tree_node_base<void*>*>	456	part001.c	
+001246a0	std::__tree<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>>>::destroy	64	part001.c	
+001246e0	sdm::PartialUpdateSplit::PartialUpdateSplit	912	part001.c	
+00124a70	sdm::PartialUpdateSplit::ResetROI	380	part001.c	
+00124bec	sdm::PartialUpdateSplit::GenerateROI	1792	part001.c	PartialUpdateSplit::%s: Cursor ROI .:left = %.0f, top = %.0f, right = %.0f, bottom = %.0f | GenerateROI | PartialUpdateSplit::%s: Generated ROI is same as Reset ROI | PartialUpdateSplit::%s: ConfigureDestScaleData failed. fallback to full ROI | PartialUpdateSplit::%s: UI layer needs rotation not supported | PartialUpdateSplit::%s: ValidateAndApplyROI failed. fallback to full ROI | PartialUpdateSplit::%s: No layer is updating (SF needs refresh)
+001252ec	sdm::PartialUpdateSrcSplit::~PartialUpdateSrcSplit	36	part001.c	
+00125310	std::vector<sdm::HWPipeCaps,std::allocator<sdm::HWPipeCaps>>::assign<sdm::HWPipeCaps*>	332	part001.c	
+0012545c	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__assign_multi<std::__tree_const_iterator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__tree_node<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,void*>*,long>>	616	part001.c	
+001256c4	std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>::assign<sdm::LayerBufferFormat*>	332	part001.c	
+00125810	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__emplace_multi<std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>const&>	296	part001.c	
+00125938	std::vector<unsigned_long,std::allocator<unsigned_long>>::assign<unsigned_long*>	332	part001.c	
+00125a84	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::assign<sdm::LayerRect_const*>	332	part001.c	
+00125bd0	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__push_back_slow_path<sdm::LayerRect>	248	part001.c	
+00125cc8	sdm::PartialUpdateSrcSplit::PartialUpdateSrcSplit	912	part001.c	
+00126058	sdm::PartialUpdateSrcSplit::ResetROI	232	part001.c	
+00126140	sdm::PartialUpdateSrcSplit::AlignROIToSymmetry	264	part001.c	
+00126248	sdm::PartialUpdateSrcSplit::GenerateROI	576	part001.c	PartialUpdateSrcSplit::%s: ValidateAndApplyROI failed. fallback to full ROI | GenerateROI
+00126488	sdm::PartialUpdateSrcSplit::ComputeDstDirtyRect	1028	part001.c	PartialUpdateSrcSplit::%s: Checking ROI generation logic: app count: %d | ComputeDstDirtyRect | PartialUpdateSrcSplit::%s: Dumping App layer Rects | PartialUpdateSrcSplit::%s: Layer[%d] is updating | dst-rect: | src-rect: | reposition dirty-dst-rect | PartialUpdateSrcSplit::%s: Layer[%d] is not updating | dirty-src-rect:
+0012688c	sdm::PartialUpdateSrcSplit::GenerateMultiROI	1524	part001.c	PartialUpdateSrcSplit::%s: roi index=%d | GenerateMultiROI | roi before Expand operation:  | PartialUpdateSrcSplit::%s: ConfigureDestScaleData failed. fallback to full ROI
+00126e80	sdm::PartialUpdateSrcSplit::DirtyRectGrouping	832	part001.c	
+001271c0	sdm::CmpTopAscending	20	part001.c	
+001271d4	sdm::CmpDistanceAscending	20	part001.c	
+001271e8	std::__tree<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::HWDestScaleInfo*>>>::__assign_unique<std::pair<unsigned_int_const,sdm::HWDestScaleInfo*>const*>	704	part001.c	
+001274a8	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::__push_back_slow_path<sdm::LayerRect_const&>	248	part001.c	
+001275a0	std::__sort<bool(*&)(sdm::LayerRect_const&,sdm::LayerRect_const&),sdm::LayerRect*>	1780	part001.c	
+00127c94	std::__sort4<bool(*&)(sdm::LayerRect_const&,sdm::LayerRect_const&),sdm::LayerRect*>	504	part001.c	
+00127e8c	std::__insertion_sort_3<bool(*&)(sdm::LayerRect_const&,sdm::LayerRect_const&),sdm::LayerRect*>	440	part001.c	
+00128044	std::__insertion_sort_incomplete<bool(*&)(sdm::LayerRect_const&,sdm::LayerRect_const&),sdm::LayerRect*>	1016	part001.c	
+0012843c	std::vector<std::pair<unsigned_int,unsigned_int>,std::allocator<std::pair<unsigned_int,unsigned_int>>>::__push_back_slow_path<std::pair<unsigned_int,unsigned_int>>	244	part001.c	
+00128530	std::__sort<bool(*&)(std::pair<unsigned_int,unsigned_int>,std::pair<unsigned_int,unsigned_int>),std::pair<unsigned_int,unsigned_int>*>	1260	part001.c	
+00128a1c	std::__sort3<bool(*&)(std::pair<unsigned_int,unsigned_int>,std::pair<unsigned_int,unsigned_int>),std::pair<unsigned_int,unsigned_int>*>	340	part001.c	
+00128b70	std::__sort4<bool(*&)(std::pair<unsigned_int,unsigned_int>,std::pair<unsigned_int,unsigned_int>),std::pair<unsigned_int,unsigned_int>*>	256	part001.c	
+00128c70	std::__sort5<bool(*&)(std::pair<unsigned_int,unsigned_int>,std::pair<unsigned_int,unsigned_int>),std::pair<unsigned_int,unsigned_int>*>	328	part001.c	
+00128db8	std::__insertion_sort_incomplete<bool(*&)(std::pair<unsigned_int,unsigned_int>,std::pair<unsigned_int,unsigned_int>),std::pair<unsigned_int,unsigned_int>*>	452	part001.c	
+00128f7c	sdm::Factory<sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>::Add	256	part001.c	
+0012907c	sdm::CreateStrategy	168	part001.c	
+00129124	sdm::StrategyImpl::StrategyImpl	888	part001.c	libhdr_tm.so
+0012949c	sdm::HWResourceInfo::HWResourceInfo	412	part001.c	
+00129638	sdm::StrategyImpl::~StrategyImpl	536	part001.c	
+00129850	sdm::StrategyImpl::~StrategyImpl	36	part001.c	
+00129874	sdm::StrategyImpl::Init	1944	part001.c	vendor.display.disable_fb_cropping | vendor.display.prioritize_cache_comp | vendor.display.disable_idle_time_hdr | vendor.display.disable_idle_time_video | sdm.disable_hdr_lut_gen | HDR_playback_strategies | StrategyImpl::%s: HDR LUT Generation disabled | StrategyImpl::%s: HDR 3D LUT generation failed!!
+0012a00c	sdm::StrategyImpl::TryFullSDE	468	part001.c	StrategyImpl::%s: app layer max is exceeeded app_layer_count: %d | TryFullSDE | StrategyImpl::%s: Skip is present | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012a1e0	sdm::StrategyImpl::TryHybrid	840	part001.c	StrategyImpl::%s: Blit layer[%d] = %d | TryHybrid | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012a528	sdm::StrategyImpl::TryCacheBased	980	part001.c	StrategyImpl::%s: Very few app layers to qualify | StrategyImpl::%s: not supported | TryCacheBased | StrategyImpl::%s: Nothing is changed. No batching needed | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012a8fc	sdm::StrategyImpl::TryLoadBased	776	part001.c	StrategyImpl::%s: Very few app layers to qualify | StrategyImpl::%s: Skip is present | StrategyImpl::%s: secure layer is present | TryLoadBased | StrategyImpl::%s: batch limit crossed...Try next strategy | StrategyImpl::%s: Priority layer index = %lu | StrategyImpl::%s: very few app Layers to qualify | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012ac04	sdm::StrategyImpl::TrySDEOnly	1864	part001.c	StrategyImpl::%s: Minimum one hw layer is needed for MDP composition | TrySDEOnly
+0012b34c	sdm::StrategyImpl::TryGPU	160	part001.c	
+0012b3ec	sdm::StrategyImpl::TryFullSDEwithSkip	700	part001.c	StrategyImpl::%s: Skip is not present | TryFullSDEwithSkip | StrategyImpl::%s: All layers are either marked as skip or all layers composed by GPU. | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012b6a8	sdm::StrategyImpl::TryS3D	152	part001.c	
+0012b740	sdm::StrategyImpl::TryS3DOnly	184	part001.c	
+0012b7f8	sdm::StrategyImpl::TryS3DMixed	272	part001.c	
+0012b908	sdm::StrategyImpl::TryS3DGpu	204	part001.c	
+0012b9d4	sdm::StrategyImpl::TryHDR	828	part001.c	StrategyImpl::%s: Strategy exceeding max_layers requirements. | TryHDR | StrategyImpl::%s: HDR Start: Set metadata operation = %d HDR layer index = %d
+0012bd10	sdm::StrategyImpl::TryPartialFB	1512	part001.c	Partial FB Aggregated ROI: | Partial FB Aggregated Aligned ROI: | StrategyImpl::%s: ROI is already fullscreen. | TryPartialFB | FB Slices[0] : | FB Slices[1] : | StrategyImpl::%s: Strategy exceeding max_layers requirements.
+0012c2f8	sdm::StrategyImpl::Start	676	part001.c	StrategyImpl::%s: HDR End: Reset metadata operation = %d | Start
+0012c59c	sdm::StrategyImpl::ResetLayerStats	152	part001.c	
+0012c634	sdm::StrategyImpl::ApplyROI	1480	part001.c	StrategyImpl::%s: layer[%d] is being marked as no-blend and full alpha | ApplyROI | StrategyImpl::%s: Marking layer[%d] as visible: %d | StrategyImpl::%s: No visible layer found!!
+0012cbfc	sdm::StrategyImpl::UpdateLayerStats	336	part001.c	
+0012cd4c	sdm::StrategyImpl::InitSDEOnly	532	part001.c	
+0012cf60	sdm::StrategyImpl::Stop	552	part001.c	StrategyImpl::%s: 0x%x SUCCEEDED for display = %d
+0012d188	sdm::StrategyImpl::NeedsFrameBufferRefresh	332	part001.c	
+0012d2d4	sdm::StrategyImpl::SetNextIdleTime	204	part001.c	
+0012d3a0	sdm::StrategyImpl::Reconfigure	348	part001.c	
+0012d4fc	sdm::StrategyImpl::SetCompositionState	168	part001.c	StrategyImpl::%s: composition type = %d, enable = %d | SetCompositionState | StrategyImpl::%s: Composition type %d state change not allowed.
+0012d5a4	sdm::StrategyImpl::Purge	88	part001.c	
+0012d5fc	sdm::StrategyImpl::SetIdleTimeoutMs	16	part001.c	
+0012d60c	sdm::StrategyImpl::SetIdleTimeoutMs	164	part001.c	StrategyImpl::%s: Idle timeout: active = %d, inactive = %d | SetIdleTimeoutMs | StrategyImpl::%s: Idle timeout not supported for display = %d, mode = %d
+0012d6b0	sdm::StrategyImpl::GetNextStrategy	416	part001.c	StrategyImpl::%s: Set SAFE mode, app_layer_count: %d | GetNextStrategy
+0012d850	sdm::StrategyImpl::GetStrategyTableIndex	516	part001.c	StrategyImpl::%s: index = %d | GetStrategyTableIndex
+0012da54	sdm::StrategyImpl::Reset	644	part001.c	
+0012dcd8	sdm::StrategyImpl::CanOptimizeForSmallUpdate	84	part001.c	
+0012dd2c	sdm::StrategyImpl::IsSmallUpdate	304	part001.c	
+0012de5c	sdm::StrategyImpl::IsLayerStackUpdating	68	part001.c	
+0012dea0	sdm::StrategyImpl::ResetHybridInfo	724	part001.c	
+0012e174	sdm::StrategyImpl::ResetLayerStatsComposition	472	part001.c	
+0012e34c	sdm::StrategyImpl::UpdateHWLayersInfo	2572	part001.c	
+0012ed58	sdm::StrategyImpl::IsPartialFBDoable	440	part001.c	StrategyImpl::%s: flags = %d not supported. | IsPartialFBDoable | StrategyImpl::%s: Only 1 app layer is present. | StrategyImpl::%s: Framebuffer scaling not supported. | StrategyImpl::%s: Layer = %d, has scaling or transform
+0012ef10	sdm::StrategyImpl::IsScalingNeeded	360	part001.c	src_domain | dst_domain | in_rect | out_rect
+0012f078	sdm::StrategyImpl::GeneratePartialFBROI	388	part001.c	
+0012f1fc	sdm::StrategyImpl::ValidatePartialFBOverlaps	552	part001.c	StrategyImpl::%s: Overlaps: present: %d, new: %d | ValidatePartialFBOverlaps
+0012f424	sdm::StrategyImpl::ValidatePartialFBBlending	328	part001.c	StrategyImpl::%s: Bottom most layer = %d is non opaque, or smaller than ROI. | ValidatePartialFBBlending
+0012f56c	sdm::StrategyImpl::HasSecureDisplay	104	part001.c	
+0012f5d4	sdm::Layer::Layer	420	part001.c	
+0012f778	sdm::StrategyImpl::IsLayerUpdating	44	part001.c	
+0012f7a4	sdm::StrategyImpl::UpdateCursorInfo	124	part001.c	
+0012f820	sdm::StrategyImpl::IsValidForScissor	380	part001.c	
+0012f99c	sdm::StrategyImpl::UpdateLayersForHybrid	1480	part001.c	StrategyImpl::%s: Layer index = %d compType = kCompositionBlit hw_layer_index = %d | UpdateLayersForHybrid | StrategyImpl::%s: blit_target_layer index = %d | blit_target_layer src_rect | blit_target_layer dst_rect | StrategyImpl::%s: ScissorLayer index = %d with BottomLayer index = %d | Orig dst_rect | Orig src_rect | StrategyImpl::%s: Layer index = %d compType = kCompositionHybrid hw_layer_index = %d | StrategyImpl::%s: After Scissor: layer index = %d with Blit layer index = %d | Modified dst_rect | Modified src_rect
+0012ff64	sdm::StrategyImpl::HasInvisibleSolidFill	112	part001.c	
+0012ffd4	sdm::StrategyImpl::UpdateCachedLayersBatch	476	part001.c	StrategyImpl::%s: max_batch_start: %d max_batch_end: %d max_batch_count:%d | UpdateCachedLayersBatch
+001301b0	sdm::StrategyImpl::UpdateFrameBufferRect	524	part001.c	src_domain | dst_domain | in_rect | out_rect
+001303bc	sdm::StrategyImpl::IntersectingUpdatingLayers	300	part001.c	StrategyImpl::%s: from_index:%d to_index:%d index:%d | IntersectingUpdatingLayers
+001304e8	sdm::StrategyImpl::AreLayersIntersecting	96	part001.c	
+00130548	sdm::StrategyImpl::IsSDEOnlyLayer	556	part001.c	
+00130774	sdm::StrategyImpl::GetDstRects	456	part001.c	src_domain | dst_domain | in_rect | out_rect
+0013093c	sdm::StrategyImpl::AreLayersScaled	464	part001.c	src_domain | dst_domain | in_rect | out_rect
+00130b0c	sdm::StrategyImpl::ScaleDisplayFrame	224	part001.c	src_domain | dst_domain | in_rect | out_rect
+00130bec	sdm::StrategyImpl::GetDirtyRegionArea	76	part001.c	
+00130c38	sdm::StrategyImpl::GetFrameBufferArea	84	part001.c	
+00130c8c	sdm::StrategyImpl::IsScissorLayer	64	part001.c	
+00130ccc	sdm::StrategyImpl::CalculateCropRects	464	part001.c	
+00130e9c	sdm::StrategyImpl::DumpLayerStack	500	part001.c	StrategyImpl::%s: LayerStack Index = %d CompType = %d | DumpLayerStack | src_rect | dst_rect | StrategyImpl::%s: Blit Rect index = %d | blt_rect
+00131090	sdm::StrategyImpl::CalculateCut	108	part001.c	
+001310fc	sdm::StrategyImpl::DeInterlaceHWLayer	140	part001.c	
+00131188	sdm::StrategyImpl::IsFullFrameUpdate	268	part001.c	
+00131294	sdm::StrategyImpl::ScaleHWLayer	288	part001.c	src_domain | dst_domain | in_rect | out_rect
+001313b4	sdm::StrategyImpl::MapHWLayer	184	part001.c	
+0013146c	sdm::StrategyImpl::IsFbCropped	272	part001.c	
+0013157c	sdm::StrategyImpl::MapDisplayRect	116	part001.c	
+001315f0	sdm::StrategyImpl::MarkLayersForToneMap	392	part001.c	
+00131778	sdm::StrategyImpl::HandleHDR	952	part001.c	StrategyImpl::%s: HW layer count = %d previous gamma = %d current gamma = %d | HandleHDR | StrategyImpl::%s: Set Tonemap for Layer[%d]
+00131b30	sdm::StrategyImpl::UpdateSDMLayerRequestFormat	748	part001.c	StrategyImpl::%s: Tonemapped Layer Width = %d Height = %d Size = %d | UpdateSDMLayerRequestFormat
+00131e1c	sdm::StrategyImpl::Generate3DLut	1788	part001.c	StrategyImpl | Generate3DLut | HDR_LIB | StrategyImpl::%s: SDM LayerRequests: Tonemap = %d Format = %d Width = %d Height = %d
+00132518	sdm::StrategyImpl::DumpColorMetaData	480	part001.c	StrategyImpl::%s: Color Metadata for Layer[%d]: | DumpColorMetaData | StrategyImpl::%s: Primaries = %d, Range = %d, Transfer = %d, Matrix Coeffs = %d | StrategyImpl::%s: RGB Primaries[%d][%d] = %d | StrategyImpl::%s: White Point[0] = %d White Point[1] = %d | StrategyImpl::%s: Max Disp Luminance = %d Min Disp Luminance= %d
+001326f8	sdm::StrategyImpl::GetSDEOnlyPriority	192	part001.c	
+001327b8	sdm::OptimizePerf	356	part001.c	
+0013291c	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__emplace_hint_unique_key_args<sdm::HWSubBlockType,std::pair<sdm::HWSubBlockType_const,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>const&>	300	part001.c	
+00132a48	std::__tree<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::__map_value_compare<sdm::HWSubBlockType,std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>,std::less<sdm::HWSubBlockType>,true>,std::allocator<std::__value_type<sdm::HWSubBlockType,std::vector<sdm::LayerBufferFormat,std::allocator<sdm::LayerBufferFormat>>>>>::__find_equal<sdm::HWSubBlockType>	476	part001.c	
+00132c24	std::__tree<std::__value_type<unsigned_int,sdm::LayerStack>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::LayerStack>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::LayerStack>>>::destroy	80	part001.c	
+00132c74	std::__tree<std::__value_type<GammaTransfer,Lut3d>,std::__map_value_compare<GammaTransfer,std::__value_type<GammaTransfer,Lut3d>,std::less<GammaTransfer>,true>,std::allocator<std::__value_type<GammaTransfer,Lut3d>>>::destroy	64	part001.c	
+00132cb4	std::vector<GammaTransfer,std::allocator<GammaTransfer>>::assign<GammaTransfer_const*>	332	part001.c	
+00132e00	std::vector<sdm::LayerRect,std::allocator<sdm::LayerRect>>::assign<sdm::LayerRect*>	332	part001.c	
+00132f4c	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>>>::__find_equal<std::string>	292	part001.c	
+00133070	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::__push_back_slow_path<sdm::Layer_const&>	1580	part001.c	
+0013369c	std::vector<sdm::Layer,std::allocator<sdm::Layer>>::assign<sdm::Layer_const*>	756	part001.c	
+00133990	std::vector<GammaTransfer,std::allocator<GammaTransfer>>::__push_back_slow_path<GammaTransfer_const&>	244	part001.c	
+00133a84	std::vector<GammaTransfer,std::allocator<GammaTransfer>>::__push_back_slow_path<GammaTransfer>	244	part001.c	
+00133b78	std::vector<GammaTransfer,std::allocator<GammaTransfer>>::assign<GammaTransfer*>	332	part001.c	
+00133cc4	std::vector<unsigned_int,std::allocator<unsigned_int>>::assign<unsigned_int_const*>	332	part001.c	
+00133e10	std::vector<unsigned_int,std::allocator<unsigned_int>>::__push_back_slow_path<unsigned_int>	244	part001.c	
+00133f04	_GLOBAL__sub_I_strategy_impl.cpp	156	part001.c	sdm.strategy.default
+00133fa0	sdm::GetPipeAlloc	188	part001.c	Resource_Common::%s:  No PipeAlloc implementation available | GetPipeAlloc
+0013405c	sdm::CalculateDecimation	68	part001.c	
+001340a0	sdm::SetDecimationFactor	172	part001.c	
+0013414c	sdm::SetMaxDecimation	52	part001.c	
+00134180	sdm::IsScalingNeeded	92	part001.c	
+001341dc	sdm::GetSubBlockType	20	part001.c	
+001341f0	sdm::GetTileHeight	44	part001.c	
+0013421c	sdm::IsYuv	12	part001.c	
+00134228	sdm::GetVerticalOffset	52	part001.c	
+0013425c	sdm::IsFormatSupported	388	part001.c	
+001343e0	sdm::PipeAlloc::PipeAlloc	440	part001.c	
+00134598	sdm::PipeAlloc::Init	1472	part001.c	PipeAlloc::%s: Number of H/W pipes is Zero! | PipeAlloc::%s: SetRectPriority: Unknown pipe type = %d! | SetRectPriority | PipeAlloc::%s: Invalid pipe[%d] type: %d
+00134b58	sdm::PipeAlloc::SetRectPriority	188	part001.c	
+00134c14	sdm::PipeAlloc::Start	596	part001.c	PipeAlloc::%s: Clear pipe:hw_block_id = %d, pipe_index = %d | Start
+00134e68	sdm::PipeAlloc::ReclaimSharedDMA	200	part001.c	
+00134f30	sdm::PipeAlloc::DisableMultiRect	20	part001.c	
+00134f44	sdm::PipeAlloc::PurgeSharedDMA	240	part001.c	
+00135034	sdm::PipeAlloc::ClearReleasingPipe	424	part001.c	PipeAlloc::%s: Clear pipe:%d %d | ClearReleasingPipe
+001351dc	sdm::PipeAlloc::ClearSyncHandle	76	part001.c	
+00135228	sdm::PipeAlloc::GetParallelFetchOffset	44	part001.c	
+00135254	sdm::PipeAlloc::SearchPipe	904	part001.c	
+001355dc	sdm::PipeAlloc::IsReserved	80	part001.c	
+0013562c	sdm::PipeAlloc::CheckMultiRect	1200	part001.c	PipeAlloc::%s: Invalid Layer Index(index1:%d, index2:%d) | CheckMultiRect | PipeAlloc::%s: HWLayers pointer NULL
+00135adc	sdm::PipeAlloc::CanReusePipe	124	part001.c	
+00135b58	sdm::PipeAlloc::NextPipe	112	part001.c	
+00135bc8	sdm::PipeAlloc::GetPipe	296	part001.c	
+00135cf0	sdm::PipeAlloc::GetPipeSecondary	252	part001.c	
+00135dec	sdm::PipeAlloc::GetRequiredPipeType	288	part001.c	
+00135f0c	sdm::PipeAlloc::PostCommit	780	part001.c	PipeAlloc::%s: Pipe acquired index = %d, type = %d, pipe_id = %x | PostCommit | PipeAlloc::%s: Pipe to release index = %d, type = %d, pipe_id = %x
+00136218	sdm::PipeAlloc::Purge	324	part001.c	
+0013635c	sdm::PipeAlloc::AcquirePipes	2200	part001.c	PipeAlloc::%s: 2 pipes acquired, layer index = %d, left_pipe = %x, right_pipe = %x | AcquirePipes | PipeAlloc::%s: 1 pipe acquired, layer = %d, pipe = %x | right | PipeAlloc::%s: Get %s pipe failed: hw_block_id = %d, format = %d, scaling = %d | PipeAlloc::%s: Multiple rects cannot be swapped! | SwapPipeRects
+00136bf4	sdm::PipeAlloc::GetPriorityList	1412	part001.c	
+00137178	sdm::PipeAlloc::ResourceStateLog	328	part001.c	PipeAlloc::%s: ==== resource manager pipe state ==== | ResourceStateLog | PipeAlloc::%s: index = %d, id = %x, reserved = %d, state = %d, hw_block = %d, dedicated = %d sync_handle = %d | PipeAlloc::%s: rotator = %d, pipe index = %x, client_bit_mask = %x, request_bit_mask = %x
+001372c0	sdm::PipeAlloc::SwapPipeRects	144	part001.c	PipeAlloc::%s: Multiple rects cannot be swapped! | SwapPipeRects
+00137350	sdm::PipeAlloc::ClearReservedPipes	100	part001.c	
+001373b4	sdm::PipeAlloc::ValidateMultiRectSource	268	part001.c	
+001374c0	sdm::PipeAlloc::CheckParallelFetchMixerLimitation	128	part001.c	
+00137540	sdm::PipeAlloc::AcquireSharedDMA	1060	part001.c	PipeAlloc::%s: Overwrite dedicated block %d | AcquireSharedDMA | PipeAlloc::%s: Shared DMA pipe is not available! | PipeAlloc::%s: pipe %x is reserved by block:%d | PipeAlloc::%s: pipe %x is not ready for rotator
+00137964	sdm::PipeAlloc::GetCursorPipeId	96	part001.c	
+001379c4	sdm::PipeAlloc::ResetScalarLUT	88	part001.c	
+00137a1c	sdm::PipeAlloc::~PipeAlloc	184	part001.c	
+00137ad4	sdm::PipeAlloc::~PipeAlloc	176	part001.c	
+00137b84	sdm::PipeAlloc::GetMaxPlanes	8	part001.c	
+00137b8c	std::__tree<std::__value_type<unsigned_int,unsigned_int>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,unsigned_int>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,unsigned_int>>>::destroy	64	part001.c	
+00137bcc	std::vector<sdm::PipeAllocIntf::SourcePipe,std::allocator<sdm::PipeAllocIntf::SourcePipe>>::__append	772	part001.c	
+00137ed0	std::vector<unsigned_int,std::allocator<unsigned_int>>::__push_back_slow_path<unsigned_int_const&>	244	part001.c	
+00137fc4	std::vector<unsigned_char,std::allocator<unsigned_char>>::__push_back_slow_path<unsigned_char_const&>	224	part001.c	
+001380a4	std::vector<std::pair<sdm::HWPipeInfo*,sdm::LayerBufferFormat>,std::allocator<std::pair<sdm::HWPipeInfo*,sdm::LayerBufferFormat>>>::__push_back_slow_path<std::pair<sdm::HWPipeInfo*,sdm::LayerBufferFormat>>	248	part001.c	
+0013819c	sdm::PipeAllocDrm::PipeAllocDrm	404	part001.c	
+00138330	sdm::PipeAllocDrm::Init	1020	part001.c	vendor.display.disable_multirect | PipeAllocDrm::%s: pipe->type=%d pipe_id =%d | PipeAllocDrm::%s: Registered  Total Pipes=%d SDma/virtual_pipes=%d
+0013872c	sdm::PipeAllocDrm::Start	144	part001.c	
+001387bc	sdm::PipeAllocDrm::Purge	136	part001.c	
+00138844	sdm::PipeAllocDrm::ClearReservedPipes	132	part001.c	
+001388c8	sdm::PipeAllocDrm::PostCommit	712	part001.c	PipeAllocDrm::%s: Pipe acquired type = %d, pipe_id = %x | PostCommit | PipeAllocDrm::%s: Pipe to release type = %d, pipe_id = %x
+00138b90	sdm::PipeAllocDrm::ResetScalarLUT	72	part001.c	
+00138bd8	sdm::PipeAllocDrm::SwapSrcPipes	116	part001.c	
+00138c4c	sdm::PipeAllocDrm::HandleSplit	208	part001.c	
+00138d1c	sdm::PipeAllocDrm::GetCursorPipeId	100	part001.c	
+00138d80	sdm::PipeAllocDrm::ReservePipe	188	part001.c	
+00138e3c	sdm::PipeAllocDrm::CanReusePipe	92	part001.c	
+00138e98	sdm::PipeAllocDrm::GetPipePreferences	248	part001.c	
+00138f90	sdm::PipeAllocDrm::GetRequiredPipeType	228	part001.c	
+00139074	sdm::PipeAllocDrm::~PipeAllocDrm	112	part001.c	
+001390e4	sdm::PipeAllocDrm::~PipeAllocDrm	108	part001.c	
+00139150	sdm::PipeAllocDrm::GetMaxPlanes	60	part001.c	
+0013918c	sdm::PipeAllocDrm::DisableMultiRect	12	part001.c	
+00139198	std::vector<sdm::PipeAllocIntf::SourcePipe*,std::allocator<sdm::PipeAllocIntf::SourcePipe*>>::__push_back_slow_path<sdm::PipeAllocIntf::SourcePipe*const&>	244	part001.c	
+0013928c	sdm::PipeAllocDrm::PipeReclaim::operator()	328	part001.c	
+001393d4	sdm::PipeAllocSdma2::PipeAllocSdma2	60	part001.c	
+00139410	sdm::PipeAllocSdma2::AcquirePipes	972	part001.c	
+001397dc	sdm::PipeAllocSdma2::GetVirtualPipe	972	part001.c	
+00139ba8	sdm::PipeAllocSdma2::GetRealPipe	120	part001.c	
+00139c20	sdm::PipeAllocSdma2::MaximizeSerialFetch	1792	part001.c	
+0013a320	sdm::PipeAllocSdma2::CheckSerialFetch	168	part001.c	
+0013a3c8	sdm::PipeAllocSdma2::CheckParallelFetch	288	part001.c	
+0013a4e8	sdm::PipeAllocSdma2::GetCursorPipeId	4	part001.c	
+0013a4ec	sdm::PipeAllocSdma2::SearchRealPipe	384	part001.c	
+0013a66c	sdm::PipeAllocSdma2::~PipeAllocSdma2	80	part001.c	
+0013a6bc	sdm::PipeAllocSdma2::~PipeAllocSdma2	156	part001.c	
+0013a758	std::vector<std::tuple<sdm::PipeAllocIntf::SourcePipe*,sdm::HWPipeInfo*,sdm::HWPipeInfo*>,std::allocator<std::tuple<sdm::PipeAllocIntf::SourcePipe*,sdm::HWPipeInfo*,sdm::HWPipeInfo*>>>::__push_back_slow_path<std::tuple<sdm::PipeAllocIntf::SourcePipe*,sdm::HWPipeInfo*,sdm::HWPipeInfo*>>	300	part001.c	
+0013a884	sdm::Factory<sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>::Add	256	part001.c	
+0013a984	sdm::CreateResource	320	part001.c	
+0013aac4	sdm::ResourceImpl::ResourceImpl	248	part001.c	
+0013abbc	sdm::ResourceImpl::~ResourceImpl	164	part001.c	
+0013ac60	sdm::ResourceImpl::~ResourceImpl	36	part001.c	
+0013ac84	sdm::ResourceImpl::Init	500	part001.c	ResourceImpl::%s: Number of rotator is over the limit! %d | ResourceImpl::%s: Max scaling setting is invalid! max_scale_down = %d, max_scale_up = %d | vendor.display.disable_src_de | ResourceImpl::%s: Enabling source DE
+0013ae78	sdm::ResourceImpl::RegisterDisplay	1124	part001.c	ResourceImpl::%s: RegisterDisplay, invalid type %d | RegisterDisplay
+0013b2dc	sdm::ResourceImpl::AllocDestScalarBlock	372	part001.c	
+0013b450	sdm::ResourceImpl::InitDestScalarBlock	616	part001.c	
+0013b6b8	sdm::ResourceImpl::IsDestScalingNeeded	32	part001.c	
+0013b6d8	sdm::ResourceImpl::SetSplitConfig	332	part001.c	
+0013b824	sdm::ResourceImpl::UnregisterDisplay	236	part001.c	
+0013b910	sdm::ResourceImpl::DeallocDestScalarBlock	20	part001.c	
+0013b924	sdm::ResourceImpl::ReconfigureDisplay	696	part001.c	
+0013bbdc	sdm::ResourceImpl::Start	152	part001.c	
+0013bc74	sdm::ResourceImpl::Stop	8	part001.c	
+0013bc7c	sdm::ResourceImpl::Prepare	84	part001.c	
+0013bcd0	sdm::ResourceImpl::DoPrepare	2060	part001.c	ResourceImpl::%s: ==== Resource reserving start: hw_block = %d ==== | DoPrepare | ResourceImpl::%s: layer count exceeds max source rect limit of %d, layer count %d | ResourceImpl::%s: layer count should not be zero | ResourceImpl::%s: layer count exceeds max mixer stage limit of %d, layer count %d | ResourceImpl::%s: Resource config validation failed | ResourceImpl::%s: Scale data configuration has failed! | ResourceImpl::%s: Resource config failed | ResourceImpl::%s: IGC is not supported for buffer format = %d | IsValidIGC | ResourceImpl::%s: IGC is not supported for cursor pipes | ResourceImpl::%s: IGC is not supported for premultiplied alpha format | ResourceImpl::%s: Resource reserving failed! hw_block = %d | ResourceImpl::%s: Perf validation failed! hw_block = %d
+0013c4dc	sdm::ResourceImpl::GetCompressionRatio	120	part001.c	
+0013c554	sdm::ResourceImpl::IsValidIGC	256	part001.c	ResourceImpl::%s: IGC is not supported for cursor pipes | IsValidIGC | ResourceImpl::%s: IGC is not supported for premultiplied alpha format | ResourceImpl::%s: IGC is not supported for buffer format = %d
+0013c654	sdm::ResourceImpl::AssignRotator	308	part001.c	ResourceImpl::%s: Rotator does not support input format %x | AssignRotator | ResourceImpl::%s: Rotator does not support output format %x
+0013c788	sdm::ResourceImpl::PostPrepare	20	part001.c	
+0013c79c	sdm::ResourceImpl::Commit	84	part001.c	
+0013c7f0	sdm::ResourceImpl::PostCommit	232	part001.c	ResourceImpl::%s: Resource for hw_block = %d | PostCommit
+0013c8d8	sdm::ResourceImpl::Purge	176	part001.c	ResourceImpl::%s: Rotator purge failed for display %d | Purge
+0013c988	sdm::ResourceImpl::SetMaxMixerStages	100	part001.c	ResourceImpl::%s: Max mixer stages = %d and that should be in between 1 to %d | SetMaxMixerStages
+0013c9ec	sdm::ResourceImpl::SetRotatorOutputFormat	752	part001.c	
+0013ccdc	sdm::ResourceImpl::ValidateCursorConfig	344	part001.c	
+0013ce34	sdm::ResourceImpl::ValidateAndSetCursorPosition	512	part001.c	ResourceImpl::%s: hw_layer_count = %d | ValidateAndSetCursorPosition | ResourceImpl::%s: Cursor position out of bounds, dropping new position
+0013d034	sdm::ResourceImpl::SetMaxBandwidthMode	132	part001.c	ResourceImpl::%s: new bandwidth mode=%d | SetMaxBandwidthMode
+0013d0b8	sdm::ResourceImpl::SetDetailEnhancerData	52	part001.c	
+0013d0ec	sdm::ResourceImpl::GetScaleLutConfig	36	part001.c	
+0013d110	sdm::ResourceImpl::Perform	268	part001.c	ResourceImpl::%s: Invalid command %d | Perform
+0013d21c	std::__tree<std::__value_type<unsigned_int,sdm::LutState*>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::LutState*>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::LutState*>>>::destroy	64	part001.c	
+0013d25c	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>>>::__find_equal<std::string>	292	part001.c	
+0013d380	std::vector<sdm::ResourceImpl::SplitType,std::allocator<sdm::ResourceImpl::SplitType>>::assign<sdm::ResourceImpl::SplitType_const*>	332	part001.c	
+0013d4cc	std::vector<sdm::ResourceImpl::SplitType,std::allocator<sdm::ResourceImpl::SplitType>>::__push_back_slow_path<sdm::ResourceImpl::SplitType>	244	part001.c	
+0013d5c0	_GLOBAL__sub_I_resource_impl.cpp	156	part001.c	sdm.resource.default
+0013d65c	sdm::ResourceImpl::RotationConfig	1268	part001.c	ResourceImpl::%s: flip_horizontal = %d, split_alignment = %d downscale = %f, width_alignment = %d, split_count = %d | RotationConfig
+0013db50	sdm::ResourceImpl::SrcSplitConfig	572	part001.c	
+0013dd8c	sdm::ResourceImpl::SplitRect	256	part001.c	
+0013de8c	sdm::ResourceImpl::DisplaySplitConfig	1688	part001.c	ResourceImpl::%s: Need more than 2 pipes: left width = %.0f, right width = %.0f | DisplaySplitConfig
+0013e524	sdm::ResourceImpl::CalculateCropRects	464	part001.c	
+0013e6f4	sdm::ResourceImpl::PreConfig	2248	part001.c	Invalid crop rect | Invalid dst rect | ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f, rotator_scale_factor = %f | GetRotatorScaleFactor | ResourceImpl::%s: rotate num = %d, scale_x = %.2f | PreConfig | rotate src | rotate dst | ResourceImpl::%s: Layer %zu: Split src_width %f, dst_width %f, src_height %f, dst_height %f pipe_clk_factor %f
+0013efbc	sdm::ResourceImpl::ValidateLayerParams	480	part001.c	ResourceImpl::%s: Single buffer layer with rotation not supported | ResourceImpl::%s: Secure Display Buffer with rotation not supported | ValidateLayerParams | ResourceImpl::%s: Invalid input buffer format %d | Invalid crop rect | Invalid dst rect | ResourceImpl::%s: Upscaling = %f x %f exceeds max scaling = %d
+0013f19c	sdm::ResourceImpl::ValidateDimensions	456	part001.c	ResourceImpl::%s: Input ROI is not integral | ValidateDimensions | Invalid crop rect | Invalid dst rect | ResourceImpl::%s: dst ROI is too small w = %.0f, h = %.0f, right = %.0f, bottom = %.0f | ResourceImpl::%s: src ROI is too small w = %.0f, h = %.0f, right = %.0f, bottom = %.0f
+0013f364	sdm::ResourceImpl::GetScaleFactor	212	part001.c	Invalid crop rect | Invalid dst rect
+0013f438	sdm::ResourceImpl::CanEnforceRotator	40	part001.c	
+0013f460	sdm::ResourceImpl::GetRotatorScaleFactor	224	part001.c	ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f, rotator_scale_factor = %f | GetRotatorScaleFactor
+0013f540	sdm::ResourceImpl::Config	1404	part001.c	ResourceImpl::%s: ==== layer = %d, left pipe valid = %d ==== | Config | input layer src_rect | input layer dst_rect | cropped src_rect | cropped dst_rect | left pipe src | left pipe dst | right pipe src | right pipe dst | ResourceImpl::%s: z_order is over the limit of max_mixer_stages = %d
+0013fabc	sdm::ResourceImpl::AlignPipeConfig	864	part001.c	ResourceImpl::%s: left_pipe should not be invalid | AlignPipeConfig | ResourceImpl::%s: AlignPipeConfig failed
+0013fe1c	sdm::ResourceImpl::DestScalarConfig	388	part001.c	
+0013ffa0	sdm::ResourceImpl::CalculateCut	108	part001.c	
+0014000c	sdm::ResourceImpl::GetCropAndDestination	232	part001.c	Invalid crop rect | Invalid dst rect
+001400f4	sdm::ResourceImpl::ValidatePipeParams	128	part001.c	
+00140174	sdm::ResourceImpl::ValidateScaling	436	part001.c	ResourceImpl::%s: Scaling up is over limit scale_x = %f | Invalid crop rect | Invalid dst rect | ResourceImpl::%s: Scaling up is over limit scale_y = %f | ValidateUpScaling | ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f
+00140328	sdm::ResourceImpl::ValidateDownScaling	536	part001.c	GetRotatorScaleFactor | ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f, rotator_scale_factor = %f | ValidateDownScaling | ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f | ResourceImpl::%s: Scaling down is over the limit: scale_x = %.0f, scale_y = %.0f, has_deci = %d, disable_deci = %d, rota
+00140540	sdm::ResourceImpl::ValidateUpScaling	220	part001.c	ResourceImpl::%s: Scaling up is over limit scale_x = %f | ResourceImpl::%s: Scaling up is over limit scale_y = %f | ValidateUpScaling | ResourceImpl::%s: scale_x = %.4f, scale_y = %.4f
+0014061c	sdm::ResourceImpl::SetPipeInfo	124	part001.c	
+00140698	sdm::ResourceImpl::ConfigureDestScaleData	1164	part001.c	
+00140b24	sdm::ResourceImpl::ConfigurePipeScaleData	1992	part001.c	ResourceImpl::%s: Enabling DE for VIG Pipe! | ConfigurePipeScaleData
+001412ec	sdm::ResourceImpl::IsDEForVIGDoable	308	part001.c	ResourceImpl::%s: DE for VIG is disabled | IsDEForVIGDoable | ResourceImpl::%s: Left pipe src w = %d, dst w = %d, src h = %d, dst h = %d | ResourceImpl::%s: Right pipe src w = %d, dst w = %d, src h = %d, dst h = %d
+00141420	sdm::ResourceImpl::GetSplitInfo	608	part001.c	ResourceImpl::%s: current_max_clk_width %f, max_width %f | GetSplitInfo | ResourceImpl::%s: reached max width, bail out partial split
+00141680	sdm::ResourceImpl::SetSplitInfo	220	part001.c	
+0014175c	sdm::ResourceImpl::MarkSplitMust	1152	part001.c	ResourceImpl::%s:  Must Split Layer %zu | MarkSplitMust | ResourceImpl::%s:  max_clk_width = %f
+00141bdc	sdm::ResourceImpl::LogSplitConfig	320	part001.c	ResourceImpl::%s: Index | Enable Split | Must Split | Pipe Width | LogSplitConfig | ResourceImpl::%s: ------+--------------+------------+----------- | ResourceImpl::%s:   %d   |      %d       |     %d      |%f
+00141d1c	std::vector<sdm::ResourceImpl::LayerSplitInput,std::allocator<sdm::ResourceImpl::LayerSplitInput>>::__push_back_slow_path<sdm::ResourceImpl::LayerSplitInput_const&>	296	part001.c	
+00141e44	sdm::Rotator::Rotator	20	part001.c	
+00141e58	sdm::Rotator::Init	176	part001.c	Rotator::%s: Failed to open rotator device
+00141f08	sdm::Rotator::Deinit	304	part001.c	Rotator::%s: Failed to close rotator device | Deinit
+00142038	sdm::Rotator::RegisterDisplay	80	part001.c	
+00142088	sdm::Rotator::UnregisterDisplay	104	part001.c	
+001420f0	sdm::Rotator::Purge	52	part001.c	
+00142124	sdm::Rotator::ReconfigureDisplay	12	part001.c	
+00142130	sdm::Rotator::Prepare	164	part001.c	Rotator::%s: Prepare rotator session failed for display %d | Rotator::%s: Rotator validation failed for display %d | Prepare
+001421d4	sdm::Rotator::PrepareSessions	664	part001.c	
+0014246c	sdm::Rotator::PostPrepare	156	part001.c	
+00142508	sdm::Rotator::Commit	256	part001.c	Rotator::%s: Rotator commit failed for display %d | Commit
+00142608	sdm::Rotator::GetOutputBuffers	160	part001.c	
+001426a8	sdm::Rotator::PostCommit	240	part001.c	Rotator::%s: Rotator Post commit failed for display %d | PostCommit
+00142798	sdm::Rotator::GetMaxRotatorDownScaleRatio	92	part001.c	Rotator::%s: Unsupported buffer layout = %d | GetMaxRotatorDownScaleRatio
+001427f4	sdm::Rotator::GetAlignedSource	132	part001.c	
+00142878	sdm::SessionManager::SessionManager	720	part001.c	vendor.display.rotator_sync_alloc | SessionManager::%s: Allocate buffers synchronously = %d | SessionManager
+00142b48	sdm::SessionManager::Start	100	part001.c	
+00142bac	sdm::SessionManager::NeedsNewSession	308	part001.c	
+00142ce0	sdm::SessionManager::SetBufferInfo	88	part001.c	
+00142d38	sdm::SessionManager::NeedsReconfiguration	224	part001.c	
+00142e18	sdm::SessionManager::ReconfigureSession	180	part001.c	
+00142ecc	sdm::SessionManager::OpenSession	932	part001.c	SessionManager::%s: Src buffer: width = %d, height = %d, format = %d | OpenSession | SessionManager::%s: buffer_count = %d, secure = %d, frame_rate = %d | src_rect | dst_rect | SessionManager::%s: Acquire new session Output: unaligned WxH = %dx%d, format = %d, session_id = %d, client_id = %d, act | SessionManager::%s: Acquire existing session Output: unaligned WxH = %dx%d, format = %d, session_id = %d, client_id = %d
+00143270	sdm::SessionManager::AcquireSession	580	part001.c	
+001434b4	sdm::AllocateBufferAsync	12	part001.c	
+001434c0	sdm::SessionManager::SetupBuffer	384	part001.c	SessionManager::%s: Allocate buffer: session = %d, index = %d | SetupBuffer
+00143640	sdm::SessionManager::SetupCurrentBuffer	8	part001.c	
+00143648	sdm::SessionManager::SetupFutureBuffer	68	part001.c	
+0014368c	sdm::SessionManager::AllocateBuffer	184	part001.c	SessionManager::%s: Async task was not scheduled. | AllocateBuffer
+00143744	sdm::SessionManager::GetNextBuffer	836	part001.c	SessionManager::%s: O/p buf: fd = %d, aligned WxH = %dx%d, stride = %d, size = %u, Session: curr_index = %d, session_id  | GetNextBuffer | SessionManager::%s: Get buffer: session = %d, index = %d | SessionManager::%s: Async task was not scheduled. | AllocateBuffer | SessionManager::%s: Buffer allocation failed for session = %d, index = %d
+00143a88	sdm::SessionManager::Stop	232	part001.c	SessionManager::%s: session_id = %d, active_session_count = %d, client_id %d
+00143b70	sdm::SessionManager::ReleaseSession	1116	part001.c	SessionManager::%s: Free buffer: session = %d, index = %d | ReleaseSession
+00143fcc	sdm::SessionManager::SetFenceFd	128	part001.c	SessionManager::%s: session_id %d, curr_index = %d, acquire_fd %d, release_fd %d, client_id %d | SetFenceFd
+0014404c	sdm::SessionManager::SetBufferId	28	part001.c	
+00144068	sdm::HWSessionConfig::operator==	356	part001.c	
+001441cc	std::__make_async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>	364	part001.c	thread constructor failed
+00144338	std::__assoc_sub_state::~__assoc_sub_state	76	part001.c	
+00144384	std::__async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>::~__async_assoc_state	84	part001.c	
+001443d8	std::__async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>::__on_zero_shared	44	part001.c	
+00144404	std::__async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>::__execute	176	part001.c	
+001444b4	std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(std::__async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>::*)(),std::__async_assoc_state<sdm::DisplayError,std::__async_func<sdm::DisplayError(*)(sdm::BufferAllocator*,sdm::BufferInfo*),sdm::BufferAllocator*,sdm::SessionManager::BufferContext*>>*>>	116	part001.c	
+00144528	std::__assoc_state<sdm::DisplayError>::move	176	part001.c	
+001445d8	std::vector<sdm::SessionManager::BufferContext,std::allocator<sdm::SessionManager::BufferContext>>::__append	1444	part001.c	
+00144b7c	std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>	244	part001.c	
+00144c70	sdm::BandwidthCalc::Configure	40	part001.c	
+00144c98	sdm::BandwidthCalc::Validate	104	part001.c	BandwidthCalc::%s: Validate: Invalid display = %d | Validate
+00144d00	sdm::BandwidthCalc::CheckDisplayPerf	252	part001.c	
+00144dfc	sdm::BandwidthCalc::CalculateWriteBackPerf	288	part001.c	
+00144f1c	sdm::BandwidthCalc::CalcPrefillLineTime	80	part001.c	
+00144f6c	sdm::BandwidthCalc::UnsetPerfConfig	44	part001.c	
+00144f98	sdm::BandwidthCalc::GetPipeBw	344	part001.c	
+001450f0	sdm::BandwidthCalc::GetPrefillBw	448	part001.c	
+001452b0	sdm::BandwidthCalc::GetDecimatedBpp	204	part001.c	BandwidthCalc::%s: Invalid buffer format: %x | GetDecimatedBpp
+0014537c	sdm::BandwidthCalc::GetMinPrefillLineTime	24	part001.c	
+00145394	sdm::BandwidthCalc::GetOverlapBw	744	part001.c	
+0014567c	sdm::BandwidthCalc::GetClockForPipe	192	part001.c	
+0014573c	sdm::BandwidthCalc::GetQSEED3Clock	260	part001.c	
+00145840	sdm::BandwidthCalc::GetLayerMixerClock	132	part001.c	
+001458c4	sdm::BandwidthCalc::CalculateDisplayClock	1404	part001.c	BandwidthCalc::%s: Display[%d]: %s pipe clock: %f exceeds system limit: %f (MHz)! | CalculateDisplayClock | right
+00145e40	sdm::BandwidthCalc::CalculateDisplayBw	1200	part001.c	right | BandwidthCalc::%s: Display[%d]: %s pipe bandwidth exceeds limit for layer[%d], pipe_bw=%f, prefill_bw=%f, bw_limit=%f | CalculateDisplayBw
+001462f0	sdm::BandwidthCalc::CheckSystemPerf	340	part001.c	BandwidthCalc::%s: Clock requirement: %f exceeds system limit: %f (MHz)! | BandwidthCalc::%s: Bandwidth requirement: %f exceeds system limit: %f (MBps)! | CheckSystemPerf
+00146444	sdm::BandwidthCalc::IsBottomRectInSerialFetchMode	212	part001.c	
+00146518	sdm::BandwidthCalc::GetCompressionRatio	120	part001.c	
+00146590	sdm::BandwidthCalc::CheckMultiRectBw	616	part001.c	
+001467f8	sdm::BandwidthCalc::CheckMultiRectClock	380	part001.c	
+00146974	sdm::BandwidthCalc::GetQSEED3Cycles	144	part001.c	
+00146a04	sdm::HWRotatorFactory::Create	128	part001.c	
+00146a84	sdm::HWRotatorFactory::Destroy	36	part001.c	
+00146aa8	sdm::HWRotator::HWRotator	172	part001.c	Rotator Device | /dev/mdss_rotator
+00146b54	sdm::HWRotator::Open	244	part001.c	HWRotator::%s: open %s failed err = %d errstr = %s
+00146c48	snprintf	168	part001.c	
+00146cf0	sdm::HWRotator::Close	64	part001.c	
+00146d30	sdm::HWRotator::SetConfig	276	part001.c	
+00146e44	sdm::HWRotator::SetFormat	800	part001.c	HWRotator::%s: Unsupported format type %d | SetFormat
+00147164	sdm::HWRotator::OpenSession	364	part001.c	HWRotator::%s: session_id %d | OpenSession | HWRotator::%s: ioctl %s, device = %d errno = %d, desc = %s | MDSS_ROTATION_OPEN
+001472d0	sdm::HWRotator::ConfigureSession	368	part001.c	HWRotator::%s: session_id %d | ConfigureSession | HWRotator::%s: ioctl %s, device = %d errno = %d, desc = %s | MDSS_ROTATION_CONFIG
+00147440	sdm::HWRotator::CloseSession	216	part001.c	HWRotator::%s: session_id %d | CloseSession | HWRotator::%s: ioctl %s, device = %d errno = %d, desc = %s | MDSS_ROTATION_CLOSE
+00147518	sdm::HWRotator::ResetParams	336	part001.c	
+00147668	sdm::HWRotator::SetCtrlParams	1544	part001.c	HWRotator::%s: ************************* %s Validate Input ************************ | SetCtrlParams | Right | HWRotator::%s: ******************** Layer[%d] %s rotate ******************** | HWRotator::%s: in_w %d, in_h %d, in_f %d,  out_w %d, out_h %d, out_f %d | HWRotator::%s: pipe_id 0x%x, wb_id %d, rot_flag 0x%x, session_id %d | HWRotator::%s: src_rect [%d, %d, %d, %d] | HWRotator::%s: dst_rect [%d, %d, %d, %d] | HWRotator::%s: *************************************************************
+00147c70	sdm::HWRotator::SetMDPFlags	136	part001.c	
+00147cf8	sdm::HWRotator::SetRect	60	part001.c	
+00147d34	sdm::HWRotator::SetBufferParams	856	part001.c	HWRotator::%s: ************************* %s Commit Input ************************** | SetBufferParams | HWRotator::%s: Rotate layer count is %d | Right | HWRotator::%s: ******************** Layer[%d] %s rotate ******************** | HWRotator::%s: in_buf_fd %d, in_buf_offset %d, in_stride %d, in_plane_count %d, in_fence %d | HWRotator::%s: out_fd %d, out_offset %d, out_stride %d, out_plane_count %d, out_fence %d | HWRotator::%s: *************************************************************
+0014808c	sdm::HWRotator::SetStride	224	part001.c	HWRotator::%s: Unsupported format type %d | SetStride
+0014816c	sdm::HWRotator::Validate	192	part001.c	HWRotator::%s: ioctl %s, device = %d errno = %d, desc = %s | Validate | MDSS_ROTATION_REQUEST
+0014822c	sdm::HWRotator::Commit	672	part001.c	HWRotator::%s: ioctl %s, device = %d errno = %d, desc = %s | Commit | MDSS_ROTATION_REQUEST
+001484cc	sdm::HWRotator::~HWRotator	92	part001.c	
+00148528	sdm::HWRotator::~HWRotator	88	part001.c	
+00148580	sdm::HWRotatorV4L2::HWRotatorV4L2	32	part001.c	
+001485a0	sdm::HWRotatorV4L2::OpenSession	448	part001.c	HWRotatorV4L2 | OpenSession | HWRotatorV4L2::%s: Opened rotate_id (fd) %d | HWRotatorV4L2::%s: Failed to open %s
+00148760	sdm::HWRotatorV4L2::ConfigureSession	1500	part001.c	HWRotatorV4L2 | ConfigureSession | HWRotatorV4L2::%s: Configuring rotator index %d | StreamOff | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d | HWRotatorV4L2::%s: VIDIOC_STREAMOFF failed for %s, rotate_id (fd) %d, with error %d | input | output | StreamOn | HWRotatorV4L2::%s: VIDIOC_STREAMON failed for %s, rotate_id (fd) %d, with error %d
+00148d3c	sdm::HWRotatorV4L2::StreamOff	336	part001.c	HWRotatorV4L2 | StreamOff | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d | HWRotatorV4L2::%s: VIDIOC_STREAMOFF failed for %s, rotate_id (fd) %d, with error %d | output
+00148e8c	sdm::HWRotatorV4L2::SetTransform	512	part001.c	HWRotatorV4L2 | SetTransform | HWRotatorV4L2::%s: rotate_id (fd) %d, 90=%d, H=%d, V=%d | HWRotatorV4L2::%s: VIDIOC_S_CTRL failed for V4L2_CID_ROTATE, rotate_id (fd) %d, with error %d | HWRotatorV4L2::%s: VIDIOC_S_CTRL failed for V4L2_CID_HFLIP, rotate_id (fd) %d, with error %d | HWRotatorV4L2::%s: VIDIOC_S_CTRL failed for V4L2_CID_VFLIP, rotate_id (fd) %d, with error %d
+0014908c	sdm::HWRotatorV4L2::SetSecureCamera	328	part001.c	HWRotatorV4L2 | SetSecureCamera | HWRotatorV4L2::%s: rotate_id (fd) %d, secure_camera %d | HWRotatorV4L2::%s: VIDIOC_S_CTRL failed for V4L2_CID_SDE_ROTATOR_SECURE_CAMERA %d, rotate_id (fd) %d,with error %d
+001491d4	sdm::HWRotatorV4L2::SetSecure	328	part001.c	HWRotatorV4L2 | SetSecure | HWRotatorV4L2::%s: rotate_id (fd) %d, secure %d | HWRotatorV4L2::%s: VIDIOC_S_CTRL failed for V4L2_CID_SDE_ROTATOR_SECURE %d, rotate_id (fd) %d,with error %d
+0014931c	sdm::HWRotatorV4L2::SetFormat	572	part001.c	HWRotatorV4L2 | SetFormat | HWRotatorV4L2::%s: rotate_id (fd) %d, w %d, h %d, format %s, stride %d | HWRotatorV4L2::%s: VIDIOC_S_FMT failed for %s, rotate_id (fd) %d, format %s, stride %d, with error %d | output
+00149558	sdm::HWRotatorV4L2::SetCrop	440	part001.c	HWRotatorV4L2 | SetCrop | HWRotatorV4L2::%s: rotate_id (fd) %d, [x,y,w,h] %d %d %d %d | HWRotatorV4L2::%s: VIDIOC_S_CROP failed for %s, rotate_id (fd) %d, [x,y,w,h] %d %d %d %d, with error %d | output
+00149710	sdm::HWRotatorV4L2::SetTimePerFrame	436	part001.c	HWRotatorV4L2 | SetTimePerFrame | HWRotatorV4L2::%s: rotate_id (fd) %d, frame_rate %d | HWRotatorV4L2::%s: VIDIOC_S_PARM failed for %s, rotate_id (fd) %d, frame_rate %d, with error %d | output
+001498c4	sdm::HWRotatorV4L2::SetBufferRequest	352	part001.c	HWRotatorV4L2 | SetBufferRequest | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d | HWRotatorV4L2::%s: VIDIOC_REQBUFS failed for %s, rotate_id (fd) %d, with error %d | output
+00149a24	sdm::HWRotatorV4L2::SetCompression	388	part001.c	HWRotatorV4L2 | SetCompression | HWRotatorV4L2::%s: rotate_id (fd) %d, compression %.2f | HWRotatorV4L2::%s: VIDIOC_S_SDE_ROTATOR_COMP_RATIO failed for %s, rotate_id (fd) %d, compression %.2f,with error %d | output
+00149ba8	sdm::HWRotatorV4L2::StreamOn	336	part001.c	HWRotatorV4L2 | StreamOn | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d | HWRotatorV4L2::%s: VIDIOC_STREAMON failed for %s, rotate_id (fd) %d, with error %d | output
+00149cf8	sdm::HWRotatorV4L2::CloseSession	160	part001.c	HWRotatorV4L2 | CloseSession | HWRotatorV4L2::%s: Closed rotate_id (fd) %d
+00149d98	sdm::HWRotatorV4L2::Commit	804	part001.c	HWRotatorV4L2 | Commit | HWRotatorV4L2::%s: Commiting rotator %d for HWLayer %d
+0014a0bc	sdm::HWRotatorV4L2::DequeueBuffer	480	part001.c	HWRotatorV4L2 | DequeueBuffer | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d | HWRotatorV4L2::%s: VIDIOC_QUERY_BUF failed for %s, rotate_id (fd) %d, with error %d | HWRotatorV4L2::%s: VIDIOC_DQBUF failed for %s, rotate_id (fd) %d, with error %d | output
+0014a29c	sdm::HWRotatorV4L2::QueueBuffer	420	part001.c	HWRotatorV4L2 | QueueBuffer | HWRotatorV4L2::%s: rotate_id (fd) %d, queue type %d, buf fd %d, interlaced %d size %u | HWRotatorV4L2::%s: VIDIOC_QBUF failed for %s, rotate_id (fd) %d, with error %d | output
+0014a440	sdm::HWRotatorV4L2::SetAcquireFence	320	part001.c	HWRotatorV4L2 | SetAcquireFence | HWRotatorV4L2::%s: rotate_id (fd) %d, acquire fence fd %d | HWRotatorV4L2::%s: VIDIOC_S_SDE_ROTATOR_FENCE failed for input, rotate_id (fd) %d, with error %d
+0014a580	sdm::HWRotatorV4L2::GetReleaseFence	320	part001.c	HWRotatorV4L2 | GetReleaseFence | HWRotatorV4L2::%s: rotate_id (fd) %d, release fence fd %d | HWRotatorV4L2::%s: VIDIOC_G_SDE_ROTATOR_FENCE failed for output, rotate_id (fd) %d, with error %d
+0014a6c0	sdm::HWRotatorV4L2::GetV4L2Format	964	part001.c	HWRotatorV4L2::%s: Unsupported format type %d | GetV4L2Format
+0014aa84	sdm::HWRotatorV4L2::GetStride	204	part001.c	HWRotatorV4L2::%s: Unsupported format type %d | GetStride
+0014ab50	sdm::HWRotatorV4L2::GetV4L2FormatString	1344	part001.c	RGBX_8888 | RGBA_4444 | Y_CBCR_H2V2_TP10_UBWC | XBGR_2101010 | BGR_565 | Y_CBCR_H2V2_VENUS | YCBYCR_H2V1 | BGRA_1010102 | BGR_888 | Y_CRCB_H1V2 | Y_CBCR_H2V1 | ARGB_2101010 | BGRX_8888 | Y_CBCR_H2V2 | RGBX_1010102_UBWC | RGBA_1010102 | BGRA_8888 | RGBA_8888 | Y_CRCB_H2V1 | Y_CRCB_H2V2_VENUS | RGB_565_UBWC | Y_CBCR_H2V2_UBWC | XRGB_2101010 | BGRX_1010102 | RGBX_8888_UBWC | RGBA_5551 | Y_CR_CB_H2V2 | Y_CR_CB_GH2V2 | RGBA_8888_UBWC | RGB_565 | Y_CBCR_H2V2_P010 | RGB_888 | Y_CRCB_H2V2 | Y_CBCR_H1V2 | RGBX_1010102 | ARGB_8888 | Y_CB_CR_H2V2 | RGBA_1010102_UBWC | ABGR_2101010 | Unknown
+0014b090	sdm::HWRotatorV4L2::~HWRotatorV4L2	36	part001.c	
+0014b0b4	sdm::HWRotatorV4L2::~HWRotatorV4L2	64	part001.c	
+0014b0f4	sdm::HWBlitInterface::Create	172	part001.c	HWBlit::%s: Failed to initialize HW Blit object. | Create
+0014b1a0	sdm::HWBlit::Init	896	part001.c	/dev/graphics/fb0 | HWBlit::%s: access(%s), errno = %d, error = %s | HWBlit::%s: access(%s) successful | HWBlit::%s: open %s failed errno = %d, error = %s | HWBlit::%s: access() failed for all possible paths
+0014b520	sdm::HWBlit::~HWBlit	96	part001.c	
+0014b580	sdm::HWBlit::~HWBlit	92	part001.c	
+0014b5dc	sdm::HWBlit::Validate	1320	part001.c	HWBlit::%s: ************************** Validate Input *********************** | Validate | HWBlit::%s: Blit layer count is %d | HWBlit::%s: ******************** Layer[%d] Input *********************** | HWBlit::%s: in_w %d, in_h %d, in_f %d | HWBlit::%s: plane_alpha %d, blit_flags 0x%x | HWBlit::%s: src_rect [%d, %d, %d, %d] | HWBlit::%s: dst_rect [%d, %d, %d, %d] | HWBlit::%s: ************************************************************* | HWBlit::%s: Invalid ion fd for layer = %d | HWBlit::%s: Incorrect src W or H [ltrb][%d%d%d%d]
+0014bb04	sdm::HWBlit::SetRect	60	part001.c	
+0014bb40	sdm::HWBlit::SetBufferParams	32	part001.c	
+0014bb60	sdm::HWBlit::SetMDPFlags	108	part001.c	
+0014bbcc	sdm::HWBlit::SetRotationFlags	104	part001.c	
+0014bc34	sdm::HWBlit::Commit	1112	part001.c	HWBlit::%s: ************************** Commit Input *********************** | Commit | HWBlit::%s: Blit layer count is %d | HWBlit::%s: ******************** Layer[%d] Input *********************** | HWBlit::%s: in_buf_fd %d, in_buf_offset %d in_fence %d fps:%d | HWBlit::%s: Num layers exceeded max supported: MaxLayer = %u layer_size = %u fd_cnt = %d | HWBlit::%s: Blit release fence: %d | HWBlit::%s: ************************************************************* | HWBlit::%s: ioctl MSMFB_ASYNC_BLIT, errno = %d, desc = %s
+0014c08c	sdm::HWBlit::SetBufferPlanes	24	part001.c	
+0014c0a4	sdm::HWBlit::IsYuv	12	part001.c	
+0014c0b0	sdm::HWBlit::SetFormat	356	part001.c	HWBlit::%s: Unsupported format type %d | SetFormat
+0014c214	sdm::HWBlit::PostCommit	60	part001.c	
+0014c250	sdm::ScalarConfig::~ScalarConfig	20	part001.c	
+0014c264	sdm::ScalarConfig::Create	304	part001.c	ScalarConfig::%s: Scalar is Disabled. | Create
+0014c394	sdm::ScalarConfigQseed3::GetInstance	144	part001.c	
+0014c424	sdm::ScalarConfigV1::GetInstance	76	part001.c	
+0014c470	sdm::ScalarConfig::Destroy	24	part001.c	
+0014c488	sdm::ScalarConfig::Init	8	part001.c	
+0014c490	sdm::ScalarConfig::DeInit	8	part001.c	
+0014c498	sdm::ScalarConfig::GetScaleLutConfig	8	part001.c	
+0014c4a0	sdm::ScalarConfig::ApplyScale	8	part001.c	
+0014c4a8	sdm::ScalarConfig::SwapLeftRightForHFlip	8	part001.c	
+0014c4b0	sdm::ScalarConfigV1::Init	196	part001.c	libscalar.so | configureScale | ScalarConfig::%s: %s not present, scalar will not be used | ScalarConfig::%s: Failed to load symbols for %s
+0014c574	sdm::ScalarConfigV1::DeInit	88	part001.c	
+0014c5cc	sdm::ScalarConfigV1::ApplyScale	1148	part001.c	ScalarConfig::%s: Scalar Input: flags=%x format=%x | ApplyScale | ScalarConfig::%s: Left: id=%d hD=%d vD=%d srcRect=[%d %d %d %d] dstRect=[%d %d %d %d] | ScalarConfig::%s: Right: id=%d hD=%d vD=%d srcRect=[%d %d %d %d] dstRect=[%d %d %d %d] | ScalarConfig::%s: Scalar library failed to configure scale data! | ScalarConfig::%s: Scalar Input flags=%x format=%x
+0014ca48	sdm::ScalarConfigV1::SetPipeInfo	156	part001.c	
+0014cae4	sdm::ScalarConfigV1::GetScalarFormat	428	part001.c	ScalarConfig::%s: Unsupported source format: %x | GetScalarFormat
+0014cc90	sdm::ScalarConfigV1::SetScaleData	176	part001.c	
+0014cd40	sdm::ScalarConfigV1::UpdateSrcRoi	68	part001.c	
+0014cd84	sdm::ScalarConfigQseed3::Init	508	part001.c	vendor.display.disable_src_quality | ScalarConfig::%s: Src quality enhancement is enabled | libqseed3.so | lib_scale_get_pipe_settings | lib_scale_get_chroma_site_shift | lib_scale_get_detail_enhancer_settings | lib_scale_get_qseed3_lut_pointers | ScalarConfig::%s: Failed to load symbols for %s | vendor.display.de_sharpness | ScalarConfig::%s: DE sharpness value is %d | ScalarConfig::%s: %s not present, scalar will not be used
+0014cf80	sdm::ScalarConfigQseed3::DeInit	88	part001.c	
+0014cfd8	sdm::ScalarConfigQseed3::GetScaleLutConfig	372	part001.c	ScalarConfig::%s: Type of Scaling Method = %d num_luts = %d size = %d | GetScaleLutConfig | ScalarConfig::%s: lib_scale_get_qseed3_lut_pointers failed!!
+0014d14c	sdm::ScalarConfigQseed3::ApplyScale	336	part001.c	ScalarConfig::%s: Invalid Input Parameters | ApplyScale
+0014d29c	sdm::ScalarConfigQseed3::GetChromaSiteShiftInfo	444	part001.c	ScalarConfig::%s: InputFlags: %d, Chroma_site_io: %d, Horz-deci: %d Vert-deci: %d | DumpChromaSampleInput | ScalarConfig::%s: lib_scale_get_chroma_site_shift failed: status = %d | GetChromaSiteShiftInfo | ScalarConfig::%s: Delta Phase: Horz = %d Verti = %d | DumpChromaSampleOutput
+0014d458	sdm::ScalarConfigQseed3::GetPipeSettingsInfo	32	part001.c	
+0014d478	sdm::ScalarConfigQseed3::GetDetailEnhancerInfo	1060	part001.c	ScalarConfig::%s: Set medium sharpness | ScalarConfig::%s: Set default sharpness | GetDetailEnhancerInfo | ScalarConfig::%s: Dynamic sharp factor = %d | ScalarConfig::%s: lib_scale_get_detail_enhancer_settings failed: status = %d | ScalarConfig::%s: Detail Enhance Info: Enable: %d, sharpen_level1: %d sharpen_level2: %d  clip: %d limit: %d thr_quiet:  | ScalarConfig::%s: adjust_a[%d]: %d adjust_b[%d]: %d adjust_c[%d]: %d
+0014d89c	sdm::ScalarConfigQseed3::SwapLeftRightForHFlip	8	part001.c	
+0014d8a4	sdm::ScalarConfigQseed3::GetFormatFlags	188	part001.c	
+0014d960	sdm::ScalarConfigQseed3::GetChromaSampleSite	96	part001.c	
+0014d9c0	sdm::ScalarConfigQseed3::DumpChromaSampleInput	52	part001.c	
+0014d9f4	sdm::ScalarConfigQseed3::DumpChromaSampleOutput	48	part001.c	
+0014da24	sdm::ScalarConfigQseed3::GetDestScaleSettingsInfo	1928	part001.c	Left: | ScalarConfig::%s: ==== %s ScalarIOConfig ==== | GetDestScaleSettingsInfo | Right: | ScalarConfig::%s: %s Current Lut Bank = %d | DumpLutState | ScalarConfig::%s: I/P Bank[%d] luts dir: %d y_cir: %d uv_cir: %d y_sep: %d uv_sep: %d | ScalarConfig::%s:  Hor_deci = %d Vert_deci = %d Qseed_flags = %d  | DumpPipeOutPutParams | Right | ScalarConfig::%s: %s: Mixer ROI[X Y W H]:[%d %d %d %d] Panel ROI[X Y W H]:[%d %d %d %d]  | Orig Src Rect | New Src Rect | Orig Dst Rect | New Dst Rect | ScalarConfig::%s: Dst_Width[w x h] = [%d x %d] | ScalarConfig::%s: lib_scale_get_pipe_settings failed: status = %d
+0014e1ac	sdm::ScalarConfigQseed3::GetPipeScaleSettingsInfo	2180	part001.c	ScalarConfig::%s: return not supported | GetPipeScaleSettingsInfo | ScalarConfig::%s: %s Current Lut Bank = %d | Left: | DumpLutState | ScalarConfig::%s: I/P Bank[%d] luts dir: %d y_cir: %d uv_cir: %d y_sep: %d uv_sep: %d | Right: | ScalarConfig::%s: lib_scale_get_pipe_settings failed: status = %d | ScalarConfig::%s: Qseed_flags = %d Hor_deci = %d Vert_deci = %d | ScalarConfig::%s: ==== %s ScalarInputConfig ==== | Orig Src Rect | New Src Rect | ScalarConfig::%s: Dst_Width[w x h] = [%d x %d]
+0014ea30	sdm::ScalarConfigQseed3::GetModuleType	32	part001.c	
+0014ea50	sdm::ScalarConfigQseed3::ConfigSupported	60	part001.c	
+0014ea8c	sdm::ScalarConfigQseed3::GetOptimizationMode	20	part001.c	
+0014eaa0	sdm::ScalarConfigQseed3::DumpLutState	224	part001.c	ScalarConfig::%s: %s Current Lut Bank = %d | DumpLutState | ScalarConfig::%s: I/P Bank[%d] luts dir: %d y_cir: %d uv_cir: %d y_sep: %d uv_sep: %d
+0014eb80	sdm::ScalarConfigQseed3::PopulateLutIndex	96	part001.c	
+0014ebe0	sdm::ScalarConfigQseed3::DumpPipeInputParams	476	part001.c	ScalarConfig::%s: ====== %s Config ====== | DumpPipeInputParams | ScalarConfig::%s: Optimization Mode: %d ContentType: %d ModuleType[0]: %d ModuleType[1]: %d InputFlags: %x Delta_Phase_H | ScalarConfig::%s: surf[W x H]: [%d x %d] roi_in:[%d %d %d %d] roi_out_width_left: %d roi_out_width_right: %d roi_out_dst | ScalarConfig::%s: Mixer ROI[X Y W H]: [%d %d %d %d] LayerMixer WxH %dx%d  | ScalarConfig::%s: Panel Alignment [L T R B]: [%d %d %d %d] min_width %d min_height %d | ScalarConfig::%s: Override: horz_deci: = %d
+0014edbc	sdm::ScalarConfigQseed3::GetSDMScalingFilter	16	part001.c	
+0014edcc	sdm::ScalarConfigQseed3::GetSDMAlphaInterpolation	24	part001.c	
+0014ede4	sdm::ScalarConfigQseed3::GetSDMBlendingFilter	24	part001.c	
+0014edfc	sdm::ScalarConfigQseed3::UpdateLutIndex	364	part001.c	ScalarConfig::%s: curr_lut_bank = %d next_lut = %d lut_flags = %x | UpdateLutIndex
+0014ef68	sdm::ScalarConfigQseed3::UpdatePixelExtData	664	part001.c	ScalarConfig::%s: Plane[%d]: Phase_init[x y]:[%x %x] Phase_step:[x y]: [%x %x]  Preload[x y]:[%x %x] Pixel Extension:[%d | UpdatePixelExtData | ScalarConfig::%s: Src[w x h]:[%d x %d] ROI[w]:[%d] 
+0014f200	sdm::ScalarConfigQseed3::UpdateSrcRoi	120	part001.c	Orig Src Rect | New Src Rect
+0014f278	sdm::ScalarConfigQseed3::DumpPipeOutPutParams	208	part001.c	ScalarConfig::%s:  Hor_deci = %d Vert_deci = %d Qseed_flags = %d  | DumpPipeOutPutParams | Right | ScalarConfig::%s: %s: Mixer ROI[X Y W H]:[%d %d %d %d] Panel ROI[X Y W H]:[%d %d %d %d] 
+0014f348	sdm::ScalarConfigQseed3::UpdateDstRoi	120	part001.c	Orig Dst Rect | New Dst Rect
+0014f3c0	sdm::ScalarConfigQseed3::GetContentQuality	424	part001.c	ScalarConfig::%s: Upscale ratio = %f | GetContentQuality | ScalarConfig::%s: Src w = %d, Dst w = %d, Src h = %d, Dst h = %d | ScalarConfig::%s: Dynamic quality level = %d
+0014f568	sdm::ScalarConfigQseed3::GetScalingFilter	16	part001.c	
+0014f578	sdm::ScalarConfigQseed3::~ScalarConfigQseed3	52	part001.c	
+0014f5ac	_GLOBAL__sub_I_scalar_config.cpp	28	part001.c	
+0014f5c8	sdm::CacheManager::Get	76	part001.c	
+0014f614	sdm::CacheManager::RegisterDisplay	312	part001.c	
+0014f74c	sdm::CacheManager::UnregisterDisplay	100	part001.c	
+0014f7b0	sdm::CacheManager::FreeLayerStack	356	part001.c	
+0014f914	sdm::CacheManager::CacheLayer	648	part001.c	
+0014fb9c	sdm::CacheManager::CacheLayerStack	564	part001.c	
+0014fdd0	sdm::CacheManager::IsInvalidIndex	280	part001.c	
+0014fee8	sdm::CacheManager::IsLayerGeometryChanged	540	part001.c	
+00150104	sdm::CacheManager::IsLayerChanged	92	part001.c	
+00150160	sdm::CacheManager::IsCursorAloneChanged	604	part001.c	CacheManager::%s: Cursor layer is not present, bail out! | CacheManager::%s: App layer count has changed, bail out! | IsCursorAloneChanged | CacheManager::%s: App layer: %d has changed, bail out! | CacheManager::%s: Cursor layer hasn't changed, bail out!
+001503bc	sdm::CacheManager::IsCursorRefreshing	744	part001.c	
+001506a4	sdm::CacheManager::IsFrameAnimating	268	part001.c	
+001507b0	sdm::CacheManager::IsLayerBlendingChanged	364	part001.c	
+0015091c	sdm::CacheManager::GetCachedComposition	320	part001.c	
+00150a5c	sdm::CacheManager::GetCachedDstRect	340	part001.c	
+00150bb0	std::__tree<std::__value_type<unsigned_int,sdm::LayerStack>,std::__map_value_compare<unsigned_int,std::__value_type<unsigned_int,sdm::LayerStack>,std::less<unsigned_int>,true>,std::allocator<std::__value_type<unsigned_int,sdm::LayerStack>>>::__erase_unique<unsigned_int>	236	part001.c	
+00150c9c	std::__tree_remove<std::__tree_node_base<void*>*>	1064	part001.c	
+001510c4	std::vector<sdm::Layer*,std::allocator<sdm::Layer*>>::__push_back_slow_path<sdm::Layer*const&>	244	part001.c	
+001511b8	sdm::DppsControlImpl::DppsControlImpl	28	part001.c	
+001511d4	sdm::DppsControlImpl::~DppsControlImpl	76	part001.c	
+00151220	sdm::DppsControlImpl::Clear	56	part001.c	
+00151258	sdm::DppsControlImpl::~DppsControlImpl	72	part001.c	
+001512a0	sdm::DppsControlImpl::CreateDppsControl	320	part001.c	ro.vendor.display.cabl | ro.vendor.display.foss | ro.vendor.display.svi | ro.vendor.display.ad
+001513e0	sdm::DppsControlImpl::Init	216	part001.c	
+001514b8	sdm::DppsControlImpl::On	40	part001.c	
+001514e0	sdm::DppsControlImpl::DppsControl	320	part001.c	DppsControlImpl::%s: write to the socket | DppsControl | dpps:off | DppsControlImpl::%s: Failed to write %s command to dpps, error: %s | DppsControlImpl::%s: done writing to the socket
+00151620	sdm::DppsControlImpl::Off	40	part001.c	
+00151648	sdm::StrategyFactory::GetFactory	116	part001.c	
+001516bc	sdm::Factory<sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>::~Factory	8	part001.c	
+001516c4	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::DisplayType,sdm::BufferAllocator*,sdm::HWResourceInfo_const&,sdm::HWPanelInfo_const&,sdm::HWMixerAttributes_const&,sdm::DisplayConfigVariableInfo_const&,sdm::StrategyInterface**)>>>::destroy	80	part001.c	
+00151714	sdm::ResourceFactory::GetFactory	116	part001.c	
+00151788	sdm::Factory<sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>::~Factory	8	part001.c	
+00151790	std::__tree<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::__map_value_compare<std::string,std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,sdm::DisplayError(*)(sdm::HWResourceInfo_const&,sdm::BufferAllocator*,sdm::BufferSyncHandler*,sdm::ResourceInterface**)>>>::destroy	80	part001.c	
+001517e0	sdm::BlitResourceImpl::BlitResourceImpl	64	part001.c	
+00151820	sdm::BlitResourceImpl::~BlitResourceImpl	104	part001.c	
+00151888	sdm::BlitResourceImpl::~BlitResourceImpl	100	part001.c	
+001518ec	sdm::CreateResource	260	part001.c	BlitResourceImpl::%s: num_pipe = %d, num_dma_pipe = %d, is not supported!
+001519f0	sdm::BlitResourceImpl::Init	164	part001.c	BlitResourceImpl::%s: num_pipe = %d, num_dma_pipe = %d, is not supported!
+00151a94	sdm::BlitResourceImpl::RegisterDisplay	80	part001.c	BlitResourceImpl::%s: RegisterDisplay, invalid type %d | RegisterDisplay
+00151ae4	sdm::BlitResourceImpl::UnregisterDisplay	8	part001.c	
+00151aec	sdm::BlitResourceImpl::ReconfigureDisplay	8	part001.c	
+00151af4	sdm::BlitResourceImpl::Start	8	part001.c	
+00151afc	sdm::BlitResourceImpl::Stop	8	part001.c	
+00151b04	sdm::BlitResourceImpl::Prepare	376	part001.c	
+00151c7c	sdm::BlitResourceImpl::PostPrepare	8	part001.c	
+00151c84	sdm::BlitResourceImpl::Commit	24	part001.c	
+00151c9c	sdm::BlitResourceImpl::PostCommit	68	part001.c	
+00151ce0	sdm::BlitResourceImpl::Purge	4	part001.c	
+00151ce4	sdm::BlitResourceImpl::SetMaxMixerStages	8	part001.c	
+00151cec	sdm::BlitResourceImpl::ValidateScaling	8	part001.c	
+00151cf4	sdm::BlitResourceImpl::ValidateCursorConfig	8	part001.c	
+00151cfc	sdm::BlitResourceImpl::ValidateAndSetCursorPosition	8	part001.c	
+00151d04	sdm::BlitResourceImpl::SetMaxBandwidthMode	8	part001.c	
+00151d0c	sdm::BlitResourceImpl::SetDetailEnhancerData	8	part001.c	
+00151d14	sdm::BlitResourceImpl::GetScaleLutConfig	8	part001.c	
+00151d1c	sdm::BlitResourceImpl::Perform	44	part001.c	
+00151d48	_GLOBAL__sub_I_blit_resource_impl.cpp	148	part001.c	sdm.resource.blit
+00151ddc	sdm::CreateStrategy	136	part001.c	
+00151e64	sdm::BlitStrategyImpl::BlitStrategyImpl	280	part001.c	
+00151f7c	sdm::BlitStrategyImpl::~BlitStrategyImpl	220	part001.c	
+00152058	sdm::BlitStrategyImpl::~BlitStrategyImpl	36	part001.c	
+0015207c	sdm::BlitStrategyImpl::Init	140	part001.c	
+00152108	sdm::BlitStrategyImpl::TryFullSDE	536	part001.c	BlitStrategyImpl::%s: flags = %d not supported. | TryFullSDE | BlitStrategyImpl::%s: app layers more than one, app_layer_count: %d | BlitStrategyImpl::%s: strategy not supported, plane_alpha present | BlitStrategyImpl::%s: strategy not supported, rotation present | BlitStrategyImpl::%s: wxh not equal to FB wxh, layer wxh:%d x %d | BlitStrategyImpl::%s: strategy not supported, scaling present
+00152320	sdm::BlitStrategyImpl::TryPartialBlit	584	part001.c	BlitStrategyImpl::%s: app layer count exceeded max limit, app_layer_count: %d | TryPartialBlit | BlitStrategyImpl::%s: Strategy not supported without GPU target buffer | BlitStrategyImpl::%s: buffer damage is equal to total rendering area | Buffer damage:
+00152568	sdm::BlitStrategyImpl::TryBlit	1076	part001.c	BlitStrategyImpl::%s: app layer count exceeded max limit, app_layer_count: %d | TryBlit | BlitStrategyImpl::%s: Strategy not supported without GPU target buffer | BlitStrategyImpl::%s: Skip is present
+0015299c	sdm::BlitStrategyImpl::TryGPU	224	part001.c	BlitStrategyImpl::%s: Strategy not supported without GPU target buffer | TryGPU
+00152a7c	sdm::BlitStrategyImpl::Deinit	8	part001.c	
+00152a84	sdm::BlitStrategyImpl::Start	276	part001.c	
+00152b98	sdm::BlitStrategyImpl::GetSurfaceDamage	364	part001.c	
+00152d04	sdm::BlitStrategyImpl::Stop	248	part001.c	BlitStrategyImpl::%s: 0x%x SUCCEEDED for display = %d
+00152dfc	sdm::BlitStrategyImpl::Reconfigure	8	part001.c	
+00152e04	sdm::BlitStrategyImpl::SetCompositionState	8	part001.c	
+00152e0c	sdm::BlitStrategyImpl::Purge	8	part001.c	
+00152e14	sdm::BlitStrategyImpl::SetIdleTimeoutMs	8	part001.c	
+00152e1c	sdm::BlitStrategyImpl::GetNextStrategy	268	part001.c	
+00152f28	sdm::BlitStrategyImpl::GetStrategyTableIndex	8	part001.c	
+00152f30	sdm::BlitStrategyImpl::Reset	424	part001.c	
+001530d8	sdm::BlitStrategyImpl::IsScalingNeeded	104	part001.c	
+00153140	sdm::BlitStrategyImpl::UpdateHWLayersInfo	324	part001.c	
+00153284	sdm::BlitStrategyImpl::HasSecureDisplay	104	part001.c	
+001532ec	sdm::BlitStrategyImpl::IsPartialBlitDoable	632	part001.c	BlitStrategyImpl::%s: flags = %d not supported. | IsPartialBlitDoable | BlitStrategyImpl::%s: one of the previous three composition's is either GPU or FullMDP | BlitStrategyImpl::%s: Geometry Change not supported | BlitStrategyImpl::%s: Layer = %d, needs either scaling or transform.
+00153564	sdm::BlitStrategyImpl::GetBufferDamage	144	part001.c	
+001535f4	sdm::BlitStrategyImpl::UpdateBlitLayersInfo	948	part001.c	BlitStrategyImpl::%s: Blit layer[%d]: | UpdateBlitLayersInfo | croped destination ROI: | croped source ROI:
+001539a8	sdm::BlitStrategyImpl::ValidateBlitCoverageAndBlending	352	part001.c	BlitStrategyImpl::%s: Bottom most layer = %d is non opaque, or smaller than FB. | ValidateBlitCoverageAndBlending
+00153b08	sdm::BlitStrategyImpl::IsLayerUpdating	36	part001.c	
+00153b2c	std::vector<sdm::BlitLayersInfo,std::allocator<sdm::BlitLayersInfo>>::reserve	592	part001.c	
+00153d7c	std::vector<sdm::BlitLayersInfo,std::allocator<sdm::BlitLayersInfo>>::__move_assign	196	part001.c	
+00153e40	std::vector<sdm::BlitLayersInfo,std::allocator<sdm::BlitLayersInfo>>::__push_back_slow_path<sdm::BlitLayersInfo_const&>	1556	part001.c	
+00154454	_GLOBAL__sub_I_blit_strategy_impl.cpp	148	part001.c	sdm.strategy.blit
+001544e8	sdm::Blit::~Blit	32	part001.c	
+00154508	sdm::Blit::Init	172	part001.c	vendor.display.max_blit_factor
+001545b4	sdm::Blit::GetFrameBufferArea	44	part001.c	
+001545e0	sdm::Blit::GetDynamicThresholdLimit	584	part001.c	Blit::%s: Blit two layers in single pass possible | GetDynamicThresholdLimit
+00154828	sdm::Blit::CheckTotalRenderingArea	412	part001.c	Blit::%s: TotalRenderArea > threshold * FB Area, fallback to GPU | CheckTotalRenderingArea
+001549c4	sdm::Blit::CheckScalingLimit	464	part001.c	Blit::%s: x req scale factor beyond capability, fallback to GPU | Blit::%s: y req scale factor beyond capability, fallback to GPU | CheckScalingLimit
+00154b94	sdm::Blit::CheckAlphaPresent	332	part001.c	Blit::%s: Plane alpha is not supported by MDP3, fallback to GPU | CheckAlphaPresent
+00154ce0	sdm::Blit::CheckHardwareSupport	80	part001.c	
+00154d30	sdm::Blit::Prepare	144	part001.c	Blit::%s: Not supported, beyond MDP3 hardware capabilities | Prepare
+00154dc0	sdm::Blit::Commit	16	part001.c	
+00154dd0	sdm::Blit::PostCommit	16	part001.c	
+00154de0	FUN_00154de0	20	part001.c	

@@ -1,0 +1,63 @@
+address	name	size	chunk	strings_referenced
+00105b24	__on_dlclose	12	part001.c	
+00105b30	__emutls_unregister_key	4	part001.c	
+00105b38	CameraHal::QCamera::QCamera::QCamera	196	part001.c	
+00105bfc	std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState>>>::vector	76	part001.c	
+00105c48	CameraHal::QCamera::QCamera::Create	288	part001.c	libqcamerahal | %s %s:%s:%d !retErr(camera->Initialize()) evaluated false | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | Create | Error:   %s %s:%s:%d !retErr(camera->Initialize()) evaluated false 
+00105d68	CameraHal::QCamera::QCamera::Initialize	1032	part001.c	libqcamerahal | %s %s:%s:%d Camera %u creating %zu buffers | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | Initialize | Verbose: %s %s:%s:%d Camera %u creating %zu buffers  | %s %s:%s:%d image evaluated false | Error:   %s %s:%s:%d image evaluated false  | nativeBuffer == nullptr | Failed to get native buffer | nativeBuffer->handle->numFds <= 0 | Failed to get file descriptor | bufferFdIdMap_.find(bufferFd) != bufferFdIdMap_.end() | found duplicate buffer fd | %s:%d Invalid pixel format %d | pixelFormatToBpp
+00106170	CameraHal::QCamera::QCamera::SetupCallBack	8	part001.c	
+00106178	std::function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::operator=	144	part001.c	
+00106208	CameraHal::QCamera::QCamera::EnableCamera	376	part001.c	libqcamerahal | %s %s:%s:%d Ignoring call to EnableCamera for cam %u because already enabled or %zu clients already started | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | EnableCamera | Verbose: %s %s:%s:%d Ignoring call to EnableCamera for cam %u because already enabled or %zu clients already started  | sensor_ == nullptr | Failed to enable sensor
+00106380	CameraHal::QCamera::QCamera::DisableCamera	264	part001.c	libqcamerahal | %s %s:%s:%d Ignoring call to DisableCamera for cam %u because already disabled or %zu clients already started | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | DisableCamera | Verbose: %s %s:%s:%d Ignoring call to DisableCamera for cam %u because already disabled or %zu clients already started 
+00106488	CameraHal::QCamera::QCamera::StartCamera	1128	part001.c	libqcamerahal | %s %s:%s:%d Ignoring call to StartCamera for cam %u because %zu clients already started | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | StartCamera | Verbose: %s %s:%s:%d Ignoring call to StartCamera for cam %u because %zu clients already started  | %s %s:%s:%d Starting camera %u | Verbose: %s %s:%s:%d Starting camera %u  | %s %s:%s:%d Starting streaming thread for cam %u | Verbose: %s %s:%s:%d Starting streaming thread for cam %u  |  stream | %s %s:%s:%d Frame callback for cam %u is not set! Starting camera anyway | Warn:    %s %s:%s:%d Frame callback for cam %u is not set! Starting camera anyway  | thread constructor failed
+001068f0	CameraHal::QCamera::QCamera::StreamingThread	788	part001.c	qframes_[bufferId] == nullptr | libqcamerahal | Invalid buffer %u was marked for return: | rc != 0 | cam %u: failed to return buffer %u | cam %u: failed to dequeue frame | bufferFdIdMap_.find(qframe->buffer_fd) == bufferFdIdMap_.end() | failed to find buffer fd id mapping | returnImages_[frame.bufferId] != ImageCirculationState::IMAGE_AVAIL | dequeued buffer should be available, id is %i, state is %i
+00106c04	CameraHal::QCamera::QCamera::StopCamera	684	part001.c	libqcamerahal | %s %s:%s:%d Ignoring call to StopCamera for cam %u because %zu clients still active | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | StopCamera | Verbose: %s %s:%s:%d Ignoring call to StopCamera for cam %u because %zu clients still active  | numClientsStarted_ == 0 | Cannot stop camera when no clients have started it | %s %s:%s:%d Joined streaming thread for cam %u | Verbose: %s %s:%s:%d Joined streaming thread for cam %u  | Stopping | %s %s:%s:%d %s camera %u | Verbose: %s %s:%s:%d %s camera %u 
+00106eb0	CameraHal::QCamera::QCamera::ValidateImage	236	part001.c	libqcamerahal | %s %s:%s:%d Invalid buffer passed %u, camId %u | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | ValidateImage | Error:   %s %s:%s:%d Invalid buffer passed %u, camId %u 
+00106f9c	CameraHal::QCamera::QCamera::ReturnFrameBuffer	924	part001.c	libqcamerahal | %s %s:%s:%d cam %u: scheduled return %u | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp | ReturnFrameBuffer | Verbose: %s %s:%s:%d cam %u: scheduled return %u  | %s %s:%s:%d !retErr(ValidateImage(bufferId)) evaluated false | Error:   %s %s:%s:%d !retErr(ValidateImage(bufferId)) evaluated false  | %s %s:%s:%d cam %u: tried to return buffer %u after streaming stopped | Verbose: %s %s:%s:%d cam %u: tried to return buffer %u after streaming stopped  | %s %s:%s:%d cam %u: scheduled return %u, images still pending %u | %s %s:%s:%d Buffer %u already returned for camera %u | Error:   %s %s:%s:%d Buffer %u already returned for camera %u 
+00107338	CameraHal::QCamera::QCamera::GetHardwareCameraId	8	part001.c	
+00107340	CameraHal::QCamera::QCamera::GetCameraType	8	part001.c	
+00107348	CameraHal::QCamera::QCamera::GetImageBufferMetadata	112	part001.c	maxImages_ < 1 | libqcamerahal | Camera does not have any buffers
+001073b8	CameraHal::QCamera::QCamera::GetBufferList	12	part001.c	
+001073c4	std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::vector	140	part001.c	
+00107450	CameraHal::QCamera::QCamera::isRunning	16	part001.c	
+00107460	CameraHal::QCamera::QCamera::DestroyCamera	4	part001.c	
+00107464	CameraHal::QCamera::QCamera::~QCamera	164	part001.c	
+00107508	CameraHal::QCamera::QCamera::~QCamera	36	part001.c	
+0010752c	CameraHal::CameraBase::GetStatsBufferList	12	part001.c	
+00107538	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::~__hash_table	76	part001.c	
+00107584	std::__vector_base<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::~__vector_base	108	part001.c	
+001075f0	std::shared_ptr<OVR::Sensors::ImageBuffer>::~shared_ptr	88	part001.c	
+00107648	std::vector<qframe*,std::allocator<qframe*>>::__vallocate	68	part001.c	
+0010768c	std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState>>>::__vallocate	68	part001.c	
+001076d0	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::find<int>	180	part001.c	
+00107784	std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>	284	part001.c	
+001078a0	std::vector<int,std::allocator<int>>::__swap_out_circular_buffer	120	part001.c	
+00107918	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>	504	part001.c	
+00107b10	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::rehash	228	part001.c	
+00107bf4	std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__rehash	368	part001.c	
+00107d64	std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,std::default_delete<OVR::Sensors::ImageBuffer>>>	300	part001.c	
+00107e90	std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::~__shared_ptr_pointer	36	part001.c	
+00107eb4	std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors::ImageBuffer>,std::allocator<OVR::Sensors::ImageBuffer>>::__on_zero_shared	56	part001.c	
+00107eec	std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors::ImageBuffer>,std::allocator<OVR::Sensors::ImageBuffer>>::__on_zero_shared_weak	4	part001.c	
+00107ef0	std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__swap_out_circular_buffer	120	part001.c	
+00107f68	std::__split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>&>::~__split_buffer	80	part001.c	
+00107fb8	std::__function::__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::__value_func	104	part001.c	
+00108020	std::__function::__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::swap	352	part001.c	
+00108180	std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(CameraHal::QCamera::QCamera::*)(),CameraHal::QCamera::QCamera*>>	100	part001.c	
+001081e4	std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset	60	part001.c	
+00108220	std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__vallocate	68	part001.c	
+00108264	std::__throw_bad_function_call	12	part001.c	
+00108270	CameraHal::QCamera::QCameraHal::Initialize	520	part001.c	persist.vendor.camera.bpp | libqcamerahal | Camera %u using %u buffers | numBuffIt == buffersConfig.end() | QCameraHal: no configuration recieved for camera=%u.  | %d: Invalid BPP configuration
+00108478	CameraHal::QCamera::QCameraHal::CreateHal	104	part001.c	
+001084e0	CameraHal::QCamera::QCameraHal::~QCameraHal	68	part001.c	
+00108524	CameraHal::QCamera::QCameraHal::GetSupportedCameraIds	172	part001.c	
+001085d0	CameraHal::QCamera::QCameraHal::GetCamera	56	part001.c	
+00108608	CameraHal::QCamera::QCameraHal::ReturnFrameBuffer	360	part001.c	libqcamerahal | %s %s:%s:%d cameraId < kMaxNumCamera evaluated false | CameraHalLog:  | vendor/oculus/device/monterey/camera/qcamerahal/src/QCameraHal.cpp | ReturnFrameBuffer | Error:   %s %s:%s:%d cameraId < kMaxNumCamera evaluated false  | %s %s:%s:%d cameras_[cameraId] evaluated false | Error:   %s %s:%s:%d cameras_[cameraId] evaluated false 
+00108770	CameraHal::QCamera::QCameraHal::~QCameraHal	36	part001.c	
+00108794	std::shared_ptr<CameraHal::QCamera::QCamera>::~shared_ptr	88	part001.c	
+001087ec	std::__hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_map_hasher<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::hash<unsigned_int>,true>,std::__unordered_map_equal<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::equal_to<unsigned_int>,true>,std::allocator<std::__hash_value_type<unsigned_int,unsigned_int>>>::find<unsigned_int>	180	part001.c	
+001088a0	std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::__on_zero_shared	24	part001.c	
+001088b8	std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::__on_zero_shared_weak	4	part001.c	
+001088bc	std::vector<unsigned_int,std::allocator<unsigned_int>>::__emplace_back_slow_path<unsigned_int&>	284	part001.c	
+001089d8	std::vector<unsigned_int,std::allocator<unsigned_int>>::__swap_out_circular_buffer	120	part001.c	
+00108a60	FUN_00108a60	20	part001.c	
