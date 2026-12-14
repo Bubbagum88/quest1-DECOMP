@@ -10,9 +10,12 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 - **Public.** The maintainer chose (2026-12-13) to keep decompiled code here; it is
   still Meta's (and Qualcomm's) code. Meta's binaries (APK, .so, images) are
   never committed. Clean-room specs describe names and behaviour only.
-- **From 2026-12-14 new decompiled output stays local** (the maintainer keeps it in a
-  local git repo on his PC, never pushed). This repo gets the scripts to rebuild
-  it, the function indexes, the maps and specs. The decompiles already here stay.
+- **One repo, decompiles ignored (2026-12-14).** Decompiled output (jadx
+  `decompiled/`, Ghidra `*.c`, string dumps, `decomp-local/`) sits in this same
+  folder on the maintainer's disk and is listed in [`.gitignore`](.gitignore),
+  so it is never pushed. This repo gets the scripts to rebuild it, the function
+  indexes, the maps and specs. Decompiles committed before the ignore rules
+  stay tracked until they are untracked with `git rm --cached`.
 - All decompile work for the project goes here. Fixes and our own apps live in
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
