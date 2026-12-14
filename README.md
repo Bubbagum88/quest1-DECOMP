@@ -14,6 +14,7 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
   `meta-apps/<package>/decompiled/`, Ghidra C in `meta-native/<file>/`.
   Meta's binaries and creative assets (logos, art, audio, scene packages) are
   in [`.gitignore`](.gitignore) and never committed.
+- What may be published here and what never is: [POLICY.md](POLICY.md).
 - All decompile work for the project goes here. Fixes and our own apps live in
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
