@@ -200,7 +200,7 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `trackingservice` | /system/bin | firmware | Mapped | replace | Lineage | Basalt (head) and constellation tracking (controllers) via Monado | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | 6DoF head and controllers, Guardian |
+| `trackingservice` | /system/bin | firmware | Mapped | replace | Lineage | Basalt (head) and constellation tracking (controllers) via Monado | [tracking-map.md](research/tracking/tracking-map.md)<br>[binary-survey.md](research/tracking/binary-survey.md)<br>[README.txt](meta-native/libtrackingengines/README.txt)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | 6DoF head and controllers, Guardian |
 | `vrapiserver` | /system/bin | firmware | Surveyed | replace | Lineage | Monado | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Clocks, performance levels, thread priority |
 | `mrsystemservice` | /system/bin | firmware | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) | Passthrough from the tracking cameras |
 | `cameramuxmodeservice` | /system/bin | firmware | Surveyed | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md) |  |
