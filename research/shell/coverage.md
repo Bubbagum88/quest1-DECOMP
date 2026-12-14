@@ -1,4 +1,4 @@
-# How far the SystemUX and VrShell specs are (2026-12-01)
+# How far the SystemUX and VrShell specs are (2026-12-01, updated 2026-12-14)
 
 Measured 2026-12-01 for the maintainer: "what percentage is it at". Firmware
 `user-49845030443200410` (v50); SystemUX code 455910822, VrShell code
@@ -13,9 +13,9 @@ Betta's code from), not Betta's code and not headset checks.
 | Part | Specced | Method |
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
-| VrShell | **about 93%** (14 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
-| VrShell native code read | **about 1%** | a few address ranges of about 11,800 functions in `libshell.so` |
-| **Both together** | **about 95%** (28.5 of 30) | |
+| VrShell | **about 97%** (14.5 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
+| VrShell native code read | **decompiled 100%, read into specs under 5%** | all 10,633 functions of `libshell.so` decompiled (2026-12-13, `meta-apps/com.oculus.vrshell/native/libshell/`); specs read the parts found through its string index (spec 46 added the command tables and their handlers) |
+| **Both together** | **about 97%** (29 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
 or another app relies on; 0.5 = a spec covers some of it, or covers it with
@@ -99,7 +99,7 @@ own share is lower, not measured.
 | --- | --- | --- |
 | Hosting a panel (services, activities, first-party check) | 1 | spec 11 |
 | Notifications and toasts service | 1 | spec 13 |
-| Panel socket wire protocol | 0.5 | spec 17; open items, PR #30 |
+| Panel socket wire protocol | 1 | specs 17, 46 (17 the bytes and the headset captures; 46 VrShell's own word tables read in full — every panel→VrShell and VrShell→panel word, arguments, which well-known panel types may send each, `configure`'s field order); only headset confirmations remain |
 | Bar and well-known panels table | 1 | specs 12, 40 (spec 12 the socket messages; spec 40 the native side — the typed WellKnownPanelType table and the full `com.oculus.panelapp.*` service catalog, the dock composed by VrShell from control-bar + a multi-layer task bar + an overflow menu + AnytimeUI, and panel pose / `SetPanelTransform` / `distance_from_headset` placement); the per-vertex panel geometry math still native |
 | Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 1 | specs 29, 15, 44 (29/15 the Java side; spec 44 the native side — `ShellControl::BroadcastIntent::{Launch,Dialog,Guardian}` dispatches the broadcast by kind via the `intent_cmd` extra, and the shared `NavigationRouter` (`com.oculus.common.navigation`) parses `systemux://` URIs to destinations) |
 | Home process and OpenXR session lifecycle | 1 | specs 31, 34, 36 (ShellEnv binds the home service; the exact messenger contract; ShellEnv is the render server that owns the OpenXR session and composits VrShell's panel swapchains) |
@@ -112,7 +112,7 @@ own share is lower, not measured.
 | Guardian setup flows and dialogs | 1 | specs 44, 45 (44 the routing + state side; 45 the setup dialogs end to end — Guardian's state bits (`SETUP_NEEDS_VERIFY` = 0x100), the `update_state` wake-up broadcast, Guardian building each `GuardianDialogType` as a custom system dialog published as `PendingGuardianDialogDefinition`, VrShell showing it through SystemUX's `AndroidDialogPanelService`, the button `action` back via `ForwardDialogResult` to `GuardianSetupStateMachine::HandleResult`); Guardian's own boundary painting is the Guardian service's, not the shell's |
 | System dialogs (`com.oculus.systemdialog`) | 1 | specs 18, 44 (spec 18 the Java side; spec 44 the native side — `SystemDialogController` with typed dialogs, `IsSystemDialog`, modal vs `SystemDialogForNonModalHost`, launch gating via `SetLaunchCheckSystemDialogPendingLaunch`, the full `systemux://dialog/*` catalog, rendered by `AndroidDialogPanelService`) |
 | Being the home (runtime's `start_shell`, signature checks) | 1 | specs 32, 33, 35 (ShellEnv is Android's HOME activity and binds VrShell; what the runtime sends VrShell; the runtime's Oculus-button / start_shell path, read) |
-| **Total** | **14 of 15** | |
+| **Total** | **14.5 of 15** | |
 
 Left out as unneeded: Meta's video player, dogfood, debug and test panels,
 dump services, device-config and assistant receivers.
