@@ -59,6 +59,7 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 - [meta-framework-map.md](research/meta-os/meta-framework-map.md): Meta's hooks into the framework, which AOSP code was changed, how apps are classed VR or 2D, how a 2D app gets a panel (2026-11-20, updated 11-30).
 - [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md): Meta's vendor HALs, native daemons and privileged apps, and open-source replacements, for the LineageOS port (2026-11-20).
 - [tracking-map.md](research/tracking/tracking-map.md): cameras, IMU and SyncBoss, kernel drivers, the sensors HAL, data flow, and the order for route 3 (Monado) (2026-11-30).
+- [binary-survey.md](research/tracking/binary-survey.md): the tracking binaries' sizes, surviving names, public libraries inside, DSP offload, and which reversing method fits each part (2026-12-14).
 
 **Quest Shell (our open-source home UI)**
 - [open-shell-spec.md](research/shell/open-shell-spec.md): what Meta's shell calls, where the account comes in, and the design for ours (2026-11-29).
