@@ -7,7 +7,7 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 
 - Headset: Quest 1 (monterey), Android 10, Meta build `user-49845030443200410`
   (v50), rooted with Magisk.
-- **Public.** isaac chose (2026-12-13) to keep decompiled code here; it is
+- **Public.** The maintainer chose (2026-12-13) to keep decompiled code here; it is
   still Meta's (and Qualcomm's) code. Meta's binaries (APK, .so, images) are
   never committed. Clean-room specs describe names and behaviour only.
 - All decompile work for the project goes here. Fixes and our own apps live in

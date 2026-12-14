@@ -1,6 +1,6 @@
 # Rewriting VrShell for Betta: plan (Quest 1, v50, rooted)
 
-Written 2026-12-01 for isaac: "lets start rewriting the vr shell too".
+Written 2026-12-01 for the maintainer: "lets start rewriting the vr shell too".
 VrShell (`com.oculus.vrshell`, shown as "Oculus App Runtime") is the 3D
 home you stand in. Betta already replaces SystemUX one part at a time
 ([betta-system-replacement-plan.md](betta-system-replacement-plan.md)); this
@@ -14,7 +14,7 @@ How sure each point is:
   it is used.
 - **guess**: inferred, not read.
 
-Files read for this (2026-12-01): `VrShell.apk` from isaac's PC
+Files read for this (2026-12-01): `VrShell.apk` from the maintainer's PC
 (sha1 `450b6ecd...`, the same bytes as the v50 system image copy) and
 `VrDriver.apk` from the extracted v50 system image. Nothing was run on a headset.
 
@@ -162,7 +162,7 @@ Home could ask to be the HOME activity (`cmd package set-home-activity`)
 without hiding any Meta package, and the way back is one command over adb.
 What else the runtime and VrShell expect from the home (the overlay session,
 `start_shell`) has to be read first. **Risk: a broken home.** Test only with
-adb connected, the undo tested, and isaac told before.
+adb connected, the undo tested, and the maintainer told before.
 
 ### 6. Taking over `com.oculus.vrshell` (hard, last)
 
@@ -176,7 +176,7 @@ well-known panels' bind. Unknowns: whether the runtime also checks
 Meta's signature (`isFirstPartyApp`), and whether the permission
 `BIND_VR2D_DISPLAY_RESOLVER_SERVICE` is signature-only. **If it fails there
 is no home**: test only with adb on, and the undo (remove the module over
-adb) is tested first. isaac gets a warning before every VrShell restart or
+adb) is tested first. The maintainer gets a warning before every VrShell restart or
 reboot.
 
 ## Blunt: what isn't feasible before LineageOS/Monado

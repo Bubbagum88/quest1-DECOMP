@@ -93,7 +93,7 @@ Record a short Quest 1 dataset (4 cameras HEADSET frames + IMU, EuRoC
 format) with Quest1-SteamOS's `src/qcam` capture or the sensors HAL, convert
 `camera_calibration_v2.json` (Fisheye62) to KB4, and run Basalt, HybVIO
 (stereo pair) and OpenVINS offline on a PC, then the winner on the headset
-CPU. Data stays on isaac's PC (it shows the room).
+CPU. Data stays on the maintainer's PC (it shows the room).
 
 ## Sources
 

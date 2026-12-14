@@ -1,6 +1,6 @@
 # An open-source Quest shell: what Meta's shell calls, and a plan for ours
 
-Started 2026-11-29. Goal (isaac): our own open-source build of the home UI
+Started 2026-11-29. Goal (the maintainer): our own open-source build of the home UI
 (dock, Library, pinning, settings), accountless by design, for the future OS
 port. This note maps what Meta's SystemUX depends on and sketches a design
 that needs none of it. Everything here is described in our own words from
@@ -163,12 +163,12 @@ requirements not checked) and `lineage` (plain AOSP plus our own services).
 | VR settings (guardian, hands, sleep) | Write Meta's `SettingsManager` keys; untested whether a non-Meta app is allowed. | Need our own services first (tracking etc. are Monado's). |
 | Account features | None, by design. | None. |
 
-## 7. Next steps (each needs isaac's OK)
+## 7. Next steps (each needs the maintainer's OK)
 
 VrShell decompiled 2026-11-30: `meta-apps/com.oculus.vrshell/NOTES.md`. Short answer: the bar is a compiled-in SystemUX component in VrShell's native code, so replacing the dock in place needs a patch, not just a new panel app.
 
 1. **Decompile VrShell** (`/system/priv-app/VrShell/VrShell.apk`, pulled
-   2026-11-05 to `research\meta-settings\` on isaac's PC) into
+   2026-11-05 to `research\meta-settings\` on the maintainer's PC) into
    `meta-apps/com.oculus.vrshell`: route table, how the bar is chosen,
    whether a sideloaded `SHELL_MAIN` panel is hosted and with what limits,
    and the Java side of the panel socket. Needs the PC linked or the APK
@@ -178,7 +178,7 @@ VrShell decompiled 2026-11-30: `meta-apps/com.oculus.vrshell/NOTES.md`. Short an
    PackageManager, VR/2D badge, pins, launch, uninstall). On the Q1 it opens
    as a 2D panel and launches VR apps; that proves the core works on stock
    and on any future OS. New open repo or a folder in an existing one:
-   isaac's call. Quest1HomeManager is the nearest existing app.
+   the maintainer's call. Quest1HomeManager is the nearest existing app.
 3. Check on the headset: permission levels of `com.oculus.permission.READ_SETTINGS`
    / `WRITE_SETTINGS` (`adb shell dumpsys package permission ...`), and
    whether `com.oculus.os.SettingsManager` works from a privileged

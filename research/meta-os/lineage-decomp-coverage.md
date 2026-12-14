@@ -10,7 +10,7 @@ needs, which binaries and sources hold it, how readable they are, and what is
 already understood. Tracking engines are out of scope (see the tracking binary survey,
 quest1-DECOMP PR #61, and [tracking-map.md](../tracking/tracking-map.md)).
 
-Method: binaries pulled from the stock `system.img` with `debugfs` on isaac's
+Method: binaries pulled from the stock `system.img` with `debugfs` on the maintainer's
 PC (kept there, private), then `readelf`, `strings` and the MiniDebugInfo
 symbol tables. jadx 1.5.1 on VrDriver's `classes.dex`. No Ghidra pass yet. No
 Meta code or binaries are in this repo; only names, numbers and behaviour.

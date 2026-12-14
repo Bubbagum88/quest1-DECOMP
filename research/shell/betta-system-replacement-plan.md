@@ -1,6 +1,6 @@
 # Betta as a system replacement: plan (Quest 1, v50, rooted)
 
-Written 2026-12-01 for isaac's direction: **Betta is not a launcher app. It
+Written 2026-12-01 for the maintainer's direction: **Betta is not a launcher app. It
 replaces Meta's SystemUX**, as a step toward replacing Meta's whole system
 UI. This is a plan only, with no code. Every fact is from the v50 decompiles in
 this repo

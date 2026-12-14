@@ -69,7 +69,7 @@ Pins:
   `oculus_sysux_aui_bar_customization` is on. Off (no account: no server
   value), the bar shows only the permanent pins and the defaults, and the
   Library hides Pin. QuestEnhancer PR #24 forces the flag (confirmed on
-  isaac's account-cache dump, untested accountless).
+  the maintainer's account-cache dump, untested accountless).
 - **Empty pin list.** The stock bar can't reach it (permanent pins). With
   them removed (a QuestEnhancer option) removing the last pin crashed
   SystemUX; QE PR #51 guards it. Betta must allow an empty dock.

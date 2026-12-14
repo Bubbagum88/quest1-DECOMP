@@ -1,7 +1,7 @@
 # 06: Settings, batch 2 (root)
 
 Written 2026-11-30. These settings are QuestEnhancer's own features, so
-nothing here comes from Meta's code. isaac chose (2026-11-30) to let Quest
+nothing here comes from Meta's code. The maintainer chose (2026-11-30) to let Quest
 Shell use root for them, and to bring over only the QuestEnhancer tweaks
 that are settings. Nothing was tried on a headset.
 

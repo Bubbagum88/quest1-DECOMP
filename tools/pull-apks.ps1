@@ -1,9 +1,9 @@
 # Pull Meta (or any) apps off the headset into work\apks.
-# Run from the platform-tools folder.
+# Run from the platform-tools folder, e.g. .\pull-apks.ps1 -Device <headset-ip>:5555
 param(
     [string[]]$Packages = @("com.oculus.systemux","com.oculus.systemactivities","com.oculus.vrshell","com.oculus.shellenv"),
     [string]$Adb = ".\adb.exe",
-    [string]$Device = "192.168.1.95:5555",
+    [Parameter(Mandatory = $true)][string]$Device,
     [string]$Out = (Join-Path $PSScriptRoot "..\work\apks")
 )
 $ErrorActionPreference = "Stop"

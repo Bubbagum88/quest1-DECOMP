@@ -47,7 +47,7 @@ VR runtime and hardware apps,com.oculus.notification_proxy,/system/priv-app/Noti
 "Account, store, updates, social",com.oculus.appsafety,/system/priv-app/AppSafety,listed,,unneeded,Root,Accountless Quest Shell; disable one at a time after a test,research/meta-os/system-apps-inventory.md,Unknown which ones SystemUX needs to start
 "Account, store, updates, social",com.oculus.websafety,/system/app/WebSafety,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,
 "Account, store, updates, social",com.meta.AccountsCenter.pwa,/system/app/AccountsCenterPWA,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,
-"Account, store, updates, social",com.oculus.companion.server,/system/priv-app/CompanionServer,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,Phone app link; isaac does not use it
+"Account, store, updates, social",com.oculus.companion.server,/system/priv-app/CompanionServer,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,Phone app link; the maintainer does not use it
 "Account, store, updates, social",com.oculus.assistant,/system/priv-app/Assistant,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,
 "Account, store, updates, social",com.oculus.preloader,/system/priv-app/Preloader,listed,,unneeded,Root,,research/meta-os/system-apps-inventory.md,
 "Account, store, updates, social",com.oculus.avatareditor,/system/app/AvatarEditor,listed,,keep,,,research/meta-os/system-apps-inventory.md,Optional app

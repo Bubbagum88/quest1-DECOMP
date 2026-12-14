@@ -6,7 +6,7 @@ flags, how to reach them) and `decompiled/` (jadx output: Java sources,
 manifest, XML/JSON resources). Images and library files are left out; a few
 apps also have `native/` (Ghidra C output).
 
-This repository is public (isaac's choice, 2026-12-13). The decompiled code is
+This repository is public (the maintainer's choice, 2026-12-13). The decompiled code is
 still Meta's; APKs and native library files are never committed. Native
 system and vendor libraries are in [../meta-native/](../meta-native/README.md).
 

@@ -1,6 +1,6 @@
 # Update blocking: what the decompiled Meta apps show
 
-## Settings to keep track of (state on isaac's Quest 1, 2026-11-06)
+## Settings to keep track of (state on the maintainer's Quest 1, 2026-11-06)
 
 | Setting | Current value | Blocks | Check with |
 |---|---|---|---|
@@ -174,7 +174,7 @@ and `com.oculus.coreapps.CoreAppManager`. The output is in `work/badcode-ocms/`,
   PrivateQuest isn't installed now. So OS updates have two blocks, and OCMS (app auto-updates and app installs) is disabled outright.
 - Who disabled them, and when: all three have `enabled="3"` (DISABLED_USER) with `enabledCaller="shell:1000"` in
   /data/system/users/0/package-restrictions.xml (mtime 2026-11-06 20:07 local). The casting Claude session ran
-  `su -c 'pm disable-user --user 0 com.oculus.ocms'` and `... com.oculus.updater` at **2026-11-06 19:59:23 UTC**, at isaac's request
+  `su -c 'pm disable-user --user 0 com.oculus.ocms'` and `... com.oculus.updater` at **2026-11-06 19:59:23 UTC**, at the maintainer's request
   ("we need to disable the meta updates"). socialplatform was disabled earlier in that same session. These were not left over from the PQ setup.
   The PQ setup only accounts for `persist.ovr.ota.enabled=false`.
 

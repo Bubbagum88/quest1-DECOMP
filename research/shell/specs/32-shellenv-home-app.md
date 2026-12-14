@@ -1,7 +1,7 @@
 # 32: ShellEnv, the home app
 
 Written 2026-12-01. Read from ShellEnv (`com.oculus.shellenv`, the APK in
-isaac's `research/meta-settings/`, firmware v50): its manifest, its Java
+the maintainer's `research/meta-settings/`, firmware v50): its manifest, its Java
 side (about 250 classes, mostly Meta libraries; ShellEnv's own code is the
 activity and a small connection manager), and the list of libraries and
 OpenXR / VrApi names its native library uses. The decompile was done in a

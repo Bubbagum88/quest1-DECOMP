@@ -1,6 +1,6 @@
 # Meta telemetry on the Quest 1: what we know so far
 
-Written 2026-11-30 for Quest Shell's privacy page (isaac's goal: replace
+Written 2026-11-30 for Quest Shell's privacy page (the maintainer's goal: replace
 Meta's telemetry). From the decompiled apps in `meta-apps/` (firmware
 `user-49845030443200410`). Nothing was tried on a headset.
 
@@ -43,7 +43,7 @@ Marked **[read]** (seen in the decompile) or **[inferred]**.
    unknown; `pm path com.oculus.unifiedtelemetry`). This answers what
    `telemetry_state=off` really stops, and whether
    `non_essential_data_opted_in_value` is checked locally.
-2. ~~How to read and write these keys~~ Answered 2026-12-01 on isaac's
+2. ~~How to read and write these keys~~ Answered 2026-12-01 on the maintainer's
    headset: `oculuspreferences` needs root; with root, `--getc` reads all
    four keys from one store (`telemetry_state` "on",
    `non_essential_data_opted_in_value` false, `browser_analytics_opted_in_value`

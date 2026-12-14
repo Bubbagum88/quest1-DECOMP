@@ -65,7 +65,7 @@ libraries, not vendor blobs. They are not in the LineageOS blob list.
 | Guardian, VrLockscreen, VrAlertService, ReprojectedAndroidPanelApp, VrUsbApp | | Boundary, lock screen, alerts, 2D panel reprojection, USB. |
 | OCMS, Horizon, Store, OSUpdater, NuxOta, UserServer2, IdentityManagement, DeviceAuthServer | | Account, store, updates, sign-in. Not needed to boot. |
 
-## Open-source replacements (isaac's direction: rewrite it open, don't copy Meta's)
+## Open-source replacements (the maintainer's direction: rewrite it open, don't copy Meta's)
 
 Meta's vendor HALs stay: they are the only way to reach the cameras, IMU and
 controller link without rewriting SyncBoss and camera drivers too. Everything above
@@ -86,7 +86,7 @@ none has been tried on a Quest 1 yet.
 | VrShell, SystemUX, panels | Home, menus, 2D apps in VR | | An Android launcher in a Monado quad layer, or a new OpenXR home app. |
 | OCMS, Horizon, Store, updater | Account, store, updates | | Not needed. |
 
-### Roadmap (isaac, 2026-11-20): run on Meta's blobs first, then replace them one by one
+### Roadmap (maintainer, 2026-11-20): run on Meta's blobs first, then replace them one by one
 
 **Phase A: LineageOS 17.1 with Meta's VR stack carried over.** Only 17.1 fits:
 layers 2 and 3 link Meta's Android 10 system libraries.

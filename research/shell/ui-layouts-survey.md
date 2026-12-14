@@ -1,6 +1,6 @@
 # Headset home UIs: a survey, and a layout switch for Quest Shell
 
-Started 2026-11-30. isaac asked whether Quest Shell could one day offer the
+Started 2026-11-30. The maintainer asked whether Quest Shell could one day offer the
 newer Quest 3 UI, or other headsets' UIs, as a setting you pick by
 preference. The wider goal: make Quest Shell an open-source alternative to
 Meta's home apps that FreeXR people want to work on.
@@ -334,18 +334,18 @@ What would let someone add a layout without knowing the rest of the code:
 9. **Screenshots in PRs** from a phone/emulator, never from a headset view
    that shows a room.
 
-## 6. Suggested order (when isaac wants to build)
+## 6. Suggested order (when the maintainer wants to build)
 
 1. Spec 07: `ShellLayout` + `Slot` in core, `StackLayout` moved out of
    `MainActivity`, a Layout section in settings with only Classic. No
    visible change; proves the plumbing.
-2. `layout-tabs` (the Navigator-style one isaac asked about).
+2. `layout-tabs` (the Navigator-style one the maintainer asked about).
 3. `layout-bar` (familiar to Quest 1 users).
 4. `layout-template` + contributor guide, then announce on FreeXR.
 5. Folders/groups data in core (needed by `tabs` and `groups`).
 6. `layout-dashboard`, `layout-groups` (or leave to contributors).
 
-Each step needs isaac's OK before code, and each is a small PR into the
+Each step needs the maintainer's OK before code, and each is a small PR into the
 `shell` branch.
 
 ## Sources

@@ -133,7 +133,7 @@ package manager. It is never a prompt.
   For example: "Needs root (Magisk, pick Forever)", or the one adb line
   for a grant. Search still finds it, so users learn the feature exists.
   This changes spec 06, where root sections are hidden without root:
-  greyed with a reason is easier to find, and isaac's ask is discoverable
+  greyed with a reason is easier to find, and the maintainer's ask is discoverable
   customization.
 - **Root asked for the first time.** The first root section a user opens
   triggers Magisk's prompt. Until it is answered, root sections show "Root:

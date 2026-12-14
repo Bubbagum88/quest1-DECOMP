@@ -158,7 +158,7 @@ pays off:
 
 Ghidra 11.4.2 auto-analysis of `libtrackingengines.so` took about 11 minutes
 and found **37,756 functions** (17.2 MB of function bodies). The decompiled
-output stays private (on isaac's PC and in the project files, never in this
+output stays private (on the maintainer's PC and in the project files, never in this
 repo); only counts and behaviour are written here.
 
 ### Where the code goes **[read: counts; inferred: the labelling is approximate]**

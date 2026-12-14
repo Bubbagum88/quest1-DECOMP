@@ -3,7 +3,7 @@
 Written 2026-12-01. Adds switches to the Telemetry page (spec 09) for the
 telemetry settings Meta already has. Sources:
 [../../privacy/telemetry-map.md](../../privacy/telemetry-map.md) and a
-read-only check on isaac's headset (2026-12-01, below). Setting a value
+read-only check on the maintainer's headset (2026-12-01, below). Setting a value
 was not tried yet.
 
 ## What the headset showed (read)
@@ -11,7 +11,7 @@ was not tried yet.
 `oculuspreferences` (Meta's preferences store tool) refuses to run without
 root. Its usage: `--get` / `--set` (as the calling user), `--getc` /
 `--setc` (as the active user), `--reset`, `--listen`. With root,
-`--getc` on isaac's headset printed:
+`--getc` on the maintainer's headset printed:
 
 | Key | Value |
 | --- | --- |

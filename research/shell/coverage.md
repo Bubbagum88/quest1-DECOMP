@@ -1,6 +1,6 @@
 # How far the SystemUX and VrShell specs are (2026-12-01)
 
-Measured 2026-12-01 for isaac: "what percentage is it at". Firmware
+Measured 2026-12-01 for the maintainer: "what percentage is it at". Firmware
 `user-49845030443200410` (v50); SystemUX code 455910822, VrShell code
 455911078. Counts are from the decompiles in `meta-apps/` and from
 `libshell.so` of the same VrShell APK.
@@ -126,7 +126,7 @@ dump services, device-config and assistant receivers.
    OpenXR extensions a non-Meta app gets decides how the overlay and home
    rows are specced.
 3. **This repository is public** and holds about 31,800 decompiled Meta
-   files. Specs are our own words; the decompile is the risk. isaac decides
+   files. Specs are our own words; the decompile is the risk. The maintainer decides
    the visibility.
 
 ## Order of work

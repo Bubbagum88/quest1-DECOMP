@@ -158,7 +158,7 @@ Meta code.
 | `com.oculus.appsafety` | /system/priv-app/AppSafety | 10 (29) | Listed | unneeded | Root | Accountless Quest Shell; disable one at a time after a test | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Unknown which ones SystemUX needs to start |
 | `com.oculus.websafety` | /system/app/WebSafety | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.meta.AccountsCenter.pwa` | /system/app/AccountsCenterPWA | 1.0.0.370722790 (370722790) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
-| `com.oculus.companion.server` | /system/priv-app/CompanionServer | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Phone app link; isaac does not use it |
+| `com.oculus.companion.server` | /system/priv-app/CompanionServer | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Phone app link; the maintainer does not use it |
 | `com.oculus.assistant` | /system/priv-app/Assistant | 129.0.0.1.200 (330201355) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.preloader` | /system/priv-app/Preloader | 10 (29) | Listed | unneeded | Root |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.avatareditor` | /system/app/AvatarEditor | 4.0.0.0.335 (1) | Listed | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Optional app |

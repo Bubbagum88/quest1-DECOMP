@@ -1,7 +1,7 @@
 # Guardian boundary storage and drawing (Quest 1), clean-room spec
 
 Read from: the native Guardian decompile already in this repo under
-`meta-apps/com.oculus.guardian/native/` (isaac chose to keep that public). This
+`meta-apps/com.oculus.guardian/native/` (the maintainer chose to keep that public). This
 page restates behaviour in our own words. **read** / **inferred** as marked.
 
 ## Storage

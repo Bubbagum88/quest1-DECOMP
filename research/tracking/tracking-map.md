@@ -9,7 +9,7 @@ Sources: the stock firmware 49845030443200410 (`system.img` read with
 with `readelf`, `strings` and the HIDL symbol tables. Only names, paths and
 behaviour are written here: no Meta code or binaries are in this repo.
 The headset itself was **not** reachable this time (the session's shell could
-not reach 192.168.1.95), so nothing here was checked on a running device.
+not reach the headset), so nothing here was checked on a running device.
 
 Each claim is marked **[read]** (seen directly in a file) or **[inferred]**
 (deduced from names, or general knowledge of the hardware).
@@ -170,7 +170,7 @@ go out through `/dev/uinput` (input events for 2D apps).
    stays as a blob; nothing of Meta's is copied).
 3. **Record a dataset** (IMU + HEADSET frames) with that client and run Basalt
    offline on a PC. This answers whether Basalt can track a Quest 1 before any
-   on-device work. Camera frames show the room, so recordings stay on isaac's
+   on-device work. Camera frames show the room, so recordings stay on the maintainer's
    PC, never in a repo or chat.
 4. **Calibration converter** from Meta's JSON to Basalt's format.
 5. **Monado Quest 1 driver** on the HAL client: head pose first, controllers

@@ -108,7 +108,7 @@ logging on the headset.
 | D. Take over `com.oculus.systemux` (plan step 6) | Betta installed under SystemUX's name | Works only if every ~20 panels exist | High: no home if it fails |
 | E. Hook SystemUX's own bar (today's QE way) | Meta's bar process, Betta's logic injected | Works now | Low, but it's still Meta's dock, not a replacement |
 
-**Recommendation: option A**, in three steps, each needing isaac's OK:
+**Recommendation: option A**, in three steps, each needing the maintainer's OK:
 
 1. **Logging-only VrShell hook** (no behaviour change). Log every
    `getPanelAppConfiguration` and `sendApkPanelLaunchIntent` call (package,
@@ -134,7 +134,7 @@ number.
 
 Where the hook lives: QuestEnhancer already loads into VrShell, so the hook
 fits there (QE is a hooks project; Betta stays free of Meta code). A
-separate small module is the alternative if isaac wants Betta independent
+separate small module is the alternative if the maintainer wants Betta independent
 of QE.
 
 ## 4. Headset effects to warn about

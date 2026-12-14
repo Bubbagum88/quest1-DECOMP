@@ -1,6 +1,6 @@
 # Replacing Meta's system apps with Quest Shell: roadmap
 
-Written 2026-11-30. Goal (isaac): replace Meta's telemetry and rewrite the
+Written 2026-11-30. Goal (the maintainer): replace Meta's telemetry and rewrite the
 system apps as open source, more developer-friendly and more
 user-friendly. Settings comes first, and it should offer the customization
 Meta never would: refresh rate, LED, boot, logos, "all of it", **inside
@@ -33,7 +33,7 @@ root (status LED, backlight hold, controller pairing, Wi-Fi adb).
 | 1 | `feature-settings` becomes **Quest Settings**: a full Settings app with Meta's page structure (Wi-Fi, Display, Sound, Controllers, Guardian, Apps, Storage, Environment, System) plus our own pages | SystemUX Settings panel (61 of 65 sections log every change) | App, with Root pages | Biggest telemetry cut you can see, and most pages are reachable today |
 | 2 | `core/MetaStore`: one owner for reads and writes of Meta's local settings store (`oculuspreferences` and `com.oculus.os.SettingsManager` keys) through `su` | the backend every Meta page writes to | Root | Lets the Display, Controllers, Guardian, Power and Environment pages change the real values without Meta's UI. Needs a spec listing which keys each page writes (read from the decompile, behaviour only) |
 | 3 | **Telemetry** page (in Settings) | Meta's "Data and analytics" page | App to show, Root to act | Shows each telemetry app, daemon and host with its state; switches to disable them one by one, each tested on the headset first |
-| 4 | **Customization** pages (in Settings, list below) | nothing: Meta never offered these | App / Root | isaac's main ask |
+| 4 | **Customization** pages (in Settings, list below) | nothing: Meta never offered these | App / Root | the maintainer's main ask |
 | 5 | **Environment** page: home picker from Quest1HomeManager folded into Settings | SystemUX's Virtual environment sections | Root | The code exists already in Quest1HomeManager |
 | 6 | **Notifications** panel (our own list, Do not disturb) | SystemUX notifications panel | App (notification listener) | Low risk, useful |
 | 7 | **Dock**: dock layouts (spec 07), then a real replacement and a customizable 3D dock | SystemUX's bar panel + VrShell's bar | Patch | Waits on the VrShell mapping thread |
@@ -67,7 +67,7 @@ ones a test shows are safe. Known exceptions that must stay: OCMS enabled
 
 Feasibility marks: **now** = can be built on stock v50; **research** = the
 route is not known yet, read or test first; **Lineage** = waits for our OS.
-"Verified" means seen working on isaac's headset; everything else is a plan.
+"Verified" means seen working on the maintainer's headset; everything else is a plan.
 
 ### Display and performance
 
@@ -86,7 +86,7 @@ route is not known yet, read or test first; **Lineage** = waits for our OS.
 | **Status LED**: colour, effect, brightness, speed, charging colour | `questled` (QE fix 09) | Root | **now**: built (Quest Shell 0.7), untested on headset |
 | LED for notifications, battery low, app running | same tool, driven by Quest Shell's own events | Root | **now** |
 | Charging sound, UI sounds on/off | QE fix (charging sound, listed for fixes/09+) | Root | **research** |
-| **Boot logo** picker inside Settings | isaac (2026-11-30): a baked-in boot logo setting waits for LineageOS. The random-logo Magisk overlay already works and stays as it is. The first Meta logo is in the signed XBL and cannot be changed; XBL is never flashed. | Lineage | **LineageOS phase** |
+| **Boot logo** picker inside Settings | The maintainer (2026-11-30): a baked-in boot logo setting waits for LineageOS. The random-logo Magisk overlay already works and stays as it is. The first Meta logo is in the signed XBL and cannot be changed; XBL is never flashed. | Lineage | **LineageOS phase** |
 | Boot animation (`vr_bootanimation`) | Replace on our OS | Lineage | **LineageOS phase** |
 | Start an app at boot, Wi-Fi adb at boot | Boot receiver; `persist.adb.tcp.port` | App / Root | **now** (Wi-Fi adb done) |
 
@@ -131,7 +131,7 @@ route is not known yet, read or test first; **Lineage** = waits for our OS.
 - Headset tests before any "works": each spec ends with its headset checks.
   Warn before any reboot.
 
-## Next steps (each needs isaac's OK)
+## Next steps (each needs the maintainer's OK)
 
 1. Spec: Quest Settings structure (pages, search, the Telemetry page read-only).
 2. Spec: `MetaStore`, the keys each Meta Settings page writes, read from
