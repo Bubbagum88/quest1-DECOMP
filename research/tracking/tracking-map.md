@@ -182,4 +182,4 @@ go out through `/dev/uinput` (input events for 2D apps).
   matters for a rebuilt kernel.)
 - The calibration files' exact format (they live on the headset in `/persist`).
 - Whether the cameras are OV7251 (no name found in the image).
-- What runs on the Hexagon DSP (a Hexagon NN model class is present).
+- What runs on the Hexagon DSP (a Hexagon NN model class is present). Answered in [binary-survey.md](binary-survey.md): image pyramids, Harris corners, ORB descriptors, patch search and the hand networks.
