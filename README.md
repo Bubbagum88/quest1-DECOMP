@@ -15,7 +15,7 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
   folder on the maintainer's disk and is listed in [`.gitignore`](.gitignore),
   so it is never pushed. This repo gets the scripts to rebuild it, the function
   indexes, the maps and specs. Decompiles committed before the ignore rules
-  stay tracked until they are untracked with `git rm --cached`.
+  stay public (the maintainer's choice, 2026-12-14).
 - All decompile work for the project goes here. Fixes and our own apps live in
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
