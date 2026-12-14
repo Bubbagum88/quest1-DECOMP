@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="900" height="370" rx="10" fill="#0f172a"/>
+<text x="16" y="30" font-size="17" font-weight="600" fill="#e2e8f0">Decomp tracker: 105 Meta components by stage</text>
+<text x="16" y="71" font-size="13" fill="#e2e8f0">Shell and UI (13)</text>
+<rect x="270.0" y="58" width="280.0" height="18" fill="#475569"><title>Shell and UI: 7 listed</title></rect>
+<text x="410.0" y="71" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<rect x="550.0" y="58" width="120.0" height="18" fill="#64748b"><title>Shell and UI: 3 surveyed</title></rect>
+<text x="610.0" y="71" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="670.0" y="58" width="40.0" height="18" fill="#2563eb"><title>Shell and UI: 1 mapped</title></rect>
+<text x="690.0" y="71" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="710.0" y="58" width="80.0" height="18" fill="#0d9488"><title>Shell and UI: 2 specced</title></rect>
+<text x="750.0" y="71" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<text x="802" y="71" font-size="13" fill="#94a3b8">18%</text>
+<text x="16" y="101" font-size="13" fill="#e2e8f0">VR runtime and hardware apps (20)</text>
+<rect x="270.0" y="88" width="338.0" height="18" fill="#475569"><title>VR runtime and hardware apps: 13 listed</title></rect>
+<text x="439.0" y="101" font-size="11" fill="#fff" text-anchor="middle">13</text>
+<rect x="608.0" y="88" width="104.0" height="18" fill="#64748b"><title>VR runtime and hardware apps: 4 surveyed</title></rect>
+<text x="660.0" y="101" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<rect x="712.0" y="88" width="26.0" height="18" fill="#7c3aed"><title>VR runtime and hardware apps: 1 decompiled</title></rect>
+<text x="725.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="738.0" y="88" width="26.0" height="18" fill="#2563eb"><title>VR runtime and hardware apps: 1 mapped</title></rect>
+<text x="751.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="764.0" y="88" width="26.0" height="18" fill="#0d9488"><title>VR runtime and hardware apps: 1 specced</title></rect>
+<text x="777.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<text x="802" y="101" font-size="13" fill="#94a3b8">11%</text>
+<text x="16" y="131" font-size="13" fill="#e2e8f0">Account, store, updates, social (24)</text>
+<rect x="270.0" y="118" width="433.3" height="18" fill="#475569"><title>Account, store, updates, social: 20 listed</title></rect>
+<text x="486.7" y="131" font-size="11" fill="#fff" text-anchor="middle">20</text>
+<rect x="703.3" y="118" width="86.7" height="18" fill="#2563eb"><title>Account, store, updates, social: 4 mapped</title></rect>
+<text x="746.7" y="131" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<text x="802" y="131" font-size="13" fill="#94a3b8">8%</text>
+<text x="16" y="161" font-size="13" fill="#e2e8f0">Telemetry (9)</text>
+<rect x="270.0" y="148" width="404.4" height="18" fill="#475569"><title>Telemetry: 7 listed</title></rect>
+<text x="472.2" y="161" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<rect x="674.4" y="148" width="57.8" height="18" fill="#64748b"><title>Telemetry: 1 surveyed</title></rect>
+<text x="703.3" y="161" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="732.2" y="148" width="57.8" height="18" fill="#2563eb"><title>Telemetry: 1 mapped</title></rect>
+<text x="761.1" y="161" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<text x="802" y="161" font-size="13" fill="#94a3b8">7%</text>
+<text x="16" y="191" font-size="13" fill="#e2e8f0">Android framework (Meta's changes) (9)</text>
+<rect x="270.0" y="178" width="57.8" height="18" fill="#475569"><title>Android framework (Meta's changes): 1 listed</title></rect>
+<text x="298.9" y="191" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="327.8" y="178" width="115.6" height="18" fill="#64748b"><title>Android framework (Meta's changes): 2 surveyed</title></rect>
+<text x="385.6" y="191" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="443.3" y="178" width="346.7" height="18" fill="#2563eb"><title>Android framework (Meta's changes): 6 mapped</title></rect>
+<text x="616.7" y="191" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<text x="802" y="191" font-size="13" fill="#94a3b8">37%</text>
+<text x="16" y="221" font-size="13" fill="#e2e8f0">Native daemons (13)</text>
+<rect x="270.0" y="208" width="120.0" height="18" fill="#475569"><title>Native daemons: 3 listed</title></rect>
+<text x="330.0" y="221" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="390.0" y="208" width="360.0" height="18" fill="#64748b"><title>Native daemons: 9 surveyed</title></rect>
+<text x="570.0" y="221" font-size="11" fill="#fff" text-anchor="middle">9</text>
+<rect x="750.0" y="208" width="40.0" height="18" fill="#2563eb"><title>Native daemons: 1 mapped</title></rect>
+<text x="770.0" y="221" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<text x="802" y="221" font-size="13" fill="#94a3b8">15%</text>
+<text x="16" y="251" font-size="13" fill="#e2e8f0">Vendor HALs (12)</text>
+<rect x="270.0" y="238" width="86.7" height="18" fill="#475569"><title>Vendor HALs: 2 listed</title></rect>
+<text x="313.3" y="251" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<rect x="356.7" y="238" width="130.0" height="18" fill="#64748b"><title>Vendor HALs: 3 surveyed</title></rect>
+<text x="421.7" y="251" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="486.7" y="238" width="173.3" height="18" fill="#2563eb"><title>Vendor HALs: 4 mapped</title></rect>
+<text x="573.3" y="251" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<rect x="660.0" y="238" width="130.0" height="18" fill="#0d9488"><title>Vendor HALs: 3 specced</title></rect>
+<text x="725.0" y="251" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<text x="802" y="251" font-size="13" fill="#94a3b8">38%</text>
+<text x="16" y="281" font-size="13" fill="#e2e8f0">Kernel, boot and firmware (5)</text>
+<rect x="270.0" y="268" width="312.0" height="18" fill="#475569"><title>Kernel, boot and firmware: 3 listed</title></rect>
+<text x="426.0" y="281" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<rect x="582.0" y="268" width="104.0" height="18" fill="#64748b"><title>Kernel, boot and firmware: 1 surveyed</title></rect>
+<text x="634.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="686.0" y="268" width="104.0" height="18" fill="#22c55e"><title>Kernel, boot and firmware: 1 verified</title></rect>
+<text x="738.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<text x="802" y="281" font-size="13" fill="#94a3b8">23%</text>
+<text x="16" y="311" font-size="13" fill="#e2e8f0" font-weight="600">All (105)</text>
+<rect x="270.0" y="298" width="277.3" height="18" fill="#475569"><title>All: 56 listed</title></rect>
+<text x="408.7" y="311" font-size="11" fill="#fff" text-anchor="middle">56</text>
+<rect x="547.3" y="298" width="113.9" height="18" fill="#64748b"><title>All: 23 surveyed</title></rect>
+<text x="604.3" y="311" font-size="11" fill="#fff" text-anchor="middle">23</text>
+<rect x="661.2" y="298" width="5.0" height="18" fill="#7c3aed"><title>All: 1 decompiled</title></rect>
+<rect x="666.2" y="298" width="89.1" height="18" fill="#2563eb"><title>All: 18 mapped</title></rect>
+<text x="710.8" y="311" font-size="11" fill="#fff" text-anchor="middle">18</text>
+<rect x="755.3" y="298" width="29.7" height="18" fill="#0d9488"><title>All: 6 specced</title></rect>
+<text x="770.2" y="311" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<rect x="785.0" y="298" width="5.0" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
+<text x="802" y="311" font-size="13" fill="#94a3b8">17%</text>
+<rect x="16" y="340" width="12" height="12" fill="#475569"/>
+<text x="33" y="350" font-size="12" fill="#94a3b8">Listed</text>
+<rect x="88" y="340" width="12" height="12" fill="#64748b"/>
+<text x="105" y="350" font-size="12" fill="#94a3b8">Surveyed</text>
+<rect x="174" y="340" width="12" height="12" fill="#7c3aed"/>
+<text x="191" y="350" font-size="12" fill="#94a3b8">Decompiled</text>
+<rect x="274" y="340" width="12" height="12" fill="#2563eb"/>
+<text x="291" y="350" font-size="12" fill="#94a3b8">Mapped</text>
+<rect x="346" y="340" width="12" height="12" fill="#0d9488"/>
+<text x="363" y="350" font-size="12" fill="#94a3b8">Specced</text>
+<rect x="425" y="340" width="12" height="12" fill="#16a34a"/>
+<text x="442" y="350" font-size="12" fill="#94a3b8">Replaced</text>
+<rect x="511" y="340" width="12" height="12" fill="#22c55e"/>
+<text x="528" y="350" font-size="12" fill="#94a3b8">Verified</text>
+<text x="884" y="350" font-size="11" fill="#94a3b8" text-anchor="end">% = average stage</text>
+</svg>

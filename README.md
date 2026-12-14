@@ -7,13 +7,21 @@ annotated, and notes on how Meta's OS, shell and tracking fit together.
 
 - Headset: Quest 1 (monterey), Android 10, Meta build `user-49845030443200410`
   (v50), rooted with Magisk.
-- **Private.** The decompiled code is Meta's and never leaves this repository.
-  Research notes describe names and behaviour only.
+- **Public.** the maintainer chose (2026-12-13) to keep decompiled code here; it is
+  still Meta's (and Qualcomm's) code. Meta's binaries (APK, .so, images) are
+  never committed. Clean-room specs describe names and behaviour only.
 - All decompile work for the project goes here. Fixes and our own apps live in
   the public [QuestEnhancer fork](https://github.com/Bubbagum88/QuestEnhancer)
   (moved there 2026-11-19, PR #3).
 
 ## Decomp progress
+
+![Decomp tracker by layer and stage](tracker/tracker.svg)
+
+Every Meta component we know of, by layer, coloured by how far it got
+(listed → surveyed → decompiled → mapped → specced → replaced → verified).
+Drawn by `tools/tracker.py` from [`tracker/components.csv`](tracker/components.csv);
+details in [TRACKER.md](TRACKER.md).
 
 ![Shell spec progress](tracker/progress-badges.svg)
 
@@ -37,6 +45,8 @@ by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
 | What a Quest Shell feature must do (clean-room specs) | [research/shell/specs/](research/shell/specs/README.md) |
 | How Meta's updates are blocked | [research/updates-and-flags/update-blocking.md](research/updates-and-flags/update-blocking.md) |
 | What a given Meta app does | [meta-apps/](meta-apps/README.md) |
+| What LineageOS needs from Meta, and the specs for it (SyncBoss, display colour correction, tracking cameras, Guardian) | [research/meta-os/lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md), [research/meta-os/specs/](research/meta-os/specs/) |
+| The decompiled system and vendor libraries | [meta-native/](meta-native/README.md) |
 
 ## What's in each folder
 
@@ -46,7 +56,7 @@ by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
 | [`meta-apps/`](meta-apps/README.md) | One folder per Meta system app: `NOTES.md` (what we found) and `decompiled/` (jadx output). |
 | [`meta-native/`](meta-native/README.md) | Ghidra decompiles of the system and vendor libraries LineageOS needs (SyncBoss, tracking cameras, SDM display HAL, composer extension, compositor surface). No library files. |
 | [`tools/`](#tools) | Scripts to pull apps off the headset and decompile them. |
-| [`fixes/`](fixes/README.md) | Only the private boot logo pictures. The fixes themselves are in QuestEnhancer. |
+| [`fixes/`](fixes/README.md) | Only the boot logo pictures. The fixes themselves are in QuestEnhancer. |
 
 ## Research index
 
@@ -59,7 +69,10 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 - [meta-framework-map.md](research/meta-os/meta-framework-map.md): Meta's hooks into the framework, which AOSP code was changed, how apps are classed VR or 2D, how a 2D app gets a panel (2026-11-20, updated 11-30).
 - [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md): Meta's vendor HALs, native daemons and privileged apps, and open-source replacements, for the LineageOS port (2026-11-20).
 - [tracking-map.md](research/tracking/tracking-map.md): cameras, IMU and SyncBoss, kernel drivers, the sensors HAL, data flow, and the order for route 3 (Monado) (2026-11-30).
-- [binary-survey.md](research/tracking/binary-survey.md): the tracking binaries' sizes, surviving names, public libraries inside, DSP offload, and which reversing method fits each part (2026-12-14).
+- [binary-survey.md](research/tracking/binary-survey.md): the tracking binaries' sizes, surviving names, public libraries inside, DSP offload, and which reversing method fits each part, with the Ghidra pass results (2026-12-14).
+- [open-vio-comparison.md](research/tracking/open-vio-comparison.md): OpenVINS, HybVIO, SVO Pro and Basalt compared for the Quest 1 (2026-12-14).
+- [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md): what LineageOS needs from Meta (display, SyncBoss, cameras, Guardian, audio, thermal, power) and how readable each binary is (2026-12-14).
+- [meta-os/specs/](research/meta-os/specs/): clean-room specs for LineageOS: SyncBoss protocol, display CAC/mura and the compositor surface, tracking-camera capture, Guardian boundary (2026-12-14). Decompiles behind them: [meta-native/](meta-native/README.md).
 
 **Quest Shell (our open-source home UI)**
 - [open-shell-spec.md](research/shell/open-shell-spec.md): what Meta's shell calls, where the account comes in, and the design for ours (2026-11-29).
@@ -70,7 +83,7 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 - [questenhancer-comparison.md](research/updates-and-flags/questenhancer-comparison.md): QuestEnhancer's flag hooks against our mobileconfig route (2026-11-05).
 
 **Meta apps**
-- Per-app notes: [SystemUX](meta-apps/com.oculus.systemux/NOTES.md), [VrShell](meta-apps/com.oculus.vrshell/NOTES.md), [Horizon](meta-apps/com.oculus.horizon/NOTES.md), [SystemActivities](meta-apps/com.oculus.systemactivities/NOTES.md).
+- Per-app notes: [SystemUX](meta-apps/com.oculus.systemux/NOTES.md), [VrShell](meta-apps/com.oculus.vrshell/NOTES.md), [Horizon](meta-apps/com.oculus.horizon/NOTES.md), [SystemActivities](meta-apps/com.oculus.systemactivities/NOTES.md), [Guardian](meta-apps/com.oculus.guardian/NOTES.md).
 
 ## Tools
 
@@ -81,9 +94,12 @@ only (in `.gitignore`, along with `*.apk`).
   `work\apks`. Run from the platform-tools folder; `-Packages`, `-Device`.
 - [`tools/decompile.ps1`](tools/decompile.ps1): jadx 1.5.3 (downloaded on first
   use, needs Java 11+) into `meta-apps\<package>\decompiled`.
-- [`tools/tracker.py`](tools/tracker.py): rebuilds [TRACKER.md](TRACKER.md) from
-  [`tracker/components.csv`](tracker/components.csv) (Python 3; `--check` tells
-  you if it is out of date). Edit the CSV, never TRACKER.md.
+- [`tools/tracker.py`](tools/tracker.py): rebuilds [TRACKER.md](TRACKER.md) and
+  `tracker/tracker.svg` from [`tracker/components.csv`](tracker/components.csv)
+  (Python 3; `--check` tells you if either is out of date). Edit the CSV, never
+  the outputs. CI reruns it on every push to main.
+- [`tools/progress_svg.py`](tools/progress_svg.py): redraws the shell spec
+  graphics from [research/shell/coverage.md](research/shell/coverage.md).
 - [`tools/ipc_map.py`](tools/ipc_map.py): rebuilds
   [research/meta-os/ipc-interfaces.md](research/meta-os/ipc-interfaces.md) from the
   decompiled manifests (Python 3, uses `rg` if installed; `--check` as above).
@@ -112,9 +128,10 @@ headset 2026-11-09). Meta can change behaviour between versions, so:
 
 ## Rules
 
-- Decompiled code, Meta binaries and the boot logos stay in this private repo.
-- Quest Shell is clean-room: decompile, then a behaviour spec in
-  `research/shell/specs/`, then code from the spec only.
+- Meta binaries (APK, .so, firmware images) are never committed; boot logo PNGs stay in `fixes/`.
+- Betta (was Quest Shell) is clean-room: decompile, then a behaviour spec in
+  `research/shell/specs/`, then code from the spec only. The same goes for
+  LineageOS work with `research/meta-os/specs/`.
 - Some paths here are cited from elsewhere (QuestEnhancer's
   `fixes/08-ocms-auto-updates`, project notes): if you move a file, fix those
   links too. The 2026-11-30 moves are listed in

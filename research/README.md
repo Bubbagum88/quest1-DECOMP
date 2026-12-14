@@ -26,6 +26,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | --- | --- | --- |
 | [tracking-map.md](tracking/tracking-map.md) | 6DoF tracking from sensors to pose; plan for Monado (route 3) | 2026-11-30 |
 | [binary-survey.md](tracking/binary-survey.md) | What the tracking binaries are built from; how hard each part is to spec; reversing vs Basalt | 2026-12-14 |
+| [open-vio-comparison.md](tracking/open-vio-comparison.md) | OpenVINS, HybVIO, SVO Pro and Basalt compared for the Quest 1 | 2026-12-14 |
 
 ## privacy/
 
