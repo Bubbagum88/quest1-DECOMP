@@ -163,6 +163,17 @@ are build and boot (verity, slots), not decompiling. The display path is the
 only place where Meta changed AOSP code that a VR compositor would want back,
 and those changes are small and fully named.
 
+## Specs written from the decomp (2026-12-14, second pass)
+
+Clean-room specs in our own words (no decompiled code), in `specs/`:
+
+- [SyncBoss protocol](specs/syncboss-protocol.md): framing, get/set calls, command and register ids, stream packet types, record layouts.
+- [Display CAC, mura and compositor surface](specs/display-cac-and-compositor-surface.md): props, the SurfaceFlinger→HWC OVR-state commands, the colour-layer split and per-eye scaling formula, how the compositor gets its surface.
+- [Tracking-camera capture](specs/tracking-camera-capture.md): SyncBoss-programmed sensors, the Qualcomm receive path, discovery paths, formats, C API.
+- [Guardian boundary](specs/guardian-boundary.md): JSON keys, anchor storage, outline steps, trigger settings, wall and floor drawing radii.
+
+Next steps 1, 2 and 4 below are done by these specs; 3 (stock logcat check) still needs the headset.
+
 ## Next steps (proposed)
 
 1. Ghidra pass on SDM `hwcomposer.msm8998.so`'s CAC functions and diff against

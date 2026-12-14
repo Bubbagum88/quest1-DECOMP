@@ -25,7 +25,7 @@ STAGES = [
     ("surveyed", "Surveyed", "Manifest, linked libraries, strings or version read from the stock image; no code read."),
     ("decompiled", "Decompiled", "jadx or Ghidra output exists (Java apps: `meta-apps/<package>/decompiled/`)."),
     ("mapped", "Mapped", "Behaviour written up in our own words in `research/` or a `NOTES.md`."),
-    ("specced", "Specced", "Clean-room behaviour spec in `research/shell/specs/`."),
+    ("specced", "Specced", "Clean-room behaviour spec in `research/shell/specs/` or `research/meta-os/specs/`."),
     ("replaced", "Replaced", "Our open-source replacement is built."),
     ("verified", "Verified", "Our replacement was seen working on the headset."),
 ]
