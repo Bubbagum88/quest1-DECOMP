@@ -23,6 +23,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | Note | What it covers | Written |
 | --- | --- | --- |
 | [tracking-map.md](tracking/tracking-map.md) | 6DoF tracking from sensors to pose; plan for Monado (route 3) | 2026-11-30 |
+| [binary-survey.md](tracking/binary-survey.md) | What the tracking binaries are built from; how hard each part is to spec; reversing vs Basalt | 2026-12-14 |
 
 ## privacy/
 
