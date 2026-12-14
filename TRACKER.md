@@ -32,13 +32,13 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | --- | --: | --- | --- | --- | --- | --: |
 | [Shell and UI](#shell-and-ui) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `███░░░░░░░░░░░░░░░░░` 2/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 53% |
 | [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `████████████████████` 20/20 | `███████████████████░` 19/20 | `█░░░░░░░░░░░░░░░░░░░` 1/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 50% |
-| [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 48% |
+| [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `██░░░░░░░░░░░░░░░░░░` 2/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 49% |
 | [Telemetry](#telemetry) | 9 | `██████████████████░░` 8/9 | `██████████████████░░` 8/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 44% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `████████████████████` 9/9 | `████████████████████` 9/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 50% |
 | [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 50% |
 | [Vendor HALs](#vendor-hals) | 12 | `██████████████████░░` 11/12 | `██████████████████░░` 11/12 | `█████░░░░░░░░░░░░░░░` 3/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 50% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████░░░░░░░░░░░░` 2/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 43% |
-| **All** | 105 | `███████████████████░` 101/105 | `███████████████████░` 98/105 | `█░░░░░░░░░░░░░░░░░░░` 7/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 49% |
+| **All** | 105 | `███████████████████░` 101/105 | `███████████████████░` 98/105 | `██░░░░░░░░░░░░░░░░░░` 9/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 49% |
 
 Rows whose notes were read from another version: **3**
 - `com.oculus.guidebook`: notes from code 1; installed 331101542
@@ -56,8 +56,8 @@ Components by stage:
 - Listed: 4
 - Surveyed: 0
 - Decompiled: 3
-- Mapped: 91
-- Specced: 6
+- Mapped: 89
+- Specced: 8
 - Replaced: 0
 - Verified: 1
 
@@ -103,7 +103,7 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemux` | /system/priv-app/SystemUX | 50.0.0.198.257 (455910822) | Specced | replace | App, Patch | Betta (github.com/Bubbagum88/betta-quest, was Quest Shell), v0.38 alpha builds; takes the SystemUX slot as a priv-app module; not yet verified on the headset as the full replacement | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS); shell spec coverage 14.5 of 15 panels (research/shell/coverage.md) |
+| `com.oculus.systemux` | /system/priv-app/SystemUX | 50.0.0.198.257 (455910822) | Specced | replace | App, Patch | Betta (github.com/Bubbagum88/betta-quest, was Quest Shell), v0.38 alpha builds; takes the SystemUX slot as a priv-app module; not yet verified on the headset as the full replacement | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md)<br>[systemux.md](research/meta-os/specs/interfaces/systemux.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS); shell spec coverage 14.5 of 15 panels (research/shell/coverage.md) |
 | `com.oculus.vrshell` | /system/priv-app/VrShell | 50.0.0.198.257 (455911078) | Specced | replace | Patch, Lineage | Betta, replacing it job by job; a real dock needs a libshell.so patch | [com.oculus.vrshell/NOTES.md](meta-apps/com.oculus.vrshell/NOTES.md)<br>[meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)<br>[open-shell-spec.md](research/shell/open-shell-spec.md)<br>[coverage.md](research/shell/coverage.md)<br>[specs/README.md](research/shell/specs/README.md) | The 3D home; logic in native libshell.so. Is Android's home; shell spec coverage 14 of 15 jobs (research/shell/coverage.md) |
 | `com.oculus.vrshell.home` | /system/app/VrHome | 50.0.0.198.257 (455911008) | Mapped | keep | Root | Custom homes are standalone APKs; Quest1HomeManager switches them | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) |  |
 | `com.oculus.vrshell.desktop` | /system/priv-app/ReprojectedAndroidPanelApp | 20.0.0.199.453 (455911085) | Mapped | keep | Lineage | Our own 2D display path on LineageOS | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Puts 2D apps on virtual displays as panels; Quest Shell needs it on stock |
@@ -146,8 +146,8 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.horizon` | /system/app/Horizon | 50.0.0.198.257 (455911393) | Mapped | keep | Root | QE forces its feature flags | [com.oculus.horizon/NOTES.md](meta-apps/com.oculus.horizon/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md) | Account, mobileconfig flags; SystemUX needs its flags |
-| `com.oculus.ocms` | /system/priv-app/OCMS | 50.0.0.198.257 (455911499) | Mapped | keep | Root | App auto-updates blocked (QE fixes/08), verified | [com.oculus.ocms/NOTES.md](meta-apps/com.oculus.ocms/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) | Must stay enabled: SystemUX crashes without it |
+| `com.oculus.horizon` | /system/app/Horizon | 50.0.0.198.257 (455911393) | Specced | keep | Root | QE forces its feature flags | [com.oculus.horizon/NOTES.md](meta-apps/com.oculus.horizon/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md)<br>[horizon.md](research/meta-os/specs/interfaces/horizon.md) | Account, mobileconfig flags; SystemUX needs its flags |
+| `com.oculus.ocms` | /system/priv-app/OCMS | 50.0.0.198.257 (455911499) | Specced | keep | Root | App auto-updates blocked (QE fixes/08), verified | [com.oculus.ocms/NOTES.md](meta-apps/com.oculus.ocms/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md)<br>[ocms.md](research/meta-os/specs/interfaces/ocms.md) | Must stay enabled: SystemUX crashes without it |
 | `com.oculus.updater (OSUpdater)` | /system/priv-app/OSUpdater | 50.0.0.198.257 (455911438) | Mapped | unneeded | Root | Disabled; update blocking verified on the headset | [com.oculus.updater/NOTES.md](meta-apps/com.oculus.updater/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
 | `com.oculus.nux.ota` | /system/priv-app/NuxOta | 10 (29) | Mapped | unneeded |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) |  |
 | `com.oculus.store` | /data/app | 341.0.0.4.301 (386301592) | Mapped | unneeded | App | Quest Shell's Meta's Library button covers the library | [com.oculus.store/NOTES.md](meta-apps/com.oculus.store/NOTES.md)<br>[update-blocking.md](research/updates-and-flags/update-blocking.md) |  |
