@@ -17,6 +17,8 @@ versionCode.
 | [ocms.md](ocms.md) | `com.oculus.ocms` — library, installer, store-content service |
 | [horizon.md](horizon.md) | `com.oculus.horizon` — account, Platform SDK, auth, gatekeepers, push |
 | [systemux.md](systemux.md) | `com.oculus.systemux` — the panels, the settings service, captions |
+| [vrdriver-runtime.md](vrdriver-runtime.md) | `com.oculus.systemdriver` (VrDriver) — the VR runtime, compositor host and tracking service |
+| [panel-apps.md](panel-apps.md) | the standalone panel apps (Vr Home, the 2D-app-window host) |
 
 The VrShell command reference lives with the shell specs
 (`research/shell/specs/46-vrshell-command-reference.md`).

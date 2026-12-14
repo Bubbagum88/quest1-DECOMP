@@ -2,19 +2,19 @@
 <rect width="900" height="370" rx="10" fill="#0f172a"/>
 <text x="16" y="30" font-size="17" font-weight="600" fill="#e2e8f0">Decomp tracker: 105 Meta components by stage</text>
 <text x="16" y="71" font-size="13" fill="#e2e8f0">Shell and UI (13)</text>
-<rect x="270.0" y="58" width="440.0" height="18" fill="#2563eb"><title>Shell and UI: 11 mapped</title></rect>
-<text x="490.0" y="71" font-size="11" fill="#fff" text-anchor="middle">11</text>
-<rect x="710.0" y="58" width="80.0" height="18" fill="#0d9488"><title>Shell and UI: 2 specced</title></rect>
-<text x="750.0" y="71" font-size="11" fill="#fff" text-anchor="middle">2</text>
-<text x="802" y="71" font-size="13" fill="#94a3b8">53%</text>
+<rect x="270.0" y="58" width="360.0" height="18" fill="#2563eb"><title>Shell and UI: 9 mapped</title></rect>
+<text x="450.0" y="71" font-size="11" fill="#fff" text-anchor="middle">9</text>
+<rect x="630.0" y="58" width="160.0" height="18" fill="#0d9488"><title>Shell and UI: 4 specced</title></rect>
+<text x="710.0" y="71" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<text x="802" y="71" font-size="13" fill="#94a3b8">55%</text>
 <text x="16" y="101" font-size="13" fill="#e2e8f0">VR runtime and hardware apps (20)</text>
 <rect x="270.0" y="88" width="26.0" height="18" fill="#7c3aed"><title>VR runtime and hardware apps: 1 decompiled</title></rect>
 <text x="283.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<rect x="296.0" y="88" width="468.0" height="18" fill="#2563eb"><title>VR runtime and hardware apps: 18 mapped</title></rect>
-<text x="530.0" y="101" font-size="11" fill="#fff" text-anchor="middle">18</text>
-<rect x="764.0" y="88" width="26.0" height="18" fill="#0d9488"><title>VR runtime and hardware apps: 1 specced</title></rect>
-<text x="777.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<text x="802" y="101" font-size="13" fill="#94a3b8">50%</text>
+<rect x="296.0" y="88" width="442.0" height="18" fill="#2563eb"><title>VR runtime and hardware apps: 17 mapped</title></rect>
+<text x="517.0" y="101" font-size="11" fill="#fff" text-anchor="middle">17</text>
+<rect x="738.0" y="88" width="52.0" height="18" fill="#0d9488"><title>VR runtime and hardware apps: 2 specced</title></rect>
+<text x="764.0" y="101" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<text x="802" y="101" font-size="13" fill="#94a3b8">51%</text>
 <text x="16" y="131" font-size="13" fill="#e2e8f0">Account, store, updates, social (24)</text>
 <rect x="270.0" y="118" width="21.7" height="18" fill="#475569"><title>Account, store, updates, social: 1 listed</title></rect>
 <text x="280.8" y="131" font-size="11" fill="#fff" text-anchor="middle">1</text>
@@ -59,12 +59,12 @@
 <rect x="270.0" y="298" width="19.8" height="18" fill="#475569"><title>All: 4 listed</title></rect>
 <text x="279.9" y="311" font-size="11" fill="#fff" text-anchor="middle">4</text>
 <rect x="289.8" y="298" width="14.9" height="18" fill="#7c3aed"><title>All: 3 decompiled</title></rect>
-<rect x="304.7" y="298" width="440.8" height="18" fill="#2563eb"><title>All: 89 mapped</title></rect>
-<text x="525.0" y="311" font-size="11" fill="#fff" text-anchor="middle">89</text>
-<rect x="745.4" y="298" width="39.6" height="18" fill="#0d9488"><title>All: 8 specced</title></rect>
-<text x="765.2" y="311" font-size="11" fill="#fff" text-anchor="middle">8</text>
+<rect x="304.7" y="298" width="425.9" height="18" fill="#2563eb"><title>All: 86 mapped</title></rect>
+<text x="517.6" y="311" font-size="11" fill="#fff" text-anchor="middle">86</text>
+<rect x="730.6" y="298" width="54.5" height="18" fill="#0d9488"><title>All: 11 specced</title></rect>
+<text x="757.8" y="311" font-size="11" fill="#fff" text-anchor="middle">11</text>
 <rect x="785.0" y="298" width="5.0" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
-<text x="802" y="311" font-size="13" fill="#94a3b8">49%</text>
+<text x="802" y="311" font-size="13" fill="#94a3b8">50%</text>
 <rect x="16" y="340" width="12" height="12" fill="#475569"/>
 <text x="33" y="350" font-size="12" fill="#94a3b8">Listed</text>
 <rect x="88" y="340" width="12" height="12" fill="#64748b"/>
