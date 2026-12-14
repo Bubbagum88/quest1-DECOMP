@@ -230,6 +230,39 @@ frame it calls `xrWaitFrame`, `xrBeginFrame`, `xrLocateViews` and
 `xrLocateSpace`, builds one composition layer per visible shell layer, and
 ends with `xrEndFrame` (it logs only when the result changes).
 
+### The frame loop in detail (read (native))
+
+- **Skipped frames.** `xrWaitFrame` runs every frame. `xrBeginFrame`, the
+  locate calls and `xrEndFrame` run only when the runtime says
+  `shouldRender`. Otherwise nothing is submitted that frame.
+- **Views.** `xrLocateViews` asks for the primary stereo configuration
+  (2 views) in the shell's reference space at the predicted display time.
+  The shell can pass its own display time. When that time is not earlier
+  than the predicted one, VrShell uses it plus 1 ns instead (the reason
+  was not traced).
+- **End of frame.** `xrEndFrame` gets that display time, the **opaque**
+  environment blend mode, and the layers in the order the compositor
+  hands them over. OpenXR draws the first layer at the back. How the
+  compositor sorts them was not traced.
+- **Compositor states.** Uninitialized → FrameBegan → FrameEnded →
+  FrameBegan … A begin out of order is a fatal check.
+- **Keeping old frames alive.** After each submit, VrShell puts a GL fence
+  behind the frame and keeps that frame's layer resources and swapchain
+  references in a ring of **two** slots (`MAX_PREV_FRAMES`). At the next
+  frame it polls the fences without waiting. A slot is freed when its
+  fence has signalled. If both slots are still busy, the oldest is
+  released anyway. So a panel's swapchain can outlive its window by up
+  to two frames.
+- **Panel swapchains.** A panel's surface is made with
+  `xrCreateSwapchainAndroidSurfaceKHR`, at the layer's width and height,
+  with one mode word split three ways:
+  - bit 0 → `XR_SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT` (secure layers);
+  - bits 1–2 → `XrAndroidSurfaceSwapchainCreateInfoFB` flags
+    (synchronous, use timestamps).
+
+  Which layers set the two Android-surface flags was not traced.
+  VrShell's own texture swapchains log `Swapchain created: …` (three numbers, not decoded).
+
 Shell layer kinds and what each becomes (the kind is a number 0..13 on the
 layer; names are ours):
 
