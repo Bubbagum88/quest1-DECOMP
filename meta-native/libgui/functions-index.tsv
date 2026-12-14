@@ -1,0 +1,9 @@
+address	name	size	chunk	strings_referenced
+001791b4	android::BufferQueueProducer::setOvrState	280	part001.c	setOvrState
+001792cc	android::BufferQueueProducer::setVrMuraCorrectionEnabled	284	part001.c	setVrMuraCorrectionEnabled
+0018552c	android::BpGraphicBufferProducer::setOvrState	196	part001.c	
+001855f0	android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled	196	part001.c	
+001862c8	android::HpGraphicBufferProducer::setOvrState	16	part001.c	
+001862d8	android::HpGraphicBufferProducer::setVrMuraCorrectionEnabled	20	part001.c	
+001ba764	android::Surface::dispatchSetVrMuraCorrectionEnabled	92	part001.c	
+001bc434	android::Surface::setVrMuraCorrectionEnabled	240	part001.c	setVrMuraCorrectionEnabled | Surface | IGraphicBufferProducer::setVrMuraCorrectionEnabled(%d) returned %s

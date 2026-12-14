@@ -1,0 +1,533 @@
+address	name	size	chunk	strings_referenced
+001051a0	FUN_001051a0	20	part001.c	
+00105840	__on_dlclose	12	part001.c	
+00105854	__atexit_handler_wrapper	12	part001.c	
+00105860	atexit	28	part001.c	
+0010587c	pthread_atfork	12	part001.c	
+00105888	syncboss_camera_probe	104	part001.c	
+001058f0	syncboss_camera_release	104	part001.c	
+00105958	syncboss_camera_init	136	part001.c	SyncBossHAL | Failed to send command camera_initto nRF: error %i
+001059e0	syncboss_camera_deinit	120	part001.c	
+00105a58	syncboss_camera_start_streaming	136	part001.c	SyncBossHAL | Failed to send command camera_start_streamingto nRF: error %i
+00105ae0	syncboss_camera_stop_streaming	120	part001.c	
+00105b58	syncboss_camera_set_exposure_gain	280	part001.c	SyncBossHAL | Failed to send command camera_set_exposure_gainto nRF: error %i | camera_set_exposure_gain not sent. Expect %d cameras. Got %d 
+00105c70	syncboss_camera_set_ctrl_exp	196	part001.c	SyncBossHAL | syncboss_camera_set_ctrl_exp failed with error %i | Exposure time too short for LED on-time. The camera exposure must start before the LED is on and end after the LED is of
+00105d34	syncboss_camera_set_ctrl_exp_gain	136	part001.c	SyncBossHAL | syncboss_camera_set_ctrl_exp_gain failed with error %i
+00105dbc	is_shutter_sixty_hz	24	part001.c	
+00105dd4	get_shutter_period_us	32	part001.c	
+00105df4	syncboss_camera_set_frame_rate	260	part001.c	SyncBossHAL | syncboss_camera_set_frame_rate failed with error %i | syncboss_camera_set_frame_rate failed to set device LED rate with error %i | Changing camera frame period to %u (status=%i)
+00105ef8	syncboss_camera_set_bpp	132	part001.c	SyncBossHAL | syncboss_camera_set_bpp failed with error %i
+00105f7c	syncboss_camera_serial_num	316	part001.c	internal/syncboss_hal_impl_camera.c | int syncboss_camera_serial_num(syncboss_handle, uint8_t, uint8_t *, uint8_t, uint8_t *, uint8_t *, uint8_t, uint8_t *) | sensor_len >= length | module_len >= length
+001060b8	syncboss_camera_register_write	176	part001.c	SyncBossHAL | Failed to send command camera_reg_writeto nRF: error %i
+00106168	syncboss_camera_register_read	136	part001.c	
+001061f0	syncboss_camera_temperature	60	part001.c	SyncBossHAL | syncboss_camera_temperature is no longer supported
+0010622c	syncboss_camera_params	228	part001.c	
+00106310	syncboss_camera_testpattern	164	part001.c	SyncBossHAL | Failed to send command camera_testpatternto nRF: error %i
+001063b4	syncboss_camera_testpattern_solid_color	252	part001.c	SyncBossHAL | Failed to send command camera_testpattern_solid_colorto nRF: error %i
+001064b0	syncboss_camera_decode_metadata	196	part001.c	
+00106574	syncboss_camera_set_exposure_gain_tag	8	part001.c	
+0010657c	camera_set_exposure_gain_tag_internal	312	part001.c	SyncBossHAL | Failed to send command camera_set_exposure_gain_tagto nRF: error %i
+001066b4	syncboss_camera_set_controller_exposure_gain_tag	8	part001.c	
+001066bc	syncboss_camera_set_frame_tag_mode	132	part001.c	SyncBossHAL | syncboss_camera_set_frame_tag_mode failed with error %i
+00106740	syncboss_internal_pulsar_write	20	part001.c	
+00106754	syncboss_internal_pulsar_read	28	part001.c	
+00106770	syncboss_internal_pulsar_get_network_id	92	part001.c	
+001067cc	syncboss_internal_pulsar_get_device_performance	152	part001.c	
+00106864	syncboss_internal_input_get_battery_voltage	152	part001.c	SyncBossHAL | Need to provide battery_voltage.
+001068fc	syncboss_internal_pulsar_get_active_frequencies	248	part001.c	SyncBossHAL | Failed to get active wireless frequencies
+001069f4	syncboss_internal_input_get_assert_info	104	part001.c	
+00106a5c	syncboss_internal_input_get_crashdump_header	160	part001.c	
+00106afc	fw_assert_impl	36	part001.c	internal/syncboss_hal_impl_common.c | void fw_assert_impl(const char *, const char *, int) | false && msg
+00106b20	syncboss_version_check	536	part001.c	SyncBossHAL | Failed to get firmware version with error %i | Detected firmware version: %s | Firmware and HAL not version matched.  FW: %i.%i.%i hash: %s, HAL: %i.%i.%i hash: %s.  Please either update your SyncBos | For instructions on how to update your firmware, see: https://our.intern.facebook.com/intern/wiki/Oculus/Firmware/Projec | Alternatively, if you want to disable SyncBoss firmware version checks (not recommended), set the env var SYNCBOSS_DISAB
+00106d38	syncboss_init	792	part001.c	SyncBossHAL | Old syncboss hal interface no longer supported | Init options not taking effect since syncboss has already been initialized with different options | Failed to initialize syncboss impl with error %i | Ignoring reset_hardware init option since it has been deprecated | internal/syncboss_hal_impl_common.c | int syncboss_init(syncboss_handle *, const syncboss_init_options_t *) | m_syncboss_global_data.init_refcount > 0 | m_syncboss_global_data.init_refcount == 0
+00107050	syncboss_deinit	240	part001.c	internal/syncboss_hal_impl_common.c | void syncboss_deinit(syncboss_handle) | m_syncboss_global_data.init_refcount >= 0
+00107140	syncboss_get_global_handle	44	part001.c	
+0010716c	syncboss_reset	8	part001.c	
+00107174	syncboss_send_log_str	204	part001.c	SyncBossHAL | Failed to send command to nRF: error %i
+00107240	syncboss_get_host_interface_stats	136	part001.c	
+001072c8	syncboss_get_nrf_interface_stats	92	part001.c	
+00107324	syncboss_get_system_stats	132	part001.c	
+001073a8	syncboss_internal_wireless_modulated_carrier	208	part001.c	SyncBossHAL | Failed to send command modulated_carrierto nRF: error %i
+00107478	syncboss_internal_wireless_clear_carrier	208	part001.c	SyncBossHAL | Failed to send command clear_carrierto nRF: error %i
+00107548	syncboss_internal_wireless_disable_carrier	132	part001.c	SyncBossHAL | Failed to send command disable_carrierto nRF: error %i
+001075cc	syncboss_firmware_version	160	part001.c	
+0010766c	syncboss_hal_version	12	part001.c	v2.28.0. Built Oct 27 2022 15:34:32 by twsvcscm@twshared43691.0. SHA: 5920dd056f75
+00107678	syncboss_get_expected_mput_firmware_version	32	part001.c	vEXPECTED_MPUT_FW_VER_MAJOR.EXPECTED_MPUT_FW_VER_MINOR.EXPECTED_MPUT_FW_VER_UPDATE
+00107698	syncboss_firmware_build_flavor	36	part001.c	
+001076bc	syncboss_get_system_status	124	part001.c	
+00107738	syncboss_set_factory_mode	184	part001.c	SyncBossHAL |  !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! !!  WARNING: SyncBoss factory mode enabled.   !! !!    THIS SHOULD NOT | Failed to send command set_factory_modeto nRF: error %i
+001077f0	syncboss_internal_toggle_gpio	164	part001.c	SyncBossHAL | Failed to send command factory_test_set_gpioto nRF: error %i
+00107894	syncboss_queue_simple_cmd	36	part001.c	
+001078b8	syncboss_cancel_stream_wait	8	part001.c	
+001078c0	syncboss_set_stream_filter	344	part001.c	SyncBossHAL | Can only filter up to %i types (%i supplied) | Failed to set stream filter with error %i | Cannot find packet mapping for stream type %i
+00107a18	syncboss_get_sensor_info	188	part001.c	
+00107ad4	syncboss_get_die_temperature	160	part001.c	SyncBossHAL | Failed to get die temperature: %d 
+00107b74	syncboss_internal_get_debug_counter	140	part001.c	SyncBossHAL | Failed to get debug counter: %d 
+00107c00	syncboss_internal_increment_debug_counter	200	part001.c	SyncBossHAL | Failed to send command inc_debug_counterto nRF: error %i
+00107cc8	process_syncboss_assert	204	part001.c	SyncBossHAL | Assert received from syncboss:     id     : %u     file   : %s     line   : %i     message: %s     pc     : 0x%x     lr 
+00107d94	syncboss_wireless_device_stats_streaming_set_interval	132	part001.c	SyncBossHAL | syncboss_wireless_device_stats_streaming_set_interval failed with error %i
+00107e18	process_camera_shutter_v2	112	part001.c	
+00107e88	syncboss_uart_logging_start	52	part001.c	
+00107ebc	syncboss_uart_logging_stop	44	part001.c	
+00107ee8	mtar_strerror	36	part001.c	<UNKNOWN>
+00107f0c	mtar_get_file	796	part001.c	
+00108228	ntf_packer_get_iter	12	part001.c	
+00108234	ntf_packer_reset_reconstructor	28	part001.c	
+00108250	ntf_packer_next	384	part001.c	
+001083d0	ntf_packer_put	232	part001.c	
+001084b8	ntf_packer_fill_from_backlog	272	part001.c	
+001085c8	ntf_packer_is_backlog_empty	32	part001.c	
+001085e8	ntf_packer_reset_backlog	8	part001.c	
+001085f0	ntf_packer_empty_backlog	12	part001.c	
+001085fc	ntf_packer_get_len	4	part001.c	
+00108600	circular_queue_push	96	part001.c	
+00108660	circular_queue_push_multiple_at_index	192	part001.c	
+00108720	circular_queue_push_multiple	188	part001.c	
+001087dc	circular_queue_pop	136	part001.c	
+00108864	circular_queue_peek	80	part001.c	
+001088b4	circular_queue_pop_multiple	232	part001.c	
+0010899c	circular_queue_peek_multiple	184	part001.c	
+00108a54	circular_queue_get_length	12	part001.c	
+00108a60	circular_queue_clear	12	part001.c	
+00108a6c	atomic_queue_init	20	part001.c	
+00108a80	atomic_queue_push	128	part001.c	
+00108b00	atomic_queue_pop	124	part001.c	
+00108b7c	atomic_queue_clear	32	part001.c	
+00108b9c	atomic_queue_length	8	part001.c	
+00108ba4	atomic_queue_deinit	16	part001.c	
+00108bb4	ssm_init	140	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c | instance
+00108c40	ssm_process_event	156	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c | instance | instance->initialized
+00108cdc	ssm_transition	32	part001.c	
+00108cfc	ssm_in_state	16	part001.c	
+00108d0c	ssm_get_state	8	part001.c	
+00108d14	ssm_set_child	212	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c | instance | instance != child
+00108de8	syncboss_powerstate_init	176	part001.c	SyncBossHAL | Failed to init powerstate session | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate. | int syncboss_powerstate_init(syncboss_powerstate_handle_t *, syncboss_powerstate_event_t *) | latest_event
+00108e98	syncboss_powerstate_wait	248	part001.c	SyncBossHAL | syncboss_powerstate_wait failed with error %i | unknown (%d) | Reporting powerstate event: %s | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate. | int syncboss_powerstate_wait(syncboss_powerstate_handle_t, syncboss_powerstate_event_t *) | new_event
+00108f90	syncboss_powerstate_evt_to_str	88	part001.c	unknown (%d)
+00108ff0	syncboss_internal_get_raw_prox	92	part001.c	
+0010904c	syncboss_prox_get_state	92	part001.c	
+001090a8	process_prox_state	44	part001.c	SyncBossHAL | Unexpected prox message from driver.  Are you using an old syncboss driver?
+001090d4	syncboss_wait_for_ready	432	part001.c	SyncBossHAL | syncboss_hal_impl_internal.c | Failed to get firmware version. Going to keep trying. Try=%u elapsed_ms=%lu status=%i | Got firmware version. Syncboss is ready. Try=%u elapsed_ms=%lu | Timed out waiting for FW (no response to version query). Try=%u elapsed_ms=%lu status=%i
+00109284	syncboss_reset_with_timeout	200	part001.c	SyncBossHAL | syncboss_hal_impl_internal.c | Resetting SyncBoss | Failed to reset SyncBoss: error %i
+0010934c	syncboss_get_current_app	204	part001.c	
+00109418	syncboss_hostif_loopback	124	part001.c	
+00109494	syncboss_cancel_all_response_waiters	104	part001.c	
+001094fc	syncboss_send_cmd_and_wait_for_response_with_timeout	28	part001.c	
+00109518	syncboss_send_cmd_and_wait_for_response_with_timeout_internal	664	part001.c	SyncBossHAL | Async waiter for seq %d already exists | No async waiters available for call | Failed to wait for response with status %i (type: %i, seq: %i) 
+001097b0	syncboss_send_cmd_and_wait_for_response	32	part001.c	
+001097d0	syncboss_send_cmd_and_wait_for_response_hold_lock	36	part001.c	
+001097f4	syncboss_get_data_with_timeout	180	part001.c	
+001098a8	syncboss_get_data	176	part001.c	
+00109958	syncboss_set_data_with_timeout	448	part001.c	SyncBossHAL | Failed to send command %i to nRF: error %i | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/sb_core/syncboss_interface.c | int syncboss_set_data_with_timeout(syncboss_handle, int, uint8_t *, int, _Bool, uint32_t) | size_to_send <= MAX_SET_DATA_BUF_SIZE
+00109b18	syncboss_set_data	12	part001.c	
+00109b24	syncboss_init_stream_state	176	part001.c	
+00109bd4	syncboss_start_streaming	348	part001.c	SyncBossHAL | Failed to create stream control reader thread with error %i | sb_control
+00109d30	syncboss_control_reader_thread	468	part001.c	SyncBossHAL | Error returned from syncboss_impl_get_next_control_response: %i | Non-control packet received in the control pipe
+00109f04	syncboss_wait_on_stream_data_exclusive	1252	part001.c	SyncBossHAL | mismatch=%u header_length=%u bytes_read=%zu | spi_data=%zu bytes_read=%zu | spi_data_len=%u bytes_read=%zu | bytes_read=%zu of buffer data got discarded
+0010a3e8	basic_notifier_callback	292	part001.c	SyncBossHAL | Unexpected data size %u.  Expected <= %zu | Firmware returned status code %i for call with seq id %i | Unexpected response type %i.  Expected %i
+0010a50c	add_stream_data_to_history	144	part001.c	
+0010a59c	process_streaming_data	428	part001.c	SyncBossHAL | syncboss_hal_data_handlers.c | s:%u Long processing time detected for streaming packet type %i (%luus) | s:%u Invalid command call_status received: status: %d, sequence_id: %u, count: %u | s:%u Unhandled data packet type received: type: %i, sequence_id %u
+0010a748	syncboss_version_checks_disabled	276	part001.c	SYNCBOSS_DISABLE_FW_VERSION_CHECK | SyncBossHAL | syncboss_hal_fw_version_helpers.c | Skipping firmware version check since SYNCBOSS_DISABLE_FW_VERSION_CHECK environmental variable is set | persist.vendor.syncbosshal.disable_fw_version_check | Skipping firmware version check since persist.vendor.syncbosshal.disable_fw_version_check system property is set
+0010a85c	syncboss_firmware_version_to_str	224	part001.c	v%d.%d.%d. Built %s %s by %s@%s with %s %s. Git SHA %s | v%d.%d.%d. Git SHA %s
+0010a93c	get_hw_rev_id	168	part001.c	ro.vendor.hw.deviceid | SyncBossHAL | syncboss_hal_hw_rev.c | Failed to read property %s with error %i
+0010a9e4	syncboss_temporary_thread_logging_policy_change	40	part001.c	
+0010aa0c	syncboss_level_to_str	32	part001.c	error
+0010aa2c	syncboss_log_set_android_handler	12	part001.c	
+0010aa38	syncboss_log_str	272	part001.c	
+0010ab48	syncboss_log_fmt_str_internal	532	part001.c	error | [%-7s] %s(%i):  | Warning: SyncBoss log truncated (need %i bytes for fmt string "%s") | Warning: Failed to log with format "%s"
+0010ad5c	syncboss_log_fmt_str	100	part001.c	
+0010adc0	syncboss_log_raw_info	144	part001.c	
+0010ae50	syncboss_log_raw_warning	144	part001.c	
+0010aee0	syncboss_log_raw_error	144	part001.c	
+0010af70	syncboss_log_lcon_str	532	part001.c	error | [%-7s]  | [%s (%5s) %s]: %s%s | Warning: SyncBoss LCON log truncated (need %i bytes) | Warning: Failed to LCON log
+0010b184	syncboss_logging_should_rate_limit	88	part001.c	
+0010b1dc	syncboss_telemetry_init	1068	part001.c	Successfully loaded telmetry library (v%i.%i) | Failed to load libtelemetry.so | Failed to load sym for function fn_TelemetryGetVersion | Failed to load sym for function fn_TelemetryCreate | Failed to load sym for function fn_TelemetryRelease | Failed to load sym for function fn_TelemetryEventCreate | Failed to load sym for function fn_TelemetryEventRelease | Failed to load sym for function fn_TelemetryEventGetName | Failed to load sym for function fn_TelemetryEventGetSerializedContent | Failed to load sym for function fn_TelemetryEventSetString | Failed to load sym for function fn_TelemetryEventSetDouble | Failed to load sym for function fn_TelemetryEventSetFloat | Failed to load sym for function fn_TelemetryEventSetInt | Failed to load sym for function fn_TelemetryEventRecord | Failed to load sym for function fn_TelemetryEventRecordWithCallback | Telemetry init failed.  Continuing with telemetry disabled. | void syncboss_telemetry_init(const syncboss_telemetry_init_data_t *) | init_data | init_data->hal_ver_str | init_data->log_info | init_data->log_warning | init_data->log_error | init_data->log_level_to_str
+0010b608	syncboss_telemetry_deinit	84	part001.c	
+0010b65c	telem_unmarshal_uint32_t	72	part001.c	
+0010b6a4	telem_unmarshal_int32_t	68	part001.c	
+0010b6e8	telem_unmarshal_uint16_t	68	part001.c	
+0010b72c	telem_unmarshal_int16_t	68	part001.c	
+0010b770	telem_unmarshal_int8_t	64	part001.c	
+0010b7b0	telem_unmarshal_float	68	part001.c	
+0010b7f4	telem_unmarshal_uint32_t_array	336	part001.c	
+0010b944	telem_unmarshal_uint16_t_array	336	part001.c	
+0010ba94	telem_unmarshal_char_array	84	part001.c	
+0010bae8	telem_send_Int	12	part001.c	
+0010baf4	telem_send_String	12	part001.c	
+0010bb00	telem_create_event	64	part001.c	syncbossfw | Failed to create telemetry event
+0010bb40	telem_set_event_type	24	part001.c	
+0010bb58	is_telemetry_initialized	20	part001.c	
+0010bb6c	telem_send	220	part001.c	module | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010bc48	syncboss_telemetry_send_input_battery_telem	396	part001.c	syncbossfw | event_type | input_battery | percentage | voltage | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010bdd4	syncboss_telemetry_send_assert	520	part001.c	syncbossfw | event_type | syncboss_hal_assert | assert_id | assert_file | assert_line | assert_message | assert_pc | assert_lr | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010bfdc	syncboss_telemetry_send_error_log	580	part001.c	syncbossfw | event_type | syncboss_hal_error_log | syncboss_log_level | syncboss_log_level_int | syncboss_log_filename | syncboss_log_line | syncboss_log_msg | syncboss_log_fmt | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c220	syncboss_telemetry_send_input_log	520	part001.c	syncbossfw | event_type | syncboss_hal_input_log | subtype | possibly_corrupted | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c428	syncboss_telemetry_send_nrf_variant	344	part001.c	syncbossfw | event_type | syncboss_nrf_variant | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c580	syncboss_telemetry_send_camera_rate_change	384	part001.c	syncbossfw | event_type | syncboss_camera_rate_change | new_period | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c700	syncboss_telemetry_send_input_led_config_change	412	part001.c	syncbossfw | event_type | syncboss_input_led_config_change | new_period | new_ontime | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c89c	syncboss_telemetry_send_input_change	344	part001.c	syncbossfw | event_type | syncboss_input_device_change | change_counter | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010c9f4	syncboss_telemetry_send_input_imu_stall_event	384	part001.c	syncbossfw | event_type | syncboss_input_imu_stall_event | occurrence_count | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010cb74	syncboss_telemetry_send_imu_sample_loss_info	384	part001.c	syncbossfw | event_type | syncboss_input_imu_sample_loss_event | input_imu_samples_dropped | input_imu_per | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010ccf4	syncboss_telemtry_send_input_imu_health_event	344	part001.c	syncbossfw | event_type | syncboss_input_imu_health_event | imu_not_in_ntf | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010ce4c	syncboss_telemetry_send_input_imu_corrupted_event	576	part001.c	syncbossfw | event_type | syncboss_input_imu_corrupted_event | imu_corrupted_current_timestamp | imu_corrupted_last_timestamp | imu_corrupted_delta | imu_corrupted_accel_0 | imu_corrupted_accel_1 | imu_corrupted_accel_2 | imu_corrupted_gyro_0 | imu_corrupted_gyro_1 | imu_corrupted_gyro_2 | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010d08c	syncboss_telemetry_send_input_shutter_irled_mismatch_event	412	part001.c	syncbossfw | event_type | syncboss_input_shutter_irled_mismatch_event | is_shutter_sixty_hz | is_irled_sixty_hz | shutter_period_us | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010d228	syncboss_telemetry_send_input_assert_info	588	part001.c	syncbossfw | event_type | syncboss_input_assert_event | subtype | input_assert_file_name_str | input_assert_line_num_str | input_assert_message_str | input_assert_app_ver_str | input_assert_spl_ver_str | input_assert_count | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010d474	syncboss_telemetry_send_input_dropped_pcm_haptics_packet_event	344	part001.c	syncbossfw | event_type | syncboss_input_dropped_pcm_haptics_packet_event | module | SyncBossHAL | hal_ver | build_user | twsvcscm | Sending telemetry json: %s
+0010d5cc	sysfs_read_u8	260	part001.c	SyncBossHAL | Failed to read number file with error %i | Number read from file is out of u8 range (%i).  Error %i
+0010d6d0	syncboss_get_uart_path	136	part001.c	vendor.syncbosshal.uart_path | /dev/ttyHS99 | SyncBossHAL | Default Syncboss UART path "/dev/ttyHS99" is longer than %zu!
+0010d758	syncboss_android_start_uart_logging_thread	1592	part001.c	SYNCBOSS_DISABLE_UART_LOGGING_THREAD | vendor.syncbosshal.disable_uart_thread | SyncBossHAL | Failed to create uart wait-cancel pipe: %i | Failed to allocate memory | Failed to open SyncBoss UART with error %i | Failed to get SyncBoss UART attributes with error %i | Failed to set SyncBoss UART attributes with error %i | Starting logging thread from UART path %s | Failed to create uart logging thread | sb_uart | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | syncboss_uart_context_t syncboss_android_start_uart_logging_thread(syncboss_string_printer_t, uint32_t, const char *, co | syncboss_baud_rate | syncboss_uart_path
+0010dd90	syncboss_uart_logging_thread	1056	part001.c	SYNCBOSS_DISABLE_UART_LOGGING_THREAD | vendor.syncbosshal.disable_uart_thread | debug | malformed log msg (did not detect line ending) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | int syncboss_uart_read(syncboss_uart_context_impl_t *) | p <= uart_context->buf_unused | SyncBossHAL | Failed waiting on uart %s | q < uart_context->buf_unused | uart_context->buf_unused <= END
+0010e1b0	syncboss_impl_uart_logging_start	384	part001.c	SyncBossHAL | Logging thread already running | vendor.syncbosshal.uart_path | /dev/ttyHS99 | Default Syncboss UART path "/dev/ttyHS99" is longer than %zu! | Failed to get syncboss uart path (errno %i) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | int syncboss_impl_uart_logging_start(void *) | impl_context
+0010e330	syncboss_android_stop_uart_logging_thread	112	part001.c	
+0010e3a0	syncboss_impl_uart_logging_stop	68	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | void syncboss_impl_uart_logging_stop(void *) | impl_context
+0010e3e4	syncboss_impl_deinit	224	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | void syncboss_impl_deinit(void *) | impl_context
+0010e4c4	syncboss_impl_init	1200	part001.c	/sys/devices/virtual/misc/syncboss0/spi/control/spi_max_clk_rate | /sys/devices/virtual/misc/syncboss0/spi/control/reset | /sys/devices/virtual/misc/syncboss0/spi/control/transaction_period_us | /sys/devices/virtual/misc/syncboss0/spi/control/transaction_length | /sys/devices/virtual/misc/syncboss0/spi/control/minimum_time_between_transactions_us | /sys/devices/virtual/misc/syncboss0/spi/control/next_avail_seq_num | SyncBossHAL | Failed to set the spi max clk rate with error %i | Failed to open control file: spi_max_clk_rate with error %i | Failed to open control file: reset with error %i | Failed to open control file: transaction_period_us with error %i | Failed to open control file: transaction_length with error %i | Failed to open control file: minimum_time_between_transactions_us with error %i | Failed to open control file: next_avail_seq_num with error %i | Failed to set the transaction period with error %i | Failed to set the transaction length with error %i | Failed to set the min time between transactions with error %i | Failed to configure streaming (errno %i) | /dev/syncboss0 | /dev/syncboss_stream0 | /dev/syncboss_control0 | Failed to create stream wait-cancel pipe: %i | Failed to open handle to syncboss driver (errno %i) | Failed to open handle to syncboss stream file (errno %i) | Failed to open handle to syncboss control file (errno %i) | Failed to create control wait-cancel pipe: %i | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | int syncboss_impl_init(void **)
+0010e974	syncboss_impl_stage_data_packet	244	part001.c	Tried to write %i bytes but got back %i | SyncBossHAL | s:%u Failed to stage data packet with error %i
+0010ea68	syncboss_warn_if_header_mismatch	124	part001.c	SyncBossHAL | Expected driver header version %i, but got version %i.  Perhaps your SyncBoss HAL is out-of-date
+0010eae4	syncboss_impl_get_next_control_response	400	part001.c	SyncBossHAL | Expected driver header version %i, but got version %i.  Perhaps your SyncBoss HAL is out-of-date | Unrecognized driver message type %u | Cannot use the new API since the SyncBoss driver seems to be old | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_andr | int syncboss_impl_get_next_control_response(void *, void *, size_t, void **) | buf_start
+0010ec74	get_next_packet_from_fd	372	part001.c	SyncBossHAL | Unexpected result returned from poll | Failed to wait for something to read with error %i | Driver returned an error from poll | Failed to read from SyncBoss with error %i
+0010ede8	syncboss_impl_get_next_stream_data	120	part001.c	SyncBossHAL | Cannot use the new API since the SyncBoss driver seems to be old
+0010ee60	syncboss_impl_reset	136	part001.c	SyncBossHAL | Failed to reset SyncBoss with error %i
+0010eee8	syncboss_impl_get_next_seq_id	112	part001.c	SyncBossHAL | Failed to read next_avail_seq_num file with error %i
+0010ef58	syncboss_impl_cancel_stream_wait	36	part001.c	
+0010ef7c	syncboss_impl_cancel_control_wait	36	part001.c	
+0010efa0	syncboss_impl_set_stream_filter	156	part001.c	
+0010f03c	syncboss_impl_powerstate_deinit	64	part001.c	
+0010f07c	syncboss_impl_powerstate_init	224	part001.c	/dev/syncboss_powerstate0 | SyncBossHAL | Failed to create powerstate wait-cancel pipe: %i | Failed to open handle to syncboss powerstate device (errno %i)
+0010f15c	syncboss_impl_powerstate_wait	236	part001.c	SyncBossHAL | Unexpected powerstate message header version %i | Unexpected message type received from powerstate device: %i
+0010f248	syncboss_impl_powerstate_cancel_wait	36	part001.c	
+0010f26c	sysfs_write_u32	160	part001.c	
+0010f30c	syncboss_get_str_prop	28	part001.c	
+0010f32c	syncboss_clear_str_prop	12	part001.c	
+0010f338	syncboss_set_bool_prop	28	part001.c	false
+0010f354	syncboss_get_bool_prop	116	part001.c	
+0010f3c8	syncboss_get_ulong_prop	128	part001.c	
+0010f448	osal_mutex_create_with_options	300	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/osal//functions/posix/posix_mutex.c | osal_mutex_t osal_mutex_create_with_options(const osal_mutex_options_t *) | status == 0
+0010f574	osal_mutex_create	8	part001.c	
+0010f57c	osal_mutex_destroy	32	part001.c	
+0010f5a4	osal_cnd_create	76	part001.c	
+0010f5f0	osal_cnd_destroy	32	part001.c	
+0010f614	osal_posix_cond_var_wait_relative_timeout	188	part001.c	
+0010f6d0	osal_cnd_wait_for	236	part001.c	
+0010f7c4	osal_msleep	12	part001.c	
+0010f7d0	osal_get_time_us	64	part001.c	
+0010f810	osal_get_time_ms	92	part001.c	
+0010f86c	sidechannel_log_fn	52	part001.c	Sidechannel: %s | SyncBossHAL
+0010f8a0	pulsar_mgr_input_release_cached_data	204	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | void pulsar_mgr_input_release_cached_data(input_metadata_t *) | cached_data->usage_ref_count > 0 | (cached_data->cache_state == STATE_READY) || (cached_data->cache_state == STATE_TO_BE_DELETED)
+0010f96c	pulsar_mgr_input_get_cached_data_with_type	736	part001.c	No more room in wireless work queue, dropping request | SyncBossHAL | Failed to queue cache update with error %i | No cache entry for device %08xxxxxxxxx with unknown type | Input cache full | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | int pulsar_mgr_input_get_cached_data_with_type(syncboss_input_id_t, pulsar_device_type_t, uint32_t, input_metadata_t **) | false | this_item->usage_ref_count < INPUT_CACHE_ENTRY_REF_COUNT_UPPER_LIMIT
+0010fc4c	pulsar_mgr_input_get_cached_data	16	part001.c	
+0010fc5c	syncboss_wireless_command_thread	3552	part001.c	SyncBossHAL | Simulating fw version read failure | Failed to get connected devices: %d | Setting controller LED config to period: %uus, on-time: %uus, delay: %dus | Failed to update input led config for controller %08xxxxxxxxx | No IRLED tracked controllers connected/ready | Controller %08xxxxxxxxx connection id changed.  Forcing refresh of cache due to likely controller reset | Failed to read firmware version register with error %i, version: %i.%i.%i | Ignoring register fwver_dm read failure (%i) since the firmware is not up-to-date | Ignoring register imu_config read failure (%i) since the firmware is not up-to-date | Ignoring register imu_info read failure (%i) since the firmware is not up-to-date | Ignoring register assembly_sn read failure (%i) since the firmware is not up-to-date | Ignoring register pcb_sn read failure (%i) since the firmware is not up-to-date | Ignoring register device_desc read failure (%i) since the firmware is not up-to-date | Ignoring register battery_info read failure (%i) since the firmware is not up-to-date | Ignoring register peripheral_mcu_metadata read failure (%i) since the firmware is not up-to-date | Ignoring register assert_info read failure (%i) since the firmware is not up-to-date | Failed reading assert data from input device | Attempting to set IRLED config for invalid controller type | %08xxxxxxxxx: Configuring IR LED to ontime = %d, period = %d, delay = %d | Failed to wait for command work | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | void *syncboss_wireless_command_thread(void *) | false | int input_refresh_cache(syncboss_handle, uint32_t) | idx_in_connected_list >= 0
+00110a3c	pulsar_mgr_set_tx_power_internal	476	part001.c	SyncBossHAL | Setting %stransmit power for all connected controllers to %d dBm | filter  | Failed to update %stransmit power for controller %08xxxxxxxxx | Invalid register: %d
+00110c18	pulsar_mgr_init_and_start	396	part001.c	SyncBossHAL | Failed to create wireless manager thread with error %i | Failed to allocate pulsar manager mutex | Failed to allocate pulsar manager condition | sb_pulsar
+00110da4	pulsar_mgr_refresh_device_cache	408	part001.c	SyncBossHAL | Skipping full cache update since we're not in beacon mode | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_refresh_device_cache | No more room in wireless work queue, dropping request
+00110f3c	pulsar_mgr_stop	80	part001.c	
+00110f8c	pulsar_mgr_destroy	116	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | void pulsar_mgr_destroy(void) | !m_state.thread_valid
+00111000	pulsar_mgr_queue_write_with_pulsar_timeout	552	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_write_with_pulsar_timeout | pulsar_mgr_queue_write_nolock | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | int pulsar_mgr_queue_write_with_pulsar_timeout(syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, wireless_callback
+00111228	pulsar_mgr_queue_lowpri_write_with_pulsar_timeout	948	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Dropping low-pri write due to high pulsar manager queue fill level: {%u, %u, %u, %u, %u, %u, %u, %u, %u, %u, ...} | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_lowpri_write_with_pulsar_timeout | pulsar_mgr_queue_write_queue_nolock | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | int pulsar_mgr_queue_lowpri_write_with_pulsar_timeout(syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, wireless_c | int work_queue_fill_level(void) | fill >= 0 | fill < MAX_OUTSTANDING_WORK_ITEMS
+001115dc	pulsar_mgr_queue_write	128	part001.c	SyncBossHAL | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_write
+0011165c	pulsar_mgr_queue_read	464	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_read | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | int pulsar_mgr_queue_read(syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, uint8_t *, uint8_t *, wireless_callbac | in_len <= WRITE_BUF_SIZE
+0011182c	pulsar_mgr_queue_read_no_out_len	468	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_read_no_out_len | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c | int pulsar_mgr_queue_read_no_out_len(syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, uint8_t *, uint8_t, wireles | in_len <= WRITE_BUF_SIZE
+00111a00	sync_wireless_cb	16	part001.c	
+00111a10	pulsar_mgr_write_sync	356	part001.c	SyncBossHAL | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_queue_write | pulsar_mgr_write_sync
+00111b74	pulsar_mgr_read_sync	268	part001.c	SyncBossHAL | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_read_sync
+00111c80	pulsar_mgr_pair	392	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_pair
+00111e08	pulsar_mgr_enumerate_advertising_devices	404	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_enumerate_advertising_devices
+00111f9c	pulsar_mgr_input_update_firmware	432	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_input_update_firmware
+0011214c	pulsar_mgr_input_fw_up_to_date_by_cache	836	part001.c	SyncBossHAL | Controller %08xxxxxxxxx patch version (%i.%i.%i) newer than expected (%i.%i.%i) - no updated needed | Controller %08xxxxxxxxx firmware version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i | Controller %08xxxxxxxxx SPL version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i | Controller %08xxxxxxxxx captouch version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i. Captouch update required. | Controller %08xxxxxxxxx version mismatch ignored.
+00112490	pulsar_mgr_input_fw_up_to_date	192	part001.c	SyncBossHAL | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_input_fw_up_to_date
+00112550	process_pulsar_advertisement	412	part001.c	SyncBossHAL | Number of advertising devices exceeded the allowed maximum of %i, dropping advertisement for device with id %08xxxxxxxxx | Ignoring pulsar advertisement since we're not in DMM | Unrecognized device advertisement version
+001126ec	pulsar_mgr_set_led_config	348	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_set_led_config
+00112848	pulsar_mgr_set_led_period_us	336	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_set_led_period_us
+00112998	pulsar_mgr_set_led_ontime_us	336	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_set_led_ontime_us
+00112ae8	pulsar_mgr_set_led_delay_us	336	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_set_led_delay_us
+00112c38	pulsar_mgr_set_tx_power	8	part001.c	
+00112c40	set_tx_power	328	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | set_tx_power
+00112d88	pulsar_mgr_set_tx_power_filter	8	part001.c	
+00112d90	pulsar_mgr_get_tx_power	8	part001.c	
+00112d98	get_tx_power	412	part001.c	SyncBossHAL | Failed to read %stransmit power: %d | filter  | Invalid register: %d | s:%u Attempted call to %s before pulsar_manager initialized. | get_tx_power | Need to provide tx_power.
+00112f34	pulsar_mgr_get_tx_power_filter	8	part001.c	
+00112f3c	pulsar_mgr_get_devices	764	part001.c	SyncBossHAL | Input %08xxxxxxxxx of type 0x%x has 0.0.0 application firmware version and may not enumerate correctly | (unknown) | Failed to get type info for input with type 0x%x
+00113238	pulsar_mgr_wait_for_device_change	340	part001.c	SyncBossHAL | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_wait_for_device_change
+0011338c	pulsar_mgr_cancel_device_change_wait	52	part001.c	
+001133c0	pulsar_mgr_trigger_device_change	52	part001.c	
+001133f4	pulsar_mgr_get_led_config	64	part001.c	
+00113434	pulsar_mgr_start_bm	388	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_start_bm
+001135b8	pulsar_mgr_stop_bm	384	part001.c	SyncBossHAL | No more room in wireless work queue, dropping request | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_stop_bm
+00113738	DEBUG_ONLY_pulsar_mgr_invalidate_cache_entry	180	part001.c	DBG: Marking device %08xxxxxxxxx invalid 
+001137ec	pulsar_mgr_set_state_timeout	364	part001.c	SyncBossHAL | Setting %s timeout on controller %08xxxxxxxxx to %d | Failed to update state timeout for controller %08xxxxxxxxx | s:%u Attempted call to %s before pulsar_manager initialized. | pulsar_mgr_set_state_timeout
+00113958	pulsar_manager_enter_dm_connect	424	part001.c	SyncBossHAL | ENTER_DMM: Cannot connect to device while wireless is running | ENTER_DMM: Failed to start headset DM mode | ENTER_DMM: Failed to wait for DM device up with error %i | ENTER_DMM: Failed to establish a DM session to controller
+00113b00	pulsar_manager_exit_dm_connect	108	part001.c	
+00113b6c	pulsar_manager_device_reset_to_app	160	part001.c	SyncBossHAL | Failed to reset controller with status %i | Trying to reset device to app, but not in DM mode. Invalid Request
+00113c0c	pulsar_manager_is_device_dm_connected	36	part001.c	
+00113c30	input_cache_data_cb	736	part001.c	SyncBossHAL | Failed to read valid application firmware version for %08xxxxxxxxx of type 0x%x | Finished getting cache data for controller     id            : %08xxxxxxxxx     pulsar_type   : 0x%08x     connection id | Jedi-specific cache data:     captouch ver  : %i.%i.%i | Failed to retrieve serial numbers in the HAL for controller %08xxxxxxxxx, assembly_sn_len = %lu, pcb_sn_len = %lu | Failed to get all cache data for controller %08xxxxxxxxx with error %i.  Marking cache entry as invalid | Failed to retrieve Pulsar type info for connected device on cache callback
+00113f10	controller_cmp	24	part001.c	
+00113f28	pulsar_write_nolock	8	part001.c	
+00113f30	pulsar_write_nolock_internal	436	part001.c	SyncBossHAL | s:%u pulsar_set_data failed for reg %i with error %i | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int pulsar_write_nolock_internal(syncboss_handle, syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, uint16_t, puls | (sizeof(spi_data_pulsar_data_t) + len) <= WIRELESS_MAX_PAYLOAD_SIZE
+001140e4	pulsar_enqueue_write_nolock	8	part001.c	
+001140ec	pulsar_set_data	16	part001.c	
+001140fc	pulsar_read	124	part001.c	
+00114178	pulsar_read_nolock	420	part001.c	SyncBossHAL | pulsar_get_data failed for reg %i with error %i | Output buffer too small.  Must be at least %i bytes (provided %i byte buffer) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int pulsar_read_nolock(syncboss_handle, syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, uint8_t *, uint8_t *) | (sizeof(spi_data_pulsar_data_t) + in_len) <= WIRELESS_MAX_PAYLOAD_SIZE
+0011431c	syncboss_pulsar_send_cmd_and_wait_for_response	16	part001.c	
+0011432c	syncboss_pulsar_is_host_idle	20	part001.c	
+00114340	syncboss_pulsar_get_connected_devices	204	part001.c	SyncBossHAL | Packet indicates more devices (%u) than handleable (%zu) | Unexpected packet size (%u)
+0011440c	syncboss_pulsar_start_dmm	132	part001.c	SyncBossHAL | Failed to enter pulsar dmm with error %i
+00114490	clear_advertisements	32	part001.c	
+001144b0	syncboss_pulsar_stop_dmm	104	part001.c	SyncBossHAL | Failed to exit pulsar dmm with error %i
+00114518	syncboss_pulsar_dmm_connect	204	part001.c	SyncBossHAL | Failed to dm connect to device with status %i | Firmware failed to dm connect to device with status %i
+001145e4	syncboss_pulsar_dmm_disconnect	8	part001.c	
+001145ec	syncboss_pulsar_put_device_into_dmm	684	part001.c	SyncBossHAL | Packet indicates more devices (%u) than handleable (%zu) | Unexpected packet size (%u) | Failed to get connected devices: %d | Controller %08xxxxxxxxx not found in app mode, assuming it's in DM mode | Resetting controller %08xxxxxxxxx into DM mode | Failed to stop beacon mode with error %i | Failed to stop beacon mode in fw with error %i
+00114898	syncboss_pulsar_start_bm_nolock	220	part001.c	SyncBossHAL | Failed to start beacon mode with error %i | Failed to start beacon mode in fw with error %i
+00114974	sleep_ms_outside_of_api_lock	48	part001.c	
+001149a4	syncboss_pulsar_stop_bm_nolock	180	part001.c	SyncBossHAL | Failed to stop beacon mode with error %i | Failed to stop beacon mode in fw with error %i
+00114a58	wait_for_dm_device	372	part001.c	SyncBossHAL | Got a bad status while waiting for device advertisement: %i
+00114bcc	get_uuid_from_adv	52	part001.c	
+00114c00	pulsar_get_data	12	part001.c	
+00114c0c	pulsar_write	120	part001.c	
+00114c84	pulsar_enqueue_write	120	part001.c	
+00114cfc	get_device_type_from_adv	120	part001.c	
+00114d74	enumerate_advertising_devices	1484	part001.c	SyncBossHAL | Cannot enumerate advertising devices while wireless is running | Failed to enter pulsar dmm with error %i | Failed to dm connect to device with status %i | Unrecognized advertisement version %i | Failed to get DM info for device %08xxxxxxxxx | Firmware failed to dm connect to device with status %i | Failed to read serial from DM mode device | Serial for device %08xxxxxxxxx doesn't look like a serial (probably pre-EVT controller) | Failed to disconnect dm from device with status %i | Failed to exit pulsar dmm with error %i
+00115340	syncboss_pulsar_start_bm	52	part001.c	
+00115374	syncboss_pulsar_stop_bm	200	part001.c	SyncBossHAL | Failed to stop beacon mode with error %i | Failed to stop beacon mode in fw with error %i
+0011543c	get_dm_fw_version	336	part001.c	SyncBossHAL | Failed to read FW version from device | Cannot get controller version when wireless isn't running | Device DM FW version v%d.%d.%d
+0011558c	get_app_fw_version	336	part001.c	SyncBossHAL | Failed to read FW version from device | Cannot get controller version when wireless isn't running | Device APP FW version v%d.%d.%d
+001156dc	input_get_unlock_info	668	part001.c	SyncBossHAL | DEVLOCK: Getting lock info for controller 0x%08xxxxxxxxx | DEVLOCK: Failed to read lock state | DEVLOCK: Lock state = %s | DEVLOCK: Failed to read assembly SN | DEVLOCK: Assembly SN %14s | DEVLOCK: Nonce %08x
+00115978	connect_to_device_in_dm	548	part001.c	SyncBossHAL | DEVLOCK: Ensuring controller in DM mode | DEVLOCK: Starting headset DM mode | DEVLOCK: Failed to start headset DM mode | DEVLOCK: Cannot connect to device while wireless is running | DEVLOCK: Waiting for DM advertisement from controller | DEVLOCK: Failed to wait for DM device up with error %i | DEVLOCK: Establishing a DM session to controller | DEVLOCK: Failed to establish a DM session to controller | DEVLOCK: Established a DM session to controller
+00115b9c	input_lock	212	part001.c	SyncBossHAL | DEVLOCK: Locking controller 0x%08xxxxxxxxx | DEVLOCK: Failed to issue lock command
+00115c70	input_unlock	732	part001.c	SyncBossHAL | DEVLOCK: Unlocking controller 0x%08xxxxxxxxx | DEVLOCK: Failed to read lock state | DEVLOCK: Device already unlocked | DEVLOCK: Device is currently locked | DEVLOCK: Failed to issue unlock command | DEVLOCK: Failed to write token at offset %d with error %d | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int write_token_block(syncboss_handle, uint8_t, const char *, uint8_t) | bytes <= MAX_TOKEN_CHUNK_LEN
+00115f4c	fw_update_telem_init	132	part001.c	
+00115fd0	telem_log_printer	152	part001.c	
+00116068	syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update	500	part001.c	input_fw_update | hw_type | archive_spl_ver | archive_expl_dev_spl_ver | archive_app_ver | archive_has_expl_dev_spl | prev_spl_ver | prev_app_ver | found_input_in_app_mode | will_use_expl_dev_spl | will_update_spl | spl_update_time_ms | app_update_time_ms | spl_chunks_sent | app_chunks_sent | battery_percent | peripheral_update_status | pmgr_fwupdate | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | void syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update(fw_update_telem_t *) | input_telem
+0011625c	fw_update_telem_send_and_destroy	60	part001.c	
+00116298	fw_update_telem_set_ver	32	part001.c	
+001162b8	syncboss_internal_input_force_spl_update	16	part001.c	
+001162c8	syncboss_internal_input_force_peripheral_spl_update	16	part001.c	
+001162d8	syncboss_internal_input_force_peripheral_app_update	16	part001.c	
+001162e8	syncboss_internal_input_update_target_userdev	16	part001.c	
+001162f8	input_update_firmware	8384	part001.c	SyncBossHAL | Starting update of controller 0x%08xxxxxxxxx | Cannot update firmware devices while wireless is running | Failed to get connected devices: %d | Controller %08xxxxxxxxx not found in app mode, assuming it's in DM mode | Failed to get battery percentage with error %i | Checking app version | Failed to get controller app version with error %i | Controller found with app ver: %s | Checking SPL version | Failed to read SPL version (%d). | Controller found with SPL ver: %s | Resetting controller %08xxxxxxxxx into DM mode | Stopping headset DM mode | Failed to stop headset DM mode with status %i | FAILED | Update %s (status %i) | Hardware type from advertisement: %d | USERDEV | Attempting to get %s image from archive | Failed to get valid app from the archive | Archive app version: %u.%u.%u | Failed to get valid SPL updater from the archive | Resetting device | Failed to reset controller with status %i | Disconnecting device DM session | Failed to disconnect dm from device with status %i | Archive SPL version: %u.%u.%u | Archive does not include explicitly-named developer-signed SPL updater (%s). | Explicitly-named developer-signed SPL updater (%s) from the archive is invalid | Running SPL version: %d.%d.%d | SPL will %sbe updated | Checking captouch version | Failed to read captouch firmware version on-controller, updating | On-chip captouch version: %u.%u.%u | Unable to fetch %s | Archive SPL (explicitly-named developer-signed) version: %u.%u.%u | Archive includes mismatched SPL updaters. %s: %u.%u.%u %s: %u.%u.%u | Archive captouch version: %u.%u.%u | Forcing captouch update | Captouch up-to-date. No update needed | Updating captouch version to: %u.%u.%u | Checking secondary MCU firmware versions | Failed to reset peripheral MCU to DM | Failed to get peripheral app version | Peripheral App version: %d.%d.%d | Failed to get peripheral spl version | Peripheral SPL version: %d.%d.%d | Using %s for SPL update. | Updating SPL | Failed to update SPL | Updating app | Failed to update APP | Fail: Bad archive - %i | Attempting to flash captouch region on Nordic | Failed to flash captouch region | Fail: Image upload - %i | Successfully flashed captouch region on Nordic | Flashing captouch image from Nordic->Atmel | Failed on flash_peripheral_mcu command with status: %i | Fail: Flash Peripheral - %i | Waiting for DM advertisement from controller for captouch update | Failed to wait for DM device during captouch update up with error %i | Fail: no DM device - %i | Establishing a DM session for captouch update | Failed to establish a DM session for captouch update | Fail: DM connection - %i | Failed to read captouch firmware version | Fail: FW Version - %i | Successfully updated captouch | On-chip captouch version post-update: %u.%u.%u | Success: %u.%u.%u | Selecting peripheral MCU and resetting peripheral MCU to DM. | Updating peripheral SPL | Failed to update peripheral SPL | Failed to read peripheral SPL version: %d | Peripheral SPL version post-update: %u.%u.%u | Updating peripheral App | Failed to flash peripheral App Updater | Failed to read peripheral App version: %d | Peripheral App version post-update: %u.%u.%u | Failed to update captouch firmware version from Nordic->Atmel. image_valid = %u, update_success = %u | Fail: valid: %u, success: %u | int input_update_firmware(syncboss_handle, syncboss_input_id_t, const uint8_t *, size_t, syncboss_fw_update_progress_fn, | telem != NULL | void telem_set_ver_from_image(const mtar_file_t *const, char *) | image && image->data && str | uint32_t image_composite_version(const mtar_file_t *const) | image && image->data | spl_udp_file_to_use && spl_udp_file_to_use->data | app_file.data
+001183b8	input_flash_firmware	768	part001.c	SyncBossHAL | Preparing firmware update | Failed to erase application with status %i | Writing firmware data | Using extended FW update mode | Resetting device | Failed to reset controller with status %i | Failed to write firmware chunk @ offset %i | Failed to write firmware
+001186b8	intermediate_progress_callback	96	part001.c	void intermediate_progress_callback(void *, float)
+00118718	syncboss_send_fw_chunk_extended	232	part001.c	SyncBossHAL | Failed to write fw chunk with status %i | int syncboss_send_fw_chunk_extended(syncboss_handle_impl_t *, const uint8_t *, uint8_t, uint32_t) | size <= FW_UPDATE_MAX_CHUNK_SIZE_EXTENDED_MODE
+00118800	syncboss_send_fw_chunk	236	part001.c	SyncBossHAL | Failed to write fw chunk with status %i | int syncboss_send_fw_chunk(syncboss_handle_impl_t *, const uint8_t *, uint8_t, uint32_t) | size <= FW_UPDATE_MAX_CHUNK_SIZE
+001188ec	get_syncboss_pulsar_type_info	124	part001.c	SyncBossHAL | pulsar_manager_type_info.c | Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)
+00118968	pulsar_type_to_syncboss_subtype	196	part001.c	SyncBossHAL | pulsar_manager_type_info.c | Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)
+00118a2c	pulsar_type_to_syncboss_type	128	part001.c	SyncBossHAL | pulsar_manager_type_info.c | Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)
+00118aac	input_pair	1052	part001.c	SyncBossHAL | pulsar_manager_pair.c | Cannot pair devices while wireless is running | Failed to wait for DM device ad | Device type 0x%x supports secure pairing but host does not. | Using %s pairing. | secure | legacy | Failed to dm connect to device with status %i | Failed to get Pulsar type info for device type 0x%x. | Pulsar device type 0x%x does not support legacy or ECDH pairing. | Firmware failed to dm connect to device with status %i | Failed to pair with device with status %i | Failed to pair with device with fw status %i | Failed to disconnect dm from device with status %i | Failed to reset controller with status %i
+00118ec8	archive_get_image	148	part001.c	Failed to get image "%s" from archive (%s) | SyncBossHAL | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int archive_get_image(const mtar_t *const, const char *const, mtar_file_t *const) | archive && name && image
+00118f5c	validate_image	216	part001.c	SyncBossHAL | Invalid image "%s" size (%zu) | Image "%s" is not valid | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int validate_image(const char *const, const mtar_file_t *const, const image_header_type_t) | image && image->data
+00119034	archive_get_validated_image	196	part001.c	Failed to get image "%s" from archive (%s) | SyncBossHAL | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_m | int archive_get_image(const mtar_t *const, const char *const, mtar_file_t *const) | archive && name && image
+001190f8	syncboss_hal_input_check_for_assert	4128	part001.c	SyncBossHAL | pulsar_manager_input_errors.c | Assert is set. Assert information:      stack_top_address: 0x%08x     debug_log_char_count: %i     timestamp: %s  | Unable to include uptime in input device crashreport. (status=%d) | Input assert: failed to read file and line number | Input assert location: [%s] %s:%d | Unable to include file name in input device crashreport. (status=%d) | Unable to include line number in input device crashreport. (status=%d) | Input assert: failed to read assert message | Input assert message: %s | Unable to include assert message in input device crashreport. (status=%d) | Input assert: failed to read assert source variant | Input assert build flavor: %s | Input assert app id: %s | Unable to include assert flavor in input device crashreport. (status=%d) | Unable to include assert app id in input device crashreport. (status=%d) | Input assert: failed to read assert thread info | Active threads mask: 0x%08x | Input assert thread info: thread="%s", mask=0x%08x | Unable to include thread info in input device crashreport. (status=%d) | Unable to include active threads mask in input device crashreport. (status=%d) |  #%i: 0x%08x  | Input assert backtrace: %s | Input debug log:  | Input assert: failed to read debug log | Input assert: truncating assert log data since it's too long. (len=%i, max=%i) | Unable to include assert logs in input device crashreport. (status=%d) | Input assert: failed to read backtrace | Unable to include remaining memory in input device crashreport. (status=%d) | Input assert: failed to read registers/ram | Input assert: failed to read input assert SPL/app build versions | Input assert is set. Assert information:  stack_top_address: 0x%08x timestamp: %i location: [%s/%s] %s:%s message: %s bu | Input assert: failed to clear input assert | app=%s, spl=%s | Input assert build version: %s | Unable to include assert version in input device crashreport. (status=%d)
+0011a118	get_and_output_registers	780	part001.c	SyncBossHAL | pulsar_manager_input_errors.c | Failed to read assert_additional_registers with status: %i | Failed to read assert_espr_registers with status: %i | Input registers: SP:  %08X, LR:  %08X, PC:  %08X                  PSR: %08X, MSP: %08X, PSP: %08X, XPSR: %08X | Failed to read assert_low_registers with status: %i | Failed to include registers- aborting crash report. | Unable to include used stack size in input device crashreport. (status=%d)
+0011a424	print_active_frequencies	376	part001.c	channel map: %05X%08X,  | active channels:
+0011a59c	print_wireless_stats	292	part001.c	"uuid":%016lx, | "rssi":%d, | "pre_ack_dropped_interval":%u,"pre_ack_received_interval":%u, | "post_ack_dropped_interval":%u,"post_ack_received_interval":%u, | "pre_ack_dropped_total":%u,"pre_ack_received_total":%u, | "post_ack_dropped_total":%u,"post_ack_received_total":%u, | "pre_ack_interval_per":%3.2f%%, | "post_ack_interval_per":%3.2f%%, | "pre_ack_total_per":%3.2f%%, | "post_ack_total_per":%3.4f%%,
+0011a6c0	dbg_print_bin	132	part001.c	%s (%i bytes):  | %02x 
+0011a744	print_decoded_lcon_input	200	part001.c	 button     : {ax:%i, by:%i, sys:%i, ts:%i}  |  trig       : {fore:%0.3f, grip:%0.3f}  |  thumbstick : {x:%0.3f, y:%0.3f}  |  bat        : %d%%  |  touch      : {ax:%i, by:%i, trig:%i, ts:%i, tr:%i}  |  prox       : {ax:%i, by:%i, trig:%i, ts:%i, tr:%i}  |  analog_captouch: {ax:%i, by:%i, trig:%i, ts:%i, tr:%i} 
+0011a80c	print_decoded_precision_touch_input	56	part001.c	 precision_touch   : {x_abs:%0.1f, x_filt:%0.1f, y_abs:%0.1f, y_filt:%0.1f, status:0x%X, area:%0.1f, pinch:%0.3f} 
+0011a844	print_decoded_stylus_input	16	part001.c	 stylus     : {stylus:%i} 
+0011a854	print_decoded_idxcurl_input	120	part001.c	 idxcurl (old) : {fore_trigger:%0.3f, curl:%0.3f}  |  idxcurl    : {curl1d:%0.3f, idx_slider:%0.3f}  |  idxcurl joints: {0_z:%0.3f, 0_y:%0.3f, 1:%0.3f, 2:%0.3f}  |  idx_pressure: {pressure: %0.3f, pressureMaxNewtons: %0.3f} 
+0011a8cc	print_decoded_collision_event	20	part001.c	 collision: {time: %lu, dur: %f, mag: %f} 
+0011a8e0	sum_imu_accel	28	part001.c	
+0011a8fc	print_raw_pulsar_data	112	part001.c	dev: %lx, reg: 0x%x, data: (%i bytes):  | %02x 
+0011a96c	print_wireless_device_stats	28	part001.c	timestamp us: %lu dev: %lx, type: 0x%x, conn: %u, rssi: %d, rx: %u, miss: %u 
+0011a988	print_decoded_controller_imu	216	part001.c	%10lu  | acc: % 4.2f % 4.2f % 4.2f (%4.2fm/s^2) |  gyro: % 4.2f % 4.2f % 4.2f | !!!repeated timestamp detected |  repeated: %u delta: %lu 
+0011aa60	print_decoded_raven_input	284	part001.c	 multitouch : {id:%i, status:%s, x:%i, y:%i, pressure:%i} 
+0011ab7c	hw_type_to_str	84	part001.c	(unknown type %i)
+0011abd0	hw_subtype_to_str	68	part001.c	(unknown subtype %i)
+0011ac14	print_advertising_info	360	part001.c	%2i:  | %016lx  | (unknown type %i) | (unknown subtype %i) | %s %s  | (pre-EVT?) |  rssi: %idBm |  *CORRUPT_APP* |  *ASSERT_DETECTED* |  *USER_REQUESTED* |  *APP_REQUESTED*
+0011ad7c	print_paired_input_info	412	part001.c	%2i:  | %016lx  | (unknown type %i) | (unknown subtype %i) | %s %s  | connected
+0011af18	sidechannel_client_init	156	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/sidechannel/sidechannel_client.c | sidechannel_client_t sidechannel_client_init(char *, int, int, sidechannel_logging_fn_t) | (size_t)size >= (sizeof(sidechannel_client_impl_t) + chunk_size)
+0011afb4	sidechannel_client_deinit	16	part001.c	
+0011afc4	sidechannel_client_process_chunk	560	part001.c	Warning: Unexpected start of new message.  Reseting state machine  | Warning: Unexpected chunk data between messages.  Resetting state machine  | Warning: Message size too long for sidechannel buffer.  Skipping message  | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/sidechannel/sidechannel_client.c | _Bool sidechannel_client_process_chunk(sidechannel_client_t, const void *) | false
+0011b1f4	sidechannel_client_get_message	56	part001.c	
+0011b22c	sidechannel_client_get_chunk_size	8	part001.c	
+0011b234	is_crashreport_valid	20	part001.c	
+0011b248	crash_report_init	348	part001.c	SyncBossHAL | Crashreporter failed to load library libovr_crashreporter_remote.so | Crashreporter failed to load function ReportRemoteCrash | Crashreporter init failed. (reason=%s)(status=%d) | Failed to unlink crashreporter library (reason:%s)
+0011b3a4	crash_report_deinit	104	part001.c	SyncBossHAL | Failed to unlink crashreporter library (reason:%s)
+0011b40c	crash_report_create	732	part001.c	%.16s | SyncBossHAL | Crashreport create failed. (status=%d) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_create(crash_report_t **, const char *, const char *, const char *, uint32_t, uint8_t) | cr_handle | build_hash | !is_crashreport_valid(*cr_handle)
+0011b6e8	crash_report_include_registers	312	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_include_registers(crash_report_t *, uint32_t, uint32_t *) | is_crashreport_valid(cr_handle) | new_context
+0011b820	crash_report_include_mem_region_desc	116	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_include_mem_region_desc(crash_report_t *, uint32_t, uint32_t) | is_crashreport_valid(cr_handle)
+0011b894	crash_report_include_ram	168	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_include_ram(crash_report_t *, uint32_t, uint8_t *) | is_crashreport_valid(cr_handle) | new_ram
+0011b93c	crash_report_include_logs	308	part001.c	SyncBossHAL | Crashreport logs truncated by %zu bytes | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_include_logs(crash_report_t *, char *) | is_crashreport_valid(cr_handle)
+0011ba70	crash_report_include_meta_info_attribute	492	part001.c	SyncBossHAL | Unable to include attribute with type %d | Crashreport attribute data for attribute with type %d truncated by %zu bytes | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_include_meta_info_attribute(crash_report_t *, REMOTE_CRASH_META_INFO_ATTRIBUTE_TYPE, char | !attribute_entry_exists(cr_handle, att_type) | is_crashreport_valid(cr_handle) | att_data | att_type < REMOTE_CRASH_NUM_ATTRIBUTE_TYPES
+0011bc5c	crash_report_send	336	part001.c	SyncBossHAL | Crashreport buffer index inconsistent with buffer length- may be corrupt! | Crashreport send failed. (status=%d) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_report/crash_report.c | crashdump_error_t crash_report_send(crash_report_t *) | is_crashreport_valid(cr_handle) | m_crashreporter_manager_handle.report_crash_fn
+0011bdac	crash_report_destroy	28	part001.c	
+0011bdc8	osal_event_create	92	part001.c	
+0011be24	osal_event_destroy	40	part001.c	
+0011be4c	osal_event_signal	60	part001.c	
+0011be88	osal_event_wait	104	part001.c	
+0011bef0	osal_event_wait_for	112	part001.c	
+0011bf60	syncboss_imu_enable	216	part001.c	SyncBossHAL | Failed to enable IMU with status %i | Firmware failed to enable IMU with status %i
+0011c038	syncboss_imu_disable	136	part001.c	SyncBossHAL | Failed to send command %i to nRF: error %i
+0011c0c0	process_imu_data	340	part001.c	SyncBossHAL | Repeated IMU timestamp: %lu
+0011c214	syncboss_mag_enable	332	part001.c	SyncBossHAL | syncboss_mag.c | Overriding mag temperature comp enable heuristic since m_mag_override_temp_comp_enable is set.  Temperature comp: %s | Failed to enable mag with status %i | Firmware failed to enable mag with status %i
+0011c360	syncboss_mag_disable	136	part001.c	SyncBossHAL | syncboss_mag.c | Failed to send command %i to nRF: error %i
+0011c3e8	syncboss_mag_set_data_rate	8	part001.c	
+0011c3f0	process_mag_data	72	part001.c	
+0011c438	syncboss_disp_enable	136	part001.c	SyncBossHAL | syncboss_hal_disp.c | Failed to send command %i to nRF: error %i
+0011c4c0	syncboss_disp_disable	136	part001.c	SyncBossHAL | syncboss_hal_disp.c | Failed to send command %i to nRF: error %i
+0011c548	process_display_frame	56	part001.c	
+0011c580	process_camera_shutter	56	part001.c	
+0011c5b8	populate_telem_event_for_syncboss_fw_error_log_firmware	132	part001.c	syncboss_log_level_int | syncboss_log_msg | syncboss_log_fmt
+0011c63c	populate_telem_event_for_periodic_syncboss_stats_firmware	440	part001.c	imu_sent | imu_dropped | imu_time_gaps | imu_time_repeated | mag_sent | mag_dropped | disp_sent | disp_late | cam_sync_sent | pulsar_notifications | pulsar_timeouts | hostif_rx_drops | hostif_tx_drops | prox_events_sent
+0011c7f4	populate_telem_event_for_wireless_device_firmware	216	part001.c	wireless_device_type | wireless_afh_enabled | wireless_blocklist_set | wireless_device_rssi | wireless_device_packets_rx | wireless_device_packets_missed
+0011c8cc	syncboss_firmware_telemetry_send	616	part001.c	syncboss_fw_error_log | syncboss_log_level_int | syncboss_log_msg | syncboss_log_fmt | wireless_device | wireless_device_type | wireless_afh_enabled | wireless_blocklist_set | wireless_device_rssi | wireless_device_packets_rx | wireless_device_packets_missed | periodic_syncboss_stats | SyncBossHAL | syncboss_fw_telemetry.c | Failed to send telemetry event for module firmware with error %i | firmware: No handler for type: %i (buf: 0x%p, size: %i) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/telemetry/syncboss_hal_telemetry.te | void syncboss_firmware_telemetry_send(uint8_t *, uint8_t) | telem_buf
+0011cb34	process_telemetry	12	part001.c	
+0011cb40	LCON_process_notification	164	part001.c	SyncBossHAL | syncboss_hal_lcon.c | Controller notification data length too small | Bad controller notification data size expected: %i, got %i
+0011cbe4	populate_telem_event_for_general_lcon	328	part001.c	pulsar_notifications | pulsar_lp_notifications | synctrig_updates | imu_samples_read | adc_samples | captouch_samples | captouch_read_failures | imu_packet_loss_errors | imu_thread_timeout_errors | timestamp_ms
+0011cd2c	populate_telem_event_for_wireless_lcon	220	part001.c	beacons_rx | beacons_missed | beacons_corrupted | late_tx_data | average_rssi | consecutive_pkt_losses
+0011ce08	populate_telem_event_for_haptics_lcon	440	part001.c	state_updates | state_update_appends | non_zero_steps | timestamp_error | max_samples_in_past | samples_in_past_event_occurred | running_total_samples_in_past | update_out_of_window_error_past | pwm_running_sum | state_updates_simple | non_zero_steps_simple | pwm_running_sum_simple | timestamp_ms
+0011cfc0	populate_telem_event_for_one_time_lcon	160	part001.c	mcu_variant | chip_variant | board_rev | board_rev_mv
+0011d060	populate_telem_event_for_adc_lcon	972	part001.c	grip_trig_min | grip_trig_max | fore_trig_min | fore_trig_max | ts_x_min | ts_x_max | ts_y_min | ts_y_max | grip_trig_cal_min | grip_trig_cal_max | fore_trig_cal_min | fore_trig_cal_max | ts_x_cal_min | ts_x_cal_max | ts_y_cal_min | ts_y_cal_max | grip_trig_offset_min | grip_trig_offset_max | fore_trig_offset_min | fore_trig_offset_max | battery_mv | ts_x_dynamic_min | ts_x_dynamic_max | ts_y_dynamic_min | ts_y_dynamic_max | ts_num_updates | ts_num_flash_writes | ts_x_dynamic_db_min | ts_x_dynamic_db_max | ts_y_dynamic_db_min | ts_y_dynamic_db_max | ts_dynamic_db_percent_inner | ts_dynamic_db_percent_outer
+0011d42c	populate_telem_event_for_rtx_os_info_lcon	384	part001.c	timer_stack_remaining | main_stack_remaining | console_stack_remaining | buttons_stack_remaining | wireless_stack_remaining | adc_stack_remaining | irled_stack_remaining | captouch_stack_remaining | imu_stack_remaining | haptics_stack_remaining | os_uptime | os_sleep_time
+0011d5ac	populate_telem_event_for_captouch_lcon	300	part001.c	ax_touch_cnt | by_touch_cnt | ts_touch_cnt | tr_touch_cnt | ax_max_delta_cnt | ts_max_delta_cnt | tr_max_delta_cnt | ts_during_axby_max_delta_cnt
+0011d6d8	syncboss_lcon_telemetry_send	836	part001.c	general | SyncBossHAL | syncboss_hal_lcon.c | lcon: No handler for type: %i (buf: 0x%p, size: %i) | wireless | beacons_rx | beacons_missed | beacons_corrupted | late_tx_data | average_rssi | consecutive_pkt_losses | haptics | one_time | mcu_variant | chip_variant | board_rev | board_rev_mv | rtx_os_info | Failed to send telemetry event for module lcon with error %i | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/telemetry/syncboss_hal_telemetry.te | void syncboss_lcon_telemetry_send(uint8_t *, uint8_t) | telem_buf
+0011da1c	lcon_push_ntf_to_cache	572	part001.c	SyncBossHAL | syncboss_hal_lcon.c
+0011dc58	lcon_handle_telemetry	12	part001.c	
+0011dc64	lcon_send_input_data	172	part001.c	
+0011dd10	merge_whitelist_with_controllers	388	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_impl_input.c | int merge_whitelist_with_controllers(syncboss_input_device_info_t *, int *, pulsar_whitelist_t *, int) | whitelist->num_devices <= ARRAY_LENGTH(whitelist->list)
+0011de94	syncboss_input_enumerate	268	part001.c	SyncBossHAL | Failed to query for mput controllers | Failed to get whitelisted devices
+0011dfa0	syncboss_input_wait_for_device_change	12	part001.c	
+0011dfb0	syncboss_input_wait_for_device_change_and_enumerate	96	part001.c	
+0011e010	syncboss_input_enumerate_advertising_devices	12	part001.c	
+0011e01c	syncboss_input_pair	8	part001.c	
+0011e024	syncboss_input_unpair	252	part001.c	SyncBossHAL | Failed to unpair with error %i | Failed to unpair with firmware error %i
+0011e120	syncboss_input_set_wireless_frequency_blocklist	252	part001.c	vendor.syncbosshal.pulsar_blocklist | SyncBossHAL | Failed to set vendor.syncbosshal.pulsar_blocklist: %i
+0011e21c	syncboss_input_get_wireless_frequency_blocklist	128	part001.c	
+0011e29c	syncboss_input_clear_wireless_frequency_blocklist	200	part001.c	vendor.syncbosshal.pulsar_blocklist | SyncBossHAL | Failed to clear vendor.syncbosshal.pulsar_blocklist: %i | Failed to send command %i to nRF: error %i
+0011e364	syncboss_input_start	1040	part001.c	SyncBossHAL | Pulsar must be idle when starting input.  Current state is %i | vendor.syncbosshal.pulsar_blocklist | No pulsar frequency blocklist set | %hu , %hu | Restoring blocklist to property values: %u - %u | Failed to set vendor.syncbosshal.pulsar_blocklist: %i | Failed to parse blocklist frequencies out of "%s", not setting blocklist | vendor.syncbosshal.pulsar_afh | No AFH behavior specified, enabled by default | Restoring adaptive frequency hopping setting (%s) | Failed to parse AFH setting out of "%s", AFH enabled | Failed to get hardware rev, not configuring whitelist mode | Input device auto-whitelisting %s | disabled | Failed to configure whitelist mode
+0011e774	syncboss_input_stop	124	part001.c	SyncBossHAL | Pulsar must be in beacon mode when stopping input.  Current state is %i
+0011e7f0	syncboss_input_get_calibration_data	688	part001.c	SyncBossHAL | Failure to read cache when getting calibration data for %08xxxxxxxxx | Not enough memory passed to read calibration | Failed to read mput config metadata with error %i | Failed to read input config at offset %i with error %i | Controller configuration data seems corrupt.
+0011eaa0	syncboss_input_get_led_config	136	part001.c	SyncBossHAL | Need to provide led_config.
+0011eb28	syncboss_input_get_battery_voltage	152	part001.c	SyncBossHAL | Need to provide battery_voltage.
+0011ebc0	syncboss_input_set_led_config	108	part001.c	SyncBossHAL | syncboss_input_set_led_config should be used for testing purposes only!  New LED config, period: %u, ontime: %u
+0011ec2c	syncboss_input_set_tx_power	8	part001.c	
+0011ec34	syncboss_input_get_tx_power	12	part001.c	
+0011ec40	syncboss_input_set_tx_power_filter	8	part001.c	
+0011ec48	syncboss_input_get_tx_power_filter	12	part001.c	
+0011ec54	syncboss_input_set_thumbstick_user_calibration	120	part001.c	SyncBossHAL | Setting deadband calibration not supported
+0011eccc	syncboss_input_get_thumbstick_user_calibration	156	part001.c	SyncBossHAL | Failed to read thumbstick calibration
+0011ed68	syncboss_input_clear_thumbstick_user_calibration	36	part001.c	
+0011ed8c	syncboss_input_set_thumbstick_user_deadband_percentage	76	part001.c	
+0011edd8	syncboss_input_get_thumbstick_user_deadband_percentage	156	part001.c	SyncBossHAL | Failed to read thumbstick calibration
+0011ee74	syncboss_input_set_adc_stream_enable	40	part001.c	
+0011ee9c	syncboss_input_get_adc_stream_enable	132	part001.c	SyncBossHAL | Failed to read ADC stream enable
+0011ef20	syncboss_input_set_led_period	8	part001.c	
+0011ef28	syncboss_input_set_led_ontime	8	part001.c	
+0011ef30	syncboss_input_send_haptic_syncbuffer	308	part001.c	SyncBossHAL | Invalid number of haptic sampels: %d.  Max is %d. | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_impl_input.c | int syncboss_input_send_haptic_syncbuffer(syncboss_handle, syncboss_input_id_t, syncboss_input_haptic_sample_buffer_t *) | cmd.control.num_samples <= ARRAY_LENGTH(cmd.samples)
+0011f064	syncboss_input_set_haptic	84	part001.c	
+0011f0b8	syncboss_input_append_haptic_syncbuffer	156	part001.c	
+0011f154	syncboss_input_send_pcm_haptics	408	part001.c	SyncBossHAL | Failed to compress pcm haptics packet | s:%u Attempting to send pcm haptics to incompatible device
+0011f2ec	syncboss_input_send_pcm_haptics_cb	132	part001.c	SyncBossHAL | Unable to retrieve global syncboss handle on PCM haptics callback
+0011f370	syncboss_input_get_imu_temp	72	part001.c	
+0011f3b8	syncboss_input_set_carrier	60	part001.c	
+0011f3f4	syncboss_input_update_firmware	24	part001.c	
+0011f40c	process_pulsar_data	480	part001.c	SyncBossHAL | Unknown Pulsar device type %0x | Failed to handle push (reg %d) with status %d | Received pulsar_data packet in unknown Pulsar mode | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_impl_input.c | void process_beacon_mode_pulsar_data(syncboss_handle_impl_t *, spi_data_pulsar_data_t *, uint8_t) | input_cached_data
+0011f5ec	process_pulsar_devices_changed	80	part001.c	SyncBossHAL | Pulsar connected devices state change: %i
+0011f63c	syncboss_input_shutdown	20	part001.c	
+0011f650	syncboss_input_sleep	40	part001.c	
+0011f678	syncboss_input_wake	36	part001.c	
+0011f69c	syncboss_is_input_started	116	part001.c	
+0011f710	syncboss_input_get_device_info	228	part001.c	SyncBossHAL | Failed to query for mput controllers
+0011f7f4	syncboss_input_get_backtrace	80	part001.c	
+0011f844	syncboss_input_imu_integration_uplink	76	part001.c	
+0011f894	get_controller_cache_from_metadata	8	part001.c	
+0011f89c	controller_handle_sidechannel_chunk	336	part001.c	SyncBossHAL | sidechannel_client_get_message failed with error %i | Unhandled sidechannel type received from %08xxxxxxxxx (type %i) | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_input_controller | void controller_handle_sidechannel_chunk(syncboss_handle_impl_t *, input_metadata_t *, char *, const controller_handlers | buf != NULL | len > 0
+0011f9ec	controller_is_valid_reg_id	16	part001.c	
+0011f9fc	controller_check_imu_health	128	part001.c	SyncBossHAL | No IMU data in notifications received from %08xxxxxxxxx occurrence count = %u
+0011fa7c	controller_process_notification	3484	part001.c	SyncBossHAL | Unexpected LCON notification register %i | s:%u Unknown chunk type %d | Controller %08xxxxxxxxx battery level changed: %u%% -> %u%% | %08xxxxxxxxx: IMU corrupt: cur = %lu, last = %lu, delta = %ld, a = {%d, %d, %d}, g = {%d, %d, %d} | Controller %08xxxxxxxxx state change: low_power %i -> %i | Controller %08xxxxxxxxx state change: assert %i -> %i | Controller %08xxxxxxxxx state change: cap_touch_err %i -> %i | Controller %08xxxxxxxxx state change: imu_err %i -> %i | Controller %08xxxxxxxxx state change: asleep %i -> %i | s:%u Failed to retrieve Pulsar type info for Pulsar type 0x%08x | %08xxxxxxxxx: IMU stall, cur = %lu, last = %lu, delta = %ld, iter = %u | %08xxxxxxxxx: Shutter / IRLED mismatch, shutter period = %u, shutter framerate = %s, IRLED framerate = %s | %08xxxxxxxxx: %d missed/%d expected (PER %3.2f%%) | No IMU data in notifications received from %08xxxxxxxxx occurrence count = %u
+00120818	parse_input_log	424	part001.c	debug | SyncBossHAL | syncboss_hal_input_helpers.c | Failed to parse input log string: "%s"
+001209c0	handle_input_msg_log	328	part001.c	SyncBossHAL | syncboss_hal_input_helpers.c | Log from controller %08xxxxxxxxx, not null-terminated so it may be corrupted | SyncBossInput
+00120b08	pulsar_reg_log_get_type	68	part001.c	
+00120b4c	is_input_awake	112	part001.c	SyncBossHAL | syncboss_hal_input_helpers.c | Failure reading cache data when attempting to check if input is awake
+00120bbc	is_device_type	184	part001.c	SyncBossHAL | syncboss_hal_input_helpers.c | Failure reading controller cache data while checking device type | Unable to get type info while checking device type
+00120c74	ext_sync_health_check	108	part001.c	
+00120ce0	ext_sync_start	32	part001.c	
+00120d00	ext_sync_stop	28	part001.c	
+00120d1c	ext_sync_update	64	part001.c	
+00120d5c	ext_sync_get_shifted_phase_offset	76	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/ext_sync/ext_sync.c | Period must be > 0
+00120da8	ext_sync_is_connected	12	part001.c	
+00120db4	adpcm_encode	544	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/adpcm/adpcm.c | adpcm_errcode_t adpcm_encode(const adpcm_config_t *, const int8_t *, size_t, adpcm_encoding_t *) | out->codes_len * 4 >= num_samples - 1 | out->signs_len * 8 >= num_samples - 1
+00120fd4	adpcm_decode	428	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/adpcm/adpcm.c | void adjust(const adpcm_config_t *, adpcm_state_t *, int16_t, uint8_t) | code < (sizeof(IDX_ADJUST_TABLE) / sizeof(*(IDX_ADJUST_TABLE))) | adpcm_errcode_t adpcm_decode(const adpcm_config_t *, int8_t, const adpcm_encoding_t *, size_t, int8_t *, size_t) | out_len >= num_codes
+00121180	adpcm_get_config	144	part001.c	
+00121210	syncboss_perf_get_cpu_load	116	part001.c	
+00121284	syncboss_perf_reset_cpu_load	104	part001.c	
+001212ec	process_wireless_device_stats	80	part001.c	
+0012133c	blob_manager_send_blob	144	part001.c	
+001213cc	syncboss_hal_blob_enqueue	296	part001.c	SyncBossHAL | syncboss_hal_blobs_impl.c | Failed to enqueue blob transfer! | Failed to malloc memory for blob transfer
+001214f4	blob_task_cancel	44	part001.c	
+00121520	blob_task_get_result	40	part001.c	
+00121548	blob_task_destroy	44	part001.c	
+00121574	blob_task_run	100	part001.c	
+001215d8	syncboss_hal_blob_enqueue_v2	8	part001.c	
+001215e0	syncboss_hal_blob_free	8	part001.c	
+001215e8	blob_manager_send	840	part001.c	SyncBossHAL | s:%u Failed to prepare blob with status %d | s:%u Failed to send blob with status %d | s:%u Failed to complete blob with status %d | s:%u Timed out waiting for a status from the blob consumer | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_manager_ | int blob_manager_send(syncboss_handle, syncboss_input_id_t, size_t, const uint8_t *, _Bool)
+00121930	blob_producer_status_received	44	part001.c	
+0012195c	blob_manager_cancel_send	24	part001.c	
+00121974	send_with_error_checks	336	part001.c	SyncBossHAL | s:%u Received blob error from consumer (status=%d)
+00121ac4	blob_consumer_prepare	200	part001.c	SyncBossHAL | Failed to init chunky | Failed to start a new blob (id=%d, cid=%08xxxxxxxxx)
+00121b8c	blob_consumer_handle_message	208	part001.c	SyncBossHAL | Failed to write chunky chunk | Blob message received for un-initialized blob (id=%u, cid=%08xxxxxxxxx)
+00121c5c	blob_consumer_complete	268	part001.c	SyncBossHAL | Blob did not pass CRC check (id=%u, cid=%08xxxxxxxxx)
+00121d68	blob_consumer_send_status_to_producer	108	part001.c	SyncBossHAL | Unable to send error to blob producer (%d)
+00121dd4	blob_manager_free	96	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_manager_ | int blob_manager_free(syncboss_blob_data_t *) | blob->message
+00121e34	blob_manager_process	400	part001.c	SyncBossHAL | Invalid blob packet size | Failed to alloc mem for blob_status | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_manager_ | int blob_manager_process(syncboss_handle, syncboss_input_id_t, const uint8_t *, size_t)
+00121fc4	send_blob_status	84	part001.c	SyncBossHAL | Failed to send blob status
+00122018	blob_manager_process_stream	20	part001.c	
+0012202c	new_blob	248	part001.c	
+00122124	clear_blob	84	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_allocato | void clear_blob(active_blob_t *, _Bool)
+00122178	get_blob	92	part001.c	
+001221d4	finish_blob	60	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_allocato | void clear_blob(active_blob_t *, _Bool)
+00122210	crc32	196	part001.c	
+001222d4	chunky_producer_init	84	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c
+00122328	chunky_producer_cancel	16	part001.c	
+00122338	chunky_producer_next	176	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c | handle->bytes_popped < handle->data_len
+001223e8	chunky_consumer_init	76	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c | buffer
+00122434	chunky_consumer_write	176	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c | chunk->data
+001224e4	worker_thread_init	56	part001.c	
+0012251c	worker_thread_deinit	12	part001.c	
+00122528	worker_thread_enqueue	48	part001.c	
+00122558	workly_init	180	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | int workly_init(workly_handle_t *, workly_work_item_t *, size_t) | work_items | num_work_items > 0
+0012260c	workly_deinit	164	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | int workly_deinit(workly_handle_t *)
+001226b0	workly_stop	124	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | int workly_stop(workly_handle_t *)
+0012272c	workly_start	60	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | int workly_start(workly_handle_t *)
+00122768	workly_run	168	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | void *workly_run(void *) | work_item.fn
+00122810	workly_enqueue	148	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c | _Bool workly_enqueue(workly_handle_t *, workly_work_item_t *)
+001228a4	syncboss_promise_signal	120	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | int syncboss_promise_signal(syncboss_promise_t *) | promise
+0012291c	syncboss_future_get_result	92	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | int syncboss_future_get_result(syncboss_future_t *, void *) | future | future->get_result
+00122978	syncboss_future_cancel	92	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | int syncboss_future_cancel(syncboss_future_t *) | future | future->cancel
+001229d4	syncboss_future_destroy	92	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | int syncboss_future_destroy(syncboss_future_t *) | future | future->destroy
+00122a30	syncboss_future_config	100	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | void syncboss_future_config(syncboss_future_t *, const syncboss_promise_t *, void *, int (*)(void *), int (*)(void *, vo | future | promise
+00122a94	syncboss_future_new	112	part001.c	/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/futures/syncboss_hal_futures.c | void syncboss_future_config(syncboss_future_t *, const syncboss_promise_t *, void *, int (*)(void *), int (*)(void *, vo | promise
+00122b04	fw_assert_impl_internal	136	part001.c	
+00122b8c	image_header_is_valid	72	part001.c	
+00122bd4	image_is_valid	124	part001.c	
+00122c50	syncboss_get_wakeup_reason	104	part001.c	
+00122cb8	syncboss_get_crashdump_info	340	part001.c	SyncBossHAL | Failed to get crashdump info: %d 
+00122e0c	syncboss_get_crashdump_registers	296	part001.c	SyncBossHAL | Failed to get crashdump lower registers: %d  | Failed to get crashdump upper registers: %d 
+00122f34	syncboss_get_crashdump_ram_bytes	276	part001.c	SyncBossHAL | Failed to get crashdump ram: %d  | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/crash_reporting/syncboss_hal_crashd | int syncboss_get_crashdump_ram_bytes(syncboss_handle, syncboss_crashdump_ram_t *, const uint8_t, const uint32_t) | crashdump_ram_data_size >= len && sizeof(crashdump_ram_dest->data) >= len
+00123048	syncboss_get_assert_report	324	part001.c	
+0012318c	double_tap_init	52	part001.c	
+001231c0	double_tap_deinit	12	part001.c	
+001231cc	double_tap_update	444	part001.c	SyncBossHAL | DoubleTap: Detected non-monotonic timestamp (%lu <= %lu) | Updated before initialized. | /data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/double_tap/double_tap.cpp | uint32_t double_tap_update(double_tap_device_t, uint64_t, const double_tap_vector3f_t *, const double_tap_vector3f_t *) | double_tap_device_hmd == source | nullptr != accel | nullptr != gyro
+00123388	viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate	356	part001.c	
+001234ec	viper::ShockTapEstimator<(viper::ShockAxis)1>::detectShock	580	part001.c	
+00123730	viper::dot<(viper::ShockAxis)2>	32	part001.c	
+00123750	viper::dot<(viper::ShockAxis)1>	32	part001.c	
+00123770	viper::dot<(viper::ShockAxis)0>	32	part001.c	
+00123790	viper::dot<(viper::ShockAxis)3>	44	part001.c	
+001237bc	viper::learningUpdate	108	part001.c	
+00123828	viper::learningUpdate	32	part001.c	
+00123848	viper::DoubleTapTypes::Timestamp::asSeconds	24	part001.c	
+00123860	viper::DoubleTapTypes::Timestamp::fromMicroseconds	32	part001.c	
+00123880	viper::DoubleTapTypes::Duration::asSeconds	24	part001.c	
+00123898	viper::DoubleTapTypes::operator-	16	part001.c	
+001238a8	viper::DoubleTapTypes::operator<	20	part001.c	
+001238bc	viper::DoubleTapTypes::operator<	20	part001.c	
+001238d0	__multf3	1760	part001.c	
+00123fb0	__fixtfdi	328	part001.c	
+001240f8	__floatunditf	116	part001.c	
+0012416c	emutls_init	64	part001.c	
+001241ac	emutls_destroy	128	part001.c	
+0012422c	emutls_alloc	152	part001.c	
+001242c4	__emutls_unregister_key	32	part001.c	
+001242e4	__emutls_get_address	344	part001.c	
+0012443c	__emutls_register_common	60	part001.c	
+00124478	__sfp_handle_exceptions	96	part001.c	

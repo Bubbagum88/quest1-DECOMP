@@ -1,0 +1,162 @@
+address	name	size	chunk	strings_referenced
+00195f0c	createSurfaceManager	104	part001.c	OsSdk | %s version %lx not supported. Max supported version is %lx. And min supported version is %lx. | SurfaceManager
+00195f74	destroySurfaceManager	88	part001.c	OsSdk | Couldn't delete SurfaceManager version %lx
+00195fcc	destroyClientSurface	88	part001.c	OsSdk | Couldn't delete ClientSurface version %lx
+00196024	OSSDK::Surface::SurfaceManagerImpl::createSurface	544	part001.c	OsSdk | Unsupported pixel format: 0x%x
+00196244	OSSDK::Surface::SurfaceManagerImpl::~SurfaceManagerImpl	32	part001.c	
+00196264	OSSDK::Surface::SurfaceManagerImpl::~SurfaceManagerImpl	60	part001.c	
+001962a0	OSSDK::Surface::SurfaceManagerImpl::ensureConnection	116	part001.c	OsSdk | Failed to initialize SurfaceComposerClient: %d
+00196314	android::SurfaceComposerClient::Transaction::~Transaction	92	part001.c	
+00196370	OSSDK::Surface::ClientSurfaceImpl::ClientSurfaceImpl	108	part001.c	
+001964c0	android::SurfaceComposerClient::Transaction::~Transaction	36	part001.c	
+001964e4	android::SortedVector<android::DisplayState>::~SortedVector	48	part001.c	
+00196514	android::SortedVector<android::DisplayState>::~SortedVector	56	part001.c	
+0019654c	android::SortedVector<android::DisplayState>::do_construct	56	part001.c	
+00196584	android::SortedVector<android::DisplayState>::do_destroy	104	part001.c	
+001965ec	android::SortedVector<android::DisplayState>::do_copy	164	part001.c	
+00196690	android::SortedVector<android::DisplayState>::do_splat	168	part001.c	
+00196738	android::SortedVector<android::DisplayState>::do_move_forward	248	part001.c	
+00196830	android::SortedVector<android::DisplayState>::do_move_backward	232	part001.c	
+00196918	android::SortedVector<android::DisplayState>::do_compare	32	part001.c	
+00196938	std::__vector_base<android::InputWindowCommands::TransferTouchFocusCommand,std::allocator<android::InputWindowCommands::TransferTouchFocusCommand>>::~__vector_base	156	part001.c	
+001969d4	std::__hash_table<std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,std::__unordered_map_hasher<android::sp<android::ITransactionCompletedListener>,std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,android::SurfaceComposerClient::TCLHash,true>,std::__unordered_map_equal<android::sp<android::ITransactionCompletedListener>,std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,std::equal_to<android::sp<android::ITransactionCompletedListener>>,true>,std::allocator<std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>>>::~__hash_table	60	part001.c	
+00196a10	std::__hash_table<std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,std::__unordered_map_hasher<android::sp<android::ITransactionCompletedListener>,std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,android::SurfaceComposerClient::TCLHash,true>,std::__unordered_map_equal<android::sp<android::ITransactionCompletedListener>,std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>,std::equal_to<android::sp<android::ITransactionCompletedListener>>,true>,std::allocator<std::__hash_value_type<android::sp<android::ITransactionCompletedListener>,android::SurfaceComposerClient::CallbackInfo>>>::__deallocate_node	108	part001.c	
+00196a7c	std::__hash_table<android::sp<android::SurfaceControl>,android::SurfaceComposerClient::SCHash,std::equal_to<android::sp<android::SurfaceControl>>,std::allocator<android::sp<android::SurfaceControl>>>::~__hash_table	60	part001.c	
+00196ab8	std::__hash_table<android::sp<android::SurfaceControl>,android::SurfaceComposerClient::SCHash,std::equal_to<android::sp<android::SurfaceControl>>,std::allocator<android::sp<android::SurfaceControl>>>::__deallocate_node	68	part001.c	
+00196b48	std::__hash_table<std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,std::__unordered_map_hasher<android::sp<android::SurfaceControl>,std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,android::SurfaceComposerClient::SCHash,true>,std::__unordered_map_equal<android::sp<android::SurfaceControl>,std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,std::equal_to<android::sp<android::SurfaceControl>>,true>,std::allocator<std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>>>::~__hash_table	60	part001.c	
+00196b84	std::__hash_table<std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,std::__unordered_map_hasher<android::sp<android::SurfaceControl>,std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,android::SurfaceComposerClient::SCHash,true>,std::__unordered_map_equal<android::sp<android::SurfaceControl>,std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>,std::equal_to<android::sp<android::SurfaceControl>>,true>,std::allocator<std::__hash_value_type<android::sp<android::SurfaceControl>,android::ComposerState>>>::__deallocate_node	116	part001.c	
+00196e04	OSSDK::Surface::ClientSurfaceImpl::getSurfaceWindow	56	part001.c	
+00196e3c	OSSDK::Surface::ClientSurfaceImpl::setVisibility	240	part001.c	
+00196f2c	OSSDK::Surface::ClientSurfaceImpl::~ClientSurfaceImpl	80	part001.c	
+00196f7c	OSSDK::Surface::ClientSurfaceImpl::~ClientSurfaceImpl	76	part001.c	
+00196fc8	OSSDK::Surface::ClientSurfaceImpl::setSecure	248	part001.c	
+001adda8	createDisplayManager	124	part001.c	OsSdk | %s version %lx not supported. Max supported version is %lx. And min supported version is %lx. | DisplayManager
+001ade24	OSSDK::Display::DisplayManagerImpl::Create	328	part001.c	OsSdk | Graphics composer interface not available
+001adf6c	destroyDisplayManager	108	part001.c	OsSdk | Couldn't delete DisplayManager version %lx
+001adfd8	OSSDK::Display::DisplayManagerImpl::triggerVsync	140	part001.c	OsSdk | triggerVsync failed, code: %d 
+001ae064	OSSDK::Display::DisplayManagerImpl::~DisplayManagerImpl	132	part001.c	
+001ae0e8	OSSDK::Display::DisplayManagerImpl::~DisplayManagerImpl	128	part001.c	
+001ae168	OSSDK::Display::DisplayManagerImpl::getSupportedRefreshRateRange	364	part001.c	
+001ae2d4	OSSDK::Display::DisplayManagerImpl::isVariableRefreshRateSupported	116	part001.c	
+001ae348	OSSDK::Display::DisplayManagerImpl::triggerWritebackCac	108	part001.c	
+001ae3b4	OSSDK::Display::DisplayManagerImpl::sendBacklightMatrix	248	part001.c	OsSdk | Invalid blu device
+001ae4ac	OSSDK::Display::DisplayManagerImpl::getService	76	part001.c	
+001b0fd4	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceData>	128	part001.c	
+001b1054	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceStageData>	124	part001.c	
+001b10d0	std::__shared_ptr_pointer<oculus::os::gpuprofiling::SurfaceData*,OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceData>(int,unsigned_long,long)::{lambda(oculus::os::gpuprofiling::SurfaceData*)#1},std::allocator<oculus::os::gpuprofiling::SurfaceData>>::__on_zero_shared	16	part001.c	
+001b1394	std::__shared_ptr_pointer<oculus::os::gpuprofiling::SurfaceStageData*,OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceStageData>(int,unsigned_long,long)::{lambda(oculus::os::gpuprofiling::SurfaceStageData*)#1},std::allocator<oculus::os::gpuprofiling::SurfaceStageData>>::__on_zero_shared	12	part001.c	
+001b514c	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceBinData>	128	part001.c	
+001b51cc	std::__shared_ptr_pointer<oculus::os::gpuprofiling::SurfaceBinData*,OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceBinData>(int,unsigned_long,long)::{lambda(oculus::os::gpuprofiling::SurfaceBinData*)#1},std::allocator<oculus::os::gpuprofiling::SurfaceBinData>>::__on_zero_shared	16	part001.c	
+001c1260	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::setSurface	636	part001.c	RuntimeIpcManager | RuntimeIpcManager: setSurface FAILED (binder call failed) | RuntimeIpcManager: setSurface (clear) FAILED (binder call failed) | RuntimeIpcManager: setSurface FAILED (jni_ is null, can't convert Java Surface)
+001c14dc	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::getSurface	444	part001.c	RuntimeIpcManager | RuntimeIpcManager: getSurface FAILED (binder call failed) | RuntimeIpcManager: getSurface FAILED (jni_ is null, can't convert Java Surface)
+001cc064	android::sp<android::SurfaceComposerClient>::operator=	100	part001.c	
+001cc740	OSSDK::Superframe::SuperframeComposerImpl::setSuperframeSurface	232	part001.c	
+001cce54	OSSDK::Superframe::SuperframeComposerImpl::unregisterVsyncCallback	112	part001.c	
+001ccec4	OSSDK::Superframe::SuperframeComposerImpl::registerVsyncCallback	256	part001.c	thread constructor failed
+001cd0a0	OSSDK::Superframe::SuperframeComposerImpl::queryDisplayCapabilities	204	part001.c	OsSdk | Unable to query display dimensions
+001cd16c	OSSDK::Superframe::SuperframeComposerImpl::SuperframeComposerImpl(android::sp<android::SurfaceComposerClient>)::{lambda(int,int,void*)#1}::__invoke	156	part001.c	
+001cd208	android::sp<android::Surface>::operator=	92	part001.c	
+001cd2bc	std::optional<SuperframeSurfaceInfo>::operator=	108	part001.c	
+001cd438	OSSDK::Superframe::SuperframeComposerImpl::waitForVsync	152	part001.c	OsSdk | Unexpected return value when polling for vsync: %d
+001cfd30	OSSDK::VrDevice::VrDeviceManagerImpl::getDisplayParams	388	part001.c	OsSdk | Timing buffer size exceeds limit.
+001cfeb4	OSSDK::VrDevice::VrDeviceManagerImpl::getDisplayBrightness	176	part001.c	
+001cff64	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayBrightness	176	part001.c	
+001d01dc	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRates	288	part001.c	OsSdk | displayId %d not available.
+001d02fc	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRate	208	part001.c	OsSdk | displayId %d not available.
+001d0624	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRatesFloat	384	part001.c	OsSdk | displayId %d not available.
+001d07a4	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRateFloat	216	part001.c	OsSdk | displayId %d not available.
+001e7644	oculus::internal::DisplayParams::readFromParcel	384	part001.c	
+001e77c4	oculus::internal::DisplayParams::writeToParcel	244	part001.c	
+001e78b8	oculus::internal::DisplayParams::~DisplayParams	84	part001.c	
+001e790c	oculus::internal::DisplayParams::~DisplayParams	80	part001.c	
+001e7c10	oculus::internal::IVrApiServiceDefault::getDisplayParams	8	part001.c	
+001e7c20	oculus::internal::IVrApiServiceDefault::getDisplayBrightness	8	part001.c	
+001e7c28	oculus::internal::IVrApiServiceDefault::setDisplayBrightness	8	part001.c	
+001e7c40	oculus::internal::IVrApiServiceDefault::getSupportedDisplayRefreshRates	8	part001.c	
+001e7c48	oculus::internal::IVrApiServiceDefault::setDisplayRefreshRate	8	part001.c	
+001e84e0	oculus::internal::BpVrApiService::getDisplayParams	360	part001.c	
+001e87f0	oculus::internal::BpVrApiService::getDisplayBrightness	360	part001.c	
+001e8958	oculus::internal::BpVrApiService::setDisplayBrightness	368	part001.c	
+001e8e08	oculus::internal::BpVrApiService::getSupportedDisplayRefreshRates	360	part001.c	
+001e8f70	oculus::internal::BpVrApiService::setDisplayRefreshRate	368	part001.c	
+0020739c	oculus::internal::IGpuProfilingServiceClientDefault::GetSurfaceDataSharedMemoryFd	8	part001.c	
+002073a4	oculus::internal::IGpuProfilingServiceClientDefault::GetSurfaceStageSharedMemoryFd	8	part001.c	
+002073ac	oculus::internal::IGpuProfilingServiceClientDefault::GetSurfaceBinSharedMemoryFd	8	part001.c	
+00208058	oculus::internal::BpGpuProfilingServiceClient::GetSurfaceDataSharedMemoryFd	360	part001.c	
+002081c0	oculus::internal::BpGpuProfilingServiceClient::GetSurfaceStageSharedMemoryFd	360	part001.c	
+00208328	oculus::internal::BpGpuProfilingServiceClient::GetSurfaceBinSharedMemoryFd	360	part001.c	
+0020df18	oculus::internal::IOculusWindowManager::getInterfaceDescriptor	12	part001.c	
+0020df24	oculus::internal::IOculusWindowManager::asInterface	196	part001.c	
+0020dfe8	oculus::internal::BpOculusWindowManager::BpOculusWindowManager	144	part001.c	
+0020e078	android::sp<oculus::internal::IOculusWindowManager>::operator=	116	part001.c	
+0020e0ec	oculus::internal::IOculusWindowManager::setDefaultImpl	80	part001.c	
+0020e13c	oculus::internal::IOculusWindowManager::getDefaultImpl	12	part001.c	
+0020e148	oculus::internal::IOculusWindowManager::IOculusWindowManager	60	part001.c	
+0020e184	oculus::internal::IOculusWindowManager::~IOculusWindowManager	8	part001.c	
+0020e18c	oculus::internal::IOculusWindowManager::~IOculusWindowManager	4	part001.c	
+0020e190	oculus::internal::IOculusWindowManager::~IOculusWindowManager	4	part001.c	
+0020e194	oculus::internal::IOculusWindowManager::~IOculusWindowManager	4	part001.c	
+0020e198	oculus::internal::IOculusWindowManager::~IOculusWindowManager	4	part001.c	
+0020e19c	oculus::internal::IOculusWindowManagerDefault::onAsBinder	8	part001.c	
+0020e1a4	oculus::internal::IOculusWindowManagerDefault::registerWindowLayoutObserver	8	part001.c	
+0020e1ac	oculus::internal::IOculusWindowManagerDefault::unregisterWindowLayoutObserver	8	part001.c	
+0020e1b4	oculus::internal::IOculusWindowManagerDefault::registerSystemKeyEventHandler	8	part001.c	
+0020e1bc	oculus::internal::IOculusWindowManagerDefault::unregisterSystemKeyEventHandler	8	part001.c	
+0020e1c4	oculus::internal::BpOculusWindowManager::BpOculusWindowManager	144	part001.c	
+0020e254	oculus::internal::BpOculusWindowManager::registerWindowLayoutObserver	500	part001.c	
+0020e448	oculus::internal::BpOculusWindowManager::unregisterWindowLayoutObserver	480	part001.c	
+0020e628	oculus::internal::BpOculusWindowManager::registerSystemKeyEventHandler	500	part001.c	
+0020e81c	oculus::internal::BpOculusWindowManager::unregisterSystemKeyEventHandler	500	part001.c	
+0020ea10	oculus::internal::BnOculusWindowManager::onTransact	568	part001.c	
+0020ec48	android::Parcel::readStrongBinder<oculus::internal::IWindowLayoutObserver>	192	part001.c	
+0020edc8	oculus::internal::BnOculusWindowManager::onTransact	8	part001.c	
+0020edd0	oculus::internal::IOculusWindowManagerDefault::~IOculusWindowManagerDefault	48	part001.c	
+0020ee00	oculus::internal::IOculusWindowManagerDefault::~IOculusWindowManagerDefault	56	part001.c	
+0020ee38	oculus::internal::IOculusWindowManagerDefault::~IOculusWindowManagerDefault	60	part001.c	
+0020ee74	oculus::internal::IOculusWindowManagerDefault::~IOculusWindowManagerDefault	68	part001.c	
+0020eeb8	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	64	part001.c	
+0020eef8	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	36	part001.c	
+0020ef1c	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	8	part001.c	
+0020ef24	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	40	part001.c	
+0020ef4c	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	16	part001.c	
+0020ef5c	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	48	part001.c	
+0020ef8c	android::BnInterface<oculus::internal::IOculusWindowManager>::onAsBinder	8	part001.c	
+0020ef94	android::BnInterface<oculus::internal::IOculusWindowManager>::getInterfaceDescriptor	12	part001.c	
+0020efa0	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	oculus.internal.IOculusWindowManager
+0020f03c	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	oculus.internal.IOculusWindowManager
+0020f0d8	android::sp<oculus::internal::IWindowLayoutObserver>::operator=	100	part001.c	
+0020f1a0	_GLOBAL__sub_I_IOculusWindowManager.cpp	100	part001.c	
+0021f100	oculus::internal::IWindowLayoutObserver::getInterfaceDescriptor	12	part001.c	
+0021f10c	oculus::internal::IWindowLayoutObserver::asInterface	196	part001.c	
+0021f1d0	android::sp<oculus::internal::IWindowLayoutObserver>::operator=	116	part001.c	
+0021f244	oculus::internal::BpWindowLayoutObserver::BpWindowLayoutObserver	144	part001.c	
+0021f2d4	android::sp<oculus::internal::IWindowLayoutObserver>::operator=	116	part001.c	
+0021f348	oculus::internal::IWindowLayoutObserver::setDefaultImpl	80	part001.c	
+0021f398	oculus::internal::IWindowLayoutObserver::getDefaultImpl	12	part001.c	
+0021f3a4	oculus::internal::IWindowLayoutObserver::IWindowLayoutObserver	60	part001.c	
+0021f3e0	oculus::internal::IWindowLayoutObserver::~IWindowLayoutObserver	8	part001.c	
+0021f3e8	oculus::internal::IWindowLayoutObserver::~IWindowLayoutObserver	4	part001.c	
+0021f3ec	oculus::internal::IWindowLayoutObserver::~IWindowLayoutObserver	4	part001.c	
+0021f3f0	oculus::internal::IWindowLayoutObserver::~IWindowLayoutObserver	4	part001.c	
+0021f3f4	oculus::internal::IWindowLayoutObserver::~IWindowLayoutObserver	4	part001.c	
+0021f3f8	oculus::internal::IWindowLayoutObserverDefault::onAsBinder	8	part001.c	
+0021f400	oculus::internal::IWindowLayoutObserverDefault::onFocusedWindowChanged	8	part001.c	
+0021f408	oculus::internal::BpWindowLayoutObserver::BpWindowLayoutObserver	144	part001.c	
+0021f498	oculus::internal::BpWindowLayoutObserver::onFocusedWindowChanged	388	part001.c	
+0021f61c	oculus::internal::BnWindowLayoutObserver::onTransact	348	part001.c	
+0021f778	oculus::internal::BnWindowLayoutObserver::onTransact	8	part001.c	
+0021f780	oculus::internal::IWindowLayoutObserverDefault::~IWindowLayoutObserverDefault	48	part001.c	
+0021f7b0	oculus::internal::IWindowLayoutObserverDefault::~IWindowLayoutObserverDefault	56	part001.c	
+0021f7e8	oculus::internal::IWindowLayoutObserverDefault::~IWindowLayoutObserverDefault	60	part001.c	
+0021f824	oculus::internal::IWindowLayoutObserverDefault::~IWindowLayoutObserverDefault	68	part001.c	
+0021f868	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	64	part001.c	
+0021f8a8	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	36	part001.c	
+0021f8cc	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	8	part001.c	
+0021f8d4	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	40	part001.c	
+0021f8fc	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	16	part001.c	
+0021f90c	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	48	part001.c	
+0021f93c	android::BnInterface<oculus::internal::IWindowLayoutObserver>::onAsBinder	8	part001.c	
+0021f944	android::BnInterface<oculus::internal::IWindowLayoutObserver>::getInterfaceDescriptor	12	part001.c	
+0021f950	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
+0021f9ec	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
+0021fa88	_GLOBAL__sub_I_IWindowLayoutObserver.cpp	100	part001.c	

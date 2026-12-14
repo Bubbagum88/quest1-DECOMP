@@ -1,0 +1,44 @@
+address	name	size	chunk	strings_referenced
+001044ac	__on_dlclose	12	part001.c	
+001044b8	__emutls_unregister_key	4	part001.c	
+001044c0	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::Composer	208	part001.c	
+00104590	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::Composer	160	part001.c	
+00104630	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::debug	216	part001.c	Display config count: %zu  | Available refresh rates:  |   %d 
+00104708	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getConfigCount	16	part001.c	
+00104718	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::isVariableRefreshRateSupported	32	part001.c	
+00104738	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::setVariableRefreshRateEnabled	24	part001.c	
+00104750	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::triggerVsync	24	part001.c	
+00104768	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::isDynamicRefreshRateSupported	40	part001.c	
+00104790	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getDefaultRefreshRate	44	part001.c	
+001047bc	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getRefreshRates	160	part001.c	
+0010485c	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate	276	part001.c	
+00104970	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::setRefreshRate	320	part001.c	monterey.composer | hardware composer failed to set the refresh-rate to %dHz | Invalid requested refresh rate %dHz
+00104ab0	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::triggerWritebackCac	24	part001.c	
+00104ac8	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::allowUidHighPriorityContext	272	part001.c	/dev/kgsl-3d0 | monterey.composer | Failed to set a privileged UID for GPU context allocation | Unable to open %s
+00104bd8	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::allowTidMaximumPriorityContext	272	part001.c	/dev/kgsl-3d0 | monterey.composer | Failed to set a privileged TID for GPU context allocation | Unable to open %s
+00104ce8	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::sendBacklightMatrix	24	part001.c	
+00104d00	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::sendBluDebugSpiMessage	24	part001.c	
+00104d18	HIDL_FETCH_IComposer	192	part001.c	
+00104dd8	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getBacklightMatrix	4	part001.c	
+00104ddc	android::hidl::base::V1_0::IBase::isRemote	8	part001.c	
+00104de4	vendor::oculus::hardware::graphics::composer::V1_1::IComposer::~IComposer	4	part001.c	
+00104de8	android::hidl::base::V1_0::IBase::~IBase	8	part001.c	
+00104df0	android::hidl::base::V1_0::IBase::~IBase	40	part001.c	
+00104e18	android::hidl::base::V1_0::IBase::~IBase	20	part001.c	
+00104e2c	android::hidl::base::V1_0::IBase::~IBase	48	part001.c	
+00104e5c	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::~Composer	104	part001.c	
+00104ec4	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::~Composer	112	part001.c	
+00104f34	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::~Composer	112	part001.c	
+00104fa4	vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::~Composer	120	part001.c	
+0010501c	std::__throw_bad_function_call	12	part001.c	
+00105028	android::hardware::hidl_vec<int>::operator=	80	part001.c	
+00105078	android::hardware::hidl_vec<int>::copyFrom<std::vector<int,std::allocator<int>>>	172	part001.c	
+00105124	std::__function::__base<void(int,unsigned_int)>::~__base	4	part001.c	
+00105128	std::__function::__func<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0,std::allocator<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0>,void(int,unsigned_int)>::~__func	4	part001.c	
+0010512c	std::__function::__func<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0,std::allocator<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0>,void(int,unsigned_int)>::__clone	56	part001.c	
+00105164	std::__function::__func<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0,std::allocator<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0>,void(int,unsigned_int)>::__clone	24	part001.c	
+0010517c	std::__function::__func<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0,std::allocator<vendor::oculus::hardware::graphics::composer::V1_1::implementation::Composer::getActiveRefreshRate()::$_0>,void(int,unsigned_int)>::operator()	28	part001.c	
+00105198	android::base::unique_fd_impl<android::base::DefaultCloser>::reset	120	part001.c	
+00105210	android::base::DefaultCloser::Close	76	part001.c	
+0010525c	android::base::DefaultCloser::Tag	92	part001.c	
+001052c0	FUN_001052c0	20	part001.c	
