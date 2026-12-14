@@ -36,11 +36,16 @@ app.
   background, **Resume** (primary) and **Quit** (secondary). For a trial app:
   time left, or "trial over". Social extras (who is in the app with you,
   recently played with, invite) when Meta's copresence is on.
-- **Resume**: sends `systemux pauseStateResult resume` to VrShell. VrShell
-  un-pauses the app and the panel goes (guess: VrShell's side is native,
-  not read).
+- **Resume**: sends `systemux pauseStateResult resume` to VrShell.
 - **Quit**: sends `systemux pauseStateResult quit`, then asks VrShell to close
-  the panel (the panel connection's quit). With Meta's social "anchored home"
+  the panel (the panel connection's quit).
+- **Correction (2026-12-14, read (native), VrShell 455911078):** v50 VrShell
+  refuses `systemux pauseStateResult`. It closes the sending panel with exit
+  reason Unsupported Command and drops the rest of that read, so the quit
+  sent after it never runs (spec 46 §5.4). On v50 Resume works only because
+  the panel closes, and VrShell does no "quit the app" for this word.
+  Betta closes the panel itself on Resume, and stops the app as root on
+  Quit (betta-quest PR 51, not yet tested on a headset). With Meta's social "anchored home"
   on, quit first offers to go to your home or someone else's (a dialog);
   without it, quit is direct.
 - Shortcut buttons (the "contextual buttons"), each shown when allowed:
@@ -99,7 +104,8 @@ for it.
 ## Headset checks
 
 1. Open a game, press the Oculus button: capture the URI the panel gets.
-2. From a test panel send `systemux pauseStateResult resume`, then `quit`;
-   check the game resumes, then closes.
+2. From the pause panel send `systemux pauseStateResult resume`: per the
+   correction above, logcat should show "Unsupported Command" and the panel
+   closes. The game resumes only because the panel is gone.
 3. Find what makes VrShell hold a launch for prelaunch (`app=` URI) and
    check `resumeDeferredLaunch` releases it.
