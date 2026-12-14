@@ -1,0 +1,97 @@
+address	name	size	chunk	strings_referenced
+001064d4	__on_dlclose	12	part001.c	
+001064e0	__emutls_unregister_key	4	part001.c	
+001064e8	open_v4l2_entity	992	part001.c	/dev/media%d | /dev/%.*s | QCameraDriver | %s open(%s) failed: %d (%s) | open_v4l2_entity | %s MEDIA_IOC_DEVICE_INFO failed: %d (%s)
+001068c8	snprintf	164	part001.c	
+0010696c	get_session	148	part001.c	!camera_context | QCameraDriver | control.c is not initialized.
+00106a04	handle_prepare_stream_on	3240	part001.c	QCameraDriver | %s ISPIF_INIT failed %d (%s) | VIDIOC_MSM_ISP_AHB_CLK_CFG %s, ret:%d | %s: no ISPIF detected: %d (%s) | init_ispif | Failed to config CSIPHY, ret: %d, error: %s | %s open(%s) failed %d (%s) | init_isp | %s ISPIF_SET_VFE_INFO failed %d (%s) | CSID configuration failed, ret: %d, error: %s | VIDIOC_MSM_ISP_SMMU_ATTACH, %s, ret:%d | VIDIOC_MSM_ISP_INPUT_CFG, %s, ret:%d | VIDIOC_MSM_ISP_REQUEST_STREAM, %s, ret:%d | VIDIOC_MSM_ISP_REQUEST_BUF %s, ret:%d | VIDIOC_MSM_ISP_ENQUEUE_BUF %s, ret:%d | VIDIOC_MSM_ISP_UPDATE_STREAM, %s, ret:%d | VIDIOC_MSM_ISP_CFG_STREAM:START, %s, ret:%d | VIDIOC_MSM_ISPIF_CFG:ISPIF_CFG %s, ret:%d | VIDIOC_MSM_ISPIF_CFG_EXT %s, ret:%d | VIDIOC_MSM_ISPIF_CFG:ISPIF_START_FRAME_BOUNDARY %s, ret:%d | !stream | isp_request_stream: non-existent stream | request_buf_queue: non-existent stream | enque_all_buffs: non-existent stream | link_stream_to_buf: non-existent stream | start_stream: non-existent stream
+001076ac	handle_stream_on_all_sensors	188	part001.c	rc != 0 | QCameraDriver | %s: Preparation for start streaming failed for sensor %d | handle_stream_on_all_sensors
+00107768	handle_stream_off	68	part001.c	!session | QCameraDriver | handle_stream_off: session is null
+001077ac	handle_stream_off_cleanup	508	part001.c	QCameraDriver | %s buffer_queue_unconfig error %d (%s) | isp_release | %s, VIDIOC_MSM_ISPIF_CFG error %d (%s) | ispif_stop | Could not stop stream  | Could not release stream  | Could not detach ISP from SMMU  | session == NULL | Trying to cleanup a NULL stream. | !(ispif->refcnt > 0) | ISPIF is not enabled
+001079a8	handle_stream_off_all_sensors	200	part001.c	rc != 0 | QCameraDriver | %s: Cleanup for stop streaming failed for sensor %d | handle_stream_off_all_sensors
+00107a70	handle_stream_info_sync	124	part001.c	!session | QCameraDriver | handle_stream_info_sync: session is null | !stream | handle_stream_info_sync: non-existent stream
+00107aec	handle_priv_new_stream	172	part001.c	QCameraDriver | Stream already created, request for one more stream | Unable to create stream with id: %d | !session | handle_priv_new_stream: session is null
+00107b98	handle_del_stream	108	part001.c	!session | QCameraDriver | handle_del_stream: session is null | !stream | handle_del_stream: non-existent stream
+00107c04	handle_del_session_request	184	part001.c	!camera_context | QCameraDriver | control.c is not initialized.
+00107cbc	deinit_csiphy	272	part001.c	QCameraDriver | VIDIOC_MSM_CSIPHY_IO_CFG failed %s, ret:%d | Failed to close CSIPHY, ret: %d, error: %s
+00107dcc	deinit_csid	248	part001.c	QCameraDriver | VIDIOC_MSM_CSID_IO_CFG:CSID_RELEASE failed %s, ret:%d | Failed to close CSID, ret: %d, error: %s
+00107ec4	handle_new_session_request	1268	part001.c	QCameraDriver | Maximum supported number of sessions reached. | Sensor CSID sub-device node name not available | Failed to open CSID sub device, name:%s error: %s | Failed to open CSID, ret: %d, error: %s | VIDIOC_MSM_CSID_IO_CFG failed %s, ret:%d | !camera_context | control.c is not initialized. | Sensor CSIPHY sub-device node name not available | Failed to open CSIPHY sub device, name:%s error: %s | Failed to open CSIPHY, ret: %d, error: %s | VIDIOC_MSM_CSIPHY_IO_CFG failed %s, ret:%d
+001083b8	map_buffer	1404	part001.c	QCameraDriver | %s CAP_BUF: failed to get sensor index  | map_buffer | Unsupported buffer type for mapping: %d | Failed to allocate linked list node for stream image buffer!!! | /proc/self/fd/%d | Failed to map capabilities buffer, Device: %s Error: %s | Failed to map stream image buffer!!! | Failed to add new buffer to image buffers list! CLEANUP!!! | Failed to delete buffer from image buffers list! | Failed to map parameter buffer, Error: %s | !camera_context | control.c is not initialized. | !stream | map_buffer: non-existent stream | Failed to map stream_info buffer, Error: %s
+00108934	initialize_sensors	984	part001.c	video%d | QCameraDriver | Camera %d: %s, session id is: %d | rc != 1 | Failed to find session id: sscanf failed in %s, rc = %d | initialize_sensors | Failed to get CSIPHY device name, ret: %d | Failed to get CSID device name, ret: %d | Failed to get sensor sub-devices | !camera_context | control.c is not initialized. | unsupported camera config (%d cams)
+00108d0c	configure_sensor_lib_ptr	116	part001.c	QCameraDriver | %s: Invalid BPP configuration | configure_sensor_lib_ptr
+00108d80	parse_thermal_sysfs	704	part001.c	/sys/devices/virtual/thermal/ | /sys/devices/virtual/thermal/%s/type | %s%s/temp | QCameraDriver | Unable to parse thermal sysfs node | Unable to open thermal sysfs path %s
+00109040	get_camera_temperature	328	part001.c	QCameraDriver | Could not open path to thermistor0_syfs: %s | Could not open path to thermistor1_sysfs: %s
+00109188	control_init	2308	part001.c	QCameraDriver | %d cameras reported by driver | /dev/media%d | Done enumerating media entities | /dev/%s | Done discovering media devices  | Error: ioctl media_dev failed: %s  | Done enumerating media entities  | dev_info[id=%d,name='%s']  | Done discovering media devices: %s  | enumerated %d cameras but expected %d  | num_cameras=%d  | open(%s) failed | /dev/%.*s | camera_context->msm_v4l2_fd < 0 | Failed to open camera config node, status: %d, error: %s | MEDIA_IOC_DEVICE_INFO failed | Maximum number of camera reached %d | camera_context != NULL | camera context already initialized | !camera_context | failed to allocate camera_context | !sensor_contexts | failed to allocate sensor_contexts | status < 0 | Failed to initialize and probe sensor, status: %d | Failed to disable daemon support in kernel, status: %d, error: %s
+00109a8c	read_num_cams	188	part001.c	/sys/devices/virtual/misc/syncboss0/spi/control/num_cameras | !num_cams_fp || fscanf(num_cams_fp, "%d", &num_cams) != 1 || num_cams < 0 || num_cams > UINT8_MAX | QCameraDriver | failed to read number of cameras from %s
+00109b48	control_camera_open	436	part001.c	QCameraDriver | Camera %d: mini-driver opening camera | Camera %d is already open | Invalid camera_idx (%d) | mm_camera_open err = %d | no mem | Camera %d: mini-driver opened camera | !camera_context | control.c is not initialized.
+00109cfc	control_camera_close	224	part001.c	QCameraDriver | Camera %d: mini-driver closing camera | Camera %d: mini-driver closed rc = %d | !camera_context | control.c is not initialized.
+00109ddc	control_deinit	120	part001.c	!camera_context | QCameraDriver | control.c is not initialized.
+00109e54	control_map_buf	112	part001.c	
+00109ec4	control_unmap_buf	88	part001.c	
+00109f1c	control_map_stream_buf	96	part001.c	
+00109f7c	control_unmap_stream_buf	64	part001.c	
+00109fbc	control_start_streaming	64	part001.c	
+00109ffc	control_prepare_start_streaming	148	part001.c	QCameraDriver | %s get buf failed | control_prepare_start_streaming | %s reg buf failed
+0010a090	control_start_streaming_all_sensors	216	part001.c	!s_obj | QCameraDriver | %s: Preparation for start streaming failed for sensor %d | control_start_streaming_all_sensors | rc != 0 | %s: Failed starting all streams
+0010a168	control_stop_streaming	24	part001.c	
+0010a184	control_free_bufs	252	part001.c	QCameraDriver | Camera %d: Waiting for %d buffers to be enqueued... | Camera %d: Buffers are enqueued, ready to free buffers. | Camera %d: mini-driver stopped streaming
+0010a280	control_get_fd	36	part001.c	
+0010a2a4	control_dqbuf_nonblocking	152	part001.c	QCameraDriver | control_dqbuf_nonblocking could not read frame.
+0010a33c	control_dqbuf	140	part001.c	QCameraDriver | control_dqbuf timed out while polling. | control_dqbuf poll failed, error: %s
+0010a3c8	control_qbuf	144	part001.c	camera_index != buf->stream_id | QCameraDriver | stream and buffer don't match
+0010a458	control_init_capability	1120	part001.c	QCameraDriver | invalid fourcc format %d
+0010a8b8	control_query_capability	180	part001.c	QCameraDriver | Capability buffer is smaller than size of structure holding it! | !camera_context | control.c is not initialized.
+0010a96c	control_add_stream	336	part001.c	/dev/%s | QCameraDriver | NULL device name  | open dev returned %d 
+0010aabc	control_del_stream	24	part001.c	
+0010aad4	control_config_stream	40	part001.c	
+0010aafc	control_get_num_of_cameras	28	part001.c	
+0010ab18	get_telemetry_stats	28	part001.c	
+0010ab34	control_get_capability	228	part001.c	QCameraDriver | Invalid BPP configuration: %d
+0010ac1c	stop_stream	248	part001.c	QCameraDriver | VIDIOC_MSM_ISP_CFG_STREAM:STOP, %s, ret:%d | !stream | stop_stream: non-existent stream
+0010ad14	buffer_queue_unconfig	268	part001.c	QCameraDriver | VIDIOC_MSM_ISP_UPDATE_STREAM, %s, ret:%d | !stream | unlink_stream_from_buf: non-existent stream
+0010ae20	subscribe_isp_events	248	part001.c	QCameraDriver | Subscribe/Unsubscribe to ISP subdev events failed, error:%s, ret:%d, events:%x, subscribe: %u | ISP control is NULL | ISP subdev fd is invalid
+0010af18	isp_release_stream	252	part001.c	QCameraDriver | VIDIOC_MSM_ISP_RELEASE_STREAM, %s, ret:%d | !session | isp_release_stream: session is null | !stream | isp_release_stream: non-existent stream
+0010b014	isp_smmu_detach	172	part001.c	QCameraDriver | VIDIOC_MSM_ISP_SMMU_ATTACH, %s, ret:%d
+0010b0c0	deinit_isp	76	part001.c	
+0010b10c	deinit_ispif	68	part001.c	QCameraDriver | %s ISPIF not open | deinit_ispif
+0010b150	deque_all_buffs	352	part001.c	QCameraDriver | %s: error %s (%d) | deque_buf | !stream | deque_all_buffs: non-existent stream
+0010b2b0	release_buf	232	part001.c	QCameraDriver | VIDIOC_MSM_ISP_RELEASE_BUF %s, ret:%d | !stream | release_buf: non-existent stream
+0010b398	get_sensor_csi_sd_idx	456	part001.c	qcom,csid-sd-index | qcom,csiphy-sd-index | /sys/devices/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:oculus,camera@%d/of_node/%s | QCameraDriver | Failed to open attribute, errno: %d | Unable to read data from device attribute, errno: %d | Unexpected data received from device attribute, bytes read: %zd | Camera: %d Invalid subdev id: %ul for subdev type: %d
+0010b560	get_csi_subdev_name	720	part001.c	/dev/media%d | /dev/%.*s | msm_cci | QCameraDriver | %s open(%s) failed: %d (%s) | get_csi_subdev_name | %s MEDIA_IOC_DEVICE_INFO failed: %d (%s) | Unsupported device type: %d
+0010b830	mm_camera_util_get_dev_name	60	part001.c	
+0010b86c	mm_camera_util_get_camera_by_index	40	part001.c	
+0010b894	mm_camera_module_open_session	72	part001.c	QCameraDriver | Failed to create new session with id: %d
+0010b8dc	mm_camera_module_close_session	136	part001.c	QCameraDriver | %s: invalid session %d | mm_camera_module_close_session | Failed to delete session with id: %d
+0010b964	mm_camera_open	576	part001.c	QCameraDriver | Invalid device name  | Failed with %s error, retrying after %d milli-seconds | Failed to open session | cannot open control fd of '%s' (%s)  | Invalid camera object 
+0010bba4	snprintf	156	part001.c	/dev/%s
+0010bc40	mm_camera_get_session_id	120	part001.c	
+0010bcb8	mm_camera_close	68	part001.c	
+0010bcfc	mm_stream_init	60	part001.c	
+0010bd38	mm_camera_map_stream_buf_ops	40	part001.c	
+0010bd60	mm_camera_unmap_stream_buf_ops	28	part001.c	
+0010bd7c	mm_stream_config	200	part001.c	QCameraDriver | mm_stream_set_fmt failed %d
+0010be44	mm_stream_sync_info	72	part001.c	
+0010be8c	mm_stream_set_fmt	328	part001.c	QCameraDriver | ioctl VIDIOC_S_FMT failed: rc=%d errno %d  | invalid input[w=%d,h=%d,fmt=%d] 
+0010bfd4	mm_stream_release	120	part001.c	
+0010c04c	mm_stream_streamon	164	part001.c	QCameraDriver | Module StreamON failed: rc=%d
+0010c0f0	mm_stream_prepare_streamon	324	part001.c	!((my_obj->buf_status[i].map_status > 0) && (my_obj->buf_status[i].in_kernel)) | QCameraDriver | Erroneous initial buffer state | ioctl VIDIOC_STREAMON failed: rc=%d, errno %d
+0010c234	mm_stream_streamon_all_sensors	244	part001.c	!session | QCameraDriver | %s: Preparation for start streaming failed for sensor %d | mm_stream_streamon_all_sensors | rc != 0 | %s: Failed starting all streams
+0010c328	mm_stream_streamoff	88	part001.c	QCameraDriver | Camera %d: Module StreamOFF failed: rc=%d
+0010c380	mm_stream_streamoff_cleanup	168	part001.c	QCameraDriver | Camera %d: STREAMOFF ioctl failed: %s
+0010c428	mm_stream_streamoff_all_sensors	256	part001.c	rc != 0 | QCameraDriver | %s: Preparation for start streaming failed for sensor %d | mm_stream_streamoff_all_sensors | %s: Unable to stop all sensors through I2C broadcast.
+0010c528	mm_stream_read_msm_frame	384	part001.c	
+0010c6a8	mm_stream_handle_cache_ops	336	part001.c	QCameraDriver | Error!! my_obj: %p, buf_info: %p | Clean/Invalidate cache ops not supported %p %p %p
+0010c7f8	mm_stream_set_ext_mode	192	part001.c	QCameraDriver | VIDIOC_S_PARM  extendedmode error
+0010c8b8	mm_stream_qbuf	312	part001.c	
+0010c9f0	mm_stream_request_buf	176	part001.c	QCameraDriver | fd=%d, ioctl VIDIOC_REQBUFS failed: rc=%d, errno %d
+0010caa0	mm_stream_map_buf	252	part001.c	QCameraDriver | NULL obj of stream/channel/camera | fail status =%d
+0010cb9c	mm_stream_unmap_buf	188	part001.c	QCameraDriver | NULL obj of stream/channel/camera
+0010cc58	mm_stream_init_bufs	244	part001.c	QCameraDriver | %s Error get buf, rc = %d  | mm_stream_init_bufs | Camera %d: Buffer init done. buf_num = %d, buf_idx = %d
+0010cd4c	mm_stream_deinit_bufs	168	part001.c	QCameraDriver | Buf is NULL, no need to deinit | my_obj->total_buf_cnt != my_obj->queued_buffer_count | Camera %d: Trying to free %d buffers which not enqueued back to the kernel
+0010cdf4	mm_stream_reg_buf	168	part001.c	QCameraDriver | %s VIDIOC_QBUF rc = %d  | mm_stream_reg_buf
+0010ce9c	mm_stream_unreg_buf	212	part001.c	QCameraDriver | fd=%d, VIDIOC_REQBUFS failed, rc=%d, errno %d
+0010cf70	mm_stream_get_v4l2_fmt	504	part001.c	QCameraDriver | %s: Unknown fmt=%d | mm_stream_get_v4l2_fmt | %s: Unknown (unsupported) fmt=%d
+0010d168	mm_stream_calc_offset_raw	1120	part001.c	QCameraDriver | Invalid cam_format %d for raw stream
+0010d5c8	mm_stream_calc_offset	172	part001.c	
+0010d674	mm_camera_get_telemetry_stats	84	part001.c	
+0010d6d0	FUN_0010d6d0	20	part001.c	

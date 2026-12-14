@@ -44,6 +44,7 @@ by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
 | --- | --- |
 | [`research/`](research/README.md) | Our notes, by topic: `meta-os/` (Meta's OS and VR stack), `tracking/`, `shell/` (Quest Shell plan and clean-room `specs/`), `updates-and-flags/`. Index in its README. |
 | [`meta-apps/`](meta-apps/README.md) | One folder per Meta system app: `NOTES.md` (what we found) and `decompiled/` (jadx output). |
+| [`meta-native/`](meta-native/README.md) | Ghidra decompiles of the system and vendor libraries LineageOS needs (SyncBoss, tracking cameras, SDM display HAL, composer extension, compositor surface). No library files. |
 | [`tools/`](#tools) | Scripts to pull apps off the headset and decompile them. |
 | [`fixes/`](fixes/README.md) | Only the private boot logo pictures. The fixes themselves are in QuestEnhancer. |
 

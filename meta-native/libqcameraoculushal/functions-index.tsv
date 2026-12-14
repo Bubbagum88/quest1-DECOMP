@@ -1,0 +1,44 @@
+address	name	size	chunk	strings_referenced
+0010354c	__on_dlclose	12	part001.c	
+00103558	__emutls_unregister_key	4	part001.c	
+00103560	mmgr_open	128	part001.c	/dev/ion
+001035e0	mmgr_close	88	part001.c	
+00103638	mmgr_alloc	324	part001.c	
+0010377c	mmgr_map_fd	220	part001.c	
+00103858	mmgr_free	248	part001.c	
+00103950	mmgr_unmap	140	part001.c	
+001039dc	mmgr_invalidate	12	part001.c	
+001039e8	do_cache_op	156	part001.c	
+00103a84	mmgr_flush	12	part001.c	
+00103a90	mmgr_clean	12	part001.c	
+00103a9c	qcamera_open	268	part001.c	hal == NULL | QCameraOculusHAL | Failed to allocate memory | hal->num_sensors == 0 || hal->num_sensors > MAX_NUM_SENSORS | Expected 0 < num_sensors <= %d, found %d | hal->mmgr == NULL | Failed to open memory manager: %d | %s: Invalid BPP configuration | qcamera_open
+00103ba8	qcamera_close	112	part001.c	hal->sensor_alloc_mask != 0 | QCameraOculusHAL | Cameras still in use!
+00103c18	qcamera_num_sensors	24	part001.c	
+00103c30	qcamera_read_temperature	136	part001.c	
+00103cb8	qcamera_get_sensor	636	part001.c	QCameraOculusHAL | Camera %d: Unable to map capability buffer | Camera %d: Unable to map parameter buffer
+00103f34	qcamera_get_sensor_dim	8	part001.c	
+00103f3c	qcamera_release_sensor	240	part001.c	sensor->sensor_started | QCameraOculusHAL | Sensor not stopped | !(hal->sensor_alloc_mask & sensor_bit(sensor->id)) | Sensor free
+0010402c	qcamera_query_sensor_info	56	part001.c	
+00104064	qcamera_query_buffer_dimensions	140	part001.c	
+001040f0	qcamera_start_sensor	284	part001.c	QCameraOculusHAL | Camera %d: Starting camera | Camera %d: Unable to start camera | Camera %d: Started camera | sensor->sensor_started | Sensor already started!
+0010420c	qcamera_start_all_sensors	376	part001.c	QCameraOculusHAL | Qcamera starting all sensors with I2C broadcast... | !hal->sensors[i] | Sensor %d not initialized. | hal->sensors[i]->sensor_started | Sensor %d already started! | rc != 0 | Preparation of starting sensor %d failed.
+00104384	qcamera_prepare_start_sensor_serial	720	part001.c	unknown | QCameraOculusHAL | Camera %d: Failed to map %s stream info | Camera %d: Setting num_bufs as %d | Camera %d: Unable to configure %s stream
+00104654	qcamera_stop_sensor	168	part001.c	QCameraOculusHAL | Camera %d: Unable to stop camera | !sensor->sensor_started | Sensor already stopped
+001046fc	qcamera_stop_all_sensors	344	part001.c	QCameraOculusHAL | Qcamera stopping all sensors with I2C broadcast... | !hal->sensors[i] | Sensor %d not initialized. | !hal->sensors[i]->sensor_started | Sensor %d not started! | rc != 0 | Cleanup of stopping sensor %d failed. | Unable to stop all sensors through I2C broadcast.
+00104854	qcamera_cleanup_sensor_serial	168	part001.c	QCameraOculusHAL | Camera %d: Unable to unconfigure streaming | Camera %d: qcamera sensor stopped. | rc != 0 | control_free_bufs failed
+001048fc	qcamera_get_fd	72	part001.c	!sensor->sensor_started | QCameraOculusHAL | Sensor not started
+00104944	qcamera_dequeue_nonblocking	100	part001.c	!sensor->sensor_started | QCameraOculusHAL | Sensor not started
+001049a8	get_qframe_container	208	part001.c	QCameraOculusHAL | Camera %d: Out of memory in %s | get_qframe_container | qf->mm_buffer->planes_buf.num_planes != 1 | Multiple planes
+00104a78	qcamera_dequeue	108	part001.c	!sensor->sensor_started | QCameraOculusHAL | Sensor not started
+00104ae4	qcamera_enqueue	136	part001.c	qf->poison | QCameraOculusHAL | Frame already enqueued
+00104b6c	qcamera_get_telemetry_stats	136	part001.c	
+00104bf4	snprintf	156	part001.c	Camera %d: VIDIOC_DQBUF failures: %d, VIDIOC_QBUF failures: %d, cache_ops failures: %d, dequeued null frames: %d
+00104c90	del_stream	192	part001.c	unknown | QCameraOculusHAL | Camera %d: Unable to unmap %s stream buffer
+00104d50	get_bufs	820	part001.c	QCameraOculusHAL | Camera %d: %s stream:%d len:%d planes:%d offset:%d | get_bufs | Camera %d: Unable to map buffer %zu | stream->buffers | Buffers already allocated! | Invalid stream buf type: %d
+00105084	put_bufs	140	part001.c	
+00105110	invalidate_buf	128	part001.c	!stream->buffers | QCameraOculusHAL | Buffers not allocated | index >= stream->num_buffers | Invalid buffer index
+00105190	clean_invalidate_buf	128	part001.c	!stream->buffers | QCameraOculusHAL | Buffers not allocated | index >= stream->num_buffers | Invalid buffer index
+00105210	clean_buf	128	part001.c	!stream->buffers | QCameraOculusHAL | Buffers not allocated | index >= stream->num_buffers | Invalid buffer index
+00105290	delete_buffer	60	part001.c	QCameraOculusHAL | Invalid stream buf type: %d
+001052cc	extract_sensor_info	460	part001.c	QCameraOculusHAL | Unknown bayer order for format %d  | Unknown pixel processing for format %d  | Unknown bpp for format %d  | Unknown code unit for format %d 
+001054a0	FUN_001054a0	20	part001.c	
