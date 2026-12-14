@@ -263,6 +263,32 @@ ends with `xrEndFrame` (it logs only when the result changes).
   Which layers set the two Android-surface flags was not traced.
   VrShell's own texture swapchains log `Swapchain created: …` (three numbers, not decoded).
 
+### Layer order: thirteen fixed slots (read (native))
+
+The compositor doesn't sort by distance. Every layer VrShell submits goes
+into one of **13 numbered slots**. At the end of the frame the slots are
+joined in order, slot 0 first, and handed to `xrEndFrame`. OpenXR draws
+the first layer at the back, so **slot 0 is the back and slot 12 is the
+front**. Inside a slot, layers keep the order they were added that frame.
+
+| Slot | What goes there |
+| --- | --- |
+| 0 | Guardian: its back layer |
+| 1 | The home environment's background (two layers) |
+| 2 | 360° and 180° (equirect) panel layers; VrShell's built-in video player |
+| 3 | Ordinary panel layers (flat and cylinder) and the loading view |
+| 6 | The passthrough hands shown over the tracked keyboard |
+| 10 | Panel layers of shape 14 (the `configure` "screen" shape, spec 46) |
+| 11 | Guardian: its front layer |
+| 12 | Topmost: system widgets, layers drawn by VrShell's controller/system-gesture code (the exact object was not traced), and any layer whose "on top" flag is set (what sets it was not traced) |
+
+No writer for slots 4, 5, 7, 8 or 9 was found in v50.
+
+So all ordinary windows share slot 3. Which window is in front inside
+that slot depends on the order the shell walks its panels each frame,
+which was not traced. Guardian's two layers bracket everything else that
+isn't in slot 12.
+
 Shell layer kinds and what each becomes (the kind is a number 0..13 on the
 layer; names are ours):
 
