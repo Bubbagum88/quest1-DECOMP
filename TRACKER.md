@@ -36,9 +36,9 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | [Telemetry](#telemetry) | 9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 7% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `█████████████░░░░░░░` 6/9 | `█████████████░░░░░░░` 6/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 37% |
 | [Native daemons](#native-daemons) | 13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 15% |
-| [Vendor HALs](#vendor-hals) | 12 | `████████░░░░░░░░░░░░` 5/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 28% |
+| [Vendor HALs](#vendor-hals) | 12 | `████████████░░░░░░░░` 7/12 | `████████████░░░░░░░░` 7/12 | `█████░░░░░░░░░░░░░░░` 3/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 38% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 23% |
-| **All** | 105 | `█████░░░░░░░░░░░░░░░` 24/105 | `████░░░░░░░░░░░░░░░░` 23/105 | `░░░░░░░░░░░░░░░░░░░░` 2/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 16% |
+| **All** | 105 | `█████░░░░░░░░░░░░░░░` 26/105 | `█████░░░░░░░░░░░░░░░` 25/105 | `█░░░░░░░░░░░░░░░░░░░` 5/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 17% |
 
 Rows whose notes were read from another version: **0**
 
@@ -51,10 +51,10 @@ Version notes:
 Components by stage:
 
 - Listed: 56
-- Surveyed: 25
+- Surveyed: 23
 - Decompiled: 1
-- Mapped: 21
-- Specced: 1
+- Mapped: 20
+- Specced: 4
 - Replaced: 0
 - Verified: 1
 
@@ -74,7 +74,7 @@ Components by target:
 | Surveyed | Manifest, linked libraries, strings or version read from the stock image; no code read. |
 | Decompiled | jadx or Ghidra output exists (Java apps: `meta-apps/<package>/decompiled/`). |
 | Mapped | Behaviour written up in our own words in `research/` or a `NOTES.md`. |
-| Specced | Clean-room behaviour spec in `research/shell/specs/`. |
+| Specced | Clean-room behaviour spec in `research/shell/specs/` or `research/meta-os/specs/`. |
 | Replaced | Our open-source replacement is built. |
 | Verified | Our replacement was seen working on the headset. |
 
@@ -119,7 +119,7 @@ Meta code.
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Mapped | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | The VR runtime: compositor, VrApi, tracking host. Compositor display path mapped 2026-12-14: front-buffer EGL surface, distortion model, CAC and mura flags |
-| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Mapped | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled 2026-12-13 (jadx + Ghidra); setup confirm flow in spec 45 |
+| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Mapped | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[guardian-boundary.md](research/meta-os/specs/guardian-boundary.md) | Decompiled 2026-12-13 (jadx + Ghidra); setup confirm flow in spec 45 |
 | `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
 | `com.oculus.os.chargecontrol` | /system/priv-app/ChargeControl | 10 (29) | Listed | undecided | Root | Power page in Quest Settings (charging LED already ours via questled) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Next decompile candidate |
@@ -221,13 +221,13 @@ Meta code.
 | `vendor.oculus.hardware.sensors@1.0-service` | /vendor/bin/hw | firmware | Mapped | keep |  | Kept as a blob; open test client planned (rebuild the .hal files) | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Cameras, controllers (SyncBoss) and IMU |
 | `vendor.oculus.hardware.sensors@1.0-iad` | /vendor/bin/hw | firmware | Surveyed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Inferred: lens distance (IPD) |
 | `graphics.composer@2.1-service.monterey` | /vendor/bin/hw | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Plain AOSP default composer service over the HWC1 module (hwc2on1adapter); nothing Meta-specific found |
-| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Mapped | replace | Lineage | Small rewrite: refresh rate + GPU context priority | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Meta's composer extension: refresh rate, GPU priority grants (kgsl), CAC writeback trigger; monterey impl only does refresh rate and priority |
+| `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Mapped | replace | Lineage | Small rewrite: refresh rate + GPU context priority | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[display-cac-and-compositor-surface.md](research/meta-os/specs/display-cac-and-compositor-surface.md) | Meta's composer extension: refresh rate, GPU priority grants (kgsl), CAC writeback trigger; monterey impl only does refresh rate and priority |
 | `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Two methods: available CPU and GPU frequencies |
 | `vendor.oculus.hardware.catty@1.0, devicecert@1.0` | /vendor/bin/hw | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) |  |
 | `adjust_panel_colorspace` | /vendor | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Panel colour service |
-| `hwcomposer.msm8998 (SDM display HAL)` | /vendor/lib64/hw | firmware | Mapped | keep | Lineage | Blob, or CAF's open SDM plus Meta's CAC/mura additions | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Qualcomm SDM with Meta hardware chromatic aberration correction (colour-layer split) and mura checks |
-| `libsyncboss.so (SyncBoss userspace protocol)` | /vendor/lib64 | firmware | Surveyed | keep | Lineage | Open library from the record types (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-map.md](research/tracking/tracking-map.md) | Plain C, 386 named local functions; API, IMU and pairing documented by Quest1-SteamOS |
-| `Tracking camera libraries (libqcameradriver, libqcameraoculushal, libqcamerahal, libcamerahal)` | /vendor/lib64 | firmware | Surveyed | keep | Lineage | Small V4L2 capture code (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | ~150 KB, all named; sensors are programmed by the SyncBoss MCU, not a Qualcomm sensor lib |
+| `hwcomposer.msm8998 (SDM display HAL)` | /vendor/lib64/hw | firmware | Specced | keep | Lineage | Blob, or CAF's open SDM plus Meta's CAC/mura additions | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[display-cac-and-compositor-surface.md](research/meta-os/specs/display-cac-and-compositor-surface.md) | Qualcomm SDM with Meta hardware chromatic aberration correction (colour-layer split) and mura checks |
+| `libsyncboss.so (SyncBoss userspace protocol)` | /vendor/lib64 | firmware | Specced | keep | Lineage | Open library from the record types (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[syncboss-protocol.md](research/meta-os/specs/syncboss-protocol.md) | Plain C, 386 named local functions; API, IMU and pairing documented by Quest1-SteamOS |
+| `Tracking camera libraries (libqcameradriver, libqcameraoculushal, libqcamerahal, libcamerahal)` | /vendor/lib64 | firmware | Specced | keep | Lineage | Small V4L2 capture code (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-camera-capture.md](research/meta-os/specs/tracking-camera-capture.md) | ~150 KB, all named; sensors are programmed by the SyncBoss MCU, not a Qualcomm sensor lib |
 | `audio.primary.msm8998 (CAF audio HAL) + CM7104 codec` | /vendor/lib64/hw | firmware | Surveyed | keep | Lineage | CAF's open audio HAL with the stock mixer configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Codec driver cm710x is GPL in the kernel; Quest1-SteamOS has audio working |
 | `thermal@2.0-service.monterey + power libperfmgr` | /vendor/bin/hw | firmware | Surveyed | keep | Lineage | AOSP thermal/libperfmgr source with the stock JSON configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Fan is cooling device oculus,fan (pwm-tach-fan.c, GPL) |
 
