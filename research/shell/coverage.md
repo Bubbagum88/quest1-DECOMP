@@ -14,7 +14,7 @@ Betta's code from), not Betta's code and not headset checks.
 | --- | --- | --- |
 | SystemUX | **about 97%** (14.5 of 15 parts; 99% weighted by code size) | the 15 panels Betta must replace, scored 0, 0.5 or 1 each |
 | VrShell | **100%** (15 of 15 jobs) | the 15 jobs Betta Home must do, scored the same way |
-| VrShell native code read | **decompiled 100%, read into specs under 5%** | all 10,633 functions of `libshell.so` decompiled (2026-12-13, `meta-apps/com.oculus.vrshell/native/libshell/`); specs read the parts found through its string index (spec 46 added the command tables and their handlers) |
+| VrShell native code read | **decompiled 100%, read into specs under 5%** | all 10,633 functions of `libshell.so` decompiled (2026-12-13, `meta-apps/com.oculus.vrshell/native/libshell/`); specs read the parts found through its string index (spec 46 added the command tables and their handlers, spec 47 the geometry/desktop/layer code); the two small libraries `libshellhomeuxpanel.so` and `libvrshell_notifications.so` are read in full (spec 49) |
 | **Both together** | **about 98%** (29.5 of 30) | |
 
 How a part is scored: 1 = a spec describes all of its stock behaviour a user
@@ -98,7 +98,7 @@ own share is lower, not measured.
 | Job | Score | Where it is described |
 | --- | --- | --- |
 | Hosting a panel (services, activities, first-party check) | 1 | spec 11 |
-| Notifications and toasts service | 1 | spec 13 |
+| Notifications and toasts service | 1 | specs 13, 49 (spec 49 the full toast-blocking order and the Link/XRSP check in `libvrshell_notifications.so`) |
 | Panel socket wire protocol | 1 | specs 17, 46 (17 the bytes and the headset captures; 46 VrShell's own word tables read in full — every panel→VrShell and VrShell→panel word, arguments, which well-known panel types may send each, `configure`'s field order); only headset confirmations remain |
 | Bar and well-known panels table | 1 | specs 12, 40 (spec 12 the socket messages; spec 40 the native side — the typed WellKnownPanelType table and the full `com.oculus.panelapp.*` service catalog, the dock composed by VrShell from control-bar + a multi-layer task bar + an overflow menu + AnytimeUI, and panel pose / `SetPanelTransform` / `distance_from_headset` placement); the per-vertex panel geometry math still native |
 | Launching and routing (LAUNCH broadcast, navigation router, intents relay) | 1 | specs 29, 15, 44 (29/15 the Java side; spec 44 the native side — `ShellControl::BroadcastIntent::{Launch,Dialog,Guardian}` dispatches the broadcast by kind via the `intent_cmd` extra, and the shared `NavigationRouter` (`com.oculus.common.navigation`) parses `systemux://` URIs to destinations) |
