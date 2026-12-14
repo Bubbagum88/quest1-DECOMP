@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build TRACKER.md from tracker/components.csv.
+"""Build TRACKER.md and tracker/tracker.svg from tracker/components.csv.
 
-    python3 tools/tracker.py          # rewrite TRACKER.md
-    python3 tools/tracker.py --check  # exit 1 if TRACKER.md is out of date
+    python3 tools/tracker.py          # rewrite TRACKER.md and the graphic
+    python3 tools/tracker.py --check  # exit 1 if either is out of date
 
-Edit the CSV, never TRACKER.md by hand. Python 3 standard library only.
+Edit the CSV, never TRACKER.md or the SVG by hand. Python 3 standard library only.
 """
 import csv
 import os
@@ -18,6 +18,7 @@ VERSIONS = os.path.join(ROOT, "tracker", "versions.csv")
 FIRMWARE = "user-49845030443200410"
 FIRMWARE_NAME = "v50 (system apps 50.0.0.198.257), Android 10"
 OUT = os.path.join(ROOT, "TRACKER.md")
+OUT_SVG = os.path.join(ROOT, "tracker", "tracker.svg")
 
 # Stages in order. Each one includes the ones before it.
 STAGES = [
@@ -242,16 +243,75 @@ def anchor(heading):
     return keep.replace(" ", "-")
 
 
+# ---------------------------------------------------------------- graphic
+
+SVG_FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+SVG_BG, SVG_TEXT, SVG_MUTED = "#0f172a", "#e2e8f0", "#94a3b8"
+# One colour per stage, grey (listed) to green (verified).
+STAGE_COLOURS = ["#475569", "#64748b", "#7c3aed", "#2563eb", "#0d9488", "#16a34a", "#22c55e"]
+
+
+def render_svg(rows):
+    from xml.sax.saxutils import escape
+    layers = []
+    for r in rows:
+        if r["layer"] not in layers:
+            layers.append(r["layer"])
+    groups = [(layer, [r for r in rows if r["layer"] == layer]) for layer in layers]
+    groups.append(("All", rows))
+    width, label_w, bar_x, bar_w, row_h, top = 900, 260, 270, 520, 30, 56
+    height = top + row_h * len(groups) + 44
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" font-family="{SVG_FONT}">',
+        f'<rect width="{width}" height="{height}" rx="10" fill="{SVG_BG}"/>',
+        f'<text x="16" y="30" font-size="17" font-weight="600" fill="{SVG_TEXT}">'
+        f'Decomp tracker: {len(rows)} Meta components by stage</text>',
+    ]
+    for i, (layer, group) in enumerate(groups):
+        y = top + i * row_h
+        bold = ' font-weight="600"' if layer == "All" else ""
+        out.append(f'<text x="16" y="{y + 15}" font-size="13" fill="{SVG_TEXT}"{bold}>'
+                   f'{escape(layer)} ({len(group)})</text>')
+        x = bar_x
+        for k, (key, name, _) in enumerate(STAGES):
+            n = sum(1 for r in group if r["stage"] == key)
+            if not n:
+                continue
+            w = bar_w * n / len(group)
+            out.append(f'<rect x="{x:.1f}" y="{y + 2}" width="{w:.1f}" height="18" '
+                       f'fill="{STAGE_COLOURS[k]}"><title>{escape(layer)}: {n} {name.lower()}</title></rect>')
+            if w >= 18:
+                out.append(f'<text x="{x + w / 2:.1f}" y="{y + 15}" font-size="11" fill="#fff" '
+                           f'text-anchor="middle">{n}</text>')
+            x += w
+        out.append(f'<text x="{bar_x + bar_w + 12}" y="{y + 15}" font-size="13" fill="{SVG_MUTED}">'
+                   f'{round(100 * score(group))}%</text>')
+    y = top + row_h * len(groups) + 14
+    x = 16
+    for k, (_, name, _) in enumerate(STAGES):
+        out.append(f'<rect x="{x}" y="{y}" width="12" height="12" fill="{STAGE_COLOURS[k]}"/>')
+        out.append(f'<text x="{x + 17}" y="{y + 10}" font-size="12" fill="{SVG_MUTED}">{name}</text>')
+        x += 30 + 7 * len(name)
+    out.append(f'<text x="{width - 16}" y="{y + 10}" font-size="11" fill="{SVG_MUTED}" '
+               f'text-anchor="end">% = average stage</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def main():
-    text = render(*load())
+    rows, versions = load()
+    outputs = [(OUT, render(rows, versions)), (OUT_SVG, render_svg(rows))]
     if "--check" in sys.argv:
-        with open(OUT, encoding="utf-8") as f:
-            if f.read() != text:
-                sys.exit("TRACKER.md is out of date: run python3 tools/tracker.py")
+        for path, text in outputs:
+            old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+            if old != text:
+                sys.exit(f"{os.path.relpath(path, ROOT)} is out of date: run python3 tools/tracker.py")
         return
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
-    print(f"Wrote TRACKER.md ({len(text.splitlines())} lines)")
+    for path, text in outputs:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        print(f"Wrote {os.path.relpath(path, ROOT)} ({len(text.splitlines())} lines)")
 
 
 if __name__ == "__main__":

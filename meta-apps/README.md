@@ -3,9 +3,12 @@
 One folder per Meta system app from the Quest 1 (build
 `user-49845030443200410`): `NOTES.md` (what we found: hidden panels, feature
 flags, how to reach them) and `decompiled/` (jadx output: Java sources,
-manifest, XML/JSON resources). Images and native libraries are left out.
+manifest, XML/JSON resources). Images and library files are left out; a few
+apps also have `native/` (Ghidra C output).
 
-This repository is private; the decompiled code is Meta's and stays private.
+This repository is public (isaac's choice, 2026-12-13). The decompiled code is
+still Meta's; APKs and native library files are never committed. Native
+system and vendor libraries are in [../meta-native/](../meta-native/README.md).
 
 | App | Path on the headset | Status | Notes |
 | --- | --- | --- | --- |

@@ -30,15 +30,15 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 
 | Layer | Components | Decompiled | Mapped | Specced | Replaced | Score |
 | --- | --: | --- | --- | --- | --- | --: |
-| [Shell and UI](#shell-and-ui) | 13 | `█████░░░░░░░░░░░░░░░` 3/13 | `█████░░░░░░░░░░░░░░░` 3/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 17% |
-| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `███░░░░░░░░░░░░░░░░░` 3/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 10% |
+| [Shell and UI](#shell-and-ui) | 13 | `█████░░░░░░░░░░░░░░░` 3/13 | `█████░░░░░░░░░░░░░░░` 3/13 | `███░░░░░░░░░░░░░░░░░` 2/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 18% |
+| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `███░░░░░░░░░░░░░░░░░` 3/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `█░░░░░░░░░░░░░░░░░░░` 1/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 11% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `███░░░░░░░░░░░░░░░░░` 4/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 8% |
 | [Telemetry](#telemetry) | 9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 7% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `█████████████░░░░░░░` 6/9 | `█████████████░░░░░░░` 6/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 37% |
 | [Native daemons](#native-daemons) | 13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `██░░░░░░░░░░░░░░░░░░` 1/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 15% |
 | [Vendor HALs](#vendor-hals) | 12 | `████████████░░░░░░░░` 7/12 | `████████████░░░░░░░░` 7/12 | `█████░░░░░░░░░░░░░░░` 3/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 38% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 23% |
-| **All** | 105 | `█████░░░░░░░░░░░░░░░` 26/105 | `█████░░░░░░░░░░░░░░░` 25/105 | `█░░░░░░░░░░░░░░░░░░░` 5/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 17% |
+| **All** | 105 | `█████░░░░░░░░░░░░░░░` 26/105 | `█████░░░░░░░░░░░░░░░` 25/105 | `█░░░░░░░░░░░░░░░░░░░` 7/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 17% |
 
 Rows whose notes were read from another version: **0**
 
@@ -53,8 +53,8 @@ Components by stage:
 - Listed: 56
 - Surveyed: 23
 - Decompiled: 1
-- Mapped: 20
-- Specced: 4
+- Mapped: 18
+- Specced: 6
 - Replaced: 0
 - Verified: 1
 
@@ -100,8 +100,8 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemux` | /system/priv-app/SystemUX | 50.0.0.198.257 (455910822) | Specced | replace | App, Patch | Quest Shell 0.8 (Library, dock pins and recents, quick settings, Settings batches 1-2); built, not yet verified on the headset | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS) |
-| `com.oculus.vrshell` | /system/priv-app/VrShell | 50.0.0.198.257 (455911078) | Mapped | replace | Patch, Lineage | Quest Shell as a window today; QE dock-button hook (spec 04); a real dock needs a libshell.so patch | [com.oculus.vrshell/NOTES.md](meta-apps/com.oculus.vrshell/NOTES.md)<br>[meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)<br>[open-shell-spec.md](research/shell/open-shell-spec.md) | The 3D home; logic in native libshell.so. Is Android's home |
+| `com.oculus.systemux` | /system/priv-app/SystemUX | 50.0.0.198.257 (455910822) | Specced | replace | App, Patch | Betta (github.com/Bubbagum88/betta-quest, was Quest Shell), v0.38 alpha builds; takes the SystemUX slot as a priv-app module; not yet verified on the headset as the full replacement | [com.oculus.systemux/NOTES.md](meta-apps/com.oculus.systemux/NOTES.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[specs/README.md](research/shell/specs/README.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Settings, Quick settings, the dock's panel and ~20 other panels. 61 of 65 Settings sections log every change. Never disable (crashes without OCMS); shell spec coverage 14.5 of 15 panels (research/shell/coverage.md) |
+| `com.oculus.vrshell` | /system/priv-app/VrShell | 50.0.0.198.257 (455911078) | Specced | replace | Patch, Lineage | Betta, replacing it job by job; a real dock needs a libshell.so patch | [com.oculus.vrshell/NOTES.md](meta-apps/com.oculus.vrshell/NOTES.md)<br>[meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)<br>[open-shell-spec.md](research/shell/open-shell-spec.md)<br>[coverage.md](research/shell/coverage.md)<br>[specs/README.md](research/shell/specs/README.md) | The 3D home; logic in native libshell.so. Is Android's home; shell spec coverage 14 of 15 jobs (research/shell/coverage.md) |
 | `com.oculus.vrshell.home` | /system/app/VrHome | 50.0.0.198.257 (455911008) | Listed | keep | Root | Custom homes are standalone APKs; Quest1HomeManager switches them | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Name only |
 | `com.oculus.vrshell.desktop` | /system/priv-app/ReprojectedAndroidPanelApp | 20.0.0.199.453 (455911085) | Surveyed | keep | Lineage | Our own 2D display path on LineageOS | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Puts 2D apps on virtual displays as panels; Quest Shell needs it on stock |
 | `com.oculus.shellenv` | /system/priv-app/ShellEnv | 50.0.0.198.257 (455910949) | Surveyed | keep | Root, Lineage | Environment pick through Quest1HomeManager | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[meta-apps/README.md](meta-apps/README.md) | Pulled, not decompiled |
@@ -119,7 +119,7 @@ Meta code.
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Mapped | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | The VR runtime: compositor, VrApi, tracking host. Compositor display path mapped 2026-12-14: front-buffer EGL surface, distortion model, CAC and mura flags |
-| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Mapped | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[guardian-boundary.md](research/meta-os/specs/guardian-boundary.md) | Decompiled 2026-12-13 (jadx + Ghidra); setup confirm flow in spec 45 |
+| `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Specced | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[guardian-boundary.md](research/meta-os/specs/guardian-boundary.md) | Decompiled 2026-12-13 (jadx + Ghidra, native libguardian.so in full); setup confirm flow in spec 45; boundary storage and drawing in research/meta-os/specs/guardian-boundary.md |
 | `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Listed | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) |  |
 | `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Surveyed | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Passthrough |
 | `com.oculus.os.chargecontrol` | /system/priv-app/ChargeControl | 10 (29) | Listed | undecided | Root | Power page in Quest Settings (charging LED already ours via questled) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[replacement-roadmap.md](research/shell/replacement-roadmap.md) | Next decompile candidate |
