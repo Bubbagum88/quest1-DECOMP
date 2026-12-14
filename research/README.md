@@ -17,6 +17,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | [meta-framework-map.md](meta-os/meta-framework-map.md) | What Meta changed in Android's framework; VR vs 2D apps; how a 2D app gets a panel | 2026-11-20, updated 11-30 |
 | [system-apps-inventory.md](meta-os/system-apps-inventory.md) | All 61 Meta packages: what each does, Settings pages and their data, telemetry, dependencies, how replaceable | 2026-11-30 |
 | [lineageos-meta-vr-stack.md](meta-os/lineageos-meta-vr-stack.md) | Meta's HALs, daemons and privileged apps, and open replacements, for LineageOS | 2026-11-20 |
+| [lineage-decomp-coverage.md](meta-os/lineage-decomp-coverage.md) | What LineageOS needs from Meta (display, SyncBoss, cameras, Guardian, audio/thermal/power), how readable each binary is, display path deep pass (hardware CAC, mura, front buffer) | 2026-12-14 |
 
 ## tracking/
 
