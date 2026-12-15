@@ -1,5 +1,7 @@
 # 35: The runtime's side of the Oculus button, start_shell and start_aui
 
+Source: VrDriver `com.oculus.systemdriver` 455911129 (50.0.0.198.257), `libvrruntimeservice.so`; firmware `user-49845030443200410` (v50). That the library is in VrDriver comes from `research/meta-os/map/system-apps.md` and `research/meta-os/specs/interfaces/vrdriver-runtime.md`, not from re-reading the library. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-01. Read from `libvrruntimeservice.so` (the VR runtime
 service, arm64, firmware v50) in Ghidra — the functions reached from the
 strings `start_shell`, `start_aui`, `ovrSystemUtils::StartShell`,

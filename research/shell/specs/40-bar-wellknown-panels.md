@@ -1,5 +1,7 @@
 # 40: The bar and the well-known panels — the dock VrShell composes
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libshell.so`; firmware `user-49845030443200410` (v50), as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libshell.so` (VrShell, 32-bit ARM) in Ghidra:
 the well-known-panel service table (one function maps panel types to service
 class names), the `WellKnownPanelType` strings, the dock-composition asserts
