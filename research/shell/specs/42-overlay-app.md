@@ -1,5 +1,7 @@
 # 42: The over-game overlay — a second shell app that draws over a running app
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libshell.so`; firmware `user-49845030443200410` (v50), as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libshell.so` (VrShell, 32-bit ARM) in Ghidra:
 the `ShellOverlayApp` class and its frame loop, the `OverlayFlowController` and
 the `Overlay*Flow` classes (`Src/FlowControl/*.cpp`), the

@@ -2,11 +2,3 @@
 05-settings-batch1.md
 09-telemetry-page.md
 10-telemetry-switches.md
-35-runtime-system-button-start-shell.md
-40-bar-wellknown-panels.md
-41-environment-scene-loading.md
-42-overlay-app.md
-43-vrdesktop-2d-app-windows.md
-44-native-routing-system-dialogs.md
-48-environment-scene-format.md
-50-home-store-and-home-manager.md

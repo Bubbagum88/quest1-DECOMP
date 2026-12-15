@@ -1,5 +1,7 @@
 # 50: The home store — how Meta lists, buys, installs and applies homes, and what replaces each part
 
+Source: SystemUX `com.oculus.systemux` 455910822, Horizon `com.oculus.horizon` 455911393 and OCMS `com.oculus.ocms` 455911499 (all 50.0.0.198.257); firmware `user-49845030443200410` (v50), the Java decompile in `meta-apps/`, as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-15. Firmware `user-49845030443200410` (v50). Read from the
 decompiled SystemUX and Horizon/OCMS Java in this repository (`meta-apps/`):
 

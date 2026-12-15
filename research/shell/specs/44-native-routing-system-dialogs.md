@@ -1,5 +1,7 @@
 # 44: Native routing and system dialogs — how a broadcast becomes a destination
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libshell.so`; firmware `user-49845030443200410` (v50), as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libshell.so` (VrShell, 32-bit ARM) in Ghidra:
 the `NavigationRouter` strings and `Common/Navigation/cpp/
 NavigationRouterJNI.cpp`, the `ShellControl::BroadcastIntent::{Launch,Dialog,
