@@ -1,5 +1,7 @@
 # 33: What the runtime and the framework expect of the home, the overlay and 2D windows
 
+Source: VrDriver `com.oculus.systemdriver` 455911129 (50.0.0.198.257), firmware `user-49845030443200410` (v50): its Java and the strings of `libvrruntimeservice.so` and `libvrapiimpl.so`; plus the framework jars pulled from the headset. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-01 for the VrShell rewrite thread's two questions: what makes
 the runtime treat an app as the home or the overlay, and what the framework's
 `VrDesktopManager` / `IContainer` are. Read from VrDriver (`VrDriver.apk`

@@ -1,5 +1,7 @@
 # 37: How a panel becomes pixels in space — layers, the panel SDK, and VrShell's quad renderer
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libshell.so`, and the Panel App SDK `libpanelappsdk.so` as the panel apps link it (which app's copy was read is not recorded); firmware `user-49845030443200410` (v50). The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libpanelappsdk.so` (the Panel App SDK, every
 panel app links it, 32-bit) and `libshell.so` (VrShell) — the Panel App
 SDK's `AndroidPanelApp` frame loop and its `layer*` commands, the micro_ui
