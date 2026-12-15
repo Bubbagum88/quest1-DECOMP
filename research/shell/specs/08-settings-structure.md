@@ -1,5 +1,7 @@
 # 08: Quest Settings, the structure
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50), read from `meta-apps/com.oculus.systemux/decompiled`. Re-read 2026-12-15: search matches the query in the title, then the subtitle, case-insensitively (`SettingsSearchHelper`) and shows popular searches when empty. The tile list and the logging of searches were not re-checked. Not tried on a headset.
+
 Written 2026-12-01. This spec covers the frame that every settings section
 sits in: home screen, pages, search, links into a page, and what happens
 when something a section needs is missing. The sections themselves are in
