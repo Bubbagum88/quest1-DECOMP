@@ -1,5 +1,7 @@
 # 38: How the keyboard is drawn — a native panel app that renders nothing itself
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libvrshellkeyboardv2.so`, imports checked against `libpanelappsdk.so` and `libshell.so`; firmware `user-49845030443200410` (v50). The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libvrshellkeyboardv2.so`
 (`com.oculus.panelapp.keyboardv2.KeyboardPanelApp`, the keyboard's native
 library) in Ghidra, with its imports checked against `libpanelappsdk.so` and

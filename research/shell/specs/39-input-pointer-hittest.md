@@ -1,5 +1,7 @@
 # 39: Input — how a pointer becomes a click on a panel
 
+Source: VrShell `com.oculus.vrshell` 455911078 (50.0.0.198.257), `libshell.so`; firmware `user-49845030443200410` (v50). The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-04. Read from `libshell.so` (VrShell, 32-bit ARM) in Ghidra:
 the functions and C++ source paths reached from the `Src/Input/` strings
 (`InputManager.cpp`, `ControllerPointer.cpp`, `Shaka/HitTestableAdapter.cpp`,
