@@ -1,5 +1,7 @@
 # 04: The dock's Library button opens Quest Shell (QuestEnhancer hook)
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50), as read 2026-11-30 from `meta-apps/com.oculus.systemux/decompiled` (stated below). Not tried on a headset.
+
 Read 2026-11-30 from `meta-apps/com.oculus.systemux/decompiled`. Nothing
 tried on a headset. Unlike specs 01-03 this one describes a **hook** in
 Meta's bar, so it names Meta's classes. QuestEnhancer already hooks SystemUX

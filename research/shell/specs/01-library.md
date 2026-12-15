@@ -1,5 +1,7 @@
 # 01: Library v2 (sort, filter, search, details)
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50), read from `meta-apps/com.oculus.systemux/decompiled`. Re-read 2026-12-15: the twelve filters match `LibraryFilter`; the four sorts match `LibrarySorter`, but stock lists least-recent-first as unused (`UNUSED_SORTS`), so stock does not offer it. Not tried on a headset.
+
 ## Purpose
 
 Find and open any installed app quickly, and see the basics about it.
