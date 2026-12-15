@@ -1,5 +1,7 @@
 # 36: ShellEnv is a render server; VrShell hands it panels over `shellenvipc`
 
+Source: ShellEnv `com.oculus.shellenv` 455910949 (50.0.0.198.257), `libshellenv.so`, cross-checked against VrShell `com.oculus.vrshell` 455911078 `libshell.so`; firmware `user-49845030443200410` (v50), as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-01. Read from `libshellenv.so` (ShellEnv, arm64, firmware
 v50) in Ghidra — the functions reached from `shellenvipc-{}`,
 `ShellEnv IPC: InitServerInternal`, `setup`, `createSwapChain`, `setAnchors`,
