@@ -1,0 +1,15 @@
+name: Spec check
+
+on:
+  pull_request:
+    paths:
+      - research/shell/specs/**
+      - tools/check_specs.py
+      - tools/check_specs_known.txt
+
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_specs.py
