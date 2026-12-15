@@ -1,4 +1,4 @@
-# 51: The 2D display resolver: the wire contract between the framework and a shell
+# 55: The 2D display resolver: the wire contract between the framework and a shell
 
 Source: framework jar `oculus-system-services` and platform jar
 `com.oculus.os.platform` pulled from firmware `user-49845030443200410` (v50),
