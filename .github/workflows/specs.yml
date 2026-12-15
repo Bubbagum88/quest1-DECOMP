@@ -6,6 +6,8 @@ on:
       - research/shell/specs/**
       - tools/check_specs.py
       - tools/check_specs_known.txt
+      - research/shell/coverage.md
+      - tools/check_coverage.py
 
 jobs:
   specs:
@@ -13,3 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_specs.py
+      - run: python3 tools/check_coverage.py
