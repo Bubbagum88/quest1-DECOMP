@@ -1,5 +1,7 @@
 # 07: Customizable dock and dock layouts
 
+Source: none. No Meta app was read; this is our own design (firmware `user-49845030443200410`, v50). Not tried on a headset.
+
 Written 2026-11-30. The maintainer asked (2026-11-30) for customizable docks and
 different dock layouts. Meta's dock has no layout options, so this is our
 own design, not a copy of Meta's behaviour. Nothing was tried on a headset.

@@ -1,5 +1,7 @@
 # 06: Settings, batch 2 (root)
 
+Source: none. No Meta app was read; these are QuestEnhancer's own features (firmware `user-49845030443200410`, v50). Not tried on a headset.
+
 Written 2026-11-30. These settings are QuestEnhancer's own features, so
 nothing here comes from Meta's code. The maintainer chose (2026-11-30) to let Quest
 Shell use root for them, and to bring over only the QuestEnhancer tweaks

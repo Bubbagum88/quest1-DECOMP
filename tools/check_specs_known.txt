@@ -1,8 +1,5 @@
 03-quick-settings.md
 05-settings-batch1.md
-06-settings-root.md
-07-dock-layouts.md
-08-settings-structure.md
 09-telemetry-page.md
 10-telemetry-switches.md
 17-panel-wire-protocol.md
