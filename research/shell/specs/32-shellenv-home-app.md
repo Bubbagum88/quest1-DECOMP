@@ -1,5 +1,7 @@
 # 32: ShellEnv, the home app
 
+Source: ShellEnv `com.oculus.shellenv` 455910949 (50.0.0.198.257), firmware `user-49845030443200410` (v50), as the text below says. The versionCode is the one in `tracker/versions.csv` for the app named here; it was not re-read from the APK.
+
 Written 2026-12-01. Read from ShellEnv (`com.oculus.shellenv`, the APK in
 the maintainer's `research/meta-settings/`, firmware v50): its manifest, its Java
 side (about 250 classes, mostly Meta libraries; ShellEnv's own code is the

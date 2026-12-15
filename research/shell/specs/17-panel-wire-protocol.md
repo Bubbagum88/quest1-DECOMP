@@ -1,5 +1,7 @@
 # Spec 17: panel socket wire protocol
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50): its `libpanelappsdk.so`, as the text below says. The versionCode is the one in `tracker/versions.csv` for the app named here; it was not re-read from the library.
+
 Builds on [spec 11](11-panel-hosting.md) (how VrShell binds a panel and hands
 it the socket descriptor in message 2). Spec 11 lists the command *words* seen
 from SystemUX's Java but calls the wire format "not read". This spec reads it:

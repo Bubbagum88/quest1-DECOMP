@@ -2,11 +2,8 @@
 05-settings-batch1.md
 09-telemetry-page.md
 10-telemetry-switches.md
-17-panel-wire-protocol.md
-32-shellenv-home-app.md
 33-runtime-home-overlay-vrdesktop.md
 35-runtime-system-button-start-shell.md
-36-shellenv-render-server.md
 37-panel-rendering.md
 38-keyboard-rendering.md
 39-input-pointer-hittest.md
