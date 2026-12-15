@@ -1,7 +1,4 @@
-01-library.md
-02-dock-recents.md
 03-quick-settings.md
-04-dock-library-button.md
 05-settings-batch1.md
 06-settings-root.md
 07-dock-layouts.md

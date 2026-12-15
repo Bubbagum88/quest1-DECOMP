@@ -1,5 +1,7 @@
 # 02: Dock recents
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50), read from `meta-apps/com.oculus.systemux/decompiled`. Re-read 2026-12-15: 3 recent slots (4 in the newer layout) and 10 saved entries match `DynamicAppsViewModel`. The remaining behaviour was not re-checked. Not tried on a headset.
+
 ## Purpose
 
 Reopen recently used apps from the dock without opening the Library.
