@@ -1,5 +1,7 @@
 # 05: Settings, batch 1 (no root)
 
+Source: none. These are plain-Android settings and the spec says no Meta code was used; its stock-behaviour notes come from specs 03 and the VrShell notes (`meta-apps/com.oculus.vrshell/NOTES.md`). Firmware `user-49845030443200410` (v50). Not tried on a headset.
+
 Written 2026-11-30. These are plain-Android settings, so nothing here comes
 from Meta's code. The stock-behaviour notes come from spec 03 and
 `meta-apps/com.oculus.vrshell/NOTES.md`. Nothing was tried on a headset.

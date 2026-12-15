@@ -1,7 +1,3 @@
-03-quick-settings.md
-05-settings-batch1.md
-09-telemetry-page.md
-10-telemetry-switches.md
 35-runtime-system-button-start-shell.md
 40-bar-wellknown-panels.md
 41-environment-scene-loading.md

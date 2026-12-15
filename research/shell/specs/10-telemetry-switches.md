@@ -1,5 +1,7 @@
 # 10: Telemetry switches (Meta's own, through root)
 
+Source: none (no app was decompiled for this spec). It rests on `research/privacy/telemetry-map.md` and a read-only check of the `oculuspreferences` tool on the maintainer's headset, firmware `user-49845030443200410` (v50). Setting a value was not tried.
+
 Written 2026-12-01. Adds switches to the Telemetry page (spec 09) for the
 telemetry settings Meta already has. Sources:
 [../../privacy/telemetry-map.md](../../privacy/telemetry-map.md) and a

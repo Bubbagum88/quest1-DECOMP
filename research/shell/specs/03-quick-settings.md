@@ -1,5 +1,7 @@
 # 03: Quick settings (plain-Android parts)
 
+Source: SystemUX `com.oculus.systemux` 455910822 (50.0.0.198.257), firmware `user-49845030443200410` (v50), read from `meta-apps/com.oculus.systemux/decompiled`. Re-read 2026-12-15 (names only): the quick-settings panel has bug report, captions, display mode switch, mic mute, night shift, passthrough and reset view. Not re-checked: volume, the brightness step count, Wi-Fi, Link/Air Link, do not disturb, the assistant, hand and face/eye tracking, guardian, casting, battery. Not tried on a headset.
+
 ## Purpose
 
 The most used switches and sliders in one place.

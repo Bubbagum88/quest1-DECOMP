@@ -1,5 +1,7 @@
 # 09: Quest Settings, Telemetry page (read only)
 
+Source: none (no app was decompiled for this spec). It rests on our own research docs, `research/privacy/telemetry-map.md` and `research/meta-os/system-apps-inventory.md`, which carry their own app versions. Firmware `user-49845030443200410` (v50). Not tried on a headset.
+
 Written 2026-12-01. The Telemetry page of Quest Settings (spec 08) shows
 what of Meta's telemetry is on this headset and what state it is in. This
 first version only shows. Turning things off comes later, as its own spec,
