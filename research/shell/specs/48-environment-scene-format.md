@@ -1,5 +1,7 @@
 # 48: The home environment file — what is inside `scene.zip`
 
+Source: Dome environment `com.oculus.environment.prod.dome` (versionCode 3), ShellEnv `com.oculus.shellenv` 455910949 (`libshellenv.so`, strings only) and VrShell `com.oculus.vrshell` 455911078 (`libshell.so`); firmware `user-49845030443200410` (v50), as the text below says. The versionCodes are the ones in `tracker/versions.csv` for the apps named here; they were not re-read from the libraries.
+
 Written 2026-12-14. Firmware `user-49845030443200410` (v50). Read from:
 
 - the stock **Dome** environment, `com.oculus.environment.prod.dome`
