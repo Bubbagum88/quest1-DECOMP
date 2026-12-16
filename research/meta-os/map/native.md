@@ -71,8 +71,8 @@ measurement, an AUI4A advertisement, and a Wi-Fi telemetry thread
 (`persist.ovr.xrs.disable_wifi_tel` turns it off). Keep.
 
 **vr_bootanimation**. Boot animation in VR: plays `/system/etc/startup.wav`
-(`persist.sys.bootanim.play_sound`), draws a splash and a loading animation through
-VrApi, exits on `sys.boot_completed`. Mostly a statically linked image library
+(`persist.sys.bootanim.play_sound`), draws a splash and a loading animation (straight to SurfaceFlinger with GLES, not VrApi, and with mura correction; see specs/interfaces/vr-bootanimation.md),
+exits once `service.bootanim.exit` is set. Mostly a statically linked image library
 (10,024 functions). Replace (we already change boot logos).
 
 **cdxserver** + **libcdxservice.so**. Shared-memory data exchange between
