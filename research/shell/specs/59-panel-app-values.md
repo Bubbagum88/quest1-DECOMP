@@ -1,4 +1,4 @@
-# 58: Panel-app values: which theme v50 uses on a Quest 1, and the numbers for Settings, notifications, toasts, sharing, dialogs and the keyboard
+# 59: Panel-app values: which theme v50 uses on a Quest 1, and the numbers for Settings, notifications, toasts, sharing, dialogs and the keyboard
 
 Source: firmware `user-49845030443200410` (v50). SystemUX `com.oculus.systemux`
 455910822 and VrShell `com.oculus.vrshell` 455911078 (codes from
@@ -22,9 +22,12 @@ Numbers are dp (sp for text), and go through spec 47's layout scale to become
 panel pixels. Colours are ARGB hex. No Meta art, strings or class names;
 element names are ours.
 
-This complements Betta's `docs/STYLE-VALUES.md` (lineage PR 170), which listed
-both size sets and recommended starting from the older one. **Section 1
-changes that recommendation.**
+This complements Betta's `docs/STYLE-VALUES.md` (lineage PR 170) and spec 58
+(the shell's look in numbers, quest1-DECOMP PR 92), which list both size sets
+and the older set's colour ramps. Both recommend starting from the older set
+because the flag's value was unknown; **section 1 settles it from headset
+logs: the newer set.** The older-set numbers in spec 58 stay correct as the
+older set; this spec adds the newer set's colours and sizes.
 
 ## 1. Which theme a stock Quest 1 on v50 uses (seen on a headset)
 
