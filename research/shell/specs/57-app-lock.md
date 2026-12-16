@@ -1,4 +1,4 @@
-# 52: App lock (lock an app behind the device lock)
+# 57: App lock (lock an app behind the device lock)
 
 Read 2026-12-16 from `meta-apps/com.oculus.systemux` (SystemUX 455910822,
 firmware `user-49845030443200410`, v50): the Library panel's lock code and
