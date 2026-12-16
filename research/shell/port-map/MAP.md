@@ -35,7 +35,7 @@ Status compares Betta's code with the decomp. **None of it was seen on a headset
   - `Common/Uri/cpp/`: 1 function: `0048280c` (part005.c)
 - **Values:** Boot config JSON: light mode from the Android UI mode, design-system 2 from device config `oculus_systemshell:oculus_ocui_enable_qds_2` (forced on only for Quest Pro); panels receive `_oc_shell_feature_sets` (comma list, e.g. `systemThemeSetting-v2` only when design-system 2 is on) and `_oc_shell_pixel_density`, `_oc_shell_render_scale` (spec 58 section 1)
 - **Betta (lineage):** [app:HomeActivity.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/app/src/main/java/io/github/bubbagum88/questshell/HomeActivity.java); [xr-home:home.c](https://github.com/Bubbagum88/betta-quest/blob/lineage/xr-home/src/main/cpp/home.c); [xr-home:HomeRenderer.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/xr-home/src/main/java/io/github/bubbagum88/betta/home/HomeRenderer.java)
-- **Gaps:** Betta passes no feature list or density to its panels; it fixes 160 dpi and its own sizes. Which size set a v50 Quest 1 uses is decided by a server flag: read VrShell's log line at start (spec 58 headset check)
+- **Gaps:** Betta passes no feature list or density to its panels; it fixes 160 dpi and its own sizes. Size set is a server flag; the maintainer's Quest 1 logs show the newer dark set on every boot (spec 59)
 
 ### S02. Home environment app (ShellEnv): HOME activity, render server, connection to VrShell  (differs)
 
@@ -337,14 +337,14 @@ Status compares Betta's code with the decomp. **None of it was seen on a headset
 
 ### S21. Shell look: sizes, colours, type, motion; the two size sets  (partial)
 
-- **Specs:** [58](../specs/58-shell-look-values.md)
+- **Specs:** [58](../specs/58-shell-look-values.md), [59](../specs/59-panel-app-values.md)
 - **Java (decomp):** [systemux:ocui (69 files)](../../../meta-apps/com.oculus.systemux/decompiled/sources/com/oculus/ocui); [systemux:/resources/res/values (0 files)](../../../meta-apps/com.oculus.systemux/decompiled/resources/res/values)
 - **Native (`libshell.so`):**
   - `VrShell/Src/Graphics/BorderRadiusType.cpp`: 1 function: `003651a8` (part003.c)
 - **Values:** Spec 58: old set vs design-system 2, chosen per boot by device config; gray/blue ramps; H1 36 to body 2 11 sp; fast 100/200 ms, hover 100/70 ms
 - **Betta (lineage):** [core:Theme.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/core/src/main/java/io/github/bubbagum88/questshell/core/Theme.java); [core:Themes.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/core/src/main/java/io/github/bubbagum88/questshell/core/Themes.java); [core:ThemeApply.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/core/src/main/java/io/github/bubbagum88/questshell/core/ThemeApply.java); [core:StackedLayout.java](https://github.com/Bubbagum88/betta-quest/blob/lineage/core/src/main/java/io/github/bubbagum88/questshell/core/StackedLayout.java)
 - **Betta PRs:** [160](https://github.com/Bubbagum88/betta-quest/pull/160), [170](https://github.com/Bubbagum88/betta-quest/pull/170), [183](https://github.com/Bubbagum88/betta-quest/pull/183)
-- **Gaps:** Betta Dark carries the colour roles (PR 183, default on Lineage). Type sizes and motion not applied; which size set the headset runs is unconfirmed
+- **Gaps:** Betta Dark carries the colour roles (PR 183, default on Lineage). Betta Dark uses the older grey set but the headset runs the newer dark set (spec 59); type sizes and motion not applied
 
 ### S22. Tooltips, highlight and loading views drawn by the shell  (partial)
 

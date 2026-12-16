@@ -54,11 +54,12 @@ Most elements have two sizes: an older set and a newer design-system set
   flag checks in `FUN_00215948`; the two theme flags are bytes of the boot
   configuration read by `FUN_0037a5b8` and `FUN_0037be00`.)
 - **On a Quest 1 the flag comes from Meta's servers** (device config pushed
-  by Horizon). Its default when nothing was pushed was not read. A headset
-  that never received it, or blocks updates, most likely runs the older set;
-  spec 51's tile and bar numbers and the Library tile layout also use the
-  older names. **Start from the older set** and confirm with the headset
-  check below.
+  by Horizon). **The maintainer's Quest 1 runs the newer set, dark:** all 17
+  stock boots in the saved headset logs logged the dark design-system-2
+  theme (spec 59 section 1). So the stock look to copy is the newer set;
+  spec 59 has its colour roles and size changes. The older-set numbers on
+  this page stay as reference (spec 51's bar numbers and the Library tile
+  layout use the older names).
 - There are **no density-specific size tables**: the per-density folders hold
   only drawables, so these dp values are the same on every screen. (Read.)
 
@@ -183,15 +184,13 @@ None.
 
 - Betta keeps body text at 14 sp (not 11 sp) in dialogs until the panel
   density is compared on a headset (betta-quest PR 172).
-- Betta has no server flag: the size set is a theme choice, older set by
-  default.
+- Betta has no server flag: the size set is a theme choice. Betta Dark
+  (PR 183) uses the older grey set; spec 59 says it should move to the newer set.
 
 ## Headset checks
 
-1. With stock VrShell, at start: `.\adb logcat -d | Select-String "Theme"`
-   from the platform-tools folder; VrShell's boot configuration logs one of
-   four theme lines (design system 2 or the older one, light or dark).
-   That settles section 1 for that headset.
+1. Size set: settled by headset logs (spec 59 section 1, newer dark set).
+   For another headset, the logcat command there.
 2. A screenshot of a window with its control bar settles 48 dp versus 40 px
    (section 4).
 3. A screenshot of a system dialog next to Betta's settles 11 vs 14 sp body

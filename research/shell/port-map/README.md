@@ -74,7 +74,7 @@ the spec that holds the detail.
 2. ShellEnv binds VrShell's home service and sends three messages (spec 34).
 3. VrShell builds its boot configuration: device name, version, automation
    flag, the theme (design-system version and light or dark, spec 58
-   section 1) and Meta's device-config flags (S01).
+   section 1; the maintainer's Quest 1 boots the newer dark set, spec 59) and Meta's device-config flags (S01).
 4. VrShell starts the well-known panels (bar, Library, control bar and the
    others, spec 40) as panel services or activities (spec 11), passing launch
    parameters: feature list, pixel density, render scale, panel and session
@@ -147,8 +147,8 @@ events yet (S07).
 Copy before improving (the maintainer, 2026-12-16), one headset-checked
 visual change at a time (Betta freeze, 2026-12-16):
 
-1. Settle spec 58's open checks on a headset (size set, control bar height):
-   they decide many numbers below.
+1. Move Betta's look to the newer dark set the headset runs (spec 59), and
+   settle the control bar height (spec 58 section 4) on a headset.
 2. S08 bar: compare Betta's bar to spec 51 line by line; toasts onto the bar
    (S09); running dot and focus highlight (S17).
 3. S10 Library tiles at 170 × 96 dp; S11 the 210 dp context menu.
@@ -160,7 +160,6 @@ visual change at a time (Betta freeze, 2026-12-16):
 
 ## Open questions only a headset answers
 
-- Which size set the headset runs (spec 58 headset check 1).
 - Control bar 48 dp layout versus the 40 px layer (spec 58 section 4).
 - Panel distance and `ro.ovr.displaydensity` (spec 47).
 - The side-by-side gap: it is a dp value from the desktop's settings object;
