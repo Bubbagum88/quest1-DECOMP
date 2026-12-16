@@ -18,8 +18,9 @@ symbols where a file has them ([tools/mdi_symbols.py](../../../tools/mdi_symbols
 monado-quest1 read at main `9aad267`.
 
 **Not read**: the compositor's timewarp/distortion code paths themselves (the
-runtime `.so` files ship without MiniDebugInfo, so most of their 30k+
-functions are unnamed), the GLSL shader text, `libossdk.oculus.so` beyond the
+runtime `.so` files ship without MiniDebugInfo, so only exported
+functions have names: about 2,700 of the 7,506 Ghidra finds in
+`libvrruntimeservice.so`), the GLSL shader text, `libossdk.oculus.so` beyond the
 subset already in [meta-native/](../../../meta-native/), `mrsystemservice`'s
 playspace scan, the Hexagon DSP code. Nothing here was traced on a headset
 unless a line says "seen on the headset" (those come from the Lineage

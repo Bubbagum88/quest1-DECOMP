@@ -86,7 +86,9 @@ are in declaration order with byte offsets where the member list gave them.
 | `SendSwitchToHandsNotif` | — | bool |
 | `SystemButtonEventRequest` | (not recovered) | bool |
 
-Also present as server methods (registration not in the part read):
+Also present as server methods, but no registration with a name string was
+found for them in the decompile (they may be wired through another path; not
+traced):
 `RegisterOverlayClientById`, `RegisterOverlayClientByProcessName` and their
 `UnRegister*` pair, `SetFocusedPackageName`, `SetForegroundPackageName`,
 `SetPrimaryPackageName`, `UpdatePrimaryClientId`, `UpdateGuardianClientId`,
@@ -105,6 +107,11 @@ Also present as server methods (registration not in the part read):
 | `UpdateSwapChainSamplerState` | `SwapChainId`, `MinFilter`, `MagFilter`, `WrapModeS`, `WrapModeT`, `BorderColor` (vec4), `MaxAnisotropy`, `SwizzleRed/Green/Blue/Alpha`, `MinLod`, `MaxLod`, `LodBias` | bool |
 | `UpdateAndroidSurfaceSwapChainDimensions` | `SwapChainId`, `Width`, `Height` | bool |
 | `GetBufferObjectInfo` | — | an FD, `BufferSize`, `AllocSize` |
+
+The three `Create*SwapChain` calls and `GetSharedMemoryFileDescriptor` (spaces table below)
+are server methods with these request/response types; like the list above,
+their registration name string was not found, so the names here are the
+method names, not confirmed wire names.
 
 The FB swapchain extensions (`XR_FB_swapchain_update_state*`,
 `XR_FB_android_surface_swapchain_create`) map onto the sampler-state and
