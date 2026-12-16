@@ -40,6 +40,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | --- | --- | --- |
 | [open-shell-spec.md](shell/open-shell-spec.md) | What Meta's shell calls, and a design for ours | 2026-11-29 |
 | [specs/](shell/specs/README.md) | Clean-room behaviour specs, one per feature; Quest Shell code is written from these alone | 2026-11-30 on |
+| [port-map/](shell/port-map/README.md) | SystemUX and VrShell feature by feature: decomp files, every `libshell.so` source file by address, values, call flows, the Betta file or PR that ports each, status and gaps (`tools/shell_port_map.py`) | 2026-12-16 |
 | [replacement-roadmap.md](shell/replacement-roadmap.md) | Order for replacing Meta's apps with Quest Shell; Quest Settings page by page; customization Meta never offered | 2026-11-30 |
 | [ui-layouts-survey.md](shell/ui-layouts-survey.md) | Newer Quest (Navigator), Pico, SteamVR, Lightning Launcher, QGO, ManageXR home UIs; what fits Quest 1 v50; a design for a layout switch | 2026-11-30 |
 
