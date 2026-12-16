@@ -77,7 +77,8 @@ exits once `service.bootanim.exit` is set. Mostly a statically linked image libr
 
 **cdxserver** + **libcdxservice.so**. Shared-memory data exchange between
 processes: sessions, categories with sources and sinks, dispatch threads
-(`oculus.internal.cdx.ICdxService`). Undecided: study who uses it first.
+(`oculus.internal.cdx.ICdxService`). Undecided: study who uses it first. (2026-12-16: no Java client among the decompiled apps; the platform
+library's CdxClientManager is never called. Native clients not checked.)
 
 **gpuprofserver** + **libgpuprofilingservice.so**. GPU profiling for developers
 (Snapdragon profiler library, render-stage and draw-call traces, realtime counters,
@@ -104,7 +105,7 @@ Replace with a stub that accepts and drops events.
 Performance and battery logging: collectors for battery, CPU residency, storage,
 thermal, threads, memory and swap, triggered by system events (boot, don/doff,
 power, screen, thermal throttle), config in `/system/etc/perfstream/device.cfg`,
-output to telemetry. `libexternalbattery` reads an external battery pack HAL
+output to telemetry. `libexternalbattery` reads an external battery pack HAL (`vendor.oculus.hardware.battery@1.0::IBattery`, the Molokini pack: isChargerPlugged, getBatteryLevel, getStatus; not the headset's own battery)
 (`vendor.oculus.hardware.battery@1.0`). Replace with a stub.
 
 ## Vendor HALs
