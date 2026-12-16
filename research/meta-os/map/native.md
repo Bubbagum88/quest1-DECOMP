@@ -59,7 +59,7 @@ replace together with the runtime.
 
 **settingsserver** + **libpreferencesservice.so**. Meta's settings store (the
 `oculuspreferences` command talks to it): `PreferencesService`, SQLite key-value
-stores per user under `/data/oculus/settings/` (`system.db`, user dbs), defaults
+stores under `/data/oculus/preferences/` (`system.db`, `user<N>.db`; the old store was `/data/oculus/settings/`, see specs/interfaces/settings-store-native.md), defaults
 from `persist.ovr.prefs_default.*`, per-key owner, scope and read/write
 permissions (`READ_SETTINGS`/`WRITE_SETTINGS`). Keys seen: `local_account_mode_enabled`,
 `managed_device`, `device_ent_id`, `telemetry_state`. Keep on stock; Lineage needs an
