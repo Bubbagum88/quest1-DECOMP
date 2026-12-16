@@ -1,0 +1,811 @@
+address	name	size	chunk	strings_referenced
+00123630	entry	12	part001.c	
+00123678	JNI_OnLoad	496	part001.c	arvr/projects/xrruntime/mobile/1stParty/OVR/Include/JniUtils.h | Creating temporary JNIEnv. This is a heavy operation and should be infrequent. To optimize, use JNI AttachCurrentThread on calling thread | com/oculus/vrapilayers/PerfAggregator | JNI exception before DeleteLocalRef! | JNI exception occurred calling DeleteLocalRef! | arvr/projects/xrruntime/mobile/VrApiLayers/Impl/PerfAggregator/Src/
+00123958	FUN_00123958	160	part001.c	arvr/projects/xrruntime/mobile/VrApiLayers/Impl/PerfAggregator/Src/PerfAggregator.cpp | VrApiLayer: PerfAggregator nativeStartLayer | vrapi_EnterVrMode | vrapi_LeaveVrMode | vrapi_SubmitFrame2
+001239f8	FUN_001239f8	600	part001.c	ERROR: out of memory allocating log message! | ERROR: failed to calculate log length!
+00123c50	FUN_00123c50	40	part001.c	
+00123c78	FUN_00123c78	36	part001.c	
+00123c9c	FUN_00123c9c	36	part001.c	
+00123cc0	FUN_00123cc0	348	part001.c	/proc/%d/task/%d/comm | arvr/projects/xrruntime/mobile/1stParty/OVR/Include/JniUtils.h | AttachCurrentThread returned %i
+00123e1c	FUN_00123e1c	204	part001.c	
+00123ee8	FUN_00123ee8	12	part001.c	
+00123ef4	_INIT_0	568	part001.c	keyboardLatency | handPoseLatency | pointerPoseLatency | trackedRemoteLatency | gfrLatency | Non-Bluetooth | Unknown connection mode
+0012412c	FUN_0012412c	68	part001.c	
+00124170	FUN_00124170	88	part001.c	
+001241c8	FUN_001241c8	364	part001.c	{"name":"vr_perf_stats" | average_frame_rate | average_prediction_milliseconds | ,"%s":{"sum":%d,"count":%d,"min":%d,"max":%d} | arvr/projects/xrruntime/mobile/VrApiLayers/Impl/PerfAggregator/Src/PerfMetrics.cpp | Tried to write %d bytes to metrics json array!
+00124334	FUN_00124334	548	part001.c	
+00124558	FUN_00124558	164	part001.c	
+001245fc	_INIT_1	568	part001.c	keyboardLatency | handPoseLatency | pointerPoseLatency | trackedRemoteLatency | gfrLatency | Non-Bluetooth | Unknown connection mode
+0012490c	FUN_0012490c	96	part001.c	
+001249c0	FUN_001249c0	16	part001.c	
+00124a00	FUN_00124a00	16	part001.c	
+00124a40	FUN_00124a40	16	part001.c	
+00124a5c	FUN_00124a5c	16	part001.c	
+00124c10	FUN_00124c10	16	part001.c	
+00124d88	FUN_00124d88	12	part001.c	
+00124d94	FUN_00124d94	12	part001.c	
+00124da0	FUN_00124da0	12	part001.c	
+00124dac	FUN_00124dac	7516	part001.c	arvr/projects/xrruntime/mobile/VrApiLayers/Src/VrApiLayers.cpp | Initializing VrApiLayer | OCULUS_ENTRYPOINT_OVERRIDE | vrapi_GetVersionString | arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | Can't find %s | vrapi_GetTimeInSeconds | vrapi_Initialize | vrapi_Shutdown | vrapi_GetSystemPropertyInt | vrapi_GetSystemPropertyFloat | vrapi_GetSystemPropertyFloatArray | vrapi_GetSystemPropertyIn
+00126b08	FUN_00126b08	92	part001.c	vrapi_GetVersionString | vrapi_GetTimeInSeconds
+00126b64	FUN_00126b64	164	part001.c	
+00126c08	FUN_00126c08	104	part001.c	vrapi_GetVersionString | vrapi_GetTimeInSeconds
+00126c70	FUN_00126c70	8	part001.c	
+00126c78	FUN_00126c78	12	part001.c	
+00126c84	FUN_00126c84	12	part001.c	
+00126c90	FUN_00126c90	12	part001.c	
+00126c9c	FUN_00126c9c	12	part001.c	
+00126ca8	FUN_00126ca8	12	part001.c	
+00126cb4	FUN_00126cb4	12	part001.c	
+00126cc0	FUN_00126cc0	12	part001.c	
+00126ccc	FUN_00126ccc	12	part001.c	
+00126cd8	FUN_00126cd8	12	part001.c	
+00126ce4	FUN_00126ce4	12	part001.c	
+00126cf0	FUN_00126cf0	12	part001.c	
+00126cfc	FUN_00126cfc	12	part001.c	
+00126d08	FUN_00126d08	12	part001.c	
+00126d14	FUN_00126d14	12	part001.c	
+00126d20	FUN_00126d20	12	part001.c	
+00126d2c	FUN_00126d2c	12	part001.c	
+00126d38	FUN_00126d38	12	part001.c	
+00126d44	FUN_00126d44	12	part001.c	
+00126d50	FUN_00126d50	12	part001.c	
+00126d5c	FUN_00126d5c	12	part001.c	
+00126d68	FUN_00126d68	12	part001.c	
+00126d74	FUN_00126d74	12	part001.c	
+00126d80	FUN_00126d80	12	part001.c	
+00126d8c	FUN_00126d8c	12	part001.c	
+00126d98	FUN_00126d98	12	part001.c	
+00126da4	FUN_00126da4	12	part001.c	
+00126db0	FUN_00126db0	12	part001.c	
+00126dbc	FUN_00126dbc	12	part001.c	
+00126dc8	FUN_00126dc8	12	part001.c	
+00126dd4	FUN_00126dd4	12	part001.c	
+00126de0	FUN_00126de0	12	part001.c	
+00126dec	FUN_00126dec	12	part001.c	
+00126df8	FUN_00126df8	12	part001.c	
+00126e04	FUN_00126e04	12	part001.c	
+00126e10	FUN_00126e10	12	part001.c	
+00126e1c	FUN_00126e1c	12	part001.c	
+00126e28	FUN_00126e28	12	part001.c	
+00126e34	FUN_00126e34	12	part001.c	
+00126e40	FUN_00126e40	12	part001.c	
+00126e4c	FUN_00126e4c	12	part001.c	
+00126e58	FUN_00126e58	12	part001.c	
+00126e64	FUN_00126e64	12	part001.c	
+00126e70	FUN_00126e70	12	part001.c	
+00126e7c	FUN_00126e7c	12	part001.c	
+00126e88	FUN_00126e88	12	part001.c	
+00126e94	FUN_00126e94	12	part001.c	
+00126ea0	FUN_00126ea0	12	part001.c	
+00126eac	FUN_00126eac	12	part001.c	
+00126eb8	FUN_00126eb8	12	part001.c	
+00126ec4	FUN_00126ec4	12	part001.c	
+00126ed0	FUN_00126ed0	12	part001.c	
+00126edc	FUN_00126edc	12	part001.c	
+00126ee8	FUN_00126ee8	12	part001.c	
+00126ef4	FUN_00126ef4	12	part001.c	
+00126f00	FUN_00126f00	12	part001.c	
+00126f0c	FUN_00126f0c	12	part001.c	
+00126f18	FUN_00126f18	12	part001.c	
+00126f24	FUN_00126f24	12	part001.c	
+00126f30	FUN_00126f30	12	part001.c	
+00126f3c	FUN_00126f3c	12	part001.c	
+00126f48	FUN_00126f48	12	part001.c	
+00126f54	FUN_00126f54	12	part001.c	
+00126f60	FUN_00126f60	12	part001.c	
+00126f6c	FUN_00126f6c	12	part001.c	
+00126f78	FUN_00126f78	12	part001.c	
+00126f84	FUN_00126f84	12	part001.c	
+00126f90	FUN_00126f90	12	part001.c	
+00126f9c	FUN_00126f9c	12	part001.c	
+00126fa8	FUN_00126fa8	12	part001.c	
+00126fb4	FUN_00126fb4	12	part001.c	
+00126fc0	FUN_00126fc0	12	part001.c	
+00126fcc	FUN_00126fcc	12	part001.c	
+00126fd8	FUN_00126fd8	12	part001.c	
+00126fe4	FUN_00126fe4	12	part001.c	
+00126ff0	FUN_00126ff0	12	part001.c	
+00126ffc	FUN_00126ffc	12	part001.c	
+00127008	FUN_00127008	12	part001.c	
+00127014	FUN_00127014	12	part001.c	
+00127020	FUN_00127020	12	part001.c	
+0012702c	FUN_0012702c	12	part001.c	
+00127038	FUN_00127038	12	part001.c	
+00127044	FUN_00127044	12	part001.c	
+00127050	FUN_00127050	12	part001.c	
+0012705c	FUN_0012705c	12	part001.c	
+00127068	FUN_00127068	12	part001.c	
+00127074	FUN_00127074	12	part001.c	
+00127080	FUN_00127080	12	part001.c	
+0012708c	FUN_0012708c	12	part001.c	
+00127098	FUN_00127098	12	part001.c	
+001270a4	FUN_001270a4	12	part001.c	
+001270b0	FUN_001270b0	12	part001.c	
+001270bc	FUN_001270bc	12	part001.c	
+001270c8	FUN_001270c8	12	part001.c	
+001270d4	FUN_001270d4	12	part001.c	
+001270e0	FUN_001270e0	12	part001.c	
+001270ec	FUN_001270ec	12	part001.c	
+001270f8	FUN_001270f8	12	part001.c	
+00127104	FUN_00127104	12	part001.c	
+00127110	FUN_00127110	12	part001.c	
+0012711c	FUN_0012711c	12	part001.c	
+00127128	FUN_00127128	12	part001.c	
+00127134	FUN_00127134	12	part001.c	
+00127140	FUN_00127140	12	part001.c	
+0012714c	FUN_0012714c	12	part001.c	
+00127158	FUN_00127158	12	part001.c	
+00127164	FUN_00127164	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetVersionString
+00127190	FUN_00127190	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTimeInSeconds
+001271bc	FUN_001271bc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_Initialize
+001271e8	FUN_001271e8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_Shutdown
+00127214	FUN_00127214	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt
+00127240	FUN_00127240	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloat
+0012726c	FUN_0012726c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloatArray
+00127298	FUN_00127298	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt64Array
+001272c4	FUN_001272c4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyString
+001272f0	FUN_001272f0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusInt
+0012731c	FUN_0012731c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusFloat
+00127348	FUN_00127348	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_EnterVrMode
+00127374	FUN_00127374	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_LeaveVrMode
+001273a0	FUN_001273a0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetPredictedDisplayTime
+001273cc	FUN_001273cc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking
+001273f8	FUN_001273f8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking2
+00127424	FUN_00127424	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_RecenterPose
+00127450	FUN_00127450	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTrackingTransform
+0012747c	FUN_0012747c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetTrackingTransform
+001274a8	FUN_001274a8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTrackingSpace
+001274d4	FUN_001274d4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetTrackingSpace
+00127500	FUN_00127500	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_LocateTrackingSpace
+0012752c	FUN_0012752c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryGeometry
+00127558	FUN_00127558	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryOrientedBoundingBox
+00127584	FUN_00127584	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_TestPointIsInBoundary
+001275b0	FUN_001275b0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryTriggerState
+001275dc	FUN_001275dc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_RequestBoundaryVisible
+00127608	FUN_00127608	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryVisible
+00127634	FUN_00127634	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_ShowKeyboardOverlay
+00127660	FUN_00127660	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CloseKeyboardOverlay
+0012768c	FUN_0012768c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_AnchorKeyboardOverlay
+001276b8	FUN_001276b8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain
+001276e4	FUN_001276e4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain2
+00127710	FUN_00127710	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain3
+0012773c	FUN_0012773c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain4
+00127768	FUN_00127768	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain
+00127794	FUN_00127794	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain2
+001277c0	FUN_001277c0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainAndroidSurface
+001277ec	FUN_001277ec	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetAndroidSurfaceParameters
+00127818	FUN_00127818	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainSamplerState
+00127844	FUN_00127844	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainSamplerState
+00127870	FUN_00127870	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChainCrossProcess
+0012789c	FUN_0012789c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain3
+001278c8	FUN_001278c8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainLength
+001278f4	FUN_001278f4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainHandle
+00127920	FUN_00127920	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferVulkan
+0012794c	FUN_0012794c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferFoveationVulkan
+00127978	FUN_00127978	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainHandle
+001279a4	FUN_001279a4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_DestroyTextureSwapChain
+001279d0	FUN_001279d0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CreateSystemVulkan
+001279fc	FUN_001279fc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_DestroySystemVulkan
+00127a28	FUN_00127a28	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetInstanceExtensionsVulkan
+00127a54	FUN_00127a54	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetDeviceExtensionsVulkan
+00127a80	FUN_00127a80	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_WaitFrame
+00127aac	FUN_00127aac	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BeginFrame
+00127ad8	FUN_00127ad8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame
+00127b04	FUN_00127b04	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame2
+00127b30	FUN_00127b30	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetClockLevels
+00127b5c	FUN_00127b5c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetPerfThread
+00127b88	FUN_00127b88	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetExtraLatencyMode
+00127bb4	FUN_00127bb4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetDisplayRefreshRate
+00127be0	FUN_00127be0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BeginCaptureSection
+00127c0c	FUN_00127c0c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_EndCaptureSection
+00127c38	FUN_00127c38	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_CaptureScalar
+00127c64	FUN_00127c64	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | ovr_GetLocalPreferenceValueForKey
+00127c90	FUN_00127c90	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | ovr_SetLocalPreferenceValueForKey
+00127cbc	FUN_00127cbc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_EnumerateInputDevices
+00127ce8	FUN_00127ce8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetInputDeviceCapabilities
+00127d14	FUN_00127d14	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationSimple
+00127d40	FUN_00127d40	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationBuffer
+00127d6c	FUN_00127d6c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState
+00127d98	FUN_00127d98	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState2
+00127dc4	FUN_00127dc4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetInputTrackingState
+00127df0	FUN_00127df0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_RecenterInputPose
+00127e1c	FUN_00127e1c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetRemoteEmulation
+00127e48	FUN_00127e48	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetHandSkeleton
+00127e74	FUN_00127e74	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetHandMesh
+00127ea0	FUN_00127ea0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetHandPose
+00127ecc	FUN_00127ecc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes_V1
+00127ef8	FUN_00127ef8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType_V1
+00127f24	FUN_00127f24	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType_V1
+00127f50	FUN_00127f50	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes
+00127f7c	FUN_00127f7c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType
+00127fa8	FUN_00127fa8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType
+00127fd4	FUN_00127fd4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodyConfigBodyTracking
+00128000	FUN_00128000	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodyGetSkeleton
+0012802c	FUN_0012802c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodyGetPose
+00128058	FUN_00128058	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodyGetState
+00128084	FUN_00128084	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodyOverridePoseInputs
+001280b0	FUN_001280b0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_BodySetOffsetPoseInputs
+001280dc	FUN_001280dc	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetPropertyInt
+00128108	FUN_00128108	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetPropertyFloat
+00128134	FUN_00128134	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetPropertyInt
+00128160	FUN_00128160	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUI
+0012818c	FUN_0012818c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUIWithExtra
+001281b8	FUN_001281b8	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_ReturnToHome
+001281e4	FUN_001281e4	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_ShowFatalError
+00128210	FUN_00128210	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetHmdColorDesc
+0012823c	FUN_0012823c	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetClientColorDesc
+00128268	FUN_00128268	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_UpdateHmdInfo
+00128294	FUN_00128294	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_PollEvent
+001282c0	FUN_001282c0	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SetAADTLutData
+001282ec	FUN_001282ec	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_UpdateFoveation
+00128318	FUN_00128318	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_GetFrameMetric
+00128344	FUN_00128344	44	part001.c	arvr/projects/xrruntime/mobile/VrApi/Src/EntryPoints.h | %s was called before vrapi_Initialize()! | vrapi_SendTrexTestCommand
+00128370	FUN_00128370	80	part001.c	
+001283c0	_INIT_2	44	part001.c	
+001283ec	now	100	part001.c	clock_gettime(CLOCK_REALTIME) failed
+00128450	to_time_t	36	part001.c	
+00128474	from_time_t	16	part001.c	
+00128484	now	80	part001.c	clock_gettime(CLOCK_MONOTONIC) failed
+001284d4	__throw_bad_alloc	44	part001.c	
+00128500	operator.new	88	part001.c	
+00128558	operator.new	16	part001.c	
+0012857c	operator.new[]	4	part001.c	
+00128580	operator.new[]	16	part001.c	
+001285a4	operator.delete	4	part001.c	
+001285a8	operator.delete	4	part001.c	
+001285ac	operator.delete	4	part001.c	
+001285b0	operator.delete[]	4	part001.c	
+001285b4	operator.delete[]	4	part001.c	
+001285b8	operator.delete[]	4	part001.c	
+001285bc	operator.new	124	part001.c	
+00128638	operator.new	16	part001.c	
+0012865c	operator.new[]	4	part001.c	
+00128660	operator.new[]	16	part001.c	
+00128684	operator.delete	4	part001.c	
+00128688	operator.delete	4	part001.c	
+0012868c	operator.delete	8	part001.c	
+00128694	operator.delete[]	4	part001.c	
+00128698	operator.delete[]	4	part001.c	
+0012869c	operator.delete[]	8	part001.c	
+001286a4	__throw_length_error	16	part001.c	
+001286b4	FUN_001286b4	56	part001.c	
+00128700	__throw_out_of_range	16	part001.c	
+00128710	FUN_00128710	56	part001.c	
+0012875c	replace	436	part001.c	
+00128910	__grow_by_and_replace	308	part001.c	
+00128a44	rfind	192	part001.c	
+00128b04	__init	136	part001.c	
+00128b8c	basic_string	40	part001.c	
+00128bb4	FUN_00128bb4	120	part001.c	
+00128c2c	replace	72	part001.c	
+00128c74	basic_string	40	part001.c	
+00128c9c	find_last_not_of	116	part001.c	
+00128d10	~basic_string	20	part001.c	
+00128d24	find_first_not_of	120	part001.c	
+00128d9c	insert	252	part001.c	
+00128e98	__grow_by	264	part001.c	
+00128fa0	operator=	48	part001.c	
+00128fd0	__init	132	part001.c	
+00129054	at	60	part001.c	
+00129090	insert	272	part001.c	
+001291a0	find_first_of	120	part001.c	
+00129218	replace	288	part001.c	
+00129338	assign	4	part001.c	
+0012933c	FUN_0012933c	176	part001.c	
+001293ec	reserve	128	part001.c	
+0012946c	FUN_0012946c	220	part001.c	
+00129560	append	196	part001.c	
+00129624	assign	72	part001.c	
+0012966c	copy	92	part001.c	
+001296c8	basic_string	184	part001.c	
+00129780	find	88	part001.c	
+001297d8	__init	132	part001.c	
+0012985c	insert	56	part001.c	
+00129894	find_last_of	124	part001.c	
+00129910	push_back	160	part001.c	
+001299b0	append	204	part001.c	
+00129a7c	rfind	72	part001.c	
+00129ac4	assign	200	part001.c	
+00129b8c	erase	112	part001.c	
+00129bfc	FUN_00129bfc	124	part001.c	
+00129c78	append	68	part001.c	
+00129cbc	compare	60	part001.c	
+00129cfc	compare	124	part001.c	
+00129d78	compare	72	part001.c	
+00129dc0	at	60	part001.c	
+00129dfc	assign	48	part001.c	
+00129e2c	find	196	part001.c	
+00129ef0	compare	148	part001.c	string_view::substr
+00129f84	operator=	80	part001.c	
+00129fd4	FUN_00129fd4	116	part001.c	
+0012a048	FUN_0012a048	124	part001.c	
+0012a0c4	append	48	part001.c	
+0012a0f4	replace	68	part001.c	
+0012a138	insert	224	part001.c	
+0012a218	resize	76	part001.c	
+0012a264	insert	68	part001.c	
+0012a2a8	replace	440	part001.c	
+0012a470	FUN_0012a470	20	part001.c	
+0012a488	__grow_by_and_replace	332	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0012a5e0	rfind	204	part001.c	
+0012a6ac	__init	140	part001.c	
+0012a73c	basic_string	40	part001.c	
+0012a764	FUN_0012a764	128	part001.c	
+0012a7e8	replace	72	part001.c	
+0012a830	basic_string	40	part001.c	
+0012a858	find_last_not_of	132	part001.c	
+0012a8dc	~basic_string	20	part001.c	
+0012a8f0	find_first_not_of	136	part001.c	
+0012a978	insert	256	part001.c	
+0012aa80	__grow_by	284	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0012aba4	operator=	44	part001.c	
+0012abd0	__init	136	part001.c	
+0012ac5c	at	64	part001.c	
+0012ac9c	insert	276	part001.c	
+0012adb8	find_first_of	128	part001.c	
+0012ae38	replace	292	part001.c	
+0012af64	assign	4	part001.c	
+0012af68	FUN_0012af68	180	part001.c	
+0012b020	reserve	132	part001.c	
+0012b0a4	FUN_0012b0a4	272	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0012b1d0	append	200	part001.c	
+0012b29c	assign	76	part001.c	
+0012b2e8	copy	96	part001.c	
+0012b34c	basic_string	192	part001.c	
+0012b410	find	92	part001.c	
+0012b46c	__init	136	part001.c	
+0012b4f8	insert	56	part001.c	
+0012b530	find_last_of	132	part001.c	
+0012b5b4	push_back	156	part001.c	
+0012b650	append	204	part001.c	
+0012b720	rfind	84	part001.c	
+0012b774	assign	208	part001.c	
+0012b848	erase	112	part001.c	
+0012b8b8	FUN_0012b8b8	128	part001.c	
+0012b93c	append	72	part001.c	
+0012b984	compare	60	part001.c	
+0012b9c4	compare	128	part001.c	
+0012ba44	compare	72	part001.c	
+0012ba8c	at	64	part001.c	
+0012bacc	assign	48	part001.c	
+0012bafc	find	212	part001.c	
+0012bbd0	compare	156	part001.c	string_view::substr
+0012bc6c	operator=	84	part001.c	
+0012bcc0	FUN_0012bcc0	116	part001.c	
+0012bd38	FUN_0012bd38	124	part001.c	
+0012bdb8	append	48	part001.c	
+0012bde8	replace	72	part001.c	
+0012be30	insert	228	part001.c	
+0012bf18	resize	76	part001.c	
+0012bf64	insert	72	part001.c	
+0012bfac	operator+	220	part001.c	
+0012c09c	stoi	212	part001.c	
+0012c170	FUN_0012c170	140	part001.c	
+0012c1fc	stoi	220	part001.c	
+0012c2d8	stol	204	part001.c	
+0012c3a4	stol	212	part001.c	
+0012c478	stoul	204	part001.c	stoul
+0012c544	stoul	212	part001.c	stoul
+0012c618	stoll	204	part001.c	stoll
+0012c6e4	stoll	212	part001.c	stoll
+0012c7b8	stoull	204	part001.c	stoull
+0012c884	stoull	212	part001.c	stoull
+0012c958	stof	204	part001.c	
+0012ca24	stof	212	part001.c	
+0012caf8	stod	204	part001.c	
+0012cbc4	stod	212	part001.c	
+0012cc98	stold	196	part001.c	stold
+0012cd5c	stold	204	part001.c	stold
+0012ce28	to_string	296	part001.c	
+0012cf50	to_string	296	part001.c	
+0012d078	to_string	296	part001.c	
+0012d1a0	to_string	196	part001.c	
+0012d264	to_string	196	part001.c	
+0012d328	to_string	196	part001.c	
+0012d3ec	to_wstring	300	part001.c	
+0012d518	to_wstring	300	part001.c	
+0012d644	to_wstring	300	part001.c	
+0012d770	to_wstring	200	part001.c	
+0012d838	to_wstring	200	part001.c	
+0012d900	to_wstring	200	part001.c	
+0012d9c8	to_string	248	part001.c	
+0012dadc	to_string	244	part001.c	
+0012dbec	to_string	232	part001.c	
+0012dcf0	to_wstring	232	part001.c	
+0012ddf0	FUN_0012ddf0	84	part001.c	
+0012de5c	to_wstring	228	part001.c	
+0012df58	to_wstring	220	part001.c	
+0012e04c	FUN_0012e04c	36	part001.c	
+0012e070	FUN_0012e070	36	part001.c	
+0012e094	FUN_0012e094	228	part001.c	: out of range
+0012e1a0	FUN_0012e1a0	228	part001.c	: no conversion
+0012e2ac	FUN_0012e2ac	68	part001.c	
+0012e2f0	FUN_0012e2f0	76	part001.c	
+0012e33c	__u32toa	208	part001.c	
+0012e40c	FUN_0012e40c	428	part001.c	
+0012e5b8	__u64toa	572	part001.c	
+0012e7f4	logic_error	116	part001.c	
+0012e87c	logic_error	104	part001.c	
+0012e8f8	logic_error	48	part001.c	
+0012e928	operator=	80	part001.c	
+0012e978	runtime_error	116	part001.c	
+0012ea00	runtime_error	104	part001.c	
+0012ea7c	runtime_error	48	part001.c	
+0012eaac	operator=	80	part001.c	
+0012eafc	error_category	20	part001.c	
+0012eb10	~error_category	4	part001.c	
+0012eb14	default_error_condition	16	part001.c	
+0012eb24	equivalent	48	part001.c	
+0012eb54	equivalent	24	part001.c	
+0012eb6c	FUN_0012eb6c	192	part001.c	
+0012ec2c	FUN_0012ec2c	12	part001.c	generic
+0012ec38	FUN_0012ec38	28	part001.c	unspecified generic_category error
+0012ec54	generic_category	84	part001.c	
+0012eca8	FUN_0012eca8	12	part001.c	system
+0012ecb4	FUN_0012ecb4	28	part001.c	unspecified system_category error
+0012ecd0	FUN_0012ecd0	56	part001.c	
+0012ed08	system_category	84	part001.c	
+0012ed5c	message	24	part001.c	
+0012ed74	message	24	part001.c	
+0012ed8c	__init	192	part001.c	
+0012ee68	system_error	124	part001.c	
+0012ef18	system_error	124	part001.c	
+0012efc8	system_error	128	part001.c	
+0012f07c	system_error	144	part001.c	
+0012f140	system_error	144	part001.c	
+0012f204	system_error	148	part001.c	
+0012f2cc	~system_error	4	part001.c	
+0012f2d0	~system_error	24	part001.c	
+0012f2e8	__throw_system_error	80	part001.c	
+0012f34c	~error_category	4	part001.c	
+0012f354	FUN_0012f354	108	part001.c	Unknown error %d
+0012f3c0	FUN_0012f3c0	8	part001.c	
+0012f3c8	FUN_0012f3c8	32	part001.c	
+0012f3e8	__cxa_allocate_exception	68	part001.c	
+0012f430	__cxa_begin_catch	144	part001.c	
+0012f4c4	__cxa_free_exception	20	part001.c	
+0012f4dc	__cxa_allocate_dependent_exception	48	part001.c	
+0012f510	__cxa_throw	120	part001.c	
+0012f588	FUN_0012f588	24	part001.c	
+0012f5a0	FUN_0012f5a0	28	part001.c	
+0012f5bc	FUN_0012f5bc	24	part001.c	
+0012f5d4	__cxa_get_exception_ptr	8	part001.c	
+0012f5dc	__cxa_end_catch	164	part001.c	
+0012f680	__cxa_decrement_exception_refcount	64	part001.c	
+0012f6c8	__cxa_current_exception_type	68	part001.c	
+0012f70c	__cxa_rethrow	140	part001.c	
+0012f798	__cxa_increment_exception_refcount	28	part001.c	
+0012f7b4	__cxa_current_primary_exception	104	part001.c	
+0012f820	__cxa_rethrow_primary_exception	140	part001.c	
+0012f8ac	FUN_0012f8ac	44	part001.c	
+0012f8d8	__cxa_uncaught_exception	24	part001.c	
+0012f8f0	__cxa_uncaught_exceptions	24	part001.c	
+0012f90c	__cxa_get_globals	24	part001.c	
+0012f924	__cxa_get_globals_fast	24	part001.c	
+0012f93c	__cxa_guard_acquire	256	part001.c	__cxa_guard_acquire | %s failed to acquire mutex | __cxa_guard_acquire detected recursive initialization
+0012fa54	__cxa_guard_release	136	part001.c	__cxa_guard_release | %s failed to acquire mutex | %s failed to broadcast
+0012fadc	__cxa_guard_abort	124	part001.c	__cxa_guard_abort | %s failed to acquire mutex | %s failed to broadcast
+0012fb58	FUN_0012fb58	48	part001.c	%s failed to release mutex
+0012fb8c	FUN_0012fb8c	252	part001.c	libc++abi
+0012fc88	get_unexpected	16	part001.c	
+0012fc98	terminate	56	part001.c	
+0012fcd4	FUN_0012fcd4	20	part001.c	unexpected_handler unexpectedly returned
+0012fce8	unexpected	20	part001.c	
+0012fcfc	get_terminate	16	part001.c	
+0012fd0c	FUN_0012fd0c	20	part001.c	terminate_handler unexpectedly returned
+0012fd34	set_new_handler	24	part001.c	
+0012fd4c	get_new_handler	16	part001.c	
+0012fd5c	FUN_0012fd5c	280	part001.c	terminating | terminating with %s foreign exception | uncaught | terminating with %s exception of type %s: %s | terminating with %s exception of type %s
+0012fe74	FUN_0012fe74	24	part001.c	unexpected
+0012fe8c	set_unexpected	40	part001.c	
+0012feb4	set_terminate	40	part001.c	
+0012fedc	__cxa_demangle	1388	part001.c	_block_invoke | invocation function for block in 
+0013045c	FUN_0013045c	192	part001.c	
+0013051c	FUN_0013051c	68	part001.c	
+00130560	FUN_00130560	48	part001.c	
+00130590	FUN_00130590	2264	part001.c	Ua9enable_ifI | non-virtual thunk to  | VTT for  | typeinfo name for  | covariant return thunk to  | typeinfo for  | thread-local initialization routine for  | template parameter object for  | guard variable for  | reference temporary for  | thread-local wrapper routine for 
+00130e90	FUN_00130e90	136	part001.c	
+00130f18	FUN_00130f18	96	part001.c	
+00130f78	FUN_00130f78	2388	part001.c	 imaginary |  complex | long double | float | __float128 | unsigned char | unsigned int | unsigned long | unsigned __int128 | unsigned short | unsigned long long | decltype(auto) | decimal64 | decimal128 | decimal32 | decimal16 | char32_t | std::nullptr_t | char16_t | char8_t
+001318cc	FUN_001318cc	2204	part001.c	string literal
+00132168	FUN_00132168	388	part001.c	
+001322ec	FUN_001322ec	188	part001.c	
+001323a8	FUN_001323a8	56	part001.c	
+001323e0	FUN_001323e0	224	part001.c	
+001324c0	FUN_001324c0	196	part001.c	
+00132584	FUN_00132584	140	part001.c	
+00132610	FUN_00132610	156	part001.c	
+001326ac	FUN_001326ac	8	part001.c	
+001326b4	FUN_001326b4	4	part001.c	
+001326b8	FUN_001326b8	104	part001.c	
+00132720	FUN_00132720	12	part001.c	
+0013272c	FUN_0013272c	84	part001.c	
+00132780	FUN_00132780	188	part001.c	construction vtable for 
+0013283c	FUN_0013283c	428	part001.c	
+001329e8	FUN_001329e8	768	part001.c	
+00132d08	FUN_00132d08	116	part001.c	
+00132d7c	FUN_00132d7c	84	part001.c	
+00132dd0	FUN_00132dd0	616	part001.c	
+00133038	FUN_00133038	172	part001.c	decltype(
+001330e4	FUN_001330e4	192	part001.c	
+001331a4	FUN_001331a4	368	part001.c	
+00133314	FUN_00133314	16	part001.c	
+00133324	FUN_00133324	12	part001.c	
+00133330	FUN_00133330	164	part001.c	
+001333d4	FUN_001333d4	16	part001.c	
+001333e4	FUN_001333e4	152	part001.c	
+0013347c	FUN_0013347c	92	part001.c	
+001334e0	FUN_001334e0	92	part001.c	
+00133544	FUN_00133544	92	part001.c	
+001335a8	FUN_001335a8	60	part001.c	
+001335ec	FUN_001335ec	52	part001.c	
+00133628	FUN_00133628	52	part001.c	
+00133664	FUN_00133664	5120	part001.c	__uuidof | throw | static_cast | reinterpret_cast | dynamic_cast | const_cast | typeid ( | alignof ( | sizeof (
+00134a64	FUN_00134a64	112	part001.c	
+00134ad4	FUN_00134ad4	1488	part001.c	nullptr | unsigned char | unsigned __int128 | unsigned short
+001350a4	FUN_001350a4	384	part001.c	
+00135224	FUN_00135224	3052	part001.c	
+00135e10	FUN_00135e10	112	part001.c	
+00135e80	FUN_00135e80	96	part001.c	
+00135ee0	FUN_00135ee0	432	part001.c	
+00136098	FUN_00136098	996	part001.c	
+0013647c	FUN_0013647c	112	part001.c	
+001364ec	FUN_001364ec	380	part001.c	
+00136668	FUN_00136668	164	part001.c	
+0013670c	FUN_0013670c	96	part001.c	
+0013676c	FUN_0013676c	700	part001.c	
+00136a28	FUN_00136a28	92	part001.c	noexcept (
+00136a84	FUN_00136a84	440	part001.c	
+00136c3c	FUN_00136c3c	92	part001.c	sizeof... (
+00136c98	FUN_00136c98	200	part001.c	_GLOBAL__N | (anonymous namespace)
+00136d60	FUN_00136d60	76	part001.c	
+00136dac	FUN_00136dac	148	part001.c	
+00136e40	FUN_00136e40	1096	part001.c	'block-literal'
+001372c4	FUN_001372c4	184	part001.c	
+0013737c	FUN_0013737c	52	part001.c	
+001373b0	FUN_001373b0	292	part001.c	
+001374d4	FUN_001374d4	116	part001.c	
+00137548	FUN_00137548	288	part001.c	
+00137668	FUN_00137668	292	part001.c	
+0013778c	FUN_0013778c	120	part001.c	
+00137804	FUN_00137804	1040	part001.c	
+00137c44	FUN_00137c44	68	part001.c	'unnamed
+00137c88	FUN_00137c88	272	part001.c	
+00137d98	FUN_00137d98	20	part001.c	
+00137dac	FUN_00137dac	84	part001.c	
+00137e00	FUN_00137e00	112	part001.c	
+00137e70	FUN_00137e70	96	part001.c	
+00137ed0	FUN_00137ed0	76	part001.c	template< | > typename 
+00137f1c	FUN_00137f1c	212	part001.c	
+00137ff0	FUN_00137ff0	48	part001.c	
+00138020	FUN_00138020	16	part001.c	
+00138030	FUN_00138030	80	part001.c	
+00138080	FUN_00138080	140	part001.c	
+0013810c	FUN_0013810c	88	part001.c	
+00138164	FUN_00138164	184	part001.c	
+0013821c	FUN_0013821c	52	part001.c	
+00138250	FUN_00138250	696	part001.c	
+00138508	FUN_00138508	308	part001.c	
+00138648	FUN_00138648	400	part001.c	
+001387d8	FUN_001387d8	128	part001.c	
+00138858	FUN_00138858	132	part001.c	
+001388dc	FUN_001388dc	128	part001.c	
+0013895c	FUN_0013895c	152	part001.c	
+001389f4	FUN_001389f4	168	part001.c	
+00138a9c	FUN_00138a9c	120	part001.c	
+00138b14	FUN_00138b14	136	part001.c	
+00138b9c	FUN_00138b9c	392	part001.c	
+00138d24	FUN_00138d24	1864	part001.c	operator&& | operator, | operator/ | operator[] | operator< | operator+ | operator? | operator>>= | operator<=> | operator^ | operator>= | operator new | operator|| | operator% | operator= | operator delete[] | operator<= | operator*= | operator!= | operator& | operator>
+00139478	FUN_00139478	64	part001.c	
+001394b8	FUN_001394b8	112	part001.c	
+00139528	FUN_00139528	112	part001.c	operator"" 
+00139598	FUN_00139598	112	part001.c	
+00139608	FUN_00139608	16	part001.c	
+00139618	FUN_00139618	156	part001.c	
+001396b4	FUN_001396b4	196	part001.c	
+00139778	FUN_00139778	328	part001.c	
+001398c0	FUN_001398c0	328	part001.c	
+00139a08	FUN_00139a08	164	part001.c	
+00139aac	FUN_00139aac	196	part001.c	
+00139b70	FUN_00139b70	128	part001.c	
+00139bf0	FUN_00139bf0	340	part001.c	::operator 
+00139d44	FUN_00139d44	104	part001.c	
+00139dac	FUN_00139dac	272	part001.c	
+00139ebc	FUN_00139ebc	268	part001.c	 at offset 
+00139fc8	FUN_00139fc8	116	part001.c	
+0013a03c	FUN_0013a03c	8	part001.c	
+0013a044	FUN_0013a044	112	part001.c	throw 
+0013a0b4	FUN_0013a0b4	136	part001.c	std::basic_iostream<char, std::char_traits<char> > | std::basic_ostream<char, std::char_traits<char> > | std::basic_string<char, std::char_traits<char>, std::allocator<char> > | std::basic_string | std::allocator
+0013a13c	FUN_0013a13c	44	part001.c	
+0013a1a4	FUN_0013a1a4	92	part001.c	
+0013a200	FUN_0013a200	92	part001.c	
+0013a25c	FUN_0013a25c	84	part001.c	
+0013a2b0	FUN_0013a2b0	104	part001.c	
+0013a318	FUN_0013a318	168	part001.c	
+0013a3c0	FUN_0013a3c0	136	part001.c	std::iostream | std::ostream | std::string | std::basic_string | std::allocator
+0013a448	FUN_0013a448	44	part001.c	
+0013a4c0	FUN_0013a4c0	96	part001.c	
+0013a520	FUN_0013a520	96	part001.c	
+0013a580	FUN_0013a580	96	part001.c	
+0013a5e0	FUN_0013a5e0	68	part001.c	
+0013a624	FUN_0013a624	68	part001.c	
+0013a668	FUN_0013a668	68	part001.c	
+0013a6ac	FUN_0013a6ac	124	part001.c	
+0013a728	FUN_0013a728	144	part001.c	
+0013a7b8	FUN_0013a7b8	112	part001.c	
+0013a828	FUN_0013a828	92	part001.c	 [enable_if:
+0013a884	FUN_0013a884	8	part001.c	
+0013a88c	FUN_0013a88c	176	part001.c	
+0013a93c	FUN_0013a93c	324	part001.c	 restrict |  const |  volatile
+0013aa80	FUN_0013aa80	120	part001.c	
+0013aaf8	FUN_0013aaf8	1000	part001.c	noexcept
+0013aee0	FUN_0013aee0	420	part001.c	objcproto
+0013b084	FUN_0013b084	520	part001.c	
+0013b28c	FUN_0013b28c	340	part001.c	struct
+0013b3e0	FUN_0013b3e0	120	part001.c	noexcept(
+0013b458	FUN_0013b458	92	part001.c	
+0013b4b4	FUN_0013b4b4	48	part001.c	
+0013b4e4	FUN_0013b4e4	356	part001.c	 restrict |  const |  volatile
+0013b648	FUN_0013b648	120	part001.c	
+0013b6c0	FUN_0013b6c0	104	part001.c	
+0013b728	FUN_0013b728	40	part001.c	
+0013b750	FUN_0013b750	40	part001.c	
+0013b778	FUN_0013b778	40	part001.c	
+0013b7a0	FUN_0013b7a0	144	part001.c	 const |  volatile |  restrict
+0013b830	FUN_0013b830	120	part001.c	pixel vector[
+0013b8a8	FUN_0013b8a8	176	part001.c	
+0013b958	FUN_0013b958	16	part001.c	
+0013b968	FUN_0013b968	192	part001.c	
+0013ba28	FUN_0013ba28	40	part001.c	
+0013ba50	FUN_0013ba50	228	part001.c	
+0013bb34	FUN_0013bb34	144	part001.c	
+0013bbc4	FUN_0013bbc4	132	part001.c	
+0013bc48	FUN_0013bc48	328	part001.c	
+0013bd90	FUN_0013bd90	180	part001.c	
+0013be44	FUN_0013be44	108	part001.c	objc_object
+0013beb0	FUN_0013beb0	332	part001.c	
+0013c004	FUN_0013c004	200	part001.c	
+0013c0d4	FUN_0013c0d4	104	part001.c	
+0013c13c	FUN_0013c13c	52	part001.c	
+0013c170	__gxx_personality_v0	1268	part001.c	
+0013c664	FUN_0013c664	68	part001.c	
+0013c6a8	__cxa_call_unexpected	484	part001.c	
+0013c8a4	FUN_0013c8a4	40	part001.c	
+0013c8cc	FUN_0013c8cc	288	part001.c	
+0013c9ec	FUN_0013c9ec	200	part001.c	
+0013cab4	FUN_0013cab4	88	part001.c	
+0013cb0c	__cxa_pure_virtual	16	part001.c	Pure virtual function called!
+0013cb1c	__cxa_deleted_virtual	16	part001.c	Deleted virtual function called!
+0013cb2c	FUN_0013cb2c	64	part001.c	
+0013cb6c	FUN_0013cb6c	220	part001.c	
+0013cc4c	FUN_0013cc4c	40	part001.c	
+0013cc74	FUN_0013cc74	248	part001.c	
+0013cd74	FUN_0013cd74	4	part001.c	
+0013cd78	FUN_0013cd78	24	part001.c	
+0013cd90	FUN_0013cd90	48	part001.c	
+0013cdc0	FUN_0013cdc0	184	part001.c	
+0013ce78	__dynamic_cast	296	part001.c	
+0013cfa0	FUN_0013cfa0	140	part001.c	
+0013d02c	FUN_0013d02c	192	part001.c	
+0013d0ec	FUN_0013d0ec	64	part001.c	
+0013d12c	FUN_0013d12c	244	part001.c	
+0013d220	FUN_0013d220	148	part001.c	
+0013d2b4	FUN_0013d2b4	644	part001.c	Dn | v
+0013d538	FUN_0013d538	236	part001.c	
+0013d624	FUN_0013d624	168	part001.c	
+0013d6cc	FUN_0013d6cc	308	part001.c	Dn
+0013d800	FUN_0013d800	144	part001.c	
+0013d890	FUN_0013d890	916	part001.c	
+0013dc24	FUN_0013dc24	428	part001.c	
+0013ddd0	FUN_0013ddd0	292	part001.c	
+0013def4	FUN_0013def4	452	part001.c	
+0013e0b8	FUN_0013e0b8	180	part001.c	
+0013e16c	FUN_0013e16c	128	part001.c	
+0013e1ec	~bad_exception	4	part001.c	
+0013e1f0	~exception	24	part001.c	
+0013e208	what	12	part001.c	std::exception
+0013e214	~bad_exception	24	part001.c	
+0013e22c	what	12	part001.c	std::bad_exception
+0013e238	bad_alloc	20	part001.c	
+0013e24c	~bad_alloc	24	part001.c	
+0013e264	what	12	part001.c	std::bad_alloc
+0013e270	bad_array_new_length	20	part001.c	
+0013e284	~bad_array_new_length	24	part001.c	
+0013e29c	what	12	part001.c	bad_array_new_length
+0013e2a8	~out_of_range	76	part001.c	
+0013e2f4	~logic_error	24	part001.c	
+0013e30c	what	8	part001.c	
+0013e314	~runtime_error	76	part001.c	
+0013e360	~runtime_error	24	part001.c	
+0013e378	what	8	part001.c	
+0013e380	~domain_error	24	part001.c	
+0013e398	~invalid_argument	24	part001.c	
+0013e3b0	~length_error	24	part001.c	
+0013e3c8	~out_of_range	24	part001.c	
+0013e3e0	~range_error	24	part001.c	
+0013e3f8	~overflow_error	24	part001.c	
+0013e410	~underflow_error	24	part001.c	
+0013e428	~type_info	4	part001.c	
+0013e42c	~type_info	24	part001.c	
+0013e444	bad_cast	20	part001.c	
+0013e458	~bad_cast	4	part001.c	
+0013e45c	~bad_cast	24	part001.c	
+0013e474	what	12	part001.c	std::bad_cast
+0013e480	bad_typeid	20	part001.c	
+0013e494	~bad_typeid	4	part001.c	
+0013e498	~bad_typeid	24	part001.c	
+0013e4b0	what	12	part001.c	std::bad_typeid
+0013e4bc	_Unwind_RaiseException	192	part001.c	
+0013e57c	FUN_0013e57c	276	part001.c	libunwind: %s - %s\n | unwind_phase2 | during phase1 personality function said it would stop here, but now in phase2 it did not stop here
+0013e690	_Unwind_Resume	128	part001.c	libunwind: %s - %s\n | _Unwind_Resume | _Unwind_Resume() can't return
+0013e710	FUN_0013e710	228	part001.c	
+0013e7f4	_Unwind_ForcedUnwind	88	part001.c	
+0013e84c	_Unwind_GetLanguageSpecificData	40	part001.c	
+0013e874	_Unwind_GetRegionStart	40	part001.c	
+0013e89c	_Unwind_DeleteException	24	part001.c	
+0013e8b4	_Unwind_GetGR	24	part001.c	
+0013e8d0	_Unwind_GetIP	28	part001.c	
+0013e8ec	_Unwind_SetIP	12	part001.c	
+0013e8f8	unw_getcontext	152	part001.c	
+0013e990	unw_init_local	52	part001.c	
+0013e9c4	FUN_0013e9c4	92	part001.c	
+0013ea20	unw_get_reg	88	part001.c	
+0013ea78	unw_set_reg	196	part001.c	
+0013eb3c	unw_get_fpreg	84	part001.c	
+0013eb90	unw_set_fpreg	92	part001.c	
+0013ebec	unw_step	12	part001.c	
+0013ebf8	unw_get_proc_info	44	part001.c	
+0013ec24	unw_resume	28	part001.c	
+0013ec40	unw_get_proc_name	36	part001.c	
+0013ec64	unw_is_fpreg	28	part001.c	
+0013ec80	unw_regname	12	part001.c	
+0013ec8c	unw_is_signal_frame	28	part001.c	
+0013ecac	FUN_0013ecac	88	part001.c	
+0013ed04	__unw_add_dynamic_fde	64	part001.c	
+0013ed44	FUN_0013ed44	532	part001.c	FDE has zero length | FDE is really a CIE | libunwind: %s - %s\n | getULEB128 | malformed uleb128 expression | truncated uleb128 expression
+0013ef58	FUN_0013ef58	228	part001.c	
+0013f040	FUN_0013f040	120	part001.c	
+0013f0b8	FUN_0013f0b8	60	part001.c	
+0013f0f4	FUN_0013f0f4	180	part001.c	libunwind: %s - %s\n | getRegister | unsupported arm64 register
+0013f1a8	FUN_0013f1a8	180	part001.c	libunwind: %s - %s\n | setRegister | unsupported arm64 register
+0013f25c	FUN_0013f25c	16	part001.c	
+0013f26c	FUN_0013f26c	12	part001.c	
+0013f278	FUN_0013f278	12	part001.c	
+0013f284	FUN_0013f284	176	part001.c	
+0013f334	FUN_0013f334	48	part001.c	
+0013f364	FUN_0013f364	8	part001.c	
+0013f36c	FUN_0013f36c	8	part001.c	
+0013f374	FUN_0013f374	128	part001.c	
+0013f3f4	FUN_0013f3f4	244	part001.c	
+0013f4e8	FUN_0013f4e8	8	part001.c	
+0013f4f0	FUN_0013f4f0	112	part001.c	
+0013f560	FUN_0013f560	852	part001.c	libunwind: %s - %s\n | setRegister | unsupported arm64 register | getRegister
+0013f8b4	FUN_0013f8b4	7088	part001.c	libunwind: malformed DW_CFA_val_expression DWARF unwind, reg too big\n | libunwind: malformed DW_CFA_def_cfa_register DWARF unwind, reg too big\n | libunwind: malformed DW_CFA_undefined DWARF unwind, reg too big\n | libunwind: malformed DW_CFA_val_offset DWARF unwind, reg (%lu) out of range\n\n | libunwind: malformed DW_CFA_def_cfa_sf DWARF unwind, reg too big\n | libunwind: malformed DW_CFA_regis
+00141464	FUN_00141464	224	part001.c	libunwind: %s - %s\n | getRegister | unsupported arm64 register
+00141544	FUN_00141544	128	part001.c	libunwind: %s - %s\n | getSavedFloatRegister | unsupported restore location for float register
+001415c4	FUN_001415c4	344	part001.c	libunwind: %s - %s\n | getSavedRegister | unsupported restore location for register | getRegister | unsupported arm64 register
+0014171c	FUN_0014171c	836	part001.c	libunwind: %s - %s\n | getULEB128 | malformed uleb128 expression | truncated uleb128 expression | getSLEB128 | truncated sleb128 expression | getEncodedP | unknown pointer encoding | DW_EH_PE_textrel pointer encoding not supported | DW_EH_PE_funcrel pointer encoding not supported | DW_EH_PE_aligned pointer encoding not supported | DW_EH_PE_datarel is invalid with a datarelBase of 0
+00141a60	FUN_00141a60	3040	part001.c	libunwind: %s - %s\n | getSLEB128 | truncated sleb128 expression | getULEB128 | malformed uleb128 expression | truncated uleb128 expression | getRegister | unsupported arm64 register | evaluateExpression | DWARF opcode not implemented | DW_OP_fbreg not implemented | DW_OP_piece not implemented | DW_OP_deref_size with bad size
+00142640	FUN_00142640	120	part001.c	
+001426b8	FUN_001426b8	320	part001.c	
+001427f8	FUN_001427f8	144	part001.c	
+00142888	FUN_00142888	188	part001.c	
+00142944	FUN_00142944	324	part001.c	
+00142a88	FUN_00142a88	196	part001.c	libunwind: Unsupported .eh_frame_hdr version\n
+00142b4c	FUN_00142b4c	604	part001.c	libunwind: %s - %s\n | getULEB128 | malformed uleb128 expression | truncated uleb128 expression
+00142da8	FUN_00142da8	304	part001.c	
+00142ed8	FUN_00142ed8	1140	part001.c	CIE ID is not zero | CIE version is not 1 or 3 | libunwind: %s - %s\n | getULEB128 | malformed uleb128 expression | truncated uleb128 expression | getSLEB128 | truncated sleb128 expression
+0014334c	FUN_0014334c	180	part001.c	libunwind: %s - %s\n | getTableEntrySize | Can't binary search on variable length encoded data. | Unknown DWARF encoding for search table.
+00143400	FUN_00143400	132	part001.c	
+00143484	FUN_00143484	184	part001.c	
+0014353c	FUN_0014353c	44	part001.c	unknown register
+00143568	FUN_00143568	140	part001.c	
+001435f4	__emutls_get_address	436	part001.c	
+001437a8	FUN_001437a8	44	part001.c	
+001437d4	FUN_001437d4	52	part001.c	
+00143808	FUN_00143808	124	part001.c	
+00143884	_INIT_3	168	part001.c	ro.arch | exynos9810
+00143930	FUN_00143930	40	part001.c	
+00143960	FUN_00143960	44	part001.c	
+00143990	FUN_00143990	44	part001.c	
+001439c0	FUN_001439c0	20	part001.c	

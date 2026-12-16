@@ -1,0 +1,8 @@
+address	name	size	chunk	strings_referenced
+001007f4	entry	12	part001.c	
+00100800	FUN_00100800	4	part001.c	
+0010083c	FUN_0010083c	8	part001.c	
+00100844	FUN_00100844	80	part001.c	
+00100894	_INIT_0	44	part001.c	
+001008c0	_INIT_1	168	part001.c	ro.arch | exynos9810
+00100970	FUN_00100970	20	part001.c	
