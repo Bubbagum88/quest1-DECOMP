@@ -62,7 +62,7 @@ Values the server publishes (named in VrShell's log lines, spec 45):
 
 ## Next read (the work this spec defers)
 
-1. In `CallServerRPC_*` and `Serialize*`, find the transport (a binder
+1. (Partly done: the outer envelope is spec 56.) In `CallServerRPC_*` and `Serialize*`, find the transport (a binder
    transaction to `com.oculus.mrservice`, a socket, or shared memory) and the
    request framing; record the call-id hash of `GetCurrentGuardianState`.
 2. In VrShell's `GuardianController`, follow `IsControllerReady` and
