@@ -28,6 +28,7 @@ versionCode.
 | [vrfocus-native.md](vrfocus-native.md) | `vrfocusserver` — who gets head tracking, input and visibility; the immersive app; `IVrFocusService` codes |
 | [vr-bootanimation.md](vr-bootanimation.md) | `vr_bootanimation` — per-eye logo, sound rules, exit, and mura correction from `/persist` |
 | [vr-power-hal.md](vr-power-hal.md) | power HAL (libperfmgr) — `VR_MODE` per-domain performance levels, clocks HAL, config format |
+| [thermal-hal.md](thermal-hal.md) | thermal HAL — config format with `VrThreshold`, status poll, fan cooling device |
 
 The VrShell command reference lives with the shell specs
 (`research/shell/specs/46-vrshell-command-reference.md`).
