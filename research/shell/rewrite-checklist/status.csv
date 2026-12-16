@@ -1,1 +1,9 @@
 key,status,betta,pr,note
+java:systemux:com/oculus/tablet/library/common/models/LibrarySorter.java,rewritten,feature-library LibraryQuery.Sort,betta 207,least recent is listed unused in stock; dropped
+java:systemux:com/oculus/tablet/library/common/models/LibraryFilter.java,rewritten,feature-library LibraryQuery.Filter,betta 207,store/account filters dropped (installed/updates/not installed/demos/shared/prototypes/company managed)
+java:systemux:com/oculus/tablet/library/common/models/LibraryPlatform.java,read,,,Quest vs Go/Gear VR platform; Betta lists one platform (Go apps do not run on Quest 1)
+java:systemux:com/oculus/vrshell/util/LibrarySortUtil.java,rewritten,feature-library LibraryQuery.sort,betta 207,prototype org ids are server data (dropped)
+java:systemux:com/oculus/vrshell/util/LibraryFilterUtil.java,rewritten,feature-library LibraryQuery.matches,betta 207,Meta and tutorial package lists; queued-download and prototype rules need the store (dropped)
+java:systemux:com/oculus/vrshell/util/LibrarySortFilterDefaultsUtil.java,read,,,saved default sort/filter per device-config flag; Betta saves the last pick (LibraryFeature prefs)
+java:systemux:com/oculus/panelapp/library/utils/LibrarySearchUtil.java,read,,,explore-search hand-off needs Meta's store search (dropped); local search = LibraryQuery.matchesSearch
+java:systemux:com/oculus/panelapp/library/utils/LibraryInitialOrderUtils.java,dropped,,,first-run recency order for Meta's own apps and placeholder entries
