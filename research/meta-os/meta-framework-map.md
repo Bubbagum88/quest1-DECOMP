@@ -211,3 +211,12 @@ the part route 3 replaces with Monado; it has not been read yet.
 2. List what the 31 services call in AOSP that AOSP 10 doesn't have
    (anything missing would stop them loading on LineageOS).
 3. Same pass over `libosutils` and the native libraries that link it.
+
+## Detailed maps (2026-12-16)
+
+The services, the `services.jar` edits and the client library now have
+per-item references with the Betta or Lineage piece that replaces each:
+[framework-system-services.md](specs/interfaces/framework-system-services.md),
+[framework-services-jar.md](specs/interfaces/framework-services-jar.md),
+[framework-platform-library.md](specs/interfaces/framework-platform-library.md),
+and the generated [framework-index.md](specs/interfaces/framework-index.md).
