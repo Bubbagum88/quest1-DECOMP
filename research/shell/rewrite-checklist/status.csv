@@ -19,3 +19,8 @@ java:systemux:com/oculus/panelapp/controlbar/Action.java,read,,,action names clo
 java:systemux:com/oculus/panelapp/controlbar/controlbarmenu/,read,,,cast button state (disabled/castable/flyout/casting) and back state; Betta has no casting
 java:systemux:com/oculus/panelapp/controlbar/ControlBarIcon.java,read,,,icon names -> Meta's glyphs; Betta uses its own glyphs
 java:systemux:com/oculus/panelapp/anytimeui/bar/apps/DynamicAppsViewModel.java,rewritten,core RecentOrder.touch / Recents,betta 232,"recents rule (pinned never listed, visible keep place). Not taken: pin cap 5, permanent Explore/Store pins, Messenger/Share defaults (store/account apps); paused-app (Destination UI) entry needs Meta's pause flow"
+java:systemux:com/oculus/panelapp/destinationui/pause/,read,feature-destination DestinationFeature,,"title=app name, Resume / Quit labels already match Betta; GROUP/SOLO/RECENTLY_PLAYED states, invite and trial play-time are social/account-bound and not taken"
+java:systemux:com/oculus/panelapp/destinationui/prelaunch/,read,feature-destination DestinationFeature,,prelaunch Resume sends resumeDeferredLaunch as in Betta
+java:systemux:com/oculus/panelapp/destinationui/environmentloading/,read,,,loading screen for environments; owned by environments thread
+java:systemux:com/oculus/panelapp/destinationui/home/,dropped,,,social home side panel (friends/parties/presence)
+java:systemux:com/oculus/panelapp/destinationui/graphql/,dropped,,,Meta GraphQL
