@@ -34,11 +34,11 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `████████████████████` 20/20 | `███████████████████░` 19/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 51% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `██░░░░░░░░░░░░░░░░░░` 2/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 49% |
 | [Telemetry](#telemetry) | 9 | `██████████████████░░` 8/9 | `██████████████████░░` 8/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 46% |
-| [Android framework (Meta's changes)](#android-framework-metas-changes) | 9 | `████████████████████` 9/9 | `████████████████████` 9/9 | `███████░░░░░░░░░░░░░` 3/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 56% |
+| [Android framework (Meta's changes)](#android-framework-metas-changes) | 10 | `████████████████████` 10/10 | `████████████████████` 10/10 | `██████░░░░░░░░░░░░░░` 3/10 | `░░░░░░░░░░░░░░░░░░░░` 0/10 | 55% |
 | [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `██████░░░░░░░░░░░░░░` 4/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 55% |
 | [Vendor HALs](#vendor-hals) | 12 | `██████████████████░░` 11/12 | `██████████████████░░` 11/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 53% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████░░░░░░░░░░░░` 2/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 43% |
-| **All** | 105 | `███████████████████░` 101/105 | `███████████████████░` 98/105 | `████░░░░░░░░░░░░░░░░` 22/105 | `░░░░░░░░░░░░░░░░░░░░` 1/105 | 51% |
+| **All** | 106 | `███████████████████░` 102/106 | `███████████████████░` 99/106 | `████░░░░░░░░░░░░░░░░` 22/106 | `░░░░░░░░░░░░░░░░░░░░` 1/106 | 51% |
 
 Rows whose notes were read from another version: **3**
 - `com.oculus.guidebook`: notes from code 1; installed 331101542
@@ -56,7 +56,7 @@ Components by stage:
 - Listed: 4
 - Surveyed: 0
 - Decompiled: 3
-- Mapped: 76
+- Mapped: 77
 - Specced: 21
 - Replaced: 0
 - Verified: 1
@@ -65,7 +65,7 @@ Components by target:
 
 - **replace** (Replace with our own open code): 30
 - **unneeded** (Make unneeded (accountless), then disable after a test): 23
-- **keep** (Keep Meta's (a blob or a dependency) for now): 46
+- **keep** (Keep Meta's (a blob or a dependency) for now): 47
 - **undecided** (Not decided; study first): 5
 - **never** (Never touch): 1
 
@@ -121,7 +121,7 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Specced | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[vrdriver-runtime.md](research/meta-os/specs/interfaces/vrdriver-runtime.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrruntimeservice.so/README.txt) | The VR runtime: compositor, VrApi, tracking host. Compositor display path mapped 2026-12-14: front-buffer EGL surface, distortion model, CAC and mura flags. 2026-12-16: all 14 native libraries indexed; rssdk RPC calls (swapchains, Guardian, spaces, focus, perf) with field lists in runtime-ipc.md; stock-vs-Monado OpenXR extension list in the runtime map |
+| `com.oculus.systemdriver (VrDriver)` | /system/priv-app/VrDriver | 50.0.0.198.257 (455911129) | Specced | replace | Lineage | Monado (OpenXR runtime and compositor) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[vrdriver-runtime.md](research/meta-os/specs/interfaces/vrdriver-runtime.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrruntimeservice.so/README.txt)<br>[runtime-client.md](research/meta-os/specs/interfaces/runtime-client.md)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrapiimpl.so/README.txt) | The VR runtime: compositor, VrApi, tracking host. Compositor display path mapped 2026-12-14: front-buffer EGL surface, distortion model, CAC and mura flags. 2026-12-16: all 14 native libraries indexed; rssdk RPC calls (swapchains, Guardian, spaces, focus, perf) with field lists in runtime-ipc.md; stock-vs-Monado OpenXR extension list in the runtime map |
 | `com.oculus.guardian` | /system/priv-app/Guardian | 50.0.0.198.257 (455911167) | Specced | replace | Root, Lineage | Settings page (Root); boundary drawing is new code on Monado | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[guardian-boundary.md](research/meta-os/specs/guardian-boundary.md)<br>[panel-apps-port-map.md](research/shell/panel-apps-port-map.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md) | Decompiled 2026-12-13 (jadx + Ghidra, native libguardian.so in full); setup confirm flow in spec 45; boundary storage and drawing in research/meta-os/specs/guardian-boundary.md |
 | `com.oculus.guardianresources` | /system/app/GuardianResources | 49.0.0.0.374 (455911179) | Mapped | replace | Lineage | Goes with Guardian | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) |  |
 | `com.oculus.mrservice` | /system/priv-app/MrServiceMonterey | 50.0.0.198.257 (455911146) | Mapped | replace | Lineage | Camera frames into a Monado passthrough layer (none exists yet) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Passthrough |
@@ -198,6 +198,7 @@ Meta code.
 | `Native AOSP patches (libandroid_runtime, audioflinger: libosutils)` | /system/lib64 | firmware | Mapped | replace | Lineage |  | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | Also libgui + SurfaceFlinger: per-layer OvrState (CAC) and VR mura correction passed to the composer (2026-12-14) |
 | `Features and privileged permissions (oculus.* XMLs)` | /system/etc/permissions | firmware | Mapped | keep | Lineage | Copied as files | [meta-framework-map.md](research/meta-os/meta-framework-map.md) |  |
 | `libvrapi.so and OpenXR forward loader` | /system/lib64 | firmware | Mapped | replace | Lineage | Khronos OpenXR loader pointing at Monado; no VrApi counterpart | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/lib64_libvrapi.so/README.txt)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md) |  |
+| `libossdk.oculus.so (OSSDK tracking and input client)` | /system/lib64 | firmware | Mapped | keep |  | Kept as a blob on Lineage: q1posed loads it to read poses | [tracking-shm-layouts.md](research/meta-os/specs/interfaces/tracking-shm-layouts.md)<br>[README.txt](research/meta-os/native-index/lib64_libossdk.oculus.so/README.txt) | Reads the trackingservice shared memory (head, controller, hand, body, anchor); 2026-12-17: head record, history ring and seqlock layout read |
 
 ## Native daemons
 

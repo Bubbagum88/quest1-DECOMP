@@ -17,10 +17,10 @@ shell and system services) and [monado-quest1](https://github.com/Bubbagum88/mon
 - **In progress** (17): Some of our code exists; parts are missing.
 - **Built** (3): Our replacement is built and merged; not yet seen on the headset.
 - **Verified** (4): Our replacement was seen working on the headset.
-- **Kept** (37): Meta's stays for now (a blob, or something we depend on).
+- **Kept** (38): Meta's stays for now (a blob, or something we depend on).
 - **Dropped** (25): Not needed on our OS (account, store, telemetry); nothing to write.
 
-Of 105 components, 43 are ours to write: 4 verified, 3 built, 17 in progress, 19 not started.
+Of 106 components, 43 are ours to write: 4 verified, 3 built, 17 in progress, 19 not started.
 
 | Layer | Not started | In progress | Built | Verified | Kept | Dropped |
 | --- | --: | --: | --: | --: | --: | --: |
@@ -28,7 +28,7 @@ Of 105 components, 43 are ours to write: 4 verified, 3 built, 17 in progress, 19
 | [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 4 | 6 | 1 | 1 | 8 | 0 |
 | [Account, store, updates, social](#account-store-updates-social) | 0 | 0 | 0 | 0 | 9 | 15 |
 | [Telemetry](#telemetry) | 4 | 0 | 0 | 0 | 0 | 5 |
-| [Android framework (Meta's changes)](#android-framework-metas-changes) | 5 | 1 | 1 | 0 | 2 | 0 |
+| [Android framework (Meta's changes)](#android-framework-metas-changes) | 5 | 1 | 1 | 0 | 3 | 0 |
 | [Native daemons](#native-daemons) | 4 | 3 | 1 | 2 | 2 | 1 |
 | [Vendor HALs](#vendor-hals) | 1 | 0 | 0 | 0 | 11 | 0 |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 0 | 0 | 0 | 1 | 3 | 1 |
@@ -55,7 +55,7 @@ Of 105 components, 43 are ours to write: 4 verified, 3 built, 17 in progress, 19
 
 | Component | Rewrite | Stage | Specs | Maps and notes | Our code | Claimed by | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| com.oculus.systemdriver (VrDriver) | Verified | specced | [vrdriver-runtime.md](research/meta-os/specs/interfaces/vrdriver-runtime.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrruntimeservice.so/README.txt) | [monado `src/xrt/drivers/quest1/`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/drivers/quest1/)<br>[monado `src/xrt/targets/common/target_builder_quest1.c`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/targets/common/target_builder_quest1.c)<br>[monado `QUEST1.md`](https://github.com/Bubbagum88/monado-quest1/tree/main/QUEST1.md) | maintainer (runtime agent) | Monado drew hello_xr and Betta Home on the Lineage headset (2026-12-15/16). Later drops (pacing, recenter, present mode) not all headset-checked. |
+| com.oculus.systemdriver (VrDriver) | Verified | specced | [vrdriver-runtime.md](research/meta-os/specs/interfaces/vrdriver-runtime.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md)<br>[runtime-client.md](research/meta-os/specs/interfaces/runtime-client.md) | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrruntimeservice.so/README.txt)<br>[README.txt](research/meta-os/native-index/vrdriver_libvrapiimpl.so/README.txt) | [monado `src/xrt/drivers/quest1/`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/drivers/quest1/)<br>[monado `src/xrt/targets/common/target_builder_quest1.c`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/targets/common/target_builder_quest1.c)<br>[monado `QUEST1.md`](https://github.com/Bubbagum88/monado-quest1/tree/main/QUEST1.md) | maintainer (runtime agent) | Monado drew hello_xr and Betta Home on the Lineage headset (2026-12-15/16). Later drops (pacing, recenter, present mode) not all headset-checked. |
 | `com.oculus.guardian` | In progress | specced | [45-guardian-setup-confirm.md](research/shell/specs/45-guardian-setup-confirm.md)<br>[guardian-boundary.md](research/meta-os/specs/guardian-boundary.md)<br>[runtime-ipc.md](research/meta-os/specs/interfaces/runtime-ipc.md) | [com.oculus.guardian/NOTES.md](meta-apps/com.oculus.guardian/NOTES.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[panel-apps-port-map.md](research/shell/panel-apps-port-map.md)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md) | [betta `core/`](https://github.com/Bubbagum88/betta-quest/tree/lineage/core/)<br>[betta `docs/PLAYSPACE-LINEAGE.md`](https://github.com/Bubbagum88/betta-quest/tree/lineage/docs/PLAYSPACE-LINEAGE.md)<br>[monado `src/xrt/drivers/quest1/quest1_track_shm.h`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/drivers/quest1/quest1_track_shm.h) | maintainer (Guardian and homes agent) | Monado keeps a floor and boundary that Betta sets (monado-quest1 PR 7); Betta has the Guardian state model. Not headset-tested. |
 | `com.oculus.guardianresources` | Not started | mapped | - | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | - | - | Goes with Guardian. |
 | `com.oculus.mrservice` | Not started | mapped | - | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | - | - | No passthrough layer in Monado yet. |
@@ -132,6 +132,7 @@ Of 105 components, 43 are ours to write: 4 verified, 3 built, 17 in progress, 19
 | Native AOSP patches (libandroid_runtime, audioflinger: libosutils) | Not started | mapped | - | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md) | - | - | - |
 | Features and privileged permissions (oculus.* XMLs) | Kept | mapped | - | [meta-framework-map.md](research/meta-os/meta-framework-map.md) | - | - | Copied as files |
 | libvrapi.so and OpenXR forward loader | Built | mapped | - | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/lib64_libvrapi.so/README.txt)<br>[vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md) | [monado `src/xrt/targets/`](https://github.com/Bubbagum88/monado-quest1/tree/main/src/xrt/targets/)<br>[monado `QUEST1.md`](https://github.com/Bubbagum88/monado-quest1/tree/main/QUEST1.md) | maintainer (runtime agent) | Khronos loader pointing at Monado; no VrApi counterpart. |
+| libossdk.oculus.so (OSSDK tracking and input client) | Kept | mapped | [tracking-shm-layouts.md](research/meta-os/specs/interfaces/tracking-shm-layouts.md) | [README.txt](research/meta-os/native-index/lib64_libossdk.oculus.so/README.txt) | - | - | Kept as a blob on Lineage: q1posed loads it to read poses |
 
 ## Native daemons
 

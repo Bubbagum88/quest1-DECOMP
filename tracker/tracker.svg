@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <rect width="900" height="370" rx="10" fill="#0f172a"/>
-<text x="16" y="30" font-size="17" font-weight="600" fill="#e2e8f0">Decomp tracker: 105 Meta components by stage</text>
+<text x="16" y="30" font-size="17" font-weight="600" fill="#e2e8f0">Decomp tracker: 106 Meta components by stage</text>
 <text x="16" y="71" font-size="13" fill="#e2e8f0">Shell and UI (13)</text>
 <rect x="270.0" y="58" width="360.0" height="18" fill="#2563eb"><title>Shell and UI: 9 mapped</title></rect>
 <text x="450.0" y="71" font-size="11" fill="#fff" text-anchor="middle">9</text>
@@ -31,12 +31,12 @@
 <rect x="732.2" y="148" width="57.8" height="18" fill="#0d9488"><title>Telemetry: 1 specced</title></rect>
 <text x="761.1" y="161" font-size="11" fill="#fff" text-anchor="middle">1</text>
 <text x="802" y="161" font-size="13" fill="#94a3b8">46%</text>
-<text x="16" y="191" font-size="13" fill="#e2e8f0">Android framework (Meta's changes) (9)</text>
-<rect x="270.0" y="178" width="346.7" height="18" fill="#2563eb"><title>Android framework (Meta's changes): 6 mapped</title></rect>
-<text x="443.3" y="191" font-size="11" fill="#fff" text-anchor="middle">6</text>
-<rect x="616.7" y="178" width="173.3" height="18" fill="#0d9488"><title>Android framework (Meta's changes): 3 specced</title></rect>
-<text x="703.3" y="191" font-size="11" fill="#fff" text-anchor="middle">3</text>
-<text x="802" y="191" font-size="13" fill="#94a3b8">56%</text>
+<text x="16" y="191" font-size="13" fill="#e2e8f0">Android framework (Meta's changes) (10)</text>
+<rect x="270.0" y="178" width="364.0" height="18" fill="#2563eb"><title>Android framework (Meta's changes): 7 mapped</title></rect>
+<text x="452.0" y="191" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<rect x="634.0" y="178" width="156.0" height="18" fill="#0d9488"><title>Android framework (Meta's changes): 3 specced</title></rect>
+<text x="712.0" y="191" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<text x="802" y="191" font-size="13" fill="#94a3b8">55%</text>
 <text x="16" y="221" font-size="13" fill="#e2e8f0">Native daemons (13)</text>
 <rect x="270.0" y="208" width="360.0" height="18" fill="#2563eb"><title>Native daemons: 9 mapped</title></rect>
 <text x="450.0" y="221" font-size="11" fill="#fff" text-anchor="middle">9</text>
@@ -61,15 +61,15 @@
 <rect x="686.0" y="268" width="104.0" height="18" fill="#22c55e"><title>Kernel, boot and firmware: 1 verified</title></rect>
 <text x="738.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
 <text x="802" y="281" font-size="13" fill="#94a3b8">43%</text>
-<text x="16" y="311" font-size="13" fill="#e2e8f0" font-weight="600">All (105)</text>
-<rect x="270.0" y="298" width="19.8" height="18" fill="#475569"><title>All: 4 listed</title></rect>
-<text x="279.9" y="311" font-size="11" fill="#fff" text-anchor="middle">4</text>
-<rect x="289.8" y="298" width="14.9" height="18" fill="#7c3aed"><title>All: 3 decompiled</title></rect>
-<rect x="304.7" y="298" width="376.4" height="18" fill="#2563eb"><title>All: 76 mapped</title></rect>
-<text x="492.9" y="311" font-size="11" fill="#fff" text-anchor="middle">76</text>
-<rect x="681.0" y="298" width="104.0" height="18" fill="#0d9488"><title>All: 21 specced</title></rect>
-<text x="733.0" y="311" font-size="11" fill="#fff" text-anchor="middle">21</text>
-<rect x="785.0" y="298" width="5.0" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
+<text x="16" y="311" font-size="13" fill="#e2e8f0" font-weight="600">All (106)</text>
+<rect x="270.0" y="298" width="19.6" height="18" fill="#475569"><title>All: 4 listed</title></rect>
+<text x="279.8" y="311" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<rect x="289.6" y="298" width="14.7" height="18" fill="#7c3aed"><title>All: 3 decompiled</title></rect>
+<rect x="304.3" y="298" width="377.7" height="18" fill="#2563eb"><title>All: 77 mapped</title></rect>
+<text x="493.2" y="311" font-size="11" fill="#fff" text-anchor="middle">77</text>
+<rect x="682.1" y="298" width="103.0" height="18" fill="#0d9488"><title>All: 21 specced</title></rect>
+<text x="733.6" y="311" font-size="11" fill="#fff" text-anchor="middle">21</text>
+<rect x="785.1" y="298" width="4.9" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
 <text x="802" y="311" font-size="13" fill="#94a3b8">51%</text>
 <rect x="16" y="340" width="12" height="12" fill="#475569"/>
 <text x="33" y="350" font-size="12" fill="#94a3b8">Listed</text>
