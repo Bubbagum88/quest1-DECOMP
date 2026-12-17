@@ -8,6 +8,10 @@ on:
       - tools/check_specs_known.txt
       - research/shell/coverage.md
       - tools/check_coverage.py
+      - research/shell/port-map/**
+      - tools/shell_port_map.py
+      - research/shell/rewrite-checklist/**
+      - tools/shell_rewrite_checklist.py
 
 jobs:
   specs:
@@ -16,3 +20,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/check_specs.py
       - run: python3 tools/check_coverage.py
+      - run: python3 tools/shell_port_map.py --check
+      - run: python3 tools/shell_rewrite_checklist.py --check
