@@ -38,19 +38,19 @@
 <text x="703.3" y="191" font-size="11" fill="#fff" text-anchor="middle">3</text>
 <text x="802" y="191" font-size="13" fill="#94a3b8">56%</text>
 <text x="16" y="221" font-size="13" fill="#e2e8f0">Native daemons (13)</text>
-<rect x="270.0" y="208" width="440.0" height="18" fill="#2563eb"><title>Native daemons: 11 mapped</title></rect>
-<text x="490.0" y="221" font-size="11" fill="#fff" text-anchor="middle">11</text>
-<rect x="710.0" y="208" width="80.0" height="18" fill="#0d9488"><title>Native daemons: 2 specced</title></rect>
-<text x="750.0" y="221" font-size="11" fill="#fff" text-anchor="middle">2</text>
-<text x="802" y="221" font-size="13" fill="#94a3b8">53%</text>
+<rect x="270.0" y="208" width="360.0" height="18" fill="#2563eb"><title>Native daemons: 9 mapped</title></rect>
+<text x="450.0" y="221" font-size="11" fill="#fff" text-anchor="middle">9</text>
+<rect x="630.0" y="208" width="160.0" height="18" fill="#0d9488"><title>Native daemons: 4 specced</title></rect>
+<text x="710.0" y="221" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<text x="802" y="221" font-size="13" fill="#94a3b8">55%</text>
 <text x="16" y="251" font-size="13" fill="#e2e8f0">Vendor HALs (12)</text>
 <rect x="270.0" y="238" width="43.3" height="18" fill="#475569"><title>Vendor HALs: 1 listed</title></rect>
 <text x="291.7" y="251" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<rect x="313.3" y="238" width="303.3" height="18" fill="#2563eb"><title>Vendor HALs: 7 mapped</title></rect>
-<text x="465.0" y="251" font-size="11" fill="#fff" text-anchor="middle">7</text>
-<rect x="616.7" y="238" width="173.3" height="18" fill="#0d9488"><title>Vendor HALs: 4 specced</title></rect>
-<text x="703.3" y="251" font-size="11" fill="#fff" text-anchor="middle">4</text>
-<text x="802" y="251" font-size="13" fill="#94a3b8">51%</text>
+<rect x="313.3" y="238" width="260.0" height="18" fill="#2563eb"><title>Vendor HALs: 6 mapped</title></rect>
+<text x="443.3" y="251" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<rect x="573.3" y="238" width="216.7" height="18" fill="#0d9488"><title>Vendor HALs: 5 specced</title></rect>
+<text x="681.7" y="251" font-size="11" fill="#fff" text-anchor="middle">5</text>
+<text x="802" y="251" font-size="13" fill="#94a3b8">53%</text>
 <text x="16" y="281" font-size="13" fill="#e2e8f0">Kernel, boot and firmware (5)</text>
 <rect x="270.0" y="268" width="104.0" height="18" fill="#475569"><title>Kernel, boot and firmware: 1 listed</title></rect>
 <text x="322.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
@@ -65,10 +65,10 @@
 <rect x="270.0" y="298" width="19.8" height="18" fill="#475569"><title>All: 4 listed</title></rect>
 <text x="279.9" y="311" font-size="11" fill="#fff" text-anchor="middle">4</text>
 <rect x="289.8" y="298" width="14.9" height="18" fill="#7c3aed"><title>All: 3 decompiled</title></rect>
-<rect x="304.7" y="298" width="391.2" height="18" fill="#2563eb"><title>All: 79 mapped</title></rect>
-<text x="500.3" y="311" font-size="11" fill="#fff" text-anchor="middle">79</text>
-<rect x="695.9" y="298" width="89.1" height="18" fill="#0d9488"><title>All: 18 specced</title></rect>
-<text x="740.5" y="311" font-size="11" fill="#fff" text-anchor="middle">18</text>
+<rect x="304.7" y="298" width="376.4" height="18" fill="#2563eb"><title>All: 76 mapped</title></rect>
+<text x="492.9" y="311" font-size="11" fill="#fff" text-anchor="middle">76</text>
+<rect x="681.0" y="298" width="104.0" height="18" fill="#0d9488"><title>All: 21 specced</title></rect>
+<text x="733.0" y="311" font-size="11" fill="#fff" text-anchor="middle">21</text>
 <rect x="785.0" y="298" width="5.0" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
 <text x="802" y="311" font-size="13" fill="#94a3b8">51%</text>
 <rect x="16" y="340" width="12" height="12" fill="#475569"/>

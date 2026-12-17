@@ -465,7 +465,7 @@ address	size	chunk	source	attributed	status	betta	note
 001c1914	216	part001.c			unread		
 001c1a60	1878	part001.c			unread		
 001c2444	444	part001.c			unread		
-001c2600	3164	part001.c	VrShell/Src/Input/Shaka/AndroidDriver.cpp	own	read		Android input driver frame: maps Android keyboard/mouse/gamepad events onto input devices; a mouse or keyboard device counts as active for 30 s after its last state change; the tracked keyboard has exactly one pose.
+001c2600	3164	part001.c	VrShell/Src/Input/Shaka/AndroidDriver.cpp	own	rewritten	betta xr-home/src/main/cpp/wm/wm_devices.c wm_android_device_active PR betta 201/209	Android input driver frame: maps Android keyboard/mouse/gamepad events onto input devices; a mouse or keyboard device counts as active for 30 s after its last state change; the tracked keyboard has exactly one pose.
 001c33f4	1780	part001.c	VrShell/Src/Input/Shaka/AndroidDriver.cpp	between	unread		
 001c3b18	54	part001.c	VrShell/Src/Input/Shaka/AndroidDriver.cpp	between	unread		
 001c3b4e	214	part001.c	VrShell/Src/Input/Shaka/AndroidDriver.cpp	between	unread		
@@ -1277,7 +1277,7 @@ address	size	chunk	source	attributed	status	betta	note
 00218508	200	part001.c			unread		
 002185d4	14	part001.c			unread		
 002185e4	204	part001.c			unread		
-00218720	928	part001.c	Common/Shaka/cpp/Preprocessors/AndroidButtonsPreprocessor.cpp	own	read		Android key buttons (1 and 2): a key press is reported as held only within 0.4 s of its down event unless still down; for Android key devices, not OpenXR controllers.
+00218720	928	part001.c	Common/Shaka/cpp/Preprocessors/AndroidButtonsPreprocessor.cpp	own	rewritten	betta xr-home/src/main/cpp/wm/wm_devices.c wm_android_key_held PR betta 201/209	Android key buttons (1 and 2): a key press is reported as held only within 0.4 s of its down event unless still down; for Android key devices, not OpenXR controllers.
 00218b24	6	part001.c			unread		
 00218b2a	6	part001.c			unread		
 00218b30	204	part001.c			unread		

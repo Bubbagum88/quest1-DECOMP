@@ -6,10 +6,10 @@ Firmware `user-49845030443200410` (v50).
 
 | Part | Done | unread | read | rewritten | dropped | elsewhere | library | List |
 |---|---|---|---|---|---|---|---|---|
-| Java com.oculus.systemux | 6061 / 7232 (83 %) | 1171 | 3 | 4 | 1324 | 492 | 4238 | [java-systemux.md](java-systemux.md) |
+| Java com.oculus.systemux | 6107 / 7232 (84 %) | 1125 | 40 | 5 | 1334 | 492 | 4236 | [java-systemux.md](java-systemux.md) |
 | Java com.oculus.vrshell | 1830 / 2818 (64 %) | 988 | 0 | 0 | 0 | 0 | 1830 | [java-vrshell.md](java-vrshell.md) |
 | Java com.oculus.shellenv | 134 / 255 (52 %) | 121 | 0 | 0 | 0 | 0 | 134 | [java-shellenv.md](java-shellenv.md) |
 | Java com.oculus.vrshell.desktop | 422 / 504 (83 %) | 82 | 0 | 0 | 0 | 0 | 422 | [java-desktop.md](java-desktop.md) |
-| Native libshell.so | 382 / 10633 (3 %) | 10251 | 314 | 62 | 6 | 0 | 0 | [native-libshell.md](native-libshell.md) |
+| Native libshell.so | 382 / 10633 (3 %) | 10251 | 312 | 64 | 6 | 0 | 0 | [native-libshell.md](native-libshell.md) |
 
 Done counts everything that needs no more reading: read, rewritten, dropped, owned by another thread, or a third-party library.

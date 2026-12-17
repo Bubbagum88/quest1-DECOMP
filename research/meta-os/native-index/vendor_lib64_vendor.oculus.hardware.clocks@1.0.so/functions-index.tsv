@@ -1,0 +1,159 @@
+address	name	size	chunk	strings_referenced
+0010ae74	__on_dlclose	12	part001.c	
+0010ae80	__emutls_unregister_key	4	part001.c	
+0010ae88	static_constructor	304	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010afb8	set	140	part001.c	
+0010b044	string<decltype(nullptr)>	152	part001.c	
+0010b0dc	set	140	part001.c	
+0010b168	static_destructor	208	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010b238	interfaceChain	220	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010b314	~hidl_vec	100	part001.c	
+0010b378	debug	16	part001.c	
+0010b388	interfaceDescriptor	148	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010b41c	getHashChain	188	part001.c	
+0010b4d8	setHALInstrumentation	16	part001.c	
+0010b4e8	linkToDeath	32	part001.c	
+0010b508	ping	16	part001.c	
+0010b518	getDebugInfo	124	part001.c	
+0010b594	notifySyspropsChanged	44	part001.c	
+0010b5c0	unlinkToDeath	32	part001.c	
+0010b5e0	castFrom	192	part001.c	
+0010b6a0	castFrom	164	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010b744	castInterface<vendor::oculus::hardware::clocks::V1_0::IClocks,android::hidl::base::V1_0::IBase,vendor::oculus::hardware::clocks::V1_0::BpHwClocks>	484	part001.c	
+0010b928	BpHwClocks	344	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010ba80	BpHwClocks	360	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010bbe8	_hidl_getAvailableCpuFrequencies	696	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks | Null synchronous callback passed. | HIDL::IClocks::getAvailableCpuFrequencies::client
+0010bea0	_hidl_getAvailableGpuFrequencies	696	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks | Null synchronous callback passed. | HIDL::IClocks::getAvailableGpuFrequencies::client
+0010c158	getAvailableCpuFrequencies	148	part001.c	
+0010c1ec	getAvailableGpuFrequencies	148	part001.c	
+0010c280	interfaceChain	164	part001.c	
+0010c324	debug	24	part001.c	
+0010c33c	interfaceDescriptor	164	part001.c	
+0010c3e0	getHashChain	164	part001.c	
+0010c484	setHALInstrumentation	16	part001.c	
+0010c494	linkToDeath	460	part001.c	
+0010c660	ping	16	part001.c	
+0010c670	getDebugInfo	164	part001.c	
+0010c714	notifySyspropsChanged	16	part001.c	
+0010c724	unlinkToDeath	432	part001.c	
+0010c8d4	BnHwClocks	480	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010cab4	operator=	116	part001.c	
+0010cb28	get	88	part001.c	
+0010cb80	get	88	part001.c	
+0010cbd8	BnHwClocks	488	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010cdc0	~BnHwClocks	240	part001.c	
+0010ceb0	eraseIfEqual	160	part001.c	
+0010cf50	~BnHwClocks	44	part001.c	
+0010cf7c	~BnHwClocks	48	part001.c	
+0010cfac	~BnHwClocks	56	part001.c	
+0010cfe4	~BnHwClocks	52	part001.c	
+0010d018	~BnHwClocks	8	part001.c	
+0010d020	~BnHwClocks	16	part001.c	
+0010d030	_hidl_getAvailableCpuFrequencies	432	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks | HIDL::IClocks::getAvailableCpuFrequencies::server | vendor.oculus.hardware.clocks@1.0::Clocks | getAvailableCpuFrequencies: _hidl_cb not called, but must be called once.
+0010d1e0	_hidl_getAvailableGpuFrequencies	432	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks | HIDL::IClocks::getAvailableGpuFrequencies::server | vendor.oculus.hardware.clocks@1.0::Clocks | getAvailableGpuFrequencies: _hidl_cb not called, but must be called once.
+0010d390	ping	16	part001.c	
+0010d3a0	getDebugInfo	164	part001.c	
+0010d444	onTransact	428	part001.c	
+0010d5f0	BsClocks	308	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010d724	BsClocks	288	part001.c	vendor.oculus.hardware.clocks@1.0 | IClocks
+0010d844	addOnewayTask	180	part001.c	Passthrough oneway function queue exceeds maximum size.
+0010d8f8	tryGetService	12	part001.c	
+0010d904	getServiceInternal<vendor::oculus::hardware::clocks::V1_0::BpHwClocks,vendor::oculus::hardware::clocks::V1_0::IClocks,void,void>	348	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010da60	getService	12	part001.c	
+0010da6c	registerAsService	144	part001.c	
+0010dafc	registerForNotifications	264	part001.c	vendor.oculus.hardware.clocks@1.0::IClocks
+0010dc04	isRemote	8	part001.c	
+0010dc0c	~IBase	8	part001.c	
+0010dc14	~IBase	40	part001.c	
+0010dc3c	~IBase	20	part001.c	
+0010dc50	~IBase	48	part001.c	
+0010dc80	~BpInterface	4	part001.c	
+0010dc84	onAsBinder	8	part001.c	
+0010dc8c	onAsBinder	8	part001.c	
+0010dc94	isRemote	8	part001.c	
+0010dc9c	~BpHwClocks	172	part001.c	
+0010dd48	~BpHwClocks	184	part001.c	
+0010de00	~BpHwClocks	160	part001.c	
+0010dea0	~BpHwClocks	180	part001.c	
+0010df54	~BpHwClocks	160	part001.c	
+0010dff4	~BpHwClocks	176	part001.c	
+0010e0a4	~BpHwClocks	156	part001.c	
+0010e140	~BpHwClocks	180	part001.c	
+0010e1f4	~BpHwClocks	180	part001.c	
+0010e2a8	~BpHwClocks	192	part001.c	
+0010e368	interfaceChain	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::interfaceChain::passthrough
+0010e4f8	debug	324	part001.c	HIDL::IClocks::debug::passthrough
+0010e63c	interfaceDescriptor	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::interfaceDescriptor::passthrough
+0010e7cc	getHashChain	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::getHashChain::passthrough
+0010e95c	setHALInstrumentation	52	part001.c	
+0010e990	linkToDeath	376	part001.c	HIDL::IClocks::linkToDeath::passthrough
+0010eb08	ping	300	part001.c	HIDL::IClocks::ping::passthrough
+0010ec34	getDebugInfo	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::getDebugInfo::passthrough
+0010edc4	notifySyspropsChanged	312	part001.c	HIDL::IClocks::notifySyspropsChanged::passthrough
+0010eefc	unlinkToDeath	360	part001.c	HIDL::IClocks::unlinkToDeath::passthrough
+0010f064	~BsClocks	120	part001.c	
+0010f0dc	~BsClocks	128	part001.c	
+0010f15c	getAvailableCpuFrequencies	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::getAvailableCpuFrequencies::passthrough
+0010f2ec	getAvailableGpuFrequencies	400	part001.c	Null synchronous callback passed. | HIDL::IClocks::getAvailableGpuFrequencies::passthrough
+0010f47c	~BsClocks	108	part001.c	
+0010f4e8	~BsClocks	128	part001.c	
+0010f568	~BsClocks	132	part001.c	
+0010f5ec	~BsClocks	140	part001.c	
+0010f678	~__vector_base	56	part001.c	
+0010f6b0	clear	96	part001.c	
+0010f710	__throw_bad_function_call	12	part001.c	
+0010f71c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+0010f7dc	__find_equal<std::string>	292	part001.c	
+0010f900	__insert_node_at	84	part001.c	
+0010f954	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0010faec	operator=	140	part001.c	
+0010fb78	~__func	4	part001.c	
+0010fb7c	__clone	36	part001.c	
+0010fba0	__clone	16	part001.c	
+0010fbb0	destroy	4	part001.c	
+0010fbb4	operator()	184	part001.c	
+0010fc6c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+0010fd2c	__find_equal<std::string>	292	part001.c	
+0010fe50	__insert_node_at	84	part001.c	
+0010fea4	__clone	36	part001.c	
+0010fec8	__clone	16	part001.c	
+0010fed8	operator()	184	part001.c	
+0010ff90	__erase_unique<std::string>	68	part001.c	
+0010ffd4	find<std::string>	268	part001.c	
+001100e0	erase	112	part001.c	
+00110150	__remove_node_pointer	132	part001.c	
+001101d4	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+00110588	__erase_unique<std::string>	68	part001.c	
+001105cc	find<std::string>	268	part001.c	
+001106d8	erase	112	part001.c	
+00110748	operator=	268	part001.c	hidl_vec can't hold more than 2^32 elements.
+00110854	operator=	200	part001.c	hidl_vec can't hold more than 2^32 elements.
+0011091c	StatusOf<bool,android::sp<vendor::oculus::hardware::clocks::V1_0::IClocks>>	180	part001.c	cannot call statusOf on an OK Status or an unchecked status
+001109d0	__value_func	104	part001.c	
+00110a38	__push_back_slow_path<android::sp<android::hardware::hidl_binder_death_recipient>>	336	part001.c	
+00110b88	~__split_buffer	56	part001.c	
+00110bc0	__destruct_at_end	92	part001.c	
+00110c1c	__destruct_at_end	100	part001.c	
+00110c80	operator=	100	part001.c	
+00110ce4	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+00110d58	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+00110dcc	erase	68	part001.c	
+00110e10	__clone	64	part001.c	
+00110e50	__clone	32	part001.c	
+00110e70	operator()	328	part001.c	vendor.oculus.hardware.clocks@1.0::Clocks | getAvailableCpuFrequencies: _hidl_cb called a second time, but must be called once.
+00110fb8	__clone	64	part001.c	
+00110ff8	__clone	32	part001.c	
+00111018	operator()	328	part001.c	vendor.oculus.hardware.clocks@1.0::Clocks | getAvailableGpuFrequencies: _hidl_cb called a second time, but must be called once.
+00111160	operator.cast.to.sp	76	part001.c	
+001111ac	~Return	60	part001.c	
+001111e8	__clone	56	part001.c	
+00111220	__clone	24	part001.c	
+00111238	operator()	108	part001.c	
+001112a4	~__func	44	part001.c	
+001112d0	~__func	72	part001.c	
+00111318	__clone	88	part001.c	
+00111370	__clone	44	part001.c	
+0011139c	destroy	32	part001.c	
+001113bc	destroy_deallocate	60	part001.c	
+001113f8	operator()	140	part001.c	
+00111490	FUN_00111490	20	part001.c	

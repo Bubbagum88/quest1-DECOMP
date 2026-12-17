@@ -1,0 +1,316 @@
+address	name	size	chunk	strings_referenced
+001114e0	entry	12	part001.c	
+001114ec	FUN_001114ec	4	part001.c	
+00111528	GetTypeInfo	216	part001.c	ovrRenderModelControllerInfo_
+00111644	ripc_impl_reflect_getMembersList_<void>	320	part001.c	isLeft | deviceId | int64_t
+00111784	InitServer	424	part001.c	RenderModelServer
+0011196c	RegisterRPC	584	part001.c	REFLECT [RUNTIMEIPC] | FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(2380): "You must call REGISTER_RPC_HANDLER before InitServerInternal" | FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(2386): "RegisterRPC: Hash collision V1. Rename RPC" | FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(2394): "Reg
+00111c48	InitServerInternal	528	part001.c	
+00111ea8	TypeInfo_Struct	228	part001.c	
+00111fe4	FUN_00111fe4	12	part001.c	
+00111ff0	FinalizeMembers	884	part001.c	REFLECT [RUNTIMEIPC] | Duplicate member names: struct = %s, member = %s | FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflect.h(678): "Member already exists! Verify structure reflection isn't using duplicate names!" | Hash collision in struct %s, members %s (hash = %x) and %s (hash = %x) | FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflect.h(689): "Me
+001123c8	~TypeInfo_Struct	108	part001.c	
+00112434	~TypeInfo_Struct	104	part001.c	
+0011249c	GetFullName	144	part001.c	
+0011252c	GetMinStorageSize	148	part001.c	
+001125c0	CanMemCopy	8	part001.c	
+001125c8	serialize	932	part001.c	
+0011296c	~TypeInfo	4	part001.c	
+00112970	GetMinStorageSize	8	part001.c	
+00112978	__emplace_unique_key_args<unsigned_int,std::__ndk1::piecewise_construct_t_const&,std::__ndk1::tuple<unsigned_int_const&>,std::__ndk1::tuple<>>	604	part001.c	
+00112be8	rehash	252	part001.c	
+00112ce4	FUN_00112ce4	60	part001.c	
+00112d34	FUN_00112d34	48	part001.c	
+00112d64	__rehash	504	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00112f5c	SerializeAtOffsetImpl	300	part001.c	REFLECT [RUNTIMEIPC] | Not allowed to read past cursor offset: %zu required: %zu | Not allowed to write past cursor offset: %zu required: %zu | Buffer capacity is not large enough for serialized data. Capacity at: %zu and size required: %zu
+00113088	FindRPCHandlerV1	308	part001.c	
+001131bc	FindRPCHandlerV2	308	part001.c	
+001132f0	__emplace_unique_key_args<unsigned_int,std::__ndk1::piecewise_construct_t_const&,std::__ndk1::tuple<unsigned_int_const&>,std::__ndk1::tuple<>>	604	part001.c	
+00113590	rehash	252	part001.c	
+0011368c	__rehash	504	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00113884	RequestCallback	4	part001.c	
+00113888	SystemEventCallback	36	part001.c	
+001138ac	GetPackageVersion	1144	part001.c	android/content/Context | getPackageName | ()Ljava/lang/String; | getPackageManager | ()Landroid/content/pm/PackageManager; | android/content/pm/PackageManager | getPackageInfo | (Ljava/lang/String;I)Landroid/content/pm/PackageInfo; | android/content/pm/PackageInfo | versionName
+00113d90	HandleRequest	872	part001.c	
+001141a4	~ReaderMemory	96	part001.c	
+00114204	BufferData	8	part001.c	
+0011420c	BufferCapacity	8	part001.c	
+00114214	EnsureBufferCapacity	16	part001.c	
+00114224	~Serializer	100	part001.c	
+00114288	~Serializer	4	part001.c	
+0011428c	GetClientInfoById	428	part001.c	
+0011444c	__emplace_unique_key_args<unsigned_int,std::__ndk1::piecewise_construct_t_const&,std::__ndk1::tuple<unsigned_int_const&>,std::__ndk1::tuple<>>	604	part001.c	
+001146ec	rehash	252	part001.c	
+001147e8	__rehash	504	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+001149e0	SendResponse<reflect::InvalidResponse>	1060	part001.c	::RIPC_NS::InvalidResponse
+00114e94	SendFileDescriptors	308	part001.c	
+00114fc8	SendSurfaces	300	part001.c	
+001150f4	SendBinders	300	part001.c	
+00115220	BufferData	8	part001.c	
+00115228	BufferCapacity	12	part001.c	
+00115234	~WriterBuffer	132	part001.c	
+001152b8	~TypeInfo	4	part001.c	
+001152bc	~TypeInfo_TriviallyCopyable	4	part001.c	
+001152c0	serialize	88	part001.c	
+00115318	~WriterBuffer	128	part001.c	
+00115398	EnsureBufferCapacity	48	part001.c	
+001153c8	__append	272	part001.c	
+001154d8	CallObjectMethod	260	part001.c	
+001155dc	FUN_001155dc	4	part001.c	
+001155e4	FUN_001155e4	52	part001.c	
+00115618	FUN_00115618	24	part001.c	
+00115630	FUN_00115630	744	part001.c	TrexRenderModelServerPlugin | Creating temporary JNIEnv. This is a heavy operation and should be infrequent. To optimize, use JNI AttachCurrentThread on calling thread | DetachCurrentThread() returned %i
+00115a08	FUN_00115a08	88	part001.c	ZN11rendermodel7service9IPCServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_0
+00115a60	FUN_00115a60	12	part001.c	
+00115a6c	LogWithTag	148	part001.c	
+00115b00	ovr_AttachCurrentThread	348	part001.c	/proc/%d/task/%d/comm | TrexRenderModelServerPlugin | AttachCurrentThread returned %i
+00115c5c	OVR_sprintf	204	part001.c	
+00115d28	FUN_00115d28	172	part001.c	createAssetManager
+00115dd4	FUN_00115dd4	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00115eb4	FUN_00115eb4	152	part001.c	
+00115f4c	FUN_00115f4c	172	part001.c	destroyAssetManager
+00115ff8	FUN_00115ff8	172	part001.c	destroyBuffer
+001160a4	trex_GetPluginInfo	72	part001.c	
+001160ec	FUN_001160ec	156	part001.c	
+00116188	trex_Initialize	84	part001.c	ServerRenderModelPlugin::trex_Initialize called for client
+001161f0	NativeCode	236	part001.c	GetRenderModelBuffer | ServerRenderModelPlugin::NativeCode Failed to initialize IPC server for render model server.
+00116348	trex_Shutdown	68	part001.c	ServerRenderModelPlugin::trex_Shutdown called for client 
+0011638c	~IPCServer	112	part001.c	
+001163fc	~NativeCode	132	part001.c	
+00116494	~NativeCode	140	part001.c	
+00116534	RuntimeIPCServerBase	196	part001.c	
+00116798	~IPCServer	104	part001.c	
+00116800	SetClientStateSubscriptionParams	4	part001.c	
+00116804	Shutdown	748	part001.c	
+00116af0	GetInternalVersion	8	part001.c	
+00116af8	GetInternalVersionPatch	8	part001.c	
+00116b00	GetCustomVersion	8	part001.c	
+00116b08	GetCustomVersionPatch	8	part001.c	
+00116b10	HandleDefaultRPC	396	part001.c	NoResponse
+00116c9c	onClientConnected	4	part001.c	
+00116ca0	onClientConnected	4	part001.c	
+00116ca4	onClientDisconnected	4	part001.c	
+00116ca8	onClientDisconnected	4	part001.c	
+00116cac	HandleSystemEvent	944	part001.c	
+001170f4	FUN_001170f4	144	part001.c	
+00117184	FUN_00117184	112	part001.c	
+001171f4	FUN_001171f4	144	part001.c	
+00117284	~RuntimeIPCServerBase	652	part001.c	
+0011755c	~RuntimeIPCServerBase	36	part001.c	
+00117580	~__shared_ptr_emplace	20	part001.c	
+00117594	~__shared_ptr_emplace	52	part001.c	
+001175c8	__on_zero_shared	12	part001.c	
+001175d4	__on_zero_shared_weak	4	part001.c	
+001175d8	~RPCHandler	192	part001.c	
+00117698	~RPCHandler	180	part001.c	
+0011774c	HandleRequest	1208	part001.c	
+00117c28	allocator<unsigned_char>>>	296	part001.c	std::vector<> | uint8_t
+00117d50	~TypeInfo_StdVector	4	part001.c	
+00117d54	GetFullName	320	part001.c	std::vector<
+00117f08	GetMinStorageSize	44	part001.c	
+00117f34	serialize	392	part001.c	
+001180bc	SendResponse<std::__ndk1::vector<unsigned_char,std::__ndk1::allocator<unsigned_char>>>	1164	part001.c	std::vector<> | uint8_t
+001185d8	~TypeInfo_NoResponse	4	part001.c	
+001185dc	serialize	8	part001.c	
+001185e4	AddClient	1120	part001.c	REFLECT [RUNTIMEIPC] | ipc_GetCustomServerData size mismatch: %i, %i | ipc_GetCustomClientData failed
+00118b20	RemoveClient	864	part001.c	REFLECT [RUNTIMEIPC] | ClientInfoMap did not contain the clientId package: %s, process: %s, processWithPid %s
+00118eec	SetClientInfo	224	part001.c	
+00118fe0	find<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>	580	part001.c	
+00119228	__emplace_unique_key_args<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,std::__ndk1::piecewise_construct_t_const&,std::__ndk1::tuple<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>const&>,std::__ndk1::tuple<>>	920	part001.c	
+001195f0	rehash	252	part001.c	
+001196ec	__rehash	836	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+00119a30	~__shared_ptr_pointer	36	part001.c	
+00119a54	__on_zero_shared	128	part001.c	
+00119ad4	__get_deleter	88	part001.c	NSt6__ndk110shared_ptrIN7reflect20RuntimeIPCServerBase13PerClientInfoEE27__shared_ptr_default_deleteIS3_S3_EE
+00119b2c	__on_zero_shared_weak	4	part001.c	
+00119b30	find<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>	580	part001.c	
+00119d78	remove	308	part001.c	
+00119eac	remove	308	part001.c	
+00119fe0	ipc_PreloadSharedLibs	8	part001.c	
+00119fe8	ipc_Initialize	260	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: IPC Service API Loader Version: %s | 38 Mar 12 2023 22:25:58 | RuntimeIPC: Loader: libruntimeipcapi.so version doesn't match the RuntimeIPCApi.h header version (%d != %d). Please ensure they are always copied together when updating.
+0011a108	ipc_Shutdown	92	part001.c	
+0011a17c	ipc_GetRuntimeVersion	92	part001.c	
+0011a1f0	ipc_EnsureServiceStarted	108	part001.c	
+0011a274	ipc_EnsureServiceStartedAsUser	124	part001.c	
+0011a308	ipc_RegisterServer	132	part001.c	
+0011a3a4	ipc_RegisterServerExt	100	part001.c	
+0011a420	ipc_UnregisterServer	100	part001.c	
+0011a49c	ipc_ConnectToServer	124	part001.c	
+0011a530	ipc_ConnectToServerExt	100	part001.c	
+0011a5ac	ipc_DisconnectFromServer	100	part001.c	
+0011a628	ipc_CallServerRPC	148	part001.c	
+0011a6d4	ipc_CallServerRPC2	132	part001.c	
+0011a770	ipc_CallServerOneWayRPC	124	part001.c	
+0011a804	ipc_CallServerRPCAsync	156	part001.c	
+0011a8b8	ipc_GetCustomServerData	124	part001.c	
+0011a94c	ipc_GetCustomClientData	132	part001.c	
+0011a9e8	ipc_SetCustomServerData	124	part001.c	
+0011aa7c	ipc_RegisterServerState	148	part001.c	
+0011ab28	ipc_GetServerState	108	part001.c	
+0011abac	ipc_RegisterServerStateWithGroup	156	part001.c	
+0011ac60	ipc_RegisterServerStateWithHistory	172	part001.c	
+0011ad24	ipc_GetServerStateWithGroup	124	part001.c	
+0011adb8	ipc_EnableServerStateGroup	132	part001.c	
+0011ae54	ipc_SubscribeToServerStateNotifications	156	part001.c	
+0011af08	ipc_SubscribeToClientEventNotifications	124	part001.c	
+0011af9c	ipc_SetServerStateCopyBegin	108	part001.c	
+0011b020	ipc_SetServerStateCopyEnd	124	part001.c	
+0011b0b4	ipc_SetServerStateCopy	124	part001.c	
+0011b148	ipc_SetServerStateHistoryCopyBegin	108	part001.c	
+0011b1cc	ipc_SetServerStateHistoryCopyEnd	124	part001.c	
+0011b260	ipc_SetServerStateHistoryCopy	124	part001.c	
+0011b2f4	ipc_GetServerStateHistoryIndex	100	part001.c	
+0011b370	ipc_IsServerStateWithHistory	108	part001.c	
+0011b3f4	ipc_GetServerStateCopy	124	part001.c	
+0011b488	ipc_GetServerStateHistoryCopy	132	part001.c	
+0011b524	ipc_GetServerStateMaxSize	100	part001.c	
+0011b5a0	ipc_GetServerStateHistorySize	100	part001.c	
+0011b61c	ipc_GetServerStateBegin	124	part001.c	
+0011b6b0	ipc_GetServerStateEnd	124	part001.c	
+0011b744	ipc_RegisterClientState	148	part001.c	
+0011b7f0	ipc_FinalizeClientState	100	part001.c	
+0011b86c	ipc_GetClientStateHandle	108	part001.c	
+0011b8f0	ipc_GetClientStateMaxSize	100	part001.c	
+0011b96c	ipc_GetClientStateData	132	part001.c	
+0011ba08	ipc_SetClientStateData	132	part001.c	
+0011baa4	ipc_GetConnectedClientPackageName	132	part001.c	
+0011bb40	ipc_RegisterServerSystemEventHandler	124	part001.c	
+0011bbd4	ipc_PostClientEvent	132	part001.c	
+0011bc70	ipc_PollClientEvent	124	part001.c	
+0011bd04	ipc_PostClientPrivateEvent	132	part001.c	
+0011bda0	ipc_PollClientPrivateEvent	124	part001.c	
+0011be34	ipc_PollClientEvent2	124	part001.c	
+0011bec8	ipc_SetFdAsClient	124	part001.c	
+0011bf5c	ipc_SetFdAsServer	132	part001.c	
+0011bff8	ipc_GetFdAsClient	108	part001.c	
+0011c07c	ipc_GetFdAsServer	124	part001.c	
+0011c110	ipc_SetSurfaceAsClient	124	part001.c	
+0011c1a4	ipc_SetSurfaceAsServer	132	part001.c	
+0011c240	ipc_GetSurfaceAsClient	108	part001.c	
+0011c2c4	ipc_GetSurfaceAsServer	124	part001.c	
+0011c358	ipc_SetBinderAsClient	124	part001.c	
+0011c3ec	ipc_SetBinderAsServer	132	part001.c	
+0011c488	ipc_GetBinderAsClient	108	part001.c	
+0011c50c	ipc_GetBinderAsServer	124	part001.c	
+0011c5a0	ipc_FinalizeServerState	100	part001.c	
+0011c61c	ipc_CheckClientPermission	124	part001.c	
+0011c6b0	ipc_SetClientOptions	108	part001.c	
+0011c734	ipc_GetClientOptions	100	part001.c	
+0011c7b0	ipc_SyncServerStateWithServer	124	part001.c	
+0011c844	ipc_GetServerStateName	124	part001.c	
+0011c8d8	ipc_GetServerStateGroupId	100	part001.c	
+0011c954	ipc_ServerConfigSetServerStateCapacity	124	part001.c	
+0011c9e8	ipc_IsClientConnected	100	part001.c	
+0011ca64	ipc_IsThisRpcSampled	100	part001.c	
+0011cae0	ipc_RecordRpcPerformance	172	part001.c	
+0011cba4	ipc_GetTimestamp	92	part001.c	
+0011cc18	ipc_SetSocketServerOptions	132	part001.c	
+0011ccb4	ipc_SetGlobalCustomOptions	100	part001.c	
+0011cd30	ipc_SetServerPackageVersion	108	part001.c	
+0011cdb4	ipc_SetServerBuildType	108	part001.c	
+0011ce38	ipc_SetClientBuildType	108	part001.c	
+0011cebc	ipc_GetCpuTimestamp	92	part001.c	
+0011cf30	ipc_GetCpuDurationNs	108	part001.c	
+0011cfb4	ipc_RecordRpcPerformance2	100	part001.c	
+0011d030	ipc_IsRpcTracingActive	92	part001.c	
+0011d0a4	ipc_IsRpcTracingForbidden	92	part001.c	
+0011d118	ipc_GetCurrentCallId	100	part001.c	
+0011d194	ipc_PushRpcTracingContext	108	part001.c	
+0011d218	ipc_PopRpcTracingContext	92	part001.c	
+0011d28c	IPCVtable	1128	part001.c	ipcLoader [RUNTIMEIPC] | IPCVtable object is not page aligned | Failed to make IPCVtable object read only
+0011d6f4	SetupVTable	13280	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Fallback to dlopen: %s | libripcclient.oculus.so | ipc_Initialize | ipc_Shutdown | ipc_GetRuntimeVersion | RuntimeIPC: Missing library: %s | RuntimeIPC: LibLoader: Missing API: %s | ipc_EnsureServiceStarted | ipc_EnsureServiceStartedAsUser | ipc_RegisterServer | ipc_RegisterServerExt | ipc_UnregisterServer | ipc_ConnectToServer | ipc_ConnectToServerExt | ipc_Di
+00120ad4	__invoke	44	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_Initialize
+00120b00	__invoke	44	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_Shutdown
+00120b2c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetRuntimeVersion
+00120b60	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_EnsureServiceStarted
+00120b94	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_EnsureServiceStartedAsUser
+00120bc8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServer
+00120bfc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServerExt
+00120c30	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_UnregisterServer
+00120c64	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_ConnectToServer
+00120c98	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_ConnectToServerExt
+00120ccc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_DisconnectFromServer
+00120d00	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_CallServerRPC
+00120d34	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_CallServerRPC2
+00120d68	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_CallServerOneWayRPC
+00120d9c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_CallServerRPCAsync
+00120dd0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetCustomServerData
+00120e04	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetCustomClientData
+00120e38	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetCustomServerData
+00120e6c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServerState
+00120ea0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerState
+00120ed4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServerStateWithGroup
+00120f08	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServerStateWithHistory
+00120f3c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateWithGroup
+00120f70	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_EnableServerStateGroup
+00120fa4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SubscribeToServerStateNotifications
+00120fd8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SubscribeToClientEventNotifications
+0012100c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateCopyBegin
+00121040	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateCopyEnd
+00121074	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateCopy
+001210a8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateHistoryCopyBegin
+001210dc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateHistoryCopyEnd
+00121110	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerStateHistoryCopy
+00121144	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateHistoryIndex
+00121178	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_IsServerStateWithHistory
+001211ac	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateCopy
+001211e0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateHistoryCopy
+00121214	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateMaxSize
+00121248	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateHistorySize
+0012127c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateBegin
+001212b0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateEnd
+001212e4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterClientState
+00121318	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_FinalizeClientState
+0012134c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetClientStateHandle
+00121380	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetClientStateMaxSize
+001213b4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetClientStateData
+001213e8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetClientStateData
+0012141c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetConnectedClientPackageName
+00121450	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RegisterServerSystemEventHandler
+00121484	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PostClientEvent
+001214b8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PollClientEvent
+001214ec	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PostClientPrivateEvent
+00121520	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PollClientPrivateEvent
+00121554	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PollClientEvent2
+00121588	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetFdAsClient
+001215bc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetFdAsServer
+001215f0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetFdAsClient
+00121624	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetFdAsServer
+00121658	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetSurfaceAsClient
+0012168c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetSurfaceAsServer
+001216c0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetSurfaceAsClient
+001216f4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetSurfaceAsServer
+00121728	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetBinderAsClient
+0012175c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetBinderAsServer
+00121790	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetBinderAsClient
+001217c4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetBinderAsServer
+001217f8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_FinalizeServerState
+0012182c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_CheckClientPermission
+00121860	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetClientOptions
+00121894	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetClientOptions
+001218c8	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SyncServerStateWithServer
+001218fc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateName
+00121930	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetServerStateGroupId
+00121964	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_ServerConfigSetServerStateCapacity
+00121998	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_IsClientConnected
+001219cc	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_IsThisRpcSampled
+00121a00	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RecordRpcPerformance
+00121a20	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetTimestamp
+00121a54	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetSocketServerOptions
+00121a74	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetGlobalCustomOptions
+00121a94	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerPackageVersion
+00121ab4	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetServerBuildType
+00121ad4	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_SetClientBuildType
+00121af4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetCpuTimestamp
+00121b28	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetCpuDurationNs
+00121b5c	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_RecordRpcPerformance2
+00121b7c	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_IsRpcTracingActive
+00121bb0	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_IsRpcTracingForbidden
+00121be4	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_GetCurrentCallId
+00121c18	__invoke	52	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PushRpcTracingContext
+00121c4c	__invoke	32	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Loader: %s was called but missing from vtable! | ipc_PopRpcTracingContext
+00121c6c	LoadInDefaultNamespace	360	part001.c	ipcLoader [RUNTIMEIPC] | RuntimeIPC: Using android_get_exported_namespace: %s | libripcclient.oculus.so | default | RuntimeIPC: android_get_exported_namespace SUCCESS: %s | RuntimeIPC: NOT using android_get_exported_namespace: %s | RuntimeIPC: android_get_exported_namespace FAILED: %s | android_get_exported_namespace
+00121df0	FUN_00121df0	44	part001.c	
+00121e1c	_INIT_0	168	part001.c	ro.arch | exynos9810
+00121ed0	FUN_00121ed0	44	part001.c	
+00121f00	FUN_00121f00	20	part001.c	
