@@ -18,6 +18,7 @@ versionCode.
 | [horizon.md](horizon.md) | `com.oculus.horizon` — account, Platform SDK, auth, gatekeepers, push |
 | [systemux.md](systemux.md) | `com.oculus.systemux` — the panels, the settings service, captions |
 | [vrdriver-runtime.md](vrdriver-runtime.md) | `com.oculus.systemdriver` (VrDriver) — the VR runtime, compositor host and tracking service |
+| [runtime-client.md](runtime-client.md) | VR runtime client inside each app (`libvrapiimpl.so`): connect sequence, the two shared-memory regions, RPC wire names |
 | [tracking-shm.md](tracking-shm.md) | trackingservice shared memory: the 8 `MemoryType` values, element sizes, access rules |
 | [panel-apps.md](panel-apps.md) | the standalone panel apps (Vr Home, the 2D-app-window host) |
 | [runtime-ipc.md](runtime-ipc.md) | the VR runtime's rssdk RPC calls (swapchains, Guardian, spaces, focus, perf) and trackingservice's `ITrackingService` |
