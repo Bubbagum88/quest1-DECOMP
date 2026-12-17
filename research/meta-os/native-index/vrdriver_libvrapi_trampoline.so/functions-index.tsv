@@ -1,0 +1,5 @@
+address	name	size	chunk	strings_referenced
+0010061c	entry	12	part001.c	
+00100628	FUN_00100628	4	part001.c	
+00100664	vrapi_GetAPIFunction	140	part001.c	OCULUS_ENTRYPOINT_OVERRIDE | VrApiLinker | Failed to locate GetAPIFunction
+001006f0	FUN_001006f0	20	part001.c	

@@ -42,6 +42,8 @@ by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
 
 | If you want to know... | Read |
 | --- | --- |
+| What replaces each Meta component: its specs, maps, our code in Betta/Monado, status and who claimed it | [REWRITE-PROGRESS.md](REWRITE-PROGRESS.md) |
+| How to help: reading the decomp, adding a spec, running the checks, claiming a component | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | How far each Meta app and system component is decompiled, mapped and replaced | [TRACKER.md](TRACKER.md) (decomp tracker, built from `tracker/components.csv`) |
 | How Meta's whole VR setup fits together, on one page | [research/meta-os/meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md) |
 | How Meta's system apps talk to each other (providers, services, broadcasts) | [research/meta-os/ipc-map.md](research/meta-os/ipc-map.md) |

@@ -1,0 +1,1180 @@
+address	name	size	chunk	strings_referenced
+00142f84	__on_dlclose	12	part001.c	
+00142f90	__emutls_unregister_key	4	part001.c	
+00142f98	createCameraProvider	48	part001.c	
+00142fc8	dieUponCameraDisconnect	12	part001.c	
+00142fd4	setSuppressHidlCrashDumps	140	part001.c	
+00143060	createLegacyCameraProvider	40	part001.c	VrSensors-HidlWrapper | HidlWrapper cannot instantate legacy sensor
+00143088	CameraProvider	280	part001.c	
+001431a0	onDisconnect	68	part001.c	
+001431e4	operator=	116	part001.c	
+00143258	getProperties	884	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual std::vector<CameraProperties> OVR::Sensors::HidlWrapper::CameraProvider::getProperties() | %s called on dead CameraProvider object
+001435cc	getStream	708	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual std::unique_ptr<ICameraStream> OVR::Sensors::HidlWrapper::CameraProvider::getStream(OVR::Sensors::FrameType, const std::string &) | HIDL error in %s: %s
+00143890	~Return	60	part001.c	
+001438cc	getUtilityFrequency	420	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual OVR::Sensors::UtilityFrequency OVR::Sensors::HidlWrapper::CameraProvider::getUtilityFrequency() | HIDL error in %s: %s
+00143a70	setUtilityFrequency	460	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual void OVR::Sensors::HidlWrapper::CameraProvider::setUtilityFrequency(OVR::Sensors::UtilityFrequency) | HIDL error in %s: %s | hidlReturn != Hidl::Result::SUCCESS | Failed to set utility frequency: %d
+00143c3c	getChannels	512	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual OVR::Sensors::ChannelSettings OVR::Sensors::HidlWrapper::CameraProvider::getChannels() | HIDL error in %s: %s
+00143e3c	setChannels	1152	part001.c	VrSensors-HidlWrapper | Invalid FrameType %d | %s called on dead CameraProvider object | virtual void OVR::Sensors::HidlWrapper::CameraProvider::setChannels(OVR::Sensors::ChannelSettings) | HIDL error in %s: %s | hidlReturn != Hidl::Result::SUCCESS | Failed to set channels %s with status: %d
+001442bc	~ostringstream	132	part001.c	
+00144340	setFrameRate	520	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual void OVR::Sensors::HidlWrapper::CameraProvider::setFrameRate(OVR::Sensors::FrameRateSettings) | HIDL error in %s: %s | hidlReturn != Hidl::Result::SUCCESS | Failed to set frame rate: %d
+00144548	intoHidl	368	part001.c	
+001446b8	getRawImageMode	412	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual bool OVR::Sensors::HidlWrapper::CameraProvider::getRawImageMode() | HIDL error in %s: %s
+00144854	registerDisconnectEventHandler	12	part001.c	
+00144860	isConnected	108	part001.c	VrSensors-HidlWrapper | %s called on dead CameraProvider object | virtual bool OVR::Sensors::HidlWrapper::CameraProvider::isConnected() const
+001448cc	CameraStream	244	part001.c	
+001449c0	not_null<gsl::not_null<android::sp<vendor::oculus::hardware::sensors::V1_0::IControllerManagementClient>>&,void>	116	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 77 `ptr_ != nullptr`
+00144a34	get	120	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Postcondition failure at external/Microsoft-GSL/include/gsl/pointers: 96 `ptr_ != nullptr`
+00144aac	DualStreamHandle	240	part001.c	
+00144b9c	getMetadata	432	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::CameraStreamMetadata OVR::Sensors::HidlWrapper::CameraStream::getMetadata()
+00144d4c	stream	8	part001.c	
+00144d54	getConfiguration	504	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::CameraStreamConfiguration OVR::Sensors::HidlWrapper::CameraStream::getConfiguration()
+00144f4c	start	512	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::start() | hidlReturn != Hidl::Result::SUCCESS && hidlReturn != Hidl::Result::IGNORED | Stream command failed with result: %d
+0014514c	stop	512	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::stop() | hidlReturn != Hidl::Result::SUCCESS && hidlReturn != Hidl::Result::IGNORED | Stream command failed with result: %d
+0014534c	startOverridingExposureSettings	488	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::startOverridingExposureSettings() | hidlReturn != Hidl::Result::SUCCESS | Failed to start overriding exposure settings: %d
+00145534	stopOverridingExposureSettings	488	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::stopOverridingExposureSettings() | hidlReturn != Hidl::Result::SUCCESS | Failed to stop overriding exposure settings: %d
+0014571c	setExposureGain	528	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::setExposureGain(OVR::Sensors::ExposureGainSettings)
+0014592c	setPhaseOffset	356	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::setPhaseOffset(uint64_t)
+00145a90	setCameraSyncMode	424	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::setCameraSyncMode(OVR::Sensors::CameraSyncMode) | hidlReturn != Hidl::Result::SUCCESS | Failed to set camera mode: %d
+00145c38	getFrameRate	388	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual uint32_t OVR::Sensors::HidlWrapper::CameraStream::getFrameRate()
+00145dbc	writeSessionOcalData	496	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::CameraStream::writeSessionOcalData(gsl::span<const uint8_t>) | hidlReturn != Hidl::Result::SUCCESS | Failed to write online calibration data: %d
+00145fac	hidl_vec<gsl::details::span_iterator<unsigned_char_const>,void>	312	part001.c	hidl_vec can't hold more than 2^32 elements. | size can't be negative.
+001460e4	setResolution	620	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::CameraStream::setResolution(std::vector<Resolution>) | hidlReturn != Hidl::Result::SUCCESS | Failed to set resolution: %d
+00146350	~CameraProvider	104	part001.c	
+001463b8	~CameraProvider	36	part001.c	
+001463dc	~CameraStream	84	part001.c	
+00146430	~CameraStream	36	part001.c	
+00146454	__call_once_proxy<std::tuple<OVR::Sensors::HidlWrapper::HalDeathRecipient::setSuppressHidlCrashDumps(bool)::{lambda()#1}&&>>	128	part001.c	VrSensors-HidlWrapper | Supressing HIDL transport crash dumps for current process: %s
+001464d4	addCustomHandler	76	part001.c	
+00146520	shrink_to_fit	200	part001.c	
+001465e8	__push_back_slow_path<OVR::Sensors::ServiceDisconnectHandler>	288	part001.c	
+00146708	__swap_out_circular_buffer	120	part001.c	
+00146780	__invoke	60	part001.c	VrSensors-HidlWrapper | CameraProvider death callback
+001467bc	reserve	208	part001.c	
+0014688c	__swap_out_circular_buffer	120	part001.c	
+00146904	__emplace_back_slow_path<vendor::oculus::hardware::sensors::V1_0::FrameType>	284	part001.c	
+00146a20	operator=	80	part001.c	
+00146a70	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::FrameType,std::allocator<vendor::oculus::hardware::sensors::V1_0::FrameType>>>	172	part001.c	
+00146b1c	binary_search<18ul,OVR::Sensors::FrameType,char_const*>	116	part001.c	
+00146b90	~ostringstream	140	part001.c	
+00146c1c	~ostringstream	140	part001.c	
+00146ca8	~ostringstream	148	part001.c	
+00146d3c	~stringbuf	64	part001.c	
+00146d7c	~stringbuf	72	part001.c	
+00146dc4	seekoff	244	part001.c	
+00146eb8	seekpos	20	part001.c	
+00146ecc	underflow	80	part001.c	
+00146f1c	pbackfail	112	part001.c	
+00146f8c	overflow	384	part001.c	
+0014710c	reserve	208	part001.c	
+001471dc	__swap_out_circular_buffer	120	part001.c	
+00147254	__emplace_back_slow_path<vendor::oculus::hardware::sensors::V1_0::FrameRate>	284	part001.c	
+00147370	~__vector_base	56	part001.c	
+001473a8	clear	84	part001.c	
+001473fc	~__vector_base	108	part001.c	
+00147468	~shared_ptr	88	part001.c	
+001474c0	~__vector_base	108	part001.c	
+0014752c	~shared_ptr	88	part001.c	
+00147584	~__vector_base	116	part001.c	
+001475f8	__destroy<OVR::Sensors::CameraConfiguration>	68	part001.c	
+0014763c	operator=	80	part001.c	
+0014768c	copyFrom<std::vector<double,std::allocator<double>>>	172	part001.c	
+00147738	reset	60	part001.c	
+00147774	~HalDeathRecipient	316	part001.c	
+001478b0	~HalDeathRecipient	36	part001.c	
+001478d4	~DualStreamHandle	204	part001.c	
+001479a0	~DualStreamHandle	8	part001.c	
+001479a8	~DualStreamHandle	36	part001.c	
+001479cc	prepareStream	524	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::DualStreamHandle<OVR::Sensors::FrameSet, vendor::oculus::hardware::sensors::V1_0::FrameSet>::prepareStream(android::hardware::hidl_handle, android::hardware::EventFlag *, uint32_t, uint32_t) [Data = OVR::Sensors::FrameSet, HidlData = vendor::oculus::hardware::sensors::V1_0::FrameSet]
+00147bd8	read	608	part001.c	VrSensors-HidlWrapper | Failed to write to recycle FMQ; This means there is no space left in the FMQ, which is an invalid state | The write pointer has become misaligned. Writing to the queue is no longer possible. | status != android::NO_ERROR | Unexpected error code from EventFlag::wake on read: status %d | Unexpected error code from EventFlag::wake on write: status %d
+00147e38	setCallbackv	188	part001.c	
+00147ef4	getQueueSize	8	part001.c	
+00147efc	setQueueSize	40	part001.c	VrSensors-HidlWrapper | DualStreamHandle queue size is not configurable.
+00147f24	addTo	176	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00147fd4	~DualStreamHandle	40	part001.c	
+00147ffc	addTo	8	part001.c	
+00148004	setQueueSize	40	part001.c	VrSensors-HidlWrapper | DualStreamHandle queue size is not configurable.
+0014802c	getQueueSize	8	part001.c	
+00148034	setCallbackv	8	part001.c	
+0014803c	reset	60	part001.c	
+00148078	~MessageQueue	116	part001.c	
+001480ec	unmapGrantorDescr	176	part001.c	
+0014819c	operator=	80	part001.c	
+001481ec	copyFrom<android::hardware::hidl_vec<android::hardware::GrantorDescriptor>>	208	part001.c	
+001482bc	reset	60	part001.c	
+001482f8	~MQDescriptor	72	part001.c	
+00148340	__throw_bad_function_call	12	part001.c	
+0014834c	~__base	4	part001.c	
+00148350	~__func	4	part001.c	
+00148354	__clone	60	part001.c	
+00148390	__clone	28	part001.c	
+001483ac	destroy	4	part001.c	
+001483b0	destroy_deallocate	4	part001.c	
+001483b4	operator()	12	part001.c	
+001483c0	operator()	264	part001.c	!recycle_.fmq->isValid() | VrSensors-HidlWrapper | Failed to create FMQ | res != Hidl::Result::SUCCESS | DualStreamHandle prepareStream failed | ef == nullptr | Failed to obtain event flag for recycle FMQ
+001484c8	MessageQueue	144	part001.c	
+00148558	initMemory	208	part001.c	
+00148628	MQDescriptor	104	part001.c	
+00148690	operator=	200	part001.c	
+00148758	MQDescriptor	212	part001.c	Grantor offsets need to be aligned
+0014882c	resize	204	part001.c	hidl_vec can't hold more than 2^32 elements.
+001488f8	mapGrantorDescr	248	part001.c	
+001489f0	read	468	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible.
+00148bc4	copyFrom	208	part001.c	
+00148c94	deliver	108	part001.c	
+00148d00	span<gsl::span<OVR::Sensors::FrameSet_const,18446744073709551615ul>,18446744073709551615ul,void>	108	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+00148d6c	operator()	96	part001.c	
+00148dcc	storage_type<gsl::details::extent_type<18446744073709551615ul>>	152	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 662 `ExtentType::size() != dynamic_extent`
+00148e64	copyTo	212	part001.c	
+00148f38	operator=	140	part001.c	
+00148fc4	emplace<unsigned_long_const&,bool,void>	92	part001.c	
+00149020	MessageQueue	264	part001.c	MessageQueue
+00149128	MQDescriptor	256	part001.c	Queue size too large
+00149228	not_null<android::sp<vendor::oculus::hardware::sensors::V1_0::ICameraProvider>&,void>	136	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 77 `ptr_ != nullptr`
+001492b0	HalDeathRecipient	436	part001.c	
+00149464	operator=	116	part001.c	
+001494d8	serviceDied	124	part001.c	
+00149554	~HalDeathRecipientImpl	76	part001.c	
+001495a0	~HalDeathRecipientImpl	84	part001.c	
+001495f4	~HalDeathRecipientImpl	84	part001.c	
+00149648	~HalDeathRecipientImpl	92	part001.c	
+001496a4	__call_once_proxy<std::tuple<OVR::Sensors::HidlWrapper::HalDeathRecipient::HalDeathRecipientImpl::serviceDied(unsigned_long,android::wp<android::hidl::base::V1_0::IBase>const&)::{lambda()#1}&&>>	12	part001.c	
+001496b0	operator()	352	part001.c	VrSensors-HidlWrapper | Unexpected service death detected. %s invoking custom coronaries. | Unexpected service death detected. %s Exiting. | Unexpected service death detected. %s ignoring. | Unexpected service death detected. %s Aborting.
+00149810	~__vector_base	168	part001.c	
+001498b8	__clone	56	part001.c	
+001498f0	__clone	24	part001.c	
+00149908	operator()	464	part001.c	VrSensors-HidlWrapper | Error fetching camera properties, some properties may be invalid: %d
+00149ad8	reserve	160	part001.c	
+00149b78	__split_buffer	120	part001.c	
+00149bf0	__swap_out_circular_buffer	204	part001.c	
+00149cbc	~__split_buffer	152	part001.c	
+00149d54	__push_back_slow_path<OVR::Sensors::CameraProperties>	356	part001.c	
+00149eb8	__clone	56	part001.c	
+00149ef0	__clone	24	part001.c	
+00149f08	operator()	440	part001.c	VrSensors-HidlWrapper | Error fetching camera calibration data, some data may be invalid: %d | Invalid handle or file descriptors for calibration data
+0014a0c0	mapMemoryConst<char>	124	part001.c	
+0014a13c	~__shared_ptr_pointer	36	part001.c	
+0014a160	__on_zero_shared	12	part001.c	
+0014a16c	__on_zero_shared_weak	4	part001.c	
+0014a170	not_null<void>	136	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 83 `ptr_ != nullptr`
+0014a1f8	__clone	56	part001.c	
+0014a230	__clone	24	part001.c	
+0014a248	operator()	232	part001.c	
+0014a330	reserve	208	part001.c	
+0014a400	__swap_out_circular_buffer	120	part001.c	
+0014a478	__emplace_back_slow_path<OVR::Sensors::FrameType>	284	part001.c	
+0014a594	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0014a6c4	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0014a854	str	312	part001.c	
+0014a98c	__clone	68	part001.c	
+0014a9d0	__clone	36	part001.c	
+0014a9f4	destroy	4	part001.c	
+0014a9f8	destroy_deallocate	4	part001.c	
+0014a9fc	operator()	8	part001.c	
+0014aa04	operator()	260	part001.c	
+0014ab08	isRemote	8	part001.c	
+0014ab10	~SensorClient	72	part001.c	
+0014ab58	~SensorClient	84	part001.c	
+0014abac	getSensorClientInfo	148	part001.c	
+0014ac40	~SensorClient	84	part001.c	
+0014ac94	~SensorClient	92	part001.c	
+0014acf0	__clone	56	part001.c	
+0014ad28	__clone	24	part001.c	
+0014ad40	operator()	196	part001.c	status != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | Failed to fetch stream metadata: %d
+0014ae04	fromHidl	312	part001.c	
+0014af3c	reserve	160	part001.c	
+0014afdc	fromHidl	428	part001.c	
+0014b188	__split_buffer	120	part001.c	
+0014b200	__swap_out_circular_buffer	100	part001.c	
+0014b264	~__split_buffer	56	part001.c	
+0014b29c	__construct_backward<OVR::Sensors::CameraMetadata*>	140	part001.c	
+0014b328	__destruct_at_end	88	part001.c	
+0014b380	__emplace_back_slow_path<OVR::Sensors::CameraMetadata>	340	part001.c	
+0014b4d4	reserve	172	part001.c	
+0014b580	reserve	172	part001.c	
+0014b62c	__swap_out_circular_buffer	120	part001.c	
+0014b6a4	~__split_buffer	80	part001.c	
+0014b6f4	operator=	88	part001.c	
+0014b74c	~__shared_ptr_emplace	52	part001.c	
+0014b780	~__shared_ptr_emplace	60	part001.c	
+0014b7bc	__on_zero_shared	8	part001.c	
+0014b7c4	__on_zero_shared_weak	4	part001.c	
+0014b7c8	__compressed_pair_elem<android::hardware::hidl_handle_const&,android::hardware::hidl_handle_const&,0ul,1ul>	72	part001.c	
+0014b810	__push_back_slow_path<std::shared_ptr<OVR::Sensors::ImageBuffer>>	248	part001.c	
+0014b908	__swap_out_circular_buffer	120	part001.c	
+0014b980	~__split_buffer	80	part001.c	
+0014b9d0	operator=	88	part001.c	
+0014ba28	make_shared<android::hardware::hidl_handle_const&>	100	part001.c	
+0014ba8c	~__shared_ptr_emplace	52	part001.c	
+0014bac0	~__shared_ptr_emplace	60	part001.c	
+0014bafc	__on_zero_shared	8	part001.c	
+0014bb04	__on_zero_shared_weak	4	part001.c	
+0014bb08	IspStatsBuffer	556	part001.c	ISP Statistics | handle_ == nullptr | VrSensors-HidlWrapper | Failed to create native handle for ISP statistics buffer | sharedMemory_ == nullptr | Failed to map shared memory region for ISP statistics buffer: %s | sharedMemoryProvider_.init("ISP Statistics") == false | Failed to create shared memory region for ISP statistics buffer
+0014bd34	mapMemory<OVR::OS::IspStatistics>	136	part001.c	
+0014bdbc	~shared_ptr	88	part001.c	
+0014be14	~RawSharedMemoryProviderBase	84	part001.c	
+0014be68	~RawSharedMemoryProviderBase	36	part001.c	
+0014be8c	reset	120	part001.c	
+0014bf04	Close	76	part001.c	
+0014bf50	Tag	92	part001.c	
+0014bfac	init	576	part001.c	VrSensors-HidlWrapper | Failed to set protection on client shared memory %s: %s
+0014c1ec	__on_zero_shared	20	part001.c	
+0014c200	__on_zero_shared_weak	4	part001.c	
+0014c204	~IspStatsBuffer	52	part001.c	
+0014c238	__push_back_slow_path<std::shared_ptr<OVR::OS::IspStatsBuffer>>	248	part001.c	
+0014c330	__vdeallocate	56	part001.c	
+0014c368	__clone	56	part001.c	
+0014c3a0	__clone	24	part001.c	
+0014c3b8	operator()	196	part001.c	status != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | Failed to fetch stream configuration: %d
+0014c47c	fromHidl	380	part001.c	
+0014c5f8	reserve	160	part001.c	
+0014c698	__split_buffer	120	part001.c	
+0014c710	__swap_out_circular_buffer	224	part001.c	
+0014c7f0	~__split_buffer	52	part001.c	
+0014c824	clear	68	part001.c	
+0014c868	__emplace_back_slow_path<OVR::Sensors::CameraConfiguration>	320	part001.c	
+0014c9a8	__vdeallocate	112	part001.c	
+0014ca18	operator*	168	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 147 `begin_ <= current_ && current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 146 `begin_ && end_`
+0014cac0	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0014cb6c	operator-	136	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 230 `begin_ == rhs.begin_ && end_ == rhs.end_`
+0014cbf4	operator==	140	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 244 `begin_ == rhs.begin_ && end_ == rhs.end_`
+0014cc80	__push_back_slow_path<vendor::oculus::hardware::sensors::V1_0::Resolution>	284	part001.c	
+0014cd9c	__swap_out_circular_buffer	120	part001.c	
+0014ce14	createStreamCompositor	56	part001.c	
+0014ce4c	CompositeStream	156	part001.c	!evFlagHandle_ || !evFlag_ | VrSensors-HidlWrapper | Failed to allocate EventFlag
+0014cee8	~CompositeStream	56	part001.c	
+0014cf20	~CompositeStream	68	part001.c	
+0014cf64	addStream	248	part001.c	streams_.size() == streams_.capacity() | VrSensors-HidlWrapper | cannot add any more streams, capacity = %zu
+0014d05c	wait	8	part001.c	
+0014d064	waitUntil	364	part001.c	status != android::NO_ERROR | VrSensors-HidlWrapper | Unexpected error code from EventFlag::wait: status %d
+0014d1d0	waitFor	44	part001.c	
+0014d1fc	wake	12	part001.c	
+0014d208	createCompositeStream	120	part001.c	
+0014d280	emplace_back<std::reference_wrapper<OVR::Sensors::HidlWrapper::StreamHandleBase>>	160	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<std::__1::reference_wrapper<OVR::Sensors::HidlWrapper::StreamHandleBase>, 15>::emplace_back(TArgs &&...) [T = std::__1::reference_wrapper<OVR::Sensors::HidlWrapper::StreamHandleBase>, Capacity = 15, TArgs = <std::__1::reference_wrapper<OVR::Sensors::HidlWrapper::StreamHandleBa
+0014d320	reset	88	part001.c	
+0014d378	ControllerProvider	252	part001.c	default
+0014d474	string<decltype(nullptr)>	152	part001.c	
+0014d50c	~ControllerProvider	88	part001.c	
+0014d564	~ControllerProvider	36	part001.c	
+0014d588	getManagementClient	520	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual std::unique_ptr<IControllerManagementClient> OVR::Sensors::HidlWrapper::ControllerProvider::getManagementClient()
+0014d790	getStreamingClient	508	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual std::unique_ptr<IControllerStreamingClient> OVR::Sensors::HidlWrapper::ControllerProvider::getStreamingClient()
+0014d98c	streamStateChanges	232	part001.c	
+0014da74	streamImu	232	part001.c	
+0014db5c	streamInput	232	part001.c	
+0014dc44	streamCurl	232	part001.c	
+0014dd2c	streamPrecisionPad	232	part001.c	
+0014de14	streamMultiTouch	232	part001.c	
+0014defc	streamStylus	232	part001.c	
+0014dfe4	streamWirelessDeviceStats	232	part001.c	
+0014e0cc	streamPose	232	part001.c	
+0014e1b4	streamInputADC	232	part001.c	
+0014e29c	streamCollisionEvent	232	part001.c	
+0014e384	ControllerManagementClient	172	part001.c	
+0014e430	~ControllerManagementClient	420	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::HidlWrapper::ControllerManagementClient::~ControllerManagementClient()
+0014e5d4	~ControllerManagementClient	36	part001.c	
+0014e5f8	getAdvertisingControllers	432	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual std::vector<AdvertisingControllerInfo> OVR::Sensors::HidlWrapper::ControllerManagementClient::getAdvertisingControllers()
+0014e7a8	getPairedControllers	432	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual std::vector<PairedControllerInfo> OVR::Sensors::HidlWrapper::ControllerProvider::getPairedControllers()
+0014e958	setWirelessFreqBlocklist	192	part001.c	
+0014ea18	getWirelessFreqBlocklist	444	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::ControllerProvider::getWirelessFreqBlocklist(OVR::Sensors::ControllerWirelessFreqBlocklist &)
+0014ebd4	clearWirelessFreqBlocklist	176	part001.c	
+0014ec84	enterDMM	176	part001.c	
+0014ed34	exitDMM	176	part001.c	
+0014ede4	getHostInfo	424	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::SecureHostInfo OVR::Sensors::HidlWrapper::ControllerProvider::getHostInfo()
+0014ef8c	allowDevice	208	part001.c	
+0014f05c	pairController	176	part001.c	
+0014f10c	unpairController	176	part001.c	
+0014f1bc	updateFirmware	396	part001.c	
+0014f348	ControllerStreamingClient	172	part001.c	
+0014f3f4	~ControllerStreamingClient	420	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::HidlWrapper::ControllerStreamingClient::~ControllerStreamingClient()
+0014f598	~ControllerStreamingClient	36	part001.c	
+0014f5bc	getCalibrationData	444	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::ControllerCalibrationData OVR::Sensors::HidlWrapper::ControllerStreamingClient::getCalibrationData(OVR::Sensors::ControllerAddr)
+0014f778	enable	360	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStreamingClient::enable(OVR::Sensors::ControllerAddr)
+0014f8e0	disable	360	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStreamingClient::disable(OVR::Sensors::ControllerAddr)
+0014fa48	controlInputADCStreaming	412	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::ControllerStreamingClient::controlInputADCStreaming(OVR::Sensors::ControllerAddr, bool)
+0014fbe4	setLedConfig	192	part001.c	
+0014fca4	getLedConfig	464	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::ControllerStreamingClient::getLedConfig(OVR::Sensors::ControllerAddr, OVR::Sensors::ControllerLedConfig &)
+0014fe74	setTransmitPowerBoost	196	part001.c	
+0014ff38	setSimpleHaptics	196	part001.c	
+0014fffc	setSimpleHaptics	208	part001.c	
+001500cc	setBufferedHaptics	308	part001.c	
+00150200	resize	168	part001.c	hidl_vec can't hold more than 2^32 elements.
+001502a8	appendBufferedHaptics	276	part001.c	
+001503bc	appendPCMHaptics	256	part001.c	
+001504bc	setThumbstickMaxADCRange	200	part001.c	
+00150584	getThumbstickMaxADCRange	284	part001.c	
+001506a0	resetThumbstickMaxADCRange	188	part001.c	
+0015075c	setThumbstickDeadzone	204	part001.c	
+00150828	getThumbstickDeadzone	304	part001.c	
+00150958	resetThumbstickDeadzone	188	part001.c	
+00150a14	sleepController	164	part001.c	
+00150ab8	wakeController	164	part001.c	
+00150b5c	__value_func	104	part001.c	
+00150bc4	~ProgressUpdateCallback	100	part001.c	
+00150c28	~ProgressUpdateCallback	108	part001.c	
+00150c94	handleProgressUpdate	112	part001.c	
+00150d04	~ProgressUpdateCallback	108	part001.c	
+00150d70	~ProgressUpdateCallback	116	part001.c	
+00150de4	not_null<android::sp<vendor::oculus::hardware::sensors::V1_0::IZapper>,void>	120	part001.c	
+00150e5c	not_null<android::sp<vendor::oculus::hardware::sensors::V1_0::IZapper>,void>	112	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 77 `ptr_ != nullptr`
+00150ecc	operator.cast.to.sp	76	part001.c	
+00150f18	StreamHandle	252	part001.c	clientId
+00151014	__clone	68	part001.c	
+00151058	__clone	36	part001.c	
+0015107c	destroy	4	part001.c	
+00151080	destroy_deallocate	4	part001.c	
+00151084	operator()	8	part001.c	
+0015108c	__call<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::IMag,android::hardware::Return<vendor::oculus::hardware::sensors::V1_0::Result>(android::hardware::MQDescriptor<vendor::oculus::hardware::sensors::V1_0::MagData,(android::hardware::MQFlavor)1>const&,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,vendor::oculus::hardware::sensors::V1_0::FmqConfig_const&)>&,android::hardware::MQDescriptor<vendor::oculus::hardware::sensors::V1_0::MagData,(android::hardware::MQFlavor)1>const&,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,vendor::oculus::hardware::sensors::V1_0::FmqConfig_const&>	120	part001.c	
+00151104	~StreamHandle	196	part001.c	
+001511c8	~StreamHandle	36	part001.c	
+001511ec	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+001512fc	read	680	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+001515a4	setCallbackv	188	part001.c	
+00151660	getQueueSize	8	part001.c	
+00151668	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001516b8	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00151764	~StreamHandle	8	part001.c	
+0015176c	~StreamHandle	40	part001.c	
+00151794	addTo	8	part001.c	
+0015179c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001517ec	getQueueSize	8	part001.c	
+001517f4	setCallbackv	8	part001.c	
+001517fc	~MessageQueue	116	part001.c	
+00151870	unmapGrantorDescr	176	part001.c	
+00151920	reset	60	part001.c	
+0015195c	~MQDescriptor	72	part001.c	
+001519a4	deliver	236	part001.c	
+00151a90	convert	472	part001.c	
+00151c68	reserve	220	part001.c	
+00151d44	first	164	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 533 `count <= size()`
+00151de8	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00151e94	fromHidl	252	part001.c	
+00151f90	emplace_back<OVR::Sensors::PairedControllerInfo>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::PairedControllerInfo, 2>::emplace_back(TArgs &&...) [T = OVR::Sensors::PairedControllerInfo, Capacity = 2, TArgs = <OVR::Sensors::PairedControllerInfo>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::NonTrivialStorage<OVR::Sensors::Pa
+00152048	__split_buffer	120	part001.c	
+001520c0	__swap_out_circular_buffer	120	part001.c	
+00152138	storage_type<unsigned_long>	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 662 `ExtentType::size() != dynamic_extent`
+001521e4	extent_type	104	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+0015224c	__push_back_slow_path<OVR::Sensors::PairedControllerInfo>	324	part001.c	
+00152390	make_subspan	228	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+00152474	storage_type<unsigned_long>	124	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 656 `ExtentType::size() != dynamic_extent`
+001524f0	operator()	96	part001.c	
+00152550	emplace<unsigned_long&,bool,void>	92	part001.c	
+001525ac	MessageQueue	264	part001.c	MessageQueue
+001526b4	MQDescriptor	256	part001.c	Queue size too large
+001527b4	initMemory	208	part001.c	
+00152884	mapGrantorDescr	248	part001.c	
+0015297c	StreamHandle	252	part001.c	clientId
+00152a78	__clone	68	part001.c	
+00152abc	__clone	36	part001.c	
+00152ae0	destroy	4	part001.c	
+00152ae4	destroy_deallocate	4	part001.c	
+00152ae8	operator()	8	part001.c	
+00152af0	~StreamHandle	196	part001.c	
+00152bb4	~StreamHandle	36	part001.c	
+00152bd8	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00152ce8	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00152f48	setCallbackv	188	part001.c	
+00153004	getQueueSize	8	part001.c	
+0015300c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015305c	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00153108	~StreamHandle	8	part001.c	
+00153110	~StreamHandle	40	part001.c	
+00153138	addTo	8	part001.c	
+00153140	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00153190	getQueueSize	8	part001.c	
+00153198	setCallbackv	8	part001.c	
+001531a0	~MessageQueue	116	part001.c	
+00153214	unmapGrantorDescr	176	part001.c	
+001532c4	reset	60	part001.c	
+00153300	~MQDescriptor	72	part001.c	
+00153348	operator()	96	part001.c	
+001533a8	emplace<unsigned_long&,bool,void>	92	part001.c	
+00153404	MessageQueue	244	part001.c	MessageQueue
+001534f8	MQDescriptor	256	part001.c	Queue size too large
+001535f8	initMemory	208	part001.c	
+001536c8	mapGrantorDescr	248	part001.c	
+001537c0	StreamHandle	252	part001.c	clientId
+001538bc	__clone	68	part001.c	
+00153900	__clone	36	part001.c	
+00153924	destroy	4	part001.c	
+00153928	destroy_deallocate	4	part001.c	
+0015392c	operator()	8	part001.c	
+00153934	~StreamHandle	196	part001.c	
+001539f8	~StreamHandle	36	part001.c	
+00153a1c	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00153b2c	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00153d8c	setCallbackv	188	part001.c	
+00153e48	getQueueSize	8	part001.c	
+00153e50	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00153ea0	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00153f4c	~StreamHandle	8	part001.c	
+00153f54	~StreamHandle	40	part001.c	
+00153f7c	addTo	8	part001.c	
+00153f84	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00153fd4	getQueueSize	8	part001.c	
+00153fdc	setCallbackv	8	part001.c	
+00153fe4	~MessageQueue	116	part001.c	
+00154058	unmapGrantorDescr	176	part001.c	
+00154108	reset	60	part001.c	
+00154144	~MQDescriptor	72	part001.c	
+0015418c	deliver	236	part001.c	
+00154278	convert	528	part001.c	
+00154488	reserve	220	part001.c	
+00154564	operator()	272	part001.c	
+00154674	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00154720	emplace_back<OVR::Sensors::ButtonData>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::ButtonData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::ButtonData, Capacity = 8, TArgs = <OVR::Sensors::ButtonData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::NonTrivialStorage<OVR::Sensors::ButtonData, 8>::setSize(std::siz
+001547d8	__split_buffer	120	part001.c	
+00154850	__swap_out_circular_buffer	120	part001.c	
+001548c8	__push_back_slow_path<OVR::Sensors::ButtonData>	324	part001.c	
+00154a0c	make_subspan	224	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+00154aec	operator()	96	part001.c	
+00154b4c	emplace<unsigned_long&,bool,void>	92	part001.c	
+00154ba8	MessageQueue	244	part001.c	MessageQueue
+00154c9c	MQDescriptor	256	part001.c	Queue size too large
+00154d9c	initMemory	208	part001.c	
+00154e6c	mapGrantorDescr	248	part001.c	
+00154f64	StreamHandle	252	part001.c	clientId
+00155060	__clone	68	part001.c	
+001550a4	__clone	36	part001.c	
+001550c8	destroy	4	part001.c	
+001550cc	destroy_deallocate	4	part001.c	
+001550d0	operator()	8	part001.c	
+001550d8	~StreamHandle	196	part001.c	
+0015519c	~StreamHandle	36	part001.c	
+001551c0	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+001552d0	read	668	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0015556c	setCallbackv	188	part001.c	
+00155628	getQueueSize	8	part001.c	
+00155630	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00155680	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015572c	~StreamHandle	8	part001.c	
+00155734	~StreamHandle	40	part001.c	
+0015575c	addTo	8	part001.c	
+00155764	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001557b4	getQueueSize	8	part001.c	
+001557bc	setCallbackv	8	part001.c	
+001557c4	~MessageQueue	116	part001.c	
+00155838	unmapGrantorDescr	176	part001.c	
+001558e8	reset	60	part001.c	
+00155924	~MQDescriptor	72	part001.c	
+0015596c	deliver	228	part001.c	
+00155a50	convert	240	part001.c	
+00155b40	operator()	224	part001.c	
+00155c20	reserve	204	part001.c	
+00155cec	operator()	260	part001.c	
+00155df0	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00155e9c	emplace_back<OVR::Sensors::CurlData>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::CurlData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::CurlData, Capacity = 8, TArgs = <OVR::Sensors::CurlData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::TrivialStorage<OVR::Sensors::CurlData, 8>::setSize(std::size_t) [T = O
+00155f54	__split_buffer	116	part001.c	
+00155fc8	__swap_out_circular_buffer	120	part001.c	
+00156040	__push_back_slow_path<OVR::Sensors::CurlData>	296	part001.c	
+00156168	make_subspan	228	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+0015624c	operator()	96	part001.c	
+001562ac	emplace<unsigned_long&,bool,void>	92	part001.c	
+00156308	MessageQueue	252	part001.c	MessageQueue
+00156404	MQDescriptor	256	part001.c	Queue size too large
+00156504	initMemory	208	part001.c	
+001565d4	mapGrantorDescr	248	part001.c	
+001566cc	StreamHandle	252	part001.c	clientId
+001567c8	__clone	68	part001.c	
+0015680c	__clone	36	part001.c	
+00156830	destroy	4	part001.c	
+00156834	destroy_deallocate	4	part001.c	
+00156838	operator()	8	part001.c	
+00156840	~StreamHandle	196	part001.c	
+00156904	~StreamHandle	36	part001.c	
+00156928	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00156a38	read	680	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00156ce0	setCallbackv	188	part001.c	
+00156d9c	getQueueSize	8	part001.c	
+00156da4	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00156df4	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00156ea0	~StreamHandle	8	part001.c	
+00156ea8	~StreamHandle	40	part001.c	
+00156ed0	addTo	8	part001.c	
+00156ed8	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00156f28	getQueueSize	8	part001.c	
+00156f30	setCallbackv	8	part001.c	
+00156f38	~MessageQueue	116	part001.c	
+00156fac	unmapGrantorDescr	176	part001.c	
+0015705c	reset	60	part001.c	
+00157098	~MQDescriptor	72	part001.c	
+001570e0	deliver	232	part001.c	
+001571c8	convert	484	part001.c	
+001573ac	reserve	220	part001.c	
+00157488	operator()	264	part001.c	
+00157590	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0015763c	emplace_back<OVR::Sensors::PrecisionPadData>	188	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::PrecisionPadData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::PrecisionPadData, Capacity = 8, TArgs = <OVR::Sensors::PrecisionPadData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::NonTrivialStorage<OVR::Sensors::PrecisionPadDa
+001576f8	__split_buffer	120	part001.c	
+00157770	__swap_out_circular_buffer	120	part001.c	
+001577e8	__push_back_slow_path<OVR::Sensors::PrecisionPadData>	328	part001.c	
+00157930	make_subspan	228	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+00157a14	operator()	96	part001.c	
+00157a74	emplace<unsigned_long&,bool,void>	92	part001.c	
+00157ad0	MessageQueue	264	part001.c	MessageQueue
+00157bd8	MQDescriptor	256	part001.c	Queue size too large
+00157cd8	initMemory	208	part001.c	
+00157da8	mapGrantorDescr	248	part001.c	
+00157ea0	StreamHandle	252	part001.c	clientId
+00157f9c	__clone	68	part001.c	
+00157fe0	__clone	36	part001.c	
+00158004	destroy	4	part001.c	
+00158008	destroy_deallocate	4	part001.c	
+0015800c	operator()	8	part001.c	
+00158014	~StreamHandle	196	part001.c	
+001580d8	~StreamHandle	36	part001.c	
+001580fc	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0015820c	read	672	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+001584ac	setCallbackv	188	part001.c	
+00158568	getQueueSize	8	part001.c	
+00158570	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001585c0	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015866c	~StreamHandle	8	part001.c	
+00158674	~StreamHandle	40	part001.c	
+0015869c	addTo	8	part001.c	
+001586a4	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001586f4	getQueueSize	8	part001.c	
+001586fc	setCallbackv	8	part001.c	
+00158704	~MessageQueue	116	part001.c	
+00158778	unmapGrantorDescr	176	part001.c	
+00158828	reset	60	part001.c	
+00158864	~MQDescriptor	72	part001.c	
+001588ac	deliver	236	part001.c	
+00158998	convert	312	part001.c	
+00158ad0	reserve	220	part001.c	
+00158bac	operator()	260	part001.c	
+00158cb0	emplace_back<OVR::Sensors::MultiTouchData>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::MultiTouchData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::MultiTouchData, Capacity = 8, TArgs = <OVR::Sensors::MultiTouchData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::TrivialStorage<OVR::Sensors::MultiTouchData, 8>::set
+00158d68	__split_buffer	120	part001.c	
+00158de0	__swap_out_circular_buffer	120	part001.c	
+00158e58	operator()	296	part001.c	
+00158f80	__push_back_slow_path<OVR::Sensors::MultiTouchData>	324	part001.c	
+001590c4	operator()	96	part001.c	
+00159124	emplace<unsigned_long&,bool,void>	92	part001.c	
+00159180	MessageQueue	252	part001.c	MessageQueue
+0015927c	MQDescriptor	256	part001.c	Queue size too large
+0015937c	initMemory	208	part001.c	
+0015944c	mapGrantorDescr	248	part001.c	
+00159544	StreamHandle	252	part001.c	clientId
+00159640	__clone	68	part001.c	
+00159684	__clone	36	part001.c	
+001596a8	destroy	4	part001.c	
+001596ac	destroy_deallocate	4	part001.c	
+001596b0	operator()	8	part001.c	
+001596b8	~StreamHandle	196	part001.c	
+0015977c	~StreamHandle	36	part001.c	
+001597a0	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+001598b0	read	668	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00159b4c	setCallbackv	188	part001.c	
+00159c08	getQueueSize	8	part001.c	
+00159c10	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00159c60	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00159d0c	~StreamHandle	8	part001.c	
+00159d14	~StreamHandle	40	part001.c	
+00159d3c	addTo	8	part001.c	
+00159d44	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00159d94	getQueueSize	8	part001.c	
+00159d9c	setCallbackv	8	part001.c	
+00159da4	~MessageQueue	116	part001.c	
+00159e18	unmapGrantorDescr	176	part001.c	
+00159ec8	reset	60	part001.c	
+00159f04	~MQDescriptor	72	part001.c	
+00159f4c	deliver	224	part001.c	
+0015a02c	convert	576	part001.c	
+0015a26c	reserve	204	part001.c	
+0015a338	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0015a3e4	emplace_back<OVR::Sensors::StylusData>	180	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::StylusData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::StylusData, Capacity = 8, TArgs = <OVR::Sensors::StylusData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::TrivialStorage<OVR::Sensors::StylusData, 8>::setSize(std::size_t
+0015a498	__split_buffer	116	part001.c	
+0015a50c	__swap_out_circular_buffer	120	part001.c	
+0015a584	__push_back_slow_path<OVR::Sensors::StylusData>	300	part001.c	
+0015a6b0	make_subspan	228	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+0015a794	operator()	96	part001.c	
+0015a7f4	emplace<unsigned_long&,bool,void>	92	part001.c	
+0015a850	MessageQueue	252	part001.c	MessageQueue
+0015a94c	MQDescriptor	256	part001.c	Queue size too large
+0015aa4c	initMemory	208	part001.c	
+0015ab1c	mapGrantorDescr	248	part001.c	
+0015ac14	StreamHandle	252	part001.c	clientId
+0015ad10	__clone	68	part001.c	
+0015ad54	__clone	36	part001.c	
+0015ad78	destroy	4	part001.c	
+0015ad7c	destroy_deallocate	4	part001.c	
+0015ad80	operator()	8	part001.c	
+0015ad88	~StreamHandle	196	part001.c	
+0015ae4c	~StreamHandle	36	part001.c	
+0015ae70	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0015af80	read	676	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0015b224	setCallbackv	188	part001.c	
+0015b2e0	getQueueSize	8	part001.c	
+0015b2e8	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015b338	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015b3e4	~StreamHandle	8	part001.c	
+0015b3ec	~StreamHandle	40	part001.c	
+0015b414	addTo	8	part001.c	
+0015b41c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015b46c	getQueueSize	8	part001.c	
+0015b474	setCallbackv	8	part001.c	
+0015b47c	~MessageQueue	116	part001.c	
+0015b4f0	unmapGrantorDescr	176	part001.c	
+0015b5a0	reset	60	part001.c	
+0015b5dc	~MQDescriptor	72	part001.c	
+0015b624	operator()	96	part001.c	
+0015b684	emplace<unsigned_long&,bool,void>	92	part001.c	
+0015b6e0	MessageQueue	252	part001.c	MessageQueue
+0015b7dc	MQDescriptor	256	part001.c	Queue size too large
+0015b8dc	initMemory	208	part001.c	
+0015b9ac	mapGrantorDescr	248	part001.c	
+0015baa4	StreamHandle	252	part001.c	clientId
+0015bba0	__clone	68	part001.c	
+0015bbe4	__clone	36	part001.c	
+0015bc08	destroy	4	part001.c	
+0015bc0c	destroy_deallocate	4	part001.c	
+0015bc10	operator()	8	part001.c	
+0015bc18	~StreamHandle	196	part001.c	
+0015bcdc	~StreamHandle	36	part001.c	
+0015bd00	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0015be10	read	676	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0015c0b4	setCallbackv	188	part001.c	
+0015c170	getQueueSize	8	part001.c	
+0015c178	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015c1c8	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015c274	~StreamHandle	8	part001.c	
+0015c27c	~StreamHandle	40	part001.c	
+0015c2a4	addTo	8	part001.c	
+0015c2ac	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015c2fc	getQueueSize	8	part001.c	
+0015c304	setCallbackv	8	part001.c	
+0015c30c	~MessageQueue	116	part001.c	
+0015c380	unmapGrantorDescr	176	part001.c	
+0015c430	reset	60	part001.c	
+0015c46c	~MQDescriptor	72	part001.c	
+0015c4b4	operator()	96	part001.c	
+0015c514	emplace<unsigned_long&,bool,void>	92	part001.c	
+0015c570	MessageQueue	252	part001.c	MessageQueue
+0015c66c	MQDescriptor	256	part001.c	Queue size too large
+0015c76c	initMemory	208	part001.c	
+0015c83c	mapGrantorDescr	248	part001.c	
+0015c934	StreamHandle	252	part001.c	clientId
+0015ca30	__clone	68	part001.c	
+0015ca74	__clone	36	part001.c	
+0015ca98	destroy	4	part001.c	
+0015ca9c	destroy_deallocate	4	part001.c	
+0015caa0	operator()	8	part001.c	
+0015caa8	~StreamHandle	196	part001.c	
+0015cb6c	~StreamHandle	36	part001.c	
+0015cb90	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0015cca0	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0015cf00	setCallbackv	188	part001.c	
+0015cfbc	getQueueSize	8	part001.c	
+0015cfc4	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015d014	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015d0c0	~StreamHandle	8	part001.c	
+0015d0c8	~StreamHandle	40	part001.c	
+0015d0f0	addTo	8	part001.c	
+0015d0f8	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015d148	getQueueSize	8	part001.c	
+0015d150	setCallbackv	8	part001.c	
+0015d158	~MessageQueue	116	part001.c	
+0015d1cc	unmapGrantorDescr	176	part001.c	
+0015d27c	reset	60	part001.c	
+0015d2b8	~MQDescriptor	72	part001.c	
+0015d300	operator()	96	part001.c	
+0015d360	emplace<unsigned_long&,bool,void>	92	part001.c	
+0015d3bc	MessageQueue	244	part001.c	MessageQueue
+0015d4b0	MQDescriptor	256	part001.c	Queue size too large
+0015d5b0	initMemory	208	part001.c	
+0015d680	mapGrantorDescr	248	part001.c	
+0015d778	StreamHandle	252	part001.c	clientId
+0015d874	__clone	68	part001.c	
+0015d8b8	__clone	36	part001.c	
+0015d8dc	destroy	4	part001.c	
+0015d8e0	destroy_deallocate	4	part001.c	
+0015d8e4	operator()	8	part001.c	
+0015d8ec	~StreamHandle	196	part001.c	
+0015d9b0	~StreamHandle	36	part001.c	
+0015d9d4	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0015dae4	read	676	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0015dd88	setCallbackv	188	part001.c	
+0015de44	getQueueSize	8	part001.c	
+0015de4c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015de9c	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0015df48	~StreamHandle	8	part001.c	
+0015df50	~StreamHandle	40	part001.c	
+0015df78	addTo	8	part001.c	
+0015df80	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0015dfd0	getQueueSize	8	part001.c	
+0015dfd8	setCallbackv	8	part001.c	
+0015dfe0	~MessageQueue	116	part001.c	
+0015e054	unmapGrantorDescr	176	part001.c	
+0015e104	reset	60	part001.c	
+0015e140	~MQDescriptor	72	part001.c	
+0015e188	operator()	96	part001.c	
+0015e1e8	emplace<unsigned_long&,bool,void>	92	part001.c	
+0015e244	MessageQueue	252	part001.c	MessageQueue
+0015e340	MQDescriptor	256	part001.c	Queue size too large
+0015e440	initMemory	208	part001.c	
+0015e510	mapGrantorDescr	248	part001.c	
+0015e608	__clone	56	part001.c	
+0015e640	__clone	24	part001.c	
+0015e658	operator()	276	part001.c	
+0015e76c	__push_back_slow_path<OVR::Sensors::AdvertisingControllerInfo>	292	part001.c	
+0015e890	__split_buffer	116	part001.c	
+0015e904	__swap_out_circular_buffer	120	part001.c	
+0015e97c	__clone	56	part001.c	
+0015e9b4	__clone	24	part001.c	
+0015e9cc	operator()	176	part001.c	
+0015ea7c	__clone	56	part001.c	
+0015eab4	__clone	24	part001.c	
+0015eacc	operator()	28	part001.c	
+0015eae8	__clone	56	part001.c	
+0015eb20	__clone	24	part001.c	
+0015eb38	operator()	84	part001.c	
+0015eb8c	__clone	56	part001.c	
+0015ebc4	__clone	24	part001.c	
+0015ebdc	operator()	184	part001.c	
+0015ec94	__clone	56	part001.c	
+0015eccc	__clone	24	part001.c	
+0015ece4	operator()	28	part001.c	
+0015ed00	__clone	56	part001.c	
+0015ed38	__clone	24	part001.c	
+0015ed50	operator()	44	part001.c	
+0015ed7c	__clone	56	part001.c	
+0015edb4	__clone	24	part001.c	
+0015edcc	operator()	44	part001.c	
+0015edf8	createControllerStateProvider	176	part001.c	default
+0015eea8	ControllerStateProvider	952	part001.c	default
+0015f260	StreamHandle	252	part001.c	clientId
+0015f35c	StreamHandle	252	part001.c	clientId
+0015f458	StreamHandle	252	part001.c	clientId
+0015f554	OutputStreamHandle	240	part001.c	clientId
+0015f644	streamHapticsState	8	part001.c	
+0015f64c	streamWirelessStateTransition	8	part001.c	
+0015f654	streamControllerInputData	8	part001.c	
+0015f65c	startHapticsStateStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::startHapticsStateStream() | hidlReturn != Hidl::Result::SUCCESS | Start haptic stream command failed with result: %d
+0015f848	stopHapticsStateStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::stopHapticsStateStream() | hidlReturn != Hidl::Result::SUCCESS | Stop haptic stream command failed with result: %d
+0015fa34	startWirelessStateTransitionStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::startWirelessStateTransitionStream() | hidlReturn != Hidl::Result::SUCCESS | Start wireless state transition stream command failed with result: %d
+0015fc20	stopWirelessStateTransitionStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::stopWirelessStateTransitionStream() | hidlReturn != Hidl::Result::SUCCESS | Stop wireless state transition stream command failed with result: %d
+0015fe0c	startControllerInputDataStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::startControllerInputDataStream() | hidlReturn != Hidl::Result::SUCCESS | Start controller stream command failed with result: %d
+0015fff8	stopControllerInputDataStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ControllerStateProvider::stopControllerInputDataStream() | hidlReturn != Hidl::Result::SUCCESS | Stop controller stream command failed with result: %d
+001601e4	preparePoseOutputStream	8	part001.c	
+001601ec	prepareStream	352	part001.c	!stream_->isValid() | VrSensors-HidlWrapper | pose output stream is not valid | stream_.has_value() | %s output stream already prepared
+0016034c	startPoseOutputStream	8	part001.c	
+00160354	start	332	part001.c	VrSensors-HidlWrapper | %s output stream already started | !stream_ | %s output stream not prepared | res != Result::SUCCESS | Failed to start %s output stream
+001604a0	stopPoseOutputStream	8	part001.c	
+001604a8	stop	332	part001.c	!prev | VrSensors-HidlWrapper | %s output stream not started | !stream_ | %s output stream not prepared | res != Result::SUCCESS | Failed to stop %s output stream
+001605f4	sendPose	92	part001.c	
+00160650	send	848	part001.c	!status | VrSensors-HidlWrapper | failed writing to %s stream | The write pointer has become misaligned. Writing to the queue is no longer possible. | !stream_ | Attempting to send when %s output stream is not prepared | !running_.load(std::memory_order_acquire) | Attempting to send when %s output stream is not started
+001609a0	notifyBatteryState	184	part001.c	
+00160a58	enterPairingMode	204	part001.c	
+00160b24	getPairingInfo	208	part001.c	
+00160bf4	setPairingInfo	264	part001.c	
+00160cfc	setPulsarEnabled	184	part001.c	
+00160db4	~ControllerStateProvider	264	part001.c	
+00160ebc	~ControllerStateProvider	36	part001.c	
+00160ee0	storage_type<unsigned_long>	156	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+00160f7c	~StreamHandle	196	part001.c	
+00161040	~StreamHandle	196	part001.c	
+00161104	~StreamHandle	196	part001.c	
+001611c8	~MessageQueue	116	part001.c	
+0016123c	unmapGrantorDescr	176	part001.c	
+001612ec	reset	60	part001.c	
+00161328	~MQDescriptor	72	part001.c	
+00161370	~StreamHandle	8	part001.c	
+00161378	~StreamHandle	36	part001.c	
+0016139c	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+001614ac	read	684	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00161758	setCallbackv	188	part001.c	
+00161814	getQueueSize	8	part001.c	
+0016181c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016186c	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00161918	~StreamHandle	40	part001.c	
+00161940	addTo	8	part001.c	
+00161948	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00161998	getQueueSize	8	part001.c	
+001619a0	setCallbackv	8	part001.c	
+001619a8	~MessageQueue	116	part001.c	
+00161a1c	unmapGrantorDescr	176	part001.c	
+00161acc	reset	60	part001.c	
+00161b08	~MQDescriptor	72	part001.c	
+00161b50	deliver	236	part001.c	
+00161c3c	convert	464	part001.c	
+00161e0c	reserve	220	part001.c	
+00161ee8	first	164	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 533 `count <= size()`
+00161f8c	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00162038	fromHidl	484	part001.c	VrSensors-HidlWrapper | Unknown controller input discriminator %u
+0016221c	emplace_back<OVR::Sensors::ControllerInputData>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<OVR::Sensors::ControllerInputData, 8>::emplace_back(TArgs &&...) [T = OVR::Sensors::ControllerInputData, Capacity = 8, TArgs = <OVR::Sensors::ControllerInputData>] | !full() && "cannot emplace_back on full storage" | void OVR::OS::storage::NonTrivialStorage<OVR::Sensors::Contr
+001622d4	__split_buffer	120	part001.c	
+0016234c	__swap_out_circular_buffer	120	part001.c	
+001623c4	__push_back_slow_path<OVR::Sensors::ControllerInputData>	324	part001.c	
+00162508	make_subspan	228	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 701 `size() - offset >= count` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 697 `size() >= offset`
+001625ec	storage_type<unsigned_long>	108	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+00162658	operator()	96	part001.c	
+001626b8	emplace<unsigned_long&,bool,void>	92	part001.c	
+00162714	MessageQueue	264	part001.c	MessageQueue
+0016281c	MQDescriptor	256	part001.c	Queue size too large
+0016291c	initMemory	208	part001.c	
+001629ec	mapGrantorDescr	248	part001.c	
+00162ae4	~StreamHandle	8	part001.c	
+00162aec	~StreamHandle	36	part001.c	
+00162b10	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00162c20	read	604	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00162e7c	setCallbackv	188	part001.c	
+00162f38	getQueueSize	8	part001.c	
+00162f40	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00162f90	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0016303c	~StreamHandle	40	part001.c	
+00163064	addTo	8	part001.c	
+0016306c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+001630bc	getQueueSize	8	part001.c	
+001630c4	setCallbackv	8	part001.c	
+001630cc	~MessageQueue	116	part001.c	
+00163140	unmapGrantorDescr	176	part001.c	
+001631f0	reset	60	part001.c	
+0016322c	~MQDescriptor	72	part001.c	
+00163274	operator()	96	part001.c	
+001632d4	emplace<unsigned_long&,bool,void>	92	part001.c	
+00163330	MessageQueue	264	part001.c	Queue size too large | MessageQueue
+00163438	MQDescriptor	256	part001.c	Queue size too large
+00163538	initMemory	208	part001.c	
+00163608	mapGrantorDescr	248	part001.c	
+00163700	~StreamHandle	8	part001.c	
+00163708	~StreamHandle	36	part001.c	
+0016372c	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0016383c	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00163a9c	setCallbackv	188	part001.c	
+00163b58	getQueueSize	8	part001.c	
+00163b60	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00163bb0	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00163c5c	~StreamHandle	40	part001.c	
+00163c84	addTo	8	part001.c	
+00163c8c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00163cdc	getQueueSize	8	part001.c	
+00163ce4	setCallbackv	8	part001.c	
+00163cec	~MessageQueue	116	part001.c	
+00163d60	unmapGrantorDescr	176	part001.c	
+00163e10	reset	60	part001.c	
+00163e4c	~MQDescriptor	72	part001.c	
+00163e94	operator()	96	part001.c	
+00163ef4	emplace<unsigned_long&,bool,void>	92	part001.c	
+00163f50	MessageQueue	244	part001.c	MessageQueue
+00164044	MQDescriptor	256	part001.c	Queue size too large
+00164144	initMemory	208	part001.c	
+00164214	mapGrantorDescr	248	part001.c	
+0016430c	__clone	68	part001.c	
+00164350	__clone	36	part001.c	
+00164374	destroy	4	part001.c	
+00164378	destroy_deallocate	4	part001.c	
+0016437c	operator()	8	part001.c	
+00164384	__clone	68	part001.c	
+001643c8	__clone	36	part001.c	
+001643ec	destroy	4	part001.c	
+001643f0	destroy_deallocate	4	part001.c	
+001643f4	operator()	8	part001.c	
+001643fc	__clone	68	part001.c	
+00164440	__clone	36	part001.c	
+00164464	destroy	4	part001.c	
+00164468	destroy_deallocate	4	part001.c	
+0016446c	operator()	8	part001.c	
+00164474	__clone	68	part001.c	
+001644b8	__clone	36	part001.c	
+001644dc	destroy	4	part001.c	
+001644e0	destroy_deallocate	4	part001.c	
+001644e4	operator()	8	part001.c	
+001644ec	__call<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::IControllerStateProvider,android::hardware::Return<vendor::oculus::hardware::sensors::V1_0::Result>(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,vendor::oculus::hardware::sensors::V1_0::StreamCommand)>&,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,vendor::oculus::hardware::sensors::V1_0::StreamCommand>	124	part001.c	
+00164568	__clone	68	part001.c	
+001645ac	__clone	36	part001.c	
+001645d0	destroy	4	part001.c	
+001645d4	destroy_deallocate	4	part001.c	
+001645d8	operator()	8	part001.c	
+001645e0	operator()	236	part001.c	
+001646cc	__clone	60	part001.c	
+00164708	__clone	28	part001.c	
+00164724	destroy	4	part001.c	
+00164728	destroy_deallocate	4	part001.c	
+0016472c	operator()	8	part001.c	
+00164734	__call<OVR::Sensors::HidlWrapper::OutputStreamHandle<OVR::Sensors::PoseOutput,vendor::oculus::hardware::sensors::V1_0::PoseOutput,1ul>::prepareStream()::{lambda(vendor::oculus::hardware::sensors::V1_0::Result,android::hardware::MQDescriptor<vendor::oculus::hardware::sensors::V1_0::PoseOutput,(android::hardware::MQFlavor)1>const&,vendor::oculus::hardware::sensors::V1_0::FmqConfig_const&)#1}&,vendor::oculus::hardware::sensors::V1_0::Result,android::hardware::MQDescriptor<vendor::oculus::hardware::sensors::V1_0::PoseOutput,(android::hardware::MQFlavor)1>const&,vendor::oculus::hardware::sensors::V1_0::FmqConfig_const&>	264	part001.c	res == Result::FAILURE | VrSensors-HidlWrapper | HAL failed to prepare %s output stream | !evFlag_ | failed creating event flag for %s output stream | res == Result::BAD_STATE | HAL has already prepared %s output stream
+0016483c	emplace<android::hardware::MQDescriptor<vendor::oculus::hardware::sensors::V1_0::PoseOutput,(android::hardware::MQFlavor)1>const&,bool,void>	92	part001.c	
+00164898	operator=	76	part001.c	
+001648e4	MessageQueue	144	part001.c	
+00164974	initMemory	208	part001.c	
+00164a44	MQDescriptor	104	part001.c	
+00164aac	operator=	200	part001.c	
+00164b74	MQDescriptor	212	part001.c	Grantor offsets need to be aligned
+00164c48	mapGrantorDescr	248	part001.c	
+00164d40	operator++	172	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00164dec	emplace_back<vendor::oculus::hardware::sensors::V1_0::PoseOutput>	184	part001.c	vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<vendor::oculus::hardware::sensors::V1_0::PoseOutput, 1>::emplace_back(TArgs &&...) [T = vendor::oculus::hardware::sensors::V1_0::PoseOutput, Capacity = 1, TArgs = <vendor::oculus::hardware::sensors::V1_0::PoseOutput>] | !full() && "cannot emplace_back on full storage" | void O
+00164ea4	operator+=	304	part001.c	%s: %s\n | VrSensors-HidlWrapper | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 190 `end_ - current_ >= n` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 191 `current_ - begin_ >= -n` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 189 `begin_ && current_ && end_`
+00164fd4	copyTo	212	part001.c	
+001650a8	__clone	56	part001.c	
+001650e0	__clone	24	part001.c	
+001650f8	operator()	16	part001.c	
+00165108	__clone	56	part001.c	
+00165140	__clone	24	part001.c	
+00165158	operator()	28	part001.c	
+00165174	createExternalTimingProvider	216	part001.c	
+0016524c	ExternalTimingProvider	372	part001.c	
+001653c0	StreamHandle	276	part001.c	
+001654d4	streamExternalTimestampData	8	part001.c	
+001654dc	startExternalTimestampDataStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ExternalTimingProvider::startExternalTimestampDataStream() | hidlReturn != Hidl::Result::SUCCESS | Start external timestamp data stream command failed with result: %d
+001656c8	stopExternalTimestampDataStream	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ExternalTimingProvider::stopExternalTimestampDataStream() | hidlReturn != Hidl::Result::SUCCESS | Stop external timestamp data stream command failed with result: %d
+001658b4	~ExternalTimingProvider	104	part001.c	
+0016591c	~ExternalTimingProvider	36	part001.c	
+00165940	~StreamHandle	196	part001.c	
+00165a04	~StreamHandle	8	part001.c	
+00165a0c	~StreamHandle	36	part001.c	
+00165a30	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00165b40	read	716	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00165e0c	setCallbackv	188	part001.c	
+00165ec8	getQueueSize	8	part001.c	
+00165ed0	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00165f20	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00165fcc	~StreamHandle	40	part001.c	
+00165ff4	addTo	8	part001.c	
+00165ffc	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016604c	getQueueSize	8	part001.c	
+00166054	setCallbackv	8	part001.c	
+0016605c	~MessageQueue	116	part001.c	
+001660d0	unmapGrantorDescr	176	part001.c	
+00166180	reset	60	part001.c	
+001661bc	~MQDescriptor	72	part001.c	
+00166204	operator()	96	part001.c	
+00166264	emplace<unsigned_long&,bool,void>	92	part001.c	
+001662c0	MessageQueue	252	part001.c	MessageQueue
+001663bc	MQDescriptor	256	part001.c	Queue size too large
+001664bc	initMemory	208	part001.c	
+0016658c	mapGrantorDescr	248	part001.c	
+00166684	__clone	68	part001.c	
+001666c8	__clone	36	part001.c	
+001666ec	destroy	4	part001.c	
+001666f0	destroy_deallocate	4	part001.c	
+001666f4	operator()	8	part001.c	
+001666fc	createFaceEyeTrackingLed	200	part001.c	
+001667c4	FaceEyeTrackingLed	412	part001.c	
+00166960	~FaceEyeTrackingLed	120	part001.c	
+001669d8	~FaceEyeTrackingLed	36	part001.c	
+001669fc	setConfigs	732	part001.c	VrSensors-HidlWrapper | Failed to set LED configurations | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::setConfigs(std::vector<FaceEyeTrackingLedConfiguration>) | Failed to update face eye tracking LED configurations with error %ul
+00166cd8	enable	500	part001.c	VrSensors-HidlWrapper | Failed to enable LEDs | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::enable()
+00166ecc	disable	500	part001.c	VrSensors-HidlWrapper | Failed to disable LEDs | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::disable()
+001670c0	getNumChannels	396	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual uint8_t OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::getNumChannels(OVR::Sensors::FaceEyeTrackingLedGroup)
+0016724c	startOverridingLedSettings	456	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::startOverridingLedSettings()
+00167414	stopOverridingLedSettings	456	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::FaceEyeTrackingLed::stopOverridingLedSettings()
+001675dc	__push_back_slow_path<vendor::oculus::hardware::sensors::V1_0::FaceEyeTrackingLedConfiguration>	288	part001.c	
+001676fc	__swap_out_circular_buffer	120	part001.c	
+00167774	operator=	80	part001.c	
+001677c4	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::FaceEyeTrackingLedConfiguration,std::allocator<vendor::oculus::hardware::sensors::V1_0::FaceEyeTrackingLedConfiguration>>>	172	part001.c	
+00167870	createFlickerSensor	304	part001.c	default | VrSensors-HidlWrapper | Flicker sensor HAL service not running
+001679a0	operator=	100	part001.c	
+00167a04	FlickerSensorProvider	156	part001.c	default
+00167aa0	FlickerSensorProvider	516	part001.c	
+00167ca4	StreamHandle	252	part001.c	clientId
+00167da0	StreamHandle	252	part001.c	clientId
+00167e9c	flickerStream	8	part001.c	
+00167ea4	flickerStart	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::FlickerSensorProvider::flickerStart() | hidlReturn != Hidl::Result::SUCCESS | Start flicker data stream command failed with result: %d
+00168090	flickerStop	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::FlickerSensorProvider::flickerStop() | hidlReturn != Hidl::Result::SUCCESS | Stop flicker stream command failed with result: %d
+0016827c	ambientLightStream	8	part001.c	
+00168284	ambientLightStart	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::FlickerSensorProvider::ambientLightStart() | hidlReturn != Hidl::Result::SUCCESS | Start ambient light data stream command failed with result: %d
+00168470	ambientLightStop	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::FlickerSensorProvider::ambientLightStop() | hidlReturn != Hidl::Result::SUCCESS | Stop ambient light stream command failed with result: %d
+0016865c	properties	440	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::FlickerSensorProperties OVR::Sensors::HidlWrapper::FlickerSensorProvider::properties()
+00168814	~FlickerSensorProvider	112	part001.c	
+00168884	~FlickerSensorProvider	36	part001.c	
+001688a8	~StreamHandle	196	part001.c	
+0016896c	~StreamHandle	196	part001.c	
+00168a30	~StreamHandle	8	part001.c	
+00168a38	~StreamHandle	36	part001.c	
+00168a5c	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+00168b6c	read	676	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00168e10	setCallbackv	188	part001.c	
+00168ecc	getQueueSize	8	part001.c	
+00168ed4	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00168f24	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00168fd0	~StreamHandle	40	part001.c	
+00168ff8	addTo	8	part001.c	
+00169000	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00169050	getQueueSize	8	part001.c	
+00169058	setCallbackv	8	part001.c	
+00169060	~MessageQueue	116	part001.c	
+001690d4	unmapGrantorDescr	176	part001.c	
+00169184	reset	60	part001.c	
+001691c0	~MQDescriptor	72	part001.c	
+00169208	operator()	96	part001.c	
+00169268	emplace<unsigned_long&,bool,void>	92	part001.c	
+001692c4	MessageQueue	252	part001.c	MessageQueue
+001693c0	MQDescriptor	256	part001.c	Queue size too large
+001694c0	initMemory	208	part001.c	
+00169590	mapGrantorDescr	248	part001.c	
+00169688	~StreamHandle	8	part001.c	
+00169690	~StreamHandle	36	part001.c	
+001696b4	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+001697c4	read	696	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+00169a7c	setCallbackv	188	part001.c	
+00169b38	getQueueSize	8	part001.c	
+00169b40	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00169b90	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+00169c3c	~StreamHandle	40	part001.c	
+00169c64	addTo	8	part001.c	
+00169c6c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+00169cbc	getQueueSize	8	part001.c	
+00169cc4	setCallbackv	8	part001.c	
+00169ccc	~MessageQueue	116	part001.c	
+00169d40	unmapGrantorDescr	176	part001.c	
+00169df0	reset	60	part001.c	
+00169e2c	~MQDescriptor	72	part001.c	
+00169e74	operator()	96	part001.c	
+00169ed4	emplace<unsigned_long&,bool,void>	92	part001.c	
+00169f30	MessageQueue	288	part001.c	Queue size too large | MessageQueue
+0016a050	MQDescriptor	256	part001.c	Queue size too large
+0016a150	initMemory	208	part001.c	
+0016a220	mapGrantorDescr	248	part001.c	
+0016a318	__clone	68	part001.c	
+0016a35c	__clone	36	part001.c	
+0016a380	destroy	4	part001.c	
+0016a384	destroy_deallocate	4	part001.c	
+0016a388	operator()	8	part001.c	
+0016a390	__clone	68	part001.c	
+0016a3d4	__clone	36	part001.c	
+0016a3f8	destroy	4	part001.c	
+0016a3fc	destroy_deallocate	4	part001.c	
+0016a400	operator()	8	part001.c	
+0016a408	__clone	56	part001.c	
+0016a440	__clone	24	part001.c	
+0016a458	operator()	396	part001.c	
+0016a5e4	suppressTransportCrashDumps	8	part001.c	
+0016a5ec	createImuSensor	48	part001.c	
+0016a61c	createMagSensor	176	part001.c	default
+0016a6cc	createIadSensor	208	part001.c	default | VrSensors-HidlWrapper | IAD HAL service not running
+0016a79c	createLegacyImuSensor	40	part001.c	VrSensors-HidlWrapper | HidlWrapper cannot instantate legacy sensor
+0016a7c4	createLegacyMagSensor	40	part001.c	VrSensors-HidlWrapper | HidlWrapper cannot instantate legacy sensor
+0016a7ec	createLegacyIadSensor	40	part001.c	VrSensors-HidlWrapper | HidlWrapper cannot instantate legacy sensor
+0016a814	ImuSensor	388	part001.c	default
+0016a998	StreamHandle	252	part001.c	clientId
+0016aa94	props	440	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::MotionSensorProperties OVR::Sensors::HidlWrapper::ImuSensor::props()
+0016ac4c	stream	8	part001.c	
+0016ac54	start	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ImuSensor::start() | hidlReturn != Hidl::Result::SUCCESS | Start imu stream command failed with result: %d
+0016ae40	stop	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ImuSensor::stop() | hidlReturn != Hidl::Result::SUCCESS | Stop imu stream command failed with result: %d
+0016b02c	MagSensor	388	part001.c	default
+0016b1b0	StreamHandle	252	part001.c	clientId
+0016b2ac	props	440	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual OVR::Sensors::MotionSensorProperties OVR::Sensors::HidlWrapper::MagSensor::props()
+0016b464	stream	8	part001.c	
+0016b46c	start	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::MagSensor::start() | hidlReturn != Hidl::Result::SUCCESS | Start mag stream command failed with result: %d
+0016b658	stop	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::MagSensor::stop() | hidlReturn != Hidl::Result::SUCCESS | Stop mag stream command failed with result: %d
+0016b844	IadSensor	388	part001.c	default
+0016b9c8	StreamHandle	252	part001.c	clientId
+0016bac4	range	8	part001.c	
+0016bacc	stream	8	part001.c	
+0016bad4	start	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::IadSensor::start() | hidlReturn != Hidl::Result::SUCCESS | Start iad stream command failed with result: %d
+0016bcc0	stop	492	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::IadSensor::stop() | hidlReturn != Hidl::Result::SUCCESS | Stop iad stream command failed with result: %d
+0016beac	~ImuSensor	104	part001.c	
+0016bf14	~ImuSensor	36	part001.c	
+0016bf38	~MagSensor	104	part001.c	
+0016bfa0	~MagSensor	36	part001.c	
+0016bfc4	~IadSensor	104	part001.c	
+0016c02c	~IadSensor	36	part001.c	
+0016c050	~StreamHandle	196	part001.c	
+0016c114	~StreamHandle	8	part001.c	
+0016c11c	~StreamHandle	36	part001.c	
+0016c140	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0016c250	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0016c4b0	setCallbackv	188	part001.c	
+0016c56c	getQueueSize	8	part001.c	
+0016c574	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016c5c4	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0016c670	~StreamHandle	40	part001.c	
+0016c698	addTo	8	part001.c	
+0016c6a0	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016c6f0	getQueueSize	8	part001.c	
+0016c6f8	setCallbackv	8	part001.c	
+0016c700	~MessageQueue	116	part001.c	
+0016c774	unmapGrantorDescr	176	part001.c	
+0016c824	reset	60	part001.c	
+0016c860	~MQDescriptor	72	part001.c	
+0016c8a8	operator()	96	part001.c	
+0016c908	emplace<unsigned_long&,bool,void>	92	part001.c	
+0016c964	MessageQueue	244	part001.c	MessageQueue
+0016ca58	MQDescriptor	256	part001.c	Queue size too large
+0016cb58	initMemory	208	part001.c	
+0016cc28	mapGrantorDescr	248	part001.c	
+0016cd20	~StreamHandle	196	part001.c	
+0016cde4	~StreamHandle	8	part001.c	
+0016cdec	~StreamHandle	36	part001.c	
+0016ce10	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0016cf20	read	676	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0016d1c4	setCallbackv	188	part001.c	
+0016d280	getQueueSize	8	part001.c	
+0016d288	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016d2d8	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0016d384	~StreamHandle	40	part001.c	
+0016d3ac	addTo	8	part001.c	
+0016d3b4	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016d404	getQueueSize	8	part001.c	
+0016d40c	setCallbackv	8	part001.c	
+0016d414	~MessageQueue	116	part001.c	
+0016d488	unmapGrantorDescr	176	part001.c	
+0016d538	reset	60	part001.c	
+0016d574	~MQDescriptor	72	part001.c	
+0016d5bc	operator()	96	part001.c	
+0016d61c	emplace<unsigned_long&,bool,void>	92	part001.c	
+0016d678	MessageQueue	252	part001.c	MessageQueue
+0016d774	MQDescriptor	256	part001.c	Queue size too large
+0016d874	initMemory	208	part001.c	
+0016d944	mapGrantorDescr	248	part001.c	
+0016da3c	~StreamHandle	196	part001.c	
+0016db00	~StreamHandle	8	part001.c	
+0016db08	~StreamHandle	36	part001.c	
+0016db2c	prepareStream	272	part001.c	res != Hidl::Result::SUCCESS | VrSensors-HidlWrapper | StreamHandle prepareStream failed
+0016dc3c	read	608	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible. | !began | VrSensors-HidlWrapper | failed to begin FMQ read of %zu messages | static_cast<ssize_t>(availBytes) < 0 | observed FMQ readPtr ahead of writePtr; check for races in caller! availBytes=%zu | avail > queueSize_ | observed FMQ with too many elements; check for races in caller! avail=%zu, capacity
+0016de9c	setCallbackv	188	part001.c	
+0016df58	getQueueSize	8	part001.c	
+0016df60	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016dfb0	addTo	172	part001.c	!fmq_->isValid() | VrSensors-HidlWrapper | Failed to create fmq
+0016e05c	~StreamHandle	40	part001.c	
+0016e084	addTo	8	part001.c	
+0016e08c	setQueueSize	80	part001.c	fmq_.has_value() | VrSensors-HidlWrapper | Failed to set queue size: queue has been initialized.
+0016e0dc	getQueueSize	8	part001.c	
+0016e0e4	setCallbackv	8	part001.c	
+0016e0ec	~MessageQueue	116	part001.c	
+0016e160	unmapGrantorDescr	176	part001.c	
+0016e210	reset	60	part001.c	
+0016e24c	~MQDescriptor	72	part001.c	
+0016e294	operator()	96	part001.c	
+0016e2f4	emplace<unsigned_long&,bool,void>	92	part001.c	
+0016e350	MessageQueue	268	part001.c	Queue size too large | MessageQueue
+0016e45c	MQDescriptor	256	part001.c	Queue size too large
+0016e55c	initMemory	208	part001.c	
+0016e62c	mapGrantorDescr	248	part001.c	
+0016e724	__clone	68	part001.c	
+0016e768	__clone	36	part001.c	
+0016e78c	destroy	4	part001.c	
+0016e790	destroy_deallocate	4	part001.c	
+0016e794	operator()	8	part001.c	
+0016e79c	__clone	56	part001.c	
+0016e7d4	__clone	24	part001.c	
+0016e7ec	operator()	256	part001.c	VrSensors-HidlWrapper | Error fetching imu sensor properties, some properties may be invalid: %d
+0016e8ec	operator=	364	part001.c	
+0016ea58	__clone	68	part001.c	
+0016ea9c	__clone	36	part001.c	
+0016eac0	destroy	4	part001.c	
+0016eac4	destroy_deallocate	4	part001.c	
+0016eac8	operator()	8	part001.c	
+0016ead0	__clone	68	part001.c	
+0016eb14	__clone	36	part001.c	
+0016eb38	destroy	4	part001.c	
+0016eb3c	destroy_deallocate	4	part001.c	
+0016eb40	operator()	8	part001.c	
+0016eb48	createZapStream	48	part001.c	
+0016eb78	ZapStream	280	part001.c	
+0016ec90	~ZapStream	144	part001.c	
+0016ed20	~ZapStream	36	part001.c	
+0016ed44	registerPulsaRpcClient	892	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ZapStream::registerPulsaRpcClient(std::string, OVR::Sensors::PulsaRpcMsgCallback) | callback.value() | Changing PulsaRpc callback for %s is forbidden | PulsaRpc clientId %s not declared in ZapStream | res != Result::SUCCESS | Failed to register PulsaRpc client %s
+0016f0c0	reverseLookup	128	part001.c	
+0016f140	unregisterPulsaRpcClient	572	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual void OVR::Sensors::HidlWrapper::ZapStream::unregisterPulsaRpcClient(std::string) | Failed to unregister PulsaRpc client %s | PulsaRpc clientId %s not declared in ZapStream, ignoring unregister
+0016f37c	operator=	116	part001.c	
+0016f3f0	sendPulsaRpcMsg	608	part001.c	VrSensors-HidlWrapper | Tried to send pulsaRpc msg before registering a callback. | payload.size() > kPulsaRpcMaxPayloadSize | Attempting to send payload with size %zu but PulsaRpc max payload size is %zu | HIDL error in %s: %s | virtual bool OVR::Sensors::HidlWrapper::ZapStream::sendPulsaRpcMsg(const OVR::Sensors::ControllerAddr &, uint32_t, std::vector<uint8_t> &)
+0016f650	getTimeTranslation	420	part001.c	VrSensors-HidlWrapper | HIDL error in %s: %s | virtual int64_t OVR::Sensors::HidlWrapper::ZapStream::getTimeTranslation(int64_t, OVR::Sensors::TimeDomain, OVR::Sensors::TimeDomain)
+0016f7f4	~ZapperCallback	112	part001.c	
+0016f864	~ZapperCallback	36	part001.c	
+0016f888	getSensorClientInfo	148	part001.c	
+0016f91c	onPulsaRpcMessage	204	part001.c	
+0016f9e8	~ZapperCallback	16	part001.c	
+0016f9f8	~ZapperCallback	48	part001.c	
+0016fa28	operator.cast.to.vector	88	part001.c	
+0016fa80	vector	76	part001.c	
+0016facc	__vallocate	64	part001.c	
+0016fb0c	operator=	76	part001.c	
+0016fb58	copyFrom<std::vector<unsigned_char,std::allocator<unsigned_char>>>	152	part001.c	
+0016fbf0	FUN_0016fbf0	20	part001.c	
