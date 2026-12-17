@@ -76,6 +76,19 @@ system apps 50.0.0.198.257, Android 10).
   (system services, services.jar edits, the platform library),
   [meta-vr-setup-overview.md](research/meta-os/meta-vr-setup-overview.md)
   (the whole stack on one page).
+- **Per-function reads.** The rewrite checklists mark what was read and what
+  became our code: the shell's in
+  [research/shell/rewrite-checklist/](research/shell/rewrite-checklist/README.md),
+  Guardian and the home environment in
+  [research/meta-os/guardian-rewrite/](research/meta-os/guardian-rewrite/README.md),
+  and the VR runtime pieces in
+  [research/meta-os/map/vr-runtime-stack.md](research/meta-os/map/vr-runtime-stack.md).
+- **Helper scripts for writing specs.** `tools/layout_numbers.py` prints a
+  layout's view tree with sizes resolved to numbers and Meta's class names
+  reduced to generic roles (safe to paste into a spec);
+  `tools/dump_so_constants.py` prints the values behind Ghidra `DAT_`
+  addresses; `tools/component_facts.py` lists a decompiled app's interface
+  names (names only).
 - **Rebuilding it yourself** from your own headset's firmware:
   `tools/decompile_firmware.sh system.img` (needs jadx 1.5.1 and Ghidra
   11.4.2; the Ghidra scripts are in `tools/ghidra/`). `tools/pull-apks.ps1`
