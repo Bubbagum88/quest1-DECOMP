@@ -23,8 +23,8 @@ This is the working checklist for rewriting the panel in Betta's own code. Each 
   lambda class, counted with its owner.
 - **Spec 24:** the section key in spec 24, for section classes.
 
-Totals: 231 classes, 44063 lines (without `databinding/`): 41 rewritten,
-34 partly, 36 todo, 22 blocked, 83 dropped, 15
+Totals: 231 classes, 44063 lines (without `databinding/`): 42 rewritten,
+34 partly, 33 todo, 24 blocked, 83 dropped, 15
 lambdas. 17 read line by line so far. `databinding/` (70 generated binding classes, 7,855 lines) is
 generated glue for the layouts and is dropped as a whole: Betta builds its views in code.
 
@@ -88,7 +88,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/SettingsHearingSection.java` | 53 | items (spec 24) | rewritten | HEARING | mono, balance re-homed to Accessibility > Hearing (PR 212) |
 | `sections/SettingsKeyboardSection.java` | 99 | items (spec 24) | partly | KEYBOARD | Android keyboard list; autocorrect flag next |
 | `sections/SettingsLanguageSection.java` | 625 | items (spec 24) | rewritten | LANGUAGE_AND_REGION | catalogue Language, Date and time groups |
-| `sections/SettingsLibraryPersonalizationSection.java` | 245 | items (spec 24) | todo | LIBRARY_FILTER_PERSONALIZATION | Library sort/filter defaults |
+| `sections/SettingsLibraryPersonalizationSection.java` | 245 | items (spec 24) | rewritten | LIBRARY_FILTER_PERSONALIZATION | default filter and sort + reset (betta PR 245); Shared/Company/prototype filters dropped |
 | `sections/SettingsManageSavedKeyboardsSection.java` | 127 | items (spec 24) | dropped | TRACKED_KEYBOARD_MANAGE_SAVED | tracked keyboards need Meta tracking |
 | `sections/SettingsMobilitySection.java` | 180 | items (spec 24) | blocked | MOBILITY | height boost and lying down need the runtime |
 | `sections/SettingsMouseSection.java` | 156 | items (spec 24) | blocked | BLUETOOTH_MOUSE | Betta Home's pointer code |
@@ -130,8 +130,8 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/accessibility/hearing/MonoAudioSettingsItem.java` | 44 | not yet | rewritten |  | mono toggle -> catalogue Audio (master_mono) |
 | `sections/accessibility/logging/AccessibilitySettingsLogger.java` | 25 | not yet | dropped |  | telemetry |
 | `sections/accessibility/util/AccessibilityUtil.java` | 85 | not yet | todo |  | accessibility helpers |
-| `sections/accessibility/vision/DisplayContrastSettingsItem.java` | 61 | not yet | todo |  | contrast: a theme value in Betta |
-| `sections/accessibility/vision/TTSHoverDurationSettingsItem.java` | 42 | not yet | todo |  | read-aloud hover delay |
+| `sections/accessibility/vision/DisplayContrastSettingsItem.java` | 61 | not yet | blocked |  | needs a contrast theme in Betta |
+| `sections/accessibility/vision/TTSHoverDurationSettingsItem.java` | 42 | not yet | blocked |  | needs a read-aloud feature in Betta (500-2000 ms slider) |
 | `sections/accounts/AccountsDialogHelper.java` | 175 | not yet | dropped |  | Meta account users |
 | `sections/accounts/OculusUserContextMenuItem.java` | 33 | not yet | dropped |  | Meta account users |
 | `sections/accounts/UserGridAdapter.java` | 85 | not yet | dropped |  | Meta account users |
