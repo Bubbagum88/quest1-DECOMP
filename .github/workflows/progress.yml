@@ -2,7 +2,8 @@ name: Progress graphic
 
 # Redraws tracker/progress.svg and tracker/progress-badges.svg from
 # research/shell/coverage.md, and TRACKER.md and tracker/tracker.svg from
-# tracker/components.csv, whenever they change on main.
+# tracker/components.csv, and REWRITE-PROGRESS.md from components.csv and
+# tracker/rewrite.csv, whenever they change on main.
 on:
   push:
     branches: [main]
@@ -13,6 +14,8 @@ on:
       - tracker/components.csv
       - tracker/versions.csv
       - tools/tracker.py
+      - tracker/rewrite.csv
+      - tools/rewrite_progress.py
   workflow_dispatch:
 
 permissions:
@@ -25,11 +28,12 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 tools/progress_svg.py
       - run: python3 tools/tracker.py
+      - run: python3 tools/rewrite_progress.py
       - name: Commit if changed
         run: |
-          if git diff --quiet -- tracker/ TRACKER.md; then exit 0; fi
+          if git diff --quiet -- tracker/ TRACKER.md REWRITE-PROGRESS.md; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tracker/progress.svg tracker/progress-badges.svg tracker/tracker.svg TRACKER.md
+          git add tracker/progress.svg tracker/progress-badges.svg tracker/tracker.svg TRACKER.md REWRITE-PROGRESS.md
           git commit -m "Redraw progress graphics"
           git push

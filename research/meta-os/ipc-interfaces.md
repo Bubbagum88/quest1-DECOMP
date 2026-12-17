@@ -10,195 +10,367 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 | Package | versionCode | Shared user id | Components | Permissions declared |
 | --- | --- | --- | --- | --- |
+| `com.facebook.spatial_persistence_service` | 1 |  | 5 | 0 |
+| `com.facebook.wearable.system.location.service` | 454885602 |  | 3 | 1 |
+| `com.meta.AccountsCenter.pwa` | 370722790 |  | 0 | 0 |
+| `com.oculus.appsafety` | 29 |  | 13 | 2 |
+| `com.oculus.assistant` | 330201355 |  | 33 | 3 |
+| `com.oculus.avatareditor` | 1 |  | 0 | 0 |
+| `com.oculus.backuptransportservice` | 29 |  | 2 | 0 |
+| `com.oculus.bodyapiservice` | 455910912 |  | 3 | 0 |
+| `com.oculus.bugreportservice` | 29 | `android.uid.system` | 5 | 1 |
+| `com.oculus.companion.server` | 29 | `android.uid.system` | 6 | 2 |
+| `com.oculus.cvp` | 454883976 |  | 2 | 0 |
+| `com.oculus.deviceauthserver` | 29 | `android.uid.system` | 1 | 0 |
+| `com.oculus.environment.prod.dome` | 3 |  | 0 | 0 |
+| `com.oculus.explore` | 330900379 |  | 4 | 0 |
+| `com.oculus.externalstorage` | 29 | `android.uid.system` | 6 | 0 |
+| `com.oculus.firsttimenux` | 450917339 |  | 6 | 0 |
+| `com.oculus.fitnesstracker` | 328900291 |  | 19 | 0 |
+| `com.oculus.gamingactivity` | 328300367 |  | 3 | 0 |
+| `com.oculus.gatekeeperservice` | 29 | `android.uid.system` | 2 | 0 |
 | `com.oculus.guardian` | 455911167 |  | 4 | 1 |
+| `com.oculus.guardianresources` | 455911179 |  | 0 | 0 |
+| `com.oculus.guidebook` | 1 |  | 0 | 0 |
 | `com.oculus.horizon` | 455911393 | `com.oculus.uid` | 102 | 17 |
+| `com.oculus.identitymanagement.service` | 454883565 |  | 20 | 2 |
+| `com.oculus.integrity` | 999999999 |  | 0 | 0 |
+| `com.oculus.linefrequencyservice` | 29 | `android.uid.system` | 1 | 0 |
+| `com.oculus.location.geocoder` | 29 |  | 2 | 0 |
+| `com.oculus.metacam` | 454884045 |  | 9 | 0 |
+| `com.oculus.micservice` | 29 | `android.uid.system` | 2 | 0 |
+| `com.oculus.mrservice` | 455911146 |  | 3 | 0 |
+| `com.oculus.notification_proxy` | 29 | `android.uid.system` | 0 | 1 |
+| `com.oculus.nux.ota` | 29 | `android.uid.system` | 3 | 1 |
 | `com.oculus.ocms` | 455911499 |  | 57 | 7 |
+| `com.oculus.os.chargecontrol` | 29 | `android.uid.system` | 2 | 0 |
+| `com.oculus.os.clearactivity` | 29 |  | 1 | 1 |
+| `com.oculus.os.vrlockscreen` | 29 | `android.uid.system` | 3 | 1 |
+| `com.oculus.os.vrusb` | 29 |  | 10 | 0 |
+| `com.oculus.preloader` | 29 | `android.uid.system` | 2 | 0 |
+| `com.oculus.presence` | 455911143 |  | 13 | 5 |
+| `com.oculus.qplservice` | 455910974 |  | 1 | 0 |
+| `com.oculus.shellenv` | 455910949 |  | 2 | 0 |
+| `com.oculus.socialplatform` | 365000824 |  | 60 | 3 |
+| `com.oculus.statscollector` | 1 | `android.uid.system` | 3 | 0 |
 | `com.oculus.store` | 386301592 |  | 42 | 2 |
 | `com.oculus.systemactivities` | 455911121 |  | 1 | 0 |
+| `com.oculus.systemdriver` | 455911129 |  | 6 | 2 |
+| `com.oculus.systemresource` | 454885336 |  | 5 | 0 |
+| `com.oculus.systemsearch` | 318000305 |  | 2 | 0 |
+| `com.oculus.systemutilities` | 455910804 |  | 23 | 1 |
 | `com.oculus.systemux` | 455910822 |  | 29 | 0 |
 | `com.oculus.updater` | 455911438 |  | 4 | 1 |
+| `com.oculus.userserver2` | 455911315 |  | 11 | 2 |
+| `com.oculus.vralertservice` | 29 |  | 8 | 0 |
 | `com.oculus.vrshell` | 455911078 |  | 30 | 6 |
+| `com.oculus.vrshell.desktop` | 455911085 |  | 2 | 0 |
+| `com.oculus.vrshell.home` | 455911008 |  | 6 | 0 |
+| `com.oculus.websafety` | 29 |  | 4 | 0 |
+| `com.oculus.xrstreamingclient` | 455911241 |  | 1 | 0 |
+| `com.oculus.yadi` | 29 |  | 1 | 0 |
 
 ## Content providers
 
 | Owner | Authority | Exported | Permission | Used by |
 | --- | --- | --- | --- | --- |
+| appsafety | `com.oculus.appsafety.provider.packageintegrity` | yes | `com.oculus.appsafety.READ_PACKAGE_INTEGRITY_PROVIDER` | com.facebook.spatial_persistence_service (1) |
+| assistant | `com.oculus.assistant.AssistantResProvider` | yes | `com.oculus.assistant.PANEL` | systemux (2) |
+| assistant | `com.facebook.assistant.common.config.tts` | no | none |  |
+| bugreportservice | `com.oculus.bugreportservice.provider` | yes | `com.oculus.permission.SUBMIT_BUG_REPORT` |  |
+| fitnesstracker | `com.oculus.fitnesstracker.fitnessdata` | yes | none | explore (1) |
 | horizon | `com.oculus.horizon.abuse_prevention.fileprovider` | no | none |  |
-| horizon | `com.oculus.horizon.fbconnect` | yes | `com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS` | systemux (3) |
-| horizon | `com.oculus.horizon.linkedaccounts` | yes | `com.oculus.horizon.LINKED_ACCOUNTS_READ_PERMISSION` |  |
-| horizon | `com.oculus.horizon` | yes | none | guardian (1), ocms (8), store (2), systemux (23), updater (1), vrshell (7) |
-| horizon | `com.oculus.horizon.gatekeeper` | yes | none |  |
+| horizon | `com.oculus.horizon.fbconnect` | yes | `com.oculus.horizon.FBCONNECT_CONTENT_PROVIDER_READ_ACCESS` | explore (1), firsttimenux (1), socialplatform (3), systemutilities (2), systemux (3), vrshell.home (1) |
+| horizon | `com.oculus.horizon.linkedaccounts` | yes | `com.oculus.horizon.LINKED_ACCOUNTS_READ_PERMISSION` | explore (1), firsttimenux (1), systemutilities (1), vrshell.home (1) |
+| horizon | `com.oculus.horizon` | yes | none | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (5), bugreportservice (1), companion.server (3), deviceauthserver (1), explore (11), firsttimenux (3), fitnesstracker (5), gamingactivity (2), gatekeeperservice (1), guardian (1), identitymanagement.service (1), metacam (4), ocms (8), presence (7), shellenv (1), socialplatform (15), store (2), systemdriver (4), systemresource (1), systemsearch (1), systemutilities (13), systemux (23), updater (1), userserver2 (3), vrshell (7), vrshell.desktop (1), vrshell.home (7) |
+| horizon | `com.oculus.horizon.gatekeeper` | yes | none | com.facebook.spatial_persistence_service (1), systemdriver (1) |
 | horizon | `com.oculus.horizon.platformsdk` | yes | none |  |
 | horizon | `com.oculus.horizon.sso` | yes | none |  |
-| horizon | `com.oculus.auth.control` | yes | none | ocms (1), store (1), systemux (1) |
+| horizon | `com.oculus.auth.control` | yes | none | companion.server (1), explore (1), firsttimenux (1), ocms (1), socialplatform (1), store (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
 | horizon | `com.oculus.auth.authenticator.control` | yes | none |  |
-| horizon | `com.facebook.mobileconfigservice.contentprovider` | yes | none | guardian (1), ocms (1), store (1), systemux (1), vrshell (1) |
-| horizon | `com.oculus.horizon.parties` | yes | none | systemux (1) |
-| horizon | `com.oculus.horizon.social` | yes | none | systemux (1) |
+| horizon | `com.facebook.mobileconfigservice.contentprovider` | yes | none | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), store (1), systemdriver (1), systemresource (1), systemsearch (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| horizon | `com.oculus.horizon.parties` | yes | none | explore (1), firsttimenux (1), systemutilities (1), systemux (1), vrshell.home (1) |
+| horizon | `com.oculus.horizon.social` | yes | none | explore (1), firsttimenux (1), systemutilities (1), systemux (1), vrshell.home (1) |
 | horizon | `com.oculus.horizon.auth.test` | yes | none |  |
 | horizon | `com.oculus.horizon.androidx-startup` | no | none |  |
+| identitymanagement.service | `com.oculus.identitymanagement.capabilities.contentprovider` | yes | none | horizon (3), socialplatform (1), systemutilities (1), systemux (1), vrshell (1) |
 | ocms | `com.oculus.ocms.entitlements.libraryappdata` | yes | none |  |
-| ocms | `com.oculus.ocms.library` | yes | none | horizon (1), store (2), systemux (1), vrshell (2) |
-| ocms | `com.oculus.ocms.publiclibrary` | yes | none | guardian (1) |
+| ocms | `com.oculus.ocms.library` | yes | none | assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), horizon (1), identitymanagement.service (1), metacam (2), presence (1), socialplatform (1), store (2), systemsearch (2), systemutilities (1), systemux (1), vrshell (2), vrshell.desktop (1), vrshell.home (1) |
+| ocms | `com.oculus.ocms.publiclibrary` | yes | none | guardian (1), systemdriver (1) |
 | ocms | `com.oculus.ocms.testing` | yes | none |  |
 | ocms | `com.oculus.ocms.androidx-startup` | no | none |  |
+| presence | `com.oculus.presence.services.provider.messagequeue.doctor` | no | none |  |
+| socialplatform | `com.oculus.socialplatform.messenger.service.provider` | yes | none | horizon (1) |
+| socialplatform | `com.oculus.socialplatform.messengervraccounts` | yes | none | horizon (1), systemux (1) |
+| socialplatform | `com.oculus.socialplatform.partiesapi` | yes | none | explore (1), firsttimenux (1), gamingactivity (1), horizon (1), presence (1), systemutilities (1), systemux (2), vrshell.home (1) |
+| socialplatform | `com.oculus.socialplatform.friendlist` | yes | none | explore (1), firsttimenux (1), gamingactivity (1), systemutilities (1), vrshell (1), vrshell.home (1) |
+| socialplatform | `com.oculus.socialplatform.parties` | yes | none |  |
+| socialplatform | `com.oculus.socialplatform.social` | yes | none |  |
+| socialplatform | `com.oculus.socialplatform.androidx-startup` | no | none |  |
 | store | `com.oculus.store.provider.messagequeue.doctor` | no | none |  |
 | store | `com.oculus.store.linkpreviewprovider` | no | none |  |
 | store | `com.oculus.store.androidx-startup` | no | none |  |
-| vrshell | `com.oculus.vrshell.assistant` | yes | `com.oculus.assistant.PANEL` |  |
-| vrshell | `com.oculus.common.navigation` | yes | `com.oculus.common.navigation.PERMISSION` |  |
+| systemdriver | `com.oculus.vrapi.abuse_prevention.fileprovider` | no | none |  |
+| systemutilities | `${applicationId}.androidx-startup` | no | none |  |
+| userserver2 | `com.oculus.userserver.sharingmanager` | yes | none | firsttimenux (1), fitnesstracker (1), horizon (1), ocms (1), systemutilities (1), systemux (1), vrshell.home (1) |
+| userserver2 | `com.oculus.userserver.oculususerhelper` | yes | none | firsttimenux (1), fitnesstracker (1), horizon (1), ocms (1), systemutilities (1), systemux (1), vrshell.home (1) |
+| vrshell | `com.oculus.vrshell.assistant` | yes | `com.oculus.assistant.PANEL` | assistant (1) |
+| vrshell | `com.oculus.common.navigation` | yes | `com.oculus.common.navigation.PERMISSION` | assistant (1) |
 
 ## Services with intent actions
 
 | Owner | Component | Process | Exported | Permission | Action | Used by |
 | --- | --- | --- | --- | --- | --- | --- |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGIN_API` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGIN_WITH_FB_AUTH` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_FB_INFO_FOR_ACCOUNT_LINKING` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_STATUS` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_DEVICE_SCOPED_CREDENTIALS` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS` | ocms (1), systemux (1), updater (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGOUT` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_SEND_TWO_FACTOR_CODE` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_LOGIN` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_LOGIN_FOR_ACCOUNT_LINKING` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_PIN` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_RESEND_LOGIN_APPROVAL_CODE` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_ENSURE_DEVICE_OWNERSHIP` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_LOGIN` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_VERIFY_LOGIN_APPROVALS_CODE` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_CHECK_MACHINE_APPROVAL` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_MACHINE_APPROVAL_LOGIN` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_RESEND_SMS` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LINK_FB_ACCOUNT` | ocms (1), systemux (1) |
-| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_AUTH_WITH_OCULUS_EMAIL_AND_PASSWORD_FOR_ACCOUNT_LINKING` | ocms (1), systemux (1) |
-| horizon | `AuthServicePermissionProtected` | main | yes | `com.oculus.horizon.auth` | `com.oculus.auth.ACTION_LOGIN` | ocms (1), systemux (1) |
+| com.facebook.wearable.system.location.service | `LocationSDKService` | main | yes | none | `com.facebook.wearable.system.location.ACTION_BIND_LOCATION_SDK` |  |
+| bugreportservice | `BugReportService` | main | yes | `com.oculus.permission.COLLECT_BUG_REPORT` | `com.oculus.bugreportservice.BugReportService` |  |
+| deviceauthserver | `DeviceAuthService` | main | yes | none | `GET_TOKEN` |  |
+| explore | `PanelService` | :explore | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| explore | `EventsService` | :events | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| firsttimenux | `PanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| firsttimenux | `ReloginService` | :login | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| fitnesstracker | `PanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| gamingactivity | `PanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGIN_API` | explore (1), firsttimenux (1), nux.ota (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGIN_WITH_FB_AUTH` | companion.server (1), explore (1), firsttimenux (1), nux.ota (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_FB_INFO_FOR_ACCOUNT_LINKING` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_STATUS` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_DEVICE_SCOPED_CREDENTIALS` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FETCH_HORIZON_DEVICE_SCOPED_CREDENTIALS` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), updater (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LOGOUT` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_SEND_TWO_FACTOR_CODE` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_LOGIN` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_LOGIN_FOR_ACCOUNT_LINKING` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_VERIFY_PIN` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_RESEND_LOGIN_APPROVAL_CODE` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_ENSURE_DEVICE_OWNERSHIP` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_LOGIN` | companion.server (1), explore (1), firsttimenux (1), nux.ota (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_VERIFY_LOGIN_APPROVALS_CODE` | explore (1), firsttimenux (1), nux.ota (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_CHECK_MACHINE_APPROVAL` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_MACHINE_APPROVAL_LOGIN` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_FB_RESEND_SMS` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_LINK_FB_ACCOUNT` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthService` | main | yes | none | `com.oculus.auth.ACTION_AUTH_WITH_OCULUS_EMAIL_AND_PASSWORD_FOR_ACCOUNT_LINKING` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| horizon | `AuthServicePermissionProtected` | main | yes | `com.oculus.horizon.auth` | `com.oculus.auth.ACTION_LOGIN` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| location.geocoder | `GeocoderService` | main | yes | `android.permission.WRITE_SECURE_SETTINGS` | `com.android.location.service.GeocodeProvider` |  |
+| location.geocoder | `NetworkLocationService` | main | yes | `android.permission.WRITE_SECURE_SETTINGS` | `com.android.location.service.v3.NetworkLocationProvider` |  |
+| location.geocoder | `NetworkLocationService` | main | yes | `android.permission.WRITE_SECURE_SETTINGS` | `com.android.location.service.v2.NetworkLocationProvider` |  |
 | ocms | `Installer2Service` | main | yes | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | `com.oculus.ocms.installer2.Installer2Service` |  |
-| ocms | `BinaryCheckUpdateIntentService` | main | yes | `com.oculus.ocms.BINARY_CHECK_UPDATE` | `com.oculus.ocms.BINARY_CHECK_UPDATE` |  |
-| ocms | `BinaryRemovalIntentService` | main | yes | `com.oculus.ocms.BINARY_REMOVAL` | `com.oculus.ocms.BINARY_REMOVAL` |  |
+| ocms | `BinaryCheckUpdateIntentService` | main | yes | `com.oculus.ocms.BINARY_CHECK_UPDATE` | `com.oculus.ocms.BINARY_CHECK_UPDATE` | appsafety (1) |
+| ocms | `BinaryRemovalIntentService` | main | yes | `com.oculus.ocms.BINARY_REMOVAL` | `com.oculus.ocms.BINARY_REMOVAL` | appsafety (1) |
 | ocms | `LibraryService` | main | yes | `com.oculus.ocms.libraryservice.permission.ACCESS` | `com.oculus.ocms.librarymanagerservice.LibraryService.BIND` |  |
-| systemux | `AndroidDialogPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AssistantPanelService` | :Assistant | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AssistantPanelService` | :Assistant | yes (filter) | none | `com.oculus.assistant.ACTIVATE_ASSISTANT` | vrshell (1) |
-| systemux | `BugReporterPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.assistant.ACTION_UI_CONTROL_SERVICE` |  |
-| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.assistant.UI_LIFECYCLE_EVENT` |  |
-| systemux | `ContinuingEducationPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `ControlBarPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `LibraryPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `DestinationUiPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AppMenuPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `AuiInternalSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `QuickSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `SettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `SharingPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `NotificationInspectorPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `NotificationsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `ProfilePanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `ControllerSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `FileViewerPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| systemux | `VirtualObjectsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
+| presence | `PresenceService` | com.oculus.presence | yes | none | `com.oculus.presence.services.presence.PresenceService` | com.facebook.wearable.system.location.service (1), shellenv (1), socialplatform (1), store (1), systemux (1), vrshell (1) |
+| presence | `PresenceService` | com.oculus.presence | yes | none | `com.oculus.presence.intent.action.COWATCHING_INVITE_ACCEPT` |  |
+| presence | `PresencePersistentService` | com.oculus.presence | yes | `com.oculus.permission.BIND_PRESENCE_SERVICE` | `com.oculus.presence.services.persistent.PresencePersistentService` |  |
+| socialplatform | `MessengerTabletPanelService` | :MessengerTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `OculusMessengerTabletPanelService` | :ChatsTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `CommunicatorTabletPanelService` | :CommunicatorTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `MessengerCallTabletPanelService` | :MessengerCallTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `OculusCommunicatorCallTabletPanelService` | :OculusCommunicatorCallTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `PartiesTabletPanelService` | :PartiesTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `BlendedPeopleTabletPanelService` | :BlendedPeopleTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `SocialAndroidBackPanelService` | :SocialAndroidBackPanel | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `SocialPartiesTabletPanelService` | :SocialPartiesTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `SocialReauthTabletPanelService` | :SocialReauthTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| socialplatform | `SocialSettingsTabletPanelService` | :SocialSettingsTablet | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemresource | `SystemResourcePanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemsearch | `PanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemux (1), vrshell (2) |
+| systemutilities | `FileManagerService` | :file_manager | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemutilities | `AbuseService` | :abuse | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemutilities | `ShareSheetService` | :share_sheet | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemutilities | `PrivacySettingsService` | :privacy_settings | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemutilities | `ProfilePhotoService` | :profile_photo | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemutilities | `LegacySocialService` | :legacy_social | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| systemux | `AndroidDialogPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AssistantPanelService` | :Assistant | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AssistantPanelService` | :Assistant | yes (filter) | none | `com.oculus.assistant.ACTIVATE_ASSISTANT` | assistant (3), vrshell (1) |
+| systemux | `BugReporterPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.assistant.ACTION_UI_CONTROL_SERVICE` | assistant (1) |
+| systemux | `AnytimeUIAndroidPanelService` | :SystemUX | yes (filter) | none | `com.oculus.assistant.UI_LIFECYCLE_EVENT` | assistant (2) |
+| systemux | `ContinuingEducationPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `ControlBarPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `LibraryPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `DestinationUiPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AppMenuPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `AuiInternalSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `QuickSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `SettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `SharingPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `NotificationInspectorPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `NotificationsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `ProfilePanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `ControllerSettingsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `FileViewerPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| systemux | `VirtualObjectsPanelService` | :SystemUX | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
 | systemux | `SettingsService` | :SystemUX | yes | none | `com.oculus.common.settings.aidl.MAIN` |  |
-| systemux | `CaptionPanelService` | :SystemUX | yes | none | `com.oculus.vrshell.SHELL_MAIN` | vrshell (2) |
-| vrshell | `VrNotificationService` | :Overlay | yes (filter) | `com.oculus.vrshell.VrNotificationServicePermission` | `com.oculus.vrshell.notifications.aidl.V2PROVIDER` | systemux (1) |
-| vrshell | `KeyboardPanelService` | :Keyboard | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
+| systemux | `CaptionPanelService` | :SystemUX | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), vrshell (2) |
+| userserver2 | `OculusUserManagerIntentService` | main | yes | `com.oculus.userserver.MANAGE_USERS` | `com.oculus.userserver.CREATE_USER_AND_SWITCH` |  |
+| userserver2 | `OculusUserManagerIntentService` | main | yes | `com.oculus.userserver.MANAGE_USERS` | `com.oculus.userserver.REMOVE_USER` |  |
+| vrshell | `VrNotificationService` | :Overlay | yes (filter) | `com.oculus.vrshell.VrNotificationServicePermission` | `com.oculus.vrshell.notifications.aidl.V2PROVIDER` | socialplatform (1), systemux (1) |
+| vrshell | `KeyboardPanelService` | :Keyboard | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
 | vrshell | `KeyboardInputMethodCallbackService` | :Overlay | yes (filter) | none | `com.oculus.panelapp.keyboardv2.IKeyboardInputMethodInterface` |  |
-| vrshell | `ShellDebugPanelService` | :DebugPanel | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
-| vrshell | `ShellDebugMultiInstanceService` | :DebugPanel | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
-| vrshell | `DogfoodPanelService` | :Dogfood | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
-| vrshell | `GauntletTestPanelService` | :GauntletTest | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
-| vrshell | `GauntletTestPanelServiceSecondary` | :GauntletTest2 | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
+| vrshell | `ShellDebugPanelService` | :DebugPanel | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
+| vrshell | `ShellDebugMultiInstanceService` | :DebugPanel | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
+| vrshell | `DogfoodPanelService` | :Dogfood | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
+| vrshell | `GauntletTestPanelService` | :GauntletTest | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
+| vrshell | `GauntletTestPanelServiceSecondary` | :GauntletTest2 | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
 | vrshell | `DisplayResolverService` | main | yes | `com.oculus.permission.BIND_VR2D_DISPLAY_RESOLVER_SERVICE` | `com.oculus.Vr2dDisplayResolverService` |  |
-| vrshell | `ShellHomeUXPanelService` | :ShellHomeUX | yes | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1) |
+| vrshell | `ShellHomeUXPanelService` | :ShellHomeUX | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1) |
+| vrshell.desktop | `PanelService` | main | yes (filter) | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| vrshell.home | `AvatarEditorService` | :avatareditor | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| vrshell.home | `AvatarEditorServiceV1` | :avatareditor | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| vrshell.home | `HandTrackingNuxService` | :handtrackingnux | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| vrshell.home | `LoginService` | :login | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
 
 ## Broadcast receivers
 
 | Owner | Component | Process | Exported | Permission | Action | Used by |
 | --- | --- | --- | --- | --- | --- | --- |
+| com.facebook.wearable.system.location.service | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| appsafety | `RemoteRemovalReceiver` | main | yes | `com.oculus.horizon.platformpush.permission.REMOTE_REMOVAL` | `com.oculus.horizon.platformpush.REMOTE_REMOVAL` | horizon (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.ACTIVATE_ASSISTANT` | systemux (2), vrshell (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.STAGE_AUDIO_SOURCE` | systemux (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.ACTIVATE_ASSISTANT_HELP` | systemux (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.DEACTIVATE_ASSISTANT` | systemux (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.ROUTE` | systemux (1), vrshell (1) |
+| assistant | `AssistantBroadcastReceiver` | main | yes | none | `com.oculus.assistant.ACTION_SHOW_DIALOG` | systemux (1) |
+| assistant | `WakeWordHMDMountReciever` | main | yes | none | `com.oculus.intent.action.MOUNT_STATE_CHANGED` | bodyapiservice (1), horizon (7), identitymanagement.service (1), metacam (1), mrservice (1), presence (1), socialplatform (1), systemdriver (1), systemux (3), vrshell (1) |
+| assistant | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| explore | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| firsttimenux | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| fitnesstracker | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| gamingactivity | `DeviceConfigClientReceiver` | main | yes | none | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
 | guardian | `VrGuardianUserBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrguardianservice.DUMP_TABLE` |  |
-| horizon | `DeviceAuthTokenRefreshBroadcastReceiver` | main | yes | none | `com.oculus.deviceauthservice.NEW_TOKEN_AVAILABLE` | ocms (1) |
-| horizon | `OculusFbnsCallbackReceiver` | main | yes | none | `com.facebook.rti.fbns.intent.RECEIVE` |  |
+| horizon | `DeviceAuthTokenRefreshBroadcastReceiver` | main | yes | none | `com.oculus.deviceauthservice.NEW_TOKEN_AVAILABLE` | deviceauthserver (1), ocms (1) |
+| horizon | `OculusFbnsCallbackReceiver` | main | yes | none | `com.facebook.rti.fbns.intent.RECEIVE` | socialplatform (1) |
 | horizon | `TestHorizonNotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.TEST_FBNS_NOTIFICATION` | `com.oculus.horizon.TEST_HORIZON_NOTIFICATION` |  |
-| horizon | `AUINotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS` | `com.oculus.horizon.AUI_NOTIFICATION_CTA` | ocms (3), systemux (3), vrshell (1) |
+| horizon | `AUINotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS` | `com.oculus.horizon.AUI_NOTIFICATION_CTA` | explore (3), fitnesstracker (3), metacam (1), ocms (3), presence (1), socialplatform (4), systemutilities (3), systemux (3), vrshell (1), vrshell.home (3) |
 | horizon | `AUINotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS` | `com.oculus.horizon.AUI_NOTIFICATION_DESTINATION_LAUNCH` |  |
 | horizon | `AUINotificationReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_NOTIFICATION_DESTINATIONS` | `com.oculus.horizon.ACCEPT_PARTY_INVITE` |  |
 | horizon | `NotificationDismissActionReceiver` | main | yes | none | `com.oculus.vrnotifications.intent.actions.DISMISS_RECEIVER_ACTION_DOING_NOTHING` |  |
-| horizon | `RemoteLaunchAppBroadcastReceiver` | main | yes | none | `com.oculus.horizon.REMOTE_LAUNCH_APP` |  |
-| horizon | `FileReceiver` | main | yes | none | `com.oculus.horizon.abuse_prevention.ACTION_REQUEST_EVIDENCE_VIDEO` | systemux (1) |
-| horizon | `FBConnectReceiver` | main | yes | none | `com.oculus.fbconnect.UPDATE_CURRENT_FACEBOOK_ACCOUNT` | systemux (1) |
-| horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.START_CASTING_FROM_TWILIGHT` |  |
-| horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.STOP_CASTING_FROM_TWILIGHT` |  |
-| horizon | `AccountSyncTriggerReceiver` | main | yes | none | `com.oculus.intent.action.MOUNT_STATE_CHANGED` | systemux (3), vrshell (1) |
-| horizon | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), ocms (1), systemux (1), vrshell (1) |
-| horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | ocms (1), systemux (1) |
-| horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | ocms (1), systemux (1) |
-| ocms | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | horizon (1), systemux (1) |
-| ocms | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | horizon (1), systemux (1) |
+| horizon | `RemoteLaunchAppBroadcastReceiver` | main | yes | none | `com.oculus.horizon.REMOTE_LAUNCH_APP` | companion.server (1) |
+| horizon | `FileReceiver` | main | yes | none | `com.oculus.horizon.abuse_prevention.ACTION_REQUEST_EVIDENCE_VIDEO` | explore (1), systemutilities (1), systemux (1) |
+| horizon | `FBConnectReceiver` | main | yes | none | `com.oculus.fbconnect.UPDATE_CURRENT_FACEBOOK_ACCOUNT` | explore (1), firsttimenux (1), systemutilities (1), systemux (1), vrshell.home (1) |
+| horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.START_CASTING_FROM_TWILIGHT` | companion.server (1), metacam (1) |
+| horizon | `CompanionServerCastBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.STOP_CASTING_FROM_TWILIGHT` | companion.server (1), metacam (1) |
+| horizon | `AccountSyncTriggerReceiver` | main | yes | none | `com.oculus.intent.action.MOUNT_STATE_CHANGED` | assistant (3), bodyapiservice (1), identitymanagement.service (1), metacam (1), mrservice (1), presence (1), socialplatform (1), systemdriver (1), systemux (3), vrshell (1) |
+| horizon | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | explore (2), firsttimenux (2), nux.ota (1), ocms (1), socialplatform (1), systemutilities (2), systemux (1), userserver2 (1), vrshell.home (2) |
+| horizon | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | explore (1), firsttimenux (1), ocms (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
+| identitymanagement.service | `IdentityManagementServiceReceiver` | main | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), socialplatform (1), store (1), systemux (1), vrshell (1) |
+| identitymanagement.service | `MVanServiceReceiver` | main | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), socialplatform (1), store (1), systemux (1), vrshell (1) |
+| identitymanagement.service | `MVanServiceReceiver` | main | yes (filter) | none | `com.oculus.intent.action.MOUNT_STATE_CHANGED` | assistant (3), bodyapiservice (1), horizon (7), metacam (1), mrservice (1), presence (1), socialplatform (1), systemdriver (1), systemux (3), vrshell (1) |
+| identitymanagement.service | `MVanServiceReceiver` | main | yes (filter) | none | `com.oculus.identitymanagement.intent.action.UPLOAD_SCREENTIME_TEST` |  |
+| identitymanagement.service | `CapabilitiesServiceReceiver` | main | yes (filter) | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), socialplatform (1), store (1), systemux (1), vrshell (1) |
+| identitymanagement.service | `CapabilitiesServiceReceiver` | main | yes (filter) | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.vrnotifications.intent.action.SILENT_PAYLOAD` | horizon (1), socialplatform (1), vrshell (1) |
+| identitymanagement.service | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| metacam | `CompanionServerBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.START_CASTING_FROM_TWILIGHT` | companion.server (1), horizon (1) |
+| metacam | `CompanionServerBroadcastReceiver` | main | yes | none | `com.oculus.intent.action.STOP_CASTING_FROM_TWILIGHT` | companion.server (1), horizon (1) |
+| metacam | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| ocms | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | explore (2), firsttimenux (2), horizon (1), nux.ota (1), socialplatform (1), systemutilities (2), systemux (1), userserver2 (1), vrshell.home (2) |
+| ocms | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | explore (1), firsttimenux (1), horizon (1), socialplatform (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
 | ocms | `Q4BRemoteConfigReceiver` | main | yes | `com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG` | `oculus.intent.action.Q4B_REMOTE_CONFIG_UPDATE` |  |
 | ocms | `Q4BActionReceiver` | main | yes | `com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG` | `oculus.intent.action.Q4B_GET_CURRENT_STATUS` |  |
-| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.preloader.INSTALL_COMPLETE` |  |
-| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.preloader.ALL_INSTALLS_COMPLETE` |  |
-| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.nux.ota.NUX_OTA_DOWNLOAD_HIGH_PRI_APPS` |  |
+| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.preloader.INSTALL_COMPLETE` | preloader (1) |
+| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.preloader.ALL_INSTALLS_COMPLETE` | preloader (1) |
+| ocms | `DefaultAppsBroadcastReceiver` | main | yes | none | `com.oculus.nux.ota.NUX_OTA_DOWNLOAD_HIGH_PRI_APPS` | nux.ota (1) |
 | ocms | `Installer2StatusReceiver` | main | yes | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | `com.oculus.ocms.installer2.PACKAGE_INSTALL_STATUS` | horizon (1) |
 | ocms | `Installer2StatusReceiver` | main | yes | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | `com.oculus.ocms.installer2.PACKAGE_UNINSTALL_STATUS` | horizon (1) |
 | ocms | `ThirdPartyPackageStartedReceiver` | main | yes | none | `com.oculus.action.THIRD_PARTY_PACKAGE_STARTED` |  |
-| ocms | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), systemux (1), vrshell (1) |
+| ocms | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| presence | `CowatchingInviteNotifActionsReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.vrnotifications.intent.actions.COWATCHING_INVITE_ACTION_CLICK` |  |
+| presence | `ApplicationInviteNotifActionsReceiver` | main | yes | `com.oculus.horizon.receivers.permission.APPLICATION_INVITE_ACTION` | `com.oculus.vrnotifications.intent.actions.APPLICATION_INVITE_ACTION_CLICKS` |  |
+| presence | `CowatchingInviteNotifActionsReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.vrnotifications.intent.actions.COWATCHING_INVITE_ACTION_CLICK` |  |
+| presence | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| shellenv | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| socialplatform | `SilentNotificationsReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.vrnotifications.intent.action.SILENT_PAYLOAD` | horizon (1), identitymanagement.service (1), vrshell (1) |
+| socialplatform | `SilentNotificationsReceiver` | main | yes | `com.oculus.horizon.notifications.receivers.RECEIVE_SILENT_NOTIFS` | `com.oculus.presence.intent.action.CURRENT_USER_PARTY_LEAVE` | presence (1) |
+| socialplatform | `IncomingMessengerCallReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.INCOMING_CALL` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.CALL_CONNECTED` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.CALL_DROPPED` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.PARTICIPANT_JOINED` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.PARTICIPANT_LEFT` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.NEW_E2EE_DEVICES` | presence (1) |
+| socialplatform | `MessengerCallStateEventReceiver` | main | yes | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | `com.facebook.hyperspace.notification.OUTGOING_CALL_RING` | presence (1) |
+| socialplatform | `ConcurrencyNotificationReceiver` | main | yes | none | `com.oculus.panelapp.parties.intent.actions.CAME_ONLINE_PARTY_NOTIF_CLICK` |  |
+| socialplatform | `SocialNotificationsReceiver` | main | yes | `com.oculus.panelapp.people.permission.SOCIAL_REQUEST_ACTION` | `com.oculus.panelapp.people.intent.actions.SOCIAL_NOTIF_CLICK` |  |
+| socialplatform | `RequestToJoinNotifActionsReceiver` | main | yes | `com.oculus.horizon.receivers.permission.REQUEST_TO_JOIN_ACTION` | `com.oculus.vrnotifications.intent.actions.REQUEST_TO_JOIN_ACTION_CLICK` |  |
+| socialplatform | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| socialplatform | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGIN` | explore (2), firsttimenux (2), horizon (1), nux.ota (1), ocms (1), systemutilities (2), systemux (1), userserver2 (1), vrshell.home (2) |
+| socialplatform | `AuthBroadcastReceiver` | main | yes (filter) | `com.oculus.horizon.auth` | `com.oculus.auth.BROADCAST_LOGOUT` | explore (1), firsttimenux (1), horizon (1), ocms (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
 | store | `ControllerPairingReceiver` | main | yes | none | `horizonos.os.controllers.action.PAIRED_CONTROLLERS_CHANGED` |  |
 | store | `QueryTaskBeforeShutdownReceiver` | main | yes | `com.oculus.permission.TASKS_BEFORE_POWER_OFF` | `com.oculus.intent.action.QUERY_TASKS_BEFORE_SHUTDOWN` |  |
 | store | `RunTaskReceiver` | main | yes | `com.oculus.permission.TASKS_BEFORE_POWER_OFF` | `com.oculus.intent.action.RUN_JS_AUTO_UPDATE` |  |
 | store | `OCMSAutoUpdateBroadcastReceiver` | main | yes | `com.oculus.ocms.updates.permission.UPDATE_NOW` | `com.oculus.ocms.updates.intent.action.UPDATE_NOW` |  |
 | store | `StoreAppActionReceiver` | main | yes | `horizonos.permission.APPACTIONS_QUERY_AND_EXECUTE` | `horizonos.appactions.OPEN_APP_IN_STORE` |  |
-| store | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), systemux (1), vrshell (1) |
-| systemux | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), vrshell (1) |
+| store | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| systemdriver | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| systemresource | `SystemResourceReceiver` | :SystemResource | yes (filter) | none | `oculus.intent.action.SR_START` |  |
+| systemresource | `SystemResourceReceiver` | :SystemResource | yes (filter) | none | `oculus.intent.action.SR_STOP` |  |
+| systemresource | `SystemResourceReceiver` | :SystemResource | yes (filter) | none | `oculus.intent.action.SR_SET_MODE` |  |
+| systemresource | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| systemutilities | `MediaSyncJobReceiver` | main | yes | none | `com.oculus.systemux.manual_sync` | systemux (1) |
+| systemutilities | `MediaSyncJobReceiver` | main | yes | none | `com.oculus.systemux.auto_sync` | systemux (1) |
+| systemutilities | `MediaSyncJobReceiver` | main | yes | none | `com.oculus.systemux.default_enable` | systemux (1) |
+| systemutilities | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| systemux | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
 | systemux | `SharingUpsellReceiver` | :SystemUX | yes | none | `com.oculus.panelapp.intent.action.SHARING_UPSELL` | horizon (1) |
 | systemux | `BugReporterScreenshotBroadcastReceiver` | :SystemUX | yes (filter) | none | `com.oculus.systemux.action.SET_SCREENSHOT` | vrshell (1) |
 | systemux | `BugReporterScreenshotBroadcastReceiver` | :SystemUX | yes (filter) | none | `com.oculus.systemux.action.SET_VIDEO_BUFFER` |  |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), store (1), systemux (1) |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.systemactivities.LOCAL_STREAM_PRIVACY_CHECK` |  |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.systemactivities.CAPTURE_STATE_UPDATE` | horizon (1), systemux (2) |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), identitymanagement.service (3), socialplatform (1), store (1), systemux (1) |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.systemactivities.LOCAL_STREAM_PRIVACY_CHECK` | companion.server (1) |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.systemactivities.CAPTURE_STATE_UPDATE` | horizon (1), metacam (1), systemux (2) |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.CONTINUE_ABUSE_REPORT` | horizon (1) |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.DUMPER` |  |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.ENTITLEMENT_SHARING_WARNING` | horizon (1) |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.LAUNCH` | horizon (9), ocms (6), store (1), systemactivities (1), systemux (9) |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.OVERLAY` | horizon (1), ocms (1), systemux (2) |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.LAUNCH` | com.facebook.spatial_persistence_service (1), assistant (3), companion.server (2), explore (2), firsttimenux (1), fitnesstracker (5), horizon (9), metacam (1), ocms (6), os.vrlockscreen (2), presence (5), shellenv (1), socialplatform (12), store (1), systemactivities (1), systemdriver (2), systemutilities (5), systemux (9), userserver2 (1), vrshell.home (2), xrstreamingclient (1) |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.OVERLAY` | com.facebook.spatial_persistence_service (1), fitnesstracker (1), horizon (1), ocms (1), socialplatform (2), systemdriver (1), systemux (2) |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.PANEL_SHOT` |  |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.QUEUE_COMMAND` |  |
-| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.SEND_KEYS` |  |
+| vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.SEND_KEYS` | companion.server (1) |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.SEND_TEST_NOTIF` |  |
 | vrshell | `ShellControlBroadcastReceiver` | main | yes (filter) | none | `com.oculus.vrshell.intent.action.SHELL_ACTION` |  |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.assistant.LAUNCH` |  |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.assistant.COMMAND` | systemux (2) |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.assistant.LAUNCH` | assistant (1) |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.assistant.COMMAND` | assistant (2), systemux (2) |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.caption.COMMAND` | systemux (1) |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.OVERLAY_COMMAND` |  |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.OVERLAY_COMMAND` | systemdriver (1) |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.OVERLAY_SHUTDOWN` |  |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), store (1), systemux (1) |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.systemactivities.CAPTURE_STATE_UPDATE` | horizon (1), systemux (2) |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.horizon.ACCESS_TOKEN_CHANGED` | horizon (3), identitymanagement.service (3), socialplatform (1), store (1), systemux (1) |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.systemactivities.CAPTURE_STATE_UPDATE` | horizon (1), metacam (1), systemux (2) |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.DIALOG` |  |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.DISMISS_NOTIFICATION` |  |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.GUARDIAN` |  |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.QUEUE_COMMAND` |  |
 | vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.TOAST_NOTIFICATION` |  |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.OVERLAY_HANDS_AFFORDANCE` |  |
-| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.WIDGET` |  |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.OVERLAY_HANDS_AFFORDANCE` | systemdriver (1) |
+| vrshell | `ShellOverlayBroadcastReceiver` | :Overlay | yes (filter) | none | `com.oculus.vrshell.intent.action.WIDGET` | fitnesstracker (1) |
 | vrshell | `ShellControlProtectedReceiver` | main | yes (filter) | `com.oculus.vrshell.ShellControlProtectedReceiverPermission` | `com.oculus.vrshell.intent.action.TOAST_NOTIFICATION` |  |
 | vrshell | `ShellControlProtectedReceiver` | main | yes (filter) | `com.oculus.vrshell.ShellControlProtectedReceiverPermission` | `com.oculus.vrshell.intent.action.DISMISS_NOTIFICATION` |  |
-| vrshell | `ShellWidgetBroadcastReceiver` | :Overlay | yes (filter) | `com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission` | `com.oculus.vrshell.intent.action.WIDGET` |  |
-| vrshell | `AssistantBroadcastReceiver` | main | yes (filter) | `com.oculus.assistant.BROADCAST_PERMISSION` | `com.oculus.assistant.LAUNCH` |  |
-| vrshell | `AssistantBroadcastReceiver` | main | yes (filter) | `com.oculus.assistant.BROADCAST_PERMISSION` | `com.oculus.assistant.COMMAND` | systemux (2) |
+| vrshell | `ShellWidgetBroadcastReceiver` | :Overlay | yes (filter) | `com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission` | `com.oculus.vrshell.intent.action.WIDGET` | fitnesstracker (1) |
+| vrshell | `AssistantBroadcastReceiver` | main | yes (filter) | `com.oculus.assistant.BROADCAST_PERMISSION` | `com.oculus.assistant.LAUNCH` | assistant (1) |
+| vrshell | `AssistantBroadcastReceiver` | main | yes (filter) | `com.oculus.assistant.BROADCAST_PERMISSION` | `com.oculus.assistant.COMMAND` | assistant (2), systemux (2) |
 | vrshell | `CaptionReceiver` | main | yes | none | `com.oculus.caption.COMMAND` | systemux (1) |
 | vrshell | `DesktopForegrounderReceiver` | main | yes | `com.oculus.vrshell.permission.FOREGROUND_DESKTOP` | `com.oculus.vrshell.action.FOREGROUND_DESKTOP` |  |
-| vrshell | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | guardian (1), horizon (1), ocms (1), systemux (1) |
+| vrshell | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell.desktop (1), vrshell.home (1) |
+| vrshell.desktop | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.home (1) |
+| vrshell.home | `DeviceConfigClientReceiver` | main | yes | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | `oculus.intent.action.DC_SET_CLIENT_VALUES` | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), systemdriver (1), systemresource (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1) |
 
 ## Activities with Meta actions
 
 | Owner | Component | Process | Exported | Permission | Action | Used by |
 | --- | --- | --- | --- | --- | --- | --- |
 | horizon | `FBConnectActivity` | main | yes | none | `com.oculus.horizon.fbconnect.action.LINK` |  |
-| store | `NewsletterActivity` | main | yes | `com.oculus.vrshell.permission.ACCESS_PRIVATE_IPC` | `com.oculus.vrshell.SHELL_MAIN` | systemux (1), vrshell (2) |
-| store | `IAPActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1), vrshell (2) |
-| store | `ContextualRateAndReviewActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1), vrshell (2) |
-| store | `ContextualIAPActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | systemux (1), vrshell (2) |
+| os.clearactivity | `ClearActivity` | main | yes | `com.oculus.permission.LAUNCH_CLEAR_ACTIVITY` | `com.oculus.os.clearactivity.FINISH` |  |
+| os.vrusb | `UsbPermissionActivity` | main | yes | `android.permission.MANAGE_USB` | `com.oculus.intent.action.VR_NO_OP` |  |
+| os.vrusb | `UsbConfirmActivity` | main | yes | `android.permission.MANAGE_USB` | `com.oculus.intent.action.VR_NO_OP` |  |
+| os.vrusb | `UsbResolverActivity` | main | yes | `android.permission.MANAGE_USB` | `com.oculus.intent.action.VR_NO_OP` |  |
+| os.vrusb | `UsbAccessoryUriActivity` | main | yes | `android.permission.MANAGE_USB` | `com.oculus.intent.action.VR_NO_OP` |  |
+| os.vrusb | `UsbContaminantActivity` | main | yes | `android.permission.MANAGE_USB` | `com.oculus.intent.action.VR_NO_OP` |  |
+| shellenv | `ShellEnvActivity` | main | yes | none | `com.oculus.shellenv.SHELL_ENV_CMD` | vrshell (1) |
+| store | `NewsletterActivity` | main | yes | `com.oculus.vrshell.permission.ACCESS_PRIVATE_IPC` | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| store | `IAPActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| store | `ContextualRateAndReviewActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
+| store | `ContextualIAPActivity` | :iap | yes | none | `com.oculus.vrshell.SHELL_MAIN` | fitnesstracker (1), presence (1), socialplatform (1), systemsearch (2), systemux (1), vrshell (2) |
 | vrshell | `AndroidIntentsRelayActivity` | main | yes (filter) | none | `com.android.settings.APP_OPEN_BY_DEFAULT_SETTINGS` |  |
 | vrshell | `AndroidIntentsRelayActivity` | main | yes (filter) | none | `com.android.settings.TRUSTED_CREDENTIALS_USER` |  |
 | vrshell | `AndroidIntentsRelayActivity` | main | yes (filter) | none | `com.android.settings.MONITORING_CERT_INFO` |  |
@@ -209,6 +381,15 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 
 | Owner | Permission | Protection | Used by |
 | --- | --- | --- | --- |
+| com.facebook.wearable.system.location.service | `com.facebook.wearable.sdk.location.permission.ACCESS` | signatureOrSystem |  |
+| appsafety | `com.oculus.appsafety.READ_PACKAGE_INTEGRITY_PROVIDER` | preinstalled|signature |  |
+| appsafety | `com.oculus.appsafety.PLATFORM_ATTESTATION` | preinstalled|signature |  |
+| assistant | `com.oculus.assistant.PANEL` | signatureOrSystem |  |
+| assistant | `com.oculus.assistant.BROADCAST_PERMISSION` | signatureOrSystem |  |
+| assistant | `com.oculus.assistant.permission.CROSS_PROCESS_BROADCAST_MANAGER` | signature |  |
+| bugreportservice | `com.oculus.permission.COLLECT_BUG_REPORT` | preinstalled|signature |  |
+| companion.server | `com.oculus.companion.server.permission.SEND_INTENTS` | preinstalled|signature | systemux (1), vrshell (1) |
+| companion.server | `com.oculus.companion.server.permission.HANDLE_CASTING_ACTIONS` | preinstalled|signature |  |
 | guardian | `com.oculus.permission.GUARDIAN_USER_CONTROL` | signature |  |
 | horizon | `com.oculus.horizon.permission.ACCESS` | signature |  |
 | horizon | `com.oculus.permission.DEVICE_CONFIG_PUSH_TO_CLIENT` | signatureOrSystem |  |
@@ -225,47 +406,66 @@ Firmware `user-49845030443200410` (v50). Names and counts only, no code.
 | horizon | `com.oculus.horizon.platformpush.permission.REMOTE_REMOVAL` | signatureOrSystem |  |
 | horizon | `com.oculus.horizon.remotewipe.REMOTE_WIPE_OPERATION` | signatureOrSystem |  |
 | horizon | `com.oculus.horizon.permission.OVR_PLATFORM_BROADCAST` | preinstalled|signature |  |
-| horizon | `com.oculus.horizon.auth` | signatureOrSystem | ocms (1), store (1), systemux (1) |
+| horizon | `com.oculus.horizon.auth` | signatureOrSystem | explore (1), firsttimenux (1), ocms (1), socialplatform (1), store (1), systemutilities (1), systemux (1), userserver2 (1), vrshell.home (1) |
 | horizon | `com.oculus.ocms.antipiracy.internal.REQUEST_DEVELOPER_STATUS` | signatureOrSystem |  |
+| identitymanagement.service | `com.oculus.identitymanagement.capabilities.CAPABILITY_UPDATED` | signatureOrSystem |  |
+| identitymanagement.service | `android.permission.PACKAGE_USAGE_STATS` | signatureOrSystem |  |
+| notification_proxy | `com.oculus.notification_proxy.ACCESS_NOTIFICATIONS` | signatureOrSystem |  |
+| nux.ota | `com.oculus.nux.ota.permission.SEND_INTENTS` | preinstalled|signature |  |
 | ocms | `com.oculus.permission.UPDATE_Q4B_REMOTE_CONFIG` | signatureOrSystem |  |
 | ocms | `com.oculus.ocms.antipiracy.internal.REQUEST_DEVELOPER_STATUS` | signatureOrSystem |  |
 | ocms | `com.oculus.ocms.installer2.INSTALL_EVENT_PERMISSION` | signatureOrSystem |  |
-| ocms | `com.oculus.ocms.BINARY_CHECK_UPDATE` | signatureOrSystem |  |
-| ocms | `com.oculus.ocms.BINARY_REMOVAL` | signatureOrSystem |  |
+| ocms | `com.oculus.ocms.BINARY_CHECK_UPDATE` | signatureOrSystem | appsafety (1) |
+| ocms | `com.oculus.ocms.BINARY_REMOVAL` | signatureOrSystem | appsafety (1) |
 | ocms | `com.oculus.ocms.libraryservice.permission.ACCESS` | signatureOrSystem |  |
 | ocms | `com.oculus.ocms.locationservices.permission.ACCESS` | signatureOrSystem |  |
+| os.clearactivity | `com.oculus.permission.LAUNCH_CLEAR_ACTIVITY` | system|signature |  |
+| os.vrlockscreen | `com.oculus.permission.LAUNCH_LOCK_SCREEN` | preinstalled|signature |  |
+| presence | `com.oculus.presence.permissions.GAUNTLET_TESTS` | normal |  |
+| presence | `com.oculus.presence.permissions.HYPERSPACE_CALL` | normal |  |
+| presence | `com.oculus.presence.permissions.HYPERSPACE_NOTIFICATION` | signatureOrSystem |  |
+| presence | `com.oculus.presence.permissions.COWATCHING` | normal |  |
+| presence | `com.oculus.presence.permissions.DESTINATION_SESSION` | normal |  |
+| socialplatform | `com.oculus.socialplatform.permission.OVR_PLATFORM_BROADCAST` | signatureOrSystem | horizon (1) |
+| socialplatform | `com.oculus.messenger.permission.ACCESS` | signature |  |
+| socialplatform | `com.oculus.socialplatform.permissions.START_PARTY_SERVICE` | signatureOrSystem |  |
 | store | `com.oculus.iap.IAPResultPermission` | signatureOrSystem | horizon (1) |
 | store | `com.oculus.store.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | signature |  |
+| systemdriver | `oculus.render_notification` | normal |  |
+| systemdriver | `com.oculus.vrruntimeservice.SEND_FACE_EYE_TRACKING_COMMAND` | preinstalled|signature |  |
+| systemutilities | `com.oculus.systemutilities.permission.OVR_PLATFORM_BROADCAST` | signatureOrSystem | horizon (1) |
 | updater | `com.oculus.updater.core.os.OTA_OPERATION` | signatureOrSystem |  |
+| userserver2 | `com.oculus.userserver.USER_CHANGE_NOTIFICATIONS` | normal |  |
+| userserver2 | `com.oculus.userserver.MANAGE_USERS` | signatureOrSystem |  |
 | vrshell | `com.oculus.vrshell.OVERLAY_HOST` | signatureOrSystem |  |
 | vrshell | `com.oculus.vrshell.ShellControlProtectedReceiverPermission` | preinstalled|signature |  |
 | vrshell | `com.oculus.vrshell.ShellWidgetBroadcastReceiverPermission` | signatureOrSystem |  |
 | vrshell | `com.oculus.vrshell.VrNotificationServicePermission` | signatureOrSystem |  |
-| vrshell | `com.oculus.common.navigation.PERMISSION` | signatureOrSystem |  |
+| vrshell | `com.oculus.common.navigation.PERMISSION` | signatureOrSystem | assistant (1) |
 | vrshell | `com.oculus.vrshell.permission.FOREGROUND_DESKTOP` | signatureOrSystem |  |
 
 ## Framework classes used (`com.oculus.os.*`)
 
 Files that import the class, per app. These classes live on the boot class path (`com.oculus.os.platform.jar`), see [meta-framework-map.md](meta-framework-map.md).
 
-| Class | guardian | horizon | ocms | store | systemactivities | systemux | updater | vrshell |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `PreferencesManager` | 1 | 16 | 3 | 5 | 0 | 104 | 4 | 19 |
-| `SettingsManager` | 0 | 7 | 5 | 0 | 0 | 34 | 2 | 2 |
-| `UnifiedTelemetryLogger` | 2 | 12 | 5 | 5 | 0 | 62 | 3 | 17 |
-| `AnalyticsEvent` | 2 | 12 | 5 | 9 | 0 | 70 | 2 | 13 |
-| `VrAccountManager` | 0 | 5 | 2 | 9 | 0 | 11 | 0 | 2 |
-| `DeviceAuth` | 0 | 6 | 5 | 2 | 0 | 0 | 4 | 0 |
-| `LockscreenManager` | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
-| `VrFocusManager` | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 3 |
-| `SystemResourceManager` | 1 | 1 | 0 | 0 | 0 | 2 | 0 | 2 |
-| `VrApiManager` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
-| `Controllers` | 0 | 2 | 2 | 0 | 0 | 3 | 0 | 0 |
-| `ICompanionServer` | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 |
-| `CMController` | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 0 |
-| `VrsRewindService` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 1 |
-| `NightShiftController` | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 |
-| `Backlight` | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 |
+| Class | com.facebook.spatial_persistence_service | com.facebook.wearable.system.location.service | com.meta.AccountsCenter.pwa | appsafety | assistant | avatareditor | backuptransportservice | bodyapiservice | bugreportservice | companion.server | cvp | deviceauthserver | environment.prod.dome | explore | externalstorage | firsttimenux | fitnesstracker | gamingactivity | gatekeeperservice | guardian | guardianresources | guidebook | horizon | identitymanagement.service | integrity | linefrequencyservice | location.geocoder | metacam | micservice | mrservice | notification_proxy | nux.ota | ocms | os.chargecontrol | os.clearactivity | os.vrlockscreen | os.vrusb | preloader | presence | qplservice | shellenv | socialplatform | statscollector | store | systemactivities | systemdriver | systemresource | systemsearch | systemutilities | systemux | updater | userserver2 | vralertservice | vrshell | vrshell.desktop | vrshell.home | websafety | xrstreamingclient | yadi |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `PreferencesManager` | 0 | 0 | 0 | 0 | 17 | 0 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 3 | 0 | 6 | 12 | 1 | 0 | 1 | 0 | 0 | 16 | 5 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 31 | 0 | 5 | 0 | 1 | 0 | 0 | 9 | 104 | 4 | 3 | 0 | 19 | 0 | 3 | 0 | 0 | 0 |
+| `SettingsManager` | 0 | 0 | 0 | 1 | 18 | 0 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | 1 | 1 | 1 | 3 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 1 | 0 | 2 | 1 | 0 | 2 | 0 | 5 | 0 | 0 | 2 | 2 | 0 | 1 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 34 | 2 | 3 | 0 | 2 | 0 | 1 | 0 | 1 | 0 |
+| `UnifiedTelemetryLogger` | 2 | 4 | 0 | 15 | 8 | 0 | 5 | 0 | 1 | 8 | 0 | 0 | 0 | 5 | 1 | 3 | 5 | 2 | 1 | 2 | 0 | 0 | 12 | 4 | 0 | 1 | 0 | 7 | 0 | 0 | 3 | 1 | 5 | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 4 | 20 | 4 | 5 | 0 | 4 | 2 | 2 | 4 | 62 | 3 | 2 | 1 | 17 | 3 | 5 | 5 | 0 | 0 |
+| `AnalyticsEvent` | 2 | 4 | 0 | 6 | 10 | 0 | 4 | 0 | 1 | 11 | 0 | 0 | 0 | 5 | 1 | 3 | 5 | 2 | 1 | 2 | 0 | 0 | 12 | 4 | 0 | 1 | 0 | 12 | 0 | 0 | 3 | 1 | 5 | 0 | 0 | 2 | 0 | 0 | 9 | 0 | 4 | 23 | 5 | 9 | 0 | 3 | 2 | 2 | 4 | 70 | 2 | 2 | 1 | 13 | 4 | 5 | 1 | 0 | 0 |
+| `VrAccountManager` | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 5 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 6 | 0 | 9 | 0 | 0 | 0 | 0 | 4 | 11 | 0 | 4 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| `DeviceAuth` | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 4 | 3 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| `LockscreenManager` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `VrFocusManager` | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
+| `SystemResourceManager` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 2 | 0 | 0 | 0 | 0 | 4 | 0 | 1 | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
+| `VrApiManager` | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `Controllers` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `ICompanionServer` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `CMController` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `VrsRewindService` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| `NightShiftController` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| `Backlight` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Content URIs named in code
 
@@ -274,20 +474,28 @@ Files that import the class, per app. These classes live on the boot class path 
 | Authority | Owner decompiled here? | Named by |
 | --- | --- | --- |
 | `com.facebook.app.FacebookContentProvider` | no | horizon (1) |
+| `com.facebook.katana.ClientMessagePushDedupInfoProvider` | no | presence (1), socialplatform (1) |
 | `com.facebook.katana.provider.AttributionIdProvider` | no | horizon (1) |
-| `com.facebook.mobileconfigservice.contentprovider` | yes | guardian (1), horizon (1), ocms (1), store (1), systemux (1), vrshell (1) |
+| `com.facebook.mobileconfigservice.contentprovider` | yes | com.facebook.spatial_persistence_service (1), com.facebook.wearable.system.location.service (1), assistant (1), explore (1), firsttimenux (1), fitnesstracker (1), gamingactivity (1), guardian (1), horizon (1), identitymanagement.service (1), metacam (1), ocms (1), presence (1), shellenv (1), socialplatform (1), store (1), systemdriver (1), systemresource (1), systemsearch (1), systemutilities (1), systemux (1), vrshell (1), vrshell.desktop (1), vrshell.home (1) |
+| `com.facebook.orca.ClientMessagePushDedupInfoProvider` | no | presence (1), socialplatform (1) |
+| `com.facebook.wakizashi.ClientMessagePushDedupInfoProvider` | no | presence (1), socialplatform (1) |
 | `com.facebook.wakizashi.provider.AttributionIdProvider` | no | horizon (1) |
+| `com.oculus.bugreportservice.provider` | yes | bugreportservice (5) |
+| `com.oculus.common.navigation` | yes | assistant (1) |
 | `com.oculus.horizon` | yes | horizon (1) |
-| `com.oculus.horizon.fbconnect` | yes | systemux (3) |
-| `com.oculus.horizon.gatekeeper` | yes | horizon (1) |
-| `com.oculus.horizon.linkedaccounts` | yes | horizon (1) |
-| `com.oculus.horizon.parties` | yes | systemux (1) |
-| `com.oculus.horizon.social` | yes | systemux (1) |
+| `com.oculus.horizon.fbconnect` | yes | explore (1), firsttimenux (1), socialplatform (2), systemutilities (2), systemux (3), vrshell.home (1) |
+| `com.oculus.horizon.gatekeeper` | yes | com.facebook.spatial_persistence_service (1), horizon (1), systemdriver (1) |
+| `com.oculus.horizon.linkedaccounts` | yes | explore (1), firsttimenux (1), horizon (1), systemutilities (1), vrshell.home (1) |
+| `com.oculus.horizon.parties` | yes | explore (1), firsttimenux (1), systemutilities (1), systemux (1), vrshell.home (1) |
+| `com.oculus.horizon.social` | yes | explore (1), firsttimenux (1), systemutilities (1), systemux (1), vrshell.home (1) |
 | `com.oculus.hzosgallery.provider` | no | store (1) |
-| `com.oculus.identitymanagement.capabilities.contentprovider` | no | horizon (1), systemux (1) |
-| `com.oculus.messenger.service.provider` | no | horizon (1) |
-| `com.oculus.ocms.publiclibrary` | yes | guardian (1) |
-| `com.oculus.socialplatform.messenger.service.provider` | no | horizon (1) |
-| `com.oculus.socialplatform.messengervraccounts` | no | horizon (1), systemux (1) |
-| `com.oculus.socialplatform.partiesapi` | no | horizon (1), systemux (2) |
+| `com.oculus.identitymanagement.capabilities.contentprovider` | yes | horizon (1), socialplatform (1), systemutilities (1), systemux (1) |
+| `com.oculus.messenger.service.provider` | no | horizon (1), socialplatform (1) |
+| `com.oculus.ocms.publiclibrary` | yes | guardian (1), systemdriver (1) |
+| `com.oculus.socialplatform.friendlist` | yes | explore (1), firsttimenux (1), gamingactivity (1), systemutilities (1), vrshell.home (1) |
+| `com.oculus.socialplatform.messenger.service.provider` | yes | horizon (1), socialplatform (1) |
+| `com.oculus.socialplatform.messengervraccounts` | yes | horizon (1), socialplatform (2), systemux (1) |
+| `com.oculus.socialplatform.partiesapi` | yes | explore (1), firsttimenux (1), gamingactivity (1), horizon (1), presence (1), socialplatform (2), systemutilities (1), systemux (2), vrshell.home (1) |
+| `com.oculus.timer.provider` | no | assistant (1) |
+| `com.oculus.vrshell.assistant` | yes | assistant (1) |
 | `downloads` | no | horizon (1), ocms (1) |

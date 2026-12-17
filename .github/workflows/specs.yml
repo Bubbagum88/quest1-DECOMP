@@ -10,6 +10,9 @@ on:
       - tools/check_coverage.py
       - research/shell/port-map/**
       - tools/shell_port_map.py
+      - tracker/components.csv
+      - tracker/rewrite.csv
+      - tools/rewrite_progress.py
       - research/shell/rewrite-checklist/**
       - tools/shell_rewrite_checklist.py
 
@@ -21,4 +24,16 @@ jobs:
       - run: python3 tools/check_specs.py
       - run: python3 tools/check_coverage.py
       - run: python3 tools/shell_port_map.py --check
+      - uses: actions/checkout@v4
+        with:
+          repository: Bubbagum88/betta-quest
+          ref: lineage
+          path: _betta
+      - uses: actions/checkout@v4
+        with:
+          repository: Bubbagum88/monado-quest1
+          ref: main
+          path: _monado
+      # every code path in tracker/rewrite.csv must exist in the two repos
+      - run: python3 tools/rewrite_progress.py --validate --repos _betta _monado
       - run: python3 tools/shell_rewrite_checklist.py --check

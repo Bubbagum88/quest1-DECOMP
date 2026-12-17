@@ -1,0 +1,35 @@
+name,status,betta,monado,other,owner,notes
+com.oculus.systemux,in-progress,app/;core/;feature-library/;feature-dock/;feature-quicksettings/;feature-settings/;feature-notifications/;feature-profile/;feature-files/;feature-sharing/;feature-destination/;feature-dialogs/;feature-contextmenu/;docs/SPEC-PARITY.md,,,maintainer (shell agent),"Panel by panel against the shell specs; parity table in betta-quest docs/SPEC-PARITY.md. Betta Home on Lineage seen on the headset; not every panel is."
+com.oculus.vrshell,in-progress,xr-home/;app/;core/;docs/HOME-RENDERING.md;docs/HOME-PANELS.md,,,maintainer (VrShell agent),"Betta Home (xr-home) is the OpenXR home on Lineage, seen on the headset at 72 fps (2026-12-16). Feature map: research/shell/port-map/."
+com.oculus.vrshell.home,in-progress,xr-home/;docs/HOMES.md,,quest1homemanager:,maintainer (Guardian and homes agent),"Stock: custom homes are standalone APKs switched by Quest1HomeManager. Lineage: Betta's own dome; no glTF scene loader yet (spec 48)."
+com.oculus.vrshell.desktop,in-progress,app/;docs/PANEL-API.md,,,maintainer (VrShell agent),"Panel host and display-resolver services; the Lineage framework hook that puts other apps on panels is not built yet."
+com.oculus.shellenv,in-progress,xr-home/,,quest1homemanager:,maintainer (Guardian and homes agent),Betta Home draws its own room on Lineage; stock keeps Meta's ShellEnv.
+com.oculus.environment.prod.dome,in-progress,xr-home/;docs/HOMES.md,,quest1homemanager:,maintainer (Guardian and homes agent),Betta's own dome; Meta's scene files are never shipped.
+com.oculus.systemsearch,in-progress,feature-library/,,,,Library search covers apps only.
+com.oculus.os.vrlockscreen,not-started,,,,,
+com.oculus.systemdriver (VrDriver),verified,,src/xrt/drivers/quest1/;src/xrt/targets/common/target_builder_quest1.c;QUEST1.md,,maintainer (runtime agent),"Monado drew hello_xr and Betta Home on the Lineage headset (2026-12-15/16). Later drops (pacing, recenter, present mode) not all headset-checked."
+com.oculus.guardian,in-progress,core/;docs/PLAYSPACE-LINEAGE.md,src/xrt/drivers/quest1/quest1_track_shm.h,,maintainer (Guardian and homes agent),"Monado keeps a floor and boundary that Betta sets (monado-quest1 PR 7); Betta has the Guardian state model. Not headset-tested."
+com.oculus.guardianresources,not-started,,,,,Goes with Guardian.
+com.oculus.mrservice,not-started,,,,,No passthrough layer in Monado yet.
+com.oculus.os.chargecontrol,in-progress,feature-settings/,,questenhancer:fixes/09-status-led,,Charging LED is ours (QE fix 09; Betta's LED section).
+com.oculus.os.vrusb,in-progress,,,questenhancer:fixes/06-questenhancer,,QE hook auto-accepts MTP on stock.
+com.oculus.vralertservice,built,service-alerts/;docs/SERVICE-ALERTS.md,,,,"Stock's overheat, fan and controller-heat rules (betta-quest PR 181). Headset check pending."
+com.oculus.metacam,in-progress,feature-sharing/;core/,,,maintainer (overlay agent),"Photo and video through the headset's media service; capture service still to do."
+com.oculus.vrcast,in-progress,,,questenhancer:fixes/07-cast-feedback-shim,,QE cast fixes on stock; Betta has no casting yet.
+com.oculus.notification_proxy,in-progress,feature-notifications/,,,maintainer (overlay agent),Betta's own notification listener and toasts (spec 13).
+com.oculus.horizon,kept,,,questenhancer:fixes/06-questenhancer,,QE forces its feature flags on stock; not part of the Lineage build.
+com.oculus.ocms,kept,,,questenhancer:fixes/08-ocms-auto-updates,,Must stay enabled on stock; app auto-updates blocked and verified.
+com.oculus.updater (OSUpdater),dropped,,,questenhancer:fixes/08-ocms-auto-updates,,Disabled; update blocking seen working on the headset.
+com.oculus.statscollector,dropped,feature-settings/,,,,Telemetry page on stock (specs 09 and 10); nothing to replace on Lineage.
+com.oculus.os.platform.jar,not-started,,,,maintainer (framework agent),Only the parts our OS needs; map in research/meta-os/specs/interfaces/framework-platform-library.md.
+oculus-system-services.jar (31 services),in-progress,service-alerts/;service-settingsstore/;service-quicksettings/;service-ime/;service-library/;service-applock/,,,maintainer (framework agent),"Betta's service-* modules cover the services the shell needs; map in research/meta-os/specs/interfaces/framework-system-services.md."
+services.jar patches (59 AOSP classes),not-started,,,,maintainer (framework agent),45 of 59 are real Meta edits (framework-services-jar.md).
+libvrapi.so and OpenXR forward loader,built,,src/xrt/targets/;QUEST1.md,,maintainer (runtime agent),Khronos loader pointing at Monado; no VrApi counterpart.
+trackingservice,in-progress,core/,src/xrt/drivers/quest1/daemon/q1posed.c;src/xrt/drivers/quest1/quest1_track_shm.h,,maintainer (runtime agent),"Lineage still runs Meta's trackingservice; q1posed passes its poses to Monado through /dev/q1track. Open tracking (Basalt) not started."
+vrapiserver,verified,,src/xrt/,,maintainer (runtime agent),Monado's service replaces it on Lineage.
+vrfocusserver,in-progress,,src/xrt/,,maintainer (runtime agent),"Monado's multi-client focus rules (last session to begin is drawn), source only. Behaviour spec: research/meta-os/specs/interfaces/vrfocus-native.md."
+runtimeipcbroker,verified,,src/xrt/,,maintainer (runtime agent),Monado's IPC service.
+"settingsserver (oculuspreferences, Meta settings store)",built,service-settingsstore/;docs/SERVICE-SETTINGSSTORE.md;core/,,,maintainer (framework agent),"Lineage: Betta's settings store with stock's rules (PR 182); stock: core MetaPreferences reads Meta's. Spec: research/meta-os/specs/interfaces/framework-system-services.md."
+vr_bootanimation,in-progress,,,,,"Stereo boot animation lives in the Lineage device tree (not in this project's GitHub scope). Behaviour spec: research/meta-os/specs/interfaces/vr-bootanimation.md."
+voiceassistantserver,dropped,,,,,
+"Boot logo (second logo, boot image)",verified,,,questenhancer:fixes/05-boot-logo,,Random-logo Magisk overlay; seen on the headset 2026-11-06.
