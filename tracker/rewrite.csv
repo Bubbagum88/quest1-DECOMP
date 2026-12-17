@@ -27,9 +27,9 @@ services.jar patches (59 AOSP classes),not-started,,,,maintainer (framework agen
 libvrapi.so and OpenXR forward loader,built,,src/xrt/targets/;QUEST1.md,,maintainer (runtime agent),Khronos loader pointing at Monado; no VrApi counterpart.
 trackingservice,in-progress,core/,src/xrt/drivers/quest1/daemon/q1posed.c;src/xrt/drivers/quest1/quest1_track_shm.h,,maintainer (runtime agent),"Lineage still runs Meta's trackingservice; q1posed passes its poses to Monado through /dev/q1track. Open tracking (Basalt) not started."
 vrapiserver,verified,,src/xrt/,,maintainer (runtime agent),Monado's service replaces it on Lineage.
-vrfocusserver,in-progress,,src/xrt/,,maintainer (runtime agent),"Monado's multi-client focus rules (last session to begin is drawn), source only."
+vrfocusserver,in-progress,,src/xrt/,,maintainer (runtime agent),"Monado's multi-client focus rules (last session to begin is drawn), source only. Behaviour spec: research/meta-os/specs/interfaces/vrfocus-native.md."
 runtimeipcbroker,verified,,src/xrt/,,maintainer (runtime agent),Monado's IPC service.
 "settingsserver (oculuspreferences, Meta settings store)",built,service-settingsstore/;docs/SERVICE-SETTINGSSTORE.md;core/,,,maintainer (framework agent),"Lineage: Betta's settings store with stock's rules (PR 182); stock: core MetaPreferences reads Meta's. Spec: research/meta-os/specs/interfaces/framework-system-services.md."
-vr_bootanimation,in-progress,,,,,Stereo boot animation lives in the Lineage device tree (not in this project's GitHub scope).
+vr_bootanimation,in-progress,,,,,"Stereo boot animation lives in the Lineage device tree (not in this project's GitHub scope). Behaviour spec: research/meta-os/specs/interfaces/vr-bootanimation.md."
 voiceassistantserver,dropped,,,,,
 "Boot logo (second logo, boot image)",verified,,,questenhancer:fixes/05-boot-logo,,Random-logo Magisk overlay; seen on the headset 2026-11-06.
