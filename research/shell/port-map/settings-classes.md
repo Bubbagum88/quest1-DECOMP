@@ -3,10 +3,13 @@
 Written 2026-12-16 by the Settings rewrite thread. Source: firmware `user-49845030443200410` (v50),
 SystemUX versionCode 455910822 (`tracker/versions.csv`), jadx Java under
 `meta-apps/com.oculus.systemux/decompiled/sources/com/oculus/panelapp/settings/`. Native code,
-resources (`res/values`) and layouts were **not** read for this list; sizes and colours come from
-spec 59, which read the resource tables.
+resources (`res/values`) and layouts were **not** read for this list, except the storage meter,
+legend and filter layouts and their colour values (`res/values/colors.xml`, 2026-12-17); other
+sizes and colours come from spec 59, which read the resource tables.
 
-Betta state: betta-quest `lineage`, plus open PRs 203 (frame) and 204 (rows and toggles).
+Betta state (2026-12-17): betta-quest `lineage` with PRs 203 (frame) and 204 (rows and toggles) merged;
+open PRs 211 (slider, arrow, buttons), 212 (Accessibility category), 218/219/223 (Storage, merge in
+that order) and 221 (App locks).
 **Nothing in the Betta column has been seen on a headset.**
 
 This is the working checklist for rewriting the panel in Betta's own code. Each class gets one row:
@@ -20,9 +23,9 @@ This is the working checklist for rewriting the panel in Betta's own code. Each 
   lambda class, counted with its owner.
 - **Spec 24:** the section key in spec 24, for section classes.
 
-Totals: 231 classes, 44063 lines (without `databinding/`): 26 rewritten,
-34 partly, 52 todo, 22 blocked, 82 dropped, 15
-lambdas. 7 read line by line so far. `databinding/` (70 generated binding classes, 7,855 lines) is
+Totals: 231 classes, 44063 lines (without `databinding/`): 41 rewritten,
+34 partly, 36 todo, 22 blocked, 83 dropped, 15
+lambdas. 17 read line by line so far. `databinding/` (70 generated binding classes, 7,855 lines) is
 generated glue for the layouts and is dropped as a whole: Betta builds its views in code.
 
 Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one at a time):
@@ -53,7 +56,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/$$Lambda$jkMZZ5vKMzeZCAJp_wU_nq2ZLI.java` | 19 | not yet | - |  | compiler-made lambda; covered with its owner |
 | `sections/$$Lambda$xXQY_x60E6g73T0tiQ5WbheldRg.java` | 19 | not yet | - |  | compiler-made lambda; covered with its owner |
 | `sections/SettingsAllPermissionsSection.java` | 127 | items (spec 24) | partly | ALL_PERMISSIONS | AppsSection runtime permissions (helper perm) |
-| `sections/SettingsAppLockSection.java` | 526 | items (spec 24) | todo | APP_LOCKS | backend service-applock (PR 195); Settings page next |
+| `sections/SettingsAppLockSection.java` | 526 | read | rewritten | APP_LOCKS | AppLocksSection (PR 221): filter All/Locked/Unlocked kept as app_lock_filter, select all, lock switch per app behind device lock, bulk bar; age-rating filters dropped (no rating data) |
 | `sections/SettingsAppPermissionGroupSection.java` | 249 | items (spec 24) | todo | PERMISSIONS_PER_GROUP | per-permission app list from Android PackageManager |
 | `sections/SettingsApplicationPermissionsSection.java` | 252 | items (spec 24) | partly | ALL_PERMISSIONS | AppsSection per-app permissions |
 | `sections/SettingsApplicationsSection.java` | 79 | items (spec 24) | rewritten | INSTALLED_APPS | AppsSection (Manage apps) |
@@ -70,7 +73,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/SettingsDeviceAccountsSection.java` | 733 | items (spec 24) | dropped | DEVICE_ACCOUNTS | Meta account users |
 | `sections/SettingsDevicePermissionsSection.java` | 209 | items (spec 24) | blocked | PRIVACY_DEVICE_PERMISSIONS | hand tracking row follows tracking; cloud spatial data dropped |
 | `sections/SettingsDeviceSecuritySection.java` | 705 | items (spec 24) | partly | DEVICE_SECURITY | Android lock settings page via AndroidPagesSection |
-| `sections/SettingsDeviceStorageSection.java` | 894 | items (spec 24) | partly | DEVICE_STORAGE | StorageSection; stock meter bar, categories and multi-select uninstall to do |
+| `sections/SettingsDeviceStorageSection.java` | 894 | read | rewritten | DEVICE_STORAGE | StorageSection (PRs 218, 219, 223): meter parts and order, legend, Show filter apps/videos/pictures/downloads, six sorts, multi-select uninstall/delete; environments, unavailable apps, sideloaded (Meta library) dropped |
 | `sections/SettingsDisplaySection.java` | 417 | items (spec 24) | partly | DISPLAY | Brightness/Backlight/Night light; 120 Hz and fit adjust n/a on Quest 1 |
 | `sections/SettingsDoNotDisturbSection.java` | 105 | items (spec 24) | rewritten | DO_NOT_DISTURB | catalogue Do not disturb + service DND bridge (PR 196) |
 | `sections/SettingsExperimentalSection.java` | 582 | items (spec 24) | todo | EXPERIMENTAL_FEATURES | Betta flags for the local items; assistant/rewind/cloud items dropped |
@@ -82,7 +85,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/SettingsGuardianRoomscaleSection.java` | 550 | items (spec 24) | blocked | GUARDIAN_ROOMSCALE | Guardian engine on Monado (stream 7) |
 | `sections/SettingsHandsSection.java` | 534 | items (spec 24) | blocked | HANDS | hand tracking not on Lineage |
 | `sections/SettingsHeadsetTrackingSection.java` | 176 | items (spec 24) | blocked | HEADSET_TRACKING | tracking on/off and line frequency need the runtime |
-| `sections/SettingsHearingSection.java` | 53 | items (spec 24) | rewritten | HEARING | catalogue Audio group (mono, balance) |
+| `sections/SettingsHearingSection.java` | 53 | items (spec 24) | rewritten | HEARING | mono, balance re-homed to Accessibility > Hearing (PR 212) |
 | `sections/SettingsKeyboardSection.java` | 99 | items (spec 24) | partly | KEYBOARD | Android keyboard list; autocorrect flag next |
 | `sections/SettingsLanguageSection.java` | 625 | items (spec 24) | rewritten | LANGUAGE_AND_REGION | catalogue Language, Date and time groups |
 | `sections/SettingsLibraryPersonalizationSection.java` | 245 | items (spec 24) | todo | LIBRARY_FILTER_PERSONALIZATION | Library sort/filter defaults |
@@ -116,7 +119,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/SettingsVirtualEnvironmentCustomizationSection.java` | 246 | items (spec 24) | blocked | VIRTUAL_ENVIRONMENT_CUSTOMIZATION | Betta Home environments |
 | `sections/SettingsVirtualEnvironmentSection.java` | 421 | items (spec 24) | partly | VIRTUAL_ENVIRONMENT | HomesSection; picker owned by Betta Home |
 | `sections/SettingsVirtualWorkspaceDeskSection.java` | 37 | items (spec 24) | dropped | VIRTUAL_WORKSPACE_* | Quest Pro/3 workspace |
-| `sections/SettingsVisionSection.java` | 135 | items (spec 24) | partly | VISION | colour filter, text size; contrast is a theme value |
+| `sections/SettingsVisionSection.java` | 135 | items (spec 24) | partly | VISION | colour filter re-homed to Accessibility > Vision (PR 212); text size; contrast is a theme value |
 | `sections/SettingsVoiceCommandsSection.java` | 376 | items (spec 24) | dropped | VOICE_COMMANDS | Meta assistant |
 | `sections/SettingsYourActivityManageSection.java` | 136 | items (spec 24) | todo | YOUR_ACTIVITY | break reminder timer |
 | `sections/accessibility/ControllerForwardDirectionCalibrationItem.java` | 95 | not yet | partly |  | accessibility helpers: controller calibration items blocked on controller input; mono/balance done; contrast/TTS hover todo |
@@ -172,10 +175,10 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `sections/ptc/PTCOptInPreference.java` | 29 | not yet | dropped |  | Meta public test channel |
 | `sections/ptc/PTCSettingsGraphQLUtil.java` | 81 | not yet | dropped |  | Meta public test channel |
 | `sections/storage/MediaStoreQueryUtils.java` | 44 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
-| `sections/storage/SettingsStorageCategory.java` | 23 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
-| `sections/storage/SettingsStorageCategoryType.java` | 36 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
-| `sections/storage/SettingsStorageEventHelper.java` | 57 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
-| `sections/storage/StorageItemMeta.java` | 45 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
+| `sections/storage/SettingsStorageCategory.java` | 23 | read | rewritten |  | StorageMeter.Part (PR 218) |
+| `sections/storage/SettingsStorageCategoryType.java` | 36 | read | rewritten |  | StorageMeter.Kind with stock colour values (PR 218); environments/unavailable/keyboard kinds have no Lineage source |
+| `sections/storage/SettingsStorageEventHelper.java` | 57 | not yet | dropped |  | telemetry |
+| `sections/storage/StorageItemMeta.java` | 45 | not yet (seen from its callers) | rewritten |  | StorageSort.Item (PR 219) |
 | `sections/storage/StorageManagerDialogUtil.java` | 353 | not yet | todo |  | storage categories, sorting, uninstall dialog: next Storage rewrite |
 | `sections/tracking/TrackingCommonAction.java` | 205 | not yet | blocked |  | tracking dialogs and actions: runtime |
 | `sections/tracking/TrackingConstants.java` | 19 | not yet | blocked |  | tracking dialogs and actions: runtime |
@@ -203,11 +206,11 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `ui/PrivacyActivityStatusAppTile.java` | 79 | not yet | dropped |  | Meta account presence |
 | `ui/PrivacyActivityStatusPreviewItem.java` | 87 | not yet | dropped |  | Meta account presence |
 | `ui/PrivacyFOAProfileEntryItem.java` | 113 | not yet | dropped |  | Meta account profiles |
-| `ui/SettingsAppLocksItem.java` | 142 | not yet | todo |  | app lock row |
-| `ui/SettingsAppLocksListItem.java` | 72 | not yet | todo |  | app lock row view |
+| `ui/SettingsAppLocksItem.java` | 142 | not yet (seen from its callers) | rewritten |  | AppLocksSection row: select box + lock switch (PR 221) |
+| `ui/SettingsAppLocksListItem.java` | 72 | not yet (seen from its callers) | rewritten |  | AppLocksSection row view (PR 221) |
 | `ui/SettingsAppNotificationsItem.java` | 107 | not yet | partly |  | per-app notification row |
 | `ui/SettingsAppNotificationsListItem.java` | 53 | not yet | partly |  | per-app notification row view |
-| `ui/SettingsButtonActionType.java` | 195 | not yet | todo |  | button action: next step |
+| `ui/SettingsButtonActionType.java` | 195 | not yet | partly |  | Ui.styleButton pill buttons (PR 211); dynamic titles todo |
 | `ui/SettingsButtonTooltipInterface.java` | 8 | not yet | todo |  | tooltip on a button |
 | `ui/SettingsComplexButtonActionType.java` | 174 | not yet | todo |  | two-button action |
 | `ui/SettingsContentAdapter.java` | 604 | not yet | todo |  | content list: row kinds, spans, selection highlight for deep links |
@@ -231,7 +234,7 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `ui/SettingsList.java` | 29 | not yet | todo |  | list block |
 | `ui/SettingsListItem.java` | 110 | read | partly |  | row: title, subtitle, image, action, bottom area -> Ui rows (PR 204); subtitle and image todo |
 | `ui/SettingsListToggleItem.java` | 38 | not yet | partly |  | toggle row variant -> Ui.toggle (PR 204) |
-| `ui/SettingsNavigationActionType.java` | 131 | not yet | todo |  | arrow to a sub-section: next step |
+| `ui/SettingsNavigationActionType.java` | 131 | read | rewritten |  | Ui.arrow (PR 211) |
 | `ui/SettingsNullState.java` | 74 | not yet | rewritten |  | no results state (PR 203) |
 | `ui/SettingsSearchEditText.java` | 73 | not yet | rewritten |  | search field (PR 203) |
 | `ui/SettingsSearchHelper.java` | 168 | not yet | partly |  | search index: Betta SettingsPages.search (titles then keywords) |
@@ -239,14 +242,14 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `ui/SettingsSearchResultListItem.java` | 247 | not yet | partly |  | result row (PR 203); stock highlights the match: todo |
 | `ui/SettingsSearchResultRecord.java` | 151 | not yet | partly |  | result data |
 | `ui/SettingsSearchResultRecyclerView.java` | 25 | not yet | rewritten |  | result list (PR 203) |
-| `ui/SettingsSliderActionType.java` | 306 | not yet | todo |  | slider action: next step |
-| `ui/SettingsStorageCategoryItem.java` | 89 | not yet | todo |  | storage category row |
-| `ui/SettingsStorageFilterSorter.java` | 137 | not yet | todo |  | storage sort/filter |
-| `ui/SettingsStorageFilterSorterItem.java` | 105 | not yet | todo |  | storage sort/filter row |
+| `ui/SettingsSliderActionType.java` | 306 | read | rewritten |  | SliderRule + Ui.slider (PR 211) |
+| `ui/SettingsStorageCategoryItem.java` | 89 | read | rewritten |  | StorageSection legend: 8 dp dot, Body 2 name, free left out (PR 218) |
+| `ui/SettingsStorageFilterSorter.java` | 137 | read | rewritten |  | StorageKinds + StorageSort choices (PRs 219, 223) |
+| `ui/SettingsStorageFilterSorterItem.java` | 105 | not yet (seen from its callers) | rewritten |  | Show / Sort rows (PRs 219, 223) |
 | `ui/SettingsStorageItem.java` | 134 | not yet | todo |  | storage app row data |
 | `ui/SettingsStorageListItem.java` | 183 | not yet | todo |  | storage app row |
-| `ui/SettingsStorageMeterbarItem.java` | 152 | not yet | todo |  | storage meter bar |
-| `ui/SettingsStorageSummaryItem.java` | 62 | not yet | todo |  | storage summary |
+| `ui/SettingsStorageMeterbarItem.java` | 152 | read | rewritten |  | StorageMeter.widths + MeterView: 16 dp, max(round(share*width),2), 1 dp gaps, 4 dp ends (PR 218); hover tooltip -> content description |
+| `ui/SettingsStorageSummaryItem.java` | 62 | not yet | rewritten |  | "free of" line (PR 218) |
 | `ui/SettingsToggleActionType.java` | 271 | read | rewritten |  | toggle: only acts on a changed value -> Ui.toggle (PR 204) |
 | `ui/SettingsToggleItem.java` | 288 | not yet | partly |  | toggle row -> Ui.toggle (PR 204) |
 | `ui/SettingsUserGridList.java` | 225 | not yet | dropped |  | account user cards |
@@ -265,6 +268,6 @@ Order of the rewrite (each a PR into betta-quest `lineage`, headset-checked one 
 | `util/SettingsServiceLogger.java` | 205 | not yet | dropped |  | telemetry |
 | `util/SettingsSession.java` | 54 | not yet | dropped |  | telemetry session |
 | `util/SoftwareUpdateRequirement.java` | 39 | not yet | dropped |  | Meta OTA |
-| `util/StorageUtils.java` | 74 | not yet | todo |  | storage sizes |
+| `util/StorageUtils.java` | 74 | read | rewritten |  | StorageMeter.headsetSize/systemBytes: partition rounded up to 32/64/128/256 GiB (PR 218) |
 | `util/TabletNavUtil.java` | 753 | read | rewritten |  | category side navs -> SettingsPages categories (PR 203) |
 | `util/WakeWordSettingUtil.java` | 18 | not yet | dropped |  | assistant wake word |
