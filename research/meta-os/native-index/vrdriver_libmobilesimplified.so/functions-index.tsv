@@ -1,0 +1,117 @@
+address	name	size	chunk	strings_referenced
+001073c0	entry	12	part001.c	
+001073cc	FUN_001073cc	4	part001.c	
+00107408	PhoneSensors	112	part001.c	Tracker/MobileSimplified | PhoneSensors::PhoneSensors()
+00107478	LogWithTag	148	part001.c	
+0010750c	~PhoneSensors	240	part001.c	Tracker/MobileSimplified | PhoneSensors::~PhoneSensors() | PhoneSensors::~PhoneSensors() Error while disable MagSensorUncalibrated. | PhoneSensors::~PhoneSensors() Error while disable AccelerometerSensor. | PhoneSensors::~PhoneSensors() Error while disable GyroscopeSensor.
+00107604	FUN_00107604	12	part001.c	
+00107610	~PhoneSensors	36	part001.c	
+00107634	Subscribe	620	part001.c	Tracker/MobileSimplified | PhoneSensors - initializing queue | PhoneSensors - initializing accel | PhoneSensors - de-initializing accel | PhoneSensors - initializing gyro | PhoneSensors - de-initializing gyro | PhoneSensors - initializing mag | could not get uncalibrated mag, using default mag | PhoneSensors - de-initializing mag | could not get mag
+001078a0	poll	444	part001.c	Tracker/MobileSimplified | PhoneSensors: detected Android mag calibration (%.3f %.3f %.3f).\n
+00107a5c	GetLatestUncalibratedMagAndBiasValue	80	part001.c	
+00107aac	GetLatestAccGyroMagBiasValue	128	part001.c	
+00107b2c	Create	124	part001.c	Tracker/MobileSimplified | PhoneSensors::PhoneSensors()
+00107bbc	ApplyTiltCorrection	1512	part001.c	
+001081a4	GetFilteredValue	228	part001.c	
+00108288	SensorFusion	628	part001.c	Tracker/MobileSimplified | SensorFusion::SensorFusion
+00108560	~Deque	28	part001.c	
+0010857c	~SensorFusion	124	part001.c	
+001085f8	~SensorFusion	132	part001.c	
+0010867c	Reset	368	part001.c	
+001087ec	Clear	12	part001.c	
+001087f8	Clear	16	part001.c	
+00108808	GetCurrentRecenterTransform	204	part001.c	
+001088d4	GetCurrentTracking	444	part001.c	
+00108a90	GetCurrentRecenteredRotation	400	part001.c	
+00108c20	GetYaw	592	part001.c	
+00108e70	SetYaw	536	part001.c	
+00109088	GetRecenterYaw	292	part001.c	
+001091ac	SetRecenterYaw	152	part001.c	
+00109244	RecenterPose	528	part001.c	
+00109454	RecenterRemotePose	780	part001.c	
+00109760	SetImuStateRate	2032	part001.c	
+00109f74	PushBack	272	part001.c	
+0010a084	Update	600	part001.c	
+0010a2dc	GetSize	8	part001.c	
+0010a2e4	SavitzkyGolayDerivative12	716	part001.c	
+0010a5b0	PushBack	200	part001.c	
+0010a678	SetImuStateOrientation	4	part001.c	
+0010a67c	SetImuStateGyro	4	part001.c	
+0010a680	vectorAlignmentRotation	284	part001.c	
+0010a79c	getBufferedOrientation	184	part001.c	
+0010a854	GetSize	8	part001.c	
+0010a85c	PeekBack	56	part001.c	
+0010a894	ApplyMagYawCorrection	1968	part001.c	
+0010b044	ApplyFocusCorrection	1324	part001.c	
+0010b570	SetFocusDirection	144	part001.c	
+0010b600	SetFocusDirection	16	part001.c	
+0010b610	SetFocusFOV	8	part001.c	
+0010b618	ClearFocus	16	part001.c	
+0010b628	_INIT_0	44	part001.c	
+0010b654	~SensorFilterBodyFrame	56	part001.c	
+0010b68c	PushBack	240	part001.c	
+0010b77c	PushFront	272	part001.c	
+0010b88c	PopBack	100	part001.c	
+0010b8f0	PopFront	96	part001.c	
+0010b950	PeekBack	56	part001.c	
+0010b988	PeekFront	36	part001.c	
+0010b9ac	GetCapacity	8	part001.c	
+0010b9b4	IsEmpty	16	part001.c	
+0010b9c4	IsFull	20	part001.c	
+0010b9d8	PopBack	72	part001.c	
+0010ba20	PopFront	68	part001.c	
+0010ba64	Clear	12	part001.c	
+0010ba70	~Deque	28	part001.c	
+0010ba8c	~Deque	56	part001.c	
+0010bac4	PushBack	76	part001.c	
+0010bb10	PushFront	76	part001.c	
+0010bb5c	~CircularBuffer	56	part001.c	
+0010bb94	PushFront	204	part001.c	
+0010bc60	PopBack	92	part001.c	
+0010bcbc	PopFront	88	part001.c	
+0010bd14	PeekFront	36	part001.c	
+0010bd38	GetCapacity	8	part001.c	
+0010bd40	IsEmpty	16	part001.c	
+0010bd50	IsFull	20	part001.c	
+0010bd64	~Deque	56	part001.c	
+0010bd9c	PushBack	88	part001.c	
+0010bdf4	PushFront	92	part001.c	
+0010be50	~SensorFilter	56	part001.c	
+0010be88	GetEulerAngles<(OVR::Axis)1,(OVR::Axis)0,(OVR::Axis)2,(OVR::RotateDirection)1,(OVR::HandedSystem)1>	344	part001.c	
+0010bfe0	__push_back_slow_path<OVR::SensorFusion::MagReferencePoint>	252	part001.c	allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+0010c0dc	FUN_0010c0dc	60	part001.c	
+0010c12c	FUN_0010c12c	48	part001.c	
+0010c15c	SimplifiedHmdSensors	64	part001.c	
+0010c19c	~SimplifiedHmdSensors	112	part001.c	Tracker/MobileSimplified | SimplifiedHmdSensors::StopSensor: stopped sensor.\n
+0010c220	StopSensor	116	part001.c	Tracker/MobileSimplified | SimplifiedHmdSensors::StopSensor: stopped sensor.\n
+0010c294	StartSensor	196	part001.c	Tracker/MobileSimplified | TrackingService: MobileSimplified: StartSensor (caps: %08x) | SimplifiedHmdSensors::StopSensor: stopped sensor.\n
+0010c36c	setSensorSource	152	part001.c	Tracker/MobileSimplified | Switching to %s Sensors
+0010c404	GetSensorDeviceInfo	16	part001.c	
+0010c414	RecenterPose	48	part001.c	
+0010c444	PollSensors	524	part001.c	Tracker/MobileSimplified | Switching to %s Sensors | Phone
+0010c650	GetHeadRecordedState	424	part001.c	
+0010c7f8	ResetSensor	20	part001.c	
+0010c80c	mainServiceThreadFunc	788	part001.c	Tracker/MobileSimplified | Main tracking service thread starting | Recentering headset pose. oldYaw (%.2f) newYaw (%.2f) offset (%.2f) | Main tracking service thread finishing
+0010cb68	FUN_0010cb68	268	part001.c	Tracker/MobileSimplified | Service already started, doing nothing. | Starting MobileSimplified tracking service implementation. | Failed to set IPD value
+0010cc74	FUN_0010cc74	92	part001.c	Tracker/MobileSimplified | Stopping MobileSimplified tracking service implementation
+0010ccd0	FUN_0010ccd0	28	part001.c	
+0010ccec	FUN_0010ccec	80	part001.c	
+0010cd3c	FUN_0010cd3c	4	part001.c	
+0010cd40	~LPMListener	4	part001.c	
+0010cd44	OnLPMStateChanged	40	part001.c	Tracker/MobileSimplified | service thread running in normal mode
+0010cd6c	~Listener	4	part001.c	
+0010cd70	_INIT_1	200	part001.c	
+0010ce38	Java_com_oculus_vrapi_TrackingService_nativeInitTrackingService	76	part001.c	Tracker/MobileSimplified | nativeInitTrackingService
+0010ce84	Java_com_oculus_vrapi_TrackingService_nativeStartTrackingService	1224	part001.c	Tracker/MobileSimplified | nativeStartTrackingService | TrackingService already started fd = %d | Allocated shared memory fd %d, size: %zu | Failed to allocate shared memory - error %s | debug.oculus.trackingservice | mobilesimplified | trackingServiceInterface: StartTrackingService callback is not specified | Opened TrackingService impl %s | trackingService impl start failed with error code %d | 
+0010d34c	Java_com_oculus_vrapi_TrackingService_nativeStopTrackingService	284	part001.c	Tracker/MobileSimplified | nativeStopTrackingService | TrackingServiceImpl stop failed with error code %d | TrackingServiceImpl stop succeeded
+0010d468	Java_com_oculus_vrapi_TrackingService_nativeGetSharedMemoryFd	148	part001.c	Tracker/MobileSimplified | nativeGetSharedMemoryFd - Waiting for TrackingService | nativeGetSharedMemoryFd - trackingServiceSharedMemoryFd = %d
+0010d4fc	Java_com_oculus_vrapi_TrackingService_nativeSignalFromClient	20	part001.c	
+0010d510	Java_com_oculus_vrapi_TrackingService_nativeSetAnyClientConnected	52	part001.c	
+0010d544	now	100	part001.c	clock_gettime(CLOCK_REALTIME) failed
+0010d5a8	to_time_t	36	part001.c	
+0010d5cc	from_time_t	16	part001.c	
+0010d5dc	now	80	part001.c	clock_gettime(CLOCK_MONOTONIC) failed
+0010d630	FUN_0010d630	40	part001.c	
+0010d658	_INIT_2	168	part001.c	ro.arch | exynos9810
+0010d700	FUN_0010d700	44	part001.c	
+0010d730	FUN_0010d730	20	part001.c	

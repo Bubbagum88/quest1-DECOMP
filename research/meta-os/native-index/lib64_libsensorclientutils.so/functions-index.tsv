@@ -1,0 +1,375 @@
+address	name	size	chunk	strings_referenced
+0010f33c	FUN_0010f33c	1	part001.c	
+0011494c	__on_dlclose	12	part001.c	
+00114958	__emutls_unregister_key	4	part001.c	
+00114960	BasePowerMonitor	204	part001.c	
+00114a2c	make_unique<OVR::OS::WakeLock,std::string_const&,decltype(nullptr),char_const*&>	336	part001.c	
+00114b7c	InternalState	56	part001.c	
+00114bb4	~BasePowerMonitor	80	part001.c	
+00114c04	~BasePowerMonitor	36	part001.c	
+00114c28	terminate	168	part001.c	
+00114cd0	sleepDelayCancel	88	part001.c	SensorClientUtils | Cancelling delayed transition to SLEEP
+00114d28	temporarilyWake	260	part001.c	SensorClientUtils | temporarilyWake(), but already awake | temporarilyWake(): performing transition to STANDBY
+00114e2c	setExternalState	236	part001.c	SensorClientUtils | Executing transition from %s to %s
+00114f18	sleepDelaySchedule	320	part001.c	SensorClientUtils | Delayed transition to SLEEP already scheduled | Scheduling delayed transition to SLEEP in %lldms
+00115058	handleStateChange	580	part001.c	SensorClientUtils | Ignoring same state transition to %s | Received transition request from %s to %s | Skipping no-op transition from %s to %s
+0011529c	operator[]	120	part001.c	!result | SensorClientUtils | lookup error
+00115314	getSleepDelayDuration	140	part001.c	SensorClientUtils | Time since last wake is %lldms, using short sleep delay
+001153a0	~__base	4	part001.c	
+001153a4	binary_search<3ul,OVR::OS::SensorClientUtils::PowerState,char_const*>	116	part001.c	
+00115418	reset	60	part001.c	
+00115454	~shared_ptr	88	part001.c	
+001154ac	reset	60	part001.c	
+001154e8	~__func	4	part001.c	
+001154ec	__clone	56	part001.c	
+00115524	__clone	24	part001.c	
+0011553c	operator()	100	part001.c	SensorClientUtils | Triggering delayed transition to SLEEP
+001155a0	DeviceCapabilities	252	part001.c	SensorClientUtils | %s: Unknown deviceId %d. Returning default value 16. | getNumUserFacingLedControllers
+0011569c	vector	120	part001.c	
+00115714	getDeviceInfo	84	part001.c	
+00115768	getWpaLlaCapabilities	132	part001.c	
+001157ec	String	80	part001.c	
+0011583c	getWifiBeaconCapabilities	132	part001.c	
+001158c0	getHapticsCapabilities	128	part001.c	
+00115940	getTimeSyncCapabilities	180	part001.c	!imuProps_ | SensorClientUtils | IMU properties were not provided
+001159f4	getMotionSensorCapabilities	896	part001.c	
+00115d74	~MotionSensorConfiguration	176	part001.c	
+00115e24	getCameraCapabilities	732	part001.c	
+00116100	reserve	160	part001.c	
+001161a0	findCameraProps	128	part001.c	it == cameraProps_.end() | SensorClientUtils | No CameraProperties found for CameraId %u
+00116220	~ImageSensorConfiguration	196	part001.c	
+001162e4	getTemperatureReaderSubstitutes	148	part001.c	
+00116378	needGammaCompression	60	part001.c	
+001163b4	updateImageSensorConfigurationForGammaCompressionIfNeeded	88	part001.c	
+0011640c	__construct_from<std::__optional_copy_base<OVR::Sensors::MotionSensorProperties,false>const&>	96	part001.c	
+0011646c	copyStr	64	part001.c	
+001164ac	freeStr	4	part001.c	
+001164b0	~__vector_base	116	part001.c	
+00116524	__destroy<OVR::Sensors::CameraConfiguration>	68	part001.c	
+00116568	__vallocate	88	part001.c	
+001165c0	__construct_at_end<OVR::Sensors::CameraProperties*>	152	part001.c	
+00116658	__push_back_slow_path<OSSDK::Sensors::v3::MotionSensorConfiguration>	260	part001.c	
+0011675c	MotionSensorConfiguration	164	part001.c	
+00116800	__split_buffer	120	part001.c	
+00116878	__swap_out_circular_buffer	152	part001.c	
+00116910	~__split_buffer	80	part001.c	
+00116960	__split_buffer	120	part001.c	
+001169d8	__swap_out_circular_buffer	152	part001.c	
+00116a70	~__split_buffer	80	part001.c	
+00116ac0	ImageSensorConfiguration	212	part001.c	
+00116b94	__push_back_slow_path<OSSDK::Sensors::v3::ImageSensorConfiguration_const&>	260	part001.c	
+00116c98	ImageSensorConfiguration	240	part001.c	
+00116d88	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int_const,unsigned_int>const&>	504	part001.c	
+00116f80	rehash	228	part001.c	
+00117064	__rehash	368	part001.c	
+001171d4	transformImuData	120	part001.c	
+0011724c	transformMagData	108	part001.c	
+001172b8	transformTimeSyncData	68	part001.c	
+001172fc	transformHapticsData	84	part001.c	
+00117350	transformControllerImuData	128	part001.c	
+001173d0	transformControllerButtonData	224	part001.c	
+001174b0	transformControllerRadioReport	72	part001.c	
+001174f8	UpdateFrame	352	part001.c	metadata.projectorConfigTag > std::numeric_limits<uint16_t>::max() | SensorClientUtils | Invalid projector config tag: %d, expected to fit within 16 bits
+00117658	ScopedTransformImageData	488	part001.c	frame.frameType == FrameType::INVALID | SensorClientUtils | Cannot transform invalid frame | frame.bufferId >= imageBuffers.size() | frame.bufferId %u not registered in stream's getMetadata callback. Only %zu frames registered. | %s: %s\n | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 567 `idx < size()`
+00117840	transformFrameRate	104	part001.c	SensorClientUtils | Unsupported frame rate %f
+001178a8	transformExposureGain	124	part001.c	
+00117924	resize	44	part001.c	
+00117950	transformInsideOutTrackingData	272	part001.c	
+00117a60	transformRigidBodyTrackingData	420	part001.c	
+00117c04	transformFromImuToCpf	512	part001.c	
+00117e04	transformObjectTrackingData	132	part001.c	
+00117e88	transformKeyboardTrackingData	92	part001.c	
+00117ee4	transformConstellationTrackingData	280	part001.c	
+00117ffc	transformSubmapTransform	36	part001.c	
+00118020	transformAnchorTransform	44	part001.c	
+0011804c	transformAnchorStates	396	part001.c	
+001181d8	transformCollisionData	76	part001.c	
+00118224	transformCollisionData	96	part001.c	
+00118284	transformHandTrackingPoseData	1168	part001.c	
+00118714	transformHandTrackingProfileData	368	part001.c	
+00118884	transformEyeTrackingData	364	part001.c	
+001189f0	transformFaceTrackingData	72	part001.c	
+00118a38	transformOrthofitState	304	part001.c	
+00118b68	operator*	128	part001.c	
+00118be8	Rotate	144	part001.c	
+00118c78	operator*	132	part001.c	
+00118cfc	find<OVR::Sensors::FrameType>	180	part001.c	
+00118db0	find<unsigned_int>	180	part001.c	
+00118e64	__append	336	part001.c	
+00118fb4	__swap_out_circular_buffer	120	part001.c	
+0011902c	VrPowerManagerClient	248	part001.c	
+00119124	connectAsync_l	216	part001.c	thread constructor failed
+001191fc	~VrPowerManagerClient	584	part001.c	
+00119444	operator=	116	part001.c	
+001194b8	~VrPowerManagerClient	4	part001.c	
+001194bc	~VrPowerManagerClient	4	part001.c	
+001194c0	~VrPowerManagerClient	4	part001.c	
+001194c4	~VrPowerManagerClient	4	part001.c	
+001194c8	~VrPowerManagerClient	4	part001.c	
+001194cc	~VrPowerManagerClient	4	part001.c	
+001194d0	onBinderDied	328	part001.c	
+00119618	~BpInterface	4	part001.c	
+0011961c	onAsBinder	8	part001.c	
+00119624	getInterfaceDescriptor	4	part001.c	
+00119628	queryLocalInterface	156	part001.c	oculus.internal.power.IVrPowerManagerClient
+001196c4	queryLocalInterface	156	part001.c	oculus.internal.power.IVrPowerManagerClient
+00119760	getInterfaceDescriptor	8	part001.c	
+00119768	binderDied	8	part001.c	
+00119770	~DeathNotifier	8	part001.c	
+00119778	~DeathNotifier	40	part001.c	
+001197a0	~DeathNotifier	20	part001.c	
+001197b4	~DeathNotifier	48	part001.c	
+001197e4	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::VrPowerManagerClient::connectAsync_l()::$_0>>	736	part001.c	VrpmConnect | vrpowermanager | SensorClientUtils | %s, could not connect to vrpowermanager service
+00119ac4	~unique_ptr	64	part001.c	
+00119b04	operator=	100	part001.c	
+00119b68	reset	60	part001.c	
+00119ba4	VrPowerMonitor	308	part001.c	
+00119cd8	connectAsync_l	236	part001.c	thread constructor failed
+00119dc4	~VrPowerMonitor	196	part001.c	!shutdown_ | SensorClientUtils | terminate() not called before VrPowerMonitor is released
+00119e88	~VrPowerMonitor	36	part001.c	
+00119eac	terminateImpl	500	part001.c	SensorClientUtils | reached VrPowerMonitor::terminate()
+0011a0a0	onBinderDied	340	part001.c	
+0011a1f4	onStateChange	96	part001.c	SensorClientUtils | VrPowerMonitor, unhandled state: %d
+0011a254	~StatusCallback	64	part001.c	
+0011a294	~StatusCallback	72	part001.c	
+0011a2dc	~StatusCallback	72	part001.c	
+0011a324	~StatusCallback	80	part001.c	
+0011a374	~StatusCallback	72	part001.c	
+0011a3bc	~StatusCallback	80	part001.c	
+0011a40c	binderDied	8	part001.c	
+0011a414	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::SensorClientUtils::VrPowerMonitor::connectAsync_l()::$_0>>	740	part001.c	VrpmConnect | vrpowermanager | SensorClientUtils | could not connect to vrpowermanager service
+0011a6f8	__android_log_dev_available	104	part001.c	
+0011a760	__android_log_cache_available	152	part001.c	
+0011a7f8	__android_log_close	220	part001.c	
+0011a8d4	__write_to_log_init	468	part001.c	stderr
+0011aaa8	___android_log_write	20	part001.c	
+0011aabc	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+0011ac98	snprintf	164	part001.c	
+0011ad3c	___android_log_vprint	124	part001.c	
+0011adb8	__android_log_print	188	part001.c	
+0011ae74	__android_log_buf_print	204	part001.c	
+0011af40	__android_log_assert	104	part001.c	
+0011afa8	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+0011b0b0	__android_log_buf_assert	80	part001.c	
+0011b100	___android_log_bwrite	108	part001.c	
+0011b16c	___android_log_stats_bwrite	108	part001.c	
+0011b1d8	___android_log_security_bwrite	108	part001.c	
+0011b244	___android_log_btwrite	124	part001.c	
+0011b2c0	___android_log_bswrite	156	part001.c	
+0011b35c	___android_log_security_bswrite	156	part001.c	
+0011b3f8	android_set_log_transport	200	part001.c	
+0011b4c0	__write_to_log_null	64	part001.c	
+0011b500	__write_to_log_daemon	748	part001.c	
+0011b7ec	android_get_log_transport	124	part001.c	
+0011b868	check_log_uid_permissions	268	part001.c	
+0011b974	__android_log_config_read	80	part001.c	
+0011b9c4	__android_log_add_transport	204	part001.c	
+0011ba90	__android_log_config_read_close	124	part001.c	
+0011bb0c	__android_log_config_write	200	part001.c	
+0011bbd4	__android_log_add_transport	204	part001.c	
+0011bca0	__android_log_config_write_close	132	part001.c	
+0011bd24	__android_log_lock	12	part001.c	
+0011bd30	__android_log_trylock	12	part001.c	
+0011bd3c	__android_log_unlock	12	part001.c	
+0011bd48	stderrAvailable	28	part001.c	
+0011bd64	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+0011bee0	stderrClose	76	part001.c	
+0011bf2c	stderrWrite	480	part001.c	
+0011c10c	android_log_shouldPrintLine	104	part001.c	
+0011c174	android_log_format_new	88	part001.c	
+0011c1cc	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+0011c288	android_log_setPrintFormat	224	part001.c	
+0011c368	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+0011c6bc	android_log_addFilterRule	408	part001.c	
+0011c854	android_log_addFilterString	188	part001.c	
+0011c910	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+0011ca80	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+0011cdbc	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+0011da90	utf8_character_length	172	part001.c	
+0011db3c	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend entry  | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0011eab0	convertPrintable	488	part001.c	
+0011ec98	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0011ed9c	readSeconds	168	part001.c	
+0011ee44	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0011f0a0	find	128	part001.c	
+0011f120	find	92	part001.c	
+0011f17c	find	92	part001.c	
+0011f1d8	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0011f57c	EventTagMap	84	part001.c	
+0011f5d0	~EventTagMap	148	part001.c	
+0011f664	android_closeEventTagMap	44	part001.c	
+0011f690	android_lookupEventTag_len	100	part001.c	
+0011f6f4	__getEventTag	304	part001.c	getEventTag id=%u
+0011f824	android_lookupEventFormat_len	100	part001.c	
+0011f888	android_lookupEventTag	96	part001.c	
+0011f8e8	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0011fcc0	endOfTag	100	part001.c	_.-@,
+0011fd24	~MapString	64	part001.c	
+0011fd64	MapString	92	part001.c	
+0011fdc0	MapString	112	part001.c	
+0011fe30	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+001202d0	clear	84	part001.c	
+00120324	__deallocate_node	80	part001.c	
+00120374	clear	84	part001.c	
+001203c8	__deallocate_node	80	part001.c	
+00120418	clear	84	part001.c	
+0012046c	__deallocate_node	60	part001.c	
+001204a8	~__hash_table	60	part001.c	
+001204e4	~__hash_table	60	part001.c	
+00120520	~__hash_table	60	part001.c	
+0012055c	find<unsigned_int>	180	part001.c	
+00120610	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0012083c	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+001208ac	rehash	228	part001.c	
+00120990	__rehash	368	part001.c	
+00120b00	find<std::pair<MapString,MapString>>	336	part001.c	
+00120c50	operator()	536	part001.c	
+00120e68	__hash_len_0_to_16	260	part001.c	
+00120f6c	__hash_len_17_to_32	184	part001.c	
+00121024	__hash_len_33_to_64	192	part001.c	
+001210e4	operator==	112	part001.c	
+00121154	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+001213e4	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+00121454	rehash	228	part001.c	
+00121538	__rehash	480	part001.c	
+00121718	find<MapString>	308	part001.c	
+0012184c	remove	308	part001.c	
+00121980	reset	68	part001.c	
+001219c4	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+00121c5c	rehash	228	part001.c	
+00121d40	__rehash	440	part001.c	
+00121ef8	find<unsigned_int>	180	part001.c	
+00121fac	find<std::pair<MapString,MapString>>	336	part001.c	
+001220fc	find<MapString>	308	part001.c	
+00122230	__android_log_is_loggable_len	64	part001.c	
+00122270	__android_log_level	1040	part001.c	persist.log.tag.
+00122680	__android_log_is_loggable	108	part001.c	
+001226ec	__android_log_is_debuggable	232	part001.c	ro.debuggable
+001227d4	refresh_cache	224	part001.c	
+001228b4	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+001229b4	evaluate_persist_ro	24	part001.c	
+001229cc	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+00122ac0	evaluate_security	44	part001.c	
+00122aec	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+00122ccc	refresh_cache_property	88	part001.c	
+00122d24	check_flag	132	part001.c	
+00122da8	__android_logger_valid_buffer_size	200	part001.c	
+00122e70	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+00123120	evaluate_property_get_size	56	part001.c	
+00123158	property_get_size_from_cache	132	part001.c	
+001231dc	android_log_id_to_name	36	part001.c	
+00123200	android_name_to_log_id	160	part001.c	radio | tracking | audio
+001232a0	pmsgAvailable	60	part001.c	/dev/pmsg0
+001232dc	pmsgVersion	8	part001.c	
+001232e4	pmsgClose	32	part001.c	
+00123304	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00123724	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+00123784	__android_log_pmsg_file_read	1968	part001.c	0123456789
+00123f34	get_best_effective_uid	444	part001.c	
+001240f0	pmsgAvailable	108	part001.c	/dev/pmsg0
+0012415c	pmsgOpen	140	part001.c	/dev/pmsg0
+001241e8	pmsgClose	40	part001.c	
+00124210	pmsgWrite	520	part001.c	
+00124418	__android_log_pmsg_file_write	704	part001.c	
+001246d8	logdAvailable	100	part001.c	/dev/socket/logdw
+0012473c	logdVersion	60	part001.c	
+00124778	logdClose	36	part001.c	
+0012479c	logdRead	364	part001.c	
+00124908	logdPoll	156	part001.c	
+001249a4	logdClear	96	part001.c	clear %d
+00124a04	logdSetSize	132	part001.c	setLogSize %d %zu
+00124a88	logdGetSize	120	part001.c	getLogSize %d
+00124b00	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+00124b78	logdGetPrune	16	part001.c	getPruneList
+00124b88	logdSetPrune	204	part001.c	setPruneList 
+00124c54	logdGetStats	256	part001.c	getStatistics |  pid=%u
+00124d54	__send_log_msg	20	part001.c	
+00124d68	send_log_msg	536	part001.c	
+00124f80	socket_local_client	272	part001.c	/dev/socket/
+00125090	check_log_success	68	part001.c	success
+001250d4	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+001254b4	caught_signal	4	part001.c	
+001254b8	logdAvailable	108	part001.c	/dev/socket/logdw
+00125524	logdOpen	376	part001.c	/dev/socket/logdw
+0012569c	logdClose	40	part001.c	
+001256c4	logdWrite	948	part001.c	liblog
+00125a78	getInterfaceDescriptor	12	part001.c	
+00125a84	asInterface	196	part001.c	
+00125b48	BpVrPowerManager	144	part001.c	
+00125bd8	operator=	116	part001.c	
+00125c4c	~unique_ptr	32	part001.c	
+00125c6c	setDefaultImpl	80	part001.c	
+00125cbc	getDefaultImpl	12	part001.c	
+00125cc8	IVrPowerManager	60	part001.c	
+00125d04	~IVrPowerManager	8	part001.c	
+00125d0c	~IVrPowerManager	4	part001.c	
+00125d10	~IVrPowerManager	4	part001.c	
+00125d14	~IVrPowerManager	4	part001.c	
+00125d18	~IVrPowerManager	4	part001.c	
+00125d1c	onAsBinder	8	part001.c	
+00125d24	registerClient	8	part001.c	
+00125d2c	unregisterClient	8	part001.c	
+00125d34	notifyDeviceAlmostIdle	8	part001.c	
+00125d3c	notifyDeviceIdle	8	part001.c	
+00125d44	notifyDeviceNotIdle	8	part001.c	
+00125d4c	acquireMountWakeLock	8	part001.c	
+00125d54	releaseMountWakeLock	8	part001.c	
+00125d5c	BpVrPowerManager	144	part001.c	
+00125dec	registerClient	480	part001.c	
+00125fcc	unregisterClient	480	part001.c	
+001261ac	notifyDeviceAlmostIdle	296	part001.c	
+001262d4	notifyDeviceIdle	296	part001.c	
+001263fc	notifyDeviceNotIdle	296	part001.c	
+00126524	acquireMountWakeLock	368	part001.c	
+00126694	releaseMountWakeLock	368	part001.c	
+00126804	onTransact	616	part001.c	
+00126a6c	readStrongBinder<oculus::internal::power::IVrPowerManagerClient>	192	part001.c	
+00126b2c	onTransact	8	part001.c	
+00126b34	~IVrPowerManagerDefault	48	part001.c	
+00126b64	~IVrPowerManagerDefault	56	part001.c	
+00126b9c	~IVrPowerManagerDefault	60	part001.c	
+00126bd8	~IVrPowerManagerDefault	68	part001.c	
+00126c1c	onAsBinder	8	part001.c	
+00126c24	~BpVrPowerManager	64	part001.c	
+00126c64	~BpVrPowerManager	36	part001.c	
+00126c88	~BpVrPowerManager	8	part001.c	
+00126c90	~BpVrPowerManager	40	part001.c	
+00126cb8	~BpVrPowerManager	16	part001.c	
+00126cc8	~BpVrPowerManager	48	part001.c	
+00126cf8	onAsBinder	8	part001.c	
+00126d00	getInterfaceDescriptor	12	part001.c	
+00126d0c	queryLocalInterface	156	part001.c	oculus.internal.power.IVrPowerManager
+00126da8	queryLocalInterface	156	part001.c	oculus.internal.power.IVrPowerManager
+00126e44	operator=	100	part001.c	
+00126ea8	_GLOBAL__sub_I_IVrPowerManager.cpp	100	part001.c	
+00126f0c	getInterfaceDescriptor	12	part001.c	
+00126f18	asInterface	196	part001.c	
+00126fdc	operator=	116	part001.c	
+00127050	BpVrPowerManagerClient	144	part001.c	
+001270e0	operator=	116	part001.c	
+00127154	setDefaultImpl	80	part001.c	
+001271a4	getDefaultImpl	12	part001.c	
+001271b0	IVrPowerManagerClient	60	part001.c	
+001271ec	~IVrPowerManagerClient	8	part001.c	
+001271f4	~IVrPowerManagerClient	4	part001.c	
+001271f8	~IVrPowerManagerClient	4	part001.c	
+001271fc	~IVrPowerManagerClient	4	part001.c	
+00127200	~IVrPowerManagerClient	4	part001.c	
+00127204	onAsBinder	8	part001.c	
+0012720c	onStateChange	8	part001.c	
+00127214	BpVrPowerManagerClient	144	part001.c	
+001272a4	onStateChange	324	part001.c	
+001273e8	onTransact	260	part001.c	
+001274ec	onTransact	8	part001.c	
+001274f4	~IVrPowerManagerClientDefault	48	part001.c	
+00127524	~IVrPowerManagerClientDefault	56	part001.c	
+0012755c	~IVrPowerManagerClientDefault	60	part001.c	
+00127598	~IVrPowerManagerClientDefault	68	part001.c	
+001275dc	~BpVrPowerManagerClient	64	part001.c	
+0012761c	~BpVrPowerManagerClient	36	part001.c	
+00127640	~BpVrPowerManagerClient	8	part001.c	
+00127648	~BpVrPowerManagerClient	40	part001.c	
+00127670	~BpVrPowerManagerClient	16	part001.c	
+00127680	~BpVrPowerManagerClient	48	part001.c	
+001276b0	_GLOBAL__sub_I_IVrPowerManagerClient.cpp	100	part001.c	
+00127720	FUN_00127720	20	part001.c	
