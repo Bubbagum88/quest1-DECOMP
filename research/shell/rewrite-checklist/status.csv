@@ -7,6 +7,388 @@ java:systemux:com/oculus/vrshell/util/LibraryFilterUtil.java,rewritten,feature-l
 java:systemux:com/oculus/vrshell/util/LibrarySortFilterDefaultsUtil.java,read,,,saved default sort/filter per device-config flag; Betta saves the last pick (LibraryFeature prefs)
 java:systemux:com/oculus/panelapp/library/utils/LibrarySearchUtil.java,read,,,explore-search hand-off needs Meta's store search (dropped); local search = LibraryQuery.matchesSearch
 java:systemux:com/oculus/panelapp/library/utils/LibraryInitialOrderUtils.java,dropped,,,first-run recency order for Meta's own apps and placeholder entries
+fn:001a61ac,read,,,Per-frame cache of views of one interface kind (here panel apps): rebuilt each frame; an insertion clash is an error.
+fn:001b1e6c,read,,,"Input asset setup (once only): loads the cursor assets by name, logging each, and rejects a duplicate cursor name."
+fn:001b4004,read,,,"Loads a model file from the OS/APK; an empty buffer, null file or file with no models is an error naming the path."
+fn:001b4290,read,,,"Model override: only when the debug shell setting debug_check_sdcard_for_shell_assets is on, reads /sdcard/oculus/<model name> whole and uses it as the override (logs it); if missing, logs and falls back to the OS/APK copy. Betta's optional user-supplied controller mesh follows the same idea with its own path (controllers thread)."
+fn:001b46b0,read,,,Hand inverse bind pose lookup (all are filled when the cache is built; a missing one is an error).
+fn:001b48f0,read,,,"Hand pose lookup by pose id and hand, same rule."
+fn:001b4e88,read,,,Loads a hand animation file from the hand_animations/ folder; failure is an error.
+fn:001b56f4,read,,,"Controller model change: on the model-changed event, asks the runtime which controller type each hand (/user/hand/left, /user/hand/right) has; type 2 uses the model name suffix profile3, any other uses the default suffix; then reloads both hands' controller models."
+fn:001b71bc,read,,,"Render-model setup (XR_FB_render_model): enumerate model paths, get properties, load; looks for /model_fb/controller/left and /right."
+fn:001b72c4,read,,,"Render-model loading over frames: starts a load per controller path, polls until the model is ready, then logs and hands the glTF bytes to the model cache."
+fn:001b773c,read,,,"Returns the loaded bytes of a controller render model (logs the size); an unknown path logs ""not found""."
+fn:001b9010,read,,,Hand render data fill from the attached device (asserts one is attached).
+fn:001b935c,read,,,"Hand render keyboard proximity: nearest hand-joint distance to a tracked keyboard (1000 m when none); returns 0 at or inside the box, d / 0.06 m under 6 cm, else its default. Same 6 cm edge as wm_hand_fade."
+fn:001bc250,read,,,Cursor drawing per frame: for each device's interaction picks the cursor for the device type and places it at the hit; a missing interaction or unknown device type is logged and skipped.
+fn:001bd660,read,,,"Controller visual per frame: needs a device; fills the hand/controller render data (visible, pressed state of three inputs, a value scaled by 1/100 for the animation) and the controller pose."
+fn:001beaac,read,,,"Input visuals: makes the visual archetype (named, e.g. controllerHand) for each new input component and cleans it up when removed; a missing archetype or a component never cleaned up is an error."
+fn:001c2600,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_android_device_active,betta 201/209,Android input driver frame: maps Android keyboard/mouse/gamepad events onto input devices; a mouse or keyboard device counts as active for 30 s after its last state change; the tracked keyboard has exactly one pose.
+fn:001c3d2c,read,,,Android key events go into a fixed queue; when full the event is dropped with a warning.
+fn:001c43cc,read,,,Android driver frame: needs the input scene and the user's position entity; turns queued key and motion events into device updates and empties the queue.
+fn:001c9dd4,read,,,"Builds the Gamepad and Mouse button maps (enum checked); includes two hold-time entries of 0.4 s (double 0.4), matching the 0.4 s held-button rule."
+fn:001cb5a8,read,,,Loads the cursor set from the APK's cursors/ folder by name; duplicate names are logged. Betta draws its own cursor.
+fn:001cbb98,dropped,,,"Select-event tracking for telemetry (press/release pairs tagged with the interaction type, e.g. controllerpoke/handpoke). Betta sends no telemetry."
+fn:001cc224,read,,,Adds a controller device (builds its tracked-controller model). Telemetry event dropped. Betta: wm_devices_add.
+fn:001cc304,read,,,Adds a hand device with its hand mesh. Telemetry event dropped. Betta: wm_devices_add.
+fn:001cc444,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_devices_set_primary,betta 201/209,"Primary/secondary pointer device: an unknown primary clears it; secondary ""auto"" = first other device in the table; unknown secondary clears it. Switch-time telemetry dropped."
+fn:001cc918,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_devices_remove,betta 201/209,"Per-frame device update: a device that stops updating is removed; removing the primary clears primary and secondary, removing the secondary clears it. Removed hands/controllers are kept until their own fade-out ends (Betta: renderer's job). Calls the keyboard hand fade when a tracked keyboard is on."
+fn:001cf0e8,read,,,Stores whether hand system-gesture icons should draw (logged yes/no).
+fn:001d2260,read,,,Controller pointer: loads the morph-mesh laser model (must have surfaces). Betta draws its own ray.
+fn:001d3c90,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_hand_fade wm_keyboard_hand_distance,betta 201/209,"Hand fade near a tracked keyboard: no keyboard or keyboard space not located -> hands at alpha 1; else per hand: d < 0.025 m -> passthrough hand 1, rendered hand 0; d < 0.06 -> t = (0.06-d)/0.035, passthrough t, hand 1-t; else passthrough off, hand 1. Distance helper (no source path, so not its own row): Hand-to-keyboard distance: point into keyboard space, z - 0.025, box half-extents with +0.01 in Y; inside -> 0, else the largest per-axis excess. Direction of the transform (world -> keyboard) inferred from the quaternion sandwich."
+fn:001d4324,read,,,Controller-held hands: loads the default hand pose model (must have nodes and a fixed pose) and the per-sensor delta poses.
+fn:001d4e90,read,,,"Additive hand pose blend: for each bone, rotation = rotation * slerp(identity, delta, w), translation += delta * w; sizes must match the default pose. Weights come from the controller's touch sensors. Betta has no controller hands yet."
+fn:001d5cd0,read,,,Writes the blended bone matrices for skinning (bone count must fit the maximum).
+fn:001d6a1c,read,,,"OpenXR input setup: needs a platform instance and session, creates a hand tracker for each hand (XR_EXT_hand_tracking) and joins them with the left and right capacitive-touch hand providers. Betta Home already creates its hand trackers (home.c)."
+fn:001d7400,read,,,"Looks up the extension functions it uses: hand tracker create/destroy, joint locate, hand mesh, keyboard space, device settings (bool, float, uint)."
+fn:001d9770,read,,,Container growth helper for the input state list; nothing to port.
+fn:001da048,read,,,Small accessor; nothing to port.
+fn:001da16c,read,,,"Hand frame: locates hand joints per hand (needs a pose provider); a hand pointer pose is moved 2.5 cm along its own +Z; some points are taken as midpoints of two joints (0.5/0.5). Binding paths are data, not visible in the decompile."
+fn:001dbf30,read,,,"Reads one controller's action states into the shell's controller state: thumbstick x/y (active when either is non-zero), trigger value, grip value, the face buttons, menu and thumb rest touches, and the aim/grip poses, keeping the newest change time. Betta reads the same OpenXR actions directly."
+fn:001dcc28,read,,,Per-hand lookup of the controller state (left or right only; anything else is an error).
+fn:001dcec0,read,,,"Per-hand lookup of the hand-tracking state, same rule."
+fn:001dd0ac,read,,,"Tracked keyboard description as JSON: trackedKeyboardId, name, size, flags."
+fn:001dd620,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_haptic_envelope,betta 201/209,"Haptic clip playback per hand: bytes /255 -> amplitudes, 2 ms per sample (duration = n * 2,000,000 ns), sent as an amplitude-envelope vibration (OpenXR type 1000173001); a controller of the second kind may use its own alternative clip; an empty clip asserts; failures are logged."
+fn:001dda10,read,,,"Input update runs after the frame begins: it checks the frame's predicted display time matches the one the frame loop saw, then updates every device for that time."
+fn:001ddd54,read,,,"Controller device update: needs a pose provider and a controller-type device. Copies the controller state into the device's button and axis arrays (buttons as 0/1, trigger and grip values, thumbstick x/y) and sets its pose from the stored pose with a height offset added to y."
+fn:001e4ae0,read,,,"Ray/cursor look per interaction: controller ray 0.35 alpha idle, 0.40 selected (width x1.25); hand ray fades with a 0..1 factor (0.41-0.25f, 0.4f, 0.2+0.8f) and 0.26/0.4/1 when selected; poke factor = distance/0.15 m clamped. Field meanings not pinned; not ported until a headset capture confirms them."
+fn:001e5648,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_route_use_secondary,betta 201/209,Legacy pointer routing: finds the one primary and one secondary interaction (asserts if two); the secondary drives the legacy pointer only when the primary holds neither select button and the secondary holds one. Field meaning of the second select bit inferred (non-targeted select).
+fn:001e5988,read,,,"Converts an interaction's buttons to the legacy button mask (down/pressed/released words; bits per button index, left hand shifted). Mask already documented in specs 17/39; also builds the pointer matrix from the device pose."
+fn:001e6f60,read,,,Interaction SDK scene sync: for each hit-testable view keeps an interactable with its surface patch (one per view; a mismatch is an error) and passes tooltip views through.
+fn:001e769c,read,,,"Interactor event state: hover/unhover and select/unselect must alternate (a repeat is an error), then forwards the event to the view."
+fn:001e7e04,read,,,Same per-frame cache for hit-testable views.
+fn:001ea4f8,read,,,Body tracking driver frame: needs the input scene and the user's position entity; updates the body device. Betta has no body tracking.
+fn:001eab3c,read,,,Boolean action state read (asserts success).
+fn:001eabd0,read,,,Float action state read (asserts success).
+fn:001eac60,read,,,2D vector action state read (asserts success).
+fn:001ead00,read,,,Space location read (asserts success); returns identity on failure paths.
+fn:001eaf74,read,,,Interaction profile names it knows: oculus/touch_controller and facebook/touch_controller_pro.
+fn:001eb0f0,read,,,Creates the passthrough hand presence (log).
+fn:001eb460,read,,,Passthrough hand presence per frame: makes or erases each hand's mask render (logs the erase) as that hand's state changes. The fade distances themselves are in wm_hand_fade.
+fn:001eb808,read,,,"Passthrough hand overlay for the tracked keyboard: paused after 5 s with no keyboard in view, resumed when one returns. Tracked keyboards are not supported on Quest 1; not ported."
+fn:001ebd50,read,,,Creates the hand mask render component (logs start and success).
+fn:001ec85a,read,,,Compositor: a null surface added is an error.
+fn:001ed488,read,,,"Quick actions (wrist) menu frame: 8-state machine showing/hiding its three parts; ""home only (fast tap)"" state fades a part out by 1/30 per frame. Betta has no wrist menu yet."
+fn:001f0f88,read,,,"Quick actions menu layout: requires the assistant, bug report, mic mute, home, passthrough, reorient and video capture buttons and wires each."
+fn:001f1cdc,read,,,Quick actions: mic mute toggle (select1 sound).
+fn:001f1f10,read,,,Quick actions: video capture start/end (select1 sound).
+fn:001f21bc,read,,,Quick actions: passthrough on demand (select1 sound).
+fn:001f23e4,read,,,Quick actions: home button (select1 sound).
+fn:001f2590,read,,,Quick actions: assistant (select1 sound).
+fn:001f2728,read,,,Quick actions: reorient/recenter (select1 sound).
+fn:001f2a9c,read,,,Quick actions: bug report (select1 sound). Betta: no Meta bug reporter.
+fn:001f2d14,read,,,"Quick actions hover enter: hover1 sound, highlights the node."
+fn:001f2ef0,read,,,Quick actions hover exit: clears the highlight.
+fn:001f3068,read,,,Quick actions fast tap: home only (select1 sound).
+fn:001f3474,read,,,Quick actions tooltip: attached under a given node (asserts one is given).
+fn:001f3dfc,read,,,Component container removal for one component kind (missing component or failed erase is an error).
+fn:001f3fe4,read,,,"Scene target bookkeeping: dumps the target list (id, transform node, layer name) and warns when the generation counter runs away (possible leaked targets); hit tests need the cached frame objects."
+fn:001f40a0,read,,,Rebuilds the hit-test targets for the frame from the scene's layers and views.
+fn:001f4b28,read,,,Target id check: index in range and generation matches the current one.
+fn:001f4c28,read,,,Unpins a target (it must be pinned).
+fn:001f4cec,read,,,Caches the frame objects once per frame (twice is an error).
+fn:001f4d44,read,,,Looks up a target by id with the same generation and range checks.
+fn:001f7610,read,,,Compares two ray-trace results by their objects (both need a transform node); used to order hits.
+fn:001f77ac,read,,,"Scene input bridge: when the interaction layer reports a pointer event for a selectable entity, finds that entity's hit-testable view (missing one is an error) and the device it came from, and forwards hover/select state to it. Betta Home routes pointer events to its own panels directly (wm_pick_best)."
+fn:001f8098,read,,,Same bridge for grabbables: a grab event finds the entity's transform node and grab data and moves the node with the grab. Betta's grab logic is wm_input (grabs).
+fn:001f83ec,read,,,"Builds and refreshes the scene input entities each frame: for every view that is hit-testable it makes or updates a selectable entity (with its shape and transform), adds grabbable and draggable entities with their context nodes, and removes entities whose views are gone."
+fn:001f9ed8,read,,,Small accessor (needs the frame objects); nothing to port.
+fn:001ffacc,read,,,Hit-testable adapter: wraps one hit-testable (null is an error).
+fn:001ffef0,read,betta xr-home/src/main/cpp/wm/wm_input.h WM_SURF_CLICK_GRAB,,Click-grab adapter needs a draggable context (the thing that moves).
+fn:001fff40,read,betta xr-home/src/main/cpp/wm/wm_input.h WM_SURF_CLICK_GRAB,,Click-grab adapter hit test forwards to the wrapped hit-testable.
+fn:002000b0,read,,,"System gesture icon drawn by a small shader (a quad with a procedural icon; shader is Meta's text, not carried). Only the behaviour (an icon near the hand when system gestures are available) is relevant."
+fn:00201500,read,,,Tracked controller constructor: handedness must be left or right.
+fn:00204210,read,,,"Tracked controller one-time set-up: loads the controller model from the OS model file (must have surfaces; animation types checked), sets two look values 1.5 and 0.825 (meaning not pinned) and table defaults. Betta draws its own controller (Meta meshes never shipped)."
+fn:0020767c,read,,,Hand skinning: joint transforms times inverse bind poses (counts must match).
+fn:00209d84,read,,,Tracked keyboard became tracked (logs the id).
+fn:00209f84,read,,,"Adds a tracked keyboard input device by its tracked object id; its model name comes from the runtime, UNKNOWN if that fails."
+fn:0020a0f8,read,,,Removes a tracked keyboard device by id (log).
+fn:0020c208,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_drag_update,betta 201/209,"Drag update: ray into drag frame; intersect mode = meet the drag shape, offset = coords(now) - coords(grab), abort with ""outside drag shape"" on a miss; angular mode (ray yaw/pitch minus grab angles, wrapped, times shape sizes) read but not ported, its units are unresolved; yaw unwrapped by whole turns to stay near last frame."
+fn:0020ca78,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c coords,betta 201/209,"Drag offset coordinates per shape: cylinder (yaw, y), plane (x, z), sphere (yaw, pitch); disc and silo refused."
+fn:0020cb78,read,,,Drag start/stop: a drag must not already be running (draggable and its node unset); plays the grab and drop sounds (drag_drop_audio_grab / drag_drop_audio_drop); finds the drop target under the pointer.
+fn:0020d20c,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_drop_update,betta 201/209,"Drop target tracking: first hit carrying a drop target wins; on change the old target gets exit, then the new one enter."
+fn:0020db38,read,,,Drag controller on background: clears drag state.
+fn:0020db78,read,,,On headset mount the drag state must be empty (invariant).
+fn:0020dcac,read,,,Same per-frame cache for drop targets.
+fn:0020e424,read,,,External drag state change: plays the grab/drop sounds (drag_drop_audio_grab / drag_drop_audio_drop); asserts a draggable is set unless the state is none.
+fn:0020e5d8,read,,,External drag frame: no animating state here; needs source telemetry (dropped in Betta) and a drag parent after positioning; updates the drop target.
+fn:0020ecc4,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_drag_item_pose,betta 201/209,"External drag item placement: position = hit - normal * pull-back distance; orientation built from forward = -normal and the frame's up (x = n cross up, y = x cross n); identity when |n.up| > 0.9999. First frame snaps; later frames ease toward the target with the frame time (easing helper not read; not ported)."
+fn:0020f044,read,,,External drop target change: exit is handled before enter (same rule as wm_drop_update).
+fn:0020f148,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_drag_far_field,betta 201/209,"External drag with no hit: the ray (in drag space) meets the far-field cylinder (radius from the environment, must be > 0); normal = radial direction outward; if the point is under 0.1 m it moves along the ray up to y = 0.1. A hit on an input route instead uses that target's transform."
+fn:0020f714,read,,,Starting an external drag while one is running asserts (one external drag at a time).
+fn:0020fce0,read,,,Hand-tracking drag events: the first event of a drag must be a grab start (others ignored); same grab/drop sounds.
+fn:00210364,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_drag_update,betta 201/209,Interaction-SDK drag controller's update: same rule as 0020c208.
+fn:00210bf4,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c coords,betta 201/209,Interaction-SDK copy of the per-shape offset coordinates.
+fn:00210cf4,read,,,Interaction-SDK drag controller on background: clears drag state.
+fn:00210d48,read,,,"Same, second entry point."
+fn:002136a8,read,,,"Debug: dumps the scene graph to /sdcard/scenegraph-dump-<time>.json and logs the adb command. Betta: debug-only, not ported."
+fn:002149f8,read,,,Same per-frame cache for origin attachment hosts.
+fn:00218238,read,,,Aggregate preprocessor: the headset device must be attached to the user-position entity.
+fn:00218720,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_android_key_held,betta 201/209,"Android key buttons (1 and 2): a key press is reported as held only within 0.4 s of its down event unless still down; for Android key devices, not OpenXR controllers."
+fn:00219440,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_grab_start,betta 201/209,"Controller grip-grab ray: 100 m collider of kind 2 that only hits grip-grabbable surfaces (window bodies), so grip grabs a window anywhere."
+fn:0021a194,rewritten,betta xr-home/src/main/cpp/wm/wm_input.h WM_RAY_MAX_DIST,betta 201/209,"Controller ray preprocessor: one ray collider per controller, max 100 m."
+fn:0021aa70,read,,,"Controller scroll preprocessor: keeps one scroll entity per controller with a thumbstick, creates new ones and drops those whose device is gone (entity plumbing; scroll amounts come from the stick axis as given)."
+fn:0021b3d8,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_grab_start,betta 201/209,"Controller select-grab ray (""clickgrab""): trigger grabs click-grab surfaces (the drag handle)."
+fn:0021cc10,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_grab_start,betta 201/209,"Hand grab ray (""clickgrab""): pinch grabs click-grab surfaces, 100 m."
+fn:0021d4c8,read,,,Hand poke preprocessor: keeps one poke entity per tracked hand at its index fingertip (entity plumbing).
+fn:0021dd20,rewritten,betta xr-home/src/main/cpp/wm/wm_input.h WM_RAY_MAX_DIST,betta 201/209,Hand ray preprocessor: 100 m collider.
+fn:0021e820,read,betta xr-home/src/main/cpp/wm/wm_input.h WM_RAY_MAX_DIST,,Headset (gaze) ray: exactly one headset device; 100 m collider. Betta has no gaze pointer yet.
+fn:0021fa44,read,,,Input system event dispatch: every non-terminating interaction event needs its interactor entity.
+fn:00222fac,read,,,"Interaction groups: left, right and achiral entities must exist; devices are attached by handedness."
+fn:00224238,read,,,Interactor factory: builds ray/poke/grab interactors for each device; exactly one hand entity per hand device.
+fn:00226f04,read,,,Interactor factory: poke entity lookup (asserts it exists).
+fn:00227748,read,,,Interactor factory: ray entity pose lookup (asserts it exists).
+fn:00227e90,read,,,Interactor factory: ray entity pose lookup (second interactor kind).
+fn:002281e4,read,,,Surface patch set-up for the interaction toolkit: needs a surface.
+fn:002285d8,read,,,Surface patch bounds: unbounded (+-max float) extents.
+fn:00229110,read,betta xr-home/src/main/cpp/wm/wm_input.h WM_RAY_MAX_DIST,,Mouse ray: 100 m collider. Betta has no mouse pointer yet.
+fn:00229a2c,read,,,"Mouse scroll preprocessor: same plumbing as the controller one, for a mouse wheel."
+fn:0022a548,read,,,Poke updater set-up: needs a hand device.
+fn:0022a838,read,,,Poke updater: places the poke point and its scale in the hand's tracked frame each frame (pose plumbing only).
+fn:0022aecc,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_ray_from_pose,betta 201/209,"Ray collider: max distance must be positive; segment = pose origin to origin + rotation * (0,0,-max)."
+fn:0022b0fc,rewritten,betta xr-home/src/main/cpp/wm/wm_input.c wm_pick_best,betta 201/209,Best hit: highest score; while best is 0 a later hit replaces it; empty list is an error.
+fn:0022bc64,read,,,Input core start: refuses an invalid config (see 0022ebf4).
+fn:0022be10,read,,,"Input core frame: driver device ids must be valid, have no reserved bits and be unique per type; display time must never go backwards; then runs preprocessors and interactors. Betta: wm_devices_add refuses duplicate ids."
+fn:0022ddd4,read,,,Input core: a device must keep the same number of buttons from frame to frame (asserts otherwise); computes pressed/released from the last frame's state.
+fn:0022ebf4,rewritten,betta xr-home/src/main/cpp/wm/wm_devices.c wm_button_map_check,betta 201/209,"Input config validation: at least one interaction mode; mode names non-empty and unique; each mode needs a required device type; per device, overrides must not repeat an original button, must not map onto any override's original (set intersection, so a->a fails too) nor onto a combination source; combinations need two or more sources, unique source sets, and must not map onto an override's original. Betta ports the button rules (modes are Shaka's own structure)."
+fn:0022fd98,read,,,"Touch collider: a segment along the collider's -Z; asserts the hit point lies on that line in collider space (x, y within 1e-5)."
+fn:002665e0,read,,,"Display metrics log (two sizes, density, name)."
+fn:00278eac,read,,,"Layer -> OpenXR composition layer: type 4 = projection layer (structure type 35, 2 views); 9 = quad and 10 = cylinder, each split into two layers (left eye only, right eye only) when the panel is stereo (modes 1 and 2), else one layer for both eyes; 13 = a pair of extension layers (structure type 1000109000, extension not identified); 0-2 and 6-8 assert. Relevant to Betta's stereo panels: one layer per eye."
+fn:00279938,read,,,Creates a texture swapchain (logs size and format).
+fn:00279ae0,read,,,Creates an Android-surface swapchain (xrCreateSwapchainAndroidSurfaceKHR) for app panels.
+fn:00279cac,read,,,Destroys a swapchain (logs).
+fn:00279e40,read,,,Swapchain created log.
+fn:00279ff8,read,,,Native handle getter not available on 32-bit (64-bit handle); callers use the handle directly.
+fn:0027a020,read,,,Texture handle lookup (asserts texture swapchain and existence).
+fn:0027a1e0,read,,,Converts filter/wrap/swizzle modes from OpenXR values (asserts on unknown values).
+fn:0027a41c,read,,,Converts filter/wrap/swizzle modes to OpenXR swapchain state values.
+fn:002b6e68,read,,,Task bar start: does nothing when the shell config disables the task bar.
+fn:002b7124,read,,,"Creates the task bar panel app (passes 0.2, likely a fade time in seconds; not pinned)."
+fn:002b74bc,read,,,"Task bar frame: ensures its panel app exists, sends bar visibility and notification-toast requests to it, logs delivery counts."
+fn:002b7c74,read,,,Stops the task bar when the current user goes to the background (user switch).
+fn:002b7da4,read,,,Bar visibility change: showtaskbar/hidetaskbar with the appear1/disappear1 sounds.
+fn:002b9178,read,,,Same per-frame cache for tooltips.
+fn:002be100,read,,,"Bar placement: start at the config's bar position, tilt about X by the config's bar angle (degrees), then shift by the bar attachment's rect so its horizontal centre and edge sit on that point; the attachment must be flat. All numbers come from the shell config, none are literals."
+fn:002be244,read,,,Tablet placement: same pattern with the config's tablet angle; flat attachment only.
+fn:002be39c,read,,,Toast placement relative to the bar origin; flat attachment only.
+fn:002be46c,read,,,Assistant placement relative to the bar origin; flat attachment only.
+fn:002be540,read,,,"Caption placement: with no host, a default pose 0.18 m below and 1.25 m in front (0, -0.18, -1.25); with a host, placed from the host's flat attachment."
+fn:002be664,read,,,Education placement: centred on the attachment (x shift of -width/2); flat only.
+fn:002be788,read,,,"Drag handle placement: same pattern as the bar (config angle, rect centre); flat only."
+fn:002ef034,read,,,Click controller: the input route node must be in the frame.
+fn:002f247c,read,,,Panel list walk; one hard-coded media player package is treated specially (not carried into Betta).
+fn:002f941c,read,,,Background animation: the panel is reparented under an animation node and dropped by half its height (-0.5).
+fn:002f96c0,read,,,"Launch and focus animations with a per-panel delay; the focus animation starts a quarter of the panel's height lower (-0.25) and rises. Curves are data tables, not read."
+fn:002fa294,dropped,,,Desktop telemetry (exclusive-mode metrics). Betta sends no telemetry.
+fn:002fa324,dropped,,,Desktop telemetry. Betta sends no telemetry.
+fn:002fa438,dropped,,,Desktop telemetry flush. Betta sends no telemetry.
+fn:002fa948,dropped,,,Desktop telemetry flush. Betta sends no telemetry.
+fn:002fb6b4,read,,,A desktop panel must carry the desktop-panel component.
+fn:002fbb20,read,betta xr-home/src/main/cpp/wm/wm_desktop.c,,Monitor id lookup; an unknown id is an error.
+fn:002fbe78,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_init,betta 201/209,"Desktop view: only 1 or 3 monitors; with 3, positions left/centre/right."
+fn:002fdad0,read,,,"Hover controller: hover target and node id change together; plays ""hover1"" sound on a new hover."
+fn:002ff0dc,read,,,Browser recovery helper: asserts the monitor id is valid.
+fn:002ff168,read,,,"Recovers browser instances after a restart with launch reason ""system-restore"", per monitor according to monitor flags (bits 0 and 2 choose which monitors); calls the per-monitor recovery."
+fn:002ff320,read,,,Per-monitor browser recovery: skipped when that monitor already shows the browser; else relaunches it there and logs success.
+fn:002ff5b0,read,,,Tells a recovered panel its new monitor (updatePanelMonitorId) unless persistent sessions are on.
+fn:00302998,read,,,"Resizable panel update: keeps resize handles only when the panel is resizable, the desktop type allows it and the panel has its main layer; rebuilds the handles when the corner/edge options change."
+fn:00302b7c,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_on_resize_edge,betta 201/209,On-resize-edge: fraction = layoutScale*24/widthPx; u below it or above 1-it.
+fn:00302de8,read,,,Starting a resize on a panel that can't resize asserts.
+fn:00303130,read,,,Cancelling a resize when none is running asserts.
+fn:00303438,read,,,Foreground activation by panel id (logs when the id is unknown).
+fn:00303758,read,,,Panel lookup by id (asserts it exists).
+fn:003038c0,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_activate_choice,betta 201/209,"Panel app activation: counts running instances of the component; restores existing ones when one matches the launch target, when no new instance was requested, or when 3 or more run (logs that the limit was reached); else launches a new instance. Background activations and process kills handled separately."
+fn:00303ec0,read,,,Creates a panel app: in some desktop states the other panels are told to step back first; the host is created with a 2.0 argument (likely the default distance in metres; not pinned) and a launch-requested size is applied to the resizable part; logs if the app will exit next frame.
+fn:003040b0,read,,,Last-opened panel list per monitor: skips headless panel services; logs inserts.
+fn:0030424c,read,,,Launches an app as a modal of a source panel (source must exist and host modals).
+fn:00304494,read,,,Marks a panel foregrounded (log).
+fn:00304684,read,,,Backgrounds or destroys panels (logs each).
+fn:003048c4,read,,,Removes a panel and its component-name -> ids entry (asserts both exist).
+fn:00304afc,read,,,Panel list walk (no null entries allowed).
+fn:00304bf4,read,,,Collects panels into a list (no null entries allowed).
+fn:0030b104,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_side_by_side,betta 201/209,"Side-by-side relayout: only one resizing window; anchor = resizing one (keeps offset) else middle (n/2, offset 0); neighbours packed at half widths + gap (layoutScale * gap dp); yaw = px * 2pi/(ppd*360)."
+fn:0030b4cc,read,,,Side-by-side constructor: collects the desktop's monitors in order; must be exactly 3 (static three-monitor cooperative desktop).
+fn:0030c6a8,read,,,Theater screen: reparents the media app's layer (media app must be desktop-hidden or minimised).
+fn:0030c930,read,,,Theater screen: reattaches the media app after checking why it was hidden.
+fn:0030cbd8,read,,,Theater screen owner change: logs mode; a new panel taking the theater screen replaces the old one; reset clears the state.
+fn:0030ccc4,read,,,Theater screen: auto-reparents the media layer to the scene and keeps the media app out of the background.
+fn:0030dbb8,read,,,Desktop base needs a desktop view set.
+fn:0030ddfc,read,betta xr-home/src/main/cpp/wm/wm_geom.c wm_fade_step,,TransitioningFactor (map variant): same step rule per key.
+fn:0030eca0,read,betta xr-home/src/main/cpp/wm/wm_desktop.c,,Monitor id must be valid.
+fn:0030ee68,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_allows,betta 201/209,Desktop type switch: switching to the type already set is an error; immersive apps only on exclusive or tablet desktops; panels are removed for the switch.
+fn:0030f320,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_remove,betta 201/209,Remove a panel from its monitor.
+fn:0030f638,read,betta xr-home/src/main/cpp/wm/wm_desktop.c,,Monitor id must be valid (second entry).
+fn:0030f890,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_target,betta 201/209,"Monitor for a new panel: the panel's own preferred monitor if valid, else the desktop's default."
+fn:0030fa40,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_foreground,betta 201/209,Insert a panel into a monitor.
+fn:00310c24,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_target,betta 201/209,"Target monitor for a launch: non-cooperative = default monitor; a primary panel already on a monitor (foreground or background) is restored there; explicit valid monitor; target self = source's monitor; target other = monitor after the source's, or the one before when the source is last; else ""Using default target monitor""."
+fn:003113e8,read,betta xr-home/src/main/cpp/wm/wm_desktop.c,,Foreground/background bookkeeping per monitor; logs a monitor with no panels.
+fn:00311840,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_move,betta 201/209,Background swap of a component between monitors.
+fn:003119f4,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_swap,betta 201/209,Swap two monitors' panels; refused with an empty monitor.
+fn:00312148,rewritten,betta xr-home/src/main/cpp/wm/wm_desktop.c wm_desktop_move,betta 201/209,"Move a panel between monitors: cooperative desktop only, both monitor ids valid."
+fn:00312d00,read,,,"Monitor frame: follows its foreground panel's size; when the size changes it rebuilds the presentation (flat or landscape cylinder only; other shapes assert), crop full."
+fn:00312f0c,read,,,Monitor presentation getter (asserts it exists).
+fn:00313174,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_empty_monitor_bounds,betta 201/209,"Empty monitor bounds: 800 x 500 dp centred (width by the pixel angle, height by metres/px at the monitor radius); when the monitor shows a control bar the bottom extends 40 dp lower."
+fn:00313500,read,,,Monitor dimension reset: only for a non-empty monitor that needs it (asserts otherwise).
+fn:0031369c,read,,,Control bar instance: the panel must be the well-known ControlBar panel type.
+fn:00313c4c,rewritten,"xr-home wm: xr-home/src/main/cpp/wm/wm_geom.c wm_control_bar_width, wm_control_bar_crop",betta 201/209,"Control bar layout: host must be flat or landscape cylinder; strip width px = round(host width / (host layer scale * px size)), shown only from 100 px; height 40 dp; when the host is clipped at its sides the strip is cropped by the same fractions; sends controlBarShow with layer/width/state (spec 20)."
+fn:003143e0,read,,,"Same removal helper, another component kind."
+fn:0031452c,read,,,"Same removal helper, another component kind."
+fn:00314678,read,,,"Same removal helper, another component kind."
+fn:00314790,read,,,"controlBarAction JSON: layer, action, autoClose, rightPositionDip; invalid JSON is logged (spec 20)."
+fn:00314d2c,read,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,,Control bar background quad: same pixel model as panels (flat or landscape cylinder only).
+fn:003150f8,read,,,Control bar manager: one host per strip layer; missing host is an error.
+fn:00315460,read,,,Control bar manager: strip layer names come from the control bar panel's pool; invalid name is an error.
+fn:00315844,read,,,Overflow menu needs the control bar panel created and a valid layer name.
+fn:00315a50,read,,,Host lookup for a strip layer.
+fn:00315ab8,read,,,"overflowMenuShow: layer, controlBarLayer, sourceAction to the ControlBar panel (spec 20)."
+fn:003160b0,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_adapt_init,betta 201/209,Adaptability controller: radius below minimum is fatal; handle starts at min + 0.2 m.
+fn:003172b0,read,,,"Adaptability mode request JSON: key adaptabilityMode, must be a known mode string; anything else is logged and ignored."
+fn:00319148,read,,,Corner resize handles: begin a drag on the named handle layer (asserts it exists).
+fn:0031b390,read,,,Handle view shape: on a landscape-cylinder host the handle's own curve is set from the host's width and density so it bends with the panel; flat host = flat handle; other shapes assert.
+fn:0031c11c,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_hit_handle,betta 201/209,"Handle hit test: flat handles are hit only from the front (segment from +Z to -Z), unlike panels (either way); cylinder handles need the start inside and end outside the unit circle; u, v must land in 0..1. A cylinder handle's u is scaled to its share of the host's arc (not ported; Betta's handles are flat)."
+fn:0031d040,read,,,"Highlight frame around a view: centred on the view's rectangle, sized by its half extents; flat and landscape cylinder only, other shapes are logged as unsupported."
+fn:0031dc20,read,,,Loading view layout (units = metres per dp at the host): shifted 42 dp down when its option is on; uses 12 dp and 18 dp offsets for the icon and text; flat and landscape cylinder only. Exact roles of 12/18 not pinned.
+fn:0031e168,read,,,Loading view layout once its icon is in: flat and landscape cylinder panels only (other shapes are an error). On a cylinder the icon's texture width is half the panel's pixel width over its scaled size and it is centred (offset 0.5 - width/2); on a flat panel it is placed by half its scaled size.
+fn:0031e384,read,,,Loading view resize: recomputes the icon's share of the panel the same way for each part (flat or landscape cylinder only).
+fn:0031e4f4,read,,,Creates the loading view (named loading_view) on the panel with the shape's geometry; same shape rule.
+fn:0031f3a0,read,,,"Takes the loaded icon (only one response expected), builds the icon quad and lays it out."
+fn:0031ff3c,read,,,Triangle view shape: same curve-matching rule as the handle (landscape cylinder or flat only).
+fn:0031ffcc,read,,,Small triangle UI piece: half-width each side of its centre; flat or landscape cylinder; other shapes unsupported.
+fn:00325ab2,read,betta xr-home/src/main/cpp/wm/wm_geom.c wm_fade_step,,TransitioningFactor: same step rule.
+fn:003268c0,read,,,"Same removal helper, another component kind."
+fn:0032f4c0,read,,,"Same removal helper, another component kind."
+fn:00332840,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_panel_distance,betta 201/209,"Point-to-panel distance and normal for poking: flat/screen = local depth (signed, + in front), normal = front normal; cylinder = radius - distance from axis (+ inside, the user's side), normal toward the axis, +X on the axis; hidden -> none; other shapes assert."
+fn:00332f10,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_hit,betta 201/209,"Ray hit: segment in panel space; flat = plane crossing either way, u = x/2+0.5, v = 0.5-y/2; cylinder = start inside, end outside unit circle, u from atan2 over the arc; portrait swaps (u=v, v=1-u). Betta adds the 0..1 bounds check VrShell leaves to its caller."
+fn:00333310,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,Portrait-cylinder presentation: metres/px = r*2pi/(ppd*360) times layer scale; crop recentres; arc and height swap; texture rotated 90 degrees.
+fn:003336e0,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,Landscape-cylinder presentation: same pixel model; central angle = arc px / circle px * 2pi; crop shifts by a yaw.
+fn:00333a50,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,"Presentation by configure shape: 1, 12 (equirect 360), 13 (equirect 180) -> flat presentation, which records shape 1; 14 -> flat then shape kept 14; 2 landscape and 3 portrait cylinder; anything else asserts (Betta: returns false)."
+fn:00333b34,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,"Flat presentation: width/height = px * metres/px * crop; crop centre offset, y flipped."
+fn:00335870,read,,,"Places a panel's sub-layer at a pixel offset inside it: metres/px from radius, density and layer scale (2pi*r/(ppd*360)); flat shapes (1, 12, 13, 14) translate (-x*m, y*m); landscape cylinder yaws by the x offset's angle; portrait turns about the other axis. Offset signs not pinned against a capture; not ported yet."
+fn:00335dc8,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_uv_to_world,betta 201/209,"A panel layer's top-edge point: world position of texture coords (0.5, 0) (asserts it exists). Betta: general uv -> world, the inverse of the hit test."
+fn:00335f44,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_uv_to_world,betta 201/209,Same top-edge lookup for a second layer kind.
+fn:00335f94,read,,,"Surface reset: logs size, shape and stereo, recreates the swapchain for the new size."
+fn:003362d0,read,,,Gaze-to-layer distance: transforms two points (segment) into layer space and measures against the presentation; asserts the radius is set.
+fn:003365dc,rewritten,"xr-home wm: wm_layer_kind, wm_layer_quality_flags, wm_equirect_mapping",betta 201/209,"Builds a panel's frame layer. Skips it when the panel's alpha is 0 or below. Equirect shapes (12, 13) go out as equirect layers with a mapping chosen by shape and stereo layout (360: 1/3/2, 180: 4/6/5; anything else is a config error); screen shape 14 has its own layer; flat = quad, cylinders = cylinder (portrait flag for 3). A sub-rectangle is set when the shown part is under the full texture. Supersampling and sharpening settings 0/1/2 become layer flags. Every 72 frames it logs how many of them updated the texture."
+fn:003377c0,rewritten,betta xr-home/src/main/cpp/wm: wm_tex_fit,betta 201/209,"Creates a panel surface layer (logs size and shape) and its draw program (colour factor, texture matrix). Texture matrix: mode 0 stretches the picture over its area; mode 1 fits it inside with bars, centred."
+fn:00338368,read,,,Visibility factor must be 0..1; a value outside is logged and ignored (old value kept). Betta's WmFade clamps to 0..1.
+fn:003387d4,read,,,Border (corner) radius in px: negative values are logged and clear the radius; else stored.
+fn:00338838,read,,,Layer radius for the pixel density: asserts the model's radius is set (-1 = unset).
+fn:00338c7c,rewritten,"xr-home wm: wm_uv_in_crop, wm_uv_clamp_crop",betta 201/209,"Ray test on a panel layer for the pointer: ray into panel space, hit gives uv and distance (model-mesh distance when the panel has a model). The hit counts as on content only when uv is in 0..1 and inside the crop rectangle. When the panel is held, uv is clamped onto the crop rectangle and the clamped point is turned back into world space."
+fn:003396d4,read,,,layerOrigin JSON: virtualObject with an anchorName naming a known anchor; unknown names logged.
+fn:00339ad4,read,,,Auto-launches widget components at start.
+fn:00339d1c,read,,,One widget host per component; a second request for the same component is skipped.
+fn:00339f18,read,,,Destroys a widget by id.
+fn:00339fcc,read,,,"Widget intent: uri, launch_at_start, close, force_refresh, refresh_interval_secs."
+fn:0033a220,read,,,Closes a widget by component.
+fn:0033a388,read,,,Force-refreshes a widget by component.
+fn:0033a9e0,read,,,"Old theaterScreen command: reads ""theaterscreen action"" and ""media type"" words, needs a layer name when the media type is 1, checks the layer exists, logs and applies. Word table values not resolved (built at start-up; binary not in this container)."
+fn:0033abac,read,,,"theaterScreen JSON form: keys action, mediaType (both required), layerName (required when mediaType is 1, must name an existing layer), hideOcclusion (optional bool). Same apply call as the old form."
+fn:0033b244,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_fade_step,betta 201/209,"TransitioningFactor step: linear by dt/duration, dt clamped 10..33.3 ms, value clamped 0..1, duration <= 0 snaps."
+fn:0033b60c,read,,,Widget host teardown.
+fn:0033b740,dropped,,,"Widget view-time logging (package, position, duration) for telemetry. Betta sends no telemetry."
+fn:0033c728,read,,,"Widget position names: 0 top, 1 bottom, 2 left, 3 right."
+fn:0033c814,read,,,Animatable base: setting an unsupported float property is logged (no effect).
+fn:0033c90c,read,,,Animatable base: unsupported vector3 set (no-op).
+fn:0033c928,read,,,Animatable base: unsupported vector4 set (no-op).
+fn:0033c944,read,,,Animatable base: unsupported quaternion set (no-op).
+fn:0033c97c,read,,,Animatable base: unsupported vector3 get (no-op).
+fn:0033c998,read,,,Animatable base: unsupported vector4 get (no-op).
+fn:0033c9b4,read,,,Animatable base: unsupported quaternion get (no-op).
+fn:0033d728,read,,,Animation controller: its helper must be set up before use.
+fn:0036543c,read,,,Builds a cached GL program on first use (log).
+fn:003654bc,read,,,Same for a second program kind.
+fn:00365d5c,read,,,Compositor: enables/disables the planar passthrough mask buffer; logs eye buffer size at VR mode entry.
+fn:003662e0,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_frame_begin,betta 201/209,Compositor begin frame: only from Uninitialized or FrameEnded.
+fn:003663f0,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_layers_order,betta 201/209,Compositor end frame: joins the 13 slots in order (back to front) and submits.
+fn:0036689c,rewritten,"xr-home wm: xr-home/src/main/cpp/wm/wm_layers.c wm_retire_poll, wm_retire_push",betta 201/209,"Previous-frame ring (MAX_PREV_FRAMES 2): poll fences without waiting; stop at a busy one unless both slots are taken, then free the oldest anyway; then hold this frame's layer resources and swapchains behind a new fence."
+fn:00366b90,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_frame_begin,betta 201/209,Same begin-frame state check (second path).
+fn:00366c58,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_frame_end,betta 201/209,State must be FrameBegan or FrameEnded here.
+fn:00366c94,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_layers_add,betta 201/209,Adding a layer needs FrameBegan; layer goes into its slot.
+fn:00366ee8,rewritten,betta xr-home/src/main/cpp/wm/wm_layers.c wm_layers_add,betta 201/209,Layer slot assignment by kind (spec 47 slot table).
+fn:00366f40,read,,,Null surface check (second entry).
+fn:00366ff8,read,,,Draw surfaces: count added each frame is bounded by the list size.
+fn:00367688,read,,,Planar passthrough mask framebuffer creation (logs before/after).
+fn:003693a8,read,,,"Creates a render framebuffer, with or without multisample render-to-texture; an incomplete framebuffer is an error."
+fn:00369694,read,,,Framebuffer over colour and depth swapchains.
+fn:0036a81c,read,,,Layer image from a surface definition (must be given).
+fn:0036a9b8,read,,,Layer image accessor.
+fn:0036a9f4,read,,,Layer image accessor.
+fn:0036aa30,read,,,Layer image accessor.
+fn:0036aab0,read,,,Layer image over a swapchain: size and format from the swapchain.
+fn:0036ae60,read,,,Layer image swapchain update.
+fn:0036b590,rewritten,"xr-home wm: wm_rounded_outline, wm_corner_segments",betta 201/209,"Panel layer geometry. Cylinder shapes: a 30-segment strip (31 points per edge) around the arc, y -1..1, texture u along the arc (v along it for portrait). Flat panels with a corner radius in pixels: border type 0 all corners, 1 left pair, 2 right pair, 3 top pair, 4 bottom pair; radius 0 = plain quad. Corner = quarter ellipse r/w by r/h, int(r*0.417) segments (at least 1), fan-triangulated. A radius past the type's limit (a 5-entry table in the binary, not read: needs libshell.so) logs and falls back to a quad; Betta uses the overlap limits instead. Its corner helper: corner 0 bottom-left, 1 bottom-right, 2 top-left, 3 top-right; writes the arc centre then n+1 arc points with matching texture coordinates."
+fn:0036cbbc,read,,,Creates a layer swapchain: needs a texture format and length of at least 1; a failed create is an error.
+fn:0036da20,read,,,"Layout node build: attaches its background, foreground and veil layer views (logs each one by node name) and lays their quads out over the node's bounds."
+fn:0036e2bc,read,,,"Makes a node's hit-test quads once local bounds are known: one from the bounds' corners, one centred on the node's position minus its offset with its half size each way. Building before bounds are computed is an error."
+fn:0036e898,read,,,Moves a node's quads and child views into world space with the node's transform (one matrix-point transform per corner). Same bounds-before-build rule.
+fn:003712c0,read,,,"Draws the shell's own surfaces (MicroUI) in GL: binds program, uniforms, textures and buffers per surface, skips state it already set; optional per-surface logging; every 600 frames logs average draw calls and binds per frame."
+fn:003723d8,read,,,Texture from an apk:///assets/ path; an invalid id is an error.
+fn:0037249c,read,,,Texture data length check.
+fn:003726e0,read,,,Texture loaded from a file buffer; logs a failed load.
+fn:00372aa4,read,,,Panel unit X axis at a texture point (flat: the panel's X; cylinder: the tangent at that angle; screen shape like flat; other shapes are an error).
+fn:00372c88,read,,,Panel unit Y axis at a texture point (flat and cylinder: the panel's Y; portrait cylinder: the tangent).
+fn:00372e64,rewritten,betta xr-home/src/main/cpp/wm: wm_uv_normal,betta 201/209,"Panel normal at a texture point: flat (and screen) the panel's -Z; cylinder the outward radial direction at that angle (portrait uses 1-v); returned normalised in world space. Betta returns the user-side direction (opposite sign), like wm_panel_distance."
+fn:0037310c,read,,,"On-panel view: set vertex colour, marks it changed."
+fn:003731dc,read,,,On-panel view: set the panel (shape and size); unsupported shapes logged.
+fn:003732bc,read,,,On-panel view: set circle scale.
+fn:00373340,read,,,On-panel view: set panel transform.
+fn:003733dc,read,,,On-panel view: set panel-to-world transform.
+fn:003735c8,read,,,Tiny shared helper; nothing to port.
+fn:00373734,read,,,Sets which corners of an on-panel UI quad are rounded (a 4-bit mask) and its radius; rejects bad parameters; marks the quad for rebuild.
+fn:003738b8,rewritten,betta xr-home/src/main/cpp/wm: wm_curved_quad_strips,betta 201/209,"Vertex count of a UI quad on a cylinder panel: its length along the curve in panel pixels, less the corner radius at each rounded end, gives one strip per 13 px less one (at least 0); each rounded end adds its corner segments; 2*strips+4 vertices. Corners that need more length than the quad has are logged (shape, corners, radius) and drawn anyway. Flat panels use the plain quad."
+fn:00373b08,read,,,Shape check for on-panel quads: only the panel shapes it can bend onto; logs an unsupported one.
+fn:00373c54,read,,,"Builds the bent quad's vertices: rounded corners as quarter arcs (90 degrees over the corner segments), the middle in 13 px steps, each point placed on the cylinder. Betta draws its panel content into the panel texture, so it does not bend 3D quads (wm_curved_quad_strips keeps the count rule)."
+fn:00374af0,read,,,Surface pool reset at frame start: clears triangles and the surfaces in use (debug log).
+fn:00374d40,read,,,Records which surface a MicroUI view draws into and its vertex/triangle ranges for the pass (debug log of each range).
+fn:00374f34,read,,,Recomputes the vertex and triangle counts of every surface in use.
+fn:00374fa0,read,,,Sets one surface's vertex and triangle counts (debug log).
+fn:003750e0,read,,,Key lookup for the untextured surface of the current program.
+fn:003751a0,read,,,"Gets an untextured surface, reusing a pooled one or making a new one (debug log says which)."
+fn:00375370,read,,,Key lookup for a one-texture surface of the current program and texture.
+fn:00375430,read,,,"Gets a one-texture surface, pooled or new, same rule."
+fn:00375630,read,,,Key lookup for the debug-draw surface.
+fn:003756c8,read,,,"Gets the debug-draw surface, pooled or new."
+fn:003758b0,read,,,"Per-frame render of the pooled surfaces: before/after hooks; rebuilds geometry when vertex or triangle counts changed, else only updates attributes or positions that changed. Batching detail of the shell's GL UI; Betta Home draws its own panels."
+fn:00376250,read,,,Quad view: set all vertex colours.
+fn:00376464,read,,,Quad view: set one vertex colour.
+fn:00376528,read,,,Quad view: set one vertex position.
+fn:003767fc,read,,,Textured on-panel quad: set texture coordinates.
+fn:003768b0,read,,,Textured on-panel quad without a texture id: logged.
+fn:00376944,read,,,Textured on-panel quad: texture coordinate count must match vertex count.
+fn:00376ad4,read,,,Textured quad: set texture id.
+fn:00376b38,read,,,Textured quad: set vertex texture coordinates.
+fn:00376be4,read,,,Textured quad without a texture id: logged.
+fn:00376db0,read,,,"Triangle on a cylinder panel: strips per 13 px along the curve, as the on-panel quad; flat and cylinder only."
+fn:00376ea0,read,,,Builds that triangle's vertices; same shape rule.
+fn:0037725c,read,,,"UI view creation (numbered, logged)."
+fn:00377340,read,,,Marks view geometry dirty.
+fn:00377374,read,,,Marks view positions dirty.
+fn:003773a4,read,,,Marks view attributes dirty.
+fn:003773d4,read,,,Counts triangles updated in a view.
+fn:00377428,read,,,Counts positions updated in a view.
+fn:00377474,read,,,Counts attributes updated in a view.
+fn:003775a8,read,,,View hover notification.
+fn:003775f8,read,,,View visibility change marks geometry dirty.
+fn:00377784,read,,,Removes a view from a collection.
+fn:003777f8,read,,,Lists a collection's views.
+fn:00377f18,read,,,Adds a view to a collection.
+fn:00377f24,read,,,"UI container render: when any view's geometry is dirty all geometry is rebuilt, else only dirty attributes are updated."
+fn:0037b120,read,,,"Bounds of a panel's anchor layers: union of the rects of its flat attachments (all, or only those tied to one layer id); empty rects skipped; non-flat anchors assert. Betta has no anchor layers yet."
+fn:003c91c4,rewritten,betta xr-home/src/main/cpp/wm: wm_ray_surface_distance,betta 201/209,"Ray distance to a panel's whole surface, edges ignored: flat (and screen) = its plane, hit from either side, forward only; landscape cylinder = the full cylinder; portrait = the same cylinder turned 90 degrees. Distance measured in panel space from the start to the crossing. Other shapes are an error."
+fn:003caa1c,read,,,Scene graph property update with the dirty-subtree rule (a property cannot be dirty only in a subtree).
+fn:003cac64,read,,,"Same rule, another property."
+fn:003caecc,read,,,"Same rule, another property."
+fn:003cb11c,read,,,"Same rule, another property."
+fn:003cc7a0,read,,,Scene graph root accessor (must exist).
+fn:003cc7fc,read,,,"Sets a node's parent: the root has none, a node cannot parent itself."
+fn:003ccdbc,read,,,Node-to-ancestor transform (the ancestor must be found).
+fn:003cd0b8,read,,,Field node accessor (must exist).
+fn:003cd134,read,,,Compares two nodes' tree positions via their ancestors at a level (non-negative levels only).
+fn:003cd3ac,read,,,Component container add: one instance of a component kind per container.
+fn:003cec04,read,,,Layer clipping rect must be <= 1x1 and only on flat or landscape cylinder.
+fn:003cee10,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,Texture clipping may not expand width/height (Betta clamps crop to 0..1).
+fn:003cef28,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,Same clipping guard (second overload).
+fn:003cf060,rewritten,betta xr-home/src/main/cpp/wm/wm_geom.c wm_present,betta 201/209,Same clipping guard (third overload).
 java:systemux:com/oculus/panelapp/appmenu/,read,,,"the stock app menu is the list of one app's open windows from the bar (216 dp wide, height wraps; rows = window name, icon, state); tapping a row restores a backgrounded window or minimises a shown one; Back closes it. Betta has no per-app window list yet: sent to the Betta Home thread (visual)"
 java:systemux:com/oculus/panelapp/appmenu/logging/,dropped,,,click telemetry
 java:systemux:arvr/apps/SystemUX/PanelApps/AppMenu/,read,,,launcher half of the app menu: backgrounded -> maximize the window by panel id; else minimize
