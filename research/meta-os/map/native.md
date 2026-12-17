@@ -59,7 +59,7 @@ replace together with the runtime.
 
 **settingsserver** + **libpreferencesservice.so**. Meta's settings store (the
 `oculuspreferences` command talks to it): `PreferencesService`, SQLite key-value
-stores per user under `/data/oculus/settings/` (`system.db`, user dbs), defaults
+stores under `/data/oculus/preferences/` (`system.db`, `user<N>.db`; the old store was `/data/oculus/settings/`, see specs/interfaces/settings-store-native.md), defaults
 from `persist.ovr.prefs_default.*`, per-key owner, scope and read/write
 permissions (`READ_SETTINGS`/`WRITE_SETTINGS`). Keys seen: `local_account_mode_enabled`,
 `managed_device`, `device_ent_id`, `telemetry_state`. Keep on stock; Lineage needs an
@@ -71,13 +71,14 @@ measurement, an AUI4A advertisement, and a Wi-Fi telemetry thread
 (`persist.ovr.xrs.disable_wifi_tel` turns it off). Keep.
 
 **vr_bootanimation**. Boot animation in VR: plays `/system/etc/startup.wav`
-(`persist.sys.bootanim.play_sound`), draws a splash and a loading animation through
-VrApi, exits on `sys.boot_completed`. Mostly a statically linked image library
+(`persist.sys.bootanim.play_sound`), draws a splash and a loading animation (straight to SurfaceFlinger with GLES, not VrApi, and with mura correction; see specs/interfaces/vr-bootanimation.md),
+exits once `service.bootanim.exit` is set. Mostly a statically linked image library
 (10,024 functions). Replace (we already change boot logos).
 
 **cdxserver** + **libcdxservice.so**. Shared-memory data exchange between
 processes: sessions, categories with sources and sinks, dispatch threads
-(`oculus.internal.cdx.ICdxService`). Undecided: study who uses it first.
+(`oculus.internal.cdx.ICdxService`). Undecided: study who uses it first. (2026-12-16: no Java client among the decompiled apps; the platform
+library's CdxClientManager is never called. Native clients not checked.)
 
 **gpuprofserver** + **libgpuprofilingservice.so**. GPU profiling for developers
 (Snapdragon profiler library, render-stage and draw-call traces, realtime counters,
@@ -104,7 +105,7 @@ Replace with a stub that accepts and drops events.
 Performance and battery logging: collectors for battery, CPU residency, storage,
 thermal, threads, memory and swap, triggered by system events (boot, don/doff,
 power, screen, thermal throttle), config in `/system/etc/perfstream/device.cfg`,
-output to telemetry. `libexternalbattery` reads an external battery pack HAL
+output to telemetry. `libexternalbattery` reads an external battery pack HAL (`vendor.oculus.hardware.battery@1.0::IBattery`, the Molokini pack: isChargerPlugged, getBatteryLevel, getStatus; not the headset's own battery)
 (`vendor.oculus.hardware.battery@1.0`). Replace with a stub.
 
 ## Vendor HALs

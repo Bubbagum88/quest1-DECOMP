@@ -1,0 +1,59 @@
+key,status,betta,pr,note
+java:systemux:com/oculus/panelapp/settings/,elsewhere,,,Settings thread
+java:systemux:com/oculus/panelapp/controllersettings/,elsewhere,,,Settings thread
+java:systemux:com/oculus/panelapp/auiinternalsettings/,elsewhere,,,Settings thread
+java:systemux:com/oculus/common/settings/,elsewhere,,,Settings thread
+java:systemux:com/oculus/panelapp/notifications/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/panelapp/quicksettings/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/vrnotifications/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/vrnotificationslib/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/notifications/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/vrshell/notifications/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/panelapp/caption/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/common/captionutil/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/common/notifications/,elsewhere,,,"Overlay, notifications and quick settings thread"
+java:systemux:com/oculus/common/guardian/,elsewhere,,,Guardian and environments thread
+java:systemux:com/oculus/graphql/,dropped,,,Meta GraphQL models (cloud and account data)
+java:systemux:com/oculus/q4bservice/,dropped,,,Meta GraphQL models (cloud and account data)
+java:systemux:com/oculus/accountcenter/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/auth/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/authapi/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/common/fbaccountsmanager/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/common/fbauth/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/common/ocauth/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/identitymanagement/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/vr_account/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/common/localaccountmode/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/certificatepinning/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/userserver/,dropped,,,Meta account and sign-in
+java:systemux:com/oculus/presence/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/presence/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/follow/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/socialactions/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/socialdialogs/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/socialtablet/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/socialdialogs/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/socialplatform/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/partiescontent/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/partylaunchhelper/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/horizoncontent/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/horizoncontent/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/copresencetutorial/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/copresencenuxcontextuallogger/,dropped,,,social and presence (Meta account services)
+java:systemux:com/oculus/common/funnellogger/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/common/messengervrlogger/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/common/ocpymklogger/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/common/survey/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/profilo/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/qplclient/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/common/quickpromotion/,dropped,,,"analytics, logging and surveys"
+java:systemux:com/oculus/assistant/,dropped,,,voice assistant (Meta service)
+java:systemux:com/oculus/assistantcontextusered/,dropped,,,voice assistant (Meta service)
+java:systemux:com/oculus/panelapp/assistant/,dropped,,,voice assistant (Meta service)
+java:systemux:com/oculus/cloudstoragehelper/,dropped,,,Meta cloud uploads
+java:systemux:com/oculus/mediaupload/,dropped,,,Meta cloud uploads
+java:systemux:com/oculus/panelapp/bugreporter/,dropped,,,Meta cloud uploads
+java:systemux:com/oculus/common/airlink/,dropped,,,"Link (PC) check, dropped with S25"
+java:systemux:com/oculus/panelapp/notificationinspector/,dropped,,,notification inspector needs a Meta login (shell-spec-coverage)
+java:systemux:com/oculus/panelapp/continuingeducation/,dropped,,,"first-time tips (NUX), dropped with S25"
+native:,elsewhere,,,VrShell native layer thread

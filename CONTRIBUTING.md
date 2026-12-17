@@ -65,7 +65,9 @@ system apps 50.0.0.198.257, Android 10).
 - **Names that survive stripping.** Meta's binaries keep assert strings with
   their source paths (for example, `libshell.so` names 286 of its source
   files). [research/shell/port-map/](research/shell/port-map/README.md)
-  sorts VrShell's functions by those paths, one feature at a time.
+  sorts VrShell's functions by those paths, one feature at a time, and
+  [research/shell/rewrite-checklist/](research/shell/rewrite-checklist/README.md)
+  marks every shell class and function as read, rewritten or dropped.
 - **jadx quirks.** Obfuscated names (`a`, `b`, `C0123a`) are jadx's, not
   Meta's; a method jadx could not decompile appears as a comment block with
   bytecode. Resource IDs map to names through `resources/res/values/public.xml`.
@@ -114,6 +116,7 @@ marked "PR" on every pull request; the generated pages are redrawn on
 | `python3 tools/check_specs.py` | Every spec names its firmware and a versionCode (or says `Source: none`) | PR |
 | `python3 tools/check_coverage.py` | coverage.md totals equal their rows | PR |
 | `python3 tools/shell_port_map.py --check` | The shell port map's paths exist and its pages are current | PR |
+| `python3 tools/shell_rewrite_checklist.py --check` | The shell rewrite checklist (every stock shell class and libshell function: read, rewritten or dropped) is current | PR |
 | `python3 tools/rewrite_progress.py --validate` | rewrite.csv names match components.csv; statuses are valid | PR |
 | `python3 tools/tracker.py` | Rebuilds TRACKER.md and tracker/tracker.svg from components.csv | main |
 | `python3 tools/rewrite_progress.py` | Rebuilds REWRITE-PROGRESS.md from components.csv and rewrite.csv | main |
