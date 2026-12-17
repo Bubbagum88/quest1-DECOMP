@@ -41,6 +41,23 @@ not yet traced)
 - Floor: noise-based pattern (Perlin), radii 0.45 / 0.65 / 1.1 / 1.35 m plus an
   extra per-instance term. (read)
 
+## Resolved by the full read (2026-12-17)
+
+See [../guardian-rewrite/](../guardian-rewrite/README.md) for the rows.
+
+- Grid: 256 x 256 cells of 1.6 in, origin cell 128; 5 x 5 soft brush (255
+  within 1 cell, 0 at 2); walls are cells above 32; the outside is flood
+  filled and the rest set to 255; marching squares; rings joined within 1e-4;
+  winding made positive. (read)
+- `meshData`: anchor-local x, y, z of the active ring, flat. `boundaryType`
+  in the status JSON: "Roomscale" or "Stationary". (read)
+- Head trigger distance default 0.5 m (`hmdTriggerDistance`); trigger
+  distances clamped to 1.0 m; outside when d < -0.25 m, far outside when
+  d < -6 m. (read)
+- Box: sides at least 0.9144 m, height 5.0 m. Limits: 128 polygons, 4096
+  points. (read)
+
 ## Still open
 
-- Trigger defaults, smoothing method, `meshData` format, `boundaryType` values.
+- Hand trigger and velocity defaults, fade times, colours, marching level:
+  read-only constants the decompile does not print.
