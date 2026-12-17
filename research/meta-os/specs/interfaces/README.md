@@ -20,7 +20,9 @@ versionCode.
 | [vrdriver-runtime.md](vrdriver-runtime.md) | `com.oculus.systemdriver` (VrDriver) — the VR runtime, compositor host and tracking service |
 | [runtime-client.md](runtime-client.md) | VR runtime client inside each app (`libvrapiimpl.so`): connect sequence, the two shared-memory regions, RPC wire names |
 | [tracking-shm.md](tracking-shm.md) | trackingservice shared memory: the 8 `MemoryType` values, element sizes, access rules |
+| [tracking-shm-layouts.md](tracking-shm-layouts.md) | head and controller regions: seqlock, 32-entry history ring, record and ring offsets |
 | [openxr-foveation-colorspace.md](openxr-foveation-colorspace.md) | `XR_FB_color_space` and the foveation extensions: how the stock runtime does them, what Monado needs |
+| [openxr-swapchain-extensions.md](openxr-swapchain-extensions.md) | `XR_FB_swapchain_update_state` and Android surface swapchains: how the stock client does them, what Monado needs |
 | [panel-apps.md](panel-apps.md) | the standalone panel apps (Vr Home, the 2D-app-window host) |
 | [runtime-ipc.md](runtime-ipc.md) | the VR runtime's rssdk RPC calls (swapchains, Guardian, spaces, focus, perf) and trackingservice's `ITrackingService` |
 | [display-camera-services.md](display-camera-services.md) | the camera mux-mode service and the IPD sensor HAL (with pointers to the SyncBoss / display / camera protocol specs) |
