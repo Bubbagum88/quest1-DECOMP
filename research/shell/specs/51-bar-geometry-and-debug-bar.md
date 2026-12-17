@@ -41,19 +41,22 @@ height, hit-testable.
    **59 dp** wide. Between the pinned and recent groups a divider **2 dp**
    wide with **17 dp** vertical margin and 4 dp start / 6 dp end margin.
    Order inside: permanent pins, user pins, Library tile, divider, recents.
-3. **Debug bar, last (rightmost), only when the debug flag is on.**
-   See section 3.
+3. **Debug bar, on the left end, only when the debug flag is on.**
+   See section 3 (corrected 2026-12-17, spec 60).
 
 The bar's background is one rounded panel spanning from the start of the
 status area to the end of the apps area (not the debug bar).
 
 ## 3. The debug bar
 
-A small attachment at the **right end** of the bar, behind it: it is drawn
-at a lower elevation and shifted 18 dp over the bar's edge, so it looks like
-a tab pulled out of the bar's right side. Width 93 dp (88 dp old layout),
-the bar's height, 8 dp padding, 16 dp end padding, with its own darker
-rounded background. Contents:
+A small attachment at the bar's **left end**, behind it: its right edge is
+anchored to the status area's left edge, then shifted 18 dp right so it
+tucks under the bar, drawn at a lower elevation, so it looks like a tab
+pulled out of the bar's left side. Only its left corners are rounded. Width
+93 dp (88 dp old layout), the bar's height; padding 6 dp and end padding
+21 dp in the IA layout (8 dp and 16 dp in the old one), with its own darker
+rounded background. Contents (corrected 2026-12-17, spec 60: gear top left,
+bug top right, dogfood bottom left, readout bottom right):
 
 - Three round icon buttons, **27 dp**, 16 dp glyphs, in two columns: **(a)**
   internal settings (top left), **(b)** submit bug report (top right),
@@ -62,8 +65,8 @@ rounded background. Contents:
     settings, pin the debug bar, test notifications, file picker).
   - (b) opens the bug-report flow.
   - (c) opens the dogfooding settings.
-- **A two-line readout**, 8 sp, centred, secondary text colour, under the
-  buttons: line one is this process's CPU use as a percentage with one
+- **A two-line readout**, 8 sp, centred, secondary text colour, in the
+  bottom-right cell: line one is this process's CPU use as a percentage with one
   decimal; line two is this process's total proportional memory in MiB.
   It shows the SystemUX process's numbers (the tooltip says so). Updated on
   a timer while the bar is showing: CPU is the process's tick delta over the
@@ -74,7 +77,7 @@ rounded background. Contents:
 ## 4. What Betta takes from this
 
 The order (status first, apps right of it), the sizes, the single rounded
-background and the debug tab at the right edge. Betta's own debug tab shows
+background and the debug tab at the left edge. Betta's own debug tab shows
 the same two readout lines for Betta's own process, plus the three
 buttons mapped to Betta's own Settings, bug-report form and dock
 customisation, and its readout opens a fuller view (Wi-Fi address and adb
