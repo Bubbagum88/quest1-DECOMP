@@ -18,6 +18,7 @@ versionCode.
 | [horizon.md](horizon.md) | `com.oculus.horizon` — account, Platform SDK, auth, gatekeepers, push |
 | [systemux.md](systemux.md) | `com.oculus.systemux` — the panels, the settings service, captions |
 | [vrdriver-runtime.md](vrdriver-runtime.md) | `com.oculus.systemdriver` (VrDriver) — the VR runtime, compositor host and tracking service |
+| [runtime-client.md](runtime-client.md) | VR runtime client inside each app (`libvrapiimpl.so`): connect sequence, the two shared-memory regions, RPC wire names |
 | [panel-apps.md](panel-apps.md) | the standalone panel apps (Vr Home, the 2D-app-window host) |
 | [display-camera-services.md](display-camera-services.md) | the camera mux-mode service and the IPD sensor HAL (with pointers to the SyncBoss / display / camera protocol specs) |
 | [framework-system-services.md](framework-system-services.md) | `oculus-system-services.jar` — the 31 Meta services in system_server, each with its replacement |
