@@ -12,3 +12,10 @@ java:systemux:com/oculus/panelapp/appmenu/logging/,dropped,,,click telemetry
 java:systemux:arvr/apps/SystemUX/PanelApps/AppMenu/,read,,,launcher half of the app menu: backgrounded -> maximize the window by panel id; else minimize
 java:systemux:com/oculus/vrshell/panels/AppMenuProvider.java,read,,,shares a window's icon with the menu as a session-scoped PNG file; n/a in one-process Betta Home
 java:systemux:com/oculus/vrshell/panels/AppMenuProviderUtils.java,read,,,helpers for AppMenuProvider (UUID session id, PNG only)
+java:systemux:com/oculus/panelapp/controlbar/ControlBarPanelApp.java,read,xr-home ControlBar,,"wire: controlBarShow/Hide, overflowMenuShow/Hide, controlBarAction; 4 bar layers (controlbar1-4), 40 px landscape cylinder, bottom corners; overflow menu 256 wide; Betta Home draws its own bar (spec 20) so the wire is n/a"
+java:systemux:com/oculus/panelapp/controlbar/ControlBarViewModel.java,read,xr-home ControlBar,,"back shown only when the app reports a back state; pin and cast buttons follow app-reported state; name hidden when empty; Betta has no pin/cast/overflow yet (visual, Home thread)"
+java:systemux:com/oculus/panelapp/controlbar/ControlBarState.java,read,,,app-reported state JSON (displayName, overflowMenu, pin, castState); n/a in one-process Home
+java:systemux:com/oculus/panelapp/controlbar/Action.java,read,,,action names close/minimize/back/pin/overflow/cast_*; Home calls its own handlers
+java:systemux:com/oculus/panelapp/controlbar/controlbarmenu/,read,,,cast button state (disabled/castable/flyout/casting) and back state; Betta has no casting
+java:systemux:com/oculus/panelapp/controlbar/ControlBarIcon.java,read,,,icon names -> Meta's glyphs; Betta uses its own glyphs
+java:systemux:com/oculus/panelapp/anytimeui/bar/apps/DynamicAppsViewModel.java,rewritten,core RecentOrder.touch / Recents,betta 232,"recents rule (pinned never listed, visible keep place). Not taken: pin cap 5, permanent Explore/Store pins, Messenger/Share defaults (store/account apps); paused-app (Destination UI) entry needs Meta's pause flow"
