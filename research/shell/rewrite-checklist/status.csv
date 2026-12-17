@@ -7,3 +7,8 @@ java:systemux:com/oculus/vrshell/util/LibraryFilterUtil.java,rewritten,feature-l
 java:systemux:com/oculus/vrshell/util/LibrarySortFilterDefaultsUtil.java,read,,,saved default sort/filter per device-config flag; Betta saves the last pick (LibraryFeature prefs)
 java:systemux:com/oculus/panelapp/library/utils/LibrarySearchUtil.java,read,,,explore-search hand-off needs Meta's store search (dropped); local search = LibraryQuery.matchesSearch
 java:systemux:com/oculus/panelapp/library/utils/LibraryInitialOrderUtils.java,dropped,,,first-run recency order for Meta's own apps and placeholder entries
+java:systemux:com/oculus/panelapp/appmenu/,read,,,"the stock app menu is the list of one app's open windows from the bar (216 dp wide, height wraps; rows = window name, icon, state); tapping a row restores a backgrounded window or minimises a shown one; Back closes it. Betta has no per-app window list yet: sent to the Betta Home thread (visual)"
+java:systemux:com/oculus/panelapp/appmenu/logging/,dropped,,,click telemetry
+java:systemux:arvr/apps/SystemUX/PanelApps/AppMenu/,read,,,launcher half of the app menu: backgrounded -> maximize the window by panel id; else minimize
+java:systemux:com/oculus/vrshell/panels/AppMenuProvider.java,read,,,shares a window's icon with the menu as a session-scoped PNG file; n/a in one-process Betta Home
+java:systemux:com/oculus/vrshell/panels/AppMenuProviderUtils.java,read,,,helpers for AppMenuProvider (UUID session id, PNG only)
