@@ -1,0 +1,315 @@
+address	name	size	chunk	strings_referenced
+0010841c	_start	8	part001.c	
+00108424	_start_main	72	part001.c	
+0010846c	main	432	part001.c	/dev/vndbinder | Couldn't set SCHED_FIFO: %d | default | failed to register service | service is terminating
+0010861c	load	204	part001.c	
+001086e8	string<decltype(nullptr)>	152	part001.c	
+00108780	loadModule	156	part001.c	hwcomposer | falling back to gralloc module | gralloc | failed to get hwcomposer or gralloc module
+0010881c	createHalWithAdapter	220	part001.c	
+001088f8	openDeviceWithAdapter	340	part001.c	gralloc | composer | failed to open hwcomposer device: %s
+00108a4c	initWithDevice	148	part001.c	present fence must be reliable
+00108ae0	adaptGrallocModule	156	part001.c	failed to open framebuffer device: %s
+00108b7c	adaptHwc1Device	104	part001.c	hwcomposer 1.0 is not supported
+00108be4	~HwcHalImpl	68	part001.c	
+00108c28	hasCapability	88	part001.c	
+00108c80	dumpDebugInfo	232	part001.c	
+00108d68	registerEventCallback	112	part001.c	
+00108dd8	unregisterEventCallback	104	part001.c	
+00108e40	getMaxVirtualDisplayCount	12	part001.c	
+00108e4c	createVirtualDisplay	100	part001.c	
+00108eb0	destroyVirtualDisplay	12	part001.c	
+00108ebc	createLayer	12	part001.c	
+00108ec8	destroyLayer	88	part001.c	
+00108f20	getActiveConfig	12	part001.c	
+00108f2c	getClientTargetSupport	12	part001.c	
+00108f38	getColorModes	208	part001.c	
+00109008	getDisplayAttribute	12	part001.c	
+00109014	getDisplayConfigs	208	part001.c	
+001090e4	getDisplayName	268	part001.c	
+001091f0	getDisplayType	96	part001.c	
+00109250	getDozeSupport	104	part001.c	
+001092b8	getHdrCapabilities	252	part001.c	
+001093b4	setActiveConfig	12	part001.c	
+001093c0	setColorMode	12	part001.c	
+001093cc	setPowerMode	12	part001.c	
+001093d8	setVsyncEnabled	12	part001.c	
+001093e4	setColorTransform	12	part001.c	
+001093f0	setClientTarget	24	part001.c	
+00109408	setOutputBuffer	64	part001.c	
+00109448	validateDisplay	664	part001.c	
+001096e0	acceptDisplayChanges	12	part001.c	
+001096ec	presentDisplay	280	part001.c	failed to get release fences
+00109804	setLayerCursorPosition	12	part001.c	
+00109810	setLayerBuffer	12	part001.c	
+0010981c	setLayerSurfaceDamage	24	part001.c	
+00109834	setLayerBlendMode	12	part001.c	
+00109840	setLayerColor	16	part001.c	
+00109850	setLayerCompositionType	12	part001.c	
+0010985c	setLayerDataspace	12	part001.c	
+00109868	setLayerDisplayFrame	20	part001.c	
+0010987c	setLayerPlaneAlpha	12	part001.c	
+00109888	setLayerSidebandStream	12	part001.c	
+00109894	setLayerSourceCrop	20	part001.c	
+001098a8	setLayerTransform	12	part001.c	
+001098b4	setLayerVisibleRegion	24	part001.c	
+001098cc	setLayerZOrder	12	part001.c	
+001098d8	setLayerType	12	part001.c	
+001098e4	initCapabilities	240	part001.c	
+001099d4	initDispatch	100	part001.c	failed to get hwcomposer2 function %d
+00109a38	getChangedCompositionTypes	12	part001.c	
+00109a44	destroy	4	part001.c	
+00109a48	~HwcHalImpl	60	part001.c	
+00109a84	~IComposerClient	4	part001.c	
+00109a88	initDispatch	2120	part001.c	failed to get hwcomposer2 function %d
+0010a2d0	FUN_0010a2d0	76	part001.c	
+0010a31c	FUN_0010a31c	180	part001.c	
+0010a3d0	FUN_0010a3d0	76	part001.c	
+0010a41c	FUN_0010a41c	64	part001.c	
+0010a45c	__append	300	part001.c	
+0010a588	__swap_out_circular_buffer	120	part001.c	
+0010a600	hotplugHook	16	part001.c	
+0010a610	refreshHook	16	part001.c	
+0010a620	vsyncHook	16	part001.c	
+0010a630	resize	180	part001.c	hidl_vec can't hold more than 2^32 elements.
+0010a6e4	FUN_0010a6e4	76	part001.c	
+0010a730	FUN_0010a730	76	part001.c	
+0010a77c	FUN_0010a77c	68	part001.c	
+0010a7c0	FUN_0010a7c0	68	part001.c	
+0010a804	resize	44	part001.c	
+0010a830	resize	44	part001.c	
+0010a85c	__append	336	part001.c	
+0010a9ac	__swap_out_circular_buffer	120	part001.c	
+0010aa24	__append	336	part001.c	
+0010ab74	__swap_out_circular_buffer	120	part001.c	
+0010abec	FUN_0010abec	76	part001.c	
+0010ac38	__vallocate	68	part001.c	
+0010ac7c	FUN_0010ac7c	228	part001.c	
+0010ad60	FUN_0010ad60	368	part001.c	
+0010aed0	FUN_0010aed0	504	part001.c	
+0010b0c8	isRemote	8	part001.c	
+0010b0d0	~ComposerImpl	112	part001.c	
+0010b140	~ComposerImpl	120	part001.c	
+0010b1b8	getCapabilities	340	part001.c	
+0010b30c	dumpDebugInfo	176	part001.c	
+0010b3bc	createClient	432	part001.c	
+0010b56c	createClient	184	part001.c	
+0010b624	~ComposerImpl	124	part001.c	
+0010b6a0	~ComposerImpl	132	part001.c	
+0010b724	~IBase	8	part001.c	
+0010b72c	~IBase	40	part001.c	
+0010b754	~IBase	20	part001.c	
+0010b768	~IBase	48	part001.c	
+0010b798	createClient	184	part001.c	
+0010b850	setToExternal	100	part001.c	external vector size exceeds 2^32 elements.
+0010b8b4	FUN_0010b8b4	284	part001.c	
+0010b9d0	FUN_0010b9d0	120	part001.c	
+0010ba48	__throw_bad_function_call	12	part001.c	
+0010ba54	waitForClientDestroyedLocked	320	part001.c	waiting for previous client to be destroyed | previous client was not destroyed
+0010bb94	FUN_0010bb94	112	part001.c	
+0010bc04	create	148	part001.c	
+0010bc98	init	272	part001.c	failed to create composer resources
+0010bda8	~ComposerClientImpl	44	part001.c	
+0010bdd4	~ComposerClientImpl	52	part001.c	
+0010be08	registerCallback	296	part001.c	
+0010bf30	getMaxVirtualDisplayCount	60	part001.c	
+0010bf6c	createVirtualDisplay	184	part001.c	
+0010c024	destroyVirtualDisplay	96	part001.c	
+0010c084	createLayer	188	part001.c	
+0010c140	destroyLayer	112	part001.c	
+0010c1b0	getActiveConfig	132	part001.c	
+0010c234	getClientTargetSupport	60	part001.c	
+0010c270	getColorModes	176	part001.c	
+0010c320	getDisplayAttribute	132	part001.c	
+0010c3a4	getDisplayConfigs	176	part001.c	
+0010c454	getDisplayName	184	part001.c	
+0010c50c	getDisplayType	132	part001.c	
+0010c590	getDozeSupport	132	part001.c	
+0010c614	getHdrCapabilities	184	part001.c	
+0010c6cc	setClientTargetSlotCount	52	part001.c	
+0010c700	setActiveConfig	60	part001.c	
+0010c73c	setColorMode	60	part001.c	
+0010c778	setPowerMode	60	part001.c	
+0010c7b4	setVsyncEnabled	60	part001.c	
+0010c7f0	setInputCommandQueue	104	part001.c	
+0010c858	getOutputCommandQueue	200	part001.c	
+0010c920	executeCommands	260	part001.c	
+0010ca24	createResources	4	part001.c	
+0010ca28	createCommandEngine	72	part001.c	
+0010ca70	~ComposerClientImpl	56	part001.c	
+0010caa8	~ComposerClientImpl	16	part001.c	
+0010cab8	~ComposerClientImpl	272	part001.c	destroying composer client | removed composer client
+0010cbc8	destroyResources	172	part001.c	
+0010cc74	clear	200	part001.c	
+0010cd3c	FUN_0010cd3c	108	part001.c	
+0010cda8	getLayers	116	part001.c	
+0010ce1c	FUN_0010ce1c	208	part001.c	
+0010ceec	FUN_0010ceec	284	part001.c	
+0010d008	FUN_0010d008	84	part001.c	
+0010d05c	FUN_0010d05c	76	part001.c	
+0010d0a8	~__func	4	part001.c	
+0010d0ac	__clone	56	part001.c	
+0010d0e4	__clone	24	part001.c	
+0010d0fc	operator()	8	part001.c	
+0010d104	__call<android::hardware::graphics::composer::V2_1::hal::detail::ComposerClientImpl<android::hardware::graphics::composer::V2_1::IComposerClient,android::hardware::graphics::composer::V2_1::hal::ComposerHal>::destroyResources()::{lambda(unsigned_long,bool,std::vector<unsigned_long,std::allocator<unsigned_long>>)#1}&,unsigned_long,bool,std::vector<unsigned_long,std::allocator<unsigned_long>>const&>	132	part001.c	
+0010d188	operator()	500	part001.c	destroying client resources for display %lu | performing a final presentDisplay
+0010d37c	FUN_0010d37c	100	part001.c	
+0010d3e0	~HalEventCallback	44	part001.c	
+0010d40c	~HalEventCallback	72	part001.c	
+0010d454	onHotplug	256	part001.c	failed to send onHotplug: %s
+0010d554	onRefresh	216	part001.c	failed to send onRefresh: %s
+0010d62c	onVsync	184	part001.c	failed to send onVsync: %s
+0010d6e4	addPhysicalDisplay	184	part001.c	
+0010d79c	removeDisplay	124	part001.c	
+0010d818	FUN_0010d818	524	part001.c	
+0010da24	FUN_0010da24	228	part001.c	
+0010db08	FUN_0010db08	368	part001.c	
+0010dc78	FUN_0010dc78	52	part001.c	
+0010dcac	FUN_0010dcac	180	part001.c	
+0010dd60	FUN_0010dd60	140	part001.c	
+0010ddec	FUN_0010ddec	308	part001.c	
+0010df20	setDisplayMustValidateState	148	part001.c	
+0010dfb4	addVirtualDisplay	180	part001.c	
+0010e068	operator()	112	part001.c	
+0010e0d8	addLayer	268	part001.c	
+0010e1e4	operator()	104	part001.c	
+0010e24c	removeLayer	180	part001.c	
+0010e300	operator()	100	part001.c	
+0010e364	operator()	100	part001.c	
+0010e3c8	operator()	100	part001.c	
+0010e42c	operator()	108	part001.c	
+0010e498	operator()	116	part001.c	
+0010e50c	setDisplayClientTargetCacheSize	200	part001.c	
+0010e5d4	FUN_0010e5d4	44	part001.c	
+0010e600	FUN_0010e600	348	part001.c	
+0010e75c	setMQDescriptor	132	part001.c	
+0010e7e0	FUN_0010e7e0	144	part001.c	
+0010e870	FUN_0010e870	208	part001.c	
+0010e940	FUN_0010e940	200	part001.c	
+0010ea08	FUN_0010ea08	212	part001.c	Grantor offsets need to be aligned
+0010eadc	resize	204	part001.c	hidl_vec can't hold more than 2^32 elements.
+0010eba8	operator=	80	part001.c	
+0010ebf8	copyFrom<android::hardware::hidl_vec<android::hardware::GrantorDescriptor>>	208	part001.c	
+0010ecc8	reset	60	part001.c	
+0010ed04	FUN_0010ed04	72	part001.c	
+0010ed4c	FUN_0010ed4c	248	part001.c	
+0010ee44	reset	60	part001.c	
+0010ee80	FUN_0010ee80	116	part001.c	
+0010eef4	FUN_0010eef4	176	part001.c	
+0010efa4	FUN_0010efa4	104	part001.c	
+0010f00c	execute	296	part001.c	failed to parse command 0x%x, length %u
+0010f134	operator()	116	part001.c	
+0010f1a8	~hidl_vec	100	part001.c	
+0010f20c	readQueue	240	part001.c	failed to read commands from message queue
+0010f2fc	beginCommand	136	part001.c	command 0x%x has invalid command length %u
+0010f384	writeQueue	1084	part001.c	discarding stale data from message queue | The write or read pointer has become misaligned. Reading from the queue is no longer possible. | failed to prepare a new message queue  | failed to write commands to message queue | The write pointer has become misaligned. Writing to the queue is no longer possible.
+0010f7c0	FUN_0010f7c0	364	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible.
+0010f92c	setToExternal	156	part001.c	external vector size exceeds 2^32 elements.
+0010f9c8	FUN_0010f9c8	192	part001.c	
+0010fa88	FUN_0010fa88	196	part001.c	
+0010fb4c	FUN_0010fb4c	268	part001.c	Queue size too large | MessageQueue
+0010fc58	FUN_0010fc58	256	part001.c	Queue size too large
+0010fd58	reset	136	part001.c	
+0010fde0	create	140	part001.c	
+0010fe6c	~ComposerResources	128	part001.c	
+0010feec	~ComposerResources	36	part001.c	
+0010ff10	createDisplayResource	148	part001.c	
+0010ffa4	createLayerResource	72	part001.c	
+0010ffec	FUN_0010ffec	60	part001.c	
+00110028	ComposerHandleCache	88	part001.c	
+00110080	~ComposerDisplayResource	64	part001.c	
+001100c0	~ComposerDisplayResource	36	part001.c	
+001100e4	~ComposerHandleCache	168	part001.c	
+0011018c	freeBuffer	136	part001.c	
+00110214	ComposerLayerResource	104	part001.c	
+0011027c	~ComposerLayerResource	52	part001.c	
+001102b0	~ComposerLayerResource	64	part001.c	
+001102f0	init	336	part001.c	default | failed to get mapper 3.0 service, falling back to mapper 2.0 | failed to get mapper 2.0 service
+00110440	FUN_00110440	100	part001.c	
+001104a4	ComposerCommandEngine	148	part001.c	
+00110538	CommandReaderBase	52	part001.c	
+0011056c	~ComposerCommandEngine	52	part001.c	
+001105a0	~ComposerCommandEngine	84	part001.c	
+001105f4	executeCommand	600	part001.c	
+0011084c	~CommandWriterBase	104	part001.c	
+001108b4	~CommandWriterBase	36	part001.c	
+001108d8	FUN_001108d8	108	part001.c	
+00110944	~CommandReaderBase	72	part001.c	
+0011098c	executeSelectDisplay	88	part001.c	
+001109e4	executeSetColorTransform	200	part001.c	
+00110aac	executeSetClientTarget	372	part001.c	
+00110c20	executeSetOutputBuffer	292	part001.c	
+00110d44	executeValidateDisplay	320	part001.c	
+00110e84	executePresentOrValidateDisplay	512	part001.c	
+00111084	executeAcceptDisplayChanges	88	part001.c	
+001110dc	executePresentDisplay	236	part001.c	
+001111c8	executeSetLayerCursorPosition	124	part001.c	
+00111244	executeSetLayerBuffer	288	part001.c	
+00111364	executeSetLayerSurfaceDamage	164	part001.c	
+00111408	executeSetLayerBlendMode	112	part001.c	
+00111478	executeSetLayerColor	112	part001.c	
+001114e8	executeSetLayerCompositionType	112	part001.c	
+00111558	executeSetLayerDataspace	112	part001.c	
+001115c8	executeSetLayerDisplayFrame	204	part001.c	
+00111694	executeSetLayerPlaneAlpha	112	part001.c	
+00111704	executeSetLayerSidebandStream	220	part001.c	
+001117e0	executeSetLayerSourceCrop	200	part001.c	
+001118a8	executeSetLayerTransform	112	part001.c	
+00111918	executeSetLayerVisibleRegion	164	part001.c	
+001119bc	executeSetLayerZOrder	112	part001.c	
+00111a2c	selectDisplay	120	part001.c	
+00111aa4	endCommand	72	part001.c	
+00111aec	growData	200	part001.c	buffer overflowed; data written %u, growing by %u
+00111bb4	setError	144	part001.c	
+00111c44	readHandle	144	part001.c	invalid handle index %zu
+00111cd4	readFence	192	part001.c	failed to dup fence %d | invalid fence handle with %d fds
+00111d94	readRegion	228	part001.c	
+00111e78	FUN_00111e78	208	part001.c	
+00111f48	__swap_out_circular_buffer	120	part001.c	
+00111fc0	FUN_00111fc0	288	part001.c	
+001120e0	getHandle<(android::hardware::graphics::composer::V2_1::hal::ComposerResources::Cache)0,true>	372	part001.c	invalid cache %d slot %d
+00112254	importBuffer	444	part001.c	
+00112410	__clone	56	part001.c	
+00112448	__clone	24	part001.c	
+00112460	operator()	28	part001.c	
+0011247c	getHandle<(android::hardware::graphics::composer::V2_1::hal::ComposerResources::Cache)1,true>	372	part001.c	invalid cache %d slot %d
+001125f0	setChangedCompositionTypes	324	part001.c	
+00112734	setDisplayRequests	344	part001.c	
+0011288c	mustValidateDisplay	152	part001.c	
+00112924	setPresentOrValidateResult	96	part001.c	
+00112984	setPresentFence	96	part001.c	
+001129e4	setReleaseFences	304	part001.c	
+00112b14	writeFence	120	part001.c	failed to get temporary handle for fence %d
+00112b8c	getTemporaryHandle	136	part001.c	
+00112c14	FUN_00112c14	284	part001.c	
+00112d30	writeHandle	196	part001.c	
+00112df4	FUN_00112df4	256	part001.c	
+00112ef4	FUN_00112ef4	152	part001.c	
+00112f8c	FUN_00112f8c	80	part001.c	
+00112fdc	getHandle<(android::hardware::graphics::composer::V2_1::hal::ComposerResources::Cache)2,true>	416	part001.c	invalid cache %d slot %d
+0011317c	getHandle<(android::hardware::graphics::composer::V2_1::hal::ComposerResources::Cache)3,false>	412	part001.c	invalid cache %d slot %d
+00113318	reset	72	part001.c	
+00113360	FUN_00113360	144	part001.c	
+001133f0	__value_func	104	part001.c	
+00113458	swap	352	part001.c	
+001135b8	__clone	56	part001.c	
+001135f0	__clone	24	part001.c	
+00113608	operator()	8	part001.c	
+00113610	onClientDestroyed	88	part001.c	
+00113668	create	148	part001.c	
+001136fc	~ComposerClientImpl	44	part001.c	
+00113728	~ComposerClientImpl	52	part001.c	
+0011375c	createCommandEngine	92	part001.c	
+001137b8	~ComposerClientImpl	56	part001.c	
+001137f0	~ComposerClientImpl	64	part001.c	
+00113830	executeCommand	24	part001.c	
+00113848	executeSetLayerType	112	part001.c	
+001138b8	__cmptf2	212	part001.c	
+0011398c	__getf2	212	part001.c	
+00113a60	__unordtf2	72	part001.c	
+00113aa8	__floatditf	116	part001.c	
+00113b1c	__multf3	1248	part001.c	
+00113ffc	__subtf3	28	part001.c	
+00114018	__addtf3	1244	part001.c	
+001144f4	__fe_getround	44	part001.c	
+00114520	__fe_raise_inexact	20	part001.c	
+00114540	FUN_00114540	20	part001.c	

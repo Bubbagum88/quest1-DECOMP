@@ -1,0 +1,21 @@
+address	name	size	chunk	strings_referenced
+0010233c	__on_dlclose	12	part001.c	
+00102348	__emutls_unregister_key	4	part001.c	
+00102350	loadCalibration	180	part001.c	
+00102404	findAndOpenCalibration	532	part001.c	/persist/calibration/online/ | /persist/calibration/ | /persist/
+00102618	getCalibrationFd	8	part001.c	
+00102620	writeCalibration	816	part001.c	/persist/calibration/online.tmp/ | XXXXXX | /persist/calibration/online/ | Could not open tmp file:  | Could not set permissions for tmp file | Could not move the temporary calibration file into  | Failed to write calibration file
+00102950	logAndReturnErrno	96	part001.c	CalibrationStore | CalibrationStore: %s: %s
+001029b0	string<decltype(nullptr)>	152	part001.c	
+00102a48	~CalibrationStoreInterface	4	part001.c	
+00102a4c	~CalibrationStore	4	part001.c	
+00102a50	openCalibrationFile	292	part001.c	
+00102b74	operator+	244	part001.c	
+00102c68	Tag	92	part001.c	
+00102cc4	reset	120	part001.c	
+00102d3c	Close	76	part001.c	
+00102d88	operator()	536	part001.c	
+00102fa0	__hash_len_0_to_16	260	part001.c	
+001030a4	__hash_len_17_to_32	184	part001.c	
+0010315c	__hash_len_33_to_64	192	part001.c	
+00103220	FUN_00103220	20	part001.c	

@@ -1,0 +1,11 @@
+address	name	size	chunk	strings_referenced
+00102014	__on_dlclose	12	part001.c	
+00102020	__emutls_unregister_key	4	part001.c	
+00102028	StreamingThreadController	76	part001.c	
+00102074	~StreamingThreadController	172	part001.c	run_.load(std::memory_order_acquire) | VrSensors-Utils | StreamingThreadController %s destroyed while thread is still running
+00102120	start	284	part001.c	run_.exchange(true, std::memory_order_acq_rel) | VrSensors-Utils | Attempted to start already running thread %s | thread constructor failed
+0010223c	streamLoop	172	part001.c	
+001022e8	stop	128	part001.c	!run_.exchange(false, std::memory_order_acq_rel) | VrSensors-Utils | Attempted to stop already stopped thread %s
+00102368	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(OVR::Sensors::StreamingThreadController::*)(),OVR::Sensors::StreamingThreadController*>>	100	part001.c	
+001023cc	reset	60	part001.c	
+00102410	FUN_00102410	20	part001.c	

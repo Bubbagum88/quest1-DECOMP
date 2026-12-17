@@ -43,7 +43,7 @@ APPS = {
 }
 STATUSES = ("unread", "read", "rewritten", "dropped", "elsewhere", "library")
 DONE = ("read", "rewritten", "dropped", "elsewhere", "library")
-FIRST_PARTY = ("com/oculus/", "com/meta/", "com/facebook/oculus/")
+FIRST_PARTY = ("com/oculus/", "com/meta/", "com/facebook/oculus/", "arvr/")
 SRC_RE = re.compile(r'"' + re.escape(SRC_PREFIX) + r'([^"]+)"')
 
 

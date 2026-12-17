@@ -1,0 +1,308 @@
+address	name	size	chunk	strings_referenced
+0010cfdc	FUN_0010cfdc	1	part001.c	
+00111ab4	__on_dlclose	12	part001.c	
+00111ac0	__emutls_unregister_key	4	part001.c	
+00111ac8	~unordered_map	76	part001.c	
+00111b14	TrackingDataInjectionService	332	part001.c	
+00111c60	TrackingDataInjectionService	272	part001.c	
+00111d70	terminate	8	part001.c	
+00111d78	crashCleanup	8	part001.c	
+00111d80	terminate	8	part001.c	
+00111d88	crashCleanup	8	part001.c	
+00111d90	updateRemotePoseField	484	part001.c	TrackingDataInjection | InjectionService: Updating remote %016lx, %s = %s
+00111f74	getInjectionEnabled	56	part001.c	
+00111fac	validatePoseFieldValue	192	part001.c	TrackingDataInjection | Unexpected pose field %d | Unexpected pose field dimension. Expected %zu, actual %zu
+0011206c	parseDeviceId	164	part001.c	TrackingDataInjection | InjectionService: Could not parse deviceId %s
+00112110	applyPoseFieldValue	348	part001.c	TrackingDataInjection | error getting time: %s
+0011226c	operator[]	120	part001.c	!result | TrackingDataInjection | lookup error
+001122e4	vecToString<float>	436	part001.c	
+00112498	updateRemoteSensors	72	part001.c	TrackingDataInjection | InjectionService: Cannot update remote sensors with null tracker host.
+001124e0	updateHeadsetPoseField	348	part001.c	TrackingDataInjection | InjectionService: Updating headset %s = %s
+0011263c	updateHeadsetSensors	564	part001.c	TrackingDataInjection | error getting time: %s | InjectionService: Cannot update remote sensors with null trackerHost.
+00112870	updateRemoteButtons	892	part001.c	TrackingDataInjection | InjectionService: Unknown button state button: %d, state: %d | Injection Service not enabled | Injection service not enabled | InjectionService: Updating remote %016lx %s = %s | Couldn't parse deviceId
+00112bec	operator[]	120	part001.c	!result | TrackingDataInjection | lookup error
+00112c64	updateRemoteButtons	84	part001.c	TrackingDataInjection | InjectionService: Cannot update remote buttons with null tracker host.
+00112cb8	updateRemoteThumbstick	152	part001.c	TrackingDataInjection | InjectionService: Cannot update remote thumbstick with null tracker host.
+00112d50	moveRemoteThumbstick	392	part001.c	TrackingDataInjection | InjectionService: Updating remote %016lx thumbstick to (%.2f, %.2f) | Couldn't parse deviceId
+00112ed8	setTrackingMode	360	part001.c	Invalid tracking mode | TrackingDataInjection | InjectionService: Cannot update tracking mode with null tracker host. | TrackingHost is null
+00113040	reportTrackingModeChanged	412	part001.c	injection_service_tracking_mode_change | tracking_mode | success | TrackingDataInjection | Failed to create telemetry handler | Failed to create telemetry event
+001131dc	asSharedPtr<OSSDK::UnifiedTelemetry::v7::ITelemetryEvent>	112	part001.c	
+0011324c	~sp	24	part001.c	
+00113264	startService	60	part001.c	
+001132a0	operator=	100	part001.c	
+00113304	stopService	20	part001.c	
+00113318	clear	68	part001.c	
+0011335c	~BpInterface	4	part001.c	
+00113360	onAsBinder	8	part001.c	
+00113368	getInterfaceDescriptor	4	part001.c	
+0011336c	queryLocalInterface	156	part001.c	oculus.internal.virtual_input.ITrackingDataInjectionService
+00113408	queryLocalInterface	156	part001.c	oculus.internal.virtual_input.ITrackingDataInjectionService
+001134a4	getInterfaceDescriptor	8	part001.c	
+001134ac	~TrackingDataInjectionService	172	part001.c	
+00113558	~TrackingDataInjectionService	180	part001.c	
+0011360c	~TrackingDataInjectionService	164	part001.c	
+001136b0	~TrackingDataInjectionService	172	part001.c	
+0011375c	~TrackingDataInjectionService	168	part001.c	
+00113804	~TrackingDataInjectionService	176	part001.c	
+001138b4	~TrackingDataInjectionService	172	part001.c	
+00113960	~TrackingDataInjectionService	180	part001.c	
+00113a14	binary_search<4ul,int,unsigned_long>	116	part001.c	
+00113a88	u64	200	part001.c	
+00113b50	binary_search<8ul,int,char_const*>	116	part001.c	
+00113bc4	activateButtonState	136	part001.c	
+00113c4c	deactivateButtonState	148	part001.c	
+00113ce0	find	208	part001.c	
+00113db0	find	208	part001.c	
+00113e80	toShared<OSSDK::UnifiedTelemetry::v7::ITelemetryHandler>	116	part001.c	
+00113ef4	create	96	part001.c	
+00113f54	init	112	part001.c	
+00113fc4	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v7::createTelemetryHandlerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>	172	part001.c	createTelemetryHandler
+00114070	__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>	224	part001.c	android_get_exported_namespace | default | libossdk.oculus.so | OsSdkLoader | libossdk not found
+00114150	destroy	56	part001.c	
+00114188	init	112	part001.c	
+001141f8	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v7::createTelemetryHandlerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryHandler
+001142a4	ITelemetryHandler*)	4	part001.c	
+001142a8	~__shared_ptr_pointer	36	part001.c	
+001142cc	__on_zero_shared	12	part001.c	
+001142d8	__on_zero_shared_weak	4	part001.c	
+001142dc	~__hash_table	76	part001.c	
+00114328	~__hash_table	76	part001.c	
+00114374	__rehash	404	part001.c	
+00114508	__rehash	404	part001.c	
+0011469c	__emplace_unique_key_args<unsigned_long,unsigned_long&,ovrSensorData>	528	part001.c	
+001148ac	rehash	228	part001.c	
+00114990	__rehash	368	part001.c	
+00114b00	~ostringstream	132	part001.c	
+00114b84	~ostringstream	140	part001.c	
+00114c10	~ostringstream	140	part001.c	
+00114c9c	~ostringstream	148	part001.c	
+00114d30	~stringbuf	64	part001.c	
+00114d70	~stringbuf	72	part001.c	
+00114db8	seekoff	244	part001.c	
+00114eac	seekpos	20	part001.c	
+00114ec0	underflow	80	part001.c	
+00114f10	pbackfail	112	part001.c	
+00114f80	overflow	384	part001.c	
+00115100	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00115230	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+001153c0	str	312	part001.c	
+001154f8	__emplace_unique_key_args<unsigned_long,unsigned_long&,OVR::OS::TrackingDataInjection::RemoteInputState>	528	part001.c	
+00115708	rehash	228	part001.c	
+001157ec	__rehash	368	part001.c	
+0011595c	toShared<OSSDK::UnifiedTelemetry::v7::ITelemetryEvent>	116	part001.c	
+001159d0	destroy	56	part001.c	
+00115a08	init	112	part001.c	
+00115a78	__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::UnifiedTelemetry::v7::ITelemetryEvent::rawToPtr(OSSDK::UnifiedTelemetry::v7::ITelemetryEvent*)::__dName,void(long,void*)>::init()::{lambda()#1}&&>>	172	part001.c	destroyTelemetryEvent
+00115b24	ITelemetryEvent*)	4	part001.c	
+00115b28	__on_zero_shared	12	part001.c	
+00115b34	__on_zero_shared_weak	4	part001.c	
+00115b38	_GLOBAL__sub_I_InjectionService.cpp	2060	part001.c	com.oculus.permission.TRACKING_INJECTION
+00116344	__android_log_dev_available	104	part001.c	
+001163ac	__android_log_cache_available	152	part001.c	
+00116444	__android_log_close	220	part001.c	
+00116520	__write_to_log_init	468	part001.c	stderr
+001166f4	___android_log_write	20	part001.c	
+00116708	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+001168e4	snprintf	164	part001.c	
+00116988	___android_log_vprint	124	part001.c	
+00116a04	__android_log_print	188	part001.c	
+00116ac0	__android_log_buf_print	204	part001.c	
+00116b8c	__android_log_assert	104	part001.c	
+00116bf4	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+00116cfc	__android_log_buf_assert	80	part001.c	
+00116d4c	___android_log_bwrite	108	part001.c	
+00116db8	___android_log_stats_bwrite	108	part001.c	
+00116e24	___android_log_security_bwrite	108	part001.c	
+00116e90	___android_log_btwrite	124	part001.c	
+00116f0c	___android_log_bswrite	156	part001.c	
+00116fa8	___android_log_security_bswrite	92	part001.c	
+00117004	FUN_00117004	64	part001.c	
+00117044	android_set_log_transport	200	part001.c	
+0011710c	__write_to_log_null	64	part001.c	
+0011714c	__write_to_log_daemon	748	part001.c	
+00117438	android_get_log_transport	124	part001.c	
+001174b4	check_log_uid_permissions	268	part001.c	
+001175c0	__android_log_config_read	80	part001.c	
+00117610	__android_log_add_transport	204	part001.c	
+001176dc	__android_log_config_read_close	124	part001.c	
+00117758	__android_log_config_write	200	part001.c	
+00117820	__android_log_add_transport	204	part001.c	
+001178ec	__android_log_config_write_close	132	part001.c	
+00117970	__android_log_lock	12	part001.c	
+0011797c	__android_log_trylock	12	part001.c	
+00117988	__android_log_unlock	12	part001.c	
+00117994	stderrAvailable	28	part001.c	
+001179b0	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+00117b2c	stderrClose	76	part001.c	
+00117b78	stderrWrite	480	part001.c	
+00117d58	android_log_shouldPrintLine	104	part001.c	
+00117dc0	android_log_format_new	88	part001.c	
+00117e18	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+00117ed4	android_log_setPrintFormat	224	part001.c	
+00117fb4	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+00118308	android_log_addFilterRule	408	part001.c	
+001184a0	android_log_addFilterString	188	part001.c	
+0011855c	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
+001186cc	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
+00118a08	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+001196dc	utf8_character_length	172	part001.c	
+00119788	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+0011a6fc	convertPrintable	488	part001.c	
+0011a8e4	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+0011a9e8	readSeconds	168	part001.c	
+0011aa90	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
+0011acec	find	128	part001.c	
+0011ad6c	find	92	part001.c	
+0011adc8	find	92	part001.c	
+0011ae24	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
+0011b1c8	EventTagMap	84	part001.c	
+0011b21c	~EventTagMap	148	part001.c	
+0011b2b0	android_closeEventTagMap	44	part001.c	
+0011b2dc	android_lookupEventTag_len	100	part001.c	
+0011b340	__getEventTag	304	part001.c	getEventTag id=%u
+0011b470	android_lookupEventFormat_len	100	part001.c	
+0011b4d4	android_lookupEventTag	96	part001.c	
+0011b534	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
+0011b90c	endOfTag	100	part001.c	_.-@,
+0011b970	~MapString	64	part001.c	
+0011b9b0	MapString	92	part001.c	
+0011ba0c	MapString	112	part001.c	
+0011ba7c	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0011bf1c	clear	84	part001.c	
+0011bf70	__deallocate_node	80	part001.c	
+0011bfc0	clear	84	part001.c	
+0011c014	__deallocate_node	80	part001.c	
+0011c064	clear	84	part001.c	
+0011c0b8	__deallocate_node	60	part001.c	
+0011c0f4	~__hash_table	60	part001.c	
+0011c130	~__hash_table	60	part001.c	
+0011c16c	~__hash_table	60	part001.c	
+0011c1a8	find<unsigned_int>	180	part001.c	
+0011c25c	__emplace_unique_key_args<unsigned_int,std::pair<unsigned_int,std::pair<MapString,MapString>>>	556	part001.c	
+0011c488	__construct_node_hash<std::pair<unsigned_int,std::pair<MapString,MapString>>>	112	part001.c	
+0011c4f8	rehash	228	part001.c	
+0011c5dc	__rehash	368	part001.c	
+0011c74c	find<std::pair<MapString,MapString>>	336	part001.c	
+0011c89c	operator()	536	part001.c	
+0011cab4	__hash_len_0_to_16	260	part001.c	
+0011cbb8	__hash_len_17_to_32	184	part001.c	
+0011cc70	__hash_len_33_to_64	192	part001.c	
+0011cd30	operator==	112	part001.c	
+0011cda0	__emplace_unique_key_args<std::pair<MapString,MapString>,std::pair<std::pair<MapString,MapString>,unsigned_int>>	656	part001.c	
+0011d030	__construct_node_hash<std::pair<std::pair<MapString,MapString>,unsigned_int>>	112	part001.c	
+0011d0a0	rehash	228	part001.c	
+0011d184	__rehash	480	part001.c	
+0011d364	find<MapString>	308	part001.c	
+0011d498	remove	308	part001.c	
+0011d5cc	reset	68	part001.c	
+0011d610	__emplace_unique_key_args<MapString,std::pair<MapString,unsigned_int>>	664	part001.c	
+0011d8a8	rehash	228	part001.c	
+0011d98c	__rehash	440	part001.c	
+0011db44	find<unsigned_int>	180	part001.c	
+0011dbf8	find<std::pair<MapString,MapString>>	336	part001.c	
+0011dd48	find<MapString>	308	part001.c	
+0011de7c	__android_log_is_loggable_len	64	part001.c	
+0011debc	__android_log_level	1040	part001.c	persist.log.tag.
+0011e2cc	__android_log_is_loggable	108	part001.c	
+0011e338	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0011e420	refresh_cache	224	part001.c	
+0011e500	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0011e600	evaluate_persist_ro	24	part001.c	
+0011e618	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0011e70c	evaluate_security	44	part001.c	
+0011e738	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0011e918	refresh_cache_property	88	part001.c	
+0011e970	check_flag	132	part001.c	
+0011e9f4	__android_logger_valid_buffer_size	200	part001.c	
+0011eabc	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0011ed6c	evaluate_property_get_size	56	part001.c	
+0011eda4	property_get_size_from_cache	132	part001.c	
+0011ee28	android_log_id_to_name	36	part001.c	
+0011ee4c	android_name_to_log_id	160	part001.c	radio | tracking | audio
+0011eeec	pmsgAvailable	60	part001.c	/dev/pmsg0
+0011ef28	pmsgVersion	8	part001.c	
+0011ef30	pmsgClose	32	part001.c	
+0011ef50	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0011f370	pmsgClear	96	part001.c	/sys/fs/pstore/pmsg-ramoops-0
+0011f3d0	__android_log_pmsg_file_read	1968	part001.c	0123456789
+0011fb80	get_best_effective_uid	444	part001.c	
+0011fd3c	pmsgAvailable	108	part001.c	/dev/pmsg0
+0011fda8	pmsgOpen	140	part001.c	/dev/pmsg0
+0011fe34	pmsgClose	40	part001.c	
+0011fe5c	pmsgWrite	520	part001.c	
+00120064	__android_log_pmsg_file_write	704	part001.c	
+00120324	logdAvailable	100	part001.c	/dev/socket/logdw
+00120388	logdVersion	60	part001.c	
+001203c4	logdClose	36	part001.c	
+001203e8	logdRead	364	part001.c	
+00120554	logdPoll	156	part001.c	
+001205f0	logdClear	96	part001.c	clear %d
+00120650	logdSetSize	132	part001.c	setLogSize %d %zu
+001206d4	logdGetSize	120	part001.c	getLogSize %d
+0012074c	logdGetReadableSize	120	part001.c	getLogSizeUsed %d
+001207c4	logdGetPrune	16	part001.c	getPruneList
+001207d4	logdSetPrune	204	part001.c	setPruneList 
+001208a0	logdGetStats	256	part001.c	getStatistics |  pid=%u
+001209a0	__send_log_msg	20	part001.c	
+001209b4	send_log_msg	536	part001.c	
+00120bcc	socket_local_client	272	part001.c	/dev/socket/
+00120cdc	check_log_success	68	part001.c	success
+00120d20	logdOpen	992	part001.c	dumpAndClose |  tail=%u |  timeout=%u |  start=%u.%09u |  pid=%u
+00121100	caught_signal	4	part001.c	
+00121104	logdAvailable	108	part001.c	/dev/socket/logdw
+00121170	logdOpen	376	part001.c	/dev/socket/logdw
+001212e8	logdClose	40	part001.c	
+00121310	logdWrite	948	part001.c	liblog
+001216c4	readFromParcel	204	part001.c	
+00121790	writeToParcel	164	part001.c	
+00121834	~Parcelable	4	part001.c	
+00121838	~ButtonState	4	part001.c	
+0012183c	getInterfaceDescriptor	12	part001.c	
+00121848	asInterface	196	part001.c	
+0012190c	operator=	116	part001.c	
+00121980	BpTrackingDataInjectionService	144	part001.c	
+00121a10	operator=	116	part001.c	
+00121a84	~unique_ptr	32	part001.c	
+00121aa4	setDefaultImpl	80	part001.c	
+00121af4	getDefaultImpl	12	part001.c	
+00121b00	ITrackingDataInjectionService	60	part001.c	
+00121b3c	~ITrackingDataInjectionService	8	part001.c	
+00121b44	~ITrackingDataInjectionService	4	part001.c	
+00121b48	~ITrackingDataInjectionService	4	part001.c	
+00121b4c	~ITrackingDataInjectionService	4	part001.c	
+00121b50	~ITrackingDataInjectionService	4	part001.c	
+00121b54	onAsBinder	8	part001.c	
+00121b5c	updateRemotePoseField	8	part001.c	
+00121b64	updateHeadsetPoseField	8	part001.c	
+00121b6c	updateRemoteButtons	8	part001.c	
+00121b74	moveRemoteThumbstick	8	part001.c	
+00121b7c	setTrackingMode	8	part001.c	
+00121b84	BpTrackingDataInjectionService	144	part001.c	
+00121c14	updateRemotePoseField	460	part001.c	
+00121de0	updateHeadsetPoseField	424	part001.c	
+00121f88	updateRemoteButtons	424	part001.c	
+00122130	writeParcelableVector<oculus::internal::virtual_input::ButtonState>	132	part001.c	
+001221b4	moveRemoteThumbstick	460	part001.c	
+00122380	setTrackingMode	396	part001.c	
+0012250c	onTransact	1148	part001.c	
+00122988	readParcelableVector<oculus::internal::virtual_input::ButtonState>	208	part001.c	
+00122a58	onTransact	8	part001.c	
+00122a60	~ITrackingDataInjectionServiceDefault	48	part001.c	
+00122a90	~ITrackingDataInjectionServiceDefault	56	part001.c	
+00122ac8	~ITrackingDataInjectionServiceDefault	60	part001.c	
+00122b04	~ITrackingDataInjectionServiceDefault	68	part001.c	
+00122b48	onAsBinder	8	part001.c	
+00122b50	~BpTrackingDataInjectionService	64	part001.c	
+00122b90	~BpTrackingDataInjectionService	36	part001.c	
+00122bb4	~BpTrackingDataInjectionService	8	part001.c	
+00122bbc	~BpTrackingDataInjectionService	40	part001.c	
+00122be4	~BpTrackingDataInjectionService	16	part001.c	
+00122bf4	~BpTrackingDataInjectionService	48	part001.c	
+00122c24	~__vector_base	112	part001.c	
+00122c94	resize	136	part001.c	
+00122d1c	__append	424	part001.c	
+00122ec4	__split_buffer	116	part001.c	
+00122f38	~__split_buffer	88	part001.c	
+00122f90	_GLOBAL__sub_I_ITrackingDataInjectionService.cpp	100	part001.c	
+00122ff4	__CortexA53843419_17000	8	part001.c	
+00123000	FUN_00123000	20	part001.c	

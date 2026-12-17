@@ -13,6 +13,10 @@ them.
 
 ## VR runtime and hardware
 
+The runtime path end to end (VrDriver's own libraries, trackingservice, Guardian,
+display, perf, with the Lineage/Monado stand-in for each) is in
+[vr-runtime-stack.md](vr-runtime-stack.md).
+
 **vrapiserver** (`/system/bin`). Hosts the `VrApiService` binder service: CPU/GPU
 performance locks for VR apps (`SET_PERF_LEVEL`), thread scheduling priority
 (`SET_THREAD_POLICY`), display brightness, refresh rate (reports changes to

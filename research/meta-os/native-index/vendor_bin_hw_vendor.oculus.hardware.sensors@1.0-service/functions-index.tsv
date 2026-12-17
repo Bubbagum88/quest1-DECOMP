@@ -1,0 +1,1658 @@
+address	name	size	chunk	strings_referenced
+0012f71c	_start	8	part001.c	
+0012f724	_start_main	72	part001.c	
+0012f76c	isRemote	8	part001.c	
+0012f774	~array	68	part001.c	
+0012f7b8	~array	60	part001.c	
+0012f7f4	~table	72	part001.c	
+0012f83c	~table	64	part001.c	
+0012f87c	CameraProvider	956	part001.c	camera | config_path | persist.vendor.ovr.camera.raw_image_mode
+0012fc38	operator[]	148	part001.c	
+0012fccc	value<std::string>	96	part001.c	
+0012fd2c	string<decltype(nullptr)>	152	part001.c	
+0012fdc4	getProperties	336	part001.c	
+0012ff14	FUN_0012ff14	148	part001.c	
+0012ffa8	operator[]	120	part001.c	!result | SensorService | lookup error
+00130020	~hidl_vec	120	part001.c	
+00130098	getCalibrationData	700	part001.c	camera_calibration.json | online_calibration.json | CameraProvider | failed to read online calibration file: %s | DEVICE-SPECIFIC: Failed to read FACTORY calibration file: %s (See https://fburl.com/wiki/factory_calibration_files) | failed to initialize the shared mem
+00130354	operator=	68	part001.c	
+00130398	getStream	224	part001.c	
+00130478	getUtilityFrequency	24	part001.c	
+00130490	setUtilityFrequency	152	part001.c	CameraProvider | Utility frequency frame period updated to %d
+00130528	getChannels	160	part001.c	
+001305c8	toBuffersPerCameraType	256	part001.c	
+001306c8	buffersFromConfig	368	part001.c	
+00130838	setupCameras	1260	part001.c	!state.cameraSet | CameraProvider | %s: Unable to create camera set with requested camera ids | setupCameras
+00130d24	createFromIds	580	part001.c	CameraProvider | %s %s:%s:%d Invalid camera id provided: %u | CameraHalLog:  | vendor/oculus/camera/hal_interface/include/CameraSet.h | createFromIds | Error:   %s %s:%s:%d Invalid camera id provided: %u\n
+00130f68	~shared_ptr	88	part001.c	
+00130fc0	setupStream	664	part001.c	!config.has_value() | CameraProvider | [%s] Overriding gamma compression unit: %d is changed to %d | [%s] Overriding gamma compression value: %.2f is changed to %.2f | compressionUnit != GammaCompressionUnit::None && gammaCompressionParameter <= 0.0 | [%s] Invalid gamma value parameter: %.2f <= 0.0
+00131258	frameTypeToString	112	part001.c	
+001312c8	setupStreamInternal	3064	part001.c	
+00131ec0	handleFrame	512	part001.c	CameraProvider | Frame marked invalid by frame set collator
+001320c0	returnFrameHal	68	part001.c	
+00132104	returnFrameGammaCompressed	92	part001.c	it == cameraStreamMap_.end() | CameraProvider | unable to return gamma compressed frame
+00132160	returnFrameHalInternal	104	part001.c	CameraHal::retErr(halRet) | CameraProvider | Failed to return buffer: halCameraId: %u, bufferId: %u
+001321c8	returnFrameSetHal	144	part001.c	
+00132258	validateFrameSet	144	part001.c	frame.frameType == FrameType::INVALID | CameraProvider | Invalid frames should always be rejected
+001322e8	returnFrameSetGammaCompressed	104	part001.c	
+00132350	updateCameraParams	260	part001.c	!syncbossHandleWrapper_ | CameraProvider | %s: Called when cameras are not enabled | updateCameraParams | syncboss_camera_params(): rc: %d
+00132454	sendBufferCallBack	348	part001.c	CameraProvider | failed to handle frame metadata for cam %d, dropping frame!
+001325b0	setCamFramePeriod	8	part001.c	
+001325b8	setFrameRate	76	part001.c	CameraProvider | MUSTFIX: This device does not support setFrameRate().
+00132604	getRawImageMode	24	part001.c	
+0013261c	getStateForStream	132	part001.c	CameraProvider | Stream not found for frame type: %s
+001326a0	debug	928	part001.c	**********CameraProvider**********\n | Number of Streams: %zu\n | Stream Information:\n | Syncboss refcount is : %zu\n | Number of CameraSets: %zu\n | CameraSet Information:\n |   CameraSet %s Hal Camera IDs:\n | Default |     CameraId: %u\n |     ImageBufferMetadata:\n |       Width: %u\n |       Height: %u\n |       PixelFormat: %u\n |       LayerCount: %u\n |       Usage: %lu\n |       Stride: 
+00132a40	FUN_00132a40	164	part001.c	
+00132ae4	operator()	440	part001.c	pixelFormat != PixelFormat::RAW_10 && pixelFormat != PixelFormat::MONO_8 | CameraProvider | Unsupported pixel format for gamma compression
+00132c9c	FUN_00132c9c	88	part001.c	
+00132cf4	~IControllerManagementClient	4	part001.c	
+00132cf8	as_string	8	part001.c	
+00132d00	type	8	part001.c	
+00132d08	is_number	8	part001.c	
+00132d10	is_array_of_tables	84	part001.c	
+00132d64	is_homogeneous	176	part001.c	
+00132e14	is_homogeneous	140	part001.c	
+00132ea0	destroy	4	part001.c	
+00132ea4	is_homogeneous	240	part001.c	
+00132f94	is_homogeneous	216	part001.c	
+0013306c	~IBase	8	part001.c	
+00133074	~IBase	40	part001.c	
+0013309c	~IBase	20	part001.c	
+001330b0	~IBase	48	part001.c	
+001330e0	terminate	12	part001.c	
+001330ec	terminate	12	part001.c	
+001330f8	FUN_001330f8	76	part001.c	
+00133144	__destroy<std::pair<std::string_const,std::unique_ptr<toml::v2::node,std::default_delete<toml::v2::node>>>>	76	part001.c	
+00133190	FUN_00133190	176	part001.c	
+00133240	FUN_00133240	728	part001.c	
+00133518	FUN_00133518	84	part001.c	
+0013356c	FUN_0013356c	292	part001.c	
+00133690	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+00133828	do_visit<toml::v2::node_const&,toml::v2::impl::make_node<toml::v2::node_const&>(toml::v2::node_const&)::{lambda<typename$T0>($T0&&)#1}>	88	part001.c	
+00133b30	FUN_00133b30	248	part001.c	
+00133c28	FUN_00133c28	100	part001.c	
+00133c8c	FUN_00133c8c	344	part001.c	
+00133de4	~value	72	part001.c	
+00133e2c	~value	80	part001.c	
+00133e7c	type	8	part001.c	
+00133e84	is_homogeneous	40	part001.c	
+00133eac	is_homogeneous	28	part001.c	
+00133ec8	~value	48	part001.c	
+00133ef8	type	8	part001.c	
+00133f00	is_homogeneous	36	part001.c	
+00133f24	is_homogeneous	16	part001.c	
+00133f34	type	8	part001.c	
+00133f3c	is_homogeneous	40	part001.c	
+00133f64	is_homogeneous	28	part001.c	
+00133f80	type	8	part001.c	
+00133f88	is_homogeneous	40	part001.c	
+00133fb0	is_homogeneous	28	part001.c	
+00133fcc	type	8	part001.c	
+00133fd4	is_homogeneous	40	part001.c	
+00133ffc	is_homogeneous	28	part001.c	
+00134018	type	8	part001.c	
+00134020	is_homogeneous	36	part001.c	
+00134044	is_homogeneous	16	part001.c	
+00134054	~node	16	part001.c	
+00134064	type	8	part001.c	
+0013406c	is_homogeneous	40	part001.c	
+00134094	is_homogeneous	28	part001.c	
+001340b0	FUN_001340b0	140	part001.c	
+0013413c	operator()	112	part001.c	
+001341ac	compare	80	part001.c	
+001341fc	operator()	108	part001.c	
+00134268	__assign_from<std::__optional_move_assign_base<std::string,false>>	188	part001.c	
+00134324	binary_search<4ul,vendor::oculus::hardware::sensors::V1_0::implementation::HalCameraId,vendor::oculus::hardware::sensors::V1_0::implementation::HalCameraConfig>	124	part001.c	
+001343a0	operator[]	120	part001.c	!result | SensorService | lookup error
+00134418	binary_search<4ul,vendor::oculus::hardware::sensors::V1_0::implementation::ErsCameraId,vendor::oculus::hardware::sensors::V1_0::implementation::HalCameraId>	116	part001.c	
+0013448c	__throw_bad_cast	12	part001.c	
+00134498	operator*	168	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 147 `begin_ <= current_ && current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 146 `begin_ && end_`
+00134540	operator++	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+001345ec	operator==	140	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 244 `begin_ == rhs.begin_ && end_ == rhs.end_`
+00134678	operator++	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00134724	__emplace_back_slow_path<std::shared_ptr<CameraHal::CameraBase>&>	288	part001.c	
+00134844	__swap_out_circular_buffer	120	part001.c	
+001348bc	~__split_buffer	80	part001.c	
+0013490c	storage_type<unsigned_long>	156	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+001349a8	operator[]	120	part001.c	!result | SensorService | lookup error
+00134a20	binary_search<18ul,vendor::oculus::hardware::sensors::V1_0::FrameType,char_const*>	116	part001.c	
+00134a94	operator[]	120	part001.c	!result | SensorService | lookup error
+00134b0c	binary_search<4ul,vendor::oculus::hardware::sensors::V1_0::implementation::HalCameraId,OVR::OS::StaticVector<vendor::oculus::hardware::sensors::V1_0::implementation::ErsCameraId,4ul>>	116	part001.c	
+00134b80	FUN_00134b80	100	part001.c	
+00134be4	reset	68	part001.c	
+00134c28	operator()	56	part001.c	
+00134c60	~__vector_base	108	part001.c	
+00134ccc	FUN_00134ccc	284	part001.c	
+00134de8	FUN_00134de8	120	part001.c	
+00134e60	~__vector_base	108	part001.c	
+00134ecc	~shared_ptr	88	part001.c	
+00134f24	__value_func	104	part001.c	
+00134f8c	FUN_00134f8c	120	part001.c	
+00135004	~__shared_ptr_emplace	4	part001.c	
+00135008	~__shared_ptr_pointer	36	part001.c	
+0013502c	FUN_0013502c	12	part001.c	
+00135038	~__func	4	part001.c	
+0013503c	FUN_0013503c	56	part001.c	
+00135074	clear	84	part001.c	
+001350c8	FUN_001350c8	268	part001.c	
+001351d4	FUN_001351d4	92	part001.c	
+00135230	FUN_00135230	116	part001.c	
+001352a4	FUN_001352a4	92	part001.c	
+00135300	FUN_00135300	100	part001.c	
+00135364	FUN_00135364	56	part001.c	
+0013539c	__construct_backward<vendor::oculus::hardware::sensors::V1_0::CameraProperties*>	108	part001.c	
+00135408	__destruct_at_end	92	part001.c	
+00135464	operator=	160	part001.c	
+00135504	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::CameraProperties,std::allocator<vendor::oculus::hardware::sensors::V1_0::CameraProperties>>>	272	part001.c	
+00135614	~RawSharedMemoryProviderBase	80	part001.c	
+00135664	~RawArraySharedMemoryProvider	36	part001.c	
+00135688	reset	120	part001.c	
+00135700	Close	76	part001.c	
+0013574c	Tag	92	part001.c	
+001357a8	FUN_001357a8	180	part001.c	
+0013585c	operator=	80	part001.c	
+001358ac	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::FrameType,std::allocator<vendor::oculus::hardware::sensors::V1_0::FrameType>>>	172	part001.c	
+00135958	FUN_00135958	508	part001.c	
+00135b54	rehash	228	part001.c	
+00135c38	__rehash	368	part001.c	
+00135da8	FUN_00135da8	592	part001.c	
+00135ff8	FUN_00135ff8	228	part001.c	
+001360dc	FUN_001360dc	368	part001.c	
+0013624c	FUN_0013624c	8	part001.c	
+00136254	FUN_00136254	612	part001.c	
+001364b8	reset	68	part001.c	
+001364fc	FUN_001364fc	104	part001.c	
+00136564	__clone	56	part001.c	
+0013659c	__clone	24	part001.c	
+001365b4	operator()	100	part001.c	
+00136618	FUN_00136618	180	part001.c	
+001366cc	FUN_001366cc	608	part001.c	
+0013692c	reset	148	part001.c	
+001369c0	FUN_001369c0	64	part001.c	
+00136a00	FUN_00136a00	32	part001.c	
+00136a20	FUN_00136a20	28	part001.c	
+00136a3c	swap	352	part001.c	
+00136b9c	__clone	56	part001.c	
+00136bd4	__clone	24	part001.c	
+00136bec	operator()	68	part001.c	
+00136c30	~__shared_ptr_emplace	48	part001.c	
+00136c60	~__shared_ptr_emplace	56	part001.c	
+00136c98	FUN_00136c98	8	part001.c	
+00136ca0	~__func	16	part001.c	
+00136cb0	~__func	48	part001.c	
+00136ce0	__clone	88	part001.c	
+00136d38	__clone	56	part001.c	
+00136d70	destroy	8	part001.c	
+00136d78	destroy_deallocate	40	part001.c	
+00136da0	operator()	8	part001.c	
+00136da8	~__shared_ptr_emplace	48	part001.c	
+00136dd8	~__shared_ptr_emplace	56	part001.c	
+00136e10	FUN_00136e10	12	part001.c	
+00136e1c	__compressed_pair_elem<std::function<void(vendor::oculus::hardware::sensors::V1_0::FrameSet_const&)>&,unsigned_int_const&,vendor::oculus::hardware::sensors::V1_0::FrameType_const&,0ul,1ul,2ul>	160	part001.c	
+00136ebc	FrameSetDispatcher	408	part001.c	
+00137054	FUN_00137054	772	part001.c	
+00137358	FUN_00137358	228	part001.c	
+0013743c	operator()	536	part001.c	
+00137654	__hash_len_0_to_16	260	part001.c	
+00137758	__hash_len_17_to_32	184	part001.c	
+00137810	__hash_len_33_to_64	192	part001.c	
+001378d0	FUN_001378d0	600	part001.c	
+00137b28	FUN_00137b28	60	part001.c	
+00137b64	FUN_00137b64	68	part001.c	
+00137ba8	~FrameSetDispatcher	140	part001.c	
+00137c34	FUN_00137c34	128	part001.c	
+00137cb4	~FrameSetList	116	part001.c	
+00137d28	~__shared_ptr_emplace	140	part001.c	
+00137db4	~__shared_ptr_emplace	148	part001.c	
+00137e48	FUN_00137e48	132	part001.c	
+00137ecc	~__func	48	part001.c	
+00137efc	~__func	60	part001.c	
+00137f38	__clone	128	part001.c	
+00137fb8	__clone	96	part001.c	
+00138018	destroy	40	part001.c	
+00138040	destroy_deallocate	52	part001.c	
+00138074	operator()	136	part001.c	
+001380fc	~__func	16	part001.c	
+0013810c	~__func	48	part001.c	
+0013813c	__clone	88	part001.c	
+00138194	__clone	64	part001.c	
+001381d4	destroy	8	part001.c	
+001381dc	destroy_deallocate	40	part001.c	
+00138204	operator()	56	part001.c	
+0013823c	~__func	16	part001.c	
+0013824c	~__func	48	part001.c	
+0013827c	__clone	88	part001.c	
+001382d4	__clone	64	part001.c	
+00138314	operator()	68	part001.c	
+00138358	CameraStream	672	part001.c	CameraStream | [%s] creating ICameraStream type.
+001385f8	startStream	116	part001.c	
+0013866c	stopStream	112	part001.c	
+001386dc	debug	740	part001.c	  Stream Frame Type %s\n |     Number of Cameras: %zu\n |     ERS Camera IDs: |     Cameras state : %s\n | Not Running | Running |     Clients:\n | started |       pid: %d, human-readable-identifier: %s, status: %s\n
+001389c0	getHalCameraIds	272	part001.c	
+00138ad0	applyGammaCompression	80	part001.c	!gammaCompressionTransform_ | CameraStream
+00138b20	returnFrameGammaCompressed	80	part001.c	!gammaCompressionTransform_ | CameraStream
+00138b70	getGammaCompressionUnit	36	part001.c	
+00138b94	getMetadata	796	part001.c	
+00138eb0	operator.cast.to.vector	136	part001.c	
+00138f38	~hidl_vec	116	part001.c	
+00138fac	intoHidl	184	part001.c	
+00139064	operator.cast.to.vector	108	part001.c	
+001390d0	~hidl_vec	100	part001.c	
+00139134	prepareStream	1388	part001.c	EvFlagHandle | CameraStream | [%s] Client-MUSTFIX: Client %d: Stream already registered | !ds->isValid() | %s: Client %d: Failed to create data stream | prepareStream | !rs->isValid() | %s: Client %d: Failed to create recycle stream | !recycleConfig.evFlagHandle | %s: Failed to allocate EventFlag handle
+001396a0	StreamContext	152	part001.c	!flag | CameraStream | Failed to allocate EventFlag from handle
+00139738	MQDescriptor	104	part001.c	
+001397a0	~MQDescriptor	72	part001.c	
+001397e8	getConfiguration	964	part001.c	
+00139bac	getExposureGainDynamicRange	224	part001.c	
+00139c8c	streamControl	924	part001.c	CameraStream | [%s] Client-MUSTFIX: Failed to start stream because this stream is not configured to a channel | [%s] Client-MUSTFIX: Failed to stop stream because this stream is not configured to a channel | [%s] Client %d: Unable to disconnect stream | [%s] Client-MUSTFIX: Client %d: Received unknown stream command %d | [%s] Client %d: Invalid stream state | [%s] Client %d: Unable to start stream
+0013a028	startOverridingExposureSettings	424	part001.c	CameraStream | [%s] %s: failed to start overriding exposure settings | startOverridingExposureSettings | [%s] Client-MUSTFIX %s: Trying to start overriding exposure settings with non-existent client | rc != 0 | %s: Unexpected return code from CameraClientManager::startOverridingExposureSettings(): %d
+0013a1d0	stopOverridingExposureSettings	276	part001.c	CameraStream | [%s] %s: failed to stop overriding exposure settings | stopOverridingExposureSettings
+0013a2e4	setExposureGain	1300	part001.c	result != 0 | CameraStream | [%s] syncboss_camera_set_exposure_gain_tag(): rc: %d settings: (see next line)\n%s | [%s] Client-MUSTFIX: Invalid array size: exposure size: %zu, gain size: %zu, expected: %zu | [%s] %s: Ignoring exposure gain settings for non-overriding client | setExposureGain | [%s] %s: Ignored an Out of range ExposureGainSettings request. exposureDuration: %f gain: %f | [%s] syncbo
+0013a7f8	exposureGainToString	440	part001.c	Exposure Durations:  | Gains: 
+0013a9b0	setPhaseOffset	208	part001.c	
+0013aa80	getFrameRate	40	part001.c	
+0013aaa8	setCameraSyncMode	24	part001.c	
+0013aac0	writeSessionOcalData	628	part001.c	online_calibration.json | CameraStream | [%s] Client-MUSTFIX: %s: Not supported for this FrameType | writeSessionOcalData | writeCalibration(): %d: Failed to write online calibration to file %s | [%s] Client-MUSTFIX: %s: No online calibration file associated with this FrameType
+0013ad34	serviceDied	260	part001.c	CameraStream | [%s] Client-MUSTFIX: ICameraStream client died
+0013ae38	serviceDied	8	part001.c	
+0013ae40	running	16	part001.c	
+0013ae50	setTag	244	part001.c	
+0013af44	unSetTag	12	part001.c	
+0013af50	setResolution	48	part001.c	CameraStream | Client-MUSTFIX: %s: Resolution cannot be configured for devices using the v1 syncboss cam HAL API | setResolution
+0013af80	~CameraStream	44	part001.c	
+0013afac	~CameraStream	52	part001.c	
+0013afe0	~CameraStream	48	part001.c	
+0013b010	~CameraStream	60	part001.c	
+0013b04c	~CameraStream	56	part001.c	
+0013b084	~CameraStream	64	part001.c	
+0013b0c4	operator=	144	part001.c	
+0013b154	resize	336	part001.c	hidl_vec can't hold more than 2^32 elements.
+0013b2a4	transform<gsl::details::span_iterator<std::shared_ptr<OVR::Sensors::ImageBuffer>const>,android::hardware::hidl_vec<vendor::oculus::hardware::sensors::V1_0::ImageBufferHandle>::iter<false>,OVR::Sensors::Convert::intoHidl(gsl::span<std::shared_ptr<OVR::Sensors::ImageBuffer>const,18446744073709551615ul>)::{lambda(auto:1_const&)#1}>	232	part001.c	
+0013b38c	operator++	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0013b438	resize	272	part001.c	hidl_vec can't hold more than 2^32 elements.
+0013b548	~hidl_vec	120	part001.c	
+0013b5c0	~StreamContext	92	part001.c	ret != android::OK | CameraStream | Failed to delete EventFlag
+0013b61c	~ostringstream	120	part001.c	
+0013b694	~ostringstream	128	part001.c	
+0013b714	~ostringstream	128	part001.c	
+0013b794	~ostringstream	136	part001.c	
+0013b81c	~stringbuf	60	part001.c	
+0013b858	~stringbuf	68	part001.c	
+0013b89c	seekoff	244	part001.c	
+0013b990	seekpos	20	part001.c	
+0013b9a4	underflow	80	part001.c	
+0013b9f4	pbackfail	112	part001.c	
+0013ba64	overflow	384	part001.c	
+0013bbe4	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+0013bd14	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+0013bea4	str	312	part001.c	
+0013bfdc	~CameraStream	240	part001.c	
+0013c0cc	~shared_ptr	88	part001.c	
+0013c124	~__vector_base	108	part001.c	
+0013c190	~shared_ptr	88	part001.c	
+0013c1e8	FUN_0013c1e8	56	part001.c	
+0013c220	clear	84	part001.c	
+0013c274	operator=	160	part001.c	
+0013c314	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::CameraMetadata,std::allocator<vendor::oculus::hardware::sensors::V1_0::CameraMetadata>>>	268	part001.c	
+0013c420	operator=	144	part001.c	
+0013c4b0	operator=	136	part001.c	
+0013c538	copyFrom<android::hardware::hidl_vec<vendor::oculus::hardware::sensors::V1_0::ImageBufferHandle>>	280	part001.c	
+0013c650	copyFrom<android::hardware::hidl_vec<android::hardware::hidl_handle>>	208	part001.c	
+0013c720	FUN_0013c720	80	part001.c	
+0013c770	__clone	56	part001.c	
+0013c7a8	__clone	24	part001.c	
+0013c7c0	operator()	8	part001.c	
+0013c7c8	__clone	56	part001.c	
+0013c800	__clone	24	part001.c	
+0013c818	operator()	8	part001.c	
+0013c820	FUN_0013c820	56	part001.c	
+0013c858	clear	84	part001.c	
+0013c8ac	FUN_0013c8ac	68	part001.c	
+0013c8f0	FUN_0013c8f0	68	part001.c	
+0013c934	FUN_0013c934	92	part001.c	
+0013c990	FUN_0013c990	56	part001.c	
+0013c9c8	clear	84	part001.c	
+0013ca1c	FUN_0013ca1c	76	part001.c	
+0013ca68	FUN_0013ca68	68	part001.c	
+0013caac	FUN_0013caac	108	part001.c	
+0013cb18	FUN_0013cb18	292	part001.c	
+0013cc3c	operator=	148	part001.c	
+0013ccd0	operator=	140	part001.c	
+0013cd5c	FUN_0013cd5c	100	part001.c	
+0013cdc0	FUN_0013cdc0	56	part001.c	
+0013cdf8	__construct_backward<vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	136	part001.c	
+0013ce80	__destruct_at_end	88	part001.c	
+0013ced8	operator=	144	part001.c	
+0013cf68	operator=	136	part001.c	
+0013cff0	__sort<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getMetadata(std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamMetadata_const&)>)::$_3&,vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	2068	part001.c	
+0013d804	__sort3<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getMetadata(std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamMetadata_const&)>)::$_3&,vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	888	part001.c	
+0013db7c	__sort4<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getMetadata(std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamMetadata_const&)>)::$_3&,vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	624	part001.c	
+0013ddec	__sort5<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getMetadata(std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamMetadata_const&)>)::$_3&,vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	788	part001.c	
+0013e100	__insertion_sort_incomplete<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getMetadata(std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamMetadata_const&)>)::$_3&,vendor::oculus::hardware::sensors::V1_0::CameraMetadata*>	728	part001.c	
+0013e3d8	__clone	56	part001.c	
+0013e410	__clone	24	part001.c	
+0013e428	operator()	204	part001.c	res != Result::SUCCESS | CameraStream | getSensorClientInfo failed
+0013e4f4	~__shared_ptr_emplace	48	part001.c	
+0013e524	~__shared_ptr_emplace	56	part001.c	
+0013e55c	FUN_0013e55c	8	part001.c	
+0013e564	MessageQueue	144	part001.c	
+0013e5f4	initMemory	208	part001.c	
+0013e6c4	operator=	200	part001.c	
+0013e78c	MQDescriptor	212	part001.c	Grantor offsets need to be aligned
+0013e860	resize	204	part001.c	hidl_vec can't hold more than 2^32 elements.
+0013e92c	operator=	80	part001.c	
+0013e97c	copyFrom<android::hardware::hidl_vec<android::hardware::GrantorDescriptor>>	208	part001.c	
+0013ea4c	reset	60	part001.c	
+0013ea88	mapGrantorDescr	248	part001.c	
+0013eb80	~MessageQueue	116	part001.c	
+0013ebf4	unmapGrantorDescr	176	part001.c	
+0013eca4	MessageQueue	264	part001.c	MessageQueue
+0013edac	MQDescriptor	256	part001.c	Queue size too large
+0013eeac	FUN_0013eeac	324	part001.c	
+0013eff0	FUN_0013eff0	120	part001.c	
+0013f068	__sort<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getConfiguration(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamConfiguration_const&)>)::$_5&,vendor::oculus::hardware::sensors::V1_0::CameraConfiguration*>	1252	part001.c	
+0013f54c	__sort3<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getConfiguration(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamConfiguration_const&)>)::$_5&,vendor::oculus::hardware::sensors::V1_0::CameraConfiguration*>	372	part001.c	
+0013f6c0	__sort4<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getConfiguration(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamConfiguration_const&)>)::$_5&,vendor::oculus::hardware::sensors::V1_0::CameraConfiguration*>	288	part001.c	
+0013f7e0	__sort5<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getConfiguration(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamConfiguration_const&)>)::$_5&,vendor::oculus::hardware::sensors::V1_0::CameraConfiguration*>	364	part001.c	
+0013f94c	__insertion_sort_incomplete<vendor::oculus::hardware::sensors::V1_0::implementation::CameraStream::getConfiguration(android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,std::function<void(vendor::oculus::hardware::sensors::V1_0::Result,vendor::oculus::hardware::sensors::V1_0::CameraStreamConfiguration_const&)>)::$_5&,vendor::oculus::hardware::sensors::V1_0::CameraConfiguration*>	512	part001.c	
+0013fb4c	operator=	100	part001.c	
+0013fbb0	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::CameraConfiguration,std::allocator<vendor::oculus::hardware::sensors::V1_0::CameraConfiguration>>>	192	part001.c	
+0013fc70	source_path	16	part001.c	
+0013fc80	getConfig	240	part001.c	
+0013fd70	read_next	304	part001.c	
+0013fea0	peek_eof	16	part001.c	
+0013feb0	error	16	part001.c	
+0013fec0	__call_once_proxy<std::tuple<OVR::Sensors::SyncBoss::getConfig()::$_0&&>>	516	part001.c	/vendor/etc/sensorservice.cfg | SensorService | Could not load config file (%s): %s
+001400c4	do_parse_file	1028	part001.c	File could not be opened for reading | Could not determine file size
+001404c8	open	92	part001.c	
+00140524	parse	272	part001.c	
+00140634	parse<char>	272	part001.c	
+00140744	~ifstream	76	part001.c	
+00140790	filebuf	252	part001.c	
+0014088c	~ifstream	84	part001.c	
+001408e0	~ifstream	88	part001.c	
+00140938	~ifstream	96	part001.c	
+00140998	~filebuf	88	part001.c	
+001409f0	~filebuf	36	part001.c	
+00140a14	imbue	240	part001.c	
+00140b04	setbuf	248	part001.c	
+00140bfc	seekoff	192	part001.c	
+00140cbc	seekpos	112	part001.c	
+00140d2c	sync	496	part001.c	
+00140f1c	underflow	632	part001.c	
+00141194	pbackfail	96	part001.c	
+001411f4	overflow	476	part001.c	
+001413d0	close	120	part001.c	
+00141448	__write_mode	104	part001.c	
+001414b0	open	344	part001.c	
+00141608	~__shared_ptr_emplace	60	part001.c	
+00141644	~__shared_ptr_emplace	68	part001.c	
+00141688	FUN_00141688	20	part001.c	
+0014169c	__append	300	part001.c	
+001417c8	__swap_out_circular_buffer	120	part001.c	
+00141840	utf8_reader<std::basic_string_view<char,std::char_traits<char>>&,std::string>	244	part001.c	
+00141934	~utf8_reader	76	part001.c	
+00141980	parser	696	part001.c	
+00141c38	operator.cast.to.parse_result	192	part001.c	
+00141cf8	~parser	164	part001.c	
+00141d9c	parse_document	924	part001.c	\u007F
+00142138	update_region_ends	276	part001.c	
+0014224c	__assign_from<std::__optional_move_assign_base<toml::v2::noex::parse_error,false>>	292	part001.c	
+00142370	reset	64	part001.c	
+001423b0	consume_leading_whitespace	104	part001.c	
+00142418	consume_line_break	372	part001.c	expected \n, saw ' | \u007F
+0014258c	consume_comment	324	part001.c	
+001426d0	parse_table_header	2960	part001.c	\u007F | cannot redefine existing table ' | ' as  | array-of-tables | table
+00143260	parse_key_value_pair_and_insert	1412	part001.c	 as dotted key-value pair | ' as 
+001437e4	set_error<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	60	part001.c	
+00143820	is_whitespace	124	part001.c	
+0014389c	advance	540	part001.c	
+00143ab8	set_error<std::basic_string_view<char,std::char_traits<char>>>	52	part001.c	
+00143aec	set_error_at<std::basic_string_view<char,std::char_traits<char>>>	232	part001.c	
+00143bd4	error_builder	192	part001.c	
+00143c94	finish	284	part001.c	
+00143db0	concatenate<std::basic_string_view<char,std::char_traits<char>>>	80	part001.c	
+00143e00	start_recording	132	part001.c	
+00143e84	parse_key	1016	part001.c	dotted  | \u007F
+0014427c	stop_recording	212	part001.c	
+00144350	set_error<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	72	part001.c	
+00144398	parse_bare_key_segment	296	part001.c	
+001444c0	parse_string	388	part001.c	
+00144644	set_error_at<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	284	part001.c	
+00144760	FUN_00144760	352	part001.c	
+001448c0	__split_buffer	116	part001.c	
+00144934	~__split_buffer	56	part001.c	
+0014496c	__destruct_at_end	84	part001.c	
+001449c0	parse_literal_string	768	part001.c	
+00144cf8	parse_basic_string	2024	part001.c	\u007F
+00145518	go_back	176	part001.c	
+001455c8	FUN_001455c8	56	part001.c	
+00145600	clear	84	part001.c	
+00145654	~__vector_base	56	part001.c	
+0014568c	FUN_0014568c	184	part001.c	
+00145744	FUN_00145744	284	part001.c	
+00145860	set_error_at<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	352	part001.c	
+001459c0	parse_key_value_pair	652	part001.c	expected '=', saw ' | \u007F
+00145c4c	set_error<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	68	part001.c	
+00145c90	is_value_terminator	208	part001.c	
+00145d60	parse_value	3064	part001.c	value | encountered end-of-file
+00146958	set_error<std::basic_string_view<char,std::char_traits<char>>,unsigned_long,std::basic_string_view<char,std::char_traits<char>>>	60	part001.c	
+00146994	parse_value_known_prefixes	472	part001.c	
+00146b6c	operator()	784	part001.c	
+00146e7c	parse_hex_float	148	part001.c	
+00146f10	parse_integer<16ul>	1408	part001.c	hexadecimal integer | \u007F | ', saw ' | ' is not representable in 64 bits |  characters
+00147490	parse_integer<8ul>	1316	part001.c	octal integer | \u007F | ', saw ' | ' is not representable in 64 bits |  characters
+001479b4	parse_integer<2ul>	1312	part001.c	\u007F | ', saw ' | ' is not representable in 64 bits |  characters
+00147ed4	parse_float	1908	part001.c	\u007F |  characters
+00148648	parse_inf_or_nan	756	part001.c	expected value-terminator, saw ' | ', saw ' | \u007F
+0014893c	parse_integer<10ul>	1212	part001.c	\u007F | ' is not representable in 64 bits |  characters
+00148df8	parse_time	1332	part001.c	expected value-terminator, saw ' | \u007F
+0014932c	parse_date	1148	part001.c	expected 4-digit year, saw ' | expected value-terminator, saw ' | \u007F
+001497a8	parse_date_time	1364	part001.c	expected value-terminator, saw ' | \u007F
+00149cfc	set_error_at<std::basic_string_view<char,std::char_traits<char>>,unsigned_long,std::basic_string_view<char,std::char_traits<char>>>	284	part001.c	
+00149e18	concatenate<unsigned_long>	136	part001.c	
+00149ea0	parse_array	728	part001.c	expected value or closing ']', saw comma | expected comma or closing ']', saw ' | \u007F
+0014a178	parse_inline_table	768	part001.c	\u007F | expected key-value pair, saw closing '}' (dangling comma)
+0014a478	parse_boolean	616	part001.c	false | expected value-terminator, saw ' | ', saw ' | \u007F
+0014a6e0	consume_expected_sequence	200	part001.c	
+0014a7a8	~stringstream	128	part001.c	
+0014a828	~stringstream	136	part001.c	
+0014a8b0	~stringstream	128	part001.c	
+0014a930	~stringstream	136	part001.c	
+0014a9b8	~stringstream	136	part001.c	
+0014aa40	~stringstream	144	part001.c	
+0014aad0	consume_digit_sequence<unsigned_int>	200	part001.c	
+0014ab98	set_error<std::basic_string_view<char,std::char_traits<char>>,unsigned_long>	56	part001.c	
+0014abd0	consume_variable_length_digit_sequence<unsigned_int>	128	part001.c	
+0014ac50	set_error_at<std::basic_string_view<char,std::char_traits<char>>,unsigned_long>	264	part001.c	
+0014ad58	set_error<std::basic_string_view<char,std::char_traits<char>>,unsigned_long,std::basic_string_view<char,std::char_traits<char>>,unsigned_long>	64	part001.c	
+0014ad98	set_error_at<std::basic_string_view<char,std::char_traits<char>>,unsigned_long,std::basic_string_view<char,std::char_traits<char>>,unsigned_long>	312	part001.c	
+0014aed0	set_error<std::basic_string_view<char,std::char_traits<char>>,long>	56	part001.c	
+0014af08	set_error_at<std::basic_string_view<char,std::char_traits<char>>,long>	264	part001.c	
+0014b010	concatenate<long>	152	part001.c	
+0014b0a8	FUN_0014b0a8	196	part001.c	
+0014b16c	set_error_at<std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>,std::basic_string_view<char,std::char_traits<char>>>	332	part001.c	
+0014b2b8	FUN_0014b2b8	200	part001.c	
+0014b380	utf8_byte_stream	132	part001.c	
+0014b404	source_path	8	part001.c	
+0014b40c	read_next	536	part001.c	Encountered invalid utf-8 sequence | Encountered EOF during incomplete utf-8 code point sequence
+0014b624	peek_eof	16	part001.c	
+0014b634	error	8	part001.c	
+0014b63c	~utf8_reader	84	part001.c	
+0014b690	operator()	72	part001.c	
+0014b6d8	__construct<char_const(&)[60],toml::v2::sf::source_position&,std::shared_ptr<std::string_const>&>	156	part001.c	
+0014b774	utf8_reader<std::istream&,std::string>	236	part001.c	
+0014b860	~utf8_reader	76	part001.c	
+0014b8ac	utf8_byte_stream	224	part001.c	
+0014b98c	source_path	8	part001.c	
+0014b994	read_next	668	part001.c	An error occurred while reading from the underlying stream | Encountered invalid utf-8 sequence | Encountered EOF during incomplete utf-8 code point sequence
+0014bc30	peek_eof	60	part001.c	
+0014bc6c	~utf8_reader	84	part001.c	
+0014bcc0	destroy	120	part001.c	
+0014bd38	GammaCompressionTransform	200	part001.c	
+0014be00	applyTransform	584	part001.c	inputSpan.size() != outputSpan.size() | SensorService | Image dimensions differ in raw image mode | vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<vendor::oculus::hardware::sensors::V1_0::ImageWindow, 4>::at(OVR::OS::StaticVector::size_type) [T = vendor::oculus::hardware::sensors::V1_0::ImageWindow, Capacity = 4] | pos <= 
+0014c048	FUN_0014c048	116	part001.c	
+0014c0bc	span<unsigned_char,18446744073709551615ul,void>	108	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+0014c128	storage_type<gsl::details::extent_type<18446744073709551615ul>>	152	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 662 `ExtentType::size() != dynamic_extent`
+0014c1c0	getGammaCompressionPropertyValue	388	part001.c	persist.vendor.camera.gamma_compression.
+0014c344	getGammaCompressionUnitPropertyValue	596	part001.c	persist.vendor.camera.gamma_compression.unit. | !property.empty() | SensorService | Unrecognized gamma compression unit found when parsing sysprop: [%s]. Please specify either 'none', 'cpu' or 'dsp'
+0014c598	GammaCompressionTransformBase	72	part001.c	
+0014c5e0	returnFrame	108	part001.c	frame.frameType == FrameType::INVALID | SensorService | Invalid frames should always be rejected
+0014c64c	returnFrameSet	88	part001.c	
+0014c6a4	updateMetadata	164	part001.c	
+0014c748	getHalCameraId	100	part001.c	static_cast<uint32_t>(halCameraId) >= kMaxHalCameraId | SensorService | Looking up cameraId %d did not yield a supported HalCameraId
+0014c7ac	GammaCompressionTransformDsp	584	part001.c	pixelFormat != OSSDK::Sensors::v2::PixelFormat::RAW_10 | SensorService | Error: Unsupported pixel format. DSP gamma compression only supports RAW10
+0014c9f4	~GammaCompressionTransformDsp	196	part001.c	gammaCompression_ | SensorService | ~GammaCompressionTransformDsp() called while DSP is still running. Call stop() before destroying.
+0014cab8	start	384	part001.c	SensorService | [%s] Started DSP gamma compression with configuration: Curve = %s, gamma value = %.2f. | ptr == 0 | Failed to instantiate DSP Gamma Compression ABI version %d
+0014cc38	registerImageBuffersWithDsp	156	part001.c	
+0014ccd4	toString	440	part001.c	NOT_RECEIVED | GENERIC_SLOT_4 | GENERIC_SLOT_6 | GENERIC_SLOT_1 | HEADSET | CONTROLLER | COLOR | GENERIC_SLOT_2 | GENERIC_SLOT_5 | INVALID | FACE_EYE_COMPOSITE | DEPTH | GENERIC_SLOT_0 | GENERIC_SLOT_3 | GENERIC_SLOT_7 | NUM_FRAME_TYPES
+0014ce8c	stop	236	part001.c	SensorService | [%s] Stopped DSP gamma compression.
+0014cf78	deregisterImageBuffersFromDsp	120	part001.c	
+0014cff0	applyTransform	1240	part001.c	inputBuffer->getMetadata().width != outputImageBuffer->getMetadata().width || inputBuffer->getMetadata().height != outputImageBuffer->getMetadata().height || inputBuffer->getMetadata().stride != outputImageBuffer->getMetadata().stride || inputBuffer->getMetadata().pixelFormat != outputImageBuffer->getMetadata().pixelFormat | SensorService | Image format of preprocessed input does not correspond to
+0014d4c8	operator++	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0014d574	FUN_0014d574	60	part001.c	
+0014d5b0	FUN_0014d5b0	60	part001.c	
+0014d5ec	__on_zero_shared	8	part001.c	
+0014d5f4	toHexString<unsigned_int,unsigned_int>	360	part001.c	
+0014d75c	operator[]	120	part001.c	!result | SensorService | lookup error
+0014d7d4	binary_search<3ul,vendor::oculus::hardware::sensors::V1_0::implementation::GammaCompressionCurve,char_const*>	116	part001.c	
+0014d848	FUN_0014d848	296	part001.c	
+0014d970	FUN_0014d970	116	part001.c	
+0014d9e4	FUN_0014d9e4	512	part001.c	
+0014dbe4	FUN_0014dbe4	296	part001.c	
+0014dd0c	FUN_0014dd0c	116	part001.c	
+0014dd80	u64	200	part001.c	
+0014de48	tryDequeue	240	part001.c	SensorService | Could not dequeue a frame buffer | vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<std::__1::vector<std::__1::shared_ptr<OVR::Sensors::ImageBuffer>, std::__1::allocator<std::__1::shared_ptr<OVR::Sensors::ImageBuffer> > >, 4>::at(OVR::OS::StaticVector::size_type) [T = std::__1::vector<std::__1::shared_ptr<OVR
+0014df38	enqueue	196	part001.c	frame.cameraId >= cameraConfigs_.size() | SensorService
+0014dffc	enqueue	120	part001.c	isTerminated_ | SensorService | Enqueueing an already terminated BlockingQueue
+0014e074	getImageBufferHandles	444	part001.c	(size_t)icam >= cameraConfigs_.size() | SensorService | vendor/oculus/libs/libosutils/include-lite/OSUtils/StaticVector.h | OVR::OS::StaticVector::reference OVR::OS::StaticVector<std::__1::vector<std::__1::shared_ptr<OVR::Sensors::ImageBuffer>, std::__1::allocator<std::__1::shared_ptr<OVR::Sensors::ImageBuffer> > >, 4>::at(OVR::OS::StaticVector::size_type) [T = std::__1::vector<std::__1::shared_pt
+0014e230	getImageBuffers	124	part001.c	(size_t)icam >= cameraConfigs_.size() | SensorService
+0014e2ac	FUN_0014e2ac	140	part001.c	
+0014e338	__swap_out_circular_buffer	120	part001.c	
+0014e3b0	~__split_buffer	80	part001.c	
+0014e400	FUN_0014e400	428	part001.c	
+0014e5ac	push_back	288	part001.c	
+0014e6cc	FUN_0014e6cc	280	part001.c	
+0014e7e4	tryDequeue<long_long,std::ratio<1l,1000l>>	456	part001.c	
+0014e9ac	FUN_0014e9ac	96	part001.c	
+0014ea0c	FUN_0014ea0c	124	part001.c	
+0014ea88	_GLOBAL__sub_I_ImageBufferQueue.cpp	28	part001.c	
+0014eaa4	queueForType	164	part001.c	iter == cameraSetToQueueMap_.end() | SensorService
+0014eb48	FUN_0014eb48	296	part001.c	
+0014ec70	FUN_0014ec70	800	part001.c	HMD IMU | SensorService | syncboss_get_sensor_info(): rc: %d | imu_calibration.json | online_calibration.json | %s: failed to read calibration file: %s
+0014ef90	FUN_0014ef90	52	part001.c	
+0014efc4	FUN_0014efc4	788	part001.c	SensorService | %s SCM: Client %d: Failed to create stream | %s SCM: Failed to obtain event flag for client: %d | %s SCM: Stream already registered for client: %d
+0014f2d8	FUN_0014f2d8	52	part001.c	
+0014f30c	FUN_0014f30c	884	part001.c	SensorService | %s SCM: No stream registered for client: %d | %s SCM: Client: %d: unable to disconnect an active stream | %s SCM: Received unknown stream command: %d from client: %d
+0014f680	FUN_0014f680	212	part001.c	**********Sensor HAL**********\n |   Sensor type: %s\n |   Data rate: %f\n |   Number of active clients: %zu\n
+0014f754	FUN_0014f754	96	part001.c	
+0014f7b4	FUN_0014f7b4	384	part001.c	unknown | SensorService | Failed to enable sensor: %s
+0014f934	FUN_0014f934	888	part001.c	SensorService | error getting time: %s | %s missing samples: %.3fms between captures (expected %.3fms) | HMD IMU | %s samples delayed: %.3fms between sample arrivals (expected %.3fms)
+0014fcac	FUN_0014fcac	8	part001.c	
+0014fcb4	FUN_0014fcb4	8	part001.c	
+0014fcbc	FUN_0014fcbc	256	part001.c	unknown | SensorService | Failed to disable sensor: %s
+0014fdbc	FUN_0014fdbc	8	part001.c	
+0014fdc4	FUN_0014fdc4	8	part001.c	
+0014fdcc	enableSensor	68	part001.c	SensorService | Failed to enable Syncboss IMU: %d
+0014fe10	disableSensor	68	part001.c	SensorService | Failed to disable Syncboss IMU: %d
+0014fe54	FUN_0014fe54	728	part001.c	SensorService | %s SCM: client=%d Failed to write sensor data, dropping data! | The write pointer has become misaligned. Writing to the queue is no longer possible. | %s SCM: client=%d recovered after %u consecutive drops, %u total drops | %s SCM: client=%d Failed to set write notification mask!
+0015012c	~Sensor	104	part001.c	
+00150194	~Sensor	112	part001.c	
+00150204	~Sensor	120	part001.c	
+0015027c	~Sensor	128	part001.c	
+001502fc	~Sensor	116	part001.c	
+00150370	~Sensor	124	part001.c	
+001503ec	binary_search<12ul,vendor::oculus::hardware::sensors::V1_0::implementation::SensorType,char_const*>	116	part001.c	
+00150460	~SensorClientManager	104	part001.c	
+001504c8	~ProducingSensorClientManager	36	part001.c	
+001504ec	FUN_001504ec	108	part001.c	
+00150558	FUN_00150558	104	part001.c	
+001505c0	reset	60	part001.c	
+001505fc	~MessageQueue	116	part001.c	
+00150670	unmapGrantorDescr	176	part001.c	
+00150720	reset	60	part001.c	
+0015075c	~MQDescriptor	72	part001.c	
+001507a4	FUN_001507a4	144	part001.c	
+00150834	FUN_00150834	156	part001.c	
+001508d0	~DeathRecipient	8	part001.c	
+001508d8	~DeathRecipient	40	part001.c	
+00150900	~DeathRecipient	20	part001.c	
+00150914	~DeathRecipient	48	part001.c	
+00150944	FUN_00150944	348	part001.c	SensorService | SensorClientManager - %s: client died: pid=%d
+00150aa0	FUN_00150aa0	192	part001.c	
+00150b60	FUN_00150b60	424	part001.c	
+00150d08	FUN_00150d08	480	part001.c	
+00150ee8	operator=	100	part001.c	
+00150f4c	FUN_00150f4c	144	part001.c	
+00150fdc	initMemory	208	part001.c	
+001510ac	FUN_001510ac	104	part001.c	
+00151114	FUN_00151114	200	part001.c	
+001511dc	FUN_001511dc	212	part001.c	Grantor offsets need to be aligned
+001512b0	mapGrantorDescr	248	part001.c	
+001513a8	FUN_001513a8	340	part001.c	
+001514fc	construct<vendor::oculus::hardware::sensors::V1_0::implementation::SensorClientManager<vendor::oculus::hardware::sensors::V1_0::ImuData,std::monostate>::ClientInfo,android::hardware::hidl_handle_const,android::hardware::EventFlag*&,std::unique_ptr<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::ImuData,(android::hardware::MQFlavor)1>,std::default_delete<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::ImuData,(android::hardware::MQFlavor)1>>>,int&,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,unsigned_int_const&,unsigned_int_const&>	280	part001.c	
+00151614	FUN_00151614	220	part001.c	
+001516f0	FUN_001516f0	120	part001.c	
+00151768	FUN_00151768	152	part001.c	
+00151800	FUN_00151800	80	part001.c	
+00151850	FUN_00151850	392	part001.c	
+001519d8	FUN_001519d8	292	part001.c	ci.state != StreamState::Stopped | SensorService | %s SCM: Expected client to be stopped | ci.stream->availableToRead() > 0 | %s SCM: Failed to clear fmq
+00151afc	FUN_00151afc	84	part001.c	
+00151b50	FUN_00151b50	364	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible.
+00151cbc	FUN_00151cbc	68	part001.c	
+00151d00	FUN_00151d00	192	part001.c	
+00151dc0	FUN_00151dc0	64	part001.c	
+00151e00	FUN_00151e00	32	part001.c	
+00151e20	FUN_00151e20	32	part001.c	
+00151e40	FUN_00151e40	196	part001.c	
+00151f04	FUN_00151f04	296	part001.c	
+0015202c	FUN_0015202c	804	part001.c	HMD Magnetometer | SensorService | syncboss_get_sensor_info(): rc: %d | mag_calibration.json | online_calibration.json | %s: failed to read calibration file: %s
+00152350	FUN_00152350	52	part001.c	
+00152384	FUN_00152384	788	part001.c	SensorService | %s SCM: Client %d: Failed to create stream | %s SCM: Failed to obtain event flag for client: %d | %s SCM: Stream already registered for client: %d
+00152698	FUN_00152698	52	part001.c	
+001526cc	FUN_001526cc	884	part001.c	SensorService | %s SCM: No stream registered for client: %d | %s SCM: Client: %d: unable to disconnect an active stream | %s SCM: Received unknown stream command: %d from client: %d
+00152a40	FUN_00152a40	384	part001.c	unknown | SensorService | Failed to enable sensor: %s
+00152bc0	FUN_00152bc0	872	part001.c	SensorService | error getting time: %s | %s missing samples: %.3fms between captures (expected %.3fms) | HMD Magnetometer | %s samples delayed: %.3fms between sample arrivals (expected %.3fms)
+00152f28	FUN_00152f28	8	part001.c	
+00152f30	FUN_00152f30	8	part001.c	
+00152f38	FUN_00152f38	256	part001.c	unknown | SensorService | Failed to disable sensor: %s
+00153038	FUN_00153038	8	part001.c	
+00153040	FUN_00153040	8	part001.c	
+00153048	enableSensor	68	part001.c	SensorService | Failed to enable Syncboss magnetometer: %d
+0015308c	disableSensor	68	part001.c	SensorService | Failed to disable Syncboss magnetometer: %d
+001530d0	FUN_001530d0	776	part001.c	SensorService | %s SCM: client=%d Failed to write sensor data, dropping data! | The write pointer has become misaligned. Writing to the queue is no longer possible. | %s SCM: client=%d recovered after %u consecutive drops, %u total drops | %s SCM: client=%d Failed to set write notification mask!
+001533d8	~Sensor	104	part001.c	
+00153440	~Sensor	112	part001.c	
+001534b0	~Sensor	120	part001.c	
+00153528	~Sensor	128	part001.c	
+001535a8	~Sensor	116	part001.c	
+0015361c	~Sensor	124	part001.c	
+00153698	~SensorClientManager	104	part001.c	
+00153700	~ProducingSensorClientManager	36	part001.c	
+00153724	FUN_00153724	108	part001.c	
+00153790	FUN_00153790	104	part001.c	
+001537f8	reset	60	part001.c	
+00153834	~MessageQueue	116	part001.c	
+001538a8	unmapGrantorDescr	176	part001.c	
+00153958	reset	60	part001.c	
+00153994	~MQDescriptor	72	part001.c	
+001539dc	FUN_001539dc	144	part001.c	
+00153a6c	FUN_00153a6c	156	part001.c	
+00153b08	FUN_00153b08	348	part001.c	SensorService | SensorClientManager - %s: client died: pid=%d
+00153c64	FUN_00153c64	192	part001.c	
+00153d24	FUN_00153d24	424	part001.c	
+00153ecc	FUN_00153ecc	480	part001.c	
+001540ac	FUN_001540ac	144	part001.c	
+0015413c	initMemory	208	part001.c	
+0015420c	mapGrantorDescr	248	part001.c	
+00154304	FUN_00154304	340	part001.c	
+00154458	construct<vendor::oculus::hardware::sensors::V1_0::implementation::SensorClientManager<vendor::oculus::hardware::sensors::V1_0::MagData,std::monostate>::ClientInfo,android::hardware::hidl_handle_const,android::hardware::EventFlag*&,std::unique_ptr<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::MagData,(android::hardware::MQFlavor)1>,std::default_delete<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::MagData,(android::hardware::MQFlavor)1>>>,int&,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,unsigned_int_const&,unsigned_int_const&>	280	part001.c	
+00154570	FUN_00154570	152	part001.c	
+00154608	FUN_00154608	80	part001.c	
+00154658	FUN_00154658	392	part001.c	
+001547e0	FUN_001547e0	304	part001.c	ci.state != StreamState::Stopped | SensorService | %s SCM: Expected client to be stopped | ci.stream->availableToRead() > 0 | %s SCM: Failed to clear fmq
+00154910	FUN_00154910	84	part001.c	
+00154964	FUN_00154964	408	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible.
+00154afc	FUN_00154afc	80	part001.c	
+00154b4c	FUN_00154b4c	212	part001.c	
+00154c20	FUN_00154c20	216	part001.c	
+00154cf8	MontereyHostTimeSource	144	part001.c	/sys/bus/spi/devices/spi12.0/control/te_timestamp | frameBufferFd_ < 0 | SensorService | Failed to open TE event node: %s
+00154d88	getLatestTimestamp	188	part001.c	SensorService | Failed to read TE event: %s
+00154e44	~MontereyHostTimeSource	24	part001.c	
+00154e5c	~MontereyHostTimeSource	56	part001.c	
+00154e94	getCaptureTimestampNs	108	part001.c	SensorService | Syncboss type %u has no timestamp.
+00154f00	Session	412	part001.c	SensorService | SyncbossEventHandler: starting all streams | Failed to enable Syncboss VSYNC signal: %d | SBEventHandler | thread constructor failed
+0015509c	producerThreadFunc	2576	part001.c	SensorService | SyncbossEventHandler::producerThreadFunc() start | error getting time: %s | Unknown packet type (%u) received | unknown | Data for sensor type %s dropped because of failure to update clock drift from vsync. %u drops in the last %llds. | Failed to update clock drift from vsync | SyncbossEventHandler::producerThreadFunc() exit | SBEventHandler | HMD_DOUBLETAP | HMD_MAG | HMD_IMU | HM
+00155aac	~Session	148	part001.c	SensorService | SyncbossEventHandler: stopping all streams | Failed to disable Syncboss VSYNC signal: %d
+00155b40	SyncbossEventHandler	208	part001.c	SensorService | Syncboss hal version: %s
+00155c10	getSession	184	part001.c	
+00155cc8	enableSensor	912	part001.c	!sensorTypeName | SensorService | Unknown sensor type: %d | Sensor type: %s already enabled | Attempting to enable unknown sensor type: %d | Failed to enable %s | Enabling sensor %s with noop callback | !enableCallback | Expected valid enable callback for %s
+00156058	install	216	part001.c	SensorService | cannot register nullptr as callback | sensor >= SENSOR_TYPE_COUNT | unrecognized sensor type %d
+00156130	clear	184	part001.c	sensor >= SENSOR_TYPE_COUNT | SensorService | unrecognized sensor type %d
+001561e8	disableSensor	572	part001.c	!sensorTypeName | SensorService | Unknown sensor type: %d | Sensor: %s: Not enabled | Failed to disable %s | !disableCallback | Expected valid disable callback for %s | Attempting to disable unknown sensor type: %d
+00156424	TimeAnalyzer	284	part001.c	_fatal | _total
+00156540	~TimeAnalyzer	84	part001.c	
+00156594	__cxx_global_array_dtor	64	part001.c	
+001565d4	~ExecutionTimeProfiler	264	part001.c	SensorService | error getting time: %s
+001566dc	get	136	part001.c	%s: %s\n | SensorService | GSL Postcondition failure at external/Microsoft-GSL/include/gsl/pointers: 96 `ptr_ != nullptr`
+00156764	FUN_00156764	144	part001.c	
+001567f4	deliver	140	part001.c	sensor >= SENSOR_TYPE_COUNT | SensorService | unrecognized sensor type %d
+00156880	FUN_00156880	288	part001.c	
+001569a0	~__shared_ptr_emplace	48	part001.c	
+001569d0	~__shared_ptr_emplace	56	part001.c	
+00156a08	FUN_00156a08	8	part001.c	
+00156a10	FUN_00156a10	116	part001.c	
+00156a84	__thread_execute<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(*)(std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler::Session::WorkerState>,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler::CallbackSet>,std::shared_ptr<OVR::Sensors::VsyncClock>),std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler::Session::WorkerState>,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler::CallbackSet>,std::shared_ptr<OVR::Sensors::VsyncClock>,2ul,3ul,4ul>	288	part001.c	
+00156ba4	reset	88	part001.c	
+00156bfc	reset	60	part001.c	
+00156c38	__compressed_pair<std::allocator<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler::CallbackSet>,true>	128	part001.c	syncboss_event_handler_func
+00156cb8	~__shared_ptr_emplace	128	part001.c	
+00156d38	~__shared_ptr_emplace	136	part001.c	
+00156dc0	FUN_00156dc0	112	part001.c	
+00156e30	__compressed_pair_elem<char_const(&)[30],0ul>	108	part001.c	
+00156e9c	getOrEmplace<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler&>	388	part001.c	
+00157020	not_null<void>	140	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 83 `ptr_ != nullptr`
+001570ac	FUN_001570ac	88	part001.c	
+00157104	~__shared_ptr_emplace	48	part001.c	
+00157134	~__shared_ptr_emplace	56	part001.c	
+0015716c	FUN_0015716c	8	part001.c	
+00157174	__clone	36	part001.c	
+00157198	__clone	16	part001.c	
+001571a8	~vector	24	part001.c	
+001571c0	SyncbossHandleWrapper	560	part001.c	(timeout) | (HAL/FW version mismatch) | (unknown reason) | ret != 0 | SensorService | syncboss_init(): rc: %d: %s | SyncbossHandleWrapper: Initialized syncboss | refCount_ > 0 | SyncbossHandleWrapper with onInit/onDeinit must created before any others
+001573f0	xlogPrinter	32	part001.c	
+00157410	~SyncbossHandleWrapper	452	part001.c	SensorService | SyncbossHandleWrapper: De-initialized syncboss | refCount_ == 0 | Trying to suspend a already de-init syncboss handle!
+001575d4	FUN_001575d4	92	part001.c	
+00157630	FUN_00157630	124	part001.c	
+001576ac	~SyncbossHandleWrapper	36	part001.c	
+001576d0	get	12	part001.c	
+001576dc	getCount	12	part001.c	
+001576e8	_GLOBAL__sub_I_SyncbossHandleWrapper.cpp	84	part001.c	
+0015773c	ThreadMetrics	68	part001.c	
+00157780	dump	444	part001.c	\nThreadMetrics\n | _execution_time |   %s: %lu\n | _num_time_exceed
+0015793c	checkTimeAnalyzer	556	part001.c	SensorService | Thread %s took longer than expected time of %lfms / %lfms
+00157b68	~array	56	part001.c	
+00157ba0	getAndroidSensorFactory	52	part001.c	
+00157bd4	~__func	16	part001.c	
+00157be4	~__func	48	part001.c	
+00157c14	__clone	88	part001.c	
+00157c6c	__clone	56	part001.c	
+00157ca4	operator()	328	part001.c	SensorService | Unknown sensor handle: %d
+00157dec	DoubleTapSensor	300	part001.c	SensorService | Construct double tap sensor and enable HMD_DOUBLETAP
+00157f18	eventCallback	180	part001.c	
+00157fcc	~DoubleTapSensor	200	part001.c	SensorService | Destruct double tap sensor and disable HMD_DOUBLETAP
+00158094	~DoubleTapSensor	36	part001.c	
+001580b8	_GLOBAL__sub_I_AndroidSensorFactory.cpp	160	part001.c	Syncboss Double Tap Virtual Sensor | Oculus VR | oculus.sensor.doubletap
+00158158	~unordered_map	4	part001.c	
+0015815c	streamStateChanges	96	part001.c	
+001581bc	streamImu	100	part001.c	
+00158220	streamInput	100	part001.c	
+00158284	streamCurl	100	part001.c	
+001582e8	streamPrecisionPad	100	part001.c	
+0015834c	streamMultiTouch	100	part001.c	
+001583b0	streamStylus	100	part001.c	
+00158414	streamWirelessDeviceStats	100	part001.c	
+00158478	streamPose	100	part001.c	
+001584dc	streamInputADC	100	part001.c	
+00158540	streamCollisionEvent	100	part001.c	
+001585a4	ManagementSession	392	part001.c	SensorService | ControllerProvider: acquiring ManagementSession
+0015872c	pause	416	part001.c	!sblock | SensorService | Failed to pause StreamingSession within %llds | Failed to leave streaming mode; syncboss_input_stop returned %s
+001588cc	~ManagementSession	232	part001.c	SensorService | ControllerProvider: releasing ManagementSession
+001589b4	releaseManualConnect	140	part001.c	
+00158a40	resume	428	part001.c	CtrlStChanger | thread constructor failed
+00158bec	StreamingSession	468	part001.c	SensorService | ControllerProvider: acquiring StreamingSession
+00158dc0	~StreamingSession	276	part001.c	SensorService | ControllerProvider: releasing StreamingSession
+00158ed4	stateWorkerFunc	2016	part001.c	SensorService | stateChangeNotifierFunc(): Error while waiting for syncboss state change notifications. ret : %d | %s%016lx | /data/vendor/misc/sensors/controllercal/ | Failed to get calibration for device with id: %016lx; err: %d | Failed to write calibration to cache file %s | stateChangeNotifierFunc(): Reporting controller info. Change token: %d, paired=%zu connected=%zu | Controller::stateWork
+001596b4	onStreamPacket	524	part001.c	Controller::streamWorkerFunc | SensorService | Bad StreamingSession::WorkItem::Type: %d
+001598c0	configureAndStartInput	132	part001.c	SensorService | Failed to set wireless streaming stats interval. Err: %d | Failed to enter streaming mode; syncboss_input_start returned %s
+00159944	enqueue	120	part001.c	isTerminated_ | SensorService | Enqueueing an already terminated BlockingQueue
+001599bc	routeStreamData	812	part001.c	SensorService | Unknown controller stream data type: %d
+00159ce8	reserve	220	part001.c	
+00159dc4	preparePairedControllerInfo	1508	part001.c	SensorService | Syncboss input %016lx hardware type %d, subtype %d, revision %s | Syncboss hw type for device %016lx unknown, but using cached value %d | Syncboss hw_subtype %d is not known for hw_type %d, ignoring device %016lx | hwDevice.connected && 0 == std::strlen(hwDevice.props.expected_fw_ver_str) |  Fragmented controller info for %016lx; expected fw version empty |  Fragmented controller i
+0015a3a8	invoke<OVR::Sensors::PairedControllerInfo>	176	part001.c	SensorService | callback not set before streaming enabled!
+0015a458	dump	320	part001.c	%sController Info:\n | %s%s, enabled: %zu\n
+0015a598	ControllerProviderImpl	368	part001.c	controller_stream_worker_func | controller_state_worker_func | SensorService | ControllerProvider()
+0015a708	~ControllerProviderImpl	224	part001.c	
+0015a7e8	validate	88	part001.c	hasStreaming && hasNoSignal | SensorService | streaming session alive without dtor signal
+0015a840	awaitDestructionSignal	144	part001.c	std::future_status::ready != waitResult | SensorService | Failed to shutdown input stack within %llds
+0015a8d0	~ControllerProviderImpl	8	part001.c	
+0015a8d8	~ControllerProviderImpl	36	part001.c	
+0015a8fc	~ControllerProviderImpl	40	part001.c	
+0015a924	exists	144	part001.c	
+0015a9b4	prepareDestructionSignal	172	part001.c	sessionDestruction_.valid() | SensorService
+0015aa60	getManagementSession	248	part001.c	
+0015ab58	tryGet	100	part001.c	
+0015abbc	tryEmplace<std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderImpl::StreamingSession>&,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler>&,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCaches>&,OVR::Sensors::SyncBoss::ControllerProviderImpl::SharedCounter&>	384	part001.c	
+0015ad3c	getStreamingSession	700	part001.c	
+0015aff8	getPairedControllers	744	part001.c	SensorService | Found paired controllers: %d | Unexpected number of omitted devices in getPairedControllers() | numDevices %d numOmitted %lu numUnknownHW %d
+0015b2e0	getPairedControllersWithRetry	380	part001.c	Error getting list of paired devices from syncboss: ret: %d | SensorService | Error getting list of paired devices from syncboss, buffer too small.
+0015b45c	loge	184	part001.c	SensorService
+0015b514	extra	176	part001.c	
+0015b5c4	~LoggingHelper	336	part001.c	oculus_mobile_aloge | aloge_msg | aloge_extra | prog_name | log_tag | %s; %s; %s | %s; %s
+0015b714	setWirelessFreqBlocklist	284	part001.c	Failed to set wireless frequency blocklist, error code: %d
+0015b830	getWirelessFreqBlocklist	284	part001.c	Failed to get wireless frequency blocklist, error code: %d
+0015b94c	clearWirelessFreqBlocklist	264	part001.c	Failed to clear wireless frequency blocklist, error code: %d
+0015ba54	getHostInfo	116	part001.c	Secure device pairing not supported.
+0015bac8	allowDevice	136	part001.c	Secure device pairing not supported | device id: %016lx
+0015bb50	local	176	part001.c	
+0015bc00	getManagementClient	188	part001.c	
+0015bcbc	make_unique<OVR::Sensors::SyncBoss::ControllerProviderImpl::ManagementClient,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderImpl::ManagementSession>,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCaches>&,std::shared_ptr<TelemetryHandler>&>	392	part001.c	
+0015be44	getAdvertisingControllers	200	part001.c	Error getting list of advertised devices from syncboss: ret: %d
+0015bf0c	getAdvertisingControllers	532	part001.c	SensorService | Syncboss hw_type %d is not known, ignoring device
+0015c120	pairController	268	part001.c	SensorService | Failed to pair device with id: %lu, ret: %d  | %s%016lx | /data/vendor/misc/sensors/controllercal/ | Failed to pair device, ret: %d
+0015c22c	evict	128	part001.c	SensorService | Could not evict calibration cache for device %016lx: %s | Calibration cache evicted for device %016lx
+0015c2ac	enterDMM	52	part001.c	SensorService | dmm commands not supported. Didn't enter dmm with device id: %lu
+0015c2e0	exitDMM	52	part001.c	SensorService | dmm commands not supported. Didn't exit dmm with device id: %lu
+0015c314	unpairController	260	part001.c	%s%016lx | /data/vendor/misc/sensors/controllercal/ | Failed to unpair device, ret: %d | SensorService | Failed to unpair device with id: %lu, ret: %d 
+0015c418	updateFirmware	324	part001.c	SensorService | Firmware updated aborted due to shutdown in progress | updateFirmware: failed, ret: %d
+0015c55c	get	120	part001.c	
+0015c5d4	updateFirmware	568	part001.c	SensorService | Update firmware for %016lx size: %zu | Firmware image path is unknown for device type %d | Failed to read firmware image file for device type %d | !fwImageOpt | Failed to load controller firmware image
+0015c80c	getStreamingClient	196	part001.c	
+0015c8d0	make_unique<OVR::Sensors::SyncBoss::ControllerProviderImpl::StreamingClient,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderImpl::StreamingSession>,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCallbackSet>&,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCaches>&,std::shared_ptr<OVR::Sensors::VsyncClock>&,std::shared_ptr<TelemetryHandler>&>	608	part001.c	
+0015cb30	getCalibrationData	1188	part001.c	%s%016lx | /data/vendor/misc/sensors/controllercal/ | SensorService | Streaming paused; skipping %s | getCalibrationData | Calibration cache file corrupted, data size (%lu) > max size (%zu) | Calibration cache file %s doesn't exist | Failed to load calibration from cache file %s | Failed to load config data for device with address: %016lx
+0015cfd4	enable	88	part001.c	
+0015d02c	disable	92	part001.c	
+0015d088	controlInputADCStreaming	464	part001.c	disable | Failed to %s ADC stream; err: %d | , addr: %016lx | SensorService | Streaming paused; skipping %s | controlInputADCStreaming
+0015d258	setLedConfig	396	part001.c	SensorService | Failed to config LED timing, ret: %d | Streaming paused; skipping %s | setLedConfig
+0015d3e4	getLedConfig	532	part001.c	SensorService | Failed to config LED timing, ret: %d | Streaming paused; skipping %s | getLedConfig | Cannot get LED config for device id %016lx
+0015d5f8	setTransmitPowerBoost	72	part001.c	SensorService | Attempt to adjust transmit power. Should boost:%s. Function not implemented in syncboss HAL yet.
+0015d640	setSimpleHaptics	332	part001.c	SensorService | Streaming paused; skipping %s | setSimpleHaptics
+0015d78c	setSimpleHapticsInner	480	part001.c	setSimpleHaptics | SensorService | HAPTIC DEBUG: simple %016lx intensity: %d | Failed set simple haptics, ret: %d
+0015d96c	logHapticDebugSample<unsigned_char>	880	part001.c	/data/misc/tracking/haptic_samples.csv | SensorService | HAPTIC DEBUG: failed to log haptic samples to file
+0015dcdc	setSimpleHaptics	488	part001.c	SensorService | Streaming paused; skipping %s | setSimpleHaptics
+0015dec4	setSimpleHapticsMainElement	372	part001.c	Attempted to set haptics for unsupported location %s
+0015e038	operator[]	120	part001.c	!result | SensorService | lookup error
+0015e0b0	setBufferedHaptics	1100	part001.c	SensorService | Streaming paused; skipping %s | setBufferedHaptics | [%d, %d, %d, %d, %d, %d, %d, %d...] | HAPTIC DEBUG: buffered %016lx timestamps: [%lld (diff: %lld) + %lld (diff: %lld) = %lld] sample haptics: %s total samples %d | Failed to set buffered haptics, ret: %d
+0015e4fc	prepareHapticBuffer	272	part001.c	Failed to write buffered haptics, number of samples is %d, max supported is %d
+0015e60c	appendBufferedHaptics	968	part001.c	SensorService | Streaming paused; skipping %s | appendBufferedHaptics | [%d, %d, %d, %d, %d, %d, %d, %d...] | HAPTIC DEBUG: buffered %016lx sample haptics: %s total samples %d | Failed to append to haptics buffer, ret: %d
+0015e9d4	appendPCMHaptics	216	part001.c	Append PCM haptics not implemented
+0015eaac	setThumbstickMaxADCRange	560	part001.c	Failed to set thumbstick max ADC range calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | setThumbstickMaxADCRange | ControllerProvider: Set thumbstick max ADC range calibration to %s
+0015ecdc	getThumbstickMaxADCRange	476	part001.c	Failed to get thumbstick max ADC range calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | getThumbstickMaxADCRange
+0015eeb8	resetThumbstickMaxADCRange	428	part001.c	Failed to reset thumbstick max ADC range calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | resetThumbstickMaxADCRange
+0015f064	setThumbstickDeadzone	512	part001.c	Failed to set thumbstick deadzone calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | setThumbstickDeadzone | ControllerProvider: Set thumbstick deadzone calibration to %u
+0015f264	getThumbstickDeadzone	488	part001.c	Failed to get thumbstick deadzone calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | getThumbstickDeadzone
+0015f44c	resetThumbstickDeadzone	428	part001.c	Failed to reset thumbstick deadzone calibration, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | resetThumbstickDeadzone
+0015f5f8	sleepController	424	part001.c	Failed to sleep the controller, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | sleepController
+0015f7a0	wakeController	424	part001.c	Failed to wake the controller, err:%d | , addr:%016lx | SensorService | Streaming paused; skipping %s | wakeController
+0015f948	dump	576	part001.c	Paired Controllers:\n |   %s\n | Has streaming session: %i. Has management session: %i. Mgmt counter: %u\n | Streaming session details:\n | Controller thread metrics:\n
+0015fb88	dump	8	part001.c	
+0015fb90	~ManagementClient	112	part001.c	SensorService | ControllerProvider: releasing ManagementClient impl; approx # alive: %ld
+0015fc00	~ManagementClient	36	part001.c	
+0015fc24	~StreamingClient	144	part001.c	SensorService | ControllerProvider: releasing StreamingClient impl; approx # alive: %ld
+0015fcb4	~StreamingClient	36	part001.c	
+0015fcd8	FUN_0015fcd8	60	part001.c	
+0015fd14	FUN_0015fd14	68	part001.c	
+0015fd58	FUN_0015fd58	76	part001.c	
+0015fda4	FUN_0015fda4	72	part001.c	
+0015fdec	FUN_0015fdec	216	part001.c	
+0015fec4	FUN_0015fec4	48	part001.c	
+0015fef4	storage_type<unsigned_long>	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 662 `ExtentType::size() != dynamic_extent`
+0015ffa0	operator++	172	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0016004c	FUN_0016004c	180	part001.c	
+00160100	FUN_00160100	508	part001.c	
+001602fc	FUN_001602fc	228	part001.c	
+001603e0	FUN_001603e0	368	part001.c	
+00160550	FUN_00160550	324	part001.c	
+00160694	__split_buffer	120	part001.c	
+0016070c	__swap_out_circular_buffer	120	part001.c	
+00160784	extent_type	104	part001.c	%s: %s\n | SensorService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+001607ec	FUN_001607ec	180	part001.c	
+001608a0	snprintf	164	part001.c	
+00160944	verifyCacheFile	200	part001.c	
+00160a0c	~ofstream	76	part001.c	
+00160a58	~ofstream	84	part001.c	
+00160aac	~ofstream	88	part001.c	
+00160b04	~ofstream	96	part001.c	
+00160b64	FUN_00160b64	504	part001.c	
+00160d5c	FUN_00160d5c	292	part001.c	
+00160e80	__split_buffer	116	part001.c	
+00160ef4	__swap_out_circular_buffer	120	part001.c	
+00160f6c	__sort<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	1136	part001.c	
+001613dc	__sort3<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	392	part001.c	
+00161564	__sort4<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	316	part001.c	
+001616a0	__sort5<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	392	part001.c	
+00161828	__insertion_sort_3<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	284	part001.c	
+00161944	__insertion_sort_incomplete<OVR::Sensors::SyncBoss::getAdvertisingControllers(void*,std::vector<OVR::Sensors::AdvertisingControllerInfo,std::allocator<OVR::Sensors::AdvertisingControllerInfo>>&)::{lambda(OVR::Sensors::AdvertisingControllerInfo_const&,OVR::Sensors::AdvertisingControllerInfo_const&)#1}&,OVR::Sensors::AdvertisingControllerInfo*>	532	part001.c	
+00161b58	operator()	196	part001.c	SensorService | FW update progress: completed percentage: %.02f%% (w/ notif)
+00161c1c	__invoke	4	part001.c	
+00161c20	binary_search<6ul,OVR::Sensors::ControllerHapticLocationCapability,char_const*>	116	part001.c	
+00161c94	format_custom_arg<OVR::Sensors::ThumbstickADCRange,fmt::v7::formatter<OVR::Sensors::ThumbstickADCRange,char,void>>	152	part001.c	{{minX:{}, maxX:{}, minY:{}, maxY:{}}}
+00161d2c	grow	96	part001.c	
+00161d8c	FUN_00161d8c	580	part001.c	
+00161fd0	~ControllerProviderStreamHandle	16	part001.c	
+00161fe0	~ControllerProviderStreamHandle	48	part001.c	
+00162010	setCallbackv	68	part001.c	
+00162054	FUN_00162054	100	part001.c	
+001620b8	FUN_001620b8	56	part001.c	
+001620f0	FUN_001620f0	24	part001.c	
+00162108	FUN_00162108	12	part001.c	
+00162114	try_lock_until<std::chrono::steady_clock,std::chrono::duration<long_long,std::ratio<1l,1000000000l>>>	556	part001.c	
+00162340	FUN_00162340	140	part001.c	
+001623cc	FUN_001623cc	428	part001.c	
+00162578	tryDequeue<long_long,std::ratio<1l,1000l>>	456	part001.c	
+00162740	FUN_00162740	96	part001.c	
+001627a0	FUN_001627a0	500	part001.c	
+00162994	FUN_00162994	52	part001.c	
+001629c8	FUN_001629c8	96	part001.c	
+00162a28	FUN_00162a28	308	part001.c	
+00162b5c	invoke<OVR::Sensors::ControllerImuData>	176	part001.c	SensorService | callback not set before streaming enabled!
+00162c0c	operator()	96	part001.c	
+00162c6c	invoke<OVR::Sensors::ButtonData>	176	part001.c	SensorService | callback not set before streaming enabled!
+00162d1c	operator()	96	part001.c	
+00162d7c	invoke<OVR::Sensors::WirelessDeviceStats>	176	part001.c	SensorService | callback not set before streaming enabled!
+00162e2c	operator()	96	part001.c	
+00162e8c	invoke<OVR::Sensors::ControllerInputADCData>	176	part001.c	SensorService | callback not set before streaming enabled!
+00162f3c	operator()	96	part001.c	
+00162f9c	FUN_00162f9c	100	part001.c	
+00163000	FUN_00163000	460	part001.c	
+001631cc	FUN_001631cc	88	part001.c	
+00163224	operator()	96	part001.c	
+00163284	format_custom_arg<OVR::Sensors::PairedControllerInfo,fmt::v7::formatter<OVR::Sensors::PairedControllerInfo,char,void>>	140	part001.c	
+00163310	format<fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>	836	part001.c	[PairedControllerInfo {} {} | connected |  update-required |  asleep |  mcnt={} |  bat={} |  sn={} |  fwver={} |  expectedfwver={} |  model={} |  rev={}
+00163654	format_custom_arg<OVR::Sensors::ControllerType,fmt::v7::formatter<OVR::Sensors::ControllerType,char,void>>	132	part001.c	
+001636d8	operator[]	120	part001.c	!result | SensorService | lookup error
+00163750	binary_search<7ul,OVR::Sensors::ControllerType,std::basic_string_view<char,std::char_traits<char>>>	124	part001.c	
+001637cc	format_custom_arg<OVR::Sensors::ControllerAddr,fmt::v7::formatter<OVR::Sensors::ControllerAddr,char,void>>	128	part001.c	{:>016x}
+0016384c	FUN_0016384c	132	part001.c	
+001638d0	~__shared_ptr_emplace	112	part001.c	
+00163940	~__shared_ptr_emplace	120	part001.c	
+001639b8	FUN_001639b8	92	part001.c	
+00163a14	~__shared_ptr_emplace	48	part001.c	
+00163a44	~__shared_ptr_emplace	56	part001.c	
+00163a7c	FUN_00163a7c	8	part001.c	
+00163a84	~ControllerProviderCallbackSet	604	part001.c	
+00163ce0	wait_for<long_long,std::ratio<1l,1l>>	388	part001.c	
+00163e64	FUN_00163e64	164	part001.c	
+00163f08	~__shared_ptr_emplace	48	part001.c	
+00163f38	~__shared_ptr_emplace	56	part001.c	
+00163f70	FUN_00163f70	8	part001.c	
+00163f78	__compressed_pair_elem<std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderImpl::StreamingSession>&,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler>&,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCaches>&,OVR::Sensors::SyncBoss::ControllerProviderImpl::SharedCounter&,0ul,1ul,2ul,3ul>	340	part001.c	
+001640cc	setStreamingSession	228	part001.c	%s: %s\n | SensorService | GSL Postcondition failure at external/Microsoft-GSL/include/gsl/pointers: 96 `ptr_ != nullptr`
+001641b0	~__shared_ptr_emplace	48	part001.c	
+001641e0	~__shared_ptr_emplace	56	part001.c	
+00164218	FUN_00164218	8	part001.c	
+00164220	__compressed_pair_elem<std::promise<void>&&,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler>&,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCaches>&,std::shared_ptr<OVR::Sensors::SyncBoss::ControllerProviderCallbackSet>&,std::shared_ptr<OVR::Sensors::SyncBoss::ThreadMetrics>&,std::shared_ptr<OVR::Sensors::SyncBoss::ThreadMetrics>&,OVR::Sensors::SyncBoss::ControllerProviderImpl::SharedCounter&,0ul,1ul,2ul,3ul,4ul,5ul,6ul>	672	part001.c	
+001644c0	ManagementClient	124	part001.c	SensorService | ControllerProvider: acquiring ManagementClient impl; approx # alive: %ld
+0016453c	StreamingClient	420	part001.c	SensorService | ControllerProvider: acquiring StreamingClient impl; approx # alive: %ld | persist.vendor.ovr.input.disablehaptic | Opting into disabled haptics | persist.vendor.ovr.input.debughaptic | Opting into debug mode haptics
+001646e0	StreamingClient	412	part001.c	
+0016487c	broadcastControllerInfo	156	part001.c	
+00164918	_GLOBAL__sub_I_ControllerProviderImpl.cpp	268	part001.c	/vendor/firmware/lcon_archive.bin | /vendor/firmware/jedi_archive.bin | /vendor/firmware/ruby_archive.bin
+00164a24	FrameTimeStamper	80	part001.c	
+00164a74	resetState	16	part001.c	
+00164a84	frameSyncHandler	748	part001.c	SensorService | Missed frame syncs: expected sequence id: %u, sequence id: %u | error getting time: %s | Arrival timestamp too early | Arrival timestamp too late | Capture timestamp difference %lld exceeds tolerance bounds by %lld | timestamp.capture <= lastTimestamp.capture | Capture timestamp should strictly increase, current %lld, last %lld | timestamp.arrival <= lastTimestamp.arrival | Arrival
+00164d70	generateFrame	196	part001.c	SensorService | MUSTFIX: syncboss_camera_decode_metadata(): rc: %d
+00164e34	generateFrame	612	part001.c	SensorService | Capture time should be less than or equal to arrival time: capture: %lu, arrival: %lu | Frame associated with stale frame sync: sync seqId: %d, frame seqId: %u | Frame is either too old or is arriving before frame sync | Invalid frame tag: %u, exposure: %u | Frame associated with dropped frame sync
+00165098	MontereyCameraProvider	1388	part001.c	Starting MontereyCameraProvider SensorService (%zu cameras) | MontereyCameraProvider | MontereyCameraProvider: returned %zu entries | MontereyCameraProvider: cam=%u buff=%u | MontereyCameraProvider: initializing HAL | MontereyCameraProvider: camera hal initialized. cameraHal_=%p | syncbossEventHandler_ == nullptr | %s: SyncbossEventHandler does not exist | cameraHal_ == nullptr | CameraHal::Camera
+00165604	toFramePeriod	80	part001.c	MontereyCameraProvider | Client-MUSTFIX: %s: Unsupported utility frequency: %d | toFramePeriod
+00165654	applyFramePeriod	304	part001.c	ret != 0 | MontereyCameraProvider | syncboss_camera_set_frame_rate(): rc: %d | cameraSetMap_[CameraSetType::Default].cameraParameters->syncPeriodUs != newFramePeriod_ | %s: Failed to update frame sync period correctly | applyFramePeriod
+00165784	startCameras	1076	part001.c	CameraHal::retErr(halRet) | MontereyCameraProvider | CameraHal: EnableCameras(): Failure | CameraHal: StartCameras(): Failure | !syncbossEventHandler_->enableSensor( SensorType::HMD_FSIN, OVR::OS::bindReceiver(frameTimeStamper_.get(), &FrameTimeStamper::frameSyncHandler)) | Failed to register fsin callback | ret != 0 | syncboss_camera_set_frame_tag_mode(): rc: %d | syncboss_camera_start_streaming(
+00165bb8	stopCameras	680	part001.c	CameraHal::retErr(halRet) | MontereyCameraProvider | CameraHal: StopCameras(): Failure | CameraHal: DisableCameras(): Failure | ret != 0 | syncboss_camera_stop_streaming(): rc: %d | !syncbossEventHandler_->disableSensor(SensorType::HMD_FSIN) | %s: Failed to register fsin callback | stopCameras
+00165e60	sendBufferCallBack	636	part001.c	MontereyCameraProvider | Frame marked invalid by frame time stamper | Frame marked invalid by frame set time stamper | cameraStreamMap_.find(frame.frameType) == cameraStreamMap_.end() | %s: FrameType not found in camera stream map | sendBufferCallBack
+001660dc	handleFrameMetadata	40	part001.c	MontereyCameraProvider | unimplemented
+00166104	cameraProbe	688	part001.c	!syncbossHandleWrapper_ | MontereyCameraProvider | %s: Invalid syncboss handle | cameraProbe | ret != 0 | syncboss_camera_probe(): rc: %d | syncboss_camera_set_bpp(bpp: %d): rc: %d | numCamsSyncboss != numCamsHal | [DEVICE-SPECIFIC] %s: Syncboss detected %d cams but the camera hal detected %d | syncboss_camera_init(): rc: %d | %s:%d Invalid pixel format %d | pixelFormatToBpp
+001663b4	cameraRelease	296	part001.c	!syncbossHandleWrapper_ | MontereyCameraProvider | %s: Invalid syncboss handle | cameraRelease | ret != 0 | syncboss_camera_deinit() rc: %d | syncboss_camera_release(): rc: %d
+001664dc	setChannels	640	part001.c	MontereyCameraProvider | Client-MUSTFIX: %s: Expected %zu channels, received %zu channels | setChannels | Client-MUSTFIX: %s: Invalid FrameType for channel: %s | Switching channel from %s to %s | Client-MUSTFIX: %s: Stream %s does not exist
+0016675c	returnFrameHalInternal	104	part001.c	CameraHal::retErr(halRet) | MontereyCameraProvider | Failed to return buffer: halCameraId: %u, bufferId: %u
+001667c4	~MontereyCameraProvider	100	part001.c	
+00166828	~MontereyCameraProvider	108	part001.c	
+00166894	~MontereyCameraProvider	100	part001.c	
+001668f8	~MontereyCameraProvider	108	part001.c	
+00166964	~MontereyCameraProvider	108	part001.c	
+001669d0	~MontereyCameraProvider	116	part001.c	
+00166a44	~__hash_table	76	part001.c	
+00166a90	FUN_00166a90	328	part001.c	
+00166bd8	FUN_00166bd8	120	part001.c	
+00166c50	~CameraProvider	208	part001.c	
+00166d20	FUN_00166d20	72	part001.c	
+00166d68	FUN_00166d68	60	part001.c	
+00166da4	FUN_00166da4	96	part001.c	
+00166e04	FUN_00166e04	60	part001.c	
+00166e40	FUN_00166e40	80	part001.c	
+00166e90	~__shared_ptr_emplace	60	part001.c	
+00166ecc	~__shared_ptr_emplace	68	part001.c	
+00166f10	FUN_00166f10	40	part001.c	
+00166f38	__compressed_pair_elem<std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::AggregateCameraParameters>&,std::shared_ptr<OVR::OS::ICameraMetrics>&,0ul,1ul>	268	part001.c	
+00167044	eventReaderThread	352	part001.c	powerstate | SensorService | syncboss_powerstate_wait(): rc: %d | Unexpected syncboss reset event: %s
+001671a4	Powerstate	548	part001.c	SensorService | syncboss_powerstate_init(): rc: %d | thread constructor failed
+001673c8	~Powerstate	124	part001.c	
+00167444	~Powerstate	44	part001.c	
+00167470	~Powerstate	48	part001.c	
+001674a0	~Powerstate	56	part001.c	
+001674d8	~Powerstate	52	part001.c	
+0016750c	~Powerstate	8	part001.c	
+00167514	~Powerstate	16	part001.c	
+00167524	getSyncbossAbortMessage	452	part001.c	SensorService | syncboss_get_assert_report failed with return code: %d | syncboss_get_assert_report returned an empty string
+001676e8	notifyListeners	336	part001.c	SensorService | Could not notify a dead client having ptr %zu, will remove its callback | Unrecognized powerstate event: %d ('%s')
+00167838	registerPowerstateCallback	468	part001.c	SensorService | Unrecognized powerstate event: %d ('%s')
+00167a0c	unregisterPowerstateCallback	424	part001.c	
+00167bb4	isMounted	32	part001.c	
+00167bd4	setEnabled	40	part001.c	
+00167bfc	serviceDied	112	part001.c	
+00167c6c	serviceDied	8	part001.c	
+00167c74	debug	216	part001.c	Last event: %s\n | Registered callbacks:\n |   Callback ptr: %p\n
+00167d4c	setBackoff	16	part001.c	
+00167d5c	FUN_00167d5c	60	part001.c	
+00167d98	FUN_00167d98	80	part001.c	
+00167de8	binary_search<15ul,syncboss_powerstate_event_t,vendor::oculus::hardware::sensors_java::V1_0::PowerstateEvent>	116	part001.c	
+00167e5c	FUN_00167e5c	100	part001.c	
+00167ec0	FUN_00167ec0	572	part001.c	
+001680fc	operator()	88	part001.c	
+00168154	FUN_00168154	112	part001.c	
+001681c4	FUN_001681c4	52	part001.c	
+001681f8	main	2812	part001.c	vendor.syncbosshal.fw_update_complete | MontereyImu | MontereyMag | default | Cannot register camera HAL service | Cannot register controller HAL service | Cannot register IMU HAL service | Cannot register magnetometer HAL service | Cannot register powerstate HAL service | Cannot register Android Sensors HAL service | SensorService | Oculus SyncBoss sensor HAL ready. | Oculus SyncBoss sensor HAL f
+00168cf4	make_unique<OVR::Sensors::SyncBoss::ControllerProviderImpl,std::shared_ptr<vendor::oculus::hardware::sensors::V1_0::implementation::SyncbossEventHandler>&,std::shared_ptr<OVR::Sensors::VsyncClock>&,std::shared_ptr<TelemetryHandler>&>	420	part001.c	
+00168e98	~Imu	112	part001.c	
+00168f08	~Imu	120	part001.c	
+00168f80	~Imu	128	part001.c	
+00169000	~Imu	136	part001.c	
+00169088	~Imu	124	part001.c	
+00169104	~Imu	132	part001.c	
+00169188	~Mag	112	part001.c	
+001691f8	~Mag	120	part001.c	
+00169270	~Mag	128	part001.c	
+001692f0	~Mag	136	part001.c	
+00169378	~Mag	124	part001.c	
+001693f4	~Mag	132	part001.c	
+00169478	FUN_00169478	12	part001.c	
+00169484	~__shared_ptr_emplace	68	part001.c	
+001694c8	~__shared_ptr_emplace	76	part001.c	
+00169514	FUN_00169514	32	part001.c	
+00169534	__compressed_pair_elem<std::unique_ptr<OVR::Sensors::SyncBoss::MontereyHostTimeSource,std::default_delete<OVR::Sensors::SyncBoss::MontereyHostTimeSource>>&&,0ul>	108	part001.c	
+001695a0	~__shared_ptr_emplace	80	part001.c	
+001695f0	~__shared_ptr_emplace	88	part001.c	
+00169648	FUN_00169648	76	part001.c	
+00169694	~__shared_ptr_emplace	48	part001.c	
+001696c4	~__shared_ptr_emplace	56	part001.c	
+001696fc	FUN_001696fc	8	part001.c	
+00169704	__compressed_pair_elem<std::shared_ptr<OVR::Sensors::VsyncClock>&,0ul>	168	part001.c	
+001697ac	~SyncbossEventHandler	92	part001.c	
+00169808	~LazyShared	56	part001.c	
+00169840	_GLOBAL__sub_I_monterey_service.cpp	160	part001.c	Syncboss Double Tap Virtual Sensor | Oculus VR | oculus.sensor.doubletap
+001698e0	SensorQueue	104	part001.c	libsensorscommon | Failed to create event queue's event flag
+00169948	FUN_00169948	144	part001.c	
+001699d8	FUN_001699d8	116	part001.c	
+00169a4c	write	448	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00169c0c	getSensorsList	200	part001.c	
+00169cd4	~hidl_vec	136	part001.c	
+00169d5c	AndroidSensors	132	part001.c	
+00169de0	initialize	228	part001.c	libsensorscommon | Initialize AndroidSensors and create event queue
+00169ec4	activate	408	part001.c	libsensorscommon | Activate AndroidSensors and create DoubleTapSensor
+0016a05c	batch	44	part001.c	
+0016a088	flush	180	part001.c	
+0016a13c	setOperationMode	88	part001.c	libsensorscommon | doubletap: setOperationMode called but not supported
+0016a194	injectSensorData	76	part001.c	libsensorscommon | doubletap: inject called but not supported
+0016a1e0	registerDirectChannel	88	part001.c	libsensorscommon | doubletap: registerDirect called but not supported
+0016a238	operator()	100	part001.c	
+0016a29c	unregisterDirectChannel	76	part001.c	libsensorscommon | doubletap: unregisterDirect called but not supported
+0016a2e8	configDirectReport	88	part001.c	libsensorscommon | doubletap: directReport called but not supported
+0016a340	debug	376	part001.c	Usage: lshal debug [AndroidSensors service name] [sensor handle] [sensor specific options].\n | Available sensors:\n | %d (%s)\n | libsensorscommon | AndroidSensors::debug() sensor handle parsing failed, must be an integer: %s. | AndroidSensors::debug() sensor handle %d not found. | (none)\n
+0016a4b8	i32	160	part001.c	
+0016a558	~AndroidSensors	136	part001.c	
+0016a5e0	~AndroidSensors	144	part001.c	
+0016a670	~AndroidSensors	144	part001.c	
+0016a700	~AndroidSensors	152	part001.c	
+0016a798	FUN_0016a798	208	part001.c	
+0016a868	reset	60	part001.c	
+0016a8a4	FUN_0016a8a4	72	part001.c	
+0016a8ec	FUN_0016a8ec	248	part001.c	
+0016a9e4	FUN_0016a9e4	176	part001.c	
+0016aa94	FUN_0016aa94	216	part001.c	
+0016ab6c	FUN_0016ab6c	168	part001.c	
+0016ac14	FUN_0016ac14	136	part001.c	
+0016ac9c	operator=	184	part001.c	
+0016ad54	copyFrom<std::vector<android::hardware::sensors::V1_0::SensorInfo,std::allocator<android::hardware::sensors::V1_0::SensorInfo>>>	348	part001.c	
+0016aeb0	~__shared_ptr_emplace	72	part001.c	
+0016aef8	~__shared_ptr_emplace	80	part001.c	
+0016af48	FUN_0016af48	52	part001.c	
+0016af7c	_GLOBAL__sub_I_AndroidSensors.cpp	320	part001.c	Syncboss Double Tap Virtual Sensor | Oculus VR | oculus.sensor.doubletap
+0016b0bc	calibrationDataToShmHandle	272	part001.c	factory_calibrationdata | online_calibrationdata
+0016b1cc	init	568	part001.c	libsensorscommon | Failed to set protection on client shared memory %s: %s
+0016b404	FUN_0016b404	128	part001.c	
+0016b484	FUN_0016b484	12	part001.c	
+0016b490	CameraClientManager	136	part001.c	
+0016b518	~CameraClientManager	484	part001.c	CameraClientManager | [%s] Clearing clients - started clients: %zu
+0016b6fc	FUN_0016b6fc	116	part001.c	
+0016b770	~CameraClientManager	36	part001.c	
+0016b794	getClientStatuses	332	part001.c	
+0016b8e0	FUN_0016b8e0	152	part001.c	
+0016b978	isClientRegistered	104	part001.c	
+0016b9e0	isClientInList	200	part001.c	
+0016baa8	addStoppedClient	308	part001.c	
+0016bbdc	FUN_0016bbdc	264	part001.c	
+0016bce4	removeStoppedClient	112	part001.c	
+0016bd54	findClientInList<std::list<vendor::oculus::hardware::sensors::V1_0::implementation::ClientInfo,std::allocator<vendor::oculus::hardware::sensors::V1_0::implementation::ClientInfo>>>	196	part001.c	
+0016be18	FUN_0016be18	144	part001.c	
+0016bea8	removeClient	740	part001.c	CameraClientManager | [%s] Removed overriding client | [%s] Removed client (%d)(%s) - started clients: %zu | foundStarted && foundStopped | Client in bad state
+0016c18c	operator=	116	part001.c	
+0016c200	stopStream	176	part001.c	CameraClientManager | [%s] Stopping stream
+0016c2b0	startClient	332	part001.c	CameraClientManager | [%s] Added client (%d)(%s) - started clients: %zu
+0016c3fc	FUN_0016c3fc	88	part001.c	
+0016c454	stopClient	312	part001.c	CameraClientManager | [%s] Removed client (%d)(%s) - started clients: %zu
+0016c58c	startOverridingExposureSettings	208	part001.c	CameraClientManager | %s: Trying to set another exposure settings overriding client when there's an existing one | startOverridingExposureSettings | %s: client not in client list
+0016c65c	operator=	116	part001.c	
+0016c6d0	stopOverridingExposureSettings	220	part001.c	CameraClientManager | %s: Non-overriding client trying to stop exposure settings overriding | stopOverridingExposureSettings | (!isClientInList(startedClients_, client) && !isClientInList(stoppedClients_, client)) | %s: client not in client list
+0016c7ac	getExposureSettingsOverridingClient	56	part001.c	
+0016c7e4	FUN_0016c7e4	184	part001.c	
+0016c89c	FUN_0016c89c	140	part001.c	
+0016c928	FUN_0016c928	56	part001.c	
+0016c960	__destruct_at_end	84	part001.c	
+0016c9b4	operator=	108	part001.c	
+0016ca20	FUN_0016ca20	272	part001.c	
+0016cb30	FUN_0016cb30	92	part001.c	
+0016cb8c	FUN_0016cb8c	92	part001.c	
+0016cbe8	FUN_0016cbe8	92	part001.c	
+0016cc44	FUN_0016cc44	92	part001.c	
+0016cca0	FUN_0016cca0	92	part001.c	
+0016ccfc	FUN_0016ccfc	92	part001.c	
+0016cd58	FUN_0016cd58	92	part001.c	
+0016cdb4	FUN_0016cdb4	92	part001.c	
+0016ce10	FUN_0016ce10	92	part001.c	
+0016ce6c	FUN_0016ce6c	92	part001.c	
+0016cec8	FUN_0016cec8	92	part001.c	
+0016cf24	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::PairedControllerInfo_const&)>,0>	152	part001.c	
+0016cfbc	onState	328	part001.c	
+0016d104	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::CurlData_const&)>,0>	152	part001.c	
+0016d19c	onCurl	136	part001.c	
+0016d224	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::ControllerImuData_const&)>,0>	152	part001.c	
+0016d2bc	onImu	100	part001.c	
+0016d320	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::MultiTouchData_const&)>,0>	152	part001.c	
+0016d3b8	onInput	140	part001.c	
+0016d444	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::PrecisionPadData_const&)>,0>	152	part001.c	
+0016d4dc	onPrecisionPad	120	part001.c	
+0016d554	onMultiTouch	184	part001.c	
+0016d60c	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::StylusData_const&)>,0>	152	part001.c	
+0016d6a4	onStylus	104	part001.c	
+0016d70c	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::ControllerCollisionEvent_const&)>,0>	152	part001.c	
+0016d7a4	onWireless	100	part001.c	
+0016d808	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::PoseInput_const&)>,0>	152	part001.c	
+0016d8a0	onPose	104	part001.c	
+0016d908	setCallback<OVR::OS::BindReceiver<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint,void(OVR::Sensors::ControllerInputADCData_const&)>,0>	152	part001.c	
+0016d9a0	onInputADC	92	part001.c	
+0016d9fc	onCollision	100	part001.c	
+0016da60	ControllerProviderEndpoint	972	part001.c	
+0016de2c	getManagementClient	412	part001.c	libsensorscommon | ControllerProvider: acquiring ManagementClient hidl
+0016dfc8	getStreamingClient	368	part001.c	libsensorscommon | ControllerProvider: acquiring StreamingClient hidl
+0016e138	getPairedControllers	560	part001.c	
+0016e368	setWirelessFreqBlocklist	116	part001.c	
+0016e3dc	getWirelessFreqBlocklist	160	part001.c	
+0016e47c	clearWirelessFreqBlocklist	64	part001.c	
+0016e4bc	allowDevice	132	part001.c	
+0016e540	getHostInfo	156	part001.c	
+0016e5dc	serviceDied	348	part001.c	libsensorscommon | \nclient died\n
+0016e738	FUN_0016e738	288	part001.c	
+0016e858	FUN_0016e858	288	part001.c	
+0016e978	FUN_0016e978	288	part001.c	
+0016ea98	FUN_0016ea98	288	part001.c	
+0016ebb8	FUN_0016ebb8	288	part001.c	
+0016ecd8	FUN_0016ecd8	288	part001.c	
+0016edf8	FUN_0016edf8	288	part001.c	
+0016ef18	FUN_0016ef18	288	part001.c	
+0016f038	FUN_0016f038	288	part001.c	
+0016f158	FUN_0016f158	288	part001.c	
+0016f278	FUN_0016f278	288	part001.c	
+0016f398	serviceDied	8	part001.c	
+0016f3a0	prepareStateStream	52	part001.c	
+0016f3d4	FUN_0016f3d4	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+0016f678	prepareCurlStream	52	part001.c	
+0016f6ac	FUN_0016f6ac	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+0016f950	prepareImuStream	52	part001.c	
+0016f984	FUN_0016f984	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+0016fc28	prepareInputStream	52	part001.c	
+0016fc5c	FUN_0016fc5c	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+0016ff00	preparePrecisionPadStream	52	part001.c	
+0016ff34	FUN_0016ff34	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+001701d8	prepareMultiTouchStream	52	part001.c	
+0017020c	FUN_0017020c	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+001704b0	prepareStylusStream	52	part001.c	
+001704e4	FUN_001704e4	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+00170788	prepareStatsStream	52	part001.c	
+001707bc	FUN_001707bc	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+00170a60	preparePoseStream	52	part001.c	
+00170a94	FUN_00170a94	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+00170d38	prepareInputADCStream	52	part001.c	
+00170d6c	FUN_00170d6c	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+00171010	prepareCollisionEventStream	52	part001.c	
+00171044	FUN_00171044	676	part001.c	libsensorscommon | Client %d: Failed to create stream | Failed to obtain event flag for client: %d | Stream already registered for client: %d
+001712e8	debug	376	part001.c	
+00171460	FUN_00171460	532	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00171674	FUN_00171674	520	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+0017187c	FUN_0017187c	476	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00171a58	FUN_00171a58	532	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00171c6c	FUN_00171c6c	520	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00171e74	FUN_00171e74	520	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+0017207c	FUN_0017207c	508	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00172278	FUN_00172278	476	part001.c	The write pointer has become misaligned. Writing to the queue is no longer possible.
+00172454	~ControllerProviderEndpoint	44	part001.c	
+00172480	~ControllerProviderEndpoint	52	part001.c	
+001724b4	~ControllerProviderEndpoint	48	part001.c	
+001724e4	~ControllerProviderEndpoint	60	part001.c	
+00172520	~ControllerProviderEndpoint	56	part001.c	
+00172558	~ControllerProviderEndpoint	64	part001.c	
+00172598	not_null<std::unique_ptr<OVR::Sensors::IControllerManagementClient,std::default_delete<OVR::Sensors::IControllerManagementClient>>,void>	168	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 77 `ptr_ != nullptr`
+00172640	DisposableHelper	164	part001.c	
+001726e4	dispose	164	part001.c	double free
+00172788	~ControllerManagementClient	160	part001.c	libsensorscommon | ControllerProvider: releasing ManagementClient hidl
+00172828	~ControllerManagementClient	36	part001.c	
+0017284c	getAdvertisingControllers	532	part001.c	Already disposed
+00172a60	enterDMM	256	part001.c	Already disposed
+00172b60	exitDMM	256	part001.c	Already disposed
+00172c60	pairController	256	part001.c	Already disposed
+00172d60	unpairController	256	part001.c	Already disposed
+00172e60	updateFirmware	428	part001.c	Already disposed
+0017300c	~ControllerManagementClient	16	part001.c	
+0017301c	~ControllerManagementClient	48	part001.c	
+0017304c	FUN_0017304c	24	part001.c	
+00173064	get	136	part001.c	%s: %s\n | libsensorscommon | GSL Postcondition failure at external/Microsoft-GSL/include/gsl/pointers: 96 `ptr_ != nullptr`
+001730ec	getResource	96	part001.c	
+0017314c	FUN_0017314c	292	part001.c	
+00173270	FUN_00173270	116	part001.c	
+001732e4	operator=	92	part001.c	
+00173340	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::AdvertisingControllerInfo,std::allocator<vendor::oculus::hardware::sensors::V1_0::AdvertisingControllerInfo>>>	208	part001.c	
+00173410	fromHidl	468	part001.c	
+001735e4	__func	92	part001.c	
+00173640	~__func	124	part001.c	
+001736bc	~__func	120	part001.c	
+00173734	__clone	64	part001.c	
+00173774	__clone	24	part001.c	
+0017378c	destroy	112	part001.c	
+001737fc	destroy_deallocate	108	part001.c	
+00173868	operator()	124	part001.c	
+001738e4	__compressed_pair_elem<OVR::Sensors::Convert::fromHidl(vendor::oculus::hardware::sensors::V1_0::IControllerManagementClient::FWUpdateCallbackConfig_const&,std::function<void(android::hardware::Return<void>const&)>)::{lambda(float)#1}const&,0ul>	72	part001.c	
+0017392c	__clone	56	part001.c	
+00173964	__clone	24	part001.c	
+0017397c	operator()	236	part001.c	FwUpdateCallback HIDL transport error | shutdownRequested: %i | libsensorscommon | FwUpdateCallback HIDL transport error: %s
+00173a68	DisposableHelper	164	part001.c	
+00173b0c	~ControllerStreamingClient	152	part001.c	libsensorscommon | ControllerProvider: releasing StreamingClient hidl
+00173ba4	~ControllerStreamingClient	36	part001.c	
+00173bc8	getCalibrationData	348	part001.c	Already disposed
+00173d24	enable	248	part001.c	Already disposed
+00173e1c	disable	248	part001.c	Already disposed
+00173f14	controlInputADCStreaming	264	part001.c	Already disposed
+0017401c	setLedConfig	264	part001.c	Already disposed
+00174124	getLedConfig	304	part001.c	Already disposed
+00174254	setTransmitPowerBoost	264	part001.c	Already disposed
+0017435c	setSimpleHaptics	264	part001.c	Already disposed
+00174464	setMultiSimpleHaptics	268	part001.c	Already disposed
+00174570	setBufferedHaptics	304	part001.c	Already disposed
+001746a0	appendBufferedHaptics	280	part001.c	Already disposed
+001747b8	appendPCMHaptics	296	part001.c	Already disposed
+001748e0	setThumbstickMaxADCRange	272	part001.c	Already disposed
+001749f0	getThumbstickMaxADCRange	304	part001.c	Already disposed
+00174b20	resetThumbstickMaxADCRange	256	part001.c	Already disposed
+00174c20	setThumbstickDeadzone	272	part001.c	Already disposed
+00174d30	getThumbstickDeadzone	284	part001.c	Already disposed
+00174e4c	resetThumbstickDeadzone	256	part001.c	Already disposed
+00174f4c	sleepController	256	part001.c	Already disposed
+0017504c	wakeController	256	part001.c	Already disposed
+0017514c	~ControllerStreamingClient	16	part001.c	
+0017515c	~ControllerStreamingClient	48	part001.c	
+0017518c	storage_type<unsigned_long>	148	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 355 `size == Ext`
+00175220	operator()	108	part001.c	
+0017528c	storage_type<unsigned_long>	156	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+00175328	~ControllerProviderEndpoint	580	part001.c	
+0017556c	FUN_0017556c	116	part001.c	
+001755e0	FUN_001755e0	116	part001.c	
+00175654	FUN_00175654	116	part001.c	
+001756c8	FUN_001756c8	116	part001.c	
+0017573c	FUN_0017573c	116	part001.c	
+001757b0	FUN_001757b0	116	part001.c	
+00175824	FUN_00175824	116	part001.c	
+00175898	FUN_00175898	116	part001.c	
+0017590c	FUN_0017590c	116	part001.c	
+00175980	FUN_00175980	116	part001.c	
+001759f4	FUN_001759f4	116	part001.c	
+00175a68	__clone	64	part001.c	
+00175aa8	__clone	32	part001.c	
+00175ac8	operator()	16	part001.c	
+00175ad8	operator()	256	part001.c	
+00175bd8	operator*	168	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 147 `begin_ <= current_ && current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 146 `begin_ && end_`
+00175c80	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00175d2c	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00175dd8	operator==	140	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 244 `begin_ == rhs.begin_ && end_ == rhs.end_`
+00175e64	__clone	64	part001.c	
+00175ea4	__clone	32	part001.c	
+00175ec4	operator()	16	part001.c	
+00175ed4	operator()	256	part001.c	
+00175fd4	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00176080	__clone	64	part001.c	
+001760c0	__clone	32	part001.c	
+001760e0	operator()	16	part001.c	
+001760f0	operator()	224	part001.c	
+001761d0	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+0017627c	__clone	64	part001.c	
+001762bc	__clone	32	part001.c	
+001762dc	operator()	16	part001.c	
+001762ec	operator()	256	part001.c	
+001763ec	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00176498	__clone	64	part001.c	
+001764d8	__clone	32	part001.c	
+001764f8	operator()	16	part001.c	
+00176508	operator()	256	part001.c	
+00176608	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+001766b4	__clone	64	part001.c	
+001766f4	__clone	32	part001.c	
+00176714	operator()	16	part001.c	
+00176724	operator()	256	part001.c	
+00176824	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+001768d0	__clone	64	part001.c	
+00176910	__clone	32	part001.c	
+00176930	operator()	16	part001.c	
+00176940	operator()	256	part001.c	
+00176a40	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00176aec	__clone	64	part001.c	
+00176b2c	__clone	32	part001.c	
+00176b4c	operator()	16	part001.c	
+00176b5c	operator()	256	part001.c	
+00176c5c	operator++	172	part001.c	%s: %s\n | libsensorscommon | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
+00176d08	__clone	64	part001.c	
+00176d48	__clone	32	part001.c	
+00176d68	operator()	16	part001.c	
+00176d78	operator()	224	part001.c	
+00176e58	FUN_00176e58	324	part001.c	
+00176f9c	FUN_00176f9c	120	part001.c	
+00177014	operator=	100	part001.c	
+00177078	copyFrom<std::vector<vendor::oculus::hardware::sensors::V1_0::PairedControllerInfo,std::allocator<vendor::oculus::hardware::sensors::V1_0::PairedControllerInfo>>>	192	part001.c	
+00177138	FUN_00177138	76	part001.c	
+00177184	FUN_00177184	76	part001.c	
+001771d0	FUN_001771d0	76	part001.c	
+0017721c	FUN_0017721c	76	part001.c	
+00177268	FUN_00177268	76	part001.c	
+001772b4	FUN_001772b4	76	part001.c	
+00177300	FUN_00177300	76	part001.c	
+0017734c	FUN_0017734c	76	part001.c	
+00177398	FUN_00177398	76	part001.c	
+001773e4	FUN_001773e4	76	part001.c	
+00177430	FUN_00177430	76	part001.c	
+0017747c	FUN_0017747c	168	part001.c	
+00177524	FUN_00177524	144	part001.c	
+001775b4	initMemory	208	part001.c	
+00177684	reset	60	part001.c	
+001776c0	~MQDescriptor	72	part001.c	
+00177708	mapGrantorDescr	248	part001.c	
+00177800	construct<vendor::oculus::hardware::sensors::V1_0::implementation::ControllerProviderEndpoint::ClientInfo<vendor::oculus::hardware::sensors::V1_0::PoseInput>,android::hardware::EventFlag*&,std::unique_ptr<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::PoseInput,(android::hardware::MQFlavor)1>,std::default_delete<android::hardware::MessageQueue<vendor::oculus::hardware::sensors::V1_0::PoseInput,(android::hardware::MQFlavor)1>>>,android::sp<vendor::oculus::hardware::sensors::V1_0::ISensorClient>const&,unsigned_int_const&,unsigned_int_const&>	220	part001.c	
+001778dc	FUN_001778dc	144	part001.c	
+0017796c	initMemory	208	part001.c	
+00177a3c	reset	60	part001.c	
+00177a78	~MQDescriptor	72	part001.c	
+00177ac0	mapGrantorDescr	248	part001.c	
+00177bb8	FUN_00177bb8	144	part001.c	
+00177c48	initMemory	208	part001.c	
+00177d18	reset	60	part001.c	
+00177d54	~MQDescriptor	72	part001.c	
+00177d9c	mapGrantorDescr	248	part001.c	
+00177e94	FUN_00177e94	144	part001.c	
+00177f24	initMemory	208	part001.c	
+00177ff4	reset	60	part001.c	
+00178030	~MQDescriptor	72	part001.c	
+00178078	mapGrantorDescr	248	part001.c	
+00178170	FUN_00178170	144	part001.c	
+00178200	initMemory	208	part001.c	
+001782d0	reset	60	part001.c	
+0017830c	~MQDescriptor	72	part001.c	
+00178354	mapGrantorDescr	248	part001.c	
+0017844c	FUN_0017844c	144	part001.c	
+001784dc	initMemory	208	part001.c	
+001785ac	reset	60	part001.c	
+001785e8	~MQDescriptor	72	part001.c	
+00178630	mapGrantorDescr	248	part001.c	
+00178728	FUN_00178728	144	part001.c	
+001787b8	initMemory	208	part001.c	
+00178888	reset	60	part001.c	
+001788c4	~MQDescriptor	72	part001.c	
+0017890c	mapGrantorDescr	248	part001.c	
+00178a04	FUN_00178a04	144	part001.c	
+00178a94	initMemory	208	part001.c	
+00178b64	reset	60	part001.c	
+00178ba0	~MQDescriptor	72	part001.c	
+00178be8	mapGrantorDescr	248	part001.c	
+00178ce0	FUN_00178ce0	144	part001.c	
+00178d70	initMemory	208	part001.c	
+00178e40	reset	60	part001.c	
+00178e7c	~MQDescriptor	72	part001.c	
+00178ec4	mapGrantorDescr	248	part001.c	
+00178fbc	FUN_00178fbc	144	part001.c	
+0017904c	initMemory	208	part001.c	
+0017911c	reset	60	part001.c	
+00179158	~MQDescriptor	72	part001.c	
+001791a0	mapGrantorDescr	248	part001.c	
+00179298	FUN_00179298	144	part001.c	
+00179328	initMemory	208	part001.c	
+001793f8	reset	60	part001.c	
+00179434	~MQDescriptor	72	part001.c	
+0017947c	mapGrantorDescr	248	part001.c	
+00179574	__push_back_slow_path<std::basic_string_view<char,std::char_traits<char>>>	288	part001.c	
+00179694	__swap_out_circular_buffer	120	part001.c	
+0017970c	FUN_0017970c	1508	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+00179cf0	FUN_00179cf0	212	part001.c	
+00179dc4	FUN_00179dc4	1396	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017a338	FUN_0017a338	1240	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017a810	FUN_0017a810	1508	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017adf4	FUN_0017adf4	212	part001.c	
+0017aec8	FUN_0017aec8	1396	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017b43c	FUN_0017b43c	1396	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017b9b0	FUN_0017b9b0	216	part001.c	
+0017ba88	FUN_0017ba88	1396	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017bffc	FUN_0017bffc	216	part001.c	
+0017c0d4	FUN_0017c0d4	1240	part001.c	writeBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | The write pointer has become misaligned. Writing to the queue is no longer possible. | Unexpected error code from EventFlag Wait status 
+0017c5ac	FUN_0017c5ac	196	part001.c	
+0017c670	reset	60	part001.c	
+0017c6ac	~MessageQueue	116	part001.c	
+0017c720	unmapGrantorDescr	176	part001.c	
+0017c7d0	reset	60	part001.c	
+0017c80c	~MessageQueue	116	part001.c	
+0017c880	unmapGrantorDescr	176	part001.c	
+0017c930	reset	60	part001.c	
+0017c96c	~MessageQueue	116	part001.c	
+0017c9e0	unmapGrantorDescr	176	part001.c	
+0017ca90	reset	60	part001.c	
+0017cacc	~MessageQueue	116	part001.c	
+0017cb40	unmapGrantorDescr	176	part001.c	
+0017cbf0	reset	60	part001.c	
+0017cc2c	~MessageQueue	116	part001.c	
+0017cca0	unmapGrantorDescr	176	part001.c	
+0017cd50	reset	60	part001.c	
+0017cd8c	~MessageQueue	116	part001.c	
+0017ce00	unmapGrantorDescr	176	part001.c	
+0017ceb0	reset	60	part001.c	
+0017ceec	~MessageQueue	116	part001.c	
+0017cf60	unmapGrantorDescr	176	part001.c	
+0017d010	reset	60	part001.c	
+0017d04c	~MessageQueue	116	part001.c	
+0017d0c0	unmapGrantorDescr	176	part001.c	
+0017d170	reset	60	part001.c	
+0017d1ac	~MessageQueue	116	part001.c	
+0017d220	unmapGrantorDescr	176	part001.c	
+0017d2d0	reset	60	part001.c	
+0017d30c	~MessageQueue	116	part001.c	
+0017d380	unmapGrantorDescr	176	part001.c	
+0017d430	reset	60	part001.c	
+0017d46c	~MessageQueue	116	part001.c	
+0017d4e0	unmapGrantorDescr	176	part001.c	
+0017d590	reportMisuse	244	part001.c	%.*s of disposable HIDL object %.*s
+0017d684	rfind	172	part001.c	
+0017d730	FrameSetCollator	524	part001.c	indexToCameraIdMap.empty() | libsensorscommon | Can't generate frame sets with no cameras
+0017d93c	start	112	part001.c	
+0017d9ac	stop	60	part001.c	
+0017d9e8	frameSetToString	1044	part001.c	  packetId:  |   frameType:  |   frames: [\n |     {\n |       cameraId:  |       bufferId:  |       frameType:  |       exposure:  |       gain:  |       captureDev:  |       captureSys:  |       arrivalSys:  |     },\n |   ],\n
+0017ddfc	releaseFrameSetLocked	412	part001.c	Capture timestamps must be strictly monotonic | current: %lld, previous: %lld, frame set: %s
+0017df98	frameHandler	1696	part001.c	frameSetIndex >= frameSet_.numFrames | libsensorscommon | [%s FSC] invalid cameraId: %u | frame.frameType == FrameType::INVALID || frame.frameType == FrameType::NOT_RECEIVED | Frame takes too long to arrive at FrameSetCollator. | FrameType: %s, arriveSysNs: %lu, arriveFSGNs: %lld | [%s FSC] rejecting frame: frame arrived too late wrt current timestamp. new: %lld, current: %lld | [%s FSC] rejecting
+0017e638	FUN_0017e638	92	part001.c	
+0017e694	FUN_0017e694	68	part001.c	
+0017e6d8	FrameSetDispatcher	316	part001.c	persist.vendor.camera.debuglog | purposeToFrameTypes.empty() | FrameSetDispatcher
+0017e814	ValueMutexBase<int,std::function<void(vendor::oculus::hardware::sensors::V1_0::FrameSet_const&)>,std::string_const&>	232	part001.c	
+0017e8fc	reset	144	part001.c	!clients->empty() | FrameSetDispatcher | [%s] Resetting while clients are running. clients size: %zu
+0017e98c	reset	388	part001.c	frameSetNode.numClients != 0 | FrameSetDispatcher | [%s] Broken state machine: resetting a FrameSetNode with %d connected clients
+0017eb10	addClient	740	part001.c	it != clients->end() | FrameSetDispatcher | [%s] Trying to add a duplicate ISensorClient | iter == purposeToFrameTypes->end() | [%s] Client request frame types for unknown purpose: %s | [%s] Frame Count Requirement violated: number of streaming clients: %zu, maximum number of FrameSets: %d | clientInfo.purpose.empty() && purposeToFrameTypes->size() != 1
+0017edf4	removeClient	396	part001.c	it == clients->end() | FrameSetDispatcher | [%s] Could not find the ISensorClient to remove
+0017ef80	FUN_0017ef80	92	part001.c	
+0017efdc	addFrameSet	308	part001.c	FrameSetDispatcher | [%s] addFrameSet, FrameSet.packetId = %lu
+0017f110	printFrameSetList	720	part001.c	[{}]      {}-> | nullptr | FrameSetDispatcher | [%s] Current List:      %s | [{}]      {}   | [%s] Client References: %s
+0017f3e0	FrameSetList	176	part001.c	persist.vendor.camera.debuglog
+0017f490	FUN_0017f490	96	part001.c	
+0017f4f0	freeClientlessFrameSets	120	part001.c	
+0017f568	removeOldestClientlessFrameSet	596	part001.c	curr == nullptr | FrameSetDispatcher | [%s] FrameSetList: Could not find a clientless FrameSet. This violates the requirement that the number of clients must be less than the size of pool_. | [%s] FrameSetList: Removed oldest clientless FrameSet[%s], packetId = %lu | curr->prev != nullptr | [%s] list integrity check failed | curr->next != nullptr
+0017f7bc	getStats	836	part001.c	initDataSz:  | initRecycleSz:  | firstPacketIdSent:  | firstPacketIdRecv:  | lastPacketIdsSent: [ | lastPacketIdsRecv: [ | isFirstSent:  | isFirstRecv:  | sentCt:  | recvCt: 
+0017fb00	Client	612	part001.c	persist.vendor.camera.debuglog | clientInfo.purpose.empty() | FrameSetDispatcher | [%s] Client pid=%d (%s): Interested in FrameTypes: %s
+0017fd64	stringify	208	part001.c	
+0017fe34	startThread	572	part001.c	{}:{} | FrameSetDispatcher | [%s] Client pid=%d (%s): Client thread started | isRunning_ | [%s] Client pid=%d (%s): Thread already started | thread constructor failed
+00180070	~Client	96	part001.c	
+001800d0	stopThread	320	part001.c	FrameSetDispatcher | [%s] Client pid=%d (%s): Client thread stopping | [%s] Client pid=%d (%s): Client thread joined | !isRunning_ | [%s] Client pid=%d (%s): Thread already stopped
+00180210	~Client	36	part001.c	
+00180234	clientLoop	372	part001.c	
+001803a8	sanityCheckFrameSetAdvance	384	part001.c	FrameSetDispatcher | [%s] Client pid=%d (%s): advanceCurrentFrameSetNode() advanced to a newer FrameSet, but skipped one or some FrameSets. current packetId: %lu, previous packetId: %lu | currentPacketId <= previousPacketId | [%s] Client pid=%d (%s): advanceCurrentFrameSetNode() failed to advance to a newer FrameSet. current packetId: %lu, previous packetId: %lu | [%s] Client pid=%d (%s): advanceC
+00180528	sendCurrentFrameSet	704	part001.c	FrameSetDispatcher | Failed to write FrameSet PacketId %lu to data FMQ.\nThis means there is no space left in the FMQ, which is an invalid state | [%s] Client pid=%d (%s): Sent FrameSet[%s], packetId = %lu | The write pointer has become misaligned. Writing to the queue is no longer possible. | status != android::NO_ERROR | Unexpected error code from EventFlag::wake on write: status %d
+001807e8	receiveFrameSet	996	part001.c	FrameSetDispatcher | [%s] Client pid=%d (%s): Failed to read from receive FMQ for %d packets in %lldms.\nThis probably means this client is taking more than %lld ms to process the frame.\nRetrying. | Received unexpected FrameSet | [%s] Client pid=%d (%s): stopped while receiving FrameSet | [%s] Client pid=%d (%s): expected FrameSet[%s] packetId: %lu, received FrameSet[%s] packetId: %lu, stats:\n%s
+00180bcc	FUN_00180bcc	540	part001.c	readBlocking failed: called on MessageQueue with no Eventflagconfigured or provided | Unexpected error code from EventFlag Wait status 
+00180de8	recycleSentFrameSetBeforeStopping	456	part001.c	FrameSetDispatcher | [%s] Client pid=%d (%s): Failed to recycle sent FrameSet before stopping. | [%s] Client pid=%d (%s): Recycled sent FrameSet[%s] from sendFMQ | [%s] Client pid=%d (%s): Recycled sent FrameSet[%s] from receiveFMQ, packetId %lu
+00180fb0	~FrameSetDispatcher	36	part001.c	
+00180fd4	FUN_00180fd4	88	part001.c	
+0018102c	begin	60	part001.c	
+00181068	operator++	84	part001.c	
+001810bc	FUN_001810bc	448	part001.c	
+0018127c	FUN_0018127c	88	part001.c	
+001812d4	FUN_001812d4	104	part001.c	
+0018133c	format_arg_store	60	part001.c	
+00181378	copyTo	212	part001.c	
+0018144c	read	436	part001.c	The write or read pointer has become misaligned. Reading from the queue is no longer possible.
+00181600	copyFrom	208	part001.c	
+001816d0	VsyncClock	152	part001.c	!hostTimeSource_ | libsensorscommon | Invalid host time source
+00181768	updateClockDriftFromVsync	404	part001.c	libsensorscommon | failed getting sync time from host source
+001818fc	reset	44	part001.c	
+00181928	FUN_00181928	688	part001.c	
+00181bd8	FUN_00181bd8	136	part001.c	
+00181c60	FUN_00181c60	108	part001.c	
+00181ccc	addTimePeriod	88	part001.c	
+00181d24	reset	32	part001.c	
+00181d44	recordPeriod	256	part001.c	TimeAnalyzer | error getting time: %s
+00181e44	createEventFlagHandle	280	part001.c	libeventflaghelper | Failed to create handle | Failed to allocate memory: %s
+00181f5c	createEventFlagFromHandle	132	part001.c	libeventflaghelper | Failed to create EventFlag from handle: %d
+00181fe0	assert_fail	52	part001.c	%s:%d: assertion failed: %s
+00182014	safe_strerror	100	part001.c	
+00182078	format_error_code	316	part001.c	error 
+001821b4	report_error	184	part001.c	
+0018226c	~basic_memory_buffer	44	part001.c	
+00182298	fwrite_fully	4	part001.c	
+0018229c	~format_error	4	part001.c	
+001822a0	~format_error	36	part001.c	
+001822c4	~system_error	4	part001.c	
+001822c8	~system_error	36	part001.c	
+001822ec	init	304	part001.c	
+0018241c	format_system_error	364	part001.c	{}: {}
+00182588	to_string<char,500ul>	124	part001.c	
+00182604	count_digits<4u,fmt::v7::detail::fallback_uintptr>	64	part001.c	
+00182644	utf8_decode	280	part001.c	
+0018275c	utf8_to_utf16	640	part001.c	
+001829dc	on_error	4	part001.c	
+001829e0	report_system_error	28	part001.c	
+001829fc	vformat	1380	part001.c	false
+00182f60	get	96	part001.c	
+00182fc0	vformat_to<char>	8	part001.c	
+00182fc8	vprint	168	part001.c	
+00183070	vprint	36	part001.c	
+00183094	locale_ref<std::locale>	8	part001.c	
+0018309c	get<std::locale>	20	part001.c	
+001830b0	grouping_impl<char>	136	part001.c	
+00183138	thousands_sep_impl<char>	136	part001.c	
+001831c0	decimal_point_impl<char>	136	part001.c	
+00183248	append<char>	124	part001.c	
+001832c4	vformat_to<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>	876	part001.c	false
+00183630	snprintf_float<double>	812	part001.c	
+0018395c	snprintf_float<long_double>	812	part001.c	
+00183c88	format_float<double>	2220	part001.c	
+00184534	assign_float_with_boundaries<double>	164	part001.c	
+001845d8	assign_with_boundaries<double>	148	part001.c	
+0018466c	normalize<0>	48	part001.c	
+0018469c	fallback_format<double>	1324	part001.c	
+00184bc8	format_float<long_double>	2132	part001.c	
+0018541c	fallback_format<long_double>	656	part001.c	
+001856ac	grouping_impl<wchar_t>	136	part001.c	
+00185734	thousands_sep_impl<wchar_t>	136	part001.c	
+001857bc	decimal_point_impl<wchar_t>	136	part001.c	
+00185844	append<wchar_t>	124	part001.c	
+001858c0	operator()	188	part001.c	
+0018597c	write<char,char*,int,0>	204	part001.c	
+00185a48	write<char,char*,unsigned_int,0>	172	part001.c	
+00185af4	write<char,char*,long_long,0>	216	part001.c	
+00185bcc	write<char,char*,unsigned_long_long,0>	184	part001.c	
+00185c84	write<char,char*,__int128,0>	476	part001.c	
+00185e60	write<char,char*,unsigned__int128,0>	444	part001.c	
+0018601c	write<char,std::back_insert_iterator<std::string>,float,0>	564	part001.c	
+00186250	float_writer	128	part001.c	
+001862d0	fill<char*,char>	120	part001.c	
+00186348	prettify<fmt::v7::detail::counting_iterator>	560	part001.c	
+00186578	prettify<char*>	976	part001.c	
+00186948	write_exponent<char,char*>	124	part001.c	
+001869c4	write<char,std::back_insert_iterator<std::string>,double,0>	556	part001.c	
+00186bf0	write<char,std::back_insert_iterator<std::string>,long_double,0>	624	part001.c	
+00186e60	write<char,std::back_insert_iterator<std::string>>	72	part001.c	
+00186ea8	write<char,std::back_insert_iterator<std::string>>	120	part001.c	
+00186f20	write_ptr<char,std::back_insert_iterator<std::string>,unsigned_long>	368	part001.c	
+00187090	grow	136	part001.c	
+00187118	~basic_memory_buffer	68	part001.c	
+0018715c	grow	152	part001.c	
+001871f4	~basic_memory_buffer	44	part001.c	
+00187220	~basic_memory_buffer	68	part001.c	
+00187264	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,0>	304	part001.c	
+00187394	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_int,0>	264	part001.c	
+0018749c	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_long,0>	308	part001.c	
+001875d0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_long_long,0>	276	part001.c	
+001876e4	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,__int128,0>	524	part001.c	
+001878f0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned__int128,0>	480	part001.c	
+00187ad0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	120	part001.c	
+00187b48	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,float,0>	436	part001.c	
+00187cfc	write_nonfinite<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	292	part001.c	
+00187e20	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,double,0>	432	part001.c	
+00187fd0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_double,0>	496	part001.c	
+001881c0	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	72	part001.c	
+00188208	write_ptr<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,unsigned_long>	348	part001.c	
+00188364	on_text	116	part001.c	
+001883d8	parse_replacement_field<char,fmt::v7::detail::format_handler<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>&>	896	part001.c	false
+00188758	operator()	148	part001.c	
+001887ec	parse_arg_id<char,fmt::v7::detail::id_adapter<fmt::v7::detail::format_handler<fmt::v7::detail::arg_formatter<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>,char,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>&,char>&>	412	part001.c	
+00188988	on_format_specs	792	part001.c	
+00188ca0	get_id<char>	224	part001.c	
+00188d80	compare	72	part001.c	
+00188dc8	parse_format_specs<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	328	part001.c	
+00188f10	parse_align<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	228	part001.c	
+00188ff4	parse_width<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	264	part001.c	
+001890fc	parse_precision<char,fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&>	260	part001.c	
+00189200	parse_arg_id<char,fmt::v7::detail::width_adapter<fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&,char>>	360	part001.c	
+00189368	on_dynamic_width<fmt::v7::detail::auto_id>	156	part001.c	
+00189404	on_dynamic_width<int>	156	part001.c	
+001894a0	on_dynamic_width<fmt::v7::basic_string_view<char>>	160	part001.c	
+00189540	get<char>	72	part001.c	
+00189588	parse_arg_id<char,fmt::v7::detail::precision_adapter<fmt::v7::detail::specs_checker<fmt::v7::detail::specs_handler<fmt::v7::basic_format_parse_context<char,fmt::v7::detail::error_handler>,fmt::v7::basic_format_context<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char>>>&,char>>	360	part001.c	
+001896f0	on_dynamic_precision<fmt::v7::detail::auto_id>	156	part001.c	
+0018978c	on_dynamic_precision<int>	156	part001.c	
+00189828	on_dynamic_precision<fmt::v7::basic_string_view<char>>	160	part001.c	
+001898c8	operator()	76	part001.c	
+00189914	operator()	80	part001.c	
+00189964	operator()	80	part001.c	
+001899b4	operator()	80	part001.c	
+00189a04	operator()	108	part001.c	
+00189a70	operator()	64	part001.c	
+00189ab0	write_int<int>	180	part001.c	
+00189b64	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>&>	156	part001.c	
+00189c00	on_dec	112	part001.c	
+00189c70	on_hex	132	part001.c	
+00189cf4	on_bin	132	part001.c	
+00189d78	on_oct	132	part001.c	
+00189dfc	on_num	956	part001.c	
+0018a1b8	on_chr	84	part001.c	
+0018a20c	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0018a2bc	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	368	part001.c	
+0018a42c	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_hex()::{lambda(char*)#1}>	396	part001.c	0123456789ABCDEF
+0018a5b8	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_bin()::{lambda(char*)#1}>	364	part001.c	
+0018a724	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_int>::on_oct()::{lambda(char*)#1}>	364	part001.c	
+0018a890	write_int<unsigned_int>	148	part001.c	
+0018a924	write_int<long_long>	176	part001.c	
+0018a9d4	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>&>	156	part001.c	
+0018aa70	on_dec	108	part001.c	
+0018aadc	on_hex	132	part001.c	
+0018ab60	on_bin	132	part001.c	
+0018abe4	on_oct	132	part001.c	
+0018ac68	on_num	968	part001.c	
+0018b030	on_chr	84	part001.c	
+0018b084	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0018b134	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	380	part001.c	
+0018b2b0	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_hex()::{lambda(char*)#1}>	392	part001.c	0123456789ABCDEF
+0018b438	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_bin()::{lambda(char*)#1}>	364	part001.c	
+0018b5a4	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned_long>::on_oct()::{lambda(char*)#1}>	364	part001.c	
+0018b710	write_int<unsigned_long_long>	144	part001.c	
+0018b7a0	write_int<__int128>	184	part001.c	
+0018b858	handle_int_type_spec<fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>&>	156	part001.c	
+0018b8f4	on_dec	268	part001.c	
+0018ba00	on_hex	140	part001.c	
+0018ba8c	on_bin	140	part001.c	
+0018bb18	on_oct	148	part001.c	
+0018bbac	on_num	1160	part001.c	
+0018c034	on_chr	84	part001.c	
+0018c088	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1}>	176	part001.c	
+0018c138	write_padded<(fmt::v7::align::type)2,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1}>(std::back_insert_iterator<fmt::v7::detail::buffer<char>>,int,fmt::v7::basic_string_view<char>,fmt::v7::basic_format_specs<char>const&,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_dec()::{lambda(char*)#1})::{lambda(char*)#1}>	440	part001.c	
+0018c2f0	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_hex()::{lambda(char*)#1}>	404	part001.c	0123456789ABCDEF
+0018c484	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_bin()::{lambda(char*)#1}>	372	part001.c	
+0018c5f8	write_int<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::int_writer<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,unsigned__int128>::on_oct()::{lambda(char*)#1}>	372	part001.c	
+0018c76c	write_int<unsigned__int128>	148	part001.c	
+0018c800	write	124	part001.c	false
+0018c87c	write<char,char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>>	272	part001.c	
+0018c98c	handle_char_specs<char,fmt::v7::detail::arg_formatter_base<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::error_handler>::char_spec_handler>	44	part001.c	
+0018c9b8	on_char	268	part001.c	
+0018cac4	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,float,0>	984	part001.c	
+0018ce9c	parse_float_type_spec<fmt::v7::detail::error_handler,char>	228	part001.c	
+0018cf80	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,double,0>	984	part001.c	
+0018d358	write<char,std::back_insert_iterator<fmt::v7::detail::buffer<char>>,long_double,0>	1048	part001.c	
+0018d770	write	92	part001.c	
+0018d7cc	handle_cstring_type_spec<char,fmt::v7::detail::arg_formatter_base<std::back_insert_iterator<fmt::v7::detail::buffer<char>>,char,fmt::v7::detail::error_handler>::cstring_spec_handler>	84	part001.c	
+0018d820	write	116	part001.c	
+0018d894	normalize<1>	48	part001.c	
+0018d8c4	on_digit	284	part001.c	
+0018d9e0	round	96	part001.c	
+0018da40	operator<<=	184	part001.c	
+0018daf8	assign_pow10	228	part001.c	
+0018dbdc	assign	116	part001.c	
+0018dc50	divmod_assign	280	part001.c	
+0018dd68	compare	160	part001.c	
+0018de08	add_compare	276	part001.c	
+0018df1c	grow	152	part001.c	
+0018dfb4	~basic_memory_buffer	44	part001.c	
+0018dfe0	~basic_memory_buffer	68	part001.c	
+0018e024	square	456	part001.c	
+0018e1ec	remove_leading_zeros	100	part001.c	
+0018e250	move	144	part001.c	
+0018e2e0	multiply	160	part001.c	
+0018e380	subtract_aligned	112	part001.c	
+0018e3f0	multiply	140	part001.c	
+0018e47c	on_start	140	part001.c	
+0018e508	on_digit	280	part001.c	
+0018e620	__letf2	212	part001.c	
+0018e6f4	__getf2	212	part001.c	
+0018e7c8	__unordtf2	72	part001.c	
+0018e810	__floatditf	116	part001.c	
+0018e884	__multf3	1248	part001.c	
+0018ed64	__subtf3	28	part001.c	
+0018ed80	__addtf3	1244	part001.c	
+0018f25c	__udivti3	8	part001.c	
+0018f264	__udivmodti4	644	part001.c	
+0018f4e8	__fe_getround	44	part001.c	
+0018f514	__fe_raise_inexact	20	part001.c	
+0018f530	FUN_0018f530	20	part001.c	

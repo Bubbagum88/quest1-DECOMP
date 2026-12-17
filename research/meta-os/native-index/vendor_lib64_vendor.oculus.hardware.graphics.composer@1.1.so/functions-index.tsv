@@ -1,0 +1,203 @@
+address	name	size	chunk	strings_referenced
+0010e834	__on_dlclose	12	part001.c	
+0010e840	__emutls_unregister_key	4	part001.c	
+0010e848	static_constructor	304	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010e978	set	140	part001.c	
+0010ea04	string<decltype(nullptr)>	152	part001.c	
+0010ea9c	set	140	part001.c	
+0010eb28	static_destructor	208	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010ebf8	interfaceChain	240	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010ece8	~hidl_vec	100	part001.c	
+0010ed4c	debug	16	part001.c	
+0010ed5c	interfaceDescriptor	148	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010edf0	getHashChain	204	part001.c	
+0010eebc	setHALInstrumentation	16	part001.c	
+0010eecc	linkToDeath	32	part001.c	
+0010eeec	ping	16	part001.c	
+0010eefc	getDebugInfo	124	part001.c	
+0010ef78	notifySyspropsChanged	44	part001.c	
+0010efa4	unlinkToDeath	32	part001.c	
+0010efc4	castFrom	192	part001.c	
+0010f084	castFrom	164	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010f128	castInterface<vendor::oculus::hardware::graphics::composer::V1_1::IComposer,vendor::oculus::hardware::graphics::composer::V1_0::IComposer,vendor::oculus::hardware::graphics::composer::V1_1::BpHwComposer>	484	part001.c	
+0010f30c	castFrom	164	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+0010f3b0	castInterface<vendor::oculus::hardware::graphics::composer::V1_1::IComposer,android::hidl::base::V1_0::IBase,vendor::oculus::hardware::graphics::composer::V1_1::BpHwComposer>	484	part001.c	
+0010f594	BpHwComposer	364	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+0010f700	BpHwComposer	360	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+0010f868	_hidl_isDynamicRefreshRateSupported	644	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::isDynamicRefreshRateSupported::client
+0010faec	_hidl_getDefaultRefreshRate	652	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getDefaultRefreshRate::client
+0010fd78	_hidl_getActiveRefreshRate	652	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getActiveRefreshRate::client
+00110004	_hidl_getRefreshRates	696	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | Null synchronous callback passed. | HIDL::IComposer::getRefreshRates::client
+001102bc	_hidl_setRefreshRate	676	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::setRefreshRate::client
+00110560	_hidl_triggerWritebackCac	652	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::triggerWritebackCac::client
+001107ec	_hidl_allowTidMaximumPriorityContext	676	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::allowTidMaximumPriorityContext::client
+00110a90	_hidl_allowUidHighPriorityContext	676	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::allowUidHighPriorityContext::client
+00110d34	_hidl_sendBacklightMatrix	716	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::sendBacklightMatrix::client
+00111000	_hidl_sendBluDebugSpiMessage	716	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::sendBluDebugSpiMessage::client
+001112cc	_hidl_getBacklightMatrix	688	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | Null synchronous callback passed. | HIDL::IComposer::getBacklightMatrix::client
+0011157c	isVariableRefreshRateSupported	16	part001.c	
+0011158c	setVariableRefreshRateEnabled	24	part001.c	
+001115a4	triggerVsync	20	part001.c	
+001115b8	isDynamicRefreshRateSupported	8	part001.c	
+001115c0	getDefaultRefreshRate	8	part001.c	
+001115c8	getActiveRefreshRate	8	part001.c	
+001115d0	getRefreshRates	148	part001.c	
+00111664	setRefreshRate	12	part001.c	
+00111670	triggerWritebackCac	8	part001.c	
+00111678	allowTidMaximumPriorityContext	12	part001.c	
+00111684	allowUidHighPriorityContext	12	part001.c	
+00111690	sendBacklightMatrix	16	part001.c	
+001116a0	sendBluDebugSpiMessage	16	part001.c	
+001116b0	getBacklightMatrix	168	part001.c	
+00111758	interfaceChain	164	part001.c	
+001117fc	debug	24	part001.c	
+00111814	interfaceDescriptor	164	part001.c	
+001118b8	getHashChain	164	part001.c	
+0011195c	setHALInstrumentation	16	part001.c	
+0011196c	linkToDeath	460	part001.c	
+00111b38	ping	16	part001.c	
+00111b48	getDebugInfo	164	part001.c	
+00111bec	notifySyspropsChanged	16	part001.c	
+00111bfc	unlinkToDeath	432	part001.c	
+00111dac	BnHwComposer	480	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+00111f8c	operator=	116	part001.c	
+00112000	get	88	part001.c	
+00112058	get	88	part001.c	
+001120b0	BnHwComposer	488	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+00112298	~BnHwComposer	240	part001.c	
+00112388	eraseIfEqual	160	part001.c	
+00112428	~BnHwComposer	44	part001.c	
+00112454	~BnHwComposer	48	part001.c	
+00112484	~BnHwComposer	56	part001.c	
+001124bc	~BnHwComposer	52	part001.c	
+001124f0	~BnHwComposer	8	part001.c	
+001124f8	~BnHwComposer	16	part001.c	
+00112508	_hidl_isDynamicRefreshRateSupported	400	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::isDynamicRefreshRateSupported::server
+00112698	_hidl_getDefaultRefreshRate	396	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getDefaultRefreshRate::server
+00112824	_hidl_getActiveRefreshRate	396	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getActiveRefreshRate::server
+001129b0	_hidl_getRefreshRates	432	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getRefreshRates::server | vendor.oculus.hardware.graphics.composer@1.1::Composer | getRefreshRates: _hidl_cb not called, but must be called once.
+00112b60	_hidl_setRefreshRate	428	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::setRefreshRate::server
+00112d0c	_hidl_triggerWritebackCac	396	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::triggerWritebackCac::server
+00112e98	_hidl_allowTidMaximumPriorityContext	428	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::allowTidMaximumPriorityContext::server
+00113044	_hidl_allowUidHighPriorityContext	428	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::allowUidHighPriorityContext::server
+001131f0	_hidl_sendBacklightMatrix	452	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::sendBacklightMatrix::server
+001133b4	_hidl_sendBluDebugSpiMessage	452	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::sendBluDebugSpiMessage::server
+00113578	_hidl_getBacklightMatrix	464	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer | HIDL::IComposer::getBacklightMatrix::server | vendor.oculus.hardware.graphics.composer@1.1::Composer | getBacklightMatrix: _hidl_cb not called, but must be called once.
+00113748	ping	16	part001.c	
+00113758	getDebugInfo	164	part001.c	
+001137fc	onTransact	1024	part001.c	
+00113bfc	BsComposer	328	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+00113d44	BsComposer	288	part001.c	vendor.oculus.hardware.graphics.composer@1.1 | IComposer
+00113e64	addOnewayTask	180	part001.c	Passthrough oneway function queue exceeds maximum size.
+00113f18	tryGetService	12	part001.c	
+00113f24	getServiceInternal<vendor::oculus::hardware::graphics::composer::V1_1::BpHwComposer,vendor::oculus::hardware::graphics::composer::V1_1::IComposer,void,void>	348	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+00114080	getService	12	part001.c	
+0011408c	registerAsService	144	part001.c	
+0011411c	registerForNotifications	264	part001.c	vendor.oculus.hardware.graphics.composer@1.1::IComposer
+00114224	isRemote	8	part001.c	
+0011422c	~BpInterface	4	part001.c	
+00114230	~IBase	8	part001.c	
+00114238	~IBase	40	part001.c	
+00114260	~IBase	20	part001.c	
+00114274	~IBase	48	part001.c	
+001142a4	onAsBinder	8	part001.c	
+001142ac	onAsBinder	8	part001.c	
+001142b4	isRemote	8	part001.c	
+001142bc	~BpHwComposer	172	part001.c	
+00114368	~BpHwComposer	184	part001.c	
+00114420	~BpHwComposer	160	part001.c	
+001144c0	~BpHwComposer	180	part001.c	
+00114574	~BpHwComposer	160	part001.c	
+00114614	~BpHwComposer	176	part001.c	
+001146c4	~BpHwComposer	156	part001.c	
+00114760	~BpHwComposer	180	part001.c	
+00114814	~BpHwComposer	180	part001.c	
+001148c8	~BpHwComposer	192	part001.c	
+00114988	interfaceChain	400	part001.c	Null synchronous callback passed. | HIDL::IComposer::interfaceChain::passthrough
+00114b18	debug	324	part001.c	HIDL::IComposer::debug::passthrough
+00114c5c	interfaceDescriptor	400	part001.c	Null synchronous callback passed. | HIDL::IComposer::interfaceDescriptor::passthrough
+00114dec	getHashChain	400	part001.c	Null synchronous callback passed. | HIDL::IComposer::getHashChain::passthrough
+00114f7c	setHALInstrumentation	52	part001.c	
+00114fb0	linkToDeath	376	part001.c	HIDL::IComposer::linkToDeath::passthrough
+00115128	ping	300	part001.c	HIDL::IComposer::ping::passthrough
+00115254	getDebugInfo	400	part001.c	Null synchronous callback passed. | HIDL::IComposer::getDebugInfo::passthrough
+001153e4	notifySyspropsChanged	312	part001.c	HIDL::IComposer::notifySyspropsChanged::passthrough
+0011551c	unlinkToDeath	360	part001.c	HIDL::IComposer::unlinkToDeath::passthrough
+00115684	~BsComposer	120	part001.c	
+001156fc	~BsComposer	128	part001.c	
+0011577c	isVariableRefreshRateSupported	352	part001.c	HIDL::IComposer::isVariableRefreshRateSupported::passthrough
+001158dc	setVariableRefreshRateEnabled	364	part001.c	HIDL::IComposer::setVariableRefreshRateEnabled::passthrough
+00115a48	triggerVsync	364	part001.c	HIDL::IComposer::triggerVsync::passthrough
+00115bb4	isDynamicRefreshRateSupported	352	part001.c	HIDL::IComposer::isDynamicRefreshRateSupported::passthrough
+00115d14	getDefaultRefreshRate	356	part001.c	HIDL::IComposer::getDefaultRefreshRate::passthrough
+00115e78	getActiveRefreshRate	356	part001.c	HIDL::IComposer::getActiveRefreshRate::passthrough
+00115fdc	getRefreshRates	400	part001.c	Null synchronous callback passed. | HIDL::IComposer::getRefreshRates::passthrough
+0011616c	setRefreshRate	364	part001.c	HIDL::IComposer::setRefreshRate::passthrough
+001162d8	triggerWritebackCac	356	part001.c	HIDL::IComposer::triggerWritebackCac::passthrough
+0011643c	allowTidMaximumPriorityContext	364	part001.c	HIDL::IComposer::allowTidMaximumPriorityContext::passthrough
+001165a8	allowUidHighPriorityContext	364	part001.c	HIDL::IComposer::allowUidHighPriorityContext::passthrough
+00116714	sendBacklightMatrix	380	part001.c	HIDL::IComposer::sendBacklightMatrix::passthrough
+00116890	sendBluDebugSpiMessage	380	part001.c	HIDL::IComposer::sendBluDebugSpiMessage::passthrough
+00116a0c	getBacklightMatrix	416	part001.c	Null synchronous callback passed. | HIDL::IComposer::getBacklightMatrix::passthrough
+00116bac	~BsComposer	108	part001.c	
+00116c18	~BsComposer	128	part001.c	
+00116c98	~BsComposer	132	part001.c	
+00116d1c	~BsComposer	140	part001.c	
+00116da8	~__vector_base	56	part001.c	
+00116de0	clear	96	part001.c	
+00116e40	__throw_bad_function_call	12	part001.c	
+00116e4c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+00116f0c	__find_equal<std::string>	292	part001.c	
+00117030	__insert_node_at	84	part001.c	
+00117084	__tree_balance_after_insert<std::__tree_node_base<void*>*>	408	part001.c	
+0011721c	operator=	140	part001.c	
+001172a8	~__func	4	part001.c	
+001172ac	__clone	36	part001.c	
+001172d0	__clone	16	part001.c	
+001172e0	destroy	4	part001.c	
+001172e4	operator()	184	part001.c	
+0011739c	__emplace_unique_key_args<std::string,std::piecewise_construct_t_const&,std::tuple<std::string&&>,std::tuple<>>	192	part001.c	
+0011745c	__find_equal<std::string>	292	part001.c	
+00117580	__insert_node_at	84	part001.c	
+001175d4	__clone	36	part001.c	
+001175f8	__clone	16	part001.c	
+00117608	operator()	184	part001.c	
+001176c0	__erase_unique<std::string>	68	part001.c	
+00117704	find<std::string>	268	part001.c	
+00117810	erase	112	part001.c	
+00117880	__remove_node_pointer	132	part001.c	
+00117904	__tree_remove<std::__tree_node_base<void*>*>	948	part001.c	
+00117cb8	__erase_unique<std::string>	68	part001.c	
+00117cfc	find<std::string>	268	part001.c	
+00117e08	erase	112	part001.c	
+00117e78	operator=	268	part001.c	hidl_vec can't hold more than 2^32 elements.
+00117f84	operator=	200	part001.c	hidl_vec can't hold more than 2^32 elements.
+0011804c	StatusOf<bool,android::sp<vendor::oculus::hardware::graphics::composer::V1_1::IComposer>>	180	part001.c	cannot call statusOf on an OK Status or an unchecked status
+00118100	__value_func	104	part001.c	
+00118168	__push_back_slow_path<android::sp<android::hardware::hidl_binder_death_recipient>>	336	part001.c	
+001182b8	~__split_buffer	56	part001.c	
+001182f0	__destruct_at_end	92	part001.c	
+0011834c	__destruct_at_end	100	part001.c	
+001183b0	operator=	100	part001.c	
+00118414	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+00118488	find<android::wp<android::hidl::base::V1_0::IBase>>	116	part001.c	
+001184fc	erase	68	part001.c	
+00118540	__clone	64	part001.c	
+00118580	__clone	32	part001.c	
+001185a0	operator()	328	part001.c	vendor.oculus.hardware.graphics.composer@1.1::Composer | getRefreshRates: _hidl_cb called a second time, but must be called once.
+001186e8	__clone	64	part001.c	
+00118728	__clone	32	part001.c	
+00118748	operator()	284	part001.c	vendor.oculus.hardware.graphics.composer@1.1::Composer | getBacklightMatrix: _hidl_cb called a second time, but must be called once.
+00118864	operator.cast.to.sp	76	part001.c	
+001188b0	~Return	60	part001.c	
+001188ec	__clone	56	part001.c	
+00118924	__clone	24	part001.c	
+0011893c	operator()	108	part001.c	
+001189a8	~__func	44	part001.c	
+001189d4	~__func	72	part001.c	
+00118a1c	__clone	88	part001.c	
+00118a74	__clone	44	part001.c	
+00118aa0	destroy	32	part001.c	
+00118ac0	destroy_deallocate	60	part001.c	
+00118afc	operator()	140	part001.c	
+00118b90	FUN_00118b90	20	part001.c	
