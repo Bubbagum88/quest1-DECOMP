@@ -319,8 +319,9 @@ How the memory is handed out [read: strings and symbols]:
   dropped to read-only for clients (`ashmem_set_prot_region`), and a
   read-only dup of the FD goes back in the reply.
 - `SharedMemoryRequest::MemoryType` has 8 values. The daemon has exactly 8
-  shared-data brokers: **head, controller, hand, eye, face, body, anchor,
-  orthofit** [inferred that these are the 8 types].
+  shared-data brokers: **anchor, body, controller, eye, face, hand, head,
+  orthofit**, the 8 `MemoryType` values 0 to 7 in that order (read; see
+  `specs/interfaces/tracking-shm.md`).
 - Requests are refused when the client isn't registered or not focused
   ("requested shared memory region when not registered/focused", "getSharedMemory denied").
   Head tracking returns nothing without `vrfocus` running [headset].

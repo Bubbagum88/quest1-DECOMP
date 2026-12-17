@@ -171,8 +171,8 @@ The service calls back `getTrackingModeFlags` on the client. Each tracker
 type has its own ashmem block, made read-only before the FD is duplicated to
 the client; a request from a client that is not registered or not focused is
 refused. `SharedMemoryRequest::MemoryType` has 8 values; the daemon's 8
-shared-memory brokers are head, controller, hand, eye, face, body, anchor and
-orthofit (inferred to be the same 8).
+shared-memory brokers are anchor, body, controller, eye, face, hand, head and
+orthofit, the `MemoryType` values 0 to 7 (read; see `tracking-shm.md`).
 
 The other binder interfaces trackingservice serves and uses, with their
 method names, are listed in [../../map/vr-runtime-stack.md](../../map/vr-runtime-stack.md)
