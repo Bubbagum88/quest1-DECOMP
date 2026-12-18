@@ -1,4 +1,4 @@
-# How far the SystemUX and VrShell specs are (2026-12-01, updated 2026-12-14)
+# How far the SystemUX and VrShell specs are (2026-12-01, updated 2026-12-18)
 
 Measured 2026-12-01 for the maintainer: "what percentage is it at". Firmware
 `user-49845030443200410` (v50); SystemUX code 455910822, VrShell code
@@ -30,7 +30,7 @@ are scored.
 
 | Panel | Java files | Score | Specs |
 | --- | --- | --- | --- |
-| Menu bar (AnytimeUI): pins, recents, toasts | 115 | 1 | 02, 04, 07, 12, 13 |
+| Menu bar (AnytimeUI): pins, recents, toasts | 115 | 1 | 02, 04, 07, 12, 13, 60 |
 | Library | 101 | 1 | 01, 15 |
 | Notifications | 32 | 1 | 13 |
 | Profile | 36 | 1 | 16 |
