@@ -73,10 +73,9 @@ a mode. (read) Camera pixels never pass through it.
 At registration, each capability is created only if a gatekeeper flag named
 `oculus_mr_capability_<lowercase name>` is true. The default used when the
 gatekeeper cannot answer (the reader is not yet set, or no service answers) is
-a per-capability table; we read it: **Passthrough = true**, Playspace = true,
-IntrusionDetection = true, Fiducials = false, SceneObjects/Recognition/
-SpatialPersistence/VogonReconstruction = see table (rows 3,4,7,8 read as
-false). A system property `persist.oculus.gk_override.<flag name>` set to
+a per-capability table; we read it: **true** for Passthrough, Playspace, IntrusionDetection,
+Streaming_Deprecated, VogonReconstruction and SceneObjects; **false** for Fiducials,
+Recognition and SpatialPersistence. A system property `persist.oculus.gk_override.<flag name>` set to
 `1`/`0` overrides the gatekeeper for that flag. A skipped capability logs
 "registered but was skipped due to killswitch". (read)
 
