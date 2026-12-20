@@ -79,8 +79,15 @@ Recognition and SpatialPersistence. A system property `persist.oculus.gk_overrid
 `1`/`0` overrides the gatekeeper for that flag. A skipped capability logs
 "registered but was skipped due to killswitch". (read)
 
-So on a build with no gatekeeper account, Passthrough is **not** expected to
-be switched off by the gate unless the gatekeeper explicitly answers false.
+**Seen on a headset (Lineage image 19 vs 21):** on 19 the gatekeeper answered
+`oculus_mr_capability_passthrough=false` even though the default was true, so
+Passthrough (and Playspace) were skipped and nothing could start it. On 21 the
+same read answers `true`, the capability list shows Passthrough and Playspace
+registered (off), four cameras open when passthrough is requested from Meta's
+menu, and the shell overlay creates its passthrough layer. So the gate was the
+blocker on 19, not the cameras or the HAL. Why the gatekeeper answered false on
+19 is not proven; it comes from the device-config/preferences path, which the
+19 combination had broken. (capture, from the bring-up thread's logs)
 
 ## Still open
 
