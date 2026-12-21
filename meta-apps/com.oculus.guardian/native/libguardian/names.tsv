@@ -12,12 +12,12 @@ address	ghidra_name	suggested_name	basis	evidence
 002ca884	_INIT_5	_INIT_5	symbol	
 002ca8d8	_INIT_8	_INIT_8	symbol	
 002cabc0	FUN_002cabc0	FUN_002cabc0	none	
-002caccc	FUN_002caccc	FUN_002caccc	none	
+002caccc	FUN_002caccc	ControllerRequired::BuildStateMachine	checklist	checklist-s4-other-part00.md#1
 002cb528	FUN_002cb528	FUN_002cb528	none	
 002cb598	FUN_002cb598	FUN_002cb598	none	
 002cb5a4	FUN_002cb5a4	FUN_002cb5a4	none	
 002cb5b4	FUN_002cb5b4	GuardianSetup::BuildDialogLaunchParams	checklist	checklist-s3-system-ipc-part00.md#3
-002cb624	FUN_002cb624	FUN_002cb624	none	
+002cb624	FUN_002cb624	Glue::Thunk	checklist	checklist-s4-other-part00.md#2
 002cb62c	FUN_002cb62c	FUN_002cb62c	none	
 002cb66c	FUN_002cb66c	FUN_002cb66c	none	
 002cb6ac	FUN_002cb6ac	FUN_002cb6ac	none	
@@ -43,12 +43,12 @@ address	ghidra_name	suggested_name	basis	evidence
 002cbe94	FUN_002cbe94	FUN_002cbe94	none	
 002cbea0	FUN_002cbea0	FUN_002cbea0	none	
 002cbeb0	FUN_002cbeb0	FUN_002cbeb0	none	
-002cbee0	FUN_002cbee0	FUN_002cbee0	none	
+002cbee0	FUN_002cbee0	ControllerRequired::UpdateShowIfRequired	checklist	checklist-s4-other-part00.md#3
 002cbf2c	FUN_002cbf2c	FUN_002cbf2c	none	
 002cbf38	FUN_002cbf38	FUN_002cbf38	none	
 002cbf48	FUN_002cbf48	FUN_002cbf48	none	
-002cbf78	FUN_002cbf78	FUN_002cbf78	none	
-002cc098	FUN_002cc098	FUN_002cc098	none	
+002cbf78	FUN_002cbf78	ControllerRequired::HandleHostUiCommand	checklist	checklist-s4-other-part00.md#4
+002cc098	FUN_002cc098	ControllerRequired::SendSwitchToHand	checklist	checklist-s4-other-part00.md#5
 002cc0ac	FUN_002cc0ac	FUN_002cc0ac	none	
 002cc0b8	FUN_002cc0b8	FUN_002cc0b8	none	
 002cc2f4	FUN_002cc2f4	FUN_002cc2f4	none	
@@ -60,7 +60,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002cc69c	FUN_002cc69c	FUN_002cc69c	none	
 002cc6f0	_INIT_9	_INIT_9	symbol	
 002cc9d8	FUN_002cc9d8	FUN_002cc9d8	none	
-002cca98	FUN_002cca98	FUN_002cca98	none	
+002cca98	FUN_002cca98	DebugError::BuildStateMachine	checklist	checklist-s4-other-part00.md#6
 002cceb4	FUN_002cceb4	FUN_002cceb4	none	
 002ccec4	FUN_002ccec4	FUN_002ccec4	none	
 002ccee8	FUN_002ccee8	FUN_002ccee8	none	
@@ -72,14 +72,14 @@ address	ghidra_name	suggested_name	basis	evidence
 002ccfd4	FUN_002ccfd4	FUN_002ccfd4	none	
 002cd044	FUN_002cd044	FUN_002cd044	none	
 002cd054	FUN_002cd054	FUN_002cd054	none	
-002cd084	FUN_002cd084	FUN_002cd084	none	
+002cd084	FUN_002cd084	DebugError::UpdateIdle	checklist	checklist-s4-other-part00.md#7
 002cd188	FUN_002cd188	FUN_002cd188	none	
 002cd194	FUN_002cd194	FUN_002cd194	none	
 002cd25c	FUN_002cd25c	FUN_002cd25c	none	
 002cd2d0	FUN_002cd2d0	FUN_002cd2d0	none	
 002cd36c	FUN_002cd36c	FUN_002cd36c	none	
 002cd37c	FUN_002cd37c	FUN_002cd37c	none	
-002cd3ac	FUN_002cd3ac	FUN_002cd3ac	none	
+002cd3ac	FUN_002cd3ac	DebugError::UpdateShowing	checklist	checklist-s4-other-part00.md#8
 002cd40c	FUN_002cd40c	FUN_002cd40c	none	
 002cd4e0	FUN_002cd4e0	FUN_002cd4e0	none	
 002cd4ec	FUN_002cd4ec	FUN_002cd4ec	none	
@@ -89,9 +89,9 @@ address	ghidra_name	suggested_name	basis	evidence
 002cd648	FUN_002cd648	FUN_002cd648	none	
 002cd698	FUN_002cd698	FUN_002cd698	none	
 002cd6ec	_INIT_10	_INIT_10	symbol	
-002cd988	FUN_002cd988	FUN_002cd988	none	
+002cd988	FUN_002cd988	DebugDraw::CreateLineProgram	checklist	checklist-s4-other-part00.md#9
 002cda10	FUN_002cda10	FUN_002cda10	none	
-002cda18	FUN_002cda18	GuardianDebugLines::BuildFromPoints	tag	GuardianDebugLines::BuildFromPoints
+002cda18	FUN_002cda18	DebugDraw::BuildLineMesh	checklist	checklist-s4-other-part00.md#10
 002cdc94	FUN_002cdc94	FUN_002cdc94	none	
 002cdd70	FUN_002cdd70	FUN_002cdd70	none	
 002cdef8	FUN_002cdef8	FUN_002cdef8	none	
@@ -243,9 +243,9 @@ address	ghidra_name	suggested_name	basis	evidence
 002d77e0	FUN_002d77e0	FUN_002d77e0	none	
 002d78e0	FUN_002d78e0	FUN_002d78e0	none	
 002d7900	_INIT_12	_INIT_12	symbol	
-002d7c18	FUN_002d7c18	FUN_002d7c18	none	
+002d7c18	FUN_002d7c18	DebugText::Init	checklist	checklist-s4-other-part00.md#11
 002d7d64	FUN_002d7d64	FUN_002d7d64	none	
-002d7dd8	FUN_002d7dd8	FUN_002d7dd8	none	
+002d7dd8	FUN_002d7dd8	DebugText::BuildMesh	checklist	checklist-s4-other-part00.md#12
 002d8804	FUN_002d8804	FUN_002d8804	none	
 002d88a0	FUN_002d88a0	FUN_002d88a0	none	
 002d8ad4	FUN_002d8ad4	FUN_002d8ad4	none	
@@ -268,21 +268,21 @@ address	ghidra_name	suggested_name	basis	evidence
 002d9990	FUN_002d9990	FUN_002d9990	none	
 002d99e4	_INIT_14	_INIT_14	symbol	
 002d9ccc	FUN_002d9ccc	FUN_002d9ccc	none	
-002d9d9c	FUN_002d9d9c	FUN_002d9d9c	none	
+002d9d9c	FUN_002d9d9c	ForceShowBoundary::BuildStateMachine	checklist	checklist-s4-other-part00.md#13
 002da440	FUN_002da440	FUN_002da440	none	
 002da44c	FUN_002da44c	FUN_002da44c	none	
 002da47c	FUN_002da47c	FUN_002da47c	none	
 002da48c	FUN_002da48c	FUN_002da48c	none	
-002da4bc	FUN_002da4bc	FUN_002da4bc	none	
+002da4bc	FUN_002da4bc	ForceShowBoundary::UpdateNormal	checklist	checklist-s4-other-part00.md#14
 002da524	FUN_002da524	FUN_002da524	none	
 002da530	FUN_002da530	FUN_002da530	none	
 002da540	FUN_002da540	FUN_002da540	none	
-002da570	FUN_002da570	FUN_002da570	none	
+002da570	FUN_002da570	ForceShowBoundary::UpdateIndefinite	checklist	checklist-s4-other-part00.md#15
 002da61c	FUN_002da61c	FUN_002da61c	none	
 002da634	FUN_002da634	FUN_002da634	none	
 002da640	FUN_002da640	FUN_002da640	none	
 002da650	FUN_002da650	FUN_002da650	none	
-002da680	FUN_002da680	FUN_002da680	none	
+002da680	FUN_002da680	ForceShowBoundary::UpdateTimed	checklist	checklist-s4-other-part00.md#16
 002da76c	FUN_002da76c	FUN_002da76c	none	
 002da778	FUN_002da778	GlUtil::DrainGlErrors	checklist	checklist-s2-render-trigger-part00.md#1
 002da8c4	FUN_002da8c4	FUN_002da8c4	none	
@@ -302,7 +302,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002dbb54	FUN_002dbb54	FUN_002dbb54	none	
 002dbd40	FUN_002dbd40	FUN_002dbd40	none	
 002dbed0	FUN_002dbed0	FUN_002dbed0	none	
-002dc054	FUN_002dc054	FUN_002dc054	none	
+002dc054	FUN_002dc054	GlUtil::CompileProgramWrapper	checklist	checklist-s4-other-part00.md#17
 002dc07c	FUN_002dc07c	GlUtil::BuildShaderProgram	checklist	checklist-s2-render-trigger-part00.md#2
 002dc568	FUN_002dc568	GlProgram__FUN_002dc568	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp
 002dc5bc	FUN_002dc5bc	GlUtil::CompileShader	checklist	checklist-s2-render-trigger-part00.md#3
@@ -319,15 +319,15 @@ address	ghidra_name	suggested_name	basis	evidence
 002dd068	FUN_002dd068	FUN_002dd068	none	
 002dd288	FUN_002dd288	FUN_002dd288	none	
 002dd384	FUN_002dd384	FUN_002dd384	none	
-002dd4b0	FUN_002dd4b0	FUN_002dd4b0	none	
+002dd4b0	FUN_002dd4b0	GlanceableBounds::BuildStateMachine	checklist	checklist-s4-other-part00.md#18
 002dd8b8	FUN_002dd8b8	FUN_002dd8b8	none	
 002dd8c4	FUN_002dd8c4	FUN_002dd8c4	none	
 002dd8d4	FUN_002dd8d4	FUN_002dd8d4	none	
-002dd904	FUN_002dd904	FUN_002dd904	none	
+002dd904	FUN_002dd904	GlanceableBounds::UpdateOff	checklist	checklist-s4-other-part00.md#19
 002dd944	FUN_002dd944	FUN_002dd944	none	
 002dd950	FUN_002dd950	FUN_002dd950	none	
 002dd960	FUN_002dd960	FUN_002dd960	none	
-002dd990	FUN_002dd990	FUN_002dd990	none	
+002dd990	FUN_002dd990	GlanceableBounds::UpdateOn	checklist	checklist-s4-other-part00.md#20
 002dd9f8	FUN_002dd9f8	FUN_002dd9f8	none	
 002dda10	FUN_002dda10	FUN_002dda10	none	
 002dda1c	FUN_002dda1c	FUN_002dda1c	none	
@@ -347,15 +347,15 @@ address	ghidra_name	suggested_name	basis	evidence
 002dfe1c	FUN_002dfe1c	GuardianADBCommands__FUN_002dfe1c	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002dfe88	FUN_002dfe88	GuardianADBCommands__FUN_002dfe88	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002dff10	FUN_002dff10	GuardianADBCommands__FUN_002dff10	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
-002dff94	FUN_002dff94	GuardianADBCommands__FUN_002dff94	source	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
+002dff94	FUN_002dff94	GuardianADBCommands::HandleMiscCmd	checklist	checklist-s4-other-part00.md#21
 002e0108	FUN_002e0108	GuardianADBCommands__FUN_002e0108	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002e0364	FUN_002e0364	GuardianADBCommands::DumpStatusJson	checklist	checklist-s2-render-trigger-part00.md#4
 002e07e0	FUN_002e07e0	GuardianADBCommands__FUN_002e07e0	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002e097c	FUN_002e097c	GuardianADBCommands__FUN_002e097c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
-002e0c6c	FUN_002e0c6c	GuardianADBCommands__FUN_002e0c6c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
+002e0c6c	FUN_002e0c6c	GuardianADBCommands::HandleSetConfigParam	checklist	checklist-s4-other-part00.md#22
 002e0db4	FUN_002e0db4	GuardianADBCommands__FUN_002e0db4	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
-002e0fb4	FUN_002e0fb4	GuardianADBCommands__FUN_002e0fb4	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
-002e1160	FUN_002e1160	GuardianADBCommands__FUN_002e1160	source	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
+002e0fb4	FUN_002e0fb4	GuardianADBCommands::HandleStatsCounter	checklist	checklist-s4-other-part00.md#23
+002e1160	FUN_002e1160	GuardianADBCommands::HandleSettingsCmd	checklist	checklist-s4-other-part00.md#24
 002e1464	FUN_002e1464	GuardianADBCommands__FUN_002e1464	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002e171c	FUN_002e171c	GuardianADBCommands__FUN_002e171c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp
 002e2f90	FUN_002e2f90	string_view::substr	tag	string_view::substr
@@ -454,12 +454,12 @@ address	ghidra_name	suggested_name	basis	evidence
 002e75e0	FUN_002e75e0	FUN_002e75e0	none	
 002e7634	_INIT_17	_INIT_17	symbol	
 002e791c	FUN_002e791c	FUN_002e791c	none	
-002e794c	FUN_002e794c	GuardianAudioRequests__FUN_002e794c	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
-002e7a08	FUN_002e7a08	GuardianAudioRequests__FUN_002e7a08	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
-002e7acc	FUN_002e7acc	GuardianAudioRequests__FUN_002e7acc	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
+002e794c	FUN_002e794c	GuardianAudio::TrackRequestedMode	checklist	checklist-s4-other-part00.md#25
+002e7a08	FUN_002e7a08	GuardianAudio::SetBackgroundAmbience	checklist	checklist-s4-other-part00.md#26
+002e7acc	FUN_002e7acc	GuardianAudio::RequestPersistentLoop	checklist	checklist-s4-other-part00.md#27
 002e7c1c	FUN_002e7c1c	GuardianAudioRequests__FUN_002e7c1c	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
-002e7c74	FUN_002e7c74	GuardianAudioRequests__FUN_002e7c74	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
-002e7dc4	FUN_002e7dc4	GuardianAudioRequests__FUN_002e7dc4	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp
+002e7c74	FUN_002e7c74	GuardianAudio::RequestOnDemandLoop	checklist	checklist-s4-other-part00.md#28
+002e7dc4	FUN_002e7dc4	GuardianAudio::RequestOnDemandOneShot	checklist	checklist-s4-other-part00.md#29
 002e7f14	FUN_002e7f14	FUN_002e7f14	none	
 002e7ff4	FUN_002e7ff4	FUN_002e7ff4	none	
 002e8034	FUN_002e8034	GuardianBoundary::BuildFromPoints	tag	GuardianBoundary::BuildFromPoints
@@ -477,12 +477,12 @@ address	ghidra_name	suggested_name	basis	evidence
 002e93fc	FUN_002e93fc	FUN_002e93fc	none	
 002e9450	_INIT_19	_INIT_19	symbol	
 002e9738	FUN_002e9738	FUN_002e9738	none	
-002e980c	FUN_002e980c	FUN_002e980c	none	
+002e980c	FUN_002e980c	GuardianProximity::UpdateFrame	checklist	checklist-s4-other-part00.md#30
 002e9ac8	FUN_002e9ac8	FUN_002e9ac8	none	
 002e9b5c	FUN_002e9b5c	FUN_002e9b5c	none	
 002e9c68	FUN_002e9c68	GuardianTrigger::CalculateAllDeviceTriggerDistance	checklist	checklist-s2-render-trigger-part00.md#5
 002ea078	FUN_002ea078	FUN_002ea078	none	
-002ea11c	FUN_002ea11c	FUN_002ea11c	none	
+002ea11c	FUN_002ea11c	GuardianProximity::ThrottleUpdate	checklist	checklist-s4-other-part00.md#31
 002ea294	FUN_002ea294	FUN_002ea294	none	
 002ea6ec	FUN_002ea6ec	GuardianTrigger::LogDebugDistances	checklist	checklist-s2-render-trigger-part00.md#6
 002eae78	FUN_002eae78	FUN_002eae78	none	
@@ -494,11 +494,11 @@ address	ghidra_name	suggested_name	basis	evidence
 002eb714	FUN_002eb714	FUN_002eb714	none	
 002eb8c4	FUN_002eb8c4	FUN_002eb8c4	none	
 002eb95c	FUN_002eb95c	Glue::RegisterSpatialAnchorLogCategory	checklist	checklist-s5-openxr-anchors-part00.md#7
-002eb988	FUN_002eb988	FUN_002eb988	none	
+002eb988	FUN_002eb988	GuardianBreadcrumbsHelper::GetInstance	checklist	checklist-s4-other-part00.md#32
 002ebbe0	FUN_002ebbe0	FUN_002ebbe0	none	
-002ebde4	FUN_002ebde4	FUN_002ebde4	none	
-002ebe10	FUN_002ebe10	FUN_002ebe10	none	
-002ebe54	FUN_002ebe54	FUN_002ebe54	none	
+002ebde4	FUN_002ebde4	GuardianBreadcrumbsHelper::AddBreadcrumb	checklist	checklist-s4-other-part00.md#33
+002ebe10	FUN_002ebe10	GuardianBreadcrumbsHelper::AddBreadcrumbStamped	checklist	checklist-s4-other-part00.md#34
+002ebe54	FUN_002ebe54	GuardianBreadcrumbsHelper::AddProvider	checklist	checklist-s4-other-part00.md#35
 002ebeec	FUN_002ebeec	FUN_002ebeec	none	
 002ebf80	FUN_002ebf80	FUN_002ebf80	none	
 002ebfe4	FUN_002ebfe4	FUN_002ebfe4	none	
@@ -515,7 +515,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002ecb78	FUN_002ecb78	FUN_002ecb78	none	
 002ecbb8	FUN_002ecbb8	FUN_002ecbb8	none	
 002ecbd8	FUN_002ecbd8	FUN_002ecbd8	none	
-002ecbf4	FUN_002ecbf4	FUN_002ecbf4	none	
+002ecbf4	FUN_002ecbf4	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#36
 002ecc44	FUN_002ecc44	FUN_002ecc44	none	
 002ecc50	FUN_002ecc50	FUN_002ecc50	none	
 002eccc4	FUN_002eccc4	FUN_002eccc4	none	
@@ -542,13 +542,13 @@ address	ghidra_name	suggested_name	basis	evidence
 002ed840	FUN_002ed840	FUN_002ed840	none	
 002ed894	_INIT_20	_INIT_20	symbol	
 002edb7c	FUN_002edb7c	FUN_002edb7c	none	
-002edf74	FUN_002edf74	FUN_002edf74	none	
-002edfa8	FUN_002edfa8	FUN_002edfa8	none	
-002ee0f8	FUN_002ee0f8	FUN_002ee0f8	none	
+002edf74	FUN_002edf74	GuardianCollision::Tick	checklist	checklist-s4-other-part00.md#38
+002edfa8	FUN_002edfa8	GuardianCollision::PollControllers	checklist	checklist-s4-other-part00.md#39
+002ee0f8	FUN_002ee0f8	GuardianCollision::PollHmd	checklist	checklist-s4-other-part00.md#40
 002ee180	FUN_002ee180	FUN_002ee180	none	
 002ee37c	FUN_002ee37c	FUN_002ee37c	none	
-002ee4b8	FUN_002ee4b8	GuardianCollisionTracker__FUN_002ee4b8	source	arvr/apps/VrGuardianService/Src/Utils/GuardianCollisionTracker.cpp
-002ee510	FUN_002ee510	GuardianCollisionTracker__FUN_002ee510	source	arvr/apps/VrGuardianService/Src/Utils/GuardianCollisionTracker.cpp
+002ee4b8	FUN_002ee4b8	GuardianCollision::RecordControllerCollision	checklist	checklist-s4-other-part00.md#41
+002ee510	FUN_002ee510	GuardianCollision::RecordHmdCollision	checklist	checklist-s4-other-part00.md#42
 002ee568	FUN_002ee568	FUN_002ee568	none	
 002ee5c8	FUN_002ee5c8	FUN_002ee5c8	none	
 002ee638	FUN_002ee638	FUN_002ee638	none	
@@ -597,19 +597,19 @@ address	ghidra_name	suggested_name	basis	evidence
 002ef638	FUN_002ef638	FUN_002ef638	none	
 002ef688	FUN_002ef688	FUN_002ef688	none	
 002ef6dc	_INIT_21	_INIT_21	symbol	
-002efa14	FUN_002efa14	FUN_002efa14	none	
+002efa14	FUN_002efa14	GuardianSystem::Ctor	checklist	checklist-s4-other-part00.md#43
 002f0bd0	FUN_002f0bd0	FUN_002f0bd0	none	
 002f0cd0	FUN_002f0cd0	FUN_002f0cd0	none	
-002f1aa0	FUN_002f1aa0	FUN_002f1aa0	none	
+002f1aa0	FUN_002f1aa0	GuardianSettingsWatcher::Init	checklist	checklist-s4-other-part00.md#44
 002f1c58	FUN_002f1c58	FUN_002f1c58	none	
 002f20c4	FUN_002f20c4	FUN_002f20c4	none	
 002f21b8	FUN_002f21b8	GuardianSystem::Ctor	checklist	checklist-s3-system-ipc-part00.md#5
 002f2988	FUN_002f2988	Guardian::VisibilityReasonRenderLayerTables	checklist	checklist-s3-system-ipc-part00.md#6
 002f2e44	FUN_002f2e44	FUN_002f2e44	none	
 002f2e54	FUN_002f2e54	FUN_002f2e54	none	
-002f2e64	FUN_002f2e64	FUN_002f2e64	none	
+002f2e64	FUN_002f2e64	GuardianSystem::Start	checklist	checklist-s4-other-part00.md#45
 002f3258	FUN_002f3258	FUN_002f3258	none	
-002f33ac	FUN_002f33ac	FUN_002f33ac	none	
+002f33ac	FUN_002f33ac	GuardianSystem::UpdateComponents	checklist	checklist-s4-other-part00.md#46
 002f343c	FUN_002f343c	GuardianContext::InitWait	checklist	checklist-s3-system-ipc-part00.md#7
 002f368c	FUN_002f368c	FUN_002f368c	none	
 002f38ec	FUN_002f38ec	FUN_002f38ec	none	
@@ -669,7 +669,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002f448c	FUN_002f448c	FUN_002f448c	none	
 002f44cc	FUN_002f44cc	FUN_002f44cc	none	
 002f44ec	FUN_002f44ec	FUN_002f44ec	none	
-002f4508	FUN_002f4508	FUN_002f4508	none	
+002f4508	FUN_002f4508	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#47
 002f4558	FUN_002f4558	FUN_002f4558	none	
 002f4564	FUN_002f4564	FUN_002f4564	none	
 002f45f4	FUN_002f45f4	FUN_002f45f4	none	
@@ -714,8 +714,8 @@ address	ghidra_name	suggested_name	basis	evidence
 002f63ac	FUN_002f63ac	FUN_002f63ac	none	
 002f63fc	FUN_002f63fc	FUN_002f63fc	none	
 002f643c	FUN_002f643c	FUN_002f643c	none	
-002f6494	FUN_002f6494	FUN_002f6494	none	
-002f6578	FUN_002f6578	FUN_002f6578	none	
+002f6494	FUN_002f6494	Glue::DispatchReflectionEvent	checklist	checklist-s4-other-part00.md#48
+002f6578	FUN_002f6578	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#49
 002f65c8	FUN_002f65c8	FUN_002f65c8	none	
 002f6608	FUN_002f6608	FUN_002f6608	none	
 002f6660	FUN_002f6660	FUN_002f6660	none	
@@ -812,7 +812,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002f884c	FUN_002f884c	FUN_002f884c	none	
 002f88a4	FUN_002f88a4	FUN_002f88a4	none	
 002f8988	FUN_002f8988	FUN_002f8988	none	
-002f89e8	FUN_002f89e8	FUN_002f89e8	none	
+002f89e8	FUN_002f89e8	Glue::Thunk	checklist	checklist-s4-other-part00.md#50
 002f89f0	FUN_002f89f0	FUN_002f89f0	none	
 002f8a50	FUN_002f8a50	FUN_002f8a50	none	
 002f8b4c	FUN_002f8b4c	FUN_002f8b4c	none	
@@ -838,7 +838,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002f9ba4	FUN_002f9ba4	GuardianDataInjectionMgr__FUN_002f9ba4	source	arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp
 002fa47c	FUN_002fa47c	FUN_002fa47c	none	
 002fa5c8	FUN_002fa5c8	FUN_002fa5c8	none	
-002fa834	FUN_002fa834	FUN_002fa834	none	
+002fa834	FUN_002fa834	GuardianEvents::PublishBoundaryOutlines	checklist	checklist-s4-other-part00.md#51
 002faa9c	FUN_002faa9c	FUN_002faa9c	none	
 002fabac	FUN_002fabac	FUN_002fabac	none	
 002fb0ec	FUN_002fb0ec	FUN_002fb0ec	none	
@@ -906,7 +906,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002ffb08	FUN_002ffb08	FUN_002ffb08	none	
 002ffb5c	FUN_002ffb5c	FUN_002ffb5c	none	
 002ffb9c	FUN_002ffb9c	FUN_002ffb9c	none	
-002ffbbc	FUN_002ffbbc	FUN_002ffbbc	none	
+002ffbbc	FUN_002ffbbc	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#52
 002ffc0c	FUN_002ffc0c	FUN_002ffc0c	none	
 002ffc18	FUN_002ffc18	FUN_002ffc18	none	
 002ffd70	FUN_002ffd70	FUN_002ffd70	none	
@@ -978,11 +978,11 @@ address	ghidra_name	suggested_name	basis	evidence
 00302b7c	FUN_00302b7c	FUN_00302b7c	none	
 00302cb0	FUN_00302cb0	FUN_00302cb0	none	
 00302ce0	FUN_00302ce0	Guardian::HeadsetTrackingStateMachineBuild	checklist	checklist-s3-system-ipc-part00.md#12
-00304174	FUN_00304174	FUN_00304174	none	
+00304174	FUN_00304174	GuardianEarlyPassthrough::StateNameStateMachine	checklist	checklist-s4-other-part00.md#53
 00304180	FUN_00304180	FUN_00304180	none	
 00304190	FUN_00304190	FUN_00304190	none	
-003041c0	FUN_003041c0	FUN_003041c0	none	
-0030425c	FUN_0030425c	FUN_0030425c	none	
+003041c0	FUN_003041c0	GuardianEarlyPassthrough::UpdateUnmounted	checklist	checklist-s4-other-part00.md#54
+0030425c	FUN_0030425c	GuardianEarlyPassthrough::EnterUnmounted	checklist	checklist-s4-other-part00.md#55
 00304310	FUN_00304310	FUN_00304310	none	
 0030442c	FUN_0030442c	FUN_0030442c	none	
 00304438	FUN_00304438	FUN_00304438	none	
@@ -993,8 +993,8 @@ address	ghidra_name	suggested_name	basis	evidence
 0030467c	FUN_0030467c	FUN_0030467c	none	
 00304688	FUN_00304688	FUN_00304688	none	
 00304698	FUN_00304698	FUN_00304698	none	
-003046c8	FUN_003046c8	FUN_003046c8	none	
-00304780	FUN_00304780	FUN_00304780	none	
+003046c8	FUN_003046c8	GuardianEarlyPassthrough::UpdateMounted	checklist	checklist-s4-other-part00.md#56
+00304780	FUN_00304780	GuardianEarlyPassthrough::EnterMounted	checklist	checklist-s4-other-part00.md#57
 00304828	FUN_00304828	FUN_00304828	none	
 00304834	FUN_00304834	FUN_00304834	none	
 00304844	FUN_00304844	FUN_00304844	none	
@@ -1024,21 +1024,21 @@ address	ghidra_name	suggested_name	basis	evidence
 00305200	_INIT_27	_INIT_27	symbol	
 00305538	FUN_00305538	FUN_00305538	none	
 00305744	FUN_00305744	FloorBuilder::StartThread	checklist	checklist-s2-render-trigger-part00.md#9
-0030584c	FUN_0030584c	FUN_0030584c	none	
+0030584c	FUN_0030584c	BoundaryRenderer::ReleaseGlResources	checklist	checklist-s4-other-part00.md#58
 00305894	FUN_00305894	FloorBuilder::StopThread	checklist	checklist-s2-render-trigger-part00.md#10
 00305900	FUN_00305900	FUN_00305900	none	
 00305930	FUN_00305930	GuardianFloor::BuildFloorPaintings	checklist	checklist-s2-render-trigger-part00.md#11
 00305ad4	FUN_00305ad4	FUN_00305ad4	none	
 00305b6c	FUN_00305b6c	FUN_00305b6c	none	
-00305bb4	FUN_00305bb4	FUN_00305bb4	none	
+00305bb4	FUN_00305bb4	BoundaryRenderer::RebuildSegmentMeshes	checklist	checklist-s4-other-part00.md#59
 00305d10	FUN_00305d10	FUN_00305d10	none	
-00305da8	FUN_00305da8	FUN_00305da8	none	
-00305dbc	FUN_00305dbc	FUN_00305dbc	none	
-00305dc4	FUN_00305dc4	FUN_00305dc4	none	
-00305e70	FUN_00305e70	FUN_00305e70	none	
+00305da8	FUN_00305da8	BoundaryRenderer::BuildFloorOutlineMesh	checklist	checklist-s4-other-part00.md#60
+00305dbc	FUN_00305dbc	BoundaryRenderer::ResetSubRenderer	checklist	checklist-s4-other-part00.md#61
+00305dc4	FUN_00305dc4	BoundaryRenderer::DrawPassA	checklist	checklist-s4-other-part00.md#62
+00305e70	FUN_00305e70	BoundaryRenderer::DrawPassB	checklist	checklist-s4-other-part00.md#63
 00305f4c	FUN_00305f4c	FUN_00305f4c	none	
 00306040	FUN_00306040	FUN_00306040	none	
-00306134	FUN_00306134	FUN_00306134	none	
+00306134	FUN_00306134	BoundaryRenderer::SetColorParams	checklist	checklist-s4-other-part00.md#64
 003061c0	FUN_003061c0	FUN_003061c0	none	
 003062dc	FUN_003062dc	FUN_003062dc	none	
 00306708	FUN_00306708	FUN_00306708	none	
@@ -1088,7 +1088,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00309824	FUN_00309824	GuardianRender::CreateLayerFramebuffer	checklist	checklist-s2-render-trigger-part00.md#18
 00309b6c	FUN_00309b6c	GuardianSwapchain::Create	checklist	checklist-s5-openxr-anchors-part00.md#8
 00309d9c	FUN_00309d9c	GuardianSwapchain::GetImageTexture	checklist	checklist-s5-openxr-anchors-part00.md#9
-00309e6c	FUN_00309e6c	GuardianFramebuffer__FUN_00309e6c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp
+00309e6c	FUN_00309e6c	GuardianRender::FreeRenderTargets	checklist	checklist-s4-other-part00.md#65
 00309f38	FUN_00309f38	GuardianSwapchain::Destroy	checklist	checklist-s5-openxr-anchors-part00.md#10
 00309f8c	FUN_00309f8c	GuardianFramebuffer__FUN_00309f8c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp
 00309fa8	FUN_00309fa8	GuardianSwapchain::AcquireAndWait	checklist	checklist-s5-openxr-anchors-part00.md#11
@@ -1111,14 +1111,14 @@ address	ghidra_name	suggested_name	basis	evidence
 0030a8c4	FUN_0030a8c4	FUN_0030a8c4	none	
 0030a8dc	FUN_0030a8dc	GatekeeperAndSysPropMgr::Init	checklist	checklist-s3-system-ipc-part00.md#21
 0030ad14	FUN_0030ad14	FUN_0030ad14	none	
-0030add4	FUN_0030add4	FUN_0030add4	none	
-0030aee8	FUN_0030aee8	FUN_0030aee8	none	
+0030add4	FUN_0030add4	GuardianConfig::RefreshRegistry	checklist	checklist-s4-other-part00.md#66
+0030aee8	FUN_0030aee8	GuardianConfig::GetEntryDisplayName	checklist	checklist-s4-other-part00.md#67
 0030b040	FUN_0030b040	Guardian::GKStateDump	checklist	checklist-s3-system-ipc-part00.md#22
 0030b280	FUN_0030b280	FUN_0030b280	none	
 0030b36c	FUN_0030b36c	Guardian::OnDeviceConfigUpdate	checklist	checklist-s3-system-ipc-part00.md#23
 0030b4ac	FUN_0030b4ac	GuardianGatekeeperAndSysPropMgr__FUN_0030b4ac	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianGatekeeperAndSysPropMgr.cpp
 0030b4f0	FUN_0030b4f0	Guardian::GKSyspropPeriodicRefresh	checklist	checklist-s3-system-ipc-part00.md#24
-0030b690	FUN_0030b690	FUN_0030b690	none	
+0030b690	FUN_0030b690	GuardianConfig::LookupFeatureFlag	checklist	checklist-s4-other-part00.md#68
 0030b814	FUN_0030b814	FUN_0030b814	none	
 0030b8e0	FUN_0030b8e0	FUN_0030b8e0	none	
 0030b9d4	FUN_0030b9d4	FUN_0030b9d4	none	
@@ -1178,22 +1178,22 @@ address	ghidra_name	suggested_name	basis	evidence
 0030db30	FUN_0030db30	FUN_0030db30	none	
 0030dc50	FUN_0030dc50	FUN_0030dc50	none	
 0030dcd8	FUN_0030dcd8	Guardian::TrackingStateMachineBlackVariantBuild	checklist	checklist-s3-system-ipc-part00.md#26
-0030f16c	FUN_0030f16c	FUN_0030f16c	none	
+0030f16c	FUN_0030f16c	GuardianInit::StateNameStateMachine	checklist	checklist-s4-other-part00.md#69
 0030f178	FUN_0030f178	FUN_0030f178	none	
 0030f188	FUN_0030f188	FUN_0030f188	none	
-0030f1b8	FUN_0030f1b8	FUN_0030f1b8	none	
-0030f254	FUN_0030f254	FUN_0030f254	none	
+0030f1b8	FUN_0030f1b8	GuardianInit::UpdateUnmounted	checklist	checklist-s4-other-part00.md#70
+0030f254	FUN_0030f254	GuardianInit::EnterUnmounted	checklist	checklist-s4-other-part00.md#71
 0030f308	FUN_0030f308	FUN_0030f308	none	
 0030f428	FUN_0030f428	FUN_0030f428	none	
 0030f438	FUN_0030f438	FUN_0030f438	none	
 0030f468	FUN_0030f468	Guardian::BlackS1SettlingTick	checklist	checklist-s3-system-ipc-part00.md#27
-0030f598	FUN_0030f598	FUN_0030f598	none	
+0030f598	FUN_0030f598	GuardianInit::EnterTransitioningToMount	checklist	checklist-s4-other-part00.md#72
 0030f65c	FUN_0030f65c	FUN_0030f65c	none	
 0030f678	FUN_0030f678	FUN_0030f678	none	
 0030f684	FUN_0030f684	FUN_0030f684	none	
 0030f694	FUN_0030f694	FUN_0030f694	none	
-0030f6c4	FUN_0030f6c4	FUN_0030f6c4	none	
-0030f764	FUN_0030f764	FUN_0030f764	none	
+0030f6c4	FUN_0030f6c4	GuardianInit::UpdateMounted	checklist	checklist-s4-other-part00.md#73
+0030f764	FUN_0030f764	GuardianInit::EnterStable	checklist	checklist-s4-other-part00.md#74
 0030f80c	FUN_0030f80c	FUN_0030f80c	none	
 0030f81c	FUN_0030f81c	FUN_0030f81c	none	
 0030f84c	FUN_0030f84c	Guardian::BlackS3TrackingLostTick	checklist	checklist-s3-system-ipc-part00.md#28
@@ -1207,7 +1207,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0030fc74	FUN_0030fc74	FUN_0030fc74	none	
 0030fc84	FUN_0030fc84	FUN_0030fc84	none	
 0030fcb4	FUN_0030fcb4	Guardian::BlackS5RelocalizingTick	checklist	checklist-s3-system-ipc-part00.md#32
-0030fde0	FUN_0030fde0	FUN_0030fde0	none	
+0030fde0	FUN_0030fde0	GuardianInit::EnterRelocalizing	checklist	checklist-s4-other-part00.md#75
 0030feb0	FUN_0030feb0	FUN_0030feb0	none	
 0030febc	FUN_0030febc	FUN_0030febc	none	
 0030fecc	FUN_0030fecc	FUN_0030fecc	none	
@@ -1225,7 +1225,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003119cc	FUN_003119cc	GuardianInput__FUN_003119cc	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInput.cpp
 00312078	FUN_00312078	GuardianInput::Update	checklist	checklist-s5-openxr-anchors-part00.md#17
 00312a98	FUN_00312a98	GuardianInput::UpdateHandTracking	checklist	checklist-s5-openxr-anchors-part00.md#18
-00312cf4	FUN_00312cf4	GuardianInput::getRemoteType	tag	GuardianInput::getRemoteType
+00312cf4	FUN_00312cf4	GuardianInput::GetControllerTypeFromModelId	checklist	checklist-s4-other-part00.md#76
 00312e1c	FUN_00312e1c	GuardianInput::ReadBoolAction	checklist	checklist-s5-openxr-anchors-part00.md#19
 00312e9c	FUN_00312e9c	GuardianInput::ReadVec2Action	checklist	checklist-s5-openxr-anchors-part00.md#20
 00312f1c	FUN_00312f1c	GuardianInput__FUN_00312f1c	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInput.cpp
@@ -1264,16 +1264,16 @@ address	ghidra_name	suggested_name	basis	evidence
 0031470c	FUN_0031470c	FUN_0031470c	none	
 0031471c	FUN_0031471c	FUN_0031471c	none	
 00314724	FUN_00314724	FUN_00314724	none	
-00314760	FUN_00314760	FUN_00314760	none	
-00314768	FUN_00314768	FUN_00314768	none	
+00314760	FUN_00314760	GuardianInput::GetHeadPose	checklist	checklist-s4-other-part00.md#77
+00314768	FUN_00314768	GuardianInput::GetGuardianHeadPosition	checklist	checklist-s4-other-part00.md#78
 0031486c	FUN_0031486c	FUN_0031486c	none	
-00314890	FUN_00314890	FUN_00314890	none	
+00314890	FUN_00314890	GuardianInput::GetGuardianHeadPositionFlat	checklist	checklist-s4-other-part00.md#79
 00314914	FUN_00314914	FUN_00314914	none	
 0031491c	FUN_0031491c	FUN_0031491c	none	
 00314984	FUN_00314984	FUN_00314984	none	
 003149a8	FUN_003149a8	FUN_003149a8	none	
 003149b0	FUN_003149b0	FUN_003149b0	none	
-003149b8	FUN_003149b8	FUN_003149b8	none	
+003149b8	FUN_003149b8	GuardianInput::StartReplay	checklist	checklist-s4-other-part00.md#80
 003149c0	FUN_003149c0	FUN_003149c0	none	
 003149c8	FUN_003149c8	FUN_003149c8	none	
 003149d4	FUN_003149d4	FUN_003149d4	none	
@@ -1285,13 +1285,13 @@ address	ghidra_name	suggested_name	basis	evidence
 00314a94	FUN_00314a94	FUN_00314a94	none	
 00314b88	FUN_00314b88	FUN_00314b88	none	
 00314bc8	FUN_00314bc8	FUN_00314bc8	none	
-00314be8	FUN_00314be8	FUN_00314be8	none	
+00314be8	FUN_00314be8	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#81
 00314c38	FUN_00314c38	FUN_00314c38	none	
 00314c44	FUN_00314c44	FUN_00314c44	none	
 00314d9c	FUN_00314d9c	FUN_00314d9c	none	
 00314dd0	FUN_00314dd0	FUN_00314dd0	none	
 00314de8	FUN_00314de8	FUN_00314de8	none	
-00314e18	FUN_00314e18	FUN_00314e18	none	
+00314e18	FUN_00314e18	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#82
 00314e68	FUN_00314e68	FUN_00314e68	none	
 00314e74	FUN_00314e74	FUN_00314e74	none	
 00314ea8	FUN_00314ea8	FUN_00314ea8	none	
@@ -1304,12 +1304,12 @@ address	ghidra_name	suggested_name	basis	evidence
 003150a0	FUN_003150a0	FUN_003150a0	none	
 003150f0	FUN_003150f0	FUN_003150f0	none	
 003150fc	_INIT_34	_INIT_34	symbol	
-0031540c	FUN_0031540c	GuardianInputReplay__FUN_0031540c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp
+0031540c	FUN_0031540c	GuardianInput::TickRecordReplay	checklist	checklist-s4-other-part00.md#85
 003156c8	FUN_003156c8	GuardianInputReplay__FUN_003156c8	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp
 00315780	FUN_00315780	GuardianInputReplay__FUN_00315780	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp
 003157bc	FUN_003157bc	GuardianInputReplay__FUN_003157bc	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp
 00315850	FUN_00315850	GuardianInputReplay__FUN_00315850	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp
-00315898	FUN_00315898	GuardianInputReplay::StartPlayback	tag	GuardianInputReplay::StartPlayback
+00315898	FUN_00315898	GuardianInput::StartPlayback	checklist	checklist-s4-other-part00.md#86
 003158f8	FUN_003158f8	FUN_003158f8	none	
 0031598c	FUN_0031598c	FUN_0031598c	none	
 00315e68	FUN_00315e68	FUN_00315e68	none	
@@ -1506,18 +1506,18 @@ address	ghidra_name	suggested_name	basis	evidence
 003266e8	FUN_003266e8	FUN_003266e8	none	
 00326738	FUN_00326738	FUN_00326738	none	
 0032678c	_INIT_37	_INIT_37	symbol	
-00326a74	FUN_00326a74	FUN_00326a74	none	
+00326a74	FUN_00326a74	GuardianLifecycleMgr::Init	checklist	checklist-s4-other-part00.md#87
 00326c18	FUN_00326c18	FUN_00326c18	none	
 00326c24	FUN_00326c24	FUN_00326c24	none	
 00326ce4	FUN_00326ce4	FUN_00326ce4	none	
-00326d48	FUN_00326d48	FUN_00326d48	none	
+00326d48	FUN_00326d48	GuardianLifecycleMgr::Start	checklist	checklist-s4-other-part00.md#88
 00326df0	FUN_00326df0	FUN_00326df0	none	
 00326ef4	FUN_00326ef4	FUN_00326ef4	none	
-00326f54	FUN_00326f54	FUN_00326f54	none	
+00326f54	FUN_00326f54	GuardianLifecycleMgr::TickRunning	checklist	checklist-s4-other-part00.md#89
 00327064	FUN_00327064	FUN_00327064	none	
-003270fc	FUN_003270fc	GuardianLifecycleMgr__FUN_003270fc	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianLifecycleMgr.cpp
-00327270	FUN_00327270	GuardianLifecycleMgr__FUN_00327270	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianLifecycleMgr.cpp
-00327448	FUN_00327448	FUN_00327448	none	
+003270fc	FUN_003270fc	GuardianLifecycleMgr::TransitionToRunning	checklist	checklist-s4-other-part00.md#90
+00327270	FUN_00327270	GuardianLifecycleMgr::TransitionToSuspended	checklist	checklist-s4-other-part00.md#91
+00327448	FUN_00327448	GuardianLifecycleMgr::TickSuspended	checklist	checklist-s4-other-part00.md#92
 00327494	FUN_00327494	FUN_00327494	none	
 0032749c	FUN_0032749c	FUN_0032749c	none	
 003274a4	FUN_003274a4	FUN_003274a4	none	
@@ -1541,7 +1541,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00328878	FUN_00328878	FUN_00328878	none	
 003288b4	FUN_003288b4	FUN_003288b4	none	
 003288f4	FUN_003288f4	FUN_003288f4	none	
-00328914	FUN_00328914	FUN_00328914	none	
+00328914	FUN_00328914	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#93
 00328964	FUN_00328964	FUN_00328964	none	
 00328970	FUN_00328970	FUN_00328970	none	
 003289c4	FUN_003289c4	FUN_003289c4	none	
@@ -1572,12 +1572,12 @@ address	ghidra_name	suggested_name	basis	evidence
 0032aeec	FUN_0032aeec	FUN_0032aeec	none	
 0032b018	FUN_0032b018	FUN_0032b018	none	
 0032b47c	FUN_0032b47c	FUN_0032b47c	none	
-0032b5a8	FUN_0032b5a8	GuardianMapDataMgr::ResetGuardian	tag	GuardianMapDataMgr::ResetGuardian
+0032b5a8	FUN_0032b5a8	MapDataMgr::ResetGuardian	checklist	checklist-s4-other-part00.md#94
 0032b750	FUN_0032b750	FUN_0032b750	none	
 0032b81c	FUN_0032b81c	FUN_0032b81c	none	
 0032ba44	FUN_0032ba44	FUN_0032ba44	none	
 0032bb74	FUN_0032bb74	FUN_0032bb74	none	
-0032be0c	FUN_0032be0c	GuardianMapDataMgr::SetActiveGuardianValid	tag	GuardianMapDataMgr::SetActiveGuardianValid
+0032be0c	FUN_0032be0c	MapDataMgr::SetActiveGuardianValid	checklist	checklist-s4-other-part00.md#95
 0032c5b4	FUN_0032c5b4	GuardianMapDataMgr__FUN_0032c5b4	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp
 0032c648	FUN_0032c648	GuardianMapDataMgr__FUN_0032c648	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp
 0032ce08	FUN_0032ce08	GuardianMapDataMgr__FUN_0032ce08	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp
@@ -1588,7 +1588,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0032dcf8	FUN_0032dcf8	GuardianMapDataMgr__FUN_0032dcf8	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp
 0032dd00	FUN_0032dd00	GuardianMapDataMgr__FUN_0032dd00	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp
 0032dd78	FUN_0032dd78	MapDataMgr::UpdateSpatialAnchorData	checklist	checklist-s5-openxr-anchors-part00.md#24
-0032f144	FUN_0032f144	FUN_0032f144	none	
+0032f144	FUN_0032f144	MapDataMgr::PublishPlayArea	checklist	checklist-s4-other-part00.md#96
 0032f3f8	FUN_0032f3f8	FUN_0032f3f8	none	
 0032f514	FUN_0032f514	FUN_0032f514	none	
 0032f750	FUN_0032f750	FUN_0032f750	none	
@@ -1604,7 +1604,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003311c4	FUN_003311c4	FUN_003311c4	none	
 00331250	FUN_00331250	FUN_00331250	none	
 0033130c	FUN_0033130c	FUN_0033130c	none	
-00331380	FUN_00331380	GuardianMapDataMgr::AddSurfacePointsToMap	tag	GuardianMapDataMgr::AddSurfacePointsToMap
+00331380	FUN_00331380	MapDataMgr::AddSurface	checklist	checklist-s4-other-part00.md#97
 0033198c	FUN_0033198c	FUN_0033198c	none	
 00331aa8	FUN_00331aa8	FUN_00331aa8	none	
 00331be0	FUN_00331be0	FUN_00331be0	none	
@@ -1614,7 +1614,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0033271c	FUN_0033271c	FUN_0033271c	none	
 00332738	FUN_00332738	FUN_00332738	none	
 00332748	FUN_00332748	FUN_00332748	none	
-00332758	FUN_00332758	FUN_00332758	none	
+00332758	FUN_00332758	MapDataMgr::OnActiveBoundaryAnchorChanged	checklist	checklist-s4-other-part00.md#98
 003328d4	FUN_003328d4	FUN_003328d4	none	
 003329b4	FUN_003329b4	FUN_003329b4	none	
 00332a94	FUN_00332a94	FUN_00332a94	none	
@@ -1657,7 +1657,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00333838	FUN_00333838	FUN_00333838	none	
 003338d0	FUN_003338d0	FUN_003338d0	none	
 00333910	FUN_00333910	FUN_00333910	none	
-00333930	FUN_00333930	FUN_00333930	none	
+00333930	FUN_00333930	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#100
 00333980	FUN_00333980	FUN_00333980	none	
 0033398c	FUN_0033398c	FUN_0033398c	none	
 00333a20	FUN_00333a20	FUN_00333a20	none	
@@ -1672,7 +1672,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00333ebc	FUN_00333ebc	FUN_00333ebc	none	
 00333ef0	FUN_00333ef0	FUN_00333ef0	none	
 00333f08	FUN_00333f08	FUN_00333f08	none	
-00333f1c	FUN_00333f1c	FUN_00333f1c	none	
+00333f1c	FUN_00333f1c	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#101
 00333f6c	FUN_00333f6c	FUN_00333f6c	none	
 00333f78	FUN_00333f78	FUN_00333f78	none	
 0033406c	FUN_0033406c	FUN_0033406c	none	
@@ -1694,7 +1694,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00334f64	FUN_00334f64	FUN_00334f64	none	
 00334fb4	FUN_00334fb4	FUN_00334fb4	none	
 00335008	_INIT_40	_INIT_40	symbol	
-003352f0	FUN_003352f0	FUN_003352f0	none	
+003352f0	FUN_003352f0	GuardianMapMgr::Init	checklist	checklist-s4-other-part00.md#102
 00335618	FUN_00335618	FUN_00335618	none	
 00335628	FUN_00335628	FUN_00335628	none	
 0033567c	FUN_0033567c	FUN_0033567c	none	
@@ -1706,7 +1706,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003357d4	FUN_003357d4	FUN_003357d4	none	
 003357ec	FUN_003357ec	FUN_003357ec	none	
 00335808	FUN_00335808	FUN_00335808	none	
-00335890	FUN_00335890	FUN_00335890	none	
+00335890	FUN_00335890	GuardianMapMgr::WatchRelocalization	checklist	checklist-s4-other-part00.md#103
 00335a64	FUN_00335a64	FUN_00335a64	none	
 00335abc	FUN_00335abc	FUN_00335abc	none	
 00335b14	FUN_00335b14	FUN_00335b14	none	
@@ -1736,7 +1736,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00336b48	FUN_00336b48	FUN_00336b48	none	
 00336b98	FUN_00336b98	FUN_00336b98	none	
 00336bd8	FUN_00336bd8	FUN_00336bd8	none	
-00336bf8	FUN_00336bf8	FUN_00336bf8	none	
+00336bf8	FUN_00336bf8	Glue::StdFunctionTarget	checklist	checklist-s4-other-part00.md#104
 00336c48	FUN_00336c48	FUN_00336c48	none	
 00336c54	FUN_00336c54	FUN_00336c54	none	
 00336ca8	FUN_00336ca8	FUN_00336ca8	none	
@@ -1745,11 +1745,11 @@ address	ghidra_name	suggested_name	basis	evidence
 00336da0	FUN_00336da0	FUN_00336da0	none	
 00336df4	_INIT_41	_INIT_41	symbol	
 003370dc	FUN_003370dc	FUN_003370dc	none	
-00337124	FUN_00337124	GuardianMemoryPressureHandler__FUN_00337124	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp
+00337124	FUN_00337124	GuardianMemory::OverridePressureLevel	checklist	checklist-s4-other-part00.md#105
 00337288	FUN_00337288	GuardianMemoryPressureHandler__FUN_00337288	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp
 003372f4	FUN_003372f4	GuardianMemoryPressureHandler__FUN_003372f4	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp
 003372fc	FUN_003372fc	GuardianMemoryPressureHandler__FUN_003372fc	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp
-003373a4	FUN_003373a4	GuardianMemoryPressureHandler__FUN_003373a4	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp
+003373a4	FUN_003373a4	GuardianMemory::StepPressure	checklist	checklist-s4-other-part00.md#106
 00337624	FUN_00337624	FUN_00337624	none	
 00337678	FUN_00337678	FUN_00337678	none	
 003376cc	FUN_003376cc	FUN_003376cc	none	
@@ -1764,14 +1764,14 @@ address	ghidra_name	suggested_name	basis	evidence
 003380e8	FUN_003380e8	FUN_003380e8	none	
 00338184	FUN_00338184	FUN_00338184	none	
 00338328	FUN_00338328	FUN_00338328	none	
-0033854c	FUN_0033854c	FUN_0033854c	none	
+0033854c	FUN_0033854c	SurfaceDrawing::RenderStep	checklist	checklist-s4-other-part00.md#107
 00338728	FUN_00338728	FUN_00338728	none	
 00338750	FUN_00338750	FUN_00338750	none	
 00338780	FUN_00338780	FUN_00338780	none	
 00338788	FUN_00338788	FUN_00338788	none	
 00338798	FUN_00338798	FUN_00338798	none	
-003387a8	FUN_003387a8	FUN_003387a8	none	
-003389a4	FUN_003389a4	FUN_003389a4	none	
+003387a8	FUN_003387a8	SurfaceDrawing::InputStep	checklist	checklist-s4-other-part00.md#108
+003389a4	FUN_003389a4	SurfaceDrawing::FloorHeightStep	checklist	checklist-s4-other-part00.md#109
 00338bb8	FUN_00338bb8	FUN_00338bb8	none	
 00338bec	FUN_00338bec	FUN_00338bec	none	
 00338cac	FUN_00338cac	FUN_00338cac	none	
@@ -1781,17 +1781,17 @@ address	ghidra_name	suggested_name	basis	evidence
 00338d28	FUN_00338d28	FUN_00338d28	none	
 00338d48	FUN_00338d48	FUN_00338d48	none	
 00338d58	FUN_00338d58	FUN_00338d58	none	
-00338dd8	FUN_00338dd8	FUN_00338dd8	none	
-00339550	FUN_00339550	FUN_00339550	none	
+00338dd8	FUN_00338dd8	SurfaceDrawing::PlaceMrObjectStep	checklist	checklist-s4-other-part00.md#110
+00339550	FUN_00339550	SurfaceDrawing::StartEditExisting	checklist	checklist-s4-other-part00.md#111
 003396bc	FUN_003396bc	FUN_003396bc	none	
 00339828	FUN_00339828	FUN_00339828	none	
-00339c28	FUN_00339c28	FUN_00339c28	none	
-00339d54	FUN_00339d54	FUN_00339d54	none	
-00339eec	FUN_00339eec	FUN_00339eec	none	
+00339c28	FUN_00339c28	SurfaceDrawing::TwoPointEditStep	checklist	checklist-s4-other-part00.md#112
+00339d54	FUN_00339d54	SurfaceDrawing::TwoHandEditStep	checklist	checklist-s4-other-part00.md#113
+00339eec	FUN_00339eec	SurfaceDrawing::PlaceFlatMrObjectStep	checklist	checklist-s4-other-part00.md#114
 0033a410	FUN_0033a410	FUN_0033a410	none	
-0033a474	FUN_0033a474	FUN_0033a474	none	
+0033a474	FUN_0033a474	SurfaceDrawing::SetSurfaceType	checklist	checklist-s4-other-part00.md#115
 0033a4d0	FUN_0033a4d0	FUN_0033a4d0	none	
-0033a5a4	FUN_0033a5a4	FUN_0033a5a4	none	
+0033a5a4	FUN_0033a5a4	SurfaceDrawing::DispatchStartByType	checklist	checklist-s4-other-part00.md#116
 0033a628	FUN_0033a628	FUN_0033a628	none	
 0033a6a4	FUN_0033a6a4	FUN_0033a6a4	none	
 0033a760	FUN_0033a760	FUN_0033a760	none	
@@ -1811,7 +1811,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0033abe8	FUN_0033abe8	FUN_0033abe8	none	
 0033ac38	FUN_0033ac38	FUN_0033ac38	none	
 0033ac8c	_INIT_43	_INIT_43	symbol	
-0033af74	FUN_0033af74	FUN_0033af74	none	
+0033af74	FUN_0033af74	GuardianConfig::GetParamNameTable	checklist	checklist-s4-other-part00.md#117
 0033afc4	FUN_0033afc4	GuardianConfig::RegisterParameters	checklist	checklist-s2-render-trigger-part00.md#22
 0033b2e8	FUN_0033b2e8	FUN_0033b2e8	none	
 0033b36c	FUN_0033b36c	FUN_0033b36c	none	
@@ -1821,7 +1821,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0033b6ec	FUN_0033b6ec	FUN_0033b6ec	none	
 0033b738	FUN_0033b738	FUN_0033b738	none	
 0033b878	FUN_0033b878	FUN_0033b878	none	
-0033b9bc	FUN_0033b9bc	GuardianParams__FUN_0033b9bc	source	arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianParams.cpp
+0033b9bc	FUN_0033b9bc	GuardianConfig::SetParam	checklist	checklist-s4-other-part00.md#118
 0033c298	FUN_0033c298	FUN_0033c298	none	
 0033c2b4	FUN_0033c2b4	FUN_0033c2b4	none	
 0033c2e8	FUN_0033c2e8	FUN_0033c2e8	none	
@@ -1900,7 +1900,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0033f45c	FUN_0033f45c	FUN_0033f45c	none	
 0033f4ec	FUN_0033f4ec	FUN_0033f4ec	none	
 0033f540	FUN_0033f540	FUN_0033f540	none	
-0033f580	FUN_0033f580	FUN_0033f580	none	
+0033f580	FUN_0033f580	GuardianPassthroughOnDemand::IsTriggerActive	checklist	checklist-s4-other-part00.md#119
 0033f818	FUN_0033f818	FUN_0033f818	none	
 0033f864	FUN_0033f864	FUN_0033f864	none	
 0033f86c	FUN_0033f86c	FUN_0033f86c	none	
@@ -1938,25 +1938,25 @@ address	ghidra_name	suggested_name	basis	evidence
 00341218	FUN_00341218	FUN_00341218	none	
 00341268	FUN_00341268	FUN_00341268	none	
 003412bc	_INIT_50	_INIT_50	symbol	
-003415f4	FUN_003415f4	GuardianPreferenceStoreListener__FUN_003415f4	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
+003415f4	FUN_003415f4	GuardianPrefs::InitListener	checklist	checklist-s4-other-part00.md#120
 003417c8	FUN_003417c8	GuardianPreferenceStoreListener__FUN_003417c8	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
 00341830	FUN_00341830	GuardianPreferenceStoreListener__FUN_00341830	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341b6c	FUN_00341b6c	GuardianPreferenceStoreListener__FUN_00341b6c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341bd0	FUN_00341bd0	GuardianPreferenceStoreListener__FUN_00341bd0	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341c30	FUN_00341c30	GuardianPreferenceStoreListener__FUN_00341c30	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341c94	FUN_00341c94	GuardianPreferenceStoreListener__FUN_00341c94	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341cf8	FUN_00341cf8	GuardianPreferenceStoreListener__FUN_00341cf8	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341d00	FUN_00341d00	GuardianPreferenceStoreListener__FUN_00341d00	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341d78	FUN_00341d78	GuardianPreferenceStoreListener__FUN_00341d78	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
-00341de4	FUN_00341de4	GuardianPreferenceStoreListener__FUN_00341de4	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp
+00341b6c	FUN_00341b6c	GuardianPrefs::ReadBool	checklist	checklist-s4-other-part00.md#121
+00341bd0	FUN_00341bd0	GuardianPrefs::ReadDouble	checklist	checklist-s4-other-part00.md#122
+00341c30	FUN_00341c30	GuardianPrefs::ReadInt	checklist	checklist-s4-other-part00.md#123
+00341c94	FUN_00341c94	GuardianPrefs::ReadFloat	checklist	checklist-s4-other-part00.md#124
+00341cf8	FUN_00341cf8	Glue::Thunk	checklist	checklist-s4-other-part00.md#125
+00341d00	FUN_00341d00	GuardianPrefs::WriteBool	checklist	checklist-s4-other-part00.md#126
+00341d78	FUN_00341d78	GuardianPrefs::WriteFloat	checklist	checklist-s4-other-part00.md#127
+00341de4	FUN_00341de4	GuardianPrefs::WriteString	checklist	checklist-s4-other-part00.md#128
 00341e64	FUN_00341e64	FUN_00341e64	none	
-00341f7c	FUN_00341f7c	FUN_00341f7c	none	
-00341f84	FUN_00341f84	GuardianPreferenceStoreListener__FUN_00341f84	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.h
-00341f9c	FUN_00341f9c	GuardianPreferenceStoreListener__FUN_00341f9c	source	arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.h
+00341f7c	FUN_00341f7c	Glue::Thunk	checklist	checklist-s4-other-part00.md#129
+00341f84	FUN_00341f84	GuardianPrefs::LogConnectionLost	checklist	checklist-s4-other-part00.md#130
+00341f9c	FUN_00341f9c	GuardianPrefs::LogConnectionReestablished	checklist	checklist-s4-other-part00.md#131
 00341fb4	FUN_00341fb4	FUN_00341fb4	none	
 00342060	FUN_00342060	FUN_00342060	none	
 00342084	FUN_00342084	FUN_00342084	none	
-0034208c	FUN_0034208c	FUN_0034208c	none	
+0034208c	FUN_0034208c	GuardianPrefs::SetIntrusionDetectionEnabled	checklist	checklist-s4-other-part00.md#132
 0034209c	FUN_0034209c	FUN_0034209c	none	
 003420a4	FUN_003420a4	FUN_003420a4	none	
 003420ac	FUN_003420ac	FUN_003420ac	none	
@@ -1965,18 +1965,18 @@ address	ghidra_name	suggested_name	basis	evidence
 003420c4	FUN_003420c4	FUN_003420c4	none	
 003420cc	FUN_003420cc	FUN_003420cc	none	
 003420d4	FUN_003420d4	FUN_003420d4	none	
-003420dc	FUN_003420dc	FUN_003420dc	none	
-003420e8	FUN_003420e8	FUN_003420e8	none	
+003420dc	FUN_003420dc	GuardianPrefs::SetWorldFromImuYOffset	checklist	checklist-s4-other-part00.md#133
+003420e8	FUN_003420e8	GuardianPrefs::SetGuardianPaused	checklist	checklist-s4-other-part00.md#134
 003420f8	FUN_003420f8	FUN_003420f8	none	
 00342100	FUN_00342100	GuardianPrefs::SetSeenRoomCapturePrivacyDialog	checklist	checklist-s3-system-ipc-part00.md#38
 00342110	FUN_00342110	FUN_00342110	none	
-00342118	FUN_00342118	FUN_00342118	none	
+00342118	FUN_00342118	GuardianPrefs::SetIntrusionDetectionHasSeenNux	checklist	checklist-s4-other-part00.md#135
 0034214c	FUN_0034214c	FUN_0034214c	none	
 00342154	FUN_00342154	FUN_00342154	none	
-0034215c	FUN_0034215c	FUN_0034215c	none	
+0034215c	FUN_0034215c	GuardianPrefs::SetDebugAutomationStatusOutput	checklist	checklist-s4-other-part00.md#136
 00342194	FUN_00342194	FUN_00342194	none	
 0034219c	FUN_0034219c	FUN_0034219c	none	
-003421a4	FUN_003421a4	FUN_003421a4	none	
+003421a4	FUN_003421a4	Glue::Thunk	checklist	checklist-s4-other-part00.md#137
 003421b8	FUN_003421b8	FUN_003421b8	none	
 003421c0	FUN_003421c0	FUN_003421c0	none	
 003421c8	FUN_003421c8	FUN_003421c8	none	
@@ -1985,13 +1985,13 @@ address	ghidra_name	suggested_name	basis	evidence
 003421e0	FUN_003421e0	FUN_003421e0	none	
 003421e8	FUN_003421e8	FUN_003421e8	none	
 003421f0	FUN_003421f0	FUN_003421f0	none	
-003421f8	FUN_003421f8	FUN_003421f8	none	
-00342208	FUN_00342208	FUN_00342208	none	
+003421f8	FUN_003421f8	Glue::Thunk	checklist	checklist-s4-other-part00.md#138
+00342208	FUN_00342208	Glue::Thunk	checklist	checklist-s4-other-part00.md#139
 0034221c	FUN_0034221c	FUN_0034221c	none	
 00342224	FUN_00342224	GuardianPrefs::SetSeenRoomCapturePrivacyDialogThunk	checklist	checklist-s3-system-ipc-part00.md#39
 00342238	FUN_00342238	FUN_00342238	none	
-00342240	FUN_00342240	FUN_00342240	none	
-00342278	FUN_00342278	FUN_00342278	none	
+00342240	FUN_00342240	Glue::Thunk	checklist	checklist-s4-other-part00.md#140
+00342278	FUN_00342278	Glue::Thunk	checklist	checklist-s4-other-part00.md#141
 003422b4	FUN_003422b4	FUN_003422b4	none	
 003422bc	FUN_003422bc	FUN_003422bc	none	
 003422e4	FUN_003422e4	FUN_003422e4	none	
@@ -2032,7 +2032,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003450fc	FUN_003450fc	GuardianRender__FUN_003450fc	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00345104	FUN_00345104	GuardianRender__FUN_00345104	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 003451c4	FUN_003451c4	GuardianRender::InitMrSession	checklist	checklist-s2-render-trigger-part00.md#39
-00345298	FUN_00345298	GuardianRender__FUN_00345298	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
+00345298	FUN_00345298	GuardianRender::SendBoundaryIfDirty	checklist	checklist-s4-other-part00.md#142
 0034536c	FUN_0034536c	GuardianRender__FUN_0034536c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 0034543c	FUN_0034543c	GuardianRender__FUN_0034543c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00345570	FUN_00345570	GuardianRender__FUN_00345570	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
@@ -2042,10 +2042,10 @@ address	ghidra_name	suggested_name	basis	evidence
 00345b80	FUN_00345b80	GuardianRender__FUN_00345b80	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00345e4c	FUN_00345e4c	GuardianRender::InitGlContext	checklist	checklist-s2-render-trigger-part00.md#41
 00346314	FUN_00346314	GuardianRender::ShutdownGlContext	checklist	checklist-s2-render-trigger-part00.md#42
-003463d4	FUN_003463d4	GuardianRender__FUN_003463d4	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
+003463d4	FUN_003463d4	GuardianRender::RecreateEyeTargets	checklist	checklist-s4-other-part00.md#143
 0034644c	FUN_0034644c	GuardianRender::RebuildFramebuffers	checklist	checklist-s2-render-trigger-part00.md#43
-003464ec	FUN_003464ec	GuardianRender__FUN_003464ec	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
-0034667c	FUN_0034667c	GuardianRender__FUN_0034667c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
+003464ec	FUN_003464ec	GuardianRender::InitGlResources	checklist	checklist-s4-other-part00.md#144
+0034667c	FUN_0034667c	GuardianRender::TeardownGlResources	checklist	checklist-s4-other-part00.md#145
 00346780	FUN_00346780	GuardianRender__FUN_00346780	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 003467ac	FUN_003467ac	GuardianRender__FUN_003467ac	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00346820	FUN_00346820	GuardianFreespace::SendSetupStartEndEvents	checklist	checklist-s2-render-trigger-part00.md#44
@@ -2067,7 +2067,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003493f4	FUN_003493f4	GuardianRender__FUN_003493f4	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 003494a0	FUN_003494a0	GuardianRender__FUN_003494a0	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00349518	FUN_00349518	GuardianRender__FUN_00349518	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
-003495d0	FUN_003495d0	GuardianRender__FUN_003495d0	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
+003495d0	FUN_003495d0	BoundaryRenderer::Ctor	checklist	checklist-s4-other-part00.md#146
 00349d18	FUN_00349d18	GuardianRender__FUN_00349d18	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00349f40	FUN_00349f40	GuardianRender__FUN_00349f40	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 00349fd8	FUN_00349fd8	GuardianRender__FUN_00349fd8	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
@@ -2078,7 +2078,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0034a7e4	FUN_0034a7e4	GuardianRender__FUN_0034a7e4	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 0034a8a0	FUN_0034a8a0	GuardianRender::Dtor	checklist	checklist-s2-render-trigger-part00.md#58
 0034ab0c	FUN_0034ab0c	GuardianRender::DestroyMrSession	checklist	checklist-s2-render-trigger-part00.md#59
-0034ab84	FUN_0034ab84	GuardianRender__FUN_0034ab84	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
+0034ab84	FUN_0034ab84	Glue::DeletingDestructor	checklist	checklist-s4-other-part01.md#1
 0034aba8	FUN_0034aba8	GuardianRender__FUN_0034aba8	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp
 0034abb0	FUN_0034abb0	GuardianRender::WaitForFrameConsumed	checklist	checklist-s2-render-trigger-part00.md#60
 0034acb8	FUN_0034acb8	GuardianRender::Suspend	checklist	checklist-s2-render-trigger-part00.md#61
@@ -2149,12 +2149,12 @@ address	ghidra_name	suggested_name	basis	evidence
 0034de04	FUN_0034de04	FUN_0034de04	none	
 0034e1c0	FUN_0034e1c0	RoomCapture::BuildStateMachine	checklist	checklist-s5-openxr-anchors-part00.md#26
 00352858	FUN_00352858	FUN_00352858	none	
-0035294c	FUN_0035294c	FUN_0035294c	none	
+0035294c	FUN_0035294c	RoomCapture::StateName	checklist	checklist-s4-other-part01.md#2
 00352958	FUN_00352958	FUN_00352958	none	
 00352990	FUN_00352990	RoomCapture::HandleGuardianLost	checklist	checklist-s2-render-trigger-part00.md#63
 00352ab8	FUN_00352ab8	FUN_00352ab8	none	
 00352b38	FUN_00352b38	RoomCapture::HandleResult	checklist	checklist-s5-openxr-anchors-part00.md#27
-00352d3c	FUN_00352d3c	GuardianRoomCaptureStateMachine__FUN_00352d3c	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
+00352d3c	FUN_00352d3c	Glue::Thunk	checklist	checklist-s4-other-part01.md#3
 00352d44	FUN_00352d44	GuardianRoomCaptureStateMachine__FUN_00352d44	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
 003534f0	FUN_003534f0	GuardianRoomCaptureStateMachine__FUN_003534f0	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
 00353560	FUN_00353560	GuardianRoomCaptureStateMachine__FUN_00353560	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
@@ -2175,7 +2175,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00354778	FUN_00354778	GuardianRoomCaptureStateMachine__FUN_00354778	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
 00354810	FUN_00354810	GuardianRoomCaptureStateMachine__FUN_00354810	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
 00354820	FUN_00354820	GuardianRoomCaptureStateMachine__FUN_00354820	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
-00354850	FUN_00354850	GuardianRoomCaptureStateMachine__FUN_00354850	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
+00354850	FUN_00354850	Glue::Thunk	checklist	checklist-s4-other-part01.md#5
 00354858	FUN_00354858	Guardian::RoomCaptureTrackingLostStateEnter	checklist	checklist-s3-system-ipc-part00.md#41
 00354984	FUN_00354984	GuardianRoomCaptureStateMachine__FUN_00354984	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
 003549c8	FUN_003549c8	GuardianRoomCaptureStateMachine__FUN_003549c8	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp
@@ -2724,10 +2724,10 @@ address	ghidra_name	suggested_name	basis	evidence
 0036f708	FUN_0036f708	FUN_0036f708	none	
 0036f714	FUN_0036f714	FUN_0036f714	none	
 0036f724	FUN_0036f724	GuardianSetupStateMachine::HandleResult	checklist	checklist-s3-system-ipc-part00.md#62
-0036fa28	FUN_0036fa28	GuardianSetupStateMachine__FUN_0036fa28	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp
+0036fa28	FUN_0036fa28	Glue::Thunk	checklist	checklist-s4-other-part01.md#40
 0036fa30	FUN_0036fa30	Guardian::SetupDialogParamBuilder	checklist	checklist-s3-system-ipc-part00.md#63
 0036fabc	FUN_0036fabc	GuardianSetupStateMachine__FUN_0036fabc	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp
-0036fbec	FUN_0036fbec	GuardianSetupStateMachine__FUN_0036fbec	neighbor	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp
+0036fbec	FUN_0036fbec	Glue::Thunk	checklist	checklist-s4-other-part01.md#41
 0036fbf4	FUN_0036fbf4	Guardian::FloorHeightOnEnteringFloorStep	checklist	checklist-s3-system-ipc-part00.md#64
 0036fdc8	FUN_0036fdc8	FUN_0036fdc8	none	
 0036fe54	FUN_0036fe54	FUN_0036fe54	none	
@@ -2748,9 +2748,9 @@ address	ghidra_name	suggested_name	basis	evidence
 00370f30	FUN_00370f30	FUN_00370f30	none	
 00370f3c	FUN_00370f3c	FUN_00370f3c	none	
 00370f60	FUN_00370f60	FUN_00370f60	none	
-00370f70	FUN_00370f70	FUN_00370f70	none	
+00370f70	FUN_00370f70	Glue::StdFunctionTarget	checklist	checklist-s3-system-ipc-part00.md#66
 00370fc0	FUN_00370fc0	FUN_00370fc0	none	
-00370fcc	FUN_00370fcc	FUN_00370fcc	none	
+00370fcc	FUN_00370fcc	Glue::StdFunctionTarget	checklist	checklist-s4-other-part01.md#42
 0037101c	FUN_0037101c	FUN_0037101c	none	
 0037102c	FUN_0037102c	FUN_0037102c	none	
 0037105c	FUN_0037105c	Guardian::SetupEntryChooseFirstStep	checklist	checklist-s3-system-ipc-part00.md#67
@@ -2868,7 +2868,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0037680c	FUN_0037680c	FUN_0037680c	none	
 00376854	FUN_00376854	FUN_00376854	none	
 00376894	FUN_00376894	FUN_00376894	none	
-003768b4	FUN_003768b4	FUN_003768b4	none	
+003768b4	FUN_003768b4	Glue::StdFunctionTarget	checklist	checklist-s4-other-part01.md#48
 00376904	FUN_00376904	FUN_00376904	none	
 00376910	FUN_00376910	FUN_00376910	none	
 00376968	FUN_00376968	FUN_00376968	none	
@@ -3051,15 +3051,15 @@ address	ghidra_name	suggested_name	basis	evidence
 00379e28	FUN_00379e28	FUN_00379e28	none	
 00379ee0	FUN_00379ee0	FUN_00379ee0	none	
 00379ee8	FUN_00379ee8	SurfaceMesh::BuildByMarkerType	checklist	checklist-s2-render-trigger-part01.md#2
-0037a084	FUN_0037a084	GuardianSurface__FUN_0037a084	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
+0037a084	FUN_0037a084	Glue::Thunk	checklist	checklist-s4-other-part01.md#49
 0037a08c	FUN_0037a08c	GuardianSurface__FUN_0037a08c	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
-0037a0dc	FUN_0037a0dc	GuardianSurface__FUN_0037a0dc	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
+0037a0dc	FUN_0037a0dc	Glue::Thunk	checklist	checklist-s4-other-part01.md#51
 0037a0e4	FUN_0037a0e4	GuardianSurface__FUN_0037a0e4	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
 0037a0f4	FUN_0037a0f4	GuardianSurface__FUN_0037a0f4	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
 0037a104	FUN_0037a104	GuardianSurface__FUN_0037a104	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
 0037a114	FUN_0037a114	GuardianSurface__FUN_0037a114	neighbor	arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp
 0037a124	FUN_0037a124	Surface::Draw	checklist	checklist-s2-render-trigger-part01.md#3
-0037a240	FUN_0037a240	FUN_0037a240	none	
+0037a240	FUN_0037a240	Glue::Thunk	checklist	checklist-s4-other-part01.md#52
 0037a24c	FUN_0037a24c	FUN_0037a24c	none	
 0037a284	FUN_0037a284	FUN_0037a284	none	
 0037a2bc	FUN_0037a2bc	FUN_0037a2bc	none	
@@ -3131,11 +3131,11 @@ address	ghidra_name	suggested_name	basis	evidence
 00382960	FUN_00382960	FUN_00382960	none	
 00382984	FUN_00382984	FUN_00382984	none	
 003829dc	FUN_003829dc	SurfaceMesh::BuildCrosshairs	checklist	checklist-s2-render-trigger-part01.md#12
-00382cb0	FUN_00382cb0	FUN_00382cb0	none	
+00382cb0	FUN_00382cb0	Glue::Thunk	checklist	checklist-s4-other-part01.md#53
 00382cb8	FUN_00382cb8	FUN_00382cb8	none	
 00382ed0	FUN_00382ed0	FUN_00382ed0	none	
 00382ed8	FUN_00382ed8	GuardianSurfaceCrosshairs::Draw	tag	GuardianSurfaceCrosshairs::Draw
-00383370	FUN_00383370	FUN_00383370	none	
+00383370	FUN_00383370	Glue::Thunk	checklist	checklist-s4-other-part01.md#54
 00383378	FUN_00383378	FUN_00383378	none	
 00383388	FUN_00383388	FUN_00383388	none	
 00383398	FUN_00383398	FUN_00383398	none	
@@ -3198,10 +3198,10 @@ address	ghidra_name	suggested_name	basis	evidence
 00385cbc	FUN_00385cbc	FUN_00385cbc	none	
 00386170	FUN_00386170	FUN_00386170	none	
 00386178	FUN_00386178	SurfaceMesh::BuildCursorPlane	checklist	checklist-s2-render-trigger-part01.md#14
-00386638	FUN_00386638	FUN_00386638	none	
+00386638	FUN_00386638	Glue::Thunk	checklist	checklist-s4-other-part01.md#68
 00386640	FUN_00386640	GuardianSurfaceDrawCursorComponent::Draw	tag	GuardianSurfaceDrawCursorComponent::Draw
 00386944	FUN_00386944	FUN_00386944	none	
-00386984	FUN_00386984	FUN_00386984	none	
+00386984	FUN_00386984	Glue::Thunk	checklist	checklist-s4-other-part01.md#70
 0038698c	FUN_0038698c	FUN_0038698c	none	
 003869e4	FUN_003869e4	FUN_003869e4	none	
 00386a44	FUN_00386a44	FUN_00386a44	none	
@@ -3235,7 +3235,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00389bd8	FUN_00389bd8	GuardianSurfaceHelper__FUN_00389bd8	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianSurfaceHelper.cpp
 00389c28	FUN_00389c28	MrSurface::BuildBoundsBox	checklist	checklist-s1-geometry-storage-part01.md#8
 0038a528	FUN_0038a528	MrSurface::BuildMarkerPolygon	checklist	checklist-s1-geometry-storage-part01.md#9
-0038a86c	FUN_0038a86c	GuardianSurfaceHelper__FUN_0038a86c	neighbor	arvr/apps/VrGuardianService/Src/Utils/GuardianSurfaceHelper.cpp
+0038a86c	FUN_0038a86c	Glue::Thunk	checklist	checklist-s4-other-part01.md#83
 0038a878	FUN_0038a878	GuardianSurfaceHelper__FUN_0038a878	source	arvr/apps/VrGuardianService/Src/Utils/GuardianSurfaceHelper.cpp
 0038a9d4	FUN_0038a9d4	FUN_0038a9d4	none	
 0038a9f0	FUN_0038a9f0	FUN_0038a9f0	none	
@@ -3486,7 +3486,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0039a49c	FUN_0039a49c	FUN_0039a49c	none	
 0039a4d8	FUN_0039a4d8	FUN_0039a4d8	none	
 0039a518	FUN_0039a518	FUN_0039a518	none	
-0039a538	FUN_0039a538	FUN_0039a538	none	
+0039a538	FUN_0039a538	Glue::StdFunctionTarget	checklist	checklist-s4-other-part01.md#123
 0039a588	FUN_0039a588	FUN_0039a588	none	
 0039a594	FUN_0039a594	FUN_0039a594	none	
 0039a5e8	FUN_0039a5e8	FUN_0039a5e8	none	
@@ -4279,7 +4279,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003d42bc	FUN_003d42bc	FUN_003d42bc	none	
 003d52bc	FUN_003d52bc	FUN_003d52bc	none	
 003d52c8	FUN_003d52c8	QuickbootStateMachine__FUN_003d52c8	source	arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/QuickbootStateMachine.cpp
-003d5490	FUN_003d5490	FUN_003d5490	none	
+003d5490	FUN_003d5490	Glue::Thunk	checklist	checklist-s4-other-part02.md#61
 003d5498	FUN_003d5498	FUN_003d5498	none	
 003d54d8	FUN_003d54d8	FUN_003d54d8	none	
 003d5520	FUN_003d5520	FUN_003d5520	none	
@@ -4348,7 +4348,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003d7d00	FUN_003d7d00	FUN_003d7d00	none	
 003d7d80	FUN_003d7d80	FUN_003d7d80	none	
 003d7d90	FUN_003d7d90	FUN_003d7d90	none	
-003d7eb0	FUN_003d7eb0	FUN_003d7eb0	none	
+003d7eb0	FUN_003d7eb0	Glue::Thunk	checklist	checklist-s4-other-part02.md#69
 003d7eb8	FUN_003d7eb8	FUN_003d7eb8	none	
 003d82ec	FUN_003d82ec	FUN_003d82ec	none	
 003d8330	FUN_003d8330	FUN_003d8330	none	
