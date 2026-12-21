@@ -9,6 +9,8 @@ to it:
   by-source.md  functions grouped by the source file their strings name
 
 Basis, strongest first:
+  checklist  tier 2: we read the body and labelled it (curated-names.tsv, from
+          tools/names_from_checklists.py); see research/NAMING.md.
   tag     the function references exactly one "Class::method" token (a log or
           assert tag). The function usually IS that method, but a log line can
           also name a caller, so treat it as a strong hint, not a symbol.
@@ -36,6 +38,12 @@ def sanitize(s):
 
 def process(d):
     rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(d, 'functions-index.tsv'))][1:]
+    cur = {}
+    cp = os.path.join(d, 'curated-names.tsv')
+    if os.path.exists(cp):
+        for l in list(open(cp))[1:]:
+            a, nm, bs, ev = l.rstrip('\n').split('\t')
+            cur[a] = (nm, bs, ev)
     rows.sort(key=lambda r: int(r[0], 16))
     for r in rows: r += [''] * (5 - len(r))
     info = []
@@ -47,6 +55,7 @@ def process(d):
                          file=cpp[0] if len(cpp) == 1 else None, basis=None, ev=''))
     for x in info:
         if not x['name'].startswith('FUN_'): x['basis'] = 'symbol'
+        elif x['addr'] in cur: x['basis'], x['ev'] = 'checklist', cur[x['addr']][2]
         elif len(x['tags']) == 1: x['basis'], x['ev'] = 'tag', x['tags'][0]
         elif len(x['paths']) == 1: x['basis'], x['ev'] = 'source', x['paths'][0]
     anchors = [i for i, x in enumerate(info) if x['file']]
@@ -62,13 +71,14 @@ def process(d):
         basis = x['basis'] or 'none'
         if basis in ('symbol',): sug = x['name']
         elif basis == 'tag': sug = x['ev']
+        elif basis == 'checklist': sug = cur[x['addr']][0]
         elif basis == 'none': sug = x['name']
         else:
             stem = os.path.splitext(os.path.basename(x['file'] or x['ev']))[0]
             sug = '%s__%s' % (sanitize(stem), x['name'])
         counts[basis] += 1
         out.append((x['addr'], x['name'], sug, basis, x['ev']))
-        if basis not in ('symbol', 'none'):
+        if basis not in ('symbol', 'none') and (x['paths'] or x['file']):
             for p in (x['paths'] if x['paths'] else [x['file']]):
                 if p is None: continue
                 groups[p].append((x['addr'], sug, x['size'], basis))
