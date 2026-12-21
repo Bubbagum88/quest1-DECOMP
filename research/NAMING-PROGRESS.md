@@ -8,7 +8,7 @@ Named = Meta symbol (shipped by Meta, not our work), plus names we recovered fro
 | meta-native/libtrackingengines | 37756 | 1086 | 683 | 1247 | 34740 | 4.7% | 8.0% |
 | meta-native/lib64_libffloggerwrapper.so | 10683 | 5224 | 0 | 0 | 5459 | 48.9% | 48.9% |
 | com.oculus.vrshell/libshell | 10633 | 292 | 214 | 2366 | 7761 | 4.8% | 27.0% |
-| com.oculus.guardian/libguardian | 10362 | 4267 | 746 | 837 | 4512 | 48.4% | 56.5% |
+| com.oculus.guardian/libguardian | 10362 | 4267 | 851 | 810 | 4434 | 49.4% | 57.2% |
 | meta-native/bin_vr_bootanimation | 10024 | 10017 | 0 | 0 | 7 | 99.9% | 99.9% |
 | meta-native/lib64_libxrspdhelper.so | 7160 | 3342 | 0 | 0 | 3818 | 46.7% | 46.7% |
 | meta-native/lib64_libgpuprofilingservice.so | 6282 | 6276 | 0 | 0 | 6 | 99.9% | 99.9% |
@@ -86,4 +86,4 @@ Named = Meta symbol (shipped by Meta, not our work), plus names we recovered fro
 | meta-native/libgui | 8 | 8 | 0 | 0 | 0 | 100.0% | 100.0% |
 | meta-native/lib64_libtelemetry_gatekeeperwrapper.so | 6 | 5 | 0 | 0 | 1 | 83.3% | 83.3% |
 | meta-native/vendor_bin_hw_vendor.oculus.hardware.devicecert@1.0-service.monterey | 5 | 4 | 0 | 0 | 1 | 80.0% | 80.0% |
-| **Total** | **123270** | **52005** | **1643** | **4450** | **65172** | **43.5%** | **47.1%** |
+| **Total** | **123270** | **52005** | **1748** | **4423** | **65094** | **43.6%** | **47.2%** |

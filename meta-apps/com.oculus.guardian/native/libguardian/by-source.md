@@ -4,8 +4,8 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Source file | Functions |
 |---|---|
-| `arvr/apps/VrGuardianService/Src/VrGuardianService.cpp` | 409 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianSystem.cpp` | 227 |
+| `arvr/apps/VrGuardianService/Src/VrGuardianService.cpp` | 398 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianSystem.cpp` | 224 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceMgr.cpp` | 100 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp` | 48 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp` | 32 |
@@ -32,10 +32,10 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/VrGuardianService/Src/GuardianPlayspaceScan/GuardianPlayspaceScanRenderer.cpp` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp` | 4 |
-| `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianTelemetry.cpp` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp` | 3 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp` | 3 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp` | 3 |
+| `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianTelemetry.cpp` | 3 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianGatekeeperAndSysPropMgr.cpp` | 3 |
 | `arvr/libraries/apkloader/cpp/ApkLoader.cpp` | 3 |
 | `third-party/glog/glog-0.3.4/src/logging.cc` | 3 |
@@ -467,7 +467,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003a90d8` | `GuardianSystem::InitializeSystemAndAllowRPC` | 1368 | checklist |
 | `003a9850` | `GuardianSystem__FUN_003a9850` | 156 | neighbor |
 | `003a98ec` | `GuardianSystem::ForceShowGuardian` | 340 | checklist |
-| `003a9a78` | `GuardianSystem__FUN_003a9a78` | 916 | source |
+| `003a9a78` | `GuardianMapDataMgr::ShouldUpdateAnchorData` | 916 | checklist |
 | `003a9e60` | `GuardianSystem::UpdateGuardianSystemState` | 5176 | checklist |
 | `003ab530` | `GuardianSystem__FUN_003ab530` | 204 | neighbor |
 | `003ab638` | `GuardianSystem__FUN_003ab638` | 292 | neighbor |
@@ -611,7 +611,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003b68b0` | `GuardianSystem__FUN_003b68b0` | 180 | neighbor |
 | `003b6964` | `GuardianSystem__FUN_003b6964` | 584 | neighbor |
 | `003b6c28` | `GuardianSystem__FUN_003b6c28` | 840 | neighbor |
-| `003b868c` | `GuardianSystem__FUN_003b868c` | 84 | neighbor |
 | `003b8d04` | `GuardianSystem__FUN_003b8d04` | 168 | neighbor |
 | `003b8dcc` | `GuardianSystem__FUN_003b8dcc` | 68 | neighbor |
 | `003b8e10` | `GuardianSystem__FUN_003b8e10` | 128 | neighbor |
@@ -634,39 +633,37 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003ba3fc` | `GuardianSystem__FUN_003ba3fc` | 612 | neighbor |
 | `003ba678` | `GuardianSystem__FUN_003ba678` | 52 | neighbor |
 | `003ba6ac` | `GuardianSystem__FUN_003ba6ac` | 24 | neighbor |
-| `003ba6c4` | `GuardianSystem__FUN_003ba6c4` | 352 | source |
+| `003ba6c4` | `GuardianRuntimeEvents::OnPackageChanged` | 352 | checklist |
 | `003ba890` | `GuardianSystem__FUN_003ba890` | 12 | neighbor |
 | `003ba89c` | `GuardianSystem__FUN_003ba89c` | 144 | neighbor |
 | `003ba92c` | `GuardianSystem__FUN_003ba92c` | 352 | neighbor |
 | `003baa94` | `GuardianSystem__FUN_003baa94` | 52 | neighbor |
 | `003baac8` | `GuardianSystem__FUN_003baac8` | 24 | neighbor |
-| `003baae0` | `GuardianSystem__FUN_003baae0` | 372 | source |
-| `003bac80` | `GuardianSystem__FUN_003bac80` | 80 | neighbor |
+| `003baae0` | `GuardianRuntimeEvents::OnSuspendResume` | 372 | checklist |
 | `003bacd0` | `GuardianSystem__FUN_003bacd0` | 12 | neighbor |
 | `003bacdc` | `GuardianSystem__FUN_003bacdc` | 144 | neighbor |
 | `003bad6c` | `GuardianSystem__FUN_003bad6c` | 352 | neighbor |
 | `003baed4` | `GuardianSystem__FUN_003baed4` | 52 | neighbor |
 | `003baf08` | `GuardianSystem__FUN_003baf08` | 24 | neighbor |
-| `003baf20` | `GuardianSystem__FUN_003baf20` | 320 | source |
-| `003bb07c` | `GuardianSystem__FUN_003bb07c` | 80 | neighbor |
+| `003baf20` | `GuardianRuntimeEvents::OnForceShowGuardian` | 320 | checklist |
 | `003bb0cc` | `GuardianSystem__FUN_003bb0cc` | 12 | neighbor |
 | `003bb0d8` | `GuardianSystem__FUN_003bb0d8` | 144 | neighbor |
 | `003bb168` | `GuardianSystem__FUN_003bb168` | 352 | neighbor |
 | `003bb2d0` | `GuardianSystem__FUN_003bb2d0` | 52 | neighbor |
 | `003bb304` | `GuardianSystem__FUN_003bb304` | 24 | neighbor |
-| `003bb31c` | `GuardianSystem__FUN_003bb31c` | 352 | source |
+| `003bb31c` | `GuardianRuntimeEvents::OnActiveClientDestroyed` | 352 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianTransform.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `003c4484` | `GuardianTransform__FUN_003c4484` | 832 | source |
+| `003c4484` | `TransformTree::AddChild` | 832 | checklist |
 | `003c48a4` | `BoundaryTransformTree::CreatePolygonNode` | 824 | checklist |
 | `003c4ca0` | `BoundaryTransformTree::ReparentPolygonNode` | 792 | checklist |
-| `003c505c` | `GuardianTransform__FUN_003c505c` | 312 | source |
+| `003c505c` | `TransformTree::GetParent` | 312 | checklist |
 | `003c51b4` | `GuardianTransform__FUN_003c51b4` | 92 | neighbor |
 | `003c5210` | `GuardianTransform__FUN_003c5210` | 196 | neighbor |
-| `003c5328` | `GuardianTransform__FUN_003c5328` | 756 | source |
+| `003c5328` | `TransformTree::DeleteNode` | 756 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp`
 
@@ -737,7 +734,7 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `003d52c8` | `QuickbootStateMachine__FUN_003d52c8` | 408 | source |
+| `003d52c8` | `GuardianQuickboot::HandleDialogResult` | 408 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp`
 
@@ -750,7 +747,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `003bc424` | `GuardianTelemetry::Start` | 756 | checklist |
-| `003bc718` | `GuardianTelemetry__FUN_003bc718` | 28 | neighbor |
 | `003bc734` | `GuardianTelemetry__FUN_003bc734` | 148 | neighbor |
 | `003bc938` | `Guardian::StatsThreadBody` | 1036 | checklist |
 
@@ -963,20 +959,16 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003f0ed0` | `VrGuardianService__FUN_003f0ed0` | 108 | neighbor |
 | `003f0f3c` | `VrGuardianService__FUN_003f0f3c` | 76 | neighbor |
 | `003f0f9c` | `VrGuardianService__FUN_003f0f9c` | 56 | neighbor |
-| `003f0fe8` | `VrGuardianService__FUN_003f0fe8` | 136 | neighbor |
 | `003f1070` | `VrGuardianService__FUN_003f1070` | 16 | neighbor |
 | `003f1080` | `VrGuardianService__FUN_003f1080` | 48 | neighbor |
-| `003f10b0` | `VrGuardianService__FUN_003f10b0` | 84 | neighbor |
 | `003f1104` | `VrGuardianService__FUN_003f1104` | 180 | neighbor |
 | `003f11b8` | `VrGuardianService__FUN_003f11b8` | 176 | neighbor |
 | `003f14e8` | `VrGuardianService__FUN_003f14e8` | 480 | neighbor |
 | `003f16c8` | `VrGuardianService__FUN_003f16c8` | 996 | neighbor |
 | `003f1af4` | `VrGuardianService__FUN_003f1af4` | 76 | neighbor |
 | `003f1b54` | `VrGuardianService__FUN_003f1b54` | 56 | neighbor |
-| `003f1ba0` | `VrGuardianService__FUN_003f1ba0` | 136 | neighbor |
 | `003f1c28` | `VrGuardianService__FUN_003f1c28` | 16 | neighbor |
 | `003f1c38` | `VrGuardianService__FUN_003f1c38` | 48 | neighbor |
-| `003f1c68` | `VrGuardianService__FUN_003f1c68` | 84 | neighbor |
 | `003f1cbc` | `VrGuardianService__FUN_003f1cbc` | 180 | neighbor |
 | `003f1d70` | `VrGuardianService__FUN_003f1d70` | 176 | neighbor |
 | `003f208c` | `VrGuardianService__FUN_003f208c` | 996 | neighbor |
@@ -1066,7 +1058,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003f5644` | `VrGuardianService__FUN_003f5644` | 136 | neighbor |
 | `003f56cc` | `VrGuardianService__FUN_003f56cc` | 16 | neighbor |
 | `003f56dc` | `VrGuardianService__FUN_003f56dc` | 48 | neighbor |
-| `003f570c` | `VrGuardianService__FUN_003f570c` | 84 | neighbor |
 | `003f5760` | `VrGuardianService__FUN_003f5760` | 180 | neighbor |
 | `003f5814` | `VrGuardianService__FUN_003f5814` | 176 | neighbor |
 | `003f58c4` | `VrGuardianService__FUN_003f58c4` | 716 | neighbor |
@@ -1082,10 +1073,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003f65c0` | `VrGuardianService__FUN_003f65c0` | 996 | neighbor |
 | `003f69ec` | `VrGuardianService__FUN_003f69ec` | 76 | neighbor |
 | `003f6a4c` | `VrGuardianService__FUN_003f6a4c` | 56 | neighbor |
-| `003f6a98` | `VrGuardianService__FUN_003f6a98` | 136 | neighbor |
 | `003f6b20` | `VrGuardianService__FUN_003f6b20` | 16 | neighbor |
 | `003f6b30` | `VrGuardianService__FUN_003f6b30` | 48 | neighbor |
-| `003f6b60` | `VrGuardianService__FUN_003f6b60` | 84 | neighbor |
 | `003f6bb4` | `VrGuardianService__FUN_003f6bb4` | 180 | neighbor |
 | `003f6c68` | `VrGuardianService__FUN_003f6c68` | 176 | neighbor |
 | `003f7030` | `VrGuardianService__FUN_003f7030` | 996 | neighbor |
@@ -1176,18 +1165,14 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003fa6c0` | `VrGuardianService__FUN_003fa6c0` | 636 | neighbor |
 | `003fa93c` | `VrGuardianService__FUN_003fa93c` | 76 | neighbor |
 | `003fa99c` | `VrGuardianService__FUN_003fa99c` | 56 | neighbor |
-| `003fa9e8` | `VrGuardianService__FUN_003fa9e8` | 136 | neighbor |
 | `003faa70` | `VrGuardianService__FUN_003faa70` | 16 | neighbor |
 | `003faa80` | `VrGuardianService__FUN_003faa80` | 48 | neighbor |
-| `003faab0` | `VrGuardianService__FUN_003faab0` | 84 | neighbor |
 | `003fab04` | `VrGuardianService__FUN_003fab04` | 180 | neighbor |
 | `003fabb8` | `VrGuardianService__FUN_003fabb8` | 176 | neighbor |
 | `003faef8` | `VrGuardianService__FUN_003faef8` | 76 | neighbor |
 | `003faf58` | `VrGuardianService__FUN_003faf58` | 56 | neighbor |
 | `003fafa4` | `VrGuardianService__FUN_003fafa4` | 64 | neighbor |
 | `003fafe4` | `VrGuardianService__FUN_003fafe4` | 88 | neighbor |
-| `003fb03c` | `VrGuardianService__FUN_003fb03c` | 224 | neighbor |
-| `003fb11c` | `VrGuardianService__FUN_003fb11c` | 80 | neighbor |
 | `003fb16c` | `VrGuardianService__FUN_003fb16c` | 64 | neighbor |
 | `003fb1ac` | `VrGuardianService__FUN_003fb1ac` | 88 | neighbor |
 | `003fb204` | `VrGuardianService__FUN_003fb204` | 228 | neighbor |
@@ -1345,7 +1330,7 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `003bcd60` | `PanelUtil_JNI__FUN_003bcd60` | 624 | source |
+| `003bcd60` | `GuardianSystem::InitJniServiceClass` | 624 | checklist |
 | `003bcfe4` | `PanelUtil_JNI__FUN_003bcfe4` | 216 | source |
 | `003c2310` | `PanelUtil_JNI__FUN_003c2310` | 324 | source |
 | `003c247c` | `PanelUtil_JNI__FUN_003c247c` | 296 | source |
@@ -1376,8 +1361,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0031b424` | `JniUtils__FUN_0031b424` | 252 | source |
 | `0031b520` | `JniUtils__FUN_0031b520` | 344 | source |
 | `003a5784` | `GuardianSystem::InitializeJni` | 1796 | checklist |
-| `003a6f9c` | `JniUtils__FUN_003a6f9c` | 632 | source |
-| `003a9690` | `JniUtils__FUN_003a9690` | 448 | source |
+| `003a6f9c` | `GuardianStorage::InitOnce` | 632 | checklist |
+| `003a9690` | `GuardianSystem::EventPump` | 448 | checklist |
 | `003bc938` | `Guardian::StatsThreadBody` | 1036 | checklist |
 
 ## `third-party/glog/glog-0.3.4/src/logging.cc`
