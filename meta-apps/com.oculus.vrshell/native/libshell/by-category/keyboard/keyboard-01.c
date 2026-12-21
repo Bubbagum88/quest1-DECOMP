@@ -1,6 +1,9 @@
 // keyboard part 1 of 1. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   003be040  Java_GetConnectedKeyboardInputDevices  [symbol]
+//   003be594  Java_LaunchChooseLocalTrackedKeyboardDialog  [symbol]
+//   003be710  Java_LaunchTrackedKeyboardDebugVidPidDialog  [symbol]
 //   002cccbc  KeyboardCommandHandler__FUN_002cccbc  [source]
 //   002b50e4  KeyboardHandleUI__FUN_002b50e4  [source]
 //   002e90d4  OverlayKeyboardFlow__FUN_002e90d4  [source]
@@ -52,6 +55,290 @@
 //   002e9124  FUN_002e9124  [none]
 //   002e915c  FUN_002e915c  [none]
 //   002e91d6  FUN_002e91d6  [none]
+
+// ==== 003be040  Java_GetConnectedKeyboardInputDevices  size=630
+
+/* Java_GetConnectedKeyboardInputDevices(_JavaVM*, _jobject*, _jmethodID*, _jfieldID*, _jfieldID*)
+    */
+
+void Java_GetConnectedKeyboardInputDevices
+               (_JavaVM *param_1,_jobject *param_2,_jmethodID *param_3,_jfieldID *param_4,
+               _jfieldID *param_5)
+
+{
+  uint uVar1;
+  int *piVar2;
+  int *piVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  int iVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  int iVar12;
+  void *__dest;
+  undefined4 *puVar13;
+  uint uVar14;
+  size_t __n;
+  int *piVar15;
+  int iVar16;
+  void *__src;
+  undefined4 in_stack_00000004;
+  int *local_2c;
+  char local_28;
+  
+  local_28 = '\0';
+  local_2c = (int *)0x0;
+  iVar6 = (**(code **)(*(int *)param_2 + 0x18))(param_2,&local_2c,0x10006);
+  if (iVar6 != 0) {
+    FUN_004fdb38("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                 "Creating temporary JNIEnv");
+    iVar6 = (**(code **)(*(int *)param_2 + 0x10))(param_2,&local_2c,0);
+    if (iVar6 != 0) {
+      FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                   "AttachCurrentThread returned %i",iVar6);
+    }
+    local_28 = '\x01';
+  }
+  piVar2 = local_2c;
+  uVar7 = FUN_001a79fc(local_2c,param_3,param_4);
+  piVar3 = local_2c;
+  iVar6 = (**(code **)(*local_2c + 0x3c))(local_2c);
+  if (iVar6 != 0) {
+    (**(code **)(*piVar3 + 0x40))(piVar3);
+    (**(code **)(*piVar3 + 0x44))(piVar3);
+    FUN_003bfda8(piVar3,iVar6);
+                    /* WARNING: Subroutine does not return */
+    FUN_0019512c();
+  }
+  *(undefined4 *)param_1 = 0;
+  *(undefined4 *)(param_1 + 4) = 0;
+  *(undefined4 *)(param_1 + 8) = 0;
+  iVar6 = (**(code **)(*local_2c + 0x2ac))(local_2c,uVar7);
+  if (0 < iVar6) {
+    iVar16 = 0;
+    do {
+      piVar3 = local_2c;
+      uVar8 = (**(code **)(*local_2c + 0x2b4))(local_2c,uVar7,iVar16);
+      piVar15 = local_2c;
+      iVar9 = (**(code **)(*local_2c + 0x3c))(local_2c);
+      piVar4 = local_2c;
+      if (iVar9 != 0) {
+LAB_003be274:
+        (**(code **)(*piVar15 + 0x40))(piVar15);
+        (**(code **)(*piVar15 + 0x44))(piVar15);
+        FUN_003bfda8(piVar15,iVar9);
+LAB_003be28c:
+                    /* WARNING: Subroutine does not return */
+        std::__ndk1::__vector_base_common<true>::__throw_length_error();
+      }
+      uVar10 = (**(code **)(*local_2c + 400))(local_2c,uVar8,param_5);
+      iVar9 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      piVar5 = local_2c;
+      piVar15 = piVar4;
+      if (iVar9 != 0) {
+LAB_003be25c:
+        (**(code **)(*piVar15 + 0x40))(piVar15);
+        (**(code **)(*piVar15 + 0x44))(piVar15);
+        FUN_003bfda8(piVar15,iVar9);
+        goto LAB_003be274;
+      }
+      uVar11 = (**(code **)(*local_2c + 400))(local_2c,uVar8,in_stack_00000004);
+      iVar9 = (**(code **)(*piVar5 + 0x3c))(piVar5);
+      if (iVar9 != 0) {
+        (**(code **)(*piVar5 + 0x40))(piVar5);
+        (**(code **)(*piVar5 + 0x44))(piVar5);
+        FUN_003bfda8(piVar5,iVar9);
+        piVar15 = piVar5;
+        goto LAB_003be25c;
+      }
+      puVar13 = *(undefined4 **)(param_1 + 4);
+      if (puVar13 < *(undefined4 **)(param_1 + 8)) {
+        *puVar13 = uVar10;
+        puVar13[1] = uVar11;
+        *(undefined4 **)(param_1 + 4) = puVar13 + 2;
+      }
+      else {
+        __src = *(void **)param_1;
+        __n = (int)puVar13 - (int)__src;
+        iVar9 = (int)__n >> 3;
+        uVar14 = iVar9 + 1;
+        if (0x1fffffff < uVar14) goto LAB_003be28c;
+        iVar12 = (int)*(undefined4 **)(param_1 + 8) - (int)__src;
+        uVar1 = iVar12 >> 2;
+        if (uVar14 <= uVar1) {
+          uVar14 = uVar1;
+        }
+        if (0xffffffe < (uint)(iVar12 >> 3)) {
+          uVar14 = 0x1fffffff;
+        }
+        if (uVar14 == 0) {
+          __dest = (void *)0x0;
+        }
+        else {
+          if (0x1fffffff < uVar14) {
+                    /* WARNING: Subroutine does not return */
+            FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+          }
+          __dest = (void *)__wrap__Znwj(uVar14 << 3);
+        }
+        *(undefined4 *)((int)__dest + iVar9 * 8) = uVar10;
+        *(undefined4 *)((int)__dest + iVar9 * 8 + 4) = uVar11;
+        if (0 < (int)__n) {
+          memcpy(__dest,__src,__n);
+          __src = *(void **)param_1;
+        }
+        *(void **)param_1 = __dest;
+        *(int *)(param_1 + 4) = (int)__dest + iVar9 * 8 + 8;
+        *(void **)(param_1 + 8) = (void *)((int)__dest + uVar14 * 8);
+        if (__src != (void *)0x0) {
+          __wrap__ZdlPv(__src);
+        }
+      }
+      (**(code **)(*piVar3 + 0x5c))(piVar3,uVar8);
+      iVar16 = iVar16 + 1;
+    } while (iVar6 != iVar16);
+  }
+  (**(code **)(*piVar2 + 0x5c))(piVar2,uVar7);
+  if ((local_28 != '\0') && (iVar6 = (**(code **)(*(int *)param_2 + 0x14))(), iVar6 != 0)) {
+    FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                 "DetachCurrentThread() returned %i",iVar6);
+  }
+  return;
+}
+
+
+// ==== 003be594  Java_LaunchChooseLocalTrackedKeyboardDialog  size=250
+
+/* Java_LaunchChooseLocalTrackedKeyboardDialog(_JavaVM*, _jobject*, _jmethodID*,
+   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
+   const&) */
+
+void Java_LaunchChooseLocalTrackedKeyboardDialog
+               (_JavaVM *param_1,_jobject *param_2,_jmethodID *param_3,basic_string *param_4)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  basic_string *pbVar4;
+  int *local_20;
+  char local_1c;
+  
+  local_1c = '\0';
+  local_20 = (int *)0x0;
+  iVar2 = (**(code **)(*(int *)param_1 + 0x18))(param_1,&local_20,0x10006);
+  if (iVar2 != 0) {
+    FUN_004fdb38("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                 "Creating temporary JNIEnv");
+    iVar2 = (**(code **)(*(int *)param_1 + 0x10))(param_1,&local_20,0);
+    if (iVar2 != 0) {
+      FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                   "AttachCurrentThread returned %i",iVar2);
+    }
+    local_1c = '\x01';
+  }
+  piVar1 = local_20;
+  pbVar4 = *(basic_string **)(param_4 + 8);
+  if ((*param_4 & 1) == 0) {
+    pbVar4 = param_4 + 1;
+  }
+  iVar2 = (**(code **)(*local_20 + 0x29c))(local_20,pbVar4);
+  piVar3 = (int *)(**(code **)(*piVar1 + 0x3c))(piVar1);
+  if (piVar3 == (int *)0x0) {
+    FUN_002691ea(local_20,param_2,param_3,iVar2);
+    piVar3 = local_20;
+    param_2 = (_jobject *)(**(code **)(*local_20 + 0x3c))(local_20);
+    if (param_2 == (_jobject *)0x0) {
+      if (iVar2 != 0) {
+        (**(code **)(*piVar1 + 0x5c))(piVar1,iVar2);
+      }
+      if ((local_1c != '\0') && (iVar2 = (**(code **)(*(int *)param_1 + 0x14))(), iVar2 != 0)) {
+        FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                     "DetachCurrentThread() returned %i",iVar2);
+      }
+      return;
+    }
+  }
+  else {
+    (**(code **)(*piVar1 + 0x40))(piVar1);
+    (**(code **)(*piVar1 + 0x44))(piVar1);
+    FUN_003bfda8(piVar1,piVar3);
+  }
+  (**(code **)(*piVar3 + 0x40))(piVar3);
+  (**(code **)(*piVar3 + 0x44))(piVar3);
+  FUN_003bfda8(piVar3,param_2);
+                    /* WARNING: Subroutine does not return */
+  FUN_0019512c();
+}
+
+
+// ==== 003be710  Java_LaunchTrackedKeyboardDebugVidPidDialog  size=250
+
+/* Java_LaunchTrackedKeyboardDebugVidPidDialog(_JavaVM*, _jobject*, _jmethodID*,
+   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
+   const&) */
+
+void Java_LaunchTrackedKeyboardDebugVidPidDialog
+               (_JavaVM *param_1,_jobject *param_2,_jmethodID *param_3,basic_string *param_4)
+
+{
+  int *piVar1;
+  int iVar2;
+  int *piVar3;
+  basic_string *pbVar4;
+  int *local_20;
+  char local_1c;
+  
+  local_1c = '\0';
+  local_20 = (int *)0x0;
+  iVar2 = (**(code **)(*(int *)param_1 + 0x18))(param_1,&local_20,0x10006);
+  if (iVar2 != 0) {
+    FUN_004fdb38("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                 "Creating temporary JNIEnv");
+    iVar2 = (**(code **)(*(int *)param_1 + 0x10))(param_1,&local_20,0);
+    if (iVar2 != 0) {
+      FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                   "AttachCurrentThread returned %i",iVar2);
+    }
+    local_1c = '\x01';
+  }
+  piVar1 = local_20;
+  pbVar4 = *(basic_string **)(param_4 + 8);
+  if ((*param_4 & 1) == 0) {
+    pbVar4 = param_4 + 1;
+  }
+  iVar2 = (**(code **)(*local_20 + 0x29c))(local_20,pbVar4);
+  piVar3 = (int *)(**(code **)(*piVar1 + 0x3c))(piVar1);
+  if (piVar3 == (int *)0x0) {
+    FUN_002691ea(local_20,param_2,param_3,iVar2);
+    piVar3 = local_20;
+    param_2 = (_jobject *)(**(code **)(*local_20 + 0x3c))(local_20);
+    if (param_2 == (_jobject *)0x0) {
+      if (iVar2 != 0) {
+        (**(code **)(*piVar1 + 0x5c))(piVar1,iVar2);
+      }
+      if ((local_1c != '\0') && (iVar2 = (**(code **)(*(int *)param_1 + 0x14))(), iVar2 != 0)) {
+        FUN_004fdb80("arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h",
+                     "DetachCurrentThread() returned %i",iVar2);
+      }
+      return;
+    }
+  }
+  else {
+    (**(code **)(*piVar1 + 0x40))(piVar1);
+    (**(code **)(*piVar1 + 0x44))(piVar1);
+    FUN_003bfda8(piVar1,piVar3);
+  }
+  (**(code **)(*piVar3 + 0x40))(piVar3);
+  (**(code **)(*piVar3 + 0x44))(piVar3);
+  FUN_003bfda8(piVar3,param_2);
+                    /* WARNING: Subroutine does not return */
+  FUN_0019512c();
+}
+
 
 // ==== 002cccbc  FUN_002cccbc  size=132
 

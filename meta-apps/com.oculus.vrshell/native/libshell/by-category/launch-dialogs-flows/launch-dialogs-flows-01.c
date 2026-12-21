@@ -1,4 +1,4 @@
-// launch-dialogs-flows part 1 of 5. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// launch-dialogs-flows part 1 of 6. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   0037babc  BootConfig__FUN_0037babc  [source]
@@ -34,6 +34,32 @@
 //   002e7e70  Flow__FUN_002e7e70  [source]
 //   00379a3c  GuidebookFlow__FUN_00379a3c  [source]
 //   004c58dc  IPCLexer__FUN_004c58dc  [source]
+//   001a8340  JNI_OnLoad  [symbol]
+//   003f3c20  Java_com_oculus_common_navigation_NavigationRouter_nativeInitNavigationContextServer  [symbol]
+//   00212368  Java_com_oculus_vrshell_ShellApplication_nativeBroadcastIntent  [symbol]
+//   002125cc  Java_com_oculus_vrshell_ShellApplication_nativeDestroyWidget  [symbol]
+//   00212604  Java_com_oculus_vrshell_ShellApplication_nativeDumpsys  [symbol]
+//   00212658  Java_com_oculus_vrshell_ShellApplication_nativeLoadingViewIconResponse  [symbol]
+//   002125e8  Java_com_oculus_vrshell_ShellApplication_nativeOnServiceDisconnected  [symbol]
+//   0021252c  Java_com_oculus_vrshell_ShellApplication_nativeRefreshWidget  [symbol]
+//   002122f0  Java_com_oculus_vrshell_ShellApplication_nativeUserIdentityResponse  [symbol]
+//   001a71d0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeInit  [symbol]
+//   001a7740  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis  [symbol]
+//   001a76f0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent  [symbol]
+//   001a7684  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent  [symbol]
+//   001a75e0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy  [symbol]
+//   001a764c  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause  [symbol]
+//   001a7668  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume  [symbol]
+//   001a7598  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged  [symbol]
+//   001b1b2c  Java_com_oculus_vrshell_ShellOverlayService_nativeDestroyNativeThread  [symbol]
+//   001b1a2c  Java_com_oculus_vrshell_ShellOverlayService_nativeInit  [symbol]
+//   001b1cd4  Java_com_oculus_vrshell_ShellOverlayService_nativeJoypadAxis  [symbol]
+//   001b1c80  Java_com_oculus_vrshell_ShellOverlayService_nativeKeyEvent  [symbol]
+//   001b1be0  Java_com_oculus_vrshell_ShellOverlayService_nativePTKServiceNotifyDeviceConnectionChanged  [symbol]
+//   001b1c04  Java_com_oculus_vrshell_ShellOverlayService_nativeSendOverlayCommand  [symbol]
+//   001b1bbc  Java_com_oculus_vrshell_ShellOverlayService_nativeStartPTKServiceServer  [symbol]
+//   001b1b98  Java_com_oculus_vrshell_ShellOverlayService_nativeWakeNative  [symbol]
+//   00266920  LoadShellApplicationClass  [symbol]
 //   003f3b0c  NavigationContextClient__FUN_003f3b0c  [source]
 //   0037b44c  OverlayExclusiveDialogFlow::Deactivate  [tag]
 //   002e93fc  OverlayNonModalFlow__FUN_002e93fc  [source]
@@ -44,33 +70,6 @@
 //   0019783c  ShellApp::DispatchTextMessage  [checklist]
 //   00198188  ShellApp__FUN_00198188  [source]
 //   001981e4  ShellApp::RouteBroadcastIntent  [checklist]
-//   0019b990  ShellApp__FUN_0019b990  [neighbor]
-//   0019ba4c  ShellApp__FUN_0019ba4c  [neighbor]
-//   0019ba64  ShellApp__FUN_0019ba64  [neighbor]
-//   0019bb54  ShellApp__FUN_0019bb54  [neighbor]
-//   0019bba6  ShellApp__FUN_0019bba6  [neighbor]
-//   0019bbde  ShellApp__FUN_0019bbde  [neighbor]
-//   0019bc54  ShellApp__FUN_0019bc54  [neighbor]
-//   0019bd24  ShellApp__FUN_0019bd24  [neighbor]
-//   0019bde0  ShellApp::FrameWrapper  [checklist]
-//   0019c06c  ShellApp::LeaveVrMode  [tag]
-//   0019c220  ShellApp__FUN_0019c220  [neighbor]
-//   0019c246  ShellApp__FUN_0019c246  [neighbor]
-//   0019c57c  ShellApp__FUN_0019c57c  [neighbor]
-//   0019c5c4  ShellApp__FUN_0019c5c4  [neighbor]
-//   0019c6c8  ShellApp__FUN_0019c6c8  [source]
-//   0019c760  ShellApp__FUN_0019c760  [source]
-//   0019c78c  ShellApp__FUN_0019c78c  [source]
-//   0019cf00  ShellApp__FUN_0019cf00  [source]
-//   0019d33c  ShellApp__FUN_0019d33c  [source]
-//   0019d3f4  ShellApp__FUN_0019d3f4  [neighbor]
-//   0019d79a  ShellApp__FUN_0019d79a  [neighbor]
-//   0019e274  ShellApp__FUN_0019e274  [neighbor]
-//   0019e2b2  ShellApp__FUN_0019e2b2  [neighbor]
-//   0019e34c  ShellApp__FUN_0019e34c  [neighbor]
-//   0019e474  ShellApp::DrainMessageQueue  [checklist]
-//   0019e4d0  ShellApp__FUN_0019e4d0  [neighbor]
-//   0019e5b0  ShellApp__FUN_0019e5b0  [source]
 
 // ==== 0037babc  FUN_0037babc  size=638
 
@@ -2161,6 +2160,1552 @@ void FUN_004c58dc(int param_1,byte *param_2)
 }
 
 
+// ==== 001a8340  JNI_OnLoad  size=14
+
+undefined4 JNI_OnLoad(void)
+
+{
+  FUN_001b2496();
+  return 0x10006;
+}
+
+
+// ==== 003f3c20  Java_com_oculus_common_navigation_NavigationRouter_nativeInitNavigationContextServer  size=170
+
+void Java_com_oculus_common_navigation_NavigationRouter_nativeInitNavigationContextServer
+               (int *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 local_1c;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/Common/Navigation/cpp/NavigationRouterJNI.cpp",
+               "nativeInitNavigationContextServer");
+  if (DAT_006d1718 == (int *)0x0) {
+    puVar1 = (undefined4 *)__wrap__Znwj(0xc4);
+    FUN_0057a3f4(puVar1,0xc4);
+    FUN_003bad60(puVar1);
+    *puVar1 = &PTR_FUN_003f3d08_1_0058f1fc;
+    iVar2 = __wrap__Znwj(0x70);
+    FUN_003f3de0(iVar2,"SetTaskBarDragDropOffset",&DAT_000ffc10);
+    puVar1[0x27] = "TaskBarDragDropOffsetValue";
+    *(undefined1 *)(puVar1 + 0x2c) = 0;
+    puVar1[0x25] = iVar2 + 0x10;
+    puVar1[0x26] = iVar2;
+    puVar1[0x2d] = 0;
+    puVar1[0x2e] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    puVar1[0x2f] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    puVar1[0x30] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    puVar1[0x28] = 0;
+    puVar1[0x29] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    puVar1[0x2a] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    puVar1[0x2b] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    if (DAT_006d1718 != (int *)0x0) {
+      iVar2 = *DAT_006d1718;
+      DAT_006d1718 = puVar1;
+      (**(code **)(iVar2 + 4))();
+      puVar1 = DAT_006d1718;
+    }
+    DAT_006d1718 = puVar1;
+    (**(code **)(*param_1 + 0x36c))(param_1,&local_1c);
+    FUN_003f475c(DAT_006d1718,local_1c,param_1,param_3);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00212368  Java_com_oculus_vrshell_ShellApplication_nativeBroadcastIntent  size=288
+
+void Java_com_oculus_vrshell_ShellApplication_nativeBroadcastIntent
+               (int *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int iVar5;
+  char *pcVar6;
+  undefined1 *puVar7;
+  int iVar8;
+  char *local_38;
+  byte local_30;
+  undefined1 auStack_2f [7];
+  undefined1 *local_28;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0xc);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  iVar2 = FUN_001a7398(param_1,param_5,puVar1);
+  if (iVar2 != 0) {
+    uVar3 = (**(code **)*param_3)(param_3);
+    FUN_004fd854(uVar3,"broadcastIntent %p",puVar1);
+    return;
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",
+               "Intent string array contains a bad element");
+  iVar2 = (**(code **)(*param_1 + 0x2ac))(param_1,param_5);
+  if (0 < iVar2) {
+    iVar8 = 0;
+    local_38 = "Unexpected null element at index (%d)";
+    do {
+      while( true ) {
+        iVar4 = (**(code **)(*param_1 + 0x2b4))(param_1,param_5,iVar8);
+        iVar5 = (**(code **)(*param_1 + 0x3c))(param_1);
+        if (iVar5 == 0) break;
+        (**(code **)(*param_1 + 0x40))(param_1);
+        (**(code **)(*param_1 + 0x44))(param_1);
+        (**(code **)(*param_1 + 0x5c))(param_1,iVar5);
+        pcVar6 = "Unable to parse element at index (%d)";
+LAB_00212402:
+        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",pcVar6,
+                     iVar8);
+        iVar8 = iVar8 + 1;
+        if (iVar2 == iVar8) goto LAB_00212478;
+      }
+      pcVar6 = local_38;
+      if (iVar4 == 0) goto LAB_00212402;
+      FUN_001a747c(&local_30,param_1,iVar4);
+      puVar7 = local_28;
+      if ((local_30 & 1) == 0) {
+        puVar7 = auStack_2f;
+      }
+      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",
+                   "intent string at index (%d) contains: %s",iVar8,puVar7);
+      if ((local_30 & 1) != 0) {
+        __wrap__ZdlPv(local_28);
+      }
+      (**(code **)(*param_1 + 0x5c))(param_1,iVar4);
+      iVar8 = iVar8 + 1;
+    } while (iVar2 != iVar8);
+  }
+LAB_00212478:
+  FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",
+               "The intent strings should have been filtered before calling the native method.");
+                    /* WARNING: Subroutine does not return */
+  abort();
+}
+
+
+// ==== 002125cc  Java_com_oculus_vrshell_ShellApplication_nativeDestroyWidget  size=24
+
+void Java_com_oculus_vrshell_ShellApplication_nativeDestroyWidget
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd854(uVar1,"widgetDestroy %i",param_5);
+  return;
+}
+
+
+// ==== 00212604  Java_com_oculus_vrshell_ShellApplication_nativeDumpsys  size=62
+
+undefined4
+Java_com_oculus_vrshell_ShellApplication_nativeDumpsys(int *param_1,undefined4 param_2,int *param_3)
+
+{
+  undefined4 uVar1;
+  undefined1 *puVar2;
+  byte local_1c;
+  undefined1 auStack_1b [7];
+  undefined1 *local_14;
+  
+  (**(code **)(*param_3 + 8))(&local_1c,param_3);
+  puVar2 = local_14;
+  if ((local_1c & 1) == 0) {
+    puVar2 = auStack_1b;
+  }
+  uVar1 = (**(code **)(*param_1 + 0x29c))(param_1,puVar2);
+  if ((local_1c & 1) != 0) {
+    __wrap__ZdlPv(local_14);
+  }
+  return uVar1;
+}
+
+
+// ==== 00212658  Java_com_oculus_vrshell_ShellApplication_nativeLoadingViewIconResponse  size=104
+
+void Java_com_oculus_vrshell_ShellApplication_nativeLoadingViewIconResponse
+               (int *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5,int param_6,int param_7,undefined4 param_8)
+
+{
+  void *__src;
+  void *__dest;
+  undefined4 uVar1;
+  size_t __n;
+  
+  __src = (void *)(**(code **)(*param_1 + 0x2ec))(param_1,param_8,0);
+  __n = param_6 * param_7 * 4;
+  __dest = (void *)__wrap__Znaj(__n);
+  memcpy(__dest,__src,__n);
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd854(uVar1,"loadingViewIconResponse %i %i %i %p",param_5,param_6,param_7,__dest);
+                    /* WARNING: Could not recover jumptable at 0x002126be. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*param_1 + 0x30c))(param_1,param_8,__src,0);
+  return;
+}
+
+
+// ==== 002125e8  Java_com_oculus_vrshell_ShellApplication_nativeOnServiceDisconnected  size=24
+
+void Java_com_oculus_vrshell_ShellApplication_nativeOnServiceDisconnected
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd854(uVar1,"onServiceDisconnected %d",param_5);
+  return;
+}
+
+
+// ==== 0021252c  Java_com_oculus_vrshell_ShellApplication_nativeRefreshWidget  size=156
+
+void Java_com_oculus_vrshell_ShellApplication_nativeRefreshWidget
+               (int *param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5,int param_6,int param_7)
+
+{
+  void *__src;
+  void *__dest;
+  undefined4 uVar1;
+  size_t __n;
+  undefined4 in_stack_00000020;
+  
+  __src = (void *)(**(code **)(*param_1 + 0x2ec))(param_1,in_stack_00000020,0);
+  __n = param_6 * param_7 * 4;
+  __dest = (void *)__wrap__Znaj(__n);
+  memcpy(__dest,__src,__n);
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd854(uVar1,"widgetRefresh %i %i %i %f %f %f %f %i %p",param_5,param_6,param_7);
+                    /* WARNING: Could not recover jumptable at 0x002125c6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*param_1 + 0x30c))(param_1,in_stack_00000020,__src,0);
+  return;
+}
+
+
+// ==== 002122f0  Java_com_oculus_vrshell_ShellApplication_nativeUserIdentityResponse  size=80
+
+void Java_com_oculus_vrshell_ShellApplication_nativeUserIdentityResponse
+               (undefined4 param_1,undefined4 param_2,int *param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,int param_7)
+
+{
+  byte local_28 [8];
+  undefined4 local_20;
+  byte local_1c [8];
+  undefined4 local_14;
+  
+  FUN_001a747c(local_1c,param_1,param_5);
+  FUN_001a747c(local_28,param_1,param_6);
+  (**(code **)(*param_3 + 4))(param_3,local_1c,local_28,param_7 != 0);
+  if ((local_28[0] & 1) != 0) {
+    __wrap__ZdlPv(local_20);
+  }
+  if ((local_1c[0] & 1) != 0) {
+    __wrap__ZdlPv(local_14);
+  }
+  return;
+}
+
+
+// ==== 001a71d0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeInit  size=314
+
+undefined4
+Java_com_oculus_vrshell_ShellEnvOverlayService_nativeInit
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6,undefined4 param_7)
+
+{
+  byte *pbVar1;
+  bool bVar2;
+  byte *pbVar3;
+  byte *pbVar4;
+  int iVar5;
+  undefined4 uVar6;
+  undefined8 uVar7;
+  byte local_48 [8];
+  undefined4 local_40;
+  byte local_3c [8];
+  undefined4 local_34;
+  byte *local_30;
+  byte *local_2c;
+  undefined4 local_28;
+  
+  uVar7 = FUN_004835f0();
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+               "---------- NativeInit ----------");
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+               "LibraryLoadTime: %f",(int)uVar7,(int)((ulonglong)uVar7 >> 0x20));
+  local_28 = 0;
+  local_30 = (byte *)0x0;
+  local_2c = (byte *)0x0;
+  iVar5 = FUN_001a7398(param_1,param_5,&local_30);
+  if (iVar5 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+                 "%s:%d: Invariant failure (%s).Failure to convert environment strings.. Check caller."
+                 ,"arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x2a,
+                 "converted");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  if (DAT_006872d4 != 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+                 "%s:%d: Invariant failure (%s).A previous instance of the native service exists. Check caller."
+                 ,"arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x2e,
+                 "shellEnvOverlayServiceInstance == nullptr");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  FUN_001a747c(local_3c,param_1,param_6);
+  FUN_001a747c(local_48,param_1,param_7);
+  uVar6 = __wrap__Znwj(0x30);
+  FUN_001a7a38(uVar6,param_1,param_2,0,param_3);
+  bVar2 = DAT_006872d4 != 0;
+  DAT_006872d4 = uVar6;
+  if (bVar2) {
+    FUN_001a81e0();
+    __wrap__ZdlPv();
+  }
+  if ((local_48[0] & 1) != 0) {
+    __wrap__ZdlPv(local_40);
+  }
+  if ((local_3c[0] & 1) != 0) {
+    __wrap__ZdlPv(local_34);
+  }
+  pbVar4 = local_30;
+  uVar6 = DAT_006872d4;
+  pbVar1 = local_2c;
+  if (local_30 != (byte *)0x0) {
+    while (pbVar3 = pbVar1, pbVar3 != pbVar4) {
+      pbVar1 = pbVar3 + -0xc;
+      if ((*pbVar1 & 1) != 0) {
+        __wrap__ZdlPv(*(undefined4 *)(pbVar3 + -4));
+      }
+    }
+    local_2c = pbVar4;
+    __wrap__ZdlPv(local_30);
+  }
+  return uVar6;
+}
+
+
+// ==== 001a7740  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis  size=74
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               float param_5,float param_6,float param_7,float param_8)
+
+{
+  undefined4 uVar1;
+  undefined4 extraout_r3;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd8c8(uVar1,0xc,"joy %f %f %f %f",extraout_r3,(double)param_5,(double)param_6,
+               (double)param_7,(double)param_8);
+  return;
+}
+
+
+// ==== 001a76f0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent  size=76
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,uint param_7,undefined4 param_8,
+               undefined4 param_9,undefined4 param_10)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd8c8(uVar1,0xc,"key %i %i %i %i %i %i",param_5,param_6,
+               ((param_7 >> 0xb & 2) + (param_7 & 1) | (param_7 & 2) << 1) + (param_7 >> 0x11 & 8),
+               param_8,param_9,param_10);
+  return;
+}
+
+
+// ==== 001a7684  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent  size=90
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0xc);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  iVar2 = FUN_001a7398(param_1,param_6,puVar1);
+  if (iVar2 != 0) {
+    uVar3 = (**(code **)*param_3)(param_3);
+    FUN_004fd854(uVar3,"intent %p %d",puVar1,param_5);
+    return;
+  }
+  FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+               "%s:%d: Invariant failure (%s).The intent strings should have been filtered before calling the native method.. Check caller."
+               ,"arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x6f,
+               "converted");
+                    /* WARNING: Subroutine does not return */
+  abort();
+}
+
+
+// ==== 001a75e0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy  size=82
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy
+               (undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+               "---------- OnDestroy ----------");
+  if (DAT_006872d4 != param_3) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
+                 "%s:%d: Invariant failure (%s). Check caller.",
+                 "arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x51,
+                 "reinterpret_cast<ShellMain*>(appPtr) == shellEnvOverlayServiceInstance.get()");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  DAT_006872d4 = 0;
+  if (param_3 == 0) {
+    return;
+  }
+  FUN_001a81e0(param_3);
+  __wrap__ZdlPv();
+  return;
+}
+
+
+// ==== 001a764c  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause  size=22
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd84c(uVar1,"pause ");
+  return;
+}
+
+
+// ==== 001a7668  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume  size=22
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = (**(code **)*param_3)(param_3);
+  FUN_004fd84c(uVar1,"resume ");
+  return;
+}
+
+
+// ==== 001a7598  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged  size=68
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined8 *puVar1;
+  undefined4 uVar2;
+  undefined8 local_20;
+  undefined4 local_18;
+  
+  puVar1 = (undefined8 *)__wrap__Znwj(0xc);
+  *(undefined4 *)puVar1 = 0;
+  *(undefined4 *)((int)puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 1) = 0;
+  FUN_001a747c(&local_20,param_1,param_5);
+  *(undefined4 *)(puVar1 + 1) = local_18;
+  *puVar1 = local_20;
+  uVar2 = (**(code **)*param_3)(param_3);
+  FUN_004fd854(uVar2,"topActivityChanged %p",puVar1);
+  return;
+}
+
+
+// ==== 001b1b2c  Java_com_oculus_vrshell_ShellOverlayService_nativeDestroyNativeThread  size=82
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeDestroyNativeThread
+               (undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+               "DestroyNativeThread");
+  if (DAT_006873c4 != param_3) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+                 "%s:%d: Invariant failure (%s). Check caller.",
+                 "arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",0x3a,
+                 "reinterpret_cast<ShellOverlayMain*>(appPtr) == shellOverlayServiceInstance.get()")
+    ;
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  DAT_006873c4 = 0;
+  if (param_3 == 0) {
+    return;
+  }
+  FUN_001b16a0(param_3);
+  __wrap__ZdlPv();
+  return;
+}
+
+
+// ==== 001b1a2c  Java_com_oculus_vrshell_ShellOverlayService_nativeInit  size=180
+
+undefined4
+Java_com_oculus_vrshell_ShellOverlayService_nativeInit
+          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+          undefined4 param_5,undefined4 param_6)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  byte local_3c [8];
+  undefined4 local_34;
+  byte local_30 [8];
+  undefined4 local_28;
+  
+  if (DAT_006873c4 != 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+                 "%s:%d: Invariant failure (%s). Check caller.",
+                 "arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",0x23,
+                 "shellOverlayServiceInstance == nullptr");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp","NativeInit");
+  uVar3 = FUN_004835f0();
+  FUN_001a747c(local_30,param_1,param_5);
+  FUN_001a747c(local_3c,param_1,param_6);
+  uVar2 = __wrap__Znwj(0x3c);
+  FUN_001b1158(uVar2,param_1,param_3,param_4,uVar3,local_30,local_3c);
+  bVar1 = DAT_006873c4 != 0;
+  DAT_006873c4 = uVar2;
+  if (bVar1) {
+    FUN_001b16a0();
+    __wrap__ZdlPv();
+  }
+  if ((local_3c[0] & 1) != 0) {
+    __wrap__ZdlPv(local_34);
+  }
+  if ((local_30[0] & 1) != 0) {
+    __wrap__ZdlPv(local_28);
+  }
+  return DAT_006873c4;
+}
+
+
+// ==== 001b1cd4  Java_com_oculus_vrshell_ShellOverlayService_nativeJoypadAxis  size=72
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeJoypadAxis
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               float param_5,float param_6,float param_7,float param_8)
+
+{
+  undefined4 uVar1;
+  undefined4 extraout_r3;
+  
+  uVar1 = FUN_001a832c(param_3);
+  FUN_004fd8c8(uVar1,0xc,"joy %f %f %f %f",extraout_r3,(double)param_5,(double)param_6,
+               (double)param_7,(double)param_8);
+  return;
+}
+
+
+// ==== 001b1c80  Java_com_oculus_vrshell_ShellOverlayService_nativeKeyEvent  size=78
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeKeyEvent
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,undefined4 param_6,uint param_7,undefined4 param_8,
+               undefined4 param_9,undefined4 param_10)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = FUN_001a832c(param_3);
+  FUN_004fd8c8(uVar1,0xc,"key %i %i %i %i %i %i",param_5,param_6,
+               ((param_7 >> 0xb & 2) + (param_7 & 1) | (param_7 & 2) << 1) + (param_7 >> 0x11 & 8),
+               param_8,param_9,param_10);
+  return;
+}
+
+
+// ==== 001b1be0  Java_com_oculus_vrshell_ShellOverlayService_nativePTKServiceNotifyDeviceConnectionChanged  size=48
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativePTKServiceNotifyDeviceConnectionChanged
+               (undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  int *piVar1;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+               "NativePTKServiceNotifyDeviceConnectionChanged");
+  piVar1 = *(int **)(*(int *)(param_3 + 0x28) + 0x300);
+  if (piVar1 == (int *)0x0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x003bcdda. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*piVar1 + 0x18))();
+  return;
+}
+
+
+// ==== 001b1c04  Java_com_oculus_vrshell_ShellOverlayService_nativeSendOverlayCommand  size=98
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeSendOverlayCommand
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+               "NativeSendOverlayCommand");
+  puVar1 = (undefined4 *)__wrap__Znwj(0xc);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  iVar2 = FUN_001a7398(param_1,param_5,puVar1);
+  if (iVar2 != 0) {
+    uVar3 = (**(code **)*param_3)(param_3);
+    FUN_004fd854(uVar3,"overlayCommand %p",puVar1);
+    return;
+  }
+  FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+               "%s:%d: Invariant failure (%s).The overlay command strings should have been filtered before calling the native method.. Check caller."
+               ,"arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",100,
+               "converted");
+                    /* WARNING: Subroutine does not return */
+  abort();
+}
+
+
+// ==== 001b1bbc  Java_com_oculus_vrshell_ShellOverlayService_nativeStartPTKServiceServer  size=142
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeStartPTKServiceServer
+               (undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  void *__dest;
+  undefined4 uVar1;
+  int iVar2;
+  undefined4 uVar3;
+  uint local_1c [2];
+  void *local_14;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp",
+               "NativeStartPTKServiceServer");
+  uVar3 = *(undefined4 *)(param_3 + 0x14);
+  __dest = (void *)__wrap__Znwj(0x50);
+  local_1c[1] = 0x44;
+  local_1c[0] = 0x51;
+  local_14 = __dest;
+  memcpy(__dest,"oculus_systemshell:oculus_vrshell_tracked_keyboard_vidpid_debug_info",0x44);
+  *(undefined1 *)((int)__dest + 0x44) = 0;
+  uVar3 = FUN_0037bf58(uVar3,local_1c);
+  if ((local_1c[0] & 1) != 0) {
+    __wrap__ZdlPv(local_14);
+  }
+  uVar1 = __wrap__Znwj(0x490);
+  FUN_003ba540(uVar1,uVar3);
+  iVar2 = *(int *)(param_3 + 0x28);
+  *(undefined4 *)(param_3 + 0x28) = uVar1;
+  if (iVar2 != 0) {
+    FUN_003baf70();
+    __wrap__ZdlPv();
+    uVar1 = *(undefined4 *)(param_3 + 0x28);
+  }
+  FUN_003bb488(uVar1,*(undefined4 *)(param_3 + 0x2c),*(undefined4 *)(param_3 + 0x30),
+               *(undefined4 *)(param_3 + 0x38));
+  return;
+}
+
+
+// ==== 001b1b98  Java_com_oculus_vrshell_ShellOverlayService_nativeWakeNative  size=88
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeWakeNative
+               (undefined4 param_1,undefined4 param_2,int param_3)
+
+{
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayServiceJNI.cpp","NativeWake");
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayMain.cpp","WakeVrThread");
+  std::__ndk1::mutex::lock();
+  *(undefined1 *)(param_3 + 0x24) = 1;
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayMain.cpp",
+               "WakeVrThread - notifying vr thread");
+  std::__ndk1::condition_variable::notify_one();
+  std::__ndk1::mutex::unlock();
+  return;
+}
+
+
+// ==== 00266920  LoadShellApplicationClass  size=5586
+
+/* HostPlatform::LoadShellApplicationClass(AppJava_ const&) */
+
+void __thiscall HostPlatform::LoadShellApplicationClass(HostPlatform *this,AppJava_ *param_1)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = *(int **)(param_1 + 4);
+  uVar1 = (**(code **)(*piVar4 + 0x7c))(piVar4,**(undefined4 **)(this + 0x158));
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getPreferenceString","(Ljava/lang/String;)Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x40) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"setPreferenceString","(Ljava/lang/String;Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xc0) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getPanelAppConfiguration",
+                     "(Ljava/lang/String;Ljava/lang/String;Z)Lcom/oculus/vrshell/config/PanelAppConfiguration;"
+                    );
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x3c) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendLaunchIntent","(Ljava/lang/String;Ljava/lang/String;)Z");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xa4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"setRequestForegroundAppPaused",&DAT_000a42b5);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xc4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendLaunchShellActivityIntent",
+                     "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xa8) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isInLockTaskMode",&DAT_000a3f88);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 100) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isPackageInstalled","(Ljava/lang/String;)Z");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x6c) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isPackageSideloaded","(Ljava/lang/String;)Z");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x70) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getPackageApplicationId","(Ljava/lang/String;)Ljava/lang/String;"
+                    );
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x34) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"updatePackageCurrencyInLibrary","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xdc) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"uninstallPackage","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xd0) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"installPackage","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x58) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"installPackagePrioritized","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x5c) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getAppStatus","(Ljava/lang/String;)Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x24) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"updatePackage","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xd8) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"restoreOfficialPackage","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x9c) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"notifyPanelAppDestruction",&DAT_000a42f8);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x80) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getNativeAppLaunchConfigurationForPackage",
+                     "(Ljava/lang/String;)Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x30) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"getPackageNameForComponent",
+                     "(Ljava/lang/String;)Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x38) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"adjustVolume",&DAT_000a42f8);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 8) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendNotifyExitToShell","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xb4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendNotifyExitToAllNonSystemPackagesExcept",
+                     "(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xb0) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"updateAssistantPanelMode",&DAT_000a42f8);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xd4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"forwardClientUxRouteToAssistant","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x20) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"activateAssistant","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"notifyOsSetPanelState","(ZLjava/lang/String;Ljava/lang/String;)V"
+                    );
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x78) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"notifyOsPanelResized","(III)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0x7c) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendNamedNotification","(Ljava/lang/String;)V");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  *(int *)(this + 0xac) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x84))
+                    (piVar4,uVar1,"sendWidgetLaunchIntent","(Ljava/lang/String;Ljava/lang/String;)I"
+                    );
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 == 0) {
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xbc) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"notifyWidgetDestruction",&DAT_000a42f8);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x84) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"refreshWidget",&DAT_000a42f8);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x8c) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"getWidgetComponentsToAutoLaunch",
+                       "(Ljava/lang/String;)[Ljava/lang/String;");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x50) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"sendApkPanelLaunchIntent",
+                       "(Ljava/lang/String;Ljava/lang/String;ILandroid/view/Surface;Ljava/util/HashMap;I[Ljava/lang/String;)Z"
+                      );
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xa0) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"getShellDialogDefinition",
+                       "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x44) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"openFileContentUri","(Ljava/lang/String;)[B");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x88) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"doesPackageHaveRevokedCapabilities","(Ljava/lang/String;)Z");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x18) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isDeviceLocked",&DAT_000a3f88);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xe4) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"setOverlayInputFocus","(ZZ)V");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xe8) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"getConnectedBluetoothDeviceInfos",
+                       "()[Lcom/oculus/vrshell/BluetoothDeviceInfo;");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x28) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"sendPackageLaunchIntent","(Ljava/lang/String;)V");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xb8) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"broadcastBugReportScreenshotIntent",&DAT_000a43cb);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0xc) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"broadcastLocalStreamPrivacyCheckResult",&DAT_000a42f8);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x10) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))
+                      (piVar4,uVar1,"killBackgroundProcesses","(Ljava/lang/String;)V");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x74) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"requestAudioFocus",&DAT_000a3ea5);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x90) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"abandonAudioFocus",&DAT_000a43cb);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)this = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"hasAudioFocus",&DAT_000a3f88);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    *(int *)(this + 0x54) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"checkIsPWA","(Ljava/lang/String;)Z");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 == 0) {
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x14) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"requestRemoteKeyboard",&DAT_000a43cb);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x98) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"startVideoShot",&DAT_000a43cb);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 200) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"endVideoShot",&DAT_000a43cb);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x1c) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isCapturingVideoShot",&DAT_000a3f88);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x60) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"isMicrophoneMuted",&DAT_000a3f88);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x68) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))(piVar4,uVar1,"toggleMicrophoneMute",&DAT_000a3f88);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0xcc) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))
+                        (piVar4,uVar1,"getImmersiveActivityName","()Ljava/lang/String;");
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x2c) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))
+                        (piVar4,uVar1,"isSideloadedAppMvanRestricted",&DAT_000a3f88);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0x48) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x84))
+                        (piVar4,uVar1,"requestLoadingViewIcon",
+                         "(IILjava/lang/String;Ljava/lang/String;FI)V");
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 == 0) {
+        if (iVar2 == 0) {
+          FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                       "Check failed at %s:%d: %s",
+                       "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+        }
+        *(int *)(this + 0x94) = iVar2;
+        iVar2 = (**(code **)(*piVar4 + 0x84))
+                          (piVar4,uVar1,"getStringForResourceName",
+                           "(Ljava/lang/String;)Ljava/lang/String;");
+        iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+        if (iVar3 == 0) {
+          if (iVar2 == 0) {
+            FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                         "Check failed at %s:%d: %s",
+                         "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+          }
+          *(int *)(this + 0x4c) = iVar2;
+          iVar2 = (**(code **)(*piVar4 + 0x84))
+                            (piVar4,uVar1,"updateToastStatus",
+                             "(Ljava/lang/String;Ljava/lang/String;Z)V");
+          iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+          if (iVar3 == 0) {
+            if (iVar2 == 0) {
+              FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                           "Check failed at %s:%d: %s",
+                           "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+            }
+            *(int *)(this + 0xe0) = iVar2;
+            (**(code **)(*piVar4 + 0x5c))(piVar4,uVar1);
+            return;
+          }
+          (**(code **)(*piVar4 + 0x40))(piVar4);
+          (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+          FUN_0026c658(piVar4,iVar3);
+        }
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  (**(code **)(*piVar4 + 0x40))(piVar4);
+  (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+  FUN_0026c658(piVar4,iVar3);
+}
+
+
 // ==== 003f3b0c  FUN_003f3b0c  size=148
 
 bool FUN_003f3b0c(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
@@ -3520,2680 +5065,6 @@ LAB_001984f0:
   }
   if ((local_28 & 1) != 0) {
     __wrap__ZdlPv(local_20);
-  }
-  return;
-}
-
-
-// ==== 0019b990  FUN_0019b990  size=140
-
-undefined4 * FUN_0019b990(int *param_1)
-
-{
-  int iVar1;
-  undefined4 *puVar2;
-  undefined4 *local_1c;
-  undefined4 ***local_18;
-  undefined4 **local_14;
-  
-  local_1c = &DAT_006872ac;
-  DataMemoryBarrier(0x1b);
-  if (DAT_006872b0 != -1) {
-    local_14 = &local_1c;
-    local_18 = &local_14;
-    std::__ndk1::__call_once((ulong *)&DAT_006872b0,&local_18,(_func_void_void_ptr *)0x1a3fdd);
-  }
-  if (DAT_006872ac != (code *)0x0) {
-    local_1c = &DAT_006872ac;
-    DataMemoryBarrier(0x1b);
-    if (DAT_006872b0 != -1) {
-      local_14 = &local_1c;
-      local_18 = &local_14;
-      std::__ndk1::__call_once((ulong *)&DAT_006872b0,&local_18,(_func_void_void_ptr *)0x1a3fdd);
-    }
-    iVar1 = (*DAT_006872ac)(3,0);
-    if (iVar1 != 0) {
-      *param_1 = iVar1;
-      puVar2 = (undefined4 *)__wrap__Znwj(0x14);
-      param_1[1] = (int)puVar2;
-      *puVar2 = &PTR____shared_weak_count_0057de8c;
-      puVar2[1] = 0;
-      puVar2[2] = 0;
-      puVar2[3] = iVar1;
-      puVar2[4] = 0x1a40e1;
-      return puVar2 + 5;
-    }
-  }
-  *param_1 = 0;
-  param_1[1] = 0;
-  return (undefined4 *)0x0;
-}
-
-
-// ==== 0019ba4c  FUN_0019ba4c  size=24
-
-int * FUN_0019ba4c(int *param_1)
-
-{
-  int *piVar1;
-  
-  piVar1 = (int *)*param_1;
-  *param_1 = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  return param_1;
-}
-
-
-// ==== 0019ba64  FUN_0019ba64  size=184
-
-void FUN_0019ba64(undefined4 *param_1,char *param_2)
-
-{
-  undefined4 uVar1;
-  size_t __n;
-  void *__dest;
-  code *pcVar2;
-  uint uVar3;
-  undefined4 local_4c;
-  size_t local_48;
-  void *local_44;
-  int aiStack_40 [4];
-  int *local_30;
-  int local_24;
-  
-  local_24 = (int)__stack_chk_guard;
-  uVar1 = __wrap__Znwj(0x70);
-  __n = strlen(param_2);
-  if (0xffffffef < __n) {
-                    /* WARNING: Subroutine does not return */
-    std::__ndk1::__basic_string_common<true>::__throw_length_error();
-  }
-  if (__n < 0xb) {
-    local_4c = CONCAT31(local_4c._1_3_,(char)(__n << 1));
-    __dest = (void *)((int)&local_4c + 1);
-    if (__n != 0) goto LAB_0019bac0;
-  }
-  else {
-    uVar3 = __n + 0x10 & 0xfffffff0;
-    __dest = (void *)__wrap__Znwj(uVar3);
-    local_4c = uVar3 | 1;
-    local_48 = __n;
-    local_44 = __dest;
-LAB_0019bac0:
-    memcpy(__dest,param_2,__n);
-  }
-  *(undefined1 *)((int)__dest + __n) = 0;
-  local_30 = (int *)0x0;
-  FUN_0024ba18(uVar1,&local_4c,aiStack_40);
-  *param_1 = uVar1;
-  if (aiStack_40 == local_30) {
-    pcVar2 = *(code **)(*local_30 + 0x10);
-  }
-  else {
-    if (local_30 == (int *)0x0) goto LAB_0019baf4;
-    pcVar2 = *(code **)(*local_30 + 0x14);
-  }
-  (*pcVar2)();
-LAB_0019baf4:
-  if ((local_4c & 1) != 0) {
-    __wrap__ZdlPv(local_44);
-  }
-  if ((int)__stack_chk_guard == local_24) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0019bb54  FUN_0019bb54  size=82
-
-undefined4 * FUN_0019bb54(undefined4 *param_1)
-
-{
-  int *piVar1;
-  byte *pbVar2;
-  int iVar3;
-  
-  pbVar2 = (byte *)*param_1;
-  *param_1 = 0;
-  if (pbVar2 != (byte *)0x0) {
-    piVar1 = (int *)*(int *)(pbVar2 + 0x14);
-    while (piVar1 != (int *)0x0) {
-      iVar3 = *piVar1;
-      if ((*(byte *)(piVar1 + 2) & 1) != 0) {
-        __wrap__ZdlPv(piVar1[4]);
-      }
-      __wrap__ZdlPv(piVar1);
-      piVar1 = (int *)iVar3;
-    }
-    iVar3 = *(int *)(pbVar2 + 0xc);
-    pbVar2[0xc] = 0;
-    pbVar2[0xd] = 0;
-    pbVar2[0xe] = 0;
-    pbVar2[0xf] = 0;
-    if (iVar3 != 0) {
-      __wrap__ZdlPv();
-    }
-    if ((*pbVar2 & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(pbVar2 + 8));
-    }
-    __wrap__ZdlPv(pbVar2);
-  }
-  return param_1;
-}
-
-
-// ==== 0019bba6  FUN_0019bba6  size=56
-
-int FUN_0019bba6(int param_1)
-
-{
-  bool bVar1;
-  int *piVar2;
-  int iVar3;
-  int *piVar4;
-  
-  piVar4 = *(int **)(param_1 + 4);
-  if (piVar4 != (int *)0x0) {
-    piVar2 = piVar4 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar2);
-      iVar3 = *piVar2;
-      bVar1 = (bool)hasExclusiveAccess(piVar2);
-    } while (!bVar1);
-    *piVar2 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar4 + 8))(piVar4);
-      std::__ndk1::__shared_weak_count::__release_weak();
-      return param_1;
-    }
-  }
-  return param_1;
-}
-
-
-// ==== 0019bbde  FUN_0019bbde  size=54
-
-undefined4 * FUN_0019bbde(undefined4 *param_1,int param_2,int param_3)
-
-{
-  undefined1 auStack_1c [8];
-  
-  *param_1 = 0;
-  param_1[1] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  param_1[2] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  param_1[3] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  param_1[4] = 0x3f800000;
-  if (param_3 != 0) {
-    param_3 = param_3 << 5;
-    do {
-      FUN_001a5178(auStack_1c,param_1,param_2,param_2);
-      param_3 = param_3 + -0x20;
-      param_2 = param_2 + 0x20;
-    } while (param_3 != 0);
-  }
-  return param_1;
-}
-
-
-// ==== 0019bc54  FUN_0019bc54  size=106
-
-undefined4 * FUN_0019bc54(undefined4 *param_1,int param_2)
-
-{
-  bool bVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  int *piVar4;
-  undefined4 *puVar5;
-  int iVar6;
-  
-  *param_1 = param_1;
-  param_1[1] = param_1;
-  param_1[2] = 0;
-  puVar5 = param_1;
-  for (iVar6 = *(int *)(param_2 + 4); iVar6 != param_2; iVar6 = *(int *)(iVar6 + 4)) {
-    puVar2 = (undefined4 *)__wrap__Znwj(0x10);
-    *puVar2 = 0;
-    puVar2[2] = *(undefined4 *)(iVar6 + 8);
-    iVar3 = *(int *)(iVar6 + 0xc);
-    puVar2[3] = iVar3;
-    if (iVar3 != 0) {
-      piVar4 = (int *)(iVar3 + 4);
-      do {
-        ExclusiveAccess(piVar4);
-        bVar1 = (bool)hasExclusiveAccess(piVar4);
-      } while (!bVar1);
-      *piVar4 = *piVar4 + 1;
-      puVar5 = (undefined4 *)*param_1;
-    }
-    *puVar2 = puVar5;
-    puVar2[1] = param_1;
-    puVar5[1] = puVar2;
-    *param_1 = puVar2;
-    param_1[2] = param_1[2] + 1;
-    puVar5 = puVar2;
-  }
-  return param_1;
-}
-
-
-// ==== 0019bd24  FUN_0019bd24  size=100
-
-int * FUN_0019bd24(int *param_1,undefined4 *param_2,uint param_3)
-
-{
-  bool bVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  int *piVar5;
-  
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  if (param_3 != 0) {
-    if (0x1fffffff < param_3) {
-                    /* WARNING: Subroutine does not return */
-      std::__ndk1::__vector_base_common<true>::__throw_length_error();
-    }
-    puVar2 = (undefined4 *)__wrap__Znwj(param_3 << 3);
-    param_1[2] = (int)(puVar2 + param_3 * 2);
-    puVar3 = param_2 + param_3 * 2;
-    *param_1 = (int)puVar2;
-    param_1[1] = (int)puVar2;
-    do {
-      *puVar2 = *param_2;
-      iVar4 = param_2[1];
-      puVar2[1] = iVar4;
-      if (iVar4 != 0) {
-        piVar5 = (int *)(iVar4 + 4);
-        do {
-          ExclusiveAccess(piVar5);
-          bVar1 = (bool)hasExclusiveAccess(piVar5);
-        } while (!bVar1);
-        *piVar5 = *piVar5 + 1;
-      }
-      param_2 = param_2 + 2;
-      puVar2 = puVar2 + 2;
-    } while (param_2 != puVar3);
-    param_1[1] = (int)puVar2;
-  }
-  return param_1;
-}
-
-
-// ==== 0019bde0  FUN_0019bde0  size=576
-
-void FUN_0019bde0(int param_1)
-
-{
-  undefined4 uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  undefined4 uVar11;
-  undefined8 uVar12;
-  undefined1 auStack_1cc [4];
-  undefined4 local_1c8;
-  undefined4 local_8c;
-  undefined4 local_88;
-  undefined4 local_84;
-  undefined4 local_80;
-  undefined1 auStack_7c [4];
-  int local_78;
-  int local_74;
-  int local_54;
-  
-  local_54 = (int)__stack_chk_guard;
-  FUN_0053d4e8(auStack_7c,"ShellApp::FrameFunction");
-  FUN_00342530(*(undefined4 *)(param_1 + 0x618));
-  if (*(char *)(param_1 + 0x600) != '\0') {
-    FUN_0019e4d0(&local_78,param_1);
-    FUN_00213aec(auStack_1cc,&local_78);
-    if (local_78 != 0) {
-      local_74 = local_78;
-      __wrap__ZdlPv();
-    }
-    FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-    iVar3 = FUN_002f20de();
-    if (iVar3 == 0) {
-      uVar4 = 0;
-    }
-    else {
-      uVar4 = FUN_0032cfb0();
-    }
-    FUN_0034256c(*(undefined4 *)(param_1 + 0x618),*(undefined4 *)(param_1 + 0x5f8),uVar4,auStack_1cc
-                );
-    FUN_001a4f26(auStack_1cc,local_1c8);
-  }
-  FUN_0034340c(&local_78,*(undefined4 *)(param_1 + 0x618));
-  glBlendEquation(0x8006);
-  FUN_0019e474(param_1);
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x34))(*(int **)(param_1 + 0x1c),param_1 + 0x2c);
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x28))
-                    (*(int **)(param_1 + 0x1c),*(undefined1 *)(param_1 + 0x18));
-  if (iVar3 == 0) {
-    iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x2c))
-                      (*(int **)(param_1 + 0x1c),*(undefined1 *)(param_1 + 0x18));
-    if (iVar3 != 0) {
-      FUN_0019c06c(param_1);
-    }
-  }
-  else {
-    FUN_0019cf00(param_1);
-  }
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x30))();
-  if (iVar3 == 0) {
-    iVar3 = FUN_004fd6ac(*(undefined4 *)(param_1 + 0x40));
-    if (iVar3 == 0) {
-      FUN_004fd960(*(undefined4 *)(param_1 + 0x40));
-    }
-  }
-  else {
-    iVar3 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
-    if (iVar3 != 0) {
-      FUN_0019e5b0(param_1);
-    }
-    FUN_003ed7a8(*(undefined4 *)(param_1 + 0x644));
-    FUN_0019e34c(param_1);
-    uVar12 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-    if ((int)uVar12 != 0) {
-      FUN_0024c82c(*(undefined4 *)(param_1 + 0x38),(int)((ulonglong)uVar12 >> 0x20),
-                   SUB84((double)*(float *)(param_1 + 0x5f8),0),
-                   (int)((ulonglong)(double)*(float *)(param_1 + 0x5f8) >> 0x20),
-                   *(undefined8 *)(param_1 + 0x5f0));
-    }
-    local_80 = 0;
-    local_88 = 0;
-    local_84 = 0;
-    local_8c = 0;
-    FUN_001cd8f0(*(undefined4 *)(param_1 + 200),&local_80,&local_84);
-    FUN_001cd958(*(undefined4 *)(param_1 + 200),&local_88,&local_8c);
-    uVar2 = local_80;
-    uVar1 = local_84;
-    uVar9 = local_88;
-    uVar4 = local_8c;
-    uVar10 = *(undefined4 *)(param_1 + 0xbc);
-    uVar11 = *(undefined4 *)(param_1 + 0x5f8);
-    uVar5 = FUN_0035e1ba(*(undefined4 *)(param_1 + 0x638));
-    uVar8 = *(undefined4 *)(param_1 + 0x1f0);
-    uVar7 = *(undefined4 *)(param_1 + 500);
-    uVar6 = FUN_00388aa8();
-    FUN_003f0080(uVar10,param_1 + 0x488,uVar11,uVar2,uVar1,uVar9,uVar4,uVar5,uVar8,uVar7,uVar6);
-    FUN_003efe84(auStack_1cc,*(undefined4 *)(param_1 + 0xbc));
-    FUN_003662e0(*(undefined4 *)(param_1 + 0x84),auStack_1cc);
-    uVar12 = *(undefined8 *)(param_1 + 0x5f0);
-    FUN_0019f3a0(param_1,*(undefined4 *)(param_1 + 0x5f8),(int)uVar12,
-                 (int)((ulonglong)uVar12 >> 0x20));
-    FUN_0032faac(*(undefined4 *)(param_1 + 0x70));
-    FUN_00300c08(*(undefined4 *)(param_1 + 0x74),param_1 + 0x78,*(undefined4 *)(param_1 + 0x48));
-    FUN_002bf946(*(undefined4 *)(param_1 + 0x634));
-    uVar9 = *(undefined4 *)(param_1 + 0x84);
-    uVar4 = FUN_00381d1a(*(undefined4 *)(param_1 + 0x630));
-    uVar4 = FUN_003663f0(uVar9,uVar4);
-    FUN_002bf968(*(undefined4 *)(param_1 + 0x634));
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x24))
-              (*(int **)(param_1 + 0x1c),param_1 + 0x488,uVar4);
-    FUN_002bfbbc(*(undefined4 *)(param_1 + 0x634));
-    FUN_00366b90(*(undefined4 *)(param_1 + 0x84));
-  }
-  FUN_00340e18(&local_78);
-  FUN_0053d514(auStack_7c);
-  if ((int)__stack_chk_guard != local_54) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-  return;
-}
-
-
-// ==== 0019c06c  FUN_0019c06c  size=354
-
-void FUN_0019c06c(int param_1)
-
-{
-  int iVar1;
-  undefined4 uVar2;
-  
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","ShellApp::LeaveVrMode()");
-  FUN_002174a0("Backgrounding",*(undefined4 *)(param_1 + 0x48));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Wrote State");
-  iVar1 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
-  if (iVar1 != 0) {
-    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Pause Server");
-    FUN_00395900(*(undefined4 *)(param_1 + 0x63c),1);
-  }
-  FUN_003eddc0(*(undefined4 *)(param_1 + 0x644));
-  FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002d75a8();
-  uVar2 = FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002af1dc(uVar2,3);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - panelController")
-  ;
-  uVar2 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002f24a4(uVar2,3);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - audioSystem");
-  (**(code **)(**(int **)(param_1 + 0xa4) + 0x28))();
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - dragDropController");
-  FUN_0020db38(*(undefined4 *)(param_1 + 0x64c));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - ISDKDragDropController");
-  FUN_00210cf4(*(undefined4 *)(param_1 + 0x654));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - telemetryProvider");
-  FUN_003442c4(*(undefined4 *)(param_1 + 0xb8));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - flowController");
-  FUN_0019220e(*(undefined4 *)(param_1 + 0xc0));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - androidDriver");
-  FUN_001c3e74(*(undefined4 *)(param_1 + 0xf0));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - inputManager");
-  FUN_001cc1a8(*(undefined4 *)(param_1 + 200));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - compositor");
-  FUN_00365e04(*(undefined4 *)(param_1 + 0x84));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - vrPlatform RequestEndSession");
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x1c))
-            (*(int **)(param_1 + 0x1c),*(undefined4 *)(param_1 + 0x8c),1);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - FlushFrameAnalyticsIfReady");
-  FUN_0034254c(*(undefined4 *)(param_1 + 0x618),1);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "LeaveVrMode - SystemUXController Reset");
-  FUN_002bb64c(*(undefined4 *)(param_1 + 0xac));
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Finished");
-  return;
-}
-
-
-// ==== 0019c220  FUN_0019c220  size=38
-
-int * FUN_0019c220(int *param_1)
-
-{
-  int *piVar1;
-  int iVar2;
-  
-  piVar1 = (int *)param_1[2];
-  while (piVar1 != (int *)0x0) {
-    piVar1 = (int *)*piVar1;
-    __wrap__ZdlPv();
-  }
-  iVar2 = *param_1;
-  *param_1 = 0;
-  if (iVar2 != 0) {
-    __wrap__ZdlPv();
-  }
-  return param_1;
-}
-
-
-// ==== 0019c246  FUN_0019c246  size=34
-
-int * FUN_0019c246(int *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *param_1;
-  *param_1 = 0;
-  if (iVar1 != 0) {
-    if ((*(byte *)(iVar1 + 0xc) & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(iVar1 + 0x14));
-    }
-    __wrap__ZdlPv(iVar1);
-  }
-  return param_1;
-}
-
-
-// ==== 0019c57c  FUN_0019c57c  size=24
-
-int * FUN_0019c57c(int *param_1)
-
-{
-  int iVar1;
-  
-  iVar1 = *param_1;
-  *param_1 = 0;
-  if (iVar1 != 0) {
-    FUN_0030065c();
-    __wrap__ZdlPv();
-  }
-  return param_1;
-}
-
-
-// ==== 0019c5c4  FUN_0019c5c4  size=260
-
-int FUN_0019c5c4(int param_1,uint param_2)
-
-{
-  uint uVar1;
-  int *piVar2;
-  int iVar3;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  int *unaff_r4;
-  uint uVar4;
-  uint uVar5;
-  uint in_fpscr;
-  int iVar6;
-  
-  uVar4 = *(uint *)(param_1 + 0x66c);
-  if (uVar4 != 0) {
-    uVar1 = uVar4 - (uVar4 >> 1 & 0x55555555);
-    uVar1 = (uVar1 & 0x33333333) + (uVar1 >> 2 & 0x33333333);
-    uVar1 = (uVar1 + (uVar1 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-    if (uVar1 < 2) {
-      uVar5 = uVar4 - 1 & param_2;
-    }
-    else {
-      uVar5 = param_2;
-      if (uVar4 <= param_2) {
-        FUN_0057a3fc(param_2,uVar4);
-        uVar5 = extraout_r1;
-      }
-    }
-    piVar2 = *(int **)(*(int *)(param_1 + 0x668) + uVar5 * 4);
-    if (piVar2 != (int *)0x0) {
-      unaff_r4 = (int *)*piVar2;
-    }
-    if (piVar2 != (int *)0x0 && unaff_r4 != (int *)0x0) {
-      if (uVar1 < 2) {
-        do {
-          if (unaff_r4[1] == param_2) {
-            if (unaff_r4[2] == param_2) {
-LAB_0019c6b6:
-              return unaff_r4[3];
-            }
-          }
-          else if ((unaff_r4[1] & uVar4 - 1) != uVar5) break;
-          unaff_r4 = (int *)*unaff_r4;
-        } while (unaff_r4 != (int *)0x0);
-      }
-      else {
-        do {
-          uVar1 = unaff_r4[1];
-          if (uVar1 == param_2) {
-            if (unaff_r4[2] == param_2) goto LAB_0019c6b6;
-          }
-          else {
-            if (uVar4 <= uVar1) {
-              FUN_0057a3fc(uVar1,uVar4);
-              uVar1 = extraout_r1_00;
-            }
-            if (uVar1 != uVar5) break;
-          }
-          unaff_r4 = (int *)*unaff_r4;
-        } while (unaff_r4 != (int *)0x0);
-      }
-    }
-  }
-  iVar6 = VectorSignedToFloat(param_2,(byte)(in_fpscr >> 0x16) & 3);
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0xa8))(*(int **)(param_1 + 0x1c),iVar6);
-  if (iVar3 != 0) {
-    return iVar6;
-  }
-                    /* WARNING: Could not recover jumptable at 0x0019c66c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x40))();
-  return iVar3;
-}
-
-
-// ==== 0019c6c8  FUN_0019c6c8  size=126
-
-void FUN_0019c6c8(void)
-
-{
-  int iVar1;
-  undefined4 uVar2;
-  code *pcVar3;
-  code *pcVar4;
-  
-  FUN_004cb734(0);
-  FUN_004c9150(1);
-  iVar1 = FUN_00388b20();
-  if (iVar1 != 0) {
-    uVar2 = glGetString(0x1f03);
-    iVar1 = FUN_004cb8e4("GL_KHR_debug",uVar2);
-    if (iVar1 != 0) {
-      pcVar3 = (code *)eglGetProcAddress("glDebugMessageCallbackKHR");
-      pcVar4 = (code *)eglGetProcAddress("glDebugMessageControlKHR");
-      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "glDebugMessageCallbackKHR_ %p %p",pcVar3,pcVar4);
-      if (pcVar3 != (code *)0x0) {
-        (*pcVar3)(0x19c761,0);
-        glEnable(0x92e0);
-      }
-      if (pcVar4 != (code *)0x0) {
-        (*pcVar4)(0x1100,0x1100,0x1100,0,0,1);
-      }
-    }
-  }
-  return;
-}
-
-
-// ==== 0019c760  FUN_0019c760  size=36
-
-void FUN_0019c760(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6)
-
-{
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","GLDEBUG: %x %x %d %d %.*s",
-               param_1,param_2,param_3,param_4,param_5,param_6);
-  return;
-}
-
-
-// ==== 0019c78c  FUN_0019c78c  size=1434
-
-undefined4 * FUN_0019c78c(undefined4 *param_1)
-
-{
-  bool bVar1;
-  int *piVar2;
-  int iVar3;
-  int iVar4;
-  int *piVar5;
-  byte *pbVar6;
-  undefined4 *puVar7;
-  
-  *param_1 = &PTR_FUN_0019725c_1_0057dd2c;
-  param_1[1] = &PTR_FUN_0019e274_1_0057dd50;
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "---------- ~ShellApp() ----------");
-  piVar2 = (int *)param_1[0x19c];
-  while (piVar2 != (int *)0x0) {
-    piVar2 = (int *)*piVar2;
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x19a];
-  param_1[0x19a] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x199];
-  param_1[0x199] = 0;
-  if (iVar3 != 0) {
-    if ((*(byte *)(iVar3 + 0xc) & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(iVar3 + 0x14));
-    }
-    __wrap__ZdlPv(iVar3);
-  }
-  pbVar6 = (byte *)param_1[0x198];
-  param_1[0x198] = 0;
-  if (pbVar6 != (byte *)0x0) {
-    if ((pbVar6[0x18] & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 0x20));
-    }
-    if ((pbVar6[0xc] & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 0x14));
-    }
-    if ((*pbVar6 & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 8));
-    }
-    __wrap__ZdlPv(pbVar6);
-  }
-  iVar3 = param_1[0x197];
-  param_1[0x197] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x196];
-  param_1[0x196] = 0;
-  if (iVar3 != 0) {
-    piVar2 = *(int **)(iVar3 + 0x10);
-    while (piVar2 != (int *)0x0) {
-      piVar2 = (int *)*piVar2;
-      __wrap__ZdlPv();
-    }
-    iVar4 = *(int *)(iVar3 + 8);
-    *(undefined4 *)(iVar3 + 8) = 0;
-    if (iVar4 != 0) {
-      __wrap__ZdlPv();
-    }
-    __wrap__ZdlPv(iVar3);
-  }
-  piVar2 = (int *)param_1[0x195];
-  param_1[0x195] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  iVar3 = param_1[0x194];
-  param_1[0x194] = 0;
-  if (iVar3 != 0) {
-    FUN_0020e348();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x193];
-  param_1[0x193] = 0;
-  if (iVar3 != 0) {
-    FUN_0020bd2a();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x192];
-  param_1[0x192] = 0;
-  if (iVar3 != 0) {
-    FUN_0033cd08();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x191];
-  param_1[0x191] = 0;
-  if (iVar3 != 0) {
-    FUN_001a506c(param_1 + 0x191);
-  }
-  piVar2 = (int *)param_1[400];
-  param_1[400] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  iVar3 = param_1[399];
-  param_1[399] = 0;
-  if (iVar3 != 0) {
-    FUN_001a4cf8();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x18e];
-  param_1[0x18e] = 0;
-  if (iVar3 != 0) {
-    FUN_0035bf44();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x18d];
-  param_1[0x18d] = 0;
-  if (iVar3 != 0) {
-    FUN_002bf5b0();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x18c];
-  param_1[0x18c] = 0;
-  if (iVar3 != 0) {
-    FUN_00381908();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x18b];
-  param_1[0x18b] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x18a];
-  param_1[0x18a] = 0;
-  if (iVar3 != 0) {
-    FUN_003ca7e4();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x186];
-  param_1[0x186] = 0;
-  if (iVar3 != 0) {
-    FUN_001a4f4a();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x185];
-  param_1[0x185] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  if ((*(byte *)(param_1 + 0x11f) & 1) != 0) {
-    __wrap__ZdlPv(param_1[0x121]);
-  }
-  iVar3 = param_1[0x11e];
-  param_1[0x11e] = 0;
-  if (iVar3 != 0) {
-    FUN_00299148();
-    __wrap__ZdlPv();
-  }
-  FUN_001a37dc(param_1 + 0xb0);
-  FUN_001a37dc(param_1 + 0x44);
-  piVar2 = (int *)param_1[0x43];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x41];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x3f];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x3d];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x3b];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x39];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0x37];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  puVar7 = (undefined4 *)param_1[0x35];
-  param_1[0x35] = 0;
-  if (puVar7 != (undefined4 *)0x0) {
-    piVar2 = (int *)puVar7[8];
-    *puVar7 = &PTR_LAB_002175f0_1_0058049c;
-    if (piVar2 != (int *)0x0) {
-      piVar5 = piVar2 + 1;
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar5);
-        iVar3 = *piVar5;
-        bVar1 = (bool)hasExclusiveAccess(piVar5);
-      } while (!bVar1);
-      *piVar5 = iVar3 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar3 == 0) {
-        (**(code **)(*piVar2 + 8))(piVar2);
-        std::__ndk1::__shared_weak_count::__release_weak();
-      }
-    }
-    __wrap__ZdlPv(puVar7);
-  }
-  iVar3 = param_1[0x34];
-  param_1[0x34] = 0;
-  if (iVar3 != 0) {
-    FUN_001eedf0();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x33];
-  param_1[0x33] = 0;
-  if (iVar3 != 0) {
-    FUN_0019220e();
-    __wrap__ZdlPv();
-  }
-  piVar2 = (int *)param_1[0x32];
-  param_1[0x32] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  iVar3 = param_1[0x30];
-  param_1[0x30] = 0;
-  if (iVar3 != 0) {
-    thunk_FUN_003788d0();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x2f];
-  param_1[0x2f] = 0;
-  if (iVar3 != 0) {
-    FUN_003efc8a();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x2e];
-  param_1[0x2e] = 0;
-  if (iVar3 != 0) {
-    FUN_00344030();
-    __wrap__ZdlPv();
-  }
-  piVar2 = (int *)param_1[0x2d];
-  param_1[0x2d] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 8))();
-  }
-  iVar3 = param_1[0x2c];
-  param_1[0x2c] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x2b];
-  param_1[0x2b] = 0;
-  if (iVar3 != 0) {
-    FUN_002b9920();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x2a];
-  param_1[0x2a] = 0;
-  if (iVar3 != 0) {
-    FUN_002eaac4();
-    __wrap__ZdlPv();
-  }
-  piVar2 = (int *)param_1[0x29];
-  param_1[0x29] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  iVar3 = param_1[0x28];
-  param_1[0x28] = 0;
-  if (iVar3 != 0) {
-    FUN_0037d39c();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x23];
-  param_1[0x23] = 0;
-  if (iVar3 != 0) {
-    FUN_00268fd8();
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x22];
-  param_1[0x22] = 0;
-  if (iVar3 != 0) {
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x21];
-  param_1[0x21] = 0;
-  if (iVar3 != 0) {
-    FUN_003658e4();
-    __wrap__ZdlPv();
-  }
-  if (param_1[0x1e] != 0) {
-    param_1[0x1f] = param_1[0x1e];
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[0x1d];
-  param_1[0x1d] = 0;
-  if (iVar3 != 0) {
-    FUN_0030065c();
-    __wrap__ZdlPv();
-  }
-  piVar2 = (int *)param_1[0x1c];
-  param_1[0x1c] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 0x1c))();
-  }
-  if (param_1[0x19] != 0) {
-    param_1[0x1a] = param_1[0x19];
-    __wrap__ZdlPv();
-  }
-  piVar2 = (int *)param_1[0x11];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[0xf];
-  param_1[0xf] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  piVar2 = (int *)param_1[0xe];
-  param_1[0xe] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  if (param_1[0xb] != 0) {
-    param_1[0xc] = param_1[0xb];
-    __wrap__ZdlPv();
-  }
-  iVar3 = param_1[10];
-  param_1[10] = 0;
-  if (iVar3 != 0) {
-    FUN_001a4ea8();
-  }
-  piVar2 = (int *)param_1[9];
-  if (piVar2 != (int *)0x0) {
-    piVar5 = piVar2 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar5);
-      iVar3 = *piVar5;
-      bVar1 = (bool)hasExclusiveAccess(piVar5);
-    } while (!bVar1);
-    *piVar5 = iVar3 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar3 == 0) {
-      (**(code **)(*piVar2 + 8))(piVar2);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  piVar2 = (int *)param_1[7];
-  param_1[7] = 0;
-  if (piVar2 != (int *)0x0) {
-    (**(code **)(*piVar2 + 4))();
-  }
-  return param_1;
-}
-
-
-// ==== 0019cf00  FUN_0019cf00  size=1064
-
-void FUN_0019cf00(int param_1)
-
-{
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  code *pcVar5;
-  int *piVar6;
-  undefined4 uVar7;
-  undefined4 local_388;
-  undefined4 local_384;
-  uint local_380;
-  undefined4 local_37c;
-  undefined4 uStack_378;
-  undefined1 uStack_374;
-  undefined4 local_370;
-  int iStack_36c;
-  int iStack_368;
-  uint uStack_364;
-  undefined4 local_360;
-  int iStack_35c;
-  int iStack_358;
-  uint uStack_354;
-  undefined4 local_350;
-  int iStack_34c;
-  int iStack_348;
-  uint uStack_344;
-  undefined4 local_340;
-  int iStack_33c;
-  int iStack_338;
-  uint uStack_334;
-  undefined4 local_330;
-  int iStack_32c;
-  int iStack_328;
-  uint uStack_324;
-  undefined4 local_320;
-  int iStack_31c;
-  int iStack_318;
-  uint local_314;
-  undefined4 local_310;
-  int iStack_30c;
-  undefined2 uStack_308;
-  undefined2 local_306;
-  undefined2 uStack_304;
-  undefined2 uStack_302;
-  undefined2 uStack_300;
-  int iStack_2fe;
-  uint uStack_2fa;
-  undefined4 local_2f4;
-  undefined4 uStack_2f0;
-  undefined2 local_2ec;
-  undefined4 local_2e8;
-  undefined4 uStack_2e4;
-  undefined4 local_2e0;
-  undefined4 local_2dc;
-  int iStack_2d8;
-  int local_2d4;
-  undefined4 local_2d0;
-  int iStack_2cc;
-  int iStack_2c8;
-  uint uStack_2c4;
-  undefined4 local_2c0;
-  undefined4 local_2bc;
-  int iStack_2b8;
-  int iStack_2b4;
-  uint uStack_2b0;
-  undefined4 local_2a8;
-  int iStack_2a4;
-  undefined2 uStack_2a0;
-  undefined2 local_29e;
-  undefined2 uStack_29c;
-  undefined2 uStack_29a;
-  undefined2 uStack_298;
-  int iStack_296;
-  uint uStack_292;
-  undefined4 local_28c;
-  undefined2 local_288;
-  undefined4 local_280;
-  undefined4 uStack_27c;
-  undefined3 uStack_278;
-  undefined4 local_270;
-  undefined4 uStack_26c;
-  undefined1 local_268;
-  undefined4 local_264;
-  int iStack_260;
-  int local_25c;
-  uint uStack_258;
-  undefined1 uStack_254;
-  undefined4 local_253;
-  undefined4 local_24c;
-  undefined4 uStack_248;
-  undefined1 local_244;
-  undefined4 local_240;
-  int iStack_23c;
-  int iStack_238;
-  uint uStack_234;
-  undefined4 local_230;
-  int iStack_22c;
-  int iStack_228;
-  uint uStack_224;
-  undefined4 local_220;
-  undefined4 local_21c;
-  int iStack_218;
-  int iStack_214;
-  uint uStack_210;
-  undefined4 local_20c;
-  undefined4 local_208;
-  int iStack_204;
-  int iStack_200;
-  uint uStack_1fc;
-  undefined4 local_1f8;
-  undefined4 local_1f4;
-  int iStack_1f0;
-  int iStack_1ec;
-  uint uStack_1e8;
-  undefined4 local_1e4;
-  undefined1 local_1e0;
-  undefined4 local_1d8;
-  undefined4 uStack_1d4;
-  uint local_1d0;
-  undefined4 uStack_1cc;
-  undefined4 uStack_1c8;
-  undefined1 uStack_1c4;
-  undefined4 local_1c0;
-  int iStack_1bc;
-  int iStack_1b8;
-  uint uStack_1b4;
-  undefined4 local_1b0;
-  int iStack_1ac;
-  int iStack_1a8;
-  uint uStack_1a4;
-  undefined4 local_1a0;
-  int iStack_19c;
-  int iStack_198;
-  uint uStack_194;
-  undefined4 local_190;
-  int iStack_18c;
-  int iStack_188;
-  uint uStack_184;
-  undefined4 local_180;
-  int iStack_17c;
-  int iStack_178;
-  uint uStack_174;
-  undefined4 local_170;
-  int iStack_16c;
-  int iStack_168;
-  uint local_164;
-  undefined4 local_160;
-  int iStack_15c;
-  undefined2 uStack_158;
-  undefined2 local_156;
-  undefined2 uStack_154;
-  undefined2 uStack_152;
-  undefined2 uStack_150;
-  int iStack_14e;
-  uint uStack_14a;
-  undefined4 local_144;
-  undefined4 uStack_140;
-  undefined2 local_13c;
-  undefined4 local_138;
-  undefined4 uStack_134;
-  undefined4 local_130;
-  undefined4 local_12c;
-  int iStack_128;
-  int local_124;
-  uint local_120;
-  int iStack_11c;
-  int iStack_118;
-  uint uStack_114;
-  undefined4 local_110;
-  undefined4 local_10c;
-  int iStack_108;
-  int iStack_104;
-  uint uStack_100;
-  undefined4 local_f8;
-  int iStack_f4;
-  undefined2 uStack_f0;
-  undefined2 local_ee;
-  undefined2 uStack_ec;
-  undefined2 uStack_ea;
-  undefined2 uStack_e8;
-  int iStack_e6;
-  uint uStack_e2;
-  undefined4 local_dc;
-  undefined2 local_d8;
-  undefined4 local_d0;
-  undefined4 uStack_cc;
-  undefined3 uStack_c8;
-  undefined4 local_c0;
-  undefined4 uStack_bc;
-  undefined1 local_b8;
-  undefined4 local_b4;
-  int iStack_b0;
-  int local_ac;
-  uint uStack_a8;
-  undefined1 uStack_a4;
-  undefined4 local_a3;
-  undefined4 local_9c;
-  undefined4 uStack_98;
-  undefined1 local_94;
-  undefined4 local_90;
-  int iStack_8c;
-  int iStack_88;
-  uint uStack_84;
-  undefined4 local_80;
-  int iStack_7c;
-  int iStack_78;
-  uint uStack_74;
-  undefined4 local_70;
-  undefined4 local_6c;
-  int iStack_68;
-  int iStack_64;
-  uint uStack_60;
-  undefined4 local_5c;
-  undefined4 local_58;
-  int iStack_54;
-  int iStack_50;
-  uint uStack_4c;
-  undefined4 local_48;
-  undefined4 local_44;
-  int iStack_40;
-  int iStack_3c;
-  uint uStack_38;
-  undefined4 local_34;
-  undefined1 local_30;
-  undefined1 local_28;
-  undefined4 local_20;
-  undefined4 local_1c;
-  
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "---------- ShellApp::EnterVrMode() ----------");
-  FUN_0026ba3c(*(undefined4 *)(param_1 + 0x8c),1,1);
-  FUN_002174a0("Foregrounding",*(undefined4 *)(param_1 + 0x48));
-  uVar7 = *(undefined4 *)(param_1 + 0x8c);
-  piVar6 = *(int **)(param_1 + 0x1c);
-  uVar2 = FUN_002b52c4(*(undefined4 *)(param_1 + 0x88));
-  uVar3 = FUN_0037c188(*(undefined4 *)(param_1 + 0x88));
-  (**(code **)(*piVar6 + 0x18))(piVar6,uVar7,1,uVar2,uVar3,param_1 + 0x50);
-  iVar4 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xa0));
-  if (iVar4 == 0) {
-    pcVar5 = *(code **)(**(int **)(param_1 + 0x1c) + 0x78);
-  }
-  else {
-    pcVar5 = *(code **)(**(int **)(param_1 + 0x1c) + 0x7c);
-  }
-  (*pcVar5)();
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x74))(*(int **)(param_1 + 0x1c),1);
-  if (*(char *)(param_1 + 0xc4) == '\0') {
-    FUN_0019d33c(param_1);
-    *(undefined1 *)(param_1 + 0xc4) = 1;
-  }
-  local_1c = 0;
-  local_20 = 0;
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x4c))(*(int **)(param_1 + 0x1c),&local_1c,&local_20);
-  FUN_00365d5c(*(undefined4 *)(param_1 + 0x84),local_1c,local_20,3,0);
-  (**(code **)(**(int **)(param_1 + 0xa4) + 0x24))();
-  FUN_002eb784(*(undefined4 *)(param_1 + 0xa8));
-  FUN_00379670(*(undefined4 *)(param_1 + 0xc0));
-  FUN_003ede00(*(undefined4 *)(param_1 + 0x644));
-  FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002d75d0();
-  uVar2 = FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002af1dc(uVar2,1);
-  FUN_003793f0(*(undefined4 *)(param_1 + 0xc0));
-  FUN_0019220e();
-  FUN_003edaa4(*(undefined4 *)(param_1 + 0x644));
-  FUN_00344290(*(undefined4 *)(param_1 + 0xb8));
-  FUN_001cb8f0(*(undefined4 *)(param_1 + 200));
-  FUN_001e22ec(*(undefined4 *)(param_1 + 0xcc));
-  iVar4 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
-  if (iVar4 != 0) {
-    FUN_00395900(*(undefined4 *)(param_1 + 0x63c),0);
-  }
-  uVar2 = *(undefined4 *)(param_1 + 0x634);
-  local_388 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xa0));
-  FUN_002bf924(uVar2,&local_388);
-  FUN_0057a3f4(&local_388,0x368);
-  iStack_36c = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  iStack_368 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_364 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  local_2e0 = 0x7fffffff;
-  local_370 = 0;
-  local_360 = 0;
-  local_350 = 0;
-  local_340 = 0;
-  local_330 = 0;
-  local_130 = 0x7fffffff;
-  local_2bc = 0;
-  local_320 = 0;
-  local_21c = 0;
-  local_310 = 0;
-  uStack_308 = (undefined2)iStack_368;
-  local_12c = 0;
-  local_208 = 0;
-  local_306 = 0;
-  uStack_304 = 0;
-  uStack_302 = (undefined2)iStack_36c;
-  uStack_300 = (undefined2)((uint)iStack_36c >> 0x10);
-  local_1f4 = 0;
-  local_2dc = 0;
-  local_f8 = 0;
-  local_ee = (undefined2)((uint)iStack_368 >> 0x10);
-  uStack_ec = (undefined2)uStack_364;
-  uStack_ea = (undefined2)(uStack_364 >> 0x10);
-  local_b4 = 0;
-  local_2d0 = 0;
-  local_160 = 0;
-  local_2a8 = 0;
-  local_80 = 0;
-  local_170 = 0;
-  local_29e = 0;
-  uStack_29c = 0;
-  local_90 = 0;
-  local_180 = 0;
-  local_264 = 0;
-  local_10c = 0;
-  local_190 = 0;
-  local_240 = 0;
-  local_44 = 0;
-  local_1a0 = 0;
-  local_230 = 0;
-  local_58 = 0;
-  local_1b0 = 0;
-  local_2c0 = 0x3f800000;
-  local_1e4 = 0x3f800000;
-  local_1f8 = 0x3f800000;
-  local_20c = 0x3f800000;
-  local_220 = 0x3f800000;
-  local_110 = 0x3f800000;
-  local_34 = 0x3f800000;
-  local_48 = 0x3f800000;
-  local_5c = 0x3f800000;
-  local_70 = 0x3f800000;
-  local_6c = 0;
-  uStack_278 = 0;
-  local_d0 = 0;
-  local_2e8 = 0;
-  uStack_2e4 = 0;
-  local_384 = 0xffffffff;
-  local_380 = 0;
-  uStack_374 = 0;
-  local_37c = 0;
-  uStack_378 = 0;
-  local_2f4 = 0;
-  uStack_2f0 = 0;
-  local_2ec = 0;
-  local_270 = 0;
-  uStack_26c = 0;
-  local_244 = 0;
-  local_24c = 0;
-  uStack_248 = 0;
-  local_268 = 0;
-  local_288 = 0;
-  local_28c = 0;
-  local_280 = 0;
-  uStack_27c = 0;
-  uStack_258 = uStack_364 & 0xff;
-  uStack_254 = 0;
-  local_253 = 0;
-  local_1c0 = 0;
-  local_1e0 = 0;
-  local_1d8 = 0;
-  uStack_1d4 = 0xffffffff;
-  local_138 = 0;
-  uStack_134 = 0;
-  uStack_1c8 = 0;
-  uStack_1c4 = 0;
-  local_1d0 = 0;
-  uStack_1cc = 0;
-  local_144 = 0;
-  uStack_140 = 0;
-  local_13c = 0;
-  local_c0 = 0;
-  uStack_bc = 0;
-  local_94 = 0;
-  local_9c = 0;
-  uStack_98 = 0;
-  local_b8 = 0;
-  local_d8 = 0;
-  local_dc = 0;
-  uStack_cc = 0;
-  uStack_c8 = 0;
-  local_a3 = 0;
-  uStack_a8 = uStack_364 & 0xff;
-  uStack_a4 = 0;
-  local_28 = 0;
-  local_30 = 0;
-  iStack_35c = iStack_36c;
-  iStack_358 = iStack_368;
-  uStack_354 = uStack_364;
-  iStack_34c = iStack_36c;
-  iStack_348 = iStack_368;
-  uStack_344 = uStack_364;
-  iStack_33c = iStack_36c;
-  iStack_338 = iStack_368;
-  uStack_334 = uStack_364;
-  iStack_32c = iStack_36c;
-  iStack_328 = iStack_368;
-  uStack_324 = uStack_364;
-  iStack_31c = iStack_36c;
-  iStack_318 = iStack_368;
-  local_314 = uStack_364;
-  iStack_30c = iStack_36c;
-  iStack_2fe = iStack_368;
-  uStack_2fa = uStack_364;
-  iStack_2d8 = iStack_36c;
-  local_2d4 = iStack_368;
-  iStack_2cc = iStack_36c;
-  iStack_2c8 = iStack_368;
-  uStack_2c4 = uStack_364;
-  iStack_2b8 = iStack_36c;
-  iStack_2b4 = iStack_368;
-  uStack_2b0 = uStack_364;
-  iStack_2a4 = iStack_36c;
-  uStack_2a0 = uStack_308;
-  uStack_29a = uStack_302;
-  uStack_298 = uStack_300;
-  iStack_296 = iStack_368;
-  uStack_292 = uStack_364;
-  iStack_260 = iStack_36c;
-  local_25c = iStack_368;
-  iStack_23c = iStack_36c;
-  iStack_238 = iStack_368;
-  uStack_234 = uStack_364;
-  iStack_22c = iStack_36c;
-  iStack_228 = iStack_368;
-  uStack_224 = uStack_364;
-  iStack_218 = iStack_36c;
-  iStack_214 = iStack_368;
-  uStack_210 = uStack_364;
-  iStack_204 = iStack_36c;
-  iStack_200 = iStack_368;
-  uStack_1fc = uStack_364;
-  iStack_1f0 = iStack_36c;
-  iStack_1ec = iStack_368;
-  uStack_1e8 = uStack_364;
-  iStack_1bc = iStack_36c;
-  iStack_1b8 = iStack_368;
-  uStack_1b4 = uStack_364;
-  iStack_1ac = iStack_36c;
-  iStack_1a8 = iStack_368;
-  uStack_1a4 = uStack_364;
-  iStack_19c = iStack_36c;
-  iStack_198 = iStack_368;
-  uStack_194 = uStack_364;
-  iStack_18c = iStack_36c;
-  iStack_188 = iStack_368;
-  uStack_184 = uStack_364;
-  iStack_17c = iStack_36c;
-  iStack_178 = iStack_368;
-  uStack_174 = uStack_364;
-  iStack_16c = iStack_36c;
-  iStack_168 = iStack_368;
-  local_164 = uStack_364;
-  iStack_15c = iStack_36c;
-  uStack_158 = uStack_308;
-  local_156 = local_ee;
-  uStack_154 = uStack_ec;
-  uStack_152 = uStack_ea;
-  uStack_150 = uStack_300;
-  iStack_14e = iStack_368;
-  uStack_14a = uStack_364;
-  iStack_128 = iStack_36c;
-  local_124 = iStack_368;
-  local_120 = uStack_364;
-  iStack_11c = iStack_36c;
-  iStack_118 = iStack_368;
-  uStack_114 = uStack_364;
-  iStack_108 = iStack_36c;
-  iStack_104 = iStack_368;
-  uStack_100 = uStack_364;
-  iStack_f4 = iStack_36c;
-  uStack_f0 = uStack_308;
-  uStack_e8 = uStack_300;
-  iStack_e6 = iStack_368;
-  uStack_e2 = uStack_364;
-  iStack_b0 = iStack_36c;
-  local_ac = iStack_368;
-  iStack_8c = iStack_36c;
-  iStack_88 = iStack_368;
-  uStack_84 = uStack_364;
-  iStack_7c = iStack_36c;
-  iStack_78 = iStack_368;
-  uStack_74 = uStack_364;
-  iStack_68 = iStack_36c;
-  iStack_64 = iStack_368;
-  uStack_60 = uStack_364;
-  iStack_54 = iStack_36c;
-  iStack_50 = iStack_368;
-  uStack_4c = uStack_364;
-  iStack_40 = iStack_36c;
-  iStack_3c = iStack_368;
-  uStack_38 = uStack_364;
-  FUN_001a4330(param_1 + 0x110,&local_388);
-  FUN_001a4330(param_1 + 0x2c0,&local_1d8);
-  *(undefined1 *)(param_1 + 0x470) = local_28;
-  if (iStack_b0 != 0) {
-    local_ac = iStack_b0;
-    __wrap__ZdlPv();
-  }
-  iVar1 = iStack_128;
-  iVar4 = local_124;
-  if (iStack_128 != 0) {
-    for (; iVar4 != iVar1; iVar4 = iVar4 + -0x84) {
-      if ((*(byte *)(iVar4 + -0x70) & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x68));
-      }
-      if ((*(byte *)(iVar4 + -0x7c) & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x74));
-      }
-    }
-    local_124 = iVar1;
-    __wrap__ZdlPv(iStack_128);
-  }
-  if ((local_164 & 1) != 0) {
-    __wrap__ZdlPv(iStack_15c);
-  }
-  if ((local_1d0 & 1) != 0) {
-    __wrap__ZdlPv(uStack_1c8);
-  }
-  if (iStack_260 != 0) {
-    local_25c = iStack_260;
-    __wrap__ZdlPv();
-  }
-  iVar1 = iStack_2d8;
-  iVar4 = local_2d4;
-  if (iStack_2d8 != 0) {
-    for (; iVar4 != iVar1; iVar4 = iVar4 + -0x84) {
-      if ((*(byte *)(iVar4 + -0x70) & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x68));
-      }
-      if ((*(byte *)(iVar4 + -0x7c) & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x74));
-      }
-    }
-    local_2d4 = iVar1;
-    __wrap__ZdlPv(iStack_2d8);
-  }
-  if ((local_314 & 1) != 0) {
-    __wrap__ZdlPv(iStack_30c);
-  }
-  if ((local_380 & 1) != 0) {
-    __wrap__ZdlPv(uStack_378);
-  }
-  FUN_002174a0("Resuming frame loop",*(undefined4 *)(param_1 + 0x48));
-  return;
-}
-
-
-// ==== 0019d33c  FUN_0019d33c  size=158
-
-void FUN_0019d33c(int param_1)
-
-{
-  ISwapChainApi *pIVar1;
-  int iVar2;
-  bool extraout_r1;
-  undefined4 extraout_r3;
-  undefined4 uVar3;
-  AppJava_ *pAVar4;
-  undefined1 auStack_20 [4];
-  
-  FUN_0053d4e8(auStack_20,"ShellApp_OneTimeInit");
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","InitGlObjects()");
-  FUN_0019c6c8();
-  FUN_00365c58(*(undefined4 *)(param_1 + 0x84));
-  FUN_002eab6e(*(undefined4 *)(param_1 + 0xa8));
-  uVar3 = *(undefined4 *)(param_1 + 0xa0);
-  pAVar4 = *(AppJava_ **)(param_1 + 0x478);
-  pIVar1 = (ISwapChainApi *)FUN_0038fbd8(*(undefined4 *)(param_1 + 0x4c));
-  iVar2 = FUN_0019220e(*(undefined4 *)(param_1 + 0x634));
-  if (*(char *)(iVar2 + 0x118) == '\0') {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x94))();
-  }
-  else {
-    FUN_002bfd00(*(undefined4 *)(param_1 + 0x634));
-  }
-  FUN_00381d58(*(undefined4 *)(param_1 + 0x630));
-  ShellVideoPlayer::OneTimeInit
-            (pAVar4,(ShellConfig *)(param_1 + 0x90),CONCAT44(extraout_r3,uVar3),pIVar1,extraout_r1);
-  FUN_001cb362(*(undefined4 *)(param_1 + 200));
-  FUN_0019d3f4(param_1);
-  FUN_0053d514(auStack_20);
-  return;
-}
-
-
-// ==== 0019d3f4  FUN_0019d3f4  size=644
-
-void FUN_0019d3f4(int param_1)
-
-{
-  bool bVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  int *piVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined4 uVar8;
-  undefined4 *puVar9;
-  int iVar10;
-  int *piVar11;
-  undefined4 uVar12;
-  undefined4 uVar13;
-  undefined4 uVar14;
-  undefined4 uVar15;
-  undefined1 auStack_158 [4];
-  undefined1 auStack_154 [36];
-  undefined1 auStack_130 [52];
-  undefined1 auStack_fc [36];
-  undefined1 auStack_d8 [52];
-  undefined1 auStack_a4 [108];
-  int local_38;
-  int local_34;
-  undefined1 auStack_30 [4];
-  undefined4 local_2c;
-  int *local_28;
-  
-  uVar2 = __wrap__Znwj(0x24);
-  uVar12 = *(undefined4 *)(param_1 + 0x1c);
-  uVar13 = *(undefined4 *)(param_1 + 0x8c);
-  uVar8 = *(undefined4 *)(param_1 + 0xac);
-  uVar3 = FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
-  uVar4 = FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
-  uVar6 = *(undefined4 *)(param_1 + 0x630);
-  local_2c = *(undefined4 *)(param_1 + 0x20);
-  local_28 = *(int **)(param_1 + 0x24);
-  if (local_28 != (int *)0x0) {
-    piVar11 = local_28 + 1;
-    do {
-      ExclusiveAccess(piVar11);
-      bVar1 = (bool)hasExclusiveAccess(piVar11);
-    } while (!bVar1);
-    *piVar11 = *piVar11 + 1;
-  }
-  FUN_002175a8(uVar2,uVar8,uVar12,uVar13,uVar3,uVar4,uVar6,&local_2c);
-  puVar9 = *(undefined4 **)(param_1 + 0xd4);
-  *(undefined4 *)(param_1 + 0xd4) = uVar2;
-  if (puVar9 != (undefined4 *)0x0) {
-    piVar11 = (int *)puVar9[8];
-    *puVar9 = &PTR_LAB_002175f0_1_0058049c;
-    if (piVar11 != (int *)0x0) {
-      piVar5 = piVar11 + 1;
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar5);
-        iVar7 = *piVar5;
-        bVar1 = (bool)hasExclusiveAccess(piVar5);
-      } while (!bVar1);
-      *piVar5 = iVar7 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar7 == 0) {
-        (**(code **)(*piVar11 + 8))(piVar11);
-        std::__ndk1::__shared_weak_count::__release_weak();
-      }
-    }
-    __wrap__ZdlPv(puVar9);
-  }
-  if (local_28 != (int *)0x0) {
-    piVar11 = local_28 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar11);
-      iVar7 = *piVar11;
-      bVar1 = (bool)hasExclusiveAccess(piVar11);
-    } while (!bVar1);
-    *piVar11 = iVar7 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar7 == 0) {
-      (**(code **)(*local_28 + 8))(local_28);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  uVar2 = FUN_001cf154(*(undefined4 *)(param_1 + 200));
-  uVar3 = __wrap__Znwj(0x180);
-  uVar15 = *(undefined4 *)(param_1 + 0x634);
-  uVar13 = *(undefined4 *)(param_1 + 0xd4);
-  uVar8 = *(undefined4 *)(param_1 + 0x1c);
-  uVar14 = *(undefined4 *)(param_1 + 0x8c);
-  uVar12 = *(undefined4 *)(param_1 + 0xa4);
-  uVar4 = FUN_0037e374(*(undefined4 *)(param_1 + 0xa0));
-  uVar6 = FUN_0037e37a(*(undefined4 *)(param_1 + 0xa0));
-  FUN_001ee4c0(uVar3,uVar2,uVar13,uVar14,uVar12,uVar15,uVar8,uVar4,uVar6);
-  iVar7 = *(int *)(param_1 + 0xd0);
-  *(undefined4 *)(param_1 + 0xd0) = uVar3;
-  if (iVar7 != 0) {
-    FUN_001eedf0();
-    __wrap__ZdlPv();
-    uVar3 = *(undefined4 *)(param_1 + 0xd0);
-  }
-  FUN_001eef90(auStack_158,uVar3);
-  FUN_001ed372(uVar2,auStack_158);
-  iVar7 = local_38;
-  if (local_38 != 0) {
-    if (local_34 != local_38) {
-      iVar10 = local_34;
-      do {
-        iVar10 = iVar10 + -300;
-        FUN_001a483c(auStack_30,iVar10);
-      } while (iVar7 != iVar10);
-    }
-    local_34 = iVar7;
-    __wrap__ZdlPv(local_38);
-  }
-  FUN_00372980(auStack_a4);
-  FUN_00372980(auStack_d8);
-  FUN_00372980(auStack_fc);
-  FUN_00372980(auStack_130);
-  FUN_00372980(auStack_154);
-  FUN_001f05c0(auStack_158,*(undefined4 *)(param_1 + 0xd0));
-  FUN_001ed3ba(uVar2,auStack_158);
-  iVar7 = local_38;
-  if (local_38 != 0) {
-    if (local_34 != local_38) {
-      iVar10 = local_34;
-      do {
-        iVar10 = iVar10 + -300;
-        FUN_001a483c(auStack_30,iVar10);
-      } while (iVar7 != iVar10);
-    }
-    local_34 = iVar7;
-    __wrap__ZdlPv(local_38);
-  }
-  FUN_00372980(auStack_a4);
-  FUN_00372980(auStack_d8);
-  FUN_00372980(auStack_fc);
-  FUN_00372980(auStack_130);
-  FUN_00372980(auStack_154);
-  FUN_001f07d0(auStack_158,*(undefined4 *)(param_1 + 0xd0));
-  FUN_001ed402(uVar2,auStack_158);
-  iVar7 = local_38;
-  if (local_38 != 0) {
-    if (local_34 != local_38) {
-      iVar10 = local_34;
-      do {
-        iVar10 = iVar10 + -300;
-        FUN_001a483c(auStack_30,iVar10);
-      } while (iVar7 != iVar10);
-    }
-    local_34 = iVar7;
-    __wrap__ZdlPv(local_38);
-  }
-  FUN_00372980(auStack_a4);
-  FUN_00372980(auStack_d8);
-  FUN_00372980(auStack_fc);
-  FUN_00372980(auStack_130);
-  FUN_00372980(auStack_154);
-  FUN_001edb64(uVar2);
-  FUN_001f0f88(*(undefined4 *)(param_1 + 0xd0));
-  return;
-}
-
-
-// ==== 0019d79a  FUN_0019d79a  size=18
-
-undefined4 FUN_0019d79a(int param_1)
-
-{
-  FUN_003ed1d4(*(undefined4 *)(param_1 + 0x610));
-  return *(undefined4 *)(param_1 + 0x610);
-}
-
-
-// ==== 0019e274  FUN_0019e274  size=62
-
-void FUN_0019e274(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  undefined4 uVar1;
-  int *piVar2;
-  
-  piVar2 = *(int **)(param_1 + 0xa0);
-  uVar1 = FUN_00381e94(*(undefined4 *)(param_1 + 0x62c));
-  (**(code **)(*piVar2 + 0x44))(piVar2,uVar1);
-  FUN_0019d81c(param_1 + -4,*(undefined4 *)(param_1 + 0x9c),*(undefined4 *)(param_1 + 0xb4),param_2,
-               param_3,param_4);
-  return;
-}
-
-
-// ==== 0019e2b2  FUN_0019e2b2  size=108
-
-void FUN_0019e2b2(undefined4 *param_1,int param_2)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  int local_1c;
-  int local_18;
-  
-  uVar1 = *(undefined4 *)(param_2 + 0xc0);
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  FUN_0029fa6e(uVar1);
-  iVar2 = FUN_002f20de();
-  if (iVar2 != 0) {
-    local_1c = iVar2;
-    FUN_001a2f7c(param_1,&local_1c);
-  }
-  FUN_0025e054(*(undefined4 *)(param_2 + 0xc0));
-  iVar2 = FUN_0029fa6e();
-  if (iVar2 != 0) {
-    local_1c = iVar2;
-    FUN_001a2f7c(param_1,&local_1c);
-  }
-  uVar1 = FUN_00208e2c(*(undefined4 *)(param_2 + 0xc0));
-  FUN_002b72e4(&local_1c,uVar1);
-  FUN_001a3028(param_1,param_1[1],local_1c,local_18);
-  if (local_1c != 0) {
-    local_18 = local_1c;
-    __wrap__ZdlPv();
-  }
-  return;
-}
-
-
-// ==== 0019e34c  FUN_0019e34c  size=286
-
-void FUN_0019e34c(int param_1)
-
-{
-  int iVar1;
-  undefined8 *puVar2;
-  uint uVar3;
-  float fVar4;
-  undefined8 uVar5;
-  undefined1 auStack_64 [8];
-  undefined4 local_5c;
-  undefined1 auStack_58 [4];
-  float local_54;
-  float local_44;
-  undefined4 local_3c [5];
-  float local_28;
-  
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x20))
-            (*(int **)(param_1 + 0x1c),(undefined8 *)(param_1 + 0x488));
-  FUN_0021285c(*(undefined4 *)(param_1 + 0x630),*(undefined4 *)(param_1 + 0x1c));
-  iVar1 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xbc));
-  if ((iVar1 == 0) && (iVar1 = FUN_00381e3e(*(undefined4 *)(param_1 + 0x630)), iVar1 == 0)) {
-    *(undefined4 *)(param_1 + 8) = 0;
-    iVar1 = FUN_00396f54(*(undefined4 *)(param_1 + 0x63c));
-  }
-  else {
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x8c))(local_3c,*(int **)(param_1 + 0x1c),1);
-    (**(code **)(**(int **)(param_1 + 0x1c) + 0x8c))(auStack_58,*(int **)(param_1 + 0x1c),0);
-    iVar1 = FUN_00381e3e(*(undefined4 *)(param_1 + 0x630));
-    if (iVar1 == 0) {
-      fVar4 = (float)FUN_002bea08(*(undefined4 *)(param_1 + 0xbc));
-    }
-    else {
-      fVar4 = 1.7;
-    }
-    fVar4 = fVar4 - ((local_44 - local_28) + -0.2);
-    *(float *)(param_1 + 8) = fVar4;
-    *(float *)(param_1 + 0x49c) = fVar4 + *(float *)(param_1 + 0x49c);
-    iVar1 = FUN_00396f54(*(undefined4 *)(param_1 + 0x63c));
-  }
-  if (iVar1 != 0) {
-    FUN_003efd12(local_3c,*(undefined4 *)(param_1 + 0xbc));
-    FUN_003efd12(auStack_58,*(undefined4 *)(param_1 + 0xbc));
-    fVar4 = (float)FUN_003efc80();
-    FUN_003efd12(auStack_64,*(undefined4 *)(param_1 + 0xbc));
-    *(undefined4 *)(param_1 + 0x4a0) = local_5c;
-    *(undefined4 *)(param_1 + 0x498) = local_3c[0];
-    *(float *)(param_1 + 0x49c) = local_54 + fVar4;
-    puVar2 = (undefined8 *)FUN_0031bd26(*(undefined4 *)(param_1 + 0x63c));
-    uVar5 = puVar2[1];
-    *(undefined8 *)(param_1 + 0x488) = *puVar2;
-    *(undefined8 *)(param_1 + 0x490) = uVar5;
-  }
-  uVar3 = *(uint *)(param_1 + 0x5e8);
-  *(uint *)(param_1 + 0x5e8) = uVar3 + 1;
-  *(uint *)(param_1 + 0x5ec) = *(int *)(param_1 + 0x5ec) + (uint)(0xfffffffe < uVar3);
-  return;
-}
-
-
-// ==== 0019e474  FUN_0019e474  size=68
-
-void FUN_0019e474(int param_1)
-
-{
-  void *__ptr;
-  undefined1 auStack_14 [4];
-  
-  FUN_0053d4e8(auStack_14,"ShellApp::Frame_ProcessMessageQueue");
-  FUN_001c3f34(*(undefined4 *)(param_1 + 0xf0));
-  __ptr = (void *)FUN_004fd638(*(undefined4 *)(param_1 + 0x40));
-  while (__ptr != (void *)0x0) {
-    FUN_0019783c(param_1,__ptr);
-    free(__ptr);
-    __ptr = (void *)FUN_004fd638(*(undefined4 *)(param_1 + 0x40));
-  }
-  FUN_0053d514(auStack_14);
-  return;
-}
-
-
-// ==== 0019e4d0  FUN_0019e4d0  size=196
-
-void FUN_0019e4d0(undefined4 *param_1,int param_2)
-
-{
-  uint uVar1;
-  int *piVar2;
-  undefined4 uVar3;
-  int iVar4;
-  void *__dest;
-  undefined4 *puVar5;
-  void *__src;
-  uint uVar6;
-  size_t __n;
-  
-  piVar2 = (int *)FUN_0029fa6e(*(undefined4 *)(param_2 + 0xc0));
-  (**(code **)(*piVar2 + 0x54))(param_1,piVar2);
-  uVar3 = FUN_00208e2c(*(undefined4 *)(param_2 + 0xc0));
-  iVar4 = FUN_002b79ec();
-  if (iVar4 != 0) {
-    uVar3 = FUN_00230048(uVar3);
-    puVar5 = (undefined4 *)param_1[1];
-    if (puVar5 < (undefined4 *)param_1[2]) {
-      *puVar5 = uVar3;
-      param_1[1] = puVar5 + 1;
-    }
-    else {
-      __src = (void *)*param_1;
-      __n = (int)puVar5 - (int)__src;
-      uVar6 = ((int)__n >> 2) + 1;
-      if (0x3fffffff < uVar6) {
-                    /* WARNING: Subroutine does not return */
-        std::__ndk1::__vector_base_common<true>::__throw_length_error();
-      }
-      iVar4 = (int)param_1[2] - (int)__src;
-      uVar1 = iVar4 >> 1;
-      if (uVar6 <= uVar1) {
-        uVar6 = uVar1;
-      }
-      if (0x1ffffffe < (uint)(iVar4 >> 2)) {
-        uVar6 = 0x3fffffff;
-      }
-      if (uVar6 == 0) {
-        __dest = (void *)0x0;
-      }
-      else {
-        if (0x3fffffff < uVar6) {
-                    /* WARNING: Subroutine does not return */
-          FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
-        }
-        __dest = (void *)__wrap__Znwj(uVar6 << 2);
-      }
-      puVar5 = (undefined4 *)((int)__dest + ((int)__n >> 2) * 4);
-      *puVar5 = uVar3;
-      if (0 < (int)__n) {
-        memcpy(__dest,__src,__n);
-        __src = (void *)*param_1;
-      }
-      *param_1 = __dest;
-      param_1[1] = puVar5 + 1;
-      param_1[2] = (void *)((int)__dest + uVar6 * 4);
-      if (__src != (void *)0x0) {
-        __wrap__ZdlPv(__src);
-        return;
-      }
-    }
-  }
-  return;
-}
-
-
-// ==== 0019e5b0  FUN_0019e5b0  size=2866
-
-/* WARNING: Removing unreachable block (ram,0x0019e758) */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-void FUN_0019e5b0(int param_1)
-
-{
-  byte *pbVar1;
-  byte *pbVar2;
-  byte *pbVar3;
-  int iVar4;
-  char *pcVar5;
-  undefined4 uVar6;
-  float fVar7;
-  undefined8 *puVar8;
-  int *piVar9;
-  char *pcVar10;
-  void *__dest;
-  undefined4 uVar11;
-  undefined4 uVar12;
-  uint uVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
-  float fVar21;
-  char *pcVar22;
-  float local_134;
-  float local_130;
-  undefined4 local_12c;
-  float local_128;
-  float local_124;
-  float local_120;
-  undefined4 local_10c;
-  float local_108;
-  void *local_104;
-  char *local_100;
-  undefined2 uStack_fc;
-  undefined1 uStack_fa;
-  undefined1 uStack_f9;
-  char *local_f8;
-  char *local_f4;
-  uint uStack_f0;
-  undefined4 local_ec;
-  char *local_e8;
-  undefined4 uStack_e4;
-  byte local_e0;
-  uint uStack_d8;
-  undefined4 local_d4;
-  uint local_d0;
-  undefined4 local_cc;
-  char *local_c8;
-  undefined4 uStack_c4;
-  uint local_c0;
-  undefined4 local_bc;
-  char *local_b8;
-  undefined4 uStack_b4;
-  uint local_b0;
-  undefined4 local_ac;
-  char *local_a8;
-  undefined4 uStack_a4;
-  uint local_a0;
-  undefined4 local_9c;
-  char *local_98;
-  undefined4 uStack_94;
-  uint local_90;
-  undefined4 local_8c;
-  char *local_88;
-  undefined4 uStack_84;
-  undefined4 local_80;
-  byte *local_7c;
-  char *local_78;
-  undefined1 auStack_70 [24];
-  
-  iVar4 = FUN_00395e08(*(undefined4 *)(param_1 + 0x63c));
-  if (iVar4 != 0) {
-    fVar21 = 1.8446743e+19;
-    pcVar22 = (char *)0x0;
-    do {
-      pcVar5 = (char *)FUN_001e8f1c(iVar4);
-      uVar6 = FUN_001e8f18(iVar4);
-      FUN_0050260e(auStack_70,uVar6);
-      uVar6 = FUN_00265e36(iVar4);
-      switch(uVar6) {
-      case 0:
-      case 1:
-      case 2:
-      case 0x17:
-        FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Automation Command which should be handled within the AutomationServer class."
-                    );
-                    /* WARNING: Subroutine does not return */
-        abort();
-      case 3:
-        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
-        FUN_003948bc(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
-        goto LAB_0019ebda;
-      case 4:
-        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
-        FUN_00394648(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
-        goto LAB_0019ebda;
-      case 5:
-        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
-        FUN_003943f8(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
-        goto LAB_0019ebda;
-      case 6:
-        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
-        FUN_00394a40(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
-LAB_0019ebda:
-        if (local_100 != (char *)0x0) {
-          uStack_fc = SUB42(local_100,0);
-          uStack_fa = (undefined1)((uint)local_100 >> 0x10);
-          uStack_f9 = (undefined1)((uint)local_100 >> 0x18);
-          __wrap__ZdlPv();
-        }
-        break;
-      case 7:
-        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_0029fa6e();
-        FUN_00394bb0(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,uVar6);
-        break;
-      case 8:
-        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_0029fa6e();
-        FUN_00394e08(*(undefined4 *)(param_1 + 0x63c),pcVar5,uVar6);
-        break;
-      case 9:
-        FUN_00394f78(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0xc0));
-        break;
-      case 10:
-      case 0xb:
-        FUN_003954b4(iVar4,"Not supported!.",0);
-        FUN_00396254(*(undefined4 *)(param_1 + 0x63c),pcVar5);
-        break;
-      case 0xc:
-        FUN_00396f70(*(undefined4 *)(param_1 + 0x63c));
-        uVar6 = *(undefined4 *)(param_1 + 0x63c);
-        FUN_00393708(&local_100);
-        FUN_0039632c(uVar6,pcVar5,&local_100);
-        goto LAB_0019eece;
-      case 0xd:
-        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Processing AutomationCommand::ShellGazeAt command");
-        iVar4 = FUN_00504458(auStack_70);
-        if (iVar4 == 0) {
-LAB_0019eebc:
-          FUN_0039375c(&local_100);
-        }
-        else {
-          uVar6 = FUN_005050d8(auStack_70,"position");
-          iVar4 = FUN_00504458();
-          if (iVar4 == 0) goto LAB_0019eebc;
-          uVar12 = FUN_005050d8(uVar6,"x");
-          uVar11 = FUN_005050d8(uVar6,"y");
-          uVar6 = FUN_005050d8(uVar6,"z");
-          iVar4 = FUN_005043a0(uVar12);
-          if (((iVar4 == 0) || (iVar4 = FUN_005043a0(uVar11), iVar4 == 0)) ||
-             (iVar4 = FUN_005043a0(uVar6), iVar4 == 0)) goto LAB_0019eebc;
-          fVar7 = (float)FUN_00503e10(uVar12);
-          fVar14 = (float)FUN_00503e10(uVar11);
-          fVar15 = (float)FUN_00503e10(uVar6);
-          fVar17 = -fVar7 - fVar15 * 0.0;
-          fVar20 = fVar14 + fVar15 * 0.0;
-          fVar19 = fVar14 * 0.0 - fVar7 * 0.0;
-          fVar18 = (fVar7 * 0.0 + fVar14 * 0.0) - fVar15;
-          fVar16 = fVar19 * fVar19 + fVar20 * fVar20 + fVar17 * fVar17;
-          fVar18 = fVar18 + SQRT(fVar18 * fVar18 + fVar16);
-          if ((int)((uint)(fVar18 < 1.1754944e-38) << 0x1f) < 0) {
-            fVar16 = fVar7 * fVar7 + fVar14 * fVar14;
-            fVar17 = fVar14 * fVar14 + fVar15 * fVar15;
-            if (fVar17 <= fVar16) {
-              fVar15 = fVar21;
-              if (1.1754944e-38 <= fVar16) {
-                fVar15 = 1.0 / SQRT(fVar16);
-              }
-              fVar7 = fVar15 * -fVar7;
-              local_100 = (char *)(fVar14 * fVar15);
-              local_f8 = (char *)0x0;
-              uStack_fc = SUB42(fVar7,0);
-              uStack_fa = (undefined1)((uint)fVar7 >> 0x10);
-              uStack_f9 = (undefined1)((uint)fVar7 >> 0x18);
-              local_f4 = pcVar22;
-            }
-            else {
-              fVar7 = fVar21;
-              if (1.1754944e-38 <= fVar17) {
-                fVar7 = 1.0 / SQRT(fVar17);
-              }
-              local_f8 = (char *)-(fVar14 * fVar7);
-              fVar15 = fVar15 * fVar7;
-              local_100 = (char *)0x0;
-              uStack_fc = SUB42(fVar15,0);
-              uStack_fa = (undefined1)((uint)fVar15 >> 0x10);
-              uStack_f9 = (undefined1)((uint)fVar15 >> 0x18);
-              local_f4 = pcVar22;
-            }
-          }
-          else {
-            fVar16 = fVar16 + fVar18 * fVar18;
-            fVar7 = fVar21;
-            if (1.1754944e-38 <= fVar16) {
-              fVar7 = 1.0 / SQRT(fVar16);
-            }
-            local_f8 = (char *)(fVar19 * fVar7);
-            fVar17 = fVar17 * fVar7;
-            local_100 = (char *)(fVar20 * fVar7);
-            local_f4 = (char *)(fVar18 * fVar7);
-            uStack_fc = SUB42(fVar17,0);
-            uStack_fa = (undefined1)((uint)fVar17 >> 0x10);
-            uStack_f9 = (undefined1)((uint)fVar17 >> 0x18);
-          }
-          FUN_00396f5a(*(undefined4 *)(param_1 + 0x63c),&local_100);
-          FUN_00393708(&local_100);
-        }
-        FUN_0039632c(*(undefined4 *)(param_1 + 0x63c),pcVar5,&local_100);
-LAB_0019eece:
-        FUN_005027f0(&local_100);
-        break;
-      case 0xe:
-        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Processing AutomationCommand::ShellGazeAtIn2D command");
-        local_80 = (byte *)0x0;
-        local_7c = (byte *)0x0;
-        local_78 = (char *)0x0;
-        iVar4 = FUN_00504458(auStack_70);
-        if (iVar4 == 0) {
-LAB_0019f02a:
-          iVar4 = 0;
-        }
-        else {
-          uVar6 = FUN_005050d8(auStack_70,"position");
-          iVar4 = FUN_00504458();
-          if (iVar4 == 0) goto LAB_0019f02a;
-          uVar12 = FUN_005050d8(uVar6,"u");
-          uVar6 = FUN_005050d8(uVar6,&DAT_00083d03);
-          iVar4 = FUN_005043a0(uVar12);
-          if ((iVar4 == 0) || (iVar4 = FUN_005043a0(uVar6), iVar4 == 0)) goto LAB_0019f02a;
-          fVar7 = (float)FUN_00503e10(uVar12);
-          local_130 = (float)FUN_00503e10(uVar6);
-          iVar4 = 0;
-          local_134 = fVar7;
-          if ((0.0 <= fVar7) &&
-             (((fVar7 <= 1.0 && (iVar4 = 0, 0.0 <= local_130)) && (local_130 <= 1.0)))) {
-            FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-            iVar4 = FUN_002f20ec();
-            if (iVar4 == 0) {
-              std::__ndk1::
-              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
-                        ((char *)&local_80);
-              goto LAB_0019f02a;
-            }
-            local_120 = 0.0;
-            local_128 = 0.0;
-            local_124 = 0.0;
-            FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-            uVar6 = FUN_002f20ec();
-            local_100 = (char *)CONCAT31(local_100._1_3_,10);
-            uStack_fa = 0;
-            iVar4 = FUN_0032b9a0(uVar6,&local_100,&local_134,&local_128);
-            if (((uint)local_100 & 1) != 0) {
-              __wrap__ZdlPv(local_f8);
-            }
-            if (iVar4 == 0) {
-              std::__ndk1::
-              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
-                        ((char *)&local_80);
-            }
-            else {
-              FUN_003efd30(&local_10c,*(undefined4 *)(param_1 + 0xbc));
-              fVar14 = local_128 - local_10c;
-              fVar15 = local_124 - local_108;
-              fVar16 = local_120 - (float)local_104;
-              fVar7 = SQRT(fVar14 * fVar14 + fVar15 * fVar15 + fVar16 * fVar16);
-              if (fVar7 != 0.0) {
-                fVar7 = 1.0 / fVar7;
-              }
-              fVar15 = fVar15 * fVar7 + 0.0;
-              fVar18 = fVar14 * fVar7 + 0.0;
-              fVar17 = -1.0;
-              fVar14 = fVar16 * fVar7 + -1.0;
-              fVar7 = SQRT(fVar14 * fVar14 + fVar18 * fVar18 + fVar15 * fVar15);
-              if (fVar7 != 0.0) {
-                fVar7 = 1.0 / fVar7;
-              }
-              fVar16 = fVar15 * fVar7 * 0.0;
-              fVar20 = fVar18 * fVar7 * 0.0;
-              pcVar10 = (char *)((fVar20 + fVar16) - fVar14 * fVar7);
-              local_100 = pcVar22;
-              local_f4 = pcVar22;
-              local_f8 = (char *)0x80000000;
-              if (0.0 < (float)pcVar10) {
-                fVar14 = fVar14 * fVar7 * 0.0;
-                local_f8 = (char *)(fVar16 - fVar20);
-                fVar17 = -(fVar18 * fVar7) - fVar14;
-                local_100 = (char *)(fVar15 * fVar7 + fVar14);
-                local_f4 = pcVar10;
-              }
-              uStack_fc = SUB42(fVar17,0);
-              uStack_fa = (undefined1)((uint)fVar17 >> 0x10);
-              uStack_f9 = (undefined1)((uint)fVar17 >> 0x18);
-              FUN_00396f5a(*(undefined4 *)(param_1 + 0x63c),&local_100);
-            }
-          }
-        }
-        FUN_00502154(&local_100,0);
-        if (iVar4 == 0) {
-          if (((uint)local_80 & 1) == 0) {
-            pcVar10 = (char *)((int)&local_80 + 1);
-            if (((uint)local_80 & 0xff) < 2) {
-LAB_0019f0aa:
-              FUN_0039375c(&local_128);
-              FUN_005028b4(&local_100,&local_128);
-              goto LAB_0019f0ba;
-            }
-          }
-          else {
-            pcVar10 = local_78;
-            if (local_7c == (byte *)0x0) goto LAB_0019f0aa;
-          }
-          fVar7 = (float)strlen(pcVar10);
-          if (0xffffffef < (uint)fVar7) {
-                    /* WARNING: Subroutine does not return */
-            std::__ndk1::__basic_string_common<true>::__throw_length_error();
-          }
-          if ((uint)fVar7 < 0xb) {
-            local_10c = (float)CONCAT31(local_10c._1_3_,(char)((int)fVar7 << 1));
-            __dest = (void *)((int)&local_10c + 1);
-            if (fVar7 != 0.0) goto LAB_0019f100;
-          }
-          else {
-            uVar13 = (int)fVar7 + 0x10U & 0xfffffff0;
-            __dest = (void *)__wrap__Znwj(uVar13);
-            local_10c = (float)(uVar13 | 1);
-            local_108 = fVar7;
-            local_104 = __dest;
-LAB_0019f100:
-            memcpy(__dest,pcVar10,(size_t)fVar7);
-          }
-          *(undefined1 *)((int)__dest + (int)fVar7) = 0;
-          local_134 = (float)((uint)local_134 & 0xffff0000);
-          FUN_003937dc(&local_128,&local_10c,&local_134);
-          FUN_005028b4(&local_100,&local_128);
-          FUN_005027f0(&local_128);
-          if (((uint)local_134 & 1) != 0) {
-            __wrap__ZdlPv(local_12c);
-          }
-          if (((uint)local_10c & 1) != 0) {
-            __wrap__ZdlPv(local_104);
-          }
-        }
-        else {
-          FUN_00393708(&local_128);
-          FUN_005028b4(&local_100,&local_128);
-LAB_0019f0ba:
-          FUN_005027f0(&local_128);
-        }
-        FUN_0039632c(*(undefined4 *)(param_1 + 0x63c),pcVar5,&local_100);
-        FUN_005027f0(&local_100);
-        if (((uint)local_80 & 1) != 0) {
-          __wrap__ZdlPv(local_78);
-        }
-        break;
-      case 0xf:
-        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Registering request for panel shots via automation queue.");
-        iVar4 = *(int *)(param_1 + 0x63c);
-        local_f8 = (char *)__wrap__Znwj(0x10);
-        pcVar10 = local_f4;
-        local_f4 = (char *)((uint)local_f4 & 0xffff0000);
-        builtin_strncpy(local_f8,"automation-gps",0xf);
-        uStack_fc = 0xe;
-        uStack_fa = 0;
-        uStack_f9 = 0;
-        local_100 = &DAT_00000011;
-        puVar8 = *(undefined8 **)(iVar4 + 0x24);
-        local_e8 = pcVar5;
-        if (puVar8 < *(undefined8 **)(iVar4 + 0x28)) {
-          *(char **)(puVar8 + 1) = local_f8;
-          *puVar8 = 0xe00000011;
-          *(undefined4 *)((int)puVar8 + 0x14) = local_ec;
-          *(ulonglong *)((int)puVar8 + 0xc) = CONCAT44(uStack_f0,pcVar10) & 0xffffffffffff0000;
-          *(char **)(puVar8 + 3) = pcVar5;
-          local_f4 = (char *)0x0;
-          uStack_f0 = 0;
-          local_ec = 0;
-          *(int *)(iVar4 + 0x24) = (int)puVar8 + 0x1c;
-          local_100 = (char *)0x0;
-          uStack_fc = 0;
-          uStack_fa = 0;
-          uStack_f9 = 0;
-          local_f8 = (char *)0x0;
-        }
-        else {
-          FUN_001a49a4(iVar4 + 0x20,&local_100);
-          if (((uint)local_f4 & 1) != 0) {
-            __wrap__ZdlPv(local_ec);
-          }
-joined_r0x0019eee8:
-          if (((uint)local_100 & 1) != 0) {
-            __wrap__ZdlPv(local_f8);
-          }
-        }
-        break;
-      case 0x10:
-        uVar11 = *(undefined4 *)(param_1 + 0x63c);
-        uVar6 = FUN_00217498(*(undefined4 *)(param_1 + 0x660));
-        uVar12 = FUN_0021749c(*(undefined4 *)(param_1 + 0x660));
-        FUN_0039517c(uVar11,pcVar5,uVar6,uVar12);
-        break;
-      case 0x11:
-        piVar9 = (int *)FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        (**(code **)(*piVar9 + 0x54))(&local_128);
-        uVar12 = *(undefined4 *)(param_1 + 0x63c);
-        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        pcVar10 = (char *)FUN_002f20de();
-        local_f8 = (char *)__wrap__Znwj(0x10);
-        builtin_strncpy(local_f8 + 8,"anel",5);
-        uStack_fc = 0xc;
-        uStack_fa = 0;
-        uStack_f9 = 0;
-        builtin_strncpy(local_f8,"focusedP",8);
-        local_100 = &DAT_00000011;
-        local_f4 = pcVar10;
-        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_002f20ec();
-        local_e8 = (char *)__wrap__Znwj(0x10);
-        builtin_strncpy(local_e8 + 8,"anel",5);
-        local_ec = 0xc;
-        builtin_strncpy(local_e8,"primaryP",8);
-        uStack_f0 = 0x11;
-        uStack_e4 = uVar6;
-        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        FUN_002f25a0();
-        local_d4 = FUN_0025e054();
-        local_e0 = 0x14;
-        uStack_d8 = uStack_d8 & 0xffffff;
-        FUN_00208e2c(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_00230048();
-        local_c8 = (char *)__wrap__Znwj(0x10);
-        local_c8[0xd] = '\0';
-        local_cc = 0xd;
-        builtin_strncpy(local_c8,"systemTaskBar",0xd);
-        local_d0 = 0x11;
-        uStack_c4 = uVar6;
-        FUN_002ffdd8(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_001e8f1c();
-        local_b8 = (char *)__wrap__Znwj(0x10);
-        local_b8[0xe] = '\0';
-        local_bc = 0xe;
-        builtin_strncpy(local_b8,"systemKeyboard",0xe);
-        local_c0 = 0x11;
-        uStack_b4 = uVar6;
-        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_0029fa6e();
-        local_a8 = (char *)__wrap__Znwj(0x10);
-        builtin_strncpy(local_a8 + 8,"alog",5);
-        local_ac = 0xc;
-        builtin_strncpy(local_a8,"systemDi",8);
-        local_b0 = 0x11;
-        uStack_a4 = uVar6;
-        FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_001e8f20();
-        local_98 = (char *)__wrap__Znwj(0x10);
-        local_98[0xf] = '\0';
-        local_9c = 0xf;
-        builtin_strncpy(local_98,"systemAssistant",0xf);
-        local_a0 = 0x11;
-        uStack_94 = uVar6;
-        FUN_00230048(*(undefined4 *)(param_1 + 0xc0));
-        uVar6 = FUN_001e8f20();
-        local_88 = (char *)__wrap__Znwj(0x10);
-        builtin_strncpy(local_88,"systemCaption",0xe);
-        local_8c = 0xd;
-        local_90 = 0x11;
-        uStack_84 = uVar6;
-        FUN_001a3714(&local_80,&local_100,8);
-        FUN_00395210(uVar12,pcVar5,&local_80,&local_128);
-        pbVar3 = local_80;
-        pbVar1 = local_7c;
-        if (local_80 != (byte *)0x0) {
-          while (pbVar2 = pbVar1, pbVar2 != pbVar3) {
-            pbVar1 = pbVar2 + -0x10;
-            if ((*pbVar1 & 1) != 0) {
-              __wrap__ZdlPv(*(undefined4 *)(pbVar2 + -8));
-            }
-          }
-          local_7c = pbVar3;
-          __wrap__ZdlPv(local_80);
-        }
-        if ((local_90 & 1) != 0) {
-          __wrap__ZdlPv(local_88);
-        }
-        if ((local_a0 & 1) != 0) {
-          __wrap__ZdlPv(local_98);
-        }
-        if ((local_b0 & 1) != 0) {
-          __wrap__ZdlPv(local_a8);
-        }
-        if ((local_c0 & 1) != 0) {
-          __wrap__ZdlPv(local_b8);
-        }
-        if ((local_d0 & 1) != 0) {
-          __wrap__ZdlPv(local_c8);
-        }
-        if ((local_e0 & 1) != 0) {
-          __wrap__ZdlPv(uStack_d8);
-        }
-        if ((uStack_f0 & 1) != 0) {
-          __wrap__ZdlPv(local_e8);
-        }
-        if (((uint)local_100 & 1) != 0) {
-          __wrap__ZdlPv(local_f8);
-        }
-        if (local_128 != 0.0) {
-          local_124 = local_128;
-          __wrap__ZdlPv();
-        }
-        break;
-      case 0x12:
-        iVar4 = *(int *)(param_1 + 0x63c);
-        local_f8 = (char *)__wrap__Znwj(0x10);
-        builtin_strncpy(local_f8,"automation-gps",0xf);
-        uStack_fc = 0xe;
-        uStack_fa = 0;
-        uStack_f9 = 0;
-        local_100 = &DAT_00000011;
-        puVar8 = *(undefined8 **)(iVar4 + 0x30);
-        local_f4 = pcVar5;
-        if (*(undefined8 **)(iVar4 + 0x34) <= puVar8) {
-          FUN_001a4bec(iVar4 + 0x2c,&local_100);
-          goto joined_r0x0019eee8;
-        }
-        *(char **)(puVar8 + 1) = local_f8;
-        *puVar8 = 0xe00000011;
-        *(char **)((int)puVar8 + 0xc) = pcVar5;
-        *(undefined8 **)(iVar4 + 0x30) = puVar8 + 2;
-        break;
-      case 0x13:
-        FUN_00397f5c(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0x634));
-        break;
-      case 0x14:
-        FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Automation Command which should not be handled by ShellApp");
-                    /* WARNING: Subroutine does not return */
-        abort();
-      case 0x15:
-        FUN_00396d60(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,
-                     *(undefined4 *)(param_1 + 0x638));
-        break;
-      case 0x16:
-        FUN_00396dd4(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0xbc));
-      }
-      FUN_005027f0(auStack_70);
-      iVar4 = FUN_00395e08(*(undefined4 *)(param_1 + 0x63c));
-    } while (iVar4 != 0);
   }
   return;
 }

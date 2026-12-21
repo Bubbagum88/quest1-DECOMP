@@ -1,28 +1,29 @@
 // platform-runtime part 8 of 10. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   0025d318  FUN_0025d318  [none]
+//   0025d332  FUN_0025d332  [none]
+//   0025d350  FUN_0025d350  [none]
+//   0025d570  FUN_0025d570  [none]
+//   0025d590  FUN_0025d590  [none]
+//   0025d696  FUN_0025d696  [none]
+//   0025d6c0  FUN_0025d6c0  [none]
+//   0025d6da  FUN_0025d6da  [none]
 //   0025d70e  FUN_0025d70e  [none]
 //   0025d94a  FUN_0025d94a  [none]
-//   0025dbd0  _INIT_140  [symbol]
-//   0025dc24  _INIT_141  [symbol]
 //   0025dc98  FUN_0025dc98  [none]
 //   0025dd28  FUN_0025dd28  [none]
 //   0025dd8c  FUN_0025dd8c  [none]
 //   0025dda0  FUN_0025dda0  [none]
 //   0025ddc8  FUN_0025ddc8  [none]
 //   0025ddcc  FUN_0025ddcc  [none]
-//   0025ddd4  _INIT_142  [symbol]
-//   0025de18  _INIT_143  [symbol]
-//   0025de4c  _INIT_144  [symbol]
 //   0025de98  FUN_0025de98  [none]
 //   0025e054  FUN_0025e054  [none]
 //   0025e058  FUN_0025e058  [none]
 //   0025e2aa  FUN_0025e2aa  [none]
-//   0025e310  _INIT_145  [symbol]
 //   0025e684  FUN_0025e684  [none]
 //   0025e810  FUN_0025e810  [none]
 //   0025e9a0  FUN_0025e9a0  [none]
-//   0025e9c8  _INIT_146  [symbol]
 //   0025ea3c  FUN_0025ea3c  [none]
 //   0025ea82  FUN_0025ea82  [none]
 //   0025eaa4  FUN_0025eaa4  [none]
@@ -66,7 +67,6 @@
 //   0025f8a8  FUN_0025f8a8  [none]
 //   0025f8fc  FUN_0025f8fc  [none]
 //   0025f98c  FUN_0025f98c  [none]
-//   0025f9c0  _INIT_147  [symbol]
 //   0025f9dc  FUN_0025f9dc  [none]
 //   0025fa08  FUN_0025fa08  [none]
 //   0025fa30  FUN_0025fa30  [none]
@@ -95,18 +95,14 @@
 //   0026083c  FUN_0026083c  [none]
 //   0026099c  FUN_0026099c  [none]
 //   00260a80  FUN_00260a80  [none]
-//   00260b34  _INIT_148  [symbol]
 //   00260ba6  FUN_00260ba6  [none]
 //   00260bc2  FUN_00260bc2  [none]
-//   00260bf4  _INIT_0  [symbol]
-//   00260bf8  _INIT_149  [symbol]
 //   00260c14  FUN_00260c14  [none]
 //   00260c60  FUN_00260c60  [none]
 //   00260ca0  FUN_00260ca0  [none]
 //   00260d38  FUN_00260d38  [none]
 //   00260ef8  FUN_00260ef8  [none]
 //   00260f38  FUN_00260f38  [none]
-//   00260fec  _INIT_150  [symbol]
 //   00269f48  FUN_00269f48  [none]
 //   0026adc8  FUN_0026adc8  [none]
 //   0026d4c0  FUN_0026d4c0  [none]
@@ -124,7 +120,6 @@
 //   00270cc4  FUN_00270cc4  [none]
 //   00270d78  FUN_00270d78  [none]
 //   00270f54  FUN_00270f54  [none]
-//   00271248  Initialize  [symbol]
 //   00271290  FUN_00271290  [none]
 //   0027136c  FUN_0027136c  [none]
 //   00271372  FUN_00271372  [none]
@@ -190,6 +185,360 @@
 //   00275150  FUN_00275150  [none]
 //   00275226  FUN_00275226  [none]
 //   002752e4  FUN_002752e4  [none]
+
+// ==== 0025d318  FUN_0025d318  size=26
+
+int * FUN_0025d318(int *param_1)
+
+{
+  int iVar1;
+  
+  FUN_0025d332(param_1,param_1[2]);
+  iVar1 = *param_1;
+  *param_1 = 0;
+  if (iVar1 != 0) {
+    __wrap__ZdlPv();
+  }
+  return param_1;
+}
+
+
+// ==== 0025d332  FUN_0025d332  size=30
+
+void FUN_0025d332(undefined4 param_1,int *param_2)
+
+{
+  int iVar1;
+  
+  while (param_2 != (int *)0x0) {
+    iVar1 = *param_2;
+    FUN_00230758(param_2 + 4);
+    __wrap__ZdlPv(param_2);
+    param_2 = (int *)iVar1;
+  }
+  return;
+}
+
+
+// ==== 0025d350  FUN_0025d350  size=528
+
+void FUN_0025d350(undefined4 *param_1,int *param_2,int *param_3,undefined4 param_4,
+                 undefined4 *param_5)
+
+{
+  int *piVar1;
+  undefined1 uVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  float extraout_r0;
+  int *piVar6;
+  uint extraout_r1;
+  uint extraout_r1_00;
+  uint extraout_r1_01;
+  uint extraout_r1_02;
+  int iVar7;
+  int *piVar8;
+  int iVar9;
+  int iVar10;
+  uint unaff_r9;
+  uint uVar11;
+  uint in_fpscr;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  int *local_30;
+  int *piStack_2c;
+  undefined1 local_28;
+  
+  uVar3 = FUN_00233946(param_2 + 3,param_3);
+  uVar11 = param_2[1];
+  if (uVar11 != 0) {
+    uVar4 = uVar11 - (uVar11 >> 1 & 0x55555555);
+    uVar4 = (uVar4 & 0x33333333) + (uVar4 >> 2 & 0x33333333);
+    uVar4 = (uVar4 + (uVar4 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
+    if (uVar4 < 2) {
+      unaff_r9 = uVar11 - 1 & uVar3;
+    }
+    else {
+      unaff_r9 = uVar3;
+      if (uVar11 <= uVar3) {
+        FUN_0057a3fc(uVar3,uVar11);
+        unaff_r9 = extraout_r1;
+      }
+    }
+    piVar8 = *(int **)(*param_2 + unaff_r9 * 4);
+    if (piVar8 != (int *)0x0) {
+      iVar7 = *param_3;
+      iVar9 = param_3[1];
+      do {
+        piVar8 = (int *)*piVar8;
+        if (piVar8 == (int *)0x0) goto LAB_0025d41e;
+        uVar5 = piVar8[1];
+        if (uVar5 != uVar3) {
+          if (uVar4 < 2) {
+            uVar5 = uVar5 & uVar11 - 1;
+          }
+          else if (uVar11 <= uVar5) {
+            FUN_0057a3fc(uVar5,uVar11);
+            uVar5 = extraout_r1_00;
+          }
+          if (uVar5 != unaff_r9) goto LAB_0025d41e;
+        }
+      } while (piVar8[2] != iVar7 || piVar8[3] != iVar9);
+      uVar2 = 0;
+      goto LAB_0025d552;
+    }
+  }
+LAB_0025d41e:
+  local_30 = (int *)__wrap__Znwj(0x18);
+  iVar9 = param_2[3];
+  piVar8 = param_2 + 2;
+  fVar12 = (float)param_2[4];
+  iVar7 = *(int *)*param_5;
+  iVar10 = ((int *)*param_5)[1];
+  *local_30 = 0;
+  fVar13 = (float)VectorUnsignedToFloat(iVar9 + 1,(byte)(in_fpscr >> 0x16) & 3);
+  local_30[1] = uVar3;
+  local_30[2] = iVar7;
+  local_30[3] = iVar10;
+  local_30[4] = 0;
+  local_30[5] = 0;
+  local_28 = 1;
+  piStack_2c = piVar8;
+  if ((uVar11 == 0) ||
+     (fVar14 = (float)VectorUnsignedToFloat(uVar11,(byte)(in_fpscr >> 0x16) & 3),
+     (int)((uint)(fVar12 * fVar14 < fVar13) << 0x1f) < 0)) {
+    if (uVar11 < 3) {
+      uVar4 = 1;
+    }
+    else {
+      uVar4 = (uint)((uVar11 & uVar11 - 1) != 0);
+    }
+    ceilf(fVar13 / fVar12);
+    uVar4 = uVar4 | uVar11 << 1;
+    uVar11 = (uint)(0.0 < extraout_r0) * (int)extraout_r0;
+    if (uVar4 < uVar11) {
+      uVar4 = uVar11;
+    }
+    FUN_00233988(param_2,uVar4);
+    uVar11 = param_2[1];
+    if ((uVar11 & uVar11 - 1) == 0) {
+      unaff_r9 = uVar3 & uVar11 - 1;
+    }
+    else {
+      unaff_r9 = uVar3;
+      if (uVar11 <= uVar3) {
+        FUN_0057a3fc(uVar3,uVar11);
+        unaff_r9 = extraout_r1_01;
+      }
+    }
+  }
+  piVar1 = local_30;
+  piVar6 = *(int **)(*param_2 + unaff_r9 * 4);
+  if (piVar6 == (int *)0x0) {
+    *local_30 = param_2[2];
+    param_2[2] = (int)local_30;
+    *(int **)(*param_2 + unaff_r9 * 4) = piVar8;
+    if (*local_30 != 0) {
+      uVar3 = *(uint *)(*local_30 + 4);
+      if ((uVar11 & uVar11 - 1) == 0) {
+        uVar3 = uVar3 & uVar11 - 1;
+      }
+      else if (uVar11 <= uVar3) {
+        FUN_0057a3fc(uVar3,uVar11);
+        uVar3 = extraout_r1_02;
+      }
+      *(int **)(*param_2 + uVar3 * 4) = piVar1;
+    }
+  }
+  else {
+    *local_30 = *piVar6;
+    *piVar6 = (int)local_30;
+  }
+  piVar8 = local_30;
+  param_2[3] = param_2[3] + 1;
+  local_30 = (int *)0x0;
+  FUN_0025d570(&local_30,0);
+  uVar2 = 1;
+LAB_0025d552:
+  *(undefined1 *)(param_1 + 1) = uVar2;
+  *param_1 = piVar8;
+  return;
+}
+
+
+// ==== 0025d570  FUN_0025d570  size=32
+
+void FUN_0025d570(int *param_1,int param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = *param_1;
+  *param_1 = param_2;
+  if (iVar1 == 0) {
+    return;
+  }
+  if ((char)param_1[2] != '\0') {
+    FUN_00230758(iVar1 + 0x10);
+  }
+  __wrap__ZdlPv(iVar1);
+  return;
+}
+
+
+// ==== 0025d590  FUN_0025d590  size=262
+
+int * FUN_0025d590(int *param_1,byte *param_2)
+
+{
+  byte bVar1;
+  uint uVar2;
+  uint uVar3;
+  int *piVar4;
+  uint uVar5;
+  int iVar6;
+  uint extraout_r1;
+  uint extraout_r1_00;
+  uint uVar7;
+  byte *__s2;
+  uint uVar8;
+  size_t __n;
+  
+  uVar2 = FUN_00231628(param_1 + 3);
+  uVar7 = param_1[1];
+  if (uVar7 != 0) {
+    uVar3 = uVar7 - (uVar7 >> 1 & 0x55555555);
+    uVar3 = (uVar3 & 0x33333333) + (uVar3 >> 2 & 0x33333333);
+    uVar3 = (uVar3 + (uVar3 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
+    if (uVar3 < 2) {
+      uVar8 = uVar7 - 1 & uVar2;
+    }
+    else {
+      uVar8 = uVar2;
+      if (uVar7 <= uVar2) {
+        FUN_0057a3fc(uVar2,uVar7);
+        uVar8 = extraout_r1;
+      }
+    }
+    piVar4 = *(int **)(*param_1 + uVar8 * 4);
+    if ((piVar4 != (int *)0x0) && (piVar4 = (int *)*piVar4, piVar4 != (int *)0x0)) {
+      __n = *(size_t *)(param_2 + 4);
+      __s2 = *(byte **)(param_2 + 8);
+      if ((*param_2 & 1) == 0) {
+        __s2 = param_2 + 1;
+        __n = (size_t)(*param_2 >> 1);
+      }
+      do {
+        uVar5 = piVar4[1];
+        if (uVar5 == uVar2) {
+          bVar1 = *(byte *)(piVar4 + 2);
+          uVar5 = piVar4[3];
+          if ((bVar1 & 1) == 0) {
+            uVar5 = (uint)(bVar1 >> 1);
+          }
+          if (uVar5 == __n) {
+            if ((bVar1 & 1) == 0) {
+              if (__n == 0) {
+                return piVar4;
+              }
+              uVar5 = 0;
+              while (*(byte *)((int)piVar4 + uVar5 + 9) == __s2[uVar5]) {
+                uVar5 = uVar5 + 1;
+                if (bVar1 >> 1 == uVar5) {
+                  return piVar4;
+                }
+              }
+            }
+            else {
+              if (__n == 0) {
+                return piVar4;
+              }
+              iVar6 = memcmp((void *)piVar4[4],__s2,__n);
+              if (iVar6 == 0) {
+                return piVar4;
+              }
+            }
+          }
+        }
+        else {
+          if (uVar3 < 2) {
+            uVar5 = uVar5 & uVar7 - 1;
+          }
+          else if (uVar7 <= uVar5) {
+            FUN_0057a3fc(uVar5,uVar7);
+            uVar5 = extraout_r1_00;
+          }
+          if (uVar5 != uVar8) {
+            return (int *)0x0;
+          }
+        }
+        piVar4 = (int *)*piVar4;
+      } while (piVar4 != (int *)0x0);
+    }
+  }
+  return (int *)0x0;
+}
+
+
+// ==== 0025d696  FUN_0025d696  size=42
+
+bool FUN_0025d696(undefined4 param_1)
+
+{
+  int iVar1;
+  undefined1 auStack_1c [12];
+  
+  iVar1 = FUN_00233d50();
+  if (iVar1 != 0) {
+    FUN_001b55a4(auStack_1c,param_1,iVar1);
+    FUN_0025d570(auStack_1c,0);
+  }
+  return iVar1 != 0;
+}
+
+
+// ==== 0025d6c0  FUN_0025d6c0  size=26
+
+undefined4 FUN_0025d6c0(undefined4 param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_0025d590();
+  if (iVar1 != 0) {
+    FUN_0025d6da(param_1,iVar1);
+    return 1;
+  }
+  return 0;
+}
+
+
+// ==== 0025d6da  FUN_0025d6da  size=52
+
+undefined4 FUN_0025d6da(undefined4 param_1,undefined4 *param_2)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int local_1c;
+  undefined4 local_18;
+  char local_14;
+  
+  uVar2 = *param_2;
+  FUN_001b55a4(&local_1c,param_1);
+  iVar1 = local_1c;
+  local_1c = 0;
+  if (iVar1 != 0) {
+    if (local_14 != '\0') {
+      FUN_0025d2fa(local_18,iVar1 + 8);
+    }
+    __wrap__ZdlPv(iVar1);
+  }
+  return uVar2;
+}
+
 
 // ==== 0025d70e  FUN_0025d70e  size=556
 
@@ -498,39 +847,6 @@ LAB_0025dbaa:
 }
 
 
-// ==== 0025dbd0  _INIT_140  size=56
-
-void _INIT_140(void)
-
-{
-  FUN_002301e8(&DAT_0068b350,"null");
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b350,&DAT_00594938);
-  FUN_0019220e(&DAT_0068b35c,"garbageCollect");
-  DAT_0068b360 = FUN_0025bf98();
-  return;
-}
-
-
-// ==== 0025dc24  _INIT_141  size=78
-
-void _INIT_141(void)
-
-{
-  DAT_0068b369 = 0;
-  DAT_0068b365 = 0x6c6c756e;
-  DAT_0068b364 = 8;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b364,&DAT_00594938);
-  FUN_00536534(&DAT_0068b372,"assetVersion","Print serializer\'s current asset version and exit",
-               "arvr/apps/Clay/code/entity/src/serialization/serialization.cpp",&DAT_0068b370,
-               &DAT_0068b371);
-  return;
-}
-
-
 // ==== 0025dc98  FUN_0025dc98  size=100
 
 int FUN_0025dc98(void)
@@ -619,53 +935,6 @@ void FUN_0025ddcc(undefined4 *param_1)
 
 {
   *param_1 = 0;
-  return;
-}
-
-
-// ==== 0025ddd4  _INIT_142  size=52
-
-void _INIT_142(void)
-
-{
-  DAT_0068b379 = 0;
-  DAT_0068b375 = 0x6c6c756e;
-  DAT_0068b374 = 8;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b374,&DAT_00594938);
-  DAT_0068b380 = FUN_0025dc98();
-  return;
-}
-
-
-// ==== 0025de18  _INIT_143  size=38
-
-void _INIT_143(void)
-
-{
-  DAT_0068b391 = 0;
-  DAT_0068b38d = 0x6c6c756e;
-  DAT_0068b38c = 8;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b38c,&DAT_00594938);
-  return;
-}
-
-
-// ==== 0025de4c  _INIT_144  size=56
-
-void _INIT_144(void)
-
-{
-  DAT_0068b39d = 0;
-  DAT_0068b399 = 0x6c6c756e;
-  DAT_0068b398 = 8;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b398,&DAT_00594938);
-  FUN_0019220e(&DAT_0068b3a4,"TransactionStack::clear()");
   return;
 }
 
@@ -879,126 +1148,6 @@ void FUN_0025e2aa(int *param_1,int param_2,undefined4 param_3,int param_4)
 }
 
 
-// ==== 0025e310  _INIT_145  size=570
-
-void _INIT_145(void)
-
-{
-  int iVar1;
-  undefined1 auStack_e4 [12];
-  undefined4 *local_d8;
-  undefined1 auStack_d4 [12];
-  undefined4 *local_c8;
-  undefined1 auStack_c4 [12];
-  undefined4 *local_b8;
-  undefined1 auStack_b4 [12];
-  undefined4 *local_a8;
-  undefined1 auStack_a4 [12];
-  undefined4 *local_98;
-  undefined1 auStack_94 [12];
-  undefined4 *local_88;
-  undefined1 auStack_84 [12];
-  undefined4 *local_78;
-  undefined1 auStack_74 [12];
-  undefined4 *local_68;
-  undefined1 auStack_64 [12];
-  undefined4 *local_58;
-  undefined1 auStack_54 [12];
-  undefined4 *local_48;
-  undefined1 auStack_44 [12];
-  undefined4 *local_38;
-  byte local_34 [8];
-  undefined4 *local_2c [2];
-  
-  DAT_0068b3a8 = &DAT_00583df0;
-  DAT_0068b3c8 = 0x40c90fdb;
-  DAT_0068b3b4 = &DAT_00583e00;
-  DAT_0068b3b8 = 0x3f800000;
-  DAT_0068b3c0 = 0x3f800000;
-  DAT_0068b3d0 = 0x3fc90fdb3f800000;
-  DAT_0068b3d8 = 0x3f800000;
-  DAT_0068b3e0 = 0x40c90fdb;
-  DAT_0068b3cc = &DAT_00583e00;
-  DAT_0068b3f8 = 0x3f800000;
-  DAT_0068b3e4 = &DAT_00583e00;
-  DAT_0068b3e8 = 0x3f800000;
-  DAT_0068b3f0 = 0x40490fdb;
-  DAT_0068b410 = 0x3f800000;
-  DAT_0068b3fc = &DAT_00583e00;
-  DAT_0068b42c = &DAT_00583e00;
-  DAT_0068b414 = &DAT_00583e00;
-  DAT_0068b400 = 0xbfc90fdb3f000000;
-  DAT_0068b408 = 0x3f00000040490fdb;
-  DAT_0068b418 = 0xbfc90fdb3f800000;
-  DAT_0068b420 = 0x3f8000003fc90fdb;
-  DAT_0068b440 = 0x3f800000;
-  DAT_0068b428 = 0x3f800000;
-  DAT_0068b430 = 0x40c90fdb3f800000;
-  DAT_0068b438 = 0x3f490fdb;
-  DAT_0068b460 = 0xbf80000040000000;
-  DAT_0068b468 = 0xbf8000003f800000;
-  DAT_0068b3ac = 0x3f800000;
-  DAT_0068b3b0 = 0x3f800000;
-  DAT_0068b448 = 0x40000000;
-  DAT_0068b444 = &DAT_00583e10;
-  DAT_0068b45c = &DAT_00583e10;
-  DAT_0068b474 = &PTR_LAB_0025df6c_1_00583e20;
-  DAT_0068b478 = 0;
-  DAT_0068b47c = 0;
-  DAT_0068b480 = 0x3f800000;
-  DAT_0068b484 = 0x3f800000;
-  DAT_0068b470 = 0x3f800000;
-  DAT_0068b488 = &PTR_LAB_0025df6c_1_00583e20;
-  DAT_0068b48c = 1;
-  DAT_0068b490 = 0;
-  DAT_0068b494 = 0x3f800000;
-  DAT_0068b498 = 0x3f800000;
-  DAT_0068b454 = 0;
-  DAT_0068b458 = 0;
-  DAT_0068b49c = &PTR_LAB_0025df6c_1_00583e20;
-  DAT_0068b4a0 = 2;
-  DAT_0068b4a4 = 0;
-  DAT_0068b4a8 = 0x3f800000;
-  DAT_0068b4ac = 0x3f800000;
-  DAT_0068b44c = 0x3f800000;
-  DAT_0068b450 = 0x3f800000;
-  FUN_002301e8(auStack_e4,"linear");
-  local_d8 = &DAT_0068b3a8;
-  FUN_002301e8(auStack_d4,"sine");
-  local_c8 = &DAT_0068b3b4;
-  FUN_002301e8(auStack_c4,"cosine");
-  local_b8 = &DAT_0068b3cc;
-  FUN_002301e8(auStack_b4,"smooth");
-  local_a8 = &DAT_0068b3fc;
-  FUN_002301e8(auStack_a4,"bell_curve");
-  local_98 = &DAT_0068b3e4;
-  FUN_002301e8(auStack_94,"sine_decel");
-  local_88 = &DAT_0068b42c;
-  FUN_002301e8(auStack_84,"sine_accel");
-  local_78 = &DAT_0068b414;
-  FUN_002301e8(auStack_74,"accel");
-  local_68 = &DAT_0068b444;
-  FUN_002301e8(auStack_64,"decel");
-  local_58 = &DAT_0068b45c;
-  FUN_002301e8(auStack_54,"square");
-  local_48 = &DAT_0068b474;
-  FUN_002301e8(auStack_44,"triangle");
-  local_38 = &DAT_0068b488;
-  FUN_002301e8(local_34,"sawtooth");
-  local_2c[1] = &DAT_0068b49c;
-  FUN_0025de98(&DAT_0068b4b0,auStack_e4,0xc);
-  iVar1 = 0;
-  do {
-    if ((local_34[iVar1] & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)((int)local_2c + iVar1));
-    }
-    iVar1 = iVar1 + -0x10;
-  } while (iVar1 != -0xc0);
-  __cxa_atexit(&LAB_0025176c_1,&DAT_0068b4b0,&DAT_00594938);
-  return;
-}
-
-
 // ==== 0025e684  FUN_0025e684  size=390
 
 undefined4 FUN_0025e684(float *param_1,float *param_2,int param_3,float *param_4)
@@ -1129,39 +1278,6 @@ void FUN_0025e9a0(uint *param_1)
   std::__ndk1::chrono::steady_clock::now();
   *param_1 = local_10 ^ 0xdeece66d;
   param_1[1] = local_c ^ 5;
-  return;
-}
-
-
-// ==== 0025e9c8  _INIT_146  size=90
-
-void _INIT_146(void)
-
-{
-  DAT_0068b4d8 = 0;
-  DAT_0068b4dc = 0;
-  DAT_0068b4e0 = 0;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b4d8,&DAT_00594938);
-  DAT_0068b4e8 = 0;
-  DAT_0068b4ec = 0;
-  DAT_0068b4f0 = 0;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b4e8,&DAT_00594938);
-  DAT_0068b4f8 = 0;
-  DAT_0068b4fc = 0;
-  DAT_0068b500 = 0;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b4f8,&DAT_00594938);
-  DAT_0068b508 = 0;
-  DAT_0068b50c = 0;
-  DAT_0068b510 = 0;
-  __cxa_atexit(std::__ndk1::
-               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-               ~basic_string,&DAT_0068b508,&DAT_00594938);
   return;
 }
 
@@ -2382,16 +2498,6 @@ int FUN_0025f98c(int param_1,int param_2)
 }
 
 
-// ==== 0025f9c0  _INIT_147  size=16
-
-void _INIT_147(void)
-
-{
-  __cxa_atexit(&LAB_0025a012_1,0x68b528,&DAT_00594938);
-  return;
-}
-
-
 // ==== 0025f9dc  FUN_0025f9dc  size=40
 
 void FUN_0025f9dc(undefined4 param_1)
@@ -3593,20 +3699,6 @@ void FUN_00260a80(int *param_1,undefined4 *param_2)
 }
 
 
-// ==== 00260b34  _INIT_148  size=70
-
-void _INIT_148(void)
-
-{
-  FUN_0019220e(&DAT_0068b52c,"wstringPathConvert");
-  FUN_00263626(&DAT_0068b530);
-  __cxa_atexit(0x263651,&DAT_0068b530,&DAT_00594938);
-  FUN_0057a3f4(&DAT_0068b538,0xcc);
-  __cxa_atexit(0x25fa49,&DAT_0068b538,&DAT_00594938);
-  return;
-}
-
-
 // ==== 00260ba6  FUN_00260ba6  size=28
 
 void FUN_00260ba6(undefined4 *param_1)
@@ -3646,25 +3738,6 @@ void FUN_00260bc2(int *param_1,int param_2)
     __wrap__ZdlPv(iVar1);
     return;
   }
-  return;
-}
-
-
-// ==== 00260bf4  _INIT_0  size=2
-
-void _INIT_0(void)
-
-{
-  return;
-}
-
-
-// ==== 00260bf8  _INIT_149  size=16
-
-void _INIT_149(void)
-
-{
-  __cxa_atexit(&UNK_00260b99,0x68b674,&DAT_00594938);
   return;
 }
 
@@ -3911,18 +3984,6 @@ int * FUN_00260f38(int *param_1,uint param_2)
   param_1[0xd] = param_2 | 0x10;
   param_1[1] = (int)abort;
   return param_1;
-}
-
-
-// ==== 00260fec  _INIT_150  size=40
-
-void _INIT_150(void)
-
-{
-  DAT_0068b678 = (undefined4 *)__wrap__Znwj(4);
-  *DAT_0068b678 = &PTR_FUN_0019220e_1_00584084;
-  __cxa_atexit(&LAB_0025a012_1,&DAT_0068b678,&DAT_00594938);
-  return;
 }
 
 
@@ -4865,27 +4926,6 @@ joined_r0x00271120:
     __wrap__ZdaPv();
   }
   FUN_001a3c78(param_1);
-  return;
-}
-
-
-// ==== 00271248  Initialize  size=60
-
-/* VrPlatformHelper::Initialize(AppJava_ const&) */
-
-void __thiscall VrPlatformHelper::Initialize(VrPlatformHelper *this,AppJava_ *param_1)
-
-{
-  int iVar1;
-  char *pcVar2;
-  
-  iVar1 = FUN_00271290(this,*(undefined4 *)param_1,*(undefined4 *)(param_1 + 4),
-                       *(undefined4 *)(param_1 + 8),0,0x40240000);
-  pcVar2 = "runtimeSDKClient.InitClient SUCCESS";
-  if (iVar1 == 0) {
-    pcVar2 = "runtimeSDKClient.InitClient FAILED";
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Core/VrPlatformHelper.cpp",pcVar2);
   return;
 }
 

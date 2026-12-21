@@ -67,7 +67,6 @@
 //   00217664  FUN_00217664  [none]
 //   002178b0  FUN_002178b0  [none]
 //   00217966  FUN_00217966  [none]
-//   00278b78  CreateSession  [symbol]
 //   002884ec  FUN_002884ec  [none]
 //   0028858c  FUN_0028858c  [none]
 //   0028860c  FUN_0028860c  [none]
@@ -102,6 +101,7 @@
 //   0028ae40  FUN_0028ae40  [none]
 //   0028b36c  FUN_0028b36c  [none]
 //   0028b5c8  FUN_0028b5c8  [none]
+//   0028ba28  FUN_0028ba28  [none]
 
 // ==== 002e5af4  FUN_002e5af4  size=822
 
@@ -4354,60 +4354,6 @@ undefined4 FUN_00217966(int param_1)
 }
 
 
-// ==== 00278b78  CreateSession  size=128
-
-/* MrServiceClientOpenXr::CreateSession(unsigned long long, AppJava_ const&) */
-
-void MrServiceClientOpenXr::CreateSession(ulonglong param_1,AppJava_ *param_2)
-
-{
-  int iVar1;
-  int iVar2;
-  char *pcVar3;
-  undefined4 *puVar4;
-  undefined4 *in_stack_00000000;
-  undefined4 local_40;
-  undefined4 local_3c;
-  undefined4 local_38;
-  undefined4 uStack_34;
-  undefined4 local_30;
-  AppJava_ *local_28;
-  undefined4 local_20;
-  undefined1 *puStack_1c;
-  undefined4 local_18;
-  undefined4 uStack_14;
-  
-  iVar1 = (int)param_1;
-  puStack_1c = (undefined1 *)&local_40;
-  local_20 = 1;
-  puVar4 = (undefined4 *)(iVar1 + 8);
-  local_18 = 1;
-  uStack_14 = 1;
-  local_3c = 0;
-  local_38 = *in_stack_00000000;
-  uStack_34 = in_stack_00000000[1];
-  local_30 = in_stack_00000000[2];
-  local_40 = 0x3d094;
-  local_28 = param_2;
-  iVar2 = FUN_0027accc(&local_20,puVar4);
-  if (iVar2 < 0) {
-    pcVar3 = "MrSessionCreate failed: 0n%d";
-  }
-  else {
-    puVar4 = (undefined4 *)(iVar1 + 0x10);
-    iVar2 = FUN_0027adf8(*(undefined4 *)(iVar1 + 8),*(undefined4 *)(iVar1 + 0xc),0,puVar4);
-    if (-1 < iVar2) {
-      return;
-    }
-    pcVar3 = "Failed to create MrPassthroughFeature (%d)";
-  }
-  FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/Core/MrServiceClientOpenXr.cpp",pcVar3,iVar2);
-  *puVar4 = 0;
-  puVar4[1] = 0;
-  return;
-}
-
-
 // ==== 002884ec  FUN_002884ec  size=144
 
 int FUN_002884ec(undefined4 param_1,uint *param_2)
@@ -7055,6 +7001,133 @@ LAB_0028b8a4:
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail(local_28);
+}
+
+
+// ==== 0028ba28  FUN_0028ba28  size=456
+
+undefined4
+FUN_0028ba28(undefined4 param_1,undefined4 param_2,ushort param_3,char param_4,uint param_5,
+            undefined4 param_6,int param_7)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  int iVar4;
+  char cVar5;
+  undefined4 *puVar6;
+  undefined4 *puVar7;
+  undefined4 *puVar8;
+  ushort local_26;
+  undefined4 local_24;
+  undefined4 local_20;
+  
+  local_26 = param_3;
+  local_24 = param_2;
+  piVar1 = (int *)FUN_0034dfe0();
+  if (piVar1 == (int *)0x0) {
+    __android_log_print(5,"REFLECT [RUNTIMEIPC]",
+                        "FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(427): \"CallServerRPC: Unknown request type info\""
+                       );
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  iVar2 = FUN_001a3f2c(param_7,*(undefined4 *)(param_7 + 0x2c),&local_26,2,1,
+                       *(char *)(param_7 + 4) == '\0');
+  iVar4 = *(int *)(param_7 + 0x2c);
+  if (iVar2 != 0) {
+    iVar4 = iVar4 + 2;
+    *(int *)(param_7 + 0x2c) = iVar4;
+  }
+  iVar4 = FUN_001a3f2c(param_7,iVar4,&local_24,4,1,*(char *)(param_7 + 4) == '\0');
+  if (iVar4 != 0) {
+    *(int *)(param_7 + 0x2c) = *(int *)(param_7 + 0x2c) + 4;
+  }
+  if (local_26 < 2) {
+    iVar4 = FUN_001a3f2c(param_7,*(undefined4 *)(param_7 + 0x2c),piVar1 + 3,4,1,
+                         *(char *)(param_7 + 4) == '\0');
+    if (iVar4 == 0) goto LAB_0028bb04;
+    iVar4 = *(int *)(param_7 + 0x2c) + 4;
+  }
+  else {
+    local_20 = CONCAT31(local_20._1_3_,param_4);
+    if (param_5 != 0) {
+      cVar5 = '\x04';
+      if ((param_5 & 0xfffffffe) == 2) {
+        cVar5 = '\f';
+      }
+      local_20 = CONCAT31(local_20._1_3_,cVar5 + param_4);
+      if (param_5 == 3) {
+        local_20 = CONCAT31(local_20._1_3_,cVar5 + param_4 + '\x10');
+      }
+    }
+    iVar4 = FUN_001a3f2c(param_7,*(undefined4 *)(param_7 + 0x2c),&local_20,1,1,
+                         *(char *)(param_7 + 4) == '\0');
+    if (iVar4 == 0) goto LAB_0028bb04;
+    iVar4 = *(int *)(param_7 + 0x2c) + 1;
+  }
+  *(int *)(param_7 + 0x2c) = iVar4;
+LAB_0028bb04:
+  (**(code **)(*piVar1 + 0x14))(piVar1,param_6,param_7);
+  puVar7 = *(undefined4 **)(param_7 + 8);
+  puVar8 = *(undefined4 **)(param_7 + 0xc);
+  if (puVar7 != puVar8) {
+    do {
+      if (*(int *)puVar7[2] == -1) {
+        local_20 = 0;
+        uVar3 = puVar7[1];
+        puVar6 = &local_20;
+      }
+      else {
+        uVar3 = FUN_0047d6f0(param_1,0);
+        *puVar7 = uVar3;
+        uVar3 = puVar7[1];
+        puVar6 = puVar7;
+      }
+      FUN_001a3f2c(param_7,uVar3,puVar6,4,0,0);
+      puVar7 = puVar7 + 3;
+    } while (puVar8 != puVar7);
+  }
+  puVar7 = *(undefined4 **)(param_7 + 0x14);
+  puVar8 = *(undefined4 **)(param_7 + 0x18);
+  if (puVar7 != puVar8) {
+    do {
+      if (*(int *)puVar7[2] == 0) {
+        local_20 = 0;
+        uVar3 = puVar7[1];
+        puVar6 = &local_20;
+      }
+      else {
+        uVar3 = FUN_0047d8b4(param_1,0);
+        *puVar7 = uVar3;
+        uVar3 = puVar7[1];
+        puVar6 = puVar7;
+      }
+      FUN_001a3f2c(param_7,uVar3,puVar6,4,0,0);
+      puVar7 = puVar7 + 3;
+    } while (puVar8 != puVar7);
+  }
+  puVar7 = *(undefined4 **)(param_7 + 0x20);
+  puVar8 = *(undefined4 **)(param_7 + 0x24);
+  if (puVar7 != puVar8) {
+    do {
+      if (*(int *)puVar7[2] == 0) {
+        local_20 = 0;
+        uVar3 = puVar7[1];
+        puVar6 = &local_20;
+      }
+      else {
+        uVar3 = FUN_0047da78(param_1,0);
+        *puVar7 = uVar3;
+        uVar3 = puVar7[1];
+        puVar6 = puVar7;
+      }
+      FUN_001a3f2c(param_7,uVar3,puVar6,4,0,0);
+      puVar7 = puVar7 + 3;
+    } while (puVar8 != puVar7);
+  }
+  return 1;
 }
 
 

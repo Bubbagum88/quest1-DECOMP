@@ -9,10 +9,12 @@ nothing is rewritten. Each function goes to a category from its own evidence
 else from the category on both sides of it by address, else `unsorted`.
 Output: <lib dir>/by-category/<category>/<category>-NN.c and by-category/INDEX.md.
 Within a category, functions are grouped by class/file, then by address.
-Category rules are the RULES list below; edit it and rerun.
+Category rules: RULESETS[<lib dir name>] (libguardian) or RULES (libshell); if the
+library has module-labels.tsv, its module column decides (libtrackingengines).
 """
 import re, sys, os, csv, glob, collections, shutil
 
+RULESETS = {}
 RULES = [  # (category, regex on the lower-cased area key); first match wins
     ('guardian', r'guardian|^mr$|mrservice|mrintrusion|submitframe'),
     ('keyboard', r'keyboard'),
@@ -27,9 +29,19 @@ RULES = [  # (category, regex on the lower-cased area key); first match wins
     ('preferences-telemetry-automation', r'preferences|telemetry|automation|config|userid|useridentity|deviceproperties|displaymetrics'),
     ('platform-runtime', r'platform|openxr|android|thread|rssdk|ptk|apk|path|string|stl|vrshellmonitor|oculuslink|oculusbody|dispatch|packageinfo|threadrundown|macros|std|unordered|reflect|unique_lock|glue'),
 ]
-def categorize(key):
+RULESETS['libguardian'] = [
+    ('cxx-runtime-and-libs', r'^_|^~?(basic|fmt|std)|operator|^do_|getloc|strerror|typeinfo|locale|stream|time_|money|num_|^ios|invoke|abi|vector|allocator|hash|shared_ptr|unique_ptr|function'),
+    ('mr-service-anchors', r'^~?mr|anchor|plane|composition|freespace|passthroughlayer|mrservice'),
+    ('room-capture-scene', r'roomcapture|scenerecovery|scenevisualizer|roombox|furnish'),
+    ('surfaces-and-map-data', r'surface|mapdata|mapmgr|spatialanchor|anchor|polygon|ring2d|hazard|transformtree|boundarytransform|mrsurface'),
+    ('setup-flow-and-states', r'setup|statemachine|quickboot|controllerrequired|standalone|tracking|verify|upsell|forceshow|glanceable|trendingtodark|playareastate|spserror|notfound|earlypassthrough|guardianinit|headsetstate|guardiantrigger|hmdtelemetry|debugerror|guardiannotfound'),
+    ('rendering-gl', r'render|gl|shader|swapchain|floor|wall|mesh|framebuffer|texture|draw|debugdraw|debugtext|sceneSurfaceRenderer|playspacescan|boundaryrenderer|swapchain'),
+    ('passthrough-input-audio', r'passthrough|input|audio|collision|proximity|intrusion'),
+    ('ipc-sdk-telemetry-prefs', r'ipc|rpc|sdk|server|glue|telemetry|prefs|preference|settings|config|runtime|serialize|type|breadcrumb|adb|storage|lifecycle|system|jni'),
+]
+def categorize(key, rules=None):
     k = key.lower()
-    for cat, rx in RULES:
+    for cat, rx in (rules or RULES):
         if re.search(rx, k): return cat
     return None
 
@@ -44,14 +56,23 @@ def blocks(d):
         if cur: yield cur, ''.join(buf)
 
 def main(d, max_kb):
+    lib = os.path.basename(d.rstrip('/'))
+    rules = RULESETS.get(lib)
+    modules = {}
+    mp = os.path.join(d, 'module-labels.tsv')
+    if os.path.exists(mp):
+        for r in csv.DictReader(open(mp), delimiter='\t'):
+            if r['module']: modules[r['address']] = r['module']
     cap = max_kb * 1024
     info = {}
     for r in csv.DictReader(open(os.path.join(d, 'names.tsv')), delimiter='\t'):
         sug, basis = r['suggested_name'], r['basis']
         key = None
-        if basis in ('source', 'neighbor'): key = sug.split('__')[0]
+        if basis == 'symbol': key = sug
+        elif basis in ('source', 'neighbor'): key = sug.split('__')[0]
         elif basis in ('tag', 'checklist'): key = sug.split('::')[0]
-        info[r['address']] = dict(name=sug, basis=basis, key=key, cat=categorize(key) if key else None)
+        mod = modules.get(r['address'])
+        info[r['address']] = dict(name=sug, basis=basis, key=mod or key, cat=('module-' + mod) if mod else (categorize(key, rules) if key else None))
     order = sorted(info, key=lambda a: int(a, 16))
     # neighbours: a function with no evidence takes the category both sides agree on
     cats = [info[a]['cat'] for a in order]

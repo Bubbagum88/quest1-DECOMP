@@ -9,22 +9,22 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 | [dock-taskbar-menus](#dock-taskbar-menus) | 2 | 139 | 0.3 MB |
 | [environment-home](#environment-home) | 1 | 53 | 0.2 MB |
 | [guardian](#guardian) | 3 | 242 | 0.6 MB |
-| [input-and-interaction](#input-and-interaction) | 14 | 1090 | 2.8 MB |
-| [keyboard](#keyboard) | 1 | 51 | 0.2 MB |
-| [launch-dialogs-flows](#launch-dialogs-flows) | 5 | 230 | 0.9 MB |
-| [panels](#panels) | 4 | 487 | 0.8 MB |
-| [platform-runtime](#platform-runtime) | 10 | 1355 | 2.0 MB |
+| [input-and-interaction](#input-and-interaction) | 15 | 1097 | 2.8 MB |
+| [keyboard](#keyboard) | 1 | 54 | 0.2 MB |
+| [launch-dialogs-flows](#launch-dialogs-flows) | 6 | 261 | 1.0 MB |
+| [panels](#panels) | 4 | 437 | 0.7 MB |
+| [platform-runtime](#platform-runtime) | 10 | 1359 | 2.0 MB |
 | [preferences-telemetry-automation](#preferences-telemetry-automation) | 3 | 448 | 0.5 MB |
 | [rendering-gl](#rendering-gl) | 9 | 590 | 1.7 MB |
-| [unsorted](#unsorted) | 96 | 5649 | 18.6 MB |
+| [unsorted](#unsorted) | 96 | 5654 | 18.6 MB |
 
 ## audio-video
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [audio-video-01.c](audio-video/audio-video-01.c) | 172 KB | 37 | ShellVideoContext, ShakaCore, AudioMixer, AudioSystem, Adpcm |
+| [audio-video-01.c](audio-video/audio-video-01.c) | 174 KB | 38 | ShellVideoContext, ShakaCore, AudioMixer, AudioSystem, Adpcm |
 | [audio-video-02.c](audio-video/audio-video-02.c) | 202 KB | 60 | SoundCache, (no label), ShellVideoRenderer, ShellVideoPlayer, ShellVideoContext |
-| [audio-video-03.c](audio-video/audio-video-03.c) | 182 KB | 92 | (no label) |
+| [audio-video-03.c](audio-video/audio-video-03.c) | 180 KB | 91 | (no label) |
 
 ## desktop-windows
 
@@ -37,8 +37,8 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [dock-taskbar-menus-01.c](dock-taskbar-menus/dock-taskbar-menus-01.c) | 206 KB | 108 | QuickActionsMenuLayoutV2, SystemTaskBar, SystemWidgets, SystemAssistant, (no label) |
-| [dock-taskbar-menus-02.c](dock-taskbar-menus/dock-taskbar-menus-02.c) | 81 KB | 31 | (no label) |
+| [dock-taskbar-menus-01.c](dock-taskbar-menus/dock-taskbar-menus-01.c) | 203 KB | 104 | QuickActionsMenuLayoutV2, SystemTaskBar, SystemWidgets, SystemAssistant, TaskBarSpacePanelController |
+| [dock-taskbar-menus-02.c](dock-taskbar-menus/dock-taskbar-menus-02.c) | 83 KB | 35 | (no label) |
 
 ## environment-home
 
@@ -50,9 +50,9 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [guardian-01.c](guardian/guardian-01.c) | 197 KB | 68 | GuardianController, GuardianEnvironment, GuardianDialogInfo |
-| [guardian-02.c](guardian/guardian-02.c) | 202 KB | 101 | (no label), mr, GuardianSdkClient, OverlayGuardianFlow, PtodGuardianFlow |
-| [guardian-03.c](guardian/guardian-03.c) | 172 KB | 73 | (no label) |
+| [guardian-01.c](guardian/guardian-01.c) | 199 KB | 69 | GuardianController, GuardianEnvironment, CreateSession, GuardianDialogInfo |
+| [guardian-02.c](guardian/guardian-02.c) | 205 KB | 101 | (no label), mr, GuardianSdkClient, OverlayGuardianFlow, PtodGuardianFlow |
+| [guardian-03.c](guardian/guardian-03.c) | 168 KB | 72 | (no label) |
 
 ## input-and-interaction
 
@@ -63,55 +63,57 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 | [input-and-interaction-03.c](input-and-interaction/input-and-interaction-03.c) | 203 KB | 50 | FlowController, DragDropController, ExternalDragController, EnvironmentCommandHandler, ExternalDragDropTargetAggregator |
 | [input-and-interaction-04.c](input-and-interaction/input-and-interaction-04.c) | 202 KB | 49 | InputManager, HandleUI, ISDKDragDropController, HandFadeCoordinator, HandGrabRayPreprocessor |
 | [input-and-interaction-05.c](input-and-interaction/input-and-interaction-05.c) | 200 KB | 48 | InputOpenXr, InputManager |
-| [input-and-interaction-06.c](input-and-interaction/input-and-interaction-06.c) | 189 KB | 52 | InteractorFactory, InputOpenXr, IsdkSurfacePatch, InputSystem, InputUXController |
+| [input-and-interaction-06.c](input-and-interaction/input-and-interaction-06.c) | 192 KB | 56 | InteractorFactory, InputOpenXr, IsdkSurfacePatch, InputSystem, InputUXController |
 | [input-and-interaction-07.c](input-and-interaction/input-and-interaction-07.c) | 189 KB | 50 | LaunchController, LegacyInteractionRouter |
-| [input-and-interaction-08.c](input-and-interaction/input-and-interaction-08.c) | 202 KB | 75 | ShellEnvController, PersistenceController, PassthroughHandPresence, OverlayFlowController, NUXController |
-| [input-and-interaction-09.c](input-and-interaction/input-and-interaction-09.c) | 203 KB | 73 | ShellEnvController, ShellEnvHomeController |
-| [input-and-interaction-10.c](input-and-interaction/input-and-interaction-10.c) | 203 KB | 67 | TrackedController, ShellEnvHomeController, SystemUXController, TheaterScreenController, SystemUXControllerHelper |
-| [input-and-interaction-11.c](input-and-interaction/input-and-interaction-11.c) | 203 KB | 112 | (no label) |
-| [input-and-interaction-12.c](input-and-interaction/input-and-interaction-12.c) | 202 KB | 78 | (no label) |
-| [input-and-interaction-13.c](input-and-interaction/input-and-interaction-13.c) | 201 KB | 184 | (no label) |
-| [input-and-interaction-14.c](input-and-interaction/input-and-interaction-14.c) | 141 KB | 100 | (no label) |
+| [input-and-interaction-08.c](input-and-interaction/input-and-interaction-08.c) | 197 KB | 75 | ShellEnvController, PersistenceController, PassthroughHandPresence, OverlayFlowController, NUXController |
+| [input-and-interaction-09.c](input-and-interaction/input-and-interaction-09.c) | 202 KB | 71 | ShellEnvController, ShellEnvHomeController |
+| [input-and-interaction-10.c](input-and-interaction/input-and-interaction-10.c) | 168 KB | 63 | ShellEnvHomeController, TrackedController, SystemUXController, TheaterScreenController, SystemUXControllerHelper |
+| [input-and-interaction-11.c](input-and-interaction/input-and-interaction-11.c) | 194 KB | 134 | (no label), TrackedHandPointer, TrackedController, _INIT_18, _INIT_23 |
+| [input-and-interaction-12.c](input-and-interaction/input-and-interaction-12.c) | 183 KB | 73 | (no label) |
+| [input-and-interaction-13.c](input-and-interaction/input-and-interaction-13.c) | 203 KB | 119 | (no label) |
+| [input-and-interaction-14.c](input-and-interaction/input-and-interaction-14.c) | 203 KB | 148 | (no label) |
+| [input-and-interaction-15.c](input-and-interaction/input-and-interaction-15.c) | 13 KB | 9 | (no label) |
 
 ## keyboard
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [keyboard-01.c](keyboard/keyboard-01.c) | 174 KB | 51 | SystemKeyboard, (no label), SystemKeyboardHelpers, OverlayKeyboardFlow, TrackedKeyboardDeviceManager |
+| [keyboard-01.c](keyboard/keyboard-01.c) | 184 KB | 54 | SystemKeyboard, (no label), SystemKeyboardHelpers, OverlayKeyboardFlow, TrackedKeyboardDeviceManager |
 
 ## launch-dialogs-flows
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [launch-dialogs-flows-01.c](launch-dialogs-flows/launch-dialogs-flows-01.c) | 178 KB | 70 | ShellApp, BootConfig, ContinuingEducation, DialogType, FirstTimeNUX |
-| [launch-dialogs-flows-02.c](launch-dialogs-flows/launch-dialogs-flows-02.c) | 166 KB | 23 | ShellApp, ShellFrameHelpers, ShellConfig, ShellFrameAnalytics, ShellEnvHomeLoadingFlow |
-| [launch-dialogs-flows-03.c](launch-dialogs-flows/launch-dialogs-flows-03.c) | 195 KB | 25 | ShellOverlayApp, ShellMain, ShellLaunchParameters |
-| [launch-dialogs-flows-04.c](launch-dialogs-flows/launch-dialogs-flows-04.c) | 177 KB | 23 | ShellOverlayApp, ShellOverlayMain, UriUtils, ShellState, ShellTransitionState |
-| [launch-dialogs-flows-05.c](launch-dialogs-flows/launch-dialogs-flows-05.c) | 198 KB | 89 | (no label) |
+| [launch-dialogs-flows-01.c](launch-dialogs-flows/launch-dialogs-flows-01.c) | 166 KB | 69 | BootConfig, ContinuingEducation, DialogType, ShellApp, FirstTimeNUX |
+| [launch-dialogs-flows-02.c](launch-dialogs-flows/launch-dialogs-flows-02.c) | 198 KB | 29 | ShellApp |
+| [launch-dialogs-flows-03.c](launch-dialogs-flows/launch-dialogs-flows-03.c) | 160 KB | 27 | ShellApp, ShellFrameHelpers, ShellMain, ShellConfig, ShellFrameAnalytics |
+| [launch-dialogs-flows-04.c](launch-dialogs-flows/launch-dialogs-flows-04.c) | 201 KB | 31 | ShellOverlayApp |
+| [launch-dialogs-flows-05.c](launch-dialogs-flows/launch-dialogs-flows-05.c) | 200 KB | 44 | (no label), ShellOverlayMain, ShellOverlayApp, UriUtils, ShellState |
+| [launch-dialogs-flows-06.c](launch-dialogs-flows/launch-dialogs-flows-06.c) | 57 KB | 61 | (no label) |
 
 ## panels
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [panels-01.c](panels/panels-01.c) | 203 KB | 125 | PanelAppHost, AppActivationRecord, LegacyBrowserRecovery, PanelAppAnalytics, ComponentContainer |
-| [panels-02.c](panels/panels-02.c) | 208 KB | 159 | PanelAppLaunchInfo, PanelAppHost, PanelRenderLayer, PanelAppsManager, PanelAppResizable |
-| [panels-03.c](panels/panels-03.c) | 205 KB | 145 | PanelRenderLayer, (no label), PanelUtil_JNI, UIOnPanelView, UIQuadOnPanelView |
-| [panels-04.c](panels/panels-04.c) | 123 KB | 58 | (no label) |
+| [panels-01.c](panels/panels-01.c) | 205 KB | 103 | PanelAppHost, AppActivationRecord, LegacyBrowserRecovery, PanelAppAnalytics, ComponentContainer |
+| [panels-02.c](panels/panels-02.c) | 209 KB | 169 | PanelAppHost, PanelAppLaunchInfo, PanelAppsManager, PanelAppResizable, PanelPresentation |
+| [panels-03.c](panels/panels-03.c) | 199 KB | 145 | PanelRenderLayer, (no label), PanelUtil_JNI, UIOnPanelView, UIQuadOnPanelView |
+| [panels-04.c](panels/panels-04.c) | 33 KB | 20 | (no label) |
 
 ## platform-runtime
 
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
-| [platform-runtime-01.c](platform-runtime/platform-runtime-01.c) | 193 KB | 104 | HostPlatform, AndroidDriver, VrPlatformOpenXr, ApkLoader, OpenXrActionStateHelpers |
-| [platform-runtime-02.c](platform-runtime/platform-runtime-02.c) | 200 KB | 104 | std, VrShellMonitor, VrPlatformOpenXr, reflect, rssdk |
-| [platform-runtime-03.c](platform-runtime/platform-runtime-03.c) | 200 KB | 36 | unordered_map, std, unique_lock |
-| [platform-runtime-04.c](platform-runtime/platform-runtime-04.c) | 205 KB | 141 | (no label), unordered_map |
-| [platform-runtime-05.c](platform-runtime/platform-runtime-05.c) | 206 KB | 213 | (no label) |
-| [platform-runtime-06.c](platform-runtime/platform-runtime-06.c) | 205 KB | 171 | (no label) |
-| [platform-runtime-07.c](platform-runtime/platform-runtime-07.c) | 207 KB | 214 | (no label) |
-| [platform-runtime-08.c](platform-runtime/platform-runtime-08.c) | 206 KB | 189 | (no label) |
-| [platform-runtime-09.c](platform-runtime/platform-runtime-09.c) | 203 KB | 129 | (no label) |
-| [platform-runtime-10.c](platform-runtime/platform-runtime-10.c) | 93 KB | 54 | (no label) |
+| [platform-runtime-01.c](platform-runtime/platform-runtime-01.c) | 204 KB | 110 | HostPlatform, AndroidDriver, VrPlatformOpenXr, ApkLoader, OpenXrActionStateHelpers |
+| [platform-runtime-02.c](platform-runtime/platform-runtime-02.c) | 205 KB | 126 | std, VrShellMonitor, VrPlatformOpenXr, reflect, rssdk |
+| [platform-runtime-03.c](platform-runtime/platform-runtime-03.c) | 198 KB | 41 | unordered_map, std, unique_lock |
+| [platform-runtime-04.c](platform-runtime/platform-runtime-04.c) | 203 KB | 112 | (no label), unordered_map |
+| [platform-runtime-05.c](platform-runtime/platform-runtime-05.c) | 207 KB | 237 | (no label) |
+| [platform-runtime-06.c](platform-runtime/platform-runtime-06.c) | 205 KB | 162 | (no label) |
+| [platform-runtime-07.c](platform-runtime/platform-runtime-07.c) | 207 KB | 208 | (no label) |
+| [platform-runtime-08.c](platform-runtime/platform-runtime-08.c) | 206 KB | 184 | (no label) |
+| [platform-runtime-09.c](platform-runtime/platform-runtime-09.c) | 204 KB | 130 | (no label) |
+| [platform-runtime-10.c](platform-runtime/platform-runtime-10.c) | 87 KB | 49 | (no label) |
 
 ## preferences-telemetry-automation
 
@@ -119,7 +121,7 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 |---|---|---|---|
 | [preferences-telemetry-automation-01.c](preferences-telemetry-automation/preferences-telemetry-automation-01.c) | 211 KB | 201 | SystemPreferences, AutomationServer, AutomationFormatters, AutomationAction, Config |
 | [preferences-telemetry-automation-02.c](preferences-telemetry-automation/preferences-telemetry-automation-02.c) | 209 KB | 211 | SystemPreferences, TelemetryProvider |
-| [preferences-telemetry-automation-03.c](preferences-telemetry-automation/preferences-telemetry-automation-03.c) | 91 KB | 36 | (no label), TelemetryProvider, UserIdentity |
+| [preferences-telemetry-automation-03.c](preferences-telemetry-automation/preferences-telemetry-automation-03.c) | 91 KB | 36 | (no label), TelemetryProvider, UserIdentity, _INIT_199, _INIT_201 |
 
 ## rendering-gl
 
@@ -130,8 +132,8 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 | [rendering-gl-03.c](rendering-gl/rendering-gl-03.c) | 159 KB | 56 | ModelCache, LoadingView, LayerImage2, MappedImage, LayerTextureDescriptor |
 | [rendering-gl-04.c](rendering-gl/rendering-gl-04.c) | 193 KB | 6 | ModelFile_glTF |
 | [rendering-gl-05.c](rendering-gl/rendering-gl-05.c) | 203 KB | 69 | TransformNode, PanoLoader, SwapChainApiOpenXr, ModelFile_glTF, ReusableTexture |
-| [rendering-gl-06.c](rendering-gl/rendering-gl-06.c) | 203 KB | 88 | (no label), UIViewBase, TransformNode, so3, UIViewCollection |
-| [rendering-gl-07.c](rendering-gl/rendering-gl-07.c) | 202 KB | 94 | (no label) |
+| [rendering-gl-06.c](rendering-gl/rendering-gl-06.c) | 203 KB | 78 | (no label), UIViewBase, TransformNode, so3, UIViewCollection |
+| [rendering-gl-07.c](rendering-gl/rendering-gl-07.c) | 202 KB | 104 | (no label) |
 | [rendering-gl-08.c](rendering-gl/rendering-gl-08.c) | 202 KB | 92 | (no label) |
 | [rendering-gl-09.c](rendering-gl/rendering-gl-09.c) | 81 KB | 30 | (no label) |
 
@@ -140,36 +142,36 @@ The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is sm
 | File | Size | Functions | Main classes / files |
 |---|---|---|---|
 | [unsorted-001448a6-001a653a.c](unsorted/unsorted-001448a6-001a653a.c) | 203 KB | 108 | nearest category before: input-and-interaction, nearest category before: launch-dialogs-flows, nearest category before: rendering-gl |
-| [unsorted-001a65f6-001c00ac.c](unsorted/unsorted-001a65f6-001c00ac.c) | 203 KB | 103 | nearest category before: input-and-interaction, nearest category before: rendering-gl, nearest category before: panels, nearest category before: launch-dialogs-flows, nearest category before: platform-runtime |
-| [unsorted-001c00e4-001c7f64.c](unsorted/unsorted-001c00e4-001c7f64.c) | 202 KB | 83 | nearest category before: platform-runtime |
-| [unsorted-001c85e0-001ec118.c](unsorted/unsorted-001c85e0-001ec118.c) | 194 KB | 106 | nearest category before: input-and-interaction, nearest category before: rendering-gl |
-| [unsorted-001ec1d8-001fbc14.c](unsorted/unsorted-001ec1d8-001fbc14.c) | 198 KB | 53 | nearest category before: rendering-gl, nearest category before: dock-taskbar-menus, nearest category before: platform-runtime, nearest category before: environment-home |
-| [unsorted-001fbd50-0020a976.c](unsorted/unsorted-001fbd50-0020a976.c) | 202 KB | 76 | nearest category before: dock-taskbar-menus, nearest category before: input-and-interaction, nearest category before: platform-runtime |
-| [unsorted-0020a9f4-0023078c.c](unsorted/unsorted-0020a9f4-0023078c.c) | 204 KB | 132 | nearest category before: input-and-interaction, nearest category before: rendering-gl, nearest category before: launch-dialogs-flows, nearest category before: guardian, nearest category before: platform-runtime |
-| [unsorted-002307bc-00238838.c](unsorted/unsorted-002307bc-00238838.c) | 208 KB | 265 |  |
-| [unsorted-002388a8-0023d216.c](unsorted/unsorted-002388a8-0023d216.c) | 195 KB | 128 |  |
-| [unsorted-0023d2cc-00262368.c](unsorted/unsorted-0023d2cc-00262368.c) | 206 KB | 179 | nearest category before: platform-runtime |
-| [unsorted-0026238c-0026ecf0.c](unsorted/unsorted-0026238c-0026ecf0.c) | 191 KB | 146 | nearest category before: panels, nearest category before: preferences-telemetry-automation |
-| [unsorted-0026ed6c-0027f778.c](unsorted/unsorted-0026ed6c-0027f778.c) | 202 KB | 77 | nearest category before: platform-runtime, nearest category before: guardian, nearest category before: rendering-gl |
-| [unsorted-0027f8ac-00287b04.c](unsorted/unsorted-0027f8ac-00287b04.c) | 204 KB | 129 |  |
-| [unsorted-00287b94-002a5df4.c](unsorted/unsorted-00287b94-002a5df4.c) | 204 KB | 118 | nearest category before: launch-dialogs-flows, nearest category before: rendering-gl, nearest category before: audio-video, nearest category before: dock-taskbar-menus, nearest category before: input-and-interaction |
-| [unsorted-002a5e04-002c8c60.c](unsorted/unsorted-002a5e04-002c8c60.c) | 201 KB | 114 | nearest category before: input-and-interaction, nearest category before: dock-taskbar-menus, nearest category before: preferences-telemetry-automation, nearest category before: platform-runtime, nearest category before: keyboard |
-| [unsorted-002c8e68-002ea060.c](unsorted/unsorted-002c8e68-002ea060.c) | 203 KB | 116 | nearest category before: guardian, nearest category before: input-and-interaction, nearest category before: keyboard, nearest category before: rendering-gl, nearest category before: desktop-windows |
-| [unsorted-002ea0a0-00305948.c](unsorted/unsorted-002ea0a0-00305948.c) | 205 KB | 164 | nearest category before: input-and-interaction, nearest category before: panels, nearest category before: desktop-windows, nearest category before: environment-home, nearest category before: platform-runtime |
-| [unsorted-003059ee-0031d27c.c](unsorted/unsorted-003059ee-0031d27c.c) | 197 KB | 110 | nearest category before: desktop-windows, nearest category before: platform-runtime, nearest category before: input-and-interaction |
-| [unsorted-0031d2b0-0033b944.c](unsorted/unsorted-0031d2b0-0033b944.c) | 202 KB | 119 | nearest category before: platform-runtime, nearest category before: panels, nearest category before: dock-taskbar-menus, nearest category before: rendering-gl, nearest category before: audio-video |
-| [unsorted-0033bb50-0034abbc.c](unsorted/unsorted-0033bb50-0034abbc.c) | 202 KB | 154 | nearest category before: rendering-gl, nearest category before: input-and-interaction, nearest category before: panels, nearest category before: launch-dialogs-flows, nearest category before: preferences-telemetry-automation |
-| [unsorted-0034ad4c-0036d09e.c](unsorted/unsorted-0034ad4c-0036d09e.c) | 196 KB | 150 | nearest category before: guardian, nearest category before: rendering-gl, nearest category before: platform-runtime, nearest category before: desktop-windows, nearest category before: input-and-interaction |
-| [unsorted-0036d0a4-0037c2ca.c](unsorted/unsorted-0036d0a4-0037c2ca.c) | 200 KB | 132 | nearest category before: rendering-gl, nearest category before: panels, nearest category before: launch-dialogs-flows, nearest category before: desktop-windows, nearest category before: platform-runtime |
-| [unsorted-0037dadc-0039c51c.c](unsorted/unsorted-0037dadc-0039c51c.c) | 204 KB | 138 | nearest category before: launch-dialogs-flows, nearest category before: preferences-telemetry-automation, nearest category before: guardian, nearest category before: platform-runtime |
-| [unsorted-0039c798-003ae220.c](unsorted/unsorted-0039c798-003ae220.c) | 200 KB | 40 | nearest category before: rendering-gl |
-| [unsorted-003ae668-003b5ee4.c](unsorted/unsorted-003ae668-003b5ee4.c) | 197 KB | 58 |  |
-| [unsorted-003b5ee8-003c445c.c](unsorted/unsorted-003b5ee8-003c445c.c) | 192 KB | 66 | nearest category before: panels, nearest category before: platform-runtime |
+| [unsorted-001a65f6-001c05d8.c](unsorted/unsorted-001a65f6-001c05d8.c) | 203 KB | 99 | nearest category before: input-and-interaction, nearest category before: rendering-gl, nearest category before: panels, nearest category before: platform-runtime |
+| [unsorted-001c086c-001c87be.c](unsorted/unsorted-001c086c-001c87be.c) | 195 KB | 74 | nearest category before: platform-runtime |
+| [unsorted-001c88c0-001ec870.c](unsorted/unsorted-001c88c0-001ec870.c) | 203 KB | 106 | nearest category before: input-and-interaction, nearest category before: rendering-gl |
+| [unsorted-001eccc4-001fc358.c](unsorted/unsorted-001eccc4-001fc358.c) | 199 KB | 55 | nearest category before: dock-taskbar-menus, nearest category before: platform-runtime, nearest category before: environment-home |
+| [unsorted-001fc500-0020b770.c](unsorted/unsorted-001fc500-0020b770.c) | 203 KB | 91 | nearest category before: dock-taskbar-menus, nearest category before: input-and-interaction, nearest category before: platform-runtime |
+| [unsorted-0020b7f0-002319ba.c](unsorted/unsorted-0020b7f0-002319ba.c) | 203 KB | 138 | nearest category before: input-and-interaction, nearest category before: rendering-gl, nearest category before: launch-dialogs-flows, nearest category before: guardian, nearest category before: platform-runtime |
+| [unsorted-002319de-00239b58.c](unsorted/unsorted-002319de-00239b58.c) | 209 KB | 273 |  |
+| [unsorted-00239c54-0023dfb8.c](unsorted/unsorted-00239c54-0023dfb8.c) | 202 KB | 108 |  |
+| [unsorted-0023dff8-00263690.c](unsorted/unsorted-0023dff8-00263690.c) | 206 KB | 202 | nearest category before: platform-runtime |
+| [unsorted-0026384c-0027bc84.c](unsorted/unsorted-0026384c-0027bc84.c) | 197 KB | 146 | nearest category before: panels, nearest category before: platform-runtime, nearest category before: preferences-telemetry-automation, nearest category before: guardian, nearest category before: rendering-gl |
+| [unsorted-0027be4c-00281ca4.c](unsorted/unsorted-0027be4c-00281ca4.c) | 196 KB | 60 |  |
+| [unsorted-00281e20-00293b90.c](unsorted/unsorted-00281e20-00293b90.c) | 203 KB | 132 | nearest category before: rendering-gl |
+| [unsorted-00293ff0-002b6420.c](unsorted/unsorted-00293ff0-002b6420.c) | 203 KB | 131 | nearest category before: input-and-interaction, nearest category before: dock-taskbar-menus, nearest category before: launch-dialogs-flows, nearest category before: audio-video, nearest category before: platform-runtime |
+| [unsorted-002b64e0-002d2ad8.c](unsorted/unsorted-002b64e0-002d2ad8.c) | 203 KB | 93 | nearest category before: input-and-interaction, nearest category before: dock-taskbar-menus, nearest category before: preferences-telemetry-automation, nearest category before: guardian, nearest category before: rendering-gl |
+| [unsorted-002d2b90-002fc1fe.c](unsorted/unsorted-002d2b90-002fc1fe.c) | 206 KB | 187 | nearest category before: guardian, nearest category before: input-and-interaction, nearest category before: desktop-windows, nearest category before: rendering-gl, nearest category before: launch-dialogs-flows |
+| [unsorted-002fc290-0030a1da.c](unsorted/unsorted-002fc290-0030a1da.c) | 203 KB | 101 | nearest category before: platform-runtime, nearest category before: panels, nearest category before: input-and-interaction |
+| [unsorted-0030a2ca-00325800.c](unsorted/unsorted-0030a2ca-00325800.c) | 203 KB | 122 | nearest category before: desktop-windows, nearest category before: platform-runtime, nearest category before: input-and-interaction, nearest category before: rendering-gl, nearest category before: audio-video |
+| [unsorted-0032580a-0033fd74.c](unsorted/unsorted-0032580a-0033fd74.c) | 204 KB | 142 | nearest category before: panels, nearest category before: dock-taskbar-menus, nearest category before: desktop-windows, nearest category before: rendering-gl, nearest category before: input-and-interaction |
+| [unsorted-0033ff5c-00351d5c.c](unsorted/unsorted-0033ff5c-00351d5c.c) | 204 KB | 160 | nearest category before: guardian, nearest category before: panels, nearest category before: launch-dialogs-flows, nearest category before: preferences-telemetry-automation, nearest category before: platform-runtime |
+| [unsorted-00351dc8-003745d4.c](unsorted/unsorted-00351dc8-003745d4.c) | 198 KB | 125 | nearest category before: rendering-gl, nearest category before: desktop-windows, nearest category before: input-and-interaction, nearest category before: platform-runtime |
+| [unsorted-0037466c-00397f5c.c](unsorted/unsorted-0037466c-00397f5c.c) | 204 KB | 172 | nearest category before: launch-dialogs-flows, nearest category before: rendering-gl, nearest category before: preferences-telemetry-automation, nearest category before: panels, nearest category before: input-and-interaction |
+| [unsorted-0039835c-003aa234.c](unsorted/unsorted-0039835c-003aa234.c) | 199 KB | 81 | nearest category before: platform-runtime, nearest category before: rendering-gl |
+| [unsorted-003aa4e4-003b209a.c](unsorted/unsorted-003aa4e4-003b209a.c) | 195 KB | 43 |  |
+| [unsorted-003b2324-003b89bc.c](unsorted/unsorted-003b2324-003b89bc.c) | 188 KB | 48 |  |
+| [unsorted-003b8e90-003c445c.c](unsorted/unsorted-003b8e90-003c445c.c) | 186 KB | 77 | nearest category before: panels, nearest category before: keyboard, nearest category before: platform-runtime |
 | [unsorted-003c4534-003d0470.c](unsorted/unsorted-003c4534-003d0470.c) | 206 KB | 176 | nearest category before: input-and-interaction, nearest category before: environment-home, nearest category before: dock-taskbar-menus, nearest category before: rendering-gl |
 | [unsorted-003d04e0-003d813e.c](unsorted/unsorted-003d04e0-003d813e.c) | 205 KB | 147 |  |
 | [unsorted-003d815a-003eef56.c](unsorted/unsorted-003d815a-003eef56.c) | 203 KB | 137 | nearest category before: platform-runtime, nearest category before: guardian, nearest category before: environment-home |
-| [unsorted-003eef5c-0040dc68.c](unsorted/unsorted-003eef5c-0040dc68.c) | 203 KB | 87 | nearest category before: launch-dialogs-flows, nearest category before: platform-runtime, nearest category before: rendering-gl |
-| [unsorted-0040dd44-00414cc8.c](unsorted/unsorted-0040dd44-00414cc8.c) | 195 KB | 70 |  |
+| [unsorted-003eef5c-0040dea0.c](unsorted/unsorted-003eef5c-0040dea0.c) | 202 KB | 85 | nearest category before: launch-dialogs-flows, nearest category before: input-and-interaction, nearest category before: rendering-gl |
+| [unsorted-0040dfe4-00414cc8.c](unsorted/unsorted-0040dfe4-00414cc8.c) | 191 KB | 67 |  |
 | [unsorted-00414d00-00417060.c](unsorted/unsorted-00414d00-00417060.c) | 178 KB | 14 |  |
 | [unsorted-004198e0-0041d7d0.c](unsorted/unsorted-004198e0-0041d7d0.c) | 139 KB | 16 |  |
 | [unsorted-0041d990-004226f4.c](unsorted/unsorted-0041d990-004226f4.c) | 194 KB | 7 |  |

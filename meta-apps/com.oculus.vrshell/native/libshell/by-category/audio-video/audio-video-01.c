@@ -20,6 +20,7 @@
 //   0039cc64  MediaFrameCopier__FUN_0039cc64  [source]
 //   0039d75c  MediaFrameCopy__FUN_0039d75c  [source]
 //   0039db34  MediaFrameSwapChain__FUN_0039db34  [source]
+//   00299210  OneTimeInit  [symbol]
 //   0022bc64  ShakaCore__FUN_0022bc64  [source]
 //   0022be10  ShakaCore::Process  [tag]
 //   0022d564  ShakaCore__FUN_0022d564  [neighbor]
@@ -2236,6 +2237,68 @@ void FUN_0039db34(int param_1,undefined4 param_2)
       iVar4 = iVar4 + 1;
     } while (iVar4 < *(int *)(param_1 + 4));
   }
+  return;
+}
+
+
+// ==== 00299210  OneTimeInit  size=178
+
+/* ShellVideoPlayer::OneTimeInit(AppJava_ const*, ShellConfig const&, unsigned long long,
+   ISwapChainApi const&, bool) */
+
+void ShellVideoPlayer::OneTimeInit
+               (AppJava_ *param_1,ShellConfig *param_2,ulonglong param_3,ISwapChainApi *param_4,
+               bool param_5)
+
+{
+  undefined1 uVar1;
+  AppJava_ AVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined3 in_stack_00000005;
+  undefined4 in_stack_00000008;
+  int in_stack_0000000c;
+  undefined4 local_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined2 local_14;
+  
+  uVar4 = (undefined4)param_3;
+  *(ShellConfig **)(param_1 + 0x20) = param_2;
+  *(undefined4 *)(param_1 + 0x24) = in_stack_00000008;
+  piVar3 = (int *)ovrVideo_CreateOculusVideoPlayer
+                            (*(undefined4 *)(param_2 + 4),*(undefined4 *)(param_2 + 8),uVar4,
+                             (int)(param_3 >> 0x20));
+  iVar5 = *(int *)(param_1 + 0x10);
+  *(int **)(param_1 + 0x10) = piVar3;
+  if (iVar5 != 0) {
+    (**(code **)(param_1 + 0x14))(iVar5);
+    piVar3 = *(int **)(param_1 + 0x10);
+  }
+  (**(code **)(*piVar3 + 8))(piVar3,*(code **)(*piVar3 + 8),param_4,_param_5);
+  local_20 = 0x10001;
+  uStack_1c = 0x10001;
+  local_14 = 0;
+  local_18 = 0x3ba3d70a;
+  uVar1 = FUN_0037e368(uVar4);
+  uStack_1c._0_2_ = CONCAT11(uVar1,(undefined1)uStack_1c);
+  uVar1 = FUN_0037e362(uVar4);
+  local_20 = CONCAT13(uVar1,(undefined3)local_20);
+  AVar2 = (AppJava_)FUN_0037e36e(uVar4);
+  param_1[0x34] = AVar2;
+  (**(code **)(**(int **)(param_1 + 0x10) + 0x18))(*(int **)(param_1 + 0x10),&local_20);
+  if (in_stack_0000000c != 0) {
+    uVar4 = FUN_0039e0c6(0,*(undefined4 *)(param_1 + 0x24),1,0,0x280,0x280);
+    iVar5 = *(int *)(param_1 + 0x40);
+    *(undefined4 *)(param_1 + 0x40) = uVar4;
+    if (iVar5 != 0) {
+      (**(code **)(param_1 + 0x44))();
+      uVar4 = *(undefined4 *)(param_1 + 0x40);
+    }
+    (**(code **)(**(int **)(param_1 + 0x10) + 0xc4))(*(int **)(param_1 + 0x10),uVar4);
+  }
+  (**(code **)(**(int **)(param_1 + 0x10) + 0xcc))(*(int **)(param_1 + 0x10),param_1);
   return;
 }
 

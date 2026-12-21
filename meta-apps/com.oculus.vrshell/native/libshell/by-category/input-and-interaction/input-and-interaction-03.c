@@ -1,4 +1,4 @@
-// input-and-interaction part 3 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 3 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   0020c5b4  DragDropController__FUN_0020c5b4  [neighbor]

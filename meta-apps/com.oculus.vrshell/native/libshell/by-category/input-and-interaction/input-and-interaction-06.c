@@ -1,4 +1,4 @@
-// input-and-interaction part 6 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 6 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   001dd620  InputOpenXr__FUN_001dd620  [source]
@@ -52,6 +52,10 @@
 //   00228458  IsdkSurfacePatch__FUN_00228458  [neighbor]
 //   00228520  IsdkSurfacePatch__FUN_00228520  [neighbor]
 //   002285d8  IsdkSurfacePatch__FUN_002285d8  [source]
+//   003f50c8  Java_com_oculus_common_navigation_RssdkHelper_nativeReportMouseActionCategory  [symbol]
+//   001a7790  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch  [symbol]
+//   001b1d20  Java_com_oculus_vrshell_ShellOverlayService_nativeTouch  [symbol]
+//   002124c4  Java_com_oculus_vrshell_config_CompanionServerPreferencesHandler_nativeOnCompanionServerPrefs  [symbol]
 //   002cd1c4  LaunchCommandHandler__FUN_002cd1c4  [source]
 
 // ==== 001dd620  FUN_001dd620  size=476
@@ -6135,6 +6139,107 @@ void FUN_002285d8(float *param_1,int param_2)
   param_1[1] = fStack_1c + -1.7014117e+38;
   *param_1 = local_20 + -1.7014117e+38;
   return;
+}
+
+
+// ==== 003f50c8  Java_com_oculus_common_navigation_RssdkHelper_nativeReportMouseActionCategory  size=36
+
+void Java_com_oculus_common_navigation_RssdkHelper_nativeReportMouseActionCategory
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 local_10;
+  undefined1 local_9;
+  
+  local_10 = param_5;
+  local_9 = 0;
+  FUN_003f5438(param_3,&local_10,&local_9,2,0);
+  return;
+}
+
+
+// ==== 001a7790  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch  size=128
+
+void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5,float param_6,float param_7,undefined4 param_8,undefined4 param_9,
+               undefined4 param_10,undefined4 param_11)
+
+{
+  undefined8 *puVar1;
+  undefined4 uVar2;
+  undefined8 local_20;
+  undefined4 local_18;
+  
+  puVar1 = (undefined8 *)__wrap__Znwj(0xc);
+  *(undefined4 *)puVar1 = 0;
+  *(undefined4 *)((int)puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 1) = 0;
+  FUN_001a747c(&local_20,param_1,param_11);
+  *(undefined4 *)(puVar1 + 1) = local_18;
+  *puVar1 = local_20;
+  uVar2 = (**(code **)*param_3)(param_3);
+  FUN_004fd8c8(uVar2,0xc,"touch %i %f %f %i %f %f %p %i",param_5,(double)param_6,(double)param_7,
+               param_8);
+  return;
+}
+
+
+// ==== 001b1d20  Java_com_oculus_vrshell_ShellOverlayService_nativeTouch  size=126
+
+void Java_com_oculus_vrshell_ShellOverlayService_nativeTouch
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5,float param_6,float param_7,undefined4 param_8,undefined4 param_9,
+               undefined4 param_10,undefined4 param_11)
+
+{
+  undefined8 *puVar1;
+  undefined4 uVar2;
+  undefined8 local_20;
+  undefined4 local_18;
+  
+  puVar1 = (undefined8 *)__wrap__Znwj(0xc);
+  *(undefined4 *)puVar1 = 0;
+  *(undefined4 *)((int)puVar1 + 4) = 0;
+  *(undefined4 *)(puVar1 + 1) = 0;
+  FUN_001a747c(&local_20,param_1,param_11);
+  *(undefined4 *)(puVar1 + 1) = local_18;
+  *puVar1 = local_20;
+  uVar2 = FUN_001a832c(param_3);
+  FUN_004fd8c8(uVar2,0xc,"touch %i %f %f %i %f %f %p %i",param_5,(double)param_6,(double)param_7,
+               param_8);
+  return;
+}
+
+
+// ==== 002124c4  Java_com_oculus_vrshell_config_CompanionServerPreferencesHandler_nativeOnCompanionServerPrefs  size=86
+
+void Java_com_oculus_vrshell_config_CompanionServerPreferencesHandler_nativeOnCompanionServerPrefs
+               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uVar3;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0xc);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  iVar2 = FUN_001a7398(param_1,param_5,puVar1);
+  if (iVar2 != 0) {
+    uVar3 = (**(code **)*param_3)(param_3);
+    FUN_004fd854(uVar3,"companionServerPrefs %p",puVar1);
+    return;
+  }
+  FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",
+               "%s:%d: Invariant failure (%s).The Companion Server preference strings should have been filtered before calling the native method.. Check caller."
+               ,"arvr/apps/SystemShell/VrShell/Src/AppShared/ShellApplicationJNI.cpp",0x4e,
+               "converted");
+                    /* WARNING: Subroutine does not return */
+  abort();
 }
 
 

@@ -1,4 +1,4 @@
-// input-and-interaction part 4 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 4 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   001d3c90  HandFadeCoordinator__FUN_001d3c90  [source]

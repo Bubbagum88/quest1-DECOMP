@@ -44,6 +44,7 @@
 //   00377f18  UIViewCollection__FUN_00377f18  [source]
 //   00377f24  UIViewContainer__FUN_00377f24  [source]
 //   001beaac  VisualizationSystem__FUN_001beaac  [source]
+//   0036b3c4  _INIT_195  [symbol]
 //   00352d30  so3__FUN_00352d30  [source]
 //   00353370  so3__FUN_00353370  [source]
 //   003536f8  so3__FUN_003536f8  [source]
@@ -78,17 +79,6 @@
 //   002e2d4c  FUN_002e2d4c  [none]
 //   002e2ed4  FUN_002e2ed4  [none]
 //   002e2f68  FUN_002e2f68  [none]
-//   002e3104  FUN_002e3104  [none]
-//   002e328c  FUN_002e328c  [none]
-//   0031f6ac  FUN_0031f6ac  [none]
-//   0031f6b8  FUN_0031f6b8  [none]
-//   0031f6c4  FUN_0031f6c4  [none]
-//   0031f708  FUN_0031f708  [none]
-//   0031f738  FUN_0031f738  [none]
-//   0031f760  FUN_0031f760  [none]
-//   0031f8e0  FUN_0031f8e0  [none]
-//   0031f8e6  FUN_0031f8e6  [none]
-//   0031f8ec  FUN_0031f8ec  [none]
 
 // ==== 003ccf02  FUN_003ccf02  size=10
 
@@ -2499,6 +2489,57 @@ LAB_001becb8:
     } while (pbVar7 != pbVar10);
   }
   goto LAB_001bebe4;
+}
+
+
+// ==== 0036b3c4  _INIT_195  size=356
+
+void _INIT_195(void)
+
+{
+  FUN_00365310(&DAT_006cef48,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      out vec2 oTexCoord;\n\n      uniform vec4 UniformColor;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n        oTexCoord = TexCoord;\n      }\n    "
+               ,0,
+               "\n      precision highp float;\n      precision highp sampler2D;\n\n      in vec2 oTexCoord;\n\n      uniform sampler2D Texture0;\n      uniform vec4 LayerVisibilityFactor;\n\n      void main()\n      {\n        fragColor = texture(Texture0, oTexCoord);\n        fragColor.rgb = fragColor.rgb * LayerVisibilityFactor.b;\n        fragColor.a = fragColor.a * LayerVisibilityFactor.a;\n      }\n    "
+               ,&DAT_00594b30,1,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cef48);
+  FUN_00365310(&DAT_006cf090,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      out vec2 oTexCoord;\n\n      uniform vec4 LayerRightEyeClipRect;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n\n        // VIEW_ID is 0 (left eye) or 1 (right eye). 1 will allow x and y of right eye to\n        // fall through as the offset, but x and y will both be converted to 0 for the left eye case\n        vec2 offset = float(VIEW_ID) * LayerRightEyeClipRect.xy;\n        oTexCoord = offset + LayerRightEyeClipRect.zw * TexCoord;\n      }\n    "
+               ,0,
+               "\n      precision highp float;\n      precision highp sampler2D;\n\n      in vec2 oTexCoord;\n\n      uniform sampler2D Texture0;\n      uniform vec4 LayerColorScaleAlpha;\n\n      void main()\n      {\n        fragColor = texture(Texture0, oTexCoord);\n        // We apply an additional alpha of LayerColorScaleAlpha.w on top of the texture alpha, so the\n        // actual layer alpha is gl_FragColor.w * LayerColorScaleAlpha.w. Then we subtract from 1.0 to\n        // hole punch correctly (eg. alpha = 0 where the texture is solid).\n        fragColor.w = 1.0 - fragColor.w * LayerColorScaleAlpha.w;\n      }\n    "
+               ,&DAT_00594b38,2,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cf090,&DAT_00594938);
+  FUN_00365310(&DAT_006cf1d8,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n      }\n    "
+               ,0,
+               "\n      precision highp float;\n\n      uniform vec4 LayerColorScaleAlpha;\n\n      void main()\n      {\n        // We apply an additional alpha of LayerColorScaleAlpha.w on top of the assumed to be opaque\n        // (ie. alpha is always 1.0) layer, so the actual layer alpha is LayerColorScaleAlpha.w. Then\n        // we subtract from 1.0 to hole punch correctly (eg. alpha = 0 where the texture is solid).\n        fragColor = vec4(0.0, 0.0, 0.0, 1.0 - LayerColorScaleAlpha.w);\n      }\n    "
+               ,&DAT_00594b48,1,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cf1d8,&DAT_00594938);
+  FUN_00365310(&DAT_006cf320,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      out vec2 oTexCoord;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n        oTexCoord = TexCoord;\n      }\n    "
+               ,
+               "\n      #extension GL_OES_EGL_image_external : enable\n      #extension GL_OES_EGL_image_external_essl3 : enable\n    "
+               ,
+               "\n      precision highp float;\n      precision highp sampler2D;\n\n      in vec2 oTexCoord;\n\n      uniform sampler2D Texture0;\n      uniform vec4 UniformColor;\n      uniform vec4 GlassToLayerInterpolationFactor;\n      uniform vec4 LayerVisibilityFactor;\n\n      void main()\n      {\n        vec4 texCol = texture(Texture0, oTexCoord);\n        // Scale the color with the layer color scale\n        vec4 glassCol = vec4(UniformColor.rgb * LayerVisibilityFactor.b, UniformColor.a);\n        fragColor = mix(step(0.1, texCol.a) * glassCol, texCol, GlassToLayerInterpolationFactor.w);\n        // Scale the alpha parameter with the LayerVisibilityFactor\n        fragColor.a = fragColor.a * LayerVisibilityFactor.a;\n      }\n    "
+               ,&DAT_00594b50,2,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cf320,&DAT_00594938);
+  FUN_00365310(&DAT_006cf468,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      out vec2 oTexCoord;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n        oTexCoord = TexCoord;\n      }\n    "
+               ,
+               "\n      #extension GL_OES_EGL_image_external : enable\n      #extension GL_OES_EGL_image_external_essl3 : enable\n    "
+               ,
+               "\n      precision highp float;\n\n      uniform vec4 GlassToLayerInterpolationFactor;\n      uniform vec4 LayerVisibilityFactor;\n\n      void main()\n      {\n        float layerAlpha = LayerVisibilityFactor.a;\n\n        // This is the desired glass effect alpha. Transparent (or almost transparent) pixels should\n        // remain transparent, while non-transparent pixels should be shown with transparent glass color\n        // (0.0, 0.0, 0.0, 0.35).\n        float glassAlpha = step(0.1, layerAlpha) * 0.35;\n\n        // This is the alpha we want for the surface drawing with this shader. We do a linear\n        // interpolation between glassAlpha and layerAlpha.\n        float surfaceAlpha = glassAlpha * (1.0 - GlassToLayerInterpolationFactor.a) +\n            layerAlpha * GlassToLayerInterpolationFactor.a;\n\n        float fragRGB = layerAlpha * (1.0 - GlassToLayerInterpolationFactor.a);\n\n        fragColor = vec4(fragRGB, fragRGB, fragRGB, 1.0 - surfaceAlpha);\n      }\n    "
+               ,&DAT_00594b50,2,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cf468,&DAT_00594938);
+  FUN_00365310(&DAT_006cf5b0,0,
+               "\n      precision highp float;\n\n      in vec4 Position;\n      in vec2 TexCoord;\n\n      out vec2 oTexCoord;\n\n      void main()\n      {\n        gl_Position = TransformVertex(Position);\n        oTexCoord = TexCoord;\n      }\n    "
+               ,
+               "\n      #extension GL_OES_EGL_image_external : enable\n      #extension GL_OES_EGL_image_external_essl3 : enable\n    "
+               ,
+               "\n      precision highp float;\n      precision highp sampler2D;\n\n      in vec2 oTexCoord;\n\n      uniform sampler2D Texture0;\n      uniform vec4 GlassToLayerInterpolationFactor;\n      uniform vec4 LayerVisibilityFactor;\n\n      void main()\n      {\n        fragColor = texture(Texture0, oTexCoord);\n\n        float layerAlpha = fragColor.a * LayerVisibilityFactor.a;\n\n        // This is the desired glass effect alpha. Transparent (or almost transparent) pixels should\n        // remain transparent, while non-transparent pixels should be shown with transparent glass color\n        // (0.0, 0.0, 0.0, 0.35).\n        float glassAlpha = step(0.1, layerAlpha) * 0.35;\n\n        // This is the alpha we want for the surface drawing with this shader. We do a linear\n        // interpolation between glassAlpha and layerAlpha.\n        float surfaceAlpha = glassAlpha * (1.0 - GlassToLayerInterpolationFactor.a) +\n            layerAlpha * GlassToLayerInterpolationFactor.a;\n\n        float fragRGB = layerAlpha * (1.0 - GlassToLayerInterpolationFactor.a);\n\n        fragColor = vec4(fragRGB, fragRGB, fragRGB, 1.0 - surfaceAlpha);\n      }\n    "
+               ,&DAT_00594b50,2,300,1,1,1);
+  __cxa_atexit(0x19220f,&DAT_006cf5b0,&DAT_00594938);
+  return;
 }
 
 
@@ -6520,318 +6561,6 @@ LAB_002e307c:
     __wrap__ZdlPv();
   }
   return uVar3;
-}
-
-
-// ==== 002e3104  FUN_002e3104  size=292
-
-undefined4 FUN_002e3104(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  int *piVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int local_58;
-  short local_52;
-  undefined **local_50;
-  undefined2 local_4c;
-  int local_48;
-  int iStack_44;
-  int iStack_40;
-  int local_3c;
-  int local_38;
-  undefined4 uStack_34;
-  int local_30;
-  int local_2c;
-  undefined4 local_28;
-  int local_24;
-  undefined4 local_20;
-  undefined4 local_1c;
-  
-  piVar1 = (int *)FUN_002d0ea8();
-  iStack_44 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  iStack_40 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  local_3c = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  local_48 = 0;
-  local_50 = &PTR_LAB_001a3e04_1_0057de34;
-  local_38 = 0;
-  local_4c = 1;
-  local_28 = 0;
-  local_24 = 0;
-  local_52 = 0;
-  uStack_34 = iStack_44;
-  local_30 = iStack_40;
-  local_2c = local_3c;
-  local_20 = param_3;
-  local_1c = param_4;
-  iVar2 = FUN_001a3f2c(&local_50,0,&local_52,2,1,0);
-  if (iVar2 == 0) {
-    __android_log_print(5,"REFLECT [RUNTIMEIPC]","GetServerStateValue: Failed to read version: %s",
-                        param_1);
-  }
-  else {
-    local_24 = local_24 + 2;
-    if (local_52 == 1) {
-      local_58 = 0;
-      iVar2 = FUN_001a3f2c(&local_50,local_24,&local_58,4,1,(char)local_4c == '\0');
-      if (iVar2 == 0) {
-        __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Failed to serialize hash: %s",
-                            param_1);
-      }
-      else {
-        local_24 = local_24 + 4;
-        if (piVar1[3] == local_58) {
-          uVar3 = (**(code **)(*piVar1 + 0x14))(piVar1,param_2,&local_50);
-          goto LAB_002e31f2;
-        }
-        __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: hash mismatch: %s",param_1);
-      }
-    }
-    else {
-      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Invalid version: %i, %s",local_52,
-                          param_1);
-    }
-  }
-  uVar3 = 0;
-LAB_002e31f2:
-  local_50 = &PTR_LAB_001a3e04_1_0057de70;
-  if (local_30 != 0) {
-    local_2c = local_30;
-    __wrap__ZdlPv();
-  }
-  if (local_3c != 0) {
-    local_38 = local_3c;
-    __wrap__ZdlPv();
-  }
-  if (local_48 != 0) {
-    iStack_44 = local_48;
-    __wrap__ZdlPv();
-  }
-  return uVar3;
-}
-
-
-// ==== 002e328c  FUN_002e328c  size=142
-
-undefined4 FUN_002e328c(int param_1,byte *param_2)
-
-{
-  byte bVar1;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  void *__s2;
-  int *piVar5;
-  byte *__s1;
-  uint uVar6;
-  
-  piVar5 = *(int **)(param_1 + 4);
-  if (piVar5 != (int *)0x0) {
-    uVar6 = *(uint *)(param_2 + 4);
-    __s1 = *(byte **)(param_2 + 8);
-    if ((*param_2 & 1) == 0) {
-      __s1 = param_2 + 1;
-      uVar6 = (uint)(*param_2 >> 1);
-    }
-    do {
-      bVar1 = *(byte *)(piVar5 + 4);
-      uVar4 = piVar5[5];
-      if ((bVar1 & 1) == 0) {
-        uVar4 = (uint)(bVar1 >> 1);
-      }
-      uVar3 = uVar6;
-      if (uVar4 < uVar6) {
-        uVar3 = uVar4;
-      }
-      if (uVar3 == 0) {
-        if (uVar6 < uVar4) goto LAB_002e32b4;
-LAB_002e3306:
-        if (uVar6 <= uVar4) {
-          return 1;
-        }
-LAB_002e32b2:
-        piVar5 = piVar5 + 1;
-      }
-      else {
-        __s2 = (void *)piVar5[6];
-        if ((bVar1 & 1) == 0) {
-          __s2 = (void *)((int)piVar5 + 0x11);
-        }
-        iVar2 = memcmp(__s1,__s2,uVar3);
-        if (iVar2 == 0) {
-          if (uVar4 <= uVar6) goto LAB_002e32f8;
-        }
-        else if (-1 < iVar2) {
-LAB_002e32f8:
-          uVar3 = memcmp(__s2,__s1,uVar3);
-          if (uVar3 == 0) goto LAB_002e3306;
-          if (uVar3 < 0x80000000) {
-            return 1;
-          }
-          goto LAB_002e32b2;
-        }
-      }
-LAB_002e32b4:
-      piVar5 = (int *)*piVar5;
-    } while (piVar5 != (int *)0x0);
-  }
-  return 0;
-}
-
-
-// ==== 0031f6ac  FUN_0031f6ac  size=12
-
-void FUN_0031f6ac(int param_1)
-
-{
-  FUN_002666b0(*(undefined4 *)(param_1 + 0x40),*(undefined4 *)(param_1 + 0xb4));
-  return;
-}
-
-
-// ==== 0031f6b8  FUN_0031f6b8  size=12
-
-void FUN_0031f6b8(int param_1)
-
-{
-  FUN_002666b0(*(undefined4 *)(param_1 + 0x40),*(undefined4 *)(param_1 + 0xb8));
-  return;
-}
-
-
-// ==== 0031f6c4  FUN_0031f6c4  size=34
-
-void FUN_0031f6c4(int param_1)
-
-{
-  undefined4 *puVar1;
-  undefined8 uVar2;
-  
-  puVar1 = (undefined4 *)__wrap__Znwj(0x10);
-  uVar2 = *(undefined8 *)(param_1 + 4);
-  puVar1[3] = *(undefined4 *)(param_1 + 0xc);
-  *(undefined8 *)(puVar1 + 1) = uVar2;
-  *puVar1 = &PTR_FUN_0019220e_1_00587fa0;
-  return;
-}
-
-
-// ==== 0031f708  FUN_0031f708  size=32
-
-int FUN_0031f708(int param_1,int param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 4) !=
-       "NSt6__ndk16__bindIM11LoadingViewFvhffEJPS1_RKNS_12placeholders4__phILi1EEERKNS6_ILi2EEERKNS6_ILi3EEEEEE"
-      ) && (iVar1 = strcmp(*(char **)(param_2 + 4),
-                           "NSt6__ndk16__bindIM11LoadingViewFvhffEJPS1_RKNS_12placeholders4__phILi1EEERKNS6_ILi2EEERKNS6_ILi3EEEEEE"
-                          ), iVar1 != 0)) {
-    return 0;
-  }
-  return param_1 + 4;
-}
-
-
-// ==== 0031f738  FUN_0031f738  size=34
-
-int FUN_0031f738(int param_1,int param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 4) !=
-       "NSt6__ndk110shared_ptrI11LayerImage2E27__shared_ptr_default_deleteIS1_S1_EE") &&
-     (iVar1 = strcmp(*(char **)(param_2 + 4),
-                     "NSt6__ndk110shared_ptrI11LayerImage2E27__shared_ptr_default_deleteIS1_S1_EE"),
-     iVar1 != 0)) {
-    return 0;
-  }
-  return param_1 + 0xc;
-}
-
-
-// ==== 0031f760  FUN_0031f760  size=252
-
-undefined4 *
-FUN_0031f760(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-            undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-            undefined4 param_9,undefined4 param_10,undefined4 *param_11,undefined4 *param_12,
-            undefined4 param_13,undefined4 param_14,undefined4 param_15,undefined4 *param_16)
-
-{
-  int *piVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  bool bVar4;
-  int *local_30;
-  uint local_2c [3];
-  
-  local_30 = (int *)*param_16;
-  *param_16 = 0;
-  local_2c[2] = 0x3f67e7e8;
-  local_2c[1] = 0x3ec8c8c9;
-  local_2c[0] = 0x3d989899;
-  FUN_0031ac50(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,param_10,
-               local_2c,&local_30);
-  piVar1 = local_30;
-  bVar4 = local_30 != (int *)0x0;
-  local_30 = (int *)0x0;
-  if (bVar4) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  param_1[0xb] = &PTR_FUN_0031fc88_1_00588114;
-  param_1[7] = &PTR_FUN_002bea08_1_005880c0;
-  param_1[8] = &PTR_FUN_0031fb9c_1_005880e8;
-  *param_1 = &PTR_FUN_0031f9d4_1_00588014;
-  param_1[4] = &PTR_FUN_0031fab8_1_00588084;
-  uVar3 = *param_11;
-  *param_11 = 0;
-  param_1[0x6e] = uVar3;
-  uVar3 = __wrap__Znwj(0x118);
-  FUN_001cd554(local_2c,param_4,"ResizeHandle");
-  FUN_003cc488(uVar3,local_2c);
-  param_1[0x6f] = uVar3;
-  if ((local_2c[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c[2]);
-  }
-  uVar3 = *param_12;
-  uVar2 = param_12[1];
-  param_1[0x74] = param_15;
-  param_1[0x70] = uVar3;
-  param_1[0x71] = uVar2;
-  param_1[0x72] = param_13;
-  param_1[0x73] = param_14;
-  FUN_0031ca82(param_1,0x3f800000);
-  return param_1;
-}
-
-
-// ==== 0031f8e0  FUN_0031f8e0  size=6
-
-undefined4 FUN_0031f8e0(int param_1)
-
-{
-  return *(undefined4 *)(param_1 + 0x1b8);
-}
-
-
-// ==== 0031f8e6  FUN_0031f8e6  size=6
-
-undefined4 FUN_0031f8e6(int param_1)
-
-{
-  return *(undefined4 *)(param_1 + 0x1bc);
-}
-
-
-// ==== 0031f8ec  FUN_0031f8ec  size=6
-
-int FUN_0031f8ec(int param_1)
-
-{
-  return param_1 + 0x1c0;
 }
 
 

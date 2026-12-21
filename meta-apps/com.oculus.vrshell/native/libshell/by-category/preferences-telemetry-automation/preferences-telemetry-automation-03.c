@@ -10,15 +10,15 @@
 //   0038fb34  UserIdentity__FUN_0038fb34  [source]
 //   0038fb7c  UserIdentity__FUN_0038fb7c  [source]
 //   0038fbd8  UserIdentity__FUN_0038fbd8  [source]
+//   0039002c  _INIT_199  [symbol]
+//   003932e0  _INIT_201  [symbol]
 //   0038fc24  FUN_0038fc24  [none]
 //   0038fc40  FUN_0038fc40  [none]
 //   00390000  FUN_00390000  [none]
-//   0039002c  _INIT_199  [symbol]
 //   00390a98  FUN_00390a98  [none]
 //   00393154  FUN_00393154  [none]
 //   003931f8  FUN_003931f8  [none]
 //   00393214  FUN_00393214  [none]
-//   003932e0  _INIT_201  [symbol]
 //   00393708  FUN_00393708  [none]
 //   0039375c  FUN_0039375c  [none]
 //   003937dc  FUN_003937dc  [none]
@@ -757,57 +757,6 @@ undefined8 FUN_0038fbd8(int param_1)
 }
 
 
-// ==== 0038fc24  FUN_0038fc24  size=22
-
-undefined4 FUN_0038fc24(undefined4 param_1)
-
-{
-  int iVar1;
-  undefined4 uVar2;
-  
-  iVar1 = FUN_001b2770(&DAT_006cfb3c,param_1);
-  if (iVar1 == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = *(undefined4 *)(iVar1 + 0x14);
-  }
-  return uVar2;
-}
-
-
-// ==== 0038fc40  FUN_0038fc40  size=8
-
-void FUN_0038fc40(undefined4 param_1,int param_2)
-
-{
-                    /* WARNING: Could not recover jumptable at 0x0038fc44. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_0038fc48 + (uint)*(ushort *)(&DAT_0038fc48 + param_2 * 2) * 2))();
-  return;
-}
-
-
-// ==== 00390000  FUN_00390000  size=38
-
-bool FUN_00390000(byte *param_1)
-
-{
-  int iVar1;
-  uint uVar2;
-  
-  uVar2 = *(uint *)(param_1 + 4);
-  if ((*param_1 & 1) == 0) {
-    uVar2 = (uint)(*param_1 >> 1);
-  }
-  if (uVar2 != 0) {
-    iVar1 = FUN_001b2770(&DAT_006cfb50);
-    return iVar1 != 0;
-  }
-  return true;
-}
-
-
 // ==== 0039002c  _INIT_199  size=1906
 
 void _INIT_199(void)
@@ -1148,6 +1097,217 @@ void _INIT_199(void)
   }
   __cxa_atexit(0x192a87,&DAT_006cfb50,&DAT_00594938);
   return;
+}
+
+
+// ==== 003932e0  _INIT_201  size=744
+
+void _INIT_201(void)
+
+{
+  uint local_d0 [2];
+  char *local_c8;
+  undefined4 local_c4;
+  uint local_c0;
+  undefined4 uStack_bc;
+  char *local_b8;
+  undefined4 uStack_b4;
+  uint local_b0;
+  undefined4 local_ac;
+  char *local_a8;
+  undefined4 local_a4;
+  uint local_a0;
+  undefined4 uStack_9c;
+  char *local_98;
+  undefined4 local_94;
+  uint local_90;
+  undefined4 local_8c;
+  char *local_88;
+  undefined4 local_84;
+  uint local_80;
+  undefined4 local_7c;
+  char *local_78;
+  undefined4 local_74;
+  uint local_70;
+  undefined4 uStack_6c;
+  char *local_68;
+  undefined4 local_64;
+  uint local_60;
+  undefined4 local_5c;
+  char *local_58;
+  undefined4 local_54;
+  byte local_50;
+  undefined7 local_4f;
+  undefined1 uStack_48;
+  undefined2 uStack_47;
+  undefined1 uStack_45;
+  undefined4 local_44;
+  byte local_40;
+  undefined4 local_3f;
+  undefined4 local_3b;
+  undefined1 local_37;
+  undefined2 uStack_36;
+  undefined4 local_34;
+  uint local_30;
+  undefined4 uStack_2c;
+  char *local_28;
+  undefined4 local_24;
+  uint local_20;
+  undefined4 local_1c;
+  char *local_18;
+  undefined4 local_14;
+  
+  local_c8 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_c8,"beginBedMode",0xd);
+  local_d0[1] = 0xc;
+  local_d0[0] = 0x11;
+  local_c4 = 2;
+  local_b8 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_b8,"closeAllApps",0xd);
+  local_c0 = 0x11;
+  uStack_bc = 0xc;
+  uStack_b4 = 0;
+  local_a8 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_a8,"closeDialogs",0xd);
+  local_b0 = 0x11;
+  local_ac = 0xc;
+  local_a4 = 4;
+  local_98 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_98,"closeTopApp",0xc);
+  local_a0 = 0x11;
+  uStack_9c = 0xb;
+  local_94 = 1;
+  local_88 = (char *)__wrap__Znwj(0x20);
+  builtin_strncpy(local_88,"dumpMemoryHandleTables",0x17);
+  local_8c = 0x16;
+  local_90 = 0x21;
+  local_84 = 6;
+  local_78 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_78,"dumpSceneGraph",0xf);
+  local_7c = 0xe;
+  local_80 = 0x11;
+  local_74 = 8;
+  local_68 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_68,"layerScreenShot",0x10);
+  local_70 = 0x11;
+  uStack_6c = 0xf;
+  local_64 = 7;
+  local_58 = (char *)__wrap__Znwj(0x20);
+  builtin_strncpy(local_58,"sendNamedNotification",0x16);
+  uStack_47 = 0x676f;
+  local_4f = 0x616944776f6873;
+  uStack_48 = 0x6c;
+  local_50 = 0x14;
+  local_54 = 10;
+  local_3b = 0x6e776f64;
+  local_34 = 9;
+  local_40 = 0x10;
+  local_3f = 0x74756873;
+  local_5c = 0x15;
+  local_60 = 0x21;
+  local_37 = 0;
+  local_44 = 5;
+  uStack_45 = 0;
+  local_28 = (char *)__wrap__Znwj(0x20);
+  builtin_strncpy(local_28,"togglePassthroughEnvironment",0x1d);
+  local_30 = 0x21;
+  uStack_2c = 0x1c;
+  local_24 = 0xb;
+  local_18 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_18,"toggleTaskBar",0xe);
+  local_1c = 0xd;
+  local_20 = 0x11;
+  local_14 = 3;
+  FUN_00192a1c(&DAT_006cfb78,local_d0,0xc);
+  if ((local_20 & 1) != 0) {
+    __wrap__ZdlPv(local_18);
+  }
+  if ((local_30 & 1) != 0) {
+    __wrap__ZdlPv(local_28);
+  }
+  if ((local_40 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT22(uStack_36,CONCAT11(local_37,local_3b._3_1_)));
+  }
+  if ((local_50 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_45,CONCAT21(uStack_47,uStack_48)));
+  }
+  if ((local_60 & 1) != 0) {
+    __wrap__ZdlPv(local_58);
+  }
+  if ((local_70 & 1) != 0) {
+    __wrap__ZdlPv(local_68);
+  }
+  if ((local_80 & 1) != 0) {
+    __wrap__ZdlPv(local_78);
+  }
+  if ((local_90 & 1) != 0) {
+    __wrap__ZdlPv(local_88);
+  }
+  if ((local_a0 & 1) != 0) {
+    __wrap__ZdlPv(local_98);
+  }
+  if ((local_b0 & 1) != 0) {
+    __wrap__ZdlPv(local_a8);
+  }
+  if ((local_c0 & 1) != 0) {
+    __wrap__ZdlPv(local_b8);
+  }
+  if ((local_d0[0] & 1) != 0) {
+    __wrap__ZdlPv(local_c8);
+  }
+  __cxa_atexit(0x192a87,&DAT_006cfb78,&DAT_00594938);
+  return;
+}
+
+
+// ==== 0038fc24  FUN_0038fc24  size=22
+
+undefined4 FUN_0038fc24(undefined4 param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  iVar1 = FUN_001b2770(&DAT_006cfb3c,param_1);
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = *(undefined4 *)(iVar1 + 0x14);
+  }
+  return uVar2;
+}
+
+
+// ==== 0038fc40  FUN_0038fc40  size=8
+
+void FUN_0038fc40(undefined4 param_1,int param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0038fc44. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)(&DAT_0038fc48 + (uint)*(ushort *)(&DAT_0038fc48 + param_2 * 2) * 2))();
+  return;
+}
+
+
+// ==== 00390000  FUN_00390000  size=38
+
+bool FUN_00390000(byte *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  
+  uVar2 = *(uint *)(param_1 + 4);
+  if ((*param_1 & 1) == 0) {
+    uVar2 = (uint)(*param_1 >> 1);
+  }
+  if (uVar2 != 0) {
+    iVar1 = FUN_001b2770(&DAT_006cfb50);
+    return iVar1 != 0;
+  }
+  return true;
 }
 
 
@@ -2578,166 +2738,6 @@ void FUN_00393214(undefined2 *param_1,int param_2)
   }
   std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
   basic_string((basic_string *)param_1);
-  return;
-}
-
-
-// ==== 003932e0  _INIT_201  size=744
-
-void _INIT_201(void)
-
-{
-  uint local_d0 [2];
-  char *local_c8;
-  undefined4 local_c4;
-  uint local_c0;
-  undefined4 uStack_bc;
-  char *local_b8;
-  undefined4 uStack_b4;
-  uint local_b0;
-  undefined4 local_ac;
-  char *local_a8;
-  undefined4 local_a4;
-  uint local_a0;
-  undefined4 uStack_9c;
-  char *local_98;
-  undefined4 local_94;
-  uint local_90;
-  undefined4 local_8c;
-  char *local_88;
-  undefined4 local_84;
-  uint local_80;
-  undefined4 local_7c;
-  char *local_78;
-  undefined4 local_74;
-  uint local_70;
-  undefined4 uStack_6c;
-  char *local_68;
-  undefined4 local_64;
-  uint local_60;
-  undefined4 local_5c;
-  char *local_58;
-  undefined4 local_54;
-  byte local_50;
-  undefined7 local_4f;
-  undefined1 uStack_48;
-  undefined2 uStack_47;
-  undefined1 uStack_45;
-  undefined4 local_44;
-  byte local_40;
-  undefined4 local_3f;
-  undefined4 local_3b;
-  undefined1 local_37;
-  undefined2 uStack_36;
-  undefined4 local_34;
-  uint local_30;
-  undefined4 uStack_2c;
-  char *local_28;
-  undefined4 local_24;
-  uint local_20;
-  undefined4 local_1c;
-  char *local_18;
-  undefined4 local_14;
-  
-  local_c8 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_c8,"beginBedMode",0xd);
-  local_d0[1] = 0xc;
-  local_d0[0] = 0x11;
-  local_c4 = 2;
-  local_b8 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_b8,"closeAllApps",0xd);
-  local_c0 = 0x11;
-  uStack_bc = 0xc;
-  uStack_b4 = 0;
-  local_a8 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_a8,"closeDialogs",0xd);
-  local_b0 = 0x11;
-  local_ac = 0xc;
-  local_a4 = 4;
-  local_98 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_98,"closeTopApp",0xc);
-  local_a0 = 0x11;
-  uStack_9c = 0xb;
-  local_94 = 1;
-  local_88 = (char *)__wrap__Znwj(0x20);
-  builtin_strncpy(local_88,"dumpMemoryHandleTables",0x17);
-  local_8c = 0x16;
-  local_90 = 0x21;
-  local_84 = 6;
-  local_78 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_78,"dumpSceneGraph",0xf);
-  local_7c = 0xe;
-  local_80 = 0x11;
-  local_74 = 8;
-  local_68 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_68,"layerScreenShot",0x10);
-  local_70 = 0x11;
-  uStack_6c = 0xf;
-  local_64 = 7;
-  local_58 = (char *)__wrap__Znwj(0x20);
-  builtin_strncpy(local_58,"sendNamedNotification",0x16);
-  uStack_47 = 0x676f;
-  local_4f = 0x616944776f6873;
-  uStack_48 = 0x6c;
-  local_50 = 0x14;
-  local_54 = 10;
-  local_3b = 0x6e776f64;
-  local_34 = 9;
-  local_40 = 0x10;
-  local_3f = 0x74756873;
-  local_5c = 0x15;
-  local_60 = 0x21;
-  local_37 = 0;
-  local_44 = 5;
-  uStack_45 = 0;
-  local_28 = (char *)__wrap__Znwj(0x20);
-  builtin_strncpy(local_28,"togglePassthroughEnvironment",0x1d);
-  local_30 = 0x21;
-  uStack_2c = 0x1c;
-  local_24 = 0xb;
-  local_18 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_18,"toggleTaskBar",0xe);
-  local_1c = 0xd;
-  local_20 = 0x11;
-  local_14 = 3;
-  FUN_00192a1c(&DAT_006cfb78,local_d0,0xc);
-  if ((local_20 & 1) != 0) {
-    __wrap__ZdlPv(local_18);
-  }
-  if ((local_30 & 1) != 0) {
-    __wrap__ZdlPv(local_28);
-  }
-  if ((local_40 & 1) != 0) {
-    __wrap__ZdlPv(CONCAT22(uStack_36,CONCAT11(local_37,local_3b._3_1_)));
-  }
-  if ((local_50 & 1) != 0) {
-    __wrap__ZdlPv(CONCAT13(uStack_45,CONCAT21(uStack_47,uStack_48)));
-  }
-  if ((local_60 & 1) != 0) {
-    __wrap__ZdlPv(local_58);
-  }
-  if ((local_70 & 1) != 0) {
-    __wrap__ZdlPv(local_68);
-  }
-  if ((local_80 & 1) != 0) {
-    __wrap__ZdlPv(local_78);
-  }
-  if ((local_90 & 1) != 0) {
-    __wrap__ZdlPv(local_88);
-  }
-  if ((local_a0 & 1) != 0) {
-    __wrap__ZdlPv(local_98);
-  }
-  if ((local_b0 & 1) != 0) {
-    __wrap__ZdlPv(local_a8);
-  }
-  if ((local_c0 & 1) != 0) {
-    __wrap__ZdlPv(local_b8);
-  }
-  if ((local_d0[0] & 1) != 0) {
-    __wrap__ZdlPv(local_c8);
-  }
-  __cxa_atexit(0x192a87,&DAT_006cfb78,&DAT_00594938);
   return;
 }
 

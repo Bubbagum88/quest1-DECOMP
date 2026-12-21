@@ -21,6 +21,7 @@
 //   0053a184  ApkLoader__FUN_0053a184  [source]
 //   0053a22c  ApkLoader__FUN_0053a22c  [neighbor]
 //   002cc94c  DispatchHelpers__FUN_002cc94c  [source]
+//   002667b8  HostPlatform  [symbol]
 //   00269208  HostPlatform__FUN_00269208  [source]
 //   00269a3c  HostPlatform__FUN_00269a3c  [neighbor]
 //   00269ab4  HostPlatform__FUN_00269ab4  [neighbor]
@@ -73,6 +74,10 @@
 //   0026c266  HostPlatform__FUN_0026c266  [neighbor]
 //   0026c348  HostPlatform__FUN_0026c348  [source]
 //   0026ceb4  HostPlatformPackageInfo__FUN_0026ceb4  [source]
+//   0026caf4  HostPlatformPackages  [symbol]
+//   00271248  Initialize  [symbol]
+//   003f50a4  Java_com_oculus_common_navigation_RssdkHelper_nativeReportKeyCategory  [symbol]
+//   003f4ff8  Java_com_oculus_common_navigation_RssdkHelper_nativeRssdkInit  [symbol]
 //   001ea4f8  OculusBodyDriver__FUN_001ea4f8  [source]
 //   002ae4e4  OculusLinkStateObserver__FUN_002ae4e4  [source]
 //   001eab3c  OpenXrActionStateHelpers__FUN_001eab3c  [source]
@@ -98,6 +103,7 @@
 //   00217bd8  ThreadRundown__FUN_00217bd8  [source]
 //   00217cd4  ThreadRundown__FUN_00217cd4  [source]
 //   00217d20  ThreadRundown__FUN_00217d20  [source]
+//   002754f0  VrPlatformOpenXr  [symbol]
 //   00276994  VrPlatformOpenXr__FUN_00276994  [source]
 //   00276b60  VrPlatformOpenXr__FUN_00276b60  [source]
 //   00276c60  VrPlatformOpenXr__FUN_00276c60  [source]
@@ -1633,6 +1639,60 @@ LAB_002cca4a:
             ((basic_istream<char,std::__ndk1::char_traits<char>> *)local_100);
   std::__ndk1::basic_ios<char,std::__ndk1::char_traits<char>>::~basic_ios(abStack_c4);
   return uVar8 ^ 1;
+}
+
+
+// ==== 002667b8  HostPlatform  size=224
+
+/* HostPlatform::HostPlatform(AppJava_ const&, _jobject* const&) */
+
+HostPlatform * __thiscall
+HostPlatform::HostPlatform(HostPlatform *this,AppJava_ *param_1,_jobject **param_2)
+
+{
+  HostPlatformPackages *this_00;
+  int iVar1;
+  int iVar2;
+  int *piVar3;
+  int *local_2c;
+  undefined4 uStack_28;
+  undefined4 local_24;
+  int local_20;
+  
+  *(AppJava_ **)(this + 0x154) = param_1;
+  *(_jobject ***)(this + 0x158) = param_2;
+  this_00 = (HostPlatformPackages *)__wrap__Znwj(0x10);
+  HostPlatformPackages::HostPlatformPackages(this_00,param_1,param_2);
+  *(HostPlatformPackages **)(this + 0x15c) = this_00;
+  *(undefined4 *)(this + 0x160) = 0;
+  *(undefined4 *)(this + 0x164) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  *(undefined4 *)(this + 0x168) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  *(undefined4 *)(this + 0x16c) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  *(undefined4 *)(this + 0x170) = 0x3f800000;
+  piVar3 = *(int **)(param_1 + 4);
+  uStack_28 = FUN_0026c57c(piVar3,*param_2);
+  local_2c = piVar3;
+  local_24 = (**(code **)(*piVar3 + 0x7c))(piVar3);
+  iVar1 = (**(code **)(*piVar3 + 0x84))
+                    (piVar3,local_24,"loadClass","(Ljava/lang/String;)Ljava/lang/Class;");
+  iVar2 = (**(code **)(*piVar3 + 0x3c))(piVar3);
+  if (iVar2 == 0) {
+    if (iVar1 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    local_20 = iVar1;
+    LoadShellApplicationClass(this,param_1);
+    LoadPanelAppConfigurationClass(this,param_1,(JavaClassLoader *)&local_2c);
+    LoadBluetoothDeviceInfoClass(this,param_1,(JavaClassLoader *)&local_2c);
+    (**(code **)(*local_2c + 0x5c))(local_2c,uStack_28);
+    (**(code **)(*local_2c + 0x5c))(local_2c,local_24);
+    return this;
+  }
+  (**(code **)(*piVar3 + 0x40))(piVar3);
+  (**(code **)(*piVar3 + 0x44))(piVar3);
+                    /* WARNING: Subroutine does not return */
+  FUN_0026c658(piVar3,iVar2);
 }
 
 
@@ -4085,6 +4145,155 @@ LAB_0026d35e:
 }
 
 
+// ==== 0026caf4  HostPlatformPackages  size=386
+
+/* HostPlatformPackages::HostPlatformPackages(AppJava_ const*, _jobject* const&) */
+
+HostPlatformPackages * __thiscall
+HostPlatformPackages::HostPlatformPackages
+          (HostPlatformPackages *this,AppJava_ *param_1,_jobject **param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  int *local_28;
+  undefined4 uStack_24;
+  undefined4 local_20;
+  int local_1c;
+  
+  *(AppJava_ **)this = param_1;
+  *(_jobject ***)(this + 4) = param_2;
+  piVar6 = *(int **)(param_1 + 4);
+  uStack_24 = FUN_0026c57c(piVar6,*param_2);
+  local_28 = piVar6;
+  local_20 = (**(code **)(*piVar6 + 0x7c))(piVar6);
+  iVar1 = (**(code **)(*piVar6 + 0x84))
+                    (piVar6,local_20,"loadClass","(Ljava/lang/String;)Ljava/lang/Class;");
+  iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
+  if (iVar2 != 0) {
+    (**(code **)(*piVar6 + 0x40))(piVar6);
+    (**(code **)(*piVar6 + 0x44))(piVar6);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar6,iVar2);
+  }
+  if (iVar1 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+  }
+  local_1c = iVar1;
+  uVar3 = FUN_00269030(&local_28,"com/oculus/vrshell/HostPlatformPackages");
+  iVar1 = (**(code **)(*piVar6 + 0x84))
+                    (piVar6,uVar3,"<init>","(Lcom/oculus/vrshell/ShellApplication;)V");
+  iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
+  if (iVar2 == 0) {
+    if (iVar1 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    }
+    uVar4 = FUN_0026cd08(piVar6,uVar3,iVar1,**(undefined4 **)(this + 4));
+    uVar5 = (**(code **)(*piVar6 + 0x54))(piVar6,uVar4);
+    *(undefined4 *)(this + 8) = uVar5;
+    (**(code **)(*piVar6 + 0x5c))(piVar6,uVar4);
+    iVar1 = (**(code **)(*piVar6 + 0x84))
+                      (piVar6,uVar3,"getPackageInfoJson","(Ljava/lang/String;)Ljava/lang/String;");
+    iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
+    if (iVar2 == 0) {
+      if (iVar1 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+      }
+      *(int *)(this + 0xc) = iVar1;
+      (**(code **)(*piVar6 + 0x5c))(piVar6,uVar3);
+      (**(code **)(*local_28 + 0x5c))(local_28,uStack_24);
+      (**(code **)(*local_28 + 0x5c))(local_28,local_20);
+      return this;
+    }
+    (**(code **)(*piVar6 + 0x40))(piVar6);
+    (**(code **)(*piVar6 + 0x44))(piVar6);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar6,iVar2);
+  }
+  (**(code **)(*piVar6 + 0x40))(piVar6);
+  (**(code **)(*piVar6 + 0x44))(piVar6);
+                    /* WARNING: Subroutine does not return */
+  FUN_0026c658(piVar6,iVar2);
+}
+
+
+// ==== 00271248  Initialize  size=60
+
+/* VrPlatformHelper::Initialize(AppJava_ const&) */
+
+void __thiscall VrPlatformHelper::Initialize(VrPlatformHelper *this,AppJava_ *param_1)
+
+{
+  int iVar1;
+  char *pcVar2;
+  
+  iVar1 = FUN_00271290(this,*(undefined4 *)param_1,*(undefined4 *)(param_1 + 4),
+                       *(undefined4 *)(param_1 + 8),0,0x40240000);
+  pcVar2 = "runtimeSDKClient.InitClient SUCCESS";
+  if (iVar1 == 0) {
+    pcVar2 = "runtimeSDKClient.InitClient FAILED";
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Core/VrPlatformHelper.cpp",pcVar2);
+  return;
+}
+
+
+// ==== 003f50a4  Java_com_oculus_common_navigation_RssdkHelper_nativeReportKeyCategory  size=36
+
+void Java_com_oculus_common_navigation_RssdkHelper_nativeReportKeyCategory
+               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+               undefined4 param_5)
+
+{
+  undefined4 local_10;
+  undefined1 local_9;
+  
+  local_10 = param_5;
+  local_9 = 0;
+  FUN_003f50ec(param_3,&local_10,&local_9,2,0);
+  return;
+}
+
+
+// ==== 003f4ff8  Java_com_oculus_common_navigation_RssdkHelper_nativeRssdkInit  size=140
+
+int * Java_com_oculus_common_navigation_RssdkHelper_nativeRssdkInit
+                (int *param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 local_24;
+  undefined4 local_20;
+  undefined4 local_1c;
+  
+  (**(code **)(*param_1 + 0x36c))(param_1,&local_24);
+  piVar1 = (int *)__wrap__Znwj(0x528);
+  FUN_0057a3f4(piVar1,0x528);
+  FUN_00271b30(piVar1);
+  *piVar1 = (int)&DAT_005842c4;
+  iVar2 = FUN_00271290(piVar1,local_24,param_1,param_3,0,0x40240000);
+  if (iVar2 == 0) {
+    (**(code **)(*piVar1 + 8))(piVar1);
+    FUN_004fdb5c("arvr/apps/SystemShell/Common/Navigation/cpp/RssdkHelperJNI.cpp",
+                 "NativeRssdkInit InitClient attempt FAILED on try %i",1);
+    local_1c = 0;
+    local_20 = 100000000;
+    std::__ndk1::this_thread::sleep_for((duration *)&local_20);
+    FUN_004fdb5c("arvr/apps/SystemShell/Common/Navigation/cpp/RssdkHelperJNI.cpp",
+                 "NativeRssdkInit InitClient FAILED after %i attempts",1);
+  }
+  return piVar1;
+}
+
+
 // ==== 001ea4f8  FUN_001ea4f8  size=858
 
 void FUN_001ea4f8(int param_1,int param_2)
@@ -5734,6 +5943,93 @@ void FUN_00217d20(int param_1)
                "Exiting thread cleanly.");
   std::__ndk1::condition_variable::notify_one();
   return;
+}
+
+
+// ==== 002754f0  VrPlatformOpenXr  size=282
+
+/* VrPlatformOpenXr::VrPlatformOpenXr(AppJava_ const&, OverlayType) */
+
+VrPlatformOpenXr * __thiscall
+VrPlatformOpenXr::VrPlatformOpenXr(VrPlatformOpenXr *this,undefined4 param_1,undefined4 param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  
+  *(undefined4 *)(this + 4) = param_1;
+  *(undefined4 *)(this + 0xa0) = 5;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0xc) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  *(undefined4 *)(this + 0x10) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  *(undefined4 *)(this + 0x14) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  *(undefined ***)this = &PTR_FUN_002756d4_1_00584768;
+  *(undefined4 *)(this + 0x28) = 0;
+  *(undefined4 *)(this + 0x18) = 0;
+  *(undefined4 *)(this + 0x1c) = 0;
+  *(undefined4 *)(this + 0x50) = 0x2d;
+  *(undefined4 *)(this + 0x54) = 0;
+  *(undefined4 *)(this + 0x58) = 0;
+  *(undefined4 *)(this + 0x5c) = 0;
+  FUN_0057a3f4(this + 0xa4,0x124);
+  *(undefined4 *)(this + 0x2c4) = 0;
+  *(undefined8 *)(this + 0x2d4) = 0xffffffffffffffff;
+  *(undefined8 *)(this + 0x2dc) = 0;
+  *(undefined4 *)(this + 0x2cc) = 0;
+  *(undefined4 *)(this + 0x2d0) = 0;
+  *(undefined4 *)(this + 0x208) = 0;
+  *(undefined4 *)(this + 0x1c8) = 0x2d;
+  *(undefined4 *)(this + 0x1cc) = 0;
+  *(undefined4 *)(this + 0x1d0) = 0;
+  *(undefined4 *)(this + 0x1d4) = 0;
+  *(undefined4 *)(this + 0x2c7) = 0;
+  *(undefined4 *)(this + 0x2e4) = param_3;
+  uVar3 = __wrap__Znwj(0x528);
+  FUN_00270f38();
+  *(undefined4 *)(this + 0x2e8) = uVar3;
+  uVar3 = __wrap__Znwj(0x20);
+  FUN_002798ec(uVar3,this);
+  *(undefined4 *)(this + 0x2ec) = uVar3;
+  uVar3 = __wrap__Znwj(0x20);
+  FUN_00278a14();
+  *(undefined4 *)(this + 0x2f0) = uVar3;
+  uVar3 = __wrap__Znwj(0x1c);
+  FUN_00278cfc(uVar3,this);
+  *(undefined4 *)(this + 0x2f4) = uVar3;
+  uVar4 = __wrap__Znwj(8);
+  FUN_002789b8(uVar4,*(undefined4 *)(this + 0x2f0));
+  *(undefined4 *)(this + 0x334) = 0x3f800000;
+  uVar3 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar1 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar2 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  *(undefined2 *)(this + 0x358) = 1;
+  *(undefined4 *)(this + 0x32c) = 0;
+  *(undefined4 *)(this + 0x330) = 0;
+  *(undefined4 *)(this + 0x370) = 0;
+  this[0x35a] = (VrPlatformOpenXr)0x0;
+  *(VrPlatformOpenXr **)(this + 0x348) = this + 0x34c;
+  *(undefined4 *)(this + 0x34c) = 0;
+  *(undefined4 *)(this + 0x350) = 0;
+  *(undefined4 *)(this + 0x2f8) = uVar4;
+  *(undefined4 *)(this + 0x2fc) = 0;
+  *(undefined4 *)(this + 0x300) = uVar3;
+  *(undefined4 *)(this + 0x304) = uVar1;
+  *(undefined4 *)(this + 0x308) = uVar2;
+  *(undefined4 *)(this + 0x30c) = 0;
+  *(undefined4 *)(this + 0x310) = uVar3;
+  *(undefined4 *)(this + 0x314) = uVar1;
+  *(undefined4 *)(this + 0x318) = uVar2;
+  *(undefined4 *)(this + 0x31c) = 0;
+  *(undefined4 *)(this + 800) = uVar3;
+  *(undefined4 *)(this + 0x324) = uVar1;
+  *(undefined4 *)(this + 0x328) = uVar2;
+  *(undefined4 *)(this + 0x338) = 0;
+  *(undefined4 *)(this + 0x33c) = uVar3;
+  *(undefined4 *)(this + 0x340) = uVar1;
+  *(undefined4 *)(this + 0x344) = uVar2;
+  return this;
 }
 
 

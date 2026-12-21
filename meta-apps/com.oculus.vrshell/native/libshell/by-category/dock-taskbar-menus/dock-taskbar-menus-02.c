@@ -1,6 +1,11 @@
 // dock-taskbar-menus part 2 of 2. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   001edba0  FUN_001edba0  [none]
+//   001edc90  FUN_001edc90  [none]
+//   001ede06  FUN_001ede06  [none]
+//   001ede42  FUN_001ede42  [none]
+//   001ede48  FUN_001ede48  [none]
 //   001ede4e  FUN_001ede4e  [none]
 //   001ede58  FUN_001ede58  [none]
 //   001ede60  FUN_001ede60  [none]
@@ -18,7 +23,6 @@
 //   001f0eb4  FUN_001f0eb4  [none]
 //   001f30c0  FUN_001f30c0  [none]
 //   001f313c  FUN_001f313c  [none]
-//   001f3170  _INIT_49  [symbol]
 //   002afa04  FUN_002afa04  [none]
 //   002afa12  FUN_002afa12  [none]
 //   002afa8c  FUN_002afa8c  [none]
@@ -32,6 +36,226 @@
 //   002b7fb6  FUN_002b7fb6  [none]
 //   002b804c  FUN_002b804c  [none]
 //   002b8788  FUN_002b8788  [none]
+
+// ==== 001edba0  FUN_001edba0  size=232
+
+void FUN_001edba0(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined8 *puVar3;
+  float fVar4;
+  undefined8 local_98;
+  undefined4 uStack_90;
+  undefined4 local_8c;
+  undefined4 uStack_88;
+  undefined4 local_84;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 local_70;
+  float local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined4 local_60;
+  undefined4 local_5c;
+  undefined1 auStack_58 [64];
+  
+  puVar3 = &local_98;
+  uStack_90 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uStack_78 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uStack_88 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  uStack_7c = *(undefined4 *)(param_1 + 0x2c);
+  local_6c = *(float *)(param_1 + 0x30);
+  local_70 = 0x3f800000;
+  local_5c = 0x3f800000;
+  local_84 = 0x3f800000;
+  local_98._0_4_ = 0x3f800000;
+  local_68 = 0;
+  local_8c = *(undefined4 *)(param_1 + 0x28);
+  local_80 = 0;
+  local_98._4_4_ = 0;
+  local_64 = 0;
+  local_60 = 0;
+  uStack_74 = uStack_88;
+  FUN_001a6c6c(auStack_58,&local_98,param_1 + 0x34);
+  FUN_003ccb98(*(undefined4 *)(param_1 + 0xac),auStack_58);
+  if (*(int *)(param_1 + 0x20) != 6) {
+    if (3 < *(int *)(param_1 + 0x20) - 1U) {
+      return;
+    }
+    uVar2 = *(undefined4 *)(param_1 + 0xb0);
+    puVar3 = &DAT_00687148;
+    goto LAB_001edc7e;
+  }
+  iVar1 = FUN_00283960(*(undefined4 *)(param_1 + 0xb0));
+  local_6c = *(float *)(param_1 + 0x7c);
+  if (*(int *)(param_1 + 0x20) == 6) {
+    fVar4 = *(float *)(iVar1 + 0x2c) - local_6c;
+    if (fVar4 <= 0.0) goto LAB_001edc54;
+    uStack_7c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    uStack_78 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    uStack_74 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    uVar2 = *(undefined4 *)(param_1 + 0xb0);
+    local_6c = *(float *)(iVar1 + 0x2c) + fVar4 * -0.05;
+  }
+  else {
+LAB_001edc54:
+    uStack_7c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    uStack_78 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    uStack_74 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    uVar2 = *(undefined4 *)(param_1 + 0xb0);
+  }
+  local_80 = 0;
+  local_98._4_4_ = 0;
+  local_70 = 0x3f800000;
+  local_64 = 0;
+  local_68 = 0;
+  local_5c = 0x3f800000;
+  local_84 = 0x3f800000;
+  local_98._0_4_ = 0x3f800000;
+  local_60 = 0;
+  uStack_90 = uStack_7c;
+  local_8c = uStack_78;
+  uStack_88 = uStack_74;
+LAB_001edc7e:
+  FUN_003ccb98(uVar2,puVar3);
+  return;
+}
+
+
+// ==== 001edc90  FUN_001edc90  size=374
+
+void FUN_001edc90(int param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  float fVar3;
+  float fVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  float local_b0;
+  float local_ac;
+  float local_a8;
+  float local_a4;
+  float local_70;
+  float local_6c;
+  float fStack_68;
+  undefined4 local_64;
+  float local_60;
+  float local_5c;
+  float local_58;
+  undefined4 uStack_54;
+  float local_50;
+  float local_4c;
+  float local_48;
+  undefined4 local_44;
+  undefined4 uStack_40;
+  undefined4 local_3c;
+  undefined4 uStack_38;
+  undefined4 local_34;
+  
+  FUN_001ede60();
+  FUN_001edba0(param_1);
+  uVar1 = 0;
+  uVar5 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar6 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar7 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  local_58 = 0.0;
+  uStack_54 = *(undefined4 *)(param_2 + 0x1c);
+  local_44 = *(undefined4 *)(param_2 + 0x2c);
+  local_6c = 0.0;
+  local_64 = *(undefined4 *)(param_2 + 0xc);
+  local_34 = 0x3f800000;
+  local_48 = 1.0;
+  local_5c = 1.0;
+  local_70 = 1.0;
+  local_3c = 0;
+  uStack_38 = 0;
+  uStack_40 = 0;
+  fStack_68 = (float)uVar5;
+  local_60 = (float)uVar7;
+  local_50 = (float)uVar6;
+  local_4c = (float)uVar7;
+  FUN_003ccb98(*(undefined4 *)(param_1 + 0xb8),&local_70);
+  uVar2 = *(undefined4 *)(param_1 + 0xbc);
+  FUN_001ee308(&local_b0,param_2);
+  local_34 = 0x3f800000;
+  uStack_54 = 0;
+  local_64 = 0;
+  fVar4 = local_a4 * local_a4 - local_b0 * local_b0;
+  local_4c = local_a4 * local_b0 + local_ac * local_a8;
+  fVar3 = local_ac * local_ac;
+  local_58 = local_ac * local_a8 - local_a4 * local_b0;
+  local_50 = local_b0 * local_a8 - local_a4 * local_ac;
+  local_60 = local_b0 * local_ac + local_a4 * local_a8;
+  fStack_68 = local_a4 * local_ac + local_b0 * local_a8;
+  local_6c = local_b0 * local_ac - local_a4 * local_a8;
+  local_a8 = local_a8 * local_a8;
+  local_4c = local_4c + local_4c;
+  local_50 = local_50 + local_50;
+  local_58 = local_58 + local_58;
+  local_60 = local_60 + local_60;
+  fStack_68 = fStack_68 + fStack_68;
+  local_6c = local_6c + local_6c;
+  local_48 = (fVar4 - fVar3) + local_a8;
+  local_5c = (fVar4 + fVar3) - local_a8;
+  local_70 = ((local_a4 * local_a4 + local_b0 * local_b0) - fVar3) - local_a8;
+  local_44 = uVar1;
+  uStack_40 = uVar5;
+  local_3c = uVar6;
+  uStack_38 = uVar7;
+  FUN_003ccb98(uVar2,&local_70);
+  if (*(int *)(param_1 + 0x20) == 6 || *(int *)(param_1 + 0x20) == 3) {
+    uVar1 = FUN_003cccfc(*(undefined4 *)(param_1 + 0xbc));
+    FUN_001b4790(&local_b0,uVar1);
+    uVar1 = FUN_003cccfc(*(undefined4 *)(param_1 + 0xac));
+    FUN_001a6c6c(&local_70,&local_b0,uVar1);
+    FUN_003ccb98(*(undefined4 *)(param_1 + 0xc0),&local_70);
+  }
+  return;
+}
+
+
+// ==== 001ede06  FUN_001ede06  size=48
+
+void FUN_001ede06(int param_1,undefined4 param_2,undefined4 param_3,int *param_4)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  
+  uVar1 = FUN_0025e054(param_2);
+  iVar2 = *param_4;
+  *(bool *)(param_1 + 0xf0) = iVar2 == 0;
+  FUN_001edc90(param_1,uVar1);
+  FUN_00377f24(*(undefined4 *)(param_1 + 0x1c),param_3,iVar2);
+  return;
+}
+
+
+// ==== 001ede42  FUN_001ede42  size=6
+
+undefined1 FUN_001ede42(int param_1)
+
+{
+  return *(undefined1 *)(param_1 + 0xf0);
+}
+
+
+// ==== 001ede48  FUN_001ede48  size=6
+
+void FUN_001ede48(int param_1,undefined1 param_2)
+
+{
+  *(undefined1 *)(param_1 + 0xf1) = param_2;
+  return;
+}
+
 
 // ==== 001ede4e  FUN_001ede4e  size=10
 
@@ -2352,133 +2576,6 @@ int FUN_001f313c(int param_1,int param_2)
     return 0;
   }
   return param_1 + 4;
-}
-
-
-// ==== 001f3170  _INIT_49  size=656
-
-void _INIT_49(void)
-
-{
-  undefined1 auVar1 [16];
-  int iVar2;
-  undefined4 local_3c;
-  undefined4 local_38;
-  undefined4 local_34;
-  undefined4 local_30;
-  undefined4 local_2c;
-  undefined4 local_28;
-  
-  DAT_00688628 = 0x3c9374bc;
-  DAT_0068862c = 0x3c9374bc;
-  local_28 = 0x43e00000;
-  local_2c = 0x43400000;
-  DAT_00688620 = 0x3ca3d70a;
-  DAT_00688624 = 0x3ca3d70a;
-  local_30 = 0x40e00000;
-  local_34 = 0x40400000;
-  FUN_0037260c(&DAT_006886f0,&local_2c,&local_34);
-  local_2c = 0x3f800000;
-  local_28 = 0x3f800000;
-  FUN_00372638(&DAT_00688708,&DAT_006886f0,&local_2c);
-  local_28 = 6;
-  local_2c = 0;
-  FUN_0037264a(&DAT_00688630,&DAT_006886f0,&local_2c);
-  local_28 = 6;
-  local_2c = 2;
-  FUN_0037264a(&DAT_00688640,&DAT_006886f0,&local_2c);
-  local_28 = 5;
-  local_2c = 1;
-  FUN_0037264a(&DAT_00688650,&DAT_006886f0,&local_2c);
-  local_28 = 4;
-  local_2c = 0;
-  FUN_0037264a(&DAT_00688660,&DAT_00688708,&local_2c);
-  local_2c = 1;
-  local_28 = 1;
-  FUN_0037264a(&DAT_00688720,&DAT_00688708,&local_2c);
-  local_30 = 3;
-  local_34 = 1;
-  FUN_0037264a(&DAT_00688730,&DAT_006886f0,&local_34);
-  local_2c = 1;
-  local_28 = 0;
-  FUN_0037264a(&DAT_00688740,&DAT_00688708,&local_2c);
-  local_34 = 1;
-  local_30 = 2;
-  FUN_0037264a(&DAT_00688750,&DAT_006886f0,&local_34);
-  local_2c = 2;
-  local_28 = 1;
-  FUN_0037264a(&DAT_00688760,&DAT_00688708,&local_2c);
-  local_34 = 2;
-  local_30 = 3;
-  FUN_0037264a(&DAT_00688770,&DAT_006886f0,&local_34);
-  local_2c = 0;
-  local_28 = 0;
-  FUN_0037264a(&DAT_006887a0,&DAT_00688708,&local_2c);
-  local_34 = 0;
-  local_30 = 2;
-  FUN_0037264a(&DAT_006887b0,&DAT_006886f0,&local_34);
-  local_3c = 1;
-  local_38 = 4;
-  FUN_0037264a(&DAT_006887c0,&DAT_00688708,&local_3c);
-  local_2c = 2;
-  local_28 = 0;
-  FUN_0037264a(&DAT_006887d0,&DAT_00688708,&local_2c);
-  local_34 = 2;
-  local_30 = 2;
-  FUN_0037264a(&DAT_006887e0,&DAT_006886f0,&local_34);
-  local_3c = 0;
-  local_38 = 5;
-  FUN_0037264a(&DAT_006887f0,&DAT_00688708,&local_3c);
-  local_2c = 0;
-  local_28 = 1;
-  FUN_0037264a(&DAT_00688800,&DAT_00688708,&local_2c);
-  local_34 = 0;
-  local_30 = 3;
-  FUN_0037264a(&DAT_00688810,&DAT_006886f0,&local_34);
-  local_38 = 5;
-  local_3c = 2;
-  FUN_0037264a(&DAT_00688820,&DAT_00688708,&local_3c);
-  local_2c = 2;
-  local_28 = 4;
-  FUN_0037264a(&DAT_00688780,&DAT_00688708,&local_2c);
-  local_34 = 1;
-  local_30 = 2;
-  FUN_0037264a(&DAT_00688790,&DAT_006886f0,&local_34);
-  auVar1._8_8_ = SUB128(SUB1612((undefined1  [16])0x0,4),4);
-  auVar1._0_8_ = 0x3f8000003f800000;
-  auVar1 = auVar1 << 0x40 | auVar1;
-  DAT_00688690._0_4_ = *(undefined4 *)auVar1;
-  DAT_00688690._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x4);
-  DAT_00688698._0_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x8);
-  DAT_00688698._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0xc);
-  DAT_00688680 = 0x3f6666663f666666;
-  DAT_00688688 = 0x3f0000003f666666;
-  DAT_00688670 = 0x3f6666663f666666;
-  DAT_00688678 = 0x3f8000003f666666;
-  DAT_00688614 = (void *)0x0;
-  DAT_00688618 = 0;
-  DAT_006886b0 = 0x3e99999a3e99999a;
-  DAT_006886b8 = 0x3f8000003e99999a;
-  DAT_006886a0 = 0x3f8000003f800000;
-  DAT_006886a8 = 0x3dcccccd3f800000;
-  DAT_0068861c = 0;
-  DAT_006886e0 = 0x3f8000003f800000;
-  DAT_006886e8 = 0xbdcccccd3f800000;
-  DAT_006886c0._0_4_ = (undefined4)DAT_00688690;
-  DAT_006886c0._4_4_ = DAT_00688690._4_4_;
-  DAT_006886c8._0_4_ = (undefined4)DAT_00688698;
-  DAT_006886c8._4_4_ = DAT_00688698._4_4_;
-  DAT_006886d0._0_4_ = (undefined4)DAT_00688690;
-  DAT_006886d0._4_4_ = DAT_00688690._4_4_;
-  DAT_006886d8._0_4_ = (undefined4)DAT_00688698;
-  DAT_006886d8._4_4_ = DAT_00688698._4_4_;
-  DAT_00688614 = (void *)__wrap__Znwj(0x50);
-  iVar2 = (int)DAT_00688614 + 0x50;
-  DAT_0068861c = iVar2;
-  memcpy(DAT_00688614,&DAT_000d5430,0x50);
-  DAT_00688618 = iVar2;
-  __cxa_atexit(&LAB_0019c568_1,&DAT_00688614,&DAT_00594938);
-  return;
 }
 
 

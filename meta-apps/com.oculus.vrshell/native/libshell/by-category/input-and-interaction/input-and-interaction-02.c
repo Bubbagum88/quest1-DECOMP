@@ -1,4 +1,4 @@
-// input-and-interaction part 2 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 2 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   002eff6e  DesktopPanelController__FUN_002eff6e  [neighbor]

@@ -1,6 +1,63 @@
-// input-and-interaction part 14 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 14 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   00222198  FUN_00222198  [none]
+//   0022233c  FUN_0022233c  [none]
+//   002223c8  FUN_002223c8  [none]
+//   00222434  FUN_00222434  [none]
+//   002224a4  FUN_002224a4  [none]
+//   002224fc  FUN_002224fc  [none]
+//   00222558  FUN_00222558  [none]
+//   002225f0  FUN_002225f0  [none]
+//   002226b8  FUN_002226b8  [none]
+//   00222780  FUN_00222780  [none]
+//   00222840  FUN_00222840  [none]
+//   00222964  FUN_00222964  [none]
+//   002229f0  FUN_002229f0  [none]
+//   00222a5c  FUN_00222a5c  [none]
+//   00222acc  FUN_00222acc  [none]
+//   00222b24  FUN_00222b24  [none]
+//   00222b58  FUN_00222b58  [none]
+//   00222c10  FUN_00222c10  [none]
+//   00222cca  FUN_00222cca  [none]
+//   00222e64  FUN_00222e64  [none]
+//   00222f9c  FUN_00222f9c  [none]
+//   00223130  FUN_00223130  [none]
+//   002237e8  FUN_002237e8  [none]
+//   00223944  FUN_00223944  [none]
+//   00223af4  FUN_00223af4  [none]
+//   00223c38  FUN_00223c38  [none]
+//   002241dc  FUN_002241dc  [none]
+//   00227ee8  FUN_00227ee8  [none]
+//   00227f98  FUN_00227f98  [none]
+//   00227fec  FUN_00227fec  [none]
+//   002286e4  FUN_002286e4  [none]
+//   002286fa  FUN_002286fa  [none]
+//   00228848  FUN_00228848  [none]
+//   002288e8  FUN_002288e8  [none]
+//   0022897c  FUN_0022897c  [none]
+//   00228a1c  FUN_00228a1c  [none]
+//   00228a60  FUN_00228a60  [none]
+//   00228a90  FUN_00228a90  [none]
+//   00228ad4  FUN_00228ad4  [none]
+//   00228b04  FUN_00228b04  [none]
+//   00228b48  FUN_00228b48  [none]
+//   00228b78  FUN_00228b78  [none]
+//   00228bbc  FUN_00228bbc  [none]
+//   00228c20  FUN_00228c20  [none]
+//   00228e80  FUN_00228e80  [none]
+//   002297f0  FUN_002297f0  [none]
+//   00229810  FUN_00229810  [none]
+//   00229834  FUN_00229834  [none]
+//   0022a124  FUN_0022a124  [none]
+//   0022a144  FUN_0022a144  [none]
+//   0022a2a4  FUN_0022a2a4  [none]
+//   0022a3e8  FUN_0022a3e8  [none]
+//   0022a494  FUN_0022a494  [none]
+//   0022ac44  FUN_0022ac44  [none]
+//   002bb64c  FUN_002bb64c  [none]
+//   002bb7dc  FUN_002bb7dc  [none]
+//   002bb85a  FUN_002bb85a  [none]
 //   002cd7c8  FUN_002cd7c8  [none]
 //   002cda50  FUN_002cda50  [none]
 //   002cda78  FUN_002cda78  [none]
@@ -92,15 +149,2972 @@
 //   0031aba4  FUN_0031aba4  [none]
 //   0031abd4  FUN_0031abd4  [none]
 //   0031ac18  FUN_0031ac18  [none]
-//   0031ac50  FUN_0031ac50  [none]
-//   0031b22c  FUN_0031b22c  [none]
-//   0031b346  FUN_0031b346  [none]
-//   0031b354  FUN_0031b354  [none]
-//   0031b364  FUN_0031b364  [none]
-//   0031b374  FUN_0031b374  [none]
-//   0031b384  FUN_0031b384  [none]
-//   003c82e8  FUN_003c82e8  [none]
-//   003c836a  FUN_003c836a  [none]
+
+// ==== 00222198  FUN_00222198  size=236
+
+undefined4 * FUN_00222198(undefined4 *param_1,undefined4 *param_2)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *local_2c;
+  undefined4 uStack_28;
+  int *local_24;
+  undefined4 uStack_20;
+  int *local_1c;
+  undefined4 local_18;
+  int *local_14;
+  
+  param_1[2] = 0;
+  *param_1 = &PTR_LAB_00222328_1_00580a90;
+  param_1[1] = 0;
+  local_18 = *param_2;
+  local_14 = (int *)param_2[1];
+  if (local_14 != (int *)0x0) {
+    piVar2 = local_14 + 1;
+    do {
+      ExclusiveAccess(piVar2);
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = *piVar2 + 1;
+  }
+  local_1c = (int *)0x0;
+  local_24 = (int *)0x0;
+  uStack_20 = 0;
+  local_2c = (int *)0x0;
+  uStack_28 = 0;
+  FUN_003d8270(param_1 + 3,&local_18,&uStack_20,&uStack_28,&local_2c);
+  piVar2 = local_2c;
+  local_2c = (int *)0x0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  if (local_24 != (int *)0x0) {
+    piVar2 = local_24 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*local_24 + 8))(local_24);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_1c != (int *)0x0) {
+    piVar2 = local_1c + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*local_1c + 8))(local_1c);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_14 != (int *)0x0) {
+    piVar2 = local_14 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*local_14 + 8))(local_14);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 0022233c  FUN_0022233c  size=24
+
+void FUN_0022233c(__shared_weak_count *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR_LAB_00222328_1_00580a90;
+  std::__ndk1::__shared_weak_count::~__shared_weak_count(param_1);
+  __wrap__ZdlPv();
+  return;
+}
+
+
+// ==== 002223c8  FUN_002223c8  size=104
+
+void FUN_002223c8(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  code *pcVar4;
+  int *piVar5;
+  
+  piVar5 = (int *)param_1[0xb];
+  *param_1 = &PTR_LAB_00222360_1_00580ab8;
+  if (piVar5 == (int *)0x0) {
+LAB_002223f6:
+    piVar5 = (int *)param_1[8];
+    if (param_1 + 4 != piVar5) goto LAB_00222400;
+LAB_00222420:
+    pcVar4 = *(code **)(*piVar5 + 0x10);
+  }
+  else {
+    piVar2 = piVar5 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 != 0) goto LAB_002223f6;
+    (**(code **)(*piVar5 + 8))(piVar5);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    piVar5 = (int *)param_1[8];
+    if (param_1 + 4 == piVar5) goto LAB_00222420;
+LAB_00222400:
+    if (piVar5 == (int *)0x0) goto <EXTERNAL>___wrap__ZdlPv;
+    pcVar4 = *(code **)(*piVar5 + 0x14);
+  }
+  (*pcVar4)();
+<EXTERNAL>___wrap__ZdlPv:
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 00222434  FUN_00222434  size=92
+
+undefined4 * FUN_00222434(int param_1)
+
+{
+  bool bVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  int iVar5;
+  
+  puVar2 = (undefined4 *)__wrap__Znwj(0x30);
+  piVar3 = *(int **)(param_1 + 0x20);
+  *puVar2 = &PTR_LAB_00222360_1_00580ab8;
+  if (piVar3 == (int *)0x0) {
+    uVar4 = 0;
+  }
+  else {
+    if ((int *)(param_1 + 0x10) == piVar3) {
+      puVar2[8] = puVar2 + 4;
+      (**(code **)(*piVar3 + 0xc))();
+      goto LAB_00222472;
+    }
+    uVar4 = (**(code **)(*piVar3 + 8))();
+  }
+  puVar2[8] = uVar4;
+LAB_00222472:
+  iVar5 = *(int *)(param_1 + 0x2c);
+  puVar2[10] = *(undefined4 *)(param_1 + 0x28);
+  puVar2[0xb] = iVar5;
+  if (iVar5 != 0) {
+    piVar3 = (int *)(iVar5 + 4);
+    do {
+      ExclusiveAccess(piVar3);
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = *piVar3 + 1;
+  }
+  return puVar2;
+}
+
+
+// ==== 002224a4  FUN_002224a4  size=82
+
+void FUN_002224a4(int param_1,undefined4 *param_2)
+
+{
+  bool bVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  *param_2 = &PTR_LAB_00222360_1_00580ab8;
+  piVar2 = *(int **)(param_1 + 0x20);
+  if (piVar2 == (int *)0x0) {
+    uVar3 = 0;
+  }
+  else {
+    if ((int *)(param_1 + 0x10) == piVar2) {
+      param_2[8] = param_2 + 4;
+      (**(code **)(**(int **)(param_1 + 0x20) + 0xc))();
+      goto LAB_002224da;
+    }
+    uVar3 = (**(code **)(*piVar2 + 8))();
+  }
+  param_2[8] = uVar3;
+LAB_002224da:
+  param_2[10] = *(undefined4 *)(param_1 + 0x28);
+  iVar4 = *(int *)(param_1 + 0x2c);
+  param_2[0xb] = iVar4;
+  if (iVar4 != 0) {
+    piVar2 = (int *)(iVar4 + 4);
+    do {
+      ExclusiveAccess(piVar2);
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = *piVar2 + 1;
+  }
+  return;
+}
+
+
+// ==== 002224fc  FUN_002224fc  size=92
+
+void FUN_002224fc(int param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = *(int **)(param_1 + 0x2c);
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar4 = *(int **)(param_1 + 0x20);
+      if ((int *)(param_1 + 0x10) == piVar4) goto LAB_0022254c;
+      goto LAB_00222528;
+    }
+  }
+  piVar4 = *(int **)(param_1 + 0x20);
+  if ((int *)(param_1 + 0x10) == piVar4) {
+LAB_0022254c:
+                    /* WARNING: Could not recover jumptable at 0x00222554. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(*piVar4 + 0x10))();
+    return;
+  }
+LAB_00222528:
+  if (piVar4 == (int *)0x0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00222532. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*piVar4 + 0x14))();
+  return;
+}
+
+
+// ==== 00222558  FUN_00222558  size=92
+
+void FUN_00222558(int param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  code *pcVar4;
+  int *piVar5;
+  
+  piVar5 = *(int **)(param_1 + 0x2c);
+  if (piVar5 == (int *)0x0) {
+LAB_0022257a:
+    piVar5 = *(int **)(param_1 + 0x20);
+    if ((int *)(param_1 + 0x10) != piVar5) goto LAB_00222584;
+LAB_002225a4:
+    pcVar4 = *(code **)(*piVar5 + 0x10);
+  }
+  else {
+    piVar2 = piVar5 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 != 0) goto LAB_0022257a;
+    (**(code **)(*piVar5 + 8))(piVar5);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    piVar5 = *(int **)(param_1 + 0x20);
+    if ((int *)(param_1 + 0x10) == piVar5) goto LAB_002225a4;
+LAB_00222584:
+    if (piVar5 == (int *)0x0) goto <EXTERNAL>___wrap__ZdlPv;
+    pcVar4 = *(code **)(*piVar5 + 0x14);
+  }
+  (*pcVar4)();
+<EXTERNAL>___wrap__ZdlPv:
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 002225f0  FUN_002225f0  size=192
+
+int FUN_002225f0(int param_1,int param_2)
+
+{
+  bool bVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int *piVar6;
+  
+  iVar2 = *(int *)(param_2 + 0x18);
+  if (iVar2 == 0) {
+    *(undefined4 *)(param_1 + 0x18) = 0;
+  }
+  else if (param_2 + 8 == iVar2) {
+    *(int *)(param_1 + 0x18) = param_1 + 8;
+    (**(code **)(**(int **)(param_2 + 0x18) + 0xc))();
+  }
+  else {
+    *(int *)(param_1 + 0x18) = iVar2;
+    *(undefined4 *)(param_2 + 0x18) = 0;
+  }
+  *(undefined4 *)(param_1 + 0x20) = 0;
+  *(undefined4 *)(param_1 + 0x24) = 0;
+  uVar4 = *(undefined4 *)(param_2 + 0x20);
+  uVar5 = *(undefined4 *)(param_2 + 0x24);
+  *(undefined4 *)(param_2 + 0x20) = 0;
+  *(undefined4 *)(param_2 + 0x24) = 0;
+  piVar6 = *(int **)(param_1 + 0x24);
+  *(undefined4 *)(param_1 + 0x20) = uVar4;
+  *(undefined4 *)(param_1 + 0x24) = uVar5;
+  if (piVar6 != (int *)0x0) {
+    piVar3 = piVar6 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar2 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar2 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar2 == 0) {
+      (**(code **)(*piVar6 + 8))(piVar6);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  iVar2 = DAT_0068b138;
+  uVar4 = DAT_0068b134;
+  if (DAT_0068b138 != 0) {
+    piVar6 = (int *)(DAT_0068b138 + 4);
+    do {
+      ExclusiveAccess(piVar6);
+      bVar1 = (bool)hasExclusiveAccess(piVar6);
+    } while (!bVar1);
+    *piVar6 = *piVar6 + 1;
+  }
+  *(undefined4 *)(param_2 + 0x20) = uVar4;
+  piVar6 = *(int **)(param_2 + 0x24);
+  *(int *)(param_2 + 0x24) = iVar2;
+  if (piVar6 != (int *)0x0) {
+    piVar3 = piVar6 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar2 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar2 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar2 == 0) {
+      (**(code **)(*piVar6 + 8))(piVar6);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 002226b8  FUN_002226b8  size=100
+
+void FUN_002226b8(int param_1,undefined4 param_2)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  undefined4 local_18;
+  int *local_14;
+  
+  local_18 = *(undefined4 *)(param_1 + 0x20);
+  local_14 = *(int **)(param_1 + 0x24);
+  piVar3 = local_14;
+  if (local_14 != (int *)0x0) {
+    piVar3 = local_14 + 1;
+    do {
+      ExclusiveAccess(piVar3);
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = *piVar3 + 1;
+  }
+  piVar2 = *(int **)(param_1 + 0x18);
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 0x18))(piVar2,&local_18);
+    if (local_14 != (int *)0x0) {
+      piVar3 = local_14 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar3);
+        iVar4 = *piVar3;
+        bVar1 = (bool)hasExclusiveAccess(piVar3);
+      } while (!bVar1);
+      *piVar3 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        (**(code **)(*local_14 + 8))(local_14);
+        std::__ndk1::__shared_weak_count::__release_weak();
+        return;
+      }
+    }
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  FUN_001b683c(0,piVar3,param_2);
+}
+
+
+// ==== 00222780  FUN_00222780  size=190
+
+void FUN_00222780(int *param_1,int *param_2,int *param_3,undefined4 param_4,undefined4 *param_5)
+
+{
+  int *piVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 *puVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  int *piVar8;
+  char *__s1;
+  char *__s2;
+  
+  piVar7 = param_2 + 1;
+  piVar8 = piVar7;
+  if ((int *)*piVar7 == (int *)0x0) {
+LAB_002227d0:
+    iVar2 = *piVar8;
+  }
+  else {
+    __s1 = *(char **)(*param_3 + 4);
+    piVar1 = (int *)*piVar7;
+    piVar8 = param_2 + 1;
+    do {
+      while( true ) {
+        piVar7 = piVar1;
+        __s2 = *(char **)(piVar7[4] + 4);
+        iVar2 = strcmp(__s1,__s2);
+        if (iVar2 < 0) break;
+        uVar3 = strcmp(__s2,__s1);
+        if (uVar3 < 0x80000000) goto LAB_002227d0;
+        piVar8 = piVar7 + 1;
+        piVar1 = (int *)*piVar8;
+        if ((int *)*piVar8 == (int *)0x0) goto LAB_002227d0;
+      }
+      piVar1 = (int *)*piVar7;
+      piVar8 = piVar7;
+    } while ((int *)*piVar7 != (int *)0x0);
+    iVar2 = *piVar7;
+  }
+  if (iVar2 == 0) {
+    puVar4 = (undefined4 *)__wrap__Znwj(0x1c);
+    uVar5 = *(undefined4 *)*param_5;
+    *puVar4 = 0;
+    puVar4[1] = 0;
+    puVar4[2] = piVar7;
+    puVar4[4] = uVar5;
+    puVar4[5] = 0;
+    puVar4[6] = 0;
+    *piVar8 = (int)puVar4;
+    puVar6 = puVar4;
+    if (*(int *)*param_2 != 0) {
+      *param_2 = *(int *)*param_2;
+      puVar6 = (undefined4 *)*piVar8;
+    }
+    FUN_001a706e(param_2[1],puVar6);
+    param_2[2] = param_2[2] + 1;
+    *(undefined1 *)(param_1 + 1) = 1;
+    *param_1 = (int)puVar4;
+    return;
+  }
+  *(undefined1 *)(param_1 + 1) = 0;
+  *param_1 = iVar2;
+  return;
+}
+
+
+// ==== 00222840  FUN_00222840  size=164
+
+undefined4 * FUN_00222840(undefined4 *param_1,undefined4 param_2,undefined4 *param_3)
+
+{
+  bool bVar1;
+  int iVar2;
+  int *piVar3;
+  undefined4 local_20;
+  int *local_1c;
+  undefined4 local_18;
+  int *local_14;
+  
+  param_1[2] = 0;
+  *param_1 = &PTR_LAB_00222950_1_00580b6c;
+  param_1[1] = 0;
+  local_18 = *param_3;
+  local_14 = (int *)param_3[1];
+  if (local_14 != (int *)0x0) {
+    piVar3 = local_14 + 1;
+    do {
+      ExclusiveAccess(piVar3);
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = *piVar3 + 1;
+  }
+  local_20 = 0;
+  local_1c = (int *)0x0;
+  FUN_003d1680(param_1 + 4,param_2,&local_18,&local_20);
+  if (local_1c != (int *)0x0) {
+    piVar3 = local_1c + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar2 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar2 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar2 == 0) {
+      (**(code **)(*local_1c + 8))(local_1c);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_14 != (int *)0x0) {
+    piVar3 = local_14 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar2 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar2 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar2 == 0) {
+      (**(code **)(*local_14 + 8))(local_14);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 00222964  FUN_00222964  size=24
+
+void FUN_00222964(__shared_weak_count *param_1)
+
+{
+  *(undefined ***)param_1 = &PTR_LAB_00222950_1_00580b6c;
+  std::__ndk1::__shared_weak_count::~__shared_weak_count(param_1);
+  __wrap__ZdlPv();
+  return;
+}
+
+
+// ==== 002229f0  FUN_002229f0  size=104
+
+void FUN_002229f0(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  code *pcVar4;
+  int *piVar5;
+  
+  piVar5 = (int *)param_1[0xb];
+  *param_1 = &PTR_LAB_00222988_1_00580b94;
+  if (piVar5 == (int *)0x0) {
+LAB_00222a1e:
+    piVar5 = (int *)param_1[8];
+    if (param_1 + 4 != piVar5) goto LAB_00222a28;
+LAB_00222a48:
+    pcVar4 = *(code **)(*piVar5 + 0x10);
+  }
+  else {
+    piVar2 = piVar5 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 != 0) goto LAB_00222a1e;
+    (**(code **)(*piVar5 + 8))(piVar5);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    piVar5 = (int *)param_1[8];
+    if (param_1 + 4 == piVar5) goto LAB_00222a48;
+LAB_00222a28:
+    if (piVar5 == (int *)0x0) goto <EXTERNAL>___wrap__ZdlPv;
+    pcVar4 = *(code **)(*piVar5 + 0x14);
+  }
+  (*pcVar4)();
+<EXTERNAL>___wrap__ZdlPv:
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 00222a5c  FUN_00222a5c  size=92
+
+undefined4 * FUN_00222a5c(int param_1)
+
+{
+  bool bVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  undefined4 uVar4;
+  int iVar5;
+  
+  puVar2 = (undefined4 *)__wrap__Znwj(0x30);
+  piVar3 = *(int **)(param_1 + 0x20);
+  *puVar2 = &PTR_LAB_00222988_1_00580b94;
+  if (piVar3 == (int *)0x0) {
+    uVar4 = 0;
+  }
+  else {
+    if ((int *)(param_1 + 0x10) == piVar3) {
+      puVar2[8] = puVar2 + 4;
+      (**(code **)(*piVar3 + 0xc))();
+      goto LAB_00222a9a;
+    }
+    uVar4 = (**(code **)(*piVar3 + 8))();
+  }
+  puVar2[8] = uVar4;
+LAB_00222a9a:
+  iVar5 = *(int *)(param_1 + 0x2c);
+  puVar2[10] = *(undefined4 *)(param_1 + 0x28);
+  puVar2[0xb] = iVar5;
+  if (iVar5 != 0) {
+    piVar3 = (int *)(iVar5 + 4);
+    do {
+      ExclusiveAccess(piVar3);
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = *piVar3 + 1;
+  }
+  return puVar2;
+}
+
+
+// ==== 00222acc  FUN_00222acc  size=82
+
+void FUN_00222acc(int param_1,undefined4 *param_2)
+
+{
+  bool bVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  
+  *param_2 = &PTR_LAB_00222988_1_00580b94;
+  piVar2 = *(int **)(param_1 + 0x20);
+  if (piVar2 == (int *)0x0) {
+    uVar3 = 0;
+  }
+  else {
+    if ((int *)(param_1 + 0x10) == piVar2) {
+      param_2[8] = param_2 + 4;
+      (**(code **)(**(int **)(param_1 + 0x20) + 0xc))();
+      goto LAB_00222b02;
+    }
+    uVar3 = (**(code **)(*piVar2 + 8))();
+  }
+  param_2[8] = uVar3;
+LAB_00222b02:
+  param_2[10] = *(undefined4 *)(param_1 + 0x28);
+  iVar4 = *(int *)(param_1 + 0x2c);
+  param_2[0xb] = iVar4;
+  if (iVar4 != 0) {
+    piVar2 = (int *)(iVar4 + 4);
+    do {
+      ExclusiveAccess(piVar2);
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = *piVar2 + 1;
+  }
+  return;
+}
+
+
+// ==== 00222b24  FUN_00222b24  size=34
+
+int FUN_00222b24(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "NSt6__ndk16__bindIRNS_8functionIFv12ComponentPtrIN5Shaka25GrabbableSurfaceComponentEERKN4isdk11interaction12PointerEventEEEEJS5_RKNS_12placeholders4__phILi1EEEEEE"
+      ) && (iVar1 = strcmp(*(char **)(param_2 + 4),
+                           "NSt6__ndk16__bindIRNS_8functionIFv12ComponentPtrIN5Shaka25GrabbableSurfaceComponentEERKN4isdk11interaction12PointerEventEEEEJS5_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 8;
+}
+
+
+// ==== 00222b58  FUN_00222b58  size=184
+
+int * FUN_00222b58(int *param_1,int param_2)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  
+  piVar5 = *(int **)(param_2 + 4);
+  if (*(int **)(param_2 + 4) == (int *)0x0) {
+    piVar5 = (int *)(param_2 + 8);
+    piVar4 = (int *)*piVar5;
+    if (*piVar4 != param_2) {
+      do {
+        iVar3 = *piVar5;
+        piVar5 = (int *)(iVar3 + 8);
+        piVar4 = (int *)*piVar5;
+      } while (*piVar4 != iVar3);
+    }
+  }
+  else {
+    do {
+      piVar4 = piVar5;
+      piVar5 = (int *)*piVar4;
+    } while ((int *)*piVar4 != (int *)0x0);
+  }
+  if (*param_1 == param_2) {
+    *param_1 = (int)piVar4;
+  }
+  param_1[2] = param_1[2] + -1;
+  FUN_001e8496(param_1[1],param_2);
+  piVar5 = *(int **)(param_2 + 0x2c);
+  if (piVar5 != (int *)0x0) {
+    piVar2 = piVar5 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar5 + 8))(piVar5);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar5 = *(int **)(param_2 + 0x24);
+      goto joined_r0x00222bbc;
+    }
+  }
+  piVar5 = *(int **)(param_2 + 0x24);
+joined_r0x00222bbc:
+  if (piVar5 != (int *)0x0) {
+    piVar2 = piVar5 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar5 + 8))(piVar5);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      __wrap__ZdlPv(param_2);
+      return piVar4;
+    }
+  }
+  __wrap__ZdlPv(param_2);
+  return piVar4;
+}
+
+
+// ==== 00222c10  FUN_00222c10  size=166
+
+void FUN_00222c10(uint *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  undefined8 *puVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  uint uVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  bool bVar13;
+  undefined8 uVar14;
+  
+  uVar1 = FUN_0022ba38();
+  puVar2 = (uint *)FUN_0023f938(param_2,uVar1);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if (puVar2[1] - *puVar2 == 0) {
+    return;
+  }
+  FUN_001a6978(param_1,(int)(puVar2[1] - *puVar2) >> 2);
+  puVar12 = (undefined8 *)*puVar2;
+  uVar3 = puVar2[1] - (int)puVar12;
+  if (uVar3 == 0) {
+    return;
+  }
+  uVar10 = uVar3 | (int)uVar3 >> 0x1f;
+  uVar6 = (int)puVar12 - puVar2[1];
+  puVar11 = (undefined8 *)*param_1;
+  if (0 < (int)uVar10) {
+    uVar10 = 1;
+  }
+  if ((int)uVar3 < (int)uVar6) {
+    uVar3 = uVar6;
+  }
+  uVar10 = uVar10 * (uVar3 >> 2);
+  uVar3 = 1;
+  if (1 < uVar10) {
+    uVar3 = uVar10;
+  }
+  if (1 < uVar3) {
+    puVar4 = (undefined8 *)((int)puVar12 + uVar3 * 4);
+    bVar13 = puVar11 < puVar4;
+    if (bVar13) {
+      puVar4 = (undefined8 *)((int)puVar11 + uVar3 * 4);
+    }
+    if (!bVar13 || puVar4 <= puVar12) {
+      uVar10 = uVar3 & 0xfffffffe;
+      puVar4 = puVar12;
+      puVar7 = puVar11;
+      uVar6 = uVar10;
+      do {
+        uVar14 = *puVar4;
+        puVar4 = puVar4 + 1;
+        uVar6 = uVar6 - 2;
+        *puVar7 = uVar14;
+        puVar7 = puVar7 + 1;
+      } while (uVar6 != 0);
+      if (uVar3 == uVar10) {
+        return;
+      }
+      goto LAB_00222c9a;
+    }
+  }
+  uVar10 = 0;
+LAB_00222c9a:
+  iVar9 = uVar3 - uVar10;
+  puVar5 = (undefined4 *)((int)puVar12 + uVar10 * 4);
+  puVar8 = (undefined4 *)((int)puVar11 + uVar10 * 4);
+  do {
+    iVar9 = iVar9 + -1;
+    *puVar8 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar8 = puVar8 + 1;
+  } while (iVar9 != 0);
+  return;
+}
+
+
+// ==== 00222cca  FUN_00222cca  size=166
+
+void FUN_00222cca(uint *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  undefined8 *puVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  uint uVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  bool bVar13;
+  undefined8 uVar14;
+  
+  uVar1 = FUN_0021c6c0();
+  puVar2 = (uint *)FUN_0023f938(param_2,uVar1);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if (puVar2[1] - *puVar2 == 0) {
+    return;
+  }
+  FUN_001a6978(param_1,(int)(puVar2[1] - *puVar2) >> 2);
+  puVar12 = (undefined8 *)*puVar2;
+  uVar3 = puVar2[1] - (int)puVar12;
+  if (uVar3 == 0) {
+    return;
+  }
+  uVar10 = uVar3 | (int)uVar3 >> 0x1f;
+  uVar6 = (int)puVar12 - puVar2[1];
+  puVar11 = (undefined8 *)*param_1;
+  if (0 < (int)uVar10) {
+    uVar10 = 1;
+  }
+  if ((int)uVar3 < (int)uVar6) {
+    uVar3 = uVar6;
+  }
+  uVar10 = uVar10 * (uVar3 >> 2);
+  uVar3 = 1;
+  if (1 < uVar10) {
+    uVar3 = uVar10;
+  }
+  if (1 < uVar3) {
+    puVar4 = (undefined8 *)((int)puVar12 + uVar3 * 4);
+    bVar13 = puVar11 < puVar4;
+    if (bVar13) {
+      puVar4 = (undefined8 *)((int)puVar11 + uVar3 * 4);
+    }
+    if (!bVar13 || puVar4 <= puVar12) {
+      uVar10 = uVar3 & 0xfffffffe;
+      puVar4 = puVar12;
+      puVar7 = puVar11;
+      uVar6 = uVar10;
+      do {
+        uVar14 = *puVar4;
+        puVar4 = puVar4 + 1;
+        uVar6 = uVar6 - 2;
+        *puVar7 = uVar14;
+        puVar7 = puVar7 + 1;
+      } while (uVar6 != 0);
+      if (uVar3 == uVar10) {
+        return;
+      }
+      goto LAB_00222d54;
+    }
+  }
+  uVar10 = 0;
+LAB_00222d54:
+  iVar9 = uVar3 - uVar10;
+  puVar5 = (undefined4 *)((int)puVar12 + uVar10 * 4);
+  puVar8 = (undefined4 *)((int)puVar11 + uVar10 * 4);
+  do {
+    iVar9 = iVar9 + -1;
+    *puVar8 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar8 = puVar8 + 1;
+  } while (iVar9 != 0);
+  return;
+}
+
+
+// ==== 00222e64  FUN_00222e64  size=122
+
+int FUN_00222e64(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a184 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_00254968();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_0057e7d0,
+                 "InteractionComponent","Shell",0,&local_24,iVar2,&LAB_00222f10_1);
+    DAT_0068a184 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a184;
+    }
+  }
+  return DAT_0068a184;
+}
+
+
+// ==== 00222f9c  FUN_00222f9c  size=12
+
+void FUN_00222f9c(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_FUN_0019220e_1_00580c5c;
+  return;
+}
+
+
+// ==== 00223130  FUN_00223130  size=1464
+
+/* WARNING: Removing unreachable block (ram,0x002232ea) */
+/* WARNING: Removing unreachable block (ram,0x002232f0) */
+/* WARNING: Removing unreachable block (ram,0x002232f6) */
+/* WARNING: Removing unreachable block (ram,0x002232fa) */
+/* WARNING: Removing unreachable block (ram,0x002232fe) */
+/* WARNING: Removing unreachable block (ram,0x00223304) */
+/* WARNING: Removing unreachable block (ram,0x002231a0) */
+/* WARNING: Removing unreachable block (ram,0x002231a6) */
+/* WARNING: Removing unreachable block (ram,0x002231ac) */
+/* WARNING: Removing unreachable block (ram,0x002231b0) */
+/* WARNING: Removing unreachable block (ram,0x002231b4) */
+/* WARNING: Removing unreachable block (ram,0x002231ba) */
+/* WARNING: Removing unreachable block (ram,0x00223460) */
+/* WARNING: Removing unreachable block (ram,0x00223466) */
+/* WARNING: Removing unreachable block (ram,0x0022346c) */
+/* WARNING: Removing unreachable block (ram,0x00223470) */
+/* WARNING: Removing unreachable block (ram,0x00223474) */
+/* WARNING: Removing unreachable block (ram,0x0022347a) */
+/* WARNING: Removing unreachable block (ram,0x002231d0) */
+/* WARNING: Removing unreachable block (ram,0x002231e6) */
+/* WARNING: Removing unreachable block (ram,0x002231ec) */
+/* WARNING: Removing unreachable block (ram,0x002231f2) */
+/* WARNING: Removing unreachable block (ram,0x00223200) */
+/* WARNING: Removing unreachable block (ram,0x0022320e) */
+/* WARNING: Removing unreachable block (ram,0x00223214) */
+/* WARNING: Removing unreachable block (ram,0x00223216) */
+/* WARNING: Removing unreachable block (ram,0x0022321c) */
+/* WARNING: Removing unreachable block (ram,0x00223224) */
+/* WARNING: Removing unreachable block (ram,0x0022322c) */
+/* WARNING: Removing unreachable block (ram,0x00223232) */
+/* WARNING: Removing unreachable block (ram,0x00223238) */
+/* WARNING: Removing unreachable block (ram,0x00223246) */
+/* WARNING: Removing unreachable block (ram,0x00223254) */
+
+void FUN_00223130(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  int iVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  int *piVar7;
+  int *piVar8;
+  int *piVar9;
+  int *piVar10;
+  int iVar11;
+  undefined4 *puVar12;
+  undefined4 local_5c;
+  int *local_58;
+  undefined4 *local_54;
+  undefined4 *local_50;
+  undefined4 *local_4c;
+  int *local_48;
+  int *local_44;
+  int *local_3c;
+  int *local_38;
+  int *local_30;
+  int *local_2c;
+  
+  FUN_001bb790(&local_30,param_3);
+  FUN_001fb5c8(&local_3c,param_3);
+  FUN_002237e8(&local_48,param_3);
+  local_4c = (undefined4 *)0x0;
+  local_54 = (undefined4 *)0x0;
+  local_50 = (undefined4 *)0x0;
+  if (local_30 == local_2c) {
+LAB_00223294:
+    if (local_48 != local_44) {
+LAB_002232a0:
+      piVar8 = local_44;
+      piVar10 = local_48;
+      do {
+        puVar12 = local_50;
+        puVar5 = &DAT_0068b134;
+        if (*piVar10 != 0) {
+          puVar5 = (undefined4 *)(*piVar10 + 0xc);
+        }
+        uVar2 = *puVar5;
+        local_58 = (int *)puVar5[1];
+        if (local_58 == (int *)0x0) {
+          local_58 = (int *)0x0;
+          if (local_4c <= local_50) goto LAB_002233aa;
+LAB_0022331a:
+          piVar7 = local_58;
+          *local_50 = 0;
+          local_50[1] = 0;
+          local_58 = (int *)0x0;
+          piVar9 = (int *)local_50[1];
+          local_5c = 0;
+          *local_50 = uVar2;
+          local_50[1] = piVar7;
+          piVar7 = local_58;
+          uVar2 = DAT_0068b134;
+          piVar3 = DAT_0068b138;
+          if (piVar9 != (int *)0x0) {
+            piVar3 = piVar9 + 1;
+            DataMemoryBarrier(0x1b);
+            do {
+              ExclusiveAccess(piVar3);
+              iVar4 = *piVar3;
+              bVar1 = (bool)hasExclusiveAccess(piVar3);
+            } while (!bVar1);
+            *piVar3 = iVar4 + -1;
+            DataMemoryBarrier(0x1b);
+            uVar2 = DAT_0068b134;
+            piVar3 = DAT_0068b138;
+            if (iVar4 == 0) {
+              (**(code **)(*piVar9 + 8))(piVar9);
+              std::__ndk1::__shared_weak_count::__release_weak();
+              piVar7 = local_58;
+              uVar2 = DAT_0068b134;
+              piVar3 = DAT_0068b138;
+            }
+          }
+          local_58 = piVar3;
+          local_5c = uVar2;
+          DAT_0068b134 = local_5c;
+          DAT_0068b138 = local_58;
+          if (local_58 != (int *)0x0) {
+            piVar3 = local_58 + 1;
+            do {
+              ExclusiveAccess(piVar3);
+              bVar1 = (bool)hasExclusiveAccess(piVar3);
+            } while (!bVar1);
+            *piVar3 = *piVar3 + 1;
+          }
+          if (piVar7 != (int *)0x0) {
+            piVar3 = piVar7 + 1;
+            DataMemoryBarrier(0x1b);
+            do {
+              ExclusiveAccess(piVar3);
+              iVar4 = *piVar3;
+              bVar1 = (bool)hasExclusiveAccess(piVar3);
+            } while (!bVar1);
+            *piVar3 = iVar4 + -1;
+            DataMemoryBarrier(0x1b);
+            if (iVar4 == 0) {
+              (**(code **)(*piVar7 + 8))(piVar7);
+              std::__ndk1::__shared_weak_count::__release_weak();
+            }
+          }
+          local_50 = puVar12 + 2;
+        }
+        else {
+          piVar7 = local_58 + 1;
+          do {
+            ExclusiveAccess(piVar7);
+            bVar1 = (bool)hasExclusiveAccess(piVar7);
+          } while (!bVar1);
+          *piVar7 = *piVar7 + 1;
+          if (local_50 < local_4c) goto LAB_0022331a;
+LAB_002233aa:
+          local_5c = uVar2;
+          FUN_00219c64(&local_54,&local_5c);
+        }
+        if (local_58 != (int *)0x0) {
+          piVar7 = local_58 + 1;
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar7);
+            iVar4 = *piVar7;
+            bVar1 = (bool)hasExclusiveAccess(piVar7);
+          } while (!bVar1);
+          *piVar7 = iVar4 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar4 == 0) {
+            (**(code **)(*local_58 + 8))(local_58);
+            std::__ndk1::__shared_weak_count::__release_weak();
+          }
+        }
+        piVar10 = piVar10 + 1;
+      } while (piVar10 != piVar8);
+    }
+  }
+  else {
+    puVar12 = &DAT_0068b134;
+    if (*local_30 != 0) {
+      puVar12 = (undefined4 *)(*local_30 + 0xc);
+    }
+    local_5c = *puVar12;
+    local_58 = (int *)puVar12[1];
+    if (local_58 == (int *)0x0) {
+      local_58 = (int *)0x0;
+    }
+    else {
+      piVar8 = local_58 + 1;
+      do {
+        ExclusiveAccess(piVar8);
+        bVar1 = (bool)hasExclusiveAccess(piVar8);
+      } while (!bVar1);
+      *piVar8 = *piVar8 + 1;
+    }
+    local_4c = (undefined4 *)0x0;
+    local_50 = (undefined4 *)0x0;
+    local_54 = (undefined4 *)0x0;
+    FUN_00219c64(&local_54,&local_5c);
+    if (local_58 == (int *)0x0) goto LAB_00223294;
+    piVar8 = local_58 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar8);
+      iVar4 = *piVar8;
+      bVar1 = (bool)hasExclusiveAccess(piVar8);
+    } while (!bVar1);
+    *piVar8 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 != 0) goto LAB_00223294;
+    (**(code **)(*local_58 + 8))(local_58);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    if (local_48 != local_44) goto LAB_002232a0;
+  }
+  puVar12 = local_50;
+  if (local_3c == local_38) goto LAB_0022355c;
+  puVar5 = &DAT_0068b134;
+  if (*local_3c != 0) {
+    puVar5 = (undefined4 *)(*local_3c + 0xc);
+  }
+  uVar2 = *puVar5;
+  local_58 = (int *)puVar5[1];
+  if (local_58 == (int *)0x0) {
+    local_58 = (int *)0x0;
+    if (local_4c <= local_50) goto LAB_00223528;
+LAB_00223490:
+    piVar8 = local_58;
+    *local_50 = 0;
+    local_50[1] = 0;
+    local_58 = (int *)0x0;
+    piVar10 = (int *)local_50[1];
+    local_5c = 0;
+    *local_50 = uVar2;
+    local_50[1] = piVar8;
+    if (piVar10 != (int *)0x0) {
+      piVar8 = piVar10 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar8);
+        iVar4 = *piVar8;
+        bVar1 = (bool)hasExclusiveAccess(piVar8);
+      } while (!bVar1);
+      *piVar8 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        (**(code **)(*piVar10 + 8))(piVar10);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    piVar8 = local_58;
+    local_5c = DAT_0068b134;
+    piVar10 = DAT_0068b138;
+    if (DAT_0068b138 != (int *)0x0) {
+      piVar7 = DAT_0068b138 + 1;
+      do {
+        ExclusiveAccess(piVar7);
+        bVar1 = (bool)hasExclusiveAccess(piVar7);
+      } while (!bVar1);
+      *piVar7 = *piVar7 + 1;
+    }
+    if (local_58 != (int *)0x0) {
+      piVar7 = local_58 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar7);
+        iVar4 = *piVar7;
+        bVar1 = (bool)hasExclusiveAccess(piVar7);
+      } while (!bVar1);
+      *piVar7 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        iVar4 = *local_58;
+        local_58 = piVar10;
+        (**(code **)(iVar4 + 8))(piVar8);
+        std::__ndk1::__shared_weak_count::__release_weak();
+        piVar10 = local_58;
+      }
+    }
+    local_58 = piVar10;
+    local_50 = puVar12 + 2;
+  }
+  else {
+    piVar8 = local_58 + 1;
+    do {
+      ExclusiveAccess(piVar8);
+      bVar1 = (bool)hasExclusiveAccess(piVar8);
+    } while (!bVar1);
+    *piVar8 = *piVar8 + 1;
+    if (local_50 < local_4c) goto LAB_00223490;
+LAB_00223528:
+    local_5c = uVar2;
+    FUN_00219c64(&local_54,&local_5c);
+  }
+  if (local_58 != (int *)0x0) {
+    piVar8 = local_58 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar8);
+      iVar4 = *piVar8;
+      bVar1 = (bool)hasExclusiveAccess(piVar8);
+    } while (!bVar1);
+    *piVar8 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*local_58 + 8))(local_58);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+LAB_0022355c:
+  uVar2 = FUN_0022a2a4();
+  puVar12 = (undefined4 *)FUN_00255c76(param_3,uVar2,0);
+  if (local_54 == local_50) {
+    if (puVar12 != (undefined4 *)0x0) {
+      FUN_00254ad8(puVar12,0);
+      iVar4 = puVar12[6];
+      for (iVar6 = puVar12[7]; iVar6 != iVar4; iVar6 = iVar6 + -8) {
+        piVar8 = *(int **)(iVar6 + -4);
+        if (piVar8 != (int *)0x0) {
+          piVar10 = piVar8 + 1;
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar10);
+            iVar11 = *piVar10;
+            bVar1 = (bool)hasExclusiveAccess(piVar10);
+          } while (!bVar1);
+          *piVar10 = iVar11 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar11 == 0) {
+            (**(code **)(*piVar8 + 8))(piVar8);
+            std::__ndk1::__shared_weak_count::__release_weak();
+          }
+        }
+      }
+      puVar12[7] = iVar4;
+      FUN_00255d16(param_3,puVar12);
+    }
+    puVar5 = local_54;
+    puVar12 = local_50;
+    if (local_54 != (undefined4 *)0x0) {
+      for (; puVar12 != puVar5; puVar12 = puVar12 + -2) {
+        piVar8 = (int *)puVar12[-1];
+        if (piVar8 != (int *)0x0) {
+          piVar10 = piVar8 + 1;
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar10);
+            iVar4 = *piVar10;
+            bVar1 = (bool)hasExclusiveAccess(piVar10);
+          } while (!bVar1);
+          *piVar10 = iVar4 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar4 == 0) {
+            (**(code **)(*piVar8 + 8))(piVar8);
+            std::__ndk1::__shared_weak_count::__release_weak();
+          }
+        }
+      }
+      local_50 = puVar5;
+      __wrap__ZdlPv(local_54);
+    }
+  }
+  else {
+    if (puVar12 == (undefined4 *)0x0) {
+      puVar12 = (undefined4 *)__wrap__Znwj(0x28);
+      puVar12[4] = 0;
+      puVar12[5] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+      puVar12[6] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+      puVar12[7] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+      *puVar12 = 0;
+      puVar12[1] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+      puVar12[2] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+      puVar12[3] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+      puVar12[8] = 0;
+      puVar12[9] = 0;
+      FUN_00254ae8(puVar12);
+      puVar12[6] = 0;
+      puVar12[7] = 0;
+      puVar12[8] = 0;
+      *puVar12 = &PTR_FUN_00223944_1_00580c88;
+      FUN_00255cb6(param_3,puVar12);
+      puVar12[9] = param_4;
+    }
+    iVar4 = puVar12[6];
+    if (iVar4 != 0) {
+      iVar11 = puVar12[7];
+      iVar6 = iVar4;
+      if (iVar11 != iVar4) {
+        do {
+          piVar8 = *(int **)(iVar11 + -4);
+          if (piVar8 != (int *)0x0) {
+            piVar10 = piVar8 + 1;
+            DataMemoryBarrier(0x1b);
+            do {
+              ExclusiveAccess(piVar10);
+              iVar6 = *piVar10;
+              bVar1 = (bool)hasExclusiveAccess(piVar10);
+            } while (!bVar1);
+            *piVar10 = iVar6 + -1;
+            DataMemoryBarrier(0x1b);
+            if (iVar6 == 0) {
+              (**(code **)(*piVar8 + 8))(piVar8);
+              std::__ndk1::__shared_weak_count::__release_weak();
+            }
+          }
+          iVar11 = iVar11 + -8;
+        } while (iVar11 != iVar4);
+        iVar6 = puVar12[6];
+      }
+      puVar12[7] = iVar4;
+      __wrap__ZdlPv(iVar6);
+      puVar12[6] = 0;
+      puVar12[7] = 0;
+      puVar12[8] = 0;
+    }
+    puVar12[6] = local_54;
+    puVar12[7] = local_50;
+    puVar12[8] = local_4c;
+  }
+  if (local_48 != (int *)0x0) {
+    local_44 = local_48;
+    __wrap__ZdlPv();
+  }
+  if (local_3c != (int *)0x0) {
+    local_38 = local_3c;
+    __wrap__ZdlPv();
+  }
+  if (local_30 != (int *)0x0) {
+    local_2c = local_30;
+    __wrap__ZdlPv();
+  }
+  return;
+}
+
+
+// ==== 002237e8  FUN_002237e8  size=186
+
+void FUN_002237e8(uint *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  uint uVar7;
+  undefined8 *puVar8;
+  uint uVar9;
+  undefined8 *puVar10;
+  bool bVar11;
+  undefined8 uVar12;
+  undefined8 *local_1c;
+  undefined8 *local_18;
+  undefined4 local_14;
+  
+  local_14 = 0;
+  local_1c = (undefined8 *)0x0;
+  local_18 = (undefined8 *)0x0;
+  uVar1 = FUN_0021c45c();
+  FUN_00256828(param_2,uVar1,&local_1c);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if ((int)local_18 - (int)local_1c == 0) goto LAB_00223894;
+  FUN_001a6978(param_1,(int)local_18 - (int)local_1c >> 2);
+  uVar3 = (int)local_18 - (int)local_1c;
+  if (uVar3 == 0) goto LAB_00223894;
+  uVar9 = uVar3 | (int)uVar3 >> 0x1f;
+  puVar10 = (undefined8 *)*param_1;
+  if (0 < (int)uVar9) {
+    uVar9 = 1;
+  }
+  if ((int)uVar3 < (int)local_1c - (int)local_18) {
+    uVar3 = (int)local_1c - (int)local_18;
+  }
+  uVar9 = uVar9 * (uVar3 >> 2);
+  uVar3 = 1;
+  if (1 < uVar9) {
+    uVar3 = uVar9;
+  }
+  if (uVar3 < 2) {
+LAB_0022387a:
+    uVar9 = 0;
+  }
+  else {
+    puVar4 = (undefined8 *)((int)local_1c + uVar3 * 4);
+    bVar11 = puVar10 < puVar4;
+    if (bVar11) {
+      puVar4 = (undefined8 *)((int)puVar10 + uVar3 * 4);
+    }
+    if (bVar11 && local_1c < puVar4) goto LAB_0022387a;
+    uVar9 = uVar3 & 0xfffffffe;
+    puVar4 = puVar10;
+    uVar7 = uVar9;
+    puVar8 = local_1c;
+    do {
+      uVar12 = *puVar8;
+      puVar8 = puVar8 + 1;
+      uVar7 = uVar7 - 2;
+      *puVar4 = uVar12;
+      puVar4 = puVar4 + 1;
+    } while (uVar7 != 0);
+    if (uVar3 == uVar9) goto LAB_00223894;
+  }
+  iVar6 = uVar3 - uVar9;
+  puVar2 = (undefined4 *)((int)local_1c + uVar9 * 4);
+  puVar5 = (undefined4 *)((int)puVar10 + uVar9 * 4);
+  do {
+    iVar6 = iVar6 + -1;
+    *puVar5 = *puVar2;
+    puVar2 = puVar2 + 1;
+    puVar5 = puVar5 + 1;
+  } while (iVar6 != 0);
+LAB_00223894:
+  if (local_1c != (undefined8 *)0x0) {
+    local_18 = local_1c;
+    __wrap__ZdlPv();
+  }
+  return;
+}
+
+
+// ==== 00223944  FUN_00223944  size=110
+
+void FUN_00223944(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  
+  iVar5 = param_1[6];
+  *param_1 = &PTR_FUN_00223944_1_00580cdc;
+  if (iVar5 != 0) {
+    iVar6 = param_1[7];
+    iVar3 = iVar5;
+    if (iVar6 != iVar5) {
+      do {
+        piVar4 = *(int **)(iVar6 + -4);
+        if (piVar4 != (int *)0x0) {
+          piVar2 = piVar4 + 1;
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar2);
+            iVar3 = *piVar2;
+            bVar1 = (bool)hasExclusiveAccess(piVar2);
+          } while (!bVar1);
+          *piVar2 = iVar3 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar3 == 0) {
+            (**(code **)(*piVar4 + 8))(piVar4);
+            std::__ndk1::__shared_weak_count::__release_weak();
+          }
+        }
+        iVar6 = iVar6 + -8;
+      } while (iVar6 != iVar5);
+      iVar3 = param_1[6];
+    }
+    param_1[7] = iVar5;
+    __wrap__ZdlPv(iVar3);
+  }
+  FUN_00254b38(param_1);
+  return;
+}
+
+
+// ==== 00223af4  FUN_00223af4  size=122
+
+int FUN_00223af4(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a260 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_00254968();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_00580cbc,
+                 "InteractionGroupComponent","Shell",0,&local_24,iVar2,&LAB_00223ba0_1);
+    DAT_0068a260 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a260;
+    }
+  }
+  return DAT_0068a260;
+}
+
+
+// ==== 00223c38  FUN_00223c38  size=984
+
+undefined4 * FUN_00223c38(undefined4 *param_1)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *piVar5;
+  undefined4 *puVar6;
+  undefined4 uVar7;
+  int iVar8;
+  int *piVar9;
+  int *piVar10;
+  int local_30;
+  int *local_2c;
+  undefined4 local_28;
+  
+  uVar7 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar2 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar3 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  param_1[10] = 0;
+  param_1[0xb] = uVar7;
+  param_1[0xc] = uVar2;
+  param_1[0xd] = uVar3;
+  puVar6 = param_1 + 0x1d;
+  param_1[0x17] = 0;
+  param_1[0x18] = uVar7;
+  param_1[0x19] = uVar2;
+  param_1[0x1a] = uVar3;
+  *param_1 = 0;
+  param_1[1] = uVar7;
+  param_1[2] = uVar2;
+  param_1[3] = uVar3;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = uVar7;
+  param_1[0x20] = uVar2;
+  param_1[0x21] = uVar3;
+  param_1[5] = 0;
+  param_1[6] = uVar7;
+  param_1[7] = uVar2;
+  param_1[8] = uVar3;
+  param_1[9] = 0x3f800000;
+  param_1[0x12] = 0;
+  param_1[0x13] = uVar7;
+  param_1[0x14] = uVar2;
+  param_1[0x15] = uVar3;
+  param_1[0x16] = 0x3f800000;
+  param_1[0xd] = 0;
+  param_1[0xe] = uVar7;
+  param_1[0xf] = uVar2;
+  param_1[0x10] = uVar3;
+  param_1[4] = 0x3f800000;
+  param_1[0x11] = 0x3f800000;
+  param_1[0x1b] = 0;
+  param_1[0x1c] = uVar7;
+  param_1[0x1d] = uVar2;
+  param_1[0x1e] = uVar3;
+  local_28 = 0;
+  local_30 = 0;
+  local_2c = (int *)0x0;
+  iVar4 = __wrap__Znwj(0x94);
+  FUN_00226d6c(iVar4,&local_30);
+  piVar10 = (int *)param_1[0x18];
+  param_1[0x17] = iVar4 + 0xc;
+  param_1[0x18] = iVar4;
+  if (piVar10 != (int *)0x0) {
+    piVar9 = piVar10 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar9);
+      iVar4 = *piVar9;
+      bVar1 = (bool)hasExclusiveAccess(piVar9);
+    } while (!bVar1);
+    *piVar9 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar10 + 8))(piVar10);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  iVar4 = local_30;
+  piVar10 = local_2c;
+  if (local_30 != 0) {
+    for (; piVar10 != (int *)iVar4; piVar10 = (int *)((int)piVar10 + -8)) {
+      piVar9 = *(int **)((int)piVar10 + -4);
+      if (piVar9 != (int *)0x0) {
+        piVar5 = piVar9 + 1;
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar5);
+          iVar8 = *piVar5;
+          bVar1 = (bool)hasExclusiveAccess(piVar5);
+        } while (!bVar1);
+        *piVar5 = iVar8 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar8 == 0) {
+          (**(code **)(*piVar9 + 8))(piVar9);
+          std::__ndk1::__shared_weak_count::__release_weak();
+        }
+      }
+    }
+    local_2c = (int *)iVar4;
+    __wrap__ZdlPv(local_30);
+  }
+  local_28 = 0;
+  local_30 = 0;
+  local_2c = (int *)0x0;
+  iVar4 = __wrap__Znwj(0x94);
+  FUN_00226d6c(iVar4,&local_30);
+  piVar10 = (int *)param_1[0x1a];
+  param_1[0x19] = iVar4 + 0xc;
+  param_1[0x1a] = iVar4;
+  if (piVar10 != (int *)0x0) {
+    piVar9 = piVar10 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar9);
+      iVar4 = *piVar9;
+      bVar1 = (bool)hasExclusiveAccess(piVar9);
+    } while (!bVar1);
+    *piVar9 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar10 + 8))(piVar10);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  iVar4 = local_30;
+  piVar10 = local_2c;
+  if (local_30 != 0) {
+    for (; piVar10 != (int *)iVar4; piVar10 = (int *)((int)piVar10 + -8)) {
+      piVar9 = *(int **)((int)piVar10 + -4);
+      if (piVar9 != (int *)0x0) {
+        piVar5 = piVar9 + 1;
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar5);
+          iVar8 = *piVar5;
+          bVar1 = (bool)hasExclusiveAccess(piVar5);
+        } while (!bVar1);
+        *piVar5 = iVar8 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar8 == 0) {
+          (**(code **)(*piVar9 + 8))(piVar9);
+          std::__ndk1::__shared_weak_count::__release_weak();
+        }
+      }
+    }
+    local_2c = (int *)iVar4;
+    __wrap__ZdlPv(local_30);
+  }
+  local_28 = 0;
+  local_30 = 0;
+  local_2c = (int *)0x0;
+  iVar4 = __wrap__Znwj(0x94);
+  FUN_00226d6c(iVar4,&local_30);
+  piVar10 = (int *)param_1[0x1c];
+  param_1[0x1b] = iVar4 + 0xc;
+  param_1[0x1c] = iVar4;
+  if (piVar10 != (int *)0x0) {
+    piVar9 = piVar10 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar9);
+      iVar4 = *piVar9;
+      bVar1 = (bool)hasExclusiveAccess(piVar9);
+    } while (!bVar1);
+    *piVar9 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar10 + 8))(piVar10);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  iVar4 = local_30;
+  piVar10 = local_2c;
+  if (local_30 != 0) {
+    for (; piVar10 != (int *)iVar4; piVar10 = (int *)((int)piVar10 + -8)) {
+      piVar9 = *(int **)((int)piVar10 + -4);
+      if (piVar9 != (int *)0x0) {
+        piVar5 = piVar9 + 1;
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar5);
+          iVar8 = *piVar5;
+          bVar1 = (bool)hasExclusiveAccess(piVar5);
+        } while (!bVar1);
+        *piVar5 = iVar8 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar8 == 0) {
+          (**(code **)(*piVar9 + 8))(piVar9);
+          std::__ndk1::__shared_weak_count::__release_weak();
+        }
+      }
+    }
+    local_2c = (int *)iVar4;
+    __wrap__ZdlPv(local_30);
+  }
+  local_30 = param_1[0x17];
+  local_2c = (int *)param_1[0x18];
+  if (local_30 != 0) {
+    local_30 = local_30 + 4;
+  }
+  if (local_2c != (int *)0x0) {
+    piVar10 = local_2c + 1;
+    do {
+      ExclusiveAccess(piVar10);
+      bVar1 = (bool)hasExclusiveAccess(piVar10);
+    } while (!bVar1);
+    *piVar10 = *piVar10 + 1;
+  }
+  piVar10 = (int *)param_1[0x1e];
+  if (piVar10 < (int *)param_1[0x1f]) {
+    *piVar10 = local_30;
+    piVar10[1] = (int)local_2c;
+    param_1[0x1e] = piVar10 + 2;
+  }
+  else {
+    FUN_001c61f8(puVar6,&local_30);
+    if (local_2c != (int *)0x0) {
+      piVar10 = local_2c + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar10);
+        iVar4 = *piVar10;
+        bVar1 = (bool)hasExclusiveAccess(piVar10);
+      } while (!bVar1);
+      *piVar10 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        (**(code **)(*local_2c + 8))(local_2c);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+  }
+  local_30 = param_1[0x19];
+  local_2c = (int *)param_1[0x1a];
+  if (local_30 != 0) {
+    local_30 = local_30 + 4;
+  }
+  if (local_2c != (int *)0x0) {
+    piVar10 = local_2c + 1;
+    do {
+      ExclusiveAccess(piVar10);
+      bVar1 = (bool)hasExclusiveAccess(piVar10);
+    } while (!bVar1);
+    *piVar10 = *piVar10 + 1;
+  }
+  piVar10 = (int *)param_1[0x1e];
+  if (piVar10 < (int *)param_1[0x1f]) {
+    *piVar10 = local_30;
+    piVar10[1] = (int)local_2c;
+    param_1[0x1e] = piVar10 + 2;
+  }
+  else {
+    FUN_001c61f8(puVar6,&local_30);
+    if (local_2c != (int *)0x0) {
+      piVar10 = local_2c + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar10);
+        iVar4 = *piVar10;
+        bVar1 = (bool)hasExclusiveAccess(piVar10);
+      } while (!bVar1);
+      *piVar10 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        (**(code **)(*local_2c + 8))(local_2c);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+  }
+  local_30 = param_1[0x1b];
+  local_2c = (int *)param_1[0x1c];
+  if (local_30 != 0) {
+    local_30 = local_30 + 4;
+  }
+  if (local_2c != (int *)0x0) {
+    piVar10 = local_2c + 1;
+    do {
+      ExclusiveAccess(piVar10);
+      bVar1 = (bool)hasExclusiveAccess(piVar10);
+    } while (!bVar1);
+    *piVar10 = *piVar10 + 1;
+  }
+  piVar10 = (int *)param_1[0x1e];
+  if (piVar10 < (int *)param_1[0x1f]) {
+    *piVar10 = local_30;
+    piVar10[1] = (int)local_2c;
+    param_1[0x1e] = piVar10 + 2;
+  }
+  else {
+    FUN_001c61f8(puVar6,&local_30);
+    if (local_2c != (int *)0x0) {
+      piVar10 = local_2c + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar10);
+        iVar4 = *piVar10;
+        bVar1 = (bool)hasExclusiveAccess(piVar10);
+      } while (!bVar1);
+      *piVar10 = iVar4 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar4 == 0) {
+        (**(code **)(*local_2c + 8))(local_2c);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+  }
+  puVar6 = (undefined4 *)__wrap__Znwj(0x38);
+  puVar6[2] = 0;
+  *puVar6 = &PTR_LAB_00226e88_1_00580d40;
+  puVar6[1] = 0;
+  uVar7 = FUN_0022b664(puVar6 + 4);
+  piVar10 = (int *)param_1[0x21];
+  param_1[0x20] = uVar7;
+  param_1[0x21] = puVar6;
+  if (piVar10 != (int *)0x0) {
+    piVar9 = piVar10 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar9);
+      iVar4 = *piVar9;
+      bVar1 = (bool)hasExclusiveAccess(piVar9);
+    } while (!bVar1);
+    *piVar9 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar10 + 8))(piVar10);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 002241dc  FUN_002241dc  size=92
+
+int * FUN_002241dc(int *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  int *piVar5;
+  int iVar6;
+  
+  piVar5 = (int *)param_1[2];
+  while (piVar5 != (int *)0x0) {
+    iVar6 = *piVar5;
+    piVar4 = (int *)piVar5[5];
+    if (piVar4 != (int *)0x0) {
+      piVar2 = piVar4 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar2);
+        iVar3 = *piVar2;
+        bVar1 = (bool)hasExclusiveAccess(piVar2);
+      } while (!bVar1);
+      *piVar2 = iVar3 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar3 == 0) {
+        (**(code **)(*piVar4 + 8))(piVar4);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    __wrap__ZdlPv(piVar5);
+    piVar5 = (int *)iVar6;
+  }
+  iVar6 = *param_1;
+  *param_1 = 0;
+  if (iVar6 != 0) {
+    __wrap__ZdlPv();
+  }
+  return param_1;
+}
+
+
+// ==== 00227ee8  FUN_00227ee8  size=36
+
+int FUN_00227ee8(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "ZN5Shaka17InteractorFactory27AddGrabRayInteractorToGroupEP5SceneNSt6__ndk110shared_ptrIN4isdk11interaction25MultiHoverInteractorGroupEEEPNS_27GrabRayInteractionComponentEE3$_2"
+      ) && (iVar1 = strcmp(*(char **)(param_2 + 4),
+                           "ZN5Shaka17InteractorFactory27AddGrabRayInteractorToGroupEP5SceneNSt6__ndk110shared_ptrIN4isdk11interaction25MultiHoverInteractorGroupEEEPNS_27GrabRayInteractionComponentEE3$_2"
+                          ), iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 8;
+}
+
+
+// ==== 00227f98  FUN_00227f98  size=80
+
+void FUN_00227f98(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)param_1[2];
+  *param_1 = &PTR_LAB_00227f50_1_00580ff0;
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 00227fec  FUN_00227fec  size=166
+
+void FUN_00227fec(uint *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  undefined8 *puVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  uint uVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  bool bVar13;
+  undefined8 uVar14;
+  
+  uVar1 = FUN_00223af4();
+  puVar2 = (uint *)FUN_0023f938(param_2,uVar1);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if (puVar2[1] - *puVar2 == 0) {
+    return;
+  }
+  FUN_001a6978(param_1,(int)(puVar2[1] - *puVar2) >> 2);
+  puVar12 = (undefined8 *)*puVar2;
+  uVar3 = puVar2[1] - (int)puVar12;
+  if (uVar3 == 0) {
+    return;
+  }
+  uVar10 = uVar3 | (int)uVar3 >> 0x1f;
+  uVar6 = (int)puVar12 - puVar2[1];
+  puVar11 = (undefined8 *)*param_1;
+  if (0 < (int)uVar10) {
+    uVar10 = 1;
+  }
+  if ((int)uVar3 < (int)uVar6) {
+    uVar3 = uVar6;
+  }
+  uVar10 = uVar10 * (uVar3 >> 2);
+  uVar3 = 1;
+  if (1 < uVar10) {
+    uVar3 = uVar10;
+  }
+  if (1 < uVar3) {
+    puVar4 = (undefined8 *)((int)puVar12 + uVar3 * 4);
+    bVar13 = puVar11 < puVar4;
+    if (bVar13) {
+      puVar4 = (undefined8 *)((int)puVar11 + uVar3 * 4);
+    }
+    if (!bVar13 || puVar4 <= puVar12) {
+      uVar10 = uVar3 & 0xfffffffe;
+      puVar4 = puVar12;
+      puVar7 = puVar11;
+      uVar6 = uVar10;
+      do {
+        uVar14 = *puVar4;
+        puVar4 = puVar4 + 1;
+        uVar6 = uVar6 - 2;
+        *puVar7 = uVar14;
+        puVar7 = puVar7 + 1;
+      } while (uVar6 != 0);
+      if (uVar3 == uVar10) {
+        return;
+      }
+      goto LAB_00228076;
+    }
+  }
+  uVar10 = 0;
+LAB_00228076:
+  iVar9 = uVar3 - uVar10;
+  puVar5 = (undefined4 *)((int)puVar12 + uVar10 * 4);
+  puVar8 = (undefined4 *)((int)puVar11 + uVar10 * 4);
+  do {
+    iVar9 = iVar9 + -1;
+    *puVar8 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar8 = puVar8 + 1;
+  } while (iVar9 != 0);
+  return;
+}
+
+
+// ==== 002286e4  FUN_002286e4  size=22
+
+void FUN_002286e4(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  FUN_00228458(param_1,1,param_2,param_3,param_4);
+  return;
+}
+
+
+// ==== 002286fa  FUN_002286fa  size=184
+
+int FUN_002286fa(int param_1,float *param_2,float *param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  int *piVar2;
+  undefined8 local_48;
+  float local_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 local_24;
+  
+  uStack_34 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uStack_30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uStack_2c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  local_38 = 0;
+  piVar2 = *(int **)(param_1 + 8);
+  local_24 = 0;
+  local_28 = 0;
+  FUN_0021bd10(&local_48,param_2);
+  iVar1 = (**(code **)(*piVar2 + 0xc))(piVar2,1,&local_48,param_4,&local_38);
+  if (iVar1 != 0) {
+    FUN_0021bd10(&local_48,&local_38);
+    param_3[2] = local_40;
+    *(undefined8 *)param_3 = local_48;
+    FUN_0021bd10(&local_48,&uStack_2c);
+    param_3[5] = local_40;
+    *(undefined8 *)(param_3 + 3) = local_48;
+    param_3[6] = SQRT((*param_2 - *param_3) * (*param_2 - *param_3) +
+                      (param_2[1] - param_3[1]) * (param_2[1] - param_3[1]) +
+                      (param_2[2] - param_3[2]) * (param_2[2] - param_3[2]));
+  }
+  return iVar1;
+}
+
+
+// ==== 00228848  FUN_00228848  size=154
+
+void FUN_00228848(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar2 = (int *)param_1[6];
+  param_1[6] = 0;
+  *param_1 = &PTR_LAB_002287b4_1_00581010;
+  param_1[1] = &PTR_FUN_002288e8_1_00581034;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  piVar2 = (int *)param_1[5];
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar2 = (int *)param_1[3];
+      goto joined_r0x0022888e;
+    }
+  }
+  piVar2 = (int *)param_1[3];
+joined_r0x0022888e:
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 002288e8  FUN_002288e8  size=142
+
+void FUN_002288e8(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar2 = (int *)param_1[5];
+  param_1[5] = 0;
+  param_1[-1] = &PTR_LAB_002287b4_1_00581010;
+  *param_1 = &PTR_FUN_002288e8_1_00581034;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  piVar2 = (int *)param_1[4];
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar2 = (int *)param_1[2];
+      goto joined_r0x00228930;
+    }
+  }
+  piVar2 = (int *)param_1[2];
+joined_r0x00228930:
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 != 0) {
+      return;
+    }
+    (**(code **)(*piVar2 + 8))(piVar2);
+    std::__ndk1::__shared_weak_count::__release_weak();
+  }
+  return;
+}
+
+
+// ==== 0022897c  FUN_0022897c  size=156
+
+void FUN_0022897c(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int *piVar3;
+  int iVar4;
+  
+  piVar2 = (int *)param_1[5];
+  param_1[5] = 0;
+  *param_1 = &PTR_FUN_002288e8_1_00581034;
+  param_1[-1] = &PTR_LAB_002287b4_1_00581010;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  piVar2 = (int *)param_1[4];
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar2 = (int *)param_1[2];
+      goto joined_r0x002289c4;
+    }
+  }
+  piVar2 = (int *)param_1[2];
+joined_r0x002289c4:
+  if (piVar2 != (int *)0x0) {
+    piVar3 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar3);
+      iVar4 = *piVar3;
+      bVar1 = (bool)hasExclusiveAccess(piVar3);
+    } while (!bVar1);
+    *piVar3 = iVar4 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar4 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  __wrap__ZdlPv(param_1 + -1);
+  return;
+}
+
+
+// ==== 00228a1c  FUN_00228a1c  size=34
+
+void FUN_00228a1c(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0x10);
+  uVar2 = *(undefined8 *)(param_1 + 4);
+  puVar1[3] = *(undefined4 *)(param_1 + 0xc);
+  *(undefined8 *)(puVar1 + 1) = uVar2;
+  *puVar1 = &PTR_FUN_0019220e_1_00581054;
+  return;
+}
+
+
+// ==== 00228a60  FUN_00228a60  size=32
+
+int FUN_00228a60(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFN3OVR4PoseIfEEvEJPS2_EEE") &&
+     (iVar1 = strcmp(*(char **)(param_2 + 4),
+                     "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFN3OVR4PoseIfEEvEJPS2_EEE"),
+     iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 4;
+}
+
+
+// ==== 00228a90  FUN_00228a90  size=34
+
+void FUN_00228a90(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0x10);
+  uVar2 = *(undefined8 *)(param_1 + 4);
+  puVar1[3] = *(undefined4 *)(param_1 + 0xc);
+  *(undefined8 *)(puVar1 + 1) = uVar2;
+  *puVar1 = &PTR_FUN_0019220e_1_005810ac;
+  return;
+}
+
+
+// ==== 00228ad4  FUN_00228ad4  size=32
+
+int FUN_00228ad4(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFN4isdk4math14AxisAlignedBoxEvEJPS2_EEE") &&
+     (iVar1 = strcmp(*(char **)(param_2 + 4),
+                     "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFN4isdk4math14AxisAlignedBoxEvEJPS2_EEE"
+                    ), iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 4;
+}
+
+
+// ==== 00228b04  FUN_00228b04  size=36
+
+void FUN_00228b04(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0x14);
+  uVar2 = *(undefined8 *)(param_1 + 4);
+  uVar3 = *(undefined8 *)(param_1 + 0xc);
+  *puVar1 = &PTR_FUN_0019220e_1_00581104;
+  *(undefined8 *)(puVar1 + 1) = uVar2;
+  *(undefined8 *)(puVar1 + 3) = uVar3;
+  return;
+}
+
+
+// ==== 00228b48  FUN_00228b48  size=32
+
+int FUN_00228b48(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFbbRKN4isdk4math3RayERNS3_11interaction7surface10SurfaceHitEfEJPS2_bRKNS_12placeholders4__phILi1EEERKNSG_ILi2EEERKNSG_ILi3EEEEEE"
+      ) && (iVar1 = strcmp(*(char **)(param_2 + 4),
+                           "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFbbRKN4isdk4math3RayERNS3_11interaction7surface10SurfaceHitEfEJPS2_bRKNS_12placeholders4__phILi1EEERKNSG_ILi2EEERKNSG_ILi3EEEEEE"
+                          ), iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 4;
+}
+
+
+// ==== 00228b78  FUN_00228b78  size=36
+
+void FUN_00228b78(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = (undefined4 *)__wrap__Znwj(0x14);
+  uVar2 = *(undefined8 *)(param_1 + 4);
+  uVar3 = *(undefined8 *)(param_1 + 0xc);
+  *puVar1 = &PTR_FUN_0019220e_1_00581150;
+  *(undefined8 *)(puVar1 + 1) = uVar2;
+  *(undefined8 *)(puVar1 + 3) = uVar3;
+  return;
+}
+
+
+// ==== 00228bbc  FUN_00228bbc  size=32
+
+int FUN_00228bbc(int param_1,int param_2)
+
+{
+  int iVar1;
+  
+  if ((*(char **)(param_2 + 4) !=
+       "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFbbRKN3OVR7Vector3IfEERN4isdk11interaction7surface10SurfaceHitEfEJPS2_bRKNS_12placeholders4__phILi1EEERKNSH_ILi2EEERKNSH_ILi3EEEEEE"
+      ) && (iVar1 = strcmp(*(char **)(param_2 + 4),
+                           "NSt6__ndk16__bindIMN5Shaka16IsdkSurfacePatchEKFbbRKN3OVR7Vector3IfEERN4isdk11interaction7surface10SurfaceHitEfEJPS2_bRKNS_12placeholders4__phILi1EEERKNSH_ILi2EEERKNSH_ILi3EEEEEE"
+                          ), iVar1 != 0)) {
+    return 0;
+  }
+  return param_1 + 4;
+}
+
+
+// ==== 00228c20  FUN_00228c20  size=122
+
+int FUN_00228c20(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a408 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_0021bd98();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_0057edec,
+                 "KeyboardDeviceComponent","Shell",0,&local_24,iVar2,&LAB_00228ccc_1);
+    DAT_0068a408 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a408;
+    }
+  }
+  return DAT_0068a408;
+}
+
+
+// ==== 00228e80  FUN_00228e80  size=122
+
+int FUN_00228e80(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a4d8 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_0021bd98();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_0057ee7c,
+                 "MouseDeviceComponent","Shell",0,&local_24,iVar2,&LAB_00228f2c_1);
+    DAT_0068a4d8 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a4d8;
+    }
+  }
+  return DAT_0068a4d8;
+}
+
+
+// ==== 002297f0  FUN_002297f0  size=26
+
+undefined4 * FUN_002297f0(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_FUN_002297f0_1_0058119c;
+  FUN_00219c08(param_1 + 1,param_1[2]);
+  return param_1;
+}
+
+
+// ==== 00229810  FUN_00229810  size=32
+
+void FUN_00229810(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_FUN_002297f0_1_0058119c;
+  FUN_00219c08(param_1 + 1,param_1[2]);
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 00229834  FUN_00229834  size=166
+
+void FUN_00229834(uint *param_1,undefined4 param_2)
+
+{
+  undefined4 uVar1;
+  uint *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  undefined8 *puVar7;
+  undefined4 *puVar8;
+  int iVar9;
+  uint uVar10;
+  undefined8 *puVar11;
+  undefined8 *puVar12;
+  bool bVar13;
+  undefined8 uVar14;
+  
+  uVar1 = FUN_00228e80();
+  puVar2 = (uint *)FUN_0023f938(param_2,uVar1);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if (puVar2[1] - *puVar2 == 0) {
+    return;
+  }
+  FUN_001a6978(param_1,(int)(puVar2[1] - *puVar2) >> 2);
+  puVar12 = (undefined8 *)*puVar2;
+  uVar3 = puVar2[1] - (int)puVar12;
+  if (uVar3 == 0) {
+    return;
+  }
+  uVar10 = uVar3 | (int)uVar3 >> 0x1f;
+  uVar6 = (int)puVar12 - puVar2[1];
+  puVar11 = (undefined8 *)*param_1;
+  if (0 < (int)uVar10) {
+    uVar10 = 1;
+  }
+  if ((int)uVar3 < (int)uVar6) {
+    uVar3 = uVar6;
+  }
+  uVar10 = uVar10 * (uVar3 >> 2);
+  uVar3 = 1;
+  if (1 < uVar10) {
+    uVar3 = uVar10;
+  }
+  if (1 < uVar3) {
+    puVar4 = (undefined8 *)((int)puVar12 + uVar3 * 4);
+    bVar13 = puVar11 < puVar4;
+    if (bVar13) {
+      puVar4 = (undefined8 *)((int)puVar11 + uVar3 * 4);
+    }
+    if (!bVar13 || puVar4 <= puVar12) {
+      uVar10 = uVar3 & 0xfffffffe;
+      puVar4 = puVar12;
+      puVar7 = puVar11;
+      uVar6 = uVar10;
+      do {
+        uVar14 = *puVar4;
+        puVar4 = puVar4 + 1;
+        uVar6 = uVar6 - 2;
+        *puVar7 = uVar14;
+        puVar7 = puVar7 + 1;
+      } while (uVar6 != 0);
+      if (uVar3 == uVar10) {
+        return;
+      }
+      goto LAB_002298be;
+    }
+  }
+  uVar10 = 0;
+LAB_002298be:
+  iVar9 = uVar3 - uVar10;
+  puVar5 = (undefined4 *)((int)puVar12 + uVar10 * 4);
+  puVar8 = (undefined4 *)((int)puVar11 + uVar10 * 4);
+  do {
+    iVar9 = iVar9 + -1;
+    *puVar8 = *puVar5;
+    puVar5 = puVar5 + 1;
+    puVar8 = puVar8 + 1;
+  } while (iVar9 != 0);
+  return;
+}
+
+
+// ==== 0022a124  FUN_0022a124  size=26
+
+undefined4 * FUN_0022a124(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_FUN_0022a124_1_005811bc;
+  FUN_00219c08(param_1 + 1,param_1[2]);
+  return param_1;
+}
+
+
+// ==== 0022a144  FUN_0022a144  size=32
+
+void FUN_0022a144(undefined4 *param_1)
+
+{
+  *param_1 = &PTR_FUN_0022a124_1_005811bc;
+  FUN_00219c08(param_1 + 1,param_1[2]);
+  __wrap__ZdlPv(param_1);
+  return;
+}
+
+
+// ==== 0022a2a4  FUN_0022a2a4  size=122
+
+int FUN_0022a2a4(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a680 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_00223af4();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_00580cc8,
+                 "MultiHoverInteractionGroupComponent","Shell",0,&local_24,iVar2,&LAB_0022a350_1);
+    DAT_0068a680 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a680;
+    }
+  }
+  return DAT_0068a680;
+}
+
+
+// ==== 0022a3e8  FUN_0022a3e8  size=122
+
+int FUN_0022a3e8(void)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int local_24;
+  int local_20;
+  
+  if (DAT_0068a690 == 0) {
+    uVar1 = FUN_0025b91c();
+    iVar2 = FUN_00222e64();
+    FUN_001b0b7c(&local_24,iVar2 + 0x1c);
+    iVar3 = __wrap__Znwj(0x54);
+    FUN_0025b330(iVar3,uVar1,&PTR___wrap__ZTVN10__cxxabiv120__si_class_type_infoE_0057e7dc,
+                 "PokeInteractionComponent","Shell",0,&local_24,iVar2,&LAB_0022a4bc_1);
+    DAT_0068a690 = iVar3;
+    if (local_24 != 0) {
+      local_20 = local_24;
+      __wrap__ZdlPv();
+      return DAT_0068a690;
+    }
+  }
+  return DAT_0068a690;
+}
+
+
+// ==== 0022a494  FUN_0022a494  size=34
+
+void FUN_0022a494(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined4 *puVar1;
+  
+  puVar1 = (undefined4 *)FUN_00254ae8();
+  puVar1[6] = 0;
+  puVar1[7] = 0;
+  puVar1[8] = 0;
+  puVar1[9] = param_2;
+  puVar1[10] = param_3;
+  *puVar1 = &PTR_FUN_001bcc50_1_0057e79c;
+  return;
+}
+
+
+// ==== 0022ac44  FUN_0022ac44  size=312
+
+undefined4 * FUN_0022ac44(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = (int *)param_1[0xc];
+  *param_1 = &PTR_FUN_0022ac44_1_005811dc;
+  if (piVar4 == (int *)0x0) {
+LAB_0022ac72:
+    piVar4 = (int *)param_1[10];
+  }
+  else {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 != 0) goto LAB_0022ac72;
+    (**(code **)(*piVar4 + 8))(piVar4);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    piVar4 = (int *)param_1[10];
+  }
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar4 = (int *)param_1[8];
+  if (piVar4 == (int *)0x0) {
+LAB_0022acd2:
+    piVar4 = (int *)param_1[6];
+  }
+  else {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 != 0) goto LAB_0022acd2;
+    (**(code **)(*piVar4 + 8))(piVar4);
+    std::__ndk1::__shared_weak_count::__release_weak();
+    piVar4 = (int *)param_1[6];
+  }
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar4 = (int *)param_1[4];
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      piVar4 = (int *)param_1[2];
+      goto joined_r0x0022ad34;
+    }
+  }
+  piVar4 = (int *)param_1[2];
+joined_r0x0022ad34:
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 002bb64c  FUN_002bb64c  size=42
+
+void FUN_002bb64c(int param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  
+  uVar1 = FUN_002ffdd8(*(undefined4 *)(param_1 + 0x10));
+  uVar2 = FUN_00208e2c(*(undefined4 *)(param_1 + 0x10));
+  uVar3 = FUN_0025e054(*(undefined4 *)(param_1 + 0x10));
+  FUN_002bc0c4(uVar1,uVar2,uVar3,*(undefined4 *)(param_1 + 4));
+  return;
+}
+
+
+// ==== 002bb7dc  FUN_002bb7dc  size=88
+
+void FUN_002bb7dc(int param_1,int *param_2)
+
+{
+  int *piVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  
+  piVar1 = (int *)FUN_001e8f18(*(undefined4 *)(param_1 + 0x10));
+  if ((piVar1 != (int *)0x0) && (iVar2 = (**(code **)(*piVar1 + 0x28))(), iVar2 != 0)) {
+    uVar3 = FUN_00208e2c(*(undefined4 *)(param_1 + 0x10));
+    uVar4 = (**(code **)(*param_2 + 0x44))(param_2);
+    uVar5 = FUN_002f2d3c(*(undefined4 *)(param_1 + 4));
+    uVar6 = FUN_002f238e(*(undefined4 *)(param_1 + 4));
+    uVar7 = (**(code **)(*param_2 + 0x20))(param_2);
+    FUN_002b7da4(uVar3,uVar4,uVar5,uVar6,uVar7);
+  }
+  return;
+}
+
+
+// ==== 002bb85a  FUN_002bb85a  size=30
+
+void FUN_002bb85a(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_002bc400(param_2,param_1);
+  if (iVar1 == 0) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x002bb876. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(**(int **)(param_1 + 0x10) + 0xc))();
+  return;
+}
+
 
 // ==== 002cd7c8  FUN_002cd7c8  size=586
 
@@ -5000,522 +8014,6 @@ int FUN_0031ac18(int param_1,int param_2)
     return 0;
   }
   return param_1 + 4;
-}
-
-
-// ==== 0031ac50  FUN_0031ac50  size=1016
-
-/* WARNING: Removing unreachable block (ram,0x0031ad80) */
-
-void FUN_0031ac50(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,int *param_7,int *param_8,int *param_9,
-                 int *param_10,undefined8 *param_11,undefined4 *param_12)
-
-{
-  undefined4 uVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  code *pcVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  undefined4 uVar9;
-  int iVar10;
-  uint uVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  int iVar15;
-  int iVar16;
-  int iVar17;
-  undefined8 uVar18;
-  int local_58 [4];
-  int *local_48;
-  undefined **local_40;
-  undefined *puStack_3c;
-  undefined1 uStack_38;
-  undefined1 local_37;
-  undefined2 uStack_36;
-  undefined4 *local_34;
-  undefined ***local_30;
-  int local_28;
-  
-  local_28 = (int)__stack_chk_guard;
-  param_1[0xe] = 0x3f800000;
-  param_1[0xf] = 0x3f800000;
-  param_1[0xb] = &PTR_LAB_0031b340_1_00587d64;
-  *(undefined1 *)(param_1 + 0x11) = 0;
-  param_1[7] = &PTR_FUN_002bea08_1_00587d10;
-  param_1[8] = &PTR_LAB_0031b33a_1_00587d38;
-  *param_1 = &DAT_00587c64;
-  param_1[0x10] = 0;
-  *(undefined1 *)(param_1 + 0xd) = 0;
-  param_1[0xc] = 0;
-  *(undefined1 *)(param_1 + 10) = 0;
-  *(undefined1 *)(param_1 + 6) = 0;
-  *(undefined1 *)(param_1 + 2) = 0;
-  param_1[1] = 0;
-  param_1[9] = 0;
-  param_1[3] = 0;
-  param_1[4] = &PTR_LAB_0031b334_1_00587cd4;
-  param_1[5] = 0;
-  uVar2 = __wrap__Znwj(0x118);
-  local_37 = 0;
-  uStack_38 = 0x49;
-  puStack_3c = (undefined *)0x55656c64;
-  local_40 = (undefined **)0x6e614810;
-  FUN_003cc488(uVar2,&local_40);
-  param_1[0x12] = uVar2;
-  if (((uint)local_40 & 1) != 0) {
-    __wrap__ZdlPv(CONCAT22(uStack_36,CONCAT11(local_37,uStack_38)));
-  }
-  param_1[0x13] = param_2;
-  param_1[0x14] = param_3;
-  uVar2 = __wrap__Znwj(0x30);
-  local_40 = &PTR_FUN_0019220e_1_00587dc8;
-  puStack_3c = &DAT_0031b219;
-  uStack_38 = 0;
-  local_37 = 0;
-  uStack_36 = 0;
-  local_34 = param_1;
-  local_30 = &local_40;
-  FUN_003c99a0(uVar2,&local_40);
-  param_1[0x15] = uVar2;
-  if (&local_40 == local_30) {
-    pcVar4 = (code *)(*local_30)[4];
-LAB_0031ad3c:
-    (*pcVar4)();
-  }
-  else if (local_30 != (undefined ***)0x0) {
-    pcVar4 = (code *)(*local_30)[5];
-    goto LAB_0031ad3c;
-  }
-  uVar2 = __wrap__Znwj(0x58);
-  local_30 = (undefined ***)0x0;
-  local_48 = (int *)0x0;
-  FUN_0033c9d0(uVar2,&local_40,local_58);
-  param_1[0x16] = uVar2;
-  if (local_58 == local_48) {
-    pcVar4 = *(code **)(*local_48 + 0x10);
-LAB_0031ad98:
-    (*pcVar4)();
-  }
-  else if (local_48 != (int *)0x0) {
-    pcVar4 = *(code **)(*local_48 + 0x14);
-    goto LAB_0031ad98;
-  }
-  if (&local_40 == local_30) {
-    pcVar4 = (code *)(*local_30)[4];
-  }
-  else {
-    if (local_30 == (undefined ***)0x0) goto LAB_0031adae;
-    pcVar4 = (code *)(*local_30)[5];
-  }
-  (*pcVar4)();
-LAB_0031adae:
-  *(undefined2 *)(param_1 + 0x17) = 0x101;
-  uVar2 = __wrap__Znwj(0x44);
-  FUN_00377d80();
-  param_1[0x18] = uVar2;
-  uVar2 = __wrap__Znwj(0x160);
-  FUN_0037371c();
-  param_1[0x19] = uVar2;
-  uVar2 = __wrap__Znwj(0x178);
-  FUN_003767b0();
-  param_1[0x1a] = uVar2;
-  param_1[0x1b] = 0;
-  param_1[0x1c] = 0x3f69e9ea;
-  param_1[0x1d] = 0x3f69e9ea;
-  param_1[0x1e] = 0x3f69e9ea;
-  uVar18 = *param_11;
-  param_1[0x21] = *(undefined4 *)(param_11 + 1);
-  *(undefined8 *)(param_1 + 0x1f) = uVar18;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string *)(param_1 + 0x22));
-  param_1[0x25] = param_5;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string *)(param_1 + 0x26));
-  iVar7 = param_7[1];
-  param_1[0x29] = *param_7;
-  param_1[0x2a] = iVar7;
-  iVar7 = param_8[1];
-  param_1[0x2b] = *param_8;
-  param_1[0x2c] = iVar7;
-  iVar7 = param_9[1];
-  iVar5 = param_9[2];
-  iVar6 = param_9[3];
-  param_1[0x2d] = *param_9;
-  param_1[0x2e] = iVar7;
-  param_1[0x2f] = iVar5;
-  param_1[0x30] = iVar6;
-  iVar7 = param_10[1];
-  iVar5 = param_10[2];
-  iVar6 = param_10[3];
-  param_1[0x31] = *param_10;
-  param_1[0x32] = iVar7;
-  param_1[0x33] = iVar5;
-  param_1[0x34] = iVar6;
-  uVar2 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uVar9 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uVar1 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  iVar6 = *param_8;
-  iVar14 = *param_10;
-  iVar17 = param_10[1];
-  iVar13 = param_10[3];
-  iVar8 = param_9[2];
-  iVar5 = param_10[2];
-  iVar15 = *param_9;
-  iVar16 = param_9[1];
-  iVar12 = param_9[3];
-  iVar7 = *param_7;
-  iVar10 = param_7[1];
-  param_1[0x4d] = 0;
-  param_1[0x4e] = uVar2;
-  param_1[0x4f] = uVar9;
-  param_1[0x50] = uVar1;
-  param_1[0x52] = 0;
-  param_1[0x53] = uVar2;
-  param_1[0x54] = uVar9;
-  param_1[0x55] = uVar1;
-  param_1[0x38] = 0;
-  param_1[0x39] = uVar2;
-  param_1[0x3a] = uVar9;
-  param_1[0x3b] = uVar1;
-  param_1[0x3d] = 0;
-  param_1[0x3e] = uVar2;
-  param_1[0x3f] = uVar9;
-  param_1[0x40] = uVar1;
-  param_1[0x42] = 0;
-  param_1[0x43] = uVar2;
-  param_1[0x44] = uVar9;
-  param_1[0x45] = uVar1;
-  param_1[0x48] = 0;
-  param_1[0x49] = uVar2;
-  param_1[0x4a] = uVar9;
-  param_1[0x4b] = uVar1;
-  param_1[0x35] = iVar7 + iVar6 + iVar16 + iVar12 + iVar17 + iVar13;
-  param_1[0x36] = iVar15 + iVar10 + iVar8 + iVar14 + iVar5;
-  param_1[0x5d] = 0;
-  param_1[0x5e] = uVar2;
-  param_1[0x5f] = uVar9;
-  param_1[0x60] = uVar1;
-  param_1[0x58] = 0;
-  param_1[0x59] = uVar2;
-  param_1[0x5a] = uVar9;
-  param_1[0x5b] = uVar1;
-  param_1[0x62] = 0;
-  param_1[99] = uVar2;
-  param_1[100] = uVar9;
-  param_1[0x65] = uVar1;
-  param_1[0x61] = 0x3f800000;
-  param_1[0x66] = 0x3f800000;
-  param_1[0x4c] = 0x3f800000;
-  param_1[0x51] = 0x3f800000;
-  param_1[0x56] = 0x3f800000;
-  param_1[0x37] = 0x3f800000;
-  param_1[0x3c] = 0x3f800000;
-  param_1[0x41] = 0x3f800000;
-  param_1[0x46] = 0x3f800000;
-  param_1[0x47] = 0x3f800000;
-  param_1[0x5c] = 0x3f800000;
-  param_1[0x67] = 0x7f7fffff;
-  param_1[0x68] = 0x7f7fffff;
-  param_1[0x69] = 0xff7fffff;
-  param_1[0x6a] = 0xff7fffff;
-  *(undefined2 *)(param_1 + 0x6b) = 0;
-  *(undefined1 *)((int)param_1 + 0x1ae) = 0;
-  param_1[0x57] = 0x3f800000;
-  uVar2 = *param_12;
-  *param_12 = 0;
-  param_1[0x6c] = uVar2;
-  uVar2 = __wrap__Znwj(0x1c);
-  FUN_003c95f4();
-  param_1[0x6d] = uVar2;
-  local_40 = (undefined **)0x3f800000;
-  puStack_3c = (undefined *)0x3f800000;
-  uStack_38 = 0;
-  local_37 = 0;
-  uStack_36 = 0x3f80;
-  local_34 = (undefined4 *)0x0;
-  (**(code **)(*(int *)param_1[0x16] + 0x10))((int *)param_1[0x16],3);
-  if (param_1[0x6c] == 0) {
-    FUN_00373734(param_1[0x19],0xf,0x40800000,5);
-    FUN_00377f18(param_1[0x18],param_1[0x19]);
-  }
-  else {
-    uVar9 = param_1[0x1a];
-    uVar2 = FUN_001e8f1c();
-    FUN_003767f4(uVar9,uVar2);
-    puStack_3c = (undefined *)0x3f7ae148;
-    local_40 = (undefined **)0x3ca3d70a;
-    local_58[0] = 0x3f7ae148;
-    local_58[1] = 0x3ca3d70a;
-    FUN_003767fc(param_1[0x1a],&local_40,local_58);
-    FUN_00373734(param_1[0x1a],0xf,0x40800000,5);
-    FUN_00377f18(param_1[0x18],param_1[0x1a]);
-  }
-  uVar11 = param_1[0x14];
-  if ((uVar11 | 2) == 2) {
-    iVar7 = param_1[0x2b];
-    if (0 < iVar7) {
-      iVar7 = param_1[0x2c];
-    }
-    if (0 < iVar7) {
-      uVar2 = __wrap__Znwj(0x160);
-      FUN_00376d90(uVar2,uVar11 == 2);
-      piVar3 = (int *)param_1[0x1b];
-      param_1[0x1b] = uVar2;
-      if (piVar3 != (int *)0x0) {
-        (**(code **)(*piVar3 + 4))();
-        uVar2 = param_1[0x1b];
-      }
-      FUN_00377f18(param_1[0x18],uVar2);
-    }
-  }
-  FUN_003cd338(param_1[0x12],param_1[0x15]);
-  FUN_003cd338(param_1[0x12],param_1[0x6d]);
-  if ((int)__stack_chk_guard == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail(local_28);
-}
-
-
-// ==== 0031b22c  FUN_0031b22c  size=254
-
-undefined4 * FUN_0031b22c(undefined4 *param_1)
-
-{
-  int *piVar1;
-  int iVar2;
-  code *pcVar3;
-  undefined4 *puVar4;
-  
-  piVar1 = (int *)param_1[0x6d];
-  param_1[0x6d] = 0;
-  param_1[0xb] = &PTR_LAB_0031b340_1_00587d64;
-  param_1[7] = &PTR_FUN_002bea08_1_00587d10;
-  param_1[8] = &PTR_LAB_0031b33a_1_00587d38;
-  param_1[4] = &PTR_LAB_0031b334_1_00587cd4;
-  *param_1 = &DAT_00587c64;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  piVar1 = (int *)param_1[0x6c];
-  param_1[0x6c] = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  if ((*(byte *)(param_1 + 0x26) & 1) != 0) {
-    __wrap__ZdlPv(param_1[0x28]);
-  }
-  if ((*(byte *)(param_1 + 0x22) & 1) != 0) {
-    __wrap__ZdlPv(param_1[0x24]);
-  }
-  piVar1 = (int *)param_1[0x1b];
-  param_1[0x1b] = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  piVar1 = (int *)param_1[0x1a];
-  param_1[0x1a] = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  piVar1 = (int *)param_1[0x19];
-  param_1[0x19] = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  iVar2 = param_1[0x18];
-  param_1[0x18] = 0;
-  if (iVar2 != 0) {
-    FUN_001c7ef8();
-  }
-  piVar1 = (int *)param_1[0x16];
-  param_1[0x16] = 0;
-  if (piVar1 != (int *)0x0) {
-    (**(code **)(*piVar1 + 4))();
-  }
-  puVar4 = (undefined4 *)param_1[0x15];
-  param_1[0x15] = 0;
-  if (puVar4 == (undefined4 *)0x0) goto LAB_0031b316;
-  piVar1 = (int *)puVar4[10];
-  *puVar4 = &PTR_FUN_003c9ad0_1_0058d3bc;
-  if (puVar4 + 6 == piVar1) {
-    pcVar3 = *(code **)(*piVar1 + 0x10);
-LAB_0031b30e:
-    (*pcVar3)();
-  }
-  else if (piVar1 != (int *)0x0) {
-    pcVar3 = *(code **)(*piVar1 + 0x14);
-    goto LAB_0031b30e;
-  }
-  __wrap__ZdlPv(puVar4);
-LAB_0031b316:
-  iVar2 = param_1[0x12];
-  param_1[0x12] = 0;
-  if (iVar2 != 0) {
-    FUN_003cc684();
-    __wrap__ZdlPv();
-  }
-  return param_1;
-}
-
-
-// ==== 0031b346  FUN_0031b346  size=14
-
-void FUN_0031b346(void)
-
-{
-  FUN_0031b22c();
-  __wrap__ZdlPv();
-  return;
-}
-
-
-// ==== 0031b354  FUN_0031b354  size=16
-
-void FUN_0031b354(int param_1)
-
-{
-  FUN_0031b22c(param_1 + -0x10);
-  __wrap__ZdlPv();
-  return;
-}
-
-
-// ==== 0031b364  FUN_0031b364  size=16
-
-void FUN_0031b364(int param_1)
-
-{
-  FUN_0031b22c(param_1 + -0x20);
-  __wrap__ZdlPv();
-  return;
-}
-
-
-// ==== 0031b374  FUN_0031b374  size=16
-
-void FUN_0031b374(int param_1)
-
-{
-  FUN_0031b22c(param_1 + -0x2c);
-  __wrap__ZdlPv();
-  return;
-}
-
-
-// ==== 0031b384  FUN_0031b384  size=12
-
-void FUN_0031b384(int param_1,undefined4 param_2,basic_string *param_3)
-
-{
-  *(undefined4 *)(param_1 + 0x94) = param_2;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  operator=((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-            (param_1 + 0x98),param_3);
-  return;
-}
-
-
-// ==== 003c82e8  FUN_003c82e8  size=102
-
-int FUN_003c82e8(int param_1,int *param_2,int *param_3)
-
-{
-  int *piVar1;
-  undefined4 uVar2;
-  
-  piVar1 = (int *)param_2[4];
-  if (piVar1 == (int *)0x0) {
-    uVar2 = 0;
-LAB_003c8300:
-    *(undefined4 *)(param_1 + 0x10) = uVar2;
-    piVar1 = (int *)param_3[4];
-    if (piVar1 != (int *)0x0) goto LAB_003c8306;
-LAB_003c8324:
-    uVar2 = 0;
-  }
-  else {
-    if (param_2 != piVar1) {
-      uVar2 = (**(code **)(*piVar1 + 8))();
-      goto LAB_003c8300;
-    }
-    *(int *)(param_1 + 0x10) = param_1;
-    (**(code **)(*(int *)param_2[4] + 0xc))((int *)param_2[4],param_1);
-    piVar1 = (int *)param_3[4];
-    if (piVar1 == (int *)0x0) goto LAB_003c8324;
-LAB_003c8306:
-    if (param_3 == piVar1) {
-      *(int *)(param_1 + 0x28) = param_1 + 0x18;
-      (**(code **)(*(int *)param_3[4] + 0xc))();
-      goto LAB_003c8338;
-    }
-    uVar2 = (**(code **)(*piVar1 + 8))();
-  }
-  *(undefined4 *)(param_1 + 0x28) = uVar2;
-LAB_003c8338:
-  *(undefined1 *)(param_1 + 0x40) = 0;
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  *(undefined4 *)(param_1 + 0x34) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(param_1 + 0x38) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)(param_1 + 0x3c) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  return param_1;
-}
-
-
-// ==== 003c836a  FUN_003c836a  size=96
-
-int * FUN_003c836a(int *param_1)
-
-{
-  int iVar1;
-  int *piVar2;
-  code *pcVar3;
-  int iVar4;
-  int iVar5;
-  
-  FUN_003c8db2(param_1 + 0xf,0);
-  iVar5 = param_1[0xc];
-  if (iVar5 != 0) {
-    iVar4 = param_1[0xd];
-    iVar1 = iVar5;
-    if (iVar4 != iVar5) {
-      do {
-        iVar4 = iVar4 + -4;
-        FUN_003c8db2(iVar4,0);
-      } while (iVar5 != iVar4);
-      iVar1 = param_1[0xc];
-    }
-    param_1[0xd] = iVar5;
-    __wrap__ZdlPv(iVar1);
-  }
-  piVar2 = (int *)param_1[10];
-  if (param_1 + 6 == piVar2) {
-    pcVar3 = *(code **)(*piVar2 + 0x10);
-  }
-  else {
-    if (piVar2 == (int *)0x0) goto LAB_003c83b2;
-    pcVar3 = *(code **)(*piVar2 + 0x14);
-  }
-  (*pcVar3)();
-LAB_003c83b2:
-  piVar2 = (int *)param_1[4];
-  if (param_1 == piVar2) {
-    pcVar3 = *(code **)(*piVar2 + 0x10);
-  }
-  else {
-    if (piVar2 == (int *)0x0) {
-      return param_1;
-    }
-    pcVar3 = *(code **)(*piVar2 + 0x14);
-  }
-  (*pcVar3)();
-  return param_1;
 }
 
 

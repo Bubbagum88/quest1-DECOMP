@@ -1,6 +1,29 @@
 // panels part 2 of 4. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   0032d43e  PanelAppHost__FUN_0032d43e  [neighbor]
+//   0032d476  PanelAppHost__FUN_0032d476  [neighbor]
+//   0032d47c  PanelAppHost__FUN_0032d47c  [neighbor]
+//   0032d574  PanelAppHost__FUN_0032d574  [source]
+//   0032d5f8  PanelAppHost__FUN_0032d5f8  [neighbor]
+//   0032d61a  PanelAppHost__FUN_0032d61a  [neighbor]
+//   0032d63e  PanelAppHost__FUN_0032d63e  [neighbor]
+//   0032d65a  PanelAppHost__FUN_0032d65a  [neighbor]
+//   0032d672  PanelAppHost__FUN_0032d672  [neighbor]
+//   0032d68a  PanelAppHost__FUN_0032d68a  [neighbor]
+//   0032d6a6  PanelAppHost__FUN_0032d6a6  [neighbor]
+//   0032d818  PanelAppHost__FUN_0032d818  [source]
+//   0032d910  PanelAppHost__FUN_0032d910  [neighbor]
+//   0032d930  PanelAppHost__FUN_0032d930  [neighbor]
+//   0032d96e  PanelAppHost__FUN_0032d96e  [neighbor]
+//   0032d9b0  PanelAppHost__FUN_0032d9b0  [neighbor]
+//   0032d9ec  PanelAppHost__FUN_0032d9ec  [neighbor]
+//   0032d9f2  PanelAppHost__FUN_0032d9f2  [neighbor]
+//   0032da06  PanelAppHost__FUN_0032da06  [neighbor]
+//   0032da3c  PanelAppHost__FUN_0032da3c  [neighbor]
+//   0032da42  PanelAppHost__FUN_0032da42  [neighbor]
+//   0032da8c  PanelAppHost__FUN_0032da8c  [source]
+//   0032daf4  PanelAppHost__FUN_0032daf4  [neighbor]
 //   0032dafc  PanelAppHost__FUN_0032dafc  [source]
 //   0032dd98  PanelAppHost__FUN_0032dd98  [neighbor]
 //   0032dda4  PanelAppHost__FUN_0032dda4  [neighbor]
@@ -147,19 +170,465 @@
 //   00335cce  PanelRenderLayer__FUN_00335cce  [neighbor]
 //   00335cd4  PanelRenderLayer__FUN_00335cd4  [neighbor]
 //   00335ce0  PanelRenderLayer__FUN_00335ce0  [neighbor]
-//   00335d88  PanelRenderLayer__FUN_00335d88  [neighbor]
-//   00335d9a  PanelRenderLayer__FUN_00335d9a  [neighbor]
-//   00335da6  PanelRenderLayer__FUN_00335da6  [neighbor]
-//   00335db2  PanelRenderLayer__FUN_00335db2  [neighbor]
-//   00335dbe  PanelRenderLayer__FUN_00335dbe  [neighbor]
-//   00335dc8  PanelRenderLayer__FUN_00335dc8  [source]
-//   00335e18  PanelRenderLayer__FUN_00335e18  [neighbor]
-//   00335f44  PanelRenderLayer__FUN_00335f44  [source]
-//   00335f94  PanelRenderLayer__FUN_00335f94  [source]
-//   003360b8  PanelRenderLayer__FUN_003360b8  [neighbor]
-//   003360fe  PanelRenderLayer__FUN_003360fe  [neighbor]
-//   00336128  PanelRenderLayer__FUN_00336128  [neighbor]
-//   00336248  PanelRenderLayer__FUN_00336248  [neighbor]
+
+// ==== 0032d43e  FUN_0032d43e  size=56
+
+void FUN_0032d43e(int param_1)
+
+{
+  FUN_003ccb98(*(undefined4 *)(param_1 + 300));
+  return;
+}
+
+
+// ==== 0032d476  FUN_0032d476  size=6
+
+void FUN_0032d476(int param_1,undefined1 param_2)
+
+{
+  *(undefined1 *)(param_1 + 0x27c) = param_2;
+  return;
+}
+
+
+// ==== 0032d47c  FUN_0032d47c  size=198
+
+void FUN_0032d47c(int param_1,undefined4 param_2)
+
+{
+  float fVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  float fVar5;
+  
+  if (*(char *)(param_1 + 0x27c) == '\0') {
+    piVar3 = *(int **)(param_1 + 0x11c);
+    piVar4 = *(int **)(param_1 + 0x120);
+    if (piVar3 != piVar4) {
+      fVar5 = 0.0;
+      do {
+        iVar2 = FUN_0033827e(*piVar3);
+        if ((((iVar2 == 0) && (iVar2 = FUN_00336248(*piVar3), iVar2 == 0)) &&
+            (iVar2 = FUN_00335710(*piVar3), iVar2 == 0)) &&
+           (((iVar2 = FUN_00335684(*piVar3), iVar2 == 0 ||
+             (iVar2 = FUN_00335684(*piVar3), iVar2 == 1)) &&
+            (fVar1 = (float)FUN_00325938(*piVar3 + 0x10,param_2),
+            (int)((uint)(fVar5 < fVar1) << 0x1f) < 0)))) {
+          fVar5 = fVar1;
+        }
+        piVar3 = piVar3 + 1;
+      } while (piVar4 != piVar3);
+    }
+    FUN_003ccb98(*(undefined4 *)(param_1 + 300));
+    return;
+  }
+  return;
+}
+
+
+// ==== 0032d574  FUN_0032d574  size=116
+
+bool FUN_0032d574(int param_1,byte *param_2,int param_3)
+
+{
+  byte bVar1;
+  byte *pbVar2;
+  int iVar3;
+  byte *pbVar4;
+  char *pcVar5;
+  byte *pbVar6;
+  undefined4 uVar7;
+  
+  uVar7 = *(undefined4 *)(param_1 + 0xf4);
+  pbVar6 = *(byte **)(param_2 + 8);
+  bVar1 = *param_2;
+  pbVar2 = (byte *)FUN_0026e20c(param_1 + 0x24);
+  pbVar4 = *(byte **)(pbVar2 + 8);
+  if ((*pbVar2 & 1) == 0) {
+    pbVar4 = pbVar2 + 1;
+  }
+  if ((bVar1 & 1) == 0) {
+    pbVar6 = param_2 + 1;
+  }
+  pcVar5 = "visible";
+  if (param_3 != 0) {
+    pcVar5 = "invisible";
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
+               "Setting panel layer visibility of layer \"%s\" to %s, panel %d (%s)",pbVar6,pcVar5,
+               uVar7,pbVar4);
+  iVar3 = FUN_0032b2a0(param_1,param_2);
+  if (iVar3 != 0) {
+    FUN_003383ac(iVar3,param_3);
+  }
+  return iVar3 != 0;
+}
+
+
+// ==== 0032d5f8  FUN_0032d5f8  size=34
+
+bool FUN_0032d5f8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_0032b2a0();
+  if (iVar1 != 0) {
+    FUN_00338410(iVar1,param_3,param_4);
+  }
+  return iVar1 != 0;
+}
+
+
+// ==== 0032d61a  FUN_0032d61a  size=36
+
+void FUN_0032d61a(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_003383c4(*puVar1,param_2,param_3);
+  }
+  return;
+}
+
+
+// ==== 0032d63e  FUN_0032d63e  size=28
+
+void FUN_0032d63e(int param_1,undefined4 param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_00338472(*puVar1,param_2);
+  }
+  return;
+}
+
+
+// ==== 0032d65a  FUN_0032d65a  size=24
+
+void FUN_0032d65a(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_0033845c(*puVar1);
+  }
+  return;
+}
+
+
+// ==== 0032d672  FUN_0032d672  size=24
+
+void FUN_0032d672(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_0033847e(*puVar1);
+  }
+  return;
+}
+
+
+// ==== 0032d68a  FUN_0032d68a  size=28
+
+void FUN_0032d68a(int param_1,undefined4 param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_00338368(*puVar1,param_2);
+  }
+  return;
+}
+
+
+// ==== 0032d6a6  FUN_0032d6a6  size=32
+
+bool FUN_0032d6a6(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_0032b2a0();
+  if (iVar1 != 0) {
+    FUN_003387ce(iVar1,param_3);
+  }
+  return iVar1 != 0;
+}
+
+
+// ==== 0032d818  FUN_0032d818  size=202
+
+undefined4
+FUN_0032d818(int param_1,byte *param_2,int param_3,undefined4 param_4,int param_5,byte *param_6)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  byte *pbVar5;
+  ushort local_24 [4];
+  undefined4 local_1c;
+  
+  iVar1 = FUN_0032b2a0();
+  if (iVar1 == 0) {
+    pbVar5 = *(byte **)(param_2 + 8);
+    if ((*param_2 & 1) == 0) {
+      pbVar5 = param_2 + 1;
+    }
+    FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
+                 "SetLayerParent called with invalid child layer name %s.",pbVar5);
+    return 0;
+  }
+  if (param_3 == 0) {
+    param_4 = FUN_002f84ec(iVar1);
+  }
+  if (param_5 == 0) {
+    iVar3 = FUN_0032b2a0(param_1,param_6);
+    if (iVar3 == 0) {
+      pbVar5 = *(byte **)(param_6 + 8);
+      if ((*param_6 & 1) == 0) {
+        pbVar5 = param_6 + 1;
+      }
+      FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
+                   "SetLayerParent called with invalid parent layer name %s.",pbVar5);
+      goto LAB_0032d8ce;
+    }
+    uVar4 = FUN_00313570();
+    uVar2 = FUN_002f84e8(iVar1);
+  }
+  else {
+    if (param_5 != 1) {
+LAB_0032d8ce:
+      FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
+                   "SetLayerParent call not handled.");
+      return 0;
+    }
+    uVar2 = FUN_002f84e8(iVar1);
+    uVar4 = *(undefined4 *)(param_1 + 0x148);
+  }
+  FUN_003cc7fc(uVar2,uVar4,param_4);
+  local_24[0] = 0;
+  FUN_003385b0(iVar1,0,local_24);
+  if ((local_24[0] & 1) != 0) {
+    __wrap__ZdlPv(local_1c);
+  }
+  FUN_00335680(iVar1,param_4);
+  return 1;
+}
+
+
+// ==== 0032d910  FUN_0032d910  size=32
+
+bool FUN_0032d910(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_0032b2a0();
+  if (iVar1 != 0) {
+    FUN_0033875a(iVar1,param_3);
+  }
+  return iVar1 != 0;
+}
+
+
+// ==== 0032d930  FUN_0032d930  size=62
+
+void FUN_0032d930(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  piVar3 = *(int **)(param_1 + 0x120);
+  for (piVar2 = *(int **)(param_1 + 0x11c); piVar2 != piVar3; piVar2 = piVar2 + 1) {
+    iVar1 = FUN_00335710(*piVar2);
+    if (iVar1 == 0) {
+      FUN_003c9e98(param_2,*piVar2 + 0x10);
+    }
+  }
+  FUN_003c9e98(param_2,param_1 + 0xc);
+  return;
+}
+
+
+// ==== 0032d96e  FUN_0032d96e  size=64
+
+void FUN_0032d96e(int param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  int *piVar3;
+  
+  piVar3 = *(int **)(param_1 + 0x110);
+  for (piVar2 = *(int **)(param_1 + 0x10c); piVar2 != piVar3; piVar2 = piVar2 + 1) {
+    iVar1 = FUN_00335710(*piVar2);
+    if (iVar1 == 0) {
+      FUN_003c9e98(param_2,*piVar2 + 0x10);
+    }
+  }
+  FUN_003c9e98(param_2,param_1 + -4);
+  return;
+}
+
+
+// ==== 0032d9b0  FUN_0032d9b0  size=68
+
+void FUN_0032d9b0(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(int *)(param_1 + 0x100) == 1) {
+    return;
+  }
+  *(undefined1 *)(param_1 + 0x18c) = 0;
+  FUN_0032a800(param_1,1);
+  *(undefined4 *)(param_1 + 400) = 0;
+  FUN_003ed0f8(*(undefined4 *)(param_1 + 0x17c),"foreground");
+  iVar1 = *(int *)(param_1 + 0x114);
+  *(undefined1 *)(iVar1 + 0x362) = 0;
+  *(undefined2 *)(iVar1 + 0x360) = 0;
+  return;
+}
+
+
+// ==== 0032d9ec  FUN_0032d9ec  size=6
+
+undefined4 FUN_0032d9ec(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0x230);
+}
+
+
+// ==== 0032d9f2  FUN_0032d9f2  size=14
+
+undefined1 FUN_0032d9f2(int param_1)
+
+{
+  undefined1 uVar1;
+  
+  uVar1 = *(undefined1 *)(param_1 + 0x22c);
+  *(undefined1 *)(param_1 + 0x22c) = 0;
+  return uVar1;
+}
+
+
+// ==== 0032da06  FUN_0032da06  size=60
+
+void FUN_0032da06(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  if (*(char *)(param_1 + 0x195) == '\0') {
+    return;
+  }
+  puVar1 = *(undefined4 **)(param_1 + 0x11c);
+  puVar2 = *(undefined4 **)(param_1 + 0x120);
+  *(undefined1 *)(param_1 + 0x195) = 0;
+  for (; puVar1 != puVar2; puVar1 = puVar1 + 1) {
+    FUN_00335646(*puVar1,0);
+  }
+  *(undefined1 *)(*(int *)(param_1 + 0x184) + 0x40) = 0;
+  return;
+}
+
+
+// ==== 0032da3c  FUN_0032da3c  size=6
+
+undefined4 FUN_0032da3c(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0x184);
+}
+
+
+// ==== 0032da42  FUN_0032da42  size=56
+
+void FUN_0032da42(int param_1)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  
+  if (*(char *)(param_1 + 0x195) == '\0') {
+    puVar1 = *(undefined4 **)(param_1 + 0x11c);
+    puVar2 = *(undefined4 **)(param_1 + 0x120);
+    *(undefined1 *)(param_1 + 0x195) = 1;
+    for (; puVar1 != puVar2; puVar1 = puVar1 + 1) {
+      FUN_00335646(*puVar1,1);
+    }
+    *(undefined1 *)(*(int *)(param_1 + 0x184) + 0x40) = 1;
+    return;
+  }
+  return;
+}
+
+
+// ==== 0032da8c  FUN_0032da8c  size=94
+
+void FUN_0032da8c(int param_1,int param_2)
+
+{
+  byte bVar1;
+  byte *pbVar2;
+  undefined4 uVar3;
+  byte *pbVar4;
+  undefined4 uVar5;
+  
+  if ((*(char *)(param_1 + 0x18c) == '\0') || (*(int *)(param_1 + 400) != param_2)) {
+    uVar5 = *(undefined4 *)(param_1 + 0xf4);
+    pbVar2 = (byte *)FUN_0026e20c(param_1 + 0x24);
+    pbVar4 = *(byte **)(pbVar2 + 8);
+    bVar1 = *pbVar2;
+    uVar3 = FUN_002f3e90(param_2);
+    if ((bVar1 & 1) == 0) {
+      pbVar4 = pbVar2 + 1;
+    }
+    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
+                 "Panel application %d (%s) will be put into the background on the next frame with reason: %s"
+                 ,uVar5,pbVar4,uVar3);
+    *(int *)(param_1 + 400) = param_2;
+    *(undefined1 *)(param_1 + 0x18c) = 1;
+  }
+  return;
+}
+
+
+// ==== 0032daf4  FUN_0032daf4  size=6
+
+undefined4 FUN_0032daf4(int param_1)
+
+{
+  return *(undefined4 *)(param_1 + 0x17c);
+}
+
 
 // ==== 0032dafc  FUN_0032dafc  size=568
 
@@ -7142,381 +7611,6 @@ void FUN_00335ce0(undefined8 *param_1,int param_2,int param_3)
     }
   }
   return;
-}
-
-
-// ==== 00335d88  FUN_00335d88  size=18
-
-void FUN_00335d88(undefined4 param_1,int param_2)
-
-{
-  FUN_00335ce0(param_1,param_2 + -0x10,param_2 + 0x18c);
-  return;
-}
-
-
-// ==== 00335d9a  FUN_00335d9a  size=12
-
-void FUN_00335d9a(undefined4 param_1,int param_2)
-
-{
-  FUN_00335ce0(param_1,param_2,param_2 + 0x27c);
-  return;
-}
-
-
-// ==== 00335da6  FUN_00335da6  size=12
-
-void FUN_00335da6(undefined4 param_1,int param_2)
-
-{
-  FUN_00335ce0(param_1,param_2,param_2 + 0x20c);
-  return;
-}
-
-
-// ==== 00335db2  FUN_00335db2  size=12
-
-void FUN_00335db2(int param_1)
-
-{
-  FUN_002f8efa(*(undefined4 *)(param_1 + 0x8c));
-  return;
-}
-
-
-// ==== 00335dbe  FUN_00335dbe  size=10
-
-void FUN_00335dbe(int param_1)
-
-{
-  FUN_002f8efa(*(undefined4 *)(param_1 + 0x7c));
-  return;
-}
-
-
-// ==== 00335dc8  FUN_00335dc8  size=68
-
-void FUN_00335dc8(undefined4 *param_1,undefined4 param_2)
-
-{
-  int iVar1;
-  undefined4 local_10;
-  undefined4 local_c;
-  
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  local_c = 0;
-  local_10 = 0x3f000000;
-  iVar1 = FUN_00335e18(param_2,&local_10);
-  if (iVar1 == 0) {
-    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
-                 "%s:%d: Invariant failure (%s).Unable to compute world space minimum.. Check caller."
-                 ,"arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",0x269);
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  return;
-}
-
-
-// ==== 00335e18  FUN_00335e18  size=300
-
-undefined4 FUN_00335e18(int param_1,float *param_2,float *param_3)
-
-{
-  undefined4 uVar1;
-  float *pfVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float local_24;
-  float local_20;
-  float local_1c;
-  
-  uVar1 = 0;
-  if ((0.0 <= *param_2) && (*param_2 <= 1.0)) {
-    uVar1 = 0;
-    if ((0.0 <= param_2[1]) && (param_2[1] <= 1.0)) {
-      FUN_00332754(&local_24,param_1 + 0x19c,param_2);
-      pfVar2 = (float *)FUN_003cccfc(*(undefined4 *)(param_1 + 0x80));
-      fVar10 = pfVar2[8];
-      fVar11 = pfVar2[4];
-      fVar7 = pfVar2[9];
-      fVar4 = pfVar2[6];
-      fVar8 = pfVar2[5];
-      fVar3 = pfVar2[10];
-      fVar6 = 1.0 / (pfVar2[0xf] +
-                    pfVar2[0xc] * local_24 + pfVar2[0xd] * local_20 + pfVar2[0xe] * local_1c);
-      fVar5 = pfVar2[0xb];
-      fVar9 = pfVar2[7];
-      uVar1 = 1;
-      *param_3 = fVar6 * (pfVar2[3] +
-                         local_24 * *pfVar2 + local_20 * pfVar2[1] + local_1c * pfVar2[2]);
-      param_3[2] = fVar6 * (fVar5 + local_24 * fVar10 + local_20 * fVar7 + local_1c * fVar3);
-      param_3[1] = fVar6 * (fVar9 + local_24 * fVar11 + local_20 * fVar8 + local_1c * fVar4);
-    }
-  }
-  return uVar1;
-}
-
-
-// ==== 00335f44  FUN_00335f44  size=68
-
-void FUN_00335f44(undefined4 *param_1,int param_2)
-
-{
-  int iVar1;
-  undefined4 local_10;
-  undefined4 local_c;
-  
-  *param_1 = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  local_c = 0;
-  local_10 = 0x3f000000;
-  iVar1 = FUN_00335e18(param_2 + -0x10,&local_10);
-  if (iVar1 == 0) {
-    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
-                 "%s:%d: Invariant failure (%s).Unable to compute world space minimum.. Check caller."
-                 ,"arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",0x269);
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  return;
-}
-
-
-// ==== 00335f94  FUN_00335f94  size=282
-
-void FUN_00335f94(int param_1,int param_2,uint param_3,uint param_4,int param_5)
-
-{
-  int *piVar1;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  bool bVar5;
-  uint in_fpscr;
-  float fVar6;
-  float fVar7;
-  
-  if ((*(byte *)(param_1 + 0x9c) & 1) == 0) {
-    iVar2 = param_1 + 0x9d;
-  }
-  else {
-    iVar2 = *(int *)(param_1 + 0xa4);
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
-               "ResetSurface %s %i x %i - shape:%i stereo:%i",iVar2,param_2,param_3,param_4,param_5)
-  ;
-  if (*(int *)(param_1 + 0x134) == 0) {
-    piVar1 = *(int **)(param_1 + 300);
-    if (piVar1 != (int *)0x0) {
-      (**(code **)(*piVar1 + 0x18))(piVar1,param_2,param_3,1);
-    }
-  }
-  else {
-    FUN_004cc00c(*(int *)(param_1 + 0x134),param_2,param_3);
-  }
-  fVar6 = (float)VectorUnsignedToFloat(param_3,(byte)(in_fpscr >> 0x16) & 3);
-  fVar7 = (float)VectorUnsignedToFloat(param_2,(byte)(in_fpscr >> 0x16) & 3);
-  *(int *)(param_1 + 0x158) = param_2;
-  *(uint *)(param_1 + 0x15c) = param_3;
-  fVar6 = *(float *)(param_1 + 0x108) * fVar6;
-  fVar7 = *(float *)(param_1 + 0x104) * fVar7;
-  uVar4 = (uint)(0.0 < fVar6) * (int)fVar6;
-  if (-1 < (int)((uint)(*(float *)(param_1 + 0x108) < 1.0) << 0x1f)) {
-    uVar4 = param_3;
-  }
-  iVar2 = (uint)(0.0 < fVar7) * (int)fVar7;
-  if (-1 < (int)((uint)(*(float *)(param_1 + 0x104) < 1.0) << 0x1f)) {
-    iVar2 = param_2;
-  }
-  if (*(int *)(param_1 + 0xa8) == iVar2) {
-    uVar3 = *(uint *)(param_1 + 0xac);
-    bVar5 = uVar3 == uVar4;
-    if (bVar5) {
-      uVar3 = *(uint *)(param_1 + 0x154);
-    }
-    if ((bVar5 && uVar3 == param_4) && (*(int *)(param_1 + 0x160) == param_5)) goto LAB_00336092;
-  }
-  *(int *)(param_1 + 0xa8) = iVar2;
-  *(uint *)(param_1 + 0xac) = uVar4;
-  *(undefined4 *)(param_1 + 0x48) = 0;
-  *(undefined4 *)(param_1 + 0x4c) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  if (*(uint *)(param_1 + 0x154) != param_4) {
-    uVar4 = param_4 & 0xff;
-    *(uint *)(param_1 + 0x154) = param_4;
-    FUN_003c9d50(*(undefined4 *)(param_1 + 0x90),uVar4);
-    if (param_4 == 0) {
-      uVar4 = 0xff;
-    }
-    FUN_003c9d50(*(undefined4 *)(param_1 + 0x98),uVar4);
-  }
-  *(int *)(param_1 + 0x160) = param_5;
-LAB_00336092:
-  FUN_00335730(param_1);
-  FUN_00335692(param_1);
-  return;
-}
-
-
-// ==== 003360b8  FUN_003360b8  size=70
-
-bool FUN_003360b8(int param_1,int param_2)
-
-{
-  undefined4 uVar1;
-  bool bVar2;
-  longlong lVar3;
-  
-  if (*(int *)(param_1 + 0x134) == 0) {
-    return true;
-  }
-  FUN_004cc02a();
-  lVar3 = FUN_004cc0a0(*(undefined4 *)(param_1 + 0x134));
-  if (param_2 != 0) {
-    *(longlong *)(param_1 + 0x58) = lVar3;
-  }
-  uVar1 = *(undefined4 *)(param_1 + 0x48);
-  bVar2 = lVar3 != *(longlong *)(param_1 + 0x48);
-  if (bVar2) {
-    *(longlong *)(param_1 + 0x48) = lVar3;
-    *(undefined4 *)(param_1 + 0x50) = uVar1;
-    *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(param_1 + 0x4c);
-  }
-  return bVar2;
-}
-
-
-// ==== 003360fe  FUN_003360fe  size=40
-
-bool FUN_003360fe(int param_1,undefined4 param_2,int param_3,int param_4)
-
-{
-  int iVar1;
-  bool bVar2;
-  
-  iVar1 = *(int *)(param_1 + 0x48);
-  bVar2 = *(int *)(param_1 + 0x4c) != param_4 || iVar1 != param_3;
-  if (bVar2) {
-    *(int *)(param_1 + 0x54) = *(int *)(param_1 + 0x4c);
-    *(int *)(param_1 + 0x48) = param_3;
-    *(int *)(param_1 + 0x4c) = param_4;
-    *(int *)(param_1 + 0x50) = iVar1;
-  }
-  return bVar2;
-}
-
-
-// ==== 00336128  FUN_00336128  size=284
-
-undefined4 FUN_00336128(int param_1,undefined4 param_2,int param_3)
-
-{
-  char cVar1;
-  int iVar2;
-  float fVar3;
-  uint uVar4;
-  bool bVar5;
-  bool bVar6;
-  undefined4 uVar7;
-  undefined4 local_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 local_24;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
-  
-  bVar6 = *(char *)(param_1 + 0xb8) != '\0';
-  cVar1 = '\0';
-  if (bVar6) {
-    cVar1 = *(char *)(param_3 + 0xc);
-  }
-  if ((bVar6 && cVar1 != '\0') &&
-     (iVar2 = FUN_003c9a3c(*(undefined4 *)(param_1 + 0x8c)), iVar2 != 0)) {
-    if (*(int *)(param_1 + 0xb4) == 0) {
-      if (*(char *)(param_1 + 0x150) == '\0') {
-        return 0x3f800000;
-      }
-      fVar3 = *(float *)(param_1 + 400);
-    }
-    else {
-      fVar3 = (float)FUN_00325af6();
-    }
-    if (((0.0 < fVar3) && (fVar3 = (float)FUN_001e8f18(param_1 + 0x20), 0.0 < fVar3)) &&
-       (*(int *)(param_1 + 0xa8) != 0)) {
-      bVar6 = *(int *)(param_1 + 0xac) == 0;
-      bVar5 = true;
-      if (!bVar6) {
-        bVar6 = *(float *)(param_1 + 0x104) == 0.0;
-        bVar5 = 0.0 <= *(float *)(param_1 + 0x104);
-      }
-      if (((bVar5 && !bVar6) && (0.0 < *(float *)(param_1 + 0x108))) &&
-         ((uVar4 = FUN_002f8efa(*(undefined4 *)(param_1 + 0x8c)), (uVar4 & 0xfe) != 0xc &&
-          ((iVar2 = FUN_003ca214(*(undefined4 *)(param_1 + 0xd0)), iVar2 != 0 &&
-           (*(char *)(param_1 + 0x129) == '\0')))))) {
-        FUN_003efd30(&local_24,param_2);
-        FUN_003efd40(&local_30,param_2);
-        fVar3 = (float)FUN_003362d0(param_1,local_24,uStack_20,uStack_1c,local_30,uStack_2c,
-                                    uStack_28);
-        uVar7 = 0x3f800000;
-        if (fVar3 <= *(float *)(param_1 + 0xbc)) {
-          uVar7 = 0;
-        }
-        return uVar7;
-      }
-    }
-  }
-  return 0x3f800000;
-}
-
-
-// ==== 00336248  FUN_00336248  size=134
-
-bool FUN_00336248(int param_1)
-
-{
-  int iVar1;
-  float fVar2;
-  bool bVar3;
-  bool bVar4;
-  
-  iVar1 = FUN_003c9a3c(*(undefined4 *)(param_1 + 0x8c));
-  if (iVar1 != 0) {
-    if (*(int *)(param_1 + 0xb4) == 0) {
-      if (*(char *)(param_1 + 0x150) == '\0') {
-        return true;
-      }
-      fVar2 = *(float *)(param_1 + 400);
-    }
-    else {
-      fVar2 = (float)FUN_00325af6();
-    }
-    if (((0.0 < fVar2) && (fVar2 = (float)FUN_001e8f18(param_1 + 0x20), 0.0 < fVar2)) &&
-       (*(int *)(param_1 + 0xa8) != 0)) {
-      bVar4 = *(int *)(param_1 + 0xac) == 0;
-      bVar3 = true;
-      if (!bVar4) {
-        bVar4 = *(float *)(param_1 + 0x104) == 0.0;
-        bVar3 = 0.0 <= *(float *)(param_1 + 0x104);
-      }
-      if (bVar3 && !bVar4) {
-        return *(float *)(param_1 + 0x108) <= 0.0;
-      }
-    }
-  }
-  return true;
 }
 
 

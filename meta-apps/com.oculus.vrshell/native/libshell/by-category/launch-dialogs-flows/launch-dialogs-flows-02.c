@@ -1,29 +1,4976 @@
-// launch-dialogs-flows part 2 of 5. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// launch-dialogs-flows part 2 of 6. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   00198b70  ShellApp  [symbol]
+//   0019b990  ShellApp__FUN_0019b990  [neighbor]
+//   0019ba4c  ShellApp__FUN_0019ba4c  [neighbor]
+//   0019ba64  ShellApp__FUN_0019ba64  [neighbor]
+//   0019bb54  ShellApp__FUN_0019bb54  [neighbor]
+//   0019bba6  ShellApp__FUN_0019bba6  [neighbor]
+//   0019bbde  ShellApp__FUN_0019bbde  [neighbor]
+//   0019bc54  ShellApp__FUN_0019bc54  [neighbor]
+//   0019bd24  ShellApp__FUN_0019bd24  [neighbor]
+//   0019bde0  ShellApp::FrameWrapper  [checklist]
+//   0019c06c  ShellApp::LeaveVrMode  [tag]
+//   0019c220  ShellApp__FUN_0019c220  [neighbor]
+//   0019c246  ShellApp__FUN_0019c246  [neighbor]
+//   0019c57c  ShellApp__FUN_0019c57c  [neighbor]
+//   0019c5c4  ShellApp__FUN_0019c5c4  [neighbor]
+//   0019c6c8  ShellApp__FUN_0019c6c8  [source]
+//   0019c760  ShellApp__FUN_0019c760  [source]
+//   0019c78c  ShellApp__FUN_0019c78c  [source]
+//   0019cf00  ShellApp__FUN_0019cf00  [source]
+//   0019d33c  ShellApp__FUN_0019d33c  [source]
+//   0019d3f4  ShellApp__FUN_0019d3f4  [neighbor]
+//   0019d79a  ShellApp__FUN_0019d79a  [neighbor]
+//   0019e274  ShellApp__FUN_0019e274  [neighbor]
+//   0019e2b2  ShellApp__FUN_0019e2b2  [neighbor]
+//   0019e34c  ShellApp__FUN_0019e34c  [neighbor]
+//   0019e474  ShellApp::DrainMessageQueue  [checklist]
+//   0019e4d0  ShellApp__FUN_0019e4d0  [neighbor]
+//   0019e5b0  ShellApp__FUN_0019e5b0  [source]
 //   0019f3a0  ShellApp::UpdateFrame  [checklist]
-//   001a1178  ShellApp__FUN_001a1178  [neighbor]
-//   001a1358  ShellApp__FUN_001a1358  [source]
-//   001a14d4  ShellApp::Frame_ProcessPanelCommands  [tag]
-//   001a1944  ShellApp::UpdateInput  [checklist]
-//   001a7dcc  ShellApp::Start  [checklist]
-//   002b9dfc  ShellApp::ReportInitialLaunchState  [checklist]
-//   002bb446  ShellApp::DecideHomeIdleState  [checklist]
-//   002bc168  ShellApp::BroadcastShellModeChange  [checklist]
-//   00215698  ShellConfig::SelectByDeviceMode  [checklist]
-//   0037c2d4  ShellConfig::BuildFromGatekeepers  [checklist]
-//   0037d3e8  ShellConfig::Build  [checklist]
-//   0037a344  ShellEnvHomeLoadingFlow__FUN_0037a344  [source]
-//   001a7398  ShellEnvOverlayServiceJNI__FUN_001a7398  [neighbor]
-//   00342960  ShellFrameAnalytics__FUN_00342960  [source]
-//   00342b08  ShellFrameAnalytics__FUN_00342b08  [source]
-//   00212888  ShellFrameHelpers::UpdateAudio  [tag]
-//   00212c68  ShellFrameHelpers::UpdatePanels  [tag]
-//   002136a8  ShellFrameHelpers__FUN_002136a8  [source]
-//   0021443c  ShellFrameHelpers::UpdateLayout  [tag]
-//   002144dc  ShellFrameHelpers::RenderSceneGraph  [tag]
-//   003f0cc4  ShellIPC__FUN_003f0cc4  [source]
-//   00215818  ShellInitHelpers__FUN_00215818  [source]
+
+// ==== 00198b70  ShellApp  size=8648
+
+/* WARNING: Type propagation algorithm not settling */
+/* ShellApp::ShellApp(double, bool, std::__ndk1::vector<std::__ndk1::basic_string<char,
+   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >,
+   std::__ndk1::allocator<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
+   std::__ndk1::allocator<char> > > >, BootConfig const&, std::__ndk1::basic_string<char,
+   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >,
+   std::__ndk1::shared_ptr<OVR::ovrMessageQueue>, Dumpsys&, ThreadRundown&, UserIdentity const&,
+   AppJava_*, _jobject**) */
+
+void __thiscall
+ShellApp::ShellApp(ShellApp *this,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                  ShellApp param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
+                  undefined4 *param_9,undefined4 param_10,undefined4 param_11,undefined4 param_12,
+                  undefined4 *param_13,_jobject **param_14)
+
+{
+  uint uVar1;
+  AppJava_ *pAVar2;
+  ShellApp SVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  ShellApp *pSVar6;
+  undefined4 uVar7;
+  undefined4 *puVar8;
+  undefined4 uVar9;
+  char *pcVar10;
+  undefined4 uVar11;
+  VrPlatformOpenXr *pVVar12;
+  HostPlatform *this_00;
+  int iVar13;
+  ShellEnvController *pSVar14;
+  void *pvVar15;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined4 uVar18;
+  undefined4 uVar19;
+  undefined4 uVar20;
+  undefined4 uVar21;
+  float fVar22;
+  int *****pppppiVar23;
+  int ******ppppppiVar24;
+  int ******ppppppiVar25;
+  uint uVar26;
+  int *piVar27;
+  ShellApp *pSVar28;
+  code *pcVar29;
+  undefined4 uVar30;
+  int iVar31;
+  ShellApp *pSVar32;
+  ShellApp *pSVar33;
+  ShellApp *pSVar34;
+  ShellApp *pSVar35;
+  undefined4 uVar36;
+  int *piVar37;
+  byte *pbVar38;
+  undefined4 uVar39;
+  int *****pppppiVar40;
+  ShellApp *pSVar41;
+  int iVar42;
+  int *piVar43;
+  undefined4 uVar44;
+  undefined4 uVar45;
+  int *piVar46;
+  int *******pppppppiVar47;
+  int *******pppppppiVar48;
+  size_t sVar49;
+  undefined4 uVar50;
+  int *****pppppiVar51;
+  void *pvVar52;
+  int *****pppppiVar53;
+  undefined4 uVar54;
+  undefined4 uVar55;
+  undefined8 uVar56;
+  undefined4 local_164;
+  int *local_128;
+  undefined1 auStack_124 [4];
+  undefined4 local_120;
+  int *local_11c;
+  int local_118;
+  int local_114;
+  undefined4 local_10c;
+  int *local_108;
+  undefined4 local_104;
+  int *local_100;
+  int local_fc;
+  int *piStack_f8;
+  int local_f4;
+  int *local_f0;
+  undefined1 uStack_ec;
+  undefined1 local_eb;
+  int local_e8;
+  undefined4 local_dc;
+  int *local_d8;
+  int *******local_d4;
+  int *******local_d0;
+  int local_cc;
+  undefined1 auStack_c8 [4];
+  byte local_c4 [8];
+  undefined4 local_bc;
+  undefined1 auStack_b8 [4];
+  int *local_b4;
+  duration local_b0;
+  undefined1 uStack_af;
+  undefined2 uStack_ae;
+  int *piStack_ac;
+  undefined1 local_a8;
+  undefined2 uStack_a7;
+  undefined1 uStack_a5;
+  int *local_a4;
+  undefined4 local_a0;
+  int *local_9c;
+  int *local_98;
+  int *local_94;
+  undefined4 local_90;
+  int *local_8c;
+  undefined4 local_88;
+  int *local_84;
+  undefined4 local_80;
+  int *local_7c;
+  undefined4 local_78;
+  int *local_74;
+  undefined4 local_70;
+  int *local_6c;
+  undefined4 local_68;
+  int *local_64;
+  int aiStack_60 [4];
+  int *local_50;
+  int local_44;
+  
+  uVar7 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar9 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar11 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  local_44 = (int)__stack_chk_guard;
+  pSVar41 = this + 0x1c;
+  *(undefined4 *)(this + 0x2c) = 0;
+  *(undefined4 *)(this + 0x30) = uVar7;
+  *(undefined4 *)(this + 0x34) = uVar9;
+  *(undefined4 *)(this + 0x38) = uVar11;
+  *(undefined4 *)pSVar41 = 0;
+  *(undefined4 *)(this + 0x20) = uVar7;
+  *(undefined4 *)(this + 0x24) = uVar9;
+  *(undefined4 *)(this + 0x28) = uVar11;
+  *(undefined4 *)(this + 0x10) = 0;
+  *(undefined4 *)(this + 0x14) = 0;
+  this[0x18] = (ShellApp)0x0;
+  this[0xc] = (ShellApp)0x0;
+  *(undefined ***)this = &PTR_FUN_0019725c_1_0057dd2c;
+  *(undefined ***)(this + 4) = &PTR_FUN_0019e274_1_0057dd50;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 0x3c) = 0;
+  *(undefined4 *)(this + 0x40) = *param_9;
+  iVar42 = param_9[1];
+  *(int *)(this + 0x44) = iVar42;
+  if (iVar42 != 0) {
+    piVar43 = (int *)(iVar42 + 4);
+    do {
+      ExclusiveAccess(piVar43);
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = *piVar43 + 1;
+  }
+  *(undefined4 *)(this + 0x48) = param_10;
+  *(undefined4 *)(this + 0x4c) = param_12;
+  pSVar33 = this + 100;
+  *(undefined4 *)pSVar33 = 0;
+  *(undefined4 *)(this + 0x68) = uVar7;
+  *(undefined4 *)(this + 0x6c) = uVar9;
+  *(undefined4 *)(this + 0x70) = uVar11;
+  *(undefined4 *)(this + 0x114) = 0xffffffff;
+  *(undefined4 *)(this + 0x2c0) = 0;
+  *(undefined4 *)(this + 0x2c4) = 0xffffffff;
+  *(undefined4 *)(this + 0x74) = 0;
+  *(undefined4 *)(this + 0x78) = uVar7;
+  *(undefined4 *)(this + 0x7c) = uVar9;
+  *(undefined4 *)(this + 0x80) = uVar11;
+  *(undefined4 *)(this + 0x342) = 0;
+  *(undefined4 *)(this + 0x346) = uVar7;
+  *(undefined4 *)(this + 0x34a) = uVar9;
+  *(undefined4 *)(this + 0x34e) = uVar11;
+  *(undefined4 *)(this + 0x80) = 0;
+  *(undefined4 *)(this + 0x84) = uVar7;
+  *(undefined4 *)(this + 0x88) = uVar9;
+  *(undefined4 *)(this + 0x8c) = uVar11;
+  pSVar34 = this + 0xa0;
+  *(undefined4 *)(this + 0x338) = 0;
+  *(undefined4 *)(this + 0x33c) = uVar7;
+  *(undefined4 *)(this + 0x340) = uVar9;
+  *(undefined4 *)(this + 0x344) = uVar11;
+  *(undefined4 *)pSVar34 = 0;
+  *(undefined4 *)(this + 0xa4) = uVar7;
+  *(undefined4 *)(this + 0xa8) = uVar9;
+  *(undefined4 *)(this + 0xac) = uVar11;
+  *(undefined4 *)(this + 0x328) = 0;
+  *(undefined4 *)(this + 0x32c) = uVar7;
+  *(undefined4 *)(this + 0x330) = uVar9;
+  *(undefined4 *)(this + 0x334) = uVar11;
+  *(undefined4 *)(this + 0xbd) = 0;
+  *(undefined4 *)(this + 0xb0) = 0;
+  *(undefined4 *)(this + 0xb4) = uVar7;
+  *(undefined4 *)(this + 0xb8) = uVar9;
+  *(undefined4 *)(this + 0xbc) = uVar11;
+  pSVar35 = this + 200;
+  *(undefined4 *)(this + 0x318) = 0;
+  *(undefined4 *)(this + 0x31c) = uVar7;
+  *(undefined4 *)(this + 800) = uVar9;
+  *(undefined4 *)(this + 0x324) = uVar11;
+  *(undefined4 *)pSVar35 = 0;
+  *(undefined4 *)(this + 0xcc) = uVar7;
+  *(undefined4 *)(this + 0xd0) = uVar9;
+  *(undefined4 *)(this + 0xd4) = uVar11;
+  *(undefined4 *)(this + 0x308) = 0;
+  *(undefined4 *)(this + 0x30c) = uVar7;
+  *(undefined4 *)(this + 0x310) = uVar9;
+  *(undefined4 *)(this + 0x314) = uVar11;
+  *(undefined4 *)(this + 0xd8) = 0;
+  *(undefined4 *)(this + 0xdc) = uVar7;
+  *(undefined4 *)(this + 0xe0) = uVar9;
+  *(undefined4 *)(this + 0xe4) = uVar11;
+  *(undefined4 *)(this + 0x2f8) = 0;
+  *(undefined4 *)(this + 0x2fc) = uVar7;
+  *(undefined4 *)(this + 0x300) = uVar9;
+  *(undefined4 *)(this + 0x304) = uVar11;
+  *(undefined4 *)(this + 0xe8) = 0;
+  *(undefined4 *)(this + 0xec) = uVar7;
+  *(undefined4 *)(this + 0xf0) = uVar9;
+  *(undefined4 *)(this + 0xf4) = uVar11;
+  *(undefined4 *)(this + 0x2e8) = 0;
+  *(undefined4 *)(this + 0x2ec) = uVar7;
+  *(undefined4 *)(this + 0x2f0) = uVar9;
+  *(undefined4 *)(this + 0x2f4) = uVar11;
+  *(undefined4 *)(this + 0xf8) = 0;
+  *(undefined4 *)(this + 0xfc) = uVar7;
+  *(undefined4 *)(this + 0x100) = uVar9;
+  *(undefined4 *)(this + 0x104) = uVar11;
+  *(undefined4 *)(this + 0x2d8) = 0;
+  *(undefined4 *)(this + 0x2dc) = uVar7;
+  *(undefined4 *)(this + 0x2e0) = uVar9;
+  *(undefined4 *)(this + 0x2e4) = uVar11;
+  *(undefined4 *)(this + 0x104) = 0;
+  *(undefined4 *)(this + 0x108) = uVar7;
+  *(undefined4 *)(this + 0x10c) = uVar9;
+  *(undefined4 *)(this + 0x110) = uVar11;
+  *(undefined4 *)(this + 0x378) = 0;
+  *(undefined4 *)(this + 0x37c) = uVar7;
+  *(undefined4 *)(this + 0x380) = uVar9;
+  *(undefined4 *)(this + 900) = uVar11;
+  *(undefined4 *)(this + 0x128) = 0;
+  *(undefined4 *)(this + 300) = uVar7;
+  *(undefined4 *)(this + 0x130) = uVar9;
+  *(undefined4 *)(this + 0x134) = uVar11;
+  *(undefined4 *)(this + 0x36c) = 0;
+  *(undefined4 *)(this + 0x370) = uVar7;
+  *(undefined4 *)(this + 0x374) = uVar9;
+  *(undefined4 *)(this + 0x378) = uVar11;
+  *(undefined4 *)(this + 0x138) = 0;
+  *(undefined4 *)(this + 0x13c) = uVar7;
+  *(undefined4 *)(this + 0x140) = uVar9;
+  *(undefined4 *)(this + 0x144) = uVar11;
+  *(undefined4 *)(this + 0x3aa) = 0;
+  *(undefined4 *)(this + 0x3ae) = uVar7;
+  *(undefined4 *)(this + 0x3b2) = uVar9;
+  *(undefined4 *)(this + 0x3b6) = uVar11;
+  *(undefined4 *)(this + 0x148) = 0;
+  *(undefined4 *)(this + 0x14c) = uVar7;
+  *(undefined4 *)(this + 0x150) = uVar9;
+  *(undefined4 *)(this + 0x154) = uVar11;
+  *(undefined4 *)(this + 0x3a0) = 0;
+  *(undefined4 *)(this + 0x3a4) = uVar7;
+  *(undefined4 *)(this + 0x3a8) = uVar9;
+  *(undefined4 *)(this + 0x3ac) = uVar11;
+  *(undefined4 *)(this + 0x158) = 0;
+  *(undefined4 *)(this + 0x15c) = uVar7;
+  *(undefined4 *)(this + 0x160) = uVar9;
+  *(undefined4 *)(this + 0x164) = uVar11;
+  *(undefined4 *)(this + 0x3e4) = 0;
+  *(undefined4 *)(this + 1000) = uVar7;
+  *(undefined4 *)(this + 0x3ec) = uVar9;
+  *(undefined4 *)(this + 0x3f0) = uVar11;
+  *(undefined4 *)(this + 0x1dc) = 0;
+  *(undefined4 *)(this + 0x1e0) = uVar7;
+  *(undefined4 *)(this + 0x1e4) = uVar9;
+  *(undefined4 *)(this + 0x1e8) = uVar11;
+  *(undefined4 *)(this + 0x168) = 0;
+  *(undefined4 *)(this + 0x16c) = uVar7;
+  *(undefined4 *)(this + 0x170) = uVar9;
+  *(undefined4 *)(this + 0x174) = uVar11;
+  *(undefined4 *)(this + 0x2a4) = 0;
+  *(undefined4 *)(this + 0x2a8) = uVar7;
+  *(undefined4 *)(this + 0x2ac) = uVar9;
+  *(undefined4 *)(this + 0x2b0) = uVar11;
+  *(undefined4 *)(this + 0x418) = 0;
+  *(undefined4 *)(this + 0x41c) = uVar7;
+  *(undefined4 *)(this + 0x420) = uVar9;
+  *(undefined4 *)(this + 0x424) = uVar11;
+  *(undefined4 *)(this + 0x178) = 0;
+  *(undefined4 *)(this + 0x17c) = uVar7;
+  *(undefined4 *)(this + 0x180) = uVar9;
+  *(undefined4 *)(this + 0x184) = uVar11;
+  *(undefined4 *)(this + 0x1f0) = 0;
+  *(undefined4 *)(this + 500) = uVar7;
+  *(undefined4 *)(this + 0x1f8) = uVar9;
+  *(undefined4 *)(this + 0x1fc) = uVar11;
+  *(undefined4 *)(this + 0x290) = 0;
+  *(undefined4 *)(this + 0x294) = uVar7;
+  *(undefined4 *)(this + 0x298) = uVar9;
+  *(undefined4 *)(this + 0x29c) = uVar11;
+  *(undefined4 *)(this + 0x408) = 0;
+  *(undefined4 *)(this + 0x40c) = uVar7;
+  *(undefined4 *)(this + 0x410) = uVar9;
+  *(undefined4 *)(this + 0x414) = uVar11;
+  *(undefined4 *)(this + 0x188) = 0;
+  *(undefined4 *)(this + 0x18c) = uVar7;
+  *(undefined4 *)(this + 400) = uVar9;
+  *(undefined4 *)(this + 0x194) = uVar11;
+  *(undefined4 *)(this + 0x1fa) = 0;
+  *(undefined4 *)(this + 0x1fe) = uVar7;
+  *(undefined4 *)(this + 0x202) = uVar9;
+  *(undefined4 *)(this + 0x206) = uVar11;
+  *(undefined4 *)(this + 0x27c) = 0;
+  *(undefined4 *)(this + 0x280) = uVar7;
+  *(undefined4 *)(this + 0x284) = uVar9;
+  *(undefined4 *)(this + 0x288) = uVar11;
+  *(undefined4 *)(this + 0x38c) = 0;
+  *(undefined4 *)(this + 0x390) = uVar7;
+  *(undefined4 *)(this + 0x394) = uVar9;
+  *(undefined4 *)(this + 0x398) = uVar11;
+  *(undefined4 *)(this + 0x234) = 0;
+  *(undefined4 *)(this + 0x238) = uVar7;
+  *(undefined4 *)(this + 0x23c) = uVar9;
+  *(undefined4 *)(this + 0x240) = uVar11;
+  *(undefined4 *)(this + 0x192) = 0;
+  *(undefined4 *)(this + 0x196) = uVar7;
+  *(undefined4 *)(this + 0x19a) = uVar9;
+  *(undefined4 *)(this + 0x19e) = uVar11;
+  *(undefined4 *)(this + 0x454) = 0;
+  *(undefined4 *)(this + 0x458) = uVar7;
+  *(undefined4 *)(this + 0x45c) = uVar9;
+  *(undefined4 *)(this + 0x460) = uVar11;
+  *(undefined4 *)(this + 0x1bc) = 0;
+  *(undefined4 *)(this + 0x1c0) = uVar7;
+  *(undefined4 *)(this + 0x1c4) = uVar9;
+  *(undefined4 *)(this + 0x1c8) = uVar11;
+  *(undefined4 *)(this + 0x118) = 0;
+  *(undefined4 *)(this + 0x11c) = 0;
+  *(undefined4 *)(this + 600) = 0;
+  *(undefined4 *)(this + 0x25c) = uVar7;
+  *(undefined4 *)(this + 0x260) = uVar9;
+  *(undefined4 *)(this + 0x264) = uVar11;
+  *(undefined4 *)(this + 0x218) = 0;
+  *(undefined4 *)(this + 0x21c) = 0;
+  *(undefined4 *)(this + 0x2c8) = 0;
+  *(undefined4 *)(this + 0x2cc) = 0;
+  *(undefined4 *)(this + 0x3c8) = 0;
+  *(undefined4 *)(this + 0x3cc) = 0;
+  *(undefined4 *)(this + 0xc1) = 0;
+  *(undefined4 *)(this + 0x1b0) = 0;
+  *(undefined4 *)(this + 0x1b4) = 0;
+  *(undefined4 *)(this + 0x121) = 0;
+  *(undefined4 *)(this + 0x11d) = 0;
+  *(undefined4 *)(this + 0x1a4) = 0;
+  *(undefined4 *)(this + 0x1a8) = 0;
+  *(undefined2 *)(this + 0x1ac) = 0;
+  *(undefined4 *)(this + 0x228) = 0;
+  *(undefined4 *)(this + 0x22c) = 0;
+  this[0x254] = (ShellApp)0x0;
+  *(undefined4 *)(this + 0x24c) = 0;
+  *(undefined4 *)(this + 0x250) = 0;
+  this[0x230] = (ShellApp)0x0;
+  *(undefined2 *)(this + 0x210) = 0;
+  *(undefined4 *)(this + 0x20c) = 0;
+  *(undefined4 *)(this + 0x21f) = 0;
+  *(undefined4 *)(this + 0x241) = 0;
+  *(undefined4 *)(this + 0x245) = 0;
+  *(undefined4 *)(this + 0x360) = 0;
+  *(undefined4 *)(this + 0x364) = 0;
+  this[0x2b8] = (ShellApp)0x0;
+  *(undefined4 *)(this + 0x2d1) = 0;
+  *(undefined4 *)(this + 0x2cd) = 0;
+  *(undefined4 *)(this + 0x354) = 0;
+  *(undefined4 *)(this + 0x358) = 0;
+  *(undefined2 *)(this + 0x35c) = 0;
+  *(undefined4 *)(this + 0x3d8) = 0;
+  *(undefined4 *)(this + 0x3dc) = 0;
+  *(undefined4 *)(this + 0x3fc) = 0;
+  this[0x3e0] = (ShellApp)0x0;
+  *(undefined2 *)(this + 0x3c0) = 0;
+  *(undefined4 *)(this + 0x3bc) = 0;
+  *(undefined4 *)(this + 0x400) = 0;
+  this[0x404] = (ShellApp)0x0;
+  *(undefined4 *)(this + 0x3cf) = 0;
+  *(undefined4 *)(this + 0x3f5) = 0;
+  *(undefined4 *)(this + 0x3f1) = 0;
+  *(undefined4 *)(this + 0x478) = 0;
+  this[0x470] = (ShellApp)0x0;
+  this[0x468] = (ShellApp)0x0;
+  *(undefined4 *)(this + 0x440) = 0;
+  *(undefined4 *)(this + 0x444) = uVar7;
+  *(undefined4 *)(this + 0x448) = uVar9;
+  *(undefined4 *)(this + 0x44c) = uVar11;
+  *(undefined4 *)(this + 0x1c8) = 0;
+  *(undefined4 *)(this + 0x1cc) = uVar7;
+  *(undefined4 *)(this + 0x1d0) = uVar9;
+  *(undefined4 *)(this + 0x1d4) = uVar11;
+  *(undefined4 *)(this + 0x268) = 0;
+  *(undefined4 *)(this + 0x26c) = uVar7;
+  *(undefined4 *)(this + 0x270) = uVar9;
+  *(undefined4 *)(this + 0x274) = uVar11;
+  this[0x9c] = param_5;
+  *(undefined4 *)(this + 0x1b8) = 0x7fffffff;
+  *(undefined4 *)(this + 0x1d8) = 0x3f800000;
+  *(undefined4 *)(this + 0x2b4) = 0x3f800000;
+  *(undefined4 *)(this + 0x2a0) = 0x3f800000;
+  *(undefined4 *)(this + 0x28c) = 0x3f800000;
+  *(undefined4 *)(this + 0x278) = 0x3f800000;
+  *(undefined4 *)(this + 0x368) = 0x7fffffff;
+  *(undefined4 *)(this + 0x388) = 0x3f800000;
+  *(undefined4 *)(this + 0x464) = 0x3f800000;
+  *(undefined4 *)(this + 0x450) = 0x3f800000;
+  *(undefined4 *)(this + 0x43c) = 0x3f800000;
+  *(undefined4 *)(this + 0x428) = 0x3f800000;
+  *(undefined4 *)(this + 0x42c) = 0;
+  *(undefined4 *)(this + 0x430) = uVar7;
+  *(undefined4 *)(this + 0x434) = uVar9;
+  *(undefined4 *)(this + 0x438) = uVar11;
+  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+  basic_string(this + 0x47c);
+  uVar7 = 0;
+  uVar9 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar11 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar44 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  *(undefined4 *)(this + 0x498) = 0;
+  *(undefined4 *)(this + 0x49c) = uVar9;
+  *(undefined4 *)(this + 0x4a0) = uVar11;
+  *(undefined4 *)(this + 0x4a4) = uVar44;
+  *(undefined8 *)(this + 0x488) = 0;
+  *(undefined8 *)(this + 0x490) = 0x3f80000000000000;
+  *(undefined4 *)(this + 0x4a8) = 0;
+  *(undefined4 *)(this + 0x4ac) = uVar9;
+  *(undefined4 *)(this + 0x4b0) = uVar11;
+  *(undefined4 *)(this + 0x4b4) = uVar44;
+  *(undefined4 *)(this + 0x4b8) = 0;
+  *(undefined4 *)(this + 0x4bc) = uVar9;
+  *(undefined4 *)(this + 0x4c0) = uVar11;
+  *(undefined4 *)(this + 0x4c4) = uVar44;
+  *(undefined4 *)(this + 0x4c4) = 0;
+  *(undefined4 *)(this + 0x4c8) = uVar9;
+  *(undefined4 *)(this + 0x4cc) = uVar11;
+  *(undefined4 *)(this + 0x4d0) = uVar44;
+  *(undefined4 *)(this + 0x514) = 0;
+  *(undefined4 *)(this + 0x518) = uVar9;
+  *(undefined4 *)(this + 0x51c) = uVar11;
+  *(undefined4 *)(this + 0x520) = uVar44;
+  *(undefined4 *)(this + 0x500) = 0;
+  *(undefined4 *)(this + 0x504) = uVar9;
+  *(undefined4 *)(this + 0x508) = uVar11;
+  *(undefined4 *)(this + 0x50c) = uVar44;
+  *(undefined4 *)(this + 0x4ec) = 0;
+  *(undefined4 *)(this + 0x4f0) = uVar9;
+  *(undefined4 *)(this + 0x4f4) = uVar11;
+  *(undefined4 *)(this + 0x4f8) = uVar44;
+  *(undefined4 *)(this + 0x554) = 0;
+  *(undefined4 *)(this + 0x558) = uVar9;
+  *(undefined4 *)(this + 0x55c) = uVar11;
+  *(undefined4 *)(this + 0x560) = uVar44;
+  *(undefined4 *)(this + 0x540) = 0;
+  *(undefined4 *)(this + 0x544) = uVar9;
+  *(undefined4 *)(this + 0x548) = uVar11;
+  *(undefined4 *)(this + 0x54c) = uVar44;
+  *(undefined4 *)(this + 0x52c) = 0;
+  *(undefined4 *)(this + 0x530) = uVar9;
+  *(undefined4 *)(this + 0x534) = uVar11;
+  *(undefined4 *)(this + 0x538) = uVar44;
+  *(undefined4 *)(this + 0x56c) = 0;
+  *(undefined4 *)(this + 0x570) = uVar9;
+  *(undefined4 *)(this + 0x574) = uVar11;
+  *(undefined4 *)(this + 0x578) = uVar44;
+  *(undefined4 *)(this + 0x580) = 0;
+  *(undefined4 *)(this + 0x584) = uVar9;
+  *(undefined4 *)(this + 0x588) = uVar11;
+  *(undefined4 *)(this + 0x58c) = uVar44;
+  *(undefined4 *)(this + 0x594) = 0;
+  *(undefined4 *)(this + 0x598) = uVar9;
+  *(undefined4 *)(this + 0x59c) = uVar11;
+  *(undefined4 *)(this + 0x5a0) = uVar44;
+  *(undefined4 *)(this + 0x5ac) = 0;
+  *(undefined4 *)(this + 0x5b0) = uVar9;
+  *(undefined4 *)(this + 0x5b4) = uVar11;
+  *(undefined4 *)(this + 0x5b8) = uVar44;
+  *(undefined4 *)(this + 0x5c0) = 0;
+  *(undefined4 *)(this + 0x5c4) = uVar9;
+  *(undefined4 *)(this + 0x5c8) = uVar11;
+  *(undefined4 *)(this + 0x5cc) = uVar44;
+  *(undefined4 *)(this + 0x5d4) = 0;
+  *(undefined4 *)(this + 0x5d8) = uVar9;
+  *(undefined4 *)(this + 0x5dc) = uVar11;
+  *(undefined4 *)(this + 0x5e0) = uVar44;
+  *(undefined4 *)(this + 0x510) = 0x3f800000;
+  *(undefined4 *)(this + 0x4fc) = 0x3f800000;
+  *(undefined4 *)(this + 0x4e8) = 0x3f800000;
+  *(undefined4 *)(this + 0x564) = 0x3f800000;
+  *(undefined4 *)(this + 0x550) = 0x3f800000;
+  *(undefined4 *)(this + 0x53c) = 0x3f800000;
+  *(undefined4 *)(this + 0x524) = 0x3f800000;
+  *(undefined4 *)(this + 0x528) = 0x3f800000;
+  *(undefined4 *)(this + 0x5e8) = 0;
+  *(undefined4 *)(this + 0x5ec) = uVar9;
+  *(undefined4 *)(this + 0x5f0) = uVar11;
+  *(undefined4 *)(this + 0x5f4) = uVar44;
+  *(undefined4 *)(this + 0x590) = 0x3f800000;
+  *(undefined4 *)(this + 0x57c) = 0x3f800000;
+  *(undefined4 *)(this + 0x568) = 0x3f800000;
+  *(undefined4 *)(this + 0x5e4) = 0x3f800000;
+  *(undefined4 *)(this + 0x5d0) = 0x3f800000;
+  *(undefined4 *)(this + 0x5bc) = 0x3f800000;
+  *(undefined4 *)(this + 0x5a4) = 0x3f800000;
+  *(undefined4 *)(this + 0x5a8) = 0x3f800000;
+  *(undefined4 *)(this + 0x5f8) = 0;
+  this[0x600] = (ShellApp)0x0;
+  *(undefined4 *)(this + 0x608) = 0;
+  *(undefined4 *)(this + 0x60c) = 0;
+  *(undefined4 *)(this + 0x610) = 0;
+  uVar5 = __wrap__Znwj(0x20008);
+  FUN_0057a3f4(uVar5,0x20008);
+  pSVar6 = this + 0x628;
+  *(undefined4 *)(this + 0x614) = uVar5;
+  *(undefined4 *)(this + 0x618) = 0;
+  *(ulonglong *)(this + 0x620) = CONCAT44(param_4,param_3);
+  *(undefined4 *)(this + 0x638) = 0;
+  *(undefined4 *)pSVar6 = uVar7;
+  *(undefined4 *)(this + 0x62c) = uVar9;
+  *(undefined4 *)(this + 0x630) = uVar11;
+  *(undefined4 *)(this + 0x634) = uVar44;
+  uVar7 = __wrap__Znwj(0x8c);
+  FUN_00396f10();
+  *(undefined4 *)(this + 0x63c) = uVar7;
+  puVar8 = (undefined4 *)__wrap__Znwj(0xa8);
+  FUN_0057a3f4(puVar8,0xa8);
+  puVar8[1] = 0x40026;
+  uVar7 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uVar9 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uVar11 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  puVar8[0x1e] = 0x3f800000;
+  puVar8[0x1f] = "TaskBarDragDropOffsetValue";
+  puVar8[0x10] = 0;
+  puVar8[0x11] = uVar7;
+  puVar8[0x12] = uVar9;
+  puVar8[0x13] = uVar11;
+  puVar8[0x14] = 0;
+  puVar8[0x15] = uVar7;
+  puVar8[0x16] = uVar9;
+  puVar8[0x17] = uVar11;
+  puVar8[0x18] = 0;
+  puVar8[0x19] = uVar7;
+  puVar8[0x1a] = uVar9;
+  puVar8[0x1b] = uVar11;
+  puVar8[0x25] = 0;
+  puVar8[0x26] = uVar7;
+  puVar8[0x27] = uVar9;
+  puVar8[0x28] = uVar11;
+  puVar8[0x20] = 0;
+  puVar8[0x21] = uVar7;
+  puVar8[0x22] = uVar9;
+  puVar8[0x23] = uVar11;
+  pSVar32 = this + 0x644;
+  puVar8[0xe] = 0;
+  puVar8[8] = 0;
+  *(undefined1 *)(puVar8 + 3) = 0;
+  puVar8[2] = 0;
+  puVar8[0x1c] = 0;
+  puVar8[0x1d] = 0;
+  *(undefined1 *)(puVar8 + 0x24) = 0;
+  *(undefined4 *)(this + 0x674) = 0;
+  *(undefined4 *)pSVar32 = 0;
+  *(undefined4 *)(this + 0x648) = uVar7;
+  *(undefined4 *)(this + 0x64c) = uVar9;
+  *(undefined4 *)(this + 0x650) = uVar11;
+  *puVar8 = &DAT_0057dda0;
+  *(undefined4 *)(this + 0x654) = 0;
+  *(undefined4 *)(this + 0x658) = uVar7;
+  *(undefined4 *)(this + 0x65c) = uVar9;
+  *(undefined4 *)(this + 0x660) = uVar11;
+  *(undefined4 **)(this + 0x640) = puVar8;
+  *(undefined4 *)(this + 0x664) = 0;
+  *(undefined4 *)(this + 0x668) = uVar7;
+  *(undefined4 *)(this + 0x66c) = uVar9;
+  *(undefined4 *)(this + 0x670) = uVar11;
+  *(undefined4 *)(this + 0x678) = 0x3f800000;
+  iVar42 = FUN_0037be00(param_7);
+  pcVar10 = "true";
+  if (iVar42 == 0) {
+    pcVar10 = "false";
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "--------------- ShellApp::ShellApp(): Automation mode? enabled(%s)",pcVar10);
+  FUN_002174a0("Waiting for user identity",*(undefined4 *)(this + 0x48));
+  iVar42 = FUN_00215818(*(undefined4 *)(this + 0x4c),*(undefined4 *)(this + 0x40));
+  if (iVar42 == 0) goto LAB_0019ad86;
+  FUN_002174a0("Initializing VR platform",*(undefined4 *)(this + 0x48));
+  piVar43 = (int *)*param_13;
+  pAVar2 = (AppJava_ *)(this + 0x90);
+  *(int **)pAVar2 = piVar43;
+  *(undefined4 *)(this + 0x98) = param_13[2];
+  iVar42 = (**(code **)(*piVar43 + 0x10))(piVar43,this + 0x94,0);
+  if (iVar42 != 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                 "%s:%d: Invariant failure (%s).ShellApp::ShellOverlayApp AttachCurrentThread failed. Check caller."
+                 ,"arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x34e,
+                 "vrThreadJava.Vm->AttachCurrentThread(&vrThreadJava.Env, nullptr) == JNI_OK");
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  FUN_003ed5c0("ShellMainVR");
+  uVar7 = __wrap__Znwj(4);
+  uVar9 = FUN_0037be94(param_7);
+  FUN_0037c084(uVar7,uVar9);
+  iVar42 = *(int *)(this + 0x88);
+  *(undefined4 *)(this + 0x88) = uVar7;
+  if (iVar42 != 0) {
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0x1c4);
+  FUN_0019b990(auStack_b8);
+  FUN_0037e680(uVar7,auStack_b8);
+  iVar42 = *(int *)(this + 0x630);
+  *(undefined4 *)(this + 0x630) = uVar7;
+  if (iVar42 != 0) {
+    FUN_00381908();
+    __wrap__ZdlPv();
+  }
+  if (local_b4 != (int *)0x0) {
+    piVar43 = local_b4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar43);
+      iVar42 = *piVar43;
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*local_b4 + 8))(local_b4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = FUN_00215698(param_7,*(undefined4 *)(this + 0x88),*(undefined4 *)(this + 0x630),0);
+  iVar42 = *(int *)pSVar34;
+  *(undefined4 *)pSVar34 = uVar7;
+  if (iVar42 != 0) {
+    FUN_0037d39c();
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0x58);
+  uVar9 = FUN_001e09bc(param_7);
+  pcVar10 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(pcVar10,"Shell Runtime",0xe);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  piStack_ac = (int *)0xd;
+  local_b0 = (duration)0x11;
+  uStack_af = 0;
+  uStack_ae = 0;
+  uVar11 = FUN_001b9ecc(param_7);
+  local_eb = 0;
+  uStack_ec = 0x65;
+  local_f0 = (int *)&DAT_7a616708;
+  local_d4 = (int *******)((uint)local_d4 & 0xffffff00);
+  FUN_00343df8(uVar7,uVar9,&local_b0,uVar11,&local_f0,&local_d4);
+  iVar42 = *(int *)(this + 0xb8);
+  *(undefined4 *)(this + 0xb8) = uVar7;
+  if (iVar42 != 0) {
+    FUN_00344030();
+    __wrap__ZdlPv();
+  }
+  if (((uint)local_f0 & 1) != 0) {
+    __wrap__ZdlPv(local_e8);
+  }
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  uVar7 = __wrap__Znwj(0x18);
+  FUN_0033cce4(uVar7,*(undefined4 *)(this + 0xb8));
+  iVar42 = *(int *)(this + 0x648);
+  *(undefined4 *)(this + 0x648) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0033cd08();
+    __wrap__ZdlPv();
+  }
+  pVVar12 = (VrPlatformOpenXr *)__wrap__Znwj(0x378);
+  VrPlatformOpenXr::VrPlatformOpenXr(pVVar12,pAVar2,1);
+  uVar7 = __wrap__Znwj(0x6c8);
+  uVar11 = *(undefined4 *)(this + 0x48);
+  uVar44 = *(undefined4 *)(this + 0x630);
+  uVar9 = FUN_0037c104(*(undefined4 *)(this + 0x88));
+  FUN_001d80d0(uVar7,pVVar12,uVar11,uVar44,uVar9);
+  piVar43 = *(int **)pSVar41;
+  *(VrPlatformOpenXr **)pSVar41 = pVVar12;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 4))();
+  }
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0x24);
+  *(undefined4 *)(this + 0x20) = uVar7;
+  *(undefined4 **)(this + 0x24) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057df20;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x68);
+  FUN_001b70fc();
+  iVar42 = *(int *)(this + 0x28);
+  *(undefined4 *)(this + 0x28) = uVar7;
+  if (iVar42 != 0) {
+    FUN_001a4ea8();
+  }
+  if (*(int *)pSVar41 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                 "%s:%d: Invariant failure (%s).VrPlatform not available. Check caller.",
+                 "arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x372,"vrPlatform != nullptr")
+    ;
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  this_00 = (HostPlatform *)__wrap__Znwj(0x174);
+  HostPlatform::HostPlatform(this_00,pAVar2,param_14);
+  iVar42 = *(int *)(this + 0x8c);
+  *(HostPlatform **)(this + 0x8c) = this_00;
+  if (iVar42 != 0) {
+    FUN_00268fd8();
+    __wrap__ZdlPv();
+    this_00 = *(HostPlatform **)(this + 0x8c);
+  }
+  (**(code **)(**(int **)pSVar41 + 8))(*(int **)pSVar41,this_00);
+  FUN_003f3b0c(*(undefined4 *)(this + 0x640),*(undefined4 *)(this + 0x90),
+               *(undefined4 *)(this + 0x94),*param_14);
+  iVar42 = FUN_00303190(*(undefined4 *)pSVar34);
+  if (iVar42 != 0) {
+    local_b0 = (duration)0x0;
+    uStack_af = 0xdd;
+    uStack_ae = 0x57;
+    uVar7 = __wrap__Znwj(0x118);
+    FUN_0025c028(uVar7,"Shell");
+    piVar43 = *(int **)(this + 0x3c);
+    *(undefined4 *)(this + 0x3c) = uVar7;
+    if (piVar43 != (int *)0x0) {
+      (**(code **)(*piVar43 + 4))();
+    }
+    FUN_0019ba64(&local_f0,"Shell");
+    piVar43 = *(int **)(this + 0x38);
+    *(int **)(this + 0x38) = local_f0;
+    local_f0 = (int *)0x0;
+    if (piVar43 != (int *)0x0) {
+      (**(code **)(*piVar43 + 4))();
+      piVar43 = local_f0;
+      local_f0 = (int *)0x0;
+      if (piVar43 != (int *)0x0) {
+        (**(code **)(*piVar43 + 4))();
+      }
+    }
+    FUN_0024bbc4(*(undefined4 *)(this + 0x38),&local_b0,*(undefined4 *)(this + 0x3c),1,0);
+  }
+  iVar42 = FUN_00382222(*(undefined4 *)(this + 0x630));
+  if (iVar42 == 0) {
+    FUN_002174a0("Waiting for NUX back-fill",*(undefined4 *)(this + 0x48));
+    do {
+      iVar42 = FUN_00382214(*(undefined4 *)(this + 0x630));
+      if (iVar42 != 0) goto LAB_00199392;
+      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                   "BlockingLaunch: Awaiting System Settings back-fill for NUX flow.");
+      local_b0 = (duration)0x80;
+      uStack_af = 0x96;
+      uStack_ae = 0x98;
+      piStack_ac = (int *)0x0;
+      std::__ndk1::this_thread::sleep_for(&local_b0);
+      iVar42 = FUN_004fd6ac(*(undefined4 *)(this + 0x40));
+    } while (iVar42 == 0);
+    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                 "Awaiting System Settings back-fill cancelled, shutdown has been requested.");
+    goto LAB_0019ad86;
+  }
+LAB_00199392:
+  FUN_002174a0("Initializing Shell controllers",*(undefined4 *)(this + 0x48));
+  iVar42 = __wrap__Znwj(0x48);
+  FUN_002990e0(iVar42,*(undefined4 *)(this + 0xb8),*(undefined4 *)(this + 0x630));
+  iVar13 = *(int *)(this + 0x478);
+  *(int *)(this + 0x478) = iVar42;
+  if (iVar13 != 0) {
+    FUN_00299148();
+    __wrap__ZdlPv();
+    iVar42 = *(int *)(this + 0x478);
+  }
+  piVar43 = *(int **)(this + 0x68);
+  if (iVar42 != 0) {
+    iVar42 = iVar42 + 4;
+  }
+  if (piVar43 < *(int **)(this + 0x6c)) {
+    *piVar43 = iVar42;
+    *(int **)(this + 0x68) = piVar43 + 1;
+  }
+  else {
+    pvVar52 = *(void **)pSVar33;
+    sVar49 = (int)piVar43 - (int)pvVar52;
+    uVar26 = ((int)sVar49 >> 2) + 1;
+    if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+      std::__ndk1::__vector_base_common<true>::__throw_length_error();
+    }
+    iVar13 = (int)*(int **)(this + 0x6c) - (int)pvVar52;
+    uVar1 = iVar13 >> 1;
+    if (uVar26 <= uVar1) {
+      uVar26 = uVar1;
+    }
+    if (0x1ffffffe < (uint)(iVar13 >> 2)) {
+      uVar26 = 0x3fffffff;
+    }
+    if (uVar26 == 0) {
+      pvVar15 = (void *)0x0;
+    }
+    else {
+      if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+      }
+      pvVar15 = (void *)__wrap__Znwj(uVar26 << 2);
+    }
+    piVar43 = (int *)((int)pvVar15 + ((int)sVar49 >> 2) * 4);
+    *piVar43 = iVar42;
+    if (0 < (int)sVar49) {
+      memcpy(pvVar15,pvVar52,sVar49);
+      pvVar52 = *(void **)pSVar33;
+    }
+    *(void **)(this + 100) = pvVar15;
+    *(int **)(this + 0x68) = piVar43 + 1;
+    *(void **)(this + 0x6c) = (void *)((int)pvVar15 + uVar26 * 4);
+    if (pvVar52 != (void *)0x0) {
+      __wrap__ZdlPv(pvVar52);
+    }
+  }
+  FUN_004c9188(&local_b0,0,3,8,8,8,0,0,0x3102,0);
+  pSVar28 = this + 0x50;
+  *(undefined4 *)(this + 0x60) = local_a0;
+  *(uint *)pSVar28 = CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+  *(int **)(this + 0x54) = piStack_ac;
+  *(uint *)(this + 0x58) = CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8));
+  *(int **)(this + 0x5c) = local_a4;
+  eglMakeCurrent(*(undefined4 *)(this + 0x54),*(undefined4 *)(this + 0x58),
+                 *(undefined4 *)(this + 0x58),*(undefined4 *)(this + 0x60));
+  piVar43 = *(int **)(this + 0x1c);
+  uVar7 = FUN_0037c198(*(undefined4 *)(this + 0x88));
+  (**(code **)(*piVar43 + 0x10))(piVar43,pSVar28,uVar7,0);
+  iVar42 = (**(code **)(**(int **)pSVar41 + 0xa8))(*(int **)pSVar41,0x42b40000);
+  local_84 = (int *)0x42700000;
+  piVar43 = (int *)0x42b40000;
+  local_9c = local_84;
+  if (iVar42 != 0) {
+    local_9c = piVar43;
+  }
+  iVar42 = (**(code **)(**(int **)pSVar41 + 0xa8))(*(int **)pSVar41,0x42b40000);
+  local_68 = 0x3e;
+  local_70 = 0x3d;
+  local_78 = 0x3c;
+  local_80 = 0x3b;
+  local_88 = 0x3a;
+  local_90 = 0x1f;
+  local_98 = (int *)0x1e;
+  if (iVar42 != 0) {
+    local_84 = piVar43;
+  }
+  local_a0 = 0x1d;
+  local_a4 = (int *)0x42900000;
+  piStack_ac = (int *)0x42900000;
+  local_a8 = 0x19;
+  uStack_a7 = 0;
+  uStack_a5 = 0;
+  local_b0 = (duration)0x18;
+  uStack_af = 0;
+  uStack_ae = 0;
+  local_94 = local_9c;
+  local_8c = local_9c;
+  local_7c = local_84;
+  local_74 = local_84;
+  local_6c = local_84;
+  local_64 = local_84;
+  FUN_001a5b5c(this + 0x668,&local_b0,aiStack_60);
+  uVar7 = __wrap__Znwj(0x168);
+  uVar9 = *(undefined4 *)(this + 0xb8);
+  FUN_0053d2a4(&local_b0,"intent_data",param_6);
+  local_eb = 0;
+  uStack_ec = 0x65;
+  local_f0 = (int *)&DAT_7a616708;
+  FUN_00342304(uVar7,uVar9,&local_b0,*(undefined4 *)(this + 0x630),&local_f0);
+  iVar42 = *(int *)(this + 0x618);
+  *(undefined4 *)(this + 0x618) = uVar7;
+  if (iVar42 != 0) {
+    FUN_001a4f4a();
+    __wrap__ZdlPv();
+  }
+  if (((uint)local_f0 & 1) != 0) {
+    __wrap__ZdlPv(local_e8);
+  }
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_0053a380(*(undefined4 *)(this + 0x94),*(undefined4 *)(this + 0x98));
+  uVar9 = *(undefined4 *)(this + 0x8c);
+  uVar7 = FUN_0037bf48(param_7);
+  FUN_003223f4(&local_b0,uVar9,uVar7,1,1,0);
+  piVar43 = *(int **)(this + 0xa4);
+  *(uint *)(this + 0xa4) = CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+  local_b0 = (duration)0x0;
+  uStack_af = 0;
+  uStack_ae = 0;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 4))();
+    piVar43 = (int *)CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+    local_b0 = (duration)0x0;
+    uStack_af = 0;
+    uStack_ae = 0;
+    if (piVar43 != (int *)0x0) {
+      (**(code **)(*piVar43 + 4))();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x5c);
+  FUN_003ed640(uVar7,*(undefined4 *)pSVar41);
+  iVar42 = *(int *)pSVar32;
+  *(undefined4 *)pSVar32 = uVar7;
+  if (iVar42 != 0) {
+    FUN_001a506c();
+  }
+  uVar7 = __wrap__Znwj(0x4c);
+  uVar11 = *(undefined4 *)pSVar32;
+  uVar9 = FUN_0037be00(param_7);
+  FUN_003ef720(uVar7,uVar11,uVar9,*(undefined4 *)(this + 0x48));
+  iVar42 = *(int *)(this + 0xbc);
+  *(undefined4 *)(this + 0xbc) = uVar7;
+  if (iVar42 != 0) {
+    FUN_003efc8a();
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0x24);
+  uVar11 = *(undefined4 *)(this + 0x648);
+  uVar9 = FUN_002663b2(*(undefined4 *)(this + 0xbc));
+  FUN_003ca438(uVar7,uVar11,uVar9);
+  iVar42 = *(int *)pSVar6;
+  *(undefined4 *)pSVar6 = uVar7;
+  if (iVar42 != 0) {
+    FUN_003ca7e4();
+    __wrap__ZdlPv();
+  }
+  uVar7 = FUN_001e8f18(*(undefined4 *)pSVar32);
+  uVar9 = FUN_001e8f20(*(undefined4 *)pSVar6);
+  FUN_003cc766(uVar7,uVar9);
+  puVar8 = (undefined4 *)__wrap__Znwj(0x18);
+  iVar42 = *(int *)(this + 0x62c);
+  puVar8[4] = 0;
+  *(undefined4 **)(this + 0x62c) = puVar8;
+  *puVar8 = 0;
+  puVar8[1] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  puVar8[2] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  puVar8[3] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  puVar8[5] = 0;
+  if (iVar42 != 0) {
+    __wrap__ZdlPv(iVar42);
+  }
+  uVar7 = __wrap__Znwj(0x28);
+  uVar9 = FUN_001b9ecc(param_7);
+  uVar11 = FUN_0026e236(param_7);
+  uVar44 = FUN_002a264e(param_7);
+  uVar5 = FUN_0037be00(param_7);
+  FUN_002158ec(uVar7,uVar9,uVar11,uVar44,uVar5,0);
+  pbVar38 = *(byte **)(this + 0x660);
+  *(undefined4 *)(this + 0x660) = uVar7;
+  if (pbVar38 != (byte *)0x0) {
+    if ((pbVar38[0x18] & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar38 + 0x20));
+    }
+    if ((pbVar38[0xc] & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar38 + 0x14));
+    }
+    if ((*pbVar38 & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar38 + 8));
+    }
+    __wrap__ZdlPv(pbVar38);
+  }
+  pSVar14 = (ShellEnvController *)__wrap__Znwj(0x1b8);
+  local_50 = (int *)0x0;
+  ShellEnvController::ShellEnvController(pSVar14,aiStack_60,pAVar2);
+  iVar42 = *(int *)(this + 0x634);
+  *(ShellEnvController **)(this + 0x634) = pSVar14;
+  if (iVar42 != 0) {
+    FUN_002bf5b0();
+    __wrap__ZdlPv();
+  }
+  if (aiStack_60 == local_50) {
+    pcVar29 = *(code **)(*local_50 + 0x10);
+LAB_0019984a:
+    (*pcVar29)();
+  }
+  else if (local_50 != (int *)0x0) {
+    pcVar29 = *(code **)(*local_50 + 0x14);
+    goto LAB_0019984a;
+  }
+  uVar7 = __wrap__Znwj(0x5c);
+  iVar42 = FUN_0019220e(*(undefined4 *)(this + 0x634));
+  if (*(char *)(iVar42 + 0x118) == '\0') {
+    local_164 = (**(code **)(**(int **)pSVar41 + 0x94))();
+  }
+  else {
+    local_164 = FUN_002bfd00(*(undefined4 *)(this + 0x634));
+  }
+  uVar9 = (**(code **)(**(int **)pSVar41 + 0x98))();
+  if (((byte)this[0x47c] & 1) == 0) {
+    pSVar6 = this + 0x47d;
+  }
+  else {
+    pSVar6 = *(ShellApp **)(this + 0x484);
+  }
+  uVar44 = *(undefined4 *)(this + 0x8c);
+  uVar11 = *(undefined4 *)(this + 0xbc);
+  uVar5 = *(undefined4 *)(this + 0x630);
+  uVar54 = *(undefined4 *)(this + 0x634);
+  FUN_0037c1c8(local_c4,*(undefined4 *)(this + 0x88));
+  FUN_002ea868(uVar7,local_164,uVar9,uVar44,uVar5,uVar54,uVar11,pSVar6,local_c4);
+  iVar42 = *(int *)(this + 0xa8);
+  *(undefined4 *)(this + 0xa8) = uVar7;
+  if (iVar42 != 0) {
+    FUN_002eaac4();
+    __wrap__ZdlPv();
+  }
+  if ((local_c4[0] & 1) != 0) {
+    __wrap__ZdlPv(local_bc);
+  }
+  uVar7 = FUN_00215744(*(undefined4 *)(this + 0x88),*(undefined4 *)(this + 0x630));
+  iVar42 = *(int *)(this + 0x664);
+  *(undefined4 *)(this + 0x664) = uVar7;
+  if (iVar42 != 0) {
+    if ((*(byte *)(iVar42 + 0xc) & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(iVar42 + 0x14));
+    }
+    __wrap__ZdlPv(iVar42);
+  }
+  uVar7 = __wrap__Znwj(0x14);
+  FUN_002a5df4(uVar7,*(undefined4 *)(this + 0x630),*(undefined4 *)(this + 0xa0),
+               *(undefined4 *)(this + 0x8c),*(undefined4 *)(this + 0xb8),0);
+  iVar42 = *(int *)(this + 0xb0);
+  *(undefined4 *)(this + 0xb0) = uVar7;
+  if (iVar42 != 0) {
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0xc);
+  FUN_002bc6ac(uVar7,this,*(undefined4 *)(this + 0xb0));
+  piVar43 = *(int **)(this + 0xb4);
+  *(undefined4 *)(this + 0xb4) = uVar7;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 8))();
+  }
+  uVar7 = __wrap__Znwj(0x11c);
+  FUN_0035c14c(uVar7,*(undefined4 *)(this + 0x634),*(undefined4 *)(this + 0xa8),
+               *(undefined4 *)(this + 0xa0),*(undefined4 *)(this + 0x630),
+               *(undefined4 *)(this + 0xb4),*(undefined4 *)(this + 0x644));
+  iVar42 = *(int *)(this + 0x638);
+  *(undefined4 *)(this + 0x638) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0035bf44();
+    __wrap__ZdlPv();
+  }
+  iVar42 = FUN_00217492(*(undefined4 *)pSVar34);
+  if (iVar42 != 0) {
+    uVar7 = *(undefined4 *)(this + 0x8c);
+    FUN_0026eb44(auStack_c8);
+    FUN_0026bd50(uVar7,auStack_c8);
+    FUN_0019bb54(auStack_c8);
+  }
+  uVar7 = __wrap__Znwj(0x1c);
+  FUN_0032f834(uVar7,*(undefined4 *)(this + 0x8c));
+  piVar43 = *(int **)(this + 0x70);
+  *(undefined4 *)(this + 0x70) = uVar7;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 0x1c))();
+    uVar7 = *(undefined4 *)(this + 0x70);
+  }
+  puVar8 = *(undefined4 **)(this + 0x68);
+  if (puVar8 < *(undefined4 **)(this + 0x6c)) {
+    *puVar8 = uVar7;
+    *(undefined4 **)(this + 0x68) = puVar8 + 1;
+  }
+  else {
+    pvVar52 = *(void **)pSVar33;
+    sVar49 = (int)puVar8 - (int)pvVar52;
+    uVar26 = ((int)sVar49 >> 2) + 1;
+    if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+      std::__ndk1::__vector_base_common<true>::__throw_length_error();
+    }
+    iVar42 = (int)*(undefined4 **)(this + 0x6c) - (int)pvVar52;
+    uVar1 = iVar42 >> 1;
+    if (uVar26 <= uVar1) {
+      uVar26 = uVar1;
+    }
+    if (0x1ffffffe < (uint)(iVar42 >> 2)) {
+      uVar26 = 0x3fffffff;
+    }
+    if (uVar26 == 0) {
+      pvVar15 = (void *)0x0;
+    }
+    else {
+      if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+      }
+      pvVar15 = (void *)__wrap__Znwj(uVar26 << 2);
+    }
+    puVar8 = (undefined4 *)((int)pvVar15 + ((int)sVar49 >> 2) * 4);
+    *puVar8 = uVar7;
+    if (0 < (int)sVar49) {
+      memcpy(pvVar15,pvVar52,sVar49);
+      pvVar52 = *(void **)pSVar33;
+    }
+    *(void **)(this + 100) = pvVar15;
+    *(undefined4 **)(this + 0x68) = puVar8 + 1;
+    *(void **)(this + 0x6c) = (void *)((int)pvVar15 + uVar26 * 4);
+    if (pvVar52 != (void *)0x0) {
+      __wrap__ZdlPv(pvVar52);
+    }
+  }
+  uVar7 = __wrap__Znwj(0xc0);
+  uVar9 = *(undefined4 *)(this + 0xb8);
+  uVar11 = *(undefined4 *)(this + 0x8c);
+  uVar44 = *(undefined4 *)(this + 0x664);
+  iVar42 = FUN_0019220e(*(undefined4 *)(this + 0x634));
+  if (*(char *)(iVar42 + 0x118) == '\0') {
+    uVar5 = (**(code **)(**(int **)pSVar41 + 0x94))();
+  }
+  else {
+    uVar5 = FUN_002bfd00(*(undefined4 *)(this + 0x634));
+  }
+  uVar54 = (**(code **)(**(int **)pSVar41 + 0x98))();
+  FUN_002e95f8(uVar7,this,uVar9,uVar44,uVar11,uVar5,uVar54,*(undefined4 *)(this + 0x630),
+               *(undefined4 *)(this + 0xa0),*(undefined4 *)(this + 0x634),
+               *(undefined4 *)(this + 0x638),*(undefined4 *)(this + 0xbc),
+               *(undefined4 *)(this + 0x648),*(undefined4 *)(this + 0xb4),
+               *(undefined4 *)(this + 0x644));
+  iVar42 = *(int *)(this + 0xc0);
+  *(undefined4 *)(this + 0xc0) = uVar7;
+  if (iVar42 != 0) {
+    thunk_FUN_003788d0();
+    __wrap__ZdlPv();
+    uVar7 = *(undefined4 *)(this + 0xc0);
+  }
+  iVar42 = FUN_0029fa6e(uVar7);
+  piVar43 = *(int **)(this + 0x68);
+  if (piVar43 < *(int **)(this + 0x6c)) {
+    *piVar43 = iVar42 + 8;
+    *(int **)(this + 0x68) = piVar43 + 1;
+  }
+  else {
+    pvVar52 = *(void **)pSVar33;
+    sVar49 = (int)piVar43 - (int)pvVar52;
+    uVar26 = ((int)sVar49 >> 2) + 1;
+    if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+      std::__ndk1::__vector_base_common<true>::__throw_length_error();
+    }
+    iVar13 = (int)*(int **)(this + 0x6c) - (int)pvVar52;
+    uVar1 = iVar13 >> 1;
+    if (uVar26 <= uVar1) {
+      uVar26 = uVar1;
+    }
+    if (0x1ffffffe < (uint)(iVar13 >> 2)) {
+      uVar26 = 0x3fffffff;
+    }
+    if (uVar26 == 0) {
+      pvVar15 = (void *)0x0;
+    }
+    else {
+      if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+      }
+      pvVar15 = (void *)__wrap__Znwj(uVar26 << 2);
+    }
+    piVar43 = (int *)((int)pvVar15 + ((int)sVar49 >> 2) * 4);
+    *piVar43 = iVar42 + 8;
+    if (0 < (int)sVar49) {
+      memcpy(pvVar15,pvVar52,sVar49);
+      pvVar52 = *(void **)pSVar33;
+    }
+    *(void **)(this + 100) = pvVar15;
+    *(int **)(this + 0x68) = piVar43 + 1;
+    *(void **)(this + 0x6c) = (void *)((int)pvVar15 + uVar26 * 4);
+    if (pvVar52 != (void *)0x0) {
+      __wrap__ZdlPv(pvVar52);
+    }
+  }
+  uVar9 = *(undefined4 *)(this + 0xb8);
+  FUN_0037be08(&local_b0,param_7);
+  uVar7 = FUN_0038fb34(*(undefined4 *)(this + 0x4c));
+  FUN_00344148(uVar9,&local_b0,uVar7);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  uVar7 = __wrap__Znwj(0x3c);
+  FUN_003005a8();
+  iVar42 = *(int *)(this + 0x74);
+  *(undefined4 *)(this + 0x74) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0030065c();
+    __wrap__ZdlPv();
+    uVar7 = *(undefined4 *)(this + 0x74);
+  }
+  puVar8 = *(undefined4 **)(this + 0x68);
+  if (puVar8 < *(undefined4 **)(this + 0x6c)) {
+    *puVar8 = uVar7;
+    *(undefined4 **)(this + 0x68) = puVar8 + 1;
+  }
+  else {
+    pvVar52 = *(void **)pSVar33;
+    sVar49 = (int)puVar8 - (int)pvVar52;
+    uVar26 = ((int)sVar49 >> 2) + 1;
+    if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+      std::__ndk1::__vector_base_common<true>::__throw_length_error();
+    }
+    iVar42 = (int)*(undefined4 **)(this + 0x6c) - (int)pvVar52;
+    uVar1 = iVar42 >> 1;
+    if (uVar26 <= uVar1) {
+      uVar26 = uVar1;
+    }
+    if (0x1ffffffe < (uint)(iVar42 >> 2)) {
+      uVar26 = 0x3fffffff;
+    }
+    if (uVar26 == 0) {
+      pvVar15 = (void *)0x0;
+    }
+    else {
+      if (0x3fffffff < uVar26) {
+                    /* WARNING: Subroutine does not return */
+        FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+      }
+      pvVar15 = (void *)__wrap__Znwj(uVar26 << 2);
+    }
+    puVar8 = (undefined4 *)((int)pvVar15 + ((int)sVar49 >> 2) * 4);
+    *puVar8 = uVar7;
+    if (0 < (int)sVar49) {
+      memcpy(pvVar15,pvVar52,sVar49);
+      pvVar52 = *(void **)pSVar33;
+    }
+    *(void **)(this + 100) = pvVar15;
+    *(undefined4 **)(this + 0x68) = puVar8 + 1;
+    *(void **)(this + 0x6c) = (void *)((int)pvVar15 + uVar26 * 4);
+    if (pvVar52 != (void *)0x0) {
+      __wrap__ZdlPv(pvVar52);
+    }
+  }
+  uVar7 = __wrap__Znwj(0xa0);
+  uVar30 = *(undefined4 *)(this + 0x48);
+  uVar9 = *(undefined4 *)(this + 0x4c);
+  uVar36 = *(undefined4 *)(this + 0xc0);
+  uVar11 = *(undefined4 *)(this + 0x88);
+  uVar44 = *(undefined4 *)(this + 0x8c);
+  uVar5 = *(undefined4 *)(this + 0xa0);
+  uVar54 = *(undefined4 *)(this + 0xb8);
+  uVar16 = *(undefined4 *)(this + 0xbc);
+  uVar17 = *(undefined4 *)(this + 0x644);
+  uVar18 = FUN_0029fa6e(uVar36);
+  uVar19 = FUN_003793f0(*(undefined4 *)(this + 0xc0));
+  uVar20 = FUN_001b249a(*(undefined4 *)(this + 0xc0));
+  uVar55 = *(undefined4 *)(this + 0xb0);
+  uVar50 = *(undefined4 *)(this + 0xb4);
+  SVar3 = this[0x9c];
+  uVar45 = *(undefined4 *)(this + 0x74);
+  uVar39 = *(undefined4 *)(this + 0x630);
+  uVar21 = FUN_0037e33e(*(undefined4 *)(this + 0xa0));
+  FUN_002b9394(uVar7,this,uVar44,uVar17,uVar16,uVar36,uVar30,uVar54,uVar9,uVar11,uVar5,param_6,
+               uVar18,uVar19,uVar20,uVar39,uVar45,SVar3 != (ShellApp)0x0,uVar55,uVar50,uVar21,4,1);
+  iVar42 = *(int *)(this + 0xac);
+  *(undefined4 *)(this + 0xac) = uVar7;
+  if (iVar42 != 0) {
+    FUN_002b9920();
+    __wrap__ZdlPv();
+  }
+  iVar42 = FUN_00382b86(*(undefined4 *)(this + 0x630));
+  if (iVar42 != 0) {
+    FUN_0035eda8(*(undefined4 *)(this + 0x638),*(undefined4 *)(this + 0xac));
+  }
+  uVar7 = __wrap__Znwj(0x80);
+  FUN_0020bce0(uVar7,*(undefined4 *)(this + 0xb8),*(undefined4 *)(this + 0xa4));
+  iVar42 = *(int *)(this + 0x64c);
+  *(undefined4 *)(this + 0x64c) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0020bd2a();
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0xa0);
+  uVar11 = *(undefined4 *)(this + 0xa4);
+  uVar44 = *(undefined4 *)(this + 0xb8);
+  uVar9 = FUN_001e8f1c(*(undefined4 *)(this + 0x628));
+  FUN_0020e098(uVar7,uVar11,uVar44,uVar9);
+  iVar42 = *(int *)(this + 0x650);
+  *(undefined4 *)(this + 0x650) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0020e348();
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0x1c);
+  FUN_0020fc2c(uVar7,*(undefined4 *)(this + 0xa4));
+  piVar43 = *(int **)(this + 0x654);
+  *(undefined4 *)(this + 0x654) = uVar7;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 4))();
+  }
+  uVar7 = __wrap__Znwj(0x1c);
+  FUN_002fd750(uVar7,*(undefined4 *)(this + 0xa4));
+  iVar42 = *(int *)(this + 0x658);
+  *(undefined4 *)(this + 0x658) = uVar7;
+  if (iVar42 != 0) {
+    piVar43 = *(int **)(iVar42 + 0x10);
+    while (piVar43 != (int *)0x0) {
+      piVar43 = (int *)*piVar43;
+      __wrap__ZdlPv();
+    }
+    iVar13 = *(int *)(iVar42 + 8);
+    *(undefined4 *)(iVar42 + 8) = 0;
+    if (iVar13 != 0) {
+      __wrap__ZdlPv();
+    }
+    __wrap__ZdlPv(iVar42);
+  }
+  uVar7 = __wrap__Znwj(1);
+  FUN_0019220e();
+  iVar42 = *(int *)(this + 0x65c);
+  *(undefined4 *)(this + 0x65c) = uVar7;
+  if (iVar42 != 0) {
+    __wrap__ZdlPv();
+  }
+  uVar7 = __wrap__Znwj(0x808);
+  uVar9 = (**(code **)(**(int **)pSVar41 + 0x94))();
+  uVar11 = (**(code **)(**(int **)pSVar41 + 0x98))();
+  FUN_00365540(uVar7,uVar9,uVar11);
+  iVar42 = *(int *)(this + 0x84);
+  *(undefined4 *)(this + 0x84) = uVar7;
+  if (iVar42 != 0) {
+    FUN_003658e4();
+    __wrap__ZdlPv();
+  }
+  fVar22 = (float)FUN_00388c18(DAT_00594958);
+  if (fVar22 != DAT_00594958) {
+    FUN_00333fcc(fVar22,1);
+  }
+  uVar7 = __wrap__Znwj(400);
+  FUN_001c1a60(uVar7,*(undefined4 *)(this + 0xbc),*(undefined4 *)(this + 0x20),
+               *(undefined4 *)(this + 0x630));
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0xf4);
+  *(undefined4 *)(this + 0xf0) = uVar7;
+  *(undefined4 **)(this + 0xf4) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057df48;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x438);
+  piVar43 = *(int **)(this + 0x1c);
+  uVar9 = *(undefined4 *)(this + 0x20);
+  uVar11 = *(undefined4 *)(this + 0x28);
+  uVar44 = (**(code **)(*piVar43 + 0x94))(piVar43);
+  uVar5 = (**(code **)(**(int **)pSVar41 + 0x98))();
+  uVar54 = (**(code **)(**(int **)pSVar41 + 0x9c))();
+  uVar16 = *(undefined4 *)(this + 0xa4);
+  uVar17 = *(undefined4 *)(this + 0xb8);
+  uVar18 = *(undefined4 *)(this + 0xbc);
+  uVar19 = FUN_001e8f20(*(undefined4 *)(this + 0x628));
+  uVar20 = FUN_0037c1a8(*(undefined4 *)(this + 0x88));
+  uVar21 = FUN_0037c1b8(*(undefined4 *)(this + 0x88));
+  uVar30 = FUN_00277eb8(pVVar12);
+  uVar45 = *(undefined4 *)(this + 0xf0);
+  uVar39 = *(undefined4 *)(this + 0x644);
+  uVar50 = *(undefined4 *)(this + 0x630);
+  uVar36 = FUN_002a9e10(*(undefined4 *)(this + 0x88));
+  FUN_001ca7bc(uVar7,piVar43,uVar9,uVar11,uVar44,uVar5,uVar54,uVar16,uVar17,uVar18,uVar19,uVar20,
+               uVar21,uVar30,0,uVar50,uVar45,uVar39,uVar36);
+  piVar43 = *(int **)pSVar35;
+  *(undefined4 *)pSVar35 = uVar7;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 4))();
+    uVar7 = *(undefined4 *)pSVar35;
+  }
+  uVar9 = FUN_0037e380(*(undefined4 *)pSVar34);
+  FUN_001cf120(uVar7,uVar9);
+  uVar7 = __wrap__Znwj(0xc);
+  FUN_001e215c(uVar7,*(undefined4 *)(this + 0x8c),*(undefined4 *)(this + 200));
+  iVar42 = *(int *)(this + 0xcc);
+  *(undefined4 *)(this + 0xcc) = uVar7;
+  if (iVar42 != 0) {
+    FUN_0019220e();
+    __wrap__ZdlPv();
+  }
+  uVar7 = *(undefined4 *)(this + 0x8c);
+  uVar9 = *(undefined4 *)(this + 0xa0);
+  uVar11 = *(undefined4 *)(this + 0xac);
+  uVar44 = *(undefined4 *)(this + 0xb4);
+  uVar5 = *(undefined4 *)(this + 0xb8);
+  uVar54 = *(undefined4 *)(this + 0xbc);
+  uVar16 = *(undefined4 *)(this + 0xc0);
+  uVar17 = *(undefined4 *)(this + 0x664);
+  uVar18 = *(undefined4 *)(this + 0x630);
+  iVar42 = FUN_0019220e(*(undefined4 *)(this + 0x634));
+  if (*(char *)(iVar42 + 0x118) == '\0') {
+    uVar19 = (**(code **)(**(int **)pSVar41 + 0x94))();
+  }
+  else {
+    uVar19 = FUN_002bfd00(*(undefined4 *)(this + 0x634));
+  }
+  uVar20 = (**(code **)(**(int **)pSVar41 + 0x98))();
+  uVar30 = *(undefined4 *)(this + 0x1c);
+  uVar39 = *(undefined4 *)(this + 0xa4);
+  uVar36 = *(undefined4 *)(this + 0x644);
+  uVar21 = __wrap__Znwj(0x50);
+  FUN_002e4202(uVar21,uVar30,*(undefined4 *)(this + 0xbc));
+  FUN_00378b60(uVar16,uVar11,uVar7,uVar5,uVar44,uVar18,uVar54,uVar9,uVar17,pSVar33,uVar19,uVar20,
+               this + 0x78,uVar39,0,uVar36,uVar30,param_10,uVar21,*(undefined4 *)(this + 200),
+               *(undefined4 *)(this + 0x88),*(undefined4 *)(this + 0x638),
+               *(undefined4 *)(this + 0x648));
+  uVar7 = FUN_002bea08(*(undefined4 *)(this + 0xc0));
+  uVar11 = *(undefined4 *)(this + 0xa8);
+  uVar9 = FUN_002d9608();
+  FUN_002eb774(uVar11,uVar9);
+  iVar42 = FUN_0037e3bc(*(undefined4 *)pSVar34);
+  if (iVar42 != 0) {
+    FUN_002d7fce(uVar7,100);
+  }
+  uVar7 = *(undefined4 *)(this + 0xbc);
+  local_d4 = (int *******)&local_d4;
+  local_cc = 0;
+  local_d0 = local_d4;
+  pppppiVar23 = (int *****)__wrap__Znwj(0x24);
+  pppppiVar23[2] = (int ****)0x0;
+  *pppppiVar23 = (int ****)&DAT_0057df70;
+  pppppiVar23[1] = (int ****)0x0;
+  pppppiVar40 = pppppiVar23 + 3;
+  FUN_001e9ed0(pppppiVar40,uVar7);
+  piVar43 = *(int **)(this + 0xfc);
+  *(int ******)(this + 0xf8) = pppppiVar40;
+  *(int ******)(this + 0xfc) = pppppiVar23;
+  if (piVar43 == (int *)0x0) {
+LAB_0019a180:
+    pppppiVar51 = pppppiVar23 + 1;
+    do {
+      ExclusiveAccess(pppppiVar51);
+      bVar4 = (bool)hasExclusiveAccess(pppppiVar51);
+    } while (!bVar4);
+    *pppppiVar51 = (int ****)((int)*pppppiVar51 + 1);
+  }
+  else {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      pppppiVar40 = *(int ******)(this + 0xf8);
+      pppppiVar23 = *(int ******)(this + 0xfc);
+    }
+    else {
+      pppppiVar40 = *(int ******)(this + 0xf8);
+      pppppiVar23 = *(int ******)(this + 0xfc);
+    }
+    if (pppppiVar23 != (int *****)0x0) goto LAB_0019a180;
+    pppppiVar23 = (int *****)0x0;
+  }
+  ppppppiVar24 = (int ******)__wrap__Znwj(0x10);
+  *ppppppiVar24 = (int *****)local_d4;
+  ppppppiVar24[1] = (int *****)&local_d4;
+  ppppppiVar24[2] = pppppiVar40;
+  ppppppiVar24[3] = pppppiVar23;
+  local_d4[1] = ppppppiVar24;
+  pppppiVar23 = *(int ******)(this + 0xf0);
+  pppppiVar40 = *(int ******)(this + 0xf4);
+  local_cc = local_cc + 1;
+  if (pppppiVar40 != (int *****)0x0) {
+    pppppiVar51 = pppppiVar40 + 1;
+    do {
+      ExclusiveAccess(pppppiVar51);
+      bVar4 = (bool)hasExclusiveAccess(pppppiVar51);
+    } while (!bVar4);
+    *pppppiVar51 = (int ****)((int)*pppppiVar51 + 1);
+  }
+  local_d4 = (int *******)ppppppiVar24;
+  ppppppiVar25 = (int ******)__wrap__Znwj(0x10);
+  pppppiVar51 = *(int ******)(this + 0x20);
+  pppppiVar53 = *(int ******)(this + 0x24);
+  *ppppppiVar25 = (int *****)ppppppiVar24;
+  local_cc = local_cc + 1;
+  ppppppiVar25[1] = (int *****)&local_d4;
+  ppppppiVar25[2] = pppppiVar23;
+  ppppppiVar25[3] = pppppiVar40;
+  ppppppiVar24[1] = (int *****)ppppppiVar25;
+  if (pppppiVar53 != (int *****)0x0) {
+    pppppiVar40 = pppppiVar53 + 1;
+    do {
+      ExclusiveAccess(pppppiVar40);
+      bVar4 = (bool)hasExclusiveAccess(pppppiVar40);
+    } while (!bVar4);
+    *pppppiVar40 = (int ****)((int)*pppppiVar40 + 1);
+  }
+  local_d4 = (int *******)ppppppiVar25;
+  local_d4 = (int *******)__wrap__Znwj(0x10);
+  *local_d4 = ppppppiVar25;
+  ppppppiVar25[1] = (int *****)local_d4;
+  local_cc = local_cc + 1;
+  local_d4[1] = (int ******)&local_d4;
+  local_d4[2] = (int ******)pppppiVar51;
+  local_d4[3] = (int ******)pppppiVar53;
+  uVar7 = __wrap__Znwj(0x5c);
+  iVar42 = FUN_00381e94(*(undefined4 *)(this + 0x630));
+  if (iVar42 == 0) {
+    uVar26 = 0;
+  }
+  else {
+    uVar26 = FUN_00303190(*(undefined4 *)pSVar34);
+    uVar26 = uVar26 ^ 1;
+  }
+  FUN_001f3fa0(uVar7,uVar26,*(undefined4 *)(this + 0xb8));
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0xdc);
+  *(undefined4 *)(this + 0xd8) = uVar7;
+  *(undefined4 **)(this + 0xdc) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057df98;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x6f8);
+  local_dc = *(undefined4 *)(this + 0xd8);
+  local_d8 = *(int **)(this + 0xdc);
+  if (local_d8 != (int *)0x0) {
+    piVar43 = local_d8 + 1;
+    do {
+      ExclusiveAccess(piVar43);
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = *piVar43 + 1;
+  }
+  FUN_001e22f4(uVar7,&local_dc);
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0xe4);
+  *(undefined4 *)(this + 0xe0) = uVar7;
+  *(undefined4 **)(this + 0xe4) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057dfc0;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_d8 != (int *)0x0) {
+    piVar43 = local_d8 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar43);
+      iVar42 = *piVar43;
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*local_d8 + 8))(local_d8);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  local_b0 = (duration)0x1;
+  uStack_af = 0;
+  local_a8 = 0xb4;
+  uStack_a7 = 0x57de;
+  uStack_a5 = 0;
+  local_98 = (int *)&local_a8;
+  FUN_0019bbde(&local_f0,&local_b0,1);
+  if ((int *)&local_a8 == local_98) {
+    pcVar29 = *(code **)(*local_98 + 0x10);
+LAB_0019a396:
+    (*pcVar29)();
+  }
+  else if (local_98 != (int *)0x0) {
+    pcVar29 = *(code **)(*local_98 + 0x14);
+    goto LAB_0019a396;
+  }
+  uVar7 = __wrap__Znwj(0x14);
+  thunk_FUN_0020a976(uVar7,&local_f0);
+  FUN_001a55b0(&local_b0,uVar7,0);
+  uVar7 = *(undefined4 *)(this + 0x100);
+  piVar43 = *(int **)(this + 0x104);
+  *(uint *)(this + 0x100) = CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+  *(int **)(this + 0x104) = piStack_ac;
+  local_b0 = SUB41(uVar7,0);
+  uStack_af = (undefined1)((uint)uVar7 >> 8);
+  uStack_ae = (undefined2)((uint)uVar7 >> 0x10);
+  piStack_ac = piVar43;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x58);
+  FUN_0020b73c(uVar7,*(undefined4 *)(this + 0x100));
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0x10c);
+  *(undefined4 *)(this + 0x108) = uVar7;
+  *(undefined4 **)(this + 0x10c) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057e010;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar7 = __wrap__Znwj(0x60);
+  FUN_0019bc54(&local_fc,&local_d4);
+  local_104 = *(undefined4 *)(this + 0xd8);
+  local_100 = *(int **)(this + 0xdc);
+  if (local_100 != (int *)0x0) {
+    piVar43 = local_100 + 1;
+    do {
+      ExclusiveAccess(piVar43);
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = *piVar43 + 1;
+  }
+  local_10c = *(undefined4 *)(this + 0xe0);
+  local_108 = *(int **)(this + 0xe4);
+  if (local_108 != (int *)0x0) {
+    piVar43 = local_108 + 1;
+    do {
+      ExclusiveAccess(piVar43);
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = *piVar43 + 1;
+  }
+  FUN_0022bc64(uVar7,&DAT_00687d24,&local_fc,&local_104,&local_10c);
+  puVar8 = (undefined4 *)__wrap__Znwj(0x10);
+  piVar43 = *(int **)(this + 0xec);
+  *(undefined4 *)(this + 0xe8) = uVar7;
+  *(undefined4 **)(this + 0xec) = puVar8;
+  puVar8[2] = 0;
+  puVar8[3] = uVar7;
+  *puVar8 = &DAT_0057e038;
+  puVar8[1] = 0;
+  if (piVar43 != (int *)0x0) {
+    piVar37 = piVar43 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar37);
+      iVar42 = *piVar37;
+      bVar4 = (bool)hasExclusiveAccess(piVar37);
+    } while (!bVar4);
+    *piVar37 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*piVar43 + 8))(piVar43);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_108 != (int *)0x0) {
+    piVar43 = local_108 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar43);
+      iVar42 = *piVar43;
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*local_108 + 8))(local_108);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_100 != (int *)0x0) {
+    piVar43 = local_100 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar43);
+      iVar42 = *piVar43;
+      bVar4 = (bool)hasExclusiveAccess(piVar43);
+    } while (!bVar4);
+    *piVar43 = iVar42 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar42 == 0) {
+      (**(code **)(*local_100 + 8))(local_100);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  if (local_f4 != 0) {
+    *(undefined4 *)(*piStack_f8 + 4) = *(undefined4 *)(local_fc + 4);
+    **(int **)(local_fc + 4) = *piStack_f8;
+    local_f4 = 0;
+    piVar43 = piStack_f8;
+    while (piVar43 != &local_fc) {
+      piVar37 = (int *)piVar43[1];
+      piVar46 = (int *)piVar43[3];
+      if (piVar46 != (int *)0x0) {
+        piVar27 = piVar46 + 1;
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar27);
+          iVar42 = *piVar27;
+          bVar4 = (bool)hasExclusiveAccess(piVar27);
+        } while (!bVar4);
+        *piVar27 = iVar42 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar42 == 0) {
+          (**(code **)(*piVar46 + 8))(piVar46);
+          std::__ndk1::__shared_weak_count::__release_weak();
+        }
+      }
+      __wrap__ZdlPv(piVar43);
+      piVar43 = piVar37;
+    }
+  }
+  iVar42 = FUN_00303190(*(undefined4 *)pSVar34);
+  uVar7 = DAT_006872c4;
+  if (iVar42 != 0) {
+    uVar9 = *(undefined4 *)(this + 0x20);
+    piStack_ac = *(int **)(this + 0x24);
+    local_b0 = SUB41(uVar9,0);
+    uStack_af = (undefined1)((uint)uVar9 >> 8);
+    uStack_ae = (undefined2)((uint)uVar9 >> 0x10);
+    if (piStack_ac != (int *)0x0) {
+      piVar43 = piStack_ac + 1;
+      do {
+        ExclusiveAccess(piVar43);
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = *piVar43 + 1;
+    }
+    uVar9 = *(undefined4 *)(this + 0xf0);
+    local_a4 = *(int **)(this + 0xf4);
+    local_a8 = (undefined1)uVar9;
+    uStack_a7 = (undefined2)((uint)uVar9 >> 8);
+    uStack_a5 = (undefined1)((uint)uVar9 >> 0x18);
+    if (local_a4 != (int *)0x0) {
+      piVar43 = local_a4 + 1;
+      do {
+        ExclusiveAccess(piVar43);
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = *piVar43 + 1;
+    }
+    local_a0 = *(undefined4 *)(this + 0xf8);
+    local_9c = *(int **)(this + 0xfc);
+    if (local_9c != (int *)0x0) {
+      piVar43 = local_9c + 1;
+      do {
+        ExclusiveAccess(piVar43);
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = *piVar43 + 1;
+    }
+    FUN_0019bd24(&local_118,&local_b0,3);
+    piVar43 = (int *)__wrap__Znwj(0x40);
+    piVar43[2] = 0;
+    *piVar43 = (int)&DAT_0057e060;
+    piVar43[1] = 0;
+    local_120 = FUN_00217e64(piVar43 + 3);
+    local_11c = piVar43;
+    FUN_0021f1ec(uVar7,&local_118,&local_120);
+    if (local_11c != (int *)0x0) {
+      piVar43 = local_11c + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar43);
+        iVar42 = *piVar43;
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = iVar42 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar42 == 0) {
+        (**(code **)(*local_11c + 8))(local_11c);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    iVar13 = local_118;
+    iVar42 = local_114;
+    if (local_118 != 0) {
+      for (; iVar42 != iVar13; iVar42 = iVar42 + -8) {
+        piVar43 = *(int **)(iVar42 + -4);
+        if (piVar43 != (int *)0x0) {
+          piVar37 = piVar43 + 1;
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar37);
+            iVar31 = *piVar37;
+            bVar4 = (bool)hasExclusiveAccess(piVar37);
+          } while (!bVar4);
+          *piVar37 = iVar31 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar31 == 0) {
+            (**(code **)(*piVar43 + 8))(piVar43);
+            std::__ndk1::__shared_weak_count::__release_weak();
+          }
+        }
+      }
+      local_114 = iVar13;
+      __wrap__ZdlPv(local_118);
+    }
+    if (local_9c != (int *)0x0) {
+      piVar43 = local_9c + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar43);
+        iVar42 = *piVar43;
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = iVar42 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar42 == 0) {
+        (**(code **)(*local_9c + 8))(local_9c);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    if (local_a4 != (int *)0x0) {
+      piVar43 = local_a4 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar43);
+        iVar42 = *piVar43;
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = iVar42 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar42 == 0) {
+        (**(code **)(*local_a4 + 8))(local_a4);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    if (piStack_ac != (int *)0x0) {
+      piVar43 = piStack_ac + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar43);
+        iVar42 = *piVar43;
+        bVar4 = (bool)hasExclusiveAccess(piVar43);
+      } while (!bVar4);
+      *piVar43 = iVar42 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar42 == 0) {
+        (**(code **)(*piStack_ac + 8))(piStack_ac);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    uVar7 = DAT_006872c8;
+    uVar11 = *(undefined4 *)(this + 0x20);
+    uVar9 = FUN_0037c1a8(*(undefined4 *)(this + 0x88));
+    FUN_001b1e6c(uVar7,uVar11,pVVar12,0,uVar9);
+    uVar7 = DAT_006872cc;
+    FUN_001b7f6c(auStack_124,*(undefined4 *)(this + 0x630));
+    FUN_001b89b0(&local_128,auStack_124);
+    FUN_001bdf18(uVar7,&local_128);
+    piVar43 = local_128;
+    local_128 = (int *)0x0;
+    if (piVar43 != (int *)0x0) {
+      (**(code **)(*piVar43 + 4))();
+    }
+    FUN_001b7f70(&local_b0,auStack_124);
+    FUN_001bdf30(uVar7,&local_b0);
+    piVar43 = (int *)CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+    if (piVar43 != (int *)0x0) {
+      piVar37 = piVar43;
+      piVar46 = piStack_ac;
+      if (piStack_ac != piVar43) {
+        do {
+          if (piVar46[-3] != 0) {
+            piVar46[-2] = piVar46[-3];
+            __wrap__ZdlPv();
+          }
+          if (piVar46[-7] != 0) {
+            piVar46[-6] = piVar46[-7];
+            __wrap__ZdlPv();
+          }
+          if ((*(byte *)(piVar46 + -10) & 1) != 0) {
+            __wrap__ZdlPv(piVar46[-8]);
+          }
+          piVar46 = piVar46 + -0xb;
+        } while (piVar43 != piVar46);
+        piVar37 = (int *)CONCAT22(uStack_ae,CONCAT11(uStack_af,local_b0));
+      }
+      piStack_ac = piVar43;
+      __wrap__ZdlPv(piVar37);
+    }
+    FUN_001fb8e8(DAT_006872d0,*(undefined4 *)(this + 0x654));
+  }
+  iVar42 = FUN_00217492(*(undefined4 *)(this + 0x660));
+  if (iVar42 != 0) {
+    FUN_003955bc(*(undefined4 *)(this + 0x63c));
+  }
+  FUN_002174a0("Starting frame loop",*(undefined4 *)(this + 0x48));
+  uVar9 = *(undefined4 *)(this + 0xb8);
+  uVar56 = FUN_00483700(*(undefined4 *)(this + 0x620),*(undefined4 *)(this + 0x624));
+  uVar7 = (undefined4)((ulonglong)uVar56 >> 0x20);
+  FUN_003442e0(uVar9,uVar7,(int)uVar56,uVar7);
+  while (iVar42 = FUN_004fd6ac(*(undefined4 *)(this + 0x40)), iVar42 == 0) {
+    FUN_004c47d6(*(undefined4 *)(this + 0x48));
+    FUN_0019bde0(this);
+    FUN_004c4838(*(undefined4 *)(this + 0x48));
+  }
+  iVar42 = FUN_00217492(*(undefined4 *)(this + 0x660));
+  if (iVar42 != 0) {
+    FUN_003958a8(*(undefined4 *)(this + 0x63c));
+  }
+  pcVar10 = (char *)__wrap__Znwj(0x10);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"LeaveVrMode",0xc);
+  piStack_ac = (int *)0xb;
+  local_b0 = (duration)0x11;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  iVar42 = (**(code **)(**(int **)pSVar41 + 0x30))();
+  if (iVar42 != 0) {
+    FUN_0019c06c(this);
+  }
+  uStack_af = 0x57;
+  uStack_ae = 0x6972;
+  piStack_ac = (int *)0x74536574;
+  local_a8 = 0x61;
+  local_b0 = (duration)0x14;
+  uStack_a7 = 0x6574;
+  uStack_a5 = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_002174a0("Shutting down",*(undefined4 *)(this + 0x48));
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"Shutdown telemetryProvider",0x1b);
+  piStack_ac = (int *)0x1a;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_00344454(*(undefined4 *)(this + 0xb8));
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"Shutdown compositor",0x14);
+  piStack_ac = (int *)0x13;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_00365ebe(*(undefined4 *)(this + 0x84));
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"Shutdown shellVideoPlayer",0x1a);
+  piStack_ac = (int *)0x19;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_00299a2c(*(undefined4 *)(this + 0x478));
+  iVar42 = *(int *)(this + 0x478);
+  *(undefined4 *)(this + 0x68) = *(undefined4 *)(this + 100);
+  *(undefined4 *)(this + 0x7c) = *(undefined4 *)(this + 0x78);
+  *(undefined4 *)(this + 0x478) = 0;
+  if (iVar42 != 0) {
+    FUN_00299148();
+    __wrap__ZdlPv();
+  }
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"CachedProgram::FreeAll",0x17);
+  piStack_ac = (int *)0x16;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_00365410();
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"Destruct controllers",0x15);
+  piStack_ac = (int *)0x14;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  iVar42 = *(int *)(this + 0xac);
+  *(undefined4 *)(this + 0xac) = 0;
+  if (iVar42 != 0) {
+    FUN_002b9920();
+    __wrap__ZdlPv();
+  }
+  iVar42 = *(int *)(this + 0xd0);
+  *(undefined4 *)(this + 0xd0) = 0;
+  if (iVar42 != 0) {
+    FUN_001eedf0();
+    __wrap__ZdlPv();
+  }
+  piVar43 = *(int **)pSVar35;
+  *(undefined4 *)pSVar35 = 0;
+  if (piVar43 != (int *)0x0) {
+    (**(code **)(*piVar43 + 4))();
+  }
+  iVar42 = *(int *)(this + 0xcc);
+  *(undefined4 *)(this + 0xcc) = 0;
+  if (iVar42 != 0) {
+    FUN_0019220e();
+    __wrap__ZdlPv();
+  }
+  iVar42 = *(int *)(this + 0xa8);
+  *(undefined4 *)(this + 0xa8) = 0;
+  if (iVar42 != 0) {
+    FUN_002eaac4();
+    __wrap__ZdlPv();
+  }
+  iVar42 = *(int *)(this + 0x84);
+  *(undefined4 *)(this + 0x84) = 0;
+  if (iVar42 != 0) {
+    FUN_003658e4();
+    __wrap__ZdlPv();
+  }
+  iVar42 = *(int *)(this + 0xc0);
+  *(undefined4 *)(this + 0xc0) = 0;
+  if (iVar42 != 0) {
+    thunk_FUN_003788d0();
+    __wrap__ZdlPv();
+  }
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"ShutdownGlObjects",0x12);
+  piStack_ac = (int *)0x11;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_004c9834(pSVar28);
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"inputOpenXr DestroyResources",0x1d);
+  piStack_ac = (int *)0x1c;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_001d7f1c(*(undefined4 *)(this + 0x20));
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"vrPlatform SessionDestroy",0x1a);
+  piStack_ac = (int *)0x19;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  (**(code **)(**(int **)pSVar41 + 0x14))();
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"vrPlatform DestroyInstance",0x1b);
+  piStack_ac = (int *)0x1a;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  (**(code **)(**(int **)pSVar41 + 0xc))();
+  pcVar10 = (char *)__wrap__Znwj(0x20);
+  local_a8 = SUB41(pcVar10,0);
+  uStack_a7 = (undefined2)((uint)pcVar10 >> 8);
+  uStack_a5 = (undefined1)((uint)pcVar10 >> 0x18);
+  builtin_strncpy(pcVar10,"Shutdown shellEnvController",0x1c);
+  piStack_ac = (int *)0x1b;
+  local_b0 = (duration)0x21;
+  uStack_af = 0;
+  uStack_ae = 0;
+  FUN_00217cd4(param_11,&local_b0);
+  if (((byte)local_b0 & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_a5,CONCAT21(uStack_a7,local_a8)));
+  }
+  FUN_002bfc94(*(undefined4 *)(this + 0x634));
+  while (piVar43 = local_f0, local_e8 != 0) {
+    iVar42 = *(int *)local_e8;
+    piVar43 = *(int **)(local_e8 + 0x20);
+    if ((int *)(local_e8 + 0x10) == piVar43) {
+      pcVar29 = *(code **)(*piVar43 + 0x10);
+LAB_0019acfc:
+      (*pcVar29)();
+    }
+    else if (piVar43 != (int *)0x0) {
+      pcVar29 = *(code **)(*piVar43 + 0x14);
+      goto LAB_0019acfc;
+    }
+    __wrap__ZdlPv(local_e8);
+    local_e8 = iVar42;
+  }
+  local_f0 = (int *)0x0;
+  if (piVar43 != (int *)0x0) {
+    __wrap__ZdlPv();
+  }
+  if (local_cc != 0) {
+    (*local_d0)[1] = (int *****)local_d4[1];
+    *local_d4[1] = (int *****)*local_d0;
+    local_cc = 0;
+    pppppppiVar47 = local_d0;
+    while ((int ********)pppppppiVar47 != &local_d4) {
+      pppppppiVar48 = (int *******)pppppppiVar47[1];
+      ppppppiVar24 = pppppppiVar47[3];
+      if (ppppppiVar24 != (int ******)0x0) {
+        ppppppiVar25 = ppppppiVar24 + 1;
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(ppppppiVar25);
+          pppppiVar40 = *ppppppiVar25;
+          bVar4 = (bool)hasExclusiveAccess(ppppppiVar25);
+        } while (!bVar4);
+        *ppppppiVar25 = (int *****)((int)pppppiVar40 + -1);
+        DataMemoryBarrier(0x1b);
+        if (pppppiVar40 == (int *****)0x0) {
+          (*(code *)(*ppppppiVar24)[2])(ppppppiVar24);
+          std::__ndk1::__shared_weak_count::__release_weak();
+        }
+      }
+      __wrap__ZdlPv(pppppppiVar47);
+      pppppppiVar47 = pppppppiVar48;
+    }
+  }
+LAB_0019ad86:
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","ShellApp - shutdown");
+  FUN_00217d20(param_11);
+  if ((int)__stack_chk_guard == local_44) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(local_44);
+}
+
+
+// ==== 0019b990  FUN_0019b990  size=140
+
+undefined4 * FUN_0019b990(int *param_1)
+
+{
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 *local_1c;
+  undefined4 ***local_18;
+  undefined4 **local_14;
+  
+  local_1c = &DAT_006872ac;
+  DataMemoryBarrier(0x1b);
+  if (DAT_006872b0 != -1) {
+    local_14 = &local_1c;
+    local_18 = &local_14;
+    std::__ndk1::__call_once((ulong *)&DAT_006872b0,&local_18,(_func_void_void_ptr *)0x1a3fdd);
+  }
+  if (DAT_006872ac != (code *)0x0) {
+    local_1c = &DAT_006872ac;
+    DataMemoryBarrier(0x1b);
+    if (DAT_006872b0 != -1) {
+      local_14 = &local_1c;
+      local_18 = &local_14;
+      std::__ndk1::__call_once((ulong *)&DAT_006872b0,&local_18,(_func_void_void_ptr *)0x1a3fdd);
+    }
+    iVar1 = (*DAT_006872ac)(3,0);
+    if (iVar1 != 0) {
+      *param_1 = iVar1;
+      puVar2 = (undefined4 *)__wrap__Znwj(0x14);
+      param_1[1] = (int)puVar2;
+      *puVar2 = &PTR____shared_weak_count_0057de8c;
+      puVar2[1] = 0;
+      puVar2[2] = 0;
+      puVar2[3] = iVar1;
+      puVar2[4] = 0x1a40e1;
+      return puVar2 + 5;
+    }
+  }
+  *param_1 = 0;
+  param_1[1] = 0;
+  return (undefined4 *)0x0;
+}
+
+
+// ==== 0019ba4c  FUN_0019ba4c  size=24
+
+int * FUN_0019ba4c(int *param_1)
+
+{
+  int *piVar1;
+  
+  piVar1 = (int *)*param_1;
+  *param_1 = 0;
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 4))();
+  }
+  return param_1;
+}
+
+
+// ==== 0019ba64  FUN_0019ba64  size=184
+
+void FUN_0019ba64(undefined4 *param_1,char *param_2)
+
+{
+  undefined4 uVar1;
+  size_t __n;
+  void *__dest;
+  code *pcVar2;
+  uint uVar3;
+  undefined4 local_4c;
+  size_t local_48;
+  void *local_44;
+  int aiStack_40 [4];
+  int *local_30;
+  int local_24;
+  
+  local_24 = (int)__stack_chk_guard;
+  uVar1 = __wrap__Znwj(0x70);
+  __n = strlen(param_2);
+  if (0xffffffef < __n) {
+                    /* WARNING: Subroutine does not return */
+    std::__ndk1::__basic_string_common<true>::__throw_length_error();
+  }
+  if (__n < 0xb) {
+    local_4c = CONCAT31(local_4c._1_3_,(char)(__n << 1));
+    __dest = (void *)((int)&local_4c + 1);
+    if (__n != 0) goto LAB_0019bac0;
+  }
+  else {
+    uVar3 = __n + 0x10 & 0xfffffff0;
+    __dest = (void *)__wrap__Znwj(uVar3);
+    local_4c = uVar3 | 1;
+    local_48 = __n;
+    local_44 = __dest;
+LAB_0019bac0:
+    memcpy(__dest,param_2,__n);
+  }
+  *(undefined1 *)((int)__dest + __n) = 0;
+  local_30 = (int *)0x0;
+  FUN_0024ba18(uVar1,&local_4c,aiStack_40);
+  *param_1 = uVar1;
+  if (aiStack_40 == local_30) {
+    pcVar2 = *(code **)(*local_30 + 0x10);
+  }
+  else {
+    if (local_30 == (int *)0x0) goto LAB_0019baf4;
+    pcVar2 = *(code **)(*local_30 + 0x14);
+  }
+  (*pcVar2)();
+LAB_0019baf4:
+  if ((local_4c & 1) != 0) {
+    __wrap__ZdlPv(local_44);
+  }
+  if ((int)__stack_chk_guard == local_24) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0019bb54  FUN_0019bb54  size=82
+
+undefined4 * FUN_0019bb54(undefined4 *param_1)
+
+{
+  int *piVar1;
+  byte *pbVar2;
+  int iVar3;
+  
+  pbVar2 = (byte *)*param_1;
+  *param_1 = 0;
+  if (pbVar2 != (byte *)0x0) {
+    piVar1 = (int *)*(int *)(pbVar2 + 0x14);
+    while (piVar1 != (int *)0x0) {
+      iVar3 = *piVar1;
+      if ((*(byte *)(piVar1 + 2) & 1) != 0) {
+        __wrap__ZdlPv(piVar1[4]);
+      }
+      __wrap__ZdlPv(piVar1);
+      piVar1 = (int *)iVar3;
+    }
+    iVar3 = *(int *)(pbVar2 + 0xc);
+    pbVar2[0xc] = 0;
+    pbVar2[0xd] = 0;
+    pbVar2[0xe] = 0;
+    pbVar2[0xf] = 0;
+    if (iVar3 != 0) {
+      __wrap__ZdlPv();
+    }
+    if ((*pbVar2 & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar2 + 8));
+    }
+    __wrap__ZdlPv(pbVar2);
+  }
+  return param_1;
+}
+
+
+// ==== 0019bba6  FUN_0019bba6  size=56
+
+int FUN_0019bba6(int param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = *(int **)(param_1 + 4);
+  if (piVar4 != (int *)0x0) {
+    piVar2 = piVar4 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar2);
+      iVar3 = *piVar2;
+      bVar1 = (bool)hasExclusiveAccess(piVar2);
+    } while (!bVar1);
+    *piVar2 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar4 + 8))(piVar4);
+      std::__ndk1::__shared_weak_count::__release_weak();
+      return param_1;
+    }
+  }
+  return param_1;
+}
+
+
+// ==== 0019bbde  FUN_0019bbde  size=54
+
+undefined4 * FUN_0019bbde(undefined4 *param_1,int param_2,int param_3)
+
+{
+  undefined1 auStack_1c [8];
+  
+  *param_1 = 0;
+  param_1[1] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  param_1[2] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  param_1[3] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  param_1[4] = 0x3f800000;
+  if (param_3 != 0) {
+    param_3 = param_3 << 5;
+    do {
+      FUN_001a5178(auStack_1c,param_1,param_2,param_2);
+      param_3 = param_3 + -0x20;
+      param_2 = param_2 + 0x20;
+    } while (param_3 != 0);
+  }
+  return param_1;
+}
+
+
+// ==== 0019bc54  FUN_0019bc54  size=106
+
+undefined4 * FUN_0019bc54(undefined4 *param_1,int param_2)
+
+{
+  bool bVar1;
+  undefined4 *puVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  
+  *param_1 = param_1;
+  param_1[1] = param_1;
+  param_1[2] = 0;
+  puVar5 = param_1;
+  for (iVar6 = *(int *)(param_2 + 4); iVar6 != param_2; iVar6 = *(int *)(iVar6 + 4)) {
+    puVar2 = (undefined4 *)__wrap__Znwj(0x10);
+    *puVar2 = 0;
+    puVar2[2] = *(undefined4 *)(iVar6 + 8);
+    iVar3 = *(int *)(iVar6 + 0xc);
+    puVar2[3] = iVar3;
+    if (iVar3 != 0) {
+      piVar4 = (int *)(iVar3 + 4);
+      do {
+        ExclusiveAccess(piVar4);
+        bVar1 = (bool)hasExclusiveAccess(piVar4);
+      } while (!bVar1);
+      *piVar4 = *piVar4 + 1;
+      puVar5 = (undefined4 *)*param_1;
+    }
+    *puVar2 = puVar5;
+    puVar2[1] = param_1;
+    puVar5[1] = puVar2;
+    *param_1 = puVar2;
+    param_1[2] = param_1[2] + 1;
+    puVar5 = puVar2;
+  }
+  return param_1;
+}
+
+
+// ==== 0019bd24  FUN_0019bd24  size=100
+
+int * FUN_0019bd24(int *param_1,undefined4 *param_2,uint param_3)
+
+{
+  bool bVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int iVar4;
+  int *piVar5;
+  
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  if (param_3 != 0) {
+    if (0x1fffffff < param_3) {
+                    /* WARNING: Subroutine does not return */
+      std::__ndk1::__vector_base_common<true>::__throw_length_error();
+    }
+    puVar2 = (undefined4 *)__wrap__Znwj(param_3 << 3);
+    param_1[2] = (int)(puVar2 + param_3 * 2);
+    puVar3 = param_2 + param_3 * 2;
+    *param_1 = (int)puVar2;
+    param_1[1] = (int)puVar2;
+    do {
+      *puVar2 = *param_2;
+      iVar4 = param_2[1];
+      puVar2[1] = iVar4;
+      if (iVar4 != 0) {
+        piVar5 = (int *)(iVar4 + 4);
+        do {
+          ExclusiveAccess(piVar5);
+          bVar1 = (bool)hasExclusiveAccess(piVar5);
+        } while (!bVar1);
+        *piVar5 = *piVar5 + 1;
+      }
+      param_2 = param_2 + 2;
+      puVar2 = puVar2 + 2;
+    } while (param_2 != puVar3);
+    param_1[1] = (int)puVar2;
+  }
+  return param_1;
+}
+
+
+// ==== 0019bde0  FUN_0019bde0  size=576
+
+void FUN_0019bde0(int param_1)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined8 uVar12;
+  undefined1 auStack_1cc [4];
+  undefined4 local_1c8;
+  undefined4 local_8c;
+  undefined4 local_88;
+  undefined4 local_84;
+  undefined4 local_80;
+  undefined1 auStack_7c [4];
+  int local_78;
+  int local_74;
+  int local_54;
+  
+  local_54 = (int)__stack_chk_guard;
+  FUN_0053d4e8(auStack_7c,"ShellApp::FrameFunction");
+  FUN_00342530(*(undefined4 *)(param_1 + 0x618));
+  if (*(char *)(param_1 + 0x600) != '\0') {
+    FUN_0019e4d0(&local_78,param_1);
+    FUN_00213aec(auStack_1cc,&local_78);
+    if (local_78 != 0) {
+      local_74 = local_78;
+      __wrap__ZdlPv();
+    }
+    FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+    iVar3 = FUN_002f20de();
+    if (iVar3 == 0) {
+      uVar4 = 0;
+    }
+    else {
+      uVar4 = FUN_0032cfb0();
+    }
+    FUN_0034256c(*(undefined4 *)(param_1 + 0x618),*(undefined4 *)(param_1 + 0x5f8),uVar4,auStack_1cc
+                );
+    FUN_001a4f26(auStack_1cc,local_1c8);
+  }
+  FUN_0034340c(&local_78,*(undefined4 *)(param_1 + 0x618));
+  glBlendEquation(0x8006);
+  FUN_0019e474(param_1);
+  (**(code **)(**(int **)(param_1 + 0x1c) + 0x34))(*(int **)(param_1 + 0x1c),param_1 + 0x2c);
+  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x28))
+                    (*(int **)(param_1 + 0x1c),*(undefined1 *)(param_1 + 0x18));
+  if (iVar3 == 0) {
+    iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x2c))
+                      (*(int **)(param_1 + 0x1c),*(undefined1 *)(param_1 + 0x18));
+    if (iVar3 != 0) {
+      FUN_0019c06c(param_1);
+    }
+  }
+  else {
+    FUN_0019cf00(param_1);
+  }
+  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x30))();
+  if (iVar3 == 0) {
+    iVar3 = FUN_004fd6ac(*(undefined4 *)(param_1 + 0x40));
+    if (iVar3 == 0) {
+      FUN_004fd960(*(undefined4 *)(param_1 + 0x40));
+    }
+  }
+  else {
+    iVar3 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
+    if (iVar3 != 0) {
+      FUN_0019e5b0(param_1);
+    }
+    FUN_003ed7a8(*(undefined4 *)(param_1 + 0x644));
+    FUN_0019e34c(param_1);
+    uVar12 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
+    if ((int)uVar12 != 0) {
+      FUN_0024c82c(*(undefined4 *)(param_1 + 0x38),(int)((ulonglong)uVar12 >> 0x20),
+                   SUB84((double)*(float *)(param_1 + 0x5f8),0),
+                   (int)((ulonglong)(double)*(float *)(param_1 + 0x5f8) >> 0x20),
+                   *(undefined8 *)(param_1 + 0x5f0));
+    }
+    local_80 = 0;
+    local_88 = 0;
+    local_84 = 0;
+    local_8c = 0;
+    FUN_001cd8f0(*(undefined4 *)(param_1 + 200),&local_80,&local_84);
+    FUN_001cd958(*(undefined4 *)(param_1 + 200),&local_88,&local_8c);
+    uVar2 = local_80;
+    uVar1 = local_84;
+    uVar9 = local_88;
+    uVar4 = local_8c;
+    uVar10 = *(undefined4 *)(param_1 + 0xbc);
+    uVar11 = *(undefined4 *)(param_1 + 0x5f8);
+    uVar5 = FUN_0035e1ba(*(undefined4 *)(param_1 + 0x638));
+    uVar8 = *(undefined4 *)(param_1 + 0x1f0);
+    uVar7 = *(undefined4 *)(param_1 + 500);
+    uVar6 = FUN_00388aa8();
+    FUN_003f0080(uVar10,param_1 + 0x488,uVar11,uVar2,uVar1,uVar9,uVar4,uVar5,uVar8,uVar7,uVar6);
+    FUN_003efe84(auStack_1cc,*(undefined4 *)(param_1 + 0xbc));
+    FUN_003662e0(*(undefined4 *)(param_1 + 0x84),auStack_1cc);
+    uVar12 = *(undefined8 *)(param_1 + 0x5f0);
+    FUN_0019f3a0(param_1,*(undefined4 *)(param_1 + 0x5f8),(int)uVar12,
+                 (int)((ulonglong)uVar12 >> 0x20));
+    FUN_0032faac(*(undefined4 *)(param_1 + 0x70));
+    FUN_00300c08(*(undefined4 *)(param_1 + 0x74),param_1 + 0x78,*(undefined4 *)(param_1 + 0x48));
+    FUN_002bf946(*(undefined4 *)(param_1 + 0x634));
+    uVar9 = *(undefined4 *)(param_1 + 0x84);
+    uVar4 = FUN_00381d1a(*(undefined4 *)(param_1 + 0x630));
+    uVar4 = FUN_003663f0(uVar9,uVar4);
+    FUN_002bf968(*(undefined4 *)(param_1 + 0x634));
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x24))
+              (*(int **)(param_1 + 0x1c),param_1 + 0x488,uVar4);
+    FUN_002bfbbc(*(undefined4 *)(param_1 + 0x634));
+    FUN_00366b90(*(undefined4 *)(param_1 + 0x84));
+  }
+  FUN_00340e18(&local_78);
+  FUN_0053d514(auStack_7c);
+  if ((int)__stack_chk_guard != local_54) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0019c06c  FUN_0019c06c  size=354
+
+void FUN_0019c06c(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","ShellApp::LeaveVrMode()");
+  FUN_002174a0("Backgrounding",*(undefined4 *)(param_1 + 0x48));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Wrote State");
+  iVar1 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
+  if (iVar1 != 0) {
+    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Pause Server");
+    FUN_00395900(*(undefined4 *)(param_1 + 0x63c),1);
+  }
+  FUN_003eddc0(*(undefined4 *)(param_1 + 0x644));
+  FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
+  FUN_002d75a8();
+  uVar2 = FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
+  FUN_002af1dc(uVar2,3);
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - panelController")
+  ;
+  uVar2 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+  FUN_002f24a4(uVar2,3);
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - audioSystem");
+  (**(code **)(**(int **)(param_1 + 0xa4) + 0x28))();
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - dragDropController");
+  FUN_0020db38(*(undefined4 *)(param_1 + 0x64c));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - ISDKDragDropController");
+  FUN_00210cf4(*(undefined4 *)(param_1 + 0x654));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - telemetryProvider");
+  FUN_003442c4(*(undefined4 *)(param_1 + 0xb8));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - flowController");
+  FUN_0019220e(*(undefined4 *)(param_1 + 0xc0));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - androidDriver");
+  FUN_001c3e74(*(undefined4 *)(param_1 + 0xf0));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - inputManager");
+  FUN_001cc1a8(*(undefined4 *)(param_1 + 200));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - compositor");
+  FUN_00365e04(*(undefined4 *)(param_1 + 0x84));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - vrPlatform RequestEndSession");
+  (**(code **)(**(int **)(param_1 + 0x1c) + 0x1c))
+            (*(int **)(param_1 + 0x1c),*(undefined4 *)(param_1 + 0x8c),1);
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - FlushFrameAnalyticsIfReady");
+  FUN_0034254c(*(undefined4 *)(param_1 + 0x618),1);
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "LeaveVrMode - SystemUXController Reset");
+  FUN_002bb64c(*(undefined4 *)(param_1 + 0xac));
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","LeaveVrMode - Finished");
+  return;
+}
+
+
+// ==== 0019c220  FUN_0019c220  size=38
+
+int * FUN_0019c220(int *param_1)
+
+{
+  int *piVar1;
+  int iVar2;
+  
+  piVar1 = (int *)param_1[2];
+  while (piVar1 != (int *)0x0) {
+    piVar1 = (int *)*piVar1;
+    __wrap__ZdlPv();
+  }
+  iVar2 = *param_1;
+  *param_1 = 0;
+  if (iVar2 != 0) {
+    __wrap__ZdlPv();
+  }
+  return param_1;
+}
+
+
+// ==== 0019c246  FUN_0019c246  size=34
+
+int * FUN_0019c246(int *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *param_1;
+  *param_1 = 0;
+  if (iVar1 != 0) {
+    if ((*(byte *)(iVar1 + 0xc) & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(iVar1 + 0x14));
+    }
+    __wrap__ZdlPv(iVar1);
+  }
+  return param_1;
+}
+
+
+// ==== 0019c57c  FUN_0019c57c  size=24
+
+int * FUN_0019c57c(int *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *param_1;
+  *param_1 = 0;
+  if (iVar1 != 0) {
+    FUN_0030065c();
+    __wrap__ZdlPv();
+  }
+  return param_1;
+}
+
+
+// ==== 0019c5c4  FUN_0019c5c4  size=260
+
+int FUN_0019c5c4(int param_1,uint param_2)
+
+{
+  uint uVar1;
+  int *piVar2;
+  int iVar3;
+  uint extraout_r1;
+  uint extraout_r1_00;
+  int *unaff_r4;
+  uint uVar4;
+  uint uVar5;
+  uint in_fpscr;
+  int iVar6;
+  
+  uVar4 = *(uint *)(param_1 + 0x66c);
+  if (uVar4 != 0) {
+    uVar1 = uVar4 - (uVar4 >> 1 & 0x55555555);
+    uVar1 = (uVar1 & 0x33333333) + (uVar1 >> 2 & 0x33333333);
+    uVar1 = (uVar1 + (uVar1 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
+    if (uVar1 < 2) {
+      uVar5 = uVar4 - 1 & param_2;
+    }
+    else {
+      uVar5 = param_2;
+      if (uVar4 <= param_2) {
+        FUN_0057a3fc(param_2,uVar4);
+        uVar5 = extraout_r1;
+      }
+    }
+    piVar2 = *(int **)(*(int *)(param_1 + 0x668) + uVar5 * 4);
+    if (piVar2 != (int *)0x0) {
+      unaff_r4 = (int *)*piVar2;
+    }
+    if (piVar2 != (int *)0x0 && unaff_r4 != (int *)0x0) {
+      if (uVar1 < 2) {
+        do {
+          if (unaff_r4[1] == param_2) {
+            if (unaff_r4[2] == param_2) {
+LAB_0019c6b6:
+              return unaff_r4[3];
+            }
+          }
+          else if ((unaff_r4[1] & uVar4 - 1) != uVar5) break;
+          unaff_r4 = (int *)*unaff_r4;
+        } while (unaff_r4 != (int *)0x0);
+      }
+      else {
+        do {
+          uVar1 = unaff_r4[1];
+          if (uVar1 == param_2) {
+            if (unaff_r4[2] == param_2) goto LAB_0019c6b6;
+          }
+          else {
+            if (uVar4 <= uVar1) {
+              FUN_0057a3fc(uVar1,uVar4);
+              uVar1 = extraout_r1_00;
+            }
+            if (uVar1 != uVar5) break;
+          }
+          unaff_r4 = (int *)*unaff_r4;
+        } while (unaff_r4 != (int *)0x0);
+      }
+    }
+  }
+  iVar6 = VectorSignedToFloat(param_2,(byte)(in_fpscr >> 0x16) & 3);
+  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0xa8))(*(int **)(param_1 + 0x1c),iVar6);
+  if (iVar3 != 0) {
+    return iVar6;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0019c66c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  iVar3 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x40))();
+  return iVar3;
+}
+
+
+// ==== 0019c6c8  FUN_0019c6c8  size=126
+
+void FUN_0019c6c8(void)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  code *pcVar4;
+  
+  FUN_004cb734(0);
+  FUN_004c9150(1);
+  iVar1 = FUN_00388b20();
+  if (iVar1 != 0) {
+    uVar2 = glGetString(0x1f03);
+    iVar1 = FUN_004cb8e4("GL_KHR_debug",uVar2);
+    if (iVar1 != 0) {
+      pcVar3 = (code *)eglGetProcAddress("glDebugMessageCallbackKHR");
+      pcVar4 = (code *)eglGetProcAddress("glDebugMessageControlKHR");
+      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                   "glDebugMessageCallbackKHR_ %p %p",pcVar3,pcVar4);
+      if (pcVar3 != (code *)0x0) {
+        (*pcVar3)(0x19c761,0);
+        glEnable(0x92e0);
+      }
+      if (pcVar4 != (code *)0x0) {
+        (*pcVar4)(0x1100,0x1100,0x1100,0,0,1);
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 0019c760  FUN_0019c760  size=36
+
+void FUN_0019c760(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                 undefined4 param_5,undefined4 param_6)
+
+{
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","GLDEBUG: %x %x %d %d %.*s",
+               param_1,param_2,param_3,param_4,param_5,param_6);
+  return;
+}
+
+
+// ==== 0019c78c  FUN_0019c78c  size=1434
+
+undefined4 * FUN_0019c78c(undefined4 *param_1)
+
+{
+  bool bVar1;
+  int *piVar2;
+  int iVar3;
+  int iVar4;
+  int *piVar5;
+  byte *pbVar6;
+  undefined4 *puVar7;
+  
+  *param_1 = &PTR_FUN_0019725c_1_0057dd2c;
+  param_1[1] = &PTR_FUN_0019e274_1_0057dd50;
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "---------- ~ShellApp() ----------");
+  piVar2 = (int *)param_1[0x19c];
+  while (piVar2 != (int *)0x0) {
+    piVar2 = (int *)*piVar2;
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x19a];
+  param_1[0x19a] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x199];
+  param_1[0x199] = 0;
+  if (iVar3 != 0) {
+    if ((*(byte *)(iVar3 + 0xc) & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(iVar3 + 0x14));
+    }
+    __wrap__ZdlPv(iVar3);
+  }
+  pbVar6 = (byte *)param_1[0x198];
+  param_1[0x198] = 0;
+  if (pbVar6 != (byte *)0x0) {
+    if ((pbVar6[0x18] & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 0x20));
+    }
+    if ((pbVar6[0xc] & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 0x14));
+    }
+    if ((*pbVar6 & 1) != 0) {
+      __wrap__ZdlPv(*(undefined4 *)(pbVar6 + 8));
+    }
+    __wrap__ZdlPv(pbVar6);
+  }
+  iVar3 = param_1[0x197];
+  param_1[0x197] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x196];
+  param_1[0x196] = 0;
+  if (iVar3 != 0) {
+    piVar2 = *(int **)(iVar3 + 0x10);
+    while (piVar2 != (int *)0x0) {
+      piVar2 = (int *)*piVar2;
+      __wrap__ZdlPv();
+    }
+    iVar4 = *(int *)(iVar3 + 8);
+    *(undefined4 *)(iVar3 + 8) = 0;
+    if (iVar4 != 0) {
+      __wrap__ZdlPv();
+    }
+    __wrap__ZdlPv(iVar3);
+  }
+  piVar2 = (int *)param_1[0x195];
+  param_1[0x195] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  iVar3 = param_1[0x194];
+  param_1[0x194] = 0;
+  if (iVar3 != 0) {
+    FUN_0020e348();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x193];
+  param_1[0x193] = 0;
+  if (iVar3 != 0) {
+    FUN_0020bd2a();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x192];
+  param_1[0x192] = 0;
+  if (iVar3 != 0) {
+    FUN_0033cd08();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x191];
+  param_1[0x191] = 0;
+  if (iVar3 != 0) {
+    FUN_001a506c(param_1 + 0x191);
+  }
+  piVar2 = (int *)param_1[400];
+  param_1[400] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  iVar3 = param_1[399];
+  param_1[399] = 0;
+  if (iVar3 != 0) {
+    FUN_001a4cf8();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x18e];
+  param_1[0x18e] = 0;
+  if (iVar3 != 0) {
+    FUN_0035bf44();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x18d];
+  param_1[0x18d] = 0;
+  if (iVar3 != 0) {
+    FUN_002bf5b0();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x18c];
+  param_1[0x18c] = 0;
+  if (iVar3 != 0) {
+    FUN_00381908();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x18b];
+  param_1[0x18b] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x18a];
+  param_1[0x18a] = 0;
+  if (iVar3 != 0) {
+    FUN_003ca7e4();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x186];
+  param_1[0x186] = 0;
+  if (iVar3 != 0) {
+    FUN_001a4f4a();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x185];
+  param_1[0x185] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  if ((*(byte *)(param_1 + 0x11f) & 1) != 0) {
+    __wrap__ZdlPv(param_1[0x121]);
+  }
+  iVar3 = param_1[0x11e];
+  param_1[0x11e] = 0;
+  if (iVar3 != 0) {
+    FUN_00299148();
+    __wrap__ZdlPv();
+  }
+  FUN_001a37dc(param_1 + 0xb0);
+  FUN_001a37dc(param_1 + 0x44);
+  piVar2 = (int *)param_1[0x43];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x41];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x3f];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x3d];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x3b];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x39];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0x37];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  puVar7 = (undefined4 *)param_1[0x35];
+  param_1[0x35] = 0;
+  if (puVar7 != (undefined4 *)0x0) {
+    piVar2 = (int *)puVar7[8];
+    *puVar7 = &PTR_LAB_002175f0_1_0058049c;
+    if (piVar2 != (int *)0x0) {
+      piVar5 = piVar2 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar5);
+        iVar3 = *piVar5;
+        bVar1 = (bool)hasExclusiveAccess(piVar5);
+      } while (!bVar1);
+      *piVar5 = iVar3 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar3 == 0) {
+        (**(code **)(*piVar2 + 8))(piVar2);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    __wrap__ZdlPv(puVar7);
+  }
+  iVar3 = param_1[0x34];
+  param_1[0x34] = 0;
+  if (iVar3 != 0) {
+    FUN_001eedf0();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x33];
+  param_1[0x33] = 0;
+  if (iVar3 != 0) {
+    FUN_0019220e();
+    __wrap__ZdlPv();
+  }
+  piVar2 = (int *)param_1[0x32];
+  param_1[0x32] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  iVar3 = param_1[0x30];
+  param_1[0x30] = 0;
+  if (iVar3 != 0) {
+    thunk_FUN_003788d0();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x2f];
+  param_1[0x2f] = 0;
+  if (iVar3 != 0) {
+    FUN_003efc8a();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x2e];
+  param_1[0x2e] = 0;
+  if (iVar3 != 0) {
+    FUN_00344030();
+    __wrap__ZdlPv();
+  }
+  piVar2 = (int *)param_1[0x2d];
+  param_1[0x2d] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 8))();
+  }
+  iVar3 = param_1[0x2c];
+  param_1[0x2c] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x2b];
+  param_1[0x2b] = 0;
+  if (iVar3 != 0) {
+    FUN_002b9920();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x2a];
+  param_1[0x2a] = 0;
+  if (iVar3 != 0) {
+    FUN_002eaac4();
+    __wrap__ZdlPv();
+  }
+  piVar2 = (int *)param_1[0x29];
+  param_1[0x29] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  iVar3 = param_1[0x28];
+  param_1[0x28] = 0;
+  if (iVar3 != 0) {
+    FUN_0037d39c();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x23];
+  param_1[0x23] = 0;
+  if (iVar3 != 0) {
+    FUN_00268fd8();
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x22];
+  param_1[0x22] = 0;
+  if (iVar3 != 0) {
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x21];
+  param_1[0x21] = 0;
+  if (iVar3 != 0) {
+    FUN_003658e4();
+    __wrap__ZdlPv();
+  }
+  if (param_1[0x1e] != 0) {
+    param_1[0x1f] = param_1[0x1e];
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[0x1d];
+  param_1[0x1d] = 0;
+  if (iVar3 != 0) {
+    FUN_0030065c();
+    __wrap__ZdlPv();
+  }
+  piVar2 = (int *)param_1[0x1c];
+  param_1[0x1c] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 0x1c))();
+  }
+  if (param_1[0x19] != 0) {
+    param_1[0x1a] = param_1[0x19];
+    __wrap__ZdlPv();
+  }
+  piVar2 = (int *)param_1[0x11];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[0xf];
+  param_1[0xf] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  piVar2 = (int *)param_1[0xe];
+  param_1[0xe] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  if (param_1[0xb] != 0) {
+    param_1[0xc] = param_1[0xb];
+    __wrap__ZdlPv();
+  }
+  iVar3 = param_1[10];
+  param_1[10] = 0;
+  if (iVar3 != 0) {
+    FUN_001a4ea8();
+  }
+  piVar2 = (int *)param_1[9];
+  if (piVar2 != (int *)0x0) {
+    piVar5 = piVar2 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar5);
+      iVar3 = *piVar5;
+      bVar1 = (bool)hasExclusiveAccess(piVar5);
+    } while (!bVar1);
+    *piVar5 = iVar3 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar3 == 0) {
+      (**(code **)(*piVar2 + 8))(piVar2);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  piVar2 = (int *)param_1[7];
+  param_1[7] = 0;
+  if (piVar2 != (int *)0x0) {
+    (**(code **)(*piVar2 + 4))();
+  }
+  return param_1;
+}
+
+
+// ==== 0019cf00  FUN_0019cf00  size=1064
+
+void FUN_0019cf00(int param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  int iVar4;
+  code *pcVar5;
+  int *piVar6;
+  undefined4 uVar7;
+  undefined4 local_388;
+  undefined4 local_384;
+  uint local_380;
+  undefined4 local_37c;
+  undefined4 uStack_378;
+  undefined1 uStack_374;
+  undefined4 local_370;
+  int iStack_36c;
+  int iStack_368;
+  uint uStack_364;
+  undefined4 local_360;
+  int iStack_35c;
+  int iStack_358;
+  uint uStack_354;
+  undefined4 local_350;
+  int iStack_34c;
+  int iStack_348;
+  uint uStack_344;
+  undefined4 local_340;
+  int iStack_33c;
+  int iStack_338;
+  uint uStack_334;
+  undefined4 local_330;
+  int iStack_32c;
+  int iStack_328;
+  uint uStack_324;
+  undefined4 local_320;
+  int iStack_31c;
+  int iStack_318;
+  uint local_314;
+  undefined4 local_310;
+  int iStack_30c;
+  undefined2 uStack_308;
+  undefined2 local_306;
+  undefined2 uStack_304;
+  undefined2 uStack_302;
+  undefined2 uStack_300;
+  int iStack_2fe;
+  uint uStack_2fa;
+  undefined4 local_2f4;
+  undefined4 uStack_2f0;
+  undefined2 local_2ec;
+  undefined4 local_2e8;
+  undefined4 uStack_2e4;
+  undefined4 local_2e0;
+  undefined4 local_2dc;
+  int iStack_2d8;
+  int local_2d4;
+  undefined4 local_2d0;
+  int iStack_2cc;
+  int iStack_2c8;
+  uint uStack_2c4;
+  undefined4 local_2c0;
+  undefined4 local_2bc;
+  int iStack_2b8;
+  int iStack_2b4;
+  uint uStack_2b0;
+  undefined4 local_2a8;
+  int iStack_2a4;
+  undefined2 uStack_2a0;
+  undefined2 local_29e;
+  undefined2 uStack_29c;
+  undefined2 uStack_29a;
+  undefined2 uStack_298;
+  int iStack_296;
+  uint uStack_292;
+  undefined4 local_28c;
+  undefined2 local_288;
+  undefined4 local_280;
+  undefined4 uStack_27c;
+  undefined3 uStack_278;
+  undefined4 local_270;
+  undefined4 uStack_26c;
+  undefined1 local_268;
+  undefined4 local_264;
+  int iStack_260;
+  int local_25c;
+  uint uStack_258;
+  undefined1 uStack_254;
+  undefined4 local_253;
+  undefined4 local_24c;
+  undefined4 uStack_248;
+  undefined1 local_244;
+  undefined4 local_240;
+  int iStack_23c;
+  int iStack_238;
+  uint uStack_234;
+  undefined4 local_230;
+  int iStack_22c;
+  int iStack_228;
+  uint uStack_224;
+  undefined4 local_220;
+  undefined4 local_21c;
+  int iStack_218;
+  int iStack_214;
+  uint uStack_210;
+  undefined4 local_20c;
+  undefined4 local_208;
+  int iStack_204;
+  int iStack_200;
+  uint uStack_1fc;
+  undefined4 local_1f8;
+  undefined4 local_1f4;
+  int iStack_1f0;
+  int iStack_1ec;
+  uint uStack_1e8;
+  undefined4 local_1e4;
+  undefined1 local_1e0;
+  undefined4 local_1d8;
+  undefined4 uStack_1d4;
+  uint local_1d0;
+  undefined4 uStack_1cc;
+  undefined4 uStack_1c8;
+  undefined1 uStack_1c4;
+  undefined4 local_1c0;
+  int iStack_1bc;
+  int iStack_1b8;
+  uint uStack_1b4;
+  undefined4 local_1b0;
+  int iStack_1ac;
+  int iStack_1a8;
+  uint uStack_1a4;
+  undefined4 local_1a0;
+  int iStack_19c;
+  int iStack_198;
+  uint uStack_194;
+  undefined4 local_190;
+  int iStack_18c;
+  int iStack_188;
+  uint uStack_184;
+  undefined4 local_180;
+  int iStack_17c;
+  int iStack_178;
+  uint uStack_174;
+  undefined4 local_170;
+  int iStack_16c;
+  int iStack_168;
+  uint local_164;
+  undefined4 local_160;
+  int iStack_15c;
+  undefined2 uStack_158;
+  undefined2 local_156;
+  undefined2 uStack_154;
+  undefined2 uStack_152;
+  undefined2 uStack_150;
+  int iStack_14e;
+  uint uStack_14a;
+  undefined4 local_144;
+  undefined4 uStack_140;
+  undefined2 local_13c;
+  undefined4 local_138;
+  undefined4 uStack_134;
+  undefined4 local_130;
+  undefined4 local_12c;
+  int iStack_128;
+  int local_124;
+  uint local_120;
+  int iStack_11c;
+  int iStack_118;
+  uint uStack_114;
+  undefined4 local_110;
+  undefined4 local_10c;
+  int iStack_108;
+  int iStack_104;
+  uint uStack_100;
+  undefined4 local_f8;
+  int iStack_f4;
+  undefined2 uStack_f0;
+  undefined2 local_ee;
+  undefined2 uStack_ec;
+  undefined2 uStack_ea;
+  undefined2 uStack_e8;
+  int iStack_e6;
+  uint uStack_e2;
+  undefined4 local_dc;
+  undefined2 local_d8;
+  undefined4 local_d0;
+  undefined4 uStack_cc;
+  undefined3 uStack_c8;
+  undefined4 local_c0;
+  undefined4 uStack_bc;
+  undefined1 local_b8;
+  undefined4 local_b4;
+  int iStack_b0;
+  int local_ac;
+  uint uStack_a8;
+  undefined1 uStack_a4;
+  undefined4 local_a3;
+  undefined4 local_9c;
+  undefined4 uStack_98;
+  undefined1 local_94;
+  undefined4 local_90;
+  int iStack_8c;
+  int iStack_88;
+  uint uStack_84;
+  undefined4 local_80;
+  int iStack_7c;
+  int iStack_78;
+  uint uStack_74;
+  undefined4 local_70;
+  undefined4 local_6c;
+  int iStack_68;
+  int iStack_64;
+  uint uStack_60;
+  undefined4 local_5c;
+  undefined4 local_58;
+  int iStack_54;
+  int iStack_50;
+  uint uStack_4c;
+  undefined4 local_48;
+  undefined4 local_44;
+  int iStack_40;
+  int iStack_3c;
+  uint uStack_38;
+  undefined4 local_34;
+  undefined1 local_30;
+  undefined1 local_28;
+  undefined4 local_20;
+  undefined4 local_1c;
+  
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+               "---------- ShellApp::EnterVrMode() ----------");
+  FUN_0026ba3c(*(undefined4 *)(param_1 + 0x8c),1,1);
+  FUN_002174a0("Foregrounding",*(undefined4 *)(param_1 + 0x48));
+  uVar7 = *(undefined4 *)(param_1 + 0x8c);
+  piVar6 = *(int **)(param_1 + 0x1c);
+  uVar2 = FUN_002b52c4(*(undefined4 *)(param_1 + 0x88));
+  uVar3 = FUN_0037c188(*(undefined4 *)(param_1 + 0x88));
+  (**(code **)(*piVar6 + 0x18))(piVar6,uVar7,1,uVar2,uVar3,param_1 + 0x50);
+  iVar4 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xa0));
+  if (iVar4 == 0) {
+    pcVar5 = *(code **)(**(int **)(param_1 + 0x1c) + 0x78);
+  }
+  else {
+    pcVar5 = *(code **)(**(int **)(param_1 + 0x1c) + 0x7c);
+  }
+  (*pcVar5)();
+  (**(code **)(**(int **)(param_1 + 0x1c) + 0x74))(*(int **)(param_1 + 0x1c),1);
+  if (*(char *)(param_1 + 0xc4) == '\0') {
+    FUN_0019d33c(param_1);
+    *(undefined1 *)(param_1 + 0xc4) = 1;
+  }
+  local_1c = 0;
+  local_20 = 0;
+  (**(code **)(**(int **)(param_1 + 0x1c) + 0x4c))(*(int **)(param_1 + 0x1c),&local_1c,&local_20);
+  FUN_00365d5c(*(undefined4 *)(param_1 + 0x84),local_1c,local_20,3,0);
+  (**(code **)(**(int **)(param_1 + 0xa4) + 0x24))();
+  FUN_002eb784(*(undefined4 *)(param_1 + 0xa8));
+  FUN_00379670(*(undefined4 *)(param_1 + 0xc0));
+  FUN_003ede00(*(undefined4 *)(param_1 + 0x644));
+  FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
+  FUN_002d75d0();
+  uVar2 = FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
+  FUN_002af1dc(uVar2,1);
+  FUN_003793f0(*(undefined4 *)(param_1 + 0xc0));
+  FUN_0019220e();
+  FUN_003edaa4(*(undefined4 *)(param_1 + 0x644));
+  FUN_00344290(*(undefined4 *)(param_1 + 0xb8));
+  FUN_001cb8f0(*(undefined4 *)(param_1 + 200));
+  FUN_001e22ec(*(undefined4 *)(param_1 + 0xcc));
+  iVar4 = FUN_00217492(*(undefined4 *)(param_1 + 0x660));
+  if (iVar4 != 0) {
+    FUN_00395900(*(undefined4 *)(param_1 + 0x63c),0);
+  }
+  uVar2 = *(undefined4 *)(param_1 + 0x634);
+  local_388 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xa0));
+  FUN_002bf924(uVar2,&local_388);
+  FUN_0057a3f4(&local_388,0x368);
+  iStack_36c = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  iStack_368 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uStack_364 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  local_2e0 = 0x7fffffff;
+  local_370 = 0;
+  local_360 = 0;
+  local_350 = 0;
+  local_340 = 0;
+  local_330 = 0;
+  local_130 = 0x7fffffff;
+  local_2bc = 0;
+  local_320 = 0;
+  local_21c = 0;
+  local_310 = 0;
+  uStack_308 = (undefined2)iStack_368;
+  local_12c = 0;
+  local_208 = 0;
+  local_306 = 0;
+  uStack_304 = 0;
+  uStack_302 = (undefined2)iStack_36c;
+  uStack_300 = (undefined2)((uint)iStack_36c >> 0x10);
+  local_1f4 = 0;
+  local_2dc = 0;
+  local_f8 = 0;
+  local_ee = (undefined2)((uint)iStack_368 >> 0x10);
+  uStack_ec = (undefined2)uStack_364;
+  uStack_ea = (undefined2)(uStack_364 >> 0x10);
+  local_b4 = 0;
+  local_2d0 = 0;
+  local_160 = 0;
+  local_2a8 = 0;
+  local_80 = 0;
+  local_170 = 0;
+  local_29e = 0;
+  uStack_29c = 0;
+  local_90 = 0;
+  local_180 = 0;
+  local_264 = 0;
+  local_10c = 0;
+  local_190 = 0;
+  local_240 = 0;
+  local_44 = 0;
+  local_1a0 = 0;
+  local_230 = 0;
+  local_58 = 0;
+  local_1b0 = 0;
+  local_2c0 = 0x3f800000;
+  local_1e4 = 0x3f800000;
+  local_1f8 = 0x3f800000;
+  local_20c = 0x3f800000;
+  local_220 = 0x3f800000;
+  local_110 = 0x3f800000;
+  local_34 = 0x3f800000;
+  local_48 = 0x3f800000;
+  local_5c = 0x3f800000;
+  local_70 = 0x3f800000;
+  local_6c = 0;
+  uStack_278 = 0;
+  local_d0 = 0;
+  local_2e8 = 0;
+  uStack_2e4 = 0;
+  local_384 = 0xffffffff;
+  local_380 = 0;
+  uStack_374 = 0;
+  local_37c = 0;
+  uStack_378 = 0;
+  local_2f4 = 0;
+  uStack_2f0 = 0;
+  local_2ec = 0;
+  local_270 = 0;
+  uStack_26c = 0;
+  local_244 = 0;
+  local_24c = 0;
+  uStack_248 = 0;
+  local_268 = 0;
+  local_288 = 0;
+  local_28c = 0;
+  local_280 = 0;
+  uStack_27c = 0;
+  uStack_258 = uStack_364 & 0xff;
+  uStack_254 = 0;
+  local_253 = 0;
+  local_1c0 = 0;
+  local_1e0 = 0;
+  local_1d8 = 0;
+  uStack_1d4 = 0xffffffff;
+  local_138 = 0;
+  uStack_134 = 0;
+  uStack_1c8 = 0;
+  uStack_1c4 = 0;
+  local_1d0 = 0;
+  uStack_1cc = 0;
+  local_144 = 0;
+  uStack_140 = 0;
+  local_13c = 0;
+  local_c0 = 0;
+  uStack_bc = 0;
+  local_94 = 0;
+  local_9c = 0;
+  uStack_98 = 0;
+  local_b8 = 0;
+  local_d8 = 0;
+  local_dc = 0;
+  uStack_cc = 0;
+  uStack_c8 = 0;
+  local_a3 = 0;
+  uStack_a8 = uStack_364 & 0xff;
+  uStack_a4 = 0;
+  local_28 = 0;
+  local_30 = 0;
+  iStack_35c = iStack_36c;
+  iStack_358 = iStack_368;
+  uStack_354 = uStack_364;
+  iStack_34c = iStack_36c;
+  iStack_348 = iStack_368;
+  uStack_344 = uStack_364;
+  iStack_33c = iStack_36c;
+  iStack_338 = iStack_368;
+  uStack_334 = uStack_364;
+  iStack_32c = iStack_36c;
+  iStack_328 = iStack_368;
+  uStack_324 = uStack_364;
+  iStack_31c = iStack_36c;
+  iStack_318 = iStack_368;
+  local_314 = uStack_364;
+  iStack_30c = iStack_36c;
+  iStack_2fe = iStack_368;
+  uStack_2fa = uStack_364;
+  iStack_2d8 = iStack_36c;
+  local_2d4 = iStack_368;
+  iStack_2cc = iStack_36c;
+  iStack_2c8 = iStack_368;
+  uStack_2c4 = uStack_364;
+  iStack_2b8 = iStack_36c;
+  iStack_2b4 = iStack_368;
+  uStack_2b0 = uStack_364;
+  iStack_2a4 = iStack_36c;
+  uStack_2a0 = uStack_308;
+  uStack_29a = uStack_302;
+  uStack_298 = uStack_300;
+  iStack_296 = iStack_368;
+  uStack_292 = uStack_364;
+  iStack_260 = iStack_36c;
+  local_25c = iStack_368;
+  iStack_23c = iStack_36c;
+  iStack_238 = iStack_368;
+  uStack_234 = uStack_364;
+  iStack_22c = iStack_36c;
+  iStack_228 = iStack_368;
+  uStack_224 = uStack_364;
+  iStack_218 = iStack_36c;
+  iStack_214 = iStack_368;
+  uStack_210 = uStack_364;
+  iStack_204 = iStack_36c;
+  iStack_200 = iStack_368;
+  uStack_1fc = uStack_364;
+  iStack_1f0 = iStack_36c;
+  iStack_1ec = iStack_368;
+  uStack_1e8 = uStack_364;
+  iStack_1bc = iStack_36c;
+  iStack_1b8 = iStack_368;
+  uStack_1b4 = uStack_364;
+  iStack_1ac = iStack_36c;
+  iStack_1a8 = iStack_368;
+  uStack_1a4 = uStack_364;
+  iStack_19c = iStack_36c;
+  iStack_198 = iStack_368;
+  uStack_194 = uStack_364;
+  iStack_18c = iStack_36c;
+  iStack_188 = iStack_368;
+  uStack_184 = uStack_364;
+  iStack_17c = iStack_36c;
+  iStack_178 = iStack_368;
+  uStack_174 = uStack_364;
+  iStack_16c = iStack_36c;
+  iStack_168 = iStack_368;
+  local_164 = uStack_364;
+  iStack_15c = iStack_36c;
+  uStack_158 = uStack_308;
+  local_156 = local_ee;
+  uStack_154 = uStack_ec;
+  uStack_152 = uStack_ea;
+  uStack_150 = uStack_300;
+  iStack_14e = iStack_368;
+  uStack_14a = uStack_364;
+  iStack_128 = iStack_36c;
+  local_124 = iStack_368;
+  local_120 = uStack_364;
+  iStack_11c = iStack_36c;
+  iStack_118 = iStack_368;
+  uStack_114 = uStack_364;
+  iStack_108 = iStack_36c;
+  iStack_104 = iStack_368;
+  uStack_100 = uStack_364;
+  iStack_f4 = iStack_36c;
+  uStack_f0 = uStack_308;
+  uStack_e8 = uStack_300;
+  iStack_e6 = iStack_368;
+  uStack_e2 = uStack_364;
+  iStack_b0 = iStack_36c;
+  local_ac = iStack_368;
+  iStack_8c = iStack_36c;
+  iStack_88 = iStack_368;
+  uStack_84 = uStack_364;
+  iStack_7c = iStack_36c;
+  iStack_78 = iStack_368;
+  uStack_74 = uStack_364;
+  iStack_68 = iStack_36c;
+  iStack_64 = iStack_368;
+  uStack_60 = uStack_364;
+  iStack_54 = iStack_36c;
+  iStack_50 = iStack_368;
+  uStack_4c = uStack_364;
+  iStack_40 = iStack_36c;
+  iStack_3c = iStack_368;
+  uStack_38 = uStack_364;
+  FUN_001a4330(param_1 + 0x110,&local_388);
+  FUN_001a4330(param_1 + 0x2c0,&local_1d8);
+  *(undefined1 *)(param_1 + 0x470) = local_28;
+  if (iStack_b0 != 0) {
+    local_ac = iStack_b0;
+    __wrap__ZdlPv();
+  }
+  iVar1 = iStack_128;
+  iVar4 = local_124;
+  if (iStack_128 != 0) {
+    for (; iVar4 != iVar1; iVar4 = iVar4 + -0x84) {
+      if ((*(byte *)(iVar4 + -0x70) & 1) != 0) {
+        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x68));
+      }
+      if ((*(byte *)(iVar4 + -0x7c) & 1) != 0) {
+        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x74));
+      }
+    }
+    local_124 = iVar1;
+    __wrap__ZdlPv(iStack_128);
+  }
+  if ((local_164 & 1) != 0) {
+    __wrap__ZdlPv(iStack_15c);
+  }
+  if ((local_1d0 & 1) != 0) {
+    __wrap__ZdlPv(uStack_1c8);
+  }
+  if (iStack_260 != 0) {
+    local_25c = iStack_260;
+    __wrap__ZdlPv();
+  }
+  iVar1 = iStack_2d8;
+  iVar4 = local_2d4;
+  if (iStack_2d8 != 0) {
+    for (; iVar4 != iVar1; iVar4 = iVar4 + -0x84) {
+      if ((*(byte *)(iVar4 + -0x70) & 1) != 0) {
+        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x68));
+      }
+      if ((*(byte *)(iVar4 + -0x7c) & 1) != 0) {
+        __wrap__ZdlPv(*(undefined4 *)(iVar4 + -0x74));
+      }
+    }
+    local_2d4 = iVar1;
+    __wrap__ZdlPv(iStack_2d8);
+  }
+  if ((local_314 & 1) != 0) {
+    __wrap__ZdlPv(iStack_30c);
+  }
+  if ((local_380 & 1) != 0) {
+    __wrap__ZdlPv(uStack_378);
+  }
+  FUN_002174a0("Resuming frame loop",*(undefined4 *)(param_1 + 0x48));
+  return;
+}
+
+
+// ==== 0019d33c  FUN_0019d33c  size=158
+
+void FUN_0019d33c(int param_1)
+
+{
+  ISwapChainApi *pIVar1;
+  int iVar2;
+  bool extraout_r1;
+  undefined4 extraout_r3;
+  undefined4 uVar3;
+  AppJava_ *pAVar4;
+  undefined1 auStack_20 [4];
+  
+  FUN_0053d4e8(auStack_20,"ShellApp_OneTimeInit");
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp","InitGlObjects()");
+  FUN_0019c6c8();
+  FUN_00365c58(*(undefined4 *)(param_1 + 0x84));
+  FUN_002eab6e(*(undefined4 *)(param_1 + 0xa8));
+  uVar3 = *(undefined4 *)(param_1 + 0xa0);
+  pAVar4 = *(AppJava_ **)(param_1 + 0x478);
+  pIVar1 = (ISwapChainApi *)FUN_0038fbd8(*(undefined4 *)(param_1 + 0x4c));
+  iVar2 = FUN_0019220e(*(undefined4 *)(param_1 + 0x634));
+  if (*(char *)(iVar2 + 0x118) == '\0') {
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x94))();
+  }
+  else {
+    FUN_002bfd00(*(undefined4 *)(param_1 + 0x634));
+  }
+  FUN_00381d58(*(undefined4 *)(param_1 + 0x630));
+  ShellVideoPlayer::OneTimeInit
+            (pAVar4,(ShellConfig *)(param_1 + 0x90),CONCAT44(extraout_r3,uVar3),pIVar1,extraout_r1);
+  FUN_001cb362(*(undefined4 *)(param_1 + 200));
+  FUN_0019d3f4(param_1);
+  FUN_0053d514(auStack_20);
+  return;
+}
+
+
+// ==== 0019d3f4  FUN_0019d3f4  size=644
+
+void FUN_0019d3f4(int param_1)
+
+{
+  bool bVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  undefined4 uVar6;
+  int iVar7;
+  undefined4 uVar8;
+  undefined4 *puVar9;
+  int iVar10;
+  int *piVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  undefined4 uVar15;
+  undefined1 auStack_158 [4];
+  undefined1 auStack_154 [36];
+  undefined1 auStack_130 [52];
+  undefined1 auStack_fc [36];
+  undefined1 auStack_d8 [52];
+  undefined1 auStack_a4 [108];
+  int local_38;
+  int local_34;
+  undefined1 auStack_30 [4];
+  undefined4 local_2c;
+  int *local_28;
+  
+  uVar2 = __wrap__Znwj(0x24);
+  uVar12 = *(undefined4 *)(param_1 + 0x1c);
+  uVar13 = *(undefined4 *)(param_1 + 0x8c);
+  uVar8 = *(undefined4 *)(param_1 + 0xac);
+  uVar3 = FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
+  uVar4 = FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
+  uVar6 = *(undefined4 *)(param_1 + 0x630);
+  local_2c = *(undefined4 *)(param_1 + 0x20);
+  local_28 = *(int **)(param_1 + 0x24);
+  if (local_28 != (int *)0x0) {
+    piVar11 = local_28 + 1;
+    do {
+      ExclusiveAccess(piVar11);
+      bVar1 = (bool)hasExclusiveAccess(piVar11);
+    } while (!bVar1);
+    *piVar11 = *piVar11 + 1;
+  }
+  FUN_002175a8(uVar2,uVar8,uVar12,uVar13,uVar3,uVar4,uVar6,&local_2c);
+  puVar9 = *(undefined4 **)(param_1 + 0xd4);
+  *(undefined4 *)(param_1 + 0xd4) = uVar2;
+  if (puVar9 != (undefined4 *)0x0) {
+    piVar11 = (int *)puVar9[8];
+    *puVar9 = &PTR_LAB_002175f0_1_0058049c;
+    if (piVar11 != (int *)0x0) {
+      piVar5 = piVar11 + 1;
+      DataMemoryBarrier(0x1b);
+      do {
+        ExclusiveAccess(piVar5);
+        iVar7 = *piVar5;
+        bVar1 = (bool)hasExclusiveAccess(piVar5);
+      } while (!bVar1);
+      *piVar5 = iVar7 + -1;
+      DataMemoryBarrier(0x1b);
+      if (iVar7 == 0) {
+        (**(code **)(*piVar11 + 8))(piVar11);
+        std::__ndk1::__shared_weak_count::__release_weak();
+      }
+    }
+    __wrap__ZdlPv(puVar9);
+  }
+  if (local_28 != (int *)0x0) {
+    piVar11 = local_28 + 1;
+    DataMemoryBarrier(0x1b);
+    do {
+      ExclusiveAccess(piVar11);
+      iVar7 = *piVar11;
+      bVar1 = (bool)hasExclusiveAccess(piVar11);
+    } while (!bVar1);
+    *piVar11 = iVar7 + -1;
+    DataMemoryBarrier(0x1b);
+    if (iVar7 == 0) {
+      (**(code **)(*local_28 + 8))(local_28);
+      std::__ndk1::__shared_weak_count::__release_weak();
+    }
+  }
+  uVar2 = FUN_001cf154(*(undefined4 *)(param_1 + 200));
+  uVar3 = __wrap__Znwj(0x180);
+  uVar15 = *(undefined4 *)(param_1 + 0x634);
+  uVar13 = *(undefined4 *)(param_1 + 0xd4);
+  uVar8 = *(undefined4 *)(param_1 + 0x1c);
+  uVar14 = *(undefined4 *)(param_1 + 0x8c);
+  uVar12 = *(undefined4 *)(param_1 + 0xa4);
+  uVar4 = FUN_0037e374(*(undefined4 *)(param_1 + 0xa0));
+  uVar6 = FUN_0037e37a(*(undefined4 *)(param_1 + 0xa0));
+  FUN_001ee4c0(uVar3,uVar2,uVar13,uVar14,uVar12,uVar15,uVar8,uVar4,uVar6);
+  iVar7 = *(int *)(param_1 + 0xd0);
+  *(undefined4 *)(param_1 + 0xd0) = uVar3;
+  if (iVar7 != 0) {
+    FUN_001eedf0();
+    __wrap__ZdlPv();
+    uVar3 = *(undefined4 *)(param_1 + 0xd0);
+  }
+  FUN_001eef90(auStack_158,uVar3);
+  FUN_001ed372(uVar2,auStack_158);
+  iVar7 = local_38;
+  if (local_38 != 0) {
+    if (local_34 != local_38) {
+      iVar10 = local_34;
+      do {
+        iVar10 = iVar10 + -300;
+        FUN_001a483c(auStack_30,iVar10);
+      } while (iVar7 != iVar10);
+    }
+    local_34 = iVar7;
+    __wrap__ZdlPv(local_38);
+  }
+  FUN_00372980(auStack_a4);
+  FUN_00372980(auStack_d8);
+  FUN_00372980(auStack_fc);
+  FUN_00372980(auStack_130);
+  FUN_00372980(auStack_154);
+  FUN_001f05c0(auStack_158,*(undefined4 *)(param_1 + 0xd0));
+  FUN_001ed3ba(uVar2,auStack_158);
+  iVar7 = local_38;
+  if (local_38 != 0) {
+    if (local_34 != local_38) {
+      iVar10 = local_34;
+      do {
+        iVar10 = iVar10 + -300;
+        FUN_001a483c(auStack_30,iVar10);
+      } while (iVar7 != iVar10);
+    }
+    local_34 = iVar7;
+    __wrap__ZdlPv(local_38);
+  }
+  FUN_00372980(auStack_a4);
+  FUN_00372980(auStack_d8);
+  FUN_00372980(auStack_fc);
+  FUN_00372980(auStack_130);
+  FUN_00372980(auStack_154);
+  FUN_001f07d0(auStack_158,*(undefined4 *)(param_1 + 0xd0));
+  FUN_001ed402(uVar2,auStack_158);
+  iVar7 = local_38;
+  if (local_38 != 0) {
+    if (local_34 != local_38) {
+      iVar10 = local_34;
+      do {
+        iVar10 = iVar10 + -300;
+        FUN_001a483c(auStack_30,iVar10);
+      } while (iVar7 != iVar10);
+    }
+    local_34 = iVar7;
+    __wrap__ZdlPv(local_38);
+  }
+  FUN_00372980(auStack_a4);
+  FUN_00372980(auStack_d8);
+  FUN_00372980(auStack_fc);
+  FUN_00372980(auStack_130);
+  FUN_00372980(auStack_154);
+  FUN_001edb64(uVar2);
+  FUN_001f0f88(*(undefined4 *)(param_1 + 0xd0));
+  return;
+}
+
+
+// ==== 0019d79a  FUN_0019d79a  size=18
+
+undefined4 FUN_0019d79a(int param_1)
+
+{
+  FUN_003ed1d4(*(undefined4 *)(param_1 + 0x610));
+  return *(undefined4 *)(param_1 + 0x610);
+}
+
+
+// ==== 0019e274  FUN_0019e274  size=62
+
+void FUN_0019e274(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  
+  piVar2 = *(int **)(param_1 + 0xa0);
+  uVar1 = FUN_00381e94(*(undefined4 *)(param_1 + 0x62c));
+  (**(code **)(*piVar2 + 0x44))(piVar2,uVar1);
+  FUN_0019d81c(param_1 + -4,*(undefined4 *)(param_1 + 0x9c),*(undefined4 *)(param_1 + 0xb4),param_2,
+               param_3,param_4);
+  return;
+}
+
+
+// ==== 0019e2b2  FUN_0019e2b2  size=108
+
+void FUN_0019e2b2(undefined4 *param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int local_1c;
+  int local_18;
+  
+  uVar1 = *(undefined4 *)(param_2 + 0xc0);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  FUN_0029fa6e(uVar1);
+  iVar2 = FUN_002f20de();
+  if (iVar2 != 0) {
+    local_1c = iVar2;
+    FUN_001a2f7c(param_1,&local_1c);
+  }
+  FUN_0025e054(*(undefined4 *)(param_2 + 0xc0));
+  iVar2 = FUN_0029fa6e();
+  if (iVar2 != 0) {
+    local_1c = iVar2;
+    FUN_001a2f7c(param_1,&local_1c);
+  }
+  uVar1 = FUN_00208e2c(*(undefined4 *)(param_2 + 0xc0));
+  FUN_002b72e4(&local_1c,uVar1);
+  FUN_001a3028(param_1,param_1[1],local_1c,local_18);
+  if (local_1c != 0) {
+    local_18 = local_1c;
+    __wrap__ZdlPv();
+  }
+  return;
+}
+
+
+// ==== 0019e34c  FUN_0019e34c  size=286
+
+void FUN_0019e34c(int param_1)
+
+{
+  int iVar1;
+  undefined8 *puVar2;
+  uint uVar3;
+  float fVar4;
+  undefined8 uVar5;
+  undefined1 auStack_64 [8];
+  undefined4 local_5c;
+  undefined1 auStack_58 [4];
+  float local_54;
+  float local_44;
+  undefined4 local_3c [5];
+  float local_28;
+  
+  (**(code **)(**(int **)(param_1 + 0x1c) + 0x20))
+            (*(int **)(param_1 + 0x1c),(undefined8 *)(param_1 + 0x488));
+  FUN_0021285c(*(undefined4 *)(param_1 + 0x630),*(undefined4 *)(param_1 + 0x1c));
+  iVar1 = FUN_0037e33e(*(undefined4 *)(param_1 + 0xbc));
+  if ((iVar1 == 0) && (iVar1 = FUN_00381e3e(*(undefined4 *)(param_1 + 0x630)), iVar1 == 0)) {
+    *(undefined4 *)(param_1 + 8) = 0;
+    iVar1 = FUN_00396f54(*(undefined4 *)(param_1 + 0x63c));
+  }
+  else {
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x8c))(local_3c,*(int **)(param_1 + 0x1c),1);
+    (**(code **)(**(int **)(param_1 + 0x1c) + 0x8c))(auStack_58,*(int **)(param_1 + 0x1c),0);
+    iVar1 = FUN_00381e3e(*(undefined4 *)(param_1 + 0x630));
+    if (iVar1 == 0) {
+      fVar4 = (float)FUN_002bea08(*(undefined4 *)(param_1 + 0xbc));
+    }
+    else {
+      fVar4 = 1.7;
+    }
+    fVar4 = fVar4 - ((local_44 - local_28) + -0.2);
+    *(float *)(param_1 + 8) = fVar4;
+    *(float *)(param_1 + 0x49c) = fVar4 + *(float *)(param_1 + 0x49c);
+    iVar1 = FUN_00396f54(*(undefined4 *)(param_1 + 0x63c));
+  }
+  if (iVar1 != 0) {
+    FUN_003efd12(local_3c,*(undefined4 *)(param_1 + 0xbc));
+    FUN_003efd12(auStack_58,*(undefined4 *)(param_1 + 0xbc));
+    fVar4 = (float)FUN_003efc80();
+    FUN_003efd12(auStack_64,*(undefined4 *)(param_1 + 0xbc));
+    *(undefined4 *)(param_1 + 0x4a0) = local_5c;
+    *(undefined4 *)(param_1 + 0x498) = local_3c[0];
+    *(float *)(param_1 + 0x49c) = local_54 + fVar4;
+    puVar2 = (undefined8 *)FUN_0031bd26(*(undefined4 *)(param_1 + 0x63c));
+    uVar5 = puVar2[1];
+    *(undefined8 *)(param_1 + 0x488) = *puVar2;
+    *(undefined8 *)(param_1 + 0x490) = uVar5;
+  }
+  uVar3 = *(uint *)(param_1 + 0x5e8);
+  *(uint *)(param_1 + 0x5e8) = uVar3 + 1;
+  *(uint *)(param_1 + 0x5ec) = *(int *)(param_1 + 0x5ec) + (uint)(0xfffffffe < uVar3);
+  return;
+}
+
+
+// ==== 0019e474  FUN_0019e474  size=68
+
+void FUN_0019e474(int param_1)
+
+{
+  void *__ptr;
+  undefined1 auStack_14 [4];
+  
+  FUN_0053d4e8(auStack_14,"ShellApp::Frame_ProcessMessageQueue");
+  FUN_001c3f34(*(undefined4 *)(param_1 + 0xf0));
+  __ptr = (void *)FUN_004fd638(*(undefined4 *)(param_1 + 0x40));
+  while (__ptr != (void *)0x0) {
+    FUN_0019783c(param_1,__ptr);
+    free(__ptr);
+    __ptr = (void *)FUN_004fd638(*(undefined4 *)(param_1 + 0x40));
+  }
+  FUN_0053d514(auStack_14);
+  return;
+}
+
+
+// ==== 0019e4d0  FUN_0019e4d0  size=196
+
+void FUN_0019e4d0(undefined4 *param_1,int param_2)
+
+{
+  uint uVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int iVar4;
+  void *__dest;
+  undefined4 *puVar5;
+  void *__src;
+  uint uVar6;
+  size_t __n;
+  
+  piVar2 = (int *)FUN_0029fa6e(*(undefined4 *)(param_2 + 0xc0));
+  (**(code **)(*piVar2 + 0x54))(param_1,piVar2);
+  uVar3 = FUN_00208e2c(*(undefined4 *)(param_2 + 0xc0));
+  iVar4 = FUN_002b79ec();
+  if (iVar4 != 0) {
+    uVar3 = FUN_00230048(uVar3);
+    puVar5 = (undefined4 *)param_1[1];
+    if (puVar5 < (undefined4 *)param_1[2]) {
+      *puVar5 = uVar3;
+      param_1[1] = puVar5 + 1;
+    }
+    else {
+      __src = (void *)*param_1;
+      __n = (int)puVar5 - (int)__src;
+      uVar6 = ((int)__n >> 2) + 1;
+      if (0x3fffffff < uVar6) {
+                    /* WARNING: Subroutine does not return */
+        std::__ndk1::__vector_base_common<true>::__throw_length_error();
+      }
+      iVar4 = (int)param_1[2] - (int)__src;
+      uVar1 = iVar4 >> 1;
+      if (uVar6 <= uVar1) {
+        uVar6 = uVar1;
+      }
+      if (0x1ffffffe < (uint)(iVar4 >> 2)) {
+        uVar6 = 0x3fffffff;
+      }
+      if (uVar6 == 0) {
+        __dest = (void *)0x0;
+      }
+      else {
+        if (0x3fffffff < uVar6) {
+                    /* WARNING: Subroutine does not return */
+          FUN_00192240("allocator<T>::allocate(size_t n) \'n\' exceeds maximum supported size");
+        }
+        __dest = (void *)__wrap__Znwj(uVar6 << 2);
+      }
+      puVar5 = (undefined4 *)((int)__dest + ((int)__n >> 2) * 4);
+      *puVar5 = uVar3;
+      if (0 < (int)__n) {
+        memcpy(__dest,__src,__n);
+        __src = (void *)*param_1;
+      }
+      *param_1 = __dest;
+      param_1[1] = puVar5 + 1;
+      param_1[2] = (void *)((int)__dest + uVar6 * 4);
+      if (__src != (void *)0x0) {
+        __wrap__ZdlPv(__src);
+        return;
+      }
+    }
+  }
+  return;
+}
+
+
+// ==== 0019e5b0  FUN_0019e5b0  size=2866
+
+/* WARNING: Removing unreachable block (ram,0x0019e758) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void FUN_0019e5b0(int param_1)
+
+{
+  byte *pbVar1;
+  byte *pbVar2;
+  byte *pbVar3;
+  int iVar4;
+  char *pcVar5;
+  undefined4 uVar6;
+  float fVar7;
+  undefined8 *puVar8;
+  int *piVar9;
+  char *pcVar10;
+  void *__dest;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  uint uVar13;
+  float fVar14;
+  float fVar15;
+  float fVar16;
+  float fVar17;
+  float fVar18;
+  float fVar19;
+  float fVar20;
+  float fVar21;
+  char *pcVar22;
+  float local_134;
+  float local_130;
+  undefined4 local_12c;
+  float local_128;
+  float local_124;
+  float local_120;
+  undefined4 local_10c;
+  float local_108;
+  void *local_104;
+  char *local_100;
+  undefined2 uStack_fc;
+  undefined1 uStack_fa;
+  undefined1 uStack_f9;
+  char *local_f8;
+  char *local_f4;
+  uint uStack_f0;
+  undefined4 local_ec;
+  char *local_e8;
+  undefined4 uStack_e4;
+  byte local_e0;
+  uint uStack_d8;
+  undefined4 local_d4;
+  uint local_d0;
+  undefined4 local_cc;
+  char *local_c8;
+  undefined4 uStack_c4;
+  uint local_c0;
+  undefined4 local_bc;
+  char *local_b8;
+  undefined4 uStack_b4;
+  uint local_b0;
+  undefined4 local_ac;
+  char *local_a8;
+  undefined4 uStack_a4;
+  uint local_a0;
+  undefined4 local_9c;
+  char *local_98;
+  undefined4 uStack_94;
+  uint local_90;
+  undefined4 local_8c;
+  char *local_88;
+  undefined4 uStack_84;
+  undefined4 local_80;
+  byte *local_7c;
+  char *local_78;
+  undefined1 auStack_70 [24];
+  
+  iVar4 = FUN_00395e08(*(undefined4 *)(param_1 + 0x63c));
+  if (iVar4 != 0) {
+    fVar21 = 1.8446743e+19;
+    pcVar22 = (char *)0x0;
+    do {
+      pcVar5 = (char *)FUN_001e8f1c(iVar4);
+      uVar6 = FUN_001e8f18(iVar4);
+      FUN_0050260e(auStack_70,uVar6);
+      uVar6 = FUN_00265e36(iVar4);
+      switch(uVar6) {
+      case 0:
+      case 1:
+      case 2:
+      case 0x17:
+        FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                     "Automation Command which should be handled within the AutomationServer class."
+                    );
+                    /* WARNING: Subroutine does not return */
+        abort();
+      case 3:
+        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
+        FUN_003948bc(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
+        goto LAB_0019ebda;
+      case 4:
+        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
+        FUN_00394648(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
+        goto LAB_0019ebda;
+      case 5:
+        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
+        FUN_003943f8(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
+        goto LAB_0019ebda;
+      case 6:
+        uVar6 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        FUN_001a3550(&local_100,uVar6,*(undefined4 *)(param_1 + 0xc0));
+        FUN_00394a40(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,&local_100);
+LAB_0019ebda:
+        if (local_100 != (char *)0x0) {
+          uStack_fc = SUB42(local_100,0);
+          uStack_fa = (undefined1)((uint)local_100 >> 0x10);
+          uStack_f9 = (undefined1)((uint)local_100 >> 0x18);
+          __wrap__ZdlPv();
+        }
+        break;
+      case 7:
+        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_0029fa6e();
+        FUN_00394bb0(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,uVar6);
+        break;
+      case 8:
+        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_0029fa6e();
+        FUN_00394e08(*(undefined4 *)(param_1 + 0x63c),pcVar5,uVar6);
+        break;
+      case 9:
+        FUN_00394f78(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0xc0));
+        break;
+      case 10:
+      case 0xb:
+        FUN_003954b4(iVar4,"Not supported!.",0);
+        FUN_00396254(*(undefined4 *)(param_1 + 0x63c),pcVar5);
+        break;
+      case 0xc:
+        FUN_00396f70(*(undefined4 *)(param_1 + 0x63c));
+        uVar6 = *(undefined4 *)(param_1 + 0x63c);
+        FUN_00393708(&local_100);
+        FUN_0039632c(uVar6,pcVar5,&local_100);
+        goto LAB_0019eece;
+      case 0xd:
+        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                     "Processing AutomationCommand::ShellGazeAt command");
+        iVar4 = FUN_00504458(auStack_70);
+        if (iVar4 == 0) {
+LAB_0019eebc:
+          FUN_0039375c(&local_100);
+        }
+        else {
+          uVar6 = FUN_005050d8(auStack_70,"position");
+          iVar4 = FUN_00504458();
+          if (iVar4 == 0) goto LAB_0019eebc;
+          uVar12 = FUN_005050d8(uVar6,"x");
+          uVar11 = FUN_005050d8(uVar6,"y");
+          uVar6 = FUN_005050d8(uVar6,"z");
+          iVar4 = FUN_005043a0(uVar12);
+          if (((iVar4 == 0) || (iVar4 = FUN_005043a0(uVar11), iVar4 == 0)) ||
+             (iVar4 = FUN_005043a0(uVar6), iVar4 == 0)) goto LAB_0019eebc;
+          fVar7 = (float)FUN_00503e10(uVar12);
+          fVar14 = (float)FUN_00503e10(uVar11);
+          fVar15 = (float)FUN_00503e10(uVar6);
+          fVar17 = -fVar7 - fVar15 * 0.0;
+          fVar20 = fVar14 + fVar15 * 0.0;
+          fVar19 = fVar14 * 0.0 - fVar7 * 0.0;
+          fVar18 = (fVar7 * 0.0 + fVar14 * 0.0) - fVar15;
+          fVar16 = fVar19 * fVar19 + fVar20 * fVar20 + fVar17 * fVar17;
+          fVar18 = fVar18 + SQRT(fVar18 * fVar18 + fVar16);
+          if ((int)((uint)(fVar18 < 1.1754944e-38) << 0x1f) < 0) {
+            fVar16 = fVar7 * fVar7 + fVar14 * fVar14;
+            fVar17 = fVar14 * fVar14 + fVar15 * fVar15;
+            if (fVar17 <= fVar16) {
+              fVar15 = fVar21;
+              if (1.1754944e-38 <= fVar16) {
+                fVar15 = 1.0 / SQRT(fVar16);
+              }
+              fVar7 = fVar15 * -fVar7;
+              local_100 = (char *)(fVar14 * fVar15);
+              local_f8 = (char *)0x0;
+              uStack_fc = SUB42(fVar7,0);
+              uStack_fa = (undefined1)((uint)fVar7 >> 0x10);
+              uStack_f9 = (undefined1)((uint)fVar7 >> 0x18);
+              local_f4 = pcVar22;
+            }
+            else {
+              fVar7 = fVar21;
+              if (1.1754944e-38 <= fVar17) {
+                fVar7 = 1.0 / SQRT(fVar17);
+              }
+              local_f8 = (char *)-(fVar14 * fVar7);
+              fVar15 = fVar15 * fVar7;
+              local_100 = (char *)0x0;
+              uStack_fc = SUB42(fVar15,0);
+              uStack_fa = (undefined1)((uint)fVar15 >> 0x10);
+              uStack_f9 = (undefined1)((uint)fVar15 >> 0x18);
+              local_f4 = pcVar22;
+            }
+          }
+          else {
+            fVar16 = fVar16 + fVar18 * fVar18;
+            fVar7 = fVar21;
+            if (1.1754944e-38 <= fVar16) {
+              fVar7 = 1.0 / SQRT(fVar16);
+            }
+            local_f8 = (char *)(fVar19 * fVar7);
+            fVar17 = fVar17 * fVar7;
+            local_100 = (char *)(fVar20 * fVar7);
+            local_f4 = (char *)(fVar18 * fVar7);
+            uStack_fc = SUB42(fVar17,0);
+            uStack_fa = (undefined1)((uint)fVar17 >> 0x10);
+            uStack_f9 = (undefined1)((uint)fVar17 >> 0x18);
+          }
+          FUN_00396f5a(*(undefined4 *)(param_1 + 0x63c),&local_100);
+          FUN_00393708(&local_100);
+        }
+        FUN_0039632c(*(undefined4 *)(param_1 + 0x63c),pcVar5,&local_100);
+LAB_0019eece:
+        FUN_005027f0(&local_100);
+        break;
+      case 0xe:
+        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                     "Processing AutomationCommand::ShellGazeAtIn2D command");
+        local_80 = (byte *)0x0;
+        local_7c = (byte *)0x0;
+        local_78 = (char *)0x0;
+        iVar4 = FUN_00504458(auStack_70);
+        if (iVar4 == 0) {
+LAB_0019f02a:
+          iVar4 = 0;
+        }
+        else {
+          uVar6 = FUN_005050d8(auStack_70,"position");
+          iVar4 = FUN_00504458();
+          if (iVar4 == 0) goto LAB_0019f02a;
+          uVar12 = FUN_005050d8(uVar6,"u");
+          uVar6 = FUN_005050d8(uVar6,&DAT_00083d03);
+          iVar4 = FUN_005043a0(uVar12);
+          if ((iVar4 == 0) || (iVar4 = FUN_005043a0(uVar6), iVar4 == 0)) goto LAB_0019f02a;
+          fVar7 = (float)FUN_00503e10(uVar12);
+          local_130 = (float)FUN_00503e10(uVar6);
+          iVar4 = 0;
+          local_134 = fVar7;
+          if ((0.0 <= fVar7) &&
+             (((fVar7 <= 1.0 && (iVar4 = 0, 0.0 <= local_130)) && (local_130 <= 1.0)))) {
+            FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+            iVar4 = FUN_002f20ec();
+            if (iVar4 == 0) {
+              std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
+                        ((char *)&local_80);
+              goto LAB_0019f02a;
+            }
+            local_120 = 0.0;
+            local_128 = 0.0;
+            local_124 = 0.0;
+            FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+            uVar6 = FUN_002f20ec();
+            local_100 = (char *)CONCAT31(local_100._1_3_,10);
+            uStack_fa = 0;
+            iVar4 = FUN_0032b9a0(uVar6,&local_100,&local_134,&local_128);
+            if (((uint)local_100 & 1) != 0) {
+              __wrap__ZdlPv(local_f8);
+            }
+            if (iVar4 == 0) {
+              std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
+                        ((char *)&local_80);
+            }
+            else {
+              FUN_003efd30(&local_10c,*(undefined4 *)(param_1 + 0xbc));
+              fVar14 = local_128 - local_10c;
+              fVar15 = local_124 - local_108;
+              fVar16 = local_120 - (float)local_104;
+              fVar7 = SQRT(fVar14 * fVar14 + fVar15 * fVar15 + fVar16 * fVar16);
+              if (fVar7 != 0.0) {
+                fVar7 = 1.0 / fVar7;
+              }
+              fVar15 = fVar15 * fVar7 + 0.0;
+              fVar18 = fVar14 * fVar7 + 0.0;
+              fVar17 = -1.0;
+              fVar14 = fVar16 * fVar7 + -1.0;
+              fVar7 = SQRT(fVar14 * fVar14 + fVar18 * fVar18 + fVar15 * fVar15);
+              if (fVar7 != 0.0) {
+                fVar7 = 1.0 / fVar7;
+              }
+              fVar16 = fVar15 * fVar7 * 0.0;
+              fVar20 = fVar18 * fVar7 * 0.0;
+              pcVar10 = (char *)((fVar20 + fVar16) - fVar14 * fVar7);
+              local_100 = pcVar22;
+              local_f4 = pcVar22;
+              local_f8 = (char *)0x80000000;
+              if (0.0 < (float)pcVar10) {
+                fVar14 = fVar14 * fVar7 * 0.0;
+                local_f8 = (char *)(fVar16 - fVar20);
+                fVar17 = -(fVar18 * fVar7) - fVar14;
+                local_100 = (char *)(fVar15 * fVar7 + fVar14);
+                local_f4 = pcVar10;
+              }
+              uStack_fc = SUB42(fVar17,0);
+              uStack_fa = (undefined1)((uint)fVar17 >> 0x10);
+              uStack_f9 = (undefined1)((uint)fVar17 >> 0x18);
+              FUN_00396f5a(*(undefined4 *)(param_1 + 0x63c),&local_100);
+            }
+          }
+        }
+        FUN_00502154(&local_100,0);
+        if (iVar4 == 0) {
+          if (((uint)local_80 & 1) == 0) {
+            pcVar10 = (char *)((int)&local_80 + 1);
+            if (((uint)local_80 & 0xff) < 2) {
+LAB_0019f0aa:
+              FUN_0039375c(&local_128);
+              FUN_005028b4(&local_100,&local_128);
+              goto LAB_0019f0ba;
+            }
+          }
+          else {
+            pcVar10 = local_78;
+            if (local_7c == (byte *)0x0) goto LAB_0019f0aa;
+          }
+          fVar7 = (float)strlen(pcVar10);
+          if (0xffffffef < (uint)fVar7) {
+                    /* WARNING: Subroutine does not return */
+            std::__ndk1::__basic_string_common<true>::__throw_length_error();
+          }
+          if ((uint)fVar7 < 0xb) {
+            local_10c = (float)CONCAT31(local_10c._1_3_,(char)((int)fVar7 << 1));
+            __dest = (void *)((int)&local_10c + 1);
+            if (fVar7 != 0.0) goto LAB_0019f100;
+          }
+          else {
+            uVar13 = (int)fVar7 + 0x10U & 0xfffffff0;
+            __dest = (void *)__wrap__Znwj(uVar13);
+            local_10c = (float)(uVar13 | 1);
+            local_108 = fVar7;
+            local_104 = __dest;
+LAB_0019f100:
+            memcpy(__dest,pcVar10,(size_t)fVar7);
+          }
+          *(undefined1 *)((int)__dest + (int)fVar7) = 0;
+          local_134 = (float)((uint)local_134 & 0xffff0000);
+          FUN_003937dc(&local_128,&local_10c,&local_134);
+          FUN_005028b4(&local_100,&local_128);
+          FUN_005027f0(&local_128);
+          if (((uint)local_134 & 1) != 0) {
+            __wrap__ZdlPv(local_12c);
+          }
+          if (((uint)local_10c & 1) != 0) {
+            __wrap__ZdlPv(local_104);
+          }
+        }
+        else {
+          FUN_00393708(&local_128);
+          FUN_005028b4(&local_100,&local_128);
+LAB_0019f0ba:
+          FUN_005027f0(&local_128);
+        }
+        FUN_0039632c(*(undefined4 *)(param_1 + 0x63c),pcVar5,&local_100);
+        FUN_005027f0(&local_100);
+        if (((uint)local_80 & 1) != 0) {
+          __wrap__ZdlPv(local_78);
+        }
+        break;
+      case 0xf:
+        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                     "Registering request for panel shots via automation queue.");
+        iVar4 = *(int *)(param_1 + 0x63c);
+        local_f8 = (char *)__wrap__Znwj(0x10);
+        pcVar10 = local_f4;
+        local_f4 = (char *)((uint)local_f4 & 0xffff0000);
+        builtin_strncpy(local_f8,"automation-gps",0xf);
+        uStack_fc = 0xe;
+        uStack_fa = 0;
+        uStack_f9 = 0;
+        local_100 = &DAT_00000011;
+        puVar8 = *(undefined8 **)(iVar4 + 0x24);
+        local_e8 = pcVar5;
+        if (puVar8 < *(undefined8 **)(iVar4 + 0x28)) {
+          *(char **)(puVar8 + 1) = local_f8;
+          *puVar8 = 0xe00000011;
+          *(undefined4 *)((int)puVar8 + 0x14) = local_ec;
+          *(ulonglong *)((int)puVar8 + 0xc) = CONCAT44(uStack_f0,pcVar10) & 0xffffffffffff0000;
+          *(char **)(puVar8 + 3) = pcVar5;
+          local_f4 = (char *)0x0;
+          uStack_f0 = 0;
+          local_ec = 0;
+          *(int *)(iVar4 + 0x24) = (int)puVar8 + 0x1c;
+          local_100 = (char *)0x0;
+          uStack_fc = 0;
+          uStack_fa = 0;
+          uStack_f9 = 0;
+          local_f8 = (char *)0x0;
+        }
+        else {
+          FUN_001a49a4(iVar4 + 0x20,&local_100);
+          if (((uint)local_f4 & 1) != 0) {
+            __wrap__ZdlPv(local_ec);
+          }
+joined_r0x0019eee8:
+          if (((uint)local_100 & 1) != 0) {
+            __wrap__ZdlPv(local_f8);
+          }
+        }
+        break;
+      case 0x10:
+        uVar11 = *(undefined4 *)(param_1 + 0x63c);
+        uVar6 = FUN_00217498(*(undefined4 *)(param_1 + 0x660));
+        uVar12 = FUN_0021749c(*(undefined4 *)(param_1 + 0x660));
+        FUN_0039517c(uVar11,pcVar5,uVar6,uVar12);
+        break;
+      case 0x11:
+        piVar9 = (int *)FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        (**(code **)(*piVar9 + 0x54))(&local_128);
+        uVar12 = *(undefined4 *)(param_1 + 0x63c);
+        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        pcVar10 = (char *)FUN_002f20de();
+        local_f8 = (char *)__wrap__Znwj(0x10);
+        builtin_strncpy(local_f8 + 8,"anel",5);
+        uStack_fc = 0xc;
+        uStack_fa = 0;
+        uStack_f9 = 0;
+        builtin_strncpy(local_f8,"focusedP",8);
+        local_100 = &DAT_00000011;
+        local_f4 = pcVar10;
+        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_002f20ec();
+        local_e8 = (char *)__wrap__Znwj(0x10);
+        builtin_strncpy(local_e8 + 8,"anel",5);
+        local_ec = 0xc;
+        builtin_strncpy(local_e8,"primaryP",8);
+        uStack_f0 = 0x11;
+        uStack_e4 = uVar6;
+        FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
+        FUN_002f25a0();
+        local_d4 = FUN_0025e054();
+        local_e0 = 0x14;
+        uStack_d8 = uStack_d8 & 0xffffff;
+        FUN_00208e2c(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_00230048();
+        local_c8 = (char *)__wrap__Znwj(0x10);
+        local_c8[0xd] = '\0';
+        local_cc = 0xd;
+        builtin_strncpy(local_c8,"systemTaskBar",0xd);
+        local_d0 = 0x11;
+        uStack_c4 = uVar6;
+        FUN_002ffdd8(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_001e8f1c();
+        local_b8 = (char *)__wrap__Znwj(0x10);
+        local_b8[0xe] = '\0';
+        local_bc = 0xe;
+        builtin_strncpy(local_b8,"systemKeyboard",0xe);
+        local_c0 = 0x11;
+        uStack_b4 = uVar6;
+        FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_0029fa6e();
+        local_a8 = (char *)__wrap__Znwj(0x10);
+        builtin_strncpy(local_a8 + 8,"alog",5);
+        local_ac = 0xc;
+        builtin_strncpy(local_a8,"systemDi",8);
+        local_b0 = 0x11;
+        uStack_a4 = uVar6;
+        FUN_002eb438(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_001e8f20();
+        local_98 = (char *)__wrap__Znwj(0x10);
+        local_98[0xf] = '\0';
+        local_9c = 0xf;
+        builtin_strncpy(local_98,"systemAssistant",0xf);
+        local_a0 = 0x11;
+        uStack_94 = uVar6;
+        FUN_00230048(*(undefined4 *)(param_1 + 0xc0));
+        uVar6 = FUN_001e8f20();
+        local_88 = (char *)__wrap__Znwj(0x10);
+        builtin_strncpy(local_88,"systemCaption",0xe);
+        local_8c = 0xd;
+        local_90 = 0x11;
+        uStack_84 = uVar6;
+        FUN_001a3714(&local_80,&local_100,8);
+        FUN_00395210(uVar12,pcVar5,&local_80,&local_128);
+        pbVar3 = local_80;
+        pbVar1 = local_7c;
+        if (local_80 != (byte *)0x0) {
+          while (pbVar2 = pbVar1, pbVar2 != pbVar3) {
+            pbVar1 = pbVar2 + -0x10;
+            if ((*pbVar1 & 1) != 0) {
+              __wrap__ZdlPv(*(undefined4 *)(pbVar2 + -8));
+            }
+          }
+          local_7c = pbVar3;
+          __wrap__ZdlPv(local_80);
+        }
+        if ((local_90 & 1) != 0) {
+          __wrap__ZdlPv(local_88);
+        }
+        if ((local_a0 & 1) != 0) {
+          __wrap__ZdlPv(local_98);
+        }
+        if ((local_b0 & 1) != 0) {
+          __wrap__ZdlPv(local_a8);
+        }
+        if ((local_c0 & 1) != 0) {
+          __wrap__ZdlPv(local_b8);
+        }
+        if ((local_d0 & 1) != 0) {
+          __wrap__ZdlPv(local_c8);
+        }
+        if ((local_e0 & 1) != 0) {
+          __wrap__ZdlPv(uStack_d8);
+        }
+        if ((uStack_f0 & 1) != 0) {
+          __wrap__ZdlPv(local_e8);
+        }
+        if (((uint)local_100 & 1) != 0) {
+          __wrap__ZdlPv(local_f8);
+        }
+        if (local_128 != 0.0) {
+          local_124 = local_128;
+          __wrap__ZdlPv();
+        }
+        break;
+      case 0x12:
+        iVar4 = *(int *)(param_1 + 0x63c);
+        local_f8 = (char *)__wrap__Znwj(0x10);
+        builtin_strncpy(local_f8,"automation-gps",0xf);
+        uStack_fc = 0xe;
+        uStack_fa = 0;
+        uStack_f9 = 0;
+        local_100 = &DAT_00000011;
+        puVar8 = *(undefined8 **)(iVar4 + 0x30);
+        local_f4 = pcVar5;
+        if (*(undefined8 **)(iVar4 + 0x34) <= puVar8) {
+          FUN_001a4bec(iVar4 + 0x2c,&local_100);
+          goto joined_r0x0019eee8;
+        }
+        *(char **)(puVar8 + 1) = local_f8;
+        *puVar8 = 0xe00000011;
+        *(char **)((int)puVar8 + 0xc) = pcVar5;
+        *(undefined8 **)(iVar4 + 0x30) = puVar8 + 2;
+        break;
+      case 0x13:
+        FUN_00397f5c(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0x634));
+        break;
+      case 0x14:
+        FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
+                     "Automation Command which should not be handled by ShellApp");
+                    /* WARNING: Subroutine does not return */
+        abort();
+      case 0x15:
+        FUN_00396d60(*(undefined4 *)(param_1 + 0x63c),pcVar5,auStack_70,
+                     *(undefined4 *)(param_1 + 0x638));
+        break;
+      case 0x16:
+        FUN_00396dd4(*(undefined4 *)(param_1 + 0x63c),pcVar5,*(undefined4 *)(param_1 + 0xbc));
+      }
+      FUN_005027f0(auStack_70);
+      iVar4 = FUN_00395e08(*(undefined4 *)(param_1 + 0x63c));
+    } while (iVar4 != 0);
+  }
+  return;
+}
+
 
 // ==== 0019f3a0  FUN_0019f3a0  size=6714
 
@@ -1638,3725 +6585,6 @@ LAB_001a0d66:
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
-}
-
-
-// ==== 001a1178  FUN_001a1178  size=466
-
-void FUN_001a1178(int param_1,int param_2)
-
-{
-  int iVar1;
-  uint uVar2;
-  int *piVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  char *pcVar6;
-  char *pcVar7;
-  char *extraout_r1;
-  char *extraout_r1_00;
-  undefined4 *puVar8;
-  int *unaff_r7;
-  char *pcVar9;
-  char *pcVar10;
-  undefined8 uVar11;
-  
-  iVar1 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x6c))();
-  uVar11 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x70))();
-  pcVar7 = (char *)((ulonglong)uVar11 >> 0x20);
-  pcVar10 = *(char **)(param_2 + 0x10);
-  if (pcVar10 != (char *)0x0) {
-    uVar2 = (int)pcVar10 - ((uint)pcVar10 >> 1 & 0x55555555);
-    uVar2 = (uVar2 & 0x33333333) + (uVar2 >> 2 & 0x33333333);
-    pcVar7 = (char *)0x5bd1e995;
-    uVar2 = (uVar2 + (uVar2 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-    if (uVar2 < 2) {
-      pcVar7 = pcVar10 + -1;
-      pcVar9 = (char *)((uint)pcVar7 & 0xf4d78ecd);
-    }
-    else {
-      pcVar9 = (char *)0xf4d78ecd;
-      if (pcVar10 < (char *)0xf4d78ece) {
-        FUN_0057a3fc(0xf4d78ecd,pcVar10);
-        pcVar7 = extraout_r1;
-        pcVar9 = extraout_r1;
-      }
-    }
-    piVar3 = *(int **)(*(int *)(param_2 + 0xc) + (int)pcVar9 * 4);
-    if (piVar3 != (int *)0x0) {
-      unaff_r7 = (int *)*piVar3;
-    }
-    if (piVar3 != (int *)0x0 && unaff_r7 != (int *)0x0) {
-      if (uVar2 < 2) {
-        pcVar7 = "IPanelApp";
-        do {
-          if (unaff_r7[1] == 0xf4d78ecd) {
-            if ((char *)unaff_r7[2] == "IPanelApp") goto LAB_001a1324;
-          }
-          else if ((char *)(unaff_r7[1] & (uint)(pcVar10 + -1)) != pcVar9) break;
-          unaff_r7 = (int *)*unaff_r7;
-        } while (unaff_r7 != (int *)0x0);
-      }
-      else {
-        do {
-          pcVar6 = (char *)unaff_r7[1];
-          pcVar7 = (char *)0xf4d78ecd;
-          if (pcVar6 == (char *)0xf4d78ecd) {
-            pcVar7 = "IPanelApp";
-            if ((char *)unaff_r7[2] == "IPanelApp") goto LAB_001a1324;
-          }
-          else {
-            if (pcVar10 <= pcVar6) {
-              FUN_0057a3fc(pcVar6,pcVar10);
-              pcVar6 = extraout_r1_00;
-              pcVar7 = extraout_r1_00;
-            }
-            if (pcVar6 != pcVar9) break;
-          }
-          unaff_r7 = (int *)*unaff_r7;
-        } while (unaff_r7 != (int *)0x0);
-      }
-    }
-  }
-  puVar4 = (undefined4 *)FUN_001a61ac(param_2,pcVar7);
-  puVar8 = (undefined4 *)*puVar4;
-  puVar4 = (undefined4 *)puVar4[1];
-  if (puVar8 == puVar4) goto LAB_001a1336;
-LAB_001a124a:
-  do {
-    iVar5 = (**(code **)(*(int *)*puVar8 + 0x144))();
-    if ((iVar5 != 0) && (iVar5 = FUN_0037c17a(*(undefined4 *)(param_1 + 0x88)), iVar1 < iVar5)) {
-      iVar1 = iVar5;
-    }
-    puVar8 = puVar8 + 2;
-  } while (puVar4 != puVar8);
-LAB_001a1336:
-                    /* WARNING: Could not recover jumptable at 0x001a1348. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(int **)(param_1 + 0x1c) + 0x80))(*(int **)(param_1 + 0x1c),iVar1,(int)uVar11);
-  return;
-LAB_001a1324:
-  puVar8 = (undefined4 *)unaff_r7[3];
-  puVar4 = (undefined4 *)unaff_r7[4];
-  if (puVar8 == puVar4) goto LAB_001a1336;
-  goto LAB_001a124a;
-}
-
-
-// ==== 001a1358  FUN_001a1358  size=362
-
-undefined4 FUN_001a1358(int param_1)
-
-{
-  int iVar1;
-  uint uVar2;
-  int *piVar3;
-  undefined4 uVar4;
-  uint uVar5;
-  char *pcVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  
-  iVar1 = FUN_00381cf0(*(undefined4 *)(param_1 + 0x630));
-  if (iVar1 != 0) {
-    return 0;
-  }
-  uVar2 = (**(code **)(**(int **)(param_1 + 0x1c) + 0x54))();
-  uVar5 = (uint)*(byte *)(param_1 + 0x600);
-  if (uVar5 == uVar2) goto LAB_001a14ac;
-  *(char *)(param_1 + 0x600) = (char)uVar2;
-  dVar9 = (double)FUN_004835f0();
-  dVar8 = *(double *)(param_1 + 0x608);
-  dVar7 = dVar9 - dVar8;
-  if (dVar8 == 0.0) {
-    dVar7 = 0.0;
-  }
-  *(double *)(param_1 + 0x608) = dVar9;
-  pcVar6 = "unmounted";
-  if (*(char *)(param_1 + 0x600) != '\0') {
-    pcVar6 = "mounted";
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-               "HMD Mount State Changed - %s - duration in prior state %lfs",pcVar6,
-               *(char *)(param_1 + 0x600),dVar7);
-  FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-  iVar1 = FUN_002f2368();
-  if (0 < iVar1) {
-    if (*(char *)(param_1 + 0x600) == '\0') {
-      iVar1 = FUN_00208e2c(*(undefined4 *)(param_1 + 0x478));
-      if (iVar1 == 0) {
-LAB_001a1418:
-        uVar4 = 0;
-      }
-      else {
-        uVar4 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-        piVar3 = (int *)FUN_002f276a(uVar4,iVar1);
-        if (piVar3 == (int *)0x0) goto LAB_001a1418;
-        uVar4 = (**(code **)(*piVar3 + 0x74))();
-      }
-      FUN_00299a50(*(undefined4 *)(param_1 + 0x478),uVar4);
-      uVar4 = FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-      FUN_002f24a4(uVar4,2);
-    }
-    else {
-      FUN_00379670(*(undefined4 *)(param_1 + 0xc0));
-    }
-  }
-  if (*(char *)(param_1 + 0x600) != '\0') {
-    FUN_003ede00(*(undefined4 *)(param_1 + 0x644));
-  }
-  uVar4 = FUN_001a3f14(*(undefined4 *)(param_1 + 0xc0));
-  FUN_0029d5cc(uVar4,*(undefined1 *)(param_1 + 0x600));
-  uVar4 = FUN_0025e054(*(undefined4 *)(param_1 + 0xc0));
-  FUN_0029fc66(uVar4,*(undefined1 *)(param_1 + 0x600));
-  uVar4 = FUN_00208e2c(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002b7c3c(uVar4,*(undefined1 *)(param_1 + 0x600));
-  FUN_0020db78(*(undefined4 *)(param_1 + 0x64c),*(undefined1 *)(param_1 + 0x600));
-  FUN_00210d48(*(undefined4 *)(param_1 + 0x654),*(undefined1 *)(param_1 + 0x600));
-  FUN_00348cac(*(undefined4 *)(param_1 + 0xb8),*(undefined1 *)(param_1 + 0x600),SUB84(dVar7,0),
-               (int)((ulonglong)dVar7 >> 0x20));
-  if (*(char *)(param_1 + 0x600) != '\0') {
-    return 0;
-  }
-  FUN_0034293c(*(undefined4 *)(param_1 + 0x618),1);
-  uVar5 = (uint)*(byte *)(param_1 + 0x600);
-LAB_001a14ac:
-  if (uVar5 != 0) {
-    return 0;
-  }
-  return 1;
-}
-
-
-// ==== 001a14d4  FUN_001a14d4  size=980
-
-void FUN_001a14d4(int param_1,int param_2)
-
-{
-  byte *pbVar1;
-  uint uVar2;
-  int *piVar3;
-  undefined4 *puVar4;
-  byte *pbVar5;
-  uint uVar6;
-  byte *extraout_r1;
-  byte *extraout_r1_00;
-  uint extraout_r1_01;
-  uint extraout_r1_02;
-  byte *pbVar7;
-  uint uVar8;
-  uint *puVar9;
-  int iVar10;
-  uint uVar11;
-  int iVar12;
-  int *unaff_r7;
-  int *piVar13;
-  undefined4 *puVar14;
-  uint *puVar15;
-  byte *unaff_r9;
-  int *piVar16;
-  undefined4 *local_78;
-  byte *local_70;
-  byte *local_6c;
-  byte *pbStack_68;
-  int local_64;
-  int local_60;
-  uint uStack_5c;
-  int *local_58;
-  undefined4 uStack_54;
-  undefined4 local_50;
-  undefined1 auStack_4c [4];
-  undefined1 auStack_48 [32];
-  int local_28;
-  
-  local_28 = (int)__stack_chk_guard;
-  FUN_0053d4e8(auStack_4c,"ShellApp::Frame_ProcessPanelCommands");
-  FUN_003435e0(auStack_48,*(undefined4 *)(param_1 + 0x618));
-  uStack_5c = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  local_58 = *(int **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_54 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  pbVar7 = *(byte **)(param_2 + 0x10);
-  local_60 = 0;
-  local_50 = 0x3f800000;
-  if (pbVar7 != (byte *)0x0) {
-    uVar2 = (int)pbVar7 - ((uint)pbVar7 >> 1 & 0x55555555);
-    uVar2 = (uVar2 & 0x33333333) + (uVar2 >> 2 & 0x33333333);
-    uVar2 = (uVar2 + (uVar2 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-    if (uVar2 < 2) {
-      unaff_r9 = (byte *)((uint)(pbVar7 + -1) & 0xf4d78ecd);
-    }
-    else {
-      unaff_r9 = (byte *)0xf4d78ecd;
-      if (pbVar7 < (byte *)0xf4d78ece) {
-        FUN_0057a3fc(0xf4d78ecd,pbVar7);
-        unaff_r9 = extraout_r1;
-      }
-    }
-    piVar3 = *(int **)(*(int *)(param_2 + 0xc) + (int)unaff_r9 * 4);
-    if (piVar3 != (int *)0x0) {
-      unaff_r7 = (int *)*piVar3;
-    }
-    if (piVar3 != (int *)0x0 && unaff_r7 != (int *)0x0) {
-      if (uVar2 < 2) {
-        do {
-          if (unaff_r7[1] == 0xf4d78ecd) {
-            if ((char *)unaff_r7[2] == "IPanelApp") goto LAB_001a172c;
-          }
-          else if ((byte *)(unaff_r7[1] & (uint)(pbVar7 + -1)) != unaff_r9) break;
-          unaff_r7 = (int *)*unaff_r7;
-        } while (unaff_r7 != (int *)0x0);
-      }
-      else {
-        do {
-          pbVar5 = (byte *)unaff_r7[1];
-          if (pbVar5 == (byte *)0xf4d78ecd) {
-            if ((char *)unaff_r7[2] == "IPanelApp") goto LAB_001a172c;
-          }
-          else {
-            if (pbVar7 <= pbVar5) {
-              FUN_0057a3fc(pbVar5,pbVar7);
-              pbVar5 = extraout_r1_00;
-            }
-            if (pbVar5 != unaff_r9) break;
-          }
-          unaff_r7 = (int *)*unaff_r7;
-        } while (unaff_r7 != (int *)0x0);
-      }
-    }
-  }
-  puVar4 = (undefined4 *)FUN_001a61ac(param_2);
-  puVar14 = (undefined4 *)*puVar4;
-  local_78 = (undefined4 *)puVar4[1];
-  if (puVar14 == local_78) goto LAB_001a173c;
-LAB_001a15b2:
-  do {
-    piVar13 = (int *)*puVar14;
-    local_64 = (**(code **)(*piVar13 + 0x2c))(piVar13);
-    FUN_001a65f6(&local_70,&local_60,&local_64,&local_64);
-    local_6c = (byte *)0x0;
-    pbStack_68 = (byte *)0x0;
-    local_70 = (byte *)0x0;
-    piVar16 = (int *)(*(int **)(param_1 + 0x63c))[1];
-    for (piVar3 = (int *)**(int **)(param_1 + 0x63c); piVar3 != piVar16; piVar3 = piVar3 + 4) {
-      if (*piVar3 == local_64) {
-        unaff_r9 = (byte *)(piVar3 + 1);
-        if ((*unaff_r9 & 1) == 0) {
-          iVar12 = (int)piVar3 + 5;
-        }
-        else {
-          iVar12 = piVar3[3];
-        }
-        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                     "Panel %d found, processing command \'%s\'",*piVar3,iVar12);
-        pbVar7 = local_6c;
-        if (local_6c == pbStack_68) {
-          FUN_001a67b4(&local_70,unaff_r9);
-        }
-        else {
-          std::__ndk1::
-          basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-          basic_string(local_6c);
-          local_6c = pbVar7 + 0xc;
-        }
-      }
-    }
-    FUN_002cc850(param_1 + 4,piVar13,&local_70);
-    pbVar5 = local_70;
-    pbVar7 = local_6c;
-    if (local_70 != (byte *)0x0) {
-      while (pbVar1 = pbVar7, pbVar1 != pbVar5) {
-        pbVar7 = pbVar1 + -0xc;
-        if ((*pbVar7 & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(pbVar1 + -4));
-        }
-      }
-      local_6c = pbVar5;
-      __wrap__ZdlPv(local_70);
-    }
-    puVar14 = puVar14 + 2;
-  } while (puVar14 != local_78);
-LAB_001a173c:
-  piVar3 = *(int **)(param_1 + 0x63c);
-  puVar9 = (uint *)*piVar3;
-  puVar15 = (uint *)piVar3[1];
-  if (puVar9 == puVar15) {
-    piVar3[1] = (int)puVar9;
-    iVar12 = local_60;
-    piVar3 = local_58;
-  }
-  else {
-    do {
-      uVar2 = uStack_5c;
-      uVar11 = *puVar9;
-      if (uStack_5c != 0) {
-        uVar6 = uStack_5c - (uStack_5c >> 1 & 0x55555555);
-        uVar6 = (uVar6 & 0x33333333) + (uVar6 >> 2 & 0x33333333);
-        uVar6 = (uVar6 + (uVar6 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-        if (uVar6 < 2) {
-          uVar8 = uStack_5c - 1 & uVar11;
-        }
-        else {
-          uVar8 = uVar11;
-          if (uStack_5c <= uVar11) {
-            FUN_0057a3fc(uVar11,uStack_5c);
-            uVar8 = extraout_r1_01;
-          }
-        }
-        puVar14 = *(undefined4 **)(local_60 + uVar8 * 4);
-        if (puVar14 != (undefined4 *)0x0) {
-          unaff_r9 = (byte *)*puVar14;
-        }
-        if (puVar14 != (undefined4 *)0x0 && unaff_r9 != (byte *)0x0) {
-          if (uVar6 < 2) {
-            do {
-              if (*(uint *)(unaff_r9 + 4) == uVar11) {
-                if (*(uint *)(unaff_r9 + 8) == uVar11) goto LAB_001a17d2;
-              }
-              else if ((*(uint *)(unaff_r9 + 4) & uVar2 - 1) != uVar8) break;
-              unaff_r9 = *(byte **)unaff_r9;
-            } while (unaff_r9 != (byte *)0x0);
-          }
-          else {
-            do {
-              uVar6 = *(uint *)(unaff_r9 + 4);
-              if (uVar6 == uVar11) {
-                if (*(uint *)(unaff_r9 + 8) == uVar11) goto LAB_001a17d2;
-              }
-              else {
-                if (uVar2 <= uVar6) {
-                  FUN_0057a3fc(uVar6,uVar2);
-                  uVar6 = extraout_r1_02;
-                }
-                if (uVar6 != uVar8) break;
-              }
-              unaff_r9 = *(byte **)unaff_r9;
-            } while (unaff_r9 != (byte *)0x0);
-          }
-        }
-      }
-      if ((puVar9[1] & 1) == 0) {
-        uVar2 = (int)puVar9 + 5;
-      }
-      else {
-        uVar2 = puVar9[3];
-      }
-      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "Panel %d not found this frame, dropping command \'%s\'",uVar11,uVar2);
-LAB_001a17d2:
-      puVar9 = puVar9 + 4;
-    } while (puVar9 != puVar15);
-    iVar10 = **(int **)(param_1 + 0x63c);
-    piVar3 = *(int **)(param_1 + 0x63c) + 1;
-    for (iVar12 = *piVar3; iVar12 != iVar10; iVar12 = iVar12 + -0x10) {
-      if ((*(byte *)(iVar12 + -0xc) & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(iVar12 + -4));
-      }
-    }
-    *piVar3 = iVar10;
-    iVar12 = local_60;
-    piVar3 = local_58;
-  }
-  while (piVar3 != (int *)0x0) {
-    piVar3 = (int *)*piVar3;
-    local_60 = iVar12;
-    __wrap__ZdlPv();
-    iVar12 = local_60;
-  }
-  local_60 = 0;
-  if (iVar12 != 0) {
-    __wrap__ZdlPv();
-  }
-  FUN_00340e18(auStack_48);
-  FUN_0053d514(auStack_4c);
-  if ((int)__stack_chk_guard != local_28) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-  return;
-LAB_001a172c:
-  puVar14 = (undefined4 *)unaff_r7[3];
-  local_78 = (undefined4 *)unaff_r7[4];
-  if (puVar14 == local_78) goto LAB_001a173c;
-  goto LAB_001a15b2;
-}
-
-
-// ==== 001a1944  FUN_001a1944  size=3064
-
-void FUN_001a1944(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,int *param_6,int param_7,char *param_8,int *param_9)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
-  undefined8 *puVar7;
-  undefined **ppuVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  int *piVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  float fVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
-  float fVar21;
-  undefined8 uVar22;
-  undefined8 *local_8a0;
-  undefined **local_898;
-  undefined **local_894;
-  float local_890;
-  float local_88c;
-  float local_888;
-  float local_884;
-  float local_880;
-  float local_87c;
-  undefined8 local_878;
-  undefined8 uStack_870;
-  int *local_868;
-  int *local_864;
-  undefined4 local_85c;
-  undefined4 uStack_858;
-  undefined4 local_854;
-  undefined4 uStack_850;
-  undefined4 local_84c;
-  undefined4 uStack_848;
-  byte local_844 [8];
-  undefined4 local_83c;
-  undefined1 auStack_838 [204];
-  undefined1 auStack_76c [204];
-  undefined1 auStack_6a0 [344];
-  undefined1 auStack_548 [348];
-  undefined1 auStack_3ec [16];
-  undefined1 auStack_3dc [4];
-  float local_3d8;
-  float local_3d4;
-  float local_3d0;
-  float local_3cc;
-  float local_3c8;
-  float local_3c4;
-  float local_3c0;
-  byte local_364;
-  undefined4 local_35c;
-  int local_328;
-  int local_324;
-  int local_2b0;
-  int local_2ac;
-  undefined1 auStack_228 [8];
-  byte local_220;
-  undefined4 local_218;
-  byte local_1b4;
-  undefined4 local_1ac;
-  int local_178;
-  int local_174;
-  int local_100;
-  int local_fc;
-  undefined1 local_78;
-  undefined4 local_6c;
-  
-  local_6c = (undefined4)__stack_chk_guard;
-  FUN_0053d4e8(auStack_3dc,"ShellApp::Frame_UpdateInput");
-  FUN_003cabac(*(undefined4 *)(param_1 + 0x628));
-  FUN_001c43ac(*(undefined4 *)(param_1 + 0xf0),param_1 + 0x2c);
-  uVar1 = FUN_002bea08(*(undefined4 *)(param_1 + 0xc0));
-  FUN_002d79f0(auStack_3ec,uVar1);
-  iVar2 = FUN_00381e94(*(undefined4 *)(param_1 + 0x630));
-  if (iVar2 == 0) {
-    uVar3 = 0;
-  }
-  else {
-    uVar3 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-    uVar3 = uVar3 ^ 1;
-  }
-  FUN_001def36(*(undefined4 *)(param_1 + 0x20),uVar3);
-  uVar9 = *(undefined4 *)(param_1 + 0xe0);
-  uVar4 = FUN_002d764e(uVar1);
-  FUN_001e63a0(uVar9,uVar4);
-  iVar5 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-  iVar2 = DAT_006872d0;
-  if (iVar5 == 0) {
-    FUN_001f4cec(*(undefined4 *)(param_1 + 0xd8),param_5,uVar3);
-    iVar2 = 0;
-  }
-  else {
-    if (DAT_006872d0 == 0) {
-      FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "%s:%d: Invariant failure (%s).shellSceneSystem is null. Check caller.",
-                   "arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x938,
-                   "shellSceneSystem != nullptr");
-                    /* WARNING: Subroutine does not return */
-      abort();
-    }
-    FUN_001f9ed8(DAT_006872d0);
-    if (DAT_006872c4 == 0) {
-      FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "%s:%d: Invariant failure (%s).inputSystem is null. Check caller.",
-                   "arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x93b,
-                   "inputSystem != nullptr");
-                    /* WARNING: Subroutine does not return */
-      abort();
-    }
-    FUN_0021fe9c();
-    iVar5 = *(int *)(param_1 + 0x654);
-    if (iVar5 == 0) {
-      FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "%s:%d: Invariant failure (%s).isdkDragDropController is null. Check caller.",
-                   "arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x93d,
-                   "isdkDragDropController != nullptr");
-                    /* WARNING: Subroutine does not return */
-      abort();
-    }
-    uVar4 = (**(code **)(*param_9 + 0x74))();
-    FUN_002100b4(iVar5,param_5,uVar4);
-  }
-  uVar10 = *(undefined4 *)(param_1 + 200);
-  FUN_001a832c(*(undefined4 *)(param_1 + 0xbc));
-  uVar4 = FUN_003cccfc();
-  FUN_003f05d4(&local_3d8,*(undefined4 *)(param_1 + 0xbc));
-  uVar9 = FUN_002d764e(uVar1);
-  FUN_001cc918(uVar10,uVar4,&local_3d8,uVar9,0,auStack_3ec,CONCAT44(param_4,param_3),
-               *(undefined4 *)(param_1 + 8),0);
-  FUN_001e2168(*(undefined4 *)(param_1 + 0xcc));
-  uVar22 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-  if ((int)uVar22 == 0) {
-    FUN_0022be10(*(undefined4 *)(param_1 + 0xe8),(int)((ulonglong)uVar22 >> 0x20),param_3,param_4);
-    if (*(int *)(param_1 + 0xe0) == 0) goto LAB_001a2734;
-    piVar11 = (int *)(*(int *)(param_1 + 0xe0) + 4);
-  }
-  else {
-    if (iVar2 == 0) {
-LAB_001a2734:
-      FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",
-                   "%s:%d: Invariant failure (%s).Routes provider was not populated.. Check caller."
-                   ,"arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp",0x956,
-                   "routesProvider != nullptr");
-                    /* WARNING: Subroutine does not return */
-      abort();
-    }
-    piVar11 = (int *)(iVar2 + 0x20);
-  }
-  uVar10 = *(undefined4 *)(param_1 + 200);
-  uVar4 = (**(code **)(*piVar11 + 8))(piVar11);
-  uVar9 = (**(code **)(*piVar11 + 0xc))(piVar11);
-  FUN_001cc444(uVar10,uVar4,uVar9);
-  FUN_001cd5f8(auStack_548,*(undefined4 *)(param_1 + 200));
-  FUN_001cd6d8(auStack_6a0,*(undefined4 *)(param_1 + 200));
-  FUN_001cd7b8(auStack_76c,*(undefined4 *)(param_1 + 200));
-  FUN_001cd854(auStack_838,*(undefined4 *)(param_1 + 200));
-  uVar4 = FUN_001cd2a8(*(undefined4 *)(param_1 + 200));
-  FUN_002d75fa(uVar1,uVar4);
-  FUN_002eac4c(local_844,*(undefined4 *)(param_1 + 0xa8));
-  FUN_002d5dc0(uVar1,local_844);
-  if ((local_844[0] & 1) != 0) {
-    __wrap__ZdlPv(local_83c);
-  }
-  piVar6 = (int *)(**(code **)(*piVar11 + 0x10))(piVar11);
-  memcpy(param_6,piVar6,0x50);
-  if (piVar6 != param_6) {
-    FUN_001a44b2(param_6 + 0x14,piVar6[0x14],piVar6[0x15]);
-  }
-  memcpy(param_6 + 0x17,piVar6 + 0x17,0x75);
-  local_84c = 0;
-  uStack_848 = 0;
-  local_854 = 0;
-  uStack_850 = 0;
-  local_85c = 0;
-  uStack_858 = 0;
-  FUN_003434f8(&local_3d8,*(undefined4 *)(param_1 + 0x618));
-  FUN_003f05e0(*(undefined4 *)(param_1 + 0xbc),&uStack_850,&local_85c);
-  FUN_00340e18(&local_3d8);
-  if ((*param_6 == 3) && (iVar2 = FUN_001cf134(*(undefined4 *)(param_1 + 200)), iVar2 == 0)) {
-    FUN_001c3e80(*(undefined4 *)(param_1 + 0xf0),*(undefined4 *)(param_1 + 0x88),&uStack_850,
-                 &local_85c);
-    FUN_001cf13a(*(undefined4 *)(param_1 + 200),1);
-  }
-  iVar2 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-  if (iVar2 == 0) {
-    uVar9 = *(undefined4 *)(param_1 + 0x64c);
-    uVar1 = (**(code **)(*piVar11 + 0x14))(piVar11);
-    uVar4 = (**(code **)(*param_9 + 0x74))();
-    FUN_0020bd64(uVar9,uVar1,param_6,auStack_548,auStack_6a0,auStack_76c,auStack_838,&uStack_850,
-                 &local_85c,param_5,uVar4);
-    iVar2 = FUN_0020db2c(*(undefined4 *)(param_1 + 0x64c));
-    if (iVar2 == 0) {
-      uVar3 = FUN_0020f708(*(undefined4 *)(param_1 + 0x650));
-    }
-    else {
-      uVar3 = 1;
-    }
-    *param_8 = (char)uVar3;
-    uVar1 = (**(code **)(*piVar11 + 0x14))(piVar11);
-    FUN_0019e4d0(&local_878,param_1);
-    FUN_001e63d6(&local_3d8,uVar1,uVar3 ^ 1,&local_878);
-    FUN_001a4330(param_7,&local_3d8);
-    FUN_001a4330(param_7 + 0x1b0,auStack_228);
-    *(undefined1 *)(param_7 + 0x360) = local_78;
-    if (local_100 != 0) {
-      local_fc = local_100;
-      __wrap__ZdlPv();
-    }
-    iVar5 = local_178;
-    iVar2 = local_174;
-    if (local_178 != 0) {
-      for (; iVar2 != iVar5; iVar2 = iVar2 + -0x84) {
-        if ((*(byte *)(iVar2 + -0x70) & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(iVar2 + -0x68));
-        }
-        if ((*(byte *)(iVar2 + -0x7c) & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(iVar2 + -0x74));
-        }
-      }
-      local_174 = iVar5;
-      __wrap__ZdlPv(local_178);
-    }
-    if ((local_1b4 & 1) != 0) {
-      __wrap__ZdlPv(local_1ac);
-    }
-    if ((local_220 & 1) != 0) {
-      __wrap__ZdlPv(local_218);
-    }
-    if (local_2b0 != 0) {
-      local_2ac = local_2b0;
-      __wrap__ZdlPv();
-    }
-    iVar5 = local_328;
-    iVar2 = local_324;
-    if (local_328 != 0) {
-      for (; iVar2 != iVar5; iVar2 = iVar2 + -0x84) {
-        if ((*(byte *)(iVar2 + -0x70) & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(iVar2 + -0x68));
-        }
-        if ((*(byte *)(iVar2 + -0x7c) & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(iVar2 + -0x74));
-        }
-      }
-      local_324 = iVar5;
-      __wrap__ZdlPv(local_328);
-    }
-    if ((local_364 & 1) != 0) {
-      __wrap__ZdlPv(local_35c);
-    }
-    if (((uint)local_3d0 & 1) != 0) {
-      __wrap__ZdlPv(local_3c8);
-    }
-    if ((int)local_878 != 0) {
-      local_878 = CONCAT44((int)local_878,(int)local_878);
-      __wrap__ZdlPv();
-    }
-  }
-  else {
-    uVar1 = (**(code **)(*piVar11 + 0x14))(piVar11);
-    FUN_001a2930(param_7,uVar1);
-  }
-  iVar2 = FUN_0038225a(*(undefined4 *)(param_1 + 0x630));
-  if (iVar2 == 1) {
-    iVar2 = FUN_00303190(*(undefined4 *)(param_1 + 0xa0));
-    if (iVar2 == 0) {
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7640("ShakaInput","ShakaInput",1,0,iVar2 + 0x18,&DAT_000d35e0,0x3d4ccccd);
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7640("ShakaInput","ShakaInput",2,0,iVar2 + 0x30,&DAT_000d3600,0x3d4ccccd);
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      iVar5 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7ab0("ShakaInput","ShakaInput",3,0,iVar2 + 0x18,iVar5 + 0x24,&DAT_000d35d0,0x3ca3d70a)
-      ;
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7640("ShakaInput","ShakaInput",4,0,iVar2 + 0x1c8,&DAT_000d35e0,0x3d4ccccd);
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7640("ShakaInput","ShakaInput",5,0,iVar2 + 0x1e0,&DAT_000d3600,0x3d4ccccd);
-      iVar2 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      iVar5 = (**(code **)(**(int **)(param_1 + 0xe0) + 0x18))();
-      FUN_001c7ab0("ShakaInput","ShakaInput",6,0,iVar2 + 0x1c8,iVar5 + 0x1d4,&DAT_000d3620,
-                   0x3ca3d70a);
-    }
-    else {
-      func_0x001a68bc(&local_868,*(int *)(param_1 + 0x3c) + 0x70);
-      piVar11 = local_864;
-      if (local_868 != local_864) {
-        piVar6 = local_868;
-        do {
-          iVar5 = *piVar6;
-          iVar2 = *(int *)(iVar5 + 8);
-          if (*(char *)(iVar2 + 0x70) != '\0') {
-            FUN_002569c0(iVar2);
-          }
-          FUN_0021bd3a(&local_3d8,iVar2 + 0xf4);
-          fVar16 = local_3d8 * 0.0;
-          fVar18 = local_3cc * 0.0;
-          fVar20 = local_3d4 * 0.0;
-          fVar15 = local_3d0 * 0.0;
-          fVar12 = fVar18 + fVar16;
-          fVar17 = (fVar18 - fVar16) - fVar20;
-          fVar14 = (fVar12 - local_3d4 * 100.0) - fVar15;
-          fVar13 = fVar17 + local_3d0 * 100.0;
-          fVar17 = fVar17 - fVar15;
-          fVar19 = (fVar12 + fVar20) - fVar15;
-          fVar21 = fVar15 + fVar20 + (fVar18 - fVar16);
-          fVar18 = fVar15 + fVar20 + fVar18 + local_3d8 * 100.0;
-          fVar12 = fVar15 + (fVar12 - fVar20);
-          fVar15 = fVar15 + ((fVar16 - local_3cc * 100.0) - fVar20);
-          puVar7 = &DAT_000d35d0;
-          if (*(char *)(iVar5 + 0x17) == '\0') {
-            puVar7 = &DAT_000d35e0;
-          }
-          local_878 = *puVar7;
-          uStack_870 = puVar7[1];
-          local_87c = local_3c0 +
-                      local_3cc * fVar12 +
-                      local_3d8 * fVar21 + (-(local_3d4 * fVar19) - local_3d0 * fVar17);
-          local_884 = local_3c8 +
-                      local_3d4 * fVar12 +
-                      ((local_3cc * fVar19 - local_3d8 * fVar17) - local_3d0 * fVar21);
-          local_890 = local_3c8 +
-                      local_3d4 * fVar15 +
-                      ((local_3cc * fVar14 - local_3d8 * fVar13) - local_3d0 * fVar18);
-          local_880 = local_3c4 +
-                      ((local_3cc * fVar21 + (local_3d0 * fVar19 - local_3d4 * fVar17)) -
-                      local_3d8 * fVar12);
-          local_888 = local_3c0 +
-                      local_3cc * fVar15 +
-                      local_3d8 * fVar18 + (-(local_3d4 * fVar14) - local_3d0 * fVar13);
-          local_88c = local_3c4 +
-                      ((local_3cc * fVar18 + (local_3d0 * fVar14 - local_3d4 * fVar13)) -
-                      local_3d8 * fVar15);
-          FUN_001c7ab0("ShakaInput",&local_878,*(undefined4 *)(*(int *)(iVar5 + 8) + 0x28),
-                       *(undefined4 *)(*(int *)(iVar5 + 8) + 0x2c),&local_884,&local_890,&local_878)
-          ;
-          piVar6 = piVar6 + 1;
-        } while (piVar11 != piVar6);
-      }
-      if (local_868 != (int *)0x0) {
-        local_864 = local_868;
-        __wrap__ZdlPv(local_868);
-      }
-      FUN_001a6a3c(&local_868,*(int *)(param_1 + 0x3c) + 0x70);
-      piVar11 = local_864;
-      if (local_868 != local_864) {
-        local_898 = &PTR_DAT_00590908;
-        local_8a0 = &DAT_000d35d0;
-        piVar6 = local_868;
-        do {
-          iVar5 = *piVar6;
-          iVar2 = *(int *)(iVar5 + 8);
-          if (*(char *)(iVar2 + 0x70) != '\0') {
-            FUN_002569c0(iVar2);
-          }
-          FUN_0021bd3a(&local_3d8,iVar2 + 0xf4);
-          ppuVar8 = *(undefined ***)(iVar5 + 0x18);
-          local_878 = 0x3f8000003f800000;
-          uStack_870 = 0x3f8000003f800000;
-          puVar7 = (undefined8 *)&DAT_000d35f0;
-          if ((ppuVar8 == (undefined **)0x0) || (puVar7 = local_8a0, ppuVar8 == (undefined **)0x1))
-          {
-            if (*(char *)(iVar5 + 0x17) == '\0') {
-              puVar7 = &DAT_000d3610;
-            }
-            local_878 = *puVar7;
-            uStack_870 = puVar7[1];
-            ppuVar8 = local_898;
-          }
-          fVar17 = local_3d8 * 0.0;
-          fVar18 = local_3cc * 0.0;
-          fVar20 = local_3d4 * 0.0;
-          fVar14 = local_3d0 * 0.0;
-          fVar12 = fVar18 + fVar17;
-          fVar15 = (fVar18 - fVar17) - fVar20;
-          fVar19 = fVar15 - fVar14;
-          fVar16 = (fVar12 + fVar20) - fVar14;
-          fVar15 = fVar15 + local_3d0 * 100.0;
-          fVar21 = fVar14 + fVar20 + (fVar18 - fVar17);
-          fVar13 = (fVar12 - local_3d4 * 100.0) - fVar14;
-          fVar18 = fVar14 + fVar20 + fVar18 + local_3d8 * 100.0;
-          fVar12 = fVar14 + (fVar12 - fVar20);
-          fVar14 = fVar14 + ((fVar17 - local_3cc * 100.0) - fVar20);
-          local_888 = local_3c0 +
-                      local_3cc * fVar14 +
-                      local_3d8 * fVar18 + (-(local_3d4 * fVar13) - local_3d0 * fVar15);
-          local_87c = local_3c0 +
-                      local_3cc * fVar12 +
-                      local_3d8 * fVar21 + (-(local_3d4 * fVar16) - local_3d0 * fVar19);
-          local_880 = local_3c4 +
-                      ((local_3cc * fVar21 + (local_3d0 * fVar16 - local_3d4 * fVar19)) -
-                      local_3d8 * fVar12);
-          local_884 = local_3c8 +
-                      local_3d4 * fVar12 +
-                      ((local_3cc * fVar16 - local_3d8 * fVar19) - local_3d0 * fVar21);
-          local_890 = local_3c8 +
-                      local_3d4 * fVar14 +
-                      ((local_3cc * fVar13 - local_3d8 * fVar15) - local_3d0 * fVar18);
-          local_88c = local_3c4 +
-                      ((local_3cc * fVar18 + (local_3d0 * fVar13 - local_3d4 * fVar15)) -
-                      local_3d8 * fVar14);
-          FUN_001c7ab0("ShakaInput",ppuVar8,*(undefined4 *)(*(int *)(iVar5 + 8) + 0x28),
-                       *(undefined4 *)(*(int *)(iVar5 + 8) + 0x2c),&local_884,&local_890,&local_878)
-          ;
-          piVar6 = piVar6 + 1;
-        } while (piVar11 != piVar6);
-      }
-      if (local_868 != (int *)0x0) {
-        local_864 = local_868;
-        __wrap__ZdlPv(local_868);
-      }
-      FUN_001a6af6(&local_868,*(int *)(param_1 + 0x3c) + 0x70);
-      piVar11 = local_864;
-      if (local_868 != local_864) {
-        local_894 = &PTR_DAT_005908fc;
-        piVar6 = local_868;
-        do {
-          iVar5 = *piVar6;
-          iVar2 = *(int *)(iVar5 + 8);
-          if (*(char *)(iVar2 + 0x70) != '\0') {
-            FUN_002569c0(iVar2);
-          }
-          FUN_0021bd3a(&local_3d8,iVar2 + 0xf4);
-          uVar4 = *(undefined4 *)(iVar5 + 8);
-          uVar1 = FUN_0021efd4();
-          uVar22 = FUN_00255c76(uVar4,uVar1,0);
-          puVar7 = &DAT_000d35e0;
-          ppuVar8 = (undefined **)((ulonglong)uVar22 >> 0x20);
-          if (((int)uVar22 != 0) && (ppuVar8 = local_894, *(int *)((int)uVar22 + 0x18) == 0)) {
-            puVar7 = &DAT_000d35d0;
-          }
-          fVar16 = local_3d4 * 0.0;
-          local_878 = *puVar7;
-          uStack_870 = puVar7[1];
-          fVar17 = local_3cc * 0.0 - local_3d8 * 0.0;
-          fVar14 = local_3cc * 0.0 + local_3d8 * 0.0;
-          fVar15 = local_3d0 * 0.0;
-          fVar12 = (fVar17 - fVar16) - fVar15;
-          fVar13 = (fVar14 + fVar16) - fVar15;
-          fVar17 = fVar15 + fVar16 + fVar17;
-          fVar15 = fVar15 + (fVar14 - fVar16);
-          local_87c = local_3c0 +
-                      local_3cc * fVar15 +
-                      local_3d8 * fVar17 + (-(local_3d4 * fVar13) - local_3d0 * fVar12);
-          local_880 = local_3c4 +
-                      ((local_3cc * fVar17 + (local_3d0 * fVar13 - local_3d4 * fVar12)) -
-                      local_3d8 * fVar15);
-          local_884 = local_3c8 +
-                      local_3d4 * fVar15 +
-                      ((local_3cc * fVar13 - local_3d8 * fVar12) - local_3d0 * fVar17);
-          FUN_001c7640("ShakaInput",ppuVar8,*(undefined4 *)(*(int *)(iVar5 + 8) + 0x28),
-                       *(undefined4 *)(*(int *)(iVar5 + 8) + 0x2c),&local_884,&local_878,0x3d4ccccd)
-          ;
-          piVar6 = piVar6 + 1;
-        } while (piVar11 != piVar6);
-      }
-      if (local_868 != (int *)0x0) {
-        local_864 = local_868;
-        __wrap__ZdlPv(local_868);
-      }
-    }
-  }
-  FUN_0022ddcc(*(undefined4 *)(param_1 + 0xe8),*param_8 == '\0');
-  uVar10 = *(undefined4 *)(param_1 + 0x638);
-  FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-  uVar1 = FUN_002f238e();
-  uVar4 = FUN_00379650(*(undefined4 *)(param_1 + 0xc0));
-  uVar9 = FUN_00379660(*(undefined4 *)(param_1 + 0xc0));
-  FUN_0035d7c4(uVar10,auStack_548,auStack_6a0,uVar1,uVar4,uVar9);
-  FUN_0029fa6e(*(undefined4 *)(param_1 + 0xc0));
-  iVar2 = FUN_002f20de();
-  if (iVar2 != 0) {
-    FUN_0032cfb0();
-  }
-                    /* WARNING: Could not recover jumptable at 0x001a2512. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_001a2516 + (uint)(byte)(&DAT_001a2516)[*param_6] * 2))();
-  return;
-}
-
-
-// ==== 001a7dcc  FUN_001a7dcc  size=250
-
-void FUN_001a7dcc(undefined8 *param_1)
-
-{
-  char cVar1;
-  bool bVar2;
-  byte *pbVar3;
-  byte *pbVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  int iVar7;
-  undefined4 uVar8;
-  undefined8 uVar9;
-  undefined4 local_6c8;
-  int *local_6c4;
-  byte local_6c0 [8];
-  undefined4 local_6b8;
-  byte *local_6b4;
-  byte *local_6b0;
-  ShellApp aSStack_6a8 [1664];
-  
-  cVar1 = *(char *)(param_1 + 1);
-  uVar9 = *param_1;
-  FUN_001a8286(&local_6b4,(int)param_1 + 0xc);
-  uVar8 = *(undefined4 *)((int)param_1 + 0x34);
-  uVar5 = std::__ndk1::
-          basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-          basic_string(local_6c0);
-  local_6c8 = **(undefined4 **)((int)param_1 + 0x24);
-  local_6c4 = (int *)(*(undefined4 **)((int)param_1 + 0x24))[1];
-  if (local_6c4 != (int *)0x0) {
-    piVar6 = local_6c4 + 1;
-    do {
-      ExclusiveAccess(piVar6);
-      bVar2 = (bool)hasExclusiveAccess(piVar6);
-    } while (!bVar2);
-    *piVar6 = *piVar6 + 1;
-  }
-  ShellApp::ShellApp(aSStack_6a8,&local_6c8,(int)uVar9,(int)((ulonglong)uVar9 >> 0x20),cVar1 != '\0'
-                     ,&local_6b4,uVar8,uVar5,&local_6c8,*(undefined4 *)(param_1 + 5),
-                     *(undefined4 *)((int)param_1 + 0x2c),*(undefined4 *)(param_1 + 6),
-                     *(undefined4 *)(param_1 + 7),*(undefined4 *)((int)param_1 + 0x3c));
-  if (local_6c4 != (int *)0x0) {
-    piVar6 = local_6c4 + 1;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(piVar6);
-      iVar7 = *piVar6;
-      bVar2 = (bool)hasExclusiveAccess(piVar6);
-    } while (!bVar2);
-    *piVar6 = iVar7 + -1;
-    DataMemoryBarrier(0x1b);
-    if (iVar7 == 0) {
-      (**(code **)(*local_6c4 + 8))(local_6c4);
-      std::__ndk1::__shared_weak_count::__release_weak();
-    }
-  }
-  if ((local_6c0[0] & 1) != 0) {
-    __wrap__ZdlPv(local_6b8);
-  }
-  pbVar4 = local_6b4;
-  if (local_6b4 != (byte *)0x0) {
-    while (pbVar3 = local_6b0, pbVar3 != pbVar4) {
-      local_6b0 = pbVar3 + -0xc;
-      if ((*local_6b0 & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(pbVar3 + -4));
-      }
-    }
-    local_6b0 = pbVar4;
-    __wrap__ZdlPv(local_6b4);
-  }
-  FUN_0019c78c(aSStack_6a8);
-  return;
-}
-
-
-// ==== 002b9dfc  FUN_002b9dfc  size=3024
-
-void FUN_002b9dfc(int param_1)
-
-{
-  byte *pbVar1;
-  char cVar2;
-  char *pcVar3;
-  byte *pbVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  uint uVar10;
-  int *piVar11;
-  uint *puVar12;
-  int *piVar13;
-  uint uVar14;
-  int extraout_r1;
-  undefined1 *puVar15;
-  byte *pbVar16;
-  uint uVar17;
-  longlong lVar18;
-  undefined8 uVar19;
-  longlong lVar20;
-  undefined8 uVar21;
-  uint local_1a8;
-  undefined4 local_1a4;
-  char *local_1a0;
-  byte local_19c [8];
-  undefined4 local_194;
-  byte local_190;
-  undefined *local_18f;
-  undefined4 local_188;
-  uint local_184;
-  undefined4 local_180;
-  char *local_17c;
-  uint local_148;
-  undefined4 local_144;
-  char *local_140;
-  byte *local_13c;
-  byte *local_138;
-  char *local_134;
-  byte local_130 [8];
-  undefined4 local_128;
-  uint local_124;
-  uint uStack_120;
-  char *local_11c;
-  byte local_118;
-  uint uStack_117;
-  undefined1 local_113;
-  undefined4 local_110;
-  byte *local_10c;
-  byte *local_108;
-  byte local_100;
-  undefined1 auStack_ff [7];
-  undefined1 *local_f8;
-  uint local_30;
-  uint local_2c;
-  char *local_28;
-  
-  iVar5 = FUN_002f20ec(*(undefined4 *)(param_1 + 4));
-  uVar6 = FUN_002bea08(*(undefined4 *)(param_1 + 0x10));
-  FUN_0025e054(*(undefined4 *)(param_1 + 0x10));
-  iVar7 = FUN_0029eb1c();
-  if ((iVar7 == 0) && (**(int **)(param_1 + 0x4c) == 0)) {
-    iVar7 = FUN_002d961c(uVar6);
-    if (iVar7 == 0) {
-      if (iVar5 == 0) {
-LAB_002ba0dc:
-        uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-        uVar6 = FUN_005051bc(uVar6,"preLaunchState");
-        uVar6 = FUN_005051bc(uVar6,"exited");
-        iVar5 = FUN_004fdd8a(uVar6,0);
-        if (iVar5 == 0) {
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-          uVar6 = FUN_005051bc(uVar6,"preLaunchState");
-          uVar8 = FUN_005051bc(uVar6,"exited");
-          FUN_005025f8(&local_100,1);
-          FUN_005028b4(uVar8,&local_100);
-          FUN_005027f0(&local_100);
-          lVar18 = FUN_004836dc();
-          uVar8 = (undefined4)((ulonglong)lVar18 >> 0x20);
-          uVar19 = FUN_005051bc(uVar6,"start_time_in_ms");
-          lVar20 = FUN_004fde14((int)uVar19,(int)((ulonglong)uVar19 >> 0x20),(int)lVar18,uVar8);
-          uVar19 = FUN_005051bc(uVar6,"end_time_in_ms");
-          FUN_005021f6(&local_100,(int)((ulonglong)uVar19 >> 0x20),(int)lVar18,uVar8);
-          FUN_005028b4((int)uVar19,&local_100);
-          FUN_005027f0(&local_100);
-          uVar19 = FUN_005051bc(uVar6,"duration_in_ms");
-          FUN_005021f6(&local_100,(int)((ulonglong)uVar19 >> 0x20),(int)(lVar18 - lVar20),
-                       (int)((ulonglong)(lVar18 - lVar20) >> 0x20));
-          FUN_005028b4((int)uVar19,&local_100);
-          FUN_005027f0(&local_100);
-          FUN_0031ca6c(*(undefined4 *)(param_1 + 0x10));
-          uVar19 = FUN_002e74e4();
-          uVar21 = FUN_005051bc(uVar6,"guardian_setup_duration_in_ms");
-          FUN_005021f6(&local_100,(int)((ulonglong)uVar21 >> 0x20),(int)uVar19,
-                       (int)((ulonglong)uVar19 >> 0x20));
-          FUN_005028b4((int)uVar21,&local_100);
-          FUN_005027f0(&local_100);
-          FUN_0031344c(*(undefined4 *)(param_1 + 0x10));
-          uVar19 = FUN_002e7ce4();
-          iVar5 = (int)((ulonglong)uVar19 >> 0x20);
-          uVar21 = FUN_005051bc(uVar6,"desktop_flow_duration_in_ms");
-          FUN_005021f6(&local_100,(int)((ulonglong)uVar21 >> 0x20),(uint)uVar19,iVar5);
-          FUN_005028b4((int)uVar21,&local_100);
-          FUN_005027f0(&local_100);
-          if ((int)(uint)((uint)uVar19 < 0x1389) <= iVar5) {
-            uVar8 = FUN_001e8f1c(*(undefined4 *)(param_1 + 0x20));
-            FUN_004fde70(&local_100,uVar6);
-            puVar15 = local_f8;
-            if ((local_100 & 1) == 0) {
-              puVar15 = auStack_ff;
-            }
-            FUN_0034a314(uVar8,"SystemUXController::GuardianSetupTimeExceeded",puVar15,2,1);
-            if ((local_100 & 1) != 0) {
-              __wrap__ZdlPv(local_f8);
-            }
-          }
-        }
-        FUN_003793f4(*(undefined4 *)(param_1 + 0x10));
-        iVar5 = FUN_002bb9a0();
-        if (iVar5 != 0) {
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-          uVar6 = FUN_005051bc(uVar6,"defaultAppState");
-          FUN_00502240(&local_100,"nux launch");
-          FUN_005028b4(uVar6,&local_100);
-          FUN_005027f0(&local_100);
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-          uVar6 = FUN_005051bc(uVar6,"nux_relaunched");
-          FUN_005025f8(&local_100,1);
-          FUN_005028b4(uVar6,&local_100);
-          goto LAB_002ba072;
-        }
-        iVar5 = FUN_00295fdc(*(undefined4 *)(param_1 + 0x5c));
-        if ((iVar5 != 0) && (iVar5 = FUN_0038fb34(*(undefined4 *)(param_1 + 0x24)), iVar5 != 0)) {
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-          uVar6 = FUN_005051bc(uVar6,"defaultAppState");
-          FUN_00502240(&local_100,"reauth launch");
-          FUN_005028b4(uVar6,&local_100);
-          FUN_005027f0(&local_100);
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-          uVar6 = FUN_005051bc(uVar6,"reauth_launched");
-          FUN_005025f8(&local_100,1);
-          FUN_005028b4(uVar6,&local_100);
-          FUN_005027f0(&local_100);
-          local_1a0 = (char *)__wrap__Znwj(0x10);
-          builtin_strncpy(local_1a0,"intent_data",0xc);
-          local_1a4 = 0xb;
-          local_1a8 = 0x11;
-          FUN_00393214(local_19c,0x22);
-          local_18f = &DAT_00697275;
-          local_190 = 6;
-          local_17c = (char *)__wrap__Znwj(0x10);
-          builtin_strncpy(local_17c,"/login/relogin",0xf);
-          local_180 = 0xe;
-          local_184 = 0x11;
-          FUN_002178b0(&local_13c,&local_1a8,4);
-          local_28 = (char *)__wrap__Znwj(0x20);
-          builtin_strncpy(local_28,"reauthentication_required",0x1a);
-          local_2c = 0x19;
-          local_30 = 0x21;
-          FUN_002663b6(&local_100);
-          FUN_002b9ad0(param_1,&local_13c,1,&local_30,&local_100);
-          FUN_00265de8(&local_100);
-          if ((local_30 & 1) != 0) {
-            __wrap__ZdlPv(local_28);
-          }
-          pbVar1 = local_13c;
-          if (local_13c != (byte *)0x0) {
-            while (pbVar16 = local_138, pbVar16 != pbVar1) {
-              local_138 = pbVar16 + -0xc;
-              if ((*local_138 & 1) != 0) {
-                __wrap__ZdlPv(*(undefined4 *)(pbVar16 + -4));
-              }
-            }
-            local_138 = pbVar1;
-            __wrap__ZdlPv(local_13c);
-          }
-          if ((local_184 & 1) != 0) {
-            __wrap__ZdlPv(local_17c);
-          }
-          if ((local_190 & 1) != 0) {
-            __wrap__ZdlPv(local_188);
-          }
-          pcVar3 = local_1a0;
-          uVar17 = local_1a8;
-          if ((local_19c[0] & 1) != 0) {
-            __wrap__ZdlPv(local_194);
-            pcVar3 = local_1a0;
-            uVar17 = local_1a8;
-          }
-          goto joined_r0x002ba7b6;
-        }
-        if (*(int *)(param_1 + 0x30) != *(int *)(param_1 + 0x34)) {
-          cVar2 = *(char *)(param_1 + 0x2c);
-          local_1a0 = (char *)__wrap__Znwj(0x20);
-          builtin_strncpy(local_1a0,"initial_app_launch",0x13);
-          local_1a4 = 0x12;
-          local_1a8 = 0x21;
-          FUN_002663b6(&local_100);
-          uVar10 = FUN_002b9ad0(param_1,(int *)(param_1 + 0x30),cVar2 != '\0',&local_1a8,&local_100)
-          ;
-          FUN_00265de8(&local_100);
-          if ((local_1a8 & 1) != 0) {
-            __wrap__ZdlPv(local_1a0);
-          }
-          pbVar16 = *(byte **)(param_1 + 0x30);
-          pbVar1 = *(byte **)(param_1 + 0x34);
-          while (pbVar4 = pbVar1, pbVar4 != pbVar16) {
-            pbVar1 = pbVar4 + -0xc;
-            if ((*pbVar1 & 1) != 0) {
-              __wrap__ZdlPv(*(undefined4 *)(pbVar4 + -4));
-            }
-          }
-          *(byte **)(param_1 + 0x34) = pbVar16;
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"initialAppLaunch");
-          uVar6 = FUN_005051bc(uVar6,"launched");
-          FUN_005025f8(&local_100,1);
-          FUN_005028b4(uVar6,&local_100);
-          FUN_005027f0(&local_100);
-          uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"initialAppLaunch");
-          uVar6 = FUN_005051bc(uVar6,"launchLost");
-          FUN_005025f8(&local_100,uVar10 ^ 1);
-          FUN_005028b4(uVar6,&local_100);
-          FUN_005027f0(&local_100);
-          if (uVar10 != 0) {
-            return;
-          }
-        }
-        uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-        uVar6 = FUN_005051bc(uVar6,"triedLaunch");
-        FUN_005025f8(&local_100,1);
-        FUN_005028b4(uVar6,&local_100);
-        FUN_005027f0(&local_100);
-        iVar5 = FUN_0031344c(*(undefined4 *)(param_1 + 0x5c));
-        if (iVar5 == 2) {
-          uVar10 = 1;
-        }
-        else if (iVar5 == 1) {
-          uVar10 = FUN_002f2720(*(undefined4 *)(param_1 + 4));
-          uVar10 = uVar10 ^ 1;
-        }
-        else {
-          uVar10 = 0;
-        }
-        piVar11 = (int *)FUN_002f2b96(*(undefined4 *)(param_1 + 4));
-        if ((piVar11 != (int *)0x0) && (iVar5 = FUN_00308952(), iVar5 == 0)) {
-          iVar5 = FUN_001a3f18(piVar11);
-          iVar7 = FUN_003085e8(piVar11,0);
-          uVar17 = *(uint *)(iVar5 + 0x18);
-          if (uVar17 != 0) {
-            piVar13 = (int *)**(undefined4 **)(iVar5 + 0x14);
-            if (piVar13 != (int *)0x0) {
-              piVar11 = (int *)*piVar13;
-            }
-            if (piVar13 != (int *)0x0 && piVar11 != (int *)0x0) {
-              uVar14 = uVar17 - (uVar17 >> 1 & 0x55555555);
-              uVar14 = (uVar14 & 0x33333333) + (uVar14 >> 2 & 0x33333333);
-              if ((uVar14 + (uVar14 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18 < 2) {
-                do {
-                  if (piVar11[1] == 0) {
-                    if (piVar11[2] == 0) goto LAB_002ba710;
-                  }
-                  else if ((piVar11[1] & uVar17 - 1) != 0) break;
-                  piVar11 = (int *)*piVar11;
-                } while (piVar11 != (int *)0x0);
-              }
-              else {
-                do {
-                  uVar14 = piVar11[1];
-                  if (uVar14 == 0) {
-                    if (piVar11[2] == 0) goto LAB_002ba710;
-                  }
-                  else if ((uVar14 < uVar17) || (FUN_0057a3fc(uVar14,uVar17), extraout_r1 != 0))
-                  break;
-                  piVar11 = (int *)*piVar11;
-                } while (piVar11 != (int *)0x0);
-              }
-            }
-          }
-                    /* WARNING: Subroutine does not return */
-          FUN_001b269c("unordered_map::at: key not found");
-        }
-        goto LAB_002ba61c;
-      }
-    }
-    else {
-      iVar7 = FUN_002d7664(uVar6);
-      if ((iVar5 == 0) && (iVar7 != 0)) goto LAB_002ba0dc;
-    }
-  }
-  iVar7 = FUN_002f2720(*(undefined4 *)(param_1 + 4));
-  if (iVar7 != 0) {
-    return;
-  }
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"defaultAppState");
-  FUN_00502240(&local_100,"pre launch");
-  FUN_005028b4(uVar8,&local_100);
-  FUN_005027f0(&local_100);
-  uVar8 = FUN_0025e054(*(undefined4 *)(param_1 + 0x10));
-  iVar7 = FUN_0029eb1c();
-  uVar9 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar9 = FUN_005051bc(uVar9,"preLaunchState");
-  uVar9 = FUN_005051bc(uVar9,"isShowingDialog");
-  FUN_005025f8(&local_100,iVar7);
-  FUN_005028b4(uVar9,&local_100);
-  FUN_005027f0(&local_100);
-  if (iVar7 == 0) {
-    local_1a8 = local_1a8 & 0xffff0000;
-  }
-  else {
-    FUN_0029f72e(uVar8);
-    FUN_002a30f8();
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string((basic_string *)&local_1a8);
-  }
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"preLaunchState");
-  uVar8 = FUN_005051bc(uVar8,"dialogType");
-  FUN_00502588(&local_100,&local_1a8);
-  FUN_005028b4(uVar8,&local_100);
-  FUN_005027f0(&local_100);
-  if ((local_1a8 & 1) != 0) {
-    __wrap__ZdlPv(local_1a0);
-  }
-  if (iVar7 == 0) {
-    local_1a8 = local_1a8 & 0xffff0000;
-  }
-  else {
-    uVar8 = FUN_0025e054(*(undefined4 *)(param_1 + 0x10));
-    FUN_0029fc96(&local_1a8,uVar8);
-  }
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"preLaunchState");
-  uVar8 = FUN_005051bc(uVar8,"systemDialogId");
-  FUN_00502588(&local_100,&local_1a8);
-  FUN_005028b4(uVar8,&local_100);
-  FUN_005027f0(&local_100);
-  if ((local_1a8 & 1) != 0) {
-    __wrap__ZdlPv(local_1a0);
-  }
-  FUN_002a68a4(&local_1a8,*(undefined4 *)(param_1 + 0x4c));
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"preLaunchState");
-  uVar8 = FUN_005051bc(uVar8,"pendingLaunch");
-  FUN_00502588(&local_100,&local_1a8);
-  FUN_005028b4(uVar8,&local_100);
-  FUN_005027f0(&local_100);
-  if ((local_1a8 & 1) != 0) {
-    __wrap__ZdlPv(local_1a0);
-  }
-  if (iVar5 == 0) {
-    local_1a8 = local_1a8 & 0xffff0000;
-  }
-  else {
-    FUN_00283960(iVar5);
-    FUN_0026e20c();
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string((basic_string *)&local_1a8);
-  }
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"preLaunchState");
-  uVar8 = FUN_005051bc(uVar8,"activeApp");
-  FUN_00502588(&local_100,&local_1a8);
-  FUN_005028b4(uVar8,&local_100);
-  FUN_005027f0(&local_100);
-  if ((local_1a8 & 1) != 0) {
-    __wrap__ZdlPv(local_1a0);
-  }
-  uVar6 = FUN_002d961c(uVar6);
-  uVar8 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar8 = FUN_005051bc(uVar8,"preLaunchState");
-  uVar8 = FUN_005051bc(uVar8,"guardianActive");
-  FUN_005025f8(&local_100,uVar6);
-  FUN_005028b4(uVar8,&local_100);
-LAB_002ba072:
-  FUN_005027f0(&local_100);
-  return;
-LAB_002ba710:
-  cVar2 = (char)piVar11[3];
-  if (cVar2 != '\0') {
-    if (iVar7 == 0) {
-      cVar2 = *(char *)(iVar5 + 0x3c);
-    }
-    if (iVar7 != 0 || cVar2 != '\0') {
-      FUN_002f2718(*(undefined4 *)(param_1 + 4));
-      uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-      uVar6 = FUN_005051bc(uVar6,"defaultAppState");
-      FUN_00502240(&local_100,"persistence launch");
-      FUN_005028b4(uVar6,&local_100);
-      goto LAB_002ba072;
-    }
-  }
-LAB_002ba61c:
-  if (uVar10 == 0) {
-    return;
-  }
-  FUN_002f2718(*(undefined4 *)(param_1 + 4));
-  uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-  uVar6 = FUN_005051bc(uVar6,"defaultAppState");
-  FUN_00502240(&local_100,"default app launch");
-  FUN_005028b4(uVar6,&local_100);
-  FUN_005027f0(&local_100);
-  FUN_00237dd4(*(undefined4 *)(param_1 + 0x5c));
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string *)&local_30);
-  uVar10 = local_2c;
-  if ((local_30 & 1) == 0) {
-    uVar10 = local_30 >> 1 & 0x7f;
-  }
-  pcVar3 = local_28;
-  uVar17 = local_30;
-  if (uVar10 == 0) goto joined_r0x002ba7b6;
-  iVar5 = FUN_0038f62e(*(undefined4 *)(param_1 + 0x28),&local_30);
-  uVar6 = *(undefined4 *)(param_1 + 0x90);
-  if (iVar5 == 0) {
-    puVar12 = &local_30;
-  }
-  else {
-    puVar12 = (uint *)FUN_00217498(iVar5);
-  }
-  FUN_002a94cc(&local_100,uVar6,puVar12);
-  iVar7 = FUN_0026e2ba(&local_100);
-  if (iVar7 == 0) {
-    uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-    uVar6 = FUN_005051bc(uVar6,"defaultAppType");
-    FUN_00502240(&local_1a8,"external app launch");
-    FUN_005028b4(uVar6,&local_1a8);
-    FUN_005027f0(&local_1a8);
-    local_134 = (char *)__wrap__Znwj(0x10);
-    builtin_strncpy(local_134,"intent_data",0xc);
-    local_138 = (byte *)0xb;
-    local_13c = &DAT_00000011;
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string(local_130);
-    local_11c = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_11c,"skipDestinationUi",0x12);
-    local_113 = 0;
-    uStack_117 = 0x65757274;
-    uStack_120 = 0x11;
-    local_124 = 0x21;
-    local_118 = 8;
-    FUN_002178b0(&local_10c,&local_13c,4);
-    local_140 = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_140,"third_party_app_launch",0x17);
-    local_144 = 0x16;
-    local_148 = 0x21;
-    FUN_002663b6(&local_1a8);
-    FUN_002b9ad0(param_1,&local_10c,1,&local_148,&local_1a8);
-    FUN_00265de8(&local_1a8);
-    if ((local_148 & 1) != 0) {
-      __wrap__ZdlPv(local_140);
-    }
-    pbVar1 = local_10c;
-    if (local_10c != (byte *)0x0) {
-      while (pbVar16 = local_108, pbVar16 != pbVar1) {
-        local_108 = pbVar16 + -0xc;
-        if ((*local_108 & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(pbVar16 + -4));
-        }
-      }
-      goto LAB_002baa72;
-    }
-  }
-  else {
-    uVar6 = FUN_005051bc(*(undefined4 *)(param_1 + 0x98),"policyDefaultApp");
-    uVar6 = FUN_005051bc(uVar6,"defaultAppType");
-    FUN_00502240(&local_1a8,"panel app");
-    FUN_005028b4(uVar6,&local_1a8);
-    FUN_005027f0(&local_1a8);
-    local_134 = (char *)__wrap__Znwj(0x10);
-    builtin_strncpy(local_134,"intent_data",0xc);
-    local_138 = (byte *)0xb;
-    local_13c = &DAT_00000011;
-    FUN_0026e20c(&local_100);
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string(local_130);
-    uStack_120 = uStack_120 & 0xffffff00;
-    local_124 = 0x69727506;
-    if (iVar5 == 0) {
-      local_118 = 0;
-      uStack_117 = uStack_117 & 0xffffff00;
-    }
-    else {
-      FUN_0021749c(iVar5);
-      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-      basic_string(&local_118);
-    }
-    FUN_002178b0(&local_10c,&local_13c,4);
-    local_140 = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_140,"default_app_launch",0x13);
-    local_144 = 0x12;
-    local_148 = 0x21;
-    FUN_002663b6(&local_1a8);
-    FUN_002b9ad0(param_1,&local_10c,1,&local_148,&local_1a8);
-    FUN_00265de8(&local_1a8);
-    if ((local_148 & 1) != 0) {
-      __wrap__ZdlPv(local_140);
-    }
-    pbVar1 = local_10c;
-    if (local_10c != (byte *)0x0) {
-      while (pbVar16 = local_108, pbVar16 != pbVar1) {
-        local_108 = pbVar16 + -0xc;
-        if ((*local_108 & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(pbVar16 + -4));
-        }
-      }
-LAB_002baa72:
-      __wrap__ZdlPv(local_10c);
-    }
-  }
-  if ((local_118 & 1) != 0) {
-    __wrap__ZdlPv(local_110);
-  }
-  if ((local_124 & 1) != 0) {
-    __wrap__ZdlPv(local_11c);
-  }
-  if ((local_130[0] & 1) != 0) {
-    __wrap__ZdlPv(local_128);
-  }
-  if (((uint)local_13c & 1) != 0) {
-    __wrap__ZdlPv(local_134);
-  }
-  FUN_002a8488(&local_100);
-  pcVar3 = local_28;
-  uVar17 = local_30;
-joined_r0x002ba7b6:
-  if ((uVar17 & 1) == 0) {
-    return;
-  }
-  __wrap__ZdlPv(pcVar3);
-  return;
-}
-
-
-// ==== 002bb446  FUN_002bb446  size=286
-
-void FUN_002bb446(int param_1,undefined4 param_2,int *param_3)
-
-{
-  char cVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  int iVar5;
-  int iVar6;
-  bool bVar7;
-  
-  uVar2 = FUN_002bea08(*(undefined4 *)(param_1 + 0x10));
-  uVar3 = FUN_0025e054(*(undefined4 *)(param_1 + 0x10));
-  piVar4 = (int *)FUN_001e8f18(*(undefined4 *)(param_1 + 0x10));
-  iVar5 = FUN_002ffdd8(*(undefined4 *)(param_1 + 0x10));
-  if (piVar4 == (int *)0x0) {
-    bVar7 = false;
-    cVar1 = *(char *)(param_1 + 0x9d);
-  }
-  else {
-    iVar6 = (**(code **)(*piVar4 + 0x30))(piVar4);
-    bVar7 = iVar6 != 2;
-    cVar1 = *(char *)(param_1 + 0x9d);
-  }
-  if ((cVar1 != '\0') || (iVar6 = FUN_002f20ec(*(undefined4 *)(param_1 + 4)), iVar6 == 0)) {
-    return;
-  }
-  iVar6 = FUN_0029f6e8(uVar3);
-  if (iVar6 == 0) {
-    FUN_0031ca6c(*(undefined4 *)(param_1 + 0x10));
-    iVar6 = FUN_002e7474();
-    if ((((iVar6 == 0) ||
-         (iVar6 = (**(code **)(*param_3 + 0x90))(param_3), *(char *)(iVar6 + 1) == '\0')) &&
-        ((iVar6 = FUN_002d627a(uVar2), iVar6 == 0 || (iVar6 = FUN_002d897c(uVar2), iVar6 != 0)))) &&
-       (iVar6 = FUN_002d89e8(uVar2), iVar6 == 0)) {
-      iVar6 = FUN_002f238e(*(undefined4 *)(param_1 + 4));
-      if (iVar6 != 0) {
-        FUN_002f22c8(*(undefined4 *)(param_1 + 4),bVar7);
-        uVar2 = *(undefined4 *)(param_1 + 0x54);
-        if (*(int *)(iVar5 + 8) != 0) {
-          if (*(int *)(iVar5 + 0x4c) != 4) {
-            return;
-          }
-          uVar3 = FUN_002ea698();
-          iVar5 = FUN_003cd52c();
-          if (iVar5 == 0) {
-            FUN_001a3f14(uVar2);
-            uVar2 = FUN_0020b1ae();
-            FUN_003cc766(uVar3,uVar2);
-            return;
-          }
-        }
-        return;
-      }
-      uVar2 = 7;
-      goto LAB_002bb4d4;
-    }
-  }
-  uVar2 = 4;
-LAB_002bb4d4:
-  FUN_002f2158(*(undefined4 *)(param_1 + 4),uVar2);
-  if (*(int *)(iVar5 + 8) == 0) {
-    return;
-  }
-  if (*(int *)(iVar5 + 0x4c) == 4) {
-    FUN_002ea698();
-    FUN_003cd536();
-    return;
-  }
-  return;
-}
-
-
-// ==== 002bc168  FUN_002bc168  size=138
-
-void FUN_002bc168(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,int param_6,undefined4 param_7,undefined4 param_8)
-
-{
-  undefined4 uVar1;
-  undefined1 auStack_58 [64];
-  
-  FUN_002d8c5a(param_2);
-  FUN_0029d5ec(param_3,param_1);
-  FUN_002bea0c(param_7,param_1);
-  FUN_002f0ea4(param_4,param_1);
-  FUN_001a3f14(param_5);
-  uVar1 = FUN_001e8f18();
-  if (param_1 == 3) {
-    FUN_002fd13c(auStack_58,param_8);
-    FUN_003ccb98(uVar1,auStack_58);
-  }
-  else {
-    FUN_003ccb98(uVar1,&DAT_00687148);
-    FUN_002fcd54(param_8);
-  }
-  if (param_6 == 0) {
-    FUN_003f06e6();
-    return;
-  }
-  FUN_003f0684(param_5);
-  return;
-}
-
-
-// ==== 00215698  FUN_00215698  size=234
-
-int FUN_00215698(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  byte bVar1;
-  byte *pbVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 unaff_r7;
-  undefined4 unaff_lr;
-  
-  pbVar2 = (byte *)FUN_002a264a();
-  uVar3 = *(uint *)(pbVar2 + 4);
-  bVar1 = *pbVar2;
-  uVar5 = uVar3;
-  if ((bVar1 & 1) == 0) {
-    uVar5 = (uint)(bVar1 >> 1);
-  }
-  if (uVar5 == 6) {
-    iVar4 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)pbVar2,0,(char *)0xffffffff,0x9686b);
-    if (iVar4 == 0) {
-      iVar4 = __wrap__Znwj(100,param_2,param_3);
-      FUN_0037c2d4(iVar4,param_1,param_2);
-      *(undefined4 *)(iVar4 + 0x5c) = 2;
-      *(undefined1 *)(iVar4 + 0x33) = 1;
-      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-      assign((char *)(iVar4 + 8));
-      *(undefined1 *)(iVar4 + 0x54) = 1;
-      return iVar4;
-    }
-    bVar1 = *pbVar2;
-    uVar3 = *(uint *)(pbVar2 + 4);
-  }
-  uVar5 = (uint)(bVar1 >> 1);
-  if ((bVar1 & 1) != 0) {
-    uVar5 = uVar3;
-  }
-  if (uVar5 == 9) {
-    iVar4 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)pbVar2,0,(char *)0xffffffff,0x9ffc0);
-    if (iVar4 == 0) {
-      iVar4 = FUN_0037d3e8(param_1,param_2,param_3,param_4,unaff_r7,unaff_lr);
-      *(undefined1 *)(iVar4 + 0x4a) = 1;
-      *(undefined1 *)(iVar4 + 0x23) = 1;
-      return iVar4;
-    }
-  }
-  iVar4 = FUN_0037d3e8(param_1,param_2,param_3,param_4);
-  return iVar4;
-}
-
-
-// ==== 0037c2d4  FUN_0037c2d4  size=3592
-
-uint * FUN_0037c2d4(uint *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                   int param_5)
-
-{
-  uint uVar1;
-  uint uVar2;
-  undefined1 uVar3;
-  byte bVar4;
-  void *pvVar5;
-  undefined4 uVar6;
-  uint uVar7;
-  int iVar8;
-  bool bVar9;
-  bool bVar10;
-  longlong lVar11;
-  uint local_30;
-  undefined4 local_2c;
-  char *local_28;
-  uint local_24;
-  undefined4 local_20;
-  char *local_1c;
-  
-  uVar7 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uVar1 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uVar2 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  param_1[4] = 0;
-  param_1[5] = uVar7;
-  param_1[6] = uVar1;
-  param_1[7] = uVar2;
-  param_1[8] = 0;
-  param_1[9] = uVar7;
-  param_1[10] = uVar1;
-  param_1[0xb] = uVar2;
-  param_1[0xc] = 0;
-  param_1[0xd] = uVar7;
-  param_1[0xe] = uVar1;
-  param_1[0xf] = uVar2;
-  param_1[0x10] = 0;
-  param_1[0x11] = uVar7;
-  param_1[0x12] = uVar1;
-  param_1[0x13] = uVar2;
-  *param_1 = 0;
-  param_1[1] = uVar7;
-  param_1[2] = uVar1;
-  param_1[3] = uVar2;
-  *(undefined1 *)((int)param_1 + 0x62) = 0;
-  *(undefined1 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)((int)param_1 + 0x4b) = 0;
-  *(uint *)((int)param_1 + 0x4f) = uVar7;
-  *(uint *)((int)param_1 + 0x53) = uVar1;
-  *(uint *)((int)param_1 + 0x57) = uVar2;
-  pvVar5 = (void *)__wrap__Znwj(0x50);
-  local_20 = 0x41;
-  local_24 = 0x51;
-  local_1c = pvVar5;
-  memcpy(pvVar5,"oculus_systemshell:oculus_vrshell_all_display_features_in_overlay",0x41);
-  *(undefined1 *)((int)pvVar5 + 0x41) = 0;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0x18) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  if (param_5 == 0) {
-    bVar9 = false;
-  }
-  else {
-    bVar9 = (char)param_1[0x18] == '\0';
-  }
-  uVar6 = FUN_0037bf08(param_2);
-  FUN_0037e480(&local_24,uVar6);
-  uVar7 = *param_1;
-  *param_1 = local_24;
-  local_24 = 0;
-  if (uVar7 != 0) {
-    __wrap__ZdlPv();
-    uVar7 = local_24;
-    local_24 = 0;
-    if (uVar7 != 0) {
-      __wrap__ZdlPv();
-    }
-  }
-  uVar6 = FUN_0037bf28(param_2);
-  FUN_0037e430(&local_24,uVar6);
-  uVar7 = param_1[1];
-  param_1[1] = local_24;
-  local_24 = 0;
-  if (uVar7 != 0) {
-    __wrap__ZdlPv();
-    uVar7 = local_24;
-    local_24 = 0;
-    if (uVar7 != 0) {
-      __wrap__ZdlPv();
-    }
-  }
-  uVar3 = FUN_0037be00(param_2);
-  *(undefined1 *)((int)param_1 + 0x22) = uVar3;
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_is_trusted_user",0x2a);
-  local_20 = 0x29;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0xb) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-    uVar3 = (undefined1)param_1[0xb];
-  }
-  *(undefined1 *)((int)param_1 + 0x2d) = uVar3;
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oc_vrshell_copresence",0x29);
-  local_20 = 0x28;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x26) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:system_copresence_version_gates",0x33);
-  local_20 = 0x32;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x27) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  uVar3 = FUN_0037bf00(param_2);
-  *(undefined1 *)((int)param_1 + 0x41) = uVar3;
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_ocui_enable_qds_interaction_framework",0x40);
-  local_20 = 0x3f;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x42) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  iVar8 = FUN_0037c16e(param_3);
-  if (iVar8 == 0) {
-    local_1c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_2d_apps_in_overlay",0x35);
-    local_20 = 0x34;
-    local_24 = 0x41;
-    uVar3 = FUN_0037bf58(param_2,&local_24);
-    *(undefined1 *)((int)param_1 + 0x43) = uVar3;
-    if ((local_24 & 1) != 0) {
-      __wrap__ZdlPv(local_1c);
-    }
-  }
-  else {
-    *(undefined1 *)((int)param_1 + 0x43) = 1;
-  }
-  if (bVar9 == false) {
-    *(undefined1 *)(param_1 + 0x11) = 1;
-  }
-  else {
-    local_1c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_state_preservation_in_overlay",0x40)
-    ;
-    local_20 = 0x3f;
-    local_24 = 0x41;
-    uVar3 = FUN_0037bf58(param_2,&local_24);
-    *(undefined1 *)(param_1 + 0x11) = uVar3;
-    if ((local_24 & 1) != 0) {
-      __wrap__ZdlPv(local_1c);
-    }
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_restore_referring_panels",0x3b);
-  local_20 = 0x3a;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x45) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_resume_previous_apps_overlay",0x3f);
-  local_20 = 0x3e;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x62) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  *(undefined1 *)((int)param_1 + 0x46) = *(undefined1 *)((int)param_1 + 0x43);
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_customizable_environments_gating",0x3b);
-  local_20 = 0x3a;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x25) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_browser_merged_surfaces_zctw",0x37);
-  local_20 = 0x36;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 9) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:ocui_system_context_menu",0x2c);
-  local_20 = 0x2b;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x36) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  iVar8 = FUN_0037be00(param_2);
-  if (iVar8 == 0) {
-    uVar3 = 0;
-    if ((char)param_1[0xb] != '\0') {
-      uVar3 = 1;
-    }
-  }
-  else {
-    uVar3 = 1;
-  }
-  *(undefined1 *)(param_1 + 8) = uVar3;
-  uVar7 = FUN_0037be00(param_2);
-  bVar10 = uVar7 == 0;
-  if (bVar10) {
-    uVar7 = (uint)(byte)param_1[0xb];
-  }
-  if ((bVar10 && uVar7 == 0) && (iVar8 = FUN_003888e4(), iVar8 != 0)) {
-    local_1c = (char *)__wrap__Znwj(0x30);
-    builtin_strncpy(local_1c,"oculus_systemshell:oculus_fb_dogfood_program",0x2d);
-    local_20 = 0x2c;
-    local_24 = 0x31;
-    iVar8 = FUN_0037bf58(param_2,&local_24);
-    if (iVar8 == 0) {
-      local_28 = (char *)__wrap__Znwj(0x40);
-      builtin_strncpy(local_28,"oculus_systemshell:oculus_quest_dogfooding_update",0x32);
-      local_2c = 0x31;
-      local_30 = 0x41;
-      uVar3 = FUN_0037bf58(param_2,&local_30);
-      *(undefined1 *)((int)param_1 + 0x21) = uVar3;
-      if ((local_30 & 1) != 0) {
-        __wrap__ZdlPv(local_28);
-      }
-    }
-    else {
-      *(undefined1 *)((int)param_1 + 0x21) = 1;
-    }
-    if ((local_24 & 1) != 0) {
-      __wrap__ZdlPv(local_1c);
-    }
-  }
-  else {
-    *(undefined1 *)((int)param_1 + 0x21) = 1;
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_qam_ptod_enabled",0x33);
-  local_20 = 0x32;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0xf) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  *(char *)((int)param_1 + 0x3d) = (char)param_1[0xb];
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_qam_panelapp",0x2f);
-  local_20 = 0x2e;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x3e) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  FUN_0037d248(param_1,param_2);
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_stationary_guardian_update",0x35);
-  local_20 = 0x34;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x37) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_application_capability_enforcement",0x3d);
-  local_20 = 0x3c;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x2b) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  if (bVar9 == false) {
-    local_1c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_disable_lifecycle_animations",0x3f);
-    local_20 = 0x3e;
-    local_24 = 0x41;
-    bVar4 = FUN_0037bf58(param_2,&local_24);
-    *(byte *)((int)param_1 + 0x47) = bVar4 ^ 1;
-    if ((local_24 & 1) != 0) {
-      __wrap__ZdlPv(local_1c);
-    }
-    bVar10 = true;
-  }
-  else {
-    *(undefined1 *)((int)param_1 + 0x47) = 0;
-    bVar10 = *(char *)((int)param_1 + 0x43) != '\0';
-  }
-  *(bool *)(param_1 + 0x12) = bVar10;
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oc_library_app_lock",0x27);
-  local_20 = 0x26;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x49) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_parental_supervision_enabled",0x37);
-  local_20 = 0x36;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x4b) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_avatar_editor_apk_enabled",0x3c);
-  local_20 = 0x3b;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x4d) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  *(char *)((int)param_1 + 0x4e) = (char)param_1[0xb];
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_webtask_in_overlay",0x35);
-  local_20 = 0x34;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x4f) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_dialog_contextual_modality",0x3d);
-  local_20 = 0x3c;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0x14) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  pvVar5 = (void *)__wrap__Znwj(0x60);
-  local_20 = 0x54;
-  local_24 = 0x61;
-  local_1c = pvVar5;
-  memcpy(pvVar5,
-         "oculus_shared_systemshell:oculus_copresence_environment_loading_fake_progress_millis",0x54
-        );
-  *(undefined1 *)((int)pvVar5 + 0x54) = 0;
-  lVar11 = FUN_0037bfec(param_2,&local_24);
-  *(bool *)(param_1 + 0xe) = lVar11 == 0;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_drag_to_desktop",0x32);
-  local_20 = 0x31;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x51) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  iVar8 = FUN_00295fdc(param_2);
-  if (iVar8 == 0) {
-    uVar3 = FUN_0037a5b8(param_2);
-  }
-  else {
-    uVar3 = 1;
-  }
-  *(byte *)((int)param_1 + 0x53) = bVar9 ^ 1;
-  *(undefined1 *)((int)param_1 + 0x52) = uVar3;
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_home_locomotion_with_panels",0x36);
-  local_20 = 0x35;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x55) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_home_rotation_with_panels",0x34);
-  local_20 = 0x33;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x56) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_isdk_enabled",0x2f);
-  local_20 = 0x2e;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0xd) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_tv_overlay_enabled",0x35);
-  local_20 = 0x34;
-  local_24 = 0x41;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x57) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oc_vrshell_portal",0x25);
-  local_20 = 0x24;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)(param_1 + 0x16) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_a11y",0x27);
-  local_20 = 0x26;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x59) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  iVar8 = FUN_0037be00(param_2);
-  if (iVar8 == 0) {
-    uVar3 = 0;
-    if ((char)param_1[0xb] != '\0') {
-      uVar3 = 1;
-    }
-  }
-  else {
-    uVar3 = 1;
-  }
-  *(undefined1 *)((int)param_1 + 0x5a) = uVar3;
-  local_1c = (char *)__wrap__Znwj(0x30);
-  builtin_strncpy(local_1c,"oculus_systemshell:oculus_vrshell_panel_pinning",0x30);
-  local_20 = 0x2f;
-  local_24 = 0x31;
-  uVar3 = FUN_0037bf58(param_2,&local_24);
-  *(undefined1 *)((int)param_1 + 0x61) = uVar3;
-  if ((local_24 & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  return param_1;
-}
-
-
-// ==== 0037d3e8  FUN_0037d3e8  size=1524
-
-int FUN_0037d3e8(undefined4 param_1,undefined4 param_2,undefined4 param_3,int param_4)
-
-{
-  byte bVar1;
-  undefined1 uVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 uVar6;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this;
-  int iVar7;
-  uint local_34 [2];
-  char *local_2c;
-  undefined4 local_28;
-  uint uStack_24;
-  int local_20;
-  
-  iVar3 = __wrap__Znwj(100);
-  iVar7 = param_4;
-  FUN_0037c2d4(iVar3,param_1,param_2);
-  bVar1 = FUN_003820bc(param_3);
-  *(byte *)(iVar3 + 0x2a) = bVar1;
-  *(byte *)(iVar3 + 0x40) = bVar1 ^ 1;
-  *(undefined1 *)(iVar3 + 0x33) = 0;
-  *(undefined4 *)(iVar3 + 0x5c) = 2;
-  FUN_0037be44(&local_28,param_1);
-  if ((*(byte *)(iVar3 + 0x14) & 1) != 0) {
-    __wrap__ZdlPv(*(undefined4 *)(iVar3 + 0x1c));
-  }
-  *(int *)(iVar3 + 0x1c) = local_20;
-  *(ulonglong *)(iVar3 + 0x14) = CONCAT44(uStack_24,local_28);
-  FUN_0037beb0(&local_28,param_1);
-  this = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-         (iVar3 + 8);
-  if ((local_28 & 1) == 0) {
-    uStack_24 = local_28 >> 1 & 0x7f;
-  }
-  if (uStack_24 == 0) {
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    assign((char *)this);
-    if (((byte)*this & 1) == 0) {
-      iVar4 = iVar3 + 9;
-    }
-    else {
-      iVar4 = *(int *)(iVar3 + 0x10);
-    }
-    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Configuration/ShellConfig.cpp",
-                 "System configured default app: %s",iVar4);
-  }
-  else {
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    operator=(this,(basic_string *)&local_28);
-    iVar4 = local_20;
-    if ((local_28 & 1) == 0) {
-      iVar4 = (int)&local_28 + 1;
-    }
-    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Configuration/ShellConfig.cpp",
-                 "User configured default app: %s",iVar4);
-  }
-  uVar5 = *(uint *)(iVar3 + 0xc);
-  if ((*(byte *)(iVar3 + 8) & 1) == 0) {
-    uVar5 = (uint)(*(byte *)(iVar3 + 8) >> 1);
-  }
-  if (uVar5 == 4) {
-    iVar7 = 4;
-    iVar4 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)this,0,(char *)0xffffffff,0x9c04a);
-    if (iVar4 != 0) goto LAB_0037d4ce;
-LAB_0037d4d4:
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    assign((char *)this);
-    uVar6 = 0;
-  }
-  else {
-LAB_0037d4ce:
-    if (*(char *)(iVar3 + 0x2a) != '\0') goto LAB_0037d4d4;
-    uVar6 = 1;
-  }
-  *(undefined4 *)(iVar3 + 0x5c) = uVar6;
-  if ((*(byte *)(iVar3 + 8) & 1) == 0) {
-    iVar4 = iVar3 + 9;
-  }
-  else {
-    iVar4 = *(int *)(iVar3 + 0x10);
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Configuration/ShellConfig.cpp",
-               "Policy configured default app: %s, policy %d",iVar4,uVar6,iVar7);
-  iVar7 = FUN_00381d90(param_3);
-  if (iVar7 == 0) {
-    local_2c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_physical_keyboard",0x34);
-    local_34[1] = 0x33;
-    local_34[0] = 0x41;
-    uVar2 = FUN_0037bf58(param_1,local_34);
-    *(undefined1 *)(iVar3 + 0x2e) = uVar2;
-    if ((local_34[0] & 1) != 0) {
-      __wrap__ZdlPv(local_2c);
-    }
-  }
-  else {
-    *(undefined1 *)(iVar3 + 0x2e) = 1;
-  }
-  iVar7 = FUN_00381d74(param_3);
-  if (iVar7 == 0) {
-    local_2c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_keyboard_remote_input",0x38);
-    local_34[1] = 0x37;
-    local_34[0] = 0x41;
-    uVar2 = FUN_0037bf58(param_1,local_34);
-    *(undefined1 *)(iVar3 + 0x2f) = uVar2;
-    if ((local_34[0] & 1) != 0) {
-      __wrap__ZdlPv(local_2c);
-    }
-  }
-  else {
-    *(undefined1 *)(iVar3 + 0x2f) = 1;
-  }
-  iVar7 = FUN_00381d82(param_3);
-  if (iVar7 == 0) {
-    local_2c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_keyboard_transcription",0x39);
-    local_34[1] = 0x38;
-    local_34[0] = 0x41;
-    uVar2 = FUN_0037bf58(param_1,local_34);
-    *(undefined1 *)(iVar3 + 0x31) = uVar2;
-    if ((local_34[0] & 1) != 0) {
-      __wrap__ZdlPv(local_2c);
-    }
-  }
-  else {
-    *(undefined1 *)(iVar3 + 0x31) = 1;
-  }
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_systemshell:oc_vrshell_keyboard_transcription_feedback",0x3e);
-  local_34[1] = 0x3d;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x30) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  iVar7 = FUN_00381d9e(param_3);
-  if (iVar7 == 0) {
-    local_2c = (char *)__wrap__Znwj(0x40);
-    builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_keyboard_typeahead",0x35);
-    local_34[1] = 0x34;
-    local_34[0] = 0x41;
-    uVar2 = FUN_0037bf58(param_1,local_34);
-    *(undefined1 *)(iVar3 + 0x32) = uVar2;
-    if ((local_34[0] & 1) != 0) {
-      __wrap__ZdlPv(local_2c);
-    }
-  }
-  else {
-    *(undefined1 *)(iVar3 + 0x32) = 1;
-  }
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_env_stage_locked",0x33);
-  local_34[1] = 0x32;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x29) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_cursor_start_fov_check",0x39);
-  local_34[1] = 0x38;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x28) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  if ((param_4 == 0) || (*(char *)(iVar3 + 0x43) != '\0')) {
-    iVar7 = FUN_00381d66(param_3);
-    if (iVar7 == 0) {
-      local_2c = (char *)__wrap__Znwj(0x40);
-      builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_multiapp_persistent_session",0x3e)
-      ;
-      local_34[1] = 0x3d;
-      local_34[0] = 0x41;
-      uVar2 = FUN_0037bf58(param_1,local_34);
-      *(undefined1 *)(iVar3 + 0x3f) = uVar2;
-      if ((local_34[0] & 1) != 0) {
-        __wrap__ZdlPv(local_2c);
-      }
-      goto LAB_0037d8d2;
-    }
-    uVar2 = 1;
-  }
-  else {
-    uVar2 = 0;
-  }
-  *(undefined1 *)(iVar3 + 0x3f) = uVar2;
-LAB_0037d8d2:
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_systemshell:oculus_stationary_guardian_update",0x35);
-  local_34[1] = 0x34;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x37) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_shared_systemshell:mivr_oc_communicator_read",0x34);
-  local_34[1] = 0x33;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x4c) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  local_2c = (char *)__wrap__Znwj(0x40);
-  builtin_strncpy(local_2c,"oculus_systemshell:oculus_vrshell_keyboard_readout",0x33);
-  local_34[1] = 0x32;
-  local_34[0] = 0x41;
-  uVar2 = FUN_0037bf58(param_1,local_34);
-  *(undefined1 *)(iVar3 + 0x35) = uVar2;
-  if ((local_34[0] & 1) != 0) {
-    __wrap__ZdlPv(local_2c);
-  }
-  if ((local_28 & 1) != 0) {
-    __wrap__ZdlPv(local_20);
-  }
-  return iVar3;
-}
-
-
-// ==== 0037a344  FUN_0037a344  size=420
-
-void FUN_0037a344(int param_1)
-
-{
-  byte *pbVar1;
-  byte *pbVar2;
-  int iVar3;
-  int *piVar4;
-  undefined1 auStack_b8 [92];
-  uint local_5c;
-  undefined4 local_58;
-  char *local_54;
-  uint local_50;
-  undefined4 local_4c;
-  char *local_48;
-  uint local_44;
-  undefined4 local_40;
-  char *local_3c;
-  byte local_38;
-  undefined *local_37;
-  undefined4 local_30;
-  uint local_2c;
-  undefined4 uStack_28;
-  char *local_24;
-  byte *local_20;
-  byte *local_1c;
-  
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/FlowControl/ShellEnvHomeLoadingFlow.cpp",
-               "Deactivate");
-  iVar3 = FUN_0035ec30(*(undefined4 *)(param_1 + 8));
-  if ((iVar3 == 0) && (iVar3 = FUN_0035e0a8(*(undefined4 *)(param_1 + 8)), iVar3 != 0)) {
-    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/FlowControl/ShellEnvHomeLoadingFlow.cpp",
-                 "Avatar Customization has not been completed. Launching Avatar Editor.");
-    piVar4 = *(int **)(param_1 + 0xc);
-    local_48 = (char *)__wrap__Znwj(0x10);
-    builtin_strncpy(local_48,"intent_data",0xc);
-    local_4c = 0xb;
-    local_50 = 0x11;
-    local_3c = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_3c,"systemux://avatareditor",0x18);
-    local_37 = &DAT_00697275;
-    local_40 = 0x17;
-    local_44 = 0x21;
-    local_38 = 6;
-    local_24 = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_24,"/?source=copresence",0x14);
-    local_2c = 0x21;
-    uStack_28 = 0x13;
-    FUN_002178b0(&local_20,&local_50,4);
-    local_54 = (char *)__wrap__Znwj(0x20);
-    builtin_strncpy(local_54,"co-presence-flow",0x11);
-    local_58 = 0x10;
-    local_5c = 0x21;
-    FUN_002663b6(auStack_b8);
-    (**(code **)(*piVar4 + 8))(piVar4,&local_20,1,&local_5c,auStack_b8);
-    FUN_00265de8(auStack_b8);
-    if ((local_5c & 1) != 0) {
-      __wrap__ZdlPv(local_54);
-    }
-    pbVar2 = local_20;
-    if (local_20 != (byte *)0x0) {
-      while (pbVar1 = local_1c, pbVar1 != pbVar2) {
-        local_1c = pbVar1 + -0xc;
-        if ((*local_1c & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(pbVar1 + -4));
-        }
-      }
-      local_1c = pbVar2;
-      __wrap__ZdlPv(local_20);
-    }
-    if ((local_2c & 1) != 0) {
-      __wrap__ZdlPv(local_24);
-    }
-    if ((local_38 & 1) != 0) {
-      __wrap__ZdlPv(local_30);
-    }
-    if ((local_44 & 1) != 0) {
-      __wrap__ZdlPv(local_3c);
-    }
-    if ((local_50 & 1) != 0) {
-      __wrap__ZdlPv(local_48);
-    }
-  }
-  *(undefined1 *)(param_1 + 0x44) = 0;
-  *(undefined2 *)(param_1 + 0x42) = 0;
-  *(undefined1 *)(param_1 + 0x40) = 0;
-  return;
-}
-
-
-// ==== 001a7398  FUN_001a7398  size=204
-
-bool FUN_001a7398(int *param_1,int param_2,int param_3)
-
-{
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  undefined8 *puVar4;
-  int iVar5;
-  byte local_30;
-  undefined7 uStack_2f;
-  undefined4 local_28;
-  
-  if ((param_2 == 0) || (iVar1 = (**(code **)(*param_1 + 0x2ac))(param_1), iVar1 < 1)) {
-    return true;
-  }
-  iVar5 = 0;
-  do {
-    iVar2 = (**(code **)(*param_1 + 0x2b4))(param_1,param_2,iVar5);
-    iVar3 = (**(code **)(*param_1 + 0x3c))(param_1);
-    if (iVar3 != 0) {
-      (**(code **)(*param_1 + 0x40))(param_1);
-      (**(code **)(*param_1 + 0x44))(param_1);
-      (**(code **)(*param_1 + 0x5c))(param_1,iVar3);
-      return false;
-    }
-    if (iVar2 == 0) break;
-    FUN_001a747c(&local_30,param_1,iVar2);
-    puVar4 = *(undefined8 **)(param_3 + 4);
-    if (puVar4 < *(undefined8 **)(param_3 + 8)) {
-      *(undefined4 *)(puVar4 + 1) = local_28;
-      *puVar4 = CONCAT71(uStack_2f,local_30);
-      *(int *)(param_3 + 4) = (int)puVar4 + 0xc;
-    }
-    else {
-      FUN_001a48a0(param_3,&local_30);
-      if ((local_30 & 1) != 0) {
-        __wrap__ZdlPv(local_28);
-      }
-    }
-    (**(code **)(*param_1 + 0x5c))(param_1,iVar2);
-    iVar5 = iVar5 + 1;
-  } while (iVar1 != iVar5);
-  return iVar2 != 0;
-}
-
-
-// ==== 00342960  FUN_00342960  size=402
-
-void FUN_00342960(undefined4 *param_1,int param_2,uint param_3,int param_4)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  double dVar3;
-  double dVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  double dVar8;
-  double dVar9;
-  double dVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  
-  iVar2 = param_1[0x29];
-  if (((int)((iVar2 - param_4) - (uint)((uint)param_1[0x28] < param_3)) < 0 ==
-       (SBORROW4(iVar2,param_4) != SBORROW4(iVar2 - param_4,(uint)((uint)param_1[0x28] < param_3))))
-     && (param_2 == 0)) {
-    return;
-  }
-  dVar3 = *(double *)(param_1 + 0x14);
-  dVar4 = *(double *)(param_1 + 0x16);
-  dVar5 = *(double *)(param_1 + 0x18);
-  dVar6 = *(double *)(param_1 + 0x1a);
-  dVar7 = *(double *)(param_1 + 0x1c);
-  dVar8 = *(double *)(param_1 + 0x1e);
-  dVar9 = *(double *)(param_1 + 0x20);
-  dVar10 = *(double *)(param_1 + 0x22);
-  dVar11 = *(double *)(param_1 + 0x24);
-  dVar12 = *(double *)(param_1 + 8);
-  dVar13 = *(double *)(param_1 + 10);
-  dVar14 = *(double *)(param_1 + 0xc);
-  dVar15 = *(double *)(param_1 + 0xe);
-  dVar16 = *(double *)(param_1 + 0x10);
-  dVar17 = *(double *)(param_1 + 0x12);
-  *(longlong *)(param_1 + 0x28) =
-       (longlong)(int)param_1[0x26] * 60000000 + CONCAT44(param_4,param_3);
-  uVar1 = (undefined4)(longlong)(*(double *)(param_1 + 6) * 1000000.0);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Analytics/ShellFrameAnalytics.cpp",
-               "ShellFrame frameFunction: %dus/%dus, trace: %dus/%dus, process commands: %dus/%dus, system update: %dus/%dus, render %dus/%dus, post render %dus/%dus, input processing %dus/%dus, input dispatch %dus/%dus"
-               ,uVar1);
-  FUN_00347618(*param_1,param_1 + 1,*(undefined1 *)(param_1 + 0x2a),uVar1,
-               (int)(longlong)(dVar12 * 1000000.0),(int)(longlong)(dVar13 * 1000000.0),
-               (int)(longlong)(dVar14 * 1000000.0),(int)(longlong)(dVar15 * 1000000.0),
-               (int)(longlong)(dVar16 * 1000000.0),(int)(longlong)(dVar17 * 1000000.0),
-               (int)(longlong)(dVar3 * 1000000.0),(int)(longlong)(dVar4 * 1000000.0),
-               (int)(longlong)(dVar5 * 1000000.0),(int)(longlong)(dVar6 * 1000000.0),
-               (int)(longlong)(dVar7 * 1000000.0),(int)(longlong)(dVar8 * 1000000.0),
-               (int)(longlong)(dVar9 * 1000000.0),(int)(longlong)(dVar10 * 1000000.0),
-               (int)(longlong)(dVar11 * 1000000.0));
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  param_1[0xe] = 0;
-  param_1[0xf] = 0;
-  param_1[0x16] = 0;
-  param_1[0x17] = 0;
-  *(undefined1 *)(param_1 + 0x2a) = 0;
-  param_1[0x12] = 0;
-  param_1[0x13] = 0;
-  param_1[0x1a] = 0;
-  param_1[0x1b] = 0;
-  param_1[0x1e] = 0;
-  param_1[0x1f] = 0;
-  param_1[0x22] = 0;
-  param_1[0x23] = 0;
-  return;
-}
-
-
-// ==== 00342b08  FUN_00342b08  size=1102
-
-void FUN_00342b08(undefined4 *param_1,int param_2,uint param_3,int param_4)
-
-{
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  int *piVar9;
-  int *piVar10;
-  undefined1 *puVar11;
-  int iVar12;
-  undefined1 *puVar13;
-  undefined1 *puVar14;
-  undefined1 *puVar15;
-  int iVar16;
-  undefined1 *puVar17;
-  undefined1 *puVar18;
-  int *piVar19;
-  byte local_e0 [8];
-  undefined4 local_d8;
-  byte local_d4 [8];
-  undefined4 local_cc;
-  byte local_c8 [8];
-  undefined4 local_c0;
-  byte local_bc [8];
-  undefined4 local_b4;
-  undefined4 local_b0;
-  undefined4 uStack_ac;
-  undefined4 local_a8;
-  undefined4 local_a4;
-  undefined4 local_a0;
-  undefined4 uStack_9c;
-  byte local_98 [8];
-  undefined4 local_90;
-  byte local_8c [8];
-  undefined4 local_84;
-  undefined1 local_80;
-  undefined1 local_7f;
-  undefined1 local_7e;
-  undefined4 local_7c;
-  byte local_78;
-  undefined1 auStack_77 [7];
-  undefined1 *local_70;
-  byte local_6c;
-  undefined1 auStack_6b [7];
-  undefined1 *local_64;
-  byte local_60;
-  undefined1 auStack_5f [7];
-  undefined1 *local_58;
-  byte local_54;
-  undefined1 auStack_53 [7];
-  undefined1 *local_4c;
-  byte local_48;
-  undefined1 auStack_47 [7];
-  undefined1 *local_40;
-  byte local_3c;
-  undefined1 auStack_3b [7];
-  undefined1 *local_34;
-  
-  iVar16 = param_1[0x2d];
-  if (((int)((iVar16 - param_4) - (uint)((uint)param_1[0x2c] < param_3)) < 0 ==
-       (SBORROW4(iVar16,param_4) != SBORROW4(iVar16 - param_4,(uint)((uint)param_1[0x2c] < param_3))
-       )) && (param_2 == 0)) {
-    return;
-  }
-  piVar10 = param_1 + 0x2e;
-  *(longlong *)(param_1 + 0x2c) =
-       (longlong)(int)param_1[0x2b] * 60000000 + CONCAT44(param_4,param_3);
-  FUN_00343a68(&local_3c,piVar10,std::__ndk1::to_string);
-  piVar19 = param_1 + 0x33;
-  FUN_00343a68(&local_48,piVar19,std::__ndk1::to_string);
-  FUN_00343054(&local_54,param_1);
-  FUN_0034311c(&local_60,param_1);
-  FUN_003431c4(&local_6c,param_1);
-  FUN_00343254(&local_78,param_1);
-  uVar1 = FUN_00579bc4((float)param_1[0x4d] * 1000.0);
-  uVar2 = FUN_00579bc4((float)param_1[0x4e] * 1000.0);
-  uVar3 = FUN_00579bc4((float)param_1[0x4f] * 1000.0);
-  uVar4 = FUN_00579bc4((float)param_1[0x50] * 1000.0);
-  uVar5 = FUN_00579bc4((float)param_1[0x51] * 1000.0);
-  uVar6 = FUN_003821c6(param_1[4]);
-  uVar7 = FUN_003821e2(param_1[4]);
-  uVar8 = FUN_00381e94(param_1[4]);
-  local_7c = FUN_00579bc4((float)param_1[0x53] * 1000.0);
-  puVar18 = local_70;
-  if ((local_78 & 1) == 0) {
-    puVar18 = auStack_77;
-  }
-  puVar15 = local_64;
-  if ((local_6c & 1) == 0) {
-    puVar15 = auStack_6b;
-  }
-  puVar17 = local_58;
-  if ((local_60 & 1) == 0) {
-    puVar17 = auStack_5f;
-  }
-  puVar14 = local_4c;
-  if ((local_54 & 1) == 0) {
-    puVar14 = auStack_53;
-  }
-  puVar11 = local_34;
-  if ((local_3c & 1) == 0) {
-    puVar11 = auStack_3b;
-  }
-  puVar13 = local_40;
-  if ((local_48 & 1) == 0) {
-    puVar13 = auStack_47;
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/Analytics/ShellFrameAnalytics.cpp",
-               "Shell Heartbeat focusedPanelTimeSpent: %s visibleTimeSpent: %s inputTimeSpent: %s inputClickCount: %s mouseMoveTimeSpent: %d mouseScrollTimeSpent: %d physicalKeyboardConnectedTimeSpent: %d physicalKeyboardTrackedTimeSpent: %d quickActionsMenuActivations: %d quickActionsMenuTimeSpent: %d quickActionsMenuSessionLengths: %s quickActionsMenuSelections: %s handTrackingOptIn: %d handTrackingAutoTransition: %d directTouchOptIn: %d directTouchTabletEnabled: %d"
-               ,puVar11,puVar13,puVar14,puVar17,uVar1,uVar2,uVar3,uVar4,param_1[0x4a],uVar5,puVar15,
-               puVar18,uVar6,uVar7,uVar8,local_7c,piVar19,piVar10,local_7c,uVar8);
-  local_7e = (undefined1)uVar8;
-  uVar8 = *param_1;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_e0);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_d4);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_c8);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_bc);
-  local_a0 = param_1[0x4a];
-  local_b0 = uVar1;
-  uStack_ac = uVar2;
-  local_a8 = uVar3;
-  local_a4 = uVar4;
-  uStack_9c = uVar5;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_98);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_8c);
-  local_7f = (undefined1)uVar7;
-  local_80 = (undefined1)uVar6;
-  FUN_00347880(uVar8,1,local_e0);
-  if ((local_8c[0] & 1) != 0) {
-    __wrap__ZdlPv(local_84);
-  }
-  if ((local_98[0] & 1) != 0) {
-    __wrap__ZdlPv(local_90);
-  }
-  if ((local_bc[0] & 1) != 0) {
-    __wrap__ZdlPv(local_b4);
-  }
-  if ((local_c8[0] & 1) != 0) {
-    __wrap__ZdlPv(local_c0);
-  }
-  if ((local_d4[0] & 1) != 0) {
-    __wrap__ZdlPv(local_cc);
-  }
-  if ((local_e0[0] & 1) != 0) {
-    __wrap__ZdlPv(local_d8);
-  }
-  if (param_1[0x31] != 0) {
-    piVar9 = (int *)param_1[0x30];
-    while (piVar9 != (int *)0x0) {
-      piVar9 = (int *)*piVar9;
-      __wrap__ZdlPv();
-    }
-    iVar16 = param_1[0x2f];
-    param_1[0x30] = 0;
-    if (iVar16 != 0) {
-      iVar12 = 0;
-      do {
-        *(undefined4 *)(*piVar10 + iVar12 * 4) = 0;
-        iVar12 = iVar12 + 1;
-      } while (iVar16 != iVar12);
-    }
-    param_1[0x31] = 0;
-  }
-  if (param_1[0x36] != 0) {
-    piVar10 = (int *)param_1[0x35];
-    while (piVar10 != (int *)0x0) {
-      piVar10 = (int *)*piVar10;
-      __wrap__ZdlPv();
-    }
-    iVar16 = param_1[0x34];
-    param_1[0x35] = 0;
-    if (iVar16 != 0) {
-      iVar12 = 0;
-      do {
-        *(undefined4 *)(*piVar19 + iVar12 * 4) = 0;
-        iVar12 = iVar12 + 1;
-      } while (iVar16 != iVar12);
-    }
-    param_1[0x36] = 0;
-  }
-  if (param_1[0x3b] != 0) {
-    piVar19 = (int *)param_1[0x3a];
-    while (piVar19 != (int *)0x0) {
-      iVar16 = *piVar19;
-      if ((*(byte *)(piVar19 + 2) & 1) != 0) {
-        __wrap__ZdlPv(piVar19[4]);
-      }
-      __wrap__ZdlPv(piVar19);
-      piVar19 = (int *)iVar16;
-    }
-    iVar16 = param_1[0x39];
-    param_1[0x3a] = 0;
-    if (iVar16 != 0) {
-      iVar12 = 0;
-      do {
-        *(undefined4 *)(param_1[0x38] + iVar12 * 4) = 0;
-        iVar12 = iVar12 + 1;
-      } while (iVar16 != iVar12);
-    }
-    param_1[0x3b] = 0;
-  }
-  if (param_1[0x40] != 0) {
-    piVar19 = (int *)param_1[0x3f];
-    while (piVar19 != (int *)0x0) {
-      iVar16 = *piVar19;
-      if ((*(byte *)(piVar19 + 2) & 1) != 0) {
-        __wrap__ZdlPv(piVar19[4]);
-      }
-      __wrap__ZdlPv(piVar19);
-      piVar19 = (int *)iVar16;
-    }
-    iVar16 = param_1[0x3e];
-    param_1[0x3f] = 0;
-    if (iVar16 != 0) {
-      iVar12 = 0;
-      do {
-        *(undefined4 *)(param_1[0x3d] + iVar12 * 4) = 0;
-        iVar12 = iVar12 + 1;
-      } while (iVar16 != iVar12);
-    }
-    param_1[0x40] = 0;
-  }
-  param_1[0x4a] = 0;
-  param_1[0x4d] = 0;
-  param_1[0x4e] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  param_1[0x4f] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  param_1[0x50] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  param_1[0x48] = param_1[0x47];
-  param_1[0x51] = 0;
-  if (param_1[0x45] != 0) {
-    piVar19 = (int *)param_1[0x44];
-    while (piVar19 != (int *)0x0) {
-      iVar16 = *piVar19;
-      if ((*(byte *)(piVar19 + 2) & 1) != 0) {
-        __wrap__ZdlPv(piVar19[4]);
-      }
-      __wrap__ZdlPv(piVar19);
-      piVar19 = (int *)iVar16;
-    }
-    iVar16 = param_1[0x43];
-    param_1[0x44] = 0;
-    if (iVar16 != 0) {
-      iVar12 = 0;
-      do {
-        *(undefined4 *)(param_1[0x42] + iVar12 * 4) = 0;
-        iVar12 = iVar12 + 1;
-      } while (iVar16 != iVar12);
-    }
-    param_1[0x45] = 0;
-  }
-  param_1[0x53] = 0;
-  if ((local_78 & 1) != 0) {
-    __wrap__ZdlPv(local_70);
-  }
-  if ((local_6c & 1) != 0) {
-    __wrap__ZdlPv(local_64);
-  }
-  if ((local_60 & 1) != 0) {
-    __wrap__ZdlPv(local_58);
-  }
-  if ((local_54 & 1) != 0) {
-    __wrap__ZdlPv(local_4c);
-  }
-  if ((local_48 & 1) != 0) {
-    __wrap__ZdlPv(local_40);
-  }
-  if ((local_3c & 1) != 0) {
-    __wrap__ZdlPv(local_34);
-  }
-  return;
-}
-
-
-// ==== 00212888  FUN_00212888  size=344
-
-void FUN_00212888(int *param_1,undefined4 param_2,undefined8 *param_3,float *param_4,float *param_5)
-
-{
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  float fVar5;
-  float fVar6;
-  float fVar7;
-  float local_38;
-  float local_34;
-  float local_30;
-  float local_2c;
-  undefined8 local_28;
-  undefined4 local_20;
-  undefined1 auStack_18 [4];
-  
-  FUN_0053d4e8(auStack_18,"ShellFrameHelpers::UpdateAudio");
-  fVar1 = *param_4;
-  fVar2 = param_4[1];
-  fVar3 = param_4[2];
-  fVar7 = fVar3 * *param_5 - param_5[2] * fVar1;
-  fVar6 = fVar2 * param_5[2] - fVar3 * param_5[1];
-  fVar4 = param_5[1] * fVar1 - fVar2 * *param_5;
-  fVar5 = SQRT(fVar4 * fVar4 + fVar6 * fVar6 + fVar7 * fVar7);
-  fVar3 = (fVar2 * 0.0 + fVar1 * 0.0) - fVar3;
-  if (fVar5 != 0.0) {
-    fVar5 = 1.0 / fVar5;
-  }
-  local_34 = SQRT((1.0 - fVar3) * 0.5);
-  local_2c = SQRT((fVar3 + 1.0) * 0.5);
-  if ((int)((uint)((fVar6 * fVar5 * 0.0 + fVar7 * fVar5 * 0.0) - fVar4 * fVar5 < 0.0) << 0x1f) < 0)
-  {
-    local_34 = -local_34;
-  }
-  local_38 = local_34 * 0.0;
-  fVar5 = SQRT(local_2c * local_2c + local_38 * local_38 + local_34 * local_34 + local_38 * local_38
-              );
-  if (fVar5 != 0.0) {
-    fVar5 = 1.0 / fVar5;
-  }
-  local_38 = local_38 * fVar5;
-  local_2c = local_2c * fVar5;
-  local_20 = *(undefined4 *)(param_3 + 1);
-  local_34 = local_34 * fVar5;
-  local_28 = *param_3;
-  local_30 = local_38;
-  (**(code **)(*param_1 + 0x30))(param_1,&local_38);
-  (**(code **)(*param_1 + 0x38))(param_1,param_2);
-  FUN_0053d514(auStack_18);
-  return;
-}
-
-
-// ==== 00212c68  FUN_00212c68  size=1254
-
-void FUN_00212c68(int param_1,undefined4 param_2,undefined4 param_3,int *param_4,undefined4 param_5,
-                 int *param_6,undefined4 param_7,int param_8,int param_9,undefined4 param_10,
-                 int param_11,undefined4 param_12)
-
-{
-  char cVar1;
-  uint uVar2;
-  int *piVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int *piVar7;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
-  uint extraout_r1_02;
-  byte *pbVar8;
-  int *unaff_r4;
-  int iVar9;
-  byte *pbVar10;
-  uint uVar11;
-  byte *pbVar12;
-  uint uVar13;
-  uint uVar14;
-  undefined4 *puVar15;
-  uint uVar16;
-  bool bVar17;
-  uint in_fpscr;
-  float fVar18;
-  undefined4 *local_80;
-  uint local_70;
-  undefined4 local_68;
-  undefined4 local_64;
-  undefined4 local_60;
-  undefined4 local_5c;
-  byte local_58 [8];
-  undefined4 local_50;
-  byte local_4c [8];
-  undefined4 local_44;
-  undefined1 auStack_40 [4];
-  int local_3c [2];
-  char local_34;
-  
-  FUN_0053d4e8(auStack_40,"ShellFrameHelpers::UpdatePanels");
-  uVar13 = *(uint *)(param_1 + 0x10);
-  if (uVar13 != 0) {
-    uVar2 = uVar13 - (uVar13 >> 1 & 0x55555555);
-    uVar2 = (uVar2 & 0x33333333) + (uVar2 >> 2 & 0x33333333);
-    uVar2 = (uVar2 + (uVar2 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-    if (uVar2 < 2) {
-      uVar16 = uVar13 - 1 & 0xf4d78ecd;
-    }
-    else {
-      uVar16 = 0xf4d78ecd;
-      if (uVar13 < 0xf4d78ece) {
-        FUN_0057a3fc(0xf4d78ecd,uVar13);
-        uVar16 = extraout_r1;
-      }
-    }
-    piVar3 = *(int **)(*(int *)(param_1 + 0xc) + uVar16 * 4);
-    if (piVar3 != (int *)0x0) {
-      unaff_r4 = (int *)*piVar3;
-    }
-    if (piVar3 != (int *)0x0 && unaff_r4 != (int *)0x0) {
-      if (uVar2 < 2) {
-        do {
-          if (unaff_r4[1] == 0xf4d78ecd) {
-            if ((char *)unaff_r4[2] == "IPanelApp") goto LAB_0021313c;
-          }
-          else if ((unaff_r4[1] & uVar13 - 1) != uVar16) break;
-          unaff_r4 = (int *)*unaff_r4;
-        } while (unaff_r4 != (int *)0x0);
-      }
-      else {
-        do {
-          uVar2 = unaff_r4[1];
-          if (uVar2 == 0xf4d78ecd) {
-            if ((char *)unaff_r4[2] == "IPanelApp") goto LAB_0021313c;
-          }
-          else {
-            if (uVar13 <= uVar2) {
-              FUN_0057a3fc(uVar2,uVar13);
-              uVar2 = extraout_r1_02;
-            }
-            if (uVar2 != uVar16) break;
-          }
-          unaff_r4 = (int *)*unaff_r4;
-        } while (unaff_r4 != (int *)0x0);
-      }
-    }
-  }
-  puVar4 = (undefined4 *)FUN_001a61ac(param_1);
-  puVar15 = (undefined4 *)*puVar4;
-  local_80 = (undefined4 *)puVar4[1];
-  if (puVar15 != local_80) goto LAB_00212d3e;
-LAB_0021314c:
-  FUN_0053d514(auStack_40);
-  return;
-LAB_0021313c:
-  puVar15 = (undefined4 *)unaff_r4[3];
-  local_80 = (undefined4 *)unaff_r4[4];
-  if (puVar15 != local_80) {
-LAB_00212d3e:
-    piVar3 = (int *)*puVar15;
-    iVar5 = (**(code **)(*piVar3 + 0x2c))(piVar3);
-    iVar9 = *(int *)(param_8 + 4);
-    uVar6 = (**(code **)(*piVar3 + 0x13c))(piVar3);
-    FUN_00341624(uVar6,*(undefined1 *)(param_8 + 0x134),*(undefined1 *)(param_8 + 0x136));
-    local_5c = *(undefined4 *)(param_8 + 0x54);
-    local_60 = *(undefined4 *)(param_8 + 0x58);
-    local_64 = *(undefined4 *)(param_8 + 0x13c);
-    local_68 = *(undefined4 *)(param_8 + 0x140);
-    cVar1 = *(char *)(param_8 + 0x90);
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string(local_4c);
-    (**(code **)(*piVar3 + 0x68))(piVar3);
-    uVar13 = FUN_0026e3de();
-    uVar2 = (uint)(iVar5 == iVar9 && param_9 == 0);
-    if (param_11 == 0) {
-      uVar16 = 0;
-      local_70 = 0;
-      if (uVar2 != 0) goto LAB_00212dfc;
-LAB_00212e0e:
-      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-      assign((char *)local_4c);
-      bVar17 = false;
-      local_5c = 0;
-      local_60 = 0;
-      local_64 = 0;
-      local_68 = 0;
-    }
-    else {
-      uVar14 = *(uint *)(param_8 + 0xe0);
-      uVar16 = *(uint *)(param_8 + 0xe4);
-      if ((uVar2 | uVar13) == 0) {
-        uVar14 = 0;
-        uVar16 = 0;
-      }
-      iVar5 = FUN_00212b94(puVar15[1],uVar2 | uVar13,param_12,param_8,param_5);
-      local_70 = uVar14 & 0xffffffd5;
-      if (iVar5 != 0) {
-        local_70 = *(uint *)(param_8 + 0xe0) & 0x2a | uVar14;
-      }
-      if (uVar2 == 0) goto LAB_00212e0e;
-LAB_00212dfc:
-      bVar17 = cVar1 != '\0';
-      if (*(int *)(param_8 + 0xac) != 1) goto LAB_00212e0e;
-    }
-    (**(code **)(*piVar3 + 0x68))(piVar3);
-    if (((param_11 == 0) || (-1 < (int)((uint)*(byte *)(param_8 + 0xf4) << 0x1c))) ||
-       (iVar5 = FUN_0026e380(), iVar5 == 0)) {
-      uVar16 = uVar16 & 0xfffffff7;
-    }
-    else {
-      uVar16 = uVar16 | 8;
-    }
-    uVar13 = (**(code **)(*piVar3 + 0x2c))(piVar3);
-    uVar2 = param_6[1];
-    if (uVar2 != 0) {
-      uVar14 = uVar2 - (uVar2 >> 1 & 0x55555555);
-      uVar14 = (uVar14 & 0x33333333) + (uVar14 >> 2 & 0x33333333);
-      uVar14 = (uVar14 + (uVar14 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-      if (uVar14 < 2) {
-        uVar11 = uVar2 - 1 & uVar13;
-      }
-      else {
-        uVar11 = uVar13;
-        if (uVar2 <= uVar13) {
-          FUN_0057a3fc(uVar13,uVar2);
-          uVar11 = extraout_r1_00;
-        }
-      }
-      piVar7 = *(int **)(*param_6 + uVar11 * 4);
-      puVar4 = puVar15;
-      if (piVar7 != (int *)0x0) {
-        puVar4 = (undefined4 *)*piVar7;
-      }
-      if (piVar7 != (int *)0x0 && puVar4 != (undefined4 *)0x0) {
-        if (uVar14 < 2) {
-          do {
-            if (puVar4[1] == uVar13) {
-              if (puVar4[2] == uVar13) goto LAB_0021300c;
-            }
-            else if ((puVar4[1] & uVar2 - 1) != uVar11) break;
-            puVar4 = (undefined4 *)*puVar4;
-          } while (puVar4 != (undefined4 *)0x0);
-        }
-        else {
-          do {
-            uVar14 = puVar4[1];
-            if (uVar14 == uVar13) {
-              if (puVar4[2] == uVar13) goto LAB_0021300c;
-            }
-            else {
-              if (uVar2 <= uVar14) {
-                FUN_0057a3fc(uVar14,uVar2);
-                uVar14 = extraout_r1_01;
-              }
-              if (uVar14 != uVar11) break;
-            }
-            puVar4 = (undefined4 *)*puVar4;
-          } while (puVar4 != (undefined4 *)0x0);
-        }
-      }
-    }
-    goto LAB_00212ecc;
-  }
-  goto LAB_0021314c;
-LAB_0021300c:
-  pbVar12 = (byte *)puVar4[4];
-  for (pbVar10 = (byte *)puVar4[3]; pbVar10 != pbVar12; pbVar10 = pbVar10 + 0xc) {
-    uVar6 = (**(code **)(*piVar3 + 100))(piVar3);
-    if ((*pbVar10 & 1) == 0) {
-      pbVar8 = pbVar10 + 1;
-    }
-    else {
-      pbVar8 = *(byte **)(pbVar10 + 8);
-    }
-    FUN_003ed0f8(uVar6,&DAT_0008c384,pbVar8);
-  }
-  FUN_001b55a4(local_3c,param_6,puVar4);
-  iVar5 = local_3c[0];
-  local_3c[0] = 0;
-  if (iVar5 != 0) {
-    if (local_34 != '\0') {
-      pbVar10 = *(byte **)(iVar5 + 0xc);
-    }
-    if (local_34 != '\0' && pbVar10 != (byte *)0x0) {
-      pbVar8 = *(byte **)(iVar5 + 0x10);
-      pbVar12 = pbVar10;
-      if (pbVar8 != pbVar10) {
-        do {
-          pbVar12 = pbVar8 + -0xc;
-          if ((*pbVar12 & 1) != 0) {
-            __wrap__ZdlPv(*(undefined4 *)(pbVar8 + -4));
-          }
-          pbVar8 = pbVar12;
-        } while (pbVar10 != pbVar12);
-        pbVar12 = *(byte **)(iVar5 + 0xc);
-      }
-      *(byte **)(iVar5 + 0x10) = pbVar10;
-      __wrap__ZdlPv(pbVar12);
-    }
-    __wrap__ZdlPv(iVar5);
-  }
-LAB_00212ecc:
-  if (param_4 == (int *)0x0) {
-    uVar6 = 0;
-  }
-  else {
-    uVar6 = (**(code **)(*param_4 + 8))(param_4,uVar13);
-  }
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_58);
-  fVar18 = (float)VectorSignedToFloat(*(undefined4 *)(param_8 + 0xfc),(byte)(in_fpscr >> 0x16) & 3);
-  (**(code **)(*piVar3 + 0x8c))
-            (piVar3,uVar6,local_58,param_8,local_70,uVar16,param_11,local_5c,local_60,bVar17,
-             *(int *)(param_8 + 0xd8) != 0,*(undefined1 *)(param_8 + 0xf9),
-             *(int *)(param_8 + 0xd8) == 3,*(undefined1 *)(param_8 + 0xf8),fVar18 * 0.01,local_64,
-             local_68,param_10,param_7);
-  if ((local_58[0] & 1) != 0) {
-    __wrap__ZdlPv(local_50);
-  }
-  if ((local_4c[0] & 1) != 0) {
-    __wrap__ZdlPv(local_44);
-  }
-  puVar15 = puVar15 + 2;
-  if (puVar15 == local_80) goto LAB_0021314c;
-  goto LAB_00212d3e;
-}
-
-
-// ==== 002136a8  FUN_002136a8  size=400
-
-void FUN_002136a8(int param_1,undefined4 param_2)
-
-{
-  byte *pbVar1;
-  tm *__tp;
-  char *pcVar2;
-  FILE *__s;
-  code *pcVar3;
-  byte *pbVar4;
-  byte *pbVar5;
-  byte local_45c;
-  undefined1 auStack_45b [3];
-  size_t local_458;
-  void *local_454;
-  byte local_450;
-  char acStack_44f [7];
-  char *local_448;
-  time_t local_444;
-  undefined1 auStack_440 [24];
-  undefined **local_428 [4];
-  undefined ***local_418;
-  int local_28;
-  
-  local_28 = (int)__stack_chk_guard;
-  if (*(int *)(param_1 + 0x2c) == *(int *)(param_1 + 0x30)) goto LAB_00213822;
-  FUN_00502154(auStack_440,0);
-  local_428[0] = &PTR_FUN_0019220e_1_00580454;
-  local_418 = local_428;
-  FUN_003cb424(param_2,auStack_440,local_428);
-  if (local_428 == local_418) {
-    pcVar3 = (code *)(*local_418)[4];
-LAB_002136fe:
-    (*pcVar3)();
-  }
-  else if (local_418 != (undefined ***)0x0) {
-    pcVar3 = (code *)(*local_418)[5];
-    goto LAB_002136fe;
-  }
-  pbVar4 = *(byte **)(param_1 + 0x2c);
-  pbVar5 = *(byte **)(param_1 + 0x30);
-  if (pbVar4 != pbVar5) {
-    do {
-      if (*(int *)(pbVar4 + 0xc) == 0) {
-        local_444 = time((time_t *)0x0);
-        __tp = localtime(&local_444);
-        strftime((char *)local_428,0x400,"%Y%m%d-%H%M%S",__tp);
-        FUN_004c4bbc(&local_450,"/sdcard/scenegraph-dump-%s.json",local_428);
-        FUN_004fde80(&local_45c,auStack_440,"  ");
-        pcVar2 = local_448;
-        if ((local_450 & 1) == 0) {
-          pcVar2 = acStack_44f;
-        }
-        __s = fopen(pcVar2,"wb");
-        if (__s != (FILE *)0x0) {
-          if ((local_45c & 1) == 0) {
-            __fwrite_chk(auStack_45b,local_45c >> 1,1,__s,0xb);
-          }
-          else {
-            fwrite(local_454,local_458,1,__s);
-          }
-          fclose(__s);
-        }
-        pcVar2 = local_448;
-        if ((local_450 & 1) == 0) {
-          pcVar2 = acStack_44f;
-        }
-        FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellFrameHelpers.cpp",
-                     "SceneGraph Dump: adb shell cat %s",pcVar2);
-        if ((local_45c & 1) != 0) {
-          __wrap__ZdlPv(local_454);
-        }
-        if ((local_450 & 1) != 0) {
-          __wrap__ZdlPv(local_448);
-        }
-      }
-      else {
-        FUN_00395134(param_1,*(int *)(pbVar4 + 0xc),auStack_440);
-      }
-      pbVar4 = pbVar4 + 0x10;
-    } while (pbVar5 != pbVar4);
-    pbVar4 = *(byte **)(param_1 + 0x2c);
-    pbVar5 = *(byte **)(param_1 + 0x30);
-    while (pbVar1 = pbVar5, pbVar1 != pbVar4) {
-      pbVar5 = pbVar1 + -0x10;
-      if ((*pbVar5 & 1) != 0) {
-        __wrap__ZdlPv(*(undefined4 *)(pbVar1 + -8));
-      }
-    }
-  }
-  *(byte **)(param_1 + 0x30) = pbVar4;
-  FUN_005027f0(auStack_440);
-LAB_00213822:
-  if ((int)__stack_chk_guard == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0021443c  FUN_0021443c  size=124
-
-void FUN_0021443c(int param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  undefined4 *puVar1;
-  undefined4 *local_24;
-  undefined4 *local_20;
-  undefined4 local_1c;
-  undefined1 auStack_18 [4];
-  
-  FUN_0053d4e8(auStack_18,"ShellFrameHelpers::UpdateLayout");
-  local_1c = 0;
-  local_24 = (undefined4 *)0x0;
-  local_20 = (undefined4 *)0x0;
-  FUN_00215360(*(undefined4 *)(param_1 + 0xc),&local_24);
-  FUN_003ca954(param_1);
-  puVar1 = local_20;
-  while (puVar1 != local_24) {
-    puVar1 = puVar1 + -1;
-    (**(code **)(*(int *)*puVar1 + 0x20))((int *)*puVar1,param_2,param_3);
-  }
-  FUN_003ca954(param_1);
-  puVar1 = local_20;
-  while (puVar1 != local_24) {
-    puVar1 = puVar1 + -1;
-    (**(code **)(*(int *)*puVar1 + 0x24))((int *)*puVar1,param_2,param_3);
-  }
-  FUN_003cb05c(param_1);
-  if (local_24 != (undefined4 *)0x0) {
-    local_20 = local_24;
-    __wrap__ZdlPv();
-  }
-  FUN_0053d514(auStack_18);
-  return;
-}
-
-
-// ==== 002144dc  FUN_002144dc  size=192
-
-void FUN_002144dc(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 undefined4 param_5,undefined4 param_6,int param_7,int *param_8)
-
-{
-  undefined4 *puVar1;
-  int iVar2;
-  uint uVar3;
-  undefined4 *puVar4;
-  undefined4 uVar5;
-  undefined4 *local_40;
-  undefined4 *local_3c;
-  undefined4 local_38;
-  undefined1 auStack_34 [16];
-  undefined1 auStack_24 [4];
-  
-  FUN_0053d4e8(auStack_24,"ShellFrameHelpers::RenderSceneGraph");
-  iVar2 = (**(code **)(*param_8 + 0x20))(param_8);
-  uVar5 = 0x3f800000;
-  if (iVar2 != 0) {
-    uVar5 = 0x3dcccccd;
-  }
-  FUN_003ca8c0(param_1,uVar5);
-  FUN_003cae04(param_1);
-  iVar2 = FUN_00381e4c(param_3);
-  uVar5 = 2;
-  if (iVar2 != 0) {
-    uVar5 = 1;
-  }
-  if (param_7 == 0) {
-    uVar3 = (**(code **)(*param_8 + 0x28))(param_8);
-    uVar3 = uVar3 ^ 1;
-  }
-  else {
-    uVar3 = 0;
-  }
-  FUN_003ca428(auStack_34,param_5,uVar5,param_6,uVar3);
-  local_38 = 0;
-  local_40 = (undefined4 *)0x0;
-  local_3c = (undefined4 *)0x0;
-  FUN_00215518(*(undefined4 *)(param_1 + 0xc),&local_40);
-  puVar1 = local_3c;
-  if (local_40 != local_3c) {
-    puVar4 = local_40;
-    do {
-      (**(code **)(*(int *)*puVar4 + 0x20))((int *)*puVar4,param_2,param_4,auStack_34);
-      puVar4 = puVar4 + 1;
-    } while (puVar1 != puVar4);
-  }
-  if (local_40 != (undefined4 *)0x0) {
-    local_3c = local_40;
-    __wrap__ZdlPv(local_40);
-  }
-  FUN_0053d514(auStack_24);
-  return;
-}
-
-
-// ==== 003f0cc4  FUN_003f0cc4  size=700
-
-void FUN_003f0cc4(byte *param_1,char *param_2,char *param_3)
-
-{
-  byte bVar1;
-  size_t __n;
-  void *__dest;
-  int iVar2;
-  uint uVar3;
-  uint uVar4;
-  undefined8 uVar5;
-  undefined4 local_70;
-  size_t sStack_6c;
-  void *local_68;
-  uint local_60;
-  uint uStack_5c;
-  uint uStack_58;
-  uint local_54;
-  uint local_50;
-  uint uStack_4c;
-  uint uStack_48;
-  uint uStack_44;
-  undefined4 local_40;
-  uint uStack_3c;
-  uint local_38;
-  uint local_34;
-  uint uStack_30;
-  uint uStack_2c;
-  uint uStack_28;
-  uint local_24;
-  
-  uStack_5c = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_58 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  local_54 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  param_1[0] = 0;
-  param_1[1] = 0;
-  param_1[2] = 0;
-  param_1[3] = 0;
-  param_1[4] = 0;
-  param_1[5] = 0;
-  param_1[6] = 0;
-  param_1[7] = 0;
-  param_1[8] = 0;
-  param_1[9] = 0;
-  param_1[10] = 0;
-  param_1[0xb] = 0;
-  local_60 = 0;
-  local_40 = 0;
-  local_50 = 0;
-  uStack_4c = uStack_5c;
-  uStack_48 = uStack_58;
-  uStack_44 = local_54;
-  uStack_3c = uStack_5c;
-  local_38 = uStack_58;
-  local_34 = local_54;
-  uStack_30 = uStack_5c;
-  uStack_2c = uStack_58;
-  uStack_28 = local_54;
-  __n = strlen(param_2);
-  if (0xffffffef < __n) {
-                    /* WARNING: Subroutine does not return */
-    std::__ndk1::__basic_string_common<true>::__throw_length_error();
-  }
-  if (__n < 0xb) {
-    local_70 = CONCAT31(local_70._1_3_,(char)(__n << 1));
-    __dest = (void *)((int)&local_70 + 1);
-    if (__n != 0) goto LAB_003f0d3a;
-  }
-  else {
-    uVar3 = __n + 0x10 & 0xfffffff0;
-    __dest = (void *)__wrap__Znwj(uVar3);
-    local_70 = uVar3 | 1;
-    sStack_6c = __n;
-    local_68 = __dest;
-LAB_003f0d3a:
-    memcpy(__dest,param_2,__n);
-  }
-  *(undefined1 *)((int)__dest + __n) = 0;
-  iVar2 = FUN_0048306c(&local_70,&local_60);
-  if ((local_70 & 1) != 0) {
-    __wrap__ZdlPv(local_68);
-  }
-  if (iVar2 == 0) goto LAB_003f0e5a;
-  uVar3 = uStack_5c;
-  if ((local_60 & 1) == 0) {
-    uVar3 = (uint)((byte)local_60 >> 1);
-  }
-  if (uVar3 == 4) {
-    iVar2 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)&local_60,0,(char *)0xffffffff,0x8ee14);
-    if (iVar2 != 0) {
-      goto LAB_003f0d9c;
-    }
-LAB_003f0e66:
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    assign((char *)param_1);
-    goto LAB_003f0e5a;
-  }
-LAB_003f0d9c:
-  uVar3 = (uint)((byte)local_60 >> 1);
-  uVar4 = uStack_5c;
-  if (((byte)local_60 & 1) == 0) {
-    uVar4 = uVar3;
-  }
-  bVar1 = (byte)local_60;
-  if (uVar4 == 5) {
-    iVar2 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)&local_60,0,(char *)0xffffffff,0x8755e);
-    if (iVar2 == 0) goto LAB_003f0e66;
-    uVar3 = (uint)((byte)local_60 >> 1);
-    bVar1 = (byte)local_60;
-  }
-  uVar4 = uStack_5c;
-  if ((bVar1 & 1) == 0) {
-    uVar4 = uVar3;
-  }
-  if (uVar4 == 7) {
-    iVar2 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)&local_60,0,(char *)0xffffffff,0x85078);
-    if (iVar2 == 0) goto LAB_003f0e66;
-    uVar3 = (uint)((byte)local_60 >> 1);
-    bVar1 = (byte)local_60;
-  }
-  uVar4 = uStack_5c;
-  if ((bVar1 & 1) == 0) {
-    uVar4 = uVar3;
-  }
-  if (uVar4 == 3) {
-    uVar5 = std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
-                      ((uint)&local_60,0,(char *)0xffffffff,0x9713d);
-    uVar3 = (uint)((ulonglong)uVar5 >> 0x20);
-    if ((int)uVar5 != 0) {
-      uVar3 = (uint)((byte)local_60 >> 1);
-      bVar1 = (byte)local_60;
-      goto LAB_003f0e2c;
-    }
-LAB_003f0e70:
-    uVar4 = local_24;
-    if (local_24 == 0) {
-      uVar4 = uStack_30;
-      uVar3 = uStack_2c;
-    }
-    if (local_24 == 0 && uVar4 == uVar3) {
-      uVar3 = local_38;
-      if ((uStack_3c & 1) == 0) {
-        uVar3 = uStack_3c >> 1 & 0x7f;
-      }
-      if (uVar3 == 0) {
-        uVar3 = uStack_5c;
-        if ((local_60 & 1) == 0) {
-          uVar3 = local_60 >> 1 & 0x7f;
-        }
-        if ((uVar3 == 4) &&
-           (iVar2 = std::__ndk1::
-                    basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-                    compare((uint)&local_60,0,(char *)0xffffffff,0x9cc54), iVar2 == 0)) {
-          uVar3 = local_50;
-          if ((local_54 & 1) == 0) {
-            uVar3 = local_54 >> 1 & 0x7f;
-          }
-          if (uVar3 != 0) {
-            FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/IPC/ShellIPC.cpp",
-                         "Not allowed to specify host in file URI %s",param_2);
-            goto LAB_003f0e5a;
-          }
-        }
-        uVar3 = uStack_5c;
-        if ((local_60 & 1) == 0) {
-          uVar3 = local_60 >> 1 & 0x7f;
-        }
-        if (((uVar3 == 3) &&
-            (iVar2 = std::__ndk1::
-                     basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                     ::compare((uint)&local_60,0,(char *)0xffffffff,0x9713d), iVar2 == 0)) &&
-           (*param_3 != '\0')) {
-          uVar3 = local_50;
-          if ((local_54 & 1) == 0) {
-            uVar3 = local_54 >> 1 & 0x7f;
-          }
-          if (uVar3 == 0) {
-            std::__ndk1::
-            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
-                      ((char *)&local_54);
-          }
-        }
-        FUN_00483424(&local_70,&local_60,&local_54,local_24,&uStack_48,&uStack_30,&uStack_3c);
-        if ((*param_1 & 1) != 0) {
-          __wrap__ZdlPv(*(undefined4 *)(param_1 + 8));
-        }
-        *(void **)(param_1 + 8) = local_68;
-        *(ulonglong *)param_1 = CONCAT44(sStack_6c,local_70);
-        FUN_0029f9f8(&local_60);
-        return;
-      }
-    }
-    FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/IPC/ShellIPC.cpp",
-                 "Not allowed to specify port, query or fragment in asset URI %s",param_2);
-  }
-  else {
-LAB_003f0e2c:
-    if ((bVar1 & 1) != 0) {
-      uVar3 = uStack_5c;
-    }
-    if (uVar3 == 4) {
-      uVar5 = std::__ndk1::
-              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-              compare((uint)&local_60,0,(char *)0xffffffff,0x9cc54);
-      uVar3 = (uint)((ulonglong)uVar5 >> 0x20);
-      if ((int)uVar5 == 0) goto LAB_003f0e70;
-    }
-    FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/IPC/ShellIPC.cpp",
-                 "only http, https, content, apk, and file schemes are allowed for asset uris %s",
-                 param_2);
-  }
-LAB_003f0e5a:
-  FUN_0029f9f8(&local_60);
-  return;
-}
-
-
-// ==== 00215818  FUN_00215818  size=164
-
-int FUN_00215818(undefined4 param_1,undefined4 param_2)
-
-{
-  int iVar1;
-  int iVar2;
-  char cVar3;
-  undefined4 local_30;
-  undefined4 uStack_2c;
-  int local_28;
-  
-  cVar3 = '\0';
-  do {
-    iVar1 = FUN_0038fb1e(param_1);
-    if (iVar1 != 0) {
-      FUN_0038fb7c((duration *)&local_30,param_1);
-      iVar2 = local_28;
-      if ((local_30 & 1) == 0) {
-        iVar2 = (int)&local_30 + 1;
-      }
-      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellInitHelpers.cpp",
-                   "BlockingLaunch: Continuing with user identity %s",iVar2);
-      if ((local_30 & 1) != 0) {
-        __wrap__ZdlPv(local_28);
-      }
-      return iVar1;
-    }
-    if (cVar3 == '\0') {
-      FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellInitHelpers.cpp",
-                   "BlockingLaunch: Awaiting User Identity.");
-      cVar3 = 'd';
-    }
-    local_30 = 10000000;
-    uStack_2c = 0;
-    std::__ndk1::this_thread::sleep_for((duration *)&local_30);
-    cVar3 = cVar3 + -1;
-    iVar1 = FUN_004fd6ac(param_2);
-  } while (iVar1 == 0);
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppShared/ShellInitHelpers.cpp",
-               "BlockingLaunch: Thread exit while awaiting user identity response.");
-  return 0;
 }
 
 

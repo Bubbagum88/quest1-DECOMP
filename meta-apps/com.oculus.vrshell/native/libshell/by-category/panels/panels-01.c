@@ -27,6 +27,7 @@
 //   002ff320  LegacyBrowserRecovery__FUN_002ff320  [source]
 //   002ff540  LegacyBrowserRecovery__FUN_002ff540  [neighbor]
 //   002ff5b0  LegacyBrowserRecovery__FUN_002ff5b0  [source]
+//   00268430  LoadPanelAppConfigurationClass  [symbol]
 //   00341df0  PanelAppAnalytics__FUN_00341df0  [source]
 //   00341fc0  PanelAppAnalytics__FUN_00341fc0  [source]
 //   00326b78  PanelAppHelper__FUN_00326b78  [source]
@@ -103,29 +104,6 @@
 //   0032d420  PanelAppHost__FUN_0032d420  [neighbor]
 //   0032d426  PanelAppHost__FUN_0032d426  [neighbor]
 //   0032d436  PanelAppHost__FUN_0032d436  [neighbor]
-//   0032d43e  PanelAppHost__FUN_0032d43e  [neighbor]
-//   0032d476  PanelAppHost__FUN_0032d476  [neighbor]
-//   0032d47c  PanelAppHost__FUN_0032d47c  [neighbor]
-//   0032d574  PanelAppHost__FUN_0032d574  [source]
-//   0032d5f8  PanelAppHost__FUN_0032d5f8  [neighbor]
-//   0032d61a  PanelAppHost__FUN_0032d61a  [neighbor]
-//   0032d63e  PanelAppHost__FUN_0032d63e  [neighbor]
-//   0032d65a  PanelAppHost__FUN_0032d65a  [neighbor]
-//   0032d672  PanelAppHost__FUN_0032d672  [neighbor]
-//   0032d68a  PanelAppHost__FUN_0032d68a  [neighbor]
-//   0032d6a6  PanelAppHost__FUN_0032d6a6  [neighbor]
-//   0032d818  PanelAppHost__FUN_0032d818  [source]
-//   0032d910  PanelAppHost__FUN_0032d910  [neighbor]
-//   0032d930  PanelAppHost__FUN_0032d930  [neighbor]
-//   0032d96e  PanelAppHost__FUN_0032d96e  [neighbor]
-//   0032d9b0  PanelAppHost__FUN_0032d9b0  [neighbor]
-//   0032d9ec  PanelAppHost__FUN_0032d9ec  [neighbor]
-//   0032d9f2  PanelAppHost__FUN_0032d9f2  [neighbor]
-//   0032da06  PanelAppHost__FUN_0032da06  [neighbor]
-//   0032da3c  PanelAppHost__FUN_0032da3c  [neighbor]
-//   0032da42  PanelAppHost__FUN_0032da42  [neighbor]
-//   0032da8c  PanelAppHost__FUN_0032da8c  [source]
-//   0032daf4  PanelAppHost__FUN_0032daf4  [neighbor]
 
 // ==== 00265e44  FUN_00265e44  size=44
 
@@ -1162,6 +1140,293 @@ void FUN_002ff5b0(undefined4 param_1,undefined4 param_2,int param_3,undefined4 p
     return;
   }
   return;
+}
+
+
+// ==== 00268430  LoadPanelAppConfigurationClass  size=1904
+
+/* HostPlatform::LoadPanelAppConfigurationClass(AppJava_ const&, ovrPanel::JavaClassLoader const&)
+    */
+
+void __thiscall
+HostPlatform::LoadPanelAppConfigurationClass
+          (HostPlatform *this,AppJava_ *param_1,JavaClassLoader *param_2)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  
+  piVar4 = *(int **)(param_1 + 4);
+  uVar1 = FUN_00269030(param_2,"com/oculus/vrshell/config/PanelAppConfiguration");
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"validService",&DAT_000a3f8a);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0xec) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"allowMultiInstance",&DAT_000a3f8a);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0xf0) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"allowImeComposition",&DAT_000a3f8a);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0xf4) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"supportsLayers",&DAT_000a3f8a);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0xf8) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"serviceName","Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0xfc) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"versionName","Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0x100) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"versionCode","Ljava/lang/String;");
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0x104) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"icon",&DAT_000a55a8);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 != 0) {
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  if (iVar2 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+  }
+  *(int *)(this + 0x108) = iVar2;
+  iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"packageUid",&DAT_000a55a8);
+  iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+  if (iVar3 == 0) {
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x10c) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"surfaceNames","[Ljava/lang/String;");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x110) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"layerOptions",&DAT_000a54bd);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x114) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))
+                      (piVar4,uVar1,"initialCooperativeState","Ljava/lang/String;");
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x11c) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"supportsFreeResizing",&DAT_000a3f8a);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x120) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"freeResizeLimits",&DAT_000a54bd);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 != 0) {
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    if (iVar2 == 0) {
+      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
+                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+    }
+    *(int *)(this + 0x124) = iVar2;
+    iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"supportsLoadingState",&DAT_000a3f8a);
+    iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+    if (iVar3 == 0) {
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+      }
+      *(int *)(this + 0x128) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"loadingStateWidth",&DAT_000a55a8);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+      }
+      *(int *)(this + 300) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"loadingStateHeight",&DAT_000a55a8);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 != 0) {
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      if (iVar2 == 0) {
+        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
+                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+      }
+      *(int *)(this + 0x130) = iVar2;
+      iVar2 = (**(code **)(*piVar4 + 0x178))
+                        (piVar4,uVar1,"supportsDropTargetMoveEvent",&DAT_000a3f8a);
+      iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+      if (iVar3 == 0) {
+        if (iVar2 == 0) {
+          FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                       "Check failed at %s:%d: %s",
+                       "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+        }
+        *(int *)(this + 0x134) = iVar2;
+        iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"supportsMultiCursor",&DAT_000a3f8a);
+        iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+        if (iVar3 == 0) {
+          if (iVar2 == 0) {
+            FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                         "Check failed at %s:%d: %s",
+                         "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+          }
+          *(int *)(this + 0x138) = iVar2;
+          iVar2 = (**(code **)(*piVar4 + 0x178))(piVar4,uVar1,"componentType",&DAT_000a55a8);
+          iVar3 = (**(code **)(*piVar4 + 0x3c))(piVar4);
+          if (iVar3 == 0) {
+            if (iVar2 == 0) {
+              FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",
+                           "Check failed at %s:%d: %s",
+                           "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x20d,"fieldId");
+            }
+            *(int *)(this + 0x13c) = iVar2;
+            (**(code **)(*piVar4 + 0x5c))(piVar4,uVar1);
+            return;
+          }
+          (**(code **)(*piVar4 + 0x40))(piVar4);
+          (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+          FUN_0026c658(piVar4,iVar3);
+        }
+        (**(code **)(*piVar4 + 0x40))(piVar4);
+        (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+        FUN_0026c658(piVar4,iVar3);
+      }
+      (**(code **)(*piVar4 + 0x40))(piVar4);
+      (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+      FUN_0026c658(piVar4,iVar3);
+    }
+    (**(code **)(*piVar4 + 0x40))(piVar4);
+    (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+    FUN_0026c658(piVar4,iVar3);
+  }
+  (**(code **)(*piVar4 + 0x40))(piVar4);
+  (**(code **)(*piVar4 + 0x44))(piVar4);
+                    /* WARNING: Subroutine does not return */
+  FUN_0026c658(piVar4,iVar3);
 }
 
 
@@ -6522,465 +6787,6 @@ int FUN_0032d436(int param_1,int param_2)
     }
   }
   return iVar4;
-}
-
-
-// ==== 0032d43e  FUN_0032d43e  size=56
-
-void FUN_0032d43e(int param_1)
-
-{
-  FUN_003ccb98(*(undefined4 *)(param_1 + 300));
-  return;
-}
-
-
-// ==== 0032d476  FUN_0032d476  size=6
-
-void FUN_0032d476(int param_1,undefined1 param_2)
-
-{
-  *(undefined1 *)(param_1 + 0x27c) = param_2;
-  return;
-}
-
-
-// ==== 0032d47c  FUN_0032d47c  size=198
-
-void FUN_0032d47c(int param_1,undefined4 param_2)
-
-{
-  float fVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  float fVar5;
-  
-  if (*(char *)(param_1 + 0x27c) == '\0') {
-    piVar3 = *(int **)(param_1 + 0x11c);
-    piVar4 = *(int **)(param_1 + 0x120);
-    if (piVar3 != piVar4) {
-      fVar5 = 0.0;
-      do {
-        iVar2 = FUN_0033827e(*piVar3);
-        if ((((iVar2 == 0) && (iVar2 = FUN_00336248(*piVar3), iVar2 == 0)) &&
-            (iVar2 = FUN_00335710(*piVar3), iVar2 == 0)) &&
-           (((iVar2 = FUN_00335684(*piVar3), iVar2 == 0 ||
-             (iVar2 = FUN_00335684(*piVar3), iVar2 == 1)) &&
-            (fVar1 = (float)FUN_00325938(*piVar3 + 0x10,param_2),
-            (int)((uint)(fVar5 < fVar1) << 0x1f) < 0)))) {
-          fVar5 = fVar1;
-        }
-        piVar3 = piVar3 + 1;
-      } while (piVar4 != piVar3);
-    }
-    FUN_003ccb98(*(undefined4 *)(param_1 + 300));
-    return;
-  }
-  return;
-}
-
-
-// ==== 0032d574  FUN_0032d574  size=116
-
-bool FUN_0032d574(int param_1,byte *param_2,int param_3)
-
-{
-  byte bVar1;
-  byte *pbVar2;
-  int iVar3;
-  byte *pbVar4;
-  char *pcVar5;
-  byte *pbVar6;
-  undefined4 uVar7;
-  
-  uVar7 = *(undefined4 *)(param_1 + 0xf4);
-  pbVar6 = *(byte **)(param_2 + 8);
-  bVar1 = *param_2;
-  pbVar2 = (byte *)FUN_0026e20c(param_1 + 0x24);
-  pbVar4 = *(byte **)(pbVar2 + 8);
-  if ((*pbVar2 & 1) == 0) {
-    pbVar4 = pbVar2 + 1;
-  }
-  if ((bVar1 & 1) == 0) {
-    pbVar6 = param_2 + 1;
-  }
-  pcVar5 = "visible";
-  if (param_3 != 0) {
-    pcVar5 = "invisible";
-  }
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
-               "Setting panel layer visibility of layer \"%s\" to %s, panel %d (%s)",pbVar6,pcVar5,
-               uVar7,pbVar4);
-  iVar3 = FUN_0032b2a0(param_1,param_2);
-  if (iVar3 != 0) {
-    FUN_003383ac(iVar3,param_3);
-  }
-  return iVar3 != 0;
-}
-
-
-// ==== 0032d5f8  FUN_0032d5f8  size=34
-
-bool FUN_0032d5f8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
-
-{
-  int iVar1;
-  
-  iVar1 = FUN_0032b2a0();
-  if (iVar1 != 0) {
-    FUN_00338410(iVar1,param_3,param_4);
-  }
-  return iVar1 != 0;
-}
-
-
-// ==== 0032d61a  FUN_0032d61a  size=36
-
-void FUN_0032d61a(int param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_003383c4(*puVar1,param_2,param_3);
-  }
-  return;
-}
-
-
-// ==== 0032d63e  FUN_0032d63e  size=28
-
-void FUN_0032d63e(int param_1,undefined4 param_2)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_00338472(*puVar1,param_2);
-  }
-  return;
-}
-
-
-// ==== 0032d65a  FUN_0032d65a  size=24
-
-void FUN_0032d65a(int param_1)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_0033845c(*puVar1);
-  }
-  return;
-}
-
-
-// ==== 0032d672  FUN_0032d672  size=24
-
-void FUN_0032d672(int param_1)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_0033847e(*puVar1);
-  }
-  return;
-}
-
-
-// ==== 0032d68a  FUN_0032d68a  size=28
-
-void FUN_0032d68a(int param_1,undefined4 param_2)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  for (puVar1 = *(undefined4 **)(param_1 + 0x11c); puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_00338368(*puVar1,param_2);
-  }
-  return;
-}
-
-
-// ==== 0032d6a6  FUN_0032d6a6  size=32
-
-bool FUN_0032d6a6(undefined4 param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  int iVar1;
-  
-  iVar1 = FUN_0032b2a0();
-  if (iVar1 != 0) {
-    FUN_003387ce(iVar1,param_3);
-  }
-  return iVar1 != 0;
-}
-
-
-// ==== 0032d818  FUN_0032d818  size=202
-
-undefined4
-FUN_0032d818(int param_1,byte *param_2,int param_3,undefined4 param_4,int param_5,byte *param_6)
-
-{
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  byte *pbVar5;
-  ushort local_24 [4];
-  undefined4 local_1c;
-  
-  iVar1 = FUN_0032b2a0();
-  if (iVar1 == 0) {
-    pbVar5 = *(byte **)(param_2 + 8);
-    if ((*param_2 & 1) == 0) {
-      pbVar5 = param_2 + 1;
-    }
-    FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
-                 "SetLayerParent called with invalid child layer name %s.",pbVar5);
-    return 0;
-  }
-  if (param_3 == 0) {
-    param_4 = FUN_002f84ec(iVar1);
-  }
-  if (param_5 == 0) {
-    iVar3 = FUN_0032b2a0(param_1,param_6);
-    if (iVar3 == 0) {
-      pbVar5 = *(byte **)(param_6 + 8);
-      if ((*param_6 & 1) == 0) {
-        pbVar5 = param_6 + 1;
-      }
-      FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
-                   "SetLayerParent called with invalid parent layer name %s.",pbVar5);
-      goto LAB_0032d8ce;
-    }
-    uVar4 = FUN_00313570();
-    uVar2 = FUN_002f84e8(iVar1);
-  }
-  else {
-    if (param_5 != 1) {
-LAB_0032d8ce:
-      FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
-                   "SetLayerParent call not handled.");
-      return 0;
-    }
-    uVar2 = FUN_002f84e8(iVar1);
-    uVar4 = *(undefined4 *)(param_1 + 0x148);
-  }
-  FUN_003cc7fc(uVar2,uVar4,param_4);
-  local_24[0] = 0;
-  FUN_003385b0(iVar1,0,local_24);
-  if ((local_24[0] & 1) != 0) {
-    __wrap__ZdlPv(local_1c);
-  }
-  FUN_00335680(iVar1,param_4);
-  return 1;
-}
-
-
-// ==== 0032d910  FUN_0032d910  size=32
-
-bool FUN_0032d910(undefined4 param_1,undefined4 param_2,undefined4 param_3)
-
-{
-  int iVar1;
-  
-  iVar1 = FUN_0032b2a0();
-  if (iVar1 != 0) {
-    FUN_0033875a(iVar1,param_3);
-  }
-  return iVar1 != 0;
-}
-
-
-// ==== 0032d930  FUN_0032d930  size=62
-
-void FUN_0032d930(int param_1,undefined4 param_2)
-
-{
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  
-  piVar3 = *(int **)(param_1 + 0x120);
-  for (piVar2 = *(int **)(param_1 + 0x11c); piVar2 != piVar3; piVar2 = piVar2 + 1) {
-    iVar1 = FUN_00335710(*piVar2);
-    if (iVar1 == 0) {
-      FUN_003c9e98(param_2,*piVar2 + 0x10);
-    }
-  }
-  FUN_003c9e98(param_2,param_1 + 0xc);
-  return;
-}
-
-
-// ==== 0032d96e  FUN_0032d96e  size=64
-
-void FUN_0032d96e(int param_1,undefined4 param_2)
-
-{
-  int iVar1;
-  int *piVar2;
-  int *piVar3;
-  
-  piVar3 = *(int **)(param_1 + 0x110);
-  for (piVar2 = *(int **)(param_1 + 0x10c); piVar2 != piVar3; piVar2 = piVar2 + 1) {
-    iVar1 = FUN_00335710(*piVar2);
-    if (iVar1 == 0) {
-      FUN_003c9e98(param_2,*piVar2 + 0x10);
-    }
-  }
-  FUN_003c9e98(param_2,param_1 + -4);
-  return;
-}
-
-
-// ==== 0032d9b0  FUN_0032d9b0  size=68
-
-void FUN_0032d9b0(int param_1)
-
-{
-  int iVar1;
-  
-  if (*(int *)(param_1 + 0x100) == 1) {
-    return;
-  }
-  *(undefined1 *)(param_1 + 0x18c) = 0;
-  FUN_0032a800(param_1,1);
-  *(undefined4 *)(param_1 + 400) = 0;
-  FUN_003ed0f8(*(undefined4 *)(param_1 + 0x17c),"foreground");
-  iVar1 = *(int *)(param_1 + 0x114);
-  *(undefined1 *)(iVar1 + 0x362) = 0;
-  *(undefined2 *)(iVar1 + 0x360) = 0;
-  return;
-}
-
-
-// ==== 0032d9ec  FUN_0032d9ec  size=6
-
-undefined4 FUN_0032d9ec(int param_1)
-
-{
-  return *(undefined4 *)(param_1 + 0x230);
-}
-
-
-// ==== 0032d9f2  FUN_0032d9f2  size=14
-
-undefined1 FUN_0032d9f2(int param_1)
-
-{
-  undefined1 uVar1;
-  
-  uVar1 = *(undefined1 *)(param_1 + 0x22c);
-  *(undefined1 *)(param_1 + 0x22c) = 0;
-  return uVar1;
-}
-
-
-// ==== 0032da06  FUN_0032da06  size=60
-
-void FUN_0032da06(int param_1)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  if (*(char *)(param_1 + 0x195) == '\0') {
-    return;
-  }
-  puVar1 = *(undefined4 **)(param_1 + 0x11c);
-  puVar2 = *(undefined4 **)(param_1 + 0x120);
-  *(undefined1 *)(param_1 + 0x195) = 0;
-  for (; puVar1 != puVar2; puVar1 = puVar1 + 1) {
-    FUN_00335646(*puVar1,0);
-  }
-  *(undefined1 *)(*(int *)(param_1 + 0x184) + 0x40) = 0;
-  return;
-}
-
-
-// ==== 0032da3c  FUN_0032da3c  size=6
-
-undefined4 FUN_0032da3c(int param_1)
-
-{
-  return *(undefined4 *)(param_1 + 0x184);
-}
-
-
-// ==== 0032da42  FUN_0032da42  size=56
-
-void FUN_0032da42(int param_1)
-
-{
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  
-  if (*(char *)(param_1 + 0x195) == '\0') {
-    puVar1 = *(undefined4 **)(param_1 + 0x11c);
-    puVar2 = *(undefined4 **)(param_1 + 0x120);
-    *(undefined1 *)(param_1 + 0x195) = 1;
-    for (; puVar1 != puVar2; puVar1 = puVar1 + 1) {
-      FUN_00335646(*puVar1,1);
-    }
-    *(undefined1 *)(*(int *)(param_1 + 0x184) + 0x40) = 1;
-    return;
-  }
-  return;
-}
-
-
-// ==== 0032da8c  FUN_0032da8c  size=94
-
-void FUN_0032da8c(int param_1,int param_2)
-
-{
-  byte bVar1;
-  byte *pbVar2;
-  undefined4 uVar3;
-  byte *pbVar4;
-  undefined4 uVar5;
-  
-  if ((*(char *)(param_1 + 0x18c) == '\0') || (*(int *)(param_1 + 400) != param_2)) {
-    uVar5 = *(undefined4 *)(param_1 + 0xf4);
-    pbVar2 = (byte *)FUN_0026e20c(param_1 + 0x24);
-    pbVar4 = *(byte **)(pbVar2 + 8);
-    bVar1 = *pbVar2;
-    uVar3 = FUN_002f3e90(param_2);
-    if ((bVar1 & 1) == 0) {
-      pbVar4 = pbVar2 + 1;
-    }
-    FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp",
-                 "Panel application %d (%s) will be put into the background on the next frame with reason: %s"
-                 ,uVar5,pbVar4,uVar3);
-    *(int *)(param_1 + 400) = param_2;
-    *(undefined1 *)(param_1 + 0x18c) = 1;
-  }
-  return;
-}
-
-
-// ==== 0032daf4  FUN_0032daf4  size=6
-
-undefined4 FUN_0032daf4(int param_1)
-
-{
-  return *(undefined4 *)(param_1 + 0x17c);
 }
 
 

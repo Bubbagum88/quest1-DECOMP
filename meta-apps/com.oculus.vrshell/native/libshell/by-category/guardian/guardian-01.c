@@ -1,6 +1,7 @@
 // guardian part 1 of 3. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   00278b78  CreateSession  [symbol]
 //   002d38d0  GuardianController::Ctor  [checklist]
 //   002d50e8  GuardianController__FUN_002d50e8  [neighbor]
 //   002d50f6  GuardianController__FUN_002d50f6  [neighbor]
@@ -69,6 +70,60 @@
 //   002e4ff4  GuardianEnvironment__FUN_002e4ff4  [neighbor]
 //   002e585e  GuardianEnvironment__FUN_002e585e  [neighbor]
 //   002e59a0  GuardianEnvironment::DeleteEntity  [checklist]
+
+// ==== 00278b78  CreateSession  size=128
+
+/* MrServiceClientOpenXr::CreateSession(unsigned long long, AppJava_ const&) */
+
+void MrServiceClientOpenXr::CreateSession(ulonglong param_1,AppJava_ *param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined4 *puVar4;
+  undefined4 *in_stack_00000000;
+  undefined4 local_40;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 local_30;
+  AppJava_ *local_28;
+  undefined4 local_20;
+  undefined1 *puStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  
+  iVar1 = (int)param_1;
+  puStack_1c = (undefined1 *)&local_40;
+  local_20 = 1;
+  puVar4 = (undefined4 *)(iVar1 + 8);
+  local_18 = 1;
+  uStack_14 = 1;
+  local_3c = 0;
+  local_38 = *in_stack_00000000;
+  uStack_34 = in_stack_00000000[1];
+  local_30 = in_stack_00000000[2];
+  local_40 = 0x3d094;
+  local_28 = param_2;
+  iVar2 = FUN_0027accc(&local_20,puVar4);
+  if (iVar2 < 0) {
+    pcVar3 = "MrSessionCreate failed: 0n%d";
+  }
+  else {
+    puVar4 = (undefined4 *)(iVar1 + 0x10);
+    iVar2 = FUN_0027adf8(*(undefined4 *)(iVar1 + 8),*(undefined4 *)(iVar1 + 0xc),0,puVar4);
+    if (-1 < iVar2) {
+      return;
+    }
+    pcVar3 = "Failed to create MrPassthroughFeature (%d)";
+  }
+  FUN_004fdb5c("arvr/apps/SystemShell/VrShell/Src/Core/MrServiceClientOpenXr.cpp",pcVar3,iVar2);
+  *puVar4 = 0;
+  puVar4[1] = 0;
+  return;
+}
+
 
 // ==== 002d38d0  FUN_002d38d0  size=3066
 

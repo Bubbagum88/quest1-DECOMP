@@ -1,4 +1,4 @@
-// input-and-interaction part 7 of 14. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// input-and-interaction part 7 of 15. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
 //   002a5ef0  LaunchController__FUN_002a5ef0  [source]

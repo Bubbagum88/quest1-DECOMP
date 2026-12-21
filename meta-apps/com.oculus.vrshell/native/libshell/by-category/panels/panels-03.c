@@ -1,6 +1,19 @@
 // panels part 3 of 4. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   00335d88  PanelRenderLayer__FUN_00335d88  [neighbor]
+//   00335d9a  PanelRenderLayer__FUN_00335d9a  [neighbor]
+//   00335da6  PanelRenderLayer__FUN_00335da6  [neighbor]
+//   00335db2  PanelRenderLayer__FUN_00335db2  [neighbor]
+//   00335dbe  PanelRenderLayer__FUN_00335dbe  [neighbor]
+//   00335dc8  PanelRenderLayer__FUN_00335dc8  [source]
+//   00335e18  PanelRenderLayer__FUN_00335e18  [neighbor]
+//   00335f44  PanelRenderLayer__FUN_00335f44  [source]
+//   00335f94  PanelRenderLayer__FUN_00335f94  [source]
+//   003360b8  PanelRenderLayer__FUN_003360b8  [neighbor]
+//   003360fe  PanelRenderLayer__FUN_003360fe  [neighbor]
+//   00336128  PanelRenderLayer__FUN_00336128  [neighbor]
+//   00336248  PanelRenderLayer__FUN_00336248  [neighbor]
 //   003362d0  PanelRenderLayer__FUN_003362d0  [source]
 //   003364a4  PanelRenderLayer__FUN_003364a4  [neighbor]
 //   003365dc  PanelRenderLayer__FUN_003365dc  [source]
@@ -97,20 +110,9 @@
 //   00376944  UITexturedQuadOnPanelView__FUN_00376944  [source]
 //   00376db0  UITriangleOnPanelView__FUN_00376db0  [source]
 //   00376ea0  UITriangleOnPanelView__FUN_00376ea0  [source]
-//   001a7598  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged  [symbol]
-//   001a75e0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy  [symbol]
-//   001a764c  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause  [symbol]
-//   001a7668  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume  [symbol]
-//   001a7684  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent  [symbol]
-//   001a76f0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent  [symbol]
-//   001a7740  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis  [symbol]
-//   001a7790  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch  [symbol]
-//   0026c77c  FUN_0026c77c  [none]
-//   0026c79a  FUN_0026c79a  [none]
-//   0026c7fc  FUN_0026c7fc  [none]
-//   0026caf4  HostPlatformPackages  [symbol]
-//   0026cd08  FUN_0026cd08  [none]
-//   0026cd26  FUN_0026cd26  [none]
+//   003340b8  _INIT_189  [symbol]
+//   00334158  _INIT_190  [symbol]
+//   003735a4  _INIT_196  [symbol]
 //   00303190  FUN_00303190  [none]
 //   00303196  FUN_00303196  [none]
 //   003031d4  FUN_003031d4  [none]
@@ -144,8 +146,381 @@
 //   00332754  FUN_00332754  [none]
 //   00333dd0  FUN_00333dd0  [none]
 //   00333fcc  FUN_00333fcc  [none]
-//   003340b8  _INIT_189  [symbol]
-//   00334158  _INIT_190  [symbol]
+
+// ==== 00335d88  FUN_00335d88  size=18
+
+void FUN_00335d88(undefined4 param_1,int param_2)
+
+{
+  FUN_00335ce0(param_1,param_2 + -0x10,param_2 + 0x18c);
+  return;
+}
+
+
+// ==== 00335d9a  FUN_00335d9a  size=12
+
+void FUN_00335d9a(undefined4 param_1,int param_2)
+
+{
+  FUN_00335ce0(param_1,param_2,param_2 + 0x27c);
+  return;
+}
+
+
+// ==== 00335da6  FUN_00335da6  size=12
+
+void FUN_00335da6(undefined4 param_1,int param_2)
+
+{
+  FUN_00335ce0(param_1,param_2,param_2 + 0x20c);
+  return;
+}
+
+
+// ==== 00335db2  FUN_00335db2  size=12
+
+void FUN_00335db2(int param_1)
+
+{
+  FUN_002f8efa(*(undefined4 *)(param_1 + 0x8c));
+  return;
+}
+
+
+// ==== 00335dbe  FUN_00335dbe  size=10
+
+void FUN_00335dbe(int param_1)
+
+{
+  FUN_002f8efa(*(undefined4 *)(param_1 + 0x7c));
+  return;
+}
+
+
+// ==== 00335dc8  FUN_00335dc8  size=68
+
+void FUN_00335dc8(undefined4 *param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  undefined4 local_10;
+  undefined4 local_c;
+  
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  local_c = 0;
+  local_10 = 0x3f000000;
+  iVar1 = FUN_00335e18(param_2,&local_10);
+  if (iVar1 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
+                 "%s:%d: Invariant failure (%s).Unable to compute world space minimum.. Check caller."
+                 ,"arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",0x269);
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  return;
+}
+
+
+// ==== 00335e18  FUN_00335e18  size=300
+
+undefined4 FUN_00335e18(int param_1,float *param_2,float *param_3)
+
+{
+  undefined4 uVar1;
+  float *pfVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float local_24;
+  float local_20;
+  float local_1c;
+  
+  uVar1 = 0;
+  if ((0.0 <= *param_2) && (*param_2 <= 1.0)) {
+    uVar1 = 0;
+    if ((0.0 <= param_2[1]) && (param_2[1] <= 1.0)) {
+      FUN_00332754(&local_24,param_1 + 0x19c,param_2);
+      pfVar2 = (float *)FUN_003cccfc(*(undefined4 *)(param_1 + 0x80));
+      fVar10 = pfVar2[8];
+      fVar11 = pfVar2[4];
+      fVar7 = pfVar2[9];
+      fVar4 = pfVar2[6];
+      fVar8 = pfVar2[5];
+      fVar3 = pfVar2[10];
+      fVar6 = 1.0 / (pfVar2[0xf] +
+                    pfVar2[0xc] * local_24 + pfVar2[0xd] * local_20 + pfVar2[0xe] * local_1c);
+      fVar5 = pfVar2[0xb];
+      fVar9 = pfVar2[7];
+      uVar1 = 1;
+      *param_3 = fVar6 * (pfVar2[3] +
+                         local_24 * *pfVar2 + local_20 * pfVar2[1] + local_1c * pfVar2[2]);
+      param_3[2] = fVar6 * (fVar5 + local_24 * fVar10 + local_20 * fVar7 + local_1c * fVar3);
+      param_3[1] = fVar6 * (fVar9 + local_24 * fVar11 + local_20 * fVar8 + local_1c * fVar4);
+    }
+  }
+  return uVar1;
+}
+
+
+// ==== 00335f44  FUN_00335f44  size=68
+
+void FUN_00335f44(undefined4 *param_1,int param_2)
+
+{
+  int iVar1;
+  undefined4 local_10;
+  undefined4 local_c;
+  
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  local_c = 0;
+  local_10 = 0x3f000000;
+  iVar1 = FUN_00335e18(param_2 + -0x10,&local_10);
+  if (iVar1 == 0) {
+    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
+                 "%s:%d: Invariant failure (%s).Unable to compute world space minimum.. Check caller."
+                 ,"arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",0x269);
+                    /* WARNING: Subroutine does not return */
+    abort();
+  }
+  return;
+}
+
+
+// ==== 00335f94  FUN_00335f94  size=282
+
+void FUN_00335f94(int param_1,int param_2,uint param_3,uint param_4,int param_5)
+
+{
+  int *piVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  bool bVar5;
+  uint in_fpscr;
+  float fVar6;
+  float fVar7;
+  
+  if ((*(byte *)(param_1 + 0x9c) & 1) == 0) {
+    iVar2 = param_1 + 0x9d;
+  }
+  else {
+    iVar2 = *(int *)(param_1 + 0xa4);
+  }
+  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp",
+               "ResetSurface %s %i x %i - shape:%i stereo:%i",iVar2,param_2,param_3,param_4,param_5)
+  ;
+  if (*(int *)(param_1 + 0x134) == 0) {
+    piVar1 = *(int **)(param_1 + 300);
+    if (piVar1 != (int *)0x0) {
+      (**(code **)(*piVar1 + 0x18))(piVar1,param_2,param_3,1);
+    }
+  }
+  else {
+    FUN_004cc00c(*(int *)(param_1 + 0x134),param_2,param_3);
+  }
+  fVar6 = (float)VectorUnsignedToFloat(param_3,(byte)(in_fpscr >> 0x16) & 3);
+  fVar7 = (float)VectorUnsignedToFloat(param_2,(byte)(in_fpscr >> 0x16) & 3);
+  *(int *)(param_1 + 0x158) = param_2;
+  *(uint *)(param_1 + 0x15c) = param_3;
+  fVar6 = *(float *)(param_1 + 0x108) * fVar6;
+  fVar7 = *(float *)(param_1 + 0x104) * fVar7;
+  uVar4 = (uint)(0.0 < fVar6) * (int)fVar6;
+  if (-1 < (int)((uint)(*(float *)(param_1 + 0x108) < 1.0) << 0x1f)) {
+    uVar4 = param_3;
+  }
+  iVar2 = (uint)(0.0 < fVar7) * (int)fVar7;
+  if (-1 < (int)((uint)(*(float *)(param_1 + 0x104) < 1.0) << 0x1f)) {
+    iVar2 = param_2;
+  }
+  if (*(int *)(param_1 + 0xa8) == iVar2) {
+    uVar3 = *(uint *)(param_1 + 0xac);
+    bVar5 = uVar3 == uVar4;
+    if (bVar5) {
+      uVar3 = *(uint *)(param_1 + 0x154);
+    }
+    if ((bVar5 && uVar3 == param_4) && (*(int *)(param_1 + 0x160) == param_5)) goto LAB_00336092;
+  }
+  *(int *)(param_1 + 0xa8) = iVar2;
+  *(uint *)(param_1 + 0xac) = uVar4;
+  *(undefined4 *)(param_1 + 0x48) = 0;
+  *(undefined4 *)(param_1 + 0x4c) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  if (*(uint *)(param_1 + 0x154) != param_4) {
+    uVar4 = param_4 & 0xff;
+    *(uint *)(param_1 + 0x154) = param_4;
+    FUN_003c9d50(*(undefined4 *)(param_1 + 0x90),uVar4);
+    if (param_4 == 0) {
+      uVar4 = 0xff;
+    }
+    FUN_003c9d50(*(undefined4 *)(param_1 + 0x98),uVar4);
+  }
+  *(int *)(param_1 + 0x160) = param_5;
+LAB_00336092:
+  FUN_00335730(param_1);
+  FUN_00335692(param_1);
+  return;
+}
+
+
+// ==== 003360b8  FUN_003360b8  size=70
+
+bool FUN_003360b8(int param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  bool bVar2;
+  longlong lVar3;
+  
+  if (*(int *)(param_1 + 0x134) == 0) {
+    return true;
+  }
+  FUN_004cc02a();
+  lVar3 = FUN_004cc0a0(*(undefined4 *)(param_1 + 0x134));
+  if (param_2 != 0) {
+    *(longlong *)(param_1 + 0x58) = lVar3;
+  }
+  uVar1 = *(undefined4 *)(param_1 + 0x48);
+  bVar2 = lVar3 != *(longlong *)(param_1 + 0x48);
+  if (bVar2) {
+    *(longlong *)(param_1 + 0x48) = lVar3;
+    *(undefined4 *)(param_1 + 0x50) = uVar1;
+    *(undefined4 *)(param_1 + 0x54) = *(undefined4 *)(param_1 + 0x4c);
+  }
+  return bVar2;
+}
+
+
+// ==== 003360fe  FUN_003360fe  size=40
+
+bool FUN_003360fe(int param_1,undefined4 param_2,int param_3,int param_4)
+
+{
+  int iVar1;
+  bool bVar2;
+  
+  iVar1 = *(int *)(param_1 + 0x48);
+  bVar2 = *(int *)(param_1 + 0x4c) != param_4 || iVar1 != param_3;
+  if (bVar2) {
+    *(int *)(param_1 + 0x54) = *(int *)(param_1 + 0x4c);
+    *(int *)(param_1 + 0x48) = param_3;
+    *(int *)(param_1 + 0x4c) = param_4;
+    *(int *)(param_1 + 0x50) = iVar1;
+  }
+  return bVar2;
+}
+
+
+// ==== 00336128  FUN_00336128  size=284
+
+undefined4 FUN_00336128(int param_1,undefined4 param_2,int param_3)
+
+{
+  char cVar1;
+  int iVar2;
+  float fVar3;
+  uint uVar4;
+  bool bVar5;
+  bool bVar6;
+  undefined4 uVar7;
+  undefined4 local_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 local_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  
+  bVar6 = *(char *)(param_1 + 0xb8) != '\0';
+  cVar1 = '\0';
+  if (bVar6) {
+    cVar1 = *(char *)(param_3 + 0xc);
+  }
+  if ((bVar6 && cVar1 != '\0') &&
+     (iVar2 = FUN_003c9a3c(*(undefined4 *)(param_1 + 0x8c)), iVar2 != 0)) {
+    if (*(int *)(param_1 + 0xb4) == 0) {
+      if (*(char *)(param_1 + 0x150) == '\0') {
+        return 0x3f800000;
+      }
+      fVar3 = *(float *)(param_1 + 400);
+    }
+    else {
+      fVar3 = (float)FUN_00325af6();
+    }
+    if (((0.0 < fVar3) && (fVar3 = (float)FUN_001e8f18(param_1 + 0x20), 0.0 < fVar3)) &&
+       (*(int *)(param_1 + 0xa8) != 0)) {
+      bVar6 = *(int *)(param_1 + 0xac) == 0;
+      bVar5 = true;
+      if (!bVar6) {
+        bVar6 = *(float *)(param_1 + 0x104) == 0.0;
+        bVar5 = 0.0 <= *(float *)(param_1 + 0x104);
+      }
+      if (((bVar5 && !bVar6) && (0.0 < *(float *)(param_1 + 0x108))) &&
+         ((uVar4 = FUN_002f8efa(*(undefined4 *)(param_1 + 0x8c)), (uVar4 & 0xfe) != 0xc &&
+          ((iVar2 = FUN_003ca214(*(undefined4 *)(param_1 + 0xd0)), iVar2 != 0 &&
+           (*(char *)(param_1 + 0x129) == '\0')))))) {
+        FUN_003efd30(&local_24,param_2);
+        FUN_003efd40(&local_30,param_2);
+        fVar3 = (float)FUN_003362d0(param_1,local_24,uStack_20,uStack_1c,local_30,uStack_2c,
+                                    uStack_28);
+        uVar7 = 0x3f800000;
+        if (fVar3 <= *(float *)(param_1 + 0xbc)) {
+          uVar7 = 0;
+        }
+        return uVar7;
+      }
+    }
+  }
+  return 0x3f800000;
+}
+
+
+// ==== 00336248  FUN_00336248  size=134
+
+bool FUN_00336248(int param_1)
+
+{
+  int iVar1;
+  float fVar2;
+  bool bVar3;
+  bool bVar4;
+  
+  iVar1 = FUN_003c9a3c(*(undefined4 *)(param_1 + 0x8c));
+  if (iVar1 != 0) {
+    if (*(int *)(param_1 + 0xb4) == 0) {
+      if (*(char *)(param_1 + 0x150) == '\0') {
+        return true;
+      }
+      fVar2 = *(float *)(param_1 + 400);
+    }
+    else {
+      fVar2 = (float)FUN_00325af6();
+    }
+    if (((0.0 < fVar2) && (fVar2 = (float)FUN_001e8f18(param_1 + 0x20), 0.0 < fVar2)) &&
+       (*(int *)(param_1 + 0xa8) != 0)) {
+      bVar4 = *(int *)(param_1 + 0xac) == 0;
+      bVar3 = true;
+      if (!bVar4) {
+        bVar4 = *(float *)(param_1 + 0x104) == 0.0;
+        bVar3 = 0.0 <= *(float *)(param_1 + 0x104);
+      }
+      if (bVar3 && !bVar4) {
+        return *(float *)(param_1 + 0x108) <= 0.0;
+      }
+    }
+  }
+  return true;
+}
+
 
 // ==== 003362d0  FUN_003362d0  size=456
 
@@ -5154,549 +5529,84 @@ int FUN_00376ea0(int param_1,undefined4 param_2,undefined4 param_3,int param_4)
 }
 
 
-// ==== 001a7598  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged  size=68
+// ==== 003340b8  _INIT_189  size=68
 
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTopActivityChanged
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-               undefined4 param_5)
-
-{
-  undefined8 *puVar1;
-  undefined4 uVar2;
-  undefined8 local_20;
-  undefined4 local_18;
-  
-  puVar1 = (undefined8 *)__wrap__Znwj(0xc);
-  *(undefined4 *)puVar1 = 0;
-  *(undefined4 *)((int)puVar1 + 4) = 0;
-  *(undefined4 *)(puVar1 + 1) = 0;
-  FUN_001a747c(&local_20,param_1,param_5);
-  *(undefined4 *)(puVar1 + 1) = local_18;
-  *puVar1 = local_20;
-  uVar2 = (**(code **)*param_3)(param_3);
-  FUN_004fd854(uVar2,"topActivityChanged %p",puVar1);
-  return;
-}
-
-
-// ==== 001a75e0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy  size=82
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnDestroy
-               (undefined4 param_1,undefined4 param_2,int param_3)
-
-{
-  FUN_004fdb38("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
-               "---------- OnDestroy ----------");
-  if (DAT_006872d4 != param_3) {
-    FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
-                 "%s:%d: Invariant failure (%s). Check caller.",
-                 "arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x51,
-                 "reinterpret_cast<ShellMain*>(appPtr) == shellEnvOverlayServiceInstance.get()");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  DAT_006872d4 = 0;
-  if (param_3 == 0) {
-    return;
-  }
-  FUN_001a81e0(param_3);
-  __wrap__ZdlPv();
-  return;
-}
-
-
-// ==== 001a764c  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause  size=22
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnPause
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3)
-
-{
-  undefined4 uVar1;
-  
-  uVar1 = (**(code **)*param_3)(param_3);
-  FUN_004fd84c(uVar1,"pause ");
-  return;
-}
-
-
-// ==== 001a7668  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume  size=22
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeOnResume
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3)
-
-{
-  undefined4 uVar1;
-  
-  uVar1 = (**(code **)*param_3)(param_3);
-  FUN_004fd84c(uVar1,"resume ");
-  return;
-}
-
-
-// ==== 001a7684  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent  size=90
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeNewIntent
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6)
-
-{
-  undefined4 *puVar1;
-  int iVar2;
-  undefined4 uVar3;
-  
-  puVar1 = (undefined4 *)__wrap__Znwj(0xc);
-  *puVar1 = 0;
-  puVar1[1] = 0;
-  puVar1[2] = 0;
-  iVar2 = FUN_001a7398(param_1,param_6,puVar1);
-  if (iVar2 != 0) {
-    uVar3 = (**(code **)*param_3)(param_3);
-    FUN_004fd854(uVar3,"intent %p %d",puVar1,param_5);
-    return;
-  }
-  FUN_004fdb80("arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",
-               "%s:%d: Invariant failure (%s).The intent strings should have been filtered before calling the native method.. Check caller."
-               ,"arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp",0x6f,
-               "converted");
-                    /* WARNING: Subroutine does not return */
-  abort();
-}
-
-
-// ==== 001a76f0  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent  size=76
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeKeyEvent
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,uint param_7,undefined4 param_8,
-               undefined4 param_9,undefined4 param_10)
-
-{
-  undefined4 uVar1;
-  
-  uVar1 = (**(code **)*param_3)(param_3);
-  FUN_004fd8c8(uVar1,0xc,"key %i %i %i %i %i %i",param_5,param_6,
-               ((param_7 >> 0xb & 2) + (param_7 & 1) | (param_7 & 2) << 1) + (param_7 >> 0x11 & 8),
-               param_8,param_9,param_10);
-  return;
-}
-
-
-// ==== 001a7740  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis  size=74
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeJoypadAxis
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-               float param_5,float param_6,float param_7,float param_8)
-
-{
-  undefined4 uVar1;
-  undefined4 extraout_r3;
-  
-  uVar1 = (**(code **)*param_3)(param_3);
-  FUN_004fd8c8(uVar1,0xc,"joy %f %f %f %f",extraout_r3,(double)param_5,(double)param_6,
-               (double)param_7,(double)param_8);
-  return;
-}
-
-
-// ==== 001a7790  Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch  size=128
-
-void Java_com_oculus_vrshell_ShellEnvOverlayService_nativeTouch
-               (undefined4 param_1,undefined4 param_2,undefined4 *param_3,undefined4 param_4,
-               undefined4 param_5,float param_6,float param_7,undefined4 param_8,undefined4 param_9,
-               undefined4 param_10,undefined4 param_11)
-
-{
-  undefined8 *puVar1;
-  undefined4 uVar2;
-  undefined8 local_20;
-  undefined4 local_18;
-  
-  puVar1 = (undefined8 *)__wrap__Znwj(0xc);
-  *(undefined4 *)puVar1 = 0;
-  *(undefined4 *)((int)puVar1 + 4) = 0;
-  *(undefined4 *)(puVar1 + 1) = 0;
-  FUN_001a747c(&local_20,param_1,param_11);
-  *(undefined4 *)(puVar1 + 1) = local_18;
-  *puVar1 = local_20;
-  uVar2 = (**(code **)*param_3)(param_3);
-  FUN_004fd8c8(uVar2,0xc,"touch %i %f %f %i %f %f %p %i",param_5,(double)param_6,(double)param_7,
-               param_8);
-  return;
-}
-
-
-// ==== 0026c77c  FUN_0026c77c  size=30
-
-void FUN_0026c77c(int *param_1)
-
-{
-  (**(code **)(*param_1 + 0x1cc))();
-  return;
-}
-
-
-// ==== 0026c79a  FUN_0026c79a  size=98
-
-void FUN_0026c79a(undefined4 param_1,byte *param_2)
-
-{
-  int *piVar1;
-  byte *pbVar2;
-  int iVar3;
-  
-  pbVar2 = *(byte **)(param_2 + 0xc);
-  param_2[0xc] = 0;
-  param_2[0xd] = 0;
-  param_2[0xe] = 0;
-  param_2[0xf] = 0;
-  if (pbVar2 != (byte *)0x0) {
-    piVar1 = (int *)*(int *)(pbVar2 + 0x14);
-    while (piVar1 != (int *)0x0) {
-      iVar3 = *piVar1;
-      if ((*(byte *)(piVar1 + 2) & 1) != 0) {
-        __wrap__ZdlPv(piVar1[4]);
-      }
-      __wrap__ZdlPv(piVar1);
-      piVar1 = (int *)iVar3;
-    }
-    iVar3 = *(int *)(pbVar2 + 0xc);
-    pbVar2[0xc] = 0;
-    pbVar2[0xd] = 0;
-    pbVar2[0xe] = 0;
-    pbVar2[0xf] = 0;
-    if (iVar3 != 0) {
-      __wrap__ZdlPv();
-    }
-    if ((*pbVar2 & 1) != 0) {
-      __wrap__ZdlPv(*(undefined4 *)(pbVar2 + 8));
-    }
-    __wrap__ZdlPv(pbVar2);
-  }
-  if ((*param_2 & 1) != 0) {
-    __wrap__ZdlPv(*(undefined4 *)(param_2 + 8));
-    return;
-  }
-  return;
-}
-
-
-// ==== 0026c7fc  FUN_0026c7fc  size=734
-
-void FUN_0026c7fc(uint *param_1,int *param_2,byte *param_3,int param_4)
-
-{
-  byte bVar1;
-  size_t __n;
-  uint *puVar2;
-  int *piVar3;
-  int iVar4;
-  float extraout_r0;
-  int *piVar5;
-  size_t sVar6;
-  uint uVar7;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
-  uint extraout_r1_02;
-  int iVar8;
-  uint uVar9;
-  uint uVar10;
-  uint *unaff_r6;
-  byte *pbVar11;
-  byte *__s2;
-  int *piVar12;
-  bool bVar13;
-  uint in_fpscr;
-  float fVar14;
-  float fVar15;
-  float fVar16;
-  uint local_2c;
-  
-  uVar10 = *(uint *)(param_3 + 4);
-  pbVar11 = *(byte **)(param_3 + 8);
-  uVar7 = uVar10;
-  __n = uVar10;
-  __s2 = pbVar11;
-  if ((*param_3 & 1) == 0) {
-    uVar10 = (uint)(*param_3 >> 1);
-    pbVar11 = param_3 + 1;
-    uVar7 = uVar10;
-    __n = uVar10;
-    __s2 = pbVar11;
-  }
-  for (; 3 < uVar10; uVar10 = uVar10 - 4) {
-    unaff_r6 = (uint *)((*(int *)pbVar11 * 0x5bd1e995 ^ (uint)(*(int *)pbVar11 * 0x5bd1e995) >> 0x18
-                        ) * 0x5bd1e995);
-    pbVar11 = pbVar11 + 4;
-    uVar7 = uVar7 * 0x5bd1e995 ^ (uint)unaff_r6;
-  }
-  if (uVar10 == 1) {
-LAB_0026c864:
-    uVar7 = (uVar7 ^ *pbVar11) * 0x5bd1e995;
-  }
-  else {
-    if (uVar10 == 2) {
-LAB_0026c85e:
-      uVar7 = uVar7 ^ (uint)pbVar11[1] << 8;
-      goto LAB_0026c864;
-    }
-    if (uVar10 == 3) {
-      uVar7 = uVar7 ^ (uint)pbVar11[2] << 0x10;
-      goto LAB_0026c85e;
-    }
-  }
-  uVar9 = param_2[1];
-  uVar10 = (uVar7 ^ uVar7 >> 0xd) * 0x5bd1e995;
-  uVar10 = uVar10 ^ uVar10 >> 0xf;
-  if (uVar9 != 0) {
-    uVar7 = uVar9 - (uVar9 >> 1 & 0x55555555);
-    uVar7 = (uVar7 & 0x33333333) + (uVar7 >> 2 & 0x33333333);
-    uVar7 = (uVar7 + (uVar7 >> 4) & 0xf0f0f0f) * 0x1010101 >> 0x18;
-    if (uVar7 < 2) {
-      local_2c = uVar10 & uVar9 - 1;
-    }
-    else {
-      local_2c = uVar10;
-      if (uVar9 <= uVar10) {
-        FUN_0057a3fc(uVar10,uVar9);
-        local_2c = extraout_r1;
-      }
-    }
-    puVar2 = *(uint **)(*param_2 + local_2c * 4);
-    if (puVar2 != (uint *)0x0) {
-      unaff_r6 = (uint *)*puVar2;
-    }
-    if (puVar2 != (uint *)0x0 && unaff_r6 != (uint *)0x0) {
-      if (uVar7 < 2) {
-        do {
-          uVar7 = unaff_r6[1];
-          bVar13 = uVar7 != uVar10;
-          if (bVar13) {
-            uVar7 = uVar7 & uVar9 - 1;
-          }
-          if (bVar13 && uVar7 != local_2c) break;
-          bVar1 = (byte)unaff_r6[2];
-          sVar6 = unaff_r6[3];
-          if ((bVar1 & 1) == 0) {
-            sVar6 = (size_t)(bVar1 >> 1);
-          }
-          if (sVar6 == __n) {
-            if ((bVar1 & 1) == 0) {
-              if (__n == 0) {
-LAB_0026caa0:
-                *(undefined1 *)(param_1 + 1) = 0;
-                *param_1 = (uint)unaff_r6;
-                return;
-              }
-              uVar7 = 0;
-              while (*(byte *)((int)unaff_r6 + uVar7 + 9) == __s2[uVar7]) {
-                uVar7 = uVar7 + 1;
-                if (bVar1 >> 1 == uVar7) goto LAB_0026caa0;
-              }
-            }
-            else if ((__n == 0) || (iVar4 = memcmp((void *)unaff_r6[4],__s2,__n), iVar4 == 0))
-            goto LAB_0026caa0;
-          }
-          unaff_r6 = (uint *)*unaff_r6;
-        } while (unaff_r6 != (uint *)0x0);
-      }
-      else {
-        do {
-          uVar7 = unaff_r6[1];
-          if (uVar7 != uVar10) {
-            if (uVar9 <= uVar7) {
-              FUN_0057a3fc(uVar7,uVar9);
-              uVar7 = extraout_r1_01;
-            }
-            if (uVar7 != local_2c) break;
-          }
-          bVar1 = (byte)unaff_r6[2];
-          sVar6 = unaff_r6[3];
-          if ((bVar1 & 1) == 0) {
-            sVar6 = (size_t)(bVar1 >> 1);
-          }
-          if (sVar6 == __n) {
-            if ((bVar1 & 1) == 0) {
-              if (__n == 0) goto LAB_0026caa0;
-              uVar7 = 0;
-              while (*(byte *)((int)unaff_r6 + uVar7 + 9) == __s2[uVar7]) {
-                uVar7 = uVar7 + 1;
-                if (bVar1 >> 1 == uVar7) goto LAB_0026caa0;
-              }
-            }
-            else if ((__n == 0) || (iVar4 = memcmp((void *)unaff_r6[4],__s2,__n), iVar4 == 0))
-            goto LAB_0026caa0;
-          }
-          unaff_r6 = (uint *)*unaff_r6;
-        } while (unaff_r6 != (uint *)0x0);
-      }
-    }
-  }
-  piVar3 = (int *)__wrap__Znwj(0x18);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string *)(piVar3 + 2));
-  iVar4 = *(int *)(param_4 + 0xc);
-  *(undefined4 *)(param_4 + 0xc) = 0;
-  piVar12 = param_2 + 2;
-  iVar8 = param_2[3];
-  piVar3[5] = iVar4;
-  fVar14 = (float)param_2[4];
-  *piVar3 = 0;
-  piVar3[1] = uVar10;
-  fVar15 = (float)VectorUnsignedToFloat(iVar8 + 1,(byte)(in_fpscr >> 0x16) & 3);
-  if ((uVar9 == 0) ||
-     (fVar16 = (float)VectorUnsignedToFloat(uVar9,(byte)(in_fpscr >> 0x16) & 3),
-     (int)((uint)(fVar14 * fVar16 < fVar15) << 0x1f) < 0)) {
-    if (uVar9 < 3) {
-      uVar7 = 1;
-    }
-    else {
-      uVar7 = (uint)((uVar9 & uVar9 - 1) != 0);
-    }
-    ceilf(fVar15 / fVar14);
-    uVar7 = uVar7 | uVar9 << 1;
-    uVar9 = (uint)(0.0 < extraout_r0) * (int)extraout_r0;
-    if (uVar7 < uVar9) {
-      uVar7 = uVar9;
-    }
-    FUN_00195820(param_2,uVar7);
-    uVar9 = param_2[1];
-    if ((uVar9 & uVar9 - 1) == 0) {
-      local_2c = uVar10 & uVar9 - 1;
-    }
-    else {
-      local_2c = uVar10;
-      if (uVar9 <= uVar10) {
-        FUN_0057a3fc(uVar10,uVar9);
-        local_2c = extraout_r1_00;
-      }
-    }
-  }
-  iVar4 = *param_2;
-  piVar5 = *(int **)(iVar4 + local_2c * 4);
-  if (piVar5 == (int *)0x0) {
-    *piVar3 = *piVar12;
-    *piVar12 = (int)piVar3;
-    *(int **)(iVar4 + local_2c * 4) = piVar12;
-    if (*piVar3 == 0) goto LAB_0026cac4;
-    uVar10 = *(uint *)(*piVar3 + 4);
-    if ((uVar9 & uVar9 - 1) == 0) {
-      uVar10 = uVar10 & uVar9 - 1;
-    }
-    else if (uVar9 <= uVar10) {
-      FUN_0057a3fc(uVar10,uVar9);
-      uVar10 = extraout_r1_02;
-    }
-    piVar5 = (int *)(*param_2 + uVar10 * 4);
-  }
-  else {
-    *piVar3 = *piVar5;
-  }
-  *piVar5 = (int)piVar3;
-LAB_0026cac4:
-  param_2[3] = param_2[3] + 1;
-  *(undefined1 *)(param_1 + 1) = 1;
-  *param_1 = (uint)piVar3;
-  return;
-}
-
-
-// ==== 0026caf4  HostPlatformPackages  size=386
-
-/* HostPlatformPackages::HostPlatformPackages(AppJava_ const*, _jobject* const&) */
-
-HostPlatformPackages * __thiscall
-HostPlatformPackages::HostPlatformPackages
-          (HostPlatformPackages *this,AppJava_ *param_1,_jobject **param_2)
+void _INIT_189(void)
 
 {
   int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  int *local_28;
-  undefined4 uStack_24;
-  undefined4 local_20;
-  int local_1c;
   
-  *(AppJava_ **)this = param_1;
-  *(_jobject ***)(this + 4) = param_2;
-  piVar6 = *(int **)(param_1 + 4);
-  uStack_24 = FUN_0026c57c(piVar6,*param_2);
-  local_28 = piVar6;
-  local_20 = (**(code **)(*piVar6 + 0x7c))(piVar6);
-  iVar1 = (**(code **)(*piVar6 + 0x84))
-                    (piVar6,local_20,"loadClass","(Ljava/lang/String;)Ljava/lang/Class;");
-  iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
-  if (iVar2 != 0) {
-    (**(code **)(*piVar6 + 0x40))(piVar6);
-    (**(code **)(*piVar6 + 0x44))(piVar6);
-                    /* WARNING: Subroutine does not return */
-    FUN_0026c658(piVar6,iVar2);
+  DataMemoryBarrier(0x1b);
+  if ((DAT_006cdb60 & 1) != 0) {
+    return;
   }
+  iVar1 = __wrap___cxa_guard_acquire(&DAT_006cdb60);
   if (iVar1 == 0) {
-    FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
-                 "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
+    return;
   }
-  local_1c = iVar1;
-  uVar3 = FUN_00269030(&local_28,"com/oculus/vrshell/HostPlatformPackages");
-  iVar1 = (**(code **)(*piVar6 + 0x84))
-                    (piVar6,uVar3,"<init>","(Lcom/oculus/vrshell/ShellApplication;)V");
-  iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
-  if (iVar2 == 0) {
-    if (iVar1 == 0) {
-      FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s",
-                   "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
-    }
-    uVar4 = FUN_0026cd08(piVar6,uVar3,iVar1,**(undefined4 **)(this + 4));
-    uVar5 = (**(code **)(*piVar6 + 0x54))(piVar6,uVar4);
-    *(undefined4 *)(this + 8) = uVar5;
-    (**(code **)(*piVar6 + 0x5c))(piVar6,uVar4);
-    iVar1 = (**(code **)(*piVar6 + 0x84))
-                      (piVar6,uVar3,"getPackageInfoJson","(Ljava/lang/String;)Ljava/lang/String;");
-    iVar2 = (**(code **)(*piVar6 + 0x3c))(piVar6);
-    if (iVar2 == 0) {
-      if (iVar1 == 0) {
-        FUN_004fdb80("arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h","Check failed at %s:%d: %s"
-                     ,"arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h",0x1e3,"methodId");
-      }
-      *(int *)(this + 0xc) = iVar1;
-      (**(code **)(*piVar6 + 0x5c))(piVar6,uVar3);
-      (**(code **)(*local_28 + 0x5c))(local_28,uStack_24);
-      (**(code **)(*local_28 + 0x5c))(local_28,local_20);
-      return this;
-    }
-    (**(code **)(*piVar6 + 0x40))(piVar6);
-    (**(code **)(*piVar6 + 0x44))(piVar6);
-                    /* WARNING: Subroutine does not return */
-    FUN_0026c658(piVar6,iVar2);
-  }
-  (**(code **)(*piVar6 + 0x40))(piVar6);
-  (**(code **)(*piVar6 + 0x44))(piVar6);
-                    /* WARNING: Subroutine does not return */
-  FUN_0026c658(piVar6,iVar2);
-}
-
-
-// ==== 0026cd08  FUN_0026cd08  size=30
-
-void FUN_0026cd08(int *param_1)
-
-{
-  (**(code **)(*param_1 + 0x74))();
+  DAT_006cdb5c = DAT_00594af4;
+  __wrap___cxa_guard_release(&DAT_006cdb60);
   return;
 }
 
 
-// ==== 0026cd26  FUN_0026cd26  size=20
+// ==== 00334158  _INIT_190  size=228
 
-int * FUN_0026cd26(int *param_1)
+void _INIT_190(void)
 
 {
-  (**(code **)(**(int **)(*param_1 + 4) + 0x58))(*(int **)(*param_1 + 4),param_1[2]);
-  return param_1;
+  FUN_00365310(&DAT_006cdb64,0,
+               "\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexCoord.x, 1.0 - TexCoord.y); // need to flip Y\n}\n"
+               ,
+               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
+               ,
+               "\nuniform samplerExternalOES Texture0;\nvarying highp vec2 oTexCoord;\nvoid main()\n{\n  gl_FragColor = texture2D( Texture0, oTexCoord );\n}\n"
+               ,0,0,300,1,1,0);
+  __cxa_atexit(0x19220f,&DAT_006cdb64);
+  FUN_00365310(&DAT_006cdcac,0,
+               "\nuniform highp mat4 TexMatrix;\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexMatrix * vec4(vec2(TexCoord.x, 1.0 - TexCoord.y), 1.0, 0.0)); // need to flip Y\n}\n"
+               ,
+               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
+               ,
+               "\nuniform lowp vec4 ColorFactor;\nuniform samplerExternalOES Texture0;\nvarying highp vec2 oTexCoord;\nvoid main()\n{\n  gl_FragColor = ColorFactor * texture2D( Texture0, oTexCoord );\n}\n"
+               ,0,0,300,1,1,0);
+  __cxa_atexit(0x19220f,&DAT_006cdcac,&DAT_00594938);
+  FUN_00365310(&DAT_006cddf4,0,
+               "\nuniform highp mat4 TexMatrix;\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvarying  highp vec2 overlayTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexMatrix * vec4(vec2(TexCoord.x, 1.0 - TexCoord.y), 1.0, 0.0)); // need to flip Y\n   overlayTexCoord = vec2(TexCoord.x, 1.0 - TexCoord.y); // need to flip Y\n}\n"
+               ,
+               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
+               ,
+               "\nuniform samplerExternalOES Texture0;\nuniform samplerExternalOES Texture1;\nuniform lowp vec4 ColorFactor;\nvarying highp vec2 oTexCoord;\nvarying  highp vec2 overlayTexCoord;\nvoid main()\n{\n  lowp vec4 overlayColor = texture2D(Texture1, overlayTexCoord);\n  float overlayAlpha = overlayColor.w;\n  lowp vec4 mediaColor = texture2D(Texture0, oTexCoord);\n  lowp vec4 overlayBlendColor = (overlayAlpha * overlayColor) + ((1.0 - overlayAlpha) * mediaColor);\n  gl_FragColor = ColorFactor * overlayBlendColor;\n}\n"
+               ,0,0,300,1,1,0);
+  __cxa_atexit(0x19220f,&DAT_006cddf4,&DAT_00594938);
+  FUN_00365310(&DAT_006cdf3c,0,
+               "\nattribute vec4 Position;\nvoid main()\n{\n   gl_Position = Position;\n}\n",0,
+               "\nuniform lowp vec4 UniformColor;\nvoid main()\n{\n  gl_FragColor = UniformColor;\n}\n"
+               ,0,0,300,1,1,0);
+  __cxa_atexit(0x19220f,&DAT_006cdf3c,&DAT_00594938);
+  return;
+}
+
+
+// ==== 003735a4  _INIT_196  size=26
+
+void _INIT_196(void)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = SUB128(SUB1612((undefined1  [16])0x0,4),4);
+  auVar1._0_8_ = 0x3f8000003f800000;
+  auVar1 = auVar1 << 0x40 | auVar1;
+  DAT_006cf730._0_4_ = *(undefined4 *)auVar1;
+  DAT_006cf730._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x4);
+  DAT_006cf738._0_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x8);
+  DAT_006cf738._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0xc);
+  DAT_006cf720._0_4_ = *(undefined4 *)auVar1;
+  DAT_006cf720._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x4);
+  DAT_006cf728._0_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0x8);
+  DAT_006cf728._4_4_ = *(undefined4 *)(auVar1 + (undefined1  [16])0xc);
+  return;
 }
 
 
@@ -6855,65 +6765,6 @@ undefined4 FUN_00333fcc(float param_1,int param_2)
   DAT_00594ac4 = 0.5;
   DAT_00594ac0 = DAT_006cdb5c;
   return 1;
-}
-
-
-// ==== 003340b8  _INIT_189  size=68
-
-void _INIT_189(void)
-
-{
-  int iVar1;
-  
-  DataMemoryBarrier(0x1b);
-  if ((DAT_006cdb60 & 1) != 0) {
-    return;
-  }
-  iVar1 = __wrap___cxa_guard_acquire(&DAT_006cdb60);
-  if (iVar1 == 0) {
-    return;
-  }
-  DAT_006cdb5c = DAT_00594af4;
-  __wrap___cxa_guard_release(&DAT_006cdb60);
-  return;
-}
-
-
-// ==== 00334158  _INIT_190  size=228
-
-void _INIT_190(void)
-
-{
-  FUN_00365310(&DAT_006cdb64,0,
-               "\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexCoord.x, 1.0 - TexCoord.y); // need to flip Y\n}\n"
-               ,
-               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
-               ,
-               "\nuniform samplerExternalOES Texture0;\nvarying highp vec2 oTexCoord;\nvoid main()\n{\n  gl_FragColor = texture2D( Texture0, oTexCoord );\n}\n"
-               ,0,0,300,1,1,0);
-  __cxa_atexit(0x19220f,&DAT_006cdb64);
-  FUN_00365310(&DAT_006cdcac,0,
-               "\nuniform highp mat4 TexMatrix;\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexMatrix * vec4(vec2(TexCoord.x, 1.0 - TexCoord.y), 1.0, 0.0)); // need to flip Y\n}\n"
-               ,
-               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
-               ,
-               "\nuniform lowp vec4 ColorFactor;\nuniform samplerExternalOES Texture0;\nvarying highp vec2 oTexCoord;\nvoid main()\n{\n  gl_FragColor = ColorFactor * texture2D( Texture0, oTexCoord );\n}\n"
-               ,0,0,300,1,1,0);
-  __cxa_atexit(0x19220f,&DAT_006cdcac,&DAT_00594938);
-  FUN_00365310(&DAT_006cddf4,0,
-               "\nuniform highp mat4 TexMatrix;\nattribute vec4 Position;\nattribute vec2 TexCoord;\nvarying  highp vec2 oTexCoord;\nvarying  highp vec2 overlayTexCoord;\nvoid main()\n{\n   gl_Position = Position;\n   oTexCoord = vec2(TexMatrix * vec4(vec2(TexCoord.x, 1.0 - TexCoord.y), 1.0, 0.0)); // need to flip Y\n   overlayTexCoord = vec2(TexCoord.x, 1.0 - TexCoord.y); // need to flip Y\n}\n"
-               ,
-               "\n#extension GL_OES_EGL_image_external : enable\n#extension GL_OES_EGL_image_external_essl3 : enable\n"
-               ,
-               "\nuniform samplerExternalOES Texture0;\nuniform samplerExternalOES Texture1;\nuniform lowp vec4 ColorFactor;\nvarying highp vec2 oTexCoord;\nvarying  highp vec2 overlayTexCoord;\nvoid main()\n{\n  lowp vec4 overlayColor = texture2D(Texture1, overlayTexCoord);\n  float overlayAlpha = overlayColor.w;\n  lowp vec4 mediaColor = texture2D(Texture0, oTexCoord);\n  lowp vec4 overlayBlendColor = (overlayAlpha * overlayColor) + ((1.0 - overlayAlpha) * mediaColor);\n  gl_FragColor = ColorFactor * overlayBlendColor;\n}\n"
-               ,0,0,300,1,1,0);
-  __cxa_atexit(0x19220f,&DAT_006cddf4,&DAT_00594938);
-  FUN_00365310(&DAT_006cdf3c,0,
-               "\nattribute vec4 Position;\nvoid main()\n{\n   gl_Position = Position;\n}\n",0,
-               "\nuniform lowp vec4 UniformColor;\nvoid main()\n{\n  gl_FragColor = UniformColor;\n}\n"
-               ,0,0,300,1,1,0);
-  __cxa_atexit(0x19220f,&DAT_006cdf3c,&DAT_00594938);
-  return;
 }
 
 

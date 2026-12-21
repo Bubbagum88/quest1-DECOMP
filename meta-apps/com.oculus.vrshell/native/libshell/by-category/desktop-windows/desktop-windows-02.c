@@ -15,6 +15,7 @@
 //   0033b6dc  WidgetHost__FUN_0033b6dc  [neighbor]
 //   0033b704  WidgetHost__FUN_0033b704  [neighbor]
 //   0033b740  WidgetHost__FUN_0033b740  [source]
+//   0033af64  _INIT_192  [symbol]
 //   002f5f50  FUN_002f5f50  [none]
 //   0030af70  FUN_0030af70  [none]
 //   0030b0e4  FUN_0030b0e4  [none]
@@ -35,7 +36,6 @@
 //   0031502c  FUN_0031502c  [none]
 //   0031503e  FUN_0031503e  [none]
 //   00315072  FUN_00315072  [none]
-//   0033af64  _INIT_192  [symbol]
 //   0033b0a0  FUN_0033b0a0  [none]
 //   0033b0b0  FUN_0033b0b0  [none]
 //   0033b46c  FUN_0033b46c  [none]
@@ -1017,6 +1017,72 @@ void FUN_0033b740(byte *param_1,undefined4 param_2,undefined4 param_3,undefined4
 }
 
 
+// ==== 0033af64  _INIT_192  size=250
+
+void _INIT_192(void)
+
+{
+  byte local_30 [9];
+  undefined2 uStack_27;
+  undefined1 uStack_25;
+  undefined4 local_24;
+  uint local_20;
+  undefined1 local_1c;
+  undefined1 uStack_1b;
+  undefined2 uStack_1a;
+  char *local_18;
+  undefined4 local_14;
+  
+  local_24 = 0;
+  local_30[1] = 0x69;
+  local_30[2] = 0x6d;
+  local_30[3] = 0x6d;
+  local_30[4] = 0x65;
+  local_30[5] = 0x72;
+  local_30[6] = 0x73;
+  local_30[7] = 0x69;
+  local_30[8] = 0x76;
+  local_30[0] = 0x12;
+  uStack_27 = 0x65;
+  local_18 = (char *)__wrap__Znwj(0x10);
+  builtin_strncpy(local_18,"rectilinear",0xc);
+  local_1c = 0xb;
+  uStack_1b = 0;
+  uStack_1a = 0;
+  local_20 = 0x11;
+  local_14 = 1;
+  FUN_00192a1c(&DAT_006ce094,local_30,2);
+  if ((local_20 & 1) != 0) {
+    __wrap__ZdlPv(local_18);
+  }
+  if ((local_30[0] & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_25,CONCAT21(uStack_27,local_30[8])));
+  }
+  __cxa_atexit(0x192a87,&DAT_006ce094,&DAT_00594938);
+  local_30[1] = 0x73;
+  local_30[2] = 0x74;
+  local_30[3] = 0x61;
+  local_30[4] = 0x72;
+  local_30[0] = 10;
+  local_14 = 1;
+  local_1c = 0x70;
+  uStack_1b = 0;
+  local_24 = 0;
+  local_20 = 0x6f747308;
+  local_30[5] = 0x74;
+  local_30[6] = 0;
+  FUN_00192a1c(&DAT_006ce0a8,local_30,2);
+  if ((local_20 & 1) != 0) {
+    __wrap__ZdlPv(local_18);
+  }
+  if ((local_30[0] & 1) != 0) {
+    __wrap__ZdlPv(CONCAT13(uStack_25,CONCAT21(uStack_27,local_30[8])));
+  }
+  __cxa_atexit(0x192a87,&DAT_006ce0a8,&DAT_00594938);
+  return;
+}
+
+
 // ==== 002f5f50  FUN_002f5f50  size=56
 
 void FUN_002f5f50(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -1717,72 +1783,6 @@ int FUN_00315072(int param_1)
     __wrap__ZdlPv();
   }
   return param_1;
-}
-
-
-// ==== 0033af64  _INIT_192  size=250
-
-void _INIT_192(void)
-
-{
-  byte local_30 [9];
-  undefined2 uStack_27;
-  undefined1 uStack_25;
-  undefined4 local_24;
-  uint local_20;
-  undefined1 local_1c;
-  undefined1 uStack_1b;
-  undefined2 uStack_1a;
-  char *local_18;
-  undefined4 local_14;
-  
-  local_24 = 0;
-  local_30[1] = 0x69;
-  local_30[2] = 0x6d;
-  local_30[3] = 0x6d;
-  local_30[4] = 0x65;
-  local_30[5] = 0x72;
-  local_30[6] = 0x73;
-  local_30[7] = 0x69;
-  local_30[8] = 0x76;
-  local_30[0] = 0x12;
-  uStack_27 = 0x65;
-  local_18 = (char *)__wrap__Znwj(0x10);
-  builtin_strncpy(local_18,"rectilinear",0xc);
-  local_1c = 0xb;
-  uStack_1b = 0;
-  uStack_1a = 0;
-  local_20 = 0x11;
-  local_14 = 1;
-  FUN_00192a1c(&DAT_006ce094,local_30,2);
-  if ((local_20 & 1) != 0) {
-    __wrap__ZdlPv(local_18);
-  }
-  if ((local_30[0] & 1) != 0) {
-    __wrap__ZdlPv(CONCAT13(uStack_25,CONCAT21(uStack_27,local_30[8])));
-  }
-  __cxa_atexit(0x192a87,&DAT_006ce094,&DAT_00594938);
-  local_30[1] = 0x73;
-  local_30[2] = 0x74;
-  local_30[3] = 0x61;
-  local_30[4] = 0x72;
-  local_30[0] = 10;
-  local_14 = 1;
-  local_1c = 0x70;
-  uStack_1b = 0;
-  local_24 = 0;
-  local_20 = 0x6f747308;
-  local_30[5] = 0x74;
-  local_30[6] = 0;
-  FUN_00192a1c(&DAT_006ce0a8,local_30,2);
-  if ((local_20 & 1) != 0) {
-    __wrap__ZdlPv(local_18);
-  }
-  if ((local_30[0] & 1) != 0) {
-    __wrap__ZdlPv(CONCAT13(uStack_25,CONCAT21(uStack_27,local_30[8])));
-  }
-  __cxa_atexit(0x192a87,&DAT_006ce0a8,&DAT_00594938);
-  return;
 }
 
 
