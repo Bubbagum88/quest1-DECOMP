@@ -31,6 +31,25 @@ for p in sorted(glob.glob('research/meta-os/guardian-rewrite/checklist-*.md')):
         n = name_for(m.group(2))
         if n and m.group(1) not in out:
             out[m.group(1)] = (n, 'checklist', '%s#%s' % (os.path.basename(p), c[1]))
+# bare rows: rule-named glue, then the hand-read names (research/meta-os/guardian-rewrite/hand-names.tsv)
+hand = {}
+hp = 'research/meta-os/guardian-rewrite/hand-names.tsv'
+if os.path.exists(hp):
+    for l in list(open(hp))[1:]:
+        a, n = l.rstrip('\n').split('\t')
+        hand.setdefault(a, n)
+for p in sorted(glob.glob('research/meta-os/guardian-rewrite/checklist-*.md')):
+    for l in open(p, errors='replace'):
+        c = [x.strip() for x in l.split('|')]
+        if len(c) < 5 or not c[1].isdigit(): continue
+        m = re.match(r'^FUN_([0-9a-f]{8})(\s*\(.*\))?$', c[2])
+        if not m or m.group(1) in out: continue
+        a, desc = m.group(1), c[4]
+        ev = '%s#%s' % (os.path.basename(p), c[1])
+        lam = re.match(r'^Type check for lambda \$_(\d+)', desc)
+        if a in hand: out[a] = (hand[a], 'checklist', ev)
+        elif lam: out[a] = ('Glue::StdFunctionTarget_Lambda%s' % lam.group(1), 'checklist', ev)
+        elif desc.startswith('std::function target()'): out[a] = ('Glue::StdFunctionTarget', 'checklist', ev)
 d = 'meta-apps/com.oculus.guardian/native/libguardian'
 with open(os.path.join(d, 'curated-names.tsv'), 'w') as f:
     f.write('address\tname\tbasis\tevidence\n')
