@@ -15,10 +15,18 @@ Basis, strongest first:
   source  the function references exactly one source path; the suggestion is
           <SourceStem>__FUN_<addr>, so it sorts and greps by file.
   none    nothing to go on; the suggestion is the Ghidra name.
+  neighbor  no strings of its own, but the nearest functions before and after it
+          (by address, headers ignored) both name the same .cpp file. Linkers
+          lay out a file's functions together; checked leave-one-out on
+          libshell, this agrees with the known file 99% of the time.
+  (A call-graph basis, "every caller is in one file", was tried and dropped:
+  checked leave-one-out on libshell it was right only 143 of 302 times.)
 Exported symbols (names not starting FUN_) are kept as they are.
 Suggestions are inferred from strings, never read from Meta symbols.
 """
 import re, sys, os, collections
+
+HDR = ('.h', '.hpp')
 
 SRC = re.compile(r'"([\w/.+-]+\.(?:cpp|cc|c|h|hpp|mm))"')
 TAG = re.compile(r'"([A-Za-z_]\w*::~?[A-Za-z_]\w*)[^"]*"')
@@ -28,26 +36,42 @@ def sanitize(s):
 
 def process(d):
     rows = [l.rstrip('\n').split('\t') for l in open(os.path.join(d, 'functions-index.tsv'))][1:]
-    out, groups = [], collections.defaultdict(list)
-    counts = collections.Counter()
-    for r in rows:
-        r += [''] * (5 - len(r))
-        addr, name, size, chunk, strs = r[:5]
+    rows.sort(key=lambda r: int(r[0], 16))
+    for r in rows: r += [''] * (5 - len(r))
+    info = []
+    for addr, name, size, chunk, strs in (r[:5] for r in rows):
         paths = sorted(set(SRC.findall(strs)))
         tags = sorted(set(TAG.findall(strs)))
-        if not name.startswith('FUN_'):
-            sug, basis, ev = name, 'symbol', ''
-        elif len(tags) == 1:
-            sug, basis, ev = tags[0], 'tag', tags[0]
-        elif len(paths) == 1:
-            stem = os.path.splitext(os.path.basename(paths[0]))[0]
-            sug, basis, ev = '%s__%s' % (sanitize(stem), name), 'source', paths[0]
+        cpp = sorted(set(p for p in paths if not p.endswith(HDR)))
+        info.append(dict(addr=addr, name=name, size=size, paths=paths, tags=tags,
+                         file=cpp[0] if len(cpp) == 1 else None, basis=None, ev=''))
+    for x in info:
+        if not x['name'].startswith('FUN_'): x['basis'] = 'symbol'
+        elif len(x['tags']) == 1: x['basis'], x['ev'] = 'tag', x['tags'][0]
+        elif len(x['paths']) == 1: x['basis'], x['ev'] = 'source', x['paths'][0]
+    anchors = [i for i, x in enumerate(info) if x['file']]
+    for a, b in zip(anchors, anchors[1:]):
+        if info[a]['file'] == info[b]['file']:
+            for i in range(a + 1, b):
+                x = info[i]
+                if x['basis'] is None:
+                    x['file'], x['basis'], x['ev'] = info[a]['file'], 'neighbor', info[a]['file']
+    out, groups = [], collections.defaultdict(list)
+    counts = collections.Counter()
+    for x in info:
+        basis = x['basis'] or 'none'
+        if basis in ('symbol',): sug = x['name']
+        elif basis == 'tag': sug = x['ev']
+        elif basis == 'none': sug = x['name']
         else:
-            sug, basis, ev = name, 'none', ''
+            stem = os.path.splitext(os.path.basename(x['file'] or x['ev']))[0]
+            sug = '%s__%s' % (sanitize(stem), x['name'])
         counts[basis] += 1
-        out.append((addr, name, sug, basis, ev))
-        for p in paths:
-            groups[p].append((addr, sug, size))
+        out.append((x['addr'], x['name'], sug, basis, x['ev']))
+        if basis not in ('symbol', 'none'):
+            for p in (x['paths'] if x['paths'] else [x['file']]):
+                if p is None: continue
+                groups[p].append((x['addr'], sug, x['size'], basis))
     with open(os.path.join(d, 'names.tsv'), 'w') as f:
         f.write('address\tghidra_name\tsuggested_name\tbasis\tevidence\n')
         for o in out: f.write('\t'.join(o) + '\n')
@@ -58,8 +82,8 @@ def process(d):
         for p, v in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
             f.write('| `%s` | %d |\n' % (p, len(v)))
         for p, v in sorted(groups.items()):
-            f.write('\n## `%s`\n\n| Address | Suggested name | Size |\n|---|---|---|\n' % p)
-            for a, s, z in sorted(v): f.write('| `%s` | `%s` | %s |\n' % (a, s, z))
+            f.write('\n## `%s`\n\n| Address | Suggested name | Size | Basis |\n|---|---|---|---|\n' % p)
+            for a, s, z, bs in sorted(v): f.write('| `%s` | `%s` | %s | %s |\n' % (a, s, z, bs))
     print(os.path.basename(d.rstrip('/')), len(rows), dict(counts), 'files:', len(groups))
 
 for d in sys.argv[1:]:
