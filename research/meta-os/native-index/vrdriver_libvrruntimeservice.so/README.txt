@@ -2,7 +2,7 @@
 7506 functions, 7 failed to decompile.
 Names: exported symbols (.dynsym) only, no MiniDebugInfo in this file; the rest are Ghidra's FUN_<address>.
 Firmware: user-49845030443200410 (Quest 1, v50). VrDriver versionCode 455911129.
-Chunk files (partNNN.c) are kept locally, not in this repo:
+Chunk files (partNNN.c) are in meta-native/vrdriver_libvrruntimeservice.so/:
   part001.c  002a1b10 .. 0034f844
   part002.c  0034fc40 .. 003f859c
   part003.c  003f86b4 .. 004d59e0
