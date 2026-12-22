@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Split a library's decompile (partNNN.c) into smaller, categorised files.
 
-usage: python3 tools/split_decomp.py <lib dir> [max_kb]     (default 200)
+usage: python3 tools/split_decomp.py <lib dir> [max_kb] [skip_category ...]     (default 200)
+Skipped categories are not written (their functions stay in the part files only) and are listed in INDEX.md.
 
 Needs names.tsv (tools/name_recovery.py). Function bodies are copied verbatim;
 nothing is rewritten. Each function goes to a category from its own evidence
@@ -55,7 +56,7 @@ def blocks(d):
             elif cur: buf.append(line)
         if cur: yield cur, ''.join(buf)
 
-def main(d, max_kb):
+def main(d, max_kb, skip=()):
     lib = os.path.basename(d.rstrip('/'))
     rules = RULESETS.get(lib)
     modules = {}
@@ -72,7 +73,7 @@ def main(d, max_kb):
         elif basis in ('source', 'neighbor'): key = sug.split('__')[0]
         elif basis in ('tag', 'checklist'): key = sug.split('::')[0]
         mod = modules.get(r['address'])
-        info[r['address']] = dict(name=sug, basis=basis, key=mod or key, cat=('module-' + mod) if mod else (categorize(key, rules) if key else None))
+        info[r['address']] = dict(name=sug, basis=basis, key=key or mod, cat=('module-' + mod) if mod else (categorize(key, rules) if key else None))
     order = sorted(info, key=lambda a: int(a, 16))
     # neighbours: a function with no evidence takes the category both sides agree on
     cats = [info[a]['cat'] for a in order]
@@ -89,7 +90,9 @@ def main(d, max_kb):
     for a in order:
         if a in body: groups[info[a]['cat']].append(a)
     index = []
+    skipped = {c: len(groups[c]) for c in skip if c in groups}
     for cat in sorted(groups):
+        if cat in skip: continue
         addrs = sorted(groups[cat], key=lambda a: (('~' if cat == 'unsorted' else info[a]['key'] or '~'), int(a, 16)))
         os.makedirs(os.path.join(out, cat))
         files, cur, size = [], [], 0
@@ -112,15 +115,17 @@ def main(d, max_kb):
             open(os.path.join(out, cat, fn), 'w').write(text)
             index.append((cat, fn, len(text.encode()), len(fa), fa[0], fa[-1], ', '.join(k for k, _ in keys.most_common(5))))
     with open(os.path.join(out, 'INDEX.md'), 'w') as f:
-        f.write('# libshell decompile by category\n\nThe same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is small enough to paste into an LLM. Function bodies are unchanged. Category comes from a function\'s own evidence (log tag, checklist name, source-file string), else the address neighbours (see `tools/split_decomp.py`; rules in its RULES list). `unsorted` has no evidence either way: its files are address ranges, and the last column names the category of the function just before each (right about 79% of the time, checked on labelled functions).\n\n')
+        f.write('# %s decompile by category\n\nThe same Ghidra output as the `partNNN.c` files, regrouped so each file is small enough to paste into an LLM. Function bodies are unchanged. Category comes from module-labels.tsv where the library has one, else from a function\'s own evidence (log tag, checklist name, source-file string), else the address neighbours (see `tools/split_decomp.py`; rules in its RULES list). `unsorted` has no evidence either way: its files are address ranges, and the last column names the category of the function just before each (right about 79%% of the time, checked on labelled functions).\n\n' % lib)
         f.write('| Category | Files | Functions | Size |\n|---|---|---|---|\n')
         by = collections.defaultdict(lambda: [0, 0, 0])
         for c, fn, sz, nf, *_ in index: by[c][0] += 1; by[c][1] += nf; by[c][2] += sz
         for c, (nfile, nf, sz) in sorted(by.items()): f.write('| [%s](#%s) | %d | %d | %.1f MB |\n' % (c, c, nfile, nf, sz / 1e6))
+        for c, n in sorted(skipped.items()):
+            f.write('\nNot split out: `%s` (%d functions), left only in the original part files.\n' % (c, n))
         for c in sorted(by):
             f.write('\n## %s\n\n| File | Size | Functions | Main classes / files |\n|---|---|---|---|\n' % c)
             for cc, fn, sz, nf, a0, a1, ks in index:
                 if cc == c: f.write('| [%s](%s/%s) | %d KB | %d | %s |\n' % (fn, c, fn, sz // 1024, nf, ks))
     print(len(index), 'files;', {c: v[0] for c, v in by.items()})
 
-main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 200)
+main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 200, sys.argv[3:])

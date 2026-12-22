@@ -1,6 +1,6 @@
-# libshell decompile by category
+# libguardian decompile by category
 
-The same Ghidra output as `part001.c`..`part006.c`, regrouped so each file is small enough to paste into an LLM. Function bodies are unchanged. Category comes from a function's own evidence (log tag, checklist name, source-file string), else the address neighbours (see `tools/split_decomp.py`; rules in its RULES list). `unsorted` has no evidence either way: its files are address ranges, and the last column names the category of the function just before each (right about 79% of the time, checked on labelled functions).
+The same Ghidra output as the `partNNN.c` files, regrouped so each file is small enough to paste into an LLM. Function bodies are unchanged. Category comes from module-labels.tsv where the library has one, else from a function's own evidence (log tag, checklist name, source-file string), else the address neighbours (see `tools/split_decomp.py`; rules in its RULES list). `unsorted` has no evidence either way: its files are address ranges, and the last column names the category of the function just before each (right about 79% of the time, checked on labelled functions).
 
 | Category | Files | Functions | Size |
 |---|---|---|---|
