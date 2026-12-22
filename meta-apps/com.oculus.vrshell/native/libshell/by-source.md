@@ -6,11 +6,10 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|
 | `arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp` | 339 |
 | `arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppHost.cpp` | 140 |
-| `arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp` | 84 |
+| `arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp` | 82 |
 | `arvr/apps/SystemShell/VrShell/Src/AppModel/PanelRenderLayer.cpp` | 78 |
 | `arvr/apps/SystemShell/VrShell/Src/Desktop/DesktopPanelController.cpp` | 63 |
 | `arvr/apps/SystemShell/VrShell/Src/Core/PanelAppLaunchInfo.cpp` | 60 |
-| `arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp` | 52 |
 | `arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvHomeController.cpp` | 52 |
 | `arvr/apps/SystemShell/VrShell/Src/Core/HostPlatform.cpp` | 51 |
 | `arvr/apps/SystemShell/VrShell/Src/Analytics/TelemetryProvider.cpp` | 50 |
@@ -18,8 +17,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/SystemShell/VrShell/Src/Input/InputOpenXr.cpp` | 43 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/QuickActionsMenuLayoutV2.cpp` | 38 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp` | 37 |
-| `arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp` | 37 |
 | `arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp` | 36 |
+| `arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp` | 36 |
+| `arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp` | 32 |
 | `arvr/apps/SystemShell/VrShell/Src/Environment/Background.cpp` | 31 |
 | `arvr/apps/SystemShell/Common/Shaka/cpp/Interactors/InteractorFactory.cpp` | 30 |
 | `arvr/apps/SystemShell/VrShell/Src/SystemUX/Keyboard/SystemKeyboard.cpp` | 29 |
@@ -34,9 +34,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/SystemShell/VrShell/Src/Input/TrackedController.cpp` | 20 |
 | `arvr/apps/SystemShell/VrShell/Src/Audio/SoundCache.cpp` | 19 |
 | `arvr/apps/SystemShell/VrShell/Src/Desktop/PanelAppsManager.cpp` | 18 |
-| `arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp` | 18 |
 | `arvr/apps/SystemShell/VrShell/Src/InputVisuals/ModelCache.cpp` | 18 |
 | `arvr/apps/SystemShell/VrShell/Src/ComponentUI/LoadingView.cpp` | 17 |
+| `arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp` | 17 |
 | `arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h` | 16 |
 | `arvr/apps/SystemShell/VrShell/Src/Automation/AutomationServer.cpp` | 16 |
 | `arvr/apps/SystemShell/VrShell/Src/Graphics/MicroUI/SurfaceDefContainer.cpp` | 16 |
@@ -55,13 +55,13 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/SystemShell/VrShell/Src/Core/SwapChainApiOpenXr.cpp` | 11 |
 | `arvr/apps/SystemShell/VrShell/Src/Graphics/LayerImage2.cpp` | 11 |
 | `arvr/apps/SystemShell/VrShell/Src/Spaces/LocalSpace.cpp` | 11 |
-| `arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp` | 11 |
 | `arvr/apps/SystemShell/VrShell/Src/AppModel/SystemWidgets.cpp` | 10 |
 | `arvr/apps/SystemShell/VrShell/Src/Desktop/DesktopPanelControllerHelper.cpp` | 10 |
 | `arvr/apps/SystemShell/VrShell/Src/Video/ShellVideoRenderer.cpp` | 10 |
 | `arvr/apps/SystemShell/VrShell/Src/Animation/AnimatableBase.cpp` | 9 |
 | `arvr/apps/SystemShell/VrShell/Src/DragDrop/ISDKDragDropController.cpp` | 9 |
 | `arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemAssistant.cpp` | 9 |
+| `arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp` | 9 |
 | `arvr/apps/SystemShell/Common/AudioLibrary/cpp/AudioMixer.cpp` | 8 |
 | `arvr/apps/SystemShell/Common/Shaka/cpp/ShakaCore.cpp` | 8 |
 | `arvr/apps/SystemShell/VrShell/Src/DragDrop/ExternalDragController.cpp` | 8 |
@@ -76,8 +76,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/SystemShell/VrShell/Src/Desktop/PanelAppResizable.cpp` | 7 |
 | `arvr/apps/SystemShell/VrShell/Src/Desktop/TheaterScreenController.cpp` | 7 |
 | `arvr/apps/SystemShell/VrShell/Src/Graphics/MicroUI/Views/UIQuadOnPanelView.cpp` | 7 |
-| `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp` | 7 |
-| `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp` | 7 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/CapSenseHandsComponent.cpp` | 7 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/Shaka/ShellSceneProvider.cpp` | 7 |
 | `arvr/apps/SystemShell/VrShell/Src/SceneGraphV2/ComponentContainer.h` | 7 |
@@ -92,7 +90,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/libraries/apkloader/cpp/ApkLoader.cpp` | 6 |
 | `arvr/third-party/sophus/sophus/sophus/so3.hpp` | 6 |
 | `arvr/apps/SystemShell/Common/GlHelpers/cpp/GlBuffer.cpp` | 5 |
-| `arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp` | 5 |
 | `arvr/apps/SystemShell/VrShell/Src/AppModel/WidgetHost.cpp` | 5 |
 | `arvr/apps/SystemShell/VrShell/Src/Audio/AudioSystem.cpp` | 5 |
 | `arvr/apps/SystemShell/VrShell/Src/ControlBar/ControlBar.cpp` | 5 |
@@ -106,8 +103,11 @@ Grouped by the source path a function's strings name. A function that names seve
 | `arvr/apps/SystemShell/VrShell/Src/VrPanoLoader/CubeUploader.cpp` | 5 |
 | `arvr/apps/SystemShell/Common/Shaka/cpp/InteractableComponents/IsdkSurfacePatch.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/App/EnvironmentCommandHandler.cpp` | 4 |
+| `arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/AppModel/PanelAppOSLifecycleNotificationManager.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayDesktopFlow.cpp` | 4 |
+| `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp` | 4 |
+| `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/OpenXrActionStateHelpers.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/Input/Shaka/LegacyInteractionRouter.cpp` | 4 |
 | `arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayMain.cpp` | 4 |
@@ -793,9 +793,9 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `0019725c` | `ShellApp__FUN_0019725c` | 768 | source |
 | `00197610` | `ShellApp__FUN_00197610` | 238 | neighbor |
-| `0019783c` | `ShellApp__FUN_0019783c` | 2174 | source |
+| `0019783c` | `ShellApp::DispatchTextMessage` | 2174 | checklist |
 | `00198188` | `ShellApp__FUN_00198188` | 84 | source |
-| `001981e4` | `ShellApp__FUN_001981e4` | 1884 | source |
+| `001981e4` | `ShellApp::RouteBroadcastIntent` | 1884 | checklist |
 | `0019b990` | `ShellApp__FUN_0019b990` | 140 | neighbor |
 | `0019ba4c` | `ShellApp__FUN_0019ba4c` | 24 | neighbor |
 | `0019ba64` | `ShellApp__FUN_0019ba64` | 184 | neighbor |
@@ -816,17 +816,17 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0019d33c` | `ShellApp__FUN_0019d33c` | 158 | source |
 | `0019d3f4` | `ShellApp__FUN_0019d3f4` | 644 | neighbor |
 | `0019d79a` | `ShellApp__FUN_0019d79a` | 18 | neighbor |
-| `0019d81c` | `ShellIPC::ShellCommand` | 2812 | tag |
+| `0019d81c` | `EnvironmentCommandHandler::HandlePanelCommand` | 2812 | checklist |
 | `0019e274` | `ShellApp__FUN_0019e274` | 62 | neighbor |
 | `0019e2b2` | `ShellApp__FUN_0019e2b2` | 108 | neighbor |
 | `0019e34c` | `ShellApp__FUN_0019e34c` | 286 | neighbor |
 | `0019e4d0` | `ShellApp__FUN_0019e4d0` | 196 | neighbor |
 | `0019e5b0` | `ShellApp__FUN_0019e5b0` | 2866 | source |
-| `0019f3a0` | `ShellApp__FUN_0019f3a0` | 6714 | source |
+| `0019f3a0` | `ShellApp::UpdateFrame` | 6714 | checklist |
 | `001a1178` | `ShellApp__FUN_001a1178` | 466 | neighbor |
 | `001a1358` | `ShellApp__FUN_001a1358` | 362 | source |
 | `001a14d4` | `ShellApp::Frame_ProcessPanelCommands` | 980 | tag |
-| `001a1944` | `ShellApp::Frame_UpdateInput` | 3064 | tag |
+| `001a1944` | `ShellApp::UpdateInput` | 3064 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/App/ShellEnvOverlayServiceJNI.cpp`
 
@@ -839,7 +839,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `001a7a38` | `ShellMain__FUN_001a7a38` | 482 | source |
-| `001a7dcc` | `ShellMain__FUN_001a7dcc` | 250 | neighbor |
 | `001a7f38` | `ShellMain__FUN_001a7f38` | 454 | neighbor |
 | `001a8154` | `ShellMain__FUN_001a8154` | 24 | neighbor |
 | `001a81e0` | `ShellMain__FUN_001a81e0` | 92 | source |
@@ -1377,17 +1376,17 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0037d3e8` | `ShellConfig__FUN_0037d3e8` | 1524 | source |
+| `0037d3e8` | `ShellConfig::Build` | 1524 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002bb9e2` | `SystemPreferences__FUN_002bb9e2` | 78 | source |
+| `002bb9e2` | `SystemPreferences::AllowFirstTimeGuardianNux` | 78 | checklist |
 | `002bb9e8` | `SystemPreferences__FUN_002bb9e8` | 78 | source |
 | `002d8c7e` | `SystemPreferences__FUN_002d8c7e` | 94 | source |
 | `002d9774` | `SystemPreferences__FUN_002d9774` | 82 | source |
-| `0037e680` | `SystemPreferences__FUN_0037e680` | 10612 | source |
+| `0037e680` | `SystemPreferences::RegisterKeys` | 10612 | checklist |
 | `00381800` | `SystemPreferences__FUN_00381800` | 170 | source |
 | `003818b8` | `SystemPreferences__FUN_003818b8` | 78 | neighbor |
 | `00381908` | `SystemPreferences__FUN_00381908` | 444 | neighbor |
@@ -1482,8 +1481,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0038243c` | `SystemPreferences__FUN_0038243c` | 72 | source |
 | `00382498` | `SystemPreferences__FUN_00382498` | 66 | source |
 | `00382538` | `SystemPreferences__FUN_00382538` | 14 | neighbor |
-| `00382600` | `SystemPreferences__FUN_00382600` | 72 | source |
-| `0038265c` | `SystemPreferences__FUN_0038265c` | 72 | source |
+| `00382600` | `SystemPreferences::MarkFirstTimeGuardianSetupComplete` | 72 | checklist |
+| `0038265c` | `SystemPreferences::MarkFirstTimeGuardianSetupEntered` | 72 | checklist |
 | `003826b8` | `SystemPreferences__FUN_003826b8` | 72 | source |
 | `00382714` | `SystemPreferences__FUN_00382714` | 14 | neighbor |
 | `00382724` | `SystemPreferences__FUN_00382724` | 72 | source |
@@ -2423,7 +2422,7 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `002eabb8` | `EnvironmentManager__FUN_002eabb8` | 110 | source |
 | `002eac4c` | `EnvironmentManager__FUN_002eac4c` | 10 | neighbor |
-| `002eac58` | `EnvironmentManager__FUN_002eac58` | 1338 | source |
+| `002eac58` | `EnvironmentManager::UpdateFrame` | 1338 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Environment/EnvironmentManagerUtilities.cpp`
 
@@ -2469,7 +2468,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003796ec` | `FlowController__FUN_003796ec` | 16 | neighbor |
 | `003796fc` | `FlowController__FUN_003796fc` | 16 | neighbor |
 | `0037970c` | `FlowController__FUN_0037970c` | 16 | neighbor |
-| `0037971c` | `FlowController__FUN_0037971c` | 40 | neighbor |
 | `00379744` | `FlowController__FUN_00379744` | 32 | neighbor |
 | `00379764` | `FlowController__FUN_00379764` | 4 | neighbor |
 | `00379768` | `FlowController__FUN_00379768` | 42 | source |
@@ -2500,10 +2498,10 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `002e8324` | `OverlayFlowController__FUN_002e8324` | 194 | source |
-| `002e8418` | `ShellControl::BroadcastIntent` | 418 | tag |
-| `002e8638` | `OverlayFlowController__FUN_002e8638` | 240 | source |
+| `002e8418` | `ShellOverlayApp::HandleBroadcastIntent` | 418 | checklist |
+| `002e8638` | `ShellOverlayApp::SetPendingLaunchFromIntent` | 240 | checklist |
 | `002e89b8` | `OverlayFlowController__FUN_002e89b8` | 300 | source |
-| `002e8b0c` | `OverlayFlowController__FUN_002e8b0c` | 286 | source |
+| `002e8b0c` | `OverlayFlowController::OnPrimaryPackageChanged` | 286 | checklist |
 | `002e8c44` | `OverlayFlowController__FUN_002e8c44` | 24 | source |
 
 ## `arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayKeyboardFlow.cpp`
@@ -2780,49 +2778,38 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002e8db8` | `GuardianPtodFlow__FUN_002e8db8` | 140 | source |
+| `002e8db8` | `PtodGuardianFlow::Activate` | 140 | checklist |
 | `002e8e5c` | `GuardianPtodFlow__FUN_002e8e5c` | 6 | neighbor |
-| `002e8f0c` | `GuardianPtodFlow__FUN_002e8f0c` | 38 | neighbor |
-| `002e8f38` | `GuardianPtodFlow__FUN_002e8f38` | 122 | neighbor |
-| `002e8fb2` | `GuardianPtodFlow__FUN_002e8fb2` | 34 | neighbor |
-| `002e8fd4` | `GuardianPtodFlow__FUN_002e8fd4` | 70 | source |
-| `002e903c` | `GuardianPtodFlow__FUN_002e903c` | 44 | source |
+| `002e8fd4` | `PtodGuardianFlow::CheckFocusTimeout` | 70 | checklist |
+| `002e903c` | `PtodGuardianFlow::UpdatePrimaryPackage` | 44 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianSetupFlow.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002e74b8` | `GuardianSetupFlow__FUN_002e74b8` | 34 | source |
+| `002e74b8` | `GuardianSetupFlow::Deactivate` | 34 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002e78f8` | `OverlayGuardianFlow::ParseShellUri` | 140 | tag |
-| `002e79a4` | `OverlayGuardianFlow__FUN_002e79a4` | 50 | neighbor |
-| `002e79dc` | `OverlayGuardianFlow__FUN_002e79dc` | 106 | neighbor |
-| `002e7a46` | `OverlayGuardianFlow__FUN_002e7a46` | 32 | neighbor |
-| `002e7a68` | `OverlayGuardianFlow::ParseShellUri` | 170 | tag |
-| `002e7b44` | `OverlayGuardianFlow__FUN_002e7b44` | 74 | source |
-| `002e7b98` | `OverlayGuardianFlow__FUN_002e7b98` | 44 | source |
+| `002e78f8` | `OverlayGuardianFlow::Deactivate` | 140 | checklist |
+| `002e7a68` | `OverlayGuardianFlow::ParseUri` | 170 | checklist |
+| `002e7b44` | `OverlayGuardianFlow::CheckFocusTimeout` | 74 | checklist |
+| `002e7b98` | `OverlayGuardianFlow::UpdatePrimaryPackage` | 44 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002d38d0` | `GuardianController__FUN_002d38d0` | 3066 | source |
-| `002d4960` | `GuardianController__FUN_002d4960` | 1246 | neighbor |
+| `002d38d0` | `GuardianController::Ctor` | 3066 | checklist |
 | `002d50e8` | `GuardianController__FUN_002d50e8` | 14 | neighbor |
 | `002d50f6` | `GuardianController__FUN_002d50f6` | 24 | neighbor |
 | `002d5110` | `GuardianController__FUN_002d5110` | 566 | neighbor |
 | `002d534c` | `GuardianController__FUN_002d534c` | 320 | neighbor |
-| `002d55b8` | `GuardianController__FUN_002d55b8` | 344 | source |
-| `002d5748` | `GuardianController__FUN_002d5748` | 166 | neighbor |
-| `002d57ee` | `GuardianController__FUN_002d57ee` | 242 | neighbor |
-| `002d58e0` | `GuardianController__FUN_002d58e0` | 182 | source |
+| `002d55b8` | `GuardianController::PushMrSurfaceState` | 344 | checklist |
+| `002d58e0` | `GuardianController::OnNonGuardianDialogWithSetup` | 182 | checklist |
 | `002d59a4` | `GuardianController__FUN_002d59a4` | 278 | neighbor |
-| `002d5ad0` | `GuardianController__FUN_002d5ad0` | 206 | neighbor |
-| `002d5ba4` | `GuardianController__FUN_002d5ba4` | 98 | neighbor |
 | `002d5c06` | `GuardianController__FUN_002d5c06` | 98 | neighbor |
 | `002d5c68` | `GuardianController__FUN_002d5c68` | 212 | neighbor |
 | `002d5d40` | `GuardianController__FUN_002d5d40` | 30 | neighbor |
@@ -2830,56 +2817,41 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002d5d7c` | `GuardianController__FUN_002d5d7c` | 30 | neighbor |
 | `002d5d9a` | `GuardianController__FUN_002d5d9a` | 30 | neighbor |
 | `002d5db8` | `GuardianController__FUN_002d5db8` | 8 | neighbor |
-| `002d5dc0` | `GuardianController__FUN_002d5dc0` | 164 | neighbor |
 | `002d5e7a` | `GuardianController__FUN_002d5e7a` | 122 | neighbor |
-| `002d5ef4` | `GuardianController__FUN_002d5ef4` | 854 | neighbor |
 | `002d627a` | `GuardianController__FUN_002d627a` | 100 | neighbor |
-| `002d62de` | `GuardianController__FUN_002d62de` | 96 | neighbor |
-| `002d6340` | `GuardianController__FUN_002d6340` | 546 | neighbor |
-| `002d65b4` | `GuardianController__FUN_002d65b4` | 98 | neighbor |
-| `002d6620` | `GuardianController__FUN_002d6620` | 878 | neighbor |
-| `002d69a8` | `GuardianController__FUN_002d69a8` | 2984 | source |
+| `002d69a8` | `GuardianController::PlayAudio` | 2984 | checklist |
 | `002d75a8` | `GuardianController__FUN_002d75a8` | 40 | neighbor |
 | `002d75d0` | `GuardianController__FUN_002d75d0` | 42 | neighbor |
 | `002d75fa` | `GuardianController__FUN_002d75fa` | 50 | neighbor |
-| `002d762c` | `GuardianController__FUN_002d762c` | 34 | neighbor |
 | `002d764e` | `GuardianController__FUN_002d764e` | 22 | neighbor |
 | `002d7664` | `GuardianController__FUN_002d7664` | 14 | neighbor |
-| `002d7672` | `GuardianController__FUN_002d7672` | 278 | neighbor |
-| `002d77bc` | `GuardianController__FUN_002d77bc` | 166 | neighbor |
-| `002d786c` | `GuardianController__FUN_002d786c` | 328 | neighbor |
 | `002d79f0` | `GuardianController__FUN_002d79f0` | 470 | neighbor |
-| `002d7bf0` | `GuardianController__FUN_002d7bf0` | 98 | neighbor |
-| `002d7c54` | `GuardianController__FUN_002d7c54` | 514 | source |
-| `002d7e7c` | `GuardianController__FUN_002d7e7c` | 204 | source |
-| `002d7f58` | `GuardianController__FUN_002d7f58` | 118 | neighbor |
-| `002d7fce` | `GuardianController__FUN_002d7fce` | 50 | neighbor |
-| `002d8000` | `GuardianController__FUN_002d8000` | 36 | neighbor |
-| `002d8024` | `GuardianController__FUN_002d8024` | 658 | source |
-| `002d8398` | `GuardianController__FUN_002d8398` | 376 | source |
-| `002d855c` | `GuardianController__FUN_002d855c` | 290 | source |
-| `002d8ca8` | `GuardianController::ParseShellUri` | 1616 | tag |
-| `002d94e4` | `GuardianController__FUN_002d94e4` | 176 | neighbor |
+| `002d7c54` | `GuardianController::GetShellGuardianState` | 514 | checklist |
+| `002d7e7c` | `GuardianController::DumpSystemFlags` | 204 | checklist |
+| `002d8024` | `GuardianController::HandleDialogResult` | 658 | checklist |
+| `002d8398` | `GuardianController::HandleSurfaceDialogResult` | 376 | checklist |
+| `002d855c` | `GuardianController::HandleSpaceSwitchDialogResult` | 290 | checklist |
+| `002d8ca8` | `GuardianController::ParseSystemuxUri` | 1616 | checklist |
 | `002d9608` | `GuardianController__FUN_002d9608` | 18 | neighbor |
-| `002d961c` | `GuardianController__FUN_002d961c` | 324 | source |
+| `002d961c` | `GuardianController::BlocksLaunching` | 324 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002e4320` | `GuardianEnvironment__FUN_002e4320` | 1234 | source |
+| `002e4320` | `GuardianEnvironment::SyncSurfaceEntities` | 1234 | checklist |
 | `002e492c` | `GuardianEnvironment__FUN_002e492c` | 126 | neighbor |
 | `002e49ac` | `GuardianEnvironment__FUN_002e49ac` | 140 | neighbor |
 | `002e4a40` | `GuardianEnvironment__FUN_002e4a40` | 264 | neighbor |
-| `002e4b80` | `GuardianEnvironment__FUN_002e4b80` | 980 | source |
+| `002e4b80` | `GuardianEnvironment::CreateEntity` | 980 | checklist |
 | `002e4ff4` | `GuardianEnvironment__FUN_002e4ff4` | 2100 | neighbor |
 | `002e585e` | `GuardianEnvironment__FUN_002e585e` | 320 | neighbor |
-| `002e59a0` | `GuardianEnvironment__FUN_002e59a0` | 330 | source |
+| `002e59a0` | `GuardianEnvironment::DeleteEntity` | 330 | checklist |
 | `002e5af4` | `GuardianEnvironment__FUN_002e5af4` | 822 | neighbor |
 | `002e5e9c` | `GuardianEnvironment__FUN_002e5e9c` | 654 | neighbor |
 | `002e6154` | `GuardianEnvironment__FUN_002e6154` | 76 | neighbor |
-| `002e61a8` | `GuardianEnvironment__FUN_002e61a8` | 152 | source |
-| `002e62a4` | `GuardianEnvironment__FUN_002e62a4` | 216 | source |
+| `002e61a8` | `GuardianEnvironment::SetEnvironmentUri` | 152 | checklist |
+| `002e62a4` | `GuardianEnvironment::SetMrFurnitureUri` | 216 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/IPC/ShellIPC.cpp`
 
@@ -2975,7 +2947,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `001cbb98` | `InputManager__FUN_001cbb98` | 1086 | source |
 | `001cc074` | `InputManager__FUN_001cc074` | 198 | neighbor |
 | `001cc1a8` | `InputManager__FUN_001cc1a8` | 124 | neighbor |
-| `001cc224` | `InputManager__FUN_001cc224` | 178 | source |
+| `001cc224` | `InputManager::AddNewInputDevice` | 178 | checklist |
 | `001cc304` | `InputManager__FUN_001cc304` | 232 | source |
 | `001cc444` | `InputManager__FUN_001cc444` | 632 | source |
 | `001cc6e8` | `InputManager__FUN_001cc6e8` | 280 | neighbor |
@@ -3232,7 +3204,7 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `00201500` | `TrackedController__FUN_00201500` | 884 | source |
+| `00201500` | `TrackedController::Ctor` | 884 | checklist |
 | `002018f8` | `TrackedController__FUN_002018f8` | 80 | neighbor |
 | `00201984` | `TrackedController__FUN_00201984` | 126 | neighbor |
 | `00201a44` | `TrackedController__FUN_00201a44` | 126 | neighbor |
@@ -3328,16 +3300,16 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `001a8590` | `ShellOverlayApp__FUN_001a8590` | 8252 | source |
+| `001a8590` | `ShellOverlayApp::Ctor` | 8252 | checklist |
 | `001aaab8` | `ShellOverlayApp__FUN_001aaab8` | 140 | neighbor |
-| `001aab74` | `ShellOverlayApp__FUN_001aab74` | 458 | source |
-| `001aad84` | `ShellOverlayApp__FUN_001aad84` | 162 | source |
+| `001aab74` | `ShellOverlayApp::BuildConfigObject` | 458 | checklist |
+| `001aad84` | `ShellOverlayApp::UpdatePrimaryPackage` | 162 | checklist |
 | `001aae60` | `ShellOverlayApp__FUN_001aae60` | 1216 | source |
 | `001ab4fc` | `ShellOverlayApp__FUN_001ab4fc` | 128 | source |
 | `001ab594` | `ShellOverlayApp__FUN_001ab594` | 700 | source |
-| `001ab89c` | `ShellOverlayApp__FUN_001ab89c` | 202 | source |
+| `001ab89c` | `ShellOverlayApp::ResolveDeviceState` | 202 | checklist |
 | `001abd58` | `ShellOverlayApp__FUN_001abd58` | 172 | source |
-| `001abe28` | `ShellOverlayApp__FUN_001abe28` | 3358 | source |
+| `001abe28` | `ShellOverlayApp::FrameLoop` | 3358 | checklist |
 | `001acda4` | `ShellOverlayApp::EmptyFrame` | 228 | tag |
 | `001aceb4` | `ShellOverlayApp::EmptyFrame` | 220 | tag |
 | `001acfc0` | `unique_lock::unlock` | 134 | tag |
@@ -3346,12 +3318,12 @@ Grouped by the source path a function's strings name. A function that names seve
 | `001ad2d4` | `ShellOverlayApp__FUN_001ad2d4` | 1444 | neighbor |
 | `001ad884` | `ShellOverlayApp__FUN_001ad884` | 640 | neighbor |
 | `001adc90` | `ShellOverlayApp__FUN_001adc90` | 394 | neighbor |
-| `001ae0c8` | `ShellOverlayApp::Frame_UpdateInput` | 2386 | tag |
+| `001ae0c8` | `ShellOverlayApp::UpdateInput` | 2386 | checklist |
 | `001aee20` | `ShellOverlayApp__FUN_001aee20` | 108 | neighbor |
-| `001af034` | `ShellOverlayApp__FUN_001af034` | 1318 | source |
+| `001af034` | `ShellOverlayApp::DispatchTextMessage` | 1318 | checklist |
 | `001af5d0` | `ShellOverlayApp__FUN_001af5d0` | 390 | neighbor |
 | `001af784` | `ShellOverlayApp__FUN_001af784` | 514 | neighbor |
-| `001af9ac` | `ShellOverlayApp__FUN_001af9ac` | 434 | source |
+| `001af9ac` | `ShellOverlayApp::RouteBroadcastIntent` | 434 | checklist |
 | `001afbc8` | `ShellOverlayApp__FUN_001afbc8` | 754 | source |
 | `001aff6c` | `ShellOverlayApp__FUN_001aff6c` | 202 | source |
 
@@ -3527,9 +3499,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002c43e4` | `ShellEnvController__FUN_002c43e4` | 312 | neighbor |
 | `002c45a2` | `ShellEnvController__FUN_002c45a2` | 122 | neighbor |
 | `002c4630` | `ShellEnvController__FUN_002c4630` | 100 | neighbor |
-| `002c4694` | `ShellEnvController__FUN_002c4694` | 562 | neighbor |
 | `002c4934` | `ShellEnvController__FUN_002c4934` | 1024 | neighbor |
-| `002c4de0` | `ShellEnvController__FUN_002c4de0` | 456 | neighbor |
 | `002c4fb0` | `ShellEnvController__FUN_002c4fb0` | 140 | neighbor |
 | `002c503c` | `ShellEnvController__FUN_002c503c` | 170 | neighbor |
 | `002c50e8` | `ShellEnvController__FUN_002c50e8` | 632 | neighbor |
@@ -3547,7 +3517,7 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0019d81c` | `ShellIPC::ShellCommand` | 2812 | tag |
+| `0019d81c` | `EnvironmentCommandHandler::HandlePanelCommand` | 2812 | checklist |
 | `0035ca84` | `ShellEnvHomeController__FUN_0035ca84` | 896 | source |
 | `0035cf34` | `ShellEnvHomeController__FUN_0035cf34` | 844 | source |
 | `0035d2b4` | `ShellEnvHomeController__FUN_0035d2b4` | 194 | neighbor |
@@ -3671,12 +3641,11 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0029e67c` | `DialogControllerManager__FUN_0029e67c` | 92 | source |
 | `0029e6f4` | `DialogControllerManager::BeginFrame` | 508 | tag |
 | `0029e96c` | `DialogControllerManager__FUN_0029e96c` | 154 | neighbor |
-| `0029ea5e` | `DialogControllerManager__FUN_0029ea5e` | 168 | neighbor |
 | `0029eb1c` | `DialogControllerManager__FUN_0029eb1c` | 24 | neighbor |
 | `0029eb34` | `DialogControllerManager__FUN_0029eb34` | 520 | neighbor |
 | `0029edd8` | `DialogControllerManager__FUN_0029edd8` | 784 | neighbor |
 | `0029f1b4` | `DialogControllerManager__FUN_0029f1b4` | 280 | neighbor |
-| `0029f2e4` | `DialogControllerManager__FUN_0029f2e4` | 418 | source |
+| `0029f2e4` | `DialogControllerManager::DispatchResults` | 418 | checklist |
 | `0029f4b4` | `DialogControllerManager__FUN_0029f4b4` | 100 | source |
 | `0029f524` | `DialogControllerManager__FUN_0029f524` | 132 | source |
 | `0029f5dc` | `DialogControllerManager__FUN_0029f5dc` | 134 | source |
@@ -3697,11 +3666,11 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0029fc8a` | `DialogControllerManager__FUN_0029fc8a` | 12 | neighbor |
 | `0029fc96` | `DialogControllerManager__FUN_0029fc96` | 20 | neighbor |
 | `0029fcac` | `DialogControllerManager__FUN_0029fcac` | 70 | source |
-| `0029fcfc` | `DialogControllerManager__FUN_0029fcfc` | 2354 | source |
+| `0029fcfc` | `DialogControllerManager::HandleSystemDialogResult` | 2354 | checklist |
 | `002a0808` | `DialogControllerManager__FUN_002a0808` | 242 | source |
 | `002a0950` | `DialogControllerManager__FUN_002a0950` | 328 | neighbor |
 | `002a0af8` | `SystemDialogController::SystemDialogForNonModalHost` | 340 | tag |
-| `002a0cc4` | `DialogControllerManager__FUN_002a0cc4` | 2188 | source |
+| `002a0cc4` | `DialogControllerManager::HandleLaunchCheckResults` | 2188 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogResult.cpp`
 
@@ -3758,7 +3727,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002b425c` | `SystemKeyboard__FUN_002b425c` | 78 | neighbor |
 | `002b42c0` | `SystemKeyboard__FUN_002b42c0` | 6 | neighbor |
 | `002b42c6` | `SystemKeyboard__FUN_002b42c6` | 14 | neighbor |
-| `002b42d4` | `SystemKeyboard::ParseShellUri` | 822 | tag |
+| `002b42d4` | `SystemKeyboard::HandleKeyboardUri` | 822 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/SystemUX/Keyboard/SystemKeyboardHelpers.cpp`
 
@@ -3818,9 +3787,9 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002aa864` | `LaunchController__FUN_002aa864` | 800 | source |
 | `002aac78` | `LaunchController__FUN_002aac78` | 298 | source |
 | `002aae10` | `SystemUXController::AndroidPanelAppsInvalidLaunch` | 2070 | tag |
-| `002ab89c` | `LaunchController__FUN_002ab89c` | 698 | source |
+| `002ab89c` | `SystemuxUriRouter::Route` | 698 | checklist |
 | `002abbb4` | `LaunchController__FUN_002abbb4` | 982 | source |
-| `002ac07c` | `LaunchController__FUN_002ac07c` | 754 | source |
+| `002ac07c` | `LaunchController::Entry` | 754 | checklist |
 
 ## `arvr/apps/SystemShell/VrShell/Src/SystemUX/NUX/FirstTime/FirstTimeNUX.cpp`
 
@@ -3912,10 +3881,8 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002b9a18` | `SystemUXController__FUN_002b9a18` | 148 | neighbor |
 | `002b9ad0` | `SystemUXController__FUN_002b9ad0` | 590 | source |
 | `002b9dd2` | `SystemUXController__FUN_002b9dd2` | 40 | neighbor |
-| `002b9dfc` | `SystemUXController__FUN_002b9dfc` | 3024 | neighbor |
-| `002bad40` | `SystemUXController__FUN_002bad40` | 1426 | source |
+| `002bad40` | `LaunchController::ProcessPendingLaunch` | 1426 | checklist |
 | `002bb440` | `SystemUXController__FUN_002bb440` | 6 | neighbor |
-| `002bb446` | `SystemUXController__FUN_002bb446` | 286 | neighbor |
 | `002bb510` | `SystemUXController__FUN_002bb510` | 266 | source |
 
 ## `arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXControllerHelper.cpp`

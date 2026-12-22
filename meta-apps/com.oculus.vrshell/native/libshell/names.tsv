@@ -50,9 +50,9 @@ address	ghidra_name	suggested_name	basis	evidence
 00197120	_INIT_14	_INIT_14	symbol	
 0019725c	FUN_0019725c	ShellApp__FUN_0019725c	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 00197610	FUN_00197610	ShellApp__FUN_00197610	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-0019783c	FUN_0019783c	ShellApp__FUN_0019783c	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
+0019783c	FUN_0019783c	ShellApp::DispatchTextMessage	checklist	checklist-s6-vrshell-guardian-part00.md#1
 00198188	FUN_00198188	ShellApp__FUN_00198188	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-001981e4	FUN_001981e4	ShellApp__FUN_001981e4	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
+001981e4	FUN_001981e4	ShellApp::RouteBroadcastIntent	checklist	checklist-s6-vrshell-guardian-part00.md#2
 00198b70	ShellApp	ShellApp	symbol	
 0019b990	FUN_0019b990	ShellApp__FUN_0019b990	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019ba4c	FUN_0019ba4c	ShellApp__FUN_0019ba4c	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
@@ -62,7 +62,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0019bbde	FUN_0019bbde	ShellApp__FUN_0019bbde	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019bc54	FUN_0019bc54	ShellApp__FUN_0019bc54	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019bd24	FUN_0019bd24	ShellApp__FUN_0019bd24	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-0019bde0	FUN_0019bde0	ShellApp::FrameFunction	tag	ShellApp::FrameFunction
+0019bde0	FUN_0019bde0	ShellApp::FrameWrapper	checklist	checklist-s6-vrshell-guardian-part00.md#3
 0019c06c	FUN_0019c06c	ShellApp::LeaveVrMode	tag	ShellApp::LeaveVrMode
 0019c220	FUN_0019c220	ShellApp__FUN_0019c220	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019c246	FUN_0019c246	ShellApp__FUN_0019c246	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
@@ -75,18 +75,18 @@ address	ghidra_name	suggested_name	basis	evidence
 0019d33c	FUN_0019d33c	ShellApp__FUN_0019d33c	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019d3f4	FUN_0019d3f4	ShellApp__FUN_0019d3f4	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019d79a	FUN_0019d79a	ShellApp__FUN_0019d79a	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-0019d81c	FUN_0019d81c	ShellIPC::ShellCommand	tag	ShellIPC::ShellCommand
+0019d81c	FUN_0019d81c	EnvironmentCommandHandler::HandlePanelCommand	checklist	checklist-s6-vrshell-guardian-part00.md#4
 0019e274	FUN_0019e274	ShellApp__FUN_0019e274	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019e2b2	FUN_0019e2b2	ShellApp__FUN_0019e2b2	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019e34c	FUN_0019e34c	ShellApp__FUN_0019e34c	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-0019e474	FUN_0019e474	ShellApp::Frame_ProcessMessageQueue	tag	ShellApp::Frame_ProcessMessageQueue
+0019e474	FUN_0019e474	ShellApp::DrainMessageQueue	checklist	checklist-s6-vrshell-guardian-part00.md#5
 0019e4d0	FUN_0019e4d0	ShellApp__FUN_0019e4d0	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 0019e5b0	FUN_0019e5b0	ShellApp__FUN_0019e5b0	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
-0019f3a0	FUN_0019f3a0	ShellApp__FUN_0019f3a0	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
+0019f3a0	FUN_0019f3a0	ShellApp::UpdateFrame	checklist	checklist-s6-vrshell-guardian-part00.md#6
 001a1178	FUN_001a1178	ShellApp__FUN_001a1178	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 001a1358	FUN_001a1358	ShellApp__FUN_001a1358	source	arvr/apps/SystemShell/VrShell/Src/App/ShellApp.cpp
 001a14d4	FUN_001a14d4	ShellApp::Frame_ProcessPanelCommands	tag	ShellApp::Frame_ProcessPanelCommands
-001a1944	FUN_001a1944	ShellApp::Frame_UpdateInput	tag	ShellApp::Frame_UpdateInput
+001a1944	FUN_001a1944	ShellApp::UpdateInput	checklist	checklist-s6-vrshell-guardian-part00.md#7
 001a2930	FUN_001a2930	FUN_001a2930	none	
 001a2af8	FUN_001a2af8	FUN_001a2af8	none	
 001a2cac	FUN_001a2cac	FUN_001a2cac	none	
@@ -175,7 +175,7 @@ address	ghidra_name	suggested_name	basis	evidence
 001a79fc	FUN_001a79fc	FUN_001a79fc	none	
 001a7a1c	_INIT_15	_INIT_15	symbol	
 001a7a38	FUN_001a7a38	ShellMain__FUN_001a7a38	source	arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp
-001a7dcc	FUN_001a7dcc	ShellMain__FUN_001a7dcc	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp
+001a7dcc	FUN_001a7dcc	ShellApp::Start	checklist	checklist-s6-vrshell-guardian-part00.md#8
 001a7f38	FUN_001a7f38	ShellMain__FUN_001a7f38	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp
 001a8154	FUN_001a8154	ShellMain__FUN_001a8154	neighbor	arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp
 001a81e0	FUN_001a81e0	ShellMain__FUN_001a81e0	source	arvr/apps/SystemShell/VrShell/Src/App/ShellMain.cpp
@@ -188,18 +188,18 @@ address	ghidra_name	suggested_name	basis	evidence
 001a83de	FUN_001a83de	FUN_001a83de	none	
 001a8432	FUN_001a8432	FUN_001a8432	none	
 001a8530	FUN_001a8530	FUN_001a8530	none	
-001a8590	FUN_001a8590	ShellOverlayApp__FUN_001a8590	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001a8590	FUN_001a8590	ShellOverlayApp::Ctor	checklist	checklist-s6-vrshell-guardian-part00.md#9
 001aaab8	FUN_001aaab8	ShellOverlayApp__FUN_001aaab8	neighbor	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001aab74	FUN_001aab74	ShellOverlayApp__FUN_001aab74	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001aad84	FUN_001aad84	ShellOverlayApp__FUN_001aad84	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001aab74	FUN_001aab74	ShellOverlayApp::BuildConfigObject	checklist	checklist-s6-vrshell-guardian-part00.md#10
+001aad84	FUN_001aad84	ShellOverlayApp::UpdatePrimaryPackage	checklist	checklist-s6-vrshell-guardian-part00.md#11
 001aae60	FUN_001aae60	ShellOverlayApp__FUN_001aae60	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001ab4a0	FUN_001ab4a0	ShellOverlayApp::Frame_ProcessMainLooperMessageQueue	tag	ShellOverlayApp::Frame_ProcessMainLooperMessageQueue
+001ab4a0	FUN_001ab4a0	ShellOverlayApp::DrainMessageQueue	checklist	checklist-s6-vrshell-guardian-part00.md#12
 001ab4fc	FUN_001ab4fc	ShellOverlayApp__FUN_001ab4fc	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001ab594	FUN_001ab594	ShellOverlayApp__FUN_001ab594	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001ab89c	FUN_001ab89c	ShellOverlayApp__FUN_001ab89c	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001ab89c	FUN_001ab89c	ShellOverlayApp::ResolveDeviceState	checklist	checklist-s6-vrshell-guardian-part00.md#13
 001abd04	FUN_001abd04	FUN_001abd04	none	
 001abd58	FUN_001abd58	ShellOverlayApp__FUN_001abd58	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001abe28	FUN_001abe28	ShellOverlayApp__FUN_001abe28	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001abe28	FUN_001abe28	ShellOverlayApp::FrameLoop	checklist	checklist-s6-vrshell-guardian-part00.md#14
 001acda4	FUN_001acda4	ShellOverlayApp::EmptyFrame	tag	ShellOverlayApp::EmptyFrame
 001aceb4	FUN_001aceb4	ShellOverlayApp::EmptyFrame	tag	ShellOverlayApp::EmptyFrame
 001acfc0	FUN_001acfc0	unique_lock::unlock	tag	unique_lock::unlock
@@ -210,13 +210,13 @@ address	ghidra_name	suggested_name	basis	evidence
 001adbec	FUN_001adbec	ShellOverlayApp::Frame_UpdateTrackedUser	tag	ShellOverlayApp::Frame_UpdateTrackedUser
 001adc90	FUN_001adc90	ShellOverlayApp__FUN_001adc90	neighbor	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001ade28	FUN_001ade28	ShellOverlayApp::Frame_ProcessPanelCommands	tag	ShellOverlayApp::Frame_ProcessPanelCommands
-001ae0c8	FUN_001ae0c8	ShellOverlayApp::Frame_UpdateInput	tag	ShellOverlayApp::Frame_UpdateInput
+001ae0c8	FUN_001ae0c8	ShellOverlayApp::UpdateInput	checklist	checklist-s6-vrshell-guardian-part00.md#15
 001aee20	FUN_001aee20	ShellOverlayApp__FUN_001aee20	neighbor	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001aeeb8	FUN_001aeeb8	ShellOverlayApp::Frame_RenderInput	tag	ShellOverlayApp::Frame_RenderInput
-001af034	FUN_001af034	ShellOverlayApp__FUN_001af034	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001af034	FUN_001af034	ShellOverlayApp::DispatchTextMessage	checklist	checklist-s6-vrshell-guardian-part00.md#16
 001af5d0	FUN_001af5d0	ShellOverlayApp__FUN_001af5d0	neighbor	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001af784	FUN_001af784	ShellOverlayApp__FUN_001af784	neighbor	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
-001af9ac	FUN_001af9ac	ShellOverlayApp__FUN_001af9ac	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
+001af9ac	FUN_001af9ac	ShellOverlayApp::RouteBroadcastIntent	checklist	checklist-s6-vrshell-guardian-part00.md#17
 001afbc8	FUN_001afbc8	ShellOverlayApp__FUN_001afbc8	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001aff6c	FUN_001aff6c	ShellOverlayApp__FUN_001aff6c	source	arvr/apps/SystemShell/VrShell/Src/Overlay/ShellOverlayApp.cpp
 001b0044	FUN_001b0044	FUN_001b0044	none	
@@ -545,14 +545,14 @@ address	ghidra_name	suggested_name	basis	evidence
 001caf36	FUN_001caf36	FUN_001caf36	none	
 001caf5a	FUN_001caf5a	FUN_001caf5a	none	
 001cb014	FUN_001cb014	FUN_001cb014	none	
-001cb362	FUN_001cb362	FUN_001cb362	none	
+001cb362	FUN_001cb362	InputManager::UpdateControllers	checklist	checklist-s6-vrshell-guardian-part00.md#18
 001cb5a8	FUN_001cb5a8	InputManager__FUN_001cb5a8	source	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cb8f0	FUN_001cb8f0	InputManager__FUN_001cb8f0	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cb904	FUN_001cb904	InputManager__FUN_001cb904	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cbb98	FUN_001cbb98	InputManager__FUN_001cbb98	source	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cc074	FUN_001cc074	InputManager__FUN_001cc074	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cc1a8	FUN_001cc1a8	InputManager__FUN_001cc1a8	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
-001cc224	FUN_001cc224	InputManager__FUN_001cc224	source	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
+001cc224	FUN_001cc224	InputManager::AddNewInputDevice	checklist	checklist-s6-vrshell-guardian-part00.md#19
 001cc304	FUN_001cc304	InputManager__FUN_001cc304	source	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cc444	FUN_001cc444	InputManager__FUN_001cc444	source	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
 001cc6e8	FUN_001cc6e8	InputManager__FUN_001cc6e8	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/InputManager.cpp
@@ -613,7 +613,7 @@ address	ghidra_name	suggested_name	basis	evidence
 001d1d64	FUN_001d1d64	FUN_001d1d64	none	
 001d1d98	FUN_001d1d98	FUN_001d1d98	none	
 001d1e58	FUN_001d1e58	FUN_001d1e58	none	
-001d1f20	FUN_001d1f20	FUN_001d1f20	none	
+001d1f20	FUN_001d1f20	ControllerPointer::SetupLaserVisual	checklist	checklist-s6-vrshell-guardian-part00.md#20
 001d2260	FUN_001d2260	ControllerPointer__FUN_001d2260	source	arvr/apps/SystemShell/VrShell/Src/Input/ControllerPointer.cpp
 001d2660	FUN_001d2660	FUN_001d2660	none	
 001d2754	FUN_001d2754	FUN_001d2754	none	
@@ -1013,7 +1013,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00200d5c	_INIT_53	_INIT_53	symbol	
 00200da0	_INIT_55	_INIT_55	symbol	
 002014c8	FUN_002014c8	FUN_002014c8	none	
-00201500	FUN_00201500	TrackedController__FUN_00201500	source	arvr/apps/SystemShell/VrShell/Src/Input/TrackedController.cpp
+00201500	FUN_00201500	TrackedController::Ctor	checklist	checklist-s6-vrshell-guardian-part00.md#21
 002018f8	FUN_002018f8	TrackedController__FUN_002018f8	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/TrackedController.cpp
 00201984	FUN_00201984	TrackedController__FUN_00201984	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/TrackedController.cpp
 00201a44	FUN_00201a44	TrackedController__FUN_00201a44	neighbor	arvr/apps/SystemShell/VrShell/Src/Input/TrackedController.cpp
@@ -1040,7 +1040,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0020533c	FUN_0020533c	FUN_0020533c	none	
 00205974	FUN_00205974	FUN_00205974	none	
 00205aac	FUN_00205aac	FUN_00205aac	none	
-00205bd0	FUN_00205bd0	FUN_00205bd0	none	
+00205bd0	FUN_00205bd0	TrackedHandPointer::Ctor	checklist	checklist-s6-vrshell-guardian-part00.md#22
 00205d98	FUN_00205d98	FUN_00205d98	none	
 00205e28	FUN_00205e28	FUN_00205e28	none	
 00206534	FUN_00206534	FUN_00206534	none	
@@ -1067,11 +1067,11 @@ address	ghidra_name	suggested_name	basis	evidence
 00208338	FUN_00208338	FUN_00208338	none	
 00208440	_INIT_56	_INIT_56	symbol	
 0020851c	FUN_0020851c	FUN_0020851c	none	
-00208530	FUN_00208530	FUN_00208530	none	
+00208530	FUN_00208530	TrackedHandPointer::Create	checklist	checklist-s6-vrshell-guardian-part00.md#23
 0020857c	FUN_0020857c	FUN_0020857c	none	
 002085a8	_INIT_57	_INIT_57	symbol	
 002085dc	FUN_002085dc	FUN_002085dc	none	
-0020860c	FUN_0020860c	FUN_0020860c	none	
+0020860c	FUN_0020860c	TrackedHandPointer::Reset	checklist	checklist-s6-vrshell-guardian-part00.md#24
 00208624	FUN_00208624	FUN_00208624	none	
 00208632	FUN_00208632	FUN_00208632	none	
 00208804	FUN_00208804	FUN_00208804	none	
@@ -1243,7 +1243,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00215360	FUN_00215360	FUN_00215360	none	
 0021545c	FUN_0021545c	FUN_0021545c	none	
 00215518	FUN_00215518	FUN_00215518	none	
-00215698	FUN_00215698	FUN_00215698	none	
+00215698	FUN_00215698	ShellConfig::SelectByDeviceMode	checklist	checklist-s6-vrshell-guardian-part00.md#25
 00215744	FUN_00215744	FUN_00215744	none	
 00215818	FUN_00215818	ShellInitHelpers__FUN_00215818	source	arvr/apps/SystemShell/VrShell/Src/AppShared/ShellInitHelpers.cpp
 002158ec	FUN_002158ec	FUN_002158ec	none	
@@ -1255,11 +1255,11 @@ address	ghidra_name	suggested_name	basis	evidence
 002175a8	FUN_002175a8	FUN_002175a8	none	
 002175f6	FUN_002175f6	FUN_002175f6	none	
 00217612	FUN_00217612	FUN_00217612	none	
-00217632	FUN_00217632	FUN_00217632	none	
+00217632	FUN_00217632	GuardianQuickToggle::Invoke	checklist	checklist-s6-vrshell-guardian-part00.md#26
 00217664	FUN_00217664	FUN_00217664	none	
 002178b0	FUN_002178b0	FUN_002178b0	none	
 00217966	FUN_00217966	FUN_00217966	none	
-0021797a	FUN_0021797a	FUN_0021797a	none	
+0021797a	FUN_0021797a	GuardianQuickToggle::GetVisualState	checklist	checklist-s6-vrshell-guardian-part00.md#27
 0021798e	FUN_0021798e	FUN_0021798e	none	
 002179a2	FUN_002179a2	FUN_002179a2	none	
 00217a38	FUN_00217a38	FUN_00217a38	none	
@@ -3267,7 +3267,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002702d8	FUN_002702d8	FUN_002702d8	none	
 00270388	FUN_00270388	FUN_00270388	none	
 00270480	FUN_00270480	FUN_00270480	none	
-00270584	FUN_00270584	FUN_00270584	none	
+00270584	FUN_00270584	ShellRuntimeEvents::RegisterForceShowGuardianEventType	checklist	checklist-s6-vrshell-guardian-part00.md#28
 00270634	FUN_00270634	FUN_00270634	none	
 00270780	FUN_00270780	FUN_00270780	none	
 00270838	FUN_00270838	std::string	tag	std::string
@@ -3277,7 +3277,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00270bb8	FUN_00270bb8	std::string	tag	std::string
 00270cc4	FUN_00270cc4	FUN_00270cc4	none	
 00270d78	FUN_00270d78	FUN_00270d78	none	
-00270f38	FUN_00270f38	FUN_00270f38	none	
+00270f38	FUN_00270f38	ShellRuntimeEvents::RegistrySubclassCtor	checklist	checklist-s6-vrshell-guardian-part00.md#29
 00270f54	FUN_00270f54	FUN_00270f54	none	
 00271248	Initialize	Initialize	symbol	
 00271290	FUN_00271290	FUN_00271290	none	
@@ -3291,7 +3291,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0027185e	FUN_0027185e	FUN_0027185e	none	
 00271896	FUN_00271896	FUN_00271896	none	
 0027189a	FUN_0027189a	FUN_0027189a	none	
-00271b30	FUN_00271b30	FUN_00271b30	none	
+00271b30	FUN_00271b30	ShellRuntimeEvents::BuildEventTypeTable	checklist	checklist-s6-vrshell-guardian-part00.md#30
 002722e0	FUN_002722e0	FUN_002722e0	none	
 00272460	FUN_00272460	FUN_00272460	none	
 00272490	FUN_00272490	FUN_00272490	none	
@@ -3301,7 +3301,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0027260c	FUN_0027260c	FUN_0027260c	none	
 002726a0	FUN_002726a0	FUN_002726a0	none	
 002726d0	FUN_002726d0	FUN_002726d0	none	
-00272704	FUN_00272704	FUN_00272704	none	
+00272704	FUN_00272704	ShellRuntimeEvents::DecodeForceShowGuardianEvent	checklist	checklist-s6-vrshell-guardian-part00.md#31
 002727a0	FUN_002727a0	FUN_002727a0	none	
 002727d0	FUN_002727d0	FUN_002727d0	none	
 00272804	FUN_00272804	FUN_00272804	none	
@@ -3611,9 +3611,9 @@ address	ghidra_name	suggested_name	basis	evidence
 00288180	FUN_00288180	FUN_00288180	none	
 00288210	FUN_00288210	FUN_00288210	none	
 002882a0	FUN_002882a0	FUN_002882a0	none	
-00288334	FUN_00288334	FUN_00288334	none	
-002883cc	FUN_002883cc	FUN_002883cc	none	
-00288464	FUN_00288464	FUN_00288464	none	
+00288334	FUN_00288334	MrServiceClient::SetGuardianBoundary	checklist	checklist-s6-vrshell-guardian-part00.md#32
+002883cc	FUN_002883cc	MrServiceClient::SetGuardianSurfaces	checklist	checklist-s6-vrshell-guardian-part00.md#33
+00288464	FUN_00288464	MrServiceClient::SendGuardianEvent	checklist	checklist-s6-vrshell-guardian-part00.md#34
 002884ec	FUN_002884ec	FUN_002884ec	none	
 0028858c	FUN_0028858c	FUN_0028858c	none	
 0028860c	FUN_0028860c	FUN_0028860c	none	
@@ -3659,13 +3659,13 @@ address	ghidra_name	suggested_name	basis	evidence
 0028ccb8	FUN_0028ccb8	FUN_0028ccb8	none	
 0028d16c	FUN_0028d16c	FUN_0028d16c	none	
 0028d33c	FUN_0028d33c	mr::MrFeatureOperationType	tag	mr::MrFeatureOperationType
-0028d5ec	FUN_0028d5ec	FUN_0028d5ec	none	
-0028d848	FUN_0028d848	FUN_0028d848	none	
-0028dca8	FUN_0028dca8	FUN_0028dca8	none	
-0028de78	FUN_0028de78	FUN_0028de78	none	
+0028d5ec	FUN_0028d5ec	Glue::IpcStubMrFreespaceSetGuardianBoundary	checklist	checklist-s6-vrshell-guardian-part00.md#35
+0028d848	FUN_0028d848	Glue::CallServerAndWaitSetGuardianBoundary	checklist	checklist-s6-vrshell-guardian-part00.md#36
+0028dca8	FUN_0028dca8	Glue::SerializeRequestHeaderSetGuardianBoundary	checklist	checklist-s6-vrshell-guardian-part00.md#37
+0028de78	FUN_0028de78	Glue::IpcStubMrFreespaceSetGuardianSurfaces	checklist	checklist-s6-vrshell-guardian-part00.md#38
 0028e0d4	FUN_0028e0d4	FUN_0028e0d4	none	
 0028e3ec	FUN_0028e3ec	FUN_0028e3ec	none	
-0028e8a0	FUN_0028e8a0	FUN_0028e8a0	none	
+0028e8a0	FUN_0028e8a0	Glue::SerializeRequestMrFreespaceGuardianEvent	checklist	checklist-s6-vrshell-guardian-part00.md#41
 0028eaa8	FUN_0028eaa8	FUN_0028eaa8	none	
 0028ed5c	FUN_0028ed5c	FUN_0028ed5c	none	
 0028f1bc	FUN_0028f1bc	FUN_0028f1bc	none	
@@ -3673,9 +3673,9 @@ address	ghidra_name	suggested_name	basis	evidence
 0028f894	FUN_0028f894	FUN_0028f894	none	
 0028fb48	FUN_0028fb48	FUN_0028fb48	none	
 0028ffa8	FUN_0028ffa8	FUN_0028ffa8	none	
-00290478	FUN_00290478	FUN_00290478	none	
+00290478	FUN_00290478	Glue::IpcStubMrIntrusionDetectionSetConfigV2	checklist	checklist-s6-vrshell-guardian-part00.md#42
 002906d4	FUN_002906d4	FUN_002906d4	none	
-00290b34	FUN_00290b34	FUN_00290b34	none	
+00290b34	FUN_00290b34	Glue::SerializeRequestHeaderIntrusionDetectionConfig	checklist	checklist-s6-vrshell-guardian-part00.md#43
 00290d04	FUN_00290d04	FUN_00290d04	none	
 00290f60	FUN_00290f60	FUN_00290f60	none	
 002913c0	FUN_002913c0	FUN_002913c0	none	
@@ -3841,12 +3841,12 @@ address	ghidra_name	suggested_name	basis	evidence
 0029e67c	FUN_0029e67c	DialogControllerManager__FUN_0029e67c	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029e6f4	FUN_0029e6f4	DialogControllerManager::BeginFrame	tag	DialogControllerManager::BeginFrame
 0029e96c	FUN_0029e96c	DialogControllerManager__FUN_0029e96c	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
-0029ea5e	FUN_0029ea5e	DialogControllerManager__FUN_0029ea5e	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
+0029ea5e	FUN_0029ea5e	DialogControllerManager::UpdateFrame	checklist	checklist-s6-vrshell-guardian-part00.md#44
 0029eb1c	FUN_0029eb1c	DialogControllerManager__FUN_0029eb1c	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029eb34	FUN_0029eb34	DialogControllerManager__FUN_0029eb34	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029edd8	FUN_0029edd8	DialogControllerManager__FUN_0029edd8	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029f1b4	FUN_0029f1b4	DialogControllerManager__FUN_0029f1b4	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
-0029f2e4	FUN_0029f2e4	DialogControllerManager__FUN_0029f2e4	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
+0029f2e4	FUN_0029f2e4	DialogControllerManager::DispatchResults	checklist	checklist-s6-vrshell-guardian-part00.md#45
 0029f4b4	FUN_0029f4b4	DialogControllerManager__FUN_0029f4b4	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029f524	FUN_0029f524	DialogControllerManager__FUN_0029f524	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029f5dc	FUN_0029f5dc	DialogControllerManager__FUN_0029f5dc	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
@@ -3867,11 +3867,11 @@ address	ghidra_name	suggested_name	basis	evidence
 0029fc8a	FUN_0029fc8a	DialogControllerManager__FUN_0029fc8a	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029fc96	FUN_0029fc96	DialogControllerManager__FUN_0029fc96	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 0029fcac	FUN_0029fcac	DialogControllerManager__FUN_0029fcac	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
-0029fcfc	FUN_0029fcfc	DialogControllerManager__FUN_0029fcfc	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
+0029fcfc	FUN_0029fcfc	DialogControllerManager::HandleSystemDialogResult	checklist	checklist-s6-vrshell-guardian-part00.md#46
 002a0808	FUN_002a0808	DialogControllerManager__FUN_002a0808	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 002a0950	FUN_002a0950	DialogControllerManager__FUN_002a0950	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
 002a0af8	FUN_002a0af8	SystemDialogController::SystemDialogForNonModalHost	tag	SystemDialogController::SystemDialogForNonModalHost
-002a0cc4	FUN_002a0cc4	DialogControllerManager__FUN_002a0cc4	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/DialogControllerManager.cpp
+002a0cc4	FUN_002a0cc4	DialogControllerManager::HandleLaunchCheckResults	checklist	checklist-s6-vrshell-guardian-part00.md#47
 002a189c	FUN_002a189c	FUN_002a189c	none	
 002a1b40	FUN_002a1b40	FUN_002a1b40	none	
 002a1d5c	FUN_002a1d5c	FUN_002a1d5c	none	
@@ -3958,9 +3958,9 @@ address	ghidra_name	suggested_name	basis	evidence
 002aa864	FUN_002aa864	LaunchController__FUN_002aa864	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/LaunchController.cpp
 002aac78	FUN_002aac78	LaunchController__FUN_002aac78	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/LaunchController.cpp
 002aae10	FUN_002aae10	SystemUXController::AndroidPanelAppsInvalidLaunch	tag	SystemUXController::AndroidPanelAppsInvalidLaunch
-002ab89c	FUN_002ab89c	LaunchController__FUN_002ab89c	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/LaunchController.cpp
+002ab89c	FUN_002ab89c	SystemuxUriRouter::Route	checklist	checklist-s6-vrshell-guardian-part01.md#1
 002abbb4	FUN_002abbb4	LaunchController__FUN_002abbb4	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/LaunchController.cpp
-002ac07c	FUN_002ac07c	LaunchController__FUN_002ac07c	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/LaunchController.cpp
+002ac07c	FUN_002ac07c	LaunchController::Entry	checklist	checklist-s6-vrshell-guardian-part01.md#2
 002ac464	FUN_002ac464	FUN_002ac464	none	
 002ac7bc	FUN_002ac7bc	FUN_002ac7bc	none	
 002ac8b8	FUN_002ac8b8	FUN_002ac8b8	none	
@@ -4041,7 +4041,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002b425c	FUN_002b425c	SystemKeyboard__FUN_002b425c	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Keyboard/SystemKeyboard.cpp
 002b42c0	FUN_002b42c0	SystemKeyboard__FUN_002b42c0	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Keyboard/SystemKeyboard.cpp
 002b42c6	FUN_002b42c6	SystemKeyboard__FUN_002b42c6	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/Keyboard/SystemKeyboard.cpp
-002b42d4	FUN_002b42d4	SystemKeyboard::ParseShellUri	tag	SystemKeyboard::ParseShellUri
+002b42d4	FUN_002b42d4	SystemKeyboard::HandleKeyboardUri	checklist	checklist-s6-vrshell-guardian-part01.md#3
 002b474e	FUN_002b474e	FUN_002b474e	none	
 002b4a48	FUN_002b4a48	FUN_002b4a48	none	
 002b4ba4	FUN_002b4ba4	FUN_002b4ba4	none	
@@ -4111,10 +4111,10 @@ address	ghidra_name	suggested_name	basis	evidence
 002b9a18	FUN_002b9a18	SystemUXController__FUN_002b9a18	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
 002b9ad0	FUN_002b9ad0	SystemUXController__FUN_002b9ad0	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
 002b9dd2	FUN_002b9dd2	SystemUXController__FUN_002b9dd2	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
-002b9dfc	FUN_002b9dfc	SystemUXController__FUN_002b9dfc	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
-002bad40	FUN_002bad40	SystemUXController__FUN_002bad40	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
+002b9dfc	FUN_002b9dfc	ShellApp::ReportInitialLaunchState	checklist	checklist-s6-vrshell-guardian-part01.md#4
+002bad40	FUN_002bad40	LaunchController::ProcessPendingLaunch	checklist	checklist-s6-vrshell-guardian-part01.md#5
 002bb440	FUN_002bb440	SystemUXController__FUN_002bb440	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
-002bb446	FUN_002bb446	SystemUXController__FUN_002bb446	neighbor	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
+002bb446	FUN_002bb446	ShellApp::DecideHomeIdleState	checklist	checklist-s6-vrshell-guardian-part01.md#6
 002bb510	FUN_002bb510	SystemUXController__FUN_002bb510	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXController.cpp
 002bb64c	FUN_002bb64c	FUN_002bb64c	none	
 002bb7dc	FUN_002bb7dc	FUN_002bb7dc	none	
@@ -4129,7 +4129,7 @@ address	ghidra_name	suggested_name	basis	evidence
 002bb9d0	FUN_002bb9d0	FUN_002bb9d0	none	
 002bb9d6	FUN_002bb9d6	FUN_002bb9d6	none	
 002bb9dc	FUN_002bb9dc	FUN_002bb9dc	none	
-002bb9e2	FUN_002bb9e2	SystemPreferences__FUN_002bb9e2	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
+002bb9e2	FUN_002bb9e2	SystemPreferences::AllowFirstTimeGuardianNux	checklist	checklist-s6-vrshell-guardian-part01.md#7
 002bb9e8	FUN_002bb9e8	SystemPreferences__FUN_002bb9e8	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 002bb9ee	FUN_002bb9ee	FUN_002bb9ee	none	
 002bb9f4	FUN_002bb9f4	NUXController__FUN_002bb9f4	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/NUX/NUXController.cpp
@@ -4140,9 +4140,9 @@ address	ghidra_name	suggested_name	basis	evidence
 002bbd6c	FUN_002bbd6c	FirstTimeNUX__FUN_002bbd6c	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/NUX/FirstTime/FirstTimeNUX.cpp
 002bc018	FUN_002bc018	FUN_002bc018	none	
 002bc080	FUN_002bc080	FUN_002bc080	none	
-002bc090	FUN_002bc090	FUN_002bc090	none	
+002bc090	FUN_002bc090	SystemPreferences::CompleteDeviceStandupNuxStep	checklist	checklist-s6-vrshell-guardian-part01.md#8
 002bc0c4	FUN_002bc0c4	FUN_002bc0c4	none	
-002bc168	FUN_002bc168	FUN_002bc168	none	
+002bc168	FUN_002bc168	ShellApp::BroadcastShellModeChange	checklist	checklist-s6-vrshell-guardian-part01.md#9
 002bc1f8	FUN_002bc1f8	SystemUXControllerHelper__FUN_002bc1f8	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXControllerHelper.cpp
 002bc400	FUN_002bc400	SystemUXControllerHelper__FUN_002bc400	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXControllerHelper.cpp
 002bc4cc	FUN_002bc4cc	SystemUXControllerHelper__FUN_002bc4cc	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/SystemUXControllerHelper.cpp
@@ -4250,9 +4250,9 @@ address	ghidra_name	suggested_name	basis	evidence
 002c43e4	FUN_002c43e4	ShellEnvController__FUN_002c43e4	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
 002c45a2	FUN_002c45a2	ShellEnvController__FUN_002c45a2	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
 002c4630	FUN_002c4630	ShellEnvController__FUN_002c4630	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
-002c4694	FUN_002c4694	ShellEnvController__FUN_002c4694	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
+002c4694	FUN_002c4694	Glue::IpcStubSubmitFrame	checklist	checklist-s6-vrshell-guardian-part01.md#10
 002c4934	FUN_002c4934	ShellEnvController__FUN_002c4934	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
-002c4de0	FUN_002c4de0	ShellEnvController__FUN_002c4de0	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
+002c4de0	FUN_002c4de0	Glue::WriteRuntimeIpcRequestHeader	checklist	checklist-s6-vrshell-guardian-part01.md#11
 002c4fb0	FUN_002c4fb0	ShellEnvController__FUN_002c4fb0	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
 002c503c	FUN_002c503c	ShellEnvController__FUN_002c503c	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
 002c50e8	FUN_002c50e8	ShellEnvController__FUN_002c50e8	neighbor	arvr/apps/SystemShell/VrShell/Src/ShellEnv/ShellEnvController.cpp
@@ -4333,48 +4333,48 @@ address	ghidra_name	suggested_name	basis	evidence
 002d0f70	FUN_002d0f70	FUN_002d0f70	none	
 002d10a8	FUN_002d10a8	FUN_002d10a8	none	
 002d115c	FUN_002d115c	FUN_002d115c	none	
-002d12ec	FUN_002d12ec	FUN_002d12ec	none	
+002d12ec	FUN_002d12ec	Glue::RegisterTypeGuardianSurfaceTransform	checklist	checklist-s6-vrshell-guardian-part01.md#12
 002d13a0	FUN_002d13a0	std::string	tag	std::string
-002d16b4	FUN_002d16b4	FUN_002d16b4	none	
-002d1768	FUN_002d1768	std::vector	tag	std::vector
+002d16b4	FUN_002d16b4	Glue::RegisterTypeGuardianSurfaceData	checklist	checklist-s6-vrshell-guardian-part01.md#13
+002d1768	FUN_002d1768	GuardianSurfaceData::FieldListShell	checklist	checklist-s6-vrshell-guardian-part01.md#14
 002d18fc	FUN_002d18fc	FUN_002d18fc	none	
-002d19c0	FUN_002d19c0	FUN_002d19c0	none	
+002d19c0	FUN_002d19c0	Glue::RegisterTypeBroadcastInitGuardianServiceEventData	checklist	checklist-s6-vrshell-guardian-part01.md#15
 002d1ac4	FUN_002d1ac4	FUN_002d1ac4	none	
 002d1b74	FUN_002d1b74	FUN_002d1b74	none	
-002d1c68	FUN_002d1c68	FUN_002d1c68	none	
+002d1c68	FUN_002d1c68	Glue::RegisterTypeGuardianSetConfigParamReq	checklist	checklist-s6-vrshell-guardian-part01.md#16
 002d1d20	FUN_002d1d20	FUN_002d1d20	none	
-002d1e18	FUN_002d1e18	FUN_002d1e18	none	
+002d1e18	FUN_002d1e18	Glue::RegisterTypeGuardianSystemState	checklist	checklist-s6-vrshell-guardian-part01.md#17
 002d1ed0	FUN_002d1ed0	FUN_002d1ed0	none	
-002d1fc8	FUN_002d1fc8	FUN_002d1fc8	none	
+002d1fc8	FUN_002d1fc8	Glue::RegisterTypeGuardianPackageInfo	checklist	checklist-s6-vrshell-guardian-part01.md#18
 002d207c	FUN_002d207c	std::array	tag	std::array
-002d2170	FUN_002d2170	FUN_002d2170	none	
-002d2228	FUN_002d2228	FUN_002d2228	none	
-002d2304	FUN_002d2304	FUN_002d2304	none	
-002d23b4	FUN_002d23b4	FUN_002d23b4	none	
+002d2170	FUN_002d2170	Glue::RegisterTypeGuardianSystemAndMapState	checklist	checklist-s6-vrshell-guardian-part01.md#19
+002d2228	FUN_002d2228	GuardianSystemAndMapState::FieldList	checklist	checklist-s6-vrshell-guardian-part01.md#20
+002d2304	FUN_002d2304	Glue::RegisterTypeGuardianParamValues	checklist	checklist-s6-vrshell-guardian-part01.md#21
+002d23b4	FUN_002d23b4	GuardianSettingsConfig::FieldList	checklist	checklist-s6-vrshell-guardian-part01.md#22
 002d2ad8	FUN_002d2ad8	FUN_002d2ad8	none	
 002d2b90	FUN_002d2b90	FUN_002d2b90	none	
 002d2dcc	FUN_002d2dcc	FUN_002d2dcc	none	
 002d2e7c	FUN_002d2e7c	FUN_002d2e7c	none	
 002d2f58	FUN_002d2f58	FUN_002d2f58	none	
 002d300c	FUN_002d300c	std::array	tag	std::array
-002d3100	FUN_002d3100	FUN_002d3100	none	
-002d31b8	FUN_002d31b8	FUN_002d31b8	none	
+002d3100	FUN_002d3100	Glue::RegisterTypeGuardianDialogInfo	checklist	checklist-s6-vrshell-guardian-part01.md#23
+002d31b8	FUN_002d31b8	GuardianDialogInfo::FieldList	checklist	checklist-s6-vrshell-guardian-part01.md#24
 002d3644	FUN_002d3644	FUN_002d3644	none	
 002d36f8	FUN_002d36f8	std::array	tag	std::array
-002d38d0	FUN_002d38d0	GuardianController__FUN_002d38d0	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d4960	FUN_002d4960	GuardianController__FUN_002d4960	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d38d0	FUN_002d38d0	GuardianController::Ctor	checklist	checklist-s6-vrshell-guardian-part01.md#25
+002d4960	FUN_002d4960	GuardianSdkClientState::Ctor	checklist	checklist-s6-vrshell-guardian-part01.md#26
 002d50e8	FUN_002d50e8	GuardianController__FUN_002d50e8	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d50f6	FUN_002d50f6	GuardianController__FUN_002d50f6	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d5110	FUN_002d5110	GuardianController__FUN_002d5110	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d534c	FUN_002d534c	GuardianController__FUN_002d534c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d551c	FUN_002d551c	GuardianController::BeginFrame	tag	GuardianController::BeginFrame
-002d55b8	FUN_002d55b8	GuardianController__FUN_002d55b8	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d5748	FUN_002d5748	GuardianController__FUN_002d5748	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d57ee	FUN_002d57ee	GuardianController__FUN_002d57ee	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d58e0	FUN_002d58e0	GuardianController__FUN_002d58e0	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d551c	FUN_002d551c	GuardianController::BeginFrame	checklist	checklist-s6-vrshell-guardian-part01.md#27
+002d55b8	FUN_002d55b8	GuardianController::PushMrSurfaceState	checklist	checklist-s6-vrshell-guardian-part01.md#28
+002d5748	FUN_002d5748	GuardianController::RefreshSystemAndMapState	checklist	checklist-s6-vrshell-guardian-part01.md#29
+002d57ee	FUN_002d57ee	GuardianController::OnSetupActiveEdge	checklist	checklist-s6-vrshell-guardian-part01.md#30
+002d58e0	FUN_002d58e0	GuardianController::OnNonGuardianDialogWithSetup	checklist	checklist-s6-vrshell-guardian-part01.md#31
 002d59a4	FUN_002d59a4	GuardianController__FUN_002d59a4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d5ad0	FUN_002d5ad0	GuardianController__FUN_002d5ad0	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d5ba4	FUN_002d5ba4	GuardianController__FUN_002d5ba4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d5ad0	FUN_002d5ad0	GuardianController::GetForegroundPackage	checklist	checklist-s6-vrshell-guardian-part01.md#32
+002d5ba4	FUN_002d5ba4	GuardianController::SetupActive	checklist	checklist-s6-vrshell-guardian-part01.md#33
 002d5c06	FUN_002d5c06	GuardianController__FUN_002d5c06	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d5c68	FUN_002d5c68	GuardianController__FUN_002d5c68	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d5d40	FUN_002d5d40	GuardianController__FUN_002d5d40	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
@@ -4382,58 +4382,58 @@ address	ghidra_name	suggested_name	basis	evidence
 002d5d7c	FUN_002d5d7c	GuardianController__FUN_002d5d7c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d5d9a	FUN_002d5d9a	GuardianController__FUN_002d5d9a	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d5db8	FUN_002d5db8	GuardianController__FUN_002d5db8	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d5dc0	FUN_002d5dc0	GuardianController__FUN_002d5dc0	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d5dc0	FUN_002d5dc0	GuardianController::SetEnvironmentUri	checklist	checklist-s6-vrshell-guardian-part01.md#34
 002d5e7a	FUN_002d5e7a	GuardianController__FUN_002d5e7a	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d5ef4	FUN_002d5ef4	GuardianController__FUN_002d5ef4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d5ef4	FUN_002d5ef4	GuardianController::CompositorHook	checklist	checklist-s6-vrshell-guardian-part01.md#35
 002d627a	FUN_002d627a	GuardianController__FUN_002d627a	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d62de	FUN_002d62de	GuardianController__FUN_002d62de	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d6340	FUN_002d6340	GuardianController__FUN_002d6340	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d65b4	FUN_002d65b4	GuardianController__FUN_002d65b4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d6620	FUN_002d6620	GuardianController__FUN_002d6620	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d69a8	FUN_002d69a8	GuardianController__FUN_002d69a8	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d62de	FUN_002d62de	GuardianController::GetPassthroughPercent	checklist	checklist-s6-vrshell-guardian-part01.md#36
+002d6340	FUN_002d6340	GuardianController::EndFrame	checklist	checklist-s6-vrshell-guardian-part01.md#37
+002d65b4	FUN_002d65b4	GuardianController::IsPassthroughActive	checklist	checklist-s6-vrshell-guardian-part01.md#38
+002d6620	FUN_002d6620	GuardianController::GetDrawToolPointerPose	checklist	checklist-s6-vrshell-guardian-part01.md#39
+002d69a8	FUN_002d69a8	GuardianController::PlayAudio	checklist	checklist-s6-vrshell-guardian-part01.md#40
 002d75a8	FUN_002d75a8	GuardianController__FUN_002d75a8	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d75d0	FUN_002d75d0	GuardianController__FUN_002d75d0	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d75fa	FUN_002d75fa	GuardianController__FUN_002d75fa	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d762c	FUN_002d762c	GuardianController__FUN_002d762c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d762c	FUN_002d762c	GuardianController::SendFixedRequest	checklist	checklist-s6-vrshell-guardian-part01.md#41
 002d764e	FUN_002d764e	GuardianController__FUN_002d764e	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
 002d7664	FUN_002d7664	GuardianController__FUN_002d7664	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7672	FUN_002d7672	GuardianController__FUN_002d7672	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d77bc	FUN_002d77bc	GuardianController__FUN_002d77bc	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d786c	FUN_002d786c	GuardianController__FUN_002d786c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d7672	FUN_002d7672	GuardianController::HasDeskSurface	checklist	checklist-s6-vrshell-guardian-part01.md#42
+002d77bc	FUN_002d77bc	GuardianController::SurfaceStatePredicate	checklist	checklist-s6-vrshell-guardian-part01.md#43
+002d786c	FUN_002d786c	GuardianController::HasCouchOrOtherSurface	checklist	checklist-s6-vrshell-guardian-part01.md#44
 002d79f0	FUN_002d79f0	GuardianController__FUN_002d79f0	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7bf0	FUN_002d7bf0	GuardianController__FUN_002d7bf0	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7c54	FUN_002d7c54	GuardianController__FUN_002d7c54	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7e7c	FUN_002d7e7c	GuardianController__FUN_002d7e7c	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7f58	FUN_002d7f58	GuardianController__FUN_002d7f58	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d7fce	FUN_002d7fce	GuardianController__FUN_002d7fce	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d8000	FUN_002d8000	GuardianController__FUN_002d8000	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d8024	FUN_002d8024	GuardianController__FUN_002d8024	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d8398	FUN_002d8398	GuardianController__FUN_002d8398	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d855c	FUN_002d855c	GuardianController__FUN_002d855c	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d7bf0	FUN_002d7bf0	GuardianController::GetDialogBoolAt9	checklist	checklist-s6-vrshell-guardian-part01.md#45
+002d7c54	FUN_002d7c54	GuardianController::GetShellGuardianState	checklist	checklist-s6-vrshell-guardian-part01.md#46
+002d7e7c	FUN_002d7e7c	GuardianController::DumpSystemFlags	checklist	checklist-s6-vrshell-guardian-part02.md#1
+002d7f58	FUN_002d7f58	GuardianController::IsPassthroughFull	checklist	checklist-s6-vrshell-guardian-part02.md#2
+002d7fce	FUN_002d7fce	GuardianController::SetConfigParam20	checklist	checklist-s6-vrshell-guardian-part02.md#3
+002d8000	FUN_002d8000	GuardianController::StartGuardianSetup	checklist	checklist-s6-vrshell-guardian-part02.md#4
+002d8024	FUN_002d8024	GuardianController::HandleDialogResult	checklist	checklist-s6-vrshell-guardian-part02.md#5
+002d8398	FUN_002d8398	GuardianController::HandleSurfaceDialogResult	checklist	checklist-s6-vrshell-guardian-part02.md#6
+002d855c	FUN_002d855c	GuardianController::HandleSpaceSwitchDialogResult	checklist	checklist-s6-vrshell-guardian-part02.md#7
 002d86dc	FUN_002d86dc	FUN_002d86dc	none	
-002d8816	FUN_002d8816	FUN_002d8816	none	
-002d891a	FUN_002d891a	FUN_002d891a	none	
+002d8816	FUN_002d8816	GuardianController::SetConfigParam10	checklist	checklist-s6-vrshell-guardian-part02.md#8
+002d891a	FUN_002d891a	GuardianController::GetServiceStateBool	checklist	checklist-s6-vrshell-guardian-part02.md#9
 002d897c	FUN_002d897c	FUN_002d897c	none	
 002d89e8	FUN_002d89e8	FUN_002d89e8	none	
-002d8a54	FUN_002d8a54	FUN_002d8a54	none	
+002d8a54	FUN_002d8a54	GuardianController::IsPassthroughShowing	checklist	checklist-s6-vrshell-guardian-part02.md#10
 002d8bca	FUN_002d8bca	FUN_002d8bca	none	
 002d8c36	FUN_002d8c36	FUN_002d8c36	none	
-002d8c5a	FUN_002d8c5a	FUN_002d8c5a	none	
+002d8c5a	FUN_002d8c5a	GuardianController::OnShellModeChange	checklist	checklist-s6-vrshell-guardian-part02.md#11
 002d8c7e	FUN_002d8c7e	SystemPreferences__FUN_002d8c7e	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
-002d8ca8	FUN_002d8ca8	GuardianController::ParseShellUri	tag	GuardianController::ParseShellUri
-002d94e4	FUN_002d94e4	GuardianController__FUN_002d94e4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d8ca8	FUN_002d8ca8	GuardianController::ParseSystemuxUri	checklist	checklist-s6-vrshell-guardian-part02.md#12
+002d94e4	FUN_002d94e4	GuardianController::FeedDrawDeskWorkroomsAction	checklist	checklist-s6-vrshell-guardian-part02.md#13
 002d9608	FUN_002d9608	GuardianController__FUN_002d9608	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
-002d961c	FUN_002d961c	GuardianController__FUN_002d961c	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianController.cpp
+002d961c	FUN_002d961c	GuardianController::BlocksLaunching	checklist	checklist-s6-vrshell-guardian-part02.md#14
 002d9774	FUN_002d9774	SystemPreferences__FUN_002d9774	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
-002d977e	FUN_002d977e	FUN_002d977e	none	
+002d977e	FUN_002d977e	GuardianController::GetServiceStateBoolAtE	checklist	checklist-s6-vrshell-guardian-part02.md#15
 002d97d6	FUN_002d97d6	FUN_002d97d6	none	
 002d97e4	FUN_002d97e4	FUN_002d97e4	none	
 002d9814	FUN_002d9814	FUN_002d9814	none	
-002d9848	FUN_002d9848	FUN_002d9848	none	
+002d9848	FUN_002d9848	GuardianController::DecodeBroadcastInitEvent	checklist	checklist-s6-vrshell-guardian-part02.md#16
 002d98e4	FUN_002d98e4	FUN_002d98e4	none	
 002d9914	FUN_002d9914	FUN_002d9914	none	
 002d9948	FUN_002d9948	FUN_002d9948	none	
-002d99e0	FUN_002d99e0	FUN_002d99e0	none	
+002d99e0	FUN_002d99e0	GuardianSdkClient::Connect	checklist	checklist-s6-vrshell-guardian-part02.md#17
 002d9b88	FUN_002d9b88	FUN_002d9b88	none	
 002d9bf0	FUN_002d9bf0	FUN_002d9bf0	none	
 002d9c58	FUN_002d9c58	FUN_002d9c58	none	
@@ -4448,37 +4448,37 @@ address	ghidra_name	suggested_name	basis	evidence
 002da294	FUN_002da294	FUN_002da294	none	
 002da358	FUN_002da358	FUN_002da358	none	
 002da658	FUN_002da658	FUN_002da658	none	
-002dab0c	FUN_002dab0c	FUN_002dab0c	none	
-002daca8	FUN_002daca8	FUN_002daca8	none	
+002dab0c	FUN_002dab0c	Glue::WriteSharedStateGuardianParamValues	checklist	checklist-s6-vrshell-guardian-part02.md#18
+002daca8	FUN_002daca8	Glue::ReadSharedStateGuardianParamValues	checklist	checklist-s6-vrshell-guardian-part02.md#19
 002dae30	FUN_002dae30	FUN_002dae30	none	
 002db06c	FUN_002db06c	FUN_002db06c	none	
 002db164	FUN_002db164	FUN_002db164	none	
 002db61c	FUN_002db61c	FUN_002db61c	none	
 002dbb54	FUN_002dbb54	FUN_002dbb54	none	
-002dbd90	FUN_002dbd90	FUN_002dbd90	none	
+002dbd90	FUN_002dbd90	GuardianSdkClient::SetGuardianHitDialogNoWait	checklist	checklist-s6-vrshell-guardian-part02.md#20
 002dc0a8	FUN_002dc0a8	FUN_002dc0a8	none	
 002dc560	FUN_002dc560	FUN_002dc560	none	
 002dc81c	FUN_002dc81c	FUN_002dc81c	none	
 002dccd4	FUN_002dccd4	FUN_002dccd4	none	
 002dcea4	FUN_002dcea4	FUN_002dcea4	none	
-002dd0e0	FUN_002dd0e0	FUN_002dd0e0	none	
+002dd0e0	FUN_002dd0e0	GuardianSdkClient::ClearGuardianDataNoWait	checklist	checklist-s6-vrshell-guardian-part02.md#21
 002dd31c	FUN_002dd31c	FUN_002dd31c	none	
 002dd420	FUN_002dd420	FUN_002dd420	none	
 002dd8d8	FUN_002dd8d8	FUN_002dd8d8	none	
 002ddaec	FUN_002ddaec	FUN_002ddaec	none	
-002ddd28	FUN_002ddd28	FUN_002ddd28	none	
-002ddfe4	FUN_002ddfe4	FUN_002ddfe4	none	
-002de49c	FUN_002de49c	FUN_002de49c	none	
-002de66c	FUN_002de66c	FUN_002de66c	none	
+002ddd28	FUN_002ddd28	GuardianSdkClient::SetConfigParamNoWait	checklist	checklist-s6-vrshell-guardian-part02.md#22
+002ddfe4	FUN_002ddfe4	GuardianSdkClient::TransportSetConfigParam	checklist	checklist-s6-vrshell-guardian-part02.md#23
+002de49c	FUN_002de49c	GuardianSdkClient::WriteSetConfigParamRequest	checklist	checklist-s6-vrshell-guardian-part02.md#24
+002de66c	FUN_002de66c	GuardianSdkClient::StartGuardianSetupNoWait	checklist	checklist-s6-vrshell-guardian-part02.md#25
 002de8a8	FUN_002de8a8	FUN_002de8a8	none	
 002deb64	FUN_002deb64	FUN_002deb64	none	
 002df01c	FUN_002df01c	FUN_002df01c	none	
 002df1ec	FUN_002df1ec	FUN_002df1ec	none	
 002df4ec	FUN_002df4ec	FUN_002df4ec	none	
-002df998	FUN_002df998	FUN_002df998	none	
+002df998	FUN_002df998	GuardianSdkClient::SetGuardianMode	checklist	checklist-s6-vrshell-guardian-part02.md#26
 002dfc88	FUN_002dfc88	FUN_002dfc88	none	
 002e013c	FUN_002e013c	FUN_002e013c	none	
-002e0378	FUN_002e0378	FUN_002e0378	none	
+002e0378	FUN_002e0378	GuardianSdkClient::SetLaserPoseOffsetNoWait	checklist	checklist-s6-vrshell-guardian-part02.md#27
 002e0630	FUN_002e0630	FUN_002e0630	none	
 002e0ae8	FUN_002e0ae8	FUN_002e0ae8	none	
 002e0cb8	FUN_002e0cb8	FUN_002e0cb8	none	
@@ -4492,15 +4492,15 @@ address	ghidra_name	suggested_name	basis	evidence
 002e1726	FUN_002e1726	FUN_002e1726	none	
 002e182a	FUN_002e182a	FUN_002e182a	none	
 002e183a	FUN_002e183a	FUN_002e183a	none	
-002e18e0	FUN_002e18e0	FUN_002e18e0	none	
-002e1a7c	FUN_002e1a7c	FUN_002e1a7c	none	
+002e18e0	FUN_002e18e0	Glue::WriteSharedStateGuardianSystemState	checklist	checklist-s6-vrshell-guardian-part02.md#28
+002e1a7c	FUN_002e1a7c	Glue::ReadSharedStateGuardianSystemState	checklist	checklist-s6-vrshell-guardian-part02.md#29
 002e1c04	FUN_002e1c04	FUN_002e1c04	none	
 002e1da0	FUN_002e1da0	FUN_002e1da0	none	
-002e1f28	FUN_002e1f28	FUN_002e1f28	none	
-002e20c4	FUN_002e20c4	FUN_002e20c4	none	
+002e1f28	FUN_002e1f28	Glue::WriteSharedStateGuardianDialogInfo	checklist	checklist-s6-vrshell-guardian-part02.md#30
+002e20c4	FUN_002e20c4	Glue::ReadSharedStateGuardianDialogInfo	checklist	checklist-s6-vrshell-guardian-part02.md#31
 002e224c	FUN_002e224c	FUN_002e224c	none	
-002e234c	FUN_002e234c	FUN_002e234c	none	
-002e24e8	FUN_002e24e8	FUN_002e24e8	none	
+002e234c	FUN_002e234c	Glue::WriteSharedStateGuardianSurfaceData	checklist	checklist-s6-vrshell-guardian-part02.md#32
+002e24e8	FUN_002e24e8	Glue::ReadSharedStateGuardianSurfaceData	checklist	checklist-s6-vrshell-guardian-part02.md#33
 002e2670	FUN_002e2670	FUN_002e2670	none	
 002e27c0	FUN_002e27c0	FUN_002e27c0	none	
 002e2908	FUN_002e2908	FUN_002e2908	none	
@@ -4511,10 +4511,10 @@ address	ghidra_name	suggested_name	basis	evidence
 002e2f68	FUN_002e2f68	FUN_002e2f68	none	
 002e3104	FUN_002e3104	FUN_002e3104	none	
 002e328c	FUN_002e328c	FUN_002e328c	none	
-002e331c	FUN_002e331c	FUN_002e331c	none	
-002e34b8	FUN_002e34b8	FUN_002e34b8	none	
-002e3640	FUN_002e3640	FUN_002e3640	none	
-002e37dc	FUN_002e37dc	FUN_002e37dc	none	
+002e331c	FUN_002e331c	Glue::WriteSharedStateGuardianPackageInfo	checklist	checklist-s6-vrshell-guardian-part02.md#34
+002e34b8	FUN_002e34b8	Glue::ReadSharedStateGuardianPackageInfo	checklist	checklist-s6-vrshell-guardian-part02.md#35
+002e3640	FUN_002e3640	Glue::WriteSharedStateSystemAndMapState	checklist	checklist-s6-vrshell-guardian-part02.md#36
+002e37dc	FUN_002e37dc	Glue::ReadSharedStateSystemAndMapState	checklist	checklist-s6-vrshell-guardian-part02.md#37
 002e3964	_INIT_178	_INIT_178	symbol	
 002e39bc	FUN_002e39bc	FUN_002e39bc	none	
 002e3bc4	_INIT_179	_INIT_179	symbol	
@@ -4522,19 +4522,19 @@ address	ghidra_name	suggested_name	basis	evidence
 002e4188	FUN_002e4188	FUN_002e4188	none	
 002e4202	FUN_002e4202	FUN_002e4202	none	
 002e42ba	FUN_002e42ba	FUN_002e42ba	none	
-002e4320	FUN_002e4320	GuardianEnvironment__FUN_002e4320	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
+002e4320	FUN_002e4320	GuardianEnvironment::SyncSurfaceEntities	checklist	checklist-s6-vrshell-guardian-part02.md#38
 002e492c	FUN_002e492c	GuardianEnvironment__FUN_002e492c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
 002e49ac	FUN_002e49ac	GuardianEnvironment__FUN_002e49ac	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
 002e4a40	FUN_002e4a40	GuardianEnvironment__FUN_002e4a40	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
-002e4b80	FUN_002e4b80	GuardianEnvironment__FUN_002e4b80	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
+002e4b80	FUN_002e4b80	GuardianEnvironment::CreateEntity	checklist	checklist-s6-vrshell-guardian-part02.md#39
 002e4ff4	FUN_002e4ff4	GuardianEnvironment__FUN_002e4ff4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
 002e585e	FUN_002e585e	GuardianEnvironment__FUN_002e585e	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
-002e59a0	FUN_002e59a0	GuardianEnvironment__FUN_002e59a0	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
+002e59a0	FUN_002e59a0	GuardianEnvironment::DeleteEntity	checklist	checklist-s6-vrshell-guardian-part02.md#40
 002e5af4	FUN_002e5af4	GuardianEnvironment__FUN_002e5af4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
 002e5e9c	FUN_002e5e9c	GuardianEnvironment__FUN_002e5e9c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
 002e6154	FUN_002e6154	GuardianEnvironment__FUN_002e6154	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
-002e61a8	FUN_002e61a8	GuardianEnvironment__FUN_002e61a8	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
-002e62a4	FUN_002e62a4	GuardianEnvironment__FUN_002e62a4	source	arvr/apps/SystemShell/VrShell/Src/Guardian/GuardianEnvironment.cpp
+002e61a8	FUN_002e61a8	GuardianEnvironment::SetEnvironmentUri	checklist	checklist-s6-vrshell-guardian-part02.md#41
+002e62a4	FUN_002e62a4	GuardianEnvironment::SetMrFurnitureUri	checklist	checklist-s6-vrshell-guardian-part02.md#42
 002e63e8	FUN_002e63e8	FUN_002e63e8	none	
 002e65ac	FUN_002e65ac	FUN_002e65ac	none	
 002e664e	FUN_002e664e	FUN_002e664e	none	
@@ -4553,25 +4553,25 @@ address	ghidra_name	suggested_name	basis	evidence
 002e73c8	FUN_002e73c8	FUN_002e73c8	none	
 002e7418	FUN_002e7418	FUN_002e7418	none	
 002e7444	FUN_002e7444	FUN_002e7444	none	
-002e7474	FUN_002e7474	FUN_002e7474	none	
-002e74b8	FUN_002e74b8	GuardianSetupFlow__FUN_002e74b8	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianSetupFlow.cpp
+002e7474	FUN_002e7474	GuardianSetupFlow::IsActive	checklist	checklist-s6-vrshell-guardian-part02.md#43
+002e74b8	FUN_002e74b8	GuardianSetupFlow::Deactivate	checklist	checklist-s6-vrshell-guardian-part02.md#44
 002e74e4	FUN_002e74e4	FUN_002e74e4	none	
 002e74ea	FUN_002e74ea	FUN_002e74ea	none	
-002e74f4	FUN_002e74f4	FUN_002e74f4	none	
+002e74f4	FUN_002e74f4	GuardianSetupFlow::GetName	checklist	checklist-s6-vrshell-guardian-part02.md#45
 002e7526	FUN_002e7526	FUN_002e7526	none	
 002e7534	FUN_002e7534	FUN_002e7534	none	
 002e7600	FUN_002e7600	ConfigurableDialogController__FUN_002e7600	source	arvr/apps/SystemShell/VrShell/Src/SystemUX/Dialogs/ConfigurableDialogController.cpp
 002e77e8	FUN_002e77e8	FUN_002e77e8	none	
 002e782c	FUN_002e782c	FUN_002e782c	none	
-002e783a	FUN_002e783a	FUN_002e783a	none	
+002e783a	FUN_002e783a	OverlayGuardianFlow::IsRequestingActivation	checklist	checklist-s6-vrshell-guardian-part02.md#46
 002e78f0	FUN_002e78f0	FUN_002e78f0	none	
-002e78f8	FUN_002e78f8	OverlayGuardianFlow::ParseShellUri	tag	OverlayGuardianFlow::ParseShellUri
-002e79a4	FUN_002e79a4	OverlayGuardianFlow__FUN_002e79a4	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp
-002e79dc	FUN_002e79dc	OverlayGuardianFlow__FUN_002e79dc	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp
-002e7a46	FUN_002e7a46	OverlayGuardianFlow__FUN_002e7a46	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp
-002e7a68	FUN_002e7a68	OverlayGuardianFlow::ParseShellUri	tag	OverlayGuardianFlow::ParseShellUri
-002e7b44	FUN_002e7b44	OverlayGuardianFlow__FUN_002e7b44	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp
-002e7b98	FUN_002e7b98	OverlayGuardianFlow__FUN_002e7b98	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/OverlayGuardianFlow.cpp
+002e78f8	FUN_002e78f8	OverlayGuardianFlow::Deactivate	checklist	checklist-s6-vrshell-guardian-part02.md#47
+002e79a4	FUN_002e79a4	OverlayGuardianFlow::GetName	checklist	checklist-s6-vrshell-guardian-part03.md#1
+002e79dc	FUN_002e79dc	OverlayGuardianFlow::BeginFrame	checklist	checklist-s6-vrshell-guardian-part03.md#2
+002e7a46	FUN_002e7a46	OverlayGuardianFlow::EndFrame	checklist	checklist-s6-vrshell-guardian-part03.md#3
+002e7a68	FUN_002e7a68	OverlayGuardianFlow::ParseUri	checklist	checklist-s6-vrshell-guardian-part03.md#4
+002e7b44	FUN_002e7b44	OverlayGuardianFlow::CheckFocusTimeout	checklist	checklist-s6-vrshell-guardian-part03.md#5
+002e7b98	FUN_002e7b98	OverlayGuardianFlow::UpdatePrimaryPackage	checklist	checklist-s6-vrshell-guardian-part03.md#6
 002e7bcc	FUN_002e7bcc	FUN_002e7bcc	none	
 002e7c34	FUN_002e7c34	FUN_002e7c34	none	
 002e7c60	FUN_002e7c60	FUN_002e7c60	none	
@@ -4596,8 +4596,8 @@ address	ghidra_name	suggested_name	basis	evidence
 002e7fe4	FUN_002e7fe4	OverlayDesktopFlow__FUN_002e7fe4	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayDesktopFlow.cpp
 002e7ff4	FUN_002e7ff4	OverlayDesktopFlow__FUN_002e7ff4	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayDesktopFlow.cpp
 002e8024	FUN_002e8024	OverlayDesktopFlow__FUN_002e8024	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayDesktopFlow.cpp
-002e805c	FUN_002e805c	FUN_002e805c	none	
-002e8114	FUN_002e8114	FUN_002e8114	none	
+002e805c	FUN_002e805c	OverlayDesktopFlow::BeginFrame	checklist	checklist-s6-vrshell-guardian-part03.md#7
+002e8114	FUN_002e8114	OverlayDesktopFlow::EndFrame	checklist	checklist-s6-vrshell-guardian-part03.md#8
 002e8160	FUN_002e8160	FUN_002e8160	none	
 002e8194	FUN_002e8194	FUN_002e8194	none	
 002e81e0	FUN_002e81e0	FUN_002e81e0	none	
@@ -4605,30 +4605,30 @@ address	ghidra_name	suggested_name	basis	evidence
 002e827c	FUN_002e827c	FUN_002e827c	none	
 002e82ac	FUN_002e82ac	FUN_002e82ac	none	
 002e8324	FUN_002e8324	OverlayFlowController__FUN_002e8324	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayFlowController.cpp
-002e8418	FUN_002e8418	ShellControl::BroadcastIntent	tag	ShellControl::BroadcastIntent
-002e8638	FUN_002e8638	OverlayFlowController__FUN_002e8638	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayFlowController.cpp
+002e8418	FUN_002e8418	ShellOverlayApp::HandleBroadcastIntent	checklist	checklist-s6-vrshell-guardian-part03.md#9
+002e8638	FUN_002e8638	ShellOverlayApp::SetPendingLaunchFromIntent	checklist	checklist-s6-vrshell-guardian-part03.md#10
 002e876c	FUN_002e876c	OverlayFlowController::BeginFrame	tag	OverlayFlowController::BeginFrame
 002e89b8	FUN_002e89b8	OverlayFlowController__FUN_002e89b8	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayFlowController.cpp
-002e8b0c	FUN_002e8b0c	OverlayFlowController__FUN_002e8b0c	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayFlowController.cpp
+002e8b0c	FUN_002e8b0c	OverlayFlowController::OnPrimaryPackageChanged	checklist	checklist-s6-vrshell-guardian-part03.md#11
 002e8c44	FUN_002e8c44	OverlayFlowController__FUN_002e8c44	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayFlowController.cpp
 002e8c64	FUN_002e8c64	FUN_002e8c64	none	
 002e8d2c	FUN_002e8d2c	FUN_002e8d2c	none	
 002e8d3c	FUN_002e8d3c	FUN_002e8d3c	none	
-002e8d92	FUN_002e8d92	FUN_002e8d92	none	
-002e8db8	FUN_002e8db8	GuardianPtodFlow__FUN_002e8db8	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
+002e8d92	FUN_002e8d92	PtodGuardianFlow::IsRequestingActivation	checklist	checklist-s6-vrshell-guardian-part03.md#12
+002e8db8	FUN_002e8db8	PtodGuardianFlow::Activate	checklist	checklist-s6-vrshell-guardian-part03.md#13
 002e8e5c	FUN_002e8e5c	GuardianPtodFlow__FUN_002e8e5c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
-002e8f0c	FUN_002e8f0c	GuardianPtodFlow__FUN_002e8f0c	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
-002e8f38	FUN_002e8f38	GuardianPtodFlow__FUN_002e8f38	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
-002e8fb2	FUN_002e8fb2	GuardianPtodFlow__FUN_002e8fb2	neighbor	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
-002e8fd4	FUN_002e8fd4	GuardianPtodFlow__FUN_002e8fd4	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
-002e903c	FUN_002e903c	GuardianPtodFlow__FUN_002e903c	source	arvr/apps/SystemShell/VrShell/Src/Guardian/FlowControl/GuardianPtodFlow.cpp
+002e8f0c	FUN_002e8f0c	PtodGuardianFlow::GetName	checklist	checklist-s6-vrshell-guardian-part03.md#14
+002e8f38	FUN_002e8f38	PtodGuardianFlow::BeginFrame	checklist	checklist-s6-vrshell-guardian-part03.md#15
+002e8fb2	FUN_002e8fb2	PtodGuardianFlow::EndFrame	checklist	checklist-s6-vrshell-guardian-part03.md#16
+002e8fd4	FUN_002e8fd4	PtodGuardianFlow::CheckFocusTimeout	checklist	checklist-s6-vrshell-guardian-part03.md#17
+002e903c	FUN_002e903c	PtodGuardianFlow::UpdatePrimaryPackage	checklist	checklist-s6-vrshell-guardian-part03.md#18
 002e9070	FUN_002e9070	FUN_002e9070	none	
 002e90a4	FUN_002e90a4	FUN_002e90a4	none	
 002e90d4	FUN_002e90d4	OverlayKeyboardFlow__FUN_002e90d4	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/OverlayKeyboardFlow.cpp
 002e9124	FUN_002e9124	FUN_002e9124	none	
 002e915c	FUN_002e915c	FUN_002e915c	none	
 002e91d6	FUN_002e91d6	FUN_002e91d6	none	
-002e9218	FUN_002e9218	FUN_002e9218	none	
+002e9218	FUN_002e9218	OverlayKeyboardFlow::ParseUri	checklist	checklist-s6-vrshell-guardian-part03.md#19
 002e92b4	FUN_002e92b4	FUN_002e92b4	none	
 002e92c8	FUN_002e92c8	FUN_002e92c8	none	
 002e9336	FUN_002e9336	FUN_002e9336	none	
@@ -4648,8 +4648,8 @@ address	ghidra_name	suggested_name	basis	evidence
 002e95f8	FUN_002e95f8	FUN_002e95f8	none	
 002e9658	FUN_002e9658	FUN_002e9658	none	
 002e9666	FUN_002e9666	FUN_002e9666	none	
-002e96dc	FUN_002e96dc	ShellFlowController::BeginFrame	tag	ShellFlowController::BeginFrame
-002e9a58	FUN_002e9a58	FUN_002e9a58	none	
+002e96dc	FUN_002e96dc	ShellFlowController::BeginFrame	checklist	checklist-s6-vrshell-guardian-part03.md#20
+002e9a58	FUN_002e9a58	ShellFlowController::EndFrame	checklist	checklist-s6-vrshell-guardian-part03.md#21
 002e9b80	FUN_002e9b80	FUN_002e9b80	none	
 002e9dd0	FUN_002e9dd0	FUN_002e9dd0	none	
 002ea024	FUN_002ea024	FUN_002ea024	none	
@@ -4674,10 +4674,10 @@ address	ghidra_name	suggested_name	basis	evidence
 002eab6e	FUN_002eab6e	FUN_002eab6e	none	
 002eabb8	FUN_002eabb8	EnvironmentManager__FUN_002eabb8	source	arvr/apps/SystemShell/VrShell/Src/Environment/EnvironmentManager.cpp
 002eac4c	FUN_002eac4c	EnvironmentManager__FUN_002eac4c	neighbor	arvr/apps/SystemShell/VrShell/Src/Environment/EnvironmentManager.cpp
-002eac58	FUN_002eac58	EnvironmentManager__FUN_002eac58	source	arvr/apps/SystemShell/VrShell/Src/Environment/EnvironmentManager.cpp
+002eac58	FUN_002eac58	EnvironmentManager::UpdateFrame	checklist	checklist-s6-vrshell-guardian-part03.md#22
 002eb248	FUN_002eb248	FUN_002eb248	none	
 002eb438	FUN_002eb438	FUN_002eb438	none	
-002eb43c	FUN_002eb43c	FUN_002eb43c	none	
+002eb43c	FUN_002eb43c	EnvironmentManager::FollowPassthroughOnEnvironmentChange	checklist	checklist-s6-vrshell-guardian-part03.md#23
 002eb594	FUN_002eb594	FUN_002eb594	none	
 002eb74e	FUN_002eb74e	Background__FUN_002eb74e	source	arvr/apps/SystemShell/VrShell/Src/Environment/Background.cpp
 002eb774	FUN_002eb774	Background__FUN_002eb774	neighbor	arvr/apps/SystemShell/VrShell/Src/Environment/Background.cpp
@@ -6080,15 +6080,15 @@ address	ghidra_name	suggested_name	basis	evidence
 0034bfa8	FUN_0034bfa8	FUN_0034bfa8	none	
 0034c0f0	FUN_0034c0f0	mr::MrGenericIpcResponse	tag	mr::MrGenericIpcResponse
 0034c1a0	FUN_0034c1a0	FUN_0034c1a0	none	
-0034c298	FUN_0034c298	FUN_0034c298	none	
+0034c298	FUN_0034c298	Glue::RegisterTypeMrGuardianBoundaryRequest	checklist	checklist-s6-vrshell-guardian-part03.md#24
 0034c3bc	FUN_0034c3bc	mr::MrPlayspaceScanOutput_IPC	tag	mr::MrPlayspaceScanOutput_IPC
 0034c478	FUN_0034c478	std::array	tag	std::array
 0034c70c	FUN_0034c70c	mr::MrPlayspaceScanResponse	tag	mr::MrPlayspaceScanResponse
 0034c7bc	FUN_0034c7bc	FUN_0034c7bc	none	
 0034c8d0	FUN_0034c8d0	FUN_0034c8d0	none	
 0034c988	FUN_0034c988	FUN_0034c988	none	
-0034cac0	FUN_0034cac0	FUN_0034cac0	none	
-0034cb70	FUN_0034cb70	FUN_0034cb70	none	
+0034cac0	FUN_0034cac0	Glue::RegisterTypeMrIntrusionDetectionConfigV2	checklist	checklist-s6-vrshell-guardian-part03.md#25
+0034cb70	FUN_0034cb70	MrIntrusionDetectionConfigV2::FieldList	checklist	checklist-s6-vrshell-guardian-part03.md#26
 0034cdfc	FUN_0034cdfc	FUN_0034cdfc	none	
 0034cee0	FUN_0034cee0	FUN_0034cee0	none	
 0034cfb8	FUN_0034cfb8	FUN_0034cfb8	none	
@@ -6645,7 +6645,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003784a4	FUN_003784a4	FUN_003784a4	none	
 003784cc	FUN_003784cc	FUN_003784cc	none	
 003788d0	FUN_003788d0	FUN_003788d0	none	
-00378b60	FUN_00378b60	FUN_00378b60	none	
+00378b60	FUN_00378b60	ShellOverlayApp::ConstructControllers	checklist	checklist-s6-vrshell-guardian-part03.md#27
 003793f0	FUN_003793f0	FUN_003793f0	none	
 003793f4	FUN_003793f4	FUN_003793f4	none	
 003793f8	FUN_003793f8	FlowController__FUN_003793f8	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
@@ -6662,7 +6662,7 @@ address	ghidra_name	suggested_name	basis	evidence
 003796ec	FUN_003796ec	FlowController__FUN_003796ec	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
 003796fc	FUN_003796fc	FlowController__FUN_003796fc	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
 0037970c	FUN_0037970c	FlowController__FUN_0037970c	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
-0037971c	FUN_0037971c	FlowController__FUN_0037971c	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
+0037971c	FUN_0037971c	ShellOverlayApp::NeedsFocusCycle	checklist	checklist-s6-vrshell-guardian-part03.md#28
 00379744	FUN_00379744	FlowController__FUN_00379744	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
 00379764	FUN_00379764	FlowController__FUN_00379764	neighbor	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
 00379768	FUN_00379768	FlowController__FUN_00379768	source	arvr/apps/SystemShell/VrShell/Src/FlowControl/FlowController.cpp
@@ -6749,10 +6749,10 @@ address	ghidra_name	suggested_name	basis	evidence
 0037c2ac	FUN_0037c2ac	FUN_0037c2ac	none	
 0037c2c4	FUN_0037c2c4	FUN_0037c2c4	none	
 0037c2ca	FUN_0037c2ca	FUN_0037c2ca	none	
-0037c2d4	FUN_0037c2d4	FUN_0037c2d4	none	
+0037c2d4	FUN_0037c2d4	ShellConfig::BuildFromGatekeepers	checklist	checklist-s6-vrshell-guardian-part03.md#29
 0037d248	FUN_0037d248	FUN_0037d248	none	
 0037d39c	FUN_0037d39c	FUN_0037d39c	none	
-0037d3e8	FUN_0037d3e8	ShellConfig__FUN_0037d3e8	source	arvr/apps/SystemShell/VrShell/Src/Configuration/ShellConfig.cpp
+0037d3e8	FUN_0037d3e8	ShellConfig::Build	checklist	checklist-s6-vrshell-guardian-part03.md#30
 0037dadc	FUN_0037dadc	FUN_0037dadc	none	
 0037e338	FUN_0037e338	FUN_0037e338	none	
 0037e33e	FUN_0037e33e	FUN_0037e33e	none	
@@ -6796,7 +6796,7 @@ address	ghidra_name	suggested_name	basis	evidence
 0037e428	FUN_0037e428	FUN_0037e428	none	
 0037e430	FUN_0037e430	FUN_0037e430	none	
 0037e480	FUN_0037e480	FUN_0037e480	none	
-0037e680	FUN_0037e680	SystemPreferences__FUN_0037e680	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
+0037e680	FUN_0037e680	SystemPreferences::RegisterKeys	checklist	checklist-s6-vrshell-guardian-part03.md#31
 00381800	FUN_00381800	SystemPreferences__FUN_00381800	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 003818b8	FUN_003818b8	SystemPreferences__FUN_003818b8	neighbor	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 00381908	FUN_00381908	SystemPreferences__FUN_00381908	neighbor	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
@@ -6891,8 +6891,8 @@ address	ghidra_name	suggested_name	basis	evidence
 0038243c	FUN_0038243c	SystemPreferences__FUN_0038243c	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 00382498	FUN_00382498	SystemPreferences__FUN_00382498	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 00382538	FUN_00382538	SystemPreferences__FUN_00382538	neighbor	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
-00382600	FUN_00382600	SystemPreferences__FUN_00382600	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
-0038265c	FUN_0038265c	SystemPreferences__FUN_0038265c	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
+00382600	FUN_00382600	SystemPreferences::MarkFirstTimeGuardianSetupComplete	checklist	checklist-s6-vrshell-guardian-part03.md#32
+0038265c	FUN_0038265c	SystemPreferences::MarkFirstTimeGuardianSetupEntered	checklist	checklist-s6-vrshell-guardian-part03.md#33
 003826b8	FUN_003826b8	SystemPreferences__FUN_003826b8	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 00382714	FUN_00382714	SystemPreferences__FUN_00382714	neighbor	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
 00382724	FUN_00382724	SystemPreferences__FUN_00382724	source	arvr/apps/SystemShell/VrShell/Src/Configuration/SystemPreferences.cpp
@@ -7147,7 +7147,7 @@ address	ghidra_name	suggested_name	basis	evidence
 00388b98	FUN_00388b98	FUN_00388b98	none	
 00388c18	FUN_00388c18	FUN_00388c18	none	
 00388c9c	FUN_00388c9c	FUN_00388c9c	none	
-00388d14	FUN_00388d14	FUN_00388d14	none	
+00388d14	FUN_00388d14	GuardianController::IsEnabledFromSystemProperty	checklist	checklist-s6-vrshell-guardian-part03.md#34
 00388e7c	FUN_00388e7c	FUN_00388e7c	none	
 00388eec	FUN_00388eec	FUN_00388eec	none	
 00388f64	FUN_00388f64	FUN_00388f64	none	
@@ -8279,8 +8279,8 @@ address	ghidra_name	suggested_name	basis	evidence
 003e8268	FUN_003e8268	FUN_003e8268	none	
 003e83f4	FUN_003e83f4	FUN_003e83f4	none	
 003e84ac	FUN_003e84ac	FUN_003e84ac	none	
-003e8fe8	FUN_003e8fe8	FUN_003e8fe8	none	
-003e909c	FUN_003e909c	std::vector	tag	std::vector
+003e8fe8	FUN_003e8fe8	Glue::RegisterTypeSubmitFrameRequest	checklist	checklist-s6-vrshell-guardian-part03.md#35
+003e909c	FUN_003e909c	SubmitFrameRequest::FieldList	checklist	checklist-s6-vrshell-guardian-part03.md#36
 003e968c	FUN_003e968c	FUN_003e968c	none	
 003e9744	FUN_003e9744	std::string	tag	std::string
 003e984c	FUN_003e984c	FUN_003e984c	none	

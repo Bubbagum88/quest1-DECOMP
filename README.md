@@ -28,6 +28,9 @@ Every Meta component we know of, by layer, coloured by how far it got
 Drawn by `tools/tracker.py` from [`tracker/components.csv`](tracker/components.csv);
 details in [TRACKER.md](TRACKER.md).
 
+Function names in the native libraries: [research/NAMING-PROGRESS.md](research/NAMING-PROGRESS.md)
+(per library; convention in [research/NAMING.md](research/NAMING.md)).
+
 ![Shell spec progress](tracker/progress-badges.svg)
 
 ![Shell spec progress treemap](tracker/progress.svg)
