@@ -42,10 +42,13 @@ device state, **L** minor.
 | 10 | **Library refresh** | FBNS `oc_library_update` → `OVRLibrary.A06()` | USER | refetch entitlements | L | [read] |
 | 11 | **Refresh users** | FBNS `oculus_standalone_refresh_users` → `OculusUserManager.A02()` | USER | refresh on-device accounts | L | [read] |
 | 12 | **TV media download** | FBNS `tv_media_download` → starts `com.oculus.tv/.OmdService` | USER | media download (only if `com.oculus.tv` present) | L | [read] |
-| 13 | **OS OTA auto-install** | updater idle job: fetch release (DEV token), apply via `update_engine`, reboot | DEV | replaces system+boot (drops root); already blocked on this headset (2026-11-06) | M–S | [read] |
-| 14 | **OTA via phone** | BLE `OTA_MANUAL_UPDATE` (26) → `UpdaterManager.attemptUpdate` | PHONE | triggers OTA install | M | [read] |
+| 13 | **OS OTA auto-install** | updater idle check (4 h, AlarmManager): fetch release (DEV token), apply via `update_engine`, reboot after ~1 h idle | DEV | replaces system+boot (drops root); **a release can carry `POWERWASH=1` → factory wipe**; already blocked on this headset (2026-11-06) | S | [read] (§9) |
+| 14 | **OTA via phone** | BLE `OTA_MANUAL_UPDATE` (26) → `UpdaterManager.attemptUpdate` (skips idle gate); `OTA_ENABLED_SET` re-enables OTA remotely | PHONE | triggers OTA install | M | [read] (§9) |
 | 15 | **Q4B device-owner config** | ocms `Q4BRemoteConfigRetriever` binds `com.oculus.q4bservice/.ocms.RemoteConfigService` | DEV | if enrolled (device owner): lockscreen PIN policy, unknown-sources, guardian mode, update rule, telemetry/crash state, forced app installs | S if enrolled | [read names] / [unread body] — **q4bservice pkg is NOT in this dump** |
 | 16 | **Reboot on relogin** | auth `onRelogin` in `OCMSCredentialsManager` | USER | reboot after 3 s | L | [read] / source of event [unread] |
+| 17 | **Idle shutdown** | GK `oculus_mobile_enable_idle_shutdown[_two_day]` → `IdleShutdownService` | server | server timer powers the headset OFF when idle+undonned+unplugged (12 h / 26 h) | M | [read] (§12) |
+| 18 | **Remote keybox provisioning** | GK `oc_enable_quest_remote_keybox_provision` → appsafety `PlatformAttestation` | DEV | server installs a key into TrustZone; drives device integrity attestation | M | [read] (§12) |
+| 19 | **Local test/wipe harness** | `com.oculus.rc` provider (adb-gated), `WIPE_DEVICE` | NONE (local) | factory reset + pre-authorizes a caller adb key; auto-adb on boot. Not a server channel (§10) | S | [read] (§10) |
 
 Negative result, repo-wide: no `DevicePolicyManager` use of `lockNow` /
 `resetPassword` / `setCameraDisabled` / `setApplicationHidden` /
@@ -212,22 +215,132 @@ component over flipping a server-pushed gatekeeper, which Meta can flip back.
 | Companion phone-link (3,14,16, §4) | Bluetooth off + no phone pairing; disabling `CompanionServer` stops the listener but also breaks Private Quest pairing (owner's call) | unclaimed+unlocked is the exposed state (§5) |
 | Q4B (lever 15) | only acts on an enrolled device-owner install; check `dpm list-owners` / `pm list packages | grep q4b`; not enrolled ⇒ no effect | push-applier binary not in dump |
 
-## 9. Gaps / follow-ups (need a headset pull or further read)
+## 9. OS OTA, in full (levers 13/14)
+
+`com.oculus.updater` is the **OS/firmware A/B** path (not the app-store updater;
+apps update separately). Everything funnels into `OSUpdateService` (an exported
+IntentService guarded by the `signatureOrSystem` permission
+`com.oculus.updater.core.os.OTA_OPERATION`), dispatched by action string. [read]
+
+- **Triggers:** no JobScheduler and no FBNS/push. An internal `IdleUpdateManager`
+  (AlarmManager) checks every **4 h** (server-overridable `update_interval`,
+  capped 3 days) when idle ≥2 min + Wi-Fi + policy-allowed; plus boot
+  (`LOCKED_BOOT_COMPLETED` resumes in-flight OTAs). The **remote lever** is the
+  companion/BLE bridge: `OTA_MANUAL_UPDATE` → `ext_check_updates`,
+  `OTA_CHECK_AVAILABILITY` → `check_ota_availability`, reboot-into-update →
+  `ext_boot_into_update` (via `UpdaterManager`, as the system user). `ext_*`
+  requests bypass the idle/period gate. [read]
+- **Server source + credential:** GET `https://graph.oculus.com/firmware_ota_update`
+  with a **device/hardware token** (`DeviceAuth.fetchToken` — see §11) in the
+  `device-access-token` header, plus an app-scoped access token. Pulls
+  `download_uri`, `target_version`, `file_checksum`, `extra_install_options`.
+  The Java layer does **not** verify a package signature; it hands the uri +
+  metadata to native `update_engine` (`OsUpdateMonitor.applyPayload`), which
+  verifies against the OTA key in `/system` [read Java; native verify unread].
+- **Apply + wipe flag:** A/B via `update_engine`. **If `extra_install_options`
+  contains `POWERWASH=1` the upgrade guards are skipped and a factory-reset
+  flash proceeds** — i.e. a server release can carry a wipe. Headset reboots
+  only after ~1 h idle + normal battery (`PowerManager.reboot("upgrade")`);
+  `ext_*` requests skip the wait. Delta by default, full-OTA fallback on a
+  source-hash error. [read]
+- **Control flags:** system property `persist.ovr.ota.enabled` ("false" disables)
+  and `persist.debug.oculus.disableota`. The phone can flip `persist.ovr.ota.enabled`
+  remotely via BLE `OTA_ENABLED_SET` — so a prop-only block is defeatable by a
+  paired phone. Also an enterprise `enterprise_auto_ota` gate. [read]
+- **Block point:** `pm disable com.oculus.updater` (or
+  `.core.os.OSUpdateService` + `.core.boot.BootCompletedReceiver`) kills both
+  the idle check and the BLE `ext_*` entry, with low collateral (OS-only).
+  Prefer this over the prop, which the phone can re-enable. A `graph.oculus.com`
+  host block is high-collateral and misses the in-box local-HTTP controller
+  path. [read/inferred]
+
+## 10. "Remote control" service is LOCAL, not a server channel
+
+`oculus.internal.RemoteControlService` / `rc.RemoteControlProvider` (framework)
+sounds like a Meta-operated remote-assist facility; it is **not**. It is a
+**local USB/adb-driven test & provisioning harness ("SFT" = Setup For Test)**:
+no server polling, no push, no screen view, no input injection. Its one GraphQL
+call is a read-only "is the logged-in account a Meta test user / dev-blocked"
+check against `graph.oculus.com`. [read]
+
+It still matters as a **local** surface: the provider (authority
+`com.oculus.rc`, `exported=true`, **no permission**, system UID) is gated only
+by `adb_enabled != 0`, so it is inert on a retail headset with adb off, but
+with adb on, a local caller can `SETUP_FOR_TEST` (auto-login a test account,
+pause Guardian, disable autosleep, fake proximity "worn"), `SET_PROPERTY`, and
+**`WIPE_DEVICE`** — which factory-resets *and* records a caller-supplied adb
+public key so the host is **pre-authorized for adb after the wipe with no
+on-device prompt**. `WIPE_DEVICE` needs a PIN only if a user is logged in; on a
+logged-out device it takes none. A boot path then auto-enables adb and injects
+the stored key. In this build `TokenHelper.v2Enabled()` is hardcoded `true`, so
+the old `/persist/rc/rcenb` gate no longer applies. [read]
+
+- **Block:** keep adb/dev-mode **off** (the whole surface goes dormant); or
+  disable the `com.oculus.rc` provider / neutralize the `RemoteControlService`
+  boot auto-adb logic; or ensure `/persist/rc/rc1|rc2` never exist. [read/inferred]
+
+## 11. Device token source + integrity
+
+- `com.oculus.deviceauthserver` mints the **single device/hardware token** that
+  the DEV-token levers (remote-wipe poll, OTA) authenticate with. It
+  challenge-signs with a hardware-backed `device_identity` key and logs in to
+  `graph.facebook-hardware.com` (hardcoded `HW|430457441064115|...` client
+  token) for an `access_token` + `device_ent_id`, cached in device-protected
+  prefs (also `SettingsManager device_ent_id`), valid only within the same boot
+  count and >10 min before expiry. Exposed via `IDeviceAuthService`
+  (`getDeviceAuthToken` etc.), caller-gated to system UID / `USE_DEVICE_AUTH`.
+  [read] **Blocking `graph.facebook-hardware.com` (DNS) starves this mint** →
+  no new device token → the wipe poll and OTA lose their credential, but a
+  cached token survives until expiry+reboot, and the block also breaks OTA and
+  entitlements. [read/inferred]
+- `com.oculus.integrity` is an **empty stub** (manifest + `R.java` only, no
+  code). The Play-Integrity-style work (attestation, remote keybox, root
+  reporting) actually lives in `com.oculus.appsafety` — see §12 #2 and the root
+  note below. [read]
+
+## 12. Server-driven gatekeeper levers that change device STATE
+
+Most gatekeepers are telemetry/feature toggles, but these change device state or
+enable a server-driven action (flag strings from `Gatekeeper.java`):
+
+| GK | Device effect | Cred | Block |
+|---|---|---|---|
+| `oculus_mobile_enable_idle_shutdown[_two_day]` | **server timer powers the headset OFF** when idle+undonned+unplugged (12 h / 26 h); `PowerManager.shutdown("idle_shutdown")` in `IdleShutdownService` (seacliff/hollywood only) | server | force the GK false / no-op the shutdown call |
+| `oc_enable_quest_remote_keybox_provision` | **server provisions a key into TrustZone** + device integrity attestation: appsafety `PlatformAttestation.doAttestationCertProvisioning` fetches a keybox from `graph.facebook-hardware.com` and installs it via `ovrtzKeyBoxProvision` | DEV | force GK false + host block |
+| `oc_enable_package_integrity_syncservice` | **server-driven package-trust gate**: appsafety `PackageIntegrityProvider` answers per-package trust from server-synced cert data (and syncs installed certs up). **Fails OPEN** (everything trusted) when the GK is off | DEV | leave GK off (fails open) |
+| `oculus_coremobileservices_location` | network/cell location servicing via OCMS; `NetworkLocationProvider` also force-sets `Settings.Secure location_mode` precise as a side effect | USER | force GK false + neuter the force-on |
+
+Toggles (not state levers): `oculus_user_cloud_backup` (cloud backup of user
+data), `oculus_mobile_enable_phone_notifications` (phone→headset mirroring over
+BLE), `oculus_miracast_enabled` and `oculus_vrshell_core_quest_retaildemo` (no
+Java consumer in the dump — native, unread). [read; miracast/retail = guess]
+
+**Root-detection telemetry (appsafety).** `SafetySignalCollector` reports
+*up* to `graph.facebook-hardware.com` the device's `ro.secure`, `ro.debuggable`,
+`verifiedbootstate`, adb-root props, and which su packages
+(`com.topjohnwu.magisk` etc.) / binaries (`/system/*/su`) exist, bundled into
+the attestation payload. appsafety does not itself refuse features on root; the
+signed attestation token is handed to callers and enforcement is server-side.
+[read]
+
+## 13. Gaps / follow-ups (need a headset pull or further read)
 
 1. `com.oculus.q4bservice` (`RemoteConfigService` device-owner push) is **absent
    from the dump** — the pin/unknown-sources/guardian/update-rule enforcement
-   path can't be traced without pulling the package from a headset.
+   path can't be traced without pulling the package from a headset. Read-only
+   pull: `pm path com.oculus.q4bservice` then `adb pull <apk>` and decompile.
 2. `@xml/device_admin_policies` (the companion admin's declared policy set) and
    the AIDL `com.oculus.os.ICompanionServer` stub are not in the dump.
-3. `oculus.internal.RemoteControlService` command set — only the `adb_enabled`
-   observers were read; its full surface is unread.
-4. The bodies of `SecureConnection.processRequest`,
+3. The bodies of `SecureConnection.processRequest`,
    `FbnsPushNotificationHandler.A03` (type→handler router) and
    `RemoteWipeMethods.A00` are jadx-skipped; routing/decrypt semantics are
-   inferred from constants, not the body.
-5. Whether an accountless / no-login headset has a live device entId/token (so
+   inferred from constants, not the body. Native `update_engine` package-verify
+   is likewise unread.
+4. Whether an accountless / no-login headset has a live device entId/token (so
    the DEV-token poll paths can actually fire) is untested — needs on-device
    `dumpsys`, not decomp.
+5. `oculus_miracast_enabled` / `oculus_vrshell_core_quest_retaildemo` device-side
+   enforcement is in native vrshell/VrCastService, not in the Java dump.
 
 ## 10. Sources
 
