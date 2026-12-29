@@ -1,0 +1,6 @@
+id=metacam_capture_guard
+name=MetaCam Capture Guard
+version=v1
+versionCode=1
+author=quest1-root-project
+description=Disables MetaCam's forced screen+mic abuse-capture surface on an owner's own rooted Quest 1 by disabling the exported capture component, re-asserted each boot. Closes both the no-caller-check exported binder and the FBNS/Horizon forced-MP4 trigger. Also disables in-headset screen video recording (same component); screenshots, casting, livestreaming and passthrough camera keep working. Fully removable.
