@@ -44,6 +44,7 @@ and they are very different things:
 | `libtrackingengines` — SLAM / VegaMap: builds room maps, point clouds, anchors | **No** | — | — | Writes the local map DB only; no socket of any kind |
 | `libossdk.oculus` — OS-SDK loader/shim | **No** | — | — | — |
 | sensors HAL (`vendor.oculus.hardware.sensors@1.0-iad`) + `libiad` — IMU/sensor read | **No** | — | — | Reads SyncBoss hardware bus; local |
+| Camera/sensor hardware layer: `libsyncboss` (nRF sensor hub), `libcamerahal` / `libqcamerahal` / `libqcameraoculushal` / `libqcameradriver`, `libhexagon` (DSP), `catty` | **No** | — | — | Drives the tracking cameras + IMU over the hardware bus; frames go **up** to local consumers, never out |
 | `cameramuxmodeservice` (+ `libcameramuxmodemonitor`) — camera-mode arbitration | **No** | — | — | Local binder config service; carries no frames |
 | `calibrationserver` — runtime IMU/camera calibration | **No** | — | — | Local binder `CalibrationService`; "online" = runtime, not cloud |
 | `vrapiserver` — VrApi perf / CPU-GPU clock locking | **No** | — | — | Local binder; no sensor data |
@@ -119,6 +120,33 @@ priorities for VR clients. No sensor data, no network. The one `getaddrinfo`-
 like hit is `Json::Value::resolveReference` (JSON parsing), a false positive.
 `libvrapi` likewise — its "resolve" hits are `parseUnresolvedName` (C++ symbol
 demangling).
+
+### Camera/sensor hardware layer — frames go up, never out **[read]**
+
+Below the daemons sit the hardware HALs. These are where the privacy question
+is most concrete ("do the tracking cameras or the IMU send anything off
+device?"). None of them has any network primitive — no `getaddrinfo`/`inet_`/
+`AF_INET`/`curl`/hostname in any of their indexes:
+
+- **`libsyncboss`** is the bridge to the **nRF microcontroller** (the SyncBoss
+  sensor hub). It `send`s commands *to the nRF* over the hardware bus —
+  `camera_init`, `camera_start_streaming`, `camera_set_exposure_gain`,
+  `camera_reg_write` — and reads the IMU and controller finger-curl values
+  (`idxcurl`) back **[read]**. "send"/"recv" here are the SPI/serial bus to
+  the chip, not sockets. Its two `curl` index hits are finger **curl**, a false
+  positive.
+- **`libcamerahal` / `libqcamerahal` / `libqcameraoculushal` / `libqcameradriver`**
+  — the Qualcomm + Oculus camera HAL stack: configure the sensors and pass
+  frame buffers up to the tracking/MR consumers. No network **[read]**.
+- **`libhexagon`** — Hexagon DSP loader (CV runs on the DSP). No network
+  **[read]**.
+- **`catty`** daemon + HAL (`vendor.oculus.hardware.catty@1.0`) — no off-device
+  primitive **[read]**.
+
+So the whole in-repo capture path — nRF → sensors HAL → mrsystemservice /
+tracking engine — is local end to end. Camera frames and the IMU stream reach
+only on-device consumers; the only way any of it leaves is if the spatial-
+persistence service (below) uploads a derived map/anchor.
 
 ### xrspd (+ libxrspdhelper) — streams to the user's own PC, not to Meta **[read]**
 
@@ -199,6 +227,41 @@ Two other open items carry over: the real on-device **values** of these
 server flags (set by config lookup, not visible statically), and whether the
 Quest 1 loads this service at all. Both need a headset read, which the
 maintainer runs himself.
+
+### Commands to finish this (maintainer runs these; nothing was run here)
+
+**1. Regenerate the `libjni.so` decompile** (so the upload worker can be read).
+On the PC, from the `meta-bins-v50` folder that holds
+`SpatialPersistenceService.apk` (unzip it if the `.so` isn't extracted yet):
+
+```sh
+# extract the native lib from the APK
+unzip -o SpatialPersistenceService.apk "lib/arm64-v8a/libjni.so" -d sps_native
+# headless Ghidra decompile (adjust the Ghidra path)
+analyzeHeadless ./sps_proj sps -import sps_native/lib/arm64-v8a/libjni.so \
+  -postScript DecompileAll.java -scriptPath <your-scripts> -deleteProject
+```
+
+Then follow the callees of `FUN_0036ffa0` (the `PostProcessingEvent` handler)
+into the upload worker and look for a second `getCloudPermissionEnabled` call
+or a `PreferencesManager` read of `anchor_persistence_cloud_anchor_service_enabled`
+before the `VegaMapCacheBlob` send. Paste those function bodies back and this
+audit's one open question closes.
+
+**2. Read the live flag/pref values on the headset** (confirms what is actually
+on). Hand-run (PowerShell, `.\adb`), not automated:
+
+```
+.\adb shell "su -c 'getprop | grep -i gk_override'"
+.\adb shell "dumpsys com.facebook.spatial_persistence_service"
+# cloud-anchor pref + VPS upload flags in the oculuspreferences store:
+.\adb shell "su -c 'settings list secure | grep -iE \"anchor_persistence_cloud|vps_upload|spatial_anchor_cloud\"'"
+# is the service even loaded?
+.\adb shell "ps -A | grep -i spatial_persistence"
+```
+
+(These are read-only queries; they change nothing. Device writes stay off per
+the standing rule.)
 
 ## What this means for a privacy rewrite (Betta / Lineage meta-stock)
 
