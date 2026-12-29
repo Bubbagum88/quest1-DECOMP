@@ -1,0 +1,6 @@
+id=antipiracy_devmode_guard
+name=Anti-Piracy Dev-Mode Guard
+version=v1
+versionCode=1
+author=quest1-root-project
+description=Keeps USB debugging (adb_enabled) on by removing the oculus.software.anti_piracy system feature, so Meta's anti-piracy kill switch can no longer turn developer mode off. Also re-asserts adb_enabled=1 and clears /persist/srt_push/token at boot. Fully removable.

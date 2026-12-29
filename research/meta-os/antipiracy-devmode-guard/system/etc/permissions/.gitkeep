@@ -1,0 +1,3 @@
+# The module removes /system/etc/permissions/oculus.software.anti_piracy.xml via a
+# Magisk whiteout node (char device 0,0). That node cannot be committed to git, so it
+# is created at install time by customize.sh (flashable zip) or install.sh (manual).
