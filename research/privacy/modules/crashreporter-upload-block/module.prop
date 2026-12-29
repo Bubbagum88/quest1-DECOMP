@@ -1,0 +1,6 @@
+id=crashreporter_upload_block
+name=Crash-Reporter Upload Block
+version=v1
+versionCode=1
+author=quest1-root-project
+description=Blocks Meta's native crash/reliability uploader by redirecting b-www.facebook.com to 127.0.0.1 with a systemless hosts overlay, so CrashReporterService cannot POST to /mobile/reliability_event_log_upload/ (it uploads regardless of the crash-reports toggle). Daemons keep running; only the upload host is unreachable. Also catches presence's lacrima error reports on the same host. Does not touch graph.facebook.com telemetry or any functional host. Fully removable.
