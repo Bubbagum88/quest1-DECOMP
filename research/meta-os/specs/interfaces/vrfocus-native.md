@@ -12,8 +12,10 @@ doing the runtime half.
 - Firmware `user-49845030443200410` (v50). `/system/bin/vrfocusserver`,
   `/system/lib64/libvrfocus_interface-cpp.so` (the binder interface).
 - **Read:** Ghidra C of both in `meta-native/` (names from MiniDebugInfo).
-- **Not read:** the runtime-side callers (VrDriver / libvrapi) that ask for
-  focus. No headset capture.
+- **Not read:** the daemon's other callers. VrDriver's side (client
+  registration, the runtime's own focused-client choice, the listener that
+  watches this daemon) is in `runtime-client-registration-focus.md`. No headset
+  capture.
 - Marks: **read** = seen in the C; **inferred** = follows from what was read.
 
 ## Inputs (read)
