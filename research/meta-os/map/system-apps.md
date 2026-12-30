@@ -134,6 +134,28 @@ settings. Keep.
 virtual camera and audio capture services; receives casting start/stop from the
 companion server. Our casting work hooks this path. Keep.
 
+**com.oculus.vrcast** (VrCastService, 29, `android.uid.system`). The service that
+actually does the casting that Metacam and the shell start. One persistent,
+exported service `com.oculus.vrcast.VrCastService` implements the
+`oculus.internal.IVrCastService` binder (`startDiscovery`/`stopDiscovery`,
+`startCast`/`stopCast`/`stopCastWithError`, register/unregister an
+`IVrCastCallback`); calls are marshalled onto a `HandlerThread`
+("vrcast_handler_t") as `MSG_START_DISCOVERY`/`…CAST`/… and backed by a
+`VrCastDeviceStore` that keeps the discovered-device list. It carries three
+output backends: **Google Cast** (`vrcast/googlecast`, a Cast v2 client — TLS
+sessions with Google Cast CA auth, heartbeat, JSON transactions; device discovery
+over mDNS via the bundled `com.apple.dnssd` Bonjour and a `fi.iki.elonen`
+NanoHTTPD mini-server; ships `cast_root_ca.der` + `eureka_root_ca.der`),
+**Wi-Fi Display / Miracast** (`vrcast/wfd` + `com.qualcomm.wfd.service` over
+Wi-Fi-Direct P2P; `CONFIGURE_WIFI_DISPLAY`), and **screen projection**
+(`vrcast/projection.MediaProjectionPermissionActivity`, the MediaProjection
+grant). Callers are checked with `com.oculus.trustedcallerverifier`
+(signature/caller-info) and events reported through `VrCastTelemetry`
+(`REPORT_EVENTS`). The IPC and the start/stop intents from the shell/Horizon side
+are in [../../shell/specs/54-cast-and-capture-services.md](../../shell/specs/54-cast-and-capture-services.md);
+casting findings on the Quest 1 are in that work. Keep (or reuse its discovery
+and Cast-v2 client) for a casting replacement.
+
 **com.oculus.yadi** (YADI, 29). The install engine for Store downloads: a service
 with four parallel downloads and a device-protected cache, behind
 `YADI_QUEUE_INSTALL`; framework services `yadiinstall`/`yadidownload`. Store

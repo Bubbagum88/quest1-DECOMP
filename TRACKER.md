@@ -31,14 +31,14 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | Layer | Components | Decompiled | Mapped | Specced | Replaced | Score |
 | --- | --: | --- | --- | --- | --- | --: |
 | [Shell and UI](#shell-and-ui) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `████████░░░░░░░░░░░░` 5/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 56% |
-| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `████████████████████` 20/20 | `███████████████████░` 19/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 51% |
+| [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `████████████████████` 20/20 | `████████████████████` 20/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 52% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `██░░░░░░░░░░░░░░░░░░` 2/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 49% |
 | [Telemetry](#telemetry) | 9 | `██████████████████░░` 8/9 | `██████████████████░░` 8/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 46% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 10 | `████████████████████` 10/10 | `████████████████████` 10/10 | `██████░░░░░░░░░░░░░░` 3/10 | `░░░░░░░░░░░░░░░░░░░░` 0/10 | 55% |
 | [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `████████░░░░░░░░░░░░` 5/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 56% |
-| [Vendor HALs](#vendor-hals) | 12 | `██████████████████░░` 11/12 | `██████████████████░░` 11/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 53% |
-| [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████░░░░░░░░░░░░` 2/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 43% |
-| **All** | 106 | `███████████████████░` 102/106 | `███████████████████░` 99/106 | `█████░░░░░░░░░░░░░░░` 24/106 | `░░░░░░░░░░░░░░░░░░░░` 1/106 | 52% |
+| [Vendor HALs](#vendor-hals) | 12 | `████████████████████` 12/12 | `████████████████████` 12/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 57% |
+| [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████████░░░░░░░░` 3/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 47% |
+| **All** | 106 | `███████████████████░` 103/106 | `███████████████████░` 102/106 | `█████░░░░░░░░░░░░░░░` 24/106 | `░░░░░░░░░░░░░░░░░░░░` 1/106 | 53% |
 
 Rows whose notes were read from another version: **3**
 - `com.oculus.guidebook`: notes from code 1; installed 331101542
@@ -53,10 +53,10 @@ Version notes:
 
 Components by stage:
 
-- Listed: 4
+- Listed: 3
 - Surveyed: 0
-- Decompiled: 3
-- Mapped: 75
+- Decompiled: 1
+- Mapped: 78
 - Specced: 23
 - Replaced: 0
 - Verified: 1
@@ -137,7 +137,7 @@ Meta code.
 | `com.oculus.micservice` | /system/priv-app/MicService | 10 (29) | Mapped | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) |  |
 | `com.oculus.xrstreamingclient` | /system/app/xrstreamingclient | 50.0.0.198.257 (455911241) | Mapped | keep | Lineage |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Link / Air Link client side, with xrspd |
 | `com.oculus.metacam` | /system/app/Metacam | 50.0.0.163.454 (454884045) | Mapped | keep | App | A capture button (MediaProjection) later | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Screenshots and video |
-| `com.oculus.vrcast` | /system/app/VrCastService | 10 (29) | Decompiled | keep | Root | QE cast fixes (TDLS, stop-crash guard) | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Decompiled during the casting work; APK on branch vrcast-apk, no NOTES.md yet |
+| `com.oculus.vrcast` | /system/app/VrCastService | 10 (29) | Mapped | keep | Root | QE cast fixes (TDLS, stop-crash guard) | [system-apps.md](research/meta-os/map/system-apps.md)<br>[54-cast-and-capture-services.md](research/shell/specs/54-cast-and-capture-services.md)<br>[system-apps-inventory.md](research/meta-os/system-apps-inventory.md) | Mapped 2026-12-30: IVrCastService binder service + Google Cast v2 / Wi-Fi Display / MediaProjection backends, mDNS discovery. See map/system-apps.md |
 | `com.oculus.yadi` | /system/priv-app/com.oculus.yadi.YADI | 10 (29) | Mapped | undecided |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) |  |
 | `com.oculus.cvp` | /system/app/OculusXrCvpPlugin | 9.0.0.163.453 (454883976) | Mapped | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Loads a native computer-vision plugin service; what the plugin does is not traced |
 | `com.oculus.notification_proxy` | /system/priv-app/NotificationProxy | 10 (29) | Mapped | keep |  |  | [system-apps-inventory.md](research/meta-os/system-apps-inventory.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md) | Quest Shell's own notifications panel is roadmap step 6 |
@@ -228,7 +228,7 @@ Meta code.
 | `vendor.oculus.hardware.graphics.composer@1.1` | /vendor/lib64 | firmware | Mapped | replace | Lineage | Small rewrite: refresh rate + GPU context priority | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[display-cac-and-compositor-surface.md](research/meta-os/specs/display-cac-and-compositor-surface.md)<br>[README.txt](research/meta-os/native-index/vendor_lib64_vendor.oculus.hardware.graphics.composer@1.1.so/README.txt) | Meta's composer extension: refresh rate, GPU priority grants (kgsl), CAC writeback trigger; monterey impl only does refresh rate and priority |
 | `vendor.oculus.hardware.clocks@1.0` | /vendor/lib64 | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[README.txt](research/meta-os/native-index/vendor_lib64_vendor.oculus.hardware.clocks@1.0.so/README.txt) | Two methods: available CPU and GPU frequencies |
 | `vendor.oculus.hardware.catty@1.0, devicecert@1.0` | /vendor/bin/hw | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_bin_hw_vendor.oculus.hardware.catty@1.0-service/README.txt) |  |
-| `adjust_panel_colorspace` | /vendor | firmware | Listed | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Panel colour service |
+| `adjust_panel_colorspace` | /vendor | firmware | Mapped | keep |  |  | [native.md](research/meta-os/map/native.md)<br>[lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md) | Mapped 2026-12-30 from init: binary absent from the v50 system.img, so behaviour is read from the init script only (white-point/black-level service gated on ovr.panel.adjust_colorspace). See map/native.md |
 | `hwcomposer.msm8998 (SDM display HAL)` | /vendor/lib64/hw | firmware | Specced | keep | Lineage | Blob, or CAF's open SDM plus Meta's CAC/mura additions | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[display-cac-and-compositor-surface.md](research/meta-os/specs/display-cac-and-compositor-surface.md) | Qualcomm SDM with Meta hardware chromatic aberration correction (colour-layer split) and mura checks |
 | `libsyncboss.so (SyncBoss userspace protocol)` | /vendor/lib64 | firmware | Specced | keep | Lineage | Open library from the record types (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[syncboss-protocol.md](research/meta-os/specs/syncboss-protocol.md) | Plain C, 386 named local functions; API, IMU and pairing documented by Quest1-SteamOS |
 | `Tracking camera libraries (libqcameradriver, libqcameraoculushal, libqcamerahal, libcamerahal)` | /vendor/lib64 | firmware | Specced | keep | Lineage | Small V4L2 capture code (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-camera-capture.md](research/meta-os/specs/tracking-camera-capture.md) | ~150 KB, all named; sensors are programmed by the SyncBoss MCU, not a Qualcomm sensor lib |
@@ -239,8 +239,8 @@ Meta code.
 
 | Component | Where | Version | Stage | Target | Tier | Our replacement | Research | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `Kernel (stock binary; Meta's source)` | boot.img | firmware | Decompiled | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[native.md](research/meta-os/map/native.md) | Meta's GPL release (oculus-quest-kernel-master 6929f734) HAS drivers/staging/oculus/mcu (SyncBoss, SWD), syncboss_camera.c, panel DTs, MDP colour and mura layers. Source published under the GPL (facebookincubator/oculus-linux-kernel), so no decompile is needed |
+| `Kernel (stock binary; Meta's source)` | boot.img | firmware | Mapped | keep | Lineage | LineageOS 17.1 builds with it; not booted yet | [kernel-oculus-drivers.md](research/meta-os/map/kernel-oculus-drivers.md)<br>[tracking-map.md](research/tracking/tracking-map.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[native.md](research/meta-os/map/native.md) | Mapped 2026-12-30 from Meta's GPL source (oculus-quest-kernel-master 6929f734): drivers/staging/oculus/mcu (SyncBoss SPI+sysfs, SWD flashing, tracking-camera), STP, miscfifo, Monterey panel/battery DTs. Our-words map at map/kernel-oculus-drivers.md. Not verified against the shipped boot.img config |
 | `Boot logo (second logo, boot image)` | boot.img | firmware | Verified | replace | Root | Random-logo Magisk overlay (fixes/05-boot-logo), seen on the headset 2026-11-06 | [fixes/README.md](fixes/README.md) | A Settings boot-logo picker waits for LineageOS |
 | `XBL / bootloader (first Meta logo)` | signed XBL | firmware | Listed | never |  |  | [replacement-roadmap.md](research/shell/replacement-roadmap.md) | Never flashed: hard-brick risk |
 | `SyncBoss MCU firmware` | MCU | firmware | Mapped | keep |  |  | [tracking-map.md](research/tracking/tracking-map.md)<br>[lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_firmware_syncboss.bin/README.txt) | Controllers, IMU, proximity |
-| `Controller firmware` | controllers | firmware | Decompiled | keep |  | Updates blocked | [update-blocking.md](research/updates-and-flags/update-blocking.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/controller_lcon.bin/README.txt) |  |
+| `Controller firmware` | controllers | firmware | Decompiled | keep |  | Updates blocked | [update-blocking.md](research/updates-and-flags/update-blocking.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/controller_lcon.bin/README.txt) | Stays at decompiled: lcon.bin is a raw Cortex-M image with no symbols and only 1 of 571 functions resolves any string, so only control flow is usable — not enough for a behavioural map yet. Needs the pulsar link payloads (host side) to name functions |

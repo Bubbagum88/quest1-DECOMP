@@ -165,5 +165,8 @@ inferred load address; its strings did not resolve, so only control flow is
 usable so far. Keep (blob).
 
 **Kernel**. Not decompiled: Meta publishes the GPL source
-(facebookincubator/oculus-linux-kernel, branch oculus-quest-kernel-master), which has
-the syncboss, swd and camera drivers.
+(facebookincubator/oculus-linux-kernel, branch oculus-quest-kernel-master, commit
+6929f734), which has the SyncBoss MCU, SWD flashing, tracking-camera and STP
+drivers under `drivers/staging/oculus/`, plus the Monterey panel and battery
+device trees. Our-words map of the Oculus-specific drivers:
+[kernel-oculus-drivers.md](kernel-oculus-drivers.md).

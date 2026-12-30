@@ -8,13 +8,11 @@
 <text x="690.0" y="71" font-size="11" fill="#fff" text-anchor="middle">5</text>
 <text x="802" y="71" font-size="13" fill="#94a3b8">56%</text>
 <text x="16" y="101" font-size="13" fill="#e2e8f0">VR runtime and hardware apps (20)</text>
-<rect x="270.0" y="88" width="26.0" height="18" fill="#7c3aed"><title>VR runtime and hardware apps: 1 decompiled</title></rect>
-<text x="283.0" y="101" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<rect x="296.0" y="88" width="442.0" height="18" fill="#2563eb"><title>VR runtime and hardware apps: 17 mapped</title></rect>
-<text x="517.0" y="101" font-size="11" fill="#fff" text-anchor="middle">17</text>
+<rect x="270.0" y="88" width="468.0" height="18" fill="#2563eb"><title>VR runtime and hardware apps: 18 mapped</title></rect>
+<text x="504.0" y="101" font-size="11" fill="#fff" text-anchor="middle">18</text>
 <rect x="738.0" y="88" width="52.0" height="18" fill="#0d9488"><title>VR runtime and hardware apps: 2 specced</title></rect>
 <text x="764.0" y="101" font-size="11" fill="#fff" text-anchor="middle">2</text>
-<text x="802" y="101" font-size="13" fill="#94a3b8">51%</text>
+<text x="802" y="101" font-size="13" fill="#94a3b8">52%</text>
 <text x="16" y="131" font-size="13" fill="#e2e8f0">Account, store, updates, social (24)</text>
 <rect x="270.0" y="118" width="21.7" height="18" fill="#475569"><title>Account, store, updates, social: 1 listed</title></rect>
 <text x="280.8" y="131" font-size="11" fill="#fff" text-anchor="middle">1</text>
@@ -44,33 +42,30 @@
 <text x="690.0" y="221" font-size="11" fill="#fff" text-anchor="middle">5</text>
 <text x="802" y="221" font-size="13" fill="#94a3b8">56%</text>
 <text x="16" y="251" font-size="13" fill="#e2e8f0">Vendor HALs (12)</text>
-<rect x="270.0" y="238" width="43.3" height="18" fill="#475569"><title>Vendor HALs: 1 listed</title></rect>
-<text x="291.7" y="251" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<rect x="313.3" y="238" width="260.0" height="18" fill="#2563eb"><title>Vendor HALs: 6 mapped</title></rect>
-<text x="443.3" y="251" font-size="11" fill="#fff" text-anchor="middle">6</text>
+<rect x="270.0" y="238" width="303.3" height="18" fill="#2563eb"><title>Vendor HALs: 7 mapped</title></rect>
+<text x="421.7" y="251" font-size="11" fill="#fff" text-anchor="middle">7</text>
 <rect x="573.3" y="238" width="216.7" height="18" fill="#0d9488"><title>Vendor HALs: 5 specced</title></rect>
 <text x="681.7" y="251" font-size="11" fill="#fff" text-anchor="middle">5</text>
-<text x="802" y="251" font-size="13" fill="#94a3b8">53%</text>
+<text x="802" y="251" font-size="13" fill="#94a3b8">57%</text>
 <text x="16" y="281" font-size="13" fill="#e2e8f0">Kernel, boot and firmware (5)</text>
 <rect x="270.0" y="268" width="104.0" height="18" fill="#475569"><title>Kernel, boot and firmware: 1 listed</title></rect>
 <text x="322.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<rect x="374.0" y="268" width="208.0" height="18" fill="#7c3aed"><title>Kernel, boot and firmware: 2 decompiled</title></rect>
-<text x="478.0" y="281" font-size="11" fill="#fff" text-anchor="middle">2</text>
-<rect x="582.0" y="268" width="104.0" height="18" fill="#2563eb"><title>Kernel, boot and firmware: 1 mapped</title></rect>
-<text x="634.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="374.0" y="268" width="104.0" height="18" fill="#7c3aed"><title>Kernel, boot and firmware: 1 decompiled</title></rect>
+<text x="426.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<rect x="478.0" y="268" width="208.0" height="18" fill="#2563eb"><title>Kernel, boot and firmware: 2 mapped</title></rect>
+<text x="582.0" y="281" font-size="11" fill="#fff" text-anchor="middle">2</text>
 <rect x="686.0" y="268" width="104.0" height="18" fill="#22c55e"><title>Kernel, boot and firmware: 1 verified</title></rect>
 <text x="738.0" y="281" font-size="11" fill="#fff" text-anchor="middle">1</text>
-<text x="802" y="281" font-size="13" fill="#94a3b8">43%</text>
+<text x="802" y="281" font-size="13" fill="#94a3b8">47%</text>
 <text x="16" y="311" font-size="13" fill="#e2e8f0" font-weight="600">All (106)</text>
-<rect x="270.0" y="298" width="19.6" height="18" fill="#475569"><title>All: 4 listed</title></rect>
-<text x="279.8" y="311" font-size="11" fill="#fff" text-anchor="middle">4</text>
-<rect x="289.6" y="298" width="14.7" height="18" fill="#7c3aed"><title>All: 3 decompiled</title></rect>
-<rect x="304.3" y="298" width="367.9" height="18" fill="#2563eb"><title>All: 75 mapped</title></rect>
-<text x="488.3" y="311" font-size="11" fill="#fff" text-anchor="middle">75</text>
+<rect x="270.0" y="298" width="14.7" height="18" fill="#475569"><title>All: 3 listed</title></rect>
+<rect x="284.7" y="298" width="4.9" height="18" fill="#7c3aed"><title>All: 1 decompiled</title></rect>
+<rect x="289.6" y="298" width="382.6" height="18" fill="#2563eb"><title>All: 78 mapped</title></rect>
+<text x="480.9" y="311" font-size="11" fill="#fff" text-anchor="middle">78</text>
 <rect x="672.3" y="298" width="112.8" height="18" fill="#0d9488"><title>All: 23 specced</title></rect>
 <text x="728.7" y="311" font-size="11" fill="#fff" text-anchor="middle">23</text>
 <rect x="785.1" y="298" width="4.9" height="18" fill="#22c55e"><title>All: 1 verified</title></rect>
-<text x="802" y="311" font-size="13" fill="#94a3b8">52%</text>
+<text x="802" y="311" font-size="13" fill="#94a3b8">53%</text>
 <rect x="16" y="340" width="12" height="12" fill="#475569"/>
 <text x="33" y="350" font-size="12" fill="#94a3b8">Listed</text>
 <rect x="88" y="340" width="12" height="12" fill="#64748b"/>
