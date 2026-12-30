@@ -1,20 +1,45 @@
-# Quest 1 LineageOS bring-up — community help pack
+# LineageOS on a Quest — community help pack
 
-A field guide for anyone porting an open OS (LineageOS / AOSP GSI) to the
-**Oculus Quest 1 (`monterey`)** and bringing up VR on top of it. It collects the
-hard-won gotchas we hit getting LineageOS 17.1 to boot, draw, and then track and
-render in the headset, so the next person doesn't have to rediscover them boot by
-boot.
+A field guide for anyone porting an open OS (LineageOS / AOSP GSI) to a standalone
+Quest headset and bringing up VR on top of it. It collects the hard-won gotchas we
+hit getting **LineageOS 17.1 to boot, draw, track, and render on the Oculus Quest 1
+(`monterey`)**, plus — just as useful if your end goal is a reworked Horizon-OS-style
+shell — pointers to our **decomp of Meta's VR shell / Home / runtime** and our
+**clean-room rewrite (Betta)**.
 
 **Everything here is our own work and findings.** No Meta vendor binaries, blobs,
 or copyrighted assets are included or linked — this is source, procedure, and
 observations only. Where a fix needs a stock file, we name the file and what it
 does, not its contents.
 
-Device: Quest 1, firmware build `49845030443200410` (ABL build, non-vulnerable on
-slot A). Findings are from **LineageOS 17.1 (Android 10)**, chosen because it
-matches the stock Android-10 vendor blobs. Dates in brackets are when we observed
-each thing, so you can judge how stale it may be.
+## Who this is for, and what transfers
+
+Our hands-on hardware bring-up is on the **Quest 1 (`monterey`, Snapdragon 835,
+LineageOS 17.1 / Android 10)** — 17.1 chosen because it matches the stock Android-10
+vendor blobs. If you're on a **Quest 2 (`hollywood`)** or doing **LineageOS 21**,
+the device tree, SoC, drivers, sensor/controller MCU and firmware are all
+**different**, so treat our Q1 hardware specifics as **reference and context, not a
+recipe you can copy**. We mark the Q1-only parts below.
+
+What **does** transfer — and is probably what matters most if your goal is "remake
+Horizon OS, optimize it, modern UI, keep it functional":
+
+- **The general "Lineage on a Quest" method** — no `/vendor` partition, A/B +
+  System-as-Root, the order you must start the XR daemons in, and the
+  Monado-vs-stock-Meta-runtime decision. These are device-independent. See the
+  bring-up sections, read for shape rather than exact files.
+- **Our decomp of Meta's VR shell, Home and runtime, and the Betta rewrite.** That's
+  the same problem as "remake HZOS in a modern UI," and it's almost entirely
+  device-independent. See [**Reusable, device-independent work**](#reusable-device-independent-work-shell--home--runtime)
+  below — this is likely the highest-value part of this pack for a shell/Home remake.
+
+(We also run two flavours of Lineage ourselves, which may match your plan: one open
+from the ground up, and one carrying **stock Meta runtimes on top** of Lineage. The
+XR section covers both routes.)
+
+Dates in brackets are when we observed each thing, so you can judge how stale it may
+be. Our Q1 firmware build is `49845030443200410` (ABL build, non-vulnerable on
+slot A).
 
 ---
 
@@ -37,6 +62,11 @@ drawing in the headset. See "What works vs what doesn't" at the end for specific
 ---
 
 ## Platform facts you need before you flash
+
+> **Mostly Q1-specific numbers, but the *shapes* generalize.** Partition sizes,
+> firmware build, and which ABL is vulnerable are Quest-1 facts. The structural
+> points — no `/vendor`, A/B + SAR, per-slot ABL, shared userdata, never
+> `fastboot oem lock` — apply to Quest 2 too; verify the specifics for `hollywood`.
 
 These shape every decision and a couple of them will brick a careless session.
 
@@ -274,6 +304,45 @@ steady 72 fps in a simple Home.
 
 ---
 
+## Reusable, device-independent work: shell / Home / runtime
+
+If your goal is to **remake Horizon OS** (reworked shell + Home in a modern UI) rather
+than just boot Lineage, this is the part that transfers almost unchanged between
+Quest 1 and Quest 2 — it's about Meta's *software* stack, not the SoC. We've put real
+time into exactly this problem, and it's all in the open:
+
+- **Maps of Meta's VR runtime and system apps** —
+  [`research/meta-os/map/vr-runtime-stack.md`](map/vr-runtime-stack.md),
+  [`system-apps.md`](map/system-apps.md), [`native.md`](map/native.md),
+  [`component-facts.md`](map/component-facts.md), plus
+  [`meta-vr-setup-overview.md`](meta-vr-setup-overview.md) and
+  [`meta-framework-map.md`](meta-framework-map.md). These describe how the shell,
+  Home, runtime, focus, and framework patches fit together.
+- **Decomp of the VR shell / dock / panels / settings** — the behaviour specs in
+  [`research/shell/specs/`](../shell/specs/) (library, dock/recents, quick settings,
+  settings tree, telemetry pages, keyboard/window renderer, and more), with an
+  overall [`open-shell-spec.md`](../shell/open-shell-spec.md),
+  [`coverage.md`](../shell/coverage.md), a [`replacement-roadmap.md`](../shell/replacement-roadmap.md),
+  and the [`vrshell-rewrite-plan.md`](../shell/vrshell-rewrite-plan.md). One Q1-level
+  catch we hit that's worth knowing: on the Q1 the **dock host pkg/class is hard-coded
+  in VrShell native code**, so redirecting it needs a patch — check whether that's
+  still true on your build.
+- **The rewrite itself — [`Bubbagum88/betta-quest`](https://github.com/Bubbagum88/betta-quest)**
+  (public, GPL-3.0). Betta is a **clean-room replacement for Meta's SystemUX**, built
+  from the specs above (decomp → spec → code from spec, never from the decompile).
+  It's meant to *be* the system shell (take the `com.oculus.systemux` slot via a
+  priv-app module), not a 2D app pretending. If you're remaking the shell/Home, this
+  is a running head start and an architecture you can borrow or diverge from.
+
+**Big caveat on "v71 UI":** our shell decomp is read from the **Quest 1 firmware**,
+which is an *older* Horizon OS than v71. The window/panel/dock *structure* and the
+approach carry over, but exact v71 layouts, widgets and styling will differ — use our
+specs for the shape of the problem and re-read your own target version for the pixels.
+
+The methodology is the reusable asset: **decomp a behaviour → write a spec that names
+only what interop needs (intents, extras, command words) and keeps Meta code out →
+implement from the spec.** That's what keeps a shell remake clean-room and shareable.
+
 ## What works vs what doesn't (our Lineage 17.1, as of 2026-12-16)
 
 **Works (seen in the headset):** boots to Lineage UI; real Adreno 540 GLES driver;
@@ -287,6 +356,32 @@ need a `trackingservice` restart; `ORIENTATION_180` handled in the compositor ra
 than cleanly; a fully open (no-Meta-daemon) tracking stack is future work.
 
 ---
+
+## Advice, from someone who went through all of this
+
+- **Make the GPU driver *real* before you trust anything.** The single biggest time
+  sink was believing the GPU worked because the boot animation drew — it didn't, the
+  driver was a stub. Check `glGetString` reports the true Adreno + ES version, not a
+  fallback, early.
+- **Read the logs first, every single time**, before you theorize or flash.
+- **Iterate live, flash rarely.** Push files to `/data/local/tmp`, start services by
+  hand, and only bake an image once a batch of changes is proven. Reflashing for one
+  line is how weeks disappear.
+- **Protect your escape hatch.** Keep stock on one slot, know your rollback
+  (`fastboot set_active`) *before* you flash, never `fastboot oem lock`, never factory
+  reset (shared userdata). Back up `/persist` before touching calibration.
+- **Pick your runtime strategy on purpose.** "Stock Meta runtime on top of Lineage"
+  is the fastest path to a *working* headset (poses + existing VR), but it means the
+  Meta daemons must start in strict dependency order and don't retry. "Open from
+  scratch" (Monado + open tracking) is cleaner long-term but a much longer road. You
+  can start with the first and swap pieces to the second.
+- **Milestone the big goal.** "Remake HZOS and call it a day" is a huge surface. Get
+  Lineage booting → real GPU → one OpenXR app rendering in-headset as concrete
+  milestones *before* the shell/Home rewrite, which is the long pole.
+- **Keep the shell remake clean-room:** decomp a behaviour → write a spec naming only
+  interop identifiers → code from the spec. It stays shareable, and others can help.
+- **Go public early.** A public repo is worth 100× a private one to the people who'd
+  pitch in.
 
 ## A few rules that saved us pain
 
