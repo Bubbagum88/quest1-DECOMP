@@ -26,3 +26,13 @@ The tracking engine's write-ups are in `research/tracking/` ([binary-survey.md](
 | [`libgui/`](libgui/README.txt) | `/system/lib64/libgui.so` | Meta OvrState/mura patches | 8 (subset) | [spec](../research/meta-os/specs/display-cac-and-compositor-surface.md) |
 | [`libtrackingengines/`](libtrackingengines/README.txt) | `/system/lib64/libtrackingengines.so` | head (VIO + mapping), controller, hand and object tracking, loaded by `trackingservice`; plus module labels and recovered vtables | 37,756 (all) | [survey](../research/tracking/binary-survey.md) |
 | [`libhexagon/`](libhexagon/README.txt) | `/system/lib64/libhexagon.so` | FastRPC stubs for the tracking image kernels and networks on the aDSP | 164 (all) | [survey](../research/tracking/binary-survey.md) |
+
+The table above is the curated set a LineageOS build needs. Alongside it this
+folder also holds the broader v50 firmware native decompiles — the runtime,
+telemetry, settings, focus, sensor and HAL daemons and libraries, named
+`bin_*`, `lib64_*`, `vendor_*`, `vrdriver_*` — each with the same
+`README.txt` / `functions-index.tsv` / `partNNN.c` layout. Their name-only
+function indexes are in
+[../research/meta-os/native-index/](../research/meta-os/native-index/), and
+the map that ties them together is
+[../research/meta-os/map/native.md](../research/meta-os/map/native.md).
