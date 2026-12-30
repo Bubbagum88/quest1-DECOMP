@@ -62,7 +62,7 @@ by `tools/progress_svg.py` and redrawn by CI when coverage.md changes.
 
 | Folder | What it holds |
 | --- | --- |
-| [`research/`](research/README.md) | Our notes, by topic: `meta-os/` (Meta's OS and VR stack), `tracking/`, `shell/` (Quest Shell plan and clean-room `specs/`), `updates-and-flags/`. Index in its README. |
+| [`research/`](research/README.md) | Our notes, by topic: `meta-os/` (Meta's OS and VR stack), `tracking/`, `shell/` (Quest Shell plan and clean-room `specs/`), `privacy/` (telemetry and remote-control audits), `updates-and-flags/`. Index in its README. |
 | [`meta-apps/`](meta-apps/README.md) | One folder per Meta system app: `NOTES.md` (what we found) and `decompiled/` (jadx output). |
 | [`meta-native/`](meta-native/README.md) | Ghidra decompiles of the system and vendor libraries LineageOS needs (SyncBoss, tracking cameras, SDM display HAL, composer extension, compositor surface). No library files. |
 | [`tools/`](#tools) | Scripts to pull apps off the headset and decompile them. |
@@ -88,6 +88,12 @@ what was **inferred**. Nothing was tried on a headset unless the note says so.
 **Quest Shell (our open-source home UI)**
 - [open-shell-spec.md](research/shell/open-shell-spec.md): what Meta's shell calls, where the account comes in, and the design for ours (2026-11-29).
 - [shell/specs/](research/shell/specs/README.md): clean-room behaviour specs, one per feature. Quest Shell code is written from these alone.
+
+**Privacy (telemetry and remote control)**
+- [telemetry-map.md](research/privacy/telemetry-map.md): where Meta's telemetry goes and the switches Meta already has (2026-11-30).
+- [telemetry-audit-gaps-2026-12-29.md](research/privacy/telemetry-audit-gaps-2026-12-29.md) and [part 2](research/privacy/telemetry-audit-gaps-part2-2026-12-29.md): second-pass data-collection audit of the v50 decomp (2026-12-29).
+- [perception-upload-audit.md](research/privacy/perception-upload-audit.md): off-device upload paths of the camera, sensor and perception daemons (2026-12-29).
+- [remote-control-map.md](research/privacy/remote-control-map.md): every server-, push- or phone-triggered lever Meta can pull on the headset, with local block points (2026-12-29).
 
 **Updates and flags**
 - [update-blocking.md](research/updates-and-flags/update-blocking.md): OS updates, app auto-updates (OCMS), Store, controller firmware, and the settings to keep (2026-11-06).

@@ -19,6 +19,7 @@ versionCode.
 | [systemux.md](systemux.md) | `com.oculus.systemux` — the panels, the settings service, captions |
 | [vrdriver-runtime.md](vrdriver-runtime.md) | `com.oculus.systemdriver` (VrDriver) — the VR runtime, compositor host and tracking service |
 | [runtime-client.md](runtime-client.md) | VR runtime client inside each app (`libvrapiimpl.so`): connect sequence, the two shared-memory regions, RPC wire names |
+| [runtime-client-registration-focus.md](runtime-client-registration-focus.md) | how a client registers with the runtime and how focus (who is drawn and gets input) is decided; the `vrfocusserver` side |
 | [tracking-shm.md](tracking-shm.md) | trackingservice shared memory: the 8 `MemoryType` values, element sizes, access rules |
 | [tracking-shm-layouts.md](tracking-shm-layouts.md) | head and controller regions: seqlock, 32-entry history ring, record and ring offsets |
 | [openxr-foveation-colorspace.md](openxr-foveation-colorspace.md) | `XR_FB_color_space` and the foveation extensions: how the stock runtime does them, what Monado needs |

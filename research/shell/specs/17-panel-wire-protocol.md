@@ -10,8 +10,8 @@ own Kotlin without Meta's `libpanelappsdk.so`.
 
 Read from: SystemUX v50 `libpanelappsdk.so` (arm64; format strings in
 `.rodata`, and the one `write()` path disassembled) and the live capture
-[betta/review/r33-panel-socket.md](../../../../betta/review/r33-panel-socket.md)
-(VrShell→panel only; Betta sent nothing). Interop rule: exact identifiers may
+`r33-panel-socket` (kept in the [betta-quest](https://github.com/Bubbagum88/betta-quest)
+repo's review notes, not in this repo; VrShell→panel only, Betta sent nothing). Interop rule: exact identifiers may
 be carried; no Meta code. Confidence: **read (native)** = seen in the library;
 **read (capture)** = seen on the headset; **guess** = inferred.
 

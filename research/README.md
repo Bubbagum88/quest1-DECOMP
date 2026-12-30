@@ -19,6 +19,12 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | [lineageos-meta-vr-stack.md](meta-os/lineageos-meta-vr-stack.md) | Meta's HALs, daemons and privileged apps, and open replacements, for LineageOS | 2026-11-20 |
 | [lineage-decomp-coverage.md](meta-os/lineage-decomp-coverage.md) | What LineageOS needs from Meta (display, SyncBoss, cameras, Guardian, audio/thermal/power), how readable each binary is, display path deep pass (hardware CAC, mura, front buffer) | 2026-12-14 |
 | [meta-os/specs/](meta-os/specs/) | Clean-room specs for LineageOS: SyncBoss protocol, display CAC/mura + compositor surface, tracking-camera capture, Guardian boundary | 2026-12-14; decompiles behind them in [../meta-native/](../meta-native/README.md) |
+| [meta-os/specs/interfaces/](meta-os/specs/interfaces/README.md) | Interface/command references for the major v50 components (broadcasts, binder/AIDL, providers, props, keys), so a replacement or a Lineage port can interoperate | 2026-12-14 on |
+| [meta-os/map/](meta-os/map/) | Every remaining Meta app, daemon, HAL and image in our own words: [system-apps.md](meta-os/map/system-apps.md), [native.md](meta-os/map/native.md), [vr-runtime-stack.md](meta-os/map/vr-runtime-stack.md), generated [component-facts.md](meta-os/map/component-facts.md) | 2026-12-14/16 |
+| [meta-os/native-index/](meta-os/native-index/) | Per-binary function indexes (README + `functions-index.tsv`) for the firmware native daemons and libraries; bodies in [../meta-native/](../meta-native/README.md) | 2026-12-16 |
+| [meta-os/guardian-rewrite/](meta-os/guardian-rewrite/README.md) | Guardian and Home environment read function by function, as a rewrite checklist | 2026-12-16/17 |
+| [meta-os/antipiracy-devmode-guard/](meta-os/antipiracy-devmode-guard/README.md) | The Anti-Piracy Dev-Mode Guard Magisk module: keeps `adb_enabled` on by neutralizing Meta's local kill switch (owner's own device, removable) | 2026-12-29 |
+| [magisk-root-selinux-diagnosis-2026-12-29.md](meta-os/magisk-root-selinux-diagnosis-2026-12-29.md) | Read-only root-cause diagnosis of the Magisk root-access breakage on the maintainer's headset | 2026-12-29 |
 
 ## tracking/
 
@@ -33,6 +39,10 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | Note | What it covers | Written |
 | --- | --- | --- |
 | [telemetry-map.md](privacy/telemetry-map.md) | Where Meta's telemetry goes and the switches Meta already has; groundwork for Quest Shell's privacy page | 2026-11-30 |
+| [telemetry-audit-gaps-2026-12-29.md](privacy/telemetry-audit-gaps-2026-12-29.md) | Second-pass data-collection audit: the paths the first audit skipped | 2026-12-29 |
+| [telemetry-audit-gaps-part2-2026-12-29.md](privacy/telemetry-audit-gaps-part2-2026-12-29.md) | Part 2: closing gaps that turned out reachable from the decomp alone | 2026-12-29 |
+| [perception-upload-audit.md](privacy/perception-upload-audit.md) | Off-device upload paths of the camera, sensor and perception daemons (addendum to the data-collection audit) | 2026-12-29 |
+| [remote-control-map.md](privacy/remote-control-map.md) | Every server-, push- or phone-triggered lever Meta can pull on the headset, and the local block points | 2026-12-29 |
 
 ## shell/: Quest Shell, our open-source home UI
 
@@ -40,7 +50,13 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | --- | --- | --- |
 | [open-shell-spec.md](shell/open-shell-spec.md) | What Meta's shell calls, and a design for ours | 2026-11-29 |
 | [specs/](shell/specs/README.md) | Clean-room behaviour specs, one per feature; Quest Shell code is written from these alone | 2026-11-30 on |
+| [coverage.md](shell/coverage.md) | Spec-coverage scores per shell part; source of the README progress graphics (`tools/progress_svg.py`) | 2026-12-04 on |
 | [port-map/](shell/port-map/README.md) | SystemUX and VrShell feature by feature: decomp files, every `libshell.so` source file by address, values, call flows, the Betta file or PR that ports each, status and gaps (`tools/shell_port_map.py`) | 2026-12-16 |
+| [rewrite-checklist/](shell/rewrite-checklist/README.md) | Every shell class and `libshell.so` function marked with how far its Betta rewrite has come (`tools/shell_rewrite_checklist.py`) | 2026-12-16 |
+| [betta-system-replacement-plan.md](shell/betta-system-replacement-plan.md) | Plan: Betta as a SystemUX replacement, not a launcher app (plan only, no code) | 2026-12-01 |
+| [vrshell-rewrite-plan.md](shell/vrshell-rewrite-plan.md) | Plan for rewriting VrShell (the 3D home) for Betta (plan only, no code) | 2026-12-01 |
+| [vrshell-dock-host.md](shell/vrshell-dock-host.md) | How VrShell creates and drives the dock, and the least invasive way to make it host Betta's dock | 2026-12-01 |
+| [panel-apps-port-map.md](shell/panel-apps-port-map.md) | Panel apps outside the core shell: what stock does, where it is specced, and where Betta's Lineage port is | 2026-12-16 |
 | [replacement-roadmap.md](shell/replacement-roadmap.md) | Order for replacing Meta's apps with Quest Shell; Quest Settings page by page; customization Meta never offered | 2026-11-30 |
 | [ui-layouts-survey.md](shell/ui-layouts-survey.md) | Newer Quest (Navigator), Pico, SteamVR, Lightning Launcher, QGO, ManageXR home UIs; what fits Quest 1 v50; a design for a layout switch | 2026-11-30 |
 
