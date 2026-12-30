@@ -61,7 +61,16 @@ cd E:\Projects\quest1-root-project\tools\platform-tools
 - Second line lists the pref files so we know the exact filename if the glob
   misses.
 
-**Result:** _(pending)_
+**Result (2026-12-30, slot A):** Root grant works; `connect` already up. The
+`*default*.xml` grep returned **nothing** — but the pref dir contains **no file
+named `*default*`**; the real Android default-prefs file is
+`com.oculus.assistant_preferences.xml` (210 B, the `<pkg>_preferences.xml` that
+`getDefaultSharedPreferences` uses). Files present:
+`AssistantServiceConfig.xml` (373 B, written 21:11 today),
+`DeviceConfigCache.xml` (112 KB), `assistant_config.xml` (12 KB),
+`com.oculus.assistant_preferences.xml` (210 B). The glob missed the right file —
+re-checked with an all-prefs grep + a full cat of the 210 B default file:
+**_(pending re-run)_**.
 
 ### P1-b. `telemetry_state` current value + what the consent gate actually covers
 
