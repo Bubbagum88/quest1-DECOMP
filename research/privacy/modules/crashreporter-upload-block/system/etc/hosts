@@ -1,0 +1,12 @@
+127.0.0.1       localhost
+::1             ip6-localhost
+# --- Crash-Reporter Upload Block (quest1-root-project) ---
+# Meta's native CrashReporterService POSTs crash/reliability reports to
+# b-www.facebook.com/mobile/reliability_event_log_upload/ with no consent gate.
+# presence's lacrima error reporting uses the same host. Neither is functional.
+# Redirecting the host to localhost makes the HTTPS upload fail closed.
+127.0.0.1       b-www.facebook.com
+# Opt-in (leave commented unless you want it): firsttimenux's crash path uses
+# www.facebook.com/mobile/generic_android_crash_logs. That host also carries
+# login/connectivity traffic, so blocking it may affect account flows.
+#127.0.0.1      www.facebook.com
