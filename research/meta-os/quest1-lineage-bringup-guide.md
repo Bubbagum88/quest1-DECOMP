@@ -234,6 +234,11 @@ The crash chain we worked through, in order:
 With all six in place: `su -c 'trackinginterface_cli getheadtrackingdata json'`
 returns `valid:true` with a live pose. [2026-12-15]
 
+> **The focus service was the make-or-break piece.** The whole stack can come up
+> looking clean and still hand you empty `{}` poses — getting `vrfocusserver` set up
+> properly is what cleared up most of our tracking problems. If tracking "runs" but
+> returns nothing, suspect the focus service before anything else.
+
 ### Controllers — calibration server must come first
 
 [2026-12-15] Controllers track once the **`HMDCalibration`** binder service
