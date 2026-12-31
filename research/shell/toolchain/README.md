@@ -135,16 +135,24 @@ until objdiff is 100%. For VrShell that is thousands of functions in
 | Compare setup | **Yes** | objdiff (ARM32) + binutils/llvm |
 | Time | **Bounded** | Per-function grind; established practice; start tiny |
 
-**Nothing here is a hard blocker — and it is now proven.** The proof match of
-**`libvrshelldogfoodpanel.so`** is done: its sole exported function,
-`Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance`,
-rebuilt from reconstructed clean-room source with the stock public NDK r20b,
-is an **exact instruction-level match** (27/27 instructions; only link-time
-relocation/`blx` resolution differs). The vtable shape and its five
-base-virtual targets match too. Counts: **exact 1, close 1 group, no-match 0**.
-Full evidence, side-by-side disassembly and reproduce steps:
-[`match/RESULTS.md`](match/RESULTS.md). Scaling to the 6.7 MB `libshell.so` is
-the same per-function work repeated.
+**Nothing here is a hard blocker — and the method is now proven.** Rebuilt from
+reconstructed clean-room source with the stock public NDK r20b, these functions
+are **exact instruction-level matches** (only link-time relocation/`blx`
+resolution differs):
+
+- `libvrshelldogfoodpanel.so` — its sole exported function
+  (`…DogfoodPanelApp_nativeCreateInstance`, 27/27) **and** its deleting
+  destructor (4/4); vtable ordering + all 5 base-virtual targets match. One
+  stated 1-instruction gap (a complete-destructor thunk, a link-config detail).
+- `libvrshelldebugpanel.so` — `…ShellDebugPanelApp_nativeCreateInstance`, the
+  same pattern, matched by renaming the source (method generalises).
+
+So: a few exported functions match exactly; this is **not** a whole library yet.
+The debug panel's other 8 exported functions + ~30 helpers (`std::string`,
+`shared_ptr`, `call_once`, `dlopen`) are hours-per-function work, and a full
+`libshell.so` (10,633 functions) is a multi-month-plus effort — proven method,
+large scale. Full evidence, counts, effort table and reproduce steps:
+[`match/RESULTS.md`](match/RESULTS.md).
 
 ## Clean-room note
 

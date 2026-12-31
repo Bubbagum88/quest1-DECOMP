@@ -1,4 +1,7 @@
-# Proof match — `libvrshelldogfoodpanel.so` (VrShell v50, armeabi-v7a)
+# Proof match — VrShell panel libraries (v50, armeabi-v7a)
+
+Primary target `libvrshelldogfoodpanel.so` (fully characterised), plus a
+partial pass on `libvrshelldebugpanel.so` for scaling data.
 
 The toolchain feasibility note ([`../README.md`](../README.md)) said the inputs
 to a byte-for-byte rebuild are all public. This is the proof: one tiny VrShell
@@ -38,12 +41,28 @@ present in a relocatable `.o`):
 
 | object | result |
 |---|---|
-| `nativeCreateInstance` (the sole **exported** function — the library's entire public behaviour) | **EXACT** |
-| vtable `_ZTV15DogfoodPanelApp` (shape: 2 dtor slots + 5 base virtuals, in the imported order; object vptr = `&vtable+8`) | **EXACT (structure + all 5 base-virtual targets)** |
-| deleting destructor `~DogfoodPanelApp` + vtable thunks (local, stripped of ARM/Thumb mapping symbols) | **CLOSE — emitted, not yet byte-verified** |
+| `nativeCreateInstance` (the sole **exported** function — the library's entire public behaviour) | **EXACT** (27/27 instructions) |
+| deleting destructor `~DogfoodPanelApp` (`_ZN15DogfoodPanelAppD0Ev`, Thumb, at `0x7b8`) | **EXACT** (4/4: `push{r7,lr}` / `blx`→base `~` / `ldmia.w` / `b.w`→`operator delete`) |
+| vtable `_ZTV15DogfoodPanelApp` (shape: 2 dtor slots + 5 base virtuals, in the imported order; object vptr = `&vtable+8`) | **EXACT** (ordering + all 5 base-virtual targets + both dtor slots) |
+| complete destructor slot | **GAP (stated, 1 instruction)** — see below |
+| the 6 ARM stubs `0x760–0x7a8` + 2 Thumb stubs `0x810`/`0x81c` | **out of scope** — linker-synthesised interworking / long-branch veneers (`ldr rN,[pc];add rN,pc;b` and `movw/movt ip;add ip,pc;bx ip`), not source, confirmed via `.ARM.exidx` + shape |
 | anything unrelated / unexplained | **NO-MATCH: 0** |
 
-**Exact: 1  ·  Close: 1 group  ·  No-match: 0.**
+**Exact: 2 functions  ·  Gap: 1 one-instruction stub  ·  No-match: 0.**
+
+Boundaries were taken from `.ARM.exidx` (10 entries), which survives stripping,
+so no function was missed.
+
+### The one stated gap
+
+The target emits a **local complete-destructor forwarding stub** at `0x7b4`
+(`b.w` → base `~AndroidPanelApp`) and puts *that* in the vtable's complete-dtor
+slot via an `R_ARM_RELATIVE` reloc. Our build instead points that slot
+**directly at the imported base destructor** (`R_ARM_ABS32
+_ZN15AndroidPanelAppD2Ev`) — same behaviour, one fewer stub. This is a vtable
+thunk-emission difference driven by a link/visibility setting we have not yet
+pinned (how the cross-DSO base class interacts with `-Bsymbolic`); it is not a
+codegen miss. Everything the library *does* reproduces exactly.
 
 ### The exact match, instruction for instruction
 
@@ -60,6 +79,47 @@ differences are link-time, not codegen:
   `_Unwind_Resume`, and the trailing `_ZTV15DogfoodPanelApp` literal.
 
 So at the relocatable-object level this function is a 100% match.
+
+## Second library — `libvrshelldebugpanel.so` (partial, on purpose)
+
+To get a per-function cost signal beyond one trivial library, I inventoried the
+debug panel (9 exported JNI functions, **41** functions in `.ARM.exidx`, 3860 B
+of `.text`) and matched its tractable function:
+
+- `ShellDebugPanelApp_nativeCreateInstance`: **EXACT** — the identical
+  `new`/ctor/vtable pattern as dogfood, reproduced by the same source with the
+  class renamed ([`shelldebug_panel.cpp`](shelldebug_panel.cpp)). This confirms
+  the method generalises across libraries for ~zero extra effort.
+
+The other 8 exported functions and ~30 helpers are **not matched** and are the
+real cost signal. Unlike dogfood, the debug panel pulls in (from its imports):
+`std::__ndk1` `shared_ptr`/`__shared_weak_count`, `__call_once` (a singleton),
+`std::string` (`__throw_length_error`), `dlopen`/`dlsym`/`android_dlopen_ext`
+(it loads a tracking library at runtime), `vsnprintf`/`__android_log_assert`
+with embedded file/line/message strings, and full exception machinery
+(`__cxa_begin_catch`/`rethrow`/`guard_*`/`terminate`). Each such function needs
+its own type reconstruction and flag/inlining iteration; some will hit the same
+link-config subtleties as the dtor-slot gap above. That is ordinary
+matching-decomp work, but it is **hours per function**, not minutes.
+
+## Effort, measured, and a `libshell` estimate
+
+| work | cost |
+|---|---|
+| one-time: download+verify NDK r20b, confirm toolchain, write the build harness | once, ~minutes |
+| a trivial JNI-ctor shim (dogfood/debug `nativeCreateInstance`) | ~2 compile iterations the first time (ARM→Thumb, -Oz→-O2), then a rename |
+| its destructor + vtable | free (fell out of the same source) |
+| a "moderate" function (`nativeJNICrashTest`: JNIEnv vtable calls, `__android_log_assert`, embedded strings/line, a helper) | not attempted; ~0.5–2 h each |
+| a "complex" function (`std::string`/`shared_ptr`/`call_once`/`dlopen` marshalling) | hours each, custom type reconstruction, sometimes no 100% without matching the link config |
+
+**`libshell.so`** is **10,633 functions** (6.7 MB), a window manager: heavy on
+math, containers and state machines, i.e. mostly the "moderate/complex" tiers.
+A realistic read, consistent with public Android matching projects (e.g.
+`gtasa-android-matching`), is that a *full* byte-for-byte `libshell` is a
+**multi-month-to-multi-year** sustained effort — not blocked, just large. The
+sane path if isaac wants to pursue it is **incremental**: match the high-value
+subsystems first (the 383 window-manager functions already read), leave the
+rest behavioural. The toolchain and method are proven; only scale is the cost.
 
 ## Honest limits
 
