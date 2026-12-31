@@ -3,28 +3,72 @@
 2026-12-31. Follow-up to [`v50-findings-citations.md`](v50-findings-citations.md) and
 [`remote-control-map.md`](remote-control-map.md), reorganized by **ACTION → TRIGGER →
 conditions that must hold for the trigger to fire → the single shared choke point**, per
-isaac's request, then taken down to the exact dex instruction for the one action where a
-raw dexdump of the stock APK was available to check against (remote wipe). Firmware
-`user-49845030443200410` (v50). App versionCodes: companion.server 29, appsafety 29,
-ocms (version not re-read this pass), horizon 455911393 — see
+isaac's request, taken down to the exact dex instruction for all three actions (this pass
+closes the removal/adb-kill byte-level gap the first version of this file left open), plus
+a proven answer to the one open question (the BLE unclaimed-device gate). Firmware
+`user-49845030443200410` (v50). App versionCodes: companion.server 29/"10", appsafety
+29/"10", ocms 455911499/"50.0.0.198.257", horizon 455911393 — see
 [`tracker/versions.csv`](../../tracker/versions.csv).
 
 Every source-level link below is a permalink to commit `c48e30632ded372d898f7de69a87ef9279af4f08`
-in this repo, re-checked against that commit (not an older one) while writing this file.
-Tags: **[decompile]** the code says this · **[inferred]** follows from the code, not shown
-directly · **[unread]** code not in this repo, or jadx skipped the body · **[local-only]**
-read from a raw `dexdump` of the stock APK kept outside any git repo (Meta's compiled bytes
-never go in quest1-DECOMP; only offsets, lengths and SHA-256 hashes of the original byte
-windows do, same as this repo's existing `wipeguard-*` practice) · **[gap]** not yet done —
-see "What's still missing" at the end.
+in this repo. Tags: **[decompile]** the code says this (jadx source in this repo, or this
+pass's own disassembly of the live binary, see "Tools used this pass") · **[inferred]**
+follows from the code, not shown directly · **[unread]** code not in this repo, or jadx
+skipped the body, and not independently read this pass · **[local-only]** read from a raw
+`dexdump` of the stock APK kept outside any git repo (Meta's compiled bytes never go in
+quest1-DECOMP; only offsets, lengths and SHA-256 hashes of the original byte windows do,
+same as this repo's existing `wipeguard-*` practice) · **[gap]** not yet done — see "What's
+still missing" at the end.
 
-No Meta binary, raw bytecode listing or disassembly text is in this PR. The three
-`[local-only]` facts below were read from a dexdump text file already sitting in isaac's
-own project storage (`meta-stock/wipe-sinks-dexdump.txt`, `wipeguard-patches-draft.md`,
-`wipeguard-plan.md` §9-10, all outside git), produced 2026-12-22 against a stock v50
-`com.oculus.companion.server.apk` (sha256 starting `2ed87781`). This pass re-read those
-files and cross-checked their line-level claims against the current decomp source; it did
-not re-run `dexdump` (no APK and no `dexdump`/`baksmali` binary in this container).
+No Meta binary, raw bytecode listing or disassembly text is in this PR — everything below is
+offsets, lengths, and the identifiers interop needs (class/method/field names already visible
+in this repo's own jadx output, or in Meta's own AIDL/intent-action strings), same as the
+first version of this file.
+
+### Tools used this pass, and why the first version of this file had gaps
+
+The sibling thread that wrote the first version of this file ran in a cloud container with
+no APK and no dex tool — isaac's PC has both: `com.oculus.ocms.BINARY_REMOVAL`'s actual
+handler is `LX/0tO.A02(Intent)`, a shared dispatcher in the obfuscated DI "utility" package
+(`X/`/`LX/`) that this repo's jadx run excludes from `meta-apps/*/decompiled/sources/` (that
+package is thousands of trivial getter/DI classes per app; excluding it is a size/noise
+choice already baked into how this repo's decompiles were produced, not a jadx failure on
+this one class). Reading it needed a disassembler, not just jadx. This pass:
+- `baksmali 2.5.2` (open source, `d` command) against the three live APKs in
+  `meta-bins-live-20261231/` (sha256s below) to get full-fidelity smali for every class,
+  including the `X/`/`LX/` ones jadx leaves out of the repo.
+- a ~40-line local Python script (`androguard` 4.1.4, used only to walk the dex's own
+  `method_id`/`code_item` tables) to turn a class+method name into its absolute byte offset
+  inside the APK's `classes.dex` (or `classesN.dex`, multidex matters here — OCMS ships two).
+  Sanity-checked against the wipe table's already-published offsets first: `wg_check`'s W1
+  (`0x1d4260`) and W2 (`0x1d4268`) windows came back byte-for-byte where the script said they
+  would, before trusting it on anything new.
+Neither tool nor its output is in this repo; both ran against the live APKs only, on isaac's
+PC, read-only (no device write, no patch applied).
+
+### Live APK identity, and the one thing that changed since the 12-22 dexdump
+
+sha256 of the three live APKs pulled 2026-12-31 (`meta-bins-live-20261231/`):
+`CompanionServer.apk` `40507132fe4b…`, `OCMS.apk` `f18137e24120…`, `AppSafety.apk`
+`4a3bb6096ba9…`. All three match `research/meta-bins-v50/` byte-for-byte (that tree was
+pulled from the firmware image, not the running device, on 2026-12-14 — see
+`decomp-local/README.md` — so this is still firmware v50, five weeks later, unchanged).
+
+`CompanionServer.apk`'s sha256 differs from the 2026-12-22 dexdump's stock copy
+(`2ed87781f5fc…`), which is what this pass was asked to settle. Diffing both archives byte
+for byte: **`classes.dex` is identical** (sha256 `238fb7a1407a…` both times, `STORED`/
+uncompressed in both) — same for `resources.arsc` and `AndroidManifest.xml`. The only
+difference anywhere in the zip is the signing-block entry (`META-INF/CERT.RSA`+`CERT.SF` in
+the 12-22 copy vs `META-INF/IMPORTED.RSA`+`IMPORTED.SF`, different bytes, in the live one) —
+a repackaging/re-signing artifact of however each copy was produced, not a code change.
+**[decompile]**, this pass: none of (a) a newer Meta build, (b) our own same-length nop
+patch, or (c) a Magisk-module overlay applies — the running code is byte-identical to the
+12-22 stock dump, re-verified instruction-for-instruction below, and it is stock
+(`research/wipeguard/` is still only a draft module, isaac's own earlier call was never to
+install it, and this dex confirms it never has been). `classes.dex` is `STORED`
+(uncompressed) in all three live APKs, confirmed this pass — `AppSafety.apk` and `OCMS.apk`
+too, not just `CompanionServer.apk` — so a same-length in-place patch stays feasible for
+every action below, not only the wipe one.
 
 ## ACTION 1: Remote wipe
 
@@ -75,20 +119,29 @@ all — exported, guarded only by the `SEND_INTENTS` permission).
   [`CompanionServer.java:1434`](https://github.com/Bubbagum88/quest1-DECOMP/blob/c48e30632ded372d898f7de69a87ef9279af4f08/meta-apps/com.oculus.companion.server/decompiled/sources/com/oculus/companion/server/CompanionServer.java#L1434)
   (dispatched from the request switch at
   [`CompanionServer.java:495`](https://github.com/Bubbagum88/quest1-DECOMP/blob/c48e30632ded372d898f7de69a87ef9279af4f08/meta-apps/com.oculus.companion.server/decompiled/sources/com/oculus/companion/server/CompanionServer.java#L495)).
-- Condition — this is the one isaac asked be flagged, and it is **not fully citable**:
-  `SecureConnection.processRequest(byte[])` is a jadx-skipped method in this repo's own
-  decompile (`"Method dump skipped"` placeholder), so the public repo alone cannot prove
-  what gates `WIPE_DATA` on an unclaimed headset. **[local-only]** A separate local
-  dexdump of that one method (`processRequest-decomp.txt`, read 2026-12-22, not re-read
-  this pass) shows the order of checks: unauthenticated connections only pass `HELLO`; if a
-  lock PIN is required, only `PIN_UNLOCK` passes; a **claimed** headset requires
-  `isAuthenticated` or the method `AUTHENTICATE` for everything else; an **unclaimed**
-  headset passes anything not in `kNotAllowdWhenUnclaimedList`, and that list (6 entries,
-  account/PIN-reauth methods only) does not include `WIPE_DATA`. So: on a claimed headset a
-  stranger's phone cannot reach this trigger at all; on an unclaimed one, it can. This one
-  fact rests on a local dexdump this PR does not carry, not on anything in this repo —
-  flagged **[local-only] + [inferred]** (the list's exact 6 entries weren't re-listed in
-  that dump either, only cited from an earlier trace).
+- Condition — this is the one isaac asked be flagged, and it is now settled, proven from
+  the live APK this pass (previously only **[local-only] + [inferred]**; jadx still skips
+  this method's body in this repo — `"Method dump skipped"` — but baksmali disassembles it
+  cleanly, so the gap was jadx's, not the code's). **[decompile]**, read directly from
+  `connection/SecureConnection.smali`'s `processRequest([B)` this pass, at dex offset
+  `0x23b4b0` in the live `CompanionServer.apk`:
+  - Unauthenticated connections only pass `HELLO`.
+  - If a lock PIN is required (`requireUserPin`), only `PIN_UNLOCK` also passes.
+  - `ConnectionState.isClaimedByUser` true + `isAuthenticated` true → everything passes.
+  - `isClaimedByUser` true + `isAuthenticated` false → only `AUTHENTICATE` passes (checked
+    at dex+`0x23b5be`/`0x23b5c6`); every other method throws `SecureConnectionException`
+    ("Need to re-authenticate client.") — **a claimed headset rejects an unauthenticated
+    `WIPE_DATA`**.
+  - `isClaimedByUser` **false** (unclaimed) + `isAuthenticated` false → the method is
+    checked against `kNotAllowdWhenUnclaimedList` (dex+`0x23b5fa`); only a method **in**
+    that set is rejected, everything else — `WIPE_DATA` included — is allowed through.
+  - The set's full, exact contents, read from `SecureConnection.smali`'s `<clinit>` this
+    pass (previously "weren't re-listed… only cited from an earlier trace"): `PIN_REAUTH_STATUS`,
+    `OCULUS_SET_ACCESS_TOKEN`, `META_SET_ACCESS_TOKEN`, `META_SET_ACCESS_TOKEN_COMBINED`,
+    `OCULUS_SECONDARY_ACCOUNT_LOGIN`, `META_SECONDARY_ACCOUNT_LOGIN` — six account/PIN-reauth
+    methods, confirmed **not** including `WIPE_DATA`.
+  - So, proven rather than inferred: **a stranger's phone cannot reach `WIPE_DATA` on a
+    claimed headset at all (rejected before dispatch); on an unclaimed one, it can.**
 - Reaches the choke point by a **shorter, differently-gated route than 1a/1b/2**:
   `CompanionServer.handle_WIPE_DATA` → `CompanionService.wipeData(Context)` (static, sends
   itself the `companion.WIPE_DATA` intent as the SYSTEM user) → `handleWipeData()` →
@@ -153,10 +206,10 @@ applies it.
 109      bundle.putBoolean(WHAT_IF_MODE, z);
 112      context.startService(intent);
 ```
-The uninstall call itself, inside `BinaryRemovalIntentService`, is **[unread]** — jadx did
-not produce a readable body for it in this repo; only the `what_if_mode` constant is
-visible by name. The permission guard (`DELETE_PACKAGES`) is inferred from the manifest,
-not traced into this method.
+The uninstall call itself, inside `BinaryRemovalIntentService`, was **[unread]** in the
+first version of this file — jadx produced no readable body for it in this repo. Settled
+this pass (see "Byte level" below): the real handler isn't in `BinaryRemovalIntentService`
+itself, it's in a shared dispatcher jadx's package filter excludes from this repo entirely.
 
 ### Trigger 2a — self-poll every 3 days
 [`RemovalJobService.java:21,31,40,70`](https://github.com/Bubbagum88/quest1-DECOMP/blob/c48e30632ded372d898f7de69a87ef9279af4f08/meta-apps/com.oculus.appsafety/decompiled/sources/com/oculus/appsafety/RemovalJobService.java#L21):
@@ -175,6 +228,50 @@ Both triggers converge on the exact same `PackageRemover.sendPackageRemovalReque
 call shown above — this is a case of "looks like two actions, is one mechanism with two
 triggers," same shape as the wipe action.
 
+### Byte level (new this pass)
+
+**[decompile]**, read from the live `OCMS.apk`'s own dex this pass (`baksmali`, cross-checked
+offsets). `com.oculus.ocms.BINARY_REMOVAL` isn't handled inside
+`BinaryRemovalIntentService`'s own class body at all — that class defines only its constants,
+a result-callback helper, and `onCreate()`. The actual dispatch is in its superclass chain's
+shared `onHandleIntent` → `A02(Intent)`, in the obfuscated DI-utility class `LX/0tO`
+(`com/oculus/security/basecomponent/OculusPublicIntentService`'s own superclass) — one
+`A02` body handles **two** unrelated intent services by `instanceof`-branching on `this`
+(`ThirdPartyPackageWarnOrBlockIntentService` or `BinaryRemovalIntentService`); this is why
+jadx's package filter (which excludes the `X/`/`LX/` namespace from this repo, see "Tools
+used this pass" above) left the real handler unread — it isn't that jadx failed on this one
+method, the whole class it lives in isn't decompiled into this repo.
+
+For the `BinaryRemovalIntentService` branch, in `classes2.dex` of `OCMS.apk` (OCMS is
+multidex: `classes.dex` + `classes2.dex`, both `STORED`):
+```
+action.equals("com.oculus.ocms.BINARY_REMOVAL")?  // else: log + drop
+extras = intent.getExtras(); package_name, removal_id, callback_receiver from it
+what_if_mode = extras.getBoolean("what_if_mode", /* default */ true)   // dex+0x1d2f48, 6B
+if (what_if_mode) {
+    // dry run: logs "WhatIf mode is enabled…", reports success via the callback,
+    // NEVER TOUCHES THE LIBRARY — no uninstall call happens on this path at all
+} else {
+    // real removal
+    OVRLibrary.A0F(RequestOrigin.REMOTE_REMOVAL, callback, packageName)  // dex+0x1d2fdc, 6B — the sink
+}
+```
+Two things worth flagging that the source-level section above couldn't show:
+- **The `what_if_mode` default is `true` (dry-run) when the key is missing**, not `false`
+  — a removal request with no explicit `what_if_mode` extra is a no-op by default, not a
+  real removal. `PackageRemover.sendPackageRemovalRequestToOCMS` (shown above) always sets
+  the extra explicitly either way, so this default only matters for a request built some
+  other way (a different, unaudited sender, or a hand-crafted intent).
+- `OVRLibrary.A0F(...)` is the one and only choke point this specific intent reaches — same
+  shared-sink shape as wipe and adb-kill. What it does internally (almost certainly ending
+  at a `PackageInstaller.uninstall(String, IntentSender)` call — two such call sites exist
+  elsewhere in OCMS's `classes2.dex`, in `InstallerServiceUninstallHelper.A02()` and
+  `UninstallTask.A00()`, both same-length-patchable, both also unread this pass) was not
+  traced this pass — flagged **[gap]**, not claimed.
+- `classes2.dex` is `STORED` (confirmed this pass), so the `what_if_mode`-default call and
+  the `OVRLibrary.A0F` sink call are both same-length-patchable the same way the wipe
+  windows are, if isaac ever wants that — nothing here applies a patch.
+
 ## ACTION 3: Anti-piracy adb kill / developer-mode disable
 
 **Choke point:** `CompanionServer.performAntiPiracyKillSwitchAction()`, which itself gates
@@ -184,9 +281,9 @@ if (!context.getPackageManager().hasSystemFeature("oculus.software.anti_piracy")
 CompanionService.setAdbEnabled(context, false);
 persistKillSwitchToken();   // writes /persist/srt_push/token
 ```
-(quoted from the prior pass's read of `CompanionServer.java`; not re-quoted at a line range
-here because this specific method body was not re-opened this pass — see gaps below).
-Re-enabling adb afterward through the companion/phone path is blocked until a fresh
+(quoted from the prior pass's read of `CompanionServer.java`; re-confirmed this pass against
+the live binary's own bytecode, not just re-read source — see "Byte level" below for the
+exact offsets). Re-enabling adb afterward through the companion/phone path is blocked until a fresh
 "not blocked" answer clears the marker —
 [`CompanionService.java:790,794`](https://github.com/Bubbagum88/quest1-DECOMP/blob/c48e30632ded372d898f7de69a87ef9279af4f08/meta-apps/com.oculus.companion.server/decompiled/sources/com/oculus/companion/server/CompanionService.java#L790-L794):
 ```
@@ -227,6 +324,38 @@ Both converge on `AntiPiracyManager.A02()`
 ```
 — the same binder call into `com.oculus.companion.server` either way.
 
+### Byte level (new this pass)
+
+**[decompile]**, read from the live `CompanionServer.apk`'s and `OCMS.apk`'s own dex this
+pass. Three methods chain to the sink, all in `CompanionServer.apk`'s `classes.dex`
+(`STORED`, confirmed this pass) except the binder call, which is `OCMS.apk`'s:
+
+| step | method | call | dex offset | length | note |
+|---|---|---|---|---|---|
+| gate | `AntiPiracyManager.A02()` (OCMS, `classes2.dex`) | `ICompanionServer.performAntiPiracyKillSwitchAction()` binder call | `0x27d614` | 6B | cross-process; this is the only call site into `com.oculus.companion.server` for this action |
+| gate | `CompanionServer$LocalBinder.performAntiPiracyKillSwitchAction()` | `PackageManager.hasSystemFeature("oculus.software.anti_piracy")` | `0x1d71b8` | 6B | feature flag; if false, logs and returns — nothing below it runs |
+| sink 1 | same method | `CompanionService.setAdbEnabled(context, false)` | `0x1d71de` | 6B | this is the call the prior pass's source read already named |
+| gate | `CompanionService.setAdbEnabled(Context, boolean)` | `checkIfDevModeCanBeEnabled(context, /persist/srt_push/token)` | `0x1e038e` | 6B | result only matters when the 2nd argument (enable) is `true` — see below |
+| sink 2 | same method | `Settings.Global.putInt(resolver, "adb_enabled", <0 or 1>)` | `0x1e03be` | 6B | the actual write; this is the true end-of-chain sink, one level past what the prior pass's source citation showed |
+
+The two-sink structure matters for what `checkIfDevModeCanBeEnabled`'s gate actually covers,
+more precisely than the source-level section above states it: `setAdbEnabled` calls
+`checkIfDevModeCanBeEnabled` **unconditionally**, regardless of whether it's enabling or
+disabling adb; the gate only aborts the write (skipping sink 2 entirely, returning `false`)
+when `checkIfDevModeCanBeEnabled` says "blocked" **and** the call means "enable" (parameter
+`true`). When the call means "disable" (the anti-piracy kill-switch path, parameter `false`
+— sink 1 above), the gate cannot block it either way; it falls straight through to sink 2
+regardless of the marker file. So `checkIfDevModeCanBeEnabled`/`/persist/srt_push/token`
+is a one-way lock on *re-enabling* adb, never on the kill switch disabling it — confirmed
+from the live bytecode this pass, not just inferred from the source read.
+
+Both `0x1d71de` (sink 1, in `performAntiPiracyKillSwitchAction`) and `0x1e03be` (sink 2, the
+actual `adb_enabled` write) are 6-byte `invoke-{virtual,static}` instructions, same length
+as the wipe table's windows and same-length-patchable the same way; `OCMS.apk`'s binder call
+at `0x27d614` is the one call site that reaches `com.oculus.companion.server` for this
+action at all, so it's a valid alternative choke point entirely inside OCMS instead of
+CompanionServer, if that's ever preferable. Nothing here applies a patch.
+
 ## Also worth flagging: appsafety's two upload paths share one mechanism
 
 Not a wipe/removal/adb-kill action, but the same "looks separate, isn't" pattern isaac
@@ -244,27 +373,22 @@ three actions above).
 
 ## What's still missing (be upfront about it rather than guess)
 
-- **Byte-level offsets for removal and adb-kill are not done.** The wipe byte table above
-  exists only because a stock `com.oculus.companion.server.apk` had already been dexdumped
-  on isaac's PC on 2026-12-22. This container has neither that APK (nor `com.oculus.ocms.apk`
-  / `com.oculus.appsafety.apk`) nor a `dexdump`/`baksmali`/`apktool` binary — there was
-  nothing to extract offsets from for `performAntiPiracyKillSwitchAction`,
-  `sendPackageRemovalRequestToOCMS`, or `BinaryRemovalIntentService`'s uninstall call. To
-  extend the same table, isaac would need to run, on a machine that has the APKs and a dex
-  tool:
-  ```
-  dexdump -d com.oculus.companion.server.apk > ap-killswitch-dexdump.txt
-  # grep/inspect for performAntiPiracyKillSwitchAction, setAdbEnabled, checkIfDevModeCanBeEnabled
-  dexdump -d com.oculus.appsafety.apk  > removal-dexdump.txt
-  dexdump -d com.oculus.ocms.apk       > ocms-binaryremoval-dexdump.txt
-  # grep/inspect for sendPackageRemovalRequestToOCMS, BinaryRemovalIntentService, BINARY_REMOVAL
-  ```
-  handed back the same way the wipe one was (text, local project storage, never the raw
-  binary or a git repo). Until then, actions 2 and 3 above are source-level only.
-- **`SecureConnection.processRequest`'s unclaimed-device gate is only confirmed by a local
-  dexdump this PR doesn't carry** — see the callout under Trigger 3 of the wipe action. It
-  is not re-verified this pass and the public repo's own jadx output still shows that method
-  as skipped.
-- **`BinaryRemovalIntentService`'s actual uninstall call** (the very last step of removal)
-  has never been read in this repo at all; only the intent action and the `what_if_mode`
-  flag name are visible.
+Done this pass, closing every gap the first version of this file flagged above: byte-level
+offsets for removal and adb-kill (see each action's "Byte level" subsection), the
+unclaimed-device gate on `WIPE_DATA` (see Trigger 3 of the wipe action, now **[decompile]**
+not **[local-only]+[inferred]**), and `BinaryRemovalIntentService`'s real dispatcher
+(it was never missing from the code, just from this repo's jadx filter — see "Tools used
+this pass"). What's still open:
+
+- **`OVRLibrary.A0F`'s own internals weren't traced.** Removal's byte-level sink (above) is
+  that one call; whether it reaches `InstallerServiceUninstallHelper.A02()` or
+  `UninstallTask.A00()` (both exist in OCMS's `classes2.dex`, both end in
+  `PackageInstaller.uninstall(String, IntentSender)`, both unread this pass) specifically,
+  or some other path, is **[gap]**, flagged rather than guessed.
+- **Nothing here was accepted on a headset.** Every fact in this file, old and new, is a
+  decompile/disassembly read; no patch (`wipeguard` or otherwise) has ever been installed,
+  confirmed again this pass by the fact that the live `CompanionServer.apk`'s `classes.dex`
+  is still byte-identical to the 12-22 stock dump.
+- **Only `com.oculus.companion.server`, `com.oculus.ocms` and `com.oculus.appsafety` were
+  read this pass.** `com.oculus.horizon` (triggers 1b/2's push side) was not re-disassembled;
+  its citations above are still source-level, from the prior pass's jadx read.
