@@ -33,12 +33,12 @@ or a later one. **Score** is the average stage (0% = everything only listed,
 | [Shell and UI](#shell-and-ui) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `████████░░░░░░░░░░░░` 5/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 56% |
 | [VR runtime and hardware apps](#vr-runtime-and-hardware-apps) | 20 | `████████████████████` 20/20 | `████████████████████` 20/20 | `██░░░░░░░░░░░░░░░░░░` 2/20 | `░░░░░░░░░░░░░░░░░░░░` 0/20 | 52% |
 | [Account, store, updates, social](#account-store-updates-social) | 24 | `███████████████████░` 23/24 | `███████████████████░` 23/24 | `██░░░░░░░░░░░░░░░░░░` 2/24 | `░░░░░░░░░░░░░░░░░░░░` 0/24 | 49% |
-| [Telemetry](#telemetry) | 9 | `██████████████████░░` 8/9 | `██████████████████░░` 8/9 | `██░░░░░░░░░░░░░░░░░░` 1/9 | `░░░░░░░░░░░░░░░░░░░░` 0/9 | 46% |
+| [Telemetry](#telemetry) | 12 | `█████████████░░░░░░░` 8/12 | `█████████████░░░░░░░` 8/12 | `██░░░░░░░░░░░░░░░░░░` 1/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 35% |
 | [Android framework (Meta's changes)](#android-framework-metas-changes) | 10 | `████████████████████` 10/10 | `████████████████████` 10/10 | `██████░░░░░░░░░░░░░░` 3/10 | `░░░░░░░░░░░░░░░░░░░░` 0/10 | 55% |
-| [Native daemons](#native-daemons) | 13 | `████████████████████` 13/13 | `████████████████████` 13/13 | `████████░░░░░░░░░░░░` 5/13 | `░░░░░░░░░░░░░░░░░░░░` 0/13 | 56% |
-| [Vendor HALs](#vendor-hals) | 12 | `████████████████████` 12/12 | `████████████████████` 12/12 | `████████░░░░░░░░░░░░` 5/12 | `░░░░░░░░░░░░░░░░░░░░` 0/12 | 57% |
+| [Native daemons](#native-daemons) | 14 | `███████████████████░` 13/14 | `███████████████████░` 13/14 | `███████░░░░░░░░░░░░░` 5/14 | `░░░░░░░░░░░░░░░░░░░░` 0/14 | 52% |
+| [Vendor HALs](#vendor-hals) | 17 | `██████████████░░░░░░` 12/17 | `██████████████░░░░░░` 12/17 | `██████░░░░░░░░░░░░░░` 5/17 | `░░░░░░░░░░░░░░░░░░░░` 0/17 | 40% |
 | [Kernel, boot and firmware](#kernel-boot-and-firmware) | 5 | `████████████████░░░░` 4/5 | `████████████░░░░░░░░` 3/5 | `████░░░░░░░░░░░░░░░░` 1/5 | `████░░░░░░░░░░░░░░░░` 1/5 | 47% |
-| **All** | 106 | `███████████████████░` 103/106 | `███████████████████░` 102/106 | `█████░░░░░░░░░░░░░░░` 24/106 | `░░░░░░░░░░░░░░░░░░░░` 1/106 | 53% |
+| **All** | 115 | `██████████████████░░` 103/115 | `██████████████████░░` 102/115 | `████░░░░░░░░░░░░░░░░` 24/115 | `░░░░░░░░░░░░░░░░░░░░` 1/115 | 48% |
 
 Rows whose notes were read from another version: **3**
 - `com.oculus.guidebook`: notes from code 1; installed 331101542
@@ -53,7 +53,7 @@ Version notes:
 
 Components by stage:
 
-- Listed: 3
+- Listed: 12
 - Surveyed: 0
 - Decompiled: 1
 - Mapped: 78
@@ -63,9 +63,9 @@ Components by stage:
 
 Components by target:
 
-- **replace** (Replace with our own open code): 30
+- **replace** (Replace with our own open code): 35
 - **unneeded** (Make unneeded (accountless), then disable after a test): 23
-- **keep** (Keep Meta's (a blob or a dependency) for now): 47
+- **keep** (Keep Meta's (a blob or a dependency) for now): 51
 - **undecided** (Not decided; study first): 5
 - **never** (Never touch): 1
 
@@ -184,6 +184,9 @@ Meta code.
 | `Telemetry schedulers (4, in system_server)` | oculus-system-services.jar | firmware | Specced | replace | Lineage | Dropped on our OS | [meta-framework-map.md](research/meta-os/meta-framework-map.md)<br>[system-apps.md](research/meta-os/map/system-apps.md)<br>[component-facts.md](research/meta-os/map/component-facts.md)<br>[framework-system-services.md](research/meta-os/specs/interfaces/framework-system-services.md) |  |
 | `telemetry (native daemon)` | /system/etc/init | firmware | Mapped | replace | Root, Lineage | Stop it (research) or drop it on our OS | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[telemetry-map.md](research/privacy/telemetry-map.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_telemetry/README.txt) | Pipeline read in code; the list of events it sends is not written up yet |
 | `perfstream (native daemon)` | /system/etc/init | firmware | Mapped | replace | Lineage |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_perfstream/README.txt) |  |
+| `ovr_crashreporter` | /system/bin/ovr_crashreporter | firmware | Listed | replace | Root, Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Meta crash reporter (32-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `ovr_crashreporter64` | /system/bin/ovr_crashreporter64 | firmware | Listed | replace | Root, Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Meta crash reporter (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `ovr_crashuploader64` | /system/bin/ovr_crashuploader64 | firmware | Listed | replace | Root, Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Meta crash-report uploader (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
 
 ## Android framework (Meta's changes)
 
@@ -217,6 +220,7 @@ Meta code.
 | `cdxserver` | /system/bin | firmware | Mapped | undecided |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_cdxserver/README.txt) |  |
 | `gpuprofserver` | /system/bin | firmware | Mapped | keep |  |  | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_gpuprofserver/README.txt) |  |
 | `voiceassistantserver` | /system/bin | firmware | Mapped | replace | Lineage | Dropped | [lineageos-meta-vr-stack.md](research/meta-os/lineageos-meta-vr-stack.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/bin_voiceassistantserver/README.txt) |  |
+| `stub_zygote` | /system/bin/stub_zygote | firmware | Listed | replace | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Meta zygote-partitioning stub that spawns the 32-bit zygote (the reason Zygisk cannot reach VrShell; see process-abi-survey.md). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
 
 ## Vendor HALs
 
@@ -234,6 +238,11 @@ Meta code.
 | `Tracking camera libraries (libqcameradriver, libqcameraoculushal, libqcamerahal, libcamerahal)` | /vendor/lib64 | firmware | Specced | keep | Lineage | Small V4L2 capture code (later) | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[tracking-camera-capture.md](research/meta-os/specs/tracking-camera-capture.md) | ~150 KB, all named; sensors are programmed by the SyncBoss MCU, not a Qualcomm sensor lib |
 | `audio.primary.msm8998 (CAF audio HAL) + CM7104 codec` | /vendor/lib64/hw | firmware | Mapped | keep | Lineage | CAF's open audio HAL with the stock mixer configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_lib64_hw_audio.primary.msm8998.so/README.txt) | Codec driver cm710x is GPL in the kernel; Quest1-SteamOS has audio working |
 | `thermal@2.0-service.monterey + power libperfmgr` | /vendor/bin/hw | firmware | Specced | keep | Lineage | AOSP thermal/libperfmgr source with the stock JSON configs | [lineage-decomp-coverage.md](research/meta-os/lineage-decomp-coverage.md)<br>[native.md](research/meta-os/map/native.md)<br>[README.txt](research/meta-os/native-index/vendor_bin_hw_android.hardware.thermal@2.0-service.monterey/README.txt)<br>[vr-power-hal.md](research/meta-os/specs/interfaces/vr-power-hal.md)<br>[thermal-hal.md](research/meta-os/specs/interfaces/thermal-hal.md) | Fan is cooling device oculus,fan (pwm-tach-fan.c, GPL); power HAL specced (VR_MODE domain*10+level hints, IClocks); thermal specced (VrThreshold, poll thread) |
+| `vendor.oculus.hardware.telemetry@1.0-service` | /system/bin/hw/vendor.oculus.hardware.telemetry@1.0-service | firmware | Listed | replace | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Oculus telemetry HAL (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `android.hardware.usb@1.2-service.ovr` | /system/vendor/bin/hw/android.hardware.usb@1.2-service.ovr | firmware | Listed | keep | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Meta-customised USB HAL (.ovr, 64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `android.hardware.health@2.0-service.monterey` | /system/vendor/bin/hw/android.hardware.health@2.0-service.monterey | firmware | Listed | keep | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Monterey board health HAL (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `android.hardware.light@2.0-service.monterey` | /system/vendor/bin/hw/android.hardware.light@2.0-service.monterey | firmware | Listed | keep | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Monterey board light HAL (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
+| `android.hardware.power.stats@1.0-service.monterey` | /system/vendor/bin/hw/android.hardware.power.stats@1.0-service.monterey | firmware | Listed | keep | Lineage |  | [process-abi-survey.md](research/meta-os/map/process-abi-survey.md) | Monterey board power-stats HAL (64-bit). Seen running on device 2026-12-31 (research/meta-os/map/process-abi-survey.md); listed from the live process survey, not yet studied. |
 
 ## Kernel, boot and firmware
 

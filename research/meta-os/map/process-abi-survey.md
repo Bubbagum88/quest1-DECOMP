@@ -85,10 +85,12 @@ Read 2026-12-31 by `/proc/<pid>/exe` + the mapped linker (whole-word `linker64`
 = 64-bit, `linker` = 32-bit). A few short-lived or statically-linked processes
 resolve to **unknown** — unresolved, *not* 32-bit.
 
-**32-bit (6)** — the stock AOSP media/DRM stack, nothing VR-specific:
-`/system/bin/drmserver`, `/system/bin/mediaserver`, `/system/bin/ovr_crashreporter`,
-and the HAL services `android.hardware.audio@2.0`, `android.hardware.cas@1.1`,
-`android.hardware.media.omx@1.0`.
+**32-bit (6)** — five are the stock AOSP media/DRM stack (`/system/bin/drmserver`,
+`/system/bin/mediaserver`, and the HAL services `android.hardware.audio@2.0`,
+`android.hardware.cas@1.1`, `android.hardware.media.omx@1.0`); the sixth,
+`/system/bin/ovr_crashreporter`, is **Meta's** crash reporter (its 64-bit
+siblings `ovr_crashreporter64` / `ovr_crashuploader64` run alongside it).
+Nothing in the VR runtime is 32-bit.
 
 **64-bit** — everything else, including the **entire VR/Oculus runtime**:
 `trackingservice`, `vrapiserver`, `vrfocusserver`, `runtimeipcbroker`,
