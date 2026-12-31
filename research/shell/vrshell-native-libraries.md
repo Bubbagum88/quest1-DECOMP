@@ -21,8 +21,9 @@ shell's behaviour**, not library coverage. By library:
 
 - **20 of the 45 are third-party open source.** They are not Meta's code to
   decompile. Betta builds the identified upstream project instead, so they
-  **should compile to the same behaviour** from matching-version source — or
-  Betta simply drops the ones it does not need.
+  **should behave the same** from matching-version source — this is
+  *expected*, **not yet built and compared** against Meta's copies — or Betta
+  simply drops the ones it does not need.
 - **25 are Meta-proprietary (closed), or, for `libiwnn`, OMRON-proprietary.**
   Of these 25:
   - **Decompiled in this repo: 1** — `libshell.so` only (all 10,633
@@ -46,7 +47,7 @@ Meta's to decompile.
 | Libraries with a **decompile committed** in this repo | **1 / 45** (`libshell.so`) |
 | Libraries we **understand** (behaviour documented, any depth) | **~8 / 45** — fully: the 20 OSS are public; of the 25 closed, `libshell` partially + keyboard/notifications/panel-SDK by spec |
 | Libraries **rewritten/replaced in Betta** so far | window-manager scope of `libshell` (65 functions) + whichever OSS libs Betta links; everything else dropped or pending |
-| Of replacements, **"should compile the same"** (upstream OSS / clean decompile) vs **behaviour-equivalent rewrite** | the 20 OSS = should-compile-the-same from upstream; all Meta-code replacement = behaviour-equivalent, **not** binary/compile-equivalent |
+| Of replacements, **"should compile the same"** (upstream OSS / clean decompile) vs **behaviour-equivalent rewrite** | the 20 OSS = *should behave the same* from upstream (**expected, not yet built and compared**); all Meta-code replacement = behaviour-equivalent, **not** binary/compile-equivalent |
 
 "Understand" is deliberately strict: a decompile you have not read is not
 understanding. `libshell` is decompiled in full but **read** only for its
@@ -55,8 +56,8 @@ window-manager scope.
 ## Group A — third-party open source (20)
 
 Not Meta's code. Betta links the upstream project; no decompile needed. These
-**should compile to the same behaviour** from the identified project at the
-matching version. Several (crash/telemetry-adjacent) Betta drops instead of
+**should behave the same** from the identified project at the matching
+version — *expected, not yet built and compared* against Meta's copies. Several (crash/telemetry-adjacent) Betta drops instead of
 shipping.
 
 | Library | What it is | Upstream | Betta |
@@ -133,7 +134,7 @@ of the replacement.
   VrApi and loader shims are either dropped or replaced by OpenXR/standard
   Android, so a decompile would not be used.
 - **The 20 OSS libraries need no reverse engineering at all** — upstream
-  source exists and should build to the same behaviour.
+  source exists and should behave the same (expected; not yet built and compared).
 
 See also: `research/shell/vrshell-rewrite-plan.md`, `betta-quest` `docs/vrshell-native-port/`,
 `research/shell/coverage.md`, `research/meta-os/map/native.md`,
