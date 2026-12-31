@@ -24,13 +24,30 @@ FIRMWARE = re.compile(r"user-\d{10,}|firmware", re.I)
 VERSION_CODE = re.compile(r"\b\d{9}\b")
 NO_SOURCE = re.compile(r"^Source: none", re.M)
 
+# Some pre-installed components have a short versionCode (VrCastService is 29),
+# so the 9-digit rule alone would reject a spec that names a real one. Accept
+# any versionCode recorded in tracker/versions.csv as well.
+def load_version_codes():
+    csv = root / "tracker/versions.csv"
+    codes = set()
+    if csv.exists():
+        for line in csv.read_text(encoding="utf-8").splitlines()[1:]:
+            cols = line.split(",")
+            if len(cols) > 1 and cols[1].strip().isdigit():
+                codes.add(cols[1].strip())
+    return codes
+
+KNOWN_CODES = load_version_codes()
+CSV_CODE = re.compile(r"\b(" + "|".join(re.escape(c) for c in KNOWN_CODES) + r")\b") if KNOWN_CODES else None
+
 bad, stale = [], []
 for s in specs:
     text = s.read_text(encoding="utf-8")
     missing = []
     if not FIRMWARE.search(text):
         missing.append("firmware")
-    if not VERSION_CODE.search(text) and not NO_SOURCE.search(text):
+    has_code = VERSION_CODE.search(text) or (CSV_CODE and CSV_CODE.search(text))
+    if not has_code and not NO_SOURCE.search(text):
         missing.append("versionCode")
     if missing and s.name not in known:
         bad.append(f"{s.name}: missing {', '.join(missing)}")
