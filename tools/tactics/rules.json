@@ -1,0 +1,57 @@
+{
+ "about": "Fingerprints for data-collection tactics. A rule fires on a file only when EVERY group in 'all' matches somewhere in it; a group matches when ANY of its regexes does. A hit is a lead to read, not a finding. IDs are explained in research/privacy/collection-tactics.md.",
+ "rules": [
+  {"id": "T01", "name": "Downloaded or decrypted code is loaded", "all": [
+    ["\\bDexClassLoader\\b", "\\bInMemoryDexClassLoader\\b", "\\bmemfd_create\\b", "WebAssembly\\.(instantiate|compile)", "new Function\\((?!\\))"],
+    ["\\bCipher\\.getInstance\\b", "\\bEVP_(Decrypt|AEAD_CTX_open)", "crypto\\.subtle\\.decrypt", "createDecipheriv", "https?://", "\\bHttpURLConnection\\b", "\\bOkHttp"]]},
+  {"id": "T02", "name": "Server says which fields to collect", "all": [
+    ["\"(requested|required)_(fields|signals|checks|attributes)\"", "\"(signals|fields|data)_to_collect\"", "\"collection_(spec|list|config)\"", "\\bdevice_check(_token)?\\b(?!_)", "(?i)signals?_(settings|config|list)(?![a-z])"]]},
+  {"id": "T03", "name": "Report encrypted to a server key before upload", "all": [
+    ["RSA/[A-Za-z]+/OAEP", "\\bHPKE\\b", "\\bHpke[A-Z]\\w*", "crypto_box_seal", "\\bX25519\\b", "publicEncrypt"],
+    ["(?i)fingerprint", "(?i)device_?(id|info|signal|check)", "(?i)serial"]]},
+  {"id": "T04", "name": "Hardware identifier read and hashed", "all": [
+    ["Build\\.getSerial\\b", "Build\\.SERIAL\\b", "ro\\.serialno", "Secure\\.getString\\([^)]*\"android_id\"", "Secure\\.ANDROID_ID", "\\bgetHardwareAddress\\b", "\\bgetImei\\b", "\\bgetDeviceId\\(\\)", "IOPlatformSerialNumber", "MachineGuid"],
+    ["MessageDigest\\.getInstance", "\\bSHA(1|256)_(Init|Update)\\b", "createHash\\(", "crypto\\.subtle\\.digest", "Hashing\\.sha"]]},
+  {"id": "T05", "name": "Hardware-backed key or device attestation", "all": [
+    ["setAttestationChallenge", "\\bgetCertificateChain\\b", "\\bSafetyNet\\b", "IntegrityManager", "DCAppAttest|DCDevice\\b", "kSecAttrTokenIDSecureEnclave", "\\bTbsip_|NCryptCreateClaim", "(?i)devicecert"]]},
+  {"id": "T06", "name": "VPN or proxy detection", "all": [
+    ["TRANSPORT_VPN", "\"tun0\"|\"ppp0\"|startsWith\\(\"(tun|ppp)\"", "http\\.proxyHost", "getDefaultProxy", "(?i)\\bisVpn\\w*\\(", "(?i)\"(is_)?vpn(_(in_use|active|enabled))?\"", "(?i)\"(is_proxy|proxy_(in_use|active|enabled))\"", "hasTransport\\(4\\)"]]},
+  {"id": "T07", "name": "Root, emulator, VM, debugger or hook detection", "all": [
+    ["\"/(system/)?(x?bin|sbin)/su\"", "(?i)\"[^\"\\n]*magisk[^\"\\n]*\"", "ro\\.kernel\\.qemu", "goldfish|ranchu", "\\bisDebuggerConnected\\b", "TracerPid", "\"[^\"\\n]*(?<![A-Za-z])(?i:xposed|frida)(?![a-zY])[^\"\\n]*\"", "com\\.saurik\\.substrate|MobileSubstrate"]]},
+  {"id": "T08", "name": "Remote-access or device-management detection", "all": [
+    ["isDeviceOwnerApp", "isProfileOwnerApp", "getEnabledAccessibilityServiceList", "(?i)\"[^\"\\n]*(teamviewer|anydesk|vnc|rustdesk)[^\"\\n]*\"", "isScreenShared|SM_REMOTESESSION"]]},
+  {"id": "T09", "name": "Installed apps or running processes listed and hashed or uploaded", "all": [
+    ["getInstalledPackages\\(", "getInstalledApplications\\(", "getRunningAppProcesses\\(", "CreateToolhelp32Snapshot"],
+    ["MessageDigest\\.getInstance", "https?://", "(?i)\\bupload", "UnifiedTelemetryLogger", "(?i)log_?event"]]},
+  {"id": "T10", "name": "User input or idle time counted", "all": [
+    ["dispatchTouchEvent|dispatchKeyEvent|dispatchGenericMotionEvent|onAccessibilityEvent|addEventListener\\(\"(keydown|mousedown|mousemove)\"|before-input-event|/dev/input/|getSystemIdleTime|getLastInputInfo|lastUserActivity"],
+    ["(?i)(key|touch|click|mouse|input|interaction|motion)_?(event_?)?count", "(?i)(count|num)_?(key|touch|click|mouse|input)"]]},
+  {"id": "T11", "name": "Local ports probed", "all": [
+    ["/proc/net/(tcp|udp)6?", "GetExtendedTcpTable", "new Socket\\(\\s*\"(127\\.0\\.0\\.1|localhost)\"", "InetSocketAddress\\(\\s*\"(127\\.0\\.0\\.1|localhost)\""]]},
+  {"id": "T12", "name": "Network interfaces and addresses listed", "all": [
+    ["NetworkInterface\\.getNetworkInterfaces", "\\bgetifaddrs\\b", "os\\.networkInterfaces\\(", "GetAdaptersAddresses"]]},
+  {"id": "T13", "name": "Third-party fingerprinting or analytics SDK", "all": [
+    ["(?i)siftscience|sift\\.com|api\\.sift|hexagon-analytics|hexagon-cdn", "(?i)fingerprintjs|fpjs\\.io|\\bfingerprint2\\b(?!\\s*=)", "(?i)appsflyer|adjust\\.com|branch\\.io|api\\.segment\\.io|datadoghq|ingest\\.sentry\\.io|amplitude\\.com|mixpanel\\.com|threatmetrix|iovation|seon\\.io"]]},
+  {"id": "T14", "name": "Image-pixel beacon", "all": [
+    ["\\.gif\\?", "(?i)\"[^\"\\n]*(pixel|beacon)\\.gif[^\"\\n]*\"", "new Image\\(\\)\\.src", "navigator\\.sendBeacon"]]},
+  {"id": "T15", "name": "Canvas, GPU or audio fingerprint", "all": [
+    ["WEBGL_debug_renderer_info", "UNMASKED_(VENDOR|RENDERER)", "\\b3744[56]\\b.{0,80}getParameter|getParameter.{0,80}\\b3744[56]\\b", "OfflineAudioContext", "toDataURL\\("],
+    ["(?i)fingerprint", "(?i)device_?(id|signal|check)", "UNMASKED_"]]},
+  {"id": "T16", "name": "Strings hidden with XOR or packed lists", "all": [
+    ["Base64\\.decode|atob\\(|Buffer\\.from\\([^)]*\"base64\""],
+    ["(\\^=|\\^\\s*\\(?)\\s*(0x[0-9a-fA-F]{2}|9\\d|\\d{2,3})\\b", "charCodeAt\\([^)]*\\)\\s*\\^"]]},
+  {"id": "T17", "name": "Lookalike or invisible characters that could carry a hidden signal", "all": [
+    ["\\\\u02[Bb][9BbCc]", "\\\\u200[BbCcDd]", "\\\\u2060"],
+    ["(?i)timezone|time_zone|getTimeZone|ANTHROPIC|base_?url|locale|country"]]},
+  {"id": "T18", "name": "Behaviour depends on a specific country or time zone", "all": [
+    ["\"Asia/(Shanghai|Urumqi|Chongqing|Harbin|Tehran|Pyongyang)\"|\"Europe/(Moscow|Minsk)\""],
+    ["getTimeZone|TimeZone\\.getDefault|Intl\\.DateTimeFormat|timeZone|persist\\.sys\\.timezone"]]},
+  {"id": "T19", "name": "Page or window title and URL sent with tracking data", "all": [
+    ["document\\.title", "\\.getTitle\\(\\).{0,80}(?i:webview|window)", "(?i:webview|window)\\w*\\.getTitle\\(\\)", "getWindowTitle"],
+    ["(?i)fingerprint|beacon|analytics|telemetry"],
+    ["\\.gif\\?|sendBeacon|XMLHttpRequest|HttpURLConnection|OkHttp|fetch\\("]]},
+  {"id": "T20", "name": "Nearby Wi-Fi or Bluetooth scanned", "all": [
+    ["getScanResults\\(", "startScan\\(", "startDiscovery\\(", "getBondedDevices\\("],
+    ["(?i)bssid|getAddress\\(\\)"]]}
+ ]
+}
