@@ -21,6 +21,10 @@ fail-open ON state. The module is in
 
 ## Bottom line
 
+> **Correction, 2026-12-31:** the fail-open behaviour below is the Java reader's.
+> The native settings manager falls back to OFF and passes events only on "on"
+> ([citations](v50-findings-citations.md) §1).
+
 1. **`telemetry_state` is the one switch that gates the native telemetry
    daemon.** Every producer on the native pipe (unified telemetry events,
    `perfstream` health metrics, `statscollector`/statsd-bridged atoms) passes
