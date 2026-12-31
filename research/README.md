@@ -39,6 +39,9 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | Note | What it covers | Written |
 | --- | --- | --- |
 | **[telemetry-master-map.md](privacy/telemetry-master-map.md)** | **Start here.** Single consolidated, ranked map of ALL Meta telemetry/data-egress sources (per-source: data, egress host, file:line, local block point); indexes all the docs below | 2026-12-30 |
+| [collection-tactics.md](privacy/collection-tactics.md) | Checklist of collection tactics, with code fingerprints (`tools/tactic_scan.py`) for auditing any app | 2026-12-31 |
+| [case-anthropic-2026.md](privacy/case-anthropic-2026.md) | What outside researchers found in Anthropic's clients, and the company's response assessed | 2026-12-31 |
+| [tactic-scan-meta-v50.md](privacy/tactic-scan-meta-v50.md) | The fingerprint scan run on the Meta decompiles; appsafety's server-written check list | 2026-12-31 |
 | [telemetry-map.md](privacy/telemetry-map.md) | Where Meta's telemetry goes and the switches Meta already has; groundwork for Quest Shell's privacy page | 2026-11-30 |
 | [telemetry-audit-gaps-2026-12-29.md](privacy/telemetry-audit-gaps-2026-12-29.md) | Second-pass data-collection audit: the paths the first audit skipped | 2026-12-29 |
 | [telemetry-audit-gaps-part2-2026-12-29.md](privacy/telemetry-audit-gaps-part2-2026-12-29.md) | Part 2: closing gaps that turned out reachable from the decomp alone | 2026-12-29 |
