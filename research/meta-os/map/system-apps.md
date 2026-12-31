@@ -12,6 +12,9 @@ system.img with [tools/decompile_firmware.sh](../../../tools/decompile_firmware.
 Verdicts: **Lineage** = what a LineageOS build needs from it. **Accountless** =
 what happens without a Meta account.
 
+For which of these run 32-bit vs 64-bit on the live device, see
+[process-abi-survey.md](process-abi-survey.md) (only VrShell is 32-bit).
+
 ## Shell and UI
 
 **com.oculus.vrshell.home** (VrHome, 455911008). React-VR panel bundle that VrShell
