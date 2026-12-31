@@ -30,9 +30,11 @@ Three independent signals, so no single misleading source is trusted:
 **Limits of this capture.** A package marked "not seen" simply was not running
 at capture time — it is not evidence of its runtime bitness, only of its
 set-to ABI. Native daemons forked from `init` (tracking, sensors, DSP, HAL
-helpers) are **not** `app_process` and are **not yet** covered here — see
-*Pending* at the end. The bare `lib/` folder scan cannot see libraries packed
-inside an APK; for VrShell that gap was closed with `unzip -l`.
+helpers) are **not** `app_process`; they are covered in their own section
+below, read by `/proc/<pid>/exe` + the mapped linker (a few short-lived or
+statically-linked ones read "unknown", meaning unresolved — not 32-bit). The
+bare `lib/` folder scan cannot see libraries packed inside an APK; for VrShell
+that gap was closed with `unzip -l`.
 
 ## VrShell — the one 32-bit Meta app (proven 3 ways)
 
@@ -77,6 +79,41 @@ These run as `app_process` under a name that is not a package id:
 | `vectord` | 64 | the Vector (LSPosed-variant) root daemon |
 | `app_process` | 64 | transient spawn |
 
+## Native daemons / services (init-spawned, not app_process)
+
+Read 2026-12-31 by `/proc/<pid>/exe` + the mapped linker (whole-word `linker64`
+= 64-bit, `linker` = 32-bit). A few short-lived or statically-linked processes
+resolve to **unknown** — unresolved, *not* 32-bit.
+
+**32-bit (6)** — the stock AOSP media/DRM stack, nothing VR-specific:
+`/system/bin/drmserver`, `/system/bin/mediaserver`, `/system/bin/ovr_crashreporter`,
+and the HAL services `android.hardware.audio@2.0`, `android.hardware.cas@1.1`,
+`android.hardware.media.omx@1.0`.
+
+**64-bit** — everything else, including the **entire VR/Oculus runtime**:
+`trackingservice`, `vrapiserver`, `vrfocusserver`, `runtimeipcbroker`,
+`mrsystemservice`, `xrspd`, `calibrationserver`, `cameramuxmodeservice`,
+`cdxserver`, `perfstream`, `telemetry`, and the Oculus sensor / devicecert /
+catty / telemetry HALs — plus `init`, `surfaceflinger`, `netd`, `vold`,
+`keystore`, the Qualcomm vendor daemons (`qseecomd`, `adsprpcd`, `pd-mapper`,
+`rmt_storage`, `time_daemon`…), and the graphics/health/power/sensor HALs.
+
+**Unknown**: only some `/sbin/magisk` and `/system/bin/sh` instances, which
+also appear as 64-bit — unresolved transient reads, not 32-bit.
+
+### Zygisk provider (live state)
+
+The injection layer actually running is **ReZygisk**
+(`/data/adb/modules/rezygisk/bin/zygiskd64` + `zygisk-ptrace64`), **64-bit
+only** — there is no 32-bit zygisk daemon present. That is a second reason
+VrShell's 32-bit process gets no QE injection. The Xposed-module side
+(`vectord`, seen in the app-process list) runs on top of it.
+
+Note: project memory [quest-zygisk-32bit-blocker] (2026-12-04) said ReZygisk had
+been rolled back to built-in Zygisk. The device shows ReZygisk live again,
+consistent with the 2026-12-29/30 magisk-health notes — the rollback was
+reversed since. The record here is the live state.
+
 ## Apps installed but not running at capture (set-to only)
 
 Of **every** installed package, only **two** are set to the 32-bit
@@ -114,8 +151,5 @@ have made look mandatory.
 
 ## Pending
 
-- **Native daemons** (ELF class of `init`-spawned binaries: tracking, sensors,
-  DSP, HAL helpers). Not `app_process`; a separate capture reads
-  `/proc/<pid>/exe` + the mapped linker (`linker64` = 64-bit).
 - A capture taken **during a cast** to catch `com.oculus.vrcast` live (set to
   `arm64-v8a`, ships only `lib/arm64/`, but not yet observed running).
