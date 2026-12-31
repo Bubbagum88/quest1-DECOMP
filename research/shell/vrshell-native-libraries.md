@@ -26,11 +26,10 @@ shell's behaviour**, not library coverage. By library:
   simply drops the ones it does not need.
 - **25 are Meta-proprietary (closed), or, for `libiwnn`, OMRON-proprietary.**
   Of these 25:
-  - **Decompiled in this repo: 5** (was 1) — `libshell.so` (all 10,633
-    functions) plus `libpanelappsdk`, `libshellhomeuxpanel`,
-    `libvrshellkeyboardv2`, `libvrshell_notifications`, decompiled 2026-12-31
-    on the improved Ghidra recipe. 20 Meta/OMRON libraries still have no
-    committed decompile.
+  - **Decompiled in this repo: 24 / 25 closed** — every closed Meta library
+    (`libshell` + 23 others) decompiled 2026-12-31 on the improved Ghidra
+    recipe. The only one not committed is `libiwnn` (OMRON's code, not
+    Meta's) — decompiled but held pending isaac's OK.
   - **Understood:** `libshell` **partially** — 383 window-manager functions
     read (≈3.6% of the library), plus the Java glue, the dock table and the
     panel specs; the keyboard, notifications and panel-SDK libraries have
@@ -47,7 +46,7 @@ Meta's to decompile.
 
 | Count | Value |
 | --- | --- |
-| Libraries with a **decompile committed** in this repo | **5 / 45** (`libshell` + `libpanelappsdk`, `libshellhomeuxpanel`, `libvrshellkeyboardv2`, `libvrshell_notifications`) |
+| Libraries with a **decompile committed** in this repo | **24 / 45** — all 24 closed Meta libs (20 OSS need none; `libiwnn`/OMRON held) |
 | Libraries we **understand** (behaviour documented, any depth) | **~8 / 45** — fully: the 20 OSS are public; of the 25 closed, `libshell` partially + keyboard/notifications/panel-SDK by spec |
 | Libraries **rewritten/replaced in Betta** so far | window-manager scope of `libshell` (65 functions) + whichever OSS libs Betta links; everything else dropped or pending |
 | Of replacements, **"should compile the same"** (upstream OSS / clean decompile) vs **behaviour-equivalent rewrite** | the 20 OSS = *should behave the same* from upstream (**expected, not yet built and compared**); all Meta-code replacement = behaviour-equivalent, **not** binary/compile-equivalent |
@@ -102,28 +101,28 @@ of the replacement.
 | `libshell.so` | **The shell**: scene, bar/dock, panel placement, routing, input (6.7 MB, 10,633 fns, stripped, C++) | **Yes — full** (`native/libshell/`) | **Partial** — 383 wm fns read (≈3.6%) + Java glue + dock table + specs | **65 fns rewritten** → `xr-home` wm (Betta `xr-home`, `betta-quest` `lineage` branch `docs/vrshell-native-port/`) |
 | `libshellhomeuxpanel.so` | Home UX panel | Yes | Strings only | Betta draws its own home |
 | `libvrshellkeyboardv2.so` | VR keyboard panel | Yes | Spec 37/38 (behaviour) | Pending; Betta/open IME |
-| `libiwnn.so` | iWnn IME engine (**OMRON**, Asian text input) | No | Name only | Replace with open IME |
+| `libiwnn.so` | iWnn IME engine (**OMRON**, Asian text input) | Held | Name only | Replace with open IME |
 | `libvrshell_notifications.so` | Notifications panel | Yes | Via QS/notif stream | `feature-notifications` (pending) |
-| `libvrshelldebugpanel.so` | Debug panel | No | Name only | **Drop** (internal) |
-| `libvrshelldogfoodpanel.so` | Dogfood panel | No | Name only | **Drop** (internal) |
-| `libvrshellgauntlettestpanel.so` | Gauntlet test panel | No | Name only | **Drop** (internal) |
+| `libvrshelldebugpanel.so` | Debug panel | Yes | Name only | **Drop** (internal) |
+| `libvrshelldogfoodpanel.so` | Dogfood panel | Yes | Name only | **Drop** (internal) |
+| `libvrshellgauntlettestpanel.so` | Gauntlet test panel | Yes | Name only | **Drop** (internal) |
 | `libpanelappsdk.so` | Panel-app socket SDK | Yes | Partial wire-protocol capture (panel socket capture, `research/shell/`) | Pending (front-end B only) |
-| `libvrapi.so` | Meta VrApi (deprecated native VR API) | No | Known API | **Replace with OpenXR** |
-| `libvideosdkplayer.so` | Video player SDK | No | Name only | Not needed by Betta Home |
-| `libVideoJni.so` | Video JNI glue | No | Name only | " |
-| `libvideodirectJNI.so` | Direct-video JNI glue | No | Name only | " |
-| `libaudiospatializerJNI.so` | Spatial-audio JNI | No | Name only | Pending |
-| `libxplat_Abr_Abr.so` | Adaptive bitrate (streaming) | No | Name only | **Drop** |
-| `libsigmux.so` | Signal multiplexer (crash/signals) | No | Name only | **Drop/replace** |
-| `libqplclient.so` | QPL performance logging | No | Name only | **Drop** (telemetry) |
-| `libqplserviceclientjni.so` | QPL service client JNI | No | Name only | **Drop** (telemetry) |
-| `libopusJNI.so` | Opus JNI wrapper (Meta glue over OSS Opus) | No | Thin wrapper | Own wrapper if voice needed |
-| `libvropusJNI.so` | VR Opus JNI wrapper (Meta glue) | No | Thin wrapper | " |
-| `libandroid_aware_dlopen.so` | Native loader shim (SoLoader-adjacent) | No | Name only | Not needed (standard loader) |
-| `libforce_dlopen.so` | Loader shim | No | Name only | Not needed |
-| `liblinkerutils.so` | Linker utils shim | No | Name only | Not needed |
-| `libxplat_secure_lib_secure_string.so` | Meta internal string util | No | Name only | Not needed |
-| `libfb.so` | Facebook base runtime | No | Name only | Not needed |
+| `libvrapi.so` | Meta VrApi (deprecated native VR API) | Yes | Known API | **Replace with OpenXR** |
+| `libvideosdkplayer.so` | Video player SDK | Yes | Name only | Not needed by Betta Home |
+| `libVideoJni.so` | Video JNI glue | Yes | Name only | " |
+| `libvideodirectJNI.so` | Direct-video JNI glue | Yes | Name only | " |
+| `libaudiospatializerJNI.so` | Spatial-audio JNI | Yes | Name only | Pending |
+| `libxplat_Abr_Abr.so` | Adaptive bitrate (streaming) | Yes | Name only | **Drop** |
+| `libsigmux.so` | Signal multiplexer (crash/signals) | Yes | Name only | **Drop/replace** |
+| `libqplclient.so` | QPL performance logging | Yes | Name only | **Drop** (telemetry) |
+| `libqplserviceclientjni.so` | QPL service client JNI | Yes | Name only | **Drop** (telemetry) |
+| `libopusJNI.so` | Opus JNI wrapper (Meta glue over OSS Opus) | Yes | Thin wrapper | Own wrapper if voice needed |
+| `libvropusJNI.so` | VR Opus JNI wrapper (Meta glue) | Yes | Thin wrapper | " |
+| `libandroid_aware_dlopen.so` | Native loader shim (SoLoader-adjacent) | Yes | Name only | Not needed (standard loader) |
+| `libforce_dlopen.so` | Loader shim | Yes | Name only | Not needed |
+| `liblinkerutils.so` | Linker utils shim | Yes | Name only | Not needed |
+| `libxplat_secure_lib_secure_string.so` | Meta internal string util | Yes | Name only | Not needed |
+| `libfb.so` | Facebook base runtime | Yes | Name only | Not needed |
 
 ## What this means for finishing the job
 
