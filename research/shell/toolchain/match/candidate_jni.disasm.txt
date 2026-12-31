@@ -1,0 +1,39 @@
+# CANDIDATE: our source compiled with NDK r20b (armv7a...24-clang++ -mthumb -O2 -fPIC), relocatable .o
+00000000 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance>:
+   0:	b5f0      	push	{r4, r5, r6, r7, lr}
+   2:	b083      	sub	sp, #12
+   4:	4607      	mov	r7, r0
+   6:	2090      	movs	r0, #144	; 0x90
+   8:	4615      	mov	r5, r2
+   a:	460e      	mov	r6, r1
+   c:	f7ff fffe 	bl	0 <_Znwj>
+			c: R_ARM_THM_CALL	_Znwj
+  10:	4604      	mov	r4, r0
+  12:	9808      	ldr	r0, [sp, #32]
+  14:	2102      	movs	r1, #2
+  16:	4632      	mov	r2, r6
+  18:	e9cd 0100 	strd	r0, r1, [sp]
+  1c:	4620      	mov	r0, r4
+  1e:	4639      	mov	r1, r7
+  20:	462b      	mov	r3, r5
+  22:	f7ff fffe 	bl	0 <_ZN15AndroidPanelAppC2EP7_JNIEnvP8_jobjectllN3OVR13ShellCommands10PanelShapeE>
+			22: R_ARM_THM_CALL	_ZN15AndroidPanelAppC2EP7_JNIEnvP8_jobjectllN3OVR13ShellCommands10PanelShapeE
+  26:	4807      	ldr	r0, [pc, #28]	; (44 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance+0x44>)
+  28:	2100      	movs	r1, #0
+  2a:	4478      	add	r0, pc
+  2c:	3008      	adds	r0, #8
+  2e:	6020      	str	r0, [r4, #0]
+  30:	4620      	mov	r0, r4
+  32:	b003      	add	sp, #12
+  34:	bdf0      	pop	{r4, r5, r6, r7, pc}
+  36:	4605      	mov	r5, r0
+  38:	4620      	mov	r0, r4
+  3a:	f7ff fffe 	bl	0 <_ZdlPv>
+			3a: R_ARM_THM_CALL	_ZdlPv
+  3e:	4628      	mov	r0, r5
+  40:	f7ff fffe 	bl	0 <_Unwind_Resume>
+			40: R_ARM_THM_CALL	_Unwind_Resume
+  44:	00000016 	.word	0x00000016
+			44: R_ARM_REL32	_ZTV15DogfoodPanelApp
+
+Disassembly of section .text._ZN15DogfoodPanelAppD0Ev:
