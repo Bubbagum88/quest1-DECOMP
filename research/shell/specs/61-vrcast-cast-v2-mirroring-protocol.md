@@ -2,190 +2,146 @@
 
 Source: `com.oculus.vrcast` versionCode 29, versionName 10
 (`/system/app/VrCastService/VrCastService.apk`, the row in `tracker/versions.csv`
-pulled 2026-11-09), on v50 firmware. Read from the jadx Java (project files
-`audits/vrcast-decompiled/sources/com/oculus/vrcast/`). **Not read:** any native
-code; the Cast Streaming RTP sender itself (Meta's is in Horizon's
-`liboculus_p2p.so`, a separate app — see spec 54). This spec is the signalling
-protocol VrCast speaks to a Chromecast/Chromecast-built-in receiver; spec 54
-covered only how SystemUX *triggers* a cast through Horizon. Behaviour and
-interop identifiers only.
+pulled 2026-11-09), on v50 firmware. Read from the jadx Java under
+`com/oculus/vrcast/`. **Not read:** native code, and the media transport, which
+is not in this app (stock sends media from Horizon; see spec 54).
 
-Each claim below is tagged:
-- **[decompile]** — read directly from the VrCast Java named above.
-- **[headset]** — also seen in our own cast logs on isaac's Quest 1 (recorded in
-  project memory `quest1-casting.md` / `quest1-tv-casting-fix.md`).
-- **[inferred]** — standard public Google Cast behaviour, consistent with the
-  decompile but not spelled out there; verify on a headset.
+Corrected 2026-12-31. The first version of this spec was wrong about device
+authentication, the offered streams and codecs, sender ids and teardown.
 
-Everything here is the **open Google Cast protocol** (the same one `pychromecast`,
-openscreen's `cast` and `nodecastor` implement). VrCast is one implementation of
-it; the only Meta-specific values are the receiver app id and the local
-Horizon↔VrCast bridge in §5. Nothing here is a Meta class or method name.
+Everything in §1–§6 is read from that code unless it is tagged **[headset]**
+(seen in our cast logs on the maintainer's Quest 1). Anything the evidence does
+not settle is in "Open" at the end, not in the findings.
 
-## 0. Shape of a cast
+## 1. Discovery
 
-1. Discover receivers on the LAN (mDNS). §1
-2. Open a TLS socket to the chosen receiver, port 8009. §2
-3. Authenticate the device, open a virtual connection, start heartbeats. §2
-4. Launch the mirroring receiver app; learn its transport id. §3
-5. Open a virtual connection to that transport id and exchange a media
-   **OFFER/ANSWER** on the WebRTC namespace. §4
-6. Stream encrypted RTP ("Cast Streaming") to the receiver; the receiver sends
-   RTCP feedback. §4, §6
-7. On stop, close the virtual connection and stop the receiver app. §3
+- DNS-SD browse of `_googlecast._tcp.`.
+- TXT keys read: `fn` (friendly name) and `ca` (a capability number). A receiver
+  is listed only if it has a name and bit 0 of `ca` is set.
+- The device id (what spec 54 calls `deviceid`) is the DNS-SD full service name,
+  not a TXT value.
+- The model name is the service instance name up to its last `-`.
+- The port comes from the SRV record; the address is looked up when the cast
+  starts (A record, 3 s timeout).
 
-The media bytes do not flow through the signalling socket. In stock, §1–§5 are
-VrCast's and the RTP in §6 is Horizon's; a Betta implementation does both.
+## 2. Control channel
 
-## 1. Discovery — mDNS
+- Unless disabled or unsupported, a TDLS link to the receiver's address is
+  requested first.
+- TCP connect (5 s timeout), then TLS 1.2. The TLS layer accepts any
+  certificate; the receiver is checked afterwards by device authentication.
+  **[headset]** our logs connect to port 8009.
+- Framing: a 4-byte big-endian length, then a protobuf `CastMessage` with protocol version
+  `CASTV2_1_0`, source id, destination id, namespace, and a string or binary
+  payload. Inbound messages over 65536 bytes are refused.
+- Sessions: every session sends `{"type": "CONNECT"}` on
+  `urn:x-cast:com.google.cast.tp.connection` when created and
+  `{"type": "CLOSE"}` when closed. The source id is a random UUID, except for
+  the heartbeat, which uses `Tr@n$p0rt-0` as both source and destination.
+  Platform sessions send to `receiver-0`.
+- **Heartbeat**, `urn:x-cast:com.google.cast.tp.heartbeat`: `PING` / `PONG`
+  JSON. It answers the receiver's pings. It pings every 3 s and drops the cast
+  after 1 missed pong. Device-config gates can raise these to 6 s and 3 misses,
+  or turn pinging off.
+- **Device authentication**, `urn:x-cast:com.google.cast.tp.deviceauth`:
+  - Sends a binary `DeviceAuthMessage` challenge (SHA-256, 16-byte nonce) and
+    waits up to 5 s.
+  - **Verifies the response and aborts the cast if it fails:** the TLS
+    certificate must be within its validity dates; the response's certificate
+    chain must reach one of two root certificates shipped in the APK
+    (`res/raw/cast_root_ca`, `res/raw/eureka_root_ca`), revocation not checked;
+    and the signature must verify over the response's nonce followed by the TLS
+    certificate (DER).
+  - The response's nonce is **not** compared with the one sent.
 
-- Service type `_googlecast._tcp.` **[decompile]**. Standard mDNS/DNS-SD:
-  multicast 224.0.0.251:5353 **[inferred]**.
-- A responding receiver advertises an A record (its IP), an SRV record (the
-  control port, normally 8009), and a TXT record with at least a friendly name
-  (`fn`), a model (`md`) and a device id — the id string SystemUX later passes
-  back as `deviceid` (spec 54 §1) **[inferred]**; VrCast keeps a device store
-  keyed by that id **[decompile]**.
+## 3. Launching the receiver app
 
-## 2. Control channel — Cast v2 framing, auth, connection, heartbeat
+- Namespace `urn:x-cast:com.google.cast.receiver`, JSON with a `requestId` that
+  starts at a random number and counts up.
+- `{"type":"LAUNCH","appId":"DC4AF9FD"}`, 6 s timeout. From the reply's
+  `status.applications[]`, the entry with that `appId` gives `sessionId` and
+  `transportId`.
+- A `GET_STATUS` request is also implemented.
+- **Teardown:** VrCast closes its sessions and the socket. It sends no receiver
+  `STOP` message.
 
-- **Transport:** TLS to `<receiver-ip>:8009` **[decompile/headset]** (our logs
-  connect to `:8009` **[headset]**). The receiver presents a self-signed cert;
-  the client trusts it without CA validation **[decompile]** (a trust-all
-  manager is used). TDLS to the receiver may be attempted first and can stall the
-  TCP connect — see the `disableTdls` knob in §4 and `quest1-casting.md`
-  **[headset]**.
-- **Framing:** each message is a 4-byte big-endian length prefix, then a
-  protobuf `CastMessage` **[decompile]**. Fields: `protocolVersion`,
-  `sourceId`, `destinationId`, `namespace`, and a payload that is either a UTF-8
-  string (JSON) or binary **[decompile]**.
-- **Source/destination ids:** platform-level traffic uses sender `sender-0` and
-  receiver `receiver-0` **[inferred]**; per-app traffic uses the sender id and
-  the launched app's transport id from §3 **[decompile]** (destination =
-  transport id).
-- **Device auth** — namespace `urn:x-cast:com.google.cast.tp.deviceauth`
-  **[decompile]**. The client sends a binary `DeviceAuthMessage` challenge; the
-  receiver replies with a signed response, or with an error/`missing response`
-  that aborts the cast **[decompile]**. (The signature is checked by stock; a
-  Betta implementation can send the challenge and proceed, as a self-signed
-  receiver's response is informational for mirroring **[inferred]** — verify.)
-- **Virtual connection** — namespace `urn:x-cast:com.google.cast.tp.connection`
-  **[decompile]**. JSON `{"type":"CONNECT"}` to open, `{"type":"CLOSE"}` to
-  close. One connection to `receiver-0`, later one to the app transport id.
-- **Heartbeat** — namespace `urn:x-cast:com.google.cast.tp.heartbeat`
-  **[decompile]**. JSON `{"type":"PING"}` / `{"type":"PONG"}`; the client pings
-  on a timer and treats repeated missed pongs as a dead receiver **[decompile]**
-  (our sender used 3 missed beats as the death signal **[headset]**).
+## 4. The media offer
 
-## 3. Launching the receiver app — receiver namespace
+A session to the app's `transportId` on `urn:x-cast:com.google.cast.webrtc`,
+JSON with a `seqNum` counter.
 
-- Namespace `urn:x-cast:com.google.cast.receiver` **[decompile]**. Request/reply
-  are JSON carrying an incrementing `requestId`.
-- **Launch:** `{"type":"LAUNCH","appId":"DC4AF9FD","requestId":<n>}`
-  **[decompile]**. `DC4AF9FD` is the Cast app id of the standard mirroring
-  receiver **[decompile]** (interop identifier, not Meta's).
-- **Reply:** a `RECEIVER_STATUS` whose `status.applications[]` entry for that app
-  carries a `transportId` and a `sessionId` **[decompile]**. The `transportId`
-  is the destination id for all media traffic in §4.
-- **Status query:** `{"type":"GET_STATUS","requestId":<n>}` **[decompile]**.
-- **Stop:** `{"type":"STOP","sessionId":<id>,"requestId":<n>}` **[inferred]**;
-  VrCast tears a cast down by closing the virtual connection and letting the
-  receiver app exit **[decompile]**. (Our teardown bug — a stop path that
-  double-disconnects after the bridge is gone — is in `quest1-cast-shim-lessons`
-  **[headset]**; a fresh implementation avoids it by closing once.)
+- `{"type":"GET_CAPABILITIES"}`: the reply has `result` (`"ok"`) and
+  `capabilities.mediaCaps`, a list searched for `vp8` and `h264`.
+- `{"type":"OFFER","offer":{"castMode":"mirroring","receiverGetStatus":true,
+  "supportedStreams":[…]}}`.
 
-## 4. The media session — WebRTC namespace, mirroring OFFER/ANSWER
+Stream 0 is **audio**:
 
-Over a virtual connection to the app `transportId`, namespace
-`urn:x-cast:com.google.cast.webrtc` **[decompile]**, JSON keyed by a running
-`seqNum` **[decompile]**.
+| key | value |
+| --- | --- |
+| `codecName` | `opus` |
+| `rtpProfile` | `cast` |
+| `rtpPayloadType` | 127 |
+| `timeBase` | `1/48000` |
+| `type` | `audio_source` |
+| `bitRate`, `sampleRate`, `channels` | 32000, 48000, 2 |
+| `ssrc`, `aesKey`, `aesIvMask`, `targetDelay` | see below |
+| `receiverRtcpEventLog` | false |
 
-- **Capabilities:** send `{"type":"GET_CAPABILITIES"}`; the receiver replies with
-  `capabilities.mediaCaps` (a list, e.g. codecs/`4k`/`hdmi` tokens) used to pick
-  the codec **[decompile]**.
-- **Offer:** `{"type":"OFFER","offer":{ "castMode":"mirroring",
-  "receiverGetStatus":true, "supportedStreams":[ <stream> ] }}` **[decompile]**.
-- Each `<stream>` object **[decompile]**:
-  | key | value |
-  | --- | --- |
-  | `index` | stream index (0 for the single video stream) |
-  | `codecName` | `vp8` (default) or `h264` |
-  | `rtpProfile` | `cast` |
-  | `rtpPayloadType` | `96` |
-  | `ssrc` | the sender's RTP SSRC |
-  | `targetDelay` | target playout delay, ms |
-  | `aesKey` | 16-byte AES key, hex |
-  | `aesIvMask` | 16-byte AES IV mask, hex |
-  | `timeBase` | `1/90000` |
-  | `receiverRtcpEventLog` | `false` |
-  | `type` | `video_source` |
-  | `renderMode` | `video` |
-  | `maxFrameRate` | `"<fps×1000>/1000"` |
-  | `maxBitRate` | bits/s (kbps × 1000) |
-  | `resolutions` | `[{"width":W,"height":H}]` |
-- **Answer:** the receiver replies (within ~3 s or the offer is treated as
-  rejected **[decompile]**) with the stream indices it accepts and the UDP
-  **port** to send RTP to **[inferred]**; a reply that accepts no stream aborts
-  **[decompile]**.
-- **The AES key/IV and `rtpProfile:"cast"`, `timeBase 1/90000` mean the media is
-  Cast Streaming: AES-128-CTR-encrypted RTP, not plain WebRTC/ICE** **[inferred]**.
-  This is why there is no ICE candidate exchange here and why the sender needs a
-  Cast-Streaming RTP sender, not a WebRTC peer connection, in §6.
+Streams 1 and up are **video**, one per codec offered. If the model name starts
+with `chromecast` (any case): VP8 (only if the capabilities list it), then
+H.264. Otherwise: **H.264 only**. H.264 is offered whether or not it is listed.
 
-### Sender parameters (sysprops, stock)
+| key | value |
+| --- | --- |
+| `codecName` | `vp8` or `h264` |
+| `rtpProfile` | `cast` |
+| `rtpPayloadType` | 96 |
+| `timeBase` | `1/90000` |
+| `type`, `renderMode` | `video_source`, `video` |
+| `maxFrameRate` | `"<fps×1000>/1000"` |
+| `maxBitRate` | kbps × 1000 |
+| `resolutions` | `[{"width":W,"height":H}]` |
+| `ssrc`, `aesKey`, `aesIvMask`, `targetDelay` | see below |
+| `receiverRtcpEventLog` | false |
 
-Width, height, fps, bitrate, `targetPlayoutDelay` and `disableTdls` come from
-`debug.oculus.gcast.*` system properties with clamped ranges **[decompile]**.
-These are Meta's debug knobs; a Betta implementation sets its own values.
-`disableTdls` exists because TDLS setup to the receiver can wedge the connection
-(§2) **[decompile/headset]**.
+- `ssrc`, `aesKey` and `aesIvMask` come from the sender's SDP, separately for
+  audio and video: the `a=crypto` line with suite `AES_GOOGLECAST_128`, whose
+  base64 value is 16 bytes of key then 16 of IV, sent as hex.
+- Defaults (each overridable by a `debug.oculus.gcast.*` property): 1280×720,
+  36 fps, 3000 kbps, target delay 200 ms.
+- **Answer** (3 s timeout): `result` `"ok"`, `answer.udpPort`,
+  `answer.sendIndexes`. A non-zero index names the video stream chosen; if there
+  is none, the cast fails.
 
-## 5. The local Horizon↔VrCast bridge (stock only — Betta drops it)
+## 5. The local Horizon–VrCast bridge (stock only)
 
-In stock, VrCast runs a tiny localhost HTTP server so Horizon's native WebRTC can
-reach the Cast session without linking the Cast code: Horizon POSTs its offer SDP
-and gets an answer SDP back **[decompile]**.
+- VrCast serves HTTP on `localhost:8890` and tells Horizon the URL, width,
+  height and fps by intent.
+- `POST /rtc/connections` with `offer_sdp` returns `answer_sdp`,
+  `rtc_connection_id` and `rtc_session_id` (both empty).
+- The answer SDP it writes: audio (payload 127, port 9) and video (payload 96,
+  port `udpPort`, address = the receiver's) in one `BUNDLE`, `rtcp-mux`,
+  `x-cast-header`, a placeholder `a=crypto` line, and
+  `x-google-max-bitrate`. It contains no ICE credential or candidate lines.
 
-- Path `/rtc/connections`, form fields `offer_sdp` → `answer_sdp`, plus empty
-  `rtc_connection_id` / `rtc_session_id` **[decompile]**.
-- VrCast converts between SDP and the §4 OFFER/ANSWER JSON by parsing `m=` lines
-  and emitting a synthetic SDP (`o=- <rand> 2 IN IP4 127.0.0.1 …`) **[decompile]**.
+Betta has no Horizon, so it needs no bridge; it builds the offer itself.
 
-**Betta has no Horizon**, so it drops this HTTP bridge entirely and builds the §4
-OFFER directly from its own encoder parameters. This section is documented only
-so the stock behaviour is on record.
+## 6. Media and feedback, as observed
 
-## 6. The media stream and its feedback (context; transport not in this app)
+- **[headset]** On the maintainer's Vizio TV, Horizon's sender encodes H.264 and
+  delivers about 24 fps when healthy.
+- **[headset]** With that TV on Ethernet and Wi-Fi at once, feedback packets
+  arrived from its second address, Horizon's WebRTC rejected them
+  (`non-STUN packet from unknown address`), and the frame rate fell to about
+  2 fps. QuestEnhancer's shim rewrites the source address; the maintainer
+  reported on 2026-12-12 that casting with it works.
 
-- The sender streams AES-128-CTR RTP (payload type 96, 90 kHz clock) to the UDP
-  port from the §4 answer **[inferred]**. Encoded by MediaCodec; stock caps near
-  24 fps and a few Mbit/s on Quest 1 hardware **[headset]**.
-- The receiver returns RTCP feedback (receiver reports, PLI/NACK) used for
-  bitrate estimation **[inferred]**. **A dual-homed receiver (Ethernet + Wi-Fi)
-  can send that RTCP from its *other* IP; a sender that matches feedback by exact
-  address drops it, BWE stalls, and the stream collapses to ~2 fps** — observed
-  on isaac's TV; the stock fix was a packet-source-rewriting shim **[headset]**
-  (`quest1-tv-casting-fix.md`). A fresh sender should accept RTCP from a
-  same-/24 peer on a port it streamed to, by design.
+## Open: not settled by the evidence
 
-## For a Betta / clean implementation
-
-- §1–§4 are pure signalling and reimplementable from this spec with any Cast
-  library or ~400 lines of protobuf + JSON + TLS. The protobuf `CastMessage`
-  schema is public (openscreen `cast_channel.proto`).
-- §6 (the Cast-Streaming RTP sender + encoder + capture) is the real work and is
-  **not in this app** — it is Horizon's native code on stock. See
-  `betta-quest/docs/CASTING-PLAN.md` for how Betta supplies it on Lineage.
-- Drop: the Horizon HTTP bridge (§5), the `debug.oculus.gcast.*` sysprops, and
-  any telemetry.
-
-## Headset checks
-
-1. Does a self-signed receiver's device-auth response need real signature
-   verification, or can a sender proceed on a trust-all socket? (§2)
-2. Exact `RECEIVER_STATUS` JSON for app `DC4AF9FD` on isaac's TVs — confirm
-   `transportId`/`sessionId` fields and the answer's RTP port shape. (§3, §4)
-3. Which `mediaCaps` isaac's TVs report, and whether they accept `h264` (so Betta
-   can skip VP8). (§4)
-4. The dual-homed RTCP source behaviour with a from-scratch sender that accepts
-   same-/24 feedback. (§6)
+| Question | What would settle it |
+| --- | --- |
+| What is on the wire: RTP header layout, AES mode and counter, RTCP feedback format, any STUN. The SDP's `AES_GOOGLECAST_128` and `x-cast-header` suggest Google's Cast Streaming, but the transport was not read. | Read `liboculus_p2p.so` (Horizon), or capture one cast's UDP packets. |
+| Do receivers accept a sender that skips the authentication challenge, or skips verifying the reply? | Try each against the TVs. |
+| What the TVs actually return for `GET_CAPABILITIES`, `LAUNCH` and `OFFER`. | Log one cast's JSON. |
+| Does a TV accept an offer built without Horizon (audio optional? H.264 profile and level?). | A test sender against the TVs. |
