@@ -26,8 +26,11 @@ shell's behaviour**, not library coverage. By library:
   simply drops the ones it does not need.
 - **25 are Meta-proprietary (closed), or, for `libiwnn`, OMRON-proprietary.**
   Of these 25:
-  - **Decompiled in this repo: 1** — `libshell.so` only (all 10,633
-    functions). The other 24 have **no committed decompile**.
+  - **Decompiled in this repo: 5** (was 1) — `libshell.so` (all 10,633
+    functions) plus `libpanelappsdk`, `libshellhomeuxpanel`,
+    `libvrshellkeyboardv2`, `libvrshell_notifications`, decompiled 2026-12-31
+    on the improved Ghidra recipe. 20 Meta/OMRON libraries still have no
+    committed decompile.
   - **Understood:** `libshell` **partially** — 383 window-manager functions
     read (≈3.6% of the library), plus the Java glue, the dock table and the
     panel specs; the keyboard, notifications and panel-SDK libraries have
@@ -44,7 +47,7 @@ Meta's to decompile.
 
 | Count | Value |
 | --- | --- |
-| Libraries with a **decompile committed** in this repo | **1 / 45** (`libshell.so`) |
+| Libraries with a **decompile committed** in this repo | **5 / 45** (`libshell` + `libpanelappsdk`, `libshellhomeuxpanel`, `libvrshellkeyboardv2`, `libvrshell_notifications`) |
 | Libraries we **understand** (behaviour documented, any depth) | **~8 / 45** — fully: the 20 OSS are public; of the 25 closed, `libshell` partially + keyboard/notifications/panel-SDK by spec |
 | Libraries **rewritten/replaced in Betta** so far | window-manager scope of `libshell` (65 functions) + whichever OSS libs Betta links; everything else dropped or pending |
 | Of replacements, **"should compile the same"** (upstream OSS / clean decompile) vs **behaviour-equivalent rewrite** | the 20 OSS = *should behave the same* from upstream (**expected, not yet built and compared**); all Meta-code replacement = behaviour-equivalent, **not** binary/compile-equivalent |
@@ -97,14 +100,14 @@ of the replacement.
 | Library | What it is | Decomp | Understood | Betta |
 | --- | --- | --- | --- | --- |
 | `libshell.so` | **The shell**: scene, bar/dock, panel placement, routing, input (6.7 MB, 10,633 fns, stripped, C++) | **Yes — full** (`native/libshell/`) | **Partial** — 383 wm fns read (≈3.6%) + Java glue + dock table + specs | **65 fns rewritten** → `xr-home` wm (Betta `xr-home`, `betta-quest` `lineage` branch `docs/vrshell-native-port/`) |
-| `libshellhomeuxpanel.so` | Home UX panel | No | Strings only | Betta draws its own home |
-| `libvrshellkeyboardv2.so` | VR keyboard panel | No | Spec 37/38 (behaviour) | Pending; Betta/open IME |
+| `libshellhomeuxpanel.so` | Home UX panel | Yes | Strings only | Betta draws its own home |
+| `libvrshellkeyboardv2.so` | VR keyboard panel | Yes | Spec 37/38 (behaviour) | Pending; Betta/open IME |
 | `libiwnn.so` | iWnn IME engine (**OMRON**, Asian text input) | No | Name only | Replace with open IME |
-| `libvrshell_notifications.so` | Notifications panel | No | Via QS/notif stream | `feature-notifications` (pending) |
+| `libvrshell_notifications.so` | Notifications panel | Yes | Via QS/notif stream | `feature-notifications` (pending) |
 | `libvrshelldebugpanel.so` | Debug panel | No | Name only | **Drop** (internal) |
 | `libvrshelldogfoodpanel.so` | Dogfood panel | No | Name only | **Drop** (internal) |
 | `libvrshellgauntlettestpanel.so` | Gauntlet test panel | No | Name only | **Drop** (internal) |
-| `libpanelappsdk.so` | Panel-app socket SDK | No | Partial wire-protocol capture (panel socket capture, `research/shell/`) | Pending (front-end B only) |
+| `libpanelappsdk.so` | Panel-app socket SDK | Yes | Partial wire-protocol capture (panel socket capture, `research/shell/`) | Pending (front-end B only) |
 | `libvrapi.so` | Meta VrApi (deprecated native VR API) | No | Known API | **Replace with OpenXR** |
 | `libvideosdkplayer.so` | Video player SDK | No | Name only | Not needed by Betta Home |
 | `libVideoJni.so` | Video JNI glue | No | Name only | " |
