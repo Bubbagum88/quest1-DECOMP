@@ -1,0 +1,31 @@
+# TARGET: libvrshelldogfoodpanel.so  Java_...nativeCreateInstance @0x7c8 (Thumb-2, from the shipped stripped .so)
+ 7c8:	b5f0      	push	{r4, r5, r6, r7, lr}
+ 7ca:	b083      	sub	sp, #12
+ 7cc:	4607      	mov	r7, r0
+ 7ce:	2090      	movs	r0, #144	; 0x90
+ 7d0:	4615      	mov	r5, r2
+ 7d2:	460e      	mov	r6, r1
+ 7d4:	f000 e864 	blx	8a0 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance@@Base+0xd8>
+ 7d8:	4604      	mov	r4, r0
+ 7da:	9808      	ldr	r0, [sp, #32]
+ 7dc:	2102      	movs	r1, #2
+ 7de:	4632      	mov	r2, r6
+ 7e0:	e9cd 0100 	strd	r0, r1, [sp]
+ 7e4:	4620      	mov	r0, r4
+ 7e6:	4639      	mov	r1, r7
+ 7e8:	462b      	mov	r3, r5
+ 7ea:	f000 e862 	blx	8b0 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance@@Base+0xe8>
+ 7ee:	4807      	ldr	r0, [pc, #28]	; (80c <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance@@Base+0x44>)
+ 7f0:	2100      	movs	r1, #0
+ 7f2:	4478      	add	r0, pc
+ 7f4:	3008      	adds	r0, #8
+ 7f6:	6020      	str	r0, [r4, #0]
+ 7f8:	4620      	mov	r0, r4
+ 7fa:	b003      	add	sp, #12
+ 7fc:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ 7fe:	4605      	mov	r5, r0
+ 800:	4620      	mov	r0, r4
+ 802:	f000 e846 	blx	890 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance@@Base+0xc8>
+ 806:	4628      	mov	r0, r5
+ 808:	f000 e85a 	blx	8c0 <Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance@@Base+0xf8>
+ 80c:	10f2      	asrs	r2, r6, #3

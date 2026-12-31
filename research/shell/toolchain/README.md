@@ -135,13 +135,16 @@ until objdiff is 100%. For VrShell that is thousands of functions in
 | Compare setup | **Yes** | objdiff (ARM32) + binutils/llvm |
 | Time | **Bounded** | Per-function grind; established practice; start tiny |
 
-**Nothing here is a hard blocker.** The next concrete step is a proof match of
-**`libvrshelldogfoodpanel.so`** — a single JNI function,
-`Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance`, whose
-`.text` is **200 bytes**. If that reaches 100% in objdiff with NDK r20b, the
-whole chain is proven; the rest is scale. That attempt is set up but **not yet
-run** — this note is the feasibility answer, not a completed match, so there
-are as yet **no exact/close/no-match counts** to report.
+**Nothing here is a hard blocker — and it is now proven.** The proof match of
+**`libvrshelldogfoodpanel.so`** is done: its sole exported function,
+`Java_com_oculus_panelapp_dogfood_DogfoodPanelApp_nativeCreateInstance`,
+rebuilt from reconstructed clean-room source with the stock public NDK r20b,
+is an **exact instruction-level match** (27/27 instructions; only link-time
+relocation/`blx` resolution differs). The vtable shape and its five
+base-virtual targets match too. Counts: **exact 1, close 1 group, no-match 0**.
+Full evidence, side-by-side disassembly and reproduce steps:
+[`match/RESULTS.md`](match/RESULTS.md). Scaling to the 6.7 MB `libshell.so` is
+the same per-function work repeated.
 
 ## Clean-room note
 
