@@ -40,6 +40,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | --- | --- | --- |
 | **[telemetry-master-map.md](privacy/telemetry-master-map.md)** | **Start here.** Single consolidated, ranked map of ALL Meta telemetry/data-egress sources (per-source: data, egress host, file:line, local block point); indexes all the docs below | 2026-12-30 |
 | [telemetry-map.md](privacy/telemetry-map.md) | Where Meta's telemetry goes and the switches Meta already has; groundwork for Quest Shell's privacy page | 2026-11-30 |
+| [v50-findings-citations.md](privacy/v50-findings-citations.md) | The headline privacy and remote-control findings, each with a permalink to file and line | 2026-12-31 |
 | [telemetry-audit-gaps-2026-12-29.md](privacy/telemetry-audit-gaps-2026-12-29.md) | Second-pass data-collection audit: the paths the first audit skipped | 2026-12-29 |
 | [telemetry-audit-gaps-part2-2026-12-29.md](privacy/telemetry-audit-gaps-part2-2026-12-29.md) | Part 2: closing gaps that turned out reachable from the decomp alone | 2026-12-29 |
 | [telemetry-state-map.md](privacy/telemetry-state-map.md) | `telemetry_state`: where it is read/written, fail-open behaviour, and the boot-time re-assert module | 2026-12-29 |
