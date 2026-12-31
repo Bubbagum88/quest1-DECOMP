@@ -15,6 +15,31 @@ Done 2026-12-31, after decompiling and committing the closed libraries. The
 point: separate what is now checkable from what is still a guess, and name
 anything with **no source at all**.
 
+## Counts (spec-level, native-claiming specs)
+
+22 specs make native claims. By their primary basis:
+
+| Group | Count | Specs |
+| --- | --- | --- |
+| **proven** (committed decompile / re-verifiable from binary) | 14 | 11, 17, 37, 38, 39, 40, 44, 47, 49, 51, 53, 58, 59, 60 |
+| **seen** (headset capture is the main basis) | 2 | 12, 13 |
+| **native source in another component** (not VrShell) | 6 | 31, 32, 33, 34, 35, 36 |
+| **unsourced** (fact with no stated basis) | **0** | — |
+
+Three of the 14 "proven" (39, 47, 59) carry read code **plus** inferred detail
+on top (geometry math, defaults), marked `guess` in place. A per-line census
+is not claimed; this is the spec's dominant basis. Marker-line proxy across
+these specs: ~30 "read (native/code)", ~33 "read (capture/headset)", ~76
+"guess/not read" — the inferred lines are concentrated in spec 47's layout
+math and the six specs in the next group.
+
+Update on the "other component" group: of what those six need, the **VR
+runtime service is already decompiled and committed** in
+`meta-native/vrdriver_libvrruntimeservice.so/` (plus `runtimeipcbroker`,
+`libruntimeipcservice`). The one piece still missing is **`libshellenv.so`**
+(the `com.oculus.shellenv` app, arm64) — that is the only true remaining
+native gap for these specs.
+
 ## Headline
 
 - **No native claim in these specs is unsourced.** Every one is tagged in its
@@ -46,6 +71,23 @@ ELF imports/exports:
 So specs 37/38/49's load-bearing claim is proven, not inferred. Their
 "scratch folder" caveat can be dropped once the related decompile commit
 lands.
+
+**Exactly what was re-verified vs not (specs 37, 38).** I checked the core
+claim each spec rests on, not every line:
+
+- Spec 37 — **re-verified:** `libpanelappsdk` links no GL/EGL/Vulkan/FreeType
+  (0 symbols); its NEEDED set is liblog, libandroid, libc++, libm, libc (as
+  the spec states); the `AndroidPanelApp::Java_frame(... IVRShellMessageChannel
+  ...)` frame-loop entry point exists as described. **Not yet line-checked**
+  (verifiable against the now-committed decompile, not re-read): the exact
+  `layer*` command strings and their argument semantics, the micro_ui view
+  classes, and the panel shader details.
+- Spec 38 — **re-verified:** `libvrshellkeyboardv2` links no GL/FreeType; its
+  NEEDED set is liblog, libc++, libpanelappsdk, libm, libc (as stated); the
+  JNI exports `nativeCreateInstance / nativeOnAction / nativeResetIme /
+  nativeSetEnvironment` exist. **Not yet line-checked:** the IME logic
+  internals and the `Cookie` / `InputType` handling — present in the committed
+  decompile, not re-read line by line.
 
 ## Per-spec provenance (native-claiming specs)
 
@@ -83,11 +125,14 @@ capture behaviour specs; their VrShell native references all resolve to
 
 ## What is still not backed by a committed decompile
 
-1. **ShellEnv + VR runtime (specs 31–36).** `libshellenv.so` (arm64, the
-   `com.oculus.shellenv` app) and `libvrruntimeservice.so` (firmware) were
-   never in VrShell and are not in this batch. The source APK/`.so` are on
-   isaac's PC (`research/meta-settings/com.oculus.shellenv-ShellEnv.apk`,
-   `firmware/`). **Next decompile target.**
+1. **`libshellenv.so` (specs 31–36).** The `com.oculus.shellenv` app's native
+   library (arm64), never in VrShell and not yet committed. The VR runtime
+   service those specs also lean on **is** already committed
+   (`meta-native/vrdriver_libvrruntimeservice.so/`, `runtimeipcbroker`,
+   `libruntimeipcservice`), so `libshellenv.so` is the only missing piece.
+   Source APK on isaac's PC:
+   `research/meta-settings/com.oculus.shellenv-ShellEnv.apk`. **Next decompile
+   target.**
 2. **Inferred geometry/behaviour** inside otherwise-proven specs (e.g. spec
    47's layout math, spec 59's defaults). Marked `guess` in place; these are
    reasoning on top of read code, not fabrications.
