@@ -1,0 +1,7 @@
+address	name	size	file
+0001035c	entry	24	part001.c
+0001036c	FUN_0001036c	4	part001.c
+00010370	_FINI_0	4	part001.c
+00013000	__cxa_atexit	1	part001.c
+00013004	__cxa_finalize	1	part001.c
+00013008	__register_atfork	1	part001.c
