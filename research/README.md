@@ -49,6 +49,7 @@ Progress across all of it, component by component: [../TRACKER.md](../TRACKER.md
 | [telemetry-audit-gaps-part2-2026-12-29.md](privacy/telemetry-audit-gaps-part2-2026-12-29.md) | Part 2: closing gaps that turned out reachable from the decomp alone | 2026-12-29 |
 | [telemetry-state-map.md](privacy/telemetry-state-map.md) | `telemetry_state`: where it is read/written, fail-open behaviour, and the boot-time re-assert module | 2026-12-29 |
 | [crashreporter-upload-map.md](privacy/crashreporter-upload-map.md) | The native crash reporter's no-consent upload to `b-www.facebook.com` and the host-block module | 2026-12-29 |
+| [privacy/modules/](privacy/modules/README.md) | The removable block modules (crash upload, telemetry hold, abuse-report recording), with install and undo commands | 2027-01-01 |
 | [perception-upload-audit.md](privacy/perception-upload-audit.md) | Off-device upload paths of the camera, sensor and perception daemons (addendum to the data-collection audit) | 2026-12-29 |
 | [egress-map.md](privacy/egress-map.md) | Data → WiFi/BT radio by system app: backup, assistant, fitness, websafety, wearable location, identifier matrix | 2026-12-29 |
 | [egress-map-stage2-identifiers-biometrics.md](privacy/egress-map-stage2-identifiers-biometrics.md) | Stage 2: the serial/android_id/FDID identifiers stamped on uploads, and biometric capture | 2026-12-29 |
