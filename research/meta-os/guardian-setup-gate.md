@@ -1,29 +1,26 @@
 # Why Guardian setup does nothing: the first-run permission flag
 
-Found 2026-12-31 on the Meta-stock Lineage image. Marked **read** (decomp or headset log) or **inferred**. Not yet proven by changing the flag on a headset.
+Applies to stock v50: com.oculus.guardian 455911167 (50.0.0.198.257), com.oculus.nux.ota 29 (10). Read from Guardian's native library, NuxOta's Java and a headset log; verified on a Quest 1 on 2026-12-31 (Meta-stock Lineage image). Not read: Guardian's later setup steps.
 
-## Symptom (read, headset log)
-Picking room-scale or stationary in the `guardian-adjust` dialog reaches `GuardianSDKServer::StartGuardianSetup` and `ForceGuardianSetup`, and the setup flags change to `SYSTEM_SETUP_*_START`. No setup screen appears. The setup state machine logs no transition, even with `persist.oculus.log_guardian_flows=1`.
+## Symptom (seen, headset log)
+Picking room-scale or stationary in the `guardian-adjust` dialog reaches Guardian and the setup flags change to "start", but no setup screen appears and nothing is logged, even with `persist.oculus.log_guardian_flows=1`.
 
-## Gate (read, `libguardian.so`)
-- The `NotInSetup` state handler (`FUN_0037105c`) fires a start event only if the system flags have SETUP_ACTIVE **and** a boolean read from the preference listener is true. Otherwise it returns without logging.
-- The listener is `GuardianPreferenceStoreListener`. The two booleans the handler reads are `first_time_nux_allow_guardian` (gate) and `first_time_nux_complete` (chooses which start event). The handler reaches the listener through the service locator (vtable `0050a180`, slot `+0x78`); the listener interface vtable is `0050de30`, slots `+0x40` and `+0x48`.
-- The preference keys and their field offsets are in `FUN_00341830` and `FUN_00341e64`.
-- `guardian_preference_store_schema.json`: `first_time_nux_allow_guardian` defaults to `false`.
+## Gate (read from code)
+- Guardian starts setup from the idle state only if setup is active **and** the preference `first_time_nux_allow_guardian` is true. Otherwise it does nothing and logs nothing.
+- The preference defaults to `false`. Guardian picks up a change to it while running.
 
-## Who sets it on stock (read, `com.oculus.nux.ota`)
-- `BackfillSettings.runBackfill()` sets it when first-time setup is complete. It returns at once if `first_time_nux_backfill_complete` is already true.
-- The "Skip NUX" path in `NuxOtaIntentService` sets it together with the other first-run flags.
+## Who sets it on stock (read from code)
+- NuxOta's backfill sets it when first-time setup is complete. The backfill does nothing once `first_time_nux_backfill_complete` is true.
+- NuxOta's "skip first-run" path sets it together with the other first-run flags.
 
-## Why it is false here (inferred)
-The bring-up setup skip set `first_time_nux_complete`, `_health_safety_complete`, `_pre_ota_complete` and `_backfill_complete` by hand. It did not set `first_time_nux_allow_guardian`, and marking the backfill done stops Meta's code from setting it.
+## Why it was false (inferred)
+The bring-up setup skip set the complete, health-and-safety, pre-OTA and backfill-complete flags by hand. It did not set `first_time_nux_allow_guardian`, and marking the backfill done stopped Meta's code from setting it.
 
-## Check and fix (on the headset; the owner runs it)
+## Fix (seen to work on the headset)
 ```
-.\adb shell 'su -c "oculuspreferences --getc first_time_nux_allow_guardian"'
 .\adb shell 'su -c "oculuspreferences --setc first_time_nux_allow_guardian true"'
 ```
-Then start stationary setup. Undo with `false`.
+No reboot was needed. Undo with `false`.
 
-## Follow-up for the image (inferred)
-Any image or script that skips first-run setup should use Meta's full flag set (or let the NuxOta backfill run) instead of setting a hand-picked list.
+## Follow-up (inferred)
+Anything that skips first-run setup should set Meta's full flag set, or leave the backfill to Meta's code.
