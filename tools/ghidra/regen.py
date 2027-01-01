@@ -31,7 +31,10 @@ def run(ghidra, folder, binary, work, heap):
     # always the committed index, so a second run compares against the same baseline
     with open(old, 'w') as f:
         subprocess.run(['git', 'show', 'origin/main:%s/functions-index.tsv' % folder], stdout=f, check=True)
-    cmd = [ghidra + '/support/analyzeHeadless', out + '/proj', 'p', '-import', binary,
+    # launch.sh, not analyzeHeadless: that script hardcodes MAXMEM=2G and ignores the environment
+    cmd = [ghidra + '/support/launch.sh', 'fg', 'jdk', 'Ghidra-Headless', heap,
+           '-XX:ParallelGCThreads=2 -XX:CICompilerCount=2 -Djava.awt.headless=true',
+           'ghidra.app.util.headless.AnalyzeHeadless', out + '/proj', 'p', '-import', binary,
            '-scriptPath', HERE + '/recipe']
     export = ['-postScript', 'DecompAll.java', out, name]
     if name in SUBSET:
@@ -49,7 +52,7 @@ def run(ghidra, folder, binary, work, heap):
     cmd += export + ['-deleteProject']
     log = out + '/ghidra.log'
     with open(log, 'w') as f:
-        subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT, env=dict(os.environ, MAXMEM=heap))
+        subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT)
     shutil.rmtree(out + '/proj', ignore_errors=True)
     if not re.search(r'DONE functions=', open(log, errors='replace').read()):
         return folder, False, 'export did not finish, see ' + log
