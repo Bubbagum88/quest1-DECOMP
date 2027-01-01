@@ -214,3 +214,7 @@ Downloads used (sha256):
 The `libshell.so` used has sha256
 `9dfe7b8120b03fe1d27fe8c95d664a2a92f23f4bd28df8a06b3146a12afc01a4`;
 `libpanelappsdk.so` is the one named in its committed `README.txt`.
+
+The class-recovered `libshell.so` from this trial is saved in
+`meta-apps/com.oculus.vrshell/native/libshell/class-recovery/`. The other
+committed decompiles are unchanged.
