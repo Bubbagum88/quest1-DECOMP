@@ -5,7 +5,7 @@
 void _start(void)
 
 {
-  _start_main();
+  _start_main(&stack0x00000000);
   return;
 }
 
@@ -51,14 +51,14 @@ void _start_main(undefined8 param_1)
 }
 
 
-// ==== 00104a9c  Clocks  size=100
+// ==== 00104a9c  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::Clocks  size=100
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::Clocks(std::shared_ptr<android::perfmgr::HintManager>)
     */
 
 void __thiscall
 vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::Clocks
-          (Clocks *this,undefined8 *param_2)
+          (Clocks *this,undefined8 *param_1)
 
 {
   long *plVar1;
@@ -69,8 +69,8 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::Clocks
   android::RefBase::RefBase((RefBase *)(this + 0x18));
   *(undefined8 *)this = 0x108288;
   *(undefined8 *)(this + 0x18) = 0x108338;
-  *(undefined8 *)(this + 8) = *param_2;
-  lVar4 = param_2[1];
+  *(undefined8 *)(this + 8) = *param_1;
+  lVar4 = param_1[1];
   *(long *)(this + 0x10) = lVar4;
   if (lVar4 != 0) {
     plVar1 = (long *)(lVar4 + 8);
@@ -87,7 +87,7 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::Clocks
 }
 
 
-// ==== 00104b00  getAvailableCpuFrequencies  size=284
+// ==== 00104b00  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailableCpuFrequencies  size=284
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailableCpuFrequencies(std::function<void
    (android::hardware::hidl_vec<int> const&)>) */
@@ -127,10 +127,10 @@ void vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailabl
   }
   plStack_68 = plVar1;
   (anonymous_namespace)::getSortedVrModeFrequencies
-            ((_anonymous_namespace_ *)&local_60,&local_70,"CPUBigClusterMinFreq");
+            ((long *)&local_60,(_anonymous_namespace_ *)&local_70,"CPUBigClusterMinFreq");
   local_48 = (void *)0x0;
   uStack_40 = 0x100000000;
-  android::hardware::hidl_vec<int>::operator=((hidl_vec<int> *)&local_48,(vector *)&local_60);
+  android::hardware::hidl_vec<int>::operator=((hidl_vec<int> *)&local_48,(long *)&local_60);
   plVar5 = *(long **)(param_3 + 0x20);
   if (plVar5 == (long *)0x0) {
     std::__throw_bad_function_call();
@@ -175,7 +175,7 @@ void vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailabl
 }
 
 
-// ==== 00104c1c  getSortedVrModeFrequencies  size=612
+// ==== 00104c1c  vendor::oculus::hardware::clocks::V1_0::implementation::(anonymous_namespace)::getSortedVrModeFrequencies  size=612
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::(anonymous
    namespace)::getSortedVrModeFrequencies(std::shared_ptr<android::perfmgr::HintManager>, char
@@ -183,7 +183,7 @@ void vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailabl
 
 void __thiscall
 vendor::oculus::hardware::clocks::V1_0::implementation::(anonymous_namespace)::
-getSortedVrModeFrequencies(undefined8 *param_1,_anonymous_namespace_ *this,char *param_3)
+getSortedVrModeFrequencies(long *param_1,_anonymous_namespace_ *this,char *param_3)
 
 {
   char *__nptr;
@@ -339,7 +339,7 @@ void FUN_00104e80(long param_1)
 }
 
 
-// ==== 00104ed8  getAvailableGpuFrequencies  size=284
+// ==== 00104ed8  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailableGpuFrequencies  size=284
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailableGpuFrequencies(std::function<void
    (android::hardware::hidl_vec<int> const&)>) */
@@ -379,10 +379,10 @@ void vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailabl
   }
   plStack_68 = plVar1;
   (anonymous_namespace)::getSortedVrModeFrequencies
-            ((_anonymous_namespace_ *)&local_60,&local_70,"GPUMinFreq");
+            ((long *)&local_60,(_anonymous_namespace_ *)&local_70,"GPUMinFreq");
   local_48 = (void *)0x0;
   uStack_40 = 0x100000000;
-  android::hardware::hidl_vec<int>::operator=((hidl_vec<int> *)&local_48,(vector *)&local_60);
+  android::hardware::hidl_vec<int>::operator=((hidl_vec<int> *)&local_48,(long *)&local_60);
   plVar5 = *(long **)(param_3 + 0x20);
   if (plVar5 == (long *)0x0) {
     std::__throw_bad_function_call();
@@ -427,7 +427,7 @@ void vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::getAvailabl
 }
 
 
-// ==== 00104ff4  isRemote  size=8
+// ==== 00104ff4  android::hardware::power::V1_3::IPower::isRemote  size=8
 
 /* android::hardware::power::V1_3::IPower::isRemote() const */
 
@@ -438,7 +438,7 @@ undefined8 android::hardware::power::V1_3::IPower::isRemote(void)
 }
 
 
-// ==== 00104ffc  ~Clocks  size=56
+// ==== 00104ffc  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks  size=56
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks() */
 
@@ -448,13 +448,13 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks(Clocks *
 {
   *(undefined8 *)this = 0x108288;
   *(undefined8 *)(this + 0x18) = 0x108338;
-  FUN_00104e80(this + 8);
+  FUN_00104e80((long)(this + 8));
   android::RefBase::~RefBase((RefBase *)(this + 0x18));
   return;
 }
 
 
-// ==== 00105034  ~Clocks  size=68
+// ==== 00105034  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks  size=68
 
 /* vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks() */
 
@@ -464,14 +464,14 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks(Clocks *
 {
   *(undefined8 *)this = 0x108288;
   *(undefined8 *)(this + 0x18) = 0x108338;
-  FUN_00104e80(this + 8);
+  FUN_00104e80((long)(this + 8));
   android::RefBase::~RefBase((RefBase *)(this + 0x18));
   operator_delete(this);
   return;
 }
 
 
-// ==== 00105078  ~Clocks  size=68
+// ==== 00105078  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks  size=68
 
 /* virtual thunk to vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks() */
 
@@ -484,13 +484,13 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks(Clocks *
   pCVar1 = this + *(long *)(*(long *)this + -0x18);
   *(undefined8 *)pCVar1 = 0x108288;
   *(undefined8 *)(pCVar1 + 0x18) = 0x108338;
-  FUN_00104e80(pCVar1 + 8);
+  FUN_00104e80((long)(pCVar1 + 8));
   android::RefBase::~RefBase((RefBase *)(pCVar1 + 0x18));
   return;
 }
 
 
-// ==== 001050bc  ~Clocks  size=80
+// ==== 001050bc  vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks  size=80
 
 /* virtual thunk to vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks() */
 
@@ -503,7 +503,7 @@ vendor::oculus::hardware::clocks::V1_0::implementation::Clocks::~Clocks(Clocks *
   pCVar1 = this + *(long *)(*(long *)this + -0x18);
   *(undefined8 *)pCVar1 = 0x108288;
   *(undefined8 *)(pCVar1 + 0x18) = 0x108338;
-  FUN_00104e80(pCVar1 + 8);
+  FUN_00104e80((long)(pCVar1 + 8));
   android::RefBase::~RefBase((RefBase *)(pCVar1 + 0x18));
   operator_delete(pCVar1);
   return;
@@ -610,7 +610,7 @@ void FUN_00105228(undefined8 *param_1,undefined8 *param_2)
 }
 
 
-// ==== 001052a0  ~__vector_base  size=116
+// ==== 001052a0  std::__vector_base<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>::~__vector_base  size=116
 
 /* std::__vector_base<android::perfmgr::HintManager::NodeValue,
    std::allocator<android::perfmgr::HintManager::NodeValue> >::~__vector_base() */
@@ -622,31 +622,37 @@ __vector_base<android::perfmgr::HintManager::NodeValue,std::allocator<android::p
                  *this)
 
 {
-  void *pvVar1;
-  void *pvVar2;
-  void *pvVar3;
+  __vector_base<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>
+  *p_Var1;
+  __vector_base<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>
+  *extraout_x0;
+  byte *pbVar2;
+  byte *pbVar3;
+  byte *pbVar4;
   
-  pvVar3 = *(void **)this;
-  if (pvVar3 == (void *)0x0) {
+  pbVar4 = *(byte **)this;
+  if (pbVar4 == (byte *)0x0) {
     return;
   }
-  pvVar2 = *(void **)(this + 8);
-  pvVar1 = pvVar3;
-  if (pvVar2 != pvVar3) {
+  pbVar3 = *(byte **)(this + 8);
+  pbVar2 = pbVar4;
+  if (pbVar3 != pbVar4) {
+    p_Var1 = this;
     do {
-      pvVar2 = (void *)((long)pvVar2 + -0x30);
+      pbVar3 = pbVar3 + -0x30;
       allocator_traits<std::allocator<android::perfmgr::HintManager::NodeValue>>::
-      __destroy<android::perfmgr::HintManager::NodeValue>();
-    } while (pvVar3 != pvVar2);
-    pvVar1 = *(void **)this;
+      __destroy<android::perfmgr::HintManager::NodeValue>(p_Var1,this + 0x10,pbVar3);
+      p_Var1 = extraout_x0;
+    } while (pbVar4 != pbVar3);
+    pbVar2 = *(byte **)this;
   }
-  *(void **)(this + 8) = pvVar3;
-  operator_delete(pvVar1);
+  *(byte **)(this + 8) = pbVar4;
+  operator_delete(pbVar2);
   return;
 }
 
 
-// ==== 00105314  __destroy<android::perfmgr::HintManager::NodeValue>  size=68
+// ==== 00105314  std::allocator_traits<std::allocator<android::perfmgr::HintManager::NodeValue>>::__destroy<android::perfmgr::HintManager::NodeValue>  size=68
 
 /* void std::allocator_traits<std::allocator<android::perfmgr::HintManager::NodeValue>
    >::__destroy<android::perfmgr::HintManager::NodeValue>(std::integral_constant<bool, true>,
@@ -669,9 +675,8 @@ void std::allocator_traits<std::allocator<android::perfmgr::HintManager::NodeVal
 }
 
 
-// ==== 00105358  __throw_bad_function_call  size=12
+// ==== 00105358  std::__throw_bad_function_call  size=12
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_function_call() */
 
 void std::__throw_bad_function_call(void)
@@ -682,32 +687,31 @@ void std::__throw_bad_function_call(void)
 }
 
 
-// ==== 00105364  operator=  size=80
+// ==== 00105364  android::hardware::hidl_vec<int>::operator=  size=80
 
 /* android::hardware::hidl_vec<int>::TEMPNAMEPLACEHOLDERVALUE(std::vector<int, std::allocator<int> >
    const&) */
 
 hidl_vec<int> * __thiscall
-android::hardware::hidl_vec<int>::operator=(hidl_vec<int> *this,vector *param_1)
+android::hardware::hidl_vec<int>::operator=(hidl_vec<int> *this,long *param_1)
 
 {
   if ((this[0xc] != (hidl_vec<int>)0x0) && (*(void **)this != (void *)0x0)) {
     operator_delete__(*(void **)this);
   }
-  copyFrom<std::vector<int,std::allocator<int>>>
-            (this,param_1,*(long *)(param_1 + 8) - *(long *)param_1 >> 2);
+  copyFrom<std::vector<int,std::allocator<int>>>(this,param_1,param_1[1] - *param_1 >> 2);
   return this;
 }
 
 
-// ==== 001053b4  copyFrom<std::vector<int,std::allocator<int>>>  size=172
+// ==== 001053b4  android::hardware::hidl_vec<int>::copyFrom<std::vector<int,std::allocator<int>>>  size=172
 
 /* void android::hardware::hidl_vec<int>::copyFrom<std::vector<int, std::allocator<int> >
    >(std::vector<int, std::allocator<int> > const&, unsigned long) */
 
 void __thiscall
 android::hardware::hidl_vec<int>::copyFrom<std::vector<int,std::allocator<int>>>
-          (hidl_vec<int> *this,vector *param_1,ulong param_2)
+          (hidl_vec<int> *this,long *param_1,ulong param_2)
 
 {
   undefined4 *__s;
@@ -726,10 +730,10 @@ android::hardware::hidl_vec<int>::copyFrom<std::vector<int,std::allocator<int>>>
     __s = (undefined4 *)operator_new__(uVar1);
     memset(__s,0,uVar1);
     *(undefined4 **)this = __s;
-    if ((param_2 != 0) && (*__s = **(undefined4 **)param_1, param_2 != 1)) {
+    if ((param_2 != 0) && (*__s = *(undefined4 *)*param_1, param_2 != 1)) {
       uVar1 = 1;
       do {
-        *(undefined4 *)(*(long *)this + uVar1 * 4) = *(undefined4 *)(*(long *)param_1 + uVar1 * 4);
+        *(undefined4 *)(*(long *)this + uVar1 * 4) = *(undefined4 *)(*param_1 + uVar1 * 4);
         uVar1 = uVar1 + 1;
       } while (param_2 != uVar1);
     }
@@ -738,7 +742,7 @@ android::hardware::hidl_vec<int>::copyFrom<std::vector<int,std::allocator<int>>>
 }
 
 
-// ==== 00105460  string<decltype(nullptr)>  size=152
+// ==== 00105460  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -837,13 +841,13 @@ LAB_001054dc:
 }
 
 
-// ==== 001054f8  Power  size=276
+// ==== 001054f8  android::hardware::power::V1_3::implementation::Power::Power  size=276
 
 /* android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)
     */
 
 void __thiscall
-android::hardware::power::V1_3::implementation::Power::Power(Power *this,undefined8 *param_2)
+android::hardware::power::V1_3::implementation::Power::Power(Power *this,undefined8 *param_1)
 
 {
   long *plVar1;
@@ -863,8 +867,8 @@ android::hardware::power::V1_3::implementation::Power::Power(Power *this,undefin
   std::string::string<decltype(nullptr)>((string *)(this + 0x38),"");
   std::string::string<decltype(nullptr)>((string *)(this + 0x50),"");
   std::string::string<decltype(nullptr)>((string *)(this + 0x68),"");
-  *(undefined8 *)(this + 0x80) = *param_2;
-  lVar5 = param_2[1];
+  *(undefined8 *)(this + 0x80) = *param_1;
+  lVar5 = param_1[1];
   *(long *)(this + 0x88) = lVar5;
   if (lVar5 != 0) {
     plVar1 = (long *)(lVar5 + 8);
@@ -907,25 +911,23 @@ android::hardware::power::V1_3::implementation::Power::Power(Power *this,undefin
 }
 
 
-// ==== 0010560c  setInteractive  size=16
+// ==== 0010560c  android::hardware::power::V1_3::implementation::Power::setInteractive  size=16
 
 /* android::hardware::power::V1_3::implementation::Power::setInteractive(bool) */
 
-undefined1 android::hardware::power::V1_3::implementation::Power::setInteractive(bool param_1)
+void android::hardware::power::V1_3::implementation::Power::setInteractive(undefined8 *param_1)
 
 {
-  undefined8 *in_x8;
-  
-  *(undefined1 *)(in_x8 + 4) = 0;
-  in_x8[1] = 0;
-  *in_x8 = 0;
-  in_x8[3] = 0;
-  in_x8[2] = 0;
-  return param_1;
+  *(undefined1 *)(param_1 + 4) = 0;
+  param_1[1] = 0;
+  *param_1 = 0;
+  param_1[3] = 0;
+  param_1[2] = 0;
+  return;
 }
 
 
-// ==== 0010561c  powerHint  size=656
+// ==== 0010561c  android::hardware::power::V1_3::implementation::Power::powerHint  size=656
 
 /* android::hardware::power::V1_3::implementation::Power::powerHint(android::hardware::power::V1_0::PowerHint,
    int) */
@@ -1035,12 +1037,12 @@ void android::hardware::power::V1_3::implementation::Power::powerHint
 }
 
 
-// ==== 001058ac  handleVrModeHint  size=676
+// ==== 001058ac  android::hardware::power::V1_3::implementation::Power::handleVrModeHint  size=676
 
 /* android::hardware::power::V1_3::implementation::Power::handleVrModeHint(int) */
 
 void __thiscall
-android::hardware::power::V1_3::implementation::Power::handleVrModeHint(Power *this,int param_1)
+android::hardware::power::V1_3::implementation::Power::handleVrModeHint(Power *this,uint param_1)
 
 {
   void *pvVar1;
@@ -1066,19 +1068,19 @@ android::hardware::power::V1_3::implementation::Power::handleVrModeHint(Power *t
   
   lVar6 = tpidr_el0;
   local_48 = *(long *)(lVar6 + 0x28);
-  if (param_1 < 0) {
+  if ((int)param_1 < 0) {
     __android_log_print(5,"android.hardware.power@1.3-service-libperfmgr",
                         "Received VR_MODE hint with invalid data: %d, ignoring");
     goto LAB_00105b24;
   }
-  uVar10 = (ulong)(uint)param_1 / 10;
+  uVar10 = (ulong)param_1 / 10;
   local_60[1] = 0;
   local_50 = (void *)0x0;
   local_60[0] = 0;
-  if ((uint)param_1 / 10 == 0) {
+  if (param_1 / 10 == 0) {
     uVar11 = 7;
 LAB_00105950:
-    uVar5 = (uint)param_1 % 10;
+    uVar5 = param_1 % 10;
     std::string::assign((char *)local_60);
     if (uVar5 == 8) {
       PVar3 = this[uVar10 * 0x18 + 8];
@@ -1150,11 +1152,11 @@ LAB_00105ae8:
     }
   }
   else {
-    if ((uint)param_1 / 10 == 4) {
+    if (param_1 / 10 == 4) {
       uVar11 = 4;
       goto LAB_00105950;
     }
-    if ((uint)param_1 / 10 == 1) {
+    if (param_1 / 10 == 1) {
       uVar11 = 5;
       goto LAB_00105950;
     }
@@ -1173,7 +1175,7 @@ LAB_00105b24:
 }
 
 
-// ==== 00105b50  getPlatformLowPowerStats  size=256
+// ==== 00105b50  android::hardware::power::V1_3::implementation::Power::getPlatformLowPowerStats  size=256
 
 /* android::hardware::power::V1_3::implementation::Power::getPlatformLowPowerStats(std::function<void
    (android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStatePlatformSleepState>
@@ -1204,8 +1206,7 @@ void android::hardware::power::V1_3::implementation::Power::getPlatformLowPowerS
               ((LogMessage *)&local_58,"vendor/oculus/services/power/Power.cpp",0x7f,0,4,
                "android.hardware.power@1.3-service-libperfmgr",0xffffffff);
     poVar6 = (ostream *)android::base::LogMessage::stream();
-    std::__put_character_sequence<char,std::char_traits<char>>
-              (poVar6,"getPlatformLowPowerStats not supported. Use IPowerStats HAL.",0x3c);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x102d13,0x3c);
     android::base::LogMessage::~LogMessage((LogMessage *)&local_58);
     *puVar5 = uVar1;
   }
@@ -1234,7 +1235,7 @@ void android::hardware::power::V1_3::implementation::Power::getPlatformLowPowerS
 }
 
 
-// ==== 00105c50  ~hidl_vec  size=120
+// ==== 00105c50  android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStatePlatformSleepState>::~hidl_vec  size=120
 
 /* android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStatePlatformSleepState>::~hidl_vec()
     */
@@ -1267,7 +1268,7 @@ android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStatePlatformSl
 }
 
 
-// ==== 00105cc8  getSubsystemLowPowerStats  size=256
+// ==== 00105cc8  android::hardware::power::V1_3::implementation::Power::getSubsystemLowPowerStats  size=256
 
 /* android::hardware::power::V1_3::implementation::Power::getSubsystemLowPowerStats(std::function<void
    (android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystem> const&,
@@ -1298,8 +1299,7 @@ void android::hardware::power::V1_3::implementation::Power::getSubsystemLowPower
               ((LogMessage *)&local_58,"vendor/oculus/services/power/Power.cpp",0x86,0,4,
                "android.hardware.power@1.3-service-libperfmgr",0xffffffff);
     poVar6 = (ostream *)android::base::LogMessage::stream();
-    std::__put_character_sequence<char,std::char_traits<char>>
-              (poVar6,"getSubsystemLowPowerStats not supported. Use IPowerStats HAL.",0x3d);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x102cd5,0x3d);
     android::base::LogMessage::~LogMessage((LogMessage *)&local_58);
     *puVar5 = uVar1;
   }
@@ -1328,7 +1328,7 @@ void android::hardware::power::V1_3::implementation::Power::getSubsystemLowPower
 }
 
 
-// ==== 00105dc8  ~hidl_vec  size=116
+// ==== 00105dc8  android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystem>::~hidl_vec  size=116
 
 /* android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystem>::~hidl_vec() */
 
@@ -1360,7 +1360,7 @@ android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystem>
 }
 
 
-// ==== 00105e3c  powerHintAsync  size=12
+// ==== 00105e3c  android::hardware::power::V1_3::implementation::Power::powerHintAsync  size=12
 
 /* android::hardware::power::V1_3::implementation::Power::powerHintAsync(android::hardware::power::V1_0::PowerHint,
    int) */
@@ -1375,7 +1375,7 @@ void android::hardware::power::V1_3::implementation::Power::powerHintAsync(long 
 }
 
 
-// ==== 00105e48  powerHintAsync_1_2  size=144
+// ==== 00105e48  android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_2  size=144
 
 /* android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_2(android::hardware::power::V1_2::PowerHint,
    int) */
@@ -1410,7 +1410,7 @@ void android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_2
 }
 
 
-// ==== 00105ed8  powerHintAsync_1_3  size=140
+// ==== 00105ed8  android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_3  size=140
 
 /* android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_3(android::hardware::power::V1_3::PowerHint,
    int) */
@@ -1445,14 +1445,14 @@ void android::hardware::power::V1_3::implementation::Power::powerHintAsync_1_3
 }
 
 
-// ==== 00105f64  debug  size=468
+// ==== 00105f64  android::hardware::power::V1_3::implementation::Power::debug  size=468
 
 /* android::hardware::power::V1_3::implementation::Power::debug(android::hardware::hidl_handle
    const&, android::hardware::hidl_vec<android::hardware::hidl_string> const&) */
 
 void __thiscall
 android::hardware::power::V1_3::implementation::Power::debug
-          (Power *this,hidl_handle *param_1,hidl_vec *param_2)
+          (undefined8 *param_1_00,Power *this,hidl_handle *param_3)
 
 {
   char *pcVar1;
@@ -1471,7 +1471,6 @@ android::hardware::power::V1_3::implementation::Power::debug
   Power *pPVar13;
   Power *pPVar14;
   Power *pPVar15;
-  undefined8 *in_x8;
   LogMessage aLStack_58 [8];
   string local_50 [16];
   void *local_40;
@@ -1479,11 +1478,11 @@ android::hardware::power::V1_3::implementation::Power::debug
   
   lVar6 = tpidr_el0;
   local_38 = *(long *)(lVar6 + 0x28);
-  pnVar8 = android::hardware::hidl_handle::operator_cast_to_native_handle_(param_1);
+  pnVar8 = android::hardware::hidl_handle::operator_cast_to_native_handle_(param_3);
   if (((pnVar8 != (native_handle *)0x0) &&
-      (lVar9 = android::hardware::hidl_handle::operator->(param_1), 0 < *(int *)(lVar9 + 4))) &&
+      (lVar9 = android::hardware::hidl_handle::operator->(param_3), 0 < *(int *)(lVar9 + 4))) &&
      (((byte)this[0x90] & 1) != 0)) {
-    lVar9 = android::hardware::hidl_handle::operator->(param_1);
+    lVar9 = android::hardware::hidl_handle::operator->(param_3);
     __fd = *(int *)(lVar9 + 0xc);
     uVar10 = android::perfmgr::HintManager::IsRunning();
     pcVar1 = "false";
@@ -1529,8 +1528,7 @@ android::hardware::power::V1_3::implementation::Power::debug
                 (aLStack_58,"vendor/oculus/services/power/Power.cpp",0xc9,0,4,
                  "android.hardware.power@1.3-service-libperfmgr",uVar5);
       poVar12 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar12,"Failed to dump state to fd",0x1a);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar12,0x102ee5,0x1a);
       android::base::LogMessage::~LogMessage(aLStack_58);
       *puVar11 = uVar5;
     }
@@ -1539,11 +1537,11 @@ android::hardware::power::V1_3::implementation::Power::debug
       operator_delete(local_40);
     }
   }
-  *(undefined1 *)(in_x8 + 4) = 0;
-  in_x8[1] = 0;
-  *in_x8 = 0;
-  in_x8[3] = 0;
-  in_x8[2] = 0;
+  *(undefined1 *)(param_1_00 + 4) = 0;
+  param_1_00[1] = 0;
+  *param_1_00 = 0;
+  param_1_00[3] = 0;
+  param_1_00[2] = 0;
   if (*(long *)(lVar6 + 0x28) == local_38) {
     return;
   }
@@ -1552,7 +1550,7 @@ android::hardware::power::V1_3::implementation::Power::debug
 }
 
 
-// ==== 00106138  ~Power  size=120
+// ==== 00106138  android::hardware::power::V1_3::implementation::Power::~Power  size=120
 
 /* android::hardware::power::V1_3::implementation::Power::~Power() */
 
@@ -1564,7 +1562,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
   *(undefined8 *)this = 0x108380;
   *(undefined8 *)(this + 0xa0) = 0x108460;
   std::thread::~thread((thread *)(this + 0x98));
-  FUN_00104e80(this + 0x80);
+  FUN_00104e80((long)(this + 0x80));
   lVar1 = 0;
   do {
     if (((byte)this[lVar1 + 0x68] & 1) != 0) {
@@ -1577,7 +1575,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
 }
 
 
-// ==== 001061b0  ~Power  size=128
+// ==== 001061b0  android::hardware::power::V1_3::implementation::Power::~Power  size=128
 
 /* android::hardware::power::V1_3::implementation::Power::~Power() */
 
@@ -1589,7 +1587,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
   *(undefined8 *)this = 0x108380;
   *(undefined8 *)(this + 0xa0) = 0x108460;
   std::thread::~thread((thread *)(this + 0x98));
-  FUN_00104e80(this + 0x80);
+  FUN_00104e80((long)(this + 0x80));
   lVar1 = 0;
   do {
     if (((byte)this[lVar1 + 0x68] & 1) != 0) {
@@ -1603,7 +1601,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
 }
 
 
-// ==== 00106230  ~Power  size=128
+// ==== 00106230  android::hardware::power::V1_3::implementation::Power::~Power  size=128
 
 /* virtual thunk to android::hardware::power::V1_3::implementation::Power::~Power() */
 
@@ -1617,7 +1615,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
   *(undefined8 *)pPVar1 = 0x108380;
   *(undefined8 *)(pPVar1 + 0xa0) = 0x108460;
   std::thread::~thread((thread *)(pPVar1 + 0x98));
-  FUN_00104e80(pPVar1 + 0x80);
+  FUN_00104e80((long)(pPVar1 + 0x80));
   lVar2 = 0;
   do {
     if (((byte)pPVar1[lVar2 + 0x68] & 1) != 0) {
@@ -1630,7 +1628,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
 }
 
 
-// ==== 001062b0  ~Power  size=136
+// ==== 001062b0  android::hardware::power::V1_3::implementation::Power::~Power  size=136
 
 /* virtual thunk to android::hardware::power::V1_3::implementation::Power::~Power() */
 
@@ -1644,7 +1642,7 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
   *(undefined8 *)pPVar1 = 0x108380;
   *(undefined8 *)(pPVar1 + 0xa0) = 0x108460;
   std::thread::~thread((thread *)(pPVar1 + 0x98));
-  FUN_00104e80(pPVar1 + 0x80);
+  FUN_00104e80((long)(pPVar1 + 0x80));
   lVar2 = 0;
   do {
     if (((byte)pPVar1[lVar2 + 0x68] & 1) != 0) {
@@ -1658,24 +1656,24 @@ void __thiscall android::hardware::power::V1_3::implementation::Power::~Power(Po
 }
 
 
-// ==== 00106338  __thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>>  size=224
+// ==== 00106338  std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>>  size=224
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void* std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,
    std::default_delete<std::__thread_struct> >,
    android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>
    >(void*) */
 
-void * std::
-       __thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::__0>>
-                 (void *param_1)
+undefined8
+std::
+__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::__0>>
+          (undefined8 *param_1)
 
 {
   long lVar1;
   pthread_key_t *ppVar2;
   void *__pointer;
   long lVar3;
-  void *local_60;
+  undefined8 *local_60;
   string local_58 [16];
   void *local_48;
   string local_40 [16];
@@ -1686,11 +1684,10 @@ void * std::
   local_28 = *(long *)(lVar1 + 0x28);
   local_60 = param_1;
   ppVar2 = (pthread_key_t *)std::__thread_local_data();
-                    /* WARNING: Load size is inaccurate */
-  __pointer = *param_1;
-  *(undefined8 *)param_1 = 0;
+  __pointer = (void *)*param_1;
+  *param_1 = 0;
   pthread_setspecific(*ppVar2,__pointer);
-  lVar3 = *(long *)((long)param_1 + 8);
+  lVar3 = param_1[1];
   string::string<decltype(nullptr)>(local_40,"vendor.powerhal.init");
   string::string<decltype(nullptr)>(local_58,"1");
   android::base::WaitForProperty(local_40,local_58,0x7fffffffffffffff);
@@ -1706,14 +1703,14 @@ void * std::
   ::~unique_ptr((unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::__0>,std::default_delete<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::__0>>>
                  *)&local_60);
   if (*(long *)(lVar1 + 0x28) == local_28) {
-    return (void *)0x0;
+    return 0;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00106418  ~unique_ptr  size=64
+// ==== 00106418  std::unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>,std::default_delete<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,android::hardware::power::V1_3::implementation::Power::Power(std::shared_ptr<android::perfmgr::HintManager>)::$_0>>>::~unique_ptr  size=64
 
 /* std::unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,
    std::default_delete<std::__thread_struct> >,
@@ -1736,8 +1733,7 @@ unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<s
   *(undefined8 *)this = 0;
   if (this_00 != (unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *)0x0)
   {
-    unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
-              (this_00,(__thread_struct *)0x0);
+    unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset(this_00,0);
     operator_delete(this_00);
     return;
   }
@@ -1745,7 +1741,7 @@ unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<s
 }
 
 
-// ==== 00106458  reset  size=60
+// ==== 00106458  std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset  size=60
 
 /* std::unique_ptr<std::__thread_struct, std::default_delete<std::__thread_struct>
    >::reset(std::__thread_struct*) */
@@ -1753,13 +1749,13 @@ unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<s
 void __thiscall
 std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
           (unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *this,
-          __thread_struct *param_1)
+          undefined8 param_1)
 
 {
   __thread_struct *this_00;
   
   this_00 = *(__thread_struct **)this;
-  *(__thread_struct **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (__thread_struct *)0x0) {
     std::__thread_struct::~__thread_struct(this_00);
     operator_delete(this_00);
@@ -1769,23 +1765,21 @@ std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>:
 }
 
 
-// ==== 00106494  __put_character_sequence<char,std::char_traits<char>>  size=304
+// ==== 00106494  std::__put_character_sequence<char,std::char_traits<char>>  size=304
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::ostream& std::__put_character_sequence<char, std::char_traits<char> >(std::ostream&, char
    const*, unsigned long) */
 
 ostream * std::__put_character_sequence<char,std::char_traits<char>>
-                    (ostream *param_1,char *param_2,ulong param_3)
+                    (ostream *param_1,long param_2,long param_3)
 
 {
   ostream *poVar1;
-  char *pcVar2;
+  long lVar2;
   long lVar3;
   uint uVar4;
   long *plVar5;
-  long lVar6;
-  undefined8 uVar7;
+  long *plVar6;
   sentry local_70 [16];
   id aiStack_60 [8];
   long local_58;
@@ -1795,21 +1789,23 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
   std::ostream::sentry::sentry(local_70,param_1);
   if (local_70[0] != (sentry)0x0) {
     poVar1 = param_1 + *(long *)(*(long *)param_1 + -0x18);
-    uVar7 = *(undefined8 *)(poVar1 + 0x28);
-    pcVar2 = param_2 + param_3;
+    uVar4 = *(uint *)(poVar1 + 0x90);
+    plVar6 = *(long **)(poVar1 + 0x28);
+    lVar2 = param_2 + param_3;
     if ((*(uint *)(poVar1 + 8) & 0xb0) != 0x20) {
-      pcVar2 = param_2;
+      lVar2 = param_2;
     }
-    if (*(int *)(poVar1 + 0x90) == -1) {
+    if (uVar4 == 0xffffffff) {
       std::ios_base::getloc();
       plVar5 = (long *)std::locale::use_facet(aiStack_60);
       uVar4 = (**(code **)(*plVar5 + 0x38))(plVar5,0x20);
       std::locale::~locale((locale *)aiStack_60);
-      *(uint *)(poVar1 + 0x90) = uVar4 & 0xff;
+      uVar4 = uVar4 & 0xff;
+      *(uint *)(poVar1 + 0x90) = uVar4;
     }
-    lVar6 = __pad_and_output<char,std::char_traits<char>>
-                      (uVar7,param_2,pcVar2,param_2 + param_3,poVar1);
-    if (lVar6 == 0) {
+    plVar6 = __pad_and_output<char,std::char_traits<char>>
+                       (plVar6,param_2,lVar2,param_2 + param_3,(long)poVar1,uVar4);
+    if (plVar6 == (long *)0x0) {
       std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
     }
   }
@@ -1822,7 +1818,7 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
 }
 
 
-// ==== 001065c4  __pad_and_output<char,std::char_traits<char>>  size=400
+// ==== 001065c4  std::__pad_and_output<char,std::char_traits<char>>  size=400
 
 /* std::ostreambuf_iterator<char, std::char_traits<char> > std::__pad_and_output<char,
    std::char_traits<char> >(std::ostreambuf_iterator<char, std::char_traits<char> >, char const*,
@@ -1880,9 +1876,9 @@ long * std::__pad_and_output<char,std::char_traits<char>>
       }
       if (uVar3 != __n) goto LAB_00106718;
     }
-    param_4 = param_4 - param_3;
-    if ((param_4 < 1) ||
-       (lVar4 = (**(code **)(*param_1 + 0x60))(param_1,param_3,param_4), lVar4 == param_4)) {
+    lVar4 = param_4 - param_3;
+    if ((lVar4 < 1) ||
+       (lVar2 = (**(code **)(*param_1 + 0x60))(param_1,param_3,lVar4), lVar2 == lVar4)) {
       *(undefined8 *)(param_5 + 0x18) = 0;
       goto LAB_0010671c;
     }
@@ -1898,7 +1894,7 @@ LAB_0010671c:
 }
 
 
-// ==== 00106754  ~hidl_vec  size=100
+// ==== 00106754  android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStateVoter>::~hidl_vec  size=100
 
 /* android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStateVoter>::~hidl_vec() */
 
@@ -1927,7 +1923,7 @@ android::hardware::hidl_vec<android::hardware::power::V1_0::PowerStateVoter>::~h
 }
 
 
-// ==== 001067b8  ~hidl_vec  size=104
+// ==== 001067b8  android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystemSleepState>::~hidl_vec  size=104
 
 /* android::hardware::hidl_vec<android::hardware::power::V1_1::PowerStateSubsystemSleepState>::~hidl_vec()
     */
@@ -1975,8 +1971,8 @@ undefined8 main(void)
   int iVar9;
   int iVar10;
   long *plVar11;
-  Power *pPVar12;
-  long lVar13;
+  Power *this;
+  long lVar12;
   long local_98;
   long *local_90;
   Clocks *local_88;
@@ -2026,7 +2022,7 @@ undefined8 main(void)
               ("hm == nullptr","android.hardware.power@1.3-service-libperfmgr",
                "Failed to create hint manager from powerhint.json");
   }
-  pPVar12 = (Power *)operator_new(0xb0);
+  this = (Power *)operator_new(0xb0);
   local_80 = (long)pPVar8;
   if (plVar11 != (long *)0x0) {
     plVar1 = plVar11 + 1;
@@ -2040,21 +2036,21 @@ undefined8 main(void)
     } while (cVar2 != '\0');
   }
   local_78 = plVar11;
-  android::hardware::power::V1_3::implementation::Power::Power(pPVar12,&local_80);
-  local_50 = pPVar12;
-  android::RefBase::incStrong(pPVar12 + *(long *)(*(long *)pPVar12 + -0x18));
+  android::hardware::power::V1_3::implementation::Power::Power(this,&local_80);
+  local_50 = this;
+  android::RefBase::incStrong(this + *(long *)(*(long *)this + -0x18));
   if (local_78 != (long *)0x0) {
     plVar1 = local_78 + 1;
     do {
-      lVar13 = *plVar1;
+      lVar12 = *plVar1;
       cVar2 = '\x01';
       bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
       if (bVar3) {
-        *plVar1 = lVar13 + -1;
+        *plVar1 = lVar12 + -1;
         cVar2 = ExclusiveMonitorsStatus();
       }
     } while (cVar2 != '\0');
-    if (lVar13 == 0) {
+    if (lVar12 == 0) {
       (**(code **)(*local_78 + 0x10))(local_78);
       std::__shared_weak_count::__release_weak();
     }
@@ -2083,15 +2079,15 @@ undefined8 main(void)
   if (local_90 != (long *)0x0) {
     plVar1 = local_90 + 1;
     do {
-      lVar13 = *plVar1;
+      lVar12 = *plVar1;
       cVar2 = '\x01';
       bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
       if (bVar3) {
-        *plVar1 = lVar13 + -1;
+        *plVar1 = lVar12 + -1;
         cVar2 = ExclusiveMonitorsStatus();
       }
     } while (cVar2 != '\0');
-    if (lVar13 == 0) {
+    if (lVar12 == 0) {
       (**(code **)(*local_90 + 0x10))(local_90);
       std::__shared_weak_count::__release_weak();
     }
@@ -2139,15 +2135,15 @@ undefined8 main(void)
   if (plVar11 != (long *)0x0) {
     plVar1 = plVar11 + 1;
     do {
-      lVar13 = *plVar1;
+      lVar12 = *plVar1;
       cVar2 = '\x01';
       bVar3 = (bool)ExclusiveMonitorPass(plVar1,0x10);
       if (bVar3) {
-        *plVar1 = lVar13 + -1;
+        *plVar1 = lVar12 + -1;
         cVar2 = ExclusiveMonitorsStatus();
       }
     } while (cVar2 != '\0');
-    if (lVar13 == 0) {
+    if (lVar12 == 0) {
       (**(code **)(*plVar11 + 0x10))(plVar11);
       std::__shared_weak_count::__release_weak();
     }
@@ -2160,7 +2156,7 @@ undefined8 main(void)
 }
 
 
-// ==== 00106bfc  ~HintManager  size=100
+// ==== 00106bfc  android::perfmgr::HintManager::~HintManager  size=100
 
 /* android::perfmgr::HintManager::~HintManager() */
 
@@ -2175,11 +2171,11 @@ void __thiscall android::perfmgr::HintManager::~HintManager(HintManager *this)
   std::
   __tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>>
   ::destroy((__tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>>
-             *)(this + 0x20),*(__tree_node **)(this + 0x28));
+             *)(this + 0x20),*(undefined8 **)(this + 0x28));
   std::
   __tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>>
   ::destroy((__tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>>
-             *)(this + 8),*(__tree_node **)(this + 0x10));
+             *)(this + 8),*(undefined8 **)(this + 0x10));
   plVar1 = *(long **)this;
   if (plVar1 != (long *)0x0) {
     android::RefBase::decStrong((void *)((long)plVar1 + *(long *)(*plVar1 + -0x18)));
@@ -2189,7 +2185,7 @@ void __thiscall android::perfmgr::HintManager::~HintManager(HintManager *this)
 }
 
 
-// ==== 00106c60  destroy  size=76
+// ==== 00106c60  std::__tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<std::string, std::vector<android::perfmgr::HintManager::NodeValue,
    std::allocator<android::perfmgr::HintManager::NodeValue> > >,
@@ -2207,18 +2203,18 @@ void __thiscall
 std::
 __tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>>
 ::destroy(__tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    uVar1 = destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    uVar1 = destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,void*>>>
     ::
     __destroy<std::pair<std::string_const,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>
-              (uVar1,this + 8,param_1 + 0x20);
+              (uVar1,this + 8,(byte *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -2226,7 +2222,7 @@ __tree<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::
 }
 
 
-// ==== 00106cac  __destroy<std::pair<std::string_const,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>  size=60
+// ==== 00106cac  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>,void*>>>::__destroy<std::pair<std::string_const,std::vector<android::perfmgr::HintManager::NodeValue,std::allocator<android::perfmgr::HintManager::NodeValue>>>>  size=60
 
 /* void std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,
    std::vector<android::perfmgr::HintManager::NodeValue,
@@ -2257,7 +2253,7 @@ void std::
 }
 
 
-// ==== 00106ce8  destroy  size=76
+// ==== 00106ce8  std::__tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<std::string, std::vector<android::perfmgr::NodeAction,
    std::allocator<android::perfmgr::NodeAction> > >, std::__map_value_compare<std::string,
@@ -2273,18 +2269,18 @@ void __thiscall
 std::
 __tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>>
 ::destroy(__tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::__map_value_compare<std::string,std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    uVar1 = destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    uVar1 = destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,void*>>>
     ::
     __destroy<std::pair<std::string_const,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>
-              (uVar1,this + 8,param_1 + 0x20);
+              (uVar1,this + 8,(byte *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -2292,7 +2288,7 @@ __tree<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,st
 }
 
 
-// ==== 00106d34  __destroy<std::pair<std::string_const,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>  size=68
+// ==== 00106d34  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>,void*>>>::__destroy<std::pair<std::string_const,std::vector<android::perfmgr::NodeAction,std::allocator<android::perfmgr::NodeAction>>>>  size=68
 
 /* void std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,
    std::vector<android::perfmgr::NodeAction, std::allocator<android::perfmgr::NodeAction> > >,
@@ -2325,7 +2321,7 @@ void std::
 }
 
 
-// ==== 00106d78  ~__shared_ptr_pointer  size=36
+// ==== 00106d78  std::__shared_ptr_pointer<android::perfmgr::HintManager*,std::default_delete<android::perfmgr::HintManager>,std::allocator<android::perfmgr::HintManager>>::~__shared_ptr_pointer  size=36
 
 /* std::__shared_ptr_pointer<android::perfmgr::HintManager*,
    std::default_delete<android::perfmgr::HintManager>, std::allocator<android::perfmgr::HintManager>
@@ -2370,4 +2366,5 @@ void FUN_00106de0(void)
   (*(code *)PTR_001087a8)();
   return;
 }
+
 

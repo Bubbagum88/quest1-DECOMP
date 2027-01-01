@@ -1,7 +1,6 @@
-// vendor__lib64__libsyncboss.so decompiled by Ghidra; functions in address order
+// libsyncboss decompiled by Ghidra; functions in address order
 
 // ==== 001051a0  FUN_001051a0  size=20
-
 
 void FUN_001051a0(void)
 
@@ -13,7 +12,6 @@ void FUN_001051a0(void)
 
 // ==== 00105840  __on_dlclose  size=12
 
-
 void __on_dlclose(void)
 
 {
@@ -24,14 +22,13 @@ void __on_dlclose(void)
 
 // ==== 00105854  __atexit_handler_wrapper  size=12
 
-
-void __atexit_handler_wrapper(code *UNRECOVERED_JUMPTABLE)
+void __atexit_handler_wrapper(undefined *UNRECOVERED_JUMPTABLE)
 
 {
-  if (UNRECOVERED_JUMPTABLE != (code *)0x0) {
+  if (UNRECOVERED_JUMPTABLE != (undefined *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x00105858. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (*UNRECOVERED_JUMPTABLE)();
+    (*(code *)UNRECOVERED_JUMPTABLE)();
     return;
   }
   return;
@@ -39,7 +36,6 @@ void __atexit_handler_wrapper(code *UNRECOVERED_JUMPTABLE)
 
 
 // ==== 00105860  atexit  size=28
-
 
 int atexit(__func *__func)
 
@@ -53,7 +49,6 @@ int atexit(__func *__func)
 
 // ==== 0010587c  pthread_atfork  size=12
 
-
 int pthread_atfork(__prepare *__prepare,__parent *__parent,__child *__child)
 
 {
@@ -66,38 +61,38 @@ int pthread_atfork(__prepare *__prepare,__parent *__parent,__child *__child)
 
 // ==== 00105888  syncboss_camera_probe  size=104
 
-
-undefined4 syncboss_camera_probe(long param_1,undefined1 *param_2)
+undefined4 syncboss_camera_probe(long *param_1,undefined1 *param_2)
 
 {
   undefined4 uVar1;
   undefined1 local_18 [4];
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14[0] = 1;
-  uVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x28,0,0,0x46,local_18,local_14);
+  uVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x28,(void *)0x0,0,0x46,local_18,local_14)
+  ;
   *param_2 = local_18[0];
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 001058f0  syncboss_camera_release  size=104
 
-
-int syncboss_camera_release(long param_1)
+int syncboss_camera_release(long *param_1)
 
 {
   int iVar1;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   int local_14;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = 0;
   local_18[0] = 4;
-  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x29,0,0,0x7d,&local_14,local_18);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar1 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x29,(void *)0x0,0,0x7d,&local_14,local_18);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     local_14 = iVar1;
   }
@@ -106,7 +101,6 @@ int syncboss_camera_release(long param_1)
 
 
 // ==== 00105958  syncboss_camera_init  size=136
-
 
 int syncboss_camera_init(undefined8 *param_1,undefined1 param_2)
 
@@ -117,12 +111,12 @@ int syncboss_camera_init(undefined8 *param_1,undefined1 param_2)
   local_14 = 0x1002e;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = CONCAT13(param_2,(undefined3)local_14);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x43,
-               "Failed to send command camera_initto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x43,
+               "Failed to send command camera_initto nRF: error %i");
   }
   return iVar1;
 }
@@ -130,21 +124,20 @@ int syncboss_camera_init(undefined8 *param_1,undefined1 param_2)
 
 // ==== 001059e0  syncboss_camera_deinit  size=120
 
-
-int syncboss_camera_deinit(long param_1,undefined1 param_2)
+int syncboss_camera_deinit(long *param_1,undefined1 param_2)
 
 {
   int iVar1;
-  undefined1 local_24 [4];
+  byte local_24 [4];
   undefined1 local_18 [4];
   int local_14;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = 0;
   local_24[0] = 4;
   local_18[0] = param_2;
   iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x2f,local_18,1,0x7d,&local_14,local_24);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     local_14 = iVar1;
   }
@@ -153,7 +146,6 @@ int syncboss_camera_deinit(long param_1,undefined1 param_2)
 
 
 // ==== 00105a58  syncboss_camera_start_streaming  size=136
-
 
 int syncboss_camera_start_streaming(undefined8 *param_1,undefined1 param_2)
 
@@ -164,12 +156,12 @@ int syncboss_camera_start_streaming(undefined8 *param_1,undefined1 param_2)
   local_14 = 0x1002c;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = CONCAT13(param_2,(undefined3)local_14);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",100,
-               "Failed to send command camera_start_streamingto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",100,
+               "Failed to send command camera_start_streamingto nRF: error %i");
   }
   return iVar1;
 }
@@ -177,21 +169,20 @@ int syncboss_camera_start_streaming(undefined8 *param_1,undefined1 param_2)
 
 // ==== 00105ae0  syncboss_camera_stop_streaming  size=120
 
-
-int syncboss_camera_stop_streaming(long param_1,undefined1 param_2)
+int syncboss_camera_stop_streaming(long *param_1,undefined1 param_2)
 
 {
   int iVar1;
-  undefined1 local_24 [4];
+  byte local_24 [4];
   undefined1 local_18 [4];
   int local_14;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = 0;
   local_24[0] = 4;
   local_18[0] = param_2;
   iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x2d,local_18,1,0x7d,&local_14,local_24);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     local_14 = iVar1;
   }
@@ -200,7 +191,6 @@ int syncboss_camera_stop_streaming(long param_1,undefined1 param_2)
 
 
 // ==== 00105b58  syncboss_camera_set_exposure_gain  size=280
-
 
 int syncboss_camera_set_exposure_gain
               (undefined8 *param_1,undefined8 *param_2,undefined8 *param_3,char param_4)
@@ -241,19 +231,19 @@ int syncboss_camera_set_exposure_gain
     uStack_2e = (undefined1)((ulong)uVar6 >> 0x38);
     uStack_3d = (undefined5)uVar5;
     uStack_38 = (undefined3)((ulong)uVar5 >> 0x28);
-    iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_40);
+    iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_40);
     uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     uVar4 = (ulong)uVar3;
     if (iVar2 != 0) {
       uVar4 = syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x94,
-                         "Failed to send command camera_set_exposure_gainto nRF: error %i",iVar2);
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x94,
+                         "Failed to send command camera_set_exposure_gainto nRF: error %i");
     }
   }
   else {
     uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x8b,
-                       "camera_set_exposure_gain not sent. Expect %d cameras. Got %d\n",4,param_4);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x8b,
+                       "camera_set_exposure_gain not sent. Expect %d cameras. Got %d\n");
     iVar2 = -4;
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
@@ -266,30 +256,26 @@ int syncboss_camera_set_exposure_gain
 
 // ==== 00105c70  syncboss_camera_set_ctrl_exp  size=196
 
-
-int syncboss_camera_set_ctrl_exp(long param_1,ushort param_2)
+int syncboss_camera_set_ctrl_exp(long *param_1,ushort param_2)
 
 {
   int iVar1;
-  uint uVar2;
-  ulong uVar3;
-  uint extraout_var;
+  undefined1 auVar2 [16];
   ushort local_14 [2];
   
   local_14[0] = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0x88,local_14,2,1);
-  uVar2 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar3 = (ulong)uVar2;
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
-    uVar3 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0xa5,
-                       "syncboss_camera_set_ctrl_exp failed with error %i",iVar1);
-  }
-  pulsar_mgr_get_led_config(uVar3);
-  if (local_14[0] <= extraout_var) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_impl_camera.c",0xad,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0xa5,
+               "syncboss_camera_set_ctrl_exp failed with error %i");
+  }
+  auVar2 = pulsar_mgr_get_led_config();
+  if ((uint)local_14[0] <= auVar2._4_4_) {
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_camera.c",0xad,
                "Exposure time too short for LED on-time. The camera exposure must start before the LED is on and end after the LED is off."
               );
   }
@@ -299,8 +285,7 @@ int syncboss_camera_set_ctrl_exp(long param_1,ushort param_2)
 
 // ==== 00105d34  syncboss_camera_set_ctrl_exp_gain  size=136
 
-
-int syncboss_camera_set_ctrl_exp_gain(long param_1,undefined2 param_2,undefined2 param_3)
+int syncboss_camera_set_ctrl_exp_gain(long *param_1,undefined2 param_2,undefined2 param_3)
 
 {
   int iVar1;
@@ -309,20 +294,19 @@ int syncboss_camera_set_ctrl_exp_gain(long param_1,undefined2 param_2,undefined2
   
   local_18 = param_2;
   local_16 = param_3;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0x87,&local_18,4,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0xc6,
-               "syncboss_camera_set_ctrl_exp_gain failed with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0xc6,
+               "syncboss_camera_set_ctrl_exp_gain failed with error %i");
   }
   return iVar1;
 }
 
 
 // ==== 00105dbc  is_shutter_sixty_hz  size=24
-
 
 bool is_shutter_sixty_hz(void)
 
@@ -332,7 +316,6 @@ bool is_shutter_sixty_hz(void)
 
 
 // ==== 00105dd4  get_shutter_period_us  size=32
-
 
 undefined8 get_shutter_period_us(int *param_1)
 
@@ -347,19 +330,18 @@ undefined8 get_shutter_period_us(int *param_1)
 
 // ==== 00105df4  syncboss_camera_set_frame_rate  size=260
 
-
-int syncboss_camera_set_frame_rate(long param_1,undefined4 param_2)
+int syncboss_camera_set_frame_rate(long *param_1,undefined4 param_2)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  uint uVar2;
   char *pcVar3;
   undefined4 local_14;
   
   local_14 = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0x89,&local_14,4,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 == 0) {
     iVar1 = pulsar_mgr_set_led_period_us(local_14);
     if (iVar1 == 0) goto LAB_00105ea0;
@@ -370,12 +352,13 @@ int syncboss_camera_set_frame_rate(long param_1,undefined4 param_2)
     pcVar3 = "syncboss_camera_set_frame_rate failed with error %i";
     uVar2 = 0xe6;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",uVar2,pcVar3,iVar1);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",uVar2,pcVar3)
+  ;
 LAB_00105ea0:
   DAT_00146148 = local_14;
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"syncboss_hal_impl_camera.c",0xf5,
-             "Changing camera frame period to %u (status=%i)",local_14,iVar1);
+            ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_camera.c",0xf5,
+             "Changing camera frame period to %u (status=%i)");
   syncboss_telemetry_send_camera_rate_change(local_14,iVar1);
   return iVar1;
 }
@@ -383,21 +366,20 @@ LAB_00105ea0:
 
 // ==== 00105ef8  syncboss_camera_set_bpp  size=132
 
-
-int syncboss_camera_set_bpp(long param_1,undefined1 param_2)
+int syncboss_camera_set_bpp(long *param_1,undefined1 param_2)
 
 {
   int iVar1;
   undefined1 local_14 [4];
   
   local_14[0] = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0x8c,local_14,1,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x103,
-               "syncboss_camera_set_bpp failed with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x103,
+               "syncboss_camera_set_bpp failed with error %i");
   }
   return iVar1;
 }
@@ -405,16 +387,15 @@ int syncboss_camera_set_bpp(long param_1,undefined1 param_2)
 
 // ==== 00105f7c  syncboss_camera_serial_num  size=316
 
-
 int syncboss_camera_serial_num
-              (long param_1,undefined1 param_2,undefined8 *param_3,byte param_4,undefined1 *param_5,
-              undefined8 *param_6,byte param_7,undefined1 *param_8)
+              (long *param_1,undefined1 param_2,undefined8 *param_3,byte param_4,undefined1 *param_5
+              ,undefined8 *param_6,byte param_7,undefined1 *param_8)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  undefined1 local_80 [4];
+  byte local_80 [4];
   undefined1 local_7c [4];
   undefined8 local_78;
   undefined8 uStack_70;
@@ -425,7 +406,7 @@ int syncboss_camera_serial_num
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
   local_7c[0] = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_80[0] = 0x20;
   iVar2 = syncboss_get_data(param_1,0x47,local_80,local_7c,1,&local_78);
   if (iVar2 == 0) {
@@ -456,7 +437,7 @@ int syncboss_camera_serial_num
       *param_8 = 0x10;
     }
   }
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_58) {
     return iVar2;
   }
@@ -466,7 +447,6 @@ int syncboss_camera_serial_num
 
 
 // ==== 001060b8  syncboss_camera_register_write  size=176
-
 
 int syncboss_camera_register_write
               (undefined8 *param_1,undefined1 param_2,undefined2 param_3,undefined1 param_4)
@@ -484,12 +464,12 @@ int syncboss_camera_register_write
   local_28 = CONCAT13(param_2,(undefined3)local_28);
   local_24 = param_3;
   local_22 = param_4;
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_28);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_28);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x145,
-               "Failed to send command camera_reg_writeto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x145,
+               "Failed to send command camera_reg_writeto nRF: error %i");
   }
   return iVar1;
 }
@@ -497,18 +477,17 @@ int syncboss_camera_register_write
 
 // ==== 00106168  syncboss_camera_register_read  size=136
 
-
 int syncboss_camera_register_read
-              (long param_1,undefined1 param_2,undefined2 param_3,undefined1 *param_4)
+              (long *param_1,undefined1 param_2,undefined2 param_3,undefined1 *param_4)
 
 {
   int iVar1;
   undefined1 local_38 [8];
   undefined1 local_28;
   undefined2 local_27;
-  undefined1 local_24 [4];
+  byte local_24 [4];
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_24[0] = 1;
   local_28 = param_2;
   local_27 = param_3;
@@ -516,19 +495,18 @@ int syncboss_camera_register_read
   if (iVar1 == 0) {
     *param_4 = local_38[0];
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 001061f0  syncboss_camera_temperature  size=60
 
-
 undefined8 syncboss_camera_temperature(void)
 
 {
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"syncboss_hal_impl_camera.c",0x16b,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_camera.c",0x16b,
              "syncboss_camera_temperature is no longer supported");
   return 0xffffffed;
 }
@@ -536,14 +514,13 @@ undefined8 syncboss_camera_temperature(void)
 
 // ==== 0010622c  syncboss_camera_params  size=228
 
-
-int syncboss_camera_params(long param_1,undefined4 *param_2)
+int syncboss_camera_params(long *param_1,undefined4 *param_2)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  undefined1 local_74 [4];
+  byte local_74 [4];
   undefined4 local_70;
   undefined8 local_6c;
   undefined8 uStack_64;
@@ -558,9 +535,9 @@ int syncboss_camera_params(long param_1,undefined4 *param_2)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_74[0] = 0x33;
-  iVar2 = syncboss_get_data(param_1,0x4a,local_74,0,0,&local_70);
+  iVar2 = syncboss_get_data(param_1,0x4a,local_74,(void *)0x0,0,&local_70);
   if ((param_2 != (undefined4 *)0x0) && (iVar2 == 0)) {
     *param_2 = local_70;
     *(undefined8 *)(param_2 + 3) = uStack_64;
@@ -573,7 +550,7 @@ int syncboss_camera_params(long param_1,undefined4 *param_2)
     *(undefined2 *)((long)param_2 + 0x62) = local_40;
     *(undefined1 *)(param_2 + 0x19) = local_3e;
   }
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
   }
@@ -583,7 +560,6 @@ int syncboss_camera_params(long param_1,undefined4 *param_2)
 
 
 // ==== 00106310  syncboss_camera_testpattern  size=164
-
 
 int syncboss_camera_testpattern(undefined8 *param_1,undefined1 param_2,byte param_3)
 
@@ -597,19 +573,18 @@ int syncboss_camera_testpattern(undefined8 *param_1,undefined1 param_2,byte para
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_28 = CONCAT13(param_2,(undefined3)local_28);
   local_24 = param_3 & 1;
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_28);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_28);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x19a,
-               "Failed to send command camera_testpatternto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x19a,
+               "Failed to send command camera_testpatternto nRF: error %i");
   }
   return iVar1;
 }
 
 
 // ==== 001063b4  syncboss_camera_testpattern_solid_color  size=252
-
 
 int syncboss_camera_testpattern_solid_color
               (undefined8 *param_1,undefined1 param_2,byte param_3,undefined2 param_4,
@@ -652,14 +627,13 @@ int syncboss_camera_testpattern_solid_color
   uStack_63 = param_4;
   local_5f = param_6;
   local_5d = param_7;
-  iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_68);
+  iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_68);
   uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   uVar4 = (ulong)uVar3;
   if (iVar2 != 0) {
     uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x1ae,
-                       "Failed to send command camera_testpattern_solid_colorto nRF: error %i",iVar2
-                      );
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x1ae,
+                       "Failed to send command camera_testpattern_solid_colorto nRF: error %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_58) {
     return iVar2;
@@ -670,7 +644,6 @@ int syncboss_camera_testpattern_solid_color
 
 
 // ==== 001064b0  syncboss_camera_decode_metadata  size=196
-
 
 undefined4 syncboss_camera_decode_metadata(long param_1,short *param_2,long param_3)
 
@@ -725,17 +698,17 @@ undefined4 syncboss_camera_decode_metadata(long param_1,short *param_2,long para
 
 // ==== 00106574  syncboss_camera_set_exposure_gain_tag  size=8
 
-
-void syncboss_camera_set_exposure_gain_tag(undefined8 param_1,undefined8 param_2)
+int syncboss_camera_set_exposure_gain_tag(undefined8 *param_1,undefined2 *param_2)
 
 {
-  camera_set_exposure_gain_tag_internal(param_1,param_2,0);
-  return;
+  int iVar1;
+  
+  iVar1 = camera_set_exposure_gain_tag_internal(param_1,param_2,0);
+  return iVar1;
 }
 
 
 // ==== 0010657c  camera_set_exposure_gain_tag_internal  size=312
-
 
 int camera_set_exposure_gain_tag_internal
               (undefined8 *param_1,undefined2 *param_2,undefined1 param_3)
@@ -803,15 +776,14 @@ int camera_set_exposure_gain_tag_internal
     uStack_30 = (undefined3)(CONCAT26(uVar11,CONCAT15(uStack_4b,uStack_35)) >> 0x28);
     uStack_3d = (undefined5)uVar13;
     uStack_38 = (undefined3)(CONCAT26(uVar10,uVar13) >> 0x28);
-    iVar14 = syncboss_impl_stage_data_packet(*param_1,&local_40);
+    iVar14 = syncboss_impl_stage_data_packet((int *)*param_1,&local_40);
     uVar15 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     param_1 = (undefined8 *)(ulong)uVar15;
     if (iVar14 != 0) {
       param_1 = (undefined8 *)
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x1fe,
-                           "Failed to send command camera_set_exposure_gain_tagto nRF: error %i",
-                           iVar14);
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x1fe,
+                           "Failed to send command camera_set_exposure_gain_tagto nRF: error %i");
     }
   }
   if (*(long *)(lVar12 + 0x28) == local_28) {
@@ -824,32 +796,32 @@ int camera_set_exposure_gain_tag_internal
 
 // ==== 001066b4  syncboss_camera_set_controller_exposure_gain_tag  size=8
 
-
-void syncboss_camera_set_controller_exposure_gain_tag(undefined8 param_1,undefined8 param_2)
+int syncboss_camera_set_controller_exposure_gain_tag(undefined8 *param_1,undefined2 *param_2)
 
 {
-  camera_set_exposure_gain_tag_internal(param_1,param_2,1);
-  return;
+  int iVar1;
+  
+  iVar1 = camera_set_exposure_gain_tag_internal(param_1,param_2,1);
+  return iVar1;
 }
 
 
 // ==== 001066bc  syncboss_camera_set_frame_tag_mode  size=132
 
-
-int syncboss_camera_set_frame_tag_mode(long param_1,undefined1 param_2)
+int syncboss_camera_set_frame_tag_mode(long *param_1,undefined1 param_2)
 
 {
   int iVar1;
   undefined1 local_14 [4];
   
   local_14[0] = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0x8d,local_14,1,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_camera.c",0x21f,
-               "syncboss_camera_set_frame_tag_mode failed with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_camera.c",0x21f,
+               "syncboss_camera_set_frame_tag_mode failed with error %i");
   }
   return iVar1;
 }
@@ -857,57 +829,56 @@ int syncboss_camera_set_frame_tag_mode(long param_1,undefined1 param_2)
 
 // ==== 00106740  syncboss_internal_pulsar_write  size=20
 
-
-void syncboss_internal_pulsar_write
-               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
-               undefined4 param_5)
+int syncboss_internal_pulsar_write
+              (undefined8 param_1,undefined8 param_2,undefined1 param_3,void *param_4,byte param_5)
 
 {
-  pulsar_mgr_write_sync(param_2,param_3,param_4,param_5);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_write_sync(param_2,param_3,param_4,param_5);
+  return iVar1;
 }
 
 
 // ==== 00106754  syncboss_internal_pulsar_read  size=28
 
-
-void syncboss_internal_pulsar_read
-               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
-               undefined4 param_5,undefined8 param_6,undefined8 param_7)
+int syncboss_internal_pulsar_read
+              (undefined8 param_1,undefined8 param_2,undefined1 param_3,void *param_4,byte param_5,
+              undefined8 param_6,undefined8 param_7)
 
 {
-  pulsar_mgr_read_sync(param_2,param_3,param_4,param_5,param_6,param_7);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_read_sync(param_2,param_3,param_4,param_5,param_6,param_7);
+  return iVar1;
 }
 
 
 // ==== 00106770  syncboss_internal_pulsar_get_network_id  size=92
 
-
-undefined4 syncboss_internal_pulsar_get_network_id(long param_1,undefined8 param_2)
+undefined4 syncboss_internal_pulsar_get_network_id(long *param_1,undefined8 param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   local_14[0] = 4;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_get_data(param_1,0x7a,local_14,0,0,param_2);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_get_data(param_1,0x7a,local_14,(void *)0x0,0,param_2);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 001067cc  syncboss_internal_pulsar_get_device_performance  size=152
 
-
 int syncboss_internal_pulsar_get_device_performance
-              (long param_1,undefined8 param_2,undefined4 *param_3,undefined4 *param_4,
+              (long *param_1,undefined8 param_2,undefined4 *param_3,undefined4 *param_4,
               undefined1 *param_5)
 
 {
   int iVar1;
-  undefined1 local_44 [4];
+  byte local_44 [4];
   undefined1 local_40;
   undefined1 uStack_3f;
   undefined4 uStack_3e;
@@ -922,9 +893,9 @@ int syncboss_internal_pulsar_get_device_performance
   uStack_3a = 0;
   local_44[0] = 10;
   uStack_28 = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_get_data(param_1,0x79,local_44,&uStack_28,8,&local_40);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 == 0) {
     *param_3 = uStack_3e;
     *param_4 = CONCAT22(uStack_38,uStack_3a);
@@ -936,14 +907,13 @@ int syncboss_internal_pulsar_get_device_performance
 
 // ==== 00106864  syncboss_internal_input_get_battery_voltage  size=152
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8
-syncboss_internal_input_get_battery_voltage(undefined8 param_1,undefined8 param_2,float *param_3)
+int syncboss_internal_input_get_battery_voltage
+              (undefined8 param_1,undefined8 param_2,float *param_3)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   float fVar2;
   undefined1 local_24 [4];
   undefined8 local_20;
@@ -951,34 +921,33 @@ syncboss_internal_input_get_battery_voltage(undefined8 param_1,undefined8 param_
   
   if (param_3 == (float *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_internal_api.c",0x4f,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_internal_api.c",0x4f,
                "Need to provide battery_voltage.");
-    uVar1 = 0xffffffea;
+    iVar1 = -0x16;
   }
   else {
     local_18 = 0;
     local_20 = 0;
     local_24[0] = 9;
-    uVar1 = pulsar_mgr_read_sync(param_2,0x2f,0,0,&local_20,local_24);
-    if ((int)uVar1 == 0) {
+    iVar1 = pulsar_mgr_read_sync(param_2,0x2f,(void *)0x0,0,&local_20,local_24);
+    if (iVar1 == 0) {
       fVar2 = (float)NEON_ucvtf(local_20._4_4_);
       *param_3 = fVar2 / _DAT_00124a4c;
     }
   }
-  return uVar1;
+  return iVar1;
 }
 
 
 // ==== 001068fc  syncboss_internal_pulsar_get_active_frequencies  size=248
 
-
-int syncboss_internal_pulsar_get_active_frequencies(long param_1,long param_2,int *param_3)
+int syncboss_internal_pulsar_get_active_frequencies(long *param_1,long param_2,int *param_3)
 
 {
   int iVar1;
   ulong uVar2;
   short local_80 [40];
-  undefined1 local_24 [4];
+  byte local_24 [4];
   
   local_80[0x1c] = 0;
   local_80[0x1d] = 0;
@@ -1026,9 +995,9 @@ int syncboss_internal_pulsar_get_active_frequencies(long param_1,long param_2,in
   }
   else {
     local_24[0] = 0x50;
-    osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-    iVar1 = syncboss_get_data(param_1,0x7b,local_24,0,0,local_80);
-    osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+    osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+    iVar1 = syncboss_get_data(param_1,0x7b,local_24,(void *)0x0,0,local_80);
+    osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     if (iVar1 == 0) {
       uVar2 = 0;
       *param_3 = 0;
@@ -1043,7 +1012,7 @@ int syncboss_internal_pulsar_get_active_frequencies(long param_1,long param_2,in
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_internal_api.c",0x72,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_internal_api.c",0x72,
                  "Failed to get active wireless frequencies");
     }
   }
@@ -1052,7 +1021,6 @@ int syncboss_internal_pulsar_get_active_frequencies(long param_1,long param_2,in
 
 
 // ==== 001069f4  syncboss_internal_input_get_assert_info  size=104
-
 
 void syncboss_internal_input_get_assert_info(undefined8 param_1,undefined8 param_2,long param_3)
 
@@ -1075,7 +1043,7 @@ void syncboss_internal_input_get_assert_info(undefined8 param_1,undefined8 param
   uStack_1b = 0;
   local_19 = 0;
   local_24[0] = 0xf;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x34,0,0,&local_20,local_24);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x34,(void *)0x0,0,&local_20,local_24);
   if (iVar1 == 0) {
     *(undefined1 *)(param_3 + 1) = local_20;
     *(undefined4 *)(param_3 + 0x10) = local_1f;
@@ -1087,7 +1055,6 @@ void syncboss_internal_input_get_assert_info(undefined8 param_1,undefined8 param
 
 
 // ==== 00106a5c  syncboss_internal_input_get_crashdump_header  size=160
-
 
 void syncboss_internal_input_get_crashdump_header
                (undefined8 param_1,undefined8 param_2,undefined1 *param_3)
@@ -1117,7 +1084,7 @@ void syncboss_internal_input_get_crashdump_header
   uStack_38 = 0;
   local_40 = 0;
   local_54[0] = 0x20;
-  iVar2 = pulsar_mgr_read_sync(param_2,0x41,0,0,&local_50,local_54);
+  iVar2 = pulsar_mgr_read_sync(param_2,0x41,(void *)0x0,0,&local_50,local_54);
   if (iVar2 == 0) {
     *param_3 = local_50;
     param_3[0xf] = uStack_41;
@@ -1137,7 +1104,6 @@ void syncboss_internal_input_get_crashdump_header
 
 // ==== 00106afc  fw_assert_impl  size=36
 
-
 void fw_assert_impl(void)
 
 {
@@ -1149,8 +1115,7 @@ void fw_assert_impl(void)
 
 // ==== 00106b20  syncboss_version_check  size=536
 
-
-undefined8 syncboss_version_check(long param_1)
+undefined8 syncboss_version_check(long *param_1)
 
 {
   long lVar1;
@@ -1158,131 +1123,247 @@ undefined8 syncboss_version_check(long param_1)
   uint uVar3;
   ulong uVar4;
   undefined8 uVar5;
-  undefined1 local_164 [4];
-  undefined8 local_160;
-  undefined8 uStack_158;
-  undefined8 uStack_150;
-  undefined8 uStack_148;
-  undefined8 local_140;
-  undefined8 uStack_138;
-  undefined8 uStack_130;
-  undefined8 uStack_128;
-  undefined8 local_120;
-  undefined8 uStack_118;
-  undefined8 uStack_110;
-  undefined8 uStack_108;
-  undefined8 local_100;
-  undefined8 uStack_f8;
-  undefined8 uStack_f0;
-  undefined8 uStack_e8;
-  undefined8 local_e0;
-  undefined8 uStack_d8;
-  undefined8 uStack_d0;
-  undefined8 uStack_c8;
-  char local_b8;
+  byte local_164 [4];
+  char local_160 [168];
+  byte local_b8;
   char local_b7;
   short local_b6;
-  undefined1 auStack_64 [16];
   undefined1 auStack_54 [12];
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_164[0] = 0x69;
-  iVar2 = syncboss_get_data(param_1,0x40,local_164,0,0,&local_b8);
-  if (iVar2 != 0) {
+  iVar2 = syncboss_get_data(param_1,0x40,local_164,(void *)0x0,0,&local_b8);
+  if (iVar2 == 0) {
+    local_160[0x88] = '\0';
+    local_160[0x89] = '\0';
+    local_160[0x8a] = '\0';
+    local_160[0x8b] = '\0';
+    local_160[0x8c] = '\0';
+    local_160[0x8d] = '\0';
+    local_160[0x8e] = '\0';
+    local_160[0x8f] = '\0';
+    local_160[0x80] = '\0';
+    local_160[0x81] = '\0';
+    local_160[0x82] = '\0';
+    local_160[0x83] = '\0';
+    local_160[0x84] = '\0';
+    local_160[0x85] = '\0';
+    local_160[0x86] = '\0';
+    local_160[0x87] = '\0';
+    local_160[0x98] = '\0';
+    local_160[0x99] = '\0';
+    local_160[0x9a] = '\0';
+    local_160[0x9b] = '\0';
+    local_160[0x9c] = '\0';
+    local_160[0x9d] = '\0';
+    local_160[0x9e] = '\0';
+    local_160[0x9f] = '\0';
+    local_160[0x90] = '\0';
+    local_160[0x91] = '\0';
+    local_160[0x92] = '\0';
+    local_160[0x93] = '\0';
+    local_160[0x94] = '\0';
+    local_160[0x95] = '\0';
+    local_160[0x96] = '\0';
+    local_160[0x97] = '\0';
+    local_160[0x68] = '\0';
+    local_160[0x69] = '\0';
+    local_160[0x6a] = '\0';
+    local_160[0x6b] = '\0';
+    local_160[0x6c] = '\0';
+    local_160[0x6d] = '\0';
+    local_160[0x6e] = '\0';
+    local_160[0x6f] = '\0';
+    local_160[0x60] = '\0';
+    local_160[0x61] = '\0';
+    local_160[0x62] = '\0';
+    local_160[99] = '\0';
+    local_160[100] = '\0';
+    local_160[0x65] = '\0';
+    local_160[0x66] = '\0';
+    local_160[0x67] = '\0';
+    local_160[0x78] = '\0';
+    local_160[0x79] = '\0';
+    local_160[0x7a] = '\0';
+    local_160[0x7b] = '\0';
+    local_160[0x7c] = '\0';
+    local_160[0x7d] = '\0';
+    local_160[0x7e] = '\0';
+    local_160[0x7f] = '\0';
+    local_160[0x70] = '\0';
+    local_160[0x71] = '\0';
+    local_160[0x72] = '\0';
+    local_160[0x73] = '\0';
+    local_160[0x74] = '\0';
+    local_160[0x75] = '\0';
+    local_160[0x76] = '\0';
+    local_160[0x77] = '\0';
+    local_160[0x48] = '\0';
+    local_160[0x49] = '\0';
+    local_160[0x4a] = '\0';
+    local_160[0x4b] = '\0';
+    local_160[0x4c] = '\0';
+    local_160[0x4d] = '\0';
+    local_160[0x4e] = '\0';
+    local_160[0x4f] = '\0';
+    local_160[0x40] = '\0';
+    local_160[0x41] = '\0';
+    local_160[0x42] = '\0';
+    local_160[0x43] = '\0';
+    local_160[0x44] = '\0';
+    local_160[0x45] = '\0';
+    local_160[0x46] = '\0';
+    local_160[0x47] = '\0';
+    local_160[0x58] = '\0';
+    local_160[0x59] = '\0';
+    local_160[0x5a] = '\0';
+    local_160[0x5b] = '\0';
+    local_160[0x5c] = '\0';
+    local_160[0x5d] = '\0';
+    local_160[0x5e] = '\0';
+    local_160[0x5f] = '\0';
+    local_160[0x50] = '\0';
+    local_160[0x51] = '\0';
+    local_160[0x52] = '\0';
+    local_160[0x53] = '\0';
+    local_160[0x54] = '\0';
+    local_160[0x55] = '\0';
+    local_160[0x56] = '\0';
+    local_160[0x57] = '\0';
+    local_160[0x28] = '\0';
+    local_160[0x29] = '\0';
+    local_160[0x2a] = '\0';
+    local_160[0x2b] = '\0';
+    local_160[0x2c] = '\0';
+    local_160[0x2d] = '\0';
+    local_160[0x2e] = '\0';
+    local_160[0x2f] = '\0';
+    local_160[0x20] = '\0';
+    local_160[0x21] = '\0';
+    local_160[0x22] = '\0';
+    local_160[0x23] = '\0';
+    local_160[0x24] = '\0';
+    local_160[0x25] = '\0';
+    local_160[0x26] = '\0';
+    local_160[0x27] = '\0';
+    local_160[0x38] = '\0';
+    local_160[0x39] = '\0';
+    local_160[0x3a] = '\0';
+    local_160[0x3b] = '\0';
+    local_160[0x3c] = '\0';
+    local_160[0x3d] = '\0';
+    local_160[0x3e] = '\0';
+    local_160[0x3f] = '\0';
+    local_160[0x30] = '\0';
+    local_160[0x31] = '\0';
+    local_160[0x32] = '\0';
+    local_160[0x33] = '\0';
+    local_160[0x34] = '\0';
+    local_160[0x35] = '\0';
+    local_160[0x36] = '\0';
+    local_160[0x37] = '\0';
+    local_160[8] = '\0';
+    local_160[9] = '\0';
+    local_160[10] = '\0';
+    local_160[0xb] = '\0';
+    local_160[0xc] = '\0';
+    local_160[0xd] = '\0';
+    local_160[0xe] = '\0';
+    local_160[0xf] = '\0';
+    local_160[0] = '\0';
+    local_160[1] = '\0';
+    local_160[2] = '\0';
+    local_160[3] = '\0';
+    local_160[4] = '\0';
+    local_160[5] = '\0';
+    local_160[6] = '\0';
+    local_160[7] = '\0';
+    local_160[0x18] = '\0';
+    local_160[0x19] = '\0';
+    local_160[0x1a] = '\0';
+    local_160[0x1b] = '\0';
+    local_160[0x1c] = '\0';
+    local_160[0x1d] = '\0';
+    local_160[0x1e] = '\0';
+    local_160[0x1f] = '\0';
+    local_160[0x10] = '\0';
+    local_160[0x11] = '\0';
+    local_160[0x12] = '\0';
+    local_160[0x13] = '\0';
+    local_160[0x14] = '\0';
+    local_160[0x15] = '\0';
+    local_160[0x16] = '\0';
+    local_160[0x17] = '\0';
+    syncboss_firmware_version_to_str(&local_b8,local_160,0xa0);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x67,
-               "Failed to get firmware version with error %i",iVar2);
-    uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-    uVar4 = (ulong)uVar3;
-    uVar5 = 0xffffffac;
-    goto LAB_00106d00;
-  }
-  uStack_d8 = 0;
-  local_e0 = 0;
-  uStack_c8 = 0;
-  uStack_d0 = 0;
-  uStack_f8 = 0;
-  local_100 = 0;
-  uStack_e8 = 0;
-  uStack_f0 = 0;
-  uStack_118 = 0;
-  local_120 = 0;
-  uStack_108 = 0;
-  uStack_110 = 0;
-  uStack_138 = 0;
-  local_140 = 0;
-  uStack_128 = 0;
-  uStack_130 = 0;
-  uStack_158 = 0;
-  local_160 = 0;
-  uStack_148 = 0;
-  uStack_150 = 0;
-  syncboss_firmware_version_to_str(&local_b8,&local_160,0xa0);
-  syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"syncboss_hal_impl_common.c",0x6d,"Detected firmware version: %s",
-             &local_160);
-  if ((local_b8 == '\x02') && (local_b7 == '\x1c')) {
-    if (local_b6 != 0) {
-      local_b7 = '\x1c';
-      goto LAB_00106c3c;
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_common.c",0x6d,
+               "Detected firmware version: %s");
+    if (((local_b8 == 2) && (local_b7 == '\x1c')) && (local_b6 == 0)) {
+      uVar5 = 0;
     }
-    uVar5 = 0;
+    else {
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x80,
+                 "Firmware and HAL not version matched.  FW: %i.%i.%i hash: %s, HAL: %i.%i.%i hash: %s.  Please either update your SyncBoss firmware or use the SyncBoss HAL that was built for this specific firmware version"
+                );
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_common.c",0x82,
+                 "For instructions on how to update your firmware, see: https://our.intern.facebook.com/intern/wiki/Oculus/Firmware/Projects/Monterey/SyncBoss/FWUpdate"
+                );
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_common.c",0x86,
+                 "Alternatively, if you want to disable SyncBoss firmware version checks (not recommended), set the env var SYNCBOSS_DISABLE_FW_VERSION_CHECK to 1 or the sys prop persist.vendor.syncbosshal.disable_fw_version_check to true."
+                );
+      uVar5 = 0xffffffac;
+    }
+    osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+    uVar4 = syncboss_telemetry_send_nrf_variant(auStack_54);
   }
   else {
-LAB_00106c3c:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x80,
-               "Firmware and HAL not version matched.  FW: %i.%i.%i hash: %s, HAL: %i.%i.%i hash: %s.  Please either update your SyncBoss firmware or use the SyncBoss HAL that was built for this specific firmware version"
-               ,local_b8,local_b7,local_b6,auStack_64,2,0x1c,0,"5920dd056f75");
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_hal_impl_common.c",0x82,
-               "For instructions on how to update your firmware, see: https://our.intern.facebook.com/intern/wiki/Oculus/Firmware/Projects/Monterey/SyncBoss/FWUpdate"
-              );
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_hal_impl_common.c",0x86,
-               "Alternatively, if you want to disable SyncBoss firmware version checks (not recommended), set the env var SYNCBOSS_DISABLE_FW_VERSION_CHECK to 1 or the sys prop persist.vendor.syncbosshal.disable_fw_version_check to true."
-              );
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x67,
+               "Failed to get firmware version with error %i");
+    uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+    uVar4 = (ulong)uVar3;
     uVar5 = 0xffffffac;
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar4 = syncboss_telemetry_send_nrf_variant(auStack_54);
-LAB_00106d00:
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return uVar5;
-  }
+  if (*(long *)(lVar1 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar4);
+    __stack_chk_fail(uVar4);
+  }
+  return uVar5;
 }
 
 
 // ==== 00106d38  syncboss_init  size=792
 
-
-int syncboss_init(long *param_1,undefined8 *param_2)
+int syncboss_init(long *param_1,long *param_2)
 
 {
   char cVar1;
   bool bVar2;
-  undefined8 *puVar3;
+  long *plVar3;
   int iVar4;
-  undefined8 *__ptr;
-  undefined8 uVar5;
-  ulong uVar6;
+  long *__ptr;
+  long lVar5;
+  pthread_cond_t *ppVar6;
+  ulong uVar7;
+  undefined8 uVar8;
   undefined *local_60;
   undefined *puStack_58;
   undefined *puStack_50;
   undefined *puStack_48;
   undefined *local_40;
   
-  if (param_2 == (undefined8 *)0x0) {
-    param_2 = (undefined8 *)&UNK_00124ab8;
+  if (param_2 == (long *)0x0) {
+    param_2 = (long *)&UNK_00124ab8;
   }
   else if (*(char *)((long)param_2 + 2) == '\0') {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0xa6,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0xa6,
                "Old syncboss hal interface no longer supported");
     return -0x16;
   }
@@ -1297,43 +1378,43 @@ int syncboss_init(long *param_1,undefined8 *param_2)
       cVar1 = ExclusiveMonitorsStatus();
     }
   } while (cVar1 != '\0' || iVar4 != 0);
-  if (DAT_00146158 == (undefined8 *)0x0) {
+  if (DAT_00146158 == (long *)0x0) {
     if (DAT_00146150 != 0) {
                     /* WARNING: Subroutine does not return */
       __assert2("internal/syncboss_hal_impl_common.c",0xb9,
                 "int syncboss_init(syncboss_handle *, const syncboss_init_options_t *)",
                 "m_syncboss_global_data.init_refcount == 0");
     }
-    __ptr = (undefined8 *)calloc(0x5630,1);
-    if (__ptr == (undefined8 *)0x0) {
+    __ptr = (long *)calloc(0x5630,1);
+    if (__ptr == (long *)0x0) {
       DAT_00146160 = 0;
       return -0xc;
     }
-    uVar5 = *param_2;
+    lVar5 = *param_2;
     __ptr[0x8d3] = param_2[1];
-    __ptr[0x8d2] = uVar5;
-    iVar4 = syncboss_impl_init();
+    __ptr[0x8d2] = lVar5;
+    iVar4 = syncboss_impl_init(__ptr);
     if (iVar4 == 0) {
-      uVar5 = osal_mutex_create();
-      __ptr[0x82a] = uVar5;
-      uVar5 = osal_mutex_create();
-      __ptr[1] = uVar5;
-      uVar5 = osal_mutex_create();
-      __ptr[0x8d4] = uVar5;
-      uVar5 = osal_cnd_create();
-      __ptr[0x8d1] = uVar5;
-      syncboss_init_stream_state(__ptr);
+      lVar5 = osal_mutex_create();
+      __ptr[0x82a] = lVar5;
+      lVar5 = osal_mutex_create();
+      __ptr[1] = lVar5;
+      lVar5 = osal_mutex_create();
+      __ptr[0x8d4] = lVar5;
+      ppVar6 = osal_cnd_create();
+      __ptr[0x8d1] = (long)ppVar6;
+      syncboss_init_stream_state((long)__ptr);
       if (*(char *)((long)__ptr + 0x4693) == '\0') {
         local_40 = PTR_syncboss_level_to_str_001457a8;
         puStack_58 = PTR_syncboss_log_raw_info_00145790;
         local_60 = PTR_s_2_28_0_00145788;
         puStack_48 = PTR_syncboss_log_raw_error_001457a0;
         puStack_50 = PTR_syncboss_log_raw_warning_00145798;
-        syncboss_telemetry_init(&local_60);
+        syncboss_telemetry_init((long *)&local_60);
       }
-      if (*(char *)(__ptr + 0x8d2) != '\0') {
+      if ((char)__ptr[0x8d2] != '\0') {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"syncboss_hal_impl_common.c",0xdc,
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_common.c",0xdc,
                    "Ignoring reset_hardware init option since it has been deprecated");
       }
       iVar4 = syncboss_start_streaming(__ptr);
@@ -1341,13 +1422,13 @@ int syncboss_init(long *param_1,undefined8 *param_2)
         iVar4 = syncboss_wait_for_ready(__ptr,1000);
         if (iVar4 == 0) {
           if (((*(char *)((long)__ptr + 0x4691) == '\0') &&
-              (uVar6 = syncboss_version_checks_disabled(), (uVar6 & 1) == 0)) &&
-             (iVar4 = syncboss_version_check(__ptr), iVar4 != 0)) {
+              (uVar7 = syncboss_version_checks_disabled(), (uVar7 & 1) == 0)) &&
+             (uVar8 = syncboss_version_check(__ptr), (int)uVar8 != 0)) {
             iVar4 = -0x54;
           }
           else {
             iVar4 = pulsar_mgr_init_and_start(__ptr);
-            puVar3 = __ptr;
+            plVar3 = __ptr;
             if (iVar4 == 0) goto LAB_00106e20;
           }
         }
@@ -1356,16 +1437,16 @@ int syncboss_init(long *param_1,undefined8 *param_2)
         syncboss_impl_cancel_control_wait(*__ptr);
         pthread_join(__ptr[0x203],(void **)0x0);
       }
-      syncboss_impl_deinit(*__ptr);
-      osal_mutex_destroy(__ptr[0x82a]);
-      osal_mutex_destroy(__ptr[0x8d4]);
-      osal_mutex_destroy(__ptr[1]);
-      osal_cnd_destroy(__ptr[0x8d1]);
+      syncboss_impl_deinit((int *)*__ptr);
+      osal_mutex_destroy((pthread_mutex_t *)__ptr[0x82a]);
+      osal_mutex_destroy((pthread_mutex_t *)__ptr[0x8d4]);
+      osal_mutex_destroy((pthread_mutex_t *)__ptr[1]);
+      osal_cnd_destroy((pthread_cond_t *)__ptr[0x8d1]);
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0xc4,
-                 "Failed to initialize syncboss impl with error %i",iVar4);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0xc4,
+                 "Failed to initialize syncboss impl with error %i");
     }
     free(__ptr);
   }
@@ -1376,17 +1457,17 @@ int syncboss_init(long *param_1,undefined8 *param_2)
                 "int syncboss_init(syncboss_handle *, const syncboss_init_options_t *)",
                 "m_syncboss_global_data.init_refcount > 0");
     }
-    puVar3 = DAT_00146158;
-    if ((param_2 != (undefined8 *)0x0) &&
-       (iVar4 = memcmp(DAT_00146158 + 0x8d2,param_2,0x10), puVar3 = DAT_00146158, iVar4 != 0)) {
+    plVar3 = DAT_00146158;
+    if ((param_2 != (long *)0x0) &&
+       (iVar4 = memcmp(DAT_00146158 + 0x8d2,param_2,0x10), plVar3 = DAT_00146158, iVar4 != 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"syncboss_hal_impl_common.c",0xb6,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_common.c",0xb6,
                  "Init options not taking effect since syncboss has already been initialized with different options"
                 );
-      puVar3 = DAT_00146158;
+      plVar3 = DAT_00146158;
     }
 LAB_00106e20:
-    DAT_00146158 = puVar3;
+    DAT_00146158 = plVar3;
     DAT_00146150 = DAT_00146150 + 1;
     double_tap_init();
     iVar4 = 0;
@@ -1399,15 +1480,14 @@ LAB_00106e20:
 
 // ==== 00107050  syncboss_deinit  size=240
 
-
-void syncboss_deinit(undefined8 *param_1)
+void syncboss_deinit(long *param_1)
 
 {
   char cVar1;
   bool bVar2;
   int iVar3;
   
-  if (param_1 != (undefined8 *)0x0) {
+  if (param_1 != (long *)0x0) {
     do {
       iVar3 = DAT_00146160;
       cVar1 = '\x01';
@@ -1426,20 +1506,20 @@ void syncboss_deinit(undefined8 *param_1)
     }
     DAT_00146150 = iVar3;
     if (iVar3 == 0) {
-      pulsar_mgr_stop();
+      pulsar_mgr_stop((ulong)param_1);
       osal_msleep(10);
       *(undefined1 *)((long)param_1 + 0x11) = 1;
       syncboss_impl_cancel_control_wait(*param_1);
-      iVar3 = pthread_join(param_1[0x203],(void **)0x0);
-      pulsar_mgr_destroy(iVar3);
+      pthread_join(param_1[0x203],(void **)0x0);
+      pulsar_mgr_destroy();
       if (*(char *)((long)param_1 + 0x4693) == '\0') {
         syncboss_telemetry_deinit();
       }
-      syncboss_impl_deinit(*param_1);
-      osal_mutex_destroy(param_1[0x82a]);
-      osal_mutex_destroy(param_1[0x8d4]);
-      osal_mutex_destroy(param_1[1]);
-      osal_cnd_destroy(param_1[0x8d1]);
+      syncboss_impl_deinit((int *)*param_1);
+      osal_mutex_destroy((pthread_mutex_t *)param_1[0x82a]);
+      osal_mutex_destroy((pthread_mutex_t *)param_1[0x8d4]);
+      osal_mutex_destroy((pthread_mutex_t *)param_1[1]);
+      osal_cnd_destroy((pthread_cond_t *)param_1[0x8d1]);
       free(param_1);
       DAT_00146158 = 0;
       double_tap_deinit();
@@ -1451,7 +1531,6 @@ void syncboss_deinit(undefined8 *param_1)
 
 
 // ==== 00107140  syncboss_get_global_handle  size=44
-
 
 undefined8 syncboss_get_global_handle(long *param_1)
 
@@ -1469,17 +1548,17 @@ undefined8 syncboss_get_global_handle(long *param_1)
 
 // ==== 0010716c  syncboss_reset  size=8
 
-
-void syncboss_reset(undefined8 param_1)
+int syncboss_reset(long *param_1)
 
 {
-  syncboss_reset_with_timeout(param_1,1000);
-  return;
+  int iVar1;
+  
+  iVar1 = syncboss_reset_with_timeout(param_1,1000);
+  return iVar1;
 }
 
 
 // ==== 00107174  syncboss_send_log_str  size=204
-
 
 int syncboss_send_log_str(undefined8 *param_1,char *param_2)
 
@@ -1504,11 +1583,11 @@ int syncboss_send_log_str(undefined8 *param_1,char *param_2)
   sVar4 = strlen(param_2);
   local_50._0_3_ = CONCAT12((char)sVar4 + '\x01',(undefined2)local_50);
   strcpy((char *)((ulong)&local_50 | 3),param_2);
-  iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_50);
+  iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_50);
   if (iVar2 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x15f,
-               "Failed to send command to nRF: error %i",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x15f,
+               "Failed to send command to nRF: error %i");
   }
   iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_28) {
@@ -1520,7 +1599,6 @@ int syncboss_send_log_str(undefined8 *param_1,char *param_2)
 
 
 // ==== 00107240  syncboss_get_host_interface_stats  size=136
-
 
 int syncboss_get_host_interface_stats(long param_1,undefined4 *param_2)
 
@@ -1541,29 +1619,27 @@ int syncboss_get_host_interface_stats(long param_1,undefined4 *param_2)
 
 // ==== 001072c8  syncboss_get_nrf_interface_stats  size=92
 
-
-undefined4 syncboss_get_nrf_interface_stats(long param_1,undefined8 param_2)
+undefined4 syncboss_get_nrf_interface_stats(long *param_1,undefined8 param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   local_14[0] = 0x20;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_get_data(param_1,0x22,local_14,0,0,param_2);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_get_data(param_1,0x22,local_14,(void *)0x0,0,param_2);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 00107324  syncboss_get_system_stats  size=132
 
-
-int syncboss_get_system_stats(long param_1,undefined4 *param_2)
+int syncboss_get_system_stats(long *param_1,undefined4 *param_2)
 
 {
   int iVar1;
-  undefined1 local_64 [4];
+  byte local_64 [4];
   undefined8 local_60;
   undefined8 uStack_58;
   undefined8 local_50;
@@ -1572,7 +1648,7 @@ int syncboss_get_system_stats(long param_1,undefined4 *param_2)
   undefined8 uStack_38;
   undefined8 local_30;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_30 = 0;
   uStack_48 = 0;
   local_50 = 0;
@@ -1581,18 +1657,17 @@ int syncboss_get_system_stats(long param_1,undefined4 *param_2)
   uStack_58 = 0;
   local_60 = 0;
   local_64[0] = 0x38;
-  iVar1 = syncboss_get_data(param_1,0x5c,local_64,0,0,&local_60);
+  iVar1 = syncboss_get_data(param_1,0x5c,local_64,(void *)0x0,0,&local_60);
   if (iVar1 == 0) {
     *param_2 = local_60._4_4_;
     param_2[1] = local_50._4_4_;
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 001073a8  syncboss_internal_wireless_modulated_carrier  size=208
-
 
 int syncboss_internal_wireless_modulated_carrier
               (undefined8 *param_1,undefined4 param_2,undefined4 param_3)
@@ -1625,13 +1700,13 @@ int syncboss_internal_wireless_modulated_carrier
   uStack_40 = (undefined2)((uint)param_3 >> 8);
   uStack_3e = (undefined1)((uint)param_3 >> 0x18);
   uStack_45 = param_2;
-  iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_48);
+  iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_48);
   uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   uVar4 = (ulong)uVar3;
   if (iVar2 != 0) {
     uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x198,
-                       "Failed to send command modulated_carrierto nRF: error %i",iVar2);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x198,
+                       "Failed to send command modulated_carrierto nRF: error %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
@@ -1642,7 +1717,6 @@ int syncboss_internal_wireless_modulated_carrier
 
 
 // ==== 00107478  syncboss_internal_wireless_clear_carrier  size=208
-
 
 int syncboss_internal_wireless_clear_carrier
               (undefined8 *param_1,undefined4 param_2,undefined4 param_3)
@@ -1675,13 +1749,13 @@ int syncboss_internal_wireless_clear_carrier
   uStack_40 = (undefined2)((uint)param_3 >> 8);
   uStack_3e = (undefined1)((uint)param_3 >> 0x18);
   uStack_45 = param_2;
-  iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_48);
+  iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_48);
   uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   uVar4 = (ulong)uVar3;
   if (iVar2 != 0) {
     uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x1a1,
-                       "Failed to send command clear_carrierto nRF: error %i",iVar2);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x1a1,
+                       "Failed to send command clear_carrierto nRF: error %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
@@ -1693,7 +1767,6 @@ int syncboss_internal_wireless_clear_carrier
 
 // ==== 00107548  syncboss_internal_wireless_disable_carrier  size=132
 
-
 int syncboss_internal_wireless_disable_carrier(undefined8 *param_1)
 
 {
@@ -1704,12 +1777,12 @@ int syncboss_internal_wireless_disable_carrier(undefined8 *param_1)
   local_12 = 0;
   local_14 = 0x54;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x1a6,
-               "Failed to send command disable_carrierto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x1a6,
+               "Failed to send command disable_carrierto nRF: error %i");
   }
   return iVar1;
 }
@@ -1717,26 +1790,25 @@ int syncboss_internal_wireless_disable_carrier(undefined8 *param_1)
 
 // ==== 001075cc  syncboss_firmware_version  size=160
 
-
-int syncboss_firmware_version(long param_1,undefined8 param_2,undefined4 param_3)
+int syncboss_firmware_version(long *param_1,char *param_2,int param_3)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  undefined1 local_ac [4];
-  undefined1 auStack_a8 [112];
+  byte local_ac [4];
+  byte abStack_a8 [112];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_ac[0] = 0x69;
-  iVar2 = syncboss_get_data(param_1,0x40,local_ac,0,0,auStack_a8);
+  iVar2 = syncboss_get_data(param_1,0x40,local_ac,(void *)0x0,0,abStack_a8);
   if (iVar2 == 0) {
-    syncboss_firmware_version_to_str(auStack_a8,param_2,param_3);
+    syncboss_firmware_version_to_str(abStack_a8,param_2,param_3);
   }
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
   }
@@ -1747,8 +1819,7 @@ int syncboss_firmware_version(long param_1,undefined8 param_2,undefined4 param_3
 
 // ==== 0010766c  syncboss_hal_version  size=12
 
-
-char * syncboss_hal_version(void)
+undefined * syncboss_hal_version(void)
 
 {
   return "v2.28.0. Built Oct 27 2022 15:34:32 by twsvcscm@twshared43691.0. SHA: 5920dd056f75";
@@ -1756,7 +1827,6 @@ char * syncboss_hal_version(void)
 
 
 // ==== 00107678  syncboss_get_expected_mput_firmware_version  size=32
-
 
 undefined8 syncboss_get_expected_mput_firmware_version(char *param_1,int param_2)
 
@@ -1769,7 +1839,6 @@ undefined8 syncboss_get_expected_mput_firmware_version(char *param_1,int param_2
 
 // ==== 00107698  syncboss_firmware_build_flavor  size=36
 
-
 undefined8 syncboss_firmware_build_flavor(undefined8 param_1,char *param_2,int param_3)
 
 {
@@ -1780,31 +1849,29 @@ undefined8 syncboss_firmware_build_flavor(undefined8 param_1,char *param_2,int p
 
 // ==== 001076bc  syncboss_get_system_status  size=124
 
-
-int syncboss_get_system_status(long param_1,undefined1 *param_2)
+int syncboss_get_system_status(long *param_1,undefined1 *param_2)
 
 {
   int iVar1;
-  undefined1 local_2c [4];
+  byte local_2c [4];
   undefined1 local_28;
   undefined1 local_27;
   undefined1 local_26;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_2c[0] = 3;
-  iVar1 = syncboss_get_data(param_1,0x5b,local_2c,0,0,&local_28);
+  iVar1 = syncboss_get_data(param_1,0x5b,local_2c,(void *)0x0,0,&local_28);
   if (iVar1 == 0) {
     *param_2 = local_28;
     param_2[1] = local_27;
     param_2[2] = local_26;
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 00107738  syncboss_set_factory_mode  size=184
-
 
 int syncboss_set_factory_mode(undefined8 *param_1,byte param_2)
 
@@ -1814,26 +1881,25 @@ int syncboss_set_factory_mode(undefined8 *param_1,byte param_2)
   
   if ((param_2 & 1) != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_impl_common.c",0x1ea,
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_common.c",0x1ea,
                "\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!!  WARNING: SyncBoss factory mode enabled.   !!\n!!    THIS SHOULD NOT BE USED IN PRODUCTION.  !!\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
               );
   }
   local_14 = 0x10066;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = CONCAT13(param_2,(undefined3)local_14) & 0x1ffffff;
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x1ef,
-               "Failed to send command set_factory_modeto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x1ef,
+               "Failed to send command set_factory_modeto nRF: error %i");
   }
   return iVar1;
 }
 
 
 // ==== 001077f0  syncboss_internal_toggle_gpio  size=164
-
 
 int syncboss_internal_toggle_gpio(undefined8 *param_1,undefined1 param_2,byte param_3)
 
@@ -1847,12 +1913,12 @@ int syncboss_internal_toggle_gpio(undefined8 *param_1,undefined1 param_2,byte pa
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_28 = CONCAT13(param_2,(undefined3)local_28);
   local_24 = param_3 & 1;
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_28);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_28);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x1f7,
-               "Failed to send command factory_test_set_gpioto nRF: error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x1f7,
+               "Failed to send command factory_test_set_gpioto nRF: error %i");
   }
   return iVar1;
 }
@@ -1860,24 +1926,23 @@ int syncboss_internal_toggle_gpio(undefined8 *param_1,undefined1 param_2,byte pa
 
 // ==== 00107894  syncboss_queue_simple_cmd  size=36
 
-
-void syncboss_queue_simple_cmd(undefined8 *param_1,byte param_2)
+int syncboss_queue_simple_cmd(undefined8 *param_1,byte param_2)
 
 {
+  int iVar1;
   ushort local_8;
   undefined1 local_6;
   
   local_6 = 0;
   local_8 = (ushort)param_2;
-  syncboss_impl_stage_data_packet(*param_1,&local_8);
-  return;
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_8);
+  return iVar1;
 }
 
 
 // ==== 001078b8  syncboss_cancel_stream_wait  size=8
 
-
-void syncboss_cancel_stream_wait(undefined8 *param_1)
+void syncboss_cancel_stream_wait(long *param_1)
 
 {
   syncboss_impl_cancel_stream_wait(*param_1);
@@ -1887,65 +1952,61 @@ void syncboss_cancel_stream_wait(undefined8 *param_1)
 
 // ==== 001078c0  syncboss_set_stream_filter  size=344
 
-
-int syncboss_set_stream_filter(undefined8 *param_1,long param_2,int param_3)
+int syncboss_set_stream_filter(long *param_1,long param_2,uint param_3)
 
 {
-  uint uVar1;
-  long lVar2;
-  int iVar3;
-  undefined8 uVar4;
-  undefined8 uVar5;
-  undefined8 uVar6;
-  char *pcVar7;
-  long lVar8;
-  long lVar9;
+  long lVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  char *pcVar6;
+  long lVar7;
   undefined8 local_38;
   undefined8 uStack_30;
   long local_28;
   
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-  if (param_3 < 0x11) {
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((int)param_3 < 0x11) {
     local_38 = 0;
     uStack_30 = 0;
-    if (0 < param_3) {
-      lVar9 = 0;
+    if (0 < (int)param_3) {
+      lVar7 = 0;
       do {
-        uVar1 = *(uint *)(param_2 + lVar9 * 4);
-        lVar8 = (long)(int)uVar1;
-        if ((0xe < uVar1) || ((0x437fU >> (ulong)(uVar1 & 0x1f) & 1) == 0)) {
-          pcVar7 = "Cannot find packet mapping for stream type %i";
-          uVar5 = 2;
-          uVar6 = 0x221;
-          uVar4 = 0;
+        uVar3 = *(uint *)(param_2 + lVar7 * 4);
+        if ((0xe < uVar3) || ((0x437fU >> (ulong)(uVar3 & 0x1f) & 1) == 0)) {
+          pcVar6 = "Cannot find packet mapping for stream type %i";
+          uVar4 = 2;
+          uVar5 = 0x221;
+          uVar3 = 0;
           goto LAB_001079e8;
         }
-        *(undefined *)((long)&local_38 + lVar9) =
-             (&DAT_00124acc)[*(long *)(&DAT_00124b18 + lVar8 * 8) * 8];
-        lVar9 = lVar9 + 1;
-      } while (lVar9 < param_3);
+        *(undefined *)((long)&local_38 + lVar7) =
+             (&DAT_00124acc)[*(long *)(&DAT_00124b18 + (long)(int)uVar3 * 8) * 8];
+        lVar7 = lVar7 + 1;
+      } while (lVar7 < (int)param_3);
     }
-    iVar3 = syncboss_impl_set_stream_filter(*param_1,&local_38,param_3);
-    if (iVar3 != 0) {
+    iVar2 = syncboss_impl_set_stream_filter(*param_1,&local_38,param_3);
+    if (iVar2 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x23e,
-                 "Failed to set stream filter with error %i",iVar3);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x23e,
+                 "Failed to set stream filter with error %i");
     }
   }
   else {
-    pcVar7 = "Can only filter up to %i types (%i supplied)";
-    uVar4 = 1;
-    uVar5 = 4;
-    uVar6 = 0x22d;
-    lVar8 = 0x10;
+    pcVar6 = "Can only filter up to %i types (%i supplied)";
+    uVar3 = 1;
+    uVar4 = 4;
+    uVar5 = 0x22d;
 LAB_001079e8:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,uVar4,uVar5,"syncboss_hal_impl_common.c",uVar6,pcVar7,lVar8);
-    iVar3 = -0x16;
+              ("SyncBossHAL",(undefined *)0x0,uVar3,uVar4,"syncboss_hal_impl_common.c",uVar5,pcVar6)
+    ;
+    iVar2 = -0x16;
   }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-    return iVar3;
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return iVar2;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -1954,15 +2015,14 @@ LAB_001079e8:
 
 // ==== 00107a18  syncboss_get_sensor_info  size=188
 
-
-int syncboss_get_sensor_info(long param_1,char *param_2)
+int syncboss_get_sensor_info(long *param_1,char *param_2)
 
 {
   long lVar1;
   int iVar2;
   uint uVar3;
   char *pcVar4;
-  undefined1 local_64 [4];
+  byte local_64 [4];
   char local_60 [40];
   long local_38;
   
@@ -2001,9 +2061,9 @@ int syncboss_get_sensor_info(long param_1,char *param_2)
   local_60[0x16] = '\0';
   local_60[0x17] = '\0';
   local_64[0] = 0x20;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar2 = syncboss_get_data(param_1,0xd3,local_64,0,0,local_60);
-  uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar2 = syncboss_get_data(param_1,0xd3,local_64,(void *)0x0,0,local_60);
+  uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   pcVar4 = (char *)(ulong)uVar3;
   if (iVar2 == 0) {
     strncpy(param_2,local_60,0x40);
@@ -2019,54 +2079,51 @@ int syncboss_get_sensor_info(long param_1,char *param_2)
 
 // ==== 00107ad4  syncboss_get_die_temperature  size=160
 
-
-int syncboss_get_die_temperature(long param_1,undefined4 *param_2)
+int syncboss_get_die_temperature(long *param_1,undefined4 *param_2)
 
 {
   int iVar1;
-  undefined1 local_28 [4];
+  byte local_28 [4];
   undefined4 local_24;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_28[0] = 4;
-  iVar1 = syncboss_get_data(param_1,0xd6,local_28,0,0,&local_24);
+  iVar1 = syncboss_get_data(param_1,0xd6,local_28,(void *)0x0,0,&local_24);
   if (iVar1 == 0) {
     *param_2 = local_24;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x266,
-               "Failed to get die temperature: %d\n",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x266,
+               "Failed to get die temperature: %d\n");
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 00107b74  syncboss_internal_get_debug_counter  size=140
 
-
-int syncboss_internal_get_debug_counter(long param_1,undefined8 param_2)
+int syncboss_internal_get_debug_counter(long *param_1,undefined8 param_2)
 
 {
   int iVar1;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14[0] = 4;
-  iVar1 = syncboss_get_data(param_1,0xd7,local_14,0,0,param_2);
+  iVar1 = syncboss_get_data(param_1,0xd7,local_14,(void *)0x0,0,param_2);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x277,
-               "Failed to get debug counter: %d\n",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x277,
+               "Failed to get debug counter: %d\n");
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 00107c00  syncboss_internal_increment_debug_counter  size=200
-
 
 int syncboss_internal_increment_debug_counter(undefined8 *param_1)
 
@@ -2113,13 +2170,13 @@ int syncboss_internal_increment_debug_counter(undefined8 *param_1)
   uStack_40 = 0;
   uStack_4d = 0;
   uStack_48 = 0;
-  iVar2 = syncboss_impl_stage_data_packet(*param_1,&local_50);
+  iVar2 = syncboss_impl_stage_data_packet((int *)*param_1,&local_50);
   uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   uVar4 = (ulong)uVar3;
   if (iVar2 != 0) {
     uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x286,
-                       "Failed to send command inc_debug_counterto nRF: error %i",iVar2);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x286,
+                       "Failed to send command inc_debug_counterto nRF: error %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return iVar2;
@@ -2131,25 +2188,20 @@ int syncboss_internal_increment_debug_counter(undefined8 *param_1)
 
 // ==== 00107cc8  process_syncboss_assert  size=204
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void process_syncboss_assert(undefined8 param_1,ulong *param_2)
+void process_syncboss_assert(undefined8 param_1,undefined8 *param_2)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  ulong uVar4;
-  
   uRam0000000000146170 = param_2[1];
   _DAT_00146168 = *param_2;
   uRam0000000000146180 = param_2[3];
   _DAT_00146178 = param_2[2];
   _DAT_00146190 = param_2[5];
+  _DAT_00146188 = param_2[4];
   uRam00000000001461a0 = param_2[7];
   _DAT_00146198 = param_2[6];
-  uVar4 = *(ulong *)((long)param_2 + 0x72);
+  _DAT_001461da = *(undefined8 *)((long)param_2 + 0x72);
   uRam00000000001461b0 = param_2[9];
   _DAT_001461a8 = param_2[8];
   uRam00000000001461c0 = param_2[0xb];
@@ -2157,44 +2209,34 @@ void process_syncboss_assert(undefined8 param_1,ulong *param_2)
   _DAT_001461c8 = param_2[0xc];
   DAT_001461e4 = DAT_001461e4 + 1;
   uRam00000000001461d8 = (undefined2)((ulong)*(undefined8 *)((long)param_2 + 0x6a) >> 0x30);
-  DAT_0014618c = (undefined4)(param_2[4] >> 0x20);
-  uVar1 = DAT_0014618c;
-  DAT_001461da = (undefined4)uVar4;
-  DAT_001461de = (undefined4)(uVar4 >> 0x20);
-  uVar2 = DAT_001461de;
   uRam00000000001461d0 = (undefined2)param_2[0xd];
-  _DAT_001461d2 = (undefined6)(param_2[0xd] >> 0x10);
-  _DAT_00146188 = param_2[4];
-  uVar3 = DAT_001461da;
-  _DAT_001461da = uVar4;
+  _DAT_001461d2 = (undefined6)((ulong)param_2[0xd] >> 0x10);
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x2a5,
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x2a5,
              "Assert received from syncboss:\n    id     : %u\n    file   : %s\n    line   : %i\n    message: %s\n    pc     : 0x%x\n    lr     : 0x%x"
-             ,_DAT_00146168 & 0xffffffff,&DAT_0014616c,uVar1,&DAT_00146190,uVar3,uVar2);
+            );
   syncboss_telemetry_send_assert
-            (_DAT_00146168 & 0xffffffff,&DAT_0014616c,DAT_0014618c,&DAT_00146190,
-             _DAT_001461da & 0xffffffff,DAT_001461de);
+            (DAT_00146168,&DAT_0014616c,DAT_0014618c,&DAT_00146190,DAT_001461da,DAT_001461de);
   return;
 }
 
 
 // ==== 00107d94  syncboss_wireless_device_stats_streaming_set_interval  size=132
 
-
-int syncboss_wireless_device_stats_streaming_set_interval(long param_1,undefined1 param_2)
+int syncboss_wireless_device_stats_streaming_set_interval(long *param_1,undefined1 param_2)
 
 {
   int iVar1;
   undefined1 local_14 [4];
   
   local_14[0] = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = syncboss_set_data(param_1,0xda,local_14,1,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_common.c",0x2c0,
-               "syncboss_wireless_device_stats_streaming_set_interval failed with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_common.c",0x2c0,
+               "syncboss_wireless_device_stats_streaming_set_interval failed with error %i");
   }
   return iVar1;
 }
@@ -2202,11 +2244,11 @@ int syncboss_wireless_device_stats_streaming_set_interval(long param_1,undefined
 
 // ==== 00107e18  process_camera_shutter_v2  size=112
 
-
-void process_camera_shutter_v2(undefined8 param_1,byte *param_2)
+void process_camera_shutter_v2(long param_1,byte *param_2)
 
 {
   long lVar1;
+  int iVar2;
   ulong local_40;
   undefined8 uStack_38;
   ulong local_30;
@@ -2221,19 +2263,18 @@ void process_camera_shutter_v2(undefined8 param_1,byte *param_2)
   local_40 = (ulong)*param_2;
   uStack_38 = *(undefined8 *)(param_2 + 1);
   local_30 = (ulong)*(uint5 *)(param_2 + 9);
-  add_stream_data_to_history(param_1,0xe,&local_40,0x28);
+  iVar2 = add_stream_data_to_history(param_1,0xe,&local_40,0x28);
   if (*(long *)(lVar1 + 0x28) == local_18) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
+  __stack_chk_fail(iVar2);
 }
 
 
 // ==== 00107e88  syncboss_uart_logging_start  size=52
 
-
-undefined4 syncboss_uart_logging_start(undefined8 *param_1)
+undefined4 syncboss_uart_logging_start(long *param_1)
 
 {
   undefined4 uVar1;
@@ -2247,8 +2288,7 @@ undefined4 syncboss_uart_logging_start(undefined8 *param_1)
 
 // ==== 00107ebc  syncboss_uart_logging_stop  size=44
 
-
-undefined8 syncboss_uart_logging_stop(undefined8 *param_1)
+undefined8 syncboss_uart_logging_stop(long *param_1)
 
 {
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
@@ -2259,7 +2299,6 @@ undefined8 syncboss_uart_logging_stop(undefined8 *param_1)
 
 
 // ==== 00107ee8  mtar_strerror  size=36
-
 
 char * mtar_strerror(uint param_1)
 
@@ -2272,7 +2311,6 @@ char * mtar_strerror(uint param_1)
 
 
 // ==== 00107f0c  mtar_get_file  size=796
-
 
 void mtar_get_file(long *param_1,char *param_2,long *param_3)
 
@@ -2411,7 +2449,6 @@ LAB_001081f4:
 
 // ==== 00108228  ntf_packer_get_iter  size=12
 
-
 long ntf_packer_get_iter(ulong param_1)
 
 {
@@ -2420,7 +2457,6 @@ long ntf_packer_get_iter(ulong param_1)
 
 
 // ==== 00108234  ntf_packer_reset_reconstructor  size=28
-
 
 void ntf_packer_reset_reconstructor(undefined8 *param_1)
 
@@ -2447,7 +2483,6 @@ void ntf_packer_reset_reconstructor(undefined8 *param_1)
 
 
 // ==== 00108250  ntf_packer_next  size=384
-
 
 ushort * ntf_packer_next(byte *param_1,long param_2,ushort *param_3)
 
@@ -2658,18 +2693,17 @@ ushort * ntf_packer_next(byte *param_1,long param_2,ushort *param_3)
 
 // ==== 001083d0  ntf_packer_put  size=232
 
-
 int ntf_packer_put(byte *param_1,long param_2,ushort param_3,void *param_4,uint param_5,
-                  undefined1 *param_6)
+                  byte *param_6)
 
 {
   uint uVar1;
   byte bVar2;
   byte bVar3;
   int iVar4;
-  int iVar5;
+  undefined8 uVar5;
   
-  iVar5 = -1;
+  iVar4 = -1;
   if (((param_1 != (byte *)0x0) && (param_2 != 0)) && (param_4 != (void *)0x0)) {
     bVar2 = param_1[1];
     bVar3 = *param_1;
@@ -2680,33 +2714,33 @@ int ntf_packer_put(byte *param_1,long param_2,ushort param_3,void *param_4,uint 
              param_3 & 0x1f | (ushort)((param_5 & 0x7f) << 5) | 0x8000;
         memcpy((ushort *)(param_2 + (ulong)bVar3) + 1,param_4,(ulong)param_5 & 0xff);
         *param_1 = ((byte)param_5 & 0x7f) + *param_1 + 2;
-        iVar5 = 0;
+        iVar4 = 0;
       }
-      else if (param_6 == (undefined1 *)0x0) {
-        iVar5 = -3;
+      else if (param_6 == (byte *)0x0) {
+        iVar4 = -3;
       }
       else {
-        *param_6 = (char)param_3;
-        *(undefined2 *)(param_6 + 1) = 0;
+        *param_6 = (byte)param_3;
+        param_6[1] = 0;
+        param_6[2] = 0;
         param_6[3] = (byte)param_5;
         memcpy(param_6 + 4,param_4,(ulong)param_5 & 0xff);
-        iVar4 = ntf_packer_fill_from_backlog(param_1,param_2,param_6);
-        iVar5 = -5;
-        if (iVar4 != 0) {
-          iVar5 = iVar4;
+        uVar5 = ntf_packer_fill_from_backlog(param_1,param_2,param_6);
+        iVar4 = -5;
+        if ((int)uVar5 != 0) {
+          iVar4 = (int)uVar5;
         }
       }
     }
     else {
-      iVar5 = -2;
+      iVar4 = -2;
     }
   }
-  return iVar5;
+  return iVar4;
 }
 
 
 // ==== 001084b8  ntf_packer_fill_from_backlog  size=272
-
 
 undefined8 ntf_packer_fill_from_backlog(byte *param_1,long param_2,byte *param_3)
 
@@ -2771,7 +2805,6 @@ undefined8 ntf_packer_fill_from_backlog(byte *param_1,long param_2,byte *param_3
 
 // ==== 001085c8  ntf_packer_is_backlog_empty  size=32
 
-
 bool ntf_packer_is_backlog_empty(long param_1)
 
 {
@@ -2784,7 +2817,6 @@ bool ntf_packer_is_backlog_empty(long param_1)
 
 // ==== 001085e8  ntf_packer_reset_backlog  size=8
 
-
 void ntf_packer_reset_backlog(long param_1)
 
 {
@@ -2794,7 +2826,6 @@ void ntf_packer_reset_backlog(long param_1)
 
 
 // ==== 001085f0  ntf_packer_empty_backlog  size=12
-
 
 void ntf_packer_empty_backlog(long param_1)
 
@@ -2807,7 +2838,6 @@ void ntf_packer_empty_backlog(long param_1)
 
 // ==== 001085fc  ntf_packer_get_len  size=4
 
-
 void ntf_packer_get_len(void)
 
 {
@@ -2816,7 +2846,6 @@ void ntf_packer_get_len(void)
 
 
 // ==== 00108600  circular_queue_push  size=96
-
 
 uint * circular_queue_push(uint *param_1,void *param_2)
 
@@ -2847,7 +2876,6 @@ uint * circular_queue_push(uint *param_1,void *param_2)
 
 
 // ==== 00108660  circular_queue_push_multiple_at_index  size=192
-
 
 uint circular_queue_push_multiple_at_index(int *param_1,void *param_2,uint param_3,uint param_4)
 
@@ -2905,7 +2933,6 @@ uint circular_queue_push_multiple_at_index(int *param_1,void *param_2,uint param
 
 // ==== 00108720  circular_queue_push_multiple  size=188
 
-
 uint circular_queue_push_multiple(int *param_1,void *param_2,uint param_3)
 
 {
@@ -2962,7 +2989,6 @@ uint circular_queue_push_multiple(int *param_1,void *param_2,uint param_3)
 
 // ==== 001087dc  circular_queue_pop  size=136
 
-
 uint * circular_queue_pop(uint *param_1,void *param_2)
 
 {
@@ -2995,7 +3021,6 @@ uint * circular_queue_pop(uint *param_1,void *param_2)
 
 // ==== 00108864  circular_queue_peek  size=80
 
-
 undefined8 circular_queue_peek(uint *param_1,void *param_2)
 
 {
@@ -3015,7 +3040,6 @@ undefined8 circular_queue_peek(uint *param_1,void *param_2)
 
 
 // ==== 001088b4  circular_queue_pop_multiple  size=232
-
 
 uint circular_queue_pop_multiple(int *param_1,void *param_2,uint param_3)
 
@@ -3081,7 +3105,6 @@ uint circular_queue_pop_multiple(int *param_1,void *param_2,uint param_3)
 
 // ==== 0010899c  circular_queue_peek_multiple  size=184
 
-
 uint circular_queue_peek_multiple(int *param_1,void *param_2,uint param_3)
 
 {
@@ -3134,7 +3157,6 @@ uint circular_queue_peek_multiple(int *param_1,void *param_2,uint param_3)
 
 // ==== 00108a54  circular_queue_get_length  size=12
 
-
 ulong circular_queue_get_length(ulong param_1)
 
 {
@@ -3147,7 +3169,6 @@ ulong circular_queue_get_length(ulong param_1)
 
 // ==== 00108a60  circular_queue_clear  size=12
 
-
 void circular_queue_clear(long param_1)
 
 {
@@ -3159,7 +3180,6 @@ void circular_queue_clear(long param_1)
 
 
 // ==== 00108a6c  atomic_queue_init  size=20
-
 
 void atomic_queue_init(undefined8 *param_1,undefined8 *param_2)
 
@@ -3177,7 +3197,6 @@ void atomic_queue_init(undefined8 *param_1,undefined8 *param_2)
 
 
 // ==== 00108a80  atomic_queue_push  size=128
-
 
 bool atomic_queue_push(undefined8 *param_1,long param_2)
 
@@ -3208,7 +3227,6 @@ bool atomic_queue_push(undefined8 *param_1,long param_2)
 
 
 // ==== 00108b00  atomic_queue_pop  size=124
-
 
 undefined8 atomic_queue_pop(undefined8 *param_1)
 
@@ -3245,7 +3263,6 @@ undefined8 atomic_queue_pop(undefined8 *param_1)
 
 // ==== 00108b7c  atomic_queue_clear  size=32
 
-
 void atomic_queue_clear(undefined8 *param_1)
 
 {
@@ -3260,7 +3277,6 @@ void atomic_queue_clear(undefined8 *param_1)
 
 // ==== 00108b9c  atomic_queue_length  size=8
 
-
 undefined4 atomic_queue_length(long param_1)
 
 {
@@ -3269,7 +3285,6 @@ undefined4 atomic_queue_length(long param_1)
 
 
 // ==== 00108ba4  atomic_queue_deinit  size=16
-
 
 void atomic_queue_deinit(undefined8 *param_1)
 
@@ -3284,18 +3299,18 @@ void atomic_queue_deinit(undefined8 *param_1)
 
 // ==== 00108bb4  ssm_init  size=140
 
-
-void ssm_init(undefined1 *param_1,code *param_2,undefined8 param_3)
+void ssm_init(undefined1 *param_1,undefined *param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
   
   if (param_1 != (undefined1 *)0x0) {
     *(undefined8 *)(param_1 + 8) = param_3;
-    *(code **)(param_1 + 0x10) = param_2;
+    *(undefined **)(param_1 + 0x10) = param_2;
     *param_1 = 1;
     *(undefined8 *)(param_1 + 0x18) = 0;
-    (*param_2)(param_1,1,0);
+    (*(code *)param_2)(param_1,1,0);
     lVar1 = *(long *)(param_1 + 0x18);
     if (lVar1 != 0) {
       (**(code **)(param_1 + 0x10))(param_1,2,0);
@@ -3308,14 +3323,14 @@ void ssm_init(undefined1 *param_1,code *param_2,undefined8 param_3)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-             ,10,"instance");
+             ,10,"instance",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00108c40  ssm_process_event  size=156
 
-
-void ssm_process_event(char *param_1)
+void ssm_process_event(char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                      undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
@@ -3324,7 +3339,7 @@ void ssm_process_event(char *param_1)
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-               ,0x14,"instance");
+               ,0x14,"instance",param_4,param_5,param_6,param_7,param_8);
   }
   if (*param_1 != '\0') {
     param_1[0x18] = '\0';
@@ -3355,12 +3370,11 @@ void ssm_process_event(char *param_1)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-             ,0x15,"instance->initialized");
+             ,0x15,"instance->initialized",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00108cdc  ssm_transition  size=32
-
 
 void ssm_transition(long param_1,long param_2)
 
@@ -3388,7 +3402,6 @@ void ssm_transition(long param_1,long param_2)
 
 // ==== 00108cfc  ssm_in_state  size=16
 
-
 bool ssm_in_state(long param_1,long param_2)
 
 {
@@ -3397,7 +3410,6 @@ bool ssm_in_state(long param_1,long param_2)
 
 
 // ==== 00108d0c  ssm_get_state  size=8
-
 
 undefined8 ssm_get_state(long param_1)
 
@@ -3408,8 +3420,8 @@ undefined8 ssm_get_state(long param_1)
 
 // ==== 00108d14  ssm_set_child  size=212
 
-
-void ssm_set_child(undefined1 *param_1,undefined1 *param_2,code *param_3)
+void ssm_set_child(undefined1 *param_1,undefined1 *param_2,undefined *param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
@@ -3418,16 +3430,16 @@ void ssm_set_child(undefined1 *param_1,undefined1 *param_2,code *param_3)
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-               ,0x36,"child");
+               ,0x36,"child",param_4,param_5,param_6,param_7,param_8);
   }
   if (param_1 != (undefined1 *)0x0) {
     if (param_1 != param_2) {
       *(undefined1 **)(param_1 + 0x20) = param_2;
       *(undefined8 *)(param_2 + 8) = *(undefined8 *)(param_1 + 8);
-      *(code **)(param_2 + 0x10) = param_3;
+      *(undefined **)(param_2 + 0x10) = param_3;
       *param_2 = 1;
       *(undefined8 *)(param_2 + 0x18) = 0;
-      (*param_3)(param_2,1,0);
+      (*(code *)param_3)(param_2,1,0);
       lVar1 = *(long *)(param_2 + 0x18);
       if (lVar1 != 0) {
         (**(code **)(param_2 + 0x10))(param_2,2,0);
@@ -3440,42 +3452,41 @@ void ssm_set_child(undefined1 *param_1,undefined1 *param_2,code *param_3)
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-               ,0x38,"instance != child");
+               ,0x38,"instance != child",param_4,param_5,param_6,param_7,param_8);
   }
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/simple_state_machine/simple_state_machine.c"
-             ,0x37,"instance");
+             ,0x37,"instance",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00108de8  syncboss_powerstate_init  size=176
 
-
-undefined8 syncboss_powerstate_init(long *param_1,long param_2)
+int syncboss_powerstate_init(undefined8 *param_1,uint *param_2)
 
 {
-  long lVar1;
-  undefined8 uVar2;
+  int iVar1;
+  int *piVar2;
   
-  if (param_1 == (long *)0x0) {
+  if (param_1 == (undefined8 *)0x0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate.c"
               ,0xf,
               "int syncboss_powerstate_init(syncboss_powerstate_handle_t *, syncboss_powerstate_event_t *)"
               ,"handle");
   }
-  if (param_2 != 0) {
-    lVar1 = syncboss_impl_powerstate_init();
-    *param_1 = lVar1;
-    if (lVar1 != 0) {
-      uVar2 = syncboss_powerstate_wait(lVar1,param_2);
-      return uVar2;
+  if (param_2 != (uint *)0x0) {
+    piVar2 = syncboss_impl_powerstate_init();
+    *param_1 = piVar2;
+    if (piVar2 != (int *)0x0) {
+      iVar1 = syncboss_powerstate_wait(piVar2,param_2);
+      return iVar1;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_powerstate.c",0x14,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_powerstate.c",0x14,
                "Failed to init powerstate session");
-    return 0xffffffea;
+    return -0x16;
   }
                     /* WARNING: Subroutine does not return */
   __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate.c"
@@ -3487,46 +3498,37 @@ undefined8 syncboss_powerstate_init(long *param_1,long param_2)
 
 // ==== 00108e98  syncboss_powerstate_wait  size=248
 
-
-int syncboss_powerstate_wait(undefined8 param_1,uint *param_2)
+int syncboss_powerstate_wait(int *param_1,uint *param_2)
 
 {
-  uint uVar1;
-  int iVar2;
-  undefined *puVar3;
+  int iVar1;
   
-  if (param_2 != (uint *)0x0) {
-    iVar2 = syncboss_impl_powerstate_wait();
-    if (iVar2 == 0) {
-      uVar1 = *param_2;
-      if ((uVar1 < 0x1b) && ((0x7ff000fU >> (ulong)(uVar1 & 0x1f) & 1) != 0)) {
-        puVar3 = (&PTR_s_SYSTEM_UP_00145898)[(int)uVar1];
-      }
-      else {
-        puVar3 = &DAT_001461e8;
-        snprintf(&DAT_001461e8,0x7b,"unknown (%d)");
-      }
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_powerstate.c",0x32,
-                 "Reporting powerstate event: %s",puVar3);
-    }
-    else {
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_powerstate.c",0x34,
-                 "syncboss_powerstate_wait failed with error %i",iVar2);
-    }
-    return iVar2;
-  }
+  if (param_2 == (uint *)0x0) {
                     /* WARNING: Subroutine does not return */
-  __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate.c"
-            ,0x2e,
-            "int syncboss_powerstate_wait(syncboss_powerstate_handle_t, syncboss_powerstate_event_t *)"
-            ,"new_event");
+    __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/powerstate/syncboss_hal_powerstate.c"
+              ,0x2e,
+              "int syncboss_powerstate_wait(syncboss_powerstate_handle_t, syncboss_powerstate_event_t *)"
+              ,"new_event");
+  }
+  iVar1 = syncboss_impl_powerstate_wait(param_1,param_2);
+  if (iVar1 == 0) {
+    if ((0x1a < *param_2) || ((0x7ff000fU >> (ulong)(*param_2 & 0x1f) & 1) == 0)) {
+      snprintf(&DAT_001461e8,0x7b,"unknown (%d)");
+    }
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_powerstate.c",0x32,
+               "Reporting powerstate event: %s");
+  }
+  else {
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_powerstate.c",0x34,
+               "syncboss_powerstate_wait failed with error %i");
+  }
+  return iVar1;
 }
 
 
 // ==== 00108f90  syncboss_powerstate_evt_to_str  size=88
-
 
 undefined * syncboss_powerstate_evt_to_str(uint param_1)
 
@@ -3541,46 +3543,43 @@ undefined * syncboss_powerstate_evt_to_str(uint param_1)
 
 // ==== 00108ff0  syncboss_internal_get_raw_prox  size=92
 
-
-undefined4 syncboss_internal_get_raw_prox(long param_1,undefined8 param_2)
+undefined4 syncboss_internal_get_raw_prox(long *param_1,undefined8 param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   local_14[0] = 2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_get_data(param_1,0xce,local_14,0,0,param_2);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_get_data(param_1,0xce,local_14,(void *)0x0,0,param_2);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 0010904c  syncboss_prox_get_state  size=92
 
-
-undefined4 syncboss_prox_get_state(long param_1,undefined8 param_2)
+undefined4 syncboss_prox_get_state(long *param_1,undefined8 param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   local_14[0] = 1;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_get_data(param_1,0xcf,local_14,0,0,param_2);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_get_data(param_1,0xcf,local_14,(void *)0x0,0,param_2);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 001090a8  process_prox_state  size=44
 
-
 void process_prox_state(void)
 
 {
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"syncboss_hal_powerstate.c",0x60,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_powerstate.c",0x60,
              "Unexpected prox message from driver.  Are you using an old syncboss driver?");
   return;
 }
@@ -3588,21 +3587,19 @@ void process_prox_state(void)
 
 // ==== 001090d4  syncboss_wait_for_ready  size=432
 
-
-int syncboss_wait_for_ready(long param_1,int param_2)
+int syncboss_wait_for_ready(long *param_1,int param_2)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  long lVar4;
-  long lVar5;
-  undefined8 uVar6;
-  undefined8 uVar7;
-  undefined8 uVar8;
+  ulong uVar4;
+  ulong uVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
   char *pcVar9;
-  ulong uVar10;
-  undefined1 local_e4 [4];
+  byte local_e4 [4];
   undefined8 local_e0;
   undefined8 uStack_d8;
   undefined8 uStack_d0;
@@ -3622,9 +3619,8 @@ int syncboss_wait_for_ready(long param_1,int param_2)
   
   lVar1 = tpidr_el0;
   local_68 = *(long *)(lVar1 + 0x28);
-  lVar4 = osal_get_time_ms();
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar3 = 1;
+  uVar4 = osal_get_time_ms();
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   do {
     uStack_7f = 0;
     uStack_80 = 0;
@@ -3643,10 +3639,9 @@ int syncboss_wait_for_ready(long param_1,int param_2)
     uStack_d0 = 0;
     local_e4[0] = 0x69;
     syncboss_temporary_thread_logging_policy_change(0);
-    iVar2 = syncboss_get_data_with_timeout(param_1,0x40,local_e4,0,0,&local_e0,100);
+    iVar2 = syncboss_get_data_with_timeout(param_1,0x40,local_e4,(void *)0x0,0,&local_e0,100);
     syncboss_temporary_thread_logging_policy_change(1);
-    lVar5 = osal_get_time_ms();
-    uVar10 = lVar5 - lVar4;
+    uVar5 = osal_get_time_ms();
     if (iVar2 == 0) {
       pcVar9 = "Got firmware version. Syncboss is ready. Try=%u elapsed_ms=%lu";
       uVar7 = 2;
@@ -3654,16 +3649,16 @@ int syncboss_wait_for_ready(long param_1,int param_2)
       uVar6 = 0;
 LAB_0010923c:
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,uVar6,uVar7,"syncboss_hal_impl_internal.c",uVar8,pcVar9,iVar3,
-                 uVar10);
-      iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-      if (*(long *)(lVar1 + 0x28) == local_68) {
-        return iVar2;
-      }
+                ("SyncBossHAL",(undefined *)0x0,uVar6,uVar7,"syncboss_hal_impl_internal.c",uVar8,
+                 pcVar9);
+      iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+      if (*(long *)(lVar1 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
-      __stack_chk_fail(iVar3);
+        __stack_chk_fail(iVar3);
+      }
+      return iVar2;
     }
-    if ((ulong)(long)param_2 < uVar10) {
+    if ((ulong)(long)param_2 < uVar5 - uVar4) {
       pcVar9 = 
       "Timed out waiting for FW (no response to version query). Try=%u elapsed_ms=%lu status=%i";
       uVar6 = 1;
@@ -3673,47 +3668,44 @@ LAB_0010923c:
     }
     if (iVar2 != -0x6e) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"syncboss_hal_impl_internal.c",0x42,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_internal.c",0x42,
                  "Failed to get firmware version. Going to keep trying. Try=%u elapsed_ms=%lu status=%i"
-                 ,iVar3,uVar10,iVar2);
+                );
     }
-    iVar3 = iVar3 + 1;
   } while( true );
 }
 
 
 // ==== 00109284  syncboss_reset_with_timeout  size=200
 
-
-ulong syncboss_reset_with_timeout(undefined8 *param_1,undefined4 param_2)
+int syncboss_reset_with_timeout(long *param_1,int param_2)
 
 {
-  uint uVar1;
-  ulong uVar2;
+  int iVar1;
   
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  syncboss_log_fmt_str("SyncBossHAL",0,0,2,"syncboss_hal_impl_internal.c",0x4e,"Resetting SyncBoss")
-  ;
-  uVar1 = syncboss_impl_reset(*param_1);
-  if (uVar1 != 0) {
+  syncboss_log_fmt_str
+            ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_internal.c",0x4e,
+             "Resetting SyncBoss");
+  iVar1 = syncboss_impl_reset(*param_1);
+  if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_internal.c",0x52,
-               "Failed to reset SyncBoss: error %i",(ulong)uVar1);
-    syncboss_cancel_all_response_waiters(param_1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_internal.c",0x52,
+               "Failed to reset SyncBoss: error %i");
+    syncboss_cancel_all_response_waiters((long)param_1);
     osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
-    return (ulong)uVar1;
+    return iVar1;
   }
-  syncboss_cancel_all_response_waiters(param_1);
+  syncboss_cancel_all_response_waiters((long)param_1);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
-  uVar2 = syncboss_wait_for_ready(param_1,param_2);
-  return uVar2;
+  iVar1 = syncboss_wait_for_ready(param_1,param_2);
+  return iVar1;
 }
 
 
 // ==== 0010934c  syncboss_get_current_app  size=204
 
-
-int syncboss_get_current_app(long param_1,undefined4 *param_2)
+int syncboss_get_current_app(long *param_1,undefined4 *param_2)
 
 {
   long lVar1;
@@ -3721,7 +3713,7 @@ int syncboss_get_current_app(long param_1,undefined4 *param_2)
   uint uVar3;
   ulong uVar4;
   undefined4 uVar5;
-  undefined1 local_b4 [4];
+  byte local_b4 [4];
   undefined8 local_b0;
   undefined8 uStack_a8;
   undefined8 uStack_a0;
@@ -3757,9 +3749,9 @@ int syncboss_get_current_app(long param_1,undefined4 *param_2)
   uStack_98 = 0;
   uStack_a0 = 0;
   local_b4[0] = 0x69;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar2 = syncboss_get_data_with_timeout(param_1,0x40,local_b4,0,0,&local_b0,100);
-  uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar2 = syncboss_get_data_with_timeout(param_1,0x40,local_b4,(void *)0x0,0,&local_b0,100);
+  uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   uVar4 = (ulong)uVar3;
   uVar5 = 0;
   if (iVar2 == 0) {
@@ -3780,25 +3772,22 @@ int syncboss_get_current_app(long param_1,undefined4 *param_2)
 
 // ==== 00109418  syncboss_hostif_loopback  size=124
 
-
 undefined4
 syncboss_hostif_loopback
-          (long param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,undefined8 param_5,
-          undefined4 param_6)
+          (long *param_1,void *param_2,byte param_3,undefined8 param_4,byte *param_5,uint param_6)
 
 {
   undefined4 uVar1;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   uVar1 = syncboss_send_cmd_and_wait_for_response_with_timeout
                     (param_1,5,param_2,param_3,5,param_4,param_5,param_6);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return uVar1;
 }
 
 
 // ==== 00109494  syncboss_cancel_all_response_waiters  size=104
-
 
 undefined8 syncboss_cancel_all_response_waiters(long param_1)
 
@@ -3814,7 +3803,7 @@ undefined8 syncboss_cancel_all_response_waiters(long param_1)
     if ((char)plVar3[-2] != '\0') {
       lVar1 = *plVar3;
       *(undefined4 *)(lVar1 + 0x14) = 0xffffff83;
-      osal_event_signal(*(undefined8 *)(lVar1 + 0x18));
+      osal_event_signal(*(pthread_cond_t **)(lVar1 + 0x18));
     }
     lVar2 = lVar2 + -1;
     plVar3 = plVar3 + 3;
@@ -3826,35 +3815,37 @@ undefined8 syncboss_cancel_all_response_waiters(long param_1)
 
 // ==== 001094fc  syncboss_send_cmd_and_wait_for_response_with_timeout  size=28
 
-
-void syncboss_send_cmd_and_wait_for_response_with_timeout(void)
+void syncboss_send_cmd_and_wait_for_response_with_timeout
+               (long *param_1,undefined1 param_2,void *param_3,byte param_4,byte param_5,
+               undefined8 param_6,byte *param_7,uint param_8)
 
 {
-  syncboss_send_cmd_and_wait_for_response_with_timeout_internal();
+  syncboss_send_cmd_and_wait_for_response_with_timeout_internal
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,0);
   return;
 }
 
 
 // ==== 00109518  syncboss_send_cmd_and_wait_for_response_with_timeout_internal  size=664
 
-
 void syncboss_send_cmd_and_wait_for_response_with_timeout_internal
-               (undefined8 *param_1,undefined4 param_2,void *param_3,byte param_4,byte param_5,
-               undefined8 param_6,byte *param_7,undefined4 param_8,byte param_9)
+               (long *param_1,undefined1 param_2,void *param_3,byte param_4,byte param_5,
+               undefined8 param_6,byte *param_7,uint param_8,byte param_9)
 
 {
-  uint uVar1;
-  long lVar2;
-  char cVar3;
-  uint uVar4;
-  ulong uVar5;
-  undefined8 uVar6;
+  long lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  int iVar4;
+  int iVar5;
+  pthread_cond_t *ppVar6;
   long lVar7;
-  char *pcVar8;
+  ulong uVar8;
+  long *plVar9;
   undefined8 local_198;
   ulong local_190;
   undefined8 local_188;
-  undefined8 local_180;
+  pthread_cond_t *local_180;
   char local_174 [4];
   undefined8 local_170;
   undefined8 uStack_168;
@@ -3890,8 +3881,8 @@ void syncboss_send_cmd_and_wait_for_response_with_timeout_internal
   undefined8 uStack_78;
   undefined2 local_70;
   
-  lVar2 = tpidr_el0;
-  lVar7 = *(long *)(lVar2 + 0x28);
+  lVar1 = tpidr_el0;
+  lVar7 = *(long *)(lVar1 + 0x28);
   local_70 = 0;
   uStack_88 = 0;
   local_90 = 0;
@@ -3926,103 +3917,80 @@ void syncboss_send_cmd_and_wait_for_response_with_timeout_internal
   uStack_158 = 0;
   uStack_160 = 0;
   local_174[0] = '\0';
-  uVar5 = syncboss_impl_get_next_seq_id(*param_1,local_174);
-  if ((int)uVar5 == 0) {
-    uVar5 = 0;
-    pcVar8 = (char *)(param_1 + 0x609);
+  iVar4 = syncboss_impl_get_next_seq_id(*param_1,local_174);
+  if (iVar4 == 0) {
+    uVar8 = 0;
+    plVar9 = param_1 + 0x609;
     do {
-      if (*pcVar8 == local_174[0]) {
+      if ((char)*plVar9 == local_174[0]) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"syncboss_interface.c",0xaa,
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_interface.c",0xaa,
                    "Async waiter for seq %d already exists");
         break;
       }
-      uVar5 = uVar5 + 1;
-      pcVar8 = pcVar8 + 0x18;
-    } while (uVar5 < 0x20);
-    uVar6 = local_170;
-    local_170._3_5_ = SUB85(uVar6,3);
-    local_170._0_3_ = CONCAT12(param_4,CONCAT11(local_174[0],(char)param_2));
+      uVar8 = uVar8 + 1;
+      plVar9 = plVar9 + 3;
+    } while (uVar8 < 0x20);
+    uVar3 = local_170;
+    local_170._3_5_ = SUB85(uVar3,3);
+    local_170._0_3_ = CONCAT12(param_4,CONCAT11(local_174[0],param_2));
     memcpy((void *)((ulong)&local_170 | 3),param_3,(ulong)param_4);
-    uVar6 = osal_event_create();
-    cVar3 = local_174[0];
+    ppVar6 = osal_event_create();
+    cVar2 = local_174[0];
     local_190 = (ulong)*param_7;
     local_188 = (ulong)param_5;
     local_198 = param_6;
-    local_180 = uVar6;
+    local_180 = ppVar6;
     osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
-    uVar5 = 0;
-    pcVar8 = (char *)(param_1 + 0x609);
+    uVar8 = 0;
+    plVar9 = param_1 + 0x609;
     do {
-      if (*pcVar8 == '\0') {
-        *pcVar8 = cVar3;
-        *(code **)(pcVar8 + 8) = basic_notifier_callback;
-        *(undefined8 **)(pcVar8 + 0x10) = &local_198;
+      if ((char)*plVar9 == '\0') {
+        *(char *)plVar9 = cVar2;
+        plVar9[1] = (long)basic_notifier_callback;
+        plVar9[2] = (long)&local_198;
         osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
-        uVar4 = syncboss_impl_stage_data_packet(*param_1,&local_170);
-        if (uVar4 == 0) {
+        iVar5 = syncboss_impl_stage_data_packet((int *)*param_1,&local_170);
+        if (iVar5 == 0) {
           if ((param_9 & 1) == 0) {
             osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
           }
-          uVar4 = osal_event_wait_for(uVar6,param_8);
-          if (uVar4 != 0) {
+          iVar5 = osal_event_wait_for(ppVar6,(ulong)param_8);
+          if (iVar5 != 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_interface.c",0xdb,
-                       "Failed to wait for response with status %i (type: %i, seq: %i)\n",uVar4,
-                       param_2,local_174[0]);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0xdb,
+                       "Failed to wait for response with status %i (type: %i, seq: %i)\n");
           }
           if ((param_9 & 1) == 0) {
             osal_mutex_lock((pthread_mutex_t *)param_1[1]);
           }
         }
         osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
-        pcVar8[8] = '\0';
-        pcVar8[9] = '\0';
-        pcVar8[10] = '\0';
-        pcVar8[0xb] = '\0';
-        pcVar8[0xc] = '\0';
-        pcVar8[0xd] = '\0';
-        pcVar8[0xe] = '\0';
-        pcVar8[0xf] = '\0';
-        pcVar8[0x10] = '\0';
-        pcVar8[0x11] = '\0';
-        pcVar8[0x12] = '\0';
-        pcVar8[0x13] = '\0';
-        pcVar8[0x14] = '\0';
-        pcVar8[0x15] = '\0';
-        pcVar8[0x16] = '\0';
-        pcVar8[0x17] = '\0';
-        pcVar8[0] = '\0';
-        pcVar8[1] = '\0';
-        pcVar8[2] = '\0';
-        pcVar8[3] = '\0';
-        pcVar8[4] = '\0';
-        pcVar8[5] = '\0';
-        pcVar8[6] = '\0';
-        pcVar8[7] = '\0';
+        plVar9[1] = 0;
+        plVar9[2] = 0;
+        *plVar9 = 0;
         osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
         goto LAB_00109760;
       }
-      uVar5 = uVar5 + 1;
-      pcVar8 = pcVar8 + 0x18;
-    } while (uVar5 < 0x20);
+      uVar8 = uVar8 + 1;
+      plVar9 = plVar9 + 3;
+    } while (uVar8 < 0x20);
     osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_interface.c",0xc1,"No async waiters available for call"
-              );
-    uVar4 = 0xffffff97;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0xc1,
+               "No async waiters available for call");
+    iVar5 = -0x69;
 LAB_00109760:
-    osal_event_destroy(uVar6);
+    osal_event_destroy(ppVar6);
     *param_7 = (byte)local_190;
-    uVar1 = local_188._4_4_;
-    if (uVar4 != 0) {
-      uVar1 = uVar4;
+    iVar4 = local_188._4_4_;
+    if (iVar5 != 0) {
+      iVar4 = iVar5;
     }
-    uVar5 = (ulong)uVar1;
   }
-  if (*(long *)(lVar2 + 0x28) != lVar7) {
+  if (*(long *)(lVar1 + 0x28) != lVar7) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(uVar5);
+    __stack_chk_fail(iVar4);
   }
   return;
 }
@@ -4030,32 +3998,35 @@ LAB_00109760:
 
 // ==== 001097b0  syncboss_send_cmd_and_wait_for_response  size=32
 
-
-void syncboss_send_cmd_and_wait_for_response(void)
+void syncboss_send_cmd_and_wait_for_response
+               (long *param_1,undefined1 param_2,void *param_3,byte param_4,byte param_5,
+               undefined8 param_6,byte *param_7)
 
 {
-  syncboss_send_cmd_and_wait_for_response_with_timeout_internal();
+  syncboss_send_cmd_and_wait_for_response_with_timeout_internal
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,300,0);
   return;
 }
 
 
 // ==== 001097d0  syncboss_send_cmd_and_wait_for_response_hold_lock  size=36
 
-
-void syncboss_send_cmd_and_wait_for_response_hold_lock(void)
+void syncboss_send_cmd_and_wait_for_response_hold_lock
+               (long *param_1,undefined1 param_2,void *param_3,byte param_4,byte param_5,
+               undefined8 param_6,byte *param_7)
 
 {
-  syncboss_send_cmd_and_wait_for_response_with_timeout_internal();
+  syncboss_send_cmd_and_wait_for_response_with_timeout_internal
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,300,1);
   return;
 }
 
 
 // ==== 001097f4  syncboss_get_data_with_timeout  size=180
 
-
 void syncboss_get_data_with_timeout
-               (undefined8 param_1,undefined4 param_2,undefined8 param_3,void *param_4,ulong param_5
-               ,undefined8 param_6,undefined4 param_7)
+               (long *param_1,byte param_2,byte *param_3,void *param_4,byte param_5,
+               undefined8 param_6,uint param_7)
 
 {
   long lVar1;
@@ -4067,12 +4038,12 @@ void syncboss_get_data_with_timeout
   local_70[1] = 0;
   local_70[3] = 0;
   local_70[2] = 0;
-  local_70[0] = (ulong)(byte)param_2;
-  if ((param_5 & 0xff) != 0) {
-    memcpy((void *)((ulong)local_70 | 1),param_4,param_5 & 0xff);
+  local_70[0] = (ulong)param_2;
+  if (param_5 != 0) {
+    memcpy((void *)((ulong)local_70 | 1),param_4,(ulong)param_5);
   }
   syncboss_send_cmd_and_wait_for_response_with_timeout_internal
-            (param_1,2,local_70,(int)param_5 + 1,param_2,param_6,param_3,param_7,0);
+            (param_1,2,local_70,param_5 + 1,param_2,param_6,param_3,param_7,0);
   if (*(long *)(lVar1 + 0x28) == local_48) {
     return;
   }
@@ -4083,9 +4054,8 @@ void syncboss_get_data_with_timeout
 
 // ==== 001098a8  syncboss_get_data  size=176
 
-
-void syncboss_get_data(undefined8 param_1,undefined4 param_2,undefined8 param_3,void *param_4,
-                      ulong param_5,undefined8 param_6)
+void syncboss_get_data(long *param_1,byte param_2,byte *param_3,void *param_4,byte param_5,
+                      undefined8 param_6)
 
 {
   long lVar1;
@@ -4097,12 +4067,12 @@ void syncboss_get_data(undefined8 param_1,undefined4 param_2,undefined8 param_3,
   local_70[1] = 0;
   local_70[3] = 0;
   local_70[2] = 0;
-  local_70[0] = (ulong)(byte)param_2;
-  if ((param_5 & 0xff) != 0) {
-    memcpy((void *)((ulong)local_70 | 1),param_4,param_5 & 0xff);
+  local_70[0] = (ulong)param_2;
+  if (param_5 != 0) {
+    memcpy((void *)((ulong)local_70 | 1),param_4,(ulong)param_5);
   }
   syncboss_send_cmd_and_wait_for_response_with_timeout_internal
-            (param_1,2,local_70,(int)param_5 + 1,param_2,param_6,param_3,300,0);
+            (param_1,2,local_70,param_5 + 1,param_2,param_6,param_3,300,0);
   if (*(long *)(lVar1 + 0x28) == local_48) {
     return;
   }
@@ -4113,10 +4083,8 @@ void syncboss_get_data(undefined8 param_1,undefined4 param_2,undefined8 param_3,
 
 // ==== 00109958  syncboss_set_data_with_timeout  size=448
 
-
 int syncboss_set_data_with_timeout
-              (undefined8 *param_1,byte param_2,void *param_3,int param_4,ulong param_5,
-              undefined4 param_6)
+              (long *param_1,byte param_2,void *param_3,int param_4,ulong param_5,uint param_6)
 
 {
   long lVar1;
@@ -4124,10 +4092,9 @@ int syncboss_set_data_with_timeout
   int iVar3;
   int iVar4;
   size_t __n;
-  undefined1 *__s;
-  undefined1 local_180 [16];
+  byte *__s;
   undefined8 local_170;
-  undefined1 local_168 [4];
+  byte local_168 [4];
   int local_164;
   ulong local_160 [29];
   undefined7 uStack_78;
@@ -4184,23 +4151,22 @@ int syncboss_set_data_with_timeout
     lVar2 = -(__n + 0x12 & 0xfffffffffffffff0);
     __s = local_168 + lVar2 + -8;
     memset(__s,0,__n + 3);
-    local_168[lVar2 + -6] = (char)iVar4;
+    local_168[lVar2 + -6] = (byte)iVar4;
     *__s = 3;
     memcpy(local_168 + lVar2 + -5,local_160,__n);
-    iVar4 = syncboss_impl_stage_data_packet(*param_1,__s);
+    iVar4 = syncboss_impl_stage_data_packet((int *)*param_1,__s);
     if (iVar4 != 0) {
-      *(int *)(local_180 + lVar2) = iVar4;
+      *(int *)(&stack0xfffffffffffffe80 + lVar2) = iVar4;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x18b,
-                 "Failed to send command %i to nRF: error %i",3);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x18b,
+                 "Failed to send command %i to nRF: error %i");
     }
   }
   else {
     local_164 = 0;
     local_168[0] = 4;
-    local_180[0] = 0;
     iVar3 = syncboss_send_cmd_and_wait_for_response_with_timeout_internal
-                      (param_1,3,local_160,iVar4,0x7d,&local_164,local_168,param_6);
+                      (param_1,3,local_160,(byte)iVar4,0x7d,&local_164,local_168,param_6,0);
     iVar4 = local_164;
     if (iVar3 != 0) {
       iVar4 = iVar3;
@@ -4216,17 +4182,17 @@ int syncboss_set_data_with_timeout
 
 // ==== 00109b18  syncboss_set_data  size=12
 
-
-void syncboss_set_data(void)
+int syncboss_set_data(long *param_1,byte param_2,void *param_3,int param_4,uint param_5)
 
 {
-  syncboss_set_data_with_timeout();
-  return;
+  int iVar1;
+  
+  iVar1 = syncboss_set_data_with_timeout(param_1,param_2,param_3,param_4,(ulong)(param_5 & 1),300);
+  return iVar1;
 }
 
 
 // ==== 00109b24  syncboss_init_stream_state  size=176
-
 
 void syncboss_init_stream_state(long param_1)
 
@@ -4273,7 +4239,6 @@ void syncboss_init_stream_state(long param_1)
 
 
 // ==== 00109bd4  syncboss_start_streaming  size=348
-
 
 int syncboss_start_streaming(void *param_1)
 
@@ -4329,8 +4294,8 @@ int syncboss_start_streaming(void *param_1)
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x20f,
-               "Failed to create stream control reader thread with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x20f,
+               "Failed to create stream control reader thread with error %i");
   }
   return iVar1;
 }
@@ -4338,78 +4303,80 @@ int syncboss_start_streaming(void *param_1)
 
 // ==== 00109d30  syncboss_control_reader_thread  size=468
 
-
-undefined8 syncboss_control_reader_thread(undefined8 *param_1)
+undefined8 syncboss_control_reader_thread(long *param_1)
 
 {
   char cVar1;
-  int iVar2;
-  ulong uVar3;
-  long lVar4;
-  undefined8 *puVar5;
-  long lVar6;
-  long *plVar7;
-  long local_48;
+  byte *pbVar2;
+  int iVar3;
+  ulong uVar4;
+  long lVar5;
+  long *plVar6;
+  long lVar7;
+  byte *local_48;
   
-  local_48 = 0;
+  local_48 = (byte *)0x0;
   if (*(char *)((long)param_1 + 0x11) == '\0') {
+LAB_00109d84:
     do {
-      while (iVar2 = syncboss_impl_get_next_control_response
-                               (*param_1,param_1 + 0x204,0x1000,&local_48), lVar6 = local_48,
-            iVar2 == -0xc || iVar2 + 0xc < 0 != SCARRY4(iVar2,0xc)) {
-        if ((iVar2 != -0x7d) && (iVar2 != -0x6e)) {
+      iVar3 = syncboss_impl_get_next_control_response
+                        (*param_1,(char *)(param_1 + 0x204),0x1000,(long *)&local_48);
+      pbVar2 = local_48;
+      if (iVar3 == -0xc || iVar3 + 0xc < 0 != SCARRY4(iVar3,0xc)) {
+        if ((iVar3 != -0x7d) && (iVar3 != -0x6e)) {
 LAB_00109e14:
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,3,"syncboss_interface.c",499,
+                    ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_interface.c",499,
                      "Error returned from syncboss_impl_get_next_control_response: %i");
         }
 LAB_00109e34:
         cVar1 = *(char *)((long)param_1 + 0x11);
-joined_r0x00109e9c:
-        if (cVar1 != '\0') goto LAB_00109ea0;
       }
-      if (iVar2 == -0xb) goto LAB_00109e34;
-      if (iVar2 != 0) goto LAB_00109e14;
-      if (*(char *)(local_48 + 1) != '\0') {
-        if ((byte)(*(char *)(local_48 + 1) + 1U) < 2) {
-          process_streaming_data(param_1,local_48);
-          cVar1 = *(char *)((long)param_1 + 0x11);
+      else {
+        if (iVar3 == -0xb) goto LAB_00109e34;
+        if (iVar3 != 0) goto LAB_00109e14;
+        if (local_48[1] != 0) {
+          if ((byte)(local_48[1] + 1) < 2) {
+            process_streaming_data(param_1,local_48);
+            cVar1 = *(char *)((long)param_1 + 0x11);
+          }
+          else {
+            osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
+            uVar4 = 0;
+            plVar6 = param_1 + 0x60b;
+            do {
+              if (*(byte *)(plVar6 + -2) == pbVar2[1]) {
+                (*(code *)plVar6[-1])(pbVar2,*plVar6);
+                break;
+              }
+              uVar4 = uVar4 + 1;
+              plVar6 = plVar6 + 3;
+            } while (uVar4 < 0x20);
+            osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
+            cVar1 = *(char *)((long)param_1 + 0x11);
+          }
+          if (cVar1 != '\0') break;
+          goto LAB_00109d84;
         }
-        else {
-          osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
-          uVar3 = 0;
-          puVar5 = param_1 + 0x60b;
-          do {
-            if (*(char *)(puVar5 + -2) == *(char *)(lVar6 + 1)) {
-              (*(code *)puVar5[-1])(lVar6,*puVar5);
-              break;
-            }
-            uVar3 = uVar3 + 1;
-            puVar5 = puVar5 + 3;
-          } while (uVar3 < 0x20);
-          osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
-          cVar1 = *(char *)((long)param_1 + 0x11);
-        }
-        goto joined_r0x00109e9c;
+        syncboss_log_fmt_str
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x1c2,
+                   "Non-control packet received in the control pipe");
+        cVar1 = *(char *)((long)param_1 + 0x11);
       }
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x1c2,
-                 "Non-control packet received in the control pipe");
-    } while (*(char *)((long)param_1 + 0x11) == '\0');
+    } while (cVar1 == '\0');
   }
-LAB_00109ea0:
   osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
-  lVar6 = 0x20;
-  plVar7 = param_1 + 0x60b;
+  lVar7 = 0x20;
+  plVar6 = param_1 + 0x60b;
   do {
-    if ((char)plVar7[-2] != '\0') {
-      lVar4 = *plVar7;
-      *(undefined4 *)(lVar4 + 0x14) = 0xffffff83;
-      osal_event_signal(*(undefined8 *)(lVar4 + 0x18));
+    if ((char)plVar6[-2] != '\0') {
+      lVar5 = *plVar6;
+      *(undefined4 *)(lVar5 + 0x14) = 0xffffff83;
+      osal_event_signal(*(pthread_cond_t **)(lVar5 + 0x18));
     }
-    lVar6 = lVar6 + -1;
-    plVar7 = plVar7 + 3;
-  } while (lVar6 != 0);
+    lVar7 = lVar7 + -1;
+    plVar6 = plVar6 + 3;
+  } while (lVar7 != 0);
   osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
   *(undefined1 *)(param_1 + 2) = 0;
   return 0;
@@ -4418,90 +4385,89 @@ LAB_00109ea0:
 
 // ==== 00109f04  syncboss_wait_on_stream_data_exclusive  size=1252
 
-
-int syncboss_wait_on_stream_data_exclusive(undefined8 *param_1,ulong param_2,undefined8 *param_3)
+int syncboss_wait_on_stream_data_exclusive(long *param_1,uint param_2,long *param_3)
 
 {
   ulong uVar1;
-  undefined8 *puVar2;
+  byte *pbVar2;
   byte *pbVar3;
-  long lVar4;
+  byte *pbVar4;
   bool bVar5;
   int iVar6;
   uint uVar7;
   ulong uVar8;
-  undefined8 uVar9;
-  char *pcVar10;
+  char *pcVar9;
+  ulong uVar10;
   ulong uVar11;
   ulong uVar12;
-  ulong uVar13;
-  undefined8 *puVar14;
-  byte bVar15;
-  ulong uVar16;
-  undefined8 uVar17;
-  undefined8 uVar18;
-  undefined8 uVar19;
-  undefined8 uVar20;
-  undefined8 uVar21;
-  undefined8 uVar22;
+  long *plVar13;
+  byte bVar14;
+  ulong uVar15;
+  long lVar16;
+  long lVar17;
+  long lVar18;
+  long lVar19;
+  long lVar20;
+  long lVar21;
+  long lVar22;
   ulong local_68;
   
   uVar8 = osal_get_time_ms();
-  uVar1 = uVar8 + (param_2 & 0xffffffff);
+  uVar1 = uVar8 + param_2;
   osal_mutex_lock((pthread_mutex_t *)param_1[0x82a]);
   pbVar3 = (byte *)(param_1 + 0x605);
-  uVar13 = param_1[0x604];
-  uVar11 = (ulong)(*pbVar3 + 1 & 0x1f);
-  uVar16 = param_1[uVar11 * 0xe + 0x669];
-  if (uVar16 == uVar13 + 1) {
+  uVar12 = param_1[0x604];
+  uVar10 = (ulong)(*pbVar3 + 1 & 0x1f);
+  uVar15 = param_1[uVar10 * 0xe + 0x669];
+  if (uVar15 == uVar12 + 1) {
 LAB_0010a008:
-    uVar17 = param_1[uVar11 * 0xe + 0x66e];
-    uVar9 = param_1[uVar11 * 0xe + 0x66d];
-    uVar18 = param_1[uVar11 * 0xe + 0x669];
-    uVar20 = param_1[uVar11 * 0xe + 0x66c];
-    uVar19 = param_1[uVar11 * 0xe + 0x66b];
-    param_3[1] = param_1[uVar11 * 0xe + 0x66a];
-    *param_3 = uVar18;
+    lVar17 = param_1[uVar10 * 0xe + 0x66e];
+    lVar16 = param_1[uVar10 * 0xe + 0x66d];
+    lVar18 = param_1[uVar10 * 0xe + 0x669];
+    lVar20 = param_1[uVar10 * 0xe + 0x66c];
+    lVar19 = param_1[uVar10 * 0xe + 0x66b];
+    param_3[1] = param_1[uVar10 * 0xe + 0x66a];
+    *param_3 = lVar18;
     iVar6 = 0;
-    param_3[3] = uVar20;
-    param_3[2] = uVar19;
-    param_3[5] = uVar17;
-    param_3[4] = uVar9;
-    uVar17 = param_1[uVar11 * 0xe + 0x670];
-    uVar9 = param_1[uVar11 * 0xe + 0x66f];
-    uVar18 = param_1[uVar11 * 0xe + 0x673];
-    uVar20 = param_1[uVar11 * 0xe + 0x676];
-    uVar19 = param_1[uVar11 * 0xe + 0x675];
-    uVar22 = param_1[uVar11 * 0xe + 0x672];
-    uVar21 = param_1[uVar11 * 0xe + 0x671];
+    param_3[3] = lVar20;
+    param_3[2] = lVar19;
+    param_3[5] = lVar17;
+    param_3[4] = lVar16;
+    lVar17 = param_1[uVar10 * 0xe + 0x670];
+    lVar16 = param_1[uVar10 * 0xe + 0x66f];
+    lVar18 = param_1[uVar10 * 0xe + 0x673];
+    lVar20 = param_1[uVar10 * 0xe + 0x676];
+    lVar19 = param_1[uVar10 * 0xe + 0x675];
+    lVar22 = param_1[uVar10 * 0xe + 0x672];
+    lVar21 = param_1[uVar10 * 0xe + 0x671];
     bVar5 = true;
-    param_3[0xb] = param_1[uVar11 * 0xe + 0x674];
-    param_3[10] = uVar18;
-    param_3[0xd] = uVar20;
-    param_3[0xc] = uVar19;
-    param_3[7] = uVar17;
-    param_3[6] = uVar9;
-    param_3[9] = uVar22;
-    param_3[8] = uVar21;
+    param_3[0xb] = param_1[uVar10 * 0xe + 0x674];
+    param_3[10] = lVar18;
+    param_3[0xd] = lVar20;
+    param_3[0xc] = lVar19;
+    param_3[7] = lVar17;
+    param_3[6] = lVar16;
+    param_3[9] = lVar22;
+    param_3[8] = lVar21;
     param_1[0x604] = *param_3;
-    *pbVar3 = (byte)uVar11;
+    *pbVar3 = (byte)uVar10;
   }
   else {
-    if (uVar13 != param_1[0x82b]) {
-      bVar15 = 0;
-      uVar12 = uVar11;
-      uVar11 = 0xff;
+    if (uVar12 != param_1[0x82b]) {
+      bVar14 = 0;
+      uVar11 = uVar10;
+      uVar10 = 0xff;
       while( true ) {
-        if (((uVar16 != 0xffffffffffffffff) && (uVar13 < uVar16)) &&
-           (((~(uint)uVar11 & 0xff) == 0 || (uVar16 < (ulong)param_1[uVar11 * 0xe + 0x669])))) {
-          uVar11 = uVar12;
+        if (((uVar15 != 0xffffffffffffffff) && (uVar12 < uVar15)) &&
+           (((~(uint)uVar10 & 0xff) == 0 || (uVar15 < (ulong)param_1[uVar10 * 0xe + 0x669])))) {
+          uVar10 = uVar11;
         }
-        bVar15 = bVar15 + 1;
-        if (0x1f < bVar15) break;
-        uVar12 = (ulong)((int)uVar12 + 1U & 0x1f);
-        uVar16 = param_1[uVar12 * 0xe + 0x669];
+        bVar14 = bVar14 + 1;
+        if (0x1f < bVar14) break;
+        uVar11 = (ulong)((int)uVar11 + 1U & 0x1f);
+        uVar15 = param_1[uVar11 * 0xe + 0x669];
       }
-      if ((~(uint)uVar11 & 0xff) != 0) goto LAB_0010a008;
+      if ((~(uint)uVar10 & 0xff) != 0) goto LAB_0010a008;
     }
     bVar5 = false;
     iVar6 = -0xb;
@@ -4511,134 +4477,124 @@ LAB_0010a008:
     return iVar6;
   }
   do {
-    uVar16 = syncboss_impl_get_next_stream_data
-                       (*param_1,(int)uVar1 - (int)uVar8,param_1 + 0x404,0x1000,&local_68);
-    iVar6 = (int)uVar16;
+    iVar6 = syncboss_impl_get_next_stream_data
+                      (*param_1,(int)uVar1 - (int)uVar8,param_1 + 0x404,0x1000,(long *)&local_68);
     if (iVar6 != -0xb) {
-      puVar2 = param_1 + 0x404;
+      pbVar2 = (byte *)(param_1 + 0x404);
       if (iVar6 != 0) {
         return iVar6;
       }
       while (3 < local_68) {
-        uVar16 = syncboss_warn_if_header_mismatch(param_1,puVar2);
-        uVar11 = (ulong)*(byte *)((long)puVar2 + 1);
-        if ((uVar16 & 1) != 0) {
-          uVar16 = 1;
-LAB_0010a1bc:
-          uVar9 = 0x284;
-          uVar8 = (ulong)*(byte *)((long)puVar2 + 1);
-          pcVar10 = "mismatch=%u header_length=%u bytes_read=%zu";
+        uVar7 = syncboss_warn_if_header_mismatch((long)param_1,(char *)pbVar2);
+        uVar15 = (ulong)pbVar2[1];
+        if (((uVar7 & 1) != 0) || (uVar10 = local_68 - uVar15, local_68 < uVar15 || uVar10 == 0)) {
+          uVar7 = 0x284;
+          pcVar9 = "mismatch=%u header_length=%u bytes_read=%zu";
 LAB_0010a250:
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"syncboss_interface.c",uVar9,pcVar10,uVar16,uVar8);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",uVar7,pcVar9);
           break;
         }
-        uVar8 = local_68 - uVar11;
-        if (local_68 < uVar11 || uVar8 == 0) {
-          uVar16 = 0;
-          goto LAB_0010a1bc;
-        }
-        if (uVar8 < 3) {
-          local_68 = uVar8;
+        if (uVar10 < 3) {
+          local_68 = uVar10;
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x28c,"spi_data=%zu bytes_read=%zu",
-                     3,uVar8);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x28c,
+                     "spi_data=%zu bytes_read=%zu");
           break;
         }
-        lVar4 = (long)puVar2 + uVar11;
-        uVar8 = uVar8 - 3;
-        uVar16 = (ulong)*(byte *)(lVar4 + 2);
-        local_68 = uVar8 - uVar16;
-        if (uVar8 < uVar16) {
-          uVar9 = 0x297;
-          pcVar10 = "spi_data_len=%u bytes_read=%zu";
-          local_68 = uVar8;
+        pbVar4 = pbVar2 + uVar15;
+        uVar10 = uVar10 - 3;
+        uVar15 = (ulong)pbVar4[2];
+        local_68 = uVar10 - uVar15;
+        if (uVar10 < uVar15) {
+          uVar7 = 0x297;
+          pcVar9 = "spi_data_len=%u bytes_read=%zu";
+          local_68 = uVar10;
           goto LAB_0010a250;
         }
-        puVar2 = (undefined8 *)(lVar4 + uVar16 + 3);
-        if ((byte)(*(char *)(lVar4 + 1) + 1U) < 2) {
-          process_streaming_data(param_1,lVar4);
+        pbVar2 = pbVar4 + uVar15 + 3;
+        if ((byte)(pbVar4[1] + 1) < 2) {
+          process_streaming_data(param_1,pbVar4);
         }
         else {
           osal_mutex_lock((pthread_mutex_t *)param_1[0x8d4]);
-          uVar16 = 0;
-          puVar14 = param_1 + 0x60b;
+          uVar15 = 0;
+          plVar13 = param_1 + 0x60b;
           do {
-            if (*(char *)(puVar14 + -2) == *(char *)(lVar4 + 1)) {
-              (*(code *)puVar14[-1])(lVar4,*puVar14);
+            if (*(byte *)(plVar13 + -2) == pbVar4[1]) {
+              (*(code *)plVar13[-1])(pbVar4,*plVar13);
               break;
             }
-            uVar16 = uVar16 + 1;
-            puVar14 = puVar14 + 3;
-          } while (uVar16 < 0x20);
+            uVar15 = uVar15 + 1;
+            plVar13 = plVar13 + 3;
+          } while (uVar15 < 0x20);
           osal_mutex_unlock((pthread_mutex_t *)param_1[0x8d4]);
         }
       }
       if (local_68 != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x2a1,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x2a1,
                    "bytes_read=%zu of buffer data got discarded");
       }
       osal_mutex_lock((pthread_mutex_t *)param_1[0x82a]);
       uVar8 = param_1[0x604];
-      uVar11 = (ulong)(*pbVar3 + 1 & 0x1f);
-      uVar16 = param_1[uVar11 * 0xe + 0x669];
-      if (uVar16 == uVar8 + 1) {
+      uVar10 = (ulong)(*pbVar3 + 1 & 0x1f);
+      uVar15 = param_1[uVar10 * 0xe + 0x669];
+      if (uVar15 == uVar8 + 1) {
 LAB_0010a340:
-        uVar17 = param_1[uVar11 * 0xe + 0x66e];
-        uVar9 = param_1[uVar11 * 0xe + 0x66d];
-        uVar18 = param_1[uVar11 * 0xe + 0x669];
-        uVar20 = param_1[uVar11 * 0xe + 0x66c];
-        uVar19 = param_1[uVar11 * 0xe + 0x66b];
-        param_3[1] = param_1[uVar11 * 0xe + 0x66a];
-        *param_3 = uVar18;
+        lVar17 = param_1[uVar10 * 0xe + 0x66e];
+        lVar16 = param_1[uVar10 * 0xe + 0x66d];
+        lVar18 = param_1[uVar10 * 0xe + 0x669];
+        lVar20 = param_1[uVar10 * 0xe + 0x66c];
+        lVar19 = param_1[uVar10 * 0xe + 0x66b];
+        param_3[1] = param_1[uVar10 * 0xe + 0x66a];
+        *param_3 = lVar18;
         iVar6 = 0;
-        param_3[3] = uVar20;
-        param_3[2] = uVar19;
-        param_3[5] = uVar17;
-        param_3[4] = uVar9;
-        uVar17 = param_1[uVar11 * 0xe + 0x670];
-        uVar9 = param_1[uVar11 * 0xe + 0x66f];
-        uVar18 = param_1[uVar11 * 0xe + 0x673];
-        uVar20 = param_1[uVar11 * 0xe + 0x676];
-        uVar19 = param_1[uVar11 * 0xe + 0x675];
-        uVar22 = param_1[uVar11 * 0xe + 0x672];
-        uVar21 = param_1[uVar11 * 0xe + 0x671];
+        param_3[3] = lVar20;
+        param_3[2] = lVar19;
+        param_3[5] = lVar17;
+        param_3[4] = lVar16;
+        lVar17 = param_1[uVar10 * 0xe + 0x670];
+        lVar16 = param_1[uVar10 * 0xe + 0x66f];
+        lVar18 = param_1[uVar10 * 0xe + 0x673];
+        lVar20 = param_1[uVar10 * 0xe + 0x676];
+        lVar19 = param_1[uVar10 * 0xe + 0x675];
+        lVar22 = param_1[uVar10 * 0xe + 0x672];
+        lVar21 = param_1[uVar10 * 0xe + 0x671];
         bVar5 = true;
-        param_3[0xb] = param_1[uVar11 * 0xe + 0x674];
-        param_3[10] = uVar18;
-        param_3[0xd] = uVar20;
-        param_3[0xc] = uVar19;
-        param_3[7] = uVar17;
-        param_3[6] = uVar9;
-        param_3[9] = uVar22;
-        param_3[8] = uVar21;
+        param_3[0xb] = param_1[uVar10 * 0xe + 0x674];
+        param_3[10] = lVar18;
+        param_3[0xd] = lVar20;
+        param_3[0xc] = lVar19;
+        param_3[7] = lVar17;
+        param_3[6] = lVar16;
+        param_3[9] = lVar22;
+        param_3[8] = lVar21;
         param_1[0x604] = *param_3;
-        *pbVar3 = (byte)uVar11;
+        *pbVar3 = (byte)uVar10;
       }
       else {
         if (uVar8 != param_1[0x82b]) {
-          bVar15 = 0;
-          uVar13 = uVar11;
-          uVar11 = 0xff;
+          bVar14 = 0;
+          uVar12 = uVar10;
+          uVar10 = 0xff;
           while( true ) {
-            if (((uVar16 != 0xffffffffffffffff) && (uVar8 < uVar16)) &&
-               (((~(uint)uVar11 & 0xff) == 0 || (uVar16 < (ulong)param_1[uVar11 * 0xe + 0x669])))) {
-              uVar11 = uVar13;
+            if (((uVar15 != 0xffffffffffffffff) && (uVar8 < uVar15)) &&
+               (((~(uint)uVar10 & 0xff) == 0 || (uVar15 < (ulong)param_1[uVar10 * 0xe + 0x669])))) {
+              uVar10 = uVar12;
             }
-            bVar15 = bVar15 + 1;
-            if (0x1f < bVar15) break;
-            uVar13 = (ulong)((int)uVar13 + 1U & 0x1f);
-            uVar16 = param_1[uVar13 * 0xe + 0x669];
+            bVar14 = bVar14 + 1;
+            if (0x1f < bVar14) break;
+            uVar12 = (ulong)((int)uVar12 + 1U & 0x1f);
+            uVar15 = param_1[uVar12 * 0xe + 0x669];
           }
-          if ((~(uint)uVar11 & 0xff) != 0) goto LAB_0010a340;
+          if ((~(uint)uVar10 & 0xff) != 0) goto LAB_0010a340;
         }
         iVar6 = -0xb;
       }
-      uVar7 = osal_mutex_unlock((pthread_mutex_t *)param_1[0x82a]);
-      uVar16 = (ulong)uVar7;
+      osal_mutex_unlock((pthread_mutex_t *)param_1[0x82a]);
     }
-    uVar8 = osal_get_time_ms(uVar16);
+    uVar8 = osal_get_time_ms();
     if (uVar1 <= uVar8) {
       return iVar6;
     }
@@ -4651,51 +4607,46 @@ LAB_0010a340:
 
 // ==== 0010a3e8  basic_notifier_callback  size=292
 
-
-void basic_notifier_callback(char *param_1,undefined8 *param_2)
+int basic_notifier_callback(char *param_1,undefined8 *param_2)
 
 {
-  undefined4 uVar1;
-  char cVar2;
-  byte bVar3;
+  byte bVar1;
+  int iVar2;
   ulong __n;
   
-  cVar2 = *param_1;
-  if (cVar2 == *(char *)(param_2 + 2)) {
+  if (*param_1 == *(char *)(param_2 + 2)) {
     __n = (ulong)(byte)param_1[2];
     if ((ulong)param_2[1] < __n) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x81,
-                 "Unexpected data size %u.  Expected <= %zu",__n,param_2[1]);
-      bVar3 = param_1[2];
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x81,
+                 "Unexpected data size %u.  Expected <= %zu");
+      bVar1 = param_1[2];
       *(undefined4 *)((long)param_2 + 0x14) = 0xffffffac;
-      param_2[1] = (ulong)bVar3;
+      param_2[1] = (ulong)bVar1;
     }
     else {
       param_2[1] = __n;
       memcpy((void *)*param_2,param_1 + 3,__n);
     }
   }
-  else if (cVar2 == '}') {
-    uVar1 = *(undefined4 *)(param_1 + 3);
-    *(undefined4 *)((long)param_2 + 0x14) = uVar1;
+  else if (*param_1 == '}') {
+    *(undefined4 *)((long)param_2 + 0x14) = *(undefined4 *)(param_1 + 3);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x79,
-               "Firmware returned status code %i for call with seq id %i",uVar1,param_1[1]);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x79,
+               "Firmware returned status code %i for call with seq id %i");
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_interface.c",0x7c,
-               "Unexpected response type %i.  Expected %i",cVar2,*(char *)(param_2 + 2));
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_interface.c",0x7c,
+               "Unexpected response type %i.  Expected %i");
     *(undefined4 *)((long)param_2 + 0x14) = 0xffffffea;
   }
-  osal_event_signal(param_2[3]);
-  return;
+  iVar2 = osal_event_signal((pthread_cond_t *)param_2[3]);
+  return iVar2;
 }
 
 
 // ==== 0010a50c  add_stream_data_to_history  size=144
-
 
 int add_stream_data_to_history(long param_1,undefined4 param_2,void *param_3,int param_4)
 
@@ -4724,93 +4675,73 @@ int add_stream_data_to_history(long param_1,undefined4 param_2,void *param_3,int
 
 // ==== 0010a59c  process_streaming_data  size=428
 
-
 void process_streaming_data(undefined8 param_1,byte *param_2)
 
 {
   byte bVar1;
-  undefined2 uVar2;
-  long *plVar3;
+  long *plVar2;
+  long lVar3;
   long lVar4;
-  long lVar5;
-  ulong uVar6;
-  undefined8 uVar7;
-  undefined8 uVar8;
-  char *pcVar9;
-  uint uVar10;
-  undefined2 uVar11;
-  ulong uVar12;
-  long *plVar13;
-  undefined8 in_stack_ffffffffffffffb8;
-  undefined4 uVar14;
+  ulong uVar5;
+  uint uVar6;
+  uint uVar7;
+  char *pcVar8;
+  long *plVar9;
   
-  uVar11 = DAT_00146298;
-  uVar2 = DAT_00146288;
-  uVar14 = (undefined4)((ulong)in_stack_ffffffffffffffb8 >> 0x20);
   bVar1 = *param_2;
   if (*(long *)(PTR_DAT_00145ff0 + 8) == 0) {
 LAB_0010a66c:
     if (bVar1 == 0x7d) {
       DAT_00146278 = DAT_00146278 + 1;
-      uVar12 = syncboss_logging_should_rate_limit(&DAT_00146280,600000);
-      if ((uVar12 & 1) != 0) {
+      uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146280,600000);
+      if ((uVar5 & 1) != 0) {
         return;
       }
-      uVar10 = *(uint *)(param_2 + 3);
-      uVar12 = CONCAT44(uVar14,(uint)param_2[1]);
-      pcVar9 = "s:%u Invalid command call_status received: status: %d, sequence_id: %u, count: %u";
-      uVar7 = 4;
-      uVar8 = 0x163;
-      uVar11 = uVar2;
+      pcVar8 = "s:%u Invalid command call_status received: status: %d, sequence_id: %u, count: %u";
+      uVar6 = 4;
+      uVar7 = 0x163;
     }
     else {
-      uVar12 = syncboss_logging_should_rate_limit(&DAT_00146290,5000);
-      if ((uVar12 & 1) != 0) {
+      uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146290,5000);
+      if ((uVar5 & 1) != 0) {
         return;
       }
-      uVar10 = (uint)*param_2;
-      uVar12 = CONCAT44(uVar14,(uint)param_2[1]);
-      pcVar9 = "s:%u Unhandled data packet type received: type: %i, sequence_id %u";
-      uVar7 = 4;
-      uVar8 = 0x16b;
+      pcVar8 = "s:%u Unhandled data packet type received: type: %i, sequence_id %u";
+      uVar6 = 4;
+      uVar7 = 0x16b;
     }
   }
   else {
-    plVar13 = (long *)(PTR_DAT_00145ff0 + 8);
+    plVar9 = (long *)(PTR_DAT_00145ff0 + 8);
     if (*(uint *)PTR_DAT_00145ff0 != (uint)bVar1) {
-      plVar3 = (long *)(PTR_DAT_00145ff0 + 0x18);
+      plVar2 = (long *)(PTR_DAT_00145ff0 + 0x18);
       do {
-        plVar13 = plVar3;
-        if (*plVar13 == 0) goto LAB_0010a66c;
-        plVar3 = plVar13 + 2;
-      } while (*(uint *)(plVar13 + -1) != (uint)bVar1);
+        plVar9 = plVar2;
+        if (*plVar9 == 0) goto LAB_0010a66c;
+        plVar2 = plVar9 + 2;
+      } while (*(uint *)(plVar9 + -1) != (uint)bVar1);
     }
+    lVar3 = osal_get_time_us();
+    (*(code *)*plVar9)(param_1,param_2 + 3,param_2[2]);
     lVar4 = osal_get_time_us();
-    (*(code *)*plVar13)(param_1,param_2 + 3,param_2[2]);
-    lVar5 = osal_get_time_us();
-    uVar11 = DAT_00146270;
-    uVar12 = lVar5 - lVar4;
-    if (uVar12 < 0x3e9) {
+    if ((ulong)(lVar4 - lVar3) < 0x3e9) {
       return;
     }
-    uVar6 = syncboss_logging_should_rate_limit(&DAT_00146268,5000);
-    if ((uVar6 & 1) != 0) {
+    uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146268,5000);
+    if ((uVar5 & 1) != 0) {
       return;
     }
-    uVar10 = (uint)*param_2;
-    pcVar9 = "s:%u Long processing time detected for streaming packet type %i (%luus)";
-    uVar7 = 3;
-    uVar8 = 0x14d;
+    pcVar8 = "s:%u Long processing time detected for streaming packet type %i (%luus)";
+    uVar6 = 3;
+    uVar7 = 0x14d;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,uVar7,"syncboss_hal_data_handlers.c",uVar8,pcVar9,uVar11,uVar10,
-             uVar12);
+            ("SyncBossHAL",(undefined *)0x0,1,uVar6,"syncboss_hal_data_handlers.c",uVar7,pcVar8);
   return;
 }
 
 
 // ==== 0010a748  syncboss_version_checks_disabled  size=276
-
 
 void syncboss_version_checks_disabled(void)
 
@@ -4827,15 +4758,15 @@ void syncboss_version_checks_disabled(void)
     __s1 = getenv("SYNCBOSS_DISABLE_FW_VERSION_CHECK");
     if ((__s1 != (char *)0x0) && (iVar2 = strcmp(__s1,"1"), iVar2 == 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_fw_version_helpers.c",0x13,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_fw_version_helpers.c",0x13,
                  "Skipping firmware version check since SYNCBOSS_DISABLE_FW_VERSION_CHECK environmental variable is set"
                 );
       DAT_001462a1 = 1;
     }
-    iVar2 = syncboss_get_str_prop("persist.vendor.syncbosshal.disable_fw_version_check",auStack_84);
+    iVar2 = syncboss_get_str_prop();
     if ((iVar2 == 0) && (iVar2 = memcmp(auStack_84,&DAT_00125f0f,5), iVar2 == 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_fw_version_helpers.c",0x1c,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_fw_version_helpers.c",0x1c,
                  "Skipping firmware version check since persist.vendor.syncbosshal.disable_fw_version_check system property is set"
                 );
       DAT_001462a1 = 1;
@@ -4851,7 +4782,6 @@ void syncboss_version_checks_disabled(void)
 
 
 // ==== 0010a85c  syncboss_firmware_version_to_str  size=224
-
 
 undefined8 syncboss_firmware_version_to_str(byte *param_1,char *param_2,int param_3)
 
@@ -4880,7 +4810,6 @@ undefined8 syncboss_firmware_version_to_str(byte *param_1,char *param_2,int para
 
 // ==== 0010a93c  get_hw_rev_id  size=168
 
-
 int get_hw_rev_id(long *param_1)
 
 {
@@ -4893,8 +4822,8 @@ int get_hw_rev_id(long *param_1)
     piVar2 = (int *)__errno();
     if (*piVar2 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_hw_rev.c",0xf,
-                 "Failed to read property %s with error %i","ro.vendor.hw.deviceid",*piVar2);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_hw_rev.c",0xf,
+                 "Failed to read property %s with error %i");
       return -*piVar2;
     }
     lVar1 = 0;
@@ -4905,7 +4834,6 @@ int get_hw_rev_id(long *param_1)
 
 
 // ==== 0010a9e4  syncboss_temporary_thread_logging_policy_change  size=40
-
 
 undefined8 syncboss_temporary_thread_logging_policy_change(byte param_1)
 
@@ -4920,20 +4848,20 @@ undefined8 syncboss_temporary_thread_logging_policy_change(byte param_1)
 
 // ==== 0010aa0c  syncboss_level_to_str  size=32
 
-
-char * syncboss_level_to_str(uint param_1)
+undefined * syncboss_level_to_str(uint param_1)
 
 {
-  param_1 = param_1 & ((int)param_1 >> 0x1f ^ 0xffffffffU);
-  if (3 < (int)param_1) {
-    param_1 = 4;
+  uint uVar1;
+  
+  uVar1 = param_1 & ((int)param_1 >> 0x1f ^ 0xffffffffU);
+  if (3 < (int)uVar1) {
+    uVar1 = 4;
   }
-  return "trace" + (ulong)param_1 * 8;
+  return "trace" + (ulong)uVar1 * 8;
 }
 
 
 // ==== 0010aa2c  syncboss_log_set_android_handler  size=12
-
 
 void syncboss_log_set_android_handler(undefined8 param_1)
 
@@ -4945,9 +4873,9 @@ void syncboss_log_set_android_handler(undefined8 param_1)
 
 // ==== 0010aa38  syncboss_log_str  size=272
 
-
-void syncboss_log_str(undefined8 param_1,code *param_2,ulong param_3,uint param_4,undefined8 param_5
-                     ,undefined4 param_6,undefined8 param_7,undefined8 param_8,undefined8 param_9)
+void syncboss_log_str(undefined8 param_1,undefined *param_2,ulong param_3,uint param_4,
+                     undefined8 param_5,undefined4 param_6,undefined8 param_7,undefined8 param_8,
+                     long param_9)
 
 {
   uint uVar1;
@@ -4971,8 +4899,8 @@ void syncboss_log_str(undefined8 param_1,code *param_2,ulong param_3,uint param_
     else {
       (*DAT_001462b8)(*(undefined4 *)(&DAT_00126050 + (ulong)uVar1 * 4),param_1,param_7);
     }
-    if (param_2 != (code *)0x0) {
-      (*param_2)(param_7);
+    if (param_2 != (undefined *)0x0) {
+      (*(code *)param_2)(param_7);
     }
     if (DAT_001462c0 != (code *)0x0) {
       (*DAT_001462c0)(param_7);
@@ -4988,10 +4916,9 @@ void syncboss_log_str(undefined8 param_1,code *param_2,ulong param_3,uint param_
 
 // ==== 0010ab48  syncboss_log_fmt_str_internal  size=532
 
-
 void syncboss_log_fmt_str_internal
-               (undefined8 param_1,code *param_2,ulong param_3,uint param_4,undefined8 param_5,
-               ulong param_6,char *param_7,undefined8 *param_8)
+               (undefined8 param_1,undefined *param_2,ulong param_3,uint param_4,undefined8 param_5,
+               uint param_6,char *param_7,undefined8 *param_8)
 
 {
   uint uVar1;
@@ -5016,7 +4943,7 @@ void syncboss_log_fmt_str_internal
       uVar3 = 4;
     }
     uVar3 = snprintf(acStack_468,0x400,"[%-7s] %s(%i): ","trace" + (ulong)uVar3 * 8,param_5,
-                     param_6 & 0xffffffff);
+                     (ulong)param_6);
     if ((0 < (int)uVar3) && (uVar3 < 0x400)) {
       uStack_488 = param_8[1];
       local_490 = *param_8;
@@ -5047,15 +4974,15 @@ void syncboss_log_fmt_str_internal
           else {
             (*DAT_001462b8)(*(undefined4 *)(&DAT_00126050 + (ulong)uVar1 * 4),param_1,acStack_468);
           }
-          if (param_2 != (code *)0x0) {
-            (*param_2)(acStack_468);
+          if (param_2 != (undefined *)0x0) {
+            (*(code *)param_2)(acStack_468);
           }
           if (DAT_001462c0 != (code *)0x0) {
             (*DAT_001462c0)(acStack_468);
           }
           if ((param_3 & 1) != 0) {
             syncboss_telemetry_send_error_log
-                      (param_5,param_6 & 0xffffffff,uVar1,acStack_468 + (int)uVar3,param_7);
+                      (param_5,param_6,uVar1,acStack_468 + (int)uVar3,(long)param_7);
             DAT_001462b4 = DAT_001462b4 + 1;
           }
         }
@@ -5075,8 +5002,9 @@ LAB_0010acc4:
 
 // ==== 0010ad5c  syncboss_log_fmt_str  size=100
 
-
-void syncboss_log_fmt_str(undefined8 param_1,undefined8 param_2,uint param_3)
+void syncboss_log_fmt_str
+               (undefined8 param_1,undefined *param_2,uint param_3,uint param_4,undefined8 param_5,
+               uint param_6,char *param_7)
 
 {
   undefined1 *local_50;
@@ -5088,18 +5016,17 @@ void syncboss_log_fmt_str(undefined8 param_1,undefined8 param_2,uint param_3)
   uStack_38 = 0xffffff80fffffff8;
   local_50 = (undefined1 *)register0x00000008;
   puStack_48 = (undefined1 *)register0x00000008;
-  syncboss_log_fmt_str_internal(param_1,param_2,param_3 & 1);
+  syncboss_log_fmt_str_internal
+            (param_1,param_2,(ulong)(param_3 & 1),param_4,param_5,param_6,param_7,&local_50);
   return;
 }
 
 
 // ==== 0010adc0  syncboss_log_raw_info  size=144
 
-
 void syncboss_log_raw_info
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-               undefined8 param_9)
+               (char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   undefined1 auStack_90 [8];
@@ -5118,26 +5045,25 @@ void syncboss_log_raw_info
   puStack_40 = auStack_90;
   ppuStack_48 = &local_50;
   uStack_38 = 0xffffff80ffffffc8;
-  local_88 = param_3;
-  local_80 = param_4;
-  uStack_78 = param_5;
-  local_70 = param_6;
-  uStack_68 = param_7;
-  local_60 = param_8;
-  uStack_58 = param_9;
+  local_88 = param_2;
+  local_80 = param_3;
+  uStack_78 = param_4;
+  local_70 = param_5;
+  uStack_68 = param_6;
+  local_60 = param_7;
+  uStack_58 = param_8;
   local_50 = (undefined1 *)register0x00000008;
-  syncboss_log_fmt_str_internal(&DAT_0012c3f2,0,0,2,&DAT_0012c3f2,0,param_2,&local_50,param_1);
+  syncboss_log_fmt_str_internal
+            (&DAT_0012c3f2,(undefined *)0x0,0,2,&DAT_0012c3f2,0,param_1,&local_50);
   return;
 }
 
 
 // ==== 0010ae50  syncboss_log_raw_warning  size=144
 
-
 void syncboss_log_raw_warning
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-               undefined8 param_9)
+               (char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   undefined1 auStack_90 [8];
@@ -5156,26 +5082,25 @@ void syncboss_log_raw_warning
   puStack_40 = auStack_90;
   ppuStack_48 = &local_50;
   uStack_38 = 0xffffff80ffffffc8;
-  local_88 = param_3;
-  local_80 = param_4;
-  uStack_78 = param_5;
-  local_70 = param_6;
-  uStack_68 = param_7;
-  local_60 = param_8;
-  uStack_58 = param_9;
+  local_88 = param_2;
+  local_80 = param_3;
+  uStack_78 = param_4;
+  local_70 = param_5;
+  uStack_68 = param_6;
+  local_60 = param_7;
+  uStack_58 = param_8;
   local_50 = (undefined1 *)register0x00000008;
-  syncboss_log_fmt_str_internal(&DAT_0012c3f2,0,0,3,&DAT_0012c3f2,0,param_2,&local_50,param_1);
+  syncboss_log_fmt_str_internal
+            (&DAT_0012c3f2,(undefined *)0x0,0,3,&DAT_0012c3f2,0,param_1,&local_50);
   return;
 }
 
 
 // ==== 0010aee0  syncboss_log_raw_error  size=144
 
-
 void syncboss_log_raw_error
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
-               undefined8 param_9)
+               (char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   undefined1 auStack_90 [8];
@@ -5194,24 +5119,24 @@ void syncboss_log_raw_error
   puStack_40 = auStack_90;
   ppuStack_48 = &local_50;
   uStack_38 = 0xffffff80ffffffc8;
-  local_88 = param_3;
-  local_80 = param_4;
-  uStack_78 = param_5;
-  local_70 = param_6;
-  uStack_68 = param_7;
-  local_60 = param_8;
-  uStack_58 = param_9;
+  local_88 = param_2;
+  local_80 = param_3;
+  uStack_78 = param_4;
+  local_70 = param_5;
+  uStack_68 = param_6;
+  local_60 = param_7;
+  uStack_58 = param_8;
   local_50 = (undefined1 *)register0x00000008;
-  syncboss_log_fmt_str_internal(&DAT_0012c3f2,0,0,4,&DAT_0012c3f2,0,param_2,&local_50,param_1);
+  syncboss_log_fmt_str_internal
+            (&DAT_0012c3f2,(undefined *)0x0,0,4,&DAT_0012c3f2,0,param_1,&local_50);
   return;
 }
 
 
 // ==== 0010af70  syncboss_log_lcon_str  size=532
 
-
 void syncboss_log_lcon_str
-               (undefined8 param_1,code *param_2,ulong param_3,uint param_4,undefined8 param_5,
+               (undefined8 param_1,undefined *param_2,ulong param_3,uint param_4,undefined8 param_5,
                undefined8 param_6,undefined8 param_7,uint param_8,undefined8 param_9,
                undefined8 param_10,undefined4 param_11)
 
@@ -5262,8 +5187,8 @@ void syncboss_log_lcon_str
           else {
             (*DAT_001462b8)(*(undefined4 *)(&DAT_00126050 + (ulong)uVar1 * 4),param_1,acStack_468);
           }
-          if (param_2 != (code *)0x0) {
-            (*param_2)(acStack_468);
+          if (param_2 != (undefined *)0x0) {
+            (*(code *)param_2)(acStack_468);
           }
           if (DAT_001462c0 != (code *)0x0) {
             (*DAT_001462c0)(acStack_468);
@@ -5288,7 +5213,6 @@ LAB_0010b0f8:
 
 // ==== 0010b184  syncboss_logging_should_rate_limit  size=88
 
-
 undefined8 syncboss_logging_should_rate_limit(ulong *param_1,uint param_2)
 
 {
@@ -5310,7 +5234,6 @@ undefined8 syncboss_logging_should_rate_limit(ulong *param_1,uint param_2)
 
 
 // ==== 0010b1dc  syncboss_telemetry_init  size=1068
-
 
 void syncboss_telemetry_init(long *param_1)
 
@@ -5516,7 +5439,6 @@ void syncboss_telemetry_init(long *param_1)
 
 // ==== 0010b608  syncboss_telemetry_deinit  size=84
 
-
 void syncboss_telemetry_deinit(void)
 
 {
@@ -5552,7 +5474,6 @@ void syncboss_telemetry_deinit(void)
 
 // ==== 0010b65c  telem_unmarshal_uint32_t  size=72
 
-
 uint * telem_unmarshal_uint32_t
                  (undefined8 param_1,undefined8 param_2,uint *param_3,long param_4,
                  undefined1 *param_5)
@@ -5573,7 +5494,6 @@ uint * telem_unmarshal_uint32_t
 
 
 // ==== 0010b6a4  telem_unmarshal_int32_t  size=68
-
 
 undefined4 *
 telem_unmarshal_int32_t
@@ -5597,7 +5517,6 @@ telem_unmarshal_int32_t
 
 // ==== 0010b6e8  telem_unmarshal_uint16_t  size=68
 
-
 undefined2 *
 telem_unmarshal_uint16_t
           (undefined8 param_1,undefined8 param_2,undefined2 *param_3,long param_4,
@@ -5620,7 +5539,6 @@ telem_unmarshal_uint16_t
 
 // ==== 0010b72c  telem_unmarshal_int16_t  size=68
 
-
 short * telem_unmarshal_int16_t
                   (undefined8 param_1,undefined8 param_2,short *param_3,long param_4,
                   undefined1 *param_5)
@@ -5642,7 +5560,6 @@ short * telem_unmarshal_int16_t
 
 // ==== 0010b770  telem_unmarshal_int8_t  size=64
 
-
 char * telem_unmarshal_int8_t
                  (undefined8 param_1,undefined8 param_2,char *param_3,char *param_4,
                  undefined1 *param_5)
@@ -5663,7 +5580,6 @@ char * telem_unmarshal_int8_t
 
 
 // ==== 0010b7b0  telem_unmarshal_float  size=68
-
 
 undefined4 *
 telem_unmarshal_float
@@ -5687,7 +5603,6 @@ telem_unmarshal_float
 
 // ==== 0010b7f4  telem_unmarshal_uint32_t_array  size=336
 
-
 void telem_unmarshal_uint32_t_array
                (undefined8 param_1,undefined8 param_2,long param_3,long param_4,int param_5,
                undefined1 *param_6)
@@ -5696,8 +5611,8 @@ void telem_unmarshal_uint32_t_array
   char *pcVar1;
   long lVar2;
   int iVar3;
-  char *__s;
   long lVar4;
+  char *__s;
   undefined8 local_170;
   undefined8 uStack_168;
   undefined8 uStack_160;
@@ -5736,7 +5651,7 @@ void telem_unmarshal_uint32_t_array
   lVar2 = tpidr_el0;
   local_68 = *(long *)(lVar2 + 0x28);
   if ((param_3 == 0) || (param_4 - param_3 < (long)(param_5 << 2))) {
-    param_3 = 0;
+    lVar4 = 0;
     *param_6 = 1;
   }
   else {
@@ -5783,26 +5698,25 @@ void telem_unmarshal_uint32_t_array
         iVar3 = snprintf(__s,(long)(int)(~(uint)__s + (int)acStack_70),"%i%s",
                          (ulong)*(uint *)(param_3 + lVar4 * 4),pcVar1);
         if (iVar3 < 0) {
-          param_3 = 0;
+          lVar4 = 0;
           goto LAB_0010b910;
         }
         __s = __s + iVar3;
       } while ((__s < acStack_70) && (lVar4 = lVar4 + 1, lVar4 < param_5));
     }
     (*DAT_00146340)(param_1,param_2,&local_170);
-    param_3 = param_3 + (param_5 << 2);
+    lVar4 = param_3 + (param_5 << 2);
   }
 LAB_0010b910:
   if (*(long *)(lVar2 + 0x28) == local_68) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(param_3);
+  __stack_chk_fail(lVar4);
 }
 
 
 // ==== 0010b944  telem_unmarshal_uint16_t_array  size=336
-
 
 void telem_unmarshal_uint16_t_array
                (undefined8 param_1,undefined8 param_2,long param_3,long param_4,int param_5,
@@ -5812,8 +5726,8 @@ void telem_unmarshal_uint16_t_array
   char *pcVar1;
   long lVar2;
   int iVar3;
-  char *__s;
   long lVar4;
+  char *__s;
   undefined8 local_170;
   undefined8 uStack_168;
   undefined8 uStack_160;
@@ -5852,7 +5766,7 @@ void telem_unmarshal_uint16_t_array
   lVar2 = tpidr_el0;
   local_68 = *(long *)(lVar2 + 0x28);
   if ((param_3 == 0) || (param_4 - param_3 < (long)(param_5 << 1))) {
-    param_3 = 0;
+    lVar4 = 0;
     *param_6 = 1;
   }
   else {
@@ -5899,26 +5813,25 @@ void telem_unmarshal_uint16_t_array
         iVar3 = snprintf(__s,(long)(int)(~(uint)__s + (int)acStack_70),"%i%s",
                          (long)*(short *)(param_3 + lVar4 * 2),pcVar1);
         if (iVar3 < 0) {
-          param_3 = 0;
+          lVar4 = 0;
           goto LAB_0010ba60;
         }
         __s = __s + iVar3;
       } while ((__s < acStack_70) && (lVar4 = lVar4 + 1, lVar4 < param_5));
     }
     (*DAT_00146340)(param_1,param_2,&local_170);
-    param_3 = param_3 + (param_5 << 1);
+    lVar4 = param_3 + (param_5 << 1);
   }
 LAB_0010ba60:
   if (*(long *)(lVar2 + 0x28) == local_68) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(param_3);
+  __stack_chk_fail(lVar4);
 }
 
 
 // ==== 0010ba94  telem_unmarshal_char_array  size=84
-
 
 char * telem_unmarshal_char_array
                  (undefined8 param_1,undefined8 param_2,char *param_3,char *param_4,
@@ -5941,7 +5854,6 @@ char * telem_unmarshal_char_array
 
 // ==== 0010bae8  telem_send_Int  size=12
 
-
 void telem_send_Int(void)
 
 {
@@ -5954,7 +5866,6 @@ void telem_send_Int(void)
 
 // ==== 0010baf4  telem_send_String  size=12
 
-
 void telem_send_String(void)
 
 {
@@ -5966,7 +5877,6 @@ void telem_send_String(void)
 
 
 // ==== 0010bb00  telem_create_event  size=64
-
 
 long telem_create_event(void)
 
@@ -5983,7 +5893,6 @@ long telem_create_event(void)
 
 // ==== 0010bb40  telem_set_event_type  size=24
 
-
 void telem_set_event_type(undefined8 param_1,undefined8 param_2)
 
 {
@@ -5996,7 +5905,6 @@ void telem_set_event_type(undefined8 param_1,undefined8 param_2)
 
 // ==== 0010bb58  is_telemetry_initialized  size=20
 
-
 bool is_telemetry_initialized(void)
 
 {
@@ -6005,7 +5913,6 @@ bool is_telemetry_initialized(void)
 
 
 // ==== 0010bb6c  telem_send  size=220
-
 
 void telem_send(undefined8 param_1,undefined8 param_2)
 
@@ -6030,7 +5937,6 @@ void telem_send(undefined8 param_1,undefined8 param_2)
 
 
 // ==== 0010bc48  syncboss_telemetry_send_input_battery_telem  size=396
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -6074,7 +5980,6 @@ void syncboss_telemetry_send_input_battery_telem(float param_1,uint param_2)
 
 // ==== 0010bdd4  syncboss_telemetry_send_assert  size=520
 
-
 void syncboss_telemetry_send_assert
                (undefined4 param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
                undefined4 param_5,undefined4 param_6)
@@ -6085,7 +5990,7 @@ void syncboss_telemetry_send_assert
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2,param_3,param_4,param_5,param_6);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6121,7 +6026,6 @@ void syncboss_telemetry_send_assert
 
 // ==== 0010bfdc  syncboss_telemetry_send_error_log  size=580
 
-
 void syncboss_telemetry_send_error_log
                (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
                long param_5)
@@ -6133,7 +6037,7 @@ void syncboss_telemetry_send_error_log
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6174,7 +6078,6 @@ void syncboss_telemetry_send_error_log
 
 // ==== 0010c220  syncboss_telemetry_send_input_log  size=520
 
-
 void syncboss_telemetry_send_input_log
                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4,
                undefined4 param_5,uint param_6)
@@ -6185,7 +6088,7 @@ void syncboss_telemetry_send_input_log
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2,param_3,param_4,param_5);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6220,7 +6123,6 @@ void syncboss_telemetry_send_input_log
 
 
 // ==== 0010c428  syncboss_telemetry_send_nrf_variant  size=344
-
 
 void syncboss_telemetry_send_nrf_variant(undefined8 param_1)
 
@@ -6261,7 +6163,6 @@ void syncboss_telemetry_send_nrf_variant(undefined8 param_1)
 
 // ==== 0010c580  syncboss_telemetry_send_camera_rate_change  size=384
 
-
 void syncboss_telemetry_send_camera_rate_change(undefined4 param_1,undefined4 param_2)
 
 {
@@ -6270,7 +6171,7 @@ void syncboss_telemetry_send_camera_rate_change(undefined4 param_1,undefined4 pa
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6302,7 +6203,6 @@ void syncboss_telemetry_send_camera_rate_change(undefined4 param_1,undefined4 pa
 
 // ==== 0010c700  syncboss_telemetry_send_input_led_config_change  size=412
 
-
 void syncboss_telemetry_send_input_led_config_change
                (undefined4 param_1,undefined4 param_2,undefined4 param_3)
 
@@ -6312,7 +6212,7 @@ void syncboss_telemetry_send_input_led_config_change
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2,param_3);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6344,7 +6244,6 @@ void syncboss_telemetry_send_input_led_config_change
 
 
 // ==== 0010c89c  syncboss_telemetry_send_input_change  size=344
-
 
 void syncboss_telemetry_send_input_change(undefined4 param_1)
 
@@ -6385,7 +6284,6 @@ void syncboss_telemetry_send_input_change(undefined4 param_1)
 
 // ==== 0010c9f4  syncboss_telemetry_send_input_imu_stall_event  size=384
 
-
 void syncboss_telemetry_send_input_imu_stall_event(undefined4 param_1,undefined4 param_2)
 
 {
@@ -6394,7 +6292,7 @@ void syncboss_telemetry_send_input_imu_stall_event(undefined4 param_1,undefined4
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6425,7 +6323,6 @@ void syncboss_telemetry_send_input_imu_stall_event(undefined4 param_1,undefined4
 
 
 // ==== 0010cb74  syncboss_telemetry_send_imu_sample_loss_info  size=384
-
 
 void syncboss_telemetry_send_imu_sample_loss_info(undefined8 param_1,undefined4 param_2)
 
@@ -6467,7 +6364,6 @@ void syncboss_telemetry_send_imu_sample_loss_info(undefined8 param_1,undefined4 
 
 // ==== 0010ccf4  syncboss_telemtry_send_input_imu_health_event  size=344
 
-
 void syncboss_telemtry_send_input_imu_health_event(undefined4 param_1)
 
 {
@@ -6507,7 +6403,6 @@ void syncboss_telemtry_send_input_imu_health_event(undefined4 param_1)
 
 // ==== 0010ce4c  syncboss_telemetry_send_input_imu_corrupted_event  size=576
 
-
 void syncboss_telemetry_send_input_imu_corrupted_event
                (undefined4 param_1,undefined4 param_2,undefined4 param_3,short *param_4,
                short *param_5)
@@ -6518,7 +6413,7 @@ void syncboss_telemetry_send_input_imu_corrupted_event
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2,param_3);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6557,7 +6452,6 @@ void syncboss_telemetry_send_input_imu_corrupted_event
 
 // ==== 0010d08c  syncboss_telemetry_send_input_shutter_irled_mismatch_event  size=412
 
-
 void syncboss_telemetry_send_input_shutter_irled_mismatch_event
                (uint param_1,uint param_2,undefined4 param_3)
 
@@ -6567,7 +6461,7 @@ void syncboss_telemetry_send_input_shutter_irled_mismatch_event
   code *UNRECOVERED_JUMPTABLE;
   
   if (DAT_001462d8 != 0) {
-    pcVar1 = (char *)(*DAT_00146320)("syncbossfw");
+    pcVar1 = (char *)(*DAT_00146320)("syncbossfw",param_2,param_3);
     if (pcVar1 == (char *)0x0) {
       pcVar1 = "Failed to create telemetry event";
       UNRECOVERED_JUMPTABLE = DAT_001462f8;
@@ -6599,7 +6493,6 @@ void syncboss_telemetry_send_input_shutter_irled_mismatch_event
 
 
 // ==== 0010d228  syncboss_telemetry_send_input_assert_info  size=588
-
 
 void syncboss_telemetry_send_input_assert_info
                (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
@@ -6649,7 +6542,6 @@ void syncboss_telemetry_send_input_assert_info
 
 // ==== 0010d474  syncboss_telemetry_send_input_dropped_pcm_haptics_packet_event  size=344
 
-
 void syncboss_telemetry_send_input_dropped_pcm_haptics_packet_event(undefined4 param_1)
 
 {
@@ -6689,7 +6581,6 @@ void syncboss_telemetry_send_input_dropped_pcm_haptics_packet_event(undefined4 p
 
 // ==== 0010d5cc  sysfs_read_u8  size=260
 
-
 int sysfs_read_u8(int param_1,undefined1 *param_2)
 
 {
@@ -6711,12 +6602,12 @@ int sysfs_read_u8(int param_1,undefined1 *param_2)
   _Var1 = lseek(param_1,0,0);
   if ((_Var1 < 0) || (sVar2 = read(param_1,local_28,8), sVar2 < 0)) {
     piVar3 = (int *)__errno();
-    if (*piVar3 != 0) {
-      iVar5 = -*piVar3;
+    iVar5 = *piVar3;
+    if (iVar5 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0xeb,
-                 "Failed to read number file with error %i",iVar5);
-      return iVar5;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0xeb,
+                 "Failed to read number file with error %i");
+      return -iVar5;
     }
   }
   uVar4 = strtol(local_28,(char **)0x0,10);
@@ -6727,9 +6618,8 @@ int sysfs_read_u8(int param_1,undefined1 *param_2)
   else {
     piVar3 = (int *)__errno();
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0xf3,
-               "Number read from file is out of u8 range (%i).  Error %i",uVar4 & 0xffffffff,*piVar3
-              );
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0xf3,
+               "Number read from file is out of u8 range (%i).  Error %i");
     iVar5 = -*piVar3;
   }
   return iVar5;
@@ -6738,32 +6628,30 @@ int sysfs_read_u8(int param_1,undefined1 *param_2)
 
 // ==== 0010d6d0  syncboss_get_uart_path  size=136
 
-
-undefined8 syncboss_get_uart_path(undefined8 param_1,ulong param_2)
+int syncboss_get_uart_path(undefined8 param_1,ulong param_2)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   ulong uVar2;
   
-  uVar1 = syncboss_get_str_prop("vendor.syncbosshal.uart_path",param_1);
-  if ((int)uVar1 != 0) {
+  iVar1 = syncboss_get_str_prop();
+  if (iVar1 != 0) {
     uVar2 = strlcpy(param_1,"/dev/ttyHS99",param_2);
     if (uVar2 < param_2) {
-      uVar1 = 0;
+      iVar1 = 0;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_impl_android_driver.c",0x1b9,
-                 "Default Syncboss UART path \"/dev/ttyHS99\" is longer than %zu!",param_2);
-      uVar1 = 0xffffffea;
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_android_driver.c",0x1b9,
+                 "Default Syncboss UART path \"/dev/ttyHS99\" is longer than %zu!");
+      iVar1 = -0x16;
     }
   }
-  return uVar1;
+  return iVar1;
 }
 
 
 // ==== 0010d758  syncboss_android_start_uart_logging_thread  size=1592
-
 
 pthread_t *
 syncboss_android_start_uart_logging_thread
@@ -6775,8 +6663,7 @@ syncboss_android_start_uart_logging_thread
   char *pcVar3;
   ulong uVar4;
   pthread_t *__newthread;
-  int *piVar5;
-  undefined8 uVar6;
+  uint uVar5;
   speed_t __speed;
   undefined8 local_70;
   ulong uStack_68;
@@ -6808,7 +6695,7 @@ syncboss_android_start_uart_logging_thread
     __newthread = (pthread_t *)calloc(0x248,1);
     if (__newthread == (pthread_t *)0x0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x1d9,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x1d9,
                  "Failed to allocate memory");
       goto LAB_0010dc78;
     }
@@ -6820,19 +6707,19 @@ syncboss_android_start_uart_logging_thread
     iVar2 = open(param_4,0x902);
     *(int *)(__newthread + 4) = iVar2;
     if (iVar2 == -1) {
-      piVar5 = (int *)__errno();
-      iVar2 = *piVar5;
+      __errno();
       pcVar3 = "Failed to open SyncBoss UART with error %i";
-      uVar6 = 0x1e6;
+      uVar5 = 0x1e6;
 LAB_0010dc44:
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar6,pcVar3,iVar2);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar5,
+                 pcVar3);
     }
     else {
       iVar2 = pipe((int *)(__newthread + 5));
       if (iVar2 != 0) {
         pcVar3 = "Failed to create uart wait-cancel pipe: %i";
-        uVar6 = 0x1f5;
+        uVar5 = 0x1f5;
         goto LAB_0010dc44;
       }
       acStack_58[8] = '\0';
@@ -6860,10 +6747,9 @@ LAB_0010dc44:
       uStack_60._7_1_ = '\0';
       iVar2 = tcgetattr((int)__newthread[4],(termios *)&local_70);
       if (iVar2 != 0) {
-        piVar5 = (int *)__errno();
-        iVar2 = *piVar5;
+        __errno();
         pcVar3 = "Failed to get SyncBoss UART attributes with error %i";
-        uVar6 = 0x1fc;
+        uVar5 = 0x1fc;
         goto LAB_0010dc44;
       }
       if (param_2 < 0xe1000) {
@@ -6970,15 +6856,14 @@ LAB_0010dbd4:
       uStack_68 = uStack_68 & 0xffffffb4ffffffff;
       iVar2 = tcsetattr((int)__newthread[4],0,(termios *)&local_70);
       if (iVar2 != 0) {
-        piVar5 = (int *)__errno();
-        iVar2 = *piVar5;
+        __errno();
         pcVar3 = "Failed to set SyncBoss UART attributes with error %i";
-        uVar6 = 0x211;
+        uVar5 = 0x211;
         goto LAB_0010dc44;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_impl_android_driver.c",0x216,
-                 "Starting logging thread from UART path %s",param_4);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_android_driver.c",0x216,
+                 "Starting logging thread from UART path %s");
       iVar2 = pthread_create(__newthread,(pthread_attr_t *)0x0,syncboss_uart_logging_thread,
                              __newthread);
       if (iVar2 == 0) {
@@ -6986,7 +6871,7 @@ LAB_0010dbd4:
         goto LAB_0010dc78;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x21d,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x21d,
                  "Failed to create uart logging thread");
       iVar2 = (int)__newthread[5];
       if (iVar2 != 0) {
@@ -7016,7 +6901,6 @@ LAB_0010dc78:
 
 // ==== 0010dd90  syncboss_uart_logging_thread  size=1056
 
-
 undefined8 syncboss_uart_logging_thread(long param_1)
 
 {
@@ -7033,7 +6917,7 @@ undefined8 syncboss_uart_logging_thread(long param_1)
   void *pvVar10;
   undefined8 *__s;
   undefined8 *puVar11;
-  undefined4 uVar12;
+  uint uVar12;
   undefined8 *puVar13;
   undefined1 auStack_74 [4];
   pollfd local_70;
@@ -7130,10 +7014,10 @@ undefined8 syncboss_uart_logging_thread(long param_1)
         if (-1 < iVar4) break;
         piVar7 = (int *)__errno();
         if (*piVar7 != 4) {
-          pcVar5 = strerror(*piVar7);
+          strerror(*piVar7);
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x19c,
-                     "Failed waiting on uart %s",pcVar5);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x19c,
+                     "Failed waiting on uart %s");
           return 0;
         }
 LAB_0010dec8:
@@ -7208,7 +7092,7 @@ joined_r0x0010deb0:
                 }
               }
             }
-            syncboss_log_str(lVar2,*(undefined8 *)(param_1 + 0x30),0,uVar12,&DAT_00126ee3,0,puVar11,
+            syncboss_log_str(lVar2,*(undefined **)(param_1 + 0x30),0,uVar12,&DAT_00126ee3,0,puVar11,
                              puVar11,0);
             puVar13 = *(undefined8 **)(param_1 + 0x240);
             puVar11 = (undefined8 *)((long)puVar9 + 1);
@@ -7230,10 +7114,10 @@ LAB_0010e0f8:
         }
       }
       if ((puVar13 == puVar1) && (puVar11 == __s)) {
-        syncboss_log_str(lVar2,*(undefined8 *)(param_1 + 0x30),0,4,&DAT_00126ee3,0,
+        syncboss_log_str(lVar2,*(undefined **)(param_1 + 0x30),0,4,&DAT_00126ee3,0,
                          "malformed log msg (did not detect line ending)",
                          "malformed log msg (did not detect line ending)",0);
-        syncboss_log_str(lVar2,*(undefined8 *)(param_1 + 0x30),0,4,&DAT_00126ee3,0,__s,__s,0);
+        syncboss_log_str(lVar2,*(undefined **)(param_1 + 0x30),0,4,&DAT_00126ee3,0,__s,__s,0);
         *(undefined8 **)(param_1 + 0x240) = __s;
         cVar3 = *(char *)(param_1 + 0x1c);
         goto joined_r0x0010deb0;
@@ -7251,28 +7135,15 @@ LAB_0010e0f8:
 
 // ==== 0010e1b0  syncboss_impl_uart_logging_start  size=384
 
-
 undefined4 syncboss_impl_uart_logging_start(long param_1)
 
 {
   long lVar1;
   int iVar2;
   ulong uVar3;
-  undefined8 uVar4;
+  pthread_t *ppVar4;
   undefined4 uVar5;
-  undefined8 local_a0;
-  undefined8 uStack_98;
-  undefined8 local_90;
-  undefined8 uStack_88;
-  undefined8 uStack_80;
-  undefined8 uStack_78;
-  undefined8 local_70;
-  undefined8 uStack_68;
-  undefined8 uStack_60;
-  undefined4 uStack_58;
-  undefined4 local_54;
-  undefined4 uStack_50;
-  undefined8 uStack_4c;
+  char local_a0 [104];
   long local_38;
   
   lVar1 = tpidr_el0;
@@ -7282,39 +7153,118 @@ undefined4 syncboss_impl_uart_logging_start(long param_1)
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/os_interface/syncboss_hal_impl_android_driver.c"
               ,0x23e,"int syncboss_impl_uart_logging_start(void *)","impl_context");
   }
-  uStack_4c = 0;
-  uStack_50 = 0;
-  uStack_68 = 0;
-  local_70 = 0;
-  uStack_58 = 0;
-  local_54 = 0;
-  uStack_60 = 0;
-  uStack_88 = 0;
-  local_90 = 0;
-  uStack_78 = 0;
-  uStack_80 = 0;
-  uStack_98 = 0;
-  local_a0 = 0;
+  local_a0[0x54] = '\0';
+  local_a0[0x55] = '\0';
+  local_a0[0x56] = '\0';
+  local_a0[0x57] = '\0';
+  local_a0[0x58] = '\0';
+  local_a0[0x59] = '\0';
+  local_a0[0x5a] = '\0';
+  local_a0[0x5b] = '\0';
+  local_a0[0x50] = '\0';
+  local_a0[0x51] = '\0';
+  local_a0[0x52] = '\0';
+  local_a0[0x53] = '\0';
+  local_a0[0x38] = '\0';
+  local_a0[0x39] = '\0';
+  local_a0[0x3a] = '\0';
+  local_a0[0x3b] = '\0';
+  local_a0[0x3c] = '\0';
+  local_a0[0x3d] = '\0';
+  local_a0[0x3e] = '\0';
+  local_a0[0x3f] = '\0';
+  local_a0[0x30] = '\0';
+  local_a0[0x31] = '\0';
+  local_a0[0x32] = '\0';
+  local_a0[0x33] = '\0';
+  local_a0[0x34] = '\0';
+  local_a0[0x35] = '\0';
+  local_a0[0x36] = '\0';
+  local_a0[0x37] = '\0';
+  local_a0[0x48] = '\0';
+  local_a0[0x49] = '\0';
+  local_a0[0x4a] = '\0';
+  local_a0[0x4b] = '\0';
+  local_a0[0x4c] = '\0';
+  local_a0[0x4d] = '\0';
+  local_a0[0x4e] = '\0';
+  local_a0[0x4f] = '\0';
+  local_a0[0x40] = '\0';
+  local_a0[0x41] = '\0';
+  local_a0[0x42] = '\0';
+  local_a0[0x43] = '\0';
+  local_a0[0x44] = '\0';
+  local_a0[0x45] = '\0';
+  local_a0[0x46] = '\0';
+  local_a0[0x47] = '\0';
+  local_a0[0x18] = '\0';
+  local_a0[0x19] = '\0';
+  local_a0[0x1a] = '\0';
+  local_a0[0x1b] = '\0';
+  local_a0[0x1c] = '\0';
+  local_a0[0x1d] = '\0';
+  local_a0[0x1e] = '\0';
+  local_a0[0x1f] = '\0';
+  local_a0[0x10] = '\0';
+  local_a0[0x11] = '\0';
+  local_a0[0x12] = '\0';
+  local_a0[0x13] = '\0';
+  local_a0[0x14] = '\0';
+  local_a0[0x15] = '\0';
+  local_a0[0x16] = '\0';
+  local_a0[0x17] = '\0';
+  local_a0[0x28] = '\0';
+  local_a0[0x29] = '\0';
+  local_a0[0x2a] = '\0';
+  local_a0[0x2b] = '\0';
+  local_a0[0x2c] = '\0';
+  local_a0[0x2d] = '\0';
+  local_a0[0x2e] = '\0';
+  local_a0[0x2f] = '\0';
+  local_a0[0x20] = '\0';
+  local_a0[0x21] = '\0';
+  local_a0[0x22] = '\0';
+  local_a0[0x23] = '\0';
+  local_a0[0x24] = '\0';
+  local_a0[0x25] = '\0';
+  local_a0[0x26] = '\0';
+  local_a0[0x27] = '\0';
+  local_a0[8] = '\0';
+  local_a0[9] = '\0';
+  local_a0[10] = '\0';
+  local_a0[0xb] = '\0';
+  local_a0[0xc] = '\0';
+  local_a0[0xd] = '\0';
+  local_a0[0xe] = '\0';
+  local_a0[0xf] = '\0';
+  local_a0[0] = '\0';
+  local_a0[1] = '\0';
+  local_a0[2] = '\0';
+  local_a0[3] = '\0';
+  local_a0[4] = '\0';
+  local_a0[5] = '\0';
+  local_a0[6] = '\0';
+  local_a0[7] = '\0';
   if (*(long *)(param_1 + 0x28) == 0) {
-    iVar2 = syncboss_get_str_prop("vendor.syncbosshal.uart_path",&local_a0);
-    if ((iVar2 == 0) || (uVar3 = strlcpy(&local_a0,"/dev/ttyHS99",0x5c), uVar3 < 0x5c)) {
-      uVar4 = syncboss_android_start_uart_logging_thread(0,0x70800,&DAT_00126edb,&local_a0,0);
+    iVar2 = syncboss_get_str_prop();
+    if ((iVar2 == 0) || (uVar3 = strlcpy(local_a0,"/dev/ttyHS99",0x5c), uVar3 < 0x5c)) {
+      ppVar4 = syncboss_android_start_uart_logging_thread(0,0x70800,"SyncBossFW",local_a0,0);
       uVar5 = 0;
-      *(undefined8 *)(param_1 + 0x28) = uVar4;
+      *(pthread_t **)(param_1 + 0x28) = ppVar4;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_impl_android_driver.c",0x1b9,
-                 "Default Syncboss UART path \"/dev/ttyHS99\" is longer than %zu!",0x5c);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_android_driver.c",0x1b9,
+                 "Default Syncboss UART path \"/dev/ttyHS99\" is longer than %zu!");
       uVar5 = 0xffffffea;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x246,
-                 "Failed to get syncboss uart path (errno %i)",0xffffffea);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x246,
+                 "Failed to get syncboss uart path (errno %i)");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_impl_android_driver.c",0x254,
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_android_driver.c",0x254,
                "Logging thread already running");
     uVar5 = 0;
   }
@@ -7327,7 +7277,6 @@ undefined4 syncboss_impl_uart_logging_start(long param_1)
 
 
 // ==== 0010e330  syncboss_android_stop_uart_logging_thread  size=112
-
 
 void syncboss_android_stop_uart_logging_thread(pthread_t *param_1)
 
@@ -7354,13 +7303,12 @@ void syncboss_android_stop_uart_logging_thread(pthread_t *param_1)
 
 // ==== 0010e3a0  syncboss_impl_uart_logging_stop  size=68
 
-
 void syncboss_impl_uart_logging_stop(long param_1)
 
 {
   if (param_1 != 0) {
-    if (*(long *)(param_1 + 0x28) != 0) {
-      syncboss_android_stop_uart_logging_thread();
+    if (*(pthread_t **)(param_1 + 0x28) != (pthread_t *)0x0) {
+      syncboss_android_stop_uart_logging_thread(*(pthread_t **)(param_1 + 0x28));
       *(undefined8 *)(param_1 + 0x28) = 0;
     }
     return;
@@ -7372,7 +7320,6 @@ void syncboss_impl_uart_logging_stop(long param_1)
 
 
 // ==== 0010e3e4  syncboss_impl_deinit  size=224
-
 
 void syncboss_impl_deinit(int *param_1)
 
@@ -7403,8 +7350,8 @@ void syncboss_impl_deinit(int *param_1)
     if (param_1[2] != 0) {
       close(param_1[2]);
     }
-    if (*(long *)(param_1 + 10) != 0) {
-      syncboss_android_stop_uart_logging_thread();
+    if (*(pthread_t **)(param_1 + 10) != (pthread_t *)0x0) {
+      syncboss_android_stop_uart_logging_thread(*(pthread_t **)(param_1 + 10));
       param_1[10] = 0;
       param_1[0xb] = 0;
     }
@@ -7431,14 +7378,13 @@ void syncboss_impl_deinit(int *param_1)
 
 // ==== 0010e4c4  syncboss_impl_init  size=1200
 
-
 int syncboss_impl_init(undefined8 *param_1)
 
 {
   int iVar1;
   int *piVar2;
   int *piVar3;
-  undefined8 uVar4;
+  uint uVar4;
   char *pcVar5;
   
   if (param_1 == (undefined8 *)0x0) {
@@ -7522,7 +7468,7 @@ LAB_0010e6c8:
         uVar4 = 0x2d4;
         goto LAB_0010e7a8;
       }
-      iVar1 = syncboss_impl_uart_logging_start(piVar2);
+      iVar1 = syncboss_impl_uart_logging_start((long)piVar2);
       if (iVar1 != 0) goto LAB_0010e6e0;
       iVar1 = open("/dev/syncboss0",2);
       *piVar2 = iVar1;
@@ -7574,12 +7520,14 @@ LAB_0010e6c8:
       uVar4 = 0x2be;
 LAB_0010e7a8:
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5,iVar1);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,
+                 pcVar5);
       pcVar5 = "Failed to configure streaming (errno %i)";
       uVar4 = 0x30f;
     }
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5,iVar1);
+  syncboss_log_fmt_str
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5);
 LAB_0010e6e0:
   syncboss_impl_deinit(piVar2);
   return iVar1;
@@ -7588,49 +7536,44 @@ LAB_0010e6e0:
 
 // ==== 0010e974  syncboss_impl_stage_data_packet  size=244
 
-
 int syncboss_impl_stage_data_packet(int *param_1,void *param_2)
 
 {
   size_t __n;
-  undefined2 uVar1;
-  int iVar2;
-  ssize_t sVar3;
-  ulong uVar4;
-  int *piVar5;
+  int iVar1;
+  ssize_t sVar2;
+  ulong uVar3;
+  int *piVar4;
   
   __n = (ulong)*(byte *)((long)param_2 + 2) + 3;
-  sVar3 = write(*param_1,param_2,__n);
-  uVar1 = DAT_00146478;
-  iVar2 = (int)sVar3;
-  if (iVar2 == -1) {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_00146470,5000);
-    if ((uVar4 & 1) == 0) {
-      piVar5 = (int *)__errno();
+  sVar2 = write(*param_1,param_2,__n);
+  if ((int)sVar2 == -1) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146470,5000);
+    if ((uVar3 & 1) == 0) {
+      piVar4 = (int *)__errno();
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x34d,
-                 "s:%u Failed to stage data packet with error %i",uVar1,*piVar5);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x34d,
+                 "s:%u Failed to stage data packet with error %i");
     }
     else {
-      piVar5 = (int *)__errno();
+      piVar4 = (int *)__errno();
     }
-    iVar2 = -*piVar5;
+    iVar1 = -*piVar4;
   }
-  else if ((int)__n == iVar2) {
-    iVar2 = 0;
+  else if ((int)__n == (int)sVar2) {
+    iVar1 = 0;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x351,
-               "Tried to write %i bytes but got back %i",__n,iVar2);
-    iVar2 = -0x83;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x351,
+               "Tried to write %i bytes but got back %i");
+    iVar1 = -0x83;
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // ==== 0010ea68  syncboss_warn_if_header_mismatch  size=124
-
 
 undefined4 syncboss_warn_if_header_mismatch(long param_1,char *param_2)
 
@@ -7643,9 +7586,9 @@ undefined4 syncboss_warn_if_header_mismatch(long param_1,char *param_2)
   else {
     uVar1 = 1;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_impl_android_driver.c",0x39d,
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_android_driver.c",0x39d,
                "Expected driver header version %i, but got version %i.  Perhaps your SyncBoss HAL is out-of-date"
-               ,1,*param_2);
+              );
     *(undefined1 *)(param_1 + 0x30) = 1;
   }
   return uVar1;
@@ -7654,13 +7597,10 @@ undefined4 syncboss_warn_if_header_mismatch(long param_1,char *param_2)
 
 // ==== 0010eae4  syncboss_impl_get_next_control_response  size=400
 
-
-undefined8
-syncboss_impl_get_next_control_response(long param_1,char *param_2,undefined8 param_3,long *param_4)
+int syncboss_impl_get_next_control_response(long param_1,char *param_2,size_t param_3,long *param_4)
 
 {
   int iVar1;
-  undefined8 uVar2;
   
   if (param_4 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
@@ -7671,21 +7611,19 @@ syncboss_impl_get_next_control_response(long param_1,char *param_2,undefined8 pa
   *param_4 = 0;
   if (*(int *)(param_1 + 8) == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x3b5,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x3b5,
                "Cannot use the new API since the SyncBoss driver seems to be old");
-    uVar2 = 0xffffffea;
+    iVar1 = -0x16;
   }
   else {
-    uVar2 = get_next_packet_from_fd
-                      (*(int *)(param_1 + 8),*(undefined4 *)(param_1 + 0x3c),0xffffffff,param_2,
-                       param_3);
-    iVar1 = (int)uVar2;
+    iVar1 = get_next_packet_from_fd
+                      (*(int *)(param_1 + 8),*(undefined4 *)(param_1 + 0x3c),-1,param_2,param_3);
     while (-1 < iVar1) {
       if ((*param_2 != '\x01') && (*(char *)(param_1 + 0x30) == '\0')) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"syncboss_hal_impl_android_driver.c",0x39d,
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_android_driver.c",0x39d,
                    "Expected driver header version %i, but got version %i.  Perhaps your SyncBoss HAL is out-of-date"
-                   ,1,*param_2);
+                  );
         *(undefined1 *)(param_1 + 0x30) = 1;
       }
       if (param_2[2] == '\0') {
@@ -7693,23 +7631,20 @@ syncboss_impl_get_next_control_response(long param_1,char *param_2,undefined8 pa
         return 0;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"syncboss_hal_impl_android_driver.c",0x3cb,
-                 "Unrecognized driver message type %u",*(undefined4 *)(param_2 + 3));
+                ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_android_driver.c",0x3cb,
+                 "Unrecognized driver message type %u");
       if (param_2[2] == '\0') {
         return 0;
       }
-      uVar2 = get_next_packet_from_fd
-                        (*(undefined4 *)(param_1 + 8),*(undefined4 *)(param_1 + 0x3c),0xffffffff,
-                         param_2,param_3);
-      iVar1 = (int)uVar2;
+      iVar1 = get_next_packet_from_fd
+                        (*(int *)(param_1 + 8),*(undefined4 *)(param_1 + 0x3c),-1,param_2,param_3);
     }
   }
-  return uVar2;
+  return iVar1;
 }
 
 
 // ==== 0010ec74  get_next_packet_from_fd  size=372
-
 
 int get_next_packet_from_fd(int param_1,undefined4 param_2,int param_3,void *param_4,size_t param_5)
 
@@ -7717,7 +7652,7 @@ int get_next_packet_from_fd(int param_1,undefined4 param_2,int param_3,void *par
   int iVar1;
   ssize_t sVar2;
   int *piVar3;
-  undefined8 uVar4;
+  uint uVar4;
   char *pcVar5;
   pollfd local_30;
   undefined8 local_28;
@@ -7737,7 +7672,8 @@ int get_next_packet_from_fd(int param_1,undefined4 param_2,int param_3,void *par
     uVar4 = 0x37a;
 LAB_0010ed28:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5)
+    ;
     iVar1 = -iVar1;
   }
   else {
@@ -7768,7 +7704,9 @@ LAB_0010ed28:
       pcVar5 = "Driver returned an error from poll";
       uVar4 = 0x381;
     }
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5);
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5)
+    ;
     iVar1 = -5;
   }
   return iVar1;
@@ -7777,35 +7715,32 @@ LAB_0010ed28:
 
 // ==== 0010ede8  syncboss_impl_get_next_stream_data  size=120
 
-
-undefined8
-syncboss_impl_get_next_stream_data
-          (long param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4,long *param_5)
+int syncboss_impl_get_next_stream_data
+              (long param_1,int param_2,void *param_3,size_t param_4,long *param_5)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  long lVar2;
   
   if (*(int *)(param_1 + 4) != 0) {
-    uVar2 = get_next_packet_from_fd
+    iVar1 = get_next_packet_from_fd
                       (*(int *)(param_1 + 4),*(undefined4 *)(param_1 + 0x34),param_2,param_3,param_4
                       );
-    iVar1 = (int)uVar2;
     if (-1 < iVar1) {
-      uVar2 = 0;
-      *param_5 = (long)iVar1;
+      lVar2 = (long)iVar1;
+      iVar1 = 0;
+      *param_5 = lVar2;
     }
-    return uVar2;
+    return iVar1;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x3dc,
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x3dc,
              "Cannot use the new API since the SyncBoss driver seems to be old");
-  return 0xffffffea;
+  return -0x16;
 }
 
 
 // ==== 0010ee60  syncboss_impl_reset  size=136
-
 
 int syncboss_impl_reset(long param_1)
 
@@ -7819,12 +7754,12 @@ int syncboss_impl_reset(long param_1)
   _Var2 = lseek(iVar1,0,0);
   if ((_Var2 < 0) || (sVar3 = write(iVar1,"1",1), sVar3 < 0)) {
     piVar4 = (int *)__errno();
-    if (*piVar4 != 0) {
-      iVar1 = -*piVar4;
+    iVar1 = *piVar4;
+    if (iVar1 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x3f3,
-                 "Failed to reset SyncBoss with error %i",iVar1);
-      return iVar1;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x3f3,
+                 "Failed to reset SyncBoss with error %i");
+      return -iVar1;
     }
   }
   return 0;
@@ -7833,7 +7768,6 @@ int syncboss_impl_reset(long param_1)
 
 // ==== 0010eee8  syncboss_impl_get_next_seq_id  size=112
 
-
 int syncboss_impl_get_next_seq_id(long param_1,undefined1 *param_2)
 
 {
@@ -7841,21 +7775,20 @@ int syncboss_impl_get_next_seq_id(long param_1,undefined1 *param_2)
   undefined1 local_14 [4];
   
   local_14[0] = 0;
-  iVar1 = sysfs_read_u8(*(undefined4 *)(param_1 + 0x20),local_14);
+  iVar1 = sysfs_read_u8(*(int *)(param_1 + 0x20),local_14);
   if (iVar1 == 0) {
     *param_2 = local_14[0];
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",0x3fe,
-               "Failed to read next_avail_seq_num file with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",0x3fe,
+               "Failed to read next_avail_seq_num file with error %i");
   }
   return iVar1;
 }
 
 
 // ==== 0010ef58  syncboss_impl_cancel_stream_wait  size=36
-
 
 void syncboss_impl_cancel_stream_wait(long param_1)
 
@@ -7870,7 +7803,6 @@ void syncboss_impl_cancel_stream_wait(long param_1)
 
 // ==== 0010ef7c  syncboss_impl_cancel_control_wait  size=36
 
-
 void syncboss_impl_cancel_control_wait(long param_1)
 
 {
@@ -7883,7 +7815,6 @@ void syncboss_impl_cancel_control_wait(long param_1)
 
 
 // ==== 0010efa0  syncboss_impl_set_stream_filter  size=156
-
 
 void syncboss_impl_set_stream_filter(long param_1,void *param_2,uint param_3)
 
@@ -7917,7 +7848,6 @@ void syncboss_impl_set_stream_filter(long param_1,void *param_2,uint param_3)
 
 // ==== 0010f03c  syncboss_impl_powerstate_deinit  size=64
 
-
 void syncboss_impl_powerstate_deinit(int *param_1)
 
 {
@@ -7940,39 +7870,35 @@ void syncboss_impl_powerstate_deinit(int *param_1)
 
 // ==== 0010f07c  syncboss_impl_powerstate_init  size=224
 
-
 int * syncboss_impl_powerstate_init(void)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  int iVar1;
   int *__ptr;
-  undefined4 *puVar3;
-  undefined8 uVar4;
-  char *pcVar5;
+  uint uVar2;
+  char *pcVar3;
   
   __ptr = (int *)calloc(0xc,1);
   if (__ptr != (int *)0x0) {
-    iVar2 = open("/dev/syncboss_powerstate0",2);
-    *__ptr = iVar2;
-    if (iVar2 == -1) {
-      puVar3 = (undefined4 *)__errno();
-      uVar1 = *puVar3;
-      pcVar5 = "Failed to open handle to syncboss powerstate device (errno %i)";
-      uVar4 = 0x438;
+    iVar1 = open("/dev/syncboss_powerstate0",2);
+    *__ptr = iVar1;
+    if (iVar1 == -1) {
+      __errno();
+      pcVar3 = "Failed to open handle to syncboss powerstate device (errno %i)";
+      uVar2 = 0x438;
     }
     else {
-      iVar2 = pipe(__ptr + 1);
-      if (iVar2 == 0) {
+      iVar1 = pipe(__ptr + 1);
+      if (iVar1 == 0) {
         return __ptr;
       }
-      puVar3 = (undefined4 *)__errno();
-      uVar1 = *puVar3;
-      pcVar5 = "Failed to create powerstate wait-cancel pipe: %i";
-      uVar4 = 0x43e;
+      __errno();
+      pcVar3 = "Failed to create powerstate wait-cancel pipe: %i";
+      uVar2 = 0x43e;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_android_driver.c",uVar4,pcVar5,uVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_android_driver.c",uVar2,pcVar3)
+    ;
     if (*__ptr != 0) {
       close(*__ptr);
     }
@@ -7991,13 +7917,13 @@ int * syncboss_impl_powerstate_init(void)
 
 // ==== 0010f15c  syncboss_impl_powerstate_wait  size=236
 
-
-void syncboss_impl_powerstate_wait(undefined4 *param_1,undefined4 *param_2)
+void syncboss_impl_powerstate_wait(int *param_1,undefined4 *param_2)
 
 {
   long lVar1;
-  undefined8 uVar2;
-  char *pcVar3;
+  int iVar2;
+  uint uVar3;
+  char *pcVar4;
   char local_70 [3];
   int iStack_6d;
   undefined4 uStack_69;
@@ -8024,35 +7950,36 @@ void syncboss_impl_powerstate_wait(undefined4 *param_1,undefined4 *param_2)
   uStack_69 = 0;
   uStack_58 = 0;
   uStack_60 = 0;
-  uVar2 = get_next_packet_from_fd(*param_1,param_1[1],0xffffffff,local_70,0x40);
-  if (-1 < (int)uVar2) {
+  iVar2 = get_next_packet_from_fd(*param_1,param_1[1],-1,local_70,0x40);
+  if (-1 < iVar2) {
     if (local_70[0] == '\x01') {
       if (iStack_6d == 2) {
-        uVar2 = 0;
+        iVar2 = 0;
         *param_2 = uStack_69;
         goto LAB_0010f224;
       }
-      pcVar3 = "Unexpected message type received from powerstate device: %i";
-      uVar2 = 0x466;
+      pcVar4 = "Unexpected message type received from powerstate device: %i";
+      uVar3 = 0x466;
     }
     else {
-      pcVar3 = "Unexpected powerstate message header version %i";
-      uVar2 = 0x45c;
+      pcVar4 = "Unexpected powerstate message header version %i";
+      uVar3 = 0x45c;
     }
-    syncboss_log_fmt_str("SyncBossHAL",0,1,3,"syncboss_hal_impl_android_driver.c",uVar2,pcVar3);
-    uVar2 = 0xffffffea;
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_android_driver.c",uVar3,pcVar4)
+    ;
+    iVar2 = -0x16;
   }
 LAB_0010f224:
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar2);
+  __stack_chk_fail(iVar2);
 }
 
 
 // ==== 0010f248  syncboss_impl_powerstate_cancel_wait  size=36
-
 
 void syncboss_impl_powerstate_cancel_wait(long param_1)
 
@@ -8066,7 +7993,6 @@ void syncboss_impl_powerstate_cancel_wait(long param_1)
 
 
 // ==== 0010f26c  sysfs_write_u32  size=160
-
 
 void sysfs_write_u32(int param_1,ulong param_2)
 
@@ -8102,7 +8028,6 @@ void sysfs_write_u32(int param_1,ulong param_2)
 
 // ==== 0010f30c  syncboss_get_str_prop  size=28
 
-
 undefined4 syncboss_get_str_prop(void)
 
 {
@@ -8120,7 +8045,6 @@ undefined4 syncboss_get_str_prop(void)
 
 // ==== 0010f32c  syncboss_clear_str_prop  size=12
 
-
 void syncboss_clear_str_prop(undefined8 param_1)
 
 {
@@ -8130,7 +8054,6 @@ void syncboss_clear_str_prop(undefined8 param_1)
 
 
 // ==== 0010f338  syncboss_set_bool_prop  size=28
-
 
 void syncboss_set_bool_prop(undefined8 param_1,ulong param_2)
 
@@ -8147,7 +8070,6 @@ void syncboss_set_bool_prop(undefined8 param_1,ulong param_2)
 
 
 // ==== 0010f354  syncboss_get_bool_prop  size=116
-
 
 void syncboss_get_bool_prop(undefined8 param_1)
 
@@ -8201,7 +8123,6 @@ void syncboss_get_bool_prop(undefined8 param_1)
 
 
 // ==== 0010f3c8  syncboss_get_ulong_prop  size=128
-
 
 void syncboss_get_ulong_prop(undefined8 param_1)
 
@@ -8326,7 +8247,6 @@ void syncboss_get_ulong_prop(undefined8 param_1)
 
 // ==== 0010f448  osal_mutex_create_with_options  size=300
 
-
 pthread_mutex_t * osal_mutex_create_with_options(char *param_1)
 
 {
@@ -8387,17 +8307,15 @@ pthread_mutex_t * osal_mutex_create_with_options(char *param_1)
 
 // ==== 0010f574  osal_mutex_create  size=8
 
-
 void osal_mutex_create(void)
 
 {
-  osal_mutex_create_with_options(0);
+  osal_mutex_create_with_options((char *)0x0);
   return;
 }
 
 
 // ==== 0010f57c  osal_mutex_destroy  size=32
-
 
 void osal_mutex_destroy(pthread_mutex_t *param_1)
 
@@ -8412,7 +8330,6 @@ void osal_mutex_destroy(pthread_mutex_t *param_1)
 
 
 // ==== 0010f5a4  osal_cnd_create  size=76
-
 
 pthread_cond_t * osal_cnd_create(void)
 
@@ -8433,7 +8350,6 @@ pthread_cond_t * osal_cnd_create(void)
 
 // ==== 0010f5f0  osal_cnd_destroy  size=32
 
-
 void osal_cnd_destroy(pthread_cond_t *param_1)
 
 {
@@ -8447,7 +8363,6 @@ void osal_cnd_destroy(pthread_cond_t *param_1)
 
 
 // ==== 0010f614  osal_posix_cond_var_wait_relative_timeout  size=188
-
 
 int osal_posix_cond_var_wait_relative_timeout
               (pthread_cond_t *param_1,pthread_mutex_t *param_2,long param_3)
@@ -8474,7 +8389,6 @@ int osal_posix_cond_var_wait_relative_timeout
 
 
 // ==== 0010f6d0  osal_cnd_wait_for  size=236
-
 
 int osal_cnd_wait_for(pthread_cond_t *param_1,pthread_mutex_t *param_2,uint param_3)
 
@@ -8505,7 +8419,6 @@ int osal_cnd_wait_for(pthread_cond_t *param_1,pthread_mutex_t *param_2,uint para
 
 // ==== 0010f7c4  osal_msleep  size=12
 
-
 int osal_msleep(int param_1)
 
 {
@@ -8517,7 +8430,6 @@ int osal_msleep(int param_1)
 
 
 // ==== 0010f7d0  osal_get_time_us  size=64
-
 
 long osal_get_time_us(void)
 
@@ -8539,7 +8451,6 @@ long osal_get_time_us(void)
 
 // ==== 0010f810  osal_get_time_ms  size=92
 
-
 ulong osal_get_time_ms(void)
 
 {
@@ -8560,17 +8471,16 @@ ulong osal_get_time_ms(void)
 
 // ==== 0010f86c  sidechannel_log_fn  size=52
 
-
-void sidechannel_log_fn(undefined8 param_1)
+void sidechannel_log_fn(void)
 
 {
-  syncboss_log_fmt_str("SyncBossHAL",0,0,2,"pulsar_manager.c",0x105,"Sidechannel: %s",param_1);
+  syncboss_log_fmt_str
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x105,"Sidechannel: %s");
   return;
 }
 
 
 // ==== 0010f8a0  pulsar_mgr_input_release_cached_data  size=204
-
 
 int pulsar_mgr_input_release_cached_data(uint *param_1)
 
@@ -8609,9 +8519,8 @@ int pulsar_mgr_input_release_cached_data(uint *param_1)
 
 // ==== 0010f96c  pulsar_mgr_input_get_cached_data_with_type  size=736
 
-
 ulong pulsar_mgr_input_get_cached_data_with_type
-                (ulong param_1,uint param_2,uint param_3,undefined8 *param_4)
+                (long param_1,uint param_2,uint param_3,undefined8 *param_4)
 
 {
   uint *__s;
@@ -8633,7 +8542,7 @@ ulong pulsar_mgr_input_get_cached_data_with_type
   puVar7 = (uint *)0x0;
   do {
     uVar1 = *puVar4;
-    if (((uVar1 | 2) != 2) && (*(ulong *)(puVar4 + 2) == param_1)) goto joined_r0x0010fad8;
+    if (((uVar1 | 2) != 2) && (*(long *)(puVar4 + 2) == param_1)) goto joined_r0x0010fad8;
     uVar6 = uVar6 + 1;
     __s = puVar4;
     if (uVar1 != 0) {
@@ -8647,18 +8556,19 @@ ulong pulsar_mgr_input_get_cached_data_with_type
   } while (uVar6 < 0x10);
   if (param_2 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x2cd,
-               "No cache entry for device %08xxxxxxxxx with unknown type",param_1 >> 0x20);
+              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x2cd,
+               "No cache entry for device %08xxxxxxxxx with unknown type");
 LAB_0010fb4c:
     param_4 = (undefined8 *)0xfffffff5;
   }
   else if (__s == (uint *)0x0) {
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager.c",0x2e5,"Input cache full");
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x2e5,"Input cache full");
     param_4 = (undefined8 *)0xfffffff4;
   }
   else {
     memset(__s,0,0x4a8);
-    *(ulong *)(__s + 2) = param_1;
+    *(long *)(__s + 2) = param_1;
     __s[4] = param_2;
     __s[5] = param_3;
     *__s = 1;
@@ -8670,12 +8580,12 @@ LAB_0010fb4c:
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
       param_4 = (undefined8 *)0xfffffff4;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x2dd,
-                 "Failed to queue cache update with error %i",0xfffffff4);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x2dd,
+                 "Failed to queue cache update with error %i");
       memset(__s,0,0x4a8);
     }
     else {
@@ -8747,8 +8657,7 @@ LAB_0010fb98:
 
 // ==== 0010fc4c  pulsar_mgr_input_get_cached_data  size=16
 
-
-void pulsar_mgr_input_get_cached_data(undefined8 param_1,undefined8 param_2)
+void pulsar_mgr_input_get_cached_data(long param_1,undefined8 *param_2)
 
 {
   pulsar_mgr_input_get_cached_data_with_type(param_1,0,0,param_2);
@@ -8758,35 +8667,28 @@ void pulsar_mgr_input_get_cached_data(undefined8 param_1,undefined8 param_2)
 
 // ==== 0010fc5c  syncboss_wireless_command_thread  size=3552
 
-
-undefined8 syncboss_wireless_command_thread(long param_1)
+undefined8 syncboss_wireless_command_thread(long *param_1)
 
 {
-  long lVar1;
-  char *pcVar2;
-  char cVar3;
-  long lVar4;
-  bool bVar5;
-  uint uVar6;
-  int iVar7;
-  long lVar8;
-  undefined8 uVar9;
-  undefined1 uVar10;
+  void *pvVar1;
+  char cVar2;
+  long lVar3;
+  bool bVar4;
+  uint uVar5;
+  byte bVar6;
+  uint uVar7;
+  int iVar8;
+  ulong uVar9;
+  int *piVar10;
   ulong uVar11;
-  undefined1 uVar12;
-  undefined2 uVar13;
+  char *pcVar12;
+  ulong uVar13;
   ulong uVar14;
-  int *piVar15;
+  uint *puVar15;
   char cVar16;
-  ulong uVar17;
-  uint uVar18;
-  ulong uVar19;
-  int *piVar20;
-  long lVar21;
-  ulong *puVar22;
-  undefined4 *puVar23;
-  undefined4 uVar24;
-  undefined4 uVar25;
+  int *piVar17;
+  long lVar18;
+  undefined8 *puVar19;
   undefined8 local_170;
   undefined8 uStack_168;
   undefined8 uStack_160;
@@ -8806,8 +8708,8 @@ undefined8 syncboss_wireless_command_thread(long param_1)
   undefined8 uStack_100;
   undefined8 uStack_f8;
   undefined8 local_f0;
-  undefined8 uStack_e8;
-  ulong local_e0;
+  long lStack_e8;
+  undefined8 local_e0;
   code *pcStack_d8;
   undefined8 local_d0;
   undefined8 uStack_c8;
@@ -8819,104 +8721,110 @@ undefined8 syncboss_wireless_command_thread(long param_1)
   undefined8 uStack_98;
   undefined8 local_90;
   undefined8 uStack_88;
-  undefined8 local_80;
-  undefined8 uStack_78;
+  void *local_80;
+  byte *pbStack_78;
   undefined8 local_70;
   long local_68;
   
-  lVar4 = tpidr_el0;
-  local_68 = *(long *)(lVar4 + 0x28);
+  lVar3 = tpidr_el0;
+  local_68 = *(long *)(lVar3 + 0x28);
   osal_mutex_lock(DAT_0015a2d8);
   if (DAT_0015a2f1 != '\0') {
 LAB_00110988:
-    iVar7 = osal_mutex_unlock(DAT_0015a2d8);
-    if (*(long *)(lVar4 + 0x28) != local_68) {
+    iVar8 = osal_mutex_unlock(DAT_0015a2d8);
+    if (*(long *)(lVar3 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
-      __stack_chk_fail(iVar7);
+      __stack_chk_fail(iVar8);
     }
     return 0;
   }
-  lVar1 = (long)&uStack_c8 + 1;
+  pvVar1 = (void *)((long)&uStack_c8 + 1);
 LAB_001108ac:
   do {
     local_70 = 0;
     uStack_88 = 0;
     local_90 = 0;
-    uStack_78 = 0;
-    local_80 = 0;
+    pbStack_78 = (byte *)0x0;
+    local_80 = (void *)0x0;
     uStack_a8 = 0;
     local_b0 = 0;
     uStack_98 = 0;
     local_a0 = 0;
-    uStack_c8 = 0;
+    uStack_c8 = (int *)0x0;
     local_d0 = 0;
-    uStack_b8 = 0;
-    local_c0 = 0;
-    uStack_e8 = 0;
+    uStack_b8 = (undefined *)0x0;
+    local_c0 = (int *)0x0;
+    lStack_e8 = 0;
     local_f0 = 0;
     pcStack_d8 = (code *)0x0;
     local_e0 = 0;
     if (DAT_0015b3f8 == DAT_0015b3fc) goto LAB_00110970;
-    uVar18 = DAT_0015b3fc + 0x20;
+    uVar7 = DAT_0015b3fc + 0x20;
     if (-1 < DAT_0015b3fc + 1) {
-      uVar18 = DAT_0015b3fc + 1;
+      uVar7 = DAT_0015b3fc + 1;
     }
-    DAT_0015b3fc = (DAT_0015b3fc + 1) - (uVar18 & 0xffffffe0);
-    lVar21 = (long)DAT_0015b3fc * 0x88;
-    uStack_e8 = *(undefined8 *)(&DAT_0015a300 + lVar21);
-    local_f0 = *(undefined8 *)(&DAT_0015a2f8 + lVar21);
-    pcStack_d8 = *(code **)(&DAT_0015a310 + lVar21);
-    local_e0 = *(ulong *)(&DAT_0015a308 + lVar21);
-    uStack_c8 = *(ulong *)(&DAT_0015a320 + lVar21);
-    local_d0 = *(undefined8 *)(&DAT_0015a318 + lVar21);
-    uStack_b8 = *(undefined8 *)(&DAT_0015a330 + lVar21);
-    local_c0 = *(undefined8 *)(&DAT_0015a328 + lVar21);
-    local_70 = *(undefined8 *)(&DAT_0015a378 + lVar21);
-    uStack_a8 = *(undefined8 *)(lVar21 + 0x15a340);
-    local_b0 = *(undefined8 *)(&DAT_0015a338 + lVar21);
-    uStack_98 = *(undefined8 *)(lVar21 + 0x15a350);
-    local_a0 = *(undefined8 *)(&DAT_0015a348 + lVar21);
-    uStack_88 = *(undefined8 *)(lVar21 + 0x15a360);
-    local_90 = *(undefined8 *)(&DAT_0015a358 + lVar21);
-    uStack_78 = *(undefined8 *)(&DAT_0015a370 + lVar21);
-    local_80 = *(undefined8 *)(&DAT_0015a368 + lVar21);
+    DAT_0015b3fc = (DAT_0015b3fc + 1) - (uVar7 & 0xffffffe0);
+    lVar18 = (long)DAT_0015b3fc * 0x88;
+    lStack_e8 = *(long *)(&DAT_0015a300 + lVar18);
+    local_f0 = *(undefined8 *)(&DAT_0015a2f8 + lVar18);
+    pcStack_d8 = *(code **)(&DAT_0015a310 + lVar18);
+    local_e0 = *(undefined8 *)(&DAT_0015a308 + lVar18);
+    uStack_c8 = *(int **)(&DAT_0015a320 + lVar18);
+    local_d0 = *(undefined8 *)(&DAT_0015a318 + lVar18);
+    uStack_b8 = *(undefined **)(&DAT_0015a330 + lVar18);
+    local_c0 = *(int **)(&DAT_0015a328 + lVar18);
+    local_70 = *(undefined8 *)(&DAT_0015a378 + lVar18);
+    uStack_a8 = *(undefined8 *)(lVar18 + 0x15a340);
+    local_b0 = *(undefined8 *)(&DAT_0015a338 + lVar18);
+    uStack_98 = *(undefined8 *)(lVar18 + 0x15a350);
+    local_a0 = *(undefined8 *)(&DAT_0015a348 + lVar18);
+    uStack_88 = *(undefined8 *)(lVar18 + 0x15a360);
+    local_90 = *(undefined8 *)(&DAT_0015a358 + lVar18);
+    pbStack_78 = *(byte **)(&DAT_0015a370 + lVar18);
+    local_80 = *(void **)(&DAT_0015a368 + lVar18);
     if ((int)local_f0 == 0) goto LAB_00110970;
     osal_mutex_unlock(DAT_0015a2d8);
-    uVar17 = uStack_c8;
+    piVar17 = uStack_c8;
     switch((int)local_f0) {
     case 1:
-      iVar7 = pulsar_read(param_1,uStack_e8,uStack_c8 & 0xff,lVar1,uStack_88._1_1_,local_80,
-                          uStack_78);
+      uVar7 = pulsar_read(param_1,lStack_e8,(byte)uStack_c8,pvVar1,uStack_88._1_1_,local_80,
+                          pbStack_78);
+      uVar9 = (ulong)uVar7;
       break;
     case 2:
-      iVar7 = pulsar_write(param_1,uStack_e8,uStack_c8 & 0xff,lVar1,uStack_88._1_1_,
-                           local_e0 & 0xffff);
+      uVar7 = pulsar_write(param_1,lStack_e8,(uint)(byte)uStack_c8,pvVar1,uStack_88._1_1_,
+                           (undefined2)local_e0);
+      uVar9 = (ulong)uVar7;
       break;
     case 3:
-      iVar7 = pulsar_enqueue_write
-                        (param_1,uStack_e8,uStack_c8 & 0xff,lVar1,uStack_88._1_1_,local_e0 & 0xffff)
-      ;
+      uVar7 = pulsar_enqueue_write
+                        (param_1,lStack_e8,(uint)(byte)uStack_c8,pvVar1,uStack_88._1_1_,
+                         (undefined2)local_e0);
+      uVar9 = (ulong)uVar7;
       break;
     case 4:
-      iVar7 = input_pair(param_1,uStack_e8);
+      uVar7 = input_pair(param_1,lStack_e8);
+      uVar9 = (ulong)uVar7;
       break;
     case 5:
-      iVar7 = enumerate_advertising_devices(param_1,uStack_c8,local_c0);
+      uVar7 = enumerate_advertising_devices(param_1,uStack_c8,local_c0);
+      uVar9 = (ulong)uVar7;
       break;
     case 6:
       DAT_0015fe94 = 3;
-      iVar7 = input_update_firmware(param_1,uStack_e8,uStack_c8,local_c0,uStack_b8,local_b0);
+      uVar7 = input_update_firmware(param_1,lStack_e8,uStack_c8,local_c0,uStack_b8,local_b0);
+      uVar9 = (ulong)uVar7;
       DAT_0015fe94 = 1;
-      break;
+      goto joined_r0x00110350;
     case 7:
-      uVar18 = (uint)uStack_c8;
+      uVar7 = (uint)uStack_c8;
       if ((uint)uStack_c8 != 0xffffffff) {
         osal_mutex_lock(DAT_0015a2d8);
-        uVar6 = DAT_0015b400;
+        uVar5 = DAT_0015b400;
         osal_mutex_unlock(DAT_0015a2d8);
-        if (uVar18 <= uVar6) {
-          iVar7 = 0;
-          break;
+        if (uVar7 <= uVar5) {
+          uVar9 = 0;
+          goto joined_r0x00110350;
         }
       }
       uStack_130 = 0;
@@ -8929,77 +8837,77 @@ LAB_001108ac:
       local_170 = 0;
       uStack_158 = 0;
       uStack_160 = 0;
-      osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-      iVar7 = syncboss_pulsar_get_connected_devices(param_1,&local_170);
-      osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-      if (iVar7 == 0) {
+      osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+      uVar11 = syncboss_pulsar_get_connected_devices(param_1,(long)&local_170);
+      uVar9 = uVar11 & 0xffffffff;
+      osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+      if ((int)uVar11 == 0) {
         osal_mutex_lock(DAT_0015a2d8);
-        uVar17 = 0;
-        bVar5 = false;
+        uVar11 = 0;
+        bVar4 = false;
         do {
-          if ((&DAT_0015b408)[uVar17 * 0x12a] == 3) {
-            pcVar2 = &DAT_0015b424 + uVar17 * 0x4a8;
-            uVar19 = local_170 >> 0x20 & 0xff;
-            cVar3 = *pcVar2;
-            piVar20 = &DAT_0015b408 + uVar17 * 0x12a;
-            if (uVar19 != 0) {
-              uVar11 = (&DAT_0015b410)[uVar17 * 0x95];
+          if ((&DAT_0015b408)[uVar11 * 0x12a] == 3) {
+            pcVar12 = &DAT_0015b424 + uVar11 * 0x4a8;
+            uVar13 = local_170 >> 0x20 & 0xff;
+            cVar2 = *pcVar12;
+            piVar17 = &DAT_0015b408 + uVar11 * 0x12a;
+            if (uVar13 != 0) {
               uVar14 = 0;
-              piVar15 = (int *)((long)&uStack_160 + 1);
+              puVar15 = (uint *)((long)&uStack_160 + 1);
               do {
-                if (*(ulong *)(piVar15 + -3) == uVar11) {
-                  *pcVar2 = '\x01';
+                if (*(long *)(puVar15 + -3) == (&DAT_0015b410)[uVar11 * 0x95]) {
+                  *pcVar12 = '\x01';
                   if ((int)uVar14 < 0) {
                     /* WARNING: Subroutine does not return */
                     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c"
                               ,0x24b,"int input_refresh_cache(syncboss_handle, uint32_t)",
                               "idx_in_connected_list >= 0");
                   }
-                  if (*piVar15 != (&DAT_0015b41c)[uVar17 * 0x12a]) {
+                  if (*puVar15 != (&DAT_0015b41c)[uVar11 * 0x12a]) {
                     cVar16 = '\x01';
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x253,
+                              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x253,
                                "Controller %08xxxxxxxxx connection id changed.  Forcing refresh of cache due to likely controller reset"
-                               ,uVar11 >> 0x20);
-                    if (*piVar20 == 3) goto LAB_00110208;
+                              );
+                    if (*piVar17 == 3) goto LAB_00110208;
                     goto LAB_00110290;
                   }
                   cVar16 = '\x01';
                   goto LAB_001102a4;
                 }
                 uVar14 = uVar14 + 1;
-                piVar15 = piVar15 + 4;
-              } while (uVar14 < uVar19);
+                puVar15 = puVar15 + 4;
+              } while (uVar14 < uVar13);
             }
             cVar16 = '\0';
-            *pcVar2 = '\0';
+            *pcVar12 = '\0';
 LAB_00110208:
-            if ((int)(&DAT_0015b420)[uVar17 * 0x12a] < 1) {
+            if ((int)(&DAT_0015b420)[uVar11 * 0x12a] < 1) {
 LAB_00110290:
-              memset(piVar20,0,0x4a8);
+              memset(piVar17,0,0x4a8);
             }
             else {
-              *piVar20 = 2;
+              *piVar17 = 2;
             }
 LAB_001102a4:
-            bVar5 = (bool)(bVar5 | cVar16 != cVar3);
+            bVar4 = (bool)(bVar4 | cVar16 != cVar2);
           }
-          uVar17 = uVar17 + 1;
-        } while (uVar17 < 0x10);
+          uVar11 = uVar11 + 1;
+        } while (uVar11 < 0x10);
         osal_mutex_unlock(DAT_0015a2d8);
         if (local_170._4_1_ != '\0') {
-          uVar17 = 0;
-          piVar20 = (int *)((long)&uStack_160 + 1);
+          uVar11 = 0;
+          puVar15 = (uint *)((long)&uStack_160 + 1);
           do {
             pulsar_mgr_input_get_cached_data_with_type
-                      (*(undefined8 *)(piVar20 + -3),piVar20[-1],*piVar20,0);
-            uVar17 = uVar17 + 1;
-            piVar20 = piVar20 + 4;
-          } while (uVar17 < (local_170 >> 0x20 & 0xff));
+                      (*(long *)(puVar15 + -3),puVar15[-1],*puVar15,(undefined8 *)0x0);
+            uVar11 = uVar11 + 1;
+            puVar15 = puVar15 + 4;
+          } while (uVar11 < (local_170 >> 0x20 & 0xff));
         }
         osal_mutex_lock(DAT_0015a2d8);
         DAT_0015b400 = (uint)local_170;
-        if (bVar5) {
+        if (bVar4) {
           DAT_0015b404 = DAT_0015b404 + 1;
           osal_cnd_signal(DAT_0015fe88);
         }
@@ -9007,198 +8915,204 @@ LAB_001102a4:
       }
       else {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x234,
-                   "Failed to get connected devices: %d",iVar7);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x234,
+                   "Failed to get connected devices: %d");
       }
-      break;
+      goto joined_r0x00110350;
     case 8:
-      lVar21 = get_syncboss_pulsar_type_info(*(undefined4 *)(uStack_c8 + 0x10));
-      if (lVar21 == 0) {
-        iVar7 = -0x16;
+      pcVar12 = get_syncboss_pulsar_type_info((ulong)(uint)uStack_c8[4]);
+      if (pcVar12 == (char *)0x0) {
+        uVar9 = 0xffffffea;
       }
       else {
-        uVar9 = sidechannel_client_init
-                          (uVar17 + 0x20,0x80,*(undefined1 *)(lVar21 + 8),sidechannel_log_fn);
-        *(undefined8 *)(uVar17 + 0xa0) = uVar9;
+        piVar10 = sidechannel_client_init
+                            (piVar17 + 8,0x80,(uint)(byte)pcVar12[8],sidechannel_log_fn);
+        *(int **)(piVar17 + 0x28) = piVar10;
         local_170 = CONCAT71(local_170._1_7_,0x1c);
-        iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x24,0,0,
-                            (undefined8 *)(uVar17 + 0x3f2),&local_170);
+        uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x24,(void *)0x0,0,
+                            (undefined8 *)((long)piVar17 + 0x3f2),(byte *)&local_170);
         if (DAT_00146480 == '\0') {
-          if (iVar7 == 0) {
-            uVar19 = pulsar_mgr_input_fw_up_to_date_by_cache(uVar17);
+          uVar9 = (ulong)uVar7;
+          if (uVar7 == 0) {
+            bVar6 = pulsar_mgr_input_fw_up_to_date_by_cache(piVar17);
             local_170 = CONCAT71(local_170._1_7_,0x1c);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x25,0,0,uVar17 + 0x41d,
-                                &local_170);
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x25,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x41d),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register fwver_dm read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,0x10);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x32,0,0,uVar17 + 0x439,
-                                &local_170);
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x32,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x439),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register imu_config read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,0x10);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x31,0,0,uVar17 + 0x449,
-                                &local_170);
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x31,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x449),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register imu_info read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,0x10);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),3,0,0,uVar17 + 0x459,&local_170)
-            ;
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),3,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x459),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register assembly_sn read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,0x10);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),2,0,0,uVar17 + 0x469,&local_170)
-            ;
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),2,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x469),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register pcb_sn read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,0x20);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),1,0,0,uVar17 + 0x479,&local_170)
-            ;
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),1,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x479),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register device_desc read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
             local_170 = CONCAT71(local_170._1_7_,9);
-            iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x2f,0,0,uVar17 + 0x499,
-                                &local_170);
-            if (iVar7 != 0) {
-              if ((uVar19 & 1) != 0) break;
+            uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x2f,(void *)0x0,0,
+                                (void *)((long)piVar17 + 0x499),(byte *)&local_170);
+            if (uVar7 != 0) {
+              uVar9 = (ulong)uVar7;
+              if ((bVar6 & 1) != 0) goto joined_r0x00110350;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1f8,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1f8,
                          "Ignoring register battery_info read failure (%i) since the firmware is not up-to-date"
-                         ,iVar7);
+                        );
             }
-            cVar3 = *(char *)(lVar21 + 1);
-            if (cVar3 == '\x14') {
+            cVar2 = pcVar12[1];
+            if (cVar2 == '\x14') {
               local_170 = CONCAT71(local_170._1_7_,6);
-              iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x10,0,0,uVar17 + 0x4a2,
-                                  &local_170);
-              if (iVar7 != 0) {
-                if ((uVar19 & 1) != 0) break;
+              uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x10,(void *)0x0,0,
+                                  (void *)((long)piVar17 + 0x4a2),(byte *)&local_170);
+              if (uVar7 != 0) {
+                uVar9 = (ulong)uVar7;
+                if ((bVar6 & 1) != 0) goto joined_r0x00110350;
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x1fc,
+                          ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x1fc,
                            "Ignoring register peripheral_mcu_metadata read failure (%i) since the firmware is not up-to-date"
-                           ,iVar7);
+                          );
               }
-              cVar3 = *(char *)(lVar21 + 1);
+              cVar2 = pcVar12[1];
             }
-            if ((cVar3 == '\x14') || (cVar3 == '\x11')) {
+            if ((cVar2 == '\x14') || (cVar2 == '\x11')) {
               local_170 = CONCAT71(local_170._1_7_,0xf);
-              iVar7 = pulsar_read(param_1,*(undefined8 *)(uVar17 + 8),0x34,0,0,uVar17 + 0x40e,
-                                  &local_170);
-              if (iVar7 != 0) {
-                if ((uVar19 & 1) != 0) break;
+              uVar7 = pulsar_read(param_1,*(undefined8 *)(piVar17 + 2),0x34,(void *)0x0,0,
+                                  (void *)((long)piVar17 + 0x40e),(byte *)&local_170);
+              if (uVar7 != 0) {
+                uVar9 = (ulong)uVar7;
+                if ((bVar6 & 1) != 0) goto joined_r0x00110350;
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x203,
+                          ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x203,
                            "Ignoring register assert_info read failure (%i) since the firmware is not up-to-date"
-                           ,iVar7);
+                          );
               }
-              iVar7 = syncboss_hal_input_check_for_assert(param_1,uVar17);
-              if (iVar7 != 0) {
+              uVar7 = syncboss_hal_input_check_for_assert(param_1,(long)piVar17);
+              uVar9 = (ulong)uVar7;
+              if (uVar7 != 0) {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x206,
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x206,
                            "Failed reading assert data from input device");
               }
             }
             else {
-              iVar7 = 0;
+              uVar9 = 0;
             }
-            if (*(int *)(lVar21 + 0x94) == 1) {
-              if (*(char *)(lVar21 + 1) == '\x14') {
+            if (*(int *)(pcVar12 + 0x94) == 1) {
+              if (pcVar12[1] == '\x14') {
                 DAT_00146038._4_4_ = 0x22;
               }
-              else if (*(char *)(lVar21 + 1) == '\x11') {
+              else if (pcVar12[1] == '\x11') {
                 DAT_00146038._4_4_ = 0x13;
               }
               else {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x193,
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x193,
                            "Attempting to set IRLED config for invalid controller type");
               }
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x19c,
-                         "%08xxxxxxxxx: Configuring IR LED to ontime = %d, period = %d, delay = %d",
-                         *(undefined4 *)(uVar17 + 0xc),DAT_00146038._4_4_,(undefined4)DAT_00146038,
-                         DAT_00146040);
-              iVar7 = pulsar_write(param_1,*(undefined8 *)(uVar17 + 8),0x28,&DAT_00146038,0xc,0x960)
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x19c,
+                         "%08xxxxxxxxx: Configuring IR LED to ontime = %d, period = %d, delay = %d")
               ;
+              uVar7 = pulsar_write(param_1,*(undefined8 *)(piVar17 + 2),0x28,&DAT_00146038,0xc,0x960
+                                  );
+              uVar9 = (ulong)uVar7;
             }
-            break;
+            goto joined_r0x00110350;
           }
-          uVar10 = *(undefined1 *)(uVar17 + 0x3f2);
-          uVar12 = *(undefined1 *)(uVar17 + 0x3f3);
-          uVar13 = *(undefined2 *)(uVar17 + 0x3f4);
         }
         else {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x1cc,
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x1cc,
                      "Simulating fw version read failure");
-          uVar13 = 0;
-          uVar12 = 0;
-          uVar10 = 0;
-          *(undefined4 *)(uVar17 + 0x40a) = 0;
-          *(undefined8 *)(uVar17 + 0x3fa) = 0;
-          *(undefined8 *)(uVar17 + 0x402) = 0;
-          *(undefined8 *)(uVar17 + 0x3f2) = 0;
+          *(undefined4 *)((long)piVar17 + 0x40a) = 0;
+          *(undefined8 *)((long)piVar17 + 0x3fa) = 0;
+          *(undefined8 *)((long)piVar17 + 0x402) = 0;
+          *(undefined8 *)((long)piVar17 + 0x3f2) = 0;
           DAT_00146480 = '\0';
-          iVar7 = -1;
+          uVar9 = 0xffffffff;
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x1d8,
-                   "Failed to read firmware version register with error %i, version: %i.%i.%i",iVar7
-                   ,uVar10,uVar12,uVar13);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x1d8,
+                   "Failed to read firmware version register with error %i, version: %i.%i.%i");
       }
-      break;
+      goto joined_r0x00110350;
     case 9:
       DAT_0015fe94 = 2;
-      iVar7 = syncboss_pulsar_start_bm(param_1);
+      uVar7 = syncboss_pulsar_start_bm(param_1);
+      uVar9 = (ulong)uVar7;
       break;
     case 10:
       DAT_0015fe94 = 1;
-      iVar7 = syncboss_pulsar_stop_bm(param_1);
+      uVar7 = syncboss_pulsar_stop_bm(param_1);
+      uVar9 = (ulong)uVar7;
       osal_mutex_lock(DAT_0015a2d8);
-      piVar20 = &DAT_0015b408;
-      lVar21 = 0x10;
+      piVar17 = &DAT_0015b408;
+      lVar18 = 0x10;
       do {
-        if ((*piVar20 == 3) && (0 < piVar20[6])) {
-          *piVar20 = 2;
+        if ((*piVar17 == 3) && (0 < piVar17[6])) {
+          *piVar17 = 2;
         }
         else {
-          memset(piVar20,0,0x4a8);
+          memset(piVar17,0,0x4a8);
         }
-        lVar21 = lVar21 + -1;
-        piVar20 = piVar20 + 0x12a;
-      } while (lVar21 != 0);
+        lVar18 = lVar18 + -1;
+        piVar17 = piVar17 + 0x12a;
+      } while (lVar18 != 0);
       osal_mutex_unlock(DAT_0015a2d8);
-      break;
+      goto joined_r0x00110350;
     case 0xb:
       uStack_108 = 0;
       local_110 = 0;
@@ -9219,7 +9133,7 @@ LAB_001102a4:
       uStack_158 = 0;
       uStack_160 = 0;
       osal_mutex_lock(DAT_0015a2d8);
-      if ((char)uStack_c8 != '\0') {
+      if ((byte)uStack_c8 != '\0') {
         DAT_00146038._0_4_ = uStack_c8._4_4_;
       }
       if ((char)local_c0 != '\0') {
@@ -9228,74 +9142,73 @@ LAB_001102a4:
       if ((char)uStack_b8 != '\0') {
         DAT_00146040 = uStack_b8._4_4_;
       }
-      uVar18 = 0;
-      lVar21 = 0x10;
-      puVar23 = &DAT_0015b418;
+      uVar7 = 0;
+      lVar18 = 0x10;
+      puVar15 = &DAT_0015b418;
       do {
-        if (((puVar23[-4] == 3) && (lVar8 = get_syncboss_pulsar_type_info(*puVar23), lVar8 != 0)) &&
-           (*(int *)(lVar8 + 0x94) == 1)) {
-          (&local_170)[(int)uVar18] = *(undefined8 *)(puVar23 + -2);
-          uVar18 = uVar18 + 1;
+        if (((puVar15[-4] == 3) &&
+            (pcVar12 = get_syncboss_pulsar_type_info((ulong)*puVar15), pcVar12 != (char *)0x0)) &&
+           (*(int *)(pcVar12 + 0x94) == 1)) {
+          (&local_170)[(int)uVar7] = *(undefined8 *)(puVar15 + -2);
+          uVar7 = uVar7 + 1;
         }
-        lVar21 = lVar21 + -1;
-        puVar23 = puVar23 + 0x12a;
-      } while (lVar21 != 0);
+        lVar18 = lVar18 + -1;
+        puVar15 = puVar15 + 0x12a;
+      } while (lVar18 != 0);
       osal_mutex_unlock(DAT_0015a2d8);
-      if (uVar18 == 0) {
+      if (uVar7 == 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x331,
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x331,
                    "No IRLED tracked controllers connected/ready");
       }
       else {
-        uVar24 = DAT_00146038._4_4_;
-        uVar25 = DAT_00146040;
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x33a,
-                   "Setting controller LED config to period: %uus, on-time: %uus, delay: %dus",
-                   (undefined4)DAT_00146038,DAT_00146038._4_4_,DAT_00146040);
-        if (0 < (int)uVar18) {
-          uVar17 = (ulong)uVar18;
-          puVar22 = &local_170;
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x33a,
+                   "Setting controller LED config to period: %uus, on-time: %uus, delay: %dus");
+        if (0 < (int)uVar7) {
+          uVar9 = (ulong)uVar7;
+          puVar19 = &local_170;
           do {
-            uVar19 = *puVar22;
-            iVar7 = pulsar_write(param_1,uVar19,0x28,&DAT_00146038,0xc,0x960);
-            if (iVar7 != 0) {
+            iVar8 = pulsar_write(param_1,*puVar19,0x28,&DAT_00146038,0xc,0x960);
+            if (iVar8 != 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x349,
-                         "Failed to update input led config for controller %08xxxxxxxxx",
-                         uVar19 >> 0x20,uVar24,uVar25);
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x349,
+                         "Failed to update input led config for controller %08xxxxxxxxx");
             }
-            uVar17 = uVar17 - 1;
-            puVar22 = puVar22 + 1;
-          } while (uVar17 != 0);
+            uVar9 = uVar9 - 1;
+            puVar19 = puVar19 + 1;
+          } while (uVar9 != 0);
         }
       }
-      iVar7 = 0;
-      break;
+      uVar9 = 0;
+      goto joined_r0x00110350;
     case 0xc:
-      uVar9 = 0x4b;
+      uVar7 = 0x4b;
       goto LAB_0010fd00;
     case 0xd:
-      uVar9 = 0x4d;
+      uVar7 = 0x4d;
 LAB_0010fd00:
-      iVar7 = pulsar_mgr_set_tx_power_internal(param_1,&uStack_c8,uVar9);
+      uVar9 = pulsar_mgr_set_tx_power_internal(param_1,(undefined1 *)&uStack_c8,uVar7);
       break;
     default:
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c"
                 ,0x412,"void *syncboss_wireless_command_thread(void *)","false");
     }
+    uVar9 = uVar9 & 0xffffffff;
+joined_r0x00110350:
     if (pcStack_d8 != (code *)0x0) {
-      (*pcStack_d8)(iVar7,local_d0);
+      (*pcStack_d8)(uVar9,local_d0);
     }
     osal_mutex_lock(DAT_0015a2d8);
   } while (DAT_0015a2f1 == '\0');
   goto LAB_00110988;
 LAB_00110970:
-  iVar7 = osal_cnd_wait_for(DAT_0015a2e0,DAT_0015a2d8,0xffffffff);
-  if (iVar7 != 0) {
+  iVar8 = osal_cnd_wait_for(DAT_0015a2e0,DAT_0015a2d8,0xffffffff);
+  if (iVar8 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x3ba,"Failed to wait for command work");
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x3ba,
+               "Failed to wait for command work");
                     /* WARNING: Subroutine does not return */
     abort();
   }
@@ -9306,18 +9219,16 @@ LAB_00110970:
 
 // ==== 00110a3c  pulsar_mgr_set_tx_power_internal  size=476
 
-
-undefined8 pulsar_mgr_set_tx_power_internal(undefined8 param_1,char *param_2,uint param_3)
+undefined8 pulsar_mgr_set_tx_power_internal(long *param_1,undefined1 *param_2,uint param_3)
 
 {
-  char *pcVar1;
-  int iVar2;
+  int iVar1;
+  undefined8 uVar2;
   long lVar3;
   undefined8 *puVar4;
   uint uVar5;
-  undefined8 uVar6;
-  ulong uVar7;
-  char local_d8 [8];
+  ulong uVar6;
+  undefined1 local_d8 [8];
   undefined8 local_d0 [16];
   
   local_d0[0xd] = 0;
@@ -9350,62 +9261,54 @@ undefined8 pulsar_mgr_set_tx_power_internal(undefined8 param_1,char *param_2,uin
       lVar3 = lVar3 + -1;
       puVar4 = puVar4 + 0x95;
     } while (lVar3 != 0);
-    pcVar1 = "";
-    if ((param_3 & 0xff) != 0x4b) {
-      pcVar1 = "filter ";
-    }
     osal_mutex_unlock(DAT_0015a2d8);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x372,
-               "Setting %stransmit power for all connected controllers to %d dBm",pcVar1,
-               (int)*param_2);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x372,
+               "Setting %stransmit power for all connected controllers to %d dBm");
     if (0 < (int)uVar5) {
-      uVar7 = (ulong)uVar5;
+      uVar6 = (ulong)uVar5;
       puVar4 = local_d0;
       do {
-        uVar6 = *puVar4;
-        iVar2 = pulsar_write(param_1,uVar6,param_3,local_d8,1,0x960);
-        if (iVar2 != 0) {
+        iVar1 = pulsar_write(param_1,*puVar4,param_3,local_d8,1,0x960);
+        if (iVar1 != 0) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x380,
-                     "Failed to update %stransmit power for controller %08xxxxxxxxx",pcVar1,
-                     (int)((ulong)uVar6 >> 0x20));
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x380,
+                     "Failed to update %stransmit power for controller %08xxxxxxxxx");
         }
-        uVar7 = uVar7 - 1;
+        uVar6 = uVar6 - 1;
         puVar4 = puVar4 + 1;
-      } while (uVar7 != 0);
+      } while (uVar6 != 0);
     }
-    uVar6 = 0;
+    uVar2 = 0;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x358,"Invalid register: %d",param_3 & 0xff);
-    uVar6 = 0xffffffea;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x358,"Invalid register: %d");
+    uVar2 = 0xffffffea;
   }
-  return uVar6;
+  return uVar2;
 }
 
 
 // ==== 00110c18  pulsar_mgr_init_and_start  size=396
 
-
 int pulsar_mgr_init_and_start(void *param_1)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  uint uVar2;
   char *pcVar3;
-  undefined1 local_28 [8];
+  char local_28 [8];
   
   memset(&DAT_0015a2d8,0,0x5bf0);
-  local_28[0] = 1;
-  DAT_0015a2d8 = (pthread_mutex_t *)osal_mutex_create_with_options(local_28);
+  local_28[0] = '\x01';
+  DAT_0015a2d8 = osal_mutex_create_with_options(local_28);
   if (DAT_0015a2d8 == (pthread_mutex_t *)0x0) {
     pcVar3 = "Failed to allocate pulsar manager mutex";
     uVar2 = 0x428;
   }
   else {
-    DAT_0015a2e0 = (pthread_cond_t *)osal_cnd_create();
+    DAT_0015a2e0 = osal_cnd_create();
     if (DAT_0015a2e0 != (pthread_cond_t *)0x0) {
       DAT_0015fe88 = osal_cnd_create();
       iVar1 = pthread_create(&DAT_0015a2e8,(pthread_attr_t *)0x0,syncboss_wireless_command_thread,
@@ -9418,14 +9321,14 @@ int pulsar_mgr_init_and_start(void *param_1)
         return 0;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x438,
-                 "Failed to create wireless manager thread with error %i",iVar1);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x438,
+                 "Failed to create wireless manager thread with error %i");
       goto LAB_00110d24;
     }
     pcVar3 = "Failed to allocate pulsar manager condition";
     uVar2 = 0x42e;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager.c",uVar2,pcVar3);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",uVar2,pcVar3);
   iVar1 = -0xc;
 LAB_00110d24:
   if (DAT_0015a2f0 != '\0') {
@@ -9442,28 +9345,25 @@ LAB_00110d24:
 
 // ==== 00110da4  pulsar_mgr_refresh_device_cache  size=408
 
-
 ulong pulsar_mgr_refresh_device_cache(undefined4 param_1,ulong param_2)
 
 {
   long lVar1;
   int iVar2;
-  undefined2 uVar3;
-  uint uVar4;
-  ulong uVar5;
+  uint uVar3;
+  ulong uVar4;
   
-  uVar3 = DAT_00146590;
   if (DAT_0015fe98 != '\0') {
     osal_mutex_lock(DAT_0015a2d8);
     if ((DAT_0015fe94 == 2) || ((param_2 & 1) != 0)) {
-      uVar4 = DAT_0015b3f8 + 0x20;
+      uVar3 = DAT_0015b3f8 + 0x20;
       if (-1 < DAT_0015b3f8 + 1) {
-        uVar4 = DAT_0015b3f8 + 1;
+        uVar3 = DAT_0015b3f8 + 1;
       }
-      iVar2 = (DAT_0015b3f8 + 1) - (uVar4 & 0xffffffe0);
+      iVar2 = (DAT_0015b3f8 + 1) - (uVar3 & 0xffffffe0);
       if (iVar2 == DAT_0015b3fc) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                    "No more room in wireless work queue, dropping request");
       }
       else {
@@ -9496,25 +9396,23 @@ ulong pulsar_mgr_refresh_device_cache(undefined4 param_1,ulong param_2)
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x790,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x790,
                  "Skipping full cache update since we\'re not in beacon mode");
     }
-    uVar4 = osal_mutex_unlock(DAT_0015a2d8);
-    return (ulong)uVar4;
+    uVar3 = osal_mutex_unlock(DAT_0015a2d8);
+    return (ulong)uVar3;
   }
-  uVar5 = syncboss_logging_should_rate_limit(&DAT_00146588,5000);
-  if ((uVar5 & 1) == 0) {
-    uVar5 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x78a,
-                       "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                       "pulsar_mgr_refresh_device_cache");
+  uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146588,5000);
+  if ((uVar4 & 1) == 0) {
+    uVar4 = syncboss_log_fmt_str
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x78a,
+                       "s:%u Attempted call to %s before pulsar_manager initialized.");
   }
-  return uVar5;
+  return uVar4;
 }
 
 
 // ==== 00110f3c  pulsar_mgr_stop  size=80
-
 
 ulong pulsar_mgr_stop(ulong param_1)
 
@@ -9536,17 +9434,16 @@ ulong pulsar_mgr_stop(ulong param_1)
 
 // ==== 00110f8c  pulsar_mgr_destroy  size=116
 
-
 void pulsar_mgr_destroy(void)
 
 {
   if (DAT_0015a2f0 == '\0') {
     osal_cnd_destroy(DAT_0015fe88);
-    if (DAT_0015a2e0 != 0) {
-      osal_cnd_destroy();
+    if (DAT_0015a2e0 != (pthread_cond_t *)0x0) {
+      osal_cnd_destroy(DAT_0015a2e0);
     }
-    if (DAT_0015a2d8 != 0) {
-      osal_mutex_destroy();
+    if (DAT_0015a2d8 != (pthread_mutex_t *)0x0) {
+      osal_mutex_destroy(DAT_0015a2d8);
     }
     memset(&DAT_0015a2d8,0,0x5bf0);
     return;
@@ -9559,7 +9456,6 @@ void pulsar_mgr_destroy(void)
 
 // ==== 00111000  pulsar_mgr_queue_write_with_pulsar_timeout  size=552
 
-
 undefined4
 pulsar_mgr_queue_write_with_pulsar_timeout
           (undefined8 param_1,undefined1 param_2,void *param_3,byte param_4,undefined8 param_5,
@@ -9569,20 +9465,17 @@ pulsar_mgr_queue_write_with_pulsar_timeout
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_00146490;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146488,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146488,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x4b3,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_queue_write_with_pulsar_timeout");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x4b3,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     if (0x40 < param_4) {
@@ -9593,16 +9486,14 @@ pulsar_mgr_queue_write_with_pulsar_timeout
                 ,"len <= WRITE_BUF_SIZE");
     }
     osal_mutex_lock(DAT_0015a2d8);
-    uVar4 = DAT_001465e0;
     if (DAT_0015fe98 == '\0') {
-      uVar5 = syncboss_logging_should_rate_limit(&DAT_001465d8,5000);
-      if ((uVar5 & 1) == 0) {
+      uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465d8,5000);
+      if ((uVar4 & 1) == 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x46f,
-                   "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                   "pulsar_mgr_queue_write_nolock");
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x46f,
+                   "s:%u Attempted call to %s before pulsar_manager initialized.");
       }
-      uVar6 = 0xfffffff3;
+      uVar5 = 0xfffffff3;
     }
     else {
       uVar1 = DAT_0015b3f8 + 0x20;
@@ -9612,9 +9503,9 @@ pulsar_mgr_queue_write_with_pulsar_timeout
       iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
       if (iVar3 == DAT_0015b3fc) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                    "No more room in wireless work queue, dropping request");
-        uVar6 = 0xfffffff4;
+        uVar5 = 0xfffffff4;
       }
       else {
         lVar2 = (long)iVar3 * 0x88;
@@ -9644,18 +9535,17 @@ pulsar_mgr_queue_write_with_pulsar_timeout
         (&DAT_0015a320)[lVar2] = param_2;
         *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 2;
         memcpy((void *)(lVar2 + 0x15a321),param_3,(ulong)param_4);
-        uVar6 = 0;
+        uVar5 = 0;
         (&DAT_0015a361)[lVar2] = param_4;
       }
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00111228  pulsar_mgr_queue_lowpri_write_with_pulsar_timeout  size=948
-
 
 undefined4
 pulsar_mgr_queue_lowpri_write_with_pulsar_timeout
@@ -9664,29 +9554,22 @@ pulsar_mgr_queue_lowpri_write_with_pulsar_timeout
 
 {
   uint uVar1;
-  int iVar2;
-  long lVar3;
+  long lVar2;
+  int iVar3;
   int iVar4;
-  undefined2 uVar5;
-  undefined2 uVar6;
-  ulong uVar7;
-  undefined4 uVar8;
-  ulong uVar9;
-  undefined8 in_stack_ffffffffffffff50;
+  ulong uVar5;
+  undefined4 uVar6;
   
-  uVar5 = DAT_001464a0;
-  uVar8 = (undefined4)((ulong)in_stack_ffffffffffffff50 >> 0x20);
   if (DAT_0015fe98 == '\0') {
-    uVar9 = syncboss_logging_should_rate_limit(&DAT_00146498,5000);
-    if ((uVar9 & 1) == 0) {
+    uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146498,5000);
+    if ((uVar5 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x4cc,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar5,
-                 "pulsar_mgr_queue_lowpri_write_with_pulsar_timeout");
-      uVar8 = 0xfffffff3;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x4cc,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
+      uVar6 = 0xfffffff3;
     }
     else {
-      uVar8 = 0xfffffff3;
+      uVar6 = 0xfffffff3;
     }
   }
   else {
@@ -9698,134 +9581,119 @@ pulsar_mgr_queue_lowpri_write_with_pulsar_timeout
                 ,"len <= WRITE_BUF_SIZE");
     }
     osal_mutex_lock(DAT_0015a2d8);
-    uVar1 = DAT_0015b3fc;
-    uVar6 = DAT_001465f0;
-    uVar5 = DAT_001464b0;
-    uVar9 = (ulong)DAT_0015b3fc;
-    iVar4 = DAT_0015b3f8 - DAT_0015b3fc;
-    iVar2 = iVar4 + 0x20;
-    if (-1 < iVar4) {
-      iVar2 = iVar4;
+    iVar3 = DAT_0015b3f8 - DAT_0015b3fc;
+    iVar4 = iVar3 + 0x20;
+    if (-1 < iVar3) {
+      iVar4 = iVar3;
     }
-    if (iVar2 < 0) {
+    if (iVar4 < 0) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c"
                 ,0xf1,"int work_queue_fill_level(void)","fill >= 0");
     }
-    if (0x1f < iVar2) {
+    if (0x1f < iVar4) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_manager.c"
                 ,0xf2,"int work_queue_fill_level(void)","fill < MAX_OUTSTANDING_WORK_ITEMS");
     }
-    if (iVar2 < 0x19) {
+    if (iVar4 < 0x19) {
       if (DAT_0015fe98 == '\0') {
-        uVar9 = syncboss_logging_should_rate_limit(&DAT_001465e8,5000);
-        if ((uVar9 & 1) == 0) {
+        uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465e8,5000);
+        if ((uVar5 & 1) == 0) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x491,
-                     "s:%u Attempted call to %s before pulsar_manager initialized.",uVar6,
-                     "pulsar_mgr_queue_write_queue_nolock");
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x491,
+                     "s:%u Attempted call to %s before pulsar_manager initialized.");
         }
-        uVar8 = 0xfffffff3;
+        uVar6 = 0xfffffff3;
       }
       else {
         uVar1 = DAT_0015b3f8 + 0x20;
-        if (-1 < (int)(DAT_0015b3f8 + 1)) {
+        if (-1 < DAT_0015b3f8 + 1) {
           uVar1 = DAT_0015b3f8 + 1;
         }
-        uVar1 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-        if (uVar1 == DAT_0015b3fc) {
+        iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+        if (iVar4 == DAT_0015b3fc) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                      "No more room in wireless work queue, dropping request");
-          uVar8 = 0xfffffff4;
+          uVar6 = 0xfffffff4;
         }
         else {
-          lVar3 = (long)(int)uVar1 * 0x88;
-          *(undefined8 *)(&DAT_0015a378 + lVar3) = 0;
-          *(undefined8 *)(lVar3 + 0x15a360) = 0;
-          *(undefined8 *)(&DAT_0015a358 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a370 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a368 + lVar3) = 0;
-          *(undefined8 *)(lVar3 + 0x15a340) = 0;
-          *(undefined8 *)(&DAT_0015a338 + lVar3) = 0;
-          *(undefined8 *)(lVar3 + 0x15a350) = 0;
-          *(undefined8 *)(&DAT_0015a348 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a320 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a318 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a330 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a328 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a300 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a2f8 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a310 + lVar3) = 0;
-          *(undefined8 *)(&DAT_0015a308 + lVar3) = 0;
-          DAT_0015b3f8 = uVar1;
+          lVar2 = (long)iVar4 * 0x88;
+          *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
+          *(undefined8 *)(lVar2 + 0x15a360) = 0;
+          *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a370 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a368 + lVar2) = 0;
+          *(undefined8 *)(lVar2 + 0x15a340) = 0;
+          *(undefined8 *)(&DAT_0015a338 + lVar2) = 0;
+          *(undefined8 *)(lVar2 + 0x15a350) = 0;
+          *(undefined8 *)(&DAT_0015a348 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a320 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a318 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a330 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a328 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a300 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
+          *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
+          DAT_0015b3f8 = iVar4;
           osal_cnd_signal(DAT_0015a2e0);
-          *(undefined8 *)(&DAT_0015a300 + lVar3) = param_1;
-          *(undefined2 *)(&DAT_0015a308 + lVar3) = param_7;
-          *(undefined8 *)(&DAT_0015a310 + lVar3) = param_5;
-          *(undefined8 *)(&DAT_0015a318 + lVar3) = param_6;
-          (&DAT_0015a320)[lVar3] = param_2;
-          *(undefined4 *)(&DAT_0015a2f8 + lVar3) = 3;
-          memcpy((void *)(lVar3 + 0x15a321),param_3,(ulong)param_4);
-          uVar8 = 0;
-          (&DAT_0015a361)[lVar3] = param_4;
+          *(undefined8 *)(&DAT_0015a300 + lVar2) = param_1;
+          *(undefined2 *)(&DAT_0015a308 + lVar2) = param_7;
+          *(undefined8 *)(&DAT_0015a310 + lVar2) = param_5;
+          *(undefined8 *)(&DAT_0015a318 + lVar2) = param_6;
+          (&DAT_0015a320)[lVar2] = param_2;
+          *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 3;
+          memcpy((void *)(lVar2 + 0x15a321),param_3,(ulong)param_4);
+          uVar6 = 0;
+          (&DAT_0015a361)[lVar2] = param_4;
         }
       }
     }
     else {
-      uVar7 = syncboss_logging_should_rate_limit(&DAT_001464a8,5000);
-      if ((uVar7 & 1) == 0) {
+      uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464a8,5000);
+      if ((uVar5 & 1) == 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x4ea,
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x4ea,
                    "s:%u Dropping low-pri write due to high pulsar manager queue fill level: {%u, %u, %u, %u, %u, %u, %u, %u, %u, %u, ...}"
-                   ,uVar5,CONCAT44(uVar8,*(undefined4 *)(&DAT_0015a2f8 + (uVar9 & 0x1f) * 0x88)),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 1 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 2 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 3 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 4 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 5 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 6 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 7 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 8 & 0x1f) * 0x88),
-                   *(undefined4 *)(&DAT_0015a2f8 + (ulong)(uVar1 + 9 & 0x1f) * 0x88));
+                  );
       }
-      uVar8 = 0;
+      uVar6 = 0;
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar8;
+  return uVar6;
 }
 
 
 // ==== 001115dc  pulsar_mgr_queue_write  size=128
 
-
-undefined8 pulsar_mgr_queue_write(void)
+undefined4
+pulsar_mgr_queue_write
+          (undefined8 param_1,undefined1 param_2,void *param_3,byte param_4,undefined8 param_5,
+          undefined8 param_6)
 
 {
-  undefined2 uVar1;
-  undefined8 uVar2;
-  ulong uVar3;
+  undefined4 uVar1;
+  ulong uVar2;
   
-  uVar1 = DAT_001464c0;
   if (DAT_0015fe98 != '\0') {
-    uVar2 = pulsar_mgr_queue_write_with_pulsar_timeout();
-    return uVar2;
+    uVar1 = pulsar_mgr_queue_write_with_pulsar_timeout
+                      (param_1,param_2,param_3,param_4,param_5,param_6,0x960);
+    return uVar1;
   }
-  uVar3 = syncboss_logging_should_rate_limit(&DAT_001464b8,5000);
-  if ((uVar3 & 1) == 0) {
+  uVar2 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464b8,5000);
+  if ((uVar2 & 1) == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x4f9,
-               "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-               "pulsar_mgr_queue_write");
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x4f9,
+               "s:%u Attempted call to %s before pulsar_manager initialized.");
   }
   return 0xfffffff3;
 }
 
 
 // ==== 0011165c  pulsar_mgr_queue_read  size=464
-
 
 undefined4
 pulsar_mgr_queue_read
@@ -9836,20 +9704,17 @@ pulsar_mgr_queue_read
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_001464d0;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_001464c8,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464c8,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x50a,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_queue_read");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x50a,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     if (0x40 < param_4) {
@@ -9867,9 +9732,9 @@ pulsar_mgr_queue_read
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
@@ -9899,19 +9764,18 @@ pulsar_mgr_queue_read
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 1;
       *(undefined2 *)(&DAT_0015a308 + lVar2) = 0x960;
       memcpy((void *)(lVar2 + 0x15a321),param_3,(ulong)param_4);
-      uVar6 = 0;
+      uVar5 = 0;
       (&DAT_0015a361)[lVar2] = param_4;
       *(undefined8 *)(&DAT_0015a368 + lVar2) = param_5;
       *(undefined8 *)(&DAT_0015a370 + lVar2) = param_6;
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 0011182c  pulsar_mgr_queue_read_no_out_len  size=468
-
 
 undefined4
 pulsar_mgr_queue_read_no_out_len
@@ -9922,21 +9786,18 @@ pulsar_mgr_queue_read_no_out_len
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
-  undefined8 *puVar7;
+  ulong uVar4;
+  undefined4 uVar5;
+  undefined8 *puVar6;
   
-  uVar4 = DAT_001464e0;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_001464d8,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464d8,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x535,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_queue_read_no_out_len");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x535,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     if (0x40 < param_4) {
@@ -9954,14 +9815,14 @@ pulsar_mgr_queue_read_no_out_len
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
-      puVar7 = (undefined8 *)(&DAT_0015a378 + lVar2);
-      *puVar7 = 0;
+      puVar6 = (undefined8 *)(&DAT_0015a378 + lVar2);
+      *puVar6 = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a370 + lVar2) = 0;
@@ -9987,159 +9848,145 @@ pulsar_mgr_queue_read_no_out_len
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 1;
       *(undefined2 *)(&DAT_0015a308 + lVar2) = 0x960;
       memcpy((void *)(lVar2 + 0x15a321),param_3,(ulong)param_4);
-      uVar6 = 0;
+      uVar5 = 0;
       (&DAT_0015a361)[lVar2] = param_4;
-      *(undefined1 *)puVar7 = param_6;
+      *(undefined1 *)puVar6 = param_6;
       *(undefined8 *)(&DAT_0015a368 + lVar2) = param_5;
-      *(undefined8 **)(&DAT_0015a370 + lVar2) = puVar7;
+      *(undefined8 **)(&DAT_0015a370 + lVar2) = puVar6;
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00111a00  sync_wireless_cb  size=16
 
-
-void sync_wireless_cb(undefined4 param_1,undefined8 *param_2)
+int sync_wireless_cb(undefined4 param_1,undefined8 *param_2)
 
 {
+  int iVar1;
+  
   *(undefined4 *)(param_2 + 1) = param_1;
-  osal_event_signal(*param_2);
-  return;
+  iVar1 = osal_event_signal((pthread_cond_t *)*param_2);
+  return iVar1;
 }
 
 
 // ==== 00111a10  pulsar_mgr_write_sync  size=356
 
-
-int pulsar_mgr_write_sync
-              (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4)
+int pulsar_mgr_write_sync(undefined8 param_1,undefined1 param_2,void *param_3,byte param_4)
 
 {
-  undefined2 uVar1;
+  int iVar1;
   int iVar2;
-  int iVar3;
-  ulong uVar4;
-  undefined8 local_40;
+  ulong uVar3;
+  pthread_cond_t *local_40;
   ulong local_38;
   
-  uVar1 = DAT_001464f0;
   if (DAT_0015fe98 == '\0') {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_001464e8,5000);
-    if ((uVar4 & 1) == 0) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464e8,5000);
+    if ((uVar3 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x56e,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-                 "pulsar_mgr_write_sync");
-      iVar2 = -0xd;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x56e,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
+      iVar1 = -0xd;
     }
     else {
-      iVar2 = -0xd;
+      iVar1 = -0xd;
     }
   }
   else {
-    local_40 = 0;
+    local_40 = (pthread_cond_t *)0x0;
     local_38 = 0;
     local_40 = osal_event_create();
-    uVar1 = DAT_001464c0;
     local_38 = local_38 & 0xffffffff00000000;
     if (DAT_0015fe98 == '\0') {
-      uVar4 = syncboss_logging_should_rate_limit(&DAT_001464b8,5000);
-      if ((uVar4 & 1) == 0) {
+      uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464b8,5000);
+      if ((uVar3 & 1) == 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x4f9,
-                   "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-                   "pulsar_mgr_queue_write");
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x4f9,
+                   "s:%u Attempted call to %s before pulsar_manager initialized.");
       }
-      iVar2 = -0xd;
+      iVar1 = -0xd;
     }
     else {
-      iVar2 = pulsar_mgr_queue_write_with_pulsar_timeout
+      iVar1 = pulsar_mgr_queue_write_with_pulsar_timeout
                         (param_1,param_2,param_3,param_4,sync_wireless_cb,&local_40,0x960);
-      if (iVar2 == 0) {
-        iVar3 = osal_event_wait(local_40);
-        iVar2 = (int)local_38;
-        if (iVar3 != 0) {
-          iVar2 = iVar3;
+      if (iVar1 == 0) {
+        iVar2 = osal_event_wait(local_40);
+        iVar1 = (int)local_38;
+        if (iVar2 != 0) {
+          iVar1 = iVar2;
         }
       }
     }
     osal_event_destroy(local_40);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // ==== 00111b74  pulsar_mgr_read_sync  size=268
 
-
 int pulsar_mgr_read_sync
-              (undefined8 param_1,undefined4 param_2,undefined8 param_3,undefined4 param_4,
-              undefined8 param_5,undefined8 param_6)
+              (undefined8 param_1,undefined1 param_2,void *param_3,byte param_4,undefined8 param_5,
+              undefined8 param_6)
 
 {
-  undefined2 uVar1;
+  int iVar1;
   int iVar2;
-  int iVar3;
-  ulong uVar4;
-  undefined8 local_50;
+  ulong uVar3;
+  pthread_cond_t *local_50;
   ulong local_48;
   
-  uVar1 = DAT_00146500;
   if (DAT_0015fe98 == '\0') {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_001464f8,5000);
-    if ((uVar4 & 1) == 0) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_001464f8,5000);
+    if ((uVar3 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x590,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-                 "pulsar_mgr_read_sync");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x590,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    iVar2 = -0xd;
+    iVar1 = -0xd;
   }
   else {
-    local_50 = 0;
+    local_50 = (pthread_cond_t *)0x0;
     local_48 = 0;
     local_50 = osal_event_create();
     local_48 = local_48 & 0xffffffff00000000;
-    iVar2 = pulsar_mgr_queue_read
+    iVar1 = pulsar_mgr_queue_read
                       (param_1,param_2,param_3,param_4,param_5,param_6,sync_wireless_cb,&local_50);
-    if (iVar2 == 0) {
-      iVar3 = osal_event_wait(local_50);
-      iVar2 = (int)local_48;
-      if (iVar3 != 0) {
-        iVar2 = iVar3;
+    if (iVar1 == 0) {
+      iVar2 = osal_event_wait(local_50);
+      iVar1 = (int)local_48;
+      if (iVar2 != 0) {
+        iVar1 = iVar2;
       }
     }
     osal_event_destroy(local_50);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // ==== 00111c80  pulsar_mgr_pair  size=392
-
 
 int pulsar_mgr_pair(undefined8 param_1)
 
 {
   uint uVar1;
   long lVar2;
-  undefined2 uVar3;
-  int iVar4;
-  ulong uVar5;
-  undefined8 local_30;
+  int iVar3;
+  ulong uVar4;
+  pthread_cond_t *local_30;
   ulong local_28;
   
-  uVar3 = DAT_00146510;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146508,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146508,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x5ad,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                 "pulsar_mgr_pair");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x5ad,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
     local_28._0_4_ = -0xd;
   }
@@ -10149,16 +9996,16 @@ int pulsar_mgr_pair(undefined8 param_1)
     if (-1 < DAT_0015b3f8 + 1) {
       uVar1 = DAT_0015b3f8 + 1;
     }
-    iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-    if (iVar4 == DAT_0015b3fc) {
+    iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+    if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
       osal_mutex_unlock(DAT_0015a2d8);
       local_28._0_4_ = -0xc;
     }
     else {
-      lVar2 = (long)iVar4 * 0x88;
+      lVar2 = (long)iVar3 * 0x88;
       *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
@@ -10176,21 +10023,21 @@ int pulsar_mgr_pair(undefined8 param_1)
       *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
-      DAT_0015b3f8 = iVar4;
-      iVar4 = osal_cnd_signal(DAT_0015a2e0);
-      local_30 = 0;
+      DAT_0015b3f8 = iVar3;
+      osal_cnd_signal(DAT_0015a2e0);
+      local_30 = (pthread_cond_t *)0x0;
       local_28 = 0;
-      local_30 = osal_event_create(iVar4);
+      local_30 = osal_event_create();
       *(undefined8 *)(&DAT_0015a300 + lVar2) = param_1;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 4;
       *(code **)(&DAT_0015a310 + lVar2) = sync_wireless_cb;
-      *(undefined8 **)(&DAT_0015a318 + lVar2) = &local_30;
+      *(pthread_cond_t ***)(&DAT_0015a318 + lVar2) = &local_30;
       local_28 = local_28 & 0xffffffff00000000;
       osal_mutex_unlock(DAT_0015a2d8);
-      iVar4 = osal_event_wait(local_30);
+      iVar3 = osal_event_wait(local_30);
       osal_event_destroy(local_30);
-      if (iVar4 != 0) {
-        local_28._0_4_ = iVar4;
+      if (iVar3 != 0) {
+        local_28._0_4_ = iVar3;
       }
     }
   }
@@ -10200,26 +10047,22 @@ int pulsar_mgr_pair(undefined8 param_1)
 
 // ==== 00111e08  pulsar_mgr_enumerate_advertising_devices  size=404
 
-
 int pulsar_mgr_enumerate_advertising_devices(undefined8 param_1,undefined8 param_2)
 
 {
   uint uVar1;
   long lVar2;
-  undefined2 uVar3;
-  int iVar4;
-  ulong uVar5;
-  undefined8 local_40;
+  int iVar3;
+  ulong uVar4;
+  pthread_cond_t *local_40;
   ulong local_38;
   
-  uVar3 = DAT_00146520;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146518,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146518,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x5d2,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                 "pulsar_mgr_enumerate_advertising_devices");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x5d2,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
     local_38._0_4_ = -0xd;
   }
@@ -10229,16 +10072,16 @@ int pulsar_mgr_enumerate_advertising_devices(undefined8 param_1,undefined8 param
     if (-1 < DAT_0015b3f8 + 1) {
       uVar1 = DAT_0015b3f8 + 1;
     }
-    iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-    if (iVar4 == DAT_0015b3fc) {
+    iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+    if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
       osal_mutex_unlock(DAT_0015a2d8);
       local_38._0_4_ = -0xc;
     }
     else {
-      lVar2 = (long)iVar4 * 0x88;
+      lVar2 = (long)iVar3 * 0x88;
       *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
@@ -10256,22 +10099,22 @@ int pulsar_mgr_enumerate_advertising_devices(undefined8 param_1,undefined8 param
       *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
-      DAT_0015b3f8 = iVar4;
-      iVar4 = osal_cnd_signal(DAT_0015a2e0);
-      local_40 = 0;
+      DAT_0015b3f8 = iVar3;
+      osal_cnd_signal(DAT_0015a2e0);
+      local_40 = (pthread_cond_t *)0x0;
       local_38 = 0;
-      local_40 = osal_event_create(iVar4);
+      local_40 = osal_event_create();
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 5;
       *(code **)(&DAT_0015a310 + lVar2) = sync_wireless_cb;
-      *(undefined8 **)(&DAT_0015a318 + lVar2) = &local_40;
+      *(pthread_cond_t ***)(&DAT_0015a318 + lVar2) = &local_40;
       *(undefined8 *)(&DAT_0015a320 + lVar2) = param_1;
       *(undefined8 *)(&DAT_0015a328 + lVar2) = param_2;
       local_38 = local_38 & 0xffffffff00000000;
       osal_mutex_unlock(DAT_0015a2d8);
-      iVar4 = osal_event_wait(local_40);
+      iVar3 = osal_event_wait(local_40);
       osal_event_destroy(local_40);
-      if (iVar4 != 0) {
-        local_38._0_4_ = iVar4;
+      if (iVar3 != 0) {
+        local_38._0_4_ = iVar3;
       }
     }
   }
@@ -10281,7 +10124,6 @@ int pulsar_mgr_enumerate_advertising_devices(undefined8 param_1,undefined8 param
 
 // ==== 00111f9c  pulsar_mgr_input_update_firmware  size=432
 
-
 int pulsar_mgr_input_update_firmware
               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
               undefined8 param_5)
@@ -10289,23 +10131,20 @@ int pulsar_mgr_input_update_firmware
 {
   uint uVar1;
   long lVar2;
-  undefined2 uVar3;
-  int iVar4;
+  int iVar3;
+  ulong uVar4;
   int iVar5;
-  ulong uVar6;
-  undefined8 local_50;
+  pthread_cond_t *local_50;
   ulong local_48;
   
-  uVar3 = DAT_00146530;
   if (DAT_0015fe98 == '\0') {
-    uVar6 = syncboss_logging_should_rate_limit(&DAT_00146528,5000);
-    if ((uVar6 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146528,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x5fd,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                 "pulsar_mgr_input_update_firmware");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x5fd,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    iVar4 = -0xd;
+    iVar5 = -0xd;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10313,16 +10152,16 @@ int pulsar_mgr_input_update_firmware
     if (-1 < DAT_0015b3f8 + 1) {
       uVar1 = DAT_0015b3f8 + 1;
     }
-    iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-    if (iVar4 == DAT_0015b3fc) {
+    iVar5 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+    if (iVar5 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
       osal_mutex_unlock(DAT_0015a2d8);
-      iVar4 = -0xc;
+      iVar5 = -0xc;
     }
     else {
-      lVar2 = (long)iVar4 * 0x88;
+      lVar2 = (long)iVar5 * 0x88;
       *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
@@ -10340,204 +10179,169 @@ int pulsar_mgr_input_update_firmware
       *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
-      DAT_0015b3f8 = iVar4;
-      iVar4 = osal_cnd_signal(DAT_0015a2e0);
-      local_50 = 0;
+      DAT_0015b3f8 = iVar5;
+      osal_cnd_signal(DAT_0015a2e0);
+      local_50 = (pthread_cond_t *)0x0;
       local_48 = 0;
-      local_50 = osal_event_create(iVar4);
+      local_50 = osal_event_create();
       *(undefined8 *)(&DAT_0015a300 + lVar2) = param_1;
       *(undefined8 *)(&DAT_0015a320 + lVar2) = param_2;
       *(undefined8 *)(&DAT_0015a328 + lVar2) = param_3;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 6;
       *(code **)(&DAT_0015a310 + lVar2) = sync_wireless_cb;
-      *(undefined8 **)(&DAT_0015a318 + lVar2) = &local_50;
+      *(pthread_cond_t ***)(&DAT_0015a318 + lVar2) = &local_50;
       *(undefined8 *)(&DAT_0015a330 + lVar2) = param_4;
       *(undefined8 *)(&DAT_0015a338 + lVar2) = param_5;
       local_48 = local_48 & 0xffffffff00000000;
       osal_mutex_unlock(DAT_0015a2d8);
-      iVar5 = osal_event_wait(local_50);
-      iVar4 = (int)local_48;
-      if (iVar5 != 0) {
-        iVar4 = iVar5;
+      iVar3 = osal_event_wait(local_50);
+      iVar5 = (int)local_48;
+      if (iVar3 != 0) {
+        iVar5 = iVar3;
       }
       osal_event_destroy(local_50);
     }
   }
-  return iVar4;
+  return iVar5;
 }
 
 
 // ==== 0011214c  pulsar_mgr_input_fw_up_to_date_by_cache  size=836
 
-
-/* WARNING: Type propagation algorithm not settling */
-
 byte pulsar_mgr_input_fw_up_to_date_by_cache(int *param_1)
 
 {
-  char cVar1;
+  bool bVar1;
   bool bVar2;
-  bool bVar3;
-  long lVar4;
-  char cVar5;
-  char cVar6;
-  short sVar7;
-  char *pcVar8;
-  long lVar9;
-  short sVar10;
-  char cVar11;
-  char *pcVar12;
+  char *pcVar3;
+  char *pcVar4;
+  long lVar5;
+  uint uVar6;
+  char *pcVar7;
   
   if (*param_1 == 3) {
-    bVar2 = *(char *)((long)param_1 + 0x1e) == '\0';
+    bVar1 = *(char *)((long)param_1 + 0x1e) == '\0';
   }
   else {
-    bVar2 = false;
+    bVar1 = false;
   }
-  lVar4 = get_syncboss_pulsar_type_info(param_1[4]);
-  if (lVar4 == 0) {
-    return 0;
-  }
-  pcVar8 = *(char **)(lVar4 + 0x10);
-  cVar5 = *(char *)((long)param_1 + 0x3f2);
-  pcVar12 = *(char **)(lVar4 + 0x20);
-  cVar6 = *pcVar8;
-  if (cVar5 == cVar6) {
-    cVar1 = *(char *)((long)param_1 + 0x3f3);
-    if (cVar1 != pcVar8[1]) goto LAB_00112224;
-    if (*(ushort *)(param_1 + 0xfd) <= *(ushort *)(pcVar8 + 2)) {
-      sVar10 = (short)param_1[0xfd];
-      sVar7 = *(short *)(pcVar8 + 2);
-      bVar3 = sVar10 == sVar7;
-      if ((!bVar3) && (cVar11 = cVar1, bVar2)) goto LAB_00112238;
-      goto LAB_0011228c;
-    }
-    bVar3 = true;
-    if (!bVar2) goto LAB_00112338;
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x642,
-               "Controller %08xxxxxxxxx patch version (%i.%i.%i) newer than expected (%i.%i.%i) - no updated needed"
-               ,param_1[3],cVar5,cVar1,*(ushort *)(param_1 + 0xfd),cVar6,pcVar8[1],
-               *(ushort *)(pcVar8 + 2));
-    *(undefined1 *)((long)param_1 + 0x1e) = 1;
-LAB_00112290:
-    if (*(char *)((long)param_1 + 0x41d) == *pcVar12) {
-      cVar5 = *(char *)((long)param_1 + 0x41e);
-      cVar6 = pcVar12[1];
-      if ((cVar5 == pcVar12[1]) &&
-         (cVar6 = cVar5, *(short *)((long)param_1 + 0x41f) == *(short *)(pcVar12 + 2)))
-      goto LAB_00112338;
+  pcVar3 = get_syncboss_pulsar_type_info((ulong)(uint)param_1[4]);
+  if (pcVar3 == (char *)0x0) goto LAB_00112454;
+  pcVar4 = *(char **)(pcVar3 + 0x10);
+  pcVar7 = *(char **)(pcVar3 + 0x20);
+  if ((*(char *)((long)param_1 + 0x3f2) == *pcVar4) &&
+     (*(char *)((long)param_1 + 0x3f3) == pcVar4[1])) {
+    if (*(ushort *)(pcVar4 + 2) < *(ushort *)(param_1 + 0xfd)) {
+      uVar6 = 1;
+      if (!bVar1) goto LAB_00112338;
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x642,
+                 "Controller %08xxxxxxxxx patch version (%i.%i.%i) newer than expected (%i.%i.%i) - no updated needed"
+                );
+      *(undefined1 *)((long)param_1 + 0x1e) = 1;
     }
     else {
-      cVar6 = pcVar12[1];
-      cVar5 = *(char *)((long)param_1 + 0x41e);
+      bVar2 = (short)param_1[0xfd] == *(short *)(pcVar4 + 2);
+      uVar6 = (uint)bVar2;
+      if ((!bVar2) && (bVar1)) goto LAB_00112238;
+LAB_0011228c:
+      if (!bVar1) goto LAB_00112338;
     }
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x66a,
-               "Controller %08xxxxxxxxx SPL version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i"
-               ,param_1[3],*pcVar12,cVar6,*(undefined2 *)(pcVar12 + 2),
-               *(char *)((long)param_1 + 0x41d),cVar5,*(undefined2 *)((long)param_1 + 0x41f));
-    *(undefined1 *)((long)param_1 + 0x1e) = 1;
+    if (((*(char *)((long)param_1 + 0x41d) != *pcVar7) ||
+        (*(char *)((long)param_1 + 0x41e) != pcVar7[1])) ||
+       (*(short *)((long)param_1 + 0x41f) != *(short *)(pcVar7 + 2))) {
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x66a,
+                 "Controller %08xxxxxxxxx SPL version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i"
+                );
+      *(undefined1 *)((long)param_1 + 0x1e) = 1;
+    }
   }
   else {
-LAB_00112224:
-    if (bVar2) {
-      sVar7 = *(short *)(pcVar8 + 2);
-      cVar1 = *(char *)((long)param_1 + 0x3f3);
-      sVar10 = (short)param_1[0xfd];
-      cVar11 = pcVar8[1];
+    if (bVar1) {
 LAB_00112238:
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager.c",0x655,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",0x655,
                  "Controller %08xxxxxxxxx firmware version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i"
-                 ,param_1[3],cVar6,cVar11,sVar7,cVar5,cVar1,sVar10);
-      bVar3 = false;
+                );
+      uVar6 = 0;
       *(undefined1 *)((long)param_1 + 0x1e) = 1;
-LAB_0011228c:
-      if (bVar2) goto LAB_00112290;
+      goto LAB_0011228c;
     }
-    else {
-      bVar3 = false;
-    }
+    uVar6 = 0;
   }
 LAB_00112338:
-  if (*(char *)(lVar4 + 1) == '\x14') {
-    lVar9 = *(long *)(lVar4 + 0x28);
-    if ((*(char *)((long)param_1 + 0x4a5) == *(char *)(lVar9 + 3)) &&
-       (cVar5 = *(char *)((long)param_1 + 0x4a6), cVar5 == *(char *)(lVar9 + 4))) {
-      cVar6 = *(char *)((long)param_1 + 0x4a7);
-      cVar1 = *(char *)(lVar9 + 5);
-      bVar3 = (bool)(bVar3 & cVar6 == cVar1);
-      if ((cVar6 != cVar1) && (cVar11 = cVar5, bVar2)) goto LAB_001123a4;
+  if (pcVar3[1] == '\x14') {
+    lVar5 = *(long *)(pcVar3 + 0x28);
+    if ((*(char *)((long)param_1 + 0x4a5) == *(char *)(lVar5 + 3)) &&
+       (*(char *)((long)param_1 + 0x4a6) == *(char *)(lVar5 + 4))) {
+      bVar2 = *(char *)((long)param_1 + 0x4a7) == *(char *)(lVar5 + 5);
+      uVar6 = uVar6 & bVar2;
+      if ((!bVar2) && (bVar1)) goto LAB_001123a4;
       goto LAB_001123f8;
     }
-    if (bVar2) {
-      cVar1 = *(char *)(lVar9 + 5);
-      cVar5 = *(char *)((long)param_1 + 0x4a6);
-      cVar6 = *(char *)((long)param_1 + 0x4a7);
-      cVar11 = *(char *)(lVar9 + 4);
+    if (bVar1) {
 LAB_001123a4:
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x680,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x680,
                  "Controller %08xxxxxxxxx captouch version mismatch.  Expected: %i.%i.%i, Actual: %i.%i.%i. Captouch update required."
-                 ,param_1[3],*(char *)(lVar9 + 3),cVar11,cVar1,*(char *)((long)param_1 + 0x4a5),
-                 cVar5,cVar6);
-      bVar3 = false;
+                );
+      uVar6 = 0;
       *(undefined1 *)((long)param_1 + 0x1e) = 1;
       goto LAB_001123f8;
     }
+LAB_00112440:
+    uVar6 = 0;
   }
   else {
 LAB_001123f8:
-    if ((!bVar2) || (bVar3 != false || *(char *)(lVar4 + 0x90) == '\0')) goto LAB_00112444;
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x689,
-               "Controller %08xxxxxxxxx version mismatch ignored.",param_1[3]);
+    if ((bVar1) && (uVar6 == 0 && pcVar3[0x90] != '\0')) {
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x689,
+                 "Controller %08xxxxxxxxx version mismatch ignored.");
+      goto LAB_00112440;
+    }
   }
-  bVar3 = false;
-LAB_00112444:
-  return bVar3 | *(char *)(lVar4 + 0x90) != '\0';
+  pcVar3 = (char *)(ulong)(uVar6 | pcVar3[0x90] != '\0');
+LAB_00112454:
+  return (byte)pcVar3;
 }
 
 
 // ==== 00112490  pulsar_mgr_input_fw_up_to_date  size=192
 
-
-int pulsar_mgr_input_fw_up_to_date(undefined8 param_1,byte *param_2)
+ulong pulsar_mgr_input_fw_up_to_date(long param_1,byte *param_2)
 
 {
-  undefined2 uVar1;
-  byte bVar2;
-  int iVar3;
-  ulong uVar4;
-  undefined8 local_18;
+  byte bVar1;
+  ulong uVar2;
+  ulong uVar3;
+  uint *local_18;
   
-  uVar1 = DAT_00146540;
   if (DAT_0015fe98 == '\0') {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_00146538,5000);
-    if ((uVar4 & 1) == 0) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146538,5000);
+    if ((uVar3 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x691,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-                 "pulsar_mgr_input_fw_up_to_date");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x691,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    iVar3 = -0xd;
+    uVar3 = 0xfffffff3;
   }
   else {
-    local_18 = 0;
-    iVar3 = pulsar_mgr_input_get_cached_data_with_type(param_1,0,0,&local_18);
-    if (iVar3 == 0) {
-      bVar2 = pulsar_mgr_input_fw_up_to_date_by_cache(local_18);
-      *param_2 = bVar2 & 1;
+    local_18 = (uint *)0x0;
+    uVar2 = pulsar_mgr_input_get_cached_data_with_type(param_1,0,0,&local_18);
+    uVar3 = uVar2 & 0xffffffff;
+    if ((int)uVar2 == 0) {
+      bVar1 = pulsar_mgr_input_fw_up_to_date_by_cache((int *)local_18);
+      *param_2 = bVar1 & 1;
       pulsar_mgr_input_release_cached_data(local_18);
     }
   }
-  return iVar3;
+  return uVar3;
 }
 
 
 // ==== 00112550  process_pulsar_advertisement  size=412
-
 
 ulong process_pulsar_advertisement(long param_1,byte *param_2)
 
@@ -10547,67 +10351,67 @@ ulong process_pulsar_advertisement(long param_1,byte *param_2)
   uint uVar3;
   long lVar4;
   long lVar5;
-  undefined8 uVar6;
-  char *pcVar7;
-  long lVar8;
-  ulong uVar9;
+  char *pcVar6;
+  ulong uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
   undefined8 uVar10;
   undefined8 uVar11;
   undefined8 uVar12;
-  undefined8 uVar13;
   
   if (*(int *)(param_1 + 0x4160) != 1) {
-    pcVar7 = "Ignoring pulsar advertisement since we\'re not in DMM";
-    uVar6 = 0x6ac;
+    pcVar6 = "Ignoring pulsar advertisement since we\'re not in DMM";
+    uVar3 = 0x6ac;
 LAB_00112670:
-    uVar9 = syncboss_log_fmt_str("SyncBossHAL",0,1,3,"pulsar_manager.c",uVar6,pcVar7);
-    return uVar9;
+    uVar7 = syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager.c",uVar3,pcVar6)
+    ;
+    return uVar7;
   }
   if (1 < *param_2 - 1) {
-    pcVar7 = "Unrecognized device advertisement version";
-    uVar6 = 0x6b1;
+    pcVar6 = "Unrecognized device advertisement version";
+    uVar3 = 0x6b1;
     goto LAB_00112670;
   }
   osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  lVar4 = get_uuid_from_adv(param_2);
+  lVar4 = get_uuid_from_adv((char *)param_2);
   pbVar1 = (byte *)(param_1 + 0x4684);
   if (*pbVar1 == 0) {
-    uVar9 = 0;
+    uVar7 = 0;
   }
   else {
-    uVar9 = 0;
-    lVar8 = param_1 + 0x4164;
+    uVar7 = 0;
+    pcVar6 = (char *)(param_1 + 0x4164);
     do {
-      lVar5 = get_uuid_from_adv(lVar8);
+      lVar5 = get_uuid_from_adv(pcVar6);
       if (lVar5 == lVar4) goto LAB_001126a4;
       bVar2 = *pbVar1;
-      uVar9 = uVar9 + 1;
-      lVar8 = lVar8 + 0x29;
-    } while (uVar9 < bVar2);
-    uVar9 = (ulong)bVar2;
+      uVar7 = uVar7 + 1;
+      pcVar6 = pcVar6 + 0x29;
+    } while (uVar7 < bVar2);
+    uVar7 = (ulong)bVar2;
     if (bVar2 == 0x20) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x6cc,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x6cc,
                  "Number of advertising devices exceeded the allowed maximum of %i, dropping advertisement for device with id %08xxxxxxxxx"
-                 ,0x20,(int)((ulong)lVar4 >> 0x20));
+                );
       goto LAB_001126d0;
     }
   }
-  *pbVar1 = (char)uVar9 + 1;
+  *pbVar1 = (char)uVar7 + 1;
   osal_cnd_signal(*(pthread_cond_t **)(param_1 + 0x4688));
 LAB_001126a4:
-  uVar10 = *(undefined8 *)(param_2 + 8);
-  uVar6 = *(undefined8 *)param_2;
-  uVar12 = *(undefined8 *)(param_2 + 0x18);
-  uVar11 = *(undefined8 *)(param_2 + 0x10);
-  uVar13 = *(undefined8 *)(param_2 + 0x19);
-  lVar4 = param_1 + (uVar9 & 0xffffffff) * 0x29;
+  uVar9 = *(undefined8 *)(param_2 + 8);
+  uVar8 = *(undefined8 *)param_2;
+  uVar11 = *(undefined8 *)(param_2 + 0x18);
+  uVar10 = *(undefined8 *)(param_2 + 0x10);
+  uVar12 = *(undefined8 *)(param_2 + 0x19);
+  lVar4 = param_1 + (uVar7 & 0xffffffff) * 0x29;
   *(undefined8 *)(lVar4 + 0x4185) = *(undefined8 *)(param_2 + 0x21);
-  *(undefined8 *)(lVar4 + 0x417d) = uVar13;
-  *(undefined8 *)(lVar4 + 0x417c) = uVar12;
-  *(undefined8 *)(lVar4 + 0x4174) = uVar11;
-  *(undefined8 *)(lVar4 + 0x416c) = uVar10;
-  *(undefined8 *)(lVar4 + 0x4164) = uVar6;
+  *(undefined8 *)(lVar4 + 0x417d) = uVar12;
+  *(undefined8 *)(lVar4 + 0x417c) = uVar11;
+  *(undefined8 *)(lVar4 + 0x4174) = uVar10;
+  *(undefined8 *)(lVar4 + 0x416c) = uVar9;
+  *(undefined8 *)(lVar4 + 0x4164) = uVar8;
 LAB_001126d0:
   uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
   return (ulong)uVar3;
@@ -10616,7 +10420,6 @@ LAB_001126d0:
 
 // ==== 001126ec  pulsar_mgr_set_led_config  size=348
 
-
 undefined4 pulsar_mgr_set_led_config(undefined4 *param_1)
 
 {
@@ -10624,20 +10427,17 @@ undefined4 pulsar_mgr_set_led_config(undefined4 *param_1)
   undefined4 uVar2;
   long lVar3;
   int iVar4;
-  undefined2 uVar5;
-  ulong uVar6;
-  undefined4 uVar7;
+  ulong uVar5;
+  undefined4 uVar6;
   
-  uVar5 = DAT_00146550;
   if (DAT_0015fe98 == '\0') {
-    uVar6 = syncboss_logging_should_rate_limit(&DAT_00146548,5000);
-    if ((uVar6 & 1) == 0) {
+    uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146548,5000);
+    if ((uVar5 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x6dc,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar5,
-                 "pulsar_mgr_set_led_config");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x6dc,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar7 = 0xfffffff3;
+    uVar6 = 0xfffffff3;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10648,9 +10448,9 @@ undefined4 pulsar_mgr_set_led_config(undefined4 *param_1)
     iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar4 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar7 = 0xfffffff4;
+      uVar6 = 0xfffffff4;
     }
     else {
       lVar3 = (long)iVar4 * 0x88;
@@ -10677,7 +10477,7 @@ undefined4 pulsar_mgr_set_led_config(undefined4 *param_1)
       (&DAT_0015a320)[lVar3] = 1;
       uVar2 = *param_1;
       (&DAT_0015a328)[lVar3] = 1;
-      uVar7 = 0;
+      uVar6 = 0;
       *(undefined4 *)(&DAT_0015a324 + lVar3) = uVar2;
       uVar2 = param_1[1];
       (&DAT_0015a330)[lVar3] = 0;
@@ -10685,12 +10485,11 @@ undefined4 pulsar_mgr_set_led_config(undefined4 *param_1)
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar7;
+  return uVar6;
 }
 
 
 // ==== 00112848  pulsar_mgr_set_led_period_us  size=336
-
 
 undefined4 pulsar_mgr_set_led_period_us(undefined4 param_1)
 
@@ -10698,20 +10497,17 @@ undefined4 pulsar_mgr_set_led_period_us(undefined4 param_1)
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_00146560;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146558,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146558,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x6f6,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_set_led_period_us");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x6f6,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10722,9 +10518,9 @@ undefined4 pulsar_mgr_set_led_period_us(undefined4 param_1)
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
@@ -10747,7 +10543,7 @@ undefined4 pulsar_mgr_set_led_period_us(undefined4 param_1)
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
       DAT_0015b3f8 = iVar3;
       osal_cnd_signal(DAT_0015a2e0);
-      uVar6 = 0;
+      uVar5 = 0;
       (&DAT_0015a328)[lVar2] = 0;
       *(undefined4 *)(&DAT_0015a324 + lVar2) = param_1;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 0xb;
@@ -10756,12 +10552,11 @@ undefined4 pulsar_mgr_set_led_period_us(undefined4 param_1)
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00112998  pulsar_mgr_set_led_ontime_us  size=336
-
 
 undefined4 pulsar_mgr_set_led_ontime_us(undefined4 param_1)
 
@@ -10769,20 +10564,17 @@ undefined4 pulsar_mgr_set_led_ontime_us(undefined4 param_1)
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_00146570;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146568,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146568,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x70f,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_set_led_ontime_us");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x70f,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10793,9 +10585,9 @@ undefined4 pulsar_mgr_set_led_ontime_us(undefined4 param_1)
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
@@ -10818,7 +10610,7 @@ undefined4 pulsar_mgr_set_led_ontime_us(undefined4 param_1)
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
       DAT_0015b3f8 = iVar3;
       osal_cnd_signal(DAT_0015a2e0);
-      uVar6 = 0;
+      uVar5 = 0;
       *(undefined4 *)(&DAT_0015a32c + lVar2) = param_1;
       (&DAT_0015a320)[lVar2] = 0;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 0xb;
@@ -10827,12 +10619,11 @@ undefined4 pulsar_mgr_set_led_ontime_us(undefined4 param_1)
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00112ae8  pulsar_mgr_set_led_delay_us  size=336
-
 
 undefined4 pulsar_mgr_set_led_delay_us(undefined4 param_1)
 
@@ -10840,20 +10631,17 @@ undefined4 pulsar_mgr_set_led_delay_us(undefined4 param_1)
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_00146580;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146578,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146578,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x728,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,
-                 "pulsar_mgr_set_led_delay_us");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x728,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10864,9 +10652,9 @@ undefined4 pulsar_mgr_set_led_delay_us(undefined4 param_1)
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
@@ -10889,7 +10677,7 @@ undefined4 pulsar_mgr_set_led_delay_us(undefined4 param_1)
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
       DAT_0015b3f8 = iVar3;
       osal_cnd_signal(DAT_0015a2e0);
-      uVar6 = 0;
+      uVar5 = 0;
       (&DAT_0015a328)[lVar2] = 0;
       (&DAT_0015a320)[lVar2] = 0;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 0xb;
@@ -10898,23 +10686,23 @@ undefined4 pulsar_mgr_set_led_delay_us(undefined4 param_1)
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00112c38  pulsar_mgr_set_tx_power  size=8
 
-
-void pulsar_mgr_set_tx_power(undefined8 param_1)
+undefined4 pulsar_mgr_set_tx_power(undefined1 param_1)
 
 {
-  set_tx_power(param_1,0xc);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = set_tx_power(param_1,0xc);
+  return uVar1;
 }
 
 
 // ==== 00112c40  set_tx_power  size=328
-
 
 undefined4 set_tx_power(undefined1 param_1,undefined4 param_2)
 
@@ -10922,20 +10710,17 @@ undefined4 set_tx_power(undefined1 param_1,undefined4 param_2)
   uint uVar1;
   long lVar2;
   int iVar3;
-  undefined2 uVar4;
-  ulong uVar5;
-  undefined4 uVar6;
+  ulong uVar4;
+  undefined4 uVar5;
   
-  uVar4 = DAT_00146600;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_001465f8,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465f8,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x741,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar4,"set_tx_power"
-                );
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x741,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    uVar6 = 0xfffffff3;
+    uVar5 = 0xfffffff3;
   }
   else {
     osal_mutex_lock(DAT_0015a2d8);
@@ -10946,9 +10731,9 @@ undefined4 set_tx_power(undefined1 param_1,undefined4 param_2)
     iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
     if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      uVar6 = 0xfffffff4;
+      uVar5 = 0xfffffff4;
     }
     else {
       lVar2 = (long)iVar3 * 0x88;
@@ -10971,119 +10756,105 @@ undefined4 set_tx_power(undefined1 param_1,undefined4 param_2)
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
       DAT_0015b3f8 = iVar3;
       osal_cnd_signal(DAT_0015a2e0);
-      uVar6 = 0;
+      uVar5 = 0;
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = param_2;
       (&DAT_0015a320)[lVar2] = param_1;
     }
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return uVar6;
+  return uVar5;
 }
 
 
 // ==== 00112d88  pulsar_mgr_set_tx_power_filter  size=8
 
-
-void pulsar_mgr_set_tx_power_filter(undefined8 param_1)
+undefined4 pulsar_mgr_set_tx_power_filter(undefined1 param_1)
 
 {
-  set_tx_power(param_1,0xd);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = set_tx_power(param_1,0xd);
+  return uVar1;
 }
 
 
 // ==== 00112d90  pulsar_mgr_get_tx_power  size=8
 
-
-void pulsar_mgr_get_tx_power(undefined8 param_1,undefined8 param_2)
+int pulsar_mgr_get_tx_power(undefined8 param_1,int *param_2)
 
 {
-  get_tx_power(param_1,param_2,0x4b);
-  return;
+  int iVar1;
+  
+  iVar1 = get_tx_power(param_1,param_2,'K');
+  return iVar1;
 }
 
 
 // ==== 00112d98  get_tx_power  size=412
 
-
-int get_tx_power(undefined8 param_1,int *param_2,uint param_3)
+int get_tx_power(undefined8 param_1,int *param_2,char param_3)
 
 {
-  uint uVar1;
-  char *pcVar2;
-  undefined2 uVar3;
-  int iVar4;
-  ulong uVar5;
-  undefined8 in_stack_ffffffffffffffc0;
-  undefined4 uVar6;
+  int iVar1;
+  ulong uVar2;
   undefined1 local_2c [4];
   char local_28 [8];
   
-  uVar3 = DAT_00146610;
-  uVar6 = (undefined4)((ulong)in_stack_ffffffffffffffc0 >> 0x20);
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_00146608,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar2 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146608,5000);
+    if ((uVar2 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x75f,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,"get_tx_power"
-                );
-      iVar4 = -0xd;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x75f,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
+      iVar1 = -0xd;
     }
     else {
-      iVar4 = -0xd;
+      iVar1 = -0xd;
+    }
+  }
+  else if ((param_3 == 'K') || (param_3 == 'M')) {
+    if (param_2 == (int *)0x0) {
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x76b,
+                 "Need to provide tx_power.");
+      iVar1 = -0x16;
+    }
+    else {
+      local_28[0] = '\0';
+      local_2c[0] = 1;
+      iVar1 = pulsar_mgr_read_sync(param_1,param_3,(void *)0x0,0,local_28,local_2c);
+      if (iVar1 == 0) {
+        *param_2 = (int)local_28[0];
+      }
+      else {
+        syncboss_log_fmt_str
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x77b,
+                   "Failed to read %stransmit power: %d");
+      }
     }
   }
   else {
-    uVar1 = param_3 & 0xff;
-    if ((uVar1 == 0x4b) || (uVar1 == 0x4d)) {
-      pcVar2 = "";
-      if (uVar1 != 0x4b) {
-        pcVar2 = "filter ";
-      }
-      if (param_2 == (int *)0x0) {
-        syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x76b,"Need to provide tx_power.");
-        iVar4 = -0x16;
-      }
-      else {
-        local_28[0] = '\0';
-        local_2c[0] = 1;
-        iVar4 = pulsar_mgr_read_sync(param_1,param_3,0,0,local_28,local_2c);
-        if (iVar4 == 0) {
-          *param_2 = (int)local_28[0];
-        }
-        else {
-          syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x77b,
-                     "Failed to read %stransmit power: %d",pcVar2,CONCAT44(uVar6,iVar4));
-        }
-      }
-    }
-    else {
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x764,"Invalid register: %d",param_3 & 0xff)
-      ;
-      iVar4 = -0x16;
-    }
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x764,"Invalid register: %d");
+    iVar1 = -0x16;
   }
-  return iVar4;
+  return iVar1;
 }
 
 
 // ==== 00112f34  pulsar_mgr_get_tx_power_filter  size=8
 
-
-void pulsar_mgr_get_tx_power_filter(undefined8 param_1,undefined8 param_2)
+int pulsar_mgr_get_tx_power_filter(undefined8 param_1,int *param_2)
 
 {
-  get_tx_power(param_1,param_2,0x4d);
-  return;
+  int iVar1;
+  
+  iVar1 = get_tx_power(param_1,param_2,'M');
+  return iVar1;
 }
 
 
 // ==== 00112f3c  pulsar_mgr_get_devices  size=764
-
 
 int pulsar_mgr_get_devices(void *param_1,int *param_2,undefined4 *param_3)
 
@@ -11092,7 +10863,7 @@ int pulsar_mgr_get_devices(void *param_1,int *param_2,undefined4 *param_3)
   undefined8 uVar2;
   byte bVar3;
   undefined4 uVar4;
-  long lVar5;
+  char *pcVar5;
   ulong uVar6;
   byte *pbVar7;
   int iVar8;
@@ -11158,9 +10929,9 @@ int pulsar_mgr_get_devices(void *param_1,int *param_2,undefined4 *param_3)
         bVar3 = pulsar_mgr_input_fw_up_to_date_by_cache(piVar12);
         *(byte *)((long)puVar10 + 10) = bVar3 & 1;
         puVar10[0x28] = (double)*(float *)((long)piVar12 + 0x499);
-        uVar4 = pulsar_type_to_syncboss_type(piVar12[4]);
+        uVar4 = pulsar_type_to_syncboss_type((ulong)(uint)piVar12[4]);
         *(undefined4 *)((long)puVar10 + 0xc) = uVar4;
-        uVar4 = pulsar_type_to_syncboss_subtype(piVar12[4]);
+        uVar4 = pulsar_type_to_syncboss_subtype((ulong)(uint)piVar12[4]);
         *(undefined4 *)(puVar10 + 2) = uVar4;
         strncpy((char *)((long)puVar10 + 0x14),(char *)((long)piVar12 + 0x491),0x40);
         strncpy((char *)((long)puVar10 + 0x54),(char *)((long)piVar12 + 0x459),0x10);
@@ -11172,9 +10943,9 @@ int pulsar_mgr_get_devices(void *param_1,int *param_2,undefined4 *param_3)
             goto LAB_00113118;
           }
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x7c3,
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x7c3,
                      "Input %08xxxxxxxxx of type 0x%x has 0.0.0 application firmware version and may not enumerate correctly"
-                     ,piVar12[3],piVar12[4]);
+                    );
           uVar2 = s__unknown__0012923f._0_8_;
           *(undefined2 *)((long)param_1 + lVar9 * 0x148 + 0x7c) = 0x29;
           *(undefined8 *)((long)param_1 + lVar9 * 0x148 + 0x74) = uVar2;
@@ -11188,14 +10959,14 @@ LAB_00113118:
         *(undefined8 *)((long)param_1 + lVar9 * 0x148 + 0x134) =
              *(undefined8 *)((long)piVar12 + 0x441);
         *(undefined4 *)((long)param_1 + lVar9 * 0x148 + 0x13c) = 2000;
-        lVar5 = get_syncboss_pulsar_type_info(piVar12[4]);
-        if (lVar5 == 0) {
+        pcVar5 = get_syncboss_pulsar_type_info((ulong)(uint)piVar12[4]);
+        if (pcVar5 == (char *)0x0) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x7e7,
-                     "Failed to get type info for input with type 0x%x",piVar12[4]);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x7e7,
+                     "Failed to get type info for input with type 0x%x");
         }
         else {
-          pbVar7 = *(byte **)(lVar5 + 0x10);
+          pbVar7 = *(byte **)(pcVar5 + 0x10);
           snprintf((char *)((long)param_1 + lVar9 * 0x148 + 0xb4),0x40,"%i.%i.%i",(ulong)*pbVar7,
                    (ulong)pbVar7[1],(ulong)*(ushort *)(pbVar7 + 2));
         }
@@ -11223,67 +10994,62 @@ LAB_00113118:
 
 // ==== 00113238  pulsar_mgr_wait_for_device_change  size=340
 
-
 int pulsar_mgr_wait_for_device_change(int param_1,uint param_2)
 
 {
-  undefined2 uVar1;
-  int iVar2;
+  int iVar1;
+  ulong uVar2;
   ulong uVar3;
-  ulong uVar4;
   
-  uVar1 = DAT_001465a0;
   if (DAT_0015fe98 == '\0') {
-    uVar3 = syncboss_logging_should_rate_limit(&DAT_00146598,5000);
-    if ((uVar3 & 1) == 0) {
+    uVar2 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146598,5000);
+    if ((uVar2 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x814,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar1,
-                 "pulsar_mgr_wait_for_device_change");
-      iVar2 = -0xd;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x814,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
+      iVar1 = -0xd;
     }
     else {
-      iVar2 = -0xd;
+      iVar1 = -0xd;
     }
   }
   else {
-    iVar2 = osal_mutex_lock(DAT_0015a2d8);
+    osal_mutex_lock(DAT_0015a2d8);
     if (DAT_0015fe90 == '\0') {
       if (DAT_0015b404 == param_1) {
-        uVar4 = osal_get_time_ms(iVar2);
-        uVar3 = uVar4 + param_2;
-        if (uVar4 < uVar3) {
+        uVar3 = osal_get_time_ms();
+        uVar2 = uVar3 + param_2;
+        if (uVar3 < uVar2) {
           do {
-            iVar2 = osal_cnd_wait_for(DAT_0015fe88,DAT_0015a2d8,(int)uVar3 - (int)uVar4);
-            if (iVar2 != 0) break;
+            iVar1 = osal_cnd_wait_for(DAT_0015fe88,DAT_0015a2d8,(int)uVar2 - (int)uVar3);
+            if (iVar1 != 0) break;
             if (DAT_0015b404 != param_1) goto LAB_0011334c;
             if (DAT_0015fe90 != '\0') goto LAB_0011327c;
-            uVar4 = osal_get_time_ms();
-            iVar2 = 0;
-          } while (uVar4 < uVar3);
+            uVar3 = osal_get_time_ms();
+            iVar1 = 0;
+          } while (uVar3 < uVar2);
         }
         else {
-          iVar2 = -0x6e;
+          iVar1 = -0x6e;
         }
       }
       else {
 LAB_0011334c:
-        iVar2 = 0;
+        iVar1 = 0;
       }
     }
     else {
 LAB_0011327c:
-      iVar2 = -0x7d;
+      iVar1 = -0x7d;
     }
     DAT_0015fe90 = '\0';
     osal_mutex_unlock(DAT_0015a2d8);
   }
-  return iVar2;
+  return iVar1;
 }
 
 
 // ==== 0011338c  pulsar_mgr_cancel_device_change_wait  size=52
-
 
 int pulsar_mgr_cancel_device_change_wait(void)
 
@@ -11300,7 +11066,6 @@ int pulsar_mgr_cancel_device_change_wait(void)
 
 // ==== 001133c0  pulsar_mgr_trigger_device_change  size=52
 
-
 int pulsar_mgr_trigger_device_change(void)
 
 {
@@ -11315,7 +11080,6 @@ int pulsar_mgr_trigger_device_change(void)
 
 
 // ==== 001133f4  pulsar_mgr_get_led_config  size=64
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -11336,47 +11100,43 @@ undefined1  [16] pulsar_mgr_get_led_config(void)
 
 // ==== 00113434  pulsar_mgr_start_bm  size=388
 
-
 int pulsar_mgr_start_bm(void)
 
 {
   uint uVar1;
   long lVar2;
-  undefined2 uVar3;
-  int iVar4;
+  int iVar3;
+  ulong uVar4;
   int iVar5;
-  ulong uVar6;
-  undefined8 local_30;
+  pthread_cond_t *local_30;
   ulong local_28;
   
-  uVar3 = DAT_001465b0;
   if (DAT_0015fe98 == '\0') {
-    uVar6 = syncboss_logging_should_rate_limit(&DAT_001465a8,5000);
-    if ((uVar6 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465a8,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x86b,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                 "pulsar_mgr_start_bm");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x86b,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    iVar4 = -0xd;
+    iVar5 = -0xd;
   }
   else {
-    local_30 = 0;
+    local_30 = (pthread_cond_t *)0x0;
     local_28 = 0;
     osal_mutex_lock(DAT_0015a2d8);
     uVar1 = DAT_0015b3f8 + 0x20;
     if (-1 < DAT_0015b3f8 + 1) {
       uVar1 = DAT_0015b3f8 + 1;
     }
-    iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-    if (iVar4 == DAT_0015b3fc) {
+    iVar5 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+    if (iVar5 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
-      iVar4 = -0xc;
+      iVar5 = -0xc;
     }
     else {
-      lVar2 = (long)iVar4 * 0x88;
+      lVar2 = (long)iVar5 * 0x88;
       *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
@@ -11394,73 +11154,69 @@ int pulsar_mgr_start_bm(void)
       *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
-      DAT_0015b3f8 = iVar4;
-      iVar4 = osal_cnd_signal(DAT_0015a2e0);
+      DAT_0015b3f8 = iVar5;
+      osal_cnd_signal(DAT_0015a2e0);
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 9;
       *(code **)(&DAT_0015a310 + lVar2) = sync_wireless_cb;
-      *(undefined8 **)(&DAT_0015a318 + lVar2) = &local_30;
-      local_30 = osal_event_create(iVar4);
-      iVar4 = 0;
+      *(pthread_cond_t ***)(&DAT_0015a318 + lVar2) = &local_30;
+      local_30 = osal_event_create();
+      iVar5 = 0;
       local_28 = local_28 & 0xffffffff00000000;
     }
     DAT_0015fe90 = 0;
     osal_mutex_unlock(DAT_0015a2d8);
-    if (iVar4 == 0) {
-      iVar5 = osal_event_wait(local_30);
+    if (iVar5 == 0) {
+      iVar3 = osal_event_wait(local_30);
       osal_event_destroy(local_30);
-      iVar4 = (int)local_28;
-      if (iVar5 != 0) {
-        iVar4 = iVar5;
+      iVar5 = (int)local_28;
+      if (iVar3 != 0) {
+        iVar5 = iVar3;
       }
     }
   }
-  return iVar4;
+  return iVar5;
 }
 
 
 // ==== 001135b8  pulsar_mgr_stop_bm  size=384
-
 
 int pulsar_mgr_stop_bm(void)
 
 {
   uint uVar1;
   long lVar2;
-  undefined2 uVar3;
-  int iVar4;
-  ulong uVar5;
-  undefined8 local_30;
+  int iVar3;
+  ulong uVar4;
+  pthread_cond_t *local_30;
   ulong local_28;
   
-  uVar3 = DAT_001465c0;
   if (DAT_0015fe98 == '\0') {
-    uVar5 = syncboss_logging_should_rate_limit(&DAT_001465b8,5000);
-    if ((uVar5 & 1) == 0) {
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465b8,5000);
+    if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x894,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar3,
-                 "pulsar_mgr_stop_bm");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x894,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
     local_28._0_4_ = -0xd;
   }
   else {
-    local_30 = 0;
+    local_30 = (pthread_cond_t *)0x0;
     local_28 = 0;
     osal_mutex_lock(DAT_0015a2d8);
     uVar1 = DAT_0015b3f8 + 0x20;
     if (-1 < DAT_0015b3f8 + 1) {
       uVar1 = DAT_0015b3f8 + 1;
     }
-    iVar4 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
-    if (iVar4 == DAT_0015b3fc) {
+    iVar3 = (DAT_0015b3f8 + 1) - (uVar1 & 0xffffffe0);
+    if (iVar3 == DAT_0015b3fc) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0xdb,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0xdb,
                  "No more room in wireless work queue, dropping request");
       osal_mutex_unlock(DAT_0015a2d8);
       local_28._0_4_ = -0xc;
     }
     else {
-      lVar2 = (long)iVar4 * 0x88;
+      lVar2 = (long)iVar3 * 0x88;
       *(undefined8 *)(&DAT_0015a378 + lVar2) = 0;
       *(undefined8 *)(lVar2 + 0x15a360) = 0;
       *(undefined8 *)(&DAT_0015a358 + lVar2) = 0;
@@ -11478,18 +11234,18 @@ int pulsar_mgr_stop_bm(void)
       *(undefined8 *)(&DAT_0015a2f8 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a310 + lVar2) = 0;
       *(undefined8 *)(&DAT_0015a308 + lVar2) = 0;
-      DAT_0015b3f8 = iVar4;
-      iVar4 = osal_cnd_signal(DAT_0015a2e0);
+      DAT_0015b3f8 = iVar3;
+      osal_cnd_signal(DAT_0015a2e0);
       *(undefined4 *)(&DAT_0015a2f8 + lVar2) = 10;
       *(code **)(&DAT_0015a310 + lVar2) = sync_wireless_cb;
-      *(undefined8 **)(&DAT_0015a318 + lVar2) = &local_30;
-      local_30 = osal_event_create(iVar4);
+      *(pthread_cond_t ***)(&DAT_0015a318 + lVar2) = &local_30;
+      local_30 = osal_event_create();
       local_28 = local_28 & 0xffffffff00000000;
       osal_mutex_unlock(DAT_0015a2d8);
-      iVar4 = osal_event_wait(local_30);
+      iVar3 = osal_event_wait(local_30);
       osal_event_destroy(local_30);
-      if (iVar4 != 0) {
-        local_28._0_4_ = iVar4;
+      if (iVar3 != 0) {
+        local_28._0_4_ = iVar3;
       }
     }
   }
@@ -11498,7 +11254,6 @@ int pulsar_mgr_stop_bm(void)
 
 
 // ==== 00113738  DEBUG_ONLY_pulsar_mgr_invalidate_cache_entry  size=180
-
 
 int DEBUG_ONLY_pulsar_mgr_invalidate_cache_entry(ulong param_1)
 
@@ -11532,54 +11287,43 @@ LAB_001137d8:
 
 // ==== 001137ec  pulsar_mgr_set_state_timeout  size=364
 
-
 int pulsar_mgr_set_state_timeout
-              (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
+              (long *param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
 
 {
   long lVar1;
-  undefined2 uVar2;
-  int iVar3;
-  ulong uVar4;
-  undefined4 uVar5;
-  undefined8 in_stack_ffffffffffffff80;
-  undefined4 uVar7;
-  undefined8 uVar6;
+  int iVar2;
+  ulong uVar3;
   undefined1 auStack_68 [28];
   undefined4 local_4c;
   long local_48;
   
-  uVar2 = DAT_001465d0;
-  uVar7 = (undefined4)((ulong)in_stack_ffffffffffffff80 >> 0x20);
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
   if (DAT_0015fe98 == '\0') {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_001465c8,5000);
-    if ((uVar4 & 1) == 0) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_001465c8,5000);
+    if ((uVar3 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x8d0,
-                 "s:%u Attempted call to %s before pulsar_manager initialized.",uVar2,
-                 "pulsar_mgr_set_state_timeout");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x8d0,
+                 "s:%u Attempted call to %s before pulsar_manager initialized.");
     }
-    iVar3 = -0xd;
+    iVar2 = -0xd;
   }
   else {
     strlcpy(auStack_68,param_3,0x1c);
-    uVar5 = (undefined4)((ulong)param_2 >> 0x20);
-    uVar6 = CONCAT44(uVar7,uVar5);
     local_4c = param_4;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x8dc,
-               "Setting %s timeout on controller %08xxxxxxxxx to %d",param_3,uVar6,param_4);
-    iVar3 = pulsar_write(param_1,param_2,0x49,auStack_68,0x20,0x960);
-    if (iVar3 != 0) {
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x8dc,
+               "Setting %s timeout on controller %08xxxxxxxxx to %d");
+    iVar2 = pulsar_write(param_1,param_2,0x49,auStack_68,0x20,0x960);
+    if (iVar2 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x8e7,
-                 "Failed to update state timeout for controller %08xxxxxxxxx",uVar5,uVar6,param_4);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x8e7,
+                 "Failed to update state timeout for controller %08xxxxxxxxx");
     }
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return iVar3;
+    return iVar2;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -11588,10 +11332,9 @@ int pulsar_mgr_set_state_timeout
 
 // ==== 00113958  pulsar_manager_enter_dm_connect  size=424
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int pulsar_manager_enter_dm_connect(long param_1,undefined8 param_2)
+int pulsar_manager_enter_dm_connect(long *param_1,long param_2)
 
 {
   long lVar1;
@@ -11609,10 +11352,10 @@ int pulsar_manager_enter_dm_connect(long param_1,undefined8 param_2)
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
   osal_mutex_lock(DAT_0015a2d8);
-  if (*(int *)(param_1 + 0x4160) == 0) {
+  if ((int)param_1[0x82c] == 0) {
     iVar2 = syncboss_pulsar_start_dmm(param_1);
     if (iVar2 == 0) {
-      iVar2 = wait_for_dm_device(param_1,param_2,1000,&local_68);
+      iVar2 = wait_for_dm_device((long)param_1,param_2,1000,&local_68);
       if (iVar2 == 0) {
         iVar2 = syncboss_pulsar_dmm_connect(param_1,param_2);
         if (iVar2 == 0) {
@@ -11627,25 +11370,25 @@ int pulsar_manager_enter_dm_connect(long param_1,undefined8 param_2)
           goto LAB_00113aa4;
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x90e,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x90e,
                    "ENTER_DMM: Failed to establish a DM session to controller");
       }
       else {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x906,
-                   "ENTER_DMM: Failed to wait for DM device up with error %i",iVar2);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x906,
+                   "ENTER_DMM: Failed to wait for DM device up with error %i");
       }
       syncboss_pulsar_stop_dmm(param_1);
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x8fe,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x8fe,
                  "ENTER_DMM: Failed to start headset DM mode");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x8f6,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x8f6,
                "ENTER_DMM: Cannot connect to device while wireless is running");
     iVar2 = -1;
   }
@@ -11661,10 +11404,9 @@ LAB_00113aa4:
 
 // ==== 00113b00  pulsar_manager_exit_dm_connect  size=108
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 pulsar_manager_exit_dm_connect(undefined8 param_1)
+undefined8 pulsar_manager_exit_dm_connect(undefined8 *param_1)
 
 {
   if (DAT_0015fec2 != '\0') {
@@ -11686,24 +11428,23 @@ undefined8 pulsar_manager_exit_dm_connect(undefined8 param_1)
 
 // ==== 00113b6c  pulsar_manager_device_reset_to_app  size=160
 
-
-int pulsar_manager_device_reset_to_app(undefined8 param_1)
+int pulsar_manager_device_reset_to_app(long *param_1)
 
 {
   int iVar1;
   
   if (DAT_0015fec2 == '\0') {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x932,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x932,
                "Trying to reset device to app, but not in DM mode. Invalid Request");
     iVar1 = 0;
   }
   else {
-    iVar1 = pulsar_write_nolock(param_1,0,0x15,0,0,0x960);
+    iVar1 = pulsar_write_nolock(param_1,0,0x15,(void *)0x0,0,0x960);
     if (iVar1 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x939,
-                 "Failed to reset controller with status %i",iVar1);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x939,
+                 "Failed to reset controller with status %i");
     }
   }
   return iVar1;
@@ -11711,7 +11452,6 @@ int pulsar_manager_device_reset_to_app(undefined8 param_1)
 
 
 // ==== 00113c0c  pulsar_manager_is_device_dm_connected  size=36
-
 
 bool pulsar_manager_is_device_dm_connected(long param_1)
 
@@ -11725,98 +11465,57 @@ bool pulsar_manager_is_device_dm_connected(long param_1)
 
 // ==== 00113c30  input_cache_data_cb  size=736
 
-
-ulong input_cache_data_cb(int param_1,int *param_2)
+char * input_cache_data_cb(int param_1,int *param_2)
 
 {
   uint uVar1;
   size_t sVar2;
-  size_t sVar3;
-  ulong uVar4;
-  uint uVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  uint uVar9;
-  int iVar10;
-  undefined8 in_stack_ffffffffffffff60;
-  undefined8 uVar11;
-  undefined4 uVar12;
-  undefined8 in_stack_ffffffffffffff68;
-  undefined4 uVar14;
-  undefined8 uVar13;
-  char *__string;
-  long lVar15;
+  char *pcVar3;
   
-  uVar12 = (undefined4)((ulong)in_stack_ffffffffffffff60 >> 0x20);
-  uVar14 = (undefined4)((ulong)in_stack_ffffffffffffff68 >> 0x20);
   osal_mutex_lock(DAT_0015a2d8);
   if (((*(char *)((long)param_2 + 0x3f2) == '\0') && (*(char *)((long)param_2 + 0x3f3) == '\0')) &&
      ((short)param_2[0xfd] == 0)) {
-    uVar11 = CONCAT44(uVar12,param_2[4]);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",299,
-               "Failed to read valid application firmware version for %08xxxxxxxxx of type 0x%x",
-               param_2[3],uVar11);
-    uVar12 = (undefined4)((ulong)uVar11 >> 0x20);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",299,
+               "Failed to read valid application firmware version for %08xxxxxxxxx of type 0x%x");
     param_1 = -1;
   }
-  __string = (char *)((long)param_2 + 0x459);
-  sVar2 = strnlen(__string,0x10);
-  if ((sVar2 == 0) || (sVar3 = strnlen((char *)((long)param_2 + 0x469),0x10), sVar3 == 0)) {
-    iVar10 = param_2[3];
-    sVar3 = strnlen((char *)((long)param_2 + 0x469),0x10);
+  sVar2 = strnlen((char *)((long)param_2 + 0x459),0x10);
+  if ((sVar2 == 0) || (sVar2 = strnlen((char *)((long)param_2 + 0x469),0x10), sVar2 == 0)) {
+    strnlen((char *)((long)param_2 + 0x469),0x10);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x137,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x137,
                "Failed to retrieve serial numbers in the HAL for controller %08xxxxxxxxx, assembly_sn_len = %lu, pcb_sn_len = %lu"
-               ,iVar10,sVar2,sVar3);
-    param_1 = -1;
+              );
   }
   else if (param_1 == 0) {
     *param_2 = 3;
     DAT_0015b404 = DAT_0015b404 + 1;
     osal_cnd_signal(DAT_0015fe88);
     osal_mutex_unlock(DAT_0015a2d8);
-    lVar15 = (long)param_2 + 0x489;
-    iVar10 = (int)*(float *)((long)param_2 + 0x499);
-    uVar9 = (uint)*(ushort *)((long)param_2 + 0x41f);
-    uVar8 = (uint)*(byte *)((long)param_2 + 0x41e);
-    uVar7 = (uint)*(byte *)((long)param_2 + 0x41d);
-    uVar6 = (uint)*(ushort *)(param_2 + 0xfd);
-    uVar5 = (uint)*(byte *)((long)param_2 + 0x3f3);
-    uVar1 = (uint)*(byte *)((long)param_2 + 0x3f2);
-    uVar13 = CONCAT44(uVar14,param_2[5]);
-    uVar11 = CONCAT44(uVar12,param_2[4]);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x167,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x167,
                "Finished getting cache data for controller\n    id            : %08xxxxxxxxx\n    pulsar_type   : 0x%08x\n    connection id : 0x%x\n    fw ver        : %i.%i.%i\n    spl ver       : %i.%i.%i\n    serial        : %.16s\n    handedness    : %s\n    battery state : %i%%"
-               ,param_2[3],uVar11,uVar13,uVar1,uVar5,uVar6,uVar7,uVar8,uVar9,__string,lVar15,iVar10)
-    ;
-    uVar12 = (undefined4)((ulong)uVar11 >> 0x20);
-    uVar14 = (undefined4)((ulong)uVar13 >> 0x20);
-    uVar4 = get_syncboss_pulsar_type_info(param_2[4]);
-    if (uVar4 != 0) {
-      if (*(char *)(uVar4 + 1) == '\x14') {
-        uVar4 = syncboss_log_fmt_str
-                          ("SyncBossHAL",0,0,2,"pulsar_manager.c",0x178,
-                           "Jedi-specific cache data:\n    captouch ver  : %i.%i.%i",
-                           *(undefined1 *)((long)param_2 + 0x4a5),
-                           CONCAT44(uVar12,(uint)*(byte *)((long)param_2 + 0x4a6)),
-                           CONCAT44(uVar14,(uint)*(byte *)((long)param_2 + 0x4a7)),uVar1,uVar5,uVar6
-                           ,uVar7,uVar8,uVar9,__string,lVar15,iVar10);
+              );
+    pcVar3 = get_syncboss_pulsar_type_info((ulong)(uint)param_2[4]);
+    if (pcVar3 != (char *)0x0) {
+      if (pcVar3[1] == '\x14') {
+        pcVar3 = (char *)syncboss_log_fmt_str
+                                   ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager.c",0x178,
+                                    "Jedi-specific cache data:\n    captouch ver  : %i.%i.%i");
       }
-      return uVar4;
+      return pcVar3;
     }
-    uVar4 = syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x16e,
-                       "Failed to retrieve Pulsar type info for connected device on cache callback")
-    ;
-    return uVar4;
+    pcVar3 = (char *)syncboss_log_fmt_str
+                               ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x16e,
+                                "Failed to retrieve Pulsar type info for connected device on cache callback"
+                               );
+    return pcVar3;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"pulsar_manager.c",0x146,
+            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager.c",0x146,
              "Failed to get all cache data for controller %08xxxxxxxxx with error %i.  Marking cache entry as invalid"
-             ,param_2[3],param_1);
+            );
   if ((*param_2 == 3) && (0 < param_2[6])) {
     *param_2 = 2;
   }
@@ -11824,12 +11523,11 @@ ulong input_cache_data_cb(int param_1,int *param_2)
     memset(param_2,0,0x4a8);
   }
   uVar1 = osal_mutex_unlock(DAT_0015a2d8);
-  return (ulong)uVar1;
+  return (char *)(ulong)uVar1;
 }
 
 
 // ==== 00113f10  controller_cmp  size=24
-
 
 uint controller_cmp(ulong *param_1,ulong *param_2)
 
@@ -11846,31 +11544,30 @@ uint controller_cmp(ulong *param_1,ulong *param_2)
 
 // ==== 00113f28  pulsar_write_nolock  size=8
 
-
-void pulsar_write_nolock(void)
+int pulsar_write_nolock(long *param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
+                       undefined2 param_6)
 
 {
-  pulsar_write_nolock_internal();
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,0);
+  return iVar1;
 }
 
 
 // ==== 00113f30  pulsar_write_nolock_internal  size=436
 
-
-uint pulsar_write_nolock_internal
-               (undefined8 param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
-               undefined2 param_6,int param_7)
+int pulsar_write_nolock_internal
+              (long *param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
+              undefined2 param_6,int param_7)
 
 {
   long lVar1;
-  uint uVar2;
-  int iVar3;
+  int iVar2;
+  undefined8 uVar3;
   ulong uVar4;
-  undefined8 uVar5;
+  uint uVar5;
   char *pcVar6;
-  uint uVar7;
-  uint uVar8;
   undefined8 local_98;
   undefined8 local_90;
   undefined8 uStack_88;
@@ -11910,35 +11607,32 @@ uint pulsar_write_nolock_internal
   if ((param_4 != (void *)0x0) && (param_5 != 0)) {
     memcpy((void *)((long)&uStack_88 + 3),param_4,(ulong)param_5);
   }
+  iVar2 = (int)uVar4;
   if (param_7 == 1) {
-    uVar2 = syncboss_set_data(param_1,0xe2,&local_98,uVar4,0);
+    iVar2 = syncboss_set_data(param_1,0xe2,&local_98,iVar2,0);
   }
   else {
-    uVar2 = syncboss_set_data_with_timeout(param_1,0x8f,&local_98,uVar4,1,3000);
+    iVar2 = syncboss_set_data_with_timeout(param_1,0x8f,&local_98,iVar2,1,3000);
   }
-  if (uVar2 != 0) {
-    iVar3 = pulsar_reg_log_get_type(param_3);
-    if (iVar3 == 1) {
-      uVar7 = (uint)DAT_00146620;
-      uVar4 = syncboss_logging_should_rate_limit(&DAT_00146618,5000);
+  if (iVar2 != 0) {
+    uVar3 = pulsar_reg_log_get_type(param_3);
+    if ((int)uVar3 == 1) {
+      uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00146618,5000);
       if ((uVar4 & 1) != 0) goto LAB_00114098;
       pcVar6 = "s:%u pulsar_set_data failed for reg %i with error %i";
       uVar5 = 0x41;
-      uVar8 = param_3 & 0xff;
     }
     else {
-      iVar3 = pulsar_reg_log_get_type(param_3);
-      if (iVar3 != 0) goto LAB_00114098;
-      uVar7 = param_3 & 0xff;
+      uVar3 = pulsar_reg_log_get_type(param_3);
+      if ((int)uVar3 != 0) goto LAB_00114098;
       pcVar6 = "pulsar_set_data failed for reg %i with error %i";
       uVar5 = 0x43;
-      uVar8 = uVar2;
     }
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",uVar5,pcVar6,uVar7,uVar8);
+    syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",uVar5,pcVar6);
   }
 LAB_00114098:
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return uVar2;
+    return iVar2;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -11947,54 +11641,55 @@ LAB_00114098:
 
 // ==== 001140e4  pulsar_enqueue_write_nolock  size=8
 
-
-void pulsar_enqueue_write_nolock(void)
+int pulsar_enqueue_write_nolock
+              (long *param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
+              undefined2 param_6)
 
 {
-  pulsar_write_nolock_internal();
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,1);
+  return iVar1;
 }
 
 
 // ==== 001140ec  pulsar_set_data  size=16
 
-
-void pulsar_set_data(undefined8 param_1,undefined1 param_2,undefined8 param_3,undefined8 param_4)
+int pulsar_set_data(long *param_1,byte param_2,void *param_3,int param_4)
 
 {
-  syncboss_set_data_with_timeout(param_1,param_2,param_3,param_4,1,3000);
-  return;
+  int iVar1;
+  
+  iVar1 = syncboss_set_data_with_timeout(param_1,param_2,param_3,param_4,1,3000);
+  return iVar1;
 }
 
 
 // ==== 001140fc  pulsar_read  size=124
 
-
-undefined4
-pulsar_read(long param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,undefined4 param_5
-           ,undefined8 param_6,undefined8 param_7)
+int pulsar_read(long *param_1,undefined8 param_2,byte param_3,void *param_4,byte param_5,
+               void *param_6,byte *param_7)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = pulsar_read_nolock(param_1,param_2,param_3,param_4,param_5,param_6,param_7);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  return uVar1;
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = pulsar_read_nolock(param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  return iVar1;
 }
 
 
 // ==== 00114178  pulsar_read_nolock  size=420
 
-
-int pulsar_read_nolock(undefined8 param_1,undefined8 param_2,byte param_3,void *param_4,
-                      ulong param_5,void *param_6,byte *param_7)
+int pulsar_read_nolock(long *param_1,undefined8 param_2,byte param_3,void *param_4,byte param_5,
+                      void *param_6,byte *param_7)
 
 {
   byte bVar1;
   long lVar2;
   int iVar3;
-  char local_ac [4];
+  byte local_ac [4];
   undefined8 local_a8;
   undefined8 local_a0;
   undefined2 uStack_98;
@@ -12024,26 +11719,25 @@ int pulsar_read_nolock(undefined8 param_1,undefined8 param_2,byte param_3,void *
   local_80 = 0;
   _uStack_98 = CONCAT62((uint6)param_3,0x960);
   local_a8 = param_2;
-  if ((param_5 & 0xff) != 0) {
-    if (0x4d < ((uint)param_5 & 0xff)) {
+  if (param_5 != 0) {
+    if (0x4d < param_5) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_utils.c"
                 ,0x16e,
                 "int pulsar_read_nolock(syncboss_handle, syncboss_input_id_t, uint8_t, const uint8_t *, uint8_t, uint8_t *, uint8_t *)"
                 ,"(sizeof(spi_data_pulsar_data_t) + in_len) <= WIRELESS_MAX_PAYLOAD_SIZE");
     }
-    memcpy(auStack_96 + 1,param_4,param_5 & 0xff);
+    memcpy(auStack_96 + 1,param_4,(ulong)param_5);
   }
-  local_ac[0] = '`';
+  local_ac[0] = 0x60;
   iVar3 = syncboss_get_data_with_timeout
-                    (param_1,0x8f,local_ac,&local_a8,(uint)param_5 + 0x13,&local_a8,3000);
+                    (param_1,0x8f,local_ac,&local_a8,param_5 + 0x13,&local_a8,3000);
   if (iVar3 == 0) {
     bVar1 = local_ac[0] - 0x13;
     if (*param_7 < bVar1) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x185,
-                 "Output buffer too small.  Must be at least %i bytes (provided %i byte buffer)",
-                 bVar1,*param_7);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x185,
+                 "Output buffer too small.  Must be at least %i bytes (provided %i byte buffer)");
       iVar3 = -0xc;
     }
     else {
@@ -12054,8 +11748,8 @@ int pulsar_read_nolock(undefined8 param_1,undefined8 param_2,byte param_3,void *
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x179,
-               "pulsar_get_data failed for reg %i with error %i",param_3,iVar3);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x179,
+               "pulsar_get_data failed for reg %i with error %i");
   }
   if (*(long *)(lVar2 + 0x28) == local_48) {
     return iVar3;
@@ -12067,10 +11761,9 @@ int pulsar_read_nolock(undefined8 param_1,undefined8 param_2,byte param_3,void *
 
 // ==== 0011431c  syncboss_pulsar_send_cmd_and_wait_for_response  size=16
 
-
 void syncboss_pulsar_send_cmd_and_wait_for_response
-               (undefined8 param_1,undefined1 param_2,undefined8 param_3,undefined8 param_4,
-               undefined1 param_5,undefined8 param_6,undefined8 param_7)
+               (long *param_1,undefined1 param_2,void *param_3,byte param_4,byte param_5,
+               undefined8 param_6,byte *param_7)
 
 {
   syncboss_send_cmd_and_wait_for_response_with_timeout
@@ -12081,7 +11774,6 @@ void syncboss_pulsar_send_cmd_and_wait_for_response
 
 // ==== 0011432c  syncboss_pulsar_is_host_idle  size=20
 
-
 bool syncboss_pulsar_is_host_idle(long param_1)
 
 {
@@ -12091,28 +11783,27 @@ bool syncboss_pulsar_is_host_idle(long param_1)
 
 // ==== 00114340  syncboss_pulsar_get_connected_devices  size=204
 
-
-undefined8 syncboss_pulsar_get_connected_devices(undefined8 param_1,long param_2)
+undefined8 syncboss_pulsar_get_connected_devices(long *param_1,long param_2)
 
 {
   undefined8 uVar1;
-  char local_14 [4];
+  byte local_14 [4];
   
-  local_14[0] = 'E';
-  uVar1 = syncboss_get_data(param_1,0x7e,local_14,0,0,param_2);
-  if (local_14[0] == 'E') {
+  local_14[0] = 0x45;
+  uVar1 = syncboss_get_data(param_1,0x7e,local_14,(void *)0x0,0,param_2);
+  if (local_14[0] == 0x45) {
     if (4 < *(byte *)(param_2 + 4)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xa4,
-                 "Packet indicates more devices (%u) than handleable (%zu)",*(byte *)(param_2 + 4),4
-                );
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xa4,
+                 "Packet indicates more devices (%u) than handleable (%zu)");
       uVar1 = 0xffffffde;
       *(undefined1 *)(param_2 + 4) = 4;
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x9b,"Unexpected packet size (%u)");
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x9b,
+               "Unexpected packet size (%u)");
     *(undefined1 *)(param_2 + 4) = 0;
     uVar1 = 0xffffffa6;
   }
@@ -12122,28 +11813,26 @@ undefined8 syncboss_pulsar_get_connected_devices(undefined8 param_1,long param_2
 
 // ==== 0011440c  syncboss_pulsar_start_dmm  size=132
 
-
-int syncboss_pulsar_start_dmm(long param_1)
+int syncboss_pulsar_start_dmm(undefined8 *param_1)
 
 {
   int iVar1;
   
-  memset((void *)(param_1 + 0x4164),0,0x521);
+  memset((void *)((long)param_1 + 0x4164),0,0x521);
   iVar1 = syncboss_queue_simple_cmd(param_1,0x8a);
   if (iVar1 == 0) {
-    *(undefined4 *)(param_1 + 0x4160) = 1;
+    *(undefined4 *)(param_1 + 0x82c) = 1;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xb5,
-               "Failed to enter pulsar dmm with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xb5,
+               "Failed to enter pulsar dmm with error %i");
   }
   return iVar1;
 }
 
 
 // ==== 00114490  clear_advertisements  size=32
-
 
 void clear_advertisements(long param_1)
 
@@ -12155,20 +11844,19 @@ void clear_advertisements(long param_1)
 
 // ==== 001144b0  syncboss_pulsar_stop_dmm  size=104
 
-
-int syncboss_pulsar_stop_dmm(long param_1)
+int syncboss_pulsar_stop_dmm(undefined8 *param_1)
 
 {
   int iVar1;
   
   iVar1 = syncboss_queue_simple_cmd(param_1,0x8b);
   if (iVar1 == 0) {
-    *(undefined4 *)(param_1 + 0x4160) = 0;
+    *(undefined4 *)(param_1 + 0x82c) = 0;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xbf,
-               "Failed to exit pulsar dmm with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xbf,
+               "Failed to exit pulsar dmm with error %i");
   }
   return iVar1;
 }
@@ -12176,12 +11864,11 @@ int syncboss_pulsar_stop_dmm(long param_1)
 
 // ==== 00114518  syncboss_pulsar_dmm_connect  size=204
 
-
-int syncboss_pulsar_dmm_connect(undefined8 param_1,undefined8 param_2)
+int syncboss_pulsar_dmm_connect(long *param_1,undefined8 param_2)
 
 {
   int iVar1;
-  undefined1 local_2c [4];
+  byte local_2c [4];
   int local_28 [2];
   undefined8 local_20;
   undefined4 local_18;
@@ -12198,14 +11885,14 @@ int syncboss_pulsar_dmm_connect(undefined8 param_1,undefined8 param_2)
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xda,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xda,
                  "Firmware failed to dm connect to device with status %i");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xd7,
-               "Failed to dm connect to device with status %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xd7,
+               "Failed to dm connect to device with status %i");
     local_28[0] = iVar1;
   }
   return local_28[0];
@@ -12214,27 +11901,27 @@ int syncboss_pulsar_dmm_connect(undefined8 param_1,undefined8 param_2)
 
 // ==== 001145e4  syncboss_pulsar_dmm_disconnect  size=8
 
-
-void syncboss_pulsar_dmm_disconnect(undefined8 param_1)
+int syncboss_pulsar_dmm_disconnect(undefined8 *param_1)
 
 {
-  syncboss_queue_simple_cmd(param_1,0xc9);
-  return;
+  int iVar1;
+  
+  iVar1 = syncboss_queue_simple_cmd(param_1,0xc9);
+  return iVar1;
 }
 
 
 // ==== 001145ec  syncboss_pulsar_put_device_into_dmm  size=684
 
-
-int syncboss_pulsar_put_device_into_dmm(long param_1,ulong param_2)
+int syncboss_pulsar_put_device_into_dmm(long *param_1,long param_2)
 
 {
   int iVar1;
-  uint uVar2;
-  undefined8 uVar3;
+  int iVar2;
+  uint uVar3;
   char *pcVar4;
   ulong uVar5;
-  ulong *puVar6;
+  long *plVar6;
   undefined1 local_70 [8];
   undefined8 uStack_68;
   undefined8 uStack_60;
@@ -12245,16 +11932,16 @@ int syncboss_pulsar_put_device_into_dmm(long param_1,ulong param_2)
   undefined5 uStack_38;
   undefined3 local_33;
   undefined5 uStack_30;
-  undefined1 local_28 [4];
-  uint local_24;
+  byte local_28 [4];
+  int local_24;
   
-  iVar1 = syncboss_pulsar_start_bm_nolock();
+  iVar1 = syncboss_pulsar_start_bm_nolock(param_1);
   if (iVar1 != 0) {
     return iVar1;
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   osal_msleep(2000);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   uStack_30 = 0;
   uStack_48 = 0;
   local_50 = 0;
@@ -12266,22 +11953,23 @@ int syncboss_pulsar_put_device_into_dmm(long param_1,ulong param_2)
   uStack_58 = 0;
   uStack_60 = 0;
   local_24 = CONCAT31(local_24._1_3_,0x45);
-  iVar1 = syncboss_get_data(param_1,0x7e,&local_24,0,0,local_70);
-  if ((char)local_24 != 'E') {
+  iVar1 = syncboss_get_data(param_1,0x7e,(byte *)&local_24,(void *)0x0,0,local_70);
+  if ((byte)local_24 != 0x45) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x9b,"Unexpected packet size (%u)");
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x9b,
+               "Unexpected packet size (%u)");
     iVar1 = -0x5a;
     local_70[4] = 0;
 LAB_001146f0:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xfc,
-               "Failed to get connected devices: %d",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xfc,
+               "Failed to get connected devices: %d");
     return iVar1;
   }
   if (4 < local_70[4]) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xa4,
-               "Packet indicates more devices (%u) than handleable (%zu)",(ulong)local_70[4],4);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xa4,
+               "Packet indicates more devices (%u) than handleable (%zu)");
     local_70[4] = 4;
     iVar1 = -0x22;
     goto LAB_001146f0;
@@ -12289,41 +11977,41 @@ LAB_001146f0:
   if (iVar1 != 0) goto LAB_001146f0;
   if (local_70[4] != 0) {
     uVar5 = 0;
-    puVar6 = (ulong *)((ulong)local_70 | 5);
+    plVar6 = (long *)((ulong)local_70 | 5);
     do {
-      if (*puVar6 == param_2) {
+      if (*plVar6 == param_2) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_utils.c",0x10b,
-                   "Resetting controller %08xxxxxxxxx into DM mode",param_2 >> 0x20);
-        iVar1 = pulsar_write_nolock_internal(param_1,param_2,0x16,0,0,0x960,0);
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_utils.c",0x10b,
+                   "Resetting controller %08xxxxxxxxx into DM mode");
+        iVar1 = pulsar_write_nolock_internal(param_1,param_2,0x16,(void *)0x0,0,0x960,0);
         goto LAB_001147f0;
       }
       uVar5 = uVar5 + 1;
-      puVar6 = puVar6 + 2;
+      plVar6 = plVar6 + 2;
     } while (uVar5 < local_70[4]);
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_utils.c",0x116,
-             "Controller %08xxxxxxxxx not found in app mode, assuming it\'s in DM mode",
-             param_2 >> 0x20);
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_utils.c",0x116,
+             "Controller %08xxxxxxxxx not found in app mode, assuming it\'s in DM mode");
   iVar1 = 0;
 LAB_001147f0:
   local_24 = 0;
   local_28[0] = 4;
-  uVar2 = syncboss_send_cmd_and_wait_for_response(param_1,0x86,0,0,0x7d,&local_24,local_28);
-  *(undefined4 *)(param_1 + 0x4160) = 0;
-  if (uVar2 == 0) {
+  iVar2 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x86,(void *)0x0,0,0x7d,&local_24,local_28);
+  *(undefined4 *)(param_1 + 0x82c) = 0;
+  if (iVar2 == 0) {
     if (local_24 == 0) goto LAB_0011488c;
     pcVar4 = "Failed to stop beacon mode in fw with error %i";
     uVar3 = 0x2ce;
-    uVar2 = local_24;
+    iVar2 = local_24;
   }
   else {
     pcVar4 = "Failed to stop beacon mode with error %i";
     uVar3 = 0x2cb;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",uVar3,pcVar4,uVar2);
-  local_24 = uVar2;
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",uVar3,pcVar4);
+  local_24 = iVar2;
 LAB_0011488c:
   if (iVar1 == 0) {
     return local_24;
@@ -12334,34 +12022,34 @@ LAB_0011488c:
 
 // ==== 00114898  syncboss_pulsar_start_bm_nolock  size=220
 
-
-int syncboss_pulsar_start_bm_nolock(long param_1)
+int syncboss_pulsar_start_bm_nolock(long *param_1)
 
 {
   int iVar1;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   int local_14;
   
   local_14 = 0;
   local_18[0] = 4;
-  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x85,0,0,0x7d,&local_14,local_18);
+  iVar1 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x85,(void *)0x0,0,0x7d,&local_14,local_18);
   if (iVar1 == 0) {
     if (local_14 == 0) {
       local_14 = 0;
-      *(undefined4 *)(param_1 + 0x4160) = 2;
+      *(undefined4 *)(param_1 + 0x82c) = 2;
     }
     else {
-      *(undefined4 *)(param_1 + 0x4160) = 0;
+      *(undefined4 *)(param_1 + 0x82c) = 0;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x2aa,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x2aa,
                  "Failed to start beacon mode in fw with error %i");
     }
   }
   else {
-    *(undefined4 *)(param_1 + 0x4160) = 0;
+    *(undefined4 *)(param_1 + 0x82c) = 0;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x2a6,
-               "Failed to start beacon mode with error %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x2a6,
+               "Failed to start beacon mode with error %i");
     local_14 = iVar1;
   }
   return local_14;
@@ -12370,8 +12058,7 @@ int syncboss_pulsar_start_bm_nolock(long param_1)
 
 // ==== 00114974  sleep_ms_outside_of_api_lock  size=48
 
-
-int sleep_ms_outside_of_api_lock(long param_1,undefined4 param_2)
+int sleep_ms_outside_of_api_lock(long param_1,int param_2)
 
 {
   int iVar1;
@@ -12385,20 +12072,20 @@ int sleep_ms_outside_of_api_lock(long param_1,undefined4 param_2)
 
 // ==== 001149a4  syncboss_pulsar_stop_bm_nolock  size=180
 
-
-int syncboss_pulsar_stop_bm_nolock(long param_1)
+int syncboss_pulsar_stop_bm_nolock(long *param_1)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  uint uVar2;
   char *pcVar3;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   int local_14;
   
   local_14 = 0;
   local_18[0] = 4;
-  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x86,0,0,0x7d,&local_14,local_18);
-  *(undefined4 *)(param_1 + 0x4160) = 0;
+  iVar1 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x86,(void *)0x0,0,0x7d,&local_14,local_18);
+  *(undefined4 *)(param_1 + 0x82c) = 0;
   if (iVar1 == 0) {
     if (local_14 == 0) {
       return 0;
@@ -12411,13 +12098,12 @@ int syncboss_pulsar_stop_bm_nolock(long param_1)
     pcVar3 = "Failed to stop beacon mode with error %i";
     uVar2 = 0x2cb;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",uVar2,pcVar3,iVar1);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",uVar2,pcVar3);
   return iVar1;
 }
 
 
 // ==== 00114a58  wait_for_dm_device  size=372
-
 
 undefined4 wait_for_dm_device(long param_1,long param_2,int param_3,undefined8 *param_4)
 
@@ -12425,7 +12111,7 @@ undefined4 wait_for_dm_device(long param_1,long param_2,int param_3,undefined8 *
   bool bVar1;
   bool bVar2;
   int iVar3;
-  long lVar4;
+  ulong uVar4;
   ulong uVar5;
   undefined4 uVar6;
   ulong uVar7;
@@ -12437,7 +12123,7 @@ undefined4 wait_for_dm_device(long param_1,long param_2,int param_3,undefined8 *
   undefined8 uVar13;
   undefined8 uVar14;
   
-  lVar4 = osal_get_time_ms();
+  uVar4 = osal_get_time_ms();
   do {
     if ((ulong)*(byte *)(param_1 + 0x4684) != 0) {
       uVar7 = 0;
@@ -12478,8 +12164,8 @@ LAB_00114b38:
       } while (uVar7 < *(byte *)(param_1 + 0x4684));
     }
     uVar5 = osal_get_time_ms();
-    uVar7 = lVar4 + param_3;
-    if ((ulong)(lVar4 + param_3) <= uVar5) {
+    uVar7 = uVar4 + (long)param_3;
+    if (uVar4 + (long)param_3 <= uVar5) {
       uVar7 = uVar5;
     }
     if (uVar7 - uVar5 == 0) {
@@ -12487,8 +12173,8 @@ LAB_00114b38:
       bVar1 = true;
       goto LAB_00114b58;
     }
-    iVar3 = osal_cnd_wait_for(*(undefined8 *)(param_1 + 0x4688),*(undefined8 *)(param_1 + 8),
-                              uVar7 - uVar5);
+    iVar3 = osal_cnd_wait_for(*(pthread_cond_t **)(param_1 + 0x4688),
+                              *(pthread_mutex_t **)(param_1 + 8),(uint)(uVar7 - uVar5));
     if (iVar3 != 0) {
       if (iVar3 == -0x6e) {
         bVar1 = true;
@@ -12497,8 +12183,8 @@ LAB_00114b38:
       else {
         bVar1 = true;
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x146,
-                   "Got a bad status while waiting for device advertisement: %i",iVar3);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x146,
+                   "Got a bad status while waiting for device advertisement: %i");
         bVar2 = iVar3 != 0;
       }
 LAB_00114b58:
@@ -12513,7 +12199,6 @@ LAB_00114b58:
 
 
 // ==== 00114bcc  get_uuid_from_adv  size=52
-
 
 undefined8 get_uuid_from_adv(char *param_1)
 
@@ -12530,52 +12215,47 @@ undefined8 get_uuid_from_adv(char *param_1)
 
 // ==== 00114c00  pulsar_get_data  size=12
 
-
-void pulsar_get_data(undefined8 param_1,undefined1 param_2)
+void pulsar_get_data(long *param_1,byte param_2,byte *param_3,void *param_4,byte param_5,
+                    undefined8 param_6)
 
 {
-  syncboss_get_data_with_timeout(param_1,param_2);
+  syncboss_get_data_with_timeout(param_1,param_2,param_3,param_4,param_5,param_6,3000);
   return;
 }
 
 
 // ==== 00114c0c  pulsar_write  size=120
 
-
-undefined4
-pulsar_write(long param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,
-            undefined4 param_5,undefined4 param_6)
+int pulsar_write(long *param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
+                undefined2 param_6)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,0);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  return uVar1;
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,0);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  return iVar1;
 }
 
 
 // ==== 00114c84  pulsar_enqueue_write  size=120
 
-
-undefined4
-pulsar_enqueue_write
-          (long param_1,undefined8 param_2,undefined4 param_3,undefined8 param_4,undefined4 param_5,
-          undefined4 param_6)
+int pulsar_enqueue_write
+              (long *param_1,undefined8 param_2,uint param_3,void *param_4,byte param_5,
+              undefined2 param_6)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  return uVar1;
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = pulsar_write_nolock_internal(param_1,param_2,param_3,param_4,param_5,param_6,1);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  return iVar1;
 }
 
 
 // ==== 00114cfc  get_device_type_from_adv  size=120
-
 
 ulong get_device_type_from_adv(char *param_1)
 
@@ -12619,11 +12299,10 @@ LAB_00114d64:
 
 // ==== 00114d74  enumerate_advertising_devices  size=1484
 
-
-int enumerate_advertising_devices(long param_1,void *param_2,int *param_3)
+int enumerate_advertising_devices(long *param_1,void *param_2,int *param_3)
 
 {
-  int *piVar1;
+  long *plVar1;
   void *__s;
   byte bVar2;
   char cVar3;
@@ -12633,21 +12312,21 @@ int enumerate_advertising_devices(long param_1,void *param_2,int *param_3)
   long lVar7;
   int iVar8;
   undefined4 uVar9;
-  undefined4 uVar10;
+  int iVar10;
   int iVar11;
-  int iVar12;
-  size_t sVar13;
-  uint uVar14;
+  size_t sVar12;
+  uint uVar13;
+  undefined8 uVar14;
   ulong uVar15;
   ulong uVar16;
-  ulong *puVar17;
+  undefined8 *puVar17;
   long lVar18;
   long lVar19;
   char *pcVar20;
-  undefined1 local_b0 [4];
-  undefined1 local_ac [4];
+  byte local_b0 [4];
+  byte local_ac [4];
   int local_a8 [2];
-  ulong local_a0;
+  undefined8 local_a0;
   undefined4 local_98;
   undefined8 local_90;
   undefined8 uStack_88;
@@ -12657,23 +12336,23 @@ int enumerate_advertising_devices(long param_1,void *param_2,int *param_3)
   
   lVar7 = tpidr_el0;
   local_68 = *(long *)(lVar7 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  piVar1 = (int *)(param_1 + 0x4160);
-  if (*piVar1 == 0) {
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  plVar1 = param_1 + 0x82c;
+  if ((int)*plVar1 == 0) {
     memset(param_2,0,(long)*param_3 * 0x28);
-    __s = (void *)(param_1 + 0x4164);
+    __s = (void *)((long)param_1 + 0x4164);
     memset(__s,0,0x521);
     iVar8 = syncboss_queue_simple_cmd(param_1,0x8a);
     if (iVar8 == 0) {
-      *piVar1 = 1;
-      osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+      *(int *)plVar1 = 1;
+      osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
       osal_msleep(0xfa);
-      osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-      bVar2 = *(byte *)(param_1 + 0x4684);
+      osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+      bVar2 = *(byte *)((long)param_1 + 0x4684);
       uVar16 = (ulong)bVar2;
       if ((bVar2 != 0) && (0 < *param_3)) {
         uVar15 = 0;
-        lVar18 = param_1 + 0x4175;
+        lVar18 = (long)param_1 + 0x4175;
         do {
           pcVar20 = (char *)((long)__s + uVar15 * 0x29);
           if (*pcVar20 == '\x02') {
@@ -12683,8 +12362,8 @@ int enumerate_advertising_devices(long param_1,void *param_2,int *param_3)
             cVar6 = pcVar20[4];
             lVar19 = uVar15 * 0x29 + 5;
 LAB_00114f0c:
-            uVar10 = CONCAT13(cVar6,CONCAT12(cVar5,CONCAT11(cVar3,uVar4)));
-            uVar16 = *(ulong *)((long)__s + lVar19);
+            uVar16 = (ulong)CONCAT13(cVar6,CONCAT12(cVar5,CONCAT11(cVar3,uVar4)));
+            uVar14 = *(undefined8 *)((long)__s + lVar19);
           }
           else {
             if (*pcVar20 == '\x01') {
@@ -12695,48 +12374,48 @@ LAB_00114f0c:
               lVar19 = uVar15 * 0x29 + 6;
               goto LAB_00114f0c;
             }
-            uVar10 = 0;
             uVar16 = 0;
+            uVar14 = 0;
           }
-          puVar17 = (ulong *)((long)param_2 + uVar15 * 0x28);
-          *puVar17 = uVar16;
-          uVar9 = pulsar_type_to_syncboss_type(uVar10);
+          puVar17 = (undefined8 *)((long)param_2 + uVar15 * 0x28);
+          *puVar17 = uVar14;
+          uVar9 = pulsar_type_to_syncboss_type(uVar16);
           *(undefined4 *)(puVar17 + 1) = uVar9;
-          uVar10 = pulsar_type_to_syncboss_subtype(uVar10);
-          *(undefined4 *)((long)puVar17 + 0xc) = uVar10;
+          uVar9 = pulsar_type_to_syncboss_subtype(uVar16);
+          *(undefined4 *)((long)puVar17 + 0xc) = uVar9;
           *(undefined1 *)((long)puVar17 + 0x24) = *(undefined1 *)((long)__s + uVar15 * 0x29 + 0x28);
           cVar3 = *pcVar20;
           if (cVar3 == '\x02') {
-            uVar14 = (uint)*(byte *)((long)__s + uVar15 * 0x29 + 0x1f);
+            uVar13 = (uint)*(byte *)((long)__s + uVar15 * 0x29 + 0x1f);
           }
           else {
-            uVar14 = 0;
+            uVar13 = 0;
           }
-          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x20) = (byte)uVar14 & 1;
-          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x21) = (byte)(uVar14 >> 1) & 1;
-          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x22) = (byte)(uVar14 >> 2) & 1;
-          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x23) = (byte)(uVar14 >> 3) & 1;
+          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x20) = (byte)uVar13 & 1;
+          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x21) = (byte)(uVar13 >> 1) & 1;
+          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x22) = (byte)(uVar13 >> 2) & 1;
+          *(byte *)((long)param_2 + uVar15 * 0x28 + 0x23) = (byte)(uVar13 >> 3) & 1;
           if (cVar3 == '\x02') {
             pcVar20 = (char *)((long)__s + uVar15 * 0x29 + 0x11);
-            sVar13 = strnlen(pcVar20,0xe);
-            if (4 < (int)sVar13) {
+            sVar12 = strnlen(pcVar20,0xe);
+            if (4 < (int)sVar12) {
               lVar19 = 0;
               do {
                 iVar8 = isprint((uint)*(byte *)(lVar18 + lVar19));
                 if (iVar8 == 0) goto LAB_001150e8;
                 lVar19 = lVar19 + 1;
-              } while (lVar19 < (int)sVar13);
+              } while (lVar19 < (int)sVar12);
               strncpy((char *)((long)param_2 + uVar15 * 0x28 + 0x10),pcVar20,0x10);
               *(undefined1 *)((long)param_2 + uVar15 * 0x28 + 0x1e) = 0;
             }
           }
           else {
             if (cVar3 == '\x01') {
-              uVar16 = *puVar17;
+              uVar14 = *puVar17;
               local_98 = 3000;
               local_a8[0] = 0;
               local_ac[0] = 4;
-              local_a0 = uVar16;
+              local_a0 = uVar14;
               iVar8 = syncboss_send_cmd_and_wait_for_response_with_timeout
                                 (param_1,200,&local_a0,0xc,0x7d,local_a8,local_ac,3000);
               if (iVar8 == 0) {
@@ -12746,15 +12425,15 @@ LAB_00114f0c:
                   uStack_78 = 0;
                   uStack_80 = 0;
                   local_b0[0] = 0x20;
-                  iVar12 = pulsar_read_nolock(param_1,uVar16,3,0,0,&local_90,local_b0);
-                  if (iVar12 == 0) {
-                    sVar13 = strnlen((char *)&local_90,0x20);
-                    if ((int)sVar13 < 5) {
+                  iVar11 = pulsar_read_nolock(param_1,uVar14,3,(void *)0x0,0,&local_90,local_b0);
+                  if (iVar11 == 0) {
+                    sVar12 = strnlen((char *)&local_90,0x20);
+                    if ((int)sVar12 < 5) {
 LAB_00115218:
                       syncboss_log_fmt_str
-                                ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x1ff,
+                                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x1ff,
                                  "Serial for device %08xxxxxxxxx doesn\'t look like a serial (probably pre-EVT controller)"
-                                 ,uVar16 >> 0x20);
+                                );
                     }
                     else {
                       lVar19 = 0;
@@ -12762,124 +12441,122 @@ LAB_00115218:
                         iVar8 = isprint((uint)*(byte *)((long)&local_90 + lVar19));
                         if (iVar8 == 0) goto LAB_00115218;
                         lVar19 = lVar19 + 1;
-                      } while (lVar19 < (int)sVar13);
+                      } while (lVar19 < (int)sVar12);
                       strncpy((char *)((long)param_2 + uVar15 * 0x28 + 0x10),(char *)&local_90,0x10)
                       ;
                     }
                   }
                   else {
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x1f8,
+                              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x1f8,
                                "Failed to read serial from DM mode device");
                   }
-                  iVar11 = syncboss_queue_simple_cmd(param_1,0xc9);
-                  iVar8 = iVar12;
-                  if ((iVar11 != 0) &&
+                  iVar10 = syncboss_queue_simple_cmd(param_1,0xc9);
+                  iVar8 = iVar11;
+                  if ((iVar10 != 0) &&
                      (syncboss_log_fmt_str
-                                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x206,
-                                 "Failed to disconnect dm from device with status %i",iVar11),
-                     iVar8 = iVar11, iVar12 != 0)) {
-                    iVar8 = iVar12;
+                                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x206,
+                                 "Failed to disconnect dm from device with status %i"),
+                     iVar8 = iVar10, iVar11 != 0)) {
+                    iVar8 = iVar11;
                   }
                 }
                 else {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x1ee,
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x1ee,
                              "Firmware failed to dm connect to device with status %i");
                   iVar8 = local_a8[0];
                 }
               }
               else {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x1ea,
-                           "Failed to dm connect to device with status %i",iVar8);
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x1ea,
+                           "Failed to dm connect to device with status %i");
               }
               if (iVar8 == 0) goto LAB_001150e8;
             }
             else {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x224,
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x224,
                          "Unrecognized advertisement version %i");
             }
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x273,
-                       "Failed to get DM info for device %08xxxxxxxxx",
-                       *(undefined4 *)((long)puVar17 + 4));
+                      ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x273,
+                       "Failed to get DM info for device %08xxxxxxxxx");
           }
 LAB_001150e8:
           uVar15 = uVar15 + 1;
-          uVar16 = (ulong)*(byte *)(param_1 + 0x4684);
+          uVar16 = (ulong)*(byte *)((long)param_1 + 0x4684);
         } while ((uVar15 < uVar16) && (lVar18 = lVar18 + 0x29, (long)uVar15 < (long)*param_3));
       }
-      iVar12 = *param_3;
+      iVar11 = *param_3;
       *param_3 = (int)uVar16;
-      iVar11 = syncboss_queue_simple_cmd(param_1,0x8b);
-      if (iVar11 == 0) {
-        *piVar1 = 0;
+      iVar10 = syncboss_queue_simple_cmd(param_1,0x8b);
+      if (iVar10 == 0) {
+        *(int *)plVar1 = 0;
       }
       else {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xbf,
-                   "Failed to exit pulsar dmm with error %i",iVar11);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xbf,
+                   "Failed to exit pulsar dmm with error %i");
       }
       iVar8 = -0xc;
-      if ((int)uVar16 <= iVar12) {
-        iVar8 = iVar11;
+      if ((int)uVar16 <= iVar11) {
+        iVar8 = iVar10;
       }
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0xb5,
-                 "Failed to enter pulsar dmm with error %i",iVar8);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0xb5,
+                 "Failed to enter pulsar dmm with error %i");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x248,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x248,
                "Cannot enumerate advertising devices while wireless is running");
     iVar8 = -0x16;
   }
-  iVar12 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar11 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar7 + 0x28) == local_68) {
     return iVar8;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(iVar12);
+  __stack_chk_fail(iVar11);
 }
 
 
 // ==== 00115340  syncboss_pulsar_start_bm  size=52
 
-
-undefined4 syncboss_pulsar_start_bm(long param_1)
+int syncboss_pulsar_start_bm(long *param_1)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_pulsar_start_bm_nolock(param_1);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  return uVar1;
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = syncboss_pulsar_start_bm_nolock(param_1);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  return iVar1;
 }
 
 
 // ==== 00115374  syncboss_pulsar_stop_bm  size=200
 
-
-int syncboss_pulsar_stop_bm(long param_1)
+int syncboss_pulsar_stop_bm(long *param_1)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  uint uVar2;
   char *pcVar3;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   int local_14;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_14 = 0;
   local_18[0] = 4;
-  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x86,0,0,0x7d,&local_14,local_18);
-  *(undefined4 *)(param_1 + 0x4160) = 0;
+  iVar1 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x86,(void *)0x0,0,0x7d,&local_14,local_18);
+  *(undefined4 *)(param_1 + 0x82c) = 0;
   if (iVar1 == 0) {
     iVar1 = local_14;
     if (local_14 == 0) goto LAB_00115424;
@@ -12890,50 +12567,49 @@ int syncboss_pulsar_stop_bm(long param_1)
     pcVar3 = "Failed to stop beacon mode with error %i";
     uVar2 = 0x2cb;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",uVar2,pcVar3,iVar1);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",uVar2,pcVar3);
 LAB_00115424:
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 0011543c  get_dm_fw_version  size=336
 
-
-int get_dm_fw_version(long param_1,undefined8 param_2,undefined1 *param_3,undefined1 *param_4,
+int get_dm_fw_version(long *param_1,undefined8 param_2,undefined1 *param_3,undefined1 *param_4,
                      undefined1 *param_5)
 
 {
   long lVar1;
   int iVar2;
-  undefined1 local_5c [4];
+  byte local_5c [4];
   undefined1 local_58;
   undefined1 local_57;
-  ushort local_56;
+  undefined1 local_56;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
   local_5c[0] = 0x20;
-  if (*(int *)(param_1 + 0x4160) - 1U < 2) {
-    iVar2 = pulsar_read_nolock(param_1,param_2,0x25,0,0,&local_58,local_5c);
+  if ((int)param_1[0x82c] - 1U < 2) {
+    iVar2 = pulsar_read_nolock(param_1,param_2,0x25,(void *)0x0,0,&local_58,local_5c);
     if (iVar2 == 0) {
       *param_3 = local_58;
       *param_4 = local_57;
-      *param_5 = (char)local_56;
+      *param_5 = local_56;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_utils.c",0x309,"Device DM FW version v%d.%d.%d"
-                 ,*param_3,*param_4,local_56 & 0xff);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_utils.c",0x309,
+                 "Device DM FW version v%d.%d.%d");
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x2ee,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x2ee,
                  "Failed to read FW version from device");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x2e7,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x2e7,
                "Cannot get controller version when wireless isn\'t running");
     iVar2 = -0x1000a;
   }
@@ -12947,41 +12623,40 @@ int get_dm_fw_version(long param_1,undefined8 param_2,undefined1 *param_3,undefi
 
 // ==== 0011558c  get_app_fw_version  size=336
 
-
-int get_app_fw_version(long param_1,undefined8 param_2,undefined1 *param_3,undefined1 *param_4,
+int get_app_fw_version(long *param_1,undefined8 param_2,undefined1 *param_3,undefined1 *param_4,
                       undefined1 *param_5)
 
 {
   long lVar1;
   int iVar2;
-  undefined1 local_5c [4];
+  byte local_5c [4];
   undefined1 local_58;
   undefined1 local_57;
-  ushort local_56;
+  undefined1 local_56;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
   local_5c[0] = 0x20;
-  if (*(int *)(param_1 + 0x4160) - 1U < 2) {
-    iVar2 = pulsar_read_nolock(param_1,param_2,0x24,0,0,&local_58,local_5c);
+  if ((int)param_1[0x82c] - 1U < 2) {
+    iVar2 = pulsar_read_nolock(param_1,param_2,0x24,(void *)0x0,0,&local_58,local_5c);
     if (iVar2 == 0) {
       *param_3 = local_58;
       *param_4 = local_57;
-      *param_5 = (char)local_56;
+      *param_5 = local_56;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_utils.c",0x319,
-                 "Device APP FW version v%d.%d.%d",*param_3,*param_4,local_56 & 0xff);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_utils.c",0x319,
+                 "Device APP FW version v%d.%d.%d");
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager_utils.c",0x2ee,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_utils.c",0x2ee,
                  "Failed to read FW version from device");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_utils.c",0x2e7,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_utils.c",0x2e7,
                "Cannot get controller version when wireless isn\'t running");
     iVar2 = -0x1000a;
   }
@@ -12995,17 +12670,16 @@ int get_app_fw_version(long param_1,undefined8 param_2,undefined1 *param_3,undef
 
 // ==== 001156dc  input_get_unlock_info  size=668
 
-
 int input_get_unlock_info
-              (long param_1,ulong param_2,char *param_3,undefined4 *param_4,ulong *param_5)
+              (long *param_1,long param_2,undefined1 *param_3,undefined4 *param_4,ulong *param_5)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  undefined8 uVar4;
+  uint uVar4;
   char *pcVar5;
-  undefined1 local_5c [4];
+  byte local_5c [4];
   ulong local_58;
   ulong uStack_50;
   long local_48;
@@ -13013,27 +12687,23 @@ int input_get_unlock_info
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xa4,
-             "DEVLOCK: Getting lock info for controller 0x%08xxxxxxxxx",param_2 >> 0x20);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xa4,
+             "DEVLOCK: Getting lock info for controller 0x%08xxxxxxxxx");
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar2 = connect_to_device_in_dm(param_1,param_2);
   if (iVar2 != 0) goto LAB_00115908;
   local_58 = local_58 & 0xffffffffffffff00;
   local_5c[0] = 1;
-  iVar2 = pulsar_read_nolock(param_1,param_2,0x3d,0,0,&local_58,local_5c);
+  iVar2 = pulsar_read_nolock(param_1,param_2,0x3d,(void *)0x0,0,&local_58,local_5c);
   if (iVar2 == 0) {
-    pcVar5 = "UNLOCKED";
-    if ((char)local_58 != '\0') {
-      pcVar5 = "LOCKED";
-    }
-    *param_3 = (char)local_58;
+    *param_3 = (undefined1)local_58;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xb3,"DEVLOCK: Lock state = %s",
-               pcVar5);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xb3,
+               "DEVLOCK: Lock state = %s");
     local_58 = 0;
     uStack_50 = 0;
     local_5c[0] = 0x10;
-    iVar2 = pulsar_read_nolock(param_1,param_2,3,0,0,&local_58,local_5c);
+    iVar2 = pulsar_read_nolock(param_1,param_2,3,(void *)0x0,0,&local_58,local_5c);
     if (iVar2 != 0) {
       pcVar5 = "DEVLOCK: Failed to read assembly SN";
       uVar4 = 0xb8;
@@ -13042,11 +12712,11 @@ int input_get_unlock_info
     param_5[1] = uStack_50;
     *param_5 = local_58;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xbb,"DEVLOCK: Assembly SN %14s",
-               param_5);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xbb,
+               "DEVLOCK: Assembly SN %14s");
     local_58 = local_58 & 0xffffffff00000000;
     local_5c[0] = 4;
-    iVar2 = pulsar_read_nolock(param_1,param_2,0x3e,0,0,&local_58,local_5c);
+    iVar2 = pulsar_read_nolock(param_1,param_2,0x3e,(void *)0x0,0,&local_58,local_5c);
     if (iVar2 != 0) {
       pcVar5 = "DEVLOCK: Failed to read assembly SN";
       uVar4 = 0xc0;
@@ -13054,18 +12724,20 @@ int input_get_unlock_info
     }
     *param_4 = (undefined4)local_58;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xc3,"DEVLOCK: Nonce %08x");
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xc3,
+               "DEVLOCK: Nonce %08x");
   }
   else {
     pcVar5 = "DEVLOCK: Failed to read lock state";
     uVar4 = 0xb0;
 LAB_001158f0:
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",uVar4,pcVar5);
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",uVar4,pcVar5);
   }
   syncboss_pulsar_dmm_disconnect(param_1);
   syncboss_pulsar_stop_dmm(param_1);
 LAB_00115908:
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_48) {
     return iVar2;
   }
@@ -13076,46 +12748,45 @@ LAB_00115908:
 
 // ==== 00115978  connect_to_device_in_dm  size=548
 
-
-int connect_to_device_in_dm(undefined8 param_1,undefined8 param_2)
+int connect_to_device_in_dm(long *param_1,long param_2)
 
 {
-  int iVar1;
-  ulong uVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined8 uVar5;
+  bool bVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
   char *pcVar6;
   
-  uVar2 = syncboss_pulsar_is_host_idle();
-  if ((uVar2 & 1) == 0) {
+  bVar1 = syncboss_pulsar_is_host_idle((long)param_1);
+  if (!bVar1) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0x13,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0x13,
                "DEVLOCK: Cannot connect to device while wireless is running");
     return -1;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0x18,
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0x18,
              "DEVLOCK: Ensuring controller in DM mode");
-  iVar1 = syncboss_pulsar_put_device_into_dmm(param_1,param_2);
-  if (iVar1 != 0) {
-    return iVar1;
+  iVar2 = syncboss_pulsar_put_device_into_dmm(param_1,param_2);
+  if (iVar2 != 0) {
+    return iVar2;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0x1f,
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0x1f,
              "DEVLOCK: Starting headset DM mode");
-  iVar1 = syncboss_pulsar_start_dmm(param_1);
-  if (iVar1 == 0) {
+  iVar2 = syncboss_pulsar_start_dmm(param_1);
+  if (iVar2 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0x27,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0x27,
                "DEVLOCK: Waiting for DM advertisement from controller");
-    iVar1 = wait_for_dm_device(param_1,param_2,1000,0);
-    if (iVar1 == 0) {
+    iVar2 = wait_for_dm_device((long)param_1,param_2,1000,(undefined8 *)0x0);
+    if (iVar2 == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0x30,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0x30,
                  "DEVLOCK: Establishing a DM session to controller");
-      iVar1 = syncboss_pulsar_dmm_connect(param_1,param_2);
-      if (iVar1 == 0) {
+      iVar2 = syncboss_pulsar_dmm_connect(param_1,param_2);
+      if (iVar2 == 0) {
         pcVar6 = "DEVLOCK: Established a DM session to controller";
         uVar4 = 2;
         uVar5 = 0x39;
@@ -13123,13 +12794,13 @@ int connect_to_device_in_dm(undefined8 param_1,undefined8 param_2)
         goto LAB_00115a34;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0x33,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0x33,
                  "DEVLOCK: Failed to establish a DM session to controller");
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0x2a,
-                 "DEVLOCK: Failed to wait for DM device up with error %i",iVar1);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0x2a,
+                 "DEVLOCK: Failed to wait for DM device up with error %i");
     }
     syncboss_pulsar_stop_dmm(param_1);
   }
@@ -13139,16 +12810,17 @@ int connect_to_device_in_dm(undefined8 param_1,undefined8 param_2)
     uVar4 = 4;
     uVar5 = 0x22;
 LAB_00115a34:
-    syncboss_log_fmt_str("SyncBossHAL",0,uVar3,uVar4,"pulsar_manager_dev_unlock.c",uVar5,pcVar6);
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,uVar3,uVar4,"pulsar_manager_dev_unlock.c",uVar5,pcVar6
+              );
   }
-  return iVar1;
+  return iVar2;
 }
 
 
 // ==== 00115b9c  input_lock  size=212
 
-
-int input_lock(long param_1,ulong param_2)
+int input_lock(long *param_1,long param_2)
 
 {
   int iVar1;
@@ -13156,133 +12828,131 @@ int input_lock(long param_1,ulong param_2)
   undefined1 local_18 [8];
   
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xd5,
-             "DEVLOCK: Locking controller 0x%08xxxxxxxxx",param_2 >> 0x20);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xd5,
+             "DEVLOCK: Locking controller 0x%08xxxxxxxxx");
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   iVar1 = connect_to_device_in_dm(param_1,param_2);
   if (iVar1 == 0) {
     local_18[0] = 0;
     iVar2 = pulsar_write_nolock(param_1,0,0x3c,local_18,1,0x960);
     if (iVar2 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0xe0,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0xe0,
                  "DEVLOCK: Failed to issue lock command");
     }
     syncboss_pulsar_dmm_disconnect(param_1);
     syncboss_pulsar_stop_dmm(param_1);
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 00115c70  input_unlock  size=732
 
-
-int input_unlock(long param_1,ulong param_2,char *param_3)
+int input_unlock(long *param_1,long param_2,char *param_3)
 
 {
-  uint uVar1;
-  long lVar2;
+  long lVar1;
+  int iVar2;
   int iVar3;
-  int iVar4;
-  size_t sVar5;
-  undefined8 uVar6;
-  undefined8 uVar7;
-  undefined8 uVar8;
-  char *pcVar9;
+  size_t sVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  char *pcVar8;
   char *__src;
-  undefined1 local_94 [4];
+  byte local_94 [4];
   ulong local_90 [5];
   long local_68;
   
-  lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
-  sVar5 = strlen(param_3);
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  sVar4 = strlen(param_3);
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0xf6,
-             "DEVLOCK: Unlocking controller 0x%08xxxxxxxxx",param_2 >> 0x20);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar3 = connect_to_device_in_dm(param_1,param_2);
-  if (iVar3 != 0) goto LAB_00115eb0;
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0xf6,
+             "DEVLOCK: Unlocking controller 0x%08xxxxxxxxx");
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar2 = connect_to_device_in_dm(param_1,param_2);
+  if (iVar2 != 0) goto LAB_00115eb0;
   local_90[0] = local_90[0] & 0xffffffffffffff00;
   local_94[0] = 1;
-  iVar3 = pulsar_read_nolock(param_1,param_2,0x3d,0,0,local_90,local_94);
-  if (iVar3 == 0) {
+  iVar2 = pulsar_read_nolock(param_1,param_2,0x3d,(void *)0x0,0,local_90,local_94);
+  if (iVar2 == 0) {
     if ((char)local_90[0] == '\0') {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_dev_unlock.c",0x10b,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_dev_unlock.c",0x10b,
                  "DEVLOCK: Device is currently locked");
-      if (0 < (long)sVar5) {
-        pcVar9 = param_3 + sVar5;
+      if (0 < (long)sVar4) {
+        pcVar8 = param_3 + sVar4;
         __src = param_3;
         do {
-          uVar1 = (int)pcVar9 - (int)__src;
-          if (__src + 0x1f <= pcVar9) {
-            uVar1 = 0x1f;
+          uVar5 = (int)pcVar8 - (int)__src;
+          if (__src + 0x1f <= pcVar8) {
+            uVar5 = 0x1f;
           }
-          if (0x1f < (uVar1 & 0xff)) {
+          if (0x1f < (uVar5 & 0xff)) {
                     /* WARNING: Subroutine does not return */
             __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_dev_unlock.c"
                       ,0x61,"int write_token_block(syncboss_handle, uint8_t, const char *, uint8_t)"
                       ,"bytes <= MAX_TOKEN_CHUNK_LEN");
           }
-          iVar4 = (int)__src - (int)param_3;
           local_90[1] = 0;
           local_90[3] = 0;
           local_90[2] = 0;
-          local_90[0] = (ulong)(byte)iVar4;
-          memcpy((void *)((ulong)local_90 | 1),__src,(ulong)uVar1 & 0xff);
-          iVar3 = pulsar_write_nolock(param_1,0,0x3b,local_90,0x20,0x960);
-          if (iVar3 != 0) {
+          local_90[0] = (ulong)(byte)((char)__src - (char)param_3);
+          memcpy((void *)((ulong)local_90 | 1),__src,(ulong)uVar5 & 0xff);
+          iVar2 = pulsar_write_nolock(param_1,0,0x3b,local_90,0x20,0x960);
+          if (iVar2 != 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0x11c,
-                       "DEVLOCK: Failed to write token at offset %d with error %d",iVar4,iVar3);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0x11c,
+                       "DEVLOCK: Failed to write token at offset %d with error %d");
             goto LAB_00115ea0;
           }
-          __src = __src + ((ulong)uVar1 & 0xff);
-        } while (__src < pcVar9);
+          __src = __src + ((ulong)uVar5 & 0xff);
+        } while (__src < pcVar8);
       }
       local_90[0] = CONCAT71(local_90[0]._1_7_,1);
-      iVar3 = pulsar_write_nolock(param_1,0,0x3c,local_90,1,0x960);
-      if (iVar3 != 0) {
-        pcVar9 = "DEVLOCK: Failed to issue unlock command";
-        uVar6 = 1;
-        uVar7 = 4;
-        uVar8 = 0x124;
+      iVar2 = pulsar_write_nolock(param_1,0,0x3c,local_90,1,0x960);
+      if (iVar2 != 0) {
+        pcVar8 = "DEVLOCK: Failed to issue unlock command";
+        uVar5 = 1;
+        uVar6 = 4;
+        uVar7 = 0x124;
         goto LAB_00115e98;
       }
     }
     else {
-      pcVar9 = "DEVLOCK: Device already unlocked";
-      uVar7 = 2;
-      uVar8 = 0x108;
-      uVar6 = 0;
+      pcVar8 = "DEVLOCK: Device already unlocked";
+      uVar6 = 2;
+      uVar7 = 0x108;
+      uVar5 = 0;
 LAB_00115e98:
-      syncboss_log_fmt_str("SyncBossHAL",0,uVar6,uVar7,"pulsar_manager_dev_unlock.c",uVar8,pcVar9);
+      syncboss_log_fmt_str
+                ("SyncBossHAL",(undefined *)0x0,uVar5,uVar6,"pulsar_manager_dev_unlock.c",uVar7,
+                 pcVar8);
     }
-    iVar3 = 0;
+    iVar2 = 0;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_dev_unlock.c",0x103,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_dev_unlock.c",0x103,
                "DEVLOCK: Failed to read lock state");
   }
 LAB_00115ea0:
   syncboss_pulsar_dmm_disconnect(param_1);
   syncboss_pulsar_stop_dmm(param_1);
 LAB_00115eb0:
-  iVar4 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  if (*(long *)(lVar2 + 0x28) == local_68) {
-    return iVar3;
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  if (*(long *)(lVar1 + 0x28) == local_68) {
+    return iVar2;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(iVar4);
+  __stack_chk_fail(iVar3);
 }
 
 
 // ==== 00115f4c  fw_update_telem_init  size=132
-
 
 undefined * fw_update_telem_init(void)
 
@@ -13301,7 +12971,6 @@ undefined * fw_update_telem_init(void)
 
 
 // ==== 00115fd0  telem_log_printer  size=152
-
 
 int telem_log_printer(char *param_1)
 
@@ -13329,42 +12998,41 @@ int telem_log_printer(char *param_1)
 
 // ==== 00116068  syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update  size=500
 
-
-void syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update(undefined4 *param_1)
+void syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update(long param_1)
 
 {
-  ulong uVar1;
+  bool bVar1;
   long lVar2;
   
-  if (param_1 == (undefined4 *)0x0) {
+  if (param_1 == 0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_fw_update_telemetry.def"
               ,0x15,
               "void syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update(fw_update_telem_t *)"
               ,"input_telem");
   }
-  uVar1 = is_telemetry_initialized();
-  if (((uVar1 & 1) != 0) && (lVar2 = telem_create_event(), lVar2 != 0)) {
+  bVar1 = is_telemetry_initialized();
+  if ((bVar1) && (lVar2 = telem_create_event(), lVar2 != 0)) {
     telem_set_event_type(lVar2,"input_fw_update");
-    telem_send_Int(lVar2,"status",*param_1);
-    telem_send_Int(lVar2,"hw_type",param_1[1]);
-    telem_send_String(lVar2,"archive_spl_ver",param_1 + 2);
-    telem_send_String(lVar2,"archive_expl_dev_spl_ver",param_1 + 6);
-    telem_send_String(lVar2,"archive_app_ver",param_1 + 10);
-    telem_send_Int(lVar2,"archive_has_expl_dev_spl",*(undefined1 *)(param_1 + 0xe));
-    telem_send_String(lVar2,"prev_spl_ver",(long)param_1 + 0x39);
-    telem_send_String(lVar2,"prev_app_ver",(long)param_1 + 0x49);
-    telem_send_Int(lVar2,"found_input_in_app_mode",*(undefined1 *)((long)param_1 + 0x59));
-    telem_send_Int(lVar2,"will_use_expl_dev_spl",*(undefined1 *)((long)param_1 + 0x5b));
-    telem_send_Int(lVar2,"will_update_spl",*(undefined1 *)((long)param_1 + 0x5a));
-    telem_send_Int(lVar2,"spl_update_time_ms",param_1[0x17]);
-    telem_send_Int(lVar2,"app_update_time_ms",param_1[0x18]);
-    telem_send_Int(lVar2,"spl_chunks_sent",param_1[0x19]);
-    telem_send_Int(lVar2,"app_chunks_sent",param_1[0x1a]);
-    telem_send_Int(lVar2,"battery_percent",param_1[0x1b]);
-    telem_send_Int(lVar2,"rssi",param_1[0x1c]);
-    telem_send_String(lVar2,"log",param_1 + 0x1e);
-    telem_send_String(lVar2,"peripheral_update_status",param_1 + 0x820);
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_String();
+    telem_send_String();
+    telem_send_String();
+    telem_send_Int();
+    telem_send_String();
+    telem_send_String();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_Int();
+    telem_send_String();
+    telem_send_String();
     telem_send("pmgr_fwupdate",lVar2);
     return;
   }
@@ -13374,8 +13042,7 @@ void syncboss_pmgr_fwupdate_telemetry_struct_send_input_fw_update(undefined4 *pa
 
 // ==== 0011625c  fw_update_telem_send_and_destroy  size=60
 
-
-void fw_update_telem_send_and_destroy(undefined8 param_1)
+void fw_update_telem_send_and_destroy(long param_1)
 
 {
   osal_mutex_lock(DAT_001486d0);
@@ -13387,7 +13054,6 @@ void fw_update_telem_send_and_destroy(undefined8 param_1)
 
 
 // ==== 00116298  fw_update_telem_set_ver  size=32
-
 
 int fw_update_telem_set_ver(ulong param_1,ulong param_2,ulong param_3,char *param_4)
 
@@ -13402,7 +13068,6 @@ int fw_update_telem_set_ver(ulong param_1,ulong param_2,ulong param_3,char *para
 
 // ==== 001162b8  syncboss_internal_input_force_spl_update  size=16
 
-
 void syncboss_internal_input_force_spl_update(byte param_1)
 
 {
@@ -13412,7 +13077,6 @@ void syncboss_internal_input_force_spl_update(byte param_1)
 
 
 // ==== 001162c8  syncboss_internal_input_force_peripheral_spl_update  size=16
-
 
 void syncboss_internal_input_force_peripheral_spl_update(byte param_1)
 
@@ -13424,7 +13088,6 @@ void syncboss_internal_input_force_peripheral_spl_update(byte param_1)
 
 // ==== 001162d8  syncboss_internal_input_force_peripheral_app_update  size=16
 
-
 void syncboss_internal_input_force_peripheral_app_update(byte param_1)
 
 {
@@ -13434,7 +13097,6 @@ void syncboss_internal_input_force_peripheral_app_update(byte param_1)
 
 
 // ==== 001162e8  syncboss_internal_input_update_target_userdev  size=16
-
 
 void syncboss_internal_input_update_target_userdev(byte param_1)
 
@@ -13446,43 +13108,30 @@ void syncboss_internal_input_update_target_userdev(byte param_1)
 
 // ==== 001162f8  input_update_firmware  size=8384
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 uint input_update_firmware
-               (long param_1,ulong param_2,undefined8 param_3,undefined8 param_4,code *param_5,
+               (long *param_1,long param_2,undefined8 param_3,undefined8 param_4,undefined *param_5,
                undefined8 param_6)
 
 {
-  undefined4 uVar1;
+  long lVar1;
   char cVar2;
-  long lVar3;
-  char cVar4;
-  int iVar5;
-  uint uVar6;
-  uint uVar7;
-  uint uVar8;
-  undefined4 uVar9;
-  int iVar10;
-  uint *puVar11;
+  uint uVar3;
+  uint uVar4;
+  uint uVar5;
+  int iVar6;
+  int iVar7;
+  int iVar8;
+  uint *puVar9;
+  undefined8 uVar10;
+  char *pcVar11;
   long lVar12;
-  undefined8 uVar13;
-  undefined8 uVar14;
-  char *pcVar15;
-  undefined *puVar16;
-  uint uVar17;
-  long lVar18;
-  ulong uVar19;
-  long lVar20;
-  ulong uVar21;
-  ulong *puVar22;
-  uint uVar23;
-  ulong uVar24;
-  long *plVar25;
-  undefined8 *puVar26;
-  undefined8 *puVar27;
-  int local_1c4;
-  undefined1 local_1a0;
+  ulong uVar13;
+  long lVar14;
+  ulong uVar15;
+  long *plVar16;
+  byte local_1a0;
   undefined1 local_19f;
   undefined1 local_19e;
   uint local_19c;
@@ -13494,18 +13143,18 @@ uint input_update_firmware
   byte local_178 [4];
   byte local_174 [4];
   long local_170;
-  undefined8 uStack_168;
+  ulong uStack_168;
   long local_160;
-  undefined8 uStack_158;
+  ulong uStack_158;
   long local_150 [7];
   undefined8 uStack_118;
-  undefined1 local_10c [4];
-  undefined1 local_108 [4];
-  undefined1 local_104 [4];
+  byte local_10c [4];
+  byte local_108 [4];
+  byte local_104 [4];
   undefined8 local_100;
   undefined1 local_f8;
   ulong local_f0;
-  undefined8 uStack_e8;
+  ulong uStack_e8;
   undefined8 uStack_e0;
   undefined8 uStack_d8;
   undefined8 local_d0;
@@ -13514,24 +13163,52 @@ uint input_update_firmware
   undefined5 uStack_b8;
   undefined3 local_b3;
   undefined5 uStack_b0;
-  undefined8 local_a0;
-  undefined8 uStack_98;
-  undefined8 uStack_90;
-  undefined1 uStack_88;
-  undefined7 local_87;
-  undefined1 uStack_80;
-  undefined8 uStack_7f;
+  char local_a0 [64];
   
-  cVar4 = DAT_0015fec8;
-  lVar3 = tpidr_el0;
-  lVar18 = *(long *)(lVar3 + 0x28);
-  uStack_7f = 0;
-  uStack_80 = 0;
-  uStack_98 = 0;
-  local_a0 = 0;
-  uStack_88 = 0;
-  local_87 = 0;
-  uStack_90 = 0;
+  cVar2 = DAT_0015fec8;
+  lVar1 = tpidr_el0;
+  lVar12 = *(long *)(lVar1 + 0x28);
+  local_a0[0x21] = '\0';
+  local_a0[0x22] = '\0';
+  local_a0[0x23] = '\0';
+  local_a0[0x24] = '\0';
+  local_a0[0x25] = '\0';
+  local_a0[0x26] = '\0';
+  local_a0[0x27] = '\0';
+  local_a0[0x28] = '\0';
+  local_a0[0x20] = 0;
+  local_a0[8] = '\0';
+  local_a0[9] = '\0';
+  local_a0[10] = '\0';
+  local_a0[0xb] = '\0';
+  local_a0[0xc] = '\0';
+  local_a0[0xd] = '\0';
+  local_a0[0xe] = '\0';
+  local_a0[0xf] = '\0';
+  local_a0[0] = '\0';
+  local_a0[1] = '\0';
+  local_a0[2] = '\0';
+  local_a0[3] = '\0';
+  local_a0[4] = '\0';
+  local_a0[5] = '\0';
+  local_a0[6] = '\0';
+  local_a0[7] = '\0';
+  local_a0[0x18] = 0;
+  local_a0[0x19] = '\0';
+  local_a0[0x1a] = '\0';
+  local_a0[0x1b] = '\0';
+  local_a0[0x1c] = '\0';
+  local_a0[0x1d] = '\0';
+  local_a0[0x1e] = '\0';
+  local_a0[0x1f] = '\0';
+  local_a0[0x10] = '\0';
+  local_a0[0x11] = '\0';
+  local_a0[0x12] = '\0';
+  local_a0[0x13] = '\0';
+  local_a0[0x14] = '\0';
+  local_a0[0x15] = '\0';
+  local_a0[0x16] = '\0';
+  local_a0[0x17] = '\0';
   local_150[4] = 0;
   local_150[5] = 0;
   local_150[2] = 0;
@@ -13547,40 +13224,39 @@ uint input_update_firmware
   local_17c[0] = 0;
   local_198 = '\0';
   cStack_197 = '\x01';
-  uVar1 = 0x1020304;
+  iVar8 = 0x1020304;
   if (DAT_0015fec8 != '\0') {
-    uVar1 = 0xf5f6f7f8;
+    iVar8 = -0xa090808;
   }
   local_190 = param_6;
-  pcStack_188 = param_5;
+  pcStack_188 = (code *)param_5;
   local_150[6] = param_3;
   uStack_118 = param_4;
-  iVar5 = osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  puVar11 = (uint *)fw_update_telem_init(iVar5);
-  if (puVar11 == (uint *)0x0) {
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  puVar9 = (uint *)fw_update_telem_init();
+  if (puVar9 == (uint *)0x0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_fw_update.c"
               ,0x1cf,
               "int input_update_firmware(syncboss_handle, syncboss_input_id_t, const uint8_t *, size_t, syncboss_fw_update_progress_fn, void *)"
               ,"telem != NULL");
   }
-  uVar24 = param_2 >> 0x20;
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x1d2,
-             "Starting update of controller 0x%08xxxxxxxxx",uVar24);
-  if (*(int *)(param_1 + 0x4160) != 0) {
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x1d2,
+             "Starting update of controller 0x%08xxxxxxxxx");
+  if ((int)param_1[0x82c] != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x1d7,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x1d7,
                "Cannot update firmware devices while wireless is running");
-    uVar6 = 0xffff0000;
+    uVar3 = 0xffff0000;
     goto LAB_001168e4;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x1dc,"Ensuring controller in DM mode"
-            );
-  uVar6 = syncboss_pulsar_start_bm_nolock(param_1);
-  if (uVar6 != 0) goto LAB_001168e4;
-  sleep_ms_outside_of_api_lock(param_1,2000);
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x1dc,
+             "Ensuring controller in DM mode");
+  uVar3 = syncboss_pulsar_start_bm_nolock(param_1);
+  if (uVar3 != 0) goto LAB_001168e4;
+  sleep_ms_outside_of_api_lock((long)param_1,2000);
   uStack_b0 = 0;
   uStack_c8 = 0;
   local_d0 = 0;
@@ -13591,137 +13267,140 @@ uint input_update_firmware
   local_f0 = 0;
   uStack_d8 = 0;
   uStack_e0 = 0;
-  uVar6 = syncboss_pulsar_get_connected_devices(param_1,&local_f0);
-  if (uVar6 != 0) {
+  uVar10 = syncboss_pulsar_get_connected_devices(param_1,(long)&local_f0);
+  if ((uint)uVar10 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x12f,
-               "Failed to get connected devices: %d",uVar6);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x12f,
+               "Failed to get connected devices: %d");
+    uVar3 = (uint)uVar10;
     goto LAB_001168e4;
   }
-  uVar19 = local_f0 >> 0x20 & 0xff;
-  if (uVar19 != 0) {
-    uVar21 = 0;
-    puVar22 = (ulong *)((ulong)&local_f0 | 5);
+  uVar13 = local_f0 >> 0x20 & 0xff;
+  if (uVar13 != 0) {
+    uVar15 = 0;
+    plVar16 = (long *)((ulong)&local_f0 | 5);
     do {
-      if (*puVar22 == param_2) {
-        *(undefined1 *)((long)puVar11 + 0x59) = 1;
+      if (*plVar16 == param_2) {
+        *(undefined1 *)((long)puVar9 + 0x59) = 1;
         local_f8 = 0;
         local_100 = 0;
         local_1a0 = 9;
-        iVar5 = pulsar_read_nolock(param_1,param_2,0x2f,0,0,&local_100,&local_1a0);
-        if (iVar5 == 0) {
-          puVar11[0x1b] = (int)(float)local_100;
+        iVar6 = pulsar_read_nolock(param_1,param_2,0x2f,(void *)0x0,0,&local_100,&local_1a0);
+        if (iVar6 == 0) {
+          puVar9[0x1b] = (int)(float)local_100;
         }
         else {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,3,"pulsar_manager_fw_update.c",0x145,
-                     "Failed to get battery percentage with error %i",iVar5);
+                    ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_fw_update.c",0x145,
+                     "Failed to get battery percentage with error %i");
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x14c,"Checking app version");
-        iVar5 = get_app_fw_version(param_1,param_2,local_104,local_108,local_10c);
-        if (iVar5 == 0) {
-          fw_update_telem_set_ver(local_104[0],local_108[0],local_10c[0],(long)puVar11 + 0x49);
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x14c,
+                   "Checking app version");
+        iVar6 = get_app_fw_version(param_1,param_2,local_104,local_108,local_10c);
+        if (iVar6 == 0) {
+          fw_update_telem_set_ver
+                    ((ulong)local_104[0],(ulong)local_108[0],(ulong)local_10c[0],
+                     (char *)((long)puVar9 + 0x49));
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x150,
-                     "Controller found with app ver: %s",(long)puVar11 + 0x49);
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x150,
+                     "Controller found with app ver: %s");
         }
         else {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x153,
-                     "Failed to get controller app version with error %i",iVar5);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x153,
+                     "Failed to get controller app version with error %i");
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x157,"Checking SPL version");
-        iVar5 = get_dm_fw_version(param_1,param_2,local_104,local_108,local_10c);
-        if (iVar5 == 0) {
-          fw_update_telem_set_ver(local_104[0],local_108[0],local_10c[0],(long)puVar11 + 0x39);
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x157,
+                   "Checking SPL version");
+        iVar6 = get_dm_fw_version(param_1,param_2,local_104,local_108,local_10c);
+        if (iVar6 == 0) {
+          fw_update_telem_set_ver
+                    ((ulong)local_104[0],(ulong)local_108[0],(ulong)local_10c[0],
+                     (char *)((long)puVar9 + 0x39));
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x15b,
-                     "Controller found with SPL ver: %s",(long)puVar11 + 0x39);
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x15b,
+                     "Controller found with SPL ver: %s");
         }
         else {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x15d,
-                     "Failed to read SPL version (%d).",iVar5);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x15d,
+                     "Failed to read SPL version (%d).");
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x164,
-                   "Resetting controller %08xxxxxxxxx into DM mode",uVar24);
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x164,
+                   "Resetting controller %08xxxxxxxxx into DM mode");
         local_19c = local_19c & 0xffffff00;
-        uVar6 = pulsar_write_nolock(param_1,param_2,0x16,&local_19c,1,0x960);
-        uVar7 = syncboss_pulsar_stop_bm_nolock(param_1);
-        if (uVar6 == 0) goto LAB_0011651c;
-        goto LAB_001168e4;
+        uVar3 = pulsar_write_nolock(param_1,param_2,0x16,&local_19c,1,0x960);
+        uVar4 = syncboss_pulsar_stop_bm_nolock(param_1);
+        if (uVar3 != 0) goto LAB_001168e4;
+        goto LAB_0011651c;
       }
-      uVar21 = uVar21 + 1;
-      puVar22 = puVar22 + 2;
-    } while (uVar21 < uVar19);
+      uVar15 = uVar15 + 1;
+      plVar16 = plVar16 + 2;
+    } while (uVar15 < uVar13);
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x169,
-             "Controller %08xxxxxxxxx not found in app mode, assuming it\'s in DM mode",uVar24);
-  uVar7 = syncboss_pulsar_stop_bm_nolock(param_1);
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x169,
+             "Controller %08xxxxxxxxx not found in app mode, assuming it\'s in DM mode");
+  uVar4 = syncboss_pulsar_stop_bm_nolock(param_1);
 LAB_0011651c:
-  uVar6 = uVar7;
-  if (uVar7 != 0) goto LAB_001168e4;
+  uVar3 = uVar4;
+  if (uVar4 != 0) goto LAB_001168e4;
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x1e3,"Starting headset DM mode");
-  uVar6 = syncboss_pulsar_start_dmm(param_1);
-  if (uVar6 != 0) {
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x1e3,
+             "Starting headset DM mode");
+  uVar3 = syncboss_pulsar_start_dmm(param_1);
+  if (uVar3 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x1e6,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x1e6,
                "Failed to start headset DM mode");
     goto LAB_001168e4;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x1eb,
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x1eb,
              "Waiting for DM advertisement from controller");
-  uVar7 = wait_for_dm_device(param_1,param_2,3000,&local_a0);
-  if (uVar7 == 0) {
-    puVar11[0x1c] = (int)uStack_7f._7_1_;
-    uVar9 = get_device_type_from_adv(&local_a0);
-    lVar12 = get_syncboss_pulsar_type_info(uVar9);
-    if (lVar12 == 0) {
-      uVar7 = 0xfffeffff;
+  uVar4 = wait_for_dm_device((long)param_1,param_2,3000,(undefined8 *)local_a0);
+  if (uVar4 == 0) {
+    puVar9[0x1c] = (int)local_a0[0x28];
+    uVar13 = get_device_type_from_adv(local_a0);
+    pcVar11 = get_syncboss_pulsar_type_info(uVar13 & 0xffffffff);
+    if (pcVar11 == (char *)0x0) {
+      uVar4 = 0xfffeffff;
     }
     else {
-      uVar6 = *(uint *)(lVar12 + 4);
-      puVar11[1] = uVar6;
+      uVar3 = *(uint *)(pcVar11 + 4);
+      puVar9[1] = uVar3;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x201,
-                 "Hardware type from advertisement: %d",uVar6);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x201,
+                 "Hardware type from advertisement: %d");
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x203,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x203,
                  "Establishing a DM session to controller");
-      uVar7 = syncboss_pulsar_dmm_connect(param_1,param_2);
-      if (uVar7 == 0) {
-        if (uVar6 == 6) {
+      uVar4 = syncboss_pulsar_dmm_connect(param_1,param_2);
+      if (uVar4 == 0) {
+        if (uVar3 == 6) {
           local_f0 = local_f0 & 0xffffffffffffff00;
           pulsar_write_nolock(param_1,0,0x20,&local_f0,1,0x960);
         }
-        pcVar15 = "USER";
-        if (DAT_0015fec8 != '\0') {
-          pcVar15 = "USERDEV";
-        }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x212,
-                   "Attempting to get %s image from archive",pcVar15);
-        lVar20 = 0x50;
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x212,
+                   "Attempting to get %s image from archive");
+        lVar14 = 0x50;
         if (DAT_0015fec8 != '\0') {
-          lVar20 = 0x58;
+          lVar14 = 0x58;
         }
-        uVar9 = 0x1020304;
+        iVar6 = 0x1020304;
         if (DAT_0015fec8 != '\0') {
-          uVar9 = 0xf5f6f7f8;
+          iVar6 = -0xa090808;
         }
-        uVar7 = archive_get_validated_image
-                          (local_150 + 6,*(undefined8 *)(lVar12 + lVar20),uVar9,local_150 + 4);
-        if (uVar7 == 0) {
+        uVar4 = archive_get_validated_image
+                          (local_150 + 6,*(char **)(pcVar11 + lVar14),iVar6,local_150 + 4);
+        if (uVar4 == 0) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x221,
-                     "Archive app version: %u.%u.%u",*(undefined1 *)(local_150[4] + 0x1c),
-                     *(undefined1 *)(local_150[4] + 0x1d),*(undefined2 *)(local_150[4] + 0x1e));
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x221,
+                     "Archive app version: %u.%u.%u");
           if (local_150[4] == 0) {
 LAB_00118338:
                     /* WARNING: Subroutine does not return */
@@ -13730,41 +13409,34 @@ LAB_00118338:
                       "image && image->data && str");
           }
           fw_update_telem_set_ver
-                    (*(undefined1 *)(local_150[4] + 0x1c),*(undefined1 *)(local_150[4] + 0x1d),
-                     *(undefined2 *)(local_150[4] + 0x1e),puVar11 + 10);
-          puVar26 = (undefined8 *)(lVar12 + 0x60);
-          uVar7 = archive_get_validated_image(local_150 + 6,*puVar26,0xeeddccbb,local_150 + 2);
-          if (uVar7 != 0) {
-            pcVar15 = "Failed to get valid SPL updater from the archive";
-            uVar13 = 0x231;
+                    ((ulong)*(byte *)(local_150[4] + 0x1c),(ulong)*(byte *)(local_150[4] + 0x1d),
+                     (ulong)*(ushort *)(local_150[4] + 0x1e),(char *)(puVar9 + 10));
+          uVar4 = archive_get_validated_image
+                            (local_150 + 6,*(char **)(pcVar11 + 0x60),-0x11223345,local_150 + 2);
+          if (uVar4 != 0) {
+            pcVar11 = "Failed to get valid SPL updater from the archive";
+            uVar5 = 0x231;
             goto LAB_00116bc0;
           }
-          uVar17 = (uint)*(ushort *)(local_150[2] + 0x1e);
-          uVar8 = (uint)*(byte *)(local_150[2] + 0x1d);
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x236,
-                     "Archive SPL version: %u.%u.%u",*(undefined1 *)(local_150[2] + 0x1c),uVar8,
-                     uVar17);
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x236,
+                     "Archive SPL version: %u.%u.%u");
           if (local_150[2] == 0) goto LAB_00118338;
           fw_update_telem_set_ver
-                    (*(undefined1 *)(local_150[2] + 0x1c),*(undefined1 *)(local_150[2] + 0x1d),
-                     *(undefined2 *)(local_150[2] + 0x1e),puVar11 + 2);
-          puVar27 = (undefined8 *)(lVar12 + 0x68);
-          iVar5 = archive_get_image(local_150 + 6,*puVar27,local_150);
-          if (iVar5 == 0) {
-            uVar7 = validate_image(*puVar27,local_150,0xeeddccbb);
-            if (uVar7 == 0) {
-              uVar17 = (uint)*(ushort *)(local_150[0] + 0x1e);
-              uVar8 = (uint)*(byte *)(local_150[0] + 0x1d);
+                    ((ulong)*(byte *)(local_150[2] + 0x1c),(ulong)*(byte *)(local_150[2] + 0x1d),
+                     (ulong)*(ushort *)(local_150[2] + 0x1e),(char *)(puVar9 + 2));
+          uVar10 = archive_get_image(local_150 + 6,*(char **)(pcVar11 + 0x68),local_150);
+          if ((int)uVar10 == 0) {
+            uVar4 = validate_image(*(undefined8 *)(pcVar11 + 0x68),local_150,-0x11223345);
+            if (uVar4 == 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x254,
-                         "Archive SPL (explicitly-named developer-signed) version: %u.%u.%u",
-                         *(undefined1 *)(local_150[0] + 0x1c),uVar8,uVar17);
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x254,
+                         "Archive SPL (explicitly-named developer-signed) version: %u.%u.%u");
               if (local_150[2] == 0) goto LAB_00118338;
               fw_update_telem_set_ver
-                        (*(undefined1 *)(local_150[2] + 0x1c),*(undefined1 *)(local_150[2] + 0x1d),
-                         *(undefined2 *)(local_150[2] + 0x1e),puVar11 + 6);
-              *(undefined1 *)(puVar11 + 0xe) = 1;
+                        ((ulong)*(byte *)(local_150[2] + 0x1c),(ulong)*(byte *)(local_150[2] + 0x1d)
+                         ,(ulong)*(ushort *)(local_150[2] + 0x1e),(char *)(puVar9 + 6));
+              *(undefined1 *)(puVar9 + 0xe) = 1;
               if ((local_150[0] == 0) || (local_150[2] == 0)) goto LAB_00118358;
               if (((uint)*(byte *)(local_150[0] + 0x1d) << 0x10 |
                    (uint)*(byte *)(local_150[0] + 0x1c) << 0x18 |
@@ -13773,44 +13445,42 @@ LAB_00118338:
                    (uint)*(byte *)(local_150[2] + 0x1d) << 0x10 |
                   (uint)*(ushort *)(local_150[2] + 0x1e))) goto LAB_00116da8;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x264,
-                         "Archive includes mismatched SPL updaters. %s: %u.%u.%u %s: %u.%u.%u",
-                         *puVar26,*(byte *)(local_150[2] + 0x1c),
-                         (uint)*(byte *)(local_150[2] + 0x1d),(uint)*(ushort *)(local_150[2] + 0x1e)
-                         ,*puVar27,*(byte *)(local_150[0] + 0x1c),
-                         (uint)*(byte *)(local_150[0] + 0x1d),(uint)*(ushort *)(local_150[0] + 0x1e)
-                        );
-              uVar7 = 0xfffefffd;
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x264,
+                         "Archive includes mismatched SPL updaters. %s: %u.%u.%u %s: %u.%u.%u");
+              uVar4 = 0xfffefffd;
             }
             else {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x24e,
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x24e,
                          "Explicitly-named developer-signed SPL updater (%s) from the archive is invalid"
-                         ,*puVar27,uVar8,uVar17);
+                        );
             }
             goto LAB_00116bc8;
           }
           local_150[0] = 0;
           local_150[1] = 0;
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x243,
-                     "Archive does not include explicitly-named developer-signed SPL updater (%s).",
-                     *puVar27,uVar8,uVar17);
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x243,
+                     "Archive does not include explicitly-named developer-signed SPL updater (%s).")
+          ;
 LAB_00116da8:
-          iVar5 = get_app_fw_version(param_1,param_2,local_174,local_178,local_17c);
-          if (iVar5 == 0) {
-            fw_update_telem_set_ver(local_174[0],local_178[0],local_17c[0],(long)puVar11 + 0x49);
+          iVar6 = get_app_fw_version(param_1,param_2,local_174,local_178,local_17c);
+          if (iVar6 == 0) {
+            fw_update_telem_set_ver
+                      ((ulong)local_174[0],(ulong)local_178[0],(ulong)local_17c[0],
+                       (char *)((long)puVar9 + 0x49));
           }
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x270,"Checking SPL version");
-          iVar5 = get_dm_fw_version(param_1,param_2,local_174,local_178,local_17c);
-          if (iVar5 == 0) {
-            uVar17 = (uint)local_17c[0];
-            uVar8 = (uint)local_178[0];
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x270,
+                     "Checking SPL version");
+          iVar6 = get_dm_fw_version(param_1,param_2,local_174,local_178,local_17c);
+          if (iVar6 == 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x277,
-                       "Running SPL version: %d.%d.%d",local_174[0],uVar8,uVar17);
-            fw_update_telem_set_ver(local_174[0],local_178[0],local_17c[0],(long)puVar11 + 0x39);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x277,
+                       "Running SPL version: %d.%d.%d");
+            fw_update_telem_set_ver
+                      ((ulong)local_174[0],(ulong)local_178[0],(ulong)local_17c[0],
+                       (char *)((long)puVar9 + 0x39));
             if (local_150[2] == 0) goto LAB_00118358;
             DAT_001486dc = DAT_001486dc |
                            (*(ushort *)(local_150[2] + 0x1e) != 99 &&
@@ -13819,116 +13489,99 @@ LAB_00116da8:
                            ((uint)*(byte *)(local_150[2] + 0x1c) << 0x18 |
                             (uint)*(byte *)(local_150[2] + 0x1d) << 0x10 |
                            (uint)*(ushort *)(local_150[2] + 0x1e)));
-            puVar16 = &UNK_0012a468;
-            if (DAT_001486dc != 0) {
-              puVar16 = &DAT_0012c3f2;
-            }
           }
           else {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x273,
-                       "Failed to read SPL version (%d).",iVar5);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x273,
+                       "Failed to read SPL version (%d).");
             DAT_001486dc = 1;
-            puVar16 = &DAT_0012c3f2;
           }
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x27e,"SPL will %sbe updated",
-                     puVar16,uVar8,uVar17);
-          if (uVar6 == 4) {
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x27e,
+                     "SPL will %sbe updated");
+          if (uVar3 == 4) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x284,
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x284,
                        "Checking captouch version");
             local_100 = local_100 & 0xffff000000000000;
             local_19c = CONCAT31(local_19c._1_3_,6);
-            iVar10 = pulsar_read_nolock(param_1,0,0x10,0,0,&local_100,&local_19c);
-            if (iVar10 != 0) {
+            iVar7 = pulsar_read_nolock(param_1,0,0x10,(void *)0x0,0,&local_100,(byte *)&local_19c);
+            if (iVar7 != 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x291,
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x291,
                          "Failed to read captouch firmware version on-controller, updating");
             }
-            uVar17 = (uint)local_100._5_1_;
-            uVar8 = (uint)local_100._4_1_;
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x297,
-                       "On-chip captouch version: %u.%u.%u",local_100._3_1_,uVar8,uVar17);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x297,
+                       "On-chip captouch version: %u.%u.%u");
             local_f0 = 0;
             uStack_e8 = 0;
-            local_1c4 = archive_get_image(local_150 + 6,*(undefined8 *)(lVar12 + 0x70),&local_f0);
-            uVar24 = local_f0;
-            if (local_1c4 == 0) {
-              uVar17 = (uint)*(ushort *)(local_f0 + 0x1e);
-              uVar7 = (uint)*(byte *)(local_f0 + 0x1d);
+            uVar10 = archive_get_image(local_150 + 6,*(char **)(pcVar11 + 0x70),(long *)&local_f0);
+            uVar13 = local_f0;
+            if ((int)uVar10 == 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2a6,
-                         "Archive captouch version: %u.%u.%u",*(undefined1 *)(local_f0 + 0x1c),uVar7
-                         ,uVar17);
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2a6,
+                         "Archive captouch version: %u.%u.%u");
               if (DAT_001486e4 == '\0') {
-                cVar2 = *(char *)(uVar24 + 0x1c);
-                uVar8 = (uint)*(byte *)(uVar24 + 0x1d);
-                if (((cVar2 == local_100._3_1_) && (uVar8 == local_100._4_1_)) &&
-                   (*(ushort *)(uVar24 + 0x1e) == (ushort)local_100._5_1_)) {
+                if (((*(char *)(uVar13 + 0x1c) == local_100._3_1_) &&
+                    (*(char *)(uVar13 + 0x1d) == local_100._4_1_)) &&
+                   (*(ushort *)(uVar13 + 0x1e) == (ushort)local_100._5_1_)) {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2b0,
-                             "Captouch up-to-date. No update needed",cVar2,uVar7,uVar17);
-                  puVar11[0x820] = 0x70696b53;
-                  puVar11[0x821] = 0x646570;
-                  uVar8 = uVar7;
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2b0,
+                             "Captouch up-to-date. No update needed");
+                  puVar9[0x820] = 0x70696b53;
+                  puVar9[0x821] = 0x646570;
                 }
                 else {
-                  uVar17 = (uint)*(ushort *)(uVar24 + 0x1e);
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2b8,
-                             "Updating captouch version to: %u.%u.%u",cVar2,uVar8,uVar17);
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2b8,
+                             "Updating captouch version to: %u.%u.%u");
                   DAT_001486e4 = '\x01';
                   DAT_00146044 = 0x4b;
                 }
               }
               else {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2bd,
+                          ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2bd,
                            "Forcing captouch update");
                 DAT_00146044 = 0x4b;
-                uVar8 = uVar7;
               }
             }
             else {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x29e,"Unable to fetch %s"
-                         ,*(undefined8 *)(lVar12 + 0x70),uVar8,uVar17);
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x29e,
+                         "Unable to fetch %s");
             }
-            uVar23 = 0x1000002;
+            uVar5 = 0x1000002;
           }
           else {
-            local_1c4 = 0;
-            uVar23 = 0x1080000;
+            uVar5 = 0x1080000;
           }
-          if (uVar6 == 6) {
+          if (uVar3 == 6) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2c4,
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2c4,
                        "Checking secondary MCU firmware versions");
             local_f0._0_1_ = 1;
             pulsar_write_nolock(param_1,0,0x20,&local_f0,1,0x960);
             local_f0 = (ulong)local_f0._1_7_ << 8;
-            uVar7 = pulsar_write_nolock(param_1,0,0x16,&local_f0,1,0x960);
-            if (uVar7 != 0) {
-              pcVar15 = "Failed to reset peripheral MCU to DM";
-              uVar13 = 0x2c8;
+            uVar4 = pulsar_write_nolock(param_1,0,0x16,&local_f0,1,0x960);
+            if (uVar4 != 0) {
+              pcVar11 = "Failed to reset peripheral MCU to DM";
+              uVar3 = 0x2c8;
               goto LAB_001173f8;
             }
-            lVar20 = 0x70;
+            lVar14 = 0x70;
             if (DAT_0015fec8 != '\0') {
-              lVar20 = 0x78;
+              lVar14 = 0x78;
             }
-            uVar13 = *(undefined8 *)(lVar12 + lVar20);
-            uVar7 = archive_get_validated_image(local_150 + 6,uVar13,uVar1,&local_160);
-            if (uVar7 == 0) {
-              iVar5 = get_app_fw_version(param_1,0,local_174,local_178,local_17c);
-              if (iVar5 == 0) {
-                uVar17 = (uint)local_17c[0];
-                uVar8 = (uint)local_178[0];
+            uVar4 = archive_get_validated_image
+                              (local_150 + 6,*(char **)(pcVar11 + lVar14),iVar8,&local_160);
+            if (uVar4 == 0) {
+              iVar8 = get_app_fw_version(param_1,0,local_174,local_178,local_17c);
+              if (iVar8 == 0) {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2db,
-                           "Peripheral App version: %d.%d.%d",local_174[0],uVar8,uVar17);
+                          ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2db,
+                           "Peripheral App version: %d.%d.%d");
                 if (local_160 == 0) goto LAB_00118358;
                 if (((uint)local_174[0] << 0x18 | (uint)local_178[0] << 0x10 | (uint)local_17c[0]) <
                     ((uint)*(byte *)(local_160 + 0x1c) << 0x18 |
@@ -13937,22 +13590,19 @@ LAB_00116da8:
               }
               else {
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x2d8,
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x2d8,
                            "Failed to get peripheral app version");
 LAB_0011753c:
                 DAT_001486e4 = '\x01';
               }
-              uVar7 = archive_get_validated_image
-                                (local_150 + 6,*(undefined8 *)(lVar12 + 0x80),0xeeddccbb,&local_170)
-              ;
-              if (uVar7 == 0) {
-                iVar5 = get_dm_fw_version(param_1,0,local_174,local_178,local_17c);
-                if (iVar5 == 0) {
-                  uVar17 = (uint)local_17c[0];
-                  uVar8 = (uint)local_178[0];
+              uVar4 = archive_get_validated_image
+                                (local_150 + 6,*(char **)(pcVar11 + 0x80),-0x11223345,&local_170);
+              if (uVar4 == 0) {
+                iVar6 = get_dm_fw_version(param_1,0,local_174,local_178,local_17c);
+                if (iVar6 == 0) {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x2f2,
-                             "Peripheral SPL version: %d.%d.%d",local_174[0],uVar8,uVar17);
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x2f2,
+                             "Peripheral SPL version: %d.%d.%d");
                   if (local_170 == 0) {
 LAB_00118358:
                     /* WARNING: Subroutine does not return */
@@ -13972,7 +13622,7 @@ LAB_00118358:
                 }
                 else {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x2ef,
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x2ef,
                              "Failed to get peripheral spl version");
                   DAT_001486e0 = 1;
 LAB_001176d4:
@@ -13985,37 +13635,33 @@ LAB_001176ec:
                 pulsar_write_nolock(param_1,0,0x20,&local_f0,1,0x960);
                 goto LAB_00117714;
               }
-              uVar13 = *(undefined8 *)(lVar12 + 0x80);
-              uVar14 = 0x2e9;
+              uVar3 = 0x2e9;
             }
             else {
-              uVar14 = 0x2d2;
+              uVar3 = 0x2d2;
             }
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar14,"Unable to fetch %s",
-                       uVar13,uVar8,uVar17);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar3,
+                       "Unable to fetch %s");
             goto LAB_001175a0;
           }
 LAB_00117714:
           if (DAT_001486dc != 0) {
             cStack_197 = cStack_197 + '\x01';
-            *(undefined1 *)((long)puVar11 + 0x5a) = 1;
-            if (((iVar5 == 0) &&
+            *(undefined1 *)((long)puVar9 + 0x5a) = 1;
+            if (((iVar6 == 0) &&
                 (((uint)local_174[0] << 0x18 | (uint)local_178[0] << 0x10 | (uint)local_17c[0]) <
-                 uVar23)) && (local_150[0] != 0)) {
-              plVar25 = local_150;
-              *(undefined1 *)((long)puVar11 + 0x5b) = 1;
+                 uVar5)) && (local_150[0] != 0)) {
+              plVar16 = local_150;
+              *(undefined1 *)((long)puVar9 + 0x5b) = 1;
             }
             else {
-              plVar25 = local_150 + 2;
-            }
-            if (plVar25 != local_150) {
-              puVar27 = puVar26;
+              plVar16 = local_150 + 2;
             }
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x31e,
-                       "Using %s for SPL update.",*puVar27,uVar8,uVar17);
-            if (*plVar25 == 0) {
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x31e,
+                       "Using %s for SPL update.");
+            if (*plVar16 == 0) {
                     /* WARNING: Subroutine does not return */
               __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_fw_update.c"
                         ,800,
@@ -14023,53 +13669,56 @@ LAB_00117714:
                         ,"spl_udp_file_to_use && spl_udp_file_to_use->data");
             }
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x321,"Updating SPL");
-            iVar5 = osal_get_time_ms();
-            uVar7 = input_flash_firmware
-                              (param_1,*plVar25,plVar25[1],intermediate_progress_callback,&local_198
-                               ,puVar11 + 0x19,2,1);
-            iVar10 = osal_get_time_ms();
-            puVar11[0x17] = iVar10 - iVar5;
-            puVar11[0x1d] = uVar7;
-            if (uVar7 == 0) {
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x321,
+                       "Updating SPL");
+            uVar13 = osal_get_time_ms();
+            uVar4 = input_flash_firmware
+                              (param_1,*plVar16,plVar16[1],intermediate_progress_callback,&local_198
+                               ,(int *)(puVar9 + 0x19),2,1);
+            uVar15 = osal_get_time_ms();
+            puVar9[0x17] = (int)uVar15 - (int)uVar13;
+            puVar9[0x1d] = uVar4;
+            if (uVar4 == 0) {
               local_198 = local_198 + '\x01';
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x337,
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x337,
                          "Disconnecting device DM session");
-              uVar7 = syncboss_pulsar_dmm_disconnect(param_1);
-              if (uVar7 == 0) {
-                clear_advertisements(param_1);
+              uVar4 = syncboss_pulsar_dmm_disconnect(param_1);
+              if (uVar4 == 0) {
+                clear_advertisements((long)param_1);
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x342,
+                          ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x342,
                            "Waiting for DM advertisement from controller");
-                iVar5 = wait_for_dm_device(param_1,param_2,5000,0);
-                if (iVar5 == 0) {
+                iVar8 = wait_for_dm_device((long)param_1,param_2,5000,(undefined8 *)0x0);
+                if (iVar8 == 0) {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x34b,
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x34b,
                              "Establishing a DM session to controller");
-                  uVar7 = syncboss_pulsar_dmm_connect(param_1,param_2);
-                  if (uVar7 == 0) goto LAB_001179cc;
+                  uVar4 = syncboss_pulsar_dmm_connect(param_1,param_2);
+                  if (uVar4 == 0) goto LAB_001179cc;
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x34e,
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x34e,
                              "Failed to establish a DM session to controller");
                 }
                 else {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x345,
-                             "Failed to wait for DM device up with error %i",iVar5);
-                  uVar7 = 0xfffefffb;
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x345,
+                             "Failed to wait for DM device up with error %i");
+                  uVar4 = 0xfffefffb;
                 }
                 goto LAB_00116870;
               }
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x33a,
-                         "Failed to disconnect dm from device with status %i",local_1c4);
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x33a,
+                         "Failed to disconnect dm from device with status %i");
               goto LAB_00116bc8;
             }
-            pcVar15 = "Failed to update SPL";
-            uVar13 = 0x330;
+            pcVar11 = "Failed to update SPL";
+            uVar5 = 0x330;
 LAB_00117a6c:
-            syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar13,pcVar15);
+            syncboss_log_fmt_str
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar5,pcVar11
+                      );
             goto LAB_00116bc8;
           }
 LAB_001179cc:
@@ -14081,376 +13730,379 @@ LAB_001179cc:
                       ,"app_file.data");
           }
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x354,"Updating app");
-          iVar5 = osal_get_time_ms();
-          uVar7 = input_flash_firmware
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x354,
+                     "Updating app");
+          uVar13 = osal_get_time_ms();
+          uVar4 = input_flash_firmware
                             (param_1,local_150[4],local_150[5],intermediate_progress_callback,
-                             &local_198,puVar11 + 0x1a,cVar4,uVar6 == 2);
-          iVar10 = osal_get_time_ms();
-          puVar11[0x18] = iVar10 - iVar5;
-          if (uVar7 != 0) {
-            pcVar15 = "Failed to update APP";
-            uVar13 = 0x362;
+                             &local_198,(int *)(puVar9 + 0x1a),cVar2,(uint)(uVar3 == 2));
+          uVar15 = osal_get_time_ms();
+          puVar9[0x18] = (int)uVar15 - (int)uVar13;
+          if (uVar4 != 0) {
+            pcVar11 = "Failed to update APP";
+            uVar5 = 0x362;
             goto LAB_00117a6c;
           }
           local_198 = local_198 + '\x01';
-          if ((DAT_001486e4 == '\0') || (uVar6 != 4)) {
+          if ((DAT_001486e4 == '\0') || (uVar3 != 4)) {
 LAB_00117f8c:
-            if (uVar6 == 6) {
+            if (uVar3 == 6) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x412,
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x412,
                          "Selecting peripheral MCU and resetting peripheral MCU to DM.");
               local_f0._0_1_ = 1;
               pulsar_write_nolock(param_1,0,0x20,&local_f0,1,0x960);
               local_f0 = (ulong)local_f0._1_7_ << 8;
-              uVar7 = pulsar_write_nolock(param_1,0,0x16,&local_f0,1,0x960);
-              if (uVar7 == 0) {
+              uVar4 = pulsar_write_nolock(param_1,0,0x16,&local_f0,1,0x960);
+              if (uVar4 == 0) {
                 if (DAT_001486e0 == 0) {
 LAB_00118184:
                   if (DAT_001486e4 == '\0') {
-                    uVar7 = 0;
+                    uVar4 = 0;
                   }
                   else {
                     local_f0 = local_f0 & 0xffffffff00000000;
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x43a,
-                               "Updating peripheral App");
-                    uVar7 = input_flash_firmware
+                              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x43a
+                               ,"Updating peripheral App");
+                    uVar4 = input_flash_firmware
                                       (param_1,local_160,uStack_158,intermediate_progress_callback,
-                                       &local_198,&local_f0,cVar4,1);
-                    if (uVar7 != 0) {
-                      pcVar15 = "Failed to flash peripheral App Updater";
-                      uVar13 = 0x445;
+                                       &local_198,(int *)&local_f0,cVar2,1);
+                    if (uVar4 != 0) {
+                      pcVar11 = "Failed to flash peripheral App Updater";
+                      uVar3 = 0x445;
                       goto LAB_001173f8;
                     }
-                    uVar7 = get_app_fw_version(param_1,0,local_174,local_178,local_17c);
-                    if (uVar7 != 0) {
-                      pcVar15 = "Failed to read peripheral App version: %d";
-                      uVar13 = 0x44a;
+                    uVar4 = get_app_fw_version(param_1,0,local_174,local_178,local_17c);
+                    if (uVar4 != 0) {
+                      pcVar11 = "Failed to read peripheral App version: %d";
+                      uVar3 = 0x44a;
                       goto LAB_0011825c;
                     }
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x44d,
-                               "Peripheral App version post-update: %u.%u.%u",local_174[0],
-                               local_178[0],local_17c[0]);
+                              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x44d
+                               ,"Peripheral App version post-update: %u.%u.%u");
                     local_198 = local_198 + '\x01';
                   }
                 }
                 else {
                   local_f0 = local_f0 & 0xffffffff00000000;
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x41e,
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x41e,
                              "Updating peripheral SPL");
-                  uVar7 = input_flash_firmware
+                  uVar4 = input_flash_firmware
                                     (param_1,local_170,uStack_168,intermediate_progress_callback,
-                                     &local_198,&local_f0,2,1);
-                  if (uVar7 != 0) {
-                    pcVar15 = "Failed to update peripheral SPL";
-                    uVar13 = 0x429;
+                                     &local_198,(int *)&local_f0,2,1);
+                  if (uVar4 != 0) {
+                    pcVar11 = "Failed to update peripheral SPL";
+                    uVar3 = 0x429;
                     goto LAB_001173f8;
                   }
-                  uVar7 = get_dm_fw_version(param_1,0,local_174,local_178,local_17c);
-                  if (uVar7 == 0) {
+                  uVar4 = get_dm_fw_version(param_1,0,local_174,local_178,local_17c);
+                  if (uVar4 == 0) {
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x431,
-                               "Peripheral SPL version post-update: %u.%u.%u",local_174[0],
-                               local_178[0],local_17c[0]);
+                              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x431
+                               ,"Peripheral SPL version post-update: %u.%u.%u");
                     local_198 = local_198 + '\x01';
                     goto LAB_00118184;
                   }
-                  pcVar15 = "Failed to read peripheral SPL version: %d";
-                  uVar13 = 0x42e;
+                  pcVar11 = "Failed to read peripheral SPL version: %d";
+                  uVar3 = 0x42e;
 LAB_0011825c:
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar13,pcVar15,uVar7);
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar3,
+                             pcVar11);
                 }
               }
               else {
-                pcVar15 = "Failed to reset peripheral MCU to DM";
-                uVar13 = 0x416;
+                pcVar11 = "Failed to reset peripheral MCU to DM";
+                uVar3 = 0x416;
 LAB_001173f8:
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar13,pcVar15);
+                          ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar3,
+                           pcVar11);
               }
 LAB_001175a0:
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x455,"Resetting device");
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x455,
+                         "Resetting device");
               goto LAB_00116bfc;
             }
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x455,"Resetting device");
-            uVar7 = 0;
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x455,
+                       "Resetting device");
+            uVar4 = 0;
             goto LAB_00116c1c;
           }
           local_f0 = 0;
           uStack_e8 = 0;
           local_19c = 0;
-          uVar7 = archive_get_image(local_150 + 6,*(undefined8 *)(lVar12 + 0x70),&local_f0);
-          if (uVar7 == 0) {
+          uVar13 = archive_get_image(local_150 + 6,*(char **)(pcVar11 + 0x70),(long *)&local_f0);
+          if ((int)uVar13 == 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x377,
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x377,
                        "Attempting to flash captouch region on Nordic");
-            uVar24 = local_f0;
-            uVar7 = input_flash_firmware(param_1,local_f0,uStack_e8,0,0,&local_19c,3,1);
-            if (uVar7 == 0) {
+            uVar13 = local_f0;
+            uVar4 = input_flash_firmware
+                              (param_1,local_f0,uStack_e8,(undefined *)0x0,0,(int *)&local_19c,3,1);
+            if (uVar4 == 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x390,
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x390,
                          "Successfully flashed captouch region on Nordic");
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x394,
+                        ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x394,
                          "Flashing captouch image from Nordic->Atmel");
-              local_1a0 = *(undefined1 *)(uVar24 + 0x1c);
-              local_19f = *(undefined1 *)(uVar24 + 0x1d);
-              local_19e = *(undefined1 *)(uVar24 + 0x1e);
-              uVar7 = pulsar_write_nolock(param_1,0,0xf,&local_1a0,3,0x960);
-              if (uVar7 == 0) {
-                uVar7 = 0;
-                iVar5 = 0x13;
+              local_1a0 = *(byte *)(uVar13 + 0x1c);
+              local_19f = *(undefined1 *)(uVar13 + 0x1d);
+              local_19e = *(undefined1 *)(uVar13 + 0x1e);
+              uVar4 = pulsar_write_nolock(param_1,0,0xf,&local_1a0,3,0x960);
+              if (uVar4 == 0) {
+                uVar4 = 0;
+                iVar8 = 0x13;
                 DAT_00146044 = 0x5f;
                 while( true ) {
-                  uVar7 = (int)(DAT_00146044 - 0x4b) / 0x14 + (uVar7 & 0xff);
-                  (*pcStack_188)((float)((uVar7 & 0xff) + 0x4b),local_190);
-                  sleep_ms_outside_of_api_lock(param_1,1000);
-                  if (iVar5 == 0) break;
-                  iVar5 = iVar5 + -1;
+                  uVar4 = (int)(DAT_00146044 - 0x4b) / 0x14 + (uVar4 & 0xff);
+                  (*pcStack_188)((float)((uVar4 & 0xff) + 0x4b),local_190);
+                  sleep_ms_outside_of_api_lock((long)param_1,1000);
+                  if (iVar8 == 0) break;
+                  iVar8 = iVar8 + -1;
                 }
                 syncboss_log_fmt_str
-                          ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x3bb,
+                          ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x3bb,
                            "Waiting for DM advertisement from controller for captouch update");
-                uVar7 = wait_for_dm_device(param_1,param_2,3000,&local_a0);
-                if (uVar7 == 0) {
+                uVar4 = wait_for_dm_device((long)param_1,param_2,3000,(undefined8 *)local_a0);
+                if (uVar4 == 0) {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x3c9,
+                            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x3c9,
                              "Establishing a DM session for captouch update");
-                  uVar7 = syncboss_pulsar_dmm_connect(param_1,param_2);
-                  if (uVar7 == 0) {
+                  uVar4 = syncboss_pulsar_dmm_connect(param_1,param_2);
+                  if (uVar4 == 0) {
                     local_100 = local_100 & 0xffff000000000000;
                     local_104[0] = 6;
-                    uVar7 = pulsar_read_nolock(param_1,0,0x10,0,0,&local_100,local_104);
-                    if (uVar7 == 0) {
+                    uVar4 = pulsar_read_nolock(param_1,0,0x10,(void *)0x0,0,&local_100,local_104);
+                    if (uVar4 == 0) {
                       syncboss_log_fmt_str
-                                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x3ed,
-                                 "Successfully updated captouch");
+                                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",
+                                 0x3ed,"Successfully updated captouch");
                       if ((local_100._1_1_ == '\0') || (local_100._2_1_ == '\0')) {
                         syncboss_log_fmt_str
-                                  ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x3f3,
+                                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",
+                                   0x3f3,
                                    "Failed to update captouch firmware version from Nordic->Atmel. image_valid = %u, update_success = %u"
-                                   ,local_100._1_1_,local_100._2_1_);
-                        snprintf((char *)(puVar11 + 0x820),0x20,"Fail: valid: %u, success: %u",
+                                  );
+                        snprintf((char *)(puVar9 + 0x820),0x20,"Fail: valid: %u, success: %u",
                                  local_100 >> 8 & 0xff,local_100 >> 0x10 & 0xff);
-                        uVar7 = 0xffffffff;
+                        uVar4 = 0xffffffff;
                         goto LAB_00116bc8;
                       }
                       syncboss_log_fmt_str
-                                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x402,
-                                 "On-chip captouch version post-update: %u.%u.%u",local_100._3_1_,
-                                 local_100._4_1_,local_100._5_1_);
-                      snprintf((char *)(puVar11 + 0x820),0x20,"Success: %u.%u.%u",
+                                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",
+                                 0x402,"On-chip captouch version post-update: %u.%u.%u");
+                      snprintf((char *)(puVar9 + 0x820),0x20,"Success: %u.%u.%u",
                                local_100 >> 0x18 & 0xff,local_100 >> 0x20 & 0xff,
                                local_100 >> 0x28 & 0xff);
                       syncboss_log_fmt_str
-                                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x40c,
-                                 "Successfully updated captouch");
+                                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",
+                                 0x40c,"Successfully updated captouch");
                       (*pcStack_188)(_DAT_0012a068,local_190);
                       goto LAB_00117f8c;
                     }
                     syncboss_log_fmt_str
-                              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x3e3,
-                               "Failed to read captouch firmware version");
-                    pcVar15 = "Fail: FW Version - %i";
+                              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x3e3
+                               ,"Failed to read captouch firmware version");
+                    pcVar11 = "Fail: FW Version - %i";
                     goto LAB_00117c90;
                   }
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x3cc,
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x3cc,
                              "Failed to establish a DM session for captouch update");
-                  pcVar15 = "Fail: DM connection - %i";
+                  pcVar11 = "Fail: DM connection - %i";
                 }
                 else {
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x3c0,
-                             "Failed to wait for DM device during captouch update up with error %i",
-                             uVar7);
-                  pcVar15 = "Fail: no DM device - %i";
+                            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x3c0,
+                             "Failed to wait for DM device during captouch update up with error %i")
+                  ;
+                  pcVar11 = "Fail: no DM device - %i";
                 }
-                snprintf((char *)(puVar11 + 0x820),0x20,pcVar15,(ulong)uVar7);
+                snprintf((char *)(puVar9 + 0x820),0x20,pcVar11,(ulong)uVar4);
                 goto LAB_00116870;
               }
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x3a3,
-                         "Failed on flash_peripheral_mcu command with status: %i",uVar7);
-              pcVar15 = "Fail: Flash Peripheral - %i";
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x3a3,
+                         "Failed on flash_peripheral_mcu command with status: %i");
+              pcVar11 = "Fail: Flash Peripheral - %i";
             }
             else {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x387,
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x387,
                          "Failed to flash captouch region");
-              pcVar15 = "Fail: Image upload - %i";
+              pcVar11 = "Fail: Image upload - %i";
             }
 LAB_00117c90:
-            snprintf((char *)(puVar11 + 0x820),0x20,pcVar15,(ulong)uVar7);
+            snprintf((char *)(puVar9 + 0x820),0x20,pcVar11,(ulong)uVar4);
             goto LAB_00116bc8;
           }
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x36e,"Unable to fetch %s",
-                     *(undefined8 *)(lVar12 + 0x70));
-          snprintf((char *)(puVar11 + 0x820),0x20,"Fail: Bad archive - %i",(ulong)uVar7);
-          uVar6 = 0;
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x36e,
+                     "Unable to fetch %s");
+          snprintf((char *)(puVar9 + 0x820),0x20,"Fail: Bad archive - %i",uVar13 & 0xffffffff);
+          uVar3 = 0;
         }
         else {
-          pcVar15 = "Failed to get valid app from the archive";
-          uVar13 = 0x21c;
+          pcVar11 = "Failed to get valid app from the archive";
+          uVar5 = 0x21c;
 LAB_00116bc0:
-          syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar13,pcVar15);
+          syncboss_log_fmt_str
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar5,pcVar11);
 LAB_00116bc8:
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x455,"Resetting device");
-          if (uVar6 == 6) {
+                    ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x455,
+                     "Resetting device");
+          if (uVar3 == 6) {
 LAB_00116bfc:
             local_f0 = local_f0 & 0xffffffffffffff00;
             pulsar_write_nolock(param_1,0,0x20,&local_f0,1,0x960);
           }
 LAB_00116c1c:
           local_f0 = local_f0 & 0xffffffffffffff00;
-          uVar8 = pulsar_write_nolock(param_1,0,0x15,&local_f0,1,0x960);
-          uVar6 = uVar7;
-          if ((uVar8 != 0) &&
+          uVar5 = pulsar_write_nolock(param_1,0,0x15,&local_f0,1,0x960);
+          uVar3 = uVar4;
+          if ((uVar5 != 0) &&
              (syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x45b,
-                         "Failed to reset controller with status %i",uVar7), uVar6 = uVar8,
-             uVar7 != 0)) {
-            uVar6 = uVar7;
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x45b,
+                         "Failed to reset controller with status %i"), uVar3 = uVar5, uVar4 != 0)) {
+            uVar3 = uVar4;
           }
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x464,
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x464,
                    "Disconnecting device DM session");
-        uVar8 = syncboss_pulsar_dmm_disconnect(param_1);
-        uVar7 = uVar6;
-        if ((uVar8 != 0) &&
+        uVar5 = syncboss_pulsar_dmm_disconnect(param_1);
+        uVar4 = uVar3;
+        if ((uVar5 != 0) &&
            (syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x467,
-                       "Failed to disconnect dm from device with status %i",uVar8), uVar7 = uVar8,
-           uVar6 != 0)) {
-          uVar7 = uVar6;
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x467,
+                       "Failed to disconnect dm from device with status %i"), uVar4 = uVar5,
+           uVar3 != 0)) {
+          uVar4 = uVar3;
         }
       }
       else {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x206,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x206,
                    "Failed to establish a DM session to controller");
       }
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x1ef,
-               "Failed to wait for DM device up with error %i",uVar7);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x1ef,
+               "Failed to wait for DM device up with error %i");
   }
 LAB_00116870:
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x470,"Stopping headset DM mode");
-  uVar8 = syncboss_pulsar_stop_dmm(param_1);
-  uVar6 = uVar7;
-  if ((uVar8 != 0) &&
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x470,
+             "Stopping headset DM mode");
+  uVar5 = syncboss_pulsar_stop_dmm(param_1);
+  uVar3 = uVar4;
+  if ((uVar5 != 0) &&
      (syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x473,
-                 "Failed to stop headset DM mode with status %i",uVar8), uVar6 = uVar8, uVar7 != 0))
-  {
-    uVar6 = uVar7;
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x473,
+                 "Failed to stop headset DM mode with status %i"), uVar3 = uVar5, uVar4 != 0)) {
+    uVar3 = uVar4;
   }
 LAB_001168e4:
-  *puVar11 = uVar6;
-  fw_update_telem_send_and_destroy(puVar11);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  pcVar15 = "SUCCEEDED";
-  if (uVar6 != 0) {
-    pcVar15 = "FAILED";
-  }
+  *puVar9 = uVar3;
+  fw_update_telem_send_and_destroy((long)puVar9);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x480,"Update %s (status %i)",pcVar15,
-             uVar6);
-  if (*(long *)(lVar3 + 0x28) != lVar18) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x480,
+             "Update %s (status %i)");
+  if (*(long *)(lVar1 + 0x28) == lVar12) {
+    return uVar3;
   }
-  return uVar6;
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 
 // ==== 001183b8  input_flash_firmware  size=768
 
-
 int input_flash_firmware
-              (undefined8 param_1,long param_2,ulong param_3,code *param_4,undefined8 param_5,
+              (long *param_1,long param_2,ulong param_3,undefined *param_4,undefined8 param_5,
               int *param_6,undefined1 param_7,uint param_8)
 
 {
   code *pcVar1;
   uint uVar2;
   int iVar3;
-  undefined8 uVar4;
+  uint uVar4;
   char *pcVar5;
   ulong uVar6;
-  uint uVar7;
-  float fVar8;
+  float fVar7;
   undefined4 uStack_78;
   undefined1 local_74;
   undefined1 local_68 [4];
   undefined1 local_64 [4];
   
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0xfa,"Preparing firmware update");
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0xfa,
+             "Preparing firmware update");
   local_68[0] = param_7;
   iVar3 = pulsar_write_nolock(param_1,0,0x21,local_68,1,0x960);
   if (iVar3 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x100,"Writing firmware data");
-    if (param_4 != (code *)0x0) {
-      (*param_4)(0,param_5);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x100,
+               "Writing firmware data");
+    if (param_4 != (undefined *)0x0) {
+      (*(code *)param_4)(0,param_5);
     }
     uStack_78 = 0;
     local_74 = 0;
     iVar3 = pulsar_write_nolock(param_1,0,0x23,&uStack_78,5,0x960);
     if (iVar3 == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x91,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x91,
                  "Using extended FW update mode");
-      uVar7 = 0x40;
+      uVar4 = 0x40;
       pcVar1 = syncboss_send_fw_chunk_extended;
     }
     else {
-      uVar7 = 0x1b;
+      uVar4 = 0x1b;
       pcVar1 = syncboss_send_fw_chunk;
     }
     if (param_3 != 0) {
       uVar6 = 0;
       do {
         uVar2 = (int)param_3 - (int)uVar6;
-        if ((int)uVar7 <= (int)uVar2) {
-          uVar2 = uVar7;
+        if ((int)uVar4 <= (int)uVar2) {
+          uVar2 = uVar4;
         }
         iVar3 = (*pcVar1)(param_1,param_2 + uVar6,uVar2,uVar6 & 0xffffffff);
         if (iVar3 != 0) {
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x9d,
-                     "Failed to write firmware chunk @ offset %i",uVar6 & 0xffffffff);
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x9d,
+                     "Failed to write firmware chunk @ offset %i");
           syncboss_log_fmt_str
-                    ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x108,
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x108,
                      "Failed to write firmware");
           return -0x10004;
         }
         uVar6 = uVar6 + (uVar2 & 0xff);
         *param_6 = *param_6 + 1;
-        if (param_4 != (code *)0x0) {
-          fVar8 = (float)NEON_ucvtf((uint)DAT_00146044);
-          (*param_4)(((float)uVar6 / (float)param_3) * fVar8,param_5);
+        if (param_4 != (undefined *)0x0) {
+          fVar7 = (float)NEON_ucvtf((uint)DAT_00146044);
+          (*(code *)param_4)(((float)uVar6 / (float)param_3) * fVar7,param_5);
         }
       } while (uVar6 < param_3);
     }
     if ((param_8 & 1) == 0) {
       return 0;
     }
-    syncboss_log_fmt_str("SyncBossHAL",0,0,2,"pulsar_manager_fw_update.c",0x10d,"Resetting device");
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_fw_update.c",0x10d,
+               "Resetting device");
     local_64[0] = 0;
     iVar3 = pulsar_write_nolock(param_1,0,0x15,local_64,1,0x960);
     if (iVar3 == 0) {
@@ -14463,13 +14115,13 @@ int input_flash_firmware
     pcVar5 = "Failed to erase application with status %i";
     uVar4 = 0xb6;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",uVar4,pcVar5,iVar3);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",uVar4,pcVar5)
+  ;
   return iVar3;
 }
 
 
 // ==== 001186b8  intermediate_progress_callback  size=96
-
 
 void intermediate_progress_callback(float param_1,byte *param_2)
 
@@ -14496,35 +14148,33 @@ void intermediate_progress_callback(float param_1,byte *param_2)
 
 // ==== 00118718  syncboss_send_fw_chunk_extended  size=232
 
-
-int syncboss_send_fw_chunk_extended
-              (undefined8 param_1,void *param_2,uint param_3,undefined4 param_4)
+int syncboss_send_fw_chunk_extended(long *param_1,void *param_2,byte param_3,undefined4 param_4)
 
 {
   long lVar1;
   int iVar2;
   undefined4 local_138;
-  undefined1 local_134;
+  byte local_134;
   undefined1 auStack_133 [251];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  if (0x40 < (param_3 & 0xff)) {
+  if (0x40 < param_3) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/pulsar_manager/pulsar_impl/pulsar_manager_fw_update.c"
               ,0x66,
               "int syncboss_send_fw_chunk_extended(syncboss_handle_impl_t *, const uint8_t *, uint8_t, uint32_t)"
               ,"size <= FW_UPDATE_MAX_CHUNK_SIZE_EXTENDED_MODE");
   }
-  local_134 = (undefined1)param_3;
   local_138 = param_4;
-  memcpy(auStack_133,param_2,(ulong)param_3 & 0xff);
+  local_134 = param_3;
+  memcpy(auStack_133,param_2,(ulong)param_3);
   iVar2 = pulsar_write_nolock(param_1,0,0x23,&local_138,param_3 + 5,0x960);
   if (iVar2 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x77,
-               "Failed to write fw chunk with status %i",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x77,
+               "Failed to write fw chunk with status %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
@@ -14536,8 +14186,7 @@ int syncboss_send_fw_chunk_extended
 
 // ==== 00118800  syncboss_send_fw_chunk  size=236
 
-
-int syncboss_send_fw_chunk(undefined8 param_1,void *param_2,byte param_3,undefined4 param_4)
+int syncboss_send_fw_chunk(long *param_1,void *param_2,byte param_3,undefined4 param_4)
 
 {
   long lVar1;
@@ -14562,8 +14211,8 @@ int syncboss_send_fw_chunk(undefined8 param_1,void *param_2,byte param_3,undefin
   iVar2 = pulsar_write_nolock(param_1,0,0x22,local_50,0x20,0x960);
   if (iVar2 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_fw_update.c",0x5c,
-               "Failed to write fw chunk with status %i",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_fw_update.c",0x5c,
+               "Failed to write fw chunk with status %i");
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return iVar2;
@@ -14575,272 +14224,293 @@ int syncboss_send_fw_chunk(undefined8 param_1,void *param_2,byte param_3,undefin
 
 // ==== 001188ec  get_syncboss_pulsar_type_info  size=124
 
-
-byte * get_syncboss_pulsar_type_info(uint param_1)
+char * get_syncboss_pulsar_type_info(undefined8 param_1)
 
 {
-  byte *pbVar1;
+  char *pcVar1;
   undefined8 *puVar2;
   
-  pbVar1 = *(byte **)PTR_PTR_00145fe0;
-  if (pbVar1 != (byte *)0x0) {
+  pcVar1 = *(char **)PTR_PTR_00145fe0;
+  if (pcVar1 != (char *)0x0) {
     puVar2 = (undefined8 *)PTR_PTR_00145fe0;
     do {
       puVar2 = puVar2 + 1;
-      if (((uint)*pbVar1 == (param_1 & 0xff)) && (pbVar1[1] == (byte)(param_1 >> 8))) {
-        return pbVar1;
+      if ((*pcVar1 == (char)param_1) && (pcVar1[1] == (char)((ulong)param_1 >> 8))) {
+        return pcVar1;
       }
-      pbVar1 = (byte *)*puVar2;
-    } while (pbVar1 != (byte *)0x0);
+      pcVar1 = (char *)*puVar2;
+    } while (pcVar1 != (char *)0x0);
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"pulsar_manager_type_info.c",0x17,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_type_info.c",0x17,
              "Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)"
-             ,param_1 >> 8 & 0xff);
-  return (byte *)0x0;
+            );
+  return (char *)0x0;
 }
 
 
 // ==== 00118968  pulsar_type_to_syncboss_subtype  size=196
 
-
-undefined4 pulsar_type_to_syncboss_subtype(uint param_1)
+undefined4 pulsar_type_to_syncboss_subtype(undefined8 param_1)
 
 {
-  byte *pbVar1;
+  char *pcVar1;
   undefined4 *puVar2;
   undefined8 *puVar3;
   ulong uVar4;
   
-  pbVar1 = *(byte **)PTR_PTR_00145fe0;
-  if (pbVar1 != (byte *)0x0) {
+  pcVar1 = *(char **)PTR_PTR_00145fe0;
+  if (pcVar1 != (char *)0x0) {
     puVar3 = (undefined8 *)PTR_PTR_00145fe0;
     do {
       puVar3 = puVar3 + 1;
-      if (((uint)*pbVar1 == (param_1 & 0xff)) && (pbVar1[1] == (byte)(param_1 >> 8))) {
-        if ((ulong)pbVar1[0x48] == 0) {
+      if ((*pcVar1 == (char)param_1) && (pcVar1[1] == (char)((ulong)param_1 >> 8))) {
+        if ((ulong)(byte)pcVar1[0x48] == 0) {
           return 0;
         }
         uVar4 = 0;
-        puVar2 = (undefined4 *)(*(long *)(pbVar1 + 0x40) + 4);
+        puVar2 = (undefined4 *)(*(long *)(pcVar1 + 0x40) + 4);
         do {
-          if ((uint)*(byte *)(puVar2 + -1) == (param_1 >> 0x10 & 0xff)) {
+          if (*(char *)(puVar2 + -1) == (char)((ulong)param_1 >> 0x10)) {
             return *puVar2;
           }
           uVar4 = uVar4 + 1;
           puVar2 = puVar2 + 2;
-        } while (uVar4 < pbVar1[0x48]);
+        } while (uVar4 < (byte)pcVar1[0x48]);
         return 0;
       }
-      pbVar1 = (byte *)*puVar3;
-    } while (pbVar1 != (byte *)0x0);
+      pcVar1 = (char *)*puVar3;
+    } while (pcVar1 != (char *)0x0);
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"pulsar_manager_type_info.c",0x17,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_type_info.c",0x17,
              "Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)"
-             ,param_1 >> 8 & 0xff);
+            );
   return 0;
 }
 
 
 // ==== 00118a2c  pulsar_type_to_syncboss_type  size=128
 
-
-undefined4 pulsar_type_to_syncboss_type(uint param_1)
+undefined4 pulsar_type_to_syncboss_type(undefined8 param_1)
 
 {
-  byte *pbVar1;
+  char *pcVar1;
   undefined8 *puVar2;
   
-  pbVar1 = *(byte **)PTR_PTR_00145fe0;
-  if (pbVar1 != (byte *)0x0) {
+  pcVar1 = *(char **)PTR_PTR_00145fe0;
+  if (pcVar1 != (char *)0x0) {
     puVar2 = (undefined8 *)PTR_PTR_00145fe0;
     do {
       puVar2 = puVar2 + 1;
-      if (((uint)*pbVar1 == (param_1 & 0xff)) && (pbVar1[1] == (byte)(param_1 >> 8))) {
-        return *(undefined4 *)(pbVar1 + 4);
+      if ((*pcVar1 == (char)param_1) && (pcVar1[1] == (char)((ulong)param_1 >> 8))) {
+        return *(undefined4 *)(pcVar1 + 4);
       }
-      pbVar1 = (byte *)*puVar2;
-    } while (pbVar1 != (byte *)0x0);
+      pcVar1 = (char *)*puVar2;
+    } while (pcVar1 != (char *)0x0);
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"pulsar_manager_type_info.c",0x17,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_type_info.c",0x17,
              "Unexpected pulsar hardware type received: %i.  Cannot retrieve type info (old unsupported device?)"
-             ,param_1 >> 8 & 0xff);
+            );
   return 0;
 }
 
 
 // ==== 00118aac  input_pair  size=1052
 
-
-uint input_pair(long param_1,undefined8 param_2)
+int input_pair(long *param_1,long param_2)
 
 {
   long lVar1;
-  uint uVar2;
-  uint uVar3;
+  int iVar2;
+  int iVar3;
   int iVar4;
-  uint uVar5;
-  long lVar6;
-  undefined8 uVar7;
-  char *pcVar8;
-  undefined1 local_9c [4];
-  uint local_98 [2];
-  undefined8 local_90;
+  ulong uVar5;
+  char *pcVar6;
+  uint uVar7;
+  byte local_9c [4];
+  int local_98 [2];
+  long local_90;
   undefined4 local_88;
-  uint local_80 [2];
-  char local_78;
-  undefined8 local_70;
-  undefined8 uStack_68;
-  undefined8 uStack_60;
-  undefined1 uStack_58;
-  undefined7 local_57;
-  undefined1 uStack_50;
-  undefined8 uStack_4f;
+  undefined4 local_80;
+  undefined4 uStack_7c;
+  undefined1 local_78;
+  char local_70 [56];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  if (*(int *)(param_1 + 0x4160) != 0) {
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  if ((int)param_1[0x82c] != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x17,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x17,
                "Cannot pair devices while wireless is running");
-    uVar2 = 0xffffffea;
+    iVar2 = -0x16;
     goto LAB_00118d18;
   }
-  uVar2 = syncboss_pulsar_start_dmm(param_1);
-  if (uVar2 != 0) goto LAB_00118d18;
-  uStack_4f = 0;
-  uStack_50 = 0;
-  uStack_68 = 0;
-  local_70 = 0;
-  uStack_58 = 0;
-  local_57 = 0;
-  uStack_60 = 0;
-  uVar3 = wait_for_dm_device(param_1,param_2,1000,&local_70);
-  if (uVar3 != 0) {
+  iVar2 = syncboss_pulsar_start_dmm(param_1);
+  if (iVar2 != 0) goto LAB_00118d18;
+  local_70[0x21] = '\0';
+  local_70[0x22] = '\0';
+  local_70[0x23] = '\0';
+  local_70[0x24] = '\0';
+  local_70[0x25] = '\0';
+  local_70[0x26] = '\0';
+  local_70[0x27] = '\0';
+  local_70[0x28] = '\0';
+  local_70[0x20] = 0;
+  local_70[8] = '\0';
+  local_70[9] = '\0';
+  local_70[10] = '\0';
+  local_70[0xb] = '\0';
+  local_70[0xc] = '\0';
+  local_70[0xd] = '\0';
+  local_70[0xe] = '\0';
+  local_70[0xf] = '\0';
+  local_70[0] = '\0';
+  local_70[1] = '\0';
+  local_70[2] = '\0';
+  local_70[3] = '\0';
+  local_70[4] = '\0';
+  local_70[5] = '\0';
+  local_70[6] = '\0';
+  local_70[7] = '\0';
+  local_70[0x18] = 0;
+  local_70[0x19] = '\0';
+  local_70[0x1a] = '\0';
+  local_70[0x1b] = '\0';
+  local_70[0x1c] = '\0';
+  local_70[0x1d] = '\0';
+  local_70[0x1e] = '\0';
+  local_70[0x1f] = '\0';
+  local_70[0x10] = '\0';
+  local_70[0x11] = '\0';
+  local_70[0x12] = '\0';
+  local_70[0x13] = '\0';
+  local_70[0x14] = '\0';
+  local_70[0x15] = '\0';
+  local_70[0x16] = '\0';
+  local_70[0x17] = '\0';
+  iVar3 = wait_for_dm_device((long)param_1,param_2,1000,(undefined8 *)local_70);
+  if (iVar3 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x26,"Failed to wait for DM device ad");
+              ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x26,
+               "Failed to wait for DM device ad");
     goto LAB_00118d04;
   }
-  uVar2 = get_device_type_from_adv(&local_70);
-  local_80[1] = 0;
-  local_78 = '\0';
-  local_80[0] = uVar2;
-  lVar6 = get_syncboss_pulsar_type_info(uVar2);
-  if (lVar6 == 0) {
-    pcVar8 = "Failed to get Pulsar type info for device type 0x%x.";
+  uVar5 = get_device_type_from_adv(local_70);
+  local_80 = (undefined4)uVar5;
+  uStack_7c = 0;
+  local_78 = 0;
+  pcVar6 = get_syncboss_pulsar_type_info(uVar5 & 0xffffffff);
+  if (pcVar6 == (char *)0x0) {
+    pcVar6 = "Failed to get Pulsar type info for device type 0x%x.";
     uVar7 = 0x39;
 LAB_00118cf4:
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",uVar7,pcVar8,uVar2);
-    uVar3 = 0xffffff99;
+    syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",uVar7,pcVar6);
+    iVar3 = -0x67;
   }
   else {
-    if (1 < *(int *)(lVar6 + 0x98) - 1U) {
-      pcVar8 = "Pulsar device type 0x%x does not support legacy or ECDH pairing.";
+    if (1 < *(int *)(pcVar6 + 0x98) - 1U) {
+      pcVar6 = "Pulsar device type 0x%x does not support legacy or ECDH pairing.";
       uVar7 = 0x42;
       goto LAB_00118cf4;
     }
-    pcVar8 = "legacy";
-    if (*(int *)(lVar6 + 0x98) == 2) {
+    if (*(int *)(pcVar6 + 0x98) == 2) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager_pair.c",0x52,
-                 "Device type 0x%x supports secure pairing but host does not.",uVar2);
-      if (local_78 != '\0') {
-        pcVar8 = "secure";
-      }
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_pair.c",0x52,
+                 "Device type 0x%x supports secure pairing but host does not.");
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_pair.c",0x56,"Using %s pairing.",pcVar8);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_pair.c",0x56,"Using %s pairing.");
     local_98[0] = 0;
     local_88 = 3000;
     local_9c[0] = 4;
     local_90 = param_2;
-    uVar3 = syncboss_pulsar_send_cmd_and_wait_for_response
+    iVar3 = syncboss_pulsar_send_cmd_and_wait_for_response
                       (param_1,200,&local_90,0xc,0x7d,local_98,local_9c);
-    if (uVar3 == 0) {
+    if (iVar3 == 0) {
       if (local_98[0] == 0) {
         local_98[0] = 0;
         local_9c[0] = 4;
-        uVar2 = syncboss_send_cmd_and_wait_for_response_with_timeout
-                          (param_1,0xca,local_80,9,0x7d,local_98,local_9c,3000);
-        if (uVar2 == 0) {
+        iVar2 = syncboss_send_cmd_and_wait_for_response_with_timeout
+                          (param_1,0xca,&local_80,9,0x7d,local_98,local_9c,3000);
+        if (iVar2 == 0) {
           if (local_98[0] == 0) {
-            uVar2 = pulsar_write_nolock(param_1,0,0x15,0,0,0x960);
-            if (uVar2 != 0) {
-              pcVar8 = "Failed to reset controller with status %i";
+            iVar2 = pulsar_write_nolock(param_1,0,0x15,(void *)0x0,0,0x960);
+            if (iVar2 != 0) {
+              pcVar6 = "Failed to reset controller with status %i";
               uVar7 = 0x8a;
               goto LAB_00118de0;
             }
           }
           else {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x81,
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x81,
                        "Failed to pair with device with fw status %i");
-            uVar2 = local_98[0];
+            iVar2 = local_98[0];
           }
         }
         else {
-          pcVar8 = "Failed to pair with device with status %i";
+          pcVar6 = "Failed to pair with device with status %i";
           uVar7 = 0x7e;
 LAB_00118de0:
-          syncboss_log_fmt_str("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",uVar7,pcVar8,uVar2);
+          syncboss_log_fmt_str
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",uVar7,pcVar6);
         }
-        uVar5 = syncboss_queue_simple_cmd(param_1,0xc9);
-        uVar3 = uVar2;
-        if ((uVar5 != 0) &&
+        iVar4 = syncboss_queue_simple_cmd(param_1,0xc9);
+        iVar3 = iVar2;
+        if ((iVar4 != 0) &&
            (syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x97,
-                       "Failed to disconnect dm from device with status %i",uVar5), uVar3 = uVar5,
-           uVar2 != 0)) {
-          uVar3 = uVar2;
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x97,
+                       "Failed to disconnect dm from device with status %i"), iVar3 = iVar4,
+           iVar2 != 0)) {
+          iVar3 = iVar2;
         }
       }
       else {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x6c,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x6c,
                    "Firmware failed to dm connect to device with status %i");
-        uVar3 = local_98[0];
+        iVar3 = local_98[0];
       }
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_pair.c",0x68,
-                 "Failed to dm connect to device with status %i",uVar3);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_pair.c",0x68,
+                 "Failed to dm connect to device with status %i");
     }
   }
 LAB_00118d04:
-  uVar2 = syncboss_pulsar_stop_dmm(param_1);
-  if (uVar2 == 0 || uVar3 != 0) {
-    uVar2 = uVar3;
+  iVar2 = syncboss_pulsar_stop_dmm(param_1);
+  if (iVar2 == 0 || iVar3 != 0) {
+    iVar2 = iVar3;
   }
 LAB_00118d18:
-  iVar4 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  if (*(long *)(lVar1 + 0x28) != local_38) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail(iVar4);
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return iVar2;
   }
-  return uVar2;
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(iVar3);
 }
 
 
 // ==== 00118ec8  archive_get_image  size=148
 
-
-undefined8 archive_get_image(long param_1,long param_2,long param_3)
+undefined8 archive_get_image(long *param_1,char *param_2,long *param_3)
 
 {
   undefined8 uVar1;
   
-  if (((param_1 != 0) && (param_2 != 0)) && (param_3 != 0)) {
-    uVar1 = mtar_get_file(param_1,param_2);
-    if ((int)uVar1 != 0) {
-      uVar1 = mtar_strerror();
+  if (((param_1 != (long *)0x0) && (param_2 != (char *)0x0)) && (param_3 != (long *)0x0)) {
+    uVar1 = mtar_get_file(param_1,param_2,param_3);
+    if ((uint)uVar1 != 0) {
+      mtar_strerror((uint)uVar1);
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_archive_helpers.c",0x12,
-                 "Failed to get image \"%s\" from archive (%s)",param_2,uVar1);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_archive_helpers.c",0x12,
+                 "Failed to get image \"%s\" from archive (%s)");
       uVar1 = 0xfffefffd;
     }
     return uVar1;
@@ -14854,12 +14524,11 @@ undefined8 archive_get_image(long param_1,long param_2,long param_3)
 
 // ==== 00118f5c  validate_image  size=216
 
-
-undefined4 validate_image(undefined8 param_1,long *param_2,undefined4 param_3)
+undefined4 validate_image(undefined8 param_1,long *param_2,int param_3)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  bool bVar1;
+  uint uVar2;
   char *pcVar3;
   
   if ((param_2 != (long *)0x0) && (*param_2 != 0)) {
@@ -14868,15 +14537,15 @@ undefined4 validate_image(undefined8 param_1,long *param_2,undefined4 param_3)
       uVar2 = 0x20;
     }
     else {
-      uVar1 = image_is_valid(*param_2,param_3);
-      if ((uVar1 & 1) != 0) {
+      bVar1 = image_is_valid(*param_2,param_3);
+      if (bVar1) {
         return 0;
       }
       pcVar3 = "Image \"%s\" is not valid";
       uVar2 = 0x25;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_archive_helpers.c",uVar2,pcVar3,param_1);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_archive_helpers.c",uVar2,pcVar3);
     return 0xfffefffd;
   }
                     /* WARNING: Subroutine does not return */
@@ -14889,20 +14558,19 @@ undefined4 validate_image(undefined8 param_1,long *param_2,undefined4 param_3)
 
 // ==== 00119034  archive_get_validated_image  size=196
 
-
-undefined8 archive_get_validated_image(long param_1,long param_2,undefined4 param_3,long param_4)
+undefined4 archive_get_validated_image(long *param_1,char *param_2,int param_3,long *param_4)
 
 {
-  int iVar1;
-  undefined8 uVar2;
+  uint uVar1;
+  undefined4 uVar2;
   
-  if (((param_1 != 0) && (param_2 != 0)) && (param_4 != 0)) {
-    iVar1 = mtar_get_file(param_1,param_2,param_4);
-    if (iVar1 != 0) {
-      uVar2 = mtar_strerror();
+  if (((param_1 != (long *)0x0) && (param_2 != (char *)0x0)) && (param_4 != (long *)0x0)) {
+    uVar1 = mtar_get_file(param_1,param_2,param_4);
+    if (uVar1 != 0) {
+      mtar_strerror(uVar1);
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_archive_helpers.c",0x12,
-                 "Failed to get image \"%s\" from archive (%s)",param_2,uVar2);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_archive_helpers.c",0x12,
+                 "Failed to get image \"%s\" from archive (%s)");
       return 0xfffefffd;
     }
     uVar2 = validate_image(param_2,param_4,param_3);
@@ -14917,34 +14585,28 @@ undefined8 archive_get_validated_image(long param_1,long param_2,undefined4 para
 
 // ==== 001190f8  syncboss_hal_input_check_for_assert  size=4128
 
-
-int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
+int syncboss_hal_input_check_for_assert(long *param_1,long param_2)
 
 {
   long lVar1;
-  short sVar2;
-  ushort uVar3;
-  uint uVar4;
-  long lVar5;
-  char cVar6;
-  char cVar7;
-  char cVar8;
-  int iVar9;
+  char cVar2;
+  short sVar3;
+  ushort uVar4;
+  uint uVar5;
+  long lVar6;
+  int iVar7;
+  uint uVar8;
+  uint uVar9;
   int iVar10;
   int iVar11;
-  undefined8 uVar12;
-  ulong uVar13;
+  undefined *puVar12;
+  char *pcVar13;
   ulong uVar14;
   ulong uVar15;
-  uint uVar16;
-  ushort *puVar17;
-  undefined8 in_stack_fffffffffffffaa0;
-  undefined4 uVar18;
-  undefined8 *puVar19;
-  uint local_4e8;
+  ushort *puVar16;
   undefined8 local_4e0;
-  undefined1 local_4d8 [4];
-  undefined1 local_4d4 [4];
+  byte local_4d8 [4];
+  byte local_4d4 [4];
   undefined8 local_4d0;
   undefined8 uStack_4c8;
   undefined8 uStack_4c0;
@@ -14983,11 +14645,10 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   undefined8 uStack_78;
   long local_68;
   
-  uVar18 = (undefined4)((ulong)in_stack_fffffffffffffaa0 >> 0x20);
-  lVar5 = tpidr_el0;
-  local_68 = *(long *)(lVar5 + 0x28);
+  lVar6 = tpidr_el0;
+  local_68 = *(long *)(lVar6 + 0x28);
   if (*(char *)(param_2 + 0x40e) == '\0') {
-    iVar9 = 0;
+    iVar7 = 0;
     goto LAB_00119fdc;
   }
   uStack_408 = 0;
@@ -14995,28 +14656,26 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   local_3f8 = 0;
   local_400 = 0;
   local_4d8[0] = 0x20;
-  iVar9 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x41,0,0,&local_410,local_4d8);
-  cVar6 = crash_report_init();
-  pulsar_type_to_syncboss_type(*(undefined4 *)(param_2 + 0x10));
-  uVar12 = hw_type_to_str();
-  if (cVar6 == '\0') {
-    cVar6 = crash_report_create(&DAT_001486e8,param_2 + 0x459,uVar12,(ulong)&local_410 | 1,
+  iVar7 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x41,(void *)0x0,0,&local_410,local_4d8);
+  uVar8 = crash_report_init();
+  uVar9 = pulsar_type_to_syncboss_type((ulong)*(uint *)(param_2 + 0x10));
+  puVar12 = hw_type_to_str(uVar9);
+  if ((uVar8 & 0xff) == 0) {
+    uVar8 = crash_report_create(&DAT_001486e8,param_2 + 0x459,(long)puVar12,(ulong)&local_410 | 1,
                                 local_3f8._4_4_,uStack_408._7_1_);
   }
-  puVar19 = &local_3f0;
   snprintf((char *)&local_3f0,8,"%i",(ulong)*(uint *)(param_2 + 0x417));
-  uVar14 = CONCAT44(uVar18,(uint)*(ushort *)(param_2 + 0x415));
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x2eb,
+            ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x2eb,
              "Assert is set. Assert information: \n    stack_top_address: 0x%08x\n    debug_log_char_count: %i\n    timestamp: %s\n"
-             ,*(undefined4 *)(param_2 + 0x40f),uVar14,puVar19);
-  uVar13 = is_crashreport_valid(DAT_001486e8);
-  if (((uVar13 & 1) != 0) &&
-     (cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,3,&local_3f0), cVar7 != '\0')) {
+            );
+  pcVar13 = is_crashreport_valid(DAT_001486e8);
+  if ((((ulong)pcVar13 & 1) != 0) &&
+     (uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,3,(char *)&local_3f0),
+     (uVar14 & 0xff) != 0)) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x2f4,
-               "Unable to include uptime in input device crashreport. (status=%d)",cVar7,uVar14,
-               puVar19);
+              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x2f4,
+               "Unable to include uptime in input device crashreport. (status=%d)");
   }
   local_4e0 = 0;
   uStack_428 = 0;
@@ -15028,37 +14687,35 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   local_3d8 = 0;
   local_3e0 = 0;
   local_90 = CONCAT71(local_90._1_7_,0x20);
-  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x39,0,0,&local_3f0,&local_90);
+  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x39,(void *)0x0,0,&local_3f0,
+                       (byte *)&local_90);
   if (iVar10 == 0) {
-    uVar14 = (ulong)&local_3f0 | 2;
-    snprintf((char *)&local_430,0x20,"%s",uVar14);
+    snprintf((char *)&local_430,0x20,"%s",(ulong)&local_3f0 | 2);
     snprintf((char *)&local_4e0,8,"%d",local_3f0 & 0xffff);
-    uVar15 = local_3f0 & 0xffff;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x79,
-               "Input assert location: [%s] %s:%d",param_2 + 0x481,uVar14,uVar15);
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    if ((uVar13 & 1) != 0) {
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,1,&local_430);
-      if (cVar7 != '\0') {
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x79,
+               "Input assert location: [%s] %s:%d");
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if (((ulong)pcVar13 & 1) != 0) {
+      uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,1,(char *)&local_430);
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x82,
-                   "Unable to include file name in input device crashreport. (status=%d)",cVar7,
-                   uVar14,uVar15);
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x82,
+                   "Unable to include file name in input device crashreport. (status=%d)");
       }
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,2,&local_4e0);
-      if (cVar7 != '\0') {
+      uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,2,(char *)&local_4e0);
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x8a,
-                   "Unable to include line number in input device crashreport. (status=%d)",cVar7);
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x8a,
+                   "Unable to include line number in input device crashreport. (status=%d)");
       }
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x33b,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x33b,
                "Input assert: failed to read file and line number");
-    iVar9 = iVar10;
+    iVar7 = iVar10;
   }
   uStack_448 = 0;
   local_450 = 0;
@@ -15069,26 +14726,27 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   local_3d8 = 0;
   local_3e0 = 0;
   local_90 = CONCAT71(local_90._1_7_,0x20);
-  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x45,0,0,&local_3f0,&local_90);
+  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x45,(void *)0x0,0,&local_3f0,
+                       (byte *)&local_90);
   if (iVar10 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x22f,"Input assert message: %s",
-               &local_3f0,uVar14);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x22f,
+               "Input assert message: %s");
     snprintf((char *)&local_450,0x20,"%s",&local_3f0);
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    if (((uVar13 & 1) != 0) &&
-       (cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,6,&local_3f0), cVar7 != '\0'))
-    {
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if ((((ulong)pcVar13 & 1) != 0) &&
+       (uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,6,(char *)&local_3f0),
+       (uVar14 & 0xff) != 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x239,
-                 "Unable to include assert message in input device crashreport. (status=%d)",cVar7);
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x239,
+                 "Unable to include assert message in input device crashreport. (status=%d)");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x344,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x344,
                "Input assert: failed to read assert message");
-    iVar9 = iVar10;
+    iVar7 = iVar10;
   }
   local_460 = 0;
   uStack_458 = 0;
@@ -15099,39 +14757,38 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   local_3d8 = 0;
   local_3e0 = 0;
   local_90 = CONCAT71(local_90._1_7_,0x20);
-  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x46,0,0,&local_3f0,&local_90);
+  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x46,(void *)0x0,0,&local_3f0,
+                       (byte *)&local_90);
   if (iVar10 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",599,
-               "Input assert build flavor: %s",&local_3f0);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",599,
+               "Input assert build flavor: %s");
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",600,"Input assert app id: %s",
-               &local_3e0);
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",600,
+               "Input assert app id: %s");
     snprintf((char *)&local_460,0x10,"%s",&local_3f0);
     snprintf((char *)&local_470,0x10,"%s",&local_3e0);
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    if ((uVar13 & 1) != 0) {
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,9,&local_3f0);
-      if (cVar7 != '\0') {
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if (((ulong)pcVar13 & 1) != 0) {
+      uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,9,(char *)&local_3f0);
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x265,
-                   "Unable to include assert flavor in input device crashreport. (status=%d)",cVar7)
-        ;
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x265,
+                   "Unable to include assert flavor in input device crashreport. (status=%d)");
       }
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,10,&local_3e0);
-      if (cVar7 != '\0') {
+      uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,10,(char *)&local_3e0);
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x26d,
-                   "Unable to include assert app id in input device crashreport. (status=%d)",cVar7)
-        ;
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x26d,
+                   "Unable to include assert app id in input device crashreport. (status=%d)");
       }
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x353,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x353,
                "Input assert: failed to read assert source variant");
-    iVar9 = iVar10;
+    iVar7 = iVar10;
   }
   local_488 = 0;
   uStack_480 = 0;
@@ -15141,41 +14798,37 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   uStack_78 = uStack_78 & 0xffffffffffff0000;
   local_80 = 0;
   local_b0 = CONCAT71(local_b0._1_7_,0x1a);
-  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x3a,0,0,&local_90,&local_b0);
+  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x3a,(void *)0x0,0,&local_90,
+                       (byte *)&local_b0);
   if (iVar10 == 0) {
     snprintf((char *)&local_3f0,0x40,"Active threads mask: 0x%08x",local_90 & 0xffff);
-    uVar18 = (undefined4)(uVar14 >> 0x20);
-    uVar15 = (ulong)&local_90 | 2;
-    snprintf((char *)&local_488,0x18,"%s",uVar15);
-    local_4e8 = (uint)(ushort)local_90;
-    uVar14 = CONCAT44(uVar18,local_4e8);
+    snprintf((char *)&local_488,0x18,"%s",(char *)((ulong)&local_90 | 2));
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x297,
-               "Input assert thread info: thread=\"%s\", mask=0x%08x",uVar15,uVar14);
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    if ((uVar13 & 1) != 0) {
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,4,uVar15);
-      if (cVar7 != '\0') {
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x297,
+               "Input assert thread info: thread=\"%s\", mask=0x%08x");
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if (((ulong)pcVar13 & 1) != 0) {
+      uVar14 = crash_report_include_meta_info_attribute
+                         (DAT_001486e8,4,(char *)((ulong)&local_90 | 2));
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x2a2,
-                   "Unable to include thread info in input device crashreport. (status=%d)",cVar7,
-                   uVar14);
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x2a2,
+                   "Unable to include thread info in input device crashreport. (status=%d)");
       }
-      cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,5,&local_3f0);
-      if (cVar7 != '\0') {
+      uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,5,(char *)&local_3f0);
+      if ((uVar14 & 0xff) != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x2aa,
-                   "Unable to include active threads mask in input device crashreport. (status=%d)",
-                   cVar7);
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x2aa,
+                   "Unable to include active threads mask in input device crashreport. (status=%d)")
+        ;
       }
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x35d,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x35d,
                "Input assert: failed to read assert thread info");
-    local_4e8 = 0;
-    iVar9 = iVar10;
+    iVar7 = iVar10;
   }
   uStack_3e8 = 0;
   local_3f0 = 0;
@@ -15184,56 +14837,55 @@ int syncboss_hal_input_check_for_assert(undefined8 param_1,long param_2)
   local_90 = CONCAT71(local_90._1_7_,0x20);
   memset(&DAT_001486f0,0,0x400);
   iVar10 = 0;
-  uVar16 = 0;
+  uVar9 = 0;
   do {
-    iVar11 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x38,0,0,&local_3f0,&local_90);
+    iVar11 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x38,(void *)0x0,0,&local_3f0,
+                         (byte *)&local_90);
     if (iVar11 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x364,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x364,
                  "Input assert: failed to read backtrace");
-      sVar2 = *(short *)(param_2 + 0x415);
-      iVar9 = iVar11;
+      sVar3 = *(short *)(param_2 + 0x415);
+      iVar7 = iVar11;
       goto joined_r0x00119bb0;
     }
     if ((int)local_3f0 == 0) break;
-    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)uVar16);
+    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)uVar9);
     if (local_3f0._4_4_ == 0) break;
     lVar1 = (long)iVar10 + (long)iVar11;
-    iVar10 = sprintf(&DAT_001486f0 + lVar1,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 1));
+    iVar10 = sprintf(&DAT_001486f0 + lVar1,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 1));
     if ((int)uStack_3e8 == 0) break;
     iVar10 = iVar10 + (int)lVar1;
-    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 2));
+    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 2));
     if (uStack_3e8._4_4_ == 0) break;
     iVar11 = iVar11 + iVar10;
-    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 3));
+    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 3));
     if ((int)local_3e0 == 0) break;
     iVar10 = iVar10 + iVar11;
-    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 4));
+    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 4));
     if (local_3e0._4_4_ == 0) break;
     iVar11 = iVar11 + iVar10;
-    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 5));
+    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 5));
     if ((int)local_3d8 == 0) break;
     iVar10 = iVar10 + iVar11;
-    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 6));
+    iVar11 = sprintf(&DAT_001486f0 + iVar10,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 6));
     if (local_3d8._4_4_ == 0) break;
     iVar11 = iVar11 + iVar10;
-    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar16 + 7));
-    uVar16 = uVar16 + 8;
+    iVar10 = sprintf(&DAT_001486f0 + iVar11,"\t#%i: 0x%08x\n",(ulong)(uVar9 + 7));
+    uVar9 = uVar9 + 8;
     iVar10 = iVar10 + iVar11;
-  } while (uVar16 < 0x20);
+  } while (uVar9 < 0x20);
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"pulsar_manager_input_errors.c",0x2da,"Input assert backtrace:\n%s"
-             ,&DAT_001486f0);
-  sVar2 = *(short *)(param_2 + 0x415);
+            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_input_errors.c",0x2da,
+             "Input assert backtrace:\n%s");
+  sVar3 = *(short *)(param_2 + 0x415);
 joined_r0x00119bb0:
-  if (sVar2 == 0) {
+  if (sVar3 == 0) {
 LAB_00119bb4:
-    uVar18 = (undefined4)(uVar14 >> 0x20);
     if ((char)local_410 != '\0') goto LAB_00119dc0;
 LAB_00119bbc:
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    uVar18 = (undefined4)(uVar14 >> 0x20);
-    if ((uVar13 & 1) == 0) goto LAB_00119dc0;
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if (((ulong)pcVar13 & 1) == 0) goto LAB_00119dc0;
     uStack_3e8 = 0;
     local_3f0 = 0;
     local_3d8 = 0;
@@ -15243,69 +14895,65 @@ LAB_00119bbc:
     uStack_88 = 0;
     local_90 = 0;
     iVar10 = get_and_output_registers(param_1,param_2,0);
-    uVar18 = (undefined4)(uVar14 >> 0x20);
     if (iVar10 != 0) goto joined_r0x0011a0e8;
     local_4d0 = CONCAT71(local_4d0._1_7_,0x20);
-    iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x42,0,0,&local_3f0,&local_4d0);
-    uVar18 = (undefined4)(uVar14 >> 0x20);
+    iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x42,(void *)0x0,0,&local_3f0,
+                         (byte *)&local_4d0);
     if (iVar10 != 0) goto joined_r0x0011a0e8;
     if (uStack_408._7_1_ != '\0') {
-      uVar13 = 0;
+      uVar14 = 0;
       while( true ) {
-        puVar17 = (ushort *)((long)&local_400 + uVar13 * 2);
-        uVar3 = *puVar17;
+        puVar16 = (ushort *)((long)&local_400 + uVar14 * 2);
+        uVar4 = *puVar16;
         uStack_a8 = 0;
         uStack_98 = 0;
         local_a0 = 0;
-        local_b0 = uVar13 & 0xff;
+        local_b0 = uVar14 & 0xff;
         iVar10 = pulsar_write(param_1,*(undefined8 *)(param_2 + 8),0x43,&local_b0,1,0x960);
-        uVar18 = (undefined4)(uVar14 >> 0x20);
         if (iVar10 != 0) break;
-        cVar7 = *(char *)((long)&local_3f8 + uVar13);
-        if (cVar7 == '\x03') {
-          snprintf(local_4b0,0x10,"%i",(ulong)*puVar17);
-          cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,7,local_4b0);
-          if (cVar7 != '\0') {
+        cVar2 = *(char *)((long)&local_3f8 + uVar14);
+        if (cVar2 == '\x03') {
+          snprintf(local_4b0,0x10,"%i",(ulong)*puVar16);
+          uVar15 = crash_report_include_meta_info_attribute(DAT_001486e8,7,local_4b0);
+          if ((uVar15 & 0xff) != 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x191,
+                      ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x191,
                        "Unable to include remaining memory in input device crashreport. (status=%d)"
-                       ,cVar7);
+                      );
           }
-          cVar7 = *(char *)((long)&local_3f8 + uVar13);
+          cVar2 = *(char *)((long)&local_3f8 + uVar14);
         }
-        cVar8 = crash_report_include_mem_region_desc
-                          (DAT_001486e8,*(undefined4 *)((long)&local_3f0 + uVar13 * 4),
-                           *(undefined4 *)((long)&local_3e0 + uVar13 * 4));
-        uVar18 = (undefined4)(uVar14 >> 0x20);
-        if ((cVar7 == '\x04') && (cVar8 != '\0')) {
+        uVar15 = crash_report_include_mem_region_desc
+                           (DAT_001486e8,*(undefined4 *)((long)&local_3f0 + uVar14 * 4),
+                            *(undefined4 *)((long)&local_3e0 + uVar14 * 4));
+        if ((cVar2 == '\x04') && ((uVar15 & 0xff) != 0)) {
           crash_report_destroy(&DAT_001486e8);
-          DAT_001486e8 = 0;
+          DAT_001486e8 = (char *)0x0;
           goto LAB_00119e08;
         }
         local_4d0 = CONCAT71(local_4d0._1_7_,0x20);
-        if (uVar3 != 0) {
-          uVar16 = 0;
+        if (uVar4 != 0) {
+          uVar9 = 0;
           do {
-            iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x43,0,0,&local_90,&local_4d0)
-            ;
-            uVar18 = (undefined4)(uVar14 >> 0x20);
+            iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x43,(void *)0x0,0,&local_90,
+                                 (byte *)&local_4d0);
             if (iVar10 != 0) goto joined_r0x0011a0e8;
-            uVar4 = uVar3 - uVar16;
-            if (0x1e < (int)uVar4) {
-              uVar4 = 0x1f;
+            uVar5 = uVar4 - uVar9;
+            if (0x1e < (int)uVar5) {
+              uVar5 = 0x1f;
             }
-            cVar7 = crash_report_include_ram(DAT_001486e8,uVar4 & 0xffff,(ulong)&local_90 | 1);
-            if (cVar7 != '\0') {
+            uVar15 = crash_report_include_ram
+                               (DAT_001486e8,uVar5 & 0xffff,(void *)((ulong)&local_90 | 1));
+            if ((uVar15 & 0xff) != 0) {
               crash_report_destroy(&DAT_001486e8);
-              DAT_001486e8 = 0;
+              DAT_001486e8 = (char *)0x0;
             }
-            uVar16 = uVar4 + uVar16 & 0xffff;
-          } while (uVar16 < uVar3);
+            uVar9 = uVar5 + uVar9 & 0xffff;
+          } while (uVar9 < uVar4);
         }
-        uVar18 = (undefined4)(uVar14 >> 0x20);
         iVar10 = 0;
-        uVar13 = uVar13 + 1;
-        if (uStack_408 >> 0x38 <= uVar13) break;
+        uVar14 = uVar14 + 1;
+        if (uStack_408 >> 0x38 <= uVar14) break;
       }
       goto joined_r0x0011a0e8;
     }
@@ -15318,40 +14966,39 @@ LAB_00119bbc:
     local_b0._1_7_ = (undefined7)(local_b0 >> 8);
     local_b0 = CONCAT71(local_b0._1_7_,0x20);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x1e8,"Input debug log:\n");
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x1e8,
+               "Input debug log:\n");
     memset(&local_3f0,0,0x340);
-    uVar13 = 0;
+    uVar14 = 0;
     do {
-      iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x37,0,0,&local_90,&local_b0);
+      iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x37,(void *)0x0,0,&local_90,
+                           (byte *)&local_b0);
       if (iVar10 != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x36c,
+                  ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x36c,
                    "Input assert: failed to read debug log");
-        uVar18 = (undefined4)(uVar14 >> 0x20);
-        iVar9 = iVar10;
+        iVar7 = iVar10;
         goto joined_r0x00119aac;
       }
-      if (0x33f < uVar13) {
-        uVar14 = CONCAT44((int)(uVar14 >> 0x20),800);
+      if (0x33f < uVar14) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x202,
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x202,
                    "Input assert: truncating assert log data since it\'s too long. (len=%i, max=%i)"
-                   ,*(undefined2 *)(param_2 + 0x415),uVar14);
+                  );
         break;
       }
-      memcpy((void *)((long)&local_3f0 + uVar13),&local_90,local_b0 & 0xff);
-      uVar13 = uVar13 + 0x20;
+      memcpy((void *)((long)&local_3f0 + uVar14),&local_90,local_b0 & 0xff);
+      uVar14 = uVar14 + 0x20;
     } while (uStack_78._7_1_ != '\0');
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x20a,"%s",&local_3f0,uVar14);
-    uVar13 = is_crashreport_valid(DAT_001486e8);
-    if (((uVar13 & 1) == 0) ||
-       (cVar7 = crash_report_include_logs(DAT_001486e8,&local_3f0), cVar7 == '\0'))
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x20a,"%s");
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if ((((ulong)pcVar13 & 1) == 0) ||
+       (uVar14 = crash_report_include_logs(DAT_001486e8,(char *)&local_3f0), (uVar14 & 0xff) == 0))
     goto LAB_00119bb4;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x213,
-               "Unable to include assert logs in input device crashreport. (status=%d)",cVar7);
-    uVar18 = (undefined4)(uVar14 >> 0x20);
+              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x213,
+               "Unable to include assert logs in input device crashreport. (status=%d)");
 joined_r0x00119aac:
     if ((char)local_410 == '\0') goto LAB_00119bbc;
 LAB_00119dc0:
@@ -15359,9 +15006,9 @@ LAB_00119dc0:
 joined_r0x0011a0e8:
     if (iVar10 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x374,
+                ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x374,
                  "Input assert: failed to read registers/ram");
-      iVar9 = iVar10;
+      iVar7 = iVar10;
     }
   }
 LAB_00119e08:
@@ -15406,85 +15053,81 @@ LAB_00119e08:
   uStack_88 = 0;
   local_90 = 0;
   local_4d4[0] = 0x20;
-  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x40,0,0,&local_90,local_4d4);
+  iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x40,(void *)0x0,0,&local_90,local_4d4);
   if (iVar10 == 0) {
     uStack_98 = 0;
     local_a0 = 0;
     uStack_a8 = 0;
     local_b0 = 0;
     local_4d4[0] = 0x20;
-    iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x3f,0,0,&local_b0,local_4d4);
+    iVar10 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x3f,(void *)0x0,0,&local_b0,local_4d4
+                        );
     if (iVar10 != 0) goto LAB_00119e7c;
     snprintf((char *)&local_3f0,0x100,"app=%s, spl=%s",&local_b0,&local_90);
     snprintf(local_4b0,0x20,"%s",&local_b0);
     snprintf((char *)&local_4d0,0x20,"%s",&local_90);
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x4b,
-               "Input assert build version: %s",&local_3f0);
-    uVar14 = is_crashreport_valid(DAT_001486e8);
-    if (((uVar14 & 1) != 0) &&
-       (cVar7 = crash_report_include_meta_info_attribute(DAT_001486e8,0,&local_3f0), cVar7 != '\0'))
-    {
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x4b,
+               "Input assert build version: %s");
+    pcVar13 = is_crashreport_valid(DAT_001486e8);
+    if ((((ulong)pcVar13 & 1) != 0) &&
+       (uVar14 = crash_report_include_meta_info_attribute(DAT_001486e8,0,(char *)&local_3f0),
+       (uVar14 & 0xff) != 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x54,
-                 "Unable to include assert version in input device crashreport. (status=%d)",cVar7);
+                ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x54,
+                 "Unable to include assert version in input device crashreport. (status=%d)");
     }
   }
   else {
 LAB_00119e7c:
-    iVar9 = iVar10;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x37e,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x37e,
                "Input assert: failed to read input assert SPL/app build versions");
+    iVar7 = iVar10;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"pulsar_manager_input_errors.c",0x399,
+            ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_input_errors.c",0x399,
              "Input assert is set. Assert information: \nstack_top_address: 0x%08x\ntimestamp: %i\nlocation: [%s/%s] %s:%s\nmessage: %s\nbuild flavor: %s\napp id: %s\nthread: %s\nmask: 0x%08x\napp version: %s\nspl version: %s\n"
-             ,*(undefined4 *)(param_2 + 0x40f),CONCAT44(uVar18,*(undefined4 *)(param_2 + 0x417)),
-             param_2 + 0x481,param_2 + 0x489,&local_430,&local_4e0,&local_450,&local_460,&local_470,
-             &local_488,local_4e8,local_4b0,&local_4d0);
+            );
   syncboss_telemetry_send_input_assert_info
             (param_2 + 0x481,param_2 + 0x489,&local_430,&local_4e0,&local_450,local_4b0,&local_4d0,
              *(undefined2 *)(param_2 + 0x41b));
-  iVar10 = pulsar_write(param_1,*(undefined8 *)(param_2 + 8),0x34,0,0,0x960);
+  iVar10 = pulsar_write(param_1,*(undefined8 *)(param_2 + 8),0x34,(void *)0x0,0,0x960);
   if (iVar10 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"pulsar_manager_input_errors.c",0x3a9,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"pulsar_manager_input_errors.c",0x3a9,
                "Input assert: failed to clear input assert");
-    iVar9 = iVar10;
+    iVar7 = iVar10;
   }
-  uVar14 = is_crashreport_valid(DAT_001486e8);
-  if ((cVar6 == '\0') && ((uVar14 & 1) != 0)) {
+  pcVar13 = is_crashreport_valid(DAT_001486e8);
+  if (((uVar8 & 0xff) == 0) && (((ulong)pcVar13 & 1) != 0)) {
     crash_report_send(DAT_001486e8);
   }
   crash_report_destroy(&DAT_001486e8);
-  DAT_001486e8 = 0;
+  DAT_001486e8 = (char *)0x0;
   crash_report_deinit();
 LAB_00119fdc:
-  if (*(long *)(lVar5 + 0x28) != local_68) {
+  if (*(long *)(lVar6 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return iVar9;
+  return iVar7;
 }
 
 
 // ==== 0011a118  get_and_output_registers  size=780
 
-
-uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
+int get_and_output_registers(long *param_1,long param_2,ulong param_3)
 
 {
   long lVar1;
   long lVar2;
   long lVar3;
-  char cVar4;
-  byte bVar5;
-  uint uVar6;
+  uint uVar4;
+  int iVar5;
+  ulong uVar6;
   uint uVar7;
-  undefined8 uVar8;
-  undefined8 uVar9;
-  char *pcVar10;
+  char *pcVar8;
   undefined8 local_1b0;
   undefined8 uStack_1a8;
   undefined8 uStack_1a0;
@@ -15493,9 +15136,9 @@ uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
   undefined8 uStack_188;
   undefined8 local_180;
   undefined8 uStack_178;
-  undefined8 uStack_170;
+  ulong uStack_170;
   undefined8 uStack_168;
-  undefined1 local_154 [4];
+  byte local_154 [4];
   undefined8 local_150;
   undefined8 uStack_148;
   undefined8 uStack_140;
@@ -15533,32 +15176,32 @@ uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
   
   lVar3 = tpidr_el0;
   local_48 = *(long *)(lVar3 + 0x28);
-  uVar6 = pulsar_type_to_syncboss_type(*(undefined4 *)(param_2 + 0x10));
-  uVar7 = 0;
-  if ((7 < uVar6) || ((1 << (ulong)(uVar6 & 0x1f) & 0xd4U) == 0)) goto LAB_0011a234;
+  uVar4 = pulsar_type_to_syncboss_type((ulong)*(uint *)(param_2 + 0x10));
+  iVar5 = 0;
+  if ((7 < uVar4) || ((1 << (ulong)(uVar4 & 0x1f) & 0xd4U) == 0)) goto LAB_0011a234;
   uStack_178 = 0;
   local_180 = 0;
   uStack_168 = 0;
   uStack_170 = 0;
   local_154[0] = 0x20;
-  uVar7 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x36,0,0,&local_180,local_154);
-  if (uVar7 == 0) {
+  iVar5 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x36,(void *)0x0,0,&local_180,local_154);
+  if (iVar5 == 0) {
     local_190 = 0;
     uStack_188 = 0;
     local_154[0] = 0x10;
-    uVar7 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x44,0,0,&local_190,local_154);
-    if (uVar7 != 0) {
-      pcVar10 = "Failed to read assert_espr_registers with status: %i";
-      uVar9 = 0xf7;
+    iVar5 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x44,(void *)0x0,0,&local_190,local_154
+                       );
+    if (iVar5 != 0) {
+      pcVar8 = "Failed to read assert_espr_registers with status: %i";
+      uVar7 = 0xf7;
       goto LAB_0011a228;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"pulsar_manager_input_errors.c",0x106,
+              ("SyncBossHAL",(undefined *)0x0,1,3,"pulsar_manager_input_errors.c",0x106,
                "Input registers: SP:  %08X, LR:  %08X, PC:  %08X\n                 PSR: %08X, MSP: %08X, PSP: %08X, XPSR: %08X"
-               ,uStack_170._4_4_,(undefined4)uStack_168,uStack_168._4_4_,(undefined4)local_190,
-               local_190._4_4_,(undefined4)uStack_188,uStack_188._4_4_);
+              );
     if ((param_3 & 1) != 0) {
-      uVar7 = 0;
+      iVar5 = 0;
       goto LAB_0011a234;
     }
     uStack_1a8 = 0;
@@ -15566,10 +15209,11 @@ uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
     uStack_198 = 0;
     uStack_1a0 = 0;
     local_154[0] = 0x20;
-    uVar7 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x35,0,0,&local_1b0,local_154);
-    if (uVar7 != 0) {
-      pcVar10 = "Failed to read assert_low_registers with status: %i";
-      uVar9 = 0x11a;
+    iVar5 = pulsar_read(param_1,*(undefined8 *)(param_2 + 8),0x35,(void *)0x0,0,&local_1b0,local_154
+                       );
+    if (iVar5 != 0) {
+      pcVar8 = "Failed to read assert_low_registers with status: %i";
+      uVar7 = 0x11a;
       goto LAB_0011a228;
     }
     uStack_68 = 0;
@@ -15604,13 +15248,13 @@ uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
     uStack_120 = uStack_170;
     uStack_108 = uStack_188;
     local_110 = local_190;
-    cVar4 = crash_report_include_registers(DAT_001486e8,0x14,&local_150);
-    if (cVar4 != '\0') {
+    uVar4 = crash_report_include_registers(DAT_001486e8,0x14,(long)&local_150);
+    if ((uVar4 & 0xff) != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"pulsar_manager_input_errors.c",0xbe,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"pulsar_manager_input_errors.c",0xbe,
                  "Failed to include registers- aborting crash report.");
       crash_report_destroy(&DAT_001486e8);
-      DAT_001486e8 = 0;
+      DAT_001486e8 = (char *)0x0;
     }
     lVar2 = (ulong)*(uint *)(param_2 + 0x40f) - (uStack_170 >> 0x20);
     lVar1 = -lVar2;
@@ -15618,24 +15262,23 @@ uint get_and_output_registers(undefined8 param_1,long param_2,ulong param_3)
       lVar1 = lVar2;
     }
     snprintf(acStack_50,8,"%zu",lVar1);
-    bVar5 = crash_report_include_meta_info_attribute(DAT_001486e8,8,acStack_50);
-    if (bVar5 == 0) goto LAB_0011a234;
-    uVar6 = (uint)bVar5;
-    pcVar10 = "Unable to include used stack size in input device crashreport. (status=%d)";
-    uVar8 = 3;
-    uVar9 = 0xd0;
+    uVar6 = crash_report_include_meta_info_attribute(DAT_001486e8,8,acStack_50);
+    if ((uVar6 & 0xff) == 0) goto LAB_0011a234;
+    pcVar8 = "Unable to include used stack size in input device crashreport. (status=%d)";
+    uVar4 = 3;
+    uVar7 = 0xd0;
   }
   else {
-    pcVar10 = "Failed to read assert_additional_registers with status: %i";
-    uVar9 = 0xe7;
+    pcVar8 = "Failed to read assert_additional_registers with status: %i";
+    uVar7 = 0xe7;
 LAB_0011a228:
-    uVar8 = 4;
-    uVar6 = uVar7;
+    uVar4 = 4;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,uVar8,"pulsar_manager_input_errors.c",uVar9,pcVar10,uVar6);
+  syncboss_log_fmt_str
+            ("SyncBossHAL",(undefined *)0x0,1,uVar4,"pulsar_manager_input_errors.c",uVar7,pcVar8);
 LAB_0011a234:
   if (*(long *)(lVar3 + 0x28) == local_48) {
-    return uVar7;
+    return iVar5;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -15643,7 +15286,6 @@ LAB_0011a234:
 
 
 // ==== 0011a424  print_active_frequencies  size=376
-
 
 void print_active_frequencies(long param_1,int param_2)
 
@@ -15866,7 +15508,6 @@ void print_active_frequencies(long param_1,int param_2)
 
 // ==== 0011a59c  print_wireless_stats  size=292
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 int print_wireless_stats(undefined8 *param_1)
@@ -15906,7 +15547,6 @@ int print_wireless_stats(undefined8 *param_1)
 
 // ==== 0011a6c0  dbg_print_bin  size=132
 
-
 int dbg_print_bin(undefined8 param_1,long param_2,uint param_3)
 
 {
@@ -15933,7 +15573,6 @@ LAB_0011a730:
 
 
 // ==== 0011a744  print_decoded_lcon_input  size=200
-
 
 int print_decoded_lcon_input(long param_1)
 
@@ -15964,7 +15603,6 @@ int print_decoded_lcon_input(long param_1)
 
 // ==== 0011a80c  print_decoded_precision_touch_input  size=56
 
-
 int print_decoded_precision_touch_input(long param_1)
 
 {
@@ -15981,7 +15619,6 @@ int print_decoded_precision_touch_input(long param_1)
 
 // ==== 0011a844  print_decoded_stylus_input  size=16
 
-
 int print_decoded_stylus_input(long param_1)
 
 {
@@ -15993,7 +15630,6 @@ int print_decoded_stylus_input(long param_1)
 
 
 // ==== 0011a854  print_decoded_idxcurl_input  size=120
-
 
 int print_decoded_idxcurl_input(long param_1)
 
@@ -16015,7 +15651,6 @@ int print_decoded_idxcurl_input(long param_1)
 
 // ==== 0011a8cc  print_decoded_collision_event  size=20
 
-
 int print_decoded_collision_event(long param_1)
 
 {
@@ -16029,20 +15664,18 @@ int print_decoded_collision_event(long param_1)
 
 // ==== 0011a8e0  sum_imu_accel  size=28
 
-
 undefined1  [16] sum_imu_accel(double param_1,double param_2,double param_3)
 
 {
   undefined1 auVar1 [16];
   
-  auVar1._0_8_ = SQRT(param_1 * param_1 + param_2 * param_2 + param_3 * param_3);
   auVar1._8_8_ = 0;
+  auVar1._0_8_ = SQRT(param_1 * param_1 + param_2 * param_2 + param_3 * param_3);
   return auVar1;
 }
 
 
 // ==== 0011a8fc  print_raw_pulsar_data  size=112
-
 
 int print_raw_pulsar_data(long param_1)
 
@@ -16066,7 +15699,6 @@ int print_raw_pulsar_data(long param_1)
 
 // ==== 0011a96c  print_wireless_device_stats  size=28
 
-
 int print_wireless_device_stats(long param_1)
 
 {
@@ -16082,7 +15714,6 @@ int print_wireless_device_stats(long param_1)
 
 
 // ==== 0011a988  print_decoded_controller_imu  size=216
-
 
 int print_decoded_controller_imu(long param_1)
 
@@ -16107,7 +15738,6 @@ int print_decoded_controller_imu(long param_1)
 
 
 // ==== 0011aa60  print_decoded_raven_input  size=284
-
 
 ulong print_decoded_raven_input(ulong param_1)
 
@@ -16177,7 +15807,6 @@ ulong print_decoded_raven_input(ulong param_1)
 
 // ==== 0011ab7c  hw_type_to_str  size=84
 
-
 undefined * hw_type_to_str(uint param_1)
 
 {
@@ -16194,7 +15823,6 @@ undefined * hw_type_to_str(uint param_1)
 
 // ==== 0011abd0  hw_subtype_to_str  size=68
 
-
 undefined * hw_subtype_to_str(uint param_1)
 
 {
@@ -16207,7 +15835,6 @@ undefined * hw_subtype_to_str(uint param_1)
 
 
 // ==== 0011ac14  print_advertising_info  size=360
-
 
 int print_advertising_info(undefined8 *param_1,uint *param_2)
 
@@ -16265,7 +15892,6 @@ int print_advertising_info(undefined8 *param_1,uint *param_2)
 
 
 // ==== 0011ad7c  print_paired_input_info  size=412
-
 
 int print_paired_input_info(undefined8 *param_1,uint *param_2)
 
@@ -16334,7 +15960,6 @@ int print_paired_input_info(undefined8 *param_1,uint *param_2)
 
 // ==== 0011af18  sidechannel_client_init  size=156
 
-
 int * sidechannel_client_init(int *param_1,int param_2,int param_3,undefined8 param_4)
 
 {
@@ -16363,7 +15988,6 @@ int * sidechannel_client_init(int *param_1,int param_2,int param_3,undefined8 pa
 
 // ==== 0011afb4  sidechannel_client_deinit  size=16
 
-
 void sidechannel_client_deinit(void *param_1)
 
 {
@@ -16373,7 +15997,6 @@ void sidechannel_client_deinit(void *param_1)
 
 
 // ==== 0011afc4  sidechannel_client_process_chunk  size=560
-
 
 undefined8 sidechannel_client_process_chunk(int *param_1,byte *param_2)
 
@@ -16500,7 +16123,6 @@ LAB_0011b164:
 
 // ==== 0011b1f4  sidechannel_client_get_message  size=56
 
-
 undefined8
 sidechannel_client_get_message(long param_1,undefined1 *param_2,long *param_3,undefined1 *param_4)
 
@@ -16517,7 +16139,6 @@ sidechannel_client_get_message(long param_1,undefined1 *param_2,long *param_3,un
 
 // ==== 0011b22c  sidechannel_client_get_chunk_size  size=8
 
-
 undefined4 sidechannel_client_get_chunk_size(undefined4 *param_1)
 
 {
@@ -16526,7 +16147,6 @@ undefined4 sidechannel_client_get_chunk_size(undefined4 *param_1)
 
 
 // ==== 0011b234  is_crashreport_valid  size=20
-
 
 char * is_crashreport_valid(char *param_1)
 
@@ -16540,23 +16160,20 @@ char * is_crashreport_valid(char *param_1)
 
 // ==== 0011b248  crash_report_init  size=348
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined4 crash_report_init(void)
 
 {
   int iVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
+  undefined4 uVar2;
   
   DAT_00148b80 = dlopen("libovr_crashreporter_remote.so",0x102);
   if (DAT_00148b80 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"crash_report.c",0x38,
+              ("SyncBossHAL",(undefined *)0x0,1,3,"crash_report.c",0x38,
                "Crashreporter failed to load library libovr_crashreporter_remote.so");
-    uVar3 = 0x15;
+    uVar2 = 0x15;
   }
   else {
     register0x00004000 = dlsym(DAT_00148b80,"ReportRemoteCrash");
@@ -16565,40 +16182,37 @@ undefined4 crash_report_init(void)
       return 0;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"crash_report.c",0x42,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x42,
                "Crashreporter failed to load function ReportRemoteCrash");
-    uVar3 = 0x16;
+    uVar2 = 0x16;
   }
-  uVar2 = dlerror();
-  uVar4 = uVar3;
+  dlerror();
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"crash_report.c",0x50,
-             "Crashreporter init failed. (reason=%s)(status=%d)",uVar2,uVar3);
+            ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x50,
+             "Crashreporter init failed. (reason=%s)(status=%d)");
   if ((DAT_00148b80 != 0) && (iVar1 = dlclose(), iVar1 != 0)) {
-    uVar2 = dlerror();
+    dlerror();
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"crash_report.c",0x16c,
-               "Failed to unlink crashreporter library (reason:%s)",uVar2,uVar4);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x16c,
+               "Failed to unlink crashreporter library (reason:%s)");
   }
   memset(&DAT_00148b80,0,0x11400);
-  return uVar3;
+  return uVar2;
 }
 
 
 // ==== 0011b3a4  crash_report_deinit  size=104
 
-
 void crash_report_deinit(void)
 
 {
   int iVar1;
-  undefined8 uVar2;
   
   if ((DAT_00148b80 != 0) && (iVar1 = dlclose(), iVar1 != 0)) {
-    uVar2 = dlerror();
+    dlerror();
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"crash_report.c",0x16c,
-               "Failed to unlink crashreporter library (reason:%s)",uVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x16c,
+               "Failed to unlink crashreporter library (reason:%s)");
   }
   memset(&DAT_00148b80,0,0x11400);
   return;
@@ -16606,7 +16220,6 @@ void crash_report_deinit(void)
 
 
 // ==== 0011b40c  crash_report_create  size=732
-
 
 undefined4
 crash_report_create(undefined8 *param_1,long param_2,long param_3,long param_4,uint param_5,
@@ -16699,15 +16312,14 @@ crash_report_create(undefined8 *param_1,long param_2,long param_3,long param_4,u
   }
 LAB_0011b62c:
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"crash_report.c",0xbb,"Crashreport create failed. (status=%d)",
-             uVar4);
+            ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0xbb,
+             "Crashreport create failed. (status=%d)");
   memset(param_1,0,0x113eb);
   return uVar4;
 }
 
 
 // ==== 0011b6e8  crash_report_include_registers  size=312
-
 
 undefined4 crash_report_include_registers(char *param_1,uint param_2,long param_3)
 
@@ -16789,7 +16401,6 @@ LAB_0011b758:
 
 // ==== 0011b820  crash_report_include_mem_region_desc  size=116
 
-
 undefined8 crash_report_include_mem_region_desc(char *param_1,undefined4 param_2,undefined4 param_3)
 
 {
@@ -16814,7 +16425,6 @@ undefined8 crash_report_include_mem_region_desc(char *param_1,undefined4 param_2
 
 
 // ==== 0011b894  crash_report_include_ram  size=168
-
 
 undefined8 crash_report_include_ram(char *param_1,uint param_2,void *param_3)
 
@@ -16851,7 +16461,6 @@ undefined8 crash_report_include_ram(char *param_1,uint param_2,void *param_3)
 
 // ==== 0011b93c  crash_report_include_logs  size=308
 
-
 undefined8 crash_report_include_logs(char *param_1,char *param_2)
 
 {
@@ -16878,8 +16487,8 @@ undefined8 crash_report_include_logs(char *param_1,char *param_2)
       *puVar1 = *puVar1 + (int)__maxlen;
       if (uVar4 < sVar3) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,3,"crash_report.c",0x10b,
-                   "Crashreport logs truncated by %zu bytes",sVar3 - __maxlen);
+                  ("SyncBossHAL",(undefined *)0x0,1,3,"crash_report.c",0x10b,
+                   "Crashreport logs truncated by %zu bytes");
       }
       return 0;
     }
@@ -16896,7 +16505,6 @@ undefined8 crash_report_include_logs(char *param_1,char *param_2)
 
 
 // ==== 0011ba70  crash_report_include_meta_info_attribute  size=492
-
 
 undefined8 crash_report_include_meta_info_attribute(char *param_1,uint param_2,char *param_3)
 
@@ -16944,25 +16552,23 @@ undefined8 crash_report_include_meta_info_attribute(char *param_1,uint param_2,c
       } while (uVar3 < uVar5);
       if (0xb < uVar1) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"crash_report.c",0x13a,
-                   "Unable to include attribute with type %d",param_2);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x13a,
+                   "Unable to include attribute with type %d");
         return 0x1d;
       }
     }
     *(uint *)(param_1 + uVar5 * 0x84 + 0x10dbb) = param_2;
     sVar2 = strlen(param_3);
-    uVar3 = sVar2 + 1;
     *(uint *)(param_1 + 0x10db7) = uVar1 + 1;
     __maxlen = 0x80;
-    if (uVar3 < 0x81) {
+    if (sVar2 + 1 < 0x81) {
       __maxlen = sVar2 + 1;
     }
     snprintf(param_1 + uVar5 * 0x84 + 0x10dbf,__maxlen,"%s",param_3);
-    if (0x80 < uVar3) {
+    if (0x80 < sVar2 + 1) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"crash_report.c",0x134,
-                 "Crashreport attribute data for attribute with type %d truncated by %zu bytes",
-                 param_2,uVar3 - __maxlen);
+                ("SyncBossHAL",(undefined *)0x0,1,3,"crash_report.c",0x134,
+                 "Crashreport attribute data for attribute with type %d truncated by %zu bytes");
     }
     return 0;
   }
@@ -16975,7 +16581,6 @@ undefined8 crash_report_include_meta_info_attribute(char *param_1,uint param_2,c
 
 
 // ==== 0011bc5c  crash_report_send  size=336
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -17006,7 +16611,7 @@ undefined4 crash_report_send(char *param_1)
         (*(int *)(param_1 + 3) != *(int *)(param_1 + 0x8ab))) ||
        (*(int *)(param_1 + 7) != *(int *)(param_1 + 0x9af))) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"crash_report.c",0x14f,
+                ("SyncBossHAL",(undefined *)0x0,1,3,"crash_report.c",0x14f,
                  "Crashreport buffer index inconsistent with buffer length- may be corrupt!");
     }
     uVar1 = (*ram0x00159f78)(param_1 + 0xb);
@@ -17017,14 +16622,13 @@ undefined4 crash_report_send(char *param_1)
     uVar2 = 0x21;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"crash_report.c",0x15d,"Crashreport send failed. (status=%d)",uVar2
-            );
+            ("SyncBossHAL",(undefined *)0x0,1,4,"crash_report.c",0x15d,
+             "Crashreport send failed. (status=%d)");
   return uVar2;
 }
 
 
 // ==== 0011bdac  crash_report_destroy  size=28
-
 
 void crash_report_destroy(undefined8 *param_1)
 
@@ -17040,7 +16644,6 @@ void crash_report_destroy(undefined8 *param_1)
 
 
 // ==== 0011bdc8  osal_event_create  size=92
-
 
 pthread_cond_t * osal_event_create(void)
 
@@ -17062,7 +16665,6 @@ pthread_cond_t * osal_event_create(void)
 
 // ==== 0011be24  osal_event_destroy  size=40
 
-
 void osal_event_destroy(pthread_cond_t *param_1)
 
 {
@@ -17078,7 +16680,6 @@ void osal_event_destroy(pthread_cond_t *param_1)
 
 // ==== 0011be4c  osal_event_signal  size=60
 
-
 int osal_event_signal(pthread_cond_t *param_1)
 
 {
@@ -17093,7 +16694,6 @@ int osal_event_signal(pthread_cond_t *param_1)
 
 
 // ==== 0011be88  osal_event_wait  size=104
-
 
 int osal_event_wait(pthread_cond_t *param_1)
 
@@ -17120,24 +16720,23 @@ LAB_0011bed0:
 
 // ==== 0011bef0  osal_event_wait_for  size=112
 
-
-int osal_event_wait_for(long param_1,undefined8 param_2)
+int osal_event_wait_for(pthread_cond_t *param_1,long param_2)
 
 {
   pthread_mutex_t *__mutex;
   int iVar1;
   int iVar2;
   
-  __mutex = (pthread_mutex_t *)(param_1 + 0x38);
+  __mutex = (pthread_mutex_t *)((long)param_1 + 0x38);
   pthread_mutex_lock(__mutex);
-  iVar2 = *(int *)(param_1 + 0x60);
+  iVar2 = param_1[2].__data.__lock;
   if (iVar2 < 1) {
     iVar1 = osal_posix_cond_var_wait_relative_timeout(param_1,__mutex,param_2);
     if (iVar1 != 0) goto LAB_0011bf40;
-    iVar2 = *(int *)(param_1 + 0x60);
+    iVar2 = param_1[2].__data.__lock;
   }
   iVar1 = 0;
-  *(int *)(param_1 + 0x60) = iVar2 + -1;
+  param_1[2].__data.__lock = iVar2 + -1;
 LAB_0011bf40:
   pthread_mutex_unlock(__mutex);
   return iVar1;
@@ -17146,33 +16745,33 @@ LAB_0011bf40:
 
 // ==== 0011bf60  syncboss_imu_enable  size=216
 
-
-uint syncboss_imu_enable(long param_1)
+uint syncboss_imu_enable(long *param_1)
 
 {
   uint uVar1;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   uint local_14;
   
   local_14 = 0;
   local_18[0] = 4;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x6e,0,0,0x7d,&local_14,local_18);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_send_cmd_and_wait_for_response
+                    (param_1,0x6e,(void *)0x0,0,0x7d,&local_14,local_18);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (uVar1 == 0) {
     if (local_14 == 0) {
       local_14 = 0;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_imu.c",0x1f,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_imu.c",0x1f,
                  "Firmware failed to enable IMU with status %i");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_imu.c",0x1d,"Failed to enable IMU with status %i",uVar1
-              );
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_imu.c",0x1d,
+               "Failed to enable IMU with status %i");
     local_14 = uVar1;
   }
   return local_14;
@@ -17180,7 +16779,6 @@ uint syncboss_imu_enable(long param_1)
 
 
 // ==== 0011c038  syncboss_imu_disable  size=136
-
 
 int syncboss_imu_disable(undefined8 *param_1)
 
@@ -17192,12 +16790,12 @@ int syncboss_imu_disable(undefined8 *param_1)
   local_12 = 0;
   local_14 = 0x6f;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_imu.c",0x28,
-               "Failed to send command %i to nRF: error %i",0x6f,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_imu.c",0x28,
+               "Failed to send command %i to nRF: error %i");
   }
   return iVar1;
 }
@@ -17205,17 +16803,18 @@ int syncboss_imu_disable(undefined8 *param_1)
 
 // ==== 0011c0c0  process_imu_data  size=340
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void process_imu_data(long param_1,long *param_2)
+ulong process_imu_data(long param_1,ulong *param_2)
 
 {
-  long local_70;
+  uint uVar1;
+  ulong uVar2;
+  ulong local_70;
   undefined4 local_68;
   int iStack_64;
   undefined8 local_60;
-  long lStack_58;
+  ulong uStack_58;
   undefined4 local_50;
   float fStack_4c;
   float fStack_48;
@@ -17224,43 +16823,45 @@ void process_imu_data(long param_1,long *param_2)
   ulong local_38;
   
   local_60 = 0;
-  lStack_58 = *param_2;
+  uStack_58 = *param_2;
   local_50 = (undefined4)param_2[4];
   fStack_4c = (float)param_2[1] * 9.80665;
-  fStack_48 = (float)((ulong)param_2[1] >> 0x20) * 9.80665;
+  fStack_48 = (float)(param_2[1] >> 0x20) * 9.80665;
   local_40 = CONCAT44((float)((ulong)*(undefined8 *)((long)param_2 + 0x14) >> 0x20) * 0.017453292,
                       (float)*(undefined8 *)((long)param_2 + 0x14) * 0.017453292);
   fStack_44 = *(float *)(param_2 + 2) * DAT_0012cc7c;
   local_38 = (ulong)(uint)(float)((double)*(float *)((long)param_2 + 0x1c) * _DAT_0012cc80);
-  if (lStack_58 == DAT_00159f80) {
-    syncboss_log_fmt_str("SyncBossHAL",0,1,3,"syncboss_imu.c",0x71,"Repeated IMU timestamp: %lu");
+  if (uStack_58 == DAT_00159f80) {
+    uVar2 = syncboss_log_fmt_str
+                      ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_imu.c",0x71,
+                       "Repeated IMU timestamp: %lu");
   }
   else {
-    DAT_00159f80 = lStack_58;
-    *(long *)(param_1 + 0x46c0) = lStack_58;
+    DAT_00159f80 = uStack_58;
+    *(ulong *)(param_1 + 0x46c0) = uStack_58;
     add_stream_data_to_history(param_1,0,&local_60,0x30);
-    iStack_64 = double_tap_update(0,*param_2,&fStack_4c,&local_40);
+    uVar2 = double_tap_update(0,*param_2,(undefined8 *)&fStack_4c,(float *)&local_40);
+    iStack_64 = (int)uVar2;
     if (iStack_64 != 0) {
       local_70 = *param_2;
       local_68 = 0;
-      add_stream_data_to_history(param_1,0xc,&local_70,0x10);
+      uVar1 = add_stream_data_to_history(param_1,0xc,&local_70,0x10);
+      uVar2 = (ulong)uVar1;
     }
   }
-  return;
+  return uVar2;
 }
 
 
 // ==== 0011c214  syncboss_mag_enable  size=332
 
-
-uint syncboss_mag_enable(long param_1)
+uint syncboss_mag_enable(long *param_1)
 
 {
-  char *pcVar1;
-  uint uVar2;
+  uint uVar1;
   uint local_28 [2];
   char local_18 [4];
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   local_18[0] = '\0';
   local_28[0] = 0;
@@ -17269,41 +16870,36 @@ uint syncboss_mag_enable(long param_1)
     local_18[0] = '\x01';
   }
   else {
-    pcVar1 = "disabled";
-    if (DAT_00159f8c != '\0') {
-      pcVar1 = "enabled";
-    }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_mag.c",0x16,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_mag.c",0x16,
                "Overriding mag temperature comp enable heuristic since m_mag_override_temp_comp_enable is set.  Temperature comp: %s"
-               ,pcVar1);
+              );
     local_18[0] = DAT_00159f8c;
   }
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar2 = syncboss_send_cmd_and_wait_for_response(param_1,0x74,local_18,1,0x7d,local_28,local_14);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  if (uVar2 == 0) {
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0x74,local_18,1,0x7d,local_28,local_14);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  if (uVar1 == 0) {
     if (local_28[0] == 0) {
       local_28[0] = 0;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_mag.c",0x2a,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_mag.c",0x2a,
                  "Firmware failed to enable mag with status %i");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_mag.c",0x28,"Failed to enable mag with status %i",uVar2
-              );
-    local_28[0] = uVar2;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_mag.c",0x28,
+               "Failed to enable mag with status %i");
+    local_28[0] = uVar1;
   }
   return local_28[0];
 }
 
 
 // ==== 0011c360  syncboss_mag_disable  size=136
-
 
 int syncboss_mag_disable(undefined8 *param_1)
 
@@ -17315,19 +16911,18 @@ int syncboss_mag_disable(undefined8 *param_1)
   local_12 = 0;
   local_14 = 0x75;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_mag.c",0x33,
-               "Failed to send command %i to nRF: error %i",0x75,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_mag.c",0x33,
+               "Failed to send command %i to nRF: error %i");
   }
   return iVar1;
 }
 
 
 // ==== 0011c3e8  syncboss_mag_set_data_rate  size=8
-
 
 undefined8 syncboss_mag_set_data_rate(void)
 
@@ -17338,10 +16933,10 @@ undefined8 syncboss_mag_set_data_rate(void)
 
 // ==== 0011c3f0  process_mag_data  size=72
 
-
-void process_mag_data(undefined8 param_1,undefined8 *param_2)
+int process_mag_data(long param_1,undefined8 *param_2)
 
 {
+  int iVar1;
   undefined8 local_28;
   undefined8 local_20;
   ulong local_18;
@@ -17349,13 +16944,12 @@ void process_mag_data(undefined8 param_1,undefined8 *param_2)
   local_28 = *param_2;
   local_20 = param_2[1];
   local_18 = (ulong)*(uint6 *)(param_2 + 2);
-  add_stream_data_to_history(param_1,6,&local_28,0x18);
-  return;
+  iVar1 = add_stream_data_to_history(param_1,6,&local_28,0x18);
+  return iVar1;
 }
 
 
 // ==== 0011c438  syncboss_disp_enable  size=136
-
 
 int syncboss_disp_enable(undefined8 *param_1)
 
@@ -17367,19 +16961,18 @@ int syncboss_disp_enable(undefined8 *param_1)
   local_12 = 0;
   local_14 = 0x72;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_disp.c",8,
-               "Failed to send command %i to nRF: error %i",0x72,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_disp.c",8,
+               "Failed to send command %i to nRF: error %i");
   }
   return iVar1;
 }
 
 
 // ==== 0011c4c0  syncboss_disp_disable  size=136
-
 
 int syncboss_disp_disable(undefined8 *param_1)
 
@@ -17391,12 +16984,12 @@ int syncboss_disp_disable(undefined8 *param_1)
   local_12 = 0;
   local_14 = 0x73;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_disp.c",0xd,
-               "Failed to send command %i to nRF: error %i",0x73,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_disp.c",0xd,
+               "Failed to send command %i to nRF: error %i");
   }
   return iVar1;
 }
@@ -17404,54 +16997,53 @@ int syncboss_disp_disable(undefined8 *param_1)
 
 // ==== 0011c548  process_display_frame  size=56
 
-
-void process_display_frame(undefined8 param_1,undefined8 *param_2)
+int process_display_frame(long param_1,undefined8 *param_2)
 
 {
+  int iVar1;
   undefined8 local_20;
   ulong local_18;
   
   local_20 = *param_2;
   local_18 = (ulong)*(uint *)(param_2 + 1);
-  add_stream_data_to_history(param_1,2,&local_20,0x10);
-  return;
+  iVar1 = add_stream_data_to_history(param_1,2,&local_20,0x10);
+  return iVar1;
 }
 
 
 // ==== 0011c580  process_camera_shutter  size=56
 
-
-void process_camera_shutter(undefined8 param_1,undefined8 *param_2)
+int process_camera_shutter(long param_1,undefined8 *param_2)
 
 {
+  int iVar1;
   undefined8 local_20;
   ulong local_18;
   
   local_20 = *param_2;
   local_18 = (ulong)*(uint *)(param_2 + 1);
-  add_stream_data_to_history(param_1,1,&local_20,0x10);
-  return;
+  iVar1 = add_stream_data_to_history(param_1,1,&local_20,0x10);
+  return iVar1;
 }
 
 
 // ==== 0011c5b8  populate_telem_event_for_syncboss_fw_error_log_firmware  size=132
 
-
 undefined4
 populate_telem_event_for_syncboss_fw_error_log_firmware
-          (undefined8 param_1,long param_2,byte param_3)
+          (undefined8 param_1,char *param_2,byte param_3)
 
 {
-  long lVar1;
-  undefined8 uVar2;
+  char *pcVar1;
+  char *pcVar2;
   undefined4 uVar3;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  pcVar1 = param_2 + param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_int8_t(param_1,"syncboss_log_level_int",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_char_array(param_1,"syncboss_log_msg",uVar2,lVar1,local_14);
-  telem_unmarshal_char_array(param_1,"syncboss_log_fmt",uVar2,lVar1,local_14);
+  pcVar2 = telem_unmarshal_int8_t(param_1,"syncboss_log_level_int",param_2,pcVar1,local_14);
+  pcVar2 = telem_unmarshal_char_array(param_1,"syncboss_log_msg",pcVar2,pcVar1,local_14);
+  telem_unmarshal_char_array(param_1,"syncboss_log_fmt",pcVar2,pcVar1,local_14);
   uVar3 = 0;
   if (local_14[0] != '\0') {
     uVar3 = 0xffffffea;
@@ -17462,33 +17054,32 @@ populate_telem_event_for_syncboss_fw_error_log_firmware
 
 // ==== 0011c63c  populate_telem_event_for_periodic_syncboss_stats_firmware  size=440
 
-
 undefined4
 populate_telem_event_for_periodic_syncboss_stats_firmware
-          (undefined8 param_1,long param_2,byte param_3)
+          (undefined8 param_1,uint *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
+  uint *puVar2;
   undefined4 uVar3;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_sent",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_dropped",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_time_gaps",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_time_repeated",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"mag_sent",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"mag_dropped",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"disp_sent",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"disp_late",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"cam_sync_sent",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_notifications",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_timeouts",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"hostif_rx_drops",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"hostif_tx_drops",uVar2,lVar1,local_14);
-  telem_unmarshal_uint32_t(param_1,"prox_events_sent",uVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_sent",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_dropped",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_time_gaps",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_time_repeated",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"mag_sent",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"mag_dropped",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"disp_sent",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"disp_late",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"cam_sync_sent",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_notifications",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_timeouts",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"hostif_rx_drops",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"hostif_tx_drops",puVar2,lVar1,local_14);
+  telem_unmarshal_uint32_t(param_1,"prox_events_sent",puVar2,lVar1,local_14);
   uVar3 = 0;
   if (local_14[0] != '\0') {
     uVar3 = 0xffffffea;
@@ -17499,44 +17090,45 @@ populate_telem_event_for_periodic_syncboss_stats_firmware
 
 // ==== 0011c7f4  populate_telem_event_for_wireless_device_firmware  size=216
 
-
 undefined4
-populate_telem_event_for_wireless_device_firmware(undefined8 param_1,long param_2,byte param_3)
+populate_telem_event_for_wireless_device_firmware(undefined8 param_1,uint *param_2,byte param_3)
 
 {
-  long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  char *pcVar1;
+  uint *puVar2;
+  char *pcVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  pcVar1 = (char *)((long)param_2 + (ulong)param_3);
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"wireless_device_type",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int8_t(param_1,"wireless_afh_enabled",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int8_t(param_1,"wireless_blocklist_set",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int8_t(param_1,"wireless_device_rssi",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"wireless_device_packets_rx",uVar2,lVar1,local_14);
-  telem_unmarshal_uint32_t(param_1,"wireless_device_packets_missed",uVar2,lVar1,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_uint32_t(param_1,"wireless_device_type",param_2,(long)pcVar1,local_14);
+  pcVar3 = telem_unmarshal_int8_t(param_1,"wireless_afh_enabled",(char *)puVar2,pcVar1,local_14);
+  pcVar3 = telem_unmarshal_int8_t(param_1,"wireless_blocklist_set",pcVar3,pcVar1,local_14);
+  puVar2 = (uint *)telem_unmarshal_int8_t(param_1,"wireless_device_rssi",pcVar3,pcVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t
+                     (param_1,"wireless_device_packets_rx",puVar2,(long)pcVar1,local_14);
+  telem_unmarshal_uint32_t(param_1,"wireless_device_packets_missed",puVar2,(long)pcVar1,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011c8cc  syncboss_firmware_telemetry_send  size=616
 
-
-void syncboss_firmware_telemetry_send(char *param_1,uint param_2)
+void syncboss_firmware_telemetry_send(char *param_1,char param_2)
 
 {
   char *pcVar1;
   char cVar2;
-  int iVar3;
-  ulong uVar4;
+  bool bVar3;
+  int iVar4;
   long lVar5;
-  undefined8 uVar6;
+  char *pcVar6;
+  uint *puVar7;
   char local_28 [4];
   char local_24 [4];
   
@@ -17545,8 +17137,8 @@ void syncboss_firmware_telemetry_send(char *param_1,uint param_2)
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/telemetry/syncboss_hal_telemetry.template"
               ,0x33,"void syncboss_firmware_telemetry_send(uint8_t *, uint8_t)","telem_buf");
   }
-  uVar4 = is_telemetry_initialized();
-  if ((uVar4 & 1) == 0) {
+  bVar3 = is_telemetry_initialized();
+  if (!bVar3) {
     return;
   }
   lVar5 = telem_create_event();
@@ -17556,37 +17148,38 @@ void syncboss_firmware_telemetry_send(char *param_1,uint param_2)
   cVar2 = *param_1;
   if (cVar2 == '\x03') {
     telem_set_event_type(lVar5,"wireless_device");
-    pcVar1 = param_1 + 1 + (byte)((char)param_2 - 1);
+    pcVar1 = (char *)((long)(param_1 + 1) + (ulong)(byte)(param_2 - 1));
     local_24[0] = '\0';
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"wireless_device_type",param_1 + 1,pcVar1,local_24);
-    uVar6 = telem_unmarshal_int8_t(lVar5,"wireless_afh_enabled",uVar6,pcVar1,local_24);
-    uVar6 = telem_unmarshal_int8_t(lVar5,"wireless_blocklist_set",uVar6,pcVar1,local_24);
-    uVar6 = telem_unmarshal_int8_t(lVar5,"wireless_device_rssi",uVar6,pcVar1,local_24);
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"wireless_device_packets_rx",uVar6,pcVar1,local_24);
-    telem_unmarshal_uint32_t(lVar5,"wireless_device_packets_missed",uVar6,pcVar1,local_24);
+    puVar7 = telem_unmarshal_uint32_t
+                       (lVar5,"wireless_device_type",(uint *)(param_1 + 1),(long)pcVar1,local_24);
+    pcVar6 = telem_unmarshal_int8_t(lVar5,"wireless_afh_enabled",(char *)puVar7,pcVar1,local_24);
+    pcVar6 = telem_unmarshal_int8_t(lVar5,"wireless_blocklist_set",pcVar6,pcVar1,local_24);
+    puVar7 = (uint *)telem_unmarshal_int8_t(lVar5,"wireless_device_rssi",pcVar6,pcVar1,local_24);
+    puVar7 = telem_unmarshal_uint32_t
+                       (lVar5,"wireless_device_packets_rx",puVar7,(long)pcVar1,local_24);
+    telem_unmarshal_uint32_t(lVar5,"wireless_device_packets_missed",puVar7,(long)pcVar1,local_24);
     cVar2 = local_24[0];
   }
   else {
     if (cVar2 == '\x02') {
       telem_set_event_type(lVar5,"periodic_syncboss_stats");
-      iVar3 = populate_telem_event_for_periodic_syncboss_stats_firmware
-                        (lVar5,param_1 + 1,param_2 - 1);
-      if (iVar3 == 0) goto LAB_0011caf4;
+      iVar4 = populate_telem_event_for_periodic_syncboss_stats_firmware
+                        (lVar5,(uint *)(param_1 + 1),param_2 - 1);
+      if (iVar4 == 0) goto LAB_0011caf4;
       goto LAB_0011ca8c;
     }
     if (cVar2 != '\x01') {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_fw_telemetry.c",0x52,
-                 "firmware: No handler for type: %i (buf: 0x%p, size: %i)",cVar2,param_1,
-                 param_2 & 0xff);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_fw_telemetry.c",0x52,
+                 "firmware: No handler for type: %i (buf: 0x%p, size: %i)");
       goto LAB_0011caf4;
     }
     telem_set_event_type(lVar5,"syncboss_fw_error_log");
-    pcVar1 = param_1 + 1 + (byte)((char)param_2 - 1);
+    pcVar1 = param_1 + 1 + (byte)(param_2 - 1);
     local_28[0] = '\0';
-    uVar6 = telem_unmarshal_int8_t(lVar5,"syncboss_log_level_int",param_1 + 1,pcVar1,local_28);
-    uVar6 = telem_unmarshal_char_array(lVar5,"syncboss_log_msg",uVar6,pcVar1,local_28);
-    telem_unmarshal_char_array(lVar5,"syncboss_log_fmt",uVar6,pcVar1,local_28);
+    pcVar6 = telem_unmarshal_int8_t(lVar5,"syncboss_log_level_int",param_1 + 1,pcVar1,local_28);
+    pcVar6 = telem_unmarshal_char_array(lVar5,"syncboss_log_msg",pcVar6,pcVar1,local_28);
+    telem_unmarshal_char_array(lVar5,"syncboss_log_fmt",pcVar6,pcVar1,local_28);
     cVar2 = local_28[0];
   }
   if (cVar2 == '\0') {
@@ -17594,19 +17187,17 @@ LAB_0011caf4:
     telem_send("firmware",lVar5);
     return;
   }
-  iVar3 = -0x16;
 LAB_0011ca8c:
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"syncboss_fw_telemetry.c",0x58,
-             "Failed to send telemetry event for module firmware with error %i",iVar3);
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_fw_telemetry.c",0x58,
+             "Failed to send telemetry event for module firmware with error %i");
   return;
 }
 
 
 // ==== 0011cb34  process_telemetry  size=12
 
-
-void process_telemetry(undefined8 param_1,undefined8 param_2,undefined4 param_3)
+void process_telemetry(undefined8 param_1,char *param_2,char param_3)
 
 {
   syncboss_firmware_telemetry_send(param_2,param_3);
@@ -17616,52 +17207,50 @@ void process_telemetry(undefined8 param_1,undefined8 param_2,undefined4 param_3)
 
 // ==== 0011cb40  LCON_process_notification  size=164
 
-
-void LCON_process_notification(void)
+void LCON_process_notification(long param_1,long param_2,long param_3,uint param_4)
 
 {
-  byte in_w3;
-  
-  if (in_w3 < 0x13) {
+  if ((param_4 & 0xff) < 0x13) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_lcon.c",0xa5,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_lcon.c",0xa5,
                "Controller notification data length too small");
     return;
   }
-  if (0x34 < (byte)(in_w3 - 0x13)) {
+  if (0x34 < (param_4 - 0x13 & 0xff)) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_lcon.c",0xad,
-               "Bad controller notification data size expected: %i, got %i",0x34,in_w3 - 0x13);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_lcon.c",0xad,
+               "Bad controller notification data size expected: %i, got %i");
     return;
   }
-  controller_process_notification();
+  controller_process_notification
+            (param_1,param_2,param_3,(byte *)(param_3 + 0x13),param_3 + 0x17,param_4 - 0x13,
+             (undefined8 *)&DAT_00145a70);
   return;
 }
 
 
 // ==== 0011cbe4  populate_telem_event_for_general_lcon  size=328
 
-
-undefined4 populate_telem_event_for_general_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_general_lcon(undefined8 param_1,uint *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
+  uint *puVar2;
   undefined4 uVar3;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_notifications",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_lp_notifications",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"synctrig_updates",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_samples_read",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"adc_samples",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"captouch_samples",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"captouch_read_failures",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_packet_loss_errors",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"imu_thread_timeout_errors",uVar2,lVar1,local_14);
-  telem_unmarshal_uint32_t(param_1,"timestamp_ms",uVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_notifications",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pulsar_lp_notifications",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"synctrig_updates",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_samples_read",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"adc_samples",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"captouch_samples",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"captouch_read_failures",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_packet_loss_errors",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"imu_thread_timeout_errors",puVar2,lVar1,local_14);
+  telem_unmarshal_uint32_t(param_1,"timestamp_ms",puVar2,lVar1,local_14);
   uVar3 = 0;
   if (local_14[0] != '\0') {
     uVar3 = 0xffffffea;
@@ -17672,58 +17261,59 @@ undefined4 populate_telem_event_for_general_lcon(undefined8 param_1,long param_2
 
 // ==== 0011cd2c  populate_telem_event_for_wireless_lcon  size=220
 
-
-undefined4 populate_telem_event_for_wireless_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_wireless_lcon(undefined8 param_1,uint *param_2,byte param_3)
 
 {
-  long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  char *pcVar1;
+  uint *puVar2;
+  char *pcVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  pcVar1 = (char *)((long)param_2 + (ulong)param_3);
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"beacons_rx",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"beacons_missed",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"beacons_corrupted",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"late_tx_data",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int8_t(param_1,"average_rssi",uVar2,lVar1,local_14);
-  telem_unmarshal_uint16_t_array(param_1,"consecutive_pkt_losses",uVar2,lVar1,0x19,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_uint32_t(param_1,"beacons_rx",param_2,(long)pcVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"beacons_missed",puVar2,(long)pcVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"beacons_corrupted",puVar2,(long)pcVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"late_tx_data",puVar2,(long)pcVar1,local_14);
+  pcVar3 = telem_unmarshal_int8_t(param_1,"average_rssi",(char *)puVar2,pcVar1,local_14);
+  telem_unmarshal_uint16_t_array
+            (param_1,"consecutive_pkt_losses",(long)pcVar3,(long)pcVar1,0x19,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011ce08  populate_telem_event_for_haptics_lcon  size=440
 
-
-undefined4 populate_telem_event_for_haptics_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_haptics_lcon(undefined8 param_1,uint *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
+  uint *puVar2;
   undefined4 uVar3;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"state_updates",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"state_update_appends",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"steps",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"non_zero_steps",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"timestamp_error",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"max_samples_in_past",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"samples_in_past_event_occurred",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"running_total_samples_in_past",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"update_out_of_window_error_past",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pwm_running_sum",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"state_updates_simple",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"non_zero_steps_simple",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"pwm_running_sum_simple",uVar2,lVar1,local_14);
-  telem_unmarshal_uint32_t(param_1,"timestamp_ms",uVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"state_updates",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"state_update_appends",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"steps",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"non_zero_steps",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"timestamp_error",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"max_samples_in_past",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"samples_in_past_event_occurred",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"running_total_samples_in_past",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"update_out_of_window_error_past",puVar2,lVar1,local_14)
+  ;
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pwm_running_sum",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"state_updates_simple",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"non_zero_steps_simple",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"pwm_running_sum_simple",puVar2,lVar1,local_14);
+  telem_unmarshal_uint32_t(param_1,"timestamp_ms",puVar2,lVar1,local_14);
   uVar3 = 0;
   if (local_14[0] != '\0') {
     uVar3 = 0xffffffea;
@@ -17734,158 +17324,163 @@ undefined4 populate_telem_event_for_haptics_lcon(undefined8 param_1,long param_2
 
 // ==== 0011cfc0  populate_telem_event_for_one_time_lcon  size=160
 
-
-undefined4 populate_telem_event_for_one_time_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_one_time_lcon(undefined8 param_1,uint *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  uint *puVar2;
+  undefined4 *puVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"mcu_variant",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"chip_variant",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"board_rev",uVar2,lVar1,local_14);
-  telem_unmarshal_int32_t(param_1,"board_rev_mv",uVar2,lVar1,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_uint32_t(param_1,"mcu_variant",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"chip_variant",puVar2,lVar1,local_14);
+  puVar3 = telem_unmarshal_int32_t(param_1,"board_rev",puVar2,lVar1,local_14);
+  telem_unmarshal_int32_t(param_1,"board_rev_mv",puVar3,lVar1,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011d060  populate_telem_event_for_adc_lcon  size=972
 
-
-undefined4 populate_telem_event_for_adc_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_adc_lcon(undefined8 param_1,undefined2 *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  undefined2 *puVar2;
+  short *psVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_min",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_cal_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_cal_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_cal_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_cal_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_cal_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_cal_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_cal_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_cal_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int16_t(param_1,"grip_trig_offset_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int16_t(param_1,"grip_trig_offset_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int16_t(param_1,"fore_trig_offset_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int16_t(param_1,"fore_trig_offset_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"battery_mv",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_num_updates",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_num_flash_writes",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_db_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_db_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_db_min",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_db_max",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_dynamic_db_percent_inner",uVar2,lVar1,local_14);
-  telem_unmarshal_uint16_t(param_1,"ts_dynamic_db_percent_outer",uVar2,lVar1,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_min",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_cal_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"grip_trig_cal_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_cal_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"fore_trig_cal_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_cal_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_cal_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_cal_min",puVar2,lVar1,local_14);
+  psVar3 = telem_unmarshal_uint16_t(param_1,"ts_y_cal_max",puVar2,lVar1,local_14);
+  psVar3 = telem_unmarshal_int16_t(param_1,"grip_trig_offset_min",psVar3,lVar1,local_14);
+  psVar3 = telem_unmarshal_int16_t(param_1,"grip_trig_offset_max",psVar3,lVar1,local_14);
+  psVar3 = telem_unmarshal_int16_t(param_1,"fore_trig_offset_min",psVar3,lVar1,local_14);
+  psVar3 = telem_unmarshal_int16_t(param_1,"fore_trig_offset_max",psVar3,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"battery_mv",psVar3,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_num_updates",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_num_flash_writes",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_db_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_x_dynamic_db_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_db_min",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_y_dynamic_db_max",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint16_t(param_1,"ts_dynamic_db_percent_inner",puVar2,lVar1,local_14);
+  telem_unmarshal_uint16_t(param_1,"ts_dynamic_db_percent_outer",puVar2,lVar1,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011d42c  populate_telem_event_for_rtx_os_info_lcon  size=384
 
-
-undefined4 populate_telem_event_for_rtx_os_info_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4
+populate_telem_event_for_rtx_os_info_lcon(undefined8 param_1,undefined4 *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  undefined4 *puVar2;
+  uint *puVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_int32_t(param_1,"timer_stack_remaining",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"main_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"console_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"buttons_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"wireless_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"adc_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"irled_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"captouch_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"imu_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_int32_t(param_1,"haptics_stack_remaining",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"os_uptime",uVar2,lVar1,local_14);
-  telem_unmarshal_uint32_t(param_1,"os_sleep_time",uVar2,lVar1,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_int32_t(param_1,"timer_stack_remaining",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"main_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"console_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"buttons_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"wireless_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"adc_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"irled_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"captouch_stack_remaining",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_int32_t(param_1,"imu_stack_remaining",puVar2,lVar1,local_14);
+  puVar3 = telem_unmarshal_int32_t(param_1,"haptics_stack_remaining",puVar2,lVar1,local_14);
+  puVar3 = telem_unmarshal_uint32_t(param_1,"os_uptime",puVar3,lVar1,local_14);
+  telem_unmarshal_uint32_t(param_1,"os_sleep_time",puVar3,lVar1,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011d5ac  populate_telem_event_for_captouch_lcon  size=300
 
-
-undefined4 populate_telem_event_for_captouch_lcon(undefined8 param_1,long param_2,byte param_3)
+undefined4 populate_telem_event_for_captouch_lcon(undefined8 param_1,uint *param_2,byte param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
-  undefined4 uVar3;
+  uint *puVar2;
+  undefined2 *puVar3;
+  undefined4 uVar4;
   char local_14 [4];
   
-  lVar1 = param_2 + (ulong)param_3;
+  lVar1 = (long)param_2 + (ulong)param_3;
   local_14[0] = '\0';
-  uVar2 = telem_unmarshal_uint32_t(param_1,"ax_touch_cnt",param_2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"by_touch_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"ts_touch_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint32_t(param_1,"tr_touch_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ax_max_delta_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"by_max_delta_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"ts_max_delta_cnt",uVar2,lVar1,local_14);
-  uVar2 = telem_unmarshal_uint16_t(param_1,"tr_max_delta_cnt",uVar2,lVar1,local_14);
-  telem_unmarshal_uint16_t(param_1,"ts_during_axby_max_delta_cnt",uVar2,lVar1,local_14);
-  uVar3 = 0;
+  puVar2 = telem_unmarshal_uint32_t(param_1,"ax_touch_cnt",param_2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"by_touch_cnt",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"ts_touch_cnt",puVar2,lVar1,local_14);
+  puVar2 = telem_unmarshal_uint32_t(param_1,"tr_touch_cnt",puVar2,lVar1,local_14);
+  puVar3 = telem_unmarshal_uint16_t(param_1,"ax_max_delta_cnt",(undefined2 *)puVar2,lVar1,local_14);
+  puVar3 = telem_unmarshal_uint16_t(param_1,"by_max_delta_cnt",puVar3,lVar1,local_14);
+  puVar3 = telem_unmarshal_uint16_t(param_1,"ts_max_delta_cnt",puVar3,lVar1,local_14);
+  puVar3 = telem_unmarshal_uint16_t(param_1,"tr_max_delta_cnt",puVar3,lVar1,local_14);
+  telem_unmarshal_uint16_t(param_1,"ts_during_axby_max_delta_cnt",puVar3,lVar1,local_14);
+  uVar4 = 0;
   if (local_14[0] != '\0') {
-    uVar3 = 0xffffffea;
+    uVar4 = 0xffffffea;
   }
-  return uVar3;
+  return uVar4;
 }
 
 
 // ==== 0011d6d8  syncboss_lcon_telemetry_send  size=836
 
+/* WARNING: Type propagation algorithm not settling */
 
-void syncboss_lcon_telemetry_send(undefined1 *param_1,uint param_2)
+void syncboss_lcon_telemetry_send(undefined1 *param_1,char param_2)
 
 {
-  undefined1 *puVar1;
-  char cVar2;
-  int iVar3;
-  ulong uVar4;
-  long lVar5;
-  undefined8 uVar6;
+  char *pcVar1;
+  long lVar2;
+  char cVar3;
+  bool bVar4;
+  int iVar5;
+  long lVar6;
+  char *pcVar7;
+  uint *puVar8;
+  undefined4 *puVar9;
   char local_28 [4];
   char local_24 [4];
   
@@ -17894,83 +17489,83 @@ void syncboss_lcon_telemetry_send(undefined1 *param_1,uint param_2)
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/telemetry/syncboss_hal_telemetry.template"
               ,0x33,"void syncboss_lcon_telemetry_send(uint8_t *, uint8_t)","telem_buf");
   }
-  uVar4 = is_telemetry_initialized();
-  if ((uVar4 & 1) == 0) {
+  bVar4 = is_telemetry_initialized();
+  if (!bVar4) {
     return;
   }
-  lVar5 = telem_create_event();
-  if (lVar5 == 0) {
+  lVar6 = telem_create_event();
+  if (lVar6 == 0) {
     return;
   }
   switch(*param_1) {
   case 1:
-    telem_set_event_type(lVar5,"general");
-    iVar3 = populate_telem_event_for_general_lcon(lVar5,param_1 + 1,param_2 - 1);
+    telem_set_event_type(lVar6,"general");
+    iVar5 = populate_telem_event_for_general_lcon(lVar6,(uint *)(param_1 + 1),param_2 - 1);
     break;
   case 2:
-    telem_set_event_type(lVar5,"wireless");
-    puVar1 = param_1 + 1 + (byte)((char)param_2 - 1);
+    telem_set_event_type(lVar6,"wireless");
+    pcVar1 = (char *)((long)(param_1 + 1) + (ulong)(byte)(param_2 - 1));
     local_28[0] = '\0';
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"beacons_rx",param_1 + 1,puVar1,local_28);
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"beacons_missed",uVar6,puVar1,local_28);
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"beacons_corrupted",uVar6,puVar1,local_28);
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"late_tx_data",uVar6,puVar1,local_28);
-    uVar6 = telem_unmarshal_int8_t(lVar5,"average_rssi",uVar6,puVar1,local_28);
-    telem_unmarshal_uint16_t_array(lVar5,"consecutive_pkt_losses",uVar6,puVar1,0x19,local_28);
-    cVar2 = local_28[0];
+    puVar8 = telem_unmarshal_uint32_t
+                       (lVar6,"beacons_rx",(uint *)(param_1 + 1),(long)pcVar1,local_28);
+    puVar8 = telem_unmarshal_uint32_t(lVar6,"beacons_missed",puVar8,(long)pcVar1,local_28);
+    puVar8 = telem_unmarshal_uint32_t(lVar6,"beacons_corrupted",puVar8,(long)pcVar1,local_28);
+    puVar8 = telem_unmarshal_uint32_t(lVar6,"late_tx_data",puVar8,(long)pcVar1,local_28);
+    pcVar7 = telem_unmarshal_int8_t(lVar6,"average_rssi",(char *)puVar8,pcVar1,local_28);
+    telem_unmarshal_uint16_t_array
+              (lVar6,"consecutive_pkt_losses",(long)pcVar7,(long)pcVar1,0x19,local_28);
+    cVar3 = local_28[0];
     goto joined_r0x0011d950;
   case 3:
-    telem_set_event_type(lVar5,"haptics");
-    iVar3 = populate_telem_event_for_haptics_lcon(lVar5,param_1 + 1,param_2 - 1);
+    telem_set_event_type(lVar6,"haptics");
+    iVar5 = populate_telem_event_for_haptics_lcon(lVar6,(uint *)(param_1 + 1),param_2 - 1);
     break;
   case 4:
-    telem_set_event_type(lVar5,"one_time");
-    puVar1 = param_1 + 1 + (byte)((char)param_2 - 1);
+    telem_set_event_type(lVar6,"one_time");
+    lVar2 = (long)(param_1 + 1) + (ulong)(byte)(param_2 - 1);
     local_24[0] = '\0';
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"mcu_variant",param_1 + 1,puVar1,local_24);
-    uVar6 = telem_unmarshal_uint32_t(lVar5,"chip_variant",uVar6,puVar1,local_24);
-    uVar6 = telem_unmarshal_int32_t(lVar5,"board_rev",uVar6,puVar1,local_24);
-    telem_unmarshal_int32_t(lVar5,"board_rev_mv",uVar6,puVar1,local_24);
-    cVar2 = local_24[0];
+    puVar8 = telem_unmarshal_uint32_t(lVar6,"mcu_variant",(uint *)(param_1 + 1),lVar2,local_24);
+    puVar8 = telem_unmarshal_uint32_t(lVar6,"chip_variant",puVar8,lVar2,local_24);
+    puVar9 = telem_unmarshal_int32_t(lVar6,"board_rev",puVar8,lVar2,local_24);
+    telem_unmarshal_int32_t(lVar6,"board_rev_mv",puVar9,lVar2,local_24);
+    cVar3 = local_24[0];
 joined_r0x0011d950:
-    if (cVar2 == '\0') goto LAB_0011d9dc;
-    iVar3 = -0x16;
+    if (cVar3 == '\0') goto LAB_0011d9dc;
     goto LAB_0011d984;
   case 5:
-    telem_set_event_type(lVar5,&DAT_0012d785);
-    iVar3 = populate_telem_event_for_adc_lcon(lVar5,param_1 + 1,param_2 - 1);
+    telem_set_event_type(lVar6,&DAT_0012d785);
+    iVar5 = populate_telem_event_for_adc_lcon(lVar6,(undefined2 *)(param_1 + 1),param_2 - 1);
     break;
   case 6:
-    telem_set_event_type(lVar5,"rtx_os_info");
-    iVar3 = populate_telem_event_for_rtx_os_info_lcon(lVar5,param_1 + 1,param_2 - 1);
+    telem_set_event_type(lVar6,"rtx_os_info");
+    iVar5 = populate_telem_event_for_rtx_os_info_lcon(lVar6,(undefined4 *)(param_1 + 1),param_2 - 1)
+    ;
     break;
   case 7:
-    telem_set_event_type(lVar5,"captouch");
-    iVar3 = populate_telem_event_for_captouch_lcon(lVar5,param_1 + 1,param_2 - 1);
+    telem_set_event_type(lVar6,"captouch");
+    iVar5 = populate_telem_event_for_captouch_lcon(lVar6,(uint *)(param_1 + 1),param_2 - 1);
     break;
   default:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_lcon.c",0x52,
-               "lcon: No handler for type: %i (buf: 0x%p, size: %i)",*param_1,param_1,param_2 & 0xff
-              );
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_lcon.c",0x52,
+               "lcon: No handler for type: %i (buf: 0x%p, size: %i)");
     goto LAB_0011d9dc;
   }
-  if (iVar3 == 0) {
+  if (iVar5 == 0) {
 LAB_0011d9dc:
-    telem_send(&DAT_0012d81a,lVar5);
+    telem_send(&DAT_0012d81a,lVar6);
   }
   else {
 LAB_0011d984:
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_lcon.c",0x58,
-               "Failed to send telemetry event for module lcon with error %i",iVar3);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_lcon.c",0x58,
+               "Failed to send telemetry event for module lcon with error %i");
   }
   return;
 }
 
 
 // ==== 0011da1c  lcon_push_ntf_to_cache  size=572
-
 
 undefined8 lcon_push_ntf_to_cache(undefined4 *param_1,undefined1 param_2,undefined8 *param_3)
 
@@ -18058,7 +17653,9 @@ undefined8 lcon_push_ntf_to_cache(undefined4 *param_1,undefined1 param_2,undefin
     param_1[99] = *param_1;
     return 0;
   default:
-    syncboss_log_fmt_str("SyncBossHAL",0,1,3,"syncboss_hal_lcon.c",0x6b,"Unknown chunk type %d");
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_lcon.c",0x6b,"Unknown chunk type %d"
+              );
     return 0xffffffac;
   }
 }
@@ -18066,9 +17663,7 @@ undefined8 lcon_push_ntf_to_cache(undefined4 *param_1,undefined1 param_2,undefin
 
 // ==== 0011dc58  lcon_handle_telemetry  size=12
 
-
-void lcon_handle_telemetry
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
+void lcon_handle_telemetry(undefined8 param_1,undefined8 param_2,undefined1 *param_3,char param_4)
 
 {
   syncboss_lcon_telemetry_send(param_3,param_4);
@@ -18077,7 +17672,6 @@ void lcon_handle_telemetry
 
 
 // ==== 0011dc64  lcon_send_input_data  size=172
-
 
 void lcon_send_input_data(long param_1,undefined8 param_2,long param_3)
 
@@ -18113,7 +17707,6 @@ void lcon_send_input_data(long param_1,undefined8 param_2,long param_3)
 
 
 // ==== 0011dd10  merge_whitelist_with_controllers  size=388
-
 
 undefined8 merge_whitelist_with_controllers(long *param_1,int *param_2,byte *param_3,int param_4)
 
@@ -18189,9 +17782,9 @@ LAB_0011dd9c:
         lVar5 = *(long *)(param_3 + uVar8 * 0x10 + 1);
         *(undefined1 *)(plVar6 + 1) = 0;
         *plVar6 = lVar5;
-        uVar2 = pulsar_type_to_syncboss_type(*(undefined4 *)(param_3 + uVar8 * 0x10 + 9));
+        uVar2 = pulsar_type_to_syncboss_type((ulong)*(uint *)(param_3 + uVar8 * 0x10 + 9));
         *(undefined4 *)((long)plVar6 + 0xc) = uVar2;
-        uVar2 = pulsar_type_to_syncboss_subtype(*(undefined4 *)(param_3 + uVar8 * 0x10 + 9));
+        uVar2 = pulsar_type_to_syncboss_subtype((ulong)*(uint *)(param_3 + uVar8 * 0x10 + 9));
         *(undefined4 *)(plVar6 + 2) = uVar2;
         iVar3 = *param_2 + 1;
         *param_2 = iVar3;
@@ -18217,59 +17810,58 @@ LAB_0011dd9c:
 
 // ==== 0011de94  syncboss_input_enumerate  size=268
 
-
-int syncboss_input_enumerate(long param_1,undefined8 param_2,int *param_3,undefined8 param_4)
+ulong syncboss_input_enumerate(long *param_1,long *param_2,int *param_3,undefined4 *param_4)
 
 {
   int iVar1;
   int iVar2;
-  int iVar3;
-  undefined8 uVar4;
-  char *pcVar5;
-  undefined1 auStack_a8 [104];
-  undefined1 local_34 [4];
+  uint uVar3;
+  ulong uVar4;
+  uint uVar5;
+  char *pcVar6;
+  byte abStack_a8 [104];
+  byte local_34 [4];
   
-  iVar3 = *param_3;
-  iVar2 = pulsar_mgr_get_devices(param_2,param_3,param_4);
-  if (iVar2 == 0) {
-    iVar1 = *param_3;
+  iVar1 = *param_3;
+  uVar3 = pulsar_mgr_get_devices(param_2,param_3,param_4);
+  if (uVar3 == 0) {
+    iVar2 = *param_3;
     local_34[0] = 0x61;
-    osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-    iVar2 = syncboss_get_data(param_1,0x7c,local_34,0,0,auStack_a8);
-    osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-    if (iVar2 == 0) {
-      iVar3 = merge_whitelist_with_controllers(param_2,param_3,auStack_a8,iVar3 - iVar1);
-      return iVar3;
+    osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+    uVar3 = syncboss_get_data(param_1,0x7c,local_34,(void *)0x0,0,abStack_a8);
+    osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+    if (uVar3 == 0) {
+      uVar4 = merge_whitelist_with_controllers(param_2,param_3,abStack_a8,iVar1 - iVar2);
+      return uVar4 & 0xffffffff;
     }
-    pcVar5 = "Failed to get whitelisted devices";
-    uVar4 = 0x6e;
+    pcVar6 = "Failed to get whitelisted devices";
+    uVar5 = 0x6e;
   }
   else {
-    pcVar5 = "Failed to query for mput controllers";
-    uVar4 = 0x5e;
+    pcVar6 = "Failed to query for mput controllers";
+    uVar5 = 0x5e;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",uVar4,pcVar5);
-  return iVar2;
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",uVar5,pcVar6);
+  return (ulong)uVar3;
 }
 
 
 // ==== 0011dfa0  syncboss_input_wait_for_device_change  size=12
 
-
-void syncboss_input_wait_for_device_change(undefined8 param_1,undefined4 param_2,undefined4 param_3)
+int syncboss_input_wait_for_device_change(undefined8 param_1,int param_2,uint param_3)
 
 {
-  pulsar_mgr_wait_for_device_change(param_2,param_3);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_wait_for_device_change(param_2,param_3);
+  return iVar1;
 }
 
 
 // ==== 0011dfb0  syncboss_input_wait_for_device_change_and_enumerate  size=96
 
-
 void syncboss_input_wait_for_device_change_and_enumerate
-               (undefined8 param_1,undefined4 *param_2,undefined4 param_3,undefined8 param_4,
-               undefined8 param_5)
+               (long *param_1,int *param_2,uint param_3,long *param_4,int *param_5)
 
 {
   int iVar1;
@@ -18285,59 +17877,60 @@ void syncboss_input_wait_for_device_change_and_enumerate
 
 // ==== 0011e010  syncboss_input_enumerate_advertising_devices  size=12
 
-
-void syncboss_input_enumerate_advertising_devices
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3)
+int syncboss_input_enumerate_advertising_devices
+              (undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
-  pulsar_mgr_enumerate_advertising_devices(param_2,param_3);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_enumerate_advertising_devices(param_2,param_3);
+  return iVar1;
 }
 
 
 // ==== 0011e01c  syncboss_input_pair  size=8
 
-
-void syncboss_input_pair(undefined8 param_1,undefined8 param_2)
+int syncboss_input_pair(undefined8 param_1,undefined8 param_2)
 
 {
-  pulsar_mgr_pair(param_2);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_pair(param_2);
+  return iVar1;
 }
 
 
 // ==== 0011e024  syncboss_input_unpair  size=252
 
-
-uint syncboss_input_unpair(long param_1,undefined8 param_2)
+uint syncboss_input_unpair(long *param_1,undefined8 param_2)
 
 {
   uint uVar1;
-  undefined1 local_2c [4];
+  byte local_2c [4];
   uint local_28 [2];
   undefined8 local_18;
   
-  pulsar_mgr_write_sync(param_2,0x13,0,0);
+  pulsar_mgr_write_sync(param_2,0x13,(void *)0x0,0);
   local_28[0] = 0;
   local_2c[0] = 4;
   local_18 = param_2;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   uVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0xd1,&local_18,8,0x7d,local_28,local_2c);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (uVar1 == 0) {
     if (local_28[0] == 0) {
       local_28[0] = 0;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0xbd,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0xbd,
                  "Failed to unpair with firmware error %i");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0xba,"Failed to unpair with error %i"
-               ,uVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0xba,
+               "Failed to unpair with error %i");
     local_28[0] = uVar1;
   }
   return local_28[0];
@@ -18346,20 +17939,18 @@ uint syncboss_input_unpair(long param_1,undefined8 param_2)
 
 // ==== 0011e120  syncboss_input_set_wireless_frequency_blocklist  size=252
 
-
-undefined4
-syncboss_input_set_wireless_frequency_blocklist(long param_1,ushort param_2,ushort param_3)
+int syncboss_input_set_wireless_frequency_blocklist(long *param_1,ushort param_2,ushort param_3)
 
 {
   long lVar1;
   int iVar2;
-  undefined4 uVar3;
+  int iVar3;
   ushort local_a0 [52];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_a0[0x2a] = 0;
   local_a0[0x2b] = 0;
   local_a0[0x2c] = 0;
@@ -18410,37 +18001,36 @@ syncboss_input_set_wireless_frequency_blocklist(long param_1,ushort param_2,usho
   iVar2 = syncboss_set_str_prop("vendor.syncbosshal.pulsar_blocklist",local_a0);
   if (iVar2 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0xc9,
-               "Failed to set vendor.syncbosshal.pulsar_blocklist: %i",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0xc9,
+               "Failed to set vendor.syncbosshal.pulsar_blocklist: %i");
   }
   local_a0[1] = param_3;
   local_a0[0] = param_2;
-  uVar3 = syncboss_set_data(param_1,0x7f,local_a0,4,1);
-  iVar2 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar2 = syncboss_set_data(param_1,0x7f,local_a0,4,1);
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return uVar3;
+    return iVar2;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(iVar2);
+  __stack_chk_fail(iVar3);
 }
 
 
 // ==== 0011e21c  syncboss_input_get_wireless_frequency_blocklist  size=128
 
-
 int syncboss_input_get_wireless_frequency_blocklist
-              (long param_1,undefined2 *param_2,undefined2 *param_3)
+              (long *param_1,undefined2 *param_2,undefined2 *param_3)
 
 {
   int iVar1;
-  undefined1 local_28 [4];
+  byte local_28 [4];
   undefined4 local_24;
   
   local_24 = 0;
   local_28[0] = 4;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar1 = syncboss_get_data(param_1,0x7f,local_28,0,0,&local_24);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = syncboss_get_data(param_1,0x7f,local_28,(void *)0x0,0,&local_24);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 == 0) {
     *param_2 = (undefined2)local_24;
     *param_3 = local_24._2_2_;
@@ -18450,7 +18040,6 @@ int syncboss_input_get_wireless_frequency_blocklist
 
 
 // ==== 0011e29c  syncboss_input_clear_wireless_frequency_blocklist  size=200
-
 
 int syncboss_input_clear_wireless_frequency_blocklist(undefined8 *param_1)
 
@@ -18462,18 +18051,18 @@ int syncboss_input_clear_wireless_frequency_blocklist(undefined8 *param_1)
   iVar1 = syncboss_clear_str_prop("vendor.syncbosshal.pulsar_blocklist");
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0xd0,
-               "Failed to clear vendor.syncbosshal.pulsar_blocklist: %i",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0xd0,
+               "Failed to clear vendor.syncbosshal.pulsar_blocklist: %i");
   }
   local_12 = 0;
   local_14 = 0x8e;
   osal_mutex_lock((pthread_mutex_t *)param_1[1]);
-  iVar1 = syncboss_impl_stage_data_packet(*param_1,&local_14);
+  iVar1 = syncboss_impl_stage_data_packet((int *)*param_1,&local_14);
   osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x10e,
-               "Failed to send command %i to nRF: error %i",0x8e,iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x10e,
+               "Failed to send command %i to nRF: error %i");
   }
   return iVar1;
 }
@@ -18481,8 +18070,7 @@ int syncboss_input_clear_wireless_frequency_blocklist(undefined8 *param_1)
 
 // ==== 0011e364  syncboss_input_start  size=1040
 
-
-void syncboss_input_start(long param_1)
+void syncboss_input_start(long *param_1)
 
 {
   long lVar1;
@@ -18490,8 +18078,8 @@ void syncboss_input_start(long param_1)
   ushort uVar3;
   int iVar4;
   undefined8 uVar5;
-  char *pcVar6;
-  uint uVar7;
+  uint uVar6;
+  char *pcVar7;
   ushort local_11c [2];
   ushort local_118 [4];
   ulong local_110 [9];
@@ -18504,12 +18092,12 @@ void syncboss_input_start(long param_1)
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  if (*(int *)(param_1 + 0x4160) != 0) {
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  if ((int)param_1[0x82c] != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x16d,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x16d,
                "Pulsar must be idle when starting input.  Current state is %i");
-    osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+    osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     uVar5 = 0xffffffea;
     goto LAB_0011e748;
   }
@@ -18526,16 +18114,15 @@ void syncboss_input_start(long param_1)
   local_110[4] = 0;
   local_110[1] = 0;
   local_110[0] = 0;
-  iVar4 = syncboss_get_str_prop("vendor.syncbosshal.pulsar_blocklist",local_110);
+  iVar4 = syncboss_get_str_prop();
   if (iVar4 == 0) {
     local_118[0] = 0;
     local_11c[0] = 0;
     iVar4 = sscanf((char *)local_110,"%hu , %hu",local_118,local_11c);
     if (iVar4 == 2) {
-      uVar7 = (uint)local_11c[0];
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x129,
-                 "Restoring blocklist to property values: %u - %u",local_118[0],uVar7);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x129,
+                 "Restoring blocklist to property values: %u - %u");
       uVar3 = local_118[0];
       uVar2 = local_11c[0];
       local_b0[0x2a] = 0;
@@ -18588,8 +18175,8 @@ void syncboss_input_start(long param_1)
       iVar4 = syncboss_set_str_prop("vendor.syncbosshal.pulsar_blocklist",local_b0);
       if (iVar4 != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0xc9,
-                   "Failed to set vendor.syncbosshal.pulsar_blocklist: %i",iVar4,uVar7);
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0xc9,
+                   "Failed to set vendor.syncbosshal.pulsar_blocklist: %i");
       }
       local_b0[1] = uVar2;
       local_b0[0] = uVar3;
@@ -18597,14 +18184,13 @@ void syncboss_input_start(long param_1)
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x124,
-                 "Failed to parse blocklist frequencies out of \"%s\", not setting blocklist",
-                 local_110);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x124,
+                 "Failed to parse blocklist frequencies out of \"%s\", not setting blocklist");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x116,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x116,
                "No pulsar frequency blocklist set");
   }
   local_b0[0x2a] = 0;
@@ -18653,57 +18239,54 @@ void syncboss_input_start(long param_1)
   local_b0[9] = 0;
   local_b0[10] = 0;
   local_b0[0xb] = 0;
-  iVar4 = syncboss_get_str_prop("vendor.syncbosshal.pulsar_afh",local_b0);
+  iVar4 = syncboss_get_str_prop();
   if (iVar4 == 0) {
     local_110[0] = local_110[0] & 0xffffffff00000000;
     iVar4 = sscanf((char *)local_b0,"%i",local_110);
     if (iVar4 == 1) {
-      pcVar6 = "disabled";
-      if ((int)local_110[0] != 0) {
-        pcVar6 = "enabled";
-      }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x13d,
-                 "Restoring adaptive frequency hopping setting (%s)",pcVar6);
+                ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x13d,
+                 "Restoring adaptive frequency hopping setting (%s)");
       local_118[0] = CONCAT11(local_118[0]._1_1_,(int)local_110[0] != 0);
       syncboss_set_data(param_1,0x96,local_118,1,1);
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x138,
-                 "Failed to parse AFH setting out of \"%s\", AFH enabled",local_b0);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x138,
+                 "Failed to parse AFH setting out of \"%s\", AFH enabled");
     }
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x131,
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x131,
                "No AFH behavior specified, enabled by default");
   }
   local_b0[0] = 0;
   local_b0[1] = 0;
   local_b0[2] = 0;
   local_b0[3] = 0;
-  iVar4 = get_hw_rev_id(local_b0);
+  iVar4 = get_hw_rev_id((long *)local_b0);
   if (iVar4 == 0) {
     local_110[0] = local_110[0] & 0xffffffffffffff00;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x159,
-               "Input device auto-whitelisting %s","disabled");
+              ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x159,
+               "Input device auto-whitelisting %s");
     iVar4 = syncboss_set_data(param_1,0xd5,local_110,1,0);
     if (iVar4 != 0) {
-      pcVar6 = "Failed to configure whitelist mode";
-      uVar5 = 0x162;
+      pcVar7 = "Failed to configure whitelist mode";
+      uVar6 = 0x162;
       goto LAB_0011e72c;
     }
   }
   else {
-    pcVar6 = "Failed to get hardware rev, not configuring whitelist mode";
-    uVar5 = 0x152;
+    pcVar7 = "Failed to get hardware rev, not configuring whitelist mode";
+    uVar6 = 0x152;
 LAB_0011e72c:
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",uVar5,pcVar6);
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",uVar6,pcVar7);
   }
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-  pulsar_mgr_start_bm(param_1);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
+  pulsar_mgr_start_bm();
   uVar5 = 0;
 LAB_0011e748:
   if (*(long *)(lVar1 + 0x28) == local_48) {
@@ -18716,18 +18299,17 @@ LAB_0011e748:
 
 // ==== 0011e774  syncboss_input_stop  size=124
 
-
 undefined8 syncboss_input_stop(long param_1)
 
 {
   osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
   if (*(int *)(param_1 + 0x4160) == 2) {
     osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-    pulsar_mgr_stop_bm(param_1);
+    pulsar_mgr_stop_bm();
     return 0;
   }
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x189,
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x189,
              "Pulsar must be in beacon mode when stopping input.  Current state is %i");
   osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
   return 0xffffffea;
@@ -18736,19 +18318,19 @@ undefined8 syncboss_input_stop(long param_1)
 
 // ==== 0011e7f0  syncboss_input_get_calibration_data  size=688
 
-
 int syncboss_input_get_calibration_data
-              (undefined8 param_1,ulong param_2,undefined2 *param_3,long param_4,ulong *param_5)
+              (undefined8 param_1,long param_2,undefined2 *param_3,long param_4,ulong *param_5)
 
 {
   long lVar1;
   int iVar2;
-  ulong uVar3;
-  size_t __n;
+  uint uVar3;
   ulong uVar4;
-  int iVar5;
+  size_t __n;
+  ulong uVar5;
+  int iVar6;
   undefined1 local_ac [4];
-  long local_a8;
+  uint *local_a8;
   ulong local_a0 [4];
   undefined8 local_80;
   undefined8 uStack_78;
@@ -18758,13 +18340,12 @@ int syncboss_input_get_calibration_data
   
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
-  local_a8 = 0;
+  local_a8 = (uint *)0x0;
   iVar2 = pulsar_mgr_input_get_cached_data(param_2,&local_a8);
   if (iVar2 != 0) {
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x19f,
-               "Failure to read cache when getting calibration data for %08xxxxxxxxx",
-               param_2 >> 0x20);
+    uVar4 = syncboss_log_fmt_str
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x19f,
+                       "Failure to read cache when getting calibration data for %08xxxxxxxxx");
     iVar2 = -1;
     goto LAB_0011ea6c;
   }
@@ -18779,28 +18360,28 @@ int syncboss_input_get_calibration_data
   local_ac[0] = 0;
   iVar2 = -1;
   local_a0[0]._0_2_ = 0;
-  iVar5 = 0;
-  uVar3 = 0x1fe0;
-  switch(*(undefined1 *)(local_a8 + 0x11)) {
+  iVar6 = 0;
+  uVar4 = 0x1fe0;
+  switch(*(undefined1 *)((long)local_a8 + 0x11)) {
   case 0x11:
     local_80 = DAT_0012d888;
     local_ac[0] = 0x20;
     iVar2 = pulsar_mgr_read_sync(param_2,0x2b,&local_80,8,local_a0,local_ac);
     if (iVar2 == 0) {
-      uVar3 = local_a0[0] >> 0x10 & 0xffff;
-      if (uVar3 != 0xffff) {
-        iVar5 = 4;
+      uVar4 = local_a0[0] >> 0x10 & 0xffff;
+      if (uVar4 != 0xffff) {
+        iVar6 = 4;
         goto switchD_0011e8b8_caseD_14;
       }
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x1c0,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x1c0,
                  "Controller configuration data seems corrupt.");
       iVar2 = -0xe;
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x1bd,
-                 "Failed to read mput config metadata with error %i",iVar2);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x1bd,
+                 "Failed to read mput config metadata with error %i");
     }
     break;
   case 0x14:
@@ -18808,89 +18389,88 @@ int syncboss_input_get_calibration_data
   case 0x21:
 switchD_0011e8b8_caseD_14:
     *param_3 = (undefined2)local_a0[0];
-    uVar4 = *param_5;
-    *param_5 = uVar3;
-    if (uVar4 < uVar3) {
+    uVar5 = *param_5;
+    *param_5 = uVar4;
+    if (uVar5 < uVar4) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x1dd,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x1dd,
                  "Not enough memory passed to read calibration");
       iVar2 = -0xc;
     }
     else {
-      if (uVar3 != 0) {
-        uVar4 = 0;
+      if (uVar4 != 0) {
+        uVar5 = 0;
         do {
-          __n = uVar3 - uVar4;
+          __n = uVar4 - uVar5;
           if (0x1f < __n) {
             __n = 0x20;
           }
-          local_80 = CONCAT44((int)__n,(int)uVar4 + iVar5);
+          local_80 = CONCAT44((int)__n,(int)uVar5 + iVar6);
           local_ac[0] = 0x20;
           iVar2 = pulsar_mgr_read_sync(param_2,0x2b,&local_80,8,local_a0,local_ac);
           if (iVar2 != 0) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x1fb,
-                       "Failed to read input config at offset %i with error %i",uVar4 & 0xffffffff,
-                       iVar2);
+                      ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x1fb,
+                       "Failed to read input config at offset %i with error %i");
             goto switchD_0011e8b8_caseD_12;
           }
-          memcpy((void *)(param_4 + uVar4),local_a0,__n);
-          uVar3 = *param_5;
-          uVar4 = __n + uVar4;
-        } while (uVar4 < uVar3);
+          memcpy((void *)(param_4 + uVar5),local_a0,__n);
+          uVar4 = *param_5;
+          uVar5 = __n + uVar5;
+        } while (uVar5 < uVar4);
       }
       iVar2 = 0;
     }
   }
 switchD_0011e8b8_caseD_12:
-  pulsar_mgr_input_release_cached_data(local_a8);
+  uVar3 = pulsar_mgr_input_release_cached_data(local_a8);
+  uVar4 = (ulong)uVar3;
 LAB_0011ea6c:
   if (*(long *)(lVar1 + 0x28) == local_58) {
     return iVar2;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
+  __stack_chk_fail(uVar4);
 }
 
 
 // ==== 0011eaa0  syncboss_input_get_led_config  size=136
 
-
-undefined8 syncboss_input_get_led_config(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
+int syncboss_input_get_led_config(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   undefined1 local_24 [4];
   undefined8 local_20;
   undefined4 local_18;
   
   if (param_3 == (undefined8 *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x20c,"Need to provide led_config.");
-    uVar1 = 0xffffffea;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x20c,
+               "Need to provide led_config.");
+    iVar1 = -0x16;
   }
   else {
     local_18 = 0;
     local_20 = 0;
     local_24[0] = 0xc;
-    uVar1 = pulsar_mgr_read_sync(param_2,0x28,0,0,&local_20,local_24);
-    if ((int)uVar1 == 0) {
+    iVar1 = pulsar_mgr_read_sync(param_2,0x28,(void *)0x0,0,&local_20,local_24);
+    if (iVar1 == 0) {
       *param_3 = local_20;
     }
   }
-  return uVar1;
+  return iVar1;
 }
 
 
 // ==== 0011eb28  syncboss_input_get_battery_voltage  size=152
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-undefined8 syncboss_input_get_battery_voltage(undefined8 param_1,undefined8 param_2,float *param_3)
+int syncboss_input_get_battery_voltage(undefined8 param_1,undefined8 param_2,float *param_3)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   float fVar2;
   undefined1 local_24 [4];
   undefined8 local_20;
@@ -18898,26 +18478,25 @@ undefined8 syncboss_input_get_battery_voltage(undefined8 param_1,undefined8 para
   
   if (param_3 == (float *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x226,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x226,
                "Need to provide battery_voltage.");
-    uVar1 = 0xffffffea;
+    iVar1 = -0x16;
   }
   else {
     local_18 = 0;
     local_20 = 0;
     local_24[0] = 9;
-    uVar1 = pulsar_mgr_read_sync(param_2,0x2f,0,0,&local_20,local_24);
-    if ((int)uVar1 == 0) {
+    iVar1 = pulsar_mgr_read_sync(param_2,0x2f,(void *)0x0,0,&local_20,local_24);
+    if (iVar1 == 0) {
       fVar2 = (float)NEON_ucvtf(local_20._4_4_);
       *param_3 = fVar2 / _DAT_00124a4c;
     }
   }
-  return uVar1;
+  return iVar1;
 }
 
 
 // ==== 0011ebc0  syncboss_input_set_led_config  size=108
-
 
 undefined4 syncboss_input_set_led_config(undefined8 param_1,undefined4 *param_2)
 
@@ -18925,9 +18504,9 @@ undefined4 syncboss_input_set_led_config(undefined8 param_1,undefined4 *param_2)
   undefined4 uVar1;
   
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,3,"syncboss_hal_impl_input.c",0x23d,
+            ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_input.c",0x23d,
              "syncboss_input_set_led_config should be used for testing purposes only!  New LED config, period: %u, ontime: %u"
-             ,*param_2,param_2[1]);
+            );
   uVar1 = pulsar_mgr_set_led_config(param_2);
   syncboss_telemetry_send_input_led_config_change(*param_2,param_2[1],uVar1);
   return uVar1;
@@ -18936,57 +18515,59 @@ undefined4 syncboss_input_set_led_config(undefined8 param_1,undefined4 *param_2)
 
 // ==== 0011ec2c  syncboss_input_set_tx_power  size=8
 
-
-void syncboss_input_set_tx_power(undefined8 param_1,undefined4 param_2)
+undefined4 syncboss_input_set_tx_power(undefined8 param_1,undefined1 param_2)
 
 {
-  pulsar_mgr_set_tx_power(param_2);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = pulsar_mgr_set_tx_power(param_2);
+  return uVar1;
 }
 
 
 // ==== 0011ec34  syncboss_input_get_tx_power  size=12
 
-
-void syncboss_input_get_tx_power(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+int syncboss_input_get_tx_power(undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-  pulsar_mgr_get_tx_power(param_2,param_3);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_get_tx_power(param_2,param_3);
+  return iVar1;
 }
 
 
 // ==== 0011ec40  syncboss_input_set_tx_power_filter  size=8
 
-
-void syncboss_input_set_tx_power_filter(undefined8 param_1,undefined4 param_2)
+undefined4 syncboss_input_set_tx_power_filter(undefined8 param_1,undefined1 param_2)
 
 {
-  pulsar_mgr_set_tx_power_filter(param_2);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = pulsar_mgr_set_tx_power_filter(param_2);
+  return uVar1;
 }
 
 
 // ==== 0011ec48  syncboss_input_get_tx_power_filter  size=12
 
-
-void syncboss_input_get_tx_power_filter(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+int syncboss_input_get_tx_power_filter(undefined8 param_1,undefined8 param_2,int *param_3)
 
 {
-  pulsar_mgr_get_tx_power_filter(param_2,param_3);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_get_tx_power_filter(param_2,param_3);
+  return iVar1;
 }
 
 
 // ==== 0011ec54  syncboss_input_set_thumbstick_user_calibration  size=120
 
-
-undefined8
-syncboss_input_set_thumbstick_user_calibration
-          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 *param_4)
+int syncboss_input_set_thumbstick_user_calibration
+              (undefined8 param_1,undefined8 param_2,int param_3,undefined8 *param_4)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   undefined1 local_28;
   undefined7 uStack_27;
   undefined1 uStack_20;
@@ -18998,23 +18579,22 @@ syncboss_input_set_thumbstick_user_calibration
   uStack_1f = 0;
   local_18 = 0;
   local_28 = (undefined1)param_3;
-  if ((int)param_3 == 1) {
+  if (param_3 == 1) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,param_3,4,"syncboss_hal_impl_input.c",0x272,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x272,
                "Setting deadband calibration not supported");
   }
-  else if ((int)param_3 == 0) {
+  else if (param_3 == 0) {
     uStack_27 = (undefined7)*param_4;
     uStack_20 = (undefined1)((ulong)*param_4 >> 0x38);
-    uVar1 = pulsar_mgr_write_sync(param_2,0x4c,&local_28,0x11);
-    return uVar1;
+    iVar1 = pulsar_mgr_write_sync(param_2,0x4c,&local_28,0x11);
+    return iVar1;
   }
-  return 0xffffffea;
+  return -0x16;
 }
 
 
 // ==== 0011eccc  syncboss_input_get_thumbstick_user_calibration  size=156
-
 
 int syncboss_input_get_thumbstick_user_calibration
               (undefined8 param_1,undefined8 param_2,undefined8 *param_3,undefined8 *param_4)
@@ -19034,14 +18614,14 @@ int syncboss_input_get_thumbstick_user_calibration
   local_2f = 0;
   uStack_28 = 0;
   local_3c[0] = 0x11;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x4c,0,0,&local_38,local_3c);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x4c,(void *)0x0,0,&local_38,local_3c);
   if (iVar1 == 0) {
     *param_3 = CONCAT17(uStack_30,uStack_37);
     *param_4 = CONCAT17(uStack_28,local_2f);
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x291,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x291,
                "Failed to read thumbstick calibration");
   }
   return iVar1;
@@ -19050,28 +18630,26 @@ int syncboss_input_get_thumbstick_user_calibration
 
 // ==== 0011ed68  syncboss_input_clear_thumbstick_user_calibration  size=36
 
-
-void syncboss_input_clear_thumbstick_user_calibration
-               (undefined8 param_1,undefined8 param_2,undefined1 param_3)
+int syncboss_input_clear_thumbstick_user_calibration
+              (undefined8 param_1,undefined8 param_2,undefined1 param_3)
 
 {
+  int iVar1;
   undefined1 local_8 [8];
   
   local_8[0] = param_3;
-  pulsar_mgr_write_sync(param_2,0x4e,local_8,1);
-  return;
+  iVar1 = pulsar_mgr_write_sync(param_2,0x4e,local_8,1);
+  return iVar1;
 }
 
 
 // ==== 0011ed8c  syncboss_input_set_thumbstick_user_deadband_percentage  size=76
 
-
-undefined8
-syncboss_input_set_thumbstick_user_deadband_percentage
-          (undefined8 param_1,undefined8 param_2,int param_3,byte param_4)
+int syncboss_input_set_thumbstick_user_deadband_percentage
+              (undefined8 param_1,undefined8 param_2,int param_3,byte param_4)
 
 {
-  undefined8 uVar1;
+  int iVar1;
   undefined1 local_8;
   ushort local_7;
   
@@ -19081,17 +18659,16 @@ syncboss_input_set_thumbstick_user_deadband_percentage
   }
   else {
     if (param_3 != 0) {
-      return 0xffffffea;
+      return -0x16;
     }
     local_7 = (ushort)param_4;
   }
-  uVar1 = pulsar_mgr_write_sync(param_2,0x4f,&local_8,3);
-  return uVar1;
+  iVar1 = pulsar_mgr_write_sync(param_2,0x4f,&local_8,3);
+  return iVar1;
 }
 
 
 // ==== 0011edd8  syncboss_input_get_thumbstick_user_deadband_percentage  size=156
-
 
 int syncboss_input_get_thumbstick_user_deadband_percentage
               (undefined8 param_1,undefined8 param_2,undefined1 *param_3,undefined1 *param_4)
@@ -19105,14 +18682,14 @@ int syncboss_input_get_thumbstick_user_deadband_percentage
   local_26 = 0;
   local_28 = 0;
   local_2c[0] = 3;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x4f,0,0,&local_28,local_2c);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x4f,(void *)0x0,0,&local_28,local_2c);
   if (iVar1 == 0) {
     *param_3 = local_28._1_1_;
     *param_4 = local_26;
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x2df,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x2df,
                "Failed to read thumbstick calibration");
   }
   return iVar1;
@@ -19121,20 +18698,19 @@ int syncboss_input_get_thumbstick_user_deadband_percentage
 
 // ==== 0011ee74  syncboss_input_set_adc_stream_enable  size=40
 
-
-void syncboss_input_set_adc_stream_enable(undefined8 param_1,undefined8 param_2,byte param_3)
+int syncboss_input_set_adc_stream_enable(undefined8 param_1,undefined8 param_2,byte param_3)
 
 {
+  int iVar1;
   byte local_8 [8];
   
   local_8[0] = param_3 & 1;
-  pulsar_mgr_write_sync(param_2,0x50,local_8,1);
-  return;
+  iVar1 = pulsar_mgr_write_sync(param_2,0x50,local_8,1);
+  return iVar1;
 }
 
 
 // ==== 0011ee9c  syncboss_input_get_adc_stream_enable  size=132
-
 
 int syncboss_input_get_adc_stream_enable(undefined8 param_1,undefined8 param_2,undefined1 *param_3)
 
@@ -19145,13 +18721,13 @@ int syncboss_input_get_adc_stream_enable(undefined8 param_1,undefined8 param_2,u
   
   local_18[0] = 0;
   local_14[0] = 1;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x50,0,0,local_18,local_14);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x50,(void *)0x0,0,local_18,local_14);
   if (iVar1 == 0) {
     *param_3 = local_18[0];
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x306,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x306,
                "Failed to read ADC stream enable");
   }
   return iVar1;
@@ -19160,37 +18736,38 @@ int syncboss_input_get_adc_stream_enable(undefined8 param_1,undefined8 param_2,u
 
 // ==== 0011ef20  syncboss_input_set_led_period  size=8
 
-
-void syncboss_input_set_led_period(undefined8 param_1,undefined4 param_2)
+undefined4 syncboss_input_set_led_period(undefined8 param_1,undefined4 param_2)
 
 {
-  pulsar_mgr_set_led_period_us(param_2);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = pulsar_mgr_set_led_period_us(param_2);
+  return uVar1;
 }
 
 
 // ==== 0011ef28  syncboss_input_set_led_ontime  size=8
 
-
-void syncboss_input_set_led_ontime(undefined8 param_1,undefined4 param_2)
+undefined4 syncboss_input_set_led_ontime(undefined8 param_1,undefined4 param_2)
 
 {
-  pulsar_mgr_set_led_ontime_us(param_2);
-  return;
+  undefined4 uVar1;
+  
+  uVar1 = pulsar_mgr_set_led_ontime_us(param_2);
+  return uVar1;
 }
 
 
 // ==== 0011ef30  syncboss_input_send_haptic_syncbuffer  size=308
 
-
-void syncboss_input_send_haptic_syncbuffer(undefined8 param_1,undefined8 param_2,ulong *param_3)
+void syncboss_input_send_haptic_syncbuffer(undefined8 param_1,long param_2,ulong *param_3)
 
 {
   uint uVar1;
   byte bVar2;
   long lVar3;
-  ulong uVar4;
-  undefined8 uVar5;
+  bool bVar4;
+  undefined4 uVar5;
   undefined8 local_50;
   undefined8 uStack_48;
   undefined8 uStack_40;
@@ -19199,11 +18776,8 @@ void syncboss_input_send_haptic_syncbuffer(undefined8 param_1,undefined8 param_2
   
   lVar3 = tpidr_el0;
   local_28 = *(long *)(lVar3 + 0x28);
-  uVar4 = is_input_awake(param_2);
-  if ((uVar4 & 1) == 0) {
-    uVar5 = 0;
-  }
-  else {
+  bVar4 = is_input_awake(param_2);
+  if (bVar4) {
     bVar2 = (byte)param_3[1];
     if (bVar2 < 0x1d) {
       uStack_48 = 0;
@@ -19224,10 +18798,13 @@ void syncboss_input_send_haptic_syncbuffer(undefined8 param_1,undefined8 param_2
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x327,
-                 "Invalid number of haptic sampels: %d.  Max is %d.",bVar2,0x1d);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x327,
+                 "Invalid number of haptic sampels: %d.  Max is %d.");
       uVar5 = 0xffffffea;
     }
+  }
+  else {
+    uVar5 = 0;
   }
   if (*(long *)(lVar3 + 0x28) == local_28) {
     return;
@@ -19239,21 +18816,20 @@ void syncboss_input_send_haptic_syncbuffer(undefined8 param_1,undefined8 param_2
 
 // ==== 0011f064  syncboss_input_set_haptic  size=84
 
-
-undefined8 syncboss_input_set_haptic(undefined8 param_1,undefined8 param_2,undefined1 param_3)
+undefined4 syncboss_input_set_haptic(undefined8 param_1,long param_2,undefined1 param_3)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  bool bVar1;
+  undefined4 uVar2;
   undefined1 local_18 [8];
   
-  uVar1 = is_input_awake(param_2);
-  if ((uVar1 & 1) == 0) {
-    uVar2 = 0;
-  }
-  else {
+  bVar1 = is_input_awake(param_2);
+  if (bVar1) {
     local_18[0] = param_3;
     uVar2 = pulsar_mgr_queue_lowpri_write_with_pulsar_timeout(param_2,0x97,local_18,1,0,0,4);
+  }
+  else {
+    uVar2 = 0;
   }
   return uVar2;
 }
@@ -19261,29 +18837,28 @@ undefined8 syncboss_input_set_haptic(undefined8 param_1,undefined8 param_2,undef
 
 // ==== 0011f0b8  syncboss_input_append_haptic_syncbuffer  size=156
 
-
-void syncboss_input_append_haptic_syncbuffer(undefined8 param_1,undefined8 param_2,long param_3)
+void syncboss_input_append_haptic_syncbuffer(undefined8 param_1,long param_2,long param_3)
 
 {
   long lVar1;
-  ulong uVar2;
-  undefined8 uVar3;
+  bool bVar2;
+  undefined4 uVar3;
   ulong local_50 [5];
   long local_28;
   
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
-  uVar2 = is_input_awake(param_2);
-  if ((uVar2 & 1) == 0) {
-    uVar3 = 0;
-  }
-  else {
+  bVar2 = is_input_awake(param_2);
+  if (bVar2) {
     local_50[1] = 0;
     local_50[3] = 0;
     local_50[2] = 0;
     local_50[0] = (ulong)*(byte *)(param_3 + 8) & 0x1f;
     memcpy((void *)((ulong)local_50 | 1),(void *)(param_3 + 0x10),local_50[0]);
     uVar3 = pulsar_mgr_queue_lowpri_write_with_pulsar_timeout(param_2,0x9b,local_50,0x20,0,0,4);
+  }
+  else {
+    uVar3 = 0;
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
@@ -19295,18 +18870,16 @@ void syncboss_input_append_haptic_syncbuffer(undefined8 param_1,undefined8 param
 
 // ==== 0011f154  syncboss_input_send_pcm_haptics  size=408
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void syncboss_input_send_pcm_haptics
-               (undefined8 param_1,undefined8 param_2,undefined1 *param_3,byte param_4)
+void syncboss_input_send_pcm_haptics(undefined8 param_1,long param_2,byte *param_3,byte param_4)
 
 {
   long lVar1;
-  undefined2 uVar2;
+  bool bVar2;
   int iVar3;
-  ulong uVar4;
-  undefined8 uVar5;
+  undefined4 uVar4;
+  ulong uVar5;
   ulong local_80;
   undefined1 *puStack_78;
   undefined8 local_70;
@@ -19321,70 +18894,68 @@ void syncboss_input_send_pcm_haptics
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  uVar4 = is_input_awake(param_2);
-  if ((uVar4 & 1) == 0) {
-    uVar5 = 0;
-  }
-  else {
-    uVar4 = is_device_type(param_2,0x15);
-    if (((uVar4 & 1) == 0) &&
-       (uVar4 = is_device_type(param_2,0x16), uVar2 = DAT_00159f98, (uVar4 & 1) == 0)) {
-      uVar4 = syncboss_logging_should_rate_limit(&DAT_00159f90,1000);
-      if ((uVar4 & 1) == 0) {
-        syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x3a8,
-                   "s:%u Attempting to send pcm haptics to incompatible device",uVar2);
-        uVar5 = 0xffffffff;
-      }
-      else {
-        uVar5 = 0xffffffff;
-      }
-    }
-    else {
+  bVar2 = is_input_awake(param_2);
+  if (bVar2) {
+    bVar2 = is_device_type(param_2,0x15);
+    if ((bVar2) || (bVar2 = is_device_type(param_2,0x16), bVar2)) {
       uStack_50 = 0;
       uStack_40 = 0;
       auStack_48 = (undefined1  [7])0x0;
       local_41 = 0;
       local_58 = (ulong)(CONCAT13(*param_3,(uint3)param_4) & 0xffffff01);
       local_5c[0] = 0;
-      adpcm_get_config(param_3,0x48,local_5c);
+      adpcm_get_config((char *)param_3,0x48,(char *)local_5c);
       local_80 = (ulong)&local_58 | 4;
       puStack_78 = auStack_48 + 6;
       uStack_68 = _UNK_0012d8b8;
       local_70 = _DAT_0012d8b0;
-      iVar3 = adpcm_encode(local_5c,param_3,0x48,&local_80);
+      iVar3 = adpcm_encode((byte *)local_5c,param_3,0x48,(long *)&local_80);
       if (iVar3 != 0) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x3b9,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x3b9,
                    "Failed to compress pcm haptics packet");
       }
       local_58._0_3_ = CONCAT21(local_5c[0],(undefined1)local_58);
-      uVar5 = pulsar_mgr_queue_write_with_pulsar_timeout
+      uVar4 = pulsar_mgr_queue_write_with_pulsar_timeout
                         (param_2,0x9d,&local_58,0x1f,syncboss_input_send_pcm_haptics_cb,param_2,10);
     }
+    else {
+      uVar5 = syncboss_logging_should_rate_limit((ulong *)&DAT_00159f90,1000);
+      if ((uVar5 & 1) == 0) {
+        syncboss_log_fmt_str
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x3a8,
+                   "s:%u Attempting to send pcm haptics to incompatible device");
+        uVar4 = 0xffffffff;
+      }
+      else {
+        uVar4 = 0xffffffff;
+      }
+    }
+  }
+  else {
+    uVar4 = 0;
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar5);
+  __stack_chk_fail(uVar4);
 }
 
 
 // ==== 0011f2ec  syncboss_input_send_pcm_haptics_cb  size=132
 
-
 void syncboss_input_send_pcm_haptics_cb(int param_1,undefined8 param_2)
 
 {
-  int iVar1;
+  undefined8 uVar1;
   undefined8 local_30;
   undefined8 uStack_28;
-  undefined8 local_18;
+  long local_18;
   
   if (param_1 != 0) {
-    iVar1 = syncboss_get_global_handle(&local_18);
-    if (iVar1 == 0) {
+    uVar1 = syncboss_get_global_handle(&local_18);
+    if ((int)uVar1 == 0) {
       uStack_28 = 0;
       local_30 = param_2;
       add_stream_data_to_history(local_18,0x16,&local_30,0x10);
@@ -19392,7 +18963,7 @@ void syncboss_input_send_pcm_haptics_cb(int param_1,undefined8 param_2)
     }
     else {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",899,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",899,
                  "Unable to retrieve global syncboss handle on PCM haptics callback");
     }
   }
@@ -19402,7 +18973,6 @@ void syncboss_input_send_pcm_haptics_cb(int param_1,undefined8 param_2)
 
 // ==== 0011f370  syncboss_input_get_imu_temp  size=72
 
-
 void syncboss_input_get_imu_temp(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
 
 {
@@ -19411,7 +18981,7 @@ void syncboss_input_get_imu_temp(undefined8 param_1,undefined8 param_2,undefined
   undefined4 local_18 [2];
   
   local_1c[0] = 4;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x33,0,0,local_18,local_1c);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x33,(void *)0x0,0,local_18,local_1c);
   if (iVar1 == 0) {
     *param_3 = local_18[0];
   }
@@ -19420,7 +18990,6 @@ void syncboss_input_get_imu_temp(undefined8 param_1,undefined8 param_2,undefined
 
 
 // ==== 0011f3b8  syncboss_input_set_carrier  size=60
-
 
 undefined8
 syncboss_input_set_carrier
@@ -19441,62 +19010,66 @@ syncboss_input_set_carrier
 
 // ==== 0011f3f4  syncboss_input_update_firmware  size=24
 
-
-void syncboss_input_update_firmware
-               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-               undefined8 param_5,undefined8 param_6)
+int syncboss_input_update_firmware
+              (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+              undefined8 param_5,undefined8 param_6)
 
 {
-  pulsar_mgr_input_update_firmware(param_2,param_3,param_4,param_5,param_6);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_input_update_firmware(param_2,param_3,param_4,param_5,param_6);
+  return iVar1;
 }
 
 
 // ==== 0011f40c  process_pulsar_data  size=480
 
-
-void process_pulsar_data(long param_1,undefined8 *param_2,uint param_3)
+ulong process_pulsar_data(ulong param_1,long *param_2,ulong param_3,undefined8 param_4,
+                         undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8
+                         )
 
 {
-  int iVar1;
-  ulong uVar2;
-  undefined8 uVar3;
+  byte bVar1;
+  uint uVar2;
+  ulong uVar3;
   long lVar4;
   long *plVar5;
-  long local_28;
+  uint *local_28;
   
   if (*(int *)(param_1 + 0x4160) == 1) {
-    if ((*(char *)((long)param_2 + 0x12) == '\b') &&
-       (iVar1 = blob_manager_process(param_1,*param_2,(long)param_2 + 0x13,param_3 & 0xff),
-       iVar1 != 0)) {
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"syncboss_hal_impl_input.c",0x45f,
-                 "Failed to handle push (reg %d) with status %d",
-                 *(undefined1 *)((long)param_2 + 0x12),iVar1);
+    uVar3 = param_1;
+    if (*(char *)((long)param_2 + 0x12) == '\b') {
+      uVar3 = blob_manager_process
+                        (param_1,*param_2,(byte *)((long)param_2 + 0x13),param_3 & 0xff,param_5,
+                         param_6,param_7,param_8);
+      if ((int)uVar3 != 0) {
+        uVar3 = syncboss_log_fmt_str
+                          ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_impl_input.c",0x45f,
+                           "Failed to handle push (reg %d) with status %d");
+      }
     }
   }
   else {
     if (*(int *)(param_1 + 0x4160) != 2) {
-      syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x46c,
-                 "Received pulsar_data packet in unknown Pulsar mode");
-      return;
+      uVar3 = syncboss_log_fmt_str
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x46c,
+                         "Received pulsar_data packet in unknown Pulsar mode");
+      return uVar3;
     }
-    local_28 = 0;
-    iVar1 = pulsar_mgr_input_get_cached_data_with_type
-                      (*param_2,*(undefined4 *)(param_2 + 1),*(undefined4 *)((long)param_2 + 0xc),
-                       &local_28);
-    if (iVar1 == 0) {
-      if (local_28 == 0) {
+    local_28 = (uint *)0x0;
+    uVar3 = pulsar_mgr_input_get_cached_data_with_type
+                      (*param_2,*(uint *)(param_2 + 1),*(uint *)((long)param_2 + 0xc),&local_28);
+    if ((int)uVar3 == 0) {
+      if (local_28 == (uint *)0x0) {
                     /* WARNING: Subroutine does not return */
         __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_impl_input.c"
                   ,0x441,
                   "void process_beacon_mode_pulsar_data(syncboss_handle_impl_t *, spi_data_pulsar_data_t *, uint8_t)"
                   ,"input_cached_data");
       }
-      uVar2 = syncboss_version_checks_disabled();
-      if (((uVar2 & 1) != 0) ||
-         (uVar2 = pulsar_mgr_input_fw_up_to_date_by_cache(local_28), (uVar2 & 1) != 0)) {
+      uVar3 = syncboss_version_checks_disabled();
+      if (((uVar3 & 1) != 0) ||
+         (bVar1 = pulsar_mgr_input_fw_up_to_date_by_cache((int *)local_28), (bVar1 & 1) != 0)) {
         if ((*(uint *)(param_2 + 1) & 0xff) == 1) {
           lVar4 = *(long *)PTR_PTR_00145fe0;
           if (lVar4 != 0) {
@@ -19504,38 +19077,38 @@ void process_pulsar_data(long param_1,undefined8 *param_2,uint param_3)
             do {
               plVar5 = plVar5 + 1;
               if ((uint)*(byte *)(lVar4 + 1) == (*(uint *)(param_2 + 1) >> 8 & 0xff)) {
-                (**(code **)(lVar4 + 0x88))(param_1,local_28,param_2,param_3);
+                (**(code **)(lVar4 + 0x88))(param_1,local_28,param_2,param_3 & 0xffffffff);
                 goto LAB_0011f59c;
               }
               lVar4 = *plVar5;
             } while (lVar4 != 0);
           }
-          uVar3 = 0x427;
+          uVar2 = 0x427;
         }
         else {
-          uVar3 = 0x416;
+          uVar2 = 0x416;
         }
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",uVar3,
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",uVar2,
                    "Unknown Pulsar device type %0x");
       }
 LAB_0011f59c:
-      pulsar_mgr_input_release_cached_data(local_28);
+      uVar2 = pulsar_mgr_input_release_cached_data(local_28);
+      uVar3 = (ulong)uVar2;
     }
   }
-  return;
+  return uVar3;
 }
 
 
 // ==== 0011f5ec  process_pulsar_devices_changed  size=80
 
-
 void process_pulsar_devices_changed(undefined8 param_1,undefined4 *param_2)
 
 {
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,0,2,"syncboss_hal_impl_input.c",0x474,
-             "Pulsar connected devices state change: %i",*param_2);
+            ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_impl_input.c",0x474,
+             "Pulsar connected devices state change: %i");
   pulsar_mgr_refresh_device_cache(*param_2,0);
   syncboss_telemetry_send_input_change(*param_2);
   return;
@@ -19544,58 +19117,58 @@ void process_pulsar_devices_changed(undefined8 param_1,undefined4 *param_2)
 
 // ==== 0011f63c  syncboss_input_shutdown  size=20
 
-
-void syncboss_input_shutdown(undefined8 param_1,undefined8 param_2)
+int syncboss_input_shutdown(undefined8 param_1,undefined8 param_2)
 
 {
-  pulsar_mgr_write_sync(param_2,5,0,0);
-  return;
+  int iVar1;
+  
+  iVar1 = pulsar_mgr_write_sync(param_2,5,(void *)0x0,0);
+  return iVar1;
 }
 
 
 // ==== 0011f650  syncboss_input_sleep  size=40
 
-
-void syncboss_input_sleep(undefined8 param_1,undefined8 param_2)
+int syncboss_input_sleep(undefined8 param_1,undefined8 param_2)
 
 {
+  int iVar1;
   undefined1 local_4 [4];
   
   local_4[0] = 1;
-  pulsar_mgr_write_sync(param_2,6,local_4,1);
-  return;
+  iVar1 = pulsar_mgr_write_sync(param_2,6,local_4,1);
+  return iVar1;
 }
 
 
 // ==== 0011f678  syncboss_input_wake  size=36
 
-
-void syncboss_input_wake(undefined8 param_1,undefined8 param_2)
+int syncboss_input_wake(undefined8 param_1,undefined8 param_2)
 
 {
+  int iVar1;
   undefined1 local_4 [4];
   
   local_4[0] = 0;
-  pulsar_mgr_write_sync(param_2,6,local_4,1);
-  return;
+  iVar1 = pulsar_mgr_write_sync(param_2,6,local_4,1);
+  return iVar1;
 }
 
 
 // ==== 0011f69c  syncboss_is_input_started  size=116
 
-
-int syncboss_is_input_started(long param_1,undefined8 param_2)
+int syncboss_is_input_started(long *param_1,undefined8 param_2)
 
 {
   int iVar1;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   char local_14 [4];
   
   local_14[0] = '\0';
   local_18[0] = 1;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar1 = syncboss_get_data(param_1,0xd2,local_18,0,0,local_14);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = syncboss_get_data(param_1,0xd2,local_18,(void *)0x0,0,local_14);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 == 0) {
     *(bool *)param_2 = local_14[0] == '\x02';
   }
@@ -19604,7 +19177,6 @@ int syncboss_is_input_started(long param_1,undefined8 param_2)
 
 
 // ==== 0011f710  syncboss_input_get_device_info  size=228
-
 
 int syncboss_input_get_device_info(undefined8 param_1,long param_2,void *param_3)
 
@@ -19618,7 +19190,7 @@ int syncboss_input_get_device_info(undefined8 param_1,long param_2,void *param_3
   __src = local_14b0;
   memset(local_14b0,0,0x1480);
   local_24 = 0x10;
-  iVar1 = pulsar_mgr_get_devices(local_14b0,&local_24,0);
+  iVar1 = pulsar_mgr_get_devices(local_14b0,&local_24,(undefined4 *)0x0);
   if (iVar1 == 0) {
     if (0 < local_24) {
       lVar2 = 0;
@@ -19635,7 +19207,7 @@ int syncboss_input_get_device_info(undefined8 param_1,long param_2,void *param_3
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_impl_input.c",0x4ac,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_impl_input.c",0x4ac,
                "Failed to query for mput controllers");
   }
   return iVar1;
@@ -19643,7 +19215,6 @@ int syncboss_input_get_device_info(undefined8 param_1,long param_2,void *param_3
 
 
 // ==== 0011f7f4  syncboss_input_get_backtrace  size=80
-
 
 void syncboss_input_get_backtrace(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
 
@@ -19660,7 +19231,7 @@ void syncboss_input_get_backtrace(undefined8 param_1,undefined8 param_2,undefine
   uStack_18 = 0;
   uStack_20 = 0;
   local_34[0] = 0x20;
-  iVar1 = pulsar_mgr_read_sync(param_2,0x38,0,0,&local_30,local_34);
+  iVar1 = pulsar_mgr_read_sync(param_2,0x38,(void *)0x0,0,&local_30,local_34);
   if (iVar1 == 0) {
     param_3[1] = uStack_28;
     *param_3 = local_30;
@@ -19673,12 +19244,12 @@ void syncboss_input_get_backtrace(undefined8 param_1,undefined8 param_2,undefine
 
 // ==== 0011f844  syncboss_input_imu_integration_uplink  size=76
 
-
-void syncboss_input_imu_integration_uplink
-               (undefined8 param_1,undefined8 param_2,undefined1 param_3,undefined8 *param_4,
-               undefined8 *param_5)
+int syncboss_input_imu_integration_uplink
+              (undefined8 param_1,undefined8 param_2,undefined1 param_3,undefined8 *param_4,
+              undefined8 *param_5)
 
 {
+  int iVar1;
   undefined1 local_30;
   undefined8 local_2f;
   undefined4 local_27;
@@ -19690,13 +19261,12 @@ void syncboss_input_imu_integration_uplink
   local_23 = *param_5;
   local_1b = *(undefined4 *)(param_5 + 1);
   local_30 = param_3;
-  pulsar_mgr_write_sync(param_2,0x9f,&local_30,0x19);
-  return;
+  iVar1 = pulsar_mgr_write_sync(param_2,0x9f,&local_30,0x19);
+  return iVar1;
 }
 
 
 // ==== 0011f894  get_controller_cache_from_metadata  size=8
-
 
 long get_controller_cache_from_metadata(long param_1)
 
@@ -19707,37 +19277,35 @@ long get_controller_cache_from_metadata(long param_1)
 
 // ==== 0011f89c  controller_handle_sidechannel_chunk  size=336
 
-
-void controller_handle_sidechannel_chunk
-               (undefined8 param_1,long param_2,undefined8 param_3,long param_4)
+void controller_handle_sidechannel_chunk(undefined8 param_1,long param_2,byte *param_3,long param_4)
 
 {
-  int iVar1;
-  ulong uVar2;
-  undefined8 uVar3;
+  ulong uVar1;
+  undefined8 uVar2;
+  uint uVar3;
   char *pcVar4;
-  char local_34 [4];
-  long local_30;
+  byte local_34 [4];
+  byte *local_30;
   char local_24 [4];
   
-  uVar2 = sidechannel_client_process_chunk(*(undefined8 *)(param_2 + 0xa0),param_3);
-  if ((uVar2 & 1) == 0) {
+  uVar1 = sidechannel_client_process_chunk(*(int **)(param_2 + 0xa0),param_3);
+  if ((uVar1 & 1) == 0) {
     return;
   }
   local_24[0] = '\0';
-  local_30 = 0;
-  local_34[0] = '\0';
-  iVar1 = sidechannel_client_get_message
-                    (*(undefined8 *)(param_2 + 0xa0),local_24,&local_30,local_34);
-  if (iVar1 == 0) {
-    if (local_30 == 0) {
+  local_30 = (byte *)0x0;
+  local_34[0] = 0;
+  uVar2 = sidechannel_client_get_message
+                    (*(long *)(param_2 + 0xa0),local_24,(long *)&local_30,local_34);
+  if ((int)uVar2 == 0) {
+    if (local_30 == (byte *)0x0) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_input_controller.c"
                 ,0x1ff,
                 "void controller_handle_sidechannel_chunk(syncboss_handle_impl_t *, input_metadata_t *, char *, const controller_handlers_t *)"
                 ,"buf != NULL");
     }
-    if (local_34[0] == '\0') {
+    if (local_34[0] == 0) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/input/syncboss_hal_input_controller.c"
                 ,0x200,
@@ -19752,10 +19320,9 @@ void controller_handle_sidechannel_chunk
       return;
     }
     if (local_24[0] == '\x01') {
-      handle_input_msg_log(param_2,local_30,local_34[0]);
+      handle_input_msg_log(param_2,local_30,(ulong)(uint)local_34[0]);
       return;
     }
-    iVar1 = *(int *)(param_2 + 0xc);
     pcVar4 = "Unhandled sidechannel type received from %08xxxxxxxxx (type %i)";
     uVar3 = 0x20f;
   }
@@ -19763,13 +19330,13 @@ void controller_handle_sidechannel_chunk
     pcVar4 = "sidechannel_client_get_message failed with error %i";
     uVar3 = 0x1fc;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_input_controller.c",uVar3,pcVar4,iVar1);
+  syncboss_log_fmt_str
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_controller.c",uVar3,pcVar4);
   return;
 }
 
 
 // ==== 0011f9ec  controller_is_valid_reg_id  size=16
-
 
 bool controller_is_valid_reg_id(byte param_1)
 
@@ -19780,19 +19347,14 @@ bool controller_is_valid_reg_id(byte param_1)
 
 // ==== 0011f9fc  controller_check_imu_health  size=128
 
-
 void controller_check_imu_health(long param_1,long param_2)
 
 {
-  int iVar1;
-  
   if ((*(char *)(param_2 + 0x1d) == '\0') && (0xf9 < *(uint *)(param_1 + 0x24))) {
-    iVar1 = *(int *)(param_1 + 0x28) + 1;
-    *(int *)(param_1 + 0x28) = iVar1;
+    *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x231,
-               "No IMU data in notifications received from %08xxxxxxxxx\noccurrence count = %u",
-               *(undefined4 *)(param_2 + 0xc),iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",0x231,
+               "No IMU data in notifications received from %08xxxxxxxxx\noccurrence count = %u");
     *(undefined4 *)(param_1 + 0x24) = 0;
     syncboss_telemtry_send_input_imu_health_event(*(undefined4 *)(param_1 + 0x28));
     return;
@@ -19803,52 +19365,47 @@ void controller_check_imu_health(long param_1,long param_2)
 
 // ==== 0011fa7c  controller_process_notification  size=3484
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void controller_process_notification
-               (long param_1,long param_2,long param_3,long param_4,undefined8 param_5,int param_6,
-               undefined8 *param_7)
+ulong controller_process_notification
+                (long param_1,long param_2,long param_3,byte *param_4,long param_5,int param_6,
+                undefined8 *param_7)
 
 {
-  uint uVar1;
-  int *piVar2;
-  byte *pbVar3;
-  int *piVar4;
-  uint uVar5;
+  int *piVar1;
+  byte *pbVar2;
+  int *piVar3;
+  uint uVar4;
+  byte bVar5;
   byte bVar6;
   undefined1 auVar7 [16];
   char cVar8;
-  bool bVar9;
-  long lVar10;
+  long lVar9;
+  double dVar10;
   double dVar11;
-  double dVar12;
-  uint3 uVar13;
+  uint3 uVar12;
+  float fVar13;
   float fVar14;
-  float fVar15;
-  double dVar16;
-  undefined2 uVar17;
-  byte bVar18;
-  int iVar19;
+  double dVar15;
+  bool bVar16;
+  int iVar17;
+  uint uVar18;
+  long lVar19;
   ushort *puVar20;
-  long lVar21;
-  ulong *puVar22;
-  undefined *puVar23;
-  undefined8 uVar24;
-  ushort uVar25;
-  int iVar26;
-  ulong *puVar27;
-  undefined4 uVar28;
+  char *pcVar21;
+  undefined8 *puVar22;
+  long lVar23;
+  ushort uVar24;
+  int iVar25;
+  ulong *puVar26;
+  undefined4 uVar27;
+  float fVar28;
   undefined8 uVar29;
   float fVar30;
   ulong uVar31;
   undefined8 uVar32;
   ulong uVar33;
-  float fVar34;
-  ulong in_stack_fffffffffffffe60;
-  undefined *in_stack_fffffffffffffe68;
-  undefined4 uVar35;
-  ulong local_e0;
+  undefined8 local_e0;
   ulong uStack_d8;
   byte local_d0;
   byte bStack_cf;
@@ -19861,216 +19418,183 @@ void controller_process_notification
   undefined8 uStack_b8;
   undefined8 local_b0;
   ulong local_a8;
-  ulong local_a0;
+  undefined8 local_a0;
   undefined4 local_98;
   int local_94;
   undefined2 local_84 [2];
   
   if (*(byte *)(param_3 + 0x12) < 2) {
-    piVar2 = (int *)(param_2 + 0x12a);
-    iVar19 = sidechannel_client_get_chunk_size(*(undefined8 *)(param_2 + 0xa0));
-    *piVar2 = *piVar2 + 1;
-    local_84[0] = ntf_packer_get_iter(param_6 - iVar19);
-    puVar20 = (ushort *)ntf_packer_next(local_84,param_5,param_2 + 0xa8);
-    dVar16 = _DAT_0012cc80;
-    fVar15 = DAT_0012cc7c;
-    fVar14 = _DAT_0012a068;
-    uVar28 = (undefined4)(in_stack_fffffffffffffe60 >> 0x20);
+    piVar1 = (int *)(param_2 + 0x12a);
+    iVar17 = sidechannel_client_get_chunk_size(*(undefined4 **)(param_2 + 0xa0));
+    *piVar1 = *piVar1 + 1;
+    lVar19 = ntf_packer_get_iter((ulong)(uint)(param_6 - iVar17));
+    local_84[0] = (undefined2)lVar19;
+    puVar20 = ntf_packer_next((byte *)local_84,param_5,(ushort *)(param_2 + 0xa8));
+    dVar15 = _DAT_0012cc80;
+    fVar14 = DAT_0012cc7c;
+    fVar13 = _DAT_0012a068;
     if (puVar20 == (ushort *)0x0) {
-      bVar18 = *(byte *)(param_2 + 0x1d);
+      bVar6 = *(byte *)(param_2 + 0x1d);
     }
     else {
-      pbVar3 = (byte *)(param_2 + 0x1d);
-      fVar34 = local_c8;
+      pbVar2 = (byte *)(param_2 + 0x1d);
+      fVar28 = local_c8;
       do {
-        local_c8._2_2_ = (undefined2)((uint)fVar34 >> 0x10);
-        puVar27 = (ulong *)(puVar20 + 1);
-        uVar25 = *puVar20;
-        uVar35 = (undefined4)((ulong)in_stack_fffffffffffffe68 >> 0x20);
-        uVar28 = (undefined4)(in_stack_fffffffffffffe60 >> 0x20);
-        local_c8 = fVar34;
-        switch(uVar25 & 0x1f) {
+        local_c8._2_2_ = (undefined2)((uint)fVar28 >> 0x10);
+        puVar26 = (ulong *)(puVar20 + 1);
+        uVar24 = *puVar20;
+        local_c8 = fVar28;
+        switch(uVar24 & 0x1f) {
         case 0:
-          if ((uint)(byte)*puVar27 != (uint)*(byte *)(param_2 + 0x162)) {
-            in_stack_fffffffffffffe68 = (undefined *)CONCAT44(uVar35,(uint)(byte)*puVar27);
-            in_stack_fffffffffffffe60 = CONCAT44(uVar28,(uint)*(byte *)(param_2 + 0x162));
+          if ((byte)*puVar26 != *(byte *)(param_2 + 0x162)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xc3,
-                       "Controller %08xxxxxxxxx battery level changed: %u%% -> %u%%",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            uVar28 = NEON_ucvtf((uint)(byte)*puVar27);
-            *(undefined4 *)(param_2 + 0x499) = uVar28;
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xc3,
+                       "Controller %08xxxxxxxxx battery level changed: %u%% -> %u%%");
+            uVar27 = NEON_ucvtf((uint)(byte)*puVar26);
+            *(undefined4 *)(param_2 + 0x499) = uVar27;
             pulsar_mgr_trigger_device_change();
           }
           break;
         case 1:
           *(undefined4 *)(param_2 + 0x14e) = 0;
-          uVar33 = *puVar27;
-          puVar23 = *(undefined **)(param_2 + 0x13a);
+          uVar33 = *puVar26;
+          lVar23 = *(long *)(param_2 + 0x13a);
           uVar31 = (ulong)(uint6)uVar33;
-          lVar10 = uVar31 - (long)puVar23;
-          lVar21 = -lVar10;
-          if (-1 < lVar10) {
-            lVar21 = lVar10;
+          lVar9 = uVar31 - lVar23;
+          lVar19 = -lVar9;
+          if (-1 < lVar9) {
+            lVar19 = lVar9;
           }
-          if (lVar21 < 0xbb81) {
-            if (0 < lVar10) {
+          if (lVar19 < 0xbb81) {
+            if (0 < lVar9) {
               *(undefined4 *)(param_2 + 0x14a) = 0;
               *(undefined2 *)(param_2 + 0x156) = 0;
-              iVar26 = 0;
-              iVar19 = *(int *)(param_2 + 0x142) + 1;
-              *(int *)(param_2 + 0x142) = iVar19;
-              if ((puVar23 != (undefined *)0x0) && (0x833 < lVar10)) {
-                if (*pbVar3 == 0) {
-                  auVar7 = SEXT816(lVar10 + 1000) * SEXT816(0x20c49ba5e353f7cf);
-                  iVar26 = (auVar7._9_4_ - (auVar7._12_4_ >> 0x1f)) + -1;
+              iVar25 = 0;
+              iVar17 = *(int *)(param_2 + 0x142) + 1;
+              *(int *)(param_2 + 0x142) = iVar17;
+              if ((lVar23 != 0) && (0x833 < lVar9)) {
+                if (*pbVar2 == 0) {
+                  auVar7 = SEXT816(lVar9 + 1000) * SEXT816(0x20c49ba5e353f7cf);
+                  iVar25 = (auVar7._9_4_ - (auVar7._12_4_ >> 0x1f)) + -1;
                 }
                 else {
-                  iVar26 = 0;
+                  iVar25 = 0;
                 }
               }
-              uVar1 = *(int *)(param_2 + 0x15a) + 1;
-              uVar5 = *(int *)(param_2 + 0x146) + iVar26;
-              *(uint *)(param_2 + 0x146) = uVar5;
-              *(uint *)(param_2 + 0x15a) = uVar1;
-              if (89999 < uVar1) {
-                uVar1 = uVar5 + iVar19;
-                fVar34 = ((float)uVar5 * fVar14) / (float)uVar1;
-                in_stack_fffffffffffffe68 = (undefined *)CONCAT44(uVar35,uVar1);
-                in_stack_fffffffffffffe60 = CONCAT44(uVar28,uVar5);
+              uVar18 = *(int *)(param_2 + 0x15a) + 1;
+              uVar4 = *(int *)(param_2 + 0x146) + iVar25;
+              *(uint *)(param_2 + 0x146) = uVar4;
+              *(uint *)(param_2 + 0x15a) = uVar18;
+              if (89999 < uVar18) {
                 syncboss_log_fmt_str
-                          ((double)fVar34,"SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0x3d
-                           ,"%08xxxxxxxxx: %d missed/%d expected (PER %3.2f%%)",
-                           *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                           in_stack_fffffffffffffe68);
+                          ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0x3d
+                           ,"%08xxxxxxxxx: %d missed/%d expected (PER %3.2f%%)");
                 syncboss_telemetry_send_imu_sample_loss_info
-                          (fVar34,*(undefined4 *)(param_2 + 0x146));
+                          ((ulong)(uint)(((float)uVar4 * fVar13) / (float)(uVar4 + iVar17)),
+                           *(undefined4 *)(param_2 + 0x146));
                 *(undefined4 *)(param_2 + 0x15a) = 0;
               }
               *(ulong *)(param_2 + 0x13a) = (ulong)*(uint6 *)(puVar20 + 1);
-              local_e0 = *(ulong *)(param_2 + 8);
+              local_e0 = *(undefined8 *)(param_2 + 8);
               uStack_d8 = (ulong)*(uint6 *)(puVar20 + 1);
               bStack_cd = 0;
               bStack_ce = 0;
               bStack_cf = 0;
               local_d0 = 0;
-              fVar34 = *(float *)(param_2 + 0x441);
+              fVar28 = *(float *)(param_2 + 0x441);
               fVar30 = *(float *)(param_2 + 0x445);
               uVar29 = NEON_scvtf(CONCAT44((int)(short)puVar20[5],(int)(short)puVar20[4]),4);
-              fStack_cc = (float)uVar29 * fVar34 * 9.80665;
-              local_c8 = (float)((ulong)uVar29 >> 0x20) * fVar34 * 9.80665;
+              fStack_cc = (float)uVar29 * fVar28 * 9.80665;
+              local_c8 = (float)((ulong)uVar29 >> 0x20) * fVar28 * 9.80665;
               uVar29 = NEON_scvtf(CONCAT44((int)(short)puVar20[8],(int)(short)puVar20[7]),4);
-              dVar11 = (double)((float)uVar29 * fVar30) * 0.017453292519943295;
-              dVar12 = (double)((float)((ulong)uVar29 >> 0x20) * fVar30) * 0.017453292519943295;
-              auVar7._8_4_ = SUB84(dVar12,0);
-              auVar7._0_8_ = dVar11;
-              auVar7._12_4_ = (int)((ulong)dVar12 >> 0x20);
-              local_c0 = CONCAT44((float)auVar7._8_8_,(float)dVar11);
-              local_c4 = fVar34 * (float)(int)(short)puVar20[6] * fVar15;
+              dVar10 = (double)((float)uVar29 * fVar30) * 0.017453292519943295;
+              dVar11 = (double)((float)((ulong)uVar29 >> 0x20) * fVar30) * 0.017453292519943295;
+              auVar7._8_4_ = SUB84(dVar11,0);
+              auVar7._0_8_ = dVar10;
+              auVar7._12_4_ = (int)((ulong)dVar11 >> 0x20);
+              local_c0 = CONCAT44((float)auVar7._8_8_,(float)dVar10);
+              local_c4 = fVar28 * (float)(int)(short)puVar20[6] * fVar14;
               uStack_b8 = CONCAT44(uStack_b8._4_4_,
-                                   (float)((double)(fVar30 * (float)(int)(short)puVar20[9]) * dVar16
+                                   (float)((double)(fVar30 * (float)(int)(short)puVar20[9]) * dVar15
                                           ));
               add_stream_data_to_history(param_1,3,&local_e0,0x30);
-              local_a0 = *(ulong *)(param_2 + 8);
-              uVar29 = 0x14;
+              local_a0 = *(undefined8 *)(param_2 + 8);
+              uVar27 = 0x14;
               puVar22 = &local_a0;
               local_98 = 1;
-              uVar32 = 0x10;
-              local_94 = iVar26;
+              iVar17 = 0x10;
+              local_94 = iVar25;
               goto LAB_00120470;
             }
-            uVar1 = *(int *)(param_2 + 0x14a) + 1;
-            *(uint *)(param_2 + 0x14a) = uVar1;
-            if (uVar1 % 0xd == 0) {
-              in_stack_fffffffffffffe60 = (ulong)(uint6)*puVar27;
+            uVar18 = *(int *)(param_2 + 0x14a) + 1;
+            *(uint *)(param_2 + 0x14a) = uVar18;
+            if (uVar18 % 0xd == 0) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x51,
-                         "%08xxxxxxxxx: IMU stall, cur = %lu, last = %lu, delta = %ld, iter = %u",
-                         *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,puVar23,lVar10,
-                         uVar1);
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",0x51,
+                         "%08xxxxxxxxx: IMU stall, cur = %lu, last = %lu, delta = %ld, iter = %u");
               syncboss_telemetry_send_input_imu_stall_event
                         (*(undefined4 *)(param_2 + 0x14a),
-                         (int)(SUB168(SEXT816(lVar10) * SEXT816(0x20c49ba5e353f7cf),8) >> 7) -
-                         (SUB164(SEXT816(lVar10) * SEXT816(0x20c49ba5e353f7cf),0xc) >> 0x1f));
-              in_stack_fffffffffffffe68 = puVar23;
+                         (int)(SUB168(SEXT816(lVar9) * SEXT816(0x20c49ba5e353f7cf),8) >> 7) -
+                         (SUB164(SEXT816(lVar9) * SEXT816(0x20c49ba5e353f7cf),0xc) >> 0x1f));
             }
           }
           else {
-            uVar25 = *(ushort *)(param_2 + 0x156);
-            if (((puVar23 != (undefined *)0x0) &&
-                (((uint)uVar25 + (uVar25 / 0xfa) * -0xfa & 0xffff) == 0)) && (*pbVar3 == 0)) {
+            uVar24 = *(ushort *)(param_2 + 0x156);
+            if (((lVar23 != 0) && (((uint)uVar24 + (uVar24 / 0xfa) * -0xfa & 0xffff) == 0)) &&
+               (*pbVar2 == 0)) {
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"syncboss_hal_input_controller.c",0x6f,
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_controller.c",0x6f,
                          "%08xxxxxxxxx: IMU corrupt: cur = %lu, last = %lu, delta = %ld, a = {%d, %d, %d}, g = {%d, %d, %d}"
-                         ,*(undefined4 *)(param_2 + 0xc),uVar31,puVar23,lVar10,
-                         (int)(short)puVar20[4],(int)(short)puVar20[5],(int)(short)puVar20[6],
-                         (int)(short)puVar20[7],(int)(short)puVar20[8],(int)(short)puVar20[9]);
-              in_stack_fffffffffffffe60 = uVar31;
+                        );
               syncboss_telemetry_send_input_imu_corrupted_event
-                        ((ulong)((uint6)uVar33 >> 3) / 0x7d,*(ulong *)(param_2 + 0x13a) / 1000,
-                         (int)(SUB168(SEXT816(lVar10) * SEXT816(0x20c49ba5e353f7cf),8) >> 7) -
-                         (SUB164(SEXT816(lVar10) * SEXT816(0x20c49ba5e353f7cf),0xc) >> 0x1f),
-                         puVar20 + 4,puVar20 + 7);
-              uVar25 = *(ushort *)(param_2 + 0x156);
+                        ((int)((ulong)((uint6)uVar33 >> 3) / 0x7d),
+                         (int)(*(ulong *)(param_2 + 0x13a) / 1000),
+                         (int)(SUB168(SEXT816(lVar9) * SEXT816(0x20c49ba5e353f7cf),8) >> 7) -
+                         (SUB164(SEXT816(lVar9) * SEXT816(0x20c49ba5e353f7cf),0xc) >> 0x1f),
+                         (short *)(puVar20 + 4),(short *)(puVar20 + 7));
+              uVar24 = *(ushort *)(param_2 + 0x156);
               uVar31 = (ulong)*(uint6 *)(puVar20 + 1);
-              in_stack_fffffffffffffe68 = puVar23;
             }
             *(ulong *)(param_2 + 0x13a) = uVar31;
-            *(ushort *)(param_2 + 0x156) = uVar25 + 1;
+            *(ushort *)(param_2 + 0x156) = uVar24 + 1;
           }
           break;
         default:
           if ((code *)*param_7 != (code *)0x0) {
-            (*(code *)*param_7)(param_1,piVar2,param_2,uVar25 & 0x1f,puVar27,uVar25 >> 5 & 0x7f);
+            (*(code *)*param_7)(param_1,piVar1,param_2,uVar24 & 0x1f,puVar26,uVar24 >> 5 & 0x7f);
           }
           break;
         case 4:
-          lVar21 = get_syncboss_pulsar_type_info(*(undefined4 *)(param_2 + 0x10));
-          uVar17 = DAT_00159fa8;
-          if (lVar21 == 0) {
-            uVar31 = syncboss_logging_should_rate_limit(&DAT_00159fa0,600000);
+          pcVar21 = get_syncboss_pulsar_type_info((ulong)*(uint *)(param_2 + 0x10));
+          if (pcVar21 == (char *)0x0) {
+            uVar31 = syncboss_logging_should_rate_limit((ulong *)&DAT_00159fa0,600000);
             if ((uVar31 & 1) == 0) {
-              in_stack_fffffffffffffe60 =
-                   CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),*(undefined4 *)(param_2 + 0x10)
-                           );
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,4,"syncboss_hal_input_controller.c",0x144,
-                         "s:%u Failed to retrieve Pulsar type info for Pulsar type 0x%08x",uVar17,
-                         in_stack_fffffffffffffe60);
+                        ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_controller.c",0x144,
+                         "s:%u Failed to retrieve Pulsar type info for Pulsar type 0x%08x");
             }
           }
-          else if (*(int *)(lVar21 + 0x94) == 1) {
-            bVar18 = is_shutter_sixty_hz();
-            if ((bVar18 & 1) == ((byte)*puVar27 >> 4 & 1)) {
+          else if (*(int *)(pcVar21 + 0x94) == 1) {
+            bVar16 = is_shutter_sixty_hz();
+            if (bVar16 == (bool)((byte)*puVar26 >> 4 & 1)) {
               *(undefined2 *)(param_2 + 0x158) = 0;
             }
             else {
               local_e0 = CONCAT44(local_e0._4_4_,0x8235);
               if ((uint)*(ushort *)(param_2 + 0x158) + (*(ushort *)(param_2 + 0x158) / 500) * -500
                   == 0) {
-                uVar33 = get_shutter_period_us(&local_e0);
-                uVar31 = local_e0;
-                if ((uVar33 & 1) != 0) {
-                  uVar33 = *puVar27;
-                  in_stack_fffffffffffffe68 = &UNK_0012e688;
-                  if ((bVar18 & 1) == 0) {
-                    in_stack_fffffffffffffe68 = &DAT_0012e68d;
-                  }
-                  puVar23 = &UNK_0012e688;
-                  if (((byte)uVar33 & 0x10) == 0) {
-                    puVar23 = &DAT_0012e68d;
-                  }
-                  in_stack_fffffffffffffe60 =
-                       CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(undefined4)local_e0);
+                uVar31 = get_shutter_period_us((int *)&local_e0);
+                if ((uVar31 & 1) != 0) {
+                  uVar31 = *puVar26;
+                  iVar17 = (int)local_e0;
                   syncboss_log_fmt_str
-                            ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x8b,
+                            ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",
+                             0x8b,
                              "%08xxxxxxxxx: Shutter / IRLED mismatch, shutter period = %u, shutter framerate = %s, IRLED framerate = %s"
-                             ,*(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                             in_stack_fffffffffffffe68,puVar23);
+                            );
                   syncboss_telemetry_send_input_shutter_irled_mismatch_event
-                            (bVar18 & 1,(byte)uVar33 >> 4 & 1,uVar31 & 0xffffffff);
-                  pulsar_mgr_set_led_period_us(local_e0 & 0xffffffff);
+                            ((uint)bVar16,(byte)((byte)uVar31 >> 4) & 1,iVar17);
+                  pulsar_mgr_set_led_period_us((int)local_e0);
                 }
               }
               *(short *)(param_2 + 0x158) = *(short *)(param_2 + 0x158) + 1;
@@ -20078,116 +19602,75 @@ void controller_process_notification
           }
           break;
         case 6:
-          bVar18 = (byte)*puVar27;
-          bVar6 = *(byte *)(param_2 + 0x1ae);
-          if ((bVar18 & 1) != (bVar6 & 1)) {
-            in_stack_fffffffffffffe68 =
-                 (undefined *)(CONCAT44(uVar35,(uint)bVar18) & 0xffffffff00000001);
-            in_stack_fffffffffffffe60 = CONCAT44(uVar28,(uint)bVar6) & 0xffffffff00000001;
+          bVar6 = (byte)*puVar26;
+          bVar5 = *(byte *)(param_2 + 0x1ae);
+          if ((bVar6 & 1) != (bVar5 & 1)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xb5,
-                       "Controller %08xxxxxxxxx state change: low_power %i -> %i",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            bVar18 = (byte)*puVar27;
-            bVar6 = *(byte *)(param_2 + 0x1ae);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xb5,
+                       "Controller %08xxxxxxxxx state change: low_power %i -> %i");
+            bVar6 = (byte)*puVar26;
+            bVar5 = *(byte *)(param_2 + 0x1ae);
           }
-          if ((bVar18 >> 1 & 1) != (bVar6 >> 1 & 1)) {
-            in_stack_fffffffffffffe68 =
-                 (undefined *)
-                 (CONCAT44((int)((ulong)in_stack_fffffffffffffe68 >> 0x20),(uint)(bVar18 >> 1)) &
-                 0xffffffff00000001);
-            in_stack_fffffffffffffe60 =
-                 CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(uint)(bVar6 >> 1)) &
-                 0xffffffff00000001;
+          if ((bVar6 >> 1 & 1) != (bVar5 >> 1 & 1)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xb5,
-                       "Controller %08xxxxxxxxx state change: assert %i -> %i",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            bVar18 = (byte)*puVar27;
-            bVar6 = *(byte *)(param_2 + 0x1ae);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xb5,
+                       "Controller %08xxxxxxxxx state change: assert %i -> %i");
+            bVar6 = (byte)*puVar26;
+            bVar5 = *(byte *)(param_2 + 0x1ae);
           }
-          if ((bVar18 >> 2 & 1) != (bVar6 >> 2 & 1)) {
-            in_stack_fffffffffffffe68 =
-                 (undefined *)
-                 (CONCAT44((int)((ulong)in_stack_fffffffffffffe68 >> 0x20),(uint)(bVar18 >> 2)) &
-                 0xffffffff00000001);
-            in_stack_fffffffffffffe60 =
-                 CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(uint)(bVar6 >> 2)) &
-                 0xffffffff00000001;
+          if ((bVar6 >> 2 & 1) != (bVar5 >> 2 & 1)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xb5,
-                       "Controller %08xxxxxxxxx state change: cap_touch_err %i -> %i",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            bVar18 = (byte)*puVar27;
-            bVar6 = *(byte *)(param_2 + 0x1ae);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xb5,
+                       "Controller %08xxxxxxxxx state change: cap_touch_err %i -> %i");
+            bVar6 = (byte)*puVar26;
+            bVar5 = *(byte *)(param_2 + 0x1ae);
           }
-          if ((bVar18 >> 3 & 1) != (bVar6 >> 3 & 1)) {
-            in_stack_fffffffffffffe68 =
-                 (undefined *)
-                 (CONCAT44((int)((ulong)in_stack_fffffffffffffe68 >> 0x20),(uint)(bVar18 >> 3)) &
-                 0xffffffff00000001);
-            in_stack_fffffffffffffe60 =
-                 CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(uint)(bVar6 >> 3)) &
-                 0xffffffff00000001;
+          if ((bVar6 >> 3 & 1) != (bVar5 >> 3 & 1)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xb5,
-                       "Controller %08xxxxxxxxx state change: imu_err %i -> %i",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            bVar18 = (byte)*puVar27;
-            bVar6 = *(byte *)(param_2 + 0x1ae);
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xb5,
+                       "Controller %08xxxxxxxxx state change: imu_err %i -> %i");
+            bVar6 = (byte)*puVar26;
+            bVar5 = *(byte *)(param_2 + 0x1ae);
           }
-          if ((bVar18 >> 4 & 1) != (bVar6 >> 4 & 1)) {
-            in_stack_fffffffffffffe68 =
-                 (undefined *)
-                 (CONCAT44((int)((ulong)in_stack_fffffffffffffe68 >> 0x20),(uint)(bVar18 >> 4)) &
-                 0xffffffff00000001);
-            in_stack_fffffffffffffe60 =
-                 CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(uint)(bVar6 >> 4)) &
-                 0xffffffff00000001;
+          if ((bVar6 >> 4 & 1) != (bVar5 >> 4 & 1)) {
             syncboss_log_fmt_str
-                      ("SyncBossHAL",0,0,2,"syncboss_hal_input_controller.c",0xb5,
-                       "Controller %08xxxxxxxxx state change: asleep %i -> %i",
-                       *(undefined4 *)(param_2 + 0xc),in_stack_fffffffffffffe60,
-                       in_stack_fffffffffffffe68);
-            bVar18 = (byte)*puVar27 >> 4 & 1;
-            if (bVar18 != (*(byte *)(param_2 + 0x1ae) >> 4 & 1)) {
-              *pbVar3 = bVar18;
+                      ("SyncBossHAL",(undefined *)0x0,0,2,"syncboss_hal_input_controller.c",0xb5,
+                       "Controller %08xxxxxxxxx state change: asleep %i -> %i");
+            bVar6 = (byte)*puVar26 >> 4 & 1;
+            if (bVar6 != (*(byte *)(param_2 + 0x1ae) >> 4 & 1)) {
+              *pbVar2 = bVar6;
               pulsar_mgr_trigger_device_change();
             }
           }
           break;
         case 8:
-          local_e0 = *(ulong *)(param_2 + 8);
-          uVar29 = 0x18;
+          local_e0 = *(undefined8 *)(param_2 + 8);
+          uVar27 = 0x18;
           puVar22 = &local_e0;
-          uVar32 = 0x20;
+          iVar17 = 0x20;
           uStack_d8 = (ulong)*(uint6 *)(param_2 + 0x16e);
-          uVar24 = *(undefined8 *)(puVar20 + 1);
-          local_d0 = (byte)uVar24;
-          bStack_cf = (byte)((ulong)uVar24 >> 8);
-          bStack_ce = (byte)((ulong)uVar24 >> 0x10);
-          bStack_cd = (byte)((ulong)uVar24 >> 0x18);
-          fStack_cc = (float)((ulong)uVar24 >> 0x20);
+          uVar29 = *(undefined8 *)(puVar20 + 1);
+          local_d0 = (byte)uVar29;
+          bStack_cf = (byte)((ulong)uVar29 >> 8);
+          bStack_ce = (byte)((ulong)uVar29 >> 0x10);
+          bStack_cd = (byte)((ulong)uVar29 >> 0x18);
+          fStack_cc = (float)((ulong)uVar29 >> 0x20);
           local_c8 = (float)CONCAT22(local_c8._2_2_,puVar20[5]);
 LAB_00120470:
-          add_stream_data_to_history(param_1,uVar29,puVar22,uVar32);
+          add_stream_data_to_history(param_1,uVar27,puVar22,iVar17);
           break;
         case 0xb:
-          if (0 < (long)((*puVar27 & 0xffffffffffff) - *(long *)(param_2 + 0x13a))) {
-            *(ulong *)(param_2 + 0x13a) = *puVar27 & 0xffffffffffff;
-            local_e0 = *(ulong *)(param_2 + 8);
-            uVar29 = 0xb;
+          if (0 < (long)((*puVar26 & 0xffffffffffff) - *(long *)(param_2 + 0x13a))) {
+            *(ulong *)(param_2 + 0x13a) = *puVar26 & 0xffffffffffff;
+            local_e0 = *(undefined8 *)(param_2 + 8);
+            uVar27 = 0xb;
             puVar22 = &local_e0;
-            uVar32 = 0x30;
+            iVar17 = 0x30;
             uVar31 = *(ulong *)(puVar20 + 1);
             uStack_d8 = uVar31 & 0xffffffffffff;
-            uVar25 = (ushort)(uVar31 >> 0x30) & 0x3ff;
-            local_d0 = (byte)uVar25;
-            bStack_cf = (byte)(uVar25 >> 8);
+            uVar24 = (ushort)(uVar31 >> 0x30) & 0x3ff;
+            local_d0 = (byte)uVar24;
+            bStack_cf = (byte)(uVar24 >> 8);
             bStack_ce = (byte)(uVar31 >> 0x3a);
             fStack_cc = *(float *)(puVar20 + 5);
             local_c8 = *(float *)(puVar20 + 7);
@@ -20197,77 +19680,72 @@ LAB_00120470:
             goto LAB_00120470;
           }
         }
-        uVar17 = DAT_00159fb8;
-        uVar25 = *puVar20;
-        switch(uVar25 & 0x1f) {
+        switch(*puVar20 & 0x1f) {
         case 0:
-          *(byte *)(param_2 + 0x162) = (byte)*puVar27;
+          *(byte *)(param_2 + 0x162) = (byte)*puVar26;
           *(int *)(param_2 + 0x166) = *(int *)(param_2 + 0x166) + 1;
-          *(int *)(param_2 + 0x16a) = *piVar2;
+          *(int *)(param_2 + 0x16a) = *piVar1;
           break;
         case 1:
           uVar29 = *(undefined8 *)(puVar20 + 5);
-          uVar31 = *puVar27;
+          uVar31 = *puVar26;
           *(ushort *)(param_2 + 0x17e) = puVar20[9];
           *(undefined8 *)(param_2 + 0x176) = uVar29;
           *(ulong *)(param_2 + 0x16e) = uVar31;
           *(int *)(param_2 + 0x182) = *(int *)(param_2 + 0x182) + 1;
-          *(int *)(param_2 + 0x186) = *piVar2;
+          *(int *)(param_2 + 0x186) = *piVar1;
           break;
         case 2:
-          *(int *)(param_2 + 0x18a) = (int)*puVar27;
+          *(int *)(param_2 + 0x18a) = (int)*puVar26;
           *(int *)(param_2 + 0x18e) = *(int *)(param_2 + 0x18e) + 1;
-          *(int *)(param_2 + 0x192) = *piVar2;
+          *(int *)(param_2 + 0x192) = *piVar1;
           break;
         case 3:
-          uVar31 = *puVar27;
+          uVar31 = *puVar26;
           *(char *)(param_2 + 0x198) = (char)puVar20[2];
           *(ushort *)(param_2 + 0x196) = (ushort)uVar31;
           *(int *)(param_2 + 0x19a) = *(int *)(param_2 + 0x19a) + 1;
-          *(int *)(param_2 + 0x19e) = *piVar2;
+          *(int *)(param_2 + 0x19e) = *piVar1;
           break;
         case 4:
-          *(byte *)(param_2 + 0x1a2) = (byte)*puVar27;
+          *(byte *)(param_2 + 0x1a2) = (byte)*puVar26;
           *(int *)(param_2 + 0x1a6) = *(int *)(param_2 + 0x1a6) + 1;
-          *(int *)(param_2 + 0x1aa) = *piVar2;
+          *(int *)(param_2 + 0x1aa) = *piVar1;
           break;
         default:
           if ((code *)param_7[1] == (code *)0x0) {
-            uVar31 = syncboss_logging_should_rate_limit(&DAT_00159fb0,5000);
+            uVar31 = syncboss_logging_should_rate_limit((ulong *)&DAT_00159fb0,5000);
             if ((uVar31 & 1) == 0) {
-              in_stack_fffffffffffffe60 =
-                   CONCAT44((int)(in_stack_fffffffffffffe60 >> 0x20),(uint)uVar25) &
-                   0xffffffff0000001f;
               syncboss_log_fmt_str
-                        ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x1cc,
-                         "s:%u Unknown chunk type %d",uVar17,in_stack_fffffffffffffe60);
+                        ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",0x1cc,
+                         "s:%u Unknown chunk type %d");
             }
           }
           else {
-            (*(code *)param_7[1])(piVar2,uVar25 & 0x1f,puVar27);
+            (*(code *)param_7[1])(piVar1,*puVar20 & 0x1f,puVar26);
           }
           break;
         case 6:
-          *(byte *)(param_2 + 0x1ae) = (byte)*puVar27;
+          *(byte *)(param_2 + 0x1ae) = (byte)*puVar26;
           *(int *)(param_2 + 0x1b2) = *(int *)(param_2 + 0x1b2) + 1;
-          *(int *)(param_2 + 0x1b6) = *piVar2;
+          *(int *)(param_2 + 0x1b6) = *piVar1;
           break;
         case 8:
-          uVar31 = *puVar27;
+          uVar31 = *puVar26;
           *(ushort *)(param_2 + 0x1c2) = puVar20[5];
           *(ulong *)(param_2 + 0x1ba) = uVar31;
           *(int *)(param_2 + 0x1c6) = *(int *)(param_2 + 0x1c6) + 1;
-          *(int *)(param_2 + 0x1ca) = *piVar2;
+          *(int *)(param_2 + 0x1ca) = *piVar1;
           break;
         case 9:
-          uVar31 = *puVar27;
+          uVar31 = *puVar26;
           *(undefined8 *)(param_2 + 0x1d6) = *(undefined8 *)(puVar20 + 5);
           *(ulong *)(param_2 + 0x1ce) = uVar31;
           *(int *)(param_2 + 0x1de) = *(int *)(param_2 + 0x1de) + 1;
-          *(int *)(param_2 + 0x1e2) = *piVar2;
+          *(int *)(param_2 + 0x1e2) = *piVar1;
           break;
         case 0xb:
-          uVar31 = *puVar27;
+          uVar31 = *puVar26;
           uVar32 = *(undefined8 *)(puVar20 + 0xd);
           uVar29 = *(undefined8 *)(puVar20 + 9);
           *(undefined8 *)(param_2 + 0x1ee) = *(undefined8 *)(puVar20 + 5);
@@ -20275,43 +19753,40 @@ LAB_00120470:
           *(undefined8 *)(param_2 + 0x1fe) = uVar32;
           *(undefined8 *)(param_2 + 0x1f6) = uVar29;
           *(int *)(param_2 + 0x206) = *(int *)(param_2 + 0x206) + 1;
-          *(int *)(param_2 + 0x20a) = *piVar2;
+          *(int *)(param_2 + 0x20a) = *piVar1;
         }
-        puVar20 = (ushort *)ntf_packer_next(local_84,param_5,param_2 + 0xa8);
-        uVar28 = (undefined4)(in_stack_fffffffffffffe60 >> 0x20);
-        fVar34 = local_c8;
+        puVar20 = ntf_packer_next((byte *)local_84,param_5,(ushort *)(param_2 + 0xa8));
+        fVar28 = local_c8;
       } while (puVar20 != (ushort *)0x0);
-      bVar18 = *pbVar3;
+      bVar6 = *pbVar2;
     }
-    if ((bVar18 == 0) && (0xf9 < *(uint *)(param_2 + 0x14e))) {
-      piVar4 = (int *)(param_2 + 0x152);
-      iVar19 = *piVar4;
-      *piVar4 = iVar19 + 1;
+    if ((bVar6 == 0) && (0xf9 < *(uint *)(param_2 + 0x14e))) {
+      piVar3 = (int *)(param_2 + 0x152);
+      *piVar3 = *piVar3 + 1;
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x231,
-                 "No IMU data in notifications received from %08xxxxxxxxx\noccurrence count = %u",
-                 *(undefined4 *)(param_2 + 0xc),CONCAT44(uVar28,iVar19 + 1));
+                ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",0x231,
+                 "No IMU data in notifications received from %08xxxxxxxxx\noccurrence count = %u");
       *(undefined4 *)(param_2 + 0x14e) = 0;
-      syncboss_telemtry_send_input_imu_health_event(*piVar4);
+      syncboss_telemtry_send_input_imu_health_event(*piVar3);
     }
     local_c0 = 0;
     local_c8._0_2_ = 0;
     local_c8._2_2_ = 0;
     local_c4 = 0.0;
     fStack_cc = 0.0;
-    local_e0 = *(ulong *)(param_2 + 8);
+    local_e0 = *(undefined8 *)(param_2 + 8);
     uStack_d8 = (ulong)*(uint6 *)(param_2 + 0x16e);
-    bVar18 = *(byte *)(param_2 + 0x1a2);
-    local_d0 = bVar18 & 1;
-    bStack_cf = bVar18 >> 1 & 1;
-    bStack_ce = bVar18 >> 3 & 1;
-    bStack_cd = bVar18 >> 2 & 1;
-    uVar13 = *(uint3 *)(param_2 + 0x196);
+    bVar6 = *(byte *)(param_2 + 0x1a2);
+    local_d0 = bVar6 & 1;
+    bStack_cf = bVar6 >> 1 & 1;
+    bStack_ce = bVar6 >> 3 & 1;
+    bStack_cd = bVar6 >> 2 & 1;
+    uVar12 = *(uint3 *)(param_2 + 0x196);
     uVar33 = CONCAT44(-(uint)(0 < *(short *)(param_2 + 0x18c)),
                       -(uint)(0 < *(short *)(param_2 + 0x18a))) & 0x1fffe0001fffe00 ^
              0x4700000047000000;
-    uVar31 = (ulong)CONCAT34(uVar13,(uint)uVar13) & 0xfff00000fff;
-    uVar29 = NEON_ushl((ulong)CONCAT34(uVar13,(uint)uVar13),
+    uVar31 = (ulong)CONCAT34(uVar12,(uint)uVar12) & 0xfff00000fff;
+    uVar29 = NEON_ushl((ulong)CONCAT34(uVar12,(uint)uVar12),
                        CONCAT44(-(int)((ulong)DAT_0012e200 >> 0x20),-(int)DAT_0012e200),4);
     local_a8._0_1_ = *(byte *)(param_2 + 0x162);
     uVar32 = NEON_scvtf(CONCAT44((int)*(short *)(param_2 + 0x18c),(int)*(short *)(param_2 + 0x18a)),
@@ -20338,33 +19813,33 @@ LAB_00120470:
     }
     local_a8 = (ulong)(byte)local_a8;
     if ((code *)param_7[3] != (code *)0x0) {
-      (*(code *)param_7[3])(local_b0,uVar31,&local_e0,param_1,piVar2,param_2);
+      (*(code *)param_7[3])(local_b0,uVar31,&local_e0,param_1,piVar1,param_2);
     }
-    add_stream_data_to_history(param_1,8,&local_e0,0x40);
-    if (param_4 != 0) {
-      controller_handle_sidechannel_chunk(param_1,param_2,param_4,param_7);
+    uVar18 = add_stream_data_to_history(param_1,8,&local_e0,0x40);
+    uVar31 = (ulong)uVar18;
+    if (param_4 != (byte *)0x0) {
+      uVar31 = controller_handle_sidechannel_chunk(param_1,param_2,param_4,(long)param_7);
     }
   }
   else {
-    syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,3,"syncboss_hal_input_controller.c",0x273,
-               "Unexpected LCON notification register %i");
-    piVar2 = (int *)(param_1 + 0x3040);
+    uVar31 = syncboss_log_fmt_str
+                       ("SyncBossHAL",(undefined *)0x0,1,3,"syncboss_hal_input_controller.c",0x273,
+                        "Unexpected LCON notification register %i");
+    piVar1 = (int *)(param_1 + 0x3040);
     do {
       cVar8 = '\x01';
-      bVar9 = (bool)ExclusiveMonitorPass(piVar2,0x10);
-      if (bVar9) {
-        *piVar2 = *piVar2 + 1;
+      bVar16 = (bool)ExclusiveMonitorPass(piVar1,0x10);
+      if (bVar16) {
+        *piVar1 = *piVar1 + 1;
         cVar8 = ExclusiveMonitorsStatus();
       }
     } while (cVar8 != '\0');
   }
-  return;
+  return uVar31;
 }
 
 
 // ==== 00120818  parse_input_log  size=424
-
 
 undefined8 parse_input_log(byte *param_1,undefined8 *param_2,undefined8 param_3,undefined4 *param_4)
 
@@ -20428,26 +19903,25 @@ undefined8 parse_input_log(byte *param_1,undefined8 *param_2,undefined8 param_3,
   }
 LAB_00120958:
   syncboss_log_fmt_str
-            ("SyncBossHAL",0,1,4,"syncboss_hal_input_helpers.c",0x53,
-             "Failed to parse input log string: \"%s\"",param_1);
+            ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_helpers.c",0x53,
+             "Failed to parse input log string: \"%s\"");
   return 0xffffffea;
 }
 
 
 // ==== 001209c0  handle_input_msg_log  size=328
 
-
-void handle_input_msg_log(long param_1,long param_2,ulong param_3)
+void handle_input_msg_log(long param_1,byte *param_2,ulong param_3)
 
 {
   bool bVar1;
-  bool bVar2;
+  byte bVar2;
   long lVar3;
-  int iVar4;
-  int iVar5;
+  uint uVar4;
+  undefined8 uVar5;
   long lVar6;
   ulong uVar7;
-  int local_a0;
+  uint local_a0;
   undefined4 uStack_9c;
   undefined8 local_98;
   char local_90 [72];
@@ -20456,24 +19930,23 @@ void handle_input_msg_log(long param_1,long param_2,ulong param_3)
   lVar3 = tpidr_el0;
   local_48 = *(long *)(lVar3 + 0x28);
   lVar6 = (param_3 & 0xff) - 1;
+  bVar2 = param_2[lVar6];
   uVar7 = *(ulong *)(param_1 + 8);
-  bVar2 = *(char *)(param_2 + lVar6) != '\0';
-  if (bVar2) {
+  if (bVar2 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_input_helpers.c",0x60,
-               "Log from controller %08xxxxxxxxx, not null-terminated so it may be corrupted",
-               uVar7 >> 0x20);
-    *(undefined1 *)(param_2 + lVar6) = 0;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_helpers.c",0x60,
+               "Log from controller %08xxxxxxxxx, not null-terminated so it may be corrupted");
+    param_2[lVar6] = 0;
   }
   local_a0 = 0;
   uStack_9c = 0;
   local_98 = 0;
-  iVar5 = parse_input_log(param_2,&local_98,&uStack_9c,&local_a0);
-  if (iVar5 != 0) {
+  uVar5 = parse_input_log(param_2,&local_98,&uStack_9c,&local_a0);
+  if ((int)uVar5 != 0) {
     local_a0 = 4;
   }
-  iVar4 = local_a0;
-  bVar1 = 2 < local_a0;
+  uVar4 = local_a0;
+  bVar1 = 2 < (int)local_a0;
   local_90[0x40] = 0;
   local_90[0x28] = '\0';
   local_90[0x29] = '\0';
@@ -20541,8 +20014,9 @@ void handle_input_msg_log(long param_1,long param_2,ulong param_3)
   local_90[0x17] = '\0';
   snprintf(local_90,0x41,"%08xxxxxxxxx",uVar7 >> 0x20);
   syncboss_log_lcon_str
-            ("SyncBossInput",0,iVar5 == 0 && bVar1,iVar4,param_1 + 0x481,param_1 + 0x489,local_90,
-             bVar2,param_2,local_98,uStack_9c);
+            ("SyncBossInput",(undefined *)0x0,(ulong)((int)uVar5 == 0 && bVar1),uVar4,
+             param_1 + 0x481,param_1 + 0x489,local_90,(uint)(bVar2 != 0),param_2,local_98,uStack_9c)
+  ;
   if (*(long *)(lVar3 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
@@ -20552,7 +20026,6 @@ void handle_input_msg_log(long param_1,long param_2,ulong param_3)
 
 
 // ==== 00120b08  pulsar_reg_log_get_type  size=68
-
 
 undefined8 pulsar_reg_log_get_type(uint param_1)
 
@@ -20572,23 +20045,22 @@ undefined8 pulsar_reg_log_get_type(uint param_1)
 
 // ==== 00120b4c  is_input_awake  size=112
 
-
-bool is_input_awake(undefined8 param_1)
+bool is_input_awake(long param_1)
 
 {
   bool bVar1;
   int iVar2;
-  long local_18;
+  uint *local_18;
   
-  local_18 = 0;
+  local_18 = (uint *)0x0;
   iVar2 = pulsar_mgr_input_get_cached_data(param_1,&local_18);
   if (iVar2 == 0) {
-    bVar1 = *(char *)(local_18 + 0x1d) == '\0';
-    pulsar_mgr_input_release_cached_data();
+    bVar1 = *(char *)((long)local_18 + 0x1d) == '\0';
+    pulsar_mgr_input_release_cached_data(local_18);
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_input_helpers.c",0x9f,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_helpers.c",0x9f,
                "Failure reading cache data when attempting to check if input is awake");
     bVar1 = false;
   }
@@ -20598,33 +20070,32 @@ bool is_input_awake(undefined8 param_1)
 
 // ==== 00120bbc  is_device_type  size=184
 
-
-bool is_device_type(undefined8 param_1,uint param_2)
+bool is_device_type(long param_1,uint param_2)
 
 {
   bool bVar1;
   int iVar2;
-  long lVar3;
-  long local_18;
+  char *pcVar3;
+  uint *local_18;
   
-  local_18 = 0;
+  local_18 = (uint *)0x0;
   iVar2 = pulsar_mgr_input_get_cached_data(param_1,&local_18);
   if (iVar2 == 0) {
-    lVar3 = get_syncboss_pulsar_type_info(*(undefined4 *)(local_18 + 0x10));
-    if (lVar3 == 0) {
+    pcVar3 = get_syncboss_pulsar_type_info((ulong)local_18[4]);
+    if (pcVar3 == (char *)0x0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"syncboss_hal_input_helpers.c",0xb7,
+                ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_helpers.c",0xb7,
                  "Unable to get type info while checking device type");
       bVar1 = false;
     }
     else {
-      bVar1 = *(byte *)(lVar3 + 1) == param_2;
+      bVar1 = (byte)pcVar3[1] == param_2;
     }
     pulsar_mgr_input_release_cached_data(local_18);
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_input_helpers.c",0xb1,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_input_helpers.c",0xb1,
                "Failure reading controller cache data while checking device type");
     bVar1 = false;
   }
@@ -20633,7 +20104,6 @@ bool is_device_type(undefined8 param_1,uint param_2)
 
 
 // ==== 00120c74  ext_sync_health_check  size=108
-
 
 void ext_sync_health_check(void)
 
@@ -20652,7 +20122,6 @@ void ext_sync_health_check(void)
 
 // ==== 00120ce0  ext_sync_start  size=32
 
-
 void ext_sync_start(void)
 
 {
@@ -20664,7 +20133,6 @@ void ext_sync_start(void)
 
 // ==== 00120d00  ext_sync_stop  size=28
 
-
 void ext_sync_stop(void)
 
 {
@@ -20675,7 +20143,6 @@ void ext_sync_stop(void)
 
 
 // ==== 00120d1c  ext_sync_update  size=64
-
 
 void ext_sync_update(undefined8 param_1,undefined8 param_2)
 
@@ -20692,8 +20159,9 @@ void ext_sync_update(undefined8 param_1,undefined8 param_2)
 
 // ==== 00120d5c  ext_sync_get_shifted_phase_offset  size=76
 
-
-int ext_sync_get_shifted_phase_offset(uint param_1,long param_2)
+int ext_sync_get_shifted_phase_offset
+              (uint param_1,long param_2,undefined8 param_3,undefined8 param_4,undefined8 param_5,
+              undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   int iVar1;
@@ -20709,12 +20177,11 @@ int ext_sync_get_shifted_phase_offset(uint param_1,long param_2)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/ext_sync/ext_sync.c",
-             0x3d,"Period must be > 0");
+             0x3d,"Period must be > 0",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00120da8  ext_sync_is_connected  size=12
-
 
 undefined1 ext_sync_is_connected(void)
 
@@ -20724,7 +20191,6 @@ undefined1 ext_sync_is_connected(void)
 
 
 // ==== 00120db4  adpcm_encode  size=544
-
 
 undefined4 adpcm_encode(byte *param_1,byte *param_2,ulong param_3,long *param_4)
 
@@ -20858,7 +20324,6 @@ undefined4 adpcm_encode(byte *param_1,byte *param_2,ulong param_3,long *param_4)
 
 // ==== 00120fd4  adpcm_decode  size=428
 
-
 undefined4
 adpcm_decode(byte *param_1,int param_2,long *param_3,ulong param_4,long param_5,ulong param_6)
 
@@ -20958,7 +20423,6 @@ adpcm_decode(byte *param_1,int param_2,long *param_3,ulong param_4,long param_5,
 
 // ==== 00121180  adpcm_get_config  size=144
 
-
 undefined8 adpcm_get_config(char *param_1,long param_2,char *param_3)
 
 {
@@ -21001,21 +20465,20 @@ undefined8 adpcm_get_config(char *param_1,long param_2,char *param_3)
 
 // ==== 00121210  syncboss_perf_get_cpu_load  size=116
 
-
-int syncboss_perf_get_cpu_load(long param_1,undefined8 *param_2)
+int syncboss_perf_get_cpu_load(long *param_1,undefined8 *param_2)
 
 {
   int iVar1;
   undefined8 local_30;
   undefined8 uStack_28;
-  undefined1 local_14 [4];
+  byte local_14 [4];
   
   uStack_28 = 0;
   local_30 = 0;
   local_14[0] = 0x10;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar1 = syncboss_get_data(param_1,0xe5,local_14,0,0,&local_30);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = syncboss_get_data(param_1,0xe5,local_14,(void *)0x0,0,&local_30);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 == 0) {
     param_2[1] = uStack_28;
     *param_2 = local_30;
@@ -21026,19 +20489,19 @@ int syncboss_perf_get_cpu_load(long param_1,undefined8 *param_2)
 
 // ==== 00121284  syncboss_perf_reset_cpu_load  size=104
 
-
-int syncboss_perf_reset_cpu_load(long param_1)
+int syncboss_perf_reset_cpu_load(long *param_1)
 
 {
   int iVar1;
-  undefined1 local_1c [4];
+  byte local_1c [4];
   int local_18 [2];
   
   local_18[0] = 0;
   local_1c[0] = 4;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0xe4,0,0,0x7d,local_18,local_1c);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar1 = syncboss_send_cmd_and_wait_for_response(param_1,0xe4,(void *)0x0,0,0x7d,local_18,local_1c)
+  ;
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (iVar1 != 0) {
     local_18[0] = iVar1;
   }
@@ -21048,10 +20511,10 @@ int syncboss_perf_reset_cpu_load(long param_1)
 
 // ==== 001212ec  process_wireless_device_stats  size=80
 
-
-void process_wireless_device_stats(undefined8 param_1,undefined8 *param_2)
+int process_wireless_device_stats(long param_1,undefined8 *param_2)
 
 {
+  int iVar1;
   undefined8 local_40;
   undefined8 uStack_38;
   undefined8 local_30;
@@ -21067,25 +20530,22 @@ void process_wireless_device_stats(undefined8 param_1,undefined8 *param_2)
   local_28 = (uint)*(byte *)(param_2 + 3);
   uStack_24 = (undefined4)*(undefined8 *)((long)param_2 + 0x19);
   local_20 = (undefined4)((ulong)*(undefined8 *)((long)param_2 + 0x19) >> 0x20);
-  add_stream_data_to_history(param_1,9,&local_40,0x28);
-  return;
+  iVar1 = add_stream_data_to_history(param_1,9,&local_40,0x28);
+  return iVar1;
 }
 
 
 // ==== 0012133c  blob_manager_send_blob  size=144
 
-
-undefined8
-blob_manager_send_blob(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined4 param_4)
+int blob_manager_send_blob(long *param_1,undefined8 param_2,void *param_3,byte param_4)
 
 {
   int iVar1;
-  undefined8 uVar2;
   
   iVar1 = pulsar_write(param_1,param_2,8,param_3,param_4,0x14);
   if ((iVar1 != 0) && (iVar1 = pulsar_write(param_1,param_2,8,param_3,param_4,0x14), iVar1 != 0)) {
-    uVar2 = pulsar_write(param_1,param_2,8,param_3,param_4,0x14);
-    return uVar2;
+    iVar1 = pulsar_write(param_1,param_2,8,param_3,param_4,0x14);
+    return iVar1;
   }
   return 0;
 }
@@ -21093,20 +20553,18 @@ blob_manager_send_blob(undefined8 param_1,undefined8 param_2,undefined8 param_3,
 
 // ==== 001213cc  syncboss_hal_blob_enqueue  size=296
 
-
-undefined8 *
-syncboss_hal_blob_enqueue(undefined8 param_1,undefined8 param_2,undefined8 *param_3,byte param_4)
+long * syncboss_hal_blob_enqueue(long param_1,undefined8 *param_2,long *param_3,byte param_4)
 
 {
   uint uVar1;
   int iVar2;
-  undefined8 *__ptr;
-  undefined8 uVar3;
+  long *__ptr;
+  long lVar3;
   
-  __ptr = (undefined8 *)malloc((ulong)*(uint *)((long)param_3 + 0xc) + 0x60);
-  if (__ptr == (undefined8 *)0x0) {
+  __ptr = (long *)malloc((ulong)*(uint *)((long)param_3 + 0xc) + 0x60);
+  if (__ptr == (long *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_blobs_impl.c",0x5a,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_blobs_impl.c",0x5a,
                "Failed to malloc memory for blob transfer");
   }
   else {
@@ -21116,25 +20574,24 @@ syncboss_hal_blob_enqueue(undefined8 param_1,undefined8 param_2,undefined8 *para
     *(byte *)(__ptr + 9) = param_4 & 1;
     uVar1 = *(uint *)((long)param_3 + 0xc);
     __ptr[0xb] = (ulong)uVar1;
-    uVar3 = *param_3;
+    lVar3 = *param_3;
     *(undefined4 *)(__ptr + 7) = 1;
-    __ptr[8] = uVar3;
+    __ptr[8] = lVar3;
     memcpy(__ptr + 0xc,(void *)param_3[2],(ulong)uVar1);
     iVar2 = worker_thread_enqueue(param_1,blob_task_run,__ptr);
     if (iVar2 == 0) {
       return __ptr + 1;
     }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_blobs_impl.c",0x70,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_blobs_impl.c",0x70,
                "Failed to enqueue blob transfer!");
     free(__ptr);
   }
-  return (undefined8 *)0x0;
+  return (long *)0x0;
 }
 
 
 // ==== 001214f4  blob_task_cancel  size=44
-
 
 undefined8 blob_task_cancel(long param_1)
 
@@ -21153,7 +20610,6 @@ undefined8 blob_task_cancel(long param_1)
 
 // ==== 00121520  blob_task_get_result  size=40
 
-
 undefined8 blob_task_get_result(long param_1,undefined4 *param_2)
 
 {
@@ -21166,7 +20622,6 @@ undefined8 blob_task_get_result(long param_1,undefined4 *param_2)
 
 
 // ==== 00121548  blob_task_destroy  size=44
-
 
 undefined8 blob_task_destroy(void *param_1)
 
@@ -21181,31 +20636,33 @@ undefined8 blob_task_destroy(void *param_1)
 
 // ==== 00121574  blob_task_run  size=100
 
-
-void blob_task_run(undefined8 *param_1)
+undefined4 blob_task_run(undefined8 *param_1)
 
 {
-  undefined4 uVar1;
+  uint uVar1;
+  undefined4 uVar2;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
   
   if (*(int *)(param_1 + 7) == 4) {
     *(undefined4 *)((long)param_1 + 0x54) = 0xffffff83;
   }
   else {
     *(undefined4 *)(param_1 + 7) = 2;
-    uVar1 = blob_manager_send(*param_1,param_1[8],param_1[0xb],param_1 + 0xc,
-                              *(undefined1 *)(param_1 + 9));
-    *(undefined4 *)((long)param_1 + 0x54) = uVar1;
+    uVar1 = blob_manager_send((long *)*param_1,param_1[8],param_1[0xb],(byte *)(param_1 + 0xc),
+                              (ulong)*(byte *)(param_1 + 9),in_x5,in_x6,in_x7);
+    *(uint *)((long)param_1 + 0x54) = uVar1;
     if (*(int *)(param_1 + 7) != 4) {
       *(undefined4 *)(param_1 + 7) = 3;
     }
   }
-  syncboss_promise_signal(param_1 + 1);
-  return;
+  uVar2 = syncboss_promise_signal((int *)(param_1 + 1));
+  return uVar2;
 }
 
 
 // ==== 001215d8  syncboss_hal_blob_enqueue_v2  size=8
-
 
 undefined8 syncboss_hal_blob_enqueue_v2(void)
 
@@ -21216,8 +20673,7 @@ undefined8 syncboss_hal_blob_enqueue_v2(void)
 
 // ==== 001215e0  syncboss_hal_blob_free  size=8
 
-
-void syncboss_hal_blob_free(undefined8 param_1,undefined8 param_2)
+void syncboss_hal_blob_free(undefined8 param_1,long param_2)
 
 {
   blob_manager_free(param_2);
@@ -21227,39 +20683,41 @@ void syncboss_hal_blob_free(undefined8 param_1,undefined8 param_2)
 
 // ==== 001215e8  blob_manager_send  size=840
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-int blob_manager_send(long param_1,undefined8 param_2,undefined8 param_3,long param_4,ulong param_5)
+uint blob_manager_send(long *param_1,undefined8 param_2,long param_3,byte *param_4,ulong param_5,
+                      undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   byte bVar1;
   long lVar2;
-  int iVar3;
+  uint uVar3;
   ulong uVar4;
   undefined8 uVar5;
-  char *pcVar6;
-  undefined2 uVar7;
+  ulong uVar6;
+  uint uVar7;
+  char *pcVar8;
+  int iVar9;
   void *local_190;
   size_t local_188;
   undefined8 uStack_180;
-  undefined1 auStack_178 [32];
+  long alStack_178 [4];
   byte local_158;
   undefined4 local_157;
-  undefined4 local_153;
+  uint local_153;
   long local_58;
   
-  iVar3 = DAT_00146048;
+  iVar9 = DAT_00146048;
   lVar2 = tpidr_el0;
   local_58 = *(long *)(lVar2 + 0x28);
-  if (param_4 == 0) {
+  if (param_4 == (byte *)0x0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_manager_producer.c"
               ,0xdd,
               "int blob_manager_send(syncboss_handle, syncboss_input_id_t, size_t, const uint8_t *, _Bool)"
               ,"message");
   }
-  if (param_1 == 0) {
+  if (param_1 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/blob_manager/internal/blob_manager_producer.c"
               ,0xde,
@@ -21267,99 +20725,102 @@ int blob_manager_send(long param_1,undefined8 param_2,undefined8 param_3,long pa
               ,"handle");
   }
   DAT_00146048 = DAT_00146048 + 1;
-  local_153 = crc32(0,param_4);
-  bVar1 = (byte)(iVar3 << 2);
-  local_157 = (undefined4)param_3;
+  uVar4 = param_5;
+  local_153 = crc32(0,param_4,(int)param_3);
+  uVar6 = 9;
+  bVar1 = (byte)(iVar9 << 2);
   local_158 = bVar1;
-  iVar3 = send_with_error_checks(param_1,param_2,&local_158,9);
-  uVar7 = DAT_00159ff0;
-  if (iVar3 == 0) {
-    iVar3 = chunky_producer_init(auStack_178,param_4,param_3);
-    if (iVar3 == 0) {
+  local_157 = (int)param_3;
+  uVar3 = send_with_error_checks(param_1,param_2,&local_158,9);
+  if (uVar3 == 0) {
+    uVar5 = chunky_producer_init
+                      (alStack_178,(long)param_4,param_3,uVar6,uVar4,param_6,param_7,param_8);
+    if ((int)uVar5 == 0) {
       do {
-        uVar4 = chunky_producer_next(auStack_178,0x1c,&local_190);
-        if ((uVar4 & 1) == 0) {
+        uVar6 = chunky_producer_next
+                          (alStack_178,0x1c,(long *)&local_190,uVar6,uVar4,param_6,param_7,param_8);
+        if ((uVar6 & 1) == 0) {
           local_158 = bVar1 | 2;
           local_157 = 0;
-          iVar3 = send_with_error_checks(param_1,param_2,&local_158,5);
-          uVar7 = DAT_0015a010;
-          if (iVar3 != 0) {
-            uVar4 = syncboss_logging_should_rate_limit(&DAT_0015a008,5000);
+          uVar3 = send_with_error_checks(param_1,param_2,&local_158,5);
+          uVar4 = (ulong)uVar3;
+          if (uVar3 != 0) {
+            uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_0015a008,5000);
             if ((uVar4 & 1) != 0) goto LAB_00121774;
-            pcVar6 = "s:%u Failed to complete blob with status %d";
-            uVar5 = 0xf9;
+            pcVar8 = "s:%u Failed to complete blob with status %d";
+            uVar7 = 0xf9;
             goto LAB_00121764;
           }
           if ((param_5 & 1) == 0) {
-            iVar3 = 0;
+            uVar3 = 0;
             goto LAB_00121774;
           }
           if ((_DAT_0015a030 & 1) != 0) goto LAB_0012183c;
-          iVar3 = -199;
+          iVar9 = -199;
           goto LAB_00121824;
         }
-        iVar3 = (int)local_188;
+        iVar9 = (int)local_188;
         local_157._0_3_ = CONCAT12((char)local_188,(short)uStack_180);
         local_158 = bVar1 | 1;
         memcpy((void *)((long)&local_157 + 3),local_190,local_188);
-        iVar3 = send_with_error_checks(param_1,param_2,&local_158,iVar3 + 4);
-      } while (iVar3 == 0);
+        uVar3 = iVar9 + 4;
+        uVar6 = (ulong)uVar3;
+        uVar3 = send_with_error_checks(param_1,param_2,&local_158,(byte)uVar3);
+      } while (uVar3 == 0);
     }
     else {
-      iVar3 = -1;
+      uVar3 = 0xffffffff;
     }
-    uVar7 = DAT_0015a000;
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_00159ff8,5000);
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00159ff8,5000);
     if ((uVar4 & 1) != 0) goto LAB_00121774;
-    pcVar6 = "s:%u Failed to send blob with status %d";
-    uVar5 = 0xf0;
+    pcVar8 = "s:%u Failed to send blob with status %d";
+    uVar7 = 0xf0;
   }
   else {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_00159fe8,5000);
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_00159fe8,5000);
     if ((uVar4 & 1) != 0) goto LAB_00121774;
-    pcVar6 = "s:%u Failed to prepare blob with status %d";
-    uVar5 = 0xe9;
+    pcVar8 = "s:%u Failed to prepare blob with status %d";
+    uVar7 = 0xe9;
   }
   goto LAB_00121764;
-  while (iVar3 = iVar3 + 1, (_DAT_0015a030 & 1) == 0) {
+  while (iVar9 = iVar9 + 1, (_DAT_0015a030 & 1) == 0) {
 LAB_00121824:
-    osal_msleep(1);
-    if (iVar3 == 0) break;
+    uVar3 = osal_msleep(1);
+    uVar4 = (ulong)uVar3;
+    if (iVar9 == 0) break;
   }
 LAB_0012183c:
-  uVar7 = DAT_0015a050;
   if ((_DAT_0015a030 & 1) == 0) {
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_0015a048,5000);
+    uVar4 = syncboss_logging_should_rate_limit((ulong *)&DAT_0015a048,5000);
     if ((uVar4 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"blob_manager_producer.c",199,
-                 "s:%u Timed out waiting for a status from the blob consumer",uVar7);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_producer.c",199,
+                 "s:%u Timed out waiting for a status from the blob consumer");
     }
-    iVar3 = -0x6e;
+    uVar3 = 0xffffff92;
   }
   else {
     _DAT_0015a030 = 0;
-    iVar3 = DAT_0015a028;
+    uVar3 = DAT_0015a028;
     if (DAT_0015a028 == 0) goto LAB_00121774;
   }
-  uVar7 = DAT_0015a020;
-  uVar4 = syncboss_logging_should_rate_limit(0x15a018,5000);
+  uVar4 = syncboss_logging_should_rate_limit((ulong *)((long)&DAT_0015a012 + 6),5000);
   if ((uVar4 & 1) != 0) goto LAB_00121774;
-  pcVar6 = "s:%u Failed to send blob with status %d";
-  uVar5 = 0x103;
+  pcVar8 = "s:%u Failed to send blob with status %d";
+  uVar7 = 0x103;
 LAB_00121764:
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"blob_manager_producer.c",uVar5,pcVar6,uVar7,iVar3);
+  uVar4 = syncboss_log_fmt_str
+                    ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_producer.c",uVar7,pcVar8);
 LAB_00121774:
   if (*(long *)(lVar2 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
+    __stack_chk_fail(uVar4);
   }
-  return iVar3;
+  return uVar3;
 }
 
 
 // ==== 00121930  blob_producer_status_received  size=44
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21377,7 +20838,6 @@ blob_producer_status_received
 
 // ==== 0012195c  blob_manager_cancel_send  size=24
 
-
 undefined8 blob_manager_cancel_send(void)
 
 {
@@ -21388,30 +20848,27 @@ undefined8 blob_manager_cancel_send(void)
 
 // ==== 00121974  send_with_error_checks  size=336
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-ulong send_with_error_checks(undefined8 param_1,undefined8 param_2,byte *param_3)
+int send_with_error_checks(long *param_1,undefined8 param_2,byte *param_3,byte param_4)
 
 {
-  uint uVar1;
-  undefined2 uVar2;
-  uint uVar3;
-  ulong uVar4;
+  int iVar1;
+  int iVar2;
+  ulong uVar3;
   byte local_40 [16];
   
-  uVar2 = DAT_0015a040;
   if ((DAT_0015a034 & 1) == 0) {
     if (((_DAT_0015a030 & 1) == 0) || (DAT_0015a02c != *param_3 >> 2)) {
-      uVar4 = blob_manager_send_blob(param_1,param_2,param_3);
-      return uVar4;
+      iVar2 = blob_manager_send_blob(param_1,param_2,param_3,param_4);
+      return iVar2;
     }
     _DAT_0015a030 = 0;
-    uVar4 = syncboss_logging_should_rate_limit(&DAT_0015a038,5000);
-    if ((uVar4 & 1) == 0) {
+    uVar3 = syncboss_logging_should_rate_limit((ulong *)&DAT_0015a038,5000);
+    if ((uVar3 & 1) == 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"blob_manager_producer.c",0x4e,
-                 "s:%u Received blob error from consumer (status=%d)",uVar2,DAT_0015a028);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_producer.c",0x4e,
+                 "s:%u Received blob error from consumer (status=%d)");
     }
     local_40[0] = *param_3 & 0xfc | 2;
     local_40[1] = 1;
@@ -21419,7 +20876,7 @@ ulong send_with_error_checks(undefined8 param_1,undefined8 param_2,byte *param_3
     local_40[3] = 0;
     local_40[4] = 0;
     blob_manager_send_blob(param_1,param_2,local_40,5);
-    uVar1 = DAT_0015a028;
+    iVar2 = DAT_0015a028;
   }
   else {
     DAT_0015a034 = 0;
@@ -21428,40 +20885,45 @@ ulong send_with_error_checks(undefined8 param_1,undefined8 param_2,byte *param_3
     local_40[2] = 0;
     local_40[3] = 0;
     local_40[4] = 0;
-    uVar3 = blob_manager_send_blob(param_1,param_2,local_40,5);
-    uVar1 = 0xffffff83;
-    if (uVar3 != 0) {
-      uVar1 = uVar3;
+    iVar1 = blob_manager_send_blob(param_1,param_2,local_40,5);
+    iVar2 = -0x7d;
+    if (iVar1 != 0) {
+      iVar2 = iVar1;
     }
   }
-  return (ulong)uVar1;
+  return iVar2;
 }
 
 
 // ==== 00121ac4  blob_consumer_prepare  size=200
 
-
-undefined8 blob_consumer_prepare(undefined4 *param_1,undefined4 param_2,undefined8 param_3)
+undefined8
+blob_consumer_prepare
+          (uint *param_1,undefined4 param_2,long param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-  long lVar1;
+  undefined1 *puVar1;
   undefined8 uVar2;
+  ulong uVar3;
   
-  lVar1 = new_blob(param_2,param_3,param_1[1],*param_1);
-  if (lVar1 == 0) {
+  uVar3 = (ulong)*param_1;
+  puVar1 = new_blob(param_2,param_3,param_1[1],uVar3);
+  if (puVar1 == (undefined1 *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x1e,
-               "Failed to start a new blob (id=%d, cid=%08xxxxxxxxx)",param_2,
-               (int)((ulong)param_3 >> 0x20));
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x1e,
+               "Failed to start a new blob (id=%d, cid=%08xxxxxxxxx)");
     uVar2 = 0xffffffff;
   }
   else {
     uVar2 = chunky_consumer_init
-                      (lVar1 + 0x28,*(undefined8 *)(lVar1 + 0x18),*(undefined8 *)(lVar1 + 0x20));
+                      ((long *)(puVar1 + 0x28),*(long *)(puVar1 + 0x18),*(long *)(puVar1 + 0x20),
+                       uVar3,param_5,param_6,param_7,param_8);
     if ((int)uVar2 != 0) {
-      clear_blob(lVar1,1);
+      clear_blob(puVar1,1);
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x25,"Failed to init chunky");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x25,
+                 "Failed to init chunky");
       uVar2 = 0xfffffffe;
     }
   }
@@ -21471,32 +20933,36 @@ undefined8 blob_consumer_prepare(undefined4 *param_1,undefined4 param_2,undefine
 
 // ==== 00121b8c  blob_consumer_handle_message  size=208
 
-
-undefined8 blob_consumer_handle_message(ushort *param_1,undefined4 param_2,undefined8 param_3)
+undefined8
+blob_consumer_handle_message
+          (ushort *param_1,int param_2,long param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-  long lVar1;
+  undefined1 *puVar1;
   undefined8 uVar2;
   long local_38;
   ulong local_30;
   ulong local_28;
   
-  lVar1 = get_blob(param_2,param_3);
-  if (lVar1 == 0) {
+  puVar1 = get_blob(param_2,param_3);
+  if (puVar1 == (undefined1 *)0x0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x35,
-               "Blob message received for un-initialized blob (id=%u, cid=%08xxxxxxxxx)",param_2,
-               (int)((ulong)param_3 >> 0x20));
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x35,
+               "Blob message received for un-initialized blob (id=%u, cid=%08xxxxxxxxx)");
     uVar2 = 0xffffffff;
   }
   else {
     local_38 = (long)param_1 + 3;
     local_30 = (ulong)(byte)param_1[1];
     local_28 = (ulong)*param_1;
-    uVar2 = chunky_consumer_write(lVar1 + 0x28,&local_38);
+    uVar2 = chunky_consumer_write
+                      ((long *)(puVar1 + 0x28),&local_38,param_3,param_4,param_5,param_6,param_7,
+                       param_8);
     if ((int)uVar2 != 0) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x3b,"Failed to write chunky chunk");
+                ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x3b,
+                 "Failed to write chunky chunk");
       uVar2 = 0xfffffffd;
     }
   }
@@ -21506,50 +20972,47 @@ undefined8 blob_consumer_handle_message(ushort *param_1,undefined4 param_2,undef
 
 // ==== 00121c5c  blob_consumer_complete  size=268
 
-
-long blob_consumer_complete(long param_1,undefined8 param_2,int *param_3,undefined4 param_4)
+undefined1 * blob_consumer_complete(long param_1,long param_2,int *param_3,int param_4)
 
 {
-  int iVar1;
-  long lVar2;
-  undefined8 local_48;
+  uint uVar1;
+  undefined1 *puVar2;
+  long local_48;
   undefined1 local_40;
   undefined4 local_3c;
   undefined8 local_38;
   
-  lVar2 = get_blob(param_4);
-  if (lVar2 != 0) {
+  puVar2 = get_blob(param_4,param_2);
+  if (puVar2 != (undefined1 *)0x0) {
     if (*param_3 == 1) {
-      clear_blob(lVar2,1);
+      clear_blob(puVar2,1);
     }
     else {
-      iVar1 = crc32(0,*(undefined8 *)(lVar2 + 0x18),*(undefined4 *)(lVar2 + 0x20));
-      if (iVar1 != *(int *)(lVar2 + 0x10)) {
+      uVar1 = crc32(0,*(byte **)(puVar2 + 0x18),*(int *)(puVar2 + 0x20));
+      if (uVar1 != *(uint *)(puVar2 + 0x10)) {
         syncboss_log_fmt_str
-                  ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x6e,
-                   "Blob did not pass CRC check (id=%u, cid=%08xxxxxxxxx)",param_4,
-                   (int)((ulong)param_2 >> 0x20));
-        finish_blob(lVar2);
-        return 0xfffffffd;
+                  ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x6e,
+                   "Blob did not pass CRC check (id=%u, cid=%08xxxxxxxxx)");
+        finish_blob(puVar2);
+        return (undefined1 *)0xfffffffd;
       }
       local_40 = *(int *)(param_1 + 0x4160) == 1;
-      local_3c = (undefined4)*(undefined8 *)(lVar2 + 0x20);
-      local_38 = *(undefined8 *)(lVar2 + 0x18);
+      local_3c = (undefined4)*(undefined8 *)(puVar2 + 0x20);
+      local_38 = *(undefined8 *)(puVar2 + 0x18);
       local_48 = param_2;
       add_stream_data_to_history(param_1,0x1a,&local_48,0x18);
-      finish_blob(lVar2);
+      finish_blob(puVar2);
     }
-    lVar2 = 0;
+    puVar2 = (undefined1 *)0x0;
   }
-  return lVar2;
+  return puVar2;
 }
 
 
 // ==== 00121d68  blob_consumer_send_status_to_producer  size=108
 
-
 int blob_consumer_send_status_to_producer
-              (undefined8 param_1,undefined8 param_2,char param_3,undefined4 param_4)
+              (long *param_1,undefined8 param_2,char param_3,undefined4 param_4)
 
 {
   int iVar1;
@@ -21561,15 +21024,14 @@ int blob_consumer_send_status_to_producer
   iVar1 = blob_manager_send_blob(param_1,param_2,&local_20,5);
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_consumer.c",0x98,
-               "Unable to send error to blob producer (%d)",iVar1);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_consumer.c",0x98,
+               "Unable to send error to blob producer (%d)");
   }
   return iVar1;
 }
 
 
 // ==== 00121dd4  blob_manager_free  size=96
-
 
 undefined8 blob_manager_free(long param_1)
 
@@ -21591,15 +21053,17 @@ undefined8 blob_manager_free(long param_1)
 
 // ==== 00121e34  blob_manager_process  size=400
 
-
-ulong blob_manager_process(undefined8 param_1,undefined8 param_2,byte *param_3,long param_4)
+ulong blob_manager_process
+                (long param_1,long param_2,byte *param_3,long param_4,undefined8 param_5,
+                undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   byte bVar1;
   byte bVar2;
   uint uVar3;
-  undefined8 *puVar4;
-  ulong uVar5;
+  undefined1 *puVar4;
+  long *plVar5;
+  ulong uVar6;
   
   if (param_3 == (byte *)0x0) {
                     /* WARNING: Subroutine does not return */
@@ -21610,55 +21074,62 @@ ulong blob_manager_process(undefined8 param_1,undefined8 param_2,byte *param_3,l
   }
   if (param_4 == 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_stream_processor.c",0x27,"Invalid blob packet size"
-              );
-    uVar5 = 0xffffffff;
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_stream_processor.c",0x27,
+               "Invalid blob packet size");
+    uVar6 = 0xffffffff;
   }
   else {
     bVar2 = *param_3;
     bVar1 = bVar2 & 3;
     if (bVar1 == 1) {
-      uVar3 = blob_consumer_handle_message(param_3 + 1,bVar2 >> 2,param_2);
+      puVar4 = (undefined1 *)
+               blob_consumer_handle_message
+                         ((ushort *)(param_3 + 1),(uint)(bVar2 >> 2),param_2,param_4,param_5,param_6
+                          ,param_7,param_8);
     }
     else if (bVar1 == 2) {
-      uVar3 = blob_consumer_complete(param_1,param_2,param_3 + 1,bVar2 >> 2);
+      puVar4 = blob_consumer_complete(param_1,param_2,(int *)(param_3 + 1),(uint)(bVar2 >> 2));
     }
     else if (bVar1 == 3) {
-      uVar3 = blob_producer_status_received(param_1,param_2,param_3 + 1,bVar2 >> 2);
+      puVar4 = (undefined1 *)
+               blob_producer_status_received
+                         (param_1,param_2,(undefined4 *)(param_3 + 1),(uint)(bVar2 >> 2));
     }
     else {
-      uVar3 = blob_consumer_prepare(param_3 + 1,bVar2 >> 2,param_2);
+      puVar4 = (undefined1 *)
+               blob_consumer_prepare
+                         ((uint *)(param_3 + 1),(uint)(bVar2 >> 2),param_2,param_4,param_5,param_6,
+                          param_7,param_8);
     }
     bVar2 = *param_3;
     bVar1 = bVar2 & 3;
-    if (uVar3 == 0) {
+    if ((int)puVar4 == 0) {
       if (bVar1 != 2) {
         return 0;
       }
     }
     else if (bVar1 == 3) {
+      return (ulong)puVar4 & 0xffffffff;
+    }
+    plVar5 = (long *)malloc(0x18);
+    if (plVar5 != (long *)0x0) {
+      *plVar5 = param_1;
+      plVar5[1] = param_2;
+      *(uint *)(plVar5 + 2) = (uint)(bVar2 >> 2);
+      *(int *)((long)plVar5 + 0x14) = (int)puVar4;
+      uVar3 = worker_thread_enqueue(param_1,send_blob_status,plVar5);
       return (ulong)uVar3;
     }
-    puVar4 = (undefined8 *)malloc(0x18);
-    if (puVar4 != (undefined8 *)0x0) {
-      *puVar4 = param_1;
-      puVar4[1] = param_2;
-      *(uint *)(puVar4 + 2) = (uint)(bVar2 >> 2);
-      *(uint *)((long)puVar4 + 0x14) = uVar3;
-      uVar5 = worker_thread_enqueue(param_1,send_blob_status,puVar4);
-      return uVar5;
-    }
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_stream_processor.c",0x4e,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_stream_processor.c",0x4e,
                "Failed to alloc mem for blob_status");
-    uVar5 = 0xfffffff4;
+    uVar6 = 0xfffffff4;
   }
-  return uVar5;
+  return uVar6;
 }
 
 
 // ==== 00121fc4  send_blob_status  size=84
-
 
 void send_blob_status(undefined8 *param_1)
 
@@ -21666,11 +21137,11 @@ void send_blob_status(undefined8 *param_1)
   int iVar1;
   
   iVar1 = blob_consumer_send_status_to_producer
-                    (*param_1,param_1[1],*(undefined4 *)(param_1 + 2),
+                    ((long *)*param_1,param_1[1],(char)*(undefined4 *)(param_1 + 2),
                      *(undefined4 *)((long)param_1 + 0x14));
   if (iVar1 != 0) {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"blob_manager_stream_processor.c",0x1a,
+              ("SyncBossHAL",(undefined *)0x0,1,4,"blob_manager_stream_processor.c",0x1a,
                "Failed to send blob status");
   }
   free(param_1);
@@ -21680,17 +21151,17 @@ void send_blob_status(undefined8 *param_1)
 
 // ==== 00122018  blob_manager_process_stream  size=20
 
-
-void blob_manager_process_stream(undefined8 param_1,undefined8 param_2,undefined1 param_3)
+void blob_manager_process_stream
+               (long param_1,byte *param_2,ulong param_3,undefined8 param_4,undefined8 param_5,
+               undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-  blob_manager_process(param_1,0,param_2,param_3);
+  blob_manager_process(param_1,0,param_2,param_3 & 0xff,param_5,param_6,param_7,param_8);
   return;
 }
 
 
 // ==== 0012202c  new_blob  size=248
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -21744,7 +21215,6 @@ LAB_001220a8:
 
 // ==== 00122124  clear_blob  size=84
 
-
 void clear_blob(undefined1 *param_1,ulong param_2)
 
 {
@@ -21766,7 +21236,6 @@ void clear_blob(undefined1 *param_1,ulong param_2)
 
 // ==== 00122178  get_blob  size=92
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 undefined1 * get_blob(int param_1,long param_2)
@@ -21787,7 +21256,6 @@ undefined1 * get_blob(int param_1,long param_2)
 
 // ==== 001221d4  finish_blob  size=60
 
-
 void finish_blob(undefined1 *param_1)
 
 {
@@ -21806,43 +21274,44 @@ void finish_blob(undefined1 *param_1)
 
 // ==== 00122210  crc32  size=196
 
-
 uint crc32(uint param_1,byte *param_2,int param_3)
 
 {
   uint uVar1;
   uint uVar2;
   
-  param_1 = ~param_1;
+  uVar2 = ~param_1;
   if (param_3 != 0) {
     do {
       param_3 = param_3 + -1;
-      param_1 = param_1 ^ *param_2;
-      uVar1 = -(param_1 & 1) & 0xedb88320 ^ param_1 >> 1;
-      uVar2 = -(param_1 >> 1 & 1) & 0xedb88320 ^ uVar1 >> 1;
-      uVar1 = -(uVar1 >> 1 & 1) & 0xedb88320 ^ uVar2 >> 1;
+      uVar2 = uVar2 ^ *param_2;
+      uVar1 = -(uVar2 & 1) & 0xedb88320 ^ uVar2 >> 1;
       uVar2 = -(uVar2 >> 1 & 1) & 0xedb88320 ^ uVar1 >> 1;
       uVar1 = -(uVar1 >> 1 & 1) & 0xedb88320 ^ uVar2 >> 1;
       uVar2 = -(uVar2 >> 1 & 1) & 0xedb88320 ^ uVar1 >> 1;
-      param_1 = -(uVar2 >> 1 & 1) & 0xedb88320 ^ (-(uVar1 >> 1 & 1) & 0xedb88320 ^ uVar2 >> 1) >> 1;
+      uVar1 = -(uVar1 >> 1 & 1) & 0xedb88320 ^ uVar2 >> 1;
+      uVar2 = -(uVar2 >> 1 & 1) & 0xedb88320 ^ uVar1 >> 1;
+      uVar2 = -(uVar2 >> 1 & 1) & 0xedb88320 ^ (-(uVar1 >> 1 & 1) & 0xedb88320 ^ uVar2 >> 1) >> 1;
       param_2 = param_2 + 1;
     } while (param_3 != 0);
   }
-  return ~param_1;
+  return ~uVar2;
 }
 
 
 // ==== 001222d4  chunky_producer_init  size=84
 
-
-undefined8 chunky_producer_init(long *param_1,long param_2,long param_3)
+undefined8
+chunky_producer_init
+          (long *param_1,long param_2,long param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   if (param_1 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c"
-               ,9,"handle");
+               ,9,"handle",param_4,param_5,param_6,param_7,param_8);
   }
   if (param_2 != 0) {
     *param_1 = param_2;
@@ -21854,12 +21323,11 @@ undefined8 chunky_producer_init(long *param_1,long param_2,long param_3)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c"
-             ,10,"data");
+             ,10,"data",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00122328  chunky_producer_cancel  size=16
-
 
 undefined8 chunky_producer_cancel(long param_1)
 
@@ -21871,8 +21339,10 @@ undefined8 chunky_producer_cancel(long param_1)
 
 // ==== 00122338  chunky_producer_next  size=176
 
-
-undefined8 chunky_producer_next(long *param_1,ulong param_2,long *param_3)
+undefined8
+chunky_producer_next
+          (long *param_1,ulong param_2,long *param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   ulong uVar1;
@@ -21883,13 +21353,13 @@ undefined8 chunky_producer_next(long *param_1,ulong param_2,long *param_3)
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c"
-               ,0x1a,"handle");
+               ,0x1a,"handle",param_4,param_5,param_6,param_7,param_8);
   }
   if (param_3 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c"
-               ,0x1b,"chunk");
+               ,0x1b,"chunk",param_4,param_5,param_6,param_7,param_8);
   }
   if ((char)param_1[3] != '\0') {
     return 0;
@@ -21913,21 +21383,24 @@ undefined8 chunky_producer_next(long *param_1,ulong param_2,long *param_3)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_producer.c"
-             ,0x20,"handle->bytes_popped < handle->data_len");
+             ,0x20,"handle->bytes_popped < handle->data_len",param_4,param_5,param_6,param_7,param_8
+            );
 }
 
 
 // ==== 001223e8  chunky_consumer_init  size=76
 
-
-undefined8 chunky_consumer_init(long *param_1,long param_2,long param_3)
+undefined8
+chunky_consumer_init
+          (long *param_1,long param_2,long param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   if (param_1 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c"
-               ,9,"handle");
+               ,9,"handle",param_4,param_5,param_6,param_7,param_8);
   }
   if (param_2 != 0) {
     *param_1 = param_2;
@@ -21937,14 +21410,16 @@ undefined8 chunky_consumer_init(long *param_1,long param_2,long param_3)
                     /* WARNING: Subroutine does not return */
   fw_assert_impl_internal
             ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c"
-             ,10,"buffer");
+             ,10,"buffer",param_4,param_5,param_6,param_7,param_8);
 }
 
 
 // ==== 00122434  chunky_consumer_write  size=176
 
-
-undefined8 chunky_consumer_write(long *param_1,undefined8 *param_2)
+undefined8
+chunky_consumer_write
+          (long *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   ulong __n;
@@ -21954,19 +21429,19 @@ undefined8 chunky_consumer_write(long *param_1,undefined8 *param_2)
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c"
-               ,0x15,"chunk");
+               ,0x15,"chunk",param_4,param_5,param_6,param_7,param_8);
   }
   if ((void *)*param_2 == (void *)0x0) {
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c"
-               ,0x16,"chunk->data");
+               ,0x16,"chunk->data",param_4,param_5,param_6,param_7,param_8);
   }
   if (param_1 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
     fw_assert_impl_internal
               ("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/chunky/chunky_consumer.c"
-               ,0x17,"handle");
+               ,0x17,"handle",param_4,param_5,param_6,param_7,param_8);
   }
   __n = param_2[1];
   uVar1 = param_2[2];
@@ -21983,34 +21458,32 @@ undefined8 chunky_consumer_write(long *param_1,undefined8 *param_2)
 
 // ==== 001224e4  worker_thread_init  size=56
 
-
-void worker_thread_init(long param_1)
+ulong worker_thread_init(long param_1)
 
 {
-  int iVar1;
+  uint uVar1;
+  ulong uVar2;
   
-  iVar1 = workly_init(param_1 + 0x46c8,&DAT_0015a0c8,0x19);
-  if (iVar1 != 0) {
-    return;
+  uVar2 = workly_init(param_1 + 0x46c8,0x15a0c8,0x19);
+  if ((int)uVar2 != 0) {
+    return uVar2;
   }
-  workly_start(param_1 + 0x46c8);
-  return;
+  uVar1 = workly_start((pthread_t *)(param_1 + 0x46c8));
+  return (ulong)uVar1;
 }
 
 
 // ==== 0012251c  worker_thread_deinit  size=12
 
-
 void worker_thread_deinit(long param_1)
 
 {
-  workly_deinit(param_1 + 0x46c8);
+  workly_deinit((pthread_t *)(param_1 + 0x46c8));
   return;
 }
 
 
 // ==== 00122528  worker_thread_enqueue  size=48
-
 
 int worker_thread_enqueue(long param_1,undefined8 param_2,undefined8 param_3)
 
@@ -22028,12 +21501,11 @@ int worker_thread_enqueue(long param_1,undefined8 param_2,undefined8 param_3)
 
 // ==== 00122558  workly_init  size=180
 
-
 undefined8 workly_init(long param_1,long param_2,long param_3)
 
 {
   long lVar1;
-  undefined8 uVar2;
+  pthread_cond_t *ppVar2;
   
   if (param_1 == 0) {
                     /* WARNING: Subroutine does not return */
@@ -22059,8 +21531,8 @@ undefined8 workly_init(long param_1,long param_2,long param_3)
   lVar1 = osal_mutex_create();
   *(long *)(param_1 + 8) = lVar1;
   if (lVar1 != 0) {
-    uVar2 = osal_cnd_create();
-    *(undefined8 *)(param_1 + 0x10) = uVar2;
+    ppVar2 = osal_cnd_create();
+    *(pthread_cond_t **)(param_1 + 0x10) = ppVar2;
     return 0;
   }
   return 0xfffffff5;
@@ -22068,7 +21540,6 @@ undefined8 workly_init(long param_1,long param_2,long param_3)
 
 
 // ==== 0012260c  workly_deinit  size=164
-
 
 undefined8 workly_deinit(pthread_t *param_1)
 
@@ -22086,8 +21557,8 @@ undefined8 workly_deinit(pthread_t *param_1)
     pthread_join(*param_1,(void **)0x0);
     *param_1 = 0;
   }
-  osal_cnd_destroy(param_1[2]);
-  osal_mutex_destroy(param_1[1]);
+  osal_cnd_destroy((pthread_cond_t *)param_1[2]);
+  osal_mutex_destroy((pthread_mutex_t *)param_1[1]);
   param_1[1] = 0;
   param_1[2] = 0;
   return 0;
@@ -22095,7 +21566,6 @@ undefined8 workly_deinit(pthread_t *param_1)
 
 
 // ==== 001226b0  workly_stop  size=124
-
 
 undefined8 workly_stop(pthread_t *param_1)
 
@@ -22120,7 +21590,6 @@ undefined8 workly_stop(pthread_t *param_1)
 
 // ==== 0012272c  workly_start  size=60
 
-
 int workly_start(pthread_t *param_1)
 
 {
@@ -22138,11 +21607,10 @@ int workly_start(pthread_t *param_1)
 
 // ==== 00122768  workly_run  size=168
 
-
 undefined8 workly_run(long param_1)
 
 {
-  ulong uVar1;
+  uint *puVar1;
   code *local_30;
   undefined8 local_28;
   
@@ -22150,8 +21618,8 @@ undefined8 workly_run(long param_1)
     do {
       while( true ) {
         osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-        uVar1 = circular_queue_pop(param_1 + 0x20,&local_30);
-        if ((uVar1 & 1) == 0) break;
+        puVar1 = circular_queue_pop((uint *)(param_1 + 0x20),&local_30);
+        if (((ulong)puVar1 & 1) == 0) break;
         osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
         if (local_30 == (code *)0x0) {
                     /* WARNING: Subroutine does not return */
@@ -22163,7 +21631,8 @@ undefined8 workly_run(long param_1)
           return 0;
         }
       }
-      osal_cnd_wait_for(*(undefined8 *)(param_1 + 0x10),*(undefined8 *)(param_1 + 8),0xffffffff);
+      osal_cnd_wait_for(*(pthread_cond_t **)(param_1 + 0x10),*(pthread_mutex_t **)(param_1 + 8),
+                        0xffffffff);
       osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
     } while (*(char *)(param_1 + 0x18) == '\0');
   }
@@ -22173,23 +21642,22 @@ undefined8 workly_run(long param_1)
 
 // ==== 00122810  workly_enqueue  size=148
 
-
-uint workly_enqueue(long param_1,long param_2)
+uint workly_enqueue(long param_1,void *param_2)
 
 {
-  uint uVar1;
+  uint *puVar1;
   
   if (param_1 == 0) {
                     /* WARNING: Subroutine does not return */
     __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c",0x5e
               ,"_Bool workly_enqueue(workly_handle_t *, workly_work_item_t *)","handle");
   }
-  if (param_2 != 0) {
+  if (param_2 != (void *)0x0) {
     osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-    uVar1 = circular_queue_push(param_1 + 0x20,param_2);
+    puVar1 = circular_queue_push((uint *)(param_1 + 0x20),param_2);
     osal_cnd_signal(*(pthread_cond_t **)(param_1 + 0x10));
     osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
-    return uVar1 & 1;
+    return (uint)puVar1 & 1;
   }
                     /* WARNING: Subroutine does not return */
   __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/workly/workly.c",0x5f,
@@ -22198,7 +21666,6 @@ uint workly_enqueue(long param_1,long param_2)
 
 
 // ==== 001228a4  syncboss_promise_signal  size=120
-
 
 undefined4 syncboss_promise_signal(int *param_1)
 
@@ -22227,7 +21694,6 @@ undefined4 syncboss_promise_signal(int *param_1)
 
 // ==== 0012291c  syncboss_future_get_result  size=92
 
-
 void syncboss_future_get_result(long param_1)
 
 {
@@ -22251,7 +21717,6 @@ void syncboss_future_get_result(long param_1)
 
 // ==== 00122978  syncboss_future_cancel  size=92
 
-
 void syncboss_future_cancel(long param_1)
 
 {
@@ -22274,7 +21739,6 @@ void syncboss_future_cancel(long param_1)
 
 // ==== 001229d4  syncboss_future_destroy  size=92
 
-
 void syncboss_future_destroy(long param_1)
 
 {
@@ -22296,7 +21760,6 @@ void syncboss_future_destroy(long param_1)
 
 
 // ==== 00122a30  syncboss_future_config  size=100
-
 
 void syncboss_future_config
                (undefined8 *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4,
@@ -22334,7 +21797,6 @@ void syncboss_future_config
 
 // ==== 00122a94  syncboss_future_new  size=112
 
-
 void syncboss_future_new(undefined8 *param_1,undefined8 param_2,undefined8 param_3,
                         undefined8 param_4,undefined8 param_5)
 
@@ -22367,9 +21829,8 @@ void syncboss_future_new(undefined8 *param_1,undefined8 param_2,undefined8 param
 
 // ==== 00122b04  fw_assert_impl_internal  size=136
 
-
 bool fw_assert_impl_internal
-               (undefined8 param_1,undefined4 param_2,char *param_3,undefined8 param_4,
+               (undefined8 param_1,undefined8 param_2,char *param_3,undefined8 param_4,
                undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
@@ -22398,7 +21859,7 @@ bool fw_assert_impl_internal
   uStack_78 = param_8;
   local_70 = (undefined1 *)register0x00000008;
   vsnprintf(&DAT_0015a258,0x40,param_3,&local_70);
-  auVar4 = fw_assert_impl(&DAT_0015a258,param_1,param_2);
+  auVar4 = fw_assert_impl();
   lVar3 = auVar4._0_8_;
   if ((*(int *)(lVar3 + 0xc) == auVar4._8_4_) && (uVar2 = *(uint *)(lVar3 + 8), 0x2d < uVar2)) {
     uVar1 = *(int *)(lVar3 + 0x10) + uVar2;
@@ -22409,7 +21870,6 @@ bool fw_assert_impl_internal
 
 
 // ==== 00122b8c  image_header_is_valid  size=72
-
 
 bool image_header_is_valid(long param_1,int param_2)
 
@@ -22427,15 +21887,12 @@ bool image_header_is_valid(long param_1,int param_2)
 
 // ==== 00122bd4  image_is_valid  size=124
 
-
 bool image_is_valid(long param_1,int param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  bool bVar2;
   uint uVar3;
-  bool bVar4;
-  int iVar5;
   
   if (*(int *)(param_1 + 0xc) != param_2) {
     return false;
@@ -22444,32 +21901,31 @@ bool image_is_valid(long param_1,int param_2)
   if (uVar3 < 0x2e) {
     return false;
   }
-  bVar4 = false;
+  bVar2 = false;
   uVar1 = *(int *)(param_1 + 0x10) + uVar3;
   if ((uVar3 < uVar1) && (uVar1 < 0x989681)) {
-    iVar2 = *(int *)(param_1 + 4);
-    iVar5 = crc32(0,(uint *)(param_1 + 8),uVar3 + *(int *)(param_1 + 0x10) + -8);
-    bVar4 = iVar2 == iVar5;
+    uVar1 = *(uint *)(param_1 + 4);
+    uVar3 = crc32(0,(byte *)(param_1 + 8),uVar3 + *(int *)(param_1 + 0x10) + -8);
+    bVar2 = uVar1 == uVar3;
   }
-  return bVar4;
+  return bVar2;
 }
 
 
 // ==== 00122c50  syncboss_get_wakeup_reason  size=104
 
-
-undefined4 syncboss_get_wakeup_reason(long param_1,uint *param_2)
+undefined4 syncboss_get_wakeup_reason(long *param_1,uint *param_2)
 
 {
   undefined4 uVar1;
-  undefined1 local_18 [4];
+  byte local_18 [4];
   byte local_14 [4];
   
   local_14[0] = 0;
   local_18[0] = 1;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  uVar1 = syncboss_get_data(param_1,0xf4,local_18,0,0,local_14);
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  uVar1 = syncboss_get_data(param_1,0xf4,local_18,(void *)0x0,0,local_14);
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   *param_2 = (uint)local_14[0];
   return uVar1;
 }
@@ -22477,15 +21933,14 @@ undefined4 syncboss_get_wakeup_reason(long param_1,uint *param_2)
 
 // ==== 00122cb8  syncboss_get_crashdump_info  size=340
 
-
-int syncboss_get_crashdump_info(long param_1,byte *param_2)
+int syncboss_get_crashdump_info(long *param_1,byte *param_2)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
   ulong uVar4;
-  undefined1 local_b4 [12];
+  byte local_b4 [12];
   undefined8 uStack_a8;
   uint local_9f [4];
   uint auStack_8f [3];
@@ -22506,9 +21961,9 @@ int syncboss_get_crashdump_info(long param_1,byte *param_2)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_b4[0] = 0x35;
-  iVar2 = syncboss_get_data(param_1,0xf1,local_b4,0,0,local_70);
+  iVar2 = syncboss_get_data(param_1,0xf1,local_b4,(void *)0x0,0,local_70);
   if (iVar2 == 0) {
     if ((local_70[0] != 0) && (iStack_3f != 0)) {
       uStack_a8 = uStack_68;
@@ -22535,11 +21990,11 @@ int syncboss_get_crashdump_info(long param_1,byte *param_2)
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_crashdump.c",0x24,
-               "Failed to get crashdump info: %d\n",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_crashdump.c",0x24,
+               "Failed to get crashdump info: %d\n");
   }
 LAB_00122d40:
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return iVar2;
   }
@@ -22550,15 +22005,14 @@ LAB_00122d40:
 
 // ==== 00122e0c  syncboss_get_crashdump_registers  size=296
 
-
-int syncboss_get_crashdump_registers(long param_1,undefined8 *param_2)
+int syncboss_get_crashdump_registers(long *param_1,undefined8 *param_2)
 
 {
   int iVar1;
-  undefined8 uVar2;
+  uint uVar2;
   char *pcVar3;
   undefined1 local_68 [4];
-  undefined1 local_64 [4];
+  byte local_64 [4];
   undefined8 local_60;
   undefined4 uStack_58;
   undefined4 uStack_54;
@@ -22570,7 +22024,7 @@ int syncboss_get_crashdump_registers(long param_1,undefined8 *param_2)
   undefined8 uStack_38;
   undefined4 local_30;
   
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_64[0] = 0x34;
   local_68[0] = 1;
   iVar1 = syncboss_get_data(param_1,0xf2,local_64,local_68,1,&local_60);
@@ -22608,23 +22062,22 @@ int syncboss_get_crashdump_registers(long param_1,undefined8 *param_2)
     pcVar3 = "Failed to get crashdump lower registers: %d\n";
     uVar2 = 0x56;
   }
-  syncboss_log_fmt_str("SyncBossHAL",0,1,4,"syncboss_hal_crashdump.c",uVar2,pcVar3,iVar1);
+  syncboss_log_fmt_str("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_crashdump.c",uVar2,pcVar3);
 LAB_00122f04:
-  osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   return iVar1;
 }
 
 
 // ==== 00122f34  syncboss_get_crashdump_ram_bytes  size=276
 
-
-int syncboss_get_crashdump_ram_bytes(long param_1,void *param_2,byte param_3,undefined4 param_4)
+int syncboss_get_crashdump_ram_bytes(long *param_1,void *param_2,byte param_3,undefined4 param_4)
 
 {
   long lVar1;
   int iVar2;
   int iVar3;
-  undefined1 local_94 [4];
+  byte local_94 [4];
   byte local_90;
   undefined4 local_8f;
   undefined1 auStack_88 [64];
@@ -22632,7 +22085,7 @@ int syncboss_get_crashdump_ram_bytes(long param_1,void *param_2,byte param_3,und
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
   local_94[0] = 0x40;
   local_90 = param_3;
   local_8f = param_4;
@@ -22649,10 +22102,10 @@ int syncboss_get_crashdump_ram_bytes(long param_1,void *param_2,byte param_3,und
   }
   else {
     syncboss_log_fmt_str
-              ("SyncBossHAL",0,1,4,"syncboss_hal_crashdump.c",0x92,
-               "Failed to get crashdump ram: %d\n",iVar2);
+              ("SyncBossHAL",(undefined *)0x0,1,4,"syncboss_hal_crashdump.c",0x92,
+               "Failed to get crashdump ram: %d\n");
   }
-  iVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+  iVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
   if (*(long *)(lVar1 + 0x28) == local_48) {
     return iVar2;
   }
@@ -22663,16 +22116,15 @@ int syncboss_get_crashdump_ram_bytes(long param_1,void *param_2,byte param_3,und
 
 // ==== 00123048  syncboss_get_assert_report  size=324
 
-
-int syncboss_get_assert_report(long param_1,undefined4 *param_2)
+int syncboss_get_assert_report(long *param_1,undefined4 *param_2)
 
 {
   long lVar1;
   int iVar2;
   uint uVar3;
   ulong uVar4;
-  undefined1 local_148 [4];
-  undefined1 local_144 [4];
+  byte local_148 [4];
+  byte local_144 [4];
   undefined1 auStack_140 [104];
   ushort local_d8;
   undefined1 auStack_d6 [14];
@@ -22686,11 +22138,11 @@ int syncboss_get_assert_report(long param_1,undefined4 *param_2)
   local_48 = *(long *)(lVar1 + 0x28);
   local_144[0] = 0x7a;
   local_148[0] = 0x77;
-  osal_mutex_lock(*(pthread_mutex_t **)(param_1 + 8));
-  iVar2 = syncboss_get_data(param_1,0xd8,local_144,0,0,local_c8);
+  osal_mutex_lock((pthread_mutex_t *)param_1[1]);
+  iVar2 = syncboss_get_data(param_1,0xd8,local_144,(void *)0x0,0,local_c8);
   if (iVar2 == 0) {
-    iVar2 = syncboss_get_data(param_1,0xee,local_148,0,0,auStack_140);
-    uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+    iVar2 = syncboss_get_data(param_1,0xee,local_148,(void *)0x0,0,auStack_140);
+    uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     uVar4 = (ulong)uVar3;
     if (iVar2 == 0) {
       *param_2 = local_c8[0];
@@ -22708,7 +22160,7 @@ int syncboss_get_assert_report(long param_1,undefined4 *param_2)
     }
   }
   else {
-    uVar3 = osal_mutex_unlock(*(pthread_mutex_t **)(param_1 + 8));
+    uVar3 = osal_mutex_unlock((pthread_mutex_t *)param_1[1]);
     uVar4 = (ulong)uVar3;
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
@@ -22720,7 +22172,6 @@ int syncboss_get_assert_report(long param_1,undefined4 *param_2)
 
 
 // ==== 0012318c  double_tap_init  size=52
-
 
 void double_tap_init(void)
 
@@ -22741,7 +22192,6 @@ void double_tap_init(void)
 
 // ==== 001231c0  double_tap_deinit  size=12
 
-
 void double_tap_deinit(void)
 
 {
@@ -22752,19 +22202,19 @@ void double_tap_deinit(void)
 
 // ==== 001231cc  double_tap_update  size=444
 
-
-undefined8
-double_tap_update(int param_1,ulong param_2,double_tap_vector3f_t *param_3,
-                 double_tap_vector3f_t *param_4)
+undefined8 double_tap_update(int param_1,ulong param_2,undefined8 *param_3,float *param_4)
 
 {
-  ulong uVar1;
-  undefined8 local_38;
-  undefined8 local_30;
-  undefined8 local_28;
+  bool bVar1;
+  ulong uVar2;
+  long local_38;
+  long local_30;
+  long local_28;
   
   if (DAT_00146140 == '\0') {
-    syncboss_log_fmt_str("SyncBossHAL",0,1,4,"double_tap.cpp",0x3a,"Updated before initialized.");
+    syncboss_log_fmt_str
+              ("SyncBossHAL",(undefined *)0x0,1,4,"double_tap.cpp",0x3a,
+               "Updated before initialized.");
   }
   else {
     if (param_1 != 0) {
@@ -22774,14 +22224,14 @@ double_tap_update(int param_1,ulong param_2,double_tap_vector3f_t *param_3,
                 "uint32_t double_tap_update(double_tap_device_t, uint64_t, const double_tap_vector3f_t *, const double_tap_vector3f_t *)"
                 ,"double_tap_device_hmd == source");
     }
-    if (param_3 == (double_tap_vector3f_t *)0x0) {
+    if (param_3 == (undefined8 *)0x0) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/double_tap/double_tap.cpp"
                 ,0x3f,
                 "uint32_t double_tap_update(double_tap_device_t, uint64_t, const double_tap_vector3f_t *, const double_tap_vector3f_t *)"
                 ,"nullptr != accel");
     }
-    if (param_4 == (double_tap_vector3f_t *)0x0) {
+    if (param_4 == (float *)0x0) {
                     /* WARNING: Subroutine does not return */
       __assert2("/data/sandcastle/boxes/trunk-hg-full-fbsource/arvr/firmware/lib/syncboss/libsyncboss/double_tap/double_tap.cpp"
                 ,0x40,
@@ -22790,8 +22240,8 @@ double_tap_update(int param_1,ulong param_2,double_tap_vector3f_t *param_3,
     }
     if ((param_2 <= DAT_00146138) && (DAT_00146138 != 0)) {
       syncboss_log_fmt_str
-                ("SyncBossHAL",0,1,4,"double_tap.cpp",0x48,
-                 "DoubleTap: Detected non-monotonic timestamp (%lu <= %lu)",param_2,DAT_00146138);
+                ("SyncBossHAL",(undefined *)0x0,1,4,"double_tap.cpp",0x48,
+                 "DoubleTap: Detected non-monotonic timestamp (%lu <= %lu)");
       DAT_001460a8 = 0;
       DAT_001460c4 = 0;
       DAT_001460cc = 0;
@@ -22805,14 +22255,13 @@ double_tap_update(int param_1,ulong param_2,double_tap_vector3f_t *param_3,
     }
     DAT_00146138 = param_2;
     local_38 = viper::DoubleTapTypes::Timestamp::fromMicroseconds(param_2);
-    uVar1 = viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate
-                      ((ShockTapEstimator<(viper::ShockAxis)1> *)&DAT_00146050,
-                       (Timestamp *)&local_38,param_3,param_4);
+    uVar2 = viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate
+                      ((ShockTapEstimator<(viper::ShockAxis)1> *)&DAT_00146050,&local_38,param_3,
+                       param_4);
     local_28 = local_38;
-    local_30 = viper::DoubleTapTypes::operator-((Timestamp *)&local_28,(Timestamp *)&DAT_00146130);
-    if (((uVar1 & 1) != 0) &&
-       (uVar1 = viper::DoubleTapTypes::operator<((Duration *)&DAT_0012f8c0,(Duration *)&local_30),
-       (uVar1 & 1) != 0)) {
+    local_30 = viper::DoubleTapTypes::operator-(&local_28,&DAT_00146130);
+    if (((uVar2 & 1) != 0) &&
+       (bVar1 = viper::DoubleTapTypes::operator<((long *)&DAT_0012f8c0,&local_30), bVar1)) {
       DAT_00146130 = local_28;
       return 1;
     }
@@ -22823,53 +22272,50 @@ double_tap_update(int param_1,ulong param_2,double_tap_vector3f_t *param_3,
 
 // ==== 00123388  viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate  size=356
 
-
 /* viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate(viper::DoubleTapTypes::Timestamp const&,
    double_tap_vector3f_t const&, double_tap_vector3f_t const&) */
 
 undefined8 __thiscall
 viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate
-          (ShockTapEstimator<(viper::ShockAxis)1> *this,Timestamp *param_1,
-          double_tap_vector3f_t *param_2,double_tap_vector3f_t *param_3)
+          (ShockTapEstimator<(viper::ShockAxis)1> *this,long *param_1,undefined8 *param_2,
+          float *param_3)
 
 {
   undefined4 uVar1;
-  ulong uVar2;
-  undefined8 uVar3;
-  double_tap_vector3f_t *pdVar4;
-  undefined8 local_40;
+  bool bVar2;
+  ulong uVar3;
+  undefined8 uVar4;
+  ShockTapEstimator<(viper::ShockAxis)1> *pSVar5;
+  long local_40;
   float local_38;
-  undefined8 local_28;
+  long local_28;
   
   if (*(int *)(this + 0x58) != 0) {
-    local_40 = *(undefined8 *)param_1;
+    local_40 = *param_1;
     if (*(double *)(this + 200) * *(double *)(this + 200) <
-        (double)(*(float *)param_3 * *(float *)param_3 +
-                 *(float *)(param_3 + 4) * *(float *)(param_3 + 4) +
-                *(float *)(param_3 + 8) * *(float *)(param_3 + 8))) {
-      *(undefined8 *)(this + 0xd8) = local_40;
+        (double)(*param_3 * *param_3 + param_3[1] * param_3[1] + param_3[2] * param_3[2])) {
+      *(long *)(this + 0xd8) = local_40;
     }
-    local_28 = DoubleTapTypes::operator-((Timestamp *)&local_40,(Timestamp *)(this + 0xd8));
-    uVar2 = DoubleTapTypes::operator<((Duration *)(this + 0xd0),(Duration *)&local_28);
-    if ((uVar2 & 1) != 0) {
-      pdVar4 = (double_tap_vector3f_t *)(this + 0x5c);
-      local_40 = CONCAT44((float)((ulong)*(undefined8 *)param_2 >> 0x20) -
-                          (float)((ulong)*(undefined8 *)pdVar4 >> 0x20),
-                          (float)*(undefined8 *)param_2 - (float)*(undefined8 *)pdVar4);
-      local_38 = *(float *)(param_2 + 8) - *(float *)(this + 100);
-      uVar2 = detectShock(this,param_2,pdVar4,(double_tap_vector3f_t *)&local_40,param_1);
-      uVar3 = *(undefined8 *)param_2;
-      *(undefined4 *)(this + 100) = *(undefined4 *)(param_2 + 8);
-      *(undefined8 *)pdVar4 = uVar3;
+    local_28 = DoubleTapTypes::operator-(&local_40,(long *)(this + 0xd8));
+    bVar2 = DoubleTapTypes::operator<((long *)(this + 0xd0),&local_28);
+    if (bVar2) {
+      pSVar5 = this + 0x5c;
+      local_40 = CONCAT44((float)((ulong)*param_2 >> 0x20) -
+                          (float)((ulong)*(undefined8 *)pSVar5 >> 0x20),
+                          (float)*param_2 - (float)*(undefined8 *)pSVar5);
+      local_38 = *(float *)(param_2 + 1) - *(float *)(this + 100);
+      uVar3 = detectShock(this,param_2,(undefined8 *)pSVar5,&local_40,param_1);
+      uVar4 = *param_2;
+      *(undefined4 *)(this + 100) = *(undefined4 *)(param_2 + 1);
+      *(undefined8 *)pSVar5 = uVar4;
       *(float *)(this + 0x70) = local_38;
-      *(undefined8 *)(this + 0x68) = local_40;
-      if ((uVar2 & 1) != 0) {
-        local_28 = DoubleTapTypes::operator-(param_1,(Timestamp *)(this + 0xc0));
-        *(undefined8 *)(this + 0xc0) = *(undefined8 *)param_1;
-        uVar2 = DoubleTapTypes::operator<((Duration *)(this + 0x18),(Duration *)&local_28);
-        if (((uVar2 & 1) != 0) &&
-           (uVar2 = DoubleTapTypes::operator<((Duration *)&local_28,(Duration *)(this + 0x20)),
-           (uVar2 & 1) != 0)) {
+      *(long *)(this + 0x68) = local_40;
+      if ((uVar3 & 1) != 0) {
+        local_28 = DoubleTapTypes::operator-(param_1,(long *)(this + 0xc0));
+        *(long *)(this + 0xc0) = *param_1;
+        bVar2 = DoubleTapTypes::operator<((long *)(this + 0x18),&local_28);
+        if ((bVar2) && (bVar2 = DoubleTapTypes::operator<(&local_28,(long *)(this + 0x20)), bVar2))
+        {
           return 1;
         }
       }
@@ -22877,10 +22323,10 @@ viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate
     }
   }
   *(undefined4 *)(this + 0x58) = 1;
-  uVar3 = *(undefined8 *)param_2;
-  uVar1 = *(undefined4 *)(param_2 + 8);
+  uVar4 = *param_2;
+  uVar1 = *(undefined4 *)(param_2 + 1);
   *(undefined8 *)(this + 0x68) = 0;
-  *(undefined8 *)(this + 0x5c) = uVar3;
+  *(undefined8 *)(this + 0x5c) = uVar4;
   *(undefined4 *)(this + 100) = uVar1;
   *(undefined4 *)(this + 0x70) = 0;
   return 0;
@@ -22889,168 +22335,173 @@ viper::ShockTapEstimator<(viper::ShockAxis)1>::estimate
 
 // ==== 001234ec  viper::ShockTapEstimator<(viper::ShockAxis)1>::detectShock  size=580
 
-
 /* viper::ShockTapEstimator<(viper::ShockAxis)1>::detectShock(double_tap_vector3f_t const&,
    double_tap_vector3f_t const&, double_tap_vector3f_t const&, viper::DoubleTapTypes::Timestamp
    const&) */
 
 undefined8 __thiscall
 viper::ShockTapEstimator<(viper::ShockAxis)1>::detectShock
-          (ShockTapEstimator<(viper::ShockAxis)1> *this,double_tap_vector3f_t *param_1,
-          double_tap_vector3f_t *param_2,double_tap_vector3f_t *param_3,Timestamp *param_4)
+          (ShockTapEstimator<(viper::ShockAxis)1> *this,undefined8 *param_1,undefined8 *param_2,
+          undefined8 *param_3,long *param_4)
 
 {
   int iVar1;
-  ulong uVar2;
+  bool bVar2;
   undefined8 uVar3;
   double dVar4;
-  double dVar5;
-  undefined8 local_60;
+  undefined1 auVar5 [16];
+  double dVar6;
+  long local_60;
   float local_58;
   
-  dVar5 = *(double *)this * *(double *)this;
-  dVar4 = dot<(viper::ShockAxis)1>(param_3,param_3);
+  dVar6 = *(double *)this * *(double *)this;
+  auVar5 = dot<(viper::ShockAxis)1>((long)param_3,(long)param_3);
+  dVar4 = auVar5._0_8_;
   if (*(int *)(this + 0x58) != 1) {
-    local_60 = DoubleTapTypes::operator-(param_4,(Timestamp *)(this + 0x88));
-    uVar2 = DoubleTapTypes::operator<((Duration *)(this + 0x10),(Duration *)&local_60);
-    if ((uVar2 & 1) == 0) {
+    local_60 = DoubleTapTypes::operator-(param_4,(long *)(this + 0x88));
+    bVar2 = DoubleTapTypes::operator<((long *)(this + 0x10),&local_60);
+    if (bVar2) {
+      *(undefined4 *)(this + 0x58) = 1;
+    }
+    else {
       iVar1 = *(int *)(this + 0x58);
       if (iVar1 == 3) {
-        if (dVar4 <= dVar5 * *(double *)(this + 0x28) * *(double *)(this + 0x28)) {
+        if (dVar4 <= dVar6 * *(double *)(this + 0x28) * *(double *)(this + 0x28)) {
           return 0;
         }
-        dVar4 = dot<(viper::ShockAxis)1>(param_3,(double_tap_vector3f_t *)(this + 0x90));
-        if (0.0 < dVar4) {
+        auVar5 = dot<(viper::ShockAxis)1>((long)param_3,(long)(this + 0x90));
+        if (0.0 < auVar5._0_8_) {
           return 0;
         }
         local_60 = CONCAT44((float)((ulong)*(undefined8 *)(this + 0xb0) >> 0x20) -
-                            (float)((ulong)*(undefined8 *)param_1 >> 0x20),
-                            (float)*(undefined8 *)(this + 0xb0) - (float)*(undefined8 *)param_1);
-        local_58 = *(float *)(this + 0xb8) - *(float *)(param_1 + 8);
-        dVar4 = dot<(viper::ShockAxis)1>
-                          ((double_tap_vector3f_t *)&local_60,(double_tap_vector3f_t *)&local_60);
-        if (dVar4 + *(double *)(this + 0xa8) < *(double *)(this + 8) * *(double *)(this + 8)) {
+                            (float)((ulong)*param_1 >> 0x20),
+                            (float)*(undefined8 *)(this + 0xb0) - (float)*param_1);
+        local_58 = *(float *)(this + 0xb8) - *(float *)(param_1 + 1);
+        auVar5 = dot<(viper::ShockAxis)1>((long)&local_60,(long)&local_60);
+        if (auVar5._0_8_ + *(double *)(this + 0xa8) < *(double *)(this + 8) * *(double *)(this + 8))
+        {
           return 0;
         }
         *(undefined4 *)(this + 0x58) = 1;
         return 1;
       }
       if (iVar1 == 2) {
-        dVar4 = dot<(viper::ShockAxis)1>(param_3,(double_tap_vector3f_t *)(this + 0x68));
-        if (0.0 <= dVar4) {
+        auVar5 = dot<(viper::ShockAxis)1>((long)param_3,(long)(this + 0x68));
+        if (0.0 <= auVar5._0_8_) {
           return 0;
         }
         *(undefined4 *)(this + 0x58) = 3;
-        uVar3 = *(undefined8 *)param_2;
-        *(undefined4 *)(this + 0xb8) = *(undefined4 *)(param_2 + 8);
+        uVar3 = *param_2;
+        *(undefined4 *)(this + 0xb8) = *(undefined4 *)(param_2 + 1);
         *(undefined8 *)(this + 0xb0) = uVar3;
         local_60 = CONCAT44((float)((ulong)*(undefined8 *)(this + 0x9c) >> 0x20) -
                             (float)((ulong)*(undefined8 *)(this + 0xb0) >> 0x20),
                             (float)*(undefined8 *)(this + 0x9c) -
                             (float)*(undefined8 *)(this + 0xb0));
         local_58 = *(float *)(this + 0xa4) - *(float *)(this + 0xb8);
-        dVar4 = dot<(viper::ShockAxis)1>
-                          ((double_tap_vector3f_t *)&local_60,(double_tap_vector3f_t *)&local_60);
-        *(double *)(this + 0xa8) = dVar4;
+        auVar5 = dot<(viper::ShockAxis)1>((long)&local_60,(long)&local_60);
+        *(long *)(this + 0xa8) = auVar5._0_8_;
         return 0;
       }
       if (iVar1 != 1) {
         return 0;
       }
     }
-    else {
-      *(undefined4 *)(this + 0x58) = 1;
-    }
   }
-  if ((dVar5 < dVar4) && (*(double *)(this + 0x80) < dVar4 * *(double *)(this + 0x40))) {
+  if ((dVar6 < dVar4) && (*(double *)(this + 0x80) < dVar4 * *(double *)(this + 0x40))) {
     *(undefined4 *)(this + 0x58) = 2;
-    *(undefined8 *)(this + 0x88) = *(undefined8 *)param_4;
-    uVar3 = *(undefined8 *)param_3;
-    *(undefined4 *)(this + 0x98) = *(undefined4 *)(param_3 + 8);
+    *(long *)(this + 0x88) = *param_4;
+    uVar3 = *param_3;
+    *(undefined4 *)(this + 0x98) = *(undefined4 *)(param_3 + 1);
     *(undefined8 *)(this + 0x90) = uVar3;
-    uVar3 = *(undefined8 *)param_2;
-    *(undefined4 *)(this + 0xa4) = *(undefined4 *)(param_2 + 8);
+    uVar3 = *param_2;
+    *(undefined4 *)(this + 0xa4) = *(undefined4 *)(param_2 + 1);
     *(undefined8 *)(this + 0x9c) = uVar3;
     return 0;
   }
   uVar3 = *(undefined8 *)(this + 0x74);
-  local_60 = CONCAT44((float)((ulong)*(undefined8 *)param_1 >> 0x20) - (float)((ulong)uVar3 >> 0x20)
-                      ,(float)*(undefined8 *)param_1 - (float)uVar3);
-  local_58 = *(float *)(param_1 + 8) - *(float *)(this + 0x7c);
-  dVar4 = dot<(viper::ShockAxis)1>
-                    ((double_tap_vector3f_t *)&local_60,(double_tap_vector3f_t *)&local_60);
-  learningUpdate((double_tap_vector3f_t *)(this + 0x74),param_1,*(double *)(this + 0x30));
-  learningUpdate((double *)(this + 0x80),dVar4,*(double *)(this + 0x38));
+  local_60 = CONCAT44((float)((ulong)*param_1 >> 0x20) - (float)((ulong)uVar3 >> 0x20),
+                      (float)*param_1 - (float)uVar3);
+  local_58 = *(float *)(param_1 + 1) - *(float *)(this + 0x7c);
+  auVar5 = dot<(viper::ShockAxis)1>((long)&local_60,(long)&local_60);
+  learningUpdate(*(double *)(this + 0x30),(undefined8 *)(this + 0x74),param_1);
+  learningUpdate(auVar5._0_8_,*(double *)(this + 0x38),(double *)(this + 0x80));
   return 0;
 }
 
 
 // ==== 00123730  viper::dot<(viper::ShockAxis)2>  size=32
 
-
 /* double viper::dot<(viper::ShockAxis)2>(double_tap_vector3f_t const&, double_tap_vector3f_t
    const&) */
 
-double viper::dot<(viper::ShockAxis)2>
-                 (double_tap_vector3f_t *param_1,double_tap_vector3f_t *param_2)
+undefined1  [16] viper::dot<(viper::ShockAxis)2>(long param_1,long param_2)
 
 {
-  return (double)*(float *)(param_1 + 8) * 3.0 * (double)*(float *)(param_2 + 8);
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)*(float *)(param_1 + 8) * 3.0 * (double)*(float *)(param_2 + 8);
+  return auVar1;
 }
 
 
 // ==== 00123750  viper::dot<(viper::ShockAxis)1>  size=32
 
-
 /* double viper::dot<(viper::ShockAxis)1>(double_tap_vector3f_t const&, double_tap_vector3f_t
    const&) */
 
-double viper::dot<(viper::ShockAxis)1>
-                 (double_tap_vector3f_t *param_1,double_tap_vector3f_t *param_2)
+undefined1  [16] viper::dot<(viper::ShockAxis)1>(long param_1,long param_2)
 
 {
-  return (double)*(float *)(param_1 + 4) * 3.0 * (double)*(float *)(param_2 + 4);
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)*(float *)(param_1 + 4) * 3.0 * (double)*(float *)(param_2 + 4);
+  return auVar1;
 }
 
 
 // ==== 00123770  viper::dot<(viper::ShockAxis)0>  size=32
 
-
 /* double viper::dot<(viper::ShockAxis)0>(double_tap_vector3f_t const&, double_tap_vector3f_t
    const&) */
 
-double viper::dot<(viper::ShockAxis)0>
-                 (double_tap_vector3f_t *param_1,double_tap_vector3f_t *param_2)
+undefined1  [16] viper::dot<(viper::ShockAxis)0>(float *param_1,float *param_2)
 
 {
-  return (double)*(float *)param_1 * 3.0 * (double)*(float *)param_2;
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)*param_1 * 3.0 * (double)*param_2;
+  return auVar1;
 }
 
 
 // ==== 00123790  viper::dot<(viper::ShockAxis)3>  size=44
 
-
 /* double viper::dot<(viper::ShockAxis)3>(double_tap_vector3f_t const&, double_tap_vector3f_t
    const&) */
 
-double viper::dot<(viper::ShockAxis)3>
-                 (double_tap_vector3f_t *param_1,double_tap_vector3f_t *param_2)
+undefined1  [16] viper::dot<(viper::ShockAxis)3>(float *param_1,float *param_2)
 
 {
-  return (double)(*(float *)param_1 * *(float *)param_2 +
-                  (float)*(undefined8 *)(param_1 + 4) * (float)*(undefined8 *)(param_2 + 4) +
-                 (float)((ulong)*(undefined8 *)(param_1 + 4) >> 0x20) *
-                 (float)((ulong)*(undefined8 *)(param_2 + 4) >> 0x20));
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)(*param_1 * *param_2 +
+                          (float)*(undefined8 *)(param_1 + 1) * (float)*(undefined8 *)(param_2 + 1)
+                         + (float)((ulong)*(undefined8 *)(param_1 + 1) >> 0x20) *
+                           (float)((ulong)*(undefined8 *)(param_2 + 1) >> 0x20));
+  return auVar1;
 }
 
 
 // ==== 001237bc  viper::learningUpdate  size=108
 
-
 /* viper::learningUpdate(double_tap_vector3f_t&, double_tap_vector3f_t const&, double) */
 
-void viper::learningUpdate
-               (double_tap_vector3f_t *param_1,double_tap_vector3f_t *param_2,double param_3)
+void viper::learningUpdate(double param_1,undefined8 *param_2,undefined8 *param_3)
 
 {
   float fVar1;
@@ -23058,37 +22509,33 @@ void viper::learningUpdate
   float fVar3;
   double dVar4;
   
-  fVar3 = *(float *)(param_1 + 8);
-  dVar4 = 1.0 - param_3;
-  fVar1 = (float)((double)(float)*(undefined8 *)param_1 * dVar4);
-  fVar2 = (float)((double)(float)((ulong)*(undefined8 *)param_1 >> 0x20) * dVar4);
-  *(ulong *)param_1 = CONCAT44(fVar2,fVar1);
-  *(float *)(param_1 + 8) = (float)(dVar4 * (double)fVar3);
-  *(ulong *)param_1 =
-       CONCAT44((float)((double)(float)((ulong)*(undefined8 *)param_2 >> 0x20) * param_3 +
-                       (double)fVar2),
-                (float)((double)(float)*(undefined8 *)param_2 * param_3 + (double)fVar1));
-  *(float *)(param_1 + 8) =
-       (float)((double)*(float *)(param_2 + 8) * param_3 + (double)(float)(dVar4 * (double)fVar3));
+  fVar3 = *(float *)(param_2 + 1);
+  dVar4 = 1.0 - param_1;
+  fVar1 = (float)((double)(float)*param_2 * dVar4);
+  fVar2 = (float)((double)(float)((ulong)*param_2 >> 0x20) * dVar4);
+  *param_2 = CONCAT44(fVar2,fVar1);
+  *(float *)(param_2 + 1) = (float)(dVar4 * (double)fVar3);
+  *param_2 = CONCAT44((float)((double)(float)((ulong)*param_3 >> 0x20) * param_1 + (double)fVar2),
+                      (float)((double)(float)*param_3 * param_1 + (double)fVar1));
+  *(float *)(param_2 + 1) =
+       (float)((double)*(float *)(param_3 + 1) * param_1 + (double)(float)(dVar4 * (double)fVar3));
   return;
 }
 
 
 // ==== 00123828  viper::learningUpdate  size=32
 
-
 /* viper::learningUpdate(double&, double, double) */
 
-void viper::learningUpdate(double *param_1,double param_2,double param_3)
+void viper::learningUpdate(double param_1,double param_2,double *param_3)
 
 {
-  *param_1 = param_2 * param_3 + (1.0 - param_3) * *param_1;
+  *param_3 = param_1 * param_2 + (1.0 - param_2) * *param_3;
   return;
 }
 
 
 // ==== 00123848  viper::DoubleTapTypes::Timestamp::asSeconds  size=24
-
 
 /* viper::DoubleTapTypes::Timestamp::asSeconds() const */
 
@@ -23097,14 +22544,13 @@ undefined1  [16] __thiscall viper::DoubleTapTypes::Timestamp::asSeconds(Timestam
 {
   undefined1 auVar1 [16];
   
-  auVar1._0_8_ = (double)*(long *)this * DAT_0012f8c8;
   auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)*(long *)this * DAT_0012f8c8;
   return auVar1;
 }
 
 
 // ==== 00123860  viper::DoubleTapTypes::Timestamp::fromMicroseconds  size=32
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* viper::DoubleTapTypes::Timestamp::fromMicroseconds(unsigned long) */
@@ -23114,15 +22560,14 @@ void viper::DoubleTapTypes::Timestamp::fromMicroseconds(ulong param_1)
 {
   undefined1 auVar1 [16];
   
-  auVar1 = __floatunditf();
-  __multf3(auVar1,_DAT_0012f8d0);
-  __fixtfdi();
+  auVar1 = __floatunditf(param_1);
+  auVar1 = __multf3(auVar1,_DAT_0012f8d0);
+  __fixtfdi(auVar1);
   return;
 }
 
 
 // ==== 00123880  viper::DoubleTapTypes::Duration::asSeconds  size=24
-
 
 /* viper::DoubleTapTypes::Duration::asSeconds() const */
 
@@ -23131,569 +22576,568 @@ undefined1  [16] __thiscall viper::DoubleTapTypes::Duration::asSeconds(Duration 
 {
   undefined1 auVar1 [16];
   
-  auVar1._0_8_ = (double)*(long *)this * DAT_0012f8c8;
   auVar1._8_8_ = 0;
+  auVar1._0_8_ = (double)*(long *)this * DAT_0012f8c8;
   return auVar1;
 }
 
 
 // ==== 00123898  viper::DoubleTapTypes::operator-  size=16
 
-
 /* viper::DoubleTapTypes::TEMPNAMEPLACEHOLDERVALUE(viper::DoubleTapTypes::Timestamp const&,
    viper::DoubleTapTypes::Timestamp const&) */
 
-long viper::DoubleTapTypes::operator-(Timestamp *param_1,Timestamp *param_2)
+long viper::DoubleTapTypes::operator-(long *param_1,long *param_2)
 
 {
-  return *(long *)param_1 - *(long *)param_2;
+  return *param_1 - *param_2;
 }
 
 
 // ==== 001238a8  viper::DoubleTapTypes::operator<  size=20
 
-
 /* viper::DoubleTapTypes::TEMPNAMEPLACEHOLDERVALUE(viper::DoubleTapTypes::Timestamp const&,
    viper::DoubleTapTypes::Timestamp const&) */
 
-bool viper::DoubleTapTypes::operator<(Timestamp *param_1,Timestamp *param_2)
+bool viper::DoubleTapTypes::operator<(long *param_1,long *param_2)
 
 {
-  return *(long *)param_1 < *(long *)param_2;
+  return *param_1 < *param_2;
 }
 
 
 // ==== 001238bc  viper::DoubleTapTypes::operator<  size=20
 
-
 /* viper::DoubleTapTypes::TEMPNAMEPLACEHOLDERVALUE(viper::DoubleTapTypes::Duration const&,
    viper::DoubleTapTypes::Duration const&) */
 
-bool viper::DoubleTapTypes::operator<(Duration *param_1,Duration *param_2)
+bool viper::DoubleTapTypes::operator<(long *param_1,long *param_2)
 
 {
-  return *(long *)param_1 < *(long *)param_2;
+  return *param_1 < *param_2;
 }
 
 
 // ==== 001238d0  __multf3  size=1760
 
-
 undefined1  [16] __multf3(undefined1 param_1 [16],undefined1 param_2 [16])
 
 {
   ulong uVar1;
-  bool bVar2;
-  uint uVar3;
-  int iVar4;
+  undefined1 auVar2 [16];
+  bool bVar3;
+  uint uVar4;
   ulong uVar5;
-  ulong uVar6;
+  int iVar6;
   ulong uVar7;
   ulong uVar8;
   ulong uVar9;
   ulong uVar10;
   ulong uVar11;
   ulong uVar12;
-  long lVar13;
-  long lVar14;
-  ulong uVar15;
-  ulong uVar16;
+  ulong uVar13;
+  ulong uVar14;
+  long lVar15;
+  long lVar16;
   ulong uVar17;
   ulong uVar18;
   ulong uVar19;
-  long lVar20;
+  ulong uVar20;
   ulong uVar21;
-  ulong uVar22;
+  long lVar22;
   ulong uVar23;
-  undefined1 auVar24 [16];
+  ulong uVar24;
+  ulong uVar25;
   
-  uVar8 = param_2._8_8_;
-  uVar11 = param_2._0_8_;
-  uVar9 = param_1._8_8_;
-  uVar6 = param_1._0_8_;
-  uVar16 = fpcr;
-  uVar21 = uVar9 >> 0x30 & 0x7fff;
-  uVar15 = uVar9 & 0xffffffffffff;
-  uVar9 = uVar9 >> 0x3f;
-  if ((int)uVar21 == 0) {
-    if ((param_1 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0 || uVar6 != 0) {
+  uVar13 = param_2._0_8_;
+  uVar10 = param_2._8_8_;
+  uVar8 = param_1._0_8_;
+  uVar11 = param_1._8_8_;
+  uVar18 = fpcr;
+  uVar23 = uVar11 >> 0x30 & 0x7fff;
+  uVar17 = uVar11 & 0xffffffffffff;
+  uVar11 = uVar11 >> 0x3f;
+  if ((int)uVar23 == 0) {
+    if ((param_1 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0 || uVar8 != 0) {
       if ((param_1 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0) {
-        lVar13 = LZCOUNT(uVar6) + 0x40;
+        lVar15 = LZCOUNT(uVar8) + 0x40;
       }
       else {
-        lVar13 = LZCOUNT(uVar15);
+        lVar15 = LZCOUNT(uVar17);
       }
-      iVar4 = (int)(lVar13 + -0xf);
-      if (lVar13 + -0xf < 0x3d) {
-        uVar5 = uVar6 << ((ulong)(iVar4 + 3) & 0x3f);
-        uVar15 = uVar6 >> ((ulong)(0x3d - iVar4) & 0x3f) | uVar15 << ((ulong)(iVar4 + 3) & 0x3f);
+      iVar6 = (int)(lVar15 + -0xf);
+      if (lVar15 + -0xf < 0x3d) {
+        uVar7 = uVar8 << ((ulong)(iVar6 + 3) & 0x3f);
+        uVar17 = uVar8 >> ((ulong)(0x3d - iVar6) & 0x3f) | uVar17 << ((ulong)(iVar6 + 3) & 0x3f);
       }
       else {
-        uVar5 = 0;
-        uVar15 = uVar6 << ((ulong)(iVar4 - 0x3d) & 0x3f);
+        uVar7 = 0;
+        uVar17 = uVar8 << ((ulong)(iVar6 - 0x3d) & 0x3f);
       }
-      uVar21 = uVar21 + (-0x3fef - lVar13);
+      uVar23 = uVar23 + (-0x3fef - lVar15);
       goto LAB_001239ac;
     }
-    uVar15 = 0;
-    uVar5 = 0;
-    uVar22 = 1;
+    uVar17 = 0;
+    uVar7 = 0;
+    uVar24 = 1;
 LAB_001239ec:
-    uVar3 = 0;
-    uVar6 = uVar5;
+    uVar5 = 0;
+    uVar8 = uVar7;
   }
   else {
-    if ((int)uVar21 != 0x7fff) {
-      uVar15 = uVar6 >> 0x3d | (uVar15 | 0x1000000000000) << 3;
-      uVar5 = uVar6 << 3;
-      uVar21 = uVar21 - 0x3fff;
+    if ((int)uVar23 != 0x7fff) {
+      uVar17 = uVar8 >> 0x3d | (uVar17 | 0x1000000000000) << 3;
+      uVar7 = uVar8 << 3;
+      uVar23 = uVar23 - 0x3fff;
 LAB_001239ac:
-      uVar22 = 0;
+      uVar24 = 0;
       goto LAB_001239ec;
     }
-    if ((param_1 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0 && uVar6 == 0) {
-      uVar15 = 0;
-      uVar5 = 0;
-      uVar22 = 2;
+    if ((param_1 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0 && uVar8 == 0) {
+      uVar17 = 0;
+      uVar7 = 0;
+      uVar24 = 2;
       goto LAB_001239ec;
     }
-    uVar22 = 3;
-    uVar3 = (uint)(uVar15 >> 0x2f) ^ 1;
+    uVar24 = 3;
+    uVar5 = uVar17 >> 0x2f ^ 1;
   }
-  uVar5 = uVar8 >> 0x30 & 0x7fff;
-  uVar17 = uVar8 & 0xffffffffffff;
-  if ((int)uVar5 == 0) {
-    if ((param_2 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0 || uVar11 != 0) {
-      lVar13 = LZCOUNT(uVar17);
+  uVar7 = uVar10 >> 0x30 & 0x7fff;
+  uVar19 = uVar10 & 0xffffffffffff;
+  if ((int)uVar7 == 0) {
+    if ((param_2 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0 || uVar13 != 0) {
+      lVar15 = LZCOUNT(uVar19);
       if ((param_2 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0) {
-        lVar13 = LZCOUNT(uVar11) + 0x40;
+        lVar15 = LZCOUNT(uVar13) + 0x40;
       }
-      iVar4 = (int)(lVar13 + -0xf);
-      if (lVar13 + -0xf < 0x3d) {
-        uVar17 = uVar11 >> ((ulong)(0x3d - iVar4) & 0x3f) | uVar17 << ((ulong)(iVar4 + 3) & 0x3f);
-        uVar10 = uVar11 << ((ulong)(iVar4 + 3) & 0x3f);
+      iVar6 = (int)(lVar15 + -0xf);
+      if (lVar15 + -0xf < 0x3d) {
+        uVar19 = uVar13 >> ((ulong)(0x3d - iVar6) & 0x3f) | uVar19 << ((ulong)(iVar6 + 3) & 0x3f);
+        uVar12 = uVar13 << ((ulong)(iVar6 + 3) & 0x3f);
       }
       else {
-        uVar10 = 0;
-        uVar17 = uVar11 << ((ulong)(iVar4 - 0x3d) & 0x3f);
+        uVar12 = 0;
+        uVar19 = uVar13 << ((ulong)(iVar6 - 0x3d) & 0x3f);
       }
-      uVar5 = uVar5 + (-0x3fef - lVar13);
+      uVar7 = uVar7 + (-0x3fef - lVar15);
       goto LAB_00123a98;
     }
-    uVar17 = 0;
-    uVar11 = 0;
-    uVar7 = 1;
+    uVar19 = 0;
+    uVar13 = 0;
+    uVar9 = 1;
   }
-  else if ((int)uVar5 == 0x7fff) {
-    if ((param_2 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0 && uVar11 == 0) {
-      uVar17 = 0;
-      uVar11 = 0;
-      uVar7 = 2;
+  else if ((int)uVar7 == 0x7fff) {
+    if ((param_2 & (undefined1  [16])0xffffffffffff) == (undefined1  [16])0x0 && uVar13 == 0) {
+      uVar19 = 0;
+      uVar13 = 0;
+      uVar9 = 2;
     }
     else {
-      uVar7 = 3;
+      uVar9 = 3;
+      uVar4 = (uint)uVar5;
       if ((param_2 & (undefined1  [16])0x800000000000) == (undefined1  [16])0x0) {
-        uVar3 = 1;
+        uVar4 = 1;
       }
+      uVar5 = (ulong)uVar4;
     }
   }
   else {
-    uVar17 = uVar11 >> 0x3d | (uVar17 | 0x1000000000000) << 3;
-    uVar10 = uVar11 << 3;
-    uVar5 = uVar5 - 0x3fff;
+    uVar19 = uVar13 >> 0x3d | (uVar19 | 0x1000000000000) << 3;
+    uVar12 = uVar13 << 3;
+    uVar7 = uVar7 - 0x3fff;
 LAB_00123a98:
-    uVar7 = 0;
-    uVar11 = uVar10;
+    uVar9 = 0;
+    uVar13 = uVar12;
   }
-  uVar19 = (uVar7 | uVar22 << 2) - 1;
-  uVar10 = (ulong)((byte)(param_2[0xf] ^ param_1[0xf]) >> 7);
-  lVar13 = uVar21 + uVar5 + 1;
-  if (0xe < uVar19) {
+  uVar21 = (uVar9 | uVar24 << 2) - 1;
+  uVar12 = (ulong)((byte)(param_2[0xf] ^ param_1[0xf]) >> 7);
+  lVar15 = uVar23 + uVar7 + 1;
+  if (0xe < uVar21) {
 switchD_00123b14_default:
-    uVar8 = uVar6 >> 0x20;
-    uVar22 = uVar11 & 0xffffffff;
-    uVar6 = uVar6 & 0xffffffff;
-    uVar11 = uVar11 >> 0x20;
-    lVar14 = uVar11 * uVar8;
-    uVar9 = uVar22 * uVar8 + uVar11 * uVar6 + (uVar22 * uVar6 >> 0x20);
-    if (uVar9 < uVar22 * uVar8) {
-      lVar14 = lVar14 + 0x100000000;
+    uVar10 = uVar8 >> 0x20;
+    uVar24 = uVar13 & 0xffffffff;
+    uVar8 = uVar8 & 0xffffffff;
+    uVar13 = uVar13 >> 0x20;
+    lVar16 = uVar13 * uVar10;
+    uVar11 = uVar24 * uVar10 + uVar13 * uVar8 + (uVar24 * uVar8 >> 0x20);
+    if (uVar11 < uVar24 * uVar10) {
+      lVar16 = lVar16 + 0x100000000;
     }
-    uVar19 = uVar17 >> 0x20;
+    uVar21 = uVar19 >> 0x20;
+    uVar19 = uVar19 & 0xffffffff;
+    lVar22 = uVar21 * uVar10;
+    uVar9 = uVar19 * uVar10 + uVar21 * uVar8 + (uVar19 * uVar8 >> 0x20);
+    if (uVar9 < uVar19 * uVar10) {
+      lVar22 = lVar22 + 0x100000000;
+    }
+    uVar25 = uVar17 >> 0x20;
     uVar17 = uVar17 & 0xffffffff;
-    lVar20 = uVar19 * uVar8;
-    uVar7 = uVar17 * uVar8 + uVar19 * uVar6 + (uVar17 * uVar6 >> 0x20);
-    if (uVar7 < uVar17 * uVar8) {
-      lVar20 = lVar20 + 0x100000000;
+    uVar10 = lVar22 + (uVar9 >> 0x20);
+    uVar9 = (uVar19 * uVar8 & 0xffffffff) + (uVar9 << 0x20);
+    uVar14 = uVar24 * uVar25 + uVar13 * uVar17 + (uVar24 * uVar17 >> 0x20);
+    lVar22 = uVar13 * uVar25;
+    if (uVar14 < uVar24 * uVar25) {
+      lVar22 = lVar22 + 0x100000000;
     }
-    uVar23 = uVar15 >> 0x20;
-    uVar15 = uVar15 & 0xffffffff;
-    uVar8 = lVar20 + (uVar7 >> 0x20);
-    uVar7 = (uVar17 * uVar6 & 0xffffffff) + (uVar7 << 0x20);
-    uVar12 = uVar22 * uVar23 + uVar11 * uVar15 + (uVar22 * uVar15 >> 0x20);
-    lVar20 = uVar11 * uVar23;
-    if (uVar12 < uVar22 * uVar23) {
-      lVar20 = lVar20 + 0x100000000;
+    uVar13 = lVar22 + (uVar14 >> 0x20);
+    uVar1 = uVar19 * uVar25 + uVar21 * uVar17 + (uVar19 * uVar17 >> 0x20);
+    uVar14 = (uVar24 * uVar17 & 0xffffffff) + (uVar14 << 0x20);
+    lVar22 = uVar21 * uVar25;
+    if (uVar1 < uVar19 * uVar25) {
+      lVar22 = lVar22 + 0x100000000;
     }
-    uVar11 = lVar20 + (uVar12 >> 0x20);
-    uVar1 = uVar17 * uVar23 + uVar19 * uVar15 + (uVar17 * uVar15 >> 0x20);
-    uVar12 = (uVar22 * uVar15 & 0xffffffff) + (uVar12 << 0x20);
-    lVar20 = uVar19 * uVar23;
-    if (uVar1 < uVar17 * uVar23) {
-      lVar20 = lVar20 + 0x100000000;
-    }
-    uVar19 = uVar7 + (uVar9 >> 0x20) + lVar14;
-    uVar18 = (ulong)(uVar19 < uVar7);
-    uVar15 = (uVar17 * uVar15 & 0xffffffff) + (uVar1 << 0x20) + uVar8;
-    uVar19 = uVar19 + uVar12;
-    uVar17 = uVar15 + uVar18;
-    uVar7 = uVar11 + uVar17;
-    uVar12 = (ulong)(uVar19 < uVar12);
-    uVar23 = uVar7 + uVar12;
-    uVar6 = (ulong)((uVar22 * uVar6 & 0xffffffff) + (uVar9 << 0x20) != 0 ||
-                   (uVar19 & 0x7ffffffffffff) != 0);
-    uVar9 = ((ulong)(uVar17 < uVar18 || uVar15 < uVar8) + (uVar1 >> 0x20) +
-             (ulong)(uVar23 < uVar12 || uVar7 < uVar11) + lVar20) * 0x2000;
-    uVar12 = uVar23 >> 0x33 | uVar9;
-    uVar15 = uVar6 | uVar19 >> 0x33 | uVar23 * 0x2000;
-    lVar14 = uVar21 + uVar5;
-    if ((uVar9 >> 0x34 & 1) != 0) {
-      uVar12 = uVar12 >> 1;
-      uVar15 = uVar6 | uVar19 >> 0x33 & 1 | uVar15 >> 1 | (uVar23 >> 0x33) << 0x3f;
-      lVar14 = lVar13;
+    uVar21 = uVar9 + (uVar11 >> 0x20) + lVar16;
+    uVar20 = (ulong)(uVar21 < uVar9);
+    uVar17 = (uVar19 * uVar17 & 0xffffffff) + (uVar1 << 0x20) + uVar10;
+    uVar21 = uVar21 + uVar14;
+    uVar19 = uVar17 + uVar20;
+    uVar9 = uVar13 + uVar19;
+    uVar14 = (ulong)(uVar21 < uVar14);
+    uVar25 = uVar9 + uVar14;
+    uVar8 = (ulong)((uVar24 * uVar8 & 0xffffffff) + (uVar11 << 0x20) != 0 ||
+                   (uVar21 & 0x7ffffffffffff) != 0);
+    uVar11 = ((ulong)(uVar19 < uVar20 || uVar17 < uVar10) + (uVar1 >> 0x20) +
+              (ulong)(uVar25 < uVar14 || uVar9 < uVar13) + lVar22) * 0x2000;
+    uVar14 = uVar25 >> 0x33 | uVar11;
+    uVar17 = uVar8 | uVar21 >> 0x33 | uVar25 * 0x2000;
+    lVar16 = uVar23 + uVar7;
+    if ((uVar11 >> 0x34 & 1) != 0) {
+      uVar14 = uVar14 >> 1;
+      uVar17 = uVar8 | uVar21 >> 0x33 & 1 | uVar17 >> 1 | (uVar25 >> 0x33) << 0x3f;
+      lVar16 = lVar15;
     }
     goto LAB_00123cfc;
   }
-  uVar23 = uVar11;
-  uVar12 = uVar17;
-  switch(uVar19 & 0xffffffff) {
+  uVar25 = uVar13;
+  uVar14 = uVar19;
+  switch(uVar21 & 0xffffffff) {
   case 0:
   case 1:
     break;
   case 2:
   case 6:
   case 10:
-    uVar10 = uVar8 >> 0x3f;
+    uVar12 = uVar10 >> 0x3f;
     break;
   case 3:
   case 4:
   case 7:
   case 9:
-    uVar7 = uVar22;
-    uVar23 = uVar6;
-    uVar12 = uVar15;
+    uVar9 = uVar24;
+    uVar25 = uVar8;
+    uVar14 = uVar17;
     break;
   case 5:
   case 8:
-    uVar3 = 1;
-    uVar23 = 0xffffffffffffffff;
-    uVar10 = 0;
-    uVar12 = 0xffffffffffff;
+    uVar5 = 1;
+    uVar25 = 0xffffffffffffffff;
+    uVar12 = 0;
+    uVar14 = 0xffffffffffff;
     goto LAB_00123f60;
   case 0xb:
   case 0xc:
   case 0xd:
-    uVar7 = uVar22;
-    uVar23 = uVar6;
-    uVar10 = uVar9;
-    uVar12 = uVar15;
+    uVar9 = uVar24;
+    uVar25 = uVar8;
+    uVar12 = uVar11;
+    uVar14 = uVar17;
     break;
   case 0xe:
-    uVar23 = uVar6;
-    uVar10 = uVar9;
-    uVar12 = uVar15;
-    if (((uVar15 >> 0x2f & 1) != 0) && ((uVar17 & 0x800000000000) == 0)) {
-      uVar23 = uVar11;
-      uVar10 = uVar8 >> 0x3f;
-      uVar12 = uVar17;
+    uVar25 = uVar8;
+    uVar12 = uVar11;
+    uVar14 = uVar17;
+    if (((uVar17 >> 0x2f & 1) != 0) && ((uVar19 & 0x800000000000) == 0)) {
+      uVar25 = uVar13;
+      uVar12 = uVar10 >> 0x3f;
+      uVar14 = uVar19;
     }
     goto LAB_00123f60;
   default:
     goto switchD_00123b14_default;
   }
-  if (uVar7 == 2) {
-    uVar21 = 0;
+  if (uVar9 == 2) {
     uVar23 = 0;
+    uVar25 = 0;
   }
   else {
-    if (uVar7 != 3) {
-      uVar15 = uVar23;
-      lVar14 = lVar13;
-      if (uVar7 == 1) {
-        uVar23 = 0;
+    if (uVar9 != 3) {
+      uVar17 = uVar25;
+      lVar16 = lVar15;
+      if (uVar9 == 1) {
+        uVar25 = 0;
       }
       else {
 LAB_00123cfc:
-        uVar9 = lVar14 + 0x3fff;
-        if (0 < (long)uVar9) {
-          uVar21 = uVar15;
-          if ((uVar15 & 7) != 0) {
-            uVar6 = uVar16 & 0xc00000;
-            uVar3 = uVar3 | 0x10;
-            if (uVar6 == 0x400000) {
-              if (uVar10 == 0) {
+        uVar11 = lVar16 + 0x3fff;
+        uVar4 = (uint)uVar5;
+        if (0 < (long)uVar11) {
+          uVar23 = uVar17;
+          if ((uVar17 & 7) != 0) {
+            uVar8 = uVar18 & 0xc00000;
+            uVar5 = (ulong)(uVar4 | 0x10);
+            if (uVar8 == 0x400000) {
+              if (uVar12 == 0) {
 LAB_00123d50:
-                uVar21 = uVar15 + 8;
+                uVar23 = uVar17 + 8;
 LAB_00123d54:
-                if (uVar21 < uVar15) {
-                  uVar12 = uVar12 + 1;
+                if (uVar23 < uVar17) {
+                  uVar14 = uVar14 + 1;
                 }
               }
             }
-            else if (uVar6 == 0x800000) {
-              if (uVar10 != 0) goto LAB_00123d50;
+            else if (uVar8 == 0x800000) {
+              if (uVar12 != 0) goto LAB_00123d50;
             }
-            else if ((uVar6 == 0) && ((uVar15 & 0xf) != 4)) {
-              uVar21 = uVar15 + 4;
+            else if ((uVar8 == 0) && ((uVar17 & 0xf) != 4)) {
+              uVar23 = uVar17 + 4;
               goto LAB_00123d54;
             }
           }
-          if ((uVar12 >> 0x34 & 1) != 0) {
-            uVar12 = uVar12 & 0xffefffffffffffff;
-            uVar9 = lVar14 + 0x4000;
+          if ((uVar14 >> 0x34 & 1) != 0) {
+            uVar14 = uVar14 & 0xffefffffffffffff;
+            uVar11 = lVar16 + 0x4000;
           }
-          if ((long)uVar9 < 0x7fff) {
-            uVar23 = uVar21 >> 3 | uVar12 << 0x3d;
-            uVar21 = uVar12 >> 3;
+          if ((long)uVar11 < 0x7fff) {
+            uVar25 = uVar23 >> 3 | uVar14 << 0x3d;
+            uVar23 = uVar14 >> 3;
           }
           else {
-            uVar16 = uVar16 & 0xc00000;
-            uVar21 = uVar10;
-            if ((uVar16 == 0x400000) || (uVar21 = uVar16, uVar16 != 0x800000)) {
-              bVar2 = uVar21 != 0;
-              uVar9 = 0x7fff;
-              if (uVar21 != 0) {
-                uVar9 = 0x7ffe;
+            uVar18 = uVar18 & 0xc00000;
+            uVar23 = uVar12;
+            if ((uVar18 == 0x400000) || (uVar23 = uVar18, uVar18 != 0x800000)) {
+              bVar3 = uVar23 != 0;
+              uVar11 = 0x7fff;
+              if (uVar23 != 0) {
+                uVar11 = 0x7ffe;
               }
             }
             else {
-              bVar2 = uVar10 == 0;
-              uVar9 = 0x7fff;
-              if (uVar10 == 0) {
-                uVar9 = 0x7ffe;
+              bVar3 = uVar12 == 0;
+              uVar11 = 0x7fff;
+              if (uVar12 == 0) {
+                uVar11 = 0x7ffe;
               }
             }
-            uVar23 = -(ulong)bVar2;
-            uVar3 = uVar3 | 0x14;
-            uVar21 = uVar23;
+            uVar25 = -(ulong)bVar3;
+            uVar5 = (ulong)((uint)uVar5 | 0x14);
+            uVar23 = uVar25;
           }
           goto LAB_00123f7c;
         }
-        uVar9 = -lVar14 - 0x3ffe;
-        if ((long)uVar9 < 0x75) {
-          iVar4 = (int)uVar9;
-          if ((long)uVar9 < 0x40) {
-            uVar21 = uVar12 >> (uVar9 & 0x3f);
-            uVar9 = uVar12 << ((ulong)(0x40 - iVar4) & 0x3f) | uVar15 >> (uVar9 & 0x3f) |
-                    (ulong)(uVar15 << ((ulong)(0x40 - iVar4) & 0x3f) != 0);
+        uVar11 = -lVar16 - 0x3ffe;
+        if ((long)uVar11 < 0x75) {
+          iVar6 = (int)uVar11;
+          if ((long)uVar11 < 0x40) {
+            uVar23 = uVar14 >> (uVar11 & 0x3f);
+            uVar11 = uVar14 << ((ulong)(0x40 - iVar6) & 0x3f) | uVar17 >> (uVar11 & 0x3f) |
+                     (ulong)(uVar17 << ((ulong)(0x40 - iVar6) & 0x3f) != 0);
           }
           else {
-            lVar13 = 0;
-            if (uVar9 != 0x40) {
-              lVar13 = uVar12 << ((ulong)(0x80 - iVar4) & 0x3f);
+            lVar15 = 0;
+            if (uVar11 != 0x40) {
+              lVar15 = uVar14 << ((ulong)(0x80 - iVar6) & 0x3f);
             }
-            uVar21 = 0;
-            uVar9 = (ulong)(lVar13 != 0 || uVar15 != 0) | uVar12 >> ((ulong)(iVar4 - 0x40) & 0x3f);
+            uVar23 = 0;
+            uVar11 = (ulong)(lVar15 != 0 || uVar17 != 0) | uVar14 >> ((ulong)(iVar6 - 0x40) & 0x3f);
           }
-          uVar15 = uVar9;
-          if ((uVar9 & 7) != 0) {
-            uVar6 = uVar16 & 0xc00000;
-            uVar3 = uVar3 | 0x10;
-            if (uVar6 == 0x400000) {
-              if (uVar10 == 0) {
+          uVar17 = uVar11;
+          if ((uVar11 & 7) != 0) {
+            uVar8 = uVar18 & 0xc00000;
+            uVar5 = (ulong)(uVar4 | 0x10);
+            if (uVar8 == 0x400000) {
+              if (uVar12 == 0) {
 LAB_00123ea0:
-                uVar15 = uVar9 + 8;
+                uVar17 = uVar11 + 8;
 LAB_00123ea4:
-                if (uVar15 < uVar9) {
-                  uVar21 = uVar21 + 1;
+                if (uVar17 < uVar11) {
+                  uVar23 = uVar23 + 1;
                 }
               }
             }
-            else if (uVar6 == 0x800000) {
-              if (uVar10 != 0) goto LAB_00123ea0;
+            else if (uVar8 == 0x800000) {
+              if (uVar12 != 0) goto LAB_00123ea0;
             }
-            else if ((uVar6 == 0) && ((uVar9 & 0xf) != 4)) {
-              uVar15 = uVar9 + 4;
+            else if ((uVar8 == 0) && ((uVar11 & 0xf) != 4)) {
+              uVar17 = uVar11 + 4;
               goto LAB_00123ea4;
             }
           }
-          bVar2 = (uVar21 >> 0x33 & 1) == 0;
-          if (bVar2) {
-            uVar23 = uVar15 >> 3 | uVar21 << 0x3d;
-            uVar21 = uVar21 >> 3;
+          bVar3 = (uVar23 >> 0x33 & 1) == 0;
+          if (bVar3) {
+            uVar25 = uVar17 >> 3 | uVar23 << 0x3d;
+            uVar23 = uVar23 >> 3;
           }
           else {
-            uVar3 = uVar3 | 0x10;
-            uVar21 = 0;
+            uVar5 = (ulong)((uint)uVar5 | 0x10);
             uVar23 = 0;
+            uVar25 = 0;
           }
-          uVar9 = (ulong)!bVar2;
-          if ((uVar3 >> 4 != 0) || (((uint)uVar16 >> 0xb & 1) != 0)) {
-            uVar3 = uVar3 | 8;
+          uVar11 = (ulong)!bVar3;
+          if (((uint)uVar5 >> 4 != 0) || (((uint)uVar18 >> 0xb & 1) != 0)) {
+            uVar5 = (ulong)((uint)uVar5 | 8);
           }
           goto LAB_00123f7c;
         }
-        uVar23 = 0;
-        if (uVar12 != 0 || uVar15 != 0) {
-          uVar16 = uVar16 & 0xc00000;
-          uVar3 = uVar3 | 0x10;
-          if (uVar16 == 0x400000) {
-            uVar23 = 9;
-            uVar16 = uVar10;
+        uVar25 = 0;
+        if (uVar14 != 0 || uVar17 != 0) {
+          uVar18 = uVar18 & 0xc00000;
+          uVar5 = (ulong)(uVar4 | 0x10);
+          if (uVar18 == 0x400000) {
+            uVar25 = 9;
+            uVar18 = uVar12;
 LAB_00123f1c:
-            if (uVar16 != 0) {
-              uVar23 = 0;
+            if (uVar18 != 0) {
+              uVar25 = 0;
             }
           }
           else {
-            if (uVar16 != 0x800000) {
-              uVar23 = 0;
+            if (uVar18 != 0x800000) {
+              uVar25 = 0;
               goto LAB_00123f1c;
             }
-            uVar23 = 9;
-            if (uVar10 == 0) {
-              uVar23 = 0;
+            uVar25 = 9;
+            if (uVar12 == 0) {
+              uVar25 = 0;
             }
           }
-          uVar23 = uVar23 >> 3;
+          uVar25 = uVar25 >> 3;
         }
-        uVar3 = uVar3 | 8;
+        uVar5 = (ulong)((uint)uVar5 | 8);
       }
-      uVar21 = 0;
-      uVar9 = 0;
+      uVar23 = 0;
+      uVar11 = 0;
       goto LAB_00123f7c;
     }
 LAB_00123f60:
-    uVar21 = uVar12 | 0x800000000000;
+    uVar23 = uVar14 | 0x800000000000;
   }
-  uVar9 = 0x7fff;
+  uVar11 = 0x7fff;
 LAB_00123f7c:
-  if (uVar3 != 0) {
-    __sfp_handle_exceptions();
+  if ((int)uVar5 != 0) {
+    __sfp_handle_exceptions(uVar5);
   }
-  auVar24._8_8_ = uVar21 & 0xffffffffffff | (uVar9 & 0x7fff) << 0x30 | uVar10 << 0x3f;
-  auVar24._0_8_ = uVar23;
-  return auVar24;
+  auVar2._8_8_ = uVar23 & 0xffffffffffff | (uVar11 & 0x7fff) << 0x30 | uVar12 << 0x3f;
+  auVar2._0_8_ = uVar25;
+  return auVar2;
 }
 
 
 // ==== 00123fb0  __fixtfdi  size=328
 
-
 ulong __fixtfdi(undefined1 param_1 [16])
 
 {
   undefined8 uVar1;
-  ulong uVar2;
-  ulong uVar3;
+  int iVar2;
+  bool bVar3;
   ulong uVar4;
-  int iVar5;
-  ulong uVar6;
-  ulong uVar7;
+  ulong uVar5;
+  long lVar6;
+  int iVar7;
+  ulong uVar8;
   
-  uVar7 = param_1._8_8_;
-  uVar2 = param_1._0_8_;
+  uVar4 = param_1._0_8_;
+  uVar8 = param_1._8_8_;
   uVar1 = fpcr;
-  uVar3 = uVar7 >> 0x30 & 0x7fff;
-  if (uVar3 < 0x3fff) {
-    if (uVar3 == 0) {
-      uVar2 = uVar7 & 0xffffffffffff | uVar2;
-      uVar6 = 0;
+  uVar5 = uVar8 >> 0x30 & 0x7fff;
+  iVar2 = param_1._12_4_;
+  if (uVar5 < 0x3fff) {
+    if (uVar5 == 0) {
+      uVar4 = uVar8 & 0xffffffffffff | uVar4;
+      uVar8 = 0;
       goto LAB_00124034;
     }
-    uVar6 = 0;
+    uVar8 = 0;
   }
   else {
-    if (uVar3 < 0x403e) {
-      uVar6 = uVar7 & 0xffffffffffff | 0x1000000000000;
-      iVar5 = (int)uVar3;
-      if ((long)(0x406f - uVar3) < 0x40) {
-        uVar4 = uVar2 << ((ulong)(iVar5 - 0x402f) & 0x3f);
-        uVar6 = uVar2 >> ((ulong)(0x406f - iVar5) & 0x3f) |
-                uVar6 << ((ulong)(iVar5 - 0x402f) & 0x3f);
+    if (uVar5 < 0x403e) {
+      uVar8 = uVar8 & 0xffffffffffff | 0x1000000000000;
+      iVar7 = (int)uVar5;
+      if ((long)(0x406f - uVar5) < 0x40) {
+        bVar3 = uVar4 << ((ulong)(iVar7 - 0x402f) & 0x3f) != 0;
+        uVar8 = uVar4 >> ((ulong)(0x406f - iVar7) & 0x3f) |
+                uVar8 << ((ulong)(iVar7 - 0x402f) & 0x3f);
       }
       else {
+        lVar6 = 0;
+        if (0x406f - uVar5 != 0x40) {
+          lVar6 = uVar8 << ((ulong)(iVar7 - 0x3fef) & 0x3f);
+        }
+        bVar3 = lVar6 != 0 || uVar4 != 0;
+        uVar8 = uVar8 >> ((ulong)(0x402f - iVar7) & 0x3f);
+      }
+      if (bVar3) {
+        if (-1 < iVar2) goto LAB_001240e0;
+        uVar4 = 0x10;
+      }
+      else {
+        if (-1 < iVar2) {
+          return uVar8;
+        }
         uVar4 = 0;
-        if (0x406f - uVar3 != 0x40) {
-          uVar4 = uVar6 << ((ulong)(iVar5 - 0x3fef) & 0x3f);
-        }
-        uVar4 = uVar4 | uVar2;
-        uVar6 = uVar6 >> ((ulong)(0x402f - iVar5) & 0x3f);
       }
-      if (uVar4 == 0) {
-        if (-1 < (long)uVar7) {
-          return uVar6;
-        }
-        iVar5 = 0;
-      }
-      else {
-        if (-1 < (long)uVar7) goto LAB_001240e0;
-        iVar5 = 0x10;
-      }
-      uVar6 = -uVar6;
-      if (iVar5 == 0) {
-        return uVar6;
+      uVar8 = -uVar8;
+      if ((int)uVar4 == 0) {
+        return uVar8;
       }
       goto LAB_001240c8;
     }
-    uVar6 = 0x7fffffffffffffff - ((long)uVar7 >> 0x3f);
-    if (((uVar3 != 0x403e) || (-1 < (long)uVar7)) ||
-       (uVar2 >> 0x31 != 0 || (param_1 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0)
+    uVar8 = 0x7fffffffffffffff - ((long)uVar8 >> 0x3f);
+    if (((uVar5 != 0x403e) || (-1 < iVar2)) ||
+       (uVar4 >> 0x31 != 0 || (param_1 & (undefined1  [16])0xffffffffffff) != (undefined1  [16])0x0)
        ) {
-      iVar5 = 1;
+      uVar4 = 1;
       goto LAB_001240c8;
     }
-    uVar2 = uVar2 << 0xf;
+    uVar4 = uVar4 << 0xf;
 LAB_00124034:
-    if (uVar2 == 0) {
-      return uVar6;
+    if (uVar4 == 0) {
+      return uVar8;
     }
   }
 LAB_001240e0:
-  iVar5 = 0x10;
+  uVar4 = 0x10;
 LAB_001240c8:
-  __sfp_handle_exceptions(iVar5);
-  return uVar6;
+  __sfp_handle_exceptions(uVar4);
+  return uVar8;
 }
 
 
 // ==== 001240f8  __floatunditf  size=116
 
-
 undefined1  [16] __floatunditf(ulong param_1)
 
 {
   int iVar1;
-  long lVar2;
-  ulong uVar3;
+  undefined1 auVar2 [16];
+  long lVar3;
   ulong uVar4;
-  undefined1 auVar5 [16];
+  ulong uVar5;
   
   if (param_1 == 0) {
-    uVar3 = 0;
     uVar4 = 0;
-    lVar2 = 0;
+    uVar5 = 0;
+    lVar3 = 0;
   }
   else {
     iVar1 = -(int)LZCOUNT(param_1) + 0x403e;
-    uVar4 = (ulong)iVar1;
-    if ((long)(0x406f - uVar4) < 0x40) {
-      uVar3 = param_1 >> ((ulong)(-(int)LZCOUNT(param_1) + 0xf) & 0x3f);
-      lVar2 = param_1 << ((ulong)(0x406f - iVar1) & 0x3f);
+    uVar5 = (ulong)iVar1;
+    if ((long)(0x406f - uVar5) < 0x40) {
+      uVar4 = param_1 >> ((ulong)(-(int)LZCOUNT(param_1) + 0xf) & 0x3f);
+      lVar3 = param_1 << ((ulong)(0x406f - iVar1) & 0x3f);
     }
     else {
-      uVar3 = param_1 << ((ulong)(0x402f - iVar1) & 0x3f);
-      lVar2 = 0;
+      uVar4 = param_1 << ((ulong)(0x402f - iVar1) & 0x3f);
+      lVar3 = 0;
     }
   }
-  auVar5._8_8_ = uVar3 & 0xffffffffffff | (uVar4 & 0x7fff) << 0x30;
-  auVar5._0_8_ = lVar2;
-  return auVar5;
+  auVar2._8_8_ = uVar4 & 0xffffffffffff | (uVar5 & 0x7fff) << 0x30;
+  auVar2._0_8_ = lVar3;
+  return auVar2;
 }
 
 
 // ==== 0012416c  emutls_init  size=64
-
 
 void emutls_init(void)
 
@@ -23711,7 +23155,6 @@ void emutls_init(void)
 
 
 // ==== 001241ac  emutls_destroy  size=128
-
 
 ulong emutls_destroy(long *param_1)
 
@@ -23738,7 +23181,6 @@ ulong emutls_destroy(long *param_1)
 
 
 // ==== 0012422c  emutls_alloc  size=152
-
 
 void * emutls_alloc(size_t *param_1)
 
@@ -23778,7 +23220,6 @@ LAB_00124290:
 
 // ==== 001242c4  __emutls_unregister_key  size=32
 
-
 int __emutls_unregister_key(void)
 
 {
@@ -23795,72 +23236,69 @@ int __emutls_unregister_key(void)
 
 // ==== 001242e4  __emutls_get_address  size=344
 
-
-long __emutls_get_address(long param_1)
+void * __emutls_get_address(size_t *param_1)
 
 {
   ulong uVar1;
-  undefined8 uVar2;
+  void *pvVar2;
   undefined8 *__ptr;
-  long lVar3;
+  size_t sVar3;
   ulong uVar4;
-  ulong uVar5;
   
   if (PTR_pthread_create_00145fe8 == (undefined *)0x0) {
-    if (*(long *)(param_1 + 0x10) == 0) {
-      uVar2 = emutls_alloc();
-      *(undefined8 *)(param_1 + 0x10) = uVar2;
+    if (param_1[2] == 0) {
+      pvVar2 = emutls_alloc(param_1);
+      param_1[2] = (size_t)pvVar2;
     }
-    return *(long *)(param_1 + 0x10);
+    return (void *)param_1[2];
   }
-  uVar4 = *(ulong *)(param_1 + 0x10);
-  if (uVar4 == 0) {
+  sVar3 = param_1[2];
+  if (sVar3 == 0) {
     pthread_once((pthread_once_t *)&DAT_0015a2a0,emutls_init);
     pthread_mutex_lock((pthread_mutex_t *)&DAT_0015a2a8);
-    uVar4 = *(ulong *)(param_1 + 0x10);
-    if (uVar4 == 0) {
-      uVar4 = DAT_0015a2d0 + 1;
-      DAT_0015a2d0 = uVar4;
-      *(ulong *)(param_1 + 0x10) = uVar4;
+    sVar3 = param_1[2];
+    if (sVar3 == 0) {
+      sVar3 = DAT_0015a2d0 + 1;
+      DAT_0015a2d0 = sVar3;
+      param_1[2] = sVar3;
     }
     pthread_mutex_unlock((pthread_mutex_t *)&DAT_0015a2a8);
   }
   __ptr = (undefined8 *)pthread_getspecific(DAT_0015a298);
   if (__ptr == (undefined8 *)0x0) {
-    __ptr = (undefined8 *)calloc(uVar4 + 0x22,8);
+    __ptr = (undefined8 *)calloc(sVar3 + 0x22,8);
     if (__ptr == (undefined8 *)0x0) {
 LAB_0012439c:
                     /* WARNING: Subroutine does not return */
       abort();
     }
     *__ptr = 1;
-    __ptr[1] = uVar4 + 0x20;
+    __ptr[1] = sVar3 + 0x20;
   }
   else {
-    uVar5 = __ptr[1];
-    if (uVar4 <= uVar5) goto LAB_00124410;
-    uVar1 = uVar4 + 0x20;
-    if (uVar4 <= uVar5 * 2) {
-      uVar1 = uVar5 * 2;
+    uVar4 = __ptr[1];
+    if (sVar3 <= uVar4) goto LAB_00124410;
+    uVar1 = sVar3 + 0x20;
+    if (sVar3 <= uVar4 * 2) {
+      uVar1 = uVar4 * 2;
     }
     __ptr = (undefined8 *)realloc(__ptr,(uVar1 + 2) * 8);
     if (__ptr == (undefined8 *)0x0) goto LAB_0012439c;
     __ptr[1] = uVar1;
-    memset(__ptr + uVar5 + 2,0,(uVar1 - uVar5) * 8);
+    memset(__ptr + uVar4 + 2,0,(uVar1 - uVar4) * 8);
   }
   pthread_setspecific(DAT_0015a298,__ptr);
 LAB_00124410:
-  lVar3 = __ptr[uVar4 + 1];
-  if (lVar3 == 0) {
-    lVar3 = emutls_alloc(param_1);
-    __ptr[uVar4 + 1] = lVar3;
+  pvVar2 = (void *)__ptr[sVar3 + 1];
+  if (pvVar2 == (void *)0x0) {
+    pvVar2 = emutls_alloc(param_1);
+    __ptr[sVar3 + 1] = pvVar2;
   }
-  return lVar3;
+  return pvVar2;
 }
 
 
 // ==== 0012443c  __emutls_register_common  size=60
-
 
 void __emutls_register_common(ulong *param_1,ulong param_2,ulong param_3,ulong param_4)
 
@@ -23880,7 +23318,6 @@ void __emutls_register_common(ulong *param_1,ulong param_2,ulong param_3,ulong p
 
 
 // ==== 00124478  __sfp_handle_exceptions  size=96
-
 
 ulong __sfp_handle_exceptions(ulong param_1)
 

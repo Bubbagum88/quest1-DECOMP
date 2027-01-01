@@ -2,213 +2,213 @@ address	name	size	chunk	strings_referenced
 00107f04	FUN_00107f04	1	part001.c	
 0010d46c	_start	8	part001.c	
 0010d474	_start_main	72	part001.c	
-0010d4bc	string<decltype(nullptr)>	152	part001.c	
-0010d554	~vector	4	part001.c	
-0010d558	~unordered_map	4	part001.c	
-0010d55c	main	648	part001.c	HMDCalibration
+0010d4bc	std::string::string<decltype(nullptr)>	152	part001.c	
+0010d554	std::vector<OVR::OS::CalibrationGroupMetadata,std::allocator<OVR::OS::CalibrationGroupMetadata>>::~vector	4	part001.c	
+0010d558	std::unordered_map<OVR::OS::HighFrequencyOcal::GetCalibrationClientResult,char_const*,std::hash<OVR::OS::HighFrequencyOcal::GetCalibrationClientResult>,std::equal_to<OVR::OS::HighFrequencyOcal::GetCalibrationClientResult>,std::allocator<std::pair<OVR::OS::HighFrequencyOcal::GetCalibrationClientResult_const,char_const*>>>::~unordered_map	4	part001.c	
+0010d55c	main	648	part001.c	"HMDCalibration"
 0010d7e4	FUN_0010d7e4	96	part001.c	
-0010d844	ServiceHost	308	part001.c	CalibrationService | Registering %.*s | status != android::NO_ERROR | Error %x registering %.*s
-0010d978	startThreadPool	116	part001.c	
+0010d844	OVR::OS::ServiceHost::ServiceHost	308	part001.c	"CalibrationService" | "Registering %.*s" | "status != android::NO_ERROR" | "Error %x registering %.*s"
+0010d978	OVR::OS::ServiceHost::startThreadPool	116	part001.c	
 0010d9ec	FUN_0010d9ec	76	part001.c	
 0010da38	FUN_0010da38	88	part001.c	
-0010da90	get	120	part001.c	
-0010db08	~ICalibrationService	4	part001.c	
+0010da90	OVR::OS::Shutdown::ShutdownGuard::get	120	part001.c	
+0010db08	oculus::internal::ICalibrationService::~ICalibrationService	4	part001.c	
 0010db0c	FUN_0010db0c	8	part001.c	
-0010db14	getInterfaceDescriptor	4	part001.c	
-0010db18	queryLocalInterface	156	part001.c	oculus.internal.ICalibrationService
-0010dbb4	queryLocalInterface	156	part001.c	oculus.internal.ICalibrationService
-0010dc50	getInterfaceDescriptor	8	part001.c	
-0010dc58	~CalibrationBroker	128	part001.c	
-0010dcd8	~CalibrationBroker	136	part001.c	
-0010dd60	loadCalibrationFile	324	part001.c	
-0010dea4	getCalibrationFileFd	328	part001.c	
-0010dfec	writeCalibrationData	328	part001.c	Unsupported calibration type: %s, ret=%d | Permission denied
-0010e134	getCalibrationClient	516	part001.c	Unsupported sensor group provided | Permission denied | Error obtaining a client: %s | result == GetCalibrationClientResult::ProducerAlreadyExists | CalibrationService | Producer already exists!
-0010e338	dump	48	part001.c	
-0010e368	dump	48	part001.c	
-0010e398	~CalibrationBroker	128	part001.c	
-0010e418	~CalibrationBroker	136	part001.c	
-0010e4a0	~CalibrationBroker	140	part001.c	
-0010e52c	~CalibrationBroker	148	part001.c	
-0010e5c0	~__shared_ptr_emplace	180	part001.c	
-0010e674	~__shared_ptr_emplace	188	part001.c	
+0010db14	android::BnInterface<oculus::internal::ICalibrationService>::getInterfaceDescriptor	4	part001.c	
+0010db18	android::BnInterface<oculus::internal::ICalibrationService>::queryLocalInterface	156	part001.c	u"oculus.internal.ICalibrationService"
+0010dbb4	android::BnInterface<oculus::internal::ICalibrationService>::queryLocalInterface	156	part001.c	u"oculus.internal.ICalibrationService"
+0010dc50	android::BnInterface<oculus::internal::ICalibrationService>::getInterfaceDescriptor	8	part001.c	
+0010dc58	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	128	part001.c	
+0010dcd8	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	136	part001.c	
+0010dd60	OVR::OS::(anonymous_namespace)::CalibrationBroker::loadCalibrationFile	324	part001.c	
+0010dea4	OVR::OS::(anonymous_namespace)::CalibrationBroker::getCalibrationFileFd	328	part001.c	
+0010dfec	OVR::OS::(anonymous_namespace)::CalibrationBroker::writeCalibrationData	328	part001.c	"Unsupported calibration type: %s, ret=%d" | "Permission denied"
+0010e134	OVR::OS::(anonymous_namespace)::CalibrationBroker::getCalibrationClient	516	part001.c	"Unsupported sensor group provided" | "Permission denied" | "Error obtaining a client: %s" | "result == GetCalibrationClientResult::ProducerAlreadyExists" | "CalibrationService" | "Producer already exists!"
+0010e338	OVR::OS::(anonymous_namespace)::CalibrationBroker::dump	48	part001.c	
+0010e368	OVR::OS::(anonymous_namespace)::CalibrationBroker::dump	48	part001.c	
+0010e398	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	128	part001.c	
+0010e418	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	136	part001.c	
+0010e4a0	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	140	part001.c	
+0010e52c	OVR::OS::(anonymous_namespace)::CalibrationBroker::~CalibrationBroker	148	part001.c	
+0010e5c0	std::__shared_ptr_emplace<OVR::OS::CalibrationProvider,std::allocator<OVR::OS::CalibrationProvider>>::~__shared_ptr_emplace	180	part001.c	
+0010e674	std::__shared_ptr_emplace<OVR::OS::CalibrationProvider,std::allocator<OVR::OS::CalibrationProvider>>::~__shared_ptr_emplace	188	part001.c	
 0010e730	FUN_0010e730	12	part001.c	
-0010e740	~__shared_ptr_emplace	92	part001.c	
-0010e79c	~__shared_ptr_emplace	100	part001.c	
+0010e740	std::__shared_ptr_emplace<OVR::OS::HighFrequencyOcal,std::allocator<OVR::OS::HighFrequencyOcal>>::~__shared_ptr_emplace	92	part001.c	
+0010e79c	std::__shared_ptr_emplace<OVR::OS::HighFrequencyOcal,std::allocator<OVR::OS::HighFrequencyOcal>>::~__shared_ptr_emplace	100	part001.c	
 0010e800	FUN_0010e800	72	part001.c	
-0010e848	__compressed_pair_elem<std::shared_ptr<OVR::OS::CalibrationProvider>&,std::vector<OVR::OS::CalibrationGroupMetadata,std::allocator<OVR::OS::CalibrationGroupMetadata>>const&,0ul,1ul>	220	part001.c	
-0010e924	storage_type<unsigned_long>	156	part001.c	%s: %s\n | CalibrationService | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`
+0010e848	std::__compressed_pair_elem<OVR::OS::HighFrequencyOcal,1,false>::__compressed_pair_elem<std::shared_ptr<OVR::OS::CalibrationProvider>&,std::vector<OVR::OS::CalibrationGroupMetadata,std::allocator<OVR::OS::CalibrationGroupMetadata>>const&,0ul,1ul>	220	part001.c	
+0010e924	gsl::span<unsigned_char_const,18446744073709551615ul>::storage_type<gsl::details::extent_type<18446744073709551615ul>>::storage_type<unsigned_long>	156	part001.c	"%s: %s\n" | "CalibrationService" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 663 `data || ExtentType::size() == 0`" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 372 `size != dynamic_extent`"
 0010e9c0	FUN_0010e9c0	60	part001.c	
 0010e9fc	FUN_0010e9fc	60	part001.c	
 0010ea38	FUN_0010ea38	60	part001.c	
 0010ea74	FUN_0010ea74	76	part001.c	
-0010eac0	__destroy<std::pair<int_const,OVR::OS::CalibrationGroupMetadata>>	68	part001.c	
+0010eac0	std::allocator_traits<std::allocator<std::__hash_node<std::__hash_value_type<int,OVR::OS::CalibrationGroupMetadata>,void*>>>::__destroy<std::pair<int_const,OVR::OS::CalibrationGroupMetadata>>	68	part001.c	
 0010eb04	FUN_0010eb04	104	part001.c	
 0010eb6c	FUN_0010eb6c	276	part001.c	
-0010ec80	__vallocate	64	part001.c	
-0010ecc0	reset	120	part001.c	
-0010ed38	Close	76	part001.c	
-0010ed84	Tag	92	part001.c	
-0010ede0	getInterfaceDescriptor	4	part001.c	
-0010ede4	queryLocalInterface	156	part001.c	oculus.internal.ICalibrationClient
-0010ee80	queryLocalInterface	156	part001.c	oculus.internal.ICalibrationClient
-0010ef1c	getInterfaceDescriptor	8	part001.c	
-0010ef24	~CalibrationBrokerClient	120	part001.c	
-0010ef9c	~CalibrationBrokerClient	128	part001.c	
-0010f01c	getFileDescriptor	160	part001.c	
-0010f0bc	~CalibrationBrokerClient	120	part001.c	
-0010f134	~CalibrationBrokerClient	128	part001.c	
-0010f1b4	~CalibrationBrokerClient	128	part001.c	
-0010f234	~CalibrationBrokerClient	136	part001.c	
+0010ec80	std::vector<unsigned_char,std::allocator<unsigned_char>>::__vallocate	64	part001.c	
+0010ecc0	android::base::unique_fd_impl<android::base::DefaultCloser>::reset	120	part001.c	
+0010ed38	android::base::DefaultCloser::Close	76	part001.c	
+0010ed84	android::base::DefaultCloser::Tag	92	part001.c	
+0010ede0	android::BnInterface<oculus::internal::ICalibrationClient>::getInterfaceDescriptor	4	part001.c	
+0010ede4	android::BnInterface<oculus::internal::ICalibrationClient>::queryLocalInterface	156	part001.c	u"oculus.internal.ICalibrationClient"
+0010ee80	android::BnInterface<oculus::internal::ICalibrationClient>::queryLocalInterface	156	part001.c	u"oculus.internal.ICalibrationClient"
+0010ef1c	android::BnInterface<oculus::internal::ICalibrationClient>::getInterfaceDescriptor	8	part001.c	
+0010ef24	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	120	part001.c	
+0010ef9c	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	128	part001.c	
+0010f01c	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::getFileDescriptor	160	part001.c	
+0010f0bc	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	120	part001.c	
+0010f134	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	128	part001.c	
+0010f1b4	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	128	part001.c	
+0010f234	OVR::OS::(anonymous_namespace)::CalibrationBrokerClient::~CalibrationBrokerClient	136	part001.c	
 0010f2bc	FUN_0010f2bc	180	part001.c	
 0010f370	FUN_0010f370	60	part001.c	
 0010f3ac	FUN_0010f3ac	80	part001.c	
-0010f3fc	__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
+0010f3fc	std::__call_once_proxy<std::tuple<OVR::OS::ServiceHost::startThreadPool()::{lambda()#1}&&>>	108	part001.c	
 0010f468	FUN_0010f468	124	part001.c	
 0010f4e4	FUN_0010f4e4	116	part001.c	
-0010f558	__destroy<OVR::OS::CalibrationGroupMetadata>	68	part001.c	
+0010f558	std::allocator_traits<std::allocator<OVR::OS::CalibrationGroupMetadata>>::__destroy<OVR::OS::CalibrationGroupMetadata>	68	part001.c	
 0010f59c	FUN_0010f59c	500	part001.c	
 0010f790	FUN_0010f790	228	part001.c	
 0010f874	FUN_0010f874	368	part001.c	
 0010f9e4	FUN_0010f9e4	624	part001.c	
 0010fc54	FUN_0010fc54	128	part001.c	
 0010fcd4	FUN_0010fcd4	228	part001.c	
-0010fdb8	operator()	536	part001.c	
-0010ffd0	__hash_len_0_to_16	260	part001.c	
-001100d4	__hash_len_17_to_32	184	part001.c	
-0011018c	__hash_len_33_to_64	192	part001.c	
-0011024c	operator()	112	part001.c	
-001102bc	compare	80	part001.c	
+0010fdb8	std::__murmur2_or_cityhash<unsigned_long,64ul>::operator()	536	part001.c	
+0010ffd0	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_0_to_16	260	part001.c	
+001100d4	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32	184	part001.c	
+0011018c	std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_33_to_64	192	part001.c	
+0011024c	std::equal_to<std::basic_string_view<char,std::char_traits<char>>>::operator()	112	part001.c	
+001102bc	std::basic_string_view<char,std::char_traits<char>>::compare	80	part001.c	
 0011030c	FUN_0011030c	468	part001.c	
-001104e0	_GLOBAL__sub_I_CalibrationBroker.cpp	332	part001.c	SLAM cameras and IMU | online_calibration.json
-0011062c	~set	8	part001.c	
-00110634	hasPermissionToAccessCalibration	1872	part001.c	permission | CalibrationService | No packages for calling uid | Cannot get default service manager | Cannot get permission service | /proc/ | /cmdline | Failed to open cmdline file, can't determine package name | permission != kReadOnlineCalibrationPermisssion | %s not supported.
-00110d84	dumpPermissions	204	part001.c	Allowed packages:\n |   %s\n
+001104e0	_GLOBAL__sub_I_CalibrationBroker.cpp	332	part001.c	"SLAM cameras and IMU" | "online_calibration.json"
+0011062c	std::set<std::string,std::less<std::string>,std::allocator<std::string>>::~set	8	part001.c	
+00110634	OVR::OS::hasPermissionToAccessCalibration	1872	part001.c	"permission" | "CalibrationService" | "No packages for calling uid" | "Cannot get default service manager" | "Cannot get permission service" | "/proc/" | "/cmdline" | "Failed to open cmdline file, can't determine package name" | "permission != kReadOnlineCalibrationPermisssion" | "%s not supported."
+00110d84	OVR::OS::dumpPermissions	204	part001.c	"Allowed packages:\n" | "  %s\n"
 00110e50	FUN_00110e50	80	part001.c	
-00110ea0	~ifstream	76	part001.c	
-00110eec	~Vector	48	part001.c	
-00110f1c	~Vector	56	part001.c	
-00110f54	do_construct	56	part001.c	
-00110f8c	do_destroy	56	part001.c	
-00110fc4	do_copy	76	part001.c	
-00111010	do_splat	72	part001.c	
-00111058	do_move_forward	36	part001.c	
-0011107c	do_move_backward	36	part001.c	
-001110a0	filebuf	252	part001.c	
-0011119c	~ifstream	84	part001.c	
-001111f0	~ifstream	88	part001.c	
-00111248	~ifstream	96	part001.c	
-001112a8	~filebuf	88	part001.c	
-00111300	~filebuf	36	part001.c	
-00111324	imbue	240	part001.c	
-00111414	setbuf	248	part001.c	
-0011150c	seekoff	192	part001.c	
-001115cc	seekpos	112	part001.c	
-0011163c	sync	496	part001.c	
-0011182c	underflow	632	part001.c	
-00111aa4	pbackfail	96	part001.c	
-00111b04	overflow	476	part001.c	
-00111ce0	close	120	part001.c	
-00111d58	__throw_bad_cast	12	part001.c	
-00111d64	__write_mode	104	part001.c	
-00111dcc	getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
-00111f0c	_GLOBAL__sub_I_Permissions.cpp	164	part001.c	com.oculus.permission.WRITE_ONLINE_CALIBRATION | com.oculus.permission.READ_ONLINE_CALIBRATION
-00111fb0	CalibrationProvider	476	part001.c	headsetCameraStream_ == nullptr | CalibrationProvider | Headset camera stream not found
-0011218c	loadCalibration	1016	part001.c	camera_calibration.json | online_calibration.json | imu_calibration.json | mag_calibration.json | CalibrationProvider | loadCalibration(%s) failed: No headset camera streams found | loadCalibration(%s) failed: Calibration store didn't load any info | loadCalibration(%s) failed: No CameraProperties found for CameraId %u
-00112584	getCalibrationFd	396	part001.c	camera_calibration.json | online_calibration.json | imu_calibration.json | mag_calibration.json | CalibrationProvider | %s: not supporting loading %s file | getCalibrationFd
-00112710	writeCalibration	196	part001.c	online_calibration.json | CalibrationProvider | Unsupported calibration type: %s
-001127d4	~CalibrationProvider	172	part001.c	
-00112880	~CalibrationProvider	168	part001.c	
-00112928	~__vector_base	56	part001.c	
-00112960	clear	84	part001.c	
-001129b4	~__vector_base	108	part001.c	
-00112a20	~shared_ptr	88	part001.c	
-00112a78	~__vector_base	108	part001.c	
-00112ae4	~shared_ptr	88	part001.c	
-00112b3c	~__vector_base	168	part001.c	
-00112be4	HighFrequencyOcal	300	part001.c	
-00112d10	not_null<void>	140	part001.c	%s: %s\n | HighFrequencyOcal | GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 83 `ptr_ != nullptr`
-00112d9c	~ClientHandle	260	part001.c	HighFrequencyOcal | Unknown client type %d
-00112ea0	ClientHandle	8	part001.c	
-00112ea8	operator=	104	part001.c	
-00112f10	getFileDescriptor	224	part001.c	!context | HighFrequencyOcal | Invalid client handle. | Unknown client type %d
-00112ff0	getCalibrationClient	756	part001.c	HighFrequencyOcal | Sensor group %d is not supported | Producer already available for sensor group %s | Invalid client type %d
-001132e4	getCalibrationContext	872	part001.c	HighFrequencyOcal | [HighFreqOcal] Current shared memory is invalid. Another one will be created | it.second->metadata.diskFileName == metadata.diskFileName | Two different sensor groups share the same diskFileName: %s -  %s | Registering sensor group: %d, description: %s, disk file: %s
-0011364c	saveToDisk	4	part001.c	
-00113650	dump	384	part001.c	Calibration contexts\n |   ID: %d\n |   Description: %s\n |   Disk file: %s\n |   Number of consumers: %ld\n |   Number of producers: %ld\n
-001137d0	operator*	168	part001.c	%s: %s\n | HighFrequencyOcal | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 147 `begin_ <= current_ && current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 146 `begin_ && end_`
-00113878	operator++	172	part001.c	%s: %s\n | HighFrequencyOcal | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_` | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`
-00113924	operator==	140	part001.c	%s: %s\n | HighFrequencyOcal | GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 244 `begin_ == rhs.begin_ && end_ == rhs.end_`
+00110ea0	std::ifstream::~ifstream	76	part001.c	
+00110eec	android::Vector<android::String16>::~Vector	48	part001.c	
+00110f1c	android::Vector<android::String16>::~Vector	56	part001.c	
+00110f54	android::Vector<android::String16>::do_construct	56	part001.c	
+00110f8c	android::Vector<android::String16>::do_destroy	56	part001.c	
+00110fc4	android::Vector<android::String16>::do_copy	76	part001.c	
+00111010	android::Vector<android::String16>::do_splat	72	part001.c	
+00111058	android::Vector<android::String16>::do_move_forward	36	part001.c	
+0011107c	android::Vector<android::String16>::do_move_backward	36	part001.c	
+001110a0	std::filebuf::filebuf	252	part001.c	
+0011119c	std::ifstream::~ifstream	84	part001.c	
+001111f0	std::ifstream::~ifstream	88	part001.c	
+00111248	std::ifstream::~ifstream	96	part001.c	
+001112a8	std::filebuf::~filebuf	88	part001.c	
+00111300	std::filebuf::~filebuf	36	part001.c	
+00111324	std::filebuf::imbue	240	part001.c	
+00111414	std::filebuf::setbuf	248	part001.c	
+0011150c	std::filebuf::seekoff	192	part001.c	
+001115cc	std::filebuf::seekpos	112	part001.c	
+0011163c	std::filebuf::sync	496	part001.c	
+0011182c	std::filebuf::underflow	632	part001.c	
+00111aa4	std::filebuf::pbackfail	96	part001.c	
+00111b04	std::filebuf::overflow	476	part001.c	
+00111ce0	std::filebuf::close	120	part001.c	
+00111d58	std::__throw_bad_cast	12	part001.c	
+00111d64	std::filebuf::__write_mode	104	part001.c	
+00111dcc	std::getline<char,std::char_traits<char>,std::allocator<char>>	320	part001.c	
+00111f0c	_GLOBAL__sub_I_Permissions.cpp	164	part001.c	"com.oculus.permission.WRITE_ONLINE_CALIBRATION" | "com.oculus.permission.READ_ONLINE_CALIBRATION"
+00111fb0	OVR::OS::CalibrationProvider::CalibrationProvider	476	part001.c	"headsetCameraStream_ == nullptr" | "CalibrationProvider" | "Headset camera stream not found"
+0011218c	OVR::OS::CalibrationProvider::loadCalibration	1016	part001.c	"camera_calibration.json" | "online_calibration.json" | "imu_calibration.json" | "mag_calibration.json" | "CalibrationProvider" | "loadCalibration(%s) failed: No headset camera streams found" | "loadCalibration(%s) failed: Calibration store didn't load any info" | "loadCalibration(%s) failed: No CameraProperties found for CameraId %u"
+00112584	OVR::OS::CalibrationProvider::getCalibrationFd	396	part001.c	"camera_calibration.json" | "online_calibration.json" | "imu_calibration.json" | "mag_calibration.json" | "CalibrationProvider" | "%s: not supporting loading %s file" | "getCalibrationFd"
+00112710	OVR::OS::CalibrationProvider::writeCalibration	196	part001.c	"online_calibration.json" | "CalibrationProvider" | "Unsupported calibration type: %s"
+001127d4	OVR::OS::CalibrationProvider::~CalibrationProvider	172	part001.c	
+00112880	OVR::OS::CalibrationProvider::~CalibrationProvider	168	part001.c	
+00112928	std::__vector_base<OVR::Sensors::CameraMetadata,std::allocator<OVR::Sensors::CameraMetadata>>::~__vector_base	56	part001.c	
+00112960	std::__vector_base<OVR::Sensors::CameraMetadata,std::allocator<OVR::Sensors::CameraMetadata>>::clear	84	part001.c	
+001129b4	std::__vector_base<std::shared_ptr<OVR::OS::IspStatsBuffer>,std::allocator<std::shared_ptr<OVR::OS::IspStatsBuffer>>>::~__vector_base	108	part001.c	
+00112a20	std::shared_ptr<OVR::OS::IspStatsBuffer>::~shared_ptr	88	part001.c	
+00112a78	std::__vector_base<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::~__vector_base	108	part001.c	
+00112ae4	std::shared_ptr<OVR::Sensors::ImageBuffer>::~shared_ptr	88	part001.c	
+00112b3c	std::__vector_base<OVR::Sensors::CameraProperties,std::allocator<OVR::Sensors::CameraProperties>>::~__vector_base	168	part001.c	
+00112be4	OVR::OS::HighFrequencyOcal::HighFrequencyOcal	300	part001.c	
+00112d10	gsl::not_null<std::shared_ptr<OVR::OS::CalibrationStoreInterface>>::not_null<void>	140	part001.c	"%s: %s\n" | "HighFrequencyOcal" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/pointers: 83 `ptr_ != nullptr`"
+00112d9c	OVR::OS::HighFrequencyOcal::ClientHandle::~ClientHandle	260	part001.c	"HighFrequencyOcal" | "Unknown client type %d"
+00112ea0	OVR::OS::HighFrequencyOcal::ClientHandle::ClientHandle	8	part001.c	
+00112ea8	OVR::OS::HighFrequencyOcal::ClientHandle::operator=	104	part001.c	
+00112f10	OVR::OS::HighFrequencyOcal::ClientHandle::getFileDescriptor	224	part001.c	"!context" | "HighFrequencyOcal" | "Invalid client handle." | "Unknown client type %d"
+00112ff0	OVR::OS::HighFrequencyOcal::getCalibrationClient	756	part001.c	"HighFrequencyOcal" | "Sensor group %d is not supported" | "Producer already available for sensor group %s" | "Invalid client type %d"
+001132e4	OVR::OS::HighFrequencyOcal::getCalibrationContext	872	part001.c	"HighFrequencyOcal" | "[HighFreqOcal] Current shared memory is invalid. Another one will be created" | "it.second->metadata.diskFileName == metadata.diskFileName" | "Two different sensor groups share the same diskFileName: %s -  %s" | "Registering sensor group: %d, description: %s, disk file: %s"
+0011364c	OVR::OS::HighFrequencyOcal::saveToDisk	4	part001.c	
+00113650	OVR::OS::HighFrequencyOcal::dump	384	part001.c	"Calibration contexts\n" | "  ID: %d\n" | "  Description: %s\n" | "  Disk file: %s\n" | "  Number of consumers: %ld\n" | "  Number of producers: %ld\n"
+001137d0	gsl::details::span_iterator<OVR::OS::CalibrationGroupMetadata_const>::operator*	168	part001.c	"%s: %s\n" | "HighFrequencyOcal" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 147 `begin_ <= current_ && current_ < end_`" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 146 `begin_ && end_`"
+00113878	gsl::details::span_iterator<OVR::OS::CalibrationGroupMetadata_const>::operator++	172	part001.c	"%s: %s\n" | "HighFrequencyOcal" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 160 `current_ < end_`" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 159 `begin_ && current_ && end_`"
+00113924	gsl::details::span_iterator<OVR::OS::CalibrationGroupMetadata_const>::operator==	140	part001.c	"%s: %s\n" | "HighFrequencyOcal" | "GSL Precondition failure at external/Microsoft-GSL/include/gsl/span: 244 `begin_ == rhs.begin_ && end_ == rhs.end_`"
 001139b0	FUN_001139b0	552	part001.c	
 00113bd8	FUN_00113bd8	128	part001.c	
 00113c58	FUN_00113c58	308	part001.c	
-00113d8c	reset	68	part001.c	
-00113dd0	~__shared_ptr_emplace	128	part001.c	
-00113e50	~__shared_ptr_emplace	136	part001.c	
+00113d8c	std::unique_ptr<std::__hash_node<std::__hash_value_type<int,std::shared_ptr<OVR::OS::CalibrationContext>>,void*>,std::__hash_node_destructor<std::allocator<std::__hash_node<std::__hash_value_type<int,std::shared_ptr<OVR::OS::CalibrationContext>>,void*>>>>::reset	68	part001.c	
+00113dd0	std::__shared_ptr_emplace<OVR::OS::CalibrationContext,std::allocator<OVR::OS::CalibrationContext>>::~__shared_ptr_emplace	128	part001.c	
+00113e50	std::__shared_ptr_emplace<OVR::OS::CalibrationContext,std::allocator<OVR::OS::CalibrationContext>>::~__shared_ptr_emplace	136	part001.c	
 00113ed8	FUN_00113ed8	116	part001.c	
-00113f4c	__compressed_pair_elem<OVR::OS::CalibrationGroupMetadata_const&,std::vector<unsigned_char,std::allocator<unsigned_char>>&,0ul,1ul>	112	part001.c	
+00113f4c	std::__compressed_pair_elem<OVR::OS::CalibrationContext,1,false>::__compressed_pair_elem<OVR::OS::CalibrationGroupMetadata_const&,std::vector<unsigned_char,std::allocator<unsigned_char>>&,0ul,1ul>	112	part001.c	
 00113fbc	FUN_00113fbc	620	part001.c	
-00114228	toString	380	part001.c	
-001143a4	~ostringstream	132	part001.c	
-00114428	CalibrationSharedMemory	432	part001.c	CalibrationData | !init("CalibrationData", 1) | HighFrequencyOcal | Failed to allocate memory; ret : %d
-001145d8	init	612	part001.c	HighFrequencyOcal | Failed to set protection on client shared memory %s: %s
-0011483c	initNotification	452	part001.c	res != 0 | HighFrequencyOcal | pthread_condattr_init failed %d | pthread_condattr_setpshared failed %d | pthread_cond_init failed %d | pthread_mutexattr_init failed %d | pthread_mutexattr_setpshared failed %d | pthread_mutex_init failed %d
-00114a00	~CalibrationSharedMemory	180	part001.c	
-00114ab4	~CalibrationSharedMemory	36	part001.c	
-00114ad8	getCalibrationData	316	part001.c	
+00114228	OVR::OS::CalibrationGroupMetadata::toString	380	part001.c	
+001143a4	std::ostringstream::~ostringstream	132	part001.c	
+00114428	OVR::OS::CalibrationSharedMemory::CalibrationSharedMemory	432	part001.c	"CalibrationData" | "!init(\"CalibrationData\", 1)" | "HighFrequencyOcal" | "Failed to allocate memory; ret : %d"
+001145d8	OVR::OS::RawSharedMemoryProviderBase<OVR::OS::CalibrationSharedData,3,3>::init	612	part001.c	"HighFrequencyOcal" | "Failed to set protection on client shared memory %s: %s"
+0011483c	OVR::OS::CalibrationSharedMemory::initNotification	452	part001.c	"res != 0" | "HighFrequencyOcal" | "pthread_condattr_init failed %d" | "pthread_condattr_setpshared failed %d" | "pthread_cond_init failed %d" | "pthread_mutexattr_init failed %d" | "pthread_mutexattr_setpshared failed %d" | "pthread_mutex_init failed %d"
+00114a00	OVR::OS::CalibrationSharedMemory::~CalibrationSharedMemory	180	part001.c	
+00114ab4	OVR::OS::CalibrationSharedMemory::~CalibrationSharedMemory	36	part001.c	
+00114ad8	OVR::OS::CalibrationSharedMemory::getCalibrationData	316	part001.c	
 00114c14	FUN_00114c14	100	part001.c	
-00114c78	CalibrationContext	128	part001.c	
-00114cf8	isValid	64	part001.c	
-00114d38	isValid	148	part001.c	
-00114dcc	getCalibrationData	68	part001.c	
-00114e10	~ostringstream	140	part001.c	
-00114e9c	~ostringstream	140	part001.c	
-00114f28	~ostringstream	148	part001.c	
-00114fbc	~stringbuf	64	part001.c	
-00114ffc	~stringbuf	72	part001.c	
-00115044	seekoff	244	part001.c	
-00115138	seekpos	20	part001.c	
-0011514c	underflow	80	part001.c	
-0011519c	pbackfail	112	part001.c	
-0011520c	overflow	384	part001.c	
-0011538c	~RawSharedMemoryProviderBase	84	part001.c	
-001153e0	~RawSharedMemoryProviderBase	36	part001.c	
-00115404	GetState	80	part001.c	
-00115454	__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
-00115584	__pad_and_output<char,std::char_traits<char>>	400	part001.c	
-00115714	str	312	part001.c	
+00114c78	OVR::OS::CalibrationContext::CalibrationContext	128	part001.c	
+00114cf8	OVR::OS::CalibrationContext::isValid	64	part001.c	
+00114d38	OVR::OS::CalibrationSharedMemory::isValid	148	part001.c	
+00114dcc	OVR::OS::CalibrationContext::getCalibrationData	68	part001.c	
+00114e10	std::ostringstream::~ostringstream	140	part001.c	
+00114e9c	std::ostringstream::~ostringstream	140	part001.c	
+00114f28	std::ostringstream::~ostringstream	148	part001.c	
+00114fbc	std::stringbuf::~stringbuf	64	part001.c	
+00114ffc	std::stringbuf::~stringbuf	72	part001.c	
+00115044	std::stringbuf::seekoff	244	part001.c	
+00115138	std::stringbuf::seekpos	20	part001.c	
+0011514c	std::stringbuf::underflow	80	part001.c	
+0011519c	std::stringbuf::pbackfail	112	part001.c	
+0011520c	std::stringbuf::overflow	384	part001.c	
+0011538c	OVR::OS::RawSharedMemoryProviderBase<OVR::OS::CalibrationSharedData,3,3>::~RawSharedMemoryProviderBase	84	part001.c	
+001153e0	OVR::OS::RawSharedMemoryProviderBase<OVR::OS::CalibrationSharedData,3,3>::~RawSharedMemoryProviderBase	36	part001.c	
+00115404	OVR::LocklessUpdater<bool>::GetState	80	part001.c	
+00115454	std::__put_character_sequence<char,std::char_traits<char>>	304	part001.c	
+00115584	std::__pad_and_output<char,std::char_traits<char>>	400	part001.c	
+00115714	std::stringbuf::str	312	part001.c	
 0011584c	FUN_0011584c	132	part001.c	
-001158d0	~__shared_ptr_pointer	36	part001.c	
+001158d0	std::__shared_ptr_pointer<OVR::OS::CalibrationSharedData*,OVR::OS::mapMemory<OVR::OS::CalibrationSharedData>(int,int,unsigned_long,long)::{lambda(void*)#1},std::allocator<OVR::OS::CalibrationSharedData>>::~__shared_ptr_pointer	36	part001.c	
 001158f4	FUN_001158f4	16	part001.c	
-00115904	~unique_ptr	8	part001.c	
-0011590c	installAutoSaveSignalHandler	556	part001.c	handlerAlreadyInstalled | HighFrequencyOcal | installAutoSaveSignalHandler has already been called | highFrequencyOcal == nullptr | HighFrequencyOcal pointer should not be null | !wakePipe->isValid() | Failed to create wakepipe for HighFrequencyOcal signal handler | thread constructor failed
-00115b38	sig_handler	20	part001.c	
-00115b4c	~shared_ptr	88	part001.c	
-00115ba4	reset	60	part001.c	
-00115be0	~__shared_ptr_emplace	52	part001.c	
-00115c14	~__shared_ptr_emplace	60	part001.c	
-00115c50	__on_zero_shared	8	part001.c	
-00115c58	__on_zero_shared_weak	4	part001.c	
-00115c5c	WakePipe	140	part001.c	
-00115ce8	__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>>	40	part001.c	
-00115d10	~unique_ptr	84	part001.c	
-00115d64	set_pointer	8	part001.c	
-00115d6c	__thread_execute<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>	16	part001.c	
-00115d7c	__invoke<OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>	12	part001.c	
-00115d88	operator()	184	part001.c	HighFrequencyOcal | HighFrequencyOcal process signal %d | Exiting calibration_svr due to SIGUSR2. | Exiting the process
-00115e40	reset	60	part001.c	
+00115904	std::unique_ptr<OVR::OS::WakePipe,std::default_delete<OVR::OS::WakePipe>>::~unique_ptr	8	part001.c	
+0011590c	OVR::OS::installAutoSaveSignalHandler	556	part001.c	"handlerAlreadyInstalled" | "HighFrequencyOcal" | "installAutoSaveSignalHandler has already been called" | "highFrequencyOcal == nullptr" | "HighFrequencyOcal pointer should not be null" | "!wakePipe->isValid()" | "Failed to create wakepipe for HighFrequencyOcal signal handler" | "thread constructor failed"
+00115b38	OVR::OS::(anonymous_namespace)::sig_handler	20	part001.c	
+00115b4c	std::shared_ptr<OVR::OS::Poll>::~shared_ptr	88	part001.c	
+00115ba4	std::unique_ptr<OVR::OS::WakePipe,std::default_delete<OVR::OS::WakePipe>>::reset	60	part001.c	
+00115be0	std::__shared_ptr_emplace<OVR::OS::Poll,std::allocator<OVR::OS::Poll>>::~__shared_ptr_emplace	52	part001.c	
+00115c14	std::__shared_ptr_emplace<OVR::OS::Poll,std::allocator<OVR::OS::Poll>>::~__shared_ptr_emplace	60	part001.c	
+00115c50	std::__shared_ptr_emplace<OVR::OS::Poll,std::allocator<OVR::OS::Poll>>::__on_zero_shared	8	part001.c	
+00115c58	std::__shared_ptr_emplace<OVR::OS::Poll,std::allocator<OVR::OS::Poll>>::__on_zero_shared_weak	4	part001.c	
+00115c5c	OVR::OS::WakePipe::WakePipe	140	part001.c	
+00115ce8	std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>>	40	part001.c	
+00115d10	std::unique_ptr<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>,std::default_delete<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>>>::~unique_ptr	84	part001.c	
+00115d64	std::__thread_specific_ptr<std::__thread_struct>::set_pointer	8	part001.c	
+00115d6c	std::__thread_execute<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>	16	part001.c	
+00115d7c	std::__invoke<OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0>	12	part001.c	
+00115d88	OVR::OS::installAutoSaveSignalHandler(std::shared_ptr<OVR::OS::HighFrequencyOcal>,OVR::OS::Shutdown::ShutdownGuard*)::$_0::operator()	184	part001.c	"HighFrequencyOcal" | "HighFrequencyOcal process signal %d" | "Exiting calibration_svr due to SIGUSR2." | "Exiting the process"
+00115e40	std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset	60	part001.c	
 00115e7c	_GLOBAL__sub_I_HighFrequencyOcalServiceUtil.cpp	28	part001.c	
 00115e98	__android_log_cache_available	152	part001.c	
 00115f30	__android_log_close	220	part001.c	
-0011600c	__write_to_log_init	468	part001.c	stderr
+0011600c	__write_to_log_init	468	part001.c	"stderr"
 001161e0	___android_log_write	20	part001.c	
-001161f4	___android_log_buf_write	476	part001.c	TC_RIL | C_RIL | use-Rlog/RLOG-%s
+001161f4	___android_log_buf_write	476	part001.c	"TC_RIL" | "C_RIL" | "use-Rlog/RLOG-%s"
 001163d0	snprintf	164	part001.c	
 00116474	___android_log_vprint	124	part001.c	
 001164f0	__android_log_print	188	part001.c	
 001165ac	__android_log_buf_print	204	part001.c	
 00116678	__android_log_assert	104	part001.c	
-001166e0	__android_log_buf_vassert	264	part001.c	Assertion failed: %s | Unspecified assertion failed
+001166e0	__android_log_buf_vassert	264	part001.c	"Assertion failed: %s" | "Unspecified assertion failed"
 001167e8	__android_log_buf_assert	80	part001.c	
 00116838	___android_log_bwrite	108	part001.c	
 001168a4	___android_log_btwrite	124	part001.c	
@@ -223,41 +223,41 @@ address	name	size	chunk	strings_referenced
 00117074	__android_log_trylock	12	part001.c	
 00117080	__android_log_unlock	12	part001.c	
 0011708c	stderrAvailable	28	part001.c	
-001170a8	stderrOpen	380	part001.c	ANDROID_PRINTF_LOG | threadtime | ANDROID_LOG_TAGS
+001170a8	stderrOpen	380	part001.c	"ANDROID_PRINTF_LOG" | "threadtime" | "ANDROID_LOG_TAGS"
 00117224	stderrClose	76	part001.c	
 00117270	stderrWrite	480	part001.c	
 00117450	android_log_shouldPrintLine	104	part001.c	
 001174b8	android_log_format_new	88	part001.c	
-00117510	android_log_format_free	188	part001.c	node == list_head(&convertHead) | corrupted list
+00117510	android_log_format_free	188	part001.c	"node == list_head(&convertHead)" | "corrupted list"
 001175cc	android_log_setPrintFormat	224	part001.c	
-001176ac	android_log_formatFromString	852	part001.c	brief | process | thread | threadtime | color | colour | printable | epoch | monotonic | descriptive
+001176ac	android_log_formatFromString	852	part001.c	"brief" | "process" | "thread" | "threadtime" | "color" | "colour" | "printable" | "epoch" | "monotonic" | "descriptive"
 00117a00	android_log_addFilterRule	408	part001.c	
 00117b98	android_log_addFilterString	188	part001.c	
-00117c54	android_log_processLogBuffer	368	part001.c	+++ LOG: entry too small\n | +++ LOG: entry illegal hdr_size\n
-00117dc4	android_log_processBinaryLogBuffer	828	part001.c	+++ LOG: entry illegal hdr_size\n | Warning: leftover binary log data (%zu bytes)\n | Binary log entry conversion failed\n
-00118100	android_log_printBinaryEvent	3284	part001.c	Unknown binary event type %d\n | %lud  | %ld%cB | %02lu: | %02lu
+00117c54	android_log_processLogBuffer	368	part001.c	"+++ LOG: entry too small\n" | "+++ LOG: entry illegal hdr_size\n"
+00117dc4	android_log_processBinaryLogBuffer	828	part001.c	"+++ LOG: entry illegal hdr_size\n" | "Warning: leftover binary log data (%zu bytes)\n" | "Binary log entry conversion failed\n"
+00118100	android_log_printBinaryEvent	3284	part001.c	"Unknown binary event type %d\n" | "%lud " | "%ld%cB" | "%02lu:" | "%02lu"
 00118dd4	FUN_00118dd4	172	part001.c	
-00118e80	android_log_formatLogLine	3956	part001.c	/system/bin/dmesg | PM: suspend exit  | %Y-%m-%d %H:%M:%S. | healthd | : battery  | Suspended for  | %6lld | .%09ld | .%06ld | %Y-%m-%d %H:%M:%S | .%03ld |        |   (%.*s)\n | %c(%s%5d)  | %s %c/%-8.*s(%s%5d):  | %c(%s%5d:%5d)  | %c/%-8.*s(%s%5d):  | %c/%-8.*s:  | %s %s%5d %5d %c %-8.*s:  | [ %s %s%5d:%5d %c/%-8.*s ]\n
+00118e80	android_log_formatLogLine	3956	part001.c	"/system/bin/dmesg" | "PM: suspend exit " | "%Y-%m-%d %H:%M:%S." | "healthd" | ": battery " | "Suspended for " | "%6lld" | ".%09ld" | ".%06ld" | "%Y-%m-%d %H:%M:%S" | ".%03ld" | "      " | "  (%.*s)\n" | "%c(%s%5d) " | "%s %c/%-8.*s(%s%5d): " | "%c(%s%5d:%5d) " | "%c/%-8.*s(%s%5d): " | "%c/%-8.*s: " | "%s %s%5d %5d %c %-8.*s: " | "[ %s %s%5d:%5d %c/%-8.*s ]\n"
 00119df4	convertPrintable	488	part001.c	
-00119fdc	android_log_printLogLine	260	part001.c	+++ LOG: write failed (errno=%d)\n | +++ LOG: write partial (%d of %d)\n
+00119fdc	android_log_printLogLine	260	part001.c	"+++ LOG: write failed (errno=%d)\n" | "+++ LOG: write partial (%d of %d)\n"
 0011a0e0	readSeconds	168	part001.c	
-0011a188	emplaceUnique	604	part001.c	EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n
-0011a3e4	find	128	part001.c	
-0011a464	find	92	part001.c	
-0011a4c0	find	92	part001.c	
-0011a51c	android_openEventTagMap	932	part001.c	/system/etc/event-log-tags | /dev/event-log-tags | EventTagMap: unable to seek map '%s' %s\n | EventTagMap: unable to open map '%s': %s\n | EventTagMap: mmap(%s) failed: %s\n | EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n
-0011a8c0	EventTagMap	84	part001.c	
-0011a914	~EventTagMap	148	part001.c	
+0011a188	EventTagMap::emplaceUnique	604	part001.c	"EventTagMap: duplicate tag entries %u:%.*s:%.*s and %u:%.*s:%.*s)\n"
+0011a3e4	EventTagMap::find	128	part001.c	
+0011a464	EventTagMap::find	92	part001.c	
+0011a4c0	EventTagMap::find	92	part001.c	
+0011a51c	android_openEventTagMap	932	part001.c	"/system/etc/event-log-tags" | "/dev/event-log-tags" | "EventTagMap: unable to seek map '%s' %s\n" | "EventTagMap: unable to open map '%s': %s\n" | "EventTagMap: mmap(%s) failed: %s\n" | "EventTagMap: unexpected chars (0x%02x) in tag number on line %d\n"
+0011a8c0	EventTagMap::EventTagMap	84	part001.c	
+0011a914	EventTagMap::~EventTagMap	148	part001.c	
 0011a9a8	android_closeEventTagMap	44	part001.c	
 0011a9d4	android_lookupEventTag_len	100	part001.c	
-0011aa38	__getEventTag	304	part001.c	getEventTag id=%u
+0011aa38	__getEventTag	304	part001.c	"getEventTag id=%u"
 0011ab68	android_lookupEventFormat_len	100	part001.c	
-0011abcc	android_lookupEventTagNum	984	part001.c	getEventTag name=%s format="%s"
-0011afa4	endOfTag	100	part001.c	_.-@,
-0011b008	~MapString	64	part001.c	
-0011b048	MapString	92	part001.c	
-0011b0a4	MapString	112	part001.c	
-0011b114	scanTagLine	1184	part001.c	EventTagMap: malformed tag number on line %d\n | EventTagMap: missing tag string on line %d\n | EventTagMap: tag number too large on line %d\n | EventTagMap: invalid tag char %c on line %d\n
+0011abcc	android_lookupEventTagNum	984	part001.c	"getEventTag name=%s format=\"%s\""
+0011afa4	endOfTag	100	part001.c	"_.-@,"
+0011b008	MapString::~MapString	64	part001.c	
+0011b048	MapString::MapString	92	part001.c	
+0011b0a4	MapString::MapString	112	part001.c	
+0011b114	scanTagLine	1184	part001.c	"EventTagMap: malformed tag number on line %d\n" | "EventTagMap: missing tag string on line %d\n" | "EventTagMap: tag number too large on line %d\n" | "EventTagMap: invalid tag char %c on line %d\n"
 0011b5b4	FUN_0011b5b4	84	part001.c	
 0011b608	FUN_0011b608	80	part001.c	
 0011b658	FUN_0011b658	84	part001.c	
@@ -271,60 +271,60 @@ address	name	size	chunk	strings_referenced
 0011b8f4	FUN_0011b8f4	556	part001.c	
 0011bb20	FUN_0011bb20	112	part001.c	
 0011bb90	FUN_0011bb90	336	part001.c	
-0011bce0	operator==	112	part001.c	
+0011bce0	MapString::operator==	112	part001.c	
 0011bd50	FUN_0011bd50	656	part001.c	
 0011bfe0	FUN_0011bfe0	112	part001.c	
 0011c050	FUN_0011c050	228	part001.c	
 0011c134	FUN_0011c134	480	part001.c	
 0011c314	FUN_0011c314	308	part001.c	
-0011c448	reset	68	part001.c	
+0011c448	std::unique_ptr<std::__hash_node<std::__hash_value_type<MapString,unsigned_int>,void*>,std::__hash_node_destructor<std::allocator<std::__hash_node<std::__hash_value_type<MapString,unsigned_int>,void*>>>>::reset	68	part001.c	
 0011c48c	FUN_0011c48c	664	part001.c	
 0011c724	FUN_0011c724	228	part001.c	
 0011c808	FUN_0011c808	440	part001.c	
 0011c9c0	FUN_0011c9c0	336	part001.c	
 0011cb10	FUN_0011cb10	308	part001.c	
 0011cc44	__android_log_is_loggable_len	64	part001.c	
-0011cc84	__android_log_level	1040	part001.c	persist.log.tag.
+0011cc84	__android_log_level	1040	part001.c	"persist.log.tag."
 0011d094	__android_log_is_loggable	108	part001.c	
-0011d100	__android_log_is_debuggable	232	part001.c	ro.debuggable
+0011d100	__android_log_is_debuggable	232	part001.c	"ro.debuggable"
 0011d1e8	refresh_cache	224	part001.c	
-0011d2c8	android_log_clockid	256	part001.c	persist.logd.timestamp | ro.logd.timestamp
+0011d2c8	android_log_clockid	256	part001.c	"persist.logd.timestamp" | "ro.logd.timestamp"
 0011d3c8	evaluate_persist_ro	24	part001.c	
-0011d3e0	__android_log_security	244	part001.c	persist.logd.security | ro.device_owner
+0011d3e0	__android_log_security	244	part001.c	"persist.logd.security" | "ro.device_owner"
 0011d4d4	evaluate_security	44	part001.c	
-0011d500	__android_logger_property_get_bool	480	part001.c	ro.%s | persist.%s | false | svelte | ro.config.low_ram
+0011d500	__android_logger_property_get_bool	480	part001.c	"ro.%s" | "persist.%s" | "false" | "svelte" | "ro.config.low_ram"
 0011d6e0	refresh_cache_property	88	part001.c	
 0011d738	check_flag	132	part001.c	
 0011d7bc	__android_logger_valid_buffer_size	200	part001.c	
-0011d884	__android_logger_get_buffer_size	688	part001.c	ro.config.low_ram | persist.logd.size | %s.%s | ro.logd.size
+0011d884	__android_logger_get_buffer_size	688	part001.c	"ro.config.low_ram" | "persist.logd.size" | "%s.%s" | "ro.logd.size"
 0011db34	evaluate_property_get_size	56	part001.c	
 0011db6c	property_get_size_from_cache	132	part001.c	
 0011dbf0	android_log_id_to_name	36	part001.c	
-0011dc14	android_name_to_log_id	160	part001.c	radio | tracking | audio
-0011dcb4	pmsgRead	1056	part001.c	/sys/fs/pstore/pmsg-ramoops-0
-0011e0d4	__android_log_pmsg_file_read	1968	part001.c	0123456789
+0011dc14	android_name_to_log_id	160	part001.c	"radio" | "tracking" | "audio"
+0011dcb4	pmsgRead	1056	part001.c	"/sys/fs/pstore/pmsg-ramoops-0"
+0011e0d4	__android_log_pmsg_file_read	1968	part001.c	"0123456789"
 0011e884	get_best_effective_uid	444	part001.c	
-0011ea40	pmsgAvailable	108	part001.c	/dev/pmsg0
-0011eaac	pmsgOpen	140	part001.c	/dev/pmsg0
+0011ea40	pmsgAvailable	108	part001.c	"/dev/pmsg0"
+0011eaac	pmsgOpen	140	part001.c	"/dev/pmsg0"
 0011eb38	pmsgClose	40	part001.c	
 0011eb60	pmsgWrite	520	part001.c	
 0011ed68	__android_log_pmsg_file_write	704	part001.c	
 0011f028	__send_log_msg	20	part001.c	
 0011f03c	send_log_msg	536	part001.c	
-0011f254	socket_local_client	272	part001.c	/dev/socket/
-0011f364	logdAvailable	108	part001.c	/dev/socket/logdw
-0011f3d0	logdOpen	376	part001.c	/dev/socket/logdw
+0011f254	socket_local_client	272	part001.c	"/dev/socket/"
+0011f364	logdAvailable	108	part001.c	"/dev/socket/logdw"
+0011f3d0	logdOpen	376	part001.c	"/dev/socket/logdw"
 0011f548	logdClose	40	part001.c	
-0011f570	logdWrite	948	part001.c	liblog
-0011f924	getInterfaceDescriptor	12	part001.c	
-0011f930	~unique_ptr	32	part001.c	
-0011f950	ICalibrationService	60	part001.c	
-0011f98c	~ICalibrationService	8	part001.c	
-0011f994	onTransact	304	part001.c	
-0011fac4	onTransact	8	part001.c	
+0011f570	logdWrite	948	part001.c	"liblog"
+0011f924	oculus::internal::ICalibrationClient::getInterfaceDescriptor	12	part001.c	
+0011f930	std::unique_ptr<oculus::internal::ICalibrationService,std::default_delete<oculus::internal::ICalibrationService>>::~unique_ptr	32	part001.c	
+0011f950	oculus::internal::ICalibrationService::ICalibrationService	60	part001.c	
+0011f98c	oculus::internal::ICalibrationService::~ICalibrationService	8	part001.c	
+0011f994	oculus::internal::BnCalibrationClient::onTransact	304	part001.c	
+0011fac4	oculus::internal::BnCalibrationClient::onTransact	8	part001.c	
 0011facc	_GLOBAL__sub_I_ICalibrationClient.cpp	100	part001.c	
-0011fb30	getInterfaceDescriptor	12	part001.c	
-0011fb3c	onTransact	972	part001.c	
-0011ff08	onTransact	8	part001.c	
+0011fb30	oculus::internal::ICalibrationService::getInterfaceDescriptor	12	part001.c	
+0011fb3c	oculus::internal::BnCalibrationService::onTransact	972	part001.c	
+0011ff08	oculus::internal::BnCalibrationService::onTransact	8	part001.c	
 0011ff10	_GLOBAL__sub_I_ICalibrationService.cpp	100	part001.c	
 0011ff80	FUN_0011ff80	20	part001.c	

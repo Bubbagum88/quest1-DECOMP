@@ -19,33 +19,33 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00103c98  KeyValueDispatch  size=68
+// ==== 00103c98  OVR::OS::Telemetry::KeyValueDispatch::KeyValueDispatch  size=68
 
 /* OVR::OS::Telemetry::KeyValueDispatch::KeyValueDispatch(OVR::OS::Telemetry::Store, std::string
    const&, std::shared_ptr<OVR::OS::Telemetry::IStorageCache>) */
 
 void __thiscall
 OVR::OS::Telemetry::KeyValueDispatch::KeyValueDispatch
-          (KeyValueDispatch *this,undefined4 param_2,string *param_3,undefined8 *param_4)
+          (KeyValueDispatch *this,undefined4 param_1,string *param_2,undefined8 *param_3)
 
 {
-  *(undefined8 *)this = *param_4;
-  *(undefined8 *)(this + 8) = param_4[1];
-  *param_4 = 0;
-  param_4[1] = 0;
-  std::string::string((string *)(this + 0x10),param_3);
-  *(undefined4 *)(this + 0x28) = param_2;
+  *(undefined8 *)this = *param_3;
+  *(undefined8 *)(this + 8) = param_3[1];
+  *param_3 = 0;
+  param_3[1] = 0;
+  std::string::string((string *)(this + 0x10),param_2);
+  *(undefined4 *)(this + 0x28) = param_1;
   return;
 }
 
 
-// ==== 00103cdc  getValue  size=36
+// ==== 00103cdc  OVR::OS::Telemetry::KeyValueDispatch::getValue  size=36
 
 /* OVR::OS::Telemetry::KeyValueDispatch::getValue(std::string const&, std::string const&) const */
 
 void __thiscall
 OVR::OS::Telemetry::KeyValueDispatch::getValue
-          (KeyValueDispatch *this,string *param_1,string *param_2)
+          (KeyValueDispatch *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00103cfc. Too many branches */
@@ -56,13 +56,13 @@ OVR::OS::Telemetry::KeyValueDispatch::getValue
 }
 
 
-// ==== 00103d00  setValue  size=40
+// ==== 00103d00  OVR::OS::Telemetry::KeyValueDispatch::setValue  size=40
 
 /* OVR::OS::Telemetry::KeyValueDispatch::setValue(std::string const&, std::string const&) const */
 
 void __thiscall
 OVR::OS::Telemetry::KeyValueDispatch::setValue
-          (KeyValueDispatch *this,string *param_1,string *param_2)
+          (KeyValueDispatch *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00103d24. Too many branches */
@@ -73,12 +73,12 @@ OVR::OS::Telemetry::KeyValueDispatch::setValue
 }
 
 
-// ==== 00103d28  removeValue  size=36
+// ==== 00103d28  OVR::OS::Telemetry::KeyValueDispatch::removeValue  size=36
 
 /* OVR::OS::Telemetry::KeyValueDispatch::removeValue(std::string const&) const */
 
 void __thiscall
-OVR::OS::Telemetry::KeyValueDispatch::removeValue(KeyValueDispatch *this,string *param_1)
+OVR::OS::Telemetry::KeyValueDispatch::removeValue(KeyValueDispatch *this,undefined8 param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00103d48. Too many branches */
@@ -89,13 +89,13 @@ OVR::OS::Telemetry::KeyValueDispatch::removeValue(KeyValueDispatch *this,string 
 }
 
 
-// ==== 00103d4c  listKeys  size=36
+// ==== 00103d4c  OVR::OS::Telemetry::KeyValueDispatch::listKeys  size=36
 
 /* OVR::OS::Telemetry::KeyValueDispatch::listKeys(std::unordered_set<std::string,
    std::hash<std::string >, std::equal_to<std::string >, std::allocator<std::string > >&) const */
 
 void __thiscall
-OVR::OS::Telemetry::KeyValueDispatch::listKeys(KeyValueDispatch *this,unordered_set *param_1)
+OVR::OS::Telemetry::KeyValueDispatch::listKeys(KeyValueDispatch *this,undefined8 param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00103d6c. Too many branches */
@@ -106,55 +106,54 @@ OVR::OS::Telemetry::KeyValueDispatch::listKeys(KeyValueDispatch *this,unordered_
 }
 
 
-// ==== 00103d70  obtainHandle  size=268
+// ==== 00103d70  OVR::OS::Telemetry::StorageCache::obtainHandle  size=268
 
 /* OVR::OS::Telemetry::StorageCache::obtainHandle(OVR::OS::Telemetry::Store, std::string const&) */
 
 undefined8 __thiscall
-OVR::OS::Telemetry::StorageCache::obtainHandle
-          (StorageCache *this,undefined4 param_2,string *param_3)
+OVR::OS::Telemetry::StorageCache::obtainHandle(StorageCache *this,int param_1,string *param_2)
 
 {
   long lVar1;
   long *plVar2;
-  StorageCache *pSVar3;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *p_Var3;
   undefined8 uVar4;
   long *local_70;
-  undefined4 local_68 [2];
+  int local_68 [2];
   string local_60 [16];
   void *local_50;
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  local_68[0] = param_2;
-  std::string::string(local_60,param_3);
-  pSVar3 = (StorageCache *)
-           std::
+  local_68[0] = param_1;
+  std::string::string(local_60,param_2);
+  p_Var3 = std::
            __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
            ::find<OVR::OS::Telemetry::StorageHandleKey>
                      ((__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                       *)(this + 0x10),(StorageHandleKey *)local_68);
-  if (this + 0x18 == pSVar3) {
-    (**(code **)(**(long **)(this + 8) + 0x10))(&local_70,*(long **)(this + 8),param_2,param_3);
+                       *)(this + 0x10),local_68);
+  if (this + 0x18 == (StorageCache *)p_Var3) {
+    (**(code **)(**(long **)(this + 8) + 0x10))(&local_70,*(long **)(this + 8),param_1,param_2);
     if (local_70 == (long *)0x0) {
       uVar4 = 0;
       goto LAB_00103dd8;
     }
-    pSVar3 = (StorageCache *)
-             std::
-             __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-             ::
-             __emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>
-                       ((__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                         *)(this + 0x10),pSVar3,local_68,local_68,&local_70);
+    p_Var3 = (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+              *)std::
+                __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                ::
+                __emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>
+                          ((__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                            *)(this + 0x10),p_Var3,local_68,local_68,(long *)&local_70);
     plVar2 = local_70;
     local_70 = (long *)0x0;
     if (plVar2 != (long *)0x0) {
       (**(code **)(*plVar2 + 8))();
     }
   }
-  uVar4 = *(undefined8 *)(pSVar3 + 0x40);
+  uVar4 = *(undefined8 *)(p_Var3 + 0x40);
 LAB_00103dd8:
   if (((byte)local_60[0] & 1) != 0) {
     operator_delete(local_50);
@@ -167,7 +166,7 @@ LAB_00103dd8:
 }
 
 
-// ==== 00103e7c  getValue  size=208
+// ==== 00103e7c  OVR::OS::Telemetry::StorageCache::getValue  size=208
 
 /* OVR::OS::Telemetry::StorageCache::getValue(OVR::OS::Telemetry::Store, std::string const&,
    std::string const&, std::string const&) */
@@ -224,15 +223,15 @@ LAB_00103f24:
 }
 
 
-// ==== 00103f4c  setValue  size=76
+// ==== 00103f4c  OVR::OS::Telemetry::StorageCache::setValue  size=76
 
 /* OVR::OS::Telemetry::StorageCache::setValue(OVR::OS::Telemetry::Store, std::string const&,
    std::string const&, std::string const&) */
 
 void __thiscall
 OVR::OS::Telemetry::StorageCache::setValue
-          (StorageCache *this,undefined8 param_2,undefined8 param_3,undefined8 param_4,
-          undefined8 param_5)
+          (StorageCache *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4)
 
 {
   long *plVar1;
@@ -241,21 +240,21 @@ OVR::OS::Telemetry::StorageCache::setValue
   if (plVar1 != (long *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x00103f88. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*plVar1 + 0x18))(plVar1,param_4,param_5);
+    (**(code **)(*plVar1 + 0x18))(plVar1,param_3,param_4);
     return;
   }
   return;
 }
 
 
-// ==== 00103f98  removeValue  size=68
+// ==== 00103f98  OVR::OS::Telemetry::StorageCache::removeValue  size=68
 
 /* OVR::OS::Telemetry::StorageCache::removeValue(OVR::OS::Telemetry::Store, std::string const&,
    std::string const&) */
 
 void __thiscall
 OVR::OS::Telemetry::StorageCache::removeValue
-          (StorageCache *this,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+          (StorageCache *this,undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
   long *plVar1;
@@ -264,14 +263,14 @@ OVR::OS::Telemetry::StorageCache::removeValue
   if (plVar1 != (long *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x00103fcc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*plVar1 + 0x20))(plVar1,param_4);
+    (**(code **)(*plVar1 + 0x20))(plVar1,param_3);
     return;
   }
   return;
 }
 
 
-// ==== 00103fdc  listKeys  size=68
+// ==== 00103fdc  OVR::OS::Telemetry::StorageCache::listKeys  size=68
 
 /* OVR::OS::Telemetry::StorageCache::listKeys(OVR::OS::Telemetry::Store, std::string const&,
    std::unordered_set<std::string, std::hash<std::string >, std::equal_to<std::string >,
@@ -279,7 +278,7 @@ OVR::OS::Telemetry::StorageCache::removeValue
 
 void __thiscall
 OVR::OS::Telemetry::StorageCache::listKeys
-          (StorageCache *this,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+          (StorageCache *this,undefined8 param_1,undefined8 param_2,undefined8 param_3)
 
 {
   long *plVar1;
@@ -288,14 +287,14 @@ OVR::OS::Telemetry::StorageCache::listKeys
   if (plVar1 != (long *)0x0) {
                     /* WARNING: Could not recover jumptable at 0x00104010. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(*plVar1 + 0x28))(plVar1,param_4);
+    (**(code **)(*plVar1 + 0x28))(plVar1,param_3);
     return;
   }
   return;
 }
 
 
-// ==== 00104020  ~StorageCache  size=84
+// ==== 00104020  OVR::OS::Telemetry::StorageCache::~StorageCache  size=84
 
 /* OVR::OS::Telemetry::StorageCache::~StorageCache() */
 
@@ -308,7 +307,7 @@ void __thiscall OVR::OS::Telemetry::StorageCache::~StorageCache(StorageCache *th
   std::
   __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
   ::destroy((__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-             *)(this + 0x10),*(__tree_node **)(this + 0x18));
+             *)(this + 0x10),*(undefined8 **)(this + 0x18));
   plVar1 = *(long **)(this + 8);
   *(undefined8 *)(this + 8) = 0;
   if (plVar1 != (long *)0x0) {
@@ -321,7 +320,7 @@ void __thiscall OVR::OS::Telemetry::StorageCache::~StorageCache(StorageCache *th
 }
 
 
-// ==== 00104074  ~StorageCache  size=36
+// ==== 00104074  OVR::OS::Telemetry::StorageCache::~StorageCache  size=36
 
 /* OVR::OS::Telemetry::StorageCache::~StorageCache() */
 
@@ -334,7 +333,7 @@ void __thiscall OVR::OS::Telemetry::StorageCache::~StorageCache(StorageCache *th
 }
 
 
-// ==== 00104098  destroy  size=76
+// ==== 00104098  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >,
@@ -351,18 +350,18 @@ void __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::destroy(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    uVar1 = destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    uVar1 = destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,void*>>>
     ::
     __destroy<std::pair<OVR::OS::Telemetry::StorageHandleKey_const,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>
-              (uVar1,this + 8,param_1 + 0x20);
+              (uVar1,this + 8,(long)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -370,7 +369,7 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
 }
 
 
-// ==== 001040e4  __destroy<std::pair<OVR::OS::Telemetry::StorageHandleKey_const,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>  size=76
+// ==== 001040e4  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,void*>>>::__destroy<std::pair<OVR::OS::Telemetry::StorageHandleKey_const,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>  size=76
 
 /* void 
    std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
@@ -405,7 +404,7 @@ void std::
 }
 
 
-// ==== 00104130  find<OVR::OS::Telemetry::StorageHandleKey>  size=212
+// ==== 00104130  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::find<OVR::OS::Telemetry::StorageHandleKey>  size=212
 
 /* std::__tree_iterator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >,
@@ -420,50 +419,56 @@ void std::
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > > >
    >::find<OVR::OS::Telemetry::StorageHandleKey>(OVR::OS::Telemetry::StorageHandleKey const&) */
 
-__tree_end_node * __thiscall
+__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+* __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::find<OVR::OS::Telemetry::StorageHandleKey>
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-           *this,StorageHandleKey *param_1)
+           *this,int *param_1)
 
 {
   ulong uVar1;
   ulong uVar2;
   size_t __n;
-  StorageHandleKey SVar3;
-  __tree_end_node _Var4;
+  byte bVar3;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  _Var4;
   int iVar5;
-  __tree_end_node *p_Var6;
-  StorageHandleKey *__s1;
-  __tree_end_node *__s2;
-  __tree_end_node *p_Var7;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *p_Var6;
+  void *__s1;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *__s2;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *p_Var7;
   
-  p_Var7 = (__tree_end_node *)(this + 8);
-  p_Var6 = (__tree_end_node *)
-           __lower_bound<OVR::OS::Telemetry::StorageHandleKey>
-                     (this,param_1,*(__tree_node **)p_Var7,p_Var7);
+  p_Var7 = this + 8;
+  p_Var6 = (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+            *)__lower_bound<OVR::OS::Telemetry::StorageHandleKey>
+                        (this,param_1,*(long *)p_Var7,(long)p_Var7);
   if (p_Var7 != p_Var6) {
-    if (*(int *)param_1 == *(int *)(p_Var6 + 0x20)) {
-      SVar3 = param_1[8];
+    if (*param_1 == *(int *)(p_Var6 + 0x20)) {
+      bVar3 = *(byte *)(param_1 + 2);
       _Var4 = p_Var6[0x28];
       uVar1 = (ulong)((byte)_Var4 >> 1);
       if (((byte)_Var4 & 1) != 0) {
         uVar1 = *(ulong *)(p_Var6 + 0x30);
       }
-      uVar2 = (ulong)((byte)SVar3 >> 1);
-      if (((byte)SVar3 & 1) != 0) {
-        uVar2 = *(ulong *)(param_1 + 0x10);
+      uVar2 = (ulong)(bVar3 >> 1);
+      if ((bVar3 & 1) != 0) {
+        uVar2 = *(ulong *)(param_1 + 4);
       }
       __n = uVar1;
       if (uVar2 <= uVar1) {
         __n = uVar2;
       }
       if (__n != 0) {
-        __s1 = *(StorageHandleKey **)(param_1 + 0x18);
-        __s2 = *(__tree_end_node **)(p_Var6 + 0x38);
-        if (((byte)SVar3 & 1) == 0) {
-          __s1 = param_1 + 9;
+        __s1 = *(void **)(param_1 + 6);
+        __s2 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                 **)(p_Var6 + 0x38);
+        if ((bVar3 & 1) == 0) {
+          __s1 = (void *)((long)param_1 + 9);
         }
         if (((byte)_Var4 & 1) == 0) {
           __s2 = p_Var6 + 0x29;
@@ -480,7 +485,7 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
         return p_Var6;
       }
     }
-    else if (*(int *)(p_Var6 + 0x20) <= *(int *)param_1) {
+    else if (*(int *)(p_Var6 + 0x20) <= *param_1) {
       return p_Var6;
     }
   }
@@ -488,7 +493,7 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
 }
 
 
-// ==== 00104204  __lower_bound<OVR::OS::Telemetry::StorageHandleKey>  size=220
+// ==== 00104204  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::__lower_bound<OVR::OS::Telemetry::StorageHandleKey>  size=220
 
 /* std::__tree_iterator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >,
@@ -506,38 +511,37 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >, void*>*,
    std::__tree_end_node<std::__tree_node_base<void*>*>*) */
 
-__tree_node * __thiscall
+long __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::__lower_bound<OVR::OS::Telemetry::StorageHandleKey>
-          (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-           *this,StorageHandleKey *param_1,__tree_node *param_2,__tree_end_node *param_3)
+          (undefined8 param_1_00,int *param_2,long param_3,long param_4)
 
 {
-  StorageHandleKey *__s2;
+  void *__s2;
   ulong uVar1;
   size_t __n;
   long lVar2;
   int iVar3;
-  __tree_node _Var4;
+  byte bVar4;
   ulong uVar5;
   uint uVar6;
-  __tree_node *__s1;
+  void *__s1;
   
-  if (param_2 != (__tree_node *)0x0) {
-    iVar3 = *(int *)param_1;
-    uVar5 = (ulong)((byte)param_1[8] >> 1);
-    __s2 = param_1 + 9;
-    if (((byte)param_1[8] & 1) != 0) {
-      uVar5 = *(ulong *)(param_1 + 0x10);
-      __s2 = *(StorageHandleKey **)(param_1 + 0x18);
+  if (param_3 != 0) {
+    iVar3 = *param_2;
+    uVar5 = (ulong)(*(byte *)(param_2 + 2) >> 1);
+    __s2 = (void *)((long)param_2 + 9);
+    if ((*(byte *)(param_2 + 2) & 1) != 0) {
+      uVar5 = *(ulong *)(param_2 + 4);
+      __s2 = *(void **)(param_2 + 6);
     }
     do {
-      if (*(int *)(param_2 + 0x20) == iVar3) {
-        _Var4 = param_2[0x28];
-        uVar1 = (ulong)((byte)_Var4 >> 1);
-        if (((byte)_Var4 & 1) != 0) {
-          uVar1 = *(ulong *)(param_2 + 0x30);
+      if (*(int *)(param_3 + 0x20) == iVar3) {
+        bVar4 = *(byte *)(param_3 + 0x28);
+        uVar1 = (ulong)(bVar4 >> 1);
+        if ((bVar4 & 1) != 0) {
+          uVar1 = *(ulong *)(param_3 + 0x30);
         }
         __n = uVar5;
         if (uVar1 <= uVar5) {
@@ -551,9 +555,9 @@ LAB_00104294:
           }
         }
         else {
-          __s1 = *(__tree_node **)(param_2 + 0x38);
-          if (((byte)_Var4 & 1) == 0) {
-            __s1 = param_2 + 0x29;
+          __s1 = *(void **)(param_3 + 0x38);
+          if ((bVar4 & 1) == 0) {
+            __s1 = (void *)(param_3 + 0x29);
           }
           uVar6 = memcmp(__s1,__s2,__n);
           if (uVar6 == 0) goto LAB_00104294;
@@ -561,24 +565,22 @@ LAB_00104294:
         uVar6 = uVar6 >> 0x1f;
       }
       else {
-        uVar6 = (uint)(*(int *)(param_2 + 0x20) < iVar3);
+        uVar6 = (uint)(*(int *)(param_3 + 0x20) < iVar3);
       }
       lVar2 = 8;
       if (uVar6 == 0) {
         lVar2 = 0;
-        param_3 = (__tree_end_node *)param_2;
+        param_4 = param_3;
       }
-      param_2 = *(__tree_node **)(param_2 + lVar2);
-    } while (param_2 != (__tree_node *)0x0);
+      param_3 = *(long *)(param_3 + lVar2);
+    } while (param_3 != 0);
   }
-  return (__tree_node *)param_3;
+  return param_4;
 }
 
 
-// ==== 001042e0  __emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>  size=188
+// ==== 001042e0  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::__emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>  size=188
 
-/* WARNING: Heritage AFTER dead removal. Example location: x0 : 0x0010431c */
-/* WARNING: Restarted to delay deadcode elimination for space: register */
 /* std::__tree_iterator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >,
    std::__tree_node<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
@@ -600,46 +602,49 @@ LAB_00104294:
    long>, OVR::OS::Telemetry::StorageHandleKey const&, OVR::OS::Telemetry::StorageHandleKey&,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> >&&) */
 
-__tree_node_base * __thiscall
+long * __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::
 __emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Telemetry::StorageHandleKey&,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-           *this,undefined8 param_2,undefined8 param_3,undefined4 *param_4,undefined8 *param_5)
+           *this,__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                 *param_1,int *param_2,undefined4 *param_3,long *param_4)
 
 {
   long lVar1;
-  __tree_node_base **pp_Var2;
-  undefined8 uVar3;
-  __tree_node_base *p_Var4;
-  undefined1 auStack_58 [8];
-  __tree_end_node *local_50;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *p_Var2;
+  long lVar3;
+  long *plVar4;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  a_Stack_58 [8];
+  long local_50;
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  pp_Var2 = __find_equal<OVR::OS::Telemetry::StorageHandleKey>
-                      (this,param_2,&local_50,auStack_58,param_3);
-  p_Var4 = *pp_Var2;
-  if (p_Var4 == (__tree_node_base *)0x0) {
-    p_Var4 = (__tree_node_base *)operator_new(0x48);
-    *(undefined4 *)(p_Var4 + 0x20) = *param_4;
-    std::string::string((string *)(p_Var4 + 0x28),(string *)(param_4 + 2));
-    uVar3 = *param_5;
-    *param_5 = 0;
-    *(undefined8 *)(p_Var4 + 0x40) = uVar3;
-    __insert_node_at(this,local_50,pp_Var2,p_Var4);
+  p_Var2 = __find_equal<OVR::OS::Telemetry::StorageHandleKey>
+                     (this,param_1,&local_50,a_Stack_58,param_2);
+  plVar4 = *(long **)p_Var2;
+  if (plVar4 == (long *)0x0) {
+    plVar4 = (long *)operator_new(0x48);
+    *(undefined4 *)(plVar4 + 4) = *param_3;
+    std::string::string((string *)(plVar4 + 5),(string *)(param_3 + 2));
+    lVar3 = *param_4;
+    *param_4 = 0;
+    plVar4[8] = lVar3;
+    __insert_node_at(this,local_50,(undefined8 *)p_Var2,plVar4);
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return p_Var4;
+    return plVar4;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 0010439c  __find_equal<OVR::OS::Telemetry::StorageHandleKey>  size=916
+// ==== 0010439c  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::__find_equal<OVR::OS::Telemetry::StorageHandleKey>  size=916
 
 /* std::__tree_node_base<void*>*&
    std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
@@ -656,103 +661,104 @@ __emplace_hint_unique_key_args<OVR::OS::Telemetry::StorageHandleKey,OVR::OS::Tel
    long>, std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::__tree_node_base<void*>*&,
    OVR::OS::Telemetry::StorageHandleKey const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+* __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::__find_equal<OVR::OS::Telemetry::StorageHandleKey>
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
            *this,__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                 *param_2,__tree_end_node **param_3,__tree_node_base **param_4,
-          StorageHandleKey *param_5)
+                 *param_1,undefined8 *param_2,
+          __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+          *param_3,int *param_4)
 
 {
   ulong uVar1;
   ulong uVar2;
   size_t sVar3;
-  StorageHandleKey SVar4;
+  byte bVar4;
   __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
   _Var5;
   bool bVar6;
   int iVar7;
   int iVar8;
-  __tree_node_base **pp_Var9;
-  StorageHandleKey *pSVar10;
+  void *pvVar9;
   __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-  *p_Var11;
-  long lVar12;
+  *p_Var10;
+  long lVar11;
+  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+  *p_Var12;
   __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
   *p_Var13;
   __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
   *p_Var14;
-  __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-  *p_Var15;
   
-  if (this + 8 == param_2) {
+  if (this + 8 == param_1) {
 LAB_001044a0:
-    p_Var13 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                **)param_2;
-    p_Var11 = param_2;
+    p_Var12 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                **)param_1;
+    p_Var10 = param_1;
     if (*(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-          **)this == param_2) {
+          **)this == param_1) {
 LAB_00104574:
-      if (p_Var13 !=
+      if (p_Var12 !=
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
            *)0x0) {
-        *param_3 = (__tree_end_node *)p_Var11;
-        return (__tree_node_base **)(p_Var11 + 8);
+        *param_2 = p_Var10;
+        return p_Var10 + 8;
       }
-      *param_3 = (__tree_end_node *)param_2;
-      return (__tree_node_base **)param_2;
+      *param_2 = param_1;
+      return param_1;
     }
-    p_Var15 = p_Var13;
-    p_Var14 = param_2;
-    if (p_Var13 ==
+    p_Var14 = p_Var12;
+    p_Var13 = param_1;
+    if (p_Var12 ==
         (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
          *)0x0) {
       do {
-        p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                    **)(p_Var14 + 0x10);
+        p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                    **)(p_Var13 + 0x10);
         bVar6 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                  **)p_Var11 == p_Var14;
-        p_Var14 = p_Var11;
+                  **)p_Var10 == p_Var13;
+        p_Var13 = p_Var10;
       } while (bVar6);
     }
     else {
       do {
-        p_Var11 = p_Var15;
-        p_Var15 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                    **)(p_Var11 + 8);
+        p_Var10 = p_Var14;
+        p_Var14 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                    **)(p_Var10 + 8);
       } while (*(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                 **)(p_Var11 + 8) !=
+                 **)(p_Var10 + 8) !=
                (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
                 *)0x0);
     }
-    if (*(int *)(p_Var11 + 0x20) == *(int *)param_5) {
-      _Var5 = p_Var11[0x28];
-      SVar4 = param_5[8];
-      uVar1 = (ulong)((byte)SVar4 >> 1);
-      if (((byte)SVar4 & 1) != 0) {
-        uVar1 = *(ulong *)(param_5 + 0x10);
+    if (*(int *)(p_Var10 + 0x20) == *param_4) {
+      _Var5 = p_Var10[0x28];
+      bVar4 = *(byte *)(param_4 + 2);
+      uVar1 = (ulong)(bVar4 >> 1);
+      if ((bVar4 & 1) != 0) {
+        uVar1 = *(ulong *)(param_4 + 4);
       }
       uVar2 = (ulong)((byte)_Var5 >> 1);
       if (((byte)_Var5 & 1) != 0) {
-        uVar2 = *(ulong *)(p_Var11 + 0x30);
+        uVar2 = *(ulong *)(p_Var10 + 0x30);
       }
       sVar3 = uVar1;
       if (uVar2 <= uVar1) {
         sVar3 = uVar2;
       }
       if (sVar3 != 0) {
-        p_Var15 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                    **)(p_Var11 + 0x38);
-        pSVar10 = *(StorageHandleKey **)(param_5 + 0x18);
+        p_Var14 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                    **)(p_Var10 + 0x38);
+        pvVar9 = *(void **)(param_4 + 6);
         if (((byte)_Var5 & 1) == 0) {
-          p_Var15 = p_Var11 + 0x29;
+          p_Var14 = p_Var10 + 0x29;
         }
-        if (((byte)SVar4 & 1) == 0) {
-          pSVar10 = param_5 + 9;
+        if ((bVar4 & 1) == 0) {
+          pvVar9 = (void *)((long)param_4 + 9);
         }
-        iVar8 = memcmp(p_Var15,pSVar10,sVar3);
+        iVar8 = memcmp(p_Var14,pvVar9,sVar3);
         if (iVar8 != 0) {
           if (iVar8 < 0) goto LAB_00104574;
           goto LAB_00104708;
@@ -760,21 +766,21 @@ LAB_00104574:
       }
       if (uVar2 < uVar1) goto LAB_00104574;
     }
-    else if (*(int *)(p_Var11 + 0x20) < *(int *)param_5) goto LAB_00104574;
+    else if (*(int *)(p_Var10 + 0x20) < *param_4) goto LAB_00104574;
     goto LAB_00104708;
   }
-  iVar8 = *(int *)param_5;
-  iVar7 = *(int *)(param_2 + 0x20);
+  iVar8 = *param_4;
+  iVar7 = *(int *)(param_1 + 0x20);
   if (iVar8 == iVar7) {
-    SVar4 = param_5[8];
-    _Var5 = param_2[0x28];
+    bVar4 = *(byte *)(param_4 + 2);
+    _Var5 = param_1[0x28];
     uVar1 = (ulong)((byte)_Var5 >> 1);
     if (((byte)_Var5 & 1) != 0) {
-      uVar1 = *(ulong *)(param_2 + 0x30);
+      uVar1 = *(ulong *)(param_1 + 0x30);
     }
-    uVar2 = (ulong)((byte)SVar4 >> 1);
-    if (((byte)SVar4 & 1) != 0) {
-      uVar2 = *(ulong *)(param_5 + 0x10);
+    uVar2 = (ulong)(bVar4 >> 1);
+    if ((bVar4 & 1) != 0) {
+      uVar2 = *(ulong *)(param_4 + 4);
     }
     sVar3 = uVar1;
     if (uVar2 <= uVar1) {
@@ -785,16 +791,16 @@ LAB_00104498:
       if (uVar2 < uVar1) goto LAB_001044a0;
     }
     else {
-      pSVar10 = *(StorageHandleKey **)(param_5 + 0x18);
-      p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                  **)(param_2 + 0x38);
-      if (((byte)SVar4 & 1) == 0) {
-        pSVar10 = param_5 + 9;
+      pvVar9 = *(void **)(param_4 + 6);
+      p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                  **)(param_1 + 0x38);
+      if ((bVar4 & 1) == 0) {
+        pvVar9 = (void *)((long)param_4 + 9);
       }
       if (((byte)_Var5 & 1) == 0) {
-        p_Var11 = param_2 + 0x29;
+        p_Var10 = param_1 + 0x29;
       }
-      iVar7 = memcmp(pSVar10,p_Var11,sVar3);
+      iVar7 = memcmp(pvVar9,p_Var10,sVar3);
       if (iVar7 == 0) goto LAB_00104498;
       if (iVar7 < 0) goto LAB_001044a0;
     }
@@ -803,16 +809,16 @@ LAB_00104498:
       sVar3 = uVar1;
     }
     if (sVar3 != 0) {
-      p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                  **)(param_2 + 0x38);
-      pSVar10 = *(StorageHandleKey **)(param_5 + 0x18);
+      p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                  **)(param_1 + 0x38);
+      pvVar9 = *(void **)(param_4 + 6);
       if (((byte)_Var5 & 1) == 0) {
-        p_Var11 = param_2 + 0x29;
+        p_Var10 = param_1 + 0x29;
       }
-      if (((byte)SVar4 & 1) == 0) {
-        pSVar10 = param_5 + 9;
+      if ((bVar4 & 1) == 0) {
+        pvVar9 = (void *)((long)param_4 + 9);
       }
-      iVar7 = memcmp(p_Var11,pSVar10,sVar3);
+      iVar7 = memcmp(p_Var10,pvVar9,sVar3);
       if (iVar7 != 0) {
         if (-1 < iVar7) goto LAB_001045f0;
         goto LAB_0010447c;
@@ -820,9 +826,10 @@ LAB_00104498:
     }
     if (uVar2 <= uVar1) {
 LAB_001045f0:
-      *param_3 = (__tree_end_node *)param_2;
-      *param_4 = (__tree_node_base *)param_2;
-      return param_4;
+      *param_2 = param_1;
+      *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+        **)param_3 = param_1;
+      return param_3;
     }
   }
   else {
@@ -830,64 +837,64 @@ LAB_001045f0:
     if (iVar8 <= iVar7) goto LAB_001045f0;
   }
 LAB_0010447c:
-  p_Var13 = param_2 + 8;
-  p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-              **)p_Var13;
+  p_Var12 = param_1 + 8;
+  p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+              **)p_Var12;
   if (*(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-        **)p_Var13 ==
+        **)p_Var12 ==
       (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
        *)0x0) {
-    p_Var11 = param_2 + 0x10;
-    p_Var15 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                **)p_Var11;
+    p_Var10 = param_1 + 0x10;
+    p_Var14 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                **)p_Var10;
     if (*(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-          **)p_Var15 != param_2) {
+          **)p_Var14 != param_1) {
       do {
-        lVar12 = *(long *)p_Var11;
-        p_Var11 = (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                   *)(lVar12 + 0x10);
-        p_Var15 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                    **)p_Var11;
-      } while (*(long *)p_Var15 != lVar12);
+        lVar11 = *(long *)p_Var10;
+        p_Var10 = (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                   *)(lVar11 + 0x10);
+        p_Var14 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                    **)p_Var10;
+      } while (*(long *)p_Var14 != lVar11);
     }
   }
   else {
     do {
-      p_Var15 = p_Var11;
-      p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                  **)p_Var15;
+      p_Var14 = p_Var10;
+      p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                  **)p_Var14;
     } while (*(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-               **)p_Var15 !=
+               **)p_Var14 !=
              (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
               *)0x0);
   }
-  if (p_Var15 != this + 8) {
-    if (iVar8 == *(int *)(p_Var15 + 0x20)) {
-      SVar4 = param_5[8];
-      _Var5 = p_Var15[0x28];
+  if (p_Var14 != this + 8) {
+    if (iVar8 == *(int *)(p_Var14 + 0x20)) {
+      bVar4 = *(byte *)(param_4 + 2);
+      _Var5 = p_Var14[0x28];
       uVar1 = (ulong)((byte)_Var5 >> 1);
       if (((byte)_Var5 & 1) != 0) {
-        uVar1 = *(ulong *)(p_Var15 + 0x30);
+        uVar1 = *(ulong *)(p_Var14 + 0x30);
       }
-      uVar2 = (ulong)((byte)SVar4 >> 1);
-      if (((byte)SVar4 & 1) != 0) {
-        uVar2 = *(ulong *)(param_5 + 0x10);
+      uVar2 = (ulong)(bVar4 >> 1);
+      if ((bVar4 & 1) != 0) {
+        uVar2 = *(ulong *)(param_4 + 4);
       }
       sVar3 = uVar1;
       if (uVar2 <= uVar1) {
         sVar3 = uVar2;
       }
       if (sVar3 != 0) {
-        pSVar10 = *(StorageHandleKey **)(param_5 + 0x18);
-        p_Var11 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                    **)(p_Var15 + 0x38);
-        if (((byte)SVar4 & 1) == 0) {
-          pSVar10 = param_5 + 9;
+        pvVar9 = *(void **)(param_4 + 6);
+        p_Var10 = *(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+                    **)(p_Var14 + 0x38);
+        if ((bVar4 & 1) == 0) {
+          pvVar9 = (void *)((long)param_4 + 9);
         }
         if (((byte)_Var5 & 1) == 0) {
-          p_Var11 = p_Var15 + 0x29;
+          p_Var10 = p_Var14 + 0x29;
         }
-        iVar8 = memcmp(pSVar10,p_Var11,sVar3);
+        iVar8 = memcmp(pvVar9,p_Var10,sVar3);
         if (iVar8 != 0) {
           if (-1 < iVar8) goto LAB_00104708;
           goto LAB_001046c4;
@@ -895,25 +902,25 @@ LAB_0010447c:
       }
       if (uVar1 <= uVar2) {
 LAB_00104708:
-        pp_Var9 = __find_equal<OVR::OS::Telemetry::StorageHandleKey>(this,param_3,param_5);
-        return pp_Var9;
+        p_Var10 = __find_equal<OVR::OS::Telemetry::StorageHandleKey>(this,param_2,param_4);
+        return p_Var10;
       }
     }
-    else if (*(int *)(p_Var15 + 0x20) <= iVar8) goto LAB_00104708;
+    else if (*(int *)(p_Var14 + 0x20) <= iVar8) goto LAB_00104708;
   }
 LAB_001046c4:
-  if (*(long *)(param_2 + 8) == 0) {
-    *param_3 = (__tree_end_node *)param_2;
+  if (*(long *)(param_1 + 8) == 0) {
+    *param_2 = param_1;
   }
   else {
-    *param_3 = (__tree_end_node *)p_Var15;
-    p_Var13 = p_Var15;
+    *param_2 = p_Var14;
+    p_Var12 = p_Var14;
   }
-  return (__tree_node_base **)p_Var13;
+  return p_Var12;
 }
 
 
-// ==== 00104730  __insert_node_at  size=84
+// ==== 00104730  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::__insert_node_at  size=84
 
 /* std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
    std::unique_ptr<OVR::OS::KeyValueStore, std::default_delete<OVR::OS::KeyValueStore> > >,
@@ -929,26 +936,24 @@ void __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::__insert_node_at(__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
-                  __tree_node_base *param_3)
+                   *this,long param_1,undefined8 *param_2,long *param_3)
 
 {
-  *(undefined8 *)param_3 = 0;
-  *(undefined8 *)(param_3 + 8) = 0;
-  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_3 = 0;
+  param_3[1] = 0;
+  param_3[2] = param_1;
   *param_2 = param_3;
   if (**(long **)this != 0) {
     *(long *)this = **(long **)this;
-    param_3 = *param_2;
+    param_3 = (long *)*param_2;
   }
-  __tree_balance_after_insert<std::__tree_node_base<void*>*>
-            (*(__tree_node_base **)(this + 8),param_3);
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>(*(long **)(this + 8),param_3);
   *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
   return;
 }
 
 
-// ==== 00104784  __find_equal<OVR::OS::Telemetry::StorageHandleKey>  size=328
+// ==== 00104784  std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>::__find_equal<OVR::OS::Telemetry::StorageHandleKey>  size=328
 
 /* std::__tree_node_base<void*>*&
    std::__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,
@@ -961,15 +966,16 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
    >::__find_equal<OVR::OS::Telemetry::StorageHandleKey>(std::__tree_end_node<std::__tree_node_base<void*>*>*&,
    OVR::OS::Telemetry::StorageHandleKey const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
+* __thiscall
 std::
 __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
 ::__find_equal<OVR::OS::Telemetry::StorageHandleKey>
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
-           *this,__tree_end_node **param_1,StorageHandleKey *param_2)
+           *this,undefined8 *param_1,int *param_2)
 
 {
-  StorageHandleKey *__s1;
+  void *__s1;
   ulong uVar1;
   size_t sVar2;
   int iVar3;
@@ -989,16 +995,16 @@ __tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OV
              **)p_Var7;
   if (p_Var8 == (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
                  *)0x0) {
-    *param_1 = (__tree_end_node *)p_Var7;
-    return (__tree_node_base **)p_Var7;
+    *param_1 = p_Var7;
+    return p_Var7;
   }
-  iVar3 = *(int *)param_2;
+  iVar3 = *param_2;
   p_Var7 = this + 8;
-  uVar5 = (ulong)((byte)param_2[8] >> 1);
-  __s1 = param_2 + 9;
-  if (((byte)param_2[8] & 1) != 0) {
-    uVar5 = *(ulong *)(param_2 + 0x10);
-    __s1 = *(StorageHandleKey **)(param_2 + 0x18);
+  uVar5 = (ulong)(*(byte *)(param_2 + 2) >> 1);
+  __s1 = (void *)((long)param_2 + 9);
+  if ((*(byte *)(param_2 + 2) & 1) != 0) {
+    uVar5 = *(ulong *)(param_2 + 4);
+    __s1 = *(void **)(param_2 + 6);
   }
   do {
     while (p_Var9 = p_Var8, iVar6 = *(int *)(p_Var9 + 0x20), iVar3 == iVar6) {
@@ -1051,8 +1057,8 @@ LAB_00104880:
           (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
            *)0x0) {
 LAB_00104894:
-        *param_1 = (__tree_end_node *)p_Var9;
-        return (__tree_node_base **)p_Var7;
+        *param_1 = p_Var9;
+        return p_Var7;
       }
     }
     if (iVar6 <= iVar3) {
@@ -1067,118 +1073,107 @@ LAB_0010483c:
           **)p_Var9 ==
         (__tree<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,std::__map_value_compare<OVR::OS::Telemetry::StorageHandleKey,std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>,OVR::OS::Telemetry::StorageHandleIsLessThan,true>,std::allocator<std::__value_type<OVR::OS::Telemetry::StorageHandleKey,std::unique_ptr<OVR::OS::KeyValueStore,std::default_delete<OVR::OS::KeyValueStore>>>>>
          *)0x0) {
-      *param_1 = (__tree_end_node *)p_Var9;
-      return (__tree_node_base **)p_Var9;
+      *param_1 = p_Var9;
+      return p_Var9;
     }
   } while( true );
 }
 
 
-// ==== 001048cc  __tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
+// ==== 001048cc  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
    std::__tree_node_base<void*>*) */
 
-void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-               (__tree_node_base *param_1,__tree_node_base *param_2)
+void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(long *param_1,long *param_2)
 
 {
-  __tree_node_base _Var1;
-  __tree_node_base *p_Var2;
-  __tree_node_base *p_Var3;
-  long *plVar4;
-  long lVar5;
-  __tree_node_base *p_Var6;
+  bool bVar1;
+  long *plVar2;
+  long *plVar3;
+  long lVar4;
+  long *plVar5;
   
-  _Var1 = (__tree_node_base)(param_2 == param_1);
-  param_2[0x18] = _Var1;
+  bVar1 = param_2 == param_1;
+  *(bool *)(param_2 + 3) = bVar1;
   do {
-    if (((bool)_Var1) ||
-       (p_Var3 = *(__tree_node_base **)(param_2 + 0x10), p_Var3[0x18] != (__tree_node_base)0x0)) {
+    if ((bVar1) || (plVar3 = (long *)param_2[2], (char)plVar3[3] != '\0')) {
       return;
     }
-    p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
-    p_Var6 = *(__tree_node_base **)p_Var2;
-    if (p_Var6 == p_Var3) {
-      if ((*(long *)(p_Var2 + 8) == 0) ||
-         (p_Var6 = (__tree_node_base *)(*(long *)(p_Var2 + 8) + 0x18),
-         *p_Var6 != (__tree_node_base)0x0)) {
-        if (*(__tree_node_base **)p_Var3 != param_2) {
-          p_Var6 = *(__tree_node_base **)(p_Var3 + 8);
-          lVar5 = *(long *)p_Var6;
-          *(long *)(p_Var3 + 8) = lVar5;
-          if (lVar5 != 0) {
-            *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-            p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    plVar2 = (long *)plVar3[2];
+    plVar5 = (long *)*plVar2;
+    if (plVar5 == plVar3) {
+      if ((plVar2[1] == 0) || (plVar5 = (long *)(plVar2[1] + 0x18), *(char *)plVar5 != '\0')) {
+        if ((long *)*plVar3 != param_2) {
+          plVar5 = (long *)plVar3[1];
+          lVar4 = *plVar5;
+          plVar3[1] = lVar4;
+          if (lVar4 != 0) {
+            *(long **)(lVar4 + 0x10) = plVar3;
+            plVar2 = (long *)plVar3[2];
           }
-          *(__tree_node_base **)(p_Var6 + 0x10) = p_Var2;
-          (*(undefined8 **)(p_Var3 + 0x10))
-          [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = p_Var6;
-          *(__tree_node_base **)p_Var6 = p_Var3;
-          *(__tree_node_base **)(p_Var3 + 0x10) = p_Var6;
-          p_Var2 = *(__tree_node_base **)(p_Var6 + 0x10);
-          p_Var3 = p_Var6;
+          plVar5[2] = (long)plVar2;
+          ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar5;
+          *plVar5 = (long)plVar3;
+          plVar3[2] = (long)plVar5;
+          plVar2 = (long *)plVar5[2];
+          plVar3 = plVar5;
         }
-        p_Var3[0x18] = (__tree_node_base)0x1;
-        plVar4 = *(long **)p_Var2;
-        p_Var2[0x18] = (__tree_node_base)0x0;
-        lVar5 = plVar4[1];
-        *(long *)p_Var2 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+        *(undefined1 *)(plVar3 + 3) = 1;
+        plVar3 = (long *)*plVar2;
+        *(undefined1 *)(plVar2 + 3) = 0;
+        lVar4 = plVar3[1];
+        *plVar2 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar2;
         }
-        plVar4[2] = *(long *)(p_Var2 + 0x10);
-        (*(undefined8 **)(p_Var2 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-        plVar4[1] = (long)p_Var2;
+        plVar3[2] = plVar2[2];
+        ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+        plVar3[1] = (long)plVar2;
 LAB_00104a5c:
-        *(long **)(p_Var2 + 0x10) = plVar4;
+        plVar2[2] = (long)plVar3;
         return;
       }
     }
-    else if ((p_Var6 == (__tree_node_base *)0x0) ||
-            (p_Var6 = p_Var6 + 0x18, *p_Var6 != (__tree_node_base)0x0)) {
-      if (*(__tree_node_base **)p_Var3 == param_2) {
-        lVar5 = *(long *)(param_2 + 8);
-        *(long *)p_Var3 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-          p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    else if ((plVar5 == (long *)0x0) || (plVar5 = plVar5 + 3, (char)*plVar5 != '\0')) {
+      if ((long *)*plVar3 == param_2) {
+        lVar4 = param_2[1];
+        *plVar3 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar3;
+          plVar2 = (long *)plVar3[2];
         }
-        *(__tree_node_base **)(param_2 + 0x10) = p_Var2;
-        (*(undefined8 **)(p_Var3 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = param_2;
-        *(__tree_node_base **)(param_2 + 8) = p_Var3;
-        *(__tree_node_base **)(p_Var3 + 0x10) = param_2;
-        p_Var2 = *(__tree_node_base **)(param_2 + 0x10);
-        p_Var3 = param_2;
+        param_2[2] = (long)plVar2;
+        ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = param_2;
+        param_2[1] = (long)plVar3;
+        plVar3[2] = (long)param_2;
+        plVar2 = (long *)param_2[2];
+        plVar3 = param_2;
       }
-      p_Var3[0x18] = (__tree_node_base)0x1;
-      plVar4 = *(long **)(p_Var2 + 8);
-      p_Var2[0x18] = (__tree_node_base)0x0;
-      lVar5 = *plVar4;
-      *(long *)(p_Var2 + 8) = lVar5;
-      if (lVar5 != 0) {
-        *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+      *(undefined1 *)(plVar3 + 3) = 1;
+      plVar3 = (long *)plVar2[1];
+      *(undefined1 *)(plVar2 + 3) = 0;
+      lVar4 = *plVar3;
+      plVar2[1] = lVar4;
+      if (lVar4 != 0) {
+        *(long **)(lVar4 + 0x10) = plVar2;
       }
-      plVar4[2] = *(long *)(p_Var2 + 0x10);
-      (*(undefined8 **)(p_Var2 + 0x10))
-      [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-      *plVar4 = (long)p_Var2;
+      plVar3[2] = plVar2[2];
+      ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+      *plVar3 = (long)plVar2;
       goto LAB_00104a5c;
     }
-    _Var1 = (__tree_node_base)(p_Var2 == param_1);
-    p_Var3[0x18] = (__tree_node_base)0x1;
-    p_Var2[0x18] = _Var1;
-    *p_Var6 = (__tree_node_base)0x1;
-    param_2 = p_Var2;
+    bVar1 = plVar2 == param_1;
+    *(undefined1 *)(plVar3 + 3) = 1;
+    *(bool *)(plVar2 + 3) = bVar1;
+    *(char *)plVar5 = '\x01';
+    param_2 = plVar2;
   } while( true );
 }
 
 
-// ==== 00104a64  ~unordered_map  size=4
+// ==== 00104a64  std::unordered_map<OVR::OS::Telemetry::Store,std::string,std::hash<OVR::OS::Telemetry::Store>,std::equal_to<OVR::OS::Telemetry::Store>,std::allocator<std::pair<OVR::OS::Telemetry::Store_const,std::string>>>::~unordered_map  size=4
 
 /* std::unordered_map<OVR::OS::Telemetry::Store, std::string, std::hash<OVR::OS::Telemetry::Store>,
    std::equal_to<OVR::OS::Telemetry::Store>, std::allocator<std::pair<OVR::OS::Telemetry::Store
@@ -1187,8 +1182,7 @@ LAB_00104a5c:
 void __thiscall
 std::
 unordered_map<OVR::OS::Telemetry::Store,std::string,std::hash<OVR::OS::Telemetry::Store>,std::equal_to<OVR::OS::Telemetry::Store>,std::allocator<std::pair<OVR::OS::Telemetry::Store_const,std::string>>>
-::~unordered_map(unordered_map<OVR::OS::Telemetry::Store,std::string,std::hash<OVR::OS::Telemetry::Store>,std::equal_to<OVR::OS::Telemetry::Store>,std::allocator<std::pair<OVR::OS::Telemetry::Store_const,std::string>>>
-                 *this)
+::~unordered_map(void)
 
 {
   (*(code *)PTR____hash_table_00106b38)();
@@ -1196,14 +1190,14 @@ unordered_map<OVR::OS::Telemetry::Store,std::string,std::hash<OVR::OS::Telemetry
 }
 
 
-// ==== 00104a68  getStorageHandle  size=584
+// ==== 00104a68  OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle  size=584
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle(OVR::OS::Telemetry::Store,
    std::string const&) */
 
 void OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle
-               (undefined8 *param_1,undefined8 param_2,undefined4 param_3,string *param_4)
+               (undefined8 *param_1,undefined8 param_2,uint param_3,string *param_4)
 
 {
   size_t __n;
@@ -1212,16 +1206,17 @@ void OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle
   long lVar2;
   int iVar3;
   undefined8 uVar4;
-  long lVar5;
+  long *plVar5;
   KeyValueStore *pKVar6;
   char *__s2;
   undefined8 uVar7;
   ulong uVar8;
-  char *pcVar9;
+  long lVar9;
+  char *pcVar10;
   string local_e8 [8];
   size_t local_e0;
   char *local_d8;
-  undefined4 local_cc;
+  uint local_cc;
   string local_c8 [16];
   uint local_b8;
   undefined4 uStack_b4;
@@ -1229,25 +1224,25 @@ void OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
-  pcVar9 = DAT_00107bf0;
+  pcVar10 = DAT_00107bf0;
   if ((DAT_00107be0 & 1) == 0) {
-    pcVar9 = &DAT_00107be1;
+    pcVar10 = &DAT_00107be1;
   }
   local_cc = param_3;
-  mkdir(pcVar9,0x1e8);
-  pcVar9 = DAT_00107bf0;
+  mkdir(pcVar10,0x1e8);
+  pcVar10 = DAT_00107bf0;
   if ((DAT_00107be0 & 1) == 0) {
-    pcVar9 = &DAT_00107be1;
+    pcVar10 = &DAT_00107be1;
   }
-  iVar3 = stat(pcVar9,(stat *)local_c8);
+  iVar3 = stat(pcVar10,(stat *)local_c8);
   if (iVar3 == 0) {
     if ((local_b8 & 0xf000) == 0x4000) {
-      lVar5 = std::
-              __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-              ::find<OVR::OS::Telemetry::Store>
-                        ((__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-                          *)&DAT_00107bf8,(Store *)&local_cc);
-      std::string::string(local_e8,(string *)(lVar5 + 0x18));
+      plVar5 = std::
+               __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
+               ::find<OVR::OS::Telemetry::Store>
+                         ((__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
+                           *)&DAT_00107bf8,&local_cc);
+      std::string::string(local_e8,(string *)(plVar5 + 3));
       uVar8 = (ulong)((byte)local_e8[0] >> 1);
       __n = uVar8;
       if (((byte)local_e8[0] & 1) != 0) {
@@ -1258,8 +1253,8 @@ void OVR::OS::Telemetry::VROSKeyValueStorageStrategy::getStorageHandle
         sVar1 = ram0x00107bc8;
       }
       if (__n == sVar1) {
-        pcVar9 = (char *)((ulong)local_e8 | 1);
-        __s1 = pcVar9;
+        pcVar10 = (char *)((ulong)local_e8 | 1);
+        __s1 = pcVar10;
         if (((byte)local_e8[0] & 1) != 0) {
           __s1 = local_d8;
         }
@@ -1278,9 +1273,9 @@ LAB_00104c28:
         else {
           uVar4 = 2;
           do {
-            if (*pcVar9 != *__s2) goto LAB_00104c20;
+            if (*pcVar10 != *__s2) goto LAB_00104c20;
             uVar8 = uVar8 - 1;
-            pcVar9 = pcVar9 + 1;
+            pcVar10 = pcVar10 + 1;
             __s2 = __s2 + 1;
           } while (uVar8 != 0);
         }
@@ -1297,9 +1292,9 @@ LAB_00104c20:
       }
       uVar8 = (**(code **)(*(long *)pKVar6 + 0x30))(pKVar6);
       if ((uVar8 & 1) == 0) {
-        lVar5 = *(long *)pKVar6;
+        lVar9 = *(long *)pKVar6;
         *param_1 = 0;
-        (**(code **)(lVar5 + 8))(pKVar6);
+        (**(code **)(lVar9 + 8))(pKVar6);
       }
       else {
         *param_1 = pKVar6;
@@ -1312,17 +1307,17 @@ LAB_00104c20:
     uVar4 = __gnu_basename(
                           "vendor/oculus/services/telemetry/kvstoremanager/src/VROSKeyValueStorageStrategy.cpp"
                           );
-    pcVar9 = "file: %s, line: %d : path wasn\'t a dir\n";
+    pcVar10 = "file: %s, line: %d : path wasn\'t a dir\n";
     uVar7 = 0x23;
   }
   else {
     uVar4 = __gnu_basename(
                           "vendor/oculus/services/telemetry/kvstoremanager/src/VROSKeyValueStorageStrategy.cpp"
                           );
-    pcVar9 = "file: %s, line: %d : couldn\'t stat dir path\n";
+    pcVar10 = "file: %s, line: %d : couldn\'t stat dir path\n";
     uVar7 = 0x1f;
   }
-  __android_log_print(3,"Telemetry",pcVar9,uVar4,uVar7);
+  __android_log_print(3,"Telemetry",pcVar10,uVar4,uVar7);
   *param_1 = 0;
 LAB_00104bec:
   if (*(long *)(lVar2 + 0x28) != local_48) {
@@ -1333,18 +1328,18 @@ LAB_00104bec:
 }
 
 
-// ==== 00104cb0  ~IStorageStrategy  size=4
+// ==== 00104cb0  OVR::OS::Telemetry::IStorageStrategy::~IStorageStrategy  size=4
 
 /* OVR::OS::Telemetry::IStorageStrategy::~IStorageStrategy() */
 
-void __thiscall OVR::OS::Telemetry::IStorageStrategy::~IStorageStrategy(IStorageStrategy *this)
+void __thiscall OVR::OS::Telemetry::IStorageStrategy::~IStorageStrategy(void)
 
 {
   return;
 }
 
 
-// ==== 00104cb4  ~VROSKeyValueStorageStrategy  size=4
+// ==== 00104cb4  OVR::OS::Telemetry::VROSKeyValueStorageStrategy::~VROSKeyValueStorageStrategy  size=4
 
 /* OVR::OS::Telemetry::VROSKeyValueStorageStrategy::~VROSKeyValueStorageStrategy() */
 
@@ -1358,7 +1353,7 @@ OVR::OS::Telemetry::VROSKeyValueStorageStrategy::~VROSKeyValueStorageStrategy
 }
 
 
-// ==== 00104cb8  ~__hash_table  size=60
+// ==== 00104cb8  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::~__hash_table  size=60
 
 /* std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store, std::string >,
    std::__unordered_map_hasher<OVR::OS::Telemetry::Store,
@@ -1379,7 +1374,7 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
 {
   void *pvVar1;
   
-  __deallocate_node(this,*(__hash_node_base **)(this + 0x10));
+  __deallocate_node(this,*(undefined8 **)(this + 0x10));
   pvVar1 = *(void **)this;
   *(undefined8 *)this = 0;
   if (pvVar1 != (void *)0x0) {
@@ -1390,7 +1385,7 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
 }
 
 
-// ==== 00104cf4  __deallocate_node  size=68
+// ==== 00104cf4  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::__deallocate_node  size=68
 
 /* std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store, std::string >,
    std::__unordered_map_hasher<OVR::OS::Telemetry::Store,
@@ -1406,27 +1401,26 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
 void __thiscall
 std::
 __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-::__deallocate_node(__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-                    *this,__hash_node_base *param_1)
+::__deallocate_node(undefined8 param_1_00,undefined8 *param_2)
 
 {
-  __hash_node_base *p_Var1;
+  undefined8 *puVar1;
   
-  if (param_1 != (__hash_node_base *)0x0) {
+  if (param_2 != (undefined8 *)0x0) {
     do {
-      p_Var1 = *(__hash_node_base **)param_1;
-      if (((byte)param_1[0x18] & 1) != 0) {
-        operator_delete(*(void **)(param_1 + 0x28));
+      puVar1 = (undefined8 *)*param_2;
+      if ((*(byte *)(param_2 + 3) & 1) != 0) {
+        operator_delete((void *)param_2[5]);
       }
-      operator_delete(param_1);
-      param_1 = p_Var1;
-    } while (p_Var1 != (__hash_node_base *)0x0);
+      operator_delete(param_2);
+      param_2 = puVar1;
+    } while (puVar1 != (undefined8 *)0x0);
   }
   return;
 }
 
 
-// ==== 00104d38  __emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry::Store_const,std::string>const&>  size=584
+// ==== 00104d38  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::__emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry::Store_const,std::string>const&>  size=584
 
 /* std::pair<std::__hash_iterator<std::__hash_node<std::__hash_value_type<OVR::OS::Telemetry::Store,
    std::string >, void*>*>, bool>
@@ -1448,7 +1442,7 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
 ::
 __emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry::Store_const,std::string>const&>
           (__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-           *this,Store *param_1,pair *param_2)
+           *this,uint *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
@@ -1468,7 +1462,7 @@ __emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry
   lVar3 = tpidr_el0;
   lVar6 = *(long *)(lVar3 + 0x28);
   uVar10 = *(ulong *)(this + 8);
-  uVar1 = *(uint *)param_1;
+  uVar1 = *param_1;
   uVar11 = (ulong)uVar1;
   if (uVar10 != 0) {
     uVar5 = CONCAT17(POPCOUNT((char)(uVar10 >> 0x38)),
@@ -1522,8 +1516,8 @@ __emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry
   }
 LAB_00104e10:
   plVar4 = (long *)operator_new(0x30);
-  *(undefined4 *)(plVar4 + 2) = *(undefined4 *)param_2;
-  std::string::string((string *)(plVar4 + 3),(string *)(param_2 + 8));
+  *(undefined4 *)(plVar4 + 2) = *param_2;
+  std::string::string((string *)(plVar4 + 3),(string *)(param_2 + 2));
   *plVar4 = 0;
   plVar4[1] = uVar11;
   if ((uVar10 == 0) ||
@@ -1585,7 +1579,7 @@ LAB_00104f50:
 }
 
 
-// ==== 00104f80  rehash  size=228
+// ==== 00104f80  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::rehash  size=228
 
 /* std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store, std::string >,
    std::__unordered_map_hasher<OVR::OS::Telemetry::Store,
@@ -1648,7 +1642,7 @@ LAB_00105044:
 }
 
 
-// ==== 00105064  __rehash  size=368
+// ==== 00105064  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::__rehash  size=368
 
 /* std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store, std::string >,
    std::__unordered_map_hasher<OVR::OS::Telemetry::Store,
@@ -1774,7 +1768,7 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
 }
 
 
-// ==== 001051d4  find<OVR::OS::Telemetry::Store>  size=180
+// ==== 001051d4  std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>::find<OVR::OS::Telemetry::Store>  size=180
 
 /* std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<OVR::OS::Telemetry::Store,
    std::string >, void*>*> std::__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,
@@ -1792,7 +1786,7 @@ std::
 __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
 ::find<OVR::OS::Telemetry::Store>
           (__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-           *this,Store *param_1)
+           *this,uint *param_1)
 
 {
   uint uVar1;
@@ -1808,7 +1802,7 @@ __hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::
   
   uVar3 = *(ulong *)(this + 8);
   if (uVar3 != 0) {
-    uVar1 = *(uint *)param_1;
+    uVar1 = *param_1;
     uVar4 = (ulong)uVar1;
     uVar9 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
                      CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
@@ -1892,7 +1886,7 @@ void _GLOBAL__sub_I_VROSKeyValueStorageStrategy_cpp(void)
   ulong local_110;
   size_t sStack_108;
   void *local_100;
-  undefined4 local_f8 [2];
+  uint local_f8 [2];
   ulong local_f0;
   size_t sStack_e8;
   void *local_e0;
@@ -2021,8 +2015,8 @@ LAB_00105464:
         ::
         __emplace_unique_key_args<OVR::OS::Telemetry::Store,std::pair<OVR::OS::Telemetry::Store_const,std::string>const&>
                   ((__hash_table<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::__unordered_map_hasher<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::hash<OVR::OS::Telemetry::Store>,true>,std::__unordered_map_equal<OVR::OS::Telemetry::Store,std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>,std::equal_to<OVR::OS::Telemetry::Store>,true>,std::allocator<std::__hash_value_type<OVR::OS::Telemetry::Store,std::string>>>
-                    *)&DAT_00107bf8,(Store *)((long)local_f8 + lVar8),
-                   (pair *)((long)local_f8 + lVar8));
+                    *)&DAT_00107bf8,(uint *)((long)local_f8 + lVar8),
+                   (uint *)((long)local_f8 + lVar8));
         lVar8 = lVar8 + 0x20;
       } while (lVar8 != 0xa0);
       lVar8 = 0;
@@ -2065,4 +2059,5 @@ void FUN_001055d0(void)
   (*(code *)PTR_00106ac0)();
   return;
 }
+
 

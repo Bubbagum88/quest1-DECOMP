@@ -5,7 +5,7 @@
 void _start(void)
 
 {
-  _start_main();
+  _start_main(&stack0x00000000);
   return;
 }
 
@@ -15,20 +15,21 @@ void _start(void)
 void _start_main(undefined8 param_1)
 
 {
-  V2_0 VVar1;
-  long lVar2;
-  int iVar3;
+  ulong uVar1;
+  string sVar2;
+  long lVar3;
+  bool bVar4;
+  int iVar5;
   Thermal *this;
-  ulong uVar4;
-  undefined4 *puVar5;
-  ostream *poVar6;
-  undefined4 *puVar7;
+  undefined4 *puVar6;
+  ostream *poVar7;
   char *pcVar8;
   ulong uVar9;
   undefined4 uVar10;
-  long lVar11;
-  uint uVar12;
+  uint *puVar11;
+  long lVar12;
   uint uVar13;
+  uint uVar14;
   uint auStack_c8 [2];
   ulong uStack_c0;
   void *pvStack_b8;
@@ -47,178 +48,178 @@ void _start_main(undefined8 param_1)
   local_20 = &__FINI_ARRAY__;
   this = (Thermal *)__libc_init(param_1,0,PTR_main_001165f8,&local_30);
   pcStack_88 = android::hardware::thermal::V2_0::implementation::Thermal::pollThrottlingStatus;
-  lVar2 = tpidr_el0;
-  lStack_98 = *(long *)(lVar2 + 0x28);
+  lVar3 = tpidr_el0;
+  lStack_98 = *(long *)(lVar3 + 0x28);
   lStack_a8 = 0;
   uStack_a0 = 0x100000000;
   puStack_90 = &stack0xfffffffffffffff0;
   if (this[0x60] == (Thermal)0x0) {
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (4 < iVar3) goto LAB_00109214;
-    puVar7 = (undefined4 *)__errno();
-    uVar10 = *puVar7;
+    iVar5 = android::base::GetMinimumLogSeverity();
+    if (4 < iVar5) goto LAB_00109214;
+    puVar6 = (undefined4 *)__errno();
+    uVar10 = *puVar6;
     android::base::LogMessage::LogMessage
               ((LogMessage *)auStack_c8,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x72,0,4
                ,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
-    poVar6 = (ostream *)android::base::LogMessage::stream();
+    poVar7 = (ostream *)android::base::LogMessage::stream();
     pcVar8 = "ThermalHAL not initialized properly.";
-    uVar4 = 0x24;
+    lVar12 = 0x24;
   }
   else {
     auStack_c8[0] = 0xffffffff;
-    uVar4 = android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemperatures
-                      ((ThermalHelper *)(this + 0x10),false,(TemperatureType *)auStack_c8,
-                       (hidl_vec *)&lStack_a8);
-    if ((uVar4 & 1) != 0) {
+    bVar4 = android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemperatures
+                      ((ThermalHelper *)(this + 0x10),0,(int *)auStack_c8,
+                       (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&lStack_a8);
+    if (bVar4) {
       if ((int)uStack_a0 == 0) {
-        uVar13 = 0;
+        uVar14 = 0;
       }
       else {
-        lVar11 = (uStack_a0 & 0xffffffff) << 5;
-        puVar7 = (undefined4 *)(lStack_a8 + 0x1c);
-        uVar12 = 0;
+        lVar12 = (uStack_a0 & 0xffffffff) << 5;
+        puVar11 = (uint *)(lStack_a8 + 0x1c);
+        uVar13 = 0;
         do {
-          android::hardware::thermal::V2_0::toString((V2_0 *)auStack_c8,*puVar7);
+          android::hardware::thermal::V2_0::toString((string *)auStack_c8,*puVar11);
           uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-          uVar4 = uVar9;
+          uVar1 = uVar9;
           if ((auStack_c8[0] & 1) != 0) {
-            uVar4 = uStack_c0;
+            uVar1 = uStack_c0;
           }
-          if (uVar4 == 4) {
-            iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105b1d);
-            if (iVar3 != 0) {
+          if (uVar1 == 4) {
+            iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105b1d);
+            if (iVar5 != 0) {
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
               goto LAB_00108ef0;
             }
-            uVar13 = 0;
+            uVar14 = 0;
           }
           else {
 LAB_00108ef0:
-            uVar4 = uVar9;
+            uVar1 = uVar9;
             if (((byte)auStack_c8[0]._0_1_ & 1) != 0) {
-              uVar4 = uStack_c0;
+              uVar1 = uStack_c0;
             }
-            VVar1 = auStack_c8[0]._0_1_;
-            if (uVar4 == 5) {
-              iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105c1d);
-              if (iVar3 == 0) {
-                uVar13 = 1;
+            sVar2 = auStack_c8[0]._0_1_;
+            if (uVar1 == 5) {
+              iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105c1d);
+              if (iVar5 == 0) {
+                uVar14 = 1;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-              VVar1 = auStack_c8[0]._0_1_;
+              sVar2 = auStack_c8[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = uStack_c0;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = uStack_c0;
             }
-            if (uVar4 == 8) {
-              iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x1056a8);
-              if (iVar3 == 0) {
-                uVar13 = 2;
+            if (uVar1 == 8) {
+              iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x1056a8);
+              if (iVar5 == 0) {
+                uVar14 = 2;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-              VVar1 = auStack_c8[0]._0_1_;
+              sVar2 = auStack_c8[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = uStack_c0;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = uStack_c0;
             }
-            if (uVar4 == 6) {
-              iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105f44);
-              if (iVar3 == 0) {
-                uVar13 = 3;
+            if (uVar1 == 6) {
+              iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105f44);
+              if (iVar5 == 0) {
+                uVar14 = 3;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-              VVar1 = auStack_c8[0]._0_1_;
+              sVar2 = auStack_c8[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = uStack_c0;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = uStack_c0;
             }
-            if (uVar4 == 8) {
-              iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105b22);
-              if (iVar3 == 0) {
-                uVar13 = 4;
+            if (uVar1 == 8) {
+              iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105b22);
+              if (iVar5 == 0) {
+                uVar14 = 4;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-              VVar1 = auStack_c8[0]._0_1_;
+              sVar2 = auStack_c8[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = uStack_c0;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = uStack_c0;
             }
-            if (uVar4 == 9) {
-              iVar3 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105e5d);
-              if (iVar3 == 0) {
-                uVar13 = 5;
+            if (uVar1 == 9) {
+              iVar5 = std::string::compare((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x105e5d);
+              if (iVar5 == 0) {
+                uVar14 = 5;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)auStack_c8[0]._0_1_ >> 1);
-              VVar1 = auStack_c8[0]._0_1_;
+              sVar2 = auStack_c8[0]._0_1_;
             }
-            if (((byte)VVar1 & 1) != 0) {
+            if (((byte)sVar2 & 1) != 0) {
               uVar9 = uStack_c0;
             }
             if (((uVar9 != 8) ||
-                (iVar3 = std::string::compare
+                (iVar5 = std::string::compare
                                    ((ulong)auStack_c8,0,(char *)0xffffffffffffffff,0x1058dc),
-                iVar3 != 0)) && (iVar3 = android::base::GetMinimumLogSeverity(), iVar3 < 5)) {
-              puVar5 = (undefined4 *)__errno();
-              uVar10 = *puVar5;
+                iVar5 != 0)) && (iVar5 = android::base::GetMinimumLogSeverity(), iVar5 < 5)) {
+              puVar6 = (undefined4 *)__errno();
+              uVar10 = *puVar6;
               android::base::LogMessage::LogMessage
                         (aLStack_b0,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x4a,0,4,
                          "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-              poVar6 = (ostream *)android::base::LogMessage::stream();
-              std::__put_character_sequence<char,std::char_traits<char>>
-                        (poVar6,"Invalid throttling status received",0x22);
+              poVar7 = (ostream *)android::base::LogMessage::stream();
+              std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105972,0x22);
               android::base::LogMessage::~LogMessage(aLStack_b0);
-              *puVar5 = uVar10;
+              *puVar6 = uVar10;
             }
-            uVar13 = 6;
+            uVar14 = 6;
           }
 LAB_00109094:
           if ((auStack_c8[0] & 1) != 0) {
             operator_delete(pvStack_b8);
           }
-          if (uVar13 <= uVar12) {
-            uVar13 = uVar12;
+          if (uVar14 <= uVar13) {
+            uVar14 = uVar13;
           }
-          lVar11 = lVar11 + -0x20;
-          puVar7 = puVar7 + 8;
-          uVar12 = uVar13;
-        } while (lVar11 != 0);
+          lVar12 = lVar12 + -0x20;
+          puVar11 = puVar11 + 8;
+          uVar13 = uVar14;
+        } while (lVar12 != 0);
       }
-      if (uVar13 != *(uint *)(this + 0x1c0)) {
-        *(uint *)(this + 0x1c0) = uVar13;
-        android::hardware::hidl_vec::operator_cast_to_vector((hidl_vec *)&lStack_a8);
+      if (uVar14 != *(uint *)(this + 0x1c0)) {
+        *(uint *)(this + 0x1c0) = uVar14;
+        android::hardware::hidl_vec::operator_cast_to_vector
+                  ((long *)auStack_c8,(hidl_vec *)&lStack_a8);
         android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback
-                  (this,(vector *)auStack_c8);
-        FUN_0010e00c(auStack_c8);
+                  (this,(long *)auStack_c8);
+        FUN_0010e00c((undefined8 *)auStack_c8);
       }
       goto LAB_00109214;
     }
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (4 < iVar3) goto LAB_00109214;
-    puVar7 = (undefined4 *)__errno();
-    uVar10 = *puVar7;
+    iVar5 = android::base::GetMinimumLogSeverity();
+    if (4 < iVar5) goto LAB_00109214;
+    puVar6 = (undefined4 *)__errno();
+    uVar10 = *puVar6;
     android::base::LogMessage::LogMessage
               ((LogMessage *)auStack_c8,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x79,0,4
                ,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
-    poVar6 = (ostream *)android::base::LogMessage::stream();
+    poVar7 = (ostream *)android::base::LogMessage::stream();
     pcVar8 = "Failed to poll throttling status: Unable to get current temperatures";
-    uVar4 = 0x44;
+    lVar12 = 0x44;
   }
-  std::__put_character_sequence<char,std::char_traits<char>>(poVar6,pcVar8,uVar4);
+  std::__put_character_sequence<char,std::char_traits<char>>(poVar7,(long)pcVar8,lVar12);
   android::base::LogMessage::~LogMessage((LogMessage *)auStack_c8);
-  *puVar7 = uVar10;
+  *puVar6 = uVar10;
 LAB_00109214:
   android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
             ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&lStack_a8);
-  if (*(long *)(lVar2 + 0x28) != lStack_98) {
+  if (*(long *)(lVar3 + 0x28) != lStack_98) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -226,7 +227,7 @@ LAB_00109214:
 }
 
 
-// ==== 00108dfc  pollThrottlingStatus  size=1108
+// ==== 00108dfc  android::hardware::thermal::V2_0::implementation::Thermal::pollThrottlingStatus  size=1108
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::pollThrottlingStatus() */
 
@@ -234,19 +235,20 @@ void __thiscall
 android::hardware::thermal::V2_0::implementation::Thermal::pollThrottlingStatus(Thermal *this)
 
 {
-  V2_0 VVar1;
-  long lVar2;
-  int iVar3;
-  ulong uVar4;
-  undefined4 *puVar5;
-  ostream *poVar6;
-  undefined4 *puVar7;
+  ulong uVar1;
+  string sVar2;
+  long lVar3;
+  bool bVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  ostream *poVar7;
   char *pcVar8;
   ulong uVar9;
   undefined4 uVar10;
-  long lVar11;
-  uint uVar12;
+  uint *puVar11;
+  long lVar12;
   uint uVar13;
+  uint uVar14;
   uint local_98 [2];
   ulong local_90;
   void *local_88;
@@ -255,175 +257,174 @@ android::hardware::thermal::V2_0::implementation::Thermal::pollThrottlingStatus(
   ulong local_70;
   long local_68;
   
-  lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
+  lVar3 = tpidr_el0;
+  local_68 = *(long *)(lVar3 + 0x28);
   local_78 = 0;
   local_70 = 0x100000000;
   if (this[0x60] == (Thermal)0x0) {
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (4 < iVar3) goto LAB_00109214;
-    puVar7 = (undefined4 *)__errno();
-    uVar10 = *puVar7;
+    iVar5 = android::base::GetMinimumLogSeverity();
+    if (4 < iVar5) goto LAB_00109214;
+    puVar6 = (undefined4 *)__errno();
+    uVar10 = *puVar6;
     android::base::LogMessage::LogMessage
               ((LogMessage *)local_98,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x72,0,4,
                "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-    poVar6 = (ostream *)android::base::LogMessage::stream();
+    poVar7 = (ostream *)android::base::LogMessage::stream();
     pcVar8 = "ThermalHAL not initialized properly.";
-    uVar4 = 0x24;
+    lVar12 = 0x24;
   }
   else {
     local_98[0] = 0xffffffff;
-    uVar4 = ThermalHelper::fillCurrentTemperatures
-                      ((ThermalHelper *)(this + 0x10),false,(TemperatureType *)local_98,
-                       (hidl_vec *)&local_78);
-    if ((uVar4 & 1) != 0) {
+    bVar4 = ThermalHelper::fillCurrentTemperatures
+                      ((ThermalHelper *)(this + 0x10),0,(int *)local_98,
+                       (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_78);
+    if (bVar4) {
       if ((int)local_70 == 0) {
-        uVar13 = 0;
+        uVar14 = 0;
       }
       else {
-        lVar11 = (local_70 & 0xffffffff) << 5;
-        puVar7 = (undefined4 *)(local_78 + 0x1c);
-        uVar12 = 0;
+        lVar12 = (local_70 & 0xffffffff) << 5;
+        puVar11 = (uint *)(local_78 + 0x1c);
+        uVar13 = 0;
         do {
-          toString((V2_0 *)local_98,*puVar7);
+          toString((string *)local_98,*puVar11);
           uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-          uVar4 = uVar9;
+          uVar1 = uVar9;
           if ((local_98[0] & 1) != 0) {
-            uVar4 = local_90;
+            uVar1 = local_90;
           }
-          if (uVar4 == 4) {
-            iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105b1d);
-            if (iVar3 != 0) {
+          if (uVar1 == 4) {
+            iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105b1d);
+            if (iVar5 != 0) {
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
               goto LAB_00108ef0;
             }
-            uVar13 = 0;
+            uVar14 = 0;
           }
           else {
 LAB_00108ef0:
-            uVar4 = uVar9;
+            uVar1 = uVar9;
             if (((byte)local_98[0]._0_1_ & 1) != 0) {
-              uVar4 = local_90;
+              uVar1 = local_90;
             }
-            VVar1 = local_98[0]._0_1_;
-            if (uVar4 == 5) {
-              iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105c1d);
-              if (iVar3 == 0) {
-                uVar13 = 1;
+            sVar2 = local_98[0]._0_1_;
+            if (uVar1 == 5) {
+              iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105c1d);
+              if (iVar5 == 0) {
+                uVar14 = 1;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-              VVar1 = local_98[0]._0_1_;
+              sVar2 = local_98[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = local_90;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = local_90;
             }
-            if (uVar4 == 8) {
-              iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x1056a8);
-              if (iVar3 == 0) {
-                uVar13 = 2;
+            if (uVar1 == 8) {
+              iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x1056a8);
+              if (iVar5 == 0) {
+                uVar14 = 2;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-              VVar1 = local_98[0]._0_1_;
+              sVar2 = local_98[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = local_90;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = local_90;
             }
-            if (uVar4 == 6) {
-              iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105f44);
-              if (iVar3 == 0) {
-                uVar13 = 3;
+            if (uVar1 == 6) {
+              iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105f44);
+              if (iVar5 == 0) {
+                uVar14 = 3;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-              VVar1 = local_98[0]._0_1_;
+              sVar2 = local_98[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = local_90;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = local_90;
             }
-            if (uVar4 == 8) {
-              iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105b22);
-              if (iVar3 == 0) {
-                uVar13 = 4;
+            if (uVar1 == 8) {
+              iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105b22);
+              if (iVar5 == 0) {
+                uVar14 = 4;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-              VVar1 = local_98[0]._0_1_;
+              sVar2 = local_98[0]._0_1_;
             }
-            uVar4 = uVar9;
-            if (((byte)VVar1 & 1) != 0) {
-              uVar4 = local_90;
+            uVar1 = uVar9;
+            if (((byte)sVar2 & 1) != 0) {
+              uVar1 = local_90;
             }
-            if (uVar4 == 9) {
-              iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105e5d);
-              if (iVar3 == 0) {
-                uVar13 = 5;
+            if (uVar1 == 9) {
+              iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x105e5d);
+              if (iVar5 == 0) {
+                uVar14 = 5;
                 goto LAB_00109094;
               }
               uVar9 = (ulong)((byte)local_98[0]._0_1_ >> 1);
-              VVar1 = local_98[0]._0_1_;
+              sVar2 = local_98[0]._0_1_;
             }
-            if (((byte)VVar1 & 1) != 0) {
+            if (((byte)sVar2 & 1) != 0) {
               uVar9 = local_90;
             }
             if (((uVar9 != 8) ||
-                (iVar3 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x1058dc)
-                , iVar3 != 0)) && (iVar3 = android::base::GetMinimumLogSeverity(), iVar3 < 5)) {
-              puVar5 = (undefined4 *)__errno();
-              uVar10 = *puVar5;
+                (iVar5 = std::string::compare((ulong)local_98,0,(char *)0xffffffffffffffff,0x1058dc)
+                , iVar5 != 0)) && (iVar5 = android::base::GetMinimumLogSeverity(), iVar5 < 5)) {
+              puVar6 = (undefined4 *)__errno();
+              uVar10 = *puVar6;
               android::base::LogMessage::LogMessage
                         (aLStack_80,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x4a,0,4,
                          "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-              poVar6 = (ostream *)android::base::LogMessage::stream();
-              std::__put_character_sequence<char,std::char_traits<char>>
-                        (poVar6,"Invalid throttling status received",0x22);
+              poVar7 = (ostream *)android::base::LogMessage::stream();
+              std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105972,0x22);
               android::base::LogMessage::~LogMessage(aLStack_80);
-              *puVar5 = uVar10;
+              *puVar6 = uVar10;
             }
-            uVar13 = 6;
+            uVar14 = 6;
           }
 LAB_00109094:
           if ((local_98[0] & 1) != 0) {
             operator_delete(local_88);
           }
-          if (uVar13 <= uVar12) {
-            uVar13 = uVar12;
+          if (uVar14 <= uVar13) {
+            uVar14 = uVar13;
           }
-          lVar11 = lVar11 + -0x20;
-          puVar7 = puVar7 + 8;
-          uVar12 = uVar13;
-        } while (lVar11 != 0);
+          lVar12 = lVar12 + -0x20;
+          puVar11 = puVar11 + 8;
+          uVar13 = uVar14;
+        } while (lVar12 != 0);
       }
-      if (uVar13 != *(uint *)(this + 0x1c0)) {
-        *(uint *)(this + 0x1c0) = uVar13;
-        hidl_vec::operator_cast_to_vector((hidl_vec *)&local_78);
-        sendThermalChangedCallback(this,(vector *)local_98);
-        FUN_0010e00c(local_98);
+      if (uVar14 != *(uint *)(this + 0x1c0)) {
+        *(uint *)(this + 0x1c0) = uVar14;
+        hidl_vec::operator_cast_to_vector((long *)local_98,(hidl_vec *)&local_78);
+        sendThermalChangedCallback(this,(long *)local_98);
+        FUN_0010e00c((undefined8 *)local_98);
       }
       goto LAB_00109214;
     }
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (4 < iVar3) goto LAB_00109214;
-    puVar7 = (undefined4 *)__errno();
-    uVar10 = *puVar7;
+    iVar5 = android::base::GetMinimumLogSeverity();
+    if (4 < iVar5) goto LAB_00109214;
+    puVar6 = (undefined4 *)__errno();
+    uVar10 = *puVar6;
     android::base::LogMessage::LogMessage
               ((LogMessage *)local_98,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x79,0,4,
                "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-    poVar6 = (ostream *)android::base::LogMessage::stream();
+    poVar7 = (ostream *)android::base::LogMessage::stream();
     pcVar8 = "Failed to poll throttling status: Unable to get current temperatures";
-    uVar4 = 0x44;
+    lVar12 = 0x44;
   }
-  std::__put_character_sequence<char,std::char_traits<char>>(poVar6,pcVar8,uVar4);
+  std::__put_character_sequence<char,std::char_traits<char>>(poVar7,(long)pcVar8,lVar12);
   android::base::LogMessage::~LogMessage((LogMessage *)local_98);
-  *puVar7 = uVar10;
+  *puVar6 = uVar10;
 LAB_00109214:
   hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
             ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_78);
-  if (*(long *)(lVar2 + 0x28) != local_68) {
+  if (*(long *)(lVar3 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -431,11 +432,11 @@ LAB_00109214:
 }
 
 
-// ==== 00109250  start  size=248
+// ==== 00109250  OVR::OS::PeriodicTask::start  size=248
 
 /* OVR::OS::PeriodicTask::start(bool) */
 
-void __thiscall OVR::OS::PeriodicTask::start(PeriodicTask *this,bool param_1)
+void __thiscall OVR::OS::PeriodicTask::start(PeriodicTask *this,byte param_1)
 
 {
   long lVar1;
@@ -458,7 +459,7 @@ LAB_00109308:
     __stack_chk_fail();
   }
   this[0x58] = (PeriodicTask)0x1;
-  this[0x59] = (PeriodicTask)param_1;
+  this[0x59] = (PeriodicTask)(param_1 & 1);
   this_00 = (__thread_struct *)operator_new(8);
   std::__thread_struct::__thread_struct(this_00);
   __arg = (undefined8 *)operator_new(0x20);
@@ -483,7 +484,7 @@ LAB_00109308:
 }
 
 
-// ==== 00109348  Thermal  size=288
+// ==== 00109348  android::hardware::thermal::V2_0::implementation::Thermal::Thermal  size=288
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::Thermal() */
 
@@ -491,8 +492,8 @@ void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::Therm
 
 {
   long lVar1;
-  PeriodicTask *pPVar2;
-  code *pcVar3;
+  PeriodicTask *this_00;
+  code *pcVar2;
   string local_88 [16];
   void *local_78;
   undefined **local_70;
@@ -517,28 +518,29 @@ void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::Therm
   *(undefined8 *)(this + 0x180) = 0;
   *(undefined8 *)(this + 0x198) = 0;
   *(undefined8 *)(this + 400) = 0;
-  pPVar2 = (PeriodicTask *)operator_new(0xc0);
+  this_00 = (PeriodicTask *)operator_new(0xc0);
   std::string::string<decltype(nullptr)>(local_88,"Thermal");
   local_70 = &PTR____base_00116290;
   uStack_60 = 0;
   local_68 = pollThrottlingStatus;
   local_58 = this;
   local_50 = &local_70;
-  OVR::OS::PeriodicTask::PeriodicTask<long_long,std::ratio<1l,1l>>(pPVar2,2,local_88,&local_70);
-  *(PeriodicTask **)(this + 0x1c8) = pPVar2;
+  OVR::OS::PeriodicTask::PeriodicTask<long_long,std::ratio<1l,1l>>
+            (this_00,2,(undefined8 *)local_88,(long)&local_70);
+  *(PeriodicTask **)(this + 0x1c8) = this_00;
   if (&local_70 == local_50) {
-    pcVar3 = (code *)(*local_50)[4];
+    pcVar2 = (code *)(*local_50)[4];
   }
   else {
     if (local_50 == (undefined ***)0x0) goto LAB_00109424;
-    pcVar3 = (code *)(*local_50)[5];
+    pcVar2 = (code *)(*local_50)[5];
   }
-  (*pcVar3)();
+  (*pcVar2)();
 LAB_00109424:
   if (((byte)local_88[0] & 1) != 0) {
     operator_delete(local_78);
   }
-  OVR::OS::PeriodicTask::start(*(PeriodicTask **)(this + 0x1c8),true);
+  OVR::OS::PeriodicTask::start(*(PeriodicTask **)(this + 0x1c8),1);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
   }
@@ -547,14 +549,14 @@ LAB_00109424:
 }
 
 
-// ==== 00109468  getTemperatures  size=596
+// ==== 00109468  android::hardware::thermal::V2_0::implementation::Thermal::getTemperatures  size=596
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getTemperatures(std::function<void
    (android::hardware::thermal::V1_0::ThermalStatus const&,
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatures
-               (_anonymous_namespace_ *param_1,long param_2,__value_func *param_3)
+               (undefined8 *param_1,long param_2,long *param_3)
 
 {
   undefined4 uVar1;
@@ -604,8 +606,7 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatures
                 ((LogMessage *)a_Stack_90,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x61,0
                  ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar7 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar7,"ThermalHAL not initialized properly.",0x24);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105ffb,0x24);
       android::base::LogMessage::~LogMessage((LogMessage *)a_Stack_90);
       *puVar6 = uVar1;
     }
@@ -616,18 +617,19 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatures
     uStack_130 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::Temperature>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_138,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_128);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_90,(__value_func *)a_Stack_c0);
+    ::__value_func(a_Stack_90,(long *)a_Stack_c0);
     local_100 = 0;
     uStack_f8 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::Temperature>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_100,
-               (hidl_vec *)&local_138);
+               (hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_90,&local_100,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_90,&local_100,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_100);
     if (a_Stack_90 == local_70) {
@@ -653,19 +655,20 @@ LAB_0010960c:
   }
   else {
     uVar4 = ThermalHelper::fillTemperatures
-                      ((ThermalHelper *)(param_2 + 0x10),(hidl_vec *)&local_128);
+                      ((ThermalHelper *)(param_2 + 0x10),
+                       (hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_128);
     if ((uVar4 & 1) != 0) {
-      plVar5 = *(long **)(param_3 + 0x20);
+      plVar5 = (long *)param_3[4];
       if (plVar5 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar5 + 0x30))(plVar5,local_118,&local_128);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_0010961c;
     }
     std::__function::
@@ -675,10 +678,11 @@ LAB_0010960c:
     uStack_140 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::Temperature>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_148,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_128);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_f0,&local_148,"Failed to read thermal sensors.",0x1f);
+              (param_1,(_anonymous_namespace_ *)a_Stack_f0,&local_148,
+               "Failed to read thermal sensors.");
     hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_148);
     if (a_Stack_f0 != local_d0) goto LAB_0010960c;
@@ -698,7 +702,7 @@ LAB_0010961c:
 }
 
 
-// ==== 001096bc  ~hidl_vec  size=104
+// ==== 001096bc  android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hidl_vec  size=104
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hidl_vec() */
 
@@ -727,7 +731,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hid
 }
 
 
-// ==== 00109724  setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>  size=184
+// ==== 00109724  android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>  size=184
 
 /* android::hardware::Return<void> android::hardware::thermal::V2_0::implementation::(anonymous
    namespace)::setFailureAndCallback<std::function<void
@@ -776,7 +780,7 @@ setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::Therm
 }
 
 
-// ==== 001097dc  toString  size=296
+// ==== 001097dc  android::hardware::thermal::V2_0::toString  size=296
 
 /* android::hardware::thermal::V2_0::toString(android::hardware::thermal::V2_0::ThrottlingSeverity)
     */
@@ -787,7 +791,7 @@ void __thiscall android::hardware::thermal::V2_0::toString(string *param_1,uint 
   long lVar1;
   void *pvVar2;
   char *pcVar3;
-  byte local_68 [16];
+  ulong local_68 [2];
   void *local_58;
   undefined8 local_50;
   undefined8 uStack_48;
@@ -822,13 +826,13 @@ void __thiscall android::hardware::thermal::V2_0::toString(string *param_1,uint 
     uStack_48 = 0;
     local_40 = 0;
     local_50 = 0;
-    details::toHexString<unsigned_int,unsigned_int>(param_2,true);
+    details::toHexString<unsigned_int,unsigned_int>(local_68,param_2,1);
     pvVar2 = (void *)((ulong)local_68 | 1);
-    if ((local_68[0] & 1) != 0) {
+    if (((byte)local_68[0] & 1) != 0) {
       pvVar2 = local_58;
     }
     std::string::append((char *)&local_50,(ulong)pvVar2);
-    if ((local_68[0] & 1) != 0) {
+    if (((byte)local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
     *(undefined8 *)(param_1 + 0x10) = local_40;
@@ -846,79 +850,78 @@ LAB_001098dc:
 }
 
 
-// ==== 00109904  sendThermalChangedCallback  size=660
+// ==== 00109904  android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback  size=660
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,
    std::allocator<android::hardware::thermal::V2_0::Temperature> > const&) */
 
 void __thiscall
 android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback
-          (Thermal *this,vector *param_1)
+          (Thermal *this,long *param_1)
 
 {
-  char *pcVar1;
-  undefined4 *puVar2;
-  CallbackSetting *pCVar3;
-  undefined4 uVar4;
-  long lVar5;
-  CallbackSetting *pCVar6;
-  int iVar7;
-  ulong uVar8;
-  undefined4 *puVar9;
-  ostream *poVar10;
-  CallbackSetting *this_00;
-  CallbackSetting *pCVar11;
-  undefined4 *puVar12;
-  V2_0 local_a0 [8];
+  void *pvVar1;
+  ulong uVar2;
+  int *piVar3;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar4;
+  undefined4 uVar5;
+  long lVar6;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar7;
+  bool bVar8;
+  int iVar9;
+  undefined4 *puVar10;
+  ostream *poVar11;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *this_00;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar12;
+  int *piVar13;
+  string local_a0 [8];
   ulong local_98;
-  char *local_90;
-  undefined4 *local_88;
+  void *local_90;
+  int *local_88;
   ulong local_80;
-  char *local_78;
+  void *local_78;
   LogMessage aLStack_70 [8];
   long local_68;
   
-  lVar5 = tpidr_el0;
-  local_68 = *(long *)(lVar5 + 0x28);
+  lVar6 = tpidr_el0;
+  local_68 = *(long *)(lVar6 + 0x28);
   std::mutex::lock();
-  puVar12 = *(undefined4 **)param_1;
-  puVar2 = *(undefined4 **)(param_1 + 8);
-  if (puVar12 != puVar2) {
+  piVar13 = (int *)*param_1;
+  piVar3 = (int *)param_1[1];
+  if (piVar13 != piVar3) {
     do {
-      iVar7 = android::base::GetMinimumLogSeverity();
-      if (iVar7 < 3) {
-        puVar9 = (undefined4 *)__errno();
-        uVar4 = *puVar9;
+      iVar9 = android::base::GetMinimumLogSeverity();
+      if (iVar9 < 3) {
+        puVar10 = (undefined4 *)__errno();
+        uVar5 = *puVar10;
         android::base::LogMessage::LogMessage
                   (aLStack_70,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x143,0,2,
                    "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-        poVar10 = (ostream *)android::base::LogMessage::stream();
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                            (poVar10,"Sending notification: ",0x16);
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>(poVar10," Type: ",7);
-        toString((V2_0 *)&local_88,*puVar12);
-        pcVar1 = (char *)((ulong)&local_88 | 1);
-        uVar8 = (ulong)local_88 >> 1 & 0x7f;
+        poVar11 = (ostream *)android::base::LogMessage::stream();
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x1058a1,0x16);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105b15,7);
+        toString((string *)&local_88,*piVar13);
+        pvVar1 = (void *)((ulong)&local_88 | 1);
+        uVar2 = (ulong)local_88 >> 1 & 0x7f;
         if (((ulong)local_88 & 1) != 0) {
-          pcVar1 = local_78;
-          uVar8 = local_80;
+          pvVar1 = local_78;
+          uVar2 = local_80;
         }
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>(poVar10,pcVar1,uVar8);
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>(poVar10," Name: ",7);
-        poVar10 = (ostream *)android::hardware::operator<<(poVar10,(hidl_string *)(puVar12 + 2));
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                            (poVar10," CurrentValue: ",0xf);
-        poVar10 = (ostream *)std::ostream::operator<<(poVar10,(float)puVar12[6]);
-        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                            (poVar10," ThrottlingStatus: ",0x13);
-        toString(local_a0,puVar12[7]);
-        uVar8 = (ulong)((byte)local_a0[0] >> 1);
-        pcVar1 = (char *)((ulong)local_a0 | 1);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            (poVar11,(long)pvVar1,uVar2);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105af2,7);
+        poVar11 = (ostream *)android::hardware::operator<<(poVar11,(hidl_string *)(piVar13 + 2));
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105abb,0xf);
+        poVar11 = (ostream *)std::ostream::operator<<(poVar11,(float)piVar13[6]);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105938,0x13);
+        toString(local_a0,piVar13[7]);
+        uVar2 = (ulong)((byte)local_a0[0] >> 1);
+        pvVar1 = (void *)((ulong)local_a0 | 1);
         if (((byte)local_a0[0] & 1) != 0) {
-          uVar8 = local_98;
-          pcVar1 = local_90;
+          uVar2 = local_98;
+          pvVar1 = local_90;
         }
-        std::__put_character_sequence<char,std::char_traits<char>>(poVar10,pcVar1,uVar8);
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar11,(long)pvVar1,uVar2);
         if (((byte)local_a0[0] & 1) != 0) {
           operator_delete(local_90);
         }
@@ -926,48 +929,46 @@ android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCal
           operator_delete(local_78);
         }
         android::base::LogMessage::~LogMessage(aLStack_70);
-        *puVar9 = uVar4;
+        *puVar10 = uVar5;
       }
-      this_00 = *(CallbackSetting **)(this + 0x1a8);
-      pCVar3 = *(CallbackSetting **)(this + 0x1b0);
-      local_88 = puVar12;
-      if ((this_00 != pCVar3) &&
-         (uVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
-                  ::$_28::operator()((__28 *)&local_88,this_00), (uVar8 & 1) == 0)) {
+      this_00 = *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)(this + 0x1a8);
+      psVar4 = *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)(this + 0x1b0);
+      local_88 = piVar13;
+      if ((this_00 != psVar4) &&
+         (bVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
+                  ::$_28::operator()((__28 *)&local_88,(undefined8 *)this_00), !bVar8)) {
         do {
-          pCVar11 = pCVar3;
-          if (pCVar3 + -0x10 == this_00) goto LAB_00109a04;
+          psVar12 = psVar4;
+          if (psVar4 + -0x10 == this_00) goto LAB_00109a04;
           this_00 = this_00 + 0x10;
-          uVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
-                  ::$_28::operator()((__28 *)&local_88,this_00);
-        } while ((uVar8 & 1) == 0);
+          bVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
+                  ::$_28::operator()((__28 *)&local_88,(undefined8 *)this_00);
+        } while (!bVar8);
       }
-      pCVar11 = this_00;
-      pCVar6 = this_00;
-      if (this_00 != pCVar3) {
-        while (pCVar6 = pCVar6 + 0x10, pCVar11 = this_00, pCVar6 != pCVar3) {
-          uVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
-                  ::$_28::operator()((__28 *)&local_88,pCVar6);
-          if ((uVar8 & 1) == 0) {
+      psVar12 = this_00;
+      psVar7 = this_00;
+      if (this_00 != psVar4) {
+        while (psVar7 = psVar7 + 0x10, psVar12 = this_00, psVar7 != psVar4) {
+          bVar8 = sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
+                  ::$_28::operator()((__28 *)&local_88,(undefined8 *)psVar7);
+          if (!bVar8) {
             sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator=
-                      ((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this_00,
-                       (sp *)pCVar6);
-            *(undefined8 *)
-             ((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this_00 + 8) =
-                 *(undefined8 *)(pCVar6 + 8);
-            this_00 = (CallbackSetting *)
-                      ((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this_00 +
-                      0x10);
+                      (this_00,(undefined8 *)psVar7);
+            *(undefined8 *)(this_00 + 8) = *(undefined8 *)(psVar7 + 8);
+            this_00 = this_00 + 0x10;
           }
         }
       }
 LAB_00109a04:
-      FUN_0010b224(this + 0x1a8,pCVar11,*(undefined8 *)(this + 0x1b0));
-      puVar12 = puVar12 + 8;
-    } while (puVar12 != puVar2);
+      FUN_0010b224((vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
+                    *)(this + 0x1a8),psVar12,
+                   *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)(this + 0x1b0)
+                  );
+      piVar13 = piVar13 + 8;
+    } while (piVar13 != piVar3);
   }
   std::mutex::unlock();
-  if (*(long *)(lVar5 + 0x28) == local_68) {
+  if (*(long *)(lVar6 + 0x28) == local_68) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -975,28 +976,27 @@ LAB_00109a04:
 }
 
 
-// ==== 00109b98  operator.cast.to.vector  size=140
+// ==== 00109b98  android::hardware::hidl_vec::operator.cast.to.vector  size=140
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature>::operator
    std::vector<android::hardware::thermal::V2_0::Temperature,
    std::allocator<android::hardware::thermal::V2_0::Temperature> >() const */
 
-void __thiscall android::hardware::hidl_vec::operator_cast_to_vector(hidl_vec *this)
+void __thiscall android::hardware::hidl_vec::operator_cast_to_vector(long *param_1,hidl_vec *this)
 
 {
   undefined4 *puVar1;
   undefined4 *puVar2;
-  long *in_x8;
   long lVar3;
   ulong uVar4;
   
-  FUN_0010df70();
+  FUN_0010df70(param_1,(ulong)*(uint *)(this + 8));
   if (*(int *)(this + 8) != 0) {
     lVar3 = 0;
     uVar4 = 0;
     do {
       puVar1 = (undefined4 *)(*(long *)this + lVar3);
-      puVar2 = (undefined4 *)(*in_x8 + lVar3);
+      puVar2 = (undefined4 *)(*param_1 + lVar3);
       *puVar2 = *puVar1;
       android::hardware::hidl_string::operator=
                 ((hidl_string *)(puVar2 + 2),(hidl_string *)(puVar1 + 2));
@@ -1009,7 +1009,7 @@ void __thiscall android::hardware::hidl_vec::operator_cast_to_vector(hidl_vec *t
 }
 
 
-// ==== 00109c24  ~hidl_vec  size=100
+// ==== 00109c24  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec  size=100
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec() */
 
@@ -1038,14 +1038,14 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~h
 }
 
 
-// ==== 00109c88  getCpuUsages  size=488
+// ==== 00109c88  android::hardware::thermal::V2_0::implementation::Thermal::getCpuUsages  size=488
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getCpuUsages(std::function<void
    (android::hardware::thermal::V1_0::ThermalStatus const&,
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getCpuUsages
-               (_anonymous_namespace_ *param_1,long param_2,__value_func *param_3)
+               (undefined8 *param_1,long param_2,long *param_3)
 
 {
   long lVar1;
@@ -1090,18 +1090,19 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCpuUsages
     uStack_130 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_138,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_128);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_90,(__value_func *)a_Stack_c0);
+    ::__value_func(a_Stack_90,(long *)a_Stack_c0);
     local_100 = 0;
     uStack_f8 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_100,
-               (hidl_vec *)&local_138);
+               (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_90,&local_100,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_90,&local_100,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_100);
     if (a_Stack_90 == local_70) {
@@ -1126,19 +1127,21 @@ LAB_00109e1c:
     pcVar4 = *(code **)(*(long *)local_d0 + 0x28);
   }
   else {
-    uVar2 = ThermalHelper::fillCpuUsages((ThermalHelper *)(param_2 + 0x10),(hidl_vec *)&local_128);
+    uVar2 = ThermalHelper::fillCpuUsages
+                      (param_2 + 0x10,
+                       (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_128);
     if ((uVar2 & 1) != 0) {
-      plVar3 = *(long **)(param_3 + 0x20);
+      plVar3 = (long *)param_3[4];
       if (plVar3 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar3 + 0x30))(plVar3,local_118,&local_128);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_00109e2c;
     }
     std::__function::
@@ -1148,10 +1151,10 @@ LAB_00109e1c:
     uStack_140 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_148,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_128);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_f0,&local_148,"Failed to get CPU usages.",0x19);
+              (param_1,(_anonymous_namespace_ *)a_Stack_f0,&local_148,"Failed to get CPU usages.");
     hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_148);
     if (a_Stack_f0 != local_d0) goto LAB_00109e1c;
@@ -1171,7 +1174,7 @@ LAB_00109e2c:
 }
 
 
-// ==== 00109e70  ~hidl_vec  size=104
+// ==== 00109e70  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_vec  size=104
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_vec() */
 
@@ -1200,14 +1203,14 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_v
 }
 
 
-// ==== 00109ed8  getCoolingDevices  size=720
+// ==== 00109ed8  android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevices  size=720
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevices(std::function<void
    (android::hardware::thermal::V1_0::ThermalStatus const&,
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevices
-               (_anonymous_namespace_ *param_1,long param_2,__value_func *param_3)
+               (undefined8 *param_1,long param_2,long *param_3)
 
 {
   long lVar1;
@@ -1215,13 +1218,14 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevice
   undefined4 uVar3;
   long lVar4;
   long lVar5;
-  int iVar6;
-  ulong uVar7;
+  bool bVar6;
+  int iVar7;
   long *plVar8;
   undefined4 *puVar9;
   ostream *poVar10;
-  code *pcVar11;
-  long lVar12;
+  ulong uVar11;
+  code *pcVar12;
+  long lVar13;
   undefined8 local_168;
   undefined8 uStack_160;
   undefined8 local_158;
@@ -1256,16 +1260,15 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevice
   local_148 = 0;
   local_140 = 0x100000000;
   if (*(char *)(param_2 + 0x60) == '\0') {
-    iVar6 = android::base::GetMinimumLogSeverity();
-    if (iVar6 < 5) {
+    iVar7 = android::base::GetMinimumLogSeverity();
+    if (iVar7 < 5) {
       puVar9 = (undefined4 *)__errno();
       uVar3 = *puVar9;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)a_Stack_a0,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0xa5,0
                  ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar10 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar10,"ThermalHAL not initialized properly.",0x24);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar10,0x105ffb,0x24);
       android::base::LogMessage::~LogMessage((LogMessage *)a_Stack_a0);
       *puVar9 = uVar3;
     }
@@ -1276,29 +1279,30 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCoolingDevice
     uStack_150 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)&local_158,
-               (hidl_vec *)local_138);
+               (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)local_138);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_a0,(__value_func *)a_Stack_d0);
+    ::__value_func(a_Stack_a0,(long *)a_Stack_d0);
     local_110 = 0;
     uStack_108 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)&local_110,
-               (hidl_vec *)&local_158);
+               (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)&local_158);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_a0,&local_110,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_a0,&local_110,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_110);
     if (a_Stack_a0 == local_80) {
-      pcVar11 = *(code **)(*(long *)local_80 + 0x20);
+      pcVar12 = *(code **)(*(long *)local_80 + 0x20);
 LAB_0010a0d0:
-      (*pcVar11)();
+      (*pcVar12)();
     }
     else if (local_80 !=
              (__value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
               *)0x0) {
-      pcVar11 = *(code **)(*(long *)local_80 + 0x28);
+      pcVar12 = *(code **)(*(long *)local_80 + 0x28);
       goto LAB_0010a0d0;
     }
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
@@ -1309,40 +1313,41 @@ LAB_0010a0ec:
     if (local_e0 ==
         (__value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
          *)0x0) goto LAB_0010a0fc;
-    pcVar11 = *(code **)(*(long *)local_e0 + 0x28);
+    pcVar12 = *(code **)(*(long *)local_e0 + 0x28);
   }
   else {
-    uVar7 = ThermalHelper::fillCurrentCoolingDevices
-                      ((ThermalHelper *)(param_2 + 0x10),1,0,&local_148);
-    if ((uVar7 & 1) != 0) {
+    bVar6 = ThermalHelper::fillCurrentCoolingDevices
+                      ((ThermalHelper *)(param_2 + 0x10),1,0,
+                       (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148);
+    if (bVar6) {
       hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::resize
                 ((hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)local_138,
                  local_140 & 0xffffffff);
       lVar5 = local_148;
-      uVar7 = local_140 & 0xffffffff;
+      uVar11 = local_140 & 0xffffffff;
       if ((int)local_140 != 0) {
-        lVar12 = 0;
+        lVar13 = 0;
         do {
-          lVar1 = lVar5 + lVar12;
-          *(undefined4 *)(local_138[0] + lVar12) = 0;
+          lVar1 = lVar5 + lVar13;
+          *(undefined4 *)(local_138[0] + lVar13) = 0;
           android::hardware::hidl_string::operator=
-                    ((hidl_string *)(local_138[0] + lVar12 + 8),(hidl_string *)(lVar1 + 8));
-          lVar2 = local_138[0] + lVar12;
-          lVar12 = lVar12 + 0x20;
+                    ((hidl_string *)(local_138[0] + lVar13 + 8),(hidl_string *)(lVar1 + 8));
+          lVar2 = local_138[0] + lVar13;
+          lVar13 = lVar13 + 0x20;
           *(float *)(lVar2 + 0x18) = (float)*(ulong *)(lVar1 + 0x18);
-        } while (uVar7 * 0x20 - lVar12 != 0);
+        } while (uVar11 * 0x20 - lVar13 != 0);
       }
-      plVar8 = *(long **)(param_3 + 0x20);
+      plVar8 = (long *)param_3[4];
       if (plVar8 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar8 + 0x30))(plVar8,local_128,local_138);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_0010a0fc;
     }
     std::__function::
@@ -1352,17 +1357,18 @@ LAB_0010a0ec:
     uStack_160 = 0x100000000;
     hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)&local_168,
-               (hidl_vec *)local_138);
+               (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_100,&local_168,"Failed to read thermal sensors.",0x1f);
+              (param_1,(_anonymous_namespace_ *)a_Stack_100,&local_168,
+               "Failed to read thermal sensors.");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_168);
     if (a_Stack_100 != local_e0) goto LAB_0010a0ec;
 LAB_0010a0bc:
-    pcVar11 = *(code **)(*(long *)local_e0 + 0x20);
+    pcVar12 = *(code **)(*(long *)local_e0 + 0x20);
   }
-  (*pcVar11)();
+  (*pcVar12)();
 LAB_0010a0fc:
   hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
             ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148);
@@ -1377,7 +1383,7 @@ LAB_0010a0fc:
 }
 
 
-// ==== 0010a1a8  resize  size=316
+// ==== 0010a1a8  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::resize  size=316
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::resize(unsigned
    long) */
@@ -1459,7 +1465,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::re
 }
 
 
-// ==== 0010a2e4  getCurrentTemperatures  size=616
+// ==== 0010a2e4  android::hardware::thermal::V2_0::implementation::Thermal::getCurrentTemperatures  size=616
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getCurrentTemperatures(bool,
    android::hardware::thermal::V2_0::TemperatureType, std::function<void
@@ -1467,19 +1473,18 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::re
    android::hardware::hidl_vec<android::hardware::thermal::V2_0::Temperature> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentTemperatures
-               (_anonymous_namespace_ *param_1,long param_2,byte param_3,undefined4 param_4,
-               __value_func *param_5)
+               (undefined8 *param_1,long param_2,uint param_3,int param_4,long *param_5)
 
 {
   undefined4 uVar1;
   long lVar2;
-  int iVar3;
-  ulong uVar4;
+  bool bVar3;
+  int iVar4;
   long *plVar5;
   undefined4 *puVar6;
   ostream *poVar7;
   code *pcVar8;
-  undefined4 local_14c;
+  int local_14c;
   undefined8 local_148;
   undefined8 uStack_140;
   undefined8 local_138;
@@ -1512,16 +1517,15 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentTemper
   local_128 = 0;
   uStack_120 = 0x100000000;
   if (*(char *)(param_2 + 0x60) == '\0') {
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (iVar3 < 5) {
+    iVar4 = android::base::GetMinimumLogSeverity();
+    if (iVar4 < 5) {
       puVar6 = (undefined4 *)__errno();
       uVar1 = *puVar6;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)a_Stack_90,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0xc3,0
                  ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar7 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar7,"ThermalHAL not initialized properly.",0x24);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105ffb,0x24);
       android::base::LogMessage::~LogMessage((LogMessage *)a_Stack_90);
       *puVar6 = uVar1;
     }
@@ -1532,18 +1536,19 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentTemper
     uStack_130 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_138,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_90,(__value_func *)a_Stack_c0);
+    ::__value_func(a_Stack_90,(long *)a_Stack_c0);
     local_100 = 0;
     uStack_f8 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_100,
-               (hidl_vec *)&local_138);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_90,&local_100,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_90,&local_100,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_100);
     if (a_Stack_90 == local_70) {
@@ -1568,21 +1573,21 @@ LAB_0010a49c:
     pcVar8 = *(code **)(*(long *)local_d0 + 0x28);
   }
   else {
-    uVar4 = ThermalHelper::fillCurrentTemperatures
-                      ((ThermalHelper *)(param_2 + 0x10),(bool)(param_3 & 1),
-                       (TemperatureType *)&local_14c,(hidl_vec *)&local_128);
-    if ((uVar4 & 1) != 0) {
-      plVar5 = *(long **)(param_5 + 0x20);
+    bVar3 = ThermalHelper::fillCurrentTemperatures
+                      ((ThermalHelper *)(param_2 + 0x10),(ulong)(param_3 & 1),&local_14c,
+                       (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
+    if (bVar3) {
+      plVar5 = (long *)param_5[4];
       if (plVar5 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar5 + 0x30))(plVar5,local_118,&local_128);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_0010a4ac;
     }
     std::__function::
@@ -1592,10 +1597,11 @@ LAB_0010a49c:
     uStack_140 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_f0,&local_148,"Failed to read thermal sensors.",0x1f);
+              (param_1,(_anonymous_namespace_ *)a_Stack_f0,&local_148,
+               "Failed to read thermal sensors.");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148);
     if (a_Stack_f0 != local_d0) goto LAB_0010a49c;
@@ -1615,7 +1621,7 @@ LAB_0010a4ac:
 }
 
 
-// ==== 0010a54c  getTemperatureThresholds  size=616
+// ==== 0010a54c  android::hardware::thermal::V2_0::implementation::Thermal::getTemperatureThresholds  size=616
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getTemperatureThresholds(bool,
    android::hardware::thermal::V2_0::TemperatureType, std::function<void
@@ -1623,19 +1629,18 @@ LAB_0010a4ac:
    android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatureThresholds
-               (_anonymous_namespace_ *param_1,long param_2,byte param_3,undefined4 param_4,
-               __value_func *param_5)
+               (undefined8 *param_1,long param_2,uint param_3,int param_4,long *param_5)
 
 {
   undefined4 uVar1;
   long lVar2;
-  int iVar3;
-  ulong uVar4;
+  bool bVar3;
+  int iVar4;
   long *plVar5;
   undefined4 *puVar6;
   ostream *poVar7;
   code *pcVar8;
-  undefined4 local_14c;
+  int local_14c;
   undefined8 local_148;
   undefined8 uStack_140;
   undefined8 local_138;
@@ -1668,16 +1673,15 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatureTh
   local_128 = 0;
   uStack_120 = 0x100000000;
   if (*(char *)(param_2 + 0x60) == '\0') {
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (iVar3 < 5) {
+    iVar4 = android::base::GetMinimumLogSeverity();
+    if (iVar4 < 5) {
       puVar6 = (undefined4 *)__errno();
       uVar1 = *puVar6;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)a_Stack_90,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0xd9,0
                  ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar7 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar7,"ThermalHAL not initialized properly.",0x24);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105ffb,0x24);
       android::base::LogMessage::~LogMessage((LogMessage *)a_Stack_90);
       *puVar6 = uVar1;
     }
@@ -1688,18 +1692,19 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getTemperatureTh
     uStack_130 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_138,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_128);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_90,(__value_func *)a_Stack_c0);
+    ::__value_func(a_Stack_90,(long *)a_Stack_c0);
     local_100 = 0;
     uStack_f8 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_100,
-               (hidl_vec *)&local_138);
+               (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_90,&local_100,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_90,&local_100,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_100);
     if (a_Stack_90 == local_70) {
@@ -1724,21 +1729,22 @@ LAB_0010a704:
     pcVar8 = *(code **)(*(long *)local_d0 + 0x28);
   }
   else {
-    uVar4 = ThermalHelper::fillTemperatureThresholds
-                      ((ThermalHelper *)(param_2 + 0x10),(bool)(param_3 & 1),
-                       (TemperatureType *)&local_14c,(hidl_vec *)&local_128);
-    if ((uVar4 & 1) != 0) {
-      plVar5 = *(long **)(param_5 + 0x20);
+    bVar3 = ThermalHelper::fillTemperatureThresholds
+                      ((ThermalHelper *)(param_2 + 0x10),(ulong)(param_3 & 1),&local_14c,
+                       (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)
+                       &local_128);
+    if (bVar3) {
+      plVar5 = (long *)param_5[4];
       if (plVar5 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar5 + 0x30))(plVar5,local_118,&local_128);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_0010a714;
     }
     std::__function::
@@ -1748,10 +1754,11 @@ LAB_0010a704:
     uStack_140 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_148,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_128);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_f0,&local_148,"Failed to read thermal sensors.",0x1f);
+              (param_1,(_anonymous_namespace_ *)a_Stack_f0,&local_148,
+               "Failed to read thermal sensors.");
     hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_148);
     if (a_Stack_f0 != local_d0) goto LAB_0010a704;
@@ -1771,7 +1778,7 @@ LAB_0010a714:
 }
 
 
-// ==== 0010a7b4  ~hidl_vec  size=104
+// ==== 0010a7b4  android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::~hidl_vec  size=104
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::~hidl_vec()
     */
@@ -1801,7 +1808,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
 }
 
 
-// ==== 0010a81c  getCurrentCoolingDevices  size=612
+// ==== 0010a81c  android::hardware::thermal::V2_0::implementation::Thermal::getCurrentCoolingDevices  size=612
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::getCurrentCoolingDevices(bool,
    android::hardware::thermal::V2_0::CoolingType, std::function<void
@@ -1809,14 +1816,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
    android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentCoolingDevices
-               (_anonymous_namespace_ *param_1,long param_2,uint param_3,undefined4 param_4,
-               __value_func *param_5)
+               (undefined8 *param_1,long param_2,uint param_3,int param_4,long *param_5)
 
 {
   undefined4 uVar1;
   long lVar2;
-  int iVar3;
-  ulong uVar4;
+  bool bVar3;
+  int iVar4;
   long *plVar5;
   undefined4 *puVar6;
   ostream *poVar7;
@@ -1852,16 +1858,15 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentCoolin
   local_128 = 0;
   uStack_120 = 0x100000000;
   if (*(char *)(param_2 + 0x60) == '\0') {
-    iVar3 = android::base::GetMinimumLogSeverity();
-    if (iVar3 < 5) {
+    iVar4 = android::base::GetMinimumLogSeverity();
+    if (iVar4 < 5) {
       puVar6 = (undefined4 *)__errno();
       uVar1 = *puVar6;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)a_Stack_90,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0xee,0
                  ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar7 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar7,"ThermalHAL not initialized properly.",0x24);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105ffb,0x24);
       android::base::LogMessage::~LogMessage((LogMessage *)a_Stack_90);
       *puVar6 = uVar1;
     }
@@ -1872,18 +1877,19 @@ void android::hardware::thermal::V2_0::implementation::Thermal::getCurrentCoolin
     uStack_130 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_138,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
     std::__function::
     __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-    ::__value_func(a_Stack_90,(__value_func *)a_Stack_c0);
+    ::__value_func(a_Stack_90,(long *)a_Stack_c0);
     local_100 = 0;
     uStack_f8 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_100,
-               (hidl_vec *)&local_138);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_138);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_90,&local_100,"Failure initializing thermal HAL",0x20);
+              (param_1,(_anonymous_namespace_ *)a_Stack_90,&local_100,
+               "Failure initializing thermal HAL");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_100);
     if (a_Stack_90 == local_70) {
@@ -1908,20 +1914,21 @@ LAB_0010a9d0:
     pcVar8 = *(code **)(*(long *)local_d0 + 0x28);
   }
   else {
-    uVar4 = ThermalHelper::fillCurrentCoolingDevices
-                      ((ThermalHelper *)(param_2 + 0x10),param_3 & 1,param_4,&local_128);
-    if ((uVar4 & 1) != 0) {
-      plVar5 = *(long **)(param_5 + 0x20);
+    bVar3 = ThermalHelper::fillCurrentCoolingDevices
+                      ((ThermalHelper *)(param_2 + 0x10),(ulong)(param_3 & 1),param_4,
+                       (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
+    if (bVar3) {
+      plVar5 = (long *)param_5[4];
       if (plVar5 == (long *)0x0) {
                     /* WARNING: Subroutine does not return */
         std::__throw_bad_function_call();
       }
       (**(code **)(*plVar5 + 0x30))(plVar5,local_118,&local_128);
-      param_1[0x20] = (_anonymous_namespace_)0x0;
-      *(undefined8 *)(param_1 + 8) = 0;
-      *(undefined8 *)param_1 = 0;
-      *(undefined8 *)(param_1 + 0x18) = 0;
-      *(undefined8 *)(param_1 + 0x10) = 0;
+      *(undefined1 *)(param_1 + 4) = 0;
+      param_1[1] = 0;
+      *param_1 = 0;
+      param_1[3] = 0;
+      param_1[2] = 0;
       goto LAB_0010a9e0;
     }
     std::__function::
@@ -1931,10 +1938,11 @@ LAB_0010a9d0:
     uStack_140 = 0x100000000;
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148,
-               (hidl_vec *)&local_128);
+               (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_128);
     (anonymous_namespace)::
     setFailureAndCallback<std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>,android::hardware::thermal::V1_0::CpuUsage>
-              (param_1,a_Stack_f0,&local_148,"Failed to read thermal sensors.",0x1f);
+              (param_1,(_anonymous_namespace_ *)a_Stack_f0,&local_148,
+               "Failed to read thermal sensors.");
     hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
               ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_148);
     if (a_Stack_f0 != local_d0) goto LAB_0010a9d0;
@@ -1954,31 +1962,30 @@ LAB_0010a9e0:
 }
 
 
-// ==== 0010aa80  registerThermalChangedCallback  size=944
+// ==== 0010aa80  android::hardware::thermal::V2_0::implementation::Thermal::registerThermalChangedCallback  size=944
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::registerThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>
    const&, bool, android::hardware::thermal::V2_0::TemperatureType, std::function<void
    (android::hardware::thermal::V1_0::ThermalStatus const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::registerThermalChangedCallback
-               (undefined8 *param_1_00,long param_1,sp *param_3,byte param_4,undefined4 param_5,
+               (undefined8 *param_1_00,long param_2,long *param_3,byte param_4,int param_5,
                long param_6)
 
 {
-  CallbackSetting *pCVar1;
+  long *plVar1;
   undefined4 uVar2;
   long lVar3;
-  char *pcVar4;
+  void *pvVar4;
   int iVar5;
   ulong uVar6;
   undefined4 *puVar7;
   ostream *poVar8;
   long *plVar9;
-  CallbackSetting *pCVar10;
   long *local_a8;
   ulong local_a0;
-  char *local_98;
-  undefined4 local_90;
+  void *local_98;
+  int local_90;
   bool local_8c [4];
   long *local_88;
   undefined4 local_80 [2];
@@ -1990,7 +1997,7 @@ void android::hardware::thermal::V2_0::implementation::Thermal::registerThermalC
   local_8c[0] = (bool)(param_4 & 1);
   local_90 = param_5;
   android::hardware::hidl_string::hidl_string(ahStack_78);
-  if (*(long *)param_3 == 0) {
+  if (*param_3 == 0) {
     local_80[0] = 1;
     android::hardware::hidl_string::operator=(ahStack_78,"Invalid nullptr callback");
     iVar5 = android::base::GetMinimumLogSeverity();
@@ -2017,15 +2024,15 @@ void android::hardware::thermal::V2_0::implementation::Thermal::registerThermalC
   else {
     local_80[0] = 0;
     std::mutex::lock();
-    pCVar10 = *(CallbackSetting **)(param_1 + 0x1a8);
-    pCVar1 = *(CallbackSetting **)(param_1 + 0x1b0);
-    if (pCVar10 != pCVar1) {
+    plVar9 = *(long **)(param_2 + 0x1a8);
+    plVar1 = *(long **)(param_2 + 0x1b0);
+    if (plVar9 != plVar1) {
       do {
-        local_a8 = *(long **)pCVar10;
+        local_a8 = (long *)*plVar9;
         if (local_a8 != (long *)0x0) {
           android::RefBase::incStrong((void *)((long)local_a8 + *(long *)(*local_a8 + -0x18)));
         }
-        local_88 = *(long **)param_3;
+        local_88 = (long *)*param_3;
         if (local_88 != (long *)0x0) {
           android::RefBase::incStrong((void *)((long)local_88 + *(long *)(*local_88 + -0x18)));
         }
@@ -2053,19 +2060,18 @@ void android::hardware::thermal::V2_0::implementation::Thermal::registerThermalC
           }
           goto LAB_0010ad1c;
         }
-        pCVar10 = pCVar10 + 0x10;
-      } while (pCVar1 != pCVar10);
-      pCVar10 = *(CallbackSetting **)(param_1 + 0x1b0);
+        plVar9 = plVar9 + 2;
+      } while (plVar1 != plVar9);
+      plVar9 = *(long **)(param_2 + 0x1b0);
     }
-    if (pCVar10 < *(CallbackSetting **)(param_1 + 0x1b8)) {
+    if (plVar9 < *(long **)(param_2 + 0x1b8)) {
       std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>::
       construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>
-                ((allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *)
-                 (param_1 + 0x1b8),pCVar10,param_3,local_8c,(TemperatureType *)&local_90);
-      *(long *)(param_1 + 0x1b0) = *(long *)(param_1 + 0x1b0) + 0x10;
+                (param_2 + 0x1b8,plVar9,param_3,local_8c,&local_90);
+      *(long *)(param_2 + 0x1b0) = *(long *)(param_2 + 0x1b0) + 0x10;
     }
     else {
-      FUN_0010e6b0(param_1 + 0x1a8,param_3,local_8c,&local_90);
+      FUN_0010e6b0((long *)(param_2 + 0x1a8),param_3,local_8c,&local_90);
     }
     iVar5 = android::base::GetMinimumLogSeverity();
     if (iVar5 < 3) {
@@ -2075,18 +2081,17 @@ void android::hardware::thermal::V2_0::implementation::Thermal::registerThermalC
                 ((LogMessage *)&local_88,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x112,0
                  ,2,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar8,"a callback has been registered to ThermalHAL, isFilter: ",0x38);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105d55,0x38);
       poVar8 = (ostream *)std::ostream::operator<<(poVar8,local_8c[0]);
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8," Type: ",7);
-      toString((V2_0 *)&local_a8,local_90);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105b15,7);
+      toString((string *)&local_a8,local_90);
       uVar6 = (ulong)local_a8 >> 1 & 0x7f;
-      pcVar4 = (char *)((ulong)&local_a8 | 1);
+      pvVar4 = (void *)((ulong)&local_a8 | 1);
       if (((ulong)local_a8 & 1) != 0) {
         uVar6 = local_a0;
-        pcVar4 = local_98;
+        pvVar4 = local_98;
       }
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,pcVar4,uVar6);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)pvVar4,uVar6);
       if (((ulong)local_a8 & 1) != 0) {
         operator_delete(local_98);
       }
@@ -2117,7 +2122,7 @@ LAB_0010ae28:
 }
 
 
-// ==== 0010ae30  toString  size=344
+// ==== 0010ae30  android::hardware::thermal::V2_0::toString  size=344
 
 /* android::hardware::thermal::V2_0::toString(android::hardware::thermal::V2_0::TemperatureType) */
 
@@ -2127,7 +2132,7 @@ void __thiscall android::hardware::thermal::V2_0::toString(string *param_1,int p
   long lVar1;
   void *pvVar2;
   char *pcVar3;
-  byte local_68 [16];
+  ulong local_68 [2];
   void *local_58;
   undefined8 local_50;
   undefined8 uStack_48;
@@ -2174,13 +2179,13 @@ void __thiscall android::hardware::thermal::V2_0::toString(string *param_1,int p
     uStack_48 = 0;
     local_40 = 0;
     local_50 = 0;
-    details::toHexString<int,int>(param_2,true);
+    details::toHexString<int,int>(local_68,param_2,1);
     pvVar2 = (void *)((ulong)local_68 | 1);
-    if ((local_68[0] & 1) != 0) {
+    if (((byte)local_68[0] & 1) != 0) {
       pvVar2 = local_58;
     }
     std::string::append((char *)&local_50,(ulong)pvVar2);
-    if ((local_68[0] & 1) != 0) {
+    if (((byte)local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
     *(undefined8 *)(param_1 + 0x10) = local_40;
@@ -2198,26 +2203,26 @@ LAB_0010af00:
 }
 
 
-// ==== 0010af88  unregisterThermalChangedCallback  size=668
+// ==== 0010af88  android::hardware::thermal::V2_0::implementation::Thermal::unregisterThermalChangedCallback  size=668
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>
    const&, std::function<void (android::hardware::thermal::V1_0::ThermalStatus const&)>) */
 
 void android::hardware::thermal::V2_0::implementation::Thermal::unregisterThermalChangedCallback
-               (undefined8 *param_1_00,long param_1,long *param_3,long param_4)
+               (undefined8 *param_1_00,long param_2,long *param_3,long param_4)
 
 {
-  CallbackSetting *pCVar1;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar1;
   undefined4 uVar2;
   long lVar3;
-  CallbackSetting *pCVar4;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar4;
   int iVar5;
   ulong uVar6;
   long *plVar7;
   undefined4 *puVar8;
   ostream *poVar9;
-  CallbackSetting *this;
-  CallbackSetting *pCVar10;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *this;
+  sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *psVar10;
   char local_94 [4];
   long *local_90;
   char *pcStack_88;
@@ -2256,40 +2261,40 @@ void android::hardware::thermal::V2_0::implementation::Thermal::unregisterTherma
     local_80[0] = 0;
     local_94[0] = '\0';
     std::mutex::lock();
-    this = *(CallbackSetting **)(param_1 + 0x1a8);
-    pCVar1 = *(CallbackSetting **)(param_1 + 0x1b0);
+    this = *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)(param_2 + 0x1a8);
+    psVar1 = *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)(param_2 + 0x1b0);
     pcStack_88 = local_94;
     local_90 = param_3;
-    if ((this != pCVar1) &&
+    if ((this != psVar1) &&
        (uVar6 = unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&)>)
-                ::$_23::operator()((__23 *)&local_90,this), (uVar6 & 1) == 0)) {
+                ::$_23::operator()((__23 *)&local_90,(long *)this), (uVar6 & 1) == 0)) {
       do {
-        pCVar10 = pCVar1;
-        if (pCVar1 + -0x10 == this) goto LAB_0010b0d4;
+        psVar10 = psVar1;
+        if (psVar1 + -0x10 == this) goto LAB_0010b0d4;
         this = this + 0x10;
         uVar6 = unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&)>)
-                ::$_23::operator()((__23 *)&local_90,this);
+                ::$_23::operator()((__23 *)&local_90,(long *)this);
       } while ((uVar6 & 1) == 0);
     }
-    pCVar10 = this;
-    pCVar4 = this;
-    if (this != pCVar1) {
-      while (pCVar4 = pCVar4 + 0x10, pCVar10 = this, pCVar4 != pCVar1) {
+    psVar10 = this;
+    psVar4 = this;
+    if (this != psVar1) {
+      while (psVar4 = psVar4 + 0x10, psVar10 = this, psVar4 != psVar1) {
         uVar6 = unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&)>)
-                ::$_23::operator()((__23 *)&local_90,pCVar4);
+                ::$_23::operator()((__23 *)&local_90,(long *)psVar4);
         if ((uVar6 & 1) == 0) {
           sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator=
-                    ((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this,
-                     (sp *)pCVar4);
-          *(undefined8 *)((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this + 8)
-               = *(undefined8 *)(pCVar4 + 8);
-          this = (CallbackSetting *)
-                 ((sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *)this + 0x10);
+                    (this,(undefined8 *)psVar4);
+          *(long *)(this + 8) = *(long *)(psVar4 + 8);
+          this = this + 0x10;
         }
       }
     }
 LAB_0010b0d4:
-    FUN_0010b224(param_1 + 0x1a8,pCVar10,*(undefined8 *)(param_1 + 0x1b0));
+    FUN_0010b224((vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
+                  *)(param_2 + 0x1a8),psVar10,
+                 *(sp<android::hardware::thermal::V2_0::IThermalChangedCallback> **)
+                  (param_2 + 0x1b0));
     if (local_94[0] == '\0') {
       local_80[0] = 1;
       android::hardware::hidl_string::operator=(ahStack_78,"The callback was not registered before")
@@ -2349,56 +2354,57 @@ FUN_0010b224(vector<android::hardware::thermal::V2_0::implementation::CallbackSe
       lVar2 = (long)param_3 - (long)param_2 >> 4;
       do {
         android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator=
-                  (this,(sp *)(this + lVar2 * 0x10));
-        *(undefined8 *)(this + 8) = *(undefined8 *)((sp *)(this + lVar2 * 0x10) + 8);
+                  (this,(undefined8 *)(this + lVar2 * 0x10));
+        *(undefined8 *)(this + 8) = *(undefined8 *)(this + lVar2 * 0x10 + 8);
         this = this + 0x10;
       } while (psVar1 + lVar2 * -0x10 != this);
     }
     std::
     vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
-    ::__destruct_at_end(param_1,(CallbackSetting *)this);
+    ::__destruct_at_end(param_1,(long *)this);
   }
   return param_2;
 }
 
 
-// ==== 0010b2b8  debug  size=5400
+// ==== 0010b2b8  android::hardware::thermal::V2_0::implementation::Thermal::debug  size=5400
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::debug(android::hardware::hidl_handle
    const&, android::hardware::hidl_vec<android::hardware::hidl_string> const&) */
 
 void __thiscall
 android::hardware::thermal::V2_0::implementation::Thermal::debug
-          (Thermal *this,hidl_handle *param_1,hidl_vec *param_2)
+          (undefined8 *param_1_00,Thermal *this,hidl_handle *param_3)
 
 {
   ThermalHelper *this_00;
-  long lVar1;
-  int __fd;
-  undefined4 uVar2;
+  uint *puVar1;
+  void *pvVar2;
   long lVar3;
-  bool bVar4;
-  char cVar5;
-  int iVar6;
-  native_handle *pnVar7;
-  long lVar8;
-  ostream *poVar9;
-  long *plVar10;
-  ulong uVar11;
+  int __fd;
+  undefined4 uVar4;
+  long lVar5;
+  char cVar6;
+  bool bVar7;
+  int iVar8;
+  native_handle *pnVar9;
+  long lVar10;
+  ostream *poVar11;
   long *plVar12;
-  undefined4 *puVar13;
-  char *pcVar14;
-  undefined8 *in_x8;
-  Thermal *pTVar15;
-  hidl_string *phVar16;
-  undefined4 *puVar17;
-  uint *puVar18;
-  Thermal *pTVar19;
+  ulong uVar13;
+  long *plVar14;
+  undefined4 *puVar15;
+  char *pcVar16;
+  Thermal *pTVar17;
+  hidl_string *phVar18;
+  int *piVar19;
   uint *puVar20;
-  hidl_string *phVar21;
+  Thermal *pTVar21;
+  hidl_string *phVar22;
+  int *piVar23;
   hidl_string *local_1d0;
   ulong uStack_1c8;
-  char *local_1c0;
+  void *local_1c0;
   uint *local_1b8;
   ulong local_1b0;
   undefined **local_1a8;
@@ -2411,21 +2417,21 @@ android::hardware::thermal::V2_0::implementation::Thermal::debug
   undefined **local_138 [17];
   undefined8 local_b0;
   undefined4 local_a8;
-  undefined4 *local_a0;
+  int *local_a0;
   ulong local_98;
-  char *local_90;
+  void *local_90;
   hidl_string *local_88;
   ulong uStack_80;
-  char *local_78;
+  void *local_78;
   long local_70;
   
-  lVar3 = tpidr_el0;
-  local_70 = *(long *)(lVar3 + 0x28);
-  pnVar7 = android::hardware::hidl_handle::operator_cast_to_native_handle_(param_1);
-  if ((pnVar7 != (native_handle *)0x0) &&
-     (lVar8 = android::hardware::hidl_handle::operator->(param_1), 0 < *(int *)(lVar8 + 4))) {
-    lVar8 = android::hardware::hidl_handle::operator->(param_1);
-    __fd = *(int *)(lVar8 + 0xc);
+  lVar5 = tpidr_el0;
+  local_70 = *(long *)(lVar5 + 0x28);
+  pnVar9 = android::hardware::hidl_handle::operator_cast_to_native_handle_(param_3);
+  if ((pnVar9 != (native_handle *)0x0) &&
+     (lVar10 = android::hardware::hidl_handle::operator->(param_3), 0 < *(int *)(lVar10 + 4))) {
+    lVar10 = android::hardware::hidl_handle::operator->(param_3);
+    __fd = *(int *)(lVar10 + 0xc);
     local_138[0] = (undefined **)0x1161f0;
     local_1a8 = (undefined **)0x1161c8;
     std::ios_base::init((ios *)local_138);
@@ -2441,70 +2447,72 @@ android::hardware::thermal::V2_0::implementation::Thermal::debug
     local_150 = (void *)0x0;
     local_140 = 0x10;
     if (this[0x60] == (Thermal)0x0) {
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"ThermalHAL not initialized properly.",0x24);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x105ffb,0x24);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
     }
     else {
       this_00 = (ThermalHelper *)(this + 0x10);
       local_1b8 = (uint *)0x0;
       local_1b0 = 0x100000000;
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getTemperatures:",0x10);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x10594c,0x10);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
-      uVar11 = ThermalHelper::fillTemperatures(this_00,(hidl_vec *)&local_1b8);
-      if ((uVar11 & 1) == 0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"Failed to read thermal sensors.",0x1f);
+      uVar13 = ThermalHelper::fillTemperatures
+                         (this_00,(hidl_vec<android::hardware::thermal::V1_0::Temperature> *)
+                                  &local_1b8);
+      if ((uVar13 & 1) == 0) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105e81,0x1f);
         std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
+        plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+        (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)poVar9);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
       }
       if ((int)local_1b0 != 0) {
-        puVar20 = local_1b8 + (local_1b0 & 0xffffffff) * 10;
-        puVar18 = local_1b8;
+        piVar23 = (int *)(local_1b8 + (local_1b0 & 0xffffffff) * 10);
+        puVar20 = local_1b8;
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," Type: ",7);
-          switch(*puVar18) {
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x105b15,7);
+          switch(*puVar20) {
           case 0:
-            pcVar14 = "CPU";
+            pcVar16 = "CPU";
             break;
           case 1:
-            pcVar14 = "GPU";
+            pcVar16 = "GPU";
             break;
           case 2:
-            pcVar14 = "BATTERY";
+            pcVar16 = "BATTERY";
             break;
           case 3:
-            pcVar14 = "SKIN";
+            pcVar16 = "SKIN";
             break;
           case 0xffffffff:
-            pcVar14 = "UNKNOWN";
+            pcVar16 = "UNKNOWN";
             break;
           default:
             uStack_80 = 0;
-            local_78 = (char *)0x0;
+            local_78 = (void *)0x0;
             local_88 = (hidl_string *)0x0;
-            details::toHexString<int,int>(*puVar18,true);
-            pcVar14 = (char *)((ulong)&local_a0 | 1);
+            details::toHexString<int,int>((ulong *)&local_a0,*puVar20,1);
+            pvVar2 = (void *)((ulong)&local_a0 | 1);
             if (((ulong)local_a0 & 1) != 0) {
-              pcVar14 = local_90;
+              pvVar2 = local_90;
             }
-            std::string::append((char *)&local_88,(ulong)pcVar14);
+            std::string::append((char *)&local_88,(ulong)pvVar2);
             if (((ulong)local_a0 & 1) != 0) {
               operator_delete(local_90);
             }
@@ -2513,149 +2521,153 @@ android::hardware::thermal::V2_0::implementation::Thermal::debug
             local_1c0 = local_78;
             goto LAB_0010b57c;
           }
-          std::string::string<decltype(nullptr)>((string *)&local_1d0,pcVar14);
+          std::string::string<decltype(nullptr)>((string *)&local_1d0,pcVar16);
 LAB_0010b57c:
-          uVar11 = (ulong)local_1d0 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_1d0 | 1);
+          uVar13 = (ulong)local_1d0 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_1d0 | 1);
           if (((ulong)local_1d0 & 1) != 0) {
-            uVar11 = uStack_1c8;
-            pcVar14 = local_1c0;
+            uVar13 = uStack_1c8;
+            pvVar2 = local_1c0;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105af2,7);
+          poVar11 = (ostream *)
+                    android::hardware::operator<<(poVar11,(hidl_string *)((int *)puVar20 + 2));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105abb,0xf)
           ;
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Name: ",7);
-          poVar9 = (ostream *)android::hardware::operator<<(poVar9,(hidl_string *)(puVar18 + 2));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," CurrentValue: ",0xf);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,(float)puVar18[6]);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," ThrottlingThreshold: ",0x16);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,(float)puVar18[7]);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," ShutdownThreshold: ",0x14);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,(float)puVar18[8]);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," VrThrottlingThreshold: ",0x18);
-          cVar5 = std::ostream::operator<<(poVar9,(float)puVar18[9]);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,(float)((int *)puVar20)[6]);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,0x10571e,0x16);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,(float)((int *)puVar20)[7]);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,0x1060fe,0x14);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,(float)((int *)puVar20)[8]);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,0x105e29,0x18);
+          cVar6 = std::ostream::operator<<(poVar11,(float)((int *)puVar20)[9]);
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_88);
-          std::ostream::put(cVar5);
+          std::ostream::put(cVar6);
           std::ostream::flush();
           if (((ulong)local_1d0 & 1) != 0) {
             operator_delete(local_1c0);
           }
-          puVar18 = puVar18 + 10;
-        } while (puVar18 != puVar20);
+          puVar20 = (uint *)((int *)puVar20 + 10);
+        } while (puVar20 != (uint *)piVar23);
       }
       hidl_vec<android::hardware::thermal::V1_0::Temperature>::~hidl_vec
                 ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)&local_1b8);
       local_88 = (hidl_string *)0x0;
       uStack_80 = 0x100000000;
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getCpuUsages:",0xd);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x105bd2,0xd);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_a0);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_a0);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_a0);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
-      uVar11 = ThermalHelper::fillCpuUsages(this_00,(hidl_vec *)&local_88);
-      if ((uVar11 & 1) == 0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"Failed to get CPU usages.",0x19);
+      uVar13 = ThermalHelper::fillCpuUsages
+                         (this_00,(hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_88)
+      ;
+      if ((uVar13 & 1) == 0) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105d3b,0x19);
         std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_a0);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
+        plVar12 = (long *)std::locale::use_facet((id *)&local_a0);
+        (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_a0);
-        std::ostream::put((char)poVar9);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
       }
       if ((int)uStack_80 != 0) {
-        phVar21 = local_88 + (uStack_80 & 0xffffffff) * 0x28;
-        phVar16 = local_88;
+        phVar22 = local_88 + (uStack_80 & 0xffffffff) * 0x28;
+        phVar18 = local_88;
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," Name: ",7);
-          poVar9 = (ostream *)android::hardware::operator<<(poVar9,phVar16);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Active: ",9);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,*(ulong *)(phVar16 + 0x10));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Total: ",8);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,*(ulong *)(phVar16 + 0x18));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," IsOnline: ",0xb);
-          cVar5 = std::ostream::operator<<(poVar9,(bool)phVar16[0x20]);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x105af2,7);
+          poVar11 = (ostream *)android::hardware::operator<<(poVar11,phVar18);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105c82,9);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,*(ulong *)(phVar18 + 0x10));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105749,8);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,*(ulong *)(phVar18 + 0x18));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x10569c,0xb)
+          ;
+          cVar6 = std::ostream::operator<<(poVar11,(bool)phVar18[0x20]);
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_a0);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_a0);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_a0);
-          std::ostream::put(cVar5);
+          std::ostream::put(cVar6);
           std::ostream::flush();
-          phVar16 = phVar16 + 0x28;
-        } while (phVar16 != phVar21);
+          phVar18 = phVar18 + 0x28;
+        } while (phVar18 != phVar22);
       }
       hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::~hidl_vec
                 ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)&local_88);
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getCurrentTemperatures:",0x17);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x106020,0x17);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
       local_1d0 = (hidl_string *)0x0;
       uStack_1c8 = 0x100000000;
       local_88 = (hidl_string *)CONCAT44(local_88._4_4_,3);
-      uVar11 = ThermalHelper::fillCurrentTemperatures
-                         (this_00,false,(TemperatureType *)&local_88,(hidl_vec *)&local_1d0);
-      if ((uVar11 & 1) == 0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"Failed to getCurrentTemperatures.",0x21);
+      bVar7 = ThermalHelper::fillCurrentTemperatures
+                        (this_00,0,(int *)&local_88,
+                         (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_1d0);
+      if (!bVar7) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105be0,0x21);
         std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
+        plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+        (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)poVar9);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
       }
       if ((int)uStack_1c8 != 0) {
-        phVar21 = local_1d0 + (uStack_1c8 & 0xffffffff) * 0x20;
-        phVar16 = local_1d0;
+        phVar22 = local_1d0 + (uStack_1c8 & 0xffffffff) * 0x20;
+        phVar18 = local_1d0;
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," Type: ",7);
-          toString((V2_0 *)&local_88,*(undefined4 *)phVar16);
-          uVar11 = (ulong)local_88 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_88 | 1);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x105b15,7);
+          toString((string *)&local_88,*(int *)phVar18);
+          uVar13 = (ulong)local_88 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_88 | 1);
           if (((ulong)local_88 & 1) != 0) {
-            uVar11 = uStack_80;
-            pcVar14 = local_78;
+            uVar13 = uStack_80;
+            pvVar2 = local_78;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105af2,7);
+          poVar11 = (ostream *)android::hardware::operator<<(poVar11,phVar18 + 8);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105abb,0xf)
           ;
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Name: ",7);
-          poVar9 = (ostream *)android::hardware::operator<<(poVar9,phVar16 + 8);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," CurrentValue: ",0xf);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,*(float *)(phVar16 + 0x18));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," ThrottlingStatus: ",0x13);
-          toString((V2_0 *)&local_a0,*(undefined4 *)(phVar16 + 0x1c));
-          uVar11 = (ulong)local_a0 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_a0 | 1);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,*(float *)(phVar18 + 0x18));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,0x105938,0x13);
+          toString((string *)&local_a0,*(uint *)(phVar18 + 0x1c));
+          uVar13 = (ulong)local_a0 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_a0 | 1);
           if (((ulong)local_a0 & 1) != 0) {
-            uVar11 = local_98;
-            pcVar14 = local_90;
+            uVar13 = local_98;
+            pvVar2 = local_90;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
-          ;
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_1b8);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_1b8);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_1b8);
-          std::ostream::put((char)poVar9);
+          std::ostream::put((char)poVar11);
           std::ostream::flush();
           if (((ulong)local_a0 & 1) != 0) {
             operator_delete(local_90);
@@ -2663,147 +2675,151 @@ LAB_0010b57c:
           if (((ulong)local_88 & 1) != 0) {
             operator_delete(local_78);
           }
-          phVar16 = phVar16 + 0x20;
-        } while (phVar16 != phVar21);
+          phVar18 = phVar18 + 0x20;
+        } while (phVar18 != phVar22);
       }
       hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
                 ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_1d0);
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getTemperatureThresholds:",0x19);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x105c8c,0x19);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
-      local_a0 = (undefined4 *)0x0;
+      local_a0 = (int *)0x0;
       local_98 = 0x100000000;
       local_88 = (hidl_string *)CONCAT44(local_88._4_4_,3);
-      uVar11 = ThermalHelper::fillTemperatureThresholds
-                         (this_00,false,(TemperatureType *)&local_88,(hidl_vec *)&local_a0);
-      if ((uVar11 & 1) == 0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"Failed to getTemperatureThresholds.",0x23);
+      bVar7 = ThermalHelper::fillTemperatureThresholds
+                        (this_00,0,(int *)&local_88,
+                         (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)
+                         &local_a0);
+      if (!bVar7) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105752,0x23);
         std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
+        plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+        (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)poVar9);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
       }
       if ((int)local_98 != 0) {
-        puVar17 = local_a0 + (local_98 & 0xffffffff) * 0x16;
-        puVar13 = local_a0;
+        piVar19 = local_a0 + (local_98 & 0xffffffff) * 0x16;
+        piVar23 = local_a0;
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," Type: ",7);
-          toString((V2_0 *)&local_88,*puVar13);
-          uVar11 = (ulong)local_88 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_88 | 1);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x105b15,7);
+          toString((string *)&local_88,*piVar23);
+          uVar13 = (ulong)local_88 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_88 | 1);
           if (((ulong)local_88 & 1) != 0) {
-            uVar11 = uStack_80;
-            pcVar14 = local_78;
+            uVar13 = uStack_80;
+            pvVar2 = local_78;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
-          ;
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Name: ",7);
-          android::hardware::operator<<(poVar9,(hidl_string *)(puVar13 + 2));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105af2,7);
+          android::hardware::operator<<(poVar11,(hidl_string *)(piVar23 + 2));
           if (((ulong)local_88 & 1) != 0) {
             operator_delete(local_78);
           }
           std::__put_character_sequence<char,std::char_traits<char>>
-                    ((ostream *)&local_1a8," hotThrottlingThreshold: [",0x1a);
-          lVar8 = 0x18;
+                    ((ostream *)&local_1a8,0x105c02,0x1a);
+          lVar10 = 0x18;
           do {
-            poVar9 = (ostream *)
-                     std::ostream::operator<<
-                               ((ostream *)&local_1a8,*(float *)((long)puVar13 + lVar8));
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar9," ",1);
-            lVar8 = lVar8 + 4;
-          } while (lVar8 != 0x34);
+            poVar11 = (ostream *)
+                      std::ostream::operator<<
+                                ((ostream *)&local_1a8,*(float *)((long)piVar23 + lVar10));
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x1057cb,1);
+            lVar10 = lVar10 + 4;
+          } while (lVar10 != 0x34);
           std::__put_character_sequence<char,std::char_traits<char>>
-                    ((ostream *)&local_1a8,"] coldThrottlingThreshold: [",0x1c);
-          lVar8 = 0x34;
+                    ((ostream *)&local_1a8,0x1055f0,0x1c);
+          lVar10 = 0x34;
           do {
-            poVar9 = (ostream *)
-                     std::ostream::operator<<
-                               ((ostream *)&local_1a8,*(float *)((long)puVar13 + lVar8));
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar9," ",1);
-            lVar8 = lVar8 + 4;
-          } while (lVar8 != 0x50);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8,"] vrThrottlingThreshold: ",0x19);
-          std::ostream::operator<<(poVar9,(float)puVar13[0x14]);
+            poVar11 = (ostream *)
+                      std::ostream::operator<<
+                                ((ostream *)&local_1a8,*(float *)((long)piVar23 + lVar10));
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x1057cb,1);
+            lVar10 = lVar10 + 4;
+          } while (lVar10 != 0x50);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x10560d,0x19);
+          std::ostream::operator<<(poVar11,(float)piVar23[0x14]);
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_88);
           std::ostream::put((char)&local_1a8);
           std::ostream::flush();
-          puVar13 = puVar13 + 0x16;
-        } while (puVar13 != puVar17);
+          piVar23 = piVar23 + 0x16;
+        } while (piVar23 != piVar19);
       }
       hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::~hidl_vec
                 ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)&local_a0);
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getCurrentCoolingDevices:",0x19);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x105e67,0x19);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
       local_1b8 = (uint *)0x0;
       local_1b0 = 0x100000000;
-      uVar11 = ThermalHelper::fillCurrentCoolingDevices(this_00,0,2,&local_1b8);
-      if ((uVar11 & 1) == 0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"Failed to getCurrentCoolingDevices.",0x23);
+      bVar7 = ThermalHelper::fillCurrentCoolingDevices
+                        (this_00,0,2,
+                         (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_1b8);
+      if (!bVar7) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x1058b8,0x23);
         std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
+        plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+        (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)poVar9);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
       }
       if ((int)local_1b0 != 0) {
-        puVar20 = local_1b8 + (local_1b0 & 0xffffffff) * 8;
-        puVar18 = local_1b8;
+        puVar1 = local_1b8 + (local_1b0 & 0xffffffff) * 8;
+        puVar20 = local_1b8;
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," Type: ",7);
-          switch(*puVar18) {
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x105b15,7);
+          switch(*puVar20) {
           case 0:
-            pcVar14 = "FAN";
+            pcVar16 = "FAN";
             break;
           case 1:
-            pcVar14 = "BATTERY";
+            pcVar16 = "BATTERY";
             break;
           case 2:
-            pcVar14 = "CPU";
+            pcVar16 = "CPU";
             break;
           case 3:
-            pcVar14 = "GPU";
+            pcVar16 = "GPU";
             break;
           case 4:
-            pcVar14 = "MODEM";
+            pcVar16 = "MODEM";
             break;
           case 5:
-            pcVar14 = "NPU";
+            pcVar16 = "NPU";
             break;
           case 6:
-            pcVar14 = "COMPONENT";
+            pcVar16 = "COMPONENT";
             break;
           default:
             uStack_80 = 0;
-            local_78 = (char *)0x0;
+            local_78 = (void *)0x0;
             local_88 = (hidl_string *)0x0;
-            details::toHexString<unsigned_int,unsigned_int>(*puVar18,true);
-            pcVar14 = (char *)((ulong)&local_a0 | 1);
+            details::toHexString<unsigned_int,unsigned_int>((ulong *)&local_a0,*puVar20,1);
+            pvVar2 = (void *)((ulong)&local_a0 | 1);
             if (((ulong)local_a0 & 1) != 0) {
-              pcVar14 = local_90;
+              pvVar2 = local_90;
             }
-            std::string::append((char *)&local_88,(ulong)pcVar14);
+            std::string::append((char *)&local_88,(ulong)pvVar2);
             if (((ulong)local_a0 & 1) != 0) {
               operator_delete(local_90);
             }
@@ -2812,207 +2828,206 @@ LAB_0010b57c:
             local_1c0 = local_78;
             goto LAB_0010c030;
           }
-          std::string::string<decltype(nullptr)>((string *)&local_1d0,pcVar14);
+          std::string::string<decltype(nullptr)>((string *)&local_1d0,pcVar16);
 LAB_0010c030:
-          uVar11 = (ulong)local_1d0 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_1d0 | 1);
+          uVar13 = (ulong)local_1d0 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_1d0 | 1);
           if (((ulong)local_1d0 & 1) != 0) {
-            uVar11 = uStack_1c8;
-            pcVar14 = local_1c0;
+            uVar13 = uStack_1c8;
+            pvVar2 = local_1c0;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105af2,7);
+          poVar11 = (ostream *)android::hardware::operator<<(poVar11,(hidl_string *)(puVar20 + 2));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105abb,0xf)
           ;
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Name: ",7);
-          poVar9 = (ostream *)android::hardware::operator<<(poVar9,(hidl_string *)(puVar18 + 2));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9," CurrentValue: ",0xf);
-          cVar5 = std::ostream::operator<<(poVar9,*(ulong *)(puVar18 + 6));
+          cVar6 = std::ostream::operator<<(poVar11,*(ulong *)(puVar20 + 6));
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_88);
-          std::ostream::put(cVar5);
+          std::ostream::put(cVar6);
           std::ostream::flush();
           if (((ulong)local_1d0 & 1) != 0) {
             operator_delete(local_1c0);
           }
-          puVar18 = puVar18 + 8;
-        } while (puVar18 != puVar20);
+          puVar20 = puVar20 + 8;
+        } while (puVar20 != puVar1);
       }
       hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::~hidl_vec
                 ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)&local_1b8);
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"Callbacks: Total ",0x11);
-      cVar5 = std::ostream::operator<<
-                        (poVar9,*(long *)(this + 0x1b0) - *(long *)(this + 0x1a8) >> 4);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x106113,0x11);
+      cVar6 = std::ostream::operator<<
+                        (poVar11,*(long *)(this + 0x1b0) - *(long *)(this + 0x1a8) >> 4);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put(cVar5);
+      std::ostream::put(cVar6);
       std::ostream::flush();
-      lVar8 = *(long *)(this + 0x1a8);
-      lVar1 = *(long *)(this + 0x1b0);
-      if (lVar8 != lVar1) {
+      lVar10 = *(long *)(this + 0x1a8);
+      lVar3 = *(long *)(this + 0x1b0);
+      if (lVar10 != lVar3) {
         do {
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             ((ostream *)&local_1a8," IsFilter: ",0xb);
-          poVar9 = (ostream *)std::ostream::operator<<(poVar9,*(bool *)(lVar8 + 8));
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9," Type: ",7);
-          toString((V2_0 *)&local_88,*(undefined4 *)(lVar8 + 0xc));
-          uVar11 = (ulong)local_88 >> 1 & 0x7f;
-          pcVar14 = (char *)((ulong)&local_88 | 1);
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              ((ostream *)&local_1a8,0x106060,0xb);
+          poVar11 = (ostream *)std::ostream::operator<<(poVar11,*(bool *)(lVar10 + 8));
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105b15,7);
+          toString((string *)&local_88,*(int *)(lVar10 + 0xc));
+          uVar13 = (ulong)local_88 >> 1 & 0x7f;
+          pvVar2 = (void *)((ulong)&local_88 | 1);
           if (((ulong)local_88 & 1) != 0) {
-            uVar11 = uStack_80;
-            pcVar14 = local_78;
+            uVar13 = uStack_80;
+            pvVar2 = local_78;
           }
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar14,uVar11)
-          ;
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pvVar2,uVar13);
           std::ios_base::getloc();
-          plVar10 = (long *)std::locale::use_facet((id *)&local_a0);
-          (**(code **)(*plVar10 + 0x38))(plVar10,10);
+          plVar12 = (long *)std::locale::use_facet((id *)&local_a0);
+          (**(code **)(*plVar12 + 0x38))(plVar12,10);
           std::locale::~locale((locale *)&local_a0);
-          std::ostream::put((char)poVar9);
+          std::ostream::put((char)poVar11);
           std::ostream::flush();
           if (((ulong)local_88 & 1) != 0) {
             operator_delete(local_78);
           }
-          lVar8 = lVar8 + 0x10;
-        } while (lVar1 != lVar8);
+          lVar10 = lVar10 + 0x10;
+        } while (lVar3 != lVar10);
       }
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"getHysteresis:",0xe);
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x105c58,0xe);
       std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
       std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
+      std::ostream::put((char)poVar11);
       std::ostream::flush();
-      pTVar19 = *(Thermal **)(this + 0xb8);
-      while (pTVar19 != this + 0xc0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8," Name: ",7);
-        uVar11 = (ulong)((byte)pTVar19[0x20] >> 1);
-        pTVar15 = pTVar19 + 0x21;
-        if (((byte)pTVar19[0x20] & 1) != 0) {
-          uVar11 = *(ulong *)(pTVar19 + 0x28);
-          pTVar15 = *(Thermal **)(pTVar19 + 0x30);
+      pTVar21 = *(Thermal **)(this + 0xb8);
+      while (pTVar21 != this + 0xc0) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105af2,7);
+        uVar13 = (ulong)((byte)pTVar21[0x20] >> 1);
+        pTVar17 = pTVar21 + 0x21;
+        if (((byte)pTVar21[0x20] & 1) != 0) {
+          uVar13 = *(ulong *)(pTVar21 + 0x28);
+          pTVar17 = *(Thermal **)(pTVar21 + 0x30);
         }
-        std::__put_character_sequence<char,std::char_traits<char>>(poVar9,(char *)pTVar15,uVar11);
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar11,(long)pTVar17,uVar13);
         std::__put_character_sequence<char,std::char_traits<char>>
-                  ((ostream *)&local_1a8," hotHysteresis: [",0x11);
-        lVar8 = 0;
+                  ((ostream *)&local_1a8,0x105e42,0x11);
+        lVar10 = 0;
         do {
-          poVar9 = (ostream *)
-                   std::ostream::operator<<
-                             ((ostream *)&local_1a8,*(float *)(pTVar19 + lVar8 + 0x74));
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar9," ",1);
-          lVar8 = lVar8 + 4;
-        } while (lVar8 != 0x1c);
+          poVar11 = (ostream *)
+                    std::ostream::operator<<
+                              ((ostream *)&local_1a8,*(float *)(pTVar21 + lVar10 + 0x74));
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x1057cb,1);
+          lVar10 = lVar10 + 4;
+        } while (lVar10 != 0x1c);
         std::__put_character_sequence<char,std::char_traits<char>>
-                  ((ostream *)&local_1a8,"] coldHysteresis: [",0x13);
-        lVar8 = 0;
+                  ((ostream *)&local_1a8,0x105735,0x13);
+        lVar10 = 0;
         do {
-          poVar9 = (ostream *)
-                   std::ostream::operator<<
-                             ((ostream *)&local_1a8,*(float *)(pTVar19 + lVar8 + 0x90));
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar9," ",1);
-          lVar8 = lVar8 + 4;
-        } while (lVar8 != 0x1c);
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8,"]",1);
-        std::ios_base::getloc();
-        plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-        (**(code **)(*plVar10 + 0x38))(plVar10,10);
-        std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)poVar9);
-        std::ostream::flush();
-        pTVar15 = *(Thermal **)(pTVar19 + 8);
-        if (*(Thermal **)(pTVar19 + 8) == (Thermal *)0x0) {
-          pTVar15 = pTVar19 + 0x10;
-          bVar4 = *(Thermal **)*(Thermal **)pTVar15 != pTVar19;
-          pTVar19 = *(Thermal **)pTVar15;
-          if (bVar4) {
-            do {
-              lVar8 = *(long *)pTVar15;
-              pTVar15 = (Thermal *)(lVar8 + 0x10);
-              pTVar19 = *(Thermal **)pTVar15;
-            } while (*(long *)pTVar19 != lVar8);
-          }
-        }
-        else {
-          do {
-            pTVar19 = pTVar15;
-            pTVar15 = *(Thermal **)pTVar19;
-          } while (*(Thermal **)pTVar19 != (Thermal *)0x0);
-        }
-      }
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                         ((ostream *)&local_1a8,"Monitor:",8);
-      std::ios_base::getloc();
-      plVar10 = (long *)std::locale::use_facet((id *)&local_88);
-      (**(code **)(*plVar10 + 0x38))(plVar10,10);
-      std::locale::~locale((locale *)&local_88);
-      std::ostream::put((char)poVar9);
-      std::ostream::flush();
-      pTVar19 = *(Thermal **)(this + 0xb8);
-      while (pTVar19 != this + 0xc0) {
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8," Name: ",7);
-        uVar11 = (ulong)((byte)pTVar19[0x20] >> 1);
-        pTVar15 = pTVar19 + 0x21;
-        if (((byte)pTVar19[0x20] & 1) != 0) {
-          uVar11 = *(ulong *)(pTVar19 + 0x28);
-          pTVar15 = *(Thermal **)(pTVar19 + 0x30);
-        }
-        std::__put_character_sequence<char,std::char_traits<char>>(poVar9,(char *)pTVar15,uVar11);
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_1a8," Monitor: ",10);
-        *(uint *)(poVar9 + *(long *)(*(long *)poVar9 + -0x18) + 8) =
-             *(uint *)(poVar9 + *(long *)(*(long *)poVar9 + -0x18) + 8) | 1;
-        plVar10 = (long *)std::ostream::operator<<(poVar9,(bool)pTVar19[0xb4]);
-        *(uint *)((long)plVar10 + *(long *)(*plVar10 + -0x18) + 8) =
-             *(uint *)((long)plVar10 + *(long *)(*plVar10 + -0x18) + 8) & 0xfffffffe;
+          poVar11 = (ostream *)
+                    std::ostream::operator<<
+                              ((ostream *)&local_1a8,*(float *)(pTVar21 + lVar10 + 0x90));
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x1057cb,1);
+          lVar10 = lVar10 + 4;
+        } while (lVar10 != 0x1c);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105afa,1);
         std::ios_base::getloc();
         plVar12 = (long *)std::locale::use_facet((id *)&local_88);
         (**(code **)(*plVar12 + 0x38))(plVar12,10);
         std::locale::~locale((locale *)&local_88);
-        std::ostream::put((char)plVar10);
+        std::ostream::put((char)poVar11);
         std::ostream::flush();
-        pTVar15 = *(Thermal **)(pTVar19 + 8);
-        if (*(Thermal **)(pTVar19 + 8) == (Thermal *)0x0) {
-          pTVar15 = pTVar19 + 0x10;
-          bVar4 = *(Thermal **)*(Thermal **)pTVar15 != pTVar19;
-          pTVar19 = *(Thermal **)pTVar15;
-          if (bVar4) {
+        pTVar17 = *(Thermal **)(pTVar21 + 8);
+        if (*(Thermal **)(pTVar21 + 8) == (Thermal *)0x0) {
+          pTVar17 = pTVar21 + 0x10;
+          bVar7 = *(Thermal **)*(Thermal **)pTVar17 != pTVar21;
+          pTVar21 = *(Thermal **)pTVar17;
+          if (bVar7) {
             do {
-              lVar8 = *(long *)pTVar15;
-              pTVar15 = (Thermal *)(lVar8 + 0x10);
-              pTVar19 = *(Thermal **)pTVar15;
-            } while (*(long *)pTVar19 != lVar8);
+              lVar10 = *(long *)pTVar17;
+              pTVar17 = (Thermal *)(lVar10 + 0x10);
+              pTVar21 = *(Thermal **)pTVar17;
+            } while (*(long *)pTVar21 != lVar10);
           }
         }
         else {
           do {
-            pTVar19 = pTVar15;
-            pTVar15 = *(Thermal **)pTVar19;
-          } while (*(Thermal **)pTVar19 != (Thermal *)0x0);
+            pTVar21 = pTVar17;
+            pTVar17 = *(Thermal **)pTVar21;
+          } while (*(Thermal **)pTVar21 != (Thermal *)0x0);
+        }
+      }
+      poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                          ((ostream *)&local_1a8,0x1060e6,8);
+      std::ios_base::getloc();
+      plVar12 = (long *)std::locale::use_facet((id *)&local_88);
+      (**(code **)(*plVar12 + 0x38))(plVar12,10);
+      std::locale::~locale((locale *)&local_88);
+      std::ostream::put((char)poVar11);
+      std::ostream::flush();
+      pTVar21 = *(Thermal **)(this + 0xb8);
+      while (pTVar21 != this + 0xc0) {
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x105af2,7);
+        uVar13 = (ulong)((byte)pTVar21[0x20] >> 1);
+        pTVar17 = pTVar21 + 0x21;
+        if (((byte)pTVar21[0x20] & 1) != 0) {
+          uVar13 = *(ulong *)(pTVar21 + 0x28);
+          pTVar17 = *(Thermal **)(pTVar21 + 0x30);
+        }
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar11,(long)pTVar17,uVar13);
+        poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_1a8,0x106038,10);
+        *(uint *)(poVar11 + *(long *)(*(long *)poVar11 + -0x18) + 8) =
+             *(uint *)(poVar11 + *(long *)(*(long *)poVar11 + -0x18) + 8) | 1;
+        plVar12 = (long *)std::ostream::operator<<(poVar11,(bool)pTVar21[0xb4]);
+        *(uint *)((long)plVar12 + *(long *)(*plVar12 + -0x18) + 8) =
+             *(uint *)((long)plVar12 + *(long *)(*plVar12 + -0x18) + 8) & 0xfffffffe;
+        std::ios_base::getloc();
+        plVar14 = (long *)std::locale::use_facet((id *)&local_88);
+        (**(code **)(*plVar14 + 0x38))(plVar14,10);
+        std::locale::~locale((locale *)&local_88);
+        std::ostream::put((char)plVar12);
+        std::ostream::flush();
+        pTVar17 = *(Thermal **)(pTVar21 + 8);
+        if (*(Thermal **)(pTVar21 + 8) == (Thermal *)0x0) {
+          pTVar17 = pTVar21 + 0x10;
+          bVar7 = *(Thermal **)*(Thermal **)pTVar17 != pTVar21;
+          pTVar21 = *(Thermal **)pTVar17;
+          if (bVar7) {
+            do {
+              lVar10 = *(long *)pTVar17;
+              pTVar17 = (Thermal *)(lVar10 + 0x10);
+              pTVar21 = *(Thermal **)pTVar17;
+            } while (*(long *)pTVar21 != lVar10);
+          }
+        }
+        else {
+          do {
+            pTVar21 = pTVar17;
+            pTVar17 = *(Thermal **)pTVar21;
+          } while (*(Thermal **)pTVar21 != (Thermal *)0x0);
         }
       }
     }
-    std::stringbuf::str();
-    uVar11 = android::base::WriteStringToFd((string *)&local_88,__fd);
-    if (((uVar11 & 1) == 0) && (iVar6 = android::base::GetMinimumLogSeverity(), iVar6 < 5)) {
-      puVar13 = (undefined4 *)__errno();
-      uVar2 = *puVar13;
+    std::stringbuf::str((ulong *)&local_88,(streambuf *)local_1a0);
+    uVar13 = android::base::WriteStringToFd((string *)&local_88,__fd);
+    if (((uVar13 & 1) == 0) && (iVar8 = android::base::GetMinimumLogSeverity(), iVar8 < 5)) {
+      puVar15 = (undefined4 *)__errno();
+      uVar4 = *puVar15;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)&local_a0,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x1ce,0
-                 ,4,"android.hardware.thermal@2.0-service.monterey",uVar2);
-      poVar9 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar9,"Failed to dump state to fd",0x1a);
+                 ,4,"android.hardware.thermal@2.0-service.monterey",uVar4);
+      poVar11 = (ostream *)android::base::LogMessage::stream();
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105c67,0x1a);
       android::base::LogMessage::~LogMessage((LogMessage *)&local_a0);
-      *puVar13 = uVar2;
+      *puVar15 = uVar4;
     }
     fsync(__fd);
     if (((ulong)local_88 & 1) != 0) {
@@ -3028,12 +3043,12 @@ LAB_0010c030:
     std::ostream::~ostream((ostream *)&local_1a8);
     std::ios::~ios((ios *)local_138);
   }
-  *(undefined1 *)(in_x8 + 4) = 0;
-  in_x8[1] = 0;
-  *in_x8 = 0;
-  in_x8[3] = 0;
-  in_x8[2] = 0;
-  if (*(long *)(lVar3 + 0x28) == local_70) {
+  *(undefined1 *)(param_1_00 + 4) = 0;
+  param_1_00[1] = 0;
+  *param_1_00 = 0;
+  param_1_00[3] = 0;
+  param_1_00[2] = 0;
+  if (*(long *)(lVar5 + 0x28) == local_70) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -3041,7 +3056,7 @@ LAB_0010c030:
 }
 
 
-// ==== 0010c7d0  ~ostringstream  size=120
+// ==== 0010c7d0  std::ostringstream::~ostringstream  size=120
 
 /* std::ostringstream::~ostringstream() */
 
@@ -3061,7 +3076,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0010c848  isRemote  size=8
+// ==== 0010c848  android::hardware::thermal::V2_0::IThermal::isRemote  size=8
 
 /* android::hardware::thermal::V2_0::IThermal::isRemote() const */
 
@@ -3072,11 +3087,11 @@ undefined8 android::hardware::thermal::V2_0::IThermal::isRemote(void)
 }
 
 
-// ==== 0010c850  ~IThermal  size=4
+// ==== 0010c850  android::hardware::thermal::V2_0::IThermal::~IThermal  size=4
 
 /* virtual thunk to android::hardware::thermal::V2_0::IThermal::~IThermal() */
 
-void __thiscall android::hardware::thermal::V2_0::IThermal::~IThermal(IThermal *this)
+void __thiscall android::hardware::thermal::V2_0::IThermal::~IThermal(void)
 
 {
   code *pcVar1;
@@ -3087,7 +3102,7 @@ void __thiscall android::hardware::thermal::V2_0::IThermal::~IThermal(IThermal *
 }
 
 
-// ==== 0010c854  ~IBase  size=8
+// ==== 0010c854  android::hidl::base::V1_0::IBase::~IBase  size=8
 
 /* android::hidl::base::V1_0::IBase::~IBase() */
 
@@ -3099,7 +3114,7 @@ void __thiscall android::hidl::base::V1_0::IBase::~IBase(IBase *this)
 }
 
 
-// ==== 0010c85c  ~IBase  size=40
+// ==== 0010c85c  android::hidl::base::V1_0::IBase::~IBase  size=40
 
 /* android::hidl::base::V1_0::IBase::~IBase() */
 
@@ -3112,7 +3127,7 @@ void __thiscall android::hidl::base::V1_0::IBase::~IBase(IBase *this)
 }
 
 
-// ==== 0010c884  ~IBase  size=20
+// ==== 0010c884  android::hidl::base::V1_0::IBase::~IBase  size=20
 
 /* virtual thunk to android::hidl::base::V1_0::IBase::~IBase() */
 
@@ -3124,7 +3139,7 @@ void __thiscall android::hidl::base::V1_0::IBase::~IBase(IBase *this)
 }
 
 
-// ==== 0010c898  ~IBase  size=48
+// ==== 0010c898  android::hidl::base::V1_0::IBase::~IBase  size=48
 
 /* virtual thunk to android::hidl::base::V1_0::IBase::~IBase() */
 
@@ -3140,34 +3155,34 @@ void __thiscall android::hidl::base::V1_0::IBase::~IBase(IBase *this)
 }
 
 
-// ==== 0010c8c8  ~Thermal  size=44
+// ==== 0010c8c8  android::hardware::thermal::V2_0::implementation::Thermal::~Thermal  size=44
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::~Thermal() */
 
 void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::~Thermal(Thermal *this)
 
 {
-  ~Thermal(this);
+  ~Thermal(this,(long *)&VTT);
   android::RefBase::~RefBase((RefBase *)(this + 0x1d0));
   return;
 }
 
 
-// ==== 0010c8f4  ~Thermal  size=52
+// ==== 0010c8f4  android::hardware::thermal::V2_0::implementation::Thermal::~Thermal  size=52
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::~Thermal() */
 
 void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::~Thermal(Thermal *this)
 
 {
-  ~Thermal(this);
+  ~Thermal(this,(long *)&VTT);
   android::RefBase::~RefBase((RefBase *)(this + 0x1d0));
   operator_delete(this);
   return;
 }
 
 
-// ==== 0010c928  ~Thermal  size=56
+// ==== 0010c928  android::hardware::thermal::V2_0::implementation::Thermal::~Thermal  size=56
 
 /* virtual thunk to android::hardware::thermal::V2_0::implementation::Thermal::~Thermal() */
 
@@ -3177,13 +3192,13 @@ void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::~Ther
   long lVar1;
   
   lVar1 = *(long *)(*(long *)this + -0x18);
-  ~Thermal(this + lVar1);
+  ~Thermal(this + lVar1,(long *)&VTT);
   android::RefBase::~RefBase((RefBase *)(this + lVar1 + 0x1d0));
   return;
 }
 
 
-// ==== 0010c960  ~Thermal  size=16
+// ==== 0010c960  android::hardware::thermal::V2_0::implementation::Thermal::~Thermal  size=16
 
 /* virtual thunk to android::hardware::thermal::V2_0::implementation::Thermal::~Thermal() */
 
@@ -3195,7 +3210,7 @@ void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::~Ther
 }
 
 
-// ==== 0010c970  threadLoop  size=404
+// ==== 0010c970  OVR::OS::PeriodicTask::threadLoop  size=404
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* OVR::OS::PeriodicTask::threadLoop() */
@@ -3205,15 +3220,18 @@ void __thiscall OVR::OS::PeriodicTask::threadLoop(PeriodicTask *this)
 {
   PeriodicTask PVar1;
   long lVar2;
-  undefined8 uVar3;
+  undefined1 auVar3 [16];
   undefined8 uVar4;
-  int iVar5;
-  long lVar6;
+  undefined8 uVar5;
+  undefined1 auVar6 [16];
   PeriodicTask *pPVar7;
   ulong uVar8;
-  long lVar9;
-  undefined8 uVar10;
-  undefined8 uVar11;
+  ulong uVar9;
+  long lVar10;
+  undefined8 extraout_d0;
+  undefined1 auVar11 [16];
+  undefined8 extraout_var;
+  undefined1 auVar12 [16];
   PeriodicTask *local_68;
   char local_60;
   long local_58;
@@ -3232,8 +3250,9 @@ void __thiscall OVR::OS::PeriodicTask::threadLoop(PeriodicTask *this)
   local_68 = this + 0x8c;
   local_60 = '\x01';
   std::mutex::lock();
-  uVar4 = _DAT_001055d0;
-  uVar3 = _DAT_001055c0;
+  auVar6 = _DAT_001055d0;
+  uVar5 = _UNK_001055c8;
+  uVar4 = _DAT_001055c0;
 LAB_0010c9f8:
   do {
     PVar1 = this[0x59];
@@ -3245,19 +3264,25 @@ LAB_0010c9f8:
       }
       if (0 < *(long *)this) {
         std::chrono::steady_clock::now();
-        lVar6 = std::chrono::system_clock::now();
-        lVar9 = *(long *)this;
-        uVar10 = __floatditf(lVar9);
-        uVar10 = __multf3(uVar10,uVar3);
-        uVar10 = __subtf3(uVar4,uVar10);
-        uVar11 = __floatditf(lVar6);
-        uVar11 = __multf3(uVar11,uVar3);
-        lVar6 = (lVar9 + lVar6) * 1000;
-        iVar5 = __cmptf2(uVar11,uVar10);
-        if (-1 < iVar5) {
-          lVar6 = 0x7fffffffffffffff;
+        uVar8 = std::chrono::system_clock::now();
+        uVar9 = *(ulong *)this;
+        auVar11 = __floatditf(uVar9);
+        auVar12._8_8_ = uVar5;
+        auVar12._0_8_ = uVar4;
+        auVar11 = __multf3(auVar11,auVar12);
+        __subtf3(auVar6,auVar11);
+        auVar11 = __floatditf(uVar8);
+        auVar3._8_8_ = uVar5;
+        auVar3._0_8_ = uVar4;
+        auVar12 = __multf3(auVar11,auVar3);
+        auVar11._8_8_ = extraout_var;
+        auVar11._0_8_ = extraout_d0;
+        lVar10 = (uVar9 + uVar8) * 1000;
+        uVar8 = __cmptf2(auVar12,auVar11);
+        if (-1 < (int)uVar8) {
+          lVar10 = 0x7fffffffffffffff;
         }
-        std::condition_variable::__do_timed_wait(this + 0x5c,&local_68,lVar6);
+        std::condition_variable::__do_timed_wait(this + 0x5c,&local_68,lVar10);
         std::chrono::steady_clock::now();
         goto LAB_0010c9f8;
       }
@@ -3281,12 +3306,12 @@ LAB_0010cac0:
       std::__throw_bad_function_call();
     }
     (**(code **)(**(long **)(this + 0x40) + 0x30))();
-    FUN_0010cb44(&local_68);
+    FUN_0010cb44((long *)&local_68);
   } while( true );
 }
 
 
-// ==== 0010cb04  unlock  size=64
+// ==== 0010cb04  std::unique_lock<std::mutex>::unlock  size=64
 
 /* std::unique_lock<std::mutex>::unlock() */
 
@@ -3334,9 +3359,8 @@ void FUN_0010cb44(long *param_1)
 }
 
 
-// ==== 0010cb9c  __throw_bad_function_call  size=12
+// ==== 0010cb9c  std::__throw_bad_function_call  size=12
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_function_call() */
 
 void std::__throw_bad_function_call(void)
@@ -3367,14 +3391,13 @@ FUN_0010cba8(unique_ptr<std::__thread_struct,std::default_delete<std::__thread_s
                                           ((long)*(ulong *)(param_1 + 0x10) >> 1)));
   }
   (*pcVar2)();
-  std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
-            (param_1,(__thread_struct *)0x0);
+  std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset(param_1,0);
   operator_delete(param_1);
   return 0;
 }
 
 
-// ==== 0010cc0c  reset  size=60
+// ==== 0010cc0c  std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset  size=60
 
 /* std::unique_ptr<std::__thread_struct, std::default_delete<std::__thread_struct>
    >::reset(std::__thread_struct*) */
@@ -3382,13 +3405,13 @@ FUN_0010cba8(unique_ptr<std::__thread_struct,std::default_delete<std::__thread_s
 void __thiscall
 std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
           (unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *this,
-          __thread_struct *param_1)
+          undefined8 param_1)
 
 {
   __thread_struct *this_00;
   
   this_00 = *(__thread_struct **)this;
-  *(__thread_struct **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (__thread_struct *)0x0) {
     std::__thread_struct::~__thread_struct(this_00);
     operator_delete(this_00);
@@ -3398,7 +3421,7 @@ std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>:
 }
 
 
-// ==== 0010cc48  string<decltype(nullptr)>  size=152
+// ==== 0010cc48  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -3409,6 +3432,7 @@ void __thiscall std::string::string<decltype(nullptr)>(string *this,char *param_
   uint uVar2;
   size_t __n;
   ulong extraout_x1;
+  ulong *extraout_x8;
   string *__dest;
   ulong uVar3;
   undefined **ppuStack_1a8;
@@ -3456,7 +3480,7 @@ void __thiscall std::string::string<decltype(nullptr)>(string *this,char *param_
     *(uint *)((long)appuStack_1a0 + (long)ppuStack_1a8[-3]) =
          *(uint *)((long)appuStack_1a0 + (long)ppuStack_1a8[-3]) & 0xffffffb5 | 8;
     std::ostream::operator<<((ostream *)&ppuStack_1a8,uVar2);
-    stringbuf::str();
+    stringbuf::str(extraout_x8,(streambuf *)appuStack_1a0);
     ppuStack_1a8 = &PTR__ostringstream_00116158;
     appuStack_1a0[0] = &PTR__stringbuf_00116210;
     appuStack_138[0] = &PTR__ostringstream_00116180;
@@ -3491,12 +3515,13 @@ LAB_0010ccc4:
 }
 
 
-// ==== 0010cce0  toHexString<unsigned_int,unsigned_int>  size=360
+// ==== 0010cce0  android::hardware::details::toHexString<unsigned_int,unsigned_int>  size=360
 
 /* std::string android::hardware::details::toHexString<unsigned int, unsigned int>(unsigned int,
    bool) */
 
-void android::hardware::details::toHexString<unsigned_int,unsigned_int>(uint param_1,bool param_2)
+void android::hardware::details::toHexString<unsigned_int,unsigned_int>
+               (ulong *param_1_00,uint param_2,ulong param_3)
 
 {
   long lVar1;
@@ -3528,14 +3553,14 @@ void android::hardware::details::toHexString<unsigned_int,unsigned_int>(uint par
   uStack_118 = 0;
   local_120 = (void *)0x0;
   local_110 = 0x10;
-  if (param_2) {
+  if ((param_3 & 1) != 0) {
     *(uint *)((long)local_170 + (long)local_178[-3]) =
          *(uint *)((long)local_170 + (long)local_178[-3]) | 0x200;
   }
   *(uint *)((long)local_170 + (long)local_178[-3]) =
        *(uint *)((long)local_170 + (long)local_178[-3]) & 0xffffffb5 | 8;
-  std::ostream::operator<<((ostream *)&local_178,param_1);
-  std::stringbuf::str();
+  std::ostream::operator<<((ostream *)&local_178,param_2);
+  std::stringbuf::str(param_1_00,(streambuf *)local_170);
   local_178 = &PTR__ostringstream_00116158;
   local_170[0] = &PTR__stringbuf_00116210;
   local_108[0] = &PTR__ostringstream_00116180;
@@ -3553,11 +3578,11 @@ void android::hardware::details::toHexString<unsigned_int,unsigned_int>(uint par
 }
 
 
-// ==== 0010ce48  toHexString<int,int>  size=360
+// ==== 0010ce48  android::hardware::details::toHexString<int,int>  size=360
 
 /* std::string android::hardware::details::toHexString<int, int>(int, bool) */
 
-void android::hardware::details::toHexString<int,int>(int param_1,bool param_2)
+void android::hardware::details::toHexString<int,int>(ulong *param_1_00,int param_2,ulong param_3)
 
 {
   long lVar1;
@@ -3589,14 +3614,14 @@ void android::hardware::details::toHexString<int,int>(int param_1,bool param_2)
   uStack_118 = 0;
   local_120 = (void *)0x0;
   local_110 = 0x10;
-  if (param_2) {
+  if ((param_3 & 1) != 0) {
     *(uint *)((long)local_170 + (long)local_178[-3]) =
          *(uint *)((long)local_170 + (long)local_178[-3]) | 0x200;
   }
   *(uint *)((long)local_170 + (long)local_178[-3]) =
        *(uint *)((long)local_170 + (long)local_178[-3]) & 0xffffffb5 | 8;
-  std::ostream::operator<<((ostream *)&local_178,param_1);
-  std::stringbuf::str();
+  std::ostream::operator<<((ostream *)&local_178,param_2);
+  std::stringbuf::str(param_1_00,(streambuf *)local_170);
   local_178 = &PTR__ostringstream_00116158;
   local_170[0] = &PTR__stringbuf_00116210;
   local_108[0] = &PTR__ostringstream_00116180;
@@ -3614,7 +3639,7 @@ void android::hardware::details::toHexString<int,int>(int param_1,bool param_2)
 }
 
 
-// ==== 0010cfb0  ~ostringstream  size=128
+// ==== 0010cfb0  std::ostringstream::~ostringstream  size=128
 
 /* virtual thunk to std::ostringstream::~ostringstream() */
 
@@ -3637,7 +3662,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0010d030  ~ostringstream  size=128
+// ==== 0010d030  std::ostringstream::~ostringstream  size=128
 
 /* std::ostringstream::~ostringstream() */
 
@@ -3658,7 +3683,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0010d0b0  ~ostringstream  size=136
+// ==== 0010d0b0  std::ostringstream::~ostringstream  size=136
 
 /* virtual thunk to std::ostringstream::~ostringstream() */
 
@@ -3682,7 +3707,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0010d138  ~stringbuf  size=60
+// ==== 0010d138  std::stringbuf::~stringbuf  size=60
 
 /* std::stringbuf::~stringbuf() */
 
@@ -3698,7 +3723,7 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 0010d174  ~stringbuf  size=68
+// ==== 0010d174  std::stringbuf::~stringbuf  size=68
 
 /* std::stringbuf::~stringbuf() */
 
@@ -3715,12 +3740,12 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 0010d1b8  seekoff  size=244
+// ==== 0010d1b8  std::stringbuf::seekoff  size=244
 
 /* std::stringbuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
 
 undefined1  [16] __thiscall
-std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
+std::stringbuf::seekoff(stringbuf *this,long param_1,int param_2,uint param_3)
 
 {
   ulong uVar1;
@@ -3738,10 +3763,10 @@ std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
     *(ulong *)(this + 0x58) = uVar5;
     uVar4 = uVar5;
   }
-  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
+  if (((param_3 & 0x18) != 0) && ((param_2 != 1 || ((param_3 & 0x18) != 0x18)))) {
     if (uVar4 == 0) {
       lVar7 = 0;
-      if (param_3 != 0) goto LAB_0010d21c;
+      if (param_2 != 0) goto LAB_0010d21c;
 LAB_0010d208:
       lVar8 = 0;
     }
@@ -3753,12 +3778,12 @@ LAB_0010d208:
         psVar6 = *(stringbuf **)(this + 0x50);
       }
       lVar7 = uVar4 - (long)psVar6;
-      if (param_3 == 0) goto LAB_0010d208;
+      if (param_2 == 0) goto LAB_0010d208;
 LAB_0010d21c:
       lVar8 = lVar7;
-      if (param_3 != 2) {
-        if (param_3 != 1) goto LAB_0010d278;
-        if ((param_4 >> 3 & 1) == 0) {
+      if (param_2 != 2) {
+        if (param_2 != 1) goto LAB_0010d278;
+        if ((param_3 >> 3 & 1) == 0) {
           lVar8 = uVar5 - *(long *)(this + 0x28);
         }
         else {
@@ -3770,14 +3795,14 @@ LAB_0010d21c:
     uVar3 = 0xffffffffffffffff;
     if (((long)uVar1 < 0) || (lVar7 < (long)uVar1)) goto LAB_0010d27c;
     if ((uVar1 == 0) ||
-       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
-        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
-      if ((param_4 >> 3 & 1) != 0) {
+       ((((param_3 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
+        (((param_3 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
+      if ((param_3 >> 3 & 1) != 0) {
         *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar1;
         *(ulong *)(this + 0x20) = uVar4;
       }
       uVar3 = uVar1;
-      if ((param_4 >> 4 & 1) != 0) {
+      if ((param_3 >> 4 & 1) != 0) {
         *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar1;
       }
       goto LAB_0010d27c;
@@ -3792,21 +3817,21 @@ LAB_0010d27c:
 }
 
 
-// ==== 0010d2ac  seekpos  size=20
+// ==== 0010d2ac  std::stringbuf::seekpos  size=20
 
 /* std::stringbuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
 
-void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_2,undefined8 param_3)
+void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0010d2bc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)this + 0x20))(this,param_3,0);
+  (**(code **)(*(long *)this + 0x20))(this,param_2,0);
   return;
 }
 
 
-// ==== 0010d2c0  underflow  size=80
+// ==== 0010d2c0  std::stringbuf::underflow  size=80
 
 /* std::stringbuf::underflow() */
 
@@ -3836,11 +3861,11 @@ ulong __thiscall std::stringbuf::underflow(stringbuf *this)
 }
 
 
-// ==== 0010d310  pbackfail  size=112
+// ==== 0010d310  std::stringbuf::pbackfail  size=112
 
 /* std::stringbuf::pbackfail(int) */
 
-int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
+uint __thiscall std::stringbuf::pbackfail(stringbuf *this,uint param_1)
 
 {
   ulong uVar1;
@@ -3854,27 +3879,27 @@ int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
   }
   uVar2 = *(ulong *)(this + 0x18);
   if (*(ulong *)(this + 0x10) < uVar2) {
-    if (param_1 == -1) {
+    if (param_1 == 0xffffffff) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       return 0;
     }
-    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xffU))) {
+    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xff))) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       *(char *)(uVar2 - 1) = (char)param_1;
       return param_1;
     }
   }
-  return -1;
+  return 0xffffffff;
 }
 
 
-// ==== 0010d380  overflow  size=384
+// ==== 0010d380  std::stringbuf::overflow  size=384
 
 /* std::stringbuf::overflow(int) */
 
-ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
+ulong __thiscall std::stringbuf::overflow(stringbuf *this,uint param_1)
 
 {
   long lVar1;
@@ -3889,7 +3914,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
   long lVar10;
   stringbuf *local_58;
   
-  if (param_1 == -1) {
+  if (param_1 == 0xffffffff) {
     uVar3 = 0;
   }
   else {
@@ -3963,30 +3988,31 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
 }
 
 
-// ==== 0010d500  ~Thermal  size=80
+// ==== 0010d500  android::hardware::thermal::V2_0::implementation::Thermal::~Thermal  size=80
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::~Thermal() */
 
-void __thiscall android::hardware::thermal::V2_0::implementation::Thermal::~Thermal(Thermal *this)
+void __thiscall
+android::hardware::thermal::V2_0::implementation::Thermal::~Thermal(Thermal *this,long *param_1)
 
 {
-  long *in_x1;
   long lVar1;
   
-  lVar1 = *in_x1;
+  lVar1 = *param_1;
   *(long *)this = lVar1;
-  *(long *)(this + *(long *)(lVar1 + -0x18)) = in_x1[7];
+  *(long *)(this + *(long *)(lVar1 + -0x18)) = param_1[7];
   std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset
             ((unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>> *)
-             (this + 0x1c8),(PeriodicTask *)0x0);
-  FUN_0010d73c(this + 0x1a8);
+             (this + 0x1c8),0);
+  FUN_0010d73c((__vector_base<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
+                *)(this + 0x1a8));
   std::mutex::~mutex((mutex *)(this + 0x180));
   ThermalHelper::~ThermalHelper((ThermalHelper *)(this + 0x10));
   return;
 }
 
 
-// ==== 0010d550  ~ThermalHelper  size=148
+// ==== 0010d550  android::hardware::thermal::V2_0::implementation::ThermalHelper::~ThermalHelper  size=148
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::~ThermalHelper() */
 
@@ -3997,18 +4023,18 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::~ThermalHelper(
   ThermalHelper *pTVar1;
   code *pcVar2;
   
-  FUN_0010d7d4(this + 0x150,*(undefined8 *)(this + 0x158));
+  FUN_0010d7d4(this + 0x150,*(undefined8 **)(this + 0x158));
   std::condition_variable::~condition_variable((condition_variable *)(this + 0x118));
   std::condition_variable::~condition_variable((condition_variable *)(this + 0xe8));
   std::mutex::~mutex((mutex *)(this + 0xc0));
   std::
   __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
   ::destroy((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-             *)(this + 0xa8),*(__tree_node **)(this + 0xb0));
+             *)(this + 0xa8),*(undefined8 **)(this + 0xb0));
   std::
   __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
   ::destroy((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
-             *)(this + 0x90),*(__tree_node **)(this + 0x98));
+             *)(this + 0x90),*(undefined8 **)(this + 0x98));
   pTVar1 = *(ThermalHelper **)(this + 0x80);
   if (this + 0x60 == pTVar1) {
     pcVar2 = *(code **)(*(long *)pTVar1 + 0x20);
@@ -4019,13 +4045,13 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::~ThermalHelper(
   }
   (*pcVar2)();
 LAB_0010d5cc:
-  FUN_0010d8c4(this + 0x28);
-  FUN_0010d8c4(this);
+  FUN_0010d8c4((undefined8 *)(this + 0x28));
+  FUN_0010d8c4((undefined8 *)this);
   return;
 }
 
 
-// ==== 0010d5e4  reset  size=60
+// ==== 0010d5e4  std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset  size=60
 
 /* std::unique_ptr<OVR::OS::PeriodicTask, std::default_delete<OVR::OS::PeriodicTask>
    >::reset(OVR::OS::PeriodicTask*) */
@@ -4033,13 +4059,13 @@ LAB_0010d5cc:
 void __thiscall
 std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset
           (unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>> *this,
-          PeriodicTask *param_1)
+          undefined8 param_1)
 
 {
   PeriodicTask *this_00;
   
   this_00 = *(PeriodicTask **)this;
-  *(PeriodicTask **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (PeriodicTask *)0x0) {
     OVR::OS::PeriodicTask::~PeriodicTask(this_00);
     operator_delete(this_00);
@@ -4049,7 +4075,7 @@ std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>
 }
 
 
-// ==== 0010d620  ~PeriodicTask  size=124
+// ==== 0010d620  OVR::OS::PeriodicTask::~PeriodicTask  size=124
 
 /* OVR::OS::PeriodicTask::~PeriodicTask() */
 
@@ -4081,7 +4107,7 @@ LAB_0010d678:
 }
 
 
-// ==== 0010d69c  stop  size=160
+// ==== 0010d69c  OVR::OS::PeriodicTask::stop  size=160
 
 /* OVR::OS::PeriodicTask::stop() */
 
@@ -4133,7 +4159,7 @@ void FUN_0010d73c(__vector_base<android::hardware::thermal::V2_0::implementation
 }
 
 
-// ==== 0010d774  clear  size=96
+// ==== 0010d774  std::__vector_base<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>::clear  size=96
 
 /* std::__vector_base<android::hardware::thermal::V2_0::implementation::CallbackSetting,
    std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> >::clear() */
@@ -4169,8 +4195,8 @@ void FUN_0010d7d4(undefined8 param_1,undefined8 *param_2)
 
 {
   if (param_2 != (undefined8 *)0x0) {
-    FUN_0010d7d4(param_1,*param_2);
-    FUN_0010d7d4(param_1,param_2[1]);
+    FUN_0010d7d4(param_1,(undefined8 *)*param_2);
+    FUN_0010d7d4(param_1,(undefined8 *)param_2[1]);
     if ((*(byte *)(param_2 + 4) & 1) != 0) {
       operator_delete((void *)param_2[6]);
     }
@@ -4181,7 +4207,7 @@ void FUN_0010d7d4(undefined8 param_1,undefined8 *param_2)
 }
 
 
-// ==== 0010d824  destroy  size=80
+// ==== 0010d824  std::__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>::destroy  size=80
 
 /* std::__tree<std::__value_type<std::string,
    android::hardware::thermal::V2_0::implementation::SensorInfo>,
@@ -4196,14 +4222,14 @@ void __thiscall
 std::
 __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
 ::destroy(__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    if (((byte)param_1[0x20] & 1) != 0) {
-      operator_delete(*(void **)(param_1 + 0x30));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    if ((*(byte *)(param_1 + 4) & 1) != 0) {
+      operator_delete((void *)param_1[6]);
     }
     operator_delete(param_1);
     return;
@@ -4212,7 +4238,7 @@ __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implement
 }
 
 
-// ==== 0010d874  destroy  size=80
+// ==== 0010d874  std::__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>::destroy  size=80
 
 /* std::__tree<std::__value_type<std::string, android::hardware::thermal::V2_0::CoolingType>,
    std::__map_value_compare<std::string, std::__value_type<std::string,
@@ -4225,14 +4251,14 @@ void __thiscall
 std::
 __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
 ::destroy(__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    if (((byte)param_1[0x20] & 1) != 0) {
-      operator_delete(*(void **)(param_1 + 0x30));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    if ((*(byte *)(param_1 + 4) & 1) != 0) {
+      operator_delete((void *)param_1[6]);
     }
     operator_delete(param_1);
     return;
@@ -4248,7 +4274,7 @@ void FUN_0010d8c4(undefined8 *param_1)
 {
   void *pvVar1;
   
-  FUN_0010d900(param_1,param_1[2]);
+  FUN_0010d900((long)param_1,(undefined8 *)param_1[2]);
   pvVar1 = (void *)*param_1;
   *param_1 = 0;
   if (pvVar1 != (void *)0x0) {
@@ -4261,26 +4287,30 @@ void FUN_0010d8c4(undefined8 *param_1)
 
 // ==== 0010d900  FUN_0010d900  size=76
 
-void FUN_0010d900(undefined8 param_1,undefined8 *param_2)
+void FUN_0010d900(long param_1,undefined8 *param_2)
 
 {
-  void *pvVar1;
+  long lVar1;
+  long extraout_x0;
+  undefined8 *puVar2;
   
   if (param_2 != (undefined8 *)0x0) {
+    lVar1 = param_1 + 0x10;
     do {
-      pvVar1 = (void *)*param_2;
+      puVar2 = (undefined8 *)*param_2;
       std::
       allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
-      ::__destroy<std::pair<std::string_const,std::string>>();
+      ::__destroy<std::pair<std::string_const,std::string>>(param_1,lVar1,(byte *)(param_2 + 2));
       operator_delete(param_2);
-      param_2 = (undefined8 *)pvVar1;
-    } while (pvVar1 != (void *)0x0);
+      param_1 = extraout_x0;
+      param_2 = puVar2;
+    } while (puVar2 != (undefined8 *)0x0);
   }
   return;
 }
 
 
-// ==== 0010d94c  __destroy<std::pair<std::string_const,std::string>>  size=68
+// ==== 0010d94c  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>::__destroy<std::pair<std::string_const,std::string>>  size=68
 
 /* void std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,
    std::string >, void*> > >::__destroy<std::pair<std::string const, std::string >
@@ -4305,23 +4335,21 @@ void std::
 }
 
 
-// ==== 0010d990  __put_character_sequence<char,std::char_traits<char>>  size=304
+// ==== 0010d990  std::__put_character_sequence<char,std::char_traits<char>>  size=304
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::ostream& std::__put_character_sequence<char, std::char_traits<char> >(std::ostream&, char
    const*, unsigned long) */
 
 ostream * std::__put_character_sequence<char,std::char_traits<char>>
-                    (ostream *param_1,char *param_2,ulong param_3)
+                    (ostream *param_1,long param_2,long param_3)
 
 {
   ostream *poVar1;
-  char *pcVar2;
+  long lVar2;
   long lVar3;
   uint uVar4;
   long *plVar5;
-  long lVar6;
-  undefined8 uVar7;
+  long *plVar6;
   sentry local_70 [16];
   id aiStack_60 [8];
   long local_58;
@@ -4331,21 +4359,23 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
   std::ostream::sentry::sentry(local_70,param_1);
   if (local_70[0] != (sentry)0x0) {
     poVar1 = param_1 + *(long *)(*(long *)param_1 + -0x18);
-    uVar7 = *(undefined8 *)(poVar1 + 0x28);
-    pcVar2 = param_2 + param_3;
+    uVar4 = *(uint *)(poVar1 + 0x90);
+    plVar6 = *(long **)(poVar1 + 0x28);
+    lVar2 = param_2 + param_3;
     if ((*(uint *)(poVar1 + 8) & 0xb0) != 0x20) {
-      pcVar2 = param_2;
+      lVar2 = param_2;
     }
-    if (*(int *)(poVar1 + 0x90) == -1) {
+    if (uVar4 == 0xffffffff) {
       std::ios_base::getloc();
       plVar5 = (long *)std::locale::use_facet(aiStack_60);
       uVar4 = (**(code **)(*plVar5 + 0x38))(plVar5,0x20);
       std::locale::~locale((locale *)aiStack_60);
-      *(uint *)(poVar1 + 0x90) = uVar4 & 0xff;
+      uVar4 = uVar4 & 0xff;
+      *(uint *)(poVar1 + 0x90) = uVar4;
     }
-    lVar6 = __pad_and_output<char,std::char_traits<char>>
-                      (uVar7,param_2,pcVar2,param_2 + param_3,poVar1);
-    if (lVar6 == 0) {
+    plVar6 = __pad_and_output<char,std::char_traits<char>>
+                       (plVar6,param_2,lVar2,param_2 + param_3,(long)poVar1,uVar4);
+    if (plVar6 == (long *)0x0) {
       std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
     }
   }
@@ -4358,7 +4388,7 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
 }
 
 
-// ==== 0010dac0  __pad_and_output<char,std::char_traits<char>>  size=400
+// ==== 0010dac0  std::__pad_and_output<char,std::char_traits<char>>  size=400
 
 /* std::ostreambuf_iterator<char, std::char_traits<char> > std::__pad_and_output<char,
    std::char_traits<char> >(std::ostreambuf_iterator<char, std::char_traits<char> >, char const*,
@@ -4416,9 +4446,9 @@ long * std::__pad_and_output<char,std::char_traits<char>>
       }
       if (uVar3 != __n) goto LAB_0010dc14;
     }
-    param_4 = param_4 - param_3;
-    if ((param_4 < 1) ||
-       (lVar4 = (**(code **)(*param_1 + 0x60))(param_1,param_3,param_4), lVar4 == param_4)) {
+    lVar4 = param_4 - param_3;
+    if ((lVar4 < 1) ||
+       (lVar2 = (**(code **)(*param_1 + 0x60))(param_1,param_3,lVar4), lVar2 == lVar4)) {
       *(undefined8 *)(param_5 + 0x18) = 0;
       goto LAB_0010dc18;
     }
@@ -4434,40 +4464,40 @@ LAB_0010dc18:
 }
 
 
-// ==== 0010dc50  PeriodicTask<long_long,std::ratio<1l,1l>>  size=164
+// ==== 0010dc50  OVR::OS::PeriodicTask::PeriodicTask<long_long,std::ratio<1l,1l>>  size=164
 
 /* OVR::OS::PeriodicTask::PeriodicTask<long long, std::ratio<1l, 1l> >(std::chrono::duration<long
    long, std::ratio<1l, 1l> >, std::string, std::function<void ()>) */
 
 void __thiscall
 OVR::OS::PeriodicTask::PeriodicTask<long_long,std::ratio<1l,1l>>
-          (PeriodicTask *this,long param_2,undefined8 *param_3,long param_4)
+          (PeriodicTask *this,long param_1,undefined8 *param_2,long param_3)
 
 {
   long lVar1;
   undefined8 uVar2;
   undefined8 uVar3;
   
-  *(long *)this = param_2 * 1000000;
-  uVar3 = param_3[1];
-  uVar2 = *param_3;
-  *(undefined8 *)(this + 0x18) = param_3[2];
+  *(long *)this = param_1 * 1000000;
+  uVar3 = param_2[1];
+  uVar2 = *param_2;
+  *(undefined8 *)(this + 0x18) = param_2[2];
   *(undefined8 *)(this + 0x10) = uVar3;
   *(undefined8 *)(this + 8) = uVar2;
-  param_3[1] = 0;
-  param_3[2] = 0;
-  *param_3 = 0;
-  lVar1 = *(long *)(param_4 + 0x20);
+  param_2[1] = 0;
+  param_2[2] = 0;
+  *param_2 = 0;
+  lVar1 = *(long *)(param_3 + 0x20);
   if (lVar1 == 0) {
     *(undefined8 *)(this + 0x40) = 0;
   }
-  else if (param_4 == lVar1) {
+  else if (param_3 == lVar1) {
     *(PeriodicTask **)(this + 0x40) = this + 0x20;
-    (**(code **)(**(long **)(param_4 + 0x20) + 0x18))();
+    (**(code **)(**(long **)(param_3 + 0x20) + 0x18))();
   }
   else {
     *(long *)(this + 0x40) = lVar1;
-    *(undefined8 *)(param_4 + 0x20) = 0;
+    *(undefined8 *)(param_3 + 0x20) = 0;
   }
   *(undefined8 *)(this + 0x50) = 0;
   *(undefined2 *)(this + 0x58) = 0;
@@ -4486,18 +4516,18 @@ OVR::OS::PeriodicTask::PeriodicTask<long_long,std::ratio<1l,1l>>
 }
 
 
-// ==== 0010dcf4  ~__base  size=4
+// ==== 0010dcf4  std::__function::__base<void()>::~__base  size=4
 
 /* std::__function::__base<void ()>::~__base() */
 
-void __thiscall std::__function::__base<void()>::~__base(__base<void()> *this)
+void __thiscall std::__function::__base<void()>::~__base(void)
 
 {
   return;
 }
 
 
-// ==== 0010dcf8  ~__func  size=4
+// ==== 0010dcf8  std::__function::__func<std::__bind<void(android::hardware::thermal::V2_0::implementation::Thermal::*)(),android::hardware::thermal::V2_0::implementation::Thermal*>,std::allocator<std::__bind<void(android::hardware::thermal::V2_0::implementation::Thermal::*)(),android::hardware::thermal::V2_0::implementation::Thermal*>>,void()>::~__func  size=4
 
 /* std::__function::__func<std::__bind<void
    (android::hardware::thermal::V2_0::implementation::Thermal::*)(),
@@ -4575,7 +4605,7 @@ void FUN_0010dd5c(long param_1)
 }
 
 
-// ==== 0010dd78  __value_func  size=104
+// ==== 0010dd78  std::__function::__value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>::__value_func  size=104
 
 /* std::__function::__value_func<void (android::hardware::thermal::V1_0::ThermalStatus const&,
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
@@ -4587,46 +4617,47 @@ void __thiscall
 std::__function::
 __value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
 ::__value_func(__value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
-               *this,__value_func *param_1)
+               *this,long *param_1)
 
 {
   undefined8 uVar1;
-  __value_func *p_Var2;
+  long *plVar2;
   
-  p_Var2 = *(__value_func **)(param_1 + 0x20);
-  if (p_Var2 == (__value_func *)0x0) {
+  plVar2 = (long *)param_1[4];
+  if (plVar2 == (long *)0x0) {
     *(undefined8 *)(this + 0x20) = 0;
   }
   else {
-    if (param_1 == p_Var2) {
+    if (param_1 == plVar2) {
       *(__value_func<void(android::hardware::thermal::V1_0::ThermalStatus_const&,android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>const&)>
         **)(this + 0x20) = this;
                     /* WARNING: Could not recover jumptable at 0x0010dddc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      (**(code **)(**(long **)(param_1 + 0x20) + 0x18))(*(long **)(param_1 + 0x20),this);
+      (**(code **)(*(long *)param_1[4] + 0x18))((long *)param_1[4],this);
       return;
     }
-    uVar1 = (**(code **)(*(long *)p_Var2 + 0x10))(p_Var2);
+    uVar1 = (**(code **)(*plVar2 + 0x10))(plVar2);
     *(undefined8 *)(this + 0x20) = uVar1;
   }
   return;
 }
 
 
-// ==== 0010dde0  operator=  size=140
+// ==== 0010dde0  android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::operator=  size=140
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>
    const&) */
 
 hidl_vec<android::hardware::thermal::V1_0::Temperature> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::operator=
-          (hidl_vec<android::hardware::thermal::V1_0::Temperature> *this,hidl_vec *param_1)
+          (hidl_vec<android::hardware::thermal::V1_0::Temperature> *this,
+          hidl_vec<android::hardware::thermal::V1_0::Temperature> *param_1)
 
 {
   long lVar1;
   long lVar2;
   
-  if (this != (hidl_vec<android::hardware::thermal::V1_0::Temperature> *)param_1) {
+  if (this != param_1) {
     if ((this[0xc] != (hidl_vec<android::hardware::thermal::V1_0::Temperature>)0x0) &&
        (lVar1 = *(long *)this, lVar1 != 0)) {
       lVar2 = *(long *)(lVar1 + -8);
@@ -4640,13 +4671,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::oper
       operator_delete__((long *)(lVar1 + -8));
     }
     copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>>
-              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+              (this,(long *)param_1,(ulong)*(uint *)(param_1 + 8));
   }
   return this;
 }
 
 
-// ==== 0010de6c  copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>>  size=260
+// ==== 0010de6c  android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>>  size=260
 
 /* void 
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>
@@ -4656,8 +4687,8 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::oper
 void __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::
 copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>>
-          (hidl_vec<android::hardware::thermal::V1_0::Temperature> *this,hidl_vec *param_1,
-          ulong param_2)
+          (hidl_vec<android::hardware::thermal::V1_0::Temperature> *this,long *param_1,ulong param_2
+          )
 
 {
   ulong uVar1;
@@ -4705,7 +4736,7 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperatu
         lVar6 = param_2 - 1;
         while( true ) {
           puVar2 = (undefined4 *)((long)puVar7 + lVar8);
-          puVar3 = (undefined4 *)(*(long *)param_1 + lVar8);
+          puVar3 = (undefined4 *)(*param_1 + lVar8);
           *puVar2 = *puVar3;
           android::hardware::hidl_string::operator=
                     ((hidl_string *)(puVar2 + 2),(hidl_string *)(puVar3 + 2));
@@ -4726,7 +4757,7 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperatu
 
 // ==== 0010df70  FUN_0010df70  size=88
 
-void FUN_0010df70(undefined8 *param_1,long param_2)
+void FUN_0010df70(undefined8 *param_1,ulong param_2)
 
 {
   undefined8 *puVar1;
@@ -4735,7 +4766,7 @@ void FUN_0010df70(undefined8 *param_1,long param_2)
   param_1[1] = 0;
   param_1[2] = 0;
   if (param_2 != 0) {
-    FUN_0010dfc8();
+    FUN_0010dfc8(param_1,param_2);
     puVar1 = (undefined8 *)param_1[1];
     do {
       puVar1[1] = 0;
@@ -4743,7 +4774,7 @@ void FUN_0010df70(undefined8 *param_1,long param_2)
       puVar1[3] = 0;
       puVar1[2] = 0;
       android::hardware::hidl_string::hidl_string((hidl_string *)(puVar1 + 1));
-      param_2 = param_2 + -1;
+      param_2 = param_2 - 1;
       puVar1 = (undefined8 *)(param_1[1] + 0x20);
       param_1[1] = puVar1;
     } while (param_2 != 0);
@@ -4821,20 +4852,21 @@ void FUN_0010e00c(undefined8 *param_1)
 }
 
 
-// ==== 0010e07c  operator=  size=140
+// ==== 0010e07c  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operator=  size=140
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
    const&) */
 
 hidl_vec<android::hardware::thermal::V1_0::CpuUsage> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operator=
-          (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *this,hidl_vec *param_1)
+          (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *this,
+          hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *param_1)
 
 {
   long lVar1;
   long lVar2;
   
-  if (this != (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)param_1) {
+  if (this != param_1) {
     if ((this[0xc] != (hidl_vec<android::hardware::thermal::V1_0::CpuUsage>)0x0) &&
        (lVar1 = *(long *)this, lVar1 != 0)) {
       lVar2 = *(long *)(lVar1 + -8);
@@ -4848,13 +4880,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operato
       operator_delete__((long *)(lVar1 + -8));
     }
     copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>>
-              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+              (this,(long *)param_1,(ulong)*(uint *)(param_1 + 8));
   }
   return this;
 }
 
 
-// ==== 0010e108  copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>>  size=300
+// ==== 0010e108  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>>  size=300
 
 /* void 
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
@@ -4864,8 +4896,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::operato
 void __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::
 copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>>
-          (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *this,hidl_vec *param_1,
-          ulong param_2)
+          (hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *this,long *param_1,ulong param_2)
 
 {
   undefined8 *puVar1;
@@ -4915,7 +4946,7 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
       } while (uVar10 != 0);
       *(hidl_string **)this = this_00;
       if (param_2 != 0) {
-        phVar9 = *(hidl_string **)param_1;
+        phVar9 = (hidl_string *)*param_1;
         android::hardware::hidl_string::operator=(this_00,phVar9);
         uVar11 = *(ulong *)(phVar9 + 0x10);
         hVar3 = phVar9[0x20];
@@ -4927,7 +4958,7 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
           lVar8 = 0x38;
           do {
             puVar1 = (undefined8 *)(*(long *)this + lVar8);
-            puVar2 = (undefined8 *)(*(long *)param_1 + lVar8);
+            puVar2 = (undefined8 *)(*param_1 + lVar8);
             android::hardware::hidl_string::operator=
                       ((hidl_string *)(puVar1 + -2),(hidl_string *)(puVar2 + -2));
             uVar12 = *puVar2;
@@ -4946,20 +4977,21 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>
 }
 
 
-// ==== 0010e234  operator=  size=136
+// ==== 0010e234  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::operator=  size=136
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>
    const&) */
 
 hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::operator=
-          (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *this,hidl_vec *param_1)
+          (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *this,
+          hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *param_1)
 
 {
   long lVar1;
   long lVar2;
   
-  if (this != (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *)param_1) {
+  if (this != param_1) {
     if ((this[0xc] != (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>)0x0) &&
        (lVar1 = *(long *)this, lVar1 != 0)) {
       lVar2 = *(long *)(lVar1 + -8);
@@ -4973,13 +5005,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::op
       operator_delete__((long *)(lVar1 + -8));
     }
     copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>>
-              (this,param_1,(ulong)*(uint *)(param_1 + 8));
+              (this,(long *)param_1,(ulong)*(uint *)(param_1 + 8));
   }
   return this;
 }
 
 
-// ==== 0010e2bc  copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>>  size=224
+// ==== 0010e2bc  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>>  size=224
 
 /* void 
    android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>
@@ -4989,7 +5021,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::op
 void __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>::
 copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDevice>>
-          (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *this,hidl_vec *param_1,
+          (hidl_vec<android::hardware::thermal::V1_0::CoolingDevice> *this,long *param_1,
           ulong param_2)
 
 {
@@ -5033,7 +5065,7 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDe
         lVar6 = param_2 - 1;
         while( true ) {
           puVar1 = (undefined4 *)((long)puVar5 + lVar7);
-          puVar2 = (undefined4 *)(*(long *)param_1 + lVar7);
+          puVar2 = (undefined4 *)(*param_1 + lVar7);
           *puVar1 = *puVar2;
           android::hardware::hidl_string::operator=
                     ((hidl_string *)(puVar1 + 2),(hidl_string *)(puVar2 + 2));
@@ -5050,20 +5082,21 @@ copyFrom<android::hardware::hidl_vec<android::hardware::thermal::V1_0::CoolingDe
 }
 
 
-// ==== 0010e39c  operator=  size=136
+// ==== 0010e39c  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=  size=136
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>
    const&) */
 
 hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
-          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,hidl_vec *param_1)
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,
+          hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *param_1)
 
 {
   long lVar1;
   long lVar2;
   
-  if (this != (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)param_1) {
+  if (this != param_1) {
     if ((this[0xc] != (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>)0x0) &&
        (lVar1 = *(long *)this, lVar1 != 0)) {
       lVar2 = *(long *)(lVar1 + -8);
@@ -5077,13 +5110,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::op
       operator_delete__((long *)(lVar1 + -8));
     }
     copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>
-              (this,(vector *)param_1,(ulong)*(uint *)(param_1 + 8));
+              (this,(long *)param_1,(ulong)*(uint *)(param_1 + 8));
   }
   return this;
 }
 
 
-// ==== 0010e424  copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>  size=224
+// ==== 0010e424  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>  size=224
 
 /* void 
    android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,
@@ -5094,7 +5127,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::op
 void __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::
 copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>
-          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,vector *param_1,
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,long *param_1,
           ulong param_2)
 
 {
@@ -5138,7 +5171,7 @@ copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::alloca
         lVar6 = param_2 - 1;
         while( true ) {
           puVar1 = (undefined4 *)((long)puVar5 + lVar7);
-          puVar2 = (undefined4 *)(*(long *)param_1 + lVar7);
+          puVar2 = (undefined4 *)(*param_1 + lVar7);
           *puVar1 = *puVar2;
           android::hardware::hidl_string::operator=
                     ((hidl_string *)(puVar1 + 2),(hidl_string *)(puVar2 + 2));
@@ -5155,20 +5188,21 @@ copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::alloca
 }
 
 
-// ==== 0010e504  operator=  size=140
+// ==== 0010e504  android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=  size=140
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::TEMPNAMEPLACEHOLDERVALUE(android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>
    const&) */
 
 hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
-          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,hidl_vec *param_1)
+          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,
+          hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *param_1)
 
 {
   long lVar1;
   long lVar2;
   
-  if (this != (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)param_1) {
+  if (this != param_1) {
     if ((this[0xc] != (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>)0x0) &&
        (lVar1 = *(long *)this, lVar1 != 0)) {
       lVar2 = *(long *)(lVar1 + -8);
@@ -5182,13 +5216,13 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
       operator_delete__((long *)(lVar1 + -8));
     }
     copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>
-              (this,(vector *)param_1,(ulong)*(uint *)(param_1 + 8));
+              (this,(long *)param_1,(ulong)*(uint *)(param_1 + 8));
   }
   return this;
 }
 
 
-// ==== 0010e590  copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>  size=288
+// ==== 0010e590  android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>  size=288
 
 /* void 
    android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,
@@ -5200,7 +5234,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
 void __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::
 copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>
-          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,vector *param_1,
+          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,long *param_1,
           ulong param_2)
 
 {
@@ -5261,7 +5295,7 @@ copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std:
         lVar6 = param_2 - 1;
         while( true ) {
           puVar2 = (undefined4 *)((long)puVar7 + lVar8);
-          puVar3 = (undefined4 *)(*(long *)param_1 + lVar8);
+          puVar3 = (undefined4 *)(*param_1 + lVar8);
           *puVar2 = *puVar3;
           android::hardware::hidl_string::operator=
                     ((hidl_string *)(puVar2 + 2),(hidl_string *)(puVar3 + 2));
@@ -5294,43 +5328,42 @@ copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std:
 
 // ==== 0010e6b0  FUN_0010e6b0  size=284
 
-void FUN_0010e6b0(long *param_1,sp *param_2,bool *param_3,TemperatureType *param_4)
+void FUN_0010e6b0(long *param_1,long *param_2,undefined1 *param_3,undefined4 *param_4)
 
 {
-  allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *this;
-  CallbackSetting *pCVar1;
-  long lVar2;
+  long *plVar1;
+  long *plVar2;
   long lVar3;
-  ulong uVar4;
-  long lVar5;
-  ulong uVar6;
+  long lVar4;
+  ulong uVar5;
+  long lVar6;
+  ulong uVar7;
   void *local_80;
-  CallbackSetting *pCStack_78;
-  CallbackSetting *local_70;
+  long *plStack_78;
+  long *local_70;
   void *local_68;
-  allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *paStack_60;
+  long *plStack_60;
   long local_58;
   
-  lVar2 = tpidr_el0;
-  local_58 = *(long *)(lVar2 + 0x28);
-  lVar5 = param_1[1] - *param_1 >> 4;
-  uVar6 = lVar5 + 1;
-  if (uVar6 >> 0x3c != 0) {
+  lVar3 = tpidr_el0;
+  local_58 = *(long *)(lVar3 + 0x28);
+  lVar6 = param_1[1] - *param_1 >> 4;
+  uVar7 = lVar6 + 1;
+  if (uVar7 >> 0x3c != 0) {
     std::__vector_base_common<true>::__throw_length_error();
     goto LAB_0010e7c8;
   }
-  lVar3 = param_1[2] - *param_1;
-  this = (allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *)
-         (param_1 + 2);
-  paStack_60 = this;
-  if ((ulong)(lVar3 >> 4) < 0x7ffffffffffffff) {
-    uVar4 = lVar3 >> 3;
-    if (uVar6 <= uVar4) {
-      uVar6 = uVar4;
+  lVar4 = param_1[2] - *param_1;
+  plVar1 = param_1 + 2;
+  plStack_60 = plVar1;
+  if ((ulong)(lVar4 >> 4) < 0x7ffffffffffffff) {
+    uVar5 = lVar4 >> 3;
+    if (uVar7 <= uVar5) {
+      uVar7 = uVar5;
     }
     local_68 = (void *)0x0;
-    if (uVar6 != 0) {
-      if (uVar6 >> 0x3c != 0) {
+    if (uVar7 != 0) {
+      if (uVar7 >> 0x3c != 0) {
                     /* WARNING: Subroutine does not return */
         abort();
       }
@@ -5339,21 +5372,22 @@ void FUN_0010e6b0(long *param_1,sp *param_2,bool *param_3,TemperatureType *param
     local_80 = (void *)0x0;
   }
   else {
-    uVar6 = 0xfffffffffffffff;
+    uVar7 = 0xfffffffffffffff;
 LAB_0010e740:
     local_68 = (void *)0x0;
-    local_80 = operator_new(uVar6 << 4);
+    local_80 = operator_new(uVar7 << 4);
   }
-  pCVar1 = (CallbackSetting *)((long)local_80 + lVar5 * 0x10);
-  local_68 = (void *)((long)local_80 + uVar6 * 0x10);
-  pCStack_78 = pCVar1;
+  plVar2 = (long *)((long)local_80 + lVar6 * 0x10);
+  local_68 = (void *)((long)local_80 + uVar7 * 0x10);
+  plStack_78 = plVar2;
   std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>::
   construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>
-            (this,pCVar1,param_2,param_3,param_4);
-  local_70 = pCVar1 + 0x10;
+            (plVar1,plVar2,param_2,param_3,param_4);
+  local_70 = plVar2 + 2;
   FUN_0010e8a4(param_1,&local_80);
-  FUN_0010e91c(&local_80);
-  if (*(long *)(lVar2 + 0x28) == local_58) {
+  FUN_0010e91c((__split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>
+                *)&local_80);
+  if (*(long *)(lVar3 + 0x28) == local_58) {
     return;
   }
 LAB_0010e7c8:
@@ -5362,7 +5396,7 @@ LAB_0010e7c8:
 }
 
 
-// ==== 0010e7cc  construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>  size=216
+// ==== 0010e7cc  std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>::construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>  size=216
 
 /* void 
    std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>::construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,
@@ -5374,47 +5408,44 @@ LAB_0010e7c8:
 void __thiscall
 std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>::
 construct<android::hardware::thermal::V2_0::implementation::CallbackSetting,android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,bool&,android::hardware::thermal::V2_0::TemperatureType&>
-          (allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *this,
-          CallbackSetting *param_1,sp *param_2,bool *param_3,TemperatureType *param_4)
+          (undefined8 param_1_00,long *param_2,long *param_3,undefined1 *param_4,undefined4 *param_5
+          )
 
 {
   long lVar1;
   long lVar2;
   long *plVar3;
-  CallbackSetting CVar4;
+  undefined1 uVar4;
   
   lVar1 = tpidr_el0;
   lVar2 = *(long *)(lVar1 + 0x28);
-  plVar3 = *(long **)param_2;
+  plVar3 = (long *)*param_3;
   if (plVar3 == (long *)0x0) {
-    CVar4 = (CallbackSetting)*param_3;
-    *(undefined8 *)param_1 = 0;
+    uVar4 = *param_4;
+    *param_2 = 0;
   }
   else {
-    this = (allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *)
-           android::RefBase::incStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
-    CVar4 = (CallbackSetting)*param_3;
-    *(long **)param_1 = plVar3;
+    android::RefBase::incStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
+    uVar4 = *param_4;
+    *param_2 = (long)plVar3;
     if (plVar3 != (long *)0x0) {
-      this = (allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *)
-             android::RefBase::incStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
-      param_1[8] = CVar4;
-      *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)param_4;
+      android::RefBase::incStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
+      *(undefined1 *)(param_2 + 1) = uVar4;
+      *(undefined4 *)((long)param_2 + 0xc) = *param_5;
       if (plVar3 != (long *)0x0) {
-        this = (allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting> *)
-               android::RefBase::decStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
+        android::RefBase::decStrong((void *)((long)plVar3 + *(long *)(*plVar3 + -0x18)));
       }
       goto LAB_0010e87c;
     }
   }
-  param_1[8] = CVar4;
-  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)param_4;
+  *(undefined1 *)(param_2 + 1) = uVar4;
+  *(undefined4 *)((long)param_2 + 0xc) = *param_5;
 LAB_0010e87c:
   if (*(long *)(lVar1 + 0x28) == lVar2) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(this);
+  __stack_chk_fail();
 }
 
 
@@ -5467,7 +5498,7 @@ void FUN_0010e91c(__split_buffer<android::hardware::thermal::V2_0::implementatio
 {
   std::
   __split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>
-  ::__destruct_at_end(param_1,*(CallbackSetting **)(param_1 + 8));
+  ::__destruct_at_end(param_1,*(long *)(param_1 + 8));
   if (*(void **)param_1 != (void *)0x0) {
     operator_delete(*(void **)param_1);
     return;
@@ -5476,7 +5507,7 @@ void FUN_0010e91c(__split_buffer<android::hardware::thermal::V2_0::implementatio
 }
 
 
-// ==== 0010e954  __destruct_at_end  size=92
+// ==== 0010e954  std::__split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>::__destruct_at_end  size=92
 
 /* std::__split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,
    std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>::__destruct_at_end(android::hardware::thermal::V2_0::implementation::CallbackSetting*)
@@ -5486,27 +5517,27 @@ void __thiscall
 std::
 __split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>
 ::__destruct_at_end(__split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>&>
-                    *this,CallbackSetting *param_1)
+                    *this,long param_1)
 
 {
-  CallbackSetting *pCVar1;
+  long lVar1;
   long *plVar2;
   
-  pCVar1 = *(CallbackSetting **)(this + 0x10);
-  while (pCVar1 != param_1) {
-    *(CallbackSetting **)(this + 0x10) = pCVar1 + -0x10;
-    plVar2 = *(long **)(pCVar1 + -0x10);
-    pCVar1 = pCVar1 + -0x10;
+  lVar1 = *(long *)(this + 0x10);
+  while (lVar1 != param_1) {
+    *(long *)(this + 0x10) = lVar1 + -0x10;
+    plVar2 = *(long **)(lVar1 + -0x10);
+    lVar1 = lVar1 + -0x10;
     if (plVar2 != (long *)0x0) {
       android::RefBase::decStrong((void *)((long)plVar2 + *(long *)(*plVar2 + -0x18)));
-      pCVar1 = *(CallbackSetting **)(this + 0x10);
+      lVar1 = *(long *)(this + 0x10);
     }
   }
   return;
 }
 
 
-// ==== 0010e9b0  operator()  size=456
+// ==== 0010e9b0  android::hardware::thermal::V2_0::implementation::Thermal::unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&)>)::$_23::operator()  size=456
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>
    const&, std::function<void (android::hardware::thermal::V1_0::ThermalStatus
@@ -5516,12 +5547,12 @@ __split_buffer<android::hardware::thermal::V2_0::implementation::CallbackSetting
 void __thiscall
 android::hardware::thermal::V2_0::implementation::Thermal::
 unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>const&,std::function<void(android::hardware::thermal::V1_0::ThermalStatus_const&)>)
-::$_23::operator()(__23 *this,CallbackSetting *param_1)
+::$_23::operator()(__23 *this,long *param_1)
 
 {
   undefined4 uVar1;
   long lVar2;
-  char *pcVar3;
+  void *pvVar3;
   int iVar4;
   ulong uVar5;
   undefined8 uVar6;
@@ -5529,13 +5560,13 @@ unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::I
   ostream *poVar8;
   long *local_68;
   ulong local_60;
-  char *local_58;
+  void *local_58;
   long *local_50;
   long local_48;
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
-  local_68 = *(long **)param_1;
+  local_68 = (long *)*param_1;
   if (local_68 != (long *)0x0) {
     android::RefBase::incStrong((void *)((long)local_68 + *(long *)(*local_68 + -0x18)));
   }
@@ -5562,18 +5593,17 @@ unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::I
                 ((LogMessage *)&local_50,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x12e,0
                  ,2,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar8,"a callback has been unregistered to ThermalHAL, isFilter: ",0x3a);
-      poVar8 = (ostream *)std::ostream::operator<<(poVar8,(bool)param_1[8]);
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8," Type: ",7);
-      toString((V2_0 *)&local_68,*(undefined4 *)(param_1 + 0xc));
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105776,0x3a);
+      poVar8 = (ostream *)std::ostream::operator<<(poVar8,SUB81(param_1[1],0));
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105b15,7);
+      toString((string *)&local_68,*(int *)((long)param_1 + 0xc));
       uVar5 = (ulong)local_68 >> 1 & 0x7f;
-      pcVar3 = (char *)((ulong)&local_68 | 1);
+      pvVar3 = (void *)((ulong)&local_68 | 1);
       if (((ulong)local_68 & 1) != 0) {
         uVar5 = local_60;
-        pcVar3 = local_58;
+        pvVar3 = local_58;
       }
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,pcVar3,uVar5);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)pvVar3,uVar5);
       if (((ulong)local_68 & 1) != 0) {
         operator_delete(local_58);
       }
@@ -5591,14 +5621,14 @@ unregisterThermalChangedCallback(android::sp<android::hardware::thermal::V2_0::I
 }
 
 
-// ==== 0010eb78  operator=  size=100
+// ==== 0010eb78  android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator=  size=100
 
 /* android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::TEMPNAMEPLACEHOLDERVALUE(android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>&&)
     */
 
 sp<android::hardware::thermal::V2_0::IThermalChangedCallback> * __thiscall
 android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator=
-          (sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *this,sp *param_1)
+          (sp<android::hardware::thermal::V2_0::IThermalChangedCallback> *this,undefined8 *param_1)
 
 {
   long *plVar1;
@@ -5610,13 +5640,13 @@ android::sp<android::hardware::thermal::V2_0::IThermalChangedCallback>::operator
   if (plVar1 != *(long **)this) {
     android::sp_report_race();
   }
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  *(undefined8 *)param_1 = 0;
+  *(undefined8 *)this = *param_1;
+  *param_1 = 0;
   return this;
 }
 
 
-// ==== 0010ebdc  __destruct_at_end  size=100
+// ==== 0010ebdc  std::vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>::__destruct_at_end  size=100
 
 /* std::vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,
    std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>
@@ -5626,26 +5656,26 @@ void __thiscall
 std::
 vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
 ::__destruct_at_end(vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::allocator<android::hardware::thermal::V2_0::implementation::CallbackSetting>>
-                    *this,CallbackSetting *param_1)
+                    *this,long *param_1)
 
 {
-  CallbackSetting *pCVar1;
+  long *plVar1;
   long *plVar2;
   
-  pCVar1 = *(CallbackSetting **)(this + 8);
-  while (pCVar1 != param_1) {
-    pCVar1 = pCVar1 + -0x10;
-    plVar2 = *(long **)pCVar1;
+  plVar1 = *(long **)(this + 8);
+  while (plVar1 != param_1) {
+    plVar1 = plVar1 + -2;
+    plVar2 = (long *)*plVar1;
     if (plVar2 != (long *)0x0) {
       android::RefBase::decStrong((void *)((long)plVar2 + *(long *)(*plVar2 + -0x18)));
     }
   }
-  *(CallbackSetting **)(this + 8) = param_1;
+  *(long **)(this + 8) = param_1;
   return;
 }
 
 
-// ==== 0010ec40  operator()  size=272
+// ==== 0010ec40  android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)::$_28::operator()  size=272
 
 /* android::hardware::thermal::V2_0::implementation::Thermal::sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,
    std::allocator<android::hardware::thermal::V2_0::Temperature> >
@@ -5655,7 +5685,7 @@ vector<android::hardware::thermal::V2_0::implementation::CallbackSetting,std::al
 bool __thiscall
 android::hardware::thermal::V2_0::implementation::Thermal::
 sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Temperature,std::allocator<android::hardware::thermal::V2_0::Temperature>>const&)
-::$_28::operator()(__28 *this,CallbackSetting *param_1)
+::$_28::operator()(__28 *this,undefined8 *param_1)
 
 {
   undefined4 uVar1;
@@ -5670,8 +5700,8 @@ sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Tempera
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
-  if ((param_1[8] == (CallbackSetting)0x0) || (**(int **)this == *(int *)(param_1 + 0xc))) {
-    (**(code **)(**(long **)param_1 + 0x68))(local_60);
+  if ((*(char *)(param_1 + 1) == '\0') || (**(int **)this == *(int *)((long)param_1 + 0xc))) {
+    (**(code **)(*(long *)*param_1 + 0x68))(local_60);
     local_40 = 1;
     bVar3 = local_60[0] != 0;
     android::hardware::details::return_status::~return_status((return_status *)local_60);
@@ -5685,8 +5715,7 @@ sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Tempera
                 ((LogMessage *)local_60,"vendor/oculus/device/monterey/thermal/Thermal.cpp",0x150,0,
                  4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar6 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar6,"a Thermal callback is dead, removed from callback list.",0x37);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x105f51,0x37);
       android::base::LogMessage::~LogMessage((LogMessage *)local_60);
       bVar3 = false;
       *puVar5 = uVar1;
@@ -5703,22 +5732,20 @@ sendThermalChangedCallback(std::vector<android::hardware::thermal::V2_0::Tempera
 }
 
 
-// ==== 0010ed50  str  size=312
+// ==== 0010ed50  std::stringbuf::str  size=312
 
 /* std::stringbuf::str() const */
 
-undefined1 * std::stringbuf::str(void)
+undefined1 * std::stringbuf::str(ulong *param_1,undefined1 *param_2)
 
 {
   undefined4 uVar1;
   long lVar2;
   int iVar3;
   int iVar4;
-  undefined1 *in_x0;
   Thermal *this;
   undefined4 *puVar5;
   ostream *poVar6;
-  ulong *in_x8;
   undefined1 *puVar7;
   ulong uVar8;
   undefined1 *puVar9;
@@ -5733,18 +5760,18 @@ undefined1 * std::stringbuf::str(void)
   undefined1 *puStack_60;
   undefined1 *puStack_58;
   
-  if ((*(uint *)(in_x0 + 0x60) >> 4 & 1) == 0) {
-    if ((*(uint *)(in_x0 + 0x60) >> 3 & 1) == 0) {
-      *in_x8 = 0;
-      in_x8[1] = 0;
-      in_x8[2] = 0;
-      return in_x0;
+  if ((*(uint *)(param_2 + 0x60) >> 4 & 1) == 0) {
+    if ((*(uint *)(param_2 + 0x60) >> 3 & 1) == 0) {
+      *param_1 = 0;
+      param_1[1] = 0;
+      param_1[2] = 0;
+      return param_2;
     }
-    puVar9 = *(undefined1 **)(in_x0 + 0x10);
-    puVar10 = *(undefined1 **)(in_x0 + 0x20);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar9 = *(undefined1 **)(param_2 + 0x10);
+    puVar10 = *(undefined1 **)(param_2 + 0x20);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar11 = (long)puVar10 - (long)puVar9;
     if (0xffffffffffffffef < uVar11) {
 LAB_0010ee80:
@@ -5764,14 +5791,13 @@ LAB_0010ee80:
                   ((LogMessage *)auStack_98,"vendor/oculus/device/monterey/thermal/service.cpp",0x28
                    ,0,2,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
         poVar6 = (ostream *)android::base::LogMessage::stream();
-        __put_character_sequence<char,std::char_traits<char>>
-                  (poVar6,"Thermal HAL Service 2.0 starting...",0x23);
+        __put_character_sequence<char,std::char_traits<char>>(poVar6,0x105b2b,0x23);
         android::base::LogMessage::~LogMessage((LogMessage *)auStack_98);
         *puVar5 = uVar1;
       }
       this = (Thermal *)operator_new(0x1e0);
       android::hardware::thermal::V2_0::implementation::Thermal::Thermal(this);
-      FUN_0010f12c(&psStack_80,this);
+      FUN_0010f12c((long *)&psStack_80,(long *)this);
       if (psStack_80 == (string *)0x0) {
         iVar3 = android::base::GetMinimumLogSeverity();
         if (iVar3 < 5) {
@@ -5781,8 +5807,7 @@ LAB_0010ee80:
                     ((LogMessage *)auStack_98,"vendor/oculus/device/monterey/thermal/service.cpp",
                      0x2c,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar6 = (ostream *)android::base::LogMessage::stream();
-          __put_character_sequence<char,std::char_traits<char>>
-                    (poVar6,"Error creating an instance of Thermal HAL. Exiting...",0x35);
+          __put_character_sequence<char,std::char_traits<char>>(poVar6,0x105f89,0x35);
           android::base::LogMessage::~LogMessage((LogMessage *)auStack_98);
           *puVar5 = uVar1;
         }
@@ -5805,8 +5830,7 @@ LAB_0010ee80:
                       ((LogMessage *)auStack_98,"vendor/oculus/device/monterey/thermal/service.cpp",
                        0x38,0,2,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
             poVar6 = (ostream *)android::base::LogMessage::stream();
-            __put_character_sequence<char,std::char_traits<char>>
-                      (poVar6,"Thermal HAL Service 2.0 started successfully.",0x2d);
+            __put_character_sequence<char,std::char_traits<char>>(poVar6,0x105df5,0x2d);
             android::base::LogMessage::~LogMessage((LogMessage *)auStack_98);
             *puVar5 = uVar1;
           }
@@ -5819,10 +5843,9 @@ LAB_0010ee80:
                     ((LogMessage *)auStack_98,"vendor/oculus/device/monterey/thermal/service.cpp",
                      0x34,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar6 = (ostream *)android::base::LogMessage::stream();
-          poVar6 = __put_character_sequence<char,std::char_traits<char>>
-                             (poVar6,"Could not register service for ThermalHAL (",0x2b);
+          poVar6 = __put_character_sequence<char,std::char_traits<char>>(poVar6,0x1056b1,0x2b);
           poVar6 = (ostream *)std::ostream::operator<<(poVar6,iVar3);
-          __put_character_sequence<char,std::char_traits<char>>(poVar6,")",1);
+          __put_character_sequence<char,std::char_traits<char>>(poVar6,0x106059,1);
           android::base::LogMessage::~LogMessage((LogMessage *)auStack_98);
           *puVar5 = uVar1;
         }
@@ -5838,16 +5861,16 @@ LAB_0010ee80:
       return (undefined1 *)0x1;
     }
     if (uVar11 < 0x17) {
-      puVar7 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar11 << 1);
+      puVar7 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar11 << 1);
     }
     else {
       uVar8 = uVar11 + 0x10 & 0xfffffffffffffff0;
       puVar7 = (undefined1 *)operator_new(uVar8);
-      in_x8[1] = uVar11;
-      in_x8[2] = (ulong)puVar7;
-      *in_x8 = uVar8 | 1;
-      in_x0 = puVar7;
+      param_1[1] = uVar11;
+      param_1[2] = (ulong)puVar7;
+      *param_1 = uVar8 | 1;
+      param_2 = puVar7;
     }
     for (; puVar9 != puVar10; puVar9 = puVar9 + 1) {
       *puVar7 = *puVar9;
@@ -5855,29 +5878,29 @@ LAB_0010ee80:
     }
   }
   else {
-    puVar10 = *(undefined1 **)(in_x0 + 0x30);
-    puVar9 = *(undefined1 **)(in_x0 + 0x58);
-    if (*(undefined1 **)(in_x0 + 0x58) < puVar10) {
-      *(undefined1 **)(in_x0 + 0x58) = puVar10;
+    puVar10 = *(undefined1 **)(param_2 + 0x30);
+    puVar9 = *(undefined1 **)(param_2 + 0x58);
+    if (*(undefined1 **)(param_2 + 0x58) < puVar10) {
+      *(undefined1 **)(param_2 + 0x58) = puVar10;
       puVar9 = puVar10;
     }
-    puVar10 = *(undefined1 **)(in_x0 + 0x28);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar10 = *(undefined1 **)(param_2 + 0x28);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar11 = (long)puVar9 - (long)puVar10;
     if (0xffffffffffffffef < uVar11) goto LAB_0010ee80;
     if (uVar11 < 0x17) {
-      puVar7 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar11 << 1);
+      puVar7 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar11 << 1);
     }
     else {
       uVar8 = uVar11 + 0x10 & 0xfffffffffffffff0;
       puVar7 = (undefined1 *)operator_new(uVar8);
-      in_x8[1] = uVar11;
-      in_x8[2] = (ulong)puVar7;
-      *in_x8 = uVar8 | 1;
-      in_x0 = puVar7;
+      param_1[1] = uVar11;
+      param_1[2] = (ulong)puVar7;
+      *param_1 = uVar8 | 1;
+      param_2 = puVar7;
     }
     for (; puVar10 != puVar9; puVar10 = puVar10 + 1) {
       *puVar7 = *puVar10;
@@ -5885,7 +5908,7 @@ LAB_0010ee80:
     }
   }
   *puVar7 = 0;
-  return in_x0;
+  return param_2;
 }
 
 
@@ -5917,14 +5940,13 @@ undefined8 main(void)
               ((LogMessage *)local_58,"vendor/oculus/device/monterey/thermal/service.cpp",0x28,0,2,
                "android.hardware.thermal@2.0-service.monterey",0xffffffff);
     poVar6 = (ostream *)android::base::LogMessage::stream();
-    std::__put_character_sequence<char,std::char_traits<char>>
-              (poVar6,"Thermal HAL Service 2.0 starting...",0x23);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x105b2b,0x23);
     android::base::LogMessage::~LogMessage((LogMessage *)local_58);
     *puVar5 = uVar1;
   }
   this = (Thermal *)operator_new(0x1e0);
   android::hardware::thermal::V2_0::implementation::Thermal::Thermal(this);
-  FUN_0010f12c(&local_40,this);
+  FUN_0010f12c((long *)&local_40,(long *)this);
   if (local_40 == (string *)0x0) {
     iVar3 = android::base::GetMinimumLogSeverity();
     if (iVar3 < 5) {
@@ -5934,8 +5956,7 @@ undefined8 main(void)
                 ((LogMessage *)local_58,"vendor/oculus/device/monterey/thermal/service.cpp",0x2c,0,4
                  ,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar6 = (ostream *)android::base::LogMessage::stream();
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar6,"Error creating an instance of Thermal HAL. Exiting...",0x35);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x105f89,0x35);
       android::base::LogMessage::~LogMessage((LogMessage *)local_58);
       *puVar5 = uVar1;
     }
@@ -5958,8 +5979,7 @@ undefined8 main(void)
                   ((LogMessage *)local_58,"vendor/oculus/device/monterey/thermal/service.cpp",0x38,0
                    ,2,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
         poVar6 = (ostream *)android::base::LogMessage::stream();
-        std::__put_character_sequence<char,std::char_traits<char>>
-                  (poVar6,"Thermal HAL Service 2.0 started successfully.",0x2d);
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x105df5,0x2d);
         android::base::LogMessage::~LogMessage((LogMessage *)local_58);
         *puVar5 = uVar1;
       }
@@ -5972,10 +5992,9 @@ undefined8 main(void)
                 ((LogMessage *)local_58,"vendor/oculus/device/monterey/thermal/service.cpp",0x34,0,4
                  ,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar6 = (ostream *)android::base::LogMessage::stream();
-      poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar6,"Could not register service for ThermalHAL (",0x2b);
+      poVar6 = std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x1056b1,0x2b);
       poVar6 = (ostream *)std::ostream::operator<<(poVar6,iVar3);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,")",1);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,0x106059,1);
       android::base::LogMessage::~LogMessage((LogMessage *)local_58);
       *puVar5 = uVar1;
     }
@@ -6016,7 +6035,6 @@ long * FUN_0010f12c(long *param_1,long *param_2)
 
 // ==== 0010f1a0  shutdown  size=176
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* shutdown() */
 
 void shutdown(void)
@@ -6040,8 +6058,7 @@ void shutdown(void)
               (aLStack_40,"vendor/oculus/device/monterey/thermal/service.cpp",0x20,0,4,
                "android.hardware.thermal@2.0-service.monterey",0xffffffff);
     poVar5 = (ostream *)android::base::LogMessage::stream();
-    std::__put_character_sequence<char,std::char_traits<char>>
-              (poVar5,"Thermal HAL Service is shutting down.",0x25);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar5,0x105fbf,0x25);
     android::base::LogMessage::~LogMessage(aLStack_40);
     *puVar4 = uVar1;
   }
@@ -6053,7 +6070,7 @@ void shutdown(void)
 }
 
 
-// ==== 0010f250  ThermalHelper  size=1228
+// ==== 0010f250  android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper  size=1228
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper() */
 
@@ -6065,28 +6082,29 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper(T
   undefined4 uVar2;
   long lVar3;
   void *pvVar4;
-  byte bVar5;
-  int iVar6;
-  ulong *puVar7;
-  undefined8 *puVar8;
-  long lVar9;
-  ulong uVar10;
-  __tree_node *p_Var11;
+  __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var5;
+  ThermalHelper TVar6;
+  int iVar7;
+  ulong *puVar8;
+  undefined8 *puVar9;
+  long *plVar10;
+  ulong uVar11;
   undefined4 *puVar12;
   ostream *poVar13;
-  __tree_node *p_Var14;
+  long *plVar14;
   ThermalHelper *pTVar15;
   ThermalHelper *pTVar16;
-  ThermalHelper *pTVar17;
-  __tree_node *p_Var18;
-  __tree_node *local_150;
-  __tree_node *local_148;
+  long lVar17;
+  ThermalHelper *pTVar18;
+  __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var19;
+  __tree<std::string,std::less<std::string>,std::allocator<std::string>> *local_150;
+  undefined8 *local_148;
   undefined8 uStack_140;
   string local_138 [8];
-  undefined8 local_130;
+  undefined8 *local_130;
   void *local_128;
   string local_120 [8];
-  undefined8 local_118;
+  undefined8 *local_118;
   void *local_110;
   ulong local_108 [2];
   void *local_f8;
@@ -6113,20 +6131,20 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper(T
   std::string::string<decltype(nullptr)>(local_120,"vendor.thermal.config");
   std::string::string<decltype(nullptr)>(local_138,"thermal_info_config.json");
   android::base::GetProperty(local_120,local_138);
-  puVar7 = (ulong *)std::string::insert((ulong)local_108,(char *)0x0);
-  uStack_e8 = puVar7[1];
-  local_f0 = (ThermalHelper *)*puVar7;
-  local_e0 = (void *)puVar7[2];
-  puVar7[1] = 0;
-  puVar7[2] = 0;
-  *puVar7 = 0;
-  uVar10 = (ulong)local_f0 >> 1 & 0x7f;
+  puVar8 = (ulong *)std::string::insert((ulong)local_108,(char *)0x0);
+  uStack_e8 = puVar8[1];
+  local_f0 = (ThermalHelper *)*puVar8;
+  local_e0 = (void *)puVar8[2];
+  puVar8[1] = 0;
+  puVar8[2] = 0;
+  *puVar8 = 0;
+  uVar11 = (ulong)local_f0 >> 1 & 0x7f;
   pvVar4 = (void *)((ulong)&local_f0 | 1);
   if (((ulong)local_f0 & 1) != 0) {
-    uVar10 = uStack_e8;
+    uVar11 = uStack_e8;
     pvVar4 = local_e0;
   }
-  android::hardware::thermal::V2_0::implementation::ParseCoolingDevice(this + 0x90,pvVar4,uVar10);
+  android::hardware::thermal::V2_0::implementation::ParseCoolingDevice(this + 0x90,pvVar4,uVar11);
   if (((ulong)local_f0 & 1) != 0) {
     operator_delete(local_e0);
   }
@@ -6142,20 +6160,20 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper(T
   std::string::string<decltype(nullptr)>(local_120,"vendor.thermal.config");
   std::string::string<decltype(nullptr)>(local_138,"thermal_info_config.json");
   android::base::GetProperty(local_120,local_138);
-  puVar8 = (undefined8 *)std::string::insert((ulong)local_108,(char *)0x0);
-  uStack_e8 = puVar8[1];
-  local_f0 = (ThermalHelper *)*puVar8;
-  local_e0 = (void *)puVar8[2];
-  puVar8[1] = 0;
-  puVar8[2] = 0;
-  *puVar8 = 0;
-  uVar10 = (ulong)local_f0 >> 1 & 0x7f;
+  puVar9 = (undefined8 *)std::string::insert((ulong)local_108,(char *)0x0);
+  uStack_e8 = puVar9[1];
+  local_f0 = (ThermalHelper *)*puVar9;
+  local_e0 = (void *)puVar9[2];
+  puVar9[1] = 0;
+  puVar9[2] = 0;
+  *puVar9 = 0;
+  uVar11 = (ulong)local_f0 >> 1 & 0x7f;
   pvVar4 = (void *)((ulong)&local_f0 | 1);
   if (((ulong)local_f0 & 1) != 0) {
-    uVar10 = uStack_e8;
+    uVar11 = uStack_e8;
     pvVar4 = local_e0;
   }
-  android::hardware::thermal::V2_0::implementation::ParseSensorInfo(this + 0xa8,pvVar4,uVar10);
+  android::hardware::thermal::V2_0::implementation::ParseSensorInfo(this + 0xa8,pvVar4,uVar11);
   if (((ulong)local_f0 & 1) != 0) {
     operator_delete(local_e0);
   }
@@ -6174,22 +6192,22 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper(T
   *(undefined8 *)(this + 0x160) = 0;
   *(ThermalHelper **)(this + 0x150) = this + 0x158;
   if (*(ThermalHelper **)(this + 0xa8) != pTVar1) {
-    pTVar17 = *(ThermalHelper **)(this + 0xa8);
+    pTVar18 = *(ThermalHelper **)(this + 0xa8);
     do {
-      local_f0 = pTVar17 + 0x20;
-      lVar9 = FUN_00112868(this + 0x150,local_f0,&DAT_0010618f,&local_f0,local_108);
-      *(undefined8 *)(lVar9 + 0x38) = 0;
-      *(undefined4 *)(lVar9 + 0x40) = 0;
-      pTVar15 = *(ThermalHelper **)(pTVar17 + 8);
-      if (*(ThermalHelper **)(pTVar17 + 8) == (ThermalHelper *)0x0) {
-        pTVar15 = pTVar17 + 0x10;
+      local_f0 = pTVar18 + 0x20;
+      plVar10 = FUN_00112868((long *)(this + 0x150),(byte *)local_f0,&DAT_0010618f,&local_f0);
+      plVar10[7] = 0;
+      *(undefined4 *)(plVar10 + 8) = 0;
+      pTVar15 = *(ThermalHelper **)(pTVar18 + 8);
+      if (*(ThermalHelper **)(pTVar18 + 8) == (ThermalHelper *)0x0) {
+        pTVar15 = pTVar18 + 0x10;
         pTVar16 = *(ThermalHelper **)pTVar15;
-        if (*(ThermalHelper **)pTVar16 != pTVar17) {
+        if (*(ThermalHelper **)pTVar16 != pTVar18) {
           do {
-            lVar9 = *(long *)pTVar15;
-            pTVar15 = (ThermalHelper *)(lVar9 + 0x10);
+            lVar17 = *(long *)pTVar15;
+            pTVar15 = (ThermalHelper *)(lVar17 + 0x10);
             pTVar16 = *(ThermalHelper **)pTVar15;
-          } while (*(long *)pTVar16 != lVar9);
+          } while (*(long *)pTVar16 != lVar17);
         }
       }
       else {
@@ -6198,44 +6216,44 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::ThermalHelper(T
           pTVar15 = *(ThermalHelper **)pTVar16;
         } while (*(ThermalHelper **)pTVar16 != (ThermalHelper *)0x0);
       }
-      pTVar17 = pTVar16;
+      pTVar18 = pTVar16;
     } while (pTVar16 != pTVar1);
   }
-  (anonymous_namespace)::parseThermalPathMap((_anonymous_namespace_ *)local_120,"thermal_zone",0xc);
   (anonymous_namespace)::parseThermalPathMap
-            ((_anonymous_namespace_ *)local_138,"cooling_device",0xe);
-  uVar10 = initializeSensorMap(this,(map *)local_120);
-  if ((uVar10 & 1) == 0) {
+            ((long *)local_120,(_anonymous_namespace_ *)"thermal_zone");
+  (anonymous_namespace)::parseThermalPathMap
+            ((long *)local_138,(_anonymous_namespace_ *)"cooling_device");
+  uVar11 = initializeSensorMap(this,(long)local_120);
+  if ((uVar11 & 1) == 0) {
     this[0x50] = (ThermalHelper)0x0;
   }
   else {
-    bVar5 = initializeCoolingDevices(this,(map *)local_138);
-    this[0x50] = (ThermalHelper)(bVar5 & 1);
-    if ((bVar5 & 1) != 0) goto LAB_0010f538;
+    TVar6 = (ThermalHelper)initializeCoolingDevices(this,(long)local_138);
+    this[0x50] = TVar6;
+    if ((bool)TVar6) goto LAB_0010f538;
   }
-  iVar6 = android::base::GetMinimumLogSeverity();
-  if (iVar6 < 7) {
+  iVar7 = android::base::GetMinimumLogSeverity();
+  if (iVar7 < 7) {
     puVar12 = (undefined4 *)__errno();
     uVar2 = *puVar12;
     android::base::LogMessage::LogMessage
               ((LogMessage *)&local_f0,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                0xbf,0,6,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
     poVar13 = (ostream *)android::base::LogMessage::stream();
-    std::__put_character_sequence<char,std::char_traits<char>>
-              (poVar13,"ThermalHAL could not be initialized properly.",0x2d);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar13,0x105a1b,0x2d);
     android::base::LogMessage::~LogMessage((LogMessage *)&local_f0);
     *puVar12 = uVar2;
   }
 LAB_0010f538:
-  p_Var18 = (__tree_node *)&local_148;
-  local_148 = (__tree_node *)0x0;
+  p_Var19 = (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)&local_148;
+  local_148 = (undefined8 *)0x0;
   uStack_140 = 0;
-  pTVar17 = *(ThermalHelper **)(this + 0xa8);
-  local_150 = p_Var18;
-  if (pTVar17 != pTVar1) {
+  pTVar18 = *(ThermalHelper **)(this + 0xa8);
+  local_150 = p_Var19;
+  if (pTVar18 != pTVar1) {
     do {
-      std::string::string((string *)&local_f0,(string *)(pTVar17 + 0x20));
-      memcpy(auStack_d8,pTVar17 + 0x38,0x80);
+      std::string::string((string *)&local_f0,(string *)(pTVar18 + 0x20));
+      memcpy(auStack_d8,pTVar18 + 0x38,0x80);
       if (local_5c == '\0') {
         local_108[1] = 0;
         local_f8 = (void *)0x0;
@@ -6244,24 +6262,30 @@ LAB_0010f538:
       else {
         std::string::string((string *)local_108,(string *)&local_f0);
       }
-      p_Var11 = (__tree_node *)FUN_0011291c(&local_150,p_Var18,local_108,local_108);
-      p_Var14 = *(__tree_node **)(p_Var11 + 8);
-      if (*(__tree_node **)(p_Var11 + 8) == (__tree_node *)0x0) {
-        p_Var14 = p_Var11 + 0x10;
-        p_Var18 = *(__tree_node **)p_Var14;
-        if (*(__tree_node **)p_Var18 != p_Var11) {
+      plVar10 = FUN_0011291c((__tree<std::string,std::less<std::string>,std::allocator<std::string>>
+                              *)&local_150,p_Var19,(byte *)local_108,(long *)local_108);
+      p_Var5 = (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)plVar10[1];
+      if ((__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)plVar10[1] ==
+          (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0) {
+        plVar14 = plVar10 + 2;
+        p_Var19 = (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)*plVar14
+        ;
+        if (*(long **)p_Var19 != plVar10) {
           do {
-            p_Var11 = *(__tree_node **)p_Var14;
-            p_Var14 = p_Var11 + 0x10;
-            p_Var18 = *(__tree_node **)p_Var14;
-          } while (*(__tree_node **)p_Var18 != p_Var11);
+            lVar17 = *plVar14;
+            plVar14 = (long *)(lVar17 + 0x10);
+            p_Var19 = (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)
+                      *plVar14;
+          } while (*(long *)p_Var19 != lVar17);
         }
       }
       else {
         do {
-          p_Var18 = p_Var14;
-          p_Var14 = *(__tree_node **)p_Var18;
-        } while (*(__tree_node **)p_Var18 != (__tree_node *)0x0);
+          p_Var19 = p_Var5;
+          p_Var5 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)
+                    p_Var19;
+        } while (*(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)p_Var19
+                 != (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0);
       }
       if ((local_108[0] & 1) != 0) {
         operator_delete(local_f8);
@@ -6269,16 +6293,16 @@ LAB_0010f538:
       if (((ulong)local_f0 & 1) != 0) {
         operator_delete(local_e0);
       }
-      pTVar15 = *(ThermalHelper **)(pTVar17 + 8);
-      if (*(ThermalHelper **)(pTVar17 + 8) == (ThermalHelper *)0x0) {
-        pTVar15 = pTVar17 + 0x10;
+      pTVar15 = *(ThermalHelper **)(pTVar18 + 8);
+      if (*(ThermalHelper **)(pTVar18 + 8) == (ThermalHelper *)0x0) {
+        pTVar15 = pTVar18 + 0x10;
         pTVar16 = *(ThermalHelper **)pTVar15;
-        if (*(ThermalHelper **)pTVar16 != pTVar17) {
+        if (*(ThermalHelper **)pTVar16 != pTVar18) {
           do {
-            lVar9 = *(long *)pTVar15;
-            pTVar15 = (ThermalHelper *)(lVar9 + 0x10);
+            lVar17 = *(long *)pTVar15;
+            pTVar15 = (ThermalHelper *)(lVar17 + 0x10);
             pTVar16 = *(ThermalHelper **)pTVar15;
-          } while (*(long *)pTVar16 != lVar9);
+          } while (*(long *)pTVar16 != lVar17);
         }
       }
       else {
@@ -6287,14 +6311,14 @@ LAB_0010f538:
           pTVar15 = *(ThermalHelper **)pTVar16;
         } while (*(ThermalHelper **)pTVar16 != (ThermalHelper *)0x0);
       }
-      pTVar17 = pTVar16;
+      pTVar18 = pTVar16;
     } while (pTVar16 != pTVar1);
   }
   std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::destroy
             ((__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)&local_150,
              local_148);
-  FUN_001123a8(local_138,local_130);
-  FUN_001123a8(local_120,local_118);
+  FUN_001123a8((long)local_138,local_130);
+  FUN_001123a8((long)local_120,local_118);
   if (*(long *)(lVar3 + 0x28) == local_58) {
     return;
   }
@@ -6303,17 +6327,18 @@ LAB_0010f538:
 }
 
 
-// ==== 0010f71c  parseThermalPathMap  size=584
+// ==== 0010f71c  android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseThermalPathMap  size=584
 
 /* android::hardware::thermal::V2_0::implementation::(anonymous
    namespace)::parseThermalPathMap(std::basic_string_view<char, std::char_traits<char> >) */
 
 void __thiscall
 android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseThermalPathMap
-          (undefined8 *param_1,_anonymous_namespace_ *this)
+          (long *param_1,_anonymous_namespace_ *this)
 
 {
-  char *pcVar1;
+  char *__s;
+  void *pvVar1;
   undefined4 uVar2;
   long lVar3;
   int iVar4;
@@ -6333,27 +6358,27 @@ android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseTh
   void *local_88;
   string local_80 [8];
   ulong local_78;
-  char *local_70;
+  void *local_70;
   long local_68;
   
   lVar3 = tpidr_el0;
   local_68 = *(long *)(lVar3 + 0x28);
   param_1[1] = 0;
   param_1[2] = 0;
-  *param_1 = param_1 + 1;
+  *param_1 = (long)(param_1 + 1);
   __dirp = opendir("/sys/devices/virtual/thermal");
   if (__dirp != (DIR *)0x0) {
     pdVar6 = readdir(__dirp);
     if (pdVar6 != (dirent *)0x0) {
       do {
         if (pdVar6->d_type == '\x04') {
-          pcVar1 = pdVar6->d_name;
-          sVar7 = strlen(pcVar1);
+          __s = pdVar6->d_name;
+          sVar7 = strlen(__s);
           sVar8 = strlen((char *)this);
-          uVar9 = android::base::StartsWith(pcVar1,sVar7,this,sVar8);
+          uVar9 = android::base::StartsWith(__s,sVar7,this,sVar8);
           if ((uVar9 & 1) != 0) {
             android::base::StringPrintf
-                      ("%s/%s/%s",local_80,"/sys/devices/virtual/thermal",pcVar1,&DAT_0010605b);
+                      ("%s/%s/%s",local_80,"/sys/devices/virtual/thermal",__s,&DAT_0010605b);
             local_98[1] = 0;
             local_88 = (void *)0x0;
             local_98[0] = 0;
@@ -6368,22 +6393,23 @@ android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseTh
                            0,4,"android.hardware.thermal@2.0-service.monterey",uVar2);
                 poVar11 = (ostream *)android::base::LogMessage::stream();
                 poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
-                                    (poVar11,"Failed to read from ",0x14);
-                pcVar1 = (char *)((ulong)local_80 | 1);
+                                    (poVar11,0x10595d,0x14);
+                pvVar1 = (void *)((ulong)local_80 | 1);
                 uVar9 = (ulong)((byte)local_80[0] >> 1);
                 if (((byte)local_80[0] & 1) != 0) {
-                  pcVar1 = local_70;
+                  pvVar1 = local_70;
                   uVar9 = local_78;
                 }
-                std::__put_character_sequence<char,std::char_traits<char>>(poVar11,pcVar1,uVar9);
+                std::__put_character_sequence<char,std::char_traits<char>>
+                          (poVar11,(long)pvVar1,uVar9);
                 android::base::LogMessage::~LogMessage(local_b0);
                 *puVar10 = uVar2;
               }
             }
             else {
               android::base::Trim((string *)local_98);
-              android::base::StringPrintf("%s/%s",local_c8,"/sys/devices/virtual/thermal",pcVar1);
-              FUN_00111f74(param_1,local_b0,local_b0,local_c8);
+              android::base::StringPrintf("%s/%s",local_c8,"/sys/devices/virtual/thermal",__s);
+              FUN_00111f74(param_1,(byte *)local_b0,(long *)local_b0,(long *)local_c8);
               if ((local_c8[0] & 1) != 0) {
                 operator_delete(local_b8);
               }
@@ -6413,7 +6439,7 @@ android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseTh
 }
 
 
-// ==== 0010f964  initializeSensorMap  size=760
+// ==== 0010f964  android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSensorMap  size=760
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSensorMap(std::map<std::string,
    std::string, std::less<std::string >, std::allocator<std::pair<std::string const, std::string > >
@@ -6421,7 +6447,7 @@ android::hardware::thermal::V2_0::implementation::(anonymous_namespace)::parseTh
 
 void __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSensorMap
-          (ThermalHelper *this,map *param_1)
+          (ThermalHelper *this,long param_1)
 
 {
   undefined4 uVar1;
@@ -6442,7 +6468,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
   string local_88 [8];
   ulong local_80;
   void *local_78;
-  undefined1 auStack_70 [8];
+  undefined8 uStack_70;
   long local_68;
   
   lVar2 = tpidr_el0;
@@ -6459,7 +6485,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
         pTVar10 = *(ThermalHelper **)(pTVar13 + 0x30);
       }
       std::string::string<decltype(nullptr)>(local_88,(char *)pTVar10);
-      lVar5 = FUN_00113064(param_1,local_88);
+      lVar5 = FUN_00113064(param_1,(byte *)local_88);
       if (((byte)local_88[0] & 1) != 0) {
         operator_delete(local_78);
       }
@@ -6473,18 +6499,17 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
                      "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x18c,0,4,
                      "android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar9 = (ostream *)android::base::LogMessage::stream();
+          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,0x105cbf,0xf);
           poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9,"Could not find ",0xf);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9,(char *)pTVar10,uVar12);
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar9," in sysfs",9);
+                             (poVar9,(long)pTVar10,uVar12);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar9,0x10586c,9);
           android::base::LogMessage::~LogMessage((LogMessage *)local_88);
           *puVar8 = uVar1;
         }
       }
       else {
         std::string::string<decltype(nullptr)>(local_a0,(char *)pTVar10);
-        plVar6 = (long *)FUN_00112048(param_1,auStack_70,local_a0);
+        plVar6 = FUN_00112048(param_1,&uStack_70,(byte *)local_a0);
         lVar5 = *plVar6;
         if ((*(byte *)(lVar5 + 0x38) & 1) == 0) {
           lVar5 = lVar5 + 0x39;
@@ -6512,11 +6537,10 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
                      "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x192,0,4,
                      "android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar9 = (ostream *)android::base::LogMessage::stream();
+          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,0x105ccf,0xe);
           poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9,"Could not add ",0xe);
-          poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar9,(char *)pTVar10,uVar12);
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar9,"to sensors map",0xe);
+                             (poVar9,(long)pTVar10,uVar12);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar9,0x10613a,0xe);
           android::base::LogMessage::~LogMessage((LogMessage *)local_a0);
           *puVar8 = uVar1;
         }
@@ -6553,7 +6577,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
 }
 
 
-// ==== 0010fc5c  initializeCoolingDevices  size=1336
+// ==== 0010fc5c  android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeCoolingDevices  size=1336
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeCoolingDevices(std::map<std::string,
    std::string, std::less<std::string >, std::allocator<std::pair<std::string const, std::string > >
@@ -6561,100 +6585,101 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeSenso
 
 bool __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::initializeCoolingDevices
-          (ThermalHelper *this,map *param_1)
+          (ThermalHelper *this,long param_1)
 
 {
   undefined4 uVar1;
   long lVar2;
-  char *pcVar3;
-  bool bVar4;
-  int iVar5;
-  long lVar6;
-  long *plVar7;
-  ulong uVar8;
-  undefined4 *puVar9;
-  ostream *poVar10;
-  char *pcVar11;
-  ThermalHelper *pTVar12;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  bool bVar5;
+  int iVar6;
+  long lVar7;
+  long *plVar8;
+  ulong uVar9;
+  undefined4 *puVar10;
+  ostream *poVar11;
+  char *pcVar12;
   ThermalHelper *pTVar13;
   ThermalHelper *pTVar14;
-  ulong uVar15;
+  ThermalHelper *pTVar15;
+  ulong uVar16;
   undefined4 local_e4;
   string local_d0 [16];
   void *local_c0;
   ulong local_b8;
   ulong uStack_b0;
-  char *local_a8;
+  undefined1 *local_a8;
   ulong local_a0;
   ulong uStack_98;
-  char *local_90;
+  undefined1 *local_90;
   ulong local_80;
   ulong uStack_78;
-  char *local_70;
+  undefined1 *local_70;
   long local_68;
   
   lVar2 = tpidr_el0;
   local_68 = *(long *)(lVar2 + 0x28);
   uStack_78 = 0;
-  local_70 = (char *)0x0;
+  local_70 = (undefined1 *)0x0;
   local_80 = 0;
   uStack_98 = 0;
-  local_90 = (char *)0x0;
+  local_90 = (undefined1 *)0x0;
   local_a0 = 0;
   if (*(ThermalHelper **)(this + 0x90) == this + 0x98) {
-    bVar4 = *(long *)(this + 0x40) == *(long *)(this + 0xa0) * 2;
+    bVar5 = *(long *)(this + 0x40) == *(long *)(this + 0xa0) * 2;
   }
   else {
-    pTVar14 = *(ThermalHelper **)(this + 0x90);
+    pTVar15 = *(ThermalHelper **)(this + 0x90);
     do {
-      if (((byte)pTVar14[0x20] & 1) == 0) {
-        pTVar12 = pTVar14 + 0x21;
-        uVar15 = (ulong)((byte)pTVar14[0x20] >> 1);
+      if (((byte)pTVar15[0x20] & 1) == 0) {
+        pTVar13 = pTVar15 + 0x21;
+        uVar16 = (ulong)((byte)pTVar15[0x20] >> 1);
       }
       else {
-        uVar15 = *(ulong *)(pTVar14 + 0x28);
-        pTVar12 = *(ThermalHelper **)(pTVar14 + 0x30);
+        uVar16 = *(ulong *)(pTVar15 + 0x28);
+        pTVar13 = *(ThermalHelper **)(pTVar15 + 0x30);
       }
-      std::string::string<decltype(nullptr)>((string *)&local_b8,(char *)pTVar12);
-      lVar6 = FUN_00113064(param_1,&local_b8);
+      std::string::string<decltype(nullptr)>((string *)&local_b8,(char *)pTVar13);
+      lVar7 = FUN_00113064(param_1,(byte *)&local_b8);
       if ((local_b8 & 1) != 0) {
         operator_delete(local_a8);
       }
-      if (lVar6 == 0) {
-        iVar5 = android::base::GetMinimumLogSeverity();
-        if (iVar5 < 5) {
-          puVar9 = (undefined4 *)__errno();
-          local_e4 = *puVar9;
+      if (lVar7 == 0) {
+        iVar6 = android::base::GetMinimumLogSeverity();
+        if (iVar6 < 5) {
+          puVar10 = (undefined4 *)__errno();
+          local_e4 = *puVar10;
           android::base::LogMessage::LogMessage
                     ((LogMessage *)&local_b8,
                      "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x1a2,0,4,
                      "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-          poVar10 = (ostream *)android::base::LogMessage::stream();
-          poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                              (poVar10,"Could not find ",0xf);
-          poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                              (poVar10,(char *)pTVar12,uVar15);
-          uVar15 = 9;
-          pcVar11 = " in sysfs";
+          poVar11 = (ostream *)android::base::LogMessage::stream();
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x105cbf,0xf)
+          ;
+          poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                              (poVar11,(long)pTVar13,uVar16);
+          lVar7 = 9;
+          pcVar12 = " in sysfs";
 LAB_0010ff08:
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar10,pcVar11,uVar15);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar11,(long)pcVar12,lVar7);
           android::base::LogMessage::~LogMessage((LogMessage *)&local_b8);
-          *puVar9 = local_e4;
+          *puVar10 = local_e4;
         }
       }
       else {
-        std::string::string<decltype(nullptr)>(local_d0,(char *)pTVar12);
-        plVar7 = (long *)FUN_00112048(param_1,&local_b8,local_d0);
-        lVar6 = *plVar7;
-        if ((*(byte *)(lVar6 + 0x38) & 1) == 0) {
-          lVar6 = lVar6 + 0x39;
+        std::string::string<decltype(nullptr)>(local_d0,(char *)pTVar13);
+        plVar8 = FUN_00112048(param_1,&local_b8,(byte *)local_d0);
+        lVar7 = *plVar8;
+        if ((*(byte *)(lVar7 + 0x38) & 1) == 0) {
+          lVar7 = lVar7 + 0x39;
         }
         else {
-          lVar6 = *(long *)(lVar6 + 0x48);
+          lVar7 = *(long *)(lVar7 + 0x48);
         }
-        android::base::StringPrintf("%s/%s",&local_b8,lVar6,"cur_state");
+        android::base::StringPrintf("%s/%s",&local_b8,lVar7,"cur_state");
         if ((local_80 & 1) != 0) {
-          *local_70 = '\0';
+          *local_70 = 0;
           uStack_78 = 0;
           if ((local_80 & 1) != 0) {
             operator_delete(local_70);
@@ -6665,50 +6690,50 @@ LAB_0010ff08:
         local_b8 = 0;
         uStack_b0 = 0;
         local_70 = local_a8;
-        local_a8 = (char *)0x0;
+        local_a8 = (undefined1 *)0x0;
         if (((byte)local_d0[0] & 1) != 0) {
           operator_delete(local_c0);
         }
-        uVar8 = local_80 >> 1 & 0x7f;
-        pcVar11 = (char *)((ulong)&local_80 | 1);
+        uVar9 = local_80 >> 1 & 0x7f;
+        puVar3 = (undefined1 *)((ulong)&local_80 | 1);
         if ((local_80 & 1) != 0) {
-          uVar8 = uStack_78;
-          pcVar11 = local_70;
+          uVar9 = uStack_78;
+          puVar3 = local_70;
         }
-        uVar8 = android::hardware::thermal::V2_0::implementation::ThermalFiles::addThermalFile
-                          (this + 0x28,pTVar12,uVar15,pcVar11,uVar8);
-        if ((uVar8 & 1) == 0) {
-          iVar5 = android::base::GetMinimumLogSeverity();
-          if (iVar5 < 5) {
-            puVar9 = (undefined4 *)__errno();
-            local_e4 = *puVar9;
+        uVar9 = android::hardware::thermal::V2_0::implementation::ThermalFiles::addThermalFile
+                          (this + 0x28,pTVar13,uVar16,puVar3,uVar9);
+        if ((uVar9 & 1) == 0) {
+          iVar6 = android::base::GetMinimumLogSeverity();
+          if (iVar6 < 5) {
+            puVar10 = (undefined4 *)__errno();
+            local_e4 = *puVar10;
             android::base::LogMessage::LogMessage
                       ((LogMessage *)&local_b8,
                        "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x1ac,0,4,
                        "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-            poVar10 = (ostream *)android::base::LogMessage::stream();
-            poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                                (poVar10,"Could not add ",0xe);
-            poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                                (poVar10,(char *)pTVar12,uVar15);
-            uVar15 = 0x15;
-            pcVar11 = "to cooling device map";
+            poVar11 = (ostream *)android::base::LogMessage::stream();
+            poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                                (poVar11,0x105ccf,0xe);
+            poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                                (poVar11,(long)pTVar13,uVar16);
+            lVar7 = 0x15;
+            pcVar12 = "to cooling device map";
             goto LAB_0010ff08;
           }
         }
         else {
-          std::string::string<decltype(nullptr)>(local_d0,(char *)pTVar12);
-          plVar7 = (long *)FUN_00112048(param_1,&local_b8,local_d0);
-          lVar6 = *plVar7;
-          if ((*(byte *)(lVar6 + 0x38) & 1) == 0) {
-            lVar6 = lVar6 + 0x39;
+          std::string::string<decltype(nullptr)>(local_d0,(char *)pTVar13);
+          plVar8 = FUN_00112048(param_1,&local_b8,(byte *)local_d0);
+          lVar7 = *plVar8;
+          if ((*(byte *)(lVar7 + 0x38) & 1) == 0) {
+            lVar7 = lVar7 + 0x39;
           }
           else {
-            lVar6 = *(long *)(lVar6 + 0x48);
+            lVar7 = *(long *)(lVar7 + 0x48);
           }
-          android::base::StringPrintf("%s/%s",&local_b8,lVar6,"max_state");
+          android::base::StringPrintf("%s/%s",&local_b8,lVar7,"max_state");
           if ((local_80 & 1) != 0) {
-            *local_70 = '\0';
+            *local_70 = 0;
             uStack_78 = 0;
             if ((local_80 & 1) != 0) {
               operator_delete(local_70);
@@ -6719,13 +6744,13 @@ LAB_0010ff08:
           local_b8 = 0;
           uStack_b0 = 0;
           local_70 = local_a8;
-          local_a8 = (char *)0x0;
+          local_a8 = (undefined1 *)0x0;
           if (((byte)local_d0[0] & 1) != 0) {
             operator_delete(local_c0);
           }
-          android::base::StringPrintf("%s/%s",&local_b8,pTVar12,"max_state");
+          android::base::StringPrintf("%s/%s",&local_b8,pTVar13,"max_state");
           if ((local_a0 & 1) != 0) {
-            *local_90 = '\0';
+            *local_90 = 0;
             uStack_98 = 0;
             if ((local_a0 & 1) != 0) {
               operator_delete(local_90);
@@ -6733,67 +6758,66 @@ LAB_0010ff08:
           }
           uStack_98 = uStack_b0;
           local_a0 = local_b8;
-          uVar15 = local_b8 >> 1 & 0x7f;
-          pcVar11 = (char *)((ulong)&local_a0 | 1);
+          uVar16 = local_b8 >> 1 & 0x7f;
+          puVar3 = (undefined1 *)((ulong)&local_a0 | 1);
           if ((local_b8 & 1) != 0) {
-            uVar15 = uStack_b0;
-            pcVar11 = local_a8;
+            uVar16 = uStack_b0;
+            puVar3 = local_a8;
           }
-          uVar8 = local_80 >> 1 & 0x7f;
-          pcVar3 = (char *)((ulong)&local_80 | 1);
+          uVar9 = local_80 >> 1 & 0x7f;
+          puVar4 = (undefined1 *)((ulong)&local_80 | 1);
           if ((local_80 & 1) != 0) {
-            uVar8 = uStack_78;
-            pcVar3 = local_70;
+            uVar9 = uStack_78;
+            puVar4 = local_70;
           }
           local_90 = local_a8;
-          uVar15 = android::hardware::thermal::V2_0::implementation::ThermalFiles::addThermalFile
-                             (this + 0x28,pcVar11,uVar15,pcVar3,uVar8);
-          if (((uVar15 & 1) == 0) && (iVar5 = android::base::GetMinimumLogSeverity(), iVar5 < 5)) {
-            puVar9 = (undefined4 *)__errno();
-            uVar1 = *puVar9;
+          uVar16 = android::hardware::thermal::V2_0::implementation::ThermalFiles::addThermalFile
+                             (this + 0x28,puVar3,uVar16,puVar4,uVar9);
+          if (((uVar16 & 1) == 0) && (iVar6 = android::base::GetMinimumLogSeverity(), iVar6 < 5)) {
+            puVar10 = (undefined4 *)__errno();
+            uVar1 = *puVar10;
             android::base::LogMessage::LogMessage
                       ((LogMessage *)&local_b8,
                        "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x1b8,0,4,
                        "android.hardware.thermal@2.0-service.monterey",0xffffffff);
-            poVar10 = (ostream *)android::base::LogMessage::stream();
-            poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                                (poVar10,"Could not add ",0xe);
-            uVar15 = local_a0 >> 1 & 0x7f;
-            pcVar11 = (char *)((ulong)&local_a0 | 1);
+            poVar11 = (ostream *)android::base::LogMessage::stream();
+            poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                                (poVar11,0x105ccf,0xe);
+            uVar16 = local_a0 >> 1 & 0x7f;
+            puVar3 = (undefined1 *)((ulong)&local_a0 | 1);
             if ((local_a0 & 1) != 0) {
-              uVar15 = uStack_98;
-              pcVar11 = local_90;
+              uVar16 = uStack_98;
+              puVar3 = local_90;
             }
-            poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
-                                (poVar10,pcVar11,uVar15);
-            std::__put_character_sequence<char,std::char_traits<char>>
-                      (poVar10,"to cooling device map",0x15);
+            poVar11 = std::__put_character_sequence<char,std::char_traits<char>>
+                                (poVar11,(long)puVar3,uVar16);
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar11,0x10608c,0x15);
             android::base::LogMessage::~LogMessage((LogMessage *)&local_b8);
-            *puVar9 = uVar1;
+            *puVar10 = uVar1;
           }
         }
       }
-      pTVar12 = *(ThermalHelper **)(pTVar14 + 8);
-      if (*(ThermalHelper **)(pTVar14 + 8) == (ThermalHelper *)0x0) {
-        pTVar12 = pTVar14 + 0x10;
-        pTVar13 = *(ThermalHelper **)pTVar12;
-        if (*(ThermalHelper **)pTVar13 != pTVar14) {
+      pTVar13 = *(ThermalHelper **)(pTVar15 + 8);
+      if (*(ThermalHelper **)(pTVar15 + 8) == (ThermalHelper *)0x0) {
+        pTVar13 = pTVar15 + 0x10;
+        pTVar14 = *(ThermalHelper **)pTVar13;
+        if (*(ThermalHelper **)pTVar14 != pTVar15) {
           do {
-            lVar6 = *(long *)pTVar12;
-            pTVar12 = (ThermalHelper *)(lVar6 + 0x10);
-            pTVar13 = *(ThermalHelper **)pTVar12;
-          } while (*(long *)pTVar13 != lVar6);
+            lVar7 = *(long *)pTVar13;
+            pTVar13 = (ThermalHelper *)(lVar7 + 0x10);
+            pTVar14 = *(ThermalHelper **)pTVar13;
+          } while (*(long *)pTVar14 != lVar7);
         }
       }
       else {
         do {
-          pTVar13 = pTVar12;
-          pTVar12 = *(ThermalHelper **)pTVar13;
-        } while (*(ThermalHelper **)pTVar13 != (ThermalHelper *)0x0);
+          pTVar14 = pTVar13;
+          pTVar13 = *(ThermalHelper **)pTVar14;
+        } while (*(ThermalHelper **)pTVar14 != (ThermalHelper *)0x0);
       }
-      pTVar14 = pTVar13;
-    } while (pTVar13 != this + 0x98);
-    bVar4 = *(long *)(this + 0x40) == *(long *)(this + 0xa0) * 2;
+      pTVar15 = pTVar14;
+    } while (pTVar14 != this + 0x98);
+    bVar5 = *(long *)(this + 0x40) == *(long *)(this + 0xa0) * 2;
     if ((local_a0 & 1) != 0) {
       operator_delete(local_90);
     }
@@ -6802,21 +6826,21 @@ LAB_0010ff08:
     operator_delete(local_70);
   }
   if (*(long *)(lVar2 + 0x28) == local_68) {
-    return bVar4;
+    return bVar5;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00110194  readCoolingDevice  size=716
+// ==== 00110194  android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevice  size=716
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevice(std::basic_string_view<char,
    std::char_traits<char> >, android::hardware::thermal::V2_0::CoolingDevice*) const */
 
 undefined4
 android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevice
-          (long param_1,char *param_2,ulong param_3,undefined4 *param_4)
+          (long param_1,char *param_2,long param_3,undefined4 *param_4)
 
 {
   long lVar1;
@@ -6824,14 +6848,14 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevi
   int iVar3;
   int iVar4;
   ulong uVar5;
-  __tree_node_base **pp_Var6;
+  __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
+  *p_Var6;
   undefined4 *puVar7;
   ostream *poVar8;
   char *pcVar9;
-  long lVar10;
+  undefined4 uVar10;
   undefined4 uVar11;
-  undefined4 uVar12;
-  __tree_node_base *p_Var13;
+  long lVar12;
   string local_a8 [16];
   void *local_98;
   ulong local_90 [2];
@@ -6839,7 +6863,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevi
   byte local_78 [8];
   ulong local_70;
   void *local_68;
-  __tree_end_node *p_Stack_60;
+  undefined8 uStack_60;
   long local_58;
   
   lVar1 = tpidr_el0;
@@ -6854,19 +6878,20 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readCoolingDevi
     iVar3 = android::base::GetMinimumLogSeverity();
     if (iVar3 < 5) {
       puVar7 = (undefined4 *)__errno();
-      uVar12 = *puVar7;
+      uVar11 = *puVar7;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)local_a8,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                  0xd7,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
       pcVar9 = "readCoolingDevice: failed to read cooling_device: ";
-      uVar5 = 0x32;
+      lVar12 = 0x32;
 LAB_001103d0:
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,pcVar9,uVar5);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,param_2,param_3);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
+                         (poVar8,(long)pcVar9,lVar12);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)param_2,param_3);
       android::base::LogMessage::~LogMessage((LogMessage *)local_a8);
-      uVar11 = 0;
-      *puVar7 = uVar12;
+      uVar10 = 0;
+      *puVar7 = uVar11;
       goto LAB_00110338;
     }
   }
@@ -6883,56 +6908,55 @@ LAB_001103d0:
     if ((uVar5 & 1) != 0) {
       iVar4 = std::stoi((string *)local_90,(ulong *)0x0,10);
       std::string::string<decltype(nullptr)>(local_a8,param_2);
-      pp_Var6 = std::
-                __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
-                ::__find_equal<std::string>
-                          ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
-                            *)(param_1 + 0x90),&p_Stack_60,local_a8);
-      p_Var13 = *pp_Var6;
+      p_Var6 = std::
+               __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
+               ::__find_equal<std::string>
+                         ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
+                           *)(param_1 + 0x90),&uStack_60,(byte *)local_a8);
+      lVar12 = *(long *)p_Var6;
       if (((byte)local_a8[0] & 1) != 0) {
         operator_delete(local_98);
       }
-      *param_4 = *(undefined4 *)(p_Var13 + 0x38);
+      *param_4 = *(undefined4 *)(lVar12 + 0x38);
       android::hardware::hidl_string::operator=((hidl_string *)(param_4 + 2),param_2);
       if (iVar4 < iVar3) {
         iVar3 = android::base::GetMinimumLogSeverity();
         if (iVar3 < 4) {
           puVar7 = (undefined4 *)__errno();
-          uVar12 = *puVar7;
+          uVar11 = *puVar7;
           android::base::LogMessage::LogMessage
                     ((LogMessage *)local_a8,
                      "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0xee,0,3,
                      "android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar8 = (ostream *)android::base::LogMessage::stream();
-          poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar8,"cooling device failure detected for: ",0x25);
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar8,param_2,param_3);
+          poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x1059a2,0x25);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)param_2,param_3);
           android::base::LogMessage::~LogMessage((LogMessage *)local_a8);
-          *puVar7 = uVar12;
+          *puVar7 = uVar11;
         }
-        lVar10 = -1;
+        lVar12 = -1;
       }
       else {
-        lVar10 = (long)iVar3;
+        lVar12 = (long)iVar3;
       }
-      uVar11 = 1;
-      *(long *)(param_4 + 6) = lVar10;
+      uVar10 = 1;
+      *(long *)(param_4 + 6) = lVar12;
       goto LAB_00110338;
     }
     iVar3 = android::base::GetMinimumLogSeverity();
     if (iVar3 < 5) {
       puVar7 = (undefined4 *)__errno();
-      uVar12 = *puVar7;
+      uVar11 = *puVar7;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)local_a8,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                  0xdd,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
       pcVar9 = "readCoolingDevice: failed to read max_state for cooling_device:";
-      uVar5 = 0x3f;
+      lVar12 = 0x3f;
       goto LAB_001103d0;
     }
   }
-  uVar11 = 0;
+  uVar10 = 0;
 LAB_00110338:
   if ((local_90[0] & 1) != 0) {
     operator_delete(local_80);
@@ -6944,29 +6968,30 @@ LAB_00110338:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return uVar11;
+  return uVar10;
 }
 
 
-// ==== 00110460  readTemperature  size=504
+// ==== 00110460  android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature  size=504
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature(std::basic_string_view<char,
    std::char_traits<char> >, android::hardware::thermal::V1_0::Temperature*) const */
 
 undefined4
 android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
-          (long param_1,char *param_2,ulong param_3,int *param_4)
+          (long param_1,char *param_2,long param_3,int *param_4)
 
 {
   long lVar1;
   int iVar2;
   ulong uVar3;
-  __tree_node_base **pp_Var4;
+  __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+  *p_Var4;
   undefined4 *puVar5;
   ostream *poVar6;
   char *pcVar7;
   undefined4 uVar8;
-  __tree_node_base *p_Var9;
+  long lVar9;
   undefined4 uVar10;
   float fVar11;
   string local_80 [16];
@@ -6974,7 +6999,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
   ulong local_68;
   ulong local_60;
   void *local_58;
-  __tree_end_node *p_Stack_50;
+  undefined8 uStack_50;
   long local_48;
   
   lVar1 = tpidr_el0;
@@ -6993,10 +7018,11 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
                  0xfa,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar6 = (ostream *)android::base::LogMessage::stream();
       pcVar7 = "readTemperature: sensor not found: ";
-      uVar3 = 0x23;
+      lVar9 = 0x23;
 LAB_00110630:
-      poVar6 = std::__put_character_sequence<char,std::char_traits<char>>(poVar6,pcVar7,uVar3);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,param_2,param_3);
+      poVar6 = std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(long)pcVar7,lVar9)
+      ;
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(long)param_2,param_3);
       android::base::LogMessage::~LogMessage((LogMessage *)local_80);
       uVar8 = 0;
       *puVar5 = uVar10;
@@ -7010,16 +7036,16 @@ LAB_00110630:
     }
     if (uVar3 != 0) {
       std::string::string<decltype(nullptr)>(local_80,param_2);
-      pp_Var4 = std::
-                __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                ::__find_equal<std::string>
-                          ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                            *)(param_1 + 0xa8),&p_Stack_50,local_80);
-      p_Var9 = *pp_Var4;
+      p_Var4 = std::
+               __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+               ::__find_equal<std::string>
+                         ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+                           *)(param_1 + 0xa8),&uStack_50,(byte *)local_80);
+      lVar9 = *(long *)p_Var4;
       if (((byte)local_80[0] & 1) != 0) {
         operator_delete(local_70);
       }
-      iVar2 = *(int *)(p_Var9 + 0x38);
+      iVar2 = *(int *)(lVar9 + 0x38);
       if (3 < iVar2) {
         iVar2 = -1;
       }
@@ -7027,10 +7053,10 @@ LAB_00110630:
       android::hardware::hidl_string::operator=((hidl_string *)(param_4 + 2),param_2);
       fVar11 = (float)std::stof((string *)&local_68,(ulong *)0x0);
       uVar8 = 1;
-      param_4[6] = (int)(fVar11 * *(float *)(p_Var9 + 0xb0));
-      param_4[7] = *(int *)(p_Var9 + 0x48);
-      param_4[8] = *(int *)(p_Var9 + 0x54);
-      param_4[9] = *(int *)(p_Var9 + 0xac);
+      param_4[6] = (int)(fVar11 * *(float *)(lVar9 + 0xb0));
+      param_4[7] = *(int *)(lVar9 + 0x48);
+      param_4[8] = *(int *)(lVar9 + 0x54);
+      param_4[9] = *(int *)(lVar9 + 0xac);
       goto LAB_001105ac;
     }
     iVar2 = android::base::GetMinimumLogSeverity();
@@ -7042,7 +7068,7 @@ LAB_00110630:
                  0xff,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar6 = (ostream *)android::base::LogMessage::stream();
       pcVar7 = "readTemperature: failed to read sensor: ";
-      uVar3 = 0x28;
+      lVar9 = 0x28;
       goto LAB_00110630;
     }
   }
@@ -7059,7 +7085,7 @@ LAB_001105ac:
 }
 
 
-// ==== 00110658  readTemperature  size=688
+// ==== 00110658  android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature  size=688
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature(std::basic_string_view<char,
    std::char_traits<char> >, android::hardware::thermal::V2_0::Temperature*,
@@ -7068,14 +7094,15 @@ LAB_001105ac:
 
 undefined4
 android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
-          (long param_1,char *param_2,ulong param_3,undefined4 *param_4,uint *param_5)
+          (long param_1,char *param_2,long param_3,undefined4 *param_4,uint *param_5)
 
 {
   uint uVar1;
   long lVar2;
   int iVar3;
   ulong uVar4;
-  __tree_node_base **pp_Var5;
+  __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+  *p_Var5;
   long *plVar6;
   undefined8 uVar7;
   undefined4 *puVar8;
@@ -7084,14 +7111,14 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
   uint uVar11;
   undefined4 uVar12;
   undefined4 uVar13;
-  __tree_node_base *p_Var14;
+  long lVar14;
   float fVar15;
   string local_90 [16];
   void *local_80;
   ulong local_78;
   ulong local_70;
   void *local_68;
-  __tree_end_node *p_Stack_60;
+  undefined8 uStack_60;
   long local_58;
   
   lVar2 = tpidr_el0;
@@ -7110,10 +7137,11 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperature
                  0x11c,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar9 = (ostream *)android::base::LogMessage::stream();
       pcVar10 = "readTemperature: sensor not found: ";
-      uVar4 = 0x23;
+      lVar14 = 0x23;
 LAB_001108e0:
-      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar10,uVar4);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar9,param_2,param_3);
+      poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
+                         (poVar9,(long)pcVar10,lVar14);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar9,(long)param_2,param_3);
       android::base::LogMessage::~LogMessage((LogMessage *)local_90);
       uVar12 = 0;
       *puVar8 = uVar13;
@@ -7127,42 +7155,41 @@ LAB_001108e0:
     }
     if (uVar4 != 0) {
       std::string::string<decltype(nullptr)>(local_90,param_2);
-      pp_Var5 = std::
-                __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                ::__find_equal<std::string>
-                          ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                            *)(param_1 + 0xa8),&p_Stack_60,local_90);
-      p_Var14 = *pp_Var5;
+      p_Var5 = std::
+               __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+               ::__find_equal<std::string>
+                         ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+                           *)(param_1 + 0xa8),&uStack_60,(byte *)local_90);
+      lVar14 = *(long *)p_Var5;
       if (((byte)local_90[0] & 1) != 0) {
         operator_delete(local_80);
       }
-      *param_4 = *(undefined4 *)(p_Var14 + 0x38);
+      *param_4 = *(undefined4 *)(lVar14 + 0x38);
       android::hardware::hidl_string::operator=((hidl_string *)(param_4 + 2),param_2);
       fVar15 = (float)std::stof((string *)&local_78,(ulong *)0x0);
-      param_4[6] = fVar15 * *(float *)(p_Var14 + 0xb0);
-      uVar11 = (uint)(byte)p_Var14[0xb4];
-      if (p_Var14[0xb4] == (__tree_node_base)0x0) {
+      param_4[6] = fVar15 * *(float *)(lVar14 + 0xb0);
+      uVar11 = (uint)*(byte *)(lVar14 + 0xb4);
+      if (*(byte *)(lVar14 + 0xb4) == 0) {
         uVar7 = 0;
       }
       else {
         std::__shared_mutex_base::lock_shared();
         std::string::string<decltype(nullptr)>(local_90,param_2);
-        plVar6 = (long *)FUN_00112048(param_1 + 0x150,&p_Stack_60,local_90);
-        uVar13 = *(undefined4 *)(*plVar6 + 0x3c);
+        plVar6 = FUN_00112048(param_1 + 0x150,&uStack_60,(byte *)local_90);
+        uVar11 = *(uint *)(*plVar6 + 0x3c);
         if (((byte)local_90[0] & 1) != 0) {
           operator_delete(local_80);
         }
         std::string::string<decltype(nullptr)>(local_90,param_2);
-        plVar6 = (long *)FUN_00112048(param_1 + 0x150,&p_Stack_60,local_90);
-        uVar12 = *(undefined4 *)(*plVar6 + 0x40);
+        plVar6 = FUN_00112048(param_1 + 0x150,&uStack_60,(byte *)local_90);
+        uVar1 = *(uint *)(*plVar6 + 0x40);
         if (((byte)local_90[0] & 1) != 0) {
           operator_delete(local_80);
         }
         uVar7 = std::__shared_mutex_base::unlock_shared();
-                    /* WARNING: Load size is inaccurate */
         uVar7 = getSeverityFromThresholds
-                          (*(ThermalHelper **)(param_4 + 6),uVar7,p_Var14 + 0x3c,p_Var14 + 0x58,
-                           p_Var14 + 0x74,p_Var14 + 0x90,uVar13,uVar12);
+                          ((float)param_4[6],uVar7,lVar14 + 0x3c,lVar14 + 0x58,lVar14 + 0x74,
+                           lVar14 + 0x90,uVar11,uVar1);
         uVar11 = (uint)((ulong)uVar7 >> 0x20);
       }
       uVar1 = (uint)uVar7;
@@ -7186,7 +7213,7 @@ LAB_001108e0:
                  0x121,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar9 = (ostream *)android::base::LogMessage::stream();
       pcVar10 = "readTemperature: failed to read sensor: ";
-      uVar4 = 0x28;
+      lVar14 = 0x28;
       goto LAB_001108e0;
     }
   }
@@ -7203,7 +7230,7 @@ LAB_0011084c:
 }
 
 
-// ==== 00110908  getSeverityFromThresholds  size=140
+// ==== 00110908  android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFromThresholds  size=140
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFromThresholds(std::array<float,
    7ul> const&, std::array<float, 7ul> const&, std::array<float, 7ul> const&, std::array<float, 7ul>
@@ -7212,8 +7239,8 @@ LAB_0011084c:
 
 undefined8 __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFromThresholds
-          (float param_1_00,undefined8 param_2_00,long param_1,long param_2,long param_3,
-          long param_4,uint param_7,uint param_8)
+          (float param_1_00,undefined8 param_2_00,long param_3,long param_4,long param_5,
+          long param_6,uint param_7,uint param_8)
 
 {
   uint uVar1;
@@ -7232,7 +7259,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFrom
   uVar6 = 0;
   lVar8 = 6;
   do {
-    fVar9 = *(float *)(param_1 + lVar8 * 4);
+    fVar9 = *(float *)(param_3 + lVar8 * 4);
     uVar7 = (uint)lVar8;
     uVar2 = uVar5;
     if (!NAN(fVar9)) {
@@ -7242,12 +7269,12 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFrom
       }
       uVar2 = uVar7;
       uVar6 = uVar1;
-      if (param_1_00 <= fVar9 - *(float *)(param_3 + lVar8 * 4) || uVar5 != 0) {
+      if (param_1_00 <= fVar9 - *(float *)(param_5 + lVar8 * 4) || uVar5 != 0) {
         uVar2 = uVar5;
       }
     }
     uVar5 = uVar2;
-    fVar9 = *(float *)(param_2 + lVar8 * 4);
+    fVar9 = *(float *)(param_4 + lVar8 * 4);
     uVar2 = uVar3;
     if (!NAN(fVar9)) {
       uVar1 = uVar7;
@@ -7256,7 +7283,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFrom
       }
       uVar2 = uVar7;
       uVar4 = uVar1;
-      if (fVar9 + *(float *)(param_4 + lVar8 * 4) <= param_1_00 || uVar3 != 0) {
+      if (fVar9 + *(float *)(param_6 + lVar8 * 4) <= param_1_00 || uVar3 != 0) {
         uVar2 = uVar3;
       }
     }
@@ -7273,36 +7300,35 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::getSeverityFrom
 }
 
 
-// ==== 00110994  readTemperatureThreshold  size=416
+// ==== 00110994  android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperatureThreshold  size=416
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperatureThreshold(std::basic_string_view<char,
    std::char_traits<char> >, android::hardware::thermal::V2_0::TemperatureThreshold*) const */
 
 void android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemperatureThreshold
-               (long param_1,char *param_2,ulong param_3,undefined4 *param_4)
+               (long param_1,char *param_2,long param_3,undefined4 *param_4)
 
 {
   undefined4 uVar1;
   long lVar2;
   int iVar3;
   long lVar4;
-  __tree_node_base **pp_Var5;
+  __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+  *p_Var5;
   undefined8 uVar6;
   undefined4 *puVar7;
   ostream *poVar8;
   undefined8 uVar9;
-  __tree_node_base *p_Var10;
-  undefined8 uVar11;
+  undefined8 uVar10;
   string local_68 [16];
   void *local_58;
-  __tree_end_node *p_Stack_50;
+  undefined8 uStack_50;
   long local_48;
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
   std::string::string<decltype(nullptr)>(local_68,param_2);
-  lVar4 = FUN_00113064((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                        *)(param_1 + 0xa8),local_68);
+  lVar4 = FUN_00113064(param_1 + 0xa8,(byte *)local_68);
   if (((byte)local_68[0] & 1) != 0) {
     operator_delete(local_58);
   }
@@ -7315,11 +7341,9 @@ void android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemper
                 ((LogMessage *)local_68,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                  0x14d,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar8,"readTemperatureThreshold",0x18);
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar8,": sensor not found: ",0x14);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,param_2,param_3);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105ca6,0x18);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x106125,0x14);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)param_2,param_3);
       android::base::LogMessage::~LogMessage((LogMessage *)local_68);
       uVar6 = 0;
       *puVar7 = uVar1;
@@ -7330,33 +7354,33 @@ void android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemper
   }
   else {
     std::string::string<decltype(nullptr)>(local_68,param_2);
-    pp_Var5 = std::
-              __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-              ::__find_equal<std::string>
-                        ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-                          *)(param_1 + 0xa8),&p_Stack_50,local_68);
-    p_Var10 = *pp_Var5;
+    p_Var5 = std::
+             __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+             ::__find_equal<std::string>
+                       ((__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+                         *)(param_1 + 0xa8),&uStack_50,(byte *)local_68);
+    lVar4 = *(long *)p_Var5;
     if (((byte)local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
-    *param_4 = *(undefined4 *)(p_Var10 + 0x38);
+    *param_4 = *(undefined4 *)(lVar4 + 0x38);
     android::hardware::hidl_string::operator=((hidl_string *)(param_4 + 2),param_2);
-    uVar11 = *(undefined8 *)(p_Var10 + 0x3c);
-    uVar9 = *(undefined8 *)(p_Var10 + 0x4c);
-    uVar1 = *(undefined4 *)(p_Var10 + 0x54);
+    uVar10 = *(undefined8 *)(lVar4 + 0x3c);
+    uVar9 = *(undefined8 *)(lVar4 + 0x4c);
+    uVar1 = *(undefined4 *)(lVar4 + 0x54);
     uVar6 = 1;
-    *(undefined8 *)(param_4 + 8) = *(undefined8 *)(p_Var10 + 0x44);
-    *(undefined8 *)(param_4 + 6) = uVar11;
+    *(undefined8 *)(param_4 + 8) = *(undefined8 *)(lVar4 + 0x44);
+    *(undefined8 *)(param_4 + 6) = uVar10;
     *(undefined8 *)(param_4 + 10) = uVar9;
     param_4[0xc] = uVar1;
-    uVar11 = *(undefined8 *)(p_Var10 + 0x58);
-    uVar9 = *(undefined8 *)(p_Var10 + 0x68);
-    uVar1 = *(undefined4 *)(p_Var10 + 0x70);
-    *(undefined8 *)(param_4 + 0xf) = *(undefined8 *)(p_Var10 + 0x60);
-    *(undefined8 *)(param_4 + 0xd) = uVar11;
+    uVar10 = *(undefined8 *)(lVar4 + 0x58);
+    uVar9 = *(undefined8 *)(lVar4 + 0x68);
+    uVar1 = *(undefined4 *)(lVar4 + 0x70);
+    *(undefined8 *)(param_4 + 0xf) = *(undefined8 *)(lVar4 + 0x60);
+    *(undefined8 *)(param_4 + 0xd) = uVar10;
     *(undefined8 *)(param_4 + 0x11) = uVar9;
     param_4[0x13] = uVar1;
-    param_4[0x14] = *(undefined4 *)(p_Var10 + 0xac);
+    param_4[0x14] = *(undefined4 *)(lVar4 + 0xac);
   }
   if (*(long *)(lVar2 + 0x28) == local_48) {
     return;
@@ -7366,30 +7390,32 @@ void android::hardware::thermal::V2_0::implementation::ThermalHelper::readTemper
 }
 
 
-// ==== 00110b34  fillTemperatures  size=508
+// ==== 00110b34  android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatures  size=508
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatures(android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>*)
    const */
 
 void __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatures
-          (ThermalHelper *this,hidl_vec *param_1)
+          (ThermalHelper *this,hidl_vec<android::hardware::thermal::V1_0::Temperature> *param_1)
 
 {
   undefined4 uVar1;
   long lVar2;
-  int iVar3;
-  undefined8 uVar4;
-  ostream *poVar5;
-  ulong uVar6;
-  ThermalHelper *pTVar7;
-  ThermalHelper *pTVar8;
-  long lVar9;
+  uint uVar3;
+  int iVar4;
+  undefined8 uVar5;
+  undefined4 *puVar6;
+  ostream *poVar7;
+  ulong uVar8;
+  ThermalHelper *pTVar9;
   ThermalHelper *pTVar10;
-  uint uVar11;
-  undefined4 *puVar12;
+  long lVar11;
+  ThermalHelper *pTVar12;
+  uint uVar13;
+  int *piVar14;
   LogMessage aLStack_98 [8];
-  undefined4 local_90 [2];
+  int local_90 [2];
   hidl_string ahStack_88 [16];
   undefined8 local_78;
   undefined8 uStack_70;
@@ -7397,91 +7423,87 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
   
   lVar2 = tpidr_el0;
   local_68 = *(long *)(lVar2 + 0x28);
-  hidl_vec<android::hardware::thermal::V1_0::Temperature>::resize
-            ((hidl_vec<android::hardware::thermal::V1_0::Temperature> *)param_1,
-             *(ulong *)(this + 0xb8));
+  hidl_vec<android::hardware::thermal::V1_0::Temperature>::resize(param_1,*(ulong *)(this + 0xb8));
   if (*(ThermalHelper **)(this + 0xa8) == this + 0xb0) {
 LAB_00110c70:
-    uVar4 = 0;
+    uVar5 = 0;
   }
   else {
-    uVar11 = 0;
-    pTVar10 = *(ThermalHelper **)(this + 0xa8);
+    uVar13 = 0;
+    pTVar12 = *(ThermalHelper **)(this + 0xa8);
     do {
       android::hardware::hidl_string::hidl_string(ahStack_88);
-      if (((byte)pTVar10[0x20] & 1) == 0) {
-        pTVar7 = pTVar10 + 0x21;
-        uVar6 = (ulong)((byte)pTVar10[0x20] >> 1);
+      if (((byte)pTVar12[0x20] & 1) == 0) {
+        pTVar9 = pTVar12 + 0x21;
+        uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
       }
       else {
-        uVar6 = *(ulong *)(pTVar10 + 0x28);
-        pTVar7 = *(ThermalHelper **)(pTVar10 + 0x30);
+        uVar8 = *(ulong *)(pTVar12 + 0x28);
+        pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
       }
-      uVar6 = readTemperature(this,pTVar7,uVar6,local_90);
-      if ((uVar6 & 1) == 0) {
-        iVar3 = android::base::GetMinimumLogSeverity();
-        if (iVar3 < 5) {
-          puVar12 = (undefined4 *)__errno();
-          uVar1 = *puVar12;
+      uVar3 = readTemperature((long)this,(char *)pTVar9,uVar8,local_90);
+      if ((uVar3 & 1) == 0) {
+        iVar4 = android::base::GetMinimumLogSeverity();
+        if (iVar4 < 5) {
+          puVar6 = (undefined4 *)__errno();
+          uVar1 = *puVar6;
           android::base::LogMessage::LogMessage
                     (aLStack_98,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x1cf,0,4
                      ,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
-          poVar5 = (ostream *)android::base::LogMessage::stream();
-          poVar5 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar5,"fillTemperatures",0x10);
-          poVar5 = std::__put_character_sequence<char,std::char_traits<char>>
-                             (poVar5,": error reading temperature for sensor: ",0x28);
-          uVar6 = *(ulong *)(pTVar10 + 0x28);
-          pTVar7 = *(ThermalHelper **)(pTVar10 + 0x30);
-          if (((byte)pTVar10[0x20] & 1) == 0) {
-            pTVar7 = pTVar10 + 0x21;
-            uVar6 = (ulong)((byte)pTVar10[0x20] >> 1);
+          poVar7 = (ostream *)android::base::LogMessage::stream();
+          poVar7 = std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x105b77,0x10);
+          poVar7 = std::__put_character_sequence<char,std::char_traits<char>>(poVar7,0x1056dd,0x28);
+          uVar8 = *(ulong *)(pTVar12 + 0x28);
+          pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
+          if (((byte)pTVar12[0x20] & 1) == 0) {
+            pTVar9 = pTVar12 + 0x21;
+            uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
           }
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar5,(char *)pTVar7,uVar6);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar7,(long)pTVar9,uVar8);
           android::base::LogMessage::~LogMessage(aLStack_98);
-          *puVar12 = uVar1;
+          *puVar6 = uVar1;
         }
         android::hardware::hidl_string::~hidl_string(ahStack_88);
         goto LAB_00110c70;
       }
-      puVar12 = (undefined4 *)(*(long *)param_1 + (ulong)uVar11 * 0x28);
-      *puVar12 = local_90[0];
-      android::hardware::hidl_string::operator=((hidl_string *)(puVar12 + 2),ahStack_88);
-      uVar11 = uVar11 + 1;
-      *(undefined8 *)(puVar12 + 8) = uStack_70;
-      *(undefined8 *)(puVar12 + 6) = local_78;
+      piVar14 = (int *)(*(long *)param_1 + (ulong)uVar13 * 0x28);
+      *piVar14 = local_90[0];
+      android::hardware::hidl_string::operator=((hidl_string *)(piVar14 + 2),ahStack_88);
+      uVar13 = uVar13 + 1;
+      *(undefined8 *)(piVar14 + 8) = uStack_70;
+      *(undefined8 *)(piVar14 + 6) = local_78;
       android::hardware::hidl_string::~hidl_string(ahStack_88);
-      pTVar7 = *(ThermalHelper **)(pTVar10 + 8);
-      if (*(ThermalHelper **)(pTVar10 + 8) == (ThermalHelper *)0x0) {
-        pTVar7 = pTVar10 + 0x10;
-        pTVar8 = *(ThermalHelper **)pTVar7;
-        if (*(ThermalHelper **)pTVar8 != pTVar10) {
+      pTVar9 = *(ThermalHelper **)(pTVar12 + 8);
+      if (*(ThermalHelper **)(pTVar12 + 8) == (ThermalHelper *)0x0) {
+        pTVar9 = pTVar12 + 0x10;
+        pTVar10 = *(ThermalHelper **)pTVar9;
+        if (*(ThermalHelper **)pTVar10 != pTVar12) {
           do {
-            lVar9 = *(long *)pTVar7;
-            pTVar7 = (ThermalHelper *)(lVar9 + 0x10);
-            pTVar8 = *(ThermalHelper **)pTVar7;
-          } while (*(long *)pTVar8 != lVar9);
+            lVar11 = *(long *)pTVar9;
+            pTVar9 = (ThermalHelper *)(lVar11 + 0x10);
+            pTVar10 = *(ThermalHelper **)pTVar9;
+          } while (*(long *)pTVar10 != lVar11);
         }
       }
       else {
         do {
-          pTVar8 = pTVar7;
-          pTVar7 = *(ThermalHelper **)pTVar8;
-        } while (*(ThermalHelper **)pTVar8 != (ThermalHelper *)0x0);
+          pTVar10 = pTVar9;
+          pTVar9 = *(ThermalHelper **)pTVar10;
+        } while (*(ThermalHelper **)pTVar10 != (ThermalHelper *)0x0);
       }
-      pTVar10 = pTVar8;
-    } while (pTVar8 != this + 0xb0);
-    uVar4 = 1;
+      pTVar12 = pTVar10;
+    } while (pTVar10 != this + 0xb0);
+    uVar5 = 1;
   }
   if (*(long *)(lVar2 + 0x28) == local_68) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar4);
+  __stack_chk_fail(uVar5);
 }
 
 
-// ==== 00110d30  resize  size=356
+// ==== 00110d30  android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::resize  size=356
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::resize(unsigned long)
     */
@@ -7570,7 +7592,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::resi
 }
 
 
-// ==== 00110e94  fillCurrentTemperatures  size=580
+// ==== 00110e94  android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemperatures  size=580
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemperatures(bool,
    android::hardware::thermal::V2_0::TemperatureType const&,
@@ -7578,20 +7600,22 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::Temperature>::resi
 
 bool __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemperatures
-          (ThermalHelper *this,bool param_1,TemperatureType *param_2,hidl_vec *param_3)
+          (ThermalHelper *this,ulong param_2_00,int *param_2,
+          hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *param_3)
 
 {
   undefined4 uVar1;
   long lVar2;
   bool bVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  ostream *poVar6;
-  ulong uVar7;
-  ThermalHelper *pTVar8;
+  uint uVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  ostream *poVar7;
+  ulong uVar8;
   ThermalHelper *pTVar9;
-  long lVar10;
-  ThermalHelper *pTVar11;
+  ThermalHelper *pTVar10;
+  long lVar11;
+  ThermalHelper *pTVar12;
   LogMessage aLStack_a8 [8];
   undefined4 *local_a0;
   undefined4 *local_98;
@@ -7607,42 +7631,42 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemp
   puStack_90 = (undefined4 *)0x0;
   local_a0 = (undefined4 *)0x0;
   if (*(ThermalHelper **)(this + 0xa8) != this + 0xb0) {
-    pTVar11 = *(ThermalHelper **)(this + 0xa8);
+    pTVar12 = *(ThermalHelper **)(this + 0xa8);
     do {
       android::hardware::hidl_string::hidl_string(ahStack_80);
-      if ((!param_1) || (*(int *)(pTVar11 + 0x38) == *(int *)param_2)) {
-        if (((byte)pTVar11[0x20] & 1) == 0) {
-          pTVar8 = pTVar11 + 0x21;
-          uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
+      if (((param_2_00 & 1) == 0) || (*(int *)(pTVar12 + 0x38) == *param_2)) {
+        if (((byte)pTVar12[0x20] & 1) == 0) {
+          pTVar9 = pTVar12 + 0x21;
+          uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
         }
         else {
-          uVar7 = *(ulong *)(pTVar11 + 0x28);
-          pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
+          uVar8 = *(ulong *)(pTVar12 + 0x28);
+          pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
         }
-        uVar7 = readTemperature(this,pTVar8,uVar7,local_88,0);
-        puVar5 = local_98;
-        if ((uVar7 & 1) == 0) {
-          iVar4 = android::base::GetMinimumLogSeverity();
-          if (iVar4 < 5) {
-            puVar5 = (undefined4 *)__errno();
-            uVar1 = *puVar5;
+        uVar4 = readTemperature((long)this,(char *)pTVar9,uVar8,local_88,(uint *)0x0);
+        puVar6 = local_98;
+        if ((uVar4 & 1) == 0) {
+          iVar5 = android::base::GetMinimumLogSeverity();
+          if (iVar5 < 5) {
+            puVar6 = (undefined4 *)__errno();
+            uVar1 = *puVar6;
             android::base::LogMessage::LogMessage
                       (aLStack_a8,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x1e4,0
                        ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
-            poVar6 = (ostream *)android::base::LogMessage::stream();
-            poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,"fillCurrentTemperatures",0x17);
-            poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,": error reading temperature for sensor: ",0x28);
-            uVar7 = *(ulong *)(pTVar11 + 0x28);
-            pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
-            if (((byte)pTVar11[0x20] & 1) == 0) {
-              pTVar8 = pTVar11 + 0x21;
-              uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
+            poVar7 = (ostream *)android::base::LogMessage::stream();
+            poVar7 = std::__put_character_sequence<char,std::char_traits<char>>
+                               (poVar7,0x105677,0x17);
+            poVar7 = std::__put_character_sequence<char,std::char_traits<char>>
+                               (poVar7,0x1056dd,0x28);
+            uVar8 = *(ulong *)(pTVar12 + 0x28);
+            pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
+            if (((byte)pTVar12[0x20] & 1) == 0) {
+              pTVar9 = pTVar12 + 0x21;
+              uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
             }
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(char *)pTVar8,uVar7);
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar7,(long)pTVar9,uVar8);
             android::base::LogMessage::~LogMessage(aLStack_a8);
-            *puVar5 = uVar1;
+            *puVar6 = uVar1;
           }
           android::hardware::hidl_string::~hidl_string(ahStack_80);
           bVar3 = false;
@@ -7651,38 +7675,36 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentTemp
         if (local_98 < puStack_90) {
           *local_98 = local_88[0];
           android::hardware::hidl_string::hidl_string((hidl_string *)(local_98 + 2),ahStack_80);
-          *(undefined8 *)(puVar5 + 6) = local_70;
+          *(undefined8 *)(puVar6 + 6) = local_70;
           local_98 = local_98 + 8;
         }
         else {
-          FUN_00113154(&local_a0,local_88);
+          FUN_00113154((long *)&local_a0,local_88);
         }
       }
       android::hardware::hidl_string::~hidl_string(ahStack_80);
-      pTVar8 = *(ThermalHelper **)(pTVar11 + 8);
-      if (*(ThermalHelper **)(pTVar11 + 8) == (ThermalHelper *)0x0) {
-        pTVar8 = pTVar11 + 0x10;
-        pTVar9 = *(ThermalHelper **)pTVar8;
-        if (*(ThermalHelper **)pTVar9 != pTVar11) {
+      pTVar9 = *(ThermalHelper **)(pTVar12 + 8);
+      if (*(ThermalHelper **)(pTVar12 + 8) == (ThermalHelper *)0x0) {
+        pTVar9 = pTVar12 + 0x10;
+        pTVar10 = *(ThermalHelper **)pTVar9;
+        if (*(ThermalHelper **)pTVar10 != pTVar12) {
           do {
-            lVar10 = *(long *)pTVar8;
-            pTVar8 = (ThermalHelper *)(lVar10 + 0x10);
-            pTVar9 = *(ThermalHelper **)pTVar8;
-          } while (*(long *)pTVar9 != lVar10);
+            lVar11 = *(long *)pTVar9;
+            pTVar9 = (ThermalHelper *)(lVar11 + 0x10);
+            pTVar10 = *(ThermalHelper **)pTVar9;
+          } while (*(long *)pTVar10 != lVar11);
         }
       }
       else {
         do {
-          pTVar9 = pTVar8;
-          pTVar8 = *(ThermalHelper **)pTVar9;
-        } while (*(ThermalHelper **)pTVar9 != (ThermalHelper *)0x0);
+          pTVar10 = pTVar9;
+          pTVar9 = *(ThermalHelper **)pTVar10;
+        } while (*(ThermalHelper **)pTVar10 != (ThermalHelper *)0x0);
       }
-      pTVar11 = pTVar9;
-    } while (pTVar9 != this + 0xb0);
+      pTVar12 = pTVar10;
+    } while (pTVar10 != this + 0xb0);
   }
-  hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
-            ((hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *)param_3,
-             (vector *)&local_a0);
+  hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=(param_3,(long *)&local_a0);
   bVar3 = local_98 != local_a0;
 LAB_00111010:
   FUN_0010e00c(&local_a0);
@@ -7694,14 +7716,14 @@ LAB_00111010:
 }
 
 
-// ==== 001110d8  operator=  size=136
+// ==== 001110d8  android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=  size=136
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::TEMPNAMEPLACEHOLDERVALUE(std::vector<android::hardware::thermal::V2_0::CoolingDevice,
    std::allocator<android::hardware::thermal::V2_0::CoolingDevice> > const&) */
 
 hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=
-          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,vector *param_1)
+          (hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *this,long *param_1)
 
 {
   long lVar1;
@@ -7720,12 +7742,12 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::op
     operator_delete__((long *)(lVar1 + -8));
   }
   copyFrom<std::vector<android::hardware::thermal::V2_0::CoolingDevice,std::allocator<android::hardware::thermal::V2_0::CoolingDevice>>>
-            (this,param_1,*(long *)(param_1 + 8) - *(long *)param_1 >> 5);
+            (this,param_1,param_1[1] - *param_1 >> 5);
   return this;
 }
 
 
-// ==== 00111160  fillTemperatureThresholds  size=600
+// ==== 00111160  android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatureThresholds  size=600
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatureThresholds(bool,
    android::hardware::thermal::V2_0::TemperatureType const&,
@@ -7733,7 +7755,8 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::op
 
 bool __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperatureThresholds
-          (ThermalHelper *this,bool param_1,TemperatureType *param_2,hidl_vec *param_3)
+          (ThermalHelper *this,ulong param_2_00,int *param_2,
+          hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *param_3)
 
 {
   undefined4 uVar1;
@@ -7773,7 +7796,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
     pTVar11 = *(ThermalHelper **)(this + 0xa8);
     do {
       android::hardware::hidl_string::hidl_string(ahStack_b8);
-      if ((!param_1) || (*(int *)(pTVar11 + 0x38) == *(int *)param_2)) {
+      if (((param_2_00 & 1) == 0) || (*(int *)(pTVar11 + 0x38) == *param_2)) {
         if (((byte)pTVar11[0x20] & 1) == 0) {
           pTVar8 = pTVar11 + 0x21;
           uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
@@ -7782,7 +7805,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
           uVar7 = *(ulong *)(pTVar11 + 0x28);
           pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
         }
-        uVar7 = readTemperatureThreshold(this,pTVar8,uVar7,local_c0);
+        uVar7 = readTemperatureThreshold((long)this,(char *)pTVar8,uVar7,local_c0);
         puVar5 = local_d0;
         if ((uVar7 & 1) == 0) {
           iVar4 = android::base::GetMinimumLogSeverity();
@@ -7794,16 +7817,16 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
                        ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
             poVar6 = (ostream *)android::base::LogMessage::stream();
             poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,"fillTemperatureThresholds",0x19);
+                               (poVar6,0x105f2a,0x19);
             poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,": error reading temperature threshold for sensor: ",0x32);
+                               (poVar6,0x1060a2,0x32);
             uVar7 = *(ulong *)(pTVar11 + 0x28);
             pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
             if (((byte)pTVar11[0x20] & 1) == 0) {
               pTVar8 = pTVar11 + 0x21;
               uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
             }
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(char *)pTVar8,uVar7);
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(long)pTVar8,uVar7);
             android::base::LogMessage::~LogMessage(aLStack_e0);
             *puVar5 = uVar1;
           }
@@ -7825,7 +7848,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
           local_d0 = local_d0 + 0x16;
         }
         else {
-          FUN_001133d4(&local_d8,local_c0);
+          FUN_001133d4((long *)&local_d8,local_c0);
         }
       }
       android::hardware::hidl_string::~hidl_string(ahStack_b8);
@@ -7851,8 +7874,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillTemperature
     } while (pTVar9 != this + 0xb0);
   }
   hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
-            ((hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *)param_3,
-             (vector *)&local_d8);
+            (param_3,(long *)&local_d8);
   bVar3 = local_d0 != local_d8;
 LAB_001112f0:
   FUN_00113364(&local_d8);
@@ -7864,14 +7886,14 @@ LAB_001112f0:
 }
 
 
-// ==== 001113b8  operator=  size=160
+// ==== 001113b8  android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=  size=160
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::TEMPNAMEPLACEHOLDERVALUE(std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,
    std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold> > const&) */
 
 hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> * __thiscall
 android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold>::operator=
-          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,vector *param_1)
+          (hidl_vec<android::hardware::thermal::V2_0::TemperatureThreshold> *this,long *param_1)
 
 {
   long lVar1;
@@ -7890,12 +7912,12 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
     operator_delete__((long *)(lVar1 + -8));
   }
   copyFrom<std::vector<android::hardware::thermal::V2_0::TemperatureThreshold,std::allocator<android::hardware::thermal::V2_0::TemperatureThreshold>>>
-            (this,param_1,(*(long *)(param_1 + 8) - *(long *)param_1 >> 3) * 0x2e8ba2e8ba2e8ba3);
+            (this,param_1,(param_1[1] - *param_1 >> 3) * 0x2e8ba2e8ba2e8ba3);
   return this;
 }
 
 
-// ==== 00111458  fillCurrentCoolingDevices  size=572
+// ==== 00111458  android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentCoolingDevices  size=572
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentCoolingDevices(bool,
    android::hardware::thermal::V2_0::CoolingType,
@@ -7903,21 +7925,22 @@ android::hardware::hidl_vec<android::hardware::thermal::V2_0::TemperatureThresho
 
 bool __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentCoolingDevices
-          (ThermalHelper *this,ulong param_2,int param_3,
-          hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *param_4)
+          (ThermalHelper *this,ulong param_1,int param_2,
+          hidl_vec<android::hardware::thermal::V2_0::CoolingDevice> *param_3)
 
 {
   undefined4 uVar1;
   long lVar2;
   bool bVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  ostream *poVar6;
-  ulong uVar7;
-  ThermalHelper *pTVar8;
+  uint uVar4;
+  int iVar5;
+  undefined4 *puVar6;
+  ostream *poVar7;
+  ulong uVar8;
   ThermalHelper *pTVar9;
-  long lVar10;
-  ThermalHelper *pTVar11;
+  ThermalHelper *pTVar10;
+  long lVar11;
+  ThermalHelper *pTVar12;
   LogMessage aLStack_a8 [8];
   undefined4 *local_a0;
   undefined4 *local_98;
@@ -7933,42 +7956,42 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentCool
   puStack_90 = (undefined4 *)0x0;
   local_a0 = (undefined4 *)0x0;
   if (*(ThermalHelper **)(this + 0x90) != this + 0x98) {
-    pTVar11 = *(ThermalHelper **)(this + 0x90);
+    pTVar12 = *(ThermalHelper **)(this + 0x90);
     do {
       android::hardware::hidl_string::hidl_string(ahStack_80);
-      if (((param_2 & 1) == 0) || (*(int *)(pTVar11 + 0x38) == param_3)) {
-        if (((byte)pTVar11[0x20] & 1) == 0) {
-          pTVar8 = pTVar11 + 0x21;
-          uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
+      if (((param_1 & 1) == 0) || (*(int *)(pTVar12 + 0x38) == param_2)) {
+        if (((byte)pTVar12[0x20] & 1) == 0) {
+          pTVar9 = pTVar12 + 0x21;
+          uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
         }
         else {
-          uVar7 = *(ulong *)(pTVar11 + 0x28);
-          pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
+          uVar8 = *(ulong *)(pTVar12 + 0x28);
+          pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
         }
-        uVar7 = readCoolingDevice(this,pTVar8,uVar7,local_88);
-        puVar5 = local_98;
-        if ((uVar7 & 1) == 0) {
-          iVar4 = android::base::GetMinimumLogSeverity();
-          if (iVar4 < 5) {
-            puVar5 = (undefined4 *)__errno();
-            uVar1 = *puVar5;
+        uVar4 = readCoolingDevice((long)this,(char *)pTVar9,uVar8,local_88);
+        puVar6 = local_98;
+        if ((uVar4 & 1) == 0) {
+          iVar5 = android::base::GetMinimumLogSeverity();
+          if (iVar5 < 5) {
+            puVar6 = (undefined4 *)__errno();
+            uVar1 = *puVar6;
             android::base::LogMessage::LogMessage
                       (aLStack_a8,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x20f,0
                        ,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
-            poVar6 = (ostream *)android::base::LogMessage::stream();
-            poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,"fillCurrentCoolingDevices",0x19);
-            poVar6 = std::__put_character_sequence<char,std::char_traits<char>>
-                               (poVar6,": error reading cooling device: ",0x20);
-            uVar7 = *(ulong *)(pTVar11 + 0x28);
-            pTVar8 = *(ThermalHelper **)(pTVar11 + 0x30);
-            if (((byte)pTVar11[0x20] & 1) == 0) {
-              pTVar8 = pTVar11 + 0x21;
-              uVar7 = (ulong)((byte)pTVar11[0x20] >> 1);
+            poVar7 = (ostream *)android::base::LogMessage::stream();
+            poVar7 = std::__put_character_sequence<char,std::char_traits<char>>
+                               (poVar7,0x1057b1,0x19);
+            poVar7 = std::__put_character_sequence<char,std::char_traits<char>>
+                               (poVar7,0x106149,0x20);
+            uVar8 = *(ulong *)(pTVar12 + 0x28);
+            pTVar9 = *(ThermalHelper **)(pTVar12 + 0x30);
+            if (((byte)pTVar12[0x20] & 1) == 0) {
+              pTVar9 = pTVar12 + 0x21;
+              uVar8 = (ulong)((byte)pTVar12[0x20] >> 1);
             }
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(char *)pTVar8,uVar7);
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar7,(long)pTVar9,uVar8);
             android::base::LogMessage::~LogMessage(aLStack_a8);
-            *puVar5 = uVar1;
+            *puVar6 = uVar1;
           }
           android::hardware::hidl_string::~hidl_string(ahStack_80);
           bVar3 = false;
@@ -7977,36 +8000,36 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCurrentCool
         if (local_98 < puStack_90) {
           *local_98 = local_88[0];
           android::hardware::hidl_string::hidl_string((hidl_string *)(local_98 + 2),ahStack_80);
-          *(undefined8 *)(puVar5 + 6) = local_70;
+          *(undefined8 *)(puVar6 + 6) = local_70;
           local_98 = local_98 + 8;
         }
         else {
-          FUN_00113154(&local_a0,local_88);
+          FUN_00113154((long *)&local_a0,local_88);
         }
       }
       android::hardware::hidl_string::~hidl_string(ahStack_80);
-      pTVar8 = *(ThermalHelper **)(pTVar11 + 8);
-      if (*(ThermalHelper **)(pTVar11 + 8) == (ThermalHelper *)0x0) {
-        pTVar8 = pTVar11 + 0x10;
-        pTVar9 = *(ThermalHelper **)pTVar8;
-        if (*(ThermalHelper **)pTVar9 != pTVar11) {
+      pTVar9 = *(ThermalHelper **)(pTVar12 + 8);
+      if (*(ThermalHelper **)(pTVar12 + 8) == (ThermalHelper *)0x0) {
+        pTVar9 = pTVar12 + 0x10;
+        pTVar10 = *(ThermalHelper **)pTVar9;
+        if (*(ThermalHelper **)pTVar10 != pTVar12) {
           do {
-            lVar10 = *(long *)pTVar8;
-            pTVar8 = (ThermalHelper *)(lVar10 + 0x10);
-            pTVar9 = *(ThermalHelper **)pTVar8;
-          } while (*(long *)pTVar9 != lVar10);
+            lVar11 = *(long *)pTVar9;
+            pTVar9 = (ThermalHelper *)(lVar11 + 0x10);
+            pTVar10 = *(ThermalHelper **)pTVar9;
+          } while (*(long *)pTVar10 != lVar11);
         }
       }
       else {
         do {
-          pTVar9 = pTVar8;
-          pTVar8 = *(ThermalHelper **)pTVar9;
-        } while (*(ThermalHelper **)pTVar9 != (ThermalHelper *)0x0);
+          pTVar10 = pTVar9;
+          pTVar9 = *(ThermalHelper **)pTVar10;
+        } while (*(ThermalHelper **)pTVar10 != (ThermalHelper *)0x0);
       }
-      pTVar11 = pTVar9;
-    } while (pTVar9 != this + 0x98);
+      pTVar12 = pTVar10;
+    } while (pTVar10 != this + 0x98);
   }
-  hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=(param_4,(vector *)&local_a0);
+  hidl_vec<android::hardware::thermal::V2_0::CoolingDevice>::operator=(param_3,(long *)&local_a0);
   bVar3 = local_98 != local_a0;
 LAB_001115cc:
   FUN_0010e00c(&local_a0);
@@ -8018,25 +8041,25 @@ LAB_001115cc:
 }
 
 
-// ==== 00111694  fillCpuUsages  size=1784
+// ==== 00111694  android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages  size=1784
 
 /* android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages(android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>*)
    const */
 
 undefined8 __thiscall
 android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
-          (ThermalHelper *this,hidl_vec *param_1)
+          (undefined8 param_1_00,hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *param_2)
 
 {
   long lVar1;
   void *pvVar2;
-  char *pcVar3;
-  string *psVar4;
-  undefined4 uVar5;
-  long lVar6;
+  string *psVar3;
+  undefined4 uVar4;
+  long lVar5;
+  char *pcVar6;
   bool bVar7;
   bool bVar8;
-  char cVar9;
+  byte bVar9;
   int iVar10;
   int iVar11;
   int iVar12;
@@ -8055,7 +8078,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
   undefined1 *local_230;
   string local_220 [8];
   ulong local_218;
-  char *local_210;
+  void *local_210;
   string *local_208 [3];
   string local_1f0 [8];
   char *local_1e8;
@@ -8079,10 +8102,9 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
   undefined4 local_88;
   long local_78;
   
-  lVar6 = tpidr_el0;
-  local_78 = *(long *)(lVar6 + 0x28);
-  hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::resize
-            ((hidl_vec<android::hardware::thermal::V1_0::CpuUsage> *)param_1,DAT_00117968);
+  lVar5 = tpidr_el0;
+  local_78 = *(long *)(lVar5 + 0x28);
+  hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::resize(param_2,DAT_00117968);
   local_1a8[1] = 0;
   local_198 = (void *)0x0;
   local_1b0 = (void *)0x0;
@@ -8098,16 +8120,15 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
     iVar10 = android::base::GetMinimumLogSeverity();
     if (iVar10 < 5) {
       puVar18 = (undefined4 *)__errno();
-      uVar5 = *puVar18;
+      uVar4 = *puVar18;
       android::base::LogMessage::LogMessage
                 ((LogMessage *)&local_190,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp"
                  ,0x58,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar19 = (ostream *)android::base::LogMessage::stream();
-      poVar19 = std::__put_character_sequence<char,std::char_traits<char>>
-                          (poVar19,"Error reading Cpu usage file: ",0x1e);
-      std::__put_character_sequence<char,std::char_traits<char>>(poVar19,"/proc/stat",10);
+      poVar19 = std::__put_character_sequence<char,std::char_traits<char>>(poVar19,0x105a49,0x1e);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar19,0x105d30,10);
       android::base::LogMessage::~LogMessage((LogMessage *)&local_190);
-      *puVar18 = uVar5;
+      *puVar18 = uVar4;
     }
   }
   else {
@@ -8136,19 +8157,19 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
         do {
           std::ios_base::getloc();
           plVar15 = (long *)std::locale::use_facet((id *)local_208);
-          cVar9 = (**(code **)(*plVar15 + 0x38))(plVar15,10);
+          bVar9 = (**(code **)(*plVar15 + 0x38))(plVar15,10);
           std::locale::~locale((locale *)local_208);
           piVar16 = std::getline<char,std::char_traits<char>,std::allocator<char>>
-                              ((istream *)&local_190,(string *)local_1d8,cVar9);
+                              ((istream *)&local_190,(byte *)local_1d8,bVar9);
           if (((byte)piVar16[*(long *)(*(long *)piVar16 + -0x18) + 0x20] & 5) != 0)
           goto LAB_00111cc0;
           pvVar2 = (void *)((ulong)local_1f0 | 1);
-          pcVar3 = (char *)(ulong)((byte)local_1f0[0] >> 1);
+          pcVar6 = (char *)(ulong)((byte)local_1f0[0] >> 1);
           if (((byte)local_1f0[0] & 1) != 0) {
             pvVar2 = local_1e0;
-            pcVar3 = local_1e8;
+            pcVar6 = local_1e8;
           }
-          iVar10 = std::string::compare((ulong)local_1d8,0,pcVar3,(ulong)pvVar2);
+          iVar10 = std::string::compare((ulong)local_1d8,0,pcVar6,(ulong)pvVar2);
         } while (iVar10 != 0);
         pvVar2 = (void *)((ulong)local_1d8 | 1);
         if ((local_1d8[0] & 1) != 0) {
@@ -8186,23 +8207,23 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
           iVar10 = android::base::GetMinimumLogSeverity();
           if (iVar10 < 5) {
             puVar18 = (undefined4 *)__errno();
-            uVar5 = *puVar18;
+            uVar4 = *puVar18;
             android::base::LogMessage::LogMessage
                       ((LogMessage *)&local_258,
                        "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x71,0,4,
                        "android.hardware.thermal@2.0-service.monterey",0xffffffff);
             poVar19 = (ostream *)android::base::LogMessage::stream();
             poVar19 = std::__put_character_sequence<char,std::char_traits<char>>
-                                (poVar19,"Could not open Cpu online file: ",0x20);
-            pcVar3 = (char *)((ulong)local_220 | 1);
+                                (poVar19,0x105a68,0x20);
+            pvVar2 = (void *)((ulong)local_220 | 1);
             uVar14 = (ulong)((byte)local_220[0] >> 1);
             if (((byte)local_220[0] & 1) != 0) {
-              pcVar3 = local_210;
+              pvVar2 = local_210;
               uVar14 = local_218;
             }
-            std::__put_character_sequence<char,std::char_traits<char>>(poVar19,pcVar3,uVar14);
+            std::__put_character_sequence<char,std::char_traits<char>>(poVar19,(long)pvVar2,uVar14);
             android::base::LogMessage::~LogMessage((LogMessage *)&local_258);
-            *puVar18 = uVar5;
+            *puVar18 = uVar4;
           }
           bVar7 = true;
         }
@@ -8219,10 +8240,10 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
           local_240 = local_258;
           local_230 = local_248;
           android::hardware::hidl_string::operator=
-                    ((hidl_string *)(*(long *)param_1 + uVar14 * 0x28),(string *)local_1a8);
+                    ((hidl_string *)(*(long *)param_2 + uVar14 * 0x28),(string *)local_1a8);
           lVar1 = (long)iVar11 + (long)iVar10 + (long)iVar12;
-          *(long *)(*(long *)param_1 + uVar14 * 0x28 + 0x10) = lVar1;
-          *(long *)(*(long *)param_1 + uVar14 * 0x28 + 0x18) = lVar1 + iVar13;
+          *(long *)(*(long *)param_2 + uVar14 * 0x28 + 0x10) = lVar1;
+          *(long *)(*(long *)param_2 + uVar14 * 0x28 + 0x18) = lVar1 + iVar13;
           uVar17 = local_240 >> 1 & 0x7f;
           if ((local_240 & 1) != 0) {
             uVar17 = uStack_238;
@@ -8235,7 +8256,7 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
             bVar8 = false;
           }
           bVar7 = false;
-          *(bool *)(*(long *)param_1 + uVar14 * 0x28 + 0x20) = bVar8;
+          *(bool *)(*(long *)param_2 + uVar14 * 0x28 + 0x20) = bVar8;
         }
         if ((local_240 & 1) != 0) {
           operator_delete(local_230);
@@ -8248,23 +8269,23 @@ android::hardware::thermal::V2_0::implementation::ThermalHelper::fillCpuUsages
         iVar10 = android::base::GetMinimumLogSeverity();
         if (iVar10 < 5) {
           puVar18 = (undefined4 *)__errno();
-          uVar5 = *puVar18;
+          uVar4 = *puVar18;
           android::base::LogMessage::LogMessage
                     ((LogMessage *)local_220,
                      "vendor/oculus/device/monterey/thermal/thermal-helper.cpp",0x7b,0,4,
                      "android.hardware.thermal@2.0-service.monterey",0xffffffff);
           poVar19 = (ostream *)android::base::LogMessage::stream();
           poVar19 = std::__put_character_sequence<char,std::char_traits<char>>
-                              (poVar19,"Unexpected cpu number: ",0x17);
+                              (poVar19,0x105706,0x17);
           uVar14 = *(ulong *)(local_208[0] + 8);
-          psVar4 = *(string **)(local_208[0] + 0x10);
+          psVar3 = *(string **)(local_208[0] + 0x10);
           if (((byte)*local_208[0] & 1) == 0) {
-            psVar4 = local_208[0] + 1;
+            psVar3 = local_208[0] + 1;
             uVar14 = (ulong)((byte)*local_208[0] >> 1);
           }
-          std::__put_character_sequence<char,std::char_traits<char>>(poVar19,(char *)psVar4,uVar14);
+          std::__put_character_sequence<char,std::char_traits<char>>(poVar19,(long)psVar3,uVar14);
           android::base::LogMessage::~LogMessage((LogMessage *)local_220);
-          *puVar18 = uVar5;
+          *puVar18 = uVar4;
         }
         bVar7 = true;
       }
@@ -8294,7 +8315,7 @@ LAB_00111cc0:
   if ((local_1a8[0] & 1) != 0) {
     operator_delete(local_198);
   }
-  if (*(long *)(lVar6 + 0x28) == local_78) {
+  if (*(long *)(lVar5 + 0x28) == local_78) {
     return 1;
   }
                     /* WARNING: Subroutine does not return */
@@ -8302,7 +8323,7 @@ LAB_00111cc0:
 }
 
 
-// ==== 00111d8c  resize  size=348
+// ==== 00111d8c  android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::resize  size=348
 
 /* android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::resize(unsigned long) */
 
@@ -8391,7 +8412,7 @@ android::hardware::hidl_vec<android::hardware::thermal::V1_0::CpuUsage>::resize
 }
 
 
-// ==== 00111ee8  ~__vector_base  size=56
+// ==== 00111ee8  std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base  size=56
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::~__vector_base() */
 
@@ -8409,7 +8430,7 @@ std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
 }
 
 
-// ==== 00111f20  clear  size=84
+// ==== 00111f20  std::__vector_base<std::string,std::allocator<std::string>>::clear  size=84
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::clear() */
 
@@ -8437,48 +8458,48 @@ std::__vector_base<std::string,std::allocator<std::string>>::clear
 
 // ==== 00111f74  FUN_00111f74  size=212
 
-void * FUN_00111f74(undefined8 param_1,undefined8 param_2,undefined8 *param_3,undefined8 *param_4)
+long * FUN_00111f74(long *param_1,byte *param_2,long *param_3,long *param_4)
 
 {
   bool bVar1;
   long lVar2;
-  undefined8 *puVar3;
-  undefined8 uVar4;
-  void *pvVar5;
-  undefined8 uVar6;
-  undefined8 local_50;
+  long *plVar3;
+  long lVar4;
+  long *plVar5;
+  long lVar6;
+  long local_50;
   long local_48;
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
-  puVar3 = (undefined8 *)FUN_00112048(param_1,&local_50,param_2);
-  pvVar5 = (void *)*puVar3;
-  bVar1 = pvVar5 == (void *)0x0;
+  plVar3 = FUN_00112048((long)param_1,&local_50,param_2);
+  plVar5 = (long *)*plVar3;
+  bVar1 = plVar5 == (long *)0x0;
   if (bVar1) {
-    pvVar5 = operator_new(0x50);
-    uVar6 = *param_3;
-    uVar4 = param_3[2];
-    *(undefined8 *)((long)pvVar5 + 0x28) = param_3[1];
-    *(undefined8 *)((long)pvVar5 + 0x20) = uVar6;
-    *(undefined8 *)((long)pvVar5 + 0x30) = uVar4;
+    plVar5 = (long *)operator_new(0x50);
+    lVar6 = *param_3;
+    lVar4 = param_3[2];
+    plVar5[5] = param_3[1];
+    plVar5[4] = lVar6;
+    plVar5[6] = lVar4;
     param_3[1] = 0;
     param_3[2] = 0;
     *param_3 = 0;
-    uVar6 = param_4[1];
-    uVar4 = *param_4;
-    *(undefined8 *)((long)pvVar5 + 0x48) = param_4[2];
-    *(undefined8 *)((long)pvVar5 + 0x40) = uVar6;
-    *(undefined8 *)((long)pvVar5 + 0x38) = uVar4;
+    lVar6 = param_4[1];
+    lVar4 = *param_4;
+    plVar5[9] = param_4[2];
+    plVar5[8] = lVar6;
+    plVar5[7] = lVar4;
     param_4[1] = 0;
     param_4[2] = 0;
     *param_4 = 0;
-    puVar3 = (undefined8 *)FUN_0011216c(param_1,local_50,puVar3,pvVar5);
+    plVar3 = (long *)FUN_0011216c(param_1,local_50,plVar3,plVar5);
   }
   if (*(long *)(lVar2 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(puVar3,bVar1);
+    __stack_chk_fail(plVar3,bVar1);
   }
-  return pvVar5;
+  return plVar5;
 }
 
 
@@ -8571,129 +8592,117 @@ LAB_001120e0:
 
 // ==== 0011216c  FUN_0011216c  size=84
 
-void FUN_0011216c(long *param_1,undefined8 param_2,undefined8 *param_3,__tree_node_base *param_4)
+void FUN_0011216c(long *param_1,long param_2,undefined8 *param_3,long *param_4)
 
 {
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = param_2;
+  *param_4 = 0;
+  param_4[1] = 0;
+  param_4[2] = param_2;
   *param_3 = param_4;
   if (*(long *)*param_1 != 0) {
     *param_1 = *(long *)*param_1;
-    param_4 = (__tree_node_base *)*param_3;
+    param_4 = (long *)*param_3;
   }
-  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-            ((__tree_node_base *)param_1[1],param_4);
+  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>((long *)param_1[1],param_4);
   param_1[2] = param_1[2] + 1;
   return;
 }
 
 
-// ==== 001121c0  __tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
+// ==== 001121c0  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
    std::__tree_node_base<void*>*) */
 
-void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-               (__tree_node_base *param_1,__tree_node_base *param_2)
+void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(long *param_1,long *param_2)
 
 {
-  __tree_node_base _Var1;
-  __tree_node_base *p_Var2;
-  __tree_node_base *p_Var3;
-  long *plVar4;
-  long lVar5;
-  __tree_node_base *p_Var6;
+  bool bVar1;
+  long *plVar2;
+  long *plVar3;
+  long lVar4;
+  long *plVar5;
   
-  _Var1 = (__tree_node_base)(param_2 == param_1);
-  param_2[0x18] = _Var1;
+  bVar1 = param_2 == param_1;
+  *(bool *)(param_2 + 3) = bVar1;
   do {
-    if (((bool)_Var1) ||
-       (p_Var3 = *(__tree_node_base **)(param_2 + 0x10), p_Var3[0x18] != (__tree_node_base)0x0)) {
+    if ((bVar1) || (plVar3 = (long *)param_2[2], (char)plVar3[3] != '\0')) {
       return;
     }
-    p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
-    p_Var6 = *(__tree_node_base **)p_Var2;
-    if (p_Var6 == p_Var3) {
-      if ((*(long *)(p_Var2 + 8) == 0) ||
-         (p_Var6 = (__tree_node_base *)(*(long *)(p_Var2 + 8) + 0x18),
-         *p_Var6 != (__tree_node_base)0x0)) {
-        if (*(__tree_node_base **)p_Var3 != param_2) {
-          p_Var6 = *(__tree_node_base **)(p_Var3 + 8);
-          lVar5 = *(long *)p_Var6;
-          *(long *)(p_Var3 + 8) = lVar5;
-          if (lVar5 != 0) {
-            *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-            p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    plVar2 = (long *)plVar3[2];
+    plVar5 = (long *)*plVar2;
+    if (plVar5 == plVar3) {
+      if ((plVar2[1] == 0) || (plVar5 = (long *)(plVar2[1] + 0x18), *(char *)plVar5 != '\0')) {
+        if ((long *)*plVar3 != param_2) {
+          plVar5 = (long *)plVar3[1];
+          lVar4 = *plVar5;
+          plVar3[1] = lVar4;
+          if (lVar4 != 0) {
+            *(long **)(lVar4 + 0x10) = plVar3;
+            plVar2 = (long *)plVar3[2];
           }
-          *(__tree_node_base **)(p_Var6 + 0x10) = p_Var2;
-          (*(undefined8 **)(p_Var3 + 0x10))
-          [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = p_Var6;
-          *(__tree_node_base **)p_Var6 = p_Var3;
-          *(__tree_node_base **)(p_Var3 + 0x10) = p_Var6;
-          p_Var2 = *(__tree_node_base **)(p_Var6 + 0x10);
-          p_Var3 = p_Var6;
+          plVar5[2] = (long)plVar2;
+          ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar5;
+          *plVar5 = (long)plVar3;
+          plVar3[2] = (long)plVar5;
+          plVar2 = (long *)plVar5[2];
+          plVar3 = plVar5;
         }
-        p_Var3[0x18] = (__tree_node_base)0x1;
-        plVar4 = *(long **)p_Var2;
-        p_Var2[0x18] = (__tree_node_base)0x0;
-        lVar5 = plVar4[1];
-        *(long *)p_Var2 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+        *(undefined1 *)(plVar3 + 3) = 1;
+        plVar3 = (long *)*plVar2;
+        *(undefined1 *)(plVar2 + 3) = 0;
+        lVar4 = plVar3[1];
+        *plVar2 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar2;
         }
-        plVar4[2] = *(long *)(p_Var2 + 0x10);
-        (*(undefined8 **)(p_Var2 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-        plVar4[1] = (long)p_Var2;
+        plVar3[2] = plVar2[2];
+        ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+        plVar3[1] = (long)plVar2;
 LAB_00112350:
-        *(long **)(p_Var2 + 0x10) = plVar4;
+        plVar2[2] = (long)plVar3;
         return;
       }
     }
-    else if ((p_Var6 == (__tree_node_base *)0x0) ||
-            (p_Var6 = p_Var6 + 0x18, *p_Var6 != (__tree_node_base)0x0)) {
-      if (*(__tree_node_base **)p_Var3 == param_2) {
-        lVar5 = *(long *)(param_2 + 8);
-        *(long *)p_Var3 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-          p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    else if ((plVar5 == (long *)0x0) || (plVar5 = plVar5 + 3, (char)*plVar5 != '\0')) {
+      if ((long *)*plVar3 == param_2) {
+        lVar4 = param_2[1];
+        *plVar3 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar3;
+          plVar2 = (long *)plVar3[2];
         }
-        *(__tree_node_base **)(param_2 + 0x10) = p_Var2;
-        (*(undefined8 **)(p_Var3 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = param_2;
-        *(__tree_node_base **)(param_2 + 8) = p_Var3;
-        *(__tree_node_base **)(p_Var3 + 0x10) = param_2;
-        p_Var2 = *(__tree_node_base **)(param_2 + 0x10);
-        p_Var3 = param_2;
+        param_2[2] = (long)plVar2;
+        ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = param_2;
+        param_2[1] = (long)plVar3;
+        plVar3[2] = (long)param_2;
+        plVar2 = (long *)param_2[2];
+        plVar3 = param_2;
       }
-      p_Var3[0x18] = (__tree_node_base)0x1;
-      plVar4 = *(long **)(p_Var2 + 8);
-      p_Var2[0x18] = (__tree_node_base)0x0;
-      lVar5 = *plVar4;
-      *(long *)(p_Var2 + 8) = lVar5;
-      if (lVar5 != 0) {
-        *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+      *(undefined1 *)(plVar3 + 3) = 1;
+      plVar3 = (long *)plVar2[1];
+      *(undefined1 *)(plVar2 + 3) = 0;
+      lVar4 = *plVar3;
+      plVar2[1] = lVar4;
+      if (lVar4 != 0) {
+        *(long **)(lVar4 + 0x10) = plVar2;
       }
-      plVar4[2] = *(long *)(p_Var2 + 0x10);
-      (*(undefined8 **)(p_Var2 + 0x10))
-      [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-      *plVar4 = (long)p_Var2;
+      plVar3[2] = plVar2[2];
+      ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+      *plVar3 = (long)plVar2;
       goto LAB_00112350;
     }
-    _Var1 = (__tree_node_base)(p_Var2 == param_1);
-    p_Var3[0x18] = (__tree_node_base)0x1;
-    p_Var2[0x18] = _Var1;
-    *p_Var6 = (__tree_node_base)0x1;
-    param_2 = p_Var2;
+    bVar1 = plVar2 == param_1;
+    *(undefined1 *)(plVar3 + 3) = 1;
+    *(bool *)(plVar2 + 3) = bVar1;
+    *(char *)plVar5 = '\x01';
+    param_2 = plVar2;
   } while( true );
 }
 
 
-// ==== 00112358  destroy  size=80
+// ==== 00112358  std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::destroy  size=80
 
 /* std::__tree<std::string, std::less<std::string >, std::allocator<std::string >
    >::destroy(std::__tree_node<std::string, void*>*) */
@@ -8701,14 +8710,14 @@ LAB_00112350:
 void __thiscall
 std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::destroy
           (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *this,
-          __tree_node *param_1)
+          undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    if (((byte)param_1[0x20] & 1) != 0) {
-      operator_delete(*(void **)(param_1 + 0x30));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    if ((*(byte *)(param_1 + 4) & 1) != 0) {
+      operator_delete((void *)param_1[6]);
     }
     operator_delete(param_1);
     return;
@@ -8725,11 +8734,11 @@ void FUN_001123a8(long param_1,undefined8 *param_2)
   undefined8 uVar1;
   
   if (param_2 != (undefined8 *)0x0) {
-    FUN_001123a8(param_1,*param_2);
-    uVar1 = FUN_001123a8(param_1,param_2[1]);
+    FUN_001123a8(param_1,(undefined8 *)*param_2);
+    uVar1 = FUN_001123a8(param_1,(undefined8 *)param_2[1]);
     std::
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<std::string,std::string>,void*>>>
-    ::__destroy<std::pair<std::string_const,std::string>>(uVar1,param_1 + 8,param_2 + 4);
+    ::__destroy<std::pair<std::string_const,std::string>>(uVar1,param_1 + 8,(byte *)(param_2 + 4));
     operator_delete(param_2);
     return;
   }
@@ -8737,7 +8746,7 @@ void FUN_001123a8(long param_1,undefined8 *param_2)
 }
 
 
-// ==== 001123f4  ~istringstream  size=120
+// ==== 001123f4  std::istringstream::~istringstream  size=120
 
 /* std::istringstream::~istringstream() */
 
@@ -8757,7 +8766,7 @@ void __thiscall std::istringstream::~istringstream(istringstream *this)
 }
 
 
-// ==== 0011246c  ~istringstream  size=128
+// ==== 0011246c  std::istringstream::~istringstream  size=128
 
 /* std::istringstream::~istringstream() */
 
@@ -8778,7 +8787,7 @@ void __thiscall std::istringstream::~istringstream(istringstream *this)
 }
 
 
-// ==== 001124ec  ~istringstream  size=128
+// ==== 001124ec  std::istringstream::~istringstream  size=128
 
 /* virtual thunk to std::istringstream::~istringstream() */
 
@@ -8801,7 +8810,7 @@ void __thiscall std::istringstream::~istringstream(istringstream *this)
 }
 
 
-// ==== 0011256c  ~istringstream  size=136
+// ==== 0011256c  std::istringstream::~istringstream  size=136
 
 /* virtual thunk to std::istringstream::~istringstream() */
 
@@ -8825,7 +8834,7 @@ void __thiscall std::istringstream::~istringstream(istringstream *this)
 }
 
 
-// ==== 001125f4  str  size=308
+// ==== 001125f4  std::stringbuf::str  size=308
 
 /* std::stringbuf::str(std::string const&) */
 
@@ -8899,14 +8908,13 @@ void __thiscall std::stringbuf::str(stringbuf *this,string *param_1)
 }
 
 
-// ==== 00112728  getline<char,std::char_traits<char>,std::allocator<char>>  size=320
+// ==== 00112728  std::getline<char,std::char_traits<char>,std::allocator<char>>  size=320
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::istream& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::istream&,
    std::string&, char) */
 
 istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
-                    (istream *param_1,string *param_2,char param_3)
+                    (istream *param_1,byte *param_2,byte param_3)
 
 {
   byte *pbVar1;
@@ -8920,12 +8928,20 @@ istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
   local_48 = *(long *)(lVar2 + 0x28);
   std::istream::sentry::sentry(local_50,param_1,true);
   if (local_50[0] != (sentry)0x0) {
-    if (((byte)*param_2 & 1) == 0) {
-      *(undefined2 *)param_2 = 0;
+    if ((*param_2 & 1) == 0) {
+      param_2[0] = 0;
+      param_2[1] = 0;
     }
     else {
       **(undefined1 **)(param_2 + 0x10) = 0;
-      *(undefined8 *)(param_2 + 8) = 0;
+      param_2[8] = 0;
+      param_2[9] = 0;
+      param_2[10] = 0;
+      param_2[0xb] = 0;
+      param_2[0xc] = 0;
+      param_2[0xd] = 0;
+      param_2[0xe] = 0;
+      param_2[0xf] = 0;
     }
     do {
       plVar4 = *(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28);
@@ -8938,8 +8954,8 @@ istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
         plVar4[3] = (long)(pbVar1 + 1);
         uVar3 = (uint)*pbVar1;
       }
-      if (((uVar3 & 0xff) == (uint)(byte)param_3) ||
-         ((std::string::push_back((char)param_2), ((byte)*param_2 & 1) != 0 &&
+      if (((uVar3 & 0xff) == (uint)param_3) ||
+         ((std::string::push_back((char)param_2), (*param_2 & 1) != 0 &&
           (*(long *)(param_2 + 8) == -0x11)))) goto LAB_00112820;
     } while( true );
   }
@@ -8957,71 +8973,71 @@ LAB_00112820:
 
 // ==== 00112868  FUN_00112868  size=180
 
-void * FUN_00112868(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 *param_4)
+long * FUN_00112868(long *param_1,byte *param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   bool bVar1;
   long lVar2;
-  undefined8 *puVar3;
-  void *pvVar4;
-  undefined8 local_50;
+  long *plVar3;
+  long *plVar4;
+  long local_50;
   long local_48;
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
-  puVar3 = (undefined8 *)FUN_00112048(param_1,&local_50,param_2);
-  pvVar4 = (void *)*puVar3;
-  bVar1 = pvVar4 == (void *)0x0;
+  plVar3 = FUN_00112048((long)param_1,&local_50,param_2);
+  plVar4 = (long *)*plVar3;
+  bVar1 = plVar4 == (long *)0x0;
   if (bVar1) {
-    pvVar4 = operator_new(0x48);
-    std::string::string((string *)((long)pvVar4 + 0x20),(string *)*param_4);
-    *(undefined4 *)((long)pvVar4 + 0x40) = 0;
-    *(undefined8 *)((long)pvVar4 + 0x38) = 0;
-    puVar3 = (undefined8 *)FUN_0011216c(param_1,local_50,puVar3,pvVar4);
+    plVar4 = (long *)operator_new(0x48);
+    std::string::string((string *)(plVar4 + 4),(string *)*param_4);
+    *(undefined4 *)(plVar4 + 8) = 0;
+    plVar4[7] = 0;
+    plVar3 = (long *)FUN_0011216c(param_1,local_50,plVar3,plVar4);
   }
   if (*(long *)(lVar2 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(puVar3,bVar1);
+    __stack_chk_fail(plVar3,bVar1);
   }
-  return pvVar4;
+  return plVar4;
 }
 
 
 // ==== 0011291c  FUN_0011291c  size=176
 
-__tree_node_base *
-FUN_0011291c(__tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_1,
-            undefined8 param_2,undefined8 param_3,undefined8 *param_4)
+long * FUN_0011291c(__tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_1,
+                   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_2,
+                   byte *param_3,long *param_4)
 
 {
   long lVar1;
-  __tree_node_base **pp_Var2;
-  __tree_node_base *p_Var3;
-  undefined8 uVar4;
-  undefined8 uVar5;
-  undefined1 auStack_58 [8];
-  __tree_end_node *local_50;
+  __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var2;
+  long *plVar3;
+  long lVar4;
+  long lVar5;
+  __tree<std::string,std::less<std::string>,std::allocator<std::string>> a_Stack_58 [8];
+  long local_50;
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  pp_Var2 = (__tree_node_base **)FUN_001129cc(param_1,param_2,&local_50,auStack_58,param_3);
-  p_Var3 = *pp_Var2;
-  if (p_Var3 == (__tree_node_base *)0x0) {
-    p_Var3 = (__tree_node_base *)operator_new(0x38);
-    uVar5 = param_4[1];
-    uVar4 = *param_4;
-    *(undefined8 *)(p_Var3 + 0x30) = param_4[2];
-    *(undefined8 *)(p_Var3 + 0x28) = uVar5;
-    *(undefined8 *)(p_Var3 + 0x20) = uVar4;
+  p_Var2 = FUN_001129cc(param_1,param_2,&local_50,a_Stack_58,param_3);
+  plVar3 = *(long **)p_Var2;
+  if (plVar3 == (long *)0x0) {
+    plVar3 = (long *)operator_new(0x38);
+    lVar5 = param_4[1];
+    lVar4 = *param_4;
+    plVar3[6] = param_4[2];
+    plVar3[5] = lVar5;
+    plVar3[4] = lVar4;
     *param_4 = 0;
     param_4[1] = 0;
     param_4[2] = 0;
     std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::__insert_node_at
-              (param_1,local_50,pp_Var2,p_Var3);
+              (param_1,local_50,(undefined8 *)p_Var2,plVar3);
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return p_Var3;
+    return plVar3;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -9033,22 +9049,22 @@ FUN_0011291c(__tree<std::string,std::less<std::string>,std::allocator<std::strin
 __tree<std::string,std::less<std::string>,std::allocator<std::string>> *
 FUN_001129cc(__tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_1,
             __tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_2,
-            __tree_end_node **param_3,
+            undefined8 *param_3,
             __tree<std::string,std::less<std::string>,std::allocator<std::string>> *param_4,
-            string *param_5)
+            byte *param_5)
 
 {
   ulong uVar1;
   ulong uVar2;
   size_t sVar3;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> _Var4;
-  string sVar5;
+  byte bVar5;
   bool bVar6;
   int iVar7;
   long lVar8;
-  string *psVar9;
+  byte *pbVar9;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var10;
-  string *__s2;
+  byte *__s2;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var11;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var12;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var13;
@@ -9081,9 +9097,9 @@ LAB_00112a78:
                  (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0);
       }
       _Var4 = p_Var13[0x20];
-      sVar5 = *param_5;
-      uVar2 = (ulong)((byte)sVar5 >> 1);
-      if (((byte)sVar5 & 1) != 0) {
+      bVar5 = *param_5;
+      uVar2 = (ulong)(bVar5 >> 1);
+      if ((bVar5 & 1) != 0) {
         uVar2 = *(ulong *)(param_5 + 8);
       }
       uVar1 = (ulong)((byte)_Var4 >> 1);
@@ -9097,14 +9113,14 @@ LAB_00112a78:
       if (sVar3 != 0) {
         p_Var10 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)
                    (p_Var13 + 0x30);
-        psVar9 = *(string **)(param_5 + 0x10);
+        pbVar9 = *(byte **)(param_5 + 0x10);
         if (((byte)_Var4 & 1) == 0) {
           p_Var10 = p_Var13 + 0x21;
         }
-        if (((byte)sVar5 & 1) == 0) {
-          psVar9 = param_5 + 1;
+        if ((bVar5 & 1) == 0) {
+          pbVar9 = param_5 + 1;
         }
-        iVar7 = memcmp(p_Var10,psVar9,sVar3);
+        iVar7 = memcmp(p_Var10,pbVar9,sVar3);
         if (iVar7 != 0) {
           if (-1 < iVar7) goto LAB_00112b60;
           goto LAB_00112b90;
@@ -9118,17 +9134,17 @@ LAB_00112b90:
     goto LAB_00112bac;
     param_4 = p_Var13 + 8;
 LAB_00112b9c:
-    *param_3 = (__tree_end_node *)p_Var13;
+    *param_3 = p_Var13;
   }
   else {
     _Var4 = param_2[0x20];
-    sVar5 = *param_5;
+    bVar5 = *param_5;
     uVar2 = (ulong)((byte)_Var4 >> 1);
     if (((byte)_Var4 & 1) != 0) {
       uVar2 = *(ulong *)(param_2 + 0x28);
     }
-    uVar1 = (ulong)((byte)sVar5 >> 1);
-    if (((byte)sVar5 & 1) != 0) {
+    uVar1 = (ulong)(bVar5 >> 1);
+    if ((bVar5 & 1) != 0) {
       uVar1 = *(ulong *)(param_5 + 8);
     }
     sVar3 = uVar2;
@@ -9141,7 +9157,7 @@ LAB_00112a70:
       if (sVar3 != 0) {
         p_Var13 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)
                    (param_2 + 0x30);
-        __s2 = *(string **)(param_5 + 0x10);
+        __s2 = *(byte **)(param_5 + 0x10);
         goto LAB_00112ab4;
       }
 LAB_00112bd4:
@@ -9186,16 +9202,16 @@ LAB_00112bdc:
             sVar3 = uVar1;
           }
           if (sVar3 != 0) {
-            psVar9 = *(string **)(param_5 + 0x10);
+            pbVar9 = *(byte **)(param_5 + 0x10);
             p_Var13 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)
                        (param_4 + 0x30);
-            if (((byte)sVar5 & 1) == 0) {
-              psVar9 = param_5 + 1;
+            if ((bVar5 & 1) == 0) {
+              pbVar9 = param_5 + 1;
             }
             if (((byte)_Var4 & 1) == 0) {
               p_Var13 = param_4 + 0x21;
             }
-            iVar7 = memcmp(psVar9,p_Var13,sVar3);
+            iVar7 = memcmp(pbVar9,p_Var13,sVar3);
             if (iVar7 != 0) {
               if (-1 < iVar7) goto LAB_00112b60;
               goto LAB_00112c88;
@@ -9203,8 +9219,7 @@ LAB_00112bdc:
           }
           if (uVar2 <= uVar1) {
 LAB_00112b60:
-            p_Var13 = (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)
-                      std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::
+            p_Var13 = std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::
                       __find_equal<std::string>(param_1,param_3,param_5);
             return p_Var13;
           }
@@ -9213,46 +9228,46 @@ LAB_00112c88:
         p_Var13 = param_4;
         if (*(long *)(param_2 + 8) == 0) {
 LAB_00112bac:
-          *param_3 = (__tree_end_node *)param_2;
+          *param_3 = param_2;
           return p_Var10;
         }
         goto LAB_00112b9c;
       }
     }
     else {
-      __s2 = *(string **)(param_5 + 0x10);
+      __s2 = *(byte **)(param_5 + 0x10);
       p_Var13 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)
                  (param_2 + 0x30);
-      psVar9 = __s2;
-      if (((byte)sVar5 & 1) == 0) {
-        psVar9 = param_5 + 1;
+      pbVar9 = __s2;
+      if ((bVar5 & 1) == 0) {
+        pbVar9 = param_5 + 1;
       }
       p_Var11 = p_Var13;
       if (((byte)_Var4 & 1) == 0) {
         p_Var11 = param_2 + 0x21;
       }
-      iVar7 = memcmp(psVar9,p_Var11,sVar3);
+      iVar7 = memcmp(pbVar9,p_Var11,sVar3);
       if (iVar7 == 0) goto LAB_00112a70;
       if (iVar7 < 0) goto LAB_00112a78;
 LAB_00112ab4:
       if (((byte)_Var4 & 1) == 0) {
         p_Var13 = param_2 + 0x21;
       }
-      if (((byte)sVar5 & 1) == 0) {
+      if ((bVar5 & 1) == 0) {
         __s2 = param_5 + 1;
       }
       iVar7 = memcmp(p_Var13,__s2,sVar3);
       if (iVar7 == 0) goto LAB_00112bd4;
       if (iVar7 < 0) goto LAB_00112bdc;
     }
-    *param_3 = (__tree_end_node *)param_2;
+    *param_3 = param_2;
     *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)param_4 = param_2;
   }
   return param_4;
 }
 
 
-// ==== 00112ca4  __insert_node_at  size=84
+// ==== 00112ca4  std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::__insert_node_at  size=84
 
 /* std::__tree<std::string, std::less<std::string >, std::allocator<std::string >
    >::__insert_node_at(std::__tree_end_node<std::__tree_node_base<void*>*>*,
@@ -9260,42 +9275,41 @@ LAB_00112ab4:
 
 void __thiscall
 std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::__insert_node_at
-          (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *this,
-          __tree_end_node *param_1,__tree_node_base **param_2,__tree_node_base *param_3)
+          (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *this,long param_1
+          ,undefined8 *param_2,long *param_3)
 
 {
-  *(undefined8 *)param_3 = 0;
-  *(undefined8 *)(param_3 + 8) = 0;
-  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_3 = 0;
+  param_3[1] = 0;
+  param_3[2] = param_1;
   *param_2 = param_3;
   if (**(long **)this != 0) {
     *(long *)this = **(long **)this;
-    param_3 = *param_2;
+    param_3 = (long *)*param_2;
   }
-  __tree_balance_after_insert<std::__tree_node_base<void*>*>
-            (*(__tree_node_base **)(this + 8),param_3);
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>(*(long **)(this + 8),param_3);
   *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
   return;
 }
 
 
-// ==== 00112cf8  __find_equal<std::string>  size=292
+// ==== 00112cf8  std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::__find_equal<std::string>  size=292
 
 /* std::__tree_node_base<void*>*& std::__tree<std::string, std::less<std::string >,
    std::allocator<std::string > >::__find_equal<std::string
    >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::string,std::less<std::string>,std::allocator<std::string>> * __thiscall
 std::__tree<std::string,std::less<std::string>,std::allocator<std::string>>::
 __find_equal<std::string>
           (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *this,
-          __tree_end_node **param_1,string *param_2)
+          undefined8 *param_1,byte *param_2)
 
 {
   ulong uVar1;
   size_t __n;
   ulong uVar2;
-  string *__s1;
+  byte *__s1;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> _Var3;
   int iVar4;
   __tree<std::string,std::less<std::string>,std::allocator<std::string>> *p_Var5;
@@ -9306,15 +9320,15 @@ __find_equal<std::string>
   p_Var5 = this + 8;
   p_Var6 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)p_Var5;
   if (p_Var6 == (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0) {
-    *param_1 = (__tree_end_node *)p_Var5;
-    return (__tree_node_base **)p_Var5;
+    *param_1 = p_Var5;
+    return p_Var5;
   }
   uVar2 = *(ulong *)(param_2 + 8);
-  __s1 = *(string **)(param_2 + 0x10);
+  __s1 = *(byte **)(param_2 + 0x10);
   p_Var5 = this + 8;
-  if (((byte)*param_2 & 1) == 0) {
+  if ((*param_2 & 1) == 0) {
     __s1 = param_2 + 1;
-    uVar2 = (ulong)((byte)*param_2 >> 1);
+    uVar2 = (ulong)(*param_2 >> 1);
   }
   do {
     while( true ) {
@@ -9351,8 +9365,8 @@ LAB_00112dd0:
       if (*(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)p_Var5 ==
           (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0) {
 LAB_00112de4:
-        *param_1 = (__tree_end_node *)p_Var7;
-        return (__tree_node_base **)p_Var5;
+        *param_1 = p_Var7;
+        return p_Var5;
       }
     }
     if (uVar1 <= uVar2) {
@@ -9370,14 +9384,14 @@ LAB_00112d90:
     p_Var6 = *(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)p_Var7;
     if (*(__tree<std::string,std::less<std::string>,std::allocator<std::string>> **)p_Var7 ==
         (__tree<std::string,std::less<std::string>,std::allocator<std::string>> *)0x0) {
-      *param_1 = (__tree_end_node *)p_Var7;
-      return (__tree_node_base **)p_Var7;
+      *param_1 = p_Var7;
+      return p_Var7;
     }
   } while( true );
 }
 
 
-// ==== 00112e1c  __find_equal<std::string>  size=292
+// ==== 00112e1c  std::__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>::__find_equal<std::string>  size=292
 
 /* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string,
    android::hardware::thermal::V2_0::CoolingType>, std::__map_value_compare<std::string,
@@ -9386,18 +9400,19 @@ LAB_00112d90:
    android::hardware::thermal::V2_0::CoolingType> > >::__find_equal<std::string
    >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
+* __thiscall
 std::
 __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
 ::__find_equal<std::string>
           (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
-           *this,__tree_end_node **param_1,string *param_2)
+           *this,undefined8 *param_1,byte *param_2)
 
 {
   ulong uVar1;
   size_t __n;
   ulong uVar2;
-  string *__s1;
+  byte *__s1;
   __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
   _Var3;
   int iVar4;
@@ -9415,15 +9430,15 @@ __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingTy
              **)p_Var5;
   if (p_Var6 == (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
                  *)0x0) {
-    *param_1 = (__tree_end_node *)p_Var5;
-    return (__tree_node_base **)p_Var5;
+    *param_1 = p_Var5;
+    return p_Var5;
   }
   uVar2 = *(ulong *)(param_2 + 8);
-  __s1 = *(string **)(param_2 + 0x10);
+  __s1 = *(byte **)(param_2 + 0x10);
   p_Var5 = this + 8;
-  if (((byte)*param_2 & 1) == 0) {
+  if ((*param_2 & 1) == 0) {
     __s1 = param_2 + 1;
-    uVar2 = (ulong)((byte)*param_2 >> 1);
+    uVar2 = (ulong)(*param_2 >> 1);
   }
   do {
     while( true ) {
@@ -9463,8 +9478,8 @@ LAB_00112ef4:
           (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
            *)0x0) {
 LAB_00112f08:
-        *param_1 = (__tree_end_node *)p_Var7;
-        return (__tree_node_base **)p_Var5;
+        *param_1 = p_Var7;
+        return p_Var5;
       }
     }
     if (uVar1 <= uVar2) {
@@ -9485,14 +9500,14 @@ LAB_00112eb4:
           **)p_Var7 ==
         (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::CoolingType>>>
          *)0x0) {
-      *param_1 = (__tree_end_node *)p_Var7;
-      return (__tree_node_base **)p_Var7;
+      *param_1 = p_Var7;
+      return p_Var7;
     }
   } while( true );
 }
 
 
-// ==== 00112f40  __find_equal<std::string>  size=292
+// ==== 00112f40  std::__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>::__find_equal<std::string>  size=292
 
 /* std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string,
    android::hardware::thermal::V2_0::implementation::SensorInfo>,
@@ -9502,18 +9517,19 @@ LAB_00112eb4:
    android::hardware::thermal::V2_0::implementation::SensorInfo> > >::__find_equal<std::string
    >(std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::string const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
+* __thiscall
 std::
 __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
 ::__find_equal<std::string>
           (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
-           *this,__tree_end_node **param_1,string *param_2)
+           *this,undefined8 *param_1,byte *param_2)
 
 {
   ulong uVar1;
   size_t __n;
   ulong uVar2;
-  string *__s1;
+  byte *__s1;
   __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
   _Var3;
   int iVar4;
@@ -9531,15 +9547,15 @@ __tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implement
              **)p_Var5;
   if (p_Var6 == (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
                  *)0x0) {
-    *param_1 = (__tree_end_node *)p_Var5;
-    return (__tree_node_base **)p_Var5;
+    *param_1 = p_Var5;
+    return p_Var5;
   }
   uVar2 = *(ulong *)(param_2 + 8);
-  __s1 = *(string **)(param_2 + 0x10);
+  __s1 = *(byte **)(param_2 + 0x10);
   p_Var5 = this + 8;
-  if (((byte)*param_2 & 1) == 0) {
+  if ((*param_2 & 1) == 0) {
     __s1 = param_2 + 1;
-    uVar2 = (ulong)((byte)*param_2 >> 1);
+    uVar2 = (ulong)(*param_2 >> 1);
   }
   do {
     while( true ) {
@@ -9579,8 +9595,8 @@ LAB_00113018:
           (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
            *)0x0) {
 LAB_0011302c:
-        *param_1 = (__tree_end_node *)p_Var7;
-        return (__tree_node_base **)p_Var5;
+        *param_1 = p_Var7;
+        return p_Var5;
       }
     }
     if (uVar1 <= uVar2) {
@@ -9601,8 +9617,8 @@ LAB_00112fd8:
           **)p_Var7 ==
         (__tree<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::__map_value_compare<std::string,std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>,std::less<std::string>,true>,std::allocator<std::__value_type<std::string,android::hardware::thermal::V2_0::implementation::SensorInfo>>>
          *)0x0) {
-      *param_1 = (__tree_end_node *)p_Var7;
-      return (__tree_node_base **)p_Var7;
+      *param_1 = p_Var7;
+      return p_Var7;
     }
   } while( true );
 }
@@ -9866,7 +9882,7 @@ void FUN_001133d4(long *param_1,undefined4 *param_2)
   undefined8 uVar12;
   undefined8 uVar13;
   undefined8 uVar14;
-  undefined1 auStack_60 [16];
+  undefined8 auStack_60 [2];
   undefined4 *local_50;
   long local_38;
   
@@ -10038,7 +10054,7 @@ void _GLOBAL__sub_I_thermal_helper_cpp(void)
 {
   undefined4 uVar1;
   long lVar2;
-  char *pcVar3;
+  void *pvVar3;
   int iVar4;
   ulong uVar5;
   ulong uVar6;
@@ -10053,13 +10069,13 @@ void _GLOBAL__sub_I_thermal_helper_cpp(void)
   void *local_58;
   ulong local_50;
   ulong local_48;
-  char *local_40;
+  void *local_40;
   long local_38;
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
   local_48 = 0;
-  local_40 = (char *)0x0;
+  local_40 = (void *)0x0;
   local_50 = 0;
   std::string::string<decltype(nullptr)>(&local_68,"/sys/devices/system/cpu/present");
   uVar5 = android::base::ReadFileToString(&local_68,(string *)&local_50,false);
@@ -10075,10 +10091,8 @@ void _GLOBAL__sub_I_thermal_helper_cpp(void)
                 ((LogMessage *)&local_68,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                  0x41,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
       poVar8 = (ostream *)android::base::LogMessage::stream();
-      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                         (poVar8,"Error reading Cpu present file: ",0x20);
-      std::__put_character_sequence<char,std::char_traits<char>>
-                (poVar8,"/sys/devices/system/cpu/present",0x1f);
+      poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105876,0x20);
+      std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x10616a,0x1f);
       android::base::LogMessage::~LogMessage((LogMessage *)&local_68);
       lVar9 = 0;
       *puVar7 = uVar1;
@@ -10105,10 +10119,9 @@ void _GLOBAL__sub_I_thermal_helper_cpp(void)
                   ((LogMessage *)local_80,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp"
                    ,0x4c,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
         poVar8 = (ostream *)android::base::LogMessage::stream();
-        poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                           (poVar8,"Error parsing Cpu present min and max: ",0x27);
+        poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105cde,0x27);
         poVar8 = (ostream *)std::ostream::operator<<(poVar8,uVar5);
-        poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8," - ",3);
+        poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x105e59,3);
         std::ostream::operator<<(poVar8,uVar6);
         android::base::LogMessage::~LogMessage((LogMessage *)local_80);
         *puVar7 = uVar1;
@@ -10129,15 +10142,14 @@ LAB_00113810:
               ((LogMessage *)local_80,"vendor/oculus/device/monterey/thermal/thermal-helper.cpp",
                0x46,0,4,"android.hardware.thermal@2.0-service.monterey",0xffffffff);
     poVar8 = (ostream *)android::base::LogMessage::stream();
-    poVar8 = std::__put_character_sequence<char,std::char_traits<char>>
-                       (poVar8,"Error parsing Cpu present file content: ",0x28);
+    poVar8 = std::__put_character_sequence<char,std::char_traits<char>>(poVar8,0x1059c8,0x28);
     uVar5 = local_50 >> 1 & 0x7f;
-    pcVar3 = (char *)((ulong)&local_50 | 1);
+    pvVar3 = (void *)((ulong)&local_50 | 1);
     if ((local_50 & 1) != 0) {
       uVar5 = local_48;
-      pcVar3 = local_40;
+      pvVar3 = local_40;
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(poVar8,pcVar3,uVar5);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar8,(long)pvVar3,uVar5);
     android::base::LogMessage::~LogMessage((LogMessage *)local_80);
     lVar9 = 0;
     *puVar7 = uVar1;
@@ -10645,10 +10657,14 @@ LAB_00113f60:
 
 // ==== 0011409c  __subtf3  size=28
 
-void __subtf3(undefined1 param_1 [16],undefined8 param_2)
+void __subtf3(undefined1 param_1 [16],undefined1 param_2 [16])
 
 {
-  __addtf3(param_1,param_2);
+  undefined1 auVar1 [16];
+  
+  auVar1._8_8_ = param_2._8_8_ ^ 0x8000000000000000;
+  auVar1._0_8_ = param_2._0_8_;
+  __addtf3(param_1,auVar1);
   return;
 }
 
@@ -10660,312 +10676,312 @@ void __subtf3(undefined1 param_1 [16],undefined8 param_2)
 undefined1  [16] __addtf3(undefined1 param_1 [16],undefined1 param_2 [16])
 
 {
-  bool bVar1;
-  int iVar2;
-  ulong uVar3;
+  undefined1 auVar1 [16];
+  bool bVar2;
+  int iVar3;
   ulong uVar4;
-  long lVar5;
-  ulong uVar6;
+  ulong uVar5;
+  long lVar6;
   ulong uVar7;
   ulong uVar8;
   ulong uVar9;
   ulong uVar10;
   ulong uVar11;
-  uint uVar12;
-  ulong uVar13;
+  ulong uVar12;
+  uint uVar13;
   ulong uVar14;
   ulong uVar15;
   ulong uVar16;
   ulong uVar17;
-  undefined1 auVar18 [16];
+  ulong uVar18;
   
-  uVar6 = param_2._8_8_;
-  uVar4 = param_2._0_8_;
-  uVar8 = param_1._8_8_;
-  uVar10 = param_1._0_8_;
-  uVar9 = uVar8 & 0x7fffffffffffffff;
-  uVar16 = (uVar9 - 1) + (ulong)(uVar10 != 0);
-  uVar7 = uVar6 & 0x7fffffffffffffff;
-  bVar1 = uVar10 == 0;
-  if (uVar16 != 0x7ffeffffffffffff) {
-    bVar1 = 0x7ffeffffffffffff < uVar16;
+  uVar7 = param_2._8_8_;
+  uVar5 = param_2._0_8_;
+  uVar9 = param_1._8_8_;
+  uVar11 = param_1._0_8_;
+  uVar10 = uVar9 & 0x7fffffffffffffff;
+  uVar17 = (uVar10 - 1) + (ulong)(uVar11 != 0);
+  uVar8 = uVar7 & 0x7fffffffffffffff;
+  bVar2 = uVar11 == 0;
+  if (uVar17 != 0x7ffeffffffffffff) {
+    bVar2 = 0x7ffeffffffffffff < uVar17;
   }
-  uVar16 = (uVar7 - 1) + (ulong)(uVar4 != 0);
-  if (bVar1) {
+  uVar17 = (uVar8 - 1) + (ulong)(uVar5 != 0);
+  if (bVar2) {
 LAB_00114238:
-    bVar1 = uVar10 == 0;
-    if (uVar9 != 0x7fff000000000000) {
-      bVar1 = uVar9 < 0x7fff000000000000;
+    bVar2 = uVar11 == 0;
+    if (uVar10 != 0x7fff000000000000) {
+      bVar2 = uVar10 < 0x7fff000000000000;
     }
-    uVar16 = uVar10;
-    if (!bVar1) {
-      uVar13 = uVar8 | 0x800000000000;
+    uVar17 = uVar11;
+    if (!bVar2) {
+      uVar14 = uVar9 | 0x800000000000;
       goto LAB_00114560;
     }
-    bVar1 = uVar4 == 0;
-    if (uVar7 != 0x7fff000000000000) {
-      bVar1 = uVar7 < 0x7fff000000000000;
+    bVar2 = uVar5 == 0;
+    if (uVar8 != 0x7fff000000000000) {
+      bVar2 = uVar8 < 0x7fff000000000000;
     }
-    if (!bVar1) {
-      uVar16 = uVar4;
-      uVar13 = uVar6 | 0x800000000000;
+    if (!bVar2) {
+      uVar17 = uVar5;
+      uVar14 = uVar7 | 0x800000000000;
       goto LAB_00114560;
     }
-    if (uVar10 == 0 && uVar9 == 0x7fff000000000000) {
-      uVar13 = uVar8;
-      if (uVar4 == uVar10 && (uVar6 ^ uVar8) == 0x8000000000000000) {
-        uVar16 = _DAT_001055e0;
-        uVar13 = _UNK_001055e8;
+    if (uVar11 == 0 && uVar10 == 0x7fff000000000000) {
+      uVar14 = uVar9;
+      if (uVar5 == uVar11 && (uVar7 ^ uVar9) == 0x8000000000000000) {
+        uVar17 = _DAT_001055e0;
+        uVar14 = _UNK_001055e8;
       }
       goto LAB_00114560;
     }
-    uVar16 = uVar4;
-    uVar13 = uVar6;
-    if (uVar4 == 0 && uVar7 == 0x7fff000000000000) goto LAB_00114560;
-    if (uVar10 == 0 && (param_1 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0) {
-      if (uVar4 == 0 && (param_2 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0) {
-        uVar16 = uVar4 & uVar10;
-        uVar13 = uVar6 & uVar8;
+    uVar17 = uVar5;
+    uVar14 = uVar7;
+    if (uVar5 == 0 && uVar8 == 0x7fff000000000000) goto LAB_00114560;
+    if (uVar11 == 0 && (param_1 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0) {
+      if (uVar5 == 0 && (param_2 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0) {
+        uVar17 = uVar5 & uVar11;
+        uVar14 = uVar7 & uVar9;
       }
       goto LAB_00114560;
     }
-    uVar16 = uVar10;
-    uVar13 = uVar8;
-    if (uVar4 == 0 && (param_2 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0)
+    uVar17 = uVar11;
+    uVar14 = uVar9;
+    if (uVar5 == 0 && (param_2 & (undefined1  [16])0x7fffffffffffffff) == (undefined1  [16])0x0)
     goto LAB_00114560;
   }
   else {
-    bVar1 = uVar4 != 0;
-    if (uVar16 != 0x7ffeffffffffffff) {
-      bVar1 = uVar16 < 0x7ffeffffffffffff;
+    bVar2 = uVar5 != 0;
+    if (uVar17 != 0x7ffeffffffffffff) {
+      bVar2 = uVar17 < 0x7ffeffffffffffff;
     }
-    if (!bVar1) goto LAB_00114238;
+    if (!bVar2) goto LAB_00114238;
   }
-  bVar1 = uVar10 < uVar4;
-  if (uVar7 != uVar9) {
-    bVar1 = uVar9 < uVar7;
+  bVar2 = uVar11 < uVar5;
+  if (uVar8 != uVar10) {
+    bVar2 = uVar10 < uVar8;
   }
-  uVar7 = uVar4;
-  uVar9 = uVar6;
-  if (!bVar1) {
-    uVar7 = uVar10;
-    uVar9 = uVar8;
-    uVar8 = uVar6;
-    uVar10 = uVar4;
+  uVar8 = uVar5;
+  uVar10 = uVar7;
+  if (!bVar2) {
+    uVar8 = uVar11;
+    uVar10 = uVar9;
+    uVar9 = uVar7;
+    uVar11 = uVar5;
   }
-  uVar4 = uVar9 >> 0x30 & 0x7fff;
-  uVar12 = (ushort)(uVar8 >> 0x30) & 0x7fff;
-  uVar16 = uVar9 & 0xffffffffffff;
-  if ((int)uVar4 == 0) {
-    uVar4 = uVar7;
-    if (uVar16 != 0) {
-      uVar4 = uVar16;
+  uVar5 = uVar10 >> 0x30 & 0x7fff;
+  uVar13 = (ushort)(uVar9 >> 0x30) & 0x7fff;
+  uVar17 = uVar10 & 0xffffffffffff;
+  if ((int)uVar5 == 0) {
+    uVar5 = uVar8;
+    if (uVar17 != 0) {
+      uVar5 = uVar17;
     }
-    iVar2 = (int)LZCOUNT(uVar4) + (uint)(uVar16 == 0) * 0x40;
-    uVar14 = (ulong)(iVar2 - 0xf);
-    uVar6 = uVar7 << (uVar14 & 0x3f);
-    uVar13 = uVar16 << (uVar14 & 0x3f);
-    uVar16 = uVar7 << (uVar14 & 0x3f);
-    uVar4 = 0;
-    if (uVar14 != 0) {
-      uVar4 = uVar7 >> (-uVar14 & 0x3f);
-    }
-    bVar1 = (long)(uVar14 - 0x40) < 0;
-    uVar7 = 0;
-    if (bVar1) {
-      uVar7 = uVar6;
-    }
-    if (bVar1) {
-      uVar16 = uVar4 | uVar13;
-    }
-    uVar4 = (ulong)(0x10 - iVar2);
-  }
-  uVar6 = uVar8 & 0xffffffffffff;
-  if ((uVar8 & 0x7fff000000000000) == 0) {
-    uVar13 = uVar8 & 0xffffffffffff;
-    uVar6 = uVar10;
-    if (uVar13 != 0) {
-      uVar6 = uVar13;
-    }
-    iVar2 = (int)LZCOUNT(uVar6) + (uint)(uVar13 == 0) * 0x40;
-    uVar15 = (ulong)(iVar2 - 0xf);
-    uVar3 = uVar10 << (uVar15 & 0x3f);
-    uVar6 = uVar10 << (uVar15 & 0x3f);
-    uVar14 = 0;
+    iVar3 = (int)LZCOUNT(uVar5) + (uint)(uVar17 == 0) * 0x40;
+    uVar15 = (ulong)(iVar3 - 0xf);
+    uVar7 = uVar8 << (uVar15 & 0x3f);
+    uVar14 = uVar17 << (uVar15 & 0x3f);
+    uVar17 = uVar8 << (uVar15 & 0x3f);
+    uVar5 = 0;
     if (uVar15 != 0) {
-      uVar14 = uVar10 >> (-uVar15 & 0x3f);
+      uVar5 = uVar8 >> (-uVar15 & 0x3f);
     }
-    bVar1 = (long)(uVar15 - 0x40) < 0;
-    uVar10 = 0;
-    if (bVar1) {
-      uVar10 = uVar3;
+    bVar2 = (long)(uVar15 - 0x40) < 0;
+    uVar8 = 0;
+    if (bVar2) {
+      uVar8 = uVar7;
     }
-    if (bVar1) {
-      uVar6 = uVar14 | uVar13 << (uVar15 & 0x3f);
+    if (bVar2) {
+      uVar17 = uVar5 | uVar14;
     }
-    uVar12 = 0x10 - iVar2;
+    uVar5 = (ulong)(0x10 - iVar3);
   }
-  uVar16 = uVar7 >> 0x3d | uVar16 << 3;
-  uVar14 = uVar10 << 3;
-  iVar2 = (int)uVar4;
-  uVar12 = iVar2 - uVar12;
-  uVar13 = (ulong)uVar12;
-  uVar10 = uVar10 >> 0x3d | uVar6 << 3 | 0x8000000000000;
-  if (uVar12 == 0) {
+  uVar7 = uVar9 & 0xffffffffffff;
+  if ((uVar9 & 0x7fff000000000000) == 0) {
+    uVar14 = uVar9 & 0xffffffffffff;
+    uVar7 = uVar11;
+    if (uVar14 != 0) {
+      uVar7 = uVar14;
+    }
+    iVar3 = (int)LZCOUNT(uVar7) + (uint)(uVar14 == 0) * 0x40;
+    uVar16 = (ulong)(iVar3 - 0xf);
+    uVar4 = uVar11 << (uVar16 & 0x3f);
+    uVar7 = uVar11 << (uVar16 & 0x3f);
+    uVar15 = 0;
+    if (uVar16 != 0) {
+      uVar15 = uVar11 >> (-uVar16 & 0x3f);
+    }
+    bVar2 = (long)(uVar16 - 0x40) < 0;
+    uVar11 = 0;
+    if (bVar2) {
+      uVar11 = uVar4;
+    }
+    if (bVar2) {
+      uVar7 = uVar15 | uVar14 << (uVar16 & 0x3f);
+    }
+    uVar13 = 0x10 - iVar3;
+  }
+  uVar17 = uVar8 >> 0x3d | uVar17 << 3;
+  uVar15 = uVar11 << 3;
+  iVar3 = (int)uVar5;
+  uVar13 = iVar3 - uVar13;
+  uVar14 = (ulong)uVar13;
+  uVar11 = uVar11 >> 0x3d | uVar7 << 3 | 0x8000000000000;
+  if (uVar13 == 0) {
 LAB_001141f8:
-    if (-1 < (long)(uVar9 ^ uVar8)) goto LAB_00114204;
+    if (-1 < (long)(uVar10 ^ uVar9)) goto LAB_00114204;
 LAB_00114354:
-    uVar8 = uVar7 * 8 - uVar14;
-    uVar10 = (uVar16 | 0x8000000000000) - (uVar10 + (uVar7 * 8 < uVar14));
-    uVar16 = _DAT_001055b0;
-    uVar13 = _UNK_001055b8;
-    if (uVar8 == 0 && uVar10 == 0) goto LAB_00114560;
-    if (uVar10 >> 0x33 == 0) {
-      uVar7 = uVar8;
-      if (uVar10 != 0) {
-        uVar7 = uVar10;
+    uVar9 = uVar8 * 8 - uVar15;
+    uVar11 = (uVar17 | 0x8000000000000) - (uVar11 + (uVar8 * 8 < uVar15));
+    uVar17 = _DAT_001055b0;
+    uVar14 = _UNK_001055b8;
+    if (uVar9 == 0 && uVar11 == 0) goto LAB_00114560;
+    if (uVar11 >> 0x33 == 0) {
+      uVar8 = uVar9;
+      if (uVar11 != 0) {
+        uVar8 = uVar11;
       }
-      uVar12 = ((int)LZCOUNT(uVar7) + (uint)(uVar10 == 0) * 0x40) - 0xc;
-      uVar4 = (ulong)uVar12;
-      uVar6 = uVar8 << (uVar4 & 0x3f);
-      uVar16 = uVar10 << (uVar4 & 0x3f);
-      uVar7 = 0;
-      if (uVar4 != 0) {
-        uVar7 = uVar8 >> (-uVar4 & 0x3f);
-      }
-      bVar1 = (long)(uVar4 - 0x40) < 0;
-      uVar10 = uVar8 << (uVar4 & 0x3f);
+      uVar13 = ((int)LZCOUNT(uVar8) + (uint)(uVar11 == 0) * 0x40) - 0xc;
+      uVar5 = (ulong)uVar13;
+      uVar7 = uVar9 << (uVar5 & 0x3f);
+      uVar17 = uVar11 << (uVar5 & 0x3f);
       uVar8 = 0;
-      if (bVar1) {
-        uVar8 = uVar6;
+      if (uVar5 != 0) {
+        uVar8 = uVar9 >> (-uVar5 & 0x3f);
       }
-      if (bVar1) {
-        uVar10 = uVar7 | uVar16;
+      bVar2 = (long)(uVar5 - 0x40) < 0;
+      uVar11 = uVar9 << (uVar5 & 0x3f);
+      uVar9 = 0;
+      if (bVar2) {
+        uVar9 = uVar7;
       }
-      uVar4 = (ulong)(iVar2 - uVar12);
+      if (bVar2) {
+        uVar11 = uVar8 | uVar17;
+      }
+      uVar5 = (ulong)(iVar3 - uVar13);
     }
 LAB_001143bc:
-    uVar12 = (uint)uVar4;
+    uVar13 = (uint)uVar5;
   }
   else {
-    if (uVar12 < 0x80) {
-      uVar6 = 0;
-      if (0x80 - uVar13 != 0) {
-        uVar6 = uVar14 >> (-(0x80 - uVar13) & 0x3f);
+    if (uVar13 < 0x80) {
+      uVar7 = 0;
+      if (0x80 - uVar14 != 0) {
+        uVar7 = uVar15 >> (-(0x80 - uVar14) & 0x3f);
       }
-      uVar15 = uVar14 << (-uVar13 & 0x3f);
-      uVar17 = uVar10 << (-uVar13 & 0x3f);
-      bVar1 = (long)(0x40 - uVar13) < 0;
-      uVar3 = uVar15;
-      if (bVar1) {
-        uVar3 = uVar6 | uVar17;
+      uVar16 = uVar15 << (-uVar14 & 0x3f);
+      uVar18 = uVar11 << (-uVar14 & 0x3f);
+      bVar2 = (long)(0x40 - uVar14) < 0;
+      uVar4 = uVar16;
+      if (bVar2) {
+        uVar4 = uVar7 | uVar18;
       }
-      uVar6 = 0;
-      if (bVar1) {
-        uVar6 = uVar15;
+      uVar7 = 0;
+      if (bVar2) {
+        uVar7 = uVar16;
       }
-      uVar11 = uVar10 >> (uVar13 & 0x3f);
-      uVar15 = 0;
-      if (uVar13 != 0) {
-        uVar15 = uVar17;
+      uVar12 = uVar11 >> (uVar14 & 0x3f);
+      uVar16 = 0;
+      if (uVar14 != 0) {
+        uVar16 = uVar18;
       }
-      bVar1 = (long)(uVar13 - 0x40) < 0;
-      uVar17 = uVar10 >> (uVar13 & 0x3f);
-      if (bVar1) {
-        uVar17 = uVar14 >> (uVar13 & 0x3f) | uVar15;
+      bVar2 = (long)(uVar14 - 0x40) < 0;
+      uVar18 = uVar11 >> (uVar14 & 0x3f);
+      if (bVar2) {
+        uVar18 = uVar15 >> (uVar14 & 0x3f) | uVar16;
       }
-      uVar10 = 0;
-      if (bVar1) {
-        uVar10 = uVar11;
+      uVar11 = 0;
+      if (bVar2) {
+        uVar11 = uVar12;
       }
-      uVar14 = uVar17 | (uVar6 != 0 || uVar3 != 0);
+      uVar15 = uVar18 | (uVar7 != 0 || uVar4 != 0);
       goto LAB_001141f8;
     }
-    uVar10 = 0;
-    uVar14 = 1;
-    if ((long)(uVar9 ^ uVar8) < 0) goto LAB_00114354;
+    uVar11 = 0;
+    uVar15 = 1;
+    if ((long)(uVar10 ^ uVar9) < 0) goto LAB_00114354;
 LAB_00114204:
-    uVar8 = uVar14 + uVar7 * 8;
-    uVar10 = uVar10 + (uVar16 | 0x8000000000000) + (ulong)CARRY8(uVar14,uVar7 * 8);
-    if ((uVar10 >> 0x34 & 1) == 0) goto LAB_001143bc;
-    uVar7 = uVar10 << 0x3f;
-    uVar10 = uVar10 >> 1;
-    uVar8 = uVar8 >> 1 | uVar7 | uVar8 & 1;
-    uVar12 = iVar2 + 1;
-    uVar4 = (ulong)uVar12;
+    uVar9 = uVar15 + uVar8 * 8;
+    uVar11 = uVar11 + (uVar17 | 0x8000000000000) + (ulong)CARRY8(uVar15,uVar8 * 8);
+    if ((uVar11 >> 0x34 & 1) == 0) goto LAB_001143bc;
+    uVar8 = uVar11 << 0x3f;
+    uVar11 = uVar11 >> 1;
+    uVar9 = uVar9 >> 1 | uVar8 | uVar9 & 1;
+    uVar13 = iVar3 + 1;
+    uVar5 = (ulong)uVar13;
   }
-  if (0x7ffe < (int)uVar12) {
-    uVar16 = 0;
-    uVar13 = uVar9 & 0x8000000000000000 | 0x7fff000000000000;
+  if (0x7ffe < (int)uVar13) {
+    uVar17 = 0;
+    uVar14 = uVar10 & 0x8000000000000000 | 0x7fff000000000000;
     goto LAB_00114560;
   }
-  uVar9 = uVar9 & 0x8000000000000000;
-  if ((int)uVar4 < 1) {
-    uVar12 = 1 - (int)uVar4;
-    uVar16 = (ulong)uVar12;
-    lVar5 = (long)(int)uVar12;
+  uVar10 = uVar10 & 0x8000000000000000;
+  if ((int)uVar5 < 1) {
+    uVar13 = 1 - (int)uVar5;
+    uVar17 = (ulong)uVar13;
+    lVar6 = (long)(int)uVar13;
+    uVar8 = 0;
+    if (0x80 - lVar6 != 0) {
+      uVar8 = uVar9 >> (-(0x80 - lVar6) & 0x3fU);
+    }
+    bVar2 = 0x40 - lVar6 < 0;
+    uVar7 = uVar9 << (-lVar6 & 0x3fU);
+    uVar5 = uVar7;
+    if (bVar2) {
+      uVar5 = uVar8 | uVar11 << (-lVar6 & 0x3fU);
+    }
+    uVar8 = 0;
+    if (bVar2) {
+      uVar8 = uVar7;
+    }
+    uVar14 = uVar11 >> (uVar17 & 0x3f);
     uVar7 = 0;
-    if (0x80 - lVar5 != 0) {
-      uVar7 = uVar8 >> (-(0x80 - lVar5) & 0x3fU);
+    if (uVar17 != 0) {
+      uVar7 = uVar11 << (-uVar17 & 0x3f);
     }
-    bVar1 = 0x40 - lVar5 < 0;
-    uVar6 = uVar8 << (-lVar5 & 0x3fU);
-    uVar4 = uVar6;
-    if (bVar1) {
-      uVar4 = uVar7 | uVar10 << (-lVar5 & 0x3fU);
+    uVar15 = uVar11 >> (uVar17 & 0x3f);
+    uVar11 = 0;
+    if ((long)(uVar17 - 0x40) < 0) {
+      uVar15 = uVar9 >> (uVar17 & 0x3f) | uVar7;
+      uVar11 = uVar14;
     }
-    uVar7 = 0;
-    if (bVar1) {
-      uVar7 = uVar6;
-    }
-    uVar13 = uVar10 >> (uVar16 & 0x3f);
-    uVar6 = 0;
-    if (uVar16 != 0) {
-      uVar6 = uVar10 << (-uVar16 & 0x3f);
-    }
-    uVar14 = uVar10 >> (uVar16 & 0x3f);
-    uVar10 = 0;
-    if ((long)(uVar16 - 0x40) < 0) {
-      uVar14 = uVar8 >> (uVar16 & 0x3f) | uVar6;
-      uVar10 = uVar13;
-    }
-    uVar8 = uVar14 | (uVar7 != 0 || uVar4 != 0);
-    uVar4 = 0;
+    uVar9 = uVar15 | (uVar8 != 0 || uVar5 != 0);
+    uVar5 = 0;
   }
-  uVar12 = (uint)uVar8 & 7;
-  uVar16 = uVar8 >> 3 | uVar10 << 0x3d;
-  uVar13 = uVar10 >> 3 & 0xffffffffffff | uVar9 | uVar4 << 0x30;
-  iVar2 = __fe_getround();
-  if (iVar2 == 2) {
-    bVar1 = uVar9 == 0;
+  uVar13 = (uint)uVar9 & 7;
+  uVar17 = uVar9 >> 3 | uVar11 << 0x3d;
+  uVar14 = uVar11 >> 3 & 0xffffffffffff | uVar10 | uVar5 << 0x30;
+  iVar3 = __fe_getround();
+  if (iVar3 == 2) {
+    bVar2 = uVar10 == 0;
 LAB_0011453c:
-    uVar10 = (ulong)(byte)(bVar1 & (uVar8 & 7) != 0);
-    bVar1 = CARRY8(uVar16,uVar10);
-    uVar16 = uVar16 + uVar10;
-    uVar13 = uVar13 + bVar1;
+    uVar11 = (ulong)(byte)(bVar2 & (uVar9 & 7) != 0);
+    bVar2 = CARRY8(uVar17,uVar11);
+    uVar17 = uVar17 + uVar11;
+    uVar14 = uVar14 + bVar2;
 LAB_00114550:
-    if ((uVar8 & 7) == 0) goto LAB_00114560;
+    if ((uVar9 & 7) == 0) goto LAB_00114560;
   }
   else {
-    if (iVar2 == 1) {
-      bVar1 = uVar9 != 0;
+    if (iVar3 == 1) {
+      bVar2 = uVar10 != 0;
       goto LAB_0011453c;
     }
-    if (iVar2 != 0) goto LAB_00114550;
-    uVar10 = (ulong)(4 < uVar12);
-    bVar1 = CARRY8(uVar16,uVar10);
-    uVar16 = uVar16 + uVar10;
-    uVar13 = uVar13 + bVar1;
-    if (uVar12 != 4) goto LAB_00114550;
-    bVar1 = CARRY8(uVar16 & 1,uVar16);
-    uVar16 = (uVar16 & 1) + uVar16;
-    uVar13 = uVar13 + bVar1;
+    if (iVar3 != 0) goto LAB_00114550;
+    uVar11 = (ulong)(4 < uVar13);
+    bVar2 = CARRY8(uVar17,uVar11);
+    uVar17 = uVar17 + uVar11;
+    uVar14 = uVar14 + bVar2;
+    if (uVar13 != 4) goto LAB_00114550;
+    bVar2 = CARRY8(uVar17 & 1,uVar17);
+    uVar17 = (uVar17 & 1) + uVar17;
+    uVar14 = uVar14 + bVar2;
   }
   __fe_raise_inexact();
 LAB_00114560:
-  auVar18._8_8_ = uVar13;
-  auVar18._0_8_ = uVar16;
-  return auVar18;
+  auVar1._8_8_ = uVar14;
+  auVar1._0_8_ = uVar17;
+  return auVar1;
 }
 
 
@@ -11006,4 +11022,5 @@ void FUN_001145e0(void)
   (*(code *)PTR_00116618)();
   return;
 }
+
 

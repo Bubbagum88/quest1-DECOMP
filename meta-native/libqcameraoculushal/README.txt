@@ -1,8 +1,16 @@
-/vendor/lib64/libqcameraoculushal.so: decompiled C, Ghidra 11.4.2 default auto-analysis, every non-thunk function.
-43 functions, 0 failed to decompile.
-Names: MiniDebugInfo (.gnu_debugdata) local symbols where present, else Ghidra's FUN_<address>.
+/vendor/lib64/libqcameraoculushal.so: decompiled C (Ghidra 11.4.2), every non-thunk function.
+
 Firmware: user-49845030443200410 (Quest 1).
+Behaviour spec in our own words: research/meta-os/specs/tracking-camera-capture.md
+sha256 of the binary read: bfa7a0e92d762458e771d040ca82d8df8f6f793a9239e60cff5d1b475c89c7d2
+
+43 functions, 0 failed to decompile.
+Recipe: tools/ghidra/recipe/ run by tools/ghidra/regen.py: __wrap_ prefixes removed,
+Decompiler Parameter ID on, Ghidra C++ class recovery from RTTI, assert source files
+tagged src_<File>__<addr>.
+Names: symbols in the file where it has them, Class::vfunctionN where only the class is
+known, else FUN_<address>. Addresses are Ghidra's load addresses, as before. The binary
+itself is not in this repo.
 Chunks (address order, <= ~5 MB each):
   part001.c  0010354c .. 001054a0
 functions-index.tsv: address, name, size in bytes, chunk file, strings the function references.
-Behaviour spec in our own words: research/meta-os/specs/tracking-camera-capture.md

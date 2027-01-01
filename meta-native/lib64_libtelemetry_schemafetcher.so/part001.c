@@ -19,18 +19,18 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00101d80  fetchSchema  size=488
+// ==== 00101d80  OVR::OS::Telemetry::CurlSender::fetchSchema  size=488
 
 /* OVR::OS::Telemetry::CurlSender::fetchSchema(char const*) const */
 
-void OVR::OS::Telemetry::CurlSender::fetchSchema(char *param_1)
+void OVR::OS::Telemetry::CurlSender::fetchSchema
+               (optional<std::string> *param_1,undefined8 param_2,undefined8 param_3)
 
 {
   long lVar1;
   int iVar2;
   long lVar3;
   undefined8 uVar4;
-  optional<std::string> *in_x8;
   ulong local_58 [2];
   void *local_48;
   long local_40;
@@ -38,8 +38,8 @@ void OVR::OS::Telemetry::CurlSender::fetchSchema(char *param_1)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  *in_x8 = (optional<std::string>)0x0;
-  in_x8[0x18] = (optional<std::string>)0x0;
+  *param_1 = (optional<std::string>)0x0;
+  param_1[0x18] = (optional<std::string>)0x0;
   local_40 = 0;
   local_58[1] = 0;
   local_48 = (void *)0x0;
@@ -50,7 +50,7 @@ void OVR::OS::Telemetry::CurlSender::fetchSchema(char *param_1)
   }
   else {
     curl_easy_setopt(lVar3,0x2727,0);
-    curl_easy_setopt(lVar3,0x2712);
+    curl_easy_setopt(lVar3,0x2712,param_3);
     curl_easy_setopt(lVar3,0xb5,3);
     curl_easy_setopt(lVar3,0xb6,3);
     curl_easy_setopt(lVar3,0x51,2);
@@ -65,7 +65,7 @@ void OVR::OS::Telemetry::CurlSender::fetchSchema(char *param_1)
     if (iVar2 == 0) {
       curl_easy_getinfo(lVar3,0x200002,&local_40);
       if (local_40 == 200) {
-        std::optional<std::string>::operator=(in_x8,(string *)local_58);
+        std::optional<std::string>::operator=(param_1,local_58);
       }
       else {
         __android_log_print(6,"telemetry-schemafetcher","HTTP request failed with error code: %d");
@@ -89,12 +89,12 @@ void OVR::OS::Telemetry::CurlSender::fetchSchema(char *param_1)
 }
 
 
-// ==== 00101f68  serverReply  size=272
+// ==== 00101f68  OVR::OS::Telemetry::CurlSender::serverReply  size=272
 
 /* OVR::OS::Telemetry::CurlSender::serverReply(void*, unsigned long, unsigned long, std::string*) */
 
 byte * OVR::OS::Telemetry::CurlSender::serverReply
-                 (void *param_1,ulong param_2,ulong param_3,string *param_4)
+                 (void *param_1,long param_2,long param_3,char *param_4)
 
 {
   long lVar1;
@@ -113,7 +113,7 @@ byte * OVR::OS::Telemetry::CurlSender::serverReply
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  if ((param_1 == (void *)0x0) || (param_4 == (string *)0x0)) goto LAB_00102040;
+  if ((param_1 == (void *)0x0) || (param_4 == (char *)0x0)) goto LAB_00102040;
   __n = param_3 * param_2;
   local_58 = 0;
   local_50 = (void *)0x0;
@@ -190,7 +190,7 @@ LAB_00101ffc:
   if ((local_60 & 1) == 0) {
     pvVar4 = (void *)((long)&local_60 + 1);
   }
-  std::string::append((char *)param_4,(ulong)pvVar4);
+  std::string::append(param_4,(ulong)pvVar4);
   if ((local_60 & 1) != 0) {
     operator_delete(local_50);
   }
@@ -203,27 +203,27 @@ LAB_00102040:
 }
 
 
-// ==== 00102078  operator=  size=152
+// ==== 00102078  std::optional<std::string>::operator=  size=152
 
 /* std::optional<std::string >& std::optional<std::string >::TEMPNAMEPLACEHOLDERVALUE(std::string&&)
     */
 
-optional * __thiscall
-std::optional<std::string>::operator=(optional<std::string> *this,string *param_1)
+optional<std::string> * __thiscall
+std::optional<std::string>::operator=(optional<std::string> *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   undefined8 uVar2;
   
   if (this[0x18] == (optional<std::string>)0x0) {
-    uVar2 = *(undefined8 *)(param_1 + 8);
-    uVar1 = *(undefined8 *)param_1;
-    *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+    uVar2 = param_1[1];
+    uVar1 = *param_1;
+    *(undefined8 *)(this + 0x10) = param_1[2];
     *(undefined8 *)(this + 8) = uVar2;
     *(undefined8 *)this = uVar1;
-    *(undefined8 *)(param_1 + 8) = 0;
-    *(undefined8 *)(param_1 + 0x10) = 0;
-    *(undefined8 *)param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    *param_1 = 0;
     this[0x18] = (optional<std::string>)0x1;
   }
   else {
@@ -238,31 +238,31 @@ std::optional<std::string>::operator=(optional<std::string> *this,string *param_
         *(undefined8 *)this = 0;
       }
     }
-    uVar2 = *(undefined8 *)(param_1 + 8);
-    uVar1 = *(undefined8 *)param_1;
-    *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x10);
+    uVar2 = param_1[1];
+    uVar1 = *param_1;
+    *(undefined8 *)(this + 0x10) = param_1[2];
     *(undefined8 *)(this + 8) = uVar2;
     *(undefined8 *)this = uVar1;
-    *(undefined8 *)(param_1 + 8) = 0;
-    *(undefined8 *)(param_1 + 0x10) = 0;
-    *(undefined8 *)param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    *param_1 = 0;
   }
-  return (optional *)this;
+  return this;
 }
 
 
-// ==== 00102110  ~ISender  size=4
+// ==== 00102110  OVR::OS::Telemetry::ISender::~ISender  size=4
 
 /* OVR::OS::Telemetry::ISender::~ISender() */
 
-void __thiscall OVR::OS::Telemetry::ISender::~ISender(ISender *this)
+void __thiscall OVR::OS::Telemetry::ISender::~ISender(void)
 
 {
   return;
 }
 
 
-// ==== 00102114  ~CurlSender  size=4
+// ==== 00102114  OVR::OS::Telemetry::CurlSender::~CurlSender  size=4
 
 /* OVR::OS::Telemetry::CurlSender::~CurlSender() */
 
@@ -282,4 +282,5 @@ void FUN_00102120(void)
   (*(code *)PTR_00103470)();
   return;
 }
+
 

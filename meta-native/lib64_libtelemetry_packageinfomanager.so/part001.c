@@ -19,16 +19,16 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00104160  PackageInfoLRU  size=24
+// ==== 00104160  OVR::OS::Telemetry::PackageInfoLRU::PackageInfoLRU  size=24
 
 /* OVR::OS::Telemetry::PackageInfoLRU::PackageInfoLRU(unsigned long) */
 
 void __thiscall
-OVR::OS::Telemetry::PackageInfoLRU::PackageInfoLRU(PackageInfoLRU *this,ulong param_1)
+OVR::OS::Telemetry::PackageInfoLRU::PackageInfoLRU(PackageInfoLRU *this,undefined8 param_1)
 
 {
   *(undefined8 *)(this + 0x20) = 0;
-  *(ulong *)(this + 0x28) = param_1;
+  *(undefined8 *)(this + 0x28) = param_1;
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)this = 0;
   *(undefined8 *)(this + 0x18) = 0;
@@ -43,24 +43,21 @@ OVR::OS::Telemetry::PackageInfoLRU::PackageInfoLRU(PackageInfoLRU *this,ulong pa
 }
 
 
-// ==== 00104178  getAndMoveToFront  size=488
+// ==== 00104178  OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront  size=488
 
 /* OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront(int) */
 
-void OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront(int param_1)
+void OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront(string *param_1,long param_2,int param_3)
 
 {
   long lVar1;
-  ulong uVar2;
-  int in_w1;
-  string *in_x8;
-  int *piVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  long *plVar8;
-  int *piVar9;
+  int *piVar2;
+  ulong uVar3;
+  long *plVar4;
+  ulong uVar5;
+  long lVar6;
+  long *plVar7;
+  int *piVar8;
   int local_98 [2];
   string local_90 [16];
   void *local_80;
@@ -69,67 +66,65 @@ void OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront(int param_1)
   void *local_60;
   long local_58;
   
-  uVar2 = (ulong)(uint)param_1;
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
-  uVar6 = *(ulong *)(uVar2 + 0x50);
-  lVar7 = *(long *)(uVar2 + 0x38);
-  plVar8 = (long *)(lVar7 + (uVar6 >> 3 & 0x1ffffffffffffff8));
-  if (*(long *)(uVar2 + 0x40) == lVar7) {
-    piVar9 = (int *)0x0;
-    piVar3 = (int *)0x0;
-    uVar4 = *(long *)(uVar2 + 0x58) + uVar6;
-    plVar5 = (long *)(lVar7 + (uVar4 >> 3 & 0x1ffffffffffffff8));
+  uVar5 = *(ulong *)(param_2 + 0x50);
+  lVar6 = *(long *)(param_2 + 0x38);
+  plVar7 = (long *)(lVar6 + (uVar5 >> 3 & 0x1ffffffffffffff8));
+  if (*(long *)(param_2 + 0x40) == lVar6) {
+    piVar8 = (int *)0x0;
+    piVar2 = (int *)0x0;
+    uVar3 = *(long *)(param_2 + 0x58) + uVar5;
+    plVar4 = (long *)(lVar6 + (uVar3 >> 3 & 0x1ffffffffffffff8));
   }
   else {
-    uVar4 = *(long *)(uVar2 + 0x58) + uVar6;
-    plVar5 = (long *)(lVar7 + (uVar4 >> 3 & 0x1ffffffffffffff8));
-    piVar9 = (int *)(*plVar8 + (uVar6 & 0x3f) * 0x40);
-    piVar3 = (int *)(*plVar5 + (uVar4 & 0x3f) * 0x40);
+    uVar3 = *(long *)(param_2 + 0x58) + uVar5;
+    plVar4 = (long *)(lVar6 + (uVar3 >> 3 & 0x1ffffffffffffff8));
+    piVar8 = (int *)(*plVar7 + (uVar5 & 0x3f) * 0x40);
+    piVar2 = (int *)(*plVar4 + (uVar3 & 0x3f) * 0x40);
   }
-  while ((piVar3 != piVar9 && (*piVar9 != in_w1))) {
-    piVar9 = piVar9 + 0x10;
-    if ((long)piVar9 - *plVar8 == 0x1000) {
-      plVar8 = plVar8 + 1;
-      piVar9 = (int *)*plVar8;
+  while ((piVar2 != piVar8 && (*piVar8 != param_3))) {
+    piVar8 = piVar8 + 0x10;
+    if ((long)piVar8 - *plVar7 == 0x1000) {
+      plVar7 = plVar7 + 1;
+      piVar8 = (int *)*plVar7;
     }
   }
-  if (*(long *)(uVar2 + 0x40) == lVar7) {
-    piVar3 = (int *)0x0;
+  if (*(long *)(param_2 + 0x40) == lVar6) {
+    piVar2 = (int *)0x0;
   }
   else {
-    piVar3 = (int *)(*plVar5 + (uVar4 & 0x3f) * 0x40);
+    piVar2 = (int *)(*plVar4 + (uVar3 & 0x3f) * 0x40);
   }
-  if (piVar3 == piVar9) {
-    *in_x8 = (string)0x0;
-    in_x8[0x38] = (string)0x0;
+  if (piVar2 == piVar8) {
+    *param_1 = (string)0x0;
+    param_1[0x38] = (string)0x0;
   }
   else {
-    local_98[0] = *piVar9;
-    std::string::string(local_90,(string *)(piVar9 + 2));
-    local_78 = *(undefined8 *)(piVar9 + 8);
-    std::string::string(local_70,(string *)(piVar9 + 10));
+    local_98[0] = *piVar8;
+    std::string::string(local_90,(string *)(piVar8 + 2));
+    local_78 = *(undefined8 *)(piVar8 + 8);
+    std::string::string(local_70,(string *)(piVar8 + 10));
     std::
     deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
-    ::erase((deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
-             *)(uVar2 + 0x30),plVar8,piVar9);
+    ::erase(param_2 + 0x30,plVar7,(long)piVar8);
     std::
     deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
     ::emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>
               ((deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
-                *)(uVar2 + 0x30),(pair *)local_98);
-    if (*(long *)(uVar2 + 0x40) == *(long *)(uVar2 + 0x38)) {
-      lVar7 = 0;
+                *)(param_2 + 0x30),local_98);
+    if (*(long *)(param_2 + 0x40) == *(long *)(param_2 + 0x38)) {
+      lVar6 = 0;
     }
     else {
-      lVar7 = *(long *)(*(long *)(uVar2 + 0x38) +
-                       (*(ulong *)(uVar2 + 0x50) >> 3 & 0x1ffffffffffffff8)) +
-              (*(ulong *)(uVar2 + 0x50) & 0x3f) * 0x40;
+      lVar6 = *(long *)(*(long *)(param_2 + 0x38) +
+                       (*(ulong *)(param_2 + 0x50) >> 3 & 0x1ffffffffffffff8)) +
+              (*(ulong *)(param_2 + 0x50) & 0x3f) * 0x40;
     }
-    std::string::string(in_x8,(string *)(lVar7 + 8));
-    *(undefined8 *)(in_x8 + 0x18) = *(undefined8 *)(lVar7 + 0x20);
-    std::string::string(in_x8 + 0x20,(string *)(lVar7 + 0x28));
-    in_x8[0x38] = (string)0x1;
+    std::string::string(param_1,(string *)(lVar6 + 8));
+    *(undefined8 *)(param_1 + 0x18) = *(undefined8 *)(lVar6 + 0x20);
+    std::string::string(param_1 + 0x20,(string *)(lVar6 + 0x28));
+    param_1[0x38] = (string)0x1;
     if (((byte)local_70[0] & 1) != 0) {
       operator_delete(local_60);
     }
@@ -145,7 +140,7 @@ void OVR::OS::Telemetry::PackageInfoLRU::getAndMoveToFront(int param_1)
 }
 
 
-// ==== 00104360  erase  size=732
+// ==== 00104360  std::deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::erase  size=732
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* std::deque<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::allocator<std::pair<int,
@@ -159,131 +154,116 @@ void std::
      ::erase(long param_1,long *param_2,long param_3)
 
 {
-  long *plVar1;
-  long lVar2;
+  long lVar1;
+  long *plVar2;
   long *plVar3;
-  long *plVar4;
-  undefined8 uVar5;
-  long lVar6;
-  ulong uVar7;
+  long lVar4;
+  undefined4 *puVar5;
+  undefined4 *puVar6;
+  long *plVar7;
   long lVar8;
   long lVar9;
-  ulong uVar10;
-  ulong uVar11;
-  long *plVar12;
-  undefined1 auVar13 [16];
-  long *local_58;
-  long lStack_50;
-  long *local_48;
-  long local_40;
-  long local_38;
+  long lVar10;
+  long lVar11;
+  ulong uVar12;
+  ulong uVar13;
+  long *plVar14;
+  undefined1 auVar15 [16];
   
-  lVar2 = tpidr_el0;
-  local_38 = *(long *)(lVar2 + 0x28);
-  local_48 = (long *)(*(long *)(param_1 + 8) +
-                     (*(ulong *)(param_1 + 0x20) >> 3 & 0x1ffffffffffffff8));
+  lVar1 = tpidr_el0;
+  lVar8 = *(long *)(lVar1 + 0x28);
+  plVar3 = (long *)(*(long *)(param_1 + 8) + (*(ulong *)(param_1 + 0x20) >> 3 & 0x1ffffffffffffff8))
+  ;
   if (*(long *)(param_1 + 0x10) == *(long *)(param_1 + 8)) {
-    local_40 = 0;
+    lVar10 = 0;
   }
   else {
-    local_40 = *local_48 + (*(ulong *)(param_1 + 0x20) & 0x3f) * 0x40;
+    lVar10 = *plVar3 + (*(ulong *)(param_1 + 0x20) & 0x3f) * 0x40;
   }
-  if (param_3 == local_40) {
-    uVar11 = 0;
+  if (param_3 == lVar10) {
+    uVar13 = 0;
   }
   else {
-    uVar11 = ((param_3 - *param_2 >> 6) + ((long)param_2 - (long)local_48) * 8) -
-             (local_40 - *local_48 >> 6);
+    uVar13 = ((param_3 - *param_2 >> 6) + ((long)param_2 - (long)plVar3) * 8) -
+             (lVar10 - *plVar3 >> 6);
   }
-  auVar13 = __deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-            ::operator+((__deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-                         *)&local_48,uVar11);
-  lVar6 = auVar13._8_8_;
-  plVar3 = auVar13._0_8_;
-  plVar12 = (long *)(param_1 + 0x28);
-  if (*plVar12 - 1U >> 1 < uVar11) {
-    lVar8 = lVar6 - *plVar3;
-    lVar9 = lVar8 >> 6;
-    if (lVar8 + 0x3f < 0 == SCARRY8(lVar8,0x3f)) {
-      plVar4 = (long *)((long)plVar3 + (lVar9 + 1U >> 3 & 0x1ffffffffffffff8));
-      lVar8 = *plVar4 + (lVar9 + 1U & 0x3f) * 0x40;
+  auVar15 = __deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
+            ::operator+();
+  lVar4 = auVar15._8_8_;
+  plVar2 = auVar15._0_8_;
+  plVar14 = (long *)(param_1 + 0x28);
+  if (*plVar14 - 1U >> 1 < uVar13) {
+    lVar10 = lVar4 - *plVar2;
+    lVar11 = lVar10 >> 6;
+    if (lVar10 + 0x3f < 0 == SCARRY8(lVar10,0x3f)) {
+      plVar3 = (long *)((long)plVar2 + (lVar11 + 1U >> 3 & 0x1ffffffffffffff8));
+      puVar5 = (undefined4 *)(*plVar3 + (lVar11 + 1U & 0x3f) * 0x40);
     }
     else {
-      uVar10 = 0x3e - lVar9;
-      uVar7 = 0x7d - lVar9;
-      if (-1 < (long)uVar10) {
-        uVar7 = uVar10;
+      uVar12 = 0x3e - lVar11;
+      uVar13 = 0x7d - lVar11;
+      if (-1 < (long)uVar12) {
+        uVar13 = uVar12;
       }
-      plVar4 = plVar3 + -((long)uVar7 >> 6);
-      lVar8 = *plVar4 + ((uVar7 & 0x3ffffffffffffc0) - uVar10) * 0x40 + 0xfc0;
+      plVar3 = plVar2 + -((long)uVar13 >> 6);
+      puVar5 = (undefined4 *)(*plVar3 + ((uVar13 & 0x3ffffffffffffc0) - uVar12) * 0x40 + 0xfc0);
     }
-    uVar7 = *(long *)(param_1 + 0x20) + *plVar12;
-    plVar1 = (long *)(*(long *)(param_1 + 8) + (uVar7 >> 3 & 0x1ffffffffffffff8));
+    uVar13 = *(long *)(param_1 + 0x20) + *plVar14;
+    plVar7 = (long *)(*(long *)(param_1 + 8) + (uVar13 >> 3 & 0x1ffffffffffffff8));
     if (*(long *)(param_1 + 0x10) == *(long *)(param_1 + 8)) {
-      lVar9 = 0;
+      puVar6 = (undefined4 *)0x0;
     }
     else {
-      lVar9 = *plVar1 + (uVar7 & 0x3f) * 0x40;
+      puVar6 = (undefined4 *)(*plVar7 + (uVar13 & 0x3f) * 0x40);
     }
-    auVar13 = move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-                        (plVar4,lVar8,plVar1,lVar9,plVar3,lVar6);
+    auVar15 = move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
+                        (plVar3,puVar5,plVar7,puVar6,plVar2,lVar4);
     allocator_traits<std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::
-    __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>(auVar13._0_8_,plVar12,auVar13._8_8_);
-    uVar7 = *(ulong *)(param_1 + 0x20);
-    lVar8 = *(long *)(param_1 + 0x10) - *(long *)(param_1 + 8);
-    lVar9 = *(long *)(param_1 + 0x28) + -1;
-    lVar6 = 0;
-    if (lVar8 != 0) {
-      lVar6 = lVar8 * 8 + -1;
+    __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>(auVar15._0_8_,plVar14,auVar15._8_8_);
+    lVar4 = *(long *)(param_1 + 0x10) - *(long *)(param_1 + 8);
+    lVar11 = *(long *)(param_1 + 0x28) + -1;
+    lVar10 = 0;
+    if (lVar4 != 0) {
+      lVar10 = lVar4 * 8 + -1;
     }
-    *(long *)(param_1 + 0x28) = lVar9;
-    if (0x7f < lVar6 - (lVar9 + uVar7)) {
+    *(long *)(param_1 + 0x28) = lVar11;
+    if (0x7f < (ulong)(lVar10 - (lVar11 + *(long *)(param_1 + 0x20)))) {
       operator_delete(*(void **)(*(long *)(param_1 + 0x10) + -8));
-      uVar7 = *(ulong *)(param_1 + 0x20);
       *(long *)(param_1 + 0x10) = *(long *)(param_1 + 0x10) + -8;
     }
   }
   else {
-    lVar8 = lVar6 - *plVar3;
-    lVar9 = lVar8 >> 6;
-    if (lVar8 + 0x3f < 0 == SCARRY8(lVar8,0x3f)) {
-      plVar4 = (long *)((long)plVar3 + (lVar9 + 1U >> 3 & 0x1ffffffffffffff8));
-      lVar8 = *plVar4 + (lVar9 + 1U & 0x3f) * 0x40;
+    lVar11 = lVar4 - *plVar2;
+    lVar9 = lVar11 >> 6;
+    if (lVar11 + 0x3f < 0 == SCARRY8(lVar11,0x3f)) {
+      plVar7 = (long *)((long)plVar2 + (lVar9 + 1U >> 3 & 0x1ffffffffffffff8));
+      lVar11 = *plVar7 + (lVar9 + 1U & 0x3f) * 0x40;
     }
     else {
-      uVar10 = 0x3e - lVar9;
-      uVar7 = 0x7d - lVar9;
-      if (-1 < (long)uVar10) {
-        uVar7 = uVar10;
+      uVar12 = 0x3e - lVar9;
+      uVar13 = 0x7d - lVar9;
+      if (-1 < (long)uVar12) {
+        uVar13 = uVar12;
       }
-      plVar4 = plVar3 + -((long)uVar7 >> 6);
-      lVar8 = *plVar4 + ((uVar7 & 0x3ffffffffffffc0) - uVar10) * 0x40 + 0xfc0;
+      plVar7 = plVar2 + -((long)uVar13 >> 6);
+      lVar11 = *plVar7 + ((uVar13 & 0x3ffffffffffffc0) - uVar12) * 0x40 + 0xfc0;
     }
-    uVar5 = move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-                      (local_48,local_40,plVar3,lVar6,plVar4,lVar8);
+    auVar15 = move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
+                        (plVar3,lVar10,plVar2,lVar4,plVar7,lVar11);
     allocator_traits<std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::
-    __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>(uVar5,plVar12,local_40);
-    uVar7 = *(long *)(param_1 + 0x20) + _DAT_00102700;
+    __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>(auVar15._0_8_,plVar14,lVar10);
+    uVar13 = *(long *)(param_1 + 0x20) + _DAT_00102700;
     *(long *)(param_1 + 0x28) = *(long *)(param_1 + 0x28) + _UNK_00102708;
-    *(ulong *)(param_1 + 0x20) = uVar7;
-    if (0x7f < uVar7) {
+    *(ulong *)(param_1 + 0x20) = uVar13;
+    if (0x7f < uVar13) {
       operator_delete((void *)**(undefined8 **)(param_1 + 8));
-      uVar7 = *(long *)(param_1 + 0x20) - 0x40;
       *(long *)(param_1 + 8) = *(long *)(param_1 + 8) + 8;
-      *(ulong *)(param_1 + 0x20) = uVar7;
+      *(long *)(param_1 + 0x20) = *(long *)(param_1 + 0x20) + -0x40;
     }
-  }
-  local_58 = (long *)(*(long *)(param_1 + 8) + (uVar7 >> 3 & 0x1ffffffffffffff8));
-  if (*(long *)(param_1 + 0x10) == *(long *)(param_1 + 8)) {
-    lStack_50 = 0;
-  }
-  else {
-    lStack_50 = *local_58 + (uVar7 & 0x3f) * 0x40;
   }
   __deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-  ::operator+((__deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-               *)&local_58,uVar11);
-  if (*(long *)(lVar2 + 0x28) == local_38) {
+  ::operator+();
+  if (*(long *)(lVar1 + 0x28) == lVar8) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -291,7 +271,7 @@ void std::
 }
 
 
-// ==== 0010463c  emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>  size=232
+// ==== 0010463c  std::deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>  size=232
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* std::pair<int, OVR::OS::Telemetry::PackageInfo>& std::deque<std::pair<int,
@@ -299,23 +279,22 @@ void std::
    > >::emplace_front<std::pair<int, OVR::OS::Telemetry::PackageInfo> >(std::pair<int,
    OVR::OS::Telemetry::PackageInfo>&&) */
 
-pair * __thiscall
+long __thiscall
 std::
 deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
 ::emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>
           (deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
-           *this,pair *param_1)
+           *this,undefined4 *param_1)
 
 {
   long *plVar1;
   long lVar2;
   long lVar3;
-  pair *ppVar4;
+  long lVar4;
   ulong uVar5;
   long lVar6;
-  long lVar7;
+  undefined8 uVar7;
   undefined8 uVar8;
-  undefined8 uVar9;
   
   uVar5 = *(ulong *)(this + 0x20);
   if (uVar5 == 0) {
@@ -325,66 +304,66 @@ deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<in
   lVar3 = _UNK_00102718;
   lVar2 = _DAT_00102710;
   plVar1 = (long *)(*(long *)(this + 8) + (uVar5 >> 3 & 0x1ffffffffffffff8));
-  lVar7 = *plVar1;
-  lVar6 = 0;
+  lVar6 = *plVar1;
+  lVar4 = 0;
   if (*(long *)(this + 0x10) != *(long *)(this + 8)) {
-    lVar6 = lVar7 + (uVar5 & 0x3f) * 0x40;
+    lVar4 = lVar6 + (uVar5 & 0x3f) * 0x40;
   }
-  if (lVar6 == lVar7) {
-    lVar6 = plVar1[-1] + 0x1000;
+  if (lVar4 == lVar6) {
+    lVar4 = plVar1[-1] + 0x1000;
   }
-  *(undefined4 *)(lVar6 + -0x40) = *(undefined4 *)param_1;
-  uVar9 = *(undefined8 *)(param_1 + 0x10);
-  uVar8 = *(undefined8 *)(param_1 + 8);
-  *(undefined8 *)(lVar6 + -0x28) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(lVar6 + -0x30) = uVar9;
-  *(undefined8 *)(lVar6 + -0x38) = uVar8;
-  *(undefined8 *)(param_1 + 0x10) = 0;
-  *(undefined8 *)(param_1 + 0x18) = 0;
-  *(undefined8 *)(param_1 + 8) = 0;
-  *(undefined8 *)(lVar6 + -0x20) = *(undefined8 *)(param_1 + 0x20);
-  uVar9 = *(undefined8 *)(param_1 + 0x30);
-  uVar8 = *(undefined8 *)(param_1 + 0x28);
-  *(undefined8 *)(lVar6 + -8) = *(undefined8 *)(param_1 + 0x38);
-  *(undefined8 *)(lVar6 + -0x10) = uVar9;
-  *(undefined8 *)(lVar6 + -0x18) = uVar8;
-  *(undefined8 *)(param_1 + 0x30) = 0;
-  *(undefined8 *)(param_1 + 0x38) = 0;
-  *(undefined8 *)(param_1 + 0x28) = 0;
+  *(undefined4 *)(lVar4 + -0x40) = *param_1;
+  uVar8 = *(undefined8 *)(param_1 + 4);
+  uVar7 = *(undefined8 *)(param_1 + 2);
+  *(undefined8 *)(lVar4 + -0x28) = *(undefined8 *)(param_1 + 6);
+  *(undefined8 *)(lVar4 + -0x30) = uVar8;
+  *(undefined8 *)(lVar4 + -0x38) = uVar7;
+  *(undefined8 *)(param_1 + 4) = 0;
+  *(undefined8 *)(param_1 + 6) = 0;
+  *(undefined8 *)(param_1 + 2) = 0;
+  *(undefined8 *)(lVar4 + -0x20) = *(undefined8 *)(param_1 + 8);
+  uVar8 = *(undefined8 *)(param_1 + 0xc);
+  uVar7 = *(undefined8 *)(param_1 + 10);
+  *(undefined8 *)(lVar4 + -8) = *(undefined8 *)(param_1 + 0xe);
+  *(undefined8 *)(lVar4 + -0x10) = uVar8;
+  *(undefined8 *)(lVar4 + -0x18) = uVar7;
+  *(undefined8 *)(param_1 + 0xc) = 0;
+  *(undefined8 *)(param_1 + 0xe) = 0;
+  *(undefined8 *)(param_1 + 10) = 0;
   uVar5 = *(long *)(this + 0x20) + lVar2;
   *(long *)(this + 0x28) = *(long *)(this + 0x28) + lVar3;
   *(ulong *)(this + 0x20) = uVar5;
   if (*(long *)(this + 0x10) == *(long *)(this + 8)) {
-    ppVar4 = (pair *)0x0;
+    lVar4 = 0;
   }
   else {
-    ppVar4 = (pair *)(*(long *)(*(long *)(this + 8) + (uVar5 >> 3 & 0x1ffffffffffffff8)) +
-                     (uVar5 & 0x3f) * 0x40);
+    lVar4 = *(long *)(*(long *)(this + 8) + (uVar5 >> 3 & 0x1ffffffffffffff8)) +
+            (uVar5 & 0x3f) * 0x40;
   }
-  return ppVar4;
+  return lVar4;
 }
 
 
-// ==== 00104724  getCached  size=68
+// ==== 00104724  OVR::OS::Telemetry::PackageInfoLRU::getCached  size=68
 
 /* OVR::OS::Telemetry::PackageInfoLRU::getCached(int) */
 
-void OVR::OS::Telemetry::PackageInfoLRU::getCached(int param_1)
+void OVR::OS::Telemetry::PackageInfoLRU::getCached(string *param_1,long param_2,int param_3)
 
 {
   std::mutex::lock();
-  getAndMoveToFront(param_1);
+  getAndMoveToFront(param_1,param_2,param_3);
   std::mutex::unlock();
   return;
 }
 
 
-// ==== 00104768  setCache  size=280
+// ==== 00104768  OVR::OS::Telemetry::PackageInfoLRU::setCache  size=280
 
 /* OVR::OS::Telemetry::PackageInfoLRU::setCache(int, OVR::OS::Telemetry::PackageInfo const&) */
 
 void __thiscall
-OVR::OS::Telemetry::PackageInfoLRU::setCache(PackageInfoLRU *this,int param_1,PackageInfo *param_2)
+OVR::OS::Telemetry::PackageInfoLRU::setCache(PackageInfoLRU *this,uint param_1,string *param_2)
 
 {
   long lVar1;
@@ -402,17 +381,17 @@ OVR::OS::Telemetry::PackageInfoLRU::setCache(PackageInfoLRU *this,int param_1,Pa
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
   std::mutex::lock();
-  getAndMoveToFront((int)this);
+  getAndMoveToFront((string *)local_88,(long)this,param_1);
   if (local_50 == '\0') {
     local_88[0] = param_1;
-    std::string::string(local_80,(string *)param_2);
+    std::string::string(local_80,param_2);
     local_68 = *(ulong *)(param_2 + 0x18);
-    std::string::string(local_60,(string *)(param_2 + 0x20));
+    std::string::string(local_60,param_2 + 0x20);
     std::
     deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
     ::emplace_front<std::pair<int,OVR::OS::Telemetry::PackageInfo>>
               ((deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
-                *)(this + 0x30),(pair *)local_88);
+                *)(this + 0x30),local_88);
     if (((byte)local_60[0] & 1) != 0) {
       operator_delete((void *)CONCAT71(uStack_4f,local_50));
     }
@@ -443,7 +422,7 @@ OVR::OS::Telemetry::PackageInfoLRU::setCache(PackageInfoLRU *this,int param_1,Pa
 }
 
 
-// ==== 00104880  pop_back  size=148
+// ==== 00104880  std::deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::pop_back  size=148
 
 /* std::deque<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::allocator<std::pair<int,
    OVR::OS::Telemetry::PackageInfo> > >::pop_back() */
@@ -484,7 +463,7 @@ deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<in
 }
 
 
-// ==== 00104914  size  size=48
+// ==== 00104914  OVR::OS::Telemetry::PackageInfoLRU::size  size=48
 
 /* OVR::OS::Telemetry::PackageInfoLRU::size() const */
 
@@ -500,7 +479,7 @@ undefined8 __thiscall OVR::OS::Telemetry::PackageInfoLRU::size(PackageInfoLRU *t
 }
 
 
-// ==== 00104944  operator+  size=124
+// ==== 00104944  std::__deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>::operator+  size=124
 
 /* std::__deque_iterator<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::pair<int,
    OVR::OS::Telemetry::PackageInfo>*, std::pair<int, OVR::OS::Telemetry::PackageInfo>&,
@@ -510,15 +489,14 @@ undefined8 __thiscall OVR::OS::Telemetry::PackageInfoLRU::size(PackageInfoLRU *t
 void __thiscall
 std::
 __deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-::operator+(__deque_iterator<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-            *this,long param_1)
+::operator+(void)
 
 {
   return;
 }
 
 
-// ==== 001049c0  move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=316
+// ==== 001049c0  std::move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=316
 
 /* std::__deque_iterator<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::pair<int,
    OVR::OS::Telemetry::PackageInfo>*, std::pair<int, OVR::OS::Telemetry::PackageInfo>&,
@@ -576,7 +554,7 @@ move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::
         lVar3 = lVar4;
       }
       auVar9 = move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-                         (lVar3,param_4,auVar9._0_8_,auVar9._8_8_,0);
+                         (lVar3,param_4,auVar9._0_8_,auVar9._8_8_);
       lVar7 = lVar7 - lVar2;
       param_4 = lVar8;
       if (1 - lVar2 != 0) {
@@ -601,7 +579,7 @@ move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::
 }
 
 
-// ==== 00104afc  move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=280
+// ==== 00104afc  std::move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=280
 
 /* std::__deque_iterator<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::pair<int,
    OVR::OS::Telemetry::PackageInfo>*, std::pair<int, OVR::OS::Telemetry::PackageInfo>&,
@@ -624,13 +602,13 @@ move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::
 undefined1  [16]
 std::
 move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-          (long *param_1,long param_2,long *param_3,long param_4,undefined8 param_5,
+          (long *param_1,undefined4 *param_2,long *param_3,undefined4 *param_4,undefined8 param_5,
           undefined8 param_6)
 
 {
   ulong uVar1;
   long lVar2;
-  long lVar3;
+  undefined4 *puVar3;
   ulong uVar4;
   long lVar5;
   long lVar6;
@@ -639,21 +617,21 @@ move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telem
   auVar7._8_8_ = param_6;
   auVar7._0_8_ = param_5;
   if (param_4 != param_2) {
-    lVar6 = ((param_4 - *param_3 >> 6) + ((long)param_3 - (long)param_1) * 8) -
-            (param_2 - *param_1 >> 6);
+    lVar6 = (((long)param_4 - *param_3 >> 6) + ((long)param_3 - (long)param_1) * 8) -
+            ((long)param_2 - *param_1 >> 6);
     while (0 < lVar6) {
-      lVar5 = (*param_1 + 0x1000) - param_2 >> 6;
+      lVar5 = (*param_1 + 0x1000) - (long)param_2 >> 6;
       lVar2 = lVar6;
-      lVar3 = param_2 + lVar6 * 0x40;
+      puVar3 = param_2 + lVar6 * 0x10;
       if (lVar5 <= lVar6) {
         lVar2 = lVar5;
-        lVar3 = *param_1 + 0x1000;
+        puVar3 = (undefined4 *)(*param_1 + 0x1000);
       }
       auVar7 = move<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>
-                         (param_2,lVar3,auVar7._0_8_,auVar7._8_8_,0);
+                         (param_2,puVar3,auVar7._0_8_,auVar7._8_8_);
       lVar6 = lVar6 - lVar2;
       if (lVar2 != 0) {
-        uVar1 = lVar2 + (param_2 - *param_1 >> 6);
+        uVar1 = lVar2 + ((long)param_2 - *param_1 >> 6);
         if ((long)uVar1 < 1) {
           uVar4 = 0x3f - uVar1;
           uVar1 = 0x7e - uVar1;
@@ -661,11 +639,11 @@ move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telem
             uVar1 = uVar4;
           }
           param_1 = param_1 + -((long)uVar1 >> 6);
-          param_2 = *param_1 + ((uVar1 & 0x3ffffffffffffc0) - uVar4) * 0x40 + 0xfc0;
+          param_2 = (undefined4 *)(*param_1 + ((uVar1 & 0x3ffffffffffffc0) - uVar4) * 0x40 + 0xfc0);
         }
         else {
           param_1 = (long *)((long)param_1 + (uVar1 >> 3 & 0x1ffffffffffffff8));
-          param_2 = *param_1 + (uVar1 & 0x3f) * 0x40;
+          param_2 = (undefined4 *)(*param_1 + (uVar1 & 0x3f) * 0x40);
         }
       }
     }
@@ -674,7 +652,7 @@ move<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telem
 }
 
 
-// ==== 00104c14  move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=604
+// ==== 00104c14  std::move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=604
 
 /* std::__deque_iterator<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::pair<int,
    OVR::OS::Telemetry::PackageInfo>*, std::pair<int, OVR::OS::Telemetry::PackageInfo>&,
@@ -815,7 +793,7 @@ move_backward<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR:
 }
 
 
-// ==== 00104e70  __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>  size=68
+// ==== 00104e70  std::allocator_traits<std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::__destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>  size=68
 
 /* void std::allocator_traits<std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo> >
    >::__destroy<std::pair<int, OVR::OS::Telemetry::PackageInfo> >(std::integral_constant<bool,
@@ -838,7 +816,7 @@ void std::allocator_traits<std::allocator<std::pair<int,OVR::OS::Telemetry::Pack
 }
 
 
-// ==== 00104eb4  move<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=468
+// ==== 00104eb4  std::move<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Telemetry::PackageInfo>&,std::pair<int,OVR::OS::Telemetry::PackageInfo>**,long,64l>  size=468
 
 /* std::__deque_iterator<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::pair<int,
    OVR::OS::Telemetry::PackageInfo>*, std::pair<int, OVR::OS::Telemetry::PackageInfo>&,
@@ -961,7 +939,7 @@ move<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::pair<int,OVR::OS::Tele
 }
 
 
-// ==== 00105088  __add_front_capacity  size=760
+// ==== 00105088  std::deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::__add_front_capacity  size=760
 
 /* std::deque<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::allocator<std::pair<int,
    OVR::OS::Telemetry::PackageInfo> > >::__add_front_capacity() */
@@ -976,159 +954,158 @@ deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<in
 {
   size_t __n;
   long lVar1;
-  pair *ppVar2;
-  ulong uVar3;
-  long lVar4;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  ulong uVar4;
   undefined8 *puVar5;
   long lVar6;
-  ulong uVar7;
-  undefined8 uVar8;
-  pair *ppVar9;
-  pair *ppVar10;
-  pair *ppVar11;
-  pair *local_88;
-  pair *local_80;
-  pair *local_78;
-  pair *local_70;
-  pair *local_68;
+  undefined8 *puVar7;
+  long lVar8;
+  ulong uVar9;
+  undefined8 uVar10;
+  void *local_88;
+  undefined8 *local_80;
+  undefined8 *local_78;
+  undefined8 *local_70;
+  undefined8 *local_68;
   deque<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
   *pdStack_60;
   long local_58;
   
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
-  uVar3 = *(long *)(this + 0x10) - *(long *)(this + 8);
-  lVar4 = 0;
-  if (uVar3 != 0) {
-    lVar4 = uVar3 * 8 + -1;
+  uVar4 = *(long *)(this + 0x10) - *(long *)(this + 8);
+  lVar6 = 0;
+  if (uVar4 != 0) {
+    lVar6 = uVar4 * 8 + -1;
   }
-  if ((ulong)(lVar4 - (*(long *)(this + 0x28) + *(long *)(this + 0x20))) < 0x40) {
-    uVar7 = *(long *)(this + 0x18) - *(long *)this;
-    if (uVar3 < uVar7) {
+  if ((ulong)(lVar6 - (*(long *)(this + 0x28) + *(long *)(this + 0x20))) < 0x40) {
+    uVar9 = *(long *)(this + 0x18) - *(long *)this;
+    if (uVar4 < uVar9) {
       if (*(long *)(this + 8) == *(long *)this) {
-        local_80 = (pair *)operator_new(0x1000);
+        local_80 = (undefined8 *)operator_new(0x1000);
         __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
         ::push_back((__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
                      *)this,&local_80);
-        local_80 = *(pair **)(*(long *)(this + 0x10) + -8);
+        local_80 = *(undefined8 **)(*(long *)(this + 0x10) + -8);
         *(undefined8 **)(this + 0x10) = (undefined8 *)(*(long *)(this + 0x10) + -8);
         __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
         ::push_front((__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
                       *)this,&local_80);
       }
       else {
-        local_80 = (pair *)operator_new(0x1000);
+        local_80 = (undefined8 *)operator_new(0x1000);
         __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
         ::push_front((__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
                       *)this,&local_80);
       }
       if (*(long *)(this + 0x10) - *(long *)(this + 8) == 8) {
-        lVar4 = 0x20;
+        lVar6 = 0x20;
       }
       else {
-        lVar4 = *(long *)(this + 0x20) + 0x40;
+        lVar6 = *(long *)(this + 0x20) + 0x40;
       }
-      *(long *)(this + 0x20) = lVar4;
+      *(long *)(this + 0x20) = lVar6;
     }
     else {
-      uVar3 = (long)uVar7 >> 2;
-      if (uVar7 == 0) {
-        uVar3 = 1;
+      uVar4 = (long)uVar9 >> 2;
+      if (uVar9 == 0) {
+        uVar4 = 1;
       }
       pdStack_60 = this + 0x18;
-      local_68 = (pair *)0x0;
-      if (uVar3 >> 0x3d != 0) {
+      local_68 = (undefined8 *)0x0;
+      if (uVar4 >> 0x3d != 0) {
 LAB_00105378:
                     /* WARNING: Subroutine does not return */
         abort();
       }
-      local_80 = (pair *)operator_new(uVar3 << 3);
-      local_68 = local_80 + uVar3 * 8;
+      local_80 = (undefined8 *)operator_new(uVar4 << 3);
+      local_68 = local_80 + uVar4;
       local_78 = local_80;
       local_70 = local_80;
-      local_88 = (pair *)operator_new(0x1000);
+      local_88 = operator_new(0x1000);
       __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>&>
       ::push_back((__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>&>
                    *)&local_80,&local_88);
-      ppVar11 = *(pair **)(this + 8);
-      ppVar9 = *(pair **)(this + 0x10);
-      if (ppVar11 != ppVar9) {
+      puVar7 = *(undefined8 **)(this + 8);
+      puVar5 = *(undefined8 **)(this + 0x10);
+      if (puVar7 != puVar5) {
         do {
-          ppVar2 = local_70;
-          ppVar9 = local_78;
-          ppVar10 = local_80;
+          puVar2 = local_70;
+          puVar5 = local_78;
+          puVar3 = local_80;
           if (local_70 == local_68) {
             if (local_78 < local_80 || (long)local_78 - (long)local_80 == 0) {
-              uVar3 = (long)local_68 - (long)local_80 >> 2;
+              uVar4 = (long)local_68 - (long)local_80 >> 2;
               if ((long)local_68 - (long)local_80 == 0) {
-                uVar3 = 1;
+                uVar4 = 1;
               }
-              if (uVar3 >> 0x3d != 0) goto LAB_00105378;
-              local_80 = (pair *)operator_new(uVar3 << 3);
-              local_78 = local_80 + (uVar3 & 0x7ffffffffffffffc) * 2;
-              local_68 = local_80 + uVar3 * 8;
+              if (uVar4 >> 0x3d != 0) goto LAB_00105378;
+              local_80 = (undefined8 *)operator_new(uVar4 << 3);
+              local_78 = (undefined8 *)((long)local_80 + (uVar4 & 0x7ffffffffffffffc) * 2);
+              local_68 = local_80 + uVar4;
               local_70 = local_78;
-              for (; ppVar9 != ppVar2; ppVar9 = ppVar9 + 8) {
-                *(undefined8 *)local_70 = *(undefined8 *)ppVar9;
-                local_70 = local_70 + 8;
+              for (; puVar5 != puVar2; puVar5 = puVar5 + 1) {
+                *local_70 = *puVar5;
+                local_70 = local_70 + 1;
               }
-              if (ppVar10 != (pair *)0x0) {
-                operator_delete(ppVar10);
+              if (puVar3 != (undefined8 *)0x0) {
+                operator_delete(puVar3);
               }
             }
             else {
-              lVar6 = (long)local_78 - (long)local_80 >> 3;
-              lVar4 = lVar6 + 2;
-              if (-1 < lVar6 + 1) {
-                lVar4 = lVar6 + 1;
+              lVar8 = (long)local_78 - (long)local_80 >> 3;
+              lVar6 = lVar8 + 2;
+              if (-1 < lVar8 + 1) {
+                lVar6 = lVar8 + 1;
               }
               __n = (long)local_68 - (long)local_78;
-              ppVar9 = local_78 + (lVar4 >> 1) * -8;
+              puVar5 = local_78 + -(lVar6 >> 1);
               if (__n != 0) {
-                memmove(ppVar9,local_78,__n);
+                memmove(puVar5,local_78,__n);
               }
-              local_70 = ppVar9 + ((long)__n >> 3) * 8;
-              local_78 = local_78 + (lVar4 >> 1) * -8;
+              local_70 = puVar5 + ((long)__n >> 3);
+              local_78 = local_78 + -(lVar6 >> 1);
             }
           }
-          ppVar10 = ppVar11 + 8;
-          *(undefined8 *)local_70 = *(undefined8 *)ppVar11;
-          local_70 = local_70 + 8;
-          ppVar9 = *(pair **)(this + 0x10);
-          ppVar11 = ppVar10;
-        } while (ppVar10 != ppVar9);
-        ppVar11 = *(pair **)(this + 8);
+          puVar3 = puVar7 + 1;
+          *local_70 = *puVar7;
+          local_70 = local_70 + 1;
+          puVar5 = *(undefined8 **)(this + 0x10);
+          puVar7 = puVar3;
+        } while (puVar3 != puVar5);
+        puVar7 = *(undefined8 **)(this + 8);
       }
-      ppVar10 = *(pair **)this;
-      *(pair **)this = local_80;
-      uVar8 = *(undefined8 *)(this + 0x18);
-      *(pair **)(this + 8) = local_78;
-      *(pair **)(this + 0x10) = local_70;
-      *(pair **)(this + 0x18) = local_68;
+      puVar3 = *(undefined8 **)this;
+      *(undefined8 **)this = local_80;
+      uVar10 = *(undefined8 *)(this + 0x18);
+      *(undefined8 **)(this + 8) = local_78;
+      *(undefined8 **)(this + 0x10) = local_70;
+      *(undefined8 **)(this + 0x18) = local_68;
       if ((long)local_70 - (long)local_78 == 8) {
-        lVar4 = 0x20;
+        lVar6 = 0x20;
       }
       else {
-        lVar4 = *(long *)(this + 0x20) + 0x40;
+        lVar6 = *(long *)(this + 0x20) + 0x40;
       }
-      *(long *)(this + 0x20) = lVar4;
-      local_70 = ppVar9;
-      if ((long)ppVar9 - (long)ppVar11 != 0) {
-        local_70 = ppVar9 + (((long)ppVar9 - (long)ppVar11) - 8U >> 3 ^ 0xffffffffffffffff) * 8;
+      *(long *)(this + 0x20) = lVar6;
+      local_70 = puVar5;
+      if ((long)puVar5 - (long)puVar7 != 0) {
+        local_70 = puVar5 + (((long)puVar5 - (long)puVar7) - 8U >> 3 ^ 0xffffffffffffffff);
       }
-      local_80 = ppVar10;
-      local_78 = ppVar11;
-      local_68 = (pair *)uVar8;
-      if (ppVar10 != (pair *)0x0) {
-        operator_delete(ppVar10);
+      local_80 = puVar3;
+      local_78 = puVar7;
+      local_68 = (undefined8 *)uVar10;
+      if (puVar3 != (undefined8 *)0x0) {
+        operator_delete(puVar3);
       }
     }
   }
   else {
     *(long *)(this + 0x20) = *(long *)(this + 0x20) + 0x40;
-    puVar5 = (undefined8 *)(*(long *)(this + 0x10) + -8);
-    local_80 = (pair *)*puVar5;
-    *(undefined8 **)(this + 0x10) = puVar5;
+    puVar7 = (undefined8 *)(*(long *)(this + 0x10) + -8);
+    local_80 = (undefined8 *)*puVar7;
+    *(undefined8 **)(this + 0x10) = puVar7;
     __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
     ::push_front((__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
                   *)this,&local_80);
@@ -1141,7 +1118,7 @@ LAB_00105378:
 }
 
 
-// ==== 00105380  push_front  size=280
+// ==== 00105380  std::__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>::push_front  size=280
 
 /* std::__split_buffer<std::pair<int, OVR::OS::Telemetry::PackageInfo>*,
    std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo>*> >::push_front(std::pair<int,
@@ -1151,7 +1128,7 @@ void __thiscall
 std::
 __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
 ::push_front(__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
-             *this,pair **param_1)
+             *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -1227,7 +1204,7 @@ __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<st
 }
 
 
-// ==== 00105498  push_front  size=280
+// ==== 00105498  std::__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>::push_front  size=280
 
 /* std::__split_buffer<std::pair<int, OVR::OS::Telemetry::PackageInfo>*,
    std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo>*> >::push_front(std::pair<int,
@@ -1237,7 +1214,7 @@ void __thiscall
 std::
 __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
 ::push_front(__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
-             *this,pair **param_1)
+             *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -1313,7 +1290,7 @@ __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<st
 }
 
 
-// ==== 001055b0  push_back  size=288
+// ==== 001055b0  std::__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>::push_back  size=288
 
 /* std::__split_buffer<std::pair<int, OVR::OS::Telemetry::PackageInfo>*,
    std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo>*> >::push_back(std::pair<int,
@@ -1323,7 +1300,7 @@ void __thiscall
 std::
 __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
 ::push_back(__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>
-            *this,pair **param_1)
+            *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -1399,7 +1376,7 @@ __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<st
 }
 
 
-// ==== 001056d0  push_back  size=288
+// ==== 001056d0  std::__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>&>::push_back  size=288
 
 /* std::__split_buffer<std::pair<int, OVR::OS::Telemetry::PackageInfo>*,
    std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo>*>&>::push_back(std::pair<int,
@@ -1409,7 +1386,7 @@ void __thiscall
 std::
 __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>&>
 ::push_back(__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>&>
-            *this,pair **param_1)
+            *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -1485,28 +1462,29 @@ __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<st
 }
 
 
-// ==== 001057f0  PackageInfoManager  size=36
+// ==== 001057f0  OVR::OS::Telemetry::PackageInfoManager::PackageInfoManager  size=36
 
 /* OVR::OS::Telemetry::PackageInfoManager::PackageInfoManager(OVR::OS::Telemetry::PackageInfoProvider
    const&) */
 
 void __thiscall
 OVR::OS::Telemetry::PackageInfoManager::PackageInfoManager
-          (PackageInfoManager *this,PackageInfoProvider *param_1)
+          (PackageInfoManager *this,undefined8 param_1)
 
 {
   *(undefined **)this = PTR_vtable_001082b0 + 0x10;
-  *(PackageInfoProvider **)(this + 8) = param_1;
+  *(undefined8 *)(this + 8) = param_1;
   PackageInfoLRU::PackageInfoLRU((PackageInfoLRU *)(this + 0x10),0x14);
   return;
 }
 
 
-// ==== 00105814  getPackageInfo  size=980
+// ==== 00105814  OVR::OS::Telemetry::PackageInfoManager::getPackageInfo  size=980
 
 /* OVR::OS::Telemetry::PackageInfoManager::getPackageInfo(std::string const&, int) */
 
-void OVR::OS::Telemetry::PackageInfoManager::getPackageInfo(string *param_1,int param_2)
+void OVR::OS::Telemetry::PackageInfoManager::getPackageInfo
+               (string *param_1_00,long param_2,byte *param_3,uint param_4)
 
 {
   size_t sVar1;
@@ -1519,15 +1497,12 @@ void OVR::OS::Telemetry::PackageInfoManager::getPackageInfo(string *param_1,int 
   string *psVar6;
   bool bVar7;
   int iVar8;
-  byte *pbVar9;
-  string *psVar10;
-  int in_w2;
-  string *in_x8;
-  size_t sVar11;
+  string *psVar9;
+  size_t sVar10;
   string *__s1;
+  string *psVar11;
   string *psVar12;
-  string *psVar13;
-  undefined8 uVar14;
+  undefined8 uVar13;
   ulong local_170;
   ulong uStack_168;
   void *local_160;
@@ -1557,70 +1532,69 @@ void OVR::OS::Telemetry::PackageInfoManager::getPackageInfo(string *param_1,int 
   char local_70;
   long local_68;
   
-  pbVar9 = (byte *)(ulong)(uint)param_2;
   lVar4 = tpidr_el0;
   local_68 = *(long *)(lVar4 + 0x28);
   std::string::string<decltype(nullptr)>((string *)&local_118,"");
   std::string::string<decltype(nullptr)>((string *)&local_130,"");
-  PackageInfoLRU::getCached((int)(PackageInfoLRU *)(param_1 + 0x10));
+  PackageInfoLRU::getCached(local_a8,param_2 + 0x10,param_4);
   if (local_70 == '\0') {
-    if (in_w2 != 1000) {
-      (**(code **)(**(long **)(param_1 + 8) + 0x10))(&local_c8,*(long **)(param_1 + 8),in_w2);
+    if (param_4 != 1000) {
+      (**(code **)(**(long **)(param_2 + 8) + 0x10))(&local_c8,*(long **)(param_2 + 8),param_4);
       if (local_b0 == '\x02') {
 LAB_00105974:
-        std::string::string(in_x8,(string *)&local_118);
-        *(undefined8 *)(in_x8 + 0x18) = 0;
-        std::string::string(in_x8 + 0x20,(string *)&local_130);
+        std::string::string(param_1_00,(string *)&local_118);
+        *(undefined8 *)(param_1_00 + 0x18) = 0;
+        std::string::string(param_1_00 + 0x20,(string *)&local_130);
       }
       else {
         Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code>::requireValue
                   ((Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code> *
                    )&local_c8);
-        psVar10 = psStack_c0;
-        psVar13 = local_c8;
+        psVar9 = psStack_c0;
+        psVar12 = local_c8;
         if (local_c8 != psStack_c0) {
-          __n = *(size_t *)(pbVar9 + 8);
-          __s2 = *(string **)(pbVar9 + 0x10);
-          psVar12 = local_c8;
-          if ((*pbVar9 & 1) == 0) {
-            __s2 = (string *)(pbVar9 + 1);
-            __n = (ulong)(*pbVar9 >> 1);
+          __n = *(size_t *)(param_3 + 8);
+          __s2 = *(string **)(param_3 + 0x10);
+          psVar11 = local_c8;
+          if ((*param_3 & 1) == 0) {
+            __s2 = (string *)(param_3 + 1);
+            __n = (ulong)(*param_3 >> 1);
           }
           do {
-            sVar3 = *psVar12;
-            sVar11 = (size_t)((byte)sVar3 >> 1);
-            sVar1 = sVar11;
+            sVar3 = *psVar11;
+            sVar10 = (size_t)((byte)sVar3 >> 1);
+            sVar1 = sVar10;
             if (((byte)sVar3 & 1) != 0) {
-              sVar1 = *(size_t *)(psVar12 + 8);
+              sVar1 = *(size_t *)(psVar11 + 8);
             }
             if (sVar1 == __n) {
-              __s1 = *(string **)(psVar12 + 0x10);
+              __s1 = *(string **)(psVar11 + 0x10);
               if (((byte)sVar3 & 1) == 0) {
-                __s1 = psVar12 + 1;
+                __s1 = psVar11 + 1;
               }
-              psVar5 = psVar12;
+              psVar5 = psVar11;
               psVar6 = __s2;
               sVar1 = __n;
-              psVar13 = psVar12;
+              psVar12 = psVar11;
               if (((byte)sVar3 & 1) == 0) {
                 while( true ) {
                   if (sVar1 == 0) goto LAB_00105a40;
                   if (psVar5[1] != *psVar6) break;
-                  sVar11 = sVar11 - 1;
+                  sVar10 = sVar10 - 1;
                   psVar5 = psVar5 + 1;
                   psVar6 = psVar6 + 1;
-                  sVar1 = sVar11;
+                  sVar1 = sVar10;
                 }
               }
               else if ((__n == 0) || (iVar8 = memcmp(__s1,__s2,__n), iVar8 == 0)) break;
             }
-            psVar12 = psVar12 + 0x18;
-            psVar13 = psVar10;
-          } while (psVar12 != psVar10);
+            psVar11 = psVar11 + 0x18;
+            psVar12 = psVar9;
+          } while (psVar11 != psVar9);
         }
 LAB_00105a40:
-        if (psVar13 != psVar10) {
-          std::string::operator=((string *)&local_118,psVar13);
+        if (psVar12 != psVar9) {
+          std::string::operator=((string *)&local_118,psVar12);
         }
         uVar2 = local_118 >> 1 & 0x7f;
         if ((local_118 & 1) != 0) {
@@ -1636,15 +1610,15 @@ LAB_00105a40:
                         *)&local_c8);
           std::string::operator=((string *)&local_118,local_c8);
         }
-        (**(code **)(**(long **)(param_1 + 8) + 0x18))(local_e0,*(long **)(param_1 + 8),&local_118);
+        (**(code **)(**(long **)(param_2 + 8) + 0x18))(local_e0,*(long **)(param_2 + 8),&local_118);
         if (local_d0 == '\x02') {
-          uVar14 = 0;
+          uVar13 = 0;
         }
         else {
           Expected<long,std::error_code>::requireValue((Expected<long,std::error_code> *)local_e0);
-          uVar14 = local_e0[0];
+          uVar13 = local_e0[0];
         }
-        (**(code **)(**(long **)(param_1 + 8) + 0x20))(local_100,*(long **)(param_1 + 8),&local_118)
+        (**(code **)(**(long **)(param_2 + 8) + 0x20))(local_100,*(long **)(param_2 + 8),&local_118)
         ;
         if (local_e8 == '\x02') {
           bVar7 = true;
@@ -1667,14 +1641,13 @@ LAB_00105a40:
         local_130 = 0;
         uStack_128 = 0;
         local_120 = (void *)0x0;
-        local_158 = uVar14;
+        local_158 = uVar13;
         if ((local_d0 != '\x02') && (!bVar7)) {
-          PackageInfoLRU::setCache
-                    ((PackageInfoLRU *)(param_1 + 0x10),in_w2,(PackageInfo *)&local_170);
+          PackageInfoLRU::setCache((PackageInfoLRU *)(param_2 + 0x10),param_4,(string *)&local_170);
         }
-        std::string::string(in_x8,(string *)&local_170);
-        *(undefined8 *)(in_x8 + 0x18) = local_158;
-        std::string::string(in_x8 + 0x20,(string *)&local_150);
+        std::string::string(param_1_00,(string *)&local_170);
+        *(undefined8 *)(param_1_00 + 0x18) = local_158;
+        std::string::string(param_1_00 + 0x20,(string *)&local_150);
         if ((local_150 & 1) != 0) {
           operator_delete(local_140);
         }
@@ -1691,16 +1664,16 @@ LAB_00105a40:
       }
       goto LAB_001058d8;
     }
-    std::string::string<decltype(nullptr)>(in_x8,"system");
-    psVar10 = (string *)&local_130;
-    *(undefined8 *)(in_x8 + 0x18) = 0;
+    std::string::string<decltype(nullptr)>(param_1_00,"system");
+    psVar9 = (string *)&local_130;
+    *(undefined8 *)(param_1_00 + 0x18) = 0;
   }
   else {
-    std::string::string(in_x8,local_a8);
-    psVar10 = local_88;
-    *(undefined8 *)(in_x8 + 0x18) = local_90;
+    std::string::string(param_1_00,local_a8);
+    psVar9 = local_88;
+    *(undefined8 *)(param_1_00 + 0x18) = local_90;
   }
-  std::string::string(in_x8 + 0x20,psVar10);
+  std::string::string(param_1_00 + 0x20,psVar9);
 LAB_001058d8:
   if (local_70 != '\0') {
     if (((byte)local_88[0] & 1) != 0) {
@@ -1724,7 +1697,7 @@ LAB_001058d8:
 }
 
 
-// ==== 00105be8  string<decltype(nullptr)>  size=152
+// ==== 00105be8  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -1781,8 +1754,7 @@ void __thiscall std::string::string<decltype(nullptr)>(string *this,char *param_
       }
       else {
         vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-                  ((vector<std::string,std::allocator<std::string>> *)&uStack_90,
-                   (string *)&uStack_78);
+                  ((vector<std::string,std::allocator<std::string>> *)&uStack_90,&uStack_78);
         if ((uStack_78 & 1) != 0) {
           operator_delete(pvStack_68);
         }
@@ -1795,7 +1767,7 @@ void __thiscall std::string::string<decltype(nullptr)>(string *this,char *param_
         OVR::OS::Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code>::
         requireValue((Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code>
                       *)&uStack_78);
-        vector<std::string,std::allocator<std::string>>::vector(this_00,(vector *)&uStack_78);
+        vector<std::string,std::allocator<std::string>>::vector(this_00,(long *)&uStack_78);
         if (cStack_60 == '\x01') {
           __vector_base<std::string,std::allocator<std::string>>::~__vector_base
                     ((__vector_base<std::string,std::allocator<std::string>> *)&uStack_78);
@@ -1840,19 +1812,18 @@ LAB_00105c64:
 }
 
 
-// ==== 00105c80  getPackageNames  size=288
+// ==== 00105c80  OVR::OS::Telemetry::PackageInfoManager::getPackageNames  size=288
 
 /* OVR::OS::Telemetry::PackageInfoManager::getPackageNames(int) */
 
-void OVR::OS::Telemetry::PackageInfoManager::getPackageNames(int param_1)
+void OVR::OS::Telemetry::PackageInfoManager::getPackageNames
+               (vector<std::string,std::allocator<std::string>> *param_1,long param_2,int param_3)
 
 {
   long lVar1;
   undefined8 uVar2;
   ulong *puVar3;
   ulong *puVar4;
-  int in_w1;
-  vector<std::string,std::allocator<std::string>> *in_x8;
   undefined8 local_60;
   ulong *puStack_58;
   ulong *local_50;
@@ -1867,7 +1838,7 @@ void OVR::OS::Telemetry::PackageInfoManager::getPackageNames(int param_1)
   puStack_58 = (ulong *)0x0;
   local_50 = (ulong *)0x0;
   local_60 = 0;
-  if (in_w1 == 1000) {
+  if (param_3 == 1000) {
     std::string::string<decltype(nullptr)>((string *)&local_48,"system");
     if (puStack_58 < local_50) {
       puStack_58[2] = (ulong)local_38;
@@ -1880,19 +1851,19 @@ void OVR::OS::Telemetry::PackageInfoManager::getPackageNames(int param_1)
     }
     else {
       std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-                ((vector<std::string,std::allocator<std::string>> *)&local_60,(string *)&local_48);
+                ((vector<std::string,std::allocator<std::string>> *)&local_60,&local_48);
       if ((local_48 & 1) != 0) {
         operator_delete(local_38);
       }
     }
   }
   else {
-    (**(code **)(**(long **)((ulong)(uint)param_1 + 8) + 0x10))(&local_48);
+    (**(code **)(**(long **)(param_2 + 8) + 0x10))(&local_48);
     if (local_30 != '\x02') {
       Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code>::requireValue
                 ((Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code> *)
                  &local_48);
-      std::vector<std::string,std::allocator<std::string>>::vector(in_x8,(vector *)&local_48);
+      std::vector<std::string,std::allocator<std::string>>::vector(param_1,(long *)&local_48);
       if (local_30 == '\x01') {
         std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
                   ((__vector_base<std::string,std::allocator<std::string>> *)&local_48);
@@ -1906,9 +1877,9 @@ void OVR::OS::Telemetry::PackageInfoManager::getPackageNames(int param_1)
   local_60 = 0;
   puStack_58 = (ulong *)0x0;
   local_50 = (ulong *)0x0;
-  *(ulong **)(in_x8 + 8) = puVar3;
-  *(undefined8 *)in_x8 = uVar2;
-  *(ulong **)(in_x8 + 0x10) = puVar4;
+  *(ulong **)(param_1 + 8) = puVar3;
+  *(undefined8 *)param_1 = uVar2;
+  *(ulong **)(param_1 + 0x10) = puVar4;
 LAB_00105d74:
   std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
             ((__vector_base<std::string,std::allocator<std::string>> *)&local_60);
@@ -1920,14 +1891,14 @@ LAB_00105d74:
 }
 
 
-// ==== 00105da0  vector  size=128
+// ==== 00105da0  std::vector<std::string,std::allocator<std::string>>::vector  size=128
 
 /* std::vector<std::string, std::allocator<std::string > >::vector(std::vector<std::string,
    std::allocator<std::string > > const&) */
 
 void __thiscall
 std::vector<std::string,std::allocator<std::string>>::vector
-          (vector<std::string,std::allocator<std::string>> *this,vector *param_1)
+          (vector<std::string,std::allocator<std::string>> *this,long *param_1)
 
 {
   string *psVar1;
@@ -1937,10 +1908,10 @@ std::vector<std::string,std::allocator<std::string>>::vector
   *(undefined8 *)this = 0;
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  if (*(long *)(param_1 + 8) - *(long *)param_1 != 0) {
-    __vallocate(this,(*(long *)(param_1 + 8) - *(long *)param_1 >> 3) * -0x5555555555555555);
-    psVar2 = *(string **)param_1;
-    psVar1 = *(string **)(param_1 + 8);
+  if (param_1[1] - *param_1 != 0) {
+    __vallocate(this,(param_1[1] - *param_1 >> 3) * -0x5555555555555555);
+    psVar2 = (string *)*param_1;
+    psVar1 = (string *)param_1[1];
     if (psVar2 != psVar1) {
       this_00 = *(string **)(this + 8);
       do {
@@ -1955,7 +1926,7 @@ std::vector<std::string,std::allocator<std::string>>::vector
 }
 
 
-// ==== 00105e20  ~PackageInfoManager  size=52
+// ==== 00105e20  OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager  size=52
 
 /* OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager() */
 
@@ -1973,7 +1944,7 @@ OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager(PackageInfoManager *
 }
 
 
-// ==== 00105e54  ~PackageInfoManager  size=64
+// ==== 00105e54  OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager  size=64
 
 /* OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager() */
 
@@ -1992,7 +1963,7 @@ OVR::OS::Telemetry::PackageInfoManager::~PackageInfoManager(PackageInfoManager *
 }
 
 
-// ==== 00105e94  ~__deque_base  size=72
+// ==== 00105e94  std::__deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::~__deque_base  size=72
 
 /* std::__deque_base<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::allocator<std::pair<int,
    OVR::OS::Telemetry::PackageInfo> > >::~__deque_base() */
@@ -2019,7 +1990,7 @@ __deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::
 }
 
 
-// ==== 00105edc  clear  size=272
+// ==== 00105edc  std::__deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::clear  size=272
 
 /* std::__deque_base<std::pair<int, OVR::OS::Telemetry::PackageInfo>, std::allocator<std::pair<int,
    OVR::OS::Telemetry::PackageInfo> > >::clear() */
@@ -2032,58 +2003,64 @@ __deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::
 
 {
   long lVar1;
-  undefined8 *puVar2;
-  undefined8 uVar3;
-  undefined8 *puVar4;
-  ulong uVar5;
-  long lVar6;
-  long *plVar7;
+  __deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
+  *p_Var2;
+  __deque_base<std::pair<int,OVR::OS::Telemetry::PackageInfo>,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>
+  *extraout_x0;
+  undefined8 *puVar3;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  ulong uVar6;
+  long lVar7;
+  long *plVar8;
   
-  puVar2 = *(undefined8 **)(this + 8);
-  puVar4 = *(undefined8 **)(this + 0x10);
-  if (puVar4 != puVar2) {
-    uVar5 = *(ulong *)(this + 0x20);
-    plVar7 = (long *)((long)puVar2 + (uVar5 >> 3 & 0x1ffffffffffffff8));
-    lVar6 = *plVar7 + (uVar5 & 0x3f) * 0x40;
-    lVar1 = *(long *)((long)puVar2 + (*(long *)(this + 0x28) + uVar5 >> 3 & 0x1ffffffffffffff8)) +
-            (*(long *)(this + 0x28) + uVar5 & 0x3f) * 0x40;
-    if (lVar1 != lVar6) {
+  puVar3 = *(undefined8 **)(this + 8);
+  puVar5 = *(undefined8 **)(this + 0x10);
+  if (puVar5 != puVar3) {
+    uVar6 = *(ulong *)(this + 0x20);
+    plVar8 = (long *)((long)puVar3 + (uVar6 >> 3 & 0x1ffffffffffffff8));
+    lVar7 = *plVar8 + (uVar6 & 0x3f) * 0x40;
+    lVar1 = *(long *)((long)puVar3 + (*(long *)(this + 0x28) + uVar6 >> 3 & 0x1ffffffffffffff8)) +
+            (*(long *)(this + 0x28) + uVar6 & 0x3f) * 0x40;
+    p_Var2 = this;
+    if (lVar1 != lVar7) {
       do {
         allocator_traits<std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>>>::
-        __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>();
-        lVar6 = lVar6 + 0x40;
-        if (lVar6 - *plVar7 == 0x1000) {
-          plVar7 = plVar7 + 1;
-          lVar6 = *plVar7;
+        __destroy<std::pair<int,OVR::OS::Telemetry::PackageInfo>>(p_Var2,this + 0x28,lVar7);
+        lVar7 = lVar7 + 0x40;
+        if (lVar7 - *plVar8 == 0x1000) {
+          plVar8 = plVar8 + 1;
+          lVar7 = *plVar8;
         }
-      } while (lVar1 != lVar6);
-      puVar2 = *(undefined8 **)(this + 8);
-      puVar4 = *(undefined8 **)(this + 0x10);
+        p_Var2 = extraout_x0;
+      } while (lVar1 != lVar7);
+      puVar3 = *(undefined8 **)(this + 8);
+      puVar5 = *(undefined8 **)(this + 0x10);
     }
   }
   *(undefined8 *)(this + 0x28) = 0;
-  lVar6 = (long)puVar4 - (long)puVar2;
-  while (uVar5 = lVar6 >> 3, 2 < uVar5) {
-    operator_delete((void *)*puVar2);
-    puVar2 = (undefined8 *)(*(long *)(this + 8) + 8);
-    *(undefined8 **)(this + 8) = puVar2;
-    lVar6 = *(long *)(this + 0x10) - (long)puVar2;
+  lVar7 = (long)puVar5 - (long)puVar3;
+  while (uVar6 = lVar7 >> 3, 2 < uVar6) {
+    operator_delete((void *)*puVar3);
+    puVar3 = (undefined8 *)(*(long *)(this + 8) + 8);
+    *(undefined8 **)(this + 8) = puVar3;
+    lVar7 = *(long *)(this + 0x10) - (long)puVar3;
   }
-  if (uVar5 == 1) {
-    uVar3 = 0x20;
+  if (uVar6 == 1) {
+    uVar4 = 0x20;
   }
   else {
-    if (uVar5 != 2) {
+    if (uVar6 != 2) {
       return;
     }
-    uVar3 = 0x40;
+    uVar4 = 0x40;
   }
-  *(undefined8 *)(this + 0x20) = uVar3;
+  *(undefined8 *)(this + 0x20) = uVar4;
   return;
 }
 
 
-// ==== 00105fec  ~__split_buffer  size=48
+// ==== 00105fec  std::__split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<std::pair<int,OVR::OS::Telemetry::PackageInfo>*>>::~__split_buffer  size=48
 
 /* std::__split_buffer<std::pair<int, OVR::OS::Telemetry::PackageInfo>*,
    std::allocator<std::pair<int, OVR::OS::Telemetry::PackageInfo>*> >::~__split_buffer() */
@@ -2109,7 +2086,7 @@ __split_buffer<std::pair<int,OVR::OS::Telemetry::PackageInfo>*,std::allocator<st
 }
 
 
-// ==== 0010601c  requireValue  size=64
+// ==== 0010601c  OVR::OS::Expected<std::vector<std::string,std::allocator<std::string>>,std::error_code>::requireValue  size=64
 
 /* OVR::OS::Expected<std::vector<std::string, std::allocator<std::string > >,
    std::error_code>::requireValue() const */
@@ -2129,7 +2106,7 @@ requireValue(Expected<std::vector<std::string,std::allocator<std::string>>,std::
 }
 
 
-// ==== 0010605c  requireValue  size=64
+// ==== 0010605c  OVR::OS::Expected<long,std::error_code>::requireValue  size=64
 
 /* OVR::OS::Expected<long, std::error_code>::requireValue() const */
 
@@ -2146,7 +2123,7 @@ OVR::OS::Expected<long,std::error_code>::requireValue(Expected<long,std::error_c
 }
 
 
-// ==== 0010609c  ~__vector_base  size=56
+// ==== 0010609c  std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base  size=56
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::~__vector_base() */
 
@@ -2164,7 +2141,7 @@ std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
 }
 
 
-// ==== 001060d4  clear  size=84
+// ==== 001060d4  std::__vector_base<std::string,std::allocator<std::string>>::clear  size=84
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::clear() */
 
@@ -2190,20 +2167,20 @@ std::__vector_base<std::string,std::allocator<std::string>>::clear
 }
 
 
-// ==== 00106128  __push_back_slow_path<std::string>  size=352
+// ==== 00106128  std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>  size=352
 
 /* void std::vector<std::string, std::allocator<std::string > >::__push_back_slow_path<std::string
    >(std::string&&) */
 
 void __thiscall
 std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-          (vector<std::string,std::allocator<std::string>> *this,string *param_1)
+          (vector<std::string,std::allocator<std::string>> *this,undefined8 *param_1)
 
 {
   ulong uVar1;
   undefined8 *puVar2;
   long lVar3;
-  ulong uVar4;
+  long lVar4;
   ulong uVar5;
   ulong uVar6;
   long lVar7;
@@ -2217,8 +2194,8 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
   
   lVar3 = tpidr_el0;
   local_38 = *(long *)(lVar3 + 0x28);
-  uVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
-  uVar1 = uVar4 + 1;
+  lVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
+  uVar1 = lVar4 + 1;
   if (uVar1 < 0xaaaaaaaaaaaaaab) {
     lVar7 = *(long *)(this + 0x10) - *(long *)this >> 3;
     uVar6 = 0xaaaaaaaaaaaaaaa;
@@ -2227,16 +2204,16 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
       uVar6 = uVar5;
     }
     __split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
-              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,uVar4,
-               (allocator *)(this + 0x10));
-    uVar9 = *(undefined8 *)(param_1 + 8);
-    uVar8 = *(undefined8 *)param_1;
-    local_50[2] = *(undefined8 *)(param_1 + 0x10);
+              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,lVar4,
+               this + 0x10);
+    uVar9 = param_1[1];
+    uVar8 = *param_1;
+    local_50[2] = param_1[2];
     local_50[1] = uVar9;
     *local_50 = uVar8;
-    *(undefined8 *)param_1 = 0;
-    *(undefined8 *)(param_1 + 8) = 0;
-    *(undefined8 *)(param_1 + 0x10) = 0;
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     puVar2 = local_50 + 3;
     local_60 = *(undefined8 **)this;
     local_50 = *(undefined8 **)(this + 8);
@@ -2276,22 +2253,22 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
 }
 
 
-// ==== 00106288  __split_buffer  size=116
+// ==== 00106288  std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer  size=116
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::__split_buffer(unsigned long,
    unsigned long, std::allocator<std::string >&) */
 
 void __thiscall
 std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
-          (__split_buffer<std::string,std::allocator<std::string>&> *this,ulong param_1,
-          ulong param_2,allocator *param_3)
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,ulong param_1,long param_2
+          ,undefined8 param_3)
 
 {
   void *pvVar1;
   void *pvVar2;
   
   *(undefined8 *)(this + 0x18) = 0;
-  *(allocator **)(this + 0x20) = param_3;
+  *(undefined8 *)(this + 0x20) = param_3;
   if (param_1 == 0) {
     pvVar1 = (void *)0x0;
   }
@@ -2311,7 +2288,7 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
 }
 
 
-// ==== 001062fc  ~__split_buffer  size=56
+// ==== 001062fc  std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer  size=56
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::~__split_buffer() */
 
@@ -2320,7 +2297,7 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
           (__split_buffer<std::string,std::allocator<std::string>&> *this)
 
 {
-  __destruct_at_end(this,*(string **)(this + 8));
+  __destruct_at_end(this,*(long *)(this + 8));
   if (*(void **)this != (void *)0x0) {
     operator_delete(*(void **)this);
     return;
@@ -2329,33 +2306,33 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
 }
 
 
-// ==== 00106334  __destruct_at_end  size=84
+// ==== 00106334  std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end  size=84
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::__destruct_at_end(std::string*)
     */
 
 void __thiscall
 std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end
-          (__split_buffer<std::string,std::allocator<std::string>&> *this,string *param_1)
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,long param_1)
 
 {
-  string *psVar1;
-  string *psVar2;
+  long lVar1;
+  long lVar2;
   
-  psVar2 = *(string **)(this + 0x10);
-  while (psVar1 = psVar2, psVar1 != param_1) {
-    *(string **)(this + 0x10) = psVar1 + -0x18;
-    psVar2 = psVar1 + -0x18;
-    if (((byte)psVar1[-0x18] & 1) != 0) {
-      operator_delete(*(void **)(psVar1 + -8));
-      psVar2 = *(string **)(this + 0x10);
+  lVar2 = *(long *)(this + 0x10);
+  while (lVar1 = lVar2, lVar1 != param_1) {
+    *(long *)(this + 0x10) = lVar1 + -0x18;
+    lVar2 = lVar1 + -0x18;
+    if ((*(byte *)(lVar1 + -0x18) & 1) != 0) {
+      operator_delete(*(void **)(lVar1 + -8));
+      lVar2 = *(long *)(this + 0x10);
     }
   }
   return;
 }
 
 
-// ==== 00106388  __vallocate  size=80
+// ==== 00106388  std::vector<std::string,std::allocator<std::string>>::__vallocate  size=80
 
 /* std::vector<std::string, std::allocator<std::string > >::__vallocate(unsigned long) */
 
@@ -2412,17 +2389,16 @@ std::vector<std::string,std::allocator<std::string>>::__vallocate
 }
 
 
-// ==== 001063d8  getPackageManagerService  size=220
+// ==== 001063d8  OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService  size=220
 
 /* OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService() const */
 
 void __thiscall
-OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService(PackageInfoProvider *this)
+OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService(undefined8 *param_1)
 
 {
   long lVar1;
   long *plVar2;
-  undefined8 *in_x8;
   String16 aSStack_50 [8];
   long *local_48;
   long *local_40;
@@ -2439,7 +2415,7 @@ OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService(PackageInfoPro
     android::RefBase::decStrong((void *)((long)local_48 + *(long *)(*local_48 + -0x18)));
   }
   if (local_40 == (long *)0x0) {
-    *in_x8 = 0;
+    *param_1 = 0;
   }
   else {
     android::content::pm::IPackageManagerNative::asInterface((sp *)&local_40);
@@ -2455,17 +2431,15 @@ OVR::OS::Telemetry::PackageInfoProvider::getPackageManagerService(PackageInfoPro
 }
 
 
-// ==== 001064b4  getPermissionService  size=220
+// ==== 001064b4  OVR::OS::Telemetry::PackageInfoProvider::getPermissionService  size=220
 
 /* OVR::OS::Telemetry::PackageInfoProvider::getPermissionService() const */
 
-void __thiscall
-OVR::OS::Telemetry::PackageInfoProvider::getPermissionService(PackageInfoProvider *this)
+void __thiscall OVR::OS::Telemetry::PackageInfoProvider::getPermissionService(undefined8 *param_1)
 
 {
   long lVar1;
   long *plVar2;
-  undefined8 *in_x8;
   String16 aSStack_50 [8];
   long *local_48;
   long *local_40;
@@ -2482,7 +2456,7 @@ OVR::OS::Telemetry::PackageInfoProvider::getPermissionService(PackageInfoProvide
     android::RefBase::decStrong((void *)((long)local_48 + *(long *)(*local_48 + -0x18)));
   }
   if (local_40 == (long *)0x0) {
-    *in_x8 = 0;
+    *param_1 = 0;
   }
   else {
     android::IPermissionController::asInterface((sp *)&local_40);
@@ -2498,11 +2472,12 @@ OVR::OS::Telemetry::PackageInfoProvider::getPermissionService(PackageInfoProvide
 }
 
 
-// ==== 00106590  getPackageNames  size=588
+// ==== 00106590  OVR::OS::Telemetry::PackageInfoProvider::getPackageNames  size=588
 
 /* OVR::OS::Telemetry::PackageInfoProvider::getPackageNames(int) const */
 
-void OVR::OS::Telemetry::PackageInfoProvider::getPackageNames(int param_1)
+void OVR::OS::Telemetry::PackageInfoProvider::getPackageNames
+               (undefined8 *param_1,undefined8 param_2,undefined4 param_3)
 
 {
   undefined *puVar1;
@@ -2514,8 +2489,6 @@ void OVR::OS::Telemetry::PackageInfoProvider::getPackageNames(int param_1)
   size_t __n;
   void *__dest;
   undefined8 uVar6;
-  undefined4 in_w1;
-  undefined8 *in_x8;
   ulong uVar7;
   undefined8 local_d0;
   ulong *puStack_c8;
@@ -2531,18 +2504,18 @@ void OVR::OS::Telemetry::PackageInfoProvider::getPackageNames(int param_1)
   
   lVar3 = tpidr_el0;
   local_68 = *(long *)(lVar3 + 0x28);
-  getPermissionService((PackageInfoProvider *)(ulong)(uint)param_1);
+  getPermissionService(&local_90);
   if (local_90 == (long *)0x0) {
     uVar6 = std::generic_category();
-    *in_x8 = 0x6b;
-    in_x8[1] = uVar6;
-    *(undefined1 *)(in_x8 + 3) = 2;
+    *param_1 = 0x6b;
+    param_1[1] = uVar6;
+    *(undefined1 *)(param_1 + 3) = 2;
   }
   else {
     android::VectorImpl::VectorImpl((VectorImpl *)local_b8,8,0);
     puVar1 = PTR_vtable_001082b8 + 0x10;
     local_b8[0] = puVar1;
-    (**(code **)(*local_90 + 0x30))(local_90,in_w1,local_b8);
+    (**(code **)(*local_90 + 0x30))(local_90,param_3,local_b8);
     local_c0 = (ulong *)0x0;
     puStack_c8 = (ulong *)0x0;
     local_d0 = 0;
@@ -2593,8 +2566,7 @@ LAB_001066ac:
         }
         else {
           std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-                    ((vector<std::string,std::allocator<std::string>> *)&local_d0,
-                     (string *)&local_88);
+                    ((vector<std::string,std::allocator<std::string>> *)&local_d0,&local_88);
           if ((local_88 & 1) != 0) {
             operator_delete(local_78);
           }
@@ -2602,13 +2574,13 @@ LAB_001066ac:
         pSVar4 = pSVar4 + 8;
       } while (pSVar2 != pSVar4);
     }
-    in_x8[2] = local_c0;
-    in_x8[1] = puStack_c8;
-    *in_x8 = local_d0;
+    param_1[2] = local_c0;
+    param_1[1] = puStack_c8;
+    *param_1 = local_d0;
     puStack_c8 = (ulong *)0x0;
     local_c0 = (ulong *)0x0;
     local_d0 = 0;
-    *(undefined1 *)(in_x8 + 3) = 1;
+    *(undefined1 *)(param_1 + 3) = 1;
     std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
               ((__vector_base<std::string,std::allocator<std::string>> *)&local_d0);
     local_b8[0] = puVar1;
@@ -2627,7 +2599,7 @@ LAB_001067d8:
 }
 
 
-// ==== 001067dc  ~Vector  size=52
+// ==== 001067dc  android::Vector<android::String16>::~Vector  size=52
 
 /* android::Vector<android::String16>::~Vector() */
 
@@ -2641,20 +2613,19 @@ void __thiscall android::Vector<android::String16>::~Vector(Vector<android::Stri
 }
 
 
-// ==== 00106810  getVersionCodeFromPackageName  size=292
+// ==== 00106810  OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName  size=292
 
 /* OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName(std::string const&) const
     */
 
-void OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName(string *param_1)
+void OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName
+               (undefined8 *param_1,undefined8 param_2,byte *param_3)
 
 {
   long lVar1;
   long *plVar2;
   undefined8 uVar3;
-  byte *in_x1;
   undefined1 uVar4;
-  undefined8 *in_x8;
   byte *pbVar5;
   String16 aSStack_60 [8];
   int local_58 [2];
@@ -2665,35 +2636,35 @@ void OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName(stri
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  getPackageManagerService((PackageInfoProvider *)param_1);
+  getPackageManagerService(&local_40);
   plVar2 = local_40;
   if (local_40 == (long *)0x0) {
     uVar3 = std::generic_category();
-    *in_x8 = 0x6b;
-    in_x8[1] = uVar3;
-    *(undefined1 *)(in_x8 + 2) = 2;
+    *param_1 = 0x6b;
+    param_1[1] = uVar3;
+    *(undefined1 *)(param_1 + 2) = 2;
   }
   else {
     local_48 = 0;
-    pbVar5 = *(byte **)(in_x1 + 0x10);
-    if ((*in_x1 & 1) == 0) {
-      pbVar5 = in_x1 + 1;
+    pbVar5 = *(byte **)(param_3 + 0x10);
+    if ((*param_3 & 1) == 0) {
+      pbVar5 = param_3 + 1;
     }
     android::String16::String16(aSStack_60,(char *)pbVar5);
     (**(code **)(*plVar2 + 0x30))(local_58,plVar2,aSStack_60,&local_48);
     android::String16::~String16(aSStack_60);
     if (local_58[0] == 0) {
-      *in_x8 = local_48;
+      *param_1 = local_48;
       uVar4 = 1;
     }
     else {
       __android_log_print(5,0,"Failed to retrieve version code from package manager: %s",local_50);
       uVar3 = std::generic_category();
-      *in_x8 = 0x4a;
-      in_x8[1] = uVar3;
+      *param_1 = 0x4a;
+      param_1[1] = uVar3;
       uVar4 = 2;
     }
-    *(undefined1 *)(in_x8 + 2) = uVar4;
+    *(undefined1 *)(param_1 + 2) = uVar4;
     android::String8::~String8((String8 *)&local_50);
   }
   if (local_40 != (long *)0x0) {
@@ -2707,20 +2678,19 @@ void OVR::OS::Telemetry::PackageInfoProvider::getVersionCodeFromPackageName(stri
 }
 
 
-// ==== 00106934  getVersionNameFromPackageName  size=316
+// ==== 00106934  OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName  size=316
 
 /* OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName(std::string const&) const
     */
 
-void OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName(string *param_1)
+void OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName
+               (string *param_1,undefined8 param_2,byte *param_3)
 
 {
   long lVar1;
   long *plVar2;
   undefined8 uVar3;
-  byte *in_x1;
   string sVar4;
-  string *in_x8;
   byte *pbVar5;
   String16 aSStack_70 [8];
   int local_68 [2];
@@ -2732,37 +2702,37 @@ void OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName(stri
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  getPackageManagerService((PackageInfoProvider *)param_1);
+  getPackageManagerService(&local_40);
   plVar2 = local_40;
   if (local_40 == (long *)0x0) {
     uVar3 = std::generic_category();
-    *(undefined8 *)in_x8 = 0x6b;
-    *(undefined8 *)(in_x8 + 8) = uVar3;
-    in_x8[0x18] = (string)0x2;
+    *(undefined8 *)param_1 = 0x6b;
+    *(undefined8 *)(param_1 + 8) = uVar3;
+    param_1[0x18] = (string)0x2;
   }
   else {
     local_58[1] = 0;
     local_48 = (void *)0x0;
     local_58[0] = 0;
-    pbVar5 = *(byte **)(in_x1 + 0x10);
-    if ((*in_x1 & 1) == 0) {
-      pbVar5 = in_x1 + 1;
+    pbVar5 = *(byte **)(param_3 + 0x10);
+    if ((*param_3 & 1) == 0) {
+      pbVar5 = param_3 + 1;
     }
     android::String16::String16(aSStack_70,(char *)pbVar5);
     (**(code **)(*plVar2 + 0x58))(local_68,plVar2,aSStack_70,local_58);
     android::String16::~String16(aSStack_70);
     if (local_68[0] == 0) {
-      std::string::string(in_x8,(string *)local_58);
+      std::string::string(param_1,(string *)local_58);
       sVar4 = (string)0x1;
     }
     else {
       __android_log_print(5,0,"Failed to retrieve version name from package manager: %s",local_60);
       uVar3 = std::generic_category();
-      *(undefined8 *)in_x8 = 0x4a;
-      *(undefined8 *)(in_x8 + 8) = uVar3;
+      *(undefined8 *)param_1 = 0x4a;
+      *(undefined8 *)(param_1 + 8) = uVar3;
       sVar4 = (string)0x2;
     }
-    in_x8[0x18] = sVar4;
+    param_1[0x18] = sVar4;
     android::String8::~String8((String8 *)&local_60);
     if ((local_58[0] & 1) != 0) {
       operator_delete(local_48);
@@ -2779,19 +2749,18 @@ void OVR::OS::Telemetry::PackageInfoProvider::getVersionNameFromPackageName(stri
 }
 
 
-// ==== 00106a70  ~PackageInfoProvider  size=4
+// ==== 00106a70  OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider  size=4
 
 /* OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider() */
 
-void __thiscall
-OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider(PackageInfoProvider *this)
+void __thiscall OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider(void)
 
 {
   return;
 }
 
 
-// ==== 00106a74  ~PackageInfoProvider  size=4
+// ==== 00106a74  OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider  size=4
 
 /* OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider() */
 
@@ -2804,7 +2773,7 @@ OVR::OS::Telemetry::PackageInfoProvider::~PackageInfoProvider(PackageInfoProvide
 }
 
 
-// ==== 00106a78  ~Vector  size=60
+// ==== 00106a78  android::Vector<android::String16>::~Vector  size=60
 
 /* android::Vector<android::String16>::~Vector() */
 
@@ -2819,114 +2788,110 @@ void __thiscall android::Vector<android::String16>::~Vector(Vector<android::Stri
 }
 
 
-// ==== 00106ab4  do_construct  size=56
+// ==== 00106ab4  android::Vector<android::String16>::do_construct  size=56
 
 /* android::Vector<android::String16>::do_construct(void*, unsigned long) const */
 
-Vector<android::String16> * __thiscall
+void __thiscall
 android::Vector<android::String16>::do_construct
-          (Vector<android::String16> *this,void *param_1,ulong param_2)
+          (undefined8 param_1_00,String16 *param_2,long param_3)
 
 {
-  if (param_2 != 0) {
+  if (param_3 != 0) {
     do {
-      param_2 = param_2 - 1;
-      this = (Vector<android::String16> *)((long)param_1 + 8);
-      android::String16::String16((String16 *)param_1);
-      param_1 = this;
-    } while (param_2 != 0);
+      param_3 = param_3 + -1;
+      android::String16::String16(param_2);
+      param_2 = param_2 + 8;
+    } while (param_3 != 0);
   }
-  return this;
+  return;
 }
 
 
-// ==== 00106aec  do_destroy  size=56
+// ==== 00106aec  android::Vector<android::String16>::do_destroy  size=56
 
 /* android::Vector<android::String16>::do_destroy(void*, unsigned long) const */
 
-Vector<android::String16> * __thiscall
-android::Vector<android::String16>::do_destroy
-          (Vector<android::String16> *this,void *param_1,ulong param_2)
+void __thiscall
+android::Vector<android::String16>::do_destroy(undefined8 param_1_00,String16 *param_2,long param_3)
 
 {
-  if (param_2 != 0) {
+  if (param_3 != 0) {
     do {
-      param_2 = param_2 - 1;
-      this = (Vector<android::String16> *)android::String16::~String16((String16 *)param_1);
-      param_1 = (void *)((long)param_1 + 8);
-    } while (param_2 != 0);
+      param_3 = param_3 + -1;
+      android::String16::~String16(param_2);
+      param_2 = param_2 + 8;
+    } while (param_3 != 0);
   }
-  return this;
+  return;
 }
 
 
-// ==== 00106b24  do_copy  size=76
+// ==== 00106b24  android::Vector<android::String16>::do_copy  size=76
 
 /* android::Vector<android::String16>::do_copy(void*, void const*, unsigned long) const */
 
-Vector<android::String16> * __thiscall
+void __thiscall
 android::Vector<android::String16>::do_copy
-          (Vector<android::String16> *this,void *param_1,void *param_2,ulong param_3)
+          (undefined8 param_1_00,String16 *param_2,String16 *param_3,long param_4)
 
 {
-  if (param_3 != 0) {
+  if (param_4 != 0) {
     do {
-      param_3 = param_3 - 1;
-      this = (Vector<android::String16> *)
-             android::String16::String16((String16 *)param_1,(String16 *)param_2);
-      param_1 = (void *)((long)param_1 + 8);
-      param_2 = (void *)((long)param_2 + 8);
-    } while (param_3 != 0);
+      param_4 = param_4 + -1;
+      android::String16::String16(param_2,param_3);
+      param_2 = param_2 + 8;
+      param_3 = param_3 + 8;
+    } while (param_4 != 0);
   }
-  return this;
+  return;
 }
 
 
-// ==== 00106b70  do_splat  size=72
+// ==== 00106b70  android::Vector<android::String16>::do_splat  size=72
 
 /* android::Vector<android::String16>::do_splat(void*, void const*, unsigned long) const */
 
-Vector<android::String16> * __thiscall
+void __thiscall
 android::Vector<android::String16>::do_splat
-          (Vector<android::String16> *this,void *param_1,void *param_2,ulong param_3)
+          (undefined8 param_1_00,String16 *param_2,String16 *param_3,long param_4)
 
 {
-  if (param_3 != 0) {
+  if (param_4 != 0) {
     do {
-      param_3 = param_3 - 1;
-      this = (Vector<android::String16> *)
-             android::String16::String16((String16 *)param_1,(String16 *)param_2);
-      param_1 = (void *)((long)param_1 + 8);
-    } while (param_3 != 0);
+      param_4 = param_4 + -1;
+      android::String16::String16(param_2,param_3);
+      param_2 = param_2 + 8;
+    } while (param_4 != 0);
   }
-  return this;
+  return;
 }
 
 
-// ==== 00106bb8  do_move_forward  size=36
+// ==== 00106bb8  android::Vector<android::String16>::do_move_forward  size=36
 
 /* android::Vector<android::String16>::do_move_forward(void*, void const*, unsigned long) const */
 
 void __thiscall
 android::Vector<android::String16>::do_move_forward
-          (Vector<android::String16> *this,void *param_1,void *param_2,ulong param_3)
+          (undefined8 param_1_00,void *param_2,void *param_3,long param_4)
 
 {
-  memmove(param_1,param_2,param_3 << 3);
+  memmove(param_2,param_3,param_4 << 3);
   return;
 }
 
 
-// ==== 00106bdc  do_move_backward  size=36
+// ==== 00106bdc  android::Vector<android::String16>::do_move_backward  size=36
 
 /* android::Vector<android::String16>::do_move_backward(void*, void const*, unsigned long) const */
 
 void __thiscall
 android::Vector<android::String16>::do_move_backward
-          (Vector<android::String16> *this,void *param_1,void *param_2,ulong param_3)
+          (undefined8 param_1_00,void *param_2,void *param_3,long param_4)
 
 {
-  memmove(param_1,param_2,param_3 << 3);
+  memmove(param_2,param_3,param_4 << 3);
   return;
 }
 
@@ -2939,4 +2904,5 @@ void FUN_00106c00(void)
   (*(code *)PTR_001082d0)();
   return;
 }
+
 

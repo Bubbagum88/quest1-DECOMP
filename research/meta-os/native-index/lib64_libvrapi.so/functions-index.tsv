@@ -6,541 +6,541 @@ address	name	size	chunk	strings_referenced
 00108fc0	atexit	28	part001.c	
 00108fdc	pthread_atfork	12	part001.c	
 00108fe8	VRAPI_LOADER_API_LEVEL_V39	4	part001.c	
-00108fec	vrapi_Initialize	5236	part001.c	VrApiLoader | VrApi Loader Version: %s | com.oculus.systemdriver | com.oculus.systemdriver.DriverLoader | Missing Java Environment | vrapi_Initialize: Failed to load VrApi driver! %s | **** Missing reason for InitializationResult %i! | \n  {\n   "Command": "failMenu",\n   "OVRVersion": "%u.%u.%u.%u",\n   "extraData": {\n    "Reason": "%s",\n    "Tag": "VrAppLoader",\n    "Message": "%s",\n    "Req
+00108fec	vrapi_Initialize	5236	part001.c	"VrApiLoader" | "VrApi Loader Version: %s" | "com.oculus.systemdriver" | "com.oculus.systemdriver.DriverLoader" | "Missing Java Environment" | "vrapi_Initialize: Failed to load VrApi driver! %s" | "**** Missing reason for InitializationResult %i!" | "\n\t\t{\n\t\t\t\"Command\": \"failMenu\",\n\t\t\t\"OVRVersion\": \"%u.%u.%u.%u\",\n\t\t\t\"extraData\": {\n\t\t\t\t\"Re | "missingPackage" | "Oculus Update Required.\n\nTo learn how to update the Oculus app, visit:\n\nhttp://support.oculus.com" | "ro.ovr.settings_uri" | "com.oculus.systemactivities/com.oculus.systemactivities.PlatformActivity" | "intent_cmd" | "intent_pkg" | "DisplayErrorAndExit: Failed to launch SystemActivities" | "android/app/Activity" | "load64Ext" | "(Landroid/content/Context;Landroid/content/Context;IIIIIJ)J" | "(Landroid/content/Context;Landroid/content/Context;IIIII)J" | "vrapi_GetVersionString" | "vrapi_GetTimeInSeconds" | "vrapi_Initialize" | "vrapi_Shutdown" | "vrapi_GetSystemPropertyInt" | "vrapi_GetSystemPropertyFloat" | "vrapi_GetSystemPropertyFloatArray" | "vrapi_GetSystemPropertyInt64Array" | "vrapi_GetSystemPropertyString" | "vrapi_GetSystemStatusInt" | "vrapi_GetSystemStatusFloat" | "vrapi_EnterVrMode" | "vrapi_LeaveVrMode" | "vrapi_GetPredictedDisplayTime" | "vrapi_GetPredictedTracking" | "vrapi_GetPredictedTracking2" | "vrapi_GetPredictedTracking3" | "vrapi_RecenterPose" | "vrapi_GetTrackingTransform" | "vrapi_SetTrackingTransform" | "vrapi_GetTrackingSpace" | "vrapi_SetTrackingSpace" | "vrapi_LocateTrackingSpace" | "vrapi_GetBoundaryGeometry" | "vrapi_GetBoundaryOrientedBoundingBox" | "vrapi_TestPointIsInBoundary" | "vrapi_GetBoundaryTriggerState" | "vrapi_RequestBoundaryVisible" | "vrapi_GetBoundaryVisible" | "vrapi_ShowKeyboardOverlay" | "vrapi_CloseKeyboardOverlay" | "vrapi_AnchorKeyboardOverlay" | "vrapi_CreateTextureSwapChain" | "vrapi_CreateTextureSwapChain2" | "vrapi_CreateTextureSwapChain3" | "vrapi_CreateTextureSwapChain4" | "vrapi_CreateAndroidSurfaceSwapChain" | "vrapi_CreateAndroidSurfaceSwapChain2" | "vrapi_GetTextureSwapChainAndroidSurface" | "vrapi_SetAndroidSurfaceParameters" | "vrapi_SetTextureSwapChainSamplerState" | "vrapi_GetTextureSwapChainSamplerState" | "vrapi_CreateTextureSwapChainCrossProcess" | "vrapi_CreateAndroidSurfaceSwapChain3" | "vrapi_GetTextureSwapChainLength" | "vrapi_GetTextureSwapChainHandle" | "vrapi_GetTextureSwapChainBufferVulkan" | "vrapi_GetTextureSwapChainBufferFoveationVulkan" | "vrapi_SetTextureSwapChainHandle" | "vrapi_DestroyTextureSwapChain" | "vrapi_CreateSystemVulkan" | "vrapi_DestroySystemVulkan" | "vrapi_GetInstanceExtensionsVulkan" | "vrapi_GetDeviceExtensionsVulkan" | "vrapi_WaitFrame" | "vrapi_BeginFrame" | "vrapi_SubmitFrame" | "vrapi_SubmitFrame2" | "vrapi_SetClockLevels" | "vrapi_SetPerfThread" | "vrapi_SetExtraLatencyMode" | "vrapi_SetDisplayRefreshRate" | "vrapi_BeginCaptureSection" | "vrapi_EndCaptureSection" | "vrapi_CaptureScalar" | "ovr_GetLocalPreferenceValueForKey" | "ovr_SetLocalPreferenceValueForKey" | "vrapi_EnumerateInputDevices" | "vrapi_GetInputDeviceCapabilities" | "vrapi_SetHapticVibrationSimple" | "vrapi_SetHapticVibrationBuffer" | "vrapi_GetCurrentInputState" | "vrapi_GetCurrentInputState2" | "vrapi_GetInputTrackingState" | "vrapi_RecenterInputPose" | "vrapi_SetRemoteEmulation" | "vrapi_GetHandSkeleton" | "vrapi_GetHandMesh" | "vrapi_GetHandPose" | "vrapi_EnumerateSupportedTrackedObjectTypes_V1" | "vrapi_StartTrackingObjectType_V1" | "vrapi_StopTrackingObjectType_V1" | "vrapi_EnumerateSupportedTrackedObjectTypes" | "vrapi_StartTrackingObjectType" | "vrapi_StopTrackingObjectType" | "vrapi_BodyConfigBodyTracking" | "vrapi_BodyGetSkeleton" | "vrapi_BodyGetPose" | "vrapi_BodyGetState" | "vrapi_BodyOverridePoseInputs" | "vrapi_BodySetOffsetPoseInputs" | "vrapi_SetPropertyInt" | "vrapi_SetPropertyFloat" | "vrapi_GetPropertyInt" | "vrapi_ShowSystemUI" | "vrapi_ShowSystemUIWithExtra" | "vrapi_ReturnToHome" | "vrapi_ShowFatalError" | "vrapi_GetHmdColorDesc" | "vrapi_SetClientColorDesc" | "vrapi_UpdateHmdInfo" | "vrapi_PollEvent" | "vrapi_SetAADTLutData" | "vrapi_UpdateFoveation" | "vrapi_GetFrameMetric" | "vrapi_SendTrexTestCommand" | "Missing Entry Point" | "Java Exception" | "vrapi_Initialize: Required System Components are not installed.\n" | "Missing API Function" | "**** Missing string for InitializationResult %i!" | "Unknown Error" | "getPackageName" | "()Ljava/lang/String;" | "addFlags" | "(I)Landroid/content/Intent;" | "startActivity" | "(Landroid/content/Intent;)V" | "getApplicationContext" | "()Landroid/content/Context;" | "overridePendingTransition" | "(II)V" | "finishAndRemoveTask" | "getClassLoader" | "()Ljava/lang/ClassLoader;" | "The requested API version in ovrInitParms (%d.%d.%d.%d) is not compatible with this version of VrApi Loader (%d.%d.%d.%
 0010aa84	vrapi_SetTrackingTransform	56	part001.c	
 0010ab10	vrapi_RequestBoundaryVisible	16	part001.c	
 0010ab50	vrapi_CreateTextureSwapChain	16	part001.c	
 0010ab90	vrapi_CreateAndroidSurfaceSwapChain2	16	part001.c	
 0010abac	vrapi_SetAndroidSurfaceParameters	16	part001.c	
 0010ad60	vrapi_SetRemoteEmulation	16	part001.c	
-0010aed8	createPackageContext	208	part001.c	createPackageContext | (Ljava/lang/String;I)Landroid/content/Context;
-0010afc0	forName	252	part001.c	java/lang/Class | forName | (Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;
-0010b0f0	CallStaticLongMethod	116	part001.c	
-0010b164	~Object	64	part001.c	
-0010b1cc	~Object	64	part001.c	
-0010b234	~Object	64	part001.c	
-0010b29c	Object	136	part001.c	
-0010b388	~GlobalObjectRef	48	part001.c	
+0010aed8	android::content::Context::createPackageContext	208	part001.c	"createPackageContext" | "(Ljava/lang/String;I)Landroid/content/Context;"
+0010afc0	java::lang::Class::forName	252	part001.c	"java/lang/Class" | "forName" | "(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;"
+0010b0f0	_JNIEnv::CallStaticLongMethod	116	part001.c	
+0010b164	NativeJava::Object<java::lang::Class>::~Object	64	part001.c	
+0010b1cc	NativeJava::Object<android::content::Context>::~Object	64	part001.c	
+0010b234	NativeJava::Object<NativeJava::String>::~Object	64	part001.c	
+0010b29c	NativeJava::Object<android::content::Context>::Object	136	part001.c	
+0010b388	NativeJava::GlobalObjectRef<android::content::Context>::~GlobalObjectRef	48	part001.c	
 0010b3cc	__clang_call_terminate	12	part001.c	
-0010b3d8	Object	148	part001.c	
-0010b4d0	Object	148	part001.c	
-0010b5c8	~GlobalObjectRef	48	part001.c	
-0010b60c	~GlobalObjectRef	48	part001.c	
-0010b650	Intent	192	part001.c	<init>
-0010b78c	unflattenFromString	216	part001.c	android/content/ComponentName | unflattenFromString | (Ljava/lang/String;)Landroid/content/ComponentName;
-0010b898	setComponent	200	part001.c	setComponent | (Landroid/content/ComponentName;)Landroid/content/Intent;
-0010b978	putExtra	228	part001.c	putExtra | (Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-0010ba74	~Object	64	part001.c	
-0010badc	exit	160	part001.c	java/lang/System
-0010bbb0	~Object	64	part001.c	
-0010bc18	~Object	64	part001.c	
-0010bc80	Object	84	part001.c	android/content/Intent
-0010bd24	~GlobalObjectRef	48	part001.c	
-0010bd68	Object	148	part001.c	
-0010be60	~GlobalObjectRef	48	part001.c	
-0010bea4	Object	136	part001.c	
-0010bf90	~GlobalObjectRef	48	part001.c	
-0010bfd4	__invoke	12	part001.c	
-0010bfe0	__invoke	12	part001.c	
-0010bfec	__invoke	12	part001.c	
-0010bff8	__invoke	12	part001.c	
-0010c004	__invoke	12	part001.c	
-0010c010	__invoke	12	part001.c	
-0010c01c	__invoke	12	part001.c	
-0010c028	__invoke	12	part001.c	
-0010c034	__invoke	12	part001.c	
-0010c040	__invoke	12	part001.c	
-0010c04c	__invoke	12	part001.c	
-0010c058	__invoke	12	part001.c	
-0010c064	__invoke	12	part001.c	
-0010c070	__invoke	12	part001.c	
-0010c07c	__invoke	12	part001.c	
-0010c088	__invoke	12	part001.c	
-0010c094	__invoke	12	part001.c	
-0010c0a0	__invoke	12	part001.c	
-0010c0ac	__invoke	12	part001.c	
-0010c0b8	__invoke	12	part001.c	
-0010c0c4	__invoke	12	part001.c	
-0010c0d0	__invoke	12	part001.c	
-0010c0dc	__invoke	12	part001.c	
-0010c0e8	__invoke	12	part001.c	
-0010c0f4	__invoke	12	part001.c	
-0010c100	__invoke	12	part001.c	
-0010c10c	__invoke	12	part001.c	
-0010c118	__invoke	12	part001.c	
-0010c124	__invoke	12	part001.c	
-0010c130	__invoke	12	part001.c	
-0010c13c	__invoke	12	part001.c	
-0010c148	__invoke	12	part001.c	
-0010c154	__invoke	12	part001.c	
-0010c160	__invoke	12	part001.c	
-0010c16c	__invoke	12	part001.c	
-0010c178	__invoke	12	part001.c	
-0010c184	__invoke	12	part001.c	
-0010c190	__invoke	12	part001.c	
-0010c19c	__invoke	12	part001.c	
-0010c1a8	__invoke	12	part001.c	
-0010c1b4	__invoke	12	part001.c	
-0010c1c0	__invoke	12	part001.c	
-0010c1cc	__invoke	12	part001.c	
-0010c1d8	__invoke	12	part001.c	
-0010c1e4	__invoke	12	part001.c	
-0010c1f0	__invoke	12	part001.c	
-0010c1fc	__invoke	12	part001.c	
-0010c208	__invoke	12	part001.c	
-0010c214	__invoke	12	part001.c	
-0010c220	__invoke	12	part001.c	
-0010c22c	__invoke	12	part001.c	
-0010c238	__invoke	12	part001.c	
-0010c244	__invoke	12	part001.c	
-0010c250	__invoke	12	part001.c	
-0010c25c	__invoke	12	part001.c	
-0010c268	__invoke	12	part001.c	
-0010c274	__invoke	12	part001.c	
-0010c280	__invoke	12	part001.c	
-0010c28c	__invoke	12	part001.c	
-0010c298	__invoke	12	part001.c	
-0010c2a4	__invoke	12	part001.c	
-0010c2b0	__invoke	12	part001.c	
-0010c2bc	__invoke	12	part001.c	
-0010c2c8	__invoke	12	part001.c	
-0010c2d4	__invoke	12	part001.c	
-0010c2e0	__invoke	12	part001.c	
-0010c2ec	__invoke	12	part001.c	
-0010c2f8	__invoke	12	part001.c	
-0010c304	__invoke	12	part001.c	
-0010c310	__invoke	12	part001.c	
-0010c31c	__invoke	12	part001.c	
-0010c328	__invoke	12	part001.c	
-0010c334	__invoke	12	part001.c	
-0010c340	__invoke	12	part001.c	
-0010c34c	__invoke	12	part001.c	
-0010c358	__invoke	12	part001.c	
-0010c364	__invoke	12	part001.c	
-0010c370	__invoke	12	part001.c	
-0010c37c	__invoke	12	part001.c	
-0010c388	__invoke	12	part001.c	
-0010c394	__invoke	12	part001.c	
-0010c3a0	__invoke	12	part001.c	
-0010c3ac	__invoke	12	part001.c	
-0010c3b8	__invoke	12	part001.c	
-0010c3c4	__invoke	12	part001.c	
-0010c3d0	__invoke	12	part001.c	
-0010c3dc	__invoke	12	part001.c	
-0010c3e8	__invoke	12	part001.c	
-0010c3f4	__invoke	12	part001.c	
-0010c400	__invoke	12	part001.c	
-0010c40c	__invoke	12	part001.c	
-0010c418	__invoke	12	part001.c	
-0010c424	__invoke	12	part001.c	
-0010c430	__invoke	12	part001.c	
-0010c43c	__invoke	12	part001.c	
-0010c448	__invoke	12	part001.c	
-0010c454	__invoke	12	part001.c	
-0010c460	__invoke	12	part001.c	
-0010c46c	__invoke	12	part001.c	
-0010c478	__invoke	12	part001.c	
-0010c484	__invoke	12	part001.c	
-0010c490	__invoke	12	part001.c	
-0010c49c	__invoke	12	part001.c	
-0010c4a8	__invoke	12	part001.c	
-0010c4b4	__invoke	12	part001.c	
-0010c4c0	__invoke	12	part001.c	
-0010c4cc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetVersionString
-0010c4f8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTimeInSeconds
-0010c524	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_Initialize
-0010c550	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_Shutdown
-0010c57c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt
-0010c5a8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloat
-0010c5d4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyFloatArray
-0010c600	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyInt64Array
-0010c62c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemPropertyString
-0010c658	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusInt
-0010c684	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetSystemStatusFloat
-0010c6b0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnterVrMode
-0010c6dc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_LeaveVrMode
-0010c708	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedDisplayTime
-0010c734	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking
-0010c760	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking2
-0010c78c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPredictedTracking3
-0010c7b8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RecenterPose
-0010c7e4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTrackingTransform
-0010c810	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTrackingTransform
-0010c83c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTrackingSpace
-0010c868	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTrackingSpace
-0010c894	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_LocateTrackingSpace
-0010c8c0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryGeometry
-0010c8ec	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryOrientedBoundingBox
-0010c918	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_TestPointIsInBoundary
-0010c944	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryTriggerState
-0010c970	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RequestBoundaryVisible
-0010c99c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetBoundaryVisible
-0010c9c8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowKeyboardOverlay
-0010c9f4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CloseKeyboardOverlay
-0010ca20	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_AnchorKeyboardOverlay
-0010ca4c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain
-0010ca78	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain2
-0010caa4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain3
-0010cad0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChain4
-0010cafc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain
-0010cb28	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain2
-0010cb54	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainAndroidSurface
-0010cb80	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetAndroidSurfaceParameters
-0010cbac	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainSamplerState
-0010cbd8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainSamplerState
-0010cc04	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateTextureSwapChainCrossProcess
-0010cc30	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateAndroidSurfaceSwapChain3
-0010cc5c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainLength
-0010cc88	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainHandle
-0010ccb4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferVulkan
-0010cce0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetTextureSwapChainBufferFoveationVulkan
-0010cd0c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetTextureSwapChainHandle
-0010cd38	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_DestroyTextureSwapChain
-0010cd64	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CreateSystemVulkan
-0010cd90	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_DestroySystemVulkan
-0010cdbc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInstanceExtensionsVulkan
-0010cde8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetDeviceExtensionsVulkan
-0010ce14	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_WaitFrame
-0010ce40	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BeginFrame
-0010ce6c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame
-0010ce98	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SubmitFrame2
-0010cec4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetClockLevels
-0010cef0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPerfThread
-0010cf1c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetExtraLatencyMode
-0010cf48	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetDisplayRefreshRate
-0010cf74	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BeginCaptureSection
-0010cfa0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EndCaptureSection
-0010cfcc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_CaptureScalar
-0010cff8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | ovr_GetLocalPreferenceValueForKey
-0010d024	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | ovr_SetLocalPreferenceValueForKey
-0010d050	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateInputDevices
-0010d07c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInputDeviceCapabilities
-0010d0a8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationSimple
-0010d0d4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetHapticVibrationBuffer
-0010d100	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState
-0010d12c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetCurrentInputState2
-0010d158	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetInputTrackingState
-0010d184	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_RecenterInputPose
-0010d1b0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetRemoteEmulation
-0010d1dc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandSkeleton
-0010d208	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandMesh
-0010d234	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHandPose
-0010d260	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes_V1
-0010d28c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType_V1
-0010d2b8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType_V1
-0010d2e4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_EnumerateSupportedTrackedObjectTypes
-0010d310	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StartTrackingObjectType
-0010d33c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_StopTrackingObjectType
-0010d368	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyConfigBodyTracking
-0010d394	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetSkeleton
-0010d3c0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetPose
-0010d3ec	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyGetState
-0010d418	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodyOverridePoseInputs
-0010d444	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_BodySetOffsetPoseInputs
-0010d470	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPropertyInt
-0010d49c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetPropertyFloat
-0010d4c8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetPropertyInt
-0010d4f4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUI
-0010d520	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowSystemUIWithExtra
-0010d54c	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ReturnToHome
-0010d578	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_ShowFatalError
-0010d5a4	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetHmdColorDesc
-0010d5d0	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetClientColorDesc
-0010d5fc	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_UpdateHmdInfo
-0010d628	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_PollEvent
-0010d654	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SetAADTLutData
-0010d680	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_UpdateFoveation
-0010d6ac	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_GetFrameMetric
-0010d6d8	operator()	44	part001.c	VrApiLoader | %s was called before vrapi_Initialize()! | vrapi_SendTrexTestCommand
-0010d704	FatalError	128	part001.c	NativeJava
-0010d784	GetMethodID	92	part001.c	GetMethodID("%s", "%s") failed to locate Method!
-0010d7e0	GetStaticMethodID	92	part001.c	GetStaticMethodID("%s", "%s") failed to locate Method!
-0010d83c	GetObjectClass	28	part001.c	
-0010d858	NewGlobalRef	28	part001.c	
-0010d874	DeleteGlobalRef	28	part001.c	
-0010d890	DeleteLocalRef	28	part001.c	
-0010d8ac	NewObject	156	part001.c	
-0010d948	CallVoidMethod	156	part001.c	
-0010d9e4	CallObjectMethod	156	part001.c	
-0010da80	CallStaticVoidMethod	156	part001.c	
-0010db1c	CallStaticObjectMethod	156	part001.c	
-0010dbb8	ScopedEnv	68	part001.c	JavaBase::InitJni() called with null JNIEnv! | JavaBase::InitJni() called twice with a different JNIEnv!
-0010dbfc	~ScopedEnv	12	part001.c	
-0010dc08	ScopedFrame	20	part001.c	
-0010dc1c	~ScopedFrame	116	part001.c	ScopedFrame: Uncaught exception
-0010dc94	HandleExceptions	104	part001.c	
-0010dcfc	LocalClassRef	8	part001.c	
-0010dd04	LocalClassRef	80	part001.c	FindClass("%s") failed to locate Class!
-0010dd54	~LocalClassRef	44	part001.c	
-0010dd84	operator.cast.to._jclass*	8	part001.c	
-0010dd8c	operator.cast.to._jobject*	8	part001.c	
-0010dd94	CheckObjectClass	52	part001.c	
-0010ddc8	operator.cast.to._jobject*	8	part001.c	
-0010ddd0	ObjectRefBase	8	part001.c	
-0010ddd8	String	104	part001.c	
-0010de80	Object	168	part001.c	
-0010dfb4	~ObjectRefBase	36	part001.c	ObjectRef did clean itself up properly!
-0010dfdc	__getExceptionClass	8	part001.c	
-0010dfe4	__isOurExceptionClass	32	part001.c	
+0010b3d8	NativeJava::Object<android::content::Context>::Object	148	part001.c	
+0010b4d0	NativeJava::Object<java::lang::Class>::Object	148	part001.c	
+0010b5c8	NativeJava::GlobalObjectRef<java::lang::Class>::~GlobalObjectRef	48	part001.c	
+0010b60c	NativeJava::GlobalObjectRef<NativeJava::String>::~GlobalObjectRef	48	part001.c	
+0010b650	android::content::Intent::Intent	192	part001.c	"<init>"
+0010b78c	android::content::ComponentName::unflattenFromString	216	part001.c	"android/content/ComponentName" | "unflattenFromString" | "(Ljava/lang/String;)Landroid/content/ComponentName;"
+0010b898	android::content::Intent::setComponent	200	part001.c	"setComponent" | "(Landroid/content/ComponentName;)Landroid/content/Intent;"
+0010b978	android::content::Intent::putExtra	228	part001.c	"putExtra" | "(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;"
+0010ba74	NativeJava::Object<android::app::Activity>::~Object	64	part001.c	
+0010badc	java::lang::System::exit	160	part001.c	"java/lang/System"
+0010bbb0	NativeJava::Object<android::content::ComponentName>::~Object	64	part001.c	
+0010bc18	NativeJava::Object<android::content::Intent>::~Object	64	part001.c	
+0010bc80	NativeJava::Object<android::content::Intent>::Object	84	part001.c	"android/content/Intent"
+0010bd24	NativeJava::GlobalObjectRef<android::content::Intent>::~GlobalObjectRef	48	part001.c	
+0010bd68	NativeJava::Object<android::content::ComponentName>::Object	148	part001.c	
+0010be60	NativeJava::GlobalObjectRef<android::content::ComponentName>::~GlobalObjectRef	48	part001.c	
+0010bea4	NativeJava::Object<android::app::Activity>::Object	136	part001.c	
+0010bf90	NativeJava::GlobalObjectRef<android::app::Activity>::~GlobalObjectRef	48	part001.c	
+0010bfd4	$_0::vrapi_GetVersionString::{lambda()#1}::__invoke	12	part001.c	
+0010bfe0	$_0::vrapi_GetTimeInSeconds::{lambda()#1}::__invoke	12	part001.c	
+0010bfec	$_0::vrapi_Initialize::{lambda(ovrInitParms_const*)#1}::__invoke	12	part001.c	
+0010bff8	$_0::vrapi_Shutdown::{lambda()#1}::__invoke	12	part001.c	
+0010c004	$_0::vrapi_GetSystemPropertyInt::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::__invoke	12	part001.c	
+0010c010	$_0::vrapi_GetSystemPropertyFloat::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::__invoke	12	part001.c	
+0010c01c	$_0::vrapi_GetSystemPropertyFloatArray::{lambda(ovrJava_const*,ovrSystemProperty_,float*,int)#1}::__invoke	12	part001.c	
+0010c028	$_0::vrapi_GetSystemPropertyInt64Array::{lambda(ovrJava_const*,ovrSystemProperty_,long*,int)#1}::__invoke	12	part001.c	
+0010c034	$_0::vrapi_GetSystemPropertyString::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::__invoke	12	part001.c	
+0010c040	$_0::vrapi_GetSystemStatusInt::{lambda(ovrJava_const*,ovrSystemStatus_)#1}::__invoke	12	part001.c	
+0010c04c	$_0::vrapi_GetSystemStatusFloat::{lambda(ovrJava_const*,ovrSystemStatus_)#1}::__invoke	12	part001.c	
+0010c058	$_0::vrapi_EnterVrMode::{lambda(ovrModeParms_const*)#1}::__invoke	12	part001.c	
+0010c064	$_0::vrapi_LeaveVrMode::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c070	$_0::vrapi_GetPredictedDisplayTime::{lambda(ovrMobile*,long_long)#1}::__invoke	12	part001.c	
+0010c07c	$_0::vrapi_GetPredictedTracking::{lambda(ovrMobile*,double)#1}::__invoke	12	part001.c	
+0010c088	$_0::vrapi_GetPredictedTracking2::{lambda(ovrMobile*,double)#1}::__invoke	12	part001.c	
+0010c094	$_0::vrapi_GetPredictedTracking3::{lambda(ovrMobile*,double)#1}::__invoke	12	part001.c	
+0010c0a0	$_0::vrapi_RecenterPose::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c0ac	$_0::vrapi_GetTrackingTransform::{lambda(ovrMobile*,ovrTrackingTransform_)#1}::__invoke	12	part001.c	
+0010c0b8	$_0::vrapi_SetTrackingTransform::{lambda(ovrMobile*,ovrPosef_)#1}::__invoke	12	part001.c	
+0010c0c4	$_0::vrapi_GetTrackingSpace::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c0d0	$_0::vrapi_SetTrackingSpace::{lambda(ovrMobile*,ovrTrackingSpace_)#1}::__invoke	12	part001.c	
+0010c0dc	$_0::vrapi_LocateTrackingSpace::{lambda(ovrMobile*,ovrTrackingSpace_)#1}::__invoke	12	part001.c	
+0010c0e8	$_0::vrapi_GetBoundaryGeometry::{lambda(ovrMobile*,unsigned_int,unsigned_int*,ovrVector3f_*)#1}::__invoke	12	part001.c	
+0010c0f4	$_0::vrapi_GetBoundaryOrientedBoundingBox::{lambda(ovrMobile*,ovrPosef_*,ovrVector3f_*)#1}::__invoke	12	part001.c	
+0010c100	$_0::vrapi_TestPointIsInBoundary::{lambda(ovrMobile*,ovrVector3f_,bool*,ovrBoundaryTriggerResult_*)#1}::__invoke	12	part001.c	
+0010c10c	$_0::vrapi_GetBoundaryTriggerState::{lambda(ovrMobile*,ovrTrackedDeviceTypeId_,ovrBoundaryTriggerResult_*)#1}::__invoke	12	part001.c	
+0010c118	$_0::vrapi_RequestBoundaryVisible::{lambda(ovrMobile*,bool)#1}::__invoke	12	part001.c	
+0010c124	$_0::vrapi_GetBoundaryVisible::{lambda(ovrMobile*,bool*)#1}::__invoke	12	part001.c	
+0010c130	$_0::vrapi_ShowKeyboardOverlay::{lambda(ovrMobile*,ovrKeyboardLayoutType_,ovrKeyboardActionType_)#1}::__invoke	12	part001.c	
+0010c13c	$_0::vrapi_CloseKeyboardOverlay::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c148	$_0::vrapi_AnchorKeyboardOverlay::{lambda(ovrMobile*,ovrPosef_const*,ovrVector2f_const*)#1}::__invoke	12	part001.c	
+0010c154	$_0::vrapi_CreateTextureSwapChain::{lambda(ovrTextureType_,ovrTextureFormat_,int,int,int,bool)#1}::__invoke	12	part001.c	
+0010c160	$_0::vrapi_CreateTextureSwapChain2::{lambda(ovrTextureType_,ovrTextureFormat_,int,int,int,int)#1}::__invoke	12	part001.c	
+0010c16c	$_0::vrapi_CreateTextureSwapChain3::{lambda(ovrTextureType_,long,int,int,int,int)#1}::__invoke	12	part001.c	
+0010c178	$_0::vrapi_CreateTextureSwapChain4::{lambda(ovrSwapChainCreateInfo_const*)#1}::__invoke	12	part001.c	
+0010c184	$_0::vrapi_CreateAndroidSurfaceSwapChain::{lambda(int,int)#1}::__invoke	12	part001.c	
+0010c190	$_0::vrapi_CreateAndroidSurfaceSwapChain2::{lambda(int,int,bool)#1}::__invoke	12	part001.c	
+0010c19c	$_0::vrapi_GetTextureSwapChainAndroidSurface::{lambda(ovrTextureSwapChain*)#1}::__invoke	12	part001.c	
+0010c1a8	$_0::vrapi_SetAndroidSurfaceParameters::{lambda(ovrTextureSwapChain*,int,int,bool)#1}::__invoke	12	part001.c	
+0010c1b4	$_0::vrapi_SetTextureSwapChainSamplerState::{lambda(ovrTextureSwapChain*,ovrTextureSamplerState_const*)#1}::__invoke	12	part001.c	
+0010c1c0	$_0::vrapi_GetTextureSwapChainSamplerState::{lambda(ovrTextureSwapChain*,ovrTextureSamplerState_*)#1}::__invoke	12	part001.c	
+0010c1cc	$_0::vrapi_CreateTextureSwapChainCrossProcess::{lambda(ovrTextureType_,long,int,int,int,int,ovrTextureCrossProcessInfo_*)#1}::__invoke	12	part001.c	
+0010c1d8	$_0::vrapi_CreateAndroidSurfaceSwapChain3::{lambda(int,int,unsigned_long)#1}::__invoke	12	part001.c	
+0010c1e4	$_0::vrapi_GetTextureSwapChainLength::{lambda(ovrTextureSwapChain*)#1}::__invoke	12	part001.c	
+0010c1f0	$_0::vrapi_GetTextureSwapChainHandle::{lambda(ovrTextureSwapChain*,int)#1}::__invoke	12	part001.c	
+0010c1fc	$_0::vrapi_GetTextureSwapChainBufferVulkan::{lambda(ovrTextureSwapChain*,int)#1}::__invoke	12	part001.c	
+0010c208	$_0::vrapi_GetTextureSwapChainBufferFoveationVulkan::{lambda(ovrTextureSwapChain*,int,VkImage_T**,unsigned_int*,VkImage_T**)#1}::__invoke	12	part001.c	
+0010c214	$_0::vrapi_SetTextureSwapChainHandle::{lambda(ovrTextureSwapChain*,int,unsigned_int)#1}::__invoke	12	part001.c	
+0010c220	$_0::vrapi_DestroyTextureSwapChain::{lambda(ovrTextureSwapChain*)#1}::__invoke	12	part001.c	
+0010c22c	$_0::vrapi_CreateSystemVulkan::{lambda(ovrSystemCreateInfoVulkan_*)#1}::__invoke	12	part001.c	
+0010c238	$_0::vrapi_DestroySystemVulkan::{lambda()#1}::__invoke	12	part001.c	
+0010c244	$_0::vrapi_GetInstanceExtensionsVulkan::{lambda(char*,unsigned_int*)#1}::__invoke	12	part001.c	
+0010c250	$_0::vrapi_GetDeviceExtensionsVulkan::{lambda(char*,unsigned_int*)#1}::__invoke	12	part001.c	
+0010c25c	$_0::vrapi_WaitFrame::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c268	$_0::vrapi_BeginFrame::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c274	$_0::vrapi_SubmitFrame::{lambda(ovrMobile*,ovrFrameParms_const*)#1}::__invoke	12	part001.c	
+0010c280	$_0::vrapi_SubmitFrame2::{lambda(ovrMobile*,ovrSubmitFrameDescription2_const*)#1}::__invoke	12	part001.c	
+0010c28c	$_0::vrapi_SetClockLevels::{lambda(ovrMobile*,int,int)#1}::__invoke	12	part001.c	
+0010c298	$_0::vrapi_SetPerfThread::{lambda(ovrMobile*,ovrPerfThreadType_,unsigned_int)#1}::__invoke	12	part001.c	
+0010c2a4	$_0::vrapi_SetExtraLatencyMode::{lambda(ovrMobile*,ovrExtraLatencyMode_)#1}::__invoke	12	part001.c	
+0010c2b0	$_0::vrapi_SetDisplayRefreshRate::{lambda(ovrMobile*,float)#1}::__invoke	12	part001.c	
+0010c2bc	$_0::vrapi_BeginCaptureSection::{lambda(char_const*)#1}::__invoke	12	part001.c	
+0010c2c8	$_0::vrapi_EndCaptureSection::{lambda()#1}::__invoke	12	part001.c	
+0010c2d4	$_0::vrapi_CaptureScalar::{lambda(char_const*,char_const)#1}::__invoke	12	part001.c	
+0010c2e0	$_0::ovr_GetLocalPreferenceValueForKey::{lambda(char_const*,char_const)#1}::__invoke	12	part001.c	
+0010c2ec	$_0::ovr_SetLocalPreferenceValueForKey::{lambda(char_const*,char_const)#1}::__invoke	12	part001.c	
+0010c2f8	$_0::vrapi_EnumerateInputDevices::{lambda(ovrMobile*,unsigned_int,ovrInputCapabilityHeader_*)#1}::__invoke	12	part001.c	
+0010c304	$_0::vrapi_GetInputDeviceCapabilities::{lambda(ovrMobile*,ovrInputCapabilityHeader_*)#1}::__invoke	12	part001.c	
+0010c310	$_0::vrapi_SetHapticVibrationSimple::{lambda(ovrMobile*,unsigned_int,float)#1}::__invoke	12	part001.c	
+0010c31c	$_0::vrapi_SetHapticVibrationBuffer::{lambda(ovrMobile*,unsigned_int,ovrHapticBuffer_const*)#1}::__invoke	12	part001.c	
+0010c328	$_0::vrapi_GetCurrentInputState::{lambda(ovrMobile*,unsigned_int,ovrInputStateHeader_*)#1}::__invoke	12	part001.c	
+0010c334	$_0::vrapi_GetCurrentInputState2::{lambda(ovrMobile*,unsigned_int,ovrInputStateHeader2_*)#1}::__invoke	12	part001.c	
+0010c340	$_0::vrapi_GetInputTrackingState::{lambda(ovrMobile*,unsigned_int,double,ovrTracking_*)#1}::__invoke	12	part001.c	
+0010c34c	$_0::vrapi_RecenterInputPose::{lambda(ovrMobile*,unsigned_int)#1}::__invoke	12	part001.c	
+0010c358	$_0::vrapi_SetRemoteEmulation::{lambda(ovrMobile*,bool)#1}::__invoke	12	part001.c	
+0010c364	$_0::vrapi_GetHandSkeleton::{lambda(ovrMobile*,ovrHandedness_,ovrHandSkeletonHeader_*)#1}::__invoke	12	part001.c	
+0010c370	$_0::vrapi_GetHandMesh::{lambda(ovrMobile*,ovrHandedness_,ovrHandMeshHeader_*)#1}::__invoke	12	part001.c	
+0010c37c	$_0::vrapi_GetHandPose::{lambda(ovrMobile*,unsigned_int,double,ovrHandPoseHeader_*)#1}::__invoke	12	part001.c	
+0010c388	$_0::vrapi_EnumerateSupportedTrackedObjectTypes_V1::{lambda(ovrMobile*,unsigned_int,ovrTrackedObjectInfo_*)#1}::__invoke	12	part001.c	
+0010c394	$_0::vrapi_StartTrackingObjectType_V1::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c3a0	$_0::vrapi_StopTrackingObjectType_V1::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c3ac	$_0::vrapi_EnumerateSupportedTrackedObjectTypes::{lambda(ovrMobile*,unsigned_int,ovrTrackedObjectInfo_*)#1}::__invoke	12	part001.c	
+0010c3b8	$_0::vrapi_StartTrackingObjectType::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c3c4	$_0::vrapi_StopTrackingObjectType::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c3d0	$_0::vrapi_BodyConfigBodyTracking::{lambda(ovrMobile*,ovrBodyHeader_const*)#1}::__invoke	12	part001.c	
+0010c3dc	$_0::vrapi_BodyGetSkeleton::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::__invoke	12	part001.c	
+0010c3e8	$_0::vrapi_BodyGetPose::{lambda(ovrMobile*,double,ovrBodyHeader_*)#1}::__invoke	12	part001.c	
+0010c3f4	$_0::vrapi_BodyGetState::{lambda(ovrMobile*,double,ovrBodyHeader_*)#1}::__invoke	12	part001.c	
+0010c400	$_0::vrapi_BodyOverridePoseInputs::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::__invoke	12	part001.c	
+0010c40c	$_0::vrapi_BodySetOffsetPoseInputs::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::__invoke	12	part001.c	
+0010c418	$_0::vrapi_SetPropertyInt::{lambda(ovrJava_const*,ovrProperty_,int)#1}::__invoke	12	part001.c	
+0010c424	$_0::vrapi_SetPropertyFloat::{lambda(ovrJava_const*,ovrProperty_,float)#1}::__invoke	12	part001.c	
+0010c430	$_0::vrapi_GetPropertyInt::{lambda(ovrJava_const*,ovrProperty_,int*)#1}::__invoke	12	part001.c	
+0010c43c	$_0::vrapi_ShowSystemUI::{lambda(ovrJava_const*,ovrSystemUIType_)#1}::__invoke	12	part001.c	
+0010c448	$_0::vrapi_ShowSystemUIWithExtra::{lambda(ovrJava_const*,ovrSystemUIType_,char_const*)#1}::__invoke	12	part001.c	
+0010c454	$_0::vrapi_ReturnToHome::{lambda(ovrJava_const*)#1}::__invoke	12	part001.c	
+0010c460	$_0::vrapi_ShowFatalError::{lambda(ovrJava_const*,char_const*,char_const,char_const,unsigned_int)#1}::__invoke	12	part001.c	
+0010c46c	$_0::vrapi_GetHmdColorDesc::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c478	$_0::vrapi_SetClientColorDesc::{lambda(ovrMobile*,ovrHmdColorDesc_const*)#1}::__invoke	12	part001.c	
+0010c484	$_0::vrapi_UpdateHmdInfo::{lambda(ovrMobile*)#1}::__invoke	12	part001.c	
+0010c490	$_0::vrapi_PollEvent::{lambda(ovrEventHeader_*)#1}::__invoke	12	part001.c	
+0010c49c	$_0::vrapi_SetAADTLutData::{lambda(ovrMobile*,void_const*,int,void_const,int)#1}::__invoke	12	part001.c	
+0010c4a8	$_0::vrapi_UpdateFoveation::{lambda(ovrMobile*,unsigned_long)#1}::__invoke	12	part001.c	
+0010c4b4	$_0::vrapi_GetFrameMetric::{lambda(ovrMobile*,unsigned_long,ovrFrameMetric_,ovrScalar_*)#1}::__invoke	12	part001.c	
+0010c4c0	$_0::vrapi_SendTrexTestCommand::{lambda(char_const*,char_const)#1}::__invoke	12	part001.c	
+0010c4cc	$_0::vrapi_GetVersionString::{lambda()#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetVersionString"
+0010c4f8	$_0::vrapi_GetTimeInSeconds::{lambda()#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTimeInSeconds"
+0010c524	$_0::vrapi_Initialize::{lambda(ovrInitParms_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_Initialize"
+0010c550	$_0::vrapi_Shutdown::{lambda()#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_Shutdown"
+0010c57c	$_0::vrapi_GetSystemPropertyInt::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemPropertyInt"
+0010c5a8	$_0::vrapi_GetSystemPropertyFloat::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemPropertyFloat"
+0010c5d4	$_0::vrapi_GetSystemPropertyFloatArray::{lambda(ovrJava_const*,ovrSystemProperty_,float*,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemPropertyFloatArray"
+0010c600	$_0::vrapi_GetSystemPropertyInt64Array::{lambda(ovrJava_const*,ovrSystemProperty_,long*,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemPropertyInt64Array"
+0010c62c	$_0::vrapi_GetSystemPropertyString::{lambda(ovrJava_const*,ovrSystemProperty_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemPropertyString"
+0010c658	$_0::vrapi_GetSystemStatusInt::{lambda(ovrJava_const*,ovrSystemStatus_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemStatusInt"
+0010c684	$_0::vrapi_GetSystemStatusFloat::{lambda(ovrJava_const*,ovrSystemStatus_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetSystemStatusFloat"
+0010c6b0	$_0::vrapi_EnterVrMode::{lambda(ovrModeParms_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_EnterVrMode"
+0010c6dc	$_0::vrapi_LeaveVrMode::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_LeaveVrMode"
+0010c708	$_0::vrapi_GetPredictedDisplayTime::{lambda(ovrMobile*,long_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetPredictedDisplayTime"
+0010c734	$_0::vrapi_GetPredictedTracking::{lambda(ovrMobile*,double)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetPredictedTracking"
+0010c760	$_0::vrapi_GetPredictedTracking2::{lambda(ovrMobile*,double)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetPredictedTracking2"
+0010c78c	$_0::vrapi_GetPredictedTracking3::{lambda(ovrMobile*,double)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetPredictedTracking3"
+0010c7b8	$_0::vrapi_RecenterPose::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_RecenterPose"
+0010c7e4	$_0::vrapi_GetTrackingTransform::{lambda(ovrMobile*,ovrTrackingTransform_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTrackingTransform"
+0010c810	$_0::vrapi_SetTrackingTransform::{lambda(ovrMobile*,ovrPosef_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetTrackingTransform"
+0010c83c	$_0::vrapi_GetTrackingSpace::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTrackingSpace"
+0010c868	$_0::vrapi_SetTrackingSpace::{lambda(ovrMobile*,ovrTrackingSpace_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetTrackingSpace"
+0010c894	$_0::vrapi_LocateTrackingSpace::{lambda(ovrMobile*,ovrTrackingSpace_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_LocateTrackingSpace"
+0010c8c0	$_0::vrapi_GetBoundaryGeometry::{lambda(ovrMobile*,unsigned_int,unsigned_int*,ovrVector3f_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetBoundaryGeometry"
+0010c8ec	$_0::vrapi_GetBoundaryOrientedBoundingBox::{lambda(ovrMobile*,ovrPosef_*,ovrVector3f_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetBoundaryOrientedBoundingBox"
+0010c918	$_0::vrapi_TestPointIsInBoundary::{lambda(ovrMobile*,ovrVector3f_,bool*,ovrBoundaryTriggerResult_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_TestPointIsInBoundary"
+0010c944	$_0::vrapi_GetBoundaryTriggerState::{lambda(ovrMobile*,ovrTrackedDeviceTypeId_,ovrBoundaryTriggerResult_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetBoundaryTriggerState"
+0010c970	$_0::vrapi_RequestBoundaryVisible::{lambda(ovrMobile*,bool)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_RequestBoundaryVisible"
+0010c99c	$_0::vrapi_GetBoundaryVisible::{lambda(ovrMobile*,bool*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetBoundaryVisible"
+0010c9c8	$_0::vrapi_ShowKeyboardOverlay::{lambda(ovrMobile*,ovrKeyboardLayoutType_,ovrKeyboardActionType_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_ShowKeyboardOverlay"
+0010c9f4	$_0::vrapi_CloseKeyboardOverlay::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CloseKeyboardOverlay"
+0010ca20	$_0::vrapi_AnchorKeyboardOverlay::{lambda(ovrMobile*,ovrPosef_const*,ovrVector2f_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_AnchorKeyboardOverlay"
+0010ca4c	$_0::vrapi_CreateTextureSwapChain::{lambda(ovrTextureType_,ovrTextureFormat_,int,int,int,bool)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateTextureSwapChain"
+0010ca78	$_0::vrapi_CreateTextureSwapChain2::{lambda(ovrTextureType_,ovrTextureFormat_,int,int,int,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateTextureSwapChain2"
+0010caa4	$_0::vrapi_CreateTextureSwapChain3::{lambda(ovrTextureType_,long,int,int,int,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateTextureSwapChain3"
+0010cad0	$_0::vrapi_CreateTextureSwapChain4::{lambda(ovrSwapChainCreateInfo_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateTextureSwapChain4"
+0010cafc	$_0::vrapi_CreateAndroidSurfaceSwapChain::{lambda(int,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateAndroidSurfaceSwapChain"
+0010cb28	$_0::vrapi_CreateAndroidSurfaceSwapChain2::{lambda(int,int,bool)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateAndroidSurfaceSwapChain2"
+0010cb54	$_0::vrapi_GetTextureSwapChainAndroidSurface::{lambda(ovrTextureSwapChain*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainAndroidSurface"
+0010cb80	$_0::vrapi_SetAndroidSurfaceParameters::{lambda(ovrTextureSwapChain*,int,int,bool)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetAndroidSurfaceParameters"
+0010cbac	$_0::vrapi_SetTextureSwapChainSamplerState::{lambda(ovrTextureSwapChain*,ovrTextureSamplerState_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetTextureSwapChainSamplerState"
+0010cbd8	$_0::vrapi_GetTextureSwapChainSamplerState::{lambda(ovrTextureSwapChain*,ovrTextureSamplerState_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainSamplerState"
+0010cc04	$_0::vrapi_CreateTextureSwapChainCrossProcess::{lambda(ovrTextureType_,long,int,int,int,int,ovrTextureCrossProcessInfo_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateTextureSwapChainCrossProcess"
+0010cc30	$_0::vrapi_CreateAndroidSurfaceSwapChain3::{lambda(int,int,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateAndroidSurfaceSwapChain3"
+0010cc5c	$_0::vrapi_GetTextureSwapChainLength::{lambda(ovrTextureSwapChain*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainLength"
+0010cc88	$_0::vrapi_GetTextureSwapChainHandle::{lambda(ovrTextureSwapChain*,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainHandle"
+0010ccb4	$_0::vrapi_GetTextureSwapChainBufferVulkan::{lambda(ovrTextureSwapChain*,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainBufferVulkan"
+0010cce0	$_0::vrapi_GetTextureSwapChainBufferFoveationVulkan::{lambda(ovrTextureSwapChain*,int,VkImage_T**,unsigned_int*,VkImage_T**)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetTextureSwapChainBufferFoveationVulkan"
+0010cd0c	$_0::vrapi_SetTextureSwapChainHandle::{lambda(ovrTextureSwapChain*,int,unsigned_int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetTextureSwapChainHandle"
+0010cd38	$_0::vrapi_DestroyTextureSwapChain::{lambda(ovrTextureSwapChain*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_DestroyTextureSwapChain"
+0010cd64	$_0::vrapi_CreateSystemVulkan::{lambda(ovrSystemCreateInfoVulkan_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CreateSystemVulkan"
+0010cd90	$_0::vrapi_DestroySystemVulkan::{lambda()#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_DestroySystemVulkan"
+0010cdbc	$_0::vrapi_GetInstanceExtensionsVulkan::{lambda(char*,unsigned_int*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetInstanceExtensionsVulkan"
+0010cde8	$_0::vrapi_GetDeviceExtensionsVulkan::{lambda(char*,unsigned_int*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetDeviceExtensionsVulkan"
+0010ce14	$_0::vrapi_WaitFrame::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_WaitFrame"
+0010ce40	$_0::vrapi_BeginFrame::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BeginFrame"
+0010ce6c	$_0::vrapi_SubmitFrame::{lambda(ovrMobile*,ovrFrameParms_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SubmitFrame"
+0010ce98	$_0::vrapi_SubmitFrame2::{lambda(ovrMobile*,ovrSubmitFrameDescription2_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SubmitFrame2"
+0010cec4	$_0::vrapi_SetClockLevels::{lambda(ovrMobile*,int,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetClockLevels"
+0010cef0	$_0::vrapi_SetPerfThread::{lambda(ovrMobile*,ovrPerfThreadType_,unsigned_int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetPerfThread"
+0010cf1c	$_0::vrapi_SetExtraLatencyMode::{lambda(ovrMobile*,ovrExtraLatencyMode_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetExtraLatencyMode"
+0010cf48	$_0::vrapi_SetDisplayRefreshRate::{lambda(ovrMobile*,float)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetDisplayRefreshRate"
+0010cf74	$_0::vrapi_BeginCaptureSection::{lambda(char_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BeginCaptureSection"
+0010cfa0	$_0::vrapi_EndCaptureSection::{lambda()#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_EndCaptureSection"
+0010cfcc	$_0::vrapi_CaptureScalar::{lambda(char_const*,char_const)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_CaptureScalar"
+0010cff8	$_0::ovr_GetLocalPreferenceValueForKey::{lambda(char_const*,char_const)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "ovr_GetLocalPreferenceValueForKey"
+0010d024	$_0::ovr_SetLocalPreferenceValueForKey::{lambda(char_const*,char_const)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "ovr_SetLocalPreferenceValueForKey"
+0010d050	$_0::vrapi_EnumerateInputDevices::{lambda(ovrMobile*,unsigned_int,ovrInputCapabilityHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_EnumerateInputDevices"
+0010d07c	$_0::vrapi_GetInputDeviceCapabilities::{lambda(ovrMobile*,ovrInputCapabilityHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetInputDeviceCapabilities"
+0010d0a8	$_0::vrapi_SetHapticVibrationSimple::{lambda(ovrMobile*,unsigned_int,float)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetHapticVibrationSimple"
+0010d0d4	$_0::vrapi_SetHapticVibrationBuffer::{lambda(ovrMobile*,unsigned_int,ovrHapticBuffer_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetHapticVibrationBuffer"
+0010d100	$_0::vrapi_GetCurrentInputState::{lambda(ovrMobile*,unsigned_int,ovrInputStateHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetCurrentInputState"
+0010d12c	$_0::vrapi_GetCurrentInputState2::{lambda(ovrMobile*,unsigned_int,ovrInputStateHeader2_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetCurrentInputState2"
+0010d158	$_0::vrapi_GetInputTrackingState::{lambda(ovrMobile*,unsigned_int,double,ovrTracking_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetInputTrackingState"
+0010d184	$_0::vrapi_RecenterInputPose::{lambda(ovrMobile*,unsigned_int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_RecenterInputPose"
+0010d1b0	$_0::vrapi_SetRemoteEmulation::{lambda(ovrMobile*,bool)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetRemoteEmulation"
+0010d1dc	$_0::vrapi_GetHandSkeleton::{lambda(ovrMobile*,ovrHandedness_,ovrHandSkeletonHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetHandSkeleton"
+0010d208	$_0::vrapi_GetHandMesh::{lambda(ovrMobile*,ovrHandedness_,ovrHandMeshHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetHandMesh"
+0010d234	$_0::vrapi_GetHandPose::{lambda(ovrMobile*,unsigned_int,double,ovrHandPoseHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetHandPose"
+0010d260	$_0::vrapi_EnumerateSupportedTrackedObjectTypes_V1::{lambda(ovrMobile*,unsigned_int,ovrTrackedObjectInfo_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_EnumerateSupportedTrackedObjectTypes_V1"
+0010d28c	$_0::vrapi_StartTrackingObjectType_V1::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_StartTrackingObjectType_V1"
+0010d2b8	$_0::vrapi_StopTrackingObjectType_V1::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_StopTrackingObjectType_V1"
+0010d2e4	$_0::vrapi_EnumerateSupportedTrackedObjectTypes::{lambda(ovrMobile*,unsigned_int,ovrTrackedObjectInfo_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_EnumerateSupportedTrackedObjectTypes"
+0010d310	$_0::vrapi_StartTrackingObjectType::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_StartTrackingObjectType"
+0010d33c	$_0::vrapi_StopTrackingObjectType::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_StopTrackingObjectType"
+0010d368	$_0::vrapi_BodyConfigBodyTracking::{lambda(ovrMobile*,ovrBodyHeader_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodyConfigBodyTracking"
+0010d394	$_0::vrapi_BodyGetSkeleton::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodyGetSkeleton"
+0010d3c0	$_0::vrapi_BodyGetPose::{lambda(ovrMobile*,double,ovrBodyHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodyGetPose"
+0010d3ec	$_0::vrapi_BodyGetState::{lambda(ovrMobile*,double,ovrBodyHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodyGetState"
+0010d418	$_0::vrapi_BodyOverridePoseInputs::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodyOverridePoseInputs"
+0010d444	$_0::vrapi_BodySetOffsetPoseInputs::{lambda(ovrMobile*,ovrBodyHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_BodySetOffsetPoseInputs"
+0010d470	$_0::vrapi_SetPropertyInt::{lambda(ovrJava_const*,ovrProperty_,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetPropertyInt"
+0010d49c	$_0::vrapi_SetPropertyFloat::{lambda(ovrJava_const*,ovrProperty_,float)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetPropertyFloat"
+0010d4c8	$_0::vrapi_GetPropertyInt::{lambda(ovrJava_const*,ovrProperty_,int*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetPropertyInt"
+0010d4f4	$_0::vrapi_ShowSystemUI::{lambda(ovrJava_const*,ovrSystemUIType_)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_ShowSystemUI"
+0010d520	$_0::vrapi_ShowSystemUIWithExtra::{lambda(ovrJava_const*,ovrSystemUIType_,char_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_ShowSystemUIWithExtra"
+0010d54c	$_0::vrapi_ReturnToHome::{lambda(ovrJava_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_ReturnToHome"
+0010d578	$_0::vrapi_ShowFatalError::{lambda(ovrJava_const*,char_const*,char_const,char_const,unsigned_int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_ShowFatalError"
+0010d5a4	$_0::vrapi_GetHmdColorDesc::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetHmdColorDesc"
+0010d5d0	$_0::vrapi_SetClientColorDesc::{lambda(ovrMobile*,ovrHmdColorDesc_const*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetClientColorDesc"
+0010d5fc	$_0::vrapi_UpdateHmdInfo::{lambda(ovrMobile*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_UpdateHmdInfo"
+0010d628	$_0::vrapi_PollEvent::{lambda(ovrEventHeader_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_PollEvent"
+0010d654	$_0::vrapi_SetAADTLutData::{lambda(ovrMobile*,void_const*,int,void_const,int)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SetAADTLutData"
+0010d680	$_0::vrapi_UpdateFoveation::{lambda(ovrMobile*,unsigned_long)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_UpdateFoveation"
+0010d6ac	$_0::vrapi_GetFrameMetric::{lambda(ovrMobile*,unsigned_long,ovrFrameMetric_,ovrScalar_*)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_GetFrameMetric"
+0010d6d8	$_0::vrapi_SendTrexTestCommand::{lambda(char_const*,char_const)#1}::operator()	44	part001.c	"VrApiLoader" | "%s was called before vrapi_Initialize()!" | "vrapi_SendTrexTestCommand"
+0010d704	NativeJava::FatalError	128	part001.c	"NativeJava"
+0010d784	NativeJava::JavaBase::GetMethodID	92	part001.c	"GetMethodID(\"%s\", \"%s\") failed to locate Method!"
+0010d7e0	NativeJava::JavaBase::GetStaticMethodID	92	part001.c	"GetStaticMethodID(\"%s\", \"%s\") failed to locate Method!"
+0010d83c	NativeJava::JavaBase::GetObjectClass	28	part001.c	
+0010d858	NativeJava::JavaBase::NewGlobalRef	28	part001.c	
+0010d874	NativeJava::JavaBase::DeleteGlobalRef	28	part001.c	
+0010d890	NativeJava::JavaBase::DeleteLocalRef	28	part001.c	
+0010d8ac	NativeJava::JavaBase::NewObject	156	part001.c	
+0010d948	NativeJava::JavaBase::CallVoidMethod	156	part001.c	
+0010d9e4	NativeJava::JavaBase::CallObjectMethod	156	part001.c	
+0010da80	NativeJava::JavaBase::CallStaticVoidMethod	156	part001.c	
+0010db1c	NativeJava::JavaBase::CallStaticObjectMethod	156	part001.c	
+0010dbb8	NativeJava::ScopedEnv::ScopedEnv	68	part001.c	"JavaBase::InitJni() called with null JNIEnv!" | "JavaBase::InitJni() called twice with a different JNIEnv!"
+0010dbfc	NativeJava::ScopedEnv::~ScopedEnv	12	part001.c	
+0010dc08	NativeJava::ScopedFrame::ScopedFrame	20	part001.c	
+0010dc1c	NativeJava::ScopedFrame::~ScopedFrame	116	part001.c	"ScopedFrame: Uncaught exception"
+0010dc94	NativeJava::ScopedFrame::HandleExceptions	104	part001.c	
+0010dcfc	NativeJava::LocalClassRef::LocalClassRef	8	part001.c	
+0010dd04	NativeJava::LocalClassRef::LocalClassRef	80	part001.c	"FindClass(\"%s\") failed to locate Class!"
+0010dd54	NativeJava::LocalClassRef::~LocalClassRef	44	part001.c	
+0010dd84	NativeJava::LocalClassRef::operator.cast.to._jclass*	8	part001.c	
+0010dd8c	NativeJava::LocalClassRef::operator.cast.to._jobject*	8	part001.c	
+0010dd94	NativeJava::LocalClassRef::CheckObjectClass	52	part001.c	
+0010ddc8	NativeJava::ObjectRefBase::operator.cast.to._jobject*	8	part001.c	
+0010ddd0	NativeJava::ObjectRefBase::ObjectRefBase	8	part001.c	
+0010ddd8	NativeJava::String::String	104	part001.c	
+0010de80	NativeJava::Object<NativeJava::String>::Object	168	part001.c	
+0010dfb4	NativeJava::ObjectRefBase::~ObjectRefBase	36	part001.c	"ObjectRef did clean itself up properly!"
+0010dfdc	__cxxabiv1::__getExceptionClass	8	part001.c	
+0010dfe4	__cxxabiv1::__isOurExceptionClass	32	part001.c	
 0010e004	__cxa_allocate_exception	72	part001.c	
 0010e050	__cxa_throw	124	part001.c	
-0010e0cc	exception_cleanup_func	92	part001.c	
-0010e12c	failed_throw	32	part001.c	
+0010e0cc	__cxxabiv1::exception_cleanup_func	92	part001.c	
+0010e12c	__cxxabiv1::failed_throw	32	part001.c	
 0010e14c	__cxa_begin_catch	144	part001.c	
 0010e1e0	__cxa_end_catch	212	part001.c	
 0010e2bc	__cxa_rethrow	224	part001.c	
-0010e3a0	__cxa_get_globals	144	part001.c	execute once failure in __cxa_get_globals_fast() | cannot allocate __cxa_eh_globals | std::__libcpp_tls_set failure in __cxa_get_globals()
-0010e430	__cxa_get_globals_fast	60	part001.c	execute once failure in __cxa_get_globals_fast()
-0010e46c	construct_	52	part001.c	cannot create thread specific key for __cxa_get_globals()
-0010e4a0	destruct_	52	part001.c	cannot zero out thread value for __cxa_get_globals()
-0010e4d4	__cxa_guard_acquire	188	part001.c	__cxa_guard_acquire condition variable wait failed | __cxa_guard_acquire failed to acquire mutex | __cxa_guard_acquire failed to release mutex
-0010e590	__cxa_guard_release	120	part001.c	__cxa_guard_release failed to acquire mutex | __cxa_guard_release failed to release mutex | __cxa_guard_release failed to broadcast condition variable
-0010e608	__cxa_guard_abort	116	part001.c	__cxa_guard_abort failed to acquire mutex | __cxa_guard_abort failed to release mutex | __cxa_guard_abort failed to broadcast condition variable
-0010e67c	get_unexpected	16	part001.c	
-0010e68c	terminate	60	part001.c	
-0010e6cc	__unexpected	24	part001.c	unexpected_handler unexpectedly returned
-0010e6e4	get_terminate	16	part001.c	
-0010e6f4	__terminate	28	part001.c	terminate_handler unexpectedly returned
+0010e3a0	__cxa_get_globals	144	part001.c	"execute once failure in __cxa_get_globals_fast()" | "cannot allocate __cxa_eh_globals" | "std::__libcpp_tls_set failure in __cxa_get_globals()"
+0010e430	__cxa_get_globals_fast	60	part001.c	"execute once failure in __cxa_get_globals_fast()"
+0010e46c	__cxxabiv1::(anonymous_namespace)::construct_	52	part001.c	"cannot create thread specific key for __cxa_get_globals()"
+0010e4a0	__cxxabiv1::(anonymous_namespace)::destruct_	52	part001.c	"cannot zero out thread value for __cxa_get_globals()"
+0010e4d4	__cxa_guard_acquire	188	part001.c	"__cxa_guard_acquire condition variable wait failed" | "__cxa_guard_acquire failed to acquire mutex" | "__cxa_guard_acquire failed to release mutex"
+0010e590	__cxa_guard_release	120	part001.c	"__cxa_guard_release failed to acquire mutex" | "__cxa_guard_release failed to release mutex" | "__cxa_guard_release failed to broadcast condition variable"
+0010e608	__cxa_guard_abort	116	part001.c	"__cxa_guard_abort failed to acquire mutex" | "__cxa_guard_abort failed to release mutex" | "__cxa_guard_abort failed to broadcast condition variable"
+0010e67c	std::get_unexpected	16	part001.c	
+0010e68c	std::terminate	60	part001.c	
+0010e6cc	std::__unexpected	24	part001.c	"unexpected_handler unexpectedly returned"
+0010e6e4	std::get_terminate	16	part001.c	
+0010e6f4	std::__terminate	28	part001.c	"terminate_handler unexpectedly returned"
 0010e734	__gxx_personality_v0	456	part001.c	
-0010e8fc	scan_eh_tab	1544	part001.c	
-0010ef04	call_terminate	44	part001.c	
-0010ef30	__cxa_call_unexpected	856	part001.c	
-0010f2a4	readEncodedPointer	340	part001.c	
-0010f3f8	__aligned_malloc_with_fallback	108	part001.c	
-0010f464	fallback_malloc	244	part001.c	
-0010f55c	__calloc_with_fallback	92	part001.c	
-0010f5b8	__aligned_free_with_fallback	40	part001.c	
-0010f5e0	fallback_free	248	part001.c	
-0010f6dc	__free_with_fallback	40	part001.c	
-0010f704	~exception	4	part001.c	
-0010f708	~bad_exception	4	part001.c	
-0010f70c	what	12	part001.c	std::bad_exception
+0010e8fc	__cxxabiv1::scan_eh_tab	1544	part001.c	
+0010ef04	__cxxabiv1::call_terminate	44	part001.c	
+0010ef30	std::bad_exception::~bad_exception	856	part001.c	
+0010f2a4	__cxxabiv1::readEncodedPointer	340	part001.c	
+0010f3f8	__cxxabiv1::__aligned_malloc_with_fallback	108	part001.c	
+0010f464	(anonymous_namespace)::fallback_malloc	244	part001.c	
+0010f55c	__cxxabiv1::__calloc_with_fallback	92	part001.c	
+0010f5b8	__cxxabiv1::__aligned_free_with_fallback	40	part001.c	
+0010f5e0	(anonymous_namespace)::fallback_free	248	part001.c	
+0010f6dc	__cxxabiv1::__free_with_fallback	40	part001.c	
+0010f704	std::exception::~exception	4	part001.c	
+0010f708	std::bad_exception::~bad_exception	4	part001.c	
+0010f70c	std::bad_exception::what	12	part001.c	"std::bad_exception"
 0010f718	operator.delete	12	part001.c	
-0010f724	abort_message	240	part001.c	libc++abi
-0010f814	demangling_terminate_handler	288	part001.c	terminating | uncaught | terminating with %s foreign exception | terminating with %s exception of type %s: %s | terminating with %s exception of type %s
-0010f934	demangling_unexpected_handler	28	part001.c	unexpected
-0010f950	__cxa_demangle	1548	part001.c	
-0010ffe4	parseEncoding	3596	part001.c	thread-local initialization routine for 
-00110df0	parseType	6580	part001.c	
-001127a4	parseName	3448	part001.c	
-0011351c	parseTemplateArg	616	part001.c	
-00113784	parseCallOffset	696	part001.c	
-00113a3c	hasRHSComponentSlow	8	part001.c	
-00113a44	hasArraySlow	8	part001.c	
-00113a4c	hasFunctionSlow	8	part001.c	
-00113a54	getSyntaxNode	4	part001.c	
-00113a58	printLeft	212	part001.c	
-00113b2c	printRight	4	part001.c	
-00113b30	getBaseName	12	part001.c	
-00113b3c	~SpecialName	4	part001.c	
-00113b40	printLeft	352	part001.c	construction vtable for 
-00113ca0	~CtorVtableSpecialName	4	part001.c	
-00113ca4	parseSubstitution	1108	part001.c	
-001140f8	parseTemplateArgs	1456	part001.c	
-001146c8	parseTemplateParam	680	part001.c	
-00114970	parseDecltype	316	part001.c	
-00114aac	parseCtorDtorName	684	part001.c	
-00114d58	parseAbiTags	384	part001.c	
-00114ed8	parseUnqualifiedName	1448	part001.c	
-00115488	printLeft	140	part001.c	
-00115514	getBaseName	12	part001.c	
-00115520	~NameType	4	part001.c	
-00115524	printLeft	244	part001.c	
-00115618	getBaseName	16	part001.c	
-00115628	~NestedName	4	part001.c	
-0011562c	hasRHSComponentSlow	104	part001.c	
-0011569c	hasArraySlow	104	part001.c	
-0011570c	hasFunctionSlow	104	part001.c	
-0011577c	getSyntaxNode	72	part001.c	
-001157cc	printLeft	64	part001.c	
-00115814	printRight	64	part001.c	
-0011585c	~ForwardTemplateReference	4	part001.c	
-00115860	parseExpr	8780	part001.c	
-00117ab4	parseExprPrimary	1864	part001.c	__int128 | signed char | unsigned __int128 | short | unsigned char | unsigned short
-001181fc	parseFunctionParam	800	part001.c	
-0011851c	parseFoldExpr	1528	part001.c	
-00118b14	parseBinaryExpr	188	part001.c	
-00118bd0	parseUnresolvedName	1748	part001.c	
-001192a4	parseBracedExpr	592	part001.c	
-001194f4	parseIntegerLiteral	348	part001.c	
-00119650	printLeft	740	part001.c	
-00119934	~IntegerLiteral	4	part001.c	
-00119938	printLeft	164	part001.c	
-001199dc	~BoolExpr	4	part001.c	
-001199e0	printLeft	480	part001.c	
-00119bc0	~FloatLiteralImpl	4	part001.c	
-00119bc4	printLeft	676	part001.c	
-00119e68	~FloatLiteralImpl	4	part001.c	
-00119e6c	printLeft	568	part001.c	
-0011a0a4	~FloatLiteralImpl	4	part001.c	
-0011a0a8	printLeft	360	part001.c	
-0011a210	~IntegerCastExpr	4	part001.c	
-0011a214	printLeft	224	part001.c	
-0011a2f4	~Node	4	part001.c	
-0011a2f8	~FunctionParam	4	part001.c	
-0011a2fc	printLeft	1880	part001.c	
-0011aa5c	~FoldExpr	4	part001.c	
-0011aa60	printLeft	416	part001.c	
-0011ac10	~ParameterPackExpansion	4	part001.c	
-0011ac14	printLeft	864	part001.c	
-0011af74	~BinaryExpr	4	part001.c	
-0011af78	printLeft	384	part001.c	
-0011b0f8	~PrefixExpr	4	part001.c	
-0011b0fc	printLeft	448	part001.c	
-0011b2bc	~CastExpr	4	part001.c	
-0011b2c0	printLeft	268	part001.c	
-0011b3cc	~CallExpr	4	part001.c	
-0011b3d0	printWithComma	276	part001.c	
-0011b4e4	makeNodeArray<(anonymous_namespace)::itanium_demangle::Node**>	220	part001.c	
-0011b5c0	printLeft	352	part001.c	
-0011b720	~ConversionExpr	4	part001.c	
-0011b724	printLeft	412	part001.c	
-0011b8c0	~DeleteExpr	4	part001.c	
-0011b8c4	parseUnresolvedType	276	part001.c	
-0011b9d8	parseBaseUnresolvedName	652	part001.c	
-0011bc64	parseSourceName	552	part001.c	
-0011be8c	printLeft	244	part001.c	
-0011bf80	getBaseName	16	part001.c	
-0011bf90	~QualifiedName	4	part001.c	
-0011bf94	parseOperatorName	5816	part001.c	operator%
-0011d658	printLeft	132	part001.c	
-0011d6dc	~DtorName	4	part001.c	
-0011d6e0	printLeft	200	part001.c	operator 
-0011d7a8	~ConversionOperatorType	4	part001.c	
-0011d7ac	printLeft	208	part001.c	operator"" 
-0011d87c	~LiteralOperator	4	part001.c	
-0011d880	printLeft	180	part001.c	
-0011d934	getBaseName	16	part001.c	
-0011d944	~GlobalQualifiedName	4	part001.c	
-0011d948	printLeft	264	part001.c	
-0011da50	~MemberExpr	4	part001.c	
-0011da54	printLeft	396	part001.c	
-0011dbe0	~ArraySubscriptExpr	4	part001.c	
-0011dbe4	printLeft	564	part001.c	
-0011de18	~BracedExpr	4	part001.c	
-0011de1c	printLeft	584	part001.c	
-0011e064	~BracedRangeExpr	4	part001.c	
-0011e068	printLeft	268	part001.c	
-0011e174	~InitListExpr	4	part001.c	
-0011e178	printLeft	360	part001.c	
-0011e2e0	~PostfixExpr	4	part001.c	
-0011e2e4	printLeft	868	part001.c	::operator 
-0011e648	~NewExpr	4	part001.c	
-0011e64c	printLeft	300	part001.c	
-0011e778	~EnclosingExpr	4	part001.c	
-0011e77c	printLeft	564	part001.c	
-0011e9b0	~ConditionalExpr	4	part001.c	
-0011e9b4	printLeft	308	part001.c	sizeof...(
-0011eaec	~SizeofParamPackExpr	4	part001.c	
-0011eaf0	printLeft	8	part001.c	
-0011eaf8	~NodeArrayNode	4	part001.c	
-0011eafc	printLeft	196	part001.c	
-0011ebc0	~ThrowExpr	4	part001.c	
-0011ebc4	printLeft	704	part001.c	std::basic_string<char, std::char_traits<char>, std::allocator<char> > | std::basic_ostream<char, std::char_traits<char> > | std::basic_istream<char, std::char_traits<char> > | std::allocator | std::basic_string | std::basic_iostream<char, std::char_traits<char> >
-0011ee84	getBaseName	120	part001.c	basic_string | allocator | basic_istream | basic_ostream | basic_iostream
-0011eefc	~ExpandedSpecialSubstitution	4	part001.c	
-0011ef00	printLeft	248	part001.c	
-0011eff8	~CtorDtorName	4	part001.c	
-0011effc	printLeft	336	part001.c	
-0011f14c	~AbiTagAttr	4	part001.c	
-0011f150	printLeft	316	part001.c	
-0011f28c	~UnnamedTypeName	4	part001.c	
-0011f290	printLeft	420	part001.c	
-0011f434	~ClosureTypeName	4	part001.c	
-0011f438	printLeft	200	part001.c	
-0011f500	~StructuredBindingName	4	part001.c	
-0011f504	printLeft	244	part001.c	
-0011f5f8	~LocalName	4	part001.c	
-0011f5fc	printLeft	688	part001.c	std::string | std::ostream | std::istream | std::allocator | std::basic_string | std::iostream
-0011f8ac	getBaseName	136	part001.c	basic_string | allocator | string | istream | ostream | iostream
-0011f934	~SpecialSubstitution	4	part001.c	
-0011f938	hasRHSComponentSlow	100	part001.c	
-0011f99c	hasArraySlow	100	part001.c	
-0011fa00	hasFunctionSlow	100	part001.c	
-0011fa64	getSyntaxNode	72	part001.c	
-0011faac	printLeft	72	part001.c	
-0011faf4	printRight	72	part001.c	
-0011fb3c	~ParameterPack	4	part001.c	
-0011fb40	printLeft	304	part001.c	
-0011fc70	~TemplateArgs	4	part001.c	
-0011fc74	printLeft	160	part001.c	
-0011fd14	getBaseName	16	part001.c	
-0011fd24	~NameWithTemplateArgs	4	part001.c	
-0011fd28	printLeft	196	part001.c	
-0011fdec	getBaseName	16	part001.c	
-0011fdfc	~StdQualifiedName	4	part001.c	
-0011fe00	printLeft	8	part001.c	
-0011fe08	~TemplateArgumentPack	4	part001.c	
-0011fe0c	printLeft	228	part001.c	 [enable_if:
-0011fef0	~EnableIfAttr	4	part001.c	
-0011fef4	hasRHSComponentSlow	8	part001.c	
-0011fefc	hasFunctionSlow	8	part001.c	
-0011ff04	printLeft	244	part001.c	
-0011fff8	printRight	812	part001.c	 volatile |  restrict
-00120324	~FunctionEncoding	4	part001.c	
-00120328	printLeft	356	part001.c	
-0012048c	~DotSuffix	4	part001.c	
-00120490	parseFunctionType	1552	part001.c	
-00120aa0	parseQualifiedType	1060	part001.c	
-00120ec4	parseClassEnumType	356	part001.c	struct
-00121028	printLeft	272	part001.c	noexcept(
-00121138	~NoexceptSpec	4	part001.c	
-0012113c	printLeft	220	part001.c	
-00121218	~DynamicExceptionSpec	4	part001.c	
-0012121c	hasRHSComponentSlow	8	part001.c	
-00121224	hasFunctionSlow	8	part001.c	
-0012122c	printLeft	128	part001.c	
-001212ac	printRight	888	part001.c	 volatile |  restrict
-00121624	~FunctionType	4	part001.c	
-00121628	printLeft	356	part001.c	
-0012178c	~ObjCProtoName	4	part001.c	
-00121790	printLeft	276	part001.c	
-001218a4	~VendorExtQualType	4	part001.c	
-001218a8	hasRHSComponentSlow	40	part001.c	
-001218d0	hasArraySlow	40	part001.c	
-001218f8	hasFunctionSlow	40	part001.c	
-00121920	printLeft	372	part001.c	 volatile |  restrict
-00121a94	printRight	16	part001.c	
-00121aa4	~QualType	4	part001.c	
-00121aa8	printLeft	324	part001.c	pixel vector[
-00121bec	~PixelVectorType	4	part001.c	
-00121bf0	printLeft	436	part001.c	
-00121da4	~VectorType	4	part001.c	
-00121da8	hasRHSComponentSlow	8	part001.c	
-00121db0	hasArraySlow	8	part001.c	
-00121db8	printLeft	16	part001.c	
-00121dc8	printRight	520	part001.c	
-00121fd0	~ArrayType	4	part001.c	
-00121fd4	hasRHSComponentSlow	40	part001.c	
-00121ffc	printLeft	436	part001.c	
-001221b0	printRight	212	part001.c	
-00122284	~PointerToMemberType	4	part001.c	
-00122288	printLeft	316	part001.c	
-001223c4	~ElaboratedTypeSpefType	4	part001.c	
-001223c8	hasRHSComponentSlow	40	part001.c	
-001223f0	printLeft	812	part001.c	objc_object
-0012271c	printRight	316	part001.c	objc_object
-00122858	~PointerType	4	part001.c	
-0012285c	hasRHSComponentSlow	40	part001.c	
-00122884	printLeft	560	part001.c	
-00122ac4	printRight	304	part001.c	
-00122c04	~ReferenceType	4	part001.c	
-00122c08	printLeft	160	part001.c	
-00122ca8	~PostfixQualifiedType	4	part001.c	
-00122cac	~__pointer_to_member_type_info	4	part001.c	
-00122cb0	noop1	4	part001.c	
-00122cb4	noop2	4	part001.c	
-00122cb8	~__class_type_info	36	part001.c	
-00122cdc	~__si_class_type_info	36	part001.c	
-00122d00	can_catch	220	part001.c	
-00122ddc	has_unambiguous_public_base	104	part001.c	
-00122e44	has_unambiguous_public_base	120	part001.c	
+0010f724	abort_message	240	part001.c	"libc++abi"
+0010f814	demangling_terminate_handler	288	part001.c	"terminating" | "uncaught" | "terminating with %s foreign exception" | "terminating with %s exception of type %s: %s" | "terminating with %s exception of type %s"
+0010f934	demangling_unexpected_handler	28	part001.c	"unexpected"
+0010f950	(anonymous_namespace)::itanium_demangle::DotSuffix::~DotSuffix	1548	part001.c	
+0010ffe4	(anonymous_namespace)::itanium_demangle::EnableIfAttr::EnableIfAttr	3596	part001.c	"thread-local initialization routine for "
+00110df0	(anonymous_namespace)::itanium_demangle::VectorType::VectorType	6580	part001.c	
+001127a4	(anonymous_namespace)::itanium_demangle::LocalName::LocalName	3448	part001.c	
+0011351c	(anonymous_namespace)::itanium_demangle::NewExpr::NewExpr	616	part001.c	
+00113784	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseCallOffset	696	part001.c	
+00113a3c	(anonymous_namespace)::itanium_demangle::Node::hasRHSComponentSlow	8	part001.c	
+00113a44	(anonymous_namespace)::itanium_demangle::Node::hasArraySlow	8	part001.c	
+00113a4c	(anonymous_namespace)::itanium_demangle::Node::hasFunctionSlow	8	part001.c	
+00113a54	(anonymous_namespace)::itanium_demangle::Node::getSyntaxNode	4	part001.c	
+00113a58	(anonymous_namespace)::itanium_demangle::SpecialName::printLeft	212	part001.c	
+00113b2c	(anonymous_namespace)::itanium_demangle::Node::printRight	4	part001.c	
+00113b30	(anonymous_namespace)::itanium_demangle::Node::getBaseName	12	part001.c	
+00113b3c	(anonymous_namespace)::itanium_demangle::SpecialName::~SpecialName	4	part001.c	
+00113b40	(anonymous_namespace)::itanium_demangle::CtorVtableSpecialName::printLeft	352	part001.c	"construction vtable for "
+00113ca0	(anonymous_namespace)::itanium_demangle::CtorVtableSpecialName::~CtorVtableSpecialName	4	part001.c	
+00113ca4	(anonymous_namespace)::itanium_demangle::SpecialSubstitution::SpecialSubstitution	1108	part001.c	
+001140f8	(anonymous_namespace)::itanium_demangle::TemplateArgs::TemplateArgs	1456	part001.c	
+001146c8	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseTemplateParam	680	part001.c	
+00114970	(anonymous_namespace)::itanium_demangle::VectorType::VectorType	316	part001.c	
+00114aac	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseCtorDtorName	684	part001.c	
+00114d58	(anonymous_namespace)::itanium_demangle::AbiTagAttr::AbiTagAttr	384	part001.c	
+00114ed8	(anonymous_namespace)::itanium_demangle::ClosureTypeName::ClosureTypeName	1448	part001.c	
+00115488	(anonymous_namespace)::itanium_demangle::NameType::printLeft	140	part001.c	
+00115514	(anonymous_namespace)::itanium_demangle::NameType::getBaseName	12	part001.c	
+00115520	(anonymous_namespace)::itanium_demangle::NameType::~NameType	4	part001.c	
+00115524	(anonymous_namespace)::itanium_demangle::NestedName::printLeft	244	part001.c	
+00115618	(anonymous_namespace)::itanium_demangle::NestedName::getBaseName	16	part001.c	
+00115628	(anonymous_namespace)::itanium_demangle::NestedName::~NestedName	4	part001.c	
+0011562c	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::hasRHSComponentSlow	104	part001.c	
+0011569c	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::hasArraySlow	104	part001.c	
+0011570c	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::hasFunctionSlow	104	part001.c	
+0011577c	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::getSyntaxNode	72	part001.c	
+001157cc	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::printLeft	64	part001.c	
+00115814	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::printRight	64	part001.c	
+0011585c	(anonymous_namespace)::itanium_demangle::ForwardTemplateReference::~ForwardTemplateReference	4	part001.c	
+00115860	(anonymous_namespace)::itanium_demangle::NewExpr::NewExpr	8780	part001.c	
+00117ab4	(anonymous_namespace)::itanium_demangle::BoolExpr::BoolExpr	1864	part001.c	"__int128" | "signed char" | "unsigned __int128" | "short" | "unsigned char" | "unsigned short"
+001181fc	(anonymous_namespace)::itanium_demangle::FunctionParam::FunctionParam	800	part001.c	
+0011851c	(anonymous_namespace)::itanium_demangle::FoldExpr::FoldExpr	1528	part001.c	
+00118b14	(anonymous_namespace)::itanium_demangle::BinaryExpr::BinaryExpr	188	part001.c	
+00118bd0	(anonymous_namespace)::itanium_demangle::QualifiedName::QualifiedName	1748	part001.c	
+001192a4	(anonymous_namespace)::itanium_demangle::BracedRangeExpr::BracedRangeExpr	592	part001.c	
+001194f4	(anonymous_namespace)::itanium_demangle::IntegerLiteral::IntegerLiteral	348	part001.c	
+00119650	(anonymous_namespace)::itanium_demangle::IntegerLiteral::printLeft	740	part001.c	
+00119934	(anonymous_namespace)::itanium_demangle::IntegerLiteral::~IntegerLiteral	4	part001.c	
+00119938	(anonymous_namespace)::itanium_demangle::BoolExpr::printLeft	164	part001.c	
+001199dc	(anonymous_namespace)::itanium_demangle::BoolExpr::~BoolExpr	4	part001.c	
+001199e0	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<float>::printLeft	480	part001.c	
+00119bc0	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<float>::~FloatLiteralImpl	4	part001.c	
+00119bc4	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<double>::printLeft	676	part001.c	
+00119e68	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<double>::~FloatLiteralImpl	4	part001.c	
+00119e6c	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<long_double>::printLeft	568	part001.c	
+0011a0a4	(anonymous_namespace)::itanium_demangle::FloatLiteralImpl<long_double>::~FloatLiteralImpl	4	part001.c	
+0011a0a8	(anonymous_namespace)::itanium_demangle::IntegerCastExpr::printLeft	360	part001.c	
+0011a210	(anonymous_namespace)::itanium_demangle::IntegerCastExpr::~IntegerCastExpr	4	part001.c	
+0011a214	(anonymous_namespace)::itanium_demangle::FunctionParam::printLeft	224	part001.c	
+0011a2f4	(anonymous_namespace)::itanium_demangle::Node::~Node	4	part001.c	
+0011a2f8	(anonymous_namespace)::itanium_demangle::FunctionParam::~FunctionParam	4	part001.c	
+0011a2fc	(anonymous_namespace)::itanium_demangle::FoldExpr::printLeft	1880	part001.c	
+0011aa5c	(anonymous_namespace)::itanium_demangle::FoldExpr::~FoldExpr	4	part001.c	
+0011aa60	(anonymous_namespace)::itanium_demangle::ParameterPackExpansion::printLeft	416	part001.c	
+0011ac10	(anonymous_namespace)::itanium_demangle::ParameterPackExpansion::~ParameterPackExpansion	4	part001.c	
+0011ac14	(anonymous_namespace)::itanium_demangle::BinaryExpr::printLeft	864	part001.c	
+0011af74	(anonymous_namespace)::itanium_demangle::BinaryExpr::~BinaryExpr	4	part001.c	
+0011af78	(anonymous_namespace)::itanium_demangle::PrefixExpr::printLeft	384	part001.c	
+0011b0f8	(anonymous_namespace)::itanium_demangle::PrefixExpr::~PrefixExpr	4	part001.c	
+0011b0fc	(anonymous_namespace)::itanium_demangle::CastExpr::printLeft	448	part001.c	
+0011b2bc	(anonymous_namespace)::itanium_demangle::CastExpr::~CastExpr	4	part001.c	
+0011b2c0	(anonymous_namespace)::itanium_demangle::CallExpr::printLeft	268	part001.c	
+0011b3cc	(anonymous_namespace)::itanium_demangle::CallExpr::~CallExpr	4	part001.c	
+0011b3d0	(anonymous_namespace)::itanium_demangle::NodeArray::printWithComma	276	part001.c	
+0011b4e4	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::makeNodeArray<(anonymous_namespace)::itanium_demangle::Node**>	220	part001.c	
+0011b5c0	(anonymous_namespace)::itanium_demangle::ConversionExpr::printLeft	352	part001.c	
+0011b720	(anonymous_namespace)::itanium_demangle::ConversionExpr::~ConversionExpr	4	part001.c	
+0011b724	(anonymous_namespace)::itanium_demangle::DeleteExpr::printLeft	412	part001.c	
+0011b8c0	(anonymous_namespace)::itanium_demangle::DeleteExpr::~DeleteExpr	4	part001.c	
+0011b8c4	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseUnresolvedType	276	part001.c	
+0011b9d8	(anonymous_namespace)::itanium_demangle::DtorName::DtorName	652	part001.c	
+0011bc64	(anonymous_namespace)::itanium_demangle::NameType::NameType	552	part001.c	
+0011be8c	(anonymous_namespace)::itanium_demangle::QualifiedName::printLeft	244	part001.c	
+0011bf80	(anonymous_namespace)::itanium_demangle::QualifiedName::getBaseName	16	part001.c	
+0011bf90	(anonymous_namespace)::itanium_demangle::QualifiedName::~QualifiedName	4	part001.c	
+0011bf94	(anonymous_namespace)::itanium_demangle::NameType::NameType	5816	part001.c	"operator%"
+0011d658	(anonymous_namespace)::itanium_demangle::DtorName::printLeft	132	part001.c	
+0011d6dc	(anonymous_namespace)::itanium_demangle::DtorName::~DtorName	4	part001.c	
+0011d6e0	(anonymous_namespace)::itanium_demangle::ConversionOperatorType::printLeft	200	part001.c	"operator "
+0011d7a8	(anonymous_namespace)::itanium_demangle::ConversionOperatorType::~ConversionOperatorType	4	part001.c	
+0011d7ac	(anonymous_namespace)::itanium_demangle::LiteralOperator::printLeft	208	part001.c	"operator\"\" "
+0011d87c	(anonymous_namespace)::itanium_demangle::LiteralOperator::~LiteralOperator	4	part001.c	
+0011d880	(anonymous_namespace)::itanium_demangle::GlobalQualifiedName::printLeft	180	part001.c	
+0011d934	(anonymous_namespace)::itanium_demangle::GlobalQualifiedName::getBaseName	16	part001.c	
+0011d944	(anonymous_namespace)::itanium_demangle::GlobalQualifiedName::~GlobalQualifiedName	4	part001.c	
+0011d948	(anonymous_namespace)::itanium_demangle::MemberExpr::printLeft	264	part001.c	
+0011da50	(anonymous_namespace)::itanium_demangle::MemberExpr::~MemberExpr	4	part001.c	
+0011da54	(anonymous_namespace)::itanium_demangle::ArraySubscriptExpr::printLeft	396	part001.c	
+0011dbe0	(anonymous_namespace)::itanium_demangle::ArraySubscriptExpr::~ArraySubscriptExpr	4	part001.c	
+0011dbe4	(anonymous_namespace)::itanium_demangle::BracedExpr::printLeft	564	part001.c	
+0011de18	(anonymous_namespace)::itanium_demangle::BracedExpr::~BracedExpr	4	part001.c	
+0011de1c	(anonymous_namespace)::itanium_demangle::BracedRangeExpr::printLeft	584	part001.c	
+0011e064	(anonymous_namespace)::itanium_demangle::BracedRangeExpr::~BracedRangeExpr	4	part001.c	
+0011e068	(anonymous_namespace)::itanium_demangle::InitListExpr::printLeft	268	part001.c	
+0011e174	(anonymous_namespace)::itanium_demangle::InitListExpr::~InitListExpr	4	part001.c	
+0011e178	(anonymous_namespace)::itanium_demangle::PostfixExpr::printLeft	360	part001.c	
+0011e2e0	(anonymous_namespace)::itanium_demangle::PostfixExpr::~PostfixExpr	4	part001.c	
+0011e2e4	(anonymous_namespace)::itanium_demangle::NewExpr::printLeft	868	part001.c	"::operator "
+0011e648	(anonymous_namespace)::itanium_demangle::NewExpr::~NewExpr	4	part001.c	
+0011e64c	(anonymous_namespace)::itanium_demangle::EnclosingExpr::printLeft	300	part001.c	
+0011e778	(anonymous_namespace)::itanium_demangle::EnclosingExpr::~EnclosingExpr	4	part001.c	
+0011e77c	(anonymous_namespace)::itanium_demangle::ConditionalExpr::printLeft	564	part001.c	
+0011e9b0	(anonymous_namespace)::itanium_demangle::ConditionalExpr::~ConditionalExpr	4	part001.c	
+0011e9b4	(anonymous_namespace)::itanium_demangle::SizeofParamPackExpr::printLeft	308	part001.c	"sizeof...("
+0011eaec	(anonymous_namespace)::itanium_demangle::SizeofParamPackExpr::~SizeofParamPackExpr	4	part001.c	
+0011eaf0	(anonymous_namespace)::itanium_demangle::NodeArrayNode::printLeft	8	part001.c	
+0011eaf8	(anonymous_namespace)::itanium_demangle::NodeArrayNode::~NodeArrayNode	4	part001.c	
+0011eafc	(anonymous_namespace)::itanium_demangle::ThrowExpr::printLeft	196	part001.c	
+0011ebc0	(anonymous_namespace)::itanium_demangle::ThrowExpr::~ThrowExpr	4	part001.c	
+0011ebc4	(anonymous_namespace)::itanium_demangle::ExpandedSpecialSubstitution::printLeft	704	part001.c	"std::basic_string<char, std::char_traits<char>, std::allocator<char> >" | "std::basic_ostream<char, std::char_traits<char> >" | "std::basic_istream<char, std::char_traits<char> >" | "std::allocator" | "std::basic_string" | "std::basic_iostream<char, std::char_traits<char> >"
+0011ee84	(anonymous_namespace)::itanium_demangle::ExpandedSpecialSubstitution::getBaseName	120	part001.c	"basic_string" | "allocator" | "basic_istream" | "basic_ostream" | "basic_iostream"
+0011eefc	(anonymous_namespace)::itanium_demangle::ExpandedSpecialSubstitution::~ExpandedSpecialSubstitution	4	part001.c	
+0011ef00	(anonymous_namespace)::itanium_demangle::CtorDtorName::printLeft	248	part001.c	
+0011eff8	(anonymous_namespace)::itanium_demangle::CtorDtorName::~CtorDtorName	4	part001.c	
+0011effc	(anonymous_namespace)::itanium_demangle::AbiTagAttr::printLeft	336	part001.c	
+0011f14c	(anonymous_namespace)::itanium_demangle::AbiTagAttr::~AbiTagAttr	4	part001.c	
+0011f150	(anonymous_namespace)::itanium_demangle::UnnamedTypeName::printLeft	316	part001.c	
+0011f28c	(anonymous_namespace)::itanium_demangle::UnnamedTypeName::~UnnamedTypeName	4	part001.c	
+0011f290	(anonymous_namespace)::itanium_demangle::ClosureTypeName::printLeft	420	part001.c	
+0011f434	(anonymous_namespace)::itanium_demangle::ClosureTypeName::~ClosureTypeName	4	part001.c	
+0011f438	(anonymous_namespace)::itanium_demangle::StructuredBindingName::printLeft	200	part001.c	
+0011f500	(anonymous_namespace)::itanium_demangle::StructuredBindingName::~StructuredBindingName	4	part001.c	
+0011f504	(anonymous_namespace)::itanium_demangle::LocalName::printLeft	244	part001.c	
+0011f5f8	(anonymous_namespace)::itanium_demangle::LocalName::~LocalName	4	part001.c	
+0011f5fc	(anonymous_namespace)::itanium_demangle::SpecialSubstitution::printLeft	688	part001.c	"std::string" | "std::ostream" | "std::istream" | "std::allocator" | "std::basic_string" | "std::iostream"
+0011f8ac	(anonymous_namespace)::itanium_demangle::SpecialSubstitution::getBaseName	136	part001.c	"basic_string" | "allocator" | "string" | "istream" | "ostream" | "iostream"
+0011f934	(anonymous_namespace)::itanium_demangle::SpecialSubstitution::~SpecialSubstitution	4	part001.c	
+0011f938	(anonymous_namespace)::itanium_demangle::ParameterPack::hasRHSComponentSlow	100	part001.c	
+0011f99c	(anonymous_namespace)::itanium_demangle::ParameterPack::hasArraySlow	100	part001.c	
+0011fa00	(anonymous_namespace)::itanium_demangle::ParameterPack::hasFunctionSlow	100	part001.c	
+0011fa64	(anonymous_namespace)::itanium_demangle::ParameterPack::getSyntaxNode	72	part001.c	
+0011faac	(anonymous_namespace)::itanium_demangle::ParameterPack::printLeft	72	part001.c	
+0011faf4	(anonymous_namespace)::itanium_demangle::ParameterPack::printRight	72	part001.c	
+0011fb3c	(anonymous_namespace)::itanium_demangle::ParameterPack::~ParameterPack	4	part001.c	
+0011fb40	(anonymous_namespace)::itanium_demangle::TemplateArgs::printLeft	304	part001.c	
+0011fc70	(anonymous_namespace)::itanium_demangle::TemplateArgs::~TemplateArgs	4	part001.c	
+0011fc74	(anonymous_namespace)::itanium_demangle::NameWithTemplateArgs::printLeft	160	part001.c	
+0011fd14	(anonymous_namespace)::itanium_demangle::NameWithTemplateArgs::getBaseName	16	part001.c	
+0011fd24	(anonymous_namespace)::itanium_demangle::NameWithTemplateArgs::~NameWithTemplateArgs	4	part001.c	
+0011fd28	(anonymous_namespace)::itanium_demangle::StdQualifiedName::printLeft	196	part001.c	
+0011fdec	(anonymous_namespace)::itanium_demangle::StdQualifiedName::getBaseName	16	part001.c	
+0011fdfc	(anonymous_namespace)::itanium_demangle::StdQualifiedName::~StdQualifiedName	4	part001.c	
+0011fe00	(anonymous_namespace)::itanium_demangle::TemplateArgumentPack::printLeft	8	part001.c	
+0011fe08	(anonymous_namespace)::itanium_demangle::TemplateArgumentPack::~TemplateArgumentPack	4	part001.c	
+0011fe0c	(anonymous_namespace)::itanium_demangle::EnableIfAttr::printLeft	228	part001.c	" [enable_if:"
+0011fef0	(anonymous_namespace)::itanium_demangle::EnableIfAttr::~EnableIfAttr	4	part001.c	
+0011fef4	(anonymous_namespace)::itanium_demangle::FunctionEncoding::hasRHSComponentSlow	8	part001.c	
+0011fefc	(anonymous_namespace)::itanium_demangle::FunctionEncoding::hasFunctionSlow	8	part001.c	
+0011ff04	(anonymous_namespace)::itanium_demangle::FunctionEncoding::printLeft	244	part001.c	
+0011fff8	(anonymous_namespace)::itanium_demangle::FunctionEncoding::printRight	812	part001.c	" volatile" | " restrict"
+00120324	(anonymous_namespace)::itanium_demangle::FunctionEncoding::~FunctionEncoding	4	part001.c	
+00120328	(anonymous_namespace)::itanium_demangle::DotSuffix::printLeft	356	part001.c	
+0012048c	(anonymous_namespace)::itanium_demangle::DotSuffix::~DotSuffix	4	part001.c	
+00120490	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseFunctionType	1552	part001.c	
+00120aa0	(anonymous_namespace)::itanium_demangle::AbstractManglingParser<(anonymous_namespace)::itanium_demangle::ManglingParser<(anonymous_namespace)::DefaultAllocator>,(anonymous_namespace)::DefaultAllocator>::parseQualifiedType	1060	part001.c	
+00120ec4	(anonymous_namespace)::itanium_demangle::ElaboratedTypeSpefType::ElaboratedTypeSpefType	356	part001.c	"struct"
+00121028	(anonymous_namespace)::itanium_demangle::NoexceptSpec::printLeft	272	part001.c	"noexcept("
+00121138	(anonymous_namespace)::itanium_demangle::NoexceptSpec::~NoexceptSpec	4	part001.c	
+0012113c	(anonymous_namespace)::itanium_demangle::DynamicExceptionSpec::printLeft	220	part001.c	
+00121218	(anonymous_namespace)::itanium_demangle::DynamicExceptionSpec::~DynamicExceptionSpec	4	part001.c	
+0012121c	(anonymous_namespace)::itanium_demangle::FunctionType::hasRHSComponentSlow	8	part001.c	
+00121224	(anonymous_namespace)::itanium_demangle::FunctionType::hasFunctionSlow	8	part001.c	
+0012122c	(anonymous_namespace)::itanium_demangle::FunctionType::printLeft	128	part001.c	
+001212ac	(anonymous_namespace)::itanium_demangle::FunctionType::printRight	888	part001.c	" volatile" | " restrict"
+00121624	(anonymous_namespace)::itanium_demangle::FunctionType::~FunctionType	4	part001.c	
+00121628	(anonymous_namespace)::itanium_demangle::ObjCProtoName::printLeft	356	part001.c	
+0012178c	(anonymous_namespace)::itanium_demangle::ObjCProtoName::~ObjCProtoName	4	part001.c	
+00121790	(anonymous_namespace)::itanium_demangle::VendorExtQualType::printLeft	276	part001.c	
+001218a4	(anonymous_namespace)::itanium_demangle::VendorExtQualType::~VendorExtQualType	4	part001.c	
+001218a8	(anonymous_namespace)::itanium_demangle::QualType::hasRHSComponentSlow	40	part001.c	
+001218d0	(anonymous_namespace)::itanium_demangle::QualType::hasArraySlow	40	part001.c	
+001218f8	(anonymous_namespace)::itanium_demangle::QualType::hasFunctionSlow	40	part001.c	
+00121920	(anonymous_namespace)::itanium_demangle::QualType::printLeft	372	part001.c	" volatile" | " restrict"
+00121a94	(anonymous_namespace)::itanium_demangle::QualType::printRight	16	part001.c	
+00121aa4	(anonymous_namespace)::itanium_demangle::QualType::~QualType	4	part001.c	
+00121aa8	(anonymous_namespace)::itanium_demangle::PixelVectorType::printLeft	324	part001.c	"pixel vector["
+00121bec	(anonymous_namespace)::itanium_demangle::PixelVectorType::~PixelVectorType	4	part001.c	
+00121bf0	(anonymous_namespace)::itanium_demangle::VectorType::printLeft	436	part001.c	
+00121da4	(anonymous_namespace)::itanium_demangle::VectorType::~VectorType	4	part001.c	
+00121da8	(anonymous_namespace)::itanium_demangle::ArrayType::hasRHSComponentSlow	8	part001.c	
+00121db0	(anonymous_namespace)::itanium_demangle::ArrayType::hasArraySlow	8	part001.c	
+00121db8	(anonymous_namespace)::itanium_demangle::ArrayType::printLeft	16	part001.c	
+00121dc8	(anonymous_namespace)::itanium_demangle::ArrayType::printRight	520	part001.c	
+00121fd0	(anonymous_namespace)::itanium_demangle::ArrayType::~ArrayType	4	part001.c	
+00121fd4	(anonymous_namespace)::itanium_demangle::PointerToMemberType::hasRHSComponentSlow	40	part001.c	
+00121ffc	(anonymous_namespace)::itanium_demangle::PointerToMemberType::printLeft	436	part001.c	
+001221b0	(anonymous_namespace)::itanium_demangle::PointerToMemberType::printRight	212	part001.c	
+00122284	(anonymous_namespace)::itanium_demangle::PointerToMemberType::~PointerToMemberType	4	part001.c	
+00122288	(anonymous_namespace)::itanium_demangle::ElaboratedTypeSpefType::printLeft	316	part001.c	
+001223c4	(anonymous_namespace)::itanium_demangle::ElaboratedTypeSpefType::~ElaboratedTypeSpefType	4	part001.c	
+001223c8	(anonymous_namespace)::itanium_demangle::PointerType::hasRHSComponentSlow	40	part001.c	
+001223f0	(anonymous_namespace)::itanium_demangle::PointerType::printLeft	812	part001.c	"objc_object"
+0012271c	(anonymous_namespace)::itanium_demangle::PointerType::printRight	316	part001.c	"objc_object"
+00122858	(anonymous_namespace)::itanium_demangle::PointerType::~PointerType	4	part001.c	
+0012285c	(anonymous_namespace)::itanium_demangle::ReferenceType::hasRHSComponentSlow	40	part001.c	
+00122884	(anonymous_namespace)::itanium_demangle::ReferenceType::printLeft	560	part001.c	
+00122ac4	(anonymous_namespace)::itanium_demangle::ReferenceType::printRight	304	part001.c	
+00122c04	(anonymous_namespace)::itanium_demangle::ReferenceType::~ReferenceType	4	part001.c	
+00122c08	(anonymous_namespace)::itanium_demangle::PostfixQualifiedType::printLeft	160	part001.c	
+00122ca8	(anonymous_namespace)::itanium_demangle::PostfixQualifiedType::~PostfixQualifiedType	4	part001.c	
+00122cac	__cxxabiv1::__pointer_to_member_type_info::~__pointer_to_member_type_info	4	part001.c	
+00122cb0	__cxxabiv1::__shim_type_info::noop1	4	part001.c	
+00122cb4	__cxxabiv1::__shim_type_info::noop2	4	part001.c	
+00122cb8	__cxxabiv1::__class_type_info::~__class_type_info	36	part001.c	
+00122cdc	__cxxabiv1::__si_class_type_info::~__si_class_type_info	36	part001.c	
+00122d00	__cxxabiv1::__class_type_info::can_catch	220	part001.c	
+00122ddc	__cxxabiv1::__class_type_info::has_unambiguous_public_base	104	part001.c	
+00122e44	__cxxabiv1::__si_class_type_info::has_unambiguous_public_base	120	part001.c	
 00122ebc	__dynamic_cast	308	part001.c	
-00122ff0	search_below_dst	388	part001.c	
-00123174	search_below_dst	248	part001.c	
-0012326c	search_above_dst	288	part001.c	
-0012338c	search_above_dst	224	part001.c	
-0012346c	~type_info	4	part001.c	
+00122ff0	__cxxabiv1::__si_class_type_info::search_below_dst	388	part001.c	
+00123174	__cxxabiv1::__class_type_info::search_below_dst	248	part001.c	
+0012326c	__cxxabiv1::__si_class_type_info::search_above_dst	288	part001.c	
+0012338c	__cxxabiv1::__class_type_info::search_above_dst	224	part001.c	
+0012346c	std::type_info::~type_info	4	part001.c	
 00123470	read_uleb128	40	part001.c	
 00123498	read_sleb128	64	part001.c	
 001234d8	read_encoded_value_with_base	240	part001.c	

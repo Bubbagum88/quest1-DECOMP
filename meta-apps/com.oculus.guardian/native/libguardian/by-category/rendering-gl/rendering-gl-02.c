@@ -1,5301 +1,2353 @@
-// rendering-gl part 2 of 6. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// rendering-gl part 2 of 8. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
-//   003bb99c  Glue::ServerStateDecoder  [checklist]
-//   003bbb48  Glue::WriteIpcMessageHeaderAndBody  [checklist]
-//   003bc718  Glue::ThreadEntryThunk  [checklist]
-//   003c68a8  Glue::StdFunctionTarget_DebugCommand  [checklist]
-//   003cbd84  Glue::StdFunctionTarget_DebugCommand  [checklist]
-//   003d5490  Glue::Thunk  [checklist]
-//   003d7eb0  Glue::Thunk  [checklist]
-//   003e70b8  Glue::BuildTypeDescriptorGuardianSurfaceTransform  [checklist]
-//   003e7304  Glue::BuildTypeDescriptorGuardianRemoteInfo  [checklist]
-//   003e74d4  Glue::BuildTypeDescriptorGuardianSurfaceData  [checklist]
-//   003e7a48  Glue::BuildTypeDescriptorBroadcastInitGuardianServiceEventData  [checklist]
-//   003e7cd8  Glue::BuildTypeDescriptorGuardianSetConfigParamReq  [checklist]
-//   003e7e54  Glue::BuildTypeDescriptorForceGuardianVisibleReq  [checklist]
-//   003e84d4  Glue::BuildTypeDescriptorGuardianPackageInfo  [checklist]
-//   003e85e8  Glue::BuildTypeDescriptorGuardianSystemAndMapState  [checklist]
-//   003e8764  Glue::BuildTypeDescriptorGuardianParamValues  [checklist]
-//   003fb11c  Glue::SharedPtrDeleterTypeCheck  [checklist]
-//   003fbf2c  Glue::DescribeVectorGuardianSurfaceTransform  [checklist]
-//   003fc4fc  Glue::DescribeArray96Bytes  [checklist]
-//   003fd8f4  Glue::StdFunctionTarget_HandlerLambda  [checklist]
-//   003fda98  Glue::StdFunctionTarget_Lambda1  [checklist]
-//   003fdc24  Glue::StdFunctionTarget_Lambda2  [checklist]
-//   003fddbc  Glue::StdFunctionTarget_Lambda3  [checklist]
-//   003fdf54  Glue::StdFunctionTarget_Lambda4  [checklist]
-//   003fe11c  Glue::StdFunctionTarget_Lambda5  [checklist]
-//   003fe2a4  Glue::StdFunctionTarget_Lambda6  [checklist]
-//   003fe3f0  Glue::StdFunctionTarget_Lambda7  [checklist]
-//   003fe520  Glue::StdFunctionTarget_Lambda8  [checklist]
-//   003fe670  Glue::StdFunctionTarget_Lambda9  [checklist]
-//   003fe7c4  Glue::StdFunctionTarget_Lambda10  [checklist]
-//   003fe950  Glue::StdFunctionTarget_Lambda11  [checklist]
-//   003feadc  Glue::StdFunctionTarget_Lambda12  [checklist]
-//   003fed48  Glue::StdFunctionTarget_Lambda13  [checklist]
-//   003feee4  Glue::StdFunctionTarget_Lambda14  [checklist]
-//   003ff09c  Glue::StdFunctionTarget_Lambda15  [checklist]
-//   003ff234  Glue::StdFunctionTarget_Lambda16  [checklist]
-//   003ff3cc  Glue::StdFunctionTarget_Lambda17  [checklist]
-//   003ff55c  Glue::StdFunctionTarget_Lambda18  [checklist]
-//   003ff7d0  Glue::StdFunctionTarget_Lambda19  [checklist]
-//   003ff9e8  Glue::StdFunctionTarget_Lambda20  [checklist]
-//   003ffb74  Glue::StdFunctionTarget_Lambda21  [checklist]
-//   003ffd00  Glue::StdFunctionTarget_Lambda22  [checklist]
-//   003ffeb8  Glue::StdFunctionTarget_Lambda23  [checklist]
-//   00400054  Glue::StdFunctionTarget_Lambda24  [checklist]
-//   004001a4  Glue::StdFunctionTarget_Lambda25  [checklist]
-//   00400340  Glue::StdFunctionTarget_Lambda26  [checklist]
-//   004005d8  Glue::StdFunctionTarget_Lambda27  [checklist]
-//   00400770  Glue::StdFunctionTarget_Lambda28  [checklist]
-//   0040093c  Glue::StdFunctionTarget_Lambda29  [checklist]
-//   00400ac4  Glue::StdFunctionTarget_Lambda30  [checklist]
-//   0036fbf4  Guardian::FloorHeightOnEnteringFloorStep  [checklist]
-//   0037a08c  Guardian::DispatchByMode  [checklist]
-//   003ca35c  Guardian::UpdateAllAlphas  [checklist]
-//   003ca40c  Guardian::CalculateGuardianVisibility  [checklist]
-//   003fb3e0  Guardian::PostClientEvent  [checklist]
-//   003fd984  Guardian::GuardianSetConfigParamNoWait  [checklist]
-//   003fdb28  Guardian::StartGuardianSetupNoWait  [checklist]
-//   003fdcb4  Guardian::SetGuardianMode  [checklist]
-//   003fde4c  Guardian::ClearGuardianDataNoWait  [checklist]
-//   003fdfe4  Guardian::ClearSurfaceDataNoWait  [checklist]
-//   003fe1ac  Guardian::ClearReturnPackageNoWait  [checklist]
-//   003fe334  Guardian::SetActiveHandNoWait  [checklist]
-//   003fe480  Guardian::SetGuardianLaserPoseOffsetNoWait  [checklist]
-//   003fe5b0  Guardian::SetGuardianHitDialogNoWait  [checklist]
-//   003fe700  Guardian::ForwardDialogResultNoWait  [checklist]
-//   003fe854  Guardian::SetPassthroughFlagNoWait  [checklist]
-//   003fe9e0  Guardian::ClearPassthroughFlagNoWait  [checklist]
-//   003feb6c  Guardian::ReportServiceCrashNoWait  [checklist]
-//   003fedd8  Guardian::OnShellVrModeChangeNoWait  [checklist]
-//   003fef74  Guardian::ForceGuardianVisible  [checklist]
-//   003ff12c  Guardian::ForceGuardianSetup  [checklist]
-//   003ff2c4  Guardian::RequestPassthroughOnDemand  [checklist]
-//   003ff45c  Guardian::CheckSupportedVrFeatures  [checklist]
-//   003ff5ec  Guardian::GetGuardianSurfaceData  [checklist]
-//   003ff860  Guardian::SetGuardianSurfaceCreationStep  [checklist]
-//   003ffa78  Guardian::SetGuardianSurfaceCreationStepNoWait  [checklist]
-//   003ffc04  Guardian::RequestAddSceneDataViaJson  [checklist]
-//   003ffd90  Guardian::DisableGuardian  [checklist]
-//   003fff48  Guardian::ForceGuardianPassthrough  [checklist]
-//   004000e4  Guardian::GetIsGuardianDisabled  [checklist]
-//   00400234  Guardian::SetIsGuardianDisabled  [checklist]
-//   004003d0  Guardian::AddGuardianSurface  [checklist]
-//   00400668  Guardian::RemoveGuardianSurface  [checklist]
-//   00400800  Guardian::RequestSceneCaptureFlow  [checklist]
-//   004009cc  Guardian::RequestSceneRealignmentFlow  [checklist]
-//   00305930  GuardianFloor::BuildFloorPaintings  [checklist]
-//   00308280  GuardianFloorPaintings::Draw  [checklist]
-//   00309048  GuardianFloorPointer::Draw  [checklist]
-//   00309278  GuardianFloorPointer::DrawPssVariant  [checklist]
-//   00309f8c  GuardianFramebuffer__FUN_00309f8c  [neighbor]
-//   0033fb0c  GuardianPlayspaceScanRenderer__FUN_0033fb0c  [neighbor]
-//   0033fb18  GuardianPlayspaceScanRenderer__FUN_0033fb18  [neighbor]
-//   0033fc40  GuardianPlayspaceScanRenderer::UpdateVoxelData  [tag]
-//   00309824  GuardianRender::CreateLayerFramebuffer  [checklist]
-//   00309e6c  GuardianRender::FreeRenderTargets  [checklist]
-//   0034326c  GuardianRender::MrUpdateThreadEntry  [checklist]
-//   003432ac  GuardianRender::MrUpdateThreadMain  [checklist]
-//   00343dbc  GuardianRender::RenderThreadEntry  [checklist]
-//   00343dfc  GuardianRender::RenderThreadMain  [checklist]
-//   00344b08  GuardianRender::Initialize  [checklist]
-//   003450fc  GuardianRender__FUN_003450fc  [neighbor]
-//   00345104  GuardianRender__FUN_00345104  [neighbor]
-//   003451c4  GuardianRender::InitMrSession  [checklist]
-//   00345298  GuardianRender::SendBoundaryIfDirty  [checklist]
-//   0034536c  GuardianRender__FUN_0034536c  [neighbor]
-//   0034543c  GuardianRender__FUN_0034543c  [neighbor]
-//   00345570  GuardianRender__FUN_00345570  [neighbor]
-//   003456b8  GuardianRender::StartThreads  [checklist]
-//   0034592c  GuardianRender__FUN_0034592c  [neighbor]
-//   00345a50  GuardianRender__FUN_00345a50  [neighbor]
-//   00345b80  GuardianRender__FUN_00345b80  [neighbor]
-//   00345e4c  GuardianRender::InitGlContext  [checklist]
-//   00346314  GuardianRender::ShutdownGlContext  [checklist]
-//   003463d4  GuardianRender::RecreateEyeTargets  [checklist]
-//   0034644c  GuardianRender::RebuildFramebuffers  [checklist]
-//   003464ec  GuardianRender::InitGlResources  [checklist]
-//   0034667c  GuardianRender::TeardownGlResources  [checklist]
-//   00346780  GuardianRender__FUN_00346780  [neighbor]
-//   003467ac  GuardianRender__FUN_003467ac  [neighbor]
-//   00347070  GuardianRender__FUN_00347070  [neighbor]
-//   00347470  GuardianRender::BeginFrame  [checklist]
+//   004f19b4  (anonymous_namespace)::itanium_demangle::ParameterPackExpansion::ParameterPackExpansion  [symbol]
+//   004f8c80  (anonymous_namespace)::itanium_demangle::ParameterPackExpansion::ParameterPackExpansion_Constructor_or_Destructor  [symbol]
+//   004f7098  (anonymous_namespace)::itanium_demangle::PointerToMemberConversionExpr::PointerToMemberConversionExpr  [symbol]
+//   004f713c  (anonymous_namespace)::itanium_demangle::PostfixExpr::PostfixExpr  [symbol]
+//   004f68b0  (anonymous_namespace)::itanium_demangle::PrefixExpr::PrefixExpr  [symbol]
+//   004f6ac8  (anonymous_namespace)::itanium_demangle::QualifiedName::QualifiedName  [symbol]
+//   004f1954  (anonymous_namespace)::itanium_demangle::SpecialName::SpecialName  [symbol]
+//   004f326c  (anonymous_namespace)::itanium_demangle::SpecialSubstitution::SpecialSubstitution  [symbol]
+//   004f3bd4  (anonymous_namespace)::itanium_demangle::StructuredBindingName::StructuredBindingName  [symbol]
+//   004f74b4  (anonymous_namespace)::itanium_demangle::SubobjectExpr::SubobjectExpr  [symbol]
+//   004f3418  (anonymous_namespace)::itanium_demangle::TemplateArgs::TemplateArgs  [symbol]
+//   004f8234  (anonymous_namespace)::itanium_demangle::TemplateTemplateParamDecl::TemplateTemplateParamDecl  [symbol]
+//   0030584c  BoundaryRenderer::ReleaseGlResources  [checklist]
+//   00305bb4  BoundaryRenderer::RebuildSegmentMeshes  [checklist]
+//   00305da8  BoundaryRenderer::BuildFloorOutlineMesh  [checklist]
+//   00305dbc  BoundaryRenderer::ResetSubRenderer  [checklist]
+//   00305dc4  BoundaryRenderer::DrawPassA  [checklist]
+//   00305e70  BoundaryRenderer::DrawPassB  [checklist]
+//   00306134  BoundaryRenderer::SetColorParams  [checklist]
+//   003cc4b0  BoundaryRenderer::SetWallShaders  [checklist]
+//   002cd988  DebugDraw::CreateLineProgram  [checklist]
+//   002cda18  DebugDraw::BuildLineMesh  [checklist]
+//   002d7c18  DebugText::Init  [checklist]
+//   002d7dd8  DebugText::BuildMesh  [checklist]
+//   00305744  FloorBuilder::StartThread  [checklist]
+//   00305894  FloorBuilder::StopThread  [checklist]
+//   00306820  FloorBuilder::ThreadEntry  [checklist]
+//   00306860  FloorBuilder::RunLoop  [checklist]
+//   00306a2c  FloorBuilder::ComputeFloorMeshIndices  [tag]
+//   002dc568  GlProgram__FUN_002dc568  [neighbor]
+//   002da778  GlUtil::DrainGlErrors  [checklist]
+//   002dc054  GlUtil::CompileProgramWrapper  [checklist]
+//   002dc07c  GlUtil::BuildShaderProgram  [checklist]
+//   002dc5bc  GlUtil::CompileShader  [checklist]
+//   0039e4b4  GlUtil::CompileProgramEs300  [checklist]
+//   003c2cd0  GlUtil::CreateSrgbRepeatTexture  [checklist]
+//   003c2e00  GlUtil::LoadTextureFromImageBuffer  [checklist]
+//   002e53c8  Glue::ClearRingVector  [checklist]
+//   002eb95c  Glue::RegisterSpatialAnchorLogCategory  [checklist]
+//   002ecbf4  Glue::StdFunctionTarget  [checklist]
+//   002ecdac  Glue::StdFunctionTarget  [checklist]
+//   002f4508  Glue::StdFunctionTarget  [checklist]
+//   002f6494  Glue::DispatchReflectionEvent  [checklist]
+//   002f6578  Glue::StdFunctionTarget  [checklist]
+//   002f89e8  Glue::Thunk  [checklist]
+//   002ffbbc  Glue::StdFunctionTarget  [checklist]
+//   00301c34  Glue::StdFunctionTarget  [checklist]
+//   0030c704  Glue::StdFunctionTarget  [checklist]
+//   00314be8  Glue::StdFunctionTarget  [checklist]
+//   00314e18  Glue::StdFunctionTarget  [checklist]
+//   00314f5c  Glue::StdFunctionTarget  [checklist]
+//   003150a0  Glue::StdFunctionTarget  [checklist]
+//   00328914  Glue::StdFunctionTarget  [checklist]
+//   003336b4  Glue::StoreComputedValue  [checklist]
+//   00333930  Glue::StdFunctionTarget  [checklist]
+//   00333f1c  Glue::StdFunctionTarget  [checklist]
+//   00336bf8  Glue::StdFunctionTarget  [checklist]
+//   0033ea84  Glue::StdFunctionTarget_PassthroughMgrCallback  [checklist]
+//   0033f940  Glue::StdFunctionTarget_OnDemandCallback  [checklist]
+//   00354850  Glue::Thunk  [checklist]
+//   0035eeec  Glue::SerializeGuardianRemoteInfo  [checklist]
+//   003619f4  Glue::ServerStateGetter  [checklist]
+//   003620a8  Glue::ServerStateGetter  [checklist]
+//   0036285c  Glue::ServerStateGetter  [checklist]
+//   003631cc  Glue::ServerStateGetter  [checklist]
+//   00363c78  Glue::SerializeGuardianPackageInfo  [checklist]
+//   00363ec0  Glue::SerializeGuardianSystemAndMapState  [checklist]
+//   00364350  Glue::SerializeGuardianParamValues  [checklist]
 
-// ==== 003bb99c  FUN_003bb99c  size=404
+// ==== 004f19b4  (anonymous_namespace)::itanium_demangle::ParameterPackExpansion::ParameterPackExpansion  size=2388
 
-uint FUN_003bb99c(undefined8 param_1,undefined8 param_2,undefined8 param_3,int param_4)
+/* WARNING: Type propagation algorithm not settling */
+
+ParameterPackExpansion * __thiscall
+(anonymous_namespace)::itanium_demangle::ParameterPackExpansion::ParameterPackExpansion
+          (ParameterPackExpansion *this,undefined8 param_1,long param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  long lVar1;
-  uint uVar2;
-  long *plVar3;
-  ulong uVar4;
-  int local_c0;
-  short local_bc [2];
-  undefined **local_b8;
-  undefined2 local_b0;
-  undefined8 local_a8;
-  undefined8 uStack_a0;
-  undefined8 local_98;
-  undefined8 uStack_90;
-  undefined8 local_88;
-  undefined8 uStack_80;
-  undefined8 local_78;
-  undefined8 uStack_70;
-  undefined8 local_68;
-  undefined8 uStack_60;
-  undefined8 local_58;
-  long lStack_50;
-  long local_48;
-  
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  plVar3 = (long *)FUN_003a2000();
-  local_b0 = 1;
-  lStack_50 = (long)param_4;
-  uStack_a0 = 0;
-  local_a8 = 0;
-  uStack_90 = 0;
-  local_98 = 0;
-  uStack_80 = 0;
-  local_88 = 0;
-  uStack_70 = 0;
-  local_78 = 0;
-  uStack_60 = 0;
-  local_68 = 0;
-  local_b8 = &PTR_FUN_0050b038;
-  local_bc[0] = 0;
-  local_58 = param_3;
-  uVar4 = FUN_002f5ff8(&local_b8,local_bc,2);
-  if ((uVar4 & 1) == 0) {
-    __android_log_print(5,"REFLECT [RUNTIMEIPC]","GetServerStateValue: Failed to read version: %s",
-                        param_1);
-  }
-  else if (local_bc[0] == 1) {
-    local_c0 = 0;
-    uVar4 = FUN_002f5ff8(&local_b8,&local_c0,4);
-    if ((uVar4 & 1) == 0) {
-      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Failed to serialize hash: %s",param_1
-                         );
-    }
-    else {
-      if ((int)plVar3[3] == local_c0) {
-        uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_2,&local_b8);
-        goto LAB_003bbaf8;
-      }
-      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: hash mismatch: %s",param_1);
-    }
-  }
-  else {
-    __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Invalid version: %i, %s",local_bc[0],
-                        param_1);
-  }
-  uVar2 = 0;
-LAB_003bbaf8:
-  FUN_002f7440(&local_b8);
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return uVar2 & 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003bbb48  FUN_003bbb48  size=164
-
-uint FUN_003bbb48(undefined8 param_1,undefined8 param_2)
-
-{
-  long lVar1;
-  uint uVar2;
-  long *plVar3;
-  ulong uVar4;
-  undefined2 local_3c [2];
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  local_3c[0] = 1;
-  FUN_002f5ff8(param_1,local_3c,2);
-  plVar3 = (long *)FUN_003a2000();
-  uVar4 = FUN_002f5ff8(param_1,plVar3 + 3,4);
-  if ((uVar4 & 1) == 0) {
-    uVar2 = 0;
-  }
-  else {
-    uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_2,param_1);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return uVar2 & 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003bc718  FUN_003bc718  size=28
-
-undefined8 FUN_003bc718(undefined8 param_1)
-
-{
-  FUN_003bc938(param_1,param_1);
-  return 0;
-}
-
-
-// ==== 003c68a8  FUN_003c68a8  size=80
-
-long FUN_003c68a8(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "NSt6__ndk16__bindIMN3OVR8Guardian26GuardianTransformHierarchyEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
-      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
-                           "NSt6__ndk16__bindIMN3OVR8Guardian26GuardianTransformHierarchyEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
-                          ), iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003cbd84  FUN_003cbd84  size=80
-
-long FUN_003cbd84(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "NSt6__ndk16__bindIMN3OVR8Guardian21GuardianVisibilityMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
-      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
-                           "NSt6__ndk16__bindIMN3OVR8Guardian21GuardianVisibilityMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
-                          ), iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003d5490  FUN_003d5490  size=8
-
-void FUN_003d5490(long param_1)
-
-{
-  FUN_003d52c8(param_1 + -0xe8);
-  return;
-}
-
-
-// ==== 003d7eb0  FUN_003d7eb0  size=8
-
-void FUN_003d7eb0(long param_1)
-
-{
-  FUN_003d7d90(param_1 + -0xe8);
-  return;
-}
-
-
-// ==== 003e70b8  FUN_003e70b8  size=192
-
-undefined * FUN_003e70b8(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-                    /* catch() { ... } // from try @ 003e6ff0 with catch @ 003e70c8 */
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* catch() { ... } // from try @ 003e6fe0 with catch @ 003e70d8 */
-                    /* catch() { ... } // from try @ 003e7018 with catch @ 003e70dc */
-  if (((DAT_0053f8a0 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053f8a0), iVar2 != 0)) {
-    local_30 = 0x80;
-    local_34[0] = 1;
-    FUN_003e71ac(&local_50);
-    FUN_003b4ca4(&DAT_0053f840,"GuardianSurfaceTransform",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053f8a0);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053f840;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e7304  FUN_003e7304  size=188
-
-undefined * FUN_003e7304(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053f908 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053f908), iVar2 != 0)) {
-    local_30 = 0x2c;
-    local_34[0] = 0;
-    FUN_003e73f4(&local_50);
-    FUN_003eedf0(&DAT_0053f8a8,"GuardianRemoteInfo",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053f908);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053f8a8;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e74d4  FUN_003e74d4  size=192
-
-undefined * FUN_003e74d4(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053f970 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053f970), iVar2 != 0)) {
-    local_30 = 0xa0;
-    local_34[0] = 1;
-    FUN_003e75c8(&local_50);
-    FUN_003b4454(&DAT_0053f910,"GuardianSurfaceData",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053f970);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053f910;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e7a48  FUN_003e7a48  size=224
-
-undefined * FUN_003e7a48(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_70;
-  void *local_68;
-  undefined1 local_54 [4];
-  undefined8 local_50;
-  char *pcStack_48;
-  undefined8 local_40;
-  undefined8 local_38;
-  undefined4 local_30;
-  long local_28;
-  
-                    /* try { // try from 003e7a54 to 004e7acb has its CatchHandler @ 003e7a08 */
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053fb10 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053fb10), iVar2 != 0)) {
-                    /* catch() { ... } // from try @ 003e7a44 with catch @ 003e7ab0 */
-    local_54[0] = 0;
-    local_50 = 1;
-    pcStack_48 = "OnBoot";
-    local_40 = 0;
-    local_38 = FUN_00361954();
-                    /* try { // try from 003e7acc to 004e7b67 has its CatchHandler @ 003e7acc
-                       catch() { ... } // from try @ 003e7acc with catch @ 003e7acc
-                       catch() { ... } // from try @ 003e7b70 with catch @ 003e7acc */
-    local_30 = 0;
-    FUN_003b8d04(&local_70,&pcStack_48,&local_28);
-    FUN_003b4a44(&DAT_0053fab0,"BroadcastInitGuardianServiceEventData",&local_50,local_54,&local_70)
-    ;
-    if (local_70 != (void *)0x0) {
-      local_68 = local_70;
-      operator_delete(local_70);
-    }
-    __cxa_guard_release(&DAT_0053fb10);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053fab0;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e7cd8  FUN_003e7cd8  size=188
-
-undefined * FUN_003e7cd8(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053fbe0 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053fbe0), iVar2 != 0)) {
-    local_30 = 8;
-    local_34[0] = 0;
-    FUN_003e7dc8(&local_50);
-    FUN_003b46b4(&DAT_0053fb80,"GuardianSetConfigParamReq",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-                    /* catch() { ... } // from try @ 003e7d10 with catch @ 003e7d88 */
-    __cxa_guard_release(&DAT_0053fbe0);
-  }
-                    /* try { // try from 003e7d10 to 004e7d17 has its CatchHandler @ 003e7d88 */
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-                    /* try { // try from 003e7d18 to 004e7dc3 has its CatchHandler @ 003e7c74 */
-    return &DAT_0053fb80;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e7e54  FUN_003e7e54  size=188
-
-undefined * FUN_003e7e54(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-                    /* try { // try from 003e7e60 to 004e7e67 has its CatchHandler @ 003e7ed8 */
-  lVar1 = tpidr_el0;
-                    /* try { // try from 003e7e68 to 004e7f13 has its CatchHandler @ 003e7dc4 */
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053fc48 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053fc48), iVar2 != 0)) {
-    local_30 = 0x18;
-    local_34[0] = 0;
-    FUN_003e7f44(&local_50);
-                    /* catch() { ... } // from try @ 003e7e60 with catch @ 003e7ed8 */
-    FUN_003b4584(&DAT_0053fbe8,"ForceGuardianVisibleReq",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053fc48);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053fbe8;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e84d4  FUN_003e84d4  size=224
-
-undefined * FUN_003e84d4(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_70;
-  void *local_68;
-  undefined1 local_54 [4];
-  undefined8 local_50;
-  char *pcStack_48;
-  undefined8 local_40;
-  undefined8 local_38;
-  undefined4 local_30;
-  long local_28;
-  
-                    /* try { // try from 003e84e0 to 004e84eb has its CatchHandler @ 003e87ec */
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  if (((DAT_0053fde8 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053fde8), iVar2 != 0)) {
-    local_54[0] = 0;
-    local_50 = 0x100;
-    pcStack_48 = "PackageName";
-                    /* try { // try from 003e854c to 004e8557 has its CatchHandler @ 003e87d8 */
-    local_40 = 0;
-    local_38 = FUN_003fcb68();
-    local_30 = 0;
-    FUN_003b8d04(&local_70,&pcStack_48,&local_28);
-    FUN_003b4454(&DAT_0053fd88,"GuardianPackageInfo",&local_50,local_54,&local_70);
-                    /* try { // try from 003e8594 to 004e859f has its CatchHandler @ 003e87e4 */
-    if (local_70 != (void *)0x0) {
-      local_68 = local_70;
-      operator_delete(local_70);
-    }
-    __cxa_guard_release(&DAT_0053fde8);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053fd88;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e85e8  FUN_003e85e8  size=188
-
-undefined * FUN_003e85e8(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 003e8608 to 004e8613 has its CatchHandler @ 003e87e0 */
-  if (((DAT_0053fe50 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053fe50), iVar2 != 0)) {
-                    /* try { // try from 003e8650 to 004e865b has its CatchHandler @ 003e87d0 */
-    local_30 = 2;
-    local_34[0] = 0;
-    FUN_003e86d8(&local_50);
-    FUN_003b46b4(&DAT_0053fdf0,"GuardianSystemAndMapState",&local_30,local_34,&local_50);
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-                    /* try { // try from 003e868c to 004e8697 has its CatchHandler @ 003e87dc */
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053fe50);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return &DAT_0053fdf0;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003e8764  FUN_003e8764  size=188
-
-undefined * FUN_003e8764(void)
-
-{
-  long lVar1;
-  int iVar2;
-  void *local_50;
-  void *local_48;
-  undefined1 local_34 [4];
-  undefined8 local_30;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* catch() { ... } // from try @ 003e86b4 with catch @ 003e87c0 */
-                    /* catch() { ... } // from try @ 003e8188 with catch @ 003e87c4 */
-  if (((DAT_0053feb8 & 1) == 0) && (iVar2 = __cxa_guard_acquire(&DAT_0053feb8), iVar2 != 0)) {
-                    /* catch() { ... } // from try @ 003e8144 with catch @ 003e87cc */
-    local_30 = 0x44;
-                    /* catch() { ... } // from try @ 003e8650 with catch @ 003e87d0 */
-    local_34[0] = 0;
-                    /* catch() { ... } // from try @ 003e85dc with catch @ 003e87d4 */
-                    /* catch() { ... } // from try @ 003e854c with catch @ 003e87d8 */
-    FUN_003e8854(&local_50);
-                    /* catch() { ... } // from try @ 003e868c with catch @ 003e87dc */
-                    /* catch() { ... } // from try @ 003e8608 with catch @ 003e87e0 */
-                    /* catch() { ... } // from try @ 003e8594 with catch @ 003e87e4 */
-                    /* catch() { ... } // from try @ 003e849c with catch @ 003e87e8 */
-                    /* catch() { ... } // from try @ 003e84e0 with catch @ 003e87ec */
-                    /* catch() { ... } // from try @ 003e8470 with catch @ 003e87f0 */
-                    /* catch() { ... } // from try @ 003e8384 with catch @ 003e87f4 */
-                    /* catch() { ... } // from try @ 003e83c8 with catch @ 003e87f8 */
-    FUN_003b4454(&DAT_0053fe58,"GuardianParamValues",&local_30,local_34,&local_50);
-                    /* catch() { ... } // from try @ 003e8358 with catch @ 003e87fc */
-                    /* catch() { ... } // from try @ 003e8298 with catch @ 003e8800 */
-    if (local_50 != (void *)0x0) {
-      local_48 = local_50;
-      operator_delete(local_50);
-    }
-    __cxa_guard_release(&DAT_0053feb8);
-  }
-                    /* catch() { ... } // from try @ 003e8754 with catch @ 003e8790 */
-                    /* catch() { ... } // from try @ 003e86d0 with catch @ 003e8794 */
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-                    /* catch() { ... } // from try @ 003e86c0 with catch @ 003e87b0 */
-    return &DAT_0053fe58;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003fb11c  FUN_003fb11c  size=80
-
-long FUN_003fb11c(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5gssdk37BroadcastInitGuardianServiceEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"
-      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
-                           "NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5gssdk37BroadcastInitGuardianServiceEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"
-                          ), iVar1 == 0)) {
-    param_1 = param_1 + 0x18;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fbf2c  FUN_003fbf2c  size=144
-
-undefined8 * FUN_003fbf2c(void)
-
-{
-  int iVar1;
-  
-                    /* try { // try from 003fbf2c to 004fbf33 has its CatchHandler @ 003fbf68 */
-                    /* try { // try from 003fbf34 to 004fbf9f has its CatchHandler @ 003fbea0 */
-                    /* catch() { ... } // from try @ 003fbf2c with catch @ 003fbf68 */
-  if (((DAT_00541858 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_00541858), iVar1 != 0)) {
-                    /* catch() { ... } // from try @ 003fbee8 with catch @ 003fbf84 */
-    DAT_00541838 = "std::vector<>";
-    DAT_00541840 = 0x18;
-    DAT_00541848 = 0xde32e6b1;
-    DAT_0054184c = 0;
-    DAT_00541830 = &DAT_005164e0;
-    DAT_00541850 = FUN_003e70b8();
-    __cxa_guard_release(&DAT_00541858);
-  }
-  return &DAT_00541830;
-}
-
-
-// ==== 003fc4fc  FUN_003fc4fc  size=144
-
-undefined8 * FUN_003fc4fc(void)
-
-{
-  int iVar1;
-  
-  if (((DAT_00541888 & 1) == 0) && (iVar1 = __cxa_guard_acquire(&DAT_00541888), iVar1 != 0)) {
-                    /* try { // try from 003fc53c to 004fc547 has its CatchHandler @ 003fc670 */
-                    /* try { // try from 003fc548 to 004fc577 has its CatchHandler @ 003fc3a4 */
-    DAT_00541868 = "std::array<>";
-    DAT_00541870 = 0x60;
-    DAT_00541878 = 0x8037a05d;
-    DAT_0054187c = 0;
-    DAT_00541860 = &PTR_FUN_00516538;
-    DAT_00541880 = FUN_003e768c();
-                    /* try { // try from 003fc578 to 004fc583 has its CatchHandler @ 003fc66c */
-                    /* try { // try from 003fc584 to 004fc68b has its CatchHandler @ 003fc3a4 */
-    __cxa_guard_release(&DAT_00541888);
-  }
-  return &DAT_00541860;
-}
-
-
-// ==== 003fd8f4  FUN_003fd8f4  size=80
-
-long FUN_003fd8f4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* catch() { ... } // from try @ 003fd850 with catch @ 003fd8fc */
-                    /* catch() { ... } // from try @ 003fd998 with catch @ 003fd910 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_0") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_0"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fda98  FUN_003fda98  size=80
-
-long FUN_003fda98(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_1") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_1"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fdc24  FUN_003fdc24  size=80
-
-long FUN_003fdc24(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_2") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_2"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fddbc  FUN_003fddbc  size=80
-
-long FUN_003fddbc(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_3") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_3"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fdf54  FUN_003fdf54  size=80
-
-long FUN_003fdf54(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* catch() { ... } // from try @ 003fde94 with catch @ 003fdf7c */
-                    /* catch() { ... } // from try @ 003fde8c with catch @ 003fdf80 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_4") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_4"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe11c  FUN_003fe11c  size=80
-
-long FUN_003fe11c(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_5") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_5"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe2a4  FUN_003fe2a4  size=80
-
-long FUN_003fe2a4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* try { // try from 003fe2c0 to 004fe2f7 has its CatchHandler @ 003fe3e4 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_6") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_6"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe3f0  FUN_003fe3f0  size=80
-
-long FUN_003fe3f0(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* catch() { ... } // from try @ 003fe1f8 with catch @ 003fe3f0 */
-                    /* catch() { ... } // from try @ 003fe1e8 with catch @ 003fe3f4 */
-                    /* catch() { ... } // from try @ 003fe1d0 with catch @ 003fe40c */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_7") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_7"),
-     iVar1 == 0)) {
-                    /* catch() { ... } // from try @ 003fe4b4 with catch @ 003fe430 */
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe520  FUN_003fe520  size=80
-
-long FUN_003fe520(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_8") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_8"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe670  FUN_003fe670  size=80
-
-long FUN_003fe670(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* try { // try from 003fe698 to 004fe6a3 has its CatchHandler @ 003fe730 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_9") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE3$_9"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe7c4  FUN_003fe7c4  size=80
-
-long FUN_003fe7c4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_10") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_10"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fe950  FUN_003fe950  size=80
-
-long FUN_003fe950(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_11") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_11"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003feadc  FUN_003feadc  size=80
-
-long FUN_003feadc(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* catch() { ... } // from try @ 003fea88 with catch @ 003feb00 */
-                    /* catch() { ... } // from try @ 003fea94 with catch @ 003feb04 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_12") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_12"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003fed48  FUN_003fed48  size=80
-
-long FUN_003fed48(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_13") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_13"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003feee4  FUN_003feee4  size=80
-
-long FUN_003feee4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_14") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_14"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff09c  FUN_003ff09c  size=80
-
-long FUN_003ff09c(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_15") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_15"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff234  FUN_003ff234  size=80
-
-long FUN_003ff234(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_16") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_16"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff3cc  FUN_003ff3cc  size=80
-
-long FUN_003ff3cc(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_17") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_17"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff55c  FUN_003ff55c  size=80
-
-long FUN_003ff55c(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_18") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_18"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff7d0  FUN_003ff7d0  size=80
-
-long FUN_003ff7d0(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_19") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_19"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ff9e8  FUN_003ff9e8  size=80
-
-long FUN_003ff9e8(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_20") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_20"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ffb74  FUN_003ffb74  size=80
-
-long FUN_003ffb74(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_21") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_21"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ffd00  FUN_003ffd00  size=80
-
-long FUN_003ffd00(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_22") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_22"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-                    /* catch() { ... } // from try @ 003ffcc0 with catch @ 003ffd38 */
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 003ffeb8  FUN_003ffeb8  size=80
-
-long FUN_003ffeb8(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_23") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_23"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 00400054  FUN_00400054  size=80
-
-long FUN_00400054(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_24") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_24"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 004001a4  FUN_004001a4  size=80
-
-long FUN_004001a4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_25") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_25"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 00400340  FUN_00400340  size=80
-
-long FUN_00400340(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_26") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_26"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 004005d8  FUN_004005d8  size=80
-
-long FUN_004005d8(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_27") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_27"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 00400770  FUN_00400770  size=80
-
-long FUN_00400770(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_28") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_28"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 0040093c  FUN_0040093c  size=80
-
-long FUN_0040093c(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_29") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_29"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-                    /* try { // try from 00400980 to 0050098b has its CatchHandler @ 00400ab4 */
-  return param_1;
-}
-
-
-// ==== 00400ac4  FUN_00400ac4  size=80
-
-long FUN_00400ac4(long param_1,long param_2)
-
-{
-  int iVar1;
-  
-                    /* try { // try from 00400ad0 to 00500bbf has its CatchHandler @ 00400ad0
-                       catch() { ... } // from try @ 00400ad0 with catch @ 00400ad0
-                       catch() { ... } // from try @ 00400bd0 with catch @ 00400ad0 */
-  if ((*(char **)(param_2 + 8) ==
-       "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_30") ||
-     (iVar1 = strcmp(*(char **)(param_2 + 8),
-                     "ZN5gssdk17GuardianSDKServer10InitServerEP7_JavaVMP7_JNIEnvP8_jobjectE4$_30"),
-     iVar1 == 0)) {
-    param_1 = param_1 + 8;
-  }
-  else {
-    param_1 = 0;
-  }
-  return param_1;
-}
-
-
-// ==== 0036fbf4  FUN_0036fbf4  size=404
-
-void FUN_0036fbf4(long param_1)
-
-{
-  long lVar1;
-  ulong uVar2;
-  long lVar3;
-  undefined8 local_58;
-  __shared_weak_count *local_50;
-  float local_44;
-  float local_3c;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  local_3c = 0.0;
-  uVar2 = (**(code **)(**(long **)(param_1 + 0x138) + 0x1f8))(*(long **)(param_1 + 0x138),&local_3c)
-  ;
-  if ((uVar2 & 1) == 0) {
-    (**(code **)(**(long **)(param_1 + 0x128) + 0xb0))(&local_58);
-    local_3c = local_44 + -1.15;
-    FUN_002d140c((double)local_3c,4,
-                 "arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp"
-                 ,"getGroundPlaneHeight FAILED. HMD height: %2.2f");
-    (**(code **)(**(long **)(param_1 + 0x138) + 0x150))(&local_58);
-    FUN_002dfc5c(local_3c,local_58);
-    if ((local_50 != (__shared_weak_count *)0x0) &&
-       (lVar3 = FUN_005061a0(0xffffffffffffffff,local_50 + 8), lVar3 == 0)) {
-      (**(code **)(*(long *)local_50 + 0x10))(local_50);
-      std::__ndk1::__shared_weak_count::__release_weak(local_50);
-    }
-  }
-  else {
-    FUN_002d140c((double)local_3c,4,
-                 "arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp"
-                 ,"getGroundPlaneHeight SUCCESS. Auto height: %2.2f");
-    (**(code **)(**(long **)(param_1 + 0x138) + 0x150))(&local_58);
-    FUN_002dfc5c(local_3c,local_58);
-    if ((local_50 != (__shared_weak_count *)0x0) &&
-       (lVar3 = FUN_005061a0(0xffffffffffffffff,local_50 + 8), lVar3 == 0)) {
-      (**(code **)(*(long *)local_50 + 0x10))(local_50);
-      std::__ndk1::__shared_weak_count::__release_weak(local_50);
-    }
-    FUN_0036fdc8(local_3c,param_1);
-  }
-  (**(code **)(**(long **)(param_1 + 0x120) + 0x230))(*(long **)(param_1 + 0x120),0,0);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0037a08c  FUN_0037a08c  size=80
-
-void FUN_0037a08c(long param_1,undefined8 param_2,undefined4 param_3)
-
-{
-  switch(param_3) {
-  case 0:
-    FUN_0037f494(param_1 + 0x578);
-    return;
-  case 1:
-    FUN_00380b28(param_1 + 0x578);
-    return;
-  case 2:
-    FUN_00381298(param_1 + 0x578);
-    return;
-  case 3:
-    return;
-  default:
-    FUN_0037e410(param_1 + 0x578,param_2,param_1 + 0x268);
-    return;
-  }
-}
-
-
-// ==== 003ca35c  FUN_003ca35c  size=172
-
-void FUN_003ca35c(undefined8 param_1)
-
-{
-  ulong uVar1;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianVisibilityMgr::UpdateAllAlphas");
-    FUN_003cb70c(param_1);
-    FUN_003cb780(param_1);
-    FUN_003cb7f8(param_1);
-    FUN_003cb870(param_1);
-    FUN_003cb8e8(param_1);
-    FUN_003cb960(param_1);
-    FUN_003cb9d8(param_1);
-    ATrace_endSection();
-    return;
-  }
-  FUN_003cb70c(param_1);
-  FUN_003cb780(param_1);
-  FUN_003cb7f8(param_1);
-  FUN_003cb870(param_1);
-  FUN_003cb8e8(param_1);
-  FUN_003cb960(param_1);
-  FUN_003cb9d8(param_1);
-  return;
-}
-
-
-// ==== 003ca40c  FUN_003ca40c  size=324
-
-void FUN_003ca40c(long param_1)
-
-{
-  bool bVar1;
-  byte bVar2;
-  int iVar3;
-  ulong uVar4;
+  ParameterPackExpansion_vftable *pPVar1;
+  ParameterPackExpansion_vftable *pPVar2;
+  char cVar3;
+  undefined1 uVar4;
   ulong uVar5;
-  long lVar6;
-  
-  uVar4 = ATrace_isEnabled();
-  if ((uVar4 & 1) != 0) {
-    ATrace_beginSection("GuardianVisibilityMgr::CalculateGuardianVisibility");
-  }
-  *(undefined2 *)(param_1 + 0x68) = 0;
-  *(undefined8 *)(param_1 + 0x60) = 0;
-  uVar5 = FUN_003cb510(param_1);
-  if ((uVar5 & 1) != 0) {
-    lVar6 = *(long *)(param_1 + 0xa8);
-    *(bool *)(param_1 + 0x60) = *(float *)(lVar6 + 0xc580) != 0.0;
-    *(bool *)(param_1 + 0x61) = *(float *)(lVar6 + 0xc5b0) != 0.0;
-    *(bool *)(param_1 + 0x62) = *(float *)(lVar6 + 0xc584) != 0.0;
-    *(bool *)(param_1 + 99) = *(float *)(lVar6 + 0xc5b8) != 0.0;
-    *(bool *)(param_1 + 100) = *(float *)(lVar6 + 0xc5ac) != 0.0;
-    *(bool *)(param_1 + 0x65) = *(float *)(lVar6 + 0xc5b4) != 0.0;
-    uVar5 = (**(code **)(**(long **)(param_1 + 0x88) + 0x58))(*(long **)(param_1 + 0x88),0);
-    if ((uVar5 & 1) == 0) {
-      bVar2 = 0;
-    }
-    else {
-      bVar2 = (**(code **)(**(long **)(param_1 + 0xa0) + 0x50))();
-    }
-    *(byte *)(param_1 + 0x66) = bVar2 & 1;
-    uVar5 = (**(code **)(**(long **)(param_1 + 0x78) + 0x20))(*(long **)(param_1 + 0x78));
-    if ((uVar5 & 1) == 0) {
-      bVar1 = false;
-    }
-    else {
-      iVar3 = (**(code **)(**(long **)(param_1 + 0x78) + 0x10))();
-      bVar1 = iVar3 == 3;
-    }
-    *(bool *)(param_1 + 0x67) = bVar1;
-    lVar6 = FUN_002cd194();
-    *(bool *)(param_1 + 0x69) = *(long *)(lVar6 + 0x40) != 0;
-  }
-  if ((uVar4 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return;
-}
-
-
-// ==== 003fb3e0  FUN_003fb3e0  size=368
-
-uint FUN_003fb3e0(long param_1,undefined4 param_2,long *param_3,undefined8 param_4,uint param_5)
-
-{
-  long lVar1;
-  uint uVar2;
-  long *plVar3;
-  undefined2 local_d4 [2];
-  undefined **local_d0;
-  undefined2 local_c8;
-  undefined8 local_c0;
-  undefined8 uStack_b8;
-  undefined8 uStack_b0;
-  undefined8 uStack_a8;
-  undefined8 local_a0;
-  undefined8 uStack_98;
-  undefined8 uStack_90;
-  undefined8 uStack_88;
-  undefined8 local_80;
-  undefined8 uStack_78;
-  void *local_70;
-  void *local_68;
-  undefined8 uStack_60;
-  long local_58;
-  
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  plVar3 = (long *)FUN_003e7a48();
-  if (plVar3 == (long *)0x0) {
-    uVar2 = 0;
-  }
-  else {
-    local_c8 = 0;
-    local_68 = (void *)0x0;
-    uStack_60 = 0;
-    local_70 = (void *)0x0;
-    uStack_b8 = 0;
-    local_c0 = 0;
-    uStack_a8 = 0;
-    uStack_b0 = 0;
-    uStack_98 = 0;
-    local_a0 = 0;
-    uStack_88 = 0;
-    uStack_90 = 0;
-    uStack_78 = 0;
-    local_80 = 0;
-    local_d0 = &PTR_FUN_0050f218;
-    local_d4[0] = 1;
-    FUN_002f5ff8(&local_d0,local_d4,2);
-    FUN_002f5ff8(&local_d0,*param_3 + 0x10,4);
-    FUN_002f5ff8(&local_d0,plVar3 + 3,4);
-    (**(code **)(*plVar3 + 0x28))(plVar3,param_4,&local_d0);
-    if ((param_5 & 1) == 0) {
-      uVar2 = ipc_PostClientEvent(*(undefined4 *)(param_1 + 0x20),param_2,local_70,
-                                  (int)local_68 - (int)local_70);
-    }
-    else {
-      uVar2 = ipc_PostClientPrivateEvent(*(undefined4 *)(param_1 + 0x20),param_2);
-    }
-    if ((uVar2 & 1) == 0) {
-      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ipc_PostClientEvent FAILED: %s",
-                          *(undefined8 *)(*param_3 + 8));
-    }
-    local_d0 = &PTR_FUN_0050f218;
-    if (local_70 != (void *)0x0) {
-      local_68 = local_70;
-      operator_delete(local_70);
-    }
-    FUN_002f7440(&local_d0);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_58) {
-    return uVar2 & 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003fd984  FUN_003fd984  size=208
-
-undefined8 FUN_003fd984(undefined8 param_1,undefined4 *param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-                    /* try { // try from 003fd990 to 004fd997 has its CatchHandler @ 003fd9d4 */
-                    /* try { // try from 003fd998 to 004fd9fb has its CatchHandler @ 003fd910 */
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::GuardianSetConfigParam");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::GuardianSetConfigParam: %i",*param_2);
-                    /* catch() { ... } // from try @ 003fd990 with catch @ 003fd9d4 */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-                    /* catch() { ... } // from try @ 003fd96c with catch @ 003fd9e8 */
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  plVar2 = (long *)(**(code **)(*plVar2 + 0x1e8))();
-  (**(code **)(*plVar2 + 0x18))(param_2[1],plVar2,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fdb28  FUN_003fdb28  size=184
-
-undefined8 FUN_003fdb28(undefined8 param_1,undefined4 *param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::StartGuardianSetup");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::StartGuardianSetup");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-                    /* try { // try from 003fdb9c to 004fdceb has its CatchHandler @ 003fdb9c
-                       catch() { ... } // from try @ 003fdb9c with catch @ 003fdb9c
-                       catch() { ... } // from try @ 003fdcf8 with catch @ 003fdb9c
-                       catch() { ... } // from try @ 003fdd34 with catch @ 003fdb9c */
-  (**(code **)(*DAT_0053f678 + 0x120))(DAT_0053f678,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fdcb4  FUN_003fdcb4  size=196
-
-undefined8 FUN_003fdcb4(undefined8 param_1,undefined4 *param_2,undefined4 *param_3)
-
-{
-  undefined4 uVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetGuardianMode");
-  }
-                    /* try { // try from 003fdcec to 004fdcf7 has its CatchHandler @ 003fde1c */
-                    /* try { // try from 003fdcf8 to 004fdd27 has its CatchHandler @ 003fdb9c */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetGuardianMode");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-                    /* try { // try from 003fdd28 to 004fdd33 has its CatchHandler @ 003fde18 */
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-                    /* try { // try from 003fdd34 to 004fde37 has its CatchHandler @ 003fdb9c */
-  uVar1 = (**(code **)(*plVar3 + 0xb8))(plVar3,*param_2);
-  *param_3 = uVar1;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fde4c  FUN_003fde4c  size=196
-
-undefined8 FUN_003fde4c(void)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ClearGuardianData");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ClearGuardianData");
-                    /* try { // try from 003fde8c to 004fde8f has its CatchHandler @ 003fdf80 */
-                    /* try { // try from 003fde94 to 004fdea3 has its CatchHandler @ 003fdf7c */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-                    /* try { // try from 003fdec4 to 004fded3 has its CatchHandler @ 003fdf38 */
-  (**(code **)(*DAT_0053f678 + 0x80))();
-                    /* try { // try from 003fded4 to 004fdfcb has its CatchHandler @ 003fde38 */
-  (**(code **)(*DAT_0053f6d8 + 0x40))();
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fdfe4  FUN_003fdfe4  size=244
-
-undefined8 FUN_003fdfe4(void)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  long *plVar3;
-  undefined8 uVar4;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-                    /* try { // try from 003fe008 to 004fe017 has its CatchHandler @ 003fe0e0 */
-    ATrace_beginSection("GuardianSDKServer::ClearSurfaceData");
-  }
-                    /* try { // try from 003fe018 to 004fe027 has its CatchHandler @ 003fe098 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ClearSurfaceData");
-                    /* try { // try from 003fe028 to 004fe0f3 has its CatchHandler @ 003fdfcc */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar2 = (long *)(**(code **)(*DAT_0053f678 + 0x140))();
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  uVar4 = (**(code **)(*plVar3 + 0x308))();
-  (**(code **)(*plVar2 + 0x40))(plVar2,uVar4);
-                    /* catch() { ... } // from try @ 003fe018 with catch @ 003fe098 */
-  (**(code **)(*DAT_0053f6d8 + 0x40))();
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe1ac  FUN_003fe1ac  size=180
-
-undefined8 FUN_003fe1ac(void)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-                    /* try { // try from 003fe1d0 to 004fe1d7 has its CatchHandler @ 003fe40c */
-    ATrace_beginSection("GuardianSDKServer::ClearReturnPackage");
-  }
-                    /* try { // try from 003fe1e8 to 004fe1ef has its CatchHandler @ 003fe3f4 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ClearReturnPackage");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-                    /* try { // try from 003fe1f8 to 004fe1ff has its CatchHandler @ 003fe3f0 */
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0xe8))();
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe334  FUN_003fe334  size=136
-
-undefined8 FUN_003fe334(undefined8 param_1,undefined4 *param_2)
-
-{
-  ulong uVar1;
-  
-  uVar1 = ATrace_isEnabled();
-                    /* try { // try from 003fe348 to 004fe397 has its CatchHandler @ 003fe3e8 */
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetActiveHand");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetActiveHand");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  (**(code **)(*DAT_0053f6b0 + 0x28))(DAT_0053f6b0,*param_2);
-                    /* try { // try from 003fe398 to 004fe42f has its CatchHandler @ 003fe0f4 */
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe480  FUN_003fe480  size=112
-
-undefined8 FUN_003fe480(undefined8 param_1,undefined8 param_2)
-
-{
-  ulong uVar1;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetGuardianLaserPoseOffset");
-  }
-                    /* try { // try from 003fe4a8 to 004fe4b3 has its CatchHandler @ 003fe4d0 */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-                    /* try { // try from 003fe4b4 to 004fe4ff has its CatchHandler @ 003fe430 */
-  (**(code **)(*DAT_0053f6b0 + 0x20))(DAT_0053f6b0,param_2);
-                    /* catch() { ... } // from try @ 003fe4a8 with catch @ 003fe4d0 */
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe5b0  FUN_003fe5b0  size=140
-
-undefined8 FUN_003fe5b0(undefined8 param_1,undefined1 *param_2)
-
-{
-  ulong uVar1;
-  
-                    /* catch() { ... } // from try @ 003fe708 with catch @ 003fe5b8 */
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetGuardianHitDialog");
-  }
-                    /* try { // try from 003fe5ec to 004fe5fb has its CatchHandler @ 003fe744 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetGuardianHitDialog2 %i",*param_2);
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  (**(code **)(*DAT_0053f6b0 + 0x18))(DAT_0053f6b0,*param_2);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-                    /* try { // try from 003fe628 to 004fe633 has its CatchHandler @ 003fe740 */
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe700  FUN_003fe700  size=144
-
-undefined8 FUN_003fe700(undefined8 param_1,long param_2)
-
-{
-  ulong uVar1;
-  
-                    /* try { // try from 003fe708 to 004fe77b has its CatchHandler @ 003fe5b8 */
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ForwardDialogResult");
-  }
-                    /* catch() { ... } // from try @ 003fe698 with catch @ 003fe730 */
-                    /* catch() { ... } // from try @ 003fe660 with catch @ 003fe734 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ForwardDialogResult");
-                    /* catch() { ... } // from try @ 003fe628 with catch @ 003fe740 */
-                    /* catch() { ... } // from try @ 003fe5ec with catch @ 003fe744 */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-                    /* catch() { ... } // from try @ 003fe6c0 with catch @ 003fe74c */
-  (**(code **)(*DAT_0053f648 + 0x10))(DAT_0053f648,param_2,param_2 + 0x18,param_2 + 0x30);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-                    /* try { // try from 003fe77c to 004fe8c7 has its CatchHandler @ 003fe77c
-                       catch() { ... } // from try @ 003fe77c with catch @ 003fe77c
-                       catch() { ... } // from try @ 003fe8d8 with catch @ 003fe77c */
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe854  FUN_003fe854  size=184
-
-undefined8 FUN_003fe854(undefined8 param_1,undefined4 *param_2)
-
-{
-  undefined4 uVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  
-  uVar1 = *param_2;
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetPassthroughFlag");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetPassthroughFlag");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-                    /* try { // try from 003fe8c8 to 004fe8d7 has its CatchHandler @ 003fe910 */
-                    /* try { // try from 003fe8d8 to 004fe923 has its CatchHandler @ 003fe77c */
-  (**(code **)(*DAT_0053f690 + 0x60))(DAT_0053f690,uVar1);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fe9e0  FUN_003fe9e0  size=184
-
-undefined8 FUN_003fe9e0(undefined8 param_1,undefined4 *param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ClearPassthroughFlag");
-  }
-                    /* try { // try from 003fea20 to 004fea87 has its CatchHandler @ 003fea20
-                       catch() { ... } // from try @ 003fea20 with catch @ 003fea20
-                       catch() { ... } // from try @ 003feacc with catch @ 003fea20 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ClearPassthroughFlag");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  (**(code **)(*DAT_0053f690 + 0x68))(DAT_0053f690,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-                    /* try { // try from 003fea88 to 004fea8b has its CatchHandler @ 003feb00 */
-                    /* try { // try from 003fea94 to 004feacb has its CatchHandler @ 003feb04 */
-  return 1;
-}
-
-
-// ==== 003feb6c  FUN_003feb6c  size=336
-
-undefined8 FUN_003feb6c(undefined8 param_1,basic_string *param_2)
-
-{
-  long lVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_90 [16];
-  void *local_80;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_78 [16];
-  void *local_68;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_60 [16];
-  void *local_50;
-  long local_48;
-  
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ReportServiceCrash");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ReportServiceCrash");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_60,param_2);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_78,param_2 + 0x18);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_90,param_2 + 0x30);
-  (**(code **)(*plVar3 + 0x128))(plVar3,local_60,local_78,local_90);
-  if (((byte)local_90[0] & 1) != 0) {
-    operator_delete(local_80);
-  }
-  if (((byte)local_78[0] & 1) != 0) {
-    operator_delete(local_68);
-  }
-  if (((byte)local_60[0] & 1) != 0) {
-    operator_delete(local_50);
-  }
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003fedd8  FUN_003fedd8  size=200
-
-undefined8 FUN_003fedd8(undefined8 param_1,undefined1 *param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::OnShellVrModeChangeReq");
-  }
-                    /* try { // try from 003fee1c to 004fee23 has its CatchHandler @ 003ff084 */
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::OnShellVrModeChangeReq: enterVrMode: %i, isShell: %i",*param_2,
-               param_2[1]);
-                    /* try { // try from 003fee2c to 004fee37 has its CatchHandler @ 003ff074 */
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-                    /* try { // try from 003fee38 to 004feec3 has its CatchHandler @ 003fed34 */
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0xf8))(plVar2,*param_2,param_2[1]);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fef74  FUN_003fef74  size=228
-
-undefined8 FUN_003fef74(undefined8 param_1,undefined1 *param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ForceGuardianVisible");
-  }
-  FUN_002d140c((double)(float)*(double *)(param_2 + 8),4,
-               "arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ForceGuardianVisible: %i, %f, %i",*param_2,param_2[0x10]);
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0xc0))(*(undefined8 *)(param_2 + 8),plVar2,*param_2,param_2[0x10]);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ff12c  FUN_003ff12c  size=196
-
-undefined8 FUN_003ff12c(undefined8 param_1,undefined8 param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ForceGuardianSetup");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ForceGuardianSetup");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 200))(plVar2,2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ff2c4  FUN_003ff2c4  size=200
-
-undefined8 FUN_003ff2c4(undefined8 param_1,undefined4 *param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::RequestPassthroughOnDemand");
-  }
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::RequestPassthroughOnDemand");
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0x120))(plVar2,*param_2);
-  *param_3 = 1;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ff45c  FUN_003ff45c  size=188
-
-undefined8 FUN_003ff45c(undefined8 param_1,undefined8 param_2,undefined4 *param_3)
-
-{
-  undefined4 uVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::CheckSupportedVrFeatures");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::CheckSupportedVrFeatures");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  uVar1 = (**(code **)(*plVar3 + 0xf0))();
-  *param_3 = uVar1;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ff5ec  FUN_003ff5ec  size=436
-
-undefined8 FUN_003ff5ec(undefined8 param_1,undefined8 param_2,undefined8 *param_3)
-
-{
-  long lVar1;
-  bool bVar2;
-  ulong uVar3;
-  long *plVar4;
-  undefined8 local_f0;
-  undefined8 uStack_e8;
-  undefined8 local_e0;
-  byte local_d8;
-  undefined1 uStack_d7;
-  undefined6 uStack_d6;
-  undefined8 uStack_d0;
-  void *local_c8;
-  byte local_c0;
-  undefined1 uStack_bf;
-  undefined6 uStack_be;
-  undefined8 uStack_b8;
-  void *local_b0;
-  undefined8 local_a8;
-  undefined8 uStack_a0;
-  undefined8 local_98;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined4 uStack_88;
-  undefined8 uStack_84;
-  undefined2 local_78;
-  undefined6 uStack_76;
-  undefined8 uStack_70;
-  undefined8 local_68;
-  undefined2 local_60;
-  undefined8 local_58;
-  long local_48;
-  
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  uVar3 = ATrace_isEnabled();
-  if ((uVar3 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::GetGuardianSurfaceData");
-  }
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar4 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar4 + 0x100))(&local_f0);
-  FUN_00360718(param_3);
-  param_3[1] = uStack_e8;
-  *param_3 = local_f0;
-  param_3[2] = local_e0;
-  local_f0 = 0;
-  uStack_e8 = 0;
-  local_e0 = 0;
-  if ((*(byte *)(param_3 + 3) & 1) != 0) {
-    operator_delete((void *)param_3[5]);
-  }
-  param_3[5] = local_c8;
-  param_3[4] = uStack_d0;
-  param_3[3] = CONCAT62(uStack_d6,CONCAT11(uStack_d7,local_d8));
-  local_d8 = 0;
-  uStack_d7 = 0;
-  if ((*(byte *)(param_3 + 6) & 1) != 0) {
-    operator_delete((void *)param_3[8]);
-  }
-  param_3[8] = local_b0;
-  param_3[7] = uStack_b8;
-  param_3[6] = CONCAT62(uStack_be,CONCAT11(uStack_bf,local_c0));
-  local_c0 = 0;
-  uStack_bf = 0;
-  *(undefined8 *)((long)param_3 + 0x6c) = uStack_84;
-  *(ulong *)((long)param_3 + 100) = CONCAT44(uStack_88,uStack_8c);
-  param_3[10] = uStack_a0;
-  param_3[9] = local_a8;
-  param_3[0xc] = CONCAT44(uStack_8c,uStack_90);
-  param_3[0xb] = local_98;
-  if ((*(byte *)(param_3 + 0xf) & 1) == 0) {
-    bVar2 = true;
-  }
-  else {
-    operator_delete((void *)param_3[0x11]);
-    bVar2 = (local_c0 & 1) == 0;
-  }
-  param_3[0x11] = local_68;
-  param_3[0x10] = uStack_70;
-  param_3[0xf] = CONCAT62(uStack_76,local_78);
-  local_78 = 0;
-  *(undefined2 *)(param_3 + 0x12) = local_60;
-  param_3[0x13] = local_58;
-  if (!bVar2) {
-    operator_delete(local_b0);
-  }
-  if ((local_d8 & 1) != 0) {
-    operator_delete(local_c8);
-  }
-  FUN_0035e774(&local_f0);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar3 & 1) != 0) {
-    ATrace_endSection();
-  }
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003ff860  FUN_003ff860  size=296
-
-undefined8 FUN_003ff860(undefined8 param_1,undefined4 *param_2,undefined1 *param_3)
-
-{
-  undefined4 uVar1;
-  undefined4 uVar2;
-  long lVar3;
-  ulong uVar4;
-  long *plVar5;
-  mutex *this;
-  undefined4 *local_60;
-  undefined4 *local_58;
-  undefined4 *puStack_50;
-  long local_48;
-  
-  lVar3 = tpidr_el0;
-  local_48 = *(long *)(lVar3 + 0x28);
-  uVar4 = ATrace_isEnabled();
-  if ((uVar4 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetGuardianSurfaceCreationStep");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetGuardianSurfaceCreationStep");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar5 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar5 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar5 = DAT_0053f6d8;
-  uVar1 = *param_2;
-  uVar2 = param_2[1];
-  local_60 = operator_new(4);
-  local_58 = local_60 + 1;
-  *local_60 = uVar2;
-  puStack_50 = local_58;
-  (**(code **)(*plVar5 + 0xb8))(plVar5,uVar1,&local_60);
-  if (local_60 != (undefined4 *)0x0) {
-    local_58 = local_60;
-    operator_delete(local_60);
-  }
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar4 & 1) != 0) {
-    ATrace_endSection();
-  }
-  if (*(long *)(lVar3 + 0x28) == local_48) {
-    return 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003ffa78  FUN_003ffa78  size=184
-
-undefined8 FUN_003ffa78(undefined8 param_1,undefined8 param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetGuardianSurfaceCreationStepNoWait");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetGuardianSurfaceCreationStepNoWait");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  (**(code **)(*DAT_0053f6d8 + 0x450))(DAT_0053f6d8,param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ffc04  FUN_003ffc04  size=184
-
-undefined8 FUN_003ffc04(undefined8 param_1,undefined8 param_2)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-                    /* try { // try from 003ffc18 to 004ffcbf has its CatchHandler @ 003ffc18
-                       catch() { ... } // from try @ 003ffc18 with catch @ 003ffc18
-                       catch() { ... } // from try @ 003ffccc with catch @ 003ffc18 */
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::RequestAddSceneDataViaJson");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::RequestAddSceneDataViaJson");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  (**(code **)(*DAT_0053f638 + 0x18))(DAT_0053f638,param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003ffd90  FUN_003ffd90  size=228
-
-undefined8 FUN_003ffd90(undefined8 param_1,undefined1 *param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::DisableGuardian");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::DisableGuardian");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0x108))(plVar2,*param_2);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0x338))(plVar2,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 003fff48  FUN_003fff48  size=200
-
-undefined8 FUN_003fff48(undefined8 param_1,undefined1 *param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::ForceGuardianPassthrough");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::ForceGuardianPassthrough");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0x110))(plVar2,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 004000e4  FUN_004000e4  size=140
-
-undefined8 FUN_004000e4(undefined8 param_1,undefined8 param_2,byte *param_3)
-
-{
-  byte bVar1;
-  ulong uVar2;
-  
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::GetIsGuardianDisabled");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::GetIsGuardianDisabled");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  bVar1 = (**(code **)(*DAT_0053f670 + 0x98))();
-  *param_3 = bVar1 & 1;
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 00400234  FUN_00400234  size=200
-
-undefined8 FUN_00400234(undefined8 param_1,undefined1 *param_2,undefined1 *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::SetIsGuardianDisabled");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::SetIsGuardianDisabled");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  *param_3 = 1;
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  (**(code **)(*plVar2 + 0x118))(plVar2,*param_2);
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 004003d0  FUN_004003d0  size=372
-
-undefined8 FUN_004003d0(undefined8 param_1,basic_string *param_2,undefined4 *param_3)
-
-{
-  long lVar1;
-  undefined4 uVar2;
-  ulong uVar3;
-  long *plVar4;
-  mutex *this;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_d8 [16];
-  void *local_c8;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_c0 [16];
-  void *local_b0;
-  undefined8 local_a8;
-  undefined8 uStack_a0;
-  undefined8 uStack_98;
-  undefined4 uStack_90;
-  undefined4 local_8c;
-  undefined4 uStack_88;
-  undefined8 uStack_84;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_78 [16];
-  void *local_68;
-  undefined2 local_60;
-  long local_58;
-  
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  uVar3 = ATrace_isEnabled();
-  if ((uVar3 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::AddGuardianSurface");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer: AddGuardianSurface");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar4 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar4 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  plVar4 = DAT_0053f6d8;
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_d8,param_2);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_c0,param_2 + 0x18);
-  uStack_84 = *(undefined8 *)(param_2 + 0x54);
-  uStack_a0 = *(undefined8 *)(param_2 + 0x38);
-  local_a8 = *(undefined8 *)(param_2 + 0x30);
-  uStack_98 = *(undefined8 *)(param_2 + 0x40);
-  uStack_88 = (undefined4)((ulong)*(undefined8 *)(param_2 + 0x4c) >> 0x20);
-  uStack_90 = (undefined4)*(undefined8 *)(param_2 + 0x48);
-  local_8c = (undefined4)((ulong)*(undefined8 *)(param_2 + 0x48) >> 0x20);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(local_78,param_2 + 0x60);
-  local_60 = *(undefined2 *)(param_2 + 0x78);
-  uVar2 = (**(code **)(*plVar4 + 0x1e0))(plVar4,local_d8);
-  *param_3 = uVar2;
-  if (((byte)local_78[0] & 1) != 0) {
-    operator_delete(local_68);
-  }
-  if (((byte)local_c0[0] & 1) != 0) {
-    operator_delete(local_b0);
-  }
-  if (((byte)local_d8[0] & 1) != 0) {
-    operator_delete(local_c8);
-  }
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar3 & 1) != 0) {
-    ATrace_endSection();
-  }
-  if (*(long *)(lVar1 + 0x28) == local_58) {
-    return 1;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00400668  FUN_00400668  size=196
-
-undefined8 FUN_00400668(undefined8 param_1,undefined4 *param_2,byte *param_3)
-
-{
-  byte bVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::RemoveGuardianSurface");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer: RemoveGuardianSurface");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  bVar1 = (**(code **)(*DAT_0053f6d8 + 0x1e8))(DAT_0053f6d8,*param_2);
-  *param_3 = bVar1 & 1;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 00400800  FUN_00400800  size=248
-
-undefined8 FUN_00400800(undefined8 param_1,undefined4 *param_2,long *param_3,undefined4 *param_4)
-
-{
-  undefined4 uVar1;
-  ulong uVar2;
-  long *plVar3;
-  mutex *this;
-  long lVar4;
-  
-  uVar1 = *param_2;
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::RequestSceneCaptureFlow");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::RequestSceneCaptureFlow %d",(ulong)(param_3[1] - *param_3) >> 2);
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar3 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar3 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  lVar4 = FUN_002f2e54(&DAT_0053f610);
-  if (lVar4 == 0) {
-    uVar1 = 0xfffffffe;
-  }
-  else {
-    uVar1 = (**(code **)(*DAT_0053f6d8 + 0x448))(DAT_0053f6d8,uVar1,param_3[3],param_3);
-  }
-  *param_4 = uVar1;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 004009cc  FUN_004009cc  size=180
-
-undefined8 FUN_004009cc(void)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  mutex *this;
-  undefined4 *in_x3;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianSDKServer::RequestSceneRealignmentFlow");
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/VrGuardianService.cpp",
-               "GuardianSDKServer::RequestSceneRealignmentFlow");
-  std::__ndk1::mutex::lock((mutex *)&DAT_0053f5e8);
-  plVar2 = (long *)FUN_002f3910(&DAT_0053f610);
-  this = (mutex *)(**(code **)(*plVar2 + 0x1d0))();
-  std::__ndk1::mutex::lock(this);
-  FUN_002f2e54(&DAT_0053f610);
-  *in_x3 = 0xfffffffe;
-  std::__ndk1::mutex::unlock(this);
-  std::__ndk1::mutex::unlock((mutex *)&DAT_0053f5e8);
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return 1;
-}
-
-
-// ==== 00305930  FUN_00305930  size=388
-
-void FUN_00305930(long param_1,undefined8 *param_2)
-
-{
-  byte *pbVar1;
-  ulong uVar2;
-  long lVar3;
-  long lVar4;
-  long lVar5;
-  
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianFloor::BuildFloorPaintings");
-  }
-  pbVar1 = (byte *)(param_1 + 0x7e0);
-  if ((*(int *)(param_1 + 0x818) != *(int *)(param_1 + 0xd80)) && ((*pbVar1 & 1) == 0)) {
-    FUN_00305ad4((long *)(param_1 + 0x620),
-                 (*(long *)(param_1 + 0x7f0) - *(long *)(param_1 + 0x7e8) >> 3) *
-                 -0x5555555555555555);
-    if (0 < (int)((ulong)(*(long *)(param_1 + 0x7f0) - *(long *)(param_1 + 0x7e8)) >> 3) *
-            -0x55555555) {
-      lVar4 = 0;
-      lVar5 = 0;
-      lVar3 = 0;
-      do {
-        FUN_00307fe8(*(long *)(param_1 + 0x620) + lVar5,param_1 + 0xb8c,param_1 + 0x880);
-        FUN_00308020(*(long *)(param_1 + 0x620) + lVar5,*(long *)(param_1 + 0x7e8) + lVar4,
-                     *(long *)(param_1 + 0x800) + lVar4);
-        lVar3 = lVar3 + 1;
-        lVar5 = lVar5 + 0x178;
-        lVar4 = lVar4 + 0x18;
-      } while (lVar3 < (int)((ulong)(*(long *)(param_1 + 0x7f0) - *(long *)(param_1 + 0x7e8)) >> 3)
-                       * -0x55555555);
-    }
-    *(undefined4 *)(param_1 + 0xd80) = *(undefined4 *)(param_1 + 0x818);
-  }
-  if ((*(char *)(param_1 + 0xd7c) != '\0') && ((*pbVar1 & 1) == 0)) {
-    if ((undefined8 *)(param_1 + 0x7e8) != param_2) {
-      FUN_00307974((undefined8 *)(param_1 + 0x7e8),*param_2,param_2[1]);
-    }
-    FUN_00305b6c(pbVar1);
-    *(undefined1 *)(param_1 + 0xd7c) = 0;
-  }
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  return;
-}
-
-
-// ==== 00308280  FUN_00308280  size=608
-
-void FUN_00308280(long param_1,long param_2,undefined8 param_3,undefined4 param_4,undefined4 param_5
-                 ,long param_6)
-
-{
-  mutex *this;
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  int iVar3;
-  char cVar4;
-  long lVar5;
-  undefined4 uVar6;
-  undefined4 *puVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  ulong uVar10;
-  undefined4 uVar11;
-  undefined4 uVar12;
+  NodeArrayNode *pNVar6;
+  ParameterPackExpansion *pPVar7;
+  ParameterPackExpansion *pPVar8;
+  NameType *pNVar9;
+  FunctionType_vftable *pFVar10;
+  TemplateArgs *pTVar11;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  char *pcVar12;
+  undefined8 extraout_x1_01;
   undefined4 uVar13;
-  undefined1 auStack_298 [248];
-  undefined8 local_1a0;
-  undefined8 uStack_198;
-  undefined8 uStack_190;
-  undefined8 uStack_188;
-  undefined8 local_180;
-  undefined8 uStack_178;
-  undefined8 uStack_170;
-  undefined8 uStack_168;
-  undefined4 local_158;
-  undefined8 local_154;
-  undefined8 local_14c;
-  undefined4 local_144;
-  undefined8 local_140;
-  undefined8 uStack_138;
-  undefined8 local_130;
-  undefined8 local_128;
-  undefined8 uStack_120;
-  undefined1 auStack_118 [12];
-  float local_10c;
-  float local_fc;
-  float local_ec;
-  undefined8 local_d8;
-  undefined4 uStack_d0;
-  undefined4 uStack_cc;
-  undefined8 local_c8;
-  undefined4 uStack_c0;
-  undefined4 uStack_bc;
-  undefined8 local_b8;
-  undefined4 uStack_b0;
-  undefined4 uStack_ac;
-  undefined8 local_a8;
-  undefined8 uStack_a0;
-  long local_98;
+  vfunction5 *pvVar14;
+  ParameterPackExpansion_vftable *pPVar15;
+  NameType_vftable *pNVar16;
+  uint uVar17;
+  ulong uVar18;
+  undefined1 auVar19 [16];
+  FunctionType_vftable *local_28;
   
-  lVar5 = tpidr_el0;
-  local_98 = *(long *)(lVar5 + 0x28);
-  this = (mutex *)(param_1 + 8);
-  std::__ndk1::mutex::lock(this);
-  iVar3 = *(int *)(param_1 + 0x4c);
-  std::__ndk1::mutex::unlock(this);
-  if (iVar3 != 0) {
-    uVar10 = ATrace_isEnabled();
-    if ((uVar10 & 1) != 0) {
-      ATrace_beginSection("GuardianFloorPaintings::Draw");
+  pPVar15 = this->vftablePtr;
+  pPVar2 = this[1].vftablePtr;
+  local_28 = (FunctionType_vftable *)0x0;
+  uVar5 = (long)pPVar2 - (long)pPVar15;
+  if (pPVar2 == pPVar15) goto switchD_004f19f8_caseD_42;
+  cVar3 = *(char *)&pPVar15->vfunction5;
+  switch(cVar3) {
+  case 'A':
+    pPVar1 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    this->vftablePtr = pPVar1;
+    if (pPVar2 == pPVar1) {
+LAB_004f2184:
+      pNVar6 = NodeArrayNode::NodeArrayNode
+                         ((NodeArrayNode *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                          param_7);
+      param_1 = extraout_x1_01;
+      if (pNVar6 == (NodeArrayNode *)0x0) goto LAB_004f21f4;
+LAB_004f2190:
+      pPVar15 = this->vftablePtr;
+      if ((pPVar15 == this[1].vftablePtr) || (*(char *)&pPVar15->vfunction5 != '_'))
+      goto LAB_004f21f4;
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
     }
-    uStack_138 = 0;
-    local_144 = 0x3f800000;
-    local_158 = 0x3f800000;
-    local_128 = 0;
-    uStack_120 = 0x3f80000000000000;
-    local_130 = 0x3f800000;
-    local_14c = 0;
-    local_154 = 0;
-    local_140 = 0x3a83126f00000000;
-    FUN_002cec8c(&local_d8,param_6);
-    uStack_cc = *(undefined4 *)(param_6 + 0x10);
-    uStack_bc = *(undefined4 *)(param_6 + 0x14);
-    uStack_198 = CONCAT44(uStack_cc,uStack_d0);
-    uStack_ac = *(undefined4 *)(param_6 + 0x18);
-    uStack_188 = CONCAT44(uStack_bc,uStack_c0);
-    uStack_178 = CONCAT44(uStack_ac,uStack_b0);
-    local_1a0 = local_d8;
-    uStack_190 = local_c8;
-    local_180 = local_b8;
-    uStack_168 = uStack_a0;
-    uStack_170 = local_a8;
-    FUN_002d8d30(auStack_118,&local_158,&local_1a0);
-    local_10c = local_10c + 0.0;
-    local_fc = local_fc + *(float *)(param_2 + 0xc624);
-    local_ec = local_ec + 0.0;
-    glUseProgram(*(undefined4 *)(param_1 + 0x68));
-    glBindBufferBase(0x8a11,*(undefined4 *)(param_1 + 0x90),param_4);
-    if (-1 < *(int *)(param_1 + 0x74)) {
-      glUniform1i(*(int *)(param_1 + 0x74),param_5);
-    }
-    glUniformMatrix4fv(*(undefined4 *)(param_1 + 0x80),1,1,auStack_118);
-    uVar9 = DAT_0052a958;
-    uVar8 = DAT_0052a954;
-    uVar6 = DAT_0052a950;
-    cVar4 = *(char *)(param_1 + 0x160);
-    puVar1 = &DAT_0052a940;
-    if (cVar4 != '\0') {
-      puVar1 = (undefined4 *)(param_2 + 0xc58c);
-    }
-    uVar11 = *(undefined4 *)(param_2 + 0xc59c);
-    uVar12 = *(undefined4 *)(param_2 + 0xc5a0);
-    uVar13 = *(undefined4 *)(param_2 + 0xc5a4);
-    puVar2 = &DAT_0052a948;
-    puVar7 = &DAT_0052a944;
-    if (cVar4 != '\0') {
-      puVar2 = (undefined4 *)(param_2 + 0xc594);
-      puVar7 = (undefined4 *)(param_2 + 0xc590);
-    }
-    glUniform4f(*puVar1,*puVar7,*puVar2,*(undefined4 *)(param_2 + 0xc5b4),
-                *(undefined4 *)(param_1 + 0x98));
-    if (cVar4 != '\0') {
-      uVar6 = uVar11;
-      uVar8 = uVar12;
-      uVar9 = uVar13;
-    }
-    glUniform4f(uVar6,uVar8,uVar9,*(undefined4 *)(param_1 + 0x174),*(undefined4 *)(param_1 + 0xa4));
-    glUniform4fv(*(undefined4 *)(param_1 + 0xb0),1,param_1 + 0x164);
-    memcpy(auStack_298,(undefined4 *)(param_1 + 0x68),0xf8);
-    FUN_002ce1a0(this,auStack_298);
-    if ((uVar10 & 1) != 0) {
-      ATrace_endSection();
-    }
-  }
-  if (*(long *)(lVar5 + 0x28) == local_98) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00309048  FUN_00309048  size=524
-
-void FUN_00309048(long param_1,long param_2,undefined8 param_3,undefined4 param_4,undefined4 param_5
-                 ,long param_6)
-
-{
-  mutex *this;
-  int iVar1;
-  long lVar2;
-  ulong uVar3;
-  undefined1 auStack_268 [248];
-  undefined8 local_170;
-  undefined8 uStack_168;
-  undefined8 uStack_160;
-  undefined8 uStack_158;
-  undefined8 local_150;
-  undefined8 uStack_148;
-  undefined8 uStack_140;
-  undefined8 uStack_138;
-  undefined4 local_128;
-  undefined8 local_124;
-  undefined8 local_11c;
-  undefined4 local_114;
-  long local_110;
-  undefined8 uStack_108;
-  undefined8 local_100;
-  undefined8 local_f8;
-  undefined8 uStack_f0;
-  undefined1 auStack_e8 [12];
-  float local_dc;
-  float local_cc;
-  float local_bc;
-  undefined8 local_a8;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  undefined8 local_98;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined8 local_88;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined8 local_78;
-  undefined8 uStack_70;
-  long local_68;
-  
-  lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
-  this = (mutex *)(param_1 + 8);
-  std::__ndk1::mutex::lock(this);
-  iVar1 = *(int *)(param_1 + 0x4c);
-  std::__ndk1::mutex::unlock(this);
-  if (iVar1 != 0) {
-    uVar3 = ATrace_isEnabled();
-    if ((uVar3 & 1) != 0) {
-      ATrace_beginSection("GuardianFloorPointer::Draw");
-    }
-    if ((*(char *)(param_1 + 0x170) != '\0') && (*(char *)(param_1 + 0x171) != '\0')) {
-      local_f8 = 0;
-      uStack_f0 = 0x3f80000000000000;
-      local_114 = 0x3f800000;
-      local_128 = 0x3f800000;
-      uStack_108 = 0;
-      local_100 = 0x3f800000;
-      local_11c = 0;
-      local_124 = 0;
-      local_110 = (ulong)*(uint *)(param_2 + 0xc628) << 0x20;
-      FUN_002cec8c(&local_a8,param_6);
-      uStack_9c = *(undefined4 *)(param_6 + 0x10);
-      uStack_8c = *(undefined4 *)(param_6 + 0x14);
-      uStack_168 = CONCAT44(uStack_9c,uStack_a0);
-      uStack_7c = *(undefined4 *)(param_6 + 0x18);
-      uStack_158 = CONCAT44(uStack_8c,uStack_90);
-      uStack_148 = CONCAT44(uStack_7c,uStack_80);
-      local_170 = local_a8;
-      uStack_160 = local_98;
-      local_150 = local_88;
-      uStack_138 = uStack_70;
-      uStack_140 = local_78;
-      FUN_002d8d30(auStack_e8,&local_128,&local_170);
-      local_dc = local_dc + 0.0;
-      local_cc = local_cc + *(float *)(param_2 + 0xc624);
-      local_bc = local_bc + 0.0;
-      glUseProgram(*(undefined4 *)(param_1 + 0x68));
-      glBindBufferBase(0x8a11,*(undefined4 *)(param_1 + 0x90),param_4);
-      if (-1 < *(int *)(param_1 + 0x74)) {
-        glUniform1i(*(int *)(param_1 + 0x74),param_5);
+    else {
+      if (*(byte *)&pPVar1->vfunction5 - 0x30 < 10) {
+        auVar19 = FUN_004f18cc((long *)this,0);
+        pNVar6 = (NodeArrayNode *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+        *(undefined1 (*) [16])(pNVar6 + 2) = auVar19;
+        *(undefined4 *)&pNVar6[1].vftablePtr = 0x1010107;
+        pNVar6->vftablePtr = (NodeArrayNode_vftable *)&NameType::vftable;
+        param_1 = extraout_x1;
+        goto LAB_004f2190;
       }
-      glUniformMatrix4fv(*(undefined4 *)(param_1 + 0x80),1,1,auStack_e8);
-      glUniform4f(0x3f800000,0x3f800000,0x3f800000,*(undefined4 *)(param_2 + 0xc5b4),
-                  *(undefined4 *)(param_1 + 0x98));
-      glUniform4fv(*(undefined4 *)(param_1 + 0xa4),1,param_1 + 0x160);
-      glUniform4f(*(undefined4 *)(param_1 + 400),*(undefined4 *)(param_1 + 0x194),
-                  *(undefined4 *)(param_1 + 0x198),0x3f800000,*(undefined4 *)(param_1 + 0xb0));
-      memcpy(auStack_268,(undefined4 *)(param_1 + 0x68),0xf8);
-      FUN_002ce1a0(this,auStack_268);
+      if (*(char *)&pPVar1->vfunction5 != '_') goto LAB_004f2184;
+      pNVar6 = (NodeArrayNode *)0x0;
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
     }
-    if ((uVar3 & 1) != 0) {
-      ATrace_endSection();
+    this->vftablePtr = pPVar15;
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+LAB_004f21f4:
+      local_28 = (FunctionType_vftable *)0x0;
     }
+    else {
+      local_28 = (FunctionType_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      local_28->vfunction1 = (vfunction1 *)pPVar8;
+      local_28->~WarningDuringSetup = (~WarningDuringSetup *)pNVar6;
+      *(undefined1 *)&local_28->vfunction5 = 0xe;
+      *(undefined1 *)((long)&local_28->vfunction5 + 1) = 0;
+      *(undefined2 *)((long)&local_28->vfunction5 + 2) = 0x100;
+      local_28->vfunction1 = (vfunction1 *)&ArrayType::vftable;
+    }
+    goto LAB_004f21f8;
+  default:
+    goto switchD_004f19f8_caseD_42;
+  case 'C':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x28,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    pcVar12 = " complex";
+    *(undefined1 *)&local_28->vfunction5 = 5;
+    *(undefined1 *)((long)&local_28->vfunction5 + 1) = 1;
+    *(undefined2 *)((long)&local_28->vfunction5 + 2) = 0x101;
+    pvVar14 = (vfunction5 *)0x21269a;
+    goto LAB_004f1bdc;
+  case 'D':
+    if (uVar5 < 2) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    switch(*(undefined1 *)((long)&pPVar15->vfunction5 + 1)) {
+    case 0x4f:
+    case 0x6f:
+    case 0x77:
+    case 0x78:
+      goto switchD_004f19f8_caseD_46;
+    default:
+      goto switchD_004f1b84_caseD_50;
+    case 0x54:
+    case 0x74:
+      local_28 = (FunctionType_vftable *)
+                 FUN_004f3a68((long *)this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+      goto LAB_004f1de0;
+    case 0x61:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "auto";
+      goto LAB_004f2034;
+    case 99:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "decltype(auto)";
+      goto LAB_004f1fbc;
+    case 100:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "decimal64";
+      break;
+    case 0x65:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "decimal128";
+      goto LAB_004f1eb4;
+    case 0x66:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "decimal32";
+      break;
+    case 0x68:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "decimal16";
+      break;
+    case 0x69:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "char32_t";
+      goto LAB_004f1f50;
+    case 0x6e:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "std::nullptr_t";
+LAB_004f1fbc:
+      this->vftablePtr = pPVar15;
+      pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                  param_7);
+      return (ParameterPackExpansion *)pNVar9;
+    case 0x70:
+      this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+      if (pPVar8 == (ParameterPackExpansion *)0x0) {
+        return (ParameterPackExpansion *)0x0;
+      }
+      local_28 = (FunctionType_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      *(undefined1 *)&local_28->vfunction5 = 0x22;
+      *(undefined1 *)((long)&local_28->vfunction5 + 1) = 1;
+      *(undefined2 *)((long)&local_28->vfunction5 + 2) = 0x101;
+      local_28->vfunction1 = (vfunction1 *)&vftable;
+      goto LAB_004f1cf8;
+    case 0x73:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "char16_t";
+LAB_004f1f50:
+      this->vftablePtr = pPVar15;
+      pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                  param_7);
+      return (ParameterPackExpansion *)pNVar9;
+    case 0x75:
+      pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 2);
+      pcVar12 = "char8_t";
+      goto LAB_004f2058;
+    case 0x76:
+      local_28 = (FunctionType_vftable *)
+                 NameType::NameType((NameType *)this,param_1,param_2,param_3,param_4,param_5,param_6
+                                    ,param_7);
+      goto LAB_004f1de0;
+    }
+LAB_004f207c:
+    this->vftablePtr = pPVar15;
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'F':
+    goto switchD_004f19f8_caseD_46;
+  case 'G':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x28,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    pcVar12 = " imaginary";
+    *(undefined1 *)&local_28->vfunction5 = 5;
+    *(undefined1 *)((long)&local_28->vfunction5 + 1) = 1;
+    *(undefined2 *)((long)&local_28->vfunction5 + 2) = 0x101;
+    pvVar14 = (vfunction5 *)0x211f32;
+LAB_004f1bdc:
+    local_28->vfunction1 = (vfunction1 *)&PostfixQualifiedType::vftable;
+    local_28->vfunction1 = (vfunction1 *)pPVar8;
+    local_28->~WarningDuringSetup = (~WarningDuringSetup *)pcVar12;
+    local_28->vfunction5 = pvVar14;
+    goto LAB_004f1dec;
+  case 'K':
+  case 'V':
+  case 'r':
+    uVar18 = (ulong)(cVar3 == 'r');
+    if (uVar18 < uVar5) {
+      uVar17 = 1;
+      if (cVar3 == 'r') {
+        uVar17 = 2;
+      }
+      if (*(char *)((long)&pPVar15->vfunction5 + uVar18) != 'V') {
+        uVar17 = (uint)(cVar3 == 'r');
+      }
+      uVar18 = (ulong)uVar17;
+    }
+    if (uVar18 < uVar5) {
+      uVar17 = (uint)uVar18;
+      if (*(char *)((long)&pPVar15->vfunction5 + uVar18) == 'K') {
+        uVar17 = uVar17 + 1;
+      }
+      uVar18 = (ulong)uVar17;
+    }
+    if ((uVar5 <= uVar18) ||
+       ((cVar3 = *(char *)((long)&pPVar15->vfunction5 + uVar18), cVar3 != 'F' &&
+        ((((cVar3 != 'D' || (uVar5 <= uVar18 + 1)) ||
+          (uVar17 = *(byte *)((long)&pPVar15->vfunction5 + uVar18 + 1) - 0x4f, 0x29 < uVar17)) ||
+         ((1L << ((ulong)uVar17 & 0x3f) & 0x30100000001U) == 0)))))) goto switchD_004f19f8_caseD_55;
+    goto switchD_004f19f8_caseD_46;
+  case 'M':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if ((pPVar8 == (ParameterPackExpansion *)0x0) ||
+       (pPVar7 = ParameterPackExpansion
+                           (this,extraout_x1_00,param_2,param_3,param_4,param_5,param_6,param_7),
+       pPVar7 == (ParameterPackExpansion *)0x0)) goto LAB_004f21f4;
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    uVar4 = *(undefined1 *)((long)&pPVar7[1].vftablePtr + 1);
+    local_28->vfunction1 = (vfunction1 *)pPVar8;
+    local_28->~WarningDuringSetup = (~WarningDuringSetup *)pPVar7;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x0 = 0xd;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->field_0x1 = uVar4;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x1 = 0x101;
+    local_28->vfunction1 = (vfunction1 *)&PointerToMemberType::vftable;
+LAB_004f21f8:
+    if (local_28 == (FunctionType_vftable *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    goto LAB_004f1dec;
+  case 'O':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    uVar4 = *(undefined1 *)((long)&pPVar8[1].vftablePtr + 1);
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x0 = 0xc;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->field_0x1 = uVar4;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x1 = 0x101;
+    local_28->vfunction1 = (vfunction1 *)&ReferenceType::vftable;
+    local_28->vfunction1 = (vfunction1 *)pPVar8;
+    *(undefined4 *)&local_28->~WarningDuringSetup = 1;
+    goto LAB_004f1d54;
+  case 'P':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    uVar4 = *(undefined1 *)((long)&pPVar8[1].vftablePtr + 1);
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x0 = 0xb;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->field_0x1 = uVar4;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x1 = 0x101;
+    local_28->vfunction1 = (vfunction1 *)&PointerType::vftable;
+LAB_004f1cf8:
+    local_28->vfunction1 = (vfunction1 *)pPVar8;
+    goto LAB_004f1dec;
+  case 'R':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = ParameterPackExpansion(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pPVar8 == (ParameterPackExpansion *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    uVar4 = *(undefined1 *)((long)&pPVar8[1].vftablePtr + 1);
+    local_28->vfunction1 = (vfunction1 *)pPVar8;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x0 = 0xc;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->field_0x1 = uVar4;
+    ((SpecialSubstitution_data *)&local_28->vfunction5)->offset_0x1 = 0x101;
+    *(undefined4 *)&local_28->~WarningDuringSetup = 0;
+    local_28->vfunction1 = (vfunction1 *)&ReferenceType::vftable;
+LAB_004f1d54:
+    *(undefined1 *)((long)&local_28->~WarningDuringSetup + 4) = 0;
+    goto LAB_004f1dec;
+  case 'S':
+    if (((1 < uVar5) && (cVar3 = *(char *)((long)&pPVar15->vfunction5 + 1), cVar3 != '\0')) &&
+       (cVar3 != 't')) {
+      pFVar10 = (FunctionType_vftable *)
+                SpecialSubstitution::SpecialSubstitution
+                          ((SpecialSubstitution *)this,param_1,param_2,param_3,param_4,param_5,
+                           param_6,param_7);
+      if (pFVar10 == (FunctionType_vftable *)0x0) {
+        return (ParameterPackExpansion *)0x0;
+      }
+      if (*(char *)&this[0x61].vftablePtr == '\0') {
+        return (ParameterPackExpansion *)pFVar10;
+      }
+      if (this[1].vftablePtr == this->vftablePtr) {
+        return (ParameterPackExpansion *)pFVar10;
+      }
+      if (*(char *)&this->vftablePtr->vfunction5 != 'I') {
+        return (ParameterPackExpansion *)pFVar10;
+      }
+LAB_004f2130:
+      pTVar11 = TemplateArgs::TemplateArgs
+                          ((TemplateArgs *)this,0,param_2,param_3,param_4,param_5,param_6,param_7);
+      if (pTVar11 == (TemplateArgs *)0x0) {
+switchD_004f1b84_caseD_50:
+        return (ParameterPackExpansion *)0x0;
+      }
+      local_28 = (FunctionType_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      uVar13 = 0x1010125;
+      local_28->vfunction1 = (vfunction1 *)pFVar10;
+      local_28->~WarningDuringSetup = (~WarningDuringSetup *)pTVar11;
+      pNVar16 = (NameType_vftable *)&NameWithTemplateArgs::vftable;
+      goto LAB_004f2018;
+    }
+    goto switchD_004f19f8_caseD_42;
+  case 'T':
+    if (((uVar5 < 2) || (uVar17 = *(byte *)((long)&pPVar15->vfunction5 + 1) - 0x65, 0x10 < uVar17))
+       || ((1 << (ulong)(uVar17 & 0x1f) & 0x14001U) == 0)) {
+      pFVar10 = (FunctionType_vftable *)
+                ForwardTemplateReference::ForwardTemplateReference
+                          ((ForwardTemplateReference *)this,param_1,param_2,param_3,param_4,param_5,
+                           param_6,param_7);
+      if (pFVar10 == (FunctionType_vftable *)0x0) {
+        return (ParameterPackExpansion *)0x0;
+      }
+      local_28 = pFVar10;
+      if (((*(char *)&this[0x61].vftablePtr == '\0') || (this[1].vftablePtr == this->vftablePtr)) ||
+         (*(char *)&this->vftablePtr->vfunction5 != 'I')) goto LAB_004f1dec;
+      goto LAB_004f2130;
+    }
+switchD_004f19f8_caseD_42:
+    local_28 = (FunctionType_vftable *)
+               ElaboratedTypeSpefType::ElaboratedTypeSpefType
+                         ((ElaboratedTypeSpefType *)this,param_1,param_2,param_3,param_4,param_5,
+                          param_6,param_7);
+LAB_004f1de0:
+    if (local_28 == (FunctionType_vftable *)0x0) {
+      return (ParameterPackExpansion *)0x0;
+    }
+LAB_004f1dec:
+    pFVar10 = local_28;
+    FUN_004f2d28(this + 0x25,&local_28,param_2,param_3,param_4,param_5,param_6,param_7);
+    return (ParameterPackExpansion *)pFVar10;
+  case 'U':
+switchD_004f19f8_caseD_55:
+    local_28 = (FunctionType_vftable *)
+               FUN_004fb908(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    goto LAB_004f1de0;
+  case 'a':
+    pcVar12 = "signed char";
+    goto LAB_004f1e80;
+  case 'b':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "bool";
+    break;
+  case 'c':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "char";
+    break;
+  case 'd':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = (ParameterPackExpansion *)
+             FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7);
+    pcVar12 = "double";
+    pPVar15 = (ParameterPackExpansion_vftable *)0x221866;
+    goto LAB_004f20c8;
+  case 'e':
+    pcVar12 = "long double";
+LAB_004f1e80:
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'f':
+    pcVar12 = "float";
+    goto LAB_004f1f98;
+  case 'g':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "__float128";
+LAB_004f1eb4:
+    this->vftablePtr = pPVar15;
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'h':
+    pcVar12 = "unsigned char";
+    goto LAB_004f1f2c;
+  case 'i':
+    pcVar12 = "int";
+    goto LAB_004f20e4;
+  case 'j':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,"unsigned int",param_2,param_3,param_4,param_5,
+                                param_6,param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'l':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "long";
+    break;
+  case 'm':
+    pcVar12 = "unsigned long";
+LAB_004f1f2c:
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'n':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "__int128";
+    goto LAB_004f1f50;
+  case 'o':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,"unsigned __int128",param_2,param_3,param_4,param_5
+                                ,param_6,param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 's':
+    pcVar12 = "short";
+LAB_004f1f98:
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 't':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "unsigned short";
+    goto LAB_004f1fbc;
+  case 'u':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    auVar19 = FUN_004fac30((long *)this);
+    if (auVar19._0_8_ == auVar19._8_8_) {
+      return (ParameterPackExpansion *)0x0;
+    }
+    local_28 = (FunctionType_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+    uVar13 = 0x1010107;
+    pNVar16 = &NameType::vftable;
+    local_28->vfunction1 = (vfunction1 *)auVar19._0_8_;
+    local_28->~WarningDuringSetup = (~WarningDuringSetup *)auVar19._8_8_;
+LAB_004f2018:
+    *(undefined1 *)&local_28->vfunction5 = (char)uVar13;
+    *(char *)((long)&local_28->vfunction5 + 1) = (char)((uint)uVar13 >> 8);
+    *(short *)((long)&local_28->vfunction5 + 2) = (short)((uint)uVar13 >> 0x10);
+    local_28->vfunction1 = (vfunction1 *)pNVar16;
+    goto LAB_004f1dec;
+  case 'v':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "void";
+    break;
+  case 'w':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "wchar_t";
+LAB_004f2058:
+    this->vftablePtr = pPVar15;
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
+  case 'x':
+    pPVar15 = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pcVar12 = "long long";
+    goto LAB_004f207c;
+  case 'y':
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pPVar8 = (ParameterPackExpansion *)
+             FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7);
+    pcVar12 = "unsigned long long";
+    pPVar15 = (ParameterPackExpansion_vftable *)0x21e4cb;
+LAB_004f20c8:
+    *(undefined4 *)&pPVar8[1].vftablePtr = 0x1010107;
+    pPVar8->vftablePtr = (ParameterPackExpansion_vftable *)&NameType::vftable;
+    pPVar8[2].vftablePtr = (ParameterPackExpansion_vftable *)pcVar12;
+    pPVar8[3].vftablePtr = pPVar15;
+    return pPVar8;
+  case 'z':
+    pcVar12 = "...";
+LAB_004f20e4:
+    this->vftablePtr = (ParameterPackExpansion_vftable *)((long)&pPVar15->vfunction5 + 1);
+    pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    return (ParameterPackExpansion *)pNVar9;
   }
-  if (*(long *)(lVar2 + 0x28) == local_68) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
+LAB_004f2034:
+  this->vftablePtr = pPVar15;
+  pNVar9 = NameType::NameType((NameType *)this,pcVar12,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+  return (ParameterPackExpansion *)pNVar9;
+switchD_004f19f8_caseD_46:
+  local_28 = (FunctionType_vftable *)
+             FunctionType::FunctionType
+                       ((FunctionType *)this,param_1,param_2,param_3,param_4,param_5,param_6,param_7
+                       );
+  goto LAB_004f1de0;
 }
 
 
-// ==== 00309278  FUN_00309278  size=664
+// ==== 004f8c80  (anonymous_namespace)::itanium_demangle::ParameterPackExpansion::ParameterPackExpansion_Constructor_or_Destructor  size=696
 
-void FUN_00309278(undefined8 param_1,undefined8 param_2,float param_3,long param_4,long param_5,
-                 undefined8 param_6,undefined4 param_7,undefined4 param_8,long param_9)
+void __thiscall
+(anonymous_namespace)::itanium_demangle::ParameterPackExpansion::
+ParameterPackExpansion_Constructor_or_Destructor
+          (ParameterPackExpansion *this,long *param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  mutex *this;
-  undefined4 *puVar1;
-  int iVar2;
+  long lVar1;
+  long *plVar2;
+  ParameterPackExpansion_vftable *pPVar3;
+  ParameterPackExpansion_vftable *pPVar4;
+  ParameterPackExpansion local_38;
+  undefined4 local_30;
+  ParameterPackExpansion_vftable *local_28;
+  
+  FUN_004f0f58(param_1,1,param_2,param_3,param_4,param_5,param_6,param_7);
+  lVar1 = param_1[1];
+  param_1[1] = lVar1 + 1;
+  *(undefined1 *)(*param_1 + lVar1) = 0x28;
+  if (*(char *)&this[6].vftablePtr == '\0') {
+    FUN_004f0f58(param_1,1,param_2,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    local_30 = 0x1010122;
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x28;
+    local_28 = this[2].vftablePtr;
+    local_38.vftablePtr = &vftable;
+    vfunction5(&local_38,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    FUN_004f0f58(param_1,1,param_2,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x29;
+    FUN_004f0f58(param_1,1,param_2,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x20;
+    plVar2 = FUN_004f315c(param_1,this[4].vftablePtr,(long)this[5].vftablePtr,param_3,param_4,
+                          param_5,param_6,param_7);
+    pPVar4 = (ParameterPackExpansion_vftable *)&DAT_0022ac9f;
+    FUN_004f315c(plVar2,&DAT_0022ac9b,0x22ac9f,param_3,param_4,param_5,param_6,param_7);
+    if (this[3].vftablePtr != (ParameterPackExpansion_vftable *)0x0) {
+      FUN_004f0f58(param_1,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+      lVar1 = param_1[1];
+      param_1[1] = lVar1 + 1;
+      *(undefined1 *)(*param_1 + lVar1) = 0x20;
+      pPVar4 = this[5].vftablePtr;
+      plVar2 = FUN_004f315c(param_1,this[4].vftablePtr,(long)pPVar4,param_3,param_4,param_5,param_6,
+                            param_7);
+      FUN_004f0f58(plVar2,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+      lVar1 = param_1[1];
+      param_1[1] = lVar1 + 1;
+      *(undefined1 *)(*param_1 + lVar1) = 0x20;
+      pPVar3 = this[3].vftablePtr;
+      (**(code **)(pPVar3->vfunction5 + 0x20))(pPVar3,param_1);
+      if (*(char *)((long)&pPVar3->vfunction5 + 1) != '\x01') {
+        (**(code **)(pPVar3->vfunction5 + 0x28))(pPVar3,param_1);
+      }
+    }
+  }
+  else {
+    pPVar4 = this[3].vftablePtr;
+    if (pPVar4 != (ParameterPackExpansion_vftable *)0x0) {
+      (**(code **)(pPVar4->vfunction5 + 0x20))(pPVar4,param_1);
+      if (*(char *)((long)&pPVar4->vfunction5 + 1) != '\x01') {
+        (**(code **)(pPVar4->vfunction5 + 0x28))(pPVar4,param_1);
+      }
+      FUN_004f0f58(param_1,1,param_2,param_3,param_4,param_5,param_6,param_7);
+      lVar1 = param_1[1];
+      param_1[1] = lVar1 + 1;
+      *(undefined1 *)(*param_1 + lVar1) = 0x20;
+      pPVar4 = this[5].vftablePtr;
+      plVar2 = FUN_004f315c(param_1,this[4].vftablePtr,(long)pPVar4,param_3,param_4,param_5,param_6,
+                            param_7);
+      FUN_004f0f58(plVar2,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+      lVar1 = param_1[1];
+      param_1[1] = lVar1 + 1;
+      *(undefined1 *)(*param_1 + lVar1) = 0x20;
+    }
+    plVar2 = FUN_004f315c(param_1,&DAT_00231485,0x231489,param_3,param_4,param_5,param_6,param_7);
+    pPVar4 = this[5].vftablePtr;
+    plVar2 = FUN_004f315c(plVar2,this[4].vftablePtr,(long)pPVar4,param_3,param_4,param_5,param_6,
+                          param_7);
+    FUN_004f0f58(plVar2,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x20;
+    FUN_004f0f58(param_1,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    local_30 = 0x1010122;
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x28;
+    local_28 = this[2].vftablePtr;
+    local_38.vftablePtr = &vftable;
+    vfunction5(&local_38,param_1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+    FUN_004f0f58(param_1,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+    lVar1 = param_1[1];
+    param_1[1] = lVar1 + 1;
+    *(undefined1 *)(*param_1 + lVar1) = 0x29;
+  }
+  FUN_004f0f58(param_1,1,pPVar4,param_3,param_4,param_5,param_6,param_7);
+  lVar1 = param_1[1];
+  param_1[1] = lVar1 + 1;
+  *(undefined1 *)(*param_1 + lVar1) = 0x29;
+  return;
+}
+
+
+// ==== 004f7098  (anonymous_namespace)::itanium_demangle::PointerToMemberConversionExpr::PointerToMemberConversionExpr  size=164
+
+PointerToMemberConversionExpr * __thiscall
+(anonymous_namespace)::itanium_demangle::PointerToMemberConversionExpr::
+PointerToMemberConversionExpr
+          (PointerToMemberConversionExpr *this,undefined8 param_1,long param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  PointerToMemberConversionExpr_vftable *pPVar1;
+  PointerToMemberConversionExpr *pPVar2;
+  PointerToMemberConversionExpr *pPVar3;
+  PointerToMemberConversionExpr *pPVar4;
+  undefined8 extraout_x1;
+  undefined1 auVar5 [16];
+  
+  pPVar2 = (PointerToMemberConversionExpr *)
+           ParameterPackExpansion::ParameterPackExpansion
+                     ((ParameterPackExpansion *)this,param_1,param_2,param_3,param_4,param_5,param_6
+                      ,param_7);
+  pPVar4 = pPVar2;
+  if ((pPVar2 != (PointerToMemberConversionExpr *)0x0) &&
+     (pPVar3 = (PointerToMemberConversionExpr *)
+               NodeArrayNode::NodeArrayNode
+                         ((NodeArrayNode *)this,extraout_x1,param_2,param_3,param_4,param_5,param_6,
+                          param_7), pPVar4 = pPVar3, pPVar3 != (PointerToMemberConversionExpr *)0x0)
+     ) {
+    auVar5 = FUN_004f18cc((long *)this,1);
+    pPVar1 = this->vftablePtr;
+    if ((pPVar1 == *(PointerToMemberConversionExpr_vftable **)&this->data) ||
+       (*(char *)&pPVar1->vfunction5 != 'E')) {
+      pPVar4 = (PointerToMemberConversionExpr *)0x0;
+    }
+    else {
+      this->vftablePtr = (PointerToMemberConversionExpr_vftable *)((long)&pPVar1->vfunction5 + 1);
+      pPVar4 = (PointerToMemberConversionExpr *)
+               FUN_004f304c((long)(this + 0x11),0x30,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+      (pPVar4->data).offset_0x8 = (long *)pPVar2;
+      (pPVar4->data).offset_0x10 = (long *)pPVar3;
+      *&(pPVar4->data).offset_0x18 = auVar5;
+      (pPVar4->data).offset_0x0 = 0x101013e;
+      pPVar4->vftablePtr = &vftable;
+    }
+  }
+  return pPVar4;
+}
+
+
+// ==== 004f713c  (anonymous_namespace)::itanium_demangle::PostfixExpr::PostfixExpr  size=96
+
+PostfixExpr * __thiscall
+(anonymous_namespace)::itanium_demangle::PostfixExpr::PostfixExpr
+          (PostfixExpr *this,undefined8 *param_1,char *param_2,undefined8 param_3,undefined8 param_4
+          ,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  PostfixExpr *pPVar1;
+  size_t sVar2;
+  undefined8 uVar3;
+  
+  pPVar1 = (PostfixExpr *)
+           FUN_004f304c((long)&this[0x14].data.offset_0x8,0x28,param_2,param_3,param_4,param_5,
+                        param_6,param_7);
+  uVar3 = *param_1;
+  sVar2 = strlen(param_2);
+  (pPVar1->data).offset_0x8 = uVar3;
+  (pPVar1->data).offset_0x10 = param_2;
+  pPVar1->vftablePtr = &vftable;
+  (pPVar1->data).offset_0x0 = 0x1010131;
+  (pPVar1->data).offset_0x18 = param_2 + sVar2;
+  return pPVar1;
+}
+
+
+// ==== 004f68b0  (anonymous_namespace)::itanium_demangle::PrefixExpr::PrefixExpr  size=96
+
+void __thiscall
+(anonymous_namespace)::itanium_demangle::PrefixExpr::PrefixExpr
+          (PrefixExpr *this,undefined8 param_1,long param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  NodeArrayNode *pNVar1;
+  undefined8 *puVar2;
   long lVar3;
-  ulong uVar4;
-  float fVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  float fVar9;
-  uint uVar10;
-  undefined1 auStack_2a8 [248];
-  undefined8 local_1b0;
-  undefined8 uStack_1a8;
-  undefined8 uStack_1a0;
-  undefined8 uStack_198;
-  undefined8 local_190;
-  undefined8 uStack_188;
-  undefined8 uStack_180;
-  undefined8 uStack_178;
-  undefined4 local_168;
-  undefined8 local_164;
-  undefined8 local_15c;
-  undefined4 local_154;
-  long local_150;
-  undefined8 uStack_148;
-  undefined8 local_140;
-  undefined8 local_138;
-  undefined8 uStack_130;
-  undefined1 auStack_128 [64];
-  undefined8 local_e8;
-  undefined4 uStack_e0;
-  undefined4 uStack_dc;
-  undefined8 local_d8;
-  undefined4 uStack_d0;
-  undefined4 uStack_cc;
-  undefined8 local_c8;
-  undefined4 uStack_c0;
-  undefined4 uStack_bc;
-  undefined8 local_b8;
-  undefined8 uStack_b0;
-  long local_a8;
   
-  lVar3 = tpidr_el0;
-  local_a8 = *(long *)(lVar3 + 0x28);
-  this = (mutex *)(param_4 + 8);
-  std::__ndk1::mutex::lock(this);
-  iVar2 = *(int *)(param_4 + 0x4c);
-  std::__ndk1::mutex::unlock(this);
-  if (iVar2 != 0) {
-    uVar4 = ATrace_isEnabled();
-    if ((uVar4 & 1) != 0) {
-      ATrace_beginSection("GuardianFloorPointer::DrawPSSFloorPointer");
-    }
-    if (*(char *)(param_4 + 0x170) != '\0') {
-      if ((*(char *)(param_4 + 0x172) == '\0') || (*(char *)(param_4 + 0x171) != '\0')) {
-        puVar1 = (undefined4 *)(param_4 + 0x184);
-        if (*(char *)(param_4 + 0x172) != '\0' || *(char *)(param_4 + 0x171) != '\0') {
-          puVar1 = (undefined4 *)(param_4 + 400);
-        }
-        uVar10 = *(uint *)(param_5 + 0xc628);
-        uVar6 = *puVar1;
-        uVar7 = puVar1[1];
-        uVar8 = puVar1[2];
-        local_154 = 0x3f800000;
-        local_168 = 0x3f800000;
-        uStack_148 = 0;
-        local_138 = 0;
-        uStack_130 = 0x3f80000000000000;
-        local_140 = 0x3f800000;
-        local_15c = 0;
-        local_164 = 0;
-        local_150 = (ulong)uVar10 << 0x20;
-        FUN_002cec8c(&local_e8,param_9);
-        uStack_dc = *(undefined4 *)(param_9 + 0x10);
-        uStack_cc = *(undefined4 *)(param_9 + 0x14);
-        uStack_1a8 = CONCAT44(uStack_dc,uStack_e0);
-        uStack_bc = *(undefined4 *)(param_9 + 0x18);
-        uStack_198 = CONCAT44(uStack_cc,uStack_d0);
-        uStack_188 = CONCAT44(uStack_bc,uStack_c0);
-        local_1b0 = local_e8;
-        uStack_1a0 = local_d8;
-        local_190 = local_c8;
-        uStack_178 = uStack_b0;
-        uStack_180 = local_b8;
-        FUN_002d8d30(auStack_128,&local_168,&local_1b0);
-        glUseProgram(*(undefined4 *)(param_4 + 0x68));
-        glBindBufferBase(0x8a11,*(undefined4 *)(param_4 + 0x90),param_7);
-        if (-1 < *(int *)(param_4 + 0x74)) {
-          glUniform1i(*(int *)(param_4 + 0x74),param_8);
-        }
-        glUniformMatrix4fv(*(undefined4 *)(param_4 + 0x80),1,1,auStack_128);
-        glUniform3f(param_1,uVar10,param_2,*(undefined4 *)(param_4 + 0x98));
-        fVar9 = SQRT(param_3 * param_3 + 0.0);
-        fVar5 = 1.0 / fVar9;
-        if (fVar9 == 0.0) {
-          fVar5 = fVar9;
-        }
-        glUniform2f(fVar5 * param_3,fVar5 * 0.0,*(undefined4 *)(param_4 + 0xa4));
-        glUniform2f(fVar5 * 0.0,fVar5 * param_3,*(undefined4 *)(param_4 + 0xb0));
-        glUniform2f(fVar9,fVar9,*(undefined4 *)(param_4 + 0xbc));
-        glUniform4f(0x3f800000,0x3f800000,0x3f800000,*(undefined4 *)(param_5 + 0xc5b4),
-                    *(undefined4 *)(param_4 + 200));
-        glUniform4fv(*(undefined4 *)(param_4 + 0xd4),1,param_4 + 0x160);
-        glUniform4f(uVar6,uVar7,uVar8,0x3f800000,*(undefined4 *)(param_4 + 0xe0));
-        memcpy(auStack_2a8,(undefined4 *)(param_4 + 0x68),0xf8);
-        FUN_002ce1a0(this,auStack_2a8);
-      }
-    }
-    if ((uVar4 & 1) != 0) {
-      ATrace_endSection();
-    }
-  }
-  if (*(long *)(lVar3 + 0x28) == local_a8) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00309f8c  FUN_00309f8c  size=28
-
-void FUN_00309f8c(long *param_1)
-
-{
-  ulong uVar1;
-  
-  uVar1 = 0;
-  if (*param_1 != 0) {
-    uVar1 = (ulong)*(uint *)(*param_1 + 0x4c);
-  }
-  glBindFramebuffer(0x8ca9,*(undefined4 *)(param_1[2] + uVar1 * 4));
-  return;
-}
-
-
-// ==== 0033fb0c  FUN_0033fb0c  size=12
-
-void FUN_0033fb0c(long param_1)
-
-{
-  FUN_00340c48(0x4014000000000000,param_1 + 0x750);
-  return;
-}
-
-
-// ==== 0033fb18  FUN_0033fb18  size=8
-
-void FUN_0033fb18(long param_1)
-
-{
-  FUN_002cfa98(param_1 + 0x750);
-  return;
-}
-
-
-// ==== 0033fc40  FUN_0033fc40  size=232
-
-void FUN_0033fc40(undefined4 param_1,undefined8 param_2,undefined4 *param_3,undefined4 param_4,
-                 undefined8 param_5,undefined4 param_6,undefined8 param_7,undefined4 param_8,
-                 uint param_9)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  
-  uVar1 = ATrace_isEnabled();
-  if ((uVar1 & 1) != 0) {
-    ATrace_beginSection("GuardianPlayspaceScanRenderer::UpdateVoxelData");
-  }
-  if ((param_9 & 1) != 0) {
-    FUN_00340c14(param_2,param_3 + 0x1d4,param_4);
-  }
-  *param_3 = param_4;
-  param_3[1] = param_1;
-  FUN_003403a8(param_3 + 6,param_5,param_6,param_7,param_8);
-  FUN_002da778("GuardianPlayspaceScanRenderer::UpdateVoxelData");
-  if ((param_9 & 1) != 0) {
-    uVar2 = FUN_00506080(1,param_3 + 0x1e8);
-    if ((uVar2 & 1) == 0) {
-      FUN_0033fd98(param_3 + 0x1d4);
-    }
-    FUN_00340c48(0x403e000000000000,param_3 + 0x1d4);
-  }
-  if ((uVar1 & 1) != 0) {
-    ATrace_endSection();
+  lVar3 = param_2;
+  pNVar1 = NodeArrayNode::NodeArrayNode
+                     ((NodeArrayNode *)this,param_1,param_2,param_3,param_4,param_5,param_6,param_7)
+  ;
+  if (pNVar1 != (NodeArrayNode *)0x0) {
+    puVar2 = FUN_004f304c((long)&this[0x14].data.offset_0x8,0x28,lVar3,param_3,param_4,param_5,
+                          param_6,param_7);
+    puVar2[2] = param_1;
+    puVar2[3] = param_2;
+    puVar2[4] = pNVar1;
+    *(undefined4 *)(puVar2 + 1) = 0x101013b;
+    *puVar2 = &vftable;
   }
   return;
 }
 
 
-// ==== 00309824  FUN_00309824  size=840
+// ==== 004f6ac8  (anonymous_namespace)::itanium_demangle::QualifiedName::QualifiedName  size=996
 
-undefined8
-FUN_00309824(long *param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,byte param_5)
+/* WARNING: Type propagation algorithm not settling */
 
-{
-  undefined4 uVar1;
-  int iVar2;
-  code *pcVar3;
-  long lVar4;
-  void *pvVar5;
-  undefined8 uVar6;
-  ulong uVar7;
-  long lVar8;
-  
-  FUN_002d140c(4,
-               "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp",
-               "GuardianRender::Framebuffer_Create: W: %i, H: %i",param_3,param_4);
-  DAT_0052ad58 = param_5 & 1;
-  pcVar3 = (code *)eglGetProcAddress("glFramebufferTextureMultiviewOVR");
-  lVar4 = FUN_00309b6c(param_1,param_2,*(undefined4 *)((long)param_1 + 0x2c),param_1[7],param_3,
-                       param_4);
-  *param_1 = lVar4;
-  if (lVar4 == 0) {
-    FUN_002d140c(6,
-                 "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp"
-                 ,"GuardianRender::Framebuffer_Create: Incomplete frame buffer object");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  if (DAT_0052ad58 != 0) {
-    lVar4 = FUN_00309b6c(param_1,param_2,(int)param_1[6],param_1[8],param_3,param_4);
-    param_1[1] = lVar4;
-    if (lVar4 == 0) {
-      FUN_002d140c(6,
-                   "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp"
-                   ,"GuardianRender::Framebuffer_Create: Incomplete frame buffer object");
-                    /* WARNING: Subroutine does not return */
-      abort();
-    }
-    lVar4 = *param_1;
-  }
-  iVar2 = *(int *)(lVar4 + 0x48);
-  uVar7 = (long)iVar2 << 2;
-  *(int *)(param_1 + 5) = iVar2;
-  pvVar5 = malloc(uVar7);
-  param_1[2] = (long)pvVar5;
-  if (pvVar5 == (void *)0x0) {
-    FUN_002d140c(6,
-                 "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp"
-                 ,"GuardianRender::Framebuffer_Create: frameBuffers_ == nullptr");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  if ((ulong)(long)iVar2 >> 0x3e != 0) {
-    uVar7 = 0xffffffffffffffff;
-  }
-  pvVar5 = operator_new__(uVar7);
-  param_1[3] = (long)pvVar5;
-  pvVar5 = operator_new__(uVar7);
-  param_1[4] = (long)pvVar5;
-  if (iVar2 != 0) {
-    lVar8 = 0;
-    uVar7 = 0;
-    while( true ) {
-      uVar1 = FUN_00309d9c(pvVar5,lVar4,uVar7 & 0xffffffff);
-      *(undefined4 *)(param_1[3] + lVar8) = uVar1;
-      uVar1 = 0xde1;
-      if (DAT_0052ad5c != '\0') {
-        uVar1 = 0x8c1a;
-      }
-      glBindTexture(uVar1,*(undefined4 *)(param_1[3] + lVar8));
-      glTexParameteri(uVar1,0x2802,0x812f);
-      glTexParameteri(uVar1,0x2803,0x812f);
-      glTexParameteri(uVar1,0x2801,0x2601);
-      glTexParameteri(uVar1,0x2800,0x2601);
-      uVar6 = glBindTexture(uVar1,0);
-      if (DAT_0052ad58 != 0) {
-        uVar1 = FUN_00309d9c(uVar6,param_1[1],uVar7 & 0xffffffff);
-        *(undefined4 *)(param_1[4] + lVar8) = uVar1;
-      }
-      glGenFramebuffers(1,param_1[2] + lVar8);
-      glBindFramebuffer(0x8ca9,*(undefined4 *)(param_1[2] + lVar8));
-      if (DAT_0052ad5c == '\0') {
-        if (DAT_0052ad58 != 0) {
-          glFramebufferTexture2D(0x8ca9,0x8d00,0xde1,*(undefined4 *)(param_1[4] + lVar8),0);
-        }
-        glFramebufferTexture2D(0x8ca9,0x8ce0,0xde1,*(undefined4 *)(param_1[3] + lVar8),0);
-      }
-      else {
-        if (DAT_0052ad58 != 0) {
-          (*pcVar3)(0x8ca9,0x8d00,*(undefined4 *)(param_1[4] + lVar8),0,0,2);
-        }
-        (*pcVar3)(0x8ca9,0x8ce0,*(undefined4 *)(param_1[3] + lVar8),0,0,2);
-      }
-      iVar2 = glCheckFramebufferStatus(0x8ca9);
-      pvVar5 = (void *)glBindFramebuffer(0x8ca9,0);
-      if (iVar2 != 0x8cd5) {
-        FUN_002d140c(6,
-                     "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp"
-                     ,"GuardianRender::Framebuffer_Create: Incomplete frame buffer object");
-                    /* WARNING: Subroutine does not return */
-        abort();
-      }
-      uVar7 = uVar7 + 1;
-      if (*(uint *)(param_1 + 5) <= uVar7) break;
-      lVar4 = *param_1;
-      lVar8 = lVar8 + 4;
-    }
-  }
-  FUN_002d140c(4,
-               "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp",
-               "GuardianRender::Framebuffer_Create SUCCESS");
-  return 1;
-}
-
-
-// ==== 00309e6c  FUN_00309e6c  size=204
-
-void FUN_00309e6c(long *param_1)
+QualifiedName * __thiscall
+(anonymous_namespace)::itanium_demangle::QualifiedName::QualifiedName
+          (QualifiedName *this,undefined8 param_1,long param_2,undefined8 param_3,undefined8 param_4
+          ,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  void *__ptr;
-  ulong uVar1;
-  long lVar2;
-  
-  __ptr = (void *)param_1[2];
-  if (__ptr != (void *)0x0) {
-    if ((int)param_1[5] != 0) {
-      glDeleteFramebuffers(1);
-      if (1 < *(uint *)(param_1 + 5)) {
-        uVar1 = 1;
-        lVar2 = 4;
-        do {
-          glDeleteFramebuffers(1,param_1[2] + lVar2);
-          uVar1 = uVar1 + 1;
-          lVar2 = lVar2 + 4;
-        } while (uVar1 < *(uint *)(param_1 + 5));
-      }
-      __ptr = (void *)param_1[2];
-    }
-    free(__ptr);
-    param_1[2] = 0;
-    if ((void *)param_1[3] != (void *)0x0) {
-      operator_delete__((void *)param_1[3]);
-    }
-    if ((void *)param_1[4] != (void *)0x0) {
-      operator_delete__((void *)param_1[4]);
-    }
-  }
-  if (*param_1 != 0) {
-    FUN_00309f38();
-    *param_1 = 0;
-  }
-  if (param_1[1] != 0) {
-    FUN_00309f38();
-    param_1[1] = 0;
-  }
-  *(undefined4 *)(param_1 + 5) = 0;
-  return;
-}
-
-
-// ==== 0034326c  FUN_0034326c  size=64
-
-undefined8 FUN_0034326c(undefined8 param_1)
-
-{
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::MixedRealityUpdateThreadEntry");
-  FUN_003432ac(param_1);
-  return 0;
-}
-
-
-// ==== 003432ac  FUN_003432ac  size=2524
-
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-void FUN_003432ac(long param_1)
-
-{
-  int *piVar1;
-  pthread_mutex_t *__mutex;
-  void *pvVar2;
-  long lVar3;
-  bool bVar4;
-  long *plVar5;
-  __shared_weak_count *p_Var6;
-  int iVar7;
-  bool bVar8;
-  bool bVar9;
-  byte bVar10;
-  int iVar11;
+  QualifiedName_vftable *pQVar1;
+  char cVar2;
+  char cVar3;
+  DtorName *pDVar4;
+  NameWithTemplateArgs *pNVar5;
+  DtorName DVar6;
+  DtorName_vftable *pDVar7;
+  DtorName_vftable *pDVar8;
+  TemplateArgs *pTVar9;
+  DtorName DVar10;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  undefined8 uVar11;
+  undefined8 extraout_x1_03;
+  undefined8 extraout_x1_04;
+  undefined8 extraout_x1_05;
+  undefined8 extraout_x1_06;
+  undefined8 extraout_x1_07;
   undefined4 uVar12;
-  int iVar13;
-  int iVar14;
-  pthread_t __target_thread;
-  ulong uVar15;
-  undefined8 *puVar16;
+  QualifiedName_vftable *pQVar13;
+  vfunction5 **ppvVar14;
+  GlobalQualifiedName_vftable *pGVar15;
+  ulong uVar16;
   long lVar17;
-  void *pvVar18;
-  undefined8 uVar19;
-  ulong uVar20;
-  void *pvVar21;
-  undefined8 uVar22;
-  ulong local_c780;
-  undefined8 uStack_c778;
-  void *local_c770;
-  undefined4 local_c768;
-  long *local_c760;
-  __shared_weak_count *p_Stack_c758;
-  void *local_c750;
-  ulong uStack_c748;
-  undefined8 uStack_c740;
-  void *local_c738;
-  undefined8 local_c730;
-  undefined8 local_c720;
-  long *local_c718;
-  __shared_weak_count *local_c710;
-  undefined1 auStack_c6d0 [32];
-  undefined4 local_c6b0 [2];
-  undefined8 local_c6a8;
-  undefined8 local_c6a0;
-  char local_231;
-  char local_22f;
-  undefined1 auStack_220 [96];
-  void *local_1c0;
-  void *local_1b8;
-  int local_140;
-  int local_13c;
-  int local_138;
-  float local_12c;
-  double local_e8;
-  long local_80;
   
-  lVar3 = tpidr_el0;
-  local_80 = *(long *)(lVar3 + 0x28);
-  piVar1 = (int *)(param_1 + 0x1a5c0);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender:MixedRealityUpdateThread");
-  local_c720 = 0;
-  (**(code **)(**(long **)(param_1 + 0x1a5c8) + 0x20))(*(long **)(param_1 + 0x1a5c8),&local_c720,0);
-  __target_thread = pthread_self();
-  pthread_setname_np(__target_thread,"MRServiceUpdate");
-  __mutex = (pthread_mutex_t *)(param_1 + 0x1a678);
-  iVar11 = pthread_mutex_lock(__mutex);
-  uVar12 = gettid(iVar11);
-  *(undefined4 *)(param_1 + 0x1a6fc) = uVar12;
-  if (*(long *)(param_1 + 0x1a7b8) != 0) {
-    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "Creating Passthrough feature");
-    iVar11 = MrSessionCreatePassthrough(*(undefined8 *)(param_1 + 0x1a7b8),0,param_1 + 0x1a7c0);
-    if (iVar11 < 0) {
-      FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "Failed to create Passthrough feature: %d",iVar11);
+  pQVar13 = this->vftablePtr;
+  pQVar1 = this[1].vftablePtr;
+  uVar16 = (long)pQVar1 - (long)pQVar13;
+  if (uVar16 < 3) {
+LAB_004f6af4:
+    if (uVar16 < 2) {
+      pDVar4 = DtorName::DtorName((DtorName *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                                  param_7);
+      return (QualifiedName *)pDVar4;
     }
-    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "Creating composition layer for Passthrough feature");
-    local_c6b0[0] = 0x15;
-    local_c6a8 = 0;
-    local_c6a0 = 0x100000000;
-    iVar11 = MrSessionCreateCompositionLayer
-                       (*(undefined8 *)(param_1 + 0x1a7b8),local_c6b0,param_1 + 0x1a7e8);
-    if (iVar11 < 0) {
-      FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "Failed to create Passthrough composition layer: %d",iVar11);
-    }
-    *(undefined8 *)(param_1 + 0x1a7f8) = 0;
-    *(undefined4 *)(param_1 + 0x1a7f0) = 0xb;
-    *(undefined4 *)(param_1 + 0x1a800) = 0x3f800000;
-    *(undefined8 *)(param_1 + 0x1a80c) = 0;
-    *(undefined8 *)(param_1 + 0x1a804) = 0;
-    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "Creating Freespace feature");
-    iVar11 = MrSessionCreateFreespace
-                       (*(MrSession_T **)(param_1 + 0x1a7b8),(MrBaseInStructure *)0x0,
-                        (MrFreespaceFeature_T **)(param_1 + 0x1a818));
-    if (iVar11 < 0) {
-      FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "Failed to create Freespace feature: %d",iVar11);
-    }
-  }
-  pthread_cond_wait((pthread_cond_t *)(param_1 + 0x1a6a0),__mutex);
-  if ((*(byte *)(param_1 + 0x1a5d8) & 1) != 0) {
-    pvVar21 = (void *)((ulong)&local_c760 | 1);
-    uVar22 = NEON_fmov(0xbf800000,4);
+    lVar17 = 0;
     do {
-      if ((*(byte *)(param_1 + 0x1a5da) & 1) == 0) {
-        FUN_00345570(local_c6b0,param_1 + 0x1920);
-        FUN_00327064(auStack_c6d0);
-        uVar15 = ATrace_isEnabled();
-        if ((uVar15 & 1) != 0) {
-          ATrace_beginSection(auStack_c6d0);
-        }
-        *(undefined8 *)(param_1 + 0x1a888) = *(undefined8 *)(param_1 + 0x1a898);
-        *(undefined8 *)(param_1 + 0x1a880) = *(undefined8 *)(param_1 + 0x1a890);
-        (**(code **)(**(long **)(param_1 + 0x1908) + 0x18))(&local_c718);
-        puVar16 = (undefined8 *)(**(code **)(*local_c718 + 0x28))();
-        p_Var6 = local_c710;
-        uVar19 = *puVar16;
-        *(undefined8 *)(param_1 + 0x1a898) = puVar16[1];
-        *(undefined8 *)(param_1 + 0x1a890) = uVar19;
-        if ((local_c710 != (__shared_weak_count *)0x0) &&
-           (lVar17 = FUN_005061a0(0xffffffffffffffff,local_c710 + 8), lVar17 == 0)) {
-          (**(code **)(*(long *)p_Var6 + 0x10))(p_Var6);
-          std::__ndk1::__shared_weak_count::__release_weak(p_Var6);
-        }
-        (**(code **)(**(long **)(param_1 + 0x1908) + 0x18))(&local_c760);
-        pvVar18 = (void *)(**(code **)(*local_c760 + 0x68))();
-        memcpy(&local_c718,pvVar18,0x44);
-        p_Var6 = p_Stack_c758;
-        if ((p_Stack_c758 != (__shared_weak_count *)0x0) &&
-           (lVar17 = FUN_005061a0(0xffffffffffffffff,p_Stack_c758 + 8), lVar17 == 0)) {
-          (**(code **)(*(long *)p_Var6 + 0x10))(p_Var6);
-          std::__ndk1::__shared_weak_count::__release_weak(p_Var6);
-        }
-        FUN_0034694c(param_1);
-        FUN_00346820(param_1);
-        bVar8 = local_231 != '\0';
-        bVar9 = local_22f == '\0';
-        if (*(long *)(param_1 + 0x1a7b8) == 0) {
-LAB_00343a30:
-          lVar17 = *(long *)(param_1 + 0x1a818);
-          if (lVar17 != 0) {
-            if (*piVar1 == 1) {
-              iVar11 = *(int *)(param_1 + 0x41a50);
-              if ((*(byte *)(param_1 + 0x1a891) & 1) == 0) {
-                if ((iVar11 != 7) && (iVar11 = MrFreespaceSendGuardianEvent(lVar17,7), -1 < iVar11))
-                {
-                  iVar11 = 7;
-LAB_00343a98:
-                  *(int *)(param_1 + 0x41a50) = iVar11;
-                }
-              }
-              else if ((iVar11 != 6) &&
-                      (iVar11 = MrFreespaceSendGuardianEvent(lVar17,6), -1 < iVar11)) {
-                iVar11 = 6;
-                goto LAB_00343a98;
-              }
-              iVar7 = local_138;
-              iVar13 = local_13c;
-              iVar11 = local_140;
-              if (local_140 == *(int *)(param_1 + 0x1a8a0)) {
-                iVar14 = 0;
-              }
-              else {
-                iVar14 = MrFreespaceSendGuardianEvent(*(undefined8 *)(param_1 + 0x1a818),1);
-                *(int *)(param_1 + 0x1a8a0) = iVar11;
-              }
-              if (iVar13 != *(int *)(param_1 + 0x1a8a4)) {
-                iVar14 = MrFreespaceSendGuardianEvent(*(undefined8 *)(param_1 + 0x1a818),2);
-                *(int *)(param_1 + 0x1a8a4) = iVar13;
-                *(undefined1 *)(param_1 + 0x1a934) = 0;
-              }
-              if (iVar7 != *(int *)(param_1 + 0x1a8a8)) {
-                iVar14 = MrFreespaceSendGuardianEvent(*(undefined8 *)(param_1 + 0x1a818),3);
-                *(int *)(param_1 + 0x1a8a8) = iVar7;
-              }
-              if (iVar14 < 0) {
-                FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                             "MrFreespaceSendGuardianEvent failed, error code: %d");
-              }
-              iVar11 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1a6d0));
-              uVar20 = ATrace_isEnabled(iVar11);
-              if ((uVar20 & 1) != 0) {
-                ATrace_beginSection("MrFreespaceGetPlayspaceScanOutput");
-              }
-              iVar11 = MrFreespaceGetPlayspaceScanOutput
-                                 (*(MrFreespaceFeature_T **)(param_1 + 0x1a818),
-                                  (MrPlayspaceScanOutput *)(param_1 + 0x1a938));
-              if (iVar11 < 0) {
-                FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                             "MrFreespaceGetPlayspaceScanOutput failed, error code: %d");
-              }
-              else if (iVar11 == 0) {
-                if (!bVar8 && !bVar9) {
-                  bVar10 = FUN_0034543c(param_1);
-                  *(byte *)(param_1 + 0x1a90c) = bVar10 & 1;
-                }
-                *(undefined4 *)(param_1 + 0x1a6f8) = 1;
-              }
-              iVar11 = pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1a6d0));
-              if ((uVar20 & 1) != 0) {
-                ATrace_endSection(iVar11);
-              }
-              if (*(long *)(param_1 + 0x1a818) == 0) goto LAB_00343c18;
-            }
-            uVar20 = ATrace_isEnabled();
-            if ((uVar20 & 1) != 0) {
-              ATrace_beginSection("MrFreespaceIsPlayspaceClear");
-            }
-            if (bVar8 || bVar9) {
-              iVar11 = MrFreespaceIsPlayspaceClear
-                                 (*(MrFreespaceFeature_T **)(param_1 + 0x1a818),(uint *)&local_c760)
-              ;
-              if (-1 < iVar11) {
-                bVar10 = (int)local_c760 != 0;
-                goto LAB_00343c08;
-              }
-              FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                           "MrFreespaceIsPlayspaceClear failed, error code: %d",iVar11);
-            }
-            else {
-              bVar10 = *(byte *)(param_1 + 0x1a90c);
-LAB_00343c08:
-              *(uint *)(param_1 + 0x1a924) = (uint)bVar10;
-            }
-            if ((uVar20 & 1) != 0) {
-              ATrace_endSection();
-            }
+      cVar2 = "Misc/System State Flags"[lVar17 + 0x15];
+      cVar3 = *(char *)((long)&pQVar13->vfunction5 + lVar17);
+      if (cVar2 != cVar3) goto LAB_004f6c44;
+      lVar17 = lVar17 + 1;
+    } while (lVar17 != 2);
+    pQVar13 = (QualifiedName_vftable *)((long)&pQVar13->vfunction5 + 2);
+    uVar16 = (long)pQVar1 - (long)pQVar13;
+    this->vftablePtr = pQVar13;
+LAB_004f6c44:
+    if (uVar16 < 2) {
+LAB_004f6c4c:
+      DVar6.vftablePtr =
+           (DtorName_vftable *)
+           DtorName::DtorName((DtorName *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      if (cVar2 != cVar3) {
+        return (QualifiedName *)DVar6.vftablePtr;
+      }
+      if (DVar6.vftablePtr == (DtorName_vftable *)0x0) {
+        return (QualifiedName *)(DtorName *)0x0;
+      }
+      pDVar7 = (DtorName_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+      pGVar15 = &GlobalQualifiedName::vftable;
+      uVar12 = 0x1010126;
+      pDVar7->vfunction5 = (vfunction5 *)DVar6.vftablePtr;
+LAB_004f6c88:
+      *(undefined4 *)&pDVar7->vfunction5 = uVar12;
+      pDVar7->vfunction5 = (vfunction5 *)pGVar15;
+      return (QualifiedName *)pDVar7;
+    }
+    lVar17 = 0;
+    do {
+      if ((&DAT_00218714)[lVar17] != *(char *)((long)&pQVar13->vfunction5 + lVar17))
+      goto LAB_004f6c4c;
+      lVar17 = lVar17 + 1;
+    } while (lVar17 != 2);
+    pQVar13 = (QualifiedName_vftable *)((long)&pQVar13->vfunction5 + 2);
+    this->vftablePtr = pQVar13;
+    if ((pQVar1 == pQVar13) || (9 < *(byte *)&pQVar13->vfunction5 - 0x30)) {
+      pDVar7 = (DtorName_vftable *)
+               FUN_004f94cc((long *)this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+      if (pDVar7 != (DtorName_vftable *)0x0) {
+        uVar11 = extraout_x1_06;
+        DVar6.vftablePtr = pDVar7;
+        if ((this[1].vftablePtr != this->vftablePtr) &&
+           (*(char *)&this->vftablePtr->vfunction5 == 'I')) {
+          pTVar9 = TemplateArgs::TemplateArgs
+                             ((TemplateArgs *)this,0,param_2,param_3,param_4,param_5,param_6,param_7
+                             );
+          if (pTVar9 == (TemplateArgs *)0x0) {
+            return (QualifiedName *)(DtorName_vftable *)0x0;
           }
+          DVar6.vftablePtr =
+               (DtorName_vftable *)
+               FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+          (DVar6.vftablePtr)->vfunction5 = (vfunction5 *)pDVar7;
+          (DVar6.vftablePtr)->~EarlyPTDefaultMountedState = (~EarlyPTDefaultMountedState *)pTVar9;
+          *(undefined4 *)&(DVar6.vftablePtr)->vfunction5 = 0x1010125;
+          (DVar6.vftablePtr)->vfunction5 = (vfunction5 *)&NameWithTemplateArgs::vftable;
+          uVar11 = extraout_x1_07;
         }
-        else if ((*(long *)(param_1 + 0x1a7c0) != 0) || (*(long *)(param_1 + 0x1a818) != 0)) {
-          if ((*(byte *)(param_1 + 0x1a893) >> 5 & 1) == 0) {
-            if (local_12c <= 0.0) {
-              iVar11 = 0;
-              bVar4 = false;
-            }
-            else {
-              bVar4 = false;
-              iVar11 = 1;
+LAB_004f6e50:
+        DVar10.vftablePtr =
+             (DtorName_vftable *)
+             DtorName::DtorName((DtorName *)this,uVar11,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+        if (DVar10.vftablePtr != (DtorName_vftable *)0x0) {
+          pDVar7 = (DtorName_vftable *)
+                   FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+          uVar12 = 0x1010116;
+          pDVar7->vfunction5 = (vfunction5 *)DVar6.vftablePtr;
+          pDVar7->~EarlyPTDefaultMountedState = (~EarlyPTDefaultMountedState *)DVar10.vftablePtr;
+          pGVar15 = (GlobalQualifiedName_vftable *)&vftable;
+          goto LAB_004f6c88;
+        }
+      }
+    }
+    else {
+      DVar6.vftablePtr =
+           (DtorName_vftable *)
+           NameWithTemplateArgs::NameWithTemplateArgs
+                     ((NameWithTemplateArgs *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                      param_7);
+      if (DVar6.vftablePtr != (DtorName_vftable *)0x0) {
+        uVar11 = extraout_x1_02;
+        pDVar7 = (DtorName_vftable *)0x0;
+        do {
+          if (pDVar7 == (DtorName_vftable *)0x0) {
+            if (cVar2 == cVar3) {
+              pDVar8 = (DtorName_vftable *)
+                       FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6
+                                    ,param_7);
+              ppvVar14 = &pDVar8->vfunction5;
+              *(undefined4 *)&pDVar8->vfunction5 = 0x1010126;
+              pDVar8->vfunction5 = (vfunction5 *)&GlobalQualifiedName::vftable;
+              uVar11 = extraout_x1_04;
+              goto LAB_004f6d60;
             }
           }
           else {
-            iVar11 = 2;
-            bVar4 = true;
+            pDVar8 = (DtorName_vftable *)
+                     FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                                  param_7);
+            ppvVar14 = (vfunction5 **)&pDVar8->~EarlyPTDefaultMountedState;
+            pDVar8->vfunction5 = (vfunction5 *)pDVar7;
+            *(undefined4 *)&pDVar8->vfunction5 = 0x1010116;
+            pDVar8->vfunction5 = (vfunction5 *)&vftable;
+            uVar11 = extraout_x1_03;
+LAB_004f6d60:
+            *ppvVar14 = (vfunction5 *)DVar6.vftablePtr;
+            DVar6.vftablePtr = pDVar8;
           }
-          if (iVar11 != *piVar1) {
-            iVar13 = FUN_003467ac(param_1,1);
-            if (iVar13 < 0) {
-              FUN_00346780(&local_c760,*piVar1);
-              pvVar18 = pvVar21;
-              if (((ulong)local_c760 & 1) != 0) {
-                pvVar18 = local_c750;
-              }
-              FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                           "Failed to pause %s: %d",pvVar18,iVar13);
-LAB_00343988:
-              if (((ulong)local_c760 & 1) != 0) {
-                operator_delete(local_c750);
-              }
-            }
-            else {
-              iVar13 = FUN_003467ac(param_1,0,iVar11);
-              if (iVar13 < 0) {
-                FUN_00346780(&local_c760,iVar11);
-                pvVar18 = pvVar21;
-                if (((ulong)local_c760 & 1) != 0) {
-                  pvVar18 = local_c750;
-                }
-                FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                             "Failed to start %s: %d",pvVar18,iVar13);
-                goto LAB_00343988;
-              }
-              FUN_00346780(&local_c760,*piVar1);
-              pvVar2 = local_c750;
-              plVar5 = local_c760;
-              FUN_00346780(&local_c780,iVar11);
-              pvVar18 = pvVar21;
-              if (((ulong)plVar5 & 1) != 0) {
-                pvVar18 = pvVar2;
-              }
-              pvVar2 = (void *)((ulong)&local_c780 | 1);
-              if ((local_c780 & 1) != 0) {
-                pvVar2 = local_c770;
-              }
-              FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                           "Successfully changed mrSessionActiveMrRenderType_ from %s to %s",pvVar18
-                           ,pvVar2);
-              if ((local_c780 & 1) != 0) {
-                operator_delete(local_c770);
-              }
-              if (((ulong)local_c760 & 1) != 0) {
-                operator_delete(local_c750);
-              }
-              *piVar1 = iVar11;
-              if (!bVar4) goto LAB_0034399c;
-              *(undefined8 *)(param_1 + 0x1a820) = 0xffffffffbf800000;
-              *(undefined8 *)(param_1 + 0x1a828) = uVar22;
-            }
-            iVar11 = *piVar1;
+          pQVar13 = this->vftablePtr;
+          if ((pQVar13 != this[1].vftablePtr) && (*(char *)&pQVar13->vfunction5 == 'E')) {
+            this->vftablePtr = (QualifiedName_vftable *)((long)&pQVar13->vfunction5 + 1);
+            goto LAB_004f6e50;
           }
-LAB_0034399c:
-          if (((iVar11 == 1) && (*(long *)(param_1 + 0x1a7c0) != 0)) &&
-             (*(long *)(param_1 + 0x1a7e8) != 0)) {
-            local_c730 = 0;
-            uStack_c748 = 0;
-            local_c750 = (void *)0x0;
-            local_c738 = (void *)0x0;
-            uStack_c740 = 0;
-            p_Stack_c758 = (__shared_weak_count *)0x0;
-            local_c760 = (long *)0x2a;
-            uVar19 = xrLocateSpace(*(undefined8 *)(**(long **)(param_1 + 0x18e0) + 0x10),
-                                   *(undefined8 *)(**(long **)(param_1 + 0x18e0) + 8),
-                                   (long)(local_e8 * 1000000000.0),&local_c760);
-            OXR_CheckErrors(uVar19,
-                            "xrLocateSpace(sessionState->headSpace, sessionState->trackingSpace, time, &loc)"
-                           );
-            uStack_c778 = uStack_c740;
-            local_c780 = uStack_c748;
-            local_c768 = (undefined4)local_c730;
-            local_c770 = local_c738;
-            FUN_00348bc0(param_1,local_c6b0,&local_c718,&local_c780);
+          pDVar8 = (DtorName_vftable *)
+                   NameWithTemplateArgs::NameWithTemplateArgs
+                             ((NameWithTemplateArgs *)this,uVar11,param_2,param_3,param_4,param_5,
+                              param_6,param_7);
+          uVar11 = extraout_x1_05;
+          pDVar7 = DVar6.vftablePtr;
+          DVar6.vftablePtr = pDVar8;
+          if (pDVar8 == (DtorName_vftable *)0x0) {
+            return (QualifiedName *)(DtorName_vftable *)0x0;
           }
-          goto LAB_00343a30;
-        }
-LAB_00343c18:
-        FUN_00348fc8(param_1);
-        if ((uVar15 & 1) != 0) {
-          ATrace_endSection();
-        }
-        if (local_1c0 != (void *)0x0) {
-          local_1b8 = local_1c0;
-          operator_delete(local_1c0);
-        }
-        FUN_0034b364(auStack_220);
+        } while( true );
       }
-      pthread_cond_wait((pthread_cond_t *)(param_1 + 0x1a6a0),__mutex);
-    } while ((*(byte *)(param_1 + 0x1a5d8) & 1) != 0);
-  }
-  if (*(long *)(param_1 + 0x1a7b8) != 0) {
-    if (*(long *)(param_1 + 0x1a7c0) != 0) {
-      if (*(long *)(param_1 + 0x1a7c8) != 0) {
-        FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                     "Destroying Directional Passthrough shader");
-        MrReleaseShaderProgram(*(MrShaderProgram_T **)(param_1 + 0x1a7c8));
-        *(undefined8 *)(param_1 + 0x1a7c8) = 0;
-      }
-      FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "Destroying Passthrough feature");
-      iVar11 = MrSessionDestroyPassthrough
-                         (*(undefined8 *)(param_1 + 0x1a7b8),*(undefined8 *)(param_1 + 0x1a7c0));
-      if (iVar11 < 0) {
-        FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                     "Failed to destroy Passthrough feature: %d",iVar11);
-      }
-      *(undefined8 *)(param_1 + 0x1a7c0) = 0;
-    }
-    if (*(long *)(param_1 + 0x1a818) != 0) {
-      FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "Destroying Freespace feature");
-      iVar11 = MrSessionDestroyFreespace(*(MrFreespaceFeature_T **)(param_1 + 0x1a818));
-      if (iVar11 < 0) {
-        FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                     "Failed to destroy Freespace feature: %d",iVar11);
-      }
-      *(undefined8 *)(param_1 + 0x1a818) = 0;
     }
   }
-  iVar11 = pthread_mutex_unlock(__mutex);
-  if (*(long *)(lVar3 + 0x28) == local_80) {
-    return;
+  else {
+    lVar17 = 0;
+    do {
+      if ((&DAT_00226791)[lVar17] != *(char *)((long)&pQVar13->vfunction5 + lVar17))
+      goto LAB_004f6af4;
+      lVar17 = lVar17 + 1;
+    } while (lVar17 != 3);
+    this->vftablePtr = (QualifiedName_vftable *)((long)&pQVar13->vfunction5 + 3);
+    pDVar7 = (DtorName_vftable *)
+             FUN_004f94cc((long *)this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (pDVar7 != (DtorName_vftable *)0x0) {
+      uVar11 = extraout_x1;
+      DVar6.vftablePtr = pDVar7;
+      if ((this[1].vftablePtr != this->vftablePtr) &&
+         (*(char *)&this->vftablePtr->vfunction5 == 'I')) {
+        pTVar9 = TemplateArgs::TemplateArgs
+                           ((TemplateArgs *)this,0,param_2,param_3,param_4,param_5,param_6,param_7);
+        if (pTVar9 == (TemplateArgs *)0x0) {
+          return (QualifiedName *)(DtorName_vftable *)0x0;
+        }
+        DVar6.vftablePtr =
+             (DtorName_vftable *)
+             FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7);
+        (DVar6.vftablePtr)->vfunction5 = (vfunction5 *)pDVar7;
+        (DVar6.vftablePtr)->~EarlyPTDefaultMountedState = (~EarlyPTDefaultMountedState *)pTVar9;
+        *(undefined4 *)&(DVar6.vftablePtr)->vfunction5 = 0x1010125;
+        (DVar6.vftablePtr)->vfunction5 = (vfunction5 *)&NameWithTemplateArgs::vftable;
+        uVar11 = extraout_x1_00;
+      }
+      while ((pQVar13 = this->vftablePtr, pQVar13 == this[1].vftablePtr ||
+             (*(char *)&pQVar13->vfunction5 != 'E'))) {
+        pNVar5 = NameWithTemplateArgs::NameWithTemplateArgs
+                           ((NameWithTemplateArgs *)this,uVar11,param_2,param_3,param_4,param_5,
+                            param_6,param_7);
+        if (pNVar5 == (NameWithTemplateArgs *)0x0) {
+          return (QualifiedName *)(DtorName_vftable *)0x0;
+        }
+        pDVar7 = (DtorName_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+        *(undefined4 *)&pDVar7->vfunction5 = 0x1010116;
+        pDVar7->vfunction5 = (vfunction5 *)DVar6.vftablePtr;
+        pDVar7->~EarlyPTDefaultMountedState = (~EarlyPTDefaultMountedState *)pNVar5;
+        pDVar7->vfunction5 = (vfunction5 *)&vftable;
+        uVar11 = extraout_x1_01;
+        DVar6.vftablePtr = pDVar7;
+      }
+      this->vftablePtr = (QualifiedName_vftable *)((long)&pQVar13->vfunction5 + 1);
+      DVar10.vftablePtr =
+           (DtorName_vftable *)
+           DtorName::DtorName((DtorName *)this,uVar11,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      if (DVar10.vftablePtr != (DtorName_vftable *)0x0) {
+        pDVar7 = (DtorName_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+        pDVar7->vfunction5 = (vfunction5 *)&vftable;
+        pDVar7->vfunction5 = (vfunction5 *)DVar6.vftablePtr;
+        pDVar7->~EarlyPTDefaultMountedState = (~EarlyPTDefaultMountedState *)DVar10.vftablePtr;
+        *(undefined4 *)&pDVar7->vfunction5 = 0x1010116;
+        return (QualifiedName *)pDVar7;
+      }
+    }
   }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail(iVar11);
+  return (QualifiedName *)(DtorName_vftable *)0x0;
 }
 
 
-// ==== 00343dbc  FUN_00343dbc  size=64
+// ==== 004f1954  (anonymous_namespace)::itanium_demangle::SpecialName::SpecialName  size=96
 
-undefined8 FUN_00343dbc(undefined8 param_1)
+SpecialName * __thiscall
+(anonymous_namespace)::itanium_demangle::SpecialName::SpecialName
+          (SpecialName *this,char *param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4
+          ,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::RenderThreadEntry");
-  FUN_00343dfc(param_1);
-  return 0;
+  SpecialName *pSVar1;
+  size_t sVar2;
+  undefined8 uVar3;
+  
+  pSVar1 = (SpecialName *)
+           FUN_004f304c((long)&this[0x14].data.offset_0x8,0x28,param_2,param_3,param_4,param_5,
+                        param_6,param_7);
+  sVar2 = strlen(param_1);
+  uVar3 = *param_2;
+  (pSVar1->data).offset_0x8 = param_1;
+  (pSVar1->data).offset_0x10 = param_1 + sVar2;
+  pSVar1->vftablePtr = &vftable;
+  (pSVar1->data).offset_0x0 = 0x1010114;
+  (pSVar1->data).offset_0x18 = uVar3;
+  return pSVar1;
 }
 
 
-// ==== 00343dfc  FUN_00343dfc  size=3180
+// ==== 004f326c  (anonymous_namespace)::itanium_demangle::SpecialSubstitution::SpecialSubstitution  size=428
 
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-void FUN_00343dfc(long param_1)
+SpecialSubstitution * __thiscall
+(anonymous_namespace)::itanium_demangle::SpecialSubstitution::SpecialSubstitution
+          (SpecialSubstitution *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  long lVar1;
-  pthread_mutex_t *__mutex;
-  long lVar2;
-  bool bVar3;
-  bool bVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined4 uVar7;
-  uint uVar8;
-  uint uVar9;
-  pthread_t __target_thread;
+  SpecialSubstitution_vftable *pSVar1;
+  undefined1 *puVar2;
+  SpecialSubstitution_vftable *pSVar3;
+  undefined8 *puVar4;
+  long lVar5;
+  undefined8 *puVar6;
+  long lVar7;
+  byte bVar8;
+  int iVar9;
   ulong uVar10;
-  undefined8 uVar11;
-  void *__dest;
+  SpecialSubstitution *pSVar11;
+  SpecialSubstitution *pSVar12;
+  undefined4 uVar13;
+  SpecialSubstitution *local_28;
+  
+  pSVar3 = this->vftablePtr;
+  if ((pSVar3 != *(SpecialSubstitution_vftable **)&this->data) &&
+     (*(char *)&pSVar3->vfunction5 == 'S')) {
+    pSVar1 = (SpecialSubstitution_vftable *)((long)&pSVar3->vfunction5 + 1);
+    this->vftablePtr = pSVar1;
+    if (*(SpecialSubstitution_vftable **)&this->data == pSVar1) {
+      iVar9 = islower(0);
+      if (iVar9 != 0) {
+        return (SpecialSubstitution *)0x0;
+      }
+    }
+    else {
+      bVar8 = *(byte *)&pSVar1->vfunction5;
+      iVar9 = islower((uint)bVar8);
+      if (iVar9 != 0) {
+        uVar13 = 0;
+        switch(bVar8) {
+        case 0x61:
+          break;
+        case 0x62:
+          uVar13 = 1;
+          break;
+        case 99:
+        case 0x65:
+        case 0x66:
+        case 0x67:
+        case 0x68:
+          return (SpecialSubstitution *)0x0;
+        case 100:
+          uVar13 = 5;
+          break;
+        case 0x69:
+          uVar13 = 3;
+          break;
+        default:
+          if (bVar8 == 0x6f) {
+            uVar13 = 4;
+          }
+          else {
+            if (bVar8 != 0x73) {
+              return (SpecialSubstitution *)0x0;
+            }
+            uVar13 = 2;
+          }
+        }
+        this->vftablePtr = (SpecialSubstitution_vftable *)((long)&pSVar3->vfunction5 + 2);
+        pSVar11 = (SpecialSubstitution *)
+                  FUN_004f304c((long)(this + 0x11),0x10,param_2,param_3,param_4,param_5,param_6,
+                               param_7);
+        pSVar11->vftablePtr = &vftable;
+        (pSVar11->data).offset_0x0 = 0x29;
+        (pSVar11->data).field_0x1 = 1;
+        (pSVar11->data).offset_0x1 = 0x101;
+        *(undefined4 *)&(pSVar11->data).offset_0x3 = uVar13;
+        pSVar12 = (SpecialSubstitution *)
+                  AbiTagAttr::AbiTagAttr
+                            ((AbiTagAttr *)this,(undefined8 *)pSVar11,param_2,param_3,param_4,
+                             param_5,param_6,param_7);
+        if (pSVar12 != pSVar11) {
+          local_28 = pSVar12;
+          FUN_004f2d28((undefined8 *)&this[6].data,&local_28,param_2,param_3,param_4,param_5,param_6
+                       ,param_7);
+          return pSVar12;
+        }
+        return pSVar11;
+      }
+      if (*(char *)&pSVar1->vfunction5 == '_') {
+        puVar4 = *(undefined8 **)&this[6].data;
+        puVar6 = *(undefined8 **)&this[6].data.offset_0x4;
+        this->vftablePtr = (SpecialSubstitution_vftable *)((long)&pSVar3->vfunction5 + 2);
+        if (puVar4 == puVar6) {
+          return (SpecialSubstitution *)0x0;
+        }
+        return (SpecialSubstitution *)*puVar4;
+      }
+    }
+    local_28 = (SpecialSubstitution *)0x0;
+    uVar10 = FUN_004f2fc0((long *)this,(long *)&local_28);
+    if ((uVar10 & 1) != 0) {
+      return (SpecialSubstitution *)0x0;
+    }
+    pSVar3 = this->vftablePtr;
+    if ((pSVar3 != *(SpecialSubstitution_vftable **)&this->data) &&
+       (*(char *)&pSVar3->vfunction5 == '_')) {
+      lVar5 = *(long *)&this[6].data;
+      lVar7 = *(long *)&this[6].data.offset_0x4;
+      this->vftablePtr = (SpecialSubstitution_vftable *)((long)&pSVar3->vfunction5 + 1);
+      puVar2 = (undefined1 *)((long)&local_28->vftablePtr + 1);
+      if (puVar2 < (undefined1 *)(lVar7 - lVar5 >> 3)) {
+        return *(SpecialSubstitution **)(lVar5 + (long)puVar2 * 8);
+      }
+    }
+  }
+  return (SpecialSubstitution *)0x0;
+}
+
+
+// ==== 004f3bd4  (anonymous_namespace)::itanium_demangle::StructuredBindingName::StructuredBindingName  size=368
+
+StructuredBindingName * __thiscall
+(anonymous_namespace)::itanium_demangle::StructuredBindingName::StructuredBindingName
+          (StructuredBindingName *this,undefined1 *param_1,long param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  StructuredBindingName_vftable *pSVar1;
+  NameType *pNVar2;
+  StructuredBindingName *pSVar3;
+  undefined8 extraout_x1;
+  long lVar4;
+  undefined1 *puVar5;
+  long lVar6;
+  undefined1 auVar7 [16];
+  NameType *local_28;
+  
+  pSVar1 = this->vftablePtr;
+  if (*(StructuredBindingName_vftable **)&this->data == pSVar1) {
+LAB_004f3c20:
+    if (1 < (ulong)((long)*(StructuredBindingName_vftable **)&this->data - (long)pSVar1)) {
+      lVar4 = 0;
+      do {
+        if ((&DAT_00227da9)[lVar4] != *(char *)((long)&pSVar1->vfunction5 + lVar4))
+        goto LAB_004f3c28;
+        lVar4 = lVar4 + 1;
+      } while (lVar4 != 2);
+      lVar6 = *(long *)(this->data).offset_0x10;
+      puVar5 = &(this->data).field_0x8;
+      lVar4 = *(long *)puVar5;
+      this->vftablePtr = (StructuredBindingName_vftable *)((long)&pSVar1->vfunction5 + 2);
+      local_28 = NameType::NameType((NameType *)this,param_1,param_2,param_3,param_4,param_5,param_6
+                                    ,param_7);
+      if (local_28 == (NameType *)0x0) {
+        return (StructuredBindingName *)0x0;
+      }
+      lVar4 = lVar6 - lVar4 >> 3;
+      while( true ) {
+        FUN_004f2d28((undefined8 *)puVar5,&local_28,param_2,param_3,param_4,param_5,param_6,param_7)
+        ;
+        pSVar1 = this->vftablePtr;
+        if ((pSVar1 != *(StructuredBindingName_vftable **)&this->data) &&
+           (*(char *)&pSVar1->vfunction5 == 'E')) break;
+        local_28 = NameType::NameType((NameType *)this,extraout_x1,param_2,param_3,param_4,param_5,
+                                      param_6,param_7);
+        if (local_28 == (NameType *)0x0) {
+          return (StructuredBindingName *)0x0;
+        }
+      }
+      lVar6 = *(long *)&(this->data).field_0x8;
+      param_2 = *(long *)(this->data).offset_0x10;
+      this->vftablePtr = (StructuredBindingName_vftable *)((long)&pSVar1->vfunction5 + 1);
+      auVar7 = FUN_004f7790((long)this,(void *)(lVar6 + lVar4 * 8),param_2,param_3,param_4,param_5,
+                            param_6,param_7);
+      *(long *)(this->data).offset_0x10 = *(long *)&(this->data).field_0x8 + lVar4 * 8;
+      pNVar2 = (NameType *)
+               FUN_004f304c((long)&this[0x14].data.field_0x8,0x20,param_2,param_3,param_4,param_5,
+                            param_6,param_7);
+      (pNVar2->data).offset_0x8 = (char *)auVar7._0_8_;
+      (pNVar2->data).offset_0x10 = (char *)auVar7._8_8_;
+      (pNVar2->data).offset_0x0 = 0x101012e;
+      pNVar2->vftablePtr = (NameType_vftable *)&vftable;
+      goto LAB_004f3c38;
+    }
+LAB_004f3c28:
+    pNVar2 = (NameType *)
+             ConversionOperatorType::ConversionOperatorType
+                       ((ConversionOperatorType *)this,param_1,param_2,param_3,param_4,param_5,
+                        param_6,param_7);
+  }
+  else if (*(byte *)&pSVar1->vfunction5 == 0x55) {
+    pNVar2 = (NameType *)
+             ClosureTypeName::ClosureTypeName
+                       ((ClosureTypeName *)this,(long)param_1,param_2,param_3,param_4,param_5,
+                        param_6,param_7);
+  }
+  else {
+    if (8 < *(byte *)&pSVar1->vfunction5 - 0x31) goto LAB_004f3c20;
+    pNVar2 = NameType::NameType((NameType *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+  }
+  if (pNVar2 == (NameType *)0x0) {
+    return (StructuredBindingName *)0x0;
+  }
+LAB_004f3c38:
+  pSVar3 = (StructuredBindingName *)
+           AbiTagAttr::AbiTagAttr
+                     ((AbiTagAttr *)this,&pNVar2->vftablePtr,param_2,param_3,param_4,param_5,param_6
+                      ,param_7);
+  return pSVar3;
+}
+
+
+// ==== 004f74b4  (anonymous_namespace)::itanium_demangle::SubobjectExpr::SubobjectExpr  size=440
+
+/* WARNING: Type propagation algorithm not settling */
+
+SubobjectExpr * __thiscall
+(anonymous_namespace)::itanium_demangle::SubobjectExpr::SubobjectExpr
+          (SubobjectExpr *this,undefined8 param_1,long param_2,undefined8 param_3,undefined8 param_4
+          ,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  ParameterPackExpansion PVar1;
+  ParameterPackExpansion PVar2;
+  ParameterPackExpansion_vftable *pPVar3;
+  undefined8 extraout_x1;
+  SubobjectExpr_vftable *pSVar4;
+  SubobjectExpr_vftable *pSVar5;
+  SubobjectExpr_vftable *pSVar6;
+  SubobjectExpr_vftable *pSVar7;
+  undefined1 uVar8;
+  long lVar9;
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined8 *local_68;
+  
+  PVar1.vftablePtr =
+       (ParameterPackExpansion_vftable *)
+       ParameterPackExpansion::ParameterPackExpansion
+                 ((ParameterPackExpansion *)this,param_1,param_2,param_3,param_4,param_5,param_6,
+                  param_7);
+  PVar2.vftablePtr = PVar1.vftablePtr;
+  if ((PVar1.vftablePtr != (ParameterPackExpansion_vftable *)0x0) &&
+     (PVar2.vftablePtr =
+           (ParameterPackExpansion_vftable *)
+           NodeArrayNode::NodeArrayNode
+                     ((NodeArrayNode *)this,extraout_x1,param_2,param_3,param_4,param_5,param_6,
+                      param_7), PVar2.vftablePtr != (ParameterPackExpansion_vftable *)0x0)) {
+    auVar10 = FUN_004f18cc((long *)this,1);
+    pSVar5 = this->vftablePtr;
+    pSVar4 = this[1].vftablePtr;
+    if (pSVar5 != pSVar4) {
+      pSVar7 = this[3].vftablePtr;
+      pSVar6 = this[2].vftablePtr;
+      if (*(char *)&pSVar5->vfunction5 == '_') {
+        do {
+          this->vftablePtr = (SubobjectExpr_vftable *)((long)&pSVar5->vfunction5 + 1);
+          auVar11 = FUN_004f18cc((long *)this,0);
+          local_68 = FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                                  param_7);
+          *(undefined4 *)(local_68 + 1) = 0x1010107;
+          *local_68 = &NameType::vftable;
+          *(undefined1 (*) [16])(local_68 + 2) = auVar11;
+          FUN_004f2d28(this + 2,&local_68,param_2,param_3,param_4,param_5,param_6,param_7);
+          pSVar5 = this->vftablePtr;
+          pSVar4 = this[1].vftablePtr;
+          if (pSVar5 == pSVar4) goto LAB_004f7648;
+        } while (*(char *)&pSVar5->vfunction5 == '_');
+      }
+      if ((pSVar5 == pSVar4) || (*(char *)&pSVar5->vfunction5 != 'p')) {
+        uVar8 = 0;
+      }
+      else {
+        pSVar5 = (SubobjectExpr_vftable *)((long)&pSVar5->vfunction5 + 1);
+        uVar8 = 1;
+        this->vftablePtr = pSVar5;
+      }
+      if ((pSVar5 != pSVar4) && (*(char *)&pSVar5->vfunction5 == 'E')) {
+        pSVar4 = this[3].vftablePtr;
+        lVar9 = (long)pSVar7 - (long)pSVar6 >> 3;
+        this->vftablePtr = (SubobjectExpr_vftable *)((long)&pSVar5->vfunction5 + 1);
+        auVar11 = FUN_004f7790((long)this,&(this[2].vftablePtr)->vfunction5 + lVar9,(long)pSVar4,
+                               param_3,param_4,param_5,param_6,param_7);
+        this[3].vftablePtr = (SubobjectExpr_vftable *)(&(this[2].vftablePtr)->vfunction5 + lVar9);
+        pPVar3 = (ParameterPackExpansion_vftable *)
+                 FUN_004f304c((long)(this + 0x66),0x48,pSVar4,param_3,param_4,param_5,param_6,
+                              param_7);
+        pPVar3->vfunction5 = (vfunction5 *)PVar1.vftablePtr;
+        pPVar3->~OSDialogDisplayingState = (~OSDialogDisplayingState *)PVar2.vftablePtr;
+        pPVar3->vfunction5 = (vfunction5 *)auVar10._0_8_;
+        pPVar3->~OSDialogDisplayingState = (~OSDialogDisplayingState *)auVar10._8_8_;
+        *(undefined4 *)&pPVar3->vfunction5 = 0x1010134;
+        pPVar3->vfunction5 = (vfunction5 *)&vftable;
+        pPVar3->vfunction7 = (vfunction7 *)auVar11._0_8_;
+        pPVar3->~OSDialogDisplayingState = (~OSDialogDisplayingState *)auVar11._8_8_;
+        *(undefined1 *)&pPVar3->operator_delete = uVar8;
+        return (SubobjectExpr *)pPVar3;
+      }
+    }
+LAB_004f7648:
+    PVar2.vftablePtr = (ParameterPackExpansion_vftable *)0x0;
+  }
+  return (SubobjectExpr *)PVar2.vftablePtr;
+}
+
+
+// ==== 004f3418  (anonymous_namespace)::itanium_demangle::TemplateArgs::TemplateArgs  size=768
+
+/* WARNING: Type propagation algorithm not settling */
+
+TemplateArgs * __thiscall
+(anonymous_namespace)::itanium_demangle::TemplateArgs::TemplateArgs
+          (TemplateArgs *this,ulong param_1,long param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  EnableIfAttr_vftable *pEVar1;
+  EnableIfAttr_vftable *pEVar2;
+  EnableIfAttr_vftable *pEVar3;
+  long lVar4;
+  long lVar5;
+  EnableIfAttr_vftable *pEVar6;
+  EnableIfAttr_vftable *pEVar7;
+  EnableIfAttr_vftable *pEVar8;
+  EnableIfAttr *pEVar9;
+  TemplateArgs *pTVar10;
+  ulong extraout_x1;
+  ulong extraout_x1_00;
+  ulong extraout_x1_01;
+  ulong extraout_x1_02;
+  ulong extraout_x1_03;
+  ulong extraout_x1_04;
+  ulong uVar11;
+  TemplateArgs_vftable *pTVar12;
+  long lVar13;
+  TemplateArgs_vftable *pTVar14;
+  long lVar15;
+  TemplateArgs_vftable *pTVar16;
+  undefined1 auVar17 [16];
+  EnableIfAttr *local_a8;
+  EnableIfAttr *local_a0;
+  TemplateArgs_vftable *local_98;
+  TemplateArgs_vftable *local_90;
+  TemplateArgs_vftable *local_88;
+  vfunction5 *local_80;
+  vfunction5 *pvStack_78;
+  vfunction5 *pvStack_70;
+  ~GuardianNotFoundState *p_Stack_68;
+  
+  pTVar12 = this->vftablePtr;
+  if ((pTVar12 == this[1].vftablePtr) || (*(char *)&pTVar12->vfunction5 != 'I')) {
+    return (TemplateArgs *)0x0;
+  }
+  this->vftablePtr = (TemplateArgs_vftable *)((long)&pTVar12->vfunction5 + 1);
+  uVar11 = param_1;
+  if ((param_1 & 1) != 0) {
+    local_98 = (TemplateArgs_vftable *)(this + 0x48);
+    this[0x54].vftablePtr = this[0x53].vftablePtr;
+    FUN_004f2d28(this + 0x53,&local_98,param_2,param_3,param_4,param_5,param_6,param_7);
+    this[0x49].vftablePtr = this[0x48].vftablePtr;
+    uVar11 = extraout_x1;
+  }
+  pTVar10 = this + 2;
+  pTVar12 = (TemplateArgs_vftable *)(this + 0x56);
+  lVar13 = (long)this[3].vftablePtr - (long)pTVar10->vftablePtr >> 3;
+LAB_004f34b4:
+  while( true ) {
+    pTVar14 = this->vftablePtr;
+    if ((pTVar14 != this[1].vftablePtr) && (*(char *)&pTVar14->vfunction5 == 'E')) {
+      pTVar12 = this[3].vftablePtr;
+      this->vftablePtr = (TemplateArgs_vftable *)((long)&pTVar14->vfunction5 + 1);
+      auVar17 = FUN_004f7790((long)this,&(this[2].vftablePtr)->vfunction5 + lVar13,(long)pTVar12,
+                             param_3,param_4,param_5,param_6,param_7);
+      this[3].vftablePtr = (TemplateArgs_vftable *)(&(this[2].vftablePtr)->vfunction5 + lVar13);
+      pTVar10 = (TemplateArgs *)
+                FUN_004f304c((long)(this + 0x66),0x20,pTVar12,param_3,param_4,param_5,param_6,
+                             param_7);
+      *(undefined1 (*) [16])(pTVar10 + 2) = auVar17;
+      *(undefined4 *)&pTVar10[1].vftablePtr = 0x1010123;
+      pTVar10->vftablePtr = &vftable;
+      return pTVar10;
+    }
+    if ((param_1 & 1) != 0) break;
+    local_98 = (TemplateArgs_vftable *)
+               EnableIfAttr::EnableIfAttr
+                         ((EnableIfAttr *)this,uVar11,param_2,param_3,param_4,param_5,param_6,
+                          param_7);
+    if (local_98 == (TemplateArgs_vftable *)0x0) {
+      return (TemplateArgs *)0x0;
+    }
+    FUN_004f2d28(pTVar10,&local_98,param_2,param_3,param_4,param_5,param_6,param_7);
+    uVar11 = extraout_x1_00;
+  }
+  local_98 = this[0x53].vftablePtr;
+  pvStack_78 = (vfunction5 *)0x0;
+  local_80 = (vfunction5 *)0x0;
+  p_Stack_68 = (~GuardianNotFoundState *)0x0;
+  pvStack_70 = (vfunction5 *)0x0;
+  if (local_98 == pTVar12) {
+    param_2 = (long)this[0x54].vftablePtr - (long)pTVar12;
+    pTVar14 = pTVar12;
+    pTVar16 = pTVar12;
+    local_98 = (TemplateArgs_vftable *)&local_80;
+    local_88 = (TemplateArgs_vftable *)&stack0xffffffffffffffa0;
+    if (param_2 != 0) {
+      param_3 = 0x20;
+      local_90 = (TemplateArgs_vftable *)&local_80;
+      __memmove_chk((TemplateArgs_vftable *)&local_80,pTVar12);
+      pTVar16 = this[0x54].vftablePtr;
+      pTVar14 = this[0x53].vftablePtr;
+      uVar11 = extraout_x1_01;
+    }
+    this[0x54].vftablePtr = pTVar14;
+    local_90 = (TemplateArgs_vftable *)((long)local_98 + ((long)pTVar16 - (long)pTVar14));
+  }
+  else {
+    local_90 = this[0x54].vftablePtr;
+    this[0x53].vftablePtr = pTVar12;
+    local_88 = this[0x55].vftablePtr;
+    this[0x54].vftablePtr = pTVar12;
+    this[0x55].vftablePtr = (TemplateArgs_vftable *)(this + 0x5a);
+  }
+                    /* try { // try from 004f3570 to 004f3577 has its CatchHandler @ 004f3718 */
+  pEVar9 = EnableIfAttr::EnableIfAttr
+                     ((EnableIfAttr *)this,uVar11,param_2,param_3,param_4,param_5,param_6,param_7);
+  local_a0 = pEVar9;
+  FUN_004f2e1c(this + 0x53,&local_98);
+  uVar11 = extraout_x1_02;
+  if (pEVar9 != (EnableIfAttr *)0x0) {
+    FUN_004f2d28(pTVar10,&local_a0,param_2,param_3,param_4,param_5,param_6,param_7);
+    local_a8 = pEVar9;
+    if (*(char *)&pEVar9[1].vftablePtr == '!') {
+      pEVar2 = pEVar9[2].vftablePtr;
+      pEVar3 = pEVar9[3].vftablePtr;
+      local_a8 = (EnableIfAttr *)
+                 FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,
+                              param_7);
+      lVar15 = (long)pEVar3 << 3;
+      local_a8[2].vftablePtr = pEVar2;
+      local_a8[3].vftablePtr = pEVar3;
+      *(undefined1 *)&local_a8[1].vftablePtr = 0x20;
+      local_a8->vftablePtr = (EnableIfAttr_vftable *)&ParameterPack::vftable;
+      *(undefined2 *)((long)&local_a8[1].vftablePtr + 1) = 0x202;
+      *(undefined1 *)((long)&local_a8[1].vftablePtr + 3) = 2;
+      pEVar1 = pEVar2;
+      lVar4 = lVar15;
+      pEVar7 = pEVar3;
+      while (pEVar6 = pEVar2, lVar5 = lVar15, pEVar8 = pEVar3, pEVar7 != (EnableIfAttr_vftable *)0x0
+            ) {
+        if (pEVar1->vfunction5[10] != (vfunction5)0x1) goto joined_r0x004f3618;
+        pEVar1 = (EnableIfAttr_vftable *)&pEVar1->vfunction5;
+        lVar4 = lVar4 + -8;
+        pEVar7 = (EnableIfAttr_vftable *)lVar4;
+      }
+      *(undefined1 *)((long)&local_a8[1].vftablePtr + 2) = 1;
+joined_r0x004f3618:
+      do {
+        if (pEVar8 == (EnableIfAttr_vftable *)0x0) goto LAB_004f3640;
+        if (pEVar6->vfunction5[0xb] != (vfunction5)0x1) goto joined_r0x004f3648;
+        lVar5 = lVar5 + -8;
+        pEVar6 = (EnableIfAttr_vftable *)&pEVar6->vfunction5;
+        pEVar8 = (EnableIfAttr_vftable *)lVar5;
+      } while( true );
+    }
+    goto LAB_004f3674;
+  }
+  goto LAB_004f3684;
+LAB_004f3640:
+  *(undefined1 *)((long)&local_a8[1].vftablePtr + 3) = 1;
+joined_r0x004f3648:
+  do {
+    if (pEVar3 == (EnableIfAttr_vftable *)0x0) break;
+    if (pEVar2->vfunction5[9] != (vfunction5)0x1) goto LAB_004f3674;
+    pEVar2 = (EnableIfAttr_vftable *)&pEVar2->vfunction5;
+    lVar15 = lVar15 + -8;
+    pEVar3 = (EnableIfAttr_vftable *)lVar15;
+  } while( true );
+  *(undefined1 *)((long)&local_a8[1].vftablePtr + 1) = 1;
+LAB_004f3674:
+  FUN_004f2d28((undefined8 *)this[0x54].vftablePtr[-1].operator_delete,&local_a8,param_2,param_3,
+               param_4,param_5,param_6,param_7);
+  uVar11 = extraout_x1_03;
+LAB_004f3684:
+  if (local_98 != (TemplateArgs_vftable *)&local_80) {
+    free(local_98);
+    uVar11 = extraout_x1_04;
+  }
+  if (pEVar9 == (EnableIfAttr *)0x0) {
+    return (TemplateArgs *)0x0;
+  }
+  goto LAB_004f34b4;
+}
+
+
+// ==== 004f8234  (anonymous_namespace)::itanium_demangle::TemplateTemplateParamDecl::TemplateTemplateParamDecl  size=1040
+
+TemplateTemplateParamDecl * __thiscall
+(anonymous_namespace)::itanium_demangle::TemplateTemplateParamDecl::TemplateTemplateParamDecl
+          (TemplateTemplateParamDecl *this,undefined8 param_1,long param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  int iVar1;
+  char *pcVar2;
+  TemplateTemplateParamDecl_vftable *pTVar3;
+  TemplateTemplateParamDecl *pTVar4;
+  TemplateTemplateParamDecl_vftable *pTVar5;
+  ulong uVar6;
+  undefined8 extraout_x1;
+  TemplateTemplateParamDecl_vftable *pTVar7;
+  undefined4 uVar8;
+  ulong uVar9;
+  TypeTemplateParamDecl_vftable *pTVar10;
+  long lVar11;
+  undefined1 auVar12 [16];
+  TemplateTemplateParamDecl_vftable *local_b0;
+  long lStack_a8;
+  TemplateTemplateParamDecl local_a0;
+  TemplateTemplateParamDecl_vftable *local_98;
+  operator_delete **ppoStack_90;
+  TemplateTemplateParamDecl_vftable local_88;
+  
+  pTVar3 = this->vftablePtr;
+  uVar9 = (long)this[1].vftablePtr - (long)pTVar3;
+  if (uVar9 < 2) {
+    return (TemplateTemplateParamDecl *)0x0;
+  }
+  lVar11 = 0;
+  do {
+    if ((&DAT_00212552)[lVar11] != *(char *)((long)&pTVar3->vfunction5 + lVar11)) {
+      if (uVar9 < 2) {
+        return (TemplateTemplateParamDecl *)0x0;
+      }
+      lVar11 = 0;
+      goto LAB_004f831c;
+    }
+    lVar11 = lVar11 + 1;
+  } while (lVar11 != 2);
+  iVar1 = *(int *)&this[99].vftablePtr;
+  this->vftablePtr = (TemplateTemplateParamDecl_vftable *)((long)&pTVar3->vfunction5 + 2);
+  *(int *)&this[99].vftablePtr = iVar1 + 1;
+  pTVar3 = (TemplateTemplateParamDecl_vftable *)
+           FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7);
+  *(int *)&pTVar3->vfunction5 = iVar1;
+  pTVar3->vfunction5 = (vfunction5 *)&SyntheticTemplateParamName::vftable;
+  pTVar3->vfunction5 = (vfunction5 *)0x101011b;
+  local_b0 = pTVar3;
+  FUN_004f2d28((undefined8 *)this[0x54].vftablePtr[-1].operator_delete,&local_b0,param_2,param_3,
+               param_4,param_5,param_6,param_7);
+  pTVar4 = (TemplateTemplateParamDecl *)
+           FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7);
+  pTVar10 = &TypeTemplateParamDecl::vftable;
+  uVar8 = 0x101001c;
+  pTVar4[2].vftablePtr = pTVar3;
+  goto LAB_004f82fc;
+  while (lVar11 = lVar11 + 1, lVar11 != 2) {
+LAB_004f831c:
+    if ((&DAT_0021c9d3)[lVar11] != *(char *)((long)&pTVar3->vfunction5 + lVar11)) {
+      if (uVar9 < 2) {
+        return (TemplateTemplateParamDecl *)0x0;
+      }
+      lVar11 = 0;
+      while ((&DAT_00215dc6)[lVar11] == *(char *)((long)&pTVar3->vfunction5 + lVar11)) {
+        lVar11 = lVar11 + 1;
+        if (lVar11 == 2) {
+          iVar1 = *(int *)&this[100].vftablePtr;
+          this->vftablePtr = (TemplateTemplateParamDecl_vftable *)((long)&pTVar3->vfunction5 + 2);
+          *(int *)&this[100].vftablePtr = iVar1 + 1;
+          pTVar3 = (TemplateTemplateParamDecl_vftable *)
+                   FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+          *(int *)&pTVar3->vfunction5 = iVar1;
+          pTVar3->vfunction5 = (vfunction5 *)&SyntheticTemplateParamName::vftable;
+          pTVar3->vfunction5 = (vfunction5 *)0x20101011b;
+          local_b0 = pTVar3;
+          FUN_004f2d28((undefined8 *)this[0x54].vftablePtr[-1].operator_delete,&local_b0,param_2,
+                       param_3,param_4,param_5,param_6,param_7);
+          ppoStack_90 = &local_88.operator_delete;
+          lStack_a8 = (long)this[0x54].vftablePtr - (long)this[0x53].vftablePtr >> 3;
+          local_88.vfunction5 = (vfunction5 *)0x0;
+          local_88.vfunction5 = (vfunction5 *)0x0;
+          local_88.~SceneRecoveryPlaceHolderState = (~SceneRecoveryPlaceHolderState *)0x0;
+          local_88.vfunction5 = (vfunction5 *)0x0;
+          local_88.vfunction6 = (vfunction6 *)0x0;
+          local_88.vfunction5 = (vfunction5 *)0x0;
+          local_88.operator_delete = (operator_delete *)&local_a0;
+          lVar11 = (long)this[3].vftablePtr - (long)this[2].vftablePtr >> 3;
+          local_88.~SceneRecoveryPlaceHolderState = (~SceneRecoveryPlaceHolderState *)0x0;
+          local_88.vfunction7 = (vfunction7 *)0x0;
+          local_b0 = (TemplateTemplateParamDecl_vftable *)this;
+          local_a0.vftablePtr = &local_88;
+          local_98 = &local_88;
+          FUN_004f2d28(this + 0x53,&local_88.operator_delete,param_2,param_3,param_4,param_5,param_6
+                       ,param_7);
+          while( true ) {
+                    /* try { // try from 004f84c0 to 004f84cb has its CatchHandler @ 004f8648 */
+            auVar12 = __strlen_chk(&DAT_0022705e,2);
+            uVar6 = auVar12._0_8_;
+            pTVar5 = this->vftablePtr;
+            pcVar2 = "E";
+            pTVar7 = pTVar5;
+            uVar9 = uVar6;
+            if (uVar6 <= (ulong)((long)this[1].vftablePtr - (long)pTVar5)) {
+              while( true ) {
+                if (uVar9 == 0) {
+                  pTVar7 = this[3].vftablePtr;
+                  this->vftablePtr =
+                       (TemplateTemplateParamDecl_vftable *)((long)&pTVar5->vfunction5 + uVar6);
+                  auVar12 = FUN_004f7790((long)this,&(this[2].vftablePtr)->vfunction5 + lVar11,
+                                         (long)pTVar7,param_3,param_4,param_5,param_6,param_7);
+                  this[3].vftablePtr =
+                       (TemplateTemplateParamDecl_vftable *)
+                       (&(this[2].vftablePtr)->vfunction5 + lVar11);
+                  pTVar4 = (TemplateTemplateParamDecl *)
+                           FUN_004f304c((long)(this + 0x66),0x28,pTVar7,param_3,param_4,param_5,
+                                        param_6,param_7);
+                  pTVar4[2].vftablePtr = pTVar3;
+                  *(undefined1 (*) [16])(pTVar4 + 3) = auVar12;
+                  *(undefined4 *)&pTVar4[1].vftablePtr = 0x101001e;
+                  pTVar4->vftablePtr = &vftable;
+                  goto LAB_004f8588;
+                }
+                if (*pcVar2 != *(char *)&pTVar7->vfunction5) break;
+                pcVar2 = pcVar2 + 1;
+                pTVar7 = (TemplateTemplateParamDecl_vftable *)((long)&pTVar7->vfunction5 + 1);
+                uVar9 = uVar9 - 1;
+              }
+            }
+                    /* try { // try from 004f84dc to 004f84e3 has its CatchHandler @ 004f8644 */
+            local_88.operator_delete =
+                 (operator_delete *)
+                 TemplateTemplateParamDecl
+                           (this,auVar12._8_8_,param_2,param_3,param_4,param_5,param_6,param_7);
+            if ((TemplateTemplateParamDecl *)local_88.operator_delete ==
+                (TemplateTemplateParamDecl *)0x0) break;
+            FUN_004f2d28(this + 2,&local_88.operator_delete,param_2,param_3,param_4,param_5,param_6,
+                         param_7);
+          }
+          pTVar4 = (TemplateTemplateParamDecl *)0x0;
+LAB_004f8588:
+          local_b0[9].~SceneRecoveryPlaceHolderState =
+               (~SceneRecoveryPlaceHolderState *)(local_b0[9].vfunction5 + lStack_a8 * 8);
+          if (local_a0.vftablePtr != &local_88) {
+            free(local_a0.vftablePtr);
+            return pTVar4;
+          }
+          return pTVar4;
+        }
+      }
+      if (uVar9 < 2) {
+        return (TemplateTemplateParamDecl *)0x0;
+      }
+      lVar11 = 0;
+      do {
+        if ((&DAT_0021b04d)[lVar11] != *(char *)((long)&pTVar3->vfunction5 + lVar11)) {
+          return (TemplateTemplateParamDecl *)0x0;
+        }
+        lVar11 = lVar11 + 1;
+      } while (lVar11 != 2);
+      this->vftablePtr = (TemplateTemplateParamDecl_vftable *)((long)&pTVar3->vfunction5 + 2);
+      pTVar3 = (TemplateTemplateParamDecl_vftable *)
+               TemplateTemplateParamDecl
+                         (this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+      if (pTVar3 == (TemplateTemplateParamDecl_vftable *)0x0) {
+        return (TemplateTemplateParamDecl *)0x0;
+      }
+      pTVar4 = (TemplateTemplateParamDecl *)
+               FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7
+                           );
+      uVar8 = 0x101001f;
+      pTVar4[2].vftablePtr = pTVar3;
+      pTVar10 = (TypeTemplateParamDecl_vftable *)&TemplateParamPackDecl::vftable;
+      goto LAB_004f82fc;
+    }
+  }
+  iVar1 = *(int *)((long)&this[99].vftablePtr + 4);
+  this->vftablePtr = (TemplateTemplateParamDecl_vftable *)((long)&pTVar3->vfunction5 + 2);
+  *(int *)((long)&this[99].vftablePtr + 4) = iVar1 + 1;
+  pTVar3 = (TemplateTemplateParamDecl_vftable *)
+           FUN_004f304c((long)(this + 0x66),0x18,param_2,param_3,param_4,param_5,param_6,param_7);
+  *(int *)&pTVar3->vfunction5 = iVar1;
+  pTVar3->vfunction5 = (vfunction5 *)&SyntheticTemplateParamName::vftable;
+  pTVar3->vfunction5 = (vfunction5 *)0x10101011b;
+  local_b0 = pTVar3;
+  FUN_004f2d28((undefined8 *)this[0x54].vftablePtr[-1].operator_delete,&local_b0,param_2,param_3,
+               param_4,param_5,param_6,param_7);
+  pTVar5 = (TemplateTemplateParamDecl_vftable *)
+           ParameterPackExpansion::ParameterPackExpansion
+                     ((ParameterPackExpansion *)this,extraout_x1,param_2,param_3,param_4,param_5,
+                      param_6,param_7);
+  if (pTVar5 == (TemplateTemplateParamDecl_vftable *)0x0) {
+    return (TemplateTemplateParamDecl *)0x0;
+  }
+  pTVar4 = (TemplateTemplateParamDecl *)
+           FUN_004f304c((long)(this + 0x66),0x20,param_2,param_3,param_4,param_5,param_6,param_7);
+  uVar8 = 0x101001d;
+  pTVar4[2].vftablePtr = pTVar3;
+  pTVar4[3].vftablePtr = pTVar5;
+  pTVar10 = (TypeTemplateParamDecl_vftable *)&NonTypeTemplateParamDecl::vftable;
+LAB_004f82fc:
+  *(undefined4 *)&pTVar4[1].vftablePtr = uVar8;
+  pTVar4->vftablePtr = (TemplateTemplateParamDecl_vftable *)pTVar10;
+  return pTVar4;
+}
+
+
+// ==== 0030584c  FUN_0030584c  size=72
+
+void FUN_0030584c(long param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  undefined8 extraout_x1;
+  
+  FUN_002dc970((int *)(param_1 + 0x8a4));
+  FUN_002dc970((int *)(param_1 + 0x99c));
+  FUN_002dc970((int *)(param_1 + 0xa94));
+  FUN_002dc970((int *)(param_1 + 0xb8c));
+  FUN_002dc970((int *)(param_1 + 0xc84));
+  src_FloorBuilder__00305894
+            (param_1 + 0x7e0,extraout_x1,param_3,param_4,param_5,param_6,param_7,param_8);
+  return;
+}
+
+
+// ==== 00305bb4  FUN_00305bb4  size=348
+
+void FUN_00305bb4(undefined1 param_1 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined1 param_7 [16],
+                 undefined8 param_8,long param_9,long param_10,long *param_11,undefined8 param_12,
+                 undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  long *plVar6;
+  undefined8 *puVar7;
+  undefined8 *puVar8;
+  undefined8 *puVar9;
+  long lVar10;
+  long lVar11;
   long lVar12;
-  undefined8 *puVar13;
-  double dVar14;
-  float fVar15;
+  undefined4 uVar13;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 uVar14;
+  undefined4 extraout_var;
+  undefined4 extraout_var_00;
+  undefined4 extraout_var_01;
+  undefined8 uVar15;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  undefined8 extraout_var_04;
   undefined8 uVar16;
   undefined8 uVar17;
-  float fVar18;
-  float fVar19;
-  float fVar20;
+  undefined8 uVar18;
+  undefined8 uVar19;
+  undefined8 uVar20;
   undefined8 uVar21;
-  undefined8 uVar22;
-  float fVar23;
-  undefined8 uVar24;
-  undefined8 uVar25;
-  float fVar26;
-  float fVar27;
-  float fVar28;
-  float fVar29;
-  float fVar30;
-  float fVar31;
-  float fVar32;
-  float fVar33;
-  float fVar34;
-  float fVar35;
-  float fVar36;
-  float fVar37;
-  float fVar38;
-  float fVar39;
-  float fVar40;
-  float fVar41;
-  float fVar42;
-  float fVar43;
-  float fVar44;
-  float fVar45;
-  float fVar46;
-  float fVar47;
-  float fVar48;
-  float fVar49;
-  float fVar50;
-  float fVar51;
-  undefined8 local_c9a0;
-  undefined8 uStack_c998;
-  undefined8 local_c990;
-  undefined4 local_c988;
-  undefined4 local_c984;
-  undefined8 local_c980;
-  undefined8 uStack_c978;
-  ulong local_c970;
-  long local_c968;
-  undefined8 local_c960;
-  undefined8 local_c950;
-  undefined8 uStack_c948;
-  undefined8 local_c940;
-  undefined8 local_c930;
-  undefined8 uStack_c928;
-  undefined8 local_c920;
-  undefined8 uStack_c918;
-  undefined8 local_c910;
-  undefined8 uStack_c908;
-  undefined8 uStack_c900;
-  undefined8 local_c8f0;
-  double dStack_c8e8;
-  undefined8 local_c8e0;
-  undefined8 local_c8d8;
-  undefined8 uStack_c8d0;
-  undefined8 local_c8c8;
-  undefined8 local_c8c0;
-  undefined8 uStack_c8b8;
-  undefined8 local_c8b0;
-  undefined8 local_c8a8;
-  undefined8 local_c8a0;
-  undefined8 uStack_c898;
-  float local_c890;
-  undefined8 local_c88c;
-  undefined8 local_c884;
-  float local_c87c;
-  undefined8 local_c878;
-  float local_c870;
-  float local_c86c;
-  undefined1 local_c868 [8];
-  undefined1 auStack_c860 [8];
-  undefined8 uStack_c858;
-  float local_c850;
-  undefined8 local_c84c;
-  undefined8 uStack_c844;
-  float local_c83c;
-  undefined8 local_c838;
-  float local_c830;
-  float local_c82c;
-  undefined8 local_c828;
-  undefined8 uStack_c820;
-  undefined8 local_c818;
-  float local_c810;
-  undefined8 local_c80c;
-  undefined4 local_c804;
-  undefined4 uStack_c800;
-  float local_c7fc;
-  undefined8 local_c7f8;
-  undefined4 local_c7f0;
-  undefined4 local_c7ec;
-  undefined4 local_c7e8;
-  undefined1 local_c7e4 [8];
-  undefined8 local_c7dc;
-  float local_c7d4 [4];
-  undefined4 local_c7c4;
-  undefined4 local_c7c0;
-  float local_c7bc;
-  float local_c7b8;
-  undefined4 local_c7b4;
-  undefined4 local_c7b0;
-  undefined4 local_c7ac;
-  undefined4 local_c7a8;
-  undefined4 local_c7a4;
-  undefined8 local_c7a0;
-  undefined4 local_c798;
-  undefined4 local_c794;
-  undefined8 local_c790 [2];
-  float local_c780 [2];
-  undefined8 local_c778;
-  float local_c770 [2];
-  undefined8 auStack_c768 [12];
-  undefined1 auStack_c708 [50320];
-  undefined1 auStack_278 [96];
-  void *local_218;
-  void *local_210;
-  undefined1 auStack_d8 [32];
-  long local_b8;
   
-  lVar2 = tpidr_el0;
-  local_b8 = *(long *)(lVar2 + 0x28);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender:RenderThread");
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  local_c8c8 = 0;
-  (**(code **)(**(long **)(param_1 + 0x1a5c8) + 0x20))(*(long **)(param_1 + 0x1a5c8),&local_c8c8,0);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  __target_thread = pthread_self();
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  pthread_setname_np(__target_thread,"GuardianLayer");
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  local_c8d8 = 0;
-  uStack_c8d0 = 0;
-  FUN_00345e4c(param_1,&local_c8d8);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  FUN_003464ec(param_1);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  __mutex = (pthread_mutex_t *)(param_1 + 0x1a5e8);
-  iVar6 = pthread_mutex_lock(__mutex);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = gettid(iVar6);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  *(undefined4 *)(param_1 + 0x1a700) = uVar7;
-  pthread_cond_wait((pthread_cond_t *)(param_1 + 0x1a610),__mutex);
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  if ((*(byte *)(param_1 + 0x1a5d8) & 1) != 0) {
-    do {
-      uStack_c908 = uVar17;
-      local_c910 = uVar16;
-      uVar5 = uStack_c908._4_4_;
-      uVar7 = local_c910._4_4_;
-      if ((*(byte *)(param_1 + 0x1a5da) & 1) == 0) {
-        do {
-          lVar12 = param_1 + ((ulong)*(uint *)(param_1 + 0x1a58c) & 1) * 0x18;
-          local_c8e0 = *(undefined8 *)(lVar12 + 0x1a5a0);
-          dStack_c8e8 = *(double *)(lVar12 + 0x1a598);
-          local_c8f0 = *(undefined8 *)(lVar12 + 0x1a590);
-          DataMemoryBarrier(2,3);
-          uVar8 = *(uint *)(param_1 + 0x1a588);
-          if (uVar8 == *(uint *)(param_1 + 0x1a58c)) break;
-          lVar12 = param_1 + ((ulong)~uVar8 & 1) * 0x18;
-          local_c8e0 = *(undefined8 *)(lVar12 + 0x1a5a0);
-          dStack_c8e8 = *(double *)(lVar12 + 0x1a598);
-          local_c8f0 = *(undefined8 *)(lVar12 + 0x1a590);
-          DataMemoryBarrier(2,3);
-        } while (*(uint *)(param_1 + 0x1a588) != uVar8);
-        uVar16 = local_c910;
-        local_c910._4_4_ = (float)uVar7;
-        uVar17 = uStack_c908;
-        uStack_c908._4_4_ = (float)uVar5;
-        FUN_00327064(auStack_d8);
-        uVar17 = uStack_c908;
-        uVar16 = local_c910;
-        uVar7 = local_c910._4_4_;
-        local_c910 = uVar16;
-        uVar5 = uStack_c908._4_4_;
-        uStack_c908 = uVar17;
-        uVar16 = local_c910;
-        local_c910._4_4_ = (float)uVar7;
-        uVar17 = uStack_c908;
-        uStack_c908._4_4_ = (float)uVar5;
-        uVar8 = ATrace_isEnabled();
-        uVar17 = uStack_c908;
-        uVar16 = local_c910;
-        if ((uVar8 & 1) != 0) {
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          ATrace_beginSection(auStack_d8);
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          uVar17 = uStack_c908;
-          local_c910._4_4_ = (float)uVar7;
-          uStack_c908._4_4_ = (float)uVar5;
-        }
-        uStack_c908 = uVar17;
-        local_c910 = uVar16;
-        uVar5 = uStack_c908._4_4_;
-        uVar7 = local_c910._4_4_;
-        uVar16 = local_c910;
-        local_c910._4_4_ = (float)uVar7;
-        uVar17 = uStack_c908;
-        uStack_c908._4_4_ = (float)uVar5;
-        uVar10 = FUN_00347470(param_1,&local_c8f0);
-        uVar17 = uStack_c908;
-        uVar16 = local_c910;
-        local_c910 = uVar16;
-        uStack_c908 = uVar17;
-        if ((uVar10 & 1) == 0) {
-          *(undefined4 *)(param_1 + 0x1a5d9) = 0;
-          uVar7 = local_c910._4_4_;
-          uVar5 = uStack_c908._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          uVar9 = pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a640));
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar10 = (ulong)uVar9;
-          uVar16 = local_c910;
-          uVar17 = uStack_c908;
-          local_c910._4_4_ = (float)uVar7;
-          uStack_c908._4_4_ = (float)uVar5;
-        }
-        else {
-          uVar7 = local_c910._4_4_;
-          uVar5 = uStack_c908._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_00345570(auStack_c708,param_1 + 0x1920);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_0034760c(param_1,auStack_c708);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_00345298(param_1);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_00347718(param_1,auStack_c708);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          glDisable(0xb44);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          glEnable(0xc11);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_003061c0(param_1 + 0x20);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_003cdfd0(param_1 + 0xda8);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_003cdfd0(param_1 + 0x11f0);
-          puVar13 = (undefined8 *)**(undefined8 **)(param_1 + 0x18e0);
-          uStack_c918 = 0;
-          local_c920 = 0;
-          uStack_c908 = 0;
-          uStack_c908._4_4_ = 0.0;
-          local_c910 = 0;
-          local_c910._4_4_ = 0.0;
-          uStack_c928 = 0;
-          uStack_c900 = 0;
-          local_c930 = 0x2a;
-          dVar14 = dStack_c8e8 * 1000000000.0;
-          uVar11 = xrLocateSpace(puVar13[2],puVar13[1],(long)dVar14,&local_c930);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          OXR_CheckErrors(uVar11,
-                          "xrLocateSpace(sessionState->headSpace, sessionState->trackingSpace, time, &loc)"
-                         );
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          *(ulong *)((long)puVar13 + 0x174) = CONCAT84(uStack_c900,uStack_c908._4_4_);
-          *(ulong *)((long)puVar13 + 0x16c) = CONCAT84(uVar17,local_c910._4_4_);
-          puVar13[0x2d] = CONCAT48(local_c910._4_4_,uVar16);
-          puVar13[0x2c] = uStack_c918;
-          uStack_c948 = 0;
-          local_c950 = 0xb;
-          local_c940 = 0;
-          uStack_c978 = 0;
-          local_c970 = (ulong)*(uint *)(puVar13 + 4);
-          local_c960 = puVar13[1];
-          local_c984 = 2;
-          local_c980 = 6;
-          auStack_c768[8] = 0;
-          auStack_c768[7] = 0;
-          auStack_c768[10] = 0;
-          auStack_c768[9] = 0;
-          auStack_c768[4] = 0;
-          auStack_c768[6] = 0;
-          auStack_c768[5] = 0;
-          auStack_c768[0] = 0;
-          local_c770[0] = 0.0;
-          local_c770[1] = 0.0;
-          auStack_c768[2] = 0;
-          auStack_c768[1] = 0;
-          local_c790[1] = 0;
-          local_c778 = 0;
-          local_c780[0] = 0.0;
-          local_c780[1] = 0.0;
-          local_c790[0] = 7;
-          auStack_c768[3] = 7;
-          local_c968 = (long)dVar14;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          uVar11 = xrLocateViews(*puVar13,&local_c980,&local_c950,2,&local_c984,local_c790);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          OXR_CheckErrors(uVar11,
-                          "xrLocateViews( sessionState->session, &projectionInfo, &viewState, projectionCapacityInput, &projectionCountOutput, projections)"
-                         );
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          lVar12 = 0;
-          bVar4 = true;
-          do {
-            bVar3 = bVar4;
-            uVar17 = auStack_c768[lVar12 * 8];
-            uVar16 = *(undefined8 *)(local_c770 + lVar12 * 0x10);
-            uVar11 = auStack_c768[lVar12 * 8 + 1];
-            uVar22 = local_c790[lVar12 * 8 + 1];
-            uVar21 = local_c790[lVar12 * 8];
-            uVar25 = (&local_c778)[lVar12 * 8];
-            uVar24 = *(undefined8 *)(local_c780 + lVar12 * 0x10);
-            puVar13[lVar12 * 8 + 0xc] = auStack_c768[lVar12 * 8 + 2];
-            puVar13[lVar12 * 8 + 0xb] = uVar11;
-            puVar13[lVar12 * 8 + 10] = uVar17;
-            puVar13[lVar12 * 8 + 9] = uVar16;
-            puVar13[lVar12 * 8 + 8] = uVar25;
-            puVar13[lVar12 * 8 + 7] = uVar24;
-            puVar13[lVar12 * 8 + 6] = uVar22;
-            puVar13[lVar12 * 8 + 5] = uVar21;
-            fVar15 = local_c780[lVar12 * 0x10];
-            fVar18 = local_c780[lVar12 * 0x10 + 1];
-            fVar19 = *(float *)(&local_c778 + lVar12 * 8);
-            fVar23 = *(float *)((long)&local_c778 + lVar12 * 0x40 + 4);
-            fVar26 = local_c770[lVar12 * 0x10];
-            fVar28 = local_c770[lVar12 * 0x10 + 1];
-            fVar30 = *(float *)(auStack_c768 + lVar12 * 8);
-            fVar36 = fVar15 * local_c910._4_4_ + (float)uStack_c918 * fVar23 +
-                     uStack_c918._4_4_ * fVar19;
-            fVar20 = ((fVar23 * local_c910._4_4_ - fVar15 * (float)uStack_c918) -
-                     uStack_c918._4_4_ * fVar18) - (float)local_c910 * fVar19;
-            fVar38 = (fVar18 * local_c910._4_4_ - fVar19 * (float)uStack_c918) +
-                     uStack_c918._4_4_ * fVar23;
-            fVar31 = ((local_c910._4_4_ * 0.0 - fVar26 * (float)uStack_c918) -
-                     uStack_c918._4_4_ * fVar28) - (float)local_c910 * fVar30;
-            fVar40 = (fVar19 * local_c910._4_4_ + (float)uStack_c918 * fVar18) -
-                     uStack_c918._4_4_ * fVar15;
-            fVar19 = fVar36 - (float)local_c910 * fVar18;
-            fVar29 = (fVar26 * local_c910._4_4_ + (float)uStack_c918 * 0.0 +
-                     uStack_c918._4_4_ * fVar30) - (float)local_c910 * fVar28;
-            fVar44 = fVar38 + (float)local_c910 * fVar15;
-            fVar27 = (fVar28 * local_c910._4_4_ - fVar30 * (float)uStack_c918) +
-                     uStack_c918._4_4_ * 0.0 + (float)local_c910 * fVar26;
-            fVar46 = fVar40 + (float)local_c910 * fVar23;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xa8) =
-                 -(-fVar18 * (float)local_c910) - fVar36;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xac) =
-                 -(fVar15 * (float)local_c910) - fVar38;
-            fVar18 = ((fVar30 * local_c910._4_4_ + (float)uStack_c918 * fVar28) -
-                     uStack_c918._4_4_ * fVar26) + (float)local_c910 * 0.0;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xb0) =
-                 -(fVar23 * (float)local_c910) - fVar40;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xb4) = fVar20;
-            fVar15 = (float)uStack_c908 +
-                     ((local_c910._4_4_ * fVar29 - (float)uStack_c918 * fVar31) -
-                     fVar27 * (float)local_c910) + fVar18 * uStack_c918._4_4_;
-            fVar28 = (float)uStack_c900 +
-                     (-(uStack_c918._4_4_ * fVar29) - (float)local_c910 * fVar31) +
-                     fVar27 * (float)uStack_c918 + fVar18 * local_c910._4_4_;
-            fVar23 = uStack_c908._4_4_ +
-                     ((((float)local_c910 * fVar29 - uStack_c918._4_4_ * fVar31) +
-                      fVar27 * local_c910._4_4_) - fVar18 * (float)uStack_c918);
-            fVar26 = ((fVar19 * -0.0 - fVar20 * fVar15) + fVar28 * fVar44) - fVar23 * fVar46;
-            fVar18 = (-(fVar23 * fVar20) - fVar19 * fVar28) + fVar44 * -0.0 + fVar15 * fVar46;
-            fVar27 = ((fVar19 * fVar23 - fVar20 * fVar28) - fVar15 * fVar44) + fVar46 * -0.0;
-            fVar15 = ((fVar20 * 0.0 - fVar19 * fVar15) - fVar23 * fVar44) - fVar28 * fVar46;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xb8) =
-                 (fVar20 * fVar26 + fVar15 * fVar19 + fVar18 * fVar46) - fVar27 * fVar44;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xbc) =
-                 (fVar44 * fVar15 - fVar46 * fVar26) + fVar18 * fVar20 + fVar27 * fVar19;
-            *(float *)((long)puVar13 + lVar12 * 0x1c + 0xc0) =
-                 ((fVar44 * fVar26 + fVar15 * fVar46) - fVar18 * fVar19) + fVar27 * fVar20;
-            fVar18 = local_c780[lVar12 * 0x10];
-            fVar20 = local_c780[lVar12 * 0x10 + 1];
-            fVar27 = *(float *)(&local_c778 + lVar12 * 8);
-            fVar26 = *(float *)((long)&local_c778 + lVar12 * 0x40 + 4);
-            fVar15 = local_c770[lVar12 * 0x10];
-            fVar23 = local_c770[lVar12 * 0x10 + 1];
-            fVar19 = *(float *)(auStack_c768 + lVar12 * 8);
-            fVar31 = -fVar18;
-            fVar36 = -fVar20;
-            fVar46 = fVar36 - fVar20;
-            fVar41 = -fVar27 - fVar27;
-            fVar44 = fVar41 * -fVar27;
-            fVar40 = (fVar31 - fVar18) * fVar26;
-            fVar37 = (fVar31 - fVar18) * fVar18 + 1.0;
-            fVar30 = ((fVar18 * -0.0 - fVar26 * fVar15) + fVar19 * fVar20) - fVar23 * fVar27;
-            fVar29 = ((fVar26 * 0.0 - fVar18 * fVar15) - fVar23 * fVar20) - fVar19 * fVar27;
-            fVar35 = fVar46 * fVar31 - fVar26 * fVar41;
-            fVar42 = fVar37 - fVar44;
-            fVar28 = (-(fVar23 * fVar26) - fVar18 * fVar19) + fVar20 * -0.0 + fVar15 * fVar27;
-            fVar15 = ((fVar18 * fVar23 - fVar26 * fVar19) - fVar15 * fVar20) + fVar27 * -0.0;
-            fVar33 = fVar46 * fVar31 + fVar26 * fVar41;
-            fVar34 = fVar41 * fVar31 - fVar46 * fVar26;
-            fVar45 = fVar41 * fVar36 + fVar40;
-            fVar38 = fVar41 * fVar31 + fVar46 * fVar26;
-            fVar40 = fVar41 * fVar36 - fVar40;
-            fVar37 = fVar37 - fVar46 * fVar36;
-            fVar47 = fVar42 * 0.0;
-            fVar49 = fVar35 * 0.0;
-            fVar44 = (1.0 - fVar46 * fVar36) - fVar44;
-            fVar32 = fVar33 * 0.0;
-            fVar31 = fVar40 * 0.0;
-            fVar48 = fVar49 + fVar47;
-            fVar50 = fVar38 * 0.0;
-            fVar36 = fVar50 + fVar31;
-            fVar39 = fVar37 * 0.0;
-            fVar46 = fVar44 * 0.0;
-            fVar43 = fVar34 * 0.0;
-            fVar51 = fVar45 * 0.0;
-            fVar41 = fVar46 + fVar32;
-            fVar23 = (fVar26 * fVar30 + fVar29 * fVar18 + fVar28 * fVar27) - fVar15 * fVar20;
-            fVar19 = (fVar20 * fVar29 - fVar27 * fVar30) + fVar28 * fVar26 + fVar15 * fVar18;
-            fVar15 = ((fVar20 * fVar30 + fVar29 * fVar27) - fVar28 * fVar18) + fVar15 * fVar26;
-            fVar18 = fVar23 * 0.0;
-            fVar20 = fVar19 * 0.0;
-            fVar26 = fVar15 * 0.0;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0x10c) = fVar39 + fVar36 + 0.0;
-            *(undefined4 *)((long)puVar13 + lVar12 * 0x40 + 0x11c) = 0x3f800000;
-            *(float *)(puVar13 + lVar12 * 8 + 0x22) = fVar23 + 0.0;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0x114) = fVar19 + 0.0;
-            *(float *)(puVar13 + lVar12 * 8 + 0x23) = fVar15 + 0.0;
-            *(float *)(puVar13 + lVar12 * 8 + 0x1c) = fVar43 + fVar44 + fVar32 + fVar18;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0xe4) = fVar43 + fVar33 + fVar46 + fVar20;
-            *(float *)(puVar13 + lVar12 * 8 + 0x1d) = fVar34 + fVar41 + fVar26;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0xec) = fVar43 + fVar41 + 0.0;
-            *(float *)(puVar13 + lVar12 * 8 + 0x1e) = fVar51 + fVar35 + fVar47 + fVar18;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0xf4) = fVar51 + fVar42 + fVar49 + fVar20;
-            *(float *)(puVar13 + lVar12 * 8 + 0x1f) = fVar45 + fVar48 + fVar26;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0xfc) = fVar51 + fVar48 + 0.0;
-            *(float *)(puVar13 + lVar12 * 8 + 0x20) = fVar39 + fVar38 + fVar31 + fVar18;
-            *(float *)((long)puVar13 + lVar12 * 0x40 + 0x104) = fVar39 + fVar40 + fVar50 + fVar20;
-            *(float *)(puVar13 + lVar12 * 8 + 0x21) = fVar37 + fVar36 + fVar26;
-            lVar12 = 1;
-            bVar4 = false;
-          } while (bVar3);
-          lVar12 = 0;
-          do {
-            lVar1 = lVar12 + 0x40;
-            *(undefined4 *)((long)local_c7d4 + lVar12) = 0x3f800000;
-            *(undefined4 *)((long)&local_c7e8 + lVar12) = 0x3f800000;
-            *(undefined4 *)((long)&local_c7fc + lVar12) = 0x3f800000;
-            *(undefined4 *)((long)&local_c810 + lVar12) = 0x3f800000;
-            *(undefined8 *)((long)&local_c804 + lVar12) = 0;
-            *(undefined8 *)((long)&local_c80c + lVar12) = 0;
-            *(undefined8 *)((long)&local_c7f8 + lVar12) = 0;
-            *(undefined8 *)((long)&local_c7f0 + lVar12) = 0;
-            *(undefined8 *)((long)local_c7d4 + lVar12 + -8) = 0;
-            *(undefined8 *)(local_c7e4 + lVar12) = 0;
-            lVar12 = lVar1;
-          } while (lVar1 != 0x80);
-          uStack_c998 = puVar13[8];
-          local_c9a0 = puVar13[7];
-          local_c988 = *(undefined4 *)(puVar13 + 10);
-          local_c990 = puVar13[9];
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_002e4804(&local_c8c0,&local_c9a0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_002cec8c(&local_c890,&local_c8c0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          local_c810 = local_c890;
-          local_c80c._0_4_ = local_c884._4_4_;
-          local_c80c._4_4_ = local_c870;
-          local_c804 = auStack_c860._0_4_;
-          uStack_c800 = (undefined4)local_c88c;
-          local_c7fc = local_c87c;
-          local_c7f8._0_4_ = local_c86c;
-          local_c7f8._4_4_ = auStack_c860._4_4_;
-          local_c7f0 = local_c88c._4_4_;
-          local_c7ec = (undefined4)local_c878;
-          local_c7e8 = local_c868._0_4_;
-          local_c7e4._0_4_ = (undefined4)uStack_c858;
-          stack0xffffffffffff3820 = local_c8b0;
-          local_c7dc._4_4_ = (undefined4)local_c8a8;
-          local_c7d4[0] = uStack_c858._4_4_;
-          uStack_c998 = puVar13[0x10];
-          local_c9a0 = puVar13[0xf];
-          local_c988 = *(undefined4 *)(puVar13 + 0x12);
-          local_c990 = puVar13[0x11];
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_002e4804(&local_c8c0,&local_c9a0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_002cec8c(&local_c890,&local_c8c0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          local_c7d4[1] = local_c890;
-          local_c7d4[2] = (float)local_c884._4_4_;
-          local_c7d4[3] = local_c870;
-          local_c7c4 = auStack_c860._0_4_;
-          local_c7c0 = (undefined4)local_c88c;
-          local_c7bc = local_c87c;
-          local_c7b8 = local_c86c;
-          local_c7b4 = auStack_c860._4_4_;
-          local_c7b0 = local_c88c._4_4_;
-          local_c7ac = (undefined4)local_c878;
-          local_c7a8 = local_c868._0_4_;
-          local_c7a4 = (undefined4)uStack_c858;
-          local_c7a0 = local_c8b0;
-          local_c798 = (undefined4)local_c8a8;
-          local_c794 = uStack_c858._4_4_;
-          lVar12 = 0;
-          do {
-            lVar1 = lVar12 + 0x40;
-            *(undefined4 *)((long)&uStack_c858 + lVar12 + 4) = 0x3f800000;
-            *(undefined4 *)(local_c868 + lVar12) = 0x3f800000;
-            *(undefined4 *)((long)&local_c87c + lVar12) = 0x3f800000;
-            *(undefined4 *)((long)&local_c890 + lVar12) = 0x3f800000;
-            *(undefined8 *)((long)&local_c884 + lVar12) = 0;
-            *(undefined8 *)((long)&local_c88c + lVar12) = 0;
-            *(undefined8 *)((long)&local_c878 + lVar12) = 0;
-            *(undefined8 *)((long)&local_c870 + lVar12) = 0;
-            *(undefined8 *)(auStack_c860 + lVar12 + 4) = 0;
-            *(undefined8 *)(local_c868 + lVar12 + 4) = 0;
-            lVar12 = lVar1;
-          } while (lVar1 != 0x80);
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar15 = tanf(*(float *)((long)puVar13 + 0x54));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar18 = tanf(*(float *)(puVar13 + 0xb));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar19 = tanf(*(float *)(puVar13 + 0xc));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar20 = tanf(*(float *)((long)puVar13 + 0x5c));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          local_c890 = 2.0 / (fVar18 - fVar15);
-          local_c870 = (fVar15 + fVar18) / (fVar18 - fVar15);
-          local_c87c = 2.0 / (fVar20 - fVar19);
-          local_c86c = (fVar19 + fVar20) / (fVar20 - fVar19);
-          *(undefined8 *)((ulong)&local_c890 | 4) = 0;
-          ((undefined8 *)((ulong)&local_c890 | 4))[1] = 0;
-          local_c878 = 0;
-          auStack_c860 = (undefined1  [8])0x0;
-          local_c868 = (undefined1  [8])0xbf800000bf800000;
-          uStack_c858 = 0xbe4ccccd;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar15 = tanf(*(float *)((long)puVar13 + 0x94));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar18 = tanf(*(float *)(puVar13 + 0x13));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar19 = tanf(*(float *)(puVar13 + 0x14));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          fVar20 = tanf(*(float *)((long)puVar13 + 0x9c));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          local_c850 = 2.0 / (fVar18 - fVar15);
-          local_c82c = (fVar19 + fVar20) / (fVar20 - fVar19);
-          local_c84c = 0;
-          uStack_c844 = 0;
-          local_c830 = (fVar15 + fVar18) / (fVar18 - fVar15);
-          local_c83c = 2.0 / (fVar20 - fVar19);
-          local_c838 = 0;
-          uStack_c820 = 0;
-          local_c828 = 0xbf800000bf800000;
-          local_c818 = 0xbe4ccccd;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          glBindBuffer(0x8a11,*(undefined4 *)(param_1 + 0x1a91c));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          __dest = (void *)glMapBufferRange(0x8a11,0,0x100,10);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if (__dest != (void *)0x0) {
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            memcpy(__dest,&local_c810,0x80);
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            memcpy((void *)((long)__dest + 0x80),&local_c890,0x80);
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            uVar17 = uStack_c908;
-            local_c910._4_4_ = (float)uVar7;
-            uStack_c908._4_4_ = (float)uVar5;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          glUnmapBuffer(0x8a11);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          glBindBuffer(0x8a11,0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if (0 < *(int *)(param_1 + 0x1a7a8)) {
-            uVar10 = 0;
-            lVar12 = param_1 + 0x1a708;
-            do {
-              uStack_c908 = uVar17;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uVar7 = local_c910._4_4_;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              uVar11 = FUN_00309fa8(lVar12);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              FUN_003481dc(uVar11,lVar12);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glActiveTexture(0x84c0);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glBindTexture(0xde1,*(undefined4 *)(param_1 + 0x1a920));
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glDisable(0x8db9);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              FUN_00348304(param_1,auStack_c708,puVar13,uVar10 & 0xffffffff);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glEnable(0x8db9);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glActiveTexture(0x84c0);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              glBindTexture(0xde1,0);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar7 = local_c910._4_4_;
-              local_c910 = uVar16;
-              uVar5 = uStack_c908._4_4_;
-              uStack_c908 = uVar17;
-              uVar16 = local_c910;
-              local_c910._4_4_ = (float)uVar7;
-              uVar17 = uStack_c908;
-              uStack_c908._4_4_ = (float)uVar5;
-              FUN_0030a130(lVar12);
-              uVar17 = uStack_c908;
-              uVar16 = local_c910;
-              uVar10 = uVar10 + 1;
-              lVar12 = lVar12 + 0x50;
-            } while ((long)uVar10 < (long)*(int *)(param_1 + 0x1a7a8));
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          uVar10 = ATrace_isEnabled();
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if ((uVar10 & 1) != 0) {
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            ATrace_beginSection("GuardianFramebuffer::Framebuffer_SetNone");
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            uVar17 = uStack_c908;
-            local_c910._4_4_ = (float)uVar7;
-            uStack_c908._4_4_ = (float)uVar5;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_0030a1c8();
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if ((uVar10 & 1) != 0) {
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            ATrace_endSection();
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            uVar17 = uStack_c908;
-            local_c910._4_4_ = (float)uVar7;
-            uStack_c908._4_4_ = (float)uVar5;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          uVar10 = ATrace_isEnabled();
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if ((uVar10 & 1) != 0) {
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            ATrace_beginSection("OVR::GL_CheckErrors");
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            uVar17 = uStack_c908;
-            local_c910._4_4_ = (float)uVar7;
-            uStack_c908._4_4_ = (float)uVar5;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_002da778("GuardianRender");
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if ((uVar10 & 1) != 0) {
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            ATrace_endSection();
-            uVar5 = uStack_c908._4_4_;
-            uVar7 = local_c910._4_4_;
-            uVar16 = local_c910;
-            uVar17 = uStack_c908;
-            local_c910._4_4_ = (float)uVar7;
-            uStack_c908._4_4_ = (float)uVar5;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          local_c8c0 = *(undefined8 *)(param_1 + 0x1a708);
-          local_c8b0 = *(undefined8 *)(param_1 + 0x1a710);
-          uStack_c8b8 = *(undefined8 *)(param_1 + 0x1a758);
-          local_c8a8 = *(undefined8 *)(param_1 + 0x1a760);
-          uStack_c898 = 1;
-          local_c8a0 = 0x300000001;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          FUN_00348810(dStack_c8e8,param_1,&local_c8c0,1,local_c8f0);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          *(undefined4 *)(param_1 + 0x1a5d9) = 0;
-          uVar7 = local_c910._4_4_;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uStack_c908 = uVar17;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a640));
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-          if (local_218 != (void *)0x0) {
-            local_210 = local_218;
-            uVar7 = local_c910._4_4_;
-            local_c910 = uVar16;
-            uVar5 = uStack_c908._4_4_;
-            uStack_c908 = uVar17;
-            uVar16 = local_c910;
-            local_c910._4_4_ = (float)uVar7;
-            uVar17 = uStack_c908;
-            uStack_c908._4_4_ = (float)uVar5;
-            operator_delete(local_218);
-            uVar17 = uStack_c908;
-            uVar16 = local_c910;
-          }
-          uStack_c908 = uVar17;
-          local_c910 = uVar16;
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          uVar10 = FUN_0034b364(auStack_278);
-          uVar17 = uStack_c908;
-          uVar16 = local_c910;
-        }
-        uStack_c908 = uVar17;
-        local_c910 = uVar16;
-        uVar5 = uStack_c908._4_4_;
-        uVar7 = local_c910._4_4_;
-        if ((uVar8 & 1) != 0) {
-          uVar16 = local_c910;
-          local_c910._4_4_ = (float)uVar7;
-          uVar17 = uStack_c908;
-          uStack_c908._4_4_ = (float)uVar5;
-          ATrace_endSection(uVar10);
-          uVar5 = uStack_c908._4_4_;
-          uVar7 = local_c910._4_4_;
-        }
-      }
-      uStack_c908._4_4_ = (float)uVar5;
-      local_c910._4_4_ = (float)uVar7;
-      uVar5 = uStack_c908._4_4_;
-      uVar7 = local_c910._4_4_;
-      uVar16 = local_c910;
-      local_c910._4_4_ = (float)uVar7;
-      uVar17 = uStack_c908;
-      uStack_c908._4_4_ = (float)uVar5;
-      pthread_cond_wait((pthread_cond_t *)(param_1 + 0x1a610),__mutex);
-      uVar17 = uStack_c908;
-      uVar16 = local_c910;
-    } while ((*(byte *)(param_1 + 0x1a5d8) & 1) != 0);
+  uVar21 = param_7._8_8_;
+  uVar20 = param_7._0_8_;
+  uVar19 = param_3._8_8_;
+  uVar18 = param_3._0_8_;
+  uVar17 = param_2._8_8_;
+  uVar16 = param_2._0_8_;
+  uVar13 = param_1._0_4_;
+  uVar14 = param_1._4_4_;
+  uVar15 = param_1._8_8_;
+  plVar6 = param_11;
+  if (*(char *)(param_10 + 0xc47e) == '\0') {
+    puVar8 = *(undefined8 **)(param_9 + 0x620);
+    puVar7 = *(undefined8 **)(param_9 + 0x628);
+    *(undefined1 *)(param_9 + 0xd7c) = 0;
+    while (puVar7 != puVar8) {
+      puVar7 = puVar7 + -0x2f;
+      (**(code **)*puVar7)(puVar7);
+      uVar13 = extraout_s0;
+      uVar14 = extraout_var;
+      uVar15 = extraout_var_02;
+    }
+    puVar9 = *(undefined8 **)(param_9 + 0x638);
+    puVar7 = *(undefined8 **)(param_9 + 0x640);
+    *(undefined8 **)(param_9 + 0x628) = puVar8;
+    while (puVar7 != puVar9) {
+      puVar7 = puVar7 + -0x31;
+      (**(code **)*puVar7)(puVar7);
+      uVar13 = extraout_s0_00;
+      uVar14 = extraout_var_00;
+      uVar15 = extraout_var_03;
+    }
+    *(undefined8 **)(param_9 + 0x640) = puVar9;
   }
-  uStack_c908 = uVar17;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uVar7 = local_c910._4_4_;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  iVar6 = pthread_mutex_unlock(__mutex);
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  glFinish(iVar6);
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  FUN_0033fd44(*(undefined8 *)(param_1 + 0x1638));
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  uVar11 = FUN_0034667c(param_1);
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  FUN_00346314(uVar11,&local_c8d8);
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
-  (**(code **)(**(long **)(param_1 + 0x1a5c8) + 0x28))();
-  uVar17 = uStack_c908;
-  uVar16 = local_c910;
-  if (*(long *)(lVar2 + 0x28) == local_b8) {
+  else {
+    *(undefined1 *)(param_9 + 0xd7c) = 1;
+  }
+  auVar1._4_4_ = uVar14;
+  auVar1._0_4_ = uVar13;
+  auVar1._8_8_ = uVar15;
+  FUN_00305d10(auVar1,uVar16,uVar18,param_4,param_5,param_6,uVar20,param_8,(long *)(param_9 + 0x638)
+               ,(param_11[1] - *param_11 >> 3) * -0x5555555555555555,plVar6,param_12,param_13,
+               param_14,param_15,param_16);
+  if (0 < (int)((ulong)(param_11[1] - *param_11) >> 3) * -0x55555555) {
+    lVar10 = 0;
+    lVar11 = 0;
+    lVar12 = 0;
+    do {
+      FUN_002e7ff4(*(undefined4 *)(param_9 + 0x8a0),*(long *)(param_9 + 0x638) + lVar10,
+                   (void *)(param_9 + 0xc84),0);
+      auVar2._4_4_ = extraout_var_01;
+      auVar2._0_4_ = extraout_s0_01;
+      auVar2._8_8_ = extraout_var_04;
+      auVar3._8_8_ = uVar17;
+      auVar3._0_8_ = uVar16;
+      auVar4._8_8_ = uVar19;
+      auVar4._0_8_ = uVar18;
+      auVar5._8_8_ = uVar21;
+      auVar5._0_8_ = uVar20;
+      FUN_002e8034(auVar2,auVar3,auVar4,param_4,param_5,param_6,auVar5,param_8,
+                   *(long *)(param_9 + 0x638) + lVar10,(long *)(*param_11 + lVar11),param_10,
+                   param_12,param_13,param_14,param_15,param_16);
+      lVar12 = lVar12 + 1;
+      lVar11 = lVar11 + 0x18;
+      lVar10 = lVar10 + 0x188;
+    } while (lVar12 < (int)((ulong)(param_11[1] - *param_11) >> 3) * -0x55555555);
+  }
+  return;
+}
+
+
+// ==== 00305da8  FUN_00305da8  size=20
+
+void FUN_00305da8(undefined1 param_1 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined1 param_7 [16],
+                 undefined8 param_8,long param_9,long param_10,long *param_11,undefined8 param_12,
+                 undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  FUN_002e8034(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9 + 0x650,
+               param_11,param_10,param_12,param_13,param_14,param_15,param_16);
+  return;
+}
+
+
+// ==== 00305dbc  FUN_00305dbc  size=8
+
+void FUN_00305dbc(undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 long param_9,long param_10,long param_11,ulong param_12,ulong param_13,
+                 float *param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined1 auVar1 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  long in_stack_00000010;
+  long in_stack_00000018;
+  long in_stack_00000020;
+  ulong in_stack_00000028;
+  undefined8 in_stack_00000030;
+  float *in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  auVar1._8_8_ = param_11;
+  auVar1._0_8_ = param_10;
+  OVR::Guardian::GuardianFloorPlane::vfunction3
+            ((GuardianFloorPlane *)(param_9 + 0x160),auVar1,param_12,param_13,param_14,param_15,
+             param_16,in_stack_00000000,in_stack_00000008,in_stack_00000010,in_stack_00000018,
+             in_stack_00000020,in_stack_00000028,in_stack_00000030,in_stack_00000038,
+             in_stack_00000040,in_stack_00000048);
+  return;
+}
+
+
+// ==== 00305dc4  FUN_00305dc4  size=172
+
+void FUN_00305dc4(undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 long param_9,undefined8 *param_10,long param_11,undefined8 param_12,ulong param_13,
+                 ulong param_14,float *param_15,undefined8 param_16)
+
+{
+  bool bVar1;
+  float *pfVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined1 auVar8 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  long in_stack_00000010;
+  long in_stack_00000018;
+  undefined8 in_stack_00000020;
+  ulong in_stack_00000028;
+  undefined8 in_stack_00000030;
+  float *in_stack_00000038;
+  undefined8 in_stack_00000040;
+  undefined8 in_stack_00000048;
+  
+  pfVar2 = param_15;
+  bVar1 = FUN_00308cec(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                       param_9 + 0x160,param_10,param_11,param_12,param_13,param_14,param_15,
+                       param_16);
+  if ((bVar1) && (*(char *)(param_11 + 0xc482) != '\0')) {
+    uVar3 = *(undefined8 *)((long)param_10 + 0x1c);
+    uVar5 = param_10[1];
+    uVar4 = *param_10;
+    uVar7 = param_10[3];
+    uVar6 = param_10[2];
+    *(undefined8 *)(param_9 + 0x474) = *(undefined8 *)((long)param_10 + 0x24);
+    *(undefined8 *)(param_9 + 0x46c) = uVar3;
+    *(undefined8 *)(param_9 + 0x468) = uVar7;
+    *(undefined8 *)(param_9 + 0x460) = uVar6;
+    *(undefined8 *)(param_9 + 0x458) = uVar5;
+    *(undefined8 *)(param_9 + 0x450) = uVar4;
+    auVar8._8_8_ = param_12;
+    auVar8._0_8_ = param_11;
+    OVR::Guardian::GuardianFloorPointer::vfunction3
+              ((GuardianFloorPointer *)(param_9 + 0x2e0),auVar8,param_13 & 0xffffffff,
+               param_14 & 0xffffffff,param_15,pfVar2,param_16,in_stack_00000000,in_stack_00000008,
+               in_stack_00000010,in_stack_00000018,in_stack_00000020,in_stack_00000028,
+               in_stack_00000030,in_stack_00000038,in_stack_00000040,in_stack_00000048);
     return;
   }
-  uVar7 = local_c910._4_4_;
-  local_c910 = uVar16;
-  uVar5 = uStack_c908._4_4_;
-  uStack_c908 = uVar17;
-  uVar16 = local_c910;
-  local_c910._4_4_ = (float)uVar7;
-  uVar17 = uStack_c908;
-  uStack_c908._4_4_ = (float)uVar5;
+  return;
+}
+
+
+// ==== 00305e70  FUN_00305e70  size=220
+
+void FUN_00305e70(undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 long param_9,undefined8 *param_10,long param_11,undefined8 param_12,ulong param_13,
+                 ulong param_14,float *param_15,undefined8 param_16)
+
+{
+  undefined1 auVar1 [16];
+  bool bVar2;
+  float *pfVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  
+  uVar5 = param_1._8_8_;
+  pfVar3 = param_15;
+  bVar2 = FUN_00308cec(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                       param_9 + 0x160,param_10,param_11,param_12,param_13,param_14,param_15,
+                       param_16);
+  if ((bVar2) && (*(char *)(param_11 + 0xc482) != '\0')) {
+    uVar4 = *(undefined8 *)((long)param_10 + 0x1c);
+    uVar7 = param_10[1];
+    uVar6 = *param_10;
+    uVar9 = param_10[3];
+    uVar8 = param_10[2];
+    *(undefined8 *)(param_9 + 0x614) = *(undefined8 *)((long)param_10 + 0x24);
+    *(undefined8 *)(param_9 + 0x60c) = uVar4;
+    *(undefined8 *)(param_9 + 0x608) = uVar9;
+    *(undefined8 *)(param_9 + 0x600) = uVar8;
+    *(undefined8 *)(param_9 + 0x5f8) = uVar7;
+    *(undefined8 *)(param_9 + 0x5f0) = uVar6;
+    auVar1._8_8_ = uVar5;
+    auVar1._0_8_ = param_1._0_8_;
+    FUN_00309278(auVar1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9 + 0x480,
+                 param_11,param_12,param_13 & 0xffffffff,param_14 & 0xffffffff,param_15,pfVar3,
+                 param_16);
+    return;
+  }
+  return;
+}
+
+
+// ==== 00306134  FUN_00306134  size=140
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_00306134(undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 long param_9,long param_10,undefined8 param_11,ulong param_12,ulong param_13,
+                 float *param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined4 uVar1;
+  long lVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 unaff_x19;
+  undefined8 unaff_x29;
+  ulong unaff_x30;
+  undefined1 auVar6 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_ffffffffffffffc0;
+  undefined4 in_stack_ffffffffffffffd4;
+  float *in_stack_fffffffffffffff8;
+  
+  uVar3 = _DAT_0020f560;
+  lVar2 = tpidr_el0;
+  lVar4 = *(long *)(lVar2 + 0x28);
+  uVar1 = *(undefined4 *)(param_10 + 0xc41c);
+  uVar5 = *(undefined8 *)(param_10 + 0xc414);
+  *(undefined8 *)(param_9 + 0x7bc) = _UNK_0020f568;
+  *(undefined8 *)(param_9 + 0x7b4) = uVar3;
+  *(undefined4 *)(param_9 + 0x7cc) = uVar1;
+  *(undefined8 *)(param_9 + 0x7c4) = uVar5;
+  *(undefined1 *)(param_9 + 0x7b1) = 1;
+  auVar6._8_8_ = param_11;
+  auVar6._0_8_ = param_10;
+  OVR::Guardian::GuardianBoundary::vfunction3
+            ((GuardianBoundary *)(param_9 + 0x650),auVar6,param_12,param_13,param_14,param_15,
+             param_16,in_stack_ffffffffffffffc0,uVar5,CONCAT44(in_stack_ffffffffffffffd4,uVar1),
+             lVar4,unaff_x29,unaff_x30,unaff_x19,in_stack_fffffffffffffff8,in_stack_00000000,
+             in_stack_00000008);
+  if (*(long *)(lVar2 + 0x28) == lVar4) {
+    return;
+  }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00344b08  FUN_00344b08  size=1308
+// ==== 003cc4b0  FUN_003cc4b0  size=216
 
-void FUN_00344b08(long param_1,long *param_2,undefined8 param_3)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_003cc4b0(undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long param_9)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  long lVar3;
-  __shared_weak_count *p_Var4;
-  void *__s;
-  undefined8 uVar5;
-  long lVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined8 local_f0;
-  __shared_weak_count *local_e8;
-  undefined8 local_e0;
-  __shared_weak_count *local_d8;
-  undefined8 local_d0;
-  __shared_weak_count *local_c8;
-  byte local_c0 [16];
-  void *local_b0;
-  undefined8 local_a8;
-  __shared_weak_count *local_a0;
-  undefined8 local_98;
-  __shared_weak_count *local_90;
-  byte local_88 [16];
-  void *local_78;
-  undefined8 local_70;
-  long *plStack_68;
-  undefined8 local_60;
-  long local_58;
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 uVar4;
+  undefined8 extraout_d0;
+  undefined8 extraout_var;
+  undefined1 auVar5 [16];
+  undefined8 auStack_130 [31];
+  long local_38;
   
-  lVar3 = tpidr_el0;
-  local_58 = *(long *)(lVar3 + 0x28);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp","Initialize");
-  (**(code **)(*param_2 + 0x6d8))(param_2,(undefined8 *)(param_1 + 0x1a5c8));
-  *(undefined8 *)(param_1 + 0x1a5d0) = param_3;
-  FUN_002cb800(param_1 + 0x20);
-  FUN_003cc4a4(param_1 + 0xda8,0);
-  FUN_003cc4a4(param_1 + 0x11f0,1);
-  FUN_002cb800(param_1 + 0x1780);
-  __s = operator_new(0x7b0);
-  memset(__s,0,0x7b0);
-  FUN_0034d338(__s);
-  FUN_0034d44c(param_1 + 0x1638,__s);
-  FUN_0033fb18(*(undefined8 *)(param_1 + 0x1638),*(undefined8 *)(param_1 + 0x18f8));
-  local_70 = *(undefined8 *)(param_1 + 0x1a5c8);
-  plStack_68 = param_2;
-  local_60 = param_3;
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "Initialize: Initializing framebuffers.");
-  iVar2 = *(int *)(param_1 + 0x18);
-  uVar8 = 0xb4;
-  if (iVar2 != 1) {
-    uVar8 = 0x100;
+  uVar4 = _DAT_0020f2f0;
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  auVar3._8_8_ = _UNK_0020f2f8;
+  auVar3._0_8_ = _DAT_0020f2f0;
+  auVar5 = NEON_fmov(0x3f800000,4);
+  *(undefined8 *)(param_9 + 0x16c) = _UNK_0020f2f8;
+  *(undefined8 *)(param_9 + 0x164) = uVar4;
+  *(long *)(param_9 + 0x17c) = auVar5._8_8_;
+  *(long *)(param_9 + 0x174) = auVar5._0_8_;
+  FUN_002dc054(auStack_130,auVar3,auVar5,param_3,param_4,param_5,param_6,param_7,param_8,
+               "\nattribute vec3         Position;\nattribute vec2         TexCoord;\nvarying highp vec2     oTexCoord;\nvarying highp vec4     oWorldPos;\n\nvoid main()\n{\n    gl_Position = TransformVertex(vec4(Position, 1.0));\n    oTexCoord = vec2(TexCoord.x, TexCoord.y);\n    oWorldPos = ModelMatrix * vec4(Position, 1.0);\n}\n"
+               ,
+               "\n#extension GL_OES_standard_derivatives : enable\n\nuniform sampler2D      Texture0;\nvarying highp vec2     oTexCoord;\nvarying highp vec4     oWorldPos;\nuniform lowp vec4      UniformColor1;\nuniform lowp vec4      UniformColor2;\nuniform lowp vec4      GridParameters; // thickness, hole size, BG alpha, FG alpha\nuniform lowp vec2      UniformValues; // crosshairValue, maxWallheight\nuniform highp vec4     RemotePos1;\nuniform highp vec4     RemotePos2;\nuniform highp vec4     RemotePos3;\n\n#define RADIUS1        0.2\n#define RADIUS2        0.22\n#define RADIUS3        0.4\n#define RADIUS4        0.45\n#define HEIGHT_FADE_FINAL    0.2\n#define HEIGHT_FADE_INITIAL    10.0\n\nfloat linstep(float edge0, float edge1, float x) {\n    if (edge1 <= edge0) {\n        return 0.0;\n    }\n    return clamp((x - edge0) / (edge1 - edge0), 0.0, 1.0);\n}\n\nvoid main()\n{\n    // len is the distance, in world units (meters), from the guardian surface to the nearest\n    // controller or the headset.\n    highp float len1 = distance(oWorldPos.xyz, RemotePos1.xyz);\n    highp float len2 = distance(oWorldPos.xyz, RemotePos2.xyz);\n    highp float len3 = distance(oWorldPos.xyz, RemotePos3.xyz);\n    highp float len = min(min(len1, len2), len3);\n\n    // Procedurally fade the grid edges.\n    highp vec2 edgeDistance = abs(fract(oTexCoord.xy + vec2(0.5)) - vec2(0.5));\n    highp float delta = length(fwidth(edgeDistance.xy));\n    highp float minAlpha = linstep(GridParameters.x - delta, GridParameters.x + delta, min(edgeDistance.x, edgeDistance.y));\n    highp float maxAlpha = linstep(GridParameters.y * 0.5 - delta, GridParameters.y * 0.5 + delta, max(edgeDistance.x, edgeDistance.y));\n\n    highp float wallLineAlpha = GridParameters.w + (GridParameters.z - GridParameters.w) *\n        max(minAlpha, maxAlpha);\n\n    // Fade out more at the bounds of the crosses as they grow towards each other.\n    highp float lent = distance(vec2(0.0), fract(oTexCoord.xy + vec2(0.5)) - vec2(0.5));\n    highp float crossDelta = length(fwidth(lent));\n    lowp float crosshairValue = UniformVal..." /* TRUNCATED STRING LITERAL */
+               ,&PTR_s_UniformColor1_00526e58,7,300,1);
+  memcpy((void *)(param_9 + 0x184),auStack_130,0xf8);
+  auVar2._8_8_ = extraout_var;
+  auVar2._0_8_ = extraout_d0;
+  FUN_002dc054(auStack_130,auVar2,auVar5,param_3,param_4,param_5,param_6,param_7,param_8,
+               "\nattribute vec3         Position;\nattribute vec2         TexCoord;\nvarying highp vec2     oTexCoord;\nvarying highp vec4     oWorldPos;\n\nvoid main()\n{\n    gl_Position = TransformVertex(vec4(Position, 1.0));\n    oTexCoord = vec2(TexCoord.x, TexCoord.y);\n    oWorldPos = ModelMatrix * vec4(Position, 1.0);\n}\n"
+               ,
+               "\n#extension GL_OES_standard_derivatives : enable\n\nvarying highp vec2     oTexCoord;\nvarying highp vec4     oWorldPos;\nuniform lowp vec4      UniformColor1;\nuniform lowp vec4      GridParameters; // thickness, hole size, BG alpha, FG alpha\nuniform highp vec4     RemotePos1;\nuniform highp vec4     RemotePos2;\nuniform highp vec4     RemotePos3;\n\n#define RADIUS1        0.2\n#define RADIUS2        0.22\n#define RADIUS3        0.4\n#define RADIUS4        0.45\n#define HEIGHT_FADE    0.2\n\nvoid main()\n{\n    highp float lent = distance(vec2(0.0), fract(oTexCoord.xy + vec2(0.5)) - vec2(0.5));\n    highp float len1 = distance(oWorldPos.xyz, RemotePos1.xyz);\n    highp float len2 = distance(oWorldPos.xyz, RemotePos2.xyz);\n    highp float len3 = distance(oWorldPos.xyz, RemotePos3.xyz);\n    highp float len = min(min(len1, len2), len3);\n    highp float globalFade = UniformColor1.w * 2.0;\n    highp float crossThreshold = UniformColor1.w / 1.5;\n    highp float crossScale = lent <= crossThreshold ? 1.0 : 0.0;\n    highp float redScale = 0.0;\n\n    if (len <= RADIUS3) {\n        redScale = 1.0;\n    } else if (len > RADIUS3 && len < RADIUS4) {\n        redScale = 1.0 - ((len - RADIUS3) / (RADIUS4 - RADIUS3));\n    } else if (len >= RADIUS4) {\n        redScale = 0.0;\n    }\n\n    highp vec2 edgeDistance = abs(fract(oTexCoord.xy + vec2(0.5)) - vec2(0.5));\n    highp float delta = length(fwidth(edgeDistance.xy)) * 0.5;\n    highp float wallLineAlpha = GridParameters.w + (GridParameters.z - GridParameters.w) * max(\n        smoothstep(GridParameters.x - delta, GridParameters.x + delta, min(edgeDistance.x, edgeDistance.y)),\n        smoothstep(GridParameters.y * 0.5 - delta, GridParameters.y * 0.5 + delta, max(edgeDistance.x, edgeDistance.y)));\n\n    highp vec4 red = vec4(1.0, 1.0, 1.0, wallLineAlpha) * vec4( 1.0, 0.0, 0.0, globalFade );\n    highp vec4 normal = vec4(1.0, 1.0, 1.0, wallLineAlpha) * vec4( UniformColor1.xyz, globalFade );\n    gl_FragColor = normal + (red - normal) * redScale;\n\n    if (len > RADIUS1 && len < RADIUS2) {\n        gl_FragColor = ..." /* TRUNCATED STRING LITERAL */
+               ,&PTR_s_UniformColor1_00526ec8,5,300,1);
+  memcpy((void *)(param_9 + 0x27c),auStack_130,0xf8);
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
   }
-  uVar7 = 0x2d0;
-  if (iVar2 != 1) {
-    uVar7 = 0x400;
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 002cd988  FUN_002cd988  size=136
+
+void FUN_002cd988(undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  undefined8 auStack_130 [31];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  FUN_002dc054(auStack_130,param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+               "\nattribute vec3 Position;\nattribute vec4 VertexColor;\nvarying lowp vec4 oColor;\n\nvoid main()\n{\n    gl_Position = TransformVertex(vec4(Position, 1.0));\n    oColor = VertexColor;\n}\n"
+               ,
+               "\nuniform lowp vec4 UniformColor;\nvarying lowp vec4 oColor;\n\nvoid main()\n{\n    gl_FragColor = oColor * UniformColor;\n}\n"
+               ,&PTR_s_UniformColor_00526630,1,300,1);
+  memcpy((void *)(param_9 + 0x68),auStack_130,0xf8);
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
   }
-  uVar1 = 0x640;
-  if (iVar2 != 4) {
-    uVar1 = uVar7;
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 002cda18  FUN_002cda18  size=532
+
+void FUN_002cda18(undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                 undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                 long param_9,long *param_10,undefined8 param_11,undefined8 param_12,
+                 undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  undefined8 *puVar4;
+  long *plVar5;
+  long lVar6;
+  undefined8 uVar7;
+  undefined8 *puVar8;
+  undefined1 (*pauVar9) [16];
+  long *plVar10;
+  int iVar11;
+  undefined8 extraout_d0;
+  undefined8 extraout_var;
+  undefined1 auVar12 [16];
+  void *local_258;
+  void *local_250;
+  long alStack_240 [27];
+  undefined2 local_164 [2];
+  undefined2 *local_160;
+  undefined2 *local_158;
+  undefined2 *local_150;
+  long local_148;
+  undefined8 *local_140;
+  undefined8 *local_138;
+  long lStack_e8;
+  undefined8 *local_e0;
+  undefined8 *puStack_d8;
+  long local_70;
+  
+  lVar1 = tpidr_el0;
+  local_70 = *(long *)(lVar1 + 0x28);
+  if (param_10[1] == *param_10) {
+    FUN_002da95c((int *)(param_9 + 0x30));
   }
-  uVar7 = 0x280;
-  if (*(int *)(param_1 + 0x41a48) != 0) {
-    uVar7 = 0xa0;
-    uVar1 = uVar8;
+  else {
+    uVar2 = ATrace_isEnabled(param_1._0_8_);
+    if ((uVar2 & 1) != 0) {
+      ATrace_beginSection("GuardianDebugLines::BuildFromPoints");
+    }
+    uVar3 = 0xd8;
+    memset(&local_148,0,0xd8);
+    auVar12._8_8_ = extraout_var;
+    auVar12._0_8_ = extraout_d0;
+    local_160 = (undefined2 *)0x0;
+    local_158 = (undefined2 *)0x0;
+    local_150 = (undefined2 *)0x0;
+    plVar10 = (long *)*param_10;
+    plVar5 = (long *)param_10[1];
+    if (plVar10 != plVar5) {
+      puVar4 = (undefined8 *)0x0;
+      lVar6 = 0;
+      do {
+        puVar8 = (undefined8 *)*plVar10;
+        if (puVar8 != (undefined8 *)plVar10[1]) {
+          pauVar9 = (undefined1 (*) [16])plVar10[3];
+          iVar11 = (int)((ulong)((long)puVar4 - lVar6) >> 2) * 0xaaab;
+          while( true ) {
+            if (puVar4 == local_138) {
+                    /* try { // try from 002cdaf0 to 002cdb27 has its CatchHandler @ 002cdc64 */
+              auVar12 = FUN_002ce73c(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8
+                                     ,&local_148,puVar8,uVar3,param_12,param_13,param_14,param_15,
+                                     param_16);
+            }
+            else {
+              uVar7 = *puVar8;
+              local_140 = (undefined8 *)((long)puVar4 + 0xc);
+              *(undefined4 *)(puVar4 + 1) = *(undefined4 *)(puVar8 + 1);
+              *puVar4 = uVar7;
+            }
+            if (local_e0 == puStack_d8) {
+              auVar12 = FUN_002ce9a8(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8
+                                     ,&lStack_e8,(undefined8 *)pauVar9,uVar3,param_12,param_13,
+                                     param_14,param_15,param_16);
+            }
+            else {
+              uVar7 = *(undefined8 *)*pauVar9;
+              auVar12 = *pauVar9;
+              local_e0[1] = *(undefined8 *)(*pauVar9 + 8);
+              *local_e0 = uVar7;
+              local_e0 = local_e0 + 2;
+            }
+            local_164[0] = (undefined2)iVar11;
+            if (local_158 < local_150) {
+              *local_158 = local_164[0];
+              local_158 = local_158 + 1;
+            }
+            else {
+                    /* try { // try from 002cdb44 to 002cdb4f has its CatchHandler @ 002cdc60 */
+              auVar12 = FUN_002ceb00(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8
+                                     ,(long *)&local_160,local_164,uVar3,param_12,param_13,param_14,
+                                     param_15,param_16);
+            }
+            puVar8 = (undefined8 *)((long)puVar8 + 0xc);
+            if (puVar8 == (undefined8 *)plVar10[1]) break;
+            pauVar9 = pauVar9 + 1;
+            iVar11 = iVar11 + 1;
+            puVar4 = local_140;
+          }
+          plVar5 = (long *)param_10[1];
+        }
+        plVar10 = plVar10 + 6;
+        puVar4 = local_140;
+        lVar6 = local_148;
+      } while (plVar10 != plVar5);
+    }
+                    /* try { // try from 002cdb88 to 002cdb93 has its CatchHandler @ 002cdc5c */
+    auVar12 = FUN_002cdd70(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                           alStack_240,&local_148,uVar3,param_12,param_13,param_14,param_15,param_16
+                          );
+                    /* try { // try from 002cdb94 to 002cdb9f has its CatchHandler @ 002cdc4c */
+    FUN_002cdef8(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8,&local_258,
+                 (long *)&local_160,uVar3,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 002cdba4 to 002cdbb3 has its CatchHandler @ 002cdc30 */
+    FUN_002cdc94(param_9 + 8,alStack_240,(long *)&local_258,1,param_13,param_14,param_15,param_16);
+    if (local_258 != (void *)0x0) {
+      local_250 = local_258;
+      operator_delete(local_258);
+    }
+    FUN_002cdfb4(alStack_240);
+    if (local_160 != (undefined2 *)0x0) {
+      local_158 = local_160;
+      operator_delete(local_160);
+    }
+    FUN_002cdfb4(&local_148);
+    if ((uVar2 & 1) != 0) {
+                    /* try { // try from 002cdbe8 to 002cdbeb has its CatchHandler @ 002cdc2c */
+      ATrace_endSection();
+    }
   }
-  *(undefined4 *)(param_1 + 0x1a910) = uVar1;
-  *(undefined4 *)(param_1 + 0x1a914) = uVar7;
-  uVar5 = FUN_002cf1fc();
-  FUN_002ca5f0(local_88,"Directional PT/Override Activation Radian");
-  FUN_002ca5f0(local_c0,"Override Activation Radian");
-  FUN_00345104(&local_a8,0,0x40200000,0x3dcccccd,local_c0,param_1 + 0x1a838);
-  local_90 = local_a0;
-  local_98 = local_a8;
-  local_a8 = 0;
-  local_a0 = (__shared_weak_count *)0x0;
-  FUN_002d1c2c(uVar5,local_88,&local_98);
-  p_Var4 = local_90;
-  if ((local_90 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_90 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  p_Var4 = local_a0;
-  if ((local_a0 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_a0 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  if ((local_c0[0] & 1) != 0) {
-    operator_delete(local_b0);
-  }
-  if ((local_88[0] & 1) != 0) {
-    operator_delete(local_78);
-  }
-  uVar5 = FUN_002cf1fc();
-  FUN_002ca5f0(local_88,"Directional PT/Use Activation Radians Override");
-  FUN_002ca5f0(local_c0,"Override Activation Radian");
-  FUN_00329224(&local_a8,local_c0,param_1 + 0x1a83c);
-  local_c8 = local_a0;
-  local_d0 = local_a8;
-  local_a8 = 0;
-  local_a0 = (__shared_weak_count *)0x0;
-  FUN_002d1c2c(uVar5,local_88,&local_d0);
-  p_Var4 = local_c8;
-  if ((local_c8 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_c8 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  p_Var4 = local_a0;
-  if ((local_a0 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_a0 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  if ((local_c0[0] & 1) != 0) {
-    operator_delete(local_b0);
-  }
-  if ((local_88[0] & 1) != 0) {
-    operator_delete(local_78);
-  }
-  uVar5 = FUN_002cf1fc();
-  FUN_002ca5f0(local_88,"Directional PT/Remove Feather");
-  FUN_002ca5f0(local_c0,"Remove Feather");
-  FUN_00329224(&local_a8,local_c0,param_1 + 0x1a83d);
-  local_d8 = local_a0;
-  local_e0 = local_a8;
-  local_a8 = 0;
-  local_a0 = (__shared_weak_count *)0x0;
-  FUN_002d1c2c(uVar5,local_88,&local_e0);
-  p_Var4 = local_d8;
-  if ((local_d8 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_d8 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  p_Var4 = local_a0;
-  if ((local_a0 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_a0 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  if ((local_c0[0] & 1) != 0) {
-    operator_delete(local_b0);
-  }
-  if ((local_88[0] & 1) != 0) {
-    operator_delete(local_78);
-  }
-  uVar5 = FUN_002cf1fc();
-  FUN_002ca5f0(local_88,"Depth buffer/Enable Depth Buffer");
-  FUN_002ca5f0(local_c0,"Enable depth buffer");
-  FUN_00329224(&local_a8,local_c0,param_1 + 0x1a83e);
-  local_e8 = local_a0;
-  local_f0 = local_a8;
-  local_a8 = 0;
-  local_a0 = (__shared_weak_count *)0x0;
-  FUN_002d1c2c(uVar5,local_88,&local_f0);
-  p_Var4 = local_e8;
-  if ((local_e8 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_e8 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  p_Var4 = local_a0;
-  if ((local_a0 != (__shared_weak_count *)0x0) &&
-     (lVar6 = FUN_005061a0(0xffffffffffffffff,local_a0 + 8), lVar6 == 0)) {
-    (**(code **)(*(long *)p_Var4 + 0x10))(p_Var4);
-    std::__ndk1::__shared_weak_count::__release_weak(p_Var4);
-  }
-  if ((local_c0[0] & 1) != 0) {
-    operator_delete(local_b0);
-  }
-  if ((local_88[0] & 1) != 0) {
-    operator_delete(local_78);
-  }
-  FUN_003451c4(param_1,&local_70);
-  if (*(long *)(lVar3 + 0x28) != local_58) {
+  if (*(long *)(lVar1 + 0x28) != local_70) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -5303,349 +2355,1104 @@ void FUN_00344b08(long param_1,long *param_2,undefined8 param_3)
 }
 
 
-// ==== 003450fc  FUN_003450fc  size=8
+// ==== 002d7c18  FUN_002d7c18  size=300
 
-void FUN_003450fc(undefined8 param_1)
-
-{
-  FUN_0034d44c(param_1,0);
-  return;
-}
-
-
-// ==== 00345104  FUN_00345104  size=172
-
-void FUN_00345104(long *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                 basic_string *param_5,undefined8 param_6)
+void FUN_002d7c18(undefined1 param_1 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long param_9,long *param_10,long *param_11,undefined8 param_12,
+                 char *param_13,undefined8 param_14,ulong param_15,undefined8 param_16)
 
 {
-  long lVar1;
-  undefined1 auStack_60 [8];
-  long local_58;
-  
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  FUN_0034b060(param_1,auStack_60);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  operator=((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-            (*param_1 + 0x48),param_5);
-  *(undefined8 *)(*param_1 + 0x60) = param_6;
-  *(undefined4 *)(*param_1 + 0x6c) = param_2;
-  *(undefined4 *)(*param_1 + 0x70) = param_3;
-  *(undefined4 *)(*param_1 + 0x68) = param_4;
-  if (*(long *)(lVar1 + 0x28) == local_58) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 003451c4  FUN_003451c4  size=212
-
-void FUN_003451c4(long param_1,undefined8 *param_2)
-
-{
-  long lVar1;
-  int iVar2;
-  undefined4 local_80 [2];
-  undefined8 local_78;
-  undefined8 local_70;
-  undefined8 uStack_68;
-  undefined8 local_60;
-  undefined8 uStack_58;
-  undefined4 local_50 [2];
-  undefined1 *local_48;
-  undefined8 uStack_40;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "InitMrSession: Starting MrSession.");
-  uStack_68 = param_2[1];
-  local_70 = *param_2;
-  local_60 = param_2[2];
-  uStack_58 = *(undefined8 *)(param_1 + 0x10);
-  local_50[0] = 1;
-  uStack_40 = 0x100000001;
-  local_80[0] = 0x3d094;
-  local_78 = 0;
-  local_48 = (undefined1 *)local_80;
-  iVar2 = MrSessionCreate(local_50,param_1 + 0x1a7b8);
-  if (iVar2 < 0) {
-    FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "initMrSession: Failed to create MrSession: %d",iVar2);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00345298  FUN_00345298  size=212
-
-int FUN_00345298(long param_1)
-
-{
-  byte *pbVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
-  long lVar6;
-  undefined8 uVar7;
-  undefined4 uVar8;
-  
-  pbVar1 = (byte *)(param_1 + 0x1a6f8);
-  iVar4 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1a6d0));
-  if (((*pbVar1 & 1) != 0) && (lVar6 = *(long *)(param_1 + 0x1638), lVar6 != 0)) {
-    iVar2 = *(int *)(param_1 + 0x1a938);
-    uVar8 = *(undefined4 *)(param_1 + 0x1a93c);
-    iVar3 = iVar2 * 0xc;
-    uVar7 = FUN_003e1e78(iVar4);
-    uVar5 = FUN_0034536c(param_1);
-    FUN_0033fc40(uVar8,uVar7,lVar6,iVar2,param_1 + 0x1a940,iVar3,param_1 + 0x37e00,iVar3,uVar5 & 1);
-    pbVar1[0] = 0;
-    pbVar1[1] = 0;
-    pbVar1[2] = 0;
-    pbVar1[3] = 0;
-  }
-  iVar4 = pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1a6d0));
-  return iVar4;
-}
-
-
-// ==== 0034536c  FUN_0034536c  size=208
-
-bool FUN_0034536c(long param_1)
-
-{
-  long lVar1;
-  bool bVar2;
-  undefined1 auStack_c668 [50312];
-  int local_1e0;
-  undefined1 auStack_1d8 [96];
-  void *local_178;
-  void *local_170;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  FUN_00345570(auStack_c668,param_1 + 0x1920);
-  if (local_1e0 < 0) {
-    bVar2 = false;
-  }
-  else {
-    bVar2 = local_1e0 <
-            (int)((ulong)(*(long *)(param_1 + 0x1a8b8) - *(long *)(param_1 + 0x1a8b0)) >> 3) *
-            -0x55555555;
-  }
-  if (local_178 != (void *)0x0) {
-    local_170 = local_178;
-    operator_delete(local_178);
-  }
-  FUN_0034b364(auStack_1d8);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return bVar2;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0034543c  FUN_0034543c  size=308
-
-undefined4 FUN_0034543c(long param_1)
-
-{
-  long lVar1;
-  ulong uVar2;
-  float *pfVar3;
-  float *pfVar4;
-  undefined4 uVar5;
-  float fVar6;
-  undefined1 auStack_c678 [50196];
-  float local_264;
-  float local_25c;
-  undefined1 auStack_1e8 [96];
-  void *local_188;
-  void *local_180;
+  void *pvVar1;
+  long lVar2;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  bool bVar6;
+  int iVar7;
+  long *plVar8;
+  undefined1 auVar9 [16];
+  undefined1 extraout_q0 [16];
+  undefined1 extraout_q0_00 [16];
+  undefined8 uVar10;
+  undefined8 uVar11;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  byte local_170 [16];
+  void *local_160;
+  uint local_158 [2];
+  long local_150;
+  uint uStack_148;
+  uint uStack_144;
+  undefined8 auStack_140 [31];
   long local_48;
   
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  FUN_00345570(auStack_c678,param_1 + 0x1920);
-  uVar2 = (ulong)*(uint *)(param_1 + 0x1a938);
-  if ((int)*(uint *)(param_1 + 0x1a938) < 1) {
-    uVar5 = 1;
+  uVar13 = param_3._8_8_;
+  uVar12 = param_3._0_8_;
+  uVar11 = param_2._8_8_;
+  uVar10 = param_2._0_8_;
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  plVar8 = param_11;
+  auVar9 = FUN_002ca5f0(param_1,uVar10,uVar12,param_4,param_5,param_6,param_7,param_8,
+                        (ulong *)local_170,"Roboto.png",param_11,param_12,param_13,param_14,param_15
+                        ,param_16);
+  if (*(char *)(param_9 + 0x138) == '\0') {
+                    /* try { // try from 002d7c64 to 002d7cc7 has its CatchHandler @ 002d7d48 */
+    auVar9 = src_ApkLoader__004a9da4
+                       (param_10,param_11,plVar8,param_12,param_13,param_14,param_15,param_16);
+    *(undefined1 *)(param_9 + 0x138) = 1;
   }
-  else {
-    fVar6 = *(float *)(param_1 + 0x1a904);
-    uVar5 = 1;
-    pfVar3 = (float *)(param_1 + 0x1a948);
-    pfVar4 = (float *)(param_1 + 0x37e00);
-    do {
-      if (fVar6 * fVar6 <=
-          (pfVar3[-2] - local_264) * (pfVar3[-2] - local_264) + 0.0 +
-          (*pfVar3 - local_25c) * (*pfVar3 - local_25c)) {
-        *pfVar4 = 0.0;
-      }
-      else if (0.0 < *pfVar4) {
-        uVar5 = 0;
-      }
-      pfVar3 = pfVar3 + 3;
-      uVar2 = uVar2 - 1;
-      pfVar4 = pfVar4 + 1;
-    } while (uVar2 != 0);
+  pvVar1 = (void *)((ulong)local_170 | 1);
+  if ((local_170[0] & 1) != 0) {
+    pvVar1 = local_160;
   }
-  if (local_188 != (void *)0x0) {
-    local_180 = local_188;
-    operator_delete(local_188);
+  auVar3._8_8_ = uVar11;
+  auVar3._0_8_ = uVar10;
+  auVar5._8_8_ = uVar13;
+  auVar5._0_8_ = uVar12;
+  bVar6 = FUN_004a9c98(auVar9,auVar3,auVar5,param_4,param_5,param_6,param_7,param_8,
+                       "com.oculus.guardianresources",pvVar1,&local_150,(size_t *)local_158,param_13
+                       ,param_14,param_15,param_16);
+  auVar9 = extraout_q0;
+  if (bVar6) {
+    pvVar1 = (void *)((ulong)local_170 | 1);
+    if ((local_170[0] & 1) != 0) {
+      pvVar1 = local_160;
+    }
+    iVar7 = src_GuardianTextures__003c2e00
+                      ((long)pvVar1,local_150,local_158[0],&uStack_144,&uStack_148,param_14,param_15
+                       ,param_16);
+    *(int *)(param_9 + 0x134) = iVar7;
+    auVar9 = extraout_q0_00;
   }
-  FUN_0034b364(auStack_1e8);
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return uVar5;
+                    /* try { // try from 002d7ccc to 002d7cf7 has its CatchHandler @ 002d7d44 */
+  auVar4._8_8_ = uVar11;
+  auVar4._0_8_ = uVar10;
+  FUN_002dc054(auStack_140,auVar9,auVar4,uVar12,param_4,param_5,param_6,param_7,param_8,
+               "\nattribute vec3 Position;\nattribute vec2 TexCoord;\nattribute vec2 TexCoord1;\nattribute vec4 VertexColor;\nvarying highp vec2 oTexCoord;\nvarying highp vec2 oTexCoord1;\nvarying highp vec4 oWorldPos;\nvarying lowp vec4 oColor;\n\nvoid main()\n{\n    gl_Position = TransformVertex(vec4(Position, 1.0));\n    oTexCoord = vec2(TexCoord.x, TexCoord.y);\n    oTexCoord1 = vec2(TexCoord1.x, TexCoord1.y);\n    oWorldPos = ModelMatrix * vec4(Position, 1.0);\n    oColor = VertexColor;\n}\n"
+               ,
+               "\nuniform sampler2D Texture1;\nuniform lowp vec4 UniformColor;\n\nvarying highp vec2 oTexCoord1;\n\nvoid main()\n{\n    vec4 sampleTexture = texture2D(Texture1, oTexCoord1);\n    gl_FragColor = vec4(UniformColor.xyz, sampleTexture.w);\n}\n"
+               ,&PTR_s_UniformColor_00526640,1,300,1);
+  memcpy((void *)(param_9 + 0x3c),auStack_140,0xf8);
+  if ((local_170[0] & 1) != 0) {
+    operator_delete(local_160);
+  }
+  if (*(long *)(lVar2 + 0x28) == local_48) {
+    return;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00345570  FUN_00345570  size=284
+// ==== 002d7dd8  FUN_002d7dd8  size=2360
 
-void FUN_00345570(long param_1,undefined8 param_2)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_002d7dd8(undefined1 param_1 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long *param_9,long *param_10,void **param_11,long *param_12,
+                 char *param_13,undefined8 param_14,ulong param_15,undefined8 param_16)
 
 {
-  undefined8 *puVar1;
-  long lVar2;
+  byte bVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  long lVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined8 uVar17;
+  undefined8 uVar18;
+  undefined8 uVar19;
+  undefined8 uVar20;
+  uint uVar21;
+  uint uVar22;
+  long *extraout_x0;
+  undefined8 extraout_x1;
+  long *plVar24;
+  long *plVar25;
+  mutex *pmVar26;
+  int iVar27;
+  undefined8 *puVar28;
+  int iVar29;
+  ulong uVar30;
+  long lVar31;
+  uint uVar32;
+  undefined1 *puVar33;
+  long lVar34;
+  int iVar35;
+  ulong uVar36;
+  ulong uVar37;
+  uint uVar38;
+  undefined4 uVar39;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  float fVar40;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  float extraout_s0_04;
+  float extraout_s0_05;
+  float extraout_s0_06;
+  undefined4 extraout_s0_07;
+  undefined4 extraout_s0_08;
+  undefined4 extraout_s0_09;
+  undefined4 extraout_s0_10;
+  undefined4 extraout_s0_11;
+  undefined4 uVar41;
+  undefined4 extraout_var;
+  undefined4 extraout_var_00;
+  undefined4 extraout_var_01;
+  undefined4 uVar42;
+  undefined4 extraout_var_02;
+  undefined4 extraout_var_03;
+  undefined4 uVar43;
+  undefined4 extraout_var_04;
+  undefined4 extraout_var_05;
+  undefined4 extraout_var_06;
+  undefined4 extraout_var_07;
+  undefined4 extraout_var_08;
+  undefined4 extraout_var_09;
+  undefined4 extraout_var_10;
+  undefined4 extraout_var_11;
+  undefined8 uVar44;
+  undefined8 extraout_var_12;
+  undefined8 extraout_var_13;
+  undefined8 extraout_var_14;
+  undefined8 uVar45;
+  undefined8 extraout_var_15;
+  undefined8 extraout_var_16;
+  undefined8 extraout_var_17;
+  undefined8 extraout_var_18;
+  undefined8 extraout_var_19;
+  undefined8 extraout_var_20;
+  undefined8 extraout_var_21;
+  undefined8 extraout_var_22;
+  undefined8 extraout_var_23;
+  undefined8 extraout_var_24;
+  float fVar46;
+  undefined4 uVar47;
+  undefined4 uVar48;
+  float fVar49;
+  float fVar50;
+  float fVar51;
+  undefined1 auVar52 [16];
+  void *local_450;
+  void *local_448;
+  long alStack_438 [27];
+  undefined2 local_35c [2];
+  undefined8 local_358;
+  long *local_350;
+  long *local_348;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_340 [16];
+  char *local_330;
+  undefined2 *local_328;
+  undefined2 *local_320;
+  undefined8 local_318;
+  long lStack_310;
+  long *local_308;
+  long *local_300;
+  long lStack_280;
+  long *local_278;
+  long *local_270;
+  undefined1 local_238;
+  long local_230;
+  long local_228;
+  undefined1 local_218;
+  undefined8 local_214;
+  undefined8 uStack_20c;
+  undefined8 local_204;
+  undefined4 local_1fc;
+  undefined8 local_1f8;
+  undefined8 uStack_1f0;
+  undefined8 local_1e8;
+  undefined4 local_1e0;
+  undefined8 local_1dc;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_1d0 [16];
+  void *local_1c0;
+  undefined4 local_1b8;
+  undefined8 local_1b0;
+  undefined8 uStack_1a8;
+  undefined8 *local_1a0;
+  undefined4 local_198;
+  long local_b0;
+  long *plVar23;
   
-  *(undefined8 *)(param_1 + 4) = 0;
-  *(undefined8 *)(param_1 + 0xc) = 0;
-  memset((void *)(param_1 + 0x414),0,0xc018);
-  *(undefined8 *)(param_1 + 0xc484) = 0xffffffff00000000;
-  *(undefined1 *)(param_1 + 0xc458) = 0;
-  *(undefined1 *)(param_1 + 0xc45c) = 0;
-  *(undefined1 *)(param_1 + 0xc478) = 0;
-  *(undefined4 *)(param_1 + 0xc42c) = 0x3f800000;
-  *(undefined8 *)(param_1 + 0xc430) = 0;
-  *(undefined8 *)(param_1 + 0xc435) = 0;
-  *(undefined4 *)(param_1 + 0xc47c) = 0;
-  *(undefined4 *)(param_1 + 0xc47f) = 0;
-  *(undefined8 *)(param_1 + 0xc4a8) = 0;
-  *(undefined8 *)(param_1 + 0xc4a0) = 0;
-  *(undefined8 *)(param_1 + 0xc498) = 0;
-  *(undefined8 *)(param_1 + 0xc490) = 0;
-  *(undefined4 *)(param_1 + 0xc4b0) = 0x3f800000;
-  *(undefined8 *)(param_1 + 0xc4d4) = 0;
-  *(undefined4 *)(param_1 + 0xc4dc) = 0;
-  *(undefined8 *)(param_1 + 0xc4f0) = 0;
-  *(undefined8 *)(param_1 + 0xc500) = 0;
-  lVar2 = 0;
-  *(undefined8 *)(param_1 + 0xc4f8) = 0;
-  do {
-    puVar1 = (undefined8 *)(param_1 + 0xc510 + lVar2);
-    lVar2 = lVar2 + 0x20;
-    *puVar1 = 0;
-    puVar1[1] = 0;
-    puVar1[2] = 0;
-  } while (lVar2 != 0x60);
-  *(undefined8 *)(param_1 + 0xc5e5) = 0;
-  *(undefined8 *)(param_1 + 0xc5e0) = 0;
-  *(undefined8 *)(param_1 + 0xc5f8) = 0;
-  *(undefined8 *)(param_1 + 0xc5f0) = 0;
-  *(undefined8 *)(param_1 + 0xc608) = 0;
-  *(undefined8 *)(param_1 + 0xc600) = 0;
-  *(undefined8 *)(param_1 + 0xc618) = 0;
-  *(undefined8 *)(param_1 + 0xc610) = 0;
-  *(undefined4 *)(param_1 + 0xc620) = 0;
-  *(undefined8 *)(param_1 + 0xc594) = 0;
-  *(undefined8 *)(param_1 + 0xc58c) = 0;
-  *(undefined8 *)(param_1 + 0xc5a4) = 0;
-  *(undefined8 *)(param_1 + 0xc59c) = 0;
-  FUN_0034a1b0(param_2,param_1);
-  return;
+  auVar52._8_8_ = param_10;
+  auVar52._0_8_ = param_9;
+  fVar46 = param_3._0_4_;
+  uVar48 = param_3._4_4_;
+  fVar40 = param_2._0_4_;
+  uVar47 = param_2._4_4_;
+  lVar4 = tpidr_el0;
+  local_b0 = *(long *)(lVar4 + 0x28);
+  plVar25 = param_12;
+  if (*(int *)((long)param_9 + 0x134) == -1) {
+    auVar52 = FUN_002d7c18(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                           (long)param_9,param_10,(long *)param_11,param_12,param_13,param_14,
+                           param_15,param_16);
+  }
+  uVar20 = DAT_0020f6e8;
+  uVar19 = _UNK_0020f568;
+  uVar45 = _DAT_0020f560;
+  uVar18 = _UNK_0020f1d8;
+  uVar17 = _DAT_0020f1d0;
+  plVar23 = auVar52._0_8_;
+  pmVar26 = (mutex *)param_9[1];
+  iVar27 = (int)((ulong)(param_12[1] - *param_12) >> 3);
+  iVar35 = iVar27 * -0xf0f0f0f;
+  iVar29 = (int)((ulong)((long)pmVar26 - *param_9) >> 5);
+  uVar21 = iVar29 * -0x55555555;
+  iVar29 = iVar35 + iVar29 * 0x55555555;
+  if (iVar29 == 0 || iVar35 < (int)uVar21) {
+    iVar29 = uVar21 + iVar27 * 0xf0f0f0f;
+    if ((iVar29 != 0 && iVar35 <= (int)uVar21) && (0 < iVar29)) {
+      do {
+        pmVar26 = pmVar26 + -0x60;
+        uVar21 = FUN_002ce6dc(pmVar26);
+        plVar23 = (long *)(ulong)uVar21;
+        param_9[1] = (long)pmVar26;
+        iVar29 = iVar29 + -1;
+        param_9[4] = param_9[4] + -0x1c;
+      } while (iVar29 != 0);
+    }
+  }
+  else if (0 < iVar29) {
+    iVar35 = ~uVar21 + iVar35;
+    uVar39 = (undefined4)_DAT_0020f560;
+    uVar41 = (undefined4)((ulong)_DAT_0020f560 >> 0x20);
+    uVar43 = uVar39;
+    uVar42 = uVar41;
+    uVar44 = _UNK_0020f568;
+    while( true ) {
+      if (pmVar26 < (mutex *)param_9[2]) {
+        *(undefined8 *)(pmVar26 + 0x34) = 0;
+        *(undefined8 *)(pmVar26 + 0x2c) = 0;
+        *(undefined8 *)(pmVar26 + 0x18) = 0;
+        *(undefined8 *)(pmVar26 + 0x10) = 0;
+        *(undefined8 *)(pmVar26 + 0x28) = 0;
+        *(undefined8 *)(pmVar26 + 0x20) = 0;
+        *(undefined8 *)(pmVar26 + 8) = 0;
+        *(undefined8 *)pmVar26 = 0;
+        *(undefined8 *)(pmVar26 + 0x3c) = uVar20;
+        *(undefined4 *)(pmVar26 + 0x44) = 0;
+        *(undefined8 *)(pmVar26 + 0x58) = 0xff7fffffff7fffff;
+        *(undefined8 *)(pmVar26 + 0x50) = uVar18;
+        *(undefined8 *)(pmVar26 + 0x48) = uVar17;
+        param_9[1] = (long)(pmVar26 + 0x60);
+      }
+      else {
+        param_11 = (void **)(((long)pmVar26 - *param_9 >> 5) * -0x5555555555555555);
+        uVar36 = (long)param_11 + 1;
+        if (0x2aaaaaaaaaaaaaa < uVar36) {
+          auVar5._4_4_ = uVar42;
+          auVar5._0_4_ = uVar43;
+          auVar5._8_8_ = uVar44;
+                    /* WARNING: Subroutine does not return */
+          std::__ndk1::__vector_base_common<true>::__throw_length_error
+                    (auVar5,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6,
+                     param_7,param_8,param_9,auVar52._8_8_,param_11,plVar25,param_13,param_14,
+                     param_15,param_16);
+        }
+        lVar31 = param_9[2] - *param_9 >> 5;
+        uVar37 = lVar31 * 0x5555555555555556;
+        if (uVar36 <= uVar37) {
+          uVar36 = uVar37;
+        }
+        if (0x155555555555554 < (ulong)(lVar31 * -0x5555555555555555)) {
+          uVar36 = 0x2aaaaaaaaaaaaaa;
+        }
+        auVar6._4_4_ = uVar42;
+        auVar6._0_4_ = uVar43;
+        plVar25 = param_9 + 2;
+        auVar6._8_8_ = uVar44;
+        FUN_002d8dfc(auVar6,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6,
+                     param_7,param_8,&local_1b0,uVar36,(long)param_11,param_9 + 2,param_13,param_14,
+                     param_15,param_16);
+        *(undefined8 *)((long)local_1a0 + 0x34) = 0;
+        *(undefined8 *)((long)local_1a0 + 0x2c) = 0;
+        local_1a0[3] = 0;
+        local_1a0[2] = 0;
+        local_1a0[5] = 0;
+        local_1a0[4] = 0;
+        local_1a0[1] = 0;
+        *local_1a0 = 0;
+        *(undefined8 *)((long)local_1a0 + 0x3c) = uVar20;
+        *(undefined4 *)((long)local_1a0 + 0x44) = 0;
+        local_1a0[0xb] = 0xff7fffffff7fffff;
+        local_1a0[10] = uVar18;
+        local_1a0[9] = uVar17;
+        local_1a0 = local_1a0 + 0xc;
+                    /* try { // try from 002d7f7c to 002d7f87 has its CatchHandler @ 002d8710 */
+        FUN_002d8e78(param_9,&local_1b0);
+        auVar52 = FUN_002d8f08(&local_1b0);
+      }
+      plVar23 = auVar52._0_8_;
+      auVar16._8_8_ = uVar19;
+      auVar16._0_8_ = uVar45;
+      local_1a0 = (undefined8 *)0x0;
+      local_198 = 0;
+      uStack_1a8 = uVar19;
+      local_1b0 = uVar45;
+      puVar28 = (undefined8 *)param_9[4];
+      if (puVar28 < (undefined8 *)param_9[5]) {
+        puVar28[1] = uVar19;
+        *puVar28 = uVar45;
+        *(undefined4 *)(puVar28 + 3) = 0;
+        puVar28[2] = 0;
+        param_9[4] = (long)puVar28 + 0x1c;
+        uVar43 = uVar39;
+        uVar42 = uVar41;
+        uVar44 = uVar19;
+      }
+      else {
+        FUN_002d8fdc(auVar16,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6
+                     ,param_7,param_8,param_9 + 3,&local_1b0,param_11,plVar25,param_13,param_14,
+                     param_15,param_16);
+        auVar52._8_8_ = extraout_x1;
+        auVar52._0_8_ = extraout_x0;
+        plVar23 = extraout_x0;
+        uVar43 = extraout_s0;
+        uVar42 = extraout_var;
+        uVar44 = extraout_var_12;
+      }
+      if (iVar35 == 0) break;
+      pmVar26 = (mutex *)param_9[1];
+      iVar35 = iVar35 + -1;
+    }
+  }
+  uVar18 = _UNK_0020f568;
+  uVar17 = _DAT_0020f560;
+  lVar31 = *param_12;
+  if (param_12[1] != lVar31) {
+    uVar43 = (undefined4)_DAT_0020f560;
+    uVar42 = (undefined4)((ulong)_DAT_0020f560 >> 0x20);
+    plVar23 = &local_230;
+    uVar36 = 0;
+    uVar45 = _UNK_0020f568;
+    do {
+      puVar33 = (undefined1 *)(lVar31 + uVar36 * 0x88);
+      local_238 = *puVar33;
+      auVar7._4_4_ = uVar42;
+      auVar7._0_4_ = uVar43;
+      auVar7._8_8_ = uVar45;
+      FUN_002d2938(auVar7,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6,
+                   param_7,param_8,plVar23,(long *)(puVar33 + 8),param_11,plVar25,param_13,param_14,
+                   param_15,param_16);
+      local_218 = puVar33[0x20];
+      uStack_20c = *(undefined8 *)(puVar33 + 0x2c);
+      local_214 = *(undefined8 *)(puVar33 + 0x24);
+      local_1fc = *(undefined4 *)(puVar33 + 0x3c);
+      local_204 = *(undefined8 *)(puVar33 + 0x34);
+      uStack_1f0 = *(undefined8 *)(puVar33 + 0x48);
+      local_1f8 = *(undefined8 *)*(undefined1 (*) [16])(puVar33 + 0x40);
+      local_1e0 = *(undefined4 *)(puVar33 + 0x58);
+      local_1e8 = *(undefined8 *)(puVar33 + 0x50);
+      local_1dc = *(undefined8 *)(puVar33 + 0x5c);
+                    /* try { // try from 002d8114 to 002d811b has its CatchHandler @ 002d8758 */
+      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+      basic_string(*(undefined1 (*) [16])(puVar33 + 0x40),CONCAT44(uVar47,fVar40),
+                   CONCAT44(uVar48,fVar46),param_4,param_5,param_6,param_7,param_8,local_1d0,
+                   puVar33 + 0x68,param_11,plVar25,param_13,param_14,param_15,param_16);
+      lVar34 = local_230;
+      local_1b8 = *(undefined4 *)(lVar31 + uVar36 * 0x88 + 0x80);
+      uVar37 = (local_228 - local_230 >> 3) * -0x5555555555555555;
+      if ((int)uVar37 == 0) {
+                    /* try { // try from 002d8650 to 002d8653 has its CatchHandler @ 002d8720 */
+        FUN_002da95c((int *)(*param_9 + uVar36 * 0x60 + 0x28));
+        puVar28 = (undefined8 *)(param_9[3] + uVar36 * 0x1c);
+        puVar28[1] = uVar18;
+        *puVar28 = uVar17;
+        puVar28[2] = 0;
+        *(undefined4 *)(puVar28 + 3) = 0;
+      }
+      else {
+        plVar24 = (long *)0xd8;
+        memset(&lStack_310,0,0xd8);
+        uVar30 = 0;
+        uVar21 = 0;
+        local_328 = (undefined2 *)0x0;
+        local_320 = (undefined2 *)0x0;
+        local_318 = 0;
+        uVar43 = extraout_s0_00;
+        uVar42 = extraout_var_00;
+        uVar45 = extraout_var_13;
+        while( true ) {
+                    /* try { // try from 002d8184 to 002d818b has its CatchHandler @ 002d8764 */
+          auVar8._4_4_ = uVar42;
+          auVar8._0_4_ = uVar43;
+          auVar8._8_8_ = uVar45;
+          std::__ndk1::
+          basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+          basic_string(auVar8,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,
+                       param_6,param_7,param_8,local_340,(byte *)(lVar34 + uVar30 * 0x18),plVar24,
+                       plVar25,param_13,param_14,param_15,param_16);
+          param_13 = (char *)((ulong)local_340 | 1);
+          if (((byte)local_340[0] & 1) != 0) {
+            param_13 = local_330;
+          }
+          FUN_002d8804((char *)&local_1b0);
+                    /* try { // try from 002d81a8 to 002d81b3 has its CatchHandler @ 002d8760 */
+          uVar22 = __strlen_chk(&local_1b0,0x100);
+          uVar43 = extraout_s0_01;
+          uVar42 = extraout_var_01;
+          uVar45 = extraout_var_14;
+          if (uVar22 != 0) {
+            fVar49 = (float)(uVar30 & 0xffffffff);
+            uVar32 = 1;
+            uVar38 = uVar21;
+            do {
+              fVar40 = *(float *)((long)param_9 + 0x34);
+              fVar50 = (float)uVar32;
+              local_350._0_4_ = 0xbe19999a;
+              fVar46 = fVar40 * fVar50 - fVar40;
+              uVar47 = 0;
+              fVar40 = fVar40 - fVar49 * *(float *)(param_9 + 7);
+              local_358 = (long *)CONCAT44(fVar40,fVar46);
+              if (local_308 < local_300) {
+                *(undefined4 *)(local_308 + 1) = 0xbe19999a;
+                *local_308 = (long)local_358;
+                local_308 = (long *)((long)local_308 + 0xc);
+              }
+              else {
+                    /* try { // try from 002d820c to 002d8217 has its CatchHandler @ 002d879c */
+                FUN_002d9200(ZEXT416((uint)fVar40),(ulong)(uint)*(float *)(param_9 + 7),
+                             (ulong)(uint)fVar46,param_4,param_5,param_6,param_7,param_8,&lStack_310
+                             ,&local_358,plVar24,plVar25,param_13,param_14,param_15,param_16);
+              }
+              fVar40 = *(float *)((long)param_9 + 0x34);
+              local_350._0_4_ = 0xbe19999a;
+              fVar46 = fVar40 + fVar50 * fVar40;
+              fVar40 = fVar40 - fVar49 * *(float *)(param_9 + 7);
+              local_358 = (long *)CONCAT44(fVar40,fVar46);
+              if (local_308 < local_300) {
+                *(undefined4 *)(local_308 + 1) = 0xbe19999a;
+                *local_308 = (long)local_358;
+                local_308 = (long *)((long)local_308 + 0xc);
+              }
+              else {
+                    /* try { // try from 002d825c to 002d8267 has its CatchHandler @ 002d8780 */
+                FUN_002d9200(ZEXT416((uint)fVar40),(ulong)(uint)*(float *)(param_9 + 7),
+                             CONCAT44(uVar47,fVar46),param_4,param_5,param_6,param_7,param_8,
+                             &lStack_310,&local_358,plVar24,plVar25,param_13,param_14,param_15,
+                             param_16);
+              }
+              fVar40 = *(float *)((long)param_9 + 0x34);
+              local_350._0_4_ = 0xbe19999a;
+              fVar46 = fVar40 + fVar50 * fVar40;
+              fVar40 = -(*(float *)(param_9 + 7) * fVar49) - fVar40;
+              local_358 = (long *)CONCAT44(fVar40,fVar46);
+              if (local_308 < local_300) {
+                *(undefined4 *)(local_308 + 1) = 0xbe19999a;
+                *local_308 = (long)local_358;
+                local_308 = (long *)((long)local_308 + 0xc);
+              }
+              else {
+                    /* try { // try from 002d82ac to 002d82b7 has its CatchHandler @ 002d8798 */
+                FUN_002d9200(ZEXT416((uint)fVar40),(ulong)(uint)*(float *)(param_9 + 7),
+                             CONCAT44(uVar47,fVar46),param_4,param_5,param_6,param_7,param_8,
+                             &lStack_310,&local_358,plVar24,plVar25,param_13,param_14,param_15,
+                             param_16);
+              }
+              fVar40 = *(float *)((long)param_9 + 0x34);
+              local_350 = (long *)CONCAT44(local_350._4_4_,0xbe19999a);
+              fVar46 = fVar40 * fVar50 - fVar40;
+              uVar48 = 0;
+              fVar40 = -(*(float *)(param_9 + 7) * fVar49) - fVar40;
+              local_358 = (long *)CONCAT44(fVar40,fVar46);
+              if (local_308 < local_300) {
+                *(undefined4 *)(local_308 + 1) = 0xbe19999a;
+                *local_308 = (long)local_358;
+                local_308 = (long *)((long)local_308 + 0xc);
+              }
+              else {
+                    /* try { // try from 002d82fc to 002d8307 has its CatchHandler @ 002d8770 */
+                FUN_002d9200(ZEXT416((uint)fVar40),(ulong)(uint)*(float *)(param_9 + 7),
+                             (ulong)(uint)fVar46,param_4,param_5,param_6,param_7,param_8,&lStack_310
+                             ,&local_358,plVar24,plVar25,param_13,param_14,param_15,param_16);
+              }
+              bVar1 = *(byte *)((long)&local_1b0 + (ulong)(uVar32 - 1));
+              iVar35 = (uint)bVar1 + ((uint)(int)(char)bVar1 >> 0xb & 0xf);
+              fVar51 = (float)(iVar35 * 0x1000000 >> 0x1c) * 0.0625;
+              fVar40 = (float)(int)(char)(bVar1 - ((byte)iVar35 & 0xf0));
+              uVar47 = 0;
+              fVar50 = fVar40 * 0.0625;
+              local_358 = (long *)CONCAT44(fVar51,fVar50);
+              if (local_278 < local_270) {
+                *local_278 = (long)local_358;
+                local_278 = local_278 + 1;
+              }
+              else {
+                    /* try { // try from 002d8368 to 002d8373 has its CatchHandler @ 002d878c */
+                FUN_002d936c(ZEXT416(0x3d800000),(ulong)(uint)fVar40,CONCAT44(uVar48,fVar46),param_4
+                             ,param_5,param_6,param_7,param_8,&lStack_280,&local_358,plVar24,plVar25
+                             ,param_13,param_14,param_15,param_16);
+              }
+              local_358 = (long *)CONCAT44(fVar51,fVar50 + 0.0625);
+              if (local_278 < local_270) {
+                *local_278 = (long)local_358;
+                local_278 = local_278 + 1;
+              }
+              else {
+                    /* try { // try from 002d83a4 to 002d83af has its CatchHandler @ 002d877c */
+                FUN_002d936c(ZEXT416(0x3d800000),CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),
+                             param_4,param_5,param_6,param_7,param_8,&lStack_280,&local_358,plVar24,
+                             plVar25,param_13,param_14,param_15,param_16);
+              }
+              uVar43 = 0x3d800000;
+              uVar42 = 0;
+              uVar45 = 0;
+              local_358 = (long *)CONCAT44(fVar51 + 0.0625,fVar50 + 0.0625);
+              if (local_278 < local_270) {
+                *local_278 = (long)local_358;
+                local_278 = local_278 + 1;
+              }
+              else {
+                    /* try { // try from 002d83e0 to 002d83eb has its CatchHandler @ 002d8788 */
+                FUN_002d936c(ZEXT416(0x3d800000),CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),
+                             param_4,param_5,param_6,param_7,param_8,&lStack_280,&local_358,plVar24,
+                             plVar25,param_13,param_14,param_15,param_16);
+                uVar43 = extraout_s0_02;
+                uVar42 = extraout_var_02;
+                uVar45 = extraout_var_15;
+              }
+              local_358 = (long *)CONCAT44(fVar51 + 0.0625,fVar50);
+              if (local_278 < local_270) {
+                *local_278 = (long)local_358;
+                local_278 = local_278 + 1;
+              }
+              else {
+                    /* try { // try from 002d8414 to 002d841f has its CatchHandler @ 002d876c */
+                auVar9._4_4_ = uVar42;
+                auVar9._0_4_ = uVar43;
+                auVar9._8_8_ = uVar45;
+                FUN_002d936c(auVar9,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,
+                             param_6,param_7,param_8,&lStack_280,&local_358,plVar24,plVar25,param_13
+                             ,param_14,param_15,param_16);
+                uVar43 = extraout_s0_03;
+                uVar42 = extraout_var_03;
+                uVar45 = extraout_var_16;
+              }
+              local_358 = (long *)0x0;
+              local_350 = (long *)0x0;
+              local_348 = (long *)0x0;
+              uVar2 = (undefined2)uVar38;
+                    /* try { // try from 002d842c to 002d8437 has its CatchHandler @ 002d87a4 */
+              auVar10._4_4_ = uVar42;
+              auVar10._0_4_ = uVar43;
+              auVar10._8_8_ = uVar45;
+              local_35c[0] = uVar2;
+              FUN_002ceb00(auVar10,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,
+                           param_6,param_7,param_8,&local_358,local_35c,plVar24,plVar25,param_13,
+                           param_14,param_15,param_16);
+              fVar50 = (float)uVar38;
+              local_35c[0] = (undefined2)(int)(fVar50 + 1.0);
+              if (local_350 < local_348) {
+                *(undefined2 *)local_350 = local_35c[0];
+                local_350 = (long *)((long)local_350 + 2);
+              }
+              else {
+                    /* try { // try from 002d8460 to 002d846b has its CatchHandler @ 002d8794 */
+                FUN_002ceb00(ZEXT416((uint)(fVar50 + 1.0)),CONCAT44(uVar47,fVar40),
+                             CONCAT44(uVar48,fVar46),param_4,param_5,param_6,param_7,param_8,
+                             &local_358,local_35c,plVar24,local_350,param_13,param_14,param_15,
+                             param_16);
+              }
+              fVar51 = fVar50 + 2.0;
+              uVar43 = 0;
+              uVar45 = 0;
+              uVar3 = (undefined2)(int)fVar51;
+              if (local_350 < local_348) {
+                *(undefined2 *)local_350 = uVar3;
+                local_350 = (long *)((long)local_350 + 2);
+              }
+              else {
+                    /* try { // try from 002d8494 to 002d849f has its CatchHandler @ 002d8774 */
+                local_35c[0] = uVar3;
+                FUN_002ceb00(ZEXT416((uint)fVar51),CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),
+                             param_4,param_5,param_6,param_7,param_8,&local_358,local_35c,plVar24,
+                             local_350,param_13,param_14,param_15,param_16);
+                fVar51 = extraout_s0_04;
+                uVar43 = extraout_var_04;
+                uVar45 = extraout_var_17;
+              }
+              if (local_350 < local_348) {
+                *(undefined2 *)local_350 = uVar2;
+                local_350 = (long *)((long)local_350 + 2);
+              }
+              else {
+                    /* try { // try from 002d84c0 to 002d84cb has its CatchHandler @ 002d8784 */
+                auVar11._4_4_ = uVar43;
+                auVar11._0_4_ = fVar51;
+                auVar11._8_8_ = uVar45;
+                local_35c[0] = uVar2;
+                FUN_002ceb00(auVar11,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5
+                             ,param_6,param_7,param_8,&local_358,local_35c,plVar24,local_350,
+                             param_13,param_14,param_15,param_16);
+                fVar51 = extraout_s0_05;
+                uVar43 = extraout_var_05;
+                uVar45 = extraout_var_18;
+              }
+              if (local_350 < local_348) {
+                *(undefined2 *)local_350 = uVar3;
+                local_350 = (long *)((long)local_350 + 2);
+              }
+              else {
+                    /* try { // try from 002d84ec to 002d84f7 has its CatchHandler @ 002d8778 */
+                auVar12._4_4_ = uVar43;
+                auVar12._0_4_ = fVar51;
+                auVar12._8_8_ = uVar45;
+                local_35c[0] = uVar3;
+                FUN_002ceb00(auVar12,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5
+                             ,param_6,param_7,param_8,&local_358,local_35c,plVar24,local_350,
+                             param_13,param_14,param_15,param_16);
+              }
+              fVar50 = fVar50 + 3.0;
+              uVar43 = 0;
+              uVar45 = 0;
+              local_35c[0] = (undefined2)(int)fVar50;
+              if (local_350 < local_348) {
+                *(undefined2 *)local_350 = local_35c[0];
+                local_350 = (long *)((long)local_350 + 2);
+              }
+              else {
+                    /* try { // try from 002d8520 to 002d852b has its CatchHandler @ 002d8790 */
+                FUN_002ceb00(ZEXT416((uint)fVar50),CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),
+                             param_4,param_5,param_6,param_7,param_8,&local_358,local_35c,plVar24,
+                             local_350,param_13,param_14,param_15,param_16);
+                fVar50 = extraout_s0_06;
+                uVar43 = extraout_var_06;
+                uVar45 = extraout_var_19;
+              }
+                    /* try { // try from 002d8538 to 002d853f has its CatchHandler @ 002d87a8 */
+              auVar13._4_4_ = uVar43;
+              auVar13._0_4_ = fVar50;
+              plVar24 = local_358;
+              plVar25 = local_350;
+              auVar13._8_8_ = uVar45;
+              FUN_002d88a0(auVar13,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,
+                           param_6,param_7,param_8,(long *)&local_328,local_320,
+                           (undefined2 *)local_358,(undefined2 *)local_350,param_13,param_14,
+                           param_15,param_16);
+              uVar43 = extraout_s0_07;
+              uVar42 = extraout_var_07;
+              uVar45 = extraout_var_20;
+              if (local_358 != (long *)0x0) {
+                local_350 = local_358;
+                operator_delete(local_358);
+                uVar43 = extraout_s0_08;
+                uVar42 = extraout_var_08;
+                uVar45 = extraout_var_21;
+              }
+              uVar32 = uVar32 + 1;
+              uVar38 = uVar38 + 4;
+            } while (uVar32 <= uVar22);
+          }
+          if (((byte)local_340[0] & 1) != 0) {
+            operator_delete(local_330);
+            uVar43 = extraout_s0_09;
+            uVar42 = extraout_var_09;
+            uVar45 = extraout_var_22;
+          }
+          uVar30 = uVar30 + 1;
+          if (uVar30 == (uVar37 & 0xffffffff)) break;
+          uVar21 = uVar21 + uVar22 * 4;
+          lVar34 = local_230;
+        }
+        lVar31 = *param_9;
+                    /* try { // try from 002d8598 to 002d85a3 has its CatchHandler @ 002d8754 */
+        auVar14._4_4_ = uVar42;
+        auVar14._0_4_ = uVar43;
+        auVar14._8_8_ = uVar45;
+        FUN_002cdd70(auVar14,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6
+                     ,param_7,param_8,alStack_438,&lStack_310,plVar24,plVar25,param_13,param_14,
+                     param_15,param_16);
+                    /* try { // try from 002d85a4 to 002d85af has its CatchHandler @ 002d8728 */
+        auVar15._4_4_ = extraout_var_10;
+        auVar15._0_4_ = extraout_s0_10;
+        auVar15._8_8_ = extraout_var_23;
+        FUN_002cdef8(auVar15,CONCAT44(uVar47,fVar40),CONCAT44(uVar48,fVar46),param_4,param_5,param_6
+                     ,param_7,param_8,&local_450,(long *)&local_328,plVar24,plVar25,param_13,
+                     param_14,param_15,param_16);
+                    /* try { // try from 002d85c0 to 002d85cf has its CatchHandler @ 002d8730 */
+        param_11 = &local_450;
+        plVar25 = (long *)0x4;
+        FUN_002cdc94(lVar31 + uVar36 * 0x60,alStack_438,(long *)param_11,4,param_13,param_14,
+                     param_15,param_16);
+        if (local_450 != (void *)0x0) {
+          local_448 = local_450;
+          operator_delete(local_450);
+        }
+        FUN_002cdfb4(alStack_438);
+        puVar28 = (undefined8 *)(param_9[3] + uVar36 * 0x1c);
+        if (&local_1f8 != puVar28) {
+          lVar31 = param_9[3] + uVar36 * 0x1c;
+          puVar28[1] = uStack_1f0;
+          *puVar28 = local_1f8;
+          *(undefined4 *)(lVar31 + 0x18) = local_1e0;
+          *(undefined8 *)(lVar31 + 0x10) = local_1e8;
+        }
+        if (local_328 != (undefined2 *)0x0) {
+          local_320 = local_328;
+          operator_delete(local_328);
+        }
+        FUN_002cdfb4(&lStack_310);
+      }
+      if (((byte)local_1d0[0] & 1) != 0) {
+        operator_delete(local_1c0);
+      }
+      FUN_002d23dc(plVar23);
+      uVar36 = uVar36 + 1;
+      lVar31 = *param_12;
+      uVar37 = (param_12[1] - lVar31 >> 3) * -0xf0f0f0f0f0f0f0f;
+      uVar43 = extraout_s0_11;
+      uVar42 = extraout_var_11;
+      uVar45 = extraout_var_24;
+    } while (uVar36 <= uVar37 && uVar37 - uVar36 != 0);
+  }
+  if (*(long *)(lVar4 + 0x28) == local_b0) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(plVar23);
 }
 
 
-// ==== 003456b8  FUN_003456b8  size=628
+// ==== 00305744  src_FloorBuilder__00305744  size=264
 
-void FUN_003456b8(void *param_1,undefined8 param_2)
+void src_FloorBuilder__00305744
+               (undefined4 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-  pthread_t *ppVar1;
+  pthread_t *__newthread;
+  long lVar1;
+  int iVar2;
+  undefined8 extraout_x1;
+  char *pcVar3;
+  sched_param local_78 [2];
+  pthread_attr_t pStack_70;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pcVar3 = "FloorBuilder::StartThread";
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h",
+               "FloorBuilder::StartThread",param_4,param_5,param_6,param_7,param_8);
+  src_FloorBuilder__00305894
+            ((ulong)param_1,extraout_x1,pcVar3,param_4,param_5,param_6,param_7,param_8);
+  pthread_mutex_init((pthread_mutex_t *)(param_1 + 0x12),(pthread_mutexattr_t *)0x0);
+  pthread_cond_init((pthread_cond_t *)(param_1 + 0x1c),(pthread_condattr_t *)0x0);
+  param_1[0xf] = 1;
+  *param_1 = 0;
+  param_1[0xe] = 0xffffffff;
+  pthread_attr_init(&pStack_70);
+  pthread_attr_getschedparam(&pStack_70,local_78);
+  local_78[0].__sched_priority = sched_get_priority_min(0);
+  pthread_attr_setschedparam(&pStack_70,local_78);
+  __newthread = (pthread_t *)(param_1 + 0x10);
+  iVar2 = pthread_create(__newthread,&pStack_70,src_FloorBuilder__00306820,param_1);
+  if (iVar2 != 0) {
+    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h",
+                 "GuardianRender::StartThread: pthread_create failed",param_1,param_5,param_6,
+                 param_7,param_8);
+    *__newthread = 0;
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00305894  src_FloorBuilder__00305894  size=108
+
+ulong src_FloorBuilder__00305894
+                (ulong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  uint uVar1;
+  ulong uVar2;
+  
+  uVar2 = FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h"
+                       ,"FloorBuilder::StopThread",param_4,param_5,param_6,param_7,param_8);
+  if (*(long *)(param_1 + 0x40) != 0) {
+    *(undefined4 *)(param_1 + 0x3c) = 0;
+    FUN_00305b6c(param_1);
+    pthread_join(*(pthread_t *)(param_1 + 0x40),(void **)0x0);
+    pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x48));
+    uVar1 = pthread_cond_destroy((pthread_cond_t *)(param_1 + 0x70));
+    uVar2 = (ulong)uVar1;
+    *(undefined8 *)(param_1 + 0x40) = 0;
+  }
+  return uVar2;
+}
+
+
+// ==== 00306820  src_FloorBuilder__00306820  size=64
+
+undefined8
+src_FloorBuilder__00306820
+          (undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined4 *param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 extraout_x1;
+  char *pcVar1;
+  undefined1 auVar2 [16];
+  
+  pcVar1 = "FloorBuilder::ThreadEntryStatic";
+  auVar2 = FUN_002d140c(4,
+                        "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h",
+                        "FloorBuilder::ThreadEntryStatic",param_12,param_13,param_14,param_15,
+                        param_16);
+  src_FloorBuilder__00306860
+            (auVar2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,extraout_x1,
+             pcVar1,param_12,param_13,param_14,param_15,param_16);
+  return 0;
+}
+
+
+// ==== 00306860  src_FloorBuilder__00306860  size=312
+
+int src_FloorBuilder__00306860
+              (undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,undefined8 param_4
+              ,undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+              undefined4 *param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+              undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
   pthread_mutex_t *__mutex;
+  undefined1 auVar1 [16];
+  int iVar2;
+  pthread_t __target_thread;
+  char *pcVar3;
+  long lVar4;
+  long lVar5;
+  long lVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined1 extraout_q0_00 [16];
+  undefined1 extraout_q0_01 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  
+  uVar9 = param_2._8_8_;
+  uVar8 = param_2._0_8_;
+  pcVar3 = "FloorBuilder::ThreadEntry";
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h",
+               "FloorBuilder::ThreadEntry",param_12,param_13,param_14,param_15,param_16);
+  __target_thread = pthread_self();
+  pthread_setname_np(__target_thread,"FloorBuilder");
+  __mutex = (pthread_mutex_t *)(param_9 + 0x12);
+  pthread_mutex_lock(__mutex);
+  if ((*(byte *)(param_9 + 0xf) & 1) != 0) {
+    auVar7 = extraout_q0;
+    do {
+      *param_9 = 1;
+      auVar7 = FUN_00306998(auVar7,uVar8,param_3,param_4,param_5,param_6,param_7,param_8,
+                            (long *)(param_9 + 8),
+                            (*(long *)(param_9 + 4) - *(long *)(param_9 + 2) >> 3) *
+                            -0x5555555555555555,pcVar3,param_12,param_13,param_14,param_15,param_16)
+      ;
+      lVar4 = *(long *)(param_9 + 2);
+      if (0 < (int)((ulong)(*(long *)(param_9 + 4) - lVar4) >> 3) * -0x55555555) {
+        lVar5 = 0;
+        lVar6 = 0;
+        do {
+          pcVar3 = (char *)(*(long *)(param_9 + 8) + lVar5);
+          auVar1._8_8_ = uVar9;
+          auVar1._0_8_ = uVar8;
+          FUN_00306a2c(auVar7,auVar1,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
+                       (long *)(lVar4 + lVar5),(float *)pcVar3,param_12,param_13,param_14,param_15,
+                       param_16);
+          lVar4 = *(long *)(param_9 + 2);
+          lVar6 = lVar6 + 1;
+          lVar5 = lVar5 + 0x18;
+          auVar7 = extraout_q0_00;
+        } while (lVar6 < (int)((ulong)(*(long *)(param_9 + 4) - lVar4) >> 3) * -0x55555555);
+      }
+      param_9[0xe] = (int)*(undefined8 *)(param_9 + 0xe) + 1;
+      *param_9 = 0;
+      pthread_cond_wait((pthread_cond_t *)(param_9 + 0x1c),__mutex);
+      auVar7 = extraout_q0_01;
+    } while ((*(byte *)(param_9 + 0xf) & 1) != 0);
+  }
+  iVar2 = pthread_mutex_unlock(__mutex);
+  return iVar2;
+}
+
+
+// ==== 00306a2c  FUN_00306a2c  size=420
+
+void FUN_00306a2c(undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,undefined8 param_9,long *param_10,float *param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  undefined2 *puVar1;
   long lVar2;
-  int iVar3;
-  uint uVar4;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
   ulong uVar5;
-  double extraout_d0;
-  double extraout_d0_00;
-  double dVar6;
-  pthread_condattr_t apStack_60 [2];
+  void *this;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar6;
+  float *pfVar7;
+  long lVar8;
+  long lVar9;
+  long lVar10;
+  uint extraout_s0;
+  uint extraout_s0_00;
+  uint uVar11;
+  uint extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  undefined4 extraout_var;
+  undefined4 extraout_var_00;
+  undefined4 uVar12;
+  undefined4 extraout_var_01;
+  undefined4 extraout_var_02;
+  undefined4 extraout_var_03;
+  undefined4 uVar13;
+  undefined8 extraout_var_04;
+  undefined8 extraout_var_05;
+  undefined8 uVar14;
+  undefined8 extraout_var_06;
+  undefined8 extraout_var_07;
+  undefined8 extraout_var_08;
+  uint uVar15;
+  undefined4 uVar16;
+  undefined2 local_8c [2];
+  uint local_88;
+  uint uStack_84;
+  void *local_80;
+  undefined8 *local_70;
+  undefined8 *local_68;
+  undefined8 *local_60;
   long local_58;
   
+  uVar16 = param_2._4_4_;
+  uVar15 = param_2._0_4_;
   lVar2 = tpidr_el0;
   local_58 = *(long *)(lVar2 + 0x28);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::StartThread");
-  FUN_0034592c(param_1);
-  *(undefined8 *)((long)param_1 + 0x1a7b0) = param_2;
-  pthread_mutex_init((pthread_mutex_t *)((long)param_1 + 0x1a5e8),(pthread_mutexattr_t *)0x0);
-  pthread_cond_init((pthread_cond_t *)((long)param_1 + 0x1a610),(pthread_condattr_t *)0x0);
-  pthread_condattr_init(apStack_60);
-  pthread_condattr_setclock(apStack_60,1);
-  pthread_cond_init((pthread_cond_t *)((long)param_1 + 0x1a640),apStack_60);
-  pthread_condattr_destroy(apStack_60);
-  *(undefined4 *)((long)param_1 + 0x1a5d8) = 1;
-  __mutex = (pthread_mutex_t *)((long)param_1 + 0x1a678);
-  *(undefined4 *)((long)param_1 + 0x1a5da) = 0;
-  *(undefined4 *)((long)param_1 + 0x1a6fc) = 0;
-  *(undefined4 *)((long)param_1 + 0x1a700) = 0;
-  pthread_mutex_init(__mutex,(pthread_mutexattr_t *)0x0);
-  pthread_cond_init((pthread_cond_t *)((long)param_1 + 0x1a6a0),(pthread_condattr_t *)0x0);
-  pthread_mutex_init((pthread_mutex_t *)((long)param_1 + 0x1a6d0),(pthread_mutexattr_t *)0x0);
-  ppVar1 = (pthread_t *)((long)param_1 + 0x1a670);
-  iVar3 = pthread_create(ppVar1,(pthread_attr_t *)0x0,FUN_0034326c,param_1);
-  if (iVar3 == 0) {
-    if (*ppVar1 != 0) {
-      uVar5 = FUN_003e1e78();
-      iVar3 = *(int *)((long)param_1 + 0x1a6fc);
-      while ((iVar3 == 0 && (dVar6 = (double)FUN_003e1e78(uVar5), dVar6 - extraout_d0 < 5.0))) {
-        uVar4 = usleep(10);
-        uVar5 = (ulong)uVar4;
-        iVar3 = *(int *)((long)param_1 + 0x1a6fc);
-      }
-      pthread_mutex_lock(__mutex);
-      pthread_cond_signal((pthread_cond_t *)((long)param_1 + 0x1a6a0));
-      pthread_mutex_unlock(__mutex);
-      FUN_00345298(param_1);
-    }
+  pfVar7 = param_11;
+  uVar5 = ATrace_isEnabled(param_1._0_4_);
+  uVar6 = extraout_x1;
+  uVar11 = extraout_s0;
+  uVar12 = extraout_var;
+  uVar14 = extraout_var_04;
+  if ((uVar5 & 1) != 0) {
+    ATrace_beginSection("FloorBuilder::ComputeFloorMeshIndices");
+    uVar6 = extraout_x1_00;
+    uVar11 = extraout_s0_00;
+    uVar12 = extraout_var_00;
+    uVar14 = extraout_var_05;
   }
-  else {
-    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "GuardianRender::StartThread: update pthread_create failed");
-    *ppVar1 = 0;
-  }
-  ppVar1 = (pthread_t *)((long)param_1 + 0x1a5e0);
-  iVar3 = pthread_create(ppVar1,(pthread_attr_t *)0x0,FUN_00343dbc,param_1);
-  if (iVar3 == 0) {
-    if (*ppVar1 != 0) {
-      uVar5 = FUN_003e1e78();
-      iVar3 = *(int *)((long)param_1 + 0x1a700);
-      while ((iVar3 == 0 && (dVar6 = (double)FUN_003e1e78(uVar5), dVar6 - extraout_d0_00 < 5.0))) {
-        uVar4 = usleep(10);
-        uVar5 = (ulong)uVar4;
-        iVar3 = *(int *)((long)param_1 + 0x1a700);
+  *(undefined8 *)(param_11 + 2) = *(undefined8 *)param_11;
+  lVar8 = *param_10;
+  if (param_10[1] - lVar8 != 0) {
+    local_70 = (undefined8 *)0x0;
+    local_68 = (undefined8 *)0x0;
+    local_60 = (undefined8 *)0x0;
+    if (0 < (int)((ulong)(param_10[1] - lVar8) >> 2) * -0x55555555) {
+      lVar9 = 0;
+      lVar10 = 1;
+      while( true ) {
+        uVar11 = *(uint *)(lVar8 + lVar9);
+        uVar12 = 0;
+        uVar14 = 0;
+        uVar15 = ((uint *)(lVar8 + lVar9))[2];
+        uVar16 = 0;
+        local_88 = uVar11;
+        uStack_84 = uVar15;
+        if (local_68 < local_60) {
+          *local_68 = CONCAT44(uVar15,uVar11);
+          local_68 = local_68 + 1;
+        }
+        else {
+                    /* try { // try from 00306ae0 to 00306aeb has its CatchHandler @ 00306bf4 */
+          FUN_002d936c(ZEXT416(uVar11),(ulong)uVar15,param_3,param_4,param_5,param_6,param_7,param_8
+                       ,(long *)&local_70,(undefined8 *)&local_88,pfVar7,param_12,param_13,param_14,
+                       param_15,param_16);
+          uVar6 = extraout_x1_01;
+          uVar11 = extraout_s0_01;
+          uVar12 = extraout_var_01;
+          uVar14 = extraout_var_06;
+        }
+        lVar8 = *param_10;
+        if ((int)((ulong)(param_10[1] - lVar8) >> 2) * -0x55555555 <= lVar10) break;
+        lVar9 = lVar9 + 0xc;
+        lVar10 = lVar10 + 1;
       }
     }
+                    /* try { // try from 00306b14 to 00306b1f has its CatchHandler @ 00306bd4 */
+    auVar3._4_4_ = uVar12;
+    auVar3._0_4_ = uVar11;
+    auVar3._8_8_ = uVar14;
+    FUN_00306e24((long *)&local_88,auVar3,CONCAT44(uVar16,uVar15),param_3,param_4,param_5,param_6,
+                 param_7,param_8,(long *)&local_70,uVar6,pfVar7,param_12,param_13,param_14,param_15,
+                 param_16);
+    this = (void *)CONCAT44(uStack_84,local_88);
+    if (0 < (int)((ulong)((long)local_80 - (long)this) >> 2)) {
+      lVar8 = 0;
+      uVar12 = extraout_s0_02;
+      uVar13 = extraout_var_02;
+      uVar6 = extraout_var_07;
+      do {
+        local_8c[0] = (undefined2)*(undefined4 *)((long)this + lVar8 * 4);
+        puVar1 = *(undefined2 **)(param_11 + 2);
+        if (puVar1 < *(undefined2 **)(param_11 + 4)) {
+          *puVar1 = local_8c[0];
+          *(undefined2 **)(param_11 + 2) = puVar1 + 1;
+        }
+        else {
+                    /* try { // try from 00306b58 to 00306b63 has its CatchHandler @ 00306bd8 */
+          auVar4._4_4_ = uVar13;
+          auVar4._0_4_ = uVar12;
+          auVar4._8_8_ = uVar6;
+          FUN_002ceb00(auVar4,CONCAT44(uVar16,uVar15),param_3,param_4,param_5,param_6,param_7,
+                       param_8,(long *)param_11,local_8c,pfVar7,param_12,param_13,param_14,param_15,
+                       param_16);
+          uVar12 = extraout_s0_03;
+          uVar13 = extraout_var_03;
+          uVar6 = extraout_var_08;
+        }
+        this = (void *)CONCAT44(uStack_84,local_88);
+        lVar8 = lVar8 + 1;
+      } while (lVar8 < (int)((ulong)((long)local_80 - (long)this) >> 2));
+    }
+    if (this != (void *)0x0) {
+      local_80 = this;
+      operator_delete(this);
+    }
+    if (local_70 != (undefined8 *)0x0) {
+      local_68 = local_70;
+      operator_delete(local_70);
+    }
   }
-  else {
-    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "GuardianRender::StartThread: pthread_create failed");
-    *ppVar1 = 0;
+  if ((uVar5 & 1) != 0) {
+                    /* try { // try from 00306b9c to 00306b9f has its CatchHandler @ 00306bd0 */
+    ATrace_endSection();
   }
   if (*(long *)(lVar2 + 0x28) == local_58) {
     return;
@@ -5655,529 +3462,336 @@ void FUN_003456b8(void *param_1,undefined8 param_2)
 }
 
 
-// ==== 0034592c  FUN_0034592c  size=292
+// ==== 002dc568  FUN_002dc568  size=84
 
-ulong FUN_0034592c(ulong param_1)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-{
-  pthread_mutex_t *__mutex;
-  pthread_mutex_t *__mutex_00;
-  uint uVar1;
-  ulong uVar2;
-  
-  uVar2 = param_1;
-  if (*(long *)(param_1 + 0x1a5e0) != 0) {
-    __mutex = (pthread_mutex_t *)(param_1 + 0x1a678);
-    *(undefined4 *)(param_1 + 0x1a5d8) = 0;
-    pthread_mutex_lock(__mutex);
-    pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a6a0));
-    pthread_mutex_unlock(__mutex);
-    pthread_join(*(pthread_t *)(param_1 + 0x1a670),(void **)0x0);
-    __mutex_00 = (pthread_mutex_t *)(param_1 + 0x1a5e8);
-    pthread_mutex_lock(__mutex_00);
-    pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a610));
-    pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a640));
-    pthread_mutex_unlock(__mutex_00);
-    pthread_join(*(pthread_t *)(param_1 + 0x1a5e0),(void **)0x0);
-    pthread_mutex_destroy(__mutex_00);
-    pthread_cond_destroy((pthread_cond_t *)(param_1 + 0x1a610));
-    pthread_cond_destroy((pthread_cond_t *)(param_1 + 0x1a640));
-    pthread_mutex_destroy(__mutex);
-    pthread_cond_destroy((pthread_cond_t *)(param_1 + 0x1a6a0));
-    uVar1 = pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0x1a6d0));
-    uVar2 = (ulong)uVar1;
-    *(undefined8 *)(param_1 + 0x1a5e0) = 0;
-    *(undefined4 *)(param_1 + 0x1a700) = 0;
-  }
-  return uVar2;
-}
-
-
-// ==== 00345a50  FUN_00345a50  size=304
-
-ulong FUN_00345a50(ulong param_1,long param_2,uint param_3)
+void FUN_002dc568(undefined8 *param_1)
 
 {
-  uint uVar1;
-  long lVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 *puVar3;
   
-  if (*(long *)(param_1 + 0x1a5e0) != 0) {
-    pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1a5e8));
-    pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x1a678));
-    FUN_00345b80(param_1 + 0x1920,param_2);
-    uVar1 = FUN_00506140(1,param_1 + 0x1a588);
-    uVar4 = *(undefined8 *)(param_2 + 0xc5c0);
-    uVar3 = *(undefined8 *)(param_2 + 0xc5d0);
-    lVar2 = param_1 + (ulong)(~uVar1 & 1) * 0x18;
-    *(undefined8 *)(lVar2 + 0x1a598) = *(undefined8 *)(param_2 + 0xc5c8);
-    *(undefined8 *)(lVar2 + 0x1a590) = uVar4;
-    *(undefined8 *)(lVar2 + 0x1a5a0) = uVar3;
-    FUN_00506140(1,param_1 + 0x1a58c);
-    *(undefined4 *)(param_1 + 0x1a5d9) = 1;
-    if ((param_3 & 1) != 0) {
-      pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a610));
-    }
-    pthread_cond_signal((pthread_cond_t *)(param_1 + 0x1a6a0));
-    pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1a678));
-    uVar1 = pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x1a5e8));
-    return (ulong)uVar1;
-  }
-  return param_1;
-}
-
-
-// ==== 00345b80  FUN_00345b80  size=716
-
-void FUN_00345b80(long param_1,undefined4 *param_2)
-
-{
-  char *pcVar1;
-  undefined4 uVar2;
-  char cVar3;
-  uint uVar4;
-  undefined8 uVar5;
-  ulong uVar6;
-  long lVar7;
-  undefined4 *puVar8;
-  undefined8 uVar9;
-  undefined8 uVar10;
-  undefined8 uVar11;
-  undefined8 uVar12;
-  
-  uVar4 = FUN_00506140(1,param_1);
-  uVar6 = (ulong)(~uVar4 & 1);
-  lVar7 = param_1 + uVar6 * 0xc630;
-  puVar8 = (undefined4 *)(lVar7 + 8);
-  *puVar8 = *param_2;
-  memcpy((void *)(lVar7 + 0xc),param_2 + 1,0xc41c);
-  if (puVar8 != param_2) {
-    uVar5 = *(undefined8 *)(param_2 + 0x3108);
-    lVar7 = param_1 + uVar6 * 0xc630;
-    *(undefined8 *)(lVar7 + 0xc430) = *(undefined8 *)(param_2 + 0x310a);
-    *(undefined8 *)(lVar7 + 0xc428) = uVar5;
-    uVar5 = *(undefined8 *)(param_2 + 0x310c);
-    *(undefined4 *)(lVar7 + 0xc440) = param_2[0x310e];
-    *(undefined8 *)(lVar7 + 0xc438) = uVar5;
-  }
-  lVar7 = param_1 + uVar6 * 0xc630;
-  pcVar1 = (char *)(lVar7 + 0xc460);
-  cVar3 = *pcVar1;
-  if (cVar3 == *(char *)(param_2 + 0x3116)) {
-    if ((puVar8 != param_2) && (cVar3 != '\0')) {
-      uVar5 = *(undefined8 *)(param_2 + 0x310f);
-      *(undefined8 *)(lVar7 + 0xc44c) = *(undefined8 *)(param_2 + 0x3111);
-      *(undefined8 *)(lVar7 + 0xc444) = uVar5;
-      uVar5 = *(undefined8 *)(param_2 + 0x3113);
-      lVar7 = param_1 + uVar6 * 0xc630;
-      *(undefined4 *)(lVar7 + 0xc45c) = param_2[0x3115];
-      *(undefined8 *)(lVar7 + 0xc454) = uVar5;
-    }
-  }
-  else if (cVar3 == '\0') {
-    uVar5 = *(undefined8 *)(param_2 + 0x310f);
-    *(undefined8 *)(lVar7 + 0xc44c) = *(undefined8 *)(param_2 + 0x3111);
-    *(undefined8 *)(lVar7 + 0xc444) = uVar5;
-    uVar5 = *(undefined8 *)(param_2 + 0x3113);
-    lVar7 = param_1 + uVar6 * 0xc630;
-    *(undefined4 *)(lVar7 + 0xc45c) = param_2[0x3115];
-    *(undefined8 *)(lVar7 + 0xc454) = uVar5;
-    *pcVar1 = '\x01';
-  }
-  else {
-    *pcVar1 = '\0';
-  }
-  lVar7 = param_1 + uVar6 * 0xc630;
-  pcVar1 = (char *)(lVar7 + 0xc480);
-  cVar3 = *pcVar1;
-  if (cVar3 == *(char *)(param_2 + 0x311e)) {
-    if ((puVar8 != param_2) && (cVar3 != '\0')) {
-      uVar5 = *(undefined8 *)(param_2 + 0x3117);
-      *(undefined8 *)(lVar7 + 0xc46c) = *(undefined8 *)(param_2 + 0x3119);
-      *(undefined8 *)(lVar7 + 0xc464) = uVar5;
-      uVar5 = *(undefined8 *)(param_2 + 0x311b);
-      lVar7 = param_1 + uVar6 * 0xc630;
-      *(undefined4 *)(lVar7 + 0xc47c) = param_2[0x311d];
-      *(undefined8 *)(lVar7 + 0xc474) = uVar5;
-    }
-  }
-  else if (cVar3 == '\0') {
-    uVar5 = *(undefined8 *)(param_2 + 0x3117);
-    *(undefined8 *)(lVar7 + 0xc46c) = *(undefined8 *)(param_2 + 0x3119);
-    *(undefined8 *)(lVar7 + 0xc464) = uVar5;
-    uVar5 = *(undefined8 *)(param_2 + 0x311b);
-    lVar7 = param_1 + uVar6 * 0xc630;
-    *(undefined4 *)(lVar7 + 0xc47c) = param_2[0x311d];
-    *(undefined8 *)(lVar7 + 0xc474) = uVar5;
-    *pcVar1 = '\x01';
-  }
-  else {
-    *pcVar1 = '\0';
-  }
-  uVar5 = *(undefined8 *)(param_2 + 0x311f);
-  lVar7 = param_1 + uVar6 * 0xc630;
-  *(undefined8 *)(lVar7 + 0xc48c) = *(undefined8 *)(param_2 + 0x3121);
-  *(undefined8 *)(lVar7 + 0xc484) = uVar5;
-  *(undefined4 *)(lVar7 + 0xc494) = param_2[0x3123];
-  if (puVar8 != param_2) {
-    lVar7 = param_1 + uVar6 * 0xc630;
-    *(undefined4 *)(lVar7 + 0xc4b8) = param_2[0x312c];
-    FUN_0034d494(lVar7 + 0xc498,*(undefined8 *)(param_2 + 0x3128),0);
-    uVar5 = *(undefined8 *)(param_2 + 0x312e);
-    uVar10 = *(undefined8 *)(param_2 + 0x3138);
-    uVar9 = *(undefined8 *)(param_2 + 0x3136);
-    uVar2 = param_2[0x313a];
-    uVar12 = *(undefined8 *)(param_2 + 0x3134);
-    uVar11 = *(undefined8 *)(param_2 + 0x3132);
-    *(undefined8 *)(lVar7 + 0xc4c8) = *(undefined8 *)(param_2 + 0x3130);
-    *(undefined8 *)(lVar7 + 0xc4c0) = uVar5;
-    *(undefined4 *)(lVar7 + 0xc4f0) = uVar2;
-    *(undefined8 *)(lVar7 + 0xc4e8) = uVar10;
-    *(undefined8 *)(lVar7 + 0xc4e0) = uVar9;
-    *(undefined8 *)(lVar7 + 0xc4d8) = uVar12;
-    *(undefined8 *)(lVar7 + 0xc4d0) = uVar11;
-    FUN_002fb4e8(lVar7 + 0xc4f8,*(undefined8 *)(param_2 + 0x313c),*(undefined8 *)(param_2 + 0x313e))
-    ;
-  }
-  lVar7 = param_1 + uVar6 * 0xc630;
-  *(undefined8 *)(lVar7 + 0xc510) = *(undefined8 *)(param_2 + 0x3142);
-  memcpy((void *)(lVar7 + 0xc518),param_2 + 0x3144,0x120);
-  FUN_00506140(1,param_1 + 4);
+  uVar2 = _UNK_0020f698;
+  uVar1 = _DAT_0020f690;
+  puVar3 = param_1 + 6;
+  *(undefined4 *)(param_1 + 2) = 0xffffffff;
+  *(undefined1 *)((long)param_1 + 0x14) = 0xb;
+  param_1[3] = 0xffffffffffffffff;
+  *(undefined1 *)(param_1 + 4) = 0xb;
+  *(undefined8 *)((long)param_1 + 0x24) = 0xffffffffffffffff;
+  *(undefined1 *)((long)param_1 + 0x2c) = 0xb;
+  param_1[1] = uVar2;
+  *param_1 = uVar1;
+  do {
+    *puVar3 = 0xffffffffffffffff;
+    *(undefined1 *)(puVar3 + 1) = 0xb;
+    puVar3 = (undefined8 *)((long)puVar3 + 0xc);
+  } while (puVar3 != param_1 + 0x1e);
+  param_1[0x1e] = 0;
   return;
 }
 
 
-// ==== 00345e4c  FUN_00345e4c  size=1116
+// ==== 002da778  src_GL_Utils__002da778  size=332
 
-void FUN_00345e4c(long param_1,undefined8 *param_2)
-
-{
-  code *pcVar1;
-  long lVar2;
-  long *plVar3;
-  __shared_weak_count *this;
-  code *pcVar4;
-  int iVar5;
-  __uid_t _Var6;
-  undefined8 uVar7;
-  ulong uVar8;
-  long lVar9;
-  int local_20d4;
-  long *local_20d0;
-  __shared_weak_count *local_20c8;
-  int local_20c0;
-  undefined1 auStack_20bc [4];
-  undefined1 auStack_20b8 [4];
-  int local_20b4;
-  ulong local_20b0;
-  code *pcStack_20a8;
-  undefined8 local_20a0;
-  long local_2090 [1024];
-  undefined8 local_90;
-  undefined8 uStack_88;
-  undefined8 uStack_80;
-  undefined8 uStack_78;
-  undefined8 local_70;
-  undefined8 uStack_68;
-  undefined8 uStack_60;
-  undefined8 uStack_58;
-  long local_48;
-  
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::InitGlContext");
-  uVar7 = eglGetDisplay(0);
-  *param_2 = uVar7;
-  iVar5 = eglInitialize(uVar7,auStack_20b8,auStack_20bc);
-  if (iVar5 == 0) {
-    FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "GuardianRender::InitGlContext: eglInitialize FAILED");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  local_20c0 = 0;
-  uStack_88 = 0x400003023;
-  local_90 = 0x400003024;
-  uStack_78 = 0x400003021;
-  uStack_80 = 0x400003022;
-  uStack_68 = 0x3026;
-  local_70 = 0x3025;
-  uStack_58 = 0x303800003038;
-  uStack_60 = 0x3031;
-  iVar5 = eglChooseConfig(*param_2,&local_90,local_2090,0x400,&local_20c0);
-  if (iVar5 == 0) {
-    FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "GuardianRender::InitGlContext: eglChooseConfig FAILED");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  if (local_20c0 < 1) {
-    FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                 "GuardianRender::InitGlContext: numConfigs <= 0");
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  lVar9 = 0;
-  do {
-    local_20b0 = local_20b0 & 0xffffffff00000000;
-    eglGetConfigAttrib(*param_2,local_2090[lVar9],0x3033,&local_20b0);
-    if (((byte)local_20b0 >> 2 & 1) != 0) {
-      lVar9 = local_2090[lVar9];
-      if (lVar9 != 0) {
-        FUN_0034b3e4(&local_20b0);
-        pcVar4 = pcStack_20a8;
-        uVar8 = local_20b0;
-        local_20b0 = 0;
-        pcStack_20a8 = (code *)0x0;
-        if (pcVar4 == (code *)0x0 && uVar8 == 0) {
-          local_20d0 = (long *)0x0;
-          local_20c8 = (__shared_weak_count *)0x0;
-        }
-        else {
-          pcVar1 = FUN_0034b728;
-          if (pcVar4 != (code *)0x0) {
-            pcVar1 = pcVar4;
-          }
-          FUN_0034b6b4(&local_20d0,uVar8,pcVar1,0);
-          pcVar4 = pcStack_20a8;
-          uVar8 = local_20b0;
-          local_20b0 = 0;
-          pcStack_20a8 = (code *)0x0;
-          if (pcVar4 != (code *)0x0) {
-            (*pcVar4)(uVar8);
-          }
-        }
-        plVar3 = local_20d0;
-        if (local_20d0 == (long *)0x0) {
-          FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "GuardianRender::InitGlContext: Failed to set privileged UID: Invalid DeviceManager"
-                      );
-        }
-        else {
-          _Var6 = getuid();
-          uVar8 = (**(code **)(*plVar3 + 0xb0))(plVar3,_Var6);
-          if ((uVar8 & 1) == 0) {
-            FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                         "GuardianRender::InitGlContext: Failed to set privileged UID: Permission denied"
-                        );
-          }
-        }
-        pcStack_20a8 = (code *)0x310100003100;
-        local_20b0 = 0x300003098;
-        local_20a0 = 0x303800003038;
-        lVar9 = eglCreateContext(*param_2,lVar9,*(undefined8 *)(param_1 + 0x1a7b0),&local_20b0);
-        param_2[1] = lVar9;
-        if (lVar9 == 0) {
-          FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "GuardianRender::InitGlContext: gl.eglContext == EGL_NO_CONTEXT");
-                    /* WARNING: Subroutine does not return */
-          abort();
-        }
-        local_20b4 = -1;
-        iVar5 = eglQueryContext(*param_2,lVar9,0x3100,&local_20b4);
-        if ((iVar5 == 0) || (local_20b4 == -1)) {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "IsContextPriorityExtensionPresent: false");
-        }
-        else {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "IsContextPriorityExtensionPresent: true");
-        }
-        eglQueryContext(*param_2,param_2[1],0x3100,&local_20b4);
-        if (local_20b4 == 0x3101) {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "context_ is EGL_CONTEXT_PRIORITY_HIGH_IMG");
-        }
-        else if (local_20b4 == 0x3102) {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "context_ is EGL_CONTEXT_PRIORITY_MEDIUM_IMG");
-        }
-        else if (local_20b4 == 0x3103) {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "context_ is EGL_CONTEXT_PRIORITY_LOW_IMG");
-        }
-        else {
-          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "context_ has unknown priority level");
-        }
-        iVar5 = eglMakeCurrent(*param_2,0,0,param_2[1]);
-        if (iVar5 == 0) {
-          FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                       "GuardianRender::InitGlContext: eglMakeCurrent FAILED");
-                    /* WARNING: Subroutine does not return */
-          abort();
-        }
-        glBindVertexArray(0);
-        glBindBuffer(0x8892,0);
-        glBindBuffer(0x8893,0);
-        glGetIntegerv(0x8869,&local_20d4);
-        if (0 < local_20d4) {
-          iVar5 = 0;
-          do {
-            glDisableVertexAttribArray(iVar5);
-            iVar5 = iVar5 + 1;
-          } while (iVar5 < local_20d4);
-        }
-        FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                     "GuardianRender::InitGlContext: GL initialized");
-        this = local_20c8;
-        if ((local_20c8 != (__shared_weak_count *)0x0) &&
-           (lVar9 = FUN_005061a0(0xffffffffffffffff,local_20c8 + 8), lVar9 == 0)) {
-          (**(code **)(*(long *)this + 0x10))(this);
-          std::__ndk1::__shared_weak_count::__release_weak(this);
-        }
-        if (*(long *)(lVar2 + 0x28) == local_48) {
-          return;
-        }
-                    /* WARNING: Subroutine does not return */
-        __stack_chk_fail();
-      }
-      break;
-    }
-    lVar9 = lVar9 + 1;
-  } while (lVar9 < local_20c0);
-  FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::InitGlContext: !eglConfig");
-                    /* WARNING: Subroutine does not return */
-  abort();
-}
-
-
-// ==== 00346314  FUN_00346314  size=192
-
-void FUN_00346314(undefined8 param_1,long *param_2)
+bool src_GL_Utils__002da778(undefined *param_1)
 
 {
   int iVar1;
+  int iVar2;
+  char *pcVar3;
+  char *pcVar4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
   
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::ShutdownGlContext");
-  if (*param_2 != 0) {
-    iVar1 = eglMakeCurrent(*param_2,0,0,0);
-    if (iVar1 == 0) {
-      FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "GuardianRender::ShutdownGlContext: eglMakeCurrent FAILED (shutdown)");
+  iVar1 = glGetError();
+  if (iVar1 != 0) {
+    pcVar3 = "<untitled>";
+    if (param_1 != (undefined *)0x0) {
+      pcVar3 = param_1;
+    }
+    iVar2 = iVar1;
+    do {
+      pcVar4 = "GL_INVALID_ENUM";
+      switch(iVar2) {
+      case 0x500:
+        break;
+      case 0x501:
+        pcVar4 = "GL_INVALID_VALUE";
+        break;
+      case 0x502:
+        pcVar4 = "GL_INVALID_OPERATION";
+        break;
+      default:
+        pcVar4 = "Unknown gl error code";
+        goto LAB_002da854;
+      case 0x505:
+        pcVar4 = "GL_OUT_OF_MEMORY";
+        FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GL_Utils.cpp",
+                     "%s GL Error: %s",pcVar3,"GL_OUT_OF_MEMORY",in_x5,in_x6,in_x7);
+        FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GL_Utils.cpp",
+                     "GL_OUT_OF_MEMORY",pcVar3,pcVar4,in_x5,in_x6,in_x7);
+                    /* WARNING: Subroutine does not return */
+        abort();
+      case 0x506:
+        pcVar4 = "GL_INVALID_FRAMEBUFFER_OPERATION";
+      }
+LAB_002da854:
+      FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GL_Utils.cpp",
+                   "%s GL Error: %s",pcVar3,pcVar4,in_x5,in_x6,in_x7);
+      iVar2 = glGetError();
+    } while (iVar2 != 0);
+  }
+  return iVar1 != 0;
+}
+
+
+// ==== 002dc054  FUN_002dc054  size=40
+
+void FUN_002dc054(undefined8 *param_1,undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,undefined8 param_9,char *param_10,char *param_11,
+                 undefined8 *param_12,uint param_13,ulong param_14,uint param_15)
+
+{
+  src_GlProgram__002dc07c
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,(char *)0x0,
+             param_10,(char *)0x0,param_11,param_12,(ulong)param_13,param_14 & 0xffffffff,
+             (ulong)(param_15 & 1));
+  return;
+}
+
+
+// ==== 002dc07c  src_GlProgram__002dc07c  size=1260
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void src_GlProgram__002dc07c
+               (undefined8 *param_1,undefined1 param_2 [16],undefined1 param_3 [16],
+               undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+               undefined8 param_8,undefined8 param_9,char *param_10,char *param_11,char *param_12,
+               char *param_13,undefined8 *param_14,ulong param_15,ulong param_16,ulong param_17)
+
+{
+  char cVar1;
+  long lVar2;
+  long lVar3;
+  short sVar4;
+  int iVar5;
+  undefined4 uVar6;
+  int iVar7;
+  ulong uVar8;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  undefined8 extraout_x1_03;
+  undefined8 extraout_x1_04;
+  int *piVar9;
+  ulong uVar10;
+  undefined1 *puVar11;
+  undefined8 *puVar12;
+  ulong uVar13;
+  ulong uVar14;
+  long lVar15;
+  uint uVar16;
+  ulong uVar17;
+  int *piVar18;
+  undefined8 uVar19;
+  undefined8 extraout_d0;
+  undefined1 auVar20 [16];
+  int local_574;
+  undefined1 auStack_570 [1024];
+  undefined8 local_170;
+  undefined1 auStack_168 [8];
+  undefined4 local_160;
+  undefined1 local_15c;
+  undefined8 local_158;
+  undefined1 local_150;
+  undefined8 local_14c;
+  undefined1 local_144;
+  int local_140 [48];
+  undefined8 local_80;
+  long local_78;
+  
+  iVar7 = (int)param_15;
+  lVar2 = tpidr_el0;
+  local_78 = *(long *)(lVar2 + 0x28);
+  uVar17 = param_15 & 0xffffffff;
+  auStack_168 = (undefined1  [8])_UNK_0020f698;
+  local_170 = _DAT_0020f690;
+  uVar19 = 0xffffffffffffffff;
+  local_160 = 0xffffffff;
+  lVar15 = 0x30;
+  local_15c = 0xb;
+  local_158 = 0xffffffffffffffff;
+  local_150 = 0xb;
+  local_14c = 0xffffffffffffffff;
+  local_144 = 0xb;
+  do {
+    *(undefined8 *)((long)&local_170 + lVar15) = 0xffffffffffffffff;
+    auStack_168[lVar15] = 0xb;
+    lVar3 = lVar15 + 4;
+    lVar15 = lVar15 + 0xc;
+  } while ((undefined8 *)(auStack_168 + lVar3) != &local_80);
+  local_80 = 0;
+  puVar12 = param_14;
+  uVar13 = param_16;
+  uVar14 = param_17;
+  if ((int)param_16 < 300) {
+    puVar12 = (undefined8 *)0x12c;
+    uVar19 = FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                          "GlProgram: Program GLSL version requested %d, but does not meet required minimum %d"
+                          ,param_16 & 0xffffffff,300,param_15,param_16,param_17);
+  }
+  uVar10 = param_16 & 0xffffffff;
+  uVar8 = src_GlProgram__002dc5bc
+                    (uVar19,param_3,param_4,param_5,param_6,param_7,param_8,param_9,0x8b31,param_10,
+                     param_11,uVar10,puVar12,param_15,uVar13,uVar14);
+  iVar5 = (int)uVar8;
+  local_170._4_4_ = iVar5;
+  if (iVar5 == 0) {
+    FUN_002dc970((int *)&local_170);
+    if ((param_17 & 1) != 0) {
+      FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                   "Failed to compile vertex shader",uVar10,puVar12,param_15,uVar13,uVar14);
                     /* WARNING: Subroutine does not return */
       abort();
     }
-    if (param_2[1] != 0) {
-      iVar1 = eglDestroyContext(*param_2);
-      if (iVar1 == 0) {
-        FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                     "GuardianRender::ShutdownGlContext: eglDestroyContext FAILED (shutdown)");
+  }
+  else {
+    uVar10 = param_16 & 0xffffffff;
+    uVar8 = src_GlProgram__002dc5bc
+                      (extraout_d0,param_3,param_4,param_5,param_6,param_7,param_8,param_9,0x8b30,
+                       param_12,param_13,uVar10,puVar12,param_15,uVar13,uVar14);
+    auStack_168._0_4_ = (int)uVar8;
+    if ((int)uVar8 == 0) {
+      FUN_002dc970((int *)&local_170);
+      if ((param_17 & 1) != 0) {
+        FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                     "Failed to compile fragment shader",uVar10,puVar12,param_15,uVar13,uVar14);
                     /* WARNING: Subroutine does not return */
         abort();
       }
-      param_2[1] = 0;
     }
-    eglTerminate(*param_2);
-    *param_2 = 0;
+    else {
+      uVar19 = glCreateProgram();
+      local_170._0_4_ = (uint)uVar19;
+      glAttachShader(uVar19,local_170._4_4_);
+      glAttachShader((uint)local_170,(ulong)auStack_168 & 0xffffffff);
+      glBindAttribLocation((uint)local_170,0,"Position");
+      glBindAttribLocation((uint)local_170,1,"Normal");
+      glBindAttribLocation((uint)local_170,2,"Tangent");
+      glBindAttribLocation((uint)local_170,3,"Binormal");
+      glBindAttribLocation((uint)local_170,4,"VertexColor");
+      glBindAttribLocation((uint)local_170,5,"TexCoord");
+      glBindAttribLocation((uint)local_170,6,"TexCoord1");
+      glBindAttribLocation((uint)local_170,7,"JointIndices");
+      glBindAttribLocation((uint)local_170,8,"JointWeights");
+      glBindAttribLocation((uint)local_170,9,"FontParms");
+      glBindAttribLocation((uint)local_170,10,"VoxelPosition");
+      glBindAttribLocation((uint)local_170,0xb,"FadeValue");
+      glLinkProgram((uint)local_170);
+      piVar9 = &local_574;
+      glGetProgramiv((uint)local_170,0x8b82);
+      if (local_574 != 0) {
+        local_80 = 0;
+        local_15c = 0;
+        local_160 = glGetUniformLocation((uint)local_170,"ViewID");
+        auStack_168._4_4_ = local_160;
+        local_144 = 10;
+        iVar5 = glGetUniformBlockIndex((uint)local_170,"SceneMatrices");
+        local_14c = CONCAT44(local_14c._4_4_,iVar5);
+        if (-1 < iVar5) {
+          uVar16 = local_80._4_4_;
+          piVar9 = (int *)(ulong)local_80._4_4_;
+          local_80 = CONCAT44(local_80._4_4_ + 1,(int)local_80);
+          local_14c = CONCAT44(uVar16,iVar5);
+          glUniformBlockBinding((uint)local_170,iVar5);
+        }
+        local_150 = 8;
+        uVar6 = glGetUniformLocation((uint)local_170,"ModelMatrix");
+        local_158 = CONCAT44(uVar6,uVar6);
+        glUseProgram((uint)local_170);
+        uVar19 = extraout_x1;
+        if (0 < iVar7) {
+          uVar8 = 0;
+          piVar18 = local_140;
+          do {
+            cVar1 = *(char *)(param_14 + 1);
+            *(char *)(piVar18 + 2) = cVar1;
+            if (cVar1 == '\n') {
+              iVar7 = glGetUniformBlockIndex((uint)local_170,*param_14);
+              *piVar18 = iVar7;
+              uVar16 = local_80._4_4_;
+              piVar9 = (int *)(ulong)local_80._4_4_;
+              local_80 = CONCAT44(local_80._4_4_ + 1,(int)local_80);
+              piVar18[1] = uVar16;
+              glUniformBlockBinding((uint)local_170,iVar7);
+              uVar19 = extraout_x1_01;
+            }
+            else if (cVar1 == '\t') {
+              sVar4 = glGetUniformLocation((uint)local_170,*param_14);
+              *piVar18 = (int)sVar4;
+              iVar7 = (int)local_80;
+              local_80 = CONCAT44(local_80._4_4_,(int)local_80 + 1);
+              piVar18[1] = iVar7;
+              glUniform1i(*piVar18);
+              uVar19 = extraout_x1_00;
+            }
+            else {
+              sVar4 = glGetUniformLocation((uint)local_170,*param_14);
+              *piVar18 = (int)sVar4;
+              piVar18[1] = (int)sVar4;
+              uVar19 = extraout_x1_02;
+            }
+            if ((*piVar18 < 0) || (piVar18[1] < 0)) {
+              puVar12 = (undefined8 *)(uVar8 & 0xffffffff);
+              piVar9 = (int *)"GlProgram[ %d ]: Uniforms[%d] NOT BOUND / USED";
+              FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                           "GlProgram[ %d ]: Uniforms[%d] NOT BOUND / USED",(ulong)(uint)local_170,
+                           puVar12,param_15,uVar13,uVar14);
+              uVar19 = extraout_x1_03;
+            }
+            uVar8 = uVar8 + 1;
+            param_14 = param_14 + 2;
+            piVar18 = piVar18 + 3;
+          } while (uVar17 != uVar8);
+        }
+        uVar16 = 0;
+        do {
+          FUN_002dc9c0(auStack_570,uVar19,piVar9,(ulong)uVar16,puVar12,param_15,uVar13,uVar14);
+          auVar20 = glGetUniformLocation((uint)local_170,auStack_570);
+          uVar19 = auVar20._8_8_;
+          if (auVar20._0_4_ != -1) {
+            glUniform1i(auVar20._0_8_,uVar16);
+            uVar19 = extraout_x1_04;
+          }
+          uVar16 = uVar16 + 1;
+        } while (uVar16 != 0x10);
+        glUseProgram(0);
+        memcpy(param_1,&local_170,0xf8);
+        goto LAB_002dc518;
+      }
+      glGetProgramInfoLog((uint)local_170,0x400,0,auStack_570);
+      FUN_002dc970((int *)&local_170);
+      puVar11 = auStack_570;
+      FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                   "Linking program failed: %s\n",puVar11,puVar12,param_15,uVar13,uVar14);
+      if ((param_17 & 1) != 0) {
+        FUN_002d140c(6,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                     "Failed to link program",puVar11,puVar12,param_15,uVar13,uVar14);
+                    /* WARNING: Subroutine does not return */
+        abort();
+      }
+    }
   }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "GuardianRender::ShutdownGlContext: GL shutdown");
-  return;
-}
-
-
-// ==== 003463d4  FUN_003463d4  size=120
-
-void FUN_003463d4(long param_1)
-
-{
-  long lVar1;
-  long lVar2;
-  
-  if (0 < *(int *)(param_1 + 0x1a7a8)) {
-    lVar2 = 0;
-    lVar1 = param_1 + 0x1a708;
-    do {
-      FUN_00309824(lVar1,*(undefined8 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x1a910),
-                   *(undefined4 *)(param_1 + 0x1a910),*(undefined1 *)(param_1 + 0x1a83e));
-      lVar2 = lVar2 + 1;
-      lVar1 = lVar1 + 0x50;
-    } while (lVar2 < *(int *)(param_1 + 0x1a7a8));
-  }
-  return;
-}
-
-
-// ==== 0034644c  FUN_0034644c  size=160
-
-void FUN_0034644c(long param_1)
-
-{
-  char *pcVar1;
-  long lVar2;
-  long lVar3;
-  
-  pcVar1 = "Low";
-  if (0x100 < *(int *)(param_1 + 0x1a910)) {
-    pcVar1 = "Normal";
-  }
-  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-               "Rebuilding framebuffers! %s",pcVar1);
-  if (0 < *(int *)(param_1 + 0x1a7a8)) {
-    lVar3 = 0;
-    lVar2 = param_1 + 0x1a708;
-    do {
-      FUN_00309e6c(lVar2);
-      lVar3 = lVar3 + 1;
-      lVar2 = lVar2 + 0x50;
-    } while (lVar3 < *(int *)(param_1 + 0x1a7a8));
-  }
-  FUN_003463d4(param_1);
-  return;
-}
-
-
-// ==== 003464ec  FUN_003464ec  size=372
-
-void FUN_003464ec(long param_1)
-
-{
-  long lVar1;
-  bool bVar2;
-  undefined4 uVar3;
-  undefined8 local_80;
-  undefined4 local_78;
-  undefined1 auStack_70 [56];
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  bVar2 = *(long *)(param_1 + 0x1a7b8) != 0;
-  uVar3 = 1;
-  if (!bVar2) {
-    uVar3 = 2;
-  }
-  *(bool *)(param_1 + 0x1a7ac) = bVar2;
-  *(undefined4 *)(param_1 + 0x1a7a8) = uVar3;
-  FUN_0030a2c4();
-  FUN_002dca64(*(undefined1 *)(param_1 + 0x1a7ac));
-  FUN_003463d4(param_1);
-  glGenBuffers(1,param_1 + 0x1a91c);
-  glBindBuffer(0x8a11,*(undefined4 *)(param_1 + 0x1a91c));
-  glBufferData(0x8a11,0x100,0,0x88e4);
-  glBindBuffer(0x8a11,0);
-  glLineWidth(0x40800000);
-  local_80 = 0x3f0000003f000000;
-  local_78 = 0x3f000000;
-  FUN_002db3c8(auStack_70,0x3f800000,&local_80,0xffffffff);
-  FUN_002da8c4(param_1 + 0x1a840,auStack_70);
-  FUN_002da95c(auStack_70);
-  uVar3 = FUN_003c294c(0x20,0x20);
-  *(undefined4 *)(param_1 + 0x1a920) = uVar3;
-  FUN_00305538(param_1 + 0x20);
-  FUN_00305900(param_1 + 0x20);
-  FUN_003cc4b0(param_1 + 0xda8);
-  FUN_003cc4b0(param_1 + 0x11f0);
-  (**(code **)(**(long **)(param_1 + 0x1900) + 0x18))();
-  FUN_0033f99c(*(undefined8 *)(param_1 + 0x1638),120000,40000);
-  FUN_002cd988(param_1 + 0x1780);
-  *(undefined8 *)(param_1 + 0x1a878) = 0;
-  if (*(long *)(lVar1 + 0x28) == local_38) {
+  FUN_002dc568(param_1);
+LAB_002dc518:
+  if (*(long *)(lVar2 + 0x28) == local_78) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -6185,283 +3799,1369 @@ void FUN_003464ec(long param_1)
 }
 
 
-// ==== 0034667c  FUN_0034667c  size=260
+// ==== 002dc5bc  src_GlProgram__002dc5bc  size=864
 
-void FUN_0034667c(long param_1)
+ulong src_GlProgram__002dc5bc
+                (undefined8 param_1,undefined1 param_2 [16],undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                int param_9,char *param_10,char *param_11,ulong param_12,undefined8 param_13,
+                undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  ulong uVar1;
-  int *piVar2;
-  undefined8 uVar3;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar1;
+  uint uVar2;
+  char cVar3;
+  long lVar4;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  int iVar8;
+  char *pcVar9;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar10;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> bVar11;
+  ulong uVar12;
+  ulong uVar13;
+  char *pcVar14;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar15;
+  uint uVar16;
+  long lVar17;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 extraout_var;
+  undefined1 auVar19 [16];
+  undefined8 extraout_d0_01;
+  undefined8 uVar18;
+  undefined8 extraout_d0_02;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined1 auVar20 [16];
+  undefined8 extraout_d0_03;
+  undefined8 extraout_var_02;
+  undefined1 auVar21 [16];
+  undefined8 uVar22;
+  undefined8 uVar23;
+  int local_48c;
+  ulong local_488 [2];
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *local_478;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_470 [16];
+  char *local_460;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *local_70;
+  long local_68;
   
-  FUN_00309e6c(param_1 + 0x1a708);
-  FUN_00309e6c(param_1 + 0x1a758);
-  FUN_0030584c(param_1 + 0x20);
-  FUN_002cda10(param_1 + 0xda8);
-  FUN_002cda10(param_1 + 0x11f0);
-  (**(code **)(**(long **)(param_1 + 0x1900) + 0x20))();
-  FUN_002cda10(param_1 + 0x1780);
-  uVar1 = (**(code **)(**(long **)(param_1 + 0x18e8) + 0x58))(*(long **)(param_1 + 0x18e8),0);
-  if ((uVar1 & 1) != 0) {
-    FUN_002d7d64(param_1 + 0x1640);
+  uVar23 = param_2._8_8_;
+  uVar22 = param_2._0_8_;
+  lVar4 = tpidr_el0;
+  local_68 = *(long *)(lVar4 + 0x28);
+  uVar13 = param_12 & 0xffffffff;
+  if (param_11 == (char *)0x0) {
+    pcVar14 = (char *)0x0;
+    pcVar9 = (char *)0x0;
   }
-  piVar2 = (int *)(param_1 + 0x1a920);
-  if (*piVar2 != 0) {
-    glDeleteTextures(1,piVar2);
-    *piVar2 = 0;
+  else {
+    pcVar9 = (char *)0x9;
+    iVar8 = strncmp(param_11,"#version ",9);
+    pcVar14 = param_11;
+    param_1 = extraout_d0;
+    if (iVar8 != 0) goto LAB_002dc664;
+    for (; (cVar3 = *pcVar14, cVar3 != '\0' && (cVar3 != '\n')); pcVar14 = pcVar14 + 1) {
+    }
+    if (cVar3 == '\n') {
+      pcVar14 = pcVar14 + 1;
+    }
   }
-  glDeleteBuffers(1,param_1 + 0x1a91c);
-  uVar3 = NEON_fmov(0xbf800000,4);
-  *(undefined8 *)(param_1 + 0x1a830) = uVar3;
-  if (*(long **)(param_1 + 0x1918) != (long *)0x0) {
-                    /* WARNING: Could not recover jumptable at 0x0034676c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    (**(code **)(**(long **)(param_1 + 0x1918) + 0x10))();
-    return;
+  if (pcVar14 != param_11) {
+    pcVar9 = "GlProgram: #version in source is not supported. Specify at program build time.";
+    param_1 = FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                           "GlProgram: #version in source is not supported. Specify at program build time."
+                           ,param_12,param_13,param_14,param_15,param_16);
+    param_11 = pcVar14;
   }
-  return;
-}
-
-
-// ==== 00346780  FUN_00346780  size=44
-
-void FUN_00346780(undefined8 param_1,uint param_2)
-
-{
-  if (param_2 < 3) {
-    FUN_002ca5f0(param_1,*(undefined8 *)(&DAT_0050e188 + (long)(int)param_2 * 8));
-    return;
+LAB_002dc664:
+  local_488[0] = 0;
+  local_488[1] = 0;
+  local_478 = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)0x0;
+                    /* try { // try from 002dc66c to 002dc683 has its CatchHandler @ 002dc940 */
+  auVar21._8_8_ = uVar23;
+  auVar21._0_8_ = uVar22;
+  FUN_002dca74(local_470,param_1,auVar21,param_3,param_4,param_5,param_6,param_7,param_8,
+               "#version %d es\n",uVar13,pcVar9,param_12,param_13,param_14,param_15,param_16);
+  pcVar14 = (char *)((ulong)local_470 | 1);
+  if (((byte)local_470[0] & 1) != 0) {
+    pcVar14 = local_460;
   }
-  FUN_002ca5f0(param_1,"UnknownMrRenderType");
-  return;
-}
-
-
-// ==== 003467ac  FUN_003467ac  size=116
-
-undefined4 FUN_003467ac(long param_1,int param_2,int param_3)
-
-{
-  undefined4 uVar1;
-  MrFreespaceFeature_T *pMVar2;
-  
-  uVar1 = 0;
-  if (param_3 != 0) {
-    if (param_3 == 2) {
-      pMVar2 = *(MrFreespaceFeature_T **)(param_1 + 0x1a818);
-      if (pMVar2 != (MrFreespaceFeature_T *)0x0) {
-        if (param_2 != 0) {
-          uVar1 = MrIntrusionDetectionPause(pMVar2);
-          return uVar1;
+                    /* try { // try from 002dc698 to 002dc69f has its CatchHandler @ 002dc928 */
+  auVar5._8_8_ = extraout_var;
+  auVar5._0_8_ = extraout_d0_00;
+  auVar19 = std::__ndk1::
+            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::assign
+                      (auVar5,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)local_488,pcVar14);
+  if (((byte)local_470[0] & 1) != 0) {
+    operator_delete(local_460);
+    auVar19._8_8_ = extraout_var_00;
+    auVar19._0_8_ = extraout_d0_01;
+  }
+  uVar18 = auVar19._0_8_;
+  if (param_10 != (char *)0x0) {
+                    /* try { // try from 002dc6b4 to 002dc6bf has its CatchHandler @ 002dc954 */
+    uVar18 = std::__ndk1::
+             basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                       (auVar19,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+                        (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                         *)local_488,param_10);
+  }
+                    /* try { // try from 002dc6cc to 002dc6df has its CatchHandler @ 002dc924 */
+  auVar7._8_8_ = uVar23;
+  auVar7._0_8_ = uVar22;
+  FUN_002dca74(local_470,uVar18,auVar7,param_3,param_4,param_5,param_6,param_7,param_8,
+               "#define DISABLE_MULTIVIEW %d\n",(ulong)(DAT_00528db8 ^ 1),pcVar9,param_12,param_13,
+               param_14,param_15,param_16);
+  pcVar9 = (char *)((ulong)local_470 | 1);
+  if (((byte)local_470[0] & 1) != 0) {
+    pcVar9 = local_460;
+  }
+                    /* try { // try from 002dc6f4 to 002dc6fb has its CatchHandler @ 002dc920 */
+  auVar6._8_8_ = extraout_var_01;
+  auVar6._0_8_ = extraout_d0_02;
+  auVar20 = std::__ndk1::
+            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                      (auVar6,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)local_488,pcVar9);
+  if (((byte)local_470[0] & 1) != 0) {
+    operator_delete(local_460);
+    auVar20._8_8_ = extraout_var_02;
+    auVar20._0_8_ = extraout_d0_03;
+  }
+  if (param_9 == 0x8b31) {
+                    /* try { // try from 002dc718 to 002dc74b has its CatchHandler @ 002dc954 */
+    auVar21 = std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                        (auVar20,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+                         (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                          *)local_488,
+                         "\n#ifndef DISABLE_MULTIVIEW\n #define DISABLE_MULTIVIEW 0\n#endif\n#define NUM_VIEWS 2\n#define attribute in\n#define varying out\n#if defined( GL_OVR_multiview2 ) && ! DISABLE_MULTIVIEW\n  #extension GL_OVR_multiview2 : require\n  layout(num_views=NUM_VIEWS) in;\n  #define VIEW_ID gl_ViewID_OVR\n#else\n  uniform lowp int ViewID;\n  #define VIEW_ID ViewID\n#endif\n\nuniform highp mat4 ModelMatrix;\n\n// Use a ubo in v300 path to workaround corruption issue on Adreno 420+v300\n// when uniform array of matrices used.\nuniform SceneMatrices\n{\n\thighp mat4 ViewMatrix[NUM_VIEWS];\n\thighp mat4 ProjectionMatrix[NUM_VIEWS];\n} sm;\n// Use a function macro for TransformVertex to workaround an issue on exynos8890+Android-M driver:\n// gl_ViewID_OVR outside of the vertex main block causes VIEW_ID to be 0 for every view.\n// NOTE: Driver fix has landed with Android-N.\n//highp vec4 TransformVertex( highp vec4 oPos )\n//{\n//\thighp vec4 hPos = sm.ProjectionMatrix[VIEW_ID] * ( sm.ViewMatrix[VIEW_ID] * ( ModelMatrix * oPos ) );\n//\treturn hPos;\n//}\n#define TransformVertex(localPos) (sm.ProjectionMatrix[VIEW_ID] * ( sm.ViewMatrix[VIEW_ID] * ( ModelMatrix * localPos )))\n"
+                        );
+  }
+  else {
+    auVar21 = std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                        (auVar20,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+                         (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                          *)local_488,
+                         "\n#if __VERSION__ < 300\n\t#define in varying\n#else\n\t#define varying in\n\t#define gl_FragColor fragColor\n\tout mediump vec4 fragColor;\n\t#define texture2D texture\n\t#define textureCube texture\n#endif\n"
+                        );
+  }
+  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+  append(auVar21,uVar22,param_3,param_4,param_5,param_6,param_7,param_8,
+         (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)local_488
+         ,param_11);
+  pbVar15 = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
+            ((ulong)local_488 | 1);
+  if ((local_488[0] & 1) != 0) {
+    pbVar15 = local_478;
+  }
+                    /* try { // try from 002dc760 to 002dc767 has its CatchHandler @ 002dc91c */
+  uVar13 = glCreateShader(param_9);
+  uVar12 = uVar13 & 0xffffffff;
+                    /* try { // try from 002dc774 to 002dc78b has its CatchHandler @ 002dc950 */
+  local_70 = pbVar15;
+  glShaderSource(uVar13,1,&local_70,0);
+  glCompileShader(uVar12);
+                    /* try { // try from 002dc78c to 002dc7d7 has its CatchHandler @ 002dc948 */
+  glGetShaderiv(uVar12,0x8b81,&local_48c);
+  if (local_48c == 0) {
+    pcVar9 = "vertex";
+    if (param_9 != 0x8b31) {
+      pcVar9 = "fragment";
+    }
+    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                 "Compiling %s shader: ****** failed ******\n",pcVar9,param_13,param_14,param_15,
+                 param_16);
+    bVar11 = *pbVar15;
+    uVar16 = 0;
+    do {
+      lVar17 = 0;
+      while (bVar11 != (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        )0xa) {
+        local_470[lVar17] = bVar11;
+        local_470[lVar17 + 1] =
+             (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0x0;
+        if (((pbVar15[lVar17] ==
+              (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0x0)
+            || ((int)lVar17 == 0x3fe)) ||
+           (pbVar15[lVar17] ==
+            (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0xa))
+        break;
+        bVar11 = pbVar15[lVar17 + 1];
+        lVar17 = lVar17 + 1;
+        if (bVar11 == (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                       )0x0) {
+                    /* try { // try from 002dc87c to 002dc8cf has its CatchHandler @ 002dc94c */
+          pbVar10 = local_470;
+          FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp",
+                       "%03d  %s",(ulong)(uVar16 + 1),pbVar10,param_14,param_15,param_16);
+          goto LAB_002dc898;
         }
-        uVar1 = MrIntrusionDetectionStart(pMVar2);
-        return uVar1;
       }
-    }
-    else if ((param_3 == 1) && (*(long *)(param_1 + 0x1a7c0) != 0)) {
-      if (param_2 != 0) {
-        uVar1 = MrPassthroughPause();
-        return uVar1;
+                    /* try { // try from 002dc840 to 002dc857 has its CatchHandler @ 002dc944 */
+      pbVar10 = local_470;
+      FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp","%03d  %s",
+                   (ulong)(uVar16 + 1),pbVar10,param_14,param_15,param_16);
+      local_470[0] = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                     )0x0;
+      pbVar1 = pbVar15 + lVar17;
+      pbVar15 = pbVar15 + lVar17 + 1;
+      bVar11 = *pbVar15;
+      uVar2 = uVar16 + 1;
+      if (*pbVar1 !=
+          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0xa) {
+        uVar2 = uVar16;
       }
-      uVar1 = MrPassthroughStart();
-      return uVar1;
-    }
-    uVar1 = 0xfffffffc;
+      uVar16 = uVar2;
+    } while (bVar11 != (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        )0x0);
+LAB_002dc898:
+    glGetShaderInfoLog(uVar12,0x400,0,local_470);
+    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp","%s\n",
+                 local_470,pbVar10,param_14,param_15,param_16);
+    glDeleteShader(uVar12);
+    uVar12 = 0;
   }
-  return uVar1;
-}
-
-
-// ==== 00347070  FUN_00347070  size=632
-
-void FUN_00347070(float param_1,float param_2,float param_3,long param_4)
-
-{
-  long lVar1;
-  char *pcVar2;
-  ulong uVar3;
-  __ndk1 *p_Var4;
-  ulong *puVar5;
-  byte local_c8 [16];
-  void *local_b8;
-  byte local_b0 [8];
-  ulong local_a8;
-  char *local_a0;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_98 [16];
-  void *local_88;
-  ulong local_80;
-  ulong uStack_78;
-  void *local_70;
-  undefined8 local_60;
-  undefined8 uStack_58;
-  undefined8 local_50;
-  long local_48;
-  
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  uVar3 = (**(code **)(**(long **)(param_4 + 0x18e8) + 0x58))(*(long **)(param_4 + 0x18e8),0);
-  if ((uVar3 & 1) != 0) {
-    local_60 = 0;
-    uStack_58 = 0;
-    local_50 = 0;
-    p_Var4 = (__ndk1 *)FUN_002ca5f0(local_98,"FOV Offset Angle Radians: ");
-    std::__ndk1::to_string(p_Var4,param_1);
-    uVar3 = (ulong)(local_b0[0] >> 1);
-    pcVar2 = (char *)((ulong)local_b0 | 1);
-    if ((local_b0[0] & 1) != 0) {
-      uVar3 = local_a8;
-      pcVar2 = local_a0;
-    }
-    puVar5 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append(local_98,pcVar2,uVar3);
-    local_70 = (void *)puVar5[2];
-    uStack_78 = puVar5[1];
-    local_80 = *puVar5;
-    puVar5[1] = 0;
-    puVar5[2] = 0;
-    *puVar5 = 0;
-    FUN_002cfaa0(&local_60,&local_80);
-    if ((local_80 & 1) != 0) {
-      operator_delete(local_70);
-    }
-    if ((local_b0[0] & 1) != 0) {
-      operator_delete(local_a0);
-    }
-    if (((byte)local_98[0] & 1) != 0) {
-      operator_delete(local_88);
-    }
-    p_Var4 = (__ndk1 *)FUN_002ca5f0(local_98,"Activation Radians: ");
-    std::__ndk1::to_string(p_Var4,param_2);
-    uVar3 = (ulong)(local_b0[0] >> 1);
-    pcVar2 = (char *)((ulong)local_b0 | 1);
-    if ((local_b0[0] & 1) != 0) {
-      uVar3 = local_a8;
-      pcVar2 = local_a0;
-    }
-    puVar5 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append(local_98,pcVar2,uVar3);
-    local_70 = (void *)puVar5[2];
-    uStack_78 = puVar5[1];
-    local_80 = *puVar5;
-    puVar5[1] = 0;
-    puVar5[2] = 0;
-    *puVar5 = 0;
-    FUN_002cfaa0(&local_60,&local_80);
-    if ((local_80 & 1) != 0) {
-      operator_delete(local_70);
-    }
-    if ((local_b0[0] & 1) != 0) {
-      operator_delete(local_a0);
-    }
-    if (((byte)local_98[0] & 1) != 0) {
-      operator_delete(local_88);
-    }
-    p_Var4 = (__ndk1 *)FUN_002ca5f0(local_98,"Feather Radians: ");
-    std::__ndk1::to_string(p_Var4,param_3);
-    uVar3 = (ulong)(local_b0[0] >> 1);
-    pcVar2 = (char *)((ulong)local_b0 | 1);
-    if ((local_b0[0] & 1) != 0) {
-      uVar3 = local_a8;
-      pcVar2 = local_a0;
-    }
-    puVar5 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append(local_98,pcVar2,uVar3);
-    local_70 = (void *)puVar5[2];
-    uStack_78 = puVar5[1];
-    local_80 = *puVar5;
-    puVar5[1] = 0;
-    puVar5[2] = 0;
-    *puVar5 = 0;
-    FUN_002cfaa0(&local_60,&local_80);
-    if ((local_80 & 1) != 0) {
-      operator_delete(local_70);
-    }
-    if ((local_b0[0] & 1) != 0) {
-      operator_delete(local_a0);
-    }
-    if (((byte)local_98[0] & 1) != 0) {
-      operator_delete(local_88);
-    }
-    FUN_002ca5f0(local_c8,"Directional PT values ");
-    FUN_002fd704(local_c8,&local_60);
-    if ((local_c8[0] & 1) != 0) {
-      operator_delete(local_b8);
-    }
-    FUN_002d23dc(&local_60);
+  if ((local_488[0] & 1) != 0) {
+    operator_delete(local_478);
   }
-  if (*(long *)(lVar1 + 0x28) != local_48) {
+  if (*(long *)(lVar4 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
+  return uVar12;
+}
+
+
+// ==== 0039e4b4  OVR::Guardian::GuardianSurfaceUtil::vfunction9  size=32
+
+void __thiscall
+OVR::Guardian::GuardianSurfaceUtil::vfunction9
+          (GuardianSurfaceUtil *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,undefined8 param_9,char *param_10,char *param_11,
+          undefined8 *param_12,uint param_13)
+
+{
+  undefined8 *in_x8;
+  undefined1 in_q0 [16];
+  undefined1 in_q1 [16];
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  FUN_002dc054(in_x8,in_q0,in_q1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(char *)param_1._0_8_,
+               (char *)param_1._8_8_,(undefined8 *)param_2._0_8_,param_2._8_4_,300,1);
   return;
 }
 
 
-// ==== 00347470  FUN_00347470  size=380
+// ==== 003c2cd0  src_GuardianTextures__003c2cd0  size=304
 
-void FUN_00347470(long param_1,undefined8 *param_2)
+void src_GuardianTextures__003c2cd0
+               (undefined8 param_1,undefined8 param_2,undefined4 param_3,undefined4 param_4,
+               undefined8 param_5,undefined8 param_6,ulong param_7,undefined8 param_8)
 
 {
   long lVar1;
-  ulong uVar2;
-  undefined8 uVar3;
-  char cVar4;
-  undefined8 local_90;
-  undefined8 uStack_88;
-  long local_80;
-  undefined8 local_78;
-  undefined8 local_70;
-  undefined8 local_60;
-  undefined8 uStack_58;
+  undefined4 uVar2;
+  undefined4 local_4c;
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  uVar2 = ATrace_isEnabled();
-  if ((uVar2 & 1) != 0) {
-    ATrace_beginSection("GuardianRender::BeginFrame");
+  local_4c = 0;
+  if ((int)param_7 < 1) {
+    FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianTextures.cpp"
+                 ,"%s: Invalid mip count %d",param_1,param_7 & 0xffffffff,param_6,param_7,param_8);
+    uVar2 = 0;
   }
-  uStack_58 = 0;
-  local_60 = 0x2e;
-  uVar3 = FUN_002cd194();
-  FUN_002fea20(uVar3,"GuardianRender::BeginFrame - xrBeginFrame Start");
-  uVar3 = xrBeginFrame(*(undefined8 *)(param_1 + 0x10),&local_60);
-  OXR_CheckErrors(uVar3,"xrBeginFrame(session_, &beginFrameDesc)");
-  uVar3 = FUN_002cd194();
-  FUN_002fea20(uVar3,"GuardianRender::BeginFrame - xrBeginFrame End");
-  cVar4 = '\x01';
-  if (*(char *)(param_2 + 2) == '\0') {
-    local_70 = 0;
-    uStack_88 = 0;
-    local_90 = 0xc;
-    local_78 = 1;
-    local_80 = (long)((double)param_2[1] * 1000000000.0);
-    uVar3 = FUN_002cd194();
-    FUN_002fea20(uVar3,"GuardianRender::BeginFrame - xrEndFrame Start");
-    uVar3 = xrEndFrame(*(undefined8 *)(param_1 + 0x10),&local_90);
-    OXR_CheckErrors(uVar3,"xrEndFrame(session_, &endFrameInfo)");
-    uVar3 = FUN_002cd194();
-    FUN_002fea20(uVar3,"GuardianRender::BeginFrame - xrEndFrame End");
-    if (**(long **)(param_1 + 0x18e0) == 0) {
-      FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp",
-                   "sessionState null in BeginFrame(). Submitted frame index will be incorrect.");
+  else {
+    glGenTextures(1,&local_4c,param_3,param_4);
+    glBindTexture(0xde1,local_4c);
+    glTexImage2D(0xde1,0,0x8c43,param_3,param_4,0,0x1908,0x1401,param_5);
+    glTexParameteri(0xde1,0x2802,0x2901);
+    glTexParameteri(0xde1,0x2803,0x2901);
+    uVar2 = 0x2601;
+    if ((int)param_7 != 1) {
+      uVar2 = 0x2703;
+    }
+    glTexParameteri(0xde1,0x2801,uVar2);
+    glTexParameteri(0xde1,0x2800,0x2601);
+    glBindTexture(0xde1,0);
+    uVar2 = local_4c;
+  }
+  if (*(long *)(lVar1 + 0x28) == local_48) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail(uVar2);
+}
+
+
+// ==== 003c2e00  src_GuardianTextures__003c2e00  size=356
+
+int src_GuardianTextures__003c2e00
+              (long param_1,long param_2,uint param_3,uint *param_4,uint *param_5,undefined8 param_6
+              ,ulong param_7,undefined8 param_8)
+
+{
+  uint uVar1;
+  uint uVar2;
+  long lVar3;
+  int iVar4;
+  uint *__ptr;
+  uint *puVar5;
+  uint *puVar6;
+  undefined1 auVar7 [16];
+  uint uStack_4c;
+  long local_48;
+  
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  puVar6 = (uint *)(ulong)param_3;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianTextures.cpp",
+               "Loading texture buffer %s, length %i",param_1,puVar6,param_6,param_7,param_8);
+  *param_4 = 0;
+  *param_5 = 0;
+  if (((param_1 != 0) && (param_2 != 0)) && (0 < (int)param_3)) {
+    puVar6 = &uStack_4c;
+    param_6 = 4;
+    puVar5 = param_5;
+    auVar7 = stbi_load_from_memory(param_2,param_3,param_4,param_5,puVar6,4);
+    __ptr = auVar7._0_8_;
+    if (__ptr == (uint *)0x0) {
+      FUN_002d140c(4,
+                   "arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianTextures.cpp"
+                   ,"stbi_load_from_memory() failed!",puVar5,puVar6,param_6,param_7,param_8);
     }
     else {
-      *(undefined8 *)(**(long **)(param_1 + 0x18e0) + 0x188) = *param_2;
+      uVar1 = *param_4;
+      uVar2 = (uVar1 & 0xaaaaaaaa) >> 1 | (uVar1 & 0x55555555) << 1;
+      uVar2 = (uVar2 & 0xcccccccc) >> 2 | (uVar2 & 0x33333333) << 2;
+      uVar2 = (uVar2 & 0xf0f0f0f0) >> 4 | (uVar2 & 0xf0f0f0f) << 4;
+      uVar2 = (uVar2 & 0xff00ff00) >> 8 | (uVar2 & 0xff00ff) << 8;
+      param_7 = LZCOUNT(uVar2 >> 0x10 | uVar2 << 0x10);
+      param_8 = 0;
+      puVar6 = __ptr;
+      iVar4 = src_GuardianTextures__003c2cd0
+                        (param_1,auVar7._8_8_,uVar1,*param_5,__ptr,param_6,param_7,0);
+      free(__ptr);
+      glBindTexture(0xde1,iVar4);
+      glGenerateMipmap(0xde1);
+      glTexParameteri(0xde1,0x2801,0x2703);
+      glBindTexture(0xde1,0);
+      if (iVar4 != 0) goto LAB_003c2f34;
     }
-    cVar4 = *(char *)(param_2 + 2);
   }
-  if ((uVar2 & 1) != 0) {
-    ATrace_endSection();
-  }
-  if (*(long *)(lVar1 + 0x28) != local_48) {
+  FUN_002d140c(5,"arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianTextures.cpp",
+               "Failed to load %s",param_1,puVar6,param_6,param_7,param_8);
+  iVar4 = 0;
+LAB_003c2f34:
+  if (*(long *)(lVar3 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(cVar4 != '\0');
+    __stack_chk_fail();
   }
+  return iVar4;
+}
+
+
+// ==== 002e53c8  FUN_002e53c8  size=84
+
+void FUN_002e53c8(long *param_1)
+
+{
+  undefined8 *puVar1;
+  undefined8 *puVar2;
+  void *this;
+  undefined8 *puVar3;
+  
+  puVar1 = (undefined8 *)*param_1;
+  puVar3 = (undefined8 *)param_1[1];
+  while (puVar2 = puVar3, puVar2 != puVar1) {
+    puVar3 = puVar2 + -3;
+    this = (void *)*puVar3;
+    if (this != (void *)0x0) {
+      puVar2[-2] = this;
+      operator_delete(this);
+    }
+  }
+  param_1[1] = (long)puVar1;
   return;
+}
+
+
+// ==== 002eb95c  FUN_002eb95c  size=44
+
+void FUN_002eb95c(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,
+                 basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                 *param_9,undefined8 param_10,undefined **param_11,undefined1 *param_12,
+                 undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  mutex *pmVar1;
+  undefined8 unaff_x19;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar2 [16];
+  undefined **in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_fffffffffffffff8;
+  
+  auVar2._8_8_ = param_11;
+  auVar2._0_8_ = param_10;
+  pmVar1 = (mutex *)FUN_002eb988(param_9,auVar2,param_12,param_13,param_14,param_15,param_16,
+                                 unaff_x29,unaff_x30,unaff_x19,in_stack_fffffffffffffff8,
+                                 in_stack_00000000,in_stack_00000008,in_stack_00000010,
+                                 in_stack_00000018,in_stack_00000020,in_stack_00000028);
+  std::__ndk1::
+  __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+  ::
+  __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>_Constructor_or_Destructor
+            (extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,pmVar1,0x218bb4,
+             param_9,param_12,param_13,param_14,param_15,param_16);
+  return;
+}
+
+
+// ==== 002ecbf4  FUN_002ecbf4  size=80
+
+long FUN_002ecbf4(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian29GuardianBreadcrumbsHelperImplEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJRPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian29GuardianBreadcrumbsHelperImplEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJRPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 002ecdac  FUN_002ecdac  size=80
+
+long FUN_002ecdac(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian29GuardianBreadcrumbsHelperImplEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJRPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian29GuardianBreadcrumbsHelperImplEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJRPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 002f4508  FUN_002f4508  size=80
+
+long FUN_002f4508(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian13GuardianInput15InputSourceViewEKFKNS_8optionalINS1_4PoseIfEEEEvEJPS4_EEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian13GuardianInput15InputSourceViewEKFKNS_8optionalINS1_4PoseIfEEEEvEJPS4_EEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 002f6494  reflect::EventHandler<rssdk::ForceShowGuardianEventData>::vfunction3  size=228
+
+uint __thiscall
+reflect::EventHandler<rssdk::ForceShowGuardianEventData>::vfunction3
+          (EventHandler<rssdk::ForceShowGuardianEventData> *this,undefined1 param_1 [16],
+          undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8,long param_9,long *param_10,
+          undefined8 param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  uint uVar3;
+  long *plVar4;
+  long lVar5;
+  undefined8 unaff_x23;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 in_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined8 in_stack_ffffffffffffff90;
+  undefined4 in_stack_ffffffffffffff98;
+  int iVar8;
+  undefined1 uVar9;
+  undefined7 in_stack_ffffffffffffffa1;
+  undefined8 uVar10;
+  undefined1 uVar11;
+  undefined7 in_stack_ffffffffffffffb1;
+  undefined8 in_stack_ffffffffffffffd8;
+  
+  lVar1 = tpidr_el0;
+  lVar5 = *(long *)(lVar1 + 0x28);
+  plVar4 = (long *)FUN_003a2a08(in_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,this,param_1._0_8_,
+                                param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (plVar4 != (long *)0x0) {
+    iVar8 = 0;
+    uVar2 = FUN_002f5ff8((long *)param_1._0_8_,&stack0xffffffffffffff9c,4);
+    uVar3 = 0;
+    if ((uVar2 & 1) == 0) goto LAB_002f6544;
+    if ((int)plVar4[3] == iVar8) {
+      uVar9 = 0;
+      uVar10 = 0;
+      uVar11 = 0;
+      auVar7 = (**(code **)(*plVar4 + 0x28))(plVar4,&stack0xffffffffffffffa0);
+      auVar6._0_8_ = auVar7._8_8_;
+      uVar3 = auVar7._0_4_;
+      if ((auVar7 & (undefined1  [16])0x1) != (undefined1  [16])0x0) {
+        plVar4 = (long *)(this->data).offset_0x38;
+        if (plVar4 == (long *)0x0) {
+          auVar6._8_8_ = param_1._0_8_;
+                    /* WARNING: Subroutine does not return */
+          std::__ndk1::bad_function_call::~bad_function_call
+                    ((bad_function_call *)0x0,auVar6,param_2,param_3._0_8_,param_3._8_8_,param_4,
+                     param_5,in_stack_ffffffffffffff90,CONCAT44(iVar8,in_stack_ffffffffffffff98),
+                     CONCAT71(in_stack_ffffffffffffffa1,uVar9),uVar10,
+                     CONCAT71(in_stack_ffffffffffffffb1,uVar11),lVar5,unaff_x29,unaff_x30,unaff_x23,
+                     in_stack_ffffffffffffffd8);
+        }
+        (**(code **)(*plVar4 + 0x30))(plVar4,&stack0xffffffffffffffa0);
+      }
+      goto LAB_002f6544;
+    }
+  }
+  uVar3 = 0;
+LAB_002f6544:
+  if (*(long *)(lVar1 + 0x28) == lVar5) {
+    return uVar3 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 002f6578  std::__ndk1::__shared_ptr_pointer<reflect::EventHandler<rssdk::ForceShowGuardianEventData>*,std::__ndk1::shared_ptr<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>::__shared_ptr_default_delete<reflect::EventHandler<rssdk::ForceShowGuardianEventData>,reflect::EventHandler<rssdk::ForceShowGuardianEventData>>,std::__ndk1::allocator<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>>::vfunction4  size=80
+
+long __thiscall
+std::__ndk1::
+__shared_ptr_pointer<reflect::EventHandler<rssdk::ForceShowGuardianEventData>*,std::__ndk1::shared_ptr<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>::__shared_ptr_default_delete<reflect::EventHandler<rssdk::ForceShowGuardianEventData>,reflect::EventHandler<rssdk::ForceShowGuardianEventData>>,std::__ndk1::allocator<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>>
+::vfunction4(__shared_ptr_pointer<reflect::EventHandler<rssdk::ForceShowGuardianEventData>*,std::__ndk1::shared_ptr<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>::__shared_ptr_default_delete<reflect::EventHandler<rssdk::ForceShowGuardianEventData>,reflect::EventHandler<rssdk::ForceShowGuardianEventData>>,std::__ndk1::allocator<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>>
+             *this,long param_1)
+
+{
+  int iVar1;
+  __shared_ptr_pointer<reflect::EventHandler<rssdk::ForceShowGuardianEventData>*,std::__ndk1::shared_ptr<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>::__shared_ptr_default_delete<reflect::EventHandler<rssdk::ForceShowGuardianEventData>,reflect::EventHandler<rssdk::ForceShowGuardianEventData>>,std::__ndk1::allocator<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>>
+  *p_Var2;
+  
+  if ((*(char **)(param_1 + 8) ==
+       "NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5rssdk26ForceShowGuardianEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"
+      ) || (iVar1 = strcmp(*(char **)(param_1 + 8),
+                           "NSt6__ndk110shared_ptrIN7reflect12EventHandlerIN5rssdk26ForceShowGuardianEventDataEEEE27__shared_ptr_default_deleteIS5_S5_EE"
+                          ), iVar1 == 0)) {
+    p_Var2 = this + 3;
+  }
+  else {
+    p_Var2 = (__shared_ptr_pointer<reflect::EventHandler<rssdk::ForceShowGuardianEventData>*,std::__ndk1::shared_ptr<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>::__shared_ptr_default_delete<reflect::EventHandler<rssdk::ForceShowGuardianEventData>,reflect::EventHandler<rssdk::ForceShowGuardianEventData>>,std::__ndk1::allocator<reflect::EventHandler<rssdk::ForceShowGuardianEventData>>>
+              *)0x0;
+  }
+  return (long)p_Var2;
+}
+
+
+// ==== 002f89e8  OVR::Guardian::GuardianSurfaceComponent::vfunction3  size=8
+
+void __thiscall
+OVR::Guardian::GuardianSurfaceComponent::vfunction3
+          (GuardianSurfaceComponent *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined1 param_5 [16],undefined1 param_6 [16]
+          ,undefined8 param_7,undefined8 param_8,long param_9,long param_10,long param_11,
+          ulong param_12,undefined8 param_13,float *param_14,undefined8 param_15,undefined8 param_16
+          )
+
+{
+  undefined1 in_q0 [16];
+  undefined1 in_q1 [16];
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined1 in_q4 [16];
+  undefined1 in_q5 [16];
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  FUN_0037fb8c(in_q0,in_q1,in_q2,in_d3,in_q4,in_q5,in_d6,in_d7,(long)this,param_1._0_8_,
+               param_1._8_8_,param_2._0_8_,param_2._8_8_,(float *)param_3._0_8_,0,param_4);
+  return;
+}
+
+
+// ==== 002ffbbc  FUN_002ffbbc  size=80
+
+long FUN_002ffbbc(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian10DebugUtilsEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian10DebugUtilsEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00301c34  FUN_00301c34  size=80
+
+long FUN_00301c34(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian17GuardianDialogMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian17GuardianDialogMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 0030c704  FUN_0030c704  size=80
+
+long FUN_0030c704(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian31GuardianGatekeeperAndSysPropMgrEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian31GuardianGatekeeperAndSysPropMgrEFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00314be8  FUN_00314be8  size=80
+
+long FUN_00314be8(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian13GuardianInputEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian13GuardianInputEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00314e18  FUN_00314e18  size=80
+
+long FUN_00314e18(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_0"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_0"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00314f5c  FUN_00314f5c  size=80
+
+long FUN_00314f5c(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_1"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_1"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 003150a0  FUN_003150a0  size=80
+
+long FUN_003150a0(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_2"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "ZN3OVR8Guardian13GuardianInput20InitSystemTransformsEPNS0_27IGuardianTransformHierarchyEbE3$_2"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00328914  FUN_00328914  size=80
+
+long FUN_00328914(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian20GuardianLifecycleMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian20GuardianLifecycleMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 003336b4  FUN_003336b4  size=84
+
+void FUN_003336b4(undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,uint *param_9,undefined8 param_10,undefined8 *param_11)
+
+{
+  long lVar1;
+  undefined1 (*pauVar2) [16];
+  undefined1 auStack_30 [8];
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pauVar2 = FUN_00333708(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,auStack_30,
+                         param_9,param_11);
+  *param_11 = pauVar2;
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00333930  FUN_00333930  size=80
+
+long FUN_00333930(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian18GuardianMapDataMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian18GuardianMapDataMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00333f1c  FUN_00333f1c  size=80
+
+long FUN_00333f1c(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "ZN3OVR8Guardian18GuardianMapDataMgr24InitializeAnchorPipelineEvE4$_68") ||
+     (iVar1 = strcmp(*(char **)(param_2 + 8),
+                     "ZN3OVR8Guardian18GuardianMapDataMgr24InitializeAnchorPipelineEvE4$_68"),
+     iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00336bf8  FUN_00336bf8  size=80
+
+long FUN_00336bf8(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian14GuardianMapMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian14GuardianMapMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 0033ea84  FUN_0033ea84  size=80
+
+long FUN_0033ea84(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian22GuardianPassthroughMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian22GuardianPassthroughMgrEKFNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERKNS_6vectorIS9_NS7_IS9_EEEEEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 0033f940  FUN_0033f940  size=80
+
+long FUN_0033f940(long param_1,long param_2)
+
+{
+  int iVar1;
+  long lVar2;
+  
+  if ((*(char **)(param_2 + 8) ==
+       "NSt6__ndk16__bindIMN3OVR8Guardian27GuardianPassthroughOnDemandEFviEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+      ) || (iVar1 = strcmp(*(char **)(param_2 + 8),
+                           "NSt6__ndk16__bindIMN3OVR8Guardian27GuardianPassthroughOnDemandEFviEJPS3_RKNS_12placeholders4__phILi1EEEEEE"
+                          ), iVar1 == 0)) {
+    lVar2 = param_1 + 8;
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+// ==== 00354850  OVR::Guardian::RoomCaptureInvalidState::vfunction3  size=8
+
+void __thiscall
+OVR::Guardian::RoomCaptureInvalidState::vfunction3
+          (RoomCaptureInvalidState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  undefined1 in_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  FUN_00353eec(in_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)this[1].vftablePtr);
+  return;
+}
+
+
+// ==== 0035eeec  FUN_0035eeec  size=164
+
+uint FUN_0035eeec(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long *param_9,undefined8 param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  long *plVar3;
+  undefined8 extraout_x1;
+  undefined8 uVar4;
+  undefined1 extraout_q0 [16];
+  undefined2 local_3c [2];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  uVar4 = 2;
+  local_3c[0] = 1;
+  uVar2 = FUN_002f5ff8(param_9,local_3c,2);
+  plVar3 = (long *)FUN_003e7304(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                                (ulong)uVar2,extraout_x1,uVar4,param_12,param_13,param_14,param_15,
+                                param_16);
+  uVar2 = FUN_002f5ff8(param_9,plVar3 + 3,4);
+  if ((uVar2 & 1) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_10,param_9);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003619f4  FUN_003619f4  size=144
+
+uint FUN_003619f4(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,ReaderMemory *param_9,int param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  ulong uVar3;
+  long lVar4;
+  undefined8 unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x21;
+  undefined8 unaff_x22;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined4 in_stack_ffffffffffffffc0;
+  
+  lVar1 = tpidr_el0;
+  lVar4 = *(long *)(lVar1 + 0x28);
+  if (param_10 != 0) {
+    uVar2 = (uint)param_13;
+    uVar3 = ipc_GetServerStateCopy
+                      (param_10,param_12,&stack0xffffffffffffffc4,param_12,param_13,param_14,
+                       param_15,param_16);
+    if ((uVar3 & 1) != 0) {
+      auVar5._8_8_ = param_12;
+      auVar5._0_8_ = param_11;
+      auVar6._8_8_ = param_14;
+      auVar6._0_8_ = param_13;
+      uVar2 = reflect::ReaderMemory::~ReaderMemory
+                        (param_9,auVar5,(ulong)uVar2,auVar6,param_15,param_16,
+                         CONCAT44(uVar2,in_stack_ffffffffffffffc0),lVar4,unaff_x29,unaff_x30,
+                         unaff_x22,unaff_x21,unaff_x20,unaff_x19,in_stack_00000000,in_stack_00000008
+                         ,in_stack_00000010);
+      goto LAB_00361a58;
+    }
+  }
+  uVar2 = 0;
+LAB_00361a58:
+  if (*(long *)(lVar1 + 0x28) == lVar4) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003620a8  FUN_003620a8  size=144
+
+uint FUN_003620a8(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,ReaderMemory *param_9,int param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  ulong uVar3;
+  long lVar4;
+  undefined8 unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x21;
+  undefined8 unaff_x22;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined4 in_stack_ffffffffffffffc0;
+  
+  lVar1 = tpidr_el0;
+  lVar4 = *(long *)(lVar1 + 0x28);
+  if (param_10 != 0) {
+    uVar2 = (uint)param_13;
+    uVar3 = ipc_GetServerStateCopy
+                      (param_10,param_12,&stack0xffffffffffffffc4,param_12,param_13,param_14,
+                       param_15,param_16);
+    if ((uVar3 & 1) != 0) {
+      auVar5._8_8_ = param_12;
+      auVar5._0_8_ = param_11;
+      auVar6._8_8_ = param_14;
+      auVar6._0_8_ = param_13;
+      uVar2 = reflect::ReaderMemory::~ReaderMemory
+                        (param_9,auVar5,(ulong)uVar2,auVar6,param_15,param_16,
+                         CONCAT44(uVar2,in_stack_ffffffffffffffc0),lVar4,unaff_x29,unaff_x30,
+                         unaff_x22,unaff_x21,unaff_x20,unaff_x19,in_stack_00000000,in_stack_00000008
+                         ,in_stack_00000010);
+      goto LAB_0036210c;
+    }
+  }
+  uVar2 = 0;
+LAB_0036210c:
+  if (*(long *)(lVar1 + 0x28) == lVar4) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0036285c  FUN_0036285c  size=144
+
+uint FUN_0036285c(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,ReaderMemory *param_9,int param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  ulong uVar3;
+  long lVar4;
+  undefined8 unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x21;
+  undefined8 unaff_x22;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined4 in_stack_ffffffffffffffc0;
+  
+  lVar1 = tpidr_el0;
+  lVar4 = *(long *)(lVar1 + 0x28);
+  if (param_10 != 0) {
+    uVar2 = (uint)param_13;
+    uVar3 = ipc_GetServerStateCopy
+                      (param_10,param_12,&stack0xffffffffffffffc4,param_12,param_13,param_14,
+                       param_15,param_16);
+    if ((uVar3 & 1) != 0) {
+      auVar5._8_8_ = param_12;
+      auVar5._0_8_ = param_11;
+      auVar6._8_8_ = param_14;
+      auVar6._0_8_ = param_13;
+      uVar2 = reflect::ReaderMemory::~ReaderMemory
+                        (param_9,auVar5,(ulong)uVar2,auVar6,param_15,param_16,
+                         CONCAT44(uVar2,in_stack_ffffffffffffffc0),lVar4,unaff_x29,unaff_x30,
+                         unaff_x22,unaff_x21,unaff_x20,unaff_x19,in_stack_00000000,in_stack_00000008
+                         ,in_stack_00000010);
+      goto LAB_003628c0;
+    }
+  }
+  uVar2 = 0;
+LAB_003628c0:
+  if (*(long *)(lVar1 + 0x28) == lVar4) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003631cc  FUN_003631cc  size=144
+
+uint FUN_003631cc(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,ReaderMemory *param_9,int param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  ulong uVar3;
+  long lVar4;
+  undefined8 unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x21;
+  undefined8 unaff_x22;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined8 in_stack_00000000;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined4 in_stack_ffffffffffffffc0;
+  
+  lVar1 = tpidr_el0;
+  lVar4 = *(long *)(lVar1 + 0x28);
+  if (param_10 != 0) {
+    uVar2 = (uint)param_13;
+    uVar3 = ipc_GetServerStateCopy
+                      (param_10,param_12,&stack0xffffffffffffffc4,param_12,param_13,param_14,
+                       param_15,param_16);
+    if ((uVar3 & 1) != 0) {
+      auVar5._8_8_ = param_12;
+      auVar5._0_8_ = param_11;
+      auVar6._8_8_ = param_14;
+      auVar6._0_8_ = param_13;
+      uVar2 = reflect::ReaderMemory::~ReaderMemory
+                        (param_9,auVar5,(ulong)uVar2,auVar6,param_15,param_16,
+                         CONCAT44(uVar2,in_stack_ffffffffffffffc0),lVar4,unaff_x29,unaff_x30,
+                         unaff_x22,unaff_x21,unaff_x20,unaff_x19,in_stack_00000000,in_stack_00000008
+                         ,in_stack_00000010);
+      goto LAB_00363230;
+    }
+  }
+  uVar2 = 0;
+LAB_00363230:
+  if (*(long *)(lVar1 + 0x28) == lVar4) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00363c78  FUN_00363c78  size=164
+
+uint FUN_00363c78(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long *param_9,undefined8 param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  long *plVar3;
+  undefined8 extraout_x1;
+  undefined8 uVar4;
+  undefined1 extraout_q0 [16];
+  undefined2 local_3c [2];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  uVar4 = 2;
+  local_3c[0] = 1;
+  uVar2 = FUN_002f5ff8(param_9,local_3c,2);
+  plVar3 = (long *)FUN_003e84d4(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                                (ulong)uVar2,extraout_x1,uVar4,param_12,param_13,param_14,param_15,
+                                param_16);
+  uVar2 = FUN_002f5ff8(param_9,plVar3 + 3,4);
+  if ((uVar2 & 1) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_10,param_9);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00363ec0  FUN_00363ec0  size=164
+
+uint FUN_00363ec0(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long *param_9,undefined8 param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  long *plVar3;
+  undefined8 extraout_x1;
+  undefined8 uVar4;
+  undefined1 extraout_q0 [16];
+  undefined2 local_3c [2];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  uVar4 = 2;
+  local_3c[0] = 1;
+  uVar2 = FUN_002f5ff8(param_9,local_3c,2);
+  plVar3 = (long *)FUN_003e85e8(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                                (ulong)uVar2,extraout_x1,uVar4,param_12,param_13,param_14,param_15,
+                                param_16);
+  uVar2 = FUN_002f5ff8(param_9,plVar3 + 3,4);
+  if ((uVar2 & 1) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_10,param_9);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00364350  FUN_00364350  size=164
+
+uint FUN_00364350(undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,long *param_9,undefined8 param_10,undefined8 param_11,
+                 undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                 undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  long *plVar3;
+  undefined8 extraout_x1;
+  undefined8 uVar4;
+  undefined1 extraout_q0 [16];
+  undefined2 local_3c [2];
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  uVar4 = 2;
+  local_3c[0] = 1;
+  uVar2 = FUN_002f5ff8(param_9,local_3c,2);
+  plVar3 = (long *)FUN_003e8764(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                                (ulong)uVar2,extraout_x1,uVar4,param_12,param_13,param_14,param_15,
+                                param_16);
+  uVar2 = FUN_002f5ff8(param_9,plVar3 + 3,4);
+  if ((uVar2 & 1) == 0) {
+    uVar2 = 0;
+  }
+  else {
+    uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_10,param_9);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 

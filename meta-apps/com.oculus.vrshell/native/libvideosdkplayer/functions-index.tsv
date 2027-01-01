@@ -1,979 +1,787 @@
-address	name	size	file
-000207a0	entry	24	part001.c
-000207b0	FUN_000207b0	4	part001.c
-000207b4	_FINI_0	4	part001.c
-000207f4	FUN_000207f4	20	part001.c
-00020808	FUN_00020808	88	part001.c
-00020860	FUN_00020860	394	part001.c
-00020a18	FUN_00020a18	162	part001.c
-00020abc	FUN_00020abc	598	part001.c
-00020d54	FUN_00020d54	34	part001.c
-00020d84	FUN_00020d84	10	part001.c
-00020d8e	FUN_00020d8e	446	part001.c
-00020f72	FUN_00020f72	46	part001.c
-00020fb8	FUN_00020fb8	44	part001.c
-00020fe8	FUN_00020fe8	1730	part001.c
-00021728	FUN_00021728	44	part001.c
-00021754	FUN_00021754	44	part001.c
-00021794	FUN_00021794	222	part001.c
-00021894	FUN_00021894	186	part001.c
-00021950	FUN_00021950	36	part001.c
-0002198c	FUN_0002198c	18	part001.c
-000219a4	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegInitialize	20	part001.c
-000219b8	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegDecode	4	part001.c
-000219bc	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetChannelCount	4	part001.c
-000219c0	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetSampleRate	4	part001.c
-000219c4	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegReset	4	part001.c
-000219c8	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegRelease	4	part001.c
-000219cc	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegGetVersion	4	part001.c
-000219d0	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegHasDecoder	4	part001.c
-000219d4	ovrVideo_CreateOculusVideoPlayer	28	part001.c
-000219fe	ovrVideo_DestroyOculusVideoPlayer	12	part001.c
-00021a10	FUN_00021a10	472	part001.c
-00021e3c	FUN_00021e3c	450	part001.c
-00022590	src_OculusVideoPlayerImpl__00022590	182	part001.c
-00022664	FUN_00022664	334	part001.c
-000227c0	FUN_000227c0	778	part001.c
-00022cc0	FUN_00022cc0	400	part001.c
-00022e8e	FUN_00022e8e	84	part001.c
-00022ef6	FUN_00022ef6	120	part001.c
-00022f94	FUN_00022f94	112	part001.c
-00023028	FUN_00023028	112	part001.c
-000230bc	FUN_000230bc	112	part001.c
-00023150	FUN_00023150	112	part001.c
-000231e4	FUN_000231e4	120	part001.c
-00023280	FUN_00023280	130	part001.c
-00023328	FUN_00023328	118	part001.c
-000233c4	FUN_000233c4	118	part001.c
-00023460	FUN_00023460	340	part001.c
-000235c4	FUN_000235c4	406	part001.c
-0002379c	FUN_0002379c	340	part001.c
-00023900	FUN_00023900	94	part001.c
-0002398c	FUN_0002398c	534	part001.c
-00023bcc	FUN_00023bcc	144	part001.c
-00023c80	FUN_00023c80	146	part001.c
-00023d38	FUN_00023d38	128	part001.c
-00023ddc	FUN_00023ddc	130	part001.c
-00023e84	FUN_00023e84	94	part001.c
-00023f08	FUN_00023f08	96	part001.c
-00023f8c	FUN_00023f8c	94	part001.c
-00024010	FUN_00024010	96	part001.c
-00024094	FUN_00024094	94	part001.c
-00024118	FUN_00024118	96	part001.c
-0002419c	FUN_0002419c	132	part001.c
-00024244	FUN_00024244	140	part001.c
-000242f4	FUN_000242f4	132	part001.c
-0002439c	FUN_0002439c	140	part001.c
-0002444c	FUN_0002444c	112	part001.c
-000244e0	FUN_000244e0	118	part001.c
-00024608	FUN_00024608	96	part001.c
-0002468c	FUN_0002468c	96	part001.c
-0002473a	FUN_0002473a	68	part001.c
-0002487c	FUN_0002487c	158	part001.c
-0002491a	FUN_0002491a	158	part001.c
-000249b8	FUN_000249b8	192	part001.c
-00024a90	FUN_00024a90	46	part001.c
-00024ac4	FUN_00024ac4	46	part001.c
-00024af8	FUN_00024af8	24	part001.c
-00024ba0	FUN_00024ba0	56	part001.c
-00024c5a	FUN_00024c5a	56	part001.c
-00024c92	FUN_00024c92	36	part001.c
-00024cb6	FUN_00024cb6	44	part001.c
-00024ce2	FUN_00024ce2	14	part001.c
-00024cf0	FUN_00024cf0	22	part001.c
-00024d30	FUN_00024d30	4	part001.c
-00024d34	FUN_00024d34	2	part001.c
-00024d68	FUN_00024d68	336	part001.c
-00024ec8	FUN_00024ec8	34	part001.c
-00024f20	FUN_00024f20	34	part001.c
-00024f48	FUN_00024f48	44	part001.c
-00024f88	FUN_00024f88	36	part001.c
-00024fb0	FUN_00024fb0	14	part001.c
-00024fbe	FUN_00024fbe	26	part001.c
-00024fd8	src_VideoSession__00024fd8	208	part001.c
-00025028	FUN_00025028	34	part001.c
-00025060	FUN_00025060	6	part001.c
-00025066	FUN_00025066	42	part001.c
-00025090	FUN_00025090	110	part001.c
-0002510c	FUN_0002510c	196	part001.c
-000251d0	FUN_000251d0	330	part001.c
-0002533c	FUN_0002533c	34	part001.c
-00025364	FUN_00025364	44	part001.c
-000253a4	FUN_000253a4	36	part001.c
-000253cc	FUN_000253cc	194	part001.c
-000254b0	FUN_000254b0	34	part001.c
-00025520	FUN_00025520	44	part001.c
-00025578	src_OculusVideoPlayerImpl__00025578	170	part001.c
-0002565c	FUN_0002565c	36	part001.c
-000256d8	src_OculusVideoPlayerImpl__000256d8	152	part001.c
-000257ac	FUN_000257ac	36	part001.c
-00025828	src_OculusVideoPlayerImpl__00025828	152	part001.c
-000258fc	FUN_000258fc	36	part001.c
-00025978	src_OculusVideoPlayerImpl__00025978	124	part001.c
-00025a30	FUN_00025a30	36	part001.c
-00025aac	src_OculusVideoPlayerImpl__00025aac	124	part001.c
-00025b64	FUN_00025b64	36	part001.c
-00025be0	src_OculusVideoPlayerImpl__00025be0	142	part001.c
-00025cac	FUN_00025cac	36	part001.c
-00025d3c	src_OculusVideoPlayerImpl__00025d3c	134	part001.c
-00025dfc	FUN_00025dfc	36	part001.c
-00025e8c	src_OculusVideoPlayerImpl__00025e8c	162	part001.c
-00025f68	FUN_00025f68	36	part001.c
-00025ff8	src_OculusVideoPlayerImpl__00025ff8	138	part001.c
-000260bc	FUN_000260bc	36	part001.c
-00026114	FUN_00026114	34	part001.c
-0002613c	FUN_0002613c	54	part001.c
-000261b0	FUN_000261b0	14	part001.c
-000261be	FUN_000261be	26	part001.c
-000261d8	src_OculusVideoPlayerImpl__000261d8	144	part001.c
-000262a4	FUN_000262a4	36	part001.c
-000262fc	FUN_000262fc	34	part001.c
-00026324	FUN_00026324	58	part001.c
-00026370	FUN_00026370	48	part001.c
-000263a4	src_OculusVideoPlayerImpl__000263a4	130	part001.c
-00026460	FUN_00026460	36	part001.c
-0002651c	src_OculusVideoPlayerImpl__0002651c	188	part001.c
-0002661c	FUN_0002661c	36	part001.c
-000267d8	FUN_000267d8	36	part001.c
-00026854	src_OculusVideoPlayerImpl__00026854	148	part001.c
-00026924	FUN_00026924	36	part001.c
-000269a0	src_OculusVideoPlayerImpl__000269a0	136	part001.c
-00026a64	FUN_00026a64	36	part001.c
-00026ae0	src_OculusVideoPlayerImpl__00026ae0	124	part001.c
-00026b98	FUN_00026b98	36	part001.c
-00026c54	src_OculusVideoPlayerImpl__00026c54	206	part001.c
-00026d64	FUN_00026d64	36	part001.c
-00026e20	src_OculusVideoPlayerImpl__00026e20	206	part001.c
-00026f30	FUN_00026f30	36	part001.c
-00026fcc	src_OculusVideoPlayerImpl__00026fcc	186	part001.c
-000270c8	FUN_000270c8	36	part001.c
-00027120	FUN_00027120	34	part001.c
-00027148	FUN_00027148	56	part001.c
-000271c4	FUN_000271c4	14	part001.c
-000271d2	FUN_000271d2	26	part001.c
-000271ec	src_OculusVideoPlayerImpl__000271ec	146	part001.c
-000272b8	FUN_000272b8	36	part001.c
-00027334	src_OculusVideoPlayerImpl__00027334	124	part001.c
-000273ec	FUN_000273ec	36	part001.c
-00027468	src_OculusVideoPlayerImpl__00027468	136	part001.c
-00027520	FUN_00027520	36	part001.c
-00027580	FUN_00027580	38	part001.c
-000275b0	FUN_000275b0	30	part001.c
-000275d8	src_OvrVideoUtils__000275d8	424	part001.c
-00027810	FUN_00027810	32	part001.c
-00027838	FUN_00027838	38	part001.c
-00027868	src_OculusVideoPlayer_Android__00027868	182	part001.c
-00027928	FUN_00027928	30	part001.c
-00027994	src_OculusVideoPlayer_Android__00027994	96	part001.c
-000279fc	src_OculusVideoPlayer_Android__000279fc	86	part001.c
-00027a5c	src_OculusVideoPlayer_Android__00027a5c	54	part001.c
-00027a9c	src_OculusVideoPlayer_Android__00027a9c	86	part001.c
-00027afc	Java_com_oculus_video_OculusVideoPlayer_nativeCreateInstance	108	part001.c
-00027b80	Java_com_oculus_video_OculusVideoPlayer_nativeDestroyInstance	70	part001.c
-00027bc8	Java_com_oculus_video_OculusVideoPlayer_nativeSetJniVideoSurface	108	part001.c
-00027c48	Java_com_oculus_video_OculusVideoPlayer_nativeStartVideo	74	part001.c
-00027c92	Java_com_oculus_video_OculusVideoPlayer_nativeStopVideo	22	part001.c
-00027ca8	Java_com_oculus_video_OculusVideoPlayer_nativePauseVideo	22	part001.c
-00027cbe	Java_com_oculus_video_OculusVideoPlayer_nativeResumeVideo	22	part001.c
-00027cd4	Java_com_oculus_video_OculusVideoPlayer_nativeSetPosition	24	part001.c
-00027cec	Java_com_oculus_video_OculusVideoPlayer_nativeGetPosition	26	part001.c
-00027d06	Java_com_oculus_video_OculusVideoPlayer_nativeIsPlaybackBuffering	22	part001.c
-00027d1c	Java_com_oculus_video_OculusVideoPlayer_nativeGetComputedFrameRate	18	part001.c
-00027d2e	Java_com_oculus_video_OculusVideoPlayer_nativeGetVolume	20	part001.c
-00027d42	Java_com_oculus_video_OculusVideoPlayer_nativeSetVolume	32	part001.c
-00027d62	Java_com_oculus_video_OculusVideoPlayer_nativeGetPlaybackSpeed	20	part001.c
-00027d76	Java_com_oculus_video_OculusVideoPlayer_nativeSetPlaybackSpeed	30	part001.c
-00027d94	Java_com_oculus_video_OculusVideoPlayer_nativeGetEpochTimePosition	20	part001.c
-00027da8	Java_com_oculus_video_OculusVideoPlayer_nativeGetBufferedPosition	26	part001.c
-00027dc2	Java_com_oculus_video_OculusVideoPlayer_nativeGetState	18	part001.c
-00027dd4	Java_com_oculus_video_OculusVideoPlayer_nativeIsAudioVirtualizationEnabled	32	part001.c
-00027df4	Java_com_oculus_video_OculusVideoPlayer_nativeSetAudioVirtualizationEnabled	56	part001.c
-00027e2c	Java_com_oculus_video_OculusVideoPlayer_nativeGetDisableAnalyticsVideoSourceRedaction	32	part001.c
-00027e4c	Java_com_oculus_video_OculusVideoPlayer_nativeSetDisableAnalyticsVideoSourceRedaction	56	part001.c
-00027e84	Java_com_oculus_video_OculusVideoPlayer_nativeOnRender	54	part001.c
-00027eba	Java_com_oculus_video_OculusVideoPlayer_nativeUpdateFrame	394	part001.c
-00028044	Java_com_oculus_video_OculusVideoPlayer_00024OesSurfaceManager_nativeSetVideoSurface	102	part001.c
-000280bc	ovrVideo_ImageStereoModeFromString	136	part001.c
-00028168	ovrVideo_FullRect3DFromString	62	part001.c
-000281b8	ovrVideo_ImageStereoModeToString	80	part001.c
-00028230	ovrVideo_ProjectionTypeFromString	196	part001.c
-00028324	ovrVideo_ProjectionTypeToString	22	part001.c
-00028344	ovrVideo_VideoPlayerStateToString	22	part001.c
-00028364	ovrVideo_VideoStreamingSecurityLevelFromString	58	part001.c
-000283ac	ovrVideo_VideoStreamingSecurityLevelToString	28	part001.c
-000283d4	FUN_000283d4	56	part001.c
-00028418	FUN_00028418	28	part001.c
-00028440	FUN_00028440	78	part001.c
-000284a0	FUN_000284a0	128	part001.c
-00028538	FUN_00028538	104	part001.c
-000285a0	src_TaskQueue__000285a0	498	part001.c
-000287d4	FUN_000287d4	98	part001.c
-00028858	FUN_00028858	102	part001.c
-000288e0	src_TaskQueue__000288e0	446	part001.c
-00028ad0	FUN_00028ad0	80	part001.c
-00028b40	src_TaskQueue__00028b40	110	part001.c
-00028bbc	FUN_00028bbc	54	part001.c
-00028bf2	FUN_00028bf2	106	part001.c
-00028c7c	FUN_00028c7c	68	part001.c
-00028cc0	FUN_00028cc0	14	part001.c
-00028cd0	FUN_00028cd0	190	part001.c
-00028d94	FUN_00028d94	30	part001.c
-00028db4	FUN_00028db4	250	part001.c
-00028eee	FUN_00028eee	92	part001.c
-00028f4a	FUN_00028f4a	1418	part001.c
-00029630	FUN_00029630	456	part001.c
-00029862	FUN_00029862	34	part001.c
-0002994e	FUN_0002994e	36	part001.c
-00029974	FUN_00029974	188	part001.c
-00029a34	FUN_00029a34	190	part001.c
-00029af8	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeCreate	20	part001.c
-00029b1c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeConfigure	280	part001.c
-00029c38	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeInitialize	20	part001.c
-00029c4c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeIsInitialized	20	part001.c
-00029c60	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWriteTbe442	64	part001.c
-00029ca0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWrite	186	part001.c
-00029d60	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWriteVirtualizer	134	part001.c
-00029d8c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetAudioMix	224	part001.c
-00029db0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetPlaybackHeadPosition	82	part001.c
-00029dc2	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetVolume	60	part001.c
-00029dd8	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetListenerOrientation	118	part001.c
-00029e4e	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeEnableFocus	38	part001.c
-00029e66	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetFocusProperties	46	part001.c
-00029e86	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetOffFocusLeveldB	36	part001.c
-00029e9c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetFocusWidthDegrees	36	part001.c
-00029eb2	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeHandleEndOfStream	46	part001.c
-00029ec0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetBufferUnderrunCount	24	part001.c
-00029ed0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativePlay	74	part001.c
-00029ede	Java_com_oculus_video_audio_TbeAudioSpatializer_nativePause	60	part001.c
-00029eec	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeReset	70	part001.c
-00029efa	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeDestroy	32	part001.c
-00029f1c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeConvert6To4Channel	328	part001.c
-0002a068	FUN_0002a068	434	part001.c
-0002a21c	_INIT_0	520	part001.c
-0002a460	FUN_0002a460	298	part001.c
-0002a59c	FUN_0002a59c	5676	part001.c
-0002bf94	FUN_0002bf94	304	part001.c
-0002c0c4	FUN_0002c0c4	7910	part001.c
-0002ee88	FUN_0002ee88	342	part001.c
-0002f01c	FUN_0002f01c	450	part001.c
-0002f224	FUN_0002f224	408	part001.c
-0002f470	FUN_0002f470	294	part001.c
-0002f658	FUN_0002f658	284	part001.c
-0002f788	FUN_0002f788	256	part001.c
-0002f89c	FUN_0002f89c	256	part001.c
-0002f9b0	FUN_0002f9b0	254	part001.c
-0002fac4	FUN_0002fac4	100	part001.c
-0002fb40	FUN_0002fb40	16	part001.c
-0002fb50	FUN_0002fb50	154	part001.c
-0002fc18	FUN_0002fc18	272	part001.c
-0002fd74	FUN_0002fd74	188	part001.c
-0002fe78	FUN_0002fe78	194	part001.c
-0002ff94	FUN_0002ff94	38	part001.c
-0002ffc8	FUN_0002ffc8	188	part001.c
-000300cc	FUN_000300cc	214	part001.c
-000301ec	FUN_000301ec	286	part001.c
-0003035c	FUN_0003035c	208	part001.c
-00030480	FUN_00030480	2180	part001.c
-00030b94	FUN_00030b94	8	part001.c
-00030ba8	FUN_00030ba8	956	part001.c
-0003123c	FUN_0003123c	28	part001.c
-00031258	FUN_00031258	614	part001.c
-000314c4	FUN_000314c4	310	part001.c
-000315fa	FUN_000315fa	924	part001.c
-00031996	FUN_00031996	96	part001.c
-000319f6	FUN_000319f6	6	part001.c
-000319fc	FUN_000319fc	54	part001.c
-00031a32	FUN_00031a32	114	part001.c
-00031aba	FUN_00031aba	130	part001.c
-00031b5c	FUN_00031b5c	536	part001.c
-00031d74	FUN_00031d74	88	part001.c
-00031e00	FUN_00031e00	234	part001.c
-00031f38	FUN_00031f38	6	part001.c
-00031f3e	FUN_00031f3e	54	part001.c
-00031f74	FUN_00031f74	6	part001.c
-00031f7a	FUN_00031f7a	42	part001.c
-00031fa4	FUN_00031fa4	116	part001.c
-00032018	FUN_00032018	120	part001.c
-00032090	FUN_00032090	164	part001.c
-00032134	FUN_00032134	84	part001.c
-000321b8	FUN_000321b8	210	part001.c
-000322d0	FUN_000322d0	116	part001.c
-0003235a	FUN_0003235a	130	part001.c
-000323ea	FUN_000323ea	194	part001.c
-000324e8	FUN_000324e8	158	part001.c
-000325c0	FUN_000325c0	214	part001.c
-000326e4	FUN_000326e4	174	part001.c
-000327a4	FUN_000327a4	154	part001.c
-0003287c	FUN_0003287c	148	part001.c
-0003297c	FUN_0003297c	864	part001.c
-00032e08	FUN_00032e08	902	part001.c
-00033030	FUN_00033030	224	part001.c
-00033110	FUN_00033110	1510	part001.c
-00033cec	FUN_00033cec	196	part001.c
-00033db0	FUN_00033db0	198	part001.c
-00033ec8	FUN_00033ec8	2418	part001.c
-000349c0	FUN_000349c0	166	part001.c
-00034a84	FUN_00034a84	376	part001.c
-00034c9c	FUN_00034c9c	966	part001.c
-00035138	FUN_00035138	2774	part001.c
-00035da8	FUN_00035da8	162	part001.c
-00035e68	FUN_00035e68	116	part001.c
-00035eee	FUN_00035eee	256	part001.c
-00035fee	FUN_00035fee	472	part001.c
-000361c8	FUN_000361c8	464	part001.c
-000363e4	FUN_000363e4	352	part001.c
-00036544	FUN_00036544	304	part001.c
-000366a8	FUN_000366a8	466	part001.c
-000368c4	FUN_000368c4	192	part001.c
-00036984	FUN_00036984	196	part001.c
-00036a90	FUN_00036a90	46	part001.c
-00036ab8	FUN_00036ab8	484	part001.c
-00036ca8	FUN_00036ca8	38	part001.c
-00036cec	FUN_00036cec	240	part001.c
-00036de0	FUN_00036de0	112	part001.c
-00036e80	FUN_00036e80	600	part001.c
-0003715c	FUN_0003715c	102	part001.c
-000371c2	FUN_000371c2	656	part001.c
-00037452	FUN_00037452	114	part001.c
-000374d2	FUN_000374d2	392	part001.c
-0003765a	FUN_0003765a	392	part001.c
-000377e2	FUN_000377e2	394	part001.c
-0003796c	FUN_0003796c	390	part001.c
-00037af2	FUN_00037af2	430	part001.c
-00037cb2	FUN_00037cb2	392	part001.c
-00037e3c	FUN_00037e3c	48	part001.c
-00037e74	FUN_00037e74	42	part001.c
-00037ea8	FUN_00037ea8	42	part001.c
-00037edc	FUN_00037edc	42	part001.c
-00037f10	FUN_00037f10	42	part001.c
-00037f44	FUN_00037f44	196	part001.c
-0003805c	FUN_0003805c	396	part001.c
-00038214	FUN_00038214	336	part001.c
-00038384	FUN_00038384	194	part001.c
-00038448	FUN_00038448	240	part001.c
-0003853c	FUN_0003853c	192	part001.c
-000385fc	FUN_000385fc	246	part001.c
-000386f8	FUN_000386f8	164	part001.c
-0003879c	FUN_0003879c	238	part001.c
-00038890	FUN_00038890	194	part001.c
-00038954	FUN_00038954	246	part001.c
-00038a50	FUN_00038a50	240	part001.c
-00038b64	FUN_00038b64	258	part001.c
-00038c84	FUN_00038c84	194	part001.c
-00038d48	FUN_00038d48	246	part001.c
-00038e74	FUN_00038e74	8	part001.c
-00038e90	FUN_00038e90	190	part001.c
-00038f90	FUN_00038f90	228	part001.c
-000390b8	FUN_000390b8	124	part001.c
-00039168	FUN_00039168	130	part001.c
-000391f8	FUN_000391f8	104	part001.c
-0003926e	FUN_0003926e	110	part001.c
-000392ec	FUN_000392ec	370	part001.c
-00039480	src_VideoDirectDecoder__00039480	180	part001.c
-00039648	FUN_00039648	22	part001.c
-0003965e	FUN_0003965e	26	part001.c
-00039678	FUN_00039678	54	part001.c
-000396fc	src_VideoDirectDecoder__000396fc	262	part001.c
-00039908	FUN_00039908	92	part001.c
-000399a0	FUN_000399a0	152	part001.c
-00039a3c	src_VideoDirectDecoder__00039a3c	350	part001.c
-0003a698	FUN_0003a698	258	part001.c
-0003a852	FUN_0003a852	82	part001.c
-0003a99a	FUN_0003a99a	268	part001.c
-0003aabe	FUN_0003aabe	120	part001.c
-0003ab64	FUN_0003ab64	228	part001.c
-0003ac8e	FUN_0003ac8e	128	part001.c
-0003ad1c	FUN_0003ad1c	422	part001.c
-0003af08	FUN_0003af08	222	part001.c
-0003b000	FUN_0003b000	186	part001.c
-0003b0ba	FUN_0003b0ba	26	part001.c
-0003b0d4	FUN_0003b0d4	16	part001.c
-0003b0f4	FUN_0003b0f4	88	part001.c
-0003b14c	FUN_0003b14c	228	part001.c
-0003b230	FUN_0003b230	250	part001.c
-0003b51c	FUN_0003b51c	396	part001.c
-0003b6ac	FUN_0003b6ac	284	part001.c
-0003b812	FUN_0003b812	52	part001.c
-0003b86a	FUN_0003b86a	162	part001.c
-0003b90c	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeCreate	26	part001.c
-0003b934	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeStart	1280	part001.c
-0003b942	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeStop	32	part001.c
-0003b962	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeDestroy	46	part001.c
-0003b990	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeOnPositionReset	32	part001.c
-0003b9b0	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetFormat	146	part001.c
-0003ba42	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetOutputSurface	60	part001.c
-0003ba58	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeReleaseOutputSurface	16	part001.c
-0003ba68	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteBuffer	76	part001.c
-0003bab4	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteBufferWithCrypto	300	part001.c
-0003bbe0	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteCsdBuffer	160	part001.c
-0003bc38	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeRequestVideoBufferRelease	86	part001.c
-0003bc4c	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeRequestVideoBufferDrop	44	part001.c
-0003bc60	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeIsOutputStreamEnded	68	part001.c
-0003bc70	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeGetNextRenderBufferPresentationTime	94	part001.c
-0003bc86	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetNextVideoBufferInfoFlag	68	part001.c
-0003bc96	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeIsExtractedBufferReady	48	part001.c
-0003bca6	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeGetBuffersInCodecCount	32	part001.c
-0003bcb8	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeFetchLastRenderTextureSize	124	part001.c
-0003bd38	FUN_0003bd38	40	part001.c
-0003bd64	src_VideoPlayerAnalytics_Android__0003bd64	1112	part001.c
-0003c368	FUN_0003c368	28	part001.c
-0003c384	FUN_0003c384	52	part001.c
-0003c3cc	FUN_0003c3cc	58	part001.c
-0003c41c	src_VideoPlayerAnalytics_Android__0003c41c	296	part001.c
-0003c550	src_VideoPlayerAnalytics_Android__0003c550	78	part001.c
-0003c5a8	src_VideoPlayerAnalytics_Android__0003c5a8	218	part001.c
-0003c690	src_VideoPlayerAnalytics_Android__0003c690	168	part001.c
-0003c744	src_VideoPlayerAnalytics_Android__0003c744	74	part001.c
-0003c798	src_VideoPlayerAnalytics_Android__0003c798	74	part001.c
-0003c7ec	src_VideoPlayerAnalytics_Android__0003c7ec	74	part001.c
-0003c840	src_VideoPlayerAnalytics_Android__0003c840	74	part001.c
-0003c894	src_VideoPlayerAnalytics_Android__0003c894	78	part001.c
-0003c8ec	src_VideoPlayerAnalytics_Android__0003c8ec	74	part001.c
-0003c940	src_VideoPlayerAnalytics_Android__0003c940	78	part001.c
-0003c998	src_VideoPlayerAnalytics_Android__0003c998	120	part001.c
-0003ca18	src_VideoPlayerAnalytics_Android__0003ca18	78	part001.c
-0003ca70	src_VideoPlayerAnalytics_Android__0003ca70	330	part001.c
-0003cbd0	src_VideoPlayerAnalytics_Android__0003cbd0	322	part001.c
-0003ce0c	Java_com_oculus_video_analytics_VideoPlayerAnalytics_nativeReportAnalyticsEvent	86	part001.c
-0003ce68	FUN_0003ce68	96	part001.c
-0003ceec	FUN_0003ceec	30	part001.c
-0003cf0c	FUN_0003cf0c	172	part001.c
-0003cfc4	src_VideoPlayer_Android__0003cfc4	1944	part001.c
-0003d9d8	FUN_0003d9d8	30	part001.c
-0003da50	src_VideoPlayer_Android__0003da50	76	part001.c
-0003dab4	src_VideoPlayer_Android__0003dab4	168	part001.c
-0003db78	src_VideoPlayer_Android__0003db78	100	part001.c
-0003dbe4	src_VideoPlayer_Android__0003dbe4	66	part001.c
-0003dc30	src_VideoPlayer_Android__0003dc30	66	part001.c
-0003dc7c	src_VideoPlayer_Android__0003dc7c	112	part001.c
-0003dd04	src_VideoPlayer_Android__0003dd04	66	part001.c
-0003dd50	src_VideoPlayer_Android__0003dd50	68	part001.c
-0003dd9c	src_VideoPlayer_Android__0003dd9c	70	part001.c
-0003ddec	src_VideoPlayer_Android__0003ddec	66	part001.c
-0003de38	FUN_0003de38	30	part001.c
-0003deac	FUN_0003deac	30	part001.c
-0003df1c	src_VideoPlayer_Android__0003df1c	68	part001.c
-0003df68	FUN_0003df68	30	part001.c
-0003dfe0	src_VideoPlayer_Android__0003dfe0	62	part001.c
-0003e028	FUN_0003e028	30	part001.c
-0003e0a0	src_VideoPlayer_Android__0003e0a0	62	part001.c
-0003e0e8	src_VideoPlayer_Android__0003e0e8	68	part001.c
-0003e134	src_VideoPlayer_Android__0003e134	66	part001.c
-0003e180	src_VideoPlayer_Android__0003e180	108	part001.c
-0003e1f8	src_VideoPlayer_Android__0003e1f8	74	part001.c
-0003e320	src_VideoPlayer_Android__0003e320	86	part001.c
-0003e380	src_VideoPlayer_Android__0003e380	72	part001.c
-0003e3d0	src_VideoPlayer_Android__0003e3d0	160	part001.c
-0003e492	src_VideoPlayer_Android__0003e492	82	part001.c
-0003e4ec	src_VideoPlayer_Android__0003e4ec	78	part001.c
-0003e544	src_VideoPlayer_Android__0003e544	94	part001.c
-0003e5ac	src_VideoPlayer_Android__0003e5ac	94	part001.c
-0003e614	src_VideoPlayer_Android__0003e614	122	part001.c
-0003e6ac	FUN_0003e6ac	30	part001.c
-0003e6cc	Java_com_oculus_video_VideoPlayer_1Android_nativeUpdateVideo	152	part001.c
-0003e76c	Java_com_oculus_video_VideoPlayer_1Android_nativeSetVideoSize	124	part001.c
-0003e7f0	Java_com_oculus_video_VideoPlayer_1Android_nativeSeekFinished	24	part001.c
-0003e808	Java_com_oculus_video_VideoPlayer_1Android_nativeSetCameraMotion	222	part001.c
-0003e8e6	Java_com_oculus_video_VideoPlayer_1Android_nativeOnStartBuffering	24	part001.c
-0003e900	Java_com_oculus_video_VideoPlayer_1Android_nativePlaybackFailed	80	part001.c
-0003e958	Java_com_oculus_video_VideoPlayer_1Android_nativePlaybackFinished	48	part001.c
-0003e990	Java_com_oculus_video_VideoPlayer_1Android_nativePlayerReleased	48	part001.c
-0003e9c8	Java_com_oculus_video_VideoPlayer_1Android_nativeGetHeadOrientationMatrix	126	part001.c
-0003ea46	Java_com_oculus_video_VideoPlayer_1Android_nativeGetSubtitleSurface	22	part001.c
-0003eac0	FUN_0003eac0	28	part001.c
-0003eaec	src_VideoSession__0003eaec	588	part001.c
-0003ede4	FUN_0003ede4	106	part001.c
-0003ee84	FUN_0003ee84	112	part001.c
-0003eef4	src_VideoSession__0003eef4	108	part001.c
-0003efa4	src_VideoSession__0003efa4	174	part001.c
-0003f064	src_VideoSession__0003f064	98	part001.c
-0003f0d0	src_VideoSession__0003f0d0	194	part001.c
-0003f1ac	src_VideoSession__0003f1ac	296	part001.c
-0003f2f8	src_VideoSession__0003f2f8	270	part001.c
-0003f430	src_VideoSession__0003f430	160	part001.c
-0003f4e8	src_VideoSession__0003f4e8	240	part001.c
-0003f5ec	src_VideoSession__0003f5ec	78	part001.c
-0003f64c	src_VideoSession__0003f64c	78	part001.c
-0003f6ac	src_VideoSession__0003f6ac	196	part001.c
-0003f78c	FUN_0003f78c	54	part001.c
-0003f860	src_VideoSession__0003f860	192	part001.c
-0003f93c	src_VideoSession__0003f93c	136	part001.c
-0003f9d8	src_VideoSession__0003f9d8	126	part001.c
-0003fa60	src_VideoSession__0003fa60	60	part001.c
-0003faa4	FUN_0003faa4	36	part001.c
-0003fb08	FUN_0003fb08	78	part001.c
-0003fb5c	src_VideoSession__0003fb5c	90	part001.c
-0003fd48	src_VideoSession__0003fd48	458	part001.c
-0003ff38	FUN_0003ff38	130	part001.c
-0003ffba	FUN_0003ffba	10	part001.c
-0003ffc8	FUN_0003ffc8	438	part001.c
-000401c8	FUN_000401c8	4	part001.c
-000401cc	FUN_000401cc	12	part001.c
-000401d8	src_VideoSession__000401d8	86	part001.c
-00040238	FUN_00040238	614	part001.c
-000404c0	FUN_000404c0	32	part001.c
-000404e0	FUN_000404e0	368	part001.c
-00040658	FUN_00040658	450	part001.c
-00040820	FUN_00040820	80	part001.c
-00040870	FUN_00040870	52	part001.c
-000408a4	FUN_000408a4	152	part001.c
-0004093c	FUN_0004093c	832	part001.c
-00040a74	FUN_00040a74	34	part001.c
-00040aac	FUN_00040aac	350	part001.c
-00040c18	FUN_00040c18	222	part001.c
-00040d00	FUN_00040d00	226	part001.c
-00041050	FUN_00041050	34	part001.c
-00041094	FUN_00041094	34	part001.c
-000410bc	FUN_000410bc	36	part001.c
-000410f4	FUN_000410f4	30	part001.c
-00041118	FUN_00041118	784	part001.c
-000414b4	FUN_000414b4	568	part001.c
-00041734	FUN_00041734	636	part001.c
-000419b0	FUN_000419b0	34	part001.c
-00041aa4	FUN_00041aa4	54	part001.c
-00041c2c	FUN_00041c2c	100	part001.c
-00041c98	FUN_00041c98	288	part001.c
-00041dd0	FUN_00041dd0	900	part001.c
-0004218e	FUN_0004218e	270	part001.c
-0004229c	FUN_0004229c	34	part001.c
-000422d4	FUN_000422d4	34	part001.c
-0004230c	FUN_0004230c	420	part001.c
-000424b4	FUN_000424b4	264	part001.c
-000425c0	FUN_000425c0	190	part001.c
-00042684	FUN_00042684	116	part001.c
-0004270c	FUN_0004270c	84	part001.c
-00042774	FUN_00042774	200	part001.c
-0004283c	FUN_0004283c	34	part001.c
-000428fc	FUN_000428fc	34	part001.c
-00042934	FUN_00042934	322	part001.c
-00042ac4	FUN_00042ac4	464	part001.c
-00042d28	FUN_00042d28	168	part001.c
-00042e08	FUN_00042e08	34	part001.c
-00042e40	FUN_00042e40	116	part001.c
-00042ec0	FUN_00042ec0	48	part001.c
-00042ef8	FUN_00042ef8	54	part001.c
-00042f38	FUN_00042f38	68	part001.c
-00042f7c	FUN_00042f7c	48	part001.c
-00042fb4	FUN_00042fb4	54	part001.c
-00043058	FUN_00043058	48	part001.c
-00043090	FUN_00043090	54	part001.c
-000430d0	FUN_000430d0	144	part001.c
-00043160	FUN_00043160	48	part001.c
-00043198	FUN_00043198	54	part001.c
-000431d8	FUN_000431d8	104	part001.c
-00043240	FUN_00043240	122	part001.c
-000432ba	FUN_000432ba	432	part001.c
-0004346c	FUN_0004346c	194	part001.c
-00043604	FUN_00043604	192	part001.c
-000436da	FUN_000436da	1938	part001.c
-00043e84	FUN_00043e84	384	part001.c
-00044008	FUN_00044008	236	part001.c
-000440f4	FUN_000440f4	34	part001.c
-0004412c	FUN_0004412c	764	part001.c
-0004442e	FUN_0004442e	352	part001.c
-00044594	FUN_00044594	144	part001.c
-00044624	FUN_00044624	654	part001.c
-000448e8	FUN_000448e8	250	part001.c
-00044a38	FUN_00044a38	730	part001.c
-00044d4c	FUN_00044d4c	340	part001.c
-00044ea4	FUN_00044ea4	34	part001.c
-00044edc	FUN_00044edc	280	part001.c
-00044ff4	FUN_00044ff4	240	part001.c
-000450fc	FUN_000450fc	34	part001.c
-00045134	FUN_00045134	196	part001.c
-000451f8	FUN_000451f8	216	part001.c
-000452d0	FUN_000452d0	34	part001.c
-00045308	FUN_00045308	316	part001.c
-000454a4	FUN_000454a4	132	part001.c
-00045580	FUN_00045580	34	part001.c
-000455b8	FUN_000455b8	34	part001.c
-000455f0	FUN_000455f0	52	part001.c
-0004562c	FUN_0004562c	70	part001.c
-00045670	FUN_00045670	322	part001.c
-000457b2	FUN_000457b2	112	part001.c
-00045854	FUN_00045854	34	part001.c
-0004588c	FUN_0004588c	338	part001.c
-000459e8	FUN_000459e8	414	part001.c
-00045b88	FUN_00045b88	158	part001.c
-00045c2c	FUN_00045c2c	56	part001.c
-00045cd0	FUN_00045cd0	356	part001.c
-00045e48	FUN_00045e48	50	part001.c
-00045ed4	FUN_00045ed4	134	part001.c
-00045fb4	FUN_00045fb4	392	part001.c
-0004613c	FUN_0004613c	1560	part001.c
-00046794	FUN_00046794	1150	part001.c
-00046c4c	FUN_00046c4c	250	part001.c
-00046d80	FUN_00046d80	202	part001.c
-00046e4c	FUN_00046e4c	774	part001.c
-00047190	FUN_00047190	264	part001.c
-00047298	FUN_00047298	196	part001.c
-0004735c	FUN_0004735c	250	part001.c
-00047490	FUN_00047490	48	part001.c
-000474e0	_INIT_1	52	part001.c
-00047528	FUN_00047528	62	part001.c
-000475f4	FUN_000475f4	160	part001.c
-000476bc	FUN_000476bc	26	part001.c
-000476e0	FUN_000476e0	298	part001.c
-00047838	FUN_00047838	78	part001.c
-00047888	FUN_00047888	1764	part001.c
-00047fd4	FUN_00047fd4	6	part001.c
-00047fda	FUN_00047fda	36	part001.c
-00048000	FUN_00048000	100	part001.c
-000480bc	FUN_000480bc	258	part001.c
-000481c4	FUN_000481c4	44	part001.c
-00048200	FUN_00048200	36	part001.c
-00048228	FUN_00048228	260	part001.c
-0004833c	FUN_0004833c	94	part001.c
-000483b0	FUN_000483b0	24	part001.c
-000483cc	FUN_000483cc	28	part001.c
-000483e8	FUN_000483e8	12	part001.c
-000483f4	FUN_000483f4	230	part001.c
-000483fa	FUN_000483fa	38	part001.c
-000484f4	FUN_000484f4	32	part001.c
-00048522	FUN_00048522	30	part001.c
-00048544	FUN_00048544	292	part001.c
-00048668	FUN_00048668	408	part001.c
-0004874c	FUN_0004874c	20	part001.c
-00048764	FUN_00048764	20	part001.c
-0004877c	FUN_0004877c	72	part001.c
-00048814	FUN_00048814	32	part001.c
-00048860	FUN_00048860	32	part001.c
-000488ac	FUN_000488ac	32	part001.c
-000488f8	FUN_000488f8	36	part001.c
-0004891c	FUN_0004891c	36	part001.c
-00048940	FUN_00048940	38	part001.c
-00048968	FUN_00048968	60	part001.c
-00048b68	FUN_00048b68	44	part001.c
-00048b98	FUN_00048b98	58	part001.c
-00048be8	FUN_00048be8	40	part001.c
-00048c20	FUN_00048c20	248	part001.c
-00048d20	FUN_00048d20	38	part001.c
-00048d50	FUN_00048d50	224	part001.c
-00048e34	FUN_00048e34	2	part001.c
-00048e38	FUN_00048e38	16	part001.c
-00048e48	FUN_00048e48	54	part001.c
-00048e80	FUN_00048e80	74	part001.c
-00049090	memcpy	4	part001.c
-00049094	memmove	4	part001.c
-00049098	FUN_00049098	10	part001.c
-000490a4	FUN_000490a4	20	part001.c
-000490ac	FUN_000490ac	20	part001.c
-000490c0	FUN_000490c0	540	part001.c
-000492dc	FUN_000492dc	16	part001.c
-000492f8	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegDecode	12	part001.c
-00049304	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetChannelCount	12	part001.c
-00049310	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetSampleRate	12	part001.c
-0004931c	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegReset	12	part001.c
-00049328	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegRelease	12	part001.c
-00049334	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegGetVersion	12	part001.c
-00049340	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegHasDecoder	12	part001.c
-000493e8	memcpy	12	part001.c
-000493f4	memmove	12	part001.c
-00049440	__cxa_atexit	12	part001.c
-00049460	strlen	12	part001.c
-00049470	__wrap__Znwj	12	part001.c
-00049480	__wrap__ZdlPv	12	part001.c
-00049490	__throw_length_error	12	part001.c
-000494a0	__wrap__Unwind_Resume	12	part001.c
-000494c0	append	12	part001.c
-000494d0	random_device	12	part001.c
-000494e0	operator()	12	part001.c
-000494f0	~random_device	12	part001.c
-00049500	clock_gettime	12	part001.c
-00049510	acos	12	part001.c
-00049520	sincos	12	part001.c
-00049540	__wrap__ZSt9terminatev	12	part001.c
-00049550	__throw_length_error	12	part001.c
-00049560	__wrap___cxa_allocate_exception	12	part001.c
-00049570	__wrap___cxa_throw	12	part001.c
-00049590	__wrap__ZNSt11logic_errorC2EPKc	12	part001.c
-000495a0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegInitialize	12	part001.c
-000495b0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegDecode	12	part001.c
-000495c0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetChannelCount	12	part001.c
-000495d0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetSampleRate	12	part001.c
-000495e0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegReset	12	part001.c
-000495f0	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegRelease	12	part001.c
-00049600	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegGetVersion	12	part001.c
-00049610	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegHasDecoder	12	part001.c
-00049620	assign	12	part001.c
-00049630	__release_weak	12	part001.c
-00049640	__stack_chk_fail	12	part001.c
-00049660	basic_string	12	part001.c
-00049670	strcpy	12	part001.c
-00049680	~__shared_weak_count	12	part001.c
-00049690	strcmp	12	part001.c
-000496a0	memcmp	12	part001.c
-000496b0	operator=	12	part001.c
-000496c0	abort	12	part001.c
-000496d0	__wrap__Znaj	12	part001.c
-000496e0	__wrap__ZdaPv	12	part001.c
-000496f0	now	12	part001.c
-00049700	TBE_DestroyAudioEngine	12	part001.c
-00049710	TBE_CreateAudioEngine	12	part001.c
-00049720	compare	12	part001.c
-00049730	to_string	12	part001.c
-00049740	stoi	12	part001.c
-00049750	insert	12	part001.c
-00049760	localeconv	12	part001.c
-00049770	assign	12	part001.c
-00049780	__wrap__ZNSt13runtime_errorC1EPKc	12	part001.c
-00049790	__wrap__ZNSt9exceptionD2Ev	12	part001.c
-000497a0	operator+	12	part001.c
-000497b0	append	12	part001.c
-000497c0	to_string	12	part001.c
-000497d0	__wrap__ZNSt13runtime_errorD1Ev	12	part001.c
-000497f0	resize	12	part001.c
-00049800	push_back	12	part001.c
-00049810	__vsnprintf_chk	12	part001.c
-00049820	__errno	12	part001.c
-00049830	strtoull	12	part001.c
-00049840	strtoll	12	part001.c
-00049850	strtod	12	part001.c
-00049860	__wrap__ZNSt13runtime_errorC1ERKS_	12	part001.c
-00049870	AMediaFormat_getInt32	12	part001.c
-00049880	AMediaFormat_getString	12	part001.c
-00049890	~mutex	12	part001.c
-000498a0	AMediaFormat_delete	12	part001.c
-000498b0	AMediaCrypto_delete	12	part001.c
-000498c0	AMediaCodec_delete	12	part001.c
-000498d0	~thread	12	part001.c
-000498e0	__thread_struct	12	part001.c
-000498f0	pthread_create	12	part001.c
-00049900	__throw_system_error	12	part001.c
-00049910	~__thread_struct	12	part001.c
-00049920	join	12	part001.c
-00049930	lock	12	part001.c
-00049940	unlock	12	part001.c
-00049950	AMediaCodec_flush	12	part001.c
-00049960	pthread_self	12	part001.c
-00049970	pthread_setname_np	12	part001.c
-00049980	gettid	12	part001.c
-00049990	setpriority	12	part001.c
-000499a0	sleep_for	12	part001.c
-000499b0	AMediaCodec_releaseOutputBuffer	12	part001.c
-000499c0	AMediaCodec_releaseOutputBufferAtTime	12	part001.c
-000499d0	ANativeWindow_fromSurface	12	part001.c
-000499e0	AMediaCodec_createDecoderByType	12	part001.c
-000499f0	AMediaCodec_configure	12	part001.c
-00049a00	AMediaCodec_start	12	part001.c
-00049a10	ANativeWindow_release	12	part001.c
-00049a20	AMediaCodec_dequeueInputBuffer	12	part001.c
-00049a30	AMediaCodec_getInputBuffer	12	part001.c
-00049a40	AMediaCodecCryptoInfo_new	12	part001.c
-00049a50	AMediaCodec_queueSecureInputBuffer	12	part001.c
-00049a60	AMediaCodecCryptoInfo_delete	12	part001.c
-00049a70	AMediaCodec_queueInputBuffer	12	part001.c
-00049a80	AMediaCodec_dequeueOutputBuffer	12	part001.c
-00049a90	AMediaFormat_new	12	part001.c
-00049aa0	AMediaFormat_setString	12	part001.c
-00049ab0	AMediaFormat_setInt32	12	part001.c
-00049ac0	AMediaCrypto_new	12	part001.c
-00049ad0	AMediaFormat_setBuffer	12	part001.c
-00049ae0	AMediaCodec_getOutputFormat	12	part001.c
-00049af0	__thread_local_data	12	part001.c
-00049b00	pthread_setspecific	12	part001.c
-00049b10	__vsprintf_chk	12	part001.c
-00049b20	init	12	part001.c
-00049b30	basic_streambuf	12	part001.c
-00049b40	operator<<	12	part001.c
-00049b50	str	12	part001.c
-00049b60	~basic_streambuf	12	part001.c
-00049b70	~basic_ostream	12	part001.c
-00049b80	~basic_ios	12	part001.c
-00049b90	~locale	12	part001.c
-00049ba0	locale	12	part001.c
-00049bb0	use_facet	12	part001.c
-00049bc0	round	12	part001.c
-00049bd0	regex_error	12	part001.c
-00049be0	locale	12	part001.c
-00049bf0	operator=	12	part001.c
-00049c00	name	12	part001.c
-00049c10	compare	12	part001.c
-00049c20	__get_collation_name	12	part001.c
-00049c30	__get_classname	12	part001.c
-00049c40	malloc	12	part001.c
-00049c60	free	12	part001.c
-00049c70	__wrap___cxa_guard_acquire	12	part001.c
-00049c80	__wrap___cxa_guard_release	12	part001.c
-00049c90	__strchr_chk	12	part001.c
-00049ca0	vsnprintf	12	part001.c
-00049cb0	floor	12	part001.c
-00049cc0	strlcpy	12	part001.c
-00049cd0	__android_log_vprint	12	part001.c
-00049ce0	__android_log_write	12	part001.c
-00049cf0	__android_log_assert	12	part001.c
-00049d00	pthread_mutexattr_init	12	part001.c
-00049d10	pthread_mutexattr_settype	12	part001.c
-00049d20	pthread_mutex_init	12	part001.c
-00049d30	pthread_mutex_destroy	12	part001.c
-00049d40	pthread_mutex_lock	12	part001.c
-00049d50	pthread_mutex_unlock	12	part001.c
-00049d60	pthread_cond_broadcast	12	part001.c
-00049d70	gettimeofday	12	part001.c
-00049d80	pthread_cond_timedwait	12	part001.c
-00049d90	pthread_cond_wait	12	part001.c
-00049da0	pthread_cond_init	12	part001.c
-00049db0	pthread_cond_destroy	12	part001.c
-00049dc0	memcpy	12	part001.c
-00049dd0	memmove	12	part001.c
-0004f000	__cxa_atexit	1	part001.c
-0004f004	__cxa_finalize	1	part001.c
-0004f008	__register_atfork	1	part001.c
-0004f00c	__throw_length_error	1	part001.c
-0004f010	append	1	part001.c
-0004f014	strlen	1	part001.c
-0004f018	str	1	part001.c
-0004f01c	append	1	part001.c
-0004f020	insert	1	part001.c
-0004f024	~basic_ostream	1	part001.c
-0004f028	operator<<	1	part001.c
-0004f02c	random_device	1	part001.c
-0004f030	~random_device	1	part001.c
-0004f034	operator()	1	part001.c
-0004f038	basic_streambuf	1	part001.c
-0004f03c	~basic_streambuf	1	part001.c
-0004f040	init	1	part001.c
-0004f044	~basic_ios	1	part001.c
-0004f054	acos	1	part001.c
-0004f058	clock_gettime	1	part001.c
-0004f05c	sincos	1	part001.c
-0004f060	__throw_length_error	1	part001.c
-0004f064	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegDecode	1	part001.c
-0004f068	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetChannelCount	1	part001.c
-0004f06c	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegGetSampleRate	1	part001.c
-0004f070	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegInitialize	1	part001.c
-0004f074	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegRelease	1	part001.c
-0004f078	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegReset	1	part001.c
-0004f07c	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegGetVersion	1	part001.c
-0004f080	Java_com_google_android_exoplayer2_ext_ffmpeg_FfmpegLibrary_ffmpegHasDecoder	1	part001.c
-0004f084	assign	1	part001.c
-0004f088	basic_string	1	part001.c
-0004f08c	~basic_string	1	part001.c
-0004f090	operator=	1	part001.c
-0004f094	__release_weak	1	part001.c
-0004f098	~__shared_weak_count	1	part001.c
-0004f0a0	__stack_chk_fail	1	part001.c
-0004f0a8	memcmp	1	part001.c
-0004f0ac	strcmp	1	part001.c
-0004f0b0	strcpy	1	part001.c
-0004f0b4	abort	1	part001.c
-0004f0b8	now	1	part001.c
-0004f0bc	TBE_CreateAudioEngine	1	part001.c
-0004f0c0	TBE_DestroyAudioEngine	1	part001.c
-0004f0c4	compare	1	part001.c
-0004f0c8	__get_deleter	1	part001.c
-0004f0cc	assign	1	part001.c
-0004f0d0	resize	1	part001.c
-0004f0d4	push_back	1	part001.c
-0004f0d8	stoi	1	part001.c
-0004f0dc	to_string	1	part001.c
-0004f0e0	to_string	1	part001.c
-0004f0e4	operator+	1	part001.c
-0004f0e8	__errno	1	part001.c
-0004f0ec	__vsnprintf_chk	1	part001.c
-0004f0f0	localeconv	1	part001.c
-0004f0f4	strtod	1	part001.c
-0004f0f8	strtoll	1	part001.c
-0004f0fc	strtoull	1	part001.c
-0004f118	AMediaCodecCryptoInfo_delete	1	part001.c
-0004f11c	AMediaCodecCryptoInfo_new	1	part001.c
-0004f120	AMediaCodec_configure	1	part001.c
-0004f124	AMediaCodec_createDecoderByType	1	part001.c
-0004f128	AMediaCodec_delete	1	part001.c
-0004f12c	AMediaCodec_dequeueInputBuffer	1	part001.c
-0004f130	AMediaCodec_dequeueOutputBuffer	1	part001.c
-0004f134	AMediaCodec_flush	1	part001.c
-0004f138	AMediaCodec_getInputBuffer	1	part001.c
-0004f13c	AMediaCodec_getOutputFormat	1	part001.c
-0004f140	AMediaCodec_queueInputBuffer	1	part001.c
-0004f144	AMediaCodec_queueSecureInputBuffer	1	part001.c
-0004f148	AMediaCodec_releaseOutputBuffer	1	part001.c
-0004f14c	AMediaCodec_releaseOutputBufferAtTime	1	part001.c
-0004f150	AMediaCodec_start	1	part001.c
-0004f154	AMediaCrypto_delete	1	part001.c
-0004f158	AMediaCrypto_new	1	part001.c
-0004f15c	AMediaFormat_delete	1	part001.c
-0004f160	AMediaFormat_getInt32	1	part001.c
-0004f164	AMediaFormat_getString	1	part001.c
-0004f168	AMediaFormat_new	1	part001.c
-0004f16c	AMediaFormat_setBuffer	1	part001.c
-0004f170	AMediaFormat_setInt32	1	part001.c
-0004f174	AMediaFormat_setString	1	part001.c
-0004f178	ANativeWindow_fromSurface	1	part001.c
-0004f17c	ANativeWindow_release	1	part001.c
-0004f180	sleep_for	1	part001.c
-0004f184	__thread_struct	1	part001.c
-0004f188	~__thread_struct	1	part001.c
-0004f18c	__thread_local_data	1	part001.c
-0004f190	__throw_system_error	1	part001.c
-0004f194	lock	1	part001.c
-0004f198	unlock	1	part001.c
-0004f19c	~mutex	1	part001.c
-0004f1a0	join	1	part001.c
-0004f1a4	~thread	1	part001.c
-0004f1a8	gettid	1	part001.c
-0004f1ac	pthread_create	1	part001.c
-0004f1b0	pthread_self	1	part001.c
-0004f1b4	pthread_setname_np	1	part001.c
-0004f1b8	pthread_setspecific	1	part001.c
-0004f1bc	setpriority	1	part001.c
-0004f1c0	__vsprintf_chk	1	part001.c
-0004f1c4	compare	1	part001.c
-0004f1c8	__exec	1	part001.c
-0004f1cc	name	1	part001.c
-0004f1d0	use_facet	1	part001.c
-0004f1d4	regex_error	1	part001.c
-0004f1d8	~regex_error	1	part001.c
-0004f1dc	operator=	1	part001.c
-0004f1e0	__get_classname	1	part001.c
-0004f1e4	__get_collation_name	1	part001.c
-0004f1ec	locale	1	part001.c
-0004f1f0	locale	1	part001.c
-0004f1f4	~locale	1	part001.c
-0004f200	round	1	part001.c
-0004f204	free	1	part001.c
-0004f208	malloc	1	part001.c
-0004f20c	realloc	1	part001.c
-0004f210	__strchr_chk	1	part001.c
-0004f214	floor	1	part001.c
-0004f218	strlcpy	1	part001.c
-0004f21c	vsnprintf	1	part001.c
-0004f220	__android_log_assert	1	part001.c
-0004f224	__android_log_vprint	1	part001.c
-0004f228	__android_log_write	1	part001.c
-0004f22c	gettimeofday	1	part001.c
-0004f230	pthread_cond_broadcast	1	part001.c
-0004f234	pthread_cond_destroy	1	part001.c
-0004f238	pthread_cond_init	1	part001.c
-0004f23c	pthread_cond_timedwait	1	part001.c
-0004f240	pthread_cond_wait	1	part001.c
-0004f244	pthread_mutex_destroy	1	part001.c
-0004f248	pthread_mutex_init	1	part001.c
-0004f24c	pthread_mutex_lock	1	part001.c
-0004f250	pthread_mutex_unlock	1	part001.c
-0004f254	pthread_mutexattr_init	1	part001.c
-0004f258	pthread_mutexattr_settype	1	part001.c
-0004f25c	memcpy	1	part001.c
-0004f264	__wrap___cxa_begin_catch	1	part001.c
-0004f270	__wrap___cxa_allocate_exception	1	part001.c
-0004f274	__wrap__ZNSt13runtime_errorC1ERKS_	1	part001.c
-0004f278	__wrap___cxa_guard_release	1	part001.c
-0004f27c	__wrap__ZdlPv	1	part001.c
-0004f280	__wrap__ZdaPv	1	part001.c
-0004f284	__wrap__ZNKSt9exception4whatEv	1	part001.c
-0004f288	__wrap__ZNSt13runtime_errorD1Ev	1	part001.c
-0004f28c	__wrap__ZNSt9exceptionD2Ev	1	part001.c
-0004f294	__wrap___gxx_personality_v0	1	part001.c
-0004f298	__wrap__Unwind_Resume	1	part001.c
-0004f29c	__wrap___cxa_throw	1	part001.c
-0004f2a0	__wrap___cxa_free_exception	1	part001.c
-0004f2a4	__wrap__Znaj	1	part001.c
-0004f2a8	__wrap__ZNKSt13runtime_error4whatEv	1	part001.c
-0004f2ac	__wrap__Znwj	1	part001.c
-0004f2b0	__wrap__ZSt9terminatev	1	part001.c
-0004f2b8	__wrap__ZNSt11logic_errorC2EPKc	1	part001.c
-0004f2bc	__wrap__ZNSt12length_errorD1Ev	1	part001.c
-0004f2c0	__wrap___cxa_guard_acquire	1	part001.c
-0004f2c4	__wrap__ZNSt13runtime_errorC1EPKc	1	part001.c
-0004f2cc	memmove	1	part001.c
-0004f2d0	memset	1	part001.c
+address	name	size	chunk	strings_referenced
+000207a0	entry	24	part001.c	
+000207b0	FUN_000207b0	4	part001.c	
+000207f4	FUN_000207f4	20	part001.c	
+00020808	FUN_00020808	88	part001.c	
+00020860	FUN_00020860	394	part001.c	"_count" | "_std_dev"
+00020a18	FUN_00020a18	162	part001.c	
+00020abc	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::Deque<ovrVideo::HeadPosePredictor::PredictionModel>	598	part001.c	"/dev/urandom"
+00020d54	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::Deque<ovrVideo::HeadPosePredictor::PredictionModel>	34	part001.c	
+00020d84	FUN_00020d84	10	part001.c	
+00020d8e	FUN_00020d8e	446	part001.c	
+00020f56	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction7	28	part001.c	
+00020f72	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction3	46	part001.c	
+00020fa0	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction8	24	part001.c	
+00020fb8	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction6	44	part001.c	
+00020fe8	FUN_00020fe8	1730	part001.c	
+000216e8	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction9	4	part001.c	
+000216f4	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::~Deque<ovrVideo::HeadPosePredictor::PredictionModel>	40	part001.c	
+00021728	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction4	44	part001.c	
+00021754	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction5	44	part001.c	
+00021780	ovrVideo::Deque<ovrVideo::HeadPosePredictor::PredictionModel>::vfunction10	4	part001.c	
+00021794	FUN_00021794	222	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00021894	FUN_00021894	186	part001.c	
+00021950	FUN_00021950	36	part001.c	
+0002198c	FUN_0002198c	18	part001.c	
+000219a4	Java_com_oculus_android_exoplayer2_ext_ffmpeg_FfmpegDecoder_ffmpegInitialize	20	part001.c	
+000219d4	ovrVideo_CreateOculusVideoPlayer	28	part001.c	
+000219fe	ovrVideo_DestroyOculusVideoPlayer	12	part001.c	
+00021a10	FUN_00021a10	472	part001.c	
+00021e3c	ovrVideo::OculusVideoPlayerImpl::vfunction1_for_OculusVideoPlayer	450	part001.c	
+0002206c	ovrVideo::OculusVideoPlayerImpl::vfunction52_for_OculusVideoPlayer	8	part001.c	
+00022074	ovrVideo::OculusVideoPlayerImpl::vfunction1_for_EventListener	6	part001.c	
+0002207a	ovrVideo::OculusVideoPlayerImpl::vfunction1_for_EventListener	6	part001.c	
+00022080	ovrVideo::OculusVideoPlayerImpl::vfunction2_for_OculusVideoPlayer	14	part001.c	
+0002208e	ovrVideo::OculusVideoPlayerImpl::vfunction2_for_EventListener	16	part001.c	
+0002209e	ovrVideo::OculusVideoPlayerImpl::vfunction2_for_EventListener	16	part001.c	
+000220ae	ovrVideo::OculusVideoPlayerImpl::vfunction3_for_OculusVideoPlayer	28	part001.c	
+000220ca	ovrVideo::OculusVideoPlayerImpl::vfunction4_for_OculusVideoPlayer	12	part001.c	
+000220d8	ovrVideo::OculusVideoPlayerImpl::vfunction7_for_OculusVideoPlayer	1066	part001.c	"enableAudioVirtualization" | "enableDataCache" | "enableFastSeek" | "enableOzABRConfig" | "enableEarlyFrameRelease" | "enableChromiumDebugLog" | "enableABR4VBR" | "enableSmoothTrackSelectionOverride" | "disableAnalyticsVideoSourceRedaction"
+00022590	ovrVideo::OculusVideoPlayerImpl::vfunction10_for_OculusVideoPlayer	182	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "FlushTaskQueue timed out"
+00022658	ovrVideo::OculusVideoPlayerImpl::vfunction11_for_OculusVideoPlayer	12	part001.c	
+00022664	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>	334	part001.c	
+000227c0	ovrVideo::OculusVideoPlayerImpl::vfunction53_for_OculusVideoPlayer	778	part001.c	
+00022b00	ovrVideo::OculusVideoPlayerImpl::vfunction3_for_EventListener	6	part001.c	
+00022b08	ovrVideo::OculusVideoPlayerImpl::vfunction54_for_OculusVideoPlayer	396	part001.c	
+00022cc0	FUN_00022cc0	400	part001.c	"Video failed to start" | "Unsupported video" | "allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00022e88	ovrVideo::OculusVideoPlayerImpl::vfunction4_for_EventListener	1	part001.c	
+00022e8e	FUN_00022e8e	84	part001.c	
+00022ef6	FUN_00022ef6	2	part001.c	
+00022ef8	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>	118	part001.c	
+00022f94	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>	112	part001.c	
+00023028	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>	112	part001.c	
+000230bc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>	112	part001.c	
+00023150	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>	112	part001.c	
+000231e4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>	120	part001.c	
+00023280	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>	130	part001.c	
+00023328	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>	118	part001.c	
+000233c4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>	118	part001.c	
+00023460	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>_Constructor_or_Destructor	340	part001.c	
+000235c4	ovrVideo::OculusVideoPlayerImpl::vfunction55_for_OculusVideoPlayer	406	part001.c	"Task queue is full"
+0002379c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>_Constructor_or_Destructor	340	part001.c	
+00023900	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>	94	part001.c	
+00023984	ovrVideo::OculusVideoPlayerImpl::vfunction3_for_EventListener	6	part001.c	
+0002398c	FUN_0002398c	534	part001.c	
+00023bcc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>	144	part001.c	
+00023c80	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>	146	part001.c	
+00023d38	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>	128	part001.c	
+00023ddc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>	130	part001.c	
+00023e84	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>	94	part001.c	
+00023f08	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>	96	part001.c	
+00023f8c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>	94	part001.c	
+00024010	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>	96	part001.c	
+00024094	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>	94	part001.c	
+00024118	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>	96	part001.c	
+0002419c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>	132	part001.c	
+00024244	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>	140	part001.c	
+000242f4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>	132	part001.c	
+0002439c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>	140	part001.c	
+0002444c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>	112	part001.c	
+000244e0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>	118	part001.c	
+0002457c	ovrVideo::OculusVideoPlayerImpl::vfunction12_for_EventListener	6	part001.c	
+00024584	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>	94	part001.c	
+00024608	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>	96	part001.c	
+0002468c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>	96	part001.c	
+00024710	ovrVideo::OculusVideoPlayerImpl::vfunction26_for_OculusVideoPlayer	42	part001.c	
+0002473a	ovrVideo::OculusVideoPlayerImpl::vfunction8_for_OculusVideoPlayer	68	part001.c	
+00024780	ovrVideo::OculusVideoPlayerImpl::vfunction9_for_OculusVideoPlayer	196	part001.c	
+00024850	ovrVideo::OculusVideoPlayerImpl::vfunction25_for_OculusVideoPlayer	12	part001.c	
+0002485c	ovrVideo::OculusVideoPlayerImpl::vfunction46_for_OculusVideoPlayer	32	part001.c	
+0002487c	ovrVideo::OculusVideoPlayerImpl::vfunction29_for_OculusVideoPlayer	158	part001.c	
+0002491a	ovrVideo::OculusVideoPlayerImpl::vfunction42_for_OculusVideoPlayer	158	part001.c	
+000249b8	ovrVideo::OculusVideoPlayerImpl::vfunction45_for_OculusVideoPlayer	192	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00024a7c	ovrVideo::OculusVideoPlayerImpl::vfunction30_for_OculusVideoPlayer	6	part001.c	
+00024a82	ovrVideo::OculusVideoPlayerImpl::vfunction31_for_OculusVideoPlayer	8	part001.c	
+00024a8a	ovrVideo::OculusVideoPlayerImpl::vfunction43_for_OculusVideoPlayer	6	part001.c	
+00024a90	ovrVideo::OculusVideoPlayerImpl::vfunction44_for_OculusVideoPlayer	46	part001.c	
+00024abe	ovrVideo::OculusVideoPlayerImpl::vfunction49_for_OculusVideoPlayer	6	part001.c	
+00024ac4	ovrVideo::OculusVideoPlayerImpl::vfunction50_for_OculusVideoPlayer	46	part001.c	
+00024af2	ovrVideo::OculusVideoPlayerImpl::vfunction51_for_OculusVideoPlayer	6	part001.c	
+00024af8	ovrVideo::OculusVideoPlayerImpl::vfunction5_for_OculusVideoPlayer	24	part001.c	
+00024b14	ovrVideo::OculusVideoPlayerImpl::vfunction6_for_OculusVideoPlayer	14	part001.c	
+00024b22	ovrVideo::OculusVideoPlayerImpl::vfunction15_for_OculusVideoPlayer	94	part001.c	
+00024b32	ovrVideo::OculusVideoPlayerImpl::vfunction19_for_OculusVideoPlayer	12	part001.c	
+00024b3e	ovrVideo::OculusVideoPlayerImpl::vfunction20_for_OculusVideoPlayer	16	part001.c	
+00024b4e	ovrVideo::OculusVideoPlayerImpl::vfunction21_for_OculusVideoPlayer	14	part001.c	
+00024b5c	ovrVideo::OculusVideoPlayerImpl::vfunction27_for_OculusVideoPlayer	62	part001.c	
+00024ba0	ovrVideo::OculusVideoPlayerImpl::vfunction28_for_OculusVideoPlayer	56	part001.c	
+00024bd8	ovrVideo::OculusVideoPlayerImpl::vfunction32_for_OculusVideoPlayer	46	part001.c	
+00024c06	ovrVideo::OculusVideoPlayerImpl::vfunction34_for_OculusVideoPlayer	40	part001.c	
+00024c14	ovrVideo::OculusVideoPlayerImpl::vfunction35_for_OculusVideoPlayer	52	part001.c	
+00024c22	ovrVideo::OculusVideoPlayerImpl::vfunction36_for_OculusVideoPlayer	14	part001.c	
+00024c30	ovrVideo::OculusVideoPlayerImpl::vfunction38_for_OculusVideoPlayer	76	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - SelectVideoTrack: %d"
+00024c3e	ovrVideo::OculusVideoPlayerImpl::vfunction39_for_OculusVideoPlayer	14	part001.c	
+00024c4c	ovrVideo::OculusVideoPlayerImpl::vfunction40_for_OculusVideoPlayer	240	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - SelectSubtitle: language=%s"
+00024c5a	ovrVideo::OculusVideoPlayerImpl::vfunction41_for_OculusVideoPlayer	56	part001.c	
+00024c92	ovrVideo::OculusVideoPlayerImpl::vfunction47_for_OculusVideoPlayer	36	part001.c	
+00024cb6	ovrVideo::OculusVideoPlayerImpl::vfunction48_for_OculusVideoPlayer	44	part001.c	
+00024ce2	FUN_00024ce2	14	part001.c	
+00024cf0	FUN_00024cf0	22	part001.c	
+00024d30	ovrVideo::RefCountImplCore::vfunction2	4	part001.c	
+00024d34	nlohmann::detail::input_buffer_adapter::vfunction2	2	part001.c	
+00024d38	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1>,void(char_const*,bool)>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1>,void(char_const*,bool)>	24	part001.c	
+00024d54	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1>,void(char_const*,bool)>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1>,void(char_const*,bool)>	14	part001.c	
+00024d68	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>_Constructor_or_Destructor	336	part001.c	
+00024ec8	FUN_00024ec8	34	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl26RegisterComponentListenersEvE3$_1"
+00024f00	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>	28	part001.c	
+00024f20	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>::~__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>	34	part001.c	
+00024f48	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>	44	part001.c	
+00024f88	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1},std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::RegisterComponentListeners()::$_1::operator()(char_const*,bool)const::{lambda()#1}>,void()>	36	part001.c	
+00024fb0	FUN_00024fb0	14	part001.c	
+00024fbe	FUN_00024fbe	26	part001.c	
+00024fd8	src_OculusVideoPlayerImpl__00024fd8	208	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "CurrentSession was reset before analytics event dispatch!" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - State Changed: %s --> %s" | "%lld - state check failed: %s --> %s" | "%lld - Close failed"
+00025028	FUN_00025028	34	part001.c	"ZZN8ovrVideo21OculusVideoPlayerImpl26RegisterComponentListenersEvENK3$_1clEPKcbEUlvE_"
+00025060	FUN_00025060	6	part001.c	
+00025066	FUN_00025066	42	part001.c	
+00025090	FUN_00025090	110	part001.c	
+0002510c	FUN_0002510c	196	part001.c	
+000251d0	FUN_000251d0	330	part001.c	
+0002531c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>	28	part001.c	
+0002533c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>::~__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>	34	part001.c	
+00025364	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>	44	part001.c	
+000253a4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StartVideo(char_const*,ovrVideo::VideoPlayer*)::$_2>,void()>	36	part001.c	
+000253cc	FUN_000253cc	194	part001.c	"Video failed to process"
+000254b0	FUN_000254b0	34	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl10StartVideoEPKcPNS_11VideoPlayerEE3$_2"
+00025520	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>	44	part001.c	
+00025550	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetMute(bool)::$_3>,void()>	34	part001.c	
+00025578	src_OculusVideoPlayerImpl__00025578	170	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "PauseVideo - Session not found: %lld"
+0002565c	FUN_0002565c	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl7SetMuteEbE3$_3"
+00025694	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>	36	part001.c	
+000256bc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::PauseVideo()::$_4>,void()>	22	part001.c	
+000256d8	src_OculusVideoPlayerImpl__000256d8	152	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "PauseVideo - Session not found: %lld"
+000257ac	FUN_000257ac	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl10PauseVideoEvE3$_4"
+000257e4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>	36	part001.c	
+0002580c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::ResumeVideo()::$_5>,void()>	22	part001.c	
+00025828	src_OculusVideoPlayerImpl__00025828	152	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "ResumeVideo - Session not found: %lld"
+000258fc	FUN_000258fc	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl11ResumeVideoEvE3$_5"
+00025934	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>	36	part001.c	
+0002595c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StepVideo()::$_6>,void()>	22	part001.c	
+00025978	src_OculusVideoPlayerImpl__00025978	124	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp"
+00025a30	FUN_00025a30	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl9StepVideoEvE3$_6"
+00025a68	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>	36	part001.c	
+00025a90	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::BackStepVideo()::$_7>,void()>	22	part001.c	
+00025aac	src_OculusVideoPlayerImpl__00025aac	124	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "BackStepVideo - Session not found: %lld"
+00025b64	FUN_00025b64	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl13BackStepVideoEvE3$_7"
+00025b9c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>	36	part001.c	
+00025bc4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::StopVideo()::$_8>,void()>	22	part001.c	
+00025be0	src_OculusVideoPlayerImpl__00025be0	142	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "StopVideo - Session not found: %lld"
+00025cac	FUN_00025cac	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl9StopVideoEvE3$_8"
+00025ce4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>	44	part001.c	
+00025d14	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPlaybackSpeed(float)::$_9>,void()>	34	part001.c	
+00025d3c	src_OculusVideoPlayerImpl__00025d3c	134	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "SetPlaybackSpeed - Session not found: %lld"
+00025dfc	FUN_00025dfc	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl16SetPlaybackSpeedEfE3$_9"
+00025e34	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>	44	part001.c	
+00025e64	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::SetPosition(int)::$_10>,void()>	34	part001.c	
+00025e8c	src_OculusVideoPlayerImpl__00025e8c	162	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "SetPosition - Session not found: %lld"
+00025f68	FUN_00025f68	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl11SetPositionEiE4$_10"
+00025fa0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>	44	part001.c	
+00025fd0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::Jog(int)::$_11>,void()>	34	part001.c	
+00025ff8	src_OculusVideoPlayerImpl__00025ff8	138	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "Jog - Session not found: %lld"
+000260bc	FUN_000260bc	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl3JogEiE4$_11"
+000260f4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>	28	part001.c	
+00026114	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>::~__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>	34	part001.c	
+0002613c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>	54	part001.c	
+00026184	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::UpdateMediaSessionCustomAction(char_const*)::$_12>,void()>	38	part001.c	
+000261b0	FUN_000261b0	14	part001.c	
+000261be	FUN_000261be	26	part001.c	
+000261d8	src_OculusVideoPlayerImpl__000261d8	144	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "UpdateMediaSessionCustomAction - Session not found: %lld"
+000262a4	FUN_000262a4	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl30UpdateMediaSessionCustomActionEPKcE4$_12"
+000262dc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>	28	part001.c	
+000262fc	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>::~__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>	34	part001.c	
+00026324	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>	58	part001.c	
+00026370	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoUpdated(long_long,char_const*,ovrVideo::VideoPlayer::VideoUpdateReason)::$_13>,void()>	48	part001.c	
+000263a4	src_OculusVideoPlayerImpl__000263a4	130	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnVideoUpdated - Session not found: %lld"
+00026460	FUN_00026460	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl14OnVideoUpdatedExPKcNS_11VideoPlayer17VideoUpdateReasonEE4$_13"
+00026498	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>	68	part001.c	
+000264e0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoSizeChanged(long_long,ovrVideo::FrameSize_const&)::$_14>,void()>	56	part001.c	
+0002651c	src_OculusVideoPlayerImpl__0002651c	188	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnVideoSizeChanged - Session not found: %lld"
+0002661c	FUN_0002661c	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl18OnVideoSizeChangedExRKNS_9FrameSizeEE4$_14"
+00026654	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>	60	part001.c	
+00026694	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnCameraMotionData(long_long,long_long,ovrVideo::math::Vector3f_const&)::$_15>,void()>	50	part001.c	
+000267d8	FUN_000267d8	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl18OnCameraMotionDataExxRKNS_4math9Vector3f_EE4$_15"
+00026810	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>	36	part001.c	
+00026838	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStartBuffering(long_long)::$_16>,void()>	22	part001.c	
+00026854	src_OculusVideoPlayerImpl__00026854	148	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnStartBuffering - Session not found: %lld"
+00026924	FUN_00026924	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl16OnStartBufferingExE4$_16"
+0002695c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>	36	part001.c	
+00026984	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStopBuffering(long_long)::$_17>,void()>	22	part001.c	
+000269a0	src_OculusVideoPlayerImpl__000269a0	136	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnStopBuffering - Session not found: %lld"
+00026a64	FUN_00026a64	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl15OnStopBufferingExE4$_17"
+00026a9c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>	36	part001.c	
+00026ac4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnSeekDone(long_long)::$_18>,void()>	22	part001.c	
+00026ae0	src_OculusVideoPlayerImpl__00026ae0	124	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnSeekDone - Session not found: %lld"
+00026b98	FUN_00026b98	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl10OnSeekDoneExE4$_18"
+00026bd0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>	68	part001.c	
+00026c18	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnStreamingSample(long_long,long_long,long_long,long_long,long_long)::$_19>,void()>	56	part001.c	
+00026c54	src_OculusVideoPlayerImpl__00026c54	206	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "onStreamingSample - Session not found: %lld"
+00026d64	FUN_00026d64	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl17OnStreamingSampleExxxxxE4$_19"
+00026d9c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>	68	part001.c	
+00026de4	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnDroppedFrames(long_long,long_long,long_long,long_long,long_long)::$_20>,void()>	56	part001.c	
+00026e20	src_OculusVideoPlayerImpl__00026e20	206	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnDroppedFrames - Session not found: %lld"
+00026f30	FUN_00026f30	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl15OnDroppedFramesExxxxxE4$_20"
+00026f68	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>	52	part001.c	
+00026fa0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnVideoFormatChanged(long_long,long_long,float)::$_21>,void()>	38	part001.c	
+00026fcc	src_OculusVideoPlayerImpl__00026fcc	186	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnVideoFormatChanged - Session not found: %lld"
+000270c8	FUN_000270c8	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl20OnVideoFormatChangedExxfE4$_21"
+00027100	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>	28	part001.c	
+00027120	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>::~__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>	34	part001.c	
+00027148	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>	56	part001.c	
+00027194	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFailed(long_long,void*,char_const*)::$_22>,void()>	54	part001.c	
+000271c4	FUN_000271c4	14	part001.c	
+000271d2	FUN_000271d2	26	part001.c	
+000271ec	src_OculusVideoPlayerImpl__000271ec	146	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnPlaybackFailed - Session not found: %lld"
+000272b8	FUN_000272b8	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl16OnPlaybackFailedExPvPKcE4$_22"
+000272f0	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>	36	part001.c	
+00027318	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackFinished(long_long)::$_23>,void()>	22	part001.c	
+00027334	src_OculusVideoPlayerImpl__00027334	124	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnPlaybackFinished - Session not found: %lld"
+000273ec	FUN_000273ec	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl18OnPlaybackFinishedExE4$_23"
+00027424	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>	36	part001.c	
+0002744c	std::__ndk1::__function::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>::__func<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24,std::__ndk1::allocator<ovrVideo::OculusVideoPlayerImpl::OnPlaybackReleased(long_long)::$_24>,void()>	22	part001.c	
+00027468	src_OculusVideoPlayerImpl__00027468	136	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayerImpl.cpp" | "OnPlaybackReleased - Session not found: %lld"
+00027520	FUN_00027520	36	part001.c	"ZN8ovrVideo21OculusVideoPlayerImpl18OnPlaybackReleasedExE4$_24"
+00027558	ovrVideo::AndroidVideoSurface::AndroidVideoSurface	32	part001.c	
+00027580	ovrVideo::AndroidVideoSurface::~AndroidVideoSurface	38	part001.c	
+000275b0	ovrVideo::AndroidVideoSurface::vfunction3	30	part001.c	
+000275d8	ovrVideo::AndroidVideoSdkEventListener::AndroidVideoSdkEventListener	424	part001.c	"onStateChanged" | "(II)V" | "onVideoUpdated" | "(Ljava/lang/String;I)V" | "onVideoReset" | "(Ljava/lang/String;)V" | "onPlayerSelected" | "onAnalyticsEvent" | "onFrameSizeChanged" | "(IIFIIII)V" | "executeTextureCopy" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "Couldn't find %s methodID"
+00027810	ovrVideo::AndroidVideoSdkEventListener::AndroidVideoSdkEventListener	32	part001.c	
+00027838	ovrVideo::AndroidVideoSdkEventListener::~AndroidVideoSdkEventListener	38	part001.c	
+00027868	src_OculusVideoPlayer_Android__00027868	182	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+00027928	FUN_00027928	30	part001.c	
+00027948	ovrVideo::AndroidVideoSdkEventListener::vfunction3	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+00027994	ovrVideo::AndroidVideoSdkEventListener::vfunction6	96	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+000279fc	ovrVideo::AndroidVideoSdkEventListener::vfunction7	86	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+00027a5c	ovrVideo::AndroidVideoSdkEventListener::vfunction4	54	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+00027a9c	ovrVideo::AndroidVideoSdkEventListener::vfunction5	86	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OculusVideoPlayer_Android.cpp" | "Exception occurred in AndroidVideoSdkEventListener"
+00027afc	Java_com_oculus_video_OculusVideoPlayer_nativeCreateInstance	108	part001.c	
+00027b80	Java_com_oculus_video_OculusVideoPlayer_nativeDestroyInstance	70	part001.c	
+00027bc8	ovrVideo::AndroidVideoSurface::AndroidVideoSurface	108	part001.c	
+00027c48	Java_com_oculus_video_OculusVideoPlayer_nativeStartVideo	74	part001.c	
+00027c92	Java_com_oculus_video_OculusVideoPlayer_nativeStopVideo	22	part001.c	
+00027ca8	Java_com_oculus_video_OculusVideoPlayer_nativePauseVideo	22	part001.c	
+00027cbe	Java_com_oculus_video_OculusVideoPlayer_nativeResumeVideo	22	part001.c	
+00027cd4	Java_com_oculus_video_OculusVideoPlayer_nativeSetPosition	24	part001.c	
+00027cec	Java_com_oculus_video_OculusVideoPlayer_nativeGetPosition	26	part001.c	
+00027d06	Java_com_oculus_video_OculusVideoPlayer_nativeIsPlaybackBuffering	22	part001.c	
+00027d1c	Java_com_oculus_video_OculusVideoPlayer_nativeGetComputedFrameRate	18	part001.c	
+00027d2e	Java_com_oculus_video_OculusVideoPlayer_nativeGetVolume	20	part001.c	
+00027d42	Java_com_oculus_video_OculusVideoPlayer_nativeSetVolume	32	part001.c	
+00027d62	Java_com_oculus_video_OculusVideoPlayer_nativeGetPlaybackSpeed	20	part001.c	
+00027d76	Java_com_oculus_video_OculusVideoPlayer_nativeSetPlaybackSpeed	30	part001.c	
+00027d94	Java_com_oculus_video_OculusVideoPlayer_nativeGetEpochTimePosition	20	part001.c	
+00027da8	Java_com_oculus_video_OculusVideoPlayer_nativeGetBufferedPosition	26	part001.c	
+00027dc2	Java_com_oculus_video_OculusVideoPlayer_nativeGetState	18	part001.c	
+00027dd4	Java_com_oculus_video_OculusVideoPlayer_nativeIsAudioVirtualizationEnabled	32	part001.c	
+00027df4	Java_com_oculus_video_OculusVideoPlayer_nativeSetAudioVirtualizationEnabled	56	part001.c	
+00027e2c	Java_com_oculus_video_OculusVideoPlayer_nativeGetDisableAnalyticsVideoSourceRedaction	32	part001.c	
+00027e4c	Java_com_oculus_video_OculusVideoPlayer_nativeSetDisableAnalyticsVideoSourceRedaction	56	part001.c	
+00027e84	Java_com_oculus_video_OculusVideoPlayer_nativeOnRender	54	part001.c	
+00027eba	Java_com_oculus_video_OculusVideoPlayer_nativeUpdateFrame	394	part001.c	
+00028044	ovrVideo::AndroidVideoSurface::AndroidVideoSurface	102	part001.c	
+000280bc	ovrVideo_ImageStereoModeFromString	136	part001.c	"3DLRF" | "3DRLF" | "3DTBF" | "3DBTF"
+00028168	ovrVideo_FullRect3DFromString	62	part001.c	"3DLRF" | "3DRLF" | "3DTBF" | "3DBTF"
+000281b8	ovrVideo_ImageStereoModeToString	80	part001.c	"3DLRF" | "3DRLF" | "3DTBF" | "3DBTF"
+00028230	ovrVideo_ProjectionTypeFromString	196	part001.c	"CUBE32" | "UNPADDED_CUBEMAP_32" | "ROTATED_CUBEMAP_23" | "SPHERICAL" | "BARREL" | "BARREL_SPLIT" | "VR180" | "FISHEYE" | "MIXED360"
+00028324	ovrVideo_ProjectionTypeToString	22	part001.c	
+00028344	ovrVideo_VideoPlayerStateToString	22	part001.c	"closed"
+00028364	ovrVideo_VideoStreamingSecurityLevelFromString	58	part001.c	
+000283ac	ovrVideo_VideoStreamingSecurityLevelToString	28	part001.c	
+000283d4	FUN_000283d4	56	part001.c	"bytecode" | "string"
+00028418	FUN_00028418	28	part001.c	"string" | "bytecode"
+00028440	FUN_00028440	78	part001.c	"PREPARE" | "VIDEO_METADATA" | "AUDIO_METADATA" | "TIMELINE_METADATA"
+000284a0	FUN_000284a0	128	part001.c	
+00028538	FUN_00028538	104	part001.c	
+000285a0	src_TaskQueue__000285a0	498	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/TaskQueue.cpp" | "%p:PostTask() to shutdown queue" | "%p:PostTask()" | "TaskQueue overflow" | "Task buffer overflowed"
+000287d4	FUN_000287d4	98	part001.c	
+00028858	FUN_00028858	102	part001.c	
+000288e0	src_TaskQueue__000288e0	446	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/TaskQueue.cpp" | "%p:GetNextMessage()"
+00028ad0	FUN_00028ad0	80	part001.c	
+00028b40	src_TaskQueue__00028b40	110	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/TaskQueue.cpp" | "%p:ClearMessages()"
+00028bbc	FUN_00028bbc	54	part001.c	
+00028bf2	FUN_00028bf2	106	part001.c	
+00028c7c	FUN_00028c7c	68	part001.c	
+00028cc0	FUN_00028cc0	14	part001.c	
+00028cd0	FUN_00028cd0	190	part001.c	
+00028d94	FUN_00028d94	30	part001.c	
+00028db4	FUN_00028db4	250	part001.c	
+00028eee	FUN_00028eee	92	part001.c	
+00028f4a	FUN_00028f4a	1418	part001.c	
+00029630	FUN_00029630	456	part001.c	
+00029862	FUN_00029862	34	part001.c	
+0002994e	FUN_0002994e	36	part001.c	
+00029974	FUN_00029974	188	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00029a34	FUN_00029a34	190	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00029af8	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeCreate	20	part001.c	
+00029b1c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeConfigure	280	part001.c	
+00029c38	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeInitialize	20	part001.c	
+00029c4c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeIsInitialized	20	part001.c	
+00029c60	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWriteTbe442	64	part001.c	
+00029ca0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWrite	186	part001.c	
+00029d60	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeWriteVirtualizer	134	part001.c	
+00029d8c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetAudioMix	224	part001.c	
+00029db0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetPlaybackHeadPosition	82	part001.c	
+00029dc2	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetVolume	60	part001.c	
+00029dd8	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetListenerOrientation	118	part001.c	
+00029e4e	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeEnableFocus	38	part001.c	
+00029e66	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetFocusProperties	46	part001.c	
+00029e86	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetOffFocusLeveldB	36	part001.c	
+00029e9c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeSetFocusWidthDegrees	36	part001.c	
+00029eb2	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeHandleEndOfStream	46	part001.c	
+00029ec0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeGetBufferUnderrunCount	24	part001.c	
+00029ed0	Java_com_oculus_video_audio_TbeAudioSpatializer_nativePlay	74	part001.c	
+00029ede	Java_com_oculus_video_audio_TbeAudioSpatializer_nativePause	60	part001.c	
+00029eec	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeReset	70	part001.c	
+00029efa	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeDestroy	32	part001.c	
+00029f1c	Java_com_oculus_video_audio_TbeAudioSpatializer_nativeConvert6To4Channel	328	part001.c	
+0002a068	FUN_0002a068	434	part001.c	
+0002a21c	_INIT_0	520	part001.c	"stereo"
+0002a460	FUN_0002a460	298	part001.c	
+0002a59c	nlohmann::detail::input_buffer_adapter::~input_buffer_adapter	5676	part001.c	"VideoId" | "Channel" | "Provider" | "InitialWidth" | "InitialHeight" | "Duration" | "IsSeekable" | "VideoUrl" | "DrmProxyUrl" | "DrmSecurityLevel" | "DrmResponseFormat" | "DashManifestXml" | "HttpRequestHeaders" | "IsSyncMedia" | "IsLiveMedia" | "IsLcevcMedia" | "Aes128Key" | "Aes128Iv" | "VideoMimeType" | "AudioMimeType" | "SubtitleMimeTypes" | "AudioChannelLayout" | "AudioTracks" | "SubtitleTracks" | "VideoTracks" | "FrameRotation" | "FrameAspectRatio" | "FrameRate" | "HasCameraMotionData" | "EnableFocus" | "OffFocusLevel" | "FocusWidthDegrees" | "VideoRendererName" | "AudioRendererName" | "OverrideProjectionMetadata" | "ProjectionMetadataSource" | "Projection" | "StereoMode" | "Pitch" | "Horizon" | "Meridian" | "RightFov" | "VR180MeshData" | "DidUpdate"
+0002bf94	FUN_0002bf94	304	part001.c	
+0002c0c4	FUN_0002c0c4	7910	part001.c	"VideoId" | "Channel" | "Provider" | "InitialWidth" | "InitialHeight" | "Duration" | "IsSeekable" | "VideoUrl" | "DashManifestXml" | "DrmProxyUrl" | "DrmSecurityLevel" | "DrmResponseFormat" | "ProjectionMetadataSource" | "Projection" | "StereoMode" | "Pitch" | "Horizon" | "Meridian" | "Aes128Key" | "Aes128Iv" | "IsSyncMedia" | "IsLiveMedia" | "IsLcevcMedia" | "HttpRequestHeaders" | "AudioChannelLayout" | "VideoMimeType" | "AudioMimeType" | "SubtitleMimeTypes" | "AudioTracks" | "SubtitleTracks" | "VideoTracks" | "FrameRotation" | "FrameAspectRatio" | "FrameRate" | "HasCameraMotionData" | "EnableFocus" | "OffFocusLevel" | "FocusWidthDegrees" | "VideoRendererName" | "AudioRendererName" | "DidUpdate" | "OverrideProjectionMetadata" | "VR180MeshData" | "RightFov"
+0002ee88	FUN_0002ee88	342	part001.c	"cannot create object from initializer list"
+0002f01c	FUN_0002f01c	450	part001.c	"number" | "cannot use operator[] with a string argument with "
+0002f224	nlohmann::detail::output_string_adapter<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>::~output_string_adapter<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>	408	part001.c	
+0002f470	FUN_0002f470	294	part001.c	
+0002f658	FUN_0002f658	284	part001.c	
+0002f788	FUN_0002f788	256	part001.c	
+0002f89c	FUN_0002f89c	256	part001.c	
+0002f9b0	FUN_0002f9b0	254	part001.c	
+0002fac4	FUN_0002fac4	100	part001.c	
+0002fb40	FUN_0002fb40	16	part001.c	
+0002fb50	FUN_0002fb50	154	part001.c	"cannot compare iterators of different containers"
+0002fc18	FUN_0002fc18	272	part001.c	"number" | "cannot use operator[] with a string argument with "
+0002fd74	FUN_0002fd74	188	part001.c	"invalid_iterator"
+0002fe78	FUN_0002fe78	194	part001.c	"[json.exception."
+0002ff94	FUN_0002ff94	38	part001.c	
+0002ffc0	FUN_0002ffc0	30	part001.c	
+0002ffc8	FUN_0002ffc8	188	part001.c	"type_error"
+000300cc	FUN_000300cc	214	part001.c	"number" | "type must be string, but is "
+000301ec	FUN_000301ec	286	part001.c	"number" | "type must be number, but is "
+0003035c	FUN_0003035c	208	part001.c	"number" | "type must be boolean, but is "
+00030480	FUN_00030480	2180	part001.c	"00102030405060708091011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859
+00030b94	FUN_00030b94	8	part001.c	
+00030b9c	nlohmann::detail::output_string_adapter<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>::vfunction1	18	part001.c	
+00030ba2	nlohmann::detail::output_string_adapter<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>>::vfunction2	18	part001.c	
+00030ba8	FUN_00030ba8	956	part001.c	"\\u%04x" | "invalid UTF-8 byte at index " | "incomplete UTF-8 string; last byte: 0x"
+0003123c	FUN_0003123c	28	part001.c	
+00031258	FUN_00031258	614	part001.c	
+000314c4	FUN_000314c4	310	part001.c	
+000315fa	FUN_000315fa	924	part001.c	
+00031996	FUN_00031996	96	part001.c	
+000319f6	FUN_000319f6	6	part001.c	
+000319fc	FUN_000319fc	54	part001.c	
+00031a32	FUN_00031a32	114	part001.c	
+00031aba	FUN_00031aba	130	part001.c	
+00031b5c	FUN_00031b5c	536	part001.c	
+00031d74	FUN_00031d74	88	part001.c	
+00031e00	FUN_00031e00	234	part001.c	"number" | "type must be number, but is "
+00031f38	FUN_00031f38	6	part001.c	
+00031f3e	FUN_00031f3e	54	part001.c	
+00031f74	FUN_00031f74	6	part001.c	
+00031f7a	FUN_00031f7a	42	part001.c	
+00031fa4	FUN_00031fa4	116	part001.c	
+00032018	FUN_00032018	120	part001.c	
+00032090	FUN_00032090	164	part001.c	
+00032134	FUN_00032134	84	part001.c	
+000321b8	FUN_000321b8	210	part001.c	
+000322d0	FUN_000322d0	116	part001.c	
+0003235a	FUN_0003235a	130	part001.c	
+000323ea	FUN_000323ea	194	part001.c	
+000324e8	FUN_000324e8	158	part001.c	
+000325c0	FUN_000325c0	214	part001.c	"number" | "cannot use operator[] with a numeric argument with "
+000326e4	FUN_000326e4	174	part001.c	
+000327a4	FUN_000327a4	154	part001.c	
+0003287c	FUN_0003287c	148	part001.c	
+0003297c	FUN_0003297c	864	part001.c	"<U+%.4X>"
+00032e08	FUN_00032e08	902	part001.c	"invalid BOM; must be 0xEF 0xBB 0xBF if given" | "invalid literal" | "invalid number; expected digit after exponent sign" | "invalid number; expected digit after '.'" | "invalid number; expected '+', '-', or digit after exponent" | "invalid number; expected digit after '-'"
+00033030	FUN_00033030	224	part001.c	
+00033110	FUN_00033110	1510	part001.c	"invalid string: missing closing quote" | "invalid string: forbidden character after backslash" | "invalid string: ill-formed UTF-8 byte" | "invalid string: control character U+0000 (NUL) must be escaped to \\u0000" | "invalid string: control character U+0001 (SOH) must be escaped to \\u0001" | "invalid string: control character U+0002 (STX) must be escaped to \\u0002" | "invalid string: control character U+0003 (ETX) must be escaped to \\u0003" | "invalid string: control character U+0004 (EOT) must be escaped to \\u0004" | "invalid string: control character U+0005 (ENQ) must be escaped to \\u0005" | "invalid string: control character U+0006 (ACK) must be escaped to \\u0006" | "invalid string: control character U+0007 (BEL) must be escaped to \\u0007" | "invalid string: control character U+0008 (BS) must be escaped to \\u0008 or \\b" | "invalid string: control character U+0009 (HT) must be escaped to \\u0009 or \\t" | "invalid string: control character U+000A (LF) must be escaped to \\u000A or \\n" | "invalid string: control character U+000B (VT) must be escaped to \\u000B" | "invalid string: control character U+000C (FF) must be escaped to \\u000C or \\f" | "invalid string: control character U+000D (CR) must be escaped to \\u000D or \\r" | "invalid string: control character U+000E (SO) must be escaped to \\u000E" | "invalid string: control character U+000F (SI) must be escaped to \\u000F" | "invalid string: control character U+0010 (DLE) must be escaped to \\u0010" | "invalid string: control character U+0011 (DC1) must be escaped to \\u0011" | "invalid string: control character U+0012 (DC2) must be escaped to \\u0012" | "invalid string: control character U+0013 (DC3) must be escaped to \\u0013" | "invalid string: control character U+0014 (DC4) must be escaped to \\u0014" | "invalid string: control character U+0015 (NAK) must be escaped to \\u0015" | "invalid string: control character U+0016 (SYN) must be escaped to \\u0016" | "invalid string: control character U+0017 (ETB) must be escaped to \\u0017" | "invalid string: control character U+0018 (CAN) must be escaped to \\u0018" | "invalid string: control character U+0019 (EM) must be escaped to \\u0019" | "invalid string: control character U+001A (SUB) must be escaped to \\u001A" | "invalid string: control character U+001B (ESC) must be escaped to \\u001B" | "invalid string: control character U+001C (FS) must be escaped to \\u001C" | "invalid string: control character U+001D (GS) must be escaped to \\u001D" | "invalid string: control character U+001E (RS) must be escaped to \\u001E" | "invalid string: control character U+001F (US) must be escaped to \\u001F" | "invalid string: '\\u' must be followed by 4 hex digits" | "invalid string: surrogate U+DC00..U+DFFF must be followed by U+DC00..U+DFFF" | "invalid string: surrogate U+DC00..U+DFFF must follow U+D800..U+DBFF"
+00033cec	FUN_00033cec	196	part001.c	
+00033db0	FUN_00033db0	198	part001.c	
+00033ec8	FUN_00033ec8	2418	part001.c	"<U+%.4X>" | "object key" | "object separator" | "number overflow parsing '"
+000349c0	FUN_000349c0	166	part001.c	
+00034a84	FUN_00034a84	376	part001.c	"parse_error" | "parse error"
+00034c9c	FUN_00034c9c	966	part001.c	"syntax error " | "while parsing " | "unknown token" | "; last read: '" | "<U+%.4X>" | "unexpected " | "; expected "
+00035138	FUN_00035138	2774	part001.c	"<U+%.4X>" | "object key" | "object separator" | "number overflow parsing '" | "allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00035da8	FUN_00035da8	162	part001.c	
+00035e68	FUN_00035e68	116	part001.c	
+00035eee	FUN_00035eee	256	part001.c	
+00035fee	FUN_00035fee	472	part001.c	
+000361c8	FUN_000361c8	464	part001.c	"excessive object size: " | "allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000363e4	FUN_000363e4	350	part001.c	
+00036544	FUN_00036544	304	part001.c	
+000366a8	FUN_000366a8	466	part001.c	"excessive array size: " | "allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000368c4	FUN_000368c4	192	part001.c	
+00036984	FUN_00036984	196	part001.c	"out_of_range"
+00036a90	FUN_00036a90	46	part001.c	
+00036ab8	FUN_00036ab8	466	part001.c	
+00036ca8	FUN_00036ca8	38	part001.c	
+00036cec	FUN_00036cec	240	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00036de0	FUN_00036de0	112	part001.c	"cannot get value"
+00036e80	FUN_00036e80	600	part001.c	"iterator does not fit current value" | "iterator out of range" | "number" | "cannot use erase() with "
+0003715c	FUN_0003715c	102	part001.c	
+000371c2	FUN_000371c2	656	part001.c	
+00037452	FUN_00037452	114	part001.c	
+000374d2	FUN_000374d2	372	part001.c	
+0003765a	FUN_0003765a	372	part001.c	
+000377e2	FUN_000377e2	376	part001.c	
+0003796c	FUN_0003796c	370	part001.c	
+00037af2	FUN_00037af2	416	part001.c	
+00037cb2	FUN_00037cb2	372	part001.c	
+00037e3c	FUN_00037e3c	48	part001.c	
+00037e74	FUN_00037e74	42	part001.c	
+00037ea8	FUN_00037ea8	42	part001.c	
+00037edc	FUN_00037edc	42	part001.c	
+00037f10	FUN_00037f10	42	part001.c	
+00037f44	FUN_00037f44	196	part001.c	" at line " | ", column "
+0003805c	FUN_0003805c	396	part001.c	
+00038214	FUN_00038214	336	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00038384	FUN_00038384	194	part001.c	
+00038448	FUN_00038448	240	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+0003853c	FUN_0003853c	192	part001.c	
+000385fc	FUN_000385fc	246	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000386f8	FUN_000386f8	164	part001.c	
+0003879c	FUN_0003879c	238	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00038890	FUN_00038890	194	part001.c	
+00038954	FUN_00038954	246	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00038a50	FUN_00038a50	240	part001.c	
+00038b64	FUN_00038b64	258	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00038c84	FUN_00038c84	194	part001.c	
+00038d48	FUN_00038d48	246	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00038e74	FUN_00038e74	8	part001.c	
+00038e7c	nlohmann::detail::input_buffer_adapter::vfunction1	20	part001.c	
+00038e90	FUN_00038e90	190	part001.c	"cannot get value"
+00038f90	FUN_00038f90	228	part001.c	"number" | "type must be string, but is "
+000390b8	FUN_000390b8	124	part001.c	"cannot use key() for non-object iterators"
+00039168	FUN_00039168	130	part001.c	
+000391f8	FUN_000391f8	104	part001.c	
+0003926e	FUN_0003926e	110	part001.c	
+000392ec	FUN_000392ec	370	part001.c	
+00039480	src_VideoDirectDecoder__00039480	180	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoDirectDecoder.cpp" | "VideoDirectDecoder"
+00039648	FUN_00039648	22	part001.c	
+0003965e	FUN_0003965e	26	part001.c	
+00039678	FUN_00039678	54	part001.c	
+000396fc	src_VideoDirectDecoder__000396fc	262	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoDirectDecoder.cpp" | "~VideoDirectDecoder()"
+00039908	FUN_00039908	92	part001.c	"thread constructor failed"
+000399a0	FUN_000399a0	152	part001.c	
+00039a3c	src_VideoDirectDecoder__00039a3c	350	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoDirectDecoder.cpp" | "VideoStatus = %i"
+0003a698	FUN_0003a698	258	part001.c	
+0003a852	FUN_0003a852	82	part001.c	
+0003a99a	FUN_0003a99a	268	part001.c	
+0003aabe	FUN_0003aabe	120	part001.c	
+0003ab64	FUN_0003ab64	228	part001.c	
+0003ac8e	FUN_0003ac8e	128	part001.c	
+0003ad1c	FUN_0003ad1c	422	part001.c	
+0003af08	FUN_0003af08	222	part001.c	"crop-top" | "crop-left" | "crop-bottom" | "crop-right"
+0003b000	FUN_0003b000	186	part001.c	
+0003b0ba	FUN_0003b0ba	26	part001.c	
+0003b0d4	FUN_0003b0d4	16	part001.c	
+0003b0f4	FUN_0003b0f4	88	part001.c	
+0003b14c	FUN_0003b14c	228	part001.c	
+0003b230	FUN_0003b230	250	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+0003b51c	FUN_0003b51c	396	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+0003b6ac	FUN_0003b6ac	284	part001.c	
+0003b812	FUN_0003b812	52	part001.c	
+0003b86a	FUN_0003b86a	162	part001.c	
+0003b90c	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeCreate	26	part001.c	
+0003b934	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeStart	172	part001.c	
+0003b942	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeStop	32	part001.c	
+0003b962	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeDestroy	46	part001.c	
+0003b990	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeOnPositionReset	32	part001.c	
+0003b9b0	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetFormat	146	part001.c	
+0003ba42	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetOutputSurface	60	part001.c	
+0003ba58	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeReleaseOutputSurface	16	part001.c	
+0003ba68	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteBuffer	76	part001.c	
+0003bab4	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteBufferWithCrypto	300	part001.c	
+0003bbe0	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeWriteCsdBuffer	160	part001.c	
+0003bc38	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeRequestVideoBufferRelease	86	part001.c	
+0003bc4c	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeRequestVideoBufferDrop	44	part001.c	
+0003bc60	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeIsOutputStreamEnded	68	part001.c	
+0003bc70	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeGetNextRenderBufferPresentationTime	94	part001.c	
+0003bc86	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeSetNextVideoBufferInfoFlag	68	part001.c	
+0003bc96	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeIsExtractedBufferReady	48	part001.c	
+0003bca6	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeGetBuffersInCodecCount	32	part001.c	
+0003bcb8	Java_com_oculus_video_renderer_VideoDirectDecoder_nativeFetchLastRenderTextureSize	124	part001.c	
+0003bd38	FUN_0003bd38	40	part001.c	"%i %i %i %i %i %i %lld"
+0003bd64	ovrVideo::VideoPlayerAnalytics_Android::VideoPlayerAnalytics_Android	1112	part001.c	"getSurfaceTextureTimestamp" | "(Ljava/lang/Object;)J" | "onStartSession" | "(JLjava/lang/String;ZLjava/lang/String;FFLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V" | "onExtractTimeline" | "(JJZZ)V" | "onExtractVideo" | "(JIIFZZLjava/lang/String;FFLjava/lang/String;Ljava/lang/String;)V" | "onExtractAudio" | "(JLjava/lang/String;Ljava/lang/String;ILjava/lang/String;)V" | "onPause" | "(JJ)V" | "onResume" | "onMute" | "onUnmute" | "onSeekStart" | "(JJJ)V" | "onRestartRender" | "onCompleteSession" | "(JJJJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V" | "(JJJJLjava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;J)V" | "onRenderStall" | "onDroppedFrames" | "(JJJJJJ)V" | "onVideoSizeChanged" | "(JJII)V" | "setOvrUserId" | "(Ljava/lang/String;)V" | "reportSettings" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "Couldn't find %s methodID" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in VideoPlayerAnalytics.setNativePtr"
+0003c368	FUN_0003c368	28	part001.c	
+0003c384	ovrVideo::VideoPlayerAnalytics_Android::VideoPlayerAnalytics_Android	52	part001.c	
+0003c3cc	ovrVideo::VideoPlayerAnalytics_Android::~VideoPlayerAnalytics_Android	58	part001.c	
+0003c41c	ovrVideo::VideoPlayerAnalytics_Android::vfunction3	296	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnStartSession"
+0003c550	ovrVideo::VideoPlayerAnalytics_Android::vfunction4	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnExtractTimeline"
+0003c5a8	ovrVideo::VideoPlayerAnalytics_Android::vfunction5	218	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnExtractVideo"
+0003c690	ovrVideo::VideoPlayerAnalytics_Android::vfunction6	168	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnExtractAudio"
+0003c744	ovrVideo::VideoPlayerAnalytics_Android::vfunction7	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnPause"
+0003c798	ovrVideo::VideoPlayerAnalytics_Android::vfunction8	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnResume"
+0003c7ec	ovrVideo::VideoPlayerAnalytics_Android::vfunction9	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnMute"
+0003c840	ovrVideo::VideoPlayerAnalytics_Android::vfunction10	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnUnmute"
+0003c894	ovrVideo::VideoPlayerAnalytics_Android::vfunction13	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnSeekStart"
+0003c8ec	ovrVideo::VideoPlayerAnalytics_Android::vfunction14	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnRestartRender"
+0003c940	ovrVideo::VideoPlayerAnalytics_Android::vfunction15	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnRenderStall"
+0003c998	ovrVideo::VideoPlayerAnalytics_Android::vfunction16	120	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnDroppedFrames"
+0003ca18	ovrVideo::VideoPlayerAnalytics_Android::vfunction17	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnVideoSizeChanged"
+0003ca70	ovrVideo::VideoPlayerAnalytics_Android::vfunction20	330	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in OnCompleteSession"
+0003cbd0	ovrVideo::VideoPlayerAnalytics_Android::vfunction21	322	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in SetOvrUserId"
+0003cd88	ovrVideo::VideoPlayerAnalytics_Android::vfunction22	118	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayerAnalytics_Android.cpp" | "Exception occurred in ReportSettings"
+0003ce0c	Java_com_oculus_video_analytics_VideoPlayerAnalytics_nativeReportAnalyticsEvent	86	part001.c	
+0003ce68	ovrVideo::VideoPlayerAnalytics_Android::vfunction23	96	part001.c	
+0003cecc	ovrVideo::VideoPlayerAnalytics_Android::vfunction24	32	part001.c	
+0003ceec	ovrVideo::VideoPlayerAnalytics_Android::vfunction25	30	part001.c	
+0003cf0c	FUN_0003cf0c	172	part001.c	
+0003cfc4	ovrVideo::VideoPlayer_Android::VideoPlayer_Android	1944	part001.c	"getClassLoader" | "()Ljava/lang/ClassLoader;" | "java/lang/ClassLoader" | "loadClass" | "(Ljava/lang/String;)Ljava/lang/Class;" | "com/oculus/video/VideoPlayer_Android" | "<init>" | "(Landroid/content/Context;J)V" | "setUserAgent" | "(Ljava/lang/String;)V" | "setMute" | "(JZ)V" | "isMuted" | "setVolume" | "(JF)V" | "getVolume" | "setPlaybackSpeed" | "(JF)Z" | "getPlaybackSpeed" | "isPlaying" | "getPosition" | "getEpochTimePosition" | "isBuffering" | "getBufferedPosition" | "selectSubtitle" | "(JLjava/lang/String;)Z" | "selectVideoTrack" | "(JI)Z" | "startVideo" | "(JZLandroid/view/Surface;)V" | "stopVideo" | "releaseVideo" | "pauseVideo" | "resumeVideo" | "seekVideo" | "(JI)V" | "onBeforeRender" | "(JJ)V" | "onRender" | "getLastPresentationTimeUs" | "prepareVideo" | "(JLjava/lang/String;)V" | "applySetting" | "(Ljava/lang/String;Z)V" | "setClientAnalyticsData" | "updateMediaSessionCustomAction" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "couldn't get ClassLoader, loadClass(String,Class)" | "Exception occurred in GetClass()" | "Couldn't find %s methodID" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred on OculusVideoPlayer constructor"
+0003d9d8	FUN_0003d9d8	30	part001.c	
+0003d9f8	ovrVideo::VideoPlayer_Android::VideoPlayer_Android	70	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in shutDown"
+0003da50	ovrVideo::VideoPlayer_Android::~VideoPlayer_Android	76	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in shutDown"
+0003daac	ovrVideo::VideoPlayer_Android::vfunction31	8	part001.c	
+0003dab4	ovrVideo::VideoPlayer_Android::vfunction37	168	part001.c	"(Landroid/view/Surface;)V" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in clearSurface" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "Couldn't find %s methodID"
+0003db78	ovrVideo::VideoPlayer_Android::vfunction9	100	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in StartVideo"
+0003dbe4	ovrVideo::VideoPlayer_Android::vfunction10	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in PauseVideo"
+0003dc30	ovrVideo::VideoPlayer_Android::vfunction11	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in ResumeVideo"
+0003dc7c	ovrVideo::VideoPlayer_Android::vfunction42	112	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "%lld - VideoPlayer_Android.cpp UpdateMediaSessionCustomAction" | "Exception occurred in UpdateMediaSessionCustomAction"
+0003dd00	ovrVideo::VideoPlayer_Android::vfunction12	4	part001.c	
+0003dd04	ovrVideo::VideoPlayer_Android::vfunction14	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in StopVideo"
+0003dd50	ovrVideo::VideoPlayer_Android::vfunction15	68	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in ReleaseVideo"
+0003dd9c	ovrVideo::VideoPlayer_Android::vfunction16	70	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SetPosition"
+0003ddec	ovrVideo::VideoPlayer_Android::vfunction18	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in GetPosition"
+0003de38	FUN_0003de38	30	part001.c	
+0003de58	ovrVideo::VideoPlayer_Android::vfunction19	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in GetEpochTimePosition"
+0003deac	FUN_0003deac	30	part001.c	
+0003decc	ovrVideo::VideoPlayer_Android::vfunction22	70	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SetMute"
+0003df1c	ovrVideo::VideoPlayer_Android::vfunction23	68	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in IsMuted"
+0003df68	FUN_0003df68	30	part001.c	
+0003df88	ovrVideo::VideoPlayer_Android::vfunction24	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SetVolume"
+0003dfe0	ovrVideo::VideoPlayer_Android::vfunction25	62	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in GetVolume"
+0003e028	FUN_0003e028	30	part001.c	
+0003e048	ovrVideo::VideoPlayer_Android::vfunction26	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SetPlaybackSpeed"
+0003e0a0	ovrVideo::VideoPlayer_Android::vfunction27	62	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in GetPlaybackSpeed"
+0003e0e8	ovrVideo::VideoPlayer_Android::vfunction20	68	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in IsBuffering"
+0003e134	ovrVideo::VideoPlayer_Android::vfunction21	66	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in GetBufferedPosition"
+0003e180	ovrVideo::VideoPlayer_Android::vfunction28	108	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SelectSubtitle"
+0003e1f8	ovrVideo::VideoPlayer_Android::vfunction29	74	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SelectVideoTrack"
+0003e250	ovrVideo::VideoPlayer_Android::vfunction30	178	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred OnBeforeRender" | "Exception occurred OnRender"
+0003e320	ovrVideo::VideoPlayer_Android::vfunction32	86	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred OnRender"
+0003e380	ovrVideo::VideoPlayer_Android::vfunction34	72	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred OnRender"
+0003e3d0	ovrVideo::VideoPlayer_Android::vfunction38	160	part001.c	"(JLandroid/view/Surface;)V" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in setDebugSurface" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "Couldn't find %s methodID"
+0003e48c	ovrVideo::VideoPlayer_Android::vfunction35	6	part001.c	
+0003e492	src_VideoPlayer_Android__0003e492	82	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in ApplySetting"
+0003e4ec	ovrVideo::VideoPlayer_Android::vfunction40	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in PrepareVideo"
+0003e544	ovrVideo::VideoPlayer_Android::vfunction41	94	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in SetClientAnalyticsData"
+0003e5ac	src_VideoPlayer_Android__0003e5ac	94	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in PrepareVideo"
+0003e614	src_VideoPlayer_Android__0003e614	122	part001.c	"()Ljava/lang/Object;" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/OvrVideoUtils.h" | "Couldn't find %s methodID" | "arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "Exception occurred in VideoPlayer.getVideoPlayerAnalytics"
+0003e6ac	FUN_0003e6ac	30	part001.c	
+0003e6cc	Java_com_oculus_video_VideoPlayer_1Android_nativeUpdateVideo	152	part001.c	
+0003e76c	Java_com_oculus_video_VideoPlayer_1Android_nativeSetVideoSize	124	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "nativeSetVideoSize: width=%i height=%i pixelWidthHeightRatio=%3.4f topcrop=%i leftCrop=%i bottomCrop=%i rightCrop=%i"
+0003e7f0	Java_com_oculus_video_VideoPlayer_1Android_nativeSeekFinished	24	part001.c	
+0003e808	Java_com_oculus_video_VideoPlayer_1Android_nativeSetCameraMotion	222	part001.c	
+0003e8e6	Java_com_oculus_video_VideoPlayer_1Android_nativeOnStartBuffering	24	part001.c	
+0003e900	Java_com_oculus_video_VideoPlayer_1Android_nativePlaybackFailed	80	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "nativePlaybackFailed"
+0003e958	Java_com_oculus_video_VideoPlayer_1Android_nativePlaybackFinished	48	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "nativePlaybackFinished"
+0003e990	Java_com_oculus_video_VideoPlayer_1Android_nativePlayerReleased	48	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoPlayer_Android.cpp" | "nativePlayerReleased"
+0003e9c8	Java_com_oculus_video_VideoPlayer_1Android_nativeGetHeadOrientationMatrix	126	part001.c	
+0003ea46	Java_com_oculus_video_VideoPlayer_1Android_nativeGetSubtitleSurface	22	part001.c	
+0003ea5c	ovrVideo::VideoPlayer_Android::vfunction36	6	part001.c	
+0003ea64	ovrVideo::VideoPlayer_Android::vfunction3	1	part001.c	
+0003ea70	ovrVideo::VideoPlayer_Android::vfunction4	4	part001.c	
+0003ea74	ovrVideo::VideoPlayer_Android::vfunction7	6	part001.c	
+0003ea7a	ovrVideo::VideoPlayer_Android::vfunction8	8	part001.c	
+0003ea82	ovrVideo::VideoPlayer_Android::vfunction39	62	part001.c	
+0003eac0	FUN_0003eac0	28	part001.c	
+0003eaec	ovrVideo::VideoSession::VideoSession	588	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - Created" | "<BaseURL>http[^<]+?\\.fbcdn\\.net.*?<\\/BaseURL>" | "facebook" | "%lld - State Changed: %s --> %s"
+0003ede4	FUN_0003ede4	106	part001.c	
+0003ee84	FUN_0003ee84	112	part001.c	
+0003eef4	ovrVideo::VideoSession::VideoSession	108	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - Deleted"
+0003ef94	ovrVideo::VideoSession::vfunction2	14	part001.c	
+0003efa4	src_VideoSession__0003efa4	174	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - OnTimelineInfo: duration=%d, isSeekable=%d" | "%lld - SetPosition: position=%d"
+0003f064	src_VideoSession__0003f064	98	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - SetPosition: position=%d"
+0003f0d0	src_VideoSession__0003f0d0	194	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - SetVideoInfo: width=%d, height=%d" | "%lld - State Changed: %s --> %s"
+0003f1ac	src_VideoSession__0003f1ac	296	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - StartVideo: player=%s, playWhenReady=%i" | "%lld - State Changed: %s --> %s" | "%lld - state check failed: %s --> %s" | "%lld - StartVideo failed"
+0003f2f8	src_VideoSession__0003f2f8	270	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - PauseVideo" | "%lld - state check failed: %s --> %s" | "%lld - State Changed: %s --> %s" | "%lld - PauseVideo failed"
+0003f430	src_VideoSession__0003f430	160	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - ResumeVideo" | "%lld - State Changed: %s --> %s" | "%lld - ResumeVideo failed"
+0003f4e8	src_VideoSession__0003f4e8	240	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - UpdateMediaSessionCustomAction1: %s" | "%lld - UpdateMediaSessionCustomAction failed"
+0003f5ec	src_VideoSession__0003f5ec	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - StepVideo" | "%lld - StepVideo failed"
+0003f64c	src_VideoSession__0003f64c	78	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - BackStepVideo" | "%lld - BackStepVideo failed"
+0003f6ac	src_VideoSession__0003f6ac	196	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - StopVideo" | "%lld - State Changed: %s --> %s" | "%lld - state check failed: %s --> %s" | "%lld - StopVideo failed"
+0003f78c	FUN_0003f78c	54	part001.c	
+0003f860	src_VideoSession__0003f860	192	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - OnPlaybackFailed" | "%lld - state check failed: %s --> %s" | "%lld - State Changed: %s --> %s"
+0003f93c	src_VideoSession__0003f93c	136	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - OnPlaybackFinish" | "%lld - State Changed: %s --> %s" | "%lld - state check failed: %s --> %s"
+0003f9d8	src_VideoSession__0003f9d8	126	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - OnSeekComplete"
+0003fa60	src_VideoSession__0003fa60	60	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - Jog: position=%d"
+0003faa4	FUN_0003faa4	36	part001.c	
+0003fb08	FUN_0003fb08	78	part001.c	
+0003fb5c	src_VideoSession__0003fb5c	90	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - SetPlaybackSpeed: %f"
+0003fd48	src_VideoSession__0003fd48	458	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "Frame() - Stopping video and setting state to finish. VideoDuration : %d, currentPosition : %d" | "%lld - State Changed: %s --> %s" | "%lld - state check failed: %s --> %s"
+0003ff38	FUN_0003ff38	130	part001.c	
+0003ffba	FUN_0003ffba	10	part001.c	
+0003ffc8	FUN_0003ffc8	438	part001.c	"estimated_frame_rate_fps" | "app_render_time_error_ms" | "incl_display_time_error_ms" | "excl_display_time_error_ms" | "incl_display_interval_error_ms" | "excl_display_interval_error_ms" | "dropped_frame_cluster_size" | "theater_rendering_percentage"
+000401c8	FUN_000401c8	4	part001.c	
+000401cc	FUN_000401cc	12	part001.c	
+000401d8	src_VideoSession__000401d8	86	part001.c	"arvr/libraries/videosdk/VideoSDKPlayer/SrcInternal/VideoSession.cpp" | "%lld - State Changed: %s --> %s"
+00040238	FUN_00040238	614	part001.c	
+000404c0	FUN_000404c0	32	part001.c	
+000404e0	FUN_000404e0	368	part001.c	
+00040658	FUN_00040658	450	part001.c	
+00040820	FUN_00040820	80	part001.c	
+00040870	FUN_00040870	52	part001.c	
+000408a4	FUN_000408a4	152	part001.c	
+0004093c	std::__ndk1::__empty_non_own_state<char>::__empty_non_own_state<char>	832	part001.c	
+00040a74	FUN_00040a74	34	part001.c	
+00040aac	std::__ndk1::__empty_state<char>::__empty_state<char>	350	part001.c	
+00040c18	std::__ndk1::__r_anchor_multiline<char>::__r_anchor_multiline<char>	222	part001.c	
+00040d00	std::__ndk1::__empty_non_own_state<char>::__empty_non_own_state<char>	226	part001.c	
+00041050	FUN_00041050	34	part001.c	
+00041088	std::__ndk1::__end_state<char>::vfunction3	12	part001.c	
+00041094	FUN_00041094	34	part001.c	"NSt6__ndk110shared_ptrINS_13__empty_stateIcEEE27__shared_ptr_default_deleteIS2_S2_EE"
+000410bc	std::__ndk1::__owns_one_state<char>::~__owns_one_state<char>	36	part001.c	
+000410e4	std::__ndk1::__empty_non_own_state<char>::vfunction3	16	part001.c	
+000410f4	std::__ndk1::__owns_one_state<char>::~__owns_one_state<char>	30	part001.c	
+00041118	std::__ndk1::__lookahead<char,std::__ndk1::regex_traits<char>>::__lookahead<char,std::__ndk1::regex_traits<char>>	784	part001.c	
+000414b4	std::__ndk1::__match_any_but_newline<char>::__match_any_but_newline<char>	568	part001.c	
+00041734	FUN_00041734	636	part001.c	
+000419b0	FUN_000419b0	34	part001.c	
+000419e8	std::__ndk1::__l_anchor_multiline<char>::vfunction3	72	part001.c	
+00041a30	std::__ndk1::__r_anchor_multiline<char>::vfunction3	58	part001.c	
+00041a6c	std::__ndk1::__word_boundary<char,std::__ndk1::regex_traits<char>>::~__word_boundary<char,std::__ndk1::regex_traits<char>>	48	part001.c	
+00041aa4	std::__ndk1::__word_boundary<char,std::__ndk1::regex_traits<char>>::~__word_boundary<char,std::__ndk1::regex_traits<char>>	54	part001.c	
+00041ae4	std::__ndk1::__word_boundary<char,std::__ndk1::regex_traits<char>>::vfunction3	222	part001.c	
+00041bc4	std::__ndk1::__lookahead<char,std::__ndk1::regex_traits<char>>::~__lookahead<char,std::__ndk1::regex_traits<char>>	94	part001.c	
+00041c2c	std::__ndk1::__lookahead<char,std::__ndk1::regex_traits<char>>::~__lookahead<char,std::__ndk1::regex_traits<char>>	100	part001.c	
+00041c98	std::__ndk1::__lookahead<char,std::__ndk1::regex_traits<char>>::vfunction3	288	part001.c	
+00041dd0	FUN_00041dd0	900	part001.c	
+0004218e	FUN_0004218e	270	part001.c	
+0004229c	FUN_0004229c	34	part001.c	
+000422d4	FUN_000422d4	34	part001.c	
+0004230c	FUN_0004230c	420	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000424b4	FUN_000424b4	264	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000425c0	FUN_000425c0	190	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00042684	FUN_00042684	116	part001.c	
+0004270c	FUN_0004270c	84	part001.c	
+00042774	FUN_00042774	200	part001.c	
+0004283c	FUN_0004283c	34	part001.c	
+000428fc	FUN_000428fc	34	part001.c	
+00042934	FUN_00042934	322	part001.c	
+00042ac4	FUN_00042ac4	464	part001.c	
+00042d28	std::__ndk1::__match_char_collate<char,std::__ndk1::regex_traits<char>>::__match_char_collate<char,std::__ndk1::regex_traits<char>>	168	part001.c	
+00042e08	FUN_00042e08	34	part001.c	
+00042e40	std::__ndk1::__back_ref<char>::__back_ref<char>	116	part001.c	
+00042ec0	std::__ndk1::__match_char_icase<char,std::__ndk1::regex_traits<char>>::~__match_char_icase<char,std::__ndk1::regex_traits<char>>	48	part001.c	
+00042ef8	std::__ndk1::__match_char_icase<char,std::__ndk1::regex_traits<char>>::~__match_char_icase<char,std::__ndk1::regex_traits<char>>	54	part001.c	
+00042f38	std::__ndk1::__match_char_icase<char,std::__ndk1::regex_traits<char>>::vfunction3	68	part001.c	
+00042f7c	std::__ndk1::__match_char_collate<char,std::__ndk1::regex_traits<char>>::~__match_char_collate<char,std::__ndk1::regex_traits<char>>	48	part001.c	
+00042fb4	std::__ndk1::__match_char_collate<char,std::__ndk1::regex_traits<char>>::~__match_char_collate<char,std::__ndk1::regex_traits<char>>	54	part001.c	
+00042ff4	std::__ndk1::__match_char_collate<char,std::__ndk1::regex_traits<char>>::vfunction3	50	part001.c	
+00043026	std::__ndk1::__match_char<char>::vfunction3	50	part001.c	
+00043058	std::__ndk1::__back_ref_icase<char,std::__ndk1::regex_traits<char>>::~__back_ref_icase<char,std::__ndk1::regex_traits<char>>	48	part001.c	
+00043090	std::__ndk1::__back_ref_icase<char,std::__ndk1::regex_traits<char>>::~__back_ref_icase<char,std::__ndk1::regex_traits<char>>	54	part001.c	
+000430d0	std::__ndk1::__back_ref_icase<char,std::__ndk1::regex_traits<char>>::vfunction3	144	part001.c	
+00043160	std::__ndk1::__back_ref_collate<char,std::__ndk1::regex_traits<char>>::~__back_ref_collate<char,std::__ndk1::regex_traits<char>>	48	part001.c	
+00043198	std::__ndk1::__back_ref_collate<char,std::__ndk1::regex_traits<char>>::~__back_ref_collate<char,std::__ndk1::regex_traits<char>>	54	part001.c	
+000431d8	std::__ndk1::__back_ref_collate<char,std::__ndk1::regex_traits<char>>::vfunction3	104	part001.c	
+00043240	std::__ndk1::__back_ref<char>::vfunction3	122	part001.c	
+000432ba	FUN_000432ba	432	part001.c	
+0004346c	std::__ndk1::__bracket_expression<char,std::__ndk1::regex_traits<char>>::__bracket_expression<char,std::__ndk1::regex_traits<char>>	194	part001.c	
+00043604	std::__ndk1::__bracket_expression<char,std::__ndk1::regex_traits<char>>::~__bracket_expression<char,std::__ndk1::regex_traits<char>>	192	part001.c	
+000436cc	std::__ndk1::__bracket_expression<char,std::__ndk1::regex_traits<char>>::vfunction2	14	part001.c	
+000436da	std::__ndk1::__bracket_expression<char,std::__ndk1::regex_traits<char>>::vfunction3	1938	part001.c	
+00043e84	FUN_00043e84	384	part001.c	
+00044008	FUN_00044008	236	part001.c	
+000440f4	FUN_000440f4	34	part001.c	
+0004412c	FUN_0004412c	764	part001.c	
+0004442e	FUN_0004442e	352	part001.c	
+00044594	FUN_00044594	144	part001.c	
+00044624	FUN_00044624	654	part001.c	
+000448e8	FUN_000448e8	250	part001.c	
+00044a38	FUN_00044a38	730	part001.c	
+00044d4c	FUN_00044d4c	340	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00044ea4	FUN_00044ea4	34	part001.c	
+00044edc	FUN_00044edc	280	part001.c	
+00044ff4	FUN_00044ff4	240	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+000450fc	FUN_000450fc	34	part001.c	
+00045134	FUN_00045134	196	part001.c	
+000451f8	FUN_000451f8	216	part001.c	
+000452d0	FUN_000452d0	34	part001.c	
+00045308	FUN_00045308	316	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00045448	std::__ndk1::__begin_marked_subexpression<char>::vfunction3	36	part001.c	
+0004546c	std::__ndk1::__end_marked_subexpression<char>::vfunction3	54	part001.c	
+000454a4	std::__ndk1::__repeat_one_loop<char>::__repeat_one_loop<char>	132	part001.c	
+00045580	FUN_00045580	34	part001.c	
+000455b8	FUN_000455b8	34	part001.c	
+000455f0	std::__ndk1::__owns_two_states<char>::~__owns_two_states<char>	52	part001.c	
+0004562c	std::__ndk1::__owns_two_states<char>::~__owns_two_states<char>	70	part001.c	
+00045670	std::__ndk1::__loop<char>::vfunction3	322	part001.c	
+000457b2	std::__ndk1::__loop<char>::vfunction4	112	part001.c	
+00045822	std::__ndk1::__repeat_one_loop<char>::vfunction3	16	part001.c	
+00045832	std::__ndk1::__alternate<char>::vfunction3	12	part001.c	
+0004583e	std::__ndk1::__alternate<char>::vfunction4	22	part001.c	
+00045854	FUN_00045854	34	part001.c	
+0004588c	std::__ndk1::__end_marked_subexpression<char>::__end_marked_subexpression<char>	338	part001.c	
+000459e8	FUN_000459e8	414	part001.c	
+00045b88	std::__ndk1::__match_any<char>::__match_any<char>	158	part001.c	
+00045c2c	FUN_00045c2c	56	part001.c	
+00045ca0	std::__ndk1::__match_any<char>::vfunction3	46	part001.c	
+00045cd0	std::__ndk1::__end_marked_subexpression<char>::__end_marked_subexpression<char>	356	part001.c	
+00045e48	FUN_00045e48	50	part001.c	
+00045ed4	FUN_00045ed4	134	part001.c	
+00045fb4	FUN_00045fb4	392	part001.c	
+0004613c	FUN_0004613c	1560	part001.c	
+00046794	FUN_00046794	1150	part001.c	
+00046c4c	FUN_00046c4c	250	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00046d80	FUN_00046d80	202	part001.c	
+00046e4c	FUN_00046e4c	774	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00047190	FUN_00047190	264	part001.c	
+00047298	FUN_00047298	196	part001.c	
+0004735c	FUN_0004735c	250	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00047490	ovrVideo::DefaultAllocator::vfunction7	48	part001.c	
+000474c0	ovrVideo::DefaultAllocator::vfunction8	12	part001.c	
+000474cc	ovrVideo::DefaultAllocator::vfunction3	18	part001.c	
+000474d2	ovrVideo::DefaultAllocator::vfunction5	32	part001.c	
+000474da	ovrVideo::DefaultAllocator::vfunction6	18	part001.c	
+000474e0	_INIT_1	52	part001.c	
+00047528	FUN_00047528	62	part001.c	
+000475f4	FUN_000475f4	148	part001.c	
+000476bc	FUN_000476bc	26	part001.c	
+000476e0	FUN_000476e0	298	part001.c	
+00047838	FUN_00047838	78	part001.c	
+00047888	FUN_00047888	1764	part001.c	
+00047fd4	FUN_00047fd4	6	part001.c	
+00047fda	FUN_00047fda	36	part001.c	
+00048000	FUN_00048000	100	part001.c	
+000480bc	FUN_000480bc	258	part001.c	
+000481c4	FUN_000481c4	44	part001.c	
+000481f0	ovrVideo::RefCountImplCore::~RefCountImplCore	12	part001.c	
+00048200	FUN_00048200	36	part001.c	
+00048228	FUN_00048228	260	part001.c	
+0004833c	FUN_0004833c	94	part001.c	
+000483b0	FUN_000483b0	24	part001.c	
+000483cc	FUN_000483cc	28	part001.c	
+000483e8	FUN_000483e8	12	part001.c	
+000483f4	FUN_000483f4	230	part001.c	
+000483fa	FUN_000483fa	38	part001.c	
+000484f4	FUN_000484f4	32	part001.c	
+00048522	FUN_00048522	30	part001.c	
+00048544	FUN_00048544	292	part001.c	
+00048668	FUN_00048668	408	part001.c	
+0004874c	FUN_0004874c	20	part001.c	
+00048764	FUN_00048764	20	part001.c	
+0004877c	FUN_0004877c	72	part001.c	
+00048814	FUN_00048814	32	part001.c	
+00048860	FUN_00048860	32	part001.c	
+000488ac	FUN_000488ac	32	part001.c	
+000488f8	FUN_000488f8	36	part001.c	
+0004891c	FUN_0004891c	36	part001.c	
+00048940	FUN_00048940	38	part001.c	
+00048968	FUN_00048968	60	part001.c	
+00048b68	FUN_00048b68	44	part001.c	
+00048b98	FUN_00048b98	58	part001.c	
+00048be8	FUN_00048be8	40	part001.c	
+00048c20	FUN_00048c20	248	part001.c	
+00048d20	FUN_00048d20	38	part001.c	
+00048d50	FUN_00048d50	224	part001.c	
+00048e34	FUN_00048e34	2	part001.c	
+00048e38	FUN_00048e38	16	part001.c	
+00048e48	FUN_00048e48	54	part001.c	
+00048e80	FUN_00048e80	74	part001.c	
+00049098	FUN_00049098	10	part001.c	
+000490a4	FUN_000490a4	20	part001.c	
+000490ac	FUN_000490ac	20	part001.c	
+000490c0	FUN_000490c0	540	part001.c	
+000492dc	FUN_000492dc	16	part001.c	

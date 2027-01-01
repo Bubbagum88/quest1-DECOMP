@@ -4,7 +4,8 @@ Ghidra decompiles of the system and vendor libraries a LineageOS build needs
 from Meta's image (firmware `user-49845030443200410`). Same layout as
 `meta-apps/com.oculus.guardian/native/libguardian/`: `README.txt`,
 `functions-index.tsv`, `partNNN.c`. The library files themselves are not in
-this repo. The code is Meta's and Qualcomm's; our own write-ups are the specs
+this repo. Regenerated 2027-01-01 with `tools/ghidra/recipe/`
+([numbers](../research/tooling/decompile-regeneration-2027-01-01.md)). The code is Meta's and Qualcomm's; our own write-ups are the specs
 in [research/meta-os/specs/](../research/meta-os/specs/).
 
 Guardian's native library is already in `meta-apps/com.oculus.guardian/native/`.

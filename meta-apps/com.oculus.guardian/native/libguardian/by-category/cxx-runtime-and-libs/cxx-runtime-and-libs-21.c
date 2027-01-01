@@ -1,1984 +1,1591 @@
-// cxx-runtime-and-libs part 21 of 35. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// cxx-runtime-and-libs part 21 of 62. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
-//   0047d878  rehash  [symbol]
-//   00483838  rehash  [symbol]
-//   00483f48  rehash  [symbol]
-//   00485d4c  rehash  [symbol]
-//   00416abc  remove  [symbol]
-//   0041a8a8  remove  [symbol]
-//   0043c2a0  remove  [symbol]
-//   00483ad8  remove  [symbol]
-//   004842ec  remove  [symbol]
-//   004a1404  remove_leading_zeros  [symbol]
-//   004e8ca8  replace  [symbol]
-//   004e9178  replace  [symbol]
-//   004e9764  replace  [symbol]
-//   004ea640  replace  [symbol]
-//   004ea7f4  replace  [symbol]
-//   004ead34  replace  [symbol]
-//   004eb384  replace  [symbol]
-//   004ec334  replace  [symbol]
-//   0049d9ec  report_error  [symbol]
-//   004844d4  requiresSessionHandle  [symbol]
-//   00453120  reserve  [symbol]
-//   0045318c  reserve  [symbol]
-//   004e9938  reserve  [symbol]
-//   004eb56c  reserve  [symbol]
-//   00449054  reserveInTarget<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  [symbol]
-//   0044e350  reserveInTarget<char[21],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char[2],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  [symbol]
-//   00459c9c  reserveInTarget<char[30],unsigned_int,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  [symbol]
-//   0044b5a8  reserveInTarget<char[8],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  [symbol]
-//   00459330  reserveInTarget<folly::Range<char_const*>,folly::Range<char_const*>,folly::Range<char_const*>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  [symbol]
-//   004a8944  reset  [symbol]
-//   004a8c40  reset  [symbol]
-//   004a9008  reset  [symbol]
-//   004080b4  resize  [symbol]
-//   0040828c  resize  [symbol]
-//   00408be4  resize  [symbol]
-//   004090d4  resize  [symbol]
-//   00436cc4  resize  [symbol]
-//   004ea764  resize  [symbol]
-//   004ec464  resize  [symbol]
-//   0044df0c  resolveVdsoFunc  [symbol]
-//   004c9350  rethrow_exception  [symbol]
-//   004c9304  rethrow_nested  [symbol]
-//   004e8f90  rfind  [symbol]
-//   004e9fc8  rfind  [symbol]
-//   004eab2c  rfind  [symbol]
-//   004ebc6c  rfind  [symbol]
-//   00408898  run  [symbol]
-//   004094f8  run  [symbol]
-//   0040b820  run  [symbol]
-//   0040ba3c  run  [symbol]
-//   0040bbb4  run  [symbol]
-//   00408cac  run<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,Eigen::Matrix<double,3,-1,1,3,-1>const>const,1,-1,true>>  [symbol]
-//   00408fa8  run<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::Transpose<Eigen::Block<Eigen::Matrix<double,3,-1,1,3,-1>const,1,-1,true>const>const,Eigen::Block<Eigen::Transpose<Eigen::Matrix<double,3,-1,1,3,-1>const>const,-1,1,true>const>>  [symbol]
-//   00408a44  run<__Float64x2_t>  [symbol]
-//   004e8b04  runtime_error  [symbol]
-//   004e8b8c  runtime_error  [symbol]
-//   004e8c08  runtime_error  [symbol]
-//   004bd48c  sbumpc  [symbol]
-//   004bda8c  sbumpc  [symbol]
-//   00408eac  scaleAndAddTo<Eigen::Matrix<double,3,3,0,3,3>>  [symbol]
-//   004c0554  seekg  [symbol]
-//   004c0654  seekg  [symbol]
-//   004c2d90  seekg  [symbol]
-//   004c2e90  seekg  [symbol]
-//   004bd774  seekoff  [symbol]
-//   004bdd6c  seekoff  [symbol]
-//   004c7398  seekoff  [symbol]
-//   004c847c  seekoff  [symbol]
-//   004c4980  seekp  [symbol]
-//   004c4a30  seekp  [symbol]
-//   004c64f0  seekp  [symbol]
-//   004c65a0  seekp  [symbol]
-//   004bd780  seekpos  [symbol]
-//   004bdd78  seekpos  [symbol]
-//   004c8538  seekpos  [symbol]
-//   004be0d0  sentry  [symbol]
-//   004c08c0  sentry  [symbol]
-//   004c30e8  sentry  [symbol]
-//   004c4c38  sentry  [symbol]
-//   0048a2b4  setAnchorExtFunctionPtrs  [symbol]
-//   0048fe7c  setLogTag  [symbol]
-//   0043e384  setThreadId  [symbol]
-//   0043e374  setTimestamp  [symbol]
-//   0043e3b4  setTimestamp  [symbol]
-//   004efcec  set_exception  [symbol]
-//   004f022c  set_exception  [symbol]
-//   004efd88  set_exception_at_thread_exit  [symbol]
-//   004f029c  set_exception_at_thread_exit  [symbol]
-//   004fd50c  set_new_handler  [symbol]
-//   004fd68c  set_terminate  [symbol]
-//   004fd664  set_unexpected  [symbol]
-//   004efb80  set_value  [symbol]
-//   004f0210  set_value  [symbol]
-//   004efc60  set_value_at_thread_exit  [symbol]
-//   004f0280  set_value_at_thread_exit  [symbol]
-//   004bd770  setbuf  [symbol]
-//   004bdd68  setbuf  [symbol]
-//   004c8388  setbuf  [symbol]
-//   004bd744  setg  [symbol]
-//   004bdd3c  setg  [symbol]
-//   004bd760  setp  [symbol]
-//   004bdd58  setp  [symbol]
-//   004bd4b4  sgetc  [symbol]
-//   004bdab4  sgetc  [symbol]
-//   004bd4d4  sgetn  [symbol]
-//   004bdad4  sgetn  [symbol]
-//   00488dc8  shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*)>  [symbol]
-//   0048777c  shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler,void(*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*)>  [symbol]
-//   00442f28  shouldTimeOut  [symbol]
-//   00442f6c  shouldTimeOut  [symbol]
-//   004bd794  showmanyc  [symbol]
-//   004bdd8c  showmanyc  [symbol]
-//   004526c8  size  [symbol]
-//   004ef58c  sleep_for  [symbol]
-//   00443060  slotValueIsThis  [symbol]
-//   004bd428  snextc  [symbol]
-//   004bda24  snextc  [symbol]
-//   00489380  sophusSE3ToMatrix<double>  [symbol]
-//   004894b8  sophusSE3ToMatrix<float>  [symbol]
-//   00489348  sophusSE3ToQuatTrans<double>  [symbol]
-//   00489364  sophusSE3ToQuatTrans<float>  [symbol]
-//   00489330  sophusSE3ToQuaternion<double>  [symbol]
-//   0048933c  sophusSE3ToQuaternion<float>  [symbol]
-//   00489308  sophusSE3ToTranslation<double>  [symbol]
-//   0048931c  sophusSE3ToTranslation<float>  [symbol]
-//   00423a24  span<std::__ndk1::vector<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::allocator<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>>,void>  [symbol]
-//   004bd4e0  sputbackc  [symbol]
-//   004bdae0  sputbackc  [symbol]
-//   004bd540  sputc  [symbol]
-//   004bdb3c  sputc  [symbol]
-//   004bd578  sputn  [symbol]
-//   004bdb70  sputn  [symbol]
+//   004794e0  mr::MrGuardianBoundaryRequest_Client::GetTypeInfo  [symbol]
+//   0047b074  mr::MrPassthroughNamedShaderRequest::GetTypeInfo  [symbol]
+//   0047b1f0  mr::MrPassthroughNamedShaderResponse::GetTypeInfo  [symbol]
+//   004797b4  mr::MrPlayspaceScanResponse::GetTypeInfo  [symbol]
+//   0047903c  mr::MrPresentationRequest::GetTypeInfo  [symbol]
+//   0047c028  mr::MrSetJsonConfigRequest::GetTypeInfo  [symbol]
+//   0047b904  mr::MrTriangleMeshCreateRequest::GetTypeInfo  [symbol]
+//   0047b59c  mr::MrTriangleMeshImmutableCreateRequest::GetTypeInfo  [symbol]
+//   0047b750  mr::MrTriangleMeshImmutableCreateRequest_Client::GetTypeInfo  [symbol]
+//   0047ba20  mr::MrTriangleMeshUpdateDataRequest::GetTypeInfo  [symbol]
+//   0047bbd4  mr::MrTriangleMeshUpdateDataRequest_Client::GetTypeInfo  [symbol]
+//   00466c1c  mr::makeVector3Span<XrVector3f,float>  [symbol]
+//   004e8568  operator.delete  [symbol]
+//   004e856c  operator.delete  [symbol]
+//   004e8570  operator.delete  [symbol]
+//   004e8648  operator.delete  [symbol]
+//   004e864c  operator.delete  [symbol]
+//   004e8650  operator.delete  [symbol]
+//   004e8574  operator.delete[]  [symbol]
+//   004e8578  operator.delete[]  [symbol]
+//   004e857c  operator.delete[]  [symbol]
+//   004e8658  operator.delete[]  [symbol]
+//   004e865c  operator.delete[]  [symbol]
+//   004e8660  operator.delete[]  [symbol]
+//   004e84c4  operator.new  [symbol]
+//   004e851c  operator.new  [symbol]
+//   004e8580  operator.new  [symbol]
+//   004e85fc  operator.new  [symbol]
+//   004e8540  operator.new[]  [symbol]
+//   004e8544  operator.new[]  [symbol]
+//   004e8620  operator.new[]  [symbol]
+//   004e8624  operator.new[]  [symbol]
+//   004a906c  perception::SimpleAggregator<double>::add  [symbol]
+//   004a91bc  perception::SimpleAggregator<double>::add  [symbol]
+//   004a9200  perception::SimpleAggregator<double>::add  [symbol]
+//   004a93a4  perception::SimpleAggregator<double>::avg  [symbol]
+//   004a9364  perception::SimpleAggregator<double>::count  [symbol]
+//   004a93c8  perception::SimpleAggregator<double>::max  [symbol]
+//   004a9370  perception::SimpleAggregator<double>::min  [symbol]
+//   004a9030  perception::SimpleAggregator<double>::operator=  [symbol]
+//   004a9008  perception::SimpleAggregator<double>::reset  [symbol]
+//   004a9388  perception::SimpleAggregator<double>::sum  [symbol]
+//   004a8ca4  perception::SimpleAggregator<float>::add  [symbol]
+//   004a8df4  perception::SimpleAggregator<float>::add  [symbol]
+//   004a8e20  perception::SimpleAggregator<float>::add  [symbol]
+//   004a8fc4  perception::SimpleAggregator<float>::avg  [symbol]
+//   004a8f84  perception::SimpleAggregator<float>::count  [symbol]
+//   004a8fec  perception::SimpleAggregator<float>::max  [symbol]
+//   004a8f90  perception::SimpleAggregator<float>::min  [symbol]
+//   004a8c68  perception::SimpleAggregator<float>::operator=  [symbol]
+//   004a8c40  perception::SimpleAggregator<float>::reset  [symbol]
+//   004a8fa8  perception::SimpleAggregator<float>::sum  [symbol]
+//   004a89a4  perception::SimpleAggregator<unsigned_int>::add  [symbol]
+//   004a8a84  perception::SimpleAggregator<unsigned_int>::add  [symbol]
+//   004a8abc  perception::SimpleAggregator<unsigned_int>::add  [symbol]
+//   004a8bfc  perception::SimpleAggregator<unsigned_int>::avg  [symbol]
+//   004a8bb4  perception::SimpleAggregator<unsigned_int>::count  [symbol]
+//   004a8c20  perception::SimpleAggregator<unsigned_int>::max  [symbol]
+//   004a8bc0  perception::SimpleAggregator<unsigned_int>::min  [symbol]
+//   004a8968  perception::SimpleAggregator<unsigned_int>::operator=  [symbol]
+//   004a8944  perception::SimpleAggregator<unsigned_int>::reset  [symbol]
+//   004a8bdc  perception::SimpleAggregator<unsigned_int>::sum  [symbol]
+//   003f8080  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  [symbol]
+//   003f819c  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  [symbol]
+//   003f8250  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  [symbol]
+//   00362630  reflect::ReaderMemory::~ReaderMemory  [symbol]
+//   003b3b94  reflect::TypeInfo::TypeInfo  [symbol]
+//   00477a80  reflect::TypeInfoMgr<MrBaseOutStructure>::GetTypeInfo  [symbol]
+//   00477b18  reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo  [symbol]
+//   00479acc  reflect::TypeInfoMgr<MrIntrusionDetectionConfigV2>::GetTypeInfo  [symbol]
+//   004784bc  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo  [symbol]
+//   0047a038  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived  [symbol]
+//   004785e8  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo  [symbol]
+//   0047a184  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived  [symbol]
+//   004783b8  reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo  [symbol]
+//   00479eec  reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived  [symbol]
+//   004782b4  reflect::TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo  [symbol]
+//   00479d10  reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived  [symbol]
+//   00479930  reflect::TypeInfoMgr<MrPlayspaceScanGridSettings>::GetTypeInfo  [symbol]
+//   00478cf0  reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived  [symbol]
+//   0047ac48  reflect::TypeInfoMgr<MrShaderUniformValue>::GetTypeInfo  [symbol]
+//   00478b78  reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo  [symbol]
+//   0047b450  reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived  [symbol]
+//   004778c8  reflect::TypeInfoMgr<XrColor4f>::GetTypeInfo  [symbol]
+//   00477748  reflect::TypeInfoMgr<XrExtent2Di>::GetTypeInfo  [symbol]
+//   0047896c  reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo  [symbol]
+//   0047a614  reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived  [symbol]
+//   00478714  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo  [symbol]
+//   0047a2d0  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived  [symbol]
+//   00478840  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo  [symbol]
+//   0047a41c  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived  [symbol]
+//   00478a70  reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo  [symbol]
+//   0047a7f0  reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived  [symbol]
+//   004775c8  reflect::TypeInfoMgr<XrPosef>::GetTypeInfo  [symbol]
+//   00477410  reflect::TypeInfoMgr<XrQuaternionf>::GetTypeInfo  [symbol]
+//   00477274  reflect::TypeInfoMgr<XrVector3f>::GetTypeInfo  [symbol]
+//   004795f4  reflect::TypeInfoMgr<mr::MrPlayspaceScanOutput_IPC>::GetTypeInfo  [symbol]
+//   0047e558  reflect::TypeInfoMgr<mr::SimpleSpan<XrVector3f_const>>::GetTypeInfo  [symbol]
+//   00481028  reflect::TypeInfoMgr<mr::SimpleSpan<float_const>>::GetTypeInfo  [symbol]
+//   004810e0  reflect::TypeInfoMgr<mr::SimpleSpan<unsigned_char_const>>::GetTypeInfo  [symbol]
+//   00480760  reflect::TypeInfoMgr<std::__ndk1::vector<MrShaderUniformMetadata,std::__ndk1::allocator<MrShaderUniformMetadata>>>::GetTypeInfo  [symbol]
+//   0047f794  reflect::TypeInfo_CArray<XrColor4f,256ul>::GetFullName  [symbol]
+//   0047f8ec  reflect::TypeInfo_CArray<XrColor4f,256ul>::GetMinStorageSize  [symbol]
+//   0047f6e8  reflect::TypeInfo_CArray<XrColor4f,256ul>::TypeInfo_CArray<XrColor4f,256ul>  [symbol]
+//   0047f918  reflect::TypeInfo_CArray<XrColor4f,256ul>::serialize  [symbol]
+//   0047f790  reflect::TypeInfo_CArray<XrColor4f,256ul>::~TypeInfo_CArray  [symbol]
+//   0047ffcc  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetFullName  [symbol]
+//   00480124  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetMinStorageSize  [symbol]
+//   0047ff20  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::TypeInfo_CArray<unsigned_char,1048576ul>  [symbol]
+//   00480150  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::serialize  [symbol]
 
-// ==== 0047d878  rehash  size=228
+// ==== 004794e0  mr::MrGuardianBoundaryRequest_Client::GetTypeInfo  size=224
 
-/* std::__ndk1::__hash_table<reflect::TypeInfo_ChainedStructDerived*,
-   std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,
-   std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,
-   std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*> >::rehash(unsigned long) */
+/* mr::MrGuardianBoundaryRequest_Client::GetTypeInfo() */
 
-void __thiscall
-std::__ndk1::
-__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-::rehash(__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-         *this,ulong param_1)
+undefined *
+mr::MrGuardianBoundaryRequest_Client::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  ulong uVar1;
-  ulong uVar2;
-  undefined2 uVar3;
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
   undefined8 uVar4;
-  
-  if (param_1 - 1 == 0) {
-    param_1 = 2;
-  }
-  else if ((param_1 & param_1 - 1) != 0) {
-    param_1 = __next_prime(param_1);
-                    /* try { // try from 0047d8b0 to 0057d8c7 has its CatchHandler @ 0047d928 */
-  }
-  uVar2 = *(ulong *)(this + 8);
-  uVar1 = param_1;
-  if (param_1 <= uVar2) {
-    if (param_1 < uVar2) {
-      uVar1 = (ulong)((float)*(ulong *)(this + 0x18) / *(float *)(this + 0x20));
-      if ((uVar2 < 3) ||
-         (uVar4 = CONCAT17(POPCOUNT((char)(uVar2 >> 0x38)),
-                           CONCAT16(POPCOUNT((char)(uVar2 >> 0x30)),
-                                    CONCAT15(POPCOUNT((char)(uVar2 >> 0x28)),
-                                             CONCAT14(POPCOUNT((char)(uVar2 >> 0x20)),
-                                                      CONCAT13(POPCOUNT((char)(uVar2 >> 0x18)),
-                                                               CONCAT12(POPCOUNT((char)(uVar2 >> 
-                                                  0x10)),CONCAT11(POPCOUNT((char)(uVar2 >> 8)),
-                                                                  POPCOUNT((char)uVar2)))))))),
-         uVar3 = NEON_uaddlv(uVar4,1), 1 < (uint)CONCAT62((int6)((ulong)uVar4 >> 0x10),uVar3))) {
-        uVar1 = __next_prime(uVar1);
-      }
-      else {
-                    /* catch() { ... } // from try @ 0047d820 with catch @ 0047d90c */
-        if (1 < uVar1) {
-          uVar1 = 1L << (-LZCOUNT(uVar1 - 1) & 0x3fU);
-        }
-      }
-                    /* catch() { ... } // from try @ 0047d8b0 with catch @ 0047d928 */
-      if (uVar1 <= param_1) {
-        uVar1 = param_1;
-      }
-      if (uVar1 < uVar2) goto LAB_0047d93c;
-    }
-                    /* catch() { ... } // from try @ 0047d7ec with catch @ 0047d950 */
-    return;
-  }
-LAB_0047d93c:
-                    /* catch() { ... } // from try @ 0047d810 with catch @ 0047d940 */
-  __rehash(this,uVar1);
-  return;
-}
-
-
-// ==== 00483838  rehash  size=228
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState>, std::__ndk1::__unordered_map_hasher<unsigned long,
-   std::__ndk1::__hash_value_type<unsigned long, mr::HandleManager::ManagedState>,
-   std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState>, std::__ndk1::equal_to<unsigned long>,
-   std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState> > >::rehash(unsigned long) */
-
-void __thiscall
-std::__ndk1::
-__hash_table<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>>>
-::rehash(__hash_table<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>>>
-         *this,ulong param_1)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  undefined2 uVar3;
-  undefined8 uVar4;
-  
-  if (param_1 - 1 == 0) {
-    param_1 = 2;
-  }
-  else if ((param_1 & param_1 - 1) != 0) {
-                    /* catch() { ... } // from try @ 00483734 with catch @ 0048386c */
-    param_1 = __next_prime(param_1);
-                    /* catch() { ... } // from try @ 004836f8 with catch @ 00483870 */
-  }
-  uVar2 = *(ulong *)(this + 8);
-  uVar1 = param_1;
-  if (param_1 <= uVar2) {
-    if (param_1 < uVar2) {
-      uVar1 = (ulong)((float)*(ulong *)(this + 0x18) / *(float *)(this + 0x20));
-      if ((uVar2 < 3) ||
-         (uVar4 = CONCAT17(POPCOUNT((char)(uVar2 >> 0x38)),
-                           CONCAT16(POPCOUNT((char)(uVar2 >> 0x30)),
-                                    CONCAT15(POPCOUNT((char)(uVar2 >> 0x28)),
-                                             CONCAT14(POPCOUNT((char)(uVar2 >> 0x20)),
-                                                      CONCAT13(POPCOUNT((char)(uVar2 >> 0x18)),
-                                                               CONCAT12(POPCOUNT((char)(uVar2 >> 
-                                                  0x10)),CONCAT11(POPCOUNT((char)(uVar2 >> 8)),
-                                                                  POPCOUNT((char)uVar2)))))))),
-         uVar3 = NEON_uaddlv(uVar4,1), 1 < (uint)CONCAT62((int6)((ulong)uVar4 >> 0x10),uVar3))) {
-        uVar1 = __next_prime(uVar1);
-      }
-      else if (1 < uVar1) {
-        uVar1 = 1L << (-LZCOUNT(uVar1 - 1) & 0x3fU);
-      }
-      if (uVar1 <= param_1) {
-        uVar1 = param_1;
-      }
-      if (uVar1 < uVar2) goto LAB_004838fc;
-    }
-    return;
-  }
-LAB_004838fc:
-  __rehash(this,uVar1);
-  return;
-}
-
-
-// ==== 00483f48  rehash  size=228
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long, void*>,
-   std::__ndk1::__unordered_map_hasher<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   void*>, std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   void*>, std::__ndk1::equal_to<unsigned long>, std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long, void*> > >::rehash(unsigned
-   long) */
-
-void __thiscall
-std::__ndk1::
-__hash_table<std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,void*>>>
-::rehash(__hash_table<std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,void*>>>
-         *this,ulong param_1)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  undefined2 uVar3;
-  undefined8 uVar4;
-  
-                    /* catch() { ... } // from try @ 00483f04 with catch @ 00483f54 */
-                    /* catch() { ... } // from try @ 00483edc with catch @ 00483f58 */
-  if (param_1 - 1 == 0) {
-    param_1 = 2;
-  }
-  else if ((param_1 & param_1 - 1) != 0) {
-    param_1 = __next_prime(param_1);
-  }
-  uVar2 = *(ulong *)(this + 8);
-  uVar1 = param_1;
-  if (param_1 <= uVar2) {
-    if (param_1 < uVar2) {
-      uVar1 = (ulong)((float)*(ulong *)(this + 0x18) / *(float *)(this + 0x20));
-      if ((uVar2 < 3) ||
-         (uVar4 = CONCAT17(POPCOUNT((char)(uVar2 >> 0x38)),
-                           CONCAT16(POPCOUNT((char)(uVar2 >> 0x30)),
-                                    CONCAT15(POPCOUNT((char)(uVar2 >> 0x28)),
-                                             CONCAT14(POPCOUNT((char)(uVar2 >> 0x20)),
-                                                      CONCAT13(POPCOUNT((char)(uVar2 >> 0x18)),
-                                                               CONCAT12(POPCOUNT((char)(uVar2 >> 
-                                                  0x10)),CONCAT11(POPCOUNT((char)(uVar2 >> 8)),
-                                                                  POPCOUNT((char)uVar2)))))))),
-         uVar3 = NEON_uaddlv(uVar4,1), 1 < (uint)CONCAT62((int6)((ulong)uVar4 >> 0x10),uVar3))) {
-        uVar1 = __next_prime(uVar1);
-      }
-      else if (1 < uVar1) {
-        uVar1 = 1L << (-LZCOUNT(uVar1 - 1) & 0x3fU);
-      }
-      if (uVar1 <= param_1) {
-        uVar1 = param_1;
-      }
-      if (uVar1 < uVar2) goto LAB_0048400c;
-    }
-    return;
-  }
-LAB_0048400c:
-  __rehash(this,uVar1);
-  return;
-}
-
-
-// ==== 00485d4c  rehash  size=228
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   OVR::Pose<float> >,
-   std::__ndk1::__unordered_map_hasher<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   OVR::Pose<float> >, std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> >,
-   std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> >, true>,
-   std::__ndk1::__unordered_map_equal<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   OVR::Pose<float> >, std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> >,
-   std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> >, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   OVR::Pose<float> > > >::rehash(unsigned long) */
-
-void __thiscall
-std::__ndk1::
-__hash_table<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::__unordered_map_hasher<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,true>,std::__ndk1::__unordered_map_equal<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>>>
-::rehash(__hash_table<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::__unordered_map_hasher<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,true>,std::__ndk1::__unordered_map_equal<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>,std::__ndk1::equal_to<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,std::__ndk1::hash<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,OVR::Pose<float>>>>
-         *this,ulong param_1)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  undefined2 uVar3;
-  undefined8 uVar4;
-  
-  if (param_1 - 1 == 0) {
-    param_1 = 2;
-  }
-  else if ((param_1 & param_1 - 1) != 0) {
-    param_1 = __next_prime(param_1);
-  }
-  uVar2 = *(ulong *)(this + 8);
-  uVar1 = param_1;
-  if (param_1 <= uVar2) {
-    if (param_1 < uVar2) {
-      uVar1 = (ulong)((float)*(ulong *)(this + 0x18) / *(float *)(this + 0x20));
-      if ((uVar2 < 3) ||
-         (uVar4 = CONCAT17(POPCOUNT((char)(uVar2 >> 0x38)),
-                           CONCAT16(POPCOUNT((char)(uVar2 >> 0x30)),
-                                    CONCAT15(POPCOUNT((char)(uVar2 >> 0x28)),
-                                             CONCAT14(POPCOUNT((char)(uVar2 >> 0x20)),
-                                                      CONCAT13(POPCOUNT((char)(uVar2 >> 0x18)),
-                                                               CONCAT12(POPCOUNT((char)(uVar2 >> 
-                                                  0x10)),CONCAT11(POPCOUNT((char)(uVar2 >> 8)),
-                                                                  POPCOUNT((char)uVar2)))))))),
-         uVar3 = NEON_uaddlv(uVar4,1), 1 < (uint)CONCAT62((int6)((ulong)uVar4 >> 0x10),uVar3))) {
-        uVar1 = __next_prime(uVar1);
-      }
-      else if (1 < uVar1) {
-        uVar1 = 1L << (-LZCOUNT(uVar1 - 1) & 0x3fU);
-      }
-      if (uVar1 <= param_1) {
-        uVar1 = param_1;
-      }
-      if (uVar1 < uVar2) goto LAB_00485e10;
-    }
-    return;
-  }
-LAB_00485e10:
-  __rehash(this,uVar1);
-  return;
-}
-
-
-// ==== 00416abc  remove  size=308
-
-/* std::__ndk1::__hash_table<unsigned long, std::__ndk1::hash<unsigned long>,
-   std::__ndk1::equal_to<unsigned long>, std::__ndk1::allocator<unsigned long>
-   >::remove(std::__ndk1::__hash_const_iterator<std::__ndk1::__hash_node<unsigned long, void*>*>) */
-
-void std::__ndk1::
-     __hash_table<unsigned_long,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::allocator<unsigned_long>>
-     ::remove(undefined8 *param_1,long *param_2,long *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  ulong uVar8;
-  undefined2 uVar9;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  undefined1 *puVar7;
+  long lVar8;
+  undefined8 unaff_x29;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar9 [16];
   undefined8 uVar10;
+  undefined1 auVar11 [16];
+  void *in_stack_ffffffffffffff90;
+  undefined8 in_stack_ffffffffffffff98;
+  undefined8 in_stack_ffffffffffffffa0;
+  undefined4 in_stack_ffffffffffffffa8;
+  undefined4 in_stack_ffffffffffffffac;
+  undefined8 in_stack_ffffffffffffffc8;
+  undefined4 in_stack_ffffffffffffffd0;
+  undefined4 in_stack_ffffffffffffffd4;
   
-  uVar3 = param_2[1];
-  uVar4 = param_3[1];
-  uVar10 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
-                    CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
-                             CONCAT15(POPCOUNT((char)(uVar3 >> 0x28)),
-                                      CONCAT14(POPCOUNT((char)(uVar3 >> 0x20)),
-                                               CONCAT13(POPCOUNT((char)(uVar3 >> 0x18)),
-                                                        CONCAT12(POPCOUNT((char)(uVar3 >> 0x10)),
-                                                                 CONCAT11(POPCOUNT((char)(uVar3 >> 8
-                                                                                         )),
-                                                                          POPCOUNT((char)uVar3))))))
-                            ));
-  uVar9 = NEON_uaddlv(uVar10,1);
-  uVar6 = CONCAT62((int6)((ulong)uVar10 >> 0x10),uVar9) & 0xffffffff;
-  if (uVar6 < 2) {
-    uVar4 = uVar3 - 1 & uVar4;
-  }
-  else {
-    uVar8 = 0;
-    if (uVar3 != 0) {
-      uVar8 = uVar4 / uVar3;
-    }
-    if (uVar3 <= uVar4) {
-      uVar4 = uVar4 - uVar8 * uVar3;
-    }
-  }
-  plVar2 = *(long **)(*param_2 + uVar4 * 8);
-  do {
-    plVar5 = plVar2;
-    plVar2 = (long *)*plVar5;
-  } while ((long *)*plVar5 != param_3);
-  if (plVar5 != param_2 + 2) {
-    uVar8 = plVar5[1];
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_00416b88;
-  }
-  if (*param_3 != 0) {
-    uVar8 = *(ulong *)(*param_3 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_00416b88;
-  }
-  *(undefined8 *)(*param_2 + uVar4 * 8) = 0;
-LAB_00416b88:
-  lVar7 = *param_3;
-  if (lVar7 != 0) {
-    uVar8 = *(ulong *)(lVar7 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar6 = 0;
-      if (uVar3 != 0) {
-        uVar6 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar6 * uVar3;
-    }
-    if (uVar8 != uVar4) {
-      *(long **)(*param_2 + uVar8 * 8) = plVar5;
-      lVar7 = *param_3;
-    }
-  }
-  *plVar5 = lVar7;
-  *param_3 = 0;
-  param_2[3] = param_2[3] + -1;
-  *param_1 = param_3;
-  param_1[1] = param_2 + 2;
-  *(undefined1 *)(param_1 + 2) = 1;
-  return;
-}
-
-
-// ==== 0041a8a8  remove  size=308
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long,
-   OVR::Guardian::ovrEnableComponentEvent>, std::__ndk1::__unordered_map_hasher<unsigned long,
-   std::__ndk1::__hash_value_type<unsigned long, OVR::Guardian::ovrEnableComponentEvent>,
-   std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   OVR::Guardian::ovrEnableComponentEvent>, std::__ndk1::equal_to<unsigned long>,
-   std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long,
-   OVR::Guardian::ovrEnableComponentEvent> >
-   >::remove(std::__ndk1::__hash_const_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<unsigned
-   long, OVR::Guardian::ovrEnableComponentEvent>, void*>*>) */
-
-void std::__ndk1::
-     __hash_table<std::__ndk1::__hash_value_type<unsigned_long,OVR::Guardian::ovrEnableComponentEvent>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,OVR::Guardian::ovrEnableComponentEvent>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,OVR::Guardian::ovrEnableComponentEvent>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,OVR::Guardian::ovrEnableComponentEvent>>>
-     ::remove(undefined8 *param_1,long *param_2,long *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  ulong uVar8;
-  undefined2 uVar9;
-  undefined8 uVar10;
-  
-  uVar3 = param_2[1];
-  uVar4 = param_3[1];
-  uVar10 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
-                    CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
-                             CONCAT15(POPCOUNT((char)(uVar3 >> 0x28)),
-                                      CONCAT14(POPCOUNT((char)(uVar3 >> 0x20)),
-                                               CONCAT13(POPCOUNT((char)(uVar3 >> 0x18)),
-                                                        CONCAT12(POPCOUNT((char)(uVar3 >> 0x10)),
-                                                                 CONCAT11(POPCOUNT((char)(uVar3 >> 8
-                                                                                         )),
-                                                                          POPCOUNT((char)uVar3))))))
-                            ));
-  uVar9 = NEON_uaddlv(uVar10,1);
-  uVar6 = CONCAT62((int6)((ulong)uVar10 >> 0x10),uVar9) & 0xffffffff;
-  if (uVar6 < 2) {
-    uVar4 = uVar3 - 1 & uVar4;
-  }
-  else {
-    uVar8 = 0;
-    if (uVar3 != 0) {
-      uVar8 = uVar4 / uVar3;
-    }
-    if (uVar3 <= uVar4) {
-      uVar4 = uVar4 - uVar8 * uVar3;
-    }
-  }
-  plVar2 = *(long **)(*param_2 + uVar4 * 8);
-  do {
-    plVar5 = plVar2;
-    plVar2 = (long *)*plVar5;
-  } while ((long *)*plVar5 != param_3);
-  if (plVar5 != param_2 + 2) {
-    uVar8 = plVar5[1];
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_0041a974;
-  }
-  if (*param_3 != 0) {
-    uVar8 = *(ulong *)(*param_3 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_0041a974;
-  }
-  *(undefined8 *)(*param_2 + uVar4 * 8) = 0;
-LAB_0041a974:
-  lVar7 = *param_3;
-  if (lVar7 != 0) {
-    uVar8 = *(ulong *)(lVar7 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar6 = 0;
-      if (uVar3 != 0) {
-        uVar6 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar6 * uVar3;
-    }
-    if (uVar8 != uVar4) {
-      *(long **)(*param_2 + uVar8 * 8) = plVar5;
-      lVar7 = *param_3;
-    }
-  }
-  *plVar5 = lVar7;
-  *param_3 = 0;
-  param_2[3] = param_2[3] + -1;
-  *param_1 = param_3;
-  param_1[1] = param_2 + 2;
-  *(undefined1 *)(param_1 + 2) = 1;
-  return;
-}
-
-
-// ==== 0043c2a0  remove  size=308
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long, unsigned int>,
-   std::__ndk1::__unordered_map_hasher<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   unsigned int>, std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   unsigned int>, std::__ndk1::equal_to<unsigned long>, std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long, unsigned int> >
-   >::remove(std::__ndk1::__hash_const_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<unsigned
-   long, unsigned int>, void*>*>) */
-
-void std::__ndk1::
-     __hash_table<std::__ndk1::__hash_value_type<unsigned_long,unsigned_int>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,unsigned_int>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,unsigned_int>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,unsigned_int>>>
-     ::remove(undefined8 *param_1,long *param_2,long *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  ulong uVar8;
-  undefined2 uVar9;
-  undefined8 uVar10;
-  
-  uVar3 = param_2[1];
-  uVar4 = param_3[1];
-  uVar10 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
-                    CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
-                             CONCAT15(POPCOUNT((char)(uVar3 >> 0x28)),
-                                      CONCAT14(POPCOUNT((char)(uVar3 >> 0x20)),
-                                               CONCAT13(POPCOUNT((char)(uVar3 >> 0x18)),
-                                                        CONCAT12(POPCOUNT((char)(uVar3 >> 0x10)),
-                                                                 CONCAT11(POPCOUNT((char)(uVar3 >> 8
-                                                                                         )),
-                                                                          POPCOUNT((char)uVar3))))))
-                            ));
-  uVar9 = NEON_uaddlv(uVar10,1);
-  uVar6 = CONCAT62((int6)((ulong)uVar10 >> 0x10),uVar9) & 0xffffffff;
-  if (uVar6 < 2) {
-    uVar4 = uVar3 - 1 & uVar4;
-  }
-  else {
-    uVar8 = 0;
-    if (uVar3 != 0) {
-      uVar8 = uVar4 / uVar3;
-    }
-    if (uVar3 <= uVar4) {
-      uVar4 = uVar4 - uVar8 * uVar3;
-    }
-  }
-  plVar2 = *(long **)(*param_2 + uVar4 * 8);
-  do {
-    plVar5 = plVar2;
-                    /* catch() { ... } // from try @ 0043c32c with catch @ 0043c2e8 */
-    plVar2 = (long *)*plVar5;
-  } while ((long *)*plVar5 != param_3);
-  if (plVar5 != param_2 + 2) {
-    uVar8 = plVar5[1];
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else {
-                    /* try { // try from 0043c318 to 0053c32b has its CatchHandler @ 0043c348 */
-      if (uVar3 <= uVar8) {
-        uVar1 = 0;
-        if (uVar3 != 0) {
-          uVar1 = uVar8 / uVar3;
-        }
-        uVar8 = uVar8 - uVar1 * uVar3;
-      }
-    }
-                    /* try { // try from 0043c32c to 0053c35f has its CatchHandler @ 0043c2e8 */
-    if (uVar8 == uVar4) goto LAB_0043c36c;
-  }
-  if (*param_3 != 0) {
-    uVar8 = *(ulong *)(*param_3 + 8);
-    if (uVar6 < 2) {
-                    /* catch() { ... } // from try @ 0043c318 with catch @ 0043c348 */
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_0043c36c;
-  }
-  *(undefined8 *)(*param_2 + uVar4 * 8) = 0;
-LAB_0043c36c:
-  lVar7 = *param_3;
-  if (lVar7 != 0) {
-    uVar8 = *(ulong *)(lVar7 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar6 = 0;
-      if (uVar3 != 0) {
-        uVar6 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar6 * uVar3;
-    }
-    if (uVar8 != uVar4) {
-      *(long **)(*param_2 + uVar8 * 8) = plVar5;
-      lVar7 = *param_3;
-    }
-  }
-  *plVar5 = lVar7;
-  *param_3 = 0;
-  param_2[3] = param_2[3] + -1;
-  *param_1 = param_3;
-  param_1[1] = param_2 + 2;
-  *(undefined1 *)(param_1 + 2) = 1;
-  return;
-}
-
-
-// ==== 00483ad8  remove  size=308
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState>, std::__ndk1::__unordered_map_hasher<unsigned long,
-   std::__ndk1::__hash_value_type<unsigned long, mr::HandleManager::ManagedState>,
-   std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState>, std::__ndk1::equal_to<unsigned long>,
-   std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long,
-   mr::HandleManager::ManagedState> >
-   >::remove(std::__ndk1::__hash_const_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<unsigned
-   long, mr::HandleManager::ManagedState>, void*>*>) */
-
-void std::__ndk1::
-     __hash_table<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,mr::HandleManager::ManagedState>>>
-     ::remove(undefined8 *param_1,long *param_2,long *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  ulong uVar8;
-  undefined2 uVar9;
-  undefined8 uVar10;
-  
-  uVar3 = param_2[1];
-  uVar4 = param_3[1];
-  uVar10 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
-                    CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
-                             CONCAT15(POPCOUNT((char)(uVar3 >> 0x28)),
-                                      CONCAT14(POPCOUNT((char)(uVar3 >> 0x20)),
-                                               CONCAT13(POPCOUNT((char)(uVar3 >> 0x18)),
-                                                        CONCAT12(POPCOUNT((char)(uVar3 >> 0x10)),
-                                                                 CONCAT11(POPCOUNT((char)(uVar3 >> 8
-                                                                                         )),
-                                                                          POPCOUNT((char)uVar3))))))
-                            ));
-  uVar9 = NEON_uaddlv(uVar10,1);
-  uVar6 = CONCAT62((int6)((ulong)uVar10 >> 0x10),uVar9) & 0xffffffff;
-  if (uVar6 < 2) {
-    uVar4 = uVar3 - 1 & uVar4;
-  }
-  else {
-    uVar8 = 0;
-    if (uVar3 != 0) {
-      uVar8 = uVar4 / uVar3;
-    }
-    if (uVar3 <= uVar4) {
-      uVar4 = uVar4 - uVar8 * uVar3;
-    }
-  }
-  plVar2 = *(long **)(*param_2 + uVar4 * 8);
-  do {
-    plVar5 = plVar2;
-    plVar2 = (long *)*plVar5;
-  } while ((long *)*plVar5 != param_3);
-  if (plVar5 != param_2 + 2) {
-    uVar8 = plVar5[1];
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_00483ba4;
-  }
-  if (*param_3 != 0) {
-    uVar8 = *(ulong *)(*param_3 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_00483ba4;
-  }
-  *(undefined8 *)(*param_2 + uVar4 * 8) = 0;
-LAB_00483ba4:
-  lVar7 = *param_3;
-  if (lVar7 != 0) {
-    uVar8 = *(ulong *)(lVar7 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar6 = 0;
-      if (uVar3 != 0) {
-        uVar6 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar6 * uVar3;
-    }
-    if (uVar8 != uVar4) {
-      *(long **)(*param_2 + uVar8 * 8) = plVar5;
-      lVar7 = *param_3;
-    }
-  }
-  *plVar5 = lVar7;
-  *param_3 = 0;
-  param_2[3] = param_2[3] + -1;
-  *param_1 = param_3;
-  param_1[1] = param_2 + 2;
-  *(undefined1 *)(param_1 + 2) = 1;
-  return;
-}
-
-
-// ==== 004842ec  remove  size=308
-
-/* std::__ndk1::__hash_table<std::__ndk1::__hash_value_type<unsigned long, void*>,
-   std::__ndk1::__unordered_map_hasher<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   void*>, std::__ndk1::hash<unsigned long>, std::__ndk1::equal_to<unsigned long>, true>,
-   std::__ndk1::__unordered_map_equal<unsigned long, std::__ndk1::__hash_value_type<unsigned long,
-   void*>, std::__ndk1::equal_to<unsigned long>, std::__ndk1::hash<unsigned long>, true>,
-   std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned long, void*> >
-   >::remove(std::__ndk1::__hash_const_iterator<std::__ndk1::__hash_node<std::__ndk1::__hash_value_type<unsigned
-   long, void*>, void*>*>) */
-
-void std::__ndk1::
-     __hash_table<std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::__unordered_map_hasher<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::hash<unsigned_long>,std::__ndk1::equal_to<unsigned_long>,true>,std::__ndk1::__unordered_map_equal<unsigned_long,std::__ndk1::__hash_value_type<unsigned_long,void*>,std::__ndk1::equal_to<unsigned_long>,std::__ndk1::hash<unsigned_long>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<unsigned_long,void*>>>
-     ::remove(undefined8 *param_1,long *param_2,long *param_3)
-
-{
-  ulong uVar1;
-  long *plVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long *plVar5;
-  ulong uVar6;
-  long lVar7;
-  ulong uVar8;
-  undefined2 uVar9;
-  undefined8 uVar10;
-  
-  uVar3 = param_2[1];
-  uVar4 = param_3[1];
-  uVar10 = CONCAT17(POPCOUNT((char)(uVar3 >> 0x38)),
-                    CONCAT16(POPCOUNT((char)(uVar3 >> 0x30)),
-                             CONCAT15(POPCOUNT((char)(uVar3 >> 0x28)),
-                                      CONCAT14(POPCOUNT((char)(uVar3 >> 0x20)),
-                                               CONCAT13(POPCOUNT((char)(uVar3 >> 0x18)),
-                                                        CONCAT12(POPCOUNT((char)(uVar3 >> 0x10)),
-                                                                 CONCAT11(POPCOUNT((char)(uVar3 >> 8
-                                                                                         )),
-                                                                          POPCOUNT((char)uVar3))))))
-                            ));
-  uVar9 = NEON_uaddlv(uVar10,1);
-  uVar6 = CONCAT62((int6)((ulong)uVar10 >> 0x10),uVar9) & 0xffffffff;
-  if (uVar6 < 2) {
-    uVar4 = uVar3 - 1 & uVar4;
-  }
-  else {
-    uVar8 = 0;
-    if (uVar3 != 0) {
-      uVar8 = uVar4 / uVar3;
-    }
-    if (uVar3 <= uVar4) {
-      uVar4 = uVar4 - uVar8 * uVar3;
-    }
-  }
-  plVar2 = *(long **)(*param_2 + uVar4 * 8);
-  do {
-    plVar5 = plVar2;
-    plVar2 = (long *)*plVar5;
-  } while ((long *)*plVar5 != param_3);
-  if (plVar5 != param_2 + 2) {
-    uVar8 = plVar5[1];
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_004843b8;
-  }
-  if (*param_3 != 0) {
-    uVar8 = *(ulong *)(*param_3 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar1 = 0;
-      if (uVar3 != 0) {
-        uVar1 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar1 * uVar3;
-    }
-    if (uVar8 == uVar4) goto LAB_004843b8;
-  }
-  *(undefined8 *)(*param_2 + uVar4 * 8) = 0;
-LAB_004843b8:
-  lVar7 = *param_3;
-  if (lVar7 != 0) {
-    uVar8 = *(ulong *)(lVar7 + 8);
-    if (uVar6 < 2) {
-      uVar8 = uVar8 & uVar3 - 1;
-    }
-    else if (uVar3 <= uVar8) {
-      uVar6 = 0;
-      if (uVar3 != 0) {
-        uVar6 = uVar8 / uVar3;
-      }
-      uVar8 = uVar8 - uVar6 * uVar3;
-    }
-    if (uVar8 != uVar4) {
-      *(long **)(*param_2 + uVar8 * 8) = plVar5;
-      lVar7 = *param_3;
-    }
-  }
-  *plVar5 = lVar7;
-  *param_3 = 0;
-  param_2[3] = param_2[3] + -1;
-  *param_1 = param_3;
-  param_1[1] = param_2 + 2;
-  *(undefined1 *)(param_1 + 2) = 1;
-  return;
-}
-
-
-// ==== 004a1404  remove_leading_zeros  size=132
-
-/* fmt::v8::detail::bigint::remove_leading_zeros() */
-
-void __thiscall fmt::v8::detail::bigint::remove_leading_zeros(bigint *this)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  
-  uVar2 = *(ulong *)(this + 0x10);
-  uVar4 = uVar2 & 0xffffffff;
-  if (0 < (int)uVar2) {
-    uVar2 = 1;
-  }
-  do {
-    uVar3 = uVar2;
-    if ((int)uVar4 < 2) break;
-    lVar1 = uVar4 * 4;
-    uVar3 = uVar4;
-    uVar4 = uVar4 - 1;
-  } while (*(int *)(*(long *)(this + 8) + lVar1 + -4) == 0);
-  uVar2 = *(ulong *)(this + 0x18);
-  uVar4 = uVar3 & 0xffffffff;
-  if (uVar2 < (uVar3 & 0xffffffff)) {
-    (*(code *)**(undefined8 **)this)(this,uVar4);
-    uVar2 = *(ulong *)(this + 0x18);
-  }
-  if (uVar4 <= uVar2) {
-    uVar2 = uVar4;
-  }
-  *(ulong *)(this + 0x10) = uVar2;
-  return;
-}
-
-
-// ==== 004e8ca8  replace  size=436
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::replace(unsigned long, unsigned long, char const*, unsigned long) */
-
-basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> * __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::replace
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1,ulong param_2,char *param_3,ulong param_4)
-
-{
-  long lVar1;
-  ulong uVar2;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> bVar3;
-  ulong uVar4;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar5;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar6;
-  ulong __n;
-  ulong uVar7;
-  size_t __n_00;
-  
-                    /* try { // try from 004e8cb8 to 005e8cbf has its CatchHandler @ 004e8d20 */
-  bVar3 = *this;
-                    /* try { // try from 004e8cc0 to 005e8cdf has its CatchHandler @ 004e8d04 */
-  uVar2 = (ulong)((byte)bVar3 >> 1);
-  if (((byte)bVar3 & 1) != 0) {
-    uVar2 = *(ulong *)(this + 8);
-  }
-  uVar4 = uVar2 - param_1;
-  if (uVar2 < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_out_of_range();
-  }
-                    /* try { // try from 004e8ce0 to 005e8d37 has its CatchHandler @ 004e8c48 */
-  __n = uVar4;
-  if (param_2 <= uVar4) {
-    __n = param_2;
-  }
-                    /* catch() { ... } // from try @ 004e8cc0 with catch @ 004e8d04 */
-  uVar7 = 0x16;
-  if (((byte)bVar3 & 1) != 0) {
-    uVar7 = (*(ulong *)this & 0xfffffffffffffffe) - 1;
-  }
-  if ((__n - uVar2) + uVar7 < param_4) {
-                    /* catch() { ... } // from try @ 004e8cb8 with catch @ 004e8d20 */
-    __grow_by_and_replace
-              (this,uVar7,((uVar2 + param_4) - uVar7) - __n,uVar2,param_1,__n,param_4,param_3);
-    return this;
-  }
-  pbVar6 = *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> **)
-            (this + 0x10);
-  if ((*(ulong *)this & 1) == 0) {
-    pbVar6 = this + 1;
-  }
-  __n_00 = param_4;
-  uVar7 = param_4;
-  if ((__n == param_4) || (uVar7 = __n, uVar4 <= param_2)) {
-LAB_004e8e00:
-    param_4 = __n_00;
-    if (__n_00 == 0) goto LAB_004e8e14;
-    pbVar5 = pbVar6 + param_1;
-  }
-  else {
-    __n_00 = uVar4 - __n;
-    pbVar5 = pbVar6 + param_1;
-    if (__n <= param_4) {
-      if ((pbVar5 < param_3) && (param_3 < pbVar6 + uVar2)) {
-        if (param_3 < pbVar5 + __n) {
-          if (__n != 0) {
-                    /* catch() { ... } // from try @ 004e8e5c with catch @ 004e8dc4 */
-            memmove(pbVar5,param_3,__n);
-          }
-          param_1 = __n + param_1;
-          param_3 = param_3 + param_4;
-          param_4 = param_4 - __n;
-          __n = 0;
-        }
-        else {
-          param_3 = param_3 + (param_4 - __n);
-        }
-      }
-      memmove(pbVar6 + param_4 + param_1,pbVar6 + __n + param_1,__n_00);
-      __n_00 = param_4;
-      uVar7 = __n;
-      goto LAB_004e8e00;
-    }
-    if (param_4 != 0) {
-      memmove(pbVar5,param_3,param_4);
-    }
-    param_3 = (char *)(pbVar5 + __n);
-    pbVar5 = pbVar5 + param_4;
-  }
-  memmove(pbVar5,param_3,__n_00);
-LAB_004e8e14:
-  lVar1 = (param_4 - uVar7) + uVar2;
-  if (((byte)*this & 1) == 0) {
-    *this = SUB41((int)lVar1 << 1,0);
-  }
-  else {
-    *(long *)(this + 8) = lVar1;
-  }
-                    /* try { // try from 004e8e34 to 005e8e3b has its CatchHandler @ 004e8e9c */
-  pbVar6[lVar1] =
-       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0x0;
-                    /* try { // try from 004e8e3c to 005e8e5b has its CatchHandler @ 004e8e80 */
-  return this;
-}
-
-
-// ==== 004e9178  replace  size=72
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::replace(unsigned long, unsigned long, char const*) */
-
-void __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::replace
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1,ulong param_2,char *param_3)
-
-{
-  size_t sVar1;
-  
-  sVar1 = strlen(param_3);
-  replace(this,param_1,param_2,param_3,sVar1);
-  return;
-}
-
-
-// ==== 004e9764  replace  size=288
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::replace(unsigned long, unsigned long, unsigned long, char) */
-
-basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> * __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::replace
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1,ulong param_2,ulong param_3,char param_4)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> bVar5;
-  ulong uVar6;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar7;
-  
-                    /* try { // try from 004e976c to 005e977b has its CatchHandler @ 004eb3e4 */
-  bVar5 = *this;
-                    /* try { // try from 004e977c to 005e979b has its CatchHandler @ 004e9604 */
-  uVar2 = (ulong)((byte)bVar5 >> 1);
-  if (((byte)bVar5 & 1) != 0) {
-    uVar2 = *(ulong *)(this + 8);
-  }
-  uVar6 = uVar2 - param_1;
-  if (uVar2 < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_out_of_range();
-  }
-  uVar3 = uVar6;
-                    /* try { // try from 004e979c to 005e97ab has its CatchHandler @ 004eb3e0 */
-  if (param_2 <= uVar6) {
-    uVar3 = param_2;
-  }
-                    /* try { // try from 004e97ac to 005e97cb has its CatchHandler @ 004e9604 */
-  uVar4 = 0x16;
-  if (((byte)bVar5 & 1) != 0) {
-    uVar4 = (*(ulong *)this & 0xfffffffffffffffe) - 1;
-  }
-                    /* try { // try from 004e97cc to 005e97db has its CatchHandler @ 004eb3dc */
-  if ((uVar3 - uVar2) + uVar4 < param_3) {
-                    /* try { // try from 004e97dc to 005e97fb has its CatchHandler @ 004e9604 */
-    __grow_by(this,uVar4,((uVar2 + param_3) - uVar4) - uVar3,uVar2,param_1,uVar3,param_3);
-    pbVar7 = *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> **)
-              (this + 0x10);
-  }
-  else {
-                    /* try { // try from 004e97fc to 005e980b has its CatchHandler @ 004eb3d8 */
-    pbVar7 = *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> **)
-              (this + 0x10);
-    if ((*(ulong *)this & 1) == 0) {
-      pbVar7 = this + 1;
-    }
-                    /* try { // try from 004e980c to 005e982b has its CatchHandler @ 004e9604 */
-    if ((param_2 < uVar6) && (uVar3 != param_3)) {
-      memmove(pbVar7 + param_3 + param_1,pbVar7 + uVar3 + param_1,uVar6 - uVar3);
-    }
-                    /* try { // try from 004e982c to 005e983b has its CatchHandler @ 004eb3d4 */
-    if (param_3 == 0) goto LAB_004e9840;
-  }
-                    /* try { // try from 004e983c to 005e985b has its CatchHandler @ 004e9604 */
-  memset(pbVar7 + param_1,(uint)(byte)param_4,param_3);
-LAB_004e9840:
-  lVar1 = (param_3 - uVar3) + uVar2;
-  if (((byte)*this & 1) == 0) {
-    *this = SUB41((int)lVar1 << 1,0);
-  }
-  else {
-                    /* try { // try from 004e985c to 005e986b has its CatchHandler @ 004eb3d0 */
-    *(long *)(this + 8) = lVar1;
-  }
-  pbVar7[lVar1] =
-       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0x0;
-                    /* try { // try from 004e986c to 005e9917 has its CatchHandler @ 004e9604 */
-  return this;
-}
-
-
-// ==== 004ea640  replace  size=68
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::replace(unsigned long, unsigned long, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&, unsigned long, unsigned
-   long) */
-
-void __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::replace
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1,ulong param_2,basic_string *param_3,ulong param_4,ulong param_5)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  basic_string bVar3;
-  basic_string *pbVar4;
-  
-                    /* try { // try from 004ea640 to 005ea68b has its CatchHandler @ 004e9604 */
-  bVar3 = *param_3;
-  uVar1 = (ulong)((byte)bVar3 >> 1);
-  if (((byte)bVar3 & 1) != 0) {
-    uVar1 = *(ulong *)(param_3 + 8);
-  }
-  if (param_4 <= uVar1) {
-    pbVar4 = *(basic_string **)(param_3 + 0x10);
-    if (((byte)bVar3 & 1) == 0) {
-      pbVar4 = param_3 + 1;
-    }
-    uVar2 = uVar1 - param_4;
-    if (param_5 <= uVar1 - param_4) {
-      uVar2 = param_5;
-    }
-    replace(this,param_1,param_2,(char *)(pbVar4 + param_4),uVar2);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __basic_string_common<true>::__throw_out_of_range();
-}
-
-
-// ==== 004ea7f4  replace  size=440
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::replace(unsigned long, unsigned long, wchar_t const*, unsigned
-   long) */
-
-basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> * __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::replace(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-          *this,ulong param_1,ulong param_2,wchar_t *param_3,ulong param_4)
-
-{
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *__s1;
-  long lVar1;
-  ulong uVar2;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar3;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> bVar4;
-  ulong uVar5;
-  ulong uVar6;
-  ulong uVar7;
-  size_t __n;
-  
-  bVar4 = *this;
-  uVar2 = (ulong)((byte)bVar4 >> 1);
-  if (((byte)bVar4 & 1) != 0) {
-    uVar2 = *(ulong *)(this + 8);
-  }
-                    /* try { // try from 004ea820 to 005ea82b has its CatchHandler @ 004eb280 */
-  uVar5 = uVar2 - param_1;
-  if (uVar2 < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_out_of_range();
-  }
-                    /* try { // try from 004ea82c to 005ea877 has its CatchHandler @ 004e9604 */
-  uVar6 = uVar5;
-  if (param_2 <= uVar5) {
-    uVar6 = param_2;
-  }
-  uVar7 = 4;
-  if (((byte)bVar4 & 1) != 0) {
-    uVar7 = (*(ulong *)this & 0xfffffffffffffffe) - 1;
-  }
-  if ((uVar6 - uVar2) + uVar7 < param_4) {
-                    /* try { // try from 004ea878 to 005ea87f has its CatchHandler @ 004eb27c */
-                    /* try { // try from 004ea880 to 005ea8c3 has its CatchHandler @ 004e9604 */
-    __grow_by_and_replace
-              (this,uVar7,((uVar2 + param_4) - uVar7) - uVar6,uVar2,param_1,uVar6,param_4,param_3);
-    return this;
-  }
-  pbVar3 = this + 4;
-  if ((*(ulong *)this & 1) != 0) {
-    pbVar3 = *(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-               **)(this + 0x10);
-  }
-  uVar7 = param_4;
-  if ((uVar6 != param_4) && (uVar7 = uVar6, param_2 < uVar5)) {
-    __n = uVar5 - uVar6;
-    __s1 = pbVar3 + param_1 * 4;
-                    /* try { // try from 004ea8c4 to 005ea8cf has its CatchHandler @ 004eb274 */
-    if (param_4 < uVar6) {
-      if (param_4 != 0) {
-                    /* try { // try from 004ea8d0 to 005ea91b has its CatchHandler @ 004e9604 */
-        wmemmove((wchar_t *)__s1,param_3,param_4);
-      }
-      wmemmove((wchar_t *)(__s1 + param_4 * 4),(wchar_t *)(__s1 + uVar6 * 4),__n);
-      goto LAB_004ea964;
-    }
-    if ((__s1 < param_3) && (param_3 < pbVar3 + uVar2 * 4)) {
-      if (param_3 < __s1 + uVar6 * 4) {
-                    /* try { // try from 004ea91c to 005ea923 has its CatchHandler @ 004eb270 */
-        FUN_004ea9bc(__s1,param_3,uVar6);
-        param_1 = uVar6 + param_1;
-                    /* try { // try from 004ea924 to 005ea967 has its CatchHandler @ 004e9604 */
-        param_3 = param_3 + param_4;
-        param_4 = param_4 - uVar6;
-        uVar6 = 0;
-      }
-      else {
-        param_3 = param_3 + (param_4 - uVar6);
-      }
-    }
-    wmemmove((wchar_t *)(pbVar3 + param_4 * 4 + param_1 * 4),
-             (wchar_t *)(pbVar3 + uVar6 * 4 + param_1 * 4),__n);
-    uVar7 = uVar6;
-  }
-  uVar6 = uVar7;
-  if (param_4 != 0) {
-    wmemmove((wchar_t *)(pbVar3 + param_1 * 4),param_3,param_4);
-  }
-LAB_004ea964:
-                    /* try { // try from 004ea968 to 005ea973 has its CatchHandler @ 004eb268 */
-  lVar1 = (param_4 - uVar6) + uVar2;
-  if (((byte)*this & 1) == 0) {
-                    /* try { // try from 004ea974 to 005ea9bf has its CatchHandler @ 004e9604 */
-    *this = SUB41((int)lVar1 << 1,0);
-  }
-  else {
-    *(long *)(this + 8) = lVar1;
-  }
-  *(undefined4 *)(pbVar3 + lVar1 * 4) = 0;
-  return this;
-}
-
-
-// ==== 004ead34  replace  size=72
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::replace(unsigned long, unsigned long, wchar_t const*) */
-
-void __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::replace(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-          *this,ulong param_1,ulong param_2,wchar_t *param_3)
-
-{
-  size_t sVar1;
-  
-  sVar1 = wcslen(param_3);
-  replace(this,param_1,param_2,param_3,sVar1);
-  return;
-}
-
-
-// ==== 004eb384  replace  size=292
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::replace(unsigned long, unsigned long, unsigned long, wchar_t)
-    */
-
-basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> * __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::replace(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-          *this,ulong param_1,ulong param_2,ulong param_3,wchar_t param_4)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> bVar5;
-  ulong uVar6;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar7;
-  
-                    /* catch() { ... } // from try @ 004e9a60 with catch @ 004eb384 */
-                    /* catch() { ... } // from try @ 004e9a08 with catch @ 004eb388 */
-                    /* catch() { ... } // from try @ 004e99bc with catch @ 004eb390 */
-                    /* catch() { ... } // from try @ 004e9964 with catch @ 004eb394 */
-  bVar5 = *this;
-  uVar2 = (ulong)((byte)bVar5 >> 1);
-  if (((byte)bVar5 & 1) != 0) {
-    uVar2 = *(ulong *)(this + 8);
-  }
-  uVar6 = uVar2 - param_1;
-  if (uVar2 < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_out_of_range();
-  }
-  uVar3 = uVar6;
-  if (param_2 <= uVar6) {
-    uVar3 = param_2;
-  }
-                    /* catch() { ... } // from try @ 004e9918 with catch @ 004eb3cc */
-                    /* catch() { ... } // from try @ 004e985c with catch @ 004eb3d0 */
-                    /* catch() { ... } // from try @ 004e982c with catch @ 004eb3d4 */
-                    /* catch() { ... } // from try @ 004e97fc with catch @ 004eb3d8 */
-                    /* catch() { ... } // from try @ 004e97cc with catch @ 004eb3dc */
-  uVar4 = 4;
-  if (((byte)bVar5 & 1) != 0) {
-    uVar4 = (*(ulong *)this & 0xfffffffffffffffe) - 1;
-  }
-                    /* catch() { ... } // from try @ 004e979c with catch @ 004eb3e0 */
-                    /* catch() { ... } // from try @ 004e976c with catch @ 004eb3e4 */
-                    /* catch() { ... } // from try @ 004e973c with catch @ 004eb3e8 */
-                    /* catch() { ... } // from try @ 004e970c with catch @ 004eb3ec */
-  if ((uVar3 - uVar2) + uVar4 < param_3) {
-                    /* catch() { ... } // from try @ 004e96dc with catch @ 004eb3f0 */
-                    /* catch() { ... } // from try @ 004e96ac with catch @ 004eb3f4 */
-                    /* catch() { ... } // from try @ 004e967c with catch @ 004eb3f8 */
-                    /* catch() { ... } // from try @ 004e964c with catch @ 004eb3fc */
-    __grow_by(this,uVar4,((uVar2 + param_3) - uVar4) - uVar3,uVar2,param_1,uVar3,param_3);
-    pbVar7 = *(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-               **)(this + 0x10);
-                    /* try { // try from 004eb418 to 005eb45b has its CatchHandler @ 004eb418
-                       catch() { ... } // from try @ 004eb418 with catch @ 004eb418
-                       catch() { ... } // from try @ 004eb474 with catch @ 004eb418 */
-  }
-  else {
-    pbVar7 = this + 4;
-    if ((*(ulong *)this & 1) != 0) {
-      pbVar7 = *(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-                 **)(this + 0x10);
-    }
-    if ((param_2 < uVar6) && (uVar3 != param_3)) {
-      wmemmove((wchar_t *)(pbVar7 + param_3 * 4 + param_1 * 4),
-               (wchar_t *)(pbVar7 + uVar3 * 4 + param_1 * 4),uVar6 - uVar3);
-    }
-    if (param_3 == 0) goto LAB_004eb464;
-  }
-                    /* try { // try from 004eb45c to 005eb473 has its CatchHandler @ 004eb4ac */
-  wmemset((wchar_t *)(pbVar7 + param_1 * 4),param_4,param_3);
-LAB_004eb464:
-  lVar1 = (param_3 - uVar3) + uVar2;
-  if (((byte)*this & 1) == 0) {
-                    /* try { // try from 004eb474 to 005eb4bf has its CatchHandler @ 004eb418 */
-    *this = SUB41((int)lVar1 << 1,0);
-  }
-  else {
-    *(long *)(this + 8) = lVar1;
-  }
-  *(undefined4 *)(pbVar7 + lVar1 * 4) = 0;
-  return this;
-}
-
-
-// ==== 004ec334  replace  size=72
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::replace(unsigned long, unsigned long,
-   std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> > const&, unsigned long, unsigned long) */
-
-void __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::replace(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-          *this,ulong param_1,ulong param_2,basic_string *param_3,ulong param_4,ulong param_5)
-
-{
-  ulong uVar1;
-  basic_string *pbVar2;
-  ulong uVar3;
-  basic_string bVar4;
-  
-  bVar4 = *param_3;
-  uVar1 = (ulong)((byte)bVar4 >> 1);
-  if (((byte)bVar4 & 1) != 0) {
-    uVar1 = *(ulong *)(param_3 + 8);
-  }
-  if (param_4 <= uVar1) {
-    pbVar2 = param_3 + 4;
-    if (((byte)bVar4 & 1) != 0) {
-      pbVar2 = *(basic_string **)(param_3 + 0x10);
-    }
-                    /* catch() { ... } // from try @ 004ec258 with catch @ 004ec368 */
-    uVar3 = uVar1 - param_4;
-    if (param_5 <= uVar1 - param_4) {
-      uVar3 = param_5;
-    }
-    replace(this,param_1,param_2,(wchar_t *)(pbVar2 + param_4 * 4),uVar3);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __basic_string_common<true>::__throw_out_of_range();
-}
-
-
-// ==== 0049d9ec  report_error  size=192
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-/* fmt::v8::detail::report_error(void (*)(fmt::v8::detail::buffer<char>&, int, char const*), int,
-   char const*) */
-
-void fmt::v8::detail::report_error
-               (_func_void_buffer_ptr_int_char_ptr *param_1,int param_2,char *param_3)
-
-{
-  long lVar1;
-  size_t sVar2;
-  undefined *local_260;
-  undefined1 *local_258;
-  size_t local_250;
-  undefined8 uStack_248;
-  undefined1 auStack_240 [504];
-  long local_48;
-  
+  uVar10 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  puVar7 = &stack0xffffffffffffff90;
   lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  local_260 = &DAT_00509f00;
-  uStack_248 = 500;
-  local_250 = 0;
-  local_258 = auStack_240;
-  (*param_1)((buffer *)&local_260,param_2,param_3);
-  sVar2 = fwrite(local_258,local_250,1,_stderr);
-  if (sVar2 != 0) {
-    fputc(10,_stderr);
+  lVar8 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550b80 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550b80,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      auVar9._8_8_ = param_11;
+      auVar9._0_8_ = extraout_x1;
+      auVar11._8_8_ = param_14;
+      auVar11._0_8_ = param_13;
+                    /* try { // try from 0047955c to 0047957b has its CatchHandler @ 004795dc */
+      reflect::TypeInfoMgr<mr::SimpleSpan<XrVector3f_const>>::GetTypeInfo
+                ((void *)(ulong)uVar3,auVar9,param_12,auVar11,param_15,param_16,
+                 in_stack_ffffffffffffff90,in_stack_ffffffffffffff98,in_stack_ffffffffffffffa0,
+                 CONCAT44(in_stack_ffffffffffffffac,in_stack_ffffffffffffffa8) & 0xffffff00ffffffff,
+                 0x10,"points",0,in_stack_ffffffffffffffc8,
+                 CONCAT44(in_stack_ffffffffffffffd4,in_stack_ffffffffffffffd0),lVar8,unaff_x29);
+      auVar9 = FUN_003b8d04(extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,param_8,
+                            (undefined8 *)&stack0xffffffffffffff90,&stack0xffffffffffffffb8,
+                            (long)&stack0xffffffffffffffd8,param_12,param_13,param_14,param_15,
+                            param_16);
+                    /* try { // try from 0047957c to 0047959b has its CatchHandler @ 004795c0 */
+      puVar5 = (undefined8 *)&stack0xffffffffffffffb0;
+      pbVar6 = &stack0xffffffffffffffac;
+      auVar2._8_8_ = uVar10;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4b74(auVar9,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550b20,"mr::MrGuardianBoundaryRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&stack0xffffffffffffff90);
+      uVar4 = extraout_x1_00;
+      if (in_stack_ffffffffffffff90 != (void *)0x0) {
+        operator_delete(in_stack_ffffffffffffff90);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550b80,uVar4,puVar5,pbVar6,puVar7,param_14,param_15,
+                          param_16);
+    }
   }
-  local_260 = &DAT_00509f00;
-  if (local_258 != auStack_240) {
-    operator_delete(local_258);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_48) {
-    return;
+  if (*(long *)(lVar1 + 0x28) == lVar8) {
+    return &DAT_00550b20;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 004844d4  requiresSessionHandle  size=8
+// ==== 0047b074  mr::MrPassthroughNamedShaderRequest::GetTypeInfo  size=188
 
-/* mr::xr_api_helper::requiresSessionHandle() */
+/* mr::MrPassthroughNamedShaderRequest::GetTypeInfo() */
 
-undefined8 mr::xr_api_helper::requiresSessionHandle(void)
+undefined *
+mr::MrPassthroughNamedShaderRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  return 1;
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005515a8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005515a8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x20;
+      local_34[0] = 0;
+                    /* try { // try from 0047b0e4 to 0047b0eb has its CatchHandler @ 0047b14c */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047b0ec to 0047b10b has its CatchHandler @ 0047b130 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b47e4(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551548,"mr::MrPassthroughNamedShaderRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005515a8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551548;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 
-// ==== 00453120  reserve  size=108
+// ==== 0047b1f0  mr::MrPassthroughNamedShaderResponse::GetTypeInfo  size=188
 
-/* folly::dynamic::reserve(unsigned long) */
+/* mr::MrPassthroughNamedShaderResponse::GetTypeInfo() */
 
-void __thiscall folly::dynamic::reserve(dynamic *this,ulong param_1)
+undefined *
+mr::MrPassthroughNamedShaderResponse::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551610 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551610,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x20;
+      local_34[0] = 0;
+                    /* try { // try from 0047b260 to 0047b267 has its CatchHandler @ 0047b2c8 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047b268 to 0047b287 has its CatchHandler @ 0047b2ac */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b49ac(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_005515b0,"mr::MrPassthroughNamedShaderResponse",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00551610,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005515b0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004797b4  mr::MrPlayspaceScanResponse::GetTypeInfo  size=188
+
+/* mr::MrPlayspaceScanResponse::GetTypeInfo() */
+
+undefined *
+mr::MrPlayspaceScanResponse::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar3;
+  undefined8 *puVar4;
+  byte *pbVar5;
+  void **ppvVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  ppvVar6 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550c50 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire((char *)&DAT_00550c50,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar2 != 0) {
+      local_30 = 0x10;
+      local_34[0] = 0;
+                    /* try { // try from 00479824 to 0047982b has its CatchHandler @ 0047988c */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar2,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047982c to 0047984b has its CatchHandler @ 00479870 */
+      puVar4 = &local_30;
+      pbVar5 = local_34;
+      FUN_003b4adc(auVar7,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550bf0,"mr::MrPlayspaceScanResponse",puVar4,pbVar5,
+                   (undefined1 (*) [16])&local_50);
+      uVar3 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar3 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550c50,uVar3,puVar4,pbVar5,ppvVar6,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550bf0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047903c  mr::MrPresentationRequest::GetTypeInfo  size=192
+
+/* mr::MrPresentationRequest::GetTypeInfo() */
+
+undefined *
+mr::MrPresentationRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar3;
+  undefined8 *puVar4;
+  byte *pbVar5;
+  undefined1 *puVar6;
+  long lVar7;
+  undefined8 unaff_x19;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar8 [16];
+  void *in_stack_ffffffffffffffb0;
+  undefined8 in_stack_ffffffffffffffb8;
+  undefined8 in_stack_ffffffffffffffc0;
+  undefined4 in_stack_ffffffffffffffc8;
+  undefined4 in_stack_ffffffffffffffcc;
+  undefined8 in_stack_fffffffffffffff8;
+  
+  puVar6 = &stack0xffffffffffffffb0;
+  lVar1 = tpidr_el0;
+  lVar7 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550a48 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire((char *)&DAT_00550a48,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar2 != 0) {
+      auVar8._8_8_ = param_11;
+      auVar8._0_8_ = extraout_x1;
+                    /* try { // try from 004790b0 to 004790b7 has its CatchHandler @ 00479118 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         ((void *)(ulong)uVar2,auVar8,param_12,param_13,param_14,param_15,param_16,
+                          in_stack_ffffffffffffffb0,in_stack_ffffffffffffffb8,
+                          in_stack_ffffffffffffffc0,
+                          CONCAT44(CONCAT31((int3)((uint)in_stack_ffffffffffffffcc >> 8),1),
+                                   in_stack_ffffffffffffffc8),0xc,lVar7,unaff_x29,unaff_x30,
+                          unaff_x19,in_stack_fffffffffffffff8);
+                    /* try { // try from 004790b8 to 004790d7 has its CatchHandler @ 004790fc */
+      puVar4 = (undefined8 *)&stack0xffffffffffffffd0;
+      pbVar5 = &stack0xffffffffffffffcc;
+      FUN_003b46b4(auVar8,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_005509e8,"mr::MrPresentationRequest",puVar4,pbVar5,
+                   (undefined1 (*) [16])&stack0xffffffffffffffb0);
+      uVar3 = extraout_x1_00;
+      if (in_stack_ffffffffffffffb0 != (void *)0x0) {
+        operator_delete(in_stack_ffffffffffffffb0);
+        uVar3 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550a48,uVar3,puVar4,pbVar5,puVar6,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == lVar7) {
+    return &DAT_005509e8;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047c028  mr::MrSetJsonConfigRequest::GetTypeInfo  size=224
+
+/* mr::MrSetJsonConfigRequest::GetTypeInfo() */
+
+undefined *
+mr::MrSetJsonConfigRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_70;
+  void *local_68;
+  byte local_54 [4];
+  undefined8 local_50;
+  char *pcStack_48;
+  undefined8 local_40;
+  TypeInfo_StdString *local_38;
+  undefined4 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_70;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005519b8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005519b8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_54[0] = 0;
+      local_50 = 0x18;
+      pcStack_48 = "json";
+      local_40 = 0;
+                    /* try { // try from 0047c0a4 to 0047c0c3 has its CatchHandler @ 0047c124 */
+      local_38 = reflect::TypeInfo_StdString::TypeInfo_StdString
+                           ((TypeInfo_StdString *)(ulong)uVar3,extraout_x1,param_11,param_12,
+                            param_13,param_14,param_15,param_16);
+      local_30 = 0;
+      auVar8 = FUN_003b8d04(extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,param_8,
+                            &local_70,&pcStack_48,(long)&local_28,param_12,param_13,param_14,
+                            param_15,param_16);
+                    /* try { // try from 0047c0c4 to 0047c0e3 has its CatchHandler @ 0047c108 */
+      puVar5 = &local_50;
+      pbVar6 = local_54;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b487c(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551958,"mr::MrSetJsonConfigRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_70);
+      uVar4 = extraout_x1_00;
+      if (local_70 != (void *)0x0) {
+        local_68 = local_70;
+        operator_delete(local_70);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005519b8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551958;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047b904  mr::MrTriangleMeshCreateRequest::GetTypeInfo  size=232
+
+/* mr::MrTriangleMeshCreateRequest::GetTypeInfo() */
+
+undefined *
+mr::MrTriangleMeshCreateRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_70;
+  void *local_68;
+  byte local_54 [4];
+  undefined8 local_50;
+  char *pcStack_48;
+  undefined8 local_40;
+  undefined *local_38;
+  undefined4 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_70;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551818 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551818,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_54[0] = 0;
+      local_50 = 8;
+      pcStack_48 = "createInfo";
+      local_40 = 0;
+                    /* try { // try from 0047b980 to 0047b9a7 has its CatchHandler @ 0047ba08 */
+      reflect::TypeInfoMgr<MrBaseOutStructure>::GetTypeInfo
+                ((ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,param_15,param_16);
+      local_30 = 0;
+      local_38 = &DAT_00550800;
+      auVar8 = FUN_003b8d04(extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,param_8,
+                            &local_70,&pcStack_48,(long)&local_28,param_12,param_13,param_14,
+                            param_15,param_16);
+                    /* try { // try from 0047b9a8 to 0047b9c7 has its CatchHandler @ 0047b9ec */
+      puVar5 = &local_50;
+      pbVar6 = local_54;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4f04(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_005517b8,"mr::MrTriangleMeshCreateRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_70);
+      uVar4 = extraout_x1_00;
+      if (local_70 != (void *)0x0) {
+        local_68 = local_70;
+        operator_delete(local_70);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00551818,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005517b8;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047b59c  mr::MrTriangleMeshImmutableCreateRequest::GetTypeInfo  size=188
+
+/* mr::MrTriangleMeshImmutableCreateRequest::GetTypeInfo() */
+
+undefined *
+mr::MrTriangleMeshImmutableCreateRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551748 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551748,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x38;
+      local_34[0] = 0;
+                    /* try { // try from 0047b60c to 0047b613 has its CatchHandler @ 0047b674 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047b614 to 0047b633 has its CatchHandler @ 0047b658 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4e6c(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_005516e8,"mr::MrTriangleMeshImmutableCreateRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00551748,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005516e8;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047b750  mr::MrTriangleMeshImmutableCreateRequest_Client::GetTypeInfo  size=188
+
+/* mr::MrTriangleMeshImmutableCreateRequest_Client::GetTypeInfo() */
+
+undefined *
+mr::MrTriangleMeshImmutableCreateRequest_Client::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005517b0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005517b0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x28;
+      local_34[0] = 0;
+                    /* try { // try from 0047b7c0 to 0047b7c7 has its CatchHandler @ 0047b828 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047b7c8 to 0047b7e7 has its CatchHandler @ 0047b80c */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4e6c(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551750,"mr::MrTriangleMeshImmutableCreateRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005517b0,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551750;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047ba20  mr::MrTriangleMeshUpdateDataRequest::GetTypeInfo  size=188
+
+/* mr::MrTriangleMeshUpdateDataRequest::GetTypeInfo() */
+
+undefined *
+mr::MrTriangleMeshUpdateDataRequest::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551880 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551880,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x38;
+      local_34[0] = 0;
+                    /* try { // try from 0047ba90 to 0047ba97 has its CatchHandler @ 0047baf8 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047ba98 to 0047bab7 has its CatchHandler @ 0047badc */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b47e4(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551820,"mr::MrTriangleMeshUpdateDataRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00551880,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551820;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047bbd4  mr::MrTriangleMeshUpdateDataRequest_Client::GetTypeInfo  size=188
+
+/* mr::MrTriangleMeshUpdateDataRequest_Client::GetTypeInfo() */
+
+undefined *
+mr::MrTriangleMeshUpdateDataRequest_Client::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005518e8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005518e8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x28;
+      local_34[0] = 0;
+                    /* try { // try from 0047bc44 to 0047bc4b has its CatchHandler @ 0047bcac */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047bc4c to 0047bc6b has its CatchHandler @ 0047bc90 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b47e4(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551888,"mr::MrTriangleMeshUpdateDataRequest",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005518e8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551888;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00466c1c  mr::makeVector3Span<XrVector3f,float>  size=48
+
+/* gsl::span<XrVector3f const, 18446744073709551615ul> mr::makeVector3Span<XrVector3f, float>(float
+   const*, int) */
+
+undefined1  [16]
+mr::makeVector3Span<XrVector3f,float>
+          (long param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,undefined8 param_5,
+          undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  int iVar1;
+  undefined1 auVar2 [16];
+  
+  iVar1 = (int)param_2;
+  if ((iVar1 != -1) && ((param_1 != 0 || (iVar1 == 0)))) {
+    auVar2._0_8_ = (long)iVar1;
+    auVar2._8_8_ = param_1;
+    return auVar2;
+  }
+                    /* WARNING: Subroutine does not return */
+  FUN_00333afc(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8);
+}
+
+
+// ==== 004e8568  operator.delete  size=4
+
+/* operator delete(void*) */
+
+void __thiscall operator_delete(void *this)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e856c  operator.delete  size=4
+
+/* operator delete(void*, std::nothrow_t const&) */
+
+void operator_delete(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8570  operator.delete  size=4
+
+/* operator delete(void*, unsigned long) */
+
+void operator_delete(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8648  operator.delete  size=4
+
+/* operator delete(void*, std::align_val_t) */
+
+void operator_delete(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e864c  operator.delete  size=4
+
+/* operator delete(void*, std::align_val_t, std::nothrow_t const&) */
+
+void operator_delete(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8650  operator.delete  size=8
+
+/* operator delete(void*, unsigned long, std::align_val_t) */
+
+void operator_delete(void *param_1)
+
+{
+  operator_delete(param_1);
+  return;
+}
+
+
+// ==== 004e8574  operator.delete[]  size=4
+
+/* operator delete[](void*) */
+
+void operator_delete__(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8578  operator.delete[]  size=4
+
+/* operator delete[](void*, std::nothrow_t const&) */
+
+void operator_delete__(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e857c  operator.delete[]  size=4
+
+/* operator delete[](void*, unsigned long) */
+
+void operator_delete__(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8658  operator.delete[]  size=4
+
+/* operator delete[](void*, std::align_val_t) */
+
+void operator_delete__(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e865c  operator.delete[]  size=4
+
+/* operator delete[](void*, std::align_val_t, std::nothrow_t const&) */
+
+void operator_delete__(void *param_1)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004e8660  operator.delete[]  size=8
+
+/* operator delete[](void*, unsigned long, std::align_val_t) */
+
+void operator_delete__(void *param_1)
+
+{
+  operator_delete__(param_1);
+  return;
+}
+
+
+// ==== 004e84c4  operator.new  size=88
+
+/* operator new(unsigned long) */
+
+void * operator_new(undefined1 param_1_00 [16],undefined8 param_2,undefined8 param_3,
+                   undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                   undefined8 param_8,size_t param_9,undefined8 param_10,undefined8 param_11,
+                   undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                   undefined8 param_16)
+
+{
+  void *pvVar1;
+  code *pcVar2;
+  bad_alloc *this;
+  undefined8 extraout_x1;
+  undefined1 extraout_q0 [16];
+  
+  if (param_9 == 0) {
+    param_9 = 1;
+  }
+  while( true ) {
+    pvVar1 = malloc(param_9);
+    if (pvVar1 != (void *)0x0) {
+      return pvVar1;
+    }
+    pcVar2 = (code *)std::get_new_handler();
+    if (pcVar2 == (code *)0x0) break;
+    (*pcVar2)();
+  }
+  this = (bad_alloc *)
+         __cxa_allocate_exception
+                   (8,extraout_x1,param_11,param_12,param_13,param_14,param_15,param_16);
+  std::bad_alloc::bad_alloc(this);
+                    /* WARNING: Subroutine does not return */
+  __cxa_throw(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,(long)this,
+              PTR_typeinfo_00523118,
+              PTR__BadExpectedAccess<folly::json_pointer::parse_error>_00523120,param_12,param_13,
+              param_14,param_15,param_16);
+}
+
+
+// ==== 004e851c  operator.new  size=16
+
+/* operator new(unsigned long, std::nothrow_t const&) */
+
+void * operator_new(undefined1 param_1_00 [16],undefined8 param_2_00,undefined8 param_3,
+                   undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                   undefined8 param_8,size_t param_9,undefined8 param_10,undefined8 param_11,
+                   undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                   undefined8 param_16)
+
+{
+  void *pvVar1;
+  
+                    /* try { // try from 004e8520 to 004e8523 has its CatchHandler @ 004e852c */
+  pvVar1 = operator_new(param_1_00,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                        param_9,param_10,param_11,param_12,param_13,param_14,param_15,param_16);
+  return pvVar1;
+}
+
+
+// ==== 004e8580  operator.new  size=124
+
+/* operator new(unsigned long, std::align_val_t) */
+
+void * operator_new(undefined1 param_1_00 [16],undefined8 param_2,undefined8 param_3,
+                   undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                   undefined8 param_8,size_t param_9,size_t param_10,undefined8 param_11,
+                   undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                   undefined8 param_16)
+
+{
+  code *pcVar1;
+  bad_alloc *this;
+  undefined8 extraout_x1;
+  size_t sVar2;
+  undefined1 extraout_q0 [16];
+  void *local_18;
+  
+  if (param_9 == 0) {
+    param_9 = 1;
+  }
+  if (param_10 < 9) {
+    param_10 = 8;
+  }
+  while( true ) {
+    local_18 = (void *)0x0;
+    sVar2 = param_9;
+    posix_memalign(&local_18,param_10,param_9);
+    if (local_18 != (void *)0x0) {
+      return local_18;
+    }
+    pcVar1 = (code *)std::get_new_handler();
+    if (pcVar1 == (code *)0x0) break;
+    (*pcVar1)();
+  }
+  this = (bad_alloc *)
+         __cxa_allocate_exception(8,extraout_x1,sVar2,param_12,param_13,param_14,param_15,param_16);
+  std::bad_alloc::bad_alloc(this);
+                    /* WARNING: Subroutine does not return */
+  __cxa_throw(extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,param_8,(long)this,
+              PTR_typeinfo_00523118,
+              PTR__BadExpectedAccess<folly::json_pointer::parse_error>_00523120,param_12,param_13,
+              param_14,param_15,param_16);
+}
+
+
+// ==== 004e85fc  operator.new  size=16
+
+/* operator new(unsigned long, std::align_val_t, std::nothrow_t const&) */
+
+void * operator_new(undefined1 param_1_00 [16],undefined8 param_2,undefined8 param_3,
+                   undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                   undefined8 param_8,size_t param_9,size_t param_10,undefined8 param_11,
+                   undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+                   undefined8 param_16)
+
+{
+  void *pvVar1;
+  
+                    /* try { // try from 004e8600 to 004e8603 has its CatchHandler @ 004e860c */
+  pvVar1 = operator_new(param_1_00,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
+                        param_10,param_11,param_12,param_13,param_14,param_15,param_16);
+  return pvVar1;
+}
+
+
+// ==== 004e8540  operator.new[]  size=4
+
+/* operator new[](unsigned long) */
+
+void * operator_new__(size_t param_1)
+
+{
+  void *pvVar1;
+  code *pcVar2;
+  bad_alloc *this;
+  undefined8 extraout_x1;
+  undefined8 in_x2;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  if (param_1 == 0) {
+    param_1 = 1;
+  }
+  while( true ) {
+    pvVar1 = malloc(param_1);
+    if (pvVar1 != (void *)0x0) {
+      return pvVar1;
+    }
+    pcVar2 = (code *)std::get_new_handler();
+    if (pcVar2 == (code *)0x0) break;
+    (*pcVar2)();
+  }
+  this = (bad_alloc *)__cxa_allocate_exception(8,extraout_x1,in_x2,in_x3,in_x4,in_x5,in_x6,in_x7);
+  std::bad_alloc::bad_alloc(this);
+                    /* WARNING: Subroutine does not return */
+  __cxa_throw(extraout_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long)this,PTR_typeinfo_00523118
+              ,PTR__BadExpectedAccess<folly::json_pointer::parse_error>_00523120,in_x3,in_x4,in_x5,
+              in_x6,in_x7);
+}
+
+
+// ==== 004e8544  operator.new[]  size=16
+
+/* operator new[](unsigned long, std::nothrow_t const&) */
+
+void * operator_new__(size_t param_1)
+
+{
+  void *pvVar1;
+  
+                    /* try { // try from 004e8548 to 004e854b has its CatchHandler @ 004e8554 */
+  pvVar1 = operator_new__(param_1);
+  return pvVar1;
+}
+
+
+// ==== 004e8620  operator.new[]  size=4
+
+/* operator new[](unsigned long, std::align_val_t) */
+
+void * operator_new__(size_t param_1,size_t param_2)
+
+{
+  code *pcVar1;
+  bad_alloc *this;
+  undefined8 extraout_x1;
+  size_t sVar2;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  void *pvStack_18;
+  
+  if (param_1 == 0) {
+    param_1 = 1;
+  }
+  if (param_2 < 9) {
+    param_2 = 8;
+  }
+  while( true ) {
+    pvStack_18 = (void *)0x0;
+    sVar2 = param_1;
+    posix_memalign(&pvStack_18,param_2,param_1);
+    if (pvStack_18 != (void *)0x0) {
+      return pvStack_18;
+    }
+    pcVar1 = (code *)std::get_new_handler();
+    if (pcVar1 == (code *)0x0) break;
+    (*pcVar1)();
+  }
+  this = (bad_alloc *)__cxa_allocate_exception(8,extraout_x1,sVar2,in_x3,in_x4,in_x5,in_x6,in_x7);
+  std::bad_alloc::bad_alloc(this);
+                    /* WARNING: Subroutine does not return */
+  __cxa_throw(extraout_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long)this,PTR_typeinfo_00523118
+              ,PTR__BadExpectedAccess<folly::json_pointer::parse_error>_00523120,in_x3,in_x4,in_x5,
+              in_x6,in_x7);
+}
+
+
+// ==== 004e8624  operator.new[]  size=16
+
+/* operator new[](unsigned long, std::align_val_t, std::nothrow_t const&) */
+
+void * operator_new__(size_t param_1,size_t param_2)
+
+{
+  void *pvVar1;
+  
+                    /* try { // try from 004e8628 to 004e862b has its CatchHandler @ 004e8634 */
+  pvVar1 = operator_new__(param_1,param_2);
+  return pvVar1;
+}
+
+
+// ==== 004a906c  perception::SimpleAggregator<double>::add  size=336
+
+/* perception::SimpleAggregator<double>::add(double) */
+
+int __thiscall
+perception::SimpleAggregator<double>::add(double param_1,SimpleAggregator<double> *this)
+
+{
+  bool bVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  
+  dVar4 = *(double *)this;
+  if (param_1 < dVar4) {
+    dVar3 = param_1;
+    if (dVar4 <= param_1) {
+      dVar3 = dVar4;
+    }
+    dVar3 = (double)FUN_00506050((long)dVar4,(long)dVar3,(long *)this);
+    if (dVar3 != dVar4) {
+      do {
+        dVar4 = param_1;
+        if (dVar3 <= param_1) {
+          dVar4 = dVar3;
+        }
+        dVar4 = (double)FUN_00506050((long)dVar3,(long)dVar4,(long *)this);
+        bVar1 = dVar4 != dVar3;
+        dVar3 = dVar4;
+      } while (bVar1);
+    }
+  }
+  dVar3 = *(double *)(this + 8);
+  dVar4 = (double)FUN_00506050((long)dVar3,(long)(dVar3 + param_1),(long *)(this + 8));
+  if (dVar4 != dVar3) {
+    do {
+      dVar3 = (double)FUN_00506050((long)dVar4,(long)(dVar4 + param_1),(long *)(this + 8));
+      bVar1 = dVar3 != dVar4;
+      dVar4 = dVar3;
+    } while (bVar1);
+  }
+  dVar4 = *(double *)(this + 0x10);
+  if (dVar4 < param_1) {
+    dVar3 = param_1;
+    if (dVar4 >= param_1) {
+      dVar3 = dVar4;
+    }
+    dVar3 = (double)FUN_00506050((long)dVar4,(long)dVar3,(long *)(this + 0x10));
+    if (dVar3 != dVar4) {
+      do {
+        dVar4 = param_1;
+        if (param_1 <= dVar3) {
+          dVar4 = dVar3;
+        }
+        dVar4 = (double)FUN_00506050((long)dVar3,(long)dVar4,(long *)(this + 0x10));
+        bVar1 = dVar4 != dVar3;
+        dVar3 = dVar4;
+      } while (bVar1);
+    }
+  }
+  iVar2 = FUN_00506140(1,(int *)(this + 0x18));
+  return iVar2;
+}
+
+
+// ==== 004a91bc  perception::SimpleAggregator<double>::add  size=68
+
+/* perception::SimpleAggregator<double>::add(perception::SimpleAggregator<double> const&) */
+
+int __thiscall
+perception::SimpleAggregator<double>::add(SimpleAggregator<double> *this,double *param_1)
 
 {
   int iVar1;
   
-  iVar1 = *(int *)this;
-  if (iVar1 == 1) {
-    std::__ndk1::vector<folly::dynamic,std::__ndk1::allocator<folly::dynamic>>::reserve
-              ((vector<folly::dynamic,std::__ndk1::allocator<folly::dynamic>> *)(this + 8),param_1);
-    return;
-  }
-                    /* try { // try from 00453148 to 00553157 has its CatchHandler @ 004533c4 */
-  if (iVar1 != 6) {
-    if (iVar1 == 5) {
-                    /* try { // try from 00453164 to 00553173 has its CatchHandler @ 004533bc */
-      FUN_002e6544((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *
-                   )(this + 8),(long)((float)param_1 / *(float *)(this + 0x28)));
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("array/object/string",iVar1);
-  }
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-          (this + 8),param_1);
-  return;
+  iVar1 = add((double)(float)*param_1,(double)(float)param_1[1],(double)(float)param_1[2],this,
+              SUB84(param_1[3],0));
+  return iVar1;
 }
 
 
-// ==== 0045318c  reserve  size=152
+// ==== 004a9200  perception::SimpleAggregator<double>::add  size=356
 
-/* std::__ndk1::vector<folly::dynamic, std::__ndk1::allocator<folly::dynamic> >::reserve(unsigned
-   long) */
+/* perception::SimpleAggregator<double>::add(double, double, double, unsigned int) */
+
+int __thiscall
+perception::SimpleAggregator<double>::add
+          (double param_1,double param_2,double param_3,SimpleAggregator<double> *this,int param_5)
+
+{
+  bool bVar1;
+  int iVar2;
+  double dVar3;
+  double dVar4;
+  
+  dVar4 = *(double *)this;
+  if (param_1 < dVar4) {
+    dVar3 = param_1;
+    if (dVar4 <= param_1) {
+      dVar3 = dVar4;
+    }
+    dVar3 = (double)FUN_00506050((long)dVar4,(long)dVar3,(long *)this);
+    if (dVar3 != dVar4) {
+      do {
+        dVar4 = param_1;
+        if (dVar3 <= param_1) {
+          dVar4 = dVar3;
+        }
+        dVar4 = (double)FUN_00506050((long)dVar3,(long)dVar4,(long *)this);
+        bVar1 = dVar4 != dVar3;
+        dVar3 = dVar4;
+      } while (bVar1);
+    }
+  }
+  dVar3 = *(double *)(this + 8);
+  dVar4 = (double)FUN_00506050((long)dVar3,(long)(dVar3 + param_2),(long *)(this + 8));
+  if (dVar4 != dVar3) {
+    do {
+      dVar3 = (double)FUN_00506050((long)dVar4,(long)(dVar4 + param_2),(long *)(this + 8));
+      bVar1 = dVar3 != dVar4;
+      dVar4 = dVar3;
+    } while (bVar1);
+  }
+  dVar4 = *(double *)(this + 0x10);
+  if (dVar4 < param_3) {
+    dVar3 = param_3;
+    if (dVar4 >= param_3) {
+      dVar3 = dVar4;
+    }
+    dVar3 = (double)FUN_00506050((long)dVar4,(long)dVar3,(long *)(this + 0x10));
+    if (dVar3 != dVar4) {
+      do {
+        dVar4 = param_3;
+        if (param_3 <= dVar3) {
+          dVar4 = dVar3;
+        }
+        dVar4 = (double)FUN_00506050((long)dVar3,(long)dVar4,(long *)(this + 0x10));
+        bVar1 = dVar4 != dVar3;
+        dVar3 = dVar4;
+      } while (bVar1);
+    }
+  }
+  iVar2 = FUN_00506140(param_5,(int *)(this + 0x18));
+  return iVar2;
+}
+
+
+// ==== 004a93a4  perception::SimpleAggregator<double>::avg  size=36
+
+/* perception::SimpleAggregator<double>::avg(double) const */
+
+double __thiscall
+perception::SimpleAggregator<double>::avg(double param_1,SimpleAggregator<double> *this)
+
+{
+  if ((int)*(ulong *)(this + 0x18) != 0) {
+    param_1 = *(double *)(this + 8) / (double)(*(ulong *)(this + 0x18) & 0xffffffff);
+  }
+  return param_1;
+}
+
+
+// ==== 004a9364  perception::SimpleAggregator<double>::count  size=12
+
+/* perception::SimpleAggregator<double>::count() const */
+
+undefined8 __thiscall perception::SimpleAggregator<double>::count(SimpleAggregator<double> *this)
+
+{
+  return *(undefined8 *)(this + 0x18);
+}
+
+
+// ==== 004a93c8  perception::SimpleAggregator<double>::max  size=28
+
+/* perception::SimpleAggregator<double>::max(double) const */
+
+undefined8 __thiscall
+perception::SimpleAggregator<double>::max(undefined8 param_1,SimpleAggregator<double> *this)
+
+{
+  if ((int)*(undefined8 *)(this + 0x18) != 0) {
+    param_1 = *(undefined8 *)(this + 0x10);
+  }
+  return param_1;
+}
+
+
+// ==== 004a9370  perception::SimpleAggregator<double>::min  size=24
+
+/* perception::SimpleAggregator<double>::min(double) const */
+
+undefined8 __thiscall
+perception::SimpleAggregator<double>::min(undefined8 param_1,SimpleAggregator<double> *this)
+
+{
+  if ((int)*(undefined8 *)(this + 0x18) != 0) {
+    param_1 = *(undefined8 *)this;
+  }
+  return param_1;
+}
+
+
+// ==== 004a9030  perception::SimpleAggregator<double>::operator=  size=60
+
+/* perception::SimpleAggregator<double>::TEMPNAMEPLACEHOLDERVALUE(perception::SimpleAggregator<double>
+   const&) */
 
 void __thiscall
-std::__ndk1::vector<folly::dynamic,std::__ndk1::allocator<folly::dynamic>>::reserve
-          (vector<folly::dynamic,std::__ndk1::allocator<folly::dynamic>> *this,ulong param_1)
+perception::SimpleAggregator<double>::operator=(SimpleAggregator<double> *this,undefined8 *param_1)
 
 {
-  long lVar1;
-  __split_buffer<folly::dynamic,std::__ndk1::allocator<folly::dynamic>&> a_Stack_50 [40];
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 004531a8 to 005531af has its CatchHandler @ 004534cc */
-  if ((ulong)((*(long *)(this + 0x10) - *(long *)this >> 4) * -0x5555555555555555) < param_1) {
-                    /* try { // try from 004531e0 to 005531ef has its CatchHandler @ 004533cc */
-    __split_buffer<folly::dynamic,std::__ndk1::allocator<folly::dynamic>&>::__split_buffer
-              (a_Stack_50,param_1,(*(long *)(this + 8) - *(long *)this >> 4) * -0x5555555555555555,
-               this + 0x10);
-                    /* try { // try from 004531f0 to 005531fb has its CatchHandler @ 004533ec */
-    __swap_out_circular_buffer(this,(__split_buffer *)a_Stack_50);
-    __split_buffer<folly::dynamic,std::__ndk1::allocator<folly::dynamic>&>::~__split_buffer
-              (a_Stack_50);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004e9938  reserve  size=128
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::reserve(unsigned long) */
-
-void __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::reserve
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1)
-
-{
-  ulong uVar1;
-  bool bVar2;
-  ulong uVar3;
-  ulong uVar4;
-  
-  if (0xffffffffffffffef < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_length_error();
-  }
-  uVar4 = *(ulong *)this;
-  uVar3 = (uVar4 & 0xfffffffffffffffe) - 1;
-  uVar1 = 0x16;
-  if (((byte)*this & 1) != 0) {
-    uVar1 = uVar3;
-  }
-                    /* try { // try from 004e9964 to 005e996f has its CatchHandler @ 004eb394 */
-  if (uVar1 < param_1) {
-                    /* try { // try from 004e9970 to 005e99bb has its CatchHandler @ 004e9604 */
-    bVar2 = (uVar4 & 1) != 0;
-    uVar1 = uVar4 >> 1 & 0x7f;
-    if (bVar2) {
-      uVar1 = *(ulong *)(this + 8);
-    }
-    uVar4 = 0x16;
-    if (bVar2) {
-      uVar4 = uVar3;
-    }
-    if (uVar1 <= param_1) {
-      uVar1 = param_1;
-    }
-    uVar3 = (uVar1 + 0x10 & 0xfffffffffffffff0) - 1;
-    if (uVar1 < 0x17) {
-      uVar3 = 0x16;
-    }
-    if (uVar3 != uVar4) {
-      FUN_004e99b8();
-      return;
-    }
-  }
+  *(undefined8 *)this = *param_1;
+  *(undefined8 *)(this + 0x10) = param_1[2];
+  *(undefined8 *)(this + 8) = param_1[1];
+  *(int *)(this + 0x18) = (int)param_1[3];
   return;
 }
 
 
-// ==== 004eb56c  reserve  size=132
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::reserve(unsigned long) */
-
-void __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::reserve(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-          *this,ulong param_1)
-
-{
-  ulong uVar1;
-  bool bVar2;
-  ulong uVar3;
-  ulong uVar4;
-  
-  if (0x3fffffffffffffef < param_1) {
-                    /* WARNING: Subroutine does not return */
-    __basic_string_common<true>::__throw_length_error();
-  }
-  uVar4 = *(ulong *)this;
-  uVar3 = (uVar4 & 0xfffffffffffffffe) - 1;
-  uVar1 = 4;
-  if (((byte)*this & 1) != 0) {
-    uVar1 = uVar3;
-  }
-                    /* try { // try from 004eb59c to 005eb5a7 has its CatchHandler @ 004eb744 */
-  if (uVar1 < param_1) {
-    bVar2 = (uVar4 & 1) != 0;
-    uVar1 = uVar4 >> 1 & 0x7f;
-    if (bVar2) {
-      uVar1 = *(ulong *)(this + 8);
-    }
-    uVar4 = 4;
-    if (bVar2) {
-      uVar4 = uVar3;
-    }
-    if (uVar1 <= param_1) {
-      uVar1 = param_1;
-    }
-                    /* try { // try from 004eb5c8 to 005eb5df has its CatchHandler @ 004eb708 */
-    uVar3 = (uVar1 + 4 & 0xfffffffffffffffc) - 1;
-    if (uVar1 < 5) {
-      uVar3 = 4;
-    }
-    if (uVar3 != uVar4) {
-      FUN_004eb5f0();
-      return;
-    }
-  }
-                    /* try { // try from 004eb5e0 to 005eb6af has its CatchHandler @ 004eb4c0 */
-  return;
-}
-
-
-// ==== 00449054  reserveInTarget<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  size=96
-
-/* void folly::detail::reserveInTarget<char, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >*>(char const&,
-   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
-   const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> >* const&) */
-
-void folly::detail::
-     reserveInTarget<char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>
-               (char *param_1,basic_string *param_2,basic_string **param_3)
-
-{
-  ulong uVar1;
-  long lVar2;
-  long lVar3;
-  
-  lVar2 = tpidr_el0;
-  lVar3 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 0044906c to 0054906f has its CatchHandler @ 004490b8 */
-                    /* try { // try from 00449080 to 00549097 has its CatchHandler @ 0044909c */
-  uVar1 = (ulong)((byte)*param_2 >> 1);
-  if (((byte)*param_2 & 1) != 0) {
-    uVar1 = *(ulong *)(param_2 + 8);
-  }
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)*param_3
-          ,uVar1 + 1);
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 0044901c with catch @ 0044909c
-                       catch(type#1 @ 00000000) { ... } // from try @ 00449080 with catch @ 0044909c
-                        */
-  if (*(long *)(lVar2 + 0x28) == lVar3) {
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00449050 with catch @ 004490a0
-                        */
-                    /* try { // try from 004490a8 to 005490ab has its CatchHandler @ 004490b4 */
-                    /* try { // try from 004490ac to 005490bb has its CatchHandler @ 00448fc8 */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0044e350  reserveInTarget<char[21],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char[2],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  size=124
-
-/* void folly::detail::reserveInTarget<char [21], std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, char [2],
-   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >*>(char const (&) [21], std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> > const&, char const (&) [2], std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >* const&) */
-
-void folly::detail::
-     reserveInTarget<char[21],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char[2],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>
-               (char *param_1,basic_string *param_2,char *param_3,basic_string **param_4)
-
-{
-  ulong uVar1;
-  long lVar2;
-  long lVar3;
-  
-  lVar2 = tpidr_el0;
-  lVar3 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 0044e378 to 0054e37f has its CatchHandler @ 004524a4 */
-  uVar1 = (ulong)((byte)*param_2 >> 1);
-  if (((byte)*param_2 & 1) != 0) {
-    uVar1 = *(ulong *)(param_2 + 8);
-  }
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)*param_4
-          ,uVar1 + 0x17);
-  if (*(long *)(lVar2 + 0x28) == lVar3) {
-                    /* try { // try from 0044e3b8 to 0054e3bf has its CatchHandler @ 0045249c */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00459c9c  reserveInTarget<char[30],unsigned_int,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  size=132
-
-/* void folly::detail::reserveInTarget<char [30], unsigned int, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >*>(char const (&) [30], unsigned
-   int const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> >* const&) */
-
-void folly::detail::
-     reserveInTarget<char[30],unsigned_int,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>
-               (char *param_1,uint *param_2,basic_string **param_3)
-
-{
-  long lVar1;
-  long lVar2;
-  long lVar3;
-  long lVar4;
-  
-  lVar1 = tpidr_el0;
-  lVar3 = *(long *)(lVar1 + 0x28);
-  lVar2 = 0;
-  lVar4 = 0x14;
-  do {
-    if ((ulong)*param_2 < (ulong)(&to_ascii_powers<10ul,unsigned_long>::data)[lVar2]) {
-      lVar4 = lVar2;
-      if (lVar2 == 0) {
-        lVar4 = 1;
-      }
-      break;
-    }
-    lVar2 = lVar2 + 1;
-  } while (lVar2 != 0x14);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)*param_3
-          ,lVar4 + 0x1e);
-  if (*(long *)(lVar1 + 0x28) != lVar3) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-                    /* catch() { ... } // from try @ 00459be8 with catch @ 00459d0c */
-  return;
-}
-
-
-// ==== 0044b5a8  reserveInTarget<char[8],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  size=124
-
-/* void folly::detail::reserveInTarget<char [8], std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, char,
-   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >*>(char const (&) [8], std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> > const&, char const&, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >* const&) */
-
-void folly::detail::
-     reserveInTarget<char[8],std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,char,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>
-               (char *param_1,basic_string *param_2,char *param_3,basic_string **param_4)
-
-{
-  ulong uVar1;
-  long lVar2;
-  long lVar3;
-  
-  lVar2 = tpidr_el0;
-  lVar3 = *(long *)(lVar2 + 0x28);
-  uVar1 = (ulong)((byte)*param_2 >> 1);
-  if (((byte)*param_2 & 1) != 0) {
-    uVar1 = *(ulong *)(param_2 + 8);
-  }
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)*param_4
-          ,uVar1 + 9);
-  if (*(long *)(lVar2 + 0x28) == lVar3) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00459330  reserveInTarget<folly::Range<char_const*>,folly::Range<char_const*>,folly::Range<char_const*>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>  size=136
-
-/* void folly::detail::reserveInTarget<folly::Range<char const*>, folly::Range<char const*>,
-   folly::Range<char const*>, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> >*>(folly::Range<char const*> const&, folly::Range<char const*>
-   const&, folly::Range<char const*> const&, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >* const&) */
-
-void folly::detail::
-     reserveInTarget<folly::Range<char_const*>,folly::Range<char_const*>,folly::Range<char_const*>,std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>*>
-               (Range *param_1,Range *param_2,Range *param_3,basic_string **param_4)
-
-{
-  long lVar1;
-  long lVar2;
-  
-  lVar1 = tpidr_el0;
-  lVar2 = *(long *)(lVar1 + 0x28);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  reserve((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)*param_4
-          ,(*(long *)(param_1 + 8) - *(long *)param_1) + (*(long *)(param_2 + 8) - *(long *)param_2)
-           + (*(long *)(param_3 + 8) - *(long *)param_3));
-  if (*(long *)(lVar1 + 0x28) == lVar2) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004a8944  reset  size=36
-
-/* perception::SimpleAggregator<unsigned int>::reset() */
-
-void __thiscall
-perception::SimpleAggregator<unsigned_int>::reset(SimpleAggregator<unsigned_int> *this)
-
-{
-  *(undefined4 *)this = 0xffffffff;
-                    /* try { // try from 004a8958 to 005a8bc3 has its CatchHandler @ 004a8958
-                       catch() { ... } // from try @ 004a8958 with catch @ 004a8958
-                       catch() { ... } // from try @ 004a8bcc with catch @ 004a8958
-                       catch() { ... } // from try @ 004a8c20 with catch @ 004a8958
-                       catch() { ... } // from try @ 004a8c74 with catch @ 004a8958
-                       catch() { ... } // from try @ 004a8d34 with catch @ 004a8958 */
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  return;
-}
-
-
-// ==== 004a8c40  reset  size=40
-
-/* perception::SimpleAggregator<float>::reset() */
-
-void __thiscall perception::SimpleAggregator<float>::reset(SimpleAggregator<float> *this)
-
-{
-  *(undefined4 *)this = 0x7f7fffff;
-  *(undefined4 *)(this + 8) = 0xff7fffff;
-  *(undefined4 *)(this + 4) = 0;
-  *(undefined4 *)(this + 0xc) = 0;
-  return;
-}
-
-
-// ==== 004a9008  reset  size=40
+// ==== 004a9008  perception::SimpleAggregator<double>::reset  size=40
 
 /* perception::SimpleAggregator<double>::reset() */
 
@@ -1993,701 +1600,3563 @@ void __thiscall perception::SimpleAggregator<double>::reset(SimpleAggregator<dou
 }
 
 
-// ==== 004080b4  resize  size=180
+// ==== 004a9388  perception::SimpleAggregator<double>::sum  size=28
 
-/* Eigen::DenseStorage<double, -1, -1, -1, 0>::resize(long, long, long) */
+/* perception::SimpleAggregator<double>::sum(double) const */
 
-void __thiscall
-Eigen::DenseStorage<double,-1,-1,-1,0>::resize
-          (DenseStorage<double,_1,_1,_1,0> *this,long param_1,long param_2,long param_3)
+undefined8 __thiscall
+perception::SimpleAggregator<double>::sum(undefined8 param_1,SimpleAggregator<double> *this)
 
 {
-  void *pvVar1;
-  bad_alloc *this_00;
-  ulong uVar2;
+  if ((int)*(undefined8 *)(this + 0x18) != 0) {
+    param_1 = *(undefined8 *)(this + 8);
+  }
+  return param_1;
+}
+
+
+// ==== 004a8ca4  perception::SimpleAggregator<float>::add  size=336
+
+/* perception::SimpleAggregator<float>::add(float) */
+
+int __thiscall perception::SimpleAggregator<float>::add(float param_1,SimpleAggregator<float> *this)
+
+{
+  bool bVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
   
-  if (*(long *)(this + 0x10) * *(long *)(this + 8) - param_1 != 0) {
-                    /* try { // try from 004080e8 to 005080f3 has its CatchHandler @ 0040826c */
-    if (*(long *)this != 0) {
-      free(*(void **)(*(long *)this + -8));
+  fVar3 = (float)*(undefined8 *)this;
+  if (param_1 < fVar3) {
+    fVar2 = param_1;
+    if (fVar3 <= param_1) {
+      fVar2 = fVar3;
     }
-    if (param_1 < 1) {
-      uVar2 = 0;
+    fVar2 = (float)FUN_00505ff0((int)fVar3,(int)fVar2,(int *)this);
+    if (fVar2 != fVar3) {
+      do {
+        fVar3 = param_1;
+        if (fVar2 <= param_1) {
+          fVar3 = fVar2;
+        }
+        fVar3 = (float)FUN_00505ff0((int)fVar2,(int)fVar3,(int *)this);
+        bVar1 = fVar3 != fVar2;
+        fVar2 = fVar3;
+      } while (bVar1);
     }
-    else {
-      if (((ulong)param_1 >> 0x3d != 0) ||
-         (pvVar1 = malloc(param_1 * 8 + 0x10), pvVar1 == (void *)0x0)) {
-LAB_00408124:
-        this_00 = (bad_alloc *)__cxa_allocate_exception(8);
-                    /* try { // try from 0040812c to 00508137 has its CatchHandler @ 00408264 */
-        std::bad_alloc::bad_alloc(this_00);
-                    /* WARNING: Subroutine does not return */
-        __cxa_throw(this_00,&std::bad_alloc::typeinfo,
-                    std::bad_array_new_length::~bad_array_new_length);
+  }
+  fVar2 = (float)*(undefined8 *)(this + 4);
+  fVar3 = (float)FUN_00505ff0((int)fVar2,(int)(fVar2 + param_1),(int *)(this + 4));
+  if (fVar3 != fVar2) {
+    do {
+      fVar2 = (float)FUN_00505ff0((int)fVar3,(int)(fVar3 + param_1),(int *)(this + 4));
+      bVar1 = fVar2 != fVar3;
+      fVar3 = fVar2;
+    } while (bVar1);
+  }
+  fVar3 = (float)*(undefined8 *)(this + 8);
+  if (fVar3 < param_1) {
+    fVar2 = param_1;
+    if (fVar3 >= param_1) {
+      fVar2 = fVar3;
+    }
+    fVar2 = (float)FUN_00505ff0((int)fVar3,(int)fVar2,(int *)(this + 8));
+    if (fVar2 != fVar3) {
+      do {
+        fVar3 = param_1;
+        if (param_1 <= fVar2) {
+          fVar3 = fVar2;
+        }
+        fVar3 = (float)FUN_00505ff0((int)fVar2,(int)fVar3,(int *)(this + 8));
+        bVar1 = fVar3 != fVar2;
+        fVar2 = fVar3;
+      } while (bVar1);
+    }
+  }
+  iVar4 = FUN_00506140(1,(int *)(this + 0xc));
+  return iVar4;
+}
+
+
+// ==== 004a8df4  perception::SimpleAggregator<float>::add  size=44
+
+/* perception::SimpleAggregator<float>::add(perception::SimpleAggregator<float> const&) */
+
+int __thiscall
+perception::SimpleAggregator<float>::add(SimpleAggregator<float> *this,undefined8 *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = add((float)*param_1,(float)*(undefined8 *)((long)param_1 + 4),(float)param_1[1],this,
+              (int)*(undefined8 *)((long)param_1 + 0xc));
+  return iVar1;
+}
+
+
+// ==== 004a8e20  perception::SimpleAggregator<float>::add  size=356
+
+/* perception::SimpleAggregator<float>::add(float, float, float, unsigned int) */
+
+int __thiscall
+perception::SimpleAggregator<float>::add
+          (float param_1,float param_2,float param_3,SimpleAggregator<float> *this,int param_5)
+
+{
+  bool bVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  
+  fVar3 = (float)*(undefined8 *)this;
+  if (param_1 < fVar3) {
+    fVar2 = param_1;
+    if (fVar3 <= param_1) {
+      fVar2 = fVar3;
+    }
+    fVar2 = (float)FUN_00505ff0((int)fVar3,(int)fVar2,(int *)this);
+    if (fVar2 != fVar3) {
+      do {
+        fVar3 = param_1;
+        if (fVar2 <= param_1) {
+          fVar3 = fVar2;
+        }
+        fVar3 = (float)FUN_00505ff0((int)fVar2,(int)fVar3,(int *)this);
+        bVar1 = fVar3 != fVar2;
+        fVar2 = fVar3;
+      } while (bVar1);
+    }
+  }
+  fVar2 = (float)*(undefined8 *)(this + 4);
+  fVar3 = (float)FUN_00505ff0((int)fVar2,(int)(fVar2 + param_2),(int *)(this + 4));
+  if (fVar3 != fVar2) {
+    do {
+      fVar2 = (float)FUN_00505ff0((int)fVar3,(int)(fVar3 + param_2),(int *)(this + 4));
+      bVar1 = fVar2 != fVar3;
+      fVar3 = fVar2;
+    } while (bVar1);
+  }
+  fVar3 = (float)*(undefined8 *)(this + 8);
+  if (fVar3 < param_3) {
+    fVar2 = param_3;
+    if (fVar3 >= param_3) {
+      fVar2 = fVar3;
+    }
+    fVar2 = (float)FUN_00505ff0((int)fVar3,(int)fVar2,(int *)(this + 8));
+    if (fVar2 != fVar3) {
+      do {
+        fVar3 = param_3;
+        if (param_3 <= fVar2) {
+          fVar3 = fVar2;
+        }
+        fVar3 = (float)FUN_00505ff0((int)fVar2,(int)fVar3,(int *)(this + 8));
+        bVar1 = fVar3 != fVar2;
+        fVar2 = fVar3;
+      } while (bVar1);
+    }
+  }
+  iVar4 = FUN_00506140(param_5,(int *)(this + 0xc));
+  return iVar4;
+}
+
+
+// ==== 004a8fc4  perception::SimpleAggregator<float>::avg  size=40
+
+/* perception::SimpleAggregator<float>::avg(double) const */
+
+double __thiscall
+perception::SimpleAggregator<float>::avg(double param_1,SimpleAggregator<float> *this)
+
+{
+  if ((int)*(ulong *)(this + 0xc) != 0) {
+    param_1 = (double)(float)*(undefined8 *)(this + 4) /
+              (double)(*(ulong *)(this + 0xc) & 0xffffffff);
+  }
+  return param_1;
+}
+
+
+// ==== 004a8f84  perception::SimpleAggregator<float>::count  size=12
+
+/* perception::SimpleAggregator<float>::count() const */
+
+undefined8 __thiscall perception::SimpleAggregator<float>::count(SimpleAggregator<float> *this)
+
+{
+  return *(undefined8 *)(this + 0xc);
+}
+
+
+// ==== 004a8fec  perception::SimpleAggregator<float>::max  size=28
+
+/* perception::SimpleAggregator<float>::max(float) const */
+
+undefined4 __thiscall
+perception::SimpleAggregator<float>::max(undefined4 param_1,SimpleAggregator<float> *this)
+
+{
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    param_1 = (undefined4)*(undefined8 *)(this + 8);
+  }
+  return param_1;
+}
+
+
+// ==== 004a8f90  perception::SimpleAggregator<float>::min  size=24
+
+/* perception::SimpleAggregator<float>::min(float) const */
+
+undefined4 __thiscall
+perception::SimpleAggregator<float>::min(undefined4 param_1,SimpleAggregator<float> *this)
+
+{
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    param_1 = (undefined4)*(undefined8 *)this;
+  }
+  return param_1;
+}
+
+
+// ==== 004a8c68  perception::SimpleAggregator<float>::operator=  size=60
+
+/* perception::SimpleAggregator<float>::TEMPNAMEPLACEHOLDERVALUE(perception::SimpleAggregator<float>
+   const&) */
+
+void __thiscall
+perception::SimpleAggregator<float>::operator=(SimpleAggregator<float> *this,undefined8 *param_1)
+
+{
+  *(int *)this = (int)*param_1;
+  *(int *)(this + 8) = (int)param_1[1];
+  *(int *)(this + 4) = (int)*(undefined8 *)((long)param_1 + 4);
+  *(int *)(this + 0xc) = (int)*(undefined8 *)((long)param_1 + 0xc);
+  return;
+}
+
+
+// ==== 004a8c40  perception::SimpleAggregator<float>::reset  size=40
+
+/* perception::SimpleAggregator<float>::reset() */
+
+void __thiscall perception::SimpleAggregator<float>::reset(SimpleAggregator<float> *this)
+
+{
+  *(undefined4 *)this = 0x7f7fffff;
+  *(undefined4 *)(this + 8) = 0xff7fffff;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  return;
+}
+
+
+// ==== 004a8fa8  perception::SimpleAggregator<float>::sum  size=28
+
+/* perception::SimpleAggregator<float>::sum(float) const */
+
+undefined4 __thiscall
+perception::SimpleAggregator<float>::sum(undefined4 param_1,SimpleAggregator<float> *this)
+
+{
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    param_1 = (undefined4)*(undefined8 *)(this + 4);
+  }
+  return param_1;
+}
+
+
+// ==== 004a89a4  perception::SimpleAggregator<unsigned_int>::add  size=224
+
+/* perception::SimpleAggregator<unsigned int>::add(unsigned int) */
+
+int __thiscall
+perception::SimpleAggregator<unsigned_int>::add(SimpleAggregator<unsigned_int> *this,uint param_1)
+
+{
+  bool bVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  
+  uVar3 = (uint)*(undefined8 *)this;
+  if ((param_1 < uVar3) && (uVar2 = FUN_00505ff0(uVar3,param_1,(int *)this), uVar2 != uVar3)) {
+    do {
+      uVar3 = param_1;
+      if (uVar2 <= param_1) {
+        uVar3 = uVar2;
       }
-      uVar2 = (long)pvVar1 + 0x10U & 0xfffffffffffffff0;
-      *(void **)(uVar2 - 8) = pvVar1;
-      if (uVar2 == 0) goto LAB_00408124;
-    }
-    *(ulong *)this = uVar2;
+      uVar3 = FUN_00505ff0(uVar2,uVar3,(int *)this);
+      bVar1 = uVar3 != uVar2;
+      uVar2 = uVar3;
+    } while (bVar1);
   }
-  *(long *)(this + 8) = param_2;
-  *(long *)(this + 0x10) = param_3;
-  return;
-}
-
-
-// ==== 0040828c  resize  size=200
-
-/* Eigen::PlainObjectBase<Eigen::Matrix<double, 3, -1, 0, 3, -1> >::resize(long, long) */
-
-void __thiscall
-Eigen::PlainObjectBase<Eigen::Matrix<double,3,-1,0,3,-1>>::resize
-          (PlainObjectBase<Eigen::Matrix<double,3,_1,0,3,_1>> *this,long param_1,long param_2)
-
-{
-  long lVar1;
-  void *pvVar2;
-  bad_alloc *this_00;
-  ulong uVar3;
-  
-  if ((param_1 != 0) && (param_2 != 0)) {
-    lVar1 = 0;
-    if (param_2 != 0) {
-      lVar1 = 0x7fffffffffffffff / param_2;
-    }
-    if (lVar1 < param_1) goto LAB_00408310;
-  }
-  uVar3 = param_2 * param_1;
-  if (*(long *)(this + 8) * 3 != uVar3) {
-    if (*(long *)this != 0) {
-      free(*(void **)(*(long *)this + -8));
-    }
-    if ((long)uVar3 < 1) {
-      uVar3 = 0;
-    }
-    else {
-      if ((uVar3 >> 0x3d != 0) || (pvVar2 = malloc(uVar3 * 8 + 0x10), pvVar2 == (void *)0x0)) {
-LAB_00408310:
-        this_00 = (bad_alloc *)__cxa_allocate_exception(8);
-        std::bad_alloc::bad_alloc(this_00);
-                    /* WARNING: Subroutine does not return */
-        __cxa_throw(this_00,&std::bad_alloc::typeinfo,
-                    std::bad_array_new_length::~bad_array_new_length);
+  FUN_00506140(param_1,(int *)(this + 4));
+  uVar3 = (uint)*(undefined8 *)(this + 8);
+  if ((uVar3 < param_1) && (uVar2 = FUN_00505ff0(uVar3,param_1,(int *)(this + 8)), uVar2 != uVar3))
+  {
+    do {
+      uVar3 = param_1;
+      if (param_1 <= uVar2) {
+        uVar3 = uVar2;
       }
-      uVar3 = (long)pvVar2 + 0x10U & 0xfffffffffffffff0;
-      *(void **)(uVar3 - 8) = pvVar2;
-      if (uVar3 == 0) goto LAB_00408310;
-    }
-    *(ulong *)this = uVar3;
+      uVar3 = FUN_00505ff0(uVar2,uVar3,(int *)(this + 8));
+      bVar1 = uVar3 != uVar2;
+      uVar2 = uVar3;
+    } while (bVar1);
   }
-  *(long *)(this + 8) = param_2;
-  return;
+  iVar4 = FUN_00506140(1,(int *)(this + 0xc));
+  return iVar4;
 }
 
 
-// ==== 00408be4  resize  size=200
+// ==== 004a8a84  perception::SimpleAggregator<unsigned_int>::add  size=56
 
-/* Eigen::PlainObjectBase<Eigen::Matrix<double, 3, -1, 1, 3, -1> >::resize(long, long) */
+/* perception::SimpleAggregator<unsigned int>::add(perception::SimpleAggregator<unsigned int>
+   const&) */
 
-void __thiscall
-Eigen::PlainObjectBase<Eigen::Matrix<double,3,-1,1,3,-1>>::resize
-          (PlainObjectBase<Eigen::Matrix<double,3,_1,1,3,_1>> *this,long param_1,long param_2)
+int __thiscall
+perception::SimpleAggregator<unsigned_int>::add(SimpleAggregator<unsigned_int> *this,ulong *param_1)
 
 {
-  long lVar1;
-  void *pvVar2;
-  bad_alloc *this_00;
-  ulong uVar3;
+  int iVar1;
   
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004089c8 with catch @ 00408bf0
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00408ba8 with catch @ 00408bf4
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004088c0 with catch @ 00408bf8
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00408b78 with catch @ 00408bfc
-                       catch(type#1 @ 00000000) { ... } // from try @ 00408b98 with catch @ 00408bfc
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00408b3c with catch @ 00408c00
-                        */
-  if ((param_1 != 0) && (param_2 != 0)) {
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00408aa8 with catch @ 00408c04
-                        */
-    lVar1 = 0;
-    if (param_2 != 0) {
-      lVar1 = 0x7fffffffffffffff / param_2;
-    }
-                    /* try { // try from 00408c0c to 00508c0f has its CatchHandler @ 00408c18 */
-                    /* try { // try from 00408c10 to 00508c1b has its CatchHandler @ 0040882c */
-    if (lVar1 < param_1) goto LAB_00408c68;
-  }
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00408c0c with catch @ 00408c18
-                        */
-  uVar3 = param_2 * param_1;
-  if (*(long *)(this + 8) * 3 != uVar3) {
-    if (*(long *)this != 0) {
-      free(*(void **)(*(long *)this + -8));
-    }
-    if ((long)uVar3 < 1) {
-      uVar3 = 0;
-    }
-    else {
-      if ((uVar3 >> 0x3d != 0) || (pvVar2 = malloc(uVar3 * 8 + 0x10), pvVar2 == (void *)0x0)) {
-LAB_00408c68:
-        this_00 = (bad_alloc *)__cxa_allocate_exception(8);
-        std::bad_alloc::bad_alloc(this_00);
-                    /* WARNING: Subroutine does not return */
-        __cxa_throw(this_00,&std::bad_alloc::typeinfo,
-                    std::bad_array_new_length::~bad_array_new_length);
+  iVar1 = add(this,(int)(float)(*param_1 & 0xffffffff),
+              (int)(float)(*(ulong *)((long)param_1 + 4) & 0xffffffff),
+              (int)(float)(param_1[1] & 0xffffffff),(int)*(undefined8 *)((long)param_1 + 0xc));
+  return iVar1;
+}
+
+
+// ==== 004a8abc  perception::SimpleAggregator<unsigned_int>::add  size=248
+
+/* perception::SimpleAggregator<unsigned int>::add(unsigned int, unsigned int, unsigned int,
+   unsigned int) */
+
+int __thiscall
+perception::SimpleAggregator<unsigned_int>::add
+          (SimpleAggregator<unsigned_int> *this,uint param_1,int param_2,uint param_3,int param_4)
+
+{
+  bool bVar1;
+  uint uVar2;
+  uint uVar3;
+  int iVar4;
+  
+  uVar3 = (uint)*(undefined8 *)this;
+  if ((param_1 < uVar3) && (uVar2 = FUN_00505ff0(uVar3,param_1,(int *)this), uVar2 != uVar3)) {
+    do {
+      uVar3 = param_1;
+      if (uVar2 <= param_1) {
+        uVar3 = uVar2;
       }
-      uVar3 = (long)pvVar2 + 0x10U & 0xfffffffffffffff0;
-      *(void **)(uVar3 - 8) = pvVar2;
-      if (uVar3 == 0) goto LAB_00408c68;
-    }
-    *(ulong *)this = uVar3;
+      uVar3 = FUN_00505ff0(uVar2,uVar3,(int *)this);
+      bVar1 = uVar3 != uVar2;
+      uVar2 = uVar3;
+    } while (bVar1);
   }
-  *(long *)(this + 8) = param_2;
-  return;
-}
-
-
-// ==== 004090d4  resize  size=172
-
-/* Eigen::DenseStorage<double, -1, -1, 1, 0>::resize(long, long, long) */
-
-void Eigen::DenseStorage<double,-1,-1,1,0>::resize(long param_1,long param_2,long param_3)
-
-{
-  void *pvVar1;
-  bad_alloc *this;
-  ulong uVar2;
-  
-  if (*(long *)(param_1 + 8) != param_2) {
-    if (*(long *)param_1 != 0) {
-      free(*(void **)(*(long *)param_1 + -8));
-    }
-    if (param_2 < 1) {
-      uVar2 = 0;
-    }
-    else {
-      if (((ulong)param_2 >> 0x3d != 0) ||
-         (pvVar1 = malloc(param_2 * 8 + 0x10), pvVar1 == (void *)0x0)) {
-LAB_0040913c:
-        this = (bad_alloc *)__cxa_allocate_exception(8);
-        std::bad_alloc::bad_alloc(this);
-                    /* WARNING: Subroutine does not return */
-        __cxa_throw(this,&std::bad_alloc::typeinfo,std::bad_array_new_length::~bad_array_new_length)
-        ;
+  FUN_00506140(param_2,(int *)(this + 4));
+  uVar3 = (uint)*(undefined8 *)(this + 8);
+  if ((uVar3 < param_3) && (uVar2 = FUN_00505ff0(uVar3,param_3,(int *)(this + 8)), uVar2 != uVar3))
+  {
+    do {
+      uVar3 = param_3;
+      if (param_3 <= uVar2) {
+        uVar3 = uVar2;
       }
-      uVar2 = (long)pvVar1 + 0x10U & 0xfffffffffffffff0;
-      *(void **)(uVar2 - 8) = pvVar1;
-      if (uVar2 == 0) goto LAB_0040913c;
-    }
-    *(ulong *)param_1 = uVar2;
+      uVar3 = FUN_00505ff0(uVar2,uVar3,(int *)(this + 8));
+      bVar1 = uVar3 != uVar2;
+      uVar2 = uVar3;
+    } while (bVar1);
   }
-  *(long *)(param_1 + 8) = param_3;
-  return;
+  iVar4 = FUN_00506140(param_4,(int *)(this + 0xc));
+  return iVar4;
 }
 
 
-// ==== 00436cc4  resize  size=68
+// ==== 004a8bfc  perception::SimpleAggregator<unsigned_int>::avg  size=36
 
-/* std::__ndk1::vector<OVR::Pose<float>, std::__ndk1::allocator<OVR::Pose<float> >
-   >::resize(unsigned long) */
+/* perception::SimpleAggregator<unsigned int>::avg(double) const */
 
-void __thiscall
-std::__ndk1::vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>>::resize
-          (vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>> *this,ulong param_1)
+double __thiscall
+perception::SimpleAggregator<unsigned_int>::avg(double param_1,SimpleAggregator<unsigned_int> *this)
 
 {
-  long lVar1;
-  ulong uVar2;
-  
-  lVar1 = *(long *)(this + 8) - *(long *)this >> 2;
-  uVar2 = lVar1 * 0x6db6db6db6db6db7;
-  if (uVar2 < param_1) {
-    __append(this,param_1 + lVar1 * -0x6db6db6db6db6db7);
-    return;
+  if ((int)*(ulong *)(this + 0xc) != 0) {
+    param_1 = (double)(*(ulong *)(this + 4) & 0xffffffff) /
+              (double)(*(ulong *)(this + 0xc) & 0xffffffff);
   }
-  if (uVar2 - param_1 != 0) {
-    *(ulong *)(this + 8) = *(long *)this + param_1 * 0x1c;
-  }
-  return;
+  return param_1;
 }
 
 
-// ==== 004ea764  resize  size=76
+// ==== 004a8bb4  perception::SimpleAggregator<unsigned_int>::count  size=12
 
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::resize(unsigned long, char) */
+/* perception::SimpleAggregator<unsigned int>::count() const */
 
-void __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::resize
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          ulong param_1,char param_2)
+undefined8 __thiscall
+perception::SimpleAggregator<unsigned_int>::count(SimpleAggregator<unsigned_int> *this)
 
 {
-  ulong uVar1;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> bVar2;
-  
-  bVar2 = *this;
-  uVar1 = (ulong)((byte)bVar2 >> 1);
-  if (((byte)bVar2 & 1) != 0) {
-    uVar1 = *(ulong *)(this + 8);
-  }
-                    /* try { // try from 004ea77c to 005ea787 has its CatchHandler @ 004eb28c */
-  if (uVar1 < param_1) {
-    append(this,param_1 - uVar1,param_2);
-    return;
-  }
-                    /* try { // try from 004ea788 to 005ea7d3 has its CatchHandler @ 004e9604 */
-  if (((byte)bVar2 & 1) == 0) {
-    this[param_1 + 1] =
-         (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)0x0;
-    *this = SUB41((int)param_1 << 1,0);
-    return;
-  }
-  *(undefined1 *)(*(long *)(this + 0x10) + param_1) = 0;
-  *(ulong *)(this + 8) = param_1;
-  return;
+  return *(undefined8 *)(this + 0xc);
 }
 
 
-// ==== 004ec464  resize  size=76
+// ==== 004a8c20  perception::SimpleAggregator<unsigned_int>::max  size=32
 
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::resize(unsigned long, wchar_t) */
-
-void __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::resize(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-         *this,ulong param_1,wchar_t param_2)
-
-{
-  ulong uVar1;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> bVar2;
-  
-  bVar2 = *this;
-  uVar1 = (ulong)((byte)bVar2 >> 1);
-  if (((byte)bVar2 & 1) != 0) {
-    uVar1 = *(ulong *)(this + 8);
-  }
-  if (uVar1 < param_1) {
-    append(this,param_1 - uVar1,param_2);
-    return;
-  }
-  if (((byte)bVar2 & 1) == 0) {
-    *(undefined4 *)(this + param_1 * 4 + 4) = 0;
-    *this = SUB41((int)param_1 << 1,0);
-    return;
-  }
-  *(undefined4 *)(*(long *)(this + 0x10) + param_1 * 4) = 0;
-  *(ulong *)(this + 8) = param_1;
-  return;
-}
-
-
-// ==== 0044df0c  resolveVdsoFunc  size=8
-
-/* folly::Getcpu::resolveVdsoFunc() */
-
-undefined8 folly::Getcpu::resolveVdsoFunc(void)
-
-{
-  return 0;
-}
-
-
-// ==== 004c9350  rethrow_exception  size=16
-
-/* std::rethrow_exception(std::exception_ptr) */
-
-void std::rethrow_exception(undefined8 *param_1)
-
-{
-  __cxa_rethrow_primary_exception(*param_1);
-                    /* WARNING: Subroutine does not return */
-  terminate();
-}
-
-
-// ==== 004c9304  rethrow_nested  size=76
-
-/* std::nested_exception::rethrow_nested() const */
-
-void __thiscall std::nested_exception::rethrow_nested(nested_exception *this)
-
-{
-  undefined8 uVar1;
-  long lVar2;
-  exception_ptr aeStack_28 [8];
-  undefined8 uStack_18;
-  
-  uStack_18 = 0;
-  lVar2 = *(long *)(this + 8);
-  exception_ptr::~exception_ptr((exception_ptr *)&uStack_18);
-  if (lVar2 == 0) {
-                    /* WARNING: Subroutine does not return */
-    terminate();
-  }
-  exception_ptr::exception_ptr(aeStack_28,(exception_ptr *)(this + 8));
-  uVar1 = rethrow_exception(aeStack_28);
-  exception_ptr::~exception_ptr(aeStack_28);
-                    /* WARNING: Subroutine does not return */
-  _Unwind_Resume(uVar1);
-}
-
-
-// ==== 004e8f90  rfind  size=192
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::rfind(char const*, unsigned long, unsigned long) const */
-
-long __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::rfind
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          char *param_1,ulong param_2,ulong param_3)
-
-{
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar5;
-  long lVar6;
-  long lVar7;
-  long lVar8;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar9;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar10;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar11;
-  
-  uVar4 = *(ulong *)(this + 8);
-  pbVar5 = *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> **)
-            (this + 0x10);
-  if (((byte)*this & 1) == 0) {
-    pbVar5 = this + 1;
-    uVar4 = (ulong)((byte)*this >> 1);
-  }
-  uVar2 = uVar4;
-  if (param_2 <= uVar4) {
-    uVar2 = param_2;
-  }
-                    /* try { // try from 004e8fbc to 005e8fdb has its CatchHandler @ 004e903c */
-  uVar3 = uVar2 + param_3;
-  if (uVar4 - uVar2 <= param_3) {
-    uVar3 = uVar4;
-  }
-  pbVar1 = pbVar5 + uVar3;
-  pbVar9 = pbVar1;
-  if ((param_3 != 0) && ((long)param_3 <= (long)uVar3)) {
-                    /* try { // try from 004e8fdc to 005e8ffb has its CatchHandler @ 004e9020 */
-    pbVar11 = pbVar1;
-    while (pbVar10 = pbVar11, pbVar5 + (param_3 - 1) != pbVar10) {
-                    /* try { // try from 004e8ffc to 005e9053 has its CatchHandler @ 004e8f40 */
-      pbVar11 = pbVar10 + -1;
-      if (*pbVar11 ==
-          *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-           (param_1 + (param_3 - 1))) {
-        lVar8 = 0;
-        do {
-          if (1 - param_3 == lVar8) {
-            pbVar9 = pbVar11 + (1 - param_3);
-            goto LAB_004e903c;
-          }
-          lVar6 = lVar8 + (param_3 - 2);
-          lVar7 = lVar8 + -2;
-                    /* catch() { ... } // from try @ 004e8fdc with catch @ 004e9020 */
-          lVar8 = lVar8 + -1;
-        } while (pbVar10[lVar7] ==
-                 *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-                  (param_1 + lVar6));
-      }
-    }
-  }
-LAB_004e903c:
-                    /* catch() { ... } // from try @ 004e8fbc with catch @ 004e903c */
-  lVar8 = (long)pbVar9 - (long)pbVar5;
-  if (pbVar9 == pbVar1 && param_3 != 0) {
-    lVar8 = -1;
-  }
-  return lVar8;
-}
-
-
-// ==== 004e9fc8  rfind  size=72
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::rfind(char, unsigned long) const */
+/* perception::SimpleAggregator<unsigned int>::max(unsigned int) const */
 
 ulong __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::rfind
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-          char param_1,ulong param_2)
+perception::SimpleAggregator<unsigned_int>::max(SimpleAggregator<unsigned_int> *this,uint param_1)
 
 {
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar1;
-  long lVar2;
-  ulong uVar3;
+  ulong uVar1;
   
-  uVar3 = *(ulong *)(this + 8);
-  pbVar1 = *(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> **)
-            (this + 0x10);
-                    /* try { // try from 004e9fcc to 005e9fd7 has its CatchHandler @ 004eb31c */
-                    /* try { // try from 004e9fd8 to 005ea023 has its CatchHandler @ 004e9604 */
-  if (((byte)*this & 1) == 0) {
-    pbVar1 = this + 1;
-    uVar3 = (ulong)((byte)*this >> 1);
+  uVar1 = (ulong)param_1;
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    uVar1 = *(ulong *)(this + 8);
   }
-  if (uVar3 != 0) {
-    if (param_2 < uVar3) {
-      uVar3 = param_2 + 1;
-    }
-    while (uVar3 != 0) {
-      lVar2 = uVar3 - 1;
-      uVar3 = uVar3 - 1;
-      if (pbVar1[lVar2] ==
-          (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>)param_1) {
-        return uVar3;
-      }
-    }
-  }
-  return 0xffffffffffffffff;
+  return uVar1;
 }
 
 
-// ==== 004eab2c  rfind  size=204
+// ==== 004a8bc0  perception::SimpleAggregator<unsigned_int>::min  size=28
 
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::rfind(wchar_t const*, unsigned long, unsigned long) const */
+/* perception::SimpleAggregator<unsigned int>::min(unsigned int) const */
 
-long __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::rfind(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-        *this,wchar_t *param_1,ulong param_2,ulong param_3)
+ulong __thiscall
+perception::SimpleAggregator<unsigned_int>::min(SimpleAggregator<unsigned_int> *this,uint param_1)
 
 {
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar1;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar2;
-  ulong uVar3;
-  ulong uVar4;
-  ulong uVar5;
-  long lVar6;
-  long lVar7;
-  long lVar8;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar9;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar10;
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar11;
+  ulong uVar1;
   
-  pbVar2 = this + 4;
-  uVar5 = (ulong)((byte)*this >> 1);
-  if (((byte)*this & 1) != 0) {
-    pbVar2 = *(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-               **)(this + 0x10);
-    uVar5 = *(ulong *)(this + 8);
+  uVar1 = (ulong)param_1;
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    uVar1 = *(ulong *)this;
   }
-  uVar3 = uVar5;
-  if (param_2 <= uVar5) {
-    uVar3 = param_2;
-  }
-                    /* try { // try from 004eab54 to 005eab5f has its CatchHandler @ 004eb244 */
-  uVar4 = uVar3 + param_3;
-  if (uVar5 - uVar3 <= param_3) {
-    uVar4 = uVar5;
-  }
-                    /* try { // try from 004eab60 to 005eabab has its CatchHandler @ 004e9604 */
-  pbVar1 = pbVar2 + uVar4 * 4;
-  pbVar9 = pbVar1;
-  if ((param_3 != 0) && ((long)param_3 <= (long)uVar4)) {
-    pbVar11 = pbVar1;
-    while (pbVar10 = pbVar11, pbVar2 + param_3 * 4 + -4 != pbVar10) {
-      pbVar11 = pbVar10 + -4;
-      if (*(wchar_t *)pbVar11 == param_1[param_3 - 1]) {
-        lVar8 = 0;
-        do {
-                    /* try { // try from 004eabac to 005eabb3 has its CatchHandler @ 004eb240 */
-          if (param_3 * -4 + 4 == lVar8) {
-            pbVar9 = pbVar10 + lVar8 + -4;
-            goto LAB_004eabe0;
-          }
-          lVar6 = lVar8 + param_3 * 4 + -8;
-                    /* try { // try from 004eabb4 to 005eabf7 has its CatchHandler @ 004e9604 */
-          lVar7 = lVar8 + -8;
-          lVar8 = lVar8 + -4;
-        } while (*(int *)(pbVar10 + lVar7) == *(int *)((long)param_1 + lVar6));
-      }
-    }
-  }
-LAB_004eabe0:
-  lVar8 = (long)pbVar9 - (long)pbVar2 >> 2;
-  if (pbVar9 == pbVar1 && param_3 != 0) {
-    lVar8 = -1;
-  }
-  return lVar8;
+  return uVar1;
 }
 
 
-// ==== 004ebc6c  rfind  size=84
+// ==== 004a8968  perception::SimpleAggregator<unsigned_int>::operator=  size=60
 
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::rfind(wchar_t, unsigned long) const */
+/* perception::SimpleAggregator<unsigned
+   int>::TEMPNAMEPLACEHOLDERVALUE(perception::SimpleAggregator<unsigned int> const&) */
 
-long __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::rfind(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-        *this,wchar_t param_1,ulong param_2)
+void __thiscall
+perception::SimpleAggregator<unsigned_int>::operator=
+          (SimpleAggregator<unsigned_int> *this,undefined8 *param_1)
 
 {
-  basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>> *pbVar1;
+  *(int *)this = (int)*param_1;
+  *(int *)(this + 8) = (int)param_1[1];
+  *(int *)(this + 4) = (int)*(undefined8 *)((long)param_1 + 4);
+  *(int *)(this + 0xc) = (int)*(undefined8 *)((long)param_1 + 0xc);
+  return;
+}
+
+
+// ==== 004a8944  perception::SimpleAggregator<unsigned_int>::reset  size=36
+
+/* perception::SimpleAggregator<unsigned int>::reset() */
+
+void __thiscall
+perception::SimpleAggregator<unsigned_int>::reset(SimpleAggregator<unsigned_int> *this)
+
+{
+  *(undefined4 *)this = 0xffffffff;
+  *(undefined4 *)(this + 8) = 0;
+  *(undefined4 *)(this + 4) = 0;
+  *(undefined4 *)(this + 0xc) = 0;
+  return;
+}
+
+
+// ==== 004a8bdc  perception::SimpleAggregator<unsigned_int>::sum  size=32
+
+/* perception::SimpleAggregator<unsigned int>::sum(unsigned int) const */
+
+ulong __thiscall
+perception::SimpleAggregator<unsigned_int>::sum(SimpleAggregator<unsigned_int> *this,uint param_1)
+
+{
+  ulong uVar1;
+  
+  uVar1 = (ulong)param_1;
+  if ((int)*(undefined8 *)(this + 0xc) != 0) {
+    uVar1 = *(ulong *)(this + 4);
+  }
+  return uVar1;
+}
+
+
+// ==== 003f8080  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  size=136
+
+void __thiscall
+reflect::
+RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+::
+RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+          (RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+           *this,char *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  uint uVar1;
+  size_t sVar2;
+  int iVar3;
+  
+  uVar1 = FUN_003f8148(param_1,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+  this->vftablePtr =
+       (RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>_vftable
+        *)&RPCHandlerBase::vftable;
+  (this->data).offset_0x0 = param_1;
+  sVar2 = strlen(param_1);
+  iVar3 = 0x1505;
+  for (; sVar2 != 0; sVar2 = sVar2 - 1) {
+    iVar3 = iVar3 * 0x21 + (int)*param_1;
+    param_1 = param_1 + 1;
+  }
+  (this->data).offset_0x8 = iVar3;
+  (this->data).offset_0xc = uVar1;
+  (this->data).offset_0x10 = (int)param_2;
+  (this->data).offset_0x38 = 0;
+  (this->data).offset_0x68 = 0;
+  this->vftablePtr = &vftable;
+  (this->data).offset_0x98 = 0;
+  return;
+}
+
+
+// ==== 003f819c  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  size=180
+
+void __thiscall
+reflect::
+RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+::
+~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+          (RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+           *this)
+
+{
+  long *plVar1;
+  code *UNRECOVERED_JUMPTABLE;
+  
+  plVar1 = (long *)(this->data).offset_0x98;
+  this->vftablePtr = &vftable;
+  if ((long *)&(this->data).field_0x78 == plVar1) {
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x20);
+LAB_003f81e0:
+    (*UNRECOVERED_JUMPTABLE)();
+  }
+  else if (plVar1 != (long *)0x0) {
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x28);
+    goto LAB_003f81e0;
+  }
+  plVar1 = (long *)(this->data).offset_0x68;
+  if ((long *)&(this->data).field_0x48 == plVar1) {
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x20);
+  }
+  else {
+    if (plVar1 == (long *)0x0) goto LAB_003f8210;
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x28);
+  }
+  (*UNRECOVERED_JUMPTABLE)();
+LAB_003f8210:
+  plVar1 = (long *)(this->data).offset_0x38;
+  if ((long *)&(this->data).field_0x18 == plVar1) {
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x20);
+  }
+  else {
+    if (plVar1 == (long *)0x0) {
+      return;
+    }
+    UNRECOVERED_JUMPTABLE = *(code **)(*plVar1 + 0x28);
+  }
+                    /* WARNING: Could not recover jumptable at 0x003f8240. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)();
+  return;
+}
+
+
+// ==== 003f8250  reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>::~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>  size=176
+
+void __thiscall
+reflect::
+RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+::
+~RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+          (RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+           *this)
+
+{
+  long *plVar1;
+  code *pcVar2;
+  
+  plVar1 = (long *)(this->data).offset_0x98;
+  this->vftablePtr = &vftable;
+  if ((long *)&(this->data).field_0x78 == plVar1) {
+    pcVar2 = *(code **)(*plVar1 + 0x20);
+LAB_003f8294:
+    (*pcVar2)();
+  }
+  else if (plVar1 != (long *)0x0) {
+    pcVar2 = *(code **)(*plVar1 + 0x28);
+    goto LAB_003f8294;
+  }
+  plVar1 = (long *)(this->data).offset_0x68;
+  if ((long *)&(this->data).field_0x48 == plVar1) {
+    pcVar2 = *(code **)(*plVar1 + 0x20);
+LAB_003f82c0:
+    (*pcVar2)();
+  }
+  else if (plVar1 != (long *)0x0) {
+    pcVar2 = *(code **)(*plVar1 + 0x28);
+    goto LAB_003f82c0;
+  }
+  plVar1 = (long *)(this->data).offset_0x38;
+  if ((long *)&(this->data).field_0x18 == plVar1) {
+    pcVar2 = *(code **)(*plVar1 + 0x20);
+  }
+  else {
+    if (plVar1 == (long *)0x0) goto LAB_003f82f0;
+    pcVar2 = *(code **)(*plVar1 + 0x28);
+  }
+  (*pcVar2)();
+LAB_003f82f0:
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00362630  reflect::ReaderMemory::~ReaderMemory  size=404
+
+uint __thiscall
+reflect::ReaderMemory::~ReaderMemory
+          (ReaderMemory *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  long lVar1;
+  uint uVar2;
+  long *plVar3;
+  int local_c0;
+  short local_bc [2];
+  WriterMemory local_b8;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  long lStack_50;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  plVar3 = reflect::TypeInfo_TriviallyCopyable::~TypeInfo_TriviallyCopyable
+                     ((TypeInfo_TriviallyCopyable *)this,param_1,param_2,param_3,param_4,param_5,
+                      param_6,param_7);
+  local_b8.data._0_2_ = 1;
+  lStack_50 = (long)(int)param_3;
+  local_b8.data.offset_0x10 = (void *)0x0;
+  local_b8.data.offset_0x8 = (void *)0x0;
+  local_b8.data.offset_0x20 = (void *)0x0;
+  local_b8.data._24_8_ = 0;
+  local_b8.data._48_8_ = 0;
+  local_b8.data.offset_0x28 = (void *)0x0;
+  local_b8.data.offset_0x40 = (void *)0x0;
+  local_b8.data.offset_0x38 = (void *)0x0;
+  uStack_60 = 0;
+  local_68 = 0;
+  local_b8.vftablePtr = (WriterMemory_vftable *)&vftable;
+  local_bc[0] = 0;
+                    /* try { // try from 003626a4 to 003626b3 has its CatchHandler @ 003627c8 */
+  local_58 = param_2;
+  uVar2 = FUN_002f5ff8((long *)&local_b8,local_bc,2);
+  if ((uVar2 & 1) == 0) {
+                    /* try { // try from 0036270c to 00362747 has its CatchHandler @ 003627c8 */
+    __android_log_print(5,"REFLECT [RUNTIMEIPC]","GetServerStateValue: Failed to read version: %s",
+                        this);
+  }
+  else if (local_bc[0] == 1) {
+    local_c0 = 0;
+                    /* try { // try from 003626c8 to 00362703 has its CatchHandler @ 003627c4 */
+    uVar2 = FUN_002f5ff8((long *)&local_b8,&local_c0,4);
+    if ((uVar2 & 1) == 0) {
+                    /* try { // try from 0036274c to 00362787 has its CatchHandler @ 003627c4 */
+      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Failed to serialize hash: %s",this);
+    }
+    else {
+      if ((int)plVar3[3] == local_c0) {
+        uVar2 = (**(code **)(*plVar3 + 0x28))(plVar3,param_1,&local_b8);
+        goto LAB_0036278c;
+      }
+      __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: hash mismatch: %s",this);
+    }
+  }
+  else {
+    __android_log_print(5,"REFLECT [RUNTIMEIPC]","ReadValue: Invalid version: %i, %s",local_bc[0],
+                        this);
+  }
+  uVar2 = 0;
+LAB_0036278c:
+  WriterMemory::~WriterMemory(&local_b8);
+  if (*(long *)(lVar1 + 0x28) == local_48) {
+    return uVar2 & 1;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003b3b94  reflect::TypeInfo::TypeInfo  size=120
+
+void __thiscall
+reflect::TypeInfo::TypeInfo(TypeInfo *this,char *param_1,undefined8 param_2,byte param_3)
+
+{
+  size_t sVar1;
+  int iVar2;
+  
+  this->vftablePtr = &vftable;
+  (this->data).offset_0x0 = param_1;
+  (this->data).offset_0x8 = param_2;
+  if (param_1 == (char *)0x0) {
+    iVar2 = 0;
+  }
+  else {
+    sVar1 = strlen(param_1);
+    iVar2 = 0x1505;
+    for (; sVar1 != 0; sVar1 = sVar1 - 1) {
+      iVar2 = iVar2 * 0x21 + (int)*param_1;
+      param_1 = param_1 + 1;
+    }
+  }
+  (this->data).offset_0x10 = iVar2;
+  (this->data).offset_0x14 = param_3 & 1;
+  return;
+}
+
+
+// ==== 00477a80  reflect::TypeInfoMgr<MrBaseOutStructure>::GetTypeInfo  size=128
+
+/* reflect::TypeInfoMgr<MrBaseOutStructure>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrBaseOutStructure>::GetTypeInfo
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  int iVar1;
+  undefined8 extraout_x1;
+  undefined **ppuVar2;
+  
+  if (((DAT_00550910 & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire((char *)&DAT_00550910,param_2,param_3,param_4,param_5,param_6,
+                                  param_7,param_8), iVar1 != 0)) {
+                    /* try { // try from 00477ac0 to 00477ad3 has its CatchHandler @ 00477b00 */
+    TypeInfo_ChainedStructBase::TypeInfo_ChainedStructBase
+              ((TypeInfo_ChainedStructBase *)&DAT_00550800,PTR_InitTypeInfo_00523de0);
+    ppuVar2 = &PTR_LOOP_005089e0;
+    __cxa_atexit(PTR__TypeInfo_ChainedStructBase_00523de8,&DAT_00550800);
+    __cxa_guard_release((undefined4 *)&DAT_00550910,extraout_x1,ppuVar2,param_4,param_5,param_6,
+                        param_7,param_8);
+  }
+  return &DAT_00550800;
+}
+
+
+// ==== 00477b18  reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo  size=972
+
+/* reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*) */
+
+void __thiscall
+reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo
+          (void *this,undefined1 param_1_00 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+          undefined8 param_8,long *param_9,undefined8 param_10,undefined8 param_11,
+          undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
+
+{
+  char *pcVar1;
   ulong uVar2;
   long lVar3;
-  long lVar4;
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  TypeInfo_TriviallyCopyable *pTVar30;
+  undefined *puVar31;
+  int *this_00;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  undefined8 extraout_x1_03;
+  undefined8 extraout_x1_04;
+  undefined8 extraout_x1_05;
+  undefined8 extraout_x1_06;
+  undefined8 extraout_x1_07;
+  undefined8 extraout_x1_08;
+  undefined8 extraout_x1_09;
+  long lVar32;
+  code *pcVar33;
+  int iVar34;
+  long lVar35;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 extraout_d0_01;
+  undefined8 extraout_d0_02;
+  undefined8 extraout_d0_03;
+  undefined8 extraout_d0_04;
+  undefined8 extraout_d0_05;
+  undefined8 extraout_d0_06;
+  undefined8 extraout_d0_07;
+  undefined8 extraout_d0_08;
+  undefined8 extraout_d0_09;
+  undefined8 uVar36;
+  undefined8 extraout_d0_10;
+  undefined8 extraout_d0_11;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  undefined8 extraout_var_04;
+  undefined8 extraout_var_05;
+  undefined8 extraout_var_06;
+  undefined8 extraout_var_07;
+  undefined8 extraout_var_08;
+  undefined8 extraout_var_09;
+  undefined8 uVar37;
+  undefined8 extraout_var_10;
+  undefined8 extraout_var_11;
+  undefined8 in_d1;
+  undefined8 in_register_00005028;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined1 auVar38 [16];
+  undefined1 auVar39 [16];
+  undefined1 auVar40 [16];
+  undefined8 in_stack_ffffffffffffff70;
+  undefined8 in_stack_ffffffffffffff78;
+  undefined8 in_stack_ffffffffffffff80;
+  undefined8 in_stack_ffffffffffffff88;
+  unordered_map<int,reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,std::__ndk1::allocator<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>>>
+  in_stack_ffffffffffffff90;
+  __func<reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*)::__5,std::__ndk1::allocator<reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*)::__5>,void(void*,void*)>_vftable
+  *p_Var41;
+  ulong in_stack_ffffffffffffff98;
+  char *in_stack_ffffffffffffffa0;
+  undefined8 in_stack_ffffffffffffffa8;
+  long lVar42;
+  long *plVar43;
+  undefined8 in_stack_ffffffffffffffb8;
+  undefined8 in_stack_ffffffffffffffc0;
   
-  pbVar1 = this + 4;
-  uVar2 = (ulong)((byte)*this >> 1);
-  if (((byte)*this & 1) != 0) {
-    pbVar1 = *(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-               **)(this + 0x10);
-    uVar2 = *(ulong *)(this + 8);
+  lVar3 = tpidr_el0;
+  lVar32 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrBaseOutStructure";
+  (**(code **)(*this + 0x10))(&stack0xffffffffffffff90,this,param_1_00._0_8_);
+  pcVar1 = (char *)((ulong)&stack0xffffffffffffff90 | 1);
+  uVar2 = (ulong)((byte)in_stack_ffffffffffffff90 >> 1);
+  if (((byte)in_stack_ffffffffffffff90 & 1) != 0) {
+    pcVar1 = in_stack_ffffffffffffffa0;
+    uVar2 = in_stack_ffffffffffffff98;
   }
-  if (uVar2 != 0) {
-    if (param_2 < uVar2) {
-      uVar2 = param_2 + 1;
-    }
-                    /* try { // try from 004ebc98 to 005ebd0f has its CatchHandler @ 004ebb70 */
-    lVar4 = uVar2 << 2;
-    while (lVar4 != 0) {
-      lVar3 = lVar4 + -4;
-      lVar4 = lVar4 + -4;
-      if (*(wchar_t *)(pbVar1 + lVar3) == param_1) {
-        return lVar4 >> 2;
+  iVar34 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar34 = iVar34 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar34;
+  if (((byte)in_stack_ffffffffffffff90 & 1) != 0) {
+    operator_delete(in_stack_ffffffffffffffa0);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x10;
+  plVar43 = (long *)&stack0xffffffffffffff90;
+  FUN_0047c90c((long *)&stack0xffffffffffffff90,(long *)((long)this + 0x20));
+  if ((long *)&stack0xffffffffffffff90 == plVar43) {
+    pcVar33 = *(code **)(*plVar43 + 0x20);
+LAB_00477bf0:
+    (*pcVar33)();
+  }
+  else if (plVar43 != (long *)0x0) {
+    pcVar33 = *(code **)(*plVar43 + 0x28);
+    goto LAB_00477bf0;
+  }
+  plVar43 = (long *)&stack0xffffffffffffff90;
+  FUN_0047cb14((long *)&stack0xffffffffffffff90,(long *)((long)this + 0x50));
+  if ((long *)&stack0xffffffffffffff90 == plVar43) {
+    pcVar33 = *(code **)(*plVar43 + 0x20);
+LAB_00477c38:
+    (*pcVar33)();
+  }
+  else if (plVar43 != (long *)0x0) {
+    pcVar33 = *(code **)(*plVar43 + 0x28);
+    goto LAB_00477c38;
+  }
+  plVar43 = (long *)&stack0xffffffffffffff90;
+  FUN_0047cd18((long *)&stack0xffffffffffffff90,(long *)((long)this + 0x80));
+  if ((long *)&stack0xffffffffffffff90 == plVar43) {
+    pcVar33 = *(code **)(*plVar43 + 0x20);
+LAB_00477c80:
+    (*pcVar33)();
+  }
+  else if (plVar43 != (long *)0x0) {
+    pcVar33 = *(code **)(*plVar43 + 0x28);
+    goto LAB_00477c80;
+  }
+  p_Var41 = &std::__ndk1::__function::
+             __func<reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*)::$_5,std::__ndk1::allocator<reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*)::$_5>,void(void*,void*)>
+             ::vftable;
+  plVar43 = (long *)&stack0xffffffffffffff90;
+  FUN_0047cf20((long *)&stack0xffffffffffffff90,(long *)((long)this + 0xb0));
+  auVar40._8_8_ = extraout_x1;
+  auVar40._0_8_ = plVar43;
+  if ((long *)&stack0xffffffffffffff90 == plVar43) {
+    pcVar33 = *(code **)(*plVar43 + 0x20);
+LAB_00477cc8:
+    auVar40 = (*pcVar33)();
+  }
+  else if (plVar43 != (long *)0x0) {
+    pcVar33 = *(code **)(*plVar43 + 0x28);
+    goto LAB_00477cc8;
+  }
+  auVar38._0_8_ = auVar40._8_8_;
+  auVar38._8_8_ = param_1_00._8_8_;
+  auVar39._8_8_ = param_3._0_8_;
+  auVar39._0_8_ = param_2._8_8_;
+  pTVar30 = reflect::TypeInfo_TriviallyCopyable::TypeInfo_TriviallyCopyable
+                      (auVar40._0_8_,auVar38,param_2._0_8_,auVar39,param_3._8_8_,param_4,
+                       in_stack_ffffffffffffff70,in_stack_ffffffffffffff78,in_stack_ffffffffffffff80
+                       ,in_stack_ffffffffffffff88,p_Var41,in_stack_ffffffffffffff98,
+                       in_stack_ffffffffffffffa0,in_stack_ffffffffffffffa8,plVar43,
+                       in_stack_ffffffffffffffb8,in_stack_ffffffffffffffc0);
+  auVar4._8_8_ = extraout_var;
+  auVar4._0_8_ = extraout_d0;
+  auVar19._8_8_ = in_register_00005048;
+  auVar19._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo
+                      (auVar4,in_d1,auVar19,in_d3,in_d4,in_d5,in_d6,in_d7,pTVar30,extraout_x1_00,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar5._8_8_ = extraout_var_00;
+  auVar5._0_8_ = extraout_d0_00;
+  auVar20._8_8_ = in_register_00005048;
+  auVar20._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo
+                      (auVar5,in_d1,auVar20,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_01,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar6._8_8_ = extraout_var_01;
+  auVar6._0_8_ = extraout_d0_01;
+  auVar21._8_8_ = in_register_00005048;
+  auVar21._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo
+                      (auVar6,in_d1,auVar21,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_02,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar7._8_8_ = extraout_var_02;
+  auVar7._0_8_ = extraout_d0_02;
+  auVar22._8_8_ = in_register_00005048;
+  auVar22._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo
+                      (auVar7,in_d1,auVar22,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_03,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar8._8_8_ = extraout_var_03;
+  auVar8._0_8_ = extraout_d0_03;
+  auVar23._8_8_ = in_register_00005048;
+  auVar23._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo
+                      (auVar8,in_d1,auVar23,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_04,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar9._8_8_ = extraout_var_04;
+  auVar9._0_8_ = extraout_d0_04;
+  auVar24._8_8_ = in_register_00005048;
+  auVar24._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo
+                      (auVar9,in_d1,auVar24,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_05,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar10._8_8_ = extraout_var_05;
+  auVar10._0_8_ = extraout_d0_05;
+  auVar25._8_8_ = in_register_00005048;
+  auVar25._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo
+                      (auVar10,in_d1,auVar25,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_06,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar11._8_8_ = extraout_var_06;
+  auVar11._0_8_ = extraout_d0_06;
+  auVar26._8_8_ = in_register_00005048;
+  auVar26._0_8_ = in_d2;
+  puVar31 = TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo
+                      (auVar11,in_d1,auVar26,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_07,
+                       param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                       param_4);
+  auVar12._8_8_ = extraout_var_07;
+  auVar12._0_8_ = extraout_d0_07;
+  auVar27._8_8_ = in_register_00005048;
+  auVar27._0_8_ = in_d2;
+  TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo
+            (auVar12,in_d1,auVar27,in_d3,in_d4,in_d5,in_d6,in_d7,puVar31,extraout_x1_08,
+             param_1_00._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4);
+  auVar13._8_8_ = extraout_var_08;
+  auVar13._0_8_ = extraout_d0_08;
+  this_00 = (int *)operator_new(auVar13,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,0xa0,
+                                extraout_x1_09,param_1_00._8_8_,param_2._0_8_,param_2._8_8_,
+                                param_3._0_8_,param_3._8_8_,param_4);
+  *(undefined **)(this_00 + 2) = &DAT_00550920;
+  *(undefined **)(this_00 + 6) = &DAT_00550d30;
+  *(undefined **)(this_00 + 10) = &DAT_00550e00;
+  *(undefined **)(this_00 + 0xe) = &DAT_00550ed0;
+  *(undefined **)(this_00 + 0x12) = &DAT_00550fa0;
+  *(undefined **)(this_00 + 0x16) = &DAT_00551070;
+  *(undefined **)(this_00 + 0x1a) = &DAT_00551140;
+  *(undefined **)(this_00 + 0x1e) = &DAT_00551210;
+  *this_00 = 1;
+  this_00[4] = 0xb;
+  this_00[0x20] = 0x3b9e5828;
+  this_00[8] = 0x33;
+  this_00[0xc] = 0xc;
+  *(undefined **)(this_00 + 0x22) = &DAT_005512e0;
+  this_00[0x10] = 0xd;
+  this_00[0x24] = 0x1f;
+  *(undefined **)(this_00 + 0x26) = &DAT_00551620;
+  this_00[0x18] = 0x3b9c9705;
+  this_00[0x14] = 0x3b9c9706;
+  this_00[0x1c] = 0x3b9c9707;
+                    /* try { // try from 00477dd4 to 00477ddf has its CatchHandler @ 00477ee4 */
+  auVar14._8_8_ = extraout_var_09;
+  auVar14._0_8_ = extraout_d0_09;
+  auVar28._8_8_ = in_register_00005048;
+  auVar28._0_8_ = in_d2;
+  std::__ndk1::
+  unordered_map<int,reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,std::__ndk1::allocator<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>>>
+  ::
+  unordered_map<std::__ndk1::__wrap_iter<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>*>>
+            (auVar14,in_d1,auVar28,in_d3,in_d4,in_d5,in_d6,in_d7,
+             (unordered_map<int,reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,std::__ndk1::allocator<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>>>
+              *)&stack0xffffffffffffff90,this_00,this_00 + 0x28,param_2._0_8_,param_2._8_8_,
+             param_3._0_8_,param_3._8_8_,param_4);
+  std::__ndk1::
+  __hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
+  ::__move_assign((__hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
+                   *)((long)this + 0xe0),(undefined8 *)&stack0xffffffffffffff90);
+  auVar40 = std::__ndk1::
+            __hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
+            ::~__hash_table((__hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
+                             *)&stack0xffffffffffffff90);
+  if (*(long *)((long)this + 0xf8) == 10) {
+    uVar36 = 0;
+    uVar37 = 0;
+    lVar35 = 8;
+    lVar42 = 0;
+    do {
+                    /* try { // try from 00477e18 to 00477e23 has its CatchHandler @ 00477ee8 */
+      auVar15._8_8_ = uVar37;
+      auVar15._0_8_ = uVar36;
+      auVar29._8_8_ = in_register_00005048;
+      auVar29._0_8_ = in_d2;
+      std::__ndk1::
+      __hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
+      ::
+      __emplace_unique_key_args<reflect::TypeInfo_ChainedStructDerived*,reflect::TypeInfo_ChainedStructDerived*const&>
+                (auVar15,in_d1,auVar29,in_d3,in_d4,in_d5,in_d6,in_d7,
+                 (__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
+                  *)&stack0xffffffffffffff90,(ulong *)((long)this_00 + lVar35),
+                 (long *)((long)this_00 + lVar35),param_2._0_8_,param_2._8_8_,param_3._0_8_,
+                 param_3._8_8_,param_4);
+      lVar35 = lVar35 + 0x10;
+      uVar36 = extraout_d0_10;
+      uVar37 = extraout_var_10;
+    } while (lVar35 != 0xa8);
+    if (*(long *)((long)this + 0xf8) == lVar42) {
+      std::__ndk1::
+      __hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
+      ::~__hash_table((__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
+                       *)&stack0xffffffffffffff90);
+      operator_delete(this_00);
+      if (*(long *)(lVar3 + 0x28) == lVar32) {
+        return;
       }
+      goto LAB_00477ee0;
     }
   }
-  return -1;
+  else {
+                    /* try { // try from 00477e90 to 00477eab has its CatchHandler @ 00477efc */
+    auVar17._8_8_ = in_register_00005028;
+    auVar17._0_8_ = in_d1;
+    arvr::logging::detail::CheckFormatter<>::
+    fmtAndLogFatalOp1<char_const*,char_const*,unsigned_long,char_const*,unsigned_long>
+              (auVar40,auVar17,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+               (CheckFormatter<> *)"typeInfo->dispatchMap_.size() == registeredTypes.size()",
+               (undefined8 *)&stack0xffffffffffffff90,
+               (long ****)"Dispatch map error, most likely reusing the same type ID",
+               (undefined1 (*) [16])0x38,param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4);
+    uVar36 = extraout_d0_11;
+    uVar37 = extraout_var_11;
+  }
+  auVar16._8_8_ = uVar37;
+  auVar16._0_8_ = uVar36;
+  auVar18._8_8_ = in_register_00005028;
+  auVar18._0_8_ = in_d1;
+                    /* try { // try from 00477ec4 to 00477edf has its CatchHandler @ 00477eec */
+  arvr::logging::detail::CheckFormatter<>::
+  fmtAndLogFatalOp1<char_const*,char_const*,unsigned_long,char_const*,unsigned_long>
+            (auVar16,auVar18,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+             (CheckFormatter<> *)"typeInfo->dispatchMap_.size() == registeredTypeInfos.size()",
+             (undefined8 *)&stack0xffffffffffffff70,
+             (long ****)"Dispatch map error, most likely reusing the same TypeInfo",
+             (undefined1 (*) [16])0x39,param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4);
+LAB_00477ee0:
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 
-// ==== 00408898  run  size=428
+// ==== 00479acc  reflect::TypeInfoMgr<MrIntrusionDetectionConfigV2>::GetTypeInfo  size=188
 
-/* Eigen::internal::dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Matrix<double,
-   3, 1, 0, 3, 1> >,
-   Eigen::internal::evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::PartialReduxExpr<Eigen::Matrix<double, 3, -1, 0, 3, -1> const,
-   Eigen::internal::member_sum<double, double>, 1> const,
-   Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, Eigen::Matrix<double, 3, 1, 0,
-   3, 1> const> const> >, Eigen::internal::assign_op<double, double>, 0>, 3,
-   0>::run(Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Matrix<double,
-   3, 1, 0, 3, 1> >,
-   Eigen::internal::evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::PartialReduxExpr<Eigen::Matrix<double, 3, -1, 0, 3, -1> const,
-   Eigen::internal::member_sum<double, double>, 1> const,
-   Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, Eigen::Matrix<double, 3, 1, 0,
-   3, 1> const> const> >, Eigen::internal::assign_op<double, double>, 0>&) */
+/* reflect::TypeInfoMgr<MrIntrusionDetectionConfigV2>::GetTypeInfo() */
 
-void Eigen::internal::
-     dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Matrix<double,3,1,0,3,1>>,Eigen::internal::evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::PartialReduxExpr<Eigen::Matrix<double,3,-1,0,3,-1>const,Eigen::internal::member_sum<double,double>,1>const,Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>,Eigen::Matrix<double,3,1,0,3,1>const>const>>,Eigen::internal::assign_op<double,double>,0>,3,0>
-     ::run(generic_dense_assignment_kernel *param_1)
+undefined *
+reflect::TypeInfoMgr<MrIntrusionDetectionConfigV2>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  undefined8 *puVar1;
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550d20 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550d20,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x10;
+      local_34[0] = 0;
+                    /* try { // try from 00479b3c to 00479b43 has its CatchHandler @ 00479ba4 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 00479b44 to 00479b63 has its CatchHandler @ 00479b88 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4c0c(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550cc0,"MrIntrusionDetectionConfigV2",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550d20,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550cc0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004784bc  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo  size=248
+
+/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_60;
+  void *local_58;
+  char *local_48;
+  undefined8 uStack_40;
+  TypeInfo_CArray<unsigned_char,256ul> *local_38;
+  undefined4 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_60;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550f90 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550f90,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_48 = "textureColorMap";
+      uStack_40 = 0x10;
+                    /* try { // try from 00478530 to 0047854f has its CatchHandler @ 004785d0 */
+      local_38 = TypeInfo_CArray<unsigned_char,256ul>::TypeInfo_CArray<unsigned_char,256ul>
+                           ((TypeInfo_CArray<unsigned_char,256ul> *)(ulong)uVar3,extraout_x1,
+                            param_11,param_12,param_13,param_14,param_15,param_16);
+      local_30 = 0;
+      auVar7 = FUN_003b8d04(extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,param_8,
+                            &local_60,&local_48,(long)&local_28,param_12,param_13,param_14,param_15,
+                            param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e28;
+                    /* try { // try from 00478550 to 00478573 has its CatchHandler @ 004785b4 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00550ed0,"MrPassthroughColorMapMonoToMono",
+                 0x110,(undefined1 (*) [16])&local_60,PTR_InitTypeInfoDerived_00523e28);
+      if (local_60 != (void *)0x0) {
+        local_58 = local_60;
+        operator_delete(local_60);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00550ed0);
+      __cxa_guard_release((undefined4 *)&DAT_00550f90,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550ed0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a038  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13>,void(void*)>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrPassthroughColorMapMonoToMono";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x110;
+  local_70 = (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13>,void(void*)>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_12,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_12>,void*()>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a110:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a110;
+  }
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_13,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_13>,void(void*)>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__13>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a15c;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a15c:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004785e8  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo  size=248
+
+/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  undefined1 *puVar5;
+  undefined *puVar6;
+  long lVar7;
+  undefined8 unaff_x19;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined1 auVar11 [16];
+  void *in_stack_ffffffffffffffa0;
+  undefined8 in_stack_ffffffffffffffa8;
+  undefined8 in_stack_ffffffffffffffb0;
+  undefined8 in_stack_ffffffffffffffc8;
+  undefined4 in_stack_ffffffffffffffd0;
+  undefined4 in_stack_ffffffffffffffd4;
+  
+  uVar10 = param_3._8_8_;
+  uVar9 = param_3._0_8_;
+  puVar5 = &stack0xffffffffffffffa0;
+  lVar1 = tpidr_el0;
+  lVar7 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551060 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551060,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      auVar8._8_8_ = param_11;
+      auVar8._0_8_ = extraout_x1;
+      auVar11._8_8_ = param_14;
+      auVar11._0_8_ = param_13;
+                    /* try { // try from 0047865c to 0047867b has its CatchHandler @ 004786fc */
+      TypeInfo_CArray<XrColor4f,256ul>::TypeInfo_CArray<XrColor4f,256ul>
+                ((TypeInfo_CArray<XrColor4f,256ul> *)(ulong)uVar3,auVar8,param_12,auVar11,param_15,
+                 param_16,in_stack_ffffffffffffffa0,in_stack_ffffffffffffffa8,
+                 in_stack_ffffffffffffffb0,"textureColorMap",0x10,in_stack_ffffffffffffffc8,
+                 CONCAT44(in_stack_ffffffffffffffd4,in_stack_ffffffffffffffd0),lVar7,unaff_x29,
+                 unaff_x30,unaff_x19);
+      auVar8 = FUN_003b8d04(extraout_q0,param_2,uVar9,param_4,param_5,param_6,param_7,param_8,
+                            (undefined8 *)&stack0xffffffffffffffa0,&stack0xffffffffffffffb8,
+                            (long)&stack0xffffffffffffffd8,param_12,param_13,param_14,param_15,
+                            param_16);
+      auVar2._8_8_ = uVar10;
+      auVar2._0_8_ = uVar9;
+      puVar6 = PTR_InitTypeInfoDerived_00523e30;
+                    /* try { // try from 0047867c to 0047869f has its CatchHandler @ 004786e0 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00550fa0,"MrPassthroughColorMapMonoToRgba",
+                 0x1010,(undefined1 (*) [16])&stack0xffffffffffffffa0,
+                 PTR_InitTypeInfoDerived_00523e30);
+      if (in_stack_ffffffffffffffa0 != (void *)0x0) {
+        operator_delete(in_stack_ffffffffffffffa0);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00550fa0);
+      __cxa_guard_release((undefined4 *)&DAT_00551060,extraout_x1_00,ppuVar4,puVar5,puVar6,param_14,
+                          param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == lVar7) {
+    return &DAT_00550fa0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a184  reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14>,void*()>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrPassthroughColorMapMonoToRgba";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x1010;
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_14,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_14>,void*()>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a25c:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a25c;
+  }
+  local_70 = (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14>,void*()>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_15,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_15>,void(void*)>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__14>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a2a8;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a2a8:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004783b8  reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo  size=208
+
+/* reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_40;
+  void *local_38;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_40;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550ec0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550ec0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+                    /* try { // try from 0047841c to 00478423 has its CatchHandler @ 004784a4 */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_40,extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e20;
+                    /* try { // try from 00478424 to 00478447 has its CatchHandler @ 00478488 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00550e00,"MrPassthroughHandsIntensity",0x18,
+                 (undefined1 (*) [16])&local_40,PTR_InitTypeInfoDerived_00523e20);
+      if (local_40 != (void *)0x0) {
+        local_38 = local_40;
+        operator_delete(local_40);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00550e00);
+      __cxa_guard_release((undefined4 *)&DAT_00550ec0,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550e00;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00479eec  reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11>,void(void*)>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrPassthroughHandsIntensity";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x18;
+  local_70 = (__func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11>,void(void*)>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_10,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_10>,void*()>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_00479fc4:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_00479fc4;
+  }
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_11,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_11>,void(void*)>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__11>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a010;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a010:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004782b4  reflect::TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo  size=208
+
+/* reflect::TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar3;
+  void **ppvVar4;
+  undefined *puVar5;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar6 [16];
+  void *local_40;
+  void *local_38;
+  long local_28;
+  
+  ppvVar4 = &local_40;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550df0 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire((char *)&DAT_00550df0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar2 != 0) {
+                    /* try { // try from 00478318 to 0047831f has its CatchHandler @ 004783a0 */
+      auVar6 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_40,extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar2,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+      puVar5 = PTR_InitTypeInfoDerived_00523e18;
+                    /* try { // try from 00478320 to 00478343 has its CatchHandler @ 00478384 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar6,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00550d30,"MrPassthroughStyle",0x28,
+                 (undefined1 (*) [16])&local_40,PTR_InitTypeInfoDerived_00523e18);
+      if (local_40 != (void *)0x0) {
+        local_38 = local_40;
+        operator_delete(local_40);
+      }
+      ppuVar3 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00550d30);
+      __cxa_guard_release((undefined4 *)&DAT_00550df0,extraout_x1_00,ppuVar3,ppvVar4,puVar5,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550d30;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00479d10  reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8>,void*()>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrPassthroughStyle";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x28;
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_8,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_8>,void*()>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_00479de8:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_00479de8;
+  }
+  local_70 = (__func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8>,void*()>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_9,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_9>,void(void*)>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8,std::__ndk1::allocator<reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__8>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_00479e34;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_00479e34:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00479930  reflect::TypeInfoMgr<MrPlayspaceScanGridSettings>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<MrPlayspaceScanGridSettings>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrPlayspaceScanGridSettings>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550cb8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550cb8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0xc;
+      local_34[0] = 1;
+                    /* try { // try from 004799a4 to 004799ab has its CatchHandler @ 00479a0c */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 004799ac to 004799cb has its CatchHandler @ 004799f0 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4adc(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550c58,"MrPlayspaceScanGridSettings",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550cb8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550c58;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00478cf0  reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7>,void(void*)>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrSessionConfiguration";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x18;
+  local_70 = (__func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7>,void(void*)>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_6,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_6>,void*()>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_00478dc8:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_00478dc8;
+  }
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_7,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_7>,void(void*)>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7,std::__ndk1::allocator<reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__7>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_00478e14;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_00478e14:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047ac48  reflect::TypeInfoMgr<MrShaderUniformValue>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<MrShaderUniformValue>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrShaderUniformValue>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 extraout_q0_00 [16];
+  undefined8 uVar8;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar8 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005514d8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005514d8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x44;
+      local_34[0] = 1;
+                    /* try { // try from 0047acbc to 0047acc3 has its CatchHandler @ 0047ad24 */
+      ::ripc_impl_reflect_getMembersList_<void>
+                (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,param_8,
+                 (ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0047acc4 to 0047ace3 has its CatchHandler @ 0047ad08 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar8;
+      auVar2._0_8_ = uVar4;
+      FUN_003b474c(extraout_q0_00,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00551478,"MrShaderUniformValue",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005514d8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551478;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00478b78  reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo  size=208
+
+/* reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_40;
+  void *local_38;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_40;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005516e0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005516e0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+                    /* try { // try from 00478bdc to 00478be3 has its CatchHandler @ 00478c64 */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_40,extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e58;
+                    /* try { // try from 00478be4 to 00478c07 has its CatchHandler @ 00478c48 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00551620,"MrTriangleMeshCreateInfo",0x20,
+                 (undefined1 (*) [16])&local_40,PTR_InitTypeInfoDerived_00523e58);
+      if (local_40 != (void *)0x0) {
+        local_38 = local_40;
+        operator_delete(local_40);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00551620);
+      __cxa_guard_release((undefined4 *)&DAT_005516e0,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551620;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047b450  reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24>,void*()>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "MrTriangleMeshCreateInfo";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x20;
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_24,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_24>,void*()>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047b528:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047b528;
+  }
+  local_70 = (__func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24>,void*()>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_25,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_25>,void(void*)>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24,std::__ndk1::allocator<reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__24>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047b574;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047b574:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004778c8  reflect::TypeInfoMgr<XrColor4f>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<XrColor4f>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrColor4f>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005507f0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005507f0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x10;
+      local_34[0] = 1;
+                    /* try { // try from 0047793c to 00477943 has its CatchHandler @ 004779a4 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 00477944 to 00477963 has its CatchHandler @ 00477988 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
+      NoDestructorNonLiteralBase<char_const(&)[10],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
+                (auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *)&DAT_00550790,"MrColor4f",
+                 puVar5,pbVar6,(undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005507f0,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550790;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00477748  reflect::TypeInfoMgr<XrExtent2Di>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<XrExtent2Di>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrExtent2Di>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550788 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550788,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 8;
+      local_34[0] = 1;
+                    /* try { // try from 004777bc to 004777c3 has its CatchHandler @ 00477824 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 004777c4 to 004777e3 has its CatchHandler @ 00477808 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4dd4(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550728,"MrExtent2Di",puVar5,pbVar6,(undefined1 (*) [16])&local_50)
+      ;
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550788,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550728;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047896c  reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo  size=208
+
+/* reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_40;
+  void *local_38;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_40;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005512d0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005512d0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+                    /* try { // try from 004789d0 to 004789d7 has its CatchHandler @ 00478a58 */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_40,extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e48;
+                    /* try { // try from 004789d8 to 004789fb has its CatchHandler @ 00478a3c */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00551210,
+                 "XrPassthroughBrightnessContrastSaturationFB",0x20,(undefined1 (*) [16])&local_40,
+                 PTR_InitTypeInfoDerived_00523e48);
+      if (local_40 != (void *)0x0) {
+        local_38 = local_40;
+        operator_delete(local_40);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00551210);
+      __cxa_guard_release((undefined4 *)&DAT_005512d0,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551210;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a614  reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21>,void(void*)>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "XrPassthroughBrightnessContrastSaturationFB";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x20;
+  local_70 = (__func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21>,void(void*)>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_20,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_20>,void*()>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a6ec:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a6ec;
+  }
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_21,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_21>,void(void*)>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__21>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a738;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a738:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00478714  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo  size=248
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_60;
+  void *local_58;
+  char *local_48;
+  undefined8 uStack_40;
+  TypeInfo_CArray<unsigned_char,256ul> *local_38;
+  undefined4 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_60;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551130 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551130,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_48 = "textureColorMap";
+      uStack_40 = 0x10;
+                    /* try { // try from 00478788 to 004787a7 has its CatchHandler @ 00478828 */
+      local_38 = TypeInfo_CArray<unsigned_char,256ul>::TypeInfo_CArray<unsigned_char,256ul>
+                           ((TypeInfo_CArray<unsigned_char,256ul> *)(ulong)uVar3,extraout_x1,
+                            param_11,param_12,param_13,param_14,param_15,param_16);
+      local_30 = 0;
+      auVar7 = FUN_003b8d04(extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,param_8,
+                            &local_60,&local_48,(long)&local_28,param_12,param_13,param_14,param_15,
+                            param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e38;
+                    /* try { // try from 004787a8 to 004787cb has its CatchHandler @ 0047880c */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00551070,"XrPassthroughColorMapMonoToMonoFB",
+                 0x110,(undefined1 (*) [16])&local_60,PTR_InitTypeInfoDerived_00523e38);
+      if (local_60 != (void *)0x0) {
+        local_58 = local_60;
+        operator_delete(local_60);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00551070);
+      __cxa_guard_release((undefined4 *)&DAT_00551130,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00551070;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a2d0  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16>,void*()>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "XrPassthroughColorMapMonoToMonoFB";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x110;
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_16,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_16>,void*()>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a3a8:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a3a8;
+  }
+  local_70 = (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16>,void*()>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_17,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_17>,void(void*)>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__16>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a3f4;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a3f4:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00478840  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo  size=248
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  undefined1 *puVar5;
+  undefined *puVar6;
+  long lVar7;
+  undefined8 unaff_x19;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined1 auVar11 [16];
+  void *in_stack_ffffffffffffffa0;
+  undefined8 in_stack_ffffffffffffffa8;
+  undefined8 in_stack_ffffffffffffffb0;
+  undefined8 in_stack_ffffffffffffffc8;
+  undefined4 in_stack_ffffffffffffffd0;
+  undefined4 in_stack_ffffffffffffffd4;
+  
+  uVar10 = param_3._8_8_;
+  uVar9 = param_3._0_8_;
+  puVar5 = &stack0xffffffffffffffa0;
+  lVar1 = tpidr_el0;
+  lVar7 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00551200 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00551200,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      auVar8._8_8_ = param_11;
+      auVar8._0_8_ = extraout_x1;
+      auVar11._8_8_ = param_14;
+      auVar11._0_8_ = param_13;
+                    /* try { // try from 004788b4 to 004788d3 has its CatchHandler @ 00478954 */
+      TypeInfo_CArray<XrColor4f,256ul>::TypeInfo_CArray<XrColor4f,256ul>
+                ((TypeInfo_CArray<XrColor4f,256ul> *)(ulong)uVar3,auVar8,param_12,auVar11,param_15,
+                 param_16,in_stack_ffffffffffffffa0,in_stack_ffffffffffffffa8,
+                 in_stack_ffffffffffffffb0,"textureColorMap",0x10,in_stack_ffffffffffffffc8,
+                 CONCAT44(in_stack_ffffffffffffffd4,in_stack_ffffffffffffffd0),lVar7,unaff_x29,
+                 unaff_x30,unaff_x19);
+      auVar8 = FUN_003b8d04(extraout_q0,param_2,uVar9,param_4,param_5,param_6,param_7,param_8,
+                            (undefined8 *)&stack0xffffffffffffffa0,&stack0xffffffffffffffb8,
+                            (long)&stack0xffffffffffffffd8,param_12,param_13,param_14,param_15,
+                            param_16);
+      auVar2._8_8_ = uVar10;
+      auVar2._0_8_ = uVar9;
+      puVar6 = PTR_InitTypeInfoDerived_00523e40;
+                    /* try { // try from 004788d4 to 004788f7 has its CatchHandler @ 00478938 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_00551140,"XrPassthroughColorMapMonoToRgbaFB",
+                 0x1010,(undefined1 (*) [16])&stack0xffffffffffffffa0,
+                 PTR_InitTypeInfoDerived_00523e40);
+      if (in_stack_ffffffffffffffa0 != (void *)0x0) {
+        operator_delete(in_stack_ffffffffffffffa0);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_00551140);
+      __cxa_guard_release((undefined4 *)&DAT_00551200,extraout_x1_00,ppuVar4,puVar5,puVar6,param_14,
+                          param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == lVar7) {
+    return &DAT_00551140;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a41c  reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived  size=332
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19>,void(void*)>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "XrPassthroughColorMapMonoToRgbaFB";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x1010;
+  local_70 = (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19>,void(void*)>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_18,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_18>,void*()>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a4f4:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a4f4;
+  }
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_19,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_19>,void(void*)>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__19>,void(void*)>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a540;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a540:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00478a70  reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo  size=212
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined **ppuVar4;
+  void **ppvVar5;
+  undefined *puVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  undefined8 uVar8;
+  undefined8 uVar9;
+  void *local_40;
+  void *local_38;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar8 = param_3._0_8_;
+  ppvVar5 = &local_40;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005513a0 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005513a0,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+                    /* try { // try from 00478ad4 to 00478adb has its CatchHandler @ 00478b60 */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_40,extraout_q0,param_2,uVar8,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar8;
+      puVar6 = PTR_InitTypeInfoDerived_00523e50;
+                    /* try { // try from 00478adc to 00478b03 has its CatchHandler @ 00478b44 */
+      TypeInfo_ChainedStructDerived::TypeInfo_ChainedStructDerived
+                (auVar7,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (TypeInfo_ChainedStructDerived *)&DAT_005512e0,"XrPassthroughColorMapRgbToRgbaFB",
+                 0x100018,(undefined1 (*) [16])&local_40,PTR_InitTypeInfoDerived_00523e50);
+      if (local_40 != (void *)0x0) {
+        local_38 = local_40;
+        operator_delete(local_40);
+      }
+      ppuVar4 = &PTR_LOOP_005089e0;
+      __cxa_atexit(PTR__TypeInfo_ChainedStructDerived_00523e10,&DAT_005512e0);
+      __cxa_guard_release((undefined4 *)&DAT_005513a0,extraout_x1_00,ppuVar4,ppvVar5,puVar6,param_14
+                          ,param_15,param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005512e0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047a7f0  reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived  size=336
+
+/* reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
+    */
+
+void __thiscall
+reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(void *this)
+
+{
+  char *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  code *pcVar4;
+  int iVar5;
+  __func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22>,void*()>_vftable
+  *local_70;
+  ulong local_68;
+  char *pcStack_60;
+  long *local_50;
+  long local_38;
+  
+  lVar3 = tpidr_el0;
+  local_38 = *(long *)(lVar3 + 0x28);
+                    /* WARNING: Load size is inaccurate */
+  *(char **)((long)this + 8) = "XrPassthroughColorMapRgbToRgbaFB";
+  (**(code **)(*this + 0x10))(&local_70);
+  pcVar1 = (char *)((ulong)&local_70 | 1);
+  uVar2 = (ulong)((byte)local_70 >> 1);
+  if (((byte)local_70 & 1) != 0) {
+    pcVar1 = pcStack_60;
+    uVar2 = local_68;
+  }
+  iVar5 = 0x1505;
+  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
+    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
+    pcVar1 = pcVar1 + 1;
+  }
+  *(int *)((long)this + 0x18) = iVar5;
+  if (((byte)local_70 & 1) != 0) {
+    operator_delete(pcStack_60);
+  }
+  *(undefined1 *)((long)this + 0x1c) = 0;
+  *(undefined8 *)((long)this + 0x10) = 0x100018;
+  local_70 = &std::__ndk1::__function::
+              __func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_22,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_22>,void*()>
+              ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047db6c((long *)&local_70,(long *)((long)this + 0x60));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+LAB_0047a8cc:
+    (*pcVar4)();
+  }
+  else if (local_50 != (long *)0x0) {
+    pcVar4 = *(code **)(*local_50 + 0x28);
+    goto LAB_0047a8cc;
+  }
+  local_70 = (__func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22>,void*()>_vftable
+              *)&std::__ndk1::__function::
+                 __func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_23,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::$_23>,void(void*)>
+                 ::vftable;
+  local_50 = (long *)&local_70;
+  FUN_0047dd74((long *)&local_70,(long *)((long)this + 0x90));
+  if (&local_70 ==
+      (__func<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22,std::__ndk1::allocator<reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)::__22>,void*()>_vftable
+       **)local_50) {
+    pcVar4 = *(code **)(*local_50 + 0x20);
+  }
+  else {
+    if (local_50 == (long *)0x0) goto LAB_0047a918;
+    pcVar4 = *(code **)(*local_50 + 0x28);
+  }
+  (*pcVar4)();
+LAB_0047a918:
+  if (*(long *)(lVar3 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004775c8  reflect::TypeInfoMgr<XrPosef>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<XrPosef>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrPosef>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  uint uVar2;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar3;
+  undefined8 *puVar4;
+  byte *pbVar5;
+  void **ppvVar6;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar7 [16];
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  ppvVar6 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550720 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire((char *)&DAT_00550720,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar2 != 0) {
+      local_30 = 0x1c;
+      local_34[0] = 1;
+                    /* try { // try from 0047763c to 00477643 has its CatchHandler @ 004776a4 */
+      auVar7 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,param_3,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar2,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 00477644 to 00477663 has its CatchHandler @ 00477688 */
+      puVar4 = &local_30;
+      pbVar5 = local_34;
+      utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
+      NoDestructorNonLiteralBase<char_const(&)[8],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
+                (auVar7,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                 (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *)&DAT_005506c0,"MrPosef",
+                 puVar4,pbVar5,(undefined1 (*) [16])&local_50);
+      uVar3 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar3 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550720,uVar3,puVar4,pbVar5,ppvVar6,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005506c0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00477410  reflect::TypeInfoMgr<XrQuaternionf>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<XrQuaternionf>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrQuaternionf>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_005506b8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_005506b8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x10;
+      local_34[0] = 1;
+                    /* try { // try from 00477484 to 0047748b has its CatchHandler @ 004774ec */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 0047748c to 004774ab has its CatchHandler @ 004774d0 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4d3c(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550658,"MrQuaternionf",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_005506b8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550658;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00477274  reflect::TypeInfoMgr<XrVector3f>::GetTypeInfo  size=192
+
+/* reflect::TypeInfoMgr<XrVector3f>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<XrVector3f>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550650 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550650,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0xc;
+      local_34[0] = 1;
+                    /* try { // try from 004772e8 to 004772ef has its CatchHandler @ 00477350 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 004772f0 to 0047730f has its CatchHandler @ 00477334 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
+      NoDestructorNonLiteralBase<char_const(&)[11],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
+                (auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                 (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *)&DAT_005505f0,"MrVector3f",
+                 puVar5,pbVar6,(undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550650,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_005505f0;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 004795f4  reflect::TypeInfoMgr<mr::MrPlayspaceScanOutput_IPC>::GetTypeInfo  size=196
+
+/* reflect::TypeInfoMgr<mr::MrPlayspaceScanOutput_IPC>::GetTypeInfo() */
+
+undefined *
+reflect::TypeInfoMgr<mr::MrPlayspaceScanOutput_IPC>::GetTypeInfo
+          (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar4;
+  undefined8 *puVar5;
+  byte *pbVar6;
+  void **ppvVar7;
+  undefined1 extraout_q0 [16];
+  undefined1 auVar8 [16];
+  undefined8 uVar9;
+  void *local_50;
+  void *local_48;
+  byte local_34 [4];
+  undefined8 local_30;
+  long local_28;
+  
+  uVar9 = param_3._8_8_;
+  uVar4 = param_3._0_8_;
+  ppvVar7 = &local_50;
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  if ((DAT_00550be8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire((char *)&DAT_00550be8,param_10,param_11,param_12,param_13,param_14,
+                                param_15,param_16);
+    if (uVar3 != 0) {
+      local_30 = 0x27108;
+      local_34[0] = 1;
+                    /* try { // try from 0047966c to 00479673 has its CatchHandler @ 004796d4 */
+      auVar8 = ::ripc_impl_reflect_getMembersList_<void>
+                         (&local_50,extraout_q0,param_2,uVar4,param_4,param_5,param_6,param_7,
+                          param_8,(ulong)uVar3,extraout_x1,param_11,param_12,param_13,param_14,
+                          param_15,param_16);
+                    /* try { // try from 00479674 to 00479693 has its CatchHandler @ 004796b8 */
+      puVar5 = &local_30;
+      pbVar6 = local_34;
+      auVar2._8_8_ = uVar9;
+      auVar2._0_8_ = uVar4;
+      FUN_003b4b74(auVar8,param_2,auVar2,param_4,param_5,param_6,param_7,param_8,
+                   (long *)&DAT_00550b88,"mr::MrPlayspaceScanOutput_IPC",puVar5,pbVar6,
+                   (undefined1 (*) [16])&local_50);
+      uVar4 = extraout_x1_00;
+      if (local_50 != (void *)0x0) {
+        local_48 = local_50;
+        operator_delete(local_50);
+        uVar4 = extraout_x1_01;
+      }
+      __cxa_guard_release((undefined4 *)&DAT_00550be8,uVar4,puVar5,pbVar6,ppvVar7,param_14,param_15,
+                          param_16);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return &DAT_00550b88;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0047e558  reflect::TypeInfoMgr<mr::SimpleSpan<XrVector3f_const>>::GetTypeInfo  size=160
+
+/* reflect::TypeInfoMgr<mr::SimpleSpan<XrVector3f const> >::GetTypeInfo() */
+
+undefined8 * __thiscall
+reflect::TypeInfoMgr<mr::SimpleSpan<XrVector3f_const>>::GetTypeInfo
+          (void *this,undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+          undefined8 param_8,undefined8 param_9,undefined8 param_10,undefined8 param_11,
+          undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
+
+{
+  undefined *puVar1;
+  uint uVar2;
+  undefined *puVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  if ((*PTR_info_00523ed8 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire(PTR_info_00523ed8,param_1._0_8_,param_1._8_8_,param_2,param_3._0_8_,
+                                param_3._8_8_,param_4,param_5);
+    puVar1 = PTR_info_00523ee0;
+    puVar3 = PTR_vtable_00523ed0;
+    if (uVar2 != 0) {
+      *(char **)(PTR_info_00523ee0 + 8) = "std::vector<>";
+      *(undefined8 *)(puVar1 + 0x10) = 0x18;
+      *(undefined4 *)(puVar1 + 0x18) = 0xde32e6b1;
+      puVar1[0x1c] = 0;
+      *(undefined **)puVar1 = puVar3 + 0x10;
+                    /* try { // try from 0047e5d0 to 0047e5d3 has its CatchHandler @ 0047e5f8 */
+      puVar3 = TypeInfoMgr<XrVector3f>::GetTypeInfo
+                         (extraout_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong)uVar2,
+                          extraout_x1,param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,
+                          param_5);
+      *(undefined **)(puVar1 + 0x20) = puVar3;
+      *(undefined **)puVar1 = PTR_vtable_00523ee8 + 0x10;
+      __cxa_guard_release((undefined4 *)PTR_info_00523ed8,extraout_x1_00,param_1._8_8_,param_2,
+                          param_3._0_8_,param_3._8_8_,param_4,param_5);
+    }
+  }
+  return (undefined8 *)PTR_info_00523ee0;
+}
+
+
+// ==== 00481028  reflect::TypeInfoMgr<mr::SimpleSpan<float_const>>::GetTypeInfo  size=160
+
+/* reflect::TypeInfoMgr<mr::SimpleSpan<float const> >::GetTypeInfo() */
+
+undefined8 *
+reflect::TypeInfoMgr<mr::SimpleSpan<float_const>>::GetTypeInfo
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  uint uVar3;
+  undefined8 *puVar4;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  
+  if ((*PTR_info_00523fe8 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire(PTR_info_00523fe8,param_2,param_3,param_4,param_5,param_6,param_7,
+                                param_8);
+    puVar2 = PTR_vtable_00523ff8;
+    puVar1 = PTR_info_00523ff0;
+    if (uVar3 != 0) {
+      *(char **)(PTR_info_00523ff0 + 8) = "std::vector<>";
+      *(undefined8 *)(puVar1 + 0x10) = 0x18;
+      *(undefined4 *)(puVar1 + 0x18) = 0xde32e6b1;
+      puVar1[0x1c] = 0;
+      *(undefined **)puVar1 = puVar2 + 0x10;
+                    /* try { // try from 004810a0 to 004810a3 has its CatchHandler @ 004810c8 */
+      puVar4 = reflect::TypeInfo_TriviallyCopyable::~TypeInfo_TriviallyCopyable
+                         ((TypeInfo_TriviallyCopyable *)(ulong)uVar3,extraout_x1,param_3,param_4,
+                          param_5,param_6,param_7,param_8);
+      *(undefined8 **)(puVar1 + 0x20) = puVar4;
+      *(undefined **)puVar1 = PTR_vtable_00524000 + 0x10;
+      __cxa_guard_release((undefined4 *)PTR_info_00523fe8,extraout_x1_00,param_3,param_4,param_5,
+                          param_6,param_7,param_8);
+    }
+  }
+  return (undefined8 *)PTR_info_00523ff0;
+}
+
+
+// ==== 004810e0  reflect::TypeInfoMgr<mr::SimpleSpan<unsigned_char_const>>::GetTypeInfo  size=160
+
+/* reflect::TypeInfoMgr<mr::SimpleSpan<unsigned char const> >::GetTypeInfo() */
+
+undefined8 * __thiscall
+reflect::TypeInfoMgr<mr::SimpleSpan<unsigned_char_const>>::GetTypeInfo
+          (void *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  uint uVar3;
+  TypeInfo_TriviallyCopyable *pTVar4;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  
+  if ((*PTR_info_00524008 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire(PTR_info_00524008,param_1,param_2,param_3,param_4,param_5,param_6,
+                                param_7);
+    puVar2 = PTR_vtable_00524018;
+    puVar1 = PTR_info_00524010;
+    if (uVar3 != 0) {
+      *(char **)(PTR_info_00524010 + 8) = "std::vector<>";
+      *(undefined8 *)(puVar1 + 0x10) = 0x18;
+      *(undefined4 *)(puVar1 + 0x18) = 0xde32e6b1;
+      puVar1[0x1c] = 0;
+      *(undefined **)puVar1 = puVar2 + 0x10;
+                    /* try { // try from 00481158 to 0048115b has its CatchHandler @ 00481180 */
+      pTVar4 = reflect::TypeInfo_TriviallyCopyable::TypeInfo_TriviallyCopyable
+                         ((TypeInfo_TriviallyCopyable *)(ulong)uVar3,extraout_x1,param_2,param_3,
+                          param_4,param_5,param_6,param_7);
+      *(TypeInfo_TriviallyCopyable **)(puVar1 + 0x20) = pTVar4;
+      *(undefined **)puVar1 = PTR_vtable_00524020 + 0x10;
+      __cxa_guard_release((undefined4 *)PTR_info_00524008,extraout_x1_00,param_2,param_3,param_4,
+                          param_5,param_6,param_7);
+    }
+  }
+  return (undefined8 *)PTR_info_00524010;
+}
+
+
+// ==== 00480760  reflect::TypeInfoMgr<std::__ndk1::vector<MrShaderUniformMetadata,std::__ndk1::allocator<MrShaderUniformMetadata>>>::GetTypeInfo  size=92
+
+/* reflect::TypeInfoMgr<std::__ndk1::vector<MrShaderUniformMetadata,
+   std::__ndk1::allocator<MrShaderUniformMetadata> > >::GetTypeInfo() */
+
+undefined1 *
+reflect::
+TypeInfoMgr<std::__ndk1::vector<MrShaderUniformMetadata,std::__ndk1::allocator<MrShaderUniformMetadata>>>
+::GetTypeInfo(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
+
+{
+  int iVar1;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  
+  if (((*PTR_TypeInfo_00523fb0 & 1) == 0) &&
+     (iVar1 = __cxa_guard_acquire(PTR_TypeInfo_00523fb0,param_2,param_3,param_4,param_5,param_6,
+                                  param_7,param_8), iVar1 != 0)) {
+                    /* try { // try from 004807a0 to 004807ab has its CatchHandler @ 004807bc */
+    TypeInfo_StdVector<MrShaderUniformMetadata>::TypeInfo_StdVector<MrShaderUniformMetadata>
+              ((TypeInfo_StdVector<MrShaderUniformMetadata> *)PTR_TypeInfo_00523fb8,extraout_x1,
+               param_3,param_4,param_5,param_6,param_7,param_8);
+    __cxa_guard_release((undefined4 *)PTR_TypeInfo_00523fb0,extraout_x1_00,param_3,param_4,param_5,
+                        param_6,param_7,param_8);
+  }
+  return PTR_TypeInfo_00523fb8;
+}
+
+
+// ==== 0047f794  reflect::TypeInfo_CArray<XrColor4f,256ul>::GetFullName  size=268
+
+/* reflect::TypeInfo_CArray<XrColor4f, 256ul>::GetFullName() const */
+
+void __thiscall
+reflect::TypeInfo_CArray<XrColor4f,256ul>::GetFullName
+          (TypeInfo_CArray<XrColor4f,256ul> *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,undefined8 param_11
+          ,undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
+
+{
+  ulong uVar1;
   long lVar2;
-  ulong uVar3;
-  ulong uVar4;
-  long lVar5;
-  long lVar6;
-  double *pdVar7;
-  long *plVar8;
-  long lVar9;
-  ulong uVar10;
-  ulong uVar11;
-  double dVar12;
-  undefined1 auVar13 [16];
-  scalar_sum_op asStack_80 [8];
-  long local_78 [2];
-  long local_68;
+  undefined1 auVar3 [16];
+  void *pvVar4;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar5;
+  undefined8 *puVar6;
+  undefined8 *in_x8;
+  undefined8 in_d0;
+  undefined8 uVar7;
+  undefined8 in_register_00005008;
+  undefined8 uVar8;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  byte local_80 [8];
+  ulong local_78;
+  void *local_70;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_68 [16];
+  void *local_58;
+  ulong local_50;
+  undefined8 uStack_48;
+  void *local_40;
+  long local_38;
   
   lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 004088c0 to 005088c3 has its CatchHandler @ 00408bf8 */
-  uVar4 = *(ulong *)(param_1 + 0x18) >> 3 & 1;
-  if ((*(ulong *)(param_1 + 0x18) & 7) != 0) {
-    uVar4 = 3;
+  local_38 = *(long *)(lVar2 + 0x28);
+  auVar3._8_8_ = in_register_00005008;
+  auVar3._0_8_ = in_d0;
+  FUN_002ca5f0(auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_68,"CArray<",
+               param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+                    /* try { // try from 0047f7d8 to 0047f7e3 has its CatchHandler @ 0047f8d0 */
+  auVar3 = (**(code **)((this[1].vftablePtr)->~QuickbootVRSuspendedState + 0x10))(local_80);
+  uVar1 = (ulong)(local_80[0] >> 1);
+  pvVar4 = (void *)((ulong)local_80 | 1);
+  if ((local_80[0] & 1) != 0) {
+    uVar1 = local_78;
+    pvVar4 = local_70;
   }
-  uVar10 = (ulong)~(uint)uVar4 & 2;
-  if (uVar4 != 0) {
-    uVar3 = 0;
-    lVar5 = 3;
-    do {
-      plVar8 = (long *)**(long **)(param_1 + 8);
-      lVar6 = plVar8[1];
-      if (lVar6 == 0) {
-        dVar12 = 0.0;
-      }
-      else {
-        lVar9 = *plVar8;
-        dVar12 = *(double *)(lVar9 + uVar3 * 8);
-        if (1 < lVar6) {
-          lVar6 = lVar6 + -1;
-          pdVar7 = (double *)(lVar9 + lVar5 * 8);
-          do {
-            lVar6 = lVar6 + -1;
-            dVar12 = dVar12 + *pdVar7;
-            pdVar7 = pdVar7 + 3;
-          } while (lVar6 != 0);
-        }
-      }
-      lVar5 = lVar5 + 1;
-      *(double *)(**(long **)param_1 + uVar3 * 8) = dVar12 * (double)(*(long **)(param_1 + 8))[2];
-      uVar3 = uVar3 + 1;
-    } while (uVar3 != uVar4);
+                    /* try { // try from 0047f800 to 0047f807 has its CatchHandler @ 0047f8b8 */
+  pbVar5 = std::__ndk1::
+           basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                     (auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,local_68,pvVar4,uVar1);
+  local_40 = *(void **)(pbVar5 + 0x10);
+  uStack_48 = *(undefined8 *)(pbVar5 + 8);
+  local_50 = *(ulong *)pbVar5;
+  auVar3 = *(undefined1 (*) [16])pbVar5;
+  *(undefined8 *)(pbVar5 + 8) = 0;
+  *(undefined8 *)(pbVar5 + 0x10) = 0;
+  *(undefined8 *)pbVar5 = 0;
+                    /* try { // try from 0047f820 to 0047f82f has its CatchHandler @ 0047f8a0 */
+  puVar6 = (undefined8 *)
+           std::__ndk1::
+           basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                     (auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                      (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                       *)&local_50,">");
+  uVar8 = puVar6[1];
+  uVar7 = *puVar6;
+  in_x8[2] = puVar6[2];
+  in_x8[1] = uVar8;
+  *in_x8 = uVar7;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  *puVar6 = 0;
+  if ((local_50 & 1) != 0) {
+    operator_delete(local_40);
   }
-  uVar3 = uVar10 + uVar4;
-  if ((~(uint)uVar4 & 2) != 0) {
-    lVar5 = uVar4 << 3;
-    uVar11 = uVar4;
-    do {
-      puVar1 = *(undefined8 **)(param_1 + 8);
-      plVar8 = (long *)*puVar1;
-      lVar6 = **(long **)param_1;
-      local_78[0] = *plVar8 + lVar5;
-      auVar13 = packetwise_redux_impl<Eigen::internal::scalar_sum_op<double,double>,Eigen::internal::redux_evaluator<Eigen::Block<Eigen::Matrix<double,3,-1,0,3,-1>const,2,-1,true>>,0>
-                ::run<__Float64x2_t>((redux_evaluator *)local_78,asStack_80,plVar8[1]);
-      dVar12 = (double)puVar1[2];
-      uVar11 = uVar11 + 2;
-      ((double *)(lVar6 + lVar5))[1] = auVar13._8_8_ * dVar12;
-      *(double *)(lVar6 + lVar5) = auVar13._0_8_ * dVar12;
-      lVar5 = lVar5 + 0x10;
-    } while (uVar11 < uVar3);
+  if ((local_80[0] & 1) != 0) {
+    operator_delete(local_70);
   }
-  if (uVar3 < 3) {
-    lVar5 = uVar4 + uVar10 + 3;
-    do {
-      plVar8 = (long *)**(long **)(param_1 + 8);
-      lVar6 = plVar8[1];
-      if (lVar6 == 0) {
-        dVar12 = 0.0;
-      }
-      else {
-        lVar9 = *plVar8;
-                    /* try { // try from 004089c8 to 005089cf has its CatchHandler @ 00408bf0 */
-        dVar12 = *(double *)(lVar9 + uVar3 * 8);
-        if (1 < lVar6) {
-          lVar6 = lVar6 + -1;
-          pdVar7 = (double *)(lVar9 + lVar5 * 8);
-          do {
-            lVar6 = lVar6 + -1;
-            dVar12 = dVar12 + *pdVar7;
-            pdVar7 = pdVar7 + 3;
-          } while (lVar6 != 0);
-        }
-      }
-      lVar5 = lVar5 + 1;
-      *(double *)(**(long **)param_1 + uVar3 * 8) = dVar12 * (double)(*(long **)(param_1 + 8))[2];
-      uVar3 = uVar3 + 1;
-    } while (uVar3 != 3);
+  if (((byte)local_68[0] & 1) != 0) {
+    operator_delete(local_58);
   }
-  if (*(long *)(lVar2 + 0x28) != local_68) {
+  if (*(long *)(lVar2 + 0x28) != local_38) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -2695,2991 +5164,381 @@ void Eigen::internal::
 }
 
 
-// ==== 004094f8  run  size=1152
+// ==== 0047f8ec  reflect::TypeInfo_CArray<XrColor4f,256ul>::GetMinStorageSize  size=44
 
-/* Eigen::internal::general_matrix_matrix_product<long, double, 1, false, double, 0, false,
-   0>::run(long, long, long, double const*, long, double const*, long, double*, long, double,
-   Eigen::internal::level3_blocking<double, double>&, Eigen::internal::GemmParallelInfo<long>*) */
+/* reflect::TypeInfo_CArray<XrColor4f, 256ul>::GetMinStorageSize() const */
 
-void Eigen::internal::general_matrix_matrix_product<long,double,1,false,double,0,false,0>::run
-               (long param_1,long param_2,long param_3,double *param_4,long param_5,double *param_6,
-               long param_7,double *param_8,long param_9,double param_10,level3_blocking *param_11,
-               GemmParallelInfo *param_12)
+ulong __thiscall
+reflect::TypeInfo_CArray<XrColor4f,256ul>::GetMinStorageSize(TypeInfo_CArray<XrColor4f,256ul> *this)
 
 {
   long lVar1;
-  const_blas_data_mapper *pcVar2;
-  long lVar3;
-  long lVar4;
-  void *pvVar5;
-  bad_alloc *pbVar6;
-  const_blas_data_mapper *pcVar7;
-  const_blas_data_mapper *pcVar8;
-  const_blas_data_mapper *pcVar9;
-  double *pdVar10;
-  ulong uVar11;
-  long lVar12;
-  long lVar13;
-  long lVar14;
-  long lVar15;
-  double *pdVar16;
-  long local_180;
-  const_blas_data_mapper *local_178;
-  const_blas_data_mapper *local_170;
-  ulong local_168;
-  ulong local_160;
-  uint local_154;
-  double *local_150;
-  long local_148;
-  long lStack_140;
-  long local_138;
-  long local_130;
-  double *local_128;
-  long local_120;
-  long lStack_118;
-  double *local_110;
-  long local_108;
-  long local_100;
-  long local_f8;
-  long local_f0;
-  double *local_e8;
-  long local_e0;
-  long local_d8;
-  long local_d0;
-  long local_c8;
-  uint local_bc;
-  const_blas_data_mapper *local_b8;
-  long local_b0;
-  double *local_a8;
-  long lStack_a0;
-  gebp_kernel<double,double,long,Eigen::internal::blas_data_mapper<double,long,0,0>,6,4,false,false>
-  agStack_98 [8];
-  double dStack_90;
-  double dStack_88;
-  long local_80;
   
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004094c8 with catch @ 00409510
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00409494 with catch @ 00409514
-                       catch(type#1 @ 00000000) { ... } // from try @ 004094b8 with catch @ 00409514
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00409470 with catch @ 00409518
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 0040943c with catch @ 0040951c
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004093c8 with catch @ 00409520
-                        */
-                    /* try { // try from 00409528 to 0050952b has its CatchHandler @ 00409534 */
-                    /* try { // try from 0040952c to 00509537 has its CatchHandler @ 00409278 */
-  lVar12 = tpidr_el0;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00409528 with catch @ 00409534
-                        */
-  local_80 = *(long *)(lVar12 + 0x28);
-                    /* try { // try from 00409538 to 00509687 has its CatchHandler @ 00409538
-                       catch() { ... } // from try @ 00409538 with catch @ 00409538
-                       catch() { ... } // from try @ 00409694 with catch @ 00409538
-                       catch() { ... } // from try @ 004096d0 with catch @ 00409538 */
-  lVar14 = *(long *)(param_11 + 0x10);
-  lVar15 = *(long *)(param_11 + 0x18);
-  local_108 = *(long *)(param_11 + 0x20);
-  local_138 = lVar14;
-  if (param_1 <= lVar14) {
-    local_138 = param_1;
-  }
-  uVar11 = local_138 * local_108;
-  lVar1 = lVar15;
-  if (param_2 <= lVar15) {
-    lVar1 = param_2;
-  }
-  local_150 = param_6;
-  local_128 = param_8;
-  local_110 = param_4;
-  local_f8 = param_5;
-  local_e0 = param_7;
-  if (uVar11 >> 0x3d != 0) goto LAB_004098fc;
-  pcVar7 = *(const_blas_data_mapper **)param_11;
-  pcVar9 = (const_blas_data_mapper *)&local_180;
-  local_b8 = pcVar7;
-  if (pcVar7 == (const_blas_data_mapper *)0x0) {
-    if (uVar11 < 0x4001) {
-      local_b8 = (const_blas_data_mapper *)
-                 ((long)&local_180 - (uVar11 * 8 + 0x1e & 0xfffffffffffffff0));
-      pcVar7 = (const_blas_data_mapper *)0x0;
-      pcVar9 = local_b8;
-    }
-    else {
-      pvVar5 = malloc(uVar11 * 8 + 0x10);
-      if (pvVar5 == (void *)0x0) {
-LAB_004098fc:
-        pbVar6 = (bad_alloc *)__cxa_allocate_exception(8);
-        std::bad_alloc::bad_alloc(pbVar6);
-                    /* WARNING: Subroutine does not return */
-        __cxa_throw(pbVar6,&std::bad_alloc::typeinfo,
-                    std::bad_array_new_length::~bad_array_new_length);
-      }
-      local_b8 = (const_blas_data_mapper *)((long)pvVar5 + 0x10U & 0xfffffffffffffff0);
-      *(void **)(local_b8 + -8) = pvVar5;
-      if (local_b8 == (const_blas_data_mapper *)0x0) goto LAB_004098fc;
-      pcVar7 = *(const_blas_data_mapper **)param_11;
-      pcVar9 = (const_blas_data_mapper *)&local_180;
-    }
-  }
-  pcVar2 = local_b8;
-  if (pcVar7 != (const_blas_data_mapper *)0x0) {
-    pcVar2 = (const_blas_data_mapper *)0x0;
-  }
-  local_160 = lVar1 * local_108;
-  if (local_160 >> 0x3d != 0) {
-    pbVar6 = (bad_alloc *)__cxa_allocate_exception(8);
-    std::bad_alloc::bad_alloc(pbVar6);
-                    /* WARNING: Subroutine does not return */
-    __cxa_throw(pbVar6,&std::bad_alloc::typeinfo,std::bad_array_new_length::~bad_array_new_length);
-  }
-  pcVar8 = *(const_blas_data_mapper **)(param_11 + 8);
-  pcVar7 = pcVar8;
-  if (pcVar8 == (const_blas_data_mapper *)0x0) {
-    if (0x4000 < local_160) {
-      pvVar5 = malloc(local_160 * 8 + 0x10);
-      if (pvVar5 != (void *)0x0) {
-        pcVar7 = (const_blas_data_mapper *)((long)pvVar5 + 0x10U & 0xfffffffffffffff0);
-        *(void **)(pcVar7 + -8) = pvVar5;
-        if (pcVar7 != (const_blas_data_mapper *)0x0) {
-          pcVar8 = *(const_blas_data_mapper **)(param_11 + 8);
-          goto LAB_00409654;
-        }
-      }
-      pbVar6 = (bad_alloc *)__cxa_allocate_exception(8);
-      std::bad_alloc::bad_alloc(pbVar6);
-                    /* WARNING: Subroutine does not return */
-      __cxa_throw(pbVar6,&std::bad_alloc::typeinfo,std::bad_array_new_length::~bad_array_new_length)
-      ;
-    }
-    pcVar9 = pcVar9 + -(local_160 * 8 + 0x1e & 0xfffffffffffffff0);
-    pcVar8 = (const_blas_data_mapper *)0x0;
-    pcVar7 = pcVar9;
-  }
-LAB_00409654:
-  local_178 = pcVar7;
-  if (pcVar8 != (const_blas_data_mapper *)0x0) {
-    local_178 = (const_blas_data_mapper *)0x0;
-  }
-                    /* try { // try from 00409688 to 00509693 has its CatchHandler @ 00409808 */
-                    /* try { // try from 00409694 to 005096c3 has its CatchHandler @ 00409538 */
-  local_180 = lVar12;
-  local_170 = pcVar2;
-  local_168 = uVar11;
-  if (0 < param_1) {
-    local_154 = (uint)(lVar15 < param_2 || (local_108 != param_3 || param_1 <= lVar14));
-    local_148 = local_138 << 3;
-                    /* try { // try from 004096c4 to 005096cf has its CatchHandler @ 00409804 */
-    local_130 = 0;
-    local_120 = local_108 << 3;
-                    /* try { // try from 004096d0 to 00509823 has its CatchHandler @ 00409538 */
-    local_d0 = local_e0 * lVar1 * 8;
-    local_c8 = param_9;
-    local_d8 = param_9 * lVar1 * 8;
-    lStack_140 = param_1;
-    lStack_118 = param_3;
-    do {
-      lVar14 = local_130 + local_138;
-      lVar15 = lStack_140;
-      if (lVar14 <= lStack_140) {
-        lVar15 = lVar14;
-      }
-      if (0 < param_3) {
-        local_b0 = lVar15 - local_130;
-        local_100 = local_130 * local_f8;
-        local_bc = local_154 | local_130 == 0;
-        local_e8 = local_150;
-        lVar15 = 0;
-        local_130 = lVar14;
-        do {
-          lVar14 = lVar15 + local_108;
-          local_a8 = local_110 + lVar15 + local_100;
-          if (lVar14 <= param_3) {
-            param_3 = lVar14;
-          }
-          lVar15 = param_3 - lVar15;
-          lStack_a0 = local_f8;
-          gemm_pack_lhs<double,long,Eigen::internal::const_blas_data_mapper<double,long,1>,6,2,__Float64x2_t,1,false,false>
-          ::operator()(&dStack_88,local_b8,(long)&local_a8,lVar15,local_b0,0);
-          local_f0 = lVar14;
-          if (0 < param_2) {
-            lVar13 = 0;
-            lVar14 = 0;
-            pdVar10 = local_e8;
-            lVar12 = lVar1;
-            pdVar16 = local_128;
-            do {
-              lVar3 = param_2;
-              if (lVar12 <= param_2) {
-                lVar3 = lVar12;
-              }
-              if (local_bc != 0) {
-                lStack_a0 = local_e0;
-                local_a8 = pdVar10;
-                gemm_pack_rhs<double,long,Eigen::internal::const_blas_data_mapper<double,long,0>,4,0,false,false>
-                ::operator()(&dStack_90,pcVar7,(long)&local_a8,lVar15,lVar3 + lVar13,0);
-              }
-              lVar4 = local_b0;
-              pcVar2 = local_b8;
-              local_a8 = pdVar16;
-              lStack_a0 = local_c8;
-                    /* catch() { ... } // from try @ 004096c4 with catch @ 00409804 */
-                    /* catch() { ... } // from try @ 00409688 with catch @ 00409808 */
-              *(undefined8 *)(pcVar9 + -0x18) = 0;
-              *(undefined8 *)(pcVar9 + -0x10) = 0;
-              *(undefined8 *)(pcVar9 + -0x20) = 0xffffffffffffffff;
-              gebp_kernel<double,double,long,Eigen::internal::blas_data_mapper<double,long,0,0>,6,4,false,false>
-              ::operator()(agStack_98,(blas_data_mapper *)&local_a8,(double *)pcVar2,
-                           (double *)pcVar7,lVar4,lVar15,lVar3 + lVar13,param_10,-1,
-                           *(long *)(pcVar9 + -0x20),*(long *)(pcVar9 + -0x18),
-                           *(long *)(pcVar9 + -0x10));
-              lVar14 = lVar14 + lVar1;
-              lVar12 = lVar12 + lVar1;
-              lVar13 = lVar13 - lVar1;
-              pdVar16 = (double *)((long)pdVar16 + local_d8);
-              pdVar10 = (double *)((long)pdVar10 + local_d0);
-            } while (lVar14 < param_2);
-          }
-          local_e8 = (double *)((long)local_e8 + local_120);
-          lVar15 = local_f0;
-          param_3 = lStack_118;
-          lVar14 = local_130;
-        } while (local_f0 < lStack_118);
-      }
-      local_130 = lVar14;
-      local_128 = (double *)((long)local_128 + local_148);
-    } while (local_130 < lStack_140);
-  }
-  if ((0x4000 < local_160) && (local_178 != (const_blas_data_mapper *)0x0)) {
-    free(*(void **)(local_178 + -8));
-  }
-  lVar14 = local_180;
-  if ((0x4000 < local_168) && (local_170 != (const_blas_data_mapper *)0x0)) {
-    free(*(void **)(local_170 + -8));
-  }
-  if (*(long *)(lVar14 + 0x28) == local_80) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
+  lVar1 = (**(code **)((this[1].vftablePtr)->~QuickbootVRSuspendedState + 0x18))();
+  return lVar1 << 8 | 4;
 }
 
 
-// ==== 0040b820  run  size=540
+// ==== 0047f6e8  reflect::TypeInfo_CArray<XrColor4f,256ul>::TypeInfo_CArray<XrColor4f,256ul>  size=144
 
-/* Eigen::internal::dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, -1, -1, false> >,
-   Eigen::internal::evaluator<Eigen::Product<Eigen::Product<Eigen::Matrix<double, 3, 3, 0, 3, 3>,
-   Eigen::DiagonalWrapper<Eigen::Matrix<double, 3, 1, 0, 3, 1> const>, 1>,
-   Eigen::Transpose<Eigen::Matrix<double, 3, 3, 0, 3, 3> const>, 1> >,
-   Eigen::internal::assign_op<double, double>, 0>, 4,
-   0>::run(Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, -1, -1, false> >,
-   Eigen::internal::evaluator<Eigen::Product<Eigen::Product<Eigen::Matrix<double, 3, 3, 0, 3, 3>,
-   Eigen::DiagonalWrapper<Eigen::Matrix<double, 3, 1, 0, 3, 1> const>, 1>,
-   Eigen::Transpose<Eigen::Matrix<double, 3, 3, 0, 3, 3> const>, 1> >,
-   Eigen::internal::assign_op<double, double>, 0>&) */
+/* reflect::TypeInfoMgr<XrColor4f [256]>::GetTypeInfo() */
 
-void Eigen::internal::
-     dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,4,4,0,4,4>,-1,-1,false>>,Eigen::internal::evaluator<Eigen::Product<Eigen::Product<Eigen::Matrix<double,3,3,0,3,3>,Eigen::DiagonalWrapper<Eigen::Matrix<double,3,1,0,3,1>const>,1>,Eigen::Transpose<Eigen::Matrix<double,3,3,0,3,3>const>,1>>,Eigen::internal::assign_op<double,double>,0>,4,0>
-     ::run(generic_dense_assignment_kernel *param_1)
+TypeInfo_CArray<XrColor4f,256ul> * __thiscall
+reflect::TypeInfo_CArray<XrColor4f,256ul>::TypeInfo_CArray<XrColor4f,256ul>
+          (TypeInfo_CArray<XrColor4f,256ul> *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,undefined8 param_9,undefined8 param_10,
+          undefined8 param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
 
 {
-  double *pdVar1;
-  double *pdVar2;
-  long lVar3;
-  long lVar4;
-  ulong uVar5;
-  long lVar6;
-  long lVar7;
-  ulong uVar8;
-  ulong *puVar9;
-  ulong uVar10;
-  ulong uVar11;
-  ulong uVar12;
-  ulong uVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
+  undefined *puVar1;
+  uint uVar2;
+  undefined *puVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
   
-  puVar9 = *(ulong **)(param_1 + 0x18);
-  if ((*puVar9 & 7) == 0) {
-    uVar5 = puVar9[2];
-    if (0 < (long)uVar5) {
-      uVar11 = puVar9[6];
-      uVar10 = puVar9[1];
-      uVar12 = *puVar9 >> 3 & 1;
-      lVar6 = 0;
-      uVar8 = 0;
-                    /* try { // try from 0040b8e0 to 0050b927 has its CatchHandler @ 0040b8e0
-                       catch() { ... } // from try @ 0040b8e0 with catch @ 0040b8e0
-                       catch() { ... } // from try @ 0040b938 with catch @ 0040b8e0 */
-      if ((long)uVar10 <= (long)uVar12) {
-        uVar12 = uVar10;
-      }
-      do {
-        if (0 < (long)uVar12) {
-          pdVar2 = *(double **)(param_1 + 8);
-          pdVar1 = (double *)((long)pdVar2[9] + uVar8 * 8);
-                    /* try { // try from 0040b928 to 0050b937 has its CatchHandler @ 0040b9b8 */
-          *(double *)(**(long **)param_1 + uVar8 * 0x20) =
-               pdVar2[6] * pdVar1[6] + pdVar1[3] * pdVar2[3] + *pdVar1 * *pdVar2;
-        }
-        uVar13 = uVar10 - uVar12 & 0xfffffffffffffffe;
-                    /* try { // try from 0040b938 to 0050b9d3 has its CatchHandler @ 0040b8e0 */
-        lVar4 = uVar13 + uVar12;
-        if (0 < (long)uVar13) {
-          lVar7 = uVar12 << 3;
-          uVar13 = uVar12;
-          do {
-            uVar13 = uVar13 + 2;
-            lVar3 = *(long *)(*(long *)(param_1 + 8) + 0x58);
-            pdVar1 = (double *)(*(long *)(*(long *)(param_1 + 8) + 0x50) + lVar7);
-            dVar14 = *(double *)(lVar3 + uVar8 * 8);
-            dVar15 = *pdVar1;
-            dVar17 = *(double *)(lVar3 + (uVar8 + 3) * 8);
-            dVar19 = pdVar1[3];
-            dVar16 = *(double *)(lVar3 + (uVar8 + 6) * 8);
-            dVar18 = pdVar1[6];
-            pdVar2 = (double *)(**(long **)param_1 + lVar6 + lVar7);
-            pdVar2[1] = pdVar1[1] * dVar14 + pdVar1[4] * dVar17 + pdVar1[7] * dVar16;
-            *pdVar2 = dVar15 * dVar14 + dVar19 * dVar17 + dVar18 * dVar16;
-            lVar7 = lVar7 + 0x10;
-          } while ((long)uVar13 < lVar4);
-        }
-        if (lVar4 < (long)uVar10) {
-          lVar7 = ((uVar10 - uVar12) * 8 & 0xfffffffffffffff0) + uVar12 * 8 + 0x30;
-          do {
-                    /* catch() { ... } // from try @ 0040b928 with catch @ 0040b9b8 */
-            lVar3 = *(long *)(param_1 + 8);
-            pdVar1 = (double *)(*(long *)(lVar3 + 0x48) + uVar8 * 8);
-                    /* try { // try from 0040b9d4 to 0050ba23 has its CatchHandler @ 0040b9d4
-                       catch() { ... } // from try @ 0040b9d4 with catch @ 0040b9d4
-                       catch() { ... } // from try @ 0040ba34 with catch @ 0040b9d4 */
-            *(double *)(**(long **)param_1 + lVar6 + lVar4 * 8) =
-                 *(double *)(lVar3 + lVar7) * pdVar1[6] +
-                 pdVar1[3] * *(double *)(lVar3 + lVar4 * 8 + 0x18) +
-                 *pdVar1 * ((double *)(lVar3 + lVar7))[-6];
-            lVar4 = lVar4 + 1;
-            lVar7 = lVar7 + 8;
-          } while (lVar4 < (long)uVar10);
-        }
-        uVar13 = (long)(uVar12 + (uVar11 & 1)) % 2;
-        uVar8 = uVar8 + 1;
-                    /* try { // try from 0040ba24 to 0050ba33 has its CatchHandler @ 0040ba80 */
-        uVar12 = uVar10;
-        if ((long)uVar13 <= (long)uVar10) {
-          uVar12 = uVar13;
-        }
-        lVar6 = lVar6 + 0x20;
-                    /* try { // try from 0040ba34 to 0050ba9b has its CatchHandler @ 0040b9d4 */
-      } while (uVar8 != uVar5);
+  if ((*PTR_typeInfo_00523f68 & 1) == 0) {
+    uVar2 = __cxa_guard_acquire(PTR_typeInfo_00523f68,param_1._0_8_,param_1._8_8_,param_2,
+                                param_3._0_8_,param_3._8_8_,param_4,param_5);
+    puVar3 = PTR_vtable_00523f78;
+    puVar1 = PTR_typeInfo_00523f70;
+    if (uVar2 != 0) {
+      *(char **)(PTR_typeInfo_00523f70 + 8) = "CArray<>";
+      *(undefined8 *)(puVar1 + 0x10) = 0x1000;
+      *(undefined4 *)(puVar1 + 0x18) = 0xeea9aa81;
+      puVar1[0x1c] = 0;
+      *(undefined **)puVar1 = puVar3 + 0x10;
+                    /* try { // try from 0047f760 to 0047f763 has its CatchHandler @ 0047f778 */
+      puVar3 = TypeInfoMgr<XrColor4f>::GetTypeInfo
+                         (extraout_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong)uVar2,
+                          extraout_x1,param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,
+                          param_5);
+      *(undefined **)(puVar1 + 0x20) = puVar3;
+      __cxa_guard_release((undefined4 *)PTR_typeInfo_00523f68,extraout_x1_00,param_1._8_8_,param_2,
+                          param_3._0_8_,param_3._8_8_,param_4,param_5);
     }
   }
-  else if (0 < (long)puVar9[2]) {
-    lVar4 = 0;
-    lVar6 = 0;
-    do {
-      if (0 < (long)puVar9[1]) {
-        lVar7 = 0;
-        do {
-          pdVar1 = (double *)(*(long *)(param_1 + 8) + lVar7 * 8);
-          pdVar2 = (double *)(*(long *)(*(long *)(param_1 + 8) + 0x48) + lVar6 * 8);
-          *(double *)(**(long **)param_1 + lVar4 + lVar7 * 8) =
-               pdVar1[6] * pdVar2[6] + pdVar2[3] * pdVar1[3] + *pdVar2 * *pdVar1;
-          puVar9 = *(ulong **)(param_1 + 0x18);
-          lVar7 = lVar7 + 1;
-        } while (lVar7 < (long)puVar9[1]);
-      }
-      lVar6 = lVar6 + 1;
-      lVar4 = lVar4 + 0x20;
-    } while (lVar6 < (long)puVar9[2]);
-  }
-  return;
+  return (TypeInfo_CArray<XrColor4f,256ul> *)PTR_typeInfo_00523f70;
 }
 
 
-// ==== 0040ba3c  run  size=376
+// ==== 0047f918  reflect::TypeInfo_CArray<XrColor4f,256ul>::serialize  size=376
 
-/* Eigen::internal::dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, -1, -1, false> >,
-   Eigen::internal::evaluator<Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>,
-   Eigen::Matrix<double, -1, -1, 0, 4, 4> > >, Eigen::internal::mul_assign_op<double, double>, 0>,
-   4, 
-   0>::run(Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, -1, -1, false> >,
-   Eigen::internal::evaluator<Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>,
-   Eigen::Matrix<double, -1, -1, 0, 4, 4> > >, Eigen::internal::mul_assign_op<double, double>, 0>&)
-    */
+/* reflect::TypeInfo_CArray<XrColor4f, 256ul>::serialize(void*, reflect::Serializer&) */
 
-void Eigen::internal::
-     dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Matrix<double,4,4,0,4,4>,-1,-1,false>>,Eigen::internal::evaluator<Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>,Eigen::Matrix<double,-1,-1,0,4,4>>>,Eigen::internal::mul_assign_op<double,double>,0>,4,0>
-     ::run(generic_dense_assignment_kernel *param_1)
+uint __thiscall
+reflect::TypeInfo_CArray<XrColor4f,256ul>::serialize
+          (TypeInfo_CArray<XrColor4f,256ul> *this,void *param_1,long *param_2)
 
 {
-  double *pdVar1;
-  double *pdVar2;
-  long lVar3;
-  ulong uVar4;
-  long lVar5;
-  long lVar6;
-  ulong uVar7;
-  ulong *puVar8;
-  ulong uVar9;
-  ulong uVar10;
-  ulong uVar11;
-  ulong uVar12;
-  long lVar13;
-  double dVar14;
-  double dVar15;
-  
-  puVar8 = *(ulong **)(param_1 + 0x18);
-  if ((*puVar8 & 7) == 0) {
-    uVar4 = puVar8[2];
-    if (0 < (long)uVar4) {
-      uVar10 = puVar8[6];
-      uVar9 = puVar8[1];
-      uVar11 = *puVar8 >> 3 & 1;
-      lVar3 = 0;
-      lVar5 = 0;
-      uVar7 = 0;
-      if ((long)uVar9 <= (long)uVar11) {
-        uVar11 = uVar9;
-      }
-      do {
-        if (0 < (long)uVar11) {
-          *(double *)(**(long **)param_1 + uVar7 * 0x20) =
-               **(double **)(param_1 + 8) * *(double *)(**(long **)param_1 + uVar7 * 0x20);
-        }
-        uVar12 = uVar9 - uVar11 & 0xfffffffffffffffe;
-        lVar6 = uVar12 + uVar11;
-        if (0 < (long)uVar12) {
-          lVar13 = (uVar11 + lVar5) * 8;
-          uVar12 = uVar11;
-          do {
-            uVar12 = uVar12 + 2;
-            dVar14 = **(double **)(param_1 + 8);
-            pdVar1 = (double *)(**(long **)param_1 + lVar13);
-            dVar15 = *pdVar1;
-            pdVar2 = (double *)(**(long **)param_1 + lVar13);
-            pdVar2[1] = pdVar1[1] * dVar14;
-            *pdVar2 = dVar15 * dVar14;
-            lVar13 = lVar13 + 0x10;
-          } while ((long)uVar12 < lVar6);
-        }
-        for (; lVar6 < (long)uVar9; lVar6 = lVar6 + 1) {
-          *(double *)(**(long **)param_1 + lVar3 + lVar6 * 8) =
-               **(double **)(param_1 + 8) * *(double *)(**(long **)param_1 + lVar3 + lVar6 * 8);
-        }
-        uVar12 = (long)(uVar11 + (uVar10 & 1)) % 2;
-        uVar7 = uVar7 + 1;
-        lVar5 = lVar5 + 4;
-        uVar11 = uVar9;
-        if ((long)uVar12 <= (long)uVar9) {
-          uVar11 = uVar12;
-        }
-        lVar3 = lVar3 + 0x20;
-                    /* try { // try from 0040bbac to 0050bc33 has its CatchHandler @ 0040bbac
-                       catch() { ... } // from try @ 0040bbac with catch @ 0040bbac
-                       catch() { ... } // from try @ 0040bcbc with catch @ 0040bbac */
-      } while (uVar7 != uVar4);
-    }
-  }
-  else if (0 < (long)puVar8[2]) {
-    lVar3 = 0;
-    lVar5 = 0;
-    do {
-      if (0 < (long)puVar8[1]) {
-        lVar6 = 0;
-        do {
-                    /* catch() { ... } // from try @ 0040ba24 with catch @ 0040ba80 */
-          *(double *)(**(long **)param_1 + lVar3 + lVar6 * 8) =
-               **(double **)(param_1 + 8) * *(double *)(**(long **)param_1 + lVar3 + lVar6 * 8);
-          puVar8 = *(ulong **)(param_1 + 0x18);
-          lVar6 = lVar6 + 1;
-        } while (lVar6 < (long)puVar8[1]);
-      }
-      lVar5 = lVar5 + 1;
-      lVar3 = lVar3 + 0x20;
-    } while (lVar5 < (long)puVar8[2]);
-  }
-  return;
-}
-
-
-// ==== 0040bbb4  run  size=344
-
-/* Eigen::internal::dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, 4, 1, true>, -1, 1, false> >,
-   Eigen::internal::evaluator<Eigen::Product<Eigen::Block<Eigen::Matrix<double, 4, 4, 0, 4, 4>, -1,
-   -1, false>, Eigen::Matrix<double, 3, 1, 0, 3, 1>, 1> >, Eigen::internal::sub_assign_op<double,
-   double>, 0>, 3,
-   0>::run(Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Block<Eigen::Matrix<double,
-   4, 4, 0, 4, 4>, 4, 1, true>, -1, 1, false> >,
-   Eigen::internal::evaluator<Eigen::Product<Eigen::Block<Eigen::Matrix<double, 4, 4, 0, 4, 4>, -1,
-   -1, false>, Eigen::Matrix<double, 3, 1, 0, 3, 1>, 1> >, Eigen::internal::sub_assign_op<double,
-   double>, 0>&) */
-
-void Eigen::internal::
-     dense_assignment_loop<Eigen::internal::generic_dense_assignment_kernel<Eigen::internal::evaluator<Eigen::Block<Eigen::Block<Eigen::Matrix<double,4,4,0,4,4>,4,1,true>,-1,1,false>>,Eigen::internal::evaluator<Eigen::Product<Eigen::Block<Eigen::Matrix<double,4,4,0,4,4>,-1,-1,false>,Eigen::Matrix<double,3,1,0,3,1>,1>>,Eigen::internal::sub_assign_op<double,double>,0>,3,0>
-     ::run(generic_dense_assignment_kernel *param_1)
-
-{
-  double *pdVar1;
-  ulong uVar2;
+  long lVar1;
+  uint uVar2;
   ulong uVar3;
-  double *pdVar4;
-  double dVar5;
-  long lVar6;
-  ulong uVar7;
-  ulong uVar8;
-  ulong uVar9;
-  double *pdVar10;
-  long lVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  double dVar17;
-  
-  uVar2 = **(ulong **)(param_1 + 0x18);
-  uVar3 = (*(ulong **)(param_1 + 0x18))[1];
-  uVar7 = uVar2 >> 3 & 1;
-  if ((long)uVar3 <= (long)uVar7 || (uVar2 & 7) != 0) {
-    uVar7 = uVar3;
-  }
-  uVar8 = uVar3 - uVar7;
-  uVar2 = uVar8;
-  if ((long)uVar8 < 0) {
-    uVar2 = uVar8 + 1;
-  }
-  if (0 < (long)uVar7) {
-    uVar9 = 0;
-    do {
-      pdVar10 = (double *)(*(long **)(param_1 + 8))[7];
-      pdVar1 = (double *)(**(long **)(param_1 + 8) + uVar9 * 8);
-      *(double *)(**(long **)param_1 + uVar9 * 8) =
-           *(double *)(**(long **)param_1 + uVar9 * 8) -
-           (pdVar1[4] * pdVar10[1] + *pdVar10 * *pdVar1 + pdVar10[2] * pdVar1[8]);
-      uVar9 = uVar9 + 1;
-                    /* try { // try from 0040bc34 to 0050bc3f has its CatchHandler @ 0040bd00 */
-    } while (uVar7 != uVar9);
-  }
-  lVar6 = (uVar2 & 0xfffffffffffffffe) + uVar7;
-  if (1 < (long)uVar8) {
-    lVar11 = uVar7 << 3;
-    uVar9 = uVar7;
-    do {
-      uVar9 = uVar9 + 2;
-      pdVar10 = *(double **)(*(long *)(param_1 + 8) + 0x50);
-      pdVar1 = (double *)(*(long *)(*(long *)(param_1 + 8) + 0x40) + lVar11);
-      dVar12 = *pdVar1;
-      dVar5 = *pdVar10;
-      dVar14 = pdVar1[4];
-      dVar16 = pdVar1[8];
-      dVar17 = pdVar10[2];
-      dVar15 = pdVar10[1];
-      pdVar10 = (double *)(**(long **)param_1 + lVar11);
-      dVar13 = *pdVar10;
-      pdVar4 = (double *)(**(long **)param_1 + lVar11);
-      pdVar4[1] = pdVar10[1] - (pdVar1[1] * dVar5 + pdVar1[5] * dVar15 + pdVar1[9] * dVar17);
-      *pdVar4 = dVar13 - (dVar12 * dVar5 + dVar14 * dVar15 + dVar16 * dVar17);
-      lVar11 = lVar11 + 0x10;
-    } while ((long)uVar9 < lVar6);
-  }
-                    /* try { // try from 0040bca8 to 0050bcbb has its CatchHandler @ 0040bcec */
-  if (lVar6 < (long)uVar3) {
-    lVar11 = (long)uVar8 % 2;
-    lVar6 = ((long)uVar2 >> 1) * 0x10 + uVar7 * 8;
-    do {
-                    /* try { // try from 0040bcbc to 0050bd1b has its CatchHandler @ 0040bbac */
-      lVar11 = lVar11 + -1;
-      pdVar10 = (double *)(*(long **)(param_1 + 8))[7];
-      pdVar1 = (double *)(**(long **)(param_1 + 8) + lVar6);
-                    /* catch() { ... } // from try @ 0040bca8 with catch @ 0040bcec */
-      *(double *)(**(long **)param_1 + lVar6) =
-           *(double *)(**(long **)param_1 + lVar6) -
-           (pdVar1[4] * pdVar10[1] + *pdVar10 * *pdVar1 + pdVar10[2] * pdVar1[8]);
-                    /* catch() { ... } // from try @ 0040bc34 with catch @ 0040bd00 */
-      lVar6 = lVar6 + 8;
-    } while (lVar11 != 0);
-  }
-  return;
-}
-
-
-// ==== 00408cac  run<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,Eigen::Matrix<double,3,-1,1,3,-1>const>const,1,-1,true>>  size=208
-
-/* double Eigen::internal::redux_impl<Eigen::internal::scalar_sum_op<double, double>,
-   Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,
-   Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const, 1, -1, true> >, 3,
-   0>::run<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,
-   Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const, 1, -1, true>
-   >(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,
-   Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const, 1, -1, true> > const&,
-   Eigen::internal::scalar_sum_op<double, double> const&,
-   Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>, Eigen::Matrix<double,
-   3, -1, 1, 3, -1> const> const, 1, -1, true> const&) */
-
-double Eigen::internal::
-       redux_impl<Eigen::internal::scalar_sum_op<double,double>,Eigen::internal::redux_evaluator<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,Eigen::Matrix<double,3,-1,1,3,-1>const>const,1,-1,true>>,3,0>
-       ::
-       run<Eigen::Block<Eigen::CwiseUnaryOp<Eigen::internal::scalar_abs2_op<double>,Eigen::Matrix<double,3,_1,1,3,_1>const>const,1,_1,true>>
-                 (redux_evaluator *param_1,scalar_sum_op *param_2,Block *param_3)
-
-{
-  double *pdVar1;
-  double *pdVar2;
-  double *pdVar3;
   ulong uVar4;
-  long lVar5;
-  double *pdVar6;
-  long lVar7;
-  ulong uVar8;
-  ulong uVar9;
-  long lVar10;
-  double dVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  
-  uVar4 = *(ulong *)(param_3 + 0x28);
-  lVar5 = *(long *)(param_1 + 0x20);
-  lVar7 = *(long *)param_1;
-  uVar8 = uVar4;
-  uVar9 = uVar4;
-  if ((long)uVar4 < 0) {
-    uVar8 = uVar4 + 1;
-    uVar9 = uVar4 + 3;
-  }
-  pdVar6 = (double *)(lVar7 + lVar5 * 8);
-  if (uVar4 + 1 < 3) {
-    dVar11 = *pdVar6 * *pdVar6;
-  }
-  else {
-    uVar8 = uVar8 & 0xfffffffffffffffe;
-    dVar11 = *pdVar6 * *pdVar6;
-    dVar12 = pdVar6[1] * pdVar6[1];
-    if (3 < (long)uVar4) {
-      lVar10 = lVar7 + lVar5 * 8;
-      uVar9 = uVar9 & 0xfffffffffffffffc;
-      dVar13 = *(double *)(lVar10 + 0x10) * *(double *)(lVar10 + 0x10);
-      dVar14 = *(double *)(lVar10 + 0x18) * *(double *)(lVar10 + 0x18);
-      if (7 < (long)uVar4) {
-        pdVar6 = (double *)(lVar10 + 0x30);
-        lVar10 = 4;
-        do {
-          pdVar1 = pdVar6 + -2;
-          pdVar2 = pdVar6 + -1;
-          pdVar3 = pdVar6 + 1;
-          dVar15 = *pdVar6;
-          lVar10 = lVar10 + 4;
-          pdVar6 = pdVar6 + 4;
-                    /* try { // try from 00408d28 to 00508e77 has its CatchHandler @ 00408d28
-                       catch() { ... } // from try @ 00408d28 with catch @ 00408d28
-                       catch() { ... } // from try @ 00408e84 with catch @ 00408d28
-                       catch() { ... } // from try @ 00408ec0 with catch @ 00408d28 */
-          dVar11 = dVar11 + *pdVar1 * *pdVar1;
-          dVar12 = dVar12 + *pdVar2 * *pdVar2;
-          dVar13 = dVar13 + dVar15 * dVar15;
-          dVar14 = dVar14 + *pdVar3 * *pdVar3;
-        } while (lVar10 < (long)uVar9);
-      }
-      dVar11 = dVar13 + dVar11;
-      dVar12 = dVar14 + dVar12;
-      if ((long)uVar9 < (long)uVar8) {
-        pdVar6 = (double *)(lVar7 + (lVar5 + uVar9) * 8);
-        dVar14 = pdVar6[1];
-        dVar13 = *pdVar6;
-        dVar11 = dVar11 + dVar13 * dVar13;
-        dVar12 = dVar12 + dVar14 * dVar14;
-      }
-    }
-    dVar11 = dVar11 + dVar12;
-    if ((long)uVar8 < (long)uVar4) {
-      lVar10 = (long)uVar4 % 2;
-      pdVar6 = (double *)(lVar7 + (lVar5 + uVar8) * 8);
-      do {
-        lVar10 = lVar10 + -1;
-        dVar11 = dVar11 + *pdVar6 * *pdVar6;
-        pdVar6 = pdVar6 + 1;
-      } while (lVar10 != 0);
-    }
-  }
-  return dVar11;
-}
-
-
-// ==== 00408fa8  run<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::Transpose<Eigen::Block<Eigen::Matrix<double,3,-1,1,3,-1>const,1,-1,true>const>const,Eigen::Block<Eigen::Transpose<Eigen::Matrix<double,3,-1,1,3,-1>const>const,-1,1,true>const>>  size=232
-
-/* double Eigen::internal::redux_impl<Eigen::internal::scalar_sum_op<double, double>,
-   Eigen::internal::redux_evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::Transpose<Eigen::Block<Eigen::Matrix<double, 3, -1, 1, 3, -1> const, 1, -1, true>
-   const> const, Eigen::Block<Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const,
-   -1, 1, true> const> >, 3, 0>::run<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::Transpose<Eigen::Block<Eigen::Matrix<double, 3, -1, 1, 3, -1> const, 1, -1, true>
-   const> const, Eigen::Block<Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const,
-   -1, 1, true> const>
-   >(Eigen::internal::redux_evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::Transpose<Eigen::Block<Eigen::Matrix<double, 3, -1, 1, 3, -1> const, 1, -1, true>
-   const> const, Eigen::Block<Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const,
-   -1, 1, true> const> > const&, Eigen::internal::scalar_sum_op<double, double> const&,
-   Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>,
-   Eigen::Transpose<Eigen::Block<Eigen::Matrix<double, 3, -1, 1, 3, -1> const, 1, -1, true> const>
-   const, Eigen::Block<Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const, -1, 1,
-   true> const> const&) */
-
-double Eigen::internal::
-       redux_impl<Eigen::internal::scalar_sum_op<double,double>,Eigen::internal::redux_evaluator<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::Transpose<Eigen::Block<Eigen::Matrix<double,3,-1,1,3,-1>const,1,-1,true>const>const,Eigen::Block<Eigen::Transpose<Eigen::Matrix<double,3,-1,1,3,-1>const>const,-1,1,true>const>>,3,0>
-       ::
-       run<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::Transpose<Eigen::Block<Eigen::Matrix<double,3,_1,1,3,_1>const,1,_1,true>const>const,Eigen::Block<Eigen::Transpose<Eigen::Matrix<double,3,_1,1,3,_1>const>const,_1,1,true>const>>
-                 (redux_evaluator *param_1,scalar_sum_op *param_2,CwiseBinaryOp *param_3)
-
-{
-  double *pdVar1;
-  double *pdVar2;
-  double *pdVar3;
-  ulong uVar4;
-  double *pdVar5;
-  double *pdVar6;
-  ulong uVar7;
-  ulong uVar8;
-  double *pdVar9;
-  double *pdVar10;
-  long lVar11;
-  double dVar12;
-  double dVar13;
-  double dVar14;
-  double dVar15;
-  double dVar16;
-  
-  uVar4 = *(ulong *)(param_3 + 0x40);
-  pdVar5 = *(double **)param_1;
-  uVar7 = uVar4;
-  uVar8 = uVar4;
-  if ((long)uVar4 < 0) {
-    uVar7 = uVar4 + 1;
-    uVar8 = uVar4 + 3;
-  }
-  if (uVar4 + 1 < 3) {
-    dVar12 = *pdVar5 * **(double **)(param_1 + 0x18);
-  }
-  else {
-    pdVar6 = *(double **)(param_1 + 0x18);
-    uVar7 = uVar7 & 0xfffffffffffffffe;
-                    /* catch() { ... } // from try @ 00408eb4 with catch @ 00408ff4 */
-    dVar12 = *pdVar5 * *pdVar6;
-    dVar13 = pdVar5[1] * pdVar6[1];
-                    /* catch() { ... } // from try @ 00408e78 with catch @ 00408ff8 */
-    if (3 < (long)uVar4) {
-      uVar8 = uVar8 & 0xfffffffffffffffc;
-      dVar14 = pdVar5[2] * pdVar6[2];
-      dVar15 = pdVar5[3] * pdVar6[3];
-      if (7 < (long)uVar4) {
-        pdVar9 = pdVar6 + 6;
-        pdVar10 = pdVar5 + 6;
-        lVar11 = 4;
-        do {
-          pdVar1 = pdVar9 + -2;
-          pdVar2 = pdVar9 + -1;
-          pdVar3 = pdVar9 + 1;
-          dVar16 = *pdVar9;
-          lVar11 = lVar11 + 4;
-          pdVar9 = pdVar9 + 4;
-          dVar12 = dVar12 + *pdVar1 * pdVar10[-2];
-          dVar13 = dVar13 + *pdVar2 * pdVar10[-1];
-          dVar14 = dVar14 + dVar16 * *pdVar10;
-          dVar15 = dVar15 + *pdVar3 * pdVar10[1];
-          pdVar10 = pdVar10 + 4;
-        } while (lVar11 < (long)uVar8);
-      }
-                    /* try { // try from 00409048 to 00509183 has its CatchHandler @ 00409048
-                       catch(type#1 @ 00000000) { ... } // from try @ 00409048 with catch @ 00409048
-                       catch(type#1 @ 00000000) { ... } // from try @ 004091fc with catch @ 00409048
-                       catch(type#1 @ 00000000) { ... } // from try @ 00409220 with catch @ 00409048
-                       catch(type#1 @ 00000000) { ... } // from try @ 0040926c with catch @ 00409048
-                        */
-      dVar12 = dVar14 + dVar12;
-      dVar13 = dVar15 + dVar13;
-      if ((long)uVar8 < (long)uVar7) {
-        dVar12 = dVar12 + pdVar6[uVar8] * pdVar5[uVar8];
-        dVar13 = dVar13 + (pdVar6 + uVar8)[1] * (pdVar5 + uVar8)[1];
-      }
-    }
-    dVar12 = dVar12 + dVar13;
-    if ((long)uVar7 < (long)uVar4) {
-      lVar11 = (long)uVar4 % 2;
-      pdVar5 = pdVar5 + uVar7;
-      pdVar6 = pdVar6 + uVar7;
-      do {
-        lVar11 = lVar11 + -1;
-        dVar12 = dVar12 + *pdVar6 * *pdVar5;
-        pdVar5 = pdVar5 + 1;
-        pdVar6 = pdVar6 + 1;
-      } while (lVar11 != 0);
-    }
-  }
-  return dVar12;
-}
-
-
-// ==== 00408a44  run<__Float64x2_t>  size=148
-
-/* __Float64x2_t Eigen::internal::packetwise_redux_impl<Eigen::internal::scalar_sum_op<double,
-   double>, Eigen::internal::redux_evaluator<Eigen::Block<Eigen::Matrix<double, 3, -1, 0, 3, -1>
-   const, 2, -1, true> >,
-   0>::run<__Float64x2_t>(Eigen::internal::redux_evaluator<Eigen::Block<Eigen::Matrix<double, 3, -1,
-   0, 3, -1> const, 2, -1, true> > const&, Eigen::internal::scalar_sum_op<double, double> const&,
-   long) */
-
-undefined1  [16]
-Eigen::internal::
-packetwise_redux_impl<Eigen::internal::scalar_sum_op<double,double>,Eigen::internal::redux_evaluator<Eigen::Block<Eigen::Matrix<double,3,-1,0,3,-1>const,2,-1,true>>,0>
-::run<__Float64x2_t>(redux_evaluator *param_1,scalar_sum_op *param_2,long param_3)
-
-{
-  double *pdVar1;
-  ulong uVar2;
-  long lVar3;
-  double *pdVar4;
-  long lVar5;
-  double dVar6;
-  double dVar8;
-  undefined1 auVar7 [16];
-  
-  if (param_3 != 0) {
-    pdVar1 = *(double **)param_1;
-    uVar2 = param_3 - 1U & 0xfffffffffffffffc;
-    dVar8 = pdVar1[1];
-    dVar6 = *pdVar1;
-    if ((long)uVar2 < 2) {
-      lVar5 = 1;
-    }
-    else {
-      pdVar4 = pdVar1 + 6;
-      lVar5 = 1;
-      do {
-        lVar5 = lVar5 + 4;
-        dVar6 = dVar6 + pdVar4[-3] + *pdVar4 + pdVar4[3] + pdVar4[6];
-        dVar8 = dVar8 + pdVar4[-2] + pdVar4[1] + pdVar4[4] + pdVar4[7];
-        pdVar4 = pdVar4 + 0xc;
-      } while (lVar5 < (long)uVar2);
-      lVar5 = uVar2 + 1;
-    }
-    if (lVar5 < param_3) {
-      lVar3 = param_3 - lVar5;
-      pdVar1 = pdVar1 + lVar5 * 3;
-      do {
-        lVar3 = lVar3 + -1;
-        dVar6 = dVar6 + *pdVar1;
-        dVar8 = dVar8 + pdVar1[1];
-        pdVar1 = pdVar1 + 3;
-      } while (lVar3 != 0);
-    }
-    auVar7._8_8_ = dVar8;
-    auVar7._0_8_ = dVar6;
-    return auVar7;
-  }
-                    /* try { // try from 00408aa8 to 00508adf has its CatchHandler @ 00408c04 */
-  return ZEXT816(0);
-}
-
-
-// ==== 004e8b04  runtime_error  size=116
-
-/* std::runtime_error::runtime_error(std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> > const&) */
-
-void __thiscall std::runtime_error::runtime_error(runtime_error *this,basic_string *param_1)
-
-{
-  size_t sVar1;
-  size_t *psVar2;
-  basic_string *__s;
-  
-                    /* try { // try from 004e8b20 to 005e8b27 has its CatchHandler @ 004e8b88 */
-  *(undefined ***)this = &PTR__runtime_error_00522378;
-                    /* try { // try from 004e8b28 to 005e8b47 has its CatchHandler @ 004e8b6c */
-  __s = *(basic_string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    __s = param_1 + 1;
-  }
-  sVar1 = strlen((char *)__s);
-  psVar2 = operator_new(sVar1 + 0x19);
-                    /* try { // try from 004e8b48 to 005e8b9f has its CatchHandler @ 004e8ab0 */
-  *psVar2 = sVar1;
-  psVar2[1] = sVar1;
-  *(undefined4 *)(psVar2 + 2) = 0;
-  memcpy(psVar2 + 3,__s,sVar1 + 1);
-  *(size_t **)(this + 8) = psVar2 + 3;
-                    /* catch() { ... } // from try @ 004e8b28 with catch @ 004e8b6c */
-  return;
-}
-
-
-// ==== 004e8b8c  runtime_error  size=104
-
-/* std::runtime_error::runtime_error(char const*) */
-
-void __thiscall std::runtime_error::runtime_error(runtime_error *this,char *param_1)
-
-{
-  size_t sVar1;
-  size_t *psVar2;
-  
-  *(undefined ***)this = &PTR__runtime_error_00522378;
-  sVar1 = strlen(param_1);
-  psVar2 = operator_new(sVar1 + 0x19);
-  *psVar2 = sVar1;
-  psVar2[1] = sVar1;
-  *(undefined4 *)(psVar2 + 2) = 0;
-  memcpy(psVar2 + 3,param_1,sVar1 + 1);
-  *(size_t **)(this + 8) = psVar2 + 3;
-  return;
-}
-
-
-// ==== 004e8c08  runtime_error  size=48
-
-/* std::runtime_error::runtime_error(std::runtime_error const&) */
-
-void __thiscall std::runtime_error::runtime_error(runtime_error *this,runtime_error *param_1)
-
-{
-  long lVar1;
-  
-  *(undefined ***)this = &PTR__runtime_error_00522378;
-  lVar1 = *(long *)(param_1 + 8);
-  *(long *)(this + 8) = lVar1;
-  FUN_00506140(1,lVar1 + -8);
-  return;
-}
-
-
-// ==== 004bd48c  sbumpc  size=40
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sbumpc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sbumpc
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  byte *pbVar1;
-  ulong uVar2;
-  
-  pbVar1 = *(byte **)(this + 0x18);
-  if (pbVar1 != *(byte **)(this + 0x20)) {
-    *(byte **)(this + 0x18) = pbVar1 + 1;
-                    /* try { // try from 004bd4a0 to 005bd4ef has its CatchHandler @ 004bd4a0
-                       catch() { ... } // from try @ 004bd4a0 with catch @ 004bd4a0
-                       catch() { ... } // from try @ 004bd500 with catch @ 004bd4a0
-                       catch() { ... } // from try @ 004bd540 with catch @ 004bd4a0 */
-    return (ulong)*pbVar1;
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bd4b0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)(*(long *)this + 0x50))();
-  return uVar2;
-}
-
-
-// ==== 004bda8c  sbumpc  size=40
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sbumpc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sbumpc
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  uint *puVar1;
-  ulong uVar2;
-  
-  puVar1 = *(uint **)(this + 0x18);
-  if (puVar1 != *(uint **)(this + 0x20)) {
-                    /* try { // try from 004bda9c to 005bdaab has its CatchHandler @ 004bf2e4 */
-    *(uint **)(this + 0x18) = puVar1 + 1;
-    return (ulong)*puVar1;
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bdab0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)(*(long *)this + 0x50))();
-  return uVar2;
-}
-
-
-// ==== 00408eac  scaleAndAddTo<Eigen::Matrix<double,3,3,0,3,3>>  size=232
-
-/* void 
-   Eigen::internal::generic_product_impl<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,
-   double>, Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, Eigen::Matrix<double,
-   3, -1, 1, 3, -1> const> const, Eigen::Matrix<double, 3, -1, 1, 3, -1> const>,
-   Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const>, Eigen::DenseShape,
-   Eigen::DenseShape, 8>::scaleAndAddTo<Eigen::Matrix<double, 3, 3, 0, 3, 3> >(Eigen::Matrix<double,
-   3, 3, 0, 3, 3>&, Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>,
-   Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, Eigen::Matrix<double, 3, -1,
-   1, 3, -1> const> const, Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const&,
-   Eigen::Transpose<Eigen::Matrix<double, 3, -1, 1, 3, -1> const> const&, double const&) */
-
-void Eigen::internal::
-     generic_product_impl<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double,double>,Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>,Eigen::Matrix<double,3,-1,1,3,-1>const>const,Eigen::Matrix<double,3,-1,1,3,-1>const>,Eigen::Transpose<Eigen::Matrix<double,3,-1,1,3,-1>const>,Eigen::DenseShape,Eigen::DenseShape,8>
-     ::scaleAndAddTo<Eigen::Matrix<double,3,3,0,3,3>>
-               (Matrix *param_1,CwiseBinaryOp *param_2,Transpose *param_3,double *param_4)
-
-{
-  long lVar1;
-  undefined8 *puVar2;
-  undefined8 *puVar3;
-  double dVar4;
-  double dVar5;
-  undefined8 local_90;
-  undefined8 uStack_88;
-  long local_80;
-  long lStack_78;
-  long local_70;
-  long local_68;
-  long lStack_60;
+  void *pvVar5;
+  uint uVar6;
+  undefined1 auStack_70 [20];
+  uint local_5c;
   long local_58;
   
-                    /* try { // try from 00408eb4 to 00508ebf has its CatchHandler @ 00408ff4 */
-                    /* try { // try from 00408ec0 to 00509013 has its CatchHandler @ 00408d28 */
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
-  puVar2 = *(undefined8 **)(param_2 + 0x20);
-  if (puVar2[1] != 0) {
-    dVar4 = *param_4;
-    dVar5 = *(double *)(param_2 + 0x18);
-    puVar3 = *(undefined8 **)param_3;
-    local_90 = 0;
-    uStack_88 = 0;
-    lStack_78 = 3;
-    local_80 = 3;
-    local_70 = puVar2[1];
-    evaluateProductBlockingSizesHeuristic<double,double,1,long>(&local_70,&local_80,&lStack_78,1);
-    local_68 = local_70 * local_80;
-    lStack_60 = lStack_78 * local_70;
-    general_matrix_matrix_product<long,double,1,false,double,0,false,0>::run
-              (3,3,puVar2[1],(double *)*puVar2,puVar2[1],(double *)*puVar3,puVar3[1],
-               (double *)param_1,3,dVar4 * dVar5,(level3_blocking *)&local_90,
-               (GemmParallelInfo *)0x0);
-    gemm_blocking_space<0,double,double,3,3,-1,1,false>::~gemm_blocking_space
-              ((gemm_blocking_space<0,double,double,3,3,_1,1,false> *)&local_90);
+  local_5c = 0x100;
+  uVar2 = FUN_002f5ff8(param_2,&local_5c,4);
+  if ((uVar2 & 1) == 0) {
+LAB_0047fa28:
+    uVar2 = 0;
   }
-  if (*(long *)(lVar1 + 0x28) == local_58) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004c0554  seekg  size=172
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char>
-   >::seekg(std::__ndk1::fpos<mbstate_t>) */
-
-basic_istream *
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::seekg
-          (basic_istream *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  uint uVar1;
-  uint uVar2;
-  long extraout_x1;
-  sentry local_28 [8];
-  
-  uVar1 = *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) & 0xfffffffd
-  ;
-                    /* catch() { ... } // from try @ 004c04ec with catch @ 004c0584 */
-  ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),uVar1);
-                    /* catch() { ... } // from try @ 004c04dc with catch @ 004c0588 */
-                    /* catch() { ... } // from try @ 004c04c0 with catch @ 004c058c */
-                    /* catch() { ... } // from try @ 004c04b0 with catch @ 004c0590 */
-                    /* catch() { ... } // from try @ 004c0514 with catch @ 004c0594 */
-  sentry::sentry(local_28,param_1,true);
-                    /* catch() { ... } // from try @ 004c0488 with catch @ 004c0598 */
-  if (local_28[0] != (sentry)0x0) {
-                    /* catch() { ... } // from try @ 004c0474 with catch @ 004c05b0 */
-                    /* catch() { ... } // from try @ 004c0400 with catch @ 004c05b4 */
-    (**(code **)(**(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28) + 0x28))
-              (*(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28),param_2,param_3,8);
-    uVar2 = uVar1 | 4;
-    if (extraout_x1 != -1) {
-      uVar2 = uVar1;
-    }
-    ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                    *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) |
-                    uVar2);
-  }
-                    /* catch() { ... } // from try @ 004c0384 with catch @ 004c05f4 */
-  return param_1;
-}
-
-
-// ==== 004c0654  seekg  size=172
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char> >::seekg(long long,
-   std::__ndk1::ios_base::seekdir) */
-
-basic_istream<char,std::__ndk1::char_traits<char>> * __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::seekg
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this,undefined8 param_1,
-          undefined4 param_3)
-
-{
-  uint uVar1;
-  uint uVar2;
-  long extraout_x1;
-  sentry local_28 [8];
-  
-                    /* try { // try from 004c0668 to 005c06b7 has its CatchHandler @ 004c0668
-                       catch() { ... } // from try @ 004c0668 with catch @ 004c0668
-                       catch() { ... } // from try @ 004c0cd4 with catch @ 004c0668 */
-  uVar1 = *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) & 0xfffffffd;
-  ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),uVar1);
-  sentry::sentry(local_28,(basic_istream *)this,true);
-  if (local_28[0] != (sentry)0x0) {
-                    /* try { // try from 004c06b8 to 005c06c7 has its CatchHandler @ 004c0ddc */
-    (**(code **)(**(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28) + 0x20))
-              (*(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28),param_1,param_3,8);
-                    /* try { // try from 004c06cc to 005c06d3 has its CatchHandler @ 004c0dd8 */
-    uVar2 = uVar1 | 4;
-    if (extraout_x1 != -1) {
-      uVar2 = uVar1;
-    }
-                    /* try { // try from 004c06d4 to 005c06e7 has its CatchHandler @ 004c0dc0 */
-    ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),
-                    *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) | uVar2)
-    ;
-  }
-  return this;
-}
-
-
-// ==== 004c2d90  seekg  size=172
-
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::seekg(std::__ndk1::fpos<mbstate_t>) */
-
-basic_istream *
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekg
-          (basic_istream *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  uint uVar1;
-  uint uVar2;
-  long extraout_x1;
-  sentry local_28 [8];
-  
-  uVar1 = *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) & 0xfffffffd
-  ;
-  ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),uVar1);
-  sentry::sentry(local_28,param_1,true);
-  if (local_28[0] != (sentry)0x0) {
-    (**(code **)(**(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28) + 0x28))
-              (*(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28),param_2,param_3,8);
-    uVar2 = uVar1 | 4;
-    if (extraout_x1 != -1) {
-      uVar2 = uVar1;
-    }
-    ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                    *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) |
-                    uVar2);
-  }
-  return param_1;
-}
-
-
-// ==== 004c2e90  seekg  size=172
-
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t> >::seekg(long long,
-   std::__ndk1::ios_base::seekdir) */
-
-basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> * __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekg
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,undefined8 param_1,
-          undefined4 param_3)
-
-{
-  uint uVar1;
-  uint uVar2;
-  long extraout_x1;
-  sentry local_28 [8];
-  
-  uVar1 = *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) & 0xfffffffd;
-  ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),uVar1);
-  sentry::sentry(local_28,(basic_istream *)this,true);
-  if (local_28[0] != (sentry)0x0) {
-    (**(code **)(**(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28) + 0x20))
-              (*(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28),param_1,param_3,8);
-    uVar2 = uVar1 | 4;
-    if (extraout_x1 != -1) {
-      uVar2 = uVar1;
-    }
-    ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),
-                    *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) | uVar2)
-    ;
-  }
-  return this;
-}
-
-
-// ==== 004bd774  seekoff  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::seekoff(long long,
-   std::__ndk1::ios_base::seekdir, unsigned int) */
-
-undefined1  [16] std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::seekoff(void)
-
-{
-  return ZEXT816(0xffffffffffffffff) << 0x40;
-}
-
-
-// ==== 004bdd6c  seekoff  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::seekoff(long long,
-   std::__ndk1::ios_base::seekdir, unsigned int) */
-
-undefined1  [16]
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekoff(void)
-
-{
-  return ZEXT816(0xffffffffffffffff) << 0x40;
-}
-
-
-// ==== 004c7398  seekoff  size=248
-
-/* std::__ndk1::basic_stringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::seekoff(long long, std::__ndk1::ios_base::seekdir, unsigned int) */
-
-undefined1  [16] __thiscall
-std::__ndk1::basic_stringbuf<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-seekoff(basic_stringbuf<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this,
-       long param_1,uint param_3,uint param_4)
-
-{
-  basic_stringbuf<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar1;
-  undefined1 auVar2 [16];
-  ulong uVar3;
-  ulong uVar4;
-  ulong uVar5;
-  ulong uVar6;
-  ulong uVar7;
-  
-  uVar5 = *(ulong *)(this + 0x30);
-  uVar4 = *(ulong *)(this + 0x58);
-  if (*(ulong *)(this + 0x58) < uVar5) {
-    *(ulong *)(this + 0x58) = uVar5;
-    uVar4 = uVar5;
-  }
-                    /* catch() { ... } // from try @ 004c71c4 with catch @ 004c73c0 */
-  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
-    if (uVar4 == 0) {
-      uVar6 = 0;
-      if (param_3 != 0) goto LAB_004c73f4;
-LAB_004c741c:
-      uVar7 = (ulong)param_3;
+  else {
+    uVar3 = (**(code **)((this[1].vftablePtr)->~QuickbootVRSuspendedState + 0x20))();
+    uVar2 = local_5c;
+    if (((uVar3 & 1) == 0) || (local_5c != 0x100)) {
+      uVar6 = local_5c;
+      if (0xff < local_5c) {
+        uVar6 = 0x100;
+      }
+      if (uVar6 != 0) {
+        uVar3 = (ulong)uVar6;
+        pvVar5 = param_1;
+        do {
+          uVar4 = (**(code **)((this[1].vftablePtr)->~QuickbootVRSuspendedState + 0x28))
+                            (this[1].vftablePtr,pvVar5,param_2);
+          if ((uVar4 & 1) == 0) goto LAB_0047fa28;
+          uVar3 = uVar3 - 1;
+          pvVar5 = (void *)((long)pvVar5 + 0x10);
+        } while (uVar3 != 0);
+      }
+      if (uVar6 < local_5c) {
+        do {
+          uVar3 = (**(code **)((this[1].vftablePtr)->~QuickbootVRSuspendedState + 0x28))
+                            (this[1].vftablePtr,auStack_70,param_2);
+          if ((uVar3 & 1) == 0) goto LAB_0047fa28;
+          uVar6 = uVar6 + 1;
+        } while (uVar6 < local_5c);
+      }
+      else if (uVar2 < 0x100) {
+        memset((void *)((long)param_1 + (ulong)(uVar6 << 4)),0,(ulong)(0xff - uVar6) * 0x10 + 0x10);
+      }
+      uVar2 = 1;
     }
     else {
-      pbVar1 = this + 0x41;
-      if (((byte)this[0x40] & 1) != 0) {
-        pbVar1 = *(basic_stringbuf<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                   **)(this + 0x50);
-      }
-      uVar6 = uVar4 - (long)pbVar1;
-      if (param_3 == 0) goto LAB_004c741c;
-LAB_004c73f4:
-      uVar7 = uVar6;
-      if (param_3 != 2) {
-                    /* catch() { ... } // from try @ 004c712c with catch @ 004c7400 */
-        if (param_3 != 1) goto LAB_004c73c8;
-        if ((param_4 >> 3 & 1) == 0) {
-          uVar7 = uVar5 - *(long *)(this + 0x28);
-        }
-        else {
-          uVar7 = *(long *)(this + 0x18) - *(long *)(this + 0x10);
-        }
-      }
-    }
-    uVar7 = uVar7 + param_1;
-    uVar3 = 0xffffffffffffffff;
-                    /* catch() { ... } // from try @ 004c7094 with catch @ 004c7440 */
-    if (((long)uVar7 < 0) || ((long)uVar6 < (long)uVar7)) goto LAB_004c73cc;
-    if ((uVar7 == 0) ||
-       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
-        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
-      if ((param_4 >> 3 & 1) != 0) {
-        *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar7;
-        *(ulong *)(this + 0x20) = uVar4;
-      }
-      uVar3 = uVar7;
-      if ((param_4 >> 4 & 1) != 0) {
-                    /* catch() { ... } // from try @ 004c7038 with catch @ 004c7480 */
-                    /* catch() { ... } // from try @ 004c6fec with catch @ 004c7488 */
-        *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar7;
-      }
-      goto LAB_004c73cc;
+      uVar2 = FUN_002f5ff8(param_2,param_1,(long)(this[1].vftablePtr)->GetFullName << 8);
     }
   }
-LAB_004c73c8:
-  uVar3 = 0xffffffffffffffff;
-LAB_004c73cc:
-  auVar2._8_8_ = 0;
-  auVar2._0_8_ = uVar3;
-  return auVar2 << 0x40;
-}
-
-
-// ==== 004c847c  seekoff  size=188
-
-/* std::__ndk1::basic_filebuf<char, std::__ndk1::char_traits<char> >::seekoff(long long,
-   std::__ndk1::ios_base::seekdir, unsigned int) */
-
-undefined1  [16]
-std::__ndk1::basic_filebuf<char,std::__ndk1::char_traits<char>>::seekoff
-          (long *param_1,long param_2,uint param_3)
-
-{
-  int iVar1;
-  int iVar2;
-  long lVar3;
-  __off_t _Var4;
-  undefined1 auVar5 [16];
-  
-                    /* try { // try from 004c847c to 005c8487 has its CatchHandler @ 004c84c4 */
-                    /* try { // try from 004c8488 to 005c84cb has its CatchHandler @ 004c8364 */
-  if ((long *)param_1[0x10] == (long *)0x0) {
+  if (*(long *)(lVar1 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
-    FUN_004c811c();
+    __stack_chk_fail();
   }
-  iVar1 = (**(code **)(*(long *)param_1[0x10] + 0x30))();
-  if ((param_1[0xf] != 0) && ((param_2 == 0 || (0 < iVar1)))) {
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004c842c with catch @ 004c84c4
-                       catch(type#1 @ 00000000) { ... } // from try @ 004c8454 with catch @ 004c84c4
-                       catch(type#1 @ 00000000) { ... } // from try @ 004c847c with catch @ 004c84c4
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004c83cc with catch @ 004c84c8
-                       catch(type#1 @ 00000000) { ... } // from try @ 004c83f8 with catch @ 004c84c8
-                        */
-                    /* catch() { ... } // from try @ 004c856c with catch @ 004c84cc */
-    iVar2 = (**(code **)(*param_1 + 0x30))(param_1);
-    lVar3 = 0;
-    _Var4 = -1;
-    if ((2 < param_3) || (iVar2 != 0)) goto LAB_004c8510;
-    _Var4 = iVar1 * param_2;
-    if (iVar1 < 1) {
-      _Var4 = 0;
-    }
-    iVar1 = fseeko((FILE *)param_1[0xf],_Var4,param_3);
-    if (iVar1 == 0) {
-      _Var4 = ftello((FILE *)param_1[0xf]);
-      lVar3 = param_1[0x11];
-      goto LAB_004c8510;
-    }
-  }
-  lVar3 = 0;
-  _Var4 = -1;
-LAB_004c8510:
-  auVar5._8_8_ = _Var4;
-  auVar5._0_8_ = lVar3;
-  return auVar5;
+  return uVar2 & 1;
 }
 
 
-// ==== 004c4980  seekp  size=152
+// ==== 0047f790  reflect::TypeInfo_CArray<XrColor4f,256ul>::~TypeInfo_CArray  size=4
 
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
-   >::seekp(std::__ndk1::fpos<mbstate_t>) */
-
-basic_ostream *
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::seekp
-          (basic_ostream *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  long extraout_x1;
-  sentry asStack_30 [16];
-  
-                    /* try { // try from 004c4994 to 005c49ab has its CatchHandler @ 004c4c84 */
-  sentry::sentry(asStack_30,param_1);
-                    /* try { // try from 004c49cc to 005c49d7 has its CatchHandler @ 004c4c50 */
-                    /* try { // try from 004c49dc to 005c49e7 has its CatchHandler @ 004c4c38 */
-  if ((((byte)param_1[*(long *)(*(long *)param_1 + -0x18) + 0x20] & 5) == 0) &&
-     ((**(code **)(**(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28) + 0x28))
-                (*(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28),param_2,param_3,
-                 0x10), extraout_x1 == -1)) {
-    ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                    *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) |
-                    4);
-  }
-  sentry::~sentry(asStack_30);
-                    /* try { // try from 004c4a08 to 005c4a1f has its CatchHandler @ 004c4c34 */
-  return param_1;
-}
-
-
-// ==== 004c4a30  seekp  size=152
-
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >::seekp(long long,
-   std::__ndk1::ios_base::seekdir) */
-
-basic_ostream<char,std::__ndk1::char_traits<char>> * __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::seekp
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this,undefined8 param_1,
-          undefined4 param_3)
-
-{
-  long extraout_x1;
-  sentry asStack_30 [16];
-  
-  sentry::sentry(asStack_30,(basic_ostream *)this);
-  if ((((byte)this[*(long *)(*(long *)this + -0x18) + 0x20] & 5) == 0) &&
-     ((**(code **)(**(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28) + 0x20))
-                (*(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28),param_1,param_3,0x10),
-     extraout_x1 == -1)) {
-    ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),
-                    *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) | 4);
-  }
-  sentry::~sentry(asStack_30);
-                    /* try { // try from 004c4ab4 to 005c4acb has its CatchHandler @ 004c4c1c */
-  return this;
-}
-
-
-// ==== 004c64f0  seekp  size=152
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::seekp(std::__ndk1::fpos<mbstate_t>) */
-
-basic_ostream *
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekp
-          (basic_ostream *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  long extraout_x1;
-  sentry asStack_30 [16];
-  
-  sentry::sentry(asStack_30,param_1);
-                    /* try { // try from 004c6548 to 005c657f has its CatchHandler @ 004c6548
-                       catch() { ... } // from try @ 004c6548 with catch @ 004c6548
-                       catch() { ... } // from try @ 004c6584 with catch @ 004c6548 */
-  if ((((byte)param_1[*(long *)(*(long *)param_1 + -0x18) + 0x20] & 5) == 0) &&
-     ((**(code **)(**(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28) + 0x28))
-                (*(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28),param_2,param_3,
-                 0x10), extraout_x1 == -1)) {
-    ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                    *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) |
-                    4);
-  }
-  sentry::~sentry(asStack_30);
-                    /* try { // try from 004c6580 to 005c6583 has its CatchHandler @ 004c65a0 */
-                    /* try { // try from 004c6584 to 005c65bf has its CatchHandler @ 004c6548 */
-  return param_1;
-}
-
-
-// ==== 004c65a0  seekp  size=152
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >::seekp(long long,
-   std::__ndk1::ios_base::seekdir) */
-
-basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> * __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekp
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,undefined8 param_1,
-          undefined4 param_3)
-
-{
-  long extraout_x1;
-  sentry asStack_30 [16];
-  
-                    /* catch() { ... } // from try @ 004c6580 with catch @ 004c65a0 */
-  sentry::sentry(asStack_30,(basic_ostream *)this);
-  if ((((byte)this[*(long *)(*(long *)this + -0x18) + 0x20] & 5) == 0) &&
-     ((**(code **)(**(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28) + 0x20))
-                (*(long **)(this + *(long *)(*(long *)this + -0x18) + 0x28),param_1,param_3,0x10),
-     extraout_x1 == -1)) {
-    ios_base::clear((ios_base *)(this + *(long *)(*(long *)this + -0x18)),
-                    *(uint *)((ios_base *)(this + *(long *)(*(long *)this + -0x18)) + 0x20) | 4);
-  }
-  sentry::~sentry(asStack_30);
-  return this;
-}
-
-
-// ==== 004bd780  seekpos  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char>
-   >::seekpos(std::__ndk1::fpos<mbstate_t>, unsigned int) */
-
-undefined1  [16] std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::seekpos(void)
-
-{
-  return ZEXT816(0xffffffffffffffff) << 0x40;
-}
-
-
-// ==== 004bdd78  seekpos  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::seekpos(std::__ndk1::fpos<mbstate_t>, unsigned int) */
-
-undefined1  [16]
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::seekpos(void)
-
-{
-                    /* try { // try from 004bdd7c to 005bdd8b has its CatchHandler @ 004bf2cc */
-  return ZEXT816(0xffffffffffffffff) << 0x40;
-}
-
-
-// ==== 004c8538  seekpos  size=100
-
-/* std::__ndk1::basic_filebuf<char, std::__ndk1::char_traits<char>
-   >::seekpos(std::__ndk1::fpos<mbstate_t>, unsigned int) */
-
-undefined1  [16] __thiscall
-std::__ndk1::basic_filebuf<char,std::__ndk1::char_traits<char>>::seekpos
-          (basic_filebuf<char,std::__ndk1::char_traits<char>> *this,undefined8 param_2,
-          __off_t param_3)
-
-{
-  int iVar1;
-  undefined1 auVar2 [16];
-  
-                    /* try { // try from 004c8554 to 005c856b has its CatchHandler @ 004c8688 */
-                    /* try { // try from 004c856c to 005c869b has its CatchHandler @ 004c84cc */
-  if (((*(long *)(this + 0x78) == 0) || (iVar1 = (**(code **)(*(long *)this + 0x30))(), iVar1 != 0))
-     || (iVar1 = fseeko(*(FILE **)(this + 0x78),param_3,0), iVar1 != 0)) {
-    param_2 = 0;
-    param_3 = -1;
-  }
-  else {
-    *(undefined8 *)(this + 0x88) = param_2;
-  }
-  auVar2._8_8_ = param_3;
-  auVar2._0_8_ = param_2;
-  return auVar2;
-}
-
-
-// ==== 004be0d0  sentry  size=364
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char>
-   >::sentry::sentry(std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char> >&, bool) */
+/* reflect::TypeInfo_CArray<XrColor4f, 256ul>::~TypeInfo_CArray() */
 
 void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::sentry::sentry
-          (sentry *this,basic_istream *param_1,bool param_2)
+reflect::TypeInfo_CArray<XrColor4f,256ul>::~TypeInfo_CArray(TypeInfo_CArray<XrColor4f,256ul> *this)
 
 {
-  ios_base *this_00;
-  byte bVar1;
-  uint uVar2;
-  long lVar3;
-  ulong uVar4;
-  undefined8 local_30;
-  long *local_28;
-  
-  *this = (sentry)0x0;
-                    /* try { // try from 004be0ec to 005be0fb has its CatchHandler @ 004bf398 */
-  this_00 = (ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18));
-  if (*(uint *)(this_00 + 0x20) != 0) {
-    ios_base::clear(this_00,*(uint *)(this_00 + 0x20) | 4);
-    return;
-  }
-                    /* try { // try from 004be10c to 005be11b has its CatchHandler @ 004bf500 */
-  if (*(basic_ostream<char,std::__ndk1::char_traits<char>> **)(this_00 + 0x88) !=
-      (basic_ostream<char,std::__ndk1::char_traits<char>> *)0x0) {
-    basic_ostream<char,std::__ndk1::char_traits<char>>::flush
-              (*(basic_ostream<char,std::__ndk1::char_traits<char>> **)(this_00 + 0x88));
-  }
-                    /* try { // try from 004be130 to 005be13f has its CatchHandler @ 004bf2bc */
-  if ((!param_2) && (((byte)param_1[*(long *)(*(long *)param_1 + -0x18) + 9] >> 4 & 1) != 0)) {
-    ios_base::getloc();
-    lVar3 = locale::use_facet((locale *)&local_28,(id *)ctype<char>::id);
-                    /* try { // try from 004be150 to 005be15f has its CatchHandler @ 004bf4fc */
-    locale::~locale((locale *)&local_28);
-    local_28 = *(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28);
-    local_30 = 0;
-                    /* try { // try from 004be174 to 005be183 has its CatchHandler @ 004bf2b8 */
-    while (uVar4 = FUN_004c9178(&local_28,&local_30), (uVar4 & 1) == 0) {
-      if ((byte *)local_28[3] == (byte *)local_28[4]) {
-        uVar2 = (**(code **)(*local_28 + 0x48))();
-        if ((uVar2 >> 7 & 1) != 0) break;
-      }
-      else {
-        bVar1 = *(byte *)local_28[3];
-        uVar2 = (uint)bVar1;
-                    /* try { // try from 004be194 to 005be1a3 has its CatchHandler @ 004bf4f8 */
-        if ((char)bVar1 < '\0') break;
-      }
-                    /* try { // try from 004be1b8 to 005be1c7 has its CatchHandler @ 004bf394 */
-      if ((*(ulong *)(*(long *)(lVar3 + 0x10) + (ulong)(uVar2 & 0xff) * 8) & 1) == 0) break;
-      if (local_28[3] == local_28[4]) {
-                    /* try { // try from 004be1d8 to 005be1e7 has its CatchHandler @ 004bf4f4 */
-        (**(code **)(*local_28 + 0x50))();
-      }
-      else {
-        local_28[3] = local_28[3] + 1;
-      }
-    }
-    uVar4 = FUN_004c9178(&local_28,&local_30);
-    if ((uVar4 & 1) != 0) {
-                    /* try { // try from 004be1fc to 005be20b has its CatchHandler @ 004bf390 */
-      ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                      *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20)
-                      | 6);
-    }
-  }
-                    /* try { // try from 004be21c to 005be22b has its CatchHandler @ 004bf4f0 */
-  *this = (sentry)(*(int *)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x20) == 0);
+  (*(code *)PTR_free_00524af0)();
   return;
 }
 
 
-// ==== 004c08c0  sentry  size=440
+// ==== 0047ffcc  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetFullName  size=268
 
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::sentry::sentry(std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t> >&, bool)
-    */
+/* reflect::TypeInfo_CArray<unsigned char, 1048576ul>::GetFullName() const */
 
 void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::sentry::sentry
-          (sentry *this,basic_istream *param_1,bool param_2)
-
-{
-  ios_base *this_00;
-  undefined4 uVar1;
-  int iVar2;
-  long *plVar3;
-  ulong uVar4;
-  long *plVar5;
-  locale alStack_38 [8];
-  
-  *this = (sentry)0x0;
-  this_00 = (ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18));
-  if (*(uint *)(this_00 + 0x20) != 0) {
-                    /* try { // try from 004c08f0 to 005c08ff has its CatchHandler @ 004c0ddc */
-    ios_base::clear(this_00,*(uint *)(this_00 + 0x20) | 4);
-    return;
-  }
-                    /* try { // try from 004c0904 to 005c090b has its CatchHandler @ 004c0d6c */
-                    /* try { // try from 004c090c to 005c091f has its CatchHandler @ 004c0d68 */
-  if (*(basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> **)(this_00 + 0x88) !=
-      (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *)0x0) {
-    basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::flush
-              (*(basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> **)(this_00 + 0x88));
-  }
-  if ((!param_2) && (((byte)param_1[*(long *)(*(long *)param_1 + -0x18) + 9] >> 4 & 1) != 0)) {
-    ios_base::getloc();
-                    /* try { // try from 004c0938 to 005c0947 has its CatchHandler @ 004c0d64 */
-    plVar3 = (long *)locale::use_facet(alStack_38,(id *)ctype<wchar_t>::id);
-    locale::~locale(alStack_38);
-    plVar5 = *(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28);
-    while (plVar5 != (long *)0x0) {
-      if ((int *)plVar5[3] == (int *)plVar5[4]) {
-                    /* try { // try from 004c0980 to 005c0987 has its CatchHandler @ 004c0d60 */
-        iVar2 = (**(code **)(*plVar5 + 0x48))(plVar5);
-      }
-      else {
-        iVar2 = *(int *)plVar5[3];
-      }
-      if (iVar2 == -1) break;
-      if ((undefined4 *)plVar5[3] == (undefined4 *)plVar5[4]) {
-        uVar1 = (**(code **)(*plVar5 + 0x48))(plVar5);
-                    /* try { // try from 004c09bc to 005c09c3 has its CatchHandler @ 004c0d5c */
-      }
-      else {
-        uVar1 = *(undefined4 *)plVar5[3];
-      }
-                    /* try { // try from 004c09c4 to 005c09d7 has its CatchHandler @ 004c0d58 */
-      uVar4 = (**(code **)(*plVar3 + 0x18))(plVar3,1,uVar1);
-      if ((uVar4 & 1) == 0) {
-        if ((int *)plVar5[3] == (int *)plVar5[4]) {
-          iVar2 = (**(code **)(*plVar5 + 0x48))(plVar5);
-        }
-        else {
-          iVar2 = *(int *)plVar5[3];
-        }
-        if (iVar2 != -1) goto LAB_004c0a48;
-        break;
-      }
-      if (plVar5[3] == plVar5[4]) {
-                    /* try { // try from 004c09f0 to 005c09ff has its CatchHandler @ 004c0d54 */
-        (**(code **)(*plVar5 + 0x50))(plVar5);
-      }
-      else {
-        plVar5[3] = plVar5[3] + 4;
-      }
-    }
-                    /* try { // try from 004c0a38 to 005c0a3f has its CatchHandler @ 004c0d50 */
-    ios_base::clear((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)),
-                    *(uint *)((ios_base *)(param_1 + *(long *)(*(long *)param_1 + -0x18)) + 0x20) |
-                    6);
-  }
-LAB_004c0a48:
-  *this = (sentry)(*(int *)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x20) == 0);
-                    /* try { // try from 004c0a74 to 005c0a7b has its CatchHandler @ 004c0d4c */
-  return;
-}
-
-
-// ==== 004c30e8  sentry  size=64
-
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
-   >::sentry::sentry(std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >&) */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::sentry::sentry
-          (sentry *this,basic_ostream *param_1)
-
-{
-  *this = (sentry)0x0;
-  *(basic_ostream **)(this + 8) = param_1;
-                    /* try { // try from 004c3104 to 005c329b has its CatchHandler @ 004c3104
-                       catch() { ... } // from try @ 004c3104 with catch @ 004c3104
-                       catch() { ... } // from try @ 004c32a8 with catch @ 004c3104
-                       catch() { ... } // from try @ 004c32e4 with catch @ 004c3104 */
-  if (*(int *)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x20) == 0) {
-    if (*(basic_ostream<char,std::__ndk1::char_traits<char>> **)
-         (param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x88) !=
-        (basic_ostream<char,std::__ndk1::char_traits<char>> *)0x0) {
-      flush(*(basic_ostream<char,std::__ndk1::char_traits<char>> **)
-             (param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x88));
-    }
-    *this = (sentry)0x1;
-  }
-  return;
-}
-
-
-// ==== 004c4c38  sentry  size=64
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::sentry::sentry(std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >&) */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::sentry::sentry
-          (sentry *this,basic_ostream *param_1)
-
-{
-                    /* catch() { ... } // from try @ 004c49dc with catch @ 004c4c38 */
-  *this = (sentry)0x0;
-  *(basic_ostream **)(this + 8) = param_1;
-                    /* catch() { ... } // from try @ 004c49cc with catch @ 004c4c50 */
-  if (*(int *)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x20) == 0) {
-    if (*(basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> **)
-         (param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x88) !=
-        (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *)0x0) {
-      flush(*(basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> **)
-             (param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x88));
-    }
-    *this = (sentry)0x1;
-  }
-  return;
-}
-
-
-// ==== 0048a2b4  setAnchorExtFunctionPtrs  size=32
-
-/* arvr::setAnchorExtFunctionPtrs(arvr::AnchorExtFuncs) */
-
-void arvr::setAnchorExtFunctionPtrs(void *param_1)
-
-{
-  DAT_00551eb8 = 1;
-  memcpy(&DAT_00551ec0,param_1,0xb8);
-  return;
-}
-
-
-// ==== 0048fe7c  setLogTag  size=20
-
-/* arvr::logging::setLogTag(char const*) */
-
-void arvr::logging::setLogTag(char *param_1)
-
-{
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  assign((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-         &DAT_00552000,param_1);
-  return;
-}
-
-
-// ==== 0043e384  setThreadId  size=8
-
-/* dumpsys_log::DumpsysEvent::setThreadId(std::__ndk1::__thread_id) */
-
-void __thiscall dumpsys_log::DumpsysEvent::setThreadId(DumpsysEvent *this,undefined8 param_2)
-
-{
-  *(undefined8 *)(this + 0x20) = param_2;
-  return;
-}
-
-
-// ==== 0043e374  setTimestamp  size=8
-
-/* dumpsys_log::DumpsysEvent::setTimestamp(OSSDK::Sensors::v3::Timestamp<OSSDK::Sensors::v3::TheProcessingClock>)
-    */
-
-void __thiscall dumpsys_log::DumpsysEvent::setTimestamp(DumpsysEvent *this,undefined8 param_2)
-
-{
-  *(undefined8 *)(this + 0x18) = param_2;
-  return;
-}
-
-
-// ==== 0043e3b4  setTimestamp  size=8
-
-/* dumpsys_log::BasicDumpsysEvent::setTimestamp(OSSDK::Sensors::v3::Timestamp<OSSDK::Sensors::v3::TheProcessingClock>)
-    */
-
-void __thiscall
-dumpsys_log::BasicDumpsysEvent::setTimestamp(BasicDumpsysEvent *this,undefined8 param_2)
-
-{
-  *(undefined8 *)(this + 0x10) = param_2;
-  return;
-}
-
-
-// ==== 004efcec  set_exception  size=136
-
-/* std::__ndk1::__assoc_sub_state::set_exception(std::exception_ptr) */
-
-void __thiscall
-std::__ndk1::__assoc_sub_state::set_exception(__assoc_sub_state *this,exception_ptr *param_2)
-
-{
-  long lVar1;
-  undefined8 local_38;
-  
-                    /* catch() { ... } // from try @ 004efacc with catch @ 004efcf4 */
-                    /* catch() { ... } // from try @ 004efaa4 with catch @ 004efcf8 */
-  mutex::lock((mutex *)(this + 0x18));
-  if (((byte)this[0x70] & 1) == 0) {
-    local_38 = 0;
-    lVar1 = *(long *)(this + 0x10);
-    exception_ptr::~exception_ptr((exception_ptr *)&local_38);
-    if (lVar1 == 0) {
-      exception_ptr::operator=((exception_ptr *)(this + 0x10),param_2);
-      *(uint *)(this + 0x70) = *(uint *)(this + 0x70) | 4;
-      condition_variable::notify_all((condition_variable *)(this + 0x40));
-      mutex::unlock((mutex *)(this + 0x18));
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(2);
-}
-
-
-// ==== 004f022c  set_exception  size=64
-
-/* std::__ndk1::promise<void>::set_exception(std::exception_ptr) */
-
-void __thiscall
-std::__ndk1::promise<void>::set_exception(promise<void> *this,exception_ptr *param_2)
-
-{
-  __assoc_sub_state *p_Var1;
-  exception_ptr aeStack_18 [8];
-  
-  p_Var1 = *(__assoc_sub_state **)this;
-  if (p_Var1 != (__assoc_sub_state *)0x0) {
-                    /* try { // try from 004f0240 to 005f0243 has its CatchHandler @ 004f05c8 */
-    exception_ptr::exception_ptr(aeStack_18,param_2);
-                    /* try { // try from 004f0248 to 005f024b has its CatchHandler @ 004f05c4 */
-    __assoc_sub_state::set_exception(p_Var1,aeStack_18);
-                    /* try { // try from 004f0254 to 005f025f has its CatchHandler @ 004f05c0 */
-    exception_ptr::~exception_ptr(aeStack_18);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-                    /* try { // try from 004f0268 to 005f0273 has its CatchHandler @ 004f05bc */
-  FUN_004efc04(3);
-}
-
-
-// ==== 004efd88  set_exception_at_thread_exit  size=136
-
-/* std::__ndk1::__assoc_sub_state::set_exception_at_thread_exit(std::exception_ptr) */
-
-void __thiscall
-std::__ndk1::__assoc_sub_state::set_exception_at_thread_exit
-          (__assoc_sub_state *this,exception_ptr *param_2)
-
-{
-  pthread_key_t *ppVar1;
-  __assoc_sub_state *p_Var2;
-  long lVar3;
-  undefined8 local_38;
-  
-                    /* try { // try from 004efda4 to 005efde3 has its CatchHandler @ 004efda4
-                       catch() { ... } // from try @ 004efda4 with catch @ 004efda4
-                       catch() { ... } // from try @ 004efe1c with catch @ 004efda4 */
-  mutex::lock((mutex *)(this + 0x18));
-  if (((byte)this[0x70] & 1) == 0) {
-    local_38 = 0;
-    lVar3 = *(long *)(this + 0x10);
-    exception_ptr::~exception_ptr((exception_ptr *)&local_38);
-    if (lVar3 == 0) {
-      exception_ptr::operator=((exception_ptr *)(this + 0x10),param_2);
-      ppVar1 = (pthread_key_t *)__thread_local_data();
-      p_Var2 = pthread_getspecific(*ppVar1);
-                    /* try { // try from 004efde4 to 005efe1b has its CatchHandler @ 004efe78 */
-      __thread_struct::__make_ready_at_thread_exit(p_Var2);
-      mutex::unlock((mutex *)(this + 0x18));
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(2);
-}
-
-
-// ==== 004f029c  set_exception_at_thread_exit  size=64
-
-/* std::__ndk1::promise<void>::set_exception_at_thread_exit(std::exception_ptr) */
-
-void __thiscall
-std::__ndk1::promise<void>::set_exception_at_thread_exit(promise<void> *this,exception_ptr *param_2)
-
-{
-  __assoc_sub_state *p_Var1;
-  exception_ptr aeStack_18 [8];
-  
-  p_Var1 = *(__assoc_sub_state **)this;
-  if (p_Var1 != (__assoc_sub_state *)0x0) {
-    exception_ptr::exception_ptr(aeStack_18,param_2);
-    __assoc_sub_state::set_exception_at_thread_exit(p_Var1,aeStack_18);
-    exception_ptr::~exception_ptr(aeStack_18);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(3);
-}
-
-
-// ==== 004fd50c  set_new_handler  size=24
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* std::set_new_handler(void (*)()) */
-
-void std::set_new_handler(_func_void *param_1)
-
-{
-                    /* try { // try from 004fd514 to 005fd557 has its CatchHandler @ 004fd514
-                       catch() { ... } // from try @ 004fd514 with catch @ 004fd514
-                       catch() { ... } // from try @ 004fd5b0 with catch @ 004fd514 */
-  FUN_005060e0(param_1,&__cxa_new_handler);
-  return;
-}
-
-
-// ==== 004fd68c  set_terminate  size=40
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* std::set_terminate(void (*)()) */
-
-void std::set_terminate(_func_void *param_1)
-
-{
-  code *pcVar1;
-  
-  pcVar1 = FUN_004fd534;
-  if (param_1 != (_func_void *)0x0) {
-    pcVar1 = param_1;
-  }
-  FUN_005060e0(pcVar1,&__cxa_terminate_handler);
-  return;
-}
-
-
-// ==== 004fd664  set_unexpected  size=40
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* std::set_unexpected(void (*)()) */
-
-void std::set_unexpected(_func_void *param_1)
-
-{
-  code *pcVar1;
-  
-  pcVar1 = FUN_004fd64c;
-  if (param_1 != (_func_void *)0x0) {
-    pcVar1 = param_1;
-  }
-  FUN_005060e0(pcVar1,&__cxa_unexpected_handler);
-  return;
-}
-
-
-// ==== 004efb80  set_value  size=112
-
-/* std::__ndk1::__assoc_sub_state::set_value() */
-
-void __thiscall std::__ndk1::__assoc_sub_state::set_value(__assoc_sub_state *this)
-
-{
-  long lVar1;
-  undefined8 local_28;
-  
-  mutex::lock((mutex *)(this + 0x18));
-  if (((byte)this[0x70] & 1) == 0) {
-    lVar1 = *(long *)(this + 0x10);
-    local_28 = 0;
-    exception_ptr::~exception_ptr((exception_ptr *)&local_28);
-    if (lVar1 == 0) {
-                    /* try { // try from 004efbc0 to 005efbcb has its CatchHandler @ 004efcb8 */
-      *(uint *)(this + 0x70) = *(uint *)(this + 0x70) | 5;
-      condition_variable::notify_all((condition_variable *)(this + 0x40));
-      mutex::unlock((mutex *)(this + 0x18));
-                    /* try { // try from 004efbe4 to 005efbef has its CatchHandler @ 004efcb4 */
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(2);
-}
-
-
-// ==== 004f0210  set_value  size=28
-
-/* std::__ndk1::promise<void>::set_value() */
-
-void __thiscall std::__ndk1::promise<void>::set_value(promise<void> *this)
-
-{
-  if (*(__assoc_sub_state **)this != (__assoc_sub_state *)0x0) {
-    __assoc_sub_state::set_value(*(__assoc_sub_state **)this);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(3);
-}
-
-
-// ==== 004efc60  set_value_at_thread_exit  size=120
-
-/* std::__ndk1::__assoc_sub_state::set_value_at_thread_exit() */
-
-void __thiscall std::__ndk1::__assoc_sub_state::set_value_at_thread_exit(__assoc_sub_state *this)
-
-{
-  pthread_key_t *ppVar1;
-  __assoc_sub_state *p_Var2;
-  long lVar3;
-  undefined8 local_28;
-  
-                    /* try { // try from 004efc74 to 005efc9f has its CatchHandler @ 004efcb4 */
-  mutex::lock((mutex *)(this + 0x18));
-  if (((byte)this[0x70] & 1) == 0) {
-    lVar3 = *(long *)(this + 0x10);
-    local_28 = 0;
-    exception_ptr::~exception_ptr((exception_ptr *)&local_28);
-    if (lVar3 == 0) {
-                    /* try { // try from 004efca0 to 005efd0b has its CatchHandler @ 004efa34 */
-      *(uint *)(this + 0x70) = *(uint *)(this + 0x70) | 1;
-      ppVar1 = (pthread_key_t *)__thread_local_data();
-      p_Var2 = pthread_getspecific(*ppVar1);
-                    /* catch() { ... } // from try @ 004efb0c with catch @ 004efcb0 */
-                    /* catch() { ... } // from try @ 004efbe4 with catch @ 004efcb4
-                       catch() { ... } // from try @ 004efc74 with catch @ 004efcb4 */
-      __thread_struct::__make_ready_at_thread_exit(p_Var2);
-                    /* catch() { ... } // from try @ 004efbc0 with catch @ 004efcb8 */
-                    /* catch() { ... } // from try @ 004efaf0 with catch @ 004efcbc */
-      mutex::unlock((mutex *)(this + 0x18));
-                    /* catch() { ... } // from try @ 004efb54 with catch @ 004efcc0
-                       catch() { ... } // from try @ 004efc08 with catch @ 004efcc0 */
-      return;
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(2);
-}
-
-
-// ==== 004f0280  set_value_at_thread_exit  size=28
-
-/* std::__ndk1::promise<void>::set_value_at_thread_exit() */
-
-void __thiscall std::__ndk1::promise<void>::set_value_at_thread_exit(promise<void> *this)
-
-{
-  if (*(__assoc_sub_state **)this != (__assoc_sub_state *)0x0) {
-    __assoc_sub_state::set_value_at_thread_exit(*(__assoc_sub_state **)this);
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_004efc04(3);
-}
-
-
-// ==== 004bd770  setbuf  size=4
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::setbuf(char*, long) */
-
-void std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::setbuf
-               (char *param_1,long param_2)
-
-{
-  return;
-}
-
-
-// ==== 004bdd68  setbuf  size=4
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::setbuf(wchar_t*, long)
-    */
-
-void std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::setbuf
-               (wchar_t *param_1,long param_2)
-
-{
-  return;
-}
-
-
-// ==== 004c8388  setbuf  size=244
-
-/* std::__ndk1::basic_filebuf<char, std::__ndk1::char_traits<char> >::setbuf(char*, long) */
-
-basic_filebuf<char,std::__ndk1::char_traits<char>> * __thiscall
-std::__ndk1::basic_filebuf<char,std::__ndk1::char_traits<char>>::setbuf
-          (basic_filebuf<char,std::__ndk1::char_traits<char>> *this,char *param_1,long param_2)
-
-{
-  basic_filebuf<char,std::__ndk1::char_traits<char>> bVar1;
-  void *pvVar2;
-  
-  *(undefined8 *)(this + 0x28) = 0;
-  *(undefined8 *)(this + 0x20) = 0;
-  *(undefined8 *)(this + 0x38) = 0;
-  *(undefined8 *)(this + 0x30) = 0;
-  *(undefined8 *)(this + 0x18) = 0;
-  *(undefined8 *)(this + 0x10) = 0;
-  if ((this[0xa0] != (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0) &&
-     (*(void **)(this + 0x40) != (void *)0x0)) {
-    operator_delete__(*(void **)(this + 0x40));
-  }
-                    /* try { // try from 004c83cc to 005c83d3 has its CatchHandler @ 004c84c8 */
-  if ((this[0xa1] != (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0) &&
-     (*(void **)(this + 0x68) != (void *)0x0)) {
-    operator_delete__(*(void **)(this + 0x68));
-  }
-                    /* try { // try from 004c83d4 to 005c83f7 has its CatchHandler @ 004c8364 */
-  *(long *)(this + 0x60) = param_2;
-  if ((ulong)param_2 < 9) {
-                    /* try { // try from 004c83f8 to 005c8403 has its CatchHandler @ 004c84c8 */
-    bVar1 = this[0xa2];
-                    /* try { // try from 004c8404 to 005c842b has its CatchHandler @ 004c8364 */
-    this[0xa0] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0;
-    *(basic_filebuf<char,std::__ndk1::char_traits<char>> **)(this + 0x40) = this + 0x58;
-    *(undefined8 *)(this + 0x60) = 8;
-  }
-  else {
-    bVar1 = this[0xa2];
-    if ((param_1 != (char *)0x0) &&
-       (bVar1 != (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0)) {
-      *(char **)(this + 0x40) = param_1;
-      this[0xa0] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0;
-      goto LAB_004c8414;
-    }
-    pvVar2 = operator_new__(param_2);
-                    /* try { // try from 004c842c to 005c8433 has its CatchHandler @ 004c84c4 */
-    *(void **)(this + 0x40) = pvVar2;
-    this[0xa0] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x1;
-                    /* try { // try from 004c8434 to 005c8453 has its CatchHandler @ 004c8364 */
-  }
-  if (bVar1 == (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0) {
-    if (param_2 < 9) {
-      param_2 = 8;
-    }
-    *(long *)(this + 0x70) = param_2;
-    if (param_1 != (char *)0x0) {
-      *(char **)(this + 0x68) = param_1;
-      this[0xa1] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0;
-      return this;
-                    /* try { // try from 004c8454 to 005c845b has its CatchHandler @ 004c84c4 */
-    }
-    pvVar2 = operator_new__(param_2);
-                    /* try { // try from 004c845c to 005c847b has its CatchHandler @ 004c8364 */
-    *(void **)(this + 0x68) = pvVar2;
-    this[0xa1] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x1;
-    return this;
-  }
-LAB_004c8414:
-  this[0xa1] = (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0;
-  *(undefined8 *)(this + 0x68) = 0;
-  *(undefined8 *)(this + 0x70) = 0;
-  return this;
-}
-
-
-// ==== 004bd744  setg  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::setg(char*, char*, char*) */
-
-void __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::setg
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this,char *param_1,char *param_2,
-          char *param_3)
-
-{
-  *(char **)(this + 0x10) = param_1;
-  *(char **)(this + 0x18) = param_2;
-                    /* try { // try from 004bd748 to 005bd757 has its CatchHandler @ 004bf590 */
-  *(char **)(this + 0x20) = param_3;
-  return;
-}
-
-
-// ==== 004bdd3c  setg  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::setg(wchar_t*,
-   wchar_t*, wchar_t*) */
-
-void __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::setg
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,wchar_t *param_1,
-          wchar_t *param_2,wchar_t *param_3)
-
-{
-  *(wchar_t **)(this + 0x10) = param_1;
-  *(wchar_t **)(this + 0x18) = param_2;
-  *(wchar_t **)(this + 0x20) = param_3;
-  return;
-}
-
-
-// ==== 004bd760  setp  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::setp(char*, char*) */
-
-void __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::setp
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this,char *param_1,char *param_2)
-
-{
-  *(char **)(this + 0x28) = param_1;
-  *(char **)(this + 0x30) = param_1;
-  *(char **)(this + 0x38) = param_2;
-  return;
-}
-
-
-// ==== 004bdd58  setp  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::setp(wchar_t*,
-   wchar_t*) */
-
-void __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::setp
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,wchar_t *param_1,
-          wchar_t *param_2)
-
-{
-                    /* try { // try from 004bdd58 to 005bdd67 has its CatchHandler @ 004bf538 */
-  *(wchar_t **)(this + 0x28) = param_1;
-  *(wchar_t **)(this + 0x30) = param_1;
-  *(wchar_t **)(this + 0x38) = param_2;
-  return;
-}
-
-
-// ==== 004bd4b4  sgetc  size=32
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sgetc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sgetc
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this)
+reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetFullName
+          (TypeInfo_CArray<unsigned_char,1048576ul> *this,undefined1 param_1 [16],undefined8 param_2
+          ,undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,undefined8 param_11
+          ,undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
 
 {
   ulong uVar1;
-  
-  if (*(byte **)(this + 0x18) != *(byte **)(this + 0x20)) {
-    return (ulong)**(byte **)(this + 0x18);
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bd4d0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (**(code **)(*(long *)this + 0x48))();
-  return uVar1;
-}
-
-
-// ==== 004bdab4  sgetc  size=32
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sgetc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sgetc
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ulong uVar1;
-  
-                    /* try { // try from 004bdabc to 005bdacb has its CatchHandler @ 004bf55c */
-  if (*(uint **)(this + 0x18) != *(uint **)(this + 0x20)) {
-    return (ulong)**(uint **)(this + 0x18);
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bdad0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (**(code **)(*(long *)this + 0x48))();
-  return uVar1;
-}
-
-
-// ==== 004bd4d4  sgetn  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sgetn(char*, long) */
-
-void std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sgetn
-               (char *param_1,long param_2)
-
-{
-                    /* WARNING: Could not recover jumptable at 0x004bd4dc. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)param_1 + 0x40))();
-  return;
-}
-
-
-// ==== 004bdad4  sgetn  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sgetn(wchar_t*, long)
-    */
-
-void std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sgetn
-               (wchar_t *param_1,long param_2)
-
-{
-                    /* WARNING: Could not recover jumptable at 0x004bdadc. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)param_1 + 0x40))();
-  return;
-}
-
-
-// ==== 00488dc8  shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*)>  size=84
-
-/* std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>::shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent,
-   void 
-   (*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*)>(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,
-   void (*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),
-   std::__ndk1::enable_if<__compatible_with<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent,
-   OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>::value,
-   std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>::__nat>::type) */
-
-void std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>::
-     shared_ptr<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*)>
-               (undefined8 *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  undefined8 *puVar1;
-  
-  *param_1 = param_2;
-  puVar1 = operator_new(0x28);
-  puVar1[2] = 0;
-  puVar1[3] = param_2;
-  puVar1[4] = param_3;
-  *puVar1 = &PTR____shared_weak_count_0051b788;
-  puVar1[1] = 0;
-  param_1[1] = puVar1;
-  return;
-}
-
-
-// ==== 0048777c  shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler,void(*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*)>  size=84
-
-/* std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>::shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler,
-   void 
-   (*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*)>(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*,
-   void (*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*),
-   std::__ndk1::enable_if<__compatible_with<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler,
-   OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>::value,
-   std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>::__nat>::type) */
-
-void std::__ndk1::shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>::
-     shared_ptr<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler,void(*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*)>
-               (undefined8 *param_1,undefined8 param_2,undefined8 param_3)
-
-{
-  undefined8 *puVar1;
-  
-  *param_1 = param_2;
-  puVar1 = operator_new(0x28);
-  puVar1[2] = 0;
-  puVar1[3] = param_2;
-  puVar1[4] = param_3;
-  *puVar1 = &PTR____shared_weak_count_0051b568;
-  puVar1[1] = 0;
-  param_1[1] = puVar1;
-  return;
-}
-
-
-// ==== 00442f28  shouldTimeOut  size=8
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::WaitForever::shouldTimeOut() */
-
-undefined8
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::WaitForever::
-shouldTimeOut(void)
-
-{
-  return 0;
-}
-
-
-// ==== 00442f6c  shouldTimeOut  size=8
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::WaitNever::shouldTimeOut() */
-
-undefined8
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::WaitNever::
-shouldTimeOut(void)
-
-{
-  return 1;
-}
-
-
-// ==== 004bd794  showmanyc  size=8
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::showmanyc() */
-
-undefined8 std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::showmanyc(void)
-
-{
-  return 0;
-}
-
-
-// ==== 004bdd8c  showmanyc  size=8
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::showmanyc() */
-
-undefined8 std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::showmanyc(void)
-
-{
-  return 0;
-}
-
-
-// ==== 004526c8  size  size=112
-
-/* folly::dynamic::size() const */
-
-ulong __thiscall folly::dynamic::size(dynamic *this)
-
-{
-  int iVar1;
-  ulong uVar2;
-  
-  iVar1 = *(int *)this;
-  if (iVar1 == 6) {
-    if (((byte)this[8] & 1) == 0) {
-      uVar2 = (ulong)((byte)this[8] >> 1);
-    }
-    else {
-      uVar2 = *(ulong *)(this + 0x10);
-    }
-  }
-  else if (iVar1 == 5) {
-    uVar2 = *(ulong *)(this + 0x20);
-  }
-  else {
-    if (iVar1 != 1) {
-                    /* WARNING: Subroutine does not return */
-      FUN_002e4490("array/object/string");
-    }
-    uVar2 = (*(long *)(this + 0x10) - *(long *)(this + 8) >> 4) * -0x5555555555555555;
-  }
-  return uVar2;
-}
-
-
-// ==== 004ef58c  sleep_for  size=112
-
-/* std::__ndk1::this_thread::sleep_for(std::__ndk1::chrono::duration<long long,
-   std::__ndk1::ratio<1l, 1000000000l> > const&) */
-
-void std::__ndk1::this_thread::sleep_for(duration *param_1)
-
-{
-  int iVar1;
-  int *piVar2;
-  timespec local_20;
-  
-                    /* catch() { ... } // from try @ 004ef47c with catch @ 004ef58c */
-  local_20.tv_nsec = *(long *)param_1;
-  if (0 < local_20.tv_nsec) {
-    local_20.tv_sec = (ulong)local_20.tv_nsec / 1000000000;
-    local_20.tv_nsec = (ulong)local_20.tv_nsec % 1000000000;
-    do {
-                    /* try { // try from 004ef5cc to 005ef63b has its CatchHandler @ 004ef5cc
-                       catch(type#1 @ 00000000) { ... } // from try @ 004ef5cc with catch @ 004ef5cc
-                       catch(type#1 @ 00000000) { ... } // from try @ 004ef9b4 with catch @ 004ef5cc
-                       catch(type#1 @ 00000000) { ... } // from try @ 004efa28 with catch @ 004ef5cc
-                        */
-      iVar1 = nanosleep(&local_20,&local_20);
-      if (iVar1 != -1) {
-        return;
-      }
-      piVar2 = (int *)__errno();
-    } while (*piVar2 == 4);
-  }
-  return;
-}
-
-
-// ==== 00443060  slotValueIsThis  size=16
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::slotValueIsThis(unsigned long) */
-
-bool __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::
-slotValueIsThis(SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> *this
-               ,ulong param_1)
-
-{
-  return (SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> *)
-         (param_1 & 0xfffffffffffffffe) == this;
-}
-
-
-// ==== 004bd428  snextc  size=100
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::snextc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::snextc
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ulong uVar1;
-  byte *pbVar2;
-  byte *pbVar3;
-  
-  pbVar2 = *(byte **)(this + 0x20);
-  if (*(byte **)(this + 0x18) == pbVar2) {
-    uVar1 = (**(code **)(*(long *)this + 0x50))(this);
-    if ((int)uVar1 == -1) {
-      return uVar1;
-    }
-    pbVar3 = *(byte **)(this + 0x18);
-    pbVar2 = *(byte **)(this + 0x20);
-  }
-  else {
-    pbVar3 = *(byte **)(this + 0x18) + 1;
-    *(byte **)(this + 0x18) = pbVar3;
-  }
-  if (pbVar3 != pbVar2) {
-    return (ulong)*pbVar3;
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bd488. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (**(code **)(*(long *)this + 0x48))(this);
-  return uVar1;
-}
-
-
-// ==== 004bda24  snextc  size=104
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::snextc() */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::snextc
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  uint *puVar1;
-  ulong uVar2;
-  
-  puVar1 = *(uint **)(this + 0x18);
-                    /* try { // try from 004bda34 to 005bda43 has its CatchHandler @ 004bf564 */
-  if (puVar1 == *(uint **)(this + 0x20)) {
-    uVar2 = (**(code **)(*(long *)this + 0x50))(this);
-  }
-  else {
-    *(uint **)(this + 0x18) = puVar1 + 1;
-    uVar2 = (ulong)*puVar1;
-  }
-                    /* try { // try from 004bda58 to 005bda67 has its CatchHandler @ 004bf2e8 */
-  if ((int)uVar2 != -1) {
-    if (*(uint **)(this + 0x18) == *(uint **)(this + 0x20)) {
-                    /* try { // try from 004bda78 to 005bda87 has its CatchHandler @ 004bf560 */
-                    /* WARNING: Could not recover jumptable at 0x004bda88. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-      uVar2 = (**(code **)(*(long *)this + 0x48))(this);
-      return uVar2;
-    }
-    uVar2 = (ulong)**(uint **)(this + 0x18);
-  }
-  return uVar2;
-}
-
-
-// ==== 00489380  sophusSE3ToMatrix<double>  size=164
-
-/* void mr::sophusSE3ToMatrix<double>(Sophus::SE3<double, 0> const&, double*) */
-
-void mr::sophusSE3ToMatrix<double>(SE3 *param_1,double *param_2)
-
-{
-  long lVar1;
-  undefined1 local_c0 [136];
+  long lVar2;
+  undefined1 auVar3 [16];
+  void *pvVar4;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar5;
+  undefined8 *puVar6;
+  undefined8 *in_x8;
+  undefined8 in_d0;
+  undefined8 uVar7;
+  undefined8 in_register_00005008;
+  undefined8 uVar8;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  byte local_80 [8];
+  ulong local_78;
+  void *local_70;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_68 [16];
+  void *local_58;
+  ulong local_50;
+  undefined8 uStack_48;
+  void *local_40;
   long local_38;
   
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  Sophus::SE3Base<Sophus::SE3<double,0>>::matrix((SE3Base<Sophus::SE3<double,0>> *)param_1);
-  memcpy(param_2,local_c0,0x80);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  auVar3._8_8_ = in_register_00005008;
+  auVar3._0_8_ = in_d0;
+  FUN_002ca5f0(auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_68,"CArray<",
+               param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+                    /* try { // try from 00480010 to 0048001b has its CatchHandler @ 00480108 */
+  auVar3 = (**(code **)((this[1].vftablePtr)->~NoWarning + 0x10))(local_80);
+  uVar1 = (ulong)(local_80[0] >> 1);
+  pvVar4 = (void *)((ulong)local_80 | 1);
+  if ((local_80[0] & 1) != 0) {
+    uVar1 = local_78;
+    pvVar4 = local_70;
   }
+                    /* try { // try from 00480038 to 0048003f has its CatchHandler @ 004800f0 */
+  pbVar5 = std::__ndk1::
+           basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                     (auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,local_68,pvVar4,uVar1);
+  local_40 = *(void **)(pbVar5 + 0x10);
+  uStack_48 = *(undefined8 *)(pbVar5 + 8);
+  local_50 = *(ulong *)pbVar5;
+  auVar3 = *(undefined1 (*) [16])pbVar5;
+  *(undefined8 *)(pbVar5 + 8) = 0;
+  *(undefined8 *)(pbVar5 + 0x10) = 0;
+  *(undefined8 *)pbVar5 = 0;
+                    /* try { // try from 00480058 to 00480067 has its CatchHandler @ 004800d8 */
+  puVar6 = (undefined8 *)
+           std::__ndk1::
+           basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::append
+                     (auVar3,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                      (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                       *)&local_50,">");
+  uVar8 = puVar6[1];
+  uVar7 = *puVar6;
+  in_x8[2] = puVar6[2];
+  in_x8[1] = uVar8;
+  *in_x8 = uVar7;
+  puVar6[1] = 0;
+  puVar6[2] = 0;
+  *puVar6 = 0;
+  if ((local_50 & 1) != 0) {
+    operator_delete(local_40);
+  }
+  if ((local_80[0] & 1) != 0) {
+    operator_delete(local_70);
+  }
+  if (((byte)local_68[0] & 1) != 0) {
+    operator_delete(local_58);
+  }
+  if (*(long *)(lVar2 + 0x28) != local_38) {
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
+    __stack_chk_fail();
+  }
+  return;
 }
 
 
-// ==== 004894b8  sophusSE3ToMatrix<float>  size=152
+// ==== 00480124  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetMinStorageSize  size=44
 
-/* void mr::sophusSE3ToMatrix<float>(Sophus::SE3<float, 0> const&, float*) */
+/* reflect::TypeInfo_CArray<unsigned char, 1048576ul>::GetMinStorageSize() const */
 
-void mr::sophusSE3ToMatrix<float>(SE3 *param_1,float *param_2)
+ulong __thiscall
+reflect::TypeInfo_CArray<unsigned_char,1048576ul>::GetMinStorageSize
+          (TypeInfo_CArray<unsigned_char,1048576ul> *this)
 
 {
   long lVar1;
-  long lVar2;
-  undefined4 local_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 local_60;
-  undefined4 uStack_5c;
-  undefined4 local_58;
-  undefined4 uStack_54;
-  undefined4 local_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
+  
+  lVar1 = (**(code **)((this[1].vftablePtr)->~NoWarning + 0x18))();
+  return lVar1 << 0x14 | 4;
+}
+
+
+// ==== 0047ff20  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::TypeInfo_CArray<unsigned_char,1048576ul>  size=144
+
+/* reflect::TypeInfoMgr<unsigned char [1048576]>::GetTypeInfo() */
+
+TypeInfo_CArray<unsigned_char,1048576ul> * __thiscall
+reflect::TypeInfo_CArray<unsigned_char,1048576ul>::TypeInfo_CArray<unsigned_char,1048576ul>
+          (TypeInfo_CArray<unsigned_char,1048576ul> *this,undefined8 param_1,undefined8 param_2,
+          undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  uint uVar3;
+  TypeInfo_TriviallyCopyable *pTVar4;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  
+  if ((*PTR_typeInfo_00523f80 & 1) == 0) {
+    uVar3 = __cxa_guard_acquire(PTR_typeInfo_00523f80,param_1,param_2,param_3,param_4,param_5,
+                                param_6,param_7);
+    puVar2 = PTR_vtable_00523f90;
+    puVar1 = PTR_typeInfo_00523f88;
+    if (uVar3 != 0) {
+      *(char **)(PTR_typeInfo_00523f88 + 8) = "CArray<>";
+      *(undefined8 *)(puVar1 + 0x10) = 0x100000;
+      *(undefined4 *)(puVar1 + 0x18) = 0xeea9aa81;
+      puVar1[0x1c] = 0;
+      *(undefined **)puVar1 = puVar2 + 0x10;
+                    /* try { // try from 0047ff98 to 0047ff9b has its CatchHandler @ 0047ffb0 */
+      pTVar4 = reflect::TypeInfo_TriviallyCopyable::TypeInfo_TriviallyCopyable
+                         ((TypeInfo_TriviallyCopyable *)(ulong)uVar3,extraout_x1,param_2,param_3,
+                          param_4,param_5,param_6,param_7);
+      *(TypeInfo_TriviallyCopyable **)(puVar1 + 0x20) = pTVar4;
+      __cxa_guard_release((undefined4 *)PTR_typeInfo_00523f80,extraout_x1_00,param_2,param_3,param_4
+                          ,param_5,param_6,param_7);
+    }
+  }
+  return (TypeInfo_CArray<unsigned_char,1048576ul> *)PTR_typeInfo_00523f88;
+}
+
+
+// ==== 00480150  reflect::TypeInfo_CArray<unsigned_char,1048576ul>::serialize  size=368
+
+/* reflect::TypeInfo_CArray<unsigned char, 1048576ul>::serialize(void*, reflect::Serializer&) */
+
+uint __thiscall
+reflect::TypeInfo_CArray<unsigned_char,1048576ul>::serialize
+          (TypeInfo_CArray<unsigned_char,1048576ul> *this,void *param_1,long *param_2)
+
+{
+  long lVar1;
+  uint uVar2;
+  ulong uVar3;
+  ulong uVar4;
+  void *pvVar5;
+  uint uVar6;
+  undefined1 auStack_60 [4];
+  uint local_5c;
+  long local_58;
   
   lVar1 = tpidr_el0;
-  lVar2 = *(long *)(lVar1 + 0x28);
-  Sophus::SE3Base<Sophus::SE3<float,0>>::matrix3x4();
-  *(ulong *)(param_2 + 2) = CONCAT44(uStack_4c,local_58);
-  *(ulong *)param_2 = CONCAT44(uStack_64,local_70);
-  *(ulong *)(param_2 + 6) = CONCAT44(uStack_48,uStack_54);
-  *(ulong *)(param_2 + 4) = CONCAT44(local_60,uStack_6c);
-  *(ulong *)(param_2 + 10) = CONCAT44(uStack_44,local_50);
-  *(ulong *)(param_2 + 8) = CONCAT44(uStack_5c,uStack_68);
-  param_2[0xe] = 0.0;
-  param_2[0xf] = 1.0;
-  param_2[0xc] = 0.0;
-  param_2[0xd] = 0.0;
-  if (*(long *)(lVar1 + 0x28) == lVar2) {
-    return;
+  local_58 = *(long *)(lVar1 + 0x28);
+  local_5c = 0x100000;
+  uVar2 = FUN_002f5ff8(param_2,&local_5c,4);
+  if ((uVar2 & 1) == 0) {
+LAB_00480260:
+    uVar2 = 0;
   }
+  else {
+    uVar3 = (**(code **)((this[1].vftablePtr)->~NoWarning + 0x20))();
+    uVar2 = local_5c;
+    if (((uVar3 & 1) == 0) || (local_5c != 0x100000)) {
+      uVar6 = local_5c;
+      if (0xfffff < local_5c) {
+        uVar6 = 0x100000;
+      }
+      if (uVar6 != 0) {
+        uVar3 = (ulong)uVar6;
+        pvVar5 = param_1;
+        do {
+          uVar4 = (**(code **)((this[1].vftablePtr)->~NoWarning + 0x28))
+                            (this[1].vftablePtr,pvVar5,param_2);
+          if ((uVar4 & 1) == 0) goto LAB_00480260;
+          uVar3 = uVar3 - 1;
+          pvVar5 = (void *)((long)pvVar5 + 1);
+        } while (uVar3 != 0);
+      }
+      if (uVar6 < local_5c) {
+        do {
+          uVar3 = (**(code **)((this[1].vftablePtr)->~NoWarning + 0x28))
+                            (this[1].vftablePtr,auStack_60,param_2);
+          if ((uVar3 & 1) == 0) goto LAB_00480260;
+          uVar6 = uVar6 + 1;
+        } while (uVar6 < local_5c);
+      }
+      else if (uVar2 >> 0x14 == 0) {
+        memset((void *)((long)param_1 + (ulong)uVar6),0,(ulong)(0xfffff - uVar6) + 1);
+      }
+      uVar2 = 1;
+    }
+    else {
+      uVar2 = FUN_002f5ff8(param_2,param_1,(long)(this[1].vftablePtr)->GetFullName << 0x14);
+    }
+  }
+  if (*(long *)(lVar1 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00489348  sophusSE3ToQuatTrans<double>  size=28
-
-/* void mr::sophusSE3ToQuatTrans<double>(Sophus::SE3<double, 0> const&, double*, double*) */
-
-void mr::sophusSE3ToQuatTrans<double>(SE3 *param_1,double *param_2,double *param_3)
-
-{
-  double dVar1;
-  double dVar2;
-  double dVar3;
-  
-  dVar1 = *(double *)param_1;
-  dVar3 = *(double *)(param_1 + 0x18);
-  dVar2 = *(double *)(param_1 + 0x10);
-  param_2[1] = *(double *)(param_1 + 8);
-  *param_2 = dVar1;
-  param_2[3] = dVar3;
-  param_2[2] = dVar2;
-  dVar1 = *(double *)(param_1 + 0x20);
-  dVar2 = *(double *)(param_1 + 0x30);
-  param_3[1] = *(double *)(param_1 + 0x28);
-  *param_3 = dVar1;
-  param_3[2] = dVar2;
-  return;
-}
-
-
-// ==== 00489364  sophusSE3ToQuatTrans<float>  size=28
-
-/* void mr::sophusSE3ToQuatTrans<float>(Sophus::SE3<float, 0> const&, float*, float*) */
-
-void mr::sophusSE3ToQuatTrans<float>(SE3 *param_1,float *param_2,float *param_3)
-
-{
-  undefined8 uVar1;
-  float fVar2;
-  
-  uVar1 = *(undefined8 *)param_1;
-  *(undefined8 *)(param_2 + 2) = *(undefined8 *)(param_1 + 8);
-  *(undefined8 *)param_2 = uVar1;
-  fVar2 = *(float *)(param_1 + 0x18);
-  *(undefined8 *)param_3 = *(undefined8 *)(param_1 + 0x10);
-  param_3[2] = fVar2;
-  return;
-}
-
-
-// ==== 00489330  sophusSE3ToQuaternion<double>  size=12
-
-/* void mr::sophusSE3ToQuaternion<double>(Sophus::SE3<double, 0> const&, double*) */
-
-void mr::sophusSE3ToQuaternion<double>(SE3 *param_1,double *param_2)
-
-{
-  double dVar1;
-  double dVar2;
-  double dVar3;
-  
-  dVar1 = *(double *)param_1;
-  dVar3 = *(double *)(param_1 + 0x18);
-  dVar2 = *(double *)(param_1 + 0x10);
-  param_2[1] = *(double *)(param_1 + 8);
-  *param_2 = dVar1;
-  param_2[3] = dVar3;
-  param_2[2] = dVar2;
-  return;
-}
-
-
-// ==== 0048933c  sophusSE3ToQuaternion<float>  size=12
-
-/* void mr::sophusSE3ToQuaternion<float>(Sophus::SE3<float, 0> const&, float*) */
-
-void mr::sophusSE3ToQuaternion<float>(SE3 *param_1,float *param_2)
-
-{
-  undefined8 uVar1;
-  
-  uVar1 = *(undefined8 *)param_1;
-  *(undefined8 *)(param_2 + 2) = *(undefined8 *)(param_1 + 8);
-  *(undefined8 *)param_2 = uVar1;
-  return;
-}
-
-
-// ==== 00489308  sophusSE3ToTranslation<double>  size=20
-
-/* void mr::sophusSE3ToTranslation<double>(Sophus::SE3<double, 0> const&, double*) */
-
-void mr::sophusSE3ToTranslation<double>(SE3 *param_1,double *param_2)
-
-{
-  double dVar1;
-  double dVar2;
-  
-  dVar1 = *(double *)(param_1 + 0x20);
-  dVar2 = *(double *)(param_1 + 0x30);
-  param_2[1] = *(double *)(param_1 + 0x28);
-  *param_2 = dVar1;
-  param_2[2] = dVar2;
-  return;
-}
-
-
-// ==== 0048931c  sophusSE3ToTranslation<float>  size=20
-
-/* void mr::sophusSE3ToTranslation<float>(Sophus::SE3<float, 0> const&, float*) */
-
-void mr::sophusSE3ToTranslation<float>(SE3 *param_1,float *param_2)
-
-{
-  float fVar1;
-  
-  fVar1 = *(float *)(param_1 + 0x18);
-  *(undefined8 *)param_2 = *(undefined8 *)(param_1 + 0x10);
-  param_2[2] = fVar1;
-  return;
-}
-
-
-// ==== 00423a24  span<std::__ndk1::vector<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::allocator<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>>,void>  size=36
-
-/* gsl::span<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> const,
-   18446744073709551615ul>::span<std::__ndk1::vector<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   std::__ndk1::allocator<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> > >,
-   void>(std::__ndk1::vector<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,
-   std::__ndk1::allocator<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag> > >&) */
-
-void __thiscall
-gsl::span<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>const,18446744073709551615ul>::
-span<std::__ndk1::vector<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>,std::__ndk1::allocator<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>>>,void>
-          (span<OSSDK::Uuid<OSSDK::Tracking::Env::v8::AnchorUuidTag>const,18446744073709551615ul>
-           *this,vector *param_1)
-
-{
-  storage_type<gsl::details::extent_type<18446744073709551615ul>>::storage_type<unsigned_long>
-            ((storage_type<gsl::details::extent_type<18446744073709551615ul>> *)this,
-             *(Uuid **)param_1,*(long *)(param_1 + 8) - (long)*(Uuid **)param_1 >> 4);
-  return;
-}
-
-
-// ==== 004bd4e0  sputbackc  size=52
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sputbackc(char) */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sputbackc
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this,char param_1)
-
-{
-  ulong uVar1;
-  byte *pbVar2;
-  
-                    /* try { // try from 004bd4f0 to 005bd4ff has its CatchHandler @ 004bd580 */
-  if ((*(long *)(this + 0x10) != *(long *)(this + 0x18)) &&
-     (pbVar2 = (byte *)(*(long *)(this + 0x18) + -1), *pbVar2 == param_1)) {
-    *(byte **)(this + 0x18) = pbVar2;
-                    /* try { // try from 004bd500 to 005bd52f has its CatchHandler @ 004bd4a0 */
-    return (ulong)*pbVar2;
+    __stack_chk_fail();
   }
-                    /* WARNING: Could not recover jumptable at 0x004bd510. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (**(code **)(*(long *)this + 0x58))(this,param_1);
-  return uVar1;
-}
-
-
-// ==== 004bdae0  sputbackc  size=48
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sputbackc(wchar_t) */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sputbackc
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,wchar_t param_1)
-
-{
-  ulong uVar1;
-  wchar_t *pwVar2;
-  
-                    /* try { // try from 004bdae0 to 005bdaef has its CatchHandler @ 004bf2e0 */
-  if ((*(long *)(this + 0x10) != *(long *)(this + 0x18)) &&
-     (pwVar2 = (wchar_t *)(*(long *)(this + 0x18) + -4), *pwVar2 == param_1)) {
-    *(wchar_t **)(this + 0x18) = pwVar2;
-                    /* try { // try from 004bdb00 to 005bdb0f has its CatchHandler @ 004bf558 */
-    return (ulong)(uint)*pwVar2;
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bdb0c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (**(code **)(*(long *)this + 0x58))();
-  return uVar1;
-}
-
-
-// ==== 004bd540  sputc  size=56
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sputc(char) */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sputc
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this,char param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  
-                    /* try { // try from 004bd540 to 005bd59b has its CatchHandler @ 004bd4a0 */
-  pcVar1 = *(char **)(this + 0x30);
-  if (pcVar1 != *(char **)(this + 0x38)) {
-    *(char **)(this + 0x30) = pcVar1 + 1;
-    *pcVar1 = param_1;
-    return (ulong)(byte)param_1;
-  }
-                    /* WARNING: Could not recover jumptable at 0x004bd574. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)(*(long *)this + 0x68))(this,param_1);
-  return uVar2;
-}
-
-
-// ==== 004bdb3c  sputc  size=52
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sputc(wchar_t) */
-
-ulong __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sputc
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this,wchar_t param_1)
-
-{
-  wchar_t *pwVar1;
-  ulong uVar2;
-  
-  pwVar1 = *(wchar_t **)(this + 0x30);
-                    /* try { // try from 004bdb44 to 005bdb53 has its CatchHandler @ 004bf554 */
-  if (pwVar1 != *(wchar_t **)(this + 0x38)) {
-    *(wchar_t **)(this + 0x30) = pwVar1 + 1;
-    *pwVar1 = param_1;
-    return (ulong)(uint)param_1;
-  }
-                    /* try { // try from 004bdb68 to 005bdb77 has its CatchHandler @ 004bf2d8 */
-                    /* WARNING: Could not recover jumptable at 0x004bdb6c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar2 = (**(code **)(*(long *)this + 0x68))(this);
-  return uVar2;
-}
-
-
-// ==== 004bd578  sputn  size=12
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::sputn(char const*, long) */
-
-void std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::sputn
-               (char *param_1,long param_2)
-
-{
-                    /* catch() { ... } // from try @ 004bd530 with catch @ 004bd57c */
-                    /* WARNING: Could not recover jumptable at 0x004bd580. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-                    /* catch() { ... } // from try @ 004bd4f0 with catch @ 004bd580 */
-  (**(code **)(*(long *)param_1 + 0x60))();
-  return;
-}
-
-
-// ==== 004bdb70  sputn  size=12
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::sputn(wchar_t const*,
-   long) */
-
-void std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::sputn
-               (wchar_t *param_1,long param_2)
-
-{
-                    /* WARNING: Could not recover jumptable at 0x004bdb78. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)param_1 + 0x60))();
-  return;
+  return uVar2 & 1;
 }
 
 

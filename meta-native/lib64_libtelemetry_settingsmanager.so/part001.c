@@ -19,14 +19,14 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00104e38  TelemetrySettingsManager  size=316
+// ==== 00104e38  OVR::OS::Telemetry::TelemetrySettingsManager::TelemetrySettingsManager  size=316
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::TelemetrySettingsManager(std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>,
    std::shared_ptr<OVR::OS::Telemetry::IStorageCache>) */
 
 void __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::TelemetrySettingsManager
-          (TelemetrySettingsManager *this,undefined8 *param_2,undefined8 *param_3)
+          (TelemetrySettingsManager *this,undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined *puVar1;
@@ -47,16 +47,16 @@ OVR::OS::Telemetry::TelemetrySettingsManager::TelemetrySettingsManager
   puVar1 = PTR_vtable_00108290 + 0x10;
   *(undefined **)(this + 8) = PTR_vtable_00108290 + 0xb8;
   *(undefined **)this = puVar1;
-  *(undefined8 *)(this + 0x10) = *param_2;
-  *(undefined8 *)(this + 0x18) = param_2[1];
-  *param_2 = 0;
-  param_2[1] = 0;
+  *(undefined8 *)(this + 0x10) = *param_1;
+  *(undefined8 *)(this + 0x18) = param_1[1];
+  *param_1 = 0;
+  param_1[1] = 0;
   pKVar6 = (KeyValueDispatch *)operator_new(0x30);
   std::string::string<decltype(nullptr)>(local_50,PTR_kTelemetryServiceSetting_00108298);
-  plStack_58 = (long *)param_3[1];
-  local_60 = *param_3;
-  *param_3 = 0;
-  param_3[1] = 0;
+  plStack_58 = (long *)param_2[1];
+  local_60 = *param_2;
+  *param_2 = 0;
+  param_2[1] = 0;
   OVR::OS::Telemetry::KeyValueDispatch::KeyValueDispatch(pKVar6,1,local_50,&local_60);
   *(KeyValueDispatch **)(this + 0x20) = pKVar6;
   if (plStack_58 != (long *)0x0) {
@@ -106,13 +106,8 @@ OVR::OS::Telemetry::TelemetrySettingsManager::TelemetrySettingsManager
 }
 
 
-// ==== 00104f74  syncSettings  size=620
+// ==== 00104f74  OVR::OS::Telemetry::TelemetrySettingsManager::syncSettings  size=620
 
-/* WARNING: Removing unreachable block (ram,0x0010504c) */
-/* WARNING: Removing unreachable block (ram,0x00105050) */
-/* WARNING: Removing unreachable block (ram,0x00105058) */
-/* WARNING: Removing unreachable block (ram,0x00105060) */
-/* WARNING: Removing unreachable block (ram,0x00105064) */
 /* OVR::OS::Telemetry::TelemetrySettingsManager::syncSettings() */
 
 bool __thiscall
@@ -122,100 +117,123 @@ OVR::OS::Telemetry::TelemetrySettingsManager::syncSettings(TelemetrySettingsMana
   long *plVar1;
   char cVar2;
   long lVar3;
-  bool bVar4;
-  undefined4 uVar5;
-  uint uVar6;
-  Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-  *this_00;
-  long lVar7;
-  long lVar8;
-  long *plVar9;
-  undefined8 local_68;
-  undefined8 local_60;
-  undefined8 local_58;
+  code *pcVar4;
+  bool bVar5;
+  undefined4 uVar6;
+  uint uVar7;
+  ulong uVar8;
+  long lVar9;
+  long *plVar10;
+  long local_68;
+  long *local_60;
+  long local_58;
   code *pcStack_50;
+  long local_48;
   
   lVar3 = tpidr_el0;
-  lVar7 = *(long *)(lVar3 + 0x28);
+  local_48 = *(long *)(lVar3 + 0x28);
   std::mutex::lock();
   if (this[0x29] == (TelemetrySettingsManager)0x0) {
-    this_00 = (Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-               *)(**(code **)(*(long *)this + 0x90))(this,PTR_kPreferencesServiceName_001082a0);
-    if (((ulong)this_00 & 1) == 0) {
-      bVar4 = false;
+    uVar8 = (**(code **)(*(long *)this + 0x90))(this,PTR_kPreferencesServiceName_001082a0);
+    if ((uVar8 & 1) == 0) {
+      bVar5 = false;
     }
     else {
       if (*(long *)(this + 0x10) == 0) {
         OSSDK::internal::
         Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-        ::create(this_00);
+        ::create(&local_58);
         OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::
-        toShared<OSSDK::Settings::v3::ISettingsManager>();
-        if (pcStack_50 != (code *)0x0) {
-          (*pcStack_50)(local_58);
+        toShared<OSSDK::Settings::v3::ISettingsManager>(&local_68,&local_58);
+        pcVar4 = pcStack_50;
+        lVar9 = local_58;
+        local_58 = 0;
+        pcStack_50 = (code *)0x0;
+        if (pcVar4 != (code *)0x0) {
+          (*pcVar4)(lVar9);
         }
-        plVar9 = *(long **)(this + 0x18);
-        *(undefined8 *)(this + 0x10) = local_68;
-        *(undefined8 *)(this + 0x18) = local_60;
-        if (plVar9 != (long *)0x0) {
-          plVar1 = plVar9 + 1;
+        plVar1 = local_60;
+        lVar9 = local_68;
+        local_68 = 0;
+        local_60 = (long *)0x0;
+        plVar10 = *(long **)(this + 0x18);
+        *(long *)(this + 0x10) = lVar9;
+        *(long **)(this + 0x18) = plVar1;
+        if (plVar10 != (long *)0x0) {
+          plVar1 = plVar10 + 1;
           do {
-            lVar8 = *plVar1;
+            lVar9 = *plVar1;
             cVar2 = '\x01';
-            bVar4 = (bool)ExclusiveMonitorPass(plVar1,0x10);
-            if (bVar4) {
-              *plVar1 = lVar8 + -1;
+            bVar5 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+            if (bVar5) {
+              *plVar1 = lVar9 + -1;
               cVar2 = ExclusiveMonitorsStatus();
             }
           } while (cVar2 != '\0');
-          if (lVar8 == 0) {
-            (**(code **)(*plVar9 + 0x10))(plVar9);
+          if (lVar9 == 0) {
+            (**(code **)(*plVar10 + 0x10))(plVar10);
+            std::__shared_weak_count::__release_weak();
+          }
+        }
+        if (local_60 != (long *)0x0) {
+          plVar1 = local_60 + 1;
+          do {
+            lVar9 = *plVar1;
+            cVar2 = '\x01';
+            bVar5 = (bool)ExclusiveMonitorPass(plVar1,0x10);
+            if (bVar5) {
+              *plVar1 = lVar9 + -1;
+              cVar2 = ExclusiveMonitorsStatus();
+            }
+          } while (cVar2 != '\0');
+          if (lVar9 == 0) {
+            (**(code **)(*local_60 + 0x10))(local_60);
             std::__shared_weak_count::__release_weak();
           }
         }
         if (*(long *)(this + 0x10) == 0) {
-          bVar4 = this[0x29] != (TelemetrySettingsManager)0x0;
+          bVar5 = this[0x29] != (TelemetrySettingsManager)0x0;
           goto LAB_00105198;
         }
       }
       getAndSetTelemetryEnabled(this);
       getAndSetTelemetryDeviceId(this);
       getAndSetMarauderDeviceId(this);
-      uVar5 = (**(code **)(**(long **)(this + 0x10) + 0x38))
+      uVar6 = (**(code **)(**(long **)(this + 0x10) + 0x38))
                         (*(long **)(this + 0x10),"managed_device",0xffffffff);
-      *(undefined4 *)(this + 0xec) = uVar5;
-      uVar6 = (**(code **)(**(long **)(this + 0x10) + 8))
+      *(undefined4 *)(this + 0xec) = uVar6;
+      uVar7 = (**(code **)(**(long **)(this + 0x10) + 8))
                         (*(long **)(this + 0x10),"local_account_mode_enabled_v1",0);
-      *(uint *)(this + 0xe8) = uVar6 & 1;
-      uVar6 = (**(code **)(**(long **)(this + 0x10) + 8))
+      *(uint *)(this + 0xe8) = uVar7 & 1;
+      uVar7 = (**(code **)(**(long **)(this + 0x10) + 8))
                         (*(long **)(this + 0x10),"meta_account_checkpointed",0);
-      *(uint *)(this + 0xf0) = uVar6 & 1;
-      uVar5 = (**(code **)(**(long **)(this + 0x10) + 0x38))
+      *(uint *)(this + 0xf0) = uVar7 & 1;
+      uVar6 = (**(code **)(**(long **)(this + 0x10) + 0x38))
                         (*(long **)(this + 0x10),"current_user",0);
-      *(undefined4 *)(this + 0xf4) = uVar5;
+      *(undefined4 *)(this + 0xf4) = uVar6;
       (**(code **)(**(long **)(this + 0x10) + 0x70))(*(long **)(this + 0x10),"telemetry_state",this)
       ;
       (**(code **)(**(long **)(this + 0x10) + 0x70))
                 (*(long **)(this + 0x10),"meta_account_checkpointed",this);
       (**(code **)(**(long **)(this + 0x10) + 0x70))(*(long **)(this + 0x10),"current_user",this);
-      bVar4 = true;
+      bVar5 = true;
       this[0x29] = (TelemetrySettingsManager)0x1;
     }
   }
   else {
-    bVar4 = true;
+    bVar5 = true;
   }
 LAB_00105198:
   std::mutex::unlock();
-  if (*(long *)(lVar3 + 0x28) != lVar7) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
+  if (*(long *)(lVar3 + 0x28) == local_48) {
+    return bVar5;
   }
-  return bVar4;
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 
-// ==== 001051e0  ~shared_ptr  size=88
+// ==== 001051e0  std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>::~shared_ptr  size=88
 
 /* std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>::~shared_ptr() */
 
@@ -252,7 +270,7 @@ std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>::~shared_ptr
 }
 
 
-// ==== 00105238  getAndSetTelemetryEnabled  size=100
+// ==== 00105238  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryEnabled  size=100
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryEnabled() */
 
@@ -275,7 +293,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryEnabled
 }
 
 
-// ==== 0010529c  getAndSetTelemetryDeviceId  size=172
+// ==== 0010529c  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryDeviceId  size=172
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryDeviceId() */
 
@@ -294,7 +312,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryDeviceId
   local_38 = *(long *)(lVar1 + 0x28);
   std::mutex::lock();
   if ((((this[0x70] == (TelemetrySettingsManager)0x0) &&
-       (getStringFromSettingsManager((char *)this), local_40 != '\0')) &&
+       (getStringFromSettingsManager(local_58,(long)this,"device_ent_id"), local_40 != '\0')) &&
       (std::optional<std::string>::emplace<std::string&,void>
                  ((optional<std::string> *)(this + 0x58),local_58), local_40 != '\0')) &&
      (((byte)local_58[0] & 1) != 0)) {
@@ -309,7 +327,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryDeviceId
 }
 
 
-// ==== 00105348  getAndSetMarauderDeviceId  size=640
+// ==== 00105348  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetMarauderDeviceId  size=640
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetMarauderDeviceId() */
 
@@ -321,7 +339,6 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetMarauderDeviceId
   undefined1 *puVar1;
   long lVar2;
   int iVar3;
-  TelemetrySettingsManager *this_00;
   ulong uVar4;
   string *psVar5;
   string local_b0 [16];
@@ -342,7 +359,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetMarauderDeviceId
   local_48 = *(long *)(lVar2 + 0x28);
   std::mutex::lock();
   if (this[0xb8] != (TelemetrySettingsManager)0x0) goto LAB_00105384;
-  getStringFromSettingsManager((char *)this);
+  getStringFromSettingsManager(local_68,(long)this,"marauder_device_id");
   if (local_50 == '\0') {
 LAB_00105424:
     psVar5 = *(string **)(this + 0x20);
@@ -360,10 +377,9 @@ LAB_00105424:
       uVar4 = uStack_78;
     }
     if (uVar4 == 0) {
-      this_00 = (TelemetrySettingsManager *)
-                std::string::compare((ulong)&local_80,0,(char *)0xffffffffffffffff,0x1032be);
-      if ((int)this_00 != 0) goto LAB_00105538;
-      generateMarauderId(this_00);
+      iVar3 = std::string::compare((ulong)&local_80,0,(char *)0xffffffffffffffff,0x1032be);
+      if (iVar3 != 0) goto LAB_00105538;
+      generateMarauderId(local_98);
       if (((byte)local_80._0_1_ & 1) != 0) {
         *local_70 = 0;
         uStack_78 = 0;
@@ -429,7 +445,7 @@ LAB_00105384:
 }
 
 
-// ==== 001055c8  getAndSetTelemetryManagedMode  size=64
+// ==== 001055c8  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryManagedMode  size=64
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryManagedMode() */
 
@@ -447,7 +463,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryManagedMode
 }
 
 
-// ==== 00105608  getAndSetTelemetryLocalAccountModeEnabled  size=68
+// ==== 00105608  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryLocalAccountModeEnabled  size=68
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryLocalAccountModeEnabled() */
 
@@ -465,7 +481,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetTelemetryLocalAccountMode
 }
 
 
-// ==== 0010564c  getAndSetAccountCheckpointed  size=68
+// ==== 0010564c  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetAccountCheckpointed  size=68
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetAccountCheckpointed() */
 
@@ -483,7 +499,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetAccountCheckpointed
 }
 
 
-// ==== 00105690  getAndSetCurrentUser  size=64
+// ==== 00105690  OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetCurrentUser  size=64
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetCurrentUser() */
 
@@ -499,13 +515,12 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getAndSetCurrentUser(TelemetrySett
 }
 
 
-// ==== 001056d0  isServiceRunning  size=260
+// ==== 001056d0  OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning  size=260
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning(char const*) */
 
 bool __thiscall
-OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning
-          (TelemetrySettingsManager *this,char *param_1)
+OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning(undefined8 param_1_00,char *param_2)
 
 {
   long lVar1;
@@ -523,7 +538,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning
     __cxa_guard_release(&DAT_001094f8);
   }
   plVar2 = DAT_001094f0;
-  android::String16::String16(aSStack_48,param_1);
+  android::String16::String16(aSStack_48,param_2);
   (**(code **)(*plVar2 + 0x28))(&local_40,plVar2,aSStack_48);
   if (local_40 != (long *)0x0) {
     android::RefBase::decStrong((void *)((long)local_40 + *(long *)(*local_40 + -0x18)));
@@ -537,7 +552,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::isServiceRunning
 }
 
 
-// ==== 001057d4  ~sp  size=32
+// ==== 001057d4  android::sp<android::IServiceManager>::~sp  size=32
 
 /* android::sp<android::IServiceManager>::~sp() */
 
@@ -555,7 +570,7 @@ void __thiscall android::sp<android::IServiceManager>::~sp(sp<android::IServiceM
 }
 
 
-// ==== 001057f4  onSettingChange  size=348
+// ==== 001057f4  OVR::OS::Telemetry::TelemetrySettingsManager::onSettingChange  size=348
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::onSettingChange(char const*) */
 
@@ -608,7 +623,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::onSettingChange
 }
 
 
-// ==== 00105950  ~TelemetrySettingsManager  size=236
+// ==== 00105950  OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager  size=236
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager() */
 
@@ -640,14 +655,14 @@ OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager
   std::
   unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>>
   ::reset((unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>>
-           *)(this + 0x20),(KeyValueDispatch *)0x0);
+           *)(this + 0x20),0);
   std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>::~shared_ptr
             ((shared_ptr<OSSDK::Settings::v3::ISettingsManager> *)(this + 0x10));
   return;
 }
 
 
-// ==== 00105a3c  ~TelemetrySettingsManager  size=8
+// ==== 00105a3c  OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager() */
 
@@ -661,7 +676,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager
 }
 
 
-// ==== 00105a44  ~TelemetrySettingsManager  size=36
+// ==== 00105a44  OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager  size=36
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager() */
 
@@ -676,7 +691,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager
 }
 
 
-// ==== 00105a68  ~TelemetrySettingsManager  size=40
+// ==== 00105a68  OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager  size=40
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager() */
 
@@ -691,7 +706,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::~TelemetrySettingsManager
 }
 
 
-// ==== 00105a90  isTelemetryEnabled  size=56
+// ==== 00105a90  OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled  size=56
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled() */
 
@@ -699,21 +714,21 @@ byte __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled(TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this);
+  if (bVar1) {
+    bVar2 = (byte)this[0x28] & 1;
   }
   else {
-    bVar1 = (byte)this[0x28] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 00105ac8  isTelemetryEnabled  size=60
+// ==== 00105ac8  OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled  size=60
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled() */
 
@@ -721,144 +736,143 @@ byte __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::isTelemetryEnabled(TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this + -8);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this + -8);
+  if (bVar1) {
+    bVar2 = (byte)this[0x20] & 1;
   }
   else {
-    bVar1 = (byte)this[0x20] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 00105b04  getTelemetryDeviceId  size=124
+// ==== 00105b04  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId  size=124
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId() */
 
-void OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId(void)
+void OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId
+               (string *param_1,TelemetrySettingsManager *param_2)
 
 {
-  TelemetrySettingsManager *in_x0;
-  ulong uVar1;
-  string *in_x8;
+  bool bVar1;
   
-  uVar1 = syncSettings(in_x0);
-  if ((uVar1 & 1) != 0) {
+  bVar1 = syncSettings(param_2);
+  if (bVar1) {
     std::mutex::lock();
-    *in_x8 = (string)0x0;
-    in_x8[0x18] = (string)0x0;
-    if (in_x0[0x70] != (TelemetrySettingsManager)0x0) {
-      std::string::string(in_x8,(string *)(in_x0 + 0x58));
-      in_x8[0x18] = (string)0x1;
+    *param_1 = (string)0x0;
+    param_1[0x18] = (string)0x0;
+    if (param_2[0x70] != (TelemetrySettingsManager)0x0) {
+      std::string::string(param_1,(string *)(param_2 + 0x58));
+      param_1[0x18] = (string)0x1;
     }
     std::mutex::unlock();
     return;
   }
-  *in_x8 = (string)0x0;
-  in_x8[0x18] = (string)0x0;
+  *param_1 = (string)0x0;
+  param_1[0x18] = (string)0x0;
   return;
 }
 
 
-// ==== 00105b80  getTelemetryDeviceId  size=8
+// ==== 00105b80  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId() */
 
 void __thiscall
-OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId(TelemetrySettingsManager *this)
+OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryDeviceId
+          (string *param_1,TelemetrySettingsManager *this)
 
 {
-  getTelemetryDeviceId();
+  getTelemetryDeviceId(param_1,this + -8);
   return;
 }
 
 
-// ==== 00105b88  getMarauderDeviceId  size=124
+// ==== 00105b88  OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId  size=124
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId() */
 
-void OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId(void)
+void OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId
+               (string *param_1,TelemetrySettingsManager *param_2)
 
 {
-  TelemetrySettingsManager *in_x0;
-  ulong uVar1;
-  string *in_x8;
+  bool bVar1;
   
-  uVar1 = syncSettings(in_x0);
-  if ((uVar1 & 1) != 0) {
+  bVar1 = syncSettings(param_2);
+  if (bVar1) {
     std::mutex::lock();
-    *in_x8 = (string)0x0;
-    in_x8[0x18] = (string)0x0;
-    if (in_x0[0xb8] != (TelemetrySettingsManager)0x0) {
-      std::string::string(in_x8,(string *)(in_x0 + 0xa0));
-      in_x8[0x18] = (string)0x1;
+    *param_1 = (string)0x0;
+    param_1[0x18] = (string)0x0;
+    if (param_2[0xb8] != (TelemetrySettingsManager)0x0) {
+      std::string::string(param_1,(string *)(param_2 + 0xa0));
+      param_1[0x18] = (string)0x1;
     }
     std::mutex::unlock();
     return;
   }
-  *in_x8 = (string)0x0;
-  in_x8[0x18] = (string)0x0;
+  *param_1 = (string)0x0;
+  param_1[0x18] = (string)0x0;
   return;
 }
 
 
-// ==== 00105c04  getMarauderDeviceId  size=8
+// ==== 00105c04  OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId() */
 
 void __thiscall
-OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId(TelemetrySettingsManager *this)
+OVR::OS::Telemetry::TelemetrySettingsManager::getMarauderDeviceId
+          (string *param_1,TelemetrySettingsManager *this)
 
 {
-  getMarauderDeviceId();
+  getMarauderDeviceId(param_1,this + -8);
   return;
 }
 
 
-// ==== 00105c0c  getStringFromSettingsManager  size=152
+// ==== 00105c0c  OVR::OS::Telemetry::TelemetrySettingsManager::getStringFromSettingsManager  size=152
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getStringFromSettingsManager(char const*) const */
 
-void OVR::OS::Telemetry::TelemetrySettingsManager::getStringFromSettingsManager(char *param_1)
+void OVR::OS::Telemetry::TelemetrySettingsManager::getStringFromSettingsManager
+               (string *param_1_00,long param_2,undefined8 param_3)
 
 {
   long *plVar1;
   long lVar2;
   char *pcVar3;
   size_t sVar4;
-  undefined8 in_x1;
   string sVar5;
-  string *in_x8;
   
-  plVar1 = (long *)(**(code **)(**(long **)(param_1 + 0x10) + 0x58))
-                             (*(long **)(param_1 + 0x10),in_x1,&DAT_001032be);
+  plVar1 = (long *)(**(code **)(**(long **)(param_2 + 0x10) + 0x58))
+                             (*(long **)(param_2 + 0x10),param_3,&DAT_001032be);
   if ((plVar1 != (long *)0x0) && (lVar2 = (**(code **)(*plVar1 + 0x20))(), lVar2 == 1)) {
     pcVar3 = (char *)(**(code **)(*plVar1 + 0x30))(plVar1);
     sVar4 = strlen(pcVar3);
     if (sVar4 != 0) {
       pcVar3 = (char *)(**(code **)(*plVar1 + 0x30))(plVar1);
-      std::string::string<decltype(nullptr)>(in_x8,pcVar3);
+      std::string::string<decltype(nullptr)>(param_1_00,pcVar3);
       sVar5 = (string)0x1;
       goto LAB_00105c94;
     }
   }
   sVar5 = (string)0x0;
-  *in_x8 = (string)0x0;
+  *param_1_00 = (string)0x0;
 LAB_00105c94:
-  in_x8[0x18] = sVar5;
+  param_1_00[0x18] = sVar5;
   return;
 }
 
 
-// ==== 00105ca4  emplace<std::string&,void>  size=84
+// ==== 00105ca4  std::optional<std::string>::emplace<std::string&,void>  size=84
 
 /* std::string& std::optional<std::string >::emplace<std::string&, void>(std::string&) */
 
-string * __thiscall
+optional<std::string> * __thiscall
 std::optional<std::string>::emplace<std::string&,void>(optional<std::string> *this,string *param_1)
 
 {
@@ -870,11 +884,11 @@ std::optional<std::string>::emplace<std::string&,void>(optional<std::string> *th
   }
   std::string::string((string *)this,param_1);
   this[0x18] = (optional<std::string>)0x1;
-  return (string *)this;
+  return this;
 }
 
 
-// ==== 00105cf8  string<decltype(nullptr)>  size=152
+// ==== 00105cf8  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -934,16 +948,14 @@ LAB_00105d74:
 }
 
 
-// ==== 00105d90  generateMarauderId  size=100
+// ==== 00105d90  OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId  size=100
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId() */
 
-void __thiscall
-OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId(TelemetrySettingsManager *this)
+void __thiscall OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId(string *param_1)
 
 {
   long lVar1;
-  string *in_x8;
   char acStack_60 [40];
   undefined1 auStack_38 [16];
   long local_28;
@@ -952,7 +964,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId(TelemetrySettin
   local_28 = *(long *)(lVar1 + 0x28);
   uuid_generate(auStack_38);
   uuid_unparse(auStack_38,acStack_60);
-  std::string::string<decltype(nullptr)>(in_x8,acStack_60);
+  std::string::string<decltype(nullptr)>(param_1,acStack_60);
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
   }
@@ -961,7 +973,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::generateMarauderId(TelemetrySettin
 }
 
 
-// ==== 00105df4  getTelemetryLocalAccountModeEnabled  size=56
+// ==== 00105df4  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnabled  size=56
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnabled() */
 
@@ -970,21 +982,21 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnable
           (TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this);
+  if (bVar1) {
+    bVar2 = (byte)this[0xe8] & 1;
   }
   else {
-    bVar1 = (byte)this[0xe8] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 00105e2c  getTelemetryLocalAccountModeEnabled  size=60
+// ==== 00105e2c  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnabled  size=60
 
 /* non-virtual thunk to
    OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnabled() */
@@ -994,21 +1006,21 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLocalAccountModeEnable
           (TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this + -8);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this + -8);
+  if (bVar1) {
+    bVar2 = (byte)this[0xe0] & 1;
   }
   else {
-    bVar1 = (byte)this[0xe0] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 00105e68  getTelemetryManagedMode  size=52
+// ==== 00105e68  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode  size=52
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode() */
 
@@ -1017,21 +1029,21 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode
           (TelemetrySettingsManager *this)
 
 {
-  ulong uVar1;
+  bool bVar1;
   undefined8 uVar2;
   
-  uVar1 = syncSettings(this);
-  if ((uVar1 & 1) == 0) {
-    uVar2 = 0xffffffff;
+  bVar1 = syncSettings(this);
+  if (bVar1) {
+    uVar2 = *(undefined8 *)(this + 0xec);
   }
   else {
-    uVar2 = *(undefined8 *)(this + 0xec);
+    uVar2 = 0xffffffff;
   }
   return uVar2;
 }
 
 
-// ==== 00105e9c  getTelemetryManagedMode  size=56
+// ==== 00105e9c  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode  size=56
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode() */
 
@@ -1040,21 +1052,21 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryManagedMode
           (TelemetrySettingsManager *this)
 
 {
-  ulong uVar1;
+  bool bVar1;
   undefined8 uVar2;
   
-  uVar1 = syncSettings(this + -8);
-  if ((uVar1 & 1) == 0) {
-    uVar2 = 0xffffffff;
+  bVar1 = syncSettings(this + -8);
+  if (bVar1) {
+    uVar2 = *(undefined8 *)(this + 0xe4);
   }
   else {
-    uVar2 = *(undefined8 *)(this + 0xe4);
+    uVar2 = 0xffffffff;
   }
   return uVar2;
 }
 
 
-// ==== 00105ed4  setTelemetryLogLevel  size=164
+// ==== 00105ed4  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel  size=164
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel(int) */
 
@@ -1092,21 +1104,23 @@ OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel
 }
 
 
-// ==== 00105f78  setTelemetryLogLevel  size=8
+// ==== 00105f78  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel(int) */
 
-void __thiscall
+uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryLogLevel
           (TelemetrySettingsManager *this,int param_1)
 
 {
-  setTelemetryLogLevel(this + -8,param_1);
-  return;
+  uint uVar1;
+  
+  uVar1 = setTelemetryLogLevel(this + -8,param_1);
+  return uVar1;
 }
 
 
-// ==== 00105f80  getTelemetryLogLevel  size=216
+// ==== 00105f80  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel  size=216
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel() */
 
@@ -1152,20 +1166,22 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel(TelemetrySett
 }
 
 
-// ==== 00106058  getTelemetryLogLevel  size=8
+// ==== 00106058  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel() */
 
-void __thiscall
+int __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryLogLevel(TelemetrySettingsManager *this)
 
 {
-  getTelemetryLogLevel(this + -8);
-  return;
+  int iVar1;
+  
+  iVar1 = getTelemetryLogLevel(this + -8);
+  return iVar1;
 }
 
 
-// ==== 00106060  getTelemetryClockAdjusted  size=220
+// ==== 00106060  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted  size=220
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted() */
 
@@ -1212,7 +1228,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted
 }
 
 
-// ==== 0010613c  getTelemetryClockAdjusted  size=8
+// ==== 0010613c  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted() */
 
@@ -1226,13 +1242,13 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryClockAdjusted
 }
 
 
-// ==== 00106144  setTelemetryClockAdjusted  size=164
+// ==== 00106144  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted  size=164
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted(bool) */
 
 uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted
-          (TelemetrySettingsManager *this,bool param_1)
+          (TelemetrySettingsManager *this,uint param_1)
 
 {
   long lVar1;
@@ -1264,22 +1280,24 @@ OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted
 }
 
 
-// ==== 001061e8  setTelemetryClockAdjusted  size=12
+// ==== 001061e8  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted  size=12
 
 /* non-virtual thunk to
    OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted(bool) */
 
-void __thiscall
+uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryClockAdjusted
-          (TelemetrySettingsManager *this,bool param_1)
+          (TelemetrySettingsManager *this,uint param_1)
 
 {
-  setTelemetryClockAdjusted(this + -8,param_1);
-  return;
+  uint uVar1;
+  
+  uVar1 = setTelemetryClockAdjusted(this + -8,param_1 & 1);
+  return uVar1;
 }
 
 
-// ==== 001061f4  getTelemetryAdjustedCacheTime  size=220
+// ==== 001061f4  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime  size=220
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime() */
 
@@ -1327,7 +1345,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime
 }
 
 
-// ==== 001062d0  getTelemetryAdjustedCacheTime  size=8
+// ==== 001062d0  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime  size=8
 
 /* non-virtual thunk to
    OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime() */
@@ -1342,13 +1360,13 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryAdjustedCacheTime
 }
 
 
-// ==== 001062d8  setTelemetryAdjustedCacheTime  size=164
+// ==== 001062d8  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime  size=164
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime(bool) */
 
 uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime
-          (TelemetrySettingsManager *this,bool param_1)
+          (TelemetrySettingsManager *this,uint param_1)
 
 {
   long lVar1;
@@ -1380,22 +1398,24 @@ OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime
 }
 
 
-// ==== 0010637c  setTelemetryAdjustedCacheTime  size=12
+// ==== 0010637c  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime  size=12
 
 /* non-virtual thunk to
    OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime(bool) */
 
-void __thiscall
+uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryAdjustedCacheTime
-          (TelemetrySettingsManager *this,bool param_1)
+          (TelemetrySettingsManager *this,uint param_1)
 
 {
-  setTelemetryAdjustedCacheTime(this + -8,param_1);
-  return;
+  uint uVar1;
+  
+  uVar1 = setTelemetryAdjustedCacheTime(this + -8,param_1 & 1);
+  return uVar1;
 }
 
 
-// ==== 00106388  getTelemetryTimeDistance  size=216
+// ==== 00106388  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance  size=216
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance() */
 
@@ -1442,7 +1462,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance
 }
 
 
-// ==== 00106460  getTelemetryTimeDistance  size=8
+// ==== 00106460  OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance() */
 
@@ -1456,7 +1476,7 @@ OVR::OS::Telemetry::TelemetrySettingsManager::getTelemetryTimeDistance
 }
 
 
-// ==== 00106468  setTelemetryTimeDistance  size=164
+// ==== 00106468  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance  size=164
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance(long) */
 
@@ -1494,22 +1514,24 @@ OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance
 }
 
 
-// ==== 0010650c  setTelemetryTimeDistance  size=8
+// ==== 0010650c  OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance  size=8
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance(long)
     */
 
-void __thiscall
+uint __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::setTelemetryTimeDistance
           (TelemetrySettingsManager *this,long param_1)
 
 {
-  setTelemetryTimeDistance(this + -8,param_1);
-  return;
+  uint uVar1;
+  
+  uVar1 = setTelemetryTimeDistance(this + -8,param_1);
+  return uVar1;
 }
 
 
-// ==== 00106514  getAccountCheckpointed  size=56
+// ==== 00106514  OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed  size=56
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed() */
 
@@ -1517,21 +1539,21 @@ byte __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed(TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this);
+  if (bVar1) {
+    bVar2 = (byte)this[0xf0] & 1;
   }
   else {
-    bVar1 = (byte)this[0xf0] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 0010654c  getAccountCheckpointed  size=60
+// ==== 0010654c  OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed  size=60
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed() */
 
@@ -1539,21 +1561,21 @@ byte __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::getAccountCheckpointed(TelemetrySettingsManager *this)
 
 {
-  byte bVar1;
-  ulong uVar2;
+  bool bVar1;
+  byte bVar2;
   
-  uVar2 = syncSettings(this + -8);
-  if ((uVar2 & 1) == 0) {
-    bVar1 = 0;
+  bVar1 = syncSettings(this + -8);
+  if (bVar1) {
+    bVar2 = (byte)this[0xe8] & 1;
   }
   else {
-    bVar1 = (byte)this[0xe8] & 1;
+    bVar2 = 0;
   }
-  return bVar1;
+  return bVar2;
 }
 
 
-// ==== 00106588  getCurrentUser  size=52
+// ==== 00106588  OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser  size=52
 
 /* OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser() */
 
@@ -1561,21 +1583,21 @@ undefined8 __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser(TelemetrySettingsManager *this)
 
 {
-  ulong uVar1;
+  bool bVar1;
   undefined8 uVar2;
   
-  uVar1 = syncSettings(this);
-  if ((uVar1 & 1) == 0) {
-    uVar2 = 0;
+  bVar1 = syncSettings(this);
+  if (bVar1) {
+    uVar2 = *(undefined8 *)(this + 0xf4);
   }
   else {
-    uVar2 = *(undefined8 *)(this + 0xf4);
+    uVar2 = 0;
   }
   return uVar2;
 }
 
 
-// ==== 001065bc  getCurrentUser  size=56
+// ==== 001065bc  OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser  size=56
 
 /* non-virtual thunk to OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser() */
 
@@ -1583,48 +1605,46 @@ undefined8 __thiscall
 OVR::OS::Telemetry::TelemetrySettingsManager::getCurrentUser(TelemetrySettingsManager *this)
 
 {
-  ulong uVar1;
+  bool bVar1;
   undefined8 uVar2;
   
-  uVar1 = syncSettings(this + -8);
-  if ((uVar1 & 1) == 0) {
-    uVar2 = 0;
+  bVar1 = syncSettings(this + -8);
+  if (bVar1) {
+    uVar2 = *(undefined8 *)(this + 0xec);
   }
   else {
-    uVar2 = *(undefined8 *)(this + 0xec);
+    uVar2 = 0;
   }
   return uVar2;
 }
 
 
-// ==== 001065f4  toShared<OSSDK::Settings::v3::ISettingsManager>  size=116
+// ==== 001065f4  OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::toShared<OSSDK::Settings::v3::ISettingsManager>  size=116
 
 /* std::shared_ptr<OSSDK::Settings::v3::ISettingsManager>
    OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::toShared<OSSDK::Settings::v3::ISettingsManager>()
     */
 
 void OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::
-     toShared<OSSDK::Settings::v3::ISettingsManager>(void)
+     toShared<OSSDK::Settings::v3::ISettingsManager>(long *param_1,long *param_2)
 
 {
   undefined *puVar1;
   code *pcVar2;
   long lVar3;
   code *pcVar4;
-  long *in_x0;
   long *plVar5;
-  long *in_x8;
   
-  lVar3 = *in_x0;
-  pcVar4 = (code *)in_x0[1];
-  *in_x0 = 0;
-  in_x0[1] = 0;
+  lVar3 = *param_2;
+  pcVar4 = (code *)param_2[1];
+  *param_2 = 0;
+  param_2[1] = 0;
   if (pcVar4 == (code *)0x0 && lVar3 == 0) {
-    *in_x8 = 0;
-    in_x8[1] = 0;
+    *param_1 = 0;
+    param_1[1] = 0;
   }
   else {
-    *in_x8 = lVar3;
+    *param_1 = lVar3;
     plVar5 = (long *)operator_new(0x28);
     pcVar2 = toShared<OSSDK::Settings::v3::ISettingsManager>()::
              {lambda(OSSDK::Settings::v3::ISettingsManager*)#1}::ISettingsManager__;
@@ -1637,13 +1657,13 @@ void OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::
     *plVar5 = (long)puVar1;
     plVar5[1] = 0;
     plVar5[4] = (long)pcVar2;
-    in_x8[1] = (long)plVar5;
+    param_1[1] = (long)plVar5;
   }
   return;
 }
 
 
-// ==== 00106668  create  size=96
+// ==== 00106668  OSSDK::internal::Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>::create  size=96
 
 /* OSSDK::internal::Factory<OSSDK::Settings::v3::ISettingsManager,
    OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,
@@ -1652,12 +1672,10 @@ void OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::
 void __thiscall
 OSSDK::internal::
 Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-::create(Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-         *this)
+::create(long *param_1)
 
 {
   long lVar1;
-  long *in_x8;
   
   MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init
             ((MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>
@@ -1668,19 +1686,19 @@ Factory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSetting
                 *)&DAT_00109500);
     lVar1 = (*DAT_00109500)(3);
     if (lVar1 != 0) {
-      *in_x8 = lVar1;
-      in_x8[1] = (long)PtrFactory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-                       ::destroy;
+      *param_1 = lVar1;
+      param_1[1] = (long)PtrFactory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
+                         ::destroy;
       return;
     }
   }
-  *in_x8 = 0;
-  in_x8[1] = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
   return;
 }
 
 
-// ==== 001066c8  init  size=112
+// ==== 001066c8  OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init  size=112
 
 /* OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName, void*
    (long)>::init() */
@@ -1717,16 +1735,15 @@ MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(l
 }
 
 
-// ==== 00106738  __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>  size=172
+// ==== 00106738  std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init()::{lambda()#1}&&>>  size=172
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,
    void* (long)>::init()::{lambda()#1}&&> >(void*) */
 
 void std::
      __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__cName,void*(long)>::init()::_lambda()_1_&&>>
-               (void *param_1)
+               (undefined8 *param_1)
 
 {
   long lVar1;
@@ -1739,8 +1756,7 @@ void std::
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-                    /* WARNING: Load size is inaccurate */
-  puVar3 = *(undefined8 **)**param_1;
+  puVar3 = (undefined8 *)**(undefined8 **)*param_1;
   if (DAT_00109510 != -1) {
     local_48 = &local_40;
     local_40 = auStack_50;
@@ -1760,15 +1776,14 @@ void std::
 }
 
 
-// ==== 001067e4  __call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>  size=224
+// ==== 001067e4  std::__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>>  size=224
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::{lambda()#1}&&>
    >(void*) */
 
 void std::__call_once_proxy<std::tuple<OSSDK::internal::__ossdk_getLibraryHandle()::_lambda()_1_&&>>
-               (void *param_1)
+               (void)
 
 {
   long lVar1;
@@ -1812,7 +1827,7 @@ LAB_001068a0:
 }
 
 
-// ==== 001068c4  destroy  size=56
+// ==== 001068c4  OSSDK::internal::PtrFactory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>::destroy  size=56
 
 /* OSSDK::internal::PtrFactory<OSSDK::Settings::v3::ISettingsManager,
    OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,
@@ -1820,7 +1835,7 @@ LAB_001068a0:
 
 void OSSDK::internal::
      PtrFactory<OSSDK::Settings::v3::ISettingsManager,OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,3l>
-     ::destroy(ISettingsManager *param_1)
+     ::destroy(undefined8 param_1)
 
 {
   MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init
@@ -1833,7 +1848,7 @@ void OSSDK::internal::
 }
 
 
-// ==== 001068fc  init  size=112
+// ==== 001068fc  OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init  size=112
 
 /* OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName, void
    (long, void*)>::init() */
@@ -1871,16 +1886,15 @@ MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(lo
 }
 
 
-// ==== 0010696c  __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>  size=172
+// ==== 0010696c  std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init()::{lambda()#1}&&>>  size=172
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,
    void (long, void*)>::init()::{lambda()#1}&&> >(void*) */
 
 void std::
      __call_once_proxy<std::tuple<OSSDK::internal::MethodCacheBase<OSSDK::Settings::v3::createSettingsManagerPtr()::__dName,void(long,void*)>::init()::_lambda()_1_&&>>
-               (void *param_1)
+               (undefined8 *param_1)
 
 {
   long lVar1;
@@ -1893,8 +1907,7 @@ void std::
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-                    /* WARNING: Load size is inaccurate */
-  puVar3 = *(undefined8 **)**param_1;
+  puVar3 = (undefined8 *)**(undefined8 **)*param_1;
   if (DAT_00109510 != -1) {
     local_48 = &local_40;
     local_40 = auStack_50;
@@ -1914,7 +1927,7 @@ void std::
 }
 
 
-// ==== 00106a18  ISettingsManager*)  size=4
+// ==== 00106a18  OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::toShared<OSSDK::Settings::v3::ISettingsManager>()::{lambda(OSSDK::Settings::v3::ISettingsManager*)#1}::ISettingsManager*)  size=4
 
 /* OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::toShared<OSSDK::Settings::v3::ISettingsManager>()::{lambda(OSSDK::Settings::v3::ISettingsManager*)#1}::__invoke(OSSDK::Settings::v3::ISettingsManager*)
     */
@@ -1928,7 +1941,7 @@ void OSSDK::Ptr<OSSDK::Settings::v3::ISettingsManager>::
 }
 
 
-// ==== 00106a1c  ~__shared_ptr_pointer  size=36
+// ==== 00106a1c  std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Settings::v3::ISettingsManager*),std::allocator<OSSDK::Settings::v3::ISettingsManager>>::~__shared_ptr_pointer  size=36
 
 /* std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*, void
    (*)(OSSDK::Settings::v3::ISettingsManager*),
@@ -1948,7 +1961,7 @@ __shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Setti
 }
 
 
-// ==== 00106a40  __on_zero_shared  size=12
+// ==== 00106a40  std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Settings::v3::ISettingsManager*),std::allocator<OSSDK::Settings::v3::ISettingsManager>>::__on_zero_shared  size=12
 
 /* std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*, void
    (*)(OSSDK::Settings::v3::ISettingsManager*),
@@ -1968,7 +1981,7 @@ __shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Setti
 }
 
 
-// ==== 00106a4c  __on_zero_shared_weak  size=4
+// ==== 00106a4c  std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Settings::v3::ISettingsManager*),std::allocator<OSSDK::Settings::v3::ISettingsManager>>::__on_zero_shared_weak  size=4
 
 /* std::__shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*, void
    (*)(OSSDK::Settings::v3::ISettingsManager*),
@@ -1987,9 +2000,8 @@ __shared_ptr_pointer<OSSDK::Settings::v3::ISettingsManager*,void(*)(OSSDK::Setti
 }
 
 
-// ==== 00106a50  __throw_bad_optional_access  size=12
+// ==== 00106a50  std::__throw_bad_optional_access  size=12
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_optional_access() */
 
 void std::__throw_bad_optional_access(void)
@@ -2000,7 +2012,7 @@ void std::__throw_bad_optional_access(void)
 }
 
 
-// ==== 00106a5c  ~shared_ptr  size=88
+// ==== 00106a5c  std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr  size=88
 
 /* std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr() */
 
@@ -2037,7 +2049,7 @@ std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr
 }
 
 
-// ==== 00106ab4  reset  size=60
+// ==== 00106ab4  std::unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>>::reset  size=60
 
 /* std::unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,
    std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>
@@ -2047,13 +2059,13 @@ void __thiscall
 std::
 unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>>
 ::reset(unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Telemetry::KeyValueDispatch>>
-        *this,KeyValueDispatch *param_1)
+        *this,undefined8 param_1)
 
 {
   KeyValueDispatch *this_00;
   
   this_00 = *(KeyValueDispatch **)this;
-  *(KeyValueDispatch **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (KeyValueDispatch *)0x0) {
     OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch(this_00);
     operator_delete(this_00);
@@ -2063,7 +2075,7 @@ unique_ptr<OVR::OS::Telemetry::KeyValueDispatch,std::default_delete<OVR::OS::Tel
 }
 
 
-// ==== 00106af0  ~KeyValueDispatch  size=48
+// ==== 00106af0  OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch  size=48
 
 /* OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch() */
 
@@ -2087,4 +2099,5 @@ void FUN_00106b20(void)
   (*(code *)PTR_00108320)();
   return;
 }
+
 

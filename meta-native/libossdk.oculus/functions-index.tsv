@@ -1,11 +1,11 @@
 address	name	size	chunk	strings_referenced
-00195f0c	createSurfaceManager	104	part001.c	OsSdk | %s version %lx not supported. Max supported version is %lx. And min supported version is %lx. | SurfaceManager
-00195f74	destroySurfaceManager	88	part001.c	OsSdk | Couldn't delete SurfaceManager version %lx
-00195fcc	destroyClientSurface	88	part001.c	OsSdk | Couldn't delete ClientSurface version %lx
-00196024	OSSDK::Surface::SurfaceManagerImpl::createSurface	544	part001.c	OsSdk | Unsupported pixel format: 0x%x
+00195f0c	createSurfaceManager	104	part001.c	"OsSdk" | "%s version %lx not supported. Max supported version is %lx. And min supported version is %lx." | "SurfaceManager"
+00195f74	destroySurfaceManager	88	part001.c	"OsSdk" | "Couldn't delete SurfaceManager version %lx"
+00195fcc	destroyClientSurface	88	part001.c	"OsSdk" | "Couldn't delete ClientSurface version %lx"
+00196024	OSSDK::Surface::SurfaceManagerImpl::createSurface	544	part001.c	"OsSdk" | "Unsupported pixel format: 0x%x"
 00196244	OSSDK::Surface::SurfaceManagerImpl::~SurfaceManagerImpl	32	part001.c	
 00196264	OSSDK::Surface::SurfaceManagerImpl::~SurfaceManagerImpl	60	part001.c	
-001962a0	OSSDK::Surface::SurfaceManagerImpl::ensureConnection	116	part001.c	OsSdk | Failed to initialize SurfaceComposerClient: %d
+001962a0	OSSDK::Surface::SurfaceManagerImpl::ensureConnection	116	part001.c	"OsSdk" | "Failed to initialize SurfaceComposerClient: %d"
 00196314	android::SurfaceComposerClient::Transaction::~Transaction	92	part001.c	
 00196370	OSSDK::Surface::ClientSurfaceImpl::ClientSurfaceImpl	108	part001.c	
 001964c0	android::SurfaceComposerClient::Transaction::~Transaction	36	part001.c	
@@ -30,16 +30,16 @@ address	name	size	chunk	strings_referenced
 00196f2c	OSSDK::Surface::ClientSurfaceImpl::~ClientSurfaceImpl	80	part001.c	
 00196f7c	OSSDK::Surface::ClientSurfaceImpl::~ClientSurfaceImpl	76	part001.c	
 00196fc8	OSSDK::Surface::ClientSurfaceImpl::setSecure	248	part001.c	
-001adda8	createDisplayManager	124	part001.c	OsSdk | %s version %lx not supported. Max supported version is %lx. And min supported version is %lx. | DisplayManager
-001ade24	OSSDK::Display::DisplayManagerImpl::Create	328	part001.c	OsSdk | Graphics composer interface not available
-001adf6c	destroyDisplayManager	108	part001.c	OsSdk | Couldn't delete DisplayManager version %lx
-001adfd8	OSSDK::Display::DisplayManagerImpl::triggerVsync	140	part001.c	OsSdk | triggerVsync failed, code: %d 
+001adda8	createDisplayManager	124	part001.c	"OsSdk" | "%s version %lx not supported. Max supported version is %lx. And min supported version is %lx." | "DisplayManager"
+001ade24	OSSDK::Display::DisplayManagerImpl::Create	328	part001.c	"OsSdk" | "Graphics composer interface not available"
+001adf6c	destroyDisplayManager	108	part001.c	"OsSdk" | "Couldn't delete DisplayManager version %lx"
+001adfd8	OSSDK::Display::DisplayManagerImpl::triggerVsync	140	part001.c	"OsSdk" | "triggerVsync failed, code: %d\n"
 001ae064	OSSDK::Display::DisplayManagerImpl::~DisplayManagerImpl	132	part001.c	
 001ae0e8	OSSDK::Display::DisplayManagerImpl::~DisplayManagerImpl	128	part001.c	
 001ae168	OSSDK::Display::DisplayManagerImpl::getSupportedRefreshRateRange	364	part001.c	
 001ae2d4	OSSDK::Display::DisplayManagerImpl::isVariableRefreshRateSupported	116	part001.c	
 001ae348	OSSDK::Display::DisplayManagerImpl::triggerWritebackCac	108	part001.c	
-001ae3b4	OSSDK::Display::DisplayManagerImpl::sendBacklightMatrix	248	part001.c	OsSdk | Invalid blu device
+001ae3b4	OSSDK::Display::DisplayManagerImpl::sendBacklightMatrix	248	part001.c	"OsSdk" | "Invalid blu device"
 001ae4ac	OSSDK::Display::DisplayManagerImpl::getService	76	part001.c	
 001b0fd4	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceData>	128	part001.c	
 001b1054	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceStageData>	124	part001.c	
@@ -47,24 +47,24 @@ address	name	size	chunk	strings_referenced
 001b1394	std::__shared_ptr_pointer<oculus::os::gpuprofiling::SurfaceStageData*,OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceStageData>(int,unsigned_long,long)::{lambda(oculus::os::gpuprofiling::SurfaceStageData*)#1},std::allocator<oculus::os::gpuprofiling::SurfaceStageData>>::__on_zero_shared	12	part001.c	
 001b514c	OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceBinData>	128	part001.c	
 001b51cc	std::__shared_ptr_pointer<oculus::os::gpuprofiling::SurfaceBinData*,OVR::OS::mapMemoryConst<oculus::os::gpuprofiling::SurfaceBinData>(int,unsigned_long,long)::{lambda(oculus::os::gpuprofiling::SurfaceBinData*)#1},std::allocator<oculus::os::gpuprofiling::SurfaceBinData>>::__on_zero_shared	16	part001.c	
-001c1260	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::setSurface	636	part001.c	RuntimeIpcManager | RuntimeIpcManager: setSurface FAILED (binder call failed) | RuntimeIpcManager: setSurface (clear) FAILED (binder call failed) | RuntimeIpcManager: setSurface FAILED (jni_ is null, can't convert Java Surface)
-001c14dc	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::getSurface	444	part001.c	RuntimeIpcManager | RuntimeIpcManager: getSurface FAILED (binder call failed) | RuntimeIpcManager: getSurface FAILED (jni_ is null, can't convert Java Surface)
+001c1260	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::setSurface	636	part001.c	"RuntimeIpcManager" | "RuntimeIpcManager: setSurface FAILED (binder call failed)" | "RuntimeIpcManager: setSurface (clear) FAILED (binder call failed)" | "RuntimeIpcManager: setSurface FAILED (jni_ is null, can't convert Java Surface)"
+001c14dc	OSSDK::RuntimeIpcManager::RuntimeIpcManagerImpl::getSurface	444	part001.c	"RuntimeIpcManager" | "RuntimeIpcManager: getSurface FAILED (binder call failed)" | "RuntimeIpcManager: getSurface FAILED (jni_ is null, can't convert Java Surface)"
 001cc064	android::sp<android::SurfaceComposerClient>::operator=	100	part001.c	
 001cc740	OSSDK::Superframe::SuperframeComposerImpl::setSuperframeSurface	232	part001.c	
 001cce54	OSSDK::Superframe::SuperframeComposerImpl::unregisterVsyncCallback	112	part001.c	
-001ccec4	OSSDK::Superframe::SuperframeComposerImpl::registerVsyncCallback	256	part001.c	thread constructor failed
-001cd0a0	OSSDK::Superframe::SuperframeComposerImpl::queryDisplayCapabilities	204	part001.c	OsSdk | Unable to query display dimensions
+001ccec4	OSSDK::Superframe::SuperframeComposerImpl::registerVsyncCallback	256	part001.c	"thread constructor failed"
+001cd0a0	OSSDK::Superframe::SuperframeComposerImpl::queryDisplayCapabilities	204	part001.c	"OsSdk" | "Unable to query display dimensions"
 001cd16c	OSSDK::Superframe::SuperframeComposerImpl::SuperframeComposerImpl(android::sp<android::SurfaceComposerClient>)::{lambda(int,int,void*)#1}::__invoke	156	part001.c	
 001cd208	android::sp<android::Surface>::operator=	92	part001.c	
 001cd2bc	std::optional<SuperframeSurfaceInfo>::operator=	108	part001.c	
-001cd438	OSSDK::Superframe::SuperframeComposerImpl::waitForVsync	152	part001.c	OsSdk | Unexpected return value when polling for vsync: %d
-001cfd30	OSSDK::VrDevice::VrDeviceManagerImpl::getDisplayParams	388	part001.c	OsSdk | Timing buffer size exceeds limit.
+001cd438	OSSDK::Superframe::SuperframeComposerImpl::waitForVsync	152	part001.c	"OsSdk" | "Unexpected return value when polling for vsync: %d"
+001cfd30	OSSDK::VrDevice::VrDeviceManagerImpl::getDisplayParams	388	part001.c	"OsSdk" | "Timing buffer size exceeds limit."
 001cfeb4	OSSDK::VrDevice::VrDeviceManagerImpl::getDisplayBrightness	176	part001.c	
 001cff64	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayBrightness	176	part001.c	
-001d01dc	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRates	288	part001.c	OsSdk | displayId %d not available.
-001d02fc	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRate	208	part001.c	OsSdk | displayId %d not available.
-001d0624	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRatesFloat	384	part001.c	OsSdk | displayId %d not available.
-001d07a4	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRateFloat	216	part001.c	OsSdk | displayId %d not available.
+001d01dc	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRates	288	part001.c	"OsSdk" | "displayId %d not available."
+001d02fc	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRate	208	part001.c	"OsSdk" | "displayId %d not available."
+001d0624	OSSDK::VrDevice::VrDeviceManagerImpl::getSupportedDisplayRefreshRatesFloat	384	part001.c	"OsSdk" | "displayId %d not available."
+001d07a4	OSSDK::VrDevice::VrDeviceManagerImpl::setDisplayRefreshRateFloat	216	part001.c	"OsSdk" | "displayId %d not available."
 001e7644	oculus::internal::DisplayParams::readFromParcel	384	part001.c	
 001e77c4	oculus::internal::DisplayParams::writeToParcel	244	part001.c	
 001e78b8	oculus::internal::DisplayParams::~DisplayParams	84	part001.c	
@@ -122,8 +122,8 @@ address	name	size	chunk	strings_referenced
 0020ef5c	oculus::internal::BpOculusWindowManager::~BpOculusWindowManager	48	part001.c	
 0020ef8c	android::BnInterface<oculus::internal::IOculusWindowManager>::onAsBinder	8	part001.c	
 0020ef94	android::BnInterface<oculus::internal::IOculusWindowManager>::getInterfaceDescriptor	12	part001.c	
-0020efa0	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	oculus.internal.IOculusWindowManager
-0020f03c	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	oculus.internal.IOculusWindowManager
+0020efa0	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	u"oculus.internal.IOculusWindowManager"
+0020f03c	android::BnInterface<oculus::internal::IOculusWindowManager>::queryLocalInterface	156	part001.c	u"oculus.internal.IOculusWindowManager"
 0020f0d8	android::sp<oculus::internal::IWindowLayoutObserver>::operator=	100	part001.c	
 0020f1a0	_GLOBAL__sub_I_IOculusWindowManager.cpp	100	part001.c	
 0021f100	oculus::internal::IWindowLayoutObserver::getInterfaceDescriptor	12	part001.c	
@@ -157,6 +157,6 @@ address	name	size	chunk	strings_referenced
 0021f90c	oculus::internal::BpWindowLayoutObserver::~BpWindowLayoutObserver	48	part001.c	
 0021f93c	android::BnInterface<oculus::internal::IWindowLayoutObserver>::onAsBinder	8	part001.c	
 0021f944	android::BnInterface<oculus::internal::IWindowLayoutObserver>::getInterfaceDescriptor	12	part001.c	
-0021f950	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
-0021f9ec	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	oculus.internal.IWindowLayoutObserver
+0021f950	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	u"oculus.internal.IWindowLayoutObserver"
+0021f9ec	android::BnInterface<oculus::internal::IWindowLayoutObserver>::queryLocalInterface	156	part001.c	u"oculus.internal.IWindowLayoutObserver"
 0021fa88	_GLOBAL__sub_I_IWindowLayoutObserver.cpp	100	part001.c	

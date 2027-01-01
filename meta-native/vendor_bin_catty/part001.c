@@ -5,7 +5,7 @@
 void _start(void)
 
 {
-  _start_main();
+  _start_main(&stack0x00000000);
   return;
 }
 
@@ -24,12 +24,12 @@ void _start_main(undefined8 param_1)
   local_30 = &__PREINIT_ARRAY__;
   local_20 = &__FINI_ARRAY__;
   lVar1 = __libc_init(param_1,0,PTR_main_00105638,&local_30);
-  FUN_0010373c(lVar1,*(undefined8 *)(lVar1 + 8));
+  FUN_0010373c(lVar1,*(undefined8 **)(lVar1 + 8));
   return;
 }
 
 
-// ==== 001031e4  ~map  size=8
+// ==== 001031e4  std::map<std::string,vendor::oculus::hardware::catty::V1_0::CommPipe,std::less<std::string>,std::allocator<std::pair<std::string_const,vendor::oculus::hardware::catty::V1_0::CommPipe>>>::~map  size=8
 
 /* std::map<std::string, vendor::oculus::hardware::catty::V1_0::CommPipe, std::less<std::string >,
    std::allocator<std::pair<std::string const, vendor::oculus::hardware::catty::V1_0::CommPipe> >
@@ -42,7 +42,7 @@ map<std::string,vendor::oculus::hardware::catty::V1_0::CommPipe,std::less<std::s
        *this)
 
 {
-  FUN_0010373c(this,*(undefined8 *)(this + 8));
+  FUN_0010373c(this,*(undefined8 **)(this + 8));
   return;
 }
 
@@ -59,7 +59,7 @@ undefined4 main(int param_1,char **param_2)
   __suseconds_t _Var3;
   undefined *puVar4;
   int iVar5;
-  undefined8 *puVar6;
+  long *plVar6;
   char *__s;
   size_t __n;
   void *pvVar7;
@@ -71,8 +71,7 @@ undefined4 main(int param_1,char **param_2)
   undefined4 uVar13;
   FILE *__stream;
   RefBase *this;
-  long *plVar14;
-  ulong uVar15;
+  ulong uVar14;
   int local_2a8 [8];
   undefined1 local_288;
   ulong local_280;
@@ -111,12 +110,12 @@ undefined4 main(int param_1,char **param_2)
   }
   else {
     uVar13 = 0;
-    while (iVar5 = getopt(param_1,param_2,"p:"), plVar14 = local_268, iVar5 != -1) {
+    while (iVar5 = getopt(param_1,param_2,"p:"), plVar6 = local_268, iVar5 != -1) {
       if (iVar5 == 0x70) {
         uVar9 = *(undefined8 *)puVar4;
         std::string::assign((char *)&local_280);
-        puVar6 = (undefined8 *)FUN_0010378c(&DAT_00106790,&local_280);
-        if (puVar6 == &DAT_00106798) {
+        plVar6 = FUN_0010378c(0x106790,(byte *)&local_280);
+        if (plVar6 == &DAT_00106798) {
           pvVar7 = (void *)((ulong)&local_280 | 1);
           if ((local_280 & 1) != 0) {
             pvVar7 = local_270;
@@ -126,10 +125,10 @@ undefined4 main(int param_1,char **param_2)
           puts("\tp:  Selects the device to interact with.");
           puts("\t    Current choices:");
           if (DAT_00106790 != &DAT_00106798) {
-            plVar14 = DAT_00106790;
+            plVar6 = DAT_00106790;
             do {
-              std::string::string((string *)&local_200,(string *)(plVar14 + 4));
-              local_1e8 = (undefined4)plVar14[7];
+              std::string::string((string *)&local_200,(string *)(plVar6 + 4));
+              local_1e8 = (undefined4)plVar6[7];
               pvVar7 = (void *)((ulong)&local_200 | 1);
               if (((ulong)local_200 & 1) != 0) {
                 pvVar7 = local_1f0;
@@ -138,11 +137,11 @@ undefined4 main(int param_1,char **param_2)
               if (((ulong)local_200 & 1) != 0) {
                 operator_delete(local_1f0);
               }
-              plVar10 = (long *)plVar14[1];
-              if ((long *)plVar14[1] == (long *)0x0) {
-                plVar10 = plVar14 + 2;
+              plVar10 = (long *)plVar6[1];
+              if ((long *)plVar6[1] == (long *)0x0) {
+                plVar10 = plVar6 + 2;
                 plVar11 = (long *)*plVar10;
-                if ((long *)*plVar11 != plVar14) {
+                if ((long *)*plVar11 != plVar6) {
                   do {
                     lVar12 = *plVar10;
                     plVar10 = (long *)(lVar12 + 0x10);
@@ -156,13 +155,13 @@ undefined4 main(int param_1,char **param_2)
                   plVar10 = (long *)*plVar11;
                 } while ((long *)*plVar11 != (long *)0x0);
               }
-              plVar14 = plVar11;
+              plVar6 = plVar11;
             } while (plVar11 != &DAT_00106798);
           }
           uVar13 = 0xffffffff;
           goto LAB_0010353c;
         }
-        uVar13 = *(undefined4 *)(puVar6 + 7);
+        uVar13 = (undefined4)plVar6[7];
       }
     }
     plVar10 = (long *)operator_new(0x18);
@@ -175,7 +174,7 @@ undefined4 main(int param_1,char **param_2)
     *plVar10 = (long)&UNK_00105330;
     local_200 = plVar10;
     android::RefBase::incStrong(this);
-    (**(code **)(*plVar14 + 0x68))(local_2a8,plVar14,uVar13,&local_200);
+    (**(code **)(*plVar6 + 0x68))(local_2a8,plVar6,uVar13,&local_200);
     if (local_200 != (long *)0x0) {
       android::RefBase::decStrong((void *)((long)local_200 + *(long *)(*local_200 + -0x18)));
     }
@@ -213,8 +212,8 @@ undefined4 main(int param_1,char **param_2)
         if (iVar5 != 0) {
           memset(&local_200,0,0x100);
           __s = (char *)__fgets_chk(&local_200,0x100,*(undefined8 *)puVar4,0x100);
-          plVar14 = local_268;
-          while (local_268 = plVar14, __s != (char *)0x0) {
+          plVar6 = local_268;
+          while (local_268 = plVar6, __s != (char *)0x0) {
             local_258 = 0;
             local_250 = (void *)0x0;
             local_260 = 0;
@@ -229,9 +228,9 @@ undefined4 main(int param_1,char **param_2)
               if (__n != 0) goto LAB_001034a0;
             }
             else {
-              uVar15 = __n + 0x10 & 0xfffffffffffffff0;
-              pvVar7 = operator_new(uVar15);
-              local_260 = uVar15 | 1;
+              uVar14 = __n + 0x10 & 0xfffffffffffffff0;
+              pvVar7 = operator_new(uVar14);
+              local_260 = uVar14 | 1;
               local_258 = __n;
               local_250 = pvVar7;
 LAB_001034a0:
@@ -239,14 +238,14 @@ LAB_001034a0:
             }
             *(undefined1 *)((long)pvVar7 + __n) = 0;
             android::hardware::hidl_string::hidl_string(ahStack_210,(string *)&local_260);
-            (**(code **)(*plVar14 + 0x78))(arStack_248,plVar14,uVar13,ahStack_210);
+            (**(code **)(*plVar6 + 0x78))(arStack_248,plVar6,uVar13,ahStack_210);
             android::hardware::details::return_status::~return_status(arStack_248);
             android::hardware::hidl_string::~hidl_string(ahStack_210);
             if ((local_260 & 1) != 0) {
               operator_delete(local_250);
             }
             __s = (char *)__fgets_chk(&local_200,0x100,*(undefined8 *)puVar4,0x100);
-            plVar14 = local_268;
+            plVar6 = local_268;
           }
         }
       }
@@ -291,8 +290,8 @@ void FUN_0010373c(undefined8 param_1,undefined8 *param_2)
 
 {
   if (param_2 != (undefined8 *)0x0) {
-    FUN_0010373c(param_1,*param_2);
-    FUN_0010373c(param_1,param_2[1]);
+    FUN_0010373c(param_1,(undefined8 *)*param_2);
+    FUN_0010373c(param_1,(undefined8 *)param_2[1]);
     if ((*(byte *)(param_2 + 4) & 1) != 0) {
       operator_delete((void *)param_2[6]);
     }
@@ -392,7 +391,7 @@ LAB_00103804:
 }
 
 
-// ==== 00103898  isRemote  size=8
+// ==== 00103898  vendor::oculus::hardware::catty::V1_0::ICattyCallback::isRemote  size=8
 
 /* vendor::oculus::hardware::catty::V1_0::ICattyCallback::isRemote() const */
 
@@ -403,7 +402,7 @@ undefined8 vendor::oculus::hardware::catty::V1_0::ICattyCallback::isRemote(void)
 }
 
 
-// ==== 001038a0  ~CattyCliCallback  size=8
+// ==== 001038a0  CattyCliCallback::~CattyCliCallback  size=8
 
 /* CattyCliCallback::~CattyCliCallback() */
 
@@ -415,7 +414,7 @@ void __thiscall CattyCliCallback::~CattyCliCallback(CattyCliCallback *this)
 }
 
 
-// ==== 001038a8  ~CattyCliCallback  size=40
+// ==== 001038a8  CattyCliCallback::~CattyCliCallback  size=40
 
 /* CattyCliCallback::~CattyCliCallback() */
 
@@ -428,29 +427,28 @@ void __thiscall CattyCliCallback::~CattyCliCallback(CattyCliCallback *this)
 }
 
 
-// ==== 001038d0  postLogLine  size=52
+// ==== 001038d0  CattyCliCallback::postLogLine  size=52
 
 /* CattyCliCallback::postLogLine(android::hardware::hidl_string const&) */
 
-int CattyCliCallback::postLogLine(hidl_string *param_1)
+int CattyCliCallback::postLogLine(undefined8 *param_1)
 
 {
   int iVar1;
   char *__s;
-  undefined8 *in_x8;
   
   __s = (char *)android::hardware::hidl_string::c_str();
   iVar1 = puts(__s);
-  in_x8[1] = 0;
-  *in_x8 = 0;
-  in_x8[3] = 0;
-  in_x8[2] = 0;
-  *(undefined1 *)(in_x8 + 4) = 0;
+  param_1[1] = 0;
+  *param_1 = 0;
+  param_1[3] = 0;
+  param_1[2] = 0;
+  *(undefined1 *)(param_1 + 4) = 0;
   return iVar1;
 }
 
 
-// ==== 00103904  ~CattyCliCallback  size=20
+// ==== 00103904  CattyCliCallback::~CattyCliCallback  size=20
 
 /* virtual thunk to CattyCliCallback::~CattyCliCallback() */
 
@@ -462,7 +460,7 @@ void __thiscall CattyCliCallback::~CattyCliCallback(CattyCliCallback *this)
 }
 
 
-// ==== 00103918  ~CattyCliCallback  size=48
+// ==== 00103918  CattyCliCallback::~CattyCliCallback  size=48
 
 /* virtual thunk to CattyCliCallback::~CattyCliCallback() */
 
@@ -480,28 +478,28 @@ void __thiscall CattyCliCallback::~CattyCliCallback(CattyCliCallback *this)
 
 // ==== 00103948  FUN_00103948  size=172
 
-void * FUN_00103948(undefined8 param_1,undefined8 param_2,undefined8 param_3,string *param_4)
+long * FUN_00103948(long *param_1,long *param_2,byte *param_3,string *param_4)
 
 {
   long lVar1;
-  undefined8 *puVar2;
-  void *pvVar3;
-  undefined1 auStack_58 [8];
-  undefined8 local_50;
+  long *plVar2;
+  long *plVar3;
+  long lStack_58;
+  long local_50;
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  puVar2 = (undefined8 *)FUN_001039f4(param_1,param_2,&local_50,auStack_58,param_3);
-  pvVar3 = (void *)*puVar2;
-  if (pvVar3 == (void *)0x0) {
-    pvVar3 = operator_new(0x40);
-    std::string::string((string *)((long)pvVar3 + 0x20),param_4);
-    *(undefined4 *)((long)pvVar3 + 0x38) = *(undefined4 *)(param_4 + 0x18);
-    FUN_00103ccc(param_1,local_50,puVar2,pvVar3);
+  plVar2 = FUN_001039f4(param_1,param_2,&local_50,&lStack_58,param_3);
+  plVar3 = (long *)*plVar2;
+  if (plVar3 == (long *)0x0) {
+    plVar3 = (long *)operator_new(0x40);
+    std::string::string((string *)(plVar3 + 4),param_4);
+    *(undefined4 *)(plVar3 + 7) = *(undefined4 *)(param_4 + 0x18);
+    FUN_00103ccc(param_1,local_50,plVar2,plVar3);
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return pvVar3;
+    return plVar3;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -660,7 +658,7 @@ LAB_00103c04:
           }
           if (uVar2 <= uVar1) {
 LAB_00103b88:
-            plVar8 = (long *)FUN_00103d20(param_1,param_3,param_5);
+            plVar8 = FUN_00103d20((long)param_1,param_3,param_5);
             return plVar8;
           }
         }
@@ -708,19 +706,18 @@ LAB_00103adc:
 
 // ==== 00103ccc  FUN_00103ccc  size=84
 
-void FUN_00103ccc(long *param_1,undefined8 param_2,undefined8 *param_3,__tree_node_base *param_4)
+void FUN_00103ccc(long *param_1,long param_2,undefined8 *param_3,long *param_4)
 
 {
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = param_2;
+  *param_4 = 0;
+  param_4[1] = 0;
+  param_4[2] = param_2;
   *param_3 = param_4;
   if (*(long *)*param_1 != 0) {
     *param_1 = *(long *)*param_1;
-    param_4 = (__tree_node_base *)*param_3;
+    param_4 = (long *)*param_3;
   }
-  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-            ((__tree_node_base *)param_1[1],param_4);
+  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>((long *)param_1[1],param_4);
   param_1[2] = param_1[2] + 1;
   return;
 }
@@ -813,106 +810,95 @@ LAB_00103db8:
 }
 
 
-// ==== 00103e44  __tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
+// ==== 00103e44  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
    std::__tree_node_base<void*>*) */
 
-void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-               (__tree_node_base *param_1,__tree_node_base *param_2)
+void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(long *param_1,long *param_2)
 
 {
-  __tree_node_base _Var1;
-  __tree_node_base *p_Var2;
-  __tree_node_base *p_Var3;
-  long *plVar4;
-  long lVar5;
-  __tree_node_base *p_Var6;
+  bool bVar1;
+  long *plVar2;
+  long *plVar3;
+  long lVar4;
+  long *plVar5;
   
-  _Var1 = (__tree_node_base)(param_2 == param_1);
-  param_2[0x18] = _Var1;
+  bVar1 = param_2 == param_1;
+  *(bool *)(param_2 + 3) = bVar1;
   do {
-    if (((bool)_Var1) ||
-       (p_Var3 = *(__tree_node_base **)(param_2 + 0x10), p_Var3[0x18] != (__tree_node_base)0x0)) {
+    if ((bVar1) || (plVar3 = (long *)param_2[2], (char)plVar3[3] != '\0')) {
       return;
     }
-    p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
-    p_Var6 = *(__tree_node_base **)p_Var2;
-    if (p_Var6 == p_Var3) {
-      if ((*(long *)(p_Var2 + 8) == 0) ||
-         (p_Var6 = (__tree_node_base *)(*(long *)(p_Var2 + 8) + 0x18),
-         *p_Var6 != (__tree_node_base)0x0)) {
-        if (*(__tree_node_base **)p_Var3 != param_2) {
-          p_Var6 = *(__tree_node_base **)(p_Var3 + 8);
-          lVar5 = *(long *)p_Var6;
-          *(long *)(p_Var3 + 8) = lVar5;
-          if (lVar5 != 0) {
-            *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-            p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    plVar2 = (long *)plVar3[2];
+    plVar5 = (long *)*plVar2;
+    if (plVar5 == plVar3) {
+      if ((plVar2[1] == 0) || (plVar5 = (long *)(plVar2[1] + 0x18), *(char *)plVar5 != '\0')) {
+        if ((long *)*plVar3 != param_2) {
+          plVar5 = (long *)plVar3[1];
+          lVar4 = *plVar5;
+          plVar3[1] = lVar4;
+          if (lVar4 != 0) {
+            *(long **)(lVar4 + 0x10) = plVar3;
+            plVar2 = (long *)plVar3[2];
           }
-          *(__tree_node_base **)(p_Var6 + 0x10) = p_Var2;
-          (*(undefined8 **)(p_Var3 + 0x10))
-          [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = p_Var6;
-          *(__tree_node_base **)p_Var6 = p_Var3;
-          *(__tree_node_base **)(p_Var3 + 0x10) = p_Var6;
-          p_Var2 = *(__tree_node_base **)(p_Var6 + 0x10);
-          p_Var3 = p_Var6;
+          plVar5[2] = (long)plVar2;
+          ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar5;
+          *plVar5 = (long)plVar3;
+          plVar3[2] = (long)plVar5;
+          plVar2 = (long *)plVar5[2];
+          plVar3 = plVar5;
         }
-        p_Var3[0x18] = (__tree_node_base)0x1;
-        plVar4 = *(long **)p_Var2;
-        p_Var2[0x18] = (__tree_node_base)0x0;
-        lVar5 = plVar4[1];
-        *(long *)p_Var2 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+        *(undefined1 *)(plVar3 + 3) = 1;
+        plVar3 = (long *)*plVar2;
+        *(undefined1 *)(plVar2 + 3) = 0;
+        lVar4 = plVar3[1];
+        *plVar2 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar2;
         }
-        plVar4[2] = *(long *)(p_Var2 + 0x10);
-        (*(undefined8 **)(p_Var2 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-        plVar4[1] = (long)p_Var2;
+        plVar3[2] = plVar2[2];
+        ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+        plVar3[1] = (long)plVar2;
 LAB_00103fd4:
-        *(long **)(p_Var2 + 0x10) = plVar4;
+        plVar2[2] = (long)plVar3;
         return;
       }
     }
-    else if ((p_Var6 == (__tree_node_base *)0x0) ||
-            (p_Var6 = p_Var6 + 0x18, *p_Var6 != (__tree_node_base)0x0)) {
-      if (*(__tree_node_base **)p_Var3 == param_2) {
-        lVar5 = *(long *)(param_2 + 8);
-        *(long *)p_Var3 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-          p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    else if ((plVar5 == (long *)0x0) || (plVar5 = plVar5 + 3, (char)*plVar5 != '\0')) {
+      if ((long *)*plVar3 == param_2) {
+        lVar4 = param_2[1];
+        *plVar3 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar3;
+          plVar2 = (long *)plVar3[2];
         }
-        *(__tree_node_base **)(param_2 + 0x10) = p_Var2;
-        (*(undefined8 **)(p_Var3 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = param_2;
-        *(__tree_node_base **)(param_2 + 8) = p_Var3;
-        *(__tree_node_base **)(p_Var3 + 0x10) = param_2;
-        p_Var2 = *(__tree_node_base **)(param_2 + 0x10);
-        p_Var3 = param_2;
+        param_2[2] = (long)plVar2;
+        ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = param_2;
+        param_2[1] = (long)plVar3;
+        plVar3[2] = (long)param_2;
+        plVar2 = (long *)param_2[2];
+        plVar3 = param_2;
       }
-      p_Var3[0x18] = (__tree_node_base)0x1;
-      plVar4 = *(long **)(p_Var2 + 8);
-      p_Var2[0x18] = (__tree_node_base)0x0;
-      lVar5 = *plVar4;
-      *(long *)(p_Var2 + 8) = lVar5;
-      if (lVar5 != 0) {
-        *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+      *(undefined1 *)(plVar3 + 3) = 1;
+      plVar3 = (long *)plVar2[1];
+      *(undefined1 *)(plVar2 + 3) = 0;
+      lVar4 = *plVar3;
+      plVar2[1] = lVar4;
+      if (lVar4 != 0) {
+        *(long **)(lVar4 + 0x10) = plVar2;
       }
-      plVar4[2] = *(long *)(p_Var2 + 0x10);
-      (*(undefined8 **)(p_Var2 + 0x10))
-      [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-      *plVar4 = (long)p_Var2;
+      plVar3[2] = plVar2[2];
+      ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+      *plVar3 = (long)plVar2;
       goto LAB_00103fd4;
     }
-    _Var1 = (__tree_node_base)(p_Var2 == param_1);
-    p_Var3[0x18] = (__tree_node_base)0x1;
-    p_Var2[0x18] = _Var1;
-    *p_Var6 = (__tree_node_base)0x1;
-    param_2 = p_Var2;
+    bVar1 = plVar2 == param_1;
+    *(undefined1 *)(plVar3 + 3) = 1;
+    *(bool *)(plVar2 + 3) = bVar1;
+    *(char *)plVar5 = '\x01';
+    param_2 = plVar2;
   } while( true );
 }
 
@@ -923,7 +909,11 @@ void _GLOBAL__sub_I_cattycli_cpp(void)
 
 {
   long lVar1;
-  byte local_48 [16];
+  string local_48;
+  undefined7 uStack_47;
+  undefined1 uStack_40;
+  undefined1 local_3f;
+  undefined6 uStack_3e;
   void *local_38;
   undefined4 local_30;
   long local_28;
@@ -931,28 +921,17 @@ void _GLOBAL__sub_I_cattycli_cpp(void)
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
   DAT_00106798 = 0;
-  local_48[10] = 0;
-  local_48[0xb] = 0;
-  local_48[0xc] = 0;
-  local_48[0xd] = 0;
-  local_48[0xe] = 0;
-  local_48[0xf] = 0;
-  local_48[0] = 0x10;
+  uStack_3e = 0;
+  local_48 = (string)0x10;
   local_38 = (void *)0x0;
-  local_48[1] = 0x73;
-  local_48[2] = 0x79;
-  local_48[3] = 0x6e;
-  local_48[4] = 99;
-  local_48[5] = 0x62;
-  local_48[6] = 0x6f;
-  local_48[7] = 0x73;
-  local_48[8] = 0x73;
-  local_48[9] = 0;
+  uStack_47 = 0x736f62636e7973;
+  uStack_40 = 0x73;
+  local_3f = 0;
   local_30 = 0;
   DAT_001067a0 = 0;
   DAT_00106790 = &DAT_00106798;
-  FUN_00103948(&DAT_00106790,&DAT_00106798,local_48,local_48);
-  if ((local_48[0] & 1) != 0) {
+  FUN_00103948((long *)&DAT_00106790,&DAT_00106798,(byte *)&local_48,&local_48);
+  if (((byte)local_48 & 1) != 0) {
     operator_delete(local_38);
   }
   __cxa_atexit(std::
@@ -974,4 +953,5 @@ void FUN_001040a0(void)
   (*(code *)PTR_00105670)();
   return;
 }
+
 

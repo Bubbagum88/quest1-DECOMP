@@ -4,63 +4,56 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Source file | Functions |
 |---|---|
-| `arvr/apps/VrGuardianService/Src/VrGuardianService.cpp` | 398 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianSystem.cpp` | 224 |
-| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceMgr.cpp` | 100 |
-| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp` | 48 |
-| `arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp` | 32 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp` | 21 |
-| `arvr/apps/VrGuardianService/Src/Utils/GuardianInput.cpp` | 21 |
+| `arvr/apps/VrGuardianService/Src/VrGuardianService.cpp` | 142 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianSystem.cpp` | 125 |
+| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianRender.cpp` | 44 |
+| `arvr/apps/VrGuardianService/Src/Utils/GuardianADBCommands.cpp` | 29 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianSurfaceHelper.cpp` | 21 |
+| `arvr/apps/VrGuardianService/Src/Utils/GuardianInput.cpp` | 15 |
 | `arvr/apps/VrGuardianService/Src/Utils/StateMachine.cpp` | 15 |
-| `arvr/projects/xrruntime/mobile/1stParty/OVR/Include/JniUtils.h` | 14 |
+| `arvr/projects/xrruntime/mobile/1stParty/OVR/Include/JniUtils.h` | 13 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceComponent.cpp` | 12 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianSurfaceDistanceCalculationMgr.cpp` | 12 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianJSONHelper.cpp` | 11 |
+| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceMgr.cpp` | 10 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceUtil.cpp` | 10 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp` | 10 |
-| `arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp` | 10 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianSurfaceDistanceCalculationMgr.cpp` | 10 |
+| `arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp` | 9 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMapDataMgr.cpp` | 8 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp` | 8 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianWall.cpp` | 7 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianTransform.cpp` | 7 |
 | `arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h` | 7 |
-| `arvr/apps/VrGuardianService/Src/GuardianPassthrough/GuardianPassthroughOnDemand.cpp` | 6 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSceneVisualizerObjectComponent.cpp` | 6 |
-| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp` | 6 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp` | 6 |
+| `arvr/apps/VrGuardianService/Src/GuardianPassthrough/GuardianPassthroughOnDemand.cpp` | 5 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianAudioRequests.cpp` | 5 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp` | 5 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianTransform.cpp` | 5 |
 | `arvr/apps/VrGuardianService/Src/GuardianPlayspaceScan/GuardianPlayspaceScanRenderer.cpp` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/FloorBuilder.h` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianFramebuffer.cpp` | 4 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GL/GlProgram.cpp` | 3 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp` | 3 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp` | 3 |
 | `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianTelemetry.cpp` | 3 |
-| `arvr/apps/VrGuardianService/Src/Utils/GuardianGatekeeperAndSysPropMgr.cpp` | 3 |
 | `arvr/libraries/apkloader/cpp/ApkLoader.cpp` | 3 |
 | `third-party/glog/glog-0.3.4/src/logging.cc` | 3 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSceneVisualizerObject.cpp` | 2 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/RenderUtils/GuardianTextures.cpp` | 2 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianLifecycleMgr.cpp` | 2 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp` | 2 |
+| `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp` | 2 |
 | `arvr/apps/VrGuardianService/Src/Utils/GuardianCollisionTracker.cpp` | 2 |
-| `arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.h` | 2 |
+| `arvr/apps/VrGuardianService/Src/Utils/GuardianGatekeeperAndSysPropMgr.cpp` | 2 |
 | `arvr/apps/VrGuardianService/Src/DebugUI/DebugMenu.cpp` | 1 |
 | `arvr/apps/VrGuardianService/Src/GuardianRender/GL/GL_Utils.cpp` | 1 |
-| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceCrosshairs.cpp` | 1 |
-| `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceDrawCursorComponent.cpp` | 1 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianContext.cpp` | 1 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianDialogMgr.cpp` | 1 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianParams.cpp` | 1 |
 | `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianRoomboxMgr.cpp` | 1 |
-| `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/QuickbootStateMachine.cpp` | 1 |
 | `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp` | 1 |
-| `xplat/folly/json.cpp` | 1 |
 
 ## `arvr/apps/VrGuardianService/Src/DebugUI/DebugMenu.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002d12e8` | `DebugMenu__FUN_002d12e8` | 236 | source |
+| `002d12e8` | `DebugMenu__src_DebugMenu__002d12e8` | 236 | source |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianPassthrough/GuardianPassthroughOnDemand.cpp`
 
@@ -70,7 +63,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0033f150` | `GuardianPassthroughOnDemand::ReinitDoubleTapAfterResume` | 196 | checklist |
 | `0033f24c` | `GuardianPassthroughOnDemand::RemoveDoubleTapListener` | 64 | checklist |
 | `0033f28c` | `GuardianPassthroughOnDemand::RemoveDoubleTapListenerAlt` | 64 | checklist |
-| `0033f2cc` | `GuardianPassthroughOnDemand__FUN_0033f2cc` | 260 | neighbor |
 | `0033f3d0` | `GuardianPassthroughOnDemand::HandleDoubleTap` | 124 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianPlayspaceScan/GuardianPlayspaceScanRenderer.cpp`
@@ -114,17 +106,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `0036d4e4` | `SceneVisualizer::BuildVerticalPlaneMesh` | 472 | checklist |
 | `0036d724` | `SceneVisualizer::BuildVerticalPlaneOutline` | 476 | checklist |
 
-## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurface.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00379ee8` | `SurfaceMesh::BuildByMarkerType` | 384 | checklist |
-| `0037a0e4` | `GuardianSurface__FUN_0037a0e4` | 16 | neighbor |
-| `0037a0f4` | `GuardianSurface__FUN_0037a0f4` | 16 | neighbor |
-| `0037a104` | `GuardianSurface__FUN_0037a104` | 16 | neighbor |
-| `0037a114` | `GuardianSurface__FUN_0037a114` | 16 | neighbor |
-| `0037a124` | `Surface::Draw` | 284 | checklist |
-
 ## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceComponent.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -142,122 +123,20 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00380b28` | `SurfaceMesh::BuildVerticalBoxOutline` | 1508 | checklist |
 | `00381298` | `SurfaceMesh::BuildObjectOutlineWrapper` | 464 | checklist |
 
-## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceCrosshairs.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `003829dc` | `SurfaceMesh::BuildCrosshairs` | 620 | checklist |
-
-## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceDrawCursorComponent.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00386178` | `SurfaceMesh::BuildCursorPlane` | 1188 | checklist |
-
 ## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceMgr.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `003914f4` | `SurfaceMgr::InitAll` | 272 | checklist |
 | `00391630` | `SurfaceMgr::CreateRenderSurface` | 608 | checklist |
-| `00391b34` | `GuardianSurfaceMgr__FUN_00391b34` | 524 | neighbor |
-| `00391d90` | `GuardianSurfaceMgr__FUN_00391d90` | 100 | neighbor |
-| `00391df4` | `GuardianSurfaceMgr__FUN_00391df4` | 80 | neighbor |
-| `00391ed4` | `SurfaceMgr::CheckMapSync` | 268 | checklist |
-| `00391fe0` | `GuardianSurfaceMgr__FUN_00391fe0` | 248 | neighbor |
-| `003920d8` | `GuardianSurfaceMgr__FUN_003920d8` | 296 | neighbor |
-| `00392200` | `GuardianSurfaceMgr__FUN_00392200` | 252 | neighbor |
-| `003922fc` | `SurfaceMgr::BuildSurfaceMarkers` | 208 | checklist |
-| `003929f4` | `GuardianSurfaceMgr__FUN_003929f4` | 160 | neighbor |
-| `00392ac0` | `SurfaceMgr::UpdateRoomEntity` | 1032 | checklist |
-| `00392f3c` | `GuardianSurfaceMgr__FUN_00392f3c` | 332 | neighbor |
-| `003930c4` | `GuardianSurfaceMgr__FUN_003930c4` | 8 | neighbor |
-| `003930cc` | `GuardianSurfaceMgr__FUN_003930cc` | 300 | neighbor |
-| `00393230` | `GuardianSurfaceMgr__FUN_00393230` | 328 | neighbor |
-| `003933b4` | `GuardianSurfaceMgr__FUN_003933b4` | 32 | neighbor |
-| `003933d4` | `GuardianSurfaceMgr__FUN_003933d4` | 312 | neighbor |
-| `00393544` | `GuardianSurfaceMgr__FUN_00393544` | 276 | neighbor |
-| `00393754` | `GuardianSurfaceMgr__FUN_00393754` | 64 | neighbor |
-| `0039399c` | `SurfaceMgr::DumpSurfaceMapData` | 1224 | checklist |
 | `00393f6c` | `GuardianSurfaceMgr__FUN_00393f6c` | 220 | neighbor |
-| `00394714` | `GuardianSurfaceMgr__FUN_00394714` | 224 | neighbor |
-| `0039482c` | `GuardianSurfaceMgr__FUN_0039482c` | 12 | neighbor |
-| `00394838` | `GuardianSurfaceMgr__FUN_00394838` | 80 | neighbor |
-| `00394888` | `GuardianSurfaceMgr__FUN_00394888` | 16 | neighbor |
-| `00394898` | `GuardianSurfaceMgr__FUN_00394898` | 56 | neighbor |
-| `003948d0` | `GuardianSurfaceMgr__FUN_003948d0` | 612 | neighbor |
-| `00394b54` | `GuardianSurfaceMgr__FUN_00394b54` | 76 | neighbor |
-| `00394ba0` | `GuardianSurfaceMgr__FUN_00394ba0` | 72 | neighbor |
-| `00394be8` | `SurfaceMgr::CheckAndMarkSurfacesValid` | 224 | checklist |
-| `00394cc8` | `GuardianSurfaceMgr__FUN_00394cc8` | 132 | neighbor |
-| `00394d4c` | `GuardianSurfaceMgr__FUN_00394d4c` | 16 | neighbor |
-| `00394d5c` | `GuardianSurfaceMgr__FUN_00394d5c` | 16 | neighbor |
-| `00394d6c` | `GuardianSurfaceMgr__FUN_00394d6c` | 16 | neighbor |
-| `00394d7c` | `GuardianSurfaceMgr__FUN_00394d7c` | 16 | neighbor |
-| `00394d8c` | `GuardianSurfaceMgr__FUN_00394d8c` | 16 | neighbor |
-| `00394d9c` | `GuardianSurfaceMgr__FUN_00394d9c` | 16 | neighbor |
-| `00394dac` | `GuardianSurfaceMgr__FUN_00394dac` | 16 | neighbor |
-| `00394dbc` | `GuardianSurfaceMgr__FUN_00394dbc` | 16 | neighbor |
-| `00394dcc` | `GuardianSurfaceMgr__FUN_00394dcc` | 60 | neighbor |
-| `00394e08` | `GuardianSurfaceMgr__FUN_00394e08` | 68 | neighbor |
-| `00394e4c` | `GuardianSurfaceMgr__FUN_00394e4c` | 20 | neighbor |
-| `00394e60` | `GuardianSurfaceMgr__FUN_00394e60` | 16 | neighbor |
-| `00394e70` | `GuardianSurfaceMgr__FUN_00394e70` | 96 | neighbor |
-| `00394ed0` | `GuardianSurfaceMgr__FUN_00394ed0` | 80 | neighbor |
-| `00394f20` | `GuardianSurfaceMgr__FUN_00394f20` | 80 | neighbor |
-| `00394f70` | `GuardianSurfaceMgr__FUN_00394f70` | 64 | neighbor |
-| `00394fb0` | `GuardianSurfaceMgr__FUN_00394fb0` | 72 | neighbor |
-| `00394ff8` | `GuardianSurfaceMgr__FUN_00394ff8` | 204 | neighbor |
-| `003950c4` | `GuardianSurfaceMgr__FUN_003950c4` | 80 | neighbor |
 | `003956c8` | `SurfaceMgr::CalculateSurfaceTransform` | 840 | checklist |
 | `00395a84` | `GuardianSurfaceMgr__FUN_00395a84` | 88 | neighbor |
-| `00395af0` | `GuardianSurfaceMgr__FUN_00395af0` | 16 | neighbor |
-| `00395b00` | `GuardianSurfaceMgr__FUN_00395b00` | 160 | neighbor |
-| `00395bc0` | `GuardianSurfaceMgr__FUN_00395bc0` | 16 | neighbor |
-| `00395bd0` | `GuardianSurfaceMgr__FUN_00395bd0` | 16 | neighbor |
-| `00395be0` | `GuardianSurfaceMgr__FUN_00395be0` | 16 | neighbor |
-| `00395bf0` | `GuardianSurfaceMgr__FUN_00395bf0` | 224 | neighbor |
-| `00395cd0` | `SurfaceMgr::CreateNewSurface` | 568 | checklist |
-| `00395f64` | `SurfaceMgr::DeleteSurface` | 372 | checklist |
-| `003960f0` | `GuardianSurfaceMgr__FUN_003960f0` | 68 | neighbor |
-| `00396134` | `GuardianSurfaceMgr__FUN_00396134` | 360 | neighbor |
-| `00396570` | `SurfaceMgr::RevertSurface` | 124 | checklist |
 | `00396778` | `GuardianSurfaceMgr__FUN_00396778` | 240 | neighbor |
 | `00396868` | `GuardianSurfaceMgr__FUN_00396868` | 236 | neighbor |
-| `00396bf0` | `GuardianSurfaceMgr__FUN_00396bf0` | 244 | neighbor |
-| `0039701c` | `GuardianSurfaceMgr__FUN_0039701c` | 100 | neighbor |
-| `00397080` | `GuardianSurfaceMgr__FUN_00397080` | 56 | neighbor |
-| `003970b8` | `GuardianSurfaceMgr__FUN_003970b8` | 528 | neighbor |
-| `00397340` | `GuardianSurfaceMgr__FUN_00397340` | 8 | neighbor |
-| `00397348` | `GuardianSurfaceMgr__FUN_00397348` | 236 | neighbor |
-| `0039743c` | `GuardianSurfaceMgr__FUN_0039743c` | 28 | neighbor |
-| `00397458` | `GuardianSurfaceMgr__FUN_00397458` | 8 | neighbor |
-| `00397460` | `GuardianSurfaceMgr__FUN_00397460` | 40 | neighbor |
-| `00397534` | `GuardianSurfaceMgr__FUN_00397534` | 316 | neighbor |
 | `00397bb8` | `GuardianSurfaceMgr__FUN_00397bb8` | 44 | neighbor |
-| `00397be4` | `GuardianSurfaceMgr__FUN_00397be4` | 136 | neighbor |
-| `00397c8c` | `SceneRecovery::DecideStart` | 816 | checklist |
-| `0039803c` | `GuardianSurfaceMgr__FUN_0039803c` | 364 | neighbor |
-| `003981f4` | `GuardianSurfaceMgr__FUN_003981f4` | 24 | neighbor |
-| `0039820c` | `GuardianSurfaceMgr__FUN_0039820c` | 8 | neighbor |
-| `00398214` | `GuardianSurfaceMgr__FUN_00398214` | 12 | neighbor |
-| `00398220` | `GuardianSurfaceMgr__FUN_00398220` | 8 | neighbor |
-| `00398228` | `GuardianSurfaceMgr__FUN_00398228` | 12 | neighbor |
-| `00398234` | `GuardianSurfaceMgr__FUN_00398234` | 8 | neighbor |
-| `0039823c` | `GuardianSurfaceMgr__FUN_0039823c` | 12 | neighbor |
-| `00398248` | `GuardianSurfaceMgr__FUN_00398248` | 8 | neighbor |
-| `00398250` | `GuardianSurfaceMgr__FUN_00398250` | 56 | neighbor |
 | `00398598` | `GuardianSurfaceMgr__FUN_00398598` | 456 | neighbor |
 | `00398784` | `GuardianSurfaceMgr__FUN_00398784` | 520 | neighbor |
-| `003989c4` | `GuardianSurfaceMgr__FUN_003989c4` | 16 | neighbor |
-| `003989d4` | `GuardianSurfaceMgr__FUN_003989d4` | 204 | neighbor |
-| `00398aa0` | `GuardianSurfaceMgr__FUN_00398aa0` | 180 | neighbor |
 | `00398b74` | `GuardianSurfaceMgr__FUN_00398b74` | 92 | neighbor |
-| `00398bf0` | `GuardianSurfaceMgr__FUN_00398bf0` | 428 | neighbor |
-| `00398e5c` | `GuardianSurfaceMgr__FUN_00398e5c` | 8 | neighbor |
-| `0039926c` | `GuardianSurfaceMgr__FUN_0039926c` | 56 | neighbor |
-| `003992a4` | `GuardianSurfaceMgr__FUN_003992a4` | 184 | neighbor |
-| `00399388` | `SurfaceMgr::GetSurfaceMapData` | 320 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianRender/GuardianObjects/GuardianSurfaceUtil.cpp`
 
@@ -324,15 +203,11 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003493f4` | `GuardianRender__FUN_003493f4` | 172 | neighbor |
 | `003494a0` | `GuardianRender__FUN_003494a0` | 100 | neighbor |
 | `00349518` | `GuardianRender__FUN_00349518` | 184 | neighbor |
-| `00349d18` | `GuardianRender__FUN_00349d18` | 372 | neighbor |
-| `00349f40` | `GuardianRender__FUN_00349f40` | 120 | neighbor |
 | `00349fd8` | `GuardianRender__FUN_00349fd8` | 80 | neighbor |
 | `0034a050` | `GuardianRender__FUN_0034a050` | 352 | neighbor |
 | `0034a1b0` | `GuardianRender__FUN_0034a1b0` | 1440 | neighbor |
 | `0034a754` | `GuardianRender__FUN_0034a754` | 96 | neighbor |
 | `0034a7b4` | `GuardianRender__FUN_0034a7b4` | 48 | neighbor |
-| `0034a7e4` | `GuardianRender__FUN_0034a7e4` | 188 | neighbor |
-| `0034a8a0` | `GuardianRender::Dtor` | 464 | checklist |
 | `0034ab0c` | `GuardianRender::DestroyMrSession` | 120 | checklist |
 | `0034aba8` | `GuardianRender__FUN_0034aba8` | 8 | neighbor |
 | `0034abb0` | `GuardianRender::WaitForFrameConsumed` | 264 | checklist |
@@ -380,12 +255,6 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `002f343c` | `GuardianContext::InitWait` | 564 | checklist |
 
-## `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianDialogMgr.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00301108` | `GuardianDialogMgr::ProcessDialogResult` | 404 | checklist |
-
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianLifecycleMgr.cpp`
 
 | Address | Suggested name | Size | Basis |
@@ -399,10 +268,8 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `0032be0c` | `MapDataMgr::SetActiveGuardianValid` | 1824 | checklist |
 | `0032c5b4` | `GuardianMapDataMgr__FUN_0032c5b4` | 148 | neighbor |
-| `0032c648` | `GuardianMapDataMgr__FUN_0032c648` | 1684 | neighbor |
 | `0032ce08` | `GuardianMapDataMgr__FUN_0032ce08` | 148 | neighbor |
 | `0032ce9c` | `GuardianMapDataMgr__FUN_0032ce9c` | 148 | neighbor |
-| `0032cf30` | `GuardianMapDataMgr__FUN_0032cf30` | 112 | neighbor |
 | `0032dc80` | `GuardianMapDataMgr__FUN_0032dc80` | 96 | neighbor |
 | `0032dcf8` | `GuardianMapDataMgr__FUN_0032dcf8` | 8 | neighbor |
 | `0032dd00` | `GuardianMapDataMgr__FUN_0032dd00` | 96 | neighbor |
@@ -413,9 +280,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `00337124` | `GuardianMemory::OverridePressureLevel` | 328 | checklist |
-| `00337288` | `GuardianMemoryPressureHandler__FUN_00337288` | 108 | neighbor |
-| `003372f4` | `GuardianMemoryPressureHandler__FUN_003372f4` | 8 | neighbor |
-| `003372fc` | `GuardianMemoryPressureHandler__FUN_003372fc` | 168 | neighbor |
 | `003373a4` | `GuardianMemory::StepPressure` | 608 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianParams.cpp`
@@ -434,36 +298,26 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003a4344` | `GuardianSystem::ShutdownResources` | 560 | checklist |
 | `003a45a0` | `GuardianSystem::InitGl` | 1460 | checklist |
 | `003a4b94` | `GuardianSystem::ShutdownGl` | 516 | checklist |
-| `003a4db8` | `GuardianSystem__FUN_003a4db8` | 44 | neighbor |
 | `003a4de4` | `GuardianSystem__FUN_003a4de4` | 1048 | neighbor |
 | `003a52ec` | `GuardianSystem::ThreadEntry` | 348 | checklist |
 | `003a5464` | `GuardianSystem::ThreadMain` | 704 | checklist |
 | `003a5740` | `GuardianSystem__FUN_003a5740` | 68 | neighbor |
-| `003a5784` | `GuardianSystem::InitializeJni` | 1796 | checklist |
 | `003a5ef8` | `GuardianSystem__FUN_003a5ef8` | 336 | neighbor |
-| `003a6048` | `GuardianSystem__FUN_003a6048` | 708 | neighbor |
 | `003a6428` | `GuardianSystem__FUN_003a6428` | 272 | neighbor |
 | `003a6570` | `GuardianSystem__FUN_003a6570` | 272 | neighbor |
 | `003a66b8` | `GuardianSystem__FUN_003a66b8` | 272 | neighbor |
 | `003a6800` | `GuardianSystem__FUN_003a6800` | 272 | neighbor |
-| `003a6948` | `GuardianSystem::SetAndroidUserId` | 1448 | checklist |
-| `003a6f94` | `GuardianSystem__FUN_003a6f94` | 8 | neighbor |
 | `003a7254` | `Guardian::UpdateActiveTrackingMode` | 328 | checklist |
-| `003a73f0` | `GuardianSystem__FUN_003a73f0` | 456 | neighbor |
 | `003a75f8` | `GuardianSystem__FUN_003a75f8` | 552 | neighbor |
 | `003a78b8` | `Guardian::SDKServerStateSnapshotSync` | 600 | checklist |
 | `003a7b9c` | `GuardianSystem__FUN_003a7b9c` | 172 | neighbor |
 | `003a7c48` | `GuardianSystem::SendSystemStateToRuntime` | 160 | checklist |
 | `003a7ce8` | `GuardianSystem__FUN_003a7ce8` | 396 | neighbor |
 | `003a7e94` | `GuardianSystem__FUN_003a7e94` | 420 | neighbor |
-| `003a8058` | `GuardianSystem__FUN_003a8058` | 244 | neighbor |
 | `003a8184` | `GuardianSystem::OnHeadsetSleep` | 452 | checklist |
 | `003a8364` | `GuardianSystem::OnHeadsetWake` | 516 | checklist |
 | `003a8584` | `GuardianSystem::StartThread` | 336 | checklist |
-| `003a86f0` | `GuardianSystem__FUN_003a86f0` | 12 | neighbor |
-| `003a86fc` | `GuardianSystem__FUN_003a86fc` | 256 | neighbor |
 | `003a8818` | `GuardianSystem::RequestUpdateLocalSpaceToPose` | 292 | checklist |
-| `003a8958` | `GuardianSystem__FUN_003a8958` | 1056 | neighbor |
 | `003a90d8` | `GuardianSystem::InitializeSystemAndAllowRPC` | 1368 | checklist |
 | `003a9850` | `GuardianSystem__FUN_003a9850` | 156 | neighbor |
 | `003a98ec` | `GuardianSystem::ForceShowGuardian` | 340 | checklist |
@@ -471,26 +325,11 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003a9e60` | `GuardianSystem::UpdateGuardianSystemState` | 5176 | checklist |
 | `003ab530` | `GuardianSystem__FUN_003ab530` | 204 | neighbor |
 | `003ab638` | `GuardianSystem__FUN_003ab638` | 292 | neighbor |
-| `003abaac` | `GuardianSystem__FUN_003abaac` | 164 | neighbor |
-| `003abb50` | `GuardianSystem__FUN_003abb50` | 668 | neighbor |
-| `003abdec` | `GuardianSystem__FUN_003abdec` | 252 | neighbor |
 | `003abee8` | `GuardianSystem::SetGuardianMode` | 712 | checklist |
-| `003ac1cc` | `GuardianSystem__FUN_003ac1cc` | 300 | neighbor |
 | `003ac338` | `GuardianSettings::GetCachedId` | 932 | checklist |
 | `003ac808` | `GuardianSystem__FUN_003ac808` | 156 | neighbor |
-| `003ac8a4` | `GuardianSystem__FUN_003ac8a4` | 468 | neighbor |
-| `003acacc` | `GuardianSystem__FUN_003acacc` | 88 | neighbor |
-| `003acb24` | `GuardianSystem__FUN_003acb24` | 416 | neighbor |
-| `003acd00` | `GuardianSystem__FUN_003acd00` | 356 | neighbor |
-| `003acea0` | `GuardianSystem__FUN_003acea0` | 36 | neighbor |
-| `003acec4` | `GuardianSystem__FUN_003acec4` | 544 | neighbor |
-| `003ad190` | `GuardianSystem__FUN_003ad190` | 308 | neighbor |
-| `003ad2c4` | `GuardianSystem__FUN_003ad2c4` | 92 | neighbor |
-| `003ad320` | `GuardianSystem__FUN_003ad320` | 56 | neighbor |
-| `003ad358` | `GuardianSystem__FUN_003ad358` | 268 | neighbor |
 | `003ad4a0` | `GuardianSystem::ReportServiceCrash` | 388 | checklist |
 | `003ad670` | `GuardianSystem::RequestPassthroughOnDemand` | 444 | checklist |
-| `003ad880` | `GuardianSystem__FUN_003ad880` | 68 | neighbor |
 | `003ada3c` | `Guardian::BroadcastInfoToShell` | 868 | checklist |
 | `003ade20` | `Guardian::SendToastNotification` | 660 | checklist |
 | `003ae0f4` | `GuardianSystem__FUN_003ae0f4` | 156 | neighbor |
@@ -500,72 +339,20 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003ae6f8` | `Guardian::QueryParamValue` | 632 | checklist |
 | `003ae9b0` | `Guardian::SetGuardianDialogAndDefinition` | 748 | checklist |
 | `003aed40` | `GuardianSystem__FUN_003aed40` | 440 | neighbor |
-| `003aeef8` | `GuardianSystem__FUN_003aeef8` | 456 | neighbor |
-| `003af0fc` | `GuardianSystem__FUN_003af0fc` | 164 | neighbor |
 | `003af1a8` | `Guardian::SetCurrentProcessName` | 1412 | checklist |
-| `003af7a0` | `GuardianSystem__FUN_003af7a0` | 56 | neighbor |
-| `003af7d8` | `GuardianSystem__FUN_003af7d8` | 36 | neighbor |
 | `003af7fc` | `GuardianSystem::DismissVerifyGuardian` | 656 | checklist |
-| `003afaf0` | `GuardianSystem__FUN_003afaf0` | 16 | neighbor |
-| `003afb00` | `GuardianSystem__FUN_003afb00` | 16 | neighbor |
 | `003afb10` | `Guardian::Sync3dofStateWithTrackingService` | 492 | checklist |
 | `003afd3c` | `GuardianSystem::UpdateSystem` | 3716 | checklist |
 | `003b0dec` | `GuardianSystem__FUN_003b0dec` | 428 | neighbor |
 | `003b0fd8` | `GuardianSystem__FUN_003b0fd8` | 60 | neighbor |
-| `003b1014` | `GuardianSystem__FUN_003b1014` | 16 | neighbor |
-| `003b1024` | `GuardianSystem__FUN_003b1024` | 648 | source |
-| `003b18b8` | `GuardianSystem__FUN_003b18b8` | 352 | neighbor |
-| `003b1a60` | `GuardianSystem__FUN_003b1a60` | 40 | neighbor |
-| `003b1a88` | `GuardianSystem__FUN_003b1a88` | 320 | neighbor |
-| `003b1bc8` | `GuardianSystem__FUN_003b1bc8` | 684 | source |
-| `003b1e94` | `GuardianSystem__FUN_003b1e94` | 68 | neighbor |
-| `003b1ed8` | `GuardianSystem__FUN_003b1ed8` | 328 | neighbor |
-| `003b205c` | `GuardianSystem__FUN_003b205c` | 220 | neighbor |
-| `003b2178` | `GuardianSystem__FUN_003b2178` | 88 | neighbor |
-| `003b21d0` | `GuardianSystem__FUN_003b21d0` | 508 | neighbor |
-| `003b2434` | `GuardianSystem__FUN_003b2434` | 1224 | neighbor |
+| `003b1024` | `GuardianSystem__src_GuardianSystem__003b1024` | 648 | source |
+| `003b1bc8` | `GuardianSystem__OVR::Guardian::GuardianSystem::vfunction43` | 684 | source |
 | `003b2990` | `GuardianSystem__FUN_003b2990` | 180 | neighbor |
 | `003b2a44` | `GuardianRuntime::PushBoundaryPolygon` | 892 | checklist |
 | `003b2e20` | `GuardianSystem__FUN_003b2e20` | 120 | neighbor |
 | `003b2eb8` | `GuardianSystem::UpdatePreferencesManagerState` | 892 | checklist |
-| `003b328c` | `GuardianSystem__FUN_003b328c` | 984 | neighbor |
-| `003b3664` | `GuardianSystem__FUN_003b3664` | 100 | neighbor |
-| `003b36c8` | `GuardianSystem__FUN_003b36c8` | 104 | neighbor |
-| `003b3730` | `GuardianSystem__FUN_003b3730` | 8 | neighbor |
-| `003b3738` | `GuardianSystem__FUN_003b3738` | 40 | neighbor |
-| `003b3760` | `GuardianSystem__FUN_003b3760` | 16 | neighbor |
-| `003b3770` | `GuardianSystem__FUN_003b3770` | 28 | neighbor |
-| `003b378c` | `GuardianSystem__FUN_003b378c` | 8 | neighbor |
-| `003b3794` | `GuardianSystem__FUN_003b3794` | 8 | neighbor |
-| `003b379c` | `GuardianSystem__FUN_003b379c` | 8 | neighbor |
-| `003b37a4` | `GuardianSystem__FUN_003b37a4` | 8 | neighbor |
-| `003b37ac` | `GuardianSystem__FUN_003b37ac` | 8 | neighbor |
-| `003b37b4` | `GuardianSystem__FUN_003b37b4` | 12 | neighbor |
-| `003b37c0` | `GuardianSystem__FUN_003b37c0` | 8 | neighbor |
-| `003b37c8` | `GuardianSystem__FUN_003b37c8` | 8 | neighbor |
-| `003b37d0` | `GuardianSystem__FUN_003b37d0` | 12 | neighbor |
-| `003b37dc` | `GuardianSystem__FUN_003b37dc` | 12 | neighbor |
-| `003b37e8` | `GuardianSystem__FUN_003b37e8` | 12 | neighbor |
-| `003b37f4` | `GuardianSystem__FUN_003b37f4` | 180 | neighbor |
-| `003b38e4` | `GuardianSystem__FUN_003b38e4` | 12 | neighbor |
-| `003b38f0` | `GuardianSystem__FUN_003b38f0` | 12 | neighbor |
-| `003b38fc` | `GuardianSystem__FUN_003b38fc` | 20 | neighbor |
-| `003b3910` | `GuardianSystem__FUN_003b3910` | 24 | neighbor |
-| `003b3928` | `GuardianSystem__FUN_003b3928` | 24 | neighbor |
-| `003b3940` | `GuardianSystem__FUN_003b3940` | 24 | neighbor |
-| `003b3958` | `GuardianSystem__FUN_003b3958` | 180 | neighbor |
-| `003b3a0c` | `GuardianSystem__FUN_003b3a0c` | 36 | neighbor |
-| `003b3a30` | `GuardianSystem__FUN_003b3a30` | 8 | neighbor |
-| `003b3a38` | `GuardianSystem__FUN_003b3a38` | 12 | neighbor |
-| `003b3a44` | `GuardianSystem__FUN_003b3a44` | 12 | neighbor |
 | `003b3a50` | `GuardianSystem__FUN_003b3a50` | 120 | neighbor |
-| `003b3ae8` | `GuardianSystem__FUN_003b3ae8` | 136 | neighbor |
-| `003b3b94` | `GuardianSystem__FUN_003b3b94` | 120 | neighbor |
-| `003b3c0c` | `GuardianSystem__FUN_003b3c0c` | 688 | neighbor |
-| `003b3f1c` | `GuardianSystem__FUN_003b3f1c` | 68 | neighbor |
-| `003b3f60` | `GuardianSystem__FUN_003b3f60` | 64 | neighbor |
-| `003b3fa0` | `GuardianSystem__FUN_003b3fa0` | 124 | neighbor |
-| `003b401c` | `GuardianSystem__FUN_003b401c` | 548 | neighbor |
+| `003b3c0c` | `GuardianSystem__src_RuntimeReflect__003b3c0c` | 688 | neighbor |
 | `003b4240` | `GuardianSystem__FUN_003b4240` | 512 | neighbor |
 | `003b4454` | `GuardianSystem__FUN_003b4454` | 120 | neighbor |
 | `003b44ec` | `GuardianSystem__FUN_003b44ec` | 120 | neighbor |
@@ -592,7 +379,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003b5214` | `GuardianSystem__FUN_003b5214` | 176 | neighbor |
 | `003b52c4` | `GuardianSystem__FUN_003b52c4` | 176 | neighbor |
 | `003b5374` | `GuardianSystem__FUN_003b5374` | 176 | neighbor |
-| `003b5424` | `GuardianSystem__FUN_003b5424` | 212 | neighbor |
+| `003b5424` | `GuardianSystem__src_RuntimeReflectIPC__003b5424` | 212 | neighbor |
 | `003b54f8` | `GuardianSystem__FUN_003b54f8` | 332 | neighbor |
 | `003b5644` | `GuardianSystem__FUN_003b5644` | 136 | neighbor |
 | `003b56cc` | `GuardianSystem__FUN_003b56cc` | 28 | neighbor |
@@ -601,56 +388,34 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003b588c` | `GuardianSystem__FUN_003b588c` | 192 | neighbor |
 | `003b594c` | `GuardianSystem__FUN_003b594c` | 76 | neighbor |
 | `003b59b4` | `GuardianSystem__FUN_003b59b4` | 584 | neighbor |
-| `003b5c24` | `GuardianSystem__FUN_003b5c24` | 64 | neighbor |
+| `003b5c24` | `GuardianSystem__src_RuntimeReflectIPC__003b5c24` | 64 | neighbor |
 | `003b5c64` | `GuardianSystem__FUN_003b5c64` | 84 | neighbor |
-| `003b5cb8` | `GuardianSystem__FUN_003b5cb8` | 840 | neighbor |
-| `003b6068` | `GuardianSystem__FUN_003b6068` | 128 | neighbor |
-| `003b60e8` | `GuardianSystem__FUN_003b60e8` | 628 | neighbor |
-| `003b635c` | `GuardianSystem__FUN_003b635c` | 1120 | neighbor |
+| `003b60e8` | `GuardianSystem__src_RuntimeReflectIPC__003b60e8` | 628 | neighbor |
 | `003b6800` | `GuardianSystem__FUN_003b6800` | 176 | neighbor |
 | `003b68b0` | `GuardianSystem__FUN_003b68b0` | 180 | neighbor |
 | `003b6964` | `GuardianSystem__FUN_003b6964` | 584 | neighbor |
-| `003b6c28` | `GuardianSystem__FUN_003b6c28` | 840 | neighbor |
 | `003b8d04` | `GuardianSystem__FUN_003b8d04` | 168 | neighbor |
 | `003b8dcc` | `GuardianSystem__FUN_003b8dcc` | 68 | neighbor |
-| `003b8e10` | `GuardianSystem__FUN_003b8e10` | 128 | neighbor |
-| `003b8f14` | `GuardianSystem__FUN_003b8f14` | 8 | neighbor |
-| `003b8f1c` | `GuardianSystem__FUN_003b8f1c` | 376 | neighbor |
-| `003b91b0` | `GuardianSystem__FUN_003b91b0` | 128 | neighbor |
-| `003b9430` | `GuardianSystem__FUN_003b9430` | 44 | neighbor |
-| `003b945c` | `GuardianSystem__FUN_003b945c` | 296 | neighbor |
 | `003b9584` | `GuardianSystem__FUN_003b9584` | 44 | neighbor |
 | `003b95b0` | `GuardianSystem__FUN_003b95b0` | 344 | neighbor |
 | `003b9740` | `GuardianSystem__FUN_003b9740` | 92 | neighbor |
-| `003b99dc` | `GuardianSystem__FUN_003b99dc` | 316 | neighbor |
-| `003b9b18` | `GuardianSystem__FUN_003b9b18` | 128 | neighbor |
-| `003b9c40` | `GuardianSystem__FUN_003b9c40` | 128 | neighbor |
-| `003b9e18` | `GuardianSystem__FUN_003b9e18` | 324 | neighbor |
 | `003b9f5c` | `GuardianSystem__FUN_003b9f5c` | 60 | neighbor |
 | `003b9f98` | `GuardianSystem__FUN_003b9f98` | 420 | neighbor |
 | `003ba204` | `GuardianSystem__FUN_003ba204` | 144 | neighbor |
 | `003ba294` | `GuardianSystem__FUN_003ba294` | 352 | neighbor |
 | `003ba3fc` | `GuardianSystem__FUN_003ba3fc` | 612 | neighbor |
-| `003ba678` | `GuardianSystem__FUN_003ba678` | 52 | neighbor |
-| `003ba6ac` | `GuardianSystem__FUN_003ba6ac` | 24 | neighbor |
 | `003ba6c4` | `GuardianRuntimeEvents::OnPackageChanged` | 352 | checklist |
 | `003ba890` | `GuardianSystem__FUN_003ba890` | 12 | neighbor |
 | `003ba89c` | `GuardianSystem__FUN_003ba89c` | 144 | neighbor |
 | `003ba92c` | `GuardianSystem__FUN_003ba92c` | 352 | neighbor |
-| `003baa94` | `GuardianSystem__FUN_003baa94` | 52 | neighbor |
-| `003baac8` | `GuardianSystem__FUN_003baac8` | 24 | neighbor |
 | `003baae0` | `GuardianRuntimeEvents::OnSuspendResume` | 372 | checklist |
 | `003bacd0` | `GuardianSystem__FUN_003bacd0` | 12 | neighbor |
 | `003bacdc` | `GuardianSystem__FUN_003bacdc` | 144 | neighbor |
 | `003bad6c` | `GuardianSystem__FUN_003bad6c` | 352 | neighbor |
-| `003baed4` | `GuardianSystem__FUN_003baed4` | 52 | neighbor |
-| `003baf08` | `GuardianSystem__FUN_003baf08` | 24 | neighbor |
 | `003baf20` | `GuardianRuntimeEvents::OnForceShowGuardian` | 320 | checklist |
 | `003bb0cc` | `GuardianSystem__FUN_003bb0cc` | 12 | neighbor |
 | `003bb0d8` | `GuardianSystem__FUN_003bb0d8` | 144 | neighbor |
 | `003bb168` | `GuardianSystem__FUN_003bb168` | 352 | neighbor |
-| `003bb2d0` | `GuardianSystem__FUN_003bb2d0` | 52 | neighbor |
-| `003bb304` | `GuardianSystem__FUN_003bb304` | 24 | neighbor |
 | `003bb31c` | `GuardianRuntimeEvents::OnActiveClientDestroyed` | 352 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianTransform.cpp`
@@ -661,17 +426,15 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003c48a4` | `BoundaryTransformTree::CreatePolygonNode` | 824 | checklist |
 | `003c4ca0` | `BoundaryTransformTree::ReparentPolygonNode` | 792 | checklist |
 | `003c505c` | `TransformTree::GetParent` | 312 | checklist |
-| `003c51b4` | `GuardianTransform__FUN_003c51b4` | 92 | neighbor |
-| `003c5210` | `GuardianTransform__FUN_003c5210` | 196 | neighbor |
 | `003c5328` | `TransformTree::DeleteNode` | 756 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002f91fc` | `GuardianDataInjectionMgr__FUN_002f91fc` | 1704 | source |
+| `002f91fc` | `GuardianDataInjectionMgr__OVR::Guardian::GuardianDataInjectionMgr::vfunction4` | 1704 | source |
 | `002f9994` | `GuardianDataInjectionMgr__FUN_002f9994` | 528 | neighbor |
-| `002f9ba4` | `GuardianDataInjectionMgr__FUN_002f9ba4` | 2140 | source |
+| `002f9ba4` | `GuardianDataInjectionMgr__src_GuardianDataInjectionMgr__002f9ba4` | 2140 | source |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianRoomboxMgr.cpp`
 
@@ -688,9 +451,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00383e8c` | `MrSurface::ComputeMarkerDistance` | 200 | checklist |
 | `00383f74` | `GuardianSurfaceDistanceCalculationMgr__FUN_00383f74` | 184 | neighbor |
 | `0038402c` | `GuardianSurfaceDistanceCalculationMgr__FUN_0038402c` | 452 | neighbor |
-| `0038453c` | `GuardianSurfaceDistanceCalculationMgr__FUN_0038453c` | 108 | neighbor |
 | `003845a8` | `Surface::ForceShowBounds` | 112 | checklist |
-| `00384618` | `GuardianSurfaceDistanceCalculationMgr__FUN_00384618` | 12 | neighbor |
 | `00384624` | `GuardianSpaceMode::UpdateCurrentBound` | 644 | checklist |
 | `003848fc` | `GuardianSpaceMode::SetActiveBoundToCurrent` | 160 | checklist |
 | `0038499c` | `GuardianSpaceMode::OnSpaceCreated` | 268 | checklist |
@@ -700,41 +461,21 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `00352b38` | `RoomCapture::HandleResult` | 476 | checklist |
-| `00352d44` | `GuardianRoomCaptureStateMachine__FUN_00352d44` | 1520 | neighbor |
 | `003534f0` | `GuardianRoomCaptureStateMachine__FUN_003534f0` | 88 | neighbor |
-| `00353560` | `GuardianRoomCaptureStateMachine__FUN_00353560` | 8 | neighbor |
 | `00353724` | `GuardianRoomCaptureStateMachine__FUN_00353724` | 1180 | neighbor |
 | `00353bc0` | `GuardianRoomCaptureStateMachine__FUN_00353bc0` | 248 | neighbor |
-| `00353d44` | `GuardianRoomCaptureStateMachine__FUN_00353d44` | 416 | neighbor |
-| `00353ee4` | `GuardianRoomCaptureStateMachine__FUN_00353ee4` | 8 | neighbor |
-| `00354248` | `GuardianRoomCaptureStateMachine__FUN_00354248` | 116 | neighbor |
-| `003542bc` | `GuardianRoomCaptureStateMachine__FUN_003542bc` | 124 | neighbor |
-| `00354338` | `GuardianRoomCaptureStateMachine__FUN_00354338` | 116 | neighbor |
-| `003543ac` | `GuardianRoomCaptureStateMachine__FUN_003543ac` | 124 | neighbor |
 | `00354428` | `GuardianRoomCaptureStateMachine__FUN_00354428` | 80 | neighbor |
 | `00354478` | `GuardianRoomCaptureStateMachine__FUN_00354478` | 732 | neighbor |
 | `00354778` | `GuardianRoomCaptureStateMachine__FUN_00354778` | 120 | neighbor |
-| `00354810` | `GuardianRoomCaptureStateMachine__FUN_00354810` | 16 | neighbor |
-| `00354820` | `GuardianRoomCaptureStateMachine__FUN_00354820` | 48 | neighbor |
 | `003549c8` | `GuardianRoomCaptureStateMachine__FUN_003549c8` | 12 | neighbor |
-| `003549d4` | `GuardianRoomCaptureStateMachine__FUN_003549d4` | 16 | neighbor |
-| `003549e4` | `GuardianRoomCaptureStateMachine__FUN_003549e4` | 48 | neighbor |
 | `00354a14` | `Guardian::RoomCaptureDialogResultHandling` | 1336 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0036f724` | `GuardianSetupStateMachine::HandleResult` | 732 | checklist |
 | `0036fabc` | `GuardianSetupStateMachine__FUN_0036fabc` | 244 | neighbor |
 | `0036fbf4` | `Guardian::FloorHeightOnEnteringFloorStep` | 404 | checklist |
-
-## `arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/QuickbootStateMachine.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `003d52c8` | `GuardianQuickboot::HandleDialogResult` | 408 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp`
 
@@ -754,11 +495,11 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `002de154` | `GuardianADBCommands__FUN_002de154` | 2464 | source |
+| `002de154` | `GuardianADBCommands__src_GuardianADBCommands__002de154` | 2464 | source |
 | `002debcc` | `GuardianADBCommands__FUN_002debcc` | 632 | neighbor |
 | `002dee74` | `GuardianADBCommands__FUN_002dee74` | 160 | neighbor |
-| `002def14` | `GuardianADBCommands__FUN_002def14` | 1500 | source |
-| `002df624` | `GuardianADBCommands__FUN_002df624` | 1408 | source |
+| `002def14` | `GuardianADBCommands__src_GuardianADBCommands__002def14` | 1500 | source |
+| `002df624` | `GuardianADBCommands__src_GuardianADBCommands__002df624` | 1408 | source |
 | `002dfc5c` | `GuardianADBCommands__FUN_002dfc5c` | 448 | neighbor |
 | `002dfe1c` | `GuardianADBCommands__FUN_002dfe1c` | 108 | neighbor |
 | `002dfe88` | `GuardianADBCommands__FUN_002dfe88` | 136 | neighbor |
@@ -767,25 +508,22 @@ Grouped by the source path a function's strings name. A function that names seve
 | `002e0108` | `GuardianADBCommands__FUN_002e0108` | 468 | neighbor |
 | `002e0364` | `GuardianADBCommands::DumpStatusJson` | 988 | checklist |
 | `002e07e0` | `GuardianADBCommands__FUN_002e07e0` | 376 | neighbor |
-| `002e097c` | `GuardianADBCommands__FUN_002e097c` | 672 | source |
+| `002e097c` | `GuardianADBCommands__src_GuardianADBCommands__002e097c` | 672 | source |
 | `002e0c6c` | `GuardianADBCommands::HandleSetConfigParam` | 320 | checklist |
 | `002e0db4` | `GuardianADBCommands__FUN_002e0db4` | 504 | neighbor |
 | `002e1160` | `GuardianADBCommands::HandleSettingsCmd` | 700 | checklist |
 | `002e1464` | `GuardianADBCommands__FUN_002e1464` | 628 | neighbor |
-| `002e171c` | `GuardianADBCommands__FUN_002e171c` | 5676 | source |
+| `002e171c` | `GuardianADBCommands__src_GuardianADBCommands__002e171c` | 5676 | source |
 | `002e3048` | `GuardianADBCommands__FUN_002e3048` | 164 | neighbor |
-| `002e30ec` | `GuardianADBCommands__FUN_002e30ec` | 108 | source |
-| `002e3158` | `GuardianADBCommands__FUN_002e3158` | 116 | source |
-| `002e31cc` | `GuardianADBCommands__FUN_002e31cc` | 116 | source |
-| `002e3240` | `GuardianADBCommands__FUN_002e3240` | 412 | source |
-| `002e3408` | `GuardianADBCommands::HandlePartialRoomCapture` | 768 | checklist |
+| `002e30ec` | `GuardianADBCommands__src_GuardianADBCommands__002e30ec` | 108 | source |
+| `002e3158` | `GuardianADBCommands__src_GuardianADBCommands__002e3158` | 116 | source |
+| `002e31cc` | `GuardianADBCommands__src_GuardianADBCommands__002e31cc` | 116 | source |
+| `002e3240` | `GuardianADBCommands__src_GuardianADBCommands__002e3240` | 412 | source |
 | `002e37ec` | `GuardianADBCommands__FUN_002e37ec` | 184 | neighbor |
 | `002e38cc` | `GuardianADBCommands__FUN_002e38cc` | 324 | neighbor |
 | `002e3a68` | `GuardianADBCommands::ProcessJsonCmd` | 1004 | checklist |
 | `002e3eb4` | `GuardianADBCommands__FUN_002e3eb4` | 116 | neighbor |
-| `002e3f44` | `GuardianADBCommands__FUN_002e3f44` | 232 | neighbor |
-| `002e4074` | `GuardianADBCommands__FUN_002e4074` | 312 | neighbor |
-| `002e41f4` | `GuardianADBCommands__FUN_002e41f4` | 212 | source |
+| `002e41f4` | `GuardianADBCommands__src_GuardianADBCommands__002e41f4` | 212 | source |
 
 ## `arvr/apps/VrGuardianService/Src/Utils/GuardianCollisionTracker.cpp`
 
@@ -799,7 +537,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `0030b36c` | `Guardian::OnDeviceConfigUpdate` | 288 | checklist |
-| `0030b4ac` | `GuardianGatekeeperAndSysPropMgr__FUN_0030b4ac` | 68 | neighbor |
 | `0030b4f0` | `Guardian::GKSyspropPeriodicRefresh` | 396 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/Utils/GuardianInput.cpp`
@@ -811,11 +548,7 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00310e88` | `GuardianInput::Shutdown` | 368 | checklist |
 | `00311010` | `GuardianInput::Resume` | 1120 | checklist |
 | `003114bc` | `GuardianInput::Suspend` | 204 | checklist |
-| `003115a0` | `GuardianInput__FUN_003115a0` | 212 | neighbor |
 | `00311690` | `GuardianInput::LogButtonEdges` | 756 | checklist |
-| `00311984` | `GuardianInput__FUN_00311984` | 32 | neighbor |
-| `003119a4` | `GuardianInput__FUN_003119a4` | 40 | neighbor |
-| `003119cc` | `GuardianInput__FUN_003119cc` | 1172 | neighbor |
 | `00312078` | `GuardianInput::Update` | 2292 | checklist |
 | `00312a98` | `GuardianInput::UpdateHandTracking` | 604 | checklist |
 | `00312cf4` | `GuardianInput::GetControllerTypeFromModelId` | 256 | checklist |
@@ -824,8 +557,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00313080` | `GuardianInput__FUN_00313080` | 92 | neighbor |
 | `003130dc` | `GuardianInput__FUN_003130dc` | 212 | neighbor |
 | `003131b0` | `GuardianInput__FUN_003131b0` | 236 | neighbor |
-| `0031329c` | `GuardianInput__FUN_0031329c` | 272 | neighbor |
-| `003133c4` | `GuardianInput__FUN_003133c4` | 176 | neighbor |
 | `00313474` | `GuardianInput::LocateHeadPose` | 452 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/Utils/GuardianInputReplay.cpp`
@@ -843,16 +574,16 @@ Grouped by the source path a function's strings name. A function that names seve
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `00317b70` | `GuardianJSONHelper__FUN_00317b70` | 128 | source |
+| `00317b70` | `GuardianJSONHelper__src_GuardianJSONHelper__00317b70` | 128 | source |
 | `00317cd0` | `GuardianJSONHelper::ParseGuardianSettings` | 1648 | tag |
 | `00318340` | `GuardianJSONHelper::WriteGuardianSettings` | 1636 | tag |
-| `003189a4` | `GuardianJSONHelper__FUN_003189a4` | 312 | source |
+| `003189a4` | `GuardianJSONHelper__OVR::Guardian::GuardianJSONHelper::vfunction4` | 312 | source |
 | `00318b84` | `GuardianJSONHelper__FUN_00318b84` | 156 | neighbor |
-| `00318dc4` | `GuardianJSONHelper__FUN_00318dc4` | 136 | source |
-| `00318e4c` | `GuardianJSONHelper__FUN_00318e4c` | 276 | source |
+| `00318dc4` | `GuardianJSONHelper__OVR::Guardian::GuardianJSONHelper::vfunction6` | 136 | source |
+| `00318e4c` | `GuardianJSONHelper__OVR::Guardian::GuardianJSONHelper::vfunction7` | 276 | source |
 | `00318f94` | `GuardianJSONHelper__FUN_00318f94` | 156 | neighbor |
 | `00319030` | `GuardianJSONHelper::ParseJSONFile` | 260 | tag |
-| `00319134` | `GuardianJSONHelper__FUN_00319134` | 1500 | source |
+| `00319134` | `GuardianJSONHelper__src_GuardianJSONHelper__00319134` | 1500 | source |
 | `003197a4` | `GuardianJSONHelper::ReadGuardianDataFromJson` | 3076 | tag |
 
 ## `arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.cpp`
@@ -861,7 +592,6 @@ Grouped by the source path a function's strings name. A function that names seve
 |---|---|---|---|
 | `003415f4` | `GuardianPrefs::InitListener` | 400 | checklist |
 | `003417c8` | `GuardianPreferenceStoreListener__FUN_003417c8` | 104 | neighbor |
-| `00341830` | `GuardianPreferenceStoreListener__FUN_00341830` | 828 | neighbor |
 | `00341b6c` | `GuardianPrefs::ReadBool` | 100 | checklist |
 | `00341bd0` | `GuardianPrefs::ReadDouble` | 96 | checklist |
 | `00341c30` | `GuardianPrefs::ReadInt` | 100 | checklist |
@@ -869,13 +599,6 @@ Grouped by the source path a function's strings name. A function that names seve
 | `00341d00` | `GuardianPrefs::WriteBool` | 120 | checklist |
 | `00341d78` | `GuardianPrefs::WriteFloat` | 108 | checklist |
 | `00341de4` | `GuardianPrefs::WriteString` | 128 | checklist |
-
-## `arvr/apps/VrGuardianService/Src/Utils/GuardianPreferenceStoreListener.h`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00341f84` | `GuardianPrefs::LogConnectionLost` | 24 | checklist |
-| `00341f9c` | `GuardianPrefs::LogConnectionReestablished` | 24 | checklist |
 
 ## `arvr/apps/VrGuardianService/Src/Utils/GuardianSurfaceHelper.cpp`
 
@@ -937,393 +660,137 @@ Grouped by the source path a function's strings name. A function that names seve
 | `003ef328` | `VrGuardianService__FUN_003ef328` | 612 | neighbor |
 | `003ef5a8` | `VrGuardianService__FUN_003ef5a8` | 36 | neighbor |
 | `003ef5cc` | `VrGuardianService__FUN_003ef5cc` | 1044 | neighbor |
-| `003efa34` | `VrGuardianService__FUN_003efa34` | 636 | neighbor |
 | `003efd0c` | `VrGuardianService__FUN_003efd0c` | 152 | neighbor |
 | `003efda4` | `VrGuardianService__FUN_003efda4` | 212 | neighbor |
 | `003efe8c` | `VrGuardianService__FUN_003efe8c` | 84 | neighbor |
 | `003efef4` | `VrGuardianService__FUN_003efef4` | 612 | neighbor |
-| `003f0170` | `VrGuardianService__FUN_003f0170` | 1100 | neighbor |
 | `003f0604` | `VrGuardianService__FUN_003f0604` | 208 | neighbor |
 | `003f06d4` | `VrGuardianService__FUN_003f06d4` | 164 | neighbor |
 | `003f0794` | `VrGuardianService__FUN_003f0794` | 96 | neighbor |
 | `003f07f4` | `VrGuardianService__FUN_003f07f4` | 96 | neighbor |
-| `003f0854` | `VrGuardianService__FUN_003f0854` | 100 | neighbor |
-| `003f08b8` | `VrGuardianService__FUN_003f08b8` | 100 | neighbor |
-| `003f091c` | `VrGuardianService__FUN_003f091c` | 36 | neighbor |
-| `003f0940` | `VrGuardianService__FUN_003f0940` | 112 | neighbor |
-| `003f09b0` | `VrGuardianService__FUN_003f09b0` | 264 | neighbor |
-| `003f0c3c` | `VrGuardianService__FUN_003f0c3c` | 292 | neighbor |
-| `003f0dc0` | `VrGuardianService__FUN_003f0dc0` | 104 | neighbor |
-| `003f0e74` | `VrGuardianService__FUN_003f0e74` | 36 | neighbor |
 | `003f0e98` | `VrGuardianService__FUN_003f0e98` | 56 | neighbor |
 | `003f0ed0` | `VrGuardianService__FUN_003f0ed0` | 108 | neighbor |
 | `003f0f3c` | `VrGuardianService__FUN_003f0f3c` | 76 | neighbor |
-| `003f0f9c` | `VrGuardianService__FUN_003f0f9c` | 56 | neighbor |
-| `003f1070` | `VrGuardianService__FUN_003f1070` | 16 | neighbor |
-| `003f1080` | `VrGuardianService__FUN_003f1080` | 48 | neighbor |
-| `003f1104` | `VrGuardianService__FUN_003f1104` | 180 | neighbor |
-| `003f11b8` | `VrGuardianService__FUN_003f11b8` | 176 | neighbor |
 | `003f14e8` | `VrGuardianService__FUN_003f14e8` | 480 | neighbor |
-| `003f16c8` | `VrGuardianService__FUN_003f16c8` | 996 | neighbor |
 | `003f1af4` | `VrGuardianService__FUN_003f1af4` | 76 | neighbor |
-| `003f1b54` | `VrGuardianService__FUN_003f1b54` | 56 | neighbor |
-| `003f1c28` | `VrGuardianService__FUN_003f1c28` | 16 | neighbor |
-| `003f1c38` | `VrGuardianService__FUN_003f1c38` | 48 | neighbor |
-| `003f1cbc` | `VrGuardianService__FUN_003f1cbc` | 180 | neighbor |
-| `003f1d70` | `VrGuardianService__FUN_003f1d70` | 176 | neighbor |
-| `003f208c` | `VrGuardianService__FUN_003f208c` | 996 | neighbor |
 | `003f24b8` | `VrGuardianService__FUN_003f24b8` | 76 | neighbor |
-| `003f2518` | `VrGuardianService__FUN_003f2518` | 56 | neighbor |
-| `003f2564` | `VrGuardianService__FUN_003f2564` | 136 | neighbor |
-| `003f25ec` | `VrGuardianService__FUN_003f25ec` | 16 | neighbor |
-| `003f25fc` | `VrGuardianService__FUN_003f25fc` | 48 | neighbor |
 | `003f262c` | `VrGuardianService__FUN_003f262c` | 84 | neighbor |
-| `003f2680` | `VrGuardianService__FUN_003f2680` | 180 | neighbor |
-| `003f2734` | `VrGuardianService__FUN_003f2734` | 176 | neighbor |
-| `003f27e4` | `VrGuardianService__FUN_003f27e4` | 616 | neighbor |
 | `003f2a4c` | `VrGuardianService__FUN_003f2a4c` | 76 | neighbor |
-| `003f2aac` | `VrGuardianService__FUN_003f2aac` | 56 | neighbor |
-| `003f2af8` | `VrGuardianService__FUN_003f2af8` | 136 | neighbor |
-| `003f2b80` | `VrGuardianService__FUN_003f2b80` | 16 | neighbor |
-| `003f2b90` | `VrGuardianService__FUN_003f2b90` | 48 | neighbor |
 | `003f2bc0` | `VrGuardianService__FUN_003f2bc0` | 84 | neighbor |
-| `003f2c14` | `VrGuardianService__FUN_003f2c14` | 180 | neighbor |
-| `003f2cc8` | `VrGuardianService__FUN_003f2cc8` | 176 | neighbor |
-| `003f2d78` | `VrGuardianService__FUN_003f2d78` | 636 | neighbor |
 | `003f2ff4` | `VrGuardianService__FUN_003f2ff4` | 76 | neighbor |
-| `003f3054` | `VrGuardianService__FUN_003f3054` | 56 | neighbor |
-| `003f30a0` | `VrGuardianService__FUN_003f30a0` | 136 | neighbor |
-| `003f3128` | `VrGuardianService__FUN_003f3128` | 16 | neighbor |
-| `003f3138` | `VrGuardianService__FUN_003f3138` | 48 | neighbor |
 | `003f3168` | `VrGuardianService__FUN_003f3168` | 84 | neighbor |
-| `003f31bc` | `VrGuardianService__FUN_003f31bc` | 180 | neighbor |
-| `003f3270` | `VrGuardianService__FUN_003f3270` | 176 | neighbor |
-| `003f3320` | `VrGuardianService__FUN_003f3320` | 616 | neighbor |
-| `003f3588` | `VrGuardianService__FUN_003f3588` | 128 | neighbor |
 | `003f3608` | `VrGuardianService__FUN_003f3608` | 76 | neighbor |
-| `003f3668` | `VrGuardianService__FUN_003f3668` | 56 | neighbor |
 | `003f36b4` | `VrGuardianService__FUN_003f36b4` | 76 | neighbor |
-| `003f3714` | `VrGuardianService__FUN_003f3714` | 56 | neighbor |
 | `003f3760` | `VrGuardianService__FUN_003f3760` | 76 | neighbor |
-| `003f37c0` | `VrGuardianService__FUN_003f37c0` | 56 | neighbor |
 | `003f380c` | `VrGuardianService__FUN_003f380c` | 76 | neighbor |
-| `003f386c` | `VrGuardianService__FUN_003f386c` | 56 | neighbor |
-| `003f38b8` | `VrGuardianService__FUN_003f38b8` | 136 | neighbor |
-| `003f3940` | `VrGuardianService__FUN_003f3940` | 16 | neighbor |
-| `003f3950` | `VrGuardianService__FUN_003f3950` | 48 | neighbor |
 | `003f3980` | `VrGuardianService__FUN_003f3980` | 84 | neighbor |
-| `003f39d4` | `VrGuardianService__FUN_003f39d4` | 180 | neighbor |
-| `003f3a88` | `VrGuardianService__FUN_003f3a88` | 176 | neighbor |
-| `003f3b38` | `VrGuardianService__FUN_003f3b38` | 636 | neighbor |
 | `003f3db4` | `VrGuardianService__FUN_003f3db4` | 76 | neighbor |
-| `003f3e14` | `VrGuardianService__FUN_003f3e14` | 56 | neighbor |
-| `003f3e60` | `VrGuardianService__FUN_003f3e60` | 136 | neighbor |
-| `003f3ee8` | `VrGuardianService__FUN_003f3ee8` | 16 | neighbor |
-| `003f3ef8` | `VrGuardianService__FUN_003f3ef8` | 48 | neighbor |
 | `003f3f28` | `VrGuardianService__FUN_003f3f28` | 84 | neighbor |
-| `003f3f7c` | `VrGuardianService__FUN_003f3f7c` | 180 | neighbor |
-| `003f4030` | `VrGuardianService__FUN_003f4030` | 176 | neighbor |
-| `003f40e0` | `VrGuardianService__FUN_003f40e0` | 616 | neighbor |
 | `003f4348` | `VrGuardianService__FUN_003f4348` | 76 | neighbor |
-| `003f43a8` | `VrGuardianService__FUN_003f43a8` | 56 | neighbor |
-| `003f43f4` | `VrGuardianService__FUN_003f43f4` | 136 | neighbor |
-| `003f447c` | `VrGuardianService__FUN_003f447c` | 16 | neighbor |
-| `003f448c` | `VrGuardianService__FUN_003f448c` | 48 | neighbor |
 | `003f44bc` | `VrGuardianService__FUN_003f44bc` | 84 | neighbor |
-| `003f4510` | `VrGuardianService__FUN_003f4510` | 180 | neighbor |
-| `003f45c4` | `VrGuardianService__FUN_003f45c4` | 176 | neighbor |
-| `003f4674` | `VrGuardianService__FUN_003f4674` | 660 | neighbor |
 | `003f4944` | `VrGuardianService__FUN_003f4944` | 76 | neighbor |
-| `003f49a4` | `VrGuardianService__FUN_003f49a4` | 56 | neighbor |
 | `003f49f0` | `VrGuardianService__FUN_003f49f0` | 76 | neighbor |
-| `003f4a50` | `VrGuardianService__FUN_003f4a50` | 56 | neighbor |
-| `003f4a9c` | `VrGuardianService__FUN_003f4a9c` | 136 | neighbor |
-| `003f4b24` | `VrGuardianService__FUN_003f4b24` | 16 | neighbor |
-| `003f4b34` | `VrGuardianService__FUN_003f4b34` | 48 | neighbor |
 | `003f4b64` | `VrGuardianService__FUN_003f4b64` | 84 | neighbor |
-| `003f4bb8` | `VrGuardianService__FUN_003f4bb8` | 180 | neighbor |
-| `003f4c6c` | `VrGuardianService__FUN_003f4c6c` | 176 | neighbor |
-| `003f4d1c` | `VrGuardianService__FUN_003f4d1c` | 672 | neighbor |
 | `003f5004` | `VrGuardianService__FUN_003f5004` | 76 | neighbor |
-| `003f5064` | `VrGuardianService__FUN_003f5064` | 56 | neighbor |
-| `003f50b0` | `VrGuardianService__FUN_003f50b0` | 136 | neighbor |
-| `003f5138` | `VrGuardianService__FUN_003f5138` | 16 | neighbor |
-| `003f5148` | `VrGuardianService__FUN_003f5148` | 48 | neighbor |
 | `003f5178` | `VrGuardianService__FUN_003f5178` | 84 | neighbor |
-| `003f51cc` | `VrGuardianService__FUN_003f51cc` | 180 | neighbor |
-| `003f5280` | `VrGuardianService__FUN_003f5280` | 176 | neighbor |
-| `003f5330` | `VrGuardianService__FUN_003f5330` | 616 | neighbor |
 | `003f5598` | `VrGuardianService__FUN_003f5598` | 76 | neighbor |
-| `003f55f8` | `VrGuardianService__FUN_003f55f8` | 56 | neighbor |
-| `003f5644` | `VrGuardianService__FUN_003f5644` | 136 | neighbor |
-| `003f56cc` | `VrGuardianService__FUN_003f56cc` | 16 | neighbor |
-| `003f56dc` | `VrGuardianService__FUN_003f56dc` | 48 | neighbor |
-| `003f5760` | `VrGuardianService__FUN_003f5760` | 180 | neighbor |
-| `003f5814` | `VrGuardianService__FUN_003f5814` | 176 | neighbor |
-| `003f58c4` | `VrGuardianService__FUN_003f58c4` | 716 | neighbor |
 | `003f6018` | `VrGuardianService__FUN_003f6018` | 76 | neighbor |
-| `003f6078` | `VrGuardianService__FUN_003f6078` | 56 | neighbor |
-| `003f60c4` | `VrGuardianService__FUN_003f60c4` | 136 | neighbor |
-| `003f614c` | `VrGuardianService__FUN_003f614c` | 16 | neighbor |
-| `003f615c` | `VrGuardianService__FUN_003f615c` | 48 | neighbor |
 | `003f618c` | `VrGuardianService__FUN_003f618c` | 84 | neighbor |
-| `003f61e0` | `VrGuardianService__FUN_003f61e0` | 180 | neighbor |
-| `003f6294` | `VrGuardianService__FUN_003f6294` | 176 | neighbor |
-| `003f6344` | `VrGuardianService__FUN_003f6344` | 636 | neighbor |
-| `003f65c0` | `VrGuardianService__FUN_003f65c0` | 996 | neighbor |
 | `003f69ec` | `VrGuardianService__FUN_003f69ec` | 76 | neighbor |
-| `003f6a4c` | `VrGuardianService__FUN_003f6a4c` | 56 | neighbor |
-| `003f6b20` | `VrGuardianService__FUN_003f6b20` | 16 | neighbor |
-| `003f6b30` | `VrGuardianService__FUN_003f6b30` | 48 | neighbor |
-| `003f6bb4` | `VrGuardianService__FUN_003f6bb4` | 180 | neighbor |
-| `003f6c68` | `VrGuardianService__FUN_003f6c68` | 176 | neighbor |
-| `003f7030` | `VrGuardianService__FUN_003f7030` | 996 | neighbor |
 | `003f745c` | `VrGuardianService__FUN_003f745c` | 76 | neighbor |
-| `003f74bc` | `VrGuardianService__FUN_003f74bc` | 56 | neighbor |
-| `003f7508` | `VrGuardianService__FUN_003f7508` | 136 | neighbor |
-| `003f7590` | `VrGuardianService__FUN_003f7590` | 16 | neighbor |
-| `003f75a0` | `VrGuardianService__FUN_003f75a0` | 48 | neighbor |
 | `003f75d0` | `VrGuardianService__FUN_003f75d0` | 84 | neighbor |
-| `003f7624` | `VrGuardianService__FUN_003f7624` | 180 | neighbor |
-| `003f76d8` | `VrGuardianService__FUN_003f76d8` | 176 | neighbor |
-| `003f7788` | `VrGuardianService__FUN_003f7788` | 636 | neighbor |
 | `003f7a04` | `VrGuardianService__FUN_003f7a04` | 76 | neighbor |
-| `003f7a64` | `VrGuardianService__FUN_003f7a64` | 56 | neighbor |
-| `003f7ab0` | `VrGuardianService__FUN_003f7ab0` | 136 | neighbor |
-| `003f7b38` | `VrGuardianService__FUN_003f7b38` | 16 | neighbor |
-| `003f7b48` | `VrGuardianService__FUN_003f7b48` | 48 | neighbor |
 | `003f7b78` | `VrGuardianService__FUN_003f7b78` | 84 | neighbor |
-| `003f7bcc` | `VrGuardianService__FUN_003f7bcc` | 180 | neighbor |
-| `003f7c80` | `VrGuardianService__FUN_003f7c80` | 176 | neighbor |
-| `003f7d30` | `VrGuardianService__FUN_003f7d30` | 636 | neighbor |
 | `003f7fd4` | `VrGuardianService__FUN_003f7fd4` | 76 | neighbor |
-| `003f8034` | `VrGuardianService__FUN_003f8034` | 56 | neighbor |
-| `003f8080` | `VrGuardianService__FUN_003f8080` | 136 | neighbor |
-| `003f8108` | `VrGuardianService__FUN_003f8108` | 16 | neighbor |
-| `003f8118` | `VrGuardianService__FUN_003f8118` | 48 | neighbor |
 | `003f8148` | `VrGuardianService__FUN_003f8148` | 84 | neighbor |
-| `003f819c` | `VrGuardianService__FUN_003f819c` | 180 | neighbor |
-| `003f8250` | `VrGuardianService__FUN_003f8250` | 176 | neighbor |
-| `003f8300` | `VrGuardianService__FUN_003f8300` | 644 | neighbor |
 | `003f85ac` | `VrGuardianService__FUN_003f85ac` | 76 | neighbor |
-| `003f860c` | `VrGuardianService__FUN_003f860c` | 56 | neighbor |
-| `003f8658` | `VrGuardianService__FUN_003f8658` | 136 | neighbor |
-| `003f86e0` | `VrGuardianService__FUN_003f86e0` | 16 | neighbor |
-| `003f86f0` | `VrGuardianService__FUN_003f86f0` | 48 | neighbor |
 | `003f8720` | `VrGuardianService__FUN_003f8720` | 84 | neighbor |
-| `003f8774` | `VrGuardianService__FUN_003f8774` | 180 | neighbor |
-| `003f8828` | `VrGuardianService__FUN_003f8828` | 176 | neighbor |
-| `003f88d8` | `VrGuardianService__FUN_003f88d8` | 636 | neighbor |
 | `003f8b54` | `VrGuardianService__FUN_003f8b54` | 76 | neighbor |
-| `003f8bb4` | `VrGuardianService__FUN_003f8bb4` | 56 | neighbor |
-| `003f8c00` | `VrGuardianService__FUN_003f8c00` | 136 | neighbor |
-| `003f8c88` | `VrGuardianService__FUN_003f8c88` | 16 | neighbor |
-| `003f8c98` | `VrGuardianService__FUN_003f8c98` | 48 | neighbor |
 | `003f8cc8` | `VrGuardianService__FUN_003f8cc8` | 84 | neighbor |
-| `003f8d1c` | `VrGuardianService__FUN_003f8d1c` | 180 | neighbor |
-| `003f8dd0` | `VrGuardianService__FUN_003f8dd0` | 176 | neighbor |
-| `003f8e80` | `VrGuardianService__FUN_003f8e80` | 652 | neighbor |
 | `003f9144` | `VrGuardianService__FUN_003f9144` | 76 | neighbor |
-| `003f91a4` | `VrGuardianService__FUN_003f91a4` | 56 | neighbor |
-| `003f91f0` | `VrGuardianService__FUN_003f91f0` | 136 | neighbor |
-| `003f9278` | `VrGuardianService__FUN_003f9278` | 16 | neighbor |
-| `003f9288` | `VrGuardianService__FUN_003f9288` | 48 | neighbor |
 | `003f92b8` | `VrGuardianService__FUN_003f92b8` | 84 | neighbor |
-| `003f930c` | `VrGuardianService__FUN_003f930c` | 180 | neighbor |
-| `003f93c0` | `VrGuardianService__FUN_003f93c0` | 176 | neighbor |
-| `003f9470` | `VrGuardianService__FUN_003f9470` | 636 | neighbor |
 | `003f96ec` | `VrGuardianService__FUN_003f96ec` | 76 | neighbor |
-| `003f974c` | `VrGuardianService__FUN_003f974c` | 56 | neighbor |
-| `003f9798` | `VrGuardianService__FUN_003f9798` | 136 | neighbor |
-| `003f9820` | `VrGuardianService__FUN_003f9820` | 16 | neighbor |
-| `003f9830` | `VrGuardianService__FUN_003f9830` | 48 | neighbor |
 | `003f9860` | `VrGuardianService__FUN_003f9860` | 84 | neighbor |
-| `003f98b4` | `VrGuardianService__FUN_003f98b4` | 180 | neighbor |
-| `003f9968` | `VrGuardianService__FUN_003f9968` | 176 | neighbor |
-| `003f9a18` | `VrGuardianService__FUN_003f9a18` | 636 | neighbor |
 | `003f9c94` | `VrGuardianService__FUN_003f9c94` | 76 | neighbor |
-| `003f9cf4` | `VrGuardianService__FUN_003f9cf4` | 56 | neighbor |
-| `003f9d40` | `VrGuardianService__FUN_003f9d40` | 136 | neighbor |
-| `003f9dc8` | `VrGuardianService__FUN_003f9dc8` | 16 | neighbor |
-| `003f9dd8` | `VrGuardianService__FUN_003f9dd8` | 48 | neighbor |
 | `003f9e08` | `VrGuardianService__FUN_003f9e08` | 84 | neighbor |
-| `003f9e5c` | `VrGuardianService__FUN_003f9e5c` | 180 | neighbor |
-| `003f9f10` | `VrGuardianService__FUN_003f9f10` | 176 | neighbor |
-| `003f9fc0` | `VrGuardianService__FUN_003f9fc0` | 636 | neighbor |
 | `003fa23c` | `VrGuardianService__FUN_003fa23c` | 76 | neighbor |
-| `003fa29c` | `VrGuardianService__FUN_003fa29c` | 56 | neighbor |
 | `003fa2e8` | `VrGuardianService__FUN_003fa2e8` | 76 | neighbor |
-| `003fa348` | `VrGuardianService__FUN_003fa348` | 56 | neighbor |
 | `003fa394` | `VrGuardianService__FUN_003fa394` | 76 | neighbor |
-| `003fa3f4` | `VrGuardianService__FUN_003fa3f4` | 56 | neighbor |
-| `003fa440` | `VrGuardianService__FUN_003fa440` | 136 | neighbor |
-| `003fa4c8` | `VrGuardianService__FUN_003fa4c8` | 16 | neighbor |
-| `003fa4d8` | `VrGuardianService__FUN_003fa4d8` | 48 | neighbor |
 | `003fa508` | `VrGuardianService__FUN_003fa508` | 84 | neighbor |
-| `003fa55c` | `VrGuardianService__FUN_003fa55c` | 180 | neighbor |
-| `003fa610` | `VrGuardianService__FUN_003fa610` | 176 | neighbor |
-| `003fa6c0` | `VrGuardianService__FUN_003fa6c0` | 636 | neighbor |
 | `003fa93c` | `VrGuardianService__FUN_003fa93c` | 76 | neighbor |
-| `003fa99c` | `VrGuardianService__FUN_003fa99c` | 56 | neighbor |
-| `003faa70` | `VrGuardianService__FUN_003faa70` | 16 | neighbor |
-| `003faa80` | `VrGuardianService__FUN_003faa80` | 48 | neighbor |
-| `003fab04` | `VrGuardianService__FUN_003fab04` | 180 | neighbor |
-| `003fabb8` | `VrGuardianService__FUN_003fabb8` | 176 | neighbor |
 | `003faef8` | `VrGuardianService__FUN_003faef8` | 76 | neighbor |
-| `003faf58` | `VrGuardianService__FUN_003faf58` | 56 | neighbor |
-| `003fafa4` | `VrGuardianService__FUN_003fafa4` | 64 | neighbor |
-| `003fafe4` | `VrGuardianService__FUN_003fafe4` | 88 | neighbor |
-| `003fb16c` | `VrGuardianService__FUN_003fb16c` | 64 | neighbor |
-| `003fb1ac` | `VrGuardianService__FUN_003fb1ac` | 88 | neighbor |
-| `003fb204` | `VrGuardianService__FUN_003fb204` | 228 | neighbor |
-| `003fb2e8` | `VrGuardianService__FUN_003fb2e8` | 80 | neighbor |
 | `003fb338` | `VrGuardianService__FUN_003fb338` | 84 | neighbor |
 | `003fb38c` | `VrGuardianService__FUN_003fb38c` | 84 | neighbor |
 | `003fb580` | `VrGuardianService__FUN_003fb580` | 888 | neighbor |
 | `003fb99c` | `VrGuardianService__FUN_003fb99c` | 508 | neighbor |
 | `003fbbec` | `VrGuardianService__FUN_003fbbec` | 84 | neighbor |
-| `003fbc54` | `VrGuardianService__FUN_003fbc54` | 112 | neighbor |
 | `003fbce4` | `VrGuardianService__FUN_003fbce4` | 224 | neighbor |
-| `003fbdd8` | `VrGuardianService__FUN_003fbdd8` | 8 | neighbor |
-| `003fbde0` | `VrGuardianService__FUN_003fbde0` | 80 | neighbor |
 | `003fbe30` | `VrGuardianService__FUN_003fbe30` | 88 | neighbor |
 | `003fbe88` | `VrGuardianService__FUN_003fbe88` | 52 | neighbor |
 | `003fbebc` | `VrGuardianService__FUN_003fbebc` | 112 | neighbor |
-| `003fc12c` | `VrGuardianService__FUN_003fc12c` | 296 | neighbor |
 | `003fc254` | `VrGuardianService__FUN_003fc254` | 164 | neighbor |
 | `003fc2f8` | `VrGuardianService__FUN_003fc2f8` | 352 | neighbor |
 | `003fc484` | `VrGuardianService__FUN_003fc484` | 76 | neighbor |
-| `003fc6fc` | `VrGuardianService__FUN_003fc6fc` | 40 | neighbor |
-| `003fc724` | `VrGuardianService__FUN_003fc724` | 284 | neighbor |
-| `003fca40` | `VrGuardianService__FUN_003fca40` | 296 | neighbor |
-| `003fcc10` | `VrGuardianService__FUN_003fcc10` | 124 | neighbor |
-| `003fcde4` | `VrGuardianService__FUN_003fcde4` | 44 | neighbor |
-| `003fce10` | `VrGuardianService__FUN_003fce10` | 268 | neighbor |
-| `003fd11c` | `VrGuardianService__FUN_003fd11c` | 324 | neighbor |
 | `003fd260` | `VrGuardianService__FUN_003fd260` | 60 | neighbor |
 | `003fd29c` | `VrGuardianService__FUN_003fd29c` | 464 | neighbor |
-| `003fd66c` | `VrGuardianService__FUN_003fd66c` | 44 | neighbor |
-| `003fd698` | `VrGuardianService__FUN_003fd698` | 268 | neighbor |
-| `003fd7a4` | `VrGuardianService__FUN_003fd7a4` | 36 | neighbor |
-| `003fd7c8` | `VrGuardianService__FUN_003fd7c8` | 16 | neighbor |
 | `003fd7d8` | `Guardian::GuardianSetConfigParam` | 216 | checklist |
 | `003fd944` | `VrGuardianService__FUN_003fd944` | 12 | neighbor |
-| `003fd950` | `VrGuardianService__FUN_003fd950` | 36 | neighbor |
-| `003fd974` | `VrGuardianService__FUN_003fd974` | 16 | neighbor |
 | `003fd984` | `Guardian::GuardianSetConfigParamNoWait` | 208 | checklist |
 | `003fdae8` | `VrGuardianService__FUN_003fdae8` | 12 | neighbor |
-| `003fdaf4` | `VrGuardianService__FUN_003fdaf4` | 36 | neighbor |
-| `003fdb18` | `VrGuardianService__FUN_003fdb18` | 16 | neighbor |
 | `003fdb28` | `Guardian::StartGuardianSetupNoWait` | 184 | checklist |
 | `003fdc74` | `VrGuardianService__FUN_003fdc74` | 12 | neighbor |
-| `003fdc80` | `VrGuardianService__FUN_003fdc80` | 36 | neighbor |
-| `003fdca4` | `VrGuardianService__FUN_003fdca4` | 16 | neighbor |
 | `003fdcb4` | `Guardian::SetGuardianMode` | 196 | checklist |
 | `003fde0c` | `VrGuardianService__FUN_003fde0c` | 12 | neighbor |
-| `003fde18` | `VrGuardianService__FUN_003fde18` | 36 | neighbor |
-| `003fde3c` | `VrGuardianService__FUN_003fde3c` | 16 | neighbor |
 | `003fde4c` | `Guardian::ClearGuardianDataNoWait` | 196 | checklist |
 | `003fdfa4` | `VrGuardianService__FUN_003fdfa4` | 12 | neighbor |
-| `003fdfb0` | `VrGuardianService__FUN_003fdfb0` | 36 | neighbor |
-| `003fdfd4` | `VrGuardianService__FUN_003fdfd4` | 16 | neighbor |
 | `003fdfe4` | `Guardian::ClearSurfaceDataNoWait` | 244 | checklist |
 | `003fe16c` | `VrGuardianService__FUN_003fe16c` | 12 | neighbor |
-| `003fe178` | `VrGuardianService__FUN_003fe178` | 36 | neighbor |
-| `003fe19c` | `VrGuardianService__FUN_003fe19c` | 16 | neighbor |
 | `003fe1ac` | `Guardian::ClearReturnPackageNoWait` | 180 | checklist |
 | `003fe2f4` | `VrGuardianService__FUN_003fe2f4` | 12 | neighbor |
-| `003fe300` | `VrGuardianService__FUN_003fe300` | 36 | neighbor |
-| `003fe324` | `VrGuardianService__FUN_003fe324` | 16 | neighbor |
 | `003fe334` | `Guardian::SetActiveHandNoWait` | 136 | checklist |
 | `003fe440` | `VrGuardianService__FUN_003fe440` | 12 | neighbor |
-| `003fe44c` | `VrGuardianService__FUN_003fe44c` | 36 | neighbor |
-| `003fe470` | `VrGuardianService__FUN_003fe470` | 16 | neighbor |
 | `003fe570` | `VrGuardianService__FUN_003fe570` | 12 | neighbor |
-| `003fe57c` | `VrGuardianService__FUN_003fe57c` | 36 | neighbor |
-| `003fe5a0` | `VrGuardianService__FUN_003fe5a0` | 16 | neighbor |
 | `003fe5b0` | `Guardian::SetGuardianHitDialogNoWait` | 140 | checklist |
 | `003fe6c0` | `VrGuardianService__FUN_003fe6c0` | 12 | neighbor |
-| `003fe6cc` | `VrGuardianService__FUN_003fe6cc` | 36 | neighbor |
-| `003fe6f0` | `VrGuardianService__FUN_003fe6f0` | 16 | neighbor |
 | `003fe700` | `Guardian::ForwardDialogResultNoWait` | 144 | checklist |
 | `003fe814` | `VrGuardianService__FUN_003fe814` | 12 | neighbor |
-| `003fe820` | `VrGuardianService__FUN_003fe820` | 36 | neighbor |
-| `003fe844` | `VrGuardianService__FUN_003fe844` | 16 | neighbor |
 | `003fe854` | `Guardian::SetPassthroughFlagNoWait` | 184 | checklist |
 | `003fe9a0` | `VrGuardianService__FUN_003fe9a0` | 12 | neighbor |
-| `003fe9ac` | `VrGuardianService__FUN_003fe9ac` | 36 | neighbor |
-| `003fe9d0` | `VrGuardianService__FUN_003fe9d0` | 16 | neighbor |
 | `003fe9e0` | `Guardian::ClearPassthroughFlagNoWait` | 184 | checklist |
 | `003feb2c` | `VrGuardianService__FUN_003feb2c` | 12 | neighbor |
-| `003feb38` | `VrGuardianService__FUN_003feb38` | 36 | neighbor |
-| `003feb5c` | `VrGuardianService__FUN_003feb5c` | 16 | neighbor |
 | `003feb6c` | `Guardian::ReportServiceCrashNoWait` | 336 | checklist |
 | `003fed98` | `VrGuardianService__FUN_003fed98` | 12 | neighbor |
-| `003feda4` | `VrGuardianService__FUN_003feda4` | 36 | neighbor |
-| `003fedc8` | `VrGuardianService__FUN_003fedc8` | 16 | neighbor |
 | `003fedd8` | `Guardian::OnShellVrModeChangeNoWait` | 200 | checklist |
 | `003fef34` | `VrGuardianService__FUN_003fef34` | 12 | neighbor |
-| `003fef40` | `VrGuardianService__FUN_003fef40` | 36 | neighbor |
-| `003fef64` | `VrGuardianService__FUN_003fef64` | 16 | neighbor |
 | `003fef74` | `Guardian::ForceGuardianVisible` | 228 | checklist |
 | `003ff0ec` | `VrGuardianService__FUN_003ff0ec` | 12 | neighbor |
-| `003ff0f8` | `VrGuardianService__FUN_003ff0f8` | 36 | neighbor |
-| `003ff11c` | `VrGuardianService__FUN_003ff11c` | 16 | neighbor |
 | `003ff12c` | `Guardian::ForceGuardianSetup` | 196 | checklist |
 | `003ff284` | `VrGuardianService__FUN_003ff284` | 12 | neighbor |
-| `003ff290` | `VrGuardianService__FUN_003ff290` | 36 | neighbor |
-| `003ff2b4` | `VrGuardianService__FUN_003ff2b4` | 16 | neighbor |
 | `003ff2c4` | `Guardian::RequestPassthroughOnDemand` | 200 | checklist |
 | `003ff41c` | `VrGuardianService__FUN_003ff41c` | 12 | neighbor |
-| `003ff428` | `VrGuardianService__FUN_003ff428` | 36 | neighbor |
-| `003ff44c` | `VrGuardianService__FUN_003ff44c` | 16 | neighbor |
 | `003ff45c` | `Guardian::CheckSupportedVrFeatures` | 188 | checklist |
 | `003ff5ac` | `VrGuardianService__FUN_003ff5ac` | 12 | neighbor |
-| `003ff5b8` | `VrGuardianService__FUN_003ff5b8` | 36 | neighbor |
-| `003ff5dc` | `VrGuardianService__FUN_003ff5dc` | 16 | neighbor |
 | `003ff820` | `VrGuardianService__FUN_003ff820` | 12 | neighbor |
-| `003ff82c` | `VrGuardianService__FUN_003ff82c` | 36 | neighbor |
-| `003ff850` | `VrGuardianService__FUN_003ff850` | 16 | neighbor |
 | `003ff860` | `Guardian::SetGuardianSurfaceCreationStep` | 296 | checklist |
 | `003ffa38` | `VrGuardianService__FUN_003ffa38` | 12 | neighbor |
-| `003ffa44` | `VrGuardianService__FUN_003ffa44` | 36 | neighbor |
-| `003ffa68` | `VrGuardianService__FUN_003ffa68` | 16 | neighbor |
 | `003ffa78` | `Guardian::SetGuardianSurfaceCreationStepNoWait` | 184 | checklist |
 | `003ffbc4` | `VrGuardianService__FUN_003ffbc4` | 12 | neighbor |
-| `003ffbd0` | `VrGuardianService__FUN_003ffbd0` | 36 | neighbor |
-| `003ffbf4` | `VrGuardianService__FUN_003ffbf4` | 16 | neighbor |
 | `003ffc04` | `Guardian::RequestAddSceneDataViaJson` | 184 | checklist |
 | `003ffd50` | `VrGuardianService__FUN_003ffd50` | 12 | neighbor |
-| `003ffd5c` | `VrGuardianService__FUN_003ffd5c` | 36 | neighbor |
-| `003ffd80` | `VrGuardianService__FUN_003ffd80` | 16 | neighbor |
 | `003ffd90` | `Guardian::DisableGuardian` | 228 | checklist |
 | `003fff08` | `VrGuardianService__FUN_003fff08` | 12 | neighbor |
-| `003fff14` | `VrGuardianService__FUN_003fff14` | 36 | neighbor |
-| `003fff38` | `VrGuardianService__FUN_003fff38` | 16 | neighbor |
 | `003fff48` | `Guardian::ForceGuardianPassthrough` | 200 | checklist |
 | `004000a4` | `VrGuardianService__FUN_004000a4` | 12 | neighbor |
-| `004000b0` | `VrGuardianService__FUN_004000b0` | 36 | neighbor |
-| `004000d4` | `VrGuardianService__FUN_004000d4` | 16 | neighbor |
 | `004000e4` | `Guardian::GetIsGuardianDisabled` | 140 | checklist |
 | `004001f4` | `VrGuardianService__FUN_004001f4` | 12 | neighbor |
-| `00400200` | `VrGuardianService__FUN_00400200` | 36 | neighbor |
-| `00400224` | `VrGuardianService__FUN_00400224` | 16 | neighbor |
 | `00400234` | `Guardian::SetIsGuardianDisabled` | 200 | checklist |
 | `00400390` | `VrGuardianService__FUN_00400390` | 12 | neighbor |
-| `0040039c` | `VrGuardianService__FUN_0040039c` | 36 | neighbor |
-| `004003c0` | `VrGuardianService__FUN_004003c0` | 16 | neighbor |
 | `004003d0` | `Guardian::AddGuardianSurface` | 372 | checklist |
 | `00400628` | `VrGuardianService__FUN_00400628` | 12 | neighbor |
-| `00400634` | `VrGuardianService__FUN_00400634` | 36 | neighbor |
-| `00400658` | `VrGuardianService__FUN_00400658` | 16 | neighbor |
 | `00400668` | `Guardian::RemoveGuardianSurface` | 196 | checklist |
 | `004007c0` | `VrGuardianService__FUN_004007c0` | 12 | neighbor |
-| `004007cc` | `VrGuardianService__FUN_004007cc` | 36 | neighbor |
-| `004007f0` | `VrGuardianService__FUN_004007f0` | 16 | neighbor |
 | `00400800` | `Guardian::RequestSceneCaptureFlow` | 248 | checklist |
 | `0040098c` | `VrGuardianService__FUN_0040098c` | 12 | neighbor |
-| `00400998` | `VrGuardianService__FUN_00400998` | 36 | neighbor |
-| `004009bc` | `VrGuardianService__FUN_004009bc` | 16 | neighbor |
 | `004009cc` | `Guardian::RequestSceneRealignmentFlow` | 180 | checklist |
 
 ## `arvr/first-party/sdks/internal/panelappsdk/headers/PanelUtil_JNI.h`
@@ -1331,36 +798,35 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `003bcd60` | `GuardianSystem::InitJniServiceClass` | 624 | checklist |
-| `003bcfe4` | `PanelUtil_JNI__FUN_003bcfe4` | 216 | source |
-| `003c2310` | `PanelUtil_JNI__FUN_003c2310` | 324 | source |
-| `003c247c` | `PanelUtil_JNI__FUN_003c247c` | 296 | source |
-| `004a9b80` | `PanelUtil_JNI__FUN_004a9b80` | 156 | source |
-| `004a9c1c` | `PanelUtil_JNI__FUN_004a9c1c` | 68 | source |
-| `004aa364` | `PanelUtil_JNI__FUN_004aa364` | 532 | source |
+| `003bcfe4` | `PanelUtil_JNI__src_PanelUtil_JNI__003bcfe4` | 216 | source |
+| `003c2310` | `PanelUtil_JNI__src_PanelUtil_JNI__003c2310` | 324 | source |
+| `003c247c` | `PanelUtil_JNI__src_PanelUtil_JNI__003c247c` | 296 | source |
+| `004a9b80` | `PanelUtil_JNI__src_PanelUtil_JNI__004a9b80` | 156 | source |
+| `004a9c1c` | `PanelUtil_JNI__src_PanelUtil_JNI__004a9c1c` | 68 | source |
+| `004aa364` | `PanelUtil_JNI__src_PanelUtil_JNI__004aa364` | 532 | source |
 
 ## `arvr/libraries/apkloader/cpp/ApkLoader.cpp`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `004a9c64` | `ApkLoader__FUN_004a9c64` | 52 | source |
+| `004a9c64` | `ApkLoader__src_ApkLoader__004a9c64` | 52 | source |
 | `004a9c98` | `ApkLoader__FUN_004a9c98` | 64 | neighbor |
-| `004a9cd8` | `ApkLoader__FUN_004a9cd8` | 204 | source |
+| `004a9cd8` | `ApkLoader__src_ApkLoader__004a9cd8` | 204 | source |
 
 ## `arvr/projects/xrruntime/mobile/1stParty/OVR/Include/JniUtils.h`
 
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
-| `0031790c` | `JniUtils__FUN_0031790c` | 584 | source |
-| `00317c04` | `JniUtils__FUN_00317c04` | 124 | source |
-| `00317c80` | `JniUtils__FUN_00317c80` | 76 | source |
-| `00318b04` | `JniUtils__FUN_00318b04` | 104 | source |
-| `00318c20` | `JniUtils__FUN_00318c20` | 112 | source |
-| `00318ca4` | `JniUtils__FUN_00318ca4` | 96 | source |
-| `00318d18` | `JniUtils__FUN_00318d18` | 168 | source |
-| `0031b268` | `JniUtils__FUN_0031b268` | 404 | source |
-| `0031b424` | `JniUtils__FUN_0031b424` | 252 | source |
-| `0031b520` | `JniUtils__FUN_0031b520` | 344 | source |
-| `003a5784` | `GuardianSystem::InitializeJni` | 1796 | checklist |
+| `0031790c` | `JniUtils__src_JniUtils__0031790c` | 584 | source |
+| `00317c04` | `JniUtils__src_JniUtils__00317c04` | 124 | source |
+| `00317c80` | `JniUtils__src_JniUtils__00317c80` | 76 | source |
+| `00318b04` | `JniUtils__src_JniUtils__00318b04` | 104 | source |
+| `00318c20` | `JniUtils__src_JniUtils__00318c20` | 112 | source |
+| `00318ca4` | `JniUtils__src_JniUtils__00318ca4` | 96 | source |
+| `00318d18` | `JniUtils__src_JniUtils__00318d18` | 168 | source |
+| `0031b268` | `JniUtils__src_JniUtils__0031b268` | 404 | source |
+| `0031b424` | `JniUtils__src_JniUtils__0031b424` | 252 | source |
+| `0031b520` | `JniUtils__src_JniUtils__0031b520` | 344 | source |
 | `003a6f9c` | `GuardianStorage::InitOnce` | 632 | checklist |
 | `003a9690` | `GuardianSystem::EventPump` | 448 | checklist |
 | `003bc938` | `Guardian::StatsThreadBody` | 1036 | checklist |
@@ -1370,11 +836,5 @@ Grouped by the source path a function's strings name. A function that names seve
 | Address | Suggested name | Size | Basis |
 |---|---|---|---|
 | `0049887c` | `logging__FUN_0049887c` | 180 | neighbor |
-| `00498e98` | `logging__FUN_00498e98` | 1184 | source |
+| `00498e98` | `logging__src_logging__00498e98` | 1184 | source |
 | `004994f0` | `logging__FUN_004994f0` | 392 | neighbor |
-
-## `xplat/folly/json.cpp`
-
-| Address | Suggested name | Size | Basis |
-|---|---|---|---|
-| `00445ab4` | `folly::toJson` | 1476 | tag |

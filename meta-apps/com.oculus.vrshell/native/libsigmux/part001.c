@@ -1,4 +1,6 @@
-/* 000105e0  entry */
+// libsigmux decompiled by Ghidra; functions in address order
+
+// ==== 000105e0  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 000105f0  FUN_000105f0 */
+// ==== 000105f0  FUN_000105f0  size=4
 
 void FUN_000105f0(void)
 
@@ -18,18 +19,7 @@ void FUN_000105f0(void)
 }
 
 
-
-/* 000105f4  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 00010634  FUN_00010634 */
+// ==== 00010634  FUN_00010634  size=10
 
 undefined4 FUN_00010634(undefined4 *param_1)
 
@@ -40,8 +30,7 @@ undefined4 FUN_00010634(undefined4 *param_1)
 }
 
 
-
-/* 0001063e  FUN_0001063e */
+// ==== 0001063e  FUN_0001063e  size=54
 
 uint FUN_0001063e(int *param_1)
 
@@ -69,8 +58,7 @@ uint FUN_0001063e(int *param_1)
 }
 
 
-
-/* 00010674  FUN_00010674 */
+// ==== 00010674  FUN_00010674  size=64
 
 void FUN_00010674(int param_1,int param_2)
 
@@ -95,8 +83,7 @@ void FUN_00010674(int param_1,int param_2)
 }
 
 
-
-/* 000106b4  FUN_000106b4 */
+// ==== 000106b4  FUN_000106b4  size=2
 
 void FUN_000106b4(void)
 
@@ -105,8 +92,7 @@ void FUN_000106b4(void)
 }
 
 
-
-/* 000106b8  FUN_000106b8 */
+// ==== 000106b8  FUN_000106b8  size=496
 
 int FUN_000106b8(uint param_1,undefined4 param_2,undefined4 param_3,uint param_4)
 
@@ -238,8 +224,7 @@ LAB_0001087e:
 }
 
 
-
-/* 000108ac  FUN_000108ac */
+// ==== 000108ac  FUN_000108ac  size=48
 
 void FUN_000108ac(uint param_1,undefined4 param_2,undefined4 param_3)
 
@@ -256,8 +241,7 @@ void FUN_000108ac(uint param_1,undefined4 param_2,undefined4 param_3)
 }
 
 
-
-/* 000108e0  FUN_000108e0 */
+// ==== 000108e0  FUN_000108e0  size=224
 
 undefined4 FUN_000108e0(uint param_1)
 
@@ -325,8 +309,7 @@ undefined4 FUN_000108e0(uint param_1)
 }
 
 
-
-/* 000109cc  sigmux_init */
+// ==== 000109cc  sigmux_init  size=32
 
 undefined4 sigmux_init(uint param_1)
 
@@ -342,8 +325,7 @@ undefined4 sigmux_init(uint param_1)
 }
 
 
-
-/* 000109f0  sigmux_register */
+// ==== 000109f0  sigmux_register  size=96
 
 undefined4 * sigmux_register(undefined4 *param_1,int param_2,int param_3,int param_4)
 
@@ -377,8 +359,7 @@ undefined4 * sigmux_register(undefined4 *param_1,int param_2,int param_3,int par
 }
 
 
-
-/* 00010a54  sigmux_set_real_sigaction */
+// ==== 00010a54  sigmux_set_real_sigaction  size=32
 
 undefined4 sigmux_set_real_sigaction(undefined4 param_1)
 
@@ -397,8 +378,7 @@ undefined4 sigmux_set_real_sigaction(undefined4 param_1)
 }
 
 
-
-/* 00010a78  FUN_00010a78 */
+// ==== 00010a78  FUN_00010a78  size=58
 
 void FUN_00010a78(uint param_1)
 
@@ -418,371 +398,5 @@ void FUN_00010a78(uint param_1)
   }
   return;
 }
-
-
-
-/* 00010b10  syscall */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-long syscall(long __sysno,...)
-
-{
-  long lVar1;
-  
-  lVar1 = (*(code *)PTR_syscall_00011c9c)(__sysno);
-  return lVar1;
-}
-
-
-
-/* 00010b20  sigismember */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigismember(sigset_t *__set,int __signo)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_sigismember_00011ca0)(__set);
-  return iVar1;
-}
-
-
-
-/* 00010b30  sigaddset */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigaddset(sigset_t *__set,int __signo)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_sigaddset_00011ca4)(__set);
-  return iVar1;
-}
-
-
-
-/* 00010b40  sigprocmask */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigprocmask(int __how,sigset_t *__set,sigset_t *__oset)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_sigprocmask_00011ca8)(__how);
-  return iVar1;
-}
-
-
-
-/* 00010b50  raise */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int raise(int __sig)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_raise_00011cac)(__sig);
-  return iVar1;
-}
-
-
-
-/* 00010b60  sigemptyset */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigemptyset(sigset_t *__set)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_sigemptyset_00011cb0)(__set);
-  return iVar1;
-}
-
-
-
-/* 00010b70  abort */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void abort(void)
-
-{
-  (*(code *)PTR_abort_00011cb4)();
-  return;
-}
-
-
-
-/* 00010b80  __errno */
-
-void __errno(void)
-
-{
-  (*(code *)PTR___errno_00011cb8)();
-  return;
-}
-
-
-
-/* 00010b90  calloc */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * calloc(size_t __nmemb,size_t __size)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*(code *)PTR_calloc_00011cbc)(__nmemb);
-  return pvVar1;
-}
-
-
-
-/* 00010ba0  pthread_mutex_lock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_mutex_lock_00011cc0)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00010bb0  pthread_mutex_unlock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*DAT_00011cc4)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00013000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001300c  syscall */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-long syscall(long __sysno,...)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013010  __errno */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __errno(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013014  abort */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void abort(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013018  calloc */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * calloc(size_t __nmemb,size_t __size)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001301c  pthread_mutex_lock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013020  pthread_mutex_unlock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013024  raise */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int raise(int __sig)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013028  sigaction */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigaction(int __sig,sigaction *__act,sigaction *__oact)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001302c  sigaddset */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigaddset(sigset_t *__set,int __signo)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013030  sigemptyset */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigemptyset(sigset_t *__set)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013034  sigismember */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigismember(sigset_t *__set,int __signo)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013038  sigprocmask */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int sigprocmask(int __how,sigset_t *__set,sigset_t *__oset)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 

@@ -1,8 +1,16 @@
-/vendor/lib64/hw/hwcomposer.msm8998.so: decompiled C, Ghidra 11.4.2 default auto-analysis, every non-thunk function.
-643 functions, 0 failed to decompile.
-Names: MiniDebugInfo (.gnu_debugdata) local symbols where present, else Ghidra's FUN_<address>.
+/vendor/lib64/hw/hwcomposer.msm8998.so: decompiled C (Ghidra 11.4.2), every non-thunk function.
+
 Firmware: user-49845030443200410 (Quest 1).
+Behaviour spec in our own words: research/meta-os/specs/display-cac-and-compositor-surface.md
+sha256 of the binary read: 581f6a14bc7cb911f184b4dfd940738a49bef14f619346118fa4d11058e7f851
+
+643 functions, 0 failed to decompile.
+Recipe: tools/ghidra/recipe/ run by tools/ghidra/regen.py: __wrap_ prefixes removed,
+Decompiler Parameter ID on, Ghidra C++ class recovery from RTTI, assert source files
+tagged src_<File>__<addr>.
+Names: symbols in the file where it has them, Class::vfunctionN where only the class is
+known, else FUN_<address>. Addresses are Ghidra's load addresses, as before. The binary
+itself is not in this repo.
 Chunks (address order, <= ~5 MB each):
   part001.c  0012d50c .. 0014c5a0
 functions-index.tsv: address, name, size in bytes, chunk file, strings the function references.
-Behaviour spec in our own words: research/meta-os/specs/display-cac-and-compositor-surface.md
