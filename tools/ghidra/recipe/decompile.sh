@@ -10,7 +10,7 @@ mkdir -p "$OUT"
 PROJ=$(mktemp -d)
 trap 'rm -rf "$PROJ"' EXIT
 "$G/support/analyzeHeadless" "$PROJ" p -import "$LIB" \
-  -scriptPath "$HERE;$HERE/.." \
+  -scriptPath "$HERE" \
   -preScript Unwrap.java \
   -preScript SetParamID.java \
   -postScript MarkGcc.java \
