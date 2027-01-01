@@ -69,8 +69,14 @@ named `*default*`**; the real Android default-prefs file is
 `AssistantServiceConfig.xml` (373 B, written 21:11 today),
 `DeviceConfigCache.xml` (112 KB), `assistant_config.xml` (12 KB),
 `com.oculus.assistant_preferences.xml` (210 B). The glob missed the right file —
-re-checked with an all-prefs grep + a full cat of the 210 B default file:
-**_(pending re-run)_**.
+re-checked over USB on 2026-12-31 (below).
+
+**Result (2026-12-31, slot A): [device-confirmed] no override set.** A recursive
+grep for `overrideServerEndpoint` across all of the assistant's `shared_prefs/`
+returned nothing. `com.oculus.assistant_preferences.xml` holds two keys only:
+`device_sid` (value not recorded here) and
+`assistant_keyboard_fl_user_opted_in_setting=false`. F1 stays a code-level
+weakness; it was not in use on this device at the time of the read.
 
 ### P1-b. `telemetry_state` current value + what the consent gate actually covers
 
@@ -99,7 +105,11 @@ cd E:\Projects\quest1-root-project\tools\platform-tools
   a write + packet capture (see §Out of scope); this block only reads current
   state.
 
-**Result:** _(pending)_
+**Result (2026-12-31, slot A): [device-confirmed] unchanged from 12-01.**
+`telemetry_state="on"`, `non_essential_data_opted_in_value=false`,
+`browser_analytics_opted_in_value=true`, `crash_reports_enabled=false`.
+So the native telemetry gate is currently open. Whether `off` is honoured, and
+whether the crash uploader ignores its toggle, are still untested.
 
 ### P1-c. Hardware serial + android_id are readable (the NetworkHeaders stamp source)
 
