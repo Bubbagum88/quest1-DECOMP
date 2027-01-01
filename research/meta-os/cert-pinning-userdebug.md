@@ -33,14 +33,16 @@ has no caller in SystemUX's decompiled Java, and SystemUX's other pinner goes
 by the OS image's build time, which is recent here. The updater app does use
 that path; leave it unpatched.
 
-## Options
+## Options considered
 
-1. **Patch the four apps** so the production pins are added whatever the app's
-   age, on the non-`user` path. Internal pins stay, pinning stays on, no device
-   property changes. Needs one branch removed in each APK (not yet located in
-   bytecode), re-signing with the image's key, and a new system image.
-2. **Set `ro.build.type=user`** in the image's `build.prop`. One line, fixes all
-   four, behaves like stock. It labels a userdebug image as `user`, which apps
-   may report to Meta. Effects on root and other build-type checks are untested.
-3. **Build a real `user` variant of the image.** Nothing is relabelled. Needs a
-   full rebuild and loses userdebug debugging.
+1. Patch the four apps' bytecode. **Declined by the owner's request and not
+   attempted.**
+2. **Chosen:** set `ro.build.type=user` in the image's `build.prop`, keeping
+   `ro.debuggable=1` / `ro.adb.secure=0` as they are. One line, fixes all four
+   apps' pinning. The image then claims to be a `user` build while still being
+   debuggable, a combination no retail build has; nothing currently known
+   checks for it. Built as image 33 (meta-stock-33-system.img, on the owner's
+   PC only), not yet flashed. Not checked: whether anything else in the image
+   branches on `ro.build.type`.
+3. Build a real `user` variant of the image. Not pursued; more work for the
+   same pinning effect and loses userdebug debugging.
