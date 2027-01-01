@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate the committed Ghidra decompiles with the recipe in tools/ghidra/recipe/.
 
+Run tools/ghidra/patch_ghidra.py on the Ghidra folder first.
+
 usage: python3 tools/ghidra/regen.py <ghidra dir> <binaries.tsv> <work dir> <jobs> <heap> [folder ...]
 
 binaries.tsv: repo folder <tab> path of the binary it was made from (binaries are not in the repo).

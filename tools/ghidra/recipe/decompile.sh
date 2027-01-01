@@ -1,6 +1,7 @@
 #!/bin/sh
 # Decompile one Meta native library with the measured recipe (see
 # research/tooling/ghidra-tooling-assessment.md).
+# First run, once: python3 tools/ghidra/patch_ghidra.py <ghidra dir> (two class recovery crashes)
 # usage: decompile.sh <ghidra dir> <lib.so> <out dir>
 # Large arm64 libraries need: export MAXMEM=10G
 # (launch.sh is used because support/analyzeHeadless hardcodes MAXMEM=2G)

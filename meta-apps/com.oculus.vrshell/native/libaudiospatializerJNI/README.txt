@@ -9,8 +9,6 @@ sha256 of the binary read: 8ece6d89111c973912e7a4a16fad415e97501ef2559cce22fb2a2
 Recipe: tools/ghidra/recipe/ run by tools/ghidra/regen.py: __wrap_ prefixes removed,
 Decompiler Parameter ID on, Ghidra C++ class recovery from RTTI, assert source files
 tagged src_<File>__<addr>.
-Ghidra's class recovery stopped part way on this library (an error inside Ghidra), so
-class names here are incomplete.
 Names: symbols in the file where it has them, Class::vfunctionN where only the class is
 known, else FUN_<address>. Addresses are Ghidra's load addresses, as before. The binary
 itself is not in this repo.
