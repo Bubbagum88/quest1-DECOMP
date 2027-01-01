@@ -7,19 +7,23 @@ the owner's PC: they can hold account data.
 
 ## Restarts: what the device recorded
 
-- Last boot reason: `reboot,userrequested`. That is an Android-commanded
-  restart, not a panic or watchdog reason.
-- The dropbox holds no system_server crash, watchdog or tombstone entries
-  (only StrictMode, WTF and three `SYSTEM_BOOT` entries).
-- One restart was preceded by a **power-button long press** that opened the
-  power dialog, about 4 minutes into that boot (seen in a StrictMode stack).
-- An earlier restart, about 1 minute into a boot, went through Android's
-  `PowerManager` reboot call. The caller is **not** recorded.
+`persist.sys.boot.reason.history`, oldest first. The numbers are the raw
+clock at boot, so only the gaps mean anything:
 
-Not established: what was chosen in the power dialog; who made the earlier
-reboot call; how many restarts happened (the boot reason history property was
-cut off in the capture); whether any boot died before system_server started,
-which would leave no dropbox entry.
+| Reason | Gap to previous | What it was |
+|---|---|---|
+| `bootloader` | - | the owner switching to slot B with fastboot |
+| `reboot,` (empty) | about 81 s | **inferred:** NuxOta (`com.oculus.nux.ota` 29) |
+| `reboot,userrequested` | about 262 s | matches a power-button long press (power dialog, about 240 s uptime, seen in a StrictMode stack) |
+
+- No system_server crash, watchdog or tombstone entries in the dropbox.
+- Why NuxOta is suspected: read from decompiled Java, it reboots with no
+  reason, among other cases 25 s after failing to find a preference-store
+  key; on 2026-12-18 it caused a restart about every 79 s on an earlier image.
+  The dropbox shows the first restart going through `PowerManager`, about a
+  minute into the boot. The caller is **not** recorded and that boot's logcat
+  is gone.
+- NuxOta also ran in the latest boot read; no restart from it was seen.
 
 **Correction:** an earlier chat answer said a back-dated clock made slot B
 boot-loop. No log supports that. The date was set on slot A with automatic
@@ -41,6 +45,7 @@ Read from decompiled Java, it is shown when all of these hold:
 
 "Allow" switches USB to file transfer for that connection. Setting the Oculus
 preference `mtp_dialog_enabled` to `false` stops the prompt; file transfer
-over USB then stays off (adb is unaffected). Not yet tried on the headset.
+over USB then stays off (adb is unaffected). The owner set it on 2027-01-01 and
+read it back as `false`; whether the prompt stays away is not yet observed.
 
 Not read: native code, and who else writes `mtp_dialog_enabled`.
