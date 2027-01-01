@@ -1,7 +1,6 @@
-// vendor__lib64__libqcameradriver.so decompiled by Ghidra; functions in address order
+// libqcameradriver decompiled by Ghidra; functions in address order
 
 // ==== 001064d4  __on_dlclose  size=12
-
 
 void __on_dlclose(void)
 
@@ -13,7 +12,6 @@ void __on_dlclose(void)
 
 // ==== 001064e0  __emutls_unregister_key  size=4
 
-
 void __emutls_unregister_key(void)
 
 {
@@ -23,23 +21,31 @@ void __emutls_unregister_key(void)
 
 // ==== 001064e8  open_v4l2_entity  size=992
 
-
 int open_v4l2_entity(undefined8 param_1,int param_2,uint param_3,long param_4,int param_5,
-                    long param_6,int *param_7,byte param_8)
+                    void *param_6,int *param_7,ulong param_8)
 
 {
+  uint __errnum;
   long lVar1;
   int iVar2;
   int iVar3;
   int iVar4;
   uint uVar5;
   ulong uVar6;
-  int *piVar7;
-  char *pcVar8;
-  long lVar9;
-  int iVar10;
+  uint *puVar7;
+  int *piVar8;
+  char *pcVar9;
+  void *pvVar10;
+  ulong uVar11;
+  long lVar12;
+  int iVar13;
   void *__s;
-  uint uVar11;
+  uint uVar14;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 uVar15;
+  undefined8 extraout_d0_01;
+  undefined8 extraout_d0_02;
   int local_2c4;
   int local_2c0 [9];
   int local_29c;
@@ -48,21 +54,24 @@ int open_v4l2_entity(undefined8 param_1,int param_2,uint param_3,long param_4,in
   undefined3 local_1b0;
   undefined5 uStack_1ad;
   undefined3 uStack_1a8;
-  char acStack_c0 [80];
+  undefined1 auStack_c0 [80];
   long local_70;
   int __fd;
   
   lVar1 = tpidr_el0;
   local_70 = *(long *)(lVar1 + 0x28);
   if (param_3 < 7) {
-    iVar10 = *(int *)(&DAT_00104208 + (long)(int)param_3 * 4);
+    iVar13 = *(int *)(&DAT_00104208 + (long)(int)param_3 * 4);
   }
   else {
-    iVar10 = 0;
+    iVar13 = 0;
   }
+  pvVar10 = param_6;
+  piVar8 = param_7;
+  uVar11 = param_8;
   memset(auStack_1c0,0,0x100);
-  snprintf(acStack_c0,0x50,(char *)0x50,"/dev/media%d",0);
-  uVar6 = __open_2(acStack_c0,0x802);
+  snprintf(extraout_d0,auStack_c0,0x50,0x50,"/dev/media%d",0,pvVar10,piVar8,uVar11);
+  uVar6 = __open_2(auStack_c0,0x802);
   if (-1 < (int)uVar6) {
     __s = (void *)((ulong)local_2c0 | 4);
     uVar5 = 0;
@@ -77,40 +86,43 @@ int open_v4l2_entity(undefined8 param_1,int param_2,uint param_3,long param_4,in
         local_2c0[0] = 1;
         iVar2 = ioctl(__fd,0xc1007c01,local_2c0);
         if (-1 < iVar2) {
-          uVar11 = 0;
+          uVar14 = 0;
           iVar2 = 2;
+          uVar15 = extraout_d0_00;
           do {
             if ((local_29c == param_2) && (local_290 == param_3)) {
-              snprintf(acStack_c0,0x50,(char *)0x50,"/dev/%.*s",0x20,__s);
-              iVar3 = __open_2(acStack_c0,0x802);
+              pvVar10 = __s;
+              snprintf(uVar15,auStack_c0,0x50,0x50,"/dev/%.*s",0x20,__s,piVar8,uVar11);
+              iVar3 = __open_2(auStack_c0,0x802);
               if (iVar3 < 0) {
-                piVar7 = (int *)__errno();
-                iVar3 = *piVar7;
-                pcVar8 = strerror(iVar3);
+                puVar7 = (uint *)__errno();
+                __errnum = *puVar7;
+                piVar8 = (int *)strerror(__errnum);
+                pvVar10 = (void *)(ulong)__errnum;
                 __android_log_print(6,"QCameraDriver","%s open(%s) failed: %d (%s)",
-                                    "open_v4l2_entity",acStack_c0,iVar3,pcVar8);
+                                    "open_v4l2_entity",auStack_c0);
               }
               else {
-                uVar11 = uVar11 + 1;
-                if ((param_8 == 0 || iVar10 != 0) || uVar11 == param_8) {
-                  if (param_6 != 0 && iVar10 != 0) {
+                uVar14 = uVar14 + 1;
+                if (((param_8 & 0xff) == 0 || iVar13 != 0) || uVar14 == ((uint)param_8 & 0xff)) {
+                  if (param_6 != (void *)0x0 && iVar13 != 0) {
                     iVar4 = ioctl(iVar3,0xc00456c3,&local_2c4);
                     if (-1 < iVar4) {
                       iVar4 = local_2c4;
                     }
                     if (param_3 < 0x14) {
-                      lVar9 = *(long *)(&DAT_00104228 + (long)(int)param_3 * 8);
+                      lVar12 = *(long *)(&DAT_00104228 + (long)(int)param_3 * 8);
                     }
                     else {
-                      lVar9 = -1;
+                      lVar12 = -1;
                     }
-                    if (iVar4 != *(int *)(param_6 + lVar9 * 4 + 0x34)) goto LAB_0010676c;
+                    if (iVar4 != *(int *)((long)param_6 + lVar12 * 4 + 0x34)) goto LAB_0010676c;
                   }
                   if (param_7 != (int *)0x0) {
                     *param_7 = iVar4;
                   }
                   if (param_4 != 0) {
-                    strlcpy(param_4,acStack_c0,(long)param_5);
+                    strlcpy(param_4,auStack_c0,(long)param_5);
                   }
                   uVar5 = close(__fd);
                   uVar6 = (ulong)uVar5;
@@ -124,21 +136,23 @@ LAB_0010676c:
             local_2c0[0] = iVar2;
             iVar3 = ioctl(__fd,0xc1007c01,local_2c0);
             iVar2 = iVar2 + 1;
+            uVar15 = extraout_d0_01;
           } while (-1 < iVar3);
         }
       }
       close(__fd);
       uVar5 = uVar5 + 1;
       memset(auStack_1c0,0,0x100);
-      snprintf(acStack_c0,0x50,(char *)0x50,"/dev/media%d",(ulong)uVar5);
-      uVar6 = __open_2(acStack_c0,0x802);
+      snprintf(extraout_d0_02,auStack_c0,0x50,0x50,"/dev/media%d",(ulong)uVar5,pvVar10,piVar8,uVar11
+              );
+      uVar6 = __open_2(auStack_c0,0x802);
       if ((int)uVar6 < 0) goto LAB_00106888;
     }
-    piVar7 = (int *)__errno();
-    iVar10 = *piVar7;
-    pcVar8 = strerror(iVar10);
+    piVar8 = (int *)__errno();
+    iVar13 = *piVar8;
+    pcVar9 = strerror(iVar13);
     __android_log_print(6,"QCameraDriver","%s MEDIA_IOC_DEVICE_INFO failed: %d (%s)",
-                        "open_v4l2_entity",iVar10,pcVar8);
+                        "open_v4l2_entity",iVar13,pcVar9);
     uVar5 = close(__fd);
     uVar6 = (ulong)uVar5;
   }
@@ -155,20 +169,15 @@ LAB_0010688c:
 
 // ==== 001068c8  snprintf  size=164
 
-
 /* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
 
-void snprintf(char *param_1,ulong param_2,char *param_3,...)
+void snprintf(undefined8 param_1_00,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+             undefined8 param_9,...)
 
 {
   long lVar1;
-  undefined8 in_x3;
-  undefined8 in_x4;
-  undefined8 in_x5;
-  undefined8 in_x6;
-  undefined8 in_x7;
   long lVar2;
-  undefined8 in_d0;
   undefined8 local_90;
   undefined8 uStack_88;
   undefined8 local_80;
@@ -183,12 +192,12 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
   ppuStack_68 = &local_70;
   puStack_60 = &local_90;
   uStack_58 = 0xffffff80ffffffe0;
-  local_90 = in_x4;
-  uStack_88 = in_x5;
-  local_80 = in_x6;
-  uStack_78 = in_x7;
+  local_90 = param_6;
+  uStack_88 = param_7;
+  local_80 = param_8;
+  uStack_78 = param_9;
   local_70 = (undefined1 *)register0x00000008;
-  __vsnprintf_chk(param_1,param_3,0,param_2,in_x3,&local_70,in_x6,in_x7,in_d0);
+  __vsnprintf_chk(param_2,param_4,0,param_3,param_5,&local_70,param_8,param_9,param_1_00);
   if (*(long *)(lVar1 + 0x28) == lVar2) {
     return;
   }
@@ -198,7 +207,6 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
 
 
 // ==== 0010696c  get_session  size=148
-
 
 int * get_session(int param_1)
 
@@ -232,7 +240,6 @@ int * get_session(int param_1)
 
 
 // ==== 00106a04  handle_prepare_stream_on  size=3240
-
 
 void handle_prepare_stream_on(undefined4 *param_1)
 
@@ -303,7 +310,7 @@ void handle_prepare_stream_on(undefined4 *param_1)
   *(int *)(lVar23 + 0x18) = iVar7 + 1;
   puVar25 = param_1;
   if (iVar7 == 0) {
-    iVar7 = open_v4l2_entity(param_1,0x20000,2,&local_8d0,0xff,0,0,0);
+    iVar7 = open_v4l2_entity(param_1,0x20000,2,(long)&local_8d0,0xff,(void *)0x0,(int *)0x0,0);
     *(int *)(lVar23 + 0x10) = iVar7;
     if (iVar7 < 0) {
       piVar26 = (int *)__errno();
@@ -359,8 +366,8 @@ LAB_00106a48:
   iVar7 = *piVar24;
   *piVar24 = iVar7 + 1;
   if (iVar7 == 0) {
-    iVar7 = open_v4l2_entity(puVar25,0x20000,3,&local_8d0,0xff,*(undefined8 *)(param_1 + 0xc),0,
-                             iVar5 + 1);
+    iVar7 = open_v4l2_entity(puVar25,0x20000,3,(long)&local_8d0,0xff,*(void **)(param_1 + 0xc),
+                             (int *)0x0,(ulong)(iVar5 + 1));
     *piVar26 = iVar7;
     if (iVar7 < 0) {
       piVar26 = (int *)__errno();
@@ -592,7 +599,7 @@ LAB_001070f4:
   }
   else {
     puVar25[0xbf] = (undefined4)local_750;
-    iVar7 = subscribe_isp_events(*(undefined8 *)(param_1 + 0x14),1);
+    iVar7 = subscribe_isp_events(*(int **)(param_1 + 0x14),1);
     if (-1 < iVar7) {
       puVar25 = *(undefined4 **)(param_1 + 10);
       if (puVar25 == (undefined4 *)0x0) {
@@ -700,9 +707,9 @@ LAB_001070f4:
           pcVar11 = strerror(*piVar26);
           __android_log_print(6,"QCameraDriver","VIDIOC_MSM_ISP_UPDATE_STREAM, %s, ret:%d",pcVar11,
                               iVar7);
-          deque_all_buffs(param_1);
+          deque_all_buffs((long)param_1);
 LAB_00107518:
-          release_buf(param_1);
+          release_buf((long)param_1);
         }
         else {
           lVar23 = *(long *)(param_1 + 10);
@@ -808,20 +815,20 @@ LAB_00107518:
               }
             }
             __android_log_print(6,"QCameraDriver",pcVar11,pcVar10,iVar7);
-            stop_stream(param_1);
+            stop_stream((long)param_1);
           }
-          buffer_queue_unconfig(param_1);
+          buffer_queue_unconfig((long)param_1);
         }
       }
-      subscribe_isp_events(*(undefined8 *)(param_1 + 0x14),0);
-      isp_release_stream(param_1);
-      isp_smmu_detach(param_1);
+      subscribe_isp_events(*(int **)(param_1 + 0x14),0);
+      isp_release_stream((long)param_1);
+      isp_smmu_detach((long)param_1);
     }
   }
 LAB_00106f90:
-  deinit_isp(param_1);
+  deinit_isp((ulong)param_1);
 LAB_00106f98:
-  deinit_ispif(param_1);
+  deinit_ispif((ulong)param_1);
 LAB_00106fa0:
   uVar14 = 0xffffffff;
 LAB_00106fa4:
@@ -834,7 +841,6 @@ LAB_00106fa4:
 
 
 // ==== 001076ac  handle_stream_on_all_sensors  size=188
-
 
 undefined8 handle_stream_on_all_sensors(void)
 
@@ -851,7 +857,7 @@ undefined8 handle_stream_on_all_sensors(void)
     uVar4 = 0;
     lVar5 = 0x15f0;
     do {
-      iVar2 = handle_prepare_stream_on(*(undefined8 *)(*(long *)(pbVar3 + 8) + lVar5));
+      iVar2 = handle_prepare_stream_on(*(undefined4 **)(*(long *)(pbVar3 + 8) + lVar5));
       if (iVar2 != 0) {
         __android_log_assert
                   ("rc != 0","QCameraDriver",
@@ -869,22 +875,22 @@ undefined8 handle_stream_on_all_sensors(void)
 
 // ==== 00107768  handle_stream_off  size=68
 
-
-void handle_stream_off(long param_1)
+undefined4 handle_stream_off(ulong param_1)
 
 {
+  undefined4 uVar1;
+  
   if (param_1 == 0) {
     __android_log_assert("!session","QCameraDriver","handle_stream_off: session is null");
   }
-  handle_stream_off_cleanup(param_1);
-  return;
+  uVar1 = handle_stream_off_cleanup(param_1);
+  return uVar1;
 }
 
 
 // ==== 001077ac  handle_stream_off_cleanup  size=508
 
-
-undefined4 handle_stream_off_cleanup(long param_1)
+undefined4 handle_stream_off_cleanup(ulong param_1)
 
 {
   long lVar1;
@@ -969,7 +975,6 @@ LAB_0010792c:
 
 // ==== 001079a8  handle_stream_off_all_sensors  size=200
 
-
 int handle_stream_off_all_sensors(void)
 
 {
@@ -985,7 +990,7 @@ int handle_stream_off_all_sensors(void)
     uVar3 = 0;
     lVar4 = 0x15f0;
     do {
-      unaff_w24 = handle_stream_off_cleanup(*(undefined8 *)(*(long *)(pbVar2 + 8) + lVar4));
+      unaff_w24 = handle_stream_off_cleanup(*(ulong *)(*(long *)(pbVar2 + 8) + lVar4));
       if (unaff_w24 != 0) {
         __android_log_assert
                   ("rc != 0","QCameraDriver","%s: Cleanup for stop streaming failed for sensor %d",
@@ -1001,7 +1006,6 @@ int handle_stream_off_all_sensors(void)
 
 
 // ==== 00107a70  handle_stream_info_sync  size=124
-
 
 undefined8 handle_stream_info_sync(long param_1)
 
@@ -1021,7 +1025,6 @@ undefined8 handle_stream_info_sync(long param_1)
 
 
 // ==== 00107aec  handle_priv_new_stream  size=172
-
 
 undefined8 handle_priv_new_stream(long param_1,undefined4 param_2)
 
@@ -1049,7 +1052,6 @@ undefined8 handle_priv_new_stream(long param_1,undefined4 param_2)
 
 // ==== 00107b98  handle_del_stream  size=108
 
-
 void handle_del_stream(long param_1)
 
 {
@@ -1069,7 +1071,6 @@ void handle_del_stream(long param_1)
 
 // ==== 00107c04  handle_del_session_request  size=184
 
-
 undefined8 handle_del_session_request(void *param_1)
 
 {
@@ -1085,8 +1086,8 @@ undefined8 handle_del_session_request(void *param_1)
   if (*(void **)((long)param_1 + 0x38) != (void *)0x0) {
     free(*(void **)((long)param_1 + 0x38));
   }
-  deinit_csiphy(param_1);
-  deinit_csid(param_1);
+  deinit_csiphy((long)param_1);
+  deinit_csid((long)param_1);
   pbVar2 = *(byte **)puVar1;
   if (*pbVar2 != 0) {
     uVar3 = 0;
@@ -1106,7 +1107,6 @@ undefined8 handle_del_session_request(void *param_1)
 
 
 // ==== 00107cbc  deinit_csiphy  size=272
-
 
 void deinit_csiphy(long param_1)
 
@@ -1159,7 +1159,6 @@ void deinit_csiphy(long param_1)
 
 // ==== 00107dcc  deinit_csid  size=248
 
-
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
 void deinit_csid(long param_1)
@@ -1207,7 +1206,6 @@ void deinit_csid(long param_1)
 
 // ==== 00107ec4  handle_new_session_request  size=1268
 
-
 void handle_new_session_request(int param_1)
 
 {
@@ -1222,17 +1220,22 @@ void handle_new_session_request(int param_1)
   void *pvVar8;
   int *piVar9;
   char *pcVar10;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
   ulong uVar11;
   undefined8 *puVar12;
   ulong uVar13;
   long lVar14;
   long *plVar15;
   byte *pbVar16;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
   undefined8 uVar17;
   undefined8 uVar18;
   undefined8 local_168;
   undefined8 local_160;
-  char acStack_158 [256];
+  undefined1 auStack_158 [256];
   long local_58;
   
   puVar2 = PTR_camera_context_0010eed0;
@@ -1313,14 +1316,15 @@ LAB_001081f4:
         pvVar8 = calloc(1,8);
         *(void **)(__ptr + 0x12) = pvVar8;
         if (pvVar8 == (void *)0x0) goto LAB_001081f4;
-        snprintf(acStack_158,0xff,(char *)0xff,&DAT_001028f6,(char *)(lVar14 + 0x12c0));
-        uVar3 = __open_2(acStack_158,2);
+        snprintf(extraout_d0,auStack_158,0xff,0xff,&DAT_001028f6,(char *)(lVar14 + 0x12c0),in_x5,
+                 in_x6,in_x7);
+        uVar3 = __open_2(auStack_158,2);
         **(undefined4 **)(__ptr + 0x12) = uVar3;
         if (**(int **)(__ptr + 0x12) < 0) {
           piVar9 = (int *)__errno();
           pcVar10 = strerror(*piVar9);
           __android_log_print(6,"QCameraDriver","Failed to open CSID sub device, name:%s error: %s",
-                              acStack_158,pcVar10);
+                              auStack_158,pcVar10);
           free(*(void **)(__ptr + 0x12));
           __ptr[0x12] = 0;
           __ptr[0x13] = 0;
@@ -1345,15 +1349,16 @@ LAB_00108330:
               pvVar8 = calloc(1,4);
               *(void **)(__ptr + 0x10) = pvVar8;
               if (pvVar8 == (void *)0x0) goto LAB_00108330;
-              snprintf(acStack_158,0xff,(char *)0xff,&DAT_001028f6,(char *)(lVar14 + 0x1370));
-              uVar3 = __open_2(acStack_158,2);
+              snprintf(extraout_d0_00,auStack_158,0xff,0xff,&DAT_001028f6,(char *)(lVar14 + 0x1370),
+                       in_x5,in_x6,in_x7);
+              uVar3 = __open_2(auStack_158,2);
               **(undefined4 **)(__ptr + 0x10) = uVar3;
               if (**(int **)(__ptr + 0x10) < 0) {
                 piVar9 = (int *)__errno();
                 pcVar10 = strerror(*piVar9);
                 __android_log_print(6,"QCameraDriver",
                                     "Failed to open CSIPHY sub device, name:%s error: %s",
-                                    acStack_158,pcVar10);
+                                    auStack_158,pcVar10);
                 free(*(void **)(__ptr + 0x10));
                 __ptr[0x10] = 0;
                 __ptr[0x11] = 0;
@@ -1370,7 +1375,7 @@ LAB_00108330:
                   *(undefined8 *)((long)pvVar8 + 8) = **(undefined8 **)(__ptr + 0xc);
                   goto LAB_00107f54;
                 }
-                deinit_csiphy(__ptr);
+                deinit_csiphy((long)__ptr);
                 goto LAB_00108364;
               }
               piVar9 = (int *)__errno();
@@ -1383,7 +1388,7 @@ LAB_00108330:
                                 pcVar10);
           }
 LAB_00108364:
-          deinit_csid(__ptr);
+          deinit_csid((long)__ptr);
           goto LAB_00108228;
         }
         piVar9 = (int *)__errno();
@@ -1412,8 +1417,8 @@ LAB_00107f54:
 
 // ==== 001083b8  map_buffer  size=1404
 
-
-void map_buffer(int *param_1,undefined4 *param_2,uint *param_3,int param_4)
+void map_buffer(int *param_1,undefined4 *param_2,uint *param_3,int param_4,undefined8 param_5,
+               undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   int iVar1;
@@ -1435,7 +1440,8 @@ void map_buffer(int *param_1,undefined4 *param_2,uint *param_3,int param_4)
   undefined8 *puVar16;
   long lVar17;
   long lVar18;
-  char acStack_258 [256];
+  undefined8 extraout_d0;
+  undefined1 auStack_258 [256];
   undefined1 auStack_158 [256];
   long local_58;
   
@@ -1462,14 +1468,16 @@ void map_buffer(int *param_1,undefined4 *param_2,uint *param_3,int param_4)
         if (*piVar8 == iVar1) {
           lVar17 = *(long *)(lVar17 + 8);
           if (param_4 != 0) goto LAB_00108618;
+          uVar6 = 0;
           pvVar7 = mmap((void *)0x0,(ulong)(uint)param_2[6],3,1,*param_3,0);
           puVar13 = (uint *)(lVar17 + lVar18);
           *(void **)(puVar13 + -4) = pvVar7;
           if (pvVar7 != (void *)0xffffffffffffffff) goto LAB_00108760;
           memset(auStack_158,0,0xff);
-          memset(acStack_258,0,0xff);
-          snprintf(acStack_258,0xff,(char *)0xff,"/proc/self/fd/%d",(ulong)*param_3);
-          __readlink_chk(acStack_258,auStack_158,0xff,0xff);
+          memset(auStack_258,0,0xff);
+          snprintf(extraout_d0,auStack_258,0xff,0xff,"/proc/self/fd/%d",(ulong)*param_3,uVar6,
+                   param_7,param_8);
+          __readlink_chk(auStack_258,auStack_158,0xff,0xff);
           piVar8 = (int *)__errno();
           pcVar9 = strerror(*piVar8);
           __android_log_print(6,"QCameraDriver",
@@ -1661,139 +1669,147 @@ LAB_00108760:
 
 // ==== 00108934  initialize_sensors  size=984
 
-
-void initialize_sensors(undefined4 param_1)
+void initialize_sensors(int param_1)
 
 {
   undefined8 *puVar1;
-  long lVar2;
-  byte bVar3;
-  long lVar4;
-  undefined *puVar5;
-  int iVar6;
+  byte bVar2;
+  long lVar3;
+  undefined *puVar4;
+  int iVar5;
+  uint uVar6;
   uint uVar7;
   uint uVar8;
   undefined8 uVar9;
   char *pcVar10;
-  undefined *puVar11;
-  byte *pbVar12;
-  long lVar13;
-  ulong uVar14;
+  ulong uVar11;
+  char *pcVar12;
+  char *in_x6;
+  undefined8 in_x7;
+  undefined *puVar13;
+  byte *pbVar14;
   long lVar15;
   ulong uVar16;
+  long lVar17;
+  long lVar18;
+  ulong uVar19;
   undefined1 auStack_270 [256];
-  undefined4 local_170 [64];
+  uint local_170 [64];
   long local_70;
   
-  puVar5 = PTR_camera_context_0010eed0;
-  lVar4 = tpidr_el0;
-  local_70 = *(long *)(lVar4 + 0x28);
-  bVar3 = **(byte **)PTR_camera_context_0010eed0;
-  uVar16 = (ulong)bVar3;
+  puVar4 = PTR_camera_context_0010eed0;
+  lVar3 = tpidr_el0;
+  local_70 = *(long *)(lVar3 + 0x28);
+  bVar2 = **(byte **)PTR_camera_context_0010eed0;
+  uVar19 = (ulong)bVar2;
   if (*(byte **)PTR_camera_context_0010eed0 == (byte *)0x0) {
     __android_log_assert("!camera_context","QCameraDriver","control.c is not initialized.");
   }
-  uVar7 = bVar3 - 2;
-  if (2 < uVar7) {
-    __android_log_assert(0,"QCameraDriver","unsupported camera config (%d cams)",(uint)bVar3);
+  uVar6 = bVar2 - 2;
+  if (2 < uVar6) {
+    __android_log_assert(0,"QCameraDriver","unsupported camera config (%d cams)",(uint)bVar2);
                     /* WARNING: Subroutine does not return */
     abort();
   }
-  puVar11 = (&PTR_PTR_0010ecb8)[(char)uVar7];
-  pbVar12 = *(byte **)puVar5;
-  DAT_001115f0 = puVar11;
-  if (*pbVar12 != 0) {
-    uVar14 = 0;
-    lVar15 = 0x15e2;
+  puVar13 = (&PTR_PTR_0010ecb8)[(char)uVar6];
+  pbVar14 = *(byte **)puVar4;
+  DAT_001115f0 = puVar13;
+  if (*pbVar14 != 0) {
+    uVar16 = 0;
+    lVar17 = 0x15e2;
     do {
-      puVar1 = (undefined8 *)(*(long *)(pbVar12 + 8) + lVar15);
-      *(char *)((long)puVar1 + -10) = (char)uVar14;
+      puVar1 = (undefined8 *)(*(long *)(pbVar14 + 8) + lVar17);
+      *(char *)((long)puVar1 + -10) = (char)uVar16;
       *(undefined4 *)((long)puVar1 + -6) = 1;
       *(undefined2 *)((long)puVar1 + -2) = 0;
-      lVar13 = uVar14 * 8;
-      uVar14 = uVar14 + 1;
-      lVar15 = lVar15 + 0x1650;
-      *puVar1 = *(undefined8 *)(*(long *)(puVar11 + lVar13) + 0x1c);
-      pbVar12 = *(byte **)puVar5;
-    } while (uVar14 < *pbVar12);
-    if (bVar3 == 0) {
-      configure_sensor_lib_ptr(&DAT_001102b8,param_1);
+      lVar15 = uVar16 * 8;
+      uVar16 = uVar16 + 1;
+      lVar17 = lVar17 + 0x1650;
+      *puVar1 = *(undefined8 *)(*(long *)(puVar13 + lVar15) + 0x1c);
+      pbVar14 = *(byte **)puVar4;
+    } while (uVar16 < *pbVar14);
+    if (bVar2 == 0) {
+      configure_sensor_lib_ptr(0x1102b8,param_1);
       uVar9 = 0;
       goto LAB_00108c98;
     }
   }
-  *(long *)(*(long *)(pbVar12 + 8) + 8) = *(long *)(pbVar12 + 8) + 0x15d8;
-  if (bVar3 != 1) {
-    lVar15 = 0;
-    lVar13 = uVar16 - 1;
+  *(long *)(*(long *)(pbVar14 + 8) + 8) = *(long *)(pbVar14 + 8) + 0x15d8;
+  if (bVar2 != 1) {
+    lVar17 = 0;
+    lVar15 = uVar19 - 1;
     do {
-      lVar13 = lVar13 + -1;
-      lVar2 = *(long *)(*(long *)puVar5 + 8) + lVar15;
-      lVar15 = lVar15 + 0x1650;
-      *(long *)(lVar2 + 0x1658) = lVar2 + 0x2c28;
-    } while (lVar13 != 0);
+      lVar15 = lVar15 + -1;
+      lVar18 = *(long *)(*(long *)puVar4 + 8) + lVar17;
+      lVar17 = lVar17 + 0x1650;
+      *(long *)(lVar18 + 0x1658) = lVar18 + 0x2c28;
+    } while (lVar15 != 0);
   }
-  configure_sensor_lib_ptr(&DAT_001102b8,param_1);
-  lVar15 = 0;
-  uVar14 = 0;
+  configure_sensor_lib_ptr(0x1102b8,param_1);
+  lVar17 = 0;
+  uVar16 = 0;
   do {
-    puVar1 = (undefined8 *)(*(long *)(*(long *)puVar5 + 8) + lVar15);
+    puVar1 = (undefined8 *)(*(long *)(*(long *)puVar4 + 8) + lVar17);
     *(uint *)((long)puVar1 + 0x4c) = (uint)*(byte *)(puVar1[1] + 10);
-    iVar6 = sscanf((char *)(*(long *)(*(long *)puVar5 + 8) + lVar15 + 0x1630),"video%d",local_170);
-    if (iVar6 != 1) {
+    iVar5 = sscanf((char *)(*(long *)(*(long *)puVar4 + 8) + lVar17 + 0x1630),"video%d",local_170);
+    if (iVar5 != 1) {
       __android_log_assert
                 ("rc != 1","QCameraDriver","Failed to find session id: sscanf failed in %s, rc = %d"
-                 ,"initialize_sensors",iVar6);
+                 ,"initialize_sensors",iVar5);
     }
-    __android_log_print(4,"QCameraDriver","Camera %d: %s, session id is: %d",uVar14 & 0xffffffff,
-                        *(long *)(*(long *)puVar5 + 8) + lVar15 + 0x1630,local_170[0]);
-    uVar14 = uVar14 + 1;
-    *(undefined4 *)((long)puVar1 + 0x34) = local_170[0];
+    pcVar12 = (char *)(ulong)local_170[0];
+    uVar11 = uVar16 & 0xffffffff;
+    lVar15 = *(long *)(*(long *)puVar4 + 8) + lVar17 + 0x1630;
+    __android_log_print(4,"QCameraDriver","Camera %d: %s, session id is: %d");
+    uVar16 = uVar16 + 1;
+    *(uint *)((long)puVar1 + 0x34) = local_170[0];
     *(undefined4 *)(puVar1 + 7) = 0;
-    lVar15 = lVar15 + 0x1650;
+    lVar17 = lVar17 + 0x1650;
     *puVar1 = &DAT_001102b8;
-    *(undefined4 *)(puVar1 + 6) = local_170[0];
-  } while (uVar16 != uVar14);
-  lVar15 = 0;
-  uVar14 = 0;
+    *(uint *)(puVar1 + 6) = local_170[0];
+  } while (uVar19 != uVar16);
+  lVar17 = 0;
+  uVar16 = 0;
   do {
-    lVar13 = *(long *)(*(long *)puVar5 + 8);
-    uVar7 = get_sensor_csi_sd_idx(uVar14 & 0xffffffff,0);
-    uVar8 = get_sensor_csi_sd_idx(uVar14 & 0xffffffff,1);
-    if ((int)(uVar8 | uVar7) < 0) {
+    lVar18 = *(long *)(*(long *)puVar4 + 8);
+    uVar6 = get_sensor_csi_sd_idx((uint)uVar16,0);
+    uVar7 = get_sensor_csi_sd_idx((uint)uVar16,1);
+    if ((int)(uVar7 | uVar6) < 0) {
 LAB_00108c58:
       __android_log_print(6,"QCameraDriver","Failed to get sensor sub-devices");
       uVar9 = 0xffffffff;
       goto LAB_00108c98;
     }
-    iVar6 = get_csi_subdev_name(0,uVar7,local_170);
-    if (iVar6 == 0) {
-      iVar6 = get_csi_subdev_name(1,uVar8,auStack_270);
-      if (iVar6 != 0) {
+    uVar8 = get_csi_subdev_name(0,uVar6,(long)local_170,uVar11,lVar15,pcVar12,in_x6,in_x7);
+    if (uVar8 == 0) {
+      uVar8 = get_csi_subdev_name(1,uVar7,(long)auStack_270,uVar11,lVar15,pcVar12,in_x6,in_x7);
+      if (uVar8 != 0) {
         pcVar10 = "Failed to get CSID device name, ret: %d";
         goto LAB_00108bcc;
       }
-      lVar13 = lVar13 + lVar15;
-      __strlcpy_chk(lVar13 + 0x8b4,local_170,0x20,0xff);
-      *(uint *)(lVar13 + 0x1390) = uVar7;
-      *(uint *)(lVar13 + 0x54) = uVar7;
-      __strlcpy_chk(lVar13 + 0x1370,local_170,0x20,0x20);
-      __strlcpy_chk(lVar13 + 0x6b6,auStack_270,0x20,0xff);
-      *(uint *)(lVar13 + 0x12e0) = uVar8;
-      __strlcpy_chk(lVar13 + 0x12c0,auStack_270,0x20,0x20);
+      lVar18 = lVar18 + lVar17;
+      __strlcpy_chk(lVar18 + 0x8b4,local_170,0x20,0xff);
+      *(uint *)(lVar18 + 0x1390) = uVar6;
+      *(uint *)(lVar18 + 0x54) = uVar6;
+      __strlcpy_chk(lVar18 + 0x1370,local_170,0x20,0x20);
+      __strlcpy_chk(lVar18 + 0x6b6,auStack_270,0x20,0xff);
+      uVar11 = 0x20;
+      *(uint *)(lVar18 + 0x12e0) = uVar7;
+      __strlcpy_chk(lVar18 + 0x12c0,auStack_270,0x20);
     }
     else {
       pcVar10 = "Failed to get CSIPHY device name, ret: %d";
 LAB_00108bcc:
-      __android_log_print(6,"QCameraDriver",pcVar10,iVar6);
-      if (iVar6 < 0) goto LAB_00108c58;
+      uVar11 = (ulong)uVar8;
+      __android_log_print(6,"QCameraDriver",pcVar10);
+      if ((int)uVar8 < 0) goto LAB_00108c58;
     }
-    uVar14 = uVar14 + 1;
-    lVar15 = lVar15 + 0x1650;
-  } while (uVar16 != uVar14);
+    uVar16 = uVar16 + 1;
+    lVar17 = lVar17 + 0x1650;
+  } while (uVar19 != uVar16);
   uVar9 = 0;
 LAB_00108c98:
-  if (*(long *)(lVar4 + 0x28) != local_70) {
+  if (*(long *)(lVar3 + 0x28) != local_70) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail(uVar9);
   }
@@ -1802,7 +1818,6 @@ LAB_00108c98:
 
 
 // ==== 00108d0c  configure_sensor_lib_ptr  size=116
-
 
 void configure_sensor_lib_ptr(long param_1,int param_2)
 
@@ -1837,11 +1852,9 @@ void configure_sensor_lib_ptr(long param_1,int param_2)
 
 // ==== 00108d80  parse_thermal_sysfs  size=704
 
-
 void parse_thermal_sysfs(char *param_1,char *param_2)
 
 {
-  char *__s1;
   long lVar1;
   int iVar2;
   long lVar3;
@@ -1851,7 +1864,13 @@ void parse_thermal_sysfs(char *param_1,char *param_2)
   FILE *__stream;
   char *pcVar5;
   size_t sVar6;
+  char *in_x5;
+  char *__s1;
+  undefined8 in_x6;
+  undefined8 in_x7;
   undefined4 uVar7;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
   undefined1 uStack_371;
   long local_370;
   short local_368;
@@ -1877,7 +1896,8 @@ void parse_thermal_sysfs(char *param_1,char *param_2)
         iVar2 = strcmp(__s1,".");
         if (((iVar2 != 0) && (iVar2 = strcmp(__s1,".."), iVar2 != 0)) &&
            (__dirp_00 = opendir(__s1), __dirp_00 != (DIR *)0x0)) {
-          snprintf(acStack_170,0x100,(char *)0x100,"/sys/devices/virtual/thermal/%s/type",__s1);
+          snprintf(extraout_d0,acStack_170,0x100,0x100,"/sys/devices/virtual/thermal/%s/type",__s1,
+                   in_x5,in_x6,in_x7);
           __stream = fopen(acStack_170,"r");
           if (__stream == (FILE *)0x0) {
             closedir(__dirp_00);
@@ -1898,8 +1918,9 @@ void parse_thermal_sysfs(char *param_1,char *param_2)
               pcVar5 = param_1;
               if ((local_370 == 0x6d726568745f6170 && local_368 == 0x30) ||
                  (pcVar5 = param_2, local_370 == 0x6d726568745f6170 && local_368 == 0x31)) {
-                snprintf(pcVar5,0xffffffffffffffff,(char *)0x100,"%s%s/temp",
-                         "/sys/devices/virtual/thermal/",__s1);
+                snprintf(extraout_d0_00,pcVar5,0xffffffffffffffff,0x100,"%s%s/temp",
+                         "/sys/devices/virtual/thermal/",__s1,in_x6,in_x7);
+                in_x5 = __s1;
               }
             }
           }
@@ -1937,7 +1958,6 @@ LAB_0010900c:
 
 
 // ==== 00109040  get_camera_temperature  size=328
-
 
 undefined8 get_camera_temperature(float *param_1,undefined8 param_2,undefined8 param_3)
 
@@ -1990,8 +2010,7 @@ undefined8 get_camera_temperature(float *param_1,undefined8 param_2,undefined8 p
 
 // ==== 00109188  control_init  size=2308
 
-
-void control_init(undefined4 param_1)
+void control_init(int param_1)
 
 {
   long lVar1;
@@ -2006,9 +2025,24 @@ void control_init(undefined4 param_1)
   ulong uVar10;
   int *piVar11;
   char *pcVar12;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
   uint uVar13;
   char cVar14;
-  char acStack_2e0 [32];
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 extraout_d0_01;
+  undefined8 extraout_d0_02;
+  undefined8 uVar15;
+  undefined8 extraout_d0_03;
+  undefined8 extraout_d0_04;
+  undefined8 extraout_d0_05;
+  undefined8 extraout_d0_06;
+  undefined8 extraout_d0_07;
+  undefined8 extraout_d0_08;
+  undefined8 extraout_d0_09;
+  undefined1 auStack_2e0 [32];
   int local_2c0 [9];
   int local_29c;
   int local_290;
@@ -2016,7 +2050,7 @@ void control_init(undefined4 param_1)
   undefined3 local_1b0;
   undefined5 uStack_1ad;
   undefined3 uStack_1a8;
-  char acStack_c0 [80];
+  undefined1 auStack_c0 [80];
   long local_70;
   
   puVar3 = PTR_camera_context_0010eed0;
@@ -2035,12 +2069,14 @@ void control_init(undefined4 param_1)
   uVar8 = (uint)uVar10 & 0xff;
   __android_log_print(4,"QCameraDriver","%d cameras reported by driver");
   pvVar9 = calloc(uVar10 & 0xff,0x1650);
+  uVar15 = extraout_d0;
   if (pvVar9 == (void *)0x0) {
-    __android_log_assert("!sensor_contexts","QCameraDriver","failed to allocate sensor_contexts");
+    uVar15 = __android_log_assert
+                       ("!sensor_contexts","QCameraDriver","failed to allocate sensor_contexts");
   }
   *(void **)(*(long *)puVar3 + 8) = pvVar9;
-  snprintf(acStack_2e0,0x20,(char *)0x20,"/dev/media%d",0);
-  iVar4 = __open_2(acStack_2e0,0x802);
+  snprintf(uVar15,auStack_2e0,0x20,0x20,"/dev/media%d",0,in_x5,in_x6,in_x7);
+  iVar4 = __open_2(auStack_2e0,0x802);
   if (-1 < iVar4) {
     uVar13 = 0;
     pvVar9 = (void *)((ulong)local_2c0 | 4);
@@ -2051,6 +2087,7 @@ void control_init(undefined4 param_1)
         pcVar12 = strerror(*piVar11);
         __android_log_print(6,"QCameraDriver","Error: ioctl media_dev failed: %s\n",pcVar12);
         close(iVar4);
+        uVar15 = extraout_d0_03;
         goto LAB_00109404;
       }
       uVar13 = uVar13 + 1;
@@ -2060,15 +2097,17 @@ void control_init(undefined4 param_1)
         local_2c0[0] = 1;
         iVar5 = ioctl(iVar4,0xc1007c01,local_2c0);
         if (-1 < iVar5) {
+          uVar15 = extraout_d0_00;
           iVar5 = 2;
           do {
             if ((local_29c == 0x20000) && (local_290 == 0xe)) {
-              snprintf(acStack_c0,0x20,(char *)0x20,"/dev/%s",pvVar9);
+              snprintf(uVar15,auStack_c0,0x20,0x20,"/dev/%s",pvVar9,in_x5,in_x6,in_x7);
               goto LAB_00109384;
             }
             memset(pvVar9,0,0xfc);
             local_2c0[0] = iVar5;
             iVar6 = ioctl(iVar4,0xc1007c01,local_2c0);
+            uVar15 = extraout_d0_01;
             iVar5 = iVar5 + 1;
           } while (-1 < iVar6);
         }
@@ -2076,14 +2115,14 @@ void control_init(undefined4 param_1)
       }
 LAB_00109384:
       close(iVar4);
-      snprintf(acStack_2e0,0x20,(char *)0x20,"/dev/media%d",(ulong)uVar13);
-      iVar4 = __open_2(acStack_2e0,0x802);
+      snprintf(extraout_d0_02,auStack_2e0,0x20,0x20,"/dev/media%d",(ulong)uVar13,in_x5,in_x6,in_x7);
+      iVar4 = __open_2(auStack_2e0,0x802);
     } while (-1 < iVar4);
   }
-  __android_log_print(3,"QCameraDriver","Done discovering media devices\n");
+  uVar15 = __android_log_print(3,"QCameraDriver","Done discovering media devices\n");
 LAB_00109404:
-  snprintf(acStack_2e0,0x20,(char *)0x20,"/dev/media%d",0);
-  iVar4 = __open_2(acStack_2e0,0x802);
+  snprintf(uVar15,auStack_2e0,0x20,0x20,"/dev/media%d",0,in_x5,in_x6,in_x7);
+  iVar4 = __open_2(auStack_2e0,0x802);
   if (iVar4 < 0) {
     cVar14 = '\0';
   }
@@ -2128,6 +2167,7 @@ LAB_00109404:
         __android_log_print(3,"QCameraDriver","Done enumerating media entities\n");
 LAB_001095d8:
         close(iVar4);
+        uVar15 = extraout_d0_05;
         if ((int)uVar8 <= (int)cVar14) {
           __android_log_print(5,"QCameraDriver","Maximum number of camera reached %d");
           goto LAB_001096a0;
@@ -2135,10 +2175,11 @@ LAB_001095d8:
       }
       else {
         close(iVar4);
+        uVar15 = extraout_d0_04;
       }
       uVar13 = uVar13 + 1;
-      snprintf(acStack_2e0,0x20,(char *)0x20,"/dev/media%d",(ulong)uVar13);
-      iVar4 = __open_2(acStack_2e0,0x802);
+      snprintf(uVar15,auStack_2e0,0x20,0x20,"/dev/media%d",(ulong)uVar13,in_x5,in_x6,in_x7);
+      iVar4 = __open_2(auStack_2e0,0x802);
     } while (-1 < iVar4);
   }
   piVar11 = (int *)__errno();
@@ -2152,8 +2193,8 @@ LAB_001096a0:
   }
   __android_log_print(4,"QCameraDriver","num_cameras=%d\n",uVar13);
   iVar4 = initialize_sensors(param_1);
-  snprintf(acStack_c0,0x50,(char *)0x50,"/dev/media%d",0);
-  iVar5 = __open_2(acStack_c0,0x802);
+  snprintf(extraout_d0_06,auStack_c0,0x50,0x50,"/dev/media%d",0,in_x5,in_x6,in_x7);
+  iVar5 = __open_2(auStack_c0,0x802);
   if (-1 < iVar5) {
     uVar8 = 0;
     pvVar9 = (void *)((ulong)local_2c0 | 4);
@@ -2172,14 +2213,15 @@ LAB_001096a0:
         iVar6 = ioctl(iVar5,0xc1007c01,local_2c0);
         if (-1 < iVar6) {
           iVar6 = 2;
+          uVar15 = extraout_d0_08;
           do {
             if ((local_29c == 0x10001) && (local_290 == 2)) {
-              snprintf(acStack_c0,0x50,(char *)0x50,"/dev/%.*s",0x20,pvVar9);
+              snprintf(uVar15,auStack_c0,0x50,0x50,"/dev/%.*s",0x20,pvVar9,in_x6,in_x7);
               close(iVar5);
-              iVar5 = __open_2(acStack_c0,0x802);
+              iVar5 = __open_2(auStack_c0,0x802);
               plVar2 = (long *)PTR_camera_context_0010eed0;
               if (iVar5 < 0) {
-                uVar10 = __android_log_print(6,"QCameraDriver","open(%s) failed",acStack_c0);
+                uVar10 = __android_log_print(6,"QCameraDriver","open(%s) failed",auStack_c0);
                 goto LAB_001098f4;
               }
               *(int *)(*(long *)PTR_camera_context_0010eed0 + 0x2c) = iVar5;
@@ -2189,16 +2231,17 @@ LAB_001096a0:
             local_2c0[0] = iVar6;
             iVar7 = ioctl(iVar5,0xc1007c01,local_2c0);
             iVar6 = iVar6 + 1;
+            uVar15 = extraout_d0_09;
           } while (-1 < iVar7);
         }
       }
       close(iVar5);
       uVar8 = uVar8 + 1;
-      snprintf(acStack_c0,0x50,(char *)0x50,"/dev/media%d",(ulong)uVar8);
-      iVar5 = __open_2(acStack_c0,0x802);
+      snprintf(extraout_d0_07,auStack_c0,0x50,0x50,"/dev/media%d",(ulong)uVar8,in_x5,in_x6,in_x7);
+      iVar5 = __open_2(auStack_c0,0x802);
     } while (-1 < iVar5);
   }
-  uVar10 = __android_log_print(6,"QCameraDriver","open(%s) failed",acStack_c0);
+  uVar10 = __android_log_print(6,"QCameraDriver","open(%s) failed",auStack_c0);
 LAB_00109878:
   iVar5 = -1;
 LAB_001098f4:
@@ -2233,7 +2276,6 @@ joined_r0x001098d0:
 
 // ==== 00109a8c  read_num_cams  size=188
 
-
 void read_num_cams(void)
 
 {
@@ -2264,7 +2306,6 @@ void read_num_cams(void)
 
 
 // ==== 00109b48  control_camera_open  size=436
-
 
 int control_camera_open(byte param_1)
 
@@ -2315,14 +2356,13 @@ int control_camera_open(byte param_1)
 
 // ==== 00109cfc  control_camera_close  size=224
 
-
-undefined4 control_camera_close(ulong param_1)
+ulong control_camera_close(ulong param_1)
 
 {
   uint uVar1;
   undefined *puVar2;
-  undefined4 uVar3;
   void *__ptr;
+  ulong uVar3;
   
   puVar2 = PTR_camera_context_0010eed0;
   if (*(long *)PTR_camera_context_0010eed0 == 0) {
@@ -2336,7 +2376,8 @@ undefined4 control_camera_close(ulong param_1)
   else {
     __android_log_print(4,"QCameraDriver","Camera %d: mini-driver closing camera",uVar1);
     *(undefined8 *)(*(long *)(*(long *)puVar2 + 8) + (param_1 & 0xff) * 0x1650 + 0x1628) = 0;
-    uVar3 = mm_camera_close(__ptr);
+    uVar3 = mm_camera_close((long)__ptr);
+    uVar3 = uVar3 & 0xffffffff;
     free(__ptr);
   }
   __android_log_print(4,"QCameraDriver","Camera %d: mini-driver closed rc = %d",uVar1,uVar3);
@@ -2345,7 +2386,6 @@ undefined4 control_camera_close(ulong param_1)
 
 
 // ==== 00109ddc  control_deinit  size=120
-
 
 undefined8 control_deinit(void)
 
@@ -2371,100 +2411,103 @@ undefined8 control_deinit(void)
 
 // ==== 00109e54  control_map_buf  size=112
 
-
-int control_map_buf(undefined8 param_1,uint param_2,uint param_3,uint param_4,undefined8 param_5)
+int control_map_buf(ulong param_1,uint param_2,uint param_3,uint param_4,undefined8 param_5,
+                   undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   int iVar1;
   long lVar2;
-  undefined8 uVar3;
+  int *piVar3;
+  undefined8 uVar4;
   ulong local_60 [3];
   ulong uStack_48;
   undefined8 local_40;
   
-  lVar2 = mm_camera_util_get_camera_by_index();
-  uVar3 = get_session(*(undefined4 *)(lVar2 + 0x300));
+  uVar4 = param_5;
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  piVar3 = get_session(*(int *)(lVar2 + 0x300));
   local_60[1] = 0;
   local_60[0] = (ulong)param_2 & 0xffffffff000000ff;
   local_60[2] = (ulong)param_3 << 0x20;
   uStack_48 = (ulong)param_4;
   local_40 = param_5;
-  iVar1 = map_buffer(uVar3,local_60,0,1);
+  iVar1 = map_buffer(piVar3,(undefined4 *)local_60,(uint *)0x0,1,uVar4,param_6,param_7,param_8);
   return iVar1 >> 0x1f;
 }
 
 
 // ==== 00109ec4  control_unmap_buf  size=88
 
-
-int control_unmap_buf(undefined8 param_1,uint param_2)
+int control_unmap_buf(ulong param_1,uint param_2,undefined8 param_3,undefined8 param_4,
+                     undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   int iVar1;
   long lVar2;
-  undefined8 uVar3;
+  int *piVar3;
   ulong local_50 [6];
   
-  lVar2 = mm_camera_util_get_camera_by_index();
-  uVar3 = get_session(*(undefined4 *)(lVar2 + 0x300));
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  piVar3 = get_session(*(int *)(lVar2 + 0x300));
   local_50[4] = 0;
   local_50[1] = 0;
   local_50[3] = 0;
   local_50[2] = 0;
   local_50[0] = (ulong)param_2 & 0xffffffff000000ff;
-  iVar1 = map_buffer(uVar3,local_50,0,1);
+  iVar1 = map_buffer(piVar3,(undefined4 *)local_50,(uint *)0x0,1,param_5,param_6,param_7,param_8);
   return iVar1 >> 0x1f;
 }
 
 
 // ==== 00109f1c  control_map_stream_buf  size=96
 
-
-void control_map_stream_buf
-               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined8 param_6,undefined8 param_7)
+int control_map_stream_buf
+              (ulong param_1,uint param_2,uint param_3,undefined4 param_4,uint param_5,ulong param_6
+              ,undefined8 param_7,undefined8 param_8)
 
 {
-  long lVar1;
+  int iVar1;
+  long lVar2;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
-  mm_stream_map_buf(lVar1 + 0x10,param_2,param_3,param_4,param_5,param_6,param_7);
-  return;
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  iVar1 = mm_stream_map_buf((long *)(lVar2 + 0x10),param_2,param_3,param_4,(ulong)param_5,param_6,
+                            param_7,param_8);
+  return iVar1;
 }
 
 
 // ==== 00109f7c  control_unmap_stream_buf  size=64
 
-
 void control_unmap_stream_buf
-               (undefined8 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+               (ulong param_1,uint param_2,uint param_3,undefined4 param_4,undefined8 param_5,
+               undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
-  mm_stream_unmap_buf(lVar1 + 0x10,param_2,param_3,param_4);
+  lVar1 = mm_camera_util_get_camera_by_index(param_1);
+  mm_stream_unmap_buf((long *)(lVar1 + 0x10),param_2,param_3,param_4,param_5,param_6,param_7,param_8
+                     );
   return;
 }
 
 
 // ==== 00109fbc  control_start_streaming  size=64
 
-
-undefined8 control_start_streaming(void)
+ulong control_start_streaming(ulong param_1)
 
 {
-  long lVar1;
-  undefined8 uVar2;
+  long *plVar1;
+  ulong uVar2;
   
-  lVar1 = control_prepare_start_streaming();
-  if (lVar1 != 0) {
-    uVar2 = mm_stream_streamon();
+  plVar1 = control_prepare_start_streaming(param_1);
+  if (plVar1 != (long *)0x0) {
+    uVar2 = mm_stream_streamon(plVar1);
     if ((int)uVar2 == 0) {
       return uVar2;
     }
-    mm_stream_unreg_buf(lVar1);
-    mm_stream_deinit_bufs(lVar1);
+    mm_stream_unreg_buf((long)plVar1);
+    mm_stream_deinit_bufs(plVar1);
   }
   return 0xffffffff;
 }
@@ -2472,49 +2515,48 @@ undefined8 control_start_streaming(void)
 
 // ==== 00109ffc  control_prepare_start_streaming  size=148
 
-
-long control_prepare_start_streaming(void)
+long * control_prepare_start_streaming(ulong param_1)
 
 {
-  int iVar1;
-  long lVar2;
+  long *plVar1;
+  int iVar2;
+  long lVar3;
   
-  lVar2 = mm_camera_util_get_camera_by_index();
-  lVar2 = lVar2 + 0x10;
-  iVar1 = mm_stream_init_bufs(lVar2);
-  if (iVar1 == 0) {
-    iVar1 = mm_stream_reg_buf(lVar2);
-    if (iVar1 == 0) {
-      return lVar2;
+  lVar3 = mm_camera_util_get_camera_by_index(param_1);
+  plVar1 = (long *)(lVar3 + 0x10);
+  iVar2 = mm_stream_init_bufs(plVar1);
+  if (iVar2 == 0) {
+    iVar2 = mm_stream_reg_buf(plVar1);
+    if (iVar2 == 0) {
+      return plVar1;
     }
     __android_log_print(6,"QCameraDriver","%s reg buf failed","control_prepare_start_streaming");
-    mm_stream_unreg_buf(lVar2);
+    mm_stream_unreg_buf((long)plVar1);
   }
   else {
     __android_log_print(6,"QCameraDriver","%s get buf failed","control_prepare_start_streaming");
   }
-  mm_stream_deinit_bufs(lVar2);
-  return 0;
+  mm_stream_deinit_bufs(plVar1);
+  return (long *)0x0;
 }
 
 
 // ==== 0010a090  control_start_streaming_all_sensors  size=216
 
-
-int control_start_streaming_all_sensors(void)
+ulong control_start_streaming_all_sensors(void)
 
 {
   undefined *puVar1;
-  int iVar2;
-  long lVar3;
+  long *plVar2;
+  ulong uVar3;
   uint uVar4;
   
   puVar1 = PTR_camera_context_0010eed0;
   if (**(char **)PTR_camera_context_0010eed0 != '\0') {
     uVar4 = 0;
     do {
-      lVar3 = control_prepare_start_streaming(uVar4);
-      if (lVar3 == 0) {
+      plVar2 = control_prepare_start_streaming((ulong)uVar4);
+      if (plVar2 == (long *)0x0) {
         __android_log_assert
                   ("!s_obj","QCameraDriver",
                    "%s: Preparation for start streaming failed for sensor %d",
@@ -2523,75 +2565,75 @@ int control_start_streaming_all_sensors(void)
       uVar4 = uVar4 + 1;
     } while (uVar4 < **(byte **)puVar1);
   }
-  iVar2 = mm_stream_streamon_all_sensors();
-  if (iVar2 != 0) {
+  uVar3 = mm_stream_streamon_all_sensors();
+  if ((int)uVar3 != 0) {
     __android_log_assert
               ("rc != 0","QCameraDriver","%s: Failed starting all streams",
                "control_start_streaming_all_sensors");
   }
-  return iVar2;
+  return uVar3 & 0xffffffff;
 }
 
 
 // ==== 0010a168  control_stop_streaming  size=24
 
-
-void control_stop_streaming(void)
+int control_stop_streaming(ulong param_1)
 
 {
-  long lVar1;
+  int iVar1;
+  long lVar2;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
-  mm_stream_streamoff(lVar1 + 0x10);
-  return;
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  iVar1 = mm_stream_streamoff((long *)(lVar2 + 0x10));
+  return iVar1;
 }
 
 
 // ==== 0010a184  control_free_bufs  size=252
 
-
-undefined8 control_free_bufs(undefined1 param_1)
+undefined8 control_free_bufs(ulong param_1)
 
 {
   pthread_mutex_t *__mutex;
-  char cVar1;
-  long lVar2;
-  uint uVar3;
+  uint uVar1;
+  char cVar2;
+  long lVar3;
+  uint uVar4;
   
-  lVar2 = mm_camera_util_get_camera_by_index();
-  __mutex = (pthread_mutex_t *)(lVar2 + 0x298);
+  lVar3 = mm_camera_util_get_camera_by_index(param_1);
+  __mutex = (pthread_mutex_t *)(lVar3 + 0x298);
   pthread_mutex_lock(__mutex);
-  cVar1 = *(char *)(lVar2 + 0x2f8);
-  uVar3 = (uint)*(byte *)(lVar2 + 0x1bc);
-  if ((int)cVar1 < (int)(uint)*(byte *)(lVar2 + 0x1bc)) {
+  cVar2 = *(char *)(lVar3 + 0x2f8);
+  uVar4 = (uint)*(byte *)(lVar3 + 0x1bc);
+  uVar1 = (uint)param_1 & 0xff;
+  if ((int)cVar2 < (int)(uint)*(byte *)(lVar3 + 0x1bc)) {
     do {
       __android_log_print(4,"QCameraDriver","Camera %d: Waiting for %d buffers to be enqueued...",
-                          param_1,uVar3 - (int)cVar1);
-      pthread_cond_wait((pthread_cond_t *)(lVar2 + 0x2c0),__mutex);
-      cVar1 = *(char *)(lVar2 + 0x2f8);
-      uVar3 = (uint)*(byte *)(lVar2 + 0x1bc);
-    } while ((int)cVar1 < (int)uVar3);
+                          uVar1,uVar4 - (int)cVar2);
+      pthread_cond_wait((pthread_cond_t *)(lVar3 + 0x2c0),__mutex);
+      cVar2 = *(char *)(lVar3 + 0x2f8);
+      uVar4 = (uint)*(byte *)(lVar3 + 0x1bc);
+    } while ((int)cVar2 < (int)uVar4);
   }
   __android_log_print(4,"QCameraDriver","Camera %d: Buffers are enqueued, ready to free buffers.",
-                      param_1);
+                      uVar1);
   pthread_mutex_unlock(__mutex);
-  mm_stream_unreg_buf(lVar2 + 0x10);
-  mm_stream_deinit_bufs(lVar2 + 0x10);
-  __android_log_print(4,"QCameraDriver","Camera %d: mini-driver stopped streaming",param_1);
+  mm_stream_unreg_buf(lVar3 + 0x10);
+  mm_stream_deinit_bufs((undefined8 *)(lVar3 + 0x10));
+  __android_log_print(4,"QCameraDriver","Camera %d: mini-driver stopped streaming",uVar1);
   return 0;
 }
 
 
 // ==== 0010a280  control_get_fd  size=36
 
-
-undefined4 control_get_fd(void)
+undefined4 control_get_fd(ulong param_1)
 
 {
   undefined4 uVar1;
   long lVar2;
   
-  lVar2 = mm_camera_util_get_camera_by_index();
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
   if (lVar2 == 0) {
     uVar1 = 0xffffffff;
   }
@@ -2604,25 +2646,25 @@ undefined4 control_get_fd(void)
 
 // ==== 0010a2a4  control_dqbuf_nonblocking  size=152
 
-
-void control_dqbuf_nonblocking(void)
+void control_dqbuf_nonblocking(ulong param_1)
 
 {
   long lVar1;
   int iVar2;
   long lVar3;
-  undefined8 local_40;
-  undefined8 local_38;
+  uint local_40 [4];
   long local_30;
   long local_28;
   
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
-  lVar3 = mm_camera_util_get_camera_by_index();
-  local_38 = 0;
+  lVar3 = mm_camera_util_get_camera_by_index(param_1);
+  local_40[2] = 0;
+  local_40[3] = 0;
   local_30 = 0;
-  local_40 = 0;
-  iVar2 = mm_stream_read_msm_frame(lVar3 + 0x10,&local_40,*(undefined4 *)(lVar3 + 0x34));
+  local_40[0] = 0;
+  local_40[1] = 0;
+  iVar2 = mm_stream_read_msm_frame((long *)(lVar3 + 0x10),local_40,*(uint *)(lVar3 + 0x34));
   if (iVar2 == 0) {
     *(undefined1 *)(lVar3 + (ulong)*(uint *)(local_30 + 4) * 2 + 0x1c8) = 0;
     lVar3 = local_30;
@@ -2641,8 +2683,7 @@ void control_dqbuf_nonblocking(void)
 
 // ==== 0010a33c  control_dqbuf  size=140
 
-
-undefined8 control_dqbuf(undefined4 param_1,int param_2)
+undefined8 control_dqbuf(ulong param_1,int param_2)
 
 {
   int __errnum;
@@ -2650,14 +2691,14 @@ undefined8 control_dqbuf(undefined4 param_1,int param_2)
   undefined8 uVar2;
   char *pcVar3;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
+  lVar1 = mm_camera_util_get_camera_by_index(param_1);
   __errnum = poll((pollfd *)(lVar1 + 0x2f0),1,param_2);
   if (__errnum == 0) {
     __android_log_print(5,"QCameraDriver","control_dqbuf timed out while polling.");
   }
   else {
     if (-1 < __errnum) {
-      uVar2 = control_dqbuf_nonblocking(param_1);
+      uVar2 = control_dqbuf_nonblocking(param_1 & 0xffffffff);
       return uVar2;
     }
     pcVar3 = strerror(__errnum);
@@ -2669,28 +2710,26 @@ undefined8 control_dqbuf(undefined4 param_1,int param_2)
 
 // ==== 0010a3c8  control_qbuf  size=144
 
-
-undefined4 control_qbuf(byte param_1,uint *param_2)
+int control_qbuf(ulong param_1,uint *param_2)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   long lVar2;
   
-  lVar2 = mm_camera_util_get_camera_by_index();
-  if (*param_2 != (uint)param_1) {
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  if (*param_2 != (uint)(byte)param_1) {
     __android_log_assert
               ("camera_index != buf->stream_id","QCameraDriver","stream and buffer don\'t match");
   }
   pthread_mutex_lock((pthread_mutex_t *)(lVar2 + 0x298));
-  uVar1 = mm_stream_qbuf(lVar2 + 0x10,param_2);
+  iVar1 = mm_stream_qbuf((long *)(lVar2 + 0x10),(long)param_2);
   pthread_cond_signal((pthread_cond_t *)(lVar2 + 0x2c0));
   pthread_mutex_unlock((pthread_mutex_t *)(lVar2 + 0x298));
-  return uVar1;
+  return iVar1;
 }
 
 
 // ==== 0010a458  control_init_capability  size=1120
-
 
 void control_init_capability(void *param_1,ushort *param_2)
 
@@ -2885,27 +2924,29 @@ LAB_0010a894:
 
 // ==== 0010a8b8  control_query_capability  size=180
 
-
 undefined8 control_query_capability(ulong param_1)
 
 {
   undefined *puVar1;
-  long lVar2;
+  ushort *puVar2;
+  long lVar3;
+  ulong uVar4;
   
   puVar1 = PTR_camera_context_0010eed0;
-  lVar2 = *(long *)PTR_camera_context_0010eed0;
-  if (lVar2 == 0) {
+  lVar3 = *(long *)PTR_camera_context_0010eed0;
+  if (lVar3 == 0) {
     __android_log_assert("!camera_context","QCameraDriver","control.c is not initialized.");
-    lVar2 = *(long *)puVar1;
-    if (lVar2 == 0) {
+    lVar3 = *(long *)puVar1;
+    if (lVar3 == 0) {
       return 0xffffffff;
     }
   }
-  lVar2 = *(long *)(lVar2 + 8);
-  param_1 = param_1 & 0xff;
-  if (*(long *)(lVar2 + param_1 * 0x1650) != 0) {
-    if (0x4b7 < *(ulong *)(lVar2 + param_1 * 0x1650 + 0x1600)) {
-      control_init_capability(*(undefined8 *)(lVar2 + param_1 * 0x1650 + 0x15f8));
+  lVar3 = *(long *)(lVar3 + 8);
+  uVar4 = param_1 & 0xff;
+  puVar2 = *(ushort **)(lVar3 + uVar4 * 0x1650);
+  if (puVar2 != (ushort *)0x0) {
+    if (0x4b7 < *(ulong *)(lVar3 + uVar4 * 0x1650 + 0x1600)) {
+      control_init_capability(*(void **)(lVar3 + uVar4 * 0x1650 + 0x15f8),puVar2);
       return 0;
     }
     __android_log_print(6,"QCameraDriver",
@@ -2917,44 +2958,48 @@ undefined8 control_query_capability(ulong param_1)
 
 // ==== 0010a96c  control_add_stream  size=336
 
-
-uint control_add_stream(uint param_1)
+uint control_add_stream(ulong param_1)
 
 {
-  void *__s;
+  long *__s;
   long lVar1;
   int iVar2;
   long lVar3;
   long lVar4;
-  char acStack_58 [32];
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  uint uVar5;
+  undefined8 extraout_d0;
+  undefined1 auStack_58 [32];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  lVar3 = mm_camera_util_get_camera_by_index();
-  __s = (void *)(lVar3 + 0x10);
+  lVar3 = mm_camera_util_get_camera_by_index(param_1);
+  __s = (long *)(lVar3 + 0x10);
   memset(__s,0,0x2f0);
   *(undefined4 *)(lVar3 + 0x1c) = 0xffffffff;
   *(long *)(lVar3 + 0x10) = lVar3;
-  mm_stream_init(__s);
-  lVar4 = mm_camera_util_get_dev_name(param_1);
+  mm_stream_init((long)__s);
+  lVar4 = mm_camera_util_get_dev_name((byte)param_1);
   if (lVar4 == 0) {
     __android_log_print(6,"QCameraDriver","NULL device name\n");
   }
   else {
-    snprintf(acStack_58,0x20,(char *)0x20,"/dev/%s",lVar4);
-    iVar2 = __open_2(acStack_58,0x802);
+    snprintf(extraout_d0,auStack_58,0x20,0x20,"/dev/%s",lVar4,in_x5,in_x6,in_x7);
+    iVar2 = __open_2(auStack_58,0x802);
     *(int *)(lVar3 + 0x1c) = iVar2;
     if (-1 < iVar2) {
       iVar2 = mm_stream_set_ext_mode(__s);
       if (iVar2 == 0) {
         *(int *)(lVar3 + 0x2f0) = *(int *)(lVar3 + 0x1c);
-        param_1 = param_1 & 0xff;
+        uVar5 = (uint)param_1 & 0xff;
         *(undefined2 *)(lVar3 + 0x2f4) = 0x43;
       }
       else {
         close(*(int *)(lVar3 + 0x1c));
-        param_1 = 0xffffffff;
+        uVar5 = 0xffffffff;
         *(undefined4 *)(lVar3 + 0x1c) = 0xffffffff;
         memset(__s,0,0x2f0);
       }
@@ -2963,10 +3008,10 @@ uint control_add_stream(uint param_1)
     __android_log_print(6,"QCameraDriver","open dev returned %d\n",iVar2);
   }
   memset(__s,0,0x2f0);
-  param_1 = 0xffffffff;
+  uVar5 = 0xffffffff;
 LAB_0010aa7c:
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return param_1;
+    return uVar5;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -2975,34 +3020,32 @@ LAB_0010aa7c:
 
 // ==== 0010aabc  control_del_stream  size=24
 
-
-void control_del_stream(void)
+void control_del_stream(ulong param_1)
 
 {
   long lVar1;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
-  mm_stream_release(lVar1 + 0x10);
+  lVar1 = mm_camera_util_get_camera_by_index(param_1);
+  mm_stream_release((long *)(lVar1 + 0x10));
   return;
 }
 
 
 // ==== 0010aad4  control_config_stream  size=40
 
-
-void control_config_stream(undefined8 param_1,undefined8 param_2)
+int control_config_stream(ulong param_1,long *param_2)
 
 {
-  long lVar1;
+  int iVar1;
+  long lVar2;
   
-  lVar1 = mm_camera_util_get_camera_by_index();
-  mm_stream_config(lVar1 + 0x10,param_2);
-  return;
+  lVar2 = mm_camera_util_get_camera_by_index(param_1);
+  iVar1 = mm_stream_config((long *)(lVar2 + 0x10),param_2);
+  return iVar1;
 }
 
 
 // ==== 0010aafc  control_get_num_of_cameras  size=28
-
 
 ulong control_get_num_of_cameras(void)
 
@@ -3019,24 +3062,26 @@ ulong control_get_num_of_cameras(void)
 
 // ==== 0010ab18  get_telemetry_stats  size=28
 
-
-void get_telemetry_stats(void)
+undefined1  [16] get_telemetry_stats(ulong param_1)
 
 {
-  mm_camera_util_get_camera_by_index();
-  mm_camera_get_telemetry_stats();
-  return;
+  long lVar1;
+  undefined1 auVar2 [16];
+  
+  lVar1 = mm_camera_util_get_camera_by_index(param_1);
+  auVar2 = mm_camera_get_telemetry_stats(lVar1);
+  auVar2._8_8_ = auVar2._8_8_ & 0xffffffff;
+  return auVar2;
 }
 
 
 // ==== 0010ab34  control_get_capability  size=228
 
-
-void control_get_capability(undefined8 param_1,int param_2)
+void control_get_capability(void *param_1,int param_2)
 
 {
   long lVar1;
-  undefined1 auStack_1368 [1248];
+  ushort auStack_1368 [624];
   undefined4 local_e88;
   undefined4 local_e80;
   undefined1 local_e6f;
@@ -3073,7 +3118,6 @@ void control_get_capability(undefined8 param_1,int param_2)
 
 
 // ==== 0010ac1c  stop_stream  size=248
-
 
 void stop_stream(long param_1)
 
@@ -3131,16 +3175,14 @@ void stop_stream(long param_1)
 
 // ==== 0010ad14  buffer_queue_unconfig  size=268
 
-
 void buffer_queue_unconfig(long param_1)
 
 {
   long lVar1;
   int iVar2;
-  undefined8 uVar3;
-  int *piVar4;
-  char *pcVar5;
-  undefined4 *puVar6;
+  int *piVar3;
+  char *pcVar4;
+  undefined4 *puVar5;
   undefined4 local_788;
   undefined4 local_784;
   undefined4 uStack_780;
@@ -3151,41 +3193,40 @@ void buffer_queue_unconfig(long param_1)
   local_38 = *(long *)(lVar1 + 0x28);
   memset(&local_788,0,0x74c);
   if (param_1 != 0) {
-    puVar6 = *(undefined4 **)(param_1 + 0x28);
-    if (puVar6 == (undefined4 *)0x0) {
+    puVar5 = *(undefined4 **)(param_1 + 0x28);
+    if (puVar5 == (undefined4 *)0x0) {
       __android_log_assert("!stream","QCameraDriver","unlink_stream_from_buf: non-existent stream");
     }
     local_788 = 1;
-    local_778 = *puVar6;
-    uStack_780 = puVar6[0xbf];
+    local_778 = *puVar5;
+    uStack_780 = puVar5[0xbf];
     local_784 = 7;
     iVar2 = ioctl(**(int **)(param_1 + 0x50),0xc74c56cd,&local_788);
     if (iVar2 < 0) {
-      piVar4 = (int *)__errno();
-      pcVar5 = strerror(*piVar4);
-      __android_log_print(6,"QCameraDriver","VIDIOC_MSM_ISP_UPDATE_STREAM, %s, ret:%d",pcVar5,iVar2)
+      piVar3 = (int *)__errno();
+      pcVar4 = strerror(*piVar3);
+      __android_log_print(6,"QCameraDriver","VIDIOC_MSM_ISP_UPDATE_STREAM, %s, ret:%d",pcVar4,iVar2)
       ;
     }
     else {
       iVar2 = deque_all_buffs(param_1);
       if (-1 < iVar2) {
-        uVar3 = release_buf(param_1);
+        iVar2 = release_buf(param_1);
         goto LAB_0010add8;
       }
     }
   }
-  uVar3 = 0xffffffff;
+  iVar2 = -1;
 LAB_0010add8:
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar3);
+  __stack_chk_fail(iVar2);
 }
 
 
 // ==== 0010ae20  subscribe_isp_events  size=248
-
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
@@ -3243,7 +3284,6 @@ LAB_0010aeec:
 
 // ==== 0010af18  isp_release_stream  size=252
 
-
 int isp_release_stream(long param_1)
 
 {
@@ -3285,7 +3325,6 @@ int isp_release_stream(long param_1)
 
 // ==== 0010b014  isp_smmu_detach  size=172
 
-
 int isp_smmu_detach(long param_1)
 
 {
@@ -3323,7 +3362,6 @@ int isp_smmu_detach(long param_1)
 
 // ==== 0010b0c0  deinit_isp  size=76
 
-
 ulong deinit_isp(ulong param_1)
 
 {
@@ -3345,7 +3383,6 @@ ulong deinit_isp(ulong param_1)
 
 
 // ==== 0010b10c  deinit_ispif  size=68
-
 
 ulong deinit_ispif(ulong param_1)
 
@@ -3371,7 +3408,6 @@ ulong deinit_ispif(ulong param_1)
 
 
 // ==== 0010b150  deque_all_buffs  size=352
-
 
 int deque_all_buffs(long param_1)
 
@@ -3451,7 +3487,6 @@ int deque_all_buffs(long param_1)
 
 // ==== 0010b2b0  release_buf  size=232
 
-
 int release_buf(long param_1)
 
 {
@@ -3499,7 +3534,6 @@ int release_buf(long param_1)
 
 // ==== 0010b398  get_sensor_csi_sd_idx  size=456
 
-
 uint get_sensor_csi_sd_idx(uint param_1,int param_2)
 
 {
@@ -3510,14 +3544,17 @@ uint get_sensor_csi_sd_idx(uint param_1,int param_2)
   long lVar5;
   int *piVar6;
   char *pcVar7;
+  undefined8 in_x6;
+  undefined8 in_x7;
   uint uVar8;
+  undefined8 extraout_d0;
   undefined8 local_1050;
-  char acStack_1048 [4096];
+  undefined1 auStack_1048 [4096];
   long local_48;
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  pvVar3 = memset(acStack_1048,0,0x1000);
+  pvVar3 = memset(auStack_1048,0,0x1000);
   local_1050 = 0;
   if (param_2 == 0) {
     pcVar7 = "qcom,csiphy-sd-index";
@@ -3529,10 +3566,10 @@ uint get_sensor_csi_sd_idx(uint param_1,int param_2)
     }
     pcVar7 = "qcom,csid-sd-index";
   }
-  snprintf(acStack_1048,0x1000,(char *)0x1000,
+  snprintf(extraout_d0,auStack_1048,0x1000,0x1000,
            "/sys/devices/soc/ca0c000.qcom,cci/ca0c000.qcom,cci:oculus,camera@%d/of_node/%s",
-           (ulong)param_1,pcVar7);
-  uVar4 = __open_2(acStack_1048,0x800);
+           (ulong)param_1,pcVar7,in_x6,in_x7);
+  uVar4 = __open_2(auStack_1048,0x800);
   if ((int)uVar4 < 0) {
     piVar6 = (int *)__errno();
     pvVar3 = (void *)__android_log_print(6,"QCameraDriver","Failed to open attribute, errno: %d",
@@ -3556,7 +3593,7 @@ uint get_sensor_csi_sd_idx(uint param_1,int param_2)
     else if ((param_2 != 1) || (3 < uVar8)) {
 LAB_0010b4fc:
       __android_log_print(6,"QCameraDriver","Camera: %d Invalid subdev id: %ul for subdev type: %d",
-                          param_1,uVar8,param_2);
+                          (ulong)param_1,uVar8,param_2);
       uVar8 = 0xffffffde;
     }
   }
@@ -3578,19 +3615,24 @@ LAB_0010b52c:
 
 // ==== 0010b560  get_csi_subdev_name  size=720
 
-
-void get_csi_subdev_name(int param_1,int param_2,long param_3)
+void get_csi_subdev_name(int param_1,int param_2,long param_3,undefined8 param_4,undefined8 param_5,
+                        char *param_6,char *param_7,undefined8 param_8)
 
 {
+  uint __errnum;
   long lVar1;
   int __fd;
   int iVar2;
   int iVar3;
   int iVar4;
   char *pcVar5;
-  int *piVar6;
-  undefined8 uVar7;
-  uint uVar8;
+  uint *puVar6;
+  int *piVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  char *__s;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
   int local_2c4;
   int local_2c0 [9];
   int local_29c;
@@ -3606,40 +3648,43 @@ void get_csi_subdev_name(int param_1,int param_2,long param_3)
   local_70 = *(long *)(lVar1 + 0x28);
   if (param_3 != 0) {
     if ((param_1 == 0) || (param_1 == 1)) {
-      uVar8 = 0;
+      uVar9 = 0;
+      __s = (char *)((ulong)local_2c0 | 4);
       do {
         memset(auStack_1c0,0,0x100);
-        snprintf(acStack_c0,0x50,(char *)0x50,"/dev/media%d",(ulong)uVar8);
+        snprintf(extraout_d0,acStack_c0,0x50,0x50,"/dev/media%d",(ulong)uVar9,param_6,param_7,
+                 param_8);
         __fd = __open_2(acStack_c0,0x802);
         if (-1 < __fd) {
           iVar2 = ioctl(__fd,0xc1007c00,auStack_1c0);
           if (iVar2 < 0) {
-            piVar6 = (int *)__errno();
-            iVar2 = *piVar6;
-            pcVar5 = strerror(iVar2);
+            piVar7 = (int *)__errno();
+            iVar2 = *piVar7;
+            param_6 = strerror(iVar2);
             __android_log_print(6,"QCameraDriver","%s MEDIA_IOC_DEVICE_INFO failed: %d (%s)",
-                                "get_csi_subdev_name",iVar2,pcVar5);
+                                "get_csi_subdev_name",iVar2);
           }
           else if (CONCAT53(uStack_1ad,local_1b0) == 0x666e6f635f6d736d &&
                    CONCAT35(uStack_1a8,uStack_1ad) == 0x6769666e6f635f) {
             iVar2 = 1;
             do {
-              memset((void *)((ulong)local_2c0 | 4),0,0xfc);
+              memset(__s,0,0xfc);
               local_2c0[0] = iVar2;
               iVar3 = ioctl(__fd,0xc1007c01,local_2c0);
               if (iVar3 < 0) break;
               if ((local_29c == 0x20000) && (local_290 == param_1)) {
-                snprintf(acStack_c0,0x50,(char *)0x50,"/dev/%.*s",0x20,
-                         (void *)((ulong)local_2c0 | 4));
+                param_6 = __s;
+                snprintf(extraout_d0_00,acStack_c0,0x50,0x50,"/dev/%.*s",0x20,__s,param_7,param_8);
                 iVar3 = __open_2(acStack_c0,0x802);
                 if (iVar3 < 0) {
                   pcVar5 = strstr(acStack_c0,"msm_cci");
                   if (pcVar5 == (char *)0x0) {
-                    piVar6 = (int *)__errno();
-                    iVar3 = *piVar6;
-                    pcVar5 = strerror(iVar3);
+                    puVar6 = (uint *)__errno();
+                    __errnum = *puVar6;
+                    param_7 = strerror(__errnum);
+                    param_6 = (char *)(ulong)__errnum;
                     __android_log_print(6,"QCameraDriver","%s open(%s) failed: %d (%s)",
-                                        "get_csi_subdev_name",acStack_c0,iVar3,pcVar5);
+                                        "get_csi_subdev_name",acStack_c0);
                   }
                 }
                 else {
@@ -3651,7 +3696,7 @@ void get_csi_subdev_name(int param_1,int param_2,long param_3)
                     strlcpy(param_3,acStack_c0,0xff);
                     close(__fd);
                     close(iVar3);
-                    uVar7 = 0;
+                    uVar8 = 0;
                     goto LAB_0010b7fc;
                   }
                   close(iVar3);
@@ -3662,25 +3707,24 @@ void get_csi_subdev_name(int param_1,int param_2,long param_3)
           }
           close(__fd);
         }
-        uVar8 = uVar8 + 1;
-      } while (uVar8 != 0x100);
-      uVar7 = 0xffffffea;
+        uVar9 = uVar9 + 1;
+      } while (uVar9 != 0x100);
+      uVar8 = 0xffffffea;
       goto LAB_0010b7fc;
     }
     __android_log_print(6,"QCameraDriver","Unsupported device type: %d",param_1);
   }
-  uVar7 = 0xffffffea;
+  uVar8 = 0xffffffea;
 LAB_0010b7fc:
   if (*(long *)(lVar1 + 0x28) != local_70) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(uVar7);
+    __stack_chk_fail(uVar8);
   }
   return;
 }
 
 
 // ==== 0010b830  mm_camera_util_get_dev_name  size=60
-
 
 long mm_camera_util_get_dev_name(byte param_1)
 
@@ -3694,7 +3738,6 @@ long mm_camera_util_get_dev_name(byte param_1)
 
 // ==== 0010b86c  mm_camera_util_get_camera_by_index  size=40
 
-
 undefined8 mm_camera_util_get_camera_by_index(ulong param_1)
 
 {
@@ -3706,13 +3749,12 @@ undefined8 mm_camera_util_get_camera_by_index(ulong param_1)
 
 // ==== 0010b894  mm_camera_module_open_session  size=72
 
-
-int mm_camera_module_open_session(undefined4 param_1)
+int mm_camera_module_open_session(int param_1)
 
 {
   int iVar1;
   
-  iVar1 = handle_new_session_request();
+  iVar1 = handle_new_session_request(param_1);
   if (iVar1 < 0) {
     __android_log_print(6,"QCameraDriver","Failed to create new session with id: %d",param_1);
   }
@@ -3722,24 +3764,23 @@ int mm_camera_module_open_session(undefined4 param_1)
 
 // ==== 0010b8dc  mm_camera_module_close_session  size=136
 
-
-undefined8 mm_camera_module_close_session(undefined4 param_1)
+undefined8 mm_camera_module_close_session(int param_1)
 
 {
-  int iVar1;
-  long lVar2;
+  int *piVar1;
+  undefined8 uVar2;
   undefined4 *puVar3;
   
-  lVar2 = get_session();
-  if (lVar2 == 0) {
+  piVar1 = get_session(param_1);
+  if (piVar1 == (int *)0x0) {
     __android_log_print(6,"QCameraDriver","%s: invalid session %d","mm_camera_module_close_session",
                         param_1);
     puVar3 = (undefined4 *)__errno();
     *puVar3 = 0x16;
   }
   else {
-    iVar1 = handle_del_session_request();
-    if (-1 < iVar1) {
+    uVar2 = handle_del_session_request(piVar1);
+    if (-1 < (int)uVar2) {
       return 0;
     }
     __android_log_print(6,"QCameraDriver","Failed to delete session with id: %d",param_1);
@@ -3750,8 +3791,7 @@ undefined8 mm_camera_module_close_session(undefined4 param_1)
 
 // ==== 0010b964  mm_camera_open  size=576
 
-
-undefined4 mm_camera_open(byte *param_1,ulong param_2,char *param_3,undefined8 param_4)
+undefined4 mm_camera_open(byte *param_1)
 
 {
   long lVar1;
@@ -3770,16 +3810,12 @@ undefined4 mm_camera_open(byte *param_1,ulong param_2,char *param_3,undefined8 p
   
   lVar1 = tpidr_el0;
   local_58 = *(long *)(lVar1 + 0x28);
-  if (param_1 == (byte *)0x0) {
-LAB_0010ba38:
+  if ((param_1 == (byte *)0x0) || (**(byte **)PTR_camera_context_0010eed0 <= *param_1)) {
     __android_log_print(6,"QCameraDriver","Invalid device name\n");
     uVar9 = 0xffffffff;
   }
   else {
-    if (**(byte **)PTR_camera_context_0010eed0 <= *param_1) goto LAB_0010ba38;
-    snprintf(acStack_78,param_2,param_3,param_4,
-             *(long *)(*(byte **)PTR_camera_context_0010eed0 + 8) + (ulong)*param_1 * 0x1650 +
-             0x1630);
+    snprintf(acStack_78);
     piVar5 = (int *)__errno();
     *piVar5 = 0;
     iVar3 = __open_2(acStack_78,0x802);
@@ -3809,8 +3845,8 @@ LAB_0010ba38:
     }
     local_80 = 0x800000e;
     ioctl(iVar3,0xc008561b,&local_80);
-    *(undefined4 *)(param_1 + 0x300) = local_80._4_4_;
-    iVar3 = mm_camera_module_open_session();
+    *(int *)(param_1 + 0x300) = local_80._4_4_;
+    iVar3 = mm_camera_module_open_session(local_80._4_4_);
     if (-1 < iVar3) {
       uVar4 = pthread_mutex_init((pthread_mutex_t *)(param_1 + 0x304),(pthread_mutexattr_t *)0x0);
       uVar7 = (ulong)uVar4;
@@ -3864,10 +3900,9 @@ LAB_0010bb70:
 
 // ==== 0010bba4  snprintf  size=156
 
-
 /* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
 
-void snprintf(char *param_1,ulong param_2,char *param_3,...)
+void snprintf(char *param_1,...)
 
 {
   long lVar1;
@@ -3907,7 +3942,6 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
 
 // ==== 0010bc40  mm_camera_get_session_id  size=120
 
-
 void mm_camera_get_session_id(long param_1,undefined4 *param_2)
 
 {
@@ -3936,11 +3970,10 @@ void mm_camera_get_session_id(long param_1,undefined4 *param_2)
 
 // ==== 0010bcb8  mm_camera_close  size=68
 
-
 undefined8 mm_camera_close(long param_1)
 
 {
-  mm_camera_module_close_session(*(undefined4 *)(param_1 + 0x300));
+  mm_camera_module_close_session(*(int *)(param_1 + 0x300));
   if (-1 < *(int *)(param_1 + 8)) {
     close(*(int *)(param_1 + 8));
     *(undefined4 *)(param_1 + 8) = 0xffffffff;
@@ -3951,7 +3984,6 @@ undefined8 mm_camera_close(long param_1)
 
 
 // ==== 0010bcfc  mm_stream_init  size=60
-
 
 undefined8 mm_stream_init(long param_1)
 
@@ -3984,33 +4016,34 @@ undefined8 mm_stream_init(long param_1)
 
 // ==== 0010bd38  mm_camera_map_stream_buf_ops  size=40
 
-
-void mm_camera_map_stream_buf_ops
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4,
-               undefined8 param_5,undefined4 param_6,undefined8 param_7)
+int mm_camera_map_stream_buf_ops
+              (uint param_1,undefined4 param_2,ulong param_3,ulong param_4,undefined8 param_5,
+              uint param_6,long *param_7,undefined8 param_8)
 
 {
-  mm_stream_map_buf(param_7,param_6,param_1,param_2,param_3,param_4,param_5);
-  return;
+  int iVar1;
+  
+  iVar1 = mm_stream_map_buf(param_7,param_6,param_1,param_2,param_3 & 0xffffffff,param_4,param_5,
+                            param_8);
+  return iVar1;
 }
 
 
 // ==== 0010bd60  mm_camera_unmap_stream_buf_ops  size=28
 
-
 void mm_camera_unmap_stream_buf_ops
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined8 param_4)
+               (uint param_1,undefined4 param_2,uint param_3,long *param_4,undefined8 param_5,
+               undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
-  mm_stream_unmap_buf(param_4,param_3,param_1,param_2);
+  mm_stream_unmap_buf(param_4,param_3,param_1,param_2,param_5,param_6,param_7,param_8);
   return;
 }
 
 
 // ==== 0010bd7c  mm_stream_config  size=200
 
-
-int mm_stream_config(long param_1,long *param_2)
+int mm_stream_config(long *param_1,long *param_2)
 
 {
   int iVar1;
@@ -4021,38 +4054,38 @@ int mm_stream_config(long param_1,long *param_2)
   long lVar6;
   long lVar7;
   
-  *(long *)(param_1 + 0x10) = *param_2;
+  param_1[2] = *param_2;
   iVar1 = *(int *)(*param_2 + 0x2a0);
   if (iVar1 == 0) {
     iVar1 = *(int *)(*param_2 + 0x19c);
   }
-  *(char *)(param_1 + 0x1ad) = (char)iVar1;
-  *(char *)(param_1 + 0x1ac) = (char)*(undefined4 *)(*param_2 + 0x19c);
+  *(char *)((long)param_1 + 0x1ad) = (char)iVar1;
+  *(char *)((long)param_1 + 0x1ac) = (char)*(undefined4 *)(*param_2 + 0x19c);
   lVar3 = param_2[8];
   lVar2 = param_2[7];
   lVar5 = param_2[4];
   lVar4 = param_2[3];
   lVar7 = param_2[6];
   lVar6 = param_2[5];
-  *(long *)(param_1 + 0x268) = param_2[9];
-  *(long *)(param_1 + 0x240) = lVar5;
-  *(long *)(param_1 + 0x238) = lVar4;
-  *(long *)(param_1 + 0x250) = lVar7;
-  *(long *)(param_1 + 0x248) = lVar6;
-  *(long *)(param_1 + 0x260) = lVar3;
-  *(long *)(param_1 + 600) = lVar2;
+  param_1[0x4d] = param_2[9];
+  param_1[0x48] = lVar5;
+  param_1[0x47] = lVar4;
+  param_1[0x4a] = lVar7;
+  param_1[0x49] = lVar6;
+  param_1[0x4c] = lVar3;
+  param_1[0x4b] = lVar2;
   lVar2 = param_2[1];
-  *(int *)(param_1 + 0x20) = (int)param_2[2];
-  *(long *)(param_1 + 0x18) = lVar2;
+  *(int *)(param_1 + 4) = (int)param_2[2];
+  param_1[3] = lVar2;
   iVar1 = mm_stream_sync_info(param_1);
   if (iVar1 == 0) {
-    iVar1 = mm_stream_set_fmt(param_1);
+    iVar1 = mm_stream_set_fmt((long)param_1);
     if (iVar1 < 0) {
       __android_log_print(6,"QCameraDriver","mm_stream_set_fmt failed %d",iVar1);
     }
   }
-  if (*(code **)(param_1 + 0x240) != (code *)0x0) {
-    (**(code **)(param_1 + 0x240))(param_1 + 0x270,*(undefined8 *)(param_1 + 0x238));
+  if ((code *)param_1[0x48] != (code *)0x0) {
+    (*(code *)param_1[0x48])(param_1 + 0x4e,param_1[0x47]);
   }
   return iVar1;
 }
@@ -4060,31 +4093,30 @@ int mm_stream_config(long param_1,long *param_2)
 
 // ==== 0010be44  mm_stream_sync_info  size=72
 
-
 void mm_stream_sync_info(long *param_1)
 
 {
-  int iVar1;
+  ulong uVar1;
+  int *piVar2;
   
   *(int *)param_1[2] = (int)param_1[1];
-  iVar1 = mm_stream_calc_offset();
-  if (iVar1 != 0) {
+  uVar1 = mm_stream_calc_offset((long)param_1);
+  if ((int)uVar1 != 0) {
     return;
   }
-  get_session(*(undefined4 *)(*param_1 + 0x300));
-  handle_stream_info_sync();
+  piVar2 = get_session(*(int *)(*param_1 + 0x300));
+  handle_stream_info_sync((long)piVar2);
   return;
 }
 
 
 // ==== 0010be8c  mm_stream_set_fmt  size=328
 
-
 int mm_stream_set_fmt(long param_1)
 
 {
   long lVar1;
-  undefined4 uVar2;
+  uint uVar2;
   int iVar3;
   undefined4 *puVar4;
   ulong uVar5;
@@ -4162,10 +4194,11 @@ int mm_stream_set_fmt(long param_1)
 
 // ==== 0010bfd4  mm_stream_release  size=120
 
-
 undefined8 mm_stream_release(long *param_1)
 
 {
+  int *piVar1;
+  
   param_1[0x44] = 0;
   param_1[0x43] = 0;
   param_1[0x46] = 0;
@@ -4183,8 +4216,8 @@ undefined8 mm_stream_release(long *param_1)
   param_1[0x3a] = 0;
   param_1[0x39] = 0;
   if (-1 < *(int *)((long)param_1 + 0xc)) {
-    get_session(*(undefined4 *)(*param_1 + 0x300));
-    handle_del_stream();
+    piVar1 = get_session(*(int *)(*param_1 + 0x300));
+    handle_del_stream((long)piVar1);
     close(*(int *)((long)param_1 + 0xc));
   }
   memset(param_1,0,0x2f0);
@@ -4197,13 +4230,12 @@ undefined8 mm_stream_release(long *param_1)
 
 // ==== 0010c04c  mm_stream_streamon  size=164
 
-
-ulong mm_stream_streamon(long param_1)
+ulong mm_stream_streamon(long *param_1)
 
 {
   long lVar1;
   uint uVar2;
-  long lVar3;
+  undefined4 *puVar3;
   ulong uVar4;
   ulong uVar5;
   undefined4 local_3c;
@@ -4211,18 +4243,18 @@ ulong mm_stream_streamon(long param_1)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  lVar3 = mm_stream_prepare_streamon();
-  if (lVar3 == 0) {
+  puVar3 = (undefined4 *)mm_stream_prepare_streamon(param_1);
+  if (puVar3 == (undefined4 *)0x0) {
     uVar5 = 0xffffffff;
     uVar4 = 0;
   }
   else {
-    uVar4 = handle_stream_on();
+    uVar4 = handle_stream_on(puVar3);
     uVar5 = uVar4 & 0xffffffff;
     if ((int)uVar4 < 0) {
       __android_log_print(6,"QCameraDriver","Module StreamON failed: rc=%d",uVar5);
       local_3c = 9;
-      uVar2 = ioctl(*(int *)(param_1 + 0xc),0x40045613,&local_3c);
+      uVar2 = ioctl(*(int *)((long)param_1 + 0xc),0x40045613,&local_3c);
       uVar4 = (ulong)uVar2;
     }
   }
@@ -4236,13 +4268,12 @@ ulong mm_stream_streamon(long param_1)
 
 // ==== 0010c0f0  mm_stream_prepare_streamon  size=324
 
-
 void mm_stream_prepare_streamon(long *param_1)
 
 {
   long lVar1;
   int iVar2;
-  undefined8 uVar3;
+  int *piVar3;
   undefined4 *puVar4;
   uint uVar5;
   byte bVar6;
@@ -4274,14 +4305,14 @@ void mm_stream_prepare_streamon(long *param_1)
     puVar4 = (undefined4 *)__errno();
     __android_log_print(6,"QCameraDriver","ioctl VIDIOC_STREAMON failed: rc=%d, errno %d",iVar2,
                         *puVar4);
-    uVar3 = 0;
+    piVar3 = (int *)0x0;
   }
   else {
-    uVar3 = get_session(*(undefined4 *)(*param_1 + 0x300));
+    piVar3 = get_session(*(int *)(*param_1 + 0x300));
   }
   if (*(long *)(lVar1 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(uVar3);
+    __stack_chk_fail(piVar3);
   }
   return;
 }
@@ -4289,66 +4320,63 @@ void mm_stream_prepare_streamon(long *param_1)
 
 // ==== 0010c234  mm_stream_streamon_all_sensors  size=244
 
-
-int mm_stream_streamon_all_sensors(void)
+ulong mm_stream_streamon_all_sensors(void)
 
 {
   undefined *puVar1;
-  int iVar2;
-  long lVar3;
-  byte *pbVar4;
-  ulong uVar5;
-  long lVar6;
+  long lVar2;
+  byte *pbVar3;
+  ulong uVar4;
+  long lVar5;
   
   puVar1 = PTR_camera_context_0010eed0;
-  pbVar4 = *(byte **)PTR_camera_context_0010eed0;
-  if (*pbVar4 != 0) {
-    uVar5 = 0;
-    lVar6 = 0x1628;
+  pbVar3 = *(byte **)PTR_camera_context_0010eed0;
+  if (*pbVar3 != 0) {
+    uVar4 = 0;
+    lVar5 = 0x1628;
     do {
-      lVar3 = mm_stream_prepare_streamon(*(long *)(*(long *)(pbVar4 + 8) + lVar6) + 0x10);
-      if (lVar3 == 0) {
+      lVar2 = mm_stream_prepare_streamon((long *)(*(long *)(*(long *)(pbVar3 + 8) + lVar5) + 0x10));
+      if (lVar2 == 0) {
         __android_log_assert
                   ("!session","QCameraDriver",
                    "%s: Preparation for start streaming failed for sensor %d",
-                   "mm_stream_streamon_all_sensors",uVar5 & 0xffffffff);
+                   "mm_stream_streamon_all_sensors",uVar4 & 0xffffffff);
       }
-      pbVar4 = *(byte **)puVar1;
-      uVar5 = uVar5 + 1;
-      lVar6 = lVar6 + 0x1650;
-    } while (uVar5 < *pbVar4);
+      pbVar3 = *(byte **)puVar1;
+      uVar4 = uVar4 + 1;
+      lVar5 = lVar5 + 0x1650;
+    } while (uVar4 < *pbVar3);
   }
-  iVar2 = handle_stream_on_all_sensors();
-  if (iVar2 != 0) {
+  uVar4 = handle_stream_on_all_sensors();
+  if ((int)uVar4 != 0) {
     __android_log_assert
               ("rc != 0","QCameraDriver","%s: Failed starting all streams",
                "mm_stream_streamon_all_sensors");
   }
-  return iVar2;
+  return uVar4 & 0xffffffff;
 }
 
 
 // ==== 0010c328  mm_stream_streamoff  size=88
 
-
-void mm_stream_streamoff(long *param_1)
+int mm_stream_streamoff(long *param_1)
 
 {
   int iVar1;
+  int *piVar2;
   
-  get_session(*(undefined4 *)(*param_1 + 0x300));
-  iVar1 = handle_stream_off();
+  piVar2 = get_session(*(int *)(*param_1 + 0x300));
+  iVar1 = handle_stream_off((ulong)piVar2);
   if (iVar1 < 0) {
     __android_log_print(6,"QCameraDriver","Camera %d: Module StreamOFF failed: rc=%d",
                         *(undefined1 *)*param_1,iVar1);
   }
-  mm_stream_streamoff_cleanup(param_1);
-  return;
+  iVar1 = mm_stream_streamoff_cleanup(param_1);
+  return iVar1;
 }
 
 
 // ==== 0010c380  mm_stream_streamoff_cleanup  size=168
-
 
 int mm_stream_streamoff_cleanup(undefined8 *param_1)
 
@@ -4381,7 +4409,6 @@ int mm_stream_streamoff_cleanup(undefined8 *param_1)
 
 // ==== 0010c428  mm_stream_streamoff_all_sensors  size=256
 
-
 int mm_stream_streamoff_all_sensors(void)
 
 {
@@ -4403,7 +4430,8 @@ int mm_stream_streamoff_all_sensors(void)
     uVar4 = 0;
     lVar5 = 0x1628;
     do {
-      iVar2 = mm_stream_streamoff_cleanup(*(long *)(*(long *)(pbVar3 + 8) + lVar5) + 0x10);
+      iVar2 = mm_stream_streamoff_cleanup
+                        ((undefined8 *)(*(long *)(*(long *)(pbVar3 + 8) + lVar5) + 0x10));
       if (iVar2 != 0) {
         __android_log_assert
                   ("rc != 0","QCameraDriver",
@@ -4421,19 +4449,17 @@ int mm_stream_streamoff_all_sensors(void)
 
 // ==== 0010c528  mm_stream_read_msm_frame  size=384
 
-
-ulong mm_stream_read_msm_frame(long *param_1,uint *param_2,uint param_3)
+int mm_stream_read_msm_frame(long *param_1,uint *param_2,uint param_3)
 
 {
   long *plVar1;
   char cVar2;
   bool bVar3;
   long lVar4;
-  uint uVar5;
-  ulong uVar6;
+  int iVar5;
+  int iVar6;
   long lVar7;
   long lVar8;
-  ulong uVar9;
   ulong local_2a0;
   undefined8 uStack_298;
   undefined4 uStack_294;
@@ -4462,15 +4488,12 @@ ulong mm_stream_read_msm_frame(long *param_1,uint *param_2,uint param_3)
   local_280 = 0;
   local_250 = 0;
   local_258 = (ulong)param_3 & 0xffffffff000000ff;
-  uVar5 = ioctl(*(int *)((long)param_1 + 0xc),0xc0585611,&local_2a0);
-  if ((int)uVar5 < 0) {
-    uVar9 = (ulong)uVar5;
-    uVar5 = pthread_mutex_trylock((pthread_mutex_t *)(*param_1 + 0x304));
-    uVar6 = (ulong)uVar5;
-    if (uVar5 == 0) {
+  iVar5 = ioctl(*(int *)((long)param_1 + 0xc),0xc0585611,&local_2a0);
+  if (iVar5 < 0) {
+    iVar6 = pthread_mutex_trylock((pthread_mutex_t *)(*param_1 + 0x304));
+    if (iVar6 == 0) {
       *(int *)(*param_1 + 0x32c) = *(int *)(*param_1 + 0x32c) + 1;
-      uVar5 = pthread_mutex_unlock((pthread_mutex_t *)(*param_1 + 0x304));
-      uVar6 = (ulong)uVar5;
+      iVar6 = pthread_mutex_unlock((pthread_mutex_t *)(*param_1 + 0x304));
     }
   }
   else {
@@ -4495,19 +4518,18 @@ ulong mm_stream_read_msm_frame(long *param_1,uint *param_2,uint param_3)
     *(long *)(*(long *)(param_2 + 4) + 0x10) = local_280 * 1000;
     *(undefined4 *)(*(long *)(param_2 + 4) + 0x248) = uStack_294;
     *(undefined4 *)(*(long *)(param_2 + 4) + 0x24c) = 0;
-    uVar6 = mm_stream_handle_cache_ops(param_1,*(undefined8 *)(param_2 + 4),1);
-    uVar9 = uVar6 & 0xffffffff;
+    iVar5 = mm_stream_handle_cache_ops(param_1,*(long *)(param_2 + 4),1);
+    iVar6 = iVar5;
   }
   if (*(long *)(lVar4 + 0x28) == local_48) {
-    return uVar9;
+    return iVar5;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar6);
+  __stack_chk_fail(iVar6);
 }
 
 
 // ==== 0010c6a8  mm_stream_handle_cache_ops  size=336
-
 
 int mm_stream_handle_cache_ops(long *param_1,long param_2,ulong param_3)
 
@@ -4572,13 +4594,12 @@ LAB_0010c790:
 
 // ==== 0010c7f8  mm_stream_set_ext_mode  size=192
 
-
 int mm_stream_set_ext_mode(long *param_1)
 
 {
   long lVar1;
   int iVar2;
-  undefined8 uVar3;
+  int *piVar3;
   undefined4 local_108 [5];
   undefined4 local_f4;
   long local_38;
@@ -4590,8 +4611,8 @@ int mm_stream_set_ext_mode(long *param_1)
   iVar2 = ioctl(*(int *)((long)param_1 + 0xc),0xc0cc5616,local_108);
   if (iVar2 == 0) {
     *(undefined4 *)(param_1 + 1) = local_f4;
-    uVar3 = get_session(*(undefined4 *)(*param_1 + 0x300));
-    handle_priv_new_stream(uVar3,(int)param_1[1]);
+    piVar3 = get_session(*(int *)(*param_1 + 0x300));
+    handle_priv_new_stream((long)piVar3,(int)param_1[1]);
   }
   else {
     __android_log_print(6,"QCameraDriver","VIDIOC_S_PARM  extendedmode error");
@@ -4605,7 +4626,6 @@ int mm_stream_set_ext_mode(long *param_1)
 
 
 // ==== 0010c8b8  mm_stream_qbuf  size=312
-
 
 int mm_stream_qbuf(long *param_1,long param_2)
 
@@ -4684,7 +4704,6 @@ int mm_stream_qbuf(long *param_1,long param_2)
 
 // ==== 0010c9f0  mm_stream_request_buf  size=176
 
-
 int mm_stream_request_buf(long param_1)
 
 {
@@ -4719,15 +4738,14 @@ int mm_stream_request_buf(long param_1)
 
 // ==== 0010caa0  mm_stream_map_buf  size=252
 
-
-int mm_stream_map_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4,uint param_5,
-                     uint param_6,undefined8 param_7)
+int mm_stream_map_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4,long param_5,
+                     ulong param_6,undefined8 param_7,undefined8 param_8)
 
 {
   undefined1 *puVar1;
   long lVar2;
   int iVar3;
-  undefined8 uVar4;
+  int *piVar4;
   int iVar5;
   uint local_60;
   undefined4 uStack_5c;
@@ -4745,15 +4763,15 @@ int mm_stream_map_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4
     iVar5 = -1;
   }
   else {
-    local_50 = (ulong)param_5 << 0x20;
-    uStack_48 = (ulong)param_6;
+    local_50 = param_5 << 0x20;
+    uStack_48 = param_6 & 0xffffffff;
     uStack_5c = (undefined4)param_1[1];
     local_60 = param_2 & 0xff;
     local_58 = param_3;
     uStack_54 = param_4;
     local_40 = param_7;
-    uVar4 = get_session(*(undefined4 *)(*param_1 + 0x300));
-    iVar3 = map_buffer(uVar4,&local_60,0,1);
+    piVar4 = get_session(*(int *)(*param_1 + 0x300));
+    iVar3 = map_buffer(piVar4,&local_60,(uint *)0x0,1,param_5,param_6,param_7,param_8);
     iVar5 = iVar3 >> 0x1f;
     if ((param_2 & 0xff) == 4) {
       puVar1 = (undefined1 *)((long)param_1 + (ulong)param_3 * 2 + 0x1b9);
@@ -4776,13 +4794,13 @@ int mm_stream_map_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4
 
 // ==== 0010cb9c  mm_stream_unmap_buf  size=188
 
-
-void mm_stream_unmap_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4)
+void mm_stream_unmap_buf(long *param_1,uint param_2,uint param_3,undefined4 param_4,
+                        undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
   int iVar2;
-  undefined8 uVar3;
+  int *piVar3;
   uint local_60;
   undefined4 local_5c;
   uint uStack_58;
@@ -4806,8 +4824,8 @@ void mm_stream_unmap_buf(long *param_1,uint param_2,uint param_3,undefined4 para
     local_5c = (undefined4)param_1[1];
     uStack_58 = param_3;
     local_54 = param_4;
-    uVar3 = get_session(*(undefined4 *)(*param_1 + 0x300));
-    iVar2 = map_buffer(uVar3,&local_60,0,1);
+    piVar3 = get_session(*(int *)(*param_1 + 0x300));
+    iVar2 = map_buffer(piVar3,&local_60,(uint *)0x0,1,param_5,param_6,param_7,param_8);
     iVar2 = iVar2 >> 0x1f;
     *(undefined1 *)((long)param_1 + (ulong)param_3 * 2 + 0x1b9) = 0;
   }
@@ -4820,7 +4838,6 @@ void mm_stream_unmap_buf(long *param_1,uint param_2,uint param_3,undefined4 para
 
 
 // ==== 0010cc58  mm_stream_init_bufs  size=244
-
 
 int mm_stream_init_bufs(undefined8 *param_1)
 
@@ -4861,7 +4878,6 @@ int mm_stream_init_bufs(undefined8 *param_1)
 
 // ==== 0010cd4c  mm_stream_deinit_bufs  size=168
 
-
 undefined4 mm_stream_deinit_bufs(undefined8 *param_1)
 
 {
@@ -4890,27 +4906,27 @@ undefined4 mm_stream_deinit_bufs(undefined8 *param_1)
 
 // ==== 0010cdf4  mm_stream_reg_buf  size=168
 
-
-int mm_stream_reg_buf(long param_1)
+int mm_stream_reg_buf(long *param_1)
 
 {
   int iVar1;
   byte bVar2;
   
-  iVar1 = mm_stream_request_buf();
+  iVar1 = mm_stream_request_buf((long)param_1);
   if (iVar1 == 0) {
-    *(undefined1 *)(param_1 + 0x2e8) = 0;
-    if (*(char *)(param_1 + 0x1ad) != '\0') {
-      bVar2 = *(byte *)(param_1 + 0x1ae);
+    *(undefined1 *)(param_1 + 0x5d) = 0;
+    if (*(char *)((long)param_1 + 0x1ad) != '\0') {
+      bVar2 = *(byte *)((long)param_1 + 0x1ae);
       do {
-        iVar1 = mm_stream_qbuf(param_1,*(long *)(param_1 + 0x1b0) + (ulong)bVar2 * 0x250);
+        iVar1 = mm_stream_qbuf(param_1,param_1[0x36] + (ulong)bVar2 * 0x250);
         if (iVar1 != 0) {
           __android_log_print(6,"QCameraDriver","%s VIDIOC_QBUF rc = %d\n","mm_stream_reg_buf",iVar1
                              );
           return iVar1;
         }
         bVar2 = bVar2 + 1;
-      } while ((uint)bVar2 < (uint)*(byte *)(param_1 + 0x1ad) + (uint)*(byte *)(param_1 + 0x1ae));
+      } while ((uint)bVar2 <
+               (uint)*(byte *)((long)param_1 + 0x1ad) + (uint)*(byte *)((long)param_1 + 0x1ae));
     }
     iVar1 = 0;
   }
@@ -4919,7 +4935,6 @@ int mm_stream_reg_buf(long param_1)
 
 
 // ==== 0010ce9c  mm_stream_unreg_buf  size=212
-
 
 int mm_stream_unreg_buf(long param_1)
 
@@ -4966,15 +4981,14 @@ int mm_stream_unreg_buf(long param_1)
 
 // ==== 0010cf70  mm_stream_get_v4l2_fmt  size=504
 
-
 uint mm_stream_get_v4l2_fmt(undefined4 param_1)
 
 {
-  char *pcVar1;
-  int iVar2;
-  uint uVar3;
+  uint uVar1;
+  char *pcVar2;
+  int iVar3;
   
-  uVar3 = 0x3231564e;
+  uVar1 = 0x3231564e;
   switch(param_1) {
   case 1:
   case 4:
@@ -4983,131 +4997,130 @@ uint mm_stream_get_v4l2_fmt(undefined4 param_1)
     break;
   case 2:
   case 0x67:
-    uVar3 = 0x3132564e;
+    uVar1 = 0x3132564e;
     break;
   default:
-    pcVar1 = "%s: Unknown fmt=%d";
+    pcVar2 = "%s: Unknown fmt=%d";
     goto LAB_0010d158;
   case 5:
-    uVar3 = 0x3631564e;
+    uVar1 = 0x3631564e;
     break;
   case 6:
-    uVar3 = 0x3136564e;
+    uVar1 = 0x3136564e;
     break;
   case 8:
-    uVar3 = 0x56595559;
+    uVar1 = 0x56595559;
     break;
   case 9:
-    uVar3 = 0x55595659;
+    uVar1 = 0x55595659;
     break;
   case 10:
-    uVar3 = 0x59565955;
+    uVar1 = 0x59565955;
     break;
   case 0xb:
-    uVar3 = 0x59555956;
+    uVar1 = 0x59555956;
     break;
   case 0x10:
   case 0x1c:
-    iVar2 = 0x30314142;
+    iVar3 = 0x30314142;
     goto LAB_0010cff0;
   case 0x11:
   case 0x1d:
-    uVar3 = 0x30314142;
+    uVar1 = 0x30314142;
     break;
   case 0x12:
   case 0x1e:
-    uVar3 = 0x30314142;
+    uVar1 = 0x30314142;
     goto LAB_0010d010;
   case 0x13:
   case 0x1f:
-    uVar3 = 0x30314142;
+    uVar1 = 0x30314142;
     goto LAB_0010d020;
   case 0x14:
   case 0x20:
-    uVar3 = 0x32314247;
+    uVar1 = 0x32314247;
     break;
   case 0x15:
   case 0x21:
-    uVar3 = 0x32314142;
+    uVar1 = 0x32314142;
     break;
   case 0x16:
   case 0x22:
-    uVar3 = 0x32314752;
+    uVar1 = 0x32314752;
     break;
   case 0x17:
   case 0x23:
-    uVar3 = 0x32314742;
+    uVar1 = 0x32314742;
     break;
   case 0x18:
-    uVar3 = 0x47524247;
+    uVar1 = 0x47524247;
     break;
   case 0x19:
-    uVar3 = 0x47425247;
+    uVar1 = 0x47425247;
     break;
   case 0x1a:
-    uVar3 = 0x42474752;
+    uVar1 = 0x42474752;
     break;
   case 0x1b:
-    uVar3 = 0x31384142;
+    uVar1 = 0x31384142;
     break;
   case 0x4d:
-    uVar3 = 0x4154454d;
+    uVar1 = 0x4154454d;
     break;
   case 0x4f:
   case 0x53:
   case 0x5b:
-    iVar2 = 0x34314142;
+    iVar3 = 0x34314142;
 LAB_0010cff0:
-    uVar3 = iVar2 + 0x105;
+    uVar1 = iVar3 + 0x105;
     break;
   case 0x50:
   case 0x54:
   case 0x5c:
-    uVar3 = 0x34314142;
+    uVar1 = 0x34314142;
     break;
   case 0x51:
   case 0x55:
   case 0x5d:
-    uVar3 = 0x34314142;
+    uVar1 = 0x34314142;
 LAB_0010d010:
-    uVar3 = uVar3 | 0x610;
+    uVar1 = uVar1 | 0x610;
     break;
   case 0x52:
   case 0x56:
   case 0x5e:
-    uVar3 = 0x34314142;
+    uVar1 = 0x34314142;
 LAB_0010d020:
-    uVar3 = uVar3 | 0x600;
+    uVar1 = uVar1 | 0x600;
     break;
   case 0x65:
   case 0x70:
-    uVar3 = 0x59455247;
+    uVar1 = 0x59455247;
     break;
   case 0x69:
   case 0x71:
-    uVar3 = 0x20303159;
+    uVar1 = 0x20303159;
     break;
   case 0x6a:
   case 0x72:
-    uVar3 = 0x20323159;
+    uVar1 = 0x20323159;
     break;
   case 0x6b:
-    pcVar1 = "%s: Unknown (unsupported) fmt=%d";
+    pcVar2 = "%s: Unknown (unsupported) fmt=%d";
     param_1 = 0x6b;
 LAB_0010d158:
-    __android_log_print(6,"QCameraDriver",pcVar1,"mm_stream_get_v4l2_fmt",param_1);
+    __android_log_print(6,"QCameraDriver",pcVar2,"mm_stream_get_v4l2_fmt",param_1);
 switchD_0010cfa4_caseD_7c:
-    uVar3 = 0;
+    uVar1 = 0;
     break;
   case 0x7c:
     goto switchD_0010cfa4_caseD_7c;
   }
-  return uVar3;
+  return uVar1;
 }
 
 
 // ==== 0010d168  mm_stream_calc_offset_raw  size=1120
-
 
 undefined8
 mm_stream_calc_offset_raw(int param_1,undefined8 *param_2,undefined8 *param_3,undefined4 *param_4)
@@ -5400,12 +5413,11 @@ LAB_0010d284:
 
 // ==== 0010d5c8  mm_stream_calc_offset  size=172
 
-
-undefined4 mm_stream_calc_offset(long param_1)
+ulong mm_stream_calc_offset(long param_1)
 
 {
   long lVar1;
-  undefined4 uVar2;
+  ulong uVar2;
   long lVar3;
   undefined8 local_40;
   long local_38;
@@ -5419,10 +5431,11 @@ undefined4 mm_stream_calc_offset(long param_1)
     local_40 = CONCAT44((int)local_40,*(undefined4 *)(lVar3 + 0xc));
   }
   uVar2 = mm_stream_calc_offset_raw
-                    (*(undefined4 *)(lVar3 + 4),&local_40,param_1 + 0x18,lVar3 + 0x10);
+                    (*(int *)(lVar3 + 4),&local_40,(undefined8 *)(param_1 + 0x18),
+                     (undefined4 *)(lVar3 + 0x10));
   memcpy((void *)(param_1 + 0x24),(void *)(*(long *)(param_1 + 0x10) + 0x10),0x188);
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return uVar2;
+    return uVar2 & 0xffffffff;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -5430,7 +5443,6 @@ undefined4 mm_stream_calc_offset(long param_1)
 
 
 // ==== 0010d674  mm_camera_get_telemetry_stats  size=84
-
 
 undefined1  [16] mm_camera_get_telemetry_stats(long param_1)
 
@@ -5450,7 +5462,6 @@ undefined1  [16] mm_camera_get_telemetry_stats(long param_1)
 
 
 // ==== 0010d6d0  FUN_0010d6d0  size=20
-
 
 void FUN_0010d6d0(void)
 

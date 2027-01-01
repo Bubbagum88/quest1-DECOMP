@@ -19,14 +19,14 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 0010f720  ActiveSessionManager  size=112
+// ==== 0010f720  OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager  size=112
 
 /* OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager(std::shared_ptr<OVR::OS::Telemetry::ITelemetryIntake>)
     */
 
 void __thiscall
 OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
-          (ActiveSessionManager *this,undefined8 *param_2)
+          (ActiveSessionManager *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
@@ -34,10 +34,10 @@ OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
   undefined *puVar3;
   long *plVar4;
   
-  uVar1 = *param_2;
-  uVar2 = param_2[1];
-  *param_2 = 0;
-  param_2[1] = 0;
+  uVar1 = *param_1;
+  uVar2 = param_1[1];
+  *param_1 = 0;
+  param_1[1] = 0;
   plVar4 = (long *)operator_new(8);
   *plVar4 = (long)(PTR_vtable_0011ee90 + 0x10);
   puVar3 = PTR_vtable_0011ee98;
@@ -56,7 +56,7 @@ OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
 }
 
 
-// ==== 0010f790  ActiveSessionManager  size=72
+// ==== 0010f790  OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager  size=72
 
 /* OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager(std::shared_ptr<OVR::OS::Telemetry::ITelemetryIntake>,
    std::unique_ptr<OVR::OS::Telemetry::UsageState,
@@ -64,18 +64,18 @@ OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
 
 void __thiscall
 OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
-          (ActiveSessionManager *this,undefined8 *param_2,undefined8 *param_3)
+          (ActiveSessionManager *this,undefined8 *param_1,undefined8 *param_2)
 
 {
   undefined8 uVar1;
   
   *(undefined **)this = PTR_vtable_0011ee98 + 0x10;
-  *(undefined8 *)(this + 8) = *param_2;
-  *(undefined8 *)(this + 0x10) = param_2[1];
+  *(undefined8 *)(this + 8) = *param_1;
+  *(undefined8 *)(this + 0x10) = param_1[1];
+  *param_1 = 0;
+  param_1[1] = 0;
+  uVar1 = *param_2;
   *param_2 = 0;
-  param_2[1] = 0;
-  uVar1 = *param_3;
-  *param_3 = 0;
   *(undefined2 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x2c) = 0;
   *(undefined8 *)(this + 0x24) = 0;
@@ -88,7 +88,7 @@ OVR::OS::Telemetry::ActiveSessionManager::ActiveSessionManager
 }
 
 
-// ==== 0010f7d8  ~shared_ptr  size=88
+// ==== 0010f7d8  std::shared_ptr<OVR::OS::Telemetry::ITelemetryIntake>::~shared_ptr  size=88
 
 /* std::shared_ptr<OVR::OS::Telemetry::ITelemetryIntake>::~shared_ptr() */
 
@@ -125,7 +125,7 @@ std::shared_ptr<OVR::OS::Telemetry::ITelemetryIntake>::~shared_ptr
 }
 
 
-// ==== 0010f830  setInitialActiveSessionState  size=196
+// ==== 0010f830  OVR::OS::Telemetry::ActiveSessionManager::setInitialActiveSessionState  size=196
 
 /* OVR::OS::Telemetry::ActiveSessionManager::setInitialActiveSessionState() */
 
@@ -166,7 +166,7 @@ LAB_0010f8d0:
 }
 
 
-// ==== 0010f8f4  recordScreenOn  size=72
+// ==== 0010f8f4  OVR::OS::Telemetry::ActiveSessionManager::recordScreenOn  size=72
 
 /* OVR::OS::Telemetry::ActiveSessionManager::recordScreenOn() */
 
@@ -181,7 +181,7 @@ void __thiscall OVR::OS::Telemetry::ActiveSessionManager::recordScreenOn(ActiveS
 }
 
 
-// ==== 0010f93c  recordScreenOff  size=72
+// ==== 0010f93c  OVR::OS::Telemetry::ActiveSessionManager::recordScreenOff  size=72
 
 /* OVR::OS::Telemetry::ActiveSessionManager::recordScreenOff() */
 
@@ -197,7 +197,7 @@ OVR::OS::Telemetry::ActiveSessionManager::recordScreenOff(ActiveSessionManager *
 }
 
 
-// ==== 0010f984  recordHeadsetMounted  size=72
+// ==== 0010f984  OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetMounted  size=72
 
 /* OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetMounted() */
 
@@ -213,7 +213,7 @@ OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetMounted(ActiveSessionMana
 }
 
 
-// ==== 0010f9cc  recordHeadsetUnmounted  size=72
+// ==== 0010f9cc  OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetUnmounted  size=72
 
 /* OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetUnmounted() */
 
@@ -229,7 +229,7 @@ OVR::OS::Telemetry::ActiveSessionManager::recordHeadsetUnmounted(ActiveSessionMa
 }
 
 
-// ==== 0010fa14  recordShutdown  size=60
+// ==== 0010fa14  OVR::OS::Telemetry::ActiveSessionManager::recordShutdown  size=60
 
 /* OVR::OS::Telemetry::ActiveSessionManager::recordShutdown() */
 
@@ -243,13 +243,13 @@ void __thiscall OVR::OS::Telemetry::ActiveSessionManager::recordShutdown(ActiveS
 }
 
 
-// ==== 0010fa50  setHeadsetUsageState  size=128
+// ==== 0010fa50  OVR::OS::Telemetry::ActiveSessionManager::setHeadsetUsageState  size=128
 
 /* OVR::OS::Telemetry::ActiveSessionManager::setHeadsetUsageState(bool, bool) */
 
 void __thiscall
 OVR::OS::Telemetry::ActiveSessionManager::setHeadsetUsageState
-          (ActiveSessionManager *this,bool param_1,bool param_2)
+          (ActiveSessionManager *this,byte param_1,byte param_2)
 
 {
   ActiveSessionManager AVar1;
@@ -259,9 +259,9 @@ OVR::OS::Telemetry::ActiveSessionManager::setHeadsetUsageState
   if (AVar1 != (ActiveSessionManager)0x0) {
     AVar1 = this[0x21];
   }
-  this[0x20] = (ActiveSessionManager)param_1;
-  this[0x21] = (ActiveSessionManager)param_2;
-  if (AVar1 != (ActiveSessionManager)(param_1 && param_2)) {
+  this[0x20] = (ActiveSessionManager)(param_1 & 1);
+  this[0x21] = (ActiveSessionManager)(param_2 & 1);
+  if (AVar1 != (ActiveSessionManager)(param_1 & param_2 & 1)) {
     (**(code **)(**(long **)(this + 8) + 0x50))();
   }
   std::mutex::unlock();
@@ -269,7 +269,7 @@ OVR::OS::Telemetry::ActiveSessionManager::setHeadsetUsageState
 }
 
 
-// ==== 0010fad0  ~ActiveSessionManager  size=76
+// ==== 0010fad0  OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager  size=76
 
 /* OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager() */
 
@@ -292,7 +292,7 @@ OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager(ActiveSessionMan
 }
 
 
-// ==== 0010fb1c  ~ActiveSessionManager  size=36
+// ==== 0010fb1c  OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager  size=36
 
 /* OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager() */
 
@@ -306,16 +306,15 @@ OVR::OS::Telemetry::ActiveSessionManager::~ActiveSessionManager(ActiveSessionMan
 }
 
 
-// ==== 0010fb40  connectToPowerManagerService  size=280
+// ==== 0010fb40  OVR::OS::Telemetry::UsageState::connectToPowerManagerService  size=280
 
 /* OVR::OS::Telemetry::UsageState::connectToPowerManagerService() */
 
-void __thiscall OVR::OS::Telemetry::UsageState::connectToPowerManagerService(UsageState *this)
+void __thiscall OVR::OS::Telemetry::UsageState::connectToPowerManagerService(undefined8 *param_1)
 
 {
   long lVar1;
   long *plVar2;
-  undefined8 *in_x8;
   String16 aSStack_50 [8];
   long *local_48;
   long *local_40;
@@ -327,7 +326,7 @@ void __thiscall OVR::OS::Telemetry::UsageState::connectToPowerManagerService(Usa
   plVar2 = local_40;
   if (local_40 == (long *)0x0) {
     __android_log_print(6,"TelemetryService","Failed to get the default service manager");
-    *in_x8 = 0;
+    *param_1 = 0;
   }
   else {
     android::String16::String16(aSStack_50,"power");
@@ -335,7 +334,7 @@ void __thiscall OVR::OS::Telemetry::UsageState::connectToPowerManagerService(Usa
     android::String16::~String16(aSStack_50);
     if (local_48 == (long *)0x0) {
       __android_log_print(6,"TelemetryService","Failed to connect to the service");
-      *in_x8 = 0;
+      *param_1 = 0;
     }
     else {
       android::IPowerManager::asInterface((sp *)&local_48);
@@ -355,11 +354,12 @@ void __thiscall OVR::OS::Telemetry::UsageState::connectToPowerManagerService(Usa
 }
 
 
-// ==== 0010fc58  getIsMounted  size=276
+// ==== 0010fc58  OVR::OS::Telemetry::UsageState::getIsMounted  size=276
 
 /* OVR::OS::Telemetry::UsageState::getIsMounted(bool&) */
 
-undefined8 __thiscall OVR::OS::Telemetry::UsageState::getIsMounted(UsageState *this,bool *param_1)
+undefined8 __thiscall
+OVR::OS::Telemetry::UsageState::getIsMounted(undefined8 param_1_00,undefined8 param_2)
 
 {
   ulong uVar1;
@@ -400,7 +400,7 @@ undefined8 __thiscall OVR::OS::Telemetry::UsageState::getIsMounted(UsageState *t
   else {
     bVar3 = false;
   }
-  *param_1 = bVar3;
+  *(bool *)param_2 = bVar3;
   if ((local_40[0] & 1) != 0) {
     operator_delete(local_30);
   }
@@ -418,33 +418,34 @@ undefined8 __thiscall OVR::OS::Telemetry::UsageState::getIsMounted(UsageState *t
 }
 
 
-// ==== 0010fd6c  getIsInteractive  size=148
+// ==== 0010fd6c  OVR::OS::Telemetry::UsageState::getIsInteractive  size=148
 
 /* OVR::OS::Telemetry::UsageState::getIsInteractive(bool&) */
 
-bool __thiscall OVR::OS::Telemetry::UsageState::getIsInteractive(UsageState *this,bool *param_1)
+bool __thiscall
+OVR::OS::Telemetry::UsageState::getIsInteractive(undefined8 param_1_00,undefined8 param_2)
 
 {
   long lVar1;
   bool bVar2;
   int iVar3;
-  long lVar4;
-  undefined8 local_30;
+  long *local_30;
+  long local_28;
   
   lVar1 = tpidr_el0;
-  lVar4 = *(long *)(lVar1 + 0x28);
-  connectToPowerManagerService(this);
+  local_28 = *(long *)(lVar1 + 0x28);
+  connectToPowerManagerService(&local_30);
   if (local_30 == (long *)0x0) {
     bVar2 = false;
   }
   else {
-    iVar3 = (**(code **)(*local_30 + 0x58))(local_30,param_1);
+    iVar3 = (**(code **)(*local_30 + 0x58))(local_30,param_2);
     bVar2 = iVar3 == 0;
     if (local_30 != (long *)0x0) {
       android::RefBase::decStrong((void *)((long)local_30 + *(long *)(*local_30 + -0x18)));
     }
   }
-  if (*(long *)(lVar1 + 0x28) == lVar4) {
+  if (*(long *)(lVar1 + 0x28) == local_28) {
     return bVar2;
   }
                     /* WARNING: Subroutine does not return */
@@ -452,18 +453,18 @@ bool __thiscall OVR::OS::Telemetry::UsageState::getIsInteractive(UsageState *thi
 }
 
 
-// ==== 0010fe00  ~UsageState  size=4
+// ==== 0010fe00  OVR::OS::Telemetry::UsageState::~UsageState  size=4
 
 /* OVR::OS::Telemetry::UsageState::~UsageState() */
 
-void __thiscall OVR::OS::Telemetry::UsageState::~UsageState(UsageState *this)
+void __thiscall OVR::OS::Telemetry::UsageState::~UsageState(void)
 
 {
   return;
 }
 
 
-// ==== 0010fe04  ~UsageState  size=4
+// ==== 0010fe04  OVR::OS::Telemetry::UsageState::~UsageState  size=4
 
 /* OVR::OS::Telemetry::UsageState::~UsageState() */
 
@@ -475,7 +476,7 @@ void __thiscall OVR::OS::Telemetry::UsageState::~UsageState(UsageState *this)
 }
 
 
-// ==== 0010fe08  Features  size=12
+// ==== 0010fe08  Json::Features::Features  size=12
 
 /* Json::Features::Features() */
 
@@ -487,7 +488,7 @@ void __thiscall Json::Features::Features(Features *this)
 }
 
 
-// ==== 0010fe14  all  size=8
+// ==== 0010fe14  Json::Features::all  size=8
 
 /* Json::Features::all() */
 
@@ -498,7 +499,7 @@ undefined8 Json::Features::all(void)
 }
 
 
-// ==== 0010fe1c  strictMode  size=8
+// ==== 0010fe1c  Json::Features::strictMode  size=8
 
 /* Json::Features::strictMode() */
 
@@ -509,7 +510,7 @@ undefined8 Json::Features::strictMode(void)
 }
 
 
-// ==== 0010fe24  Reader  size=52
+// ==== 0010fe24  Json::Reader::Reader  size=52
 
 /* Json::Reader::Reader() */
 
@@ -523,75 +524,84 @@ void __thiscall Json::Reader::Reader(Reader *this)
 }
 
 
-// ==== 0010fe58  Reader  size=56
+// ==== 0010fe58  Json::Reader::Reader  size=56
 
 /* Json::Reader::Reader(Json::Features const&) */
 
-void __thiscall Json::Reader::Reader(Reader *this,Features *param_1)
+void __thiscall Json::Reader::Reader(Reader *this,undefined4 *param_1)
 
 {
   undefined4 uVar1;
   
   memset(this,0,0xb8);
-  uVar1 = *(undefined4 *)param_1;
+  uVar1 = *param_1;
   this[0xbc] = (Reader)0x0;
   *(undefined4 *)(this + 0xb8) = uVar1;
   return;
 }
 
 
-// ==== 0010fe90  parse  size=96
+// ==== 0010fe90  Json::Reader::parse  size=96
 
 /* Json::Reader::parse(std::string const&, Json::Value&, bool) */
 
-void __thiscall Json::Reader::parse(Reader *this,string *param_1,Value *param_2,bool param_3)
+uint __thiscall
+Json::Reader::parse(Reader *this,string *param_1,Value *param_2,uint param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  Reader *pRVar1;
-  ulong uVar2;
+  uint uVar1;
+  Reader *pRVar2;
+  ulong uVar3;
   
   std::string::operator=((string *)(this + 0x60),param_1);
   if (((byte)this[0x60] & 1) == 0) {
-    pRVar1 = this + 0x61;
-    uVar2 = (ulong)((byte)this[0x60] >> 1);
+    pRVar2 = this + 0x61;
+    uVar3 = (ulong)((byte)this[0x60] >> 1);
   }
   else {
-    uVar2 = *(ulong *)(this + 0x68);
-    pRVar1 = *(Reader **)(this + 0x70);
+    uVar3 = *(ulong *)(this + 0x68);
+    pRVar2 = *(Reader **)(this + 0x70);
   }
-  parse(this,(char *)pRVar1,(char *)(pRVar1 + uVar2),param_2,param_3);
-  return;
+  uVar1 = parse(this,pRVar2,pRVar2 + uVar3,param_2,(ulong)(param_3 & 1),param_5,param_6,param_7);
+  return uVar1;
 }
 
 
-// ==== 0010fef0  parse  size=380
+// ==== 0010fef0  Json::Reader::parse  size=380
 
 /* Json::Reader::parse(char const*, char const*, Json::Value&, bool) */
 
 uint __thiscall
-Json::Reader::parse(Reader *this,char *param_1,char *param_2,Value *param_3,bool param_4)
+Json::Reader::parse(Reader *this,undefined8 param_1,undefined8 param_2,Value *param_3,
+                   undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   Reader *pRVar1;
   long lVar2;
-  uint uVar3;
-  ulong uVar4;
+  bool bVar3;
+  uint uVar4;
+  undefined8 extraout_x1;
+  undefined8 uVar5;
+  Value *pVVar6;
   string local_88 [16];
   void *local_78;
   Value *local_70;
-  char *local_68;
-  char *pcStack_60;
+  undefined8 local_68;
+  undefined8 uStack_60;
   long local_58;
   
   lVar2 = tpidr_el0;
   local_58 = *(long *)(lVar2 + 0x28);
   pRVar1 = this + 0xa0;
-  *(char **)(this + 0x78) = param_1;
-  *(char **)(this + 0x80) = param_2;
-  *(char **)(this + 0x88) = param_1;
+  *(undefined8 *)(this + 0x78) = param_1;
+  *(undefined8 *)(this + 0x80) = param_2;
+  *(undefined8 *)(this + 0x88) = param_1;
   *(undefined8 *)(this + 0x90) = 0;
   *(undefined8 *)(this + 0x98) = 0;
-  this[0xbc] = (Reader)(this[0xb8] != (Reader)0x0 && param_4);
+  this[0xbc] = (Reader)(this[0xb8] != (Reader)0x0 & (byte)param_4);
+  uVar5 = param_2;
+  pVVar6 = param_3;
   std::string::assign((char *)pRVar1);
   std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::clear
             ((__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *)
@@ -603,42 +613,44 @@ Json::Reader::parse(Reader *this,char *param_1,char *param_2,Value *param_3,bool
   local_70 = param_3;
   std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back
             ((deque<Json::Value*,std::allocator<Json::Value*>> *)this,&local_70);
-  uVar3 = readValue(this);
-  skipCommentTokens(this,(Token *)&local_70);
+  uVar4 = readValue(this,extraout_x1,uVar5,pVVar6,param_4,param_5,param_6,param_7);
+  skipCommentTokens(this,(int *)&local_70);
   if (this[0xbc] != (Reader)0x0) {
     if (((byte)*pRVar1 & 1) == 0) {
       if ((byte)*pRVar1 >> 1 == 0) goto LAB_0010ffd4;
     }
     else if (*(long *)(this + 0xa8) == 0) goto LAB_0010ffd4;
-    Value::setComment(param_3,pRVar1,2);
+    Value::setComment(param_3,(byte *)pRVar1,2);
   }
 LAB_0010ffd4:
-  if (((this[0xb9] != (Reader)0x0) && (uVar4 = Value::isArray(param_3), (uVar4 & 1) == 0)) &&
-     (uVar4 = Value::isObject(param_3), (uVar4 & 1) == 0)) {
+  if (((this[0xb9] != (Reader)0x0) && (bVar3 = Value::isArray(param_3), !bVar3)) &&
+     (bVar3 = Value::isObject(param_3), !bVar3)) {
     local_70 = (Value *)CONCAT44(local_70._4_4_,0xd);
     local_68 = param_1;
-    pcStack_60 = param_2;
+    uStack_60 = param_2;
     std::string::string<decltype(nullptr)>
               (local_88,"A valid JSON document must be either an array or an object value.");
-    addError(this,local_88,(Token *)&local_70,(char *)0x0);
+    addError(this,local_88,&local_70,0);
     if (((byte)local_88[0] & 1) != 0) {
       operator_delete(local_78);
     }
-    uVar3 = 0;
+    uVar4 = 0;
   }
   if (*(long *)(lVar2 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return uVar3 & 1;
+  return uVar4 & 1;
 }
 
 
-// ==== 0011006c  parse  size=156
+// ==== 0011006c  Json::Reader::parse  size=156
 
 /* Json::Reader::parse(std::istream&, Json::Value&, bool) */
 
-uint __thiscall Json::Reader::parse(Reader *this,istream *param_1,Value *param_2,bool param_3)
+uint __thiscall
+Json::Reader::parse(Reader *this,istream *param_1,Value *param_2,uint param_3,undefined8 param_4,
+                   undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   long lVar1;
@@ -652,8 +664,8 @@ uint __thiscall Json::Reader::parse(Reader *this,istream *param_1,Value *param_2
   local_50[1] = 0;
   local_40 = (void *)0x0;
   local_50[0] = 0;
-  std::getline<char,std::char_traits<char>,std::allocator<char>>(param_1,(string *)local_50,-1);
-  uVar2 = parse(this,(string *)local_50,param_2,param_3);
+  std::getline<char,std::char_traits<char>,std::allocator<char>>(param_1,(byte *)local_50,0xff);
+  uVar2 = parse(this,(string *)local_50,param_2,param_3 & 1,param_4,param_5,param_6,param_7);
   if ((local_50[0] & 1) != 0) {
     operator_delete(local_40);
   }
@@ -665,14 +677,13 @@ uint __thiscall Json::Reader::parse(Reader *this,istream *param_1,Value *param_2
 }
 
 
-// ==== 00110108  getline<char,std::char_traits<char>,std::allocator<char>>  size=320
+// ==== 00110108  std::getline<char,std::char_traits<char>,std::allocator<char>>  size=320
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::istream& std::getline<char, std::char_traits<char>, std::allocator<char> >(std::istream&,
    std::string&, char) */
 
 istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
-                    (istream *param_1,string *param_2,char param_3)
+                    (istream *param_1,byte *param_2,byte param_3)
 
 {
   byte *pbVar1;
@@ -686,12 +697,20 @@ istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
   local_48 = *(long *)(lVar2 + 0x28);
   std::istream::sentry::sentry(local_50,param_1,true);
   if (local_50[0] != (sentry)0x0) {
-    if (((byte)*param_2 & 1) == 0) {
-      *(undefined2 *)param_2 = 0;
+    if ((*param_2 & 1) == 0) {
+      param_2[0] = 0;
+      param_2[1] = 0;
     }
     else {
       **(undefined1 **)(param_2 + 0x10) = 0;
-      *(undefined8 *)(param_2 + 8) = 0;
+      param_2[8] = 0;
+      param_2[9] = 0;
+      param_2[10] = 0;
+      param_2[0xb] = 0;
+      param_2[0xc] = 0;
+      param_2[0xd] = 0;
+      param_2[0xe] = 0;
+      param_2[0xf] = 0;
     }
     do {
       plVar4 = *(long **)(param_1 + *(long *)(*(long *)param_1 + -0x18) + 0x28);
@@ -704,8 +723,8 @@ istream * std::getline<char,std::char_traits<char>,std::allocator<char>>
         plVar4[3] = (long)(pbVar1 + 1);
         uVar3 = (uint)*pbVar1;
       }
-      if (((uVar3 & 0xff) == (uint)(byte)param_3) ||
-         ((std::string::push_back((char)param_2), ((byte)*param_2 & 1) != 0 &&
+      if (((uVar3 & 0xff) == (uint)param_3) ||
+         ((std::string::push_back((char)param_2), (*param_2 & 1) != 0 &&
           (*(long *)(param_2 + 8) == -0x11)))) goto LAB_00110200;
     } while( true );
   }
@@ -721,23 +740,27 @@ LAB_00110200:
 }
 
 
-// ==== 00110248  readValue  size=1260
+// ==== 00110248  Json::Reader::readValue  size=1260
 
 /* Json::Reader::readValue() */
 
-uint __thiscall Json::Reader::readValue(Reader *this)
+uint __thiscall
+Json::Reader::readValue
+          (Reader *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   Reader RVar1;
   long lVar2;
-  uint uVar3;
+  bool bVar3;
+  uint uVar4;
   Value *this_00;
-  ulong uVar4;
   ulong uVar5;
-  long lVar6;
-  Reader *pRVar7;
+  ulong uVar6;
+  long lVar7;
   Reader *pRVar8;
-  undefined4 local_108 [2];
+  Reader *pRVar9;
+  int local_108 [2];
   long local_100;
   long local_f8;
   string local_f0 [16];
@@ -750,30 +773,30 @@ uint __thiscall Json::Reader::readValue(Reader *this)
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
-  skipCommentTokens(this,(Token *)local_108);
+  skipCommentTokens(this,local_108);
   if (this[0xbc] != (Reader)0x0) {
-    pRVar8 = this + 0xa0;
-    RVar1 = *pRVar8;
+    pRVar9 = this + 0xa0;
+    RVar1 = *pRVar9;
     if (((byte)RVar1 & 1) == 0) {
       if ((byte)RVar1 >> 1 != 0) {
 LAB_00110290:
         if (((byte)RVar1 & 1) == 0) {
-          pRVar7 = this + 0xa1;
-          uVar4 = (ulong)((byte)RVar1 >> 1);
+          pRVar8 = this + 0xa1;
+          uVar5 = (ulong)((byte)RVar1 >> 1);
         }
         else {
-          pRVar7 = *(Reader **)(this + 0xb0);
-          uVar4 = *(ulong *)(this + 0xa8);
+          pRVar8 = *(Reader **)(this + 0xb0);
+          uVar5 = *(ulong *)(this + 0xa8);
         }
         do {
-          uVar5 = uVar4;
-          if (uVar5 == 0) goto LAB_001102f8;
-        } while (((byte)pRVar7[uVar5 - 1] < 0x10) &&
-                (uVar4 = uVar5 - 1, (1 << (ulong)((byte)pRVar7[uVar5 - 1] & 0x1f) & 0x2400U) != 0));
-        if (uVar5 - 1 == 0xffffffffffffffff) {
+          uVar6 = uVar5;
+          if (uVar6 == 0) goto LAB_001102f8;
+        } while (((byte)pRVar8[uVar6 - 1] < 0x10) &&
+                (uVar5 = uVar6 - 1, (1 << (ulong)((byte)pRVar8[uVar6 - 1] & 0x1f) & 0x2400U) != 0));
+        if (uVar6 - 1 == 0xffffffffffffffff) {
 LAB_001102f8:
           if (((byte)RVar1 & 1) == 0) {
-            *(undefined2 *)pRVar8 = 0;
+            *(undefined2 *)pRVar9 = 0;
           }
           else {
             **(undefined1 **)(this + 0xb0) = 0;
@@ -781,148 +804,150 @@ LAB_001102f8:
           }
         }
         else {
-          std::string::erase((ulong)pRVar8,uVar5);
+          std::string::erase((ulong)pRVar9,uVar6);
         }
-        uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-        Value::setComment(*(undefined8 *)
-                           (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                           (uVar4 & 0x1ff) * 8),pRVar8,0);
-        std::string::assign((char *)pRVar8);
+        param_2 = 0;
+        uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+        Value::setComment(*(Value **)
+                           (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                           (uVar5 & 0x1ff) * 8),(byte *)pRVar9,0);
+        std::string::assign((char *)pRVar9);
       }
     }
     else if (*(long *)(this + 0xa8) != 0) goto LAB_00110290;
   }
   switch(local_108[0]) {
   case 1:
-    uVar3 = readObject(this,(Token *)local_108);
-    goto LAB_001103d4;
+    uVar4 = readObject(this,(long)local_108,param_2,param_3,param_4,param_5,param_6,param_7);
+    break;
   default:
 switchD_00110374_caseD_2:
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
-                (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                (uVar4 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+                (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                (uVar5 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetLimit
               (*(Value **)
-                (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                (uVar4 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
+                (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                (uVar5 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
     std::string::string<decltype(nullptr)>
               (local_f0,"Syntax error: value, object or array expected.");
-    addError(this,local_f0,(Token *)local_108,(char *)0x0);
+    addError(this,local_f0,(undefined8 *)local_108,0);
     if (((byte)local_f0[0] & 1) != 0) {
       operator_delete(local_e0);
     }
-    uVar3 = 0;
+    uVar4 = 0;
     goto LAB_00110708;
   case 3:
-    uVar3 = readArray(this,(Token *)local_108);
-LAB_001103d4:
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-    lVar6 = *(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8));
-    local_f8 = *(long *)(this + 0x88);
-LAB_001106bc:
-    Value::setOffsetLimit
-              (*(Value **)(lVar6 + (uVar4 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
+    uVar4 = readArray(this,(long)local_108);
     break;
   case 5:
-    uVar3 = decodeString(this,(Token *)local_108);
-    break;
+    bVar3 = decodeString(this,(undefined8 *)local_108);
+    goto LAB_0011061c;
   case 6:
-    uVar3 = decodeNumber(this,(Token *)local_108);
-    break;
+    bVar3 = decodeNumber(this,(undefined8 *)local_108);
+LAB_0011061c:
+    uVar4 = (uint)bVar3;
+    goto LAB_001106d0;
   case 7:
-    uVar3 = 1;
-    Value::Value(aVStack_60,true);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar4 = 1;
+    Value::Value(aVStack_60,1);
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
-                      (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar4 & 0x1ff) * 8),aVStack_60);
+                      (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                      (uVar5 & 0x1ff) * 8),(undefined8 *)aVStack_60);
     Value::~Value(aVStack_60);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
-                (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                (uVar4 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-    lVar6 = *(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8));
+                (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                (uVar5 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    lVar7 = *(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8));
     goto LAB_001106bc;
   case 8:
-    Value::Value(aVStack_88,false);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    Value::Value(aVStack_88,0);
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
-                      (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar4 & 0x1ff) * 8),aVStack_88);
+                      (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                      (uVar5 & 0x1ff) * 8),(undefined8 *)aVStack_88);
     this_00 = aVStack_88;
     goto LAB_00110438;
   case 9:
     Value::Value(aVStack_b0,0);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
-                      (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar4 & 0x1ff) * 8),aVStack_b0);
+                      (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                      (uVar5 & 0x1ff) * 8),(undefined8 *)aVStack_b0);
     this_00 = aVStack_b0;
 LAB_00110438:
     Value::~Value(this_00);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
-                (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                (uVar4 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-    lVar6 = *(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8));
+                (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                (uVar5 & 0x1ff) * 8),local_100 - *(long *)(this + 0x78));
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    lVar7 = *(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8));
 LAB_00110540:
     Value::setOffsetLimit
-              (*(Value **)(lVar6 + (uVar4 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
-    uVar3 = 1;
-    break;
+              (*(Value **)(lVar7 + (uVar5 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
+    uVar4 = 1;
+    goto LAB_001106d0;
   case 10:
     if (this[0xba] == (Reader)0x0) goto switchD_00110374_caseD_2;
     *(long *)(this + 0x88) = *(long *)(this + 0x88) + -1;
     Value::Value(aVStack_d8,0);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
-                      (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar4 & 0x1ff) * 8),aVStack_d8);
+                      (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                      (uVar5 & 0x1ff) * 8),(undefined8 *)aVStack_d8);
     Value::~Value(aVStack_d8);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
-                (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) +
-                (uVar4 & 0x1ff) * 8),*(long *)(this + 0x88) + ~*(ulong *)(this + 0x78));
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-    lVar6 = *(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8));
+                (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                (uVar5 & 0x1ff) * 8),*(long *)(this + 0x88) + ~*(ulong *)(this + 0x78));
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    lVar7 = *(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8));
     local_f8 = *(long *)(this + 0x88);
     goto LAB_00110540;
   }
+  uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+  lVar7 = *(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8));
+  local_f8 = *(long *)(this + 0x88);
+LAB_001106bc:
+  Value::setOffsetLimit(*(Value **)(lVar7 + (uVar5 & 0x1ff) * 8),local_f8 - *(long *)(this + 0x78));
+LAB_001106d0:
   if (this[0xbc] != (Reader)0x0) {
     *(undefined8 *)(this + 0x90) = *(undefined8 *)(this + 0x88);
-    uVar4 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     *(undefined8 *)(this + 0x98) =
          *(undefined8 *)
-          (*(long *)(*(long *)(this + 8) + (uVar4 >> 6 & 0x3fffffffffffff8)) + (uVar4 & 0x1ff) * 8);
+          (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) + (uVar5 & 0x1ff) * 8);
   }
 LAB_00110708:
   if (*(long *)(lVar2 + 0x28) == local_38) {
-    return uVar3 & 1;
+    return uVar4 & 1;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00110734  skipCommentTokens  size=84
+// ==== 00110734  Json::Reader::skipCommentTokens  size=84
 
 /* Json::Reader::skipCommentTokens(Json::Reader::Token&) */
 
-void __thiscall Json::Reader::skipCommentTokens(Reader *this,Token *param_1)
+void __thiscall Json::Reader::skipCommentTokens(Reader *this,int *param_1)
 
 {
   if (this[0xb8] != (Reader)0x0) {
     do {
       readToken(this,param_1);
-    } while (*(int *)param_1 == 0xc);
+    } while (*param_1 == 0xc);
     return;
   }
   readToken(this,param_1);
@@ -930,12 +955,12 @@ void __thiscall Json::Reader::skipCommentTokens(Reader *this,Token *param_1)
 }
 
 
-// ==== 00110788  addError  size=148
+// ==== 00110788  Json::Reader::addError  size=148
 
 /* Json::Reader::addError(std::string const&, Json::Reader::Token&, char const*) */
 
 undefined8 __thiscall
-Json::Reader::addError(Reader *this,string *param_1,Token *param_2,char *param_3)
+Json::Reader::addError(Reader *this,string *param_1,undefined8 *param_2,undefined8 param_3)
 
 {
   long lVar1;
@@ -944,22 +969,22 @@ Json::Reader::addError(Reader *this,string *param_1,Token *param_2,char *param_3
   undefined8 local_60;
   ulong local_58 [2];
   void *local_48;
-  char *local_40;
+  undefined8 local_40;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
   local_58[1] = 0;
   local_48 = (void *)0x0;
-  local_60 = *(undefined8 *)(param_2 + 0x10);
-  uStack_68 = *(undefined8 *)(param_2 + 8);
-  local_70 = *(undefined8 *)param_2;
+  local_60 = param_2[2];
+  uStack_68 = param_2[1];
+  local_70 = *param_2;
   local_58[0] = 0;
   std::string::operator=((string *)local_58,param_1);
   local_40 = param_3;
   std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::push_back
             ((deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *)(this + 0x30)
-             ,(ErrorInfo *)&local_70);
+             ,&local_70);
   if ((local_58[0] & 1) != 0) {
     operator_delete(local_48);
   }
@@ -971,7 +996,7 @@ Json::Reader::addError(Reader *this,string *param_1,Token *param_2,char *param_3
 }
 
 
-// ==== 0011081c  string<decltype(nullptr)>  size=152
+// ==== 0011081c  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -1009,7 +1034,7 @@ LAB_00110898:
 }
 
 
-// ==== 001108b4  currentValue  size=40
+// ==== 001108b4  Json::Reader::currentValue  size=40
 
 /* Json::Reader::currentValue() */
 
@@ -1024,27 +1049,34 @@ undefined8 __thiscall Json::Reader::currentValue(Reader *this)
 }
 
 
-// ==== 001108dc  readObject  size=920
+// ==== 001108dc  Json::Reader::readObject  size=920
 
 /* Json::Reader::readObject(Json::Reader::Token&) */
 
-undefined4 __thiscall Json::Reader::readObject(Reader *this,Token *param_1)
+undefined4 __thiscall
+Json::Reader::readObject
+          (Reader *this,long param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   long lVar1;
   int iVar2;
-  ulong uVar3;
-  undefined4 uVar4;
+  uint uVar3;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  Value *pVVar4;
+  ulong uVar5;
+  undefined4 uVar6;
   int local_f8 [6];
   Value local_e0 [16];
   undefined1 *local_d0;
-  Value *local_c8;
+  ulong local_c8;
   ulong uStack_c0;
   undefined1 *local_b8;
-  int local_b0 [4];
+  double local_b0 [2];
   undefined1 *local_a0;
   Value aVStack_88 [40];
-  Value *local_60;
+  ulong local_60;
   ulong uStack_58;
   undefined1 *local_50;
   long local_48;
@@ -1053,34 +1085,34 @@ undefined4 __thiscall Json::Reader::readObject(Reader *this,Token *param_1)
   local_48 = *(long *)(lVar1 + 0x28);
   uStack_58 = 0;
   local_50 = (undefined1 *)0x0;
-  local_60 = (Value *)0x0;
+  local_60 = 0;
   Value::Value(aVStack_88,7);
-  uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+  uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
   Value::operator=(*(Value **)
-                    (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                    (uVar3 & 0x1ff) * 8),aVStack_88);
+                    (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+                    (uVar5 & 0x1ff) * 8),(undefined8 *)aVStack_88);
   Value::~Value(aVStack_88);
-  uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+  uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
   Value::setOffsetStart
             (*(Value **)
-              (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-              (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
+              (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
+              (uVar5 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
   do {
     do {
-      readToken(this,(Token *)local_f8);
+      readToken(this,local_f8);
       iVar2 = local_f8[0];
     } while (local_f8[0] == 0xc);
     if (local_f8[0] == 2) {
-      uVar3 = (ulong)local_60 >> 1 & 0x7f;
-      if (((ulong)local_60 & 1) != 0) {
-        uVar3 = uStack_58;
+      uVar5 = local_60 >> 1 & 0x7f;
+      if ((local_60 & 1) != 0) {
+        uVar5 = uStack_58;
       }
-      if (uVar3 != 0) {
+      if (uVar5 != 0) {
         std::string::assign((char *)&local_60);
 LAB_00110b58:
         std::string::string<decltype(nullptr)>
                   ((string *)local_b0,"Missing \'}\' or object member name");
-        addError(this,(string *)local_b0,(Token *)local_f8,(char *)0x0);
+        addError(this,(string *)local_b0,(undefined8 *)local_f8,0);
         recoverFromError(this,2);
         local_b8 = local_a0;
 joined_r0x00110b8c:
@@ -1089,7 +1121,7 @@ LAB_00110c14:
           operator_delete(local_b8);
         }
 LAB_00110c18:
-        uVar4 = 0;
+        uVar6 = 0;
         goto LAB_00110c1c;
       }
       break;
@@ -1098,13 +1130,15 @@ LAB_00110c18:
     if (iVar2 == 6) {
       if (this[0xbb] == (Reader)0x0) goto LAB_00110b58;
       Value::Value((Value *)local_b0,0);
-      uVar3 = decodeNumber(this,(Token *)local_f8,(Value *)local_b0);
-      if ((uVar3 & 1) != 0) {
-        Value::asString();
-        if (((ulong)local_60 & 1) != 0) {
+      pVVar4 = (Value *)local_b0;
+      uVar5 = decodeNumber(this,(undefined8 *)local_f8,pVVar4);
+      if ((uVar5 & 1) != 0) {
+        Value::asString((string *)&local_c8,local_b0,extraout_x1,pVVar4,param_3,param_4,param_5,
+                        param_6,param_7);
+        if ((local_60 & 1) != 0) {
           *local_50 = 0;
           uStack_58 = 0;
-          if (((ulong)local_60 & 1) != 0) {
+          if ((local_60 & 1) != 0) {
             operator_delete(local_50);
           }
         }
@@ -1119,154 +1153,162 @@ LAB_00110c18:
       goto LAB_00110c18;
     }
     if (iVar2 != 5) goto LAB_00110b58;
-    uVar3 = decodeString(this,(Token *)local_f8,(string *)&local_60);
-    if ((uVar3 & 1) == 0) {
+    pVVar4 = (Value *)&local_60;
+    uVar5 = decodeString(this,(undefined8 *)local_f8,(char *)pVVar4);
+    if ((uVar5 & 1) == 0) {
 LAB_00110b20:
       recoverFromError(this,2);
       goto LAB_00110c18;
     }
 LAB_00110a64:
-    readToken(this,(Token *)local_b0);
-    if (local_b0[0] != 0xb) {
+    readToken(this,(undefined4 *)local_b0);
+    if (local_b0[0]._0_4_ != 0xb) {
       std::string::string<decltype(nullptr)>
                 ((string *)&local_c8,"Missing \':\' after object member name");
-      addError(this,(string *)&local_c8,(Token *)local_b0,(char *)0x0);
+      addError(this,(string *)&local_c8,local_b0,0);
       recoverFromError(this,2);
-      if (((ulong)local_c8 & 1) == 0) goto LAB_00110c18;
+      if ((local_c8 & 1) == 0) goto LAB_00110c18;
       goto LAB_00110c14;
     }
-    uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-    local_c8 = (Value *)Value::operator[](*(Value **)
-                                           (*(long *)(*(long *)(this + 8) +
-                                                     (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                                           (uVar3 & 0x1ff) * 8),(string *)&local_60);
+    uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+    local_c8 = Value::operator[](*(Value **)
+                                  (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8))
+                                  + (uVar5 & 0x1ff) * 8),(byte *)&local_60);
     std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back
               ((deque<Json::Value*,std::allocator<Json::Value*>> *)this,&local_c8);
-    uVar3 = readValue(this);
+    uVar3 = readValue(this,extraout_x1_00,pVVar4,param_3,param_4,param_5,param_6,param_7);
     std::deque<Json::Value*,std::allocator<Json::Value*>>::pop_back
               ((deque<Json::Value*,std::allocator<Json::Value*>> *)this);
     if ((uVar3 & 1) == 0) goto LAB_00110b20;
-    readToken(this,(Token *)&local_c8);
+    readToken(this,(undefined4 *)&local_c8);
     if ((0xc < (uint)local_c8) || ((1 << (ulong)((uint)local_c8 & 0x1f) & 0x1404U) == 0)) {
       std::string::string<decltype(nullptr)>
                 ((string *)local_e0,"Missing \',\' or \'}\' in object declaration");
-      addError(this,(string *)local_e0,(Token *)&local_c8,(char *)0x0);
+      addError(this,(string *)local_e0,&local_c8,0);
       recoverFromError(this,2);
       local_b8 = local_d0;
       local_b0[0]._0_1_ = local_e0[0];
       goto joined_r0x00110b8c;
     }
     while ((uint)local_c8 == 0xc) {
-      readToken(this,(Token *)&local_c8);
+      readToken(this,(undefined4 *)&local_c8);
     }
   } while ((uint)local_c8 != 2);
-  uVar4 = 1;
+  uVar6 = 1;
 LAB_00110c1c:
-  if (((ulong)local_60 & 1) != 0) {
+  if ((local_60 & 1) != 0) {
     operator_delete(local_50);
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return uVar4;
+    return uVar6;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00110c74  readArray  size=516
+// ==== 00110c74  Json::Reader::readArray  size=516
 
 /* Json::Reader::readArray(Json::Reader::Token&) */
 
-void __thiscall Json::Reader::readArray(Reader *this,Token *param_1)
+void __thiscall Json::Reader::readArray(Reader *this,long param_1)
 
 {
   byte *pbVar1;
   long lVar2;
   byte *pbVar3;
-  undefined8 uVar4;
-  ulong uVar5;
-  byte bVar6;
-  int iVar7;
+  uint uVar4;
+  undefined8 uVar5;
+  undefined8 extraout_x1;
+  undefined8 in_x2;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  ulong uVar6;
+  byte bVar7;
+  int iVar8;
   string local_90 [16];
   void *local_80;
-  Value *local_78 [3];
+  undefined8 local_78 [3];
   Value aVStack_60 [40];
   long local_38;
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
   Value::Value(aVStack_60,6);
-  uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+  uVar6 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
   Value::operator=(*(Value **)
-                    (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
-                    (uVar5 & 0x1ff) * 8),aVStack_60);
+                    (*(long *)(*(long *)(this + 8) + (uVar6 >> 6 & 0x3fffffffffffff8)) +
+                    (uVar6 & 0x1ff) * 8),(undefined8 *)aVStack_60);
   Value::~Value(aVStack_60);
-  uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+  uVar6 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
   Value::setOffsetStart
             (*(Value **)
-              (*(long *)(*(long *)(this + 8) + (uVar5 >> 6 & 0x3fffffffffffff8)) +
-              (uVar5 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
+              (*(long *)(*(long *)(this + 8) + (uVar6 >> 6 & 0x3fffffffffffff8)) +
+              (uVar6 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
   pbVar1 = *(byte **)(this + 0x88);
   pbVar3 = pbVar1;
   while (pbVar1 != *(byte **)(this + 0x80)) {
-    bVar6 = *pbVar1;
-    if ((0x20 < bVar6) || ((1L << ((ulong)bVar6 & 0x3f) & 0x100002600U) == 0)) goto LAB_00110d58;
+    bVar7 = *pbVar1;
+    if ((0x20 < bVar7) || ((1L << ((ulong)bVar7 & 0x3f) & 0x100002600U) == 0)) goto LAB_00110d58;
     pbVar1 = pbVar1 + 1;
     *(byte **)(this + 0x88) = pbVar1;
     pbVar3 = *(byte **)(this + 0x80);
   }
-  bVar6 = *pbVar3;
+  bVar7 = *pbVar3;
 LAB_00110d58:
-  if (bVar6 == 0x5d) {
-    readToken(this,(Token *)local_78);
+  if (bVar7 == 0x5d) {
+    readToken(this,(undefined4 *)local_78);
 LAB_00110e3c:
-    uVar4 = 1;
+    uVar5 = 1;
   }
   else {
-    iVar7 = 0;
+    iVar8 = 0;
     do {
-      uVar5 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
-      local_78[0] = (Value *)Value::operator[](*(Value **)
-                                                (*(long *)(*(long *)(this + 8) +
-                                                          (uVar5 >> 6 & 0x3fffffffffffff8)) +
-                                                (uVar5 & 0x1ff) * 8),iVar7);
+      uVar6 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
+      local_78[0] = Value::operator[](*(Value **)
+                                       (*(long *)(*(long *)(this + 8) +
+                                                 (uVar6 >> 6 & 0x3fffffffffffff8)) +
+                                       (uVar6 & 0x1ff) * 8),iVar8);
       std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back
                 ((deque<Json::Value*,std::allocator<Json::Value*>> *)this,local_78);
-      uVar5 = readValue(this);
+      uVar4 = readValue(this,extraout_x1,in_x2,in_x3,in_x4,in_x5,in_x6,in_x7);
       std::deque<Json::Value*,std::allocator<Json::Value*>>::pop_back
                 ((deque<Json::Value*,std::allocator<Json::Value*>> *)this);
-      if ((uVar5 & 1) == 0) {
+      if ((uVar4 & 1) == 0) {
         recoverFromError(this,4);
         goto LAB_00110e34;
       }
-      iVar7 = iVar7 + 1;
+      iVar8 = iVar8 + 1;
       do {
-        readToken(this,(Token *)local_78);
+        readToken(this,(undefined4 *)local_78);
       } while ((int)local_78[0] == 0xc);
       if ((int)local_78[0] == 4) goto LAB_00110e3c;
     } while ((int)local_78[0] == 10);
     std::string::string<decltype(nullptr)>(local_90,"Missing \',\' or \']\' in array declaration");
-    addError(this,local_90,(Token *)local_78,(char *)0x0);
+    addError(this,local_90,local_78,0);
     recoverFromError(this,4);
     if (((byte)local_90[0] & 1) != 0) {
       operator_delete(local_80);
     }
 LAB_00110e34:
-    uVar4 = 0;
+    uVar5 = 0;
   }
   if (*(long *)(lVar2 + 0x28) == local_38) {
     return;
   }
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar4);
+  __stack_chk_fail(uVar5);
 }
 
 
-// ==== 00110e78  decodeNumber  size=300
+// ==== 00110e78  Json::Reader::decodeNumber  size=300
 
 /* Json::Reader::decodeNumber(Json::Reader::Token&) */
 
-bool __thiscall Json::Reader::decodeNumber(Reader *this,Token *param_1)
+bool __thiscall Json::Reader::decodeNumber(Reader *this,undefined8 *param_1)
 
 {
   bool bVar1;
@@ -1282,22 +1324,22 @@ bool __thiscall Json::Reader::decodeNumber(Reader *this,Token *param_1)
   uVar3 = decodeNumber(this,param_1,aVStack_60);
   bVar1 = (uVar3 & 1) != 0;
   if (bVar1) {
-    Value::Value(aVStack_88,aVStack_60);
+    Value::Value(aVStack_88,(undefined8 *)aVStack_60);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
                       (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar3 & 0x1ff) * 8),aVStack_88);
+                      (uVar3 & 0x1ff) * 8),(undefined8 *)aVStack_88);
     Value::~Value(aVStack_88);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[1] - *(long *)(this + 0x78));
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetLimit
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 0x10) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[2] - *(long *)(this + 0x78));
   }
   Value::~Value(aVStack_60);
   if (*(long *)(lVar2 + 0x28) == local_38) {
@@ -1308,11 +1350,11 @@ bool __thiscall Json::Reader::decodeNumber(Reader *this,Token *param_1)
 }
 
 
-// ==== 00110fa4  decodeString  size=300
+// ==== 00110fa4  Json::Reader::decodeString  size=300
 
 /* Json::Reader::decodeString(Json::Reader::Token&) */
 
-bool __thiscall Json::Reader::decodeString(Reader *this,Token *param_1)
+bool __thiscall Json::Reader::decodeString(Reader *this,undefined8 *param_1)
 
 {
   bool bVar1;
@@ -1328,25 +1370,25 @@ bool __thiscall Json::Reader::decodeString(Reader *this,Token *param_1)
   local_50[1] = 0;
   local_40 = (void *)0x0;
   local_50[0] = 0;
-  uVar3 = decodeString(this,param_1,(string *)local_50);
+  uVar3 = decodeString(this,param_1,(char *)local_50);
   bVar1 = (uVar3 & 1) != 0;
   if (bVar1) {
-    Value::Value(aVStack_78,(string *)local_50);
+    Value::Value(aVStack_78,(byte *)local_50);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
                       (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar3 & 0x1ff) * 8),aVStack_78);
+                      (uVar3 & 0x1ff) * 8),(undefined8 *)aVStack_78);
     Value::~Value(aVStack_78);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[1] - *(long *)(this + 0x78));
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetLimit
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 0x10) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[2] - *(long *)(this + 0x78));
   }
   if ((local_50[0] & 1) != 0) {
     operator_delete(local_40);
@@ -1359,11 +1401,11 @@ bool __thiscall Json::Reader::decodeString(Reader *this,Token *param_1)
 }
 
 
-// ==== 001110d0  readToken  size=680
+// ==== 001110d0  Json::Reader::readToken  size=680
 
 /* Json::Reader::readToken(Json::Reader::Token&) */
 
-undefined8 __thiscall Json::Reader::readToken(Reader *this,Token *param_1)
+undefined8 __thiscall Json::Reader::readToken(Reader *this,undefined4 *param_1)
 
 {
   char *pcVar1;
@@ -1371,10 +1413,11 @@ undefined8 __thiscall Json::Reader::readToken(Reader *this,Token *param_1)
   byte *pbVar3;
   byte bVar4;
   uint uVar5;
-  ulong uVar6;
-  undefined4 uVar7;
-  long lVar8;
+  bool bVar6;
+  ulong uVar7;
+  undefined4 uVar8;
   long lVar9;
+  long lVar10;
   
   pbVar3 = *(byte **)(this + 0x88);
   while (((pbVar3 != *(byte **)(this + 0x80) && (*pbVar3 < 0x21)) &&
@@ -1382,11 +1425,11 @@ undefined8 __thiscall Json::Reader::readToken(Reader *this,Token *param_1)
     pbVar3 = pbVar3 + 1;
     *(byte **)(this + 0x88) = pbVar3;
   }
-  *(byte **)(param_1 + 8) = pbVar3;
+  *(byte **)(param_1 + 2) = pbVar3;
   pbVar3 = *(byte **)(this + 0x88);
   if (pbVar3 == *(byte **)(this + 0x80)) {
 LAB_001112a4:
-    *(undefined4 *)param_1 = 0;
+    *param_1 = 0;
     goto LAB_00111334;
   }
   *(byte **)(this + 0x88) = pbVar3 + 1;
@@ -1394,76 +1437,77 @@ LAB_001112a4:
   if (0x5a < bVar4) {
     if (bVar4 < 0x6e) {
       if (bVar4 == 0x5b) {
-        uVar7 = 3;
+        uVar8 = 3;
       }
       else {
         if (bVar4 != 0x5d) {
           if (bVar4 == 0x66) {
-            *(undefined4 *)param_1 = 8;
-            lVar8 = *(long *)(this + 0x88);
-            if (3 < *(long *)(this + 0x80) - lVar8) {
-              lVar9 = 3;
+            *param_1 = 8;
+            lVar9 = *(long *)(this + 0x88);
+            if (3 < *(long *)(this + 0x80) - lVar9) {
+              lVar10 = 3;
               do {
-                if (lVar9 == -1) {
-                  lVar8 = lVar8 + 4;
+                if (lVar10 == -1) {
+                  lVar9 = lVar9 + 4;
                   goto LAB_00111370;
                 }
-                pcVar1 = (char *)(lVar8 + lVar9);
-                pcVar2 = &UNK_0010b244 + lVar9;
-                lVar9 = lVar9 + -1;
+                pcVar1 = (char *)(lVar9 + lVar10);
+                pcVar2 = &UNK_0010b244 + lVar10;
+                lVar10 = lVar10 + -1;
               } while (*pcVar1 == *pcVar2);
             }
           }
           goto switchD_00111168_caseD_23;
         }
-        uVar7 = 4;
+        uVar8 = 4;
       }
     }
     else {
       if (bVar4 < 0x7b) {
         if (bVar4 == 0x6e) {
-          *(undefined4 *)param_1 = 9;
-          lVar8 = *(long *)(this + 0x88);
-          if (2 < *(long *)(this + 0x80) - lVar8) {
-            lVar9 = 2;
+          *param_1 = 9;
+          lVar9 = *(long *)(this + 0x88);
+          if (2 < *(long *)(this + 0x80) - lVar9) {
+            lVar10 = 2;
             do {
-              if (lVar9 == -1) goto LAB_00111364;
-              pcVar1 = (char *)(lVar8 + lVar9);
-              pcVar2 = &UNK_0010b1e1 + lVar9;
-              lVar9 = lVar9 + -1;
+              if (lVar10 == -1) goto LAB_00111364;
+              pcVar1 = (char *)(lVar9 + lVar10);
+              pcVar2 = &UNK_0010b1e1 + lVar10;
+              lVar10 = lVar10 + -1;
             } while (*pcVar1 == *pcVar2);
           }
         }
         else if (bVar4 == 0x74) {
-          *(undefined4 *)param_1 = 7;
-          lVar8 = *(long *)(this + 0x88);
-          if (2 < *(long *)(this + 0x80) - lVar8) {
-            lVar9 = 2;
+          *param_1 = 7;
+          lVar9 = *(long *)(this + 0x88);
+          if (2 < *(long *)(this + 0x80) - lVar9) {
+            lVar10 = 2;
             do {
-              if (lVar9 == -1) goto LAB_00111364;
-              pcVar1 = (char *)(lVar8 + lVar9);
-              pcVar2 = &UNK_0010aa1a + lVar9;
-              lVar9 = lVar9 + -1;
+              if (lVar10 == -1) goto LAB_00111364;
+              pcVar1 = (char *)(lVar9 + lVar10);
+              pcVar2 = &UNK_0010aa1a + lVar10;
+              lVar10 = lVar10 + -1;
             } while (*pcVar1 == *pcVar2);
           }
         }
         goto switchD_00111168_caseD_23;
       }
       if (bVar4 == 0x7d) {
-        uVar7 = 2;
+        uVar8 = 2;
       }
       else {
         if (bVar4 != 0x7b) goto switchD_00111168_caseD_23;
-        uVar7 = 1;
+        uVar8 = 1;
       }
     }
     goto LAB_00111330;
   }
   switch(bVar4) {
   case 0x22:
-    *(undefined4 *)param_1 = 5;
-    uVar6 = readString(this);
-    goto joined_r0x001112dc;
+    *param_1 = 5;
+    bVar6 = readString(this);
+    if (bVar6) goto LAB_00111334;
+    break;
   case 0x23:
   case 0x24:
   case 0x25:
@@ -1476,7 +1520,7 @@ LAB_001112a4:
   case 0x2e:
     break;
   case 0x2c:
-    uVar7 = 10;
+    uVar8 = 10;
     goto LAB_00111330;
   case 0x2d:
   case 0x30:
@@ -1489,7 +1533,7 @@ LAB_001112a4:
   case 0x37:
   case 0x38:
   case 0x39:
-    *(undefined4 *)param_1 = 6;
+    *param_1 = 6;
     pbVar3 = *(byte **)(this + 0x88);
     while ((pbVar3 != *(byte **)(this + 0x80) &&
            ((*pbVar3 - 0x30 < 10 ||
@@ -1500,37 +1544,36 @@ LAB_001112a4:
     }
     goto LAB_00111334;
   case 0x2f:
-    *(undefined4 *)param_1 = 0xc;
-    uVar6 = readComment(this);
-joined_r0x001112dc:
-    if ((uVar6 & 1) != 0) goto LAB_00111334;
+    *param_1 = 0xc;
+    uVar7 = readComment(this);
+    if ((uVar7 & 1) != 0) goto LAB_00111334;
     break;
   case 0x3a:
-    uVar7 = 0xb;
+    uVar8 = 0xb;
     goto LAB_00111330;
   default:
     if (bVar4 == 0) goto LAB_001112a4;
   }
 switchD_00111168_caseD_23:
-  uVar7 = 0xd;
+  uVar8 = 0xd;
 LAB_00111330:
-  *(undefined4 *)param_1 = uVar7;
+  *param_1 = uVar8;
 LAB_00111334:
-  *(undefined8 *)(param_1 + 0x10) = *(undefined8 *)(this + 0x88);
+  *(undefined8 *)(param_1 + 4) = *(undefined8 *)(this + 0x88);
   return 1;
 LAB_00111364:
-  lVar8 = lVar8 + 3;
+  lVar9 = lVar9 + 3;
 LAB_00111370:
-  *(long *)(this + 0x88) = lVar8;
+  *(long *)(this + 0x88) = lVar9;
   goto LAB_00111334;
 }
 
 
-// ==== 00111378  expectToken  size=176
+// ==== 00111378  Json::Reader::expectToken  size=176
 
 /* Json::Reader::expectToken(Json::Reader::TokenType, Json::Reader::Token&, char const*) */
 
-void __thiscall Json::Reader::expectToken(Reader *this,int param_2,Token *param_3,char *param_4)
+void __thiscall Json::Reader::expectToken(Reader *this,int param_1,int *param_2,char *param_3)
 
 {
   long lVar1;
@@ -1541,13 +1584,13 @@ void __thiscall Json::Reader::expectToken(Reader *this,int param_2,Token *param_
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  readToken(this,param_3);
-  if (*(int *)param_3 == param_2) {
+  readToken(this,param_2);
+  if (*param_2 == param_1) {
     uVar2 = 1;
   }
   else {
-    std::string::string<decltype(nullptr)>(local_60,param_4);
-    addError(this,local_60,param_3,(char *)0x0);
+    std::string::string<decltype(nullptr)>(local_60,param_3);
+    addError(this,local_60,(undefined8 *)param_2,0);
     if (((byte)local_60[0] & 1) != 0) {
       operator_delete(local_50);
     }
@@ -1561,7 +1604,7 @@ void __thiscall Json::Reader::expectToken(Reader *this,int param_2,Token *param_
 }
 
 
-// ==== 00111428  skipSpaces  size=68
+// ==== 00111428  Json::Reader::skipSpaces  size=68
 
 /* Json::Reader::skipSpaces() */
 
@@ -1580,7 +1623,7 @@ void __thiscall Json::Reader::skipSpaces(Reader *this)
 }
 
 
-// ==== 0011146c  getNextChar  size=36
+// ==== 0011146c  Json::Reader::getNextChar  size=36
 
 /* Json::Reader::getNextChar() */
 
@@ -1598,7 +1641,7 @@ undefined1 __thiscall Json::Reader::getNextChar(Reader *this)
 }
 
 
-// ==== 00111490  readString  size=100
+// ==== 00111490  Json::Reader::readString  size=100
 
 /* Json::Reader::readString() */
 
@@ -1636,7 +1679,7 @@ bool __thiscall Json::Reader::readString(Reader *this)
 }
 
 
-// ==== 001114f4  readComment  size=296
+// ==== 001114f4  Json::Reader::readComment  size=296
 
 /* Json::Reader::readComment() */
 
@@ -1645,67 +1688,68 @@ undefined8 __thiscall Json::Reader::readComment(Reader *this)
 {
   char cVar1;
   char cVar2;
-  ulong uVar3;
-  char *pcVar4;
-  undefined8 uVar5;
-  char *pcVar6;
+  bool bVar3;
+  undefined8 uVar4;
+  char *pcVar5;
+  int iVar6;
   char *pcVar7;
+  char *pcVar8;
   
-  pcVar4 = *(char **)(this + 0x88);
-  if (pcVar4 == *(char **)(this + 0x80)) {
+  pcVar5 = *(char **)(this + 0x88);
+  if (pcVar5 == *(char **)(this + 0x80)) {
 LAB_001115f0:
-    uVar5 = 0;
+    uVar4 = 0;
   }
   else {
-    *(char **)(this + 0x88) = pcVar4 + 1;
-    cVar1 = *pcVar4;
+    *(char **)(this + 0x88) = pcVar5 + 1;
+    cVar1 = *pcVar5;
     if (cVar1 == '*') {
-      uVar3 = readCStyleComment(this);
-      if ((uVar3 & 1) == 0) goto LAB_001115f0;
+      bVar3 = readCStyleComment(this);
+      if (!bVar3) goto LAB_001115f0;
     }
     else {
       if (cVar1 != '/') goto LAB_001115f0;
-      pcVar7 = *(char **)(this + 0x80) + ~(ulong)pcVar4;
-      pcVar6 = pcVar4 + 1;
-      while (pcVar7 != (char *)0x0) {
-        *(char **)(this + 0x88) = pcVar6 + 1;
-        cVar2 = *pcVar6;
-        if ((cVar2 == '\r') || (pcVar7 = pcVar7 + -1, pcVar6 = pcVar6 + 1, cVar2 == '\n')) break;
+      pcVar8 = *(char **)(this + 0x80) + ~(ulong)pcVar5;
+      pcVar7 = pcVar5 + 1;
+      while (pcVar8 != (char *)0x0) {
+        *(char **)(this + 0x88) = pcVar7 + 1;
+        cVar2 = *pcVar7;
+        if ((cVar2 == '\r') || (pcVar8 = pcVar8 + -1, pcVar7 = pcVar7 + 1, cVar2 == '\n')) break;
       }
     }
     if (this[0xbc] != (Reader)0x0) {
-      pcVar7 = *(char **)(this + 0x90);
-      pcVar4 = pcVar4 + -1;
-      if (pcVar7 == (char *)0x0) {
+      pcVar8 = *(char **)(this + 0x90);
+      pcVar5 = pcVar5 + -1;
+      if (pcVar8 == (char *)0x0) {
 LAB_001115f8:
-        uVar5 = 0;
+        iVar6 = 0;
       }
       else {
-        if (pcVar7 < pcVar4) {
+        if (pcVar8 < pcVar5) {
           do {
-            if ((*pcVar7 == '\n') || (*pcVar7 == '\r')) goto LAB_001115f8;
-            pcVar7 = pcVar7 + 1;
-          } while (pcVar4 != pcVar7);
+            if ((*pcVar8 == '\n') || (*pcVar8 == '\r')) goto LAB_001115f8;
+            pcVar8 = pcVar8 + 1;
+          } while (pcVar5 != pcVar8);
         }
-        if ((cVar1 == '*') && (pcVar7 = pcVar4, pcVar4 < *(char **)(this + 0x88))) {
+        if ((cVar1 == '*') && (pcVar8 = pcVar5, pcVar5 < *(char **)(this + 0x88))) {
           do {
-            uVar5 = 0;
-            if ((*pcVar7 == '\n') || (*pcVar7 == '\r')) goto LAB_001115fc;
-            pcVar7 = pcVar7 + 1;
-          } while (*(char **)(this + 0x88) != pcVar7);
+            iVar6 = 0;
+            if ((*pcVar8 == '\n') || (*pcVar8 == '\r')) goto LAB_001115fc;
+            pcVar8 = pcVar8 + 1;
+          } while (*(char **)(this + 0x88) != pcVar8);
         }
-        uVar5 = 1;
+        iVar6 = 1;
       }
 LAB_001115fc:
-      addComment(this,pcVar4,*(undefined8 *)(this + 0x88),uVar5);
+      addComment(this,pcVar5,*(undefined1 **)(this + 0x88),iVar6);
     }
-    uVar5 = 1;
+    uVar4 = 1;
   }
-  return uVar5;
+  return uVar4;
 }
 
 
-// ==== 0011161c  readNumber  size=84
+// ==== 0011161c  Json::Reader::readNumber  size=84
 
 /* Json::Reader::readNumber() */
 
@@ -1727,36 +1771,36 @@ void __thiscall Json::Reader::readNumber(Reader *this)
 }
 
 
-// ==== 00111670  match  size=80
+// ==== 00111670  Json::Reader::match  size=80
 
 /* Json::Reader::match(char const*, int) */
 
-undefined8 __thiscall Json::Reader::match(Reader *this,char *param_1,int param_2)
+undefined8 __thiscall Json::Reader::match(Reader *this,long param_1,int param_2)
 
 {
   char *pcVar1;
-  long lVar2;
+  char *pcVar2;
   long lVar3;
   long lVar4;
   
-  lVar2 = *(long *)(this + 0x88);
-  if ((long)param_2 <= *(long *)(this + 0x80) - lVar2) {
+  lVar3 = *(long *)(this + 0x88);
+  if ((long)param_2 <= *(long *)(this + 0x80) - lVar3) {
     lVar4 = (long)param_2;
     do {
       if (lVar4 == 0) {
-        *(long *)(this + 0x88) = lVar2 + param_2;
+        *(long *)(this + 0x88) = lVar3 + param_2;
         return 1;
       }
-      pcVar1 = (char *)(lVar2 + -1 + lVar4);
-      lVar3 = lVar4 + -1;
+      pcVar1 = (char *)(lVar3 + -1 + lVar4);
+      pcVar2 = (char *)(param_1 + -1 + lVar4);
       lVar4 = lVar4 + -1;
-    } while (*pcVar1 == param_1[lVar3]);
+    } while (*pcVar1 == *pcVar2);
   }
   return 0;
 }
 
 
-// ==== 001116c0  readCStyleComment  size=92
+// ==== 001116c0  Json::Reader::readCStyleComment  size=92
 
 /* Json::Reader::readCStyleComment() */
 
@@ -1785,7 +1829,7 @@ bool __thiscall Json::Reader::readCStyleComment(Reader *this)
 }
 
 
-// ==== 0011171c  readCppStyleComment  size=56
+// ==== 0011171c  Json::Reader::readCppStyleComment  size=56
 
 /* Json::Reader::readCppStyleComment() */
 
@@ -1815,19 +1859,19 @@ undefined8 __thiscall Json::Reader::readCppStyleComment(Reader *this)
 }
 
 
-// ==== 00111754  addComment  size=392
+// ==== 00111754  Json::Reader::addComment  size=392
 
 /* Json::Reader::addComment(char const*, char const*, Json::CommentPlacement) */
 
 void __thiscall
-Json::Reader::addComment(Reader *this,undefined1 *param_1,undefined1 *param_2,int param_4)
+Json::Reader::addComment(Reader *this,undefined1 *param_1,undefined1 *param_2,int param_3)
 
 {
   long lVar1;
   undefined1 *puVar2;
   undefined1 *puVar3;
   undefined1 *puVar4;
-  undefined8 uVar5;
+  Value *pVVar5;
   ulong uVar6;
   ulong uVar7;
   ulong local_60;
@@ -1837,8 +1881,8 @@ Json::Reader::addComment(Reader *this,undefined1 *param_1,undefined1 *param_2,in
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  if (param_4 == 1) {
-    uVar5 = *(undefined8 *)(this + 0x98);
+  if (param_3 == 1) {
+    pVVar5 = *(Value **)(this + 0x98);
     uVar7 = (long)param_2 - (long)param_1;
     local_58 = 0;
     local_50 = (undefined1 *)0x0;
@@ -1873,7 +1917,7 @@ LAB_001118d0:
       } while (param_2 != puVar4);
     }
     *puVar2 = 0;
-    Value::setComment(uVar5,&local_60,1);
+    Value::setComment(pVVar5,(byte *)&local_60,1);
   }
   else {
     uVar7 = (long)param_2 - (long)param_1;
@@ -1922,11 +1966,11 @@ LAB_001118d0:
 }
 
 
-// ==== 001118dc  decodeString  size=892
+// ==== 001118dc  Json::Reader::decodeString  size=892
 
 /* Json::Reader::decodeString(Json::Reader::Token&, std::string&) */
 
-void __thiscall Json::Reader::decodeString(Reader *this,Token *param_1,string *param_2)
+void __thiscall Json::Reader::decodeString(Reader *this,undefined8 *param_1,char *param_2)
 
 {
   char *pcVar1;
@@ -1950,8 +1994,8 @@ void __thiscall Json::Reader::decodeString(Reader *this,Token *param_1,string *p
   lVar5 = tpidr_el0;
   local_58 = *(long *)(lVar5 + 0x28);
   std::string::reserve((ulong)param_2);
-  pcVar9 = (char *)(*(long *)(param_1 + 8) + 1);
-  pcVar10 = (char *)(*(long *)(param_1 + 0x10) + -1);
+  pcVar9 = (char *)(param_1[1] + 1);
+  pcVar10 = (char *)(param_1[2] + -1);
   local_78 = pcVar9;
   if (pcVar9 != pcVar10) {
     puVar12 = (undefined1 *)((ulong)local_70 | 1);
@@ -1996,7 +2040,7 @@ switchD_001119d4_caseD_6f:
       case 0x74:
         break;
       case 0x75:
-        uVar7 = decodeUnicodeCodePoint(this,param_1,&local_78,pcVar10,&local_7c);
+        uVar7 = decodeUnicodeCodePoint(this,param_1,(long *)&local_78,(long)pcVar10,&local_7c);
         uVar11 = local_7c;
         if ((uVar7 & 1) == 0) goto LAB_00111c24;
         local_70[0] = 0;
@@ -2069,7 +2113,7 @@ LAB_00111b7c:
         if ((local_70[0] & 1) != 0) {
           puVar3 = local_60;
         }
-        std::string::append((char *)param_2,(ulong)puVar3);
+        std::string::append(param_2,(ulong)puVar3);
         pcVar9 = local_78;
         if ((local_70[0] & 1) != 0) {
           operator_delete(local_60);
@@ -2095,11 +2139,11 @@ LAB_00111c28:
 }
 
 
-// ==== 00111c58  recoverFromError  size=96
+// ==== 00111c58  Json::Reader::recoverFromError  size=96
 
 /* Json::Reader::recoverFromError(Json::Reader::TokenType) */
 
-undefined8 __thiscall Json::Reader::recoverFromError(Reader *this,int param_2)
+undefined8 __thiscall Json::Reader::recoverFromError(Reader *this,int param_1)
 
 {
   undefined8 uVar1;
@@ -2107,8 +2151,8 @@ undefined8 __thiscall Json::Reader::recoverFromError(Reader *this,int param_2)
   
   uVar1 = *(undefined8 *)(this + 0x58);
   do {
-    readToken(this,(Token *)local_48);
-    if (local_48[0] == param_2) break;
+    readToken(this,local_48);
+    if (local_48[0] == param_1) break;
   } while (local_48[0] != 0);
   std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::resize
             ((deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *)(this + 0x30)
@@ -2117,26 +2161,25 @@ undefined8 __thiscall Json::Reader::recoverFromError(Reader *this,int param_2)
 }
 
 
-// ==== 00111cb8  decodeNumber  size=812
+// ==== 00111cb8  Json::Reader::decodeNumber  size=812
 
 /* Json::Reader::decodeNumber(Json::Reader::Token&, Json::Value&) */
 
-ulong __thiscall Json::Reader::decodeNumber(Reader *this,Token *param_1,Value *param_2)
+ulong __thiscall Json::Reader::decodeNumber(Reader *this,undefined8 *param_1,Value *param_2)
 
 {
   byte *pbVar1;
-  uint uVar2;
-  long lVar3;
-  bool bVar4;
-  ulong uVar5;
-  byte *pbVar6;
+  long lVar2;
+  bool bVar3;
+  uint uVar4;
+  byte *pbVar5;
   Value *this_00;
-  ulong *puVar7;
-  ulonglong uVar8;
-  long lVar9;
+  ulong *puVar6;
+  ulong uVar7;
+  long lVar8;
+  ulong uVar9;
   byte *pbVar10;
-  ulong uVar11;
-  byte *pbVar12;
+  byte *pbVar11;
   Value aVStack_120 [40];
   Value aVStack_f8 [40];
   Value aVStack_d0 [40];
@@ -2152,92 +2195,92 @@ ulong __thiscall Json::Reader::decodeNumber(Reader *this,Token *param_1,Value *p
   long local_58;
   
   this_00 = aVStack_120;
-  lVar3 = tpidr_el0;
-  local_58 = *(long *)(lVar3 + 0x28);
-  pbVar12 = *(byte **)(param_1 + 8);
-  pbVar1 = *(byte **)(param_1 + 0x10);
-  if (pbVar12 != pbVar1) {
-    lVar9 = 0;
-    bVar4 = false;
+  lVar2 = tpidr_el0;
+  local_58 = *(long *)(lVar2 + 0x28);
+  pbVar11 = (byte *)param_1[1];
+  pbVar1 = (byte *)param_1[2];
+  if (pbVar11 != pbVar1) {
+    lVar8 = 0;
+    bVar3 = false;
     do {
-      if (bVar4) {
+      if (bVar3) {
 LAB_00111d30:
-        bVar4 = true;
+        bVar3 = true;
       }
       else {
-        uVar2 = pbVar12[lVar9] - 0x2b;
-        if (uVar2 < 0x3b) {
-          if ((1L << ((ulong)uVar2 & 0x3f) & 0x400000004000009U) != 0) goto LAB_00111d30;
-          if ((ulong)uVar2 != 2) goto LAB_00111d58;
-          bVar4 = lVar9 != 0;
+        uVar4 = pbVar11[lVar8] - 0x2b;
+        if (uVar4 < 0x3b) {
+          if ((1L << ((ulong)uVar4 & 0x3f) & 0x400000004000009U) != 0) goto LAB_00111d30;
+          if ((ulong)uVar4 != 2) goto LAB_00111d58;
+          bVar3 = lVar8 != 0;
         }
         else {
 LAB_00111d58:
-          bVar4 = false;
+          bVar3 = false;
         }
       }
-      lVar9 = lVar9 + 1;
-    } while ((long)pbVar1 - (long)pbVar12 != lVar9);
-    if (bVar4) {
+      lVar8 = lVar8 + 1;
+    } while ((long)pbVar1 - (long)pbVar11 != lVar8);
+    if (bVar3) {
 LAB_00111d64:
-      uVar5 = decodeDouble(this,param_1,param_2);
-      if (*(long *)(lVar3 + 0x28) == local_58) {
-        return (ulong)((uint)uVar5 & 1);
+      uVar4 = decodeDouble(this,param_1,param_2);
+      if (*(long *)(lVar2 + 0x28) == local_58) {
+        return (ulong)(uVar4 & 1);
       }
       goto LAB_00111fd8;
     }
   }
-  uVar5 = *(ulong *)PTR_maxLargestUInt_0011eea8;
-  pbVar6 = pbVar12;
-  if (*pbVar12 == 0x2d) {
-    uVar5 = -*(long *)PTR_minLargestInt_0011eea0;
-    pbVar6 = pbVar12 + 1;
+  uVar9 = *(ulong *)PTR_maxLargestUInt_0011eea8;
+  pbVar5 = pbVar11;
+  if (*pbVar11 == 0x2d) {
+    uVar9 = -*(long *)PTR_minLargestInt_0011eea0;
+    pbVar5 = pbVar11 + 1;
   }
-  if (pbVar6 < pbVar1) {
-    uVar8 = 0;
+  if (pbVar5 < pbVar1) {
+    uVar7 = 0;
 LAB_00111de4:
-    pbVar10 = pbVar6 + 1;
-    uVar2 = *pbVar6 - 0x30;
-    if (9 < uVar2) {
-      uVar5 = (long)pbVar1 - (long)pbVar12;
+    pbVar10 = pbVar5 + 1;
+    uVar4 = *pbVar5 - 0x30;
+    if (9 < uVar4) {
+      uVar9 = (long)pbVar1 - (long)pbVar11;
       local_a0 = 0;
       local_98 = (byte *)0x0;
       local_a8 = 0;
-      if (0xffffffffffffffef < uVar5) {
+      if (0xffffffffffffffef < uVar9) {
                     /* WARNING: Subroutine does not return */
         std::__basic_string_common<true>::__throw_length_error();
       }
-      if (uVar5 < 0x17) {
-        local_a8 = (ulong)(byte)((int)uVar5 << 1);
-        pbVar6 = (byte *)((ulong)&local_a8 | 1);
+      if (uVar9 < 0x17) {
+        local_a8 = (ulong)(byte)((int)uVar9 << 1);
+        pbVar5 = (byte *)((ulong)&local_a8 | 1);
       }
       else {
-        uVar11 = uVar5 + 0x10 & 0xfffffffffffffff0;
-        pbVar6 = (byte *)operator_new(uVar11);
-        local_a8 = uVar11 | 1;
-        local_98 = pbVar6;
-        local_a0 = uVar5;
+        uVar7 = uVar9 + 0x10 & 0xfffffffffffffff0;
+        pbVar5 = (byte *)operator_new(uVar7);
+        local_a8 = uVar7 | 1;
+        local_98 = pbVar5;
+        local_a0 = uVar9;
       }
-      for (; pbVar12 != pbVar1; pbVar12 = pbVar12 + 1) {
-        *pbVar6 = *pbVar12;
-        pbVar6 = pbVar6 + 1;
+      for (; pbVar11 != pbVar1; pbVar11 = pbVar11 + 1) {
+        *pbVar5 = *pbVar11;
+        pbVar5 = pbVar5 + 1;
       }
-      *pbVar6 = 0;
-      puVar7 = (ulong *)std::string::insert((ulong)&local_a8,(char *)0x0);
-      uStack_88 = puVar7[1];
-      local_90 = *puVar7;
-      local_80 = (void *)puVar7[2];
-      *puVar7 = 0;
-      puVar7[1] = 0;
-      puVar7[2] = 0;
-      puVar7 = (ulong *)std::string::append((char *)&local_90);
-      uStack_68 = puVar7[1];
-      local_70 = *puVar7;
-      local_60 = (void *)puVar7[2];
-      *puVar7 = 0;
-      puVar7[1] = 0;
-      puVar7[2] = 0;
-      addError(this,(string *)&local_70,param_1,(char *)0x0);
+      *pbVar5 = 0;
+      puVar6 = (ulong *)std::string::insert((ulong)&local_a8,(char *)0x0);
+      uStack_88 = puVar6[1];
+      local_90 = *puVar6;
+      local_80 = (void *)puVar6[2];
+      *puVar6 = 0;
+      puVar6[1] = 0;
+      puVar6[2] = 0;
+      puVar6 = (ulong *)std::string::append((char *)&local_90);
+      uStack_68 = puVar6[1];
+      local_70 = *puVar6;
+      local_60 = (void *)puVar6[2];
+      *puVar6 = 0;
+      puVar6[1] = 0;
+      puVar6[2] = 0;
+      addError(this,(string *)&local_70,param_1,0);
       if ((local_70 & 1) != 0) {
         operator_delete(local_60);
       }
@@ -2247,67 +2290,67 @@ LAB_00111de4:
       if ((local_a8 & 1) != 0) {
         operator_delete(local_98);
       }
-      uVar5 = 0;
+      uVar9 = 0;
       goto LAB_00111fac;
     }
-    if ((uVar8 < uVar5 / 10) ||
-       (((pbVar1 + -1 == pbVar6 && (uVar8 <= uVar5 / 10)) && ((ulong)uVar2 <= uVar5 % 10))))
+    if ((uVar7 < uVar9 / 10) ||
+       (((pbVar1 + -1 == pbVar5 && (uVar7 <= uVar9 / 10)) && ((ulong)uVar4 <= uVar9 % 10))))
     goto LAB_00111e14;
     goto LAB_00111d64;
   }
-  uVar8 = 0;
+  uVar7 = 0;
 LAB_00111e2c:
-  if (*pbVar12 == 0x2d) {
-    Value::Value(aVStack_d0,-uVar8);
-    Value::operator=(param_2,aVStack_d0);
+  if (*pbVar11 == 0x2d) {
+    Value::Value(aVStack_d0,-uVar7);
+    Value::operator=(param_2,(undefined8 *)aVStack_d0);
     this_00 = aVStack_d0;
   }
-  else if ((ulong)(long)*(int *)PTR_maxInt_0011eeb0 < uVar8) {
-    Value::Value(aVStack_120,uVar8);
-    Value::operator=(param_2,aVStack_120);
+  else if ((ulong)(long)*(int *)PTR_maxInt_0011eeb0 < uVar7) {
+    Value::Value(aVStack_120,uVar7);
+    Value::operator=(param_2,(undefined8 *)aVStack_120);
   }
   else {
-    Value::Value(aVStack_f8,uVar8);
-    Value::operator=(param_2,aVStack_f8);
+    Value::Value(aVStack_f8,uVar7);
+    Value::operator=(param_2,(undefined8 *)aVStack_f8);
     this_00 = aVStack_f8;
   }
   Value::~Value(this_00);
-  uVar5 = 1;
+  uVar9 = 1;
 LAB_00111fac:
-  if (*(long *)(lVar3 + 0x28) == local_58) {
-    return uVar5;
+  if (*(long *)(lVar2 + 0x28) == local_58) {
+    return uVar9;
   }
 LAB_00111fd8:
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar5);
+  __stack_chk_fail();
 LAB_00111e14:
-  uVar8 = (ulong)uVar2 + uVar8 * 10;
-  pbVar6 = pbVar10;
+  uVar7 = (ulong)uVar4 + uVar7 * 10;
+  pbVar5 = pbVar10;
   if (pbVar1 <= pbVar10) goto LAB_00111e2c;
   goto LAB_00111de4;
 }
 
 
-// ==== 00111fe4  addErrorAndRecover  size=56
+// ==== 00111fe4  Json::Reader::addErrorAndRecover  size=56
 
 /* Json::Reader::addErrorAndRecover(std::string const&, Json::Reader::Token&,
    Json::Reader::TokenType) */
 
 undefined8 __thiscall
-Json::Reader::addErrorAndRecover(Reader *this,string *param_1,Token *param_2,undefined4 param_4)
+Json::Reader::addErrorAndRecover(Reader *this,string *param_1,undefined8 *param_2,int param_3)
 
 {
-  addError(this,param_1,param_2,(char *)0x0);
-  recoverFromError(this,param_4);
+  addError(this,param_1,param_2,0);
+  recoverFromError(this,param_3);
   return 0;
 }
 
 
-// ==== 0011201c  decodeDouble  size=720
+// ==== 0011201c  Json::Reader::decodeDouble  size=720
 
 /* Json::Reader::decodeDouble(Json::Reader::Token&, Json::Value&) */
 
-void __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1,Value *param_2)
+void __thiscall Json::Reader::decodeDouble(Reader *this,undefined8 *param_1,Value *param_2)
 
 {
   char *pcVar1;
@@ -2327,7 +2370,7 @@ void __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1,Value *pa
   ulong local_a0;
   ulong uStack_98;
   void *local_90;
-  double local_88;
+  undefined8 local_88;
   ulong local_80;
   ulong uStack_78;
   char *local_70;
@@ -2335,14 +2378,14 @@ void __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1,Value *pa
   
   lVar2 = tpidr_el0;
   local_58 = *(long *)(lVar2 + 0x28);
-  local_88 = 0.0;
-  pcVar8 = *(char **)(param_1 + 8);
-  pcVar1 = *(char **)(param_1 + 0x10);
+  local_88 = 0;
+  pcVar8 = (char *)param_1[1];
+  pcVar1 = (char *)param_1[2];
   uVar9 = (long)pcVar1 - (long)pcVar8;
   iVar3 = (int)uVar9;
   if (iVar3 < 0) {
     std::string::string<decltype(nullptr)>((string *)&local_80,"Unable to parse token length");
-    addError(this,(string *)&local_80,param_1,(char *)0x0);
+    addError(this,(string *)&local_80,param_1,0);
     pcVar8 = local_70;
     uVar9 = local_80;
   }
@@ -2389,14 +2432,14 @@ void __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1,Value *pa
       }
     }
     if (iVar3 == 1) {
-      Value::Value(aVStack_e0,local_88);
-      Value::operator=(param_2,aVStack_e0);
+      Value::Value(local_88,aVStack_e0);
+      Value::operator=(param_2,(undefined8 *)aVStack_e0);
       Value::~Value(aVStack_e0);
       uVar4 = 1;
       goto LAB_001122ac;
     }
-    pcVar8 = *(char **)(param_1 + 8);
-    pcVar1 = *(char **)(param_1 + 0x10);
+    pcVar8 = (char *)param_1[1];
+    pcVar1 = (char *)param_1[2];
     local_b0 = 0;
     local_a8 = (char *)0x0;
     local_b8 = 0;
@@ -2435,7 +2478,7 @@ void __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1,Value *pa
     *puVar6 = 0;
     puVar6[1] = 0;
     puVar6[2] = 0;
-    addError(this,(string *)&local_80,param_1,(char *)0x0);
+    addError(this,(string *)&local_80,param_1,0);
     if ((local_80 & 1) != 0) {
       operator_delete(local_70);
     }
@@ -2460,11 +2503,11 @@ LAB_001122ac:
 }
 
 
-// ==== 001122ec  decodeDouble  size=300
+// ==== 001122ec  Json::Reader::decodeDouble  size=300
 
 /* Json::Reader::decodeDouble(Json::Reader::Token&) */
 
-bool __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1)
+bool __thiscall Json::Reader::decodeDouble(Reader *this,undefined8 *param_1)
 
 {
   bool bVar1;
@@ -2480,22 +2523,22 @@ bool __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1)
   uVar3 = decodeDouble(this,param_1,aVStack_60);
   bVar1 = (uVar3 & 1) != 0;
   if (bVar1) {
-    Value::Value(aVStack_88,aVStack_60);
+    Value::Value(aVStack_88,(undefined8 *)aVStack_60);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::operator=(*(Value **)
                       (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                      (uVar3 & 0x1ff) * 8),aVStack_88);
+                      (uVar3 & 0x1ff) * 8),(undefined8 *)aVStack_88);
     Value::~Value(aVStack_88);
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetStart
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 8) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[1] - *(long *)(this + 0x78));
     uVar3 = (*(long *)(this + 0x28) + *(long *)(this + 0x20)) - 1;
     Value::setOffsetLimit
               (*(Value **)
                 (*(long *)(*(long *)(this + 8) + (uVar3 >> 6 & 0x3fffffffffffff8)) +
-                (uVar3 & 0x1ff) * 8),*(long *)(param_1 + 0x10) - *(long *)(this + 0x78));
+                (uVar3 & 0x1ff) * 8),param_1[2] - *(long *)(this + 0x78));
   }
   Value::~Value(aVStack_60);
   if (*(long *)(lVar2 + 0x28) == local_38) {
@@ -2506,14 +2549,14 @@ bool __thiscall Json::Reader::decodeDouble(Reader *this,Token *param_1)
 }
 
 
-// ==== 00112418  decodeUnicodeCodePoint  size=308
+// ==== 00112418  Json::Reader::decodeUnicodeCodePoint  size=308
 
 /* Json::Reader::decodeUnicodeCodePoint(Json::Reader::Token&, char const*&, char const*, unsigned
    int&) */
 
 void __thiscall
 Json::Reader::decodeUnicodeCodePoint
-          (Reader *this,Token *param_1,char **param_2,char *param_3,uint *param_4)
+          (Reader *this,undefined8 *param_1,long *param_2,long param_3,uint *param_4)
 
 {
   long lVar1;
@@ -2527,21 +2570,21 @@ Json::Reader::decodeUnicodeCodePoint
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  uVar2 = decodeUnicodeEscapeSequence(this,param_1,param_2,param_3,param_4);
+  uVar2 = decodeUnicodeEscapeSequence(this,param_1,param_2,param_3,(int *)param_4);
   if ((uVar2 & 1) != 0) {
     if (*param_4 >> 10 != 0x36) {
 LAB_001124e0:
       uVar3 = 1;
       goto LAB_00112520;
     }
-    pcVar4 = *param_2;
-    if ((long)param_3 - (long)pcVar4 < 6) {
+    pcVar4 = (char *)*param_2;
+    if (param_3 - (long)pcVar4 < 6) {
       pcVar4 = "additional six characters expected to parse unicode surrogate pair.";
     }
     else {
-      *param_2 = pcVar4 + 1;
-      if ((*pcVar4 == '\\') && (*param_2 = pcVar4 + 2, pcVar4[1] == 'u')) {
-        uVar2 = decodeUnicodeEscapeSequence(this,param_1,param_2,param_3,&local_64);
+      *param_2 = (long)(pcVar4 + 1);
+      if ((*pcVar4 == '\\') && (*param_2 = (long)(pcVar4 + 2), pcVar4[1] == 'u')) {
+        uVar2 = decodeUnicodeEscapeSequence(this,param_1,param_2,param_3,(int *)&local_64);
         if ((uVar2 & 1) == 0) goto LAB_0011251c;
         *param_4 = (local_64 & 0x3ff | (*param_4 & 0x3ff) << 10) + 0x10000;
         goto LAB_001124e0;
@@ -2565,17 +2608,17 @@ LAB_00112520:
 }
 
 
-// ==== 0011254c  decodeUnicodeEscapeSequence  size=352
+// ==== 0011254c  Json::Reader::decodeUnicodeEscapeSequence  size=352
 
 /* Json::Reader::decodeUnicodeEscapeSequence(Json::Reader::Token&, char const*&, char const*,
    unsigned int&) */
 
 undefined8 __thiscall
 Json::Reader::decodeUnicodeEscapeSequence
-          (Reader *this,Token *param_1,char **param_2,char *param_3,uint *param_4)
+          (Reader *this,undefined8 *param_1,long *param_2,long param_3,int *param_4)
 
 {
-  uint uVar1;
+  int iVar1;
   byte bVar2;
   long lVar3;
   undefined8 uVar4;
@@ -2588,7 +2631,7 @@ Json::Reader::decodeUnicodeEscapeSequence
   
   lVar3 = tpidr_el0;
   local_38 = *(long *)(lVar3 + 0x28);
-  if ((long)param_3 - (long)*param_2 < 4) {
+  if (param_3 - *param_2 < 4) {
     std::string::string<decltype(nullptr)>
               (local_50,"Bad unicode escape sequence in string: four digits expected.");
     addError(this,local_50,param_1,*param_2);
@@ -2607,10 +2650,10 @@ LAB_001126a8:
     *param_4 = 0;
     do {
       pbVar6 = (byte *)*param_2;
-      *param_2 = (char *)(pbVar6 + 1);
+      *param_2 = (long)(pbVar6 + 1);
       bVar2 = *pbVar6;
-      uVar1 = *param_4;
-      *param_4 = uVar1 * 0x10;
+      iVar1 = *param_4;
+      *param_4 = iVar1 * 0x10;
       if (bVar2 - 0x30 < 10) {
         iVar7 = -0x30;
       }
@@ -2631,7 +2674,7 @@ LAB_001126a8:
         iVar7 = -0x37;
       }
       iVar5 = iVar5 + -1;
-      *param_4 = uVar1 * 0x10 + (uint)bVar2 + iVar7;
+      *param_4 = iVar1 * 0x10 + (uint)bVar2 + iVar7;
     } while (iVar5 != 0);
     uVar4 = 1;
 LAB_00112684:
@@ -2641,7 +2684,7 @@ LAB_00112684:
 }
 
 
-// ==== 001126ac  push_back  size=212
+// ==== 001126ac  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::push_back  size=212
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::push_back(Json::Reader::ErrorInfo const&) */
@@ -2649,7 +2692,7 @@ LAB_00112684:
 void __thiscall
 std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::push_back
           (deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *this,
-          ErrorInfo *param_1)
+          undefined8 *param_1)
 
 {
   ulong uVar1;
@@ -2679,19 +2722,19 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::pus
   else {
     puVar5 = (undefined8 *)(*(long *)(lVar2 + (uVar4 / 0x49) * 8) + (uVar4 % 0x49) * 0x38);
   }
-  uVar7 = *(undefined8 *)(param_1 + 8);
-  uVar6 = *(undefined8 *)param_1;
-  puVar5[2] = *(undefined8 *)(param_1 + 0x10);
+  uVar7 = param_1[1];
+  uVar6 = *param_1;
+  puVar5[2] = param_1[2];
   puVar5[1] = uVar7;
   *puVar5 = uVar6;
-  std::string::string((string *)(puVar5 + 3),(string *)(param_1 + 0x18));
-  puVar5[6] = *(undefined8 *)(param_1 + 0x30);
+  std::string::string((string *)(puVar5 + 3),(string *)(param_1 + 3));
+  puVar5[6] = param_1[6];
   *(long *)(this + 0x28) = *(long *)(this + 0x28) + 1;
   return;
 }
 
 
-// ==== 00112780  resize  size=196
+// ==== 00112780  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::resize  size=196
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> >::resize(unsigned
    long) */
@@ -2725,7 +2768,7 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::res
     __deque_iterator<Json::Reader::ErrorInfo,Json::Reader::ErrorInfo*,Json::Reader::ErrorInfo&,Json::Reader::ErrorInfo**,long,73l>
     ::operator+=((__deque_iterator<Json::Reader::ErrorInfo,Json::Reader::ErrorInfo*,Json::Reader::ErrorInfo&,Json::Reader::ErrorInfo**,long,73l>
                   *)&local_38,param_1);
-    __erase_to_end(this,local_38,lStack_30);
+    __erase_to_end((long)this,local_38,lStack_30);
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
@@ -2735,7 +2778,7 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::res
 }
 
 
-// ==== 00112844  getLocationLineAndColumn  size=136
+// ==== 00112844  Json::Reader::getLocationLineAndColumn  size=136
 
 /* Json::Reader::getLocationLineAndColumn(char const*, int&, int&) const */
 
@@ -2787,18 +2830,14 @@ LAB_00112890:
 }
 
 
-// ==== 001128cc  getLocationLineAndColumn  size=104
+// ==== 001128cc  Json::Reader::getLocationLineAndColumn  size=104
 
 /* Json::Reader::getLocationLineAndColumn(char const*) const */
 
-void Json::Reader::getLocationLineAndColumn(char *param_1)
+void Json::Reader::getLocationLineAndColumn(string *param_1_00,Reader *param_2,char *param_3)
 
 {
   long lVar1;
-  char *in_x1;
-  ulong extraout_x1;
-  int *piVar2;
-  string *in_x8;
   int local_64;
   int iStack_60;
   char acStack_5c [52];
@@ -2806,10 +2845,9 @@ void Json::Reader::getLocationLineAndColumn(char *param_1)
   
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
-  piVar2 = &iStack_60;
-  getLocationLineAndColumn((Reader *)param_1,in_x1,piVar2,&local_64);
-  snprintf(acStack_5c,extraout_x1,(char *)piVar2);
-  std::string::string<decltype(nullptr)>(in_x8,acStack_5c);
+  getLocationLineAndColumn(param_2,param_3,&iStack_60,&local_64);
+  snprintf(acStack_5c);
+  std::string::string<decltype(nullptr)>(param_1_00,acStack_5c);
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
   }
@@ -2822,7 +2860,7 @@ void Json::Reader::getLocationLineAndColumn(char *param_1)
 
 /* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
 
-void snprintf(char *param_1,ulong param_2,char *param_3,...)
+void snprintf(char *param_1,...)
 
 {
   long lVar1;
@@ -2860,7 +2898,7 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
 }
 
 
-// ==== 001129d0  getFormatedErrorMessages  size=4
+// ==== 001129d0  Json::Reader::getFormatedErrorMessages  size=4
 
 /* Json::Reader::getFormatedErrorMessages() const */
 
@@ -2872,25 +2910,23 @@ void Json::Reader::getFormatedErrorMessages(void)
 }
 
 
-// ==== 001129d4  getFormattedErrorMessages  size=812
+// ==== 001129d4  Json::Reader::getFormattedErrorMessages  size=812
 
 /* Json::Reader::getFormattedErrorMessages() const */
 
-void Json::Reader::getFormattedErrorMessages(void)
+void Json::Reader::getFormattedErrorMessages(char *param_1,Reader *param_2)
 
 {
   long lVar1;
   void *pvVar2;
-  char *in_x0;
   ulong *puVar3;
-  char *in_x8;
   long lVar4;
   ulong uVar5;
   long lVar6;
   void *pvVar7;
   long lVar8;
   long *plVar9;
-  byte local_b8 [16];
+  string local_b8 [16];
   void *local_a8;
   ulong local_a0;
   ulong uStack_98;
@@ -2902,33 +2938,33 @@ void Json::Reader::getFormattedErrorMessages(void)
   
   lVar1 = tpidr_el0;
   local_68 = *(long *)(lVar1 + 0x28);
-  in_x8[0] = '\0';
-  in_x8[1] = '\0';
-  in_x8[2] = '\0';
-  in_x8[3] = '\0';
-  in_x8[4] = '\0';
-  in_x8[5] = '\0';
-  in_x8[6] = '\0';
-  in_x8[7] = '\0';
-  in_x8[8] = '\0';
-  in_x8[9] = '\0';
-  in_x8[10] = '\0';
-  in_x8[0xb] = '\0';
-  in_x8[0xc] = '\0';
-  in_x8[0xd] = '\0';
-  in_x8[0xe] = '\0';
-  in_x8[0xf] = '\0';
-  in_x8[0x10] = '\0';
-  in_x8[0x11] = '\0';
-  in_x8[0x12] = '\0';
-  in_x8[0x13] = '\0';
-  in_x8[0x14] = '\0';
-  in_x8[0x15] = '\0';
-  in_x8[0x16] = '\0';
-  in_x8[0x17] = '\0';
-  uVar5 = *(ulong *)(in_x0 + 0x50);
-  lVar4 = *(long *)(in_x0 + 0x38);
-  lVar6 = *(long *)(in_x0 + 0x40);
+  param_1[0] = '\0';
+  param_1[1] = '\0';
+  param_1[2] = '\0';
+  param_1[3] = '\0';
+  param_1[4] = '\0';
+  param_1[5] = '\0';
+  param_1[6] = '\0';
+  param_1[7] = '\0';
+  param_1[8] = '\0';
+  param_1[9] = '\0';
+  param_1[10] = '\0';
+  param_1[0xb] = '\0';
+  param_1[0xc] = '\0';
+  param_1[0xd] = '\0';
+  param_1[0xe] = '\0';
+  param_1[0xf] = '\0';
+  param_1[0x10] = '\0';
+  param_1[0x11] = '\0';
+  param_1[0x12] = '\0';
+  param_1[0x13] = '\0';
+  param_1[0x14] = '\0';
+  param_1[0x15] = '\0';
+  param_1[0x16] = '\0';
+  param_1[0x17] = '\0';
+  uVar5 = *(ulong *)(param_2 + 0x50);
+  lVar4 = *(long *)(param_2 + 0x38);
+  lVar6 = *(long *)(param_2 + 0x40);
   plVar9 = (long *)(lVar4 + (uVar5 / 0x49) * 8);
   if (lVar6 == lVar4) {
     lVar8 = 0;
@@ -2942,11 +2978,11 @@ void Json::Reader::getFormattedErrorMessages(void)
       lVar4 = 0;
     }
     else {
-      lVar4 = *(long *)(lVar4 + ((uVar5 + *(long *)(in_x0 + 0x58)) / 0x49) * 8) +
-              ((uVar5 + *(long *)(in_x0 + 0x58)) % 0x49) * 0x38;
+      lVar4 = *(long *)(lVar4 + ((uVar5 + *(long *)(param_2 + 0x58)) / 0x49) * 8) +
+              ((uVar5 + *(long *)(param_2 + 0x58)) % 0x49) * 0x38;
     }
     if (lVar8 == lVar4) break;
-    getLocationLineAndColumn(in_x0);
+    getLocationLineAndColumn(local_b8,param_2,*(char **)(lVar8 + 8));
     puVar3 = (ulong *)std::string::insert((ulong)local_b8,(char *)0x0);
     uStack_98 = puVar3[1];
     local_a0 = *puVar3;
@@ -2965,14 +3001,14 @@ void Json::Reader::getFormattedErrorMessages(void)
     if ((local_80 & 1) != 0) {
       pvVar2 = local_70;
     }
-    std::string::append(in_x8,(ulong)pvVar2);
+    std::string::append(param_1,(ulong)pvVar2);
     if ((local_80 & 1) != 0) {
       operator_delete(local_70);
     }
     if ((local_a0 & 1) != 0) {
       operator_delete(local_90);
     }
-    if ((local_b8[0] & 1) != 0) {
+    if (((byte)local_b8[0] & 1) != 0) {
       operator_delete(local_a8);
     }
     std::operator+("  ",(string *)(lVar8 + 0x18));
@@ -2987,15 +3023,15 @@ void Json::Reader::getFormattedErrorMessages(void)
     if ((local_80 & 1) != 0) {
       pvVar2 = local_70;
     }
-    std::string::append(in_x8,(ulong)pvVar2);
+    std::string::append(param_1,(ulong)pvVar2);
     if ((local_80 & 1) != 0) {
       operator_delete(local_70);
     }
     if ((local_a0 & 1) != 0) {
       operator_delete(local_90);
     }
-    if (*(long *)(lVar8 + 0x30) != 0) {
-      getLocationLineAndColumn(in_x0);
+    if (*(char **)(lVar8 + 0x30) != (char *)0x0) {
+      getLocationLineAndColumn(local_b8,param_2,*(char **)(lVar8 + 0x30));
       puVar3 = (ulong *)std::string::insert((ulong)local_b8,(char *)0x0);
       uStack_98 = puVar3[1];
       local_a0 = *puVar3;
@@ -3014,14 +3050,14 @@ void Json::Reader::getFormattedErrorMessages(void)
       if ((local_80 & 1) != 0) {
         pvVar2 = local_70;
       }
-      std::string::append(in_x8,(ulong)pvVar2);
+      std::string::append(param_1,(ulong)pvVar2);
       if ((local_80 & 1) != 0) {
         operator_delete(local_70);
       }
       if ((local_a0 & 1) != 0) {
         operator_delete(local_90);
       }
-      if ((local_b8[0] & 1) != 0) {
+      if (((byte)local_b8[0] & 1) != 0) {
         operator_delete(local_a8);
       }
     }
@@ -3030,9 +3066,9 @@ void Json::Reader::getFormattedErrorMessages(void)
       plVar9 = plVar9 + 1;
       lVar8 = *plVar9;
     }
-    uVar5 = *(ulong *)(in_x0 + 0x50);
-    lVar4 = *(long *)(in_x0 + 0x38);
-    lVar6 = *(long *)(in_x0 + 0x40);
+    uVar5 = *(ulong *)(param_2 + 0x50);
+    lVar4 = *(long *)(param_2 + 0x38);
+    lVar6 = *(long *)(param_2 + 0x40);
   }
   if (*(long *)(lVar1 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
@@ -3042,17 +3078,17 @@ void Json::Reader::getFormattedErrorMessages(void)
 }
 
 
-// ==== 00112d00  getStructuredErrors  size=408
+// ==== 00112d00  Json::Reader::getStructuredErrors  size=408
 
 /* Json::Reader::getStructuredErrors() const */
 
-void Json::Reader::getStructuredErrors(void)
+void Json::Reader::getStructuredErrors
+               (vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>>
+                *param_1,long param_2)
 
 {
   long *plVar1;
   long lVar2;
-  long in_x0;
-  vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>> *in_x8;
   long lVar3;
   ulong uVar4;
   long lVar5;
@@ -3066,12 +3102,12 @@ void Json::Reader::getStructuredErrors(void)
   
   lVar2 = tpidr_el0;
   local_68 = *(long *)(lVar2 + 0x28);
-  *(undefined8 *)in_x8 = 0;
-  *(undefined8 *)(in_x8 + 8) = 0;
-  *(undefined8 *)(in_x8 + 0x10) = 0;
-  uVar4 = *(ulong *)(in_x0 + 0x50);
-  lVar3 = *(long *)(in_x0 + 0x38);
-  lVar5 = *(long *)(in_x0 + 0x40);
+  *(undefined8 *)param_1 = 0;
+  *(undefined8 *)(param_1 + 8) = 0;
+  *(undefined8 *)(param_1 + 0x10) = 0;
+  uVar4 = *(ulong *)(param_2 + 0x50);
+  lVar3 = *(long *)(param_2 + 0x38);
+  lVar5 = *(long *)(param_2 + 0x40);
   plVar6 = (long *)(lVar3 + (uVar4 / 0x49) * 8);
   if (lVar5 == lVar3) {
     lVar7 = 0;
@@ -3084,27 +3120,26 @@ void Json::Reader::getStructuredErrors(void)
       lVar3 = 0;
     }
     else {
-      uVar4 = uVar4 + *(long *)(in_x0 + 0x58);
+      uVar4 = uVar4 + *(long *)(param_2 + 0x58);
       lVar3 = *(long *)(lVar3 + (uVar4 / 0x49) * 8) + (uVar4 % 0x49) * 0x38;
     }
     if (lVar7 == lVar3) break;
     local_80[0] = 0;
     local_80[1] = 0;
     local_70 = (void *)0x0;
-    local_90 = *(long *)(lVar7 + 8) - *(long *)(in_x0 + 0x78);
-    lStack_88 = *(long *)(lVar7 + 0x10) - *(long *)(in_x0 + 0x78);
+    local_90 = *(long *)(lVar7 + 8) - *(long *)(param_2 + 0x78);
+    lStack_88 = *(long *)(lVar7 + 0x10) - *(long *)(param_2 + 0x78);
     std::string::operator=((string *)local_80,(string *)(lVar7 + 0x18));
-    plVar1 = *(long **)(in_x8 + 8);
-    if (plVar1 == *(long **)(in_x8 + 0x10)) {
+    plVar1 = *(long **)(param_1 + 8);
+    if (plVar1 == *(long **)(param_1 + 0x10)) {
       std::vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>>::
-      __push_back_slow_path<Json::Reader::StructuredError_const&>
-                (in_x8,(StructuredError *)&local_90);
+      __push_back_slow_path<Json::Reader::StructuredError_const&>(param_1,&local_90);
     }
     else {
       plVar1[1] = lStack_88;
       *plVar1 = local_90;
       std::string::string((string *)(plVar1 + 2),(string *)local_80);
-      *(long *)(in_x8 + 8) = *(long *)(in_x8 + 8) + 0x28;
+      *(long *)(param_1 + 8) = *(long *)(param_1 + 8) + 0x28;
     }
     if ((local_80[0] & 1) != 0) {
       operator_delete(local_70);
@@ -3114,9 +3149,9 @@ void Json::Reader::getStructuredErrors(void)
       plVar6 = plVar6 + 1;
       lVar7 = *plVar6;
     }
-    uVar4 = *(ulong *)(in_x0 + 0x50);
-    lVar3 = *(long *)(in_x0 + 0x38);
-    lVar5 = *(long *)(in_x0 + 0x40);
+    uVar4 = *(ulong *)(param_2 + 0x50);
+    lVar3 = *(long *)(param_2 + 0x38);
+    lVar5 = *(long *)(param_2 + 0x40);
   }
   if (*(long *)(lVar2 + 0x28) == local_68) {
     return;
@@ -3126,7 +3161,7 @@ void Json::Reader::getStructuredErrors(void)
 }
 
 
-// ==== 00112e98  pushError  size=244
+// ==== 00112e98  Json::Reader::pushError  size=244
 
 /* Json::Reader::pushError(Json::Value const&, std::string const&) */
 
@@ -3171,7 +3206,7 @@ void __thiscall Json::Reader::pushError(Reader *this,Value *param_1,string *para
     local_50 = 0;
     std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::push_back
               ((deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *)
-               (this + 0x30),(ErrorInfo *)local_80);
+               (this + 0x30),(undefined8 *)local_80);
     if ((local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
@@ -3185,7 +3220,7 @@ void __thiscall Json::Reader::pushError(Reader *this,Value *param_1,string *para
 }
 
 
-// ==== 00112f8c  pushError  size=288
+// ==== 00112f8c  Json::Reader::pushError  size=288
 
 /* Json::Reader::pushError(Json::Value const&, std::string const&, Json::Value const&) */
 
@@ -3232,7 +3267,7 @@ void __thiscall Json::Reader::pushError(Reader *this,Value *param_1,string *para
     local_60 = lVar4 + local_60;
     std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::push_back
               ((deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *)
-               (this + 0x30),(ErrorInfo *)local_90);
+               (this + 0x30),(undefined8 *)local_90);
     if ((local_78[0] & 1) != 0) {
       operator_delete(local_68);
     }
@@ -3246,7 +3281,7 @@ void __thiscall Json::Reader::pushError(Reader *this,Value *param_1,string *para
 }
 
 
-// ==== 001130ac  good  size=16
+// ==== 001130ac  Json::Reader::good  size=16
 
 /* Json::Reader::good() const */
 
@@ -3257,16 +3292,19 @@ bool __thiscall Json::Reader::good(Reader *this)
 }
 
 
-// ==== 001130bc  operator>>  size=300
+// ==== 001130bc  Json::operator>>  size=300
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::TEMPNAMEPLACEHOLDERVALUE(std::istream&, Json::Value&) */
 
-istream * Json::operator>>(istream *param_1,Value *param_2)
+istream * Json::operator>>(istream *param_1,Value *param_2,undefined8 param_3,undefined8 param_4,
+                          undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                          undefined8 param_8)
 
 {
-  long lVar1;
-  ulong uVar2;
+  ulong uVar1;
+  long lVar2;
+  uint uVar3;
   FILE *__stream;
   string local_110 [16];
   ulong local_100;
@@ -3280,20 +3318,20 @@ istream * Json::operator>>(istream *param_1,Value *param_2)
   undefined1 local_3c;
   long local_38;
   
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
   memset(aRStack_f8,0,0xb8);
   local_40 = 1;
   local_3c = 0;
-  uVar2 = Reader::parse(aRStack_f8,param_1,param_2,true);
-  if ((uVar2 & 1) == 0) {
+  uVar3 = Reader::parse(aRStack_f8,param_1,param_2,1,param_5,param_6,param_7,param_8);
+  if ((uVar3 & 1) == 0) {
     __stream = *(FILE **)PTR_stderr_0011eeb8;
-    Reader::getFormattedErrorMessages();
-    uVar2 = (ulong)local_110 | 1;
+    Reader::getFormattedErrorMessages((char *)local_110,aRStack_f8);
+    uVar1 = (ulong)local_110 | 1;
     if (((byte)local_110[0] & 1) != 0) {
-      uVar2 = local_100;
+      uVar1 = local_100;
     }
-    fprintf(__stream,"Error from reader: %s",uVar2);
+    fprintf(__stream,"Error from reader: %s",uVar1);
     std::string::~string(local_110);
     uRam00000000000002a2._0_1_ = s_reader_error_0010aeb4[8];
     DAT_000002a3 = s_reader_error_0010aeb4[9];
@@ -3321,7 +3359,7 @@ istream * Json::operator>>(istream *param_1,Value *param_2)
             (a_Stack_c8);
   std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base
             ((__deque_base<Json::Value*,std::allocator<Json::Value*>> *)aRStack_f8);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
+  if (*(long *)(lVar2 + 0x28) == local_38) {
     return param_1;
   }
                     /* WARNING: Subroutine does not return */
@@ -3329,7 +3367,7 @@ istream * Json::operator>>(istream *param_1,Value *param_2)
 }
 
 
-// ==== 001131e8  ~__deque_base  size=72
+// ==== 001131e8  std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::~__deque_base  size=72
 
 /* std::__deque_base<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::~__deque_base() */
@@ -3354,7 +3392,7 @@ std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo
 }
 
 
-// ==== 00113230  clear  size=300
+// ==== 00113230  std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::clear  size=300
 
 /* std::__deque_base<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> >::clear() */
 
@@ -3416,7 +3454,7 @@ std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo
 }
 
 
-// ==== 0011335c  ~__split_buffer  size=48
+// ==== 0011335c  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::~__split_buffer  size=48
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*, std::allocator<Json::Reader::ErrorInfo*>
    >::~__split_buffer() */
@@ -3441,7 +3479,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 0011338c  ~__deque_base  size=72
+// ==== 0011338c  std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base  size=72
 
 /* std::__deque_base<Json::Value*, std::allocator<Json::Value*> >::~__deque_base() */
 
@@ -3464,7 +3502,7 @@ std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base
 }
 
 
-// ==== 001133d4  clear  size=224
+// ==== 001133d4  std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::clear  size=224
 
 /* std::__deque_base<Json::Value*, std::allocator<Json::Value*> >::clear() */
 
@@ -3516,7 +3554,7 @@ std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::clear
 }
 
 
-// ==== 001134b4  ~__split_buffer  size=48
+// ==== 001134b4  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::~__split_buffer  size=48
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**> >::~__split_buffer() */
 
@@ -3539,7 +3577,7 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::~__split_buffe
 }
 
 
-// ==== 001134e4  pop_back  size=96
+// ==== 001134e4  std::deque<Json::Value*,std::allocator<Json::Value*>>::pop_back  size=96
 
 /* std::deque<Json::Value*, std::allocator<Json::Value*> >::pop_back() */
 
@@ -3567,13 +3605,13 @@ std::deque<Json::Value*,std::allocator<Json::Value*>>::pop_back
 }
 
 
-// ==== 00113544  push_back  size=124
+// ==== 00113544  std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back  size=124
 
 /* std::deque<Json::Value*, std::allocator<Json::Value*> >::push_back(Json::Value*&&) */
 
 void __thiscall
 std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back
-          (deque<Json::Value*,std::allocator<Json::Value*>> *this,Value **param_1)
+          (deque<Json::Value*,std::allocator<Json::Value*>> *this,undefined8 *param_1)
 
 {
   ulong uVar1;
@@ -3591,13 +3629,14 @@ std::deque<Json::Value*,std::allocator<Json::Value*>>::push_back
     lVar2 = *(long *)(this + 8);
     uVar3 = *(long *)(this + 0x20) + *(long *)(this + 0x28);
   }
-  *(Value **)(*(long *)(lVar2 + (uVar3 >> 6 & 0x3fffffffffffff8)) + (uVar3 & 0x1ff) * 8) = *param_1;
+  *(undefined8 *)(*(long *)(lVar2 + (uVar3 >> 6 & 0x3fffffffffffff8)) + (uVar3 & 0x1ff) * 8) =
+       *param_1;
   *(long *)(this + 0x28) = *(long *)(this + 0x28) + 1;
   return;
 }
 
 
-// ==== 001135c0  __add_back_capacity  size=428
+// ==== 001135c0  std::deque<Json::Value*,std::allocator<Json::Value*>>::__add_back_capacity  size=428
 
 /* std::deque<Json::Value*, std::allocator<Json::Value*> >::__add_back_capacity() */
 
@@ -3607,18 +3646,18 @@ std::deque<Json::Value*,std::allocator<Json::Value*>>::__add_back_capacity
 
 {
   long lVar1;
-  Value **ppVVar2;
+  void *pvVar2;
   ulong uVar3;
-  Value ***pppVVar4;
+  undefined8 *puVar4;
   undefined8 uVar5;
   long lVar6;
   ulong uVar7;
-  Value ***pppVVar8;
-  Value **local_68;
-  Value **local_60;
-  Value **ppVStack_58;
-  Value **local_50;
-  Value **ppVStack_48;
+  undefined8 *puVar8;
+  void *local_68;
+  void *local_60;
+  undefined8 *puStack_58;
+  undefined8 *local_50;
+  void *pvStack_48;
   deque<Json::Value*,std::allocator<Json::Value*>> *pdStack_40;
   long local_38;
   
@@ -3633,66 +3672,64 @@ std::deque<Json::Value*,std::allocator<Json::Value*>>::__add_back_capacity
         uVar3 = 1;
       }
       pdStack_40 = this + 0x18;
-      ppVStack_48 = (Value **)0x0;
+      pvStack_48 = (void *)0x0;
       if (uVar3 >> 0x3d != 0) {
                     /* WARNING: Subroutine does not return */
         abort();
       }
-      local_60 = (Value **)operator_new(uVar3 << 3);
-      ppVStack_58 = local_60 + uVar7;
-      ppVStack_48 = local_60 + uVar3;
-      local_50 = ppVStack_58;
-      local_68 = (Value **)operator_new(0x1000);
+      local_60 = operator_new(uVar3 << 3);
+      puStack_58 = (undefined8 *)((long)local_60 + uVar7 * 8);
+      pvStack_48 = (void *)((long)local_60 + uVar3 * 8);
+      local_50 = puStack_58;
+      local_68 = operator_new(0x1000);
       __split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_back
                 ((__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *)&local_60,&local_68
                 );
-      pppVVar4 = *(Value ****)(this + 8);
-      pppVVar8 = *(Value ****)(this + 0x10);
-      if (pppVVar8 != pppVVar4) {
+      puVar4 = *(undefined8 **)(this + 8);
+      puVar8 = *(undefined8 **)(this + 0x10);
+      if (puVar8 != puVar4) {
         do {
-          pppVVar8 = pppVVar8 + -1;
+          puVar8 = puVar8 + -1;
           __split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_front
                     ((__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *)&local_60,
-                     pppVVar8);
-          pppVVar4 = *(Value ****)(this + 8);
-        } while (pppVVar8 != pppVVar4);
-        pppVVar8 = *(Value ****)(this + 0x10);
+                     puVar8);
+          puVar4 = *(undefined8 **)(this + 8);
+        } while (puVar8 != puVar4);
+        puVar8 = *(undefined8 **)(this + 0x10);
       }
-      ppVVar2 = *(Value ***)this;
-      *(Value ***)(this + 8) = ppVStack_58;
-      *(Value ***)this = local_60;
+      pvVar2 = *(void **)this;
+      *(undefined8 **)(this + 8) = puStack_58;
+      *(void **)this = local_60;
       uVar5 = *(undefined8 *)(this + 0x18);
-      *(Value ***)(this + 0x18) = ppVStack_48;
-      *(Value ***)(this + 0x10) = local_50;
-      local_50 = (Value **)pppVVar8;
-      if (pppVVar4 != pppVVar8) {
-        local_50 = (Value **)
-                   (pppVVar8 +
-                   ((ulong)((long)pppVVar8 + (-8 - (long)pppVVar4)) >> 3 ^ 0xffffffffffffffff));
+      *(void **)(this + 0x18) = pvStack_48;
+      *(undefined8 **)(this + 0x10) = local_50;
+      local_50 = puVar8;
+      if (puVar4 != puVar8) {
+        local_50 = puVar8 + ((ulong)((long)puVar8 + (-8 - (long)puVar4)) >> 3 ^ 0xffffffffffffffff);
       }
-      local_60 = ppVVar2;
-      ppVStack_58 = (Value **)pppVVar4;
-      ppVStack_48 = (Value **)uVar5;
-      if (ppVVar2 != (Value **)0x0) {
-        operator_delete(ppVVar2);
+      local_60 = pvVar2;
+      puStack_58 = puVar4;
+      pvStack_48 = (void *)uVar5;
+      if (pvVar2 != (void *)0x0) {
+        operator_delete(pvVar2);
       }
       goto LAB_00113610;
     }
     if (*(long *)(this + 0x18) != *(long *)(this + 0x10)) {
-      local_60 = (Value **)operator_new(0x1000);
+      local_60 = operator_new(0x1000);
       __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
                 ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_60);
       goto LAB_00113610;
     }
-    local_60 = (Value **)operator_new(0x1000);
+    local_60 = operator_new(0x1000);
     __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_front
               ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_60);
-    local_60 = (Value **)**(undefined8 **)(this + 8);
+    local_60 = (void *)**(undefined8 **)(this + 8);
     *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
   }
   else {
     *(ulong *)(this + 0x20) = *(ulong *)(this + 0x20) - 0x200;
-    local_60 = (Value **)**(undefined8 **)(this + 8);
+    local_60 = (void *)**(undefined8 **)(this + 8);
     *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
   }
   __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
@@ -3706,14 +3743,14 @@ LAB_00113610:
 }
 
 
-// ==== 0011376c  push_back  size=288
+// ==== 0011376c  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back  size=288
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**> >::push_back(Json::Value**
    const&) */
 
 void __thiscall
 std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,Value ***param_1)
+          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -3789,13 +3826,13 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
 }
 
 
-// ==== 0011388c  push_back  size=288
+// ==== 0011388c  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back  size=288
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**> >::push_back(Json::Value**&&) */
 
 void __thiscall
 std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,Value ***param_1)
+          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -3871,14 +3908,14 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
 }
 
 
-// ==== 001139ac  push_front  size=280
+// ==== 001139ac  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_front  size=280
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**> >::push_front(Json::Value**&&)
     */
 
 void __thiscall
 std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_front
-          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,Value ***param_1)
+          (__split_buffer<Json::Value**,std::allocator<Json::Value**>> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -3954,13 +3991,13 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_front
 }
 
 
-// ==== 00113ac4  push_back  size=288
+// ==== 00113ac4  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_back  size=288
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**>&>::push_back(Json::Value**&&) */
 
 void __thiscall
 std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_back
-          (__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *this,Value ***param_1)
+          (__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -4036,14 +4073,14 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_back
 }
 
 
-// ==== 00113be4  push_front  size=280
+// ==== 00113be4  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_front  size=280
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**>&>::push_front(Json::Value**
    const&) */
 
 void __thiscall
 std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_front
-          (__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *this,Value ***param_1)
+          (__split_buffer<Json::Value**,std::allocator<Json::Value**>&> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -4119,7 +4156,7 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>&>::push_front
 }
 
 
-// ==== 00113cfc  __add_back_capacity  size=428
+// ==== 00113cfc  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__add_back_capacity  size=428
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::__add_back_capacity() */
@@ -4130,18 +4167,18 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__a
 
 {
   long lVar1;
-  ErrorInfo *pEVar2;
+  void *pvVar2;
   ulong uVar3;
-  ErrorInfo **ppEVar4;
+  undefined8 *puVar4;
   undefined8 uVar5;
   long lVar6;
   ulong uVar7;
-  ErrorInfo **ppEVar8;
-  ErrorInfo *local_68;
-  ErrorInfo *local_60;
-  ErrorInfo *pEStack_58;
-  ErrorInfo *local_50;
-  ErrorInfo *pEStack_48;
+  undefined8 *puVar8;
+  void *local_68;
+  void *local_60;
+  undefined8 *puStack_58;
+  undefined8 *local_50;
+  void *pvStack_48;
   deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *pdStack_40;
   long local_38;
   
@@ -4156,73 +4193,70 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__a
         uVar3 = 1;
       }
       pdStack_40 = this + 0x18;
-      pEStack_48 = (ErrorInfo *)0x0;
+      pvStack_48 = (void *)0x0;
       if (uVar3 >> 0x3d != 0) {
                     /* WARNING: Subroutine does not return */
         abort();
       }
-      local_60 = (ErrorInfo *)operator_new(uVar3 << 3);
-      pEStack_58 = local_60 + uVar7 * 8;
-      pEStack_48 = local_60 + uVar3 * 8;
-      local_50 = pEStack_58;
-      local_68 = (ErrorInfo *)operator_new(0xff8);
+      local_60 = operator_new(uVar3 << 3);
+      puStack_58 = (undefined8 *)((long)local_60 + uVar7 * 8);
+      pvStack_48 = (void *)((long)local_60 + uVar3 * 8);
+      local_50 = puStack_58;
+      local_68 = operator_new(0xff8);
       __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::push_back
                 ((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>
                   *)&local_60,&local_68);
-      ppEVar4 = *(ErrorInfo ***)(this + 8);
-      ppEVar8 = *(ErrorInfo ***)(this + 0x10);
-      if (ppEVar8 != ppEVar4) {
+      puVar4 = *(undefined8 **)(this + 8);
+      puVar8 = *(undefined8 **)(this + 0x10);
+      if (puVar8 != puVar4) {
         do {
-          ppEVar8 = ppEVar8 + -1;
+          puVar8 = puVar8 + -1;
           __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::
           push_front((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>
-                      *)&local_60,ppEVar8);
-          ppEVar4 = *(ErrorInfo ***)(this + 8);
-        } while (ppEVar8 != ppEVar4);
-        ppEVar8 = *(ErrorInfo ***)(this + 0x10);
+                      *)&local_60,puVar8);
+          puVar4 = *(undefined8 **)(this + 8);
+        } while (puVar8 != puVar4);
+        puVar8 = *(undefined8 **)(this + 0x10);
       }
-      pEVar2 = *(ErrorInfo **)this;
-      *(ErrorInfo **)(this + 8) = pEStack_58;
-      *(ErrorInfo **)this = local_60;
+      pvVar2 = *(void **)this;
+      *(undefined8 **)(this + 8) = puStack_58;
+      *(void **)this = local_60;
       uVar5 = *(undefined8 *)(this + 0x18);
-      *(ErrorInfo **)(this + 0x18) = pEStack_48;
-      *(ErrorInfo **)(this + 0x10) = local_50;
-      local_50 = (ErrorInfo *)ppEVar8;
-      if (ppEVar4 != ppEVar8) {
-        local_50 = (ErrorInfo *)
-                   (ppEVar8 +
-                   ((ulong)((long)ppEVar8 + (-8 - (long)ppEVar4)) >> 3 ^ 0xffffffffffffffff));
+      *(void **)(this + 0x18) = pvStack_48;
+      *(undefined8 **)(this + 0x10) = local_50;
+      local_50 = puVar8;
+      if (puVar4 != puVar8) {
+        local_50 = puVar8 + ((ulong)((long)puVar8 + (-8 - (long)puVar4)) >> 3 ^ 0xffffffffffffffff);
       }
-      local_60 = pEVar2;
-      pEStack_58 = (ErrorInfo *)ppEVar4;
-      pEStack_48 = (ErrorInfo *)uVar5;
-      if (pEVar2 != (ErrorInfo *)0x0) {
-        operator_delete(pEVar2);
+      local_60 = pvVar2;
+      puStack_58 = puVar4;
+      pvStack_48 = (void *)uVar5;
+      if (pvVar2 != (void *)0x0) {
+        operator_delete(pvVar2);
       }
       goto LAB_00113d4c;
     }
     if (*(long *)(this + 0x18) != *(long *)(this + 0x10)) {
-      local_60 = (ErrorInfo *)operator_new(0xff8);
+      local_60 = operator_new(0xff8);
       __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_back
                 ((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>
                   *)this,&local_60);
       goto LAB_00113d4c;
     }
-    local_60 = (ErrorInfo *)operator_new(0xff8);
+    local_60 = operator_new(0xff8);
     __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_front
               ((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>> *)
                this,&local_60);
-    local_60 = (ErrorInfo *)**(undefined8 **)(this + 8);
+    local_60 = (void *)**(undefined8 **)(this + 8);
     *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
   }
   else {
     *(ulong *)(this + 0x20) = *(ulong *)(this + 0x20) - 0x49;
-    local_60 = (ErrorInfo *)**(undefined8 **)(this + 8);
+    local_60 = (void *)**(undefined8 **)(this + 8);
     *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
   }
   __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-            ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,
-             (Value ***)&local_60);
+            ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_60);
 LAB_00113d4c:
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
@@ -4232,7 +4266,7 @@ LAB_00113d4c:
 }
 
 
-// ==== 00113ea8  push_back  size=288
+// ==== 00113ea8  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_back  size=288
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*, std::allocator<Json::Reader::ErrorInfo*>
    >::push_back(Json::Reader::ErrorInfo*&&) */
@@ -4240,7 +4274,7 @@ LAB_00113d4c:
 void __thiscall
 std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_back
           (__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>> *this,
-          ErrorInfo **param_1)
+          undefined8 *param_1)
 
 {
   long lVar1;
@@ -4316,7 +4350,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 00113fc8  push_front  size=280
+// ==== 00113fc8  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_front  size=280
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*, std::allocator<Json::Reader::ErrorInfo*>
    >::push_front(Json::Reader::ErrorInfo*&&) */
@@ -4324,7 +4358,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 void __thiscall
 std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::push_front
           (__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>> *this,
-          ErrorInfo **param_1)
+          undefined8 *param_1)
 
 {
   long lVar1;
@@ -4400,7 +4434,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 001140e0  push_back  size=288
+// ==== 001140e0  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::push_back  size=288
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*,
    std::allocator<Json::Reader::ErrorInfo*>&>::push_back(Json::Reader::ErrorInfo*&&) */
@@ -4408,7 +4442,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 void __thiscall
 std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::push_back
           (__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&> *this,
-          ErrorInfo **param_1)
+          undefined8 *param_1)
 
 {
   long lVar1;
@@ -4484,7 +4518,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 00114200  push_front  size=280
+// ==== 00114200  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::push_front  size=280
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*,
    std::allocator<Json::Reader::ErrorInfo*>&>::push_front(Json::Reader::ErrorInfo* const&) */
@@ -4492,7 +4526,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 void __thiscall
 std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::push_front
           (__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&> *this,
-          ErrorInfo **param_1)
+          undefined8 *param_1)
 
 {
   long lVar1;
@@ -4568,7 +4602,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 00114318  __append  size=232
+// ==== 00114318  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__append  size=232
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> >::__append(unsigned
    long) */
@@ -4630,7 +4664,7 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__a
 }
 
 
-// ==== 00114400  __erase_to_end  size=600
+// ==== 00114400  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__erase_to_end  size=600
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::__erase_to_end(std::__deque_iterator<Json::Reader::ErrorInfo, Json::Reader::ErrorInfo const*,
@@ -4728,7 +4762,7 @@ void std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>
 }
 
 
-// ==== 00114658  __add_back_capacity  size=1012
+// ==== 00114658  std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__add_back_capacity  size=1012
 
 /* std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::__add_back_capacity(unsigned long) */
@@ -4739,222 +4773,218 @@ std::deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::__a
           ulong param_1)
 
 {
-  undefined8 *puVar1;
   size_t __n;
-  long lVar2;
-  ErrorInfo *pEVar3;
-  ErrorInfo *pEVar4;
-  ulong uVar5;
-  long lVar6;
-  undefined8 uVar7;
-  ulong uVar8;
-  long lVar9;
-  ulong uVar10;
-  ErrorInfo *pEVar11;
-  ulong uVar12;
-  ErrorInfo *pEVar13;
-  ErrorInfo *local_98;
-  ErrorInfo *local_90;
-  ErrorInfo *pEStack_88;
-  ErrorInfo *local_80;
-  ErrorInfo *pEStack_78;
+  long lVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  ulong uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  ulong uVar7;
+  long lVar8;
+  ulong uVar9;
+  undefined8 *puVar10;
+  ulong uVar11;
+  undefined8 *puVar12;
+  void *local_98;
+  undefined8 *local_90;
+  undefined8 *puStack_88;
+  undefined8 *local_80;
+  undefined8 *puStack_78;
   deque<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> *pdStack_70;
   long local_68;
   
-  lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
-  puVar1 = *(undefined8 **)(this + 8);
-  uVar8 = *(ulong *)(this + 0x20);
-  lVar6 = *(long *)(this + 0x10) - (long)puVar1;
-  if (lVar6 == 0) {
+  lVar1 = tpidr_el0;
+  local_68 = *(long *)(lVar1 + 0x28);
+  puVar12 = *(undefined8 **)(this + 8);
+  uVar7 = *(ulong *)(this + 0x20);
+  lVar5 = *(long *)(this + 0x10) - (long)puVar12;
+  if (lVar5 == 0) {
     param_1 = param_1 + 1;
   }
-  uVar10 = param_1 / 0x49;
+  uVar9 = param_1 / 0x49;
   if (param_1 % 0x49 != 0) {
-    uVar10 = uVar10 + 1;
+    uVar9 = uVar9 + 1;
   }
-  uVar12 = uVar10;
-  if (uVar8 / 0x49 <= uVar10) {
-    uVar12 = uVar8 / 0x49;
+  uVar11 = uVar9;
+  if (uVar7 / 0x49 <= uVar9) {
+    uVar11 = uVar7 / 0x49;
   }
-  uVar10 = uVar10 - uVar12;
-  if (uVar10 == 0) {
-    *(ulong *)(this + 0x20) = uVar8 + uVar12 * -0x49;
-    if (uVar12 != 0) {
-      local_90 = (ErrorInfo *)*puVar1;
-      *(undefined8 **)(this + 8) = puVar1 + 1;
+  uVar9 = uVar9 - uVar11;
+  if (uVar9 == 0) {
+    *(ulong *)(this + 0x20) = uVar7 + uVar11 * -0x49;
+    if (uVar11 != 0) {
+      local_90 = (undefined8 *)*puVar12;
+      *(undefined8 **)(this + 8) = puVar12 + 1;
       __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-                ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,
-                 (Value ***)&local_90);
-      if (uVar12 != 1) {
-        lVar6 = -uVar12;
+                ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_90);
+      if (uVar11 != 1) {
+        lVar5 = -uVar11;
         do {
-          lVar6 = lVar6 + 1;
-          local_90 = (ErrorInfo *)**(undefined8 **)(this + 8);
+          lVar5 = lVar5 + 1;
+          local_90 = (undefined8 *)**(undefined8 **)(this + 8);
           *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
           __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-                    ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,
-                     (Value ***)&local_90);
-        } while (lVar6 != -1);
+                    ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_90);
+        } while (lVar5 != -1);
       }
     }
   }
   else {
-    lVar9 = *(long *)(this + 0x18) - *(long *)this;
-    lVar6 = lVar6 >> 3;
-    if ((ulong)((lVar9 >> 3) - lVar6) < uVar10) {
-      uVar5 = lVar9 >> 2;
+    lVar8 = *(long *)(this + 0x18) - *(long *)this;
+    lVar5 = lVar5 >> 3;
+    if ((ulong)((lVar8 >> 3) - lVar5) < uVar9) {
+      uVar4 = lVar8 >> 2;
       pdStack_70 = this + 0x18;
-      uVar8 = lVar6 + uVar10;
-      if (lVar6 + uVar10 <= uVar5) {
-        uVar8 = uVar5;
+      uVar7 = lVar5 + uVar9;
+      if (lVar5 + uVar9 <= uVar4) {
+        uVar7 = uVar4;
       }
-      pEStack_78 = (ErrorInfo *)0x0;
-      if (uVar8 == 0) {
-        local_90 = (ErrorInfo *)0x0;
+      puStack_78 = (undefined8 *)0x0;
+      if (uVar7 == 0) {
+        local_90 = (undefined8 *)0x0;
       }
       else {
-        if (uVar8 >> 0x3d != 0) {
+        if (uVar7 >> 0x3d != 0) {
 LAB_00114a44:
                     /* WARNING: Subroutine does not return */
           abort();
         }
-        local_90 = (ErrorInfo *)operator_new(uVar8 << 3);
+        local_90 = (undefined8 *)operator_new(uVar7 << 3);
       }
-      pEStack_78 = local_90 + uVar8 * 8;
-      pEStack_88 = local_90 + (lVar6 - uVar12) * 8;
-      local_80 = pEStack_88;
+      puStack_78 = local_90 + uVar7;
+      puStack_88 = local_90 + (lVar5 - uVar11);
+      local_80 = puStack_88;
       do {
-        local_98 = (ErrorInfo *)operator_new(0xff8);
+        local_98 = operator_new(0xff8);
         __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::
         push_back((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>
                    *)&local_90,&local_98);
-        uVar10 = uVar10 - 1;
-      } while (uVar10 != 0);
-      if (uVar12 == 0) {
-        pEVar13 = *(ErrorInfo **)(this + 8);
+        uVar9 = uVar9 - 1;
+      } while (uVar9 != 0);
+      if (uVar11 == 0) {
+        puVar12 = *(undefined8 **)(this + 8);
       }
       else {
-        pEVar13 = *(ErrorInfo **)(this + 8);
-        uVar8 = uVar12;
+        puVar12 = *(undefined8 **)(this + 8);
+        uVar7 = uVar11;
         do {
-          pEVar3 = local_80;
-          pEVar11 = pEStack_88;
-          pEVar4 = local_90;
-          if (local_80 == pEStack_78) {
-            if (pEStack_88 < local_90 || (long)pEStack_88 - (long)local_90 == 0) {
-              uVar10 = (long)pEStack_78 - (long)local_90 >> 2;
-              if ((long)pEStack_78 - (long)local_90 == 0) {
-                uVar10 = 1;
+          puVar2 = local_80;
+          puVar10 = puStack_88;
+          puVar3 = local_90;
+          if (local_80 == puStack_78) {
+            if (puStack_88 < local_90 || (long)puStack_88 - (long)local_90 == 0) {
+              uVar9 = (long)puStack_78 - (long)local_90 >> 2;
+              if ((long)puStack_78 - (long)local_90 == 0) {
+                uVar9 = 1;
               }
-              if (uVar10 >> 0x3d != 0) goto LAB_00114a44;
-              local_90 = (ErrorInfo *)operator_new(uVar10 << 3);
-              pEStack_88 = local_90 + (uVar10 & 0x7ffffffffffffffc) * 2;
-              pEStack_78 = local_90 + uVar10 * 8;
-              local_80 = pEStack_88;
-              for (; pEVar11 != pEVar3; pEVar11 = pEVar11 + 8) {
-                *(ErrorInfo **)local_80 = *(ErrorInfo **)pEVar11;
-                local_80 = local_80 + 8;
+              if (uVar9 >> 0x3d != 0) goto LAB_00114a44;
+              local_90 = (undefined8 *)operator_new(uVar9 << 3);
+              puStack_88 = (undefined8 *)((long)local_90 + (uVar9 & 0x7ffffffffffffffc) * 2);
+              puStack_78 = local_90 + uVar9;
+              local_80 = puStack_88;
+              for (; puVar10 != puVar2; puVar10 = puVar10 + 1) {
+                *local_80 = *puVar10;
+                local_80 = local_80 + 1;
               }
-              if (pEVar4 != (ErrorInfo *)0x0) {
-                operator_delete(pEVar4);
+              if (puVar3 != (undefined8 *)0x0) {
+                operator_delete(puVar3);
               }
             }
             else {
-              lVar9 = (long)pEStack_88 - (long)local_90 >> 3;
-              lVar6 = lVar9 + 2;
-              if (-1 < lVar9 + 1) {
-                lVar6 = lVar9 + 1;
+              lVar8 = (long)puStack_88 - (long)local_90 >> 3;
+              lVar5 = lVar8 + 2;
+              if (-1 < lVar8 + 1) {
+                lVar5 = lVar8 + 1;
               }
-              __n = (long)pEStack_78 - (long)pEStack_88;
-              pEVar11 = pEStack_88 + (lVar6 >> 1) * -8;
+              __n = (long)puStack_78 - (long)puStack_88;
+              puVar10 = puStack_88 + -(lVar5 >> 1);
               if (__n != 0) {
-                memmove(pEVar11,pEStack_88,__n);
+                memmove(puVar10,puStack_88,__n);
               }
-              local_80 = pEVar11 + ((long)__n >> 3) * 8;
-              pEStack_88 = pEStack_88 + (lVar6 >> 1) * -8;
+              local_80 = puVar10 + ((long)__n >> 3);
+              puStack_88 = puStack_88 + -(lVar5 >> 1);
             }
           }
-          uVar8 = uVar8 - 1;
-          *(ErrorInfo **)local_80 = *(ErrorInfo **)pEVar13;
-          local_80 = local_80 + 8;
-          pEVar13 = (ErrorInfo *)(*(long *)(this + 8) + 8);
-          *(ErrorInfo **)(this + 8) = pEVar13;
-        } while (uVar8 != 0);
+          uVar7 = uVar7 - 1;
+          *local_80 = *puVar12;
+          local_80 = local_80 + 1;
+          puVar12 = (undefined8 *)(*(long *)(this + 8) + 8);
+          *(undefined8 **)(this + 8) = puVar12;
+        } while (uVar7 != 0);
       }
-      pEVar11 = *(ErrorInfo **)(this + 0x10);
-      if (pEVar11 != pEVar13) {
+      puVar10 = *(undefined8 **)(this + 0x10);
+      if (puVar10 != puVar12) {
         do {
-          pEVar11 = pEVar11 + -8;
+          puVar10 = puVar10 + -1;
           __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>::
           push_front((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>&>
-                      *)&local_90,(ErrorInfo **)pEVar11);
-          pEVar13 = *(ErrorInfo **)(this + 8);
-        } while (pEVar11 != pEVar13);
-        pEVar11 = *(ErrorInfo **)(this + 0x10);
+                      *)&local_90,puVar10);
+          puVar12 = *(undefined8 **)(this + 8);
+        } while (puVar10 != puVar12);
+        puVar10 = *(undefined8 **)(this + 0x10);
       }
-      pEVar4 = *(ErrorInfo **)this;
-      *(ErrorInfo **)(this + 8) = pEStack_88;
-      *(ErrorInfo **)this = local_90;
-      uVar7 = *(undefined8 *)(this + 0x18);
-      *(ErrorInfo **)(this + 0x18) = pEStack_78;
-      *(ErrorInfo **)(this + 0x10) = local_80;
-      *(ulong *)(this + 0x20) = *(long *)(this + 0x20) + uVar12 * -0x49;
-      local_80 = pEVar11;
-      if (pEVar13 != pEVar11) {
-        local_80 = pEVar11 + ((ulong)(pEVar11 + (-8 - (long)pEVar13)) >> 3 ^ 0xffffffffffffffff) * 8
-        ;
+      puVar3 = *(undefined8 **)this;
+      *(undefined8 **)(this + 8) = puStack_88;
+      *(undefined8 **)this = local_90;
+      uVar6 = *(undefined8 *)(this + 0x18);
+      *(undefined8 **)(this + 0x18) = puStack_78;
+      *(undefined8 **)(this + 0x10) = local_80;
+      *(ulong *)(this + 0x20) = *(long *)(this + 0x20) + uVar11 * -0x49;
+      local_80 = puVar10;
+      if (puVar12 != puVar10) {
+        local_80 = puVar10 + ((ulong)((long)puVar10 + (-8 - (long)puVar12)) >> 3 ^
+                             0xffffffffffffffff);
       }
-      local_90 = pEVar4;
-      pEStack_88 = pEVar13;
-      pEStack_78 = (ErrorInfo *)uVar7;
-      if (pEVar4 != (ErrorInfo *)0x0) {
-        operator_delete(pEVar4);
+      local_90 = puVar3;
+      puStack_88 = puVar12;
+      puStack_78 = (undefined8 *)uVar6;
+      if (puVar3 != (undefined8 *)0x0) {
+        operator_delete(puVar3);
       }
     }
     else {
       if (*(long *)(this + 0x18) != *(long *)(this + 0x10)) {
         do {
-          local_90 = (ErrorInfo *)operator_new(0xff8);
+          local_90 = (undefined8 *)operator_new(0xff8);
           __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::
           push_back((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>
                      *)this,&local_90);
-          uVar10 = uVar10 - 1;
-          if (uVar10 == 0) goto LAB_0011480c;
+          uVar9 = uVar9 - 1;
+          if (uVar9 == 0) goto LAB_0011480c;
         } while (*(long *)(this + 0x18) != *(long *)(this + 0x10));
       }
-      uVar8 = uVar10;
-      if (uVar10 == 0) {
+      uVar7 = uVar9;
+      if (uVar9 == 0) {
 LAB_0011480c:
-        lVar6 = *(long *)(this + 0x20);
+        lVar5 = *(long *)(this + 0x20);
       }
       else {
         do {
-          local_90 = (ErrorInfo *)operator_new(0xff8);
+          local_90 = (undefined8 *)operator_new(0xff8);
           __split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::
           push_front((__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>
                       *)this,&local_90);
-          uVar8 = uVar8 - 1;
-          lVar6 = 0x48;
+          uVar7 = uVar7 - 1;
+          lVar5 = 0x48;
           if (*(long *)(this + 0x10) - *(long *)(this + 8) != 8) {
-            lVar6 = 0x49;
+            lVar5 = 0x49;
           }
-          lVar6 = lVar6 + *(long *)(this + 0x20);
-          *(long *)(this + 0x20) = lVar6;
-        } while (uVar8 != 0);
-        uVar12 = uVar10 + uVar12;
+          lVar5 = lVar5 + *(long *)(this + 0x20);
+          *(long *)(this + 0x20) = lVar5;
+        } while (uVar7 != 0);
+        uVar11 = uVar9 + uVar11;
       }
-      *(ulong *)(this + 0x20) = lVar6 + uVar12 * -0x49;
-      for (; uVar12 != 0; uVar12 = uVar12 - 1) {
-        local_90 = (ErrorInfo *)**(undefined8 **)(this + 8);
+      *(ulong *)(this + 0x20) = lVar5 + uVar11 * -0x49;
+      for (; uVar11 != 0; uVar11 = uVar11 - 1) {
+        local_90 = (undefined8 *)**(undefined8 **)(this + 8);
         *(undefined8 **)(this + 8) = *(undefined8 **)(this + 8) + 1;
         __split_buffer<Json::Value**,std::allocator<Json::Value**>>::push_back
-                  ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,
-                   (Value ***)&local_90);
+                  ((__split_buffer<Json::Value**,std::allocator<Json::Value**>> *)this,&local_90);
       }
     }
   }
-  if (*(long *)(lVar2 + 0x28) != local_68) {
+  if (*(long *)(lVar1 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -4962,7 +4992,7 @@ LAB_0011480c:
 }
 
 
-// ==== 00114a4c  operator+=  size=204
+// ==== 00114a4c  std::__deque_iterator<Json::Reader::ErrorInfo,Json::Reader::ErrorInfo*,Json::Reader::ErrorInfo&,Json::Reader::ErrorInfo**,long,73l>::operator+=  size=204
 
 /* std::__deque_iterator<Json::Reader::ErrorInfo, Json::Reader::ErrorInfo*,
    Json::Reader::ErrorInfo&, Json::Reader::ErrorInfo**, long, 73l>::TEMPNAMEPLACEHOLDERVALUE(long)
@@ -5002,7 +5032,7 @@ __deque_iterator<Json::Reader::ErrorInfo,Json::Reader::ErrorInfo*,Json::Reader::
 }
 
 
-// ==== 00114b18  __push_back_slow_path<Json::Reader::StructuredError_const&>  size=356
+// ==== 00114b18  std::vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>>::__push_back_slow_path<Json::Reader::StructuredError_const&>  size=356
 
 /* void std::vector<Json::Reader::StructuredError, std::allocator<Json::Reader::StructuredError>
    >::__push_back_slow_path<Json::Reader::StructuredError const&>(Json::Reader::StructuredError
@@ -5012,13 +5042,13 @@ void __thiscall
 std::vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>>::
 __push_back_slow_path<Json::Reader::StructuredError_const&>
           (vector<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>> *this
-          ,StructuredError *param_1)
+          ,undefined8 *param_1)
 
 {
   ulong uVar1;
   undefined8 *puVar2;
   long lVar3;
-  ulong uVar4;
+  long lVar4;
   ulong uVar5;
   ulong uVar6;
   long lVar7;
@@ -5032,8 +5062,8 @@ __push_back_slow_path<Json::Reader::StructuredError_const&>
   
   lVar3 = tpidr_el0;
   local_38 = *(long *)(lVar3 + 0x28);
-  uVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x3333333333333333;
-  uVar1 = uVar4 + 1;
+  lVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x3333333333333333;
+  uVar1 = lVar4 + 1;
   if (uVar1 < 0x666666666666667) {
     lVar7 = *(long *)(this + 0x10) - *(long *)this >> 3;
     uVar6 = 0x666666666666666;
@@ -5043,11 +5073,11 @@ __push_back_slow_path<Json::Reader::StructuredError_const&>
     }
     __split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::
     __split_buffer((__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>
-                    *)&local_60,uVar6,uVar4,(allocator *)(this + 0x10));
-    uVar8 = *(undefined8 *)param_1;
-    local_50[1] = *(undefined8 *)(param_1 + 8);
+                    *)&local_60,uVar6,lVar4,this + 0x10);
+    uVar8 = *param_1;
+    local_50[1] = param_1[1];
     *local_50 = uVar8;
-    std::string::string((string *)(local_50 + 2),(string *)(param_1 + 0x10));
+    std::string::string((string *)(local_50 + 2),(string *)(param_1 + 2));
     puVar2 = local_50 + 5;
     local_60 = *(undefined8 **)this;
     local_50 = *(undefined8 **)(this + 8);
@@ -5091,7 +5121,7 @@ __push_back_slow_path<Json::Reader::StructuredError_const&>
 }
 
 
-// ==== 00114c7c  __split_buffer  size=116
+// ==== 00114c7c  std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::__split_buffer  size=116
 
 /* std::__split_buffer<Json::Reader::StructuredError,
    std::allocator<Json::Reader::StructuredError>&>::__split_buffer(unsigned long, unsigned long,
@@ -5100,14 +5130,14 @@ __push_back_slow_path<Json::Reader::StructuredError_const&>
 void __thiscall
 std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::
 __split_buffer(__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>
-               *this,ulong param_1,ulong param_2,allocator *param_3)
+               *this,ulong param_1,long param_2,undefined8 param_3)
 
 {
   void *pvVar1;
   void *pvVar2;
   
   *(undefined8 *)(this + 0x18) = 0;
-  *(allocator **)(this + 0x20) = param_3;
+  *(undefined8 *)(this + 0x20) = param_3;
   if (param_1 == 0) {
     pvVar1 = (void *)0x0;
   }
@@ -5127,7 +5157,7 @@ __split_buffer(__split_buffer<Json::Reader::StructuredError,std::allocator<Json:
 }
 
 
-// ==== 00114cf0  ~__split_buffer  size=56
+// ==== 00114cf0  std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::~__split_buffer  size=56
 
 /* std::__split_buffer<Json::Reader::StructuredError,
    std::allocator<Json::Reader::StructuredError>&>::~__split_buffer() */
@@ -5138,7 +5168,7 @@ std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::S
                 *this)
 
 {
-  __destruct_at_end(this,*(StructuredError **)(this + 8));
+  __destruct_at_end(this,*(long *)(this + 8));
   if (*(void **)this != (void *)0x0) {
     operator_delete(*(void **)this);
     return;
@@ -5147,7 +5177,7 @@ std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::S
 }
 
 
-// ==== 00114d28  __destruct_at_end  size=84
+// ==== 00114d28  std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::__destruct_at_end  size=84
 
 /* std::__split_buffer<Json::Reader::StructuredError,
    std::allocator<Json::Reader::StructuredError>&>::__destruct_at_end(Json::Reader::StructuredError*)
@@ -5156,26 +5186,26 @@ std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::S
 void __thiscall
 std::__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>::
 __destruct_at_end(__split_buffer<Json::Reader::StructuredError,std::allocator<Json::Reader::StructuredError>&>
-                  *this,StructuredError *param_1)
+                  *this,long param_1)
 
 {
-  StructuredError *pSVar1;
-  StructuredError *pSVar2;
+  long lVar1;
+  long lVar2;
   
-  pSVar2 = *(StructuredError **)(this + 0x10);
-  while (pSVar1 = pSVar2, pSVar1 != param_1) {
-    *(StructuredError **)(this + 0x10) = pSVar1 + -0x28;
-    pSVar2 = pSVar1 + -0x28;
-    if (((byte)pSVar1[-0x18] & 1) != 0) {
-      operator_delete(*(void **)(pSVar1 + -8));
-      pSVar2 = *(StructuredError **)(this + 0x10);
+  lVar2 = *(long *)(this + 0x10);
+  while (lVar1 = lVar2, lVar1 != param_1) {
+    *(long *)(this + 0x10) = lVar1 + -0x28;
+    lVar2 = lVar1 + -0x28;
+    if ((*(byte *)(lVar1 + -0x18) & 1) != 0) {
+      operator_delete(*(void **)(lVar1 + -8));
+      lVar2 = *(long *)(this + 0x10);
     }
   }
   return;
 }
 
 
-// ==== 00114d7c  ValueIteratorBase  size=16
+// ==== 00114d7c  Json::ValueIteratorBase::ValueIteratorBase  size=16
 
 /* Json::ValueIteratorBase::ValueIteratorBase() */
 
@@ -5188,26 +5218,26 @@ void __thiscall Json::ValueIteratorBase::ValueIteratorBase(ValueIteratorBase *th
 }
 
 
-// ==== 00114d8c  ValueIteratorBase  size=16
+// ==== 00114d8c  Json::ValueIteratorBase::ValueIteratorBase  size=16
 
 /* Json::ValueIteratorBase::ValueIteratorBase(std::__map_iterator<std::__tree_iterator<std::__value_type<Json::Value::CZString,
    Json::Value>, std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*,
    long> > const&) */
 
 void __thiscall
-Json::ValueIteratorBase::ValueIteratorBase(ValueIteratorBase *this,__map_iterator *param_1)
+Json::ValueIteratorBase::ValueIteratorBase(ValueIteratorBase *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)param_1;
+  uVar1 = *param_1;
   this[8] = (ValueIteratorBase)0x0;
   *(undefined8 *)this = uVar1;
   return;
 }
 
 
-// ==== 00114d9c  deref  size=12
+// ==== 00114d9c  Json::ValueIteratorBase::deref  size=12
 
 /* Json::ValueIteratorBase::deref() const */
 
@@ -5218,7 +5248,7 @@ long __thiscall Json::ValueIteratorBase::deref(ValueIteratorBase *this)
 }
 
 
-// ==== 00114da8  increment  size=4
+// ==== 00114da8  Json::ValueIteratorBase::increment  size=4
 
 /* Json::ValueIteratorBase::increment() */
 
@@ -5249,7 +5279,7 @@ void __thiscall Json::ValueIteratorBase::increment(ValueIteratorBase *this)
 }
 
 
-// ==== 00114dac  decrement  size=56
+// ==== 00114dac  Json::ValueIteratorBase::decrement  size=56
 
 /* Json::ValueIteratorBase::decrement() */
 
@@ -5281,12 +5311,11 @@ void __thiscall Json::ValueIteratorBase::decrement(ValueIteratorBase *this)
 }
 
 
-// ==== 00114de4  computeDistance  size=136
+// ==== 00114de4  Json::ValueIteratorBase::computeDistance  size=136
 
 /* Json::ValueIteratorBase::computeDistance(Json::ValueIteratorBase const&) const */
 
-int __thiscall
-Json::ValueIteratorBase::computeDistance(ValueIteratorBase *this,ValueIteratorBase *param_1)
+int __thiscall Json::ValueIteratorBase::computeDistance(ValueIteratorBase *this,long *param_1)
 
 {
   int iVar1;
@@ -5295,8 +5324,8 @@ Json::ValueIteratorBase::computeDistance(ValueIteratorBase *this,ValueIteratorBa
   long *plVar4;
   long lVar5;
   
-  if ((this[8] == (ValueIteratorBase)0x0) || (param_1[8] == (ValueIteratorBase)0x0)) {
-    if (*(long **)param_1 != *(long **)this) {
+  if ((this[8] == (ValueIteratorBase)0x0) || ((char)param_1[1] == '\0')) {
+    if ((long *)*param_1 != *(long **)this) {
       iVar1 = 0;
       plVar2 = *(long **)this;
       do {
@@ -5320,7 +5349,7 @@ Json::ValueIteratorBase::computeDistance(ValueIteratorBase *this,ValueIteratorBa
           } while ((long *)*plVar4 != (long *)0x0);
         }
         plVar2 = plVar4;
-      } while (*(long **)param_1 != plVar4);
+      } while ((long *)*param_1 != plVar4);
       return iVar1;
     }
   }
@@ -5328,73 +5357,71 @@ Json::ValueIteratorBase::computeDistance(ValueIteratorBase *this,ValueIteratorBa
 }
 
 
-// ==== 00114e6c  isEqual  size=44
+// ==== 00114e6c  Json::ValueIteratorBase::isEqual  size=44
 
 /* Json::ValueIteratorBase::isEqual(Json::ValueIteratorBase const&) const */
 
-bool __thiscall Json::ValueIteratorBase::isEqual(ValueIteratorBase *this,ValueIteratorBase *param_1)
+bool __thiscall Json::ValueIteratorBase::isEqual(ValueIteratorBase *this,long *param_1)
 
 {
   if (this[8] != (ValueIteratorBase)0x0) {
-    return param_1[8] != (ValueIteratorBase)0x0;
+    return (char)param_1[1] != '\0';
   }
-  return *(long *)this == *(long *)param_1;
+  return *(long *)this == *param_1;
 }
 
 
-// ==== 00114e98  copy  size=20
+// ==== 00114e98  Json::ValueIteratorBase::copy  size=20
 
 /* Json::ValueIteratorBase::copy(Json::ValueIteratorBase const&) */
 
-void __thiscall Json::ValueIteratorBase::copy(ValueIteratorBase *this,ValueIteratorBase *param_1)
+void __thiscall Json::ValueIteratorBase::copy(ValueIteratorBase *this,undefined8 *param_1)
 
 {
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  this[8] = param_1[8];
+  *(undefined8 *)this = *param_1;
+  this[8] = *(ValueIteratorBase *)(param_1 + 1);
   return;
 }
 
 
-// ==== 00114eac  key  size=196
+// ==== 00114eac  Json::ValueIteratorBase::key  size=196
 
 /* Json::ValueIteratorBase::key() const */
 
-void Json::ValueIteratorBase::key(void)
+void Json::ValueIteratorBase::key(Value *param_1,long *param_2)
 
 {
   long lVar1;
-  long *in_x0;
   ushort uVar2;
-  Value *in_x8;
   char *local_48;
   uint local_40;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  Value::CZString::CZString((CZString *)&local_48,(CZString *)(*in_x0 + 0x20));
+  Value::CZString::CZString((CZString *)&local_48,(long *)(*param_2 + 0x20));
   if (local_48 == (char *)0x0) {
-    *(undefined8 *)(in_x8 + 0x18) = 0;
-    *(undefined8 *)(in_x8 + 0x20) = 0;
-    *(undefined8 *)(in_x8 + 0x10) = 0;
-    *(ulong *)in_x8 = (ulong)local_40;
-    uVar2 = *(ushort *)(in_x8 + 8) & 0xfe00 | 2;
+    *(undefined8 *)(param_1 + 0x18) = 0;
+    *(undefined8 *)(param_1 + 0x20) = 0;
+    *(undefined8 *)(param_1 + 0x10) = 0;
+    *(ulong *)param_1 = (ulong)local_40;
+    uVar2 = *(ushort *)(param_1 + 8) & 0xfe00 | 2;
   }
   else {
     if (local_40 != 0) {
-      Value::Value(in_x8,local_48);
+      Value::Value(param_1,local_48);
       if (local_40 == 1) {
         free(local_48);
       }
       goto LAB_00114f48;
     }
-    *(undefined8 *)(in_x8 + 0x18) = 0;
-    *(undefined8 *)(in_x8 + 0x20) = 0;
-    *(undefined8 *)(in_x8 + 0x10) = 0;
-    *(char **)in_x8 = local_48;
-    uVar2 = *(ushort *)(in_x8 + 8) & 0xfe00 | 4;
+    *(undefined8 *)(param_1 + 0x18) = 0;
+    *(undefined8 *)(param_1 + 0x20) = 0;
+    *(undefined8 *)(param_1 + 0x10) = 0;
+    *(char **)param_1 = local_48;
+    uVar2 = *(ushort *)(param_1 + 8) & 0xfe00 | 4;
   }
-  *(ushort *)(in_x8 + 8) = uVar2;
+  *(ushort *)(param_1 + 8) = uVar2;
 LAB_00114f48:
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
@@ -5404,7 +5431,7 @@ LAB_00114f48:
 }
 
 
-// ==== 00114f70  c_str  size=8
+// ==== 00114f70  Json::Value::CZString::c_str  size=8
 
 /* Json::Value::CZString::c_str() const */
 
@@ -5415,7 +5442,7 @@ undefined8 __thiscall Json::Value::CZString::c_str(CZString *this)
 }
 
 
-// ==== 00114f78  isStaticString  size=16
+// ==== 00114f78  Json::Value::CZString::isStaticString  size=16
 
 /* Json::Value::CZString::isStaticString() const */
 
@@ -5426,7 +5453,7 @@ bool __thiscall Json::Value::CZString::isStaticString(CZString *this)
 }
 
 
-// ==== 00114f88  index  size=8
+// ==== 00114f88  Json::Value::CZString::index  size=8
 
 /* Json::Value::CZString::index() const */
 
@@ -5437,7 +5464,7 @@ undefined4 __thiscall Json::Value::CZString::index(CZString *this)
 }
 
 
-// ==== 00114f90  index  size=112
+// ==== 00114f90  Json::ValueIteratorBase::index  size=112
 
 /* Json::ValueIteratorBase::index() const */
 
@@ -5451,7 +5478,7 @@ void __thiscall Json::ValueIteratorBase::index(ValueIteratorBase *this)
   
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
-  Value::CZString::CZString((CZString *)&local_38,(CZString *)(*(long *)this + 0x20));
+  Value::CZString::CZString((CZString *)&local_38,(long *)(*(long *)this + 0x20));
   if (local_38 != (void *)0x0) {
     if (local_30 == 1) {
       free(local_38);
@@ -5466,7 +5493,7 @@ void __thiscall Json::ValueIteratorBase::index(ValueIteratorBase *this)
 }
 
 
-// ==== 00115000  memberName  size=28
+// ==== 00115000  Json::ValueIteratorBase::memberName  size=28
 
 /* Json::ValueIteratorBase::memberName() const */
 
@@ -5483,7 +5510,7 @@ undefined * __thiscall Json::ValueIteratorBase::memberName(ValueIteratorBase *th
 }
 
 
-// ==== 0011501c  ValueConstIterator  size=16
+// ==== 0011501c  Json::ValueConstIterator::ValueConstIterator  size=16
 
 /* Json::ValueConstIterator::ValueConstIterator() */
 
@@ -5496,40 +5523,39 @@ void __thiscall Json::ValueConstIterator::ValueConstIterator(ValueConstIterator 
 }
 
 
-// ==== 0011502c  ValueConstIterator  size=16
+// ==== 0011502c  Json::ValueConstIterator::ValueConstIterator  size=16
 
 /* Json::ValueConstIterator::ValueConstIterator(std::__map_iterator<std::__tree_iterator<std::__value_type<Json::Value::CZString,
    Json::Value>, std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*,
    long> > const&) */
 
 void __thiscall
-Json::ValueConstIterator::ValueConstIterator(ValueConstIterator *this,__map_iterator *param_1)
+Json::ValueConstIterator::ValueConstIterator(ValueConstIterator *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)param_1;
+  uVar1 = *param_1;
   this[8] = (ValueConstIterator)0x0;
   *(undefined8 *)this = uVar1;
   return;
 }
 
 
-// ==== 0011503c  operator=  size=20
+// ==== 0011503c  Json::ValueConstIterator::operator=  size=20
 
 /* Json::ValueConstIterator::TEMPNAMEPLACEHOLDERVALUE(Json::ValueIteratorBase const&) */
 
-void __thiscall
-Json::ValueConstIterator::operator=(ValueConstIterator *this,ValueIteratorBase *param_1)
+void __thiscall Json::ValueConstIterator::operator=(ValueConstIterator *this,undefined8 *param_1)
 
 {
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  this[8] = *(ValueConstIterator *)(param_1 + 8);
+  *(undefined8 *)this = *param_1;
+  this[8] = *(ValueConstIterator *)(param_1 + 1);
   return;
 }
 
 
-// ==== 00115050  ValueIterator  size=16
+// ==== 00115050  Json::ValueIterator::ValueIterator  size=16
 
 /* Json::ValueIterator::ValueIterator() */
 
@@ -5542,70 +5568,70 @@ void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this)
 }
 
 
-// ==== 00115060  ValueIterator  size=16
+// ==== 00115060  Json::ValueIterator::ValueIterator  size=16
 
 /* Json::ValueIterator::ValueIterator(std::__map_iterator<std::__tree_iterator<std::__value_type<Json::Value::CZString,
    Json::Value>, std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*,
    long> > const&) */
 
-void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,__map_iterator *param_1)
+void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)param_1;
+  uVar1 = *param_1;
   this[8] = (ValueIterator)0x0;
   *(undefined8 *)this = uVar1;
   return;
 }
 
 
-// ==== 00115070  ValueIterator  size=20
+// ==== 00115070  Json::ValueIterator::ValueIterator  size=20
 
 /* Json::ValueIterator::ValueIterator(Json::ValueConstIterator const&) */
 
-void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,ValueConstIterator *param_1)
+void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)param_1;
-  this[8] = *(ValueIterator *)(param_1 + 8);
+  uVar1 = *param_1;
+  this[8] = *(ValueIterator *)(param_1 + 1);
   *(undefined8 *)this = uVar1;
   return;
 }
 
 
-// ==== 00115084  ValueIterator  size=20
+// ==== 00115084  Json::ValueIterator::ValueIterator  size=20
 
 /* Json::ValueIterator::ValueIterator(Json::ValueIterator const&) */
 
-void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,ValueIterator *param_1)
+void __thiscall Json::ValueIterator::ValueIterator(ValueIterator *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)param_1;
-  this[8] = param_1[8];
+  uVar1 = *param_1;
+  this[8] = *(ValueIterator *)(param_1 + 1);
   *(undefined8 *)this = uVar1;
   return;
 }
 
 
-// ==== 00115098  operator=  size=20
+// ==== 00115098  Json::ValueIterator::operator=  size=20
 
 /* Json::ValueIterator::TEMPNAMEPLACEHOLDERVALUE(Json::ValueIterator const&) */
 
-void __thiscall Json::ValueIterator::operator=(ValueIterator *this,ValueIterator *param_1)
+void __thiscall Json::ValueIterator::operator=(ValueIterator *this,undefined8 *param_1)
 
 {
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  this[8] = param_1[8];
+  *(undefined8 *)this = *param_1;
+  this[8] = *(ValueIterator *)(param_1 + 1);
   return;
 }
 
 
-// ==== 001150ac  CommentInfo  size=8
+// ==== 001150ac  Json::Value::CommentInfo::CommentInfo  size=8
 
 /* Json::Value::CommentInfo::CommentInfo() */
 
@@ -5617,7 +5643,7 @@ void __thiscall Json::Value::CommentInfo::CommentInfo(CommentInfo *this)
 }
 
 
-// ==== 001150b4  ~CommentInfo  size=16
+// ==== 001150b4  Json::Value::CommentInfo::~CommentInfo  size=16
 
 /* Json::Value::CommentInfo::~CommentInfo() */
 
@@ -5632,7 +5658,7 @@ void __thiscall Json::Value::CommentInfo::~CommentInfo(CommentInfo *this)
 }
 
 
-// ==== 001150c4  setComment  size=212
+// ==== 001150c4  Json::Value::CommentInfo::setComment  size=212
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::CommentInfo::setComment(char const*) */
@@ -5727,24 +5753,24 @@ void __thiscall Json::Value::CommentInfo::setComment(CommentInfo *this,char *par
 }
 
 
-// ==== 00115198  CZString  size=12
+// ==== 00115198  Json::Value::CZString::CZString  size=12
 
 /* Json::Value::CZString::CZString(unsigned int) */
 
-void __thiscall Json::Value::CZString::CZString(CZString *this,uint param_1)
+void __thiscall Json::Value::CZString::CZString(CZString *this,undefined4 param_1)
 
 {
   *(undefined8 *)this = 0;
-  *(uint *)(this + 8) = param_1;
+  *(undefined4 *)(this + 8) = param_1;
   return;
 }
 
 
-// ==== 001151a4  CZString  size=152
+// ==== 001151a4  Json::Value::CZString::CZString  size=152
 
 /* Json::Value::CZString::CZString(char const*, Json::Value::CZString::DuplicationPolicy) */
 
-void __thiscall Json::Value::CZString::CZString(CZString *this,char *param_1,int param_3)
+void __thiscall Json::Value::CZString::CZString(CZString *this,char *param_1,int param_2)
 
 {
   uint uVar1;
@@ -5752,7 +5778,7 @@ void __thiscall Json::Value::CZString::CZString(CZString *this,char *param_1,int
   char *__dest;
   
   __dest = param_1;
-  if (param_3 == 1) {
+  if (param_2 == 1) {
     sVar2 = strlen(param_1);
     uVar1 = (uint)sVar2;
     if (0x7ffffffd < uVar1) {
@@ -5769,16 +5795,16 @@ void __thiscall Json::Value::CZString::CZString(CZString *this,char *param_1,int
     __dest[uVar1] = '\0';
   }
   *(char **)this = __dest;
-  *(int *)(this + 8) = param_3;
+  *(int *)(this + 8) = param_2;
   return;
 }
 
 
-// ==== 0011523c  CZString  size=180
+// ==== 0011523c  Json::Value::CZString::CZString  size=180
 
 /* Json::Value::CZString::CZString(Json::Value::CZString const&) */
 
-void __thiscall Json::Value::CZString::CZString(CZString *this,CZString *param_1)
+void __thiscall Json::Value::CZString::CZString(CZString *this,long *param_1)
 
 {
   uint uVar1;
@@ -5786,9 +5812,9 @@ void __thiscall Json::Value::CZString::CZString(CZString *this,CZString *param_1
   char *__dest;
   char *__s;
   
-  __s = *(char **)param_1;
+  __s = (char *)*param_1;
   __dest = __s;
-  if ((*(int *)(param_1 + 8) != 0) && (__s != (char *)0x0)) {
+  if (((int)param_1[1] != 0) && (__s != (char *)0x0)) {
     sVar2 = strlen(__s);
     uVar1 = (uint)sVar2;
     if (0x7ffffffd < uVar1) {
@@ -5805,8 +5831,8 @@ void __thiscall Json::Value::CZString::CZString(CZString *this,CZString *param_1
     __dest[uVar1] = '\0';
   }
   *(char **)this = __dest;
-  uVar1 = *(uint *)(param_1 + 8);
-  if (*(long *)param_1 != 0) {
+  uVar1 = *(uint *)(param_1 + 1);
+  if (*param_1 != 0) {
     uVar1 = (uint)(uVar1 != 0);
   }
   *(uint *)(this + 8) = uVar1;
@@ -5814,7 +5840,7 @@ void __thiscall Json::Value::CZString::CZString(CZString *this,CZString *param_1
 }
 
 
-// ==== 001152f0  ~CZString  size=32
+// ==== 001152f0  Json::Value::CZString::~CZString  size=32
 
 /* Json::Value::CZString::~CZString() */
 
@@ -5829,101 +5855,101 @@ void __thiscall Json::Value::CZString::~CZString(CZString *this)
 }
 
 
-// ==== 00115310  swap  size=36
+// ==== 00115310  Json::Value::CZString::swap  size=36
 
 /* Json::Value::CZString::swap(Json::Value::CZString&) */
 
-void __thiscall Json::Value::CZString::swap(CZString *this,CZString *param_1)
+void __thiscall Json::Value::CZString::swap(CZString *this,undefined8 *param_1)
 
 {
   undefined4 uVar1;
   undefined8 uVar2;
   
   uVar2 = *(undefined8 *)this;
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  *(undefined8 *)param_1 = uVar2;
+  *(undefined8 *)this = *param_1;
+  *param_1 = uVar2;
   uVar1 = *(undefined4 *)(this + 8);
-  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined4 *)(param_1 + 8) = uVar1;
+  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 1);
+  *(undefined4 *)(param_1 + 1) = uVar1;
   return;
 }
 
 
-// ==== 00115334  operator=  size=36
+// ==== 00115334  Json::Value::CZString::operator=  size=36
 
 /* Json::Value::CZString::TEMPNAMEPLACEHOLDERVALUE(Json::Value::CZString) */
 
-void __thiscall Json::Value::CZString::operator=(CZString *this,undefined8 *param_2)
+void __thiscall Json::Value::CZString::operator=(CZString *this,undefined8 *param_1)
 
 {
   undefined4 uVar1;
   undefined8 uVar2;
   
   uVar2 = *(undefined8 *)this;
-  *(undefined8 *)this = *param_2;
-  *param_2 = uVar2;
+  *(undefined8 *)this = *param_1;
+  *param_1 = uVar2;
   uVar1 = *(undefined4 *)(this + 8);
-  *(undefined4 *)(this + 8) = *(undefined4 *)(param_2 + 1);
-  *(undefined4 *)(param_2 + 1) = uVar1;
+  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 1);
+  *(undefined4 *)(param_1 + 1) = uVar1;
   return;
 }
 
 
-// ==== 00115358  operator<  size=60
+// ==== 00115358  Json::Value::CZString::operator<  size=60
 
 /* Json::Value::CZString::TEMPNAMEPLACEHOLDERVALUE(Json::Value::CZString const&) const */
 
-uint __thiscall Json::Value::CZString::operator<(CZString *this,CZString *param_1)
+uint __thiscall Json::Value::CZString::operator<(CZString *this,undefined8 *param_1)
 
 {
   uint uVar1;
   
   if (*(char **)this == (char *)0x0) {
-    uVar1 = (uint)(*(uint *)(this + 8) < *(uint *)(param_1 + 8));
+    uVar1 = (uint)(*(uint *)(this + 8) < *(uint *)(param_1 + 1));
   }
   else {
-    uVar1 = strcmp(*(char **)this,*(char **)param_1);
+    uVar1 = strcmp(*(char **)this,(char *)*param_1);
     uVar1 = uVar1 >> 0x1f;
   }
   return uVar1;
 }
 
 
-// ==== 00115394  operator==  size=60
+// ==== 00115394  Json::Value::CZString::operator==  size=60
 
 /* Json::Value::CZString::TEMPNAMEPLACEHOLDERVALUE(Json::Value::CZString const&) const */
 
-bool __thiscall Json::Value::CZString::operator==(CZString *this,CZString *param_1)
+bool __thiscall Json::Value::CZString::operator==(CZString *this,undefined8 *param_1)
 
 {
   bool bVar1;
   int iVar2;
   
   if (*(char **)this == (char *)0x0) {
-    bVar1 = *(int *)(this + 8) == *(int *)(param_1 + 8);
+    bVar1 = *(int *)(this + 8) == *(int *)(param_1 + 1);
   }
   else {
-    iVar2 = strcmp(*(char **)this,*(char **)param_1);
+    iVar2 = strcmp(*(char **)this,(char *)*param_1);
     bVar1 = iVar2 == 0;
   }
   return bVar1;
 }
 
 
-// ==== 001153d0  Value  size=132
+// ==== 001153d0  Json::Value::Value  size=132
 
 /* Json::Value::Value(Json::ValueType) */
 
-void __thiscall Json::Value::Value(Value *this,undefined4 param_2)
+void __thiscall Json::Value::Value(Value *this,undefined4 param_1)
 
 {
   undefined8 *puVar1;
   
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
-  *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | (ushort)param_2 & 0xff;
+  *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | (ushort)param_1 & 0xff;
   *(undefined8 *)(this + 0x10) = 0;
-  switch(param_2) {
+  switch(param_1) {
   case 1:
   case 2:
   case 3:
@@ -5945,22 +5971,22 @@ void __thiscall Json::Value::Value(Value *this,undefined4 param_2)
 }
 
 
-// ==== 00115454  initBasic  size=40
+// ==== 00115454  Json::Value::initBasic  size=40
 
 /* Json::Value::initBasic(Json::ValueType, bool) */
 
-void __thiscall Json::Value::initBasic(Value *this,ushort param_2,ushort param_3)
+void __thiscall Json::Value::initBasic(Value *this,ushort param_1,ushort param_2)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
-  *(ushort *)(this + 8) = param_2 & 0xff | (param_3 & 1) << 8 | *(ushort *)(this + 8) & 0xfe00;
+  *(ushort *)(this + 8) = param_1 & 0xff | (param_2 & 1) << 8 | *(ushort *)(this + 8) & 0xfe00;
   *(undefined8 *)(this + 0x10) = 0;
   return;
 }
 
 
-// ==== 0011547c  Value  size=36
+// ==== 0011547c  Json::Value::Value  size=36
 
 /* Json::Value::Value(int) */
 
@@ -5976,7 +6002,7 @@ void __thiscall Json::Value::Value(Value *this,int param_1)
 }
 
 
-// ==== 001154a0  Value  size=36
+// ==== 001154a0  Json::Value::Value  size=36
 
 /* Json::Value::Value(unsigned int) */
 
@@ -5992,55 +6018,55 @@ void __thiscall Json::Value::Value(Value *this,uint param_1)
 }
 
 
-// ==== 001154c4  Value  size=32
+// ==== 001154c4  Json::Value::Value  size=32
 
 /* Json::Value::Value(long long) */
 
-void __thiscall Json::Value::Value(Value *this,longlong param_1)
+void __thiscall Json::Value::Value(Value *this,undefined8 param_1)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  *(longlong *)this = param_1;
+  *(undefined8 *)this = param_1;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 1;
   return;
 }
 
 
-// ==== 001154e4  Value  size=32
+// ==== 001154e4  Json::Value::Value  size=32
 
 /* Json::Value::Value(unsigned long long) */
 
-void __thiscall Json::Value::Value(Value *this,ulonglong param_1)
+void __thiscall Json::Value::Value(Value *this,undefined8 param_1)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  *(ulonglong *)this = param_1;
+  *(undefined8 *)this = param_1;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 2;
   return;
 }
 
 
-// ==== 00115504  Value  size=32
+// ==== 00115504  Json::Value::Value  size=32
 
 /* Json::Value::Value(double) */
 
-void __thiscall Json::Value::Value(Value *this,double param_1)
+void __thiscall Json::Value::Value(undefined8 param_1,Value *this)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  *(double *)this = param_1;
+  *(undefined8 *)this = param_1;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 3;
   return;
 }
 
 
-// ==== 00115524  Value  size=152
+// ==== 00115524  Json::Value::Value  size=152
 
 /* Json::Value::Value(char const*) */
 
@@ -6074,11 +6100,11 @@ void __thiscall Json::Value::Value(Value *this,char *param_1)
 }
 
 
-// ==== 001155bc  Value  size=164
+// ==== 001155bc  Json::Value::Value  size=164
 
 /* Json::Value::Value(char const*, char const*) */
 
-void __thiscall Json::Value::Value(Value *this,char *param_1,char *param_2)
+void __thiscall Json::Value::Value(Value *this,char *param_1,int param_2)
 
 {
   uint uVar1;
@@ -6086,7 +6112,7 @@ void __thiscall Json::Value::Value(Value *this,char *param_1,char *param_2)
   size_t sVar2;
   
   *(undefined8 *)(this + 0x20) = 0;
-  uVar1 = (int)param_2 - (int)param_1;
+  uVar1 = param_2 - (int)param_1;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 0x104;
   *(undefined8 *)(this + 0x10) = 0;
   *(undefined8 *)(this + 0x18) = 0;
@@ -6111,16 +6137,16 @@ void __thiscall Json::Value::Value(Value *this,char *param_1,char *param_2)
 }
 
 
-// ==== 00115660  Value  size=184
+// ==== 00115660  Json::Value::Value  size=184
 
 /* Json::Value::Value(std::string const&) */
 
-void __thiscall Json::Value::Value(Value *this,string *param_1)
+void __thiscall Json::Value::Value(Value *this,byte *param_1)
 
 {
   uint uVar1;
   void *__dest;
-  string *__s;
+  byte *__s;
   size_t sVar2;
   
   *(undefined8 *)(this + 0x18) = 0;
@@ -6128,10 +6154,10 @@ void __thiscall Json::Value::Value(Value *this,string *param_1)
   *(undefined8 *)(this + 0x10) = 0;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 0x104;
   uVar1 = *(uint *)(param_1 + 8);
-  __s = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
+  __s = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
     __s = param_1 + 1;
-    uVar1 = (uint)((byte)*param_1 >> 1);
+    uVar1 = (uint)(*param_1 >> 1);
   }
   if (uVar1 == 0xffffffff) {
     sVar2 = strlen((char *)__s);
@@ -6154,73 +6180,73 @@ void __thiscall Json::Value::Value(Value *this,string *param_1)
 }
 
 
-// ==== 00115718  Value  size=36
+// ==== 00115718  Json::Value::Value  size=36
 
 /* Json::Value::Value(Json::StaticString const&) */
 
-void __thiscall Json::Value::Value(Value *this,StaticString *param_1)
+void __thiscall Json::Value::Value(Value *this,undefined8 *param_1)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x10) = 0;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 4;
-  *(undefined8 *)this = *(undefined8 *)param_1;
+  *(undefined8 *)this = *param_1;
   return;
 }
 
 
-// ==== 0011573c  Value  size=40
+// ==== 0011573c  Json::Value::Value  size=40
 
 /* Json::Value::Value(bool) */
 
-void __thiscall Json::Value::Value(Value *this,bool param_1)
+void __thiscall Json::Value::Value(Value *this,byte param_1)
 
 {
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x10) = 0;
   *(ushort *)(this + 8) = *(ushort *)(this + 8) & 0xfe00 | 5;
-  *this = (Value)param_1;
+  *this = (Value)(param_1 & 1);
   return;
 }
 
 
-// ==== 00115764  Value  size=372
+// ==== 00115764  Json::Value::Value  size=372
 
 /* Json::Value::Value(Json::Value const&) */
 
-void __thiscall Json::Value::Value(Value *this,Value *param_1)
+void __thiscall Json::Value::Value(Value *this,undefined8 *param_1)
 
 {
-  Value VVar1;
+  byte bVar1;
   uint uVar2;
   map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
-  *pmVar3;
-  size_t sVar4;
+  *this_00;
+  size_t sVar3;
   void *__dest;
-  undefined8 *puVar5;
-  ushort uVar6;
+  undefined8 *puVar4;
+  ushort uVar5;
   char *__s;
-  long lVar7;
+  long lVar6;
   
-  VVar1 = param_1[8];
+  bVar1 = *(byte *)(param_1 + 1);
   *(undefined8 *)(this + 0x10) = 0;
-  uVar6 = *(ushort *)(this + 8) & 0xfe00 | (ushort)(byte)VVar1;
-  *(ushort *)(this + 8) = uVar6;
-  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
-  if ((byte)VVar1 < 8) {
-    uVar2 = 1 << (ulong)((byte)VVar1 & 0x1f);
+  uVar5 = *(ushort *)(this + 8) & 0xfe00 | (ushort)bVar1;
+  *(ushort *)(this + 8) = uVar5;
+  *(undefined8 *)(this + 0x18) = param_1[3];
+  *(undefined8 *)(this + 0x20) = param_1[4];
+  if (bVar1 < 8) {
+    uVar2 = 1 << (ulong)(bVar1 & 0x1f);
     if ((uVar2 & 0x2f) == 0) {
       if ((uVar2 & 0xc0) == 0) {
-        __s = *(char **)param_1;
+        __s = (char *)*param_1;
         if (__s == (char *)0x0) {
           *(undefined8 *)this = 0;
         }
         else {
-          sVar4 = strlen(__s);
-          uVar2 = (uint)sVar4;
+          sVar3 = strlen(__s);
+          uVar2 = (uint)sVar3;
           if (0x7ffffffd < uVar2) {
             uVar2 = 0x7ffffffe;
           }
@@ -6235,53 +6261,52 @@ void __thiscall Json::Value::Value(Value *this,Value *param_1)
           memcpy(__dest,__s,(ulong)uVar2);
           *(undefined1 *)((long)__dest + (ulong)uVar2) = 0;
           *(void **)this = __dest;
-          uVar6 = *(ushort *)(this + 8) | 0x100;
+          uVar5 = *(ushort *)(this + 8) | 0x100;
         }
-        *(ushort *)(this + 8) = uVar6;
+        *(ushort *)(this + 8) = uVar5;
       }
       else {
-        pmVar3 = (map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
-                  *)operator_new(0x18);
-        puVar5 = *(undefined8 **)param_1;
-        *(undefined8 *)(pmVar3 + 8) = 0;
-        *(undefined8 *)(pmVar3 + 0x10) = 0;
+        this_00 = (map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
+                   *)operator_new(0x18);
+        puVar4 = (undefined8 *)*param_1;
+        *(undefined8 *)(this_00 + 8) = 0;
+        *(undefined8 *)(this_00 + 0x10) = 0;
         *(map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
-          **)pmVar3 = pmVar3 + 8;
+          **)this_00 = this_00 + 8;
         std::
         map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
         ::
         insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>
-                  (pmVar3,*puVar5,puVar5 + 1);
+                  (this_00,(long *)*puVar4,puVar4 + 1);
         *(map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
-          **)this = pmVar3;
+          **)this = this_00;
       }
     }
     else {
-      *(undefined8 *)this = *(undefined8 *)param_1;
+      *(undefined8 *)this = *param_1;
     }
   }
-  if (*(long *)(param_1 + 0x10) != 0) {
-    puVar5 = (undefined8 *)operator_new__(0x20);
-    lVar7 = 0;
-    puVar5[2] = 0;
-    puVar5[3] = 0;
-    *puVar5 = 3;
-    puVar5[1] = 0;
-    *(undefined8 **)(this + 0x10) = puVar5 + 1;
+  if (param_1[2] != 0) {
+    puVar4 = (undefined8 *)operator_new__(0x20);
+    lVar6 = 0;
+    puVar4[2] = 0;
+    puVar4[3] = 0;
+    *puVar4 = 3;
+    puVar4[1] = 0;
+    *(undefined8 **)(this + 0x10) = puVar4 + 1;
     do {
-      if (*(char **)(*(long *)(param_1 + 0x10) + lVar7) != (char *)0x0) {
+      if (*(char **)(param_1[2] + lVar6) != (char *)0x0) {
         CommentInfo::setComment
-                  ((CommentInfo *)(*(long *)(this + 0x10) + lVar7),
-                   *(char **)(*(long *)(param_1 + 0x10) + lVar7));
+                  ((CommentInfo *)(*(long *)(this + 0x10) + lVar6),*(char **)(param_1[2] + lVar6));
       }
-      lVar7 = lVar7 + 8;
-    } while (lVar7 != 0x18);
+      lVar6 = lVar6 + 8;
+    } while (lVar6 != 0x18);
   }
   return;
 }
 
 
-// ==== 001158d8  ~Value  size=156
+// ==== 001158d8  Json::Value::~Value  size=156
 
 /* Json::Value::~Value() */
 
@@ -6303,7 +6328,7 @@ void __thiscall Json::Value::~Value(Value *this)
          *)0x0) {
       std::
       __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-      ::destroy(this_00,*(__tree_node **)(this_00 + 8));
+      ::destroy(this_00,*(undefined8 **)(this_00 + 8));
       operator_delete(this_00);
     }
   }
@@ -6328,23 +6353,23 @@ void __thiscall Json::Value::~Value(Value *this)
 }
 
 
-// ==== 00115974  operator=  size=36
+// ==== 00115974  Json::Value::operator=  size=36
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value) */
 
-Value * __thiscall Json::Value::operator=(Value *this,Value *param_2)
+Value * __thiscall Json::Value::operator=(Value *this,undefined8 *param_1)
 
 {
-  swap(this,param_2);
+  swap(this,param_1);
   return this;
 }
 
 
-// ==== 00115998  swap  size=112
+// ==== 00115998  Json::Value::swap  size=112
 
 /* Json::Value::swap(Json::Value&) */
 
-void __thiscall Json::Value::swap(Value *this,Value *param_1)
+void __thiscall Json::Value::swap(Value *this,undefined8 *param_1)
 
 {
   undefined2 uVar1;
@@ -6352,25 +6377,25 @@ void __thiscall Json::Value::swap(Value *this,Value *param_1)
   undefined8 uVar3;
   
   uVar1 = *(undefined2 *)(this + 8);
-  this[8] = param_1[8];
-  param_1[8] = SUB21(uVar1,0);
+  this[8] = *(Value *)(param_1 + 1);
+  *(char *)(param_1 + 1) = (char)uVar1;
   uVar3 = *(undefined8 *)this;
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  *(undefined8 *)param_1 = uVar3;
+  *(undefined8 *)this = *param_1;
+  *param_1 = uVar3;
   uVar2 = *(ushort *)(this + 8);
-  *(ushort *)(this + 8) = *(ushort *)(param_1 + 8) & 0x100 | uVar2 & 0xfeff;
-  *(ushort *)(param_1 + 8) = *(ushort *)(param_1 + 8) & 0xfeff | uVar2 & 0x100;
+  *(ushort *)(this + 8) = *(ushort *)(param_1 + 1) & 0x100 | uVar2 & 0xfeff;
+  *(ushort *)(param_1 + 1) = *(ushort *)(param_1 + 1) & 0xfeff | uVar2 & 0x100;
   uVar3 = *(undefined8 *)(this + 0x18);
-  *(undefined8 *)(this + 0x18) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar3;
+  *(undefined8 *)(this + 0x18) = param_1[3];
+  param_1[3] = uVar3;
   uVar3 = *(undefined8 *)(this + 0x20);
-  *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
-  *(undefined8 *)(param_1 + 0x20) = uVar3;
+  *(undefined8 *)(this + 0x20) = param_1[4];
+  param_1[4] = uVar3;
   return;
 }
 
 
-// ==== 00115a08  type  size=8
+// ==== 00115a08  Json::Value::type  size=8
 
 /* Json::Value::type() const */
 
@@ -6381,7 +6406,7 @@ Value __thiscall Json::Value::type(Value *this)
 }
 
 
-// ==== 00115a10  compare  size=64
+// ==== 00115a10  Json::Value::compare  size=64
 
 /* Json::Value::compare(Json::Value const&) const */
 
@@ -6393,8 +6418,8 @@ uint __thiscall Json::Value::compare(Value *this,Value *param_1)
   
   uVar2 = operator<(this,param_1);
   if ((uVar2 & 1) == 0) {
-    uVar1 = operator<(param_1,this);
-    uVar1 = uVar1 & 1;
+    uVar2 = operator<(param_1,this);
+    uVar1 = (uint)uVar2 & 1;
   }
   else {
     uVar1 = 0xffffffff;
@@ -6403,25 +6428,25 @@ uint __thiscall Json::Value::compare(Value *this,Value *param_1)
 }
 
 
-// ==== 00115a50  operator<  size=320
+// ==== 00115a50  Json::Value::operator<  size=320
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
-uint __thiscall Json::Value::operator<(Value *this,Value *param_1)
+ulong __thiscall Json::Value::operator<(Value *this,Value *param_1)
 
 {
   long lVar1;
   bool bVar2;
   uint uVar3;
+  undefined8 uVar4;
   char *__s2;
-  undefined8 *puVar4;
   undefined8 *puVar5;
+  long lVar6;
+  undefined8 *puVar7;
   char *__s1;
-  undefined1 auStack_30 [8];
-  long local_28;
   
   lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
+  lVar6 = *(long *)(lVar1 + 0x28);
   uVar3 = (uint)(byte)this[8] - (uint)(byte)param_1[8];
   if (uVar3 != 0) {
 LAB_00115a7c:
@@ -6442,9 +6467,8 @@ LAB_00115a7c:
     __s1 = *(char **)this;
     __s2 = *(char **)param_1;
     if (__s1 == (char *)0x0) {
-      uVar3 = (uint)(__s2 != (char *)0x0);
-      if (*(long *)(lVar1 + 0x28) == local_28) {
-        return uVar3;
+      if (*(long *)(lVar1 + 0x28) == lVar6) {
+        return (ulong)(__s2 != (char *)0x0);
       }
       goto LAB_00115b8c;
     }
@@ -6461,29 +6485,29 @@ LAB_00115b30:
     break;
   case 6:
   case 7:
-    puVar5 = *(undefined8 **)this;
-    puVar4 = *(undefined8 **)param_1;
-    uVar3 = *(int *)(puVar5 + 2) - *(int *)(puVar4 + 2);
+    puVar7 = *(undefined8 **)this;
+    puVar5 = *(undefined8 **)param_1;
+    uVar3 = *(int *)(puVar7 + 2) - *(int *)(puVar5 + 2);
     if (uVar3 != 0) goto LAB_00115a7c;
-    bVar2 = std::
+    uVar4 = std::
             __lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>
-                      (*puVar5,puVar5 + 1,*puVar4,puVar4 + 1,auStack_30);
-    uVar3 = (uint)bVar2;
+                      ((long *)*puVar7,puVar7 + 1,(long *)*puVar5,puVar5 + 1);
+    uVar3 = (uint)uVar4;
     break;
   default:
     uVar3 = 0;
   }
 LAB_00115a80:
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return uVar3;
+  if (*(long *)(lVar1 + 0x28) == lVar6) {
+    return (ulong)(uVar3 & 1);
   }
 LAB_00115b8c:
                     /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar3);
+  __stack_chk_fail();
 }
 
 
-// ==== 00115b90  operator>  size=16
+// ==== 00115b90  Json::Value::operator>  size=16
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
@@ -6495,35 +6519,35 @@ void __thiscall Json::Value::operator>(Value *this,Value *param_1)
 }
 
 
-// ==== 00115ba0  operator<=  size=40
+// ==== 00115ba0  Json::Value::operator<=  size=40
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
 uint __thiscall Json::Value::operator<=(Value *this,Value *param_1)
 
 {
-  uint uVar1;
+  ulong uVar1;
   
   uVar1 = operator<(param_1,this);
-  return ~uVar1 & 1;
+  return ~(uint)uVar1 & 1;
 }
 
 
-// ==== 00115bc8  operator>=  size=28
+// ==== 00115bc8  Json::Value::operator>=  size=28
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
 uint __thiscall Json::Value::operator>=(Value *this,Value *param_1)
 
 {
-  uint uVar1;
+  ulong uVar1;
   
   uVar1 = operator<(this,param_1);
-  return ~uVar1 & 1;
+  return ~(uint)uVar1 & 1;
 }
 
 
-// ==== 00115be4  operator==  size=472
+// ==== 00115be4  Json::Value::operator==  size=472
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
@@ -6532,15 +6556,14 @@ bool __thiscall Json::Value::operator==(Value *this,Value *param_1)
 {
   bool bVar1;
   int iVar2;
-  ulong uVar3;
   char *__s2;
-  long *plVar4;
+  long *plVar3;
   char *__s1;
+  long *plVar4;
   long *plVar5;
-  long *plVar6;
-  long lVar7;
-  undefined8 *puVar8;
-  long *plVar9;
+  long lVar6;
+  undefined8 *puVar7;
+  long *plVar8;
   
   if (((*(ushort *)(this + 8) ^ *(ushort *)(param_1 + 8)) & 0xff) != 0) {
 switchD_00115c48_caseD_0:
@@ -6576,66 +6599,66 @@ switchD_00115c48_caseD_0:
     break;
   case 6:
   case 7:
-    puVar8 = *(undefined8 **)this;
-    if (puVar8[2] != (*(undefined8 **)param_1)[2]) {
+    puVar7 = *(undefined8 **)this;
+    if (puVar7[2] != (*(undefined8 **)param_1)[2]) {
       return false;
     }
-    if ((long *)*puVar8 != puVar8 + 1) {
-      plVar4 = (long *)*puVar8;
-      plVar9 = (long *)**(undefined8 **)param_1;
+    if ((long *)*puVar7 != puVar7 + 1) {
+      plVar3 = (long *)*puVar7;
+      plVar8 = (long *)**(undefined8 **)param_1;
       while( true ) {
-        if ((char *)plVar4[4] == (char *)0x0) {
-          if ((int)plVar4[5] != (int)plVar9[5]) {
+        if ((char *)plVar3[4] == (char *)0x0) {
+          if ((int)plVar3[5] != (int)plVar8[5]) {
             return false;
           }
         }
         else {
-          iVar2 = strcmp((char *)plVar4[4],(char *)plVar9[4]);
+          iVar2 = strcmp((char *)plVar3[4],(char *)plVar8[4]);
           if (iVar2 != 0) {
             return false;
           }
         }
-        uVar3 = operator==((Value *)(plVar4 + 6),(Value *)(plVar9 + 6));
-        if ((uVar3 & 1) == 0) break;
-        plVar6 = (long *)plVar4[1];
-        if ((long *)plVar4[1] == (long *)0x0) {
-          plVar6 = plVar4 + 2;
-          plVar5 = (long *)*plVar6;
-          if ((long *)*plVar5 != plVar4) {
+        bVar1 = operator==((Value *)(plVar3 + 6),(Value *)(plVar8 + 6));
+        if (!bVar1) break;
+        plVar5 = (long *)plVar3[1];
+        if ((long *)plVar3[1] == (long *)0x0) {
+          plVar5 = plVar3 + 2;
+          plVar4 = (long *)*plVar5;
+          if ((long *)*plVar4 != plVar3) {
             do {
-              lVar7 = *plVar6;
-              plVar6 = (long *)(lVar7 + 0x10);
-              plVar5 = (long *)*plVar6;
-            } while (*plVar5 != lVar7);
+              lVar6 = *plVar5;
+              plVar5 = (long *)(lVar6 + 0x10);
+              plVar4 = (long *)*plVar5;
+            } while (*plVar4 != lVar6);
           }
         }
         else {
           do {
-            plVar5 = plVar6;
-            plVar6 = (long *)*plVar5;
+            plVar4 = plVar5;
+            plVar5 = (long *)*plVar4;
+          } while ((long *)*plVar4 != (long *)0x0);
+        }
+        plVar3 = (long *)plVar8[1];
+        if ((long *)plVar8[1] == (long *)0x0) {
+          plVar3 = plVar8 + 2;
+          plVar5 = (long *)*plVar3;
+          if ((long *)*plVar5 != plVar8) {
+            do {
+              lVar6 = *plVar3;
+              plVar3 = (long *)(lVar6 + 0x10);
+              plVar5 = (long *)*plVar3;
+            } while (*plVar5 != lVar6);
+          }
+        }
+        else {
+          do {
+            plVar5 = plVar3;
+            plVar3 = (long *)*plVar5;
           } while ((long *)*plVar5 != (long *)0x0);
         }
-        plVar4 = (long *)plVar9[1];
-        if ((long *)plVar9[1] == (long *)0x0) {
-          plVar4 = plVar9 + 2;
-          plVar6 = (long *)*plVar4;
-          if ((long *)*plVar6 != plVar9) {
-            do {
-              lVar7 = *plVar4;
-              plVar4 = (long *)(lVar7 + 0x10);
-              plVar6 = (long *)*plVar4;
-            } while (*plVar6 != lVar7);
-          }
-        }
-        else {
-          do {
-            plVar6 = plVar4;
-            plVar4 = (long *)*plVar6;
-          } while ((long *)*plVar6 != (long *)0x0);
-        }
-        plVar4 = plVar5;
-        plVar9 = plVar6;
-        if (plVar5 == puVar8 + 1) {
+        plVar3 = plVar4;
+        plVar8 = plVar5;
+        if (plVar4 == puVar7 + 1) {
           return true;
         }
       }
@@ -6651,21 +6674,21 @@ LAB_00115db4:
 }
 
 
-// ==== 00115dbc  operator!=  size=28
+// ==== 00115dbc  Json::Value::operator!=  size=28
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE(Json::Value const&) const */
 
-uint __thiscall Json::Value::operator!=(Value *this,Value *param_1)
+byte __thiscall Json::Value::operator!=(Value *this,Value *param_1)
 
 {
-  uint uVar1;
+  bool bVar1;
   
-  uVar1 = operator==(this,param_1);
-  return ~uVar1 & 1;
+  bVar1 = operator==(this,param_1);
+  return ~bVar1 & 1;
 }
 
 
-// ==== 00115dd8  asCString  size=92
+// ==== 00115dd8  Json::Value::asCString  size=92
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asCString() const */
@@ -6688,41 +6711,41 @@ undefined8 __thiscall Json::Value::asCString(Value *this)
 }
 
 
-// ==== 00115e34  asString  size=204
+// ==== 00115e34  Json::Value::asString  size=204
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asString() const */
 
-void Json::Value::asString(void)
+void Json::Value::asString
+               (string *param_1,double *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
-  double *in_x0;
-  ulonglong in_x1;
   char *pcVar1;
-  string *in_x8;
   
-  switch(*(char *)(in_x0 + 1)) {
-  case '\0':
+  switch(*(undefined1 *)(param_2 + 1)) {
+  case 0:
     pcVar1 = "";
     break;
-  case '\x01':
-    valueToString((Json *)*in_x0,in_x1);
+  case 1:
+    valueToString(param_1,(Json *)*param_2);
     return;
-  case '\x02':
-    valueToString((Json *)*in_x0,in_x1);
+  case 2:
+    valueToString(param_1,(Json *)*param_2);
     return;
-  case '\x03':
-    valueToString(*in_x0);
+  case 3:
+    valueToString(param_1,*param_2,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
     return;
-  case '\x04':
+  case 4:
     pcVar1 = "";
-    if ((char *)*in_x0 != (char *)0x0) {
-      pcVar1 = (char *)*in_x0;
+    if ((char *)*param_2 != (char *)0x0) {
+      pcVar1 = (char *)*param_2;
     }
     break;
-  case '\x05':
+  case 5:
     pcVar1 = "false";
-    if (*(char *)in_x0 != '\0') {
+    if (*(char *)param_2 != '\0') {
       pcVar1 = "true";
     }
     break;
@@ -6735,12 +6758,12 @@ void Json::Value::asString(void)
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   }
-  std::string::string<decltype(nullptr)>(in_x8,pcVar1);
+  std::string::string<decltype(nullptr)>(param_1,pcVar1);
   return;
 }
 
 
-// ==== 00115f00  asInt  size=296
+// ==== 00115f00  Json::Value::asInt  size=296
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asInt() const */
@@ -6748,20 +6771,20 @@ void Json::Value::asString(void)
 uint __thiscall Json::Value::asInt(Value *this)
 
 {
-  uint uVar1;
-  ulong uVar2;
+  bool bVar1;
+  uint uVar2;
   undefined8 *puVar3;
   double dVar4;
   undefined8 uVar5;
   undefined8 uVar6;
   
-  uVar1 = 0;
+  uVar2 = 0;
   switch(this[8]) {
   case (Value)0x0:
     break;
   case (Value)0x1:
-    uVar2 = isInt(this);
-    if ((uVar2 & 1) == 0) {
+    bVar1 = isInt(this);
+    if (!bVar1) {
       uVar5 = CONCAT44(s_LargestInt_out_of_Int_range_0010aade._16_4_,
                        s_LargestInt_out_of_Int_range_0010aade._12_4_);
       uRam00000000000002a2 =
@@ -6778,8 +6801,8 @@ LAB_00116014:
     }
     goto LAB_00115f94;
   case (Value)0x2:
-    uVar2 = isInt(this);
-    if ((uVar2 & 1) == 0) {
+    bVar1 = isInt(this);
+    if (!bVar1) {
       uVar5 = CONCAT53(s_LargestUInt_out_of_Int_range_0010b2b2._16_5_,
                        s_LargestUInt_out_of_Int_range_0010b2b2._13_3_);
       uRam00000000000002a2 =
@@ -6791,7 +6814,7 @@ LAB_00116014:
       goto LAB_00116014;
     }
 LAB_00115f94:
-    uVar1 = *(uint *)this;
+    uVar2 = *(uint *)this;
     break;
   case (Value)0x3:
     dVar4 = *(double *)this;
@@ -6802,7 +6825,7 @@ LAB_00115f94:
                     /* WARNING: Subroutine does not return */
       exit(0x7b);
     }
-    uVar1 = (uint)dVar4;
+    uVar2 = (uint)dVar4;
     break;
   default:
     uRam00000000000002b2 = s_Value_is_not_convertible_to_Int__0010b01c._24_8_;
@@ -6813,13 +6836,13 @@ LAB_00115f94:
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   case (Value)0x5:
-    uVar1 = (uint)(byte)*this;
+    uVar2 = (uint)(byte)*this;
   }
-  return uVar1;
+  return uVar2;
 }
 
 
-// ==== 00116028  isInt  size=144
+// ==== 00116028  Json::Value::isInt  size=144
 
 /* Json::Value::isInt() const */
 
@@ -6853,7 +6876,7 @@ bool __thiscall Json::Value::isInt(Value *this)
 }
 
 
-// ==== 001160b8  asUInt  size=276
+// ==== 001160b8  Json::Value::asUInt  size=276
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asUInt() const */
@@ -6861,20 +6884,20 @@ bool __thiscall Json::Value::isInt(Value *this)
 uint __thiscall Json::Value::asUInt(Value *this)
 
 {
-  uint uVar1;
-  ulong uVar2;
+  bool bVar1;
+  uint uVar2;
   undefined8 *puVar3;
   double dVar4;
   undefined8 uVar5;
   undefined8 uVar6;
   
-  uVar1 = 0;
+  uVar2 = 0;
   switch(this[8]) {
   case (Value)0x0:
     break;
   case (Value)0x1:
-    uVar2 = isUInt(this);
-    if ((uVar2 & 1) == 0) {
+    bVar1 = isUInt(this);
+    if (!bVar1) {
       uVar5 = CONCAT53(s_LargestInt_out_of_UInt_range_0010ad98._16_5_,
                        s_LargestInt_out_of_UInt_range_0010ad98._13_3_);
       uRam00000000000002a2 =
@@ -6891,8 +6914,8 @@ LAB_001161b8:
     }
     goto LAB_00116144;
   case (Value)0x2:
-    uVar2 = isUInt(this);
-    if ((uVar2 & 1) == 0) {
+    bVar1 = isUInt(this);
+    if (!bVar1) {
       uVar5 = CONCAT62(s_LargestUInt_out_of_UInt_range_0010ac7c._16_6_,
                        s_LargestUInt_out_of_UInt_range_0010ac7c._14_2_);
       uRam00000000000002a2 =
@@ -6904,7 +6927,7 @@ LAB_001161b8:
       goto LAB_001161b8;
     }
 LAB_00116144:
-    uVar1 = *(uint *)this;
+    uVar2 = *(uint *)this;
     break;
   case (Value)0x3:
     dVar4 = *(double *)this;
@@ -6919,7 +6942,7 @@ LAB_00116144:
       _DAT_0000029a = s_double_out_of_UInt_range_0010ae02._0_8_;
       goto LAB_001161b8;
     }
-    uVar1 = (uint)dVar4;
+    uVar2 = (uint)dVar4;
     break;
   default:
     uRam00000000000002b2 = s_Value_is_not_convertible_to_UInt_0010aafa._24_8_;
@@ -6930,13 +6953,13 @@ LAB_00116144:
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   case (Value)0x5:
-    uVar1 = (uint)(byte)*this;
+    uVar2 = (uint)(byte)*this;
   }
-  return uVar1;
+  return uVar2;
 }
 
 
-// ==== 001161cc  isUInt  size=120
+// ==== 001161cc  Json::Value::isUInt  size=120
 
 /* Json::Value::isUInt() const */
 
@@ -6967,7 +6990,7 @@ bool __thiscall Json::Value::isUInt(Value *this)
 }
 
 
-// ==== 00116244  asInt64  size=252
+// ==== 00116244  Json::Value::asInt64  size=252
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asInt64() const */
@@ -6975,50 +6998,51 @@ bool __thiscall Json::Value::isUInt(Value *this)
 ulong __thiscall Json::Value::asInt64(Value *this)
 
 {
-  ulong uVar1;
-  undefined8 *puVar2;
-  double dVar3;
-  undefined8 uVar4;
+  uint uVar1;
+  ulong uVar2;
+  undefined8 *puVar3;
+  double dVar4;
   undefined8 uVar5;
+  undefined8 uVar6;
   
-  uVar1 = 0;
+  uVar2 = 0;
   switch(this[8]) {
   case (Value)0x0:
     break;
   case (Value)0x2:
     uVar1 = isInt64(this);
     if ((uVar1 & 1) == 0) {
-      uVar4 = CONCAT71(s_LargestUInt_out_of_Int64_range_0010ad46._16_7_,
+      uVar5 = CONCAT71(s_LargestUInt_out_of_Int64_range_0010ad46._16_7_,
                        s_LargestUInt_out_of_Int64_range_0010ad46[0xf]);
       uRam00000000000002a2 =
            CONCAT17(s_LargestUInt_out_of_Int64_range_0010ad46[0xf],
                     s_LargestUInt_out_of_Int64_range_0010ad46._8_7_);
-      puVar2 = (undefined8 *)&DAT_000002a9;
-      uVar5 = s_LargestUInt_out_of_Int64_range_0010ad46._23_8_;
+      puVar3 = (undefined8 *)&DAT_000002a9;
+      uVar6 = s_LargestUInt_out_of_Int64_range_0010ad46._23_8_;
       _DAT_0000029a = s_LargestUInt_out_of_Int64_range_0010ad46._0_8_;
 LAB_0011632c:
-      puVar2[1] = uVar5;
-      *puVar2 = uVar4;
+      puVar3[1] = uVar6;
+      *puVar3 = uVar5;
                     /* WARNING: Subroutine does not return */
       exit(0x7b);
     }
   case (Value)0x1:
-    uVar1 = *(ulong *)this;
+    uVar2 = *(ulong *)this;
     break;
   case (Value)0x3:
-    dVar3 = *(double *)this;
-    if ((9.223372036854776e+18 < dVar3) || (dVar3 < -9.223372036854776e+18)) {
-      uVar4 = CONCAT26(s_double_out_of_Int64_range_0010ab1c._16_2_,
+    dVar4 = *(double *)this;
+    if ((9.223372036854776e+18 < dVar4) || (dVar4 < -9.223372036854776e+18)) {
+      uVar5 = CONCAT26(s_double_out_of_Int64_range_0010ab1c._16_2_,
                        s_double_out_of_Int64_range_0010ab1c._10_6_);
       uRam00000000000002a2 =
            CONCAT62(s_double_out_of_Int64_range_0010ab1c._10_6_,
                     s_double_out_of_Int64_range_0010ab1c._8_2_);
-      puVar2 = (undefined8 *)&DAT_000002a4;
-      uVar5 = s_double_out_of_Int64_range_0010ab1c._18_8_;
+      puVar3 = (undefined8 *)&DAT_000002a4;
+      uVar6 = s_double_out_of_Int64_range_0010ab1c._18_8_;
       _DAT_0000029a = s_double_out_of_Int64_range_0010ab1c._0_8_;
       goto LAB_0011632c;
     }
-    uVar1 = (ulong)dVar3;
+    uVar2 = (ulong)dVar4;
     break;
   default:
     uRam00000000000002b2 = (undefined7)s_Value_is_not_convertible_to_Int6_0010b1e5._24_8_;
@@ -7029,13 +7053,13 @@ LAB_0011632c:
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   case (Value)0x5:
-    uVar1 = (ulong)(byte)*this;
+    uVar2 = (ulong)(byte)*this;
   }
-  return uVar1;
+  return uVar2;
 }
 
 
-// ==== 00116340  isInt64  size=140
+// ==== 00116340  Json::Value::isInt64  size=140
 
 /* Json::Value::isInt64() const */
 
@@ -7069,7 +7093,7 @@ uint __thiscall Json::Value::isInt64(Value *this)
 }
 
 
-// ==== 001163cc  asUInt64  size=244
+// ==== 001163cc  Json::Value::asUInt64  size=244
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asUInt64() const */
@@ -7077,50 +7101,51 @@ uint __thiscall Json::Value::isInt64(Value *this)
 ulong __thiscall Json::Value::asUInt64(Value *this)
 
 {
-  ulong uVar1;
-  undefined8 *puVar2;
-  double dVar3;
-  undefined8 uVar4;
+  uint uVar1;
+  ulong uVar2;
+  undefined8 *puVar3;
+  double dVar4;
   undefined8 uVar5;
+  undefined8 uVar6;
   
-  uVar1 = 0;
+  uVar2 = 0;
   switch(this[8]) {
   case (Value)0x0:
     break;
   case (Value)0x1:
     uVar1 = isUInt64(this);
     if ((uVar1 & 1) == 0) {
-      uVar4 = CONCAT71(s_LargestInt_out_of_UInt64_range_0010b26b._16_7_,
+      uVar5 = CONCAT71(s_LargestInt_out_of_UInt64_range_0010b26b._16_7_,
                        s_LargestInt_out_of_UInt64_range_0010b26b[0xf]);
       uRam00000000000002a2 =
            CONCAT17(s_LargestInt_out_of_UInt64_range_0010b26b[0xf],
                     s_LargestInt_out_of_UInt64_range_0010b26b._8_7_);
-      puVar2 = (undefined8 *)&DAT_000002a9;
-      uVar5 = s_LargestInt_out_of_UInt64_range_0010b26b._23_8_;
+      puVar3 = (undefined8 *)&DAT_000002a9;
+      uVar6 = s_LargestInt_out_of_UInt64_range_0010b26b._23_8_;
       _DAT_0000029a = s_LargestInt_out_of_UInt64_range_0010b26b._0_8_;
 LAB_001164ac:
-      puVar2[1] = uVar5;
-      *puVar2 = uVar4;
+      puVar3[1] = uVar6;
+      *puVar3 = uVar5;
                     /* WARNING: Subroutine does not return */
       exit(0x7b);
     }
   case (Value)0x2:
-    uVar1 = *(ulong *)this;
+    uVar2 = *(ulong *)this;
     break;
   case (Value)0x3:
-    dVar3 = *(double *)this;
-    if ((1.8446744073709552e+19 < dVar3) || (dVar3 < 0.0)) {
-      uVar4 = CONCAT35(s_double_out_of_UInt64_range_0010b28a._16_3_,
+    dVar4 = *(double *)this;
+    if ((1.8446744073709552e+19 < dVar4) || (dVar4 < 0.0)) {
+      uVar5 = CONCAT35(s_double_out_of_UInt64_range_0010b28a._16_3_,
                        s_double_out_of_UInt64_range_0010b28a._11_5_);
       uRam00000000000002a2 =
            CONCAT53(s_double_out_of_UInt64_range_0010b28a._11_5_,
                     s_double_out_of_UInt64_range_0010b28a._8_3_);
-      puVar2 = (undefined8 *)&DAT_000002a5;
-      uVar5 = s_double_out_of_UInt64_range_0010b28a._19_8_;
+      puVar3 = (undefined8 *)&DAT_000002a5;
+      uVar6 = s_double_out_of_UInt64_range_0010b28a._19_8_;
       _DAT_0000029a = s_double_out_of_UInt64_range_0010b28a._0_8_;
       goto LAB_001164ac;
     }
-    uVar1 = (ulong)dVar3;
+    uVar2 = (ulong)dVar4;
     break;
   default:
     uRam00000000000002b2 = s_Value_is_not_convertible_to_UInt_0010ab36._24_8_;
@@ -7131,13 +7156,13 @@ LAB_001164ac:
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   case (Value)0x5:
-    uVar1 = (ulong)(byte)*this;
+    uVar2 = (ulong)(byte)*this;
   }
-  return uVar1;
+  return uVar2;
 }
 
 
-// ==== 001164c0  isUInt64  size=132
+// ==== 001164c0  Json::Value::isUInt64  size=132
 
 /* Json::Value::isUInt64() const */
 
@@ -7171,7 +7196,7 @@ uint __thiscall Json::Value::isUInt64(Value *this)
 }
 
 
-// ==== 00116544  asLargestInt  size=4
+// ==== 00116544  Json::Value::asLargestInt  size=4
 
 /* Json::Value::asLargestInt() const */
 
@@ -7183,7 +7208,7 @@ void Json::Value::asLargestInt(void)
 }
 
 
-// ==== 00116548  asLargestUInt  size=4
+// ==== 00116548  Json::Value::asLargestUInt  size=4
 
 /* Json::Value::asLargestUInt() const */
 
@@ -7195,7 +7220,7 @@ void Json::Value::asLargestUInt(void)
 }
 
 
-// ==== 0011654c  asDouble  size=160
+// ==== 0011654c  Json::Value::asDouble  size=160
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asDouble() const */
@@ -7203,21 +7228,21 @@ void Json::Value::asLargestUInt(void)
 undefined1  [16] __thiscall Json::Value::asDouble(Value *this)
 
 {
-  double dVar1;
-  undefined1 auVar2 [16];
+  undefined1 auVar1 [16];
+  double dVar2;
   
-  dVar1 = 0.0;
+  dVar2 = 0.0;
   switch(this[8]) {
   case (Value)0x0:
     break;
   case (Value)0x1:
-    dVar1 = (double)*(long *)this;
+    dVar2 = (double)*(long *)this;
     break;
   case (Value)0x2:
-    dVar1 = (double)NEON_ucvtf(*(undefined8 *)this);
+    dVar2 = (double)NEON_ucvtf(*(undefined8 *)this);
     break;
   case (Value)0x3:
-    dVar1 = *(double *)this;
+    dVar2 = *(double *)this;
     break;
   default:
     uRam00000000000002b2 = s_Value_is_not_convertible_to_doub_0010ac33._24_8_;
@@ -7228,18 +7253,18 @@ undefined1  [16] __thiscall Json::Value::asDouble(Value *this)
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   case (Value)0x5:
-    dVar1 = 0.0;
+    dVar2 = 0.0;
     if (*this != (Value)0x0) {
-      dVar1 = 1.0;
+      dVar2 = 1.0;
     }
   }
-  auVar2._8_8_ = 0;
-  auVar2._0_8_ = dVar1;
-  return auVar2;
+  auVar1._8_8_ = 0;
+  auVar1._0_8_ = dVar2;
+  return auVar1;
 }
 
 
-// ==== 001165ec  asFloat  size=164
+// ==== 001165ec  Json::Value::asFloat  size=164
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asFloat() const */
@@ -7280,7 +7305,7 @@ float __thiscall Json::Value::asFloat(Value *this)
 }
 
 
-// ==== 00116690  asBool  size=144
+// ==== 00116690  Json::Value::asBool  size=144
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::asBool() const */
@@ -7318,83 +7343,91 @@ switchD_001166c0_caseD_0:
 }
 
 
-// ==== 00116720  isConvertibleTo  size=632
+// ==== 00116720  Json::Value::isConvertibleTo  size=632
 
 /* Json::Value::isConvertibleTo(Json::ValueType) const */
 
-uint __thiscall Json::Value::isConvertibleTo(Value *this,undefined4 param_2)
+uint __thiscall
+Json::Value::isConvertibleTo
+          (Value *this,undefined4 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  long lVar1;
-  bool bVar2;
-  int iVar3;
-  ulong uVar4;
-  Value VVar5;
-  uint uVar6;
-  double dVar7;
-  byte local_50 [8];
+  ulong uVar1;
+  long lVar2;
+  bool bVar3;
+  uint uVar4;
+  int iVar5;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 uVar6;
+  Value VVar7;
+  undefined1 auVar8 [16];
+  string local_50 [8];
   ulong local_48;
   void *local_40;
   long local_38;
   
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  switch(param_2) {
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  switch(param_1) {
   case 0:
     uVar4 = isNumeric(this);
-    if (((uVar4 & 1) != 0) && (dVar7 = (double)asDouble(this), dVar7 == 0.0)) break;
+    uVar6 = extraout_x1;
+    if (((uVar4 & 1) != 0) && (auVar8 = asDouble(this), uVar6 = extraout_x1_00, auVar8._0_8_ == 0.0)
+       ) break;
     if (this[8] == (Value)0x4) {
-      asString();
-      uVar4 = (ulong)(local_50[0] >> 1);
-      if ((local_50[0] & 1) != 0) {
-        uVar4 = local_48;
+      asString(local_50,(double *)this,uVar6,param_2,param_3,param_4,param_5,param_6,param_7);
+      uVar1 = (ulong)((byte)local_50[0] >> 1);
+      if (((byte)local_50[0] & 1) != 0) {
+        uVar1 = local_48;
       }
-      if (uVar4 != 0) {
-        bVar2 = true;
+      if (uVar1 != 0) {
+        bVar3 = true;
         goto LAB_00116948;
       }
-      iVar3 = std::string::compare((ulong)local_50,0,(char *)0xffffffffffffffff,0x10b2a8);
-      bVar2 = true;
-      uVar6 = 1;
-      if (iVar3 != 0) goto LAB_00116948;
+      iVar5 = std::string::compare((ulong)local_50,0,(char *)0xffffffffffffffff,0x10b2a8);
+      bVar3 = true;
+      uVar4 = 1;
+      if (iVar5 != 0) goto LAB_00116948;
 LAB_00116980:
-      if ((local_50[0] & 1) != 0) {
+      if (((byte)local_50[0] & 1) != 0) {
         operator_delete(local_40);
       }
     }
     else {
       if ((this[8] == (Value)0x5) && (*this == (Value)0x0)) break;
-      bVar2 = false;
+      bVar3 = false;
 LAB_00116948:
-      VVar5 = this[8];
-      if (((VVar5 == (Value)0x7) || (VVar5 == (Value)0x6)) && (*(long *)(*(long *)this + 0x10) == 0)
+      VVar7 = this[8];
+      if (((VVar7 == (Value)0x7) || (VVar7 == (Value)0x6)) && (*(long *)(*(long *)this + 0x10) == 0)
          ) {
-        uVar6 = 1;
+        uVar4 = 1;
       }
       else {
-        uVar6 = (uint)(VVar5 == (Value)0x0);
+        uVar4 = (uint)(VVar7 == (Value)0x0);
       }
-      if (bVar2) goto LAB_00116980;
+      if (bVar3) goto LAB_00116980;
     }
     goto LAB_001168cc;
   case 1:
-    uVar4 = isInt(this);
-    if (((uVar4 & 1) == 0) &&
-       (((VVar5 = this[8], VVar5 != (Value)0x3 || (DAT_0010b438 < *(double *)this)) ||
+    bVar3 = isInt(this);
+    if ((!bVar3) &&
+       (((VVar7 = this[8], VVar7 != (Value)0x3 || (DAT_0010b438 < *(double *)this)) ||
         (*(double *)this < -2147483648.0)))) {
-      if (*(long *)(lVar1 + 0x28) == local_38) {
-        return (uint)(VVar5 == (Value)0x5 || VVar5 == (Value)0x0);
+      if (*(long *)(lVar2 + 0x28) == local_38) {
+        return (uint)(VVar7 == (Value)0x5 || VVar7 == (Value)0x0);
       }
       goto LAB_00116994;
     }
     break;
   case 2:
-    uVar4 = isUInt(this);
-    if (((uVar4 & 1) == 0) &&
-       (((VVar5 = this[8], VVar5 != (Value)0x3 || (DAT_0010b428 < *(double *)this)) ||
+    bVar3 = isUInt(this);
+    if ((!bVar3) &&
+       (((VVar7 = this[8], VVar7 != (Value)0x3 || (DAT_0010b428 < *(double *)this)) ||
         (*(double *)this < 0.0)))) {
 LAB_001167b0:
-      bVar2 = VVar5 == (Value)0x5;
+      bVar3 = VVar7 == (Value)0x5;
       goto LAB_00116884;
     }
     break;
@@ -7402,7 +7435,7 @@ LAB_001167b0:
   case 5:
     uVar4 = isNumeric(this);
     if ((uVar4 & 1) == 0) {
-      VVar5 = this[8];
+      VVar7 = this[8];
       goto LAB_001167b0;
     }
     break;
@@ -7410,7 +7443,7 @@ LAB_001167b0:
     uVar4 = isNumeric(this);
     if ((uVar4 & 1) == 0) {
       if ((*(ushort *)(this + 8) & 0xff) < 6) {
-        if (*(long *)(lVar1 + 0x28) == local_38) {
+        if (*(long *)(lVar2 + 0x28) == local_38) {
           return 0x31U >> (ulong)(*(ushort *)(this + 8) & 0x1f) & 1;
         }
         goto LAB_00116994;
@@ -7419,24 +7452,24 @@ LAB_001167b0:
     }
     break;
   case 6:
-    VVar5 = this[8];
-    bVar2 = VVar5 == (Value)0x6;
+    VVar7 = this[8];
+    bVar3 = VVar7 == (Value)0x6;
     goto LAB_00116884;
   case 7:
-    VVar5 = this[8];
-    bVar2 = VVar5 == (Value)0x7;
+    VVar7 = this[8];
+    bVar3 = VVar7 == (Value)0x7;
 LAB_00116884:
-    uVar6 = (uint)(byte)(bVar2 | VVar5 == (Value)0x0);
+    uVar4 = (uint)(byte)(bVar3 | VVar7 == (Value)0x0);
     goto LAB_001168cc;
   default:
 switchD_00116764_default:
-    uVar6 = 0;
+    uVar4 = 0;
     goto LAB_001168cc;
   }
-  uVar6 = 1;
+  uVar4 = 1;
 LAB_001168cc:
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return uVar6;
+  if (*(long *)(lVar2 + 0x28) == local_38) {
+    return uVar4;
   }
 LAB_00116994:
                     /* WARNING: Subroutine does not return */
@@ -7444,26 +7477,25 @@ LAB_00116994:
 }
 
 
-// ==== 00116998  isNumeric  size=68
+// ==== 00116998  Json::Value::isNumeric  size=68
 
 /* Json::Value::isNumeric() const */
 
-undefined8 __thiscall Json::Value::isNumeric(Value *this)
+uint __thiscall Json::Value::isNumeric(Value *this)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  uint uVar1;
   
   uVar1 = isInt64(this);
   if (((uVar1 & 1) == 0) && (uVar1 = isUInt64(this), (uVar1 & 1) == 0)) {
-    uVar2 = isDouble(this);
-    return uVar2;
+    uVar1 = isDouble(this);
+    return uVar1;
   }
   return 1;
 }
 
 
-// ==== 001169dc  size  size=108
+// ==== 001169dc  Json::Value::size  size=108
 
 /* Json::Value::size() const */
 
@@ -7500,7 +7532,7 @@ int __thiscall Json::Value::size(Value *this)
 }
 
 
-// ==== 00116a48  empty  size=72
+// ==== 00116a48  Json::Value::empty  size=72
 
 /* Json::Value::empty() const */
 
@@ -7519,7 +7551,7 @@ bool __thiscall Json::Value::empty(Value *this)
 }
 
 
-// ==== 00116a90  isNull  size=16
+// ==== 00116a90  Json::Value::isNull  size=16
 
 /* Json::Value::isNull() const */
 
@@ -7530,7 +7562,7 @@ bool __thiscall Json::Value::isNull(Value *this)
 }
 
 
-// ==== 00116aa0  isArray  size=16
+// ==== 00116aa0  Json::Value::isArray  size=16
 
 /* Json::Value::isArray() const */
 
@@ -7541,7 +7573,7 @@ bool __thiscall Json::Value::isArray(Value *this)
 }
 
 
-// ==== 00116ab0  isObject  size=16
+// ==== 00116ab0  Json::Value::isObject  size=16
 
 /* Json::Value::isObject() const */
 
@@ -7552,7 +7584,7 @@ bool __thiscall Json::Value::isObject(Value *this)
 }
 
 
-// ==== 00116ac0  operator!  size=16
+// ==== 00116ac0  Json::Value::operator!  size=16
 
 /* Json::Value::TEMPNAMEPLACEHOLDERVALUE() const */
 
@@ -7563,7 +7595,7 @@ bool __thiscall Json::Value::operator!(Value *this)
 }
 
 
-// ==== 00116ad0  clear  size=144
+// ==== 00116ad0  Json::Value::clear  size=144
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::clear() */
@@ -7596,7 +7628,7 @@ void __thiscall Json::Value::clear(Value *this)
     p_Var2 = this_00 + 8;
     std::
     __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-    ::destroy(this_00,*(__tree_node **)p_Var2);
+    ::destroy(this_00,*(undefined8 **)p_Var2);
     *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
       **)this_00 = p_Var2;
     *(undefined8 *)(this_00 + 0x10) = 0;
@@ -7606,7 +7638,7 @@ void __thiscall Json::Value::clear(Value *this)
 }
 
 
-// ==== 00116b60  resize  size=340
+// ==== 00116b60  Json::Value::resize  size=340
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::resize(unsigned int) */
@@ -7672,7 +7704,7 @@ void __thiscall Json::Value::resize(Value *this,uint param_1)
       __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
       ::__erase_unique<Json::Value::CZString>
                 (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                   **)this,(CZString *)&local_48);
+                   **)this,&local_48);
       if ((local_48 != (void *)0x0) && (local_40 == 1)) {
         free(local_48);
       }
@@ -7687,21 +7719,25 @@ void __thiscall Json::Value::resize(Value *this,uint param_1)
 }
 
 
-// ==== 00116cb4  operator[]  size=472
+// ==== 00116cb4  Json::Value::operator[]  size=472
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::operator[](unsigned int) */
 
-undefined8 * __thiscall Json::Value::operator[](Value *this,uint param_1)
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall Json::Value::operator[](Value *this,int param_1)
 
 {
   ushort uVar1;
   long lVar2;
   char *__ptr;
   int iVar3;
-  long lVar4;
-  __tree_end_node *p_Var5;
-  undefined8 *puVar6;
+  undefined8 *puVar4;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var5;
+  long *plVar6;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var7;
   undefined8 local_b8;
   ushort local_b0;
   undefined8 local_a8;
@@ -7711,7 +7747,7 @@ undefined8 * __thiscall Json::Value::operator[](Value *this,uint param_1)
   int local_88;
   Value aVStack_80 [40];
   char *local_58;
-  uint local_50;
+  int local_50;
   long local_48;
   
   lVar2 = tpidr_el0;
@@ -7719,13 +7755,13 @@ undefined8 * __thiscall Json::Value::operator[](Value *this,uint param_1)
   uVar1 = *(ushort *)(this + 8);
   if ((uVar1 & 0xff) == 0) {
     local_a8 = 0;
-    puVar6 = (undefined8 *)operator_new(0x18);
-    puVar6[1] = 0;
-    puVar6[2] = 0;
-    *puVar6 = puVar6 + 1;
+    puVar4 = (undefined8 *)operator_new(0x18);
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = puVar4 + 1;
     local_b8 = *(undefined8 *)this;
     local_b0 = uVar1 & 0x1ff;
-    *(undefined8 **)this = puVar6;
+    *(undefined8 **)this = puVar4;
     *(ushort *)(this + 8) = uVar1 & 0xfe00 | 6;
     uStack_98 = *(undefined8 *)(this + 0x20);
     local_a0 = *(undefined8 *)(this + 0x18);
@@ -7747,35 +7783,34 @@ undefined8 * __thiscall Json::Value::operator[](Value *this,uint param_1)
     exit(0x7b);
   }
   local_58 = (char *)0x0;
-  p_Var5 = (__tree_end_node *)
-           (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-              **)this + 8);
+  plVar6 = (long *)(*(long *)this + 8);
   local_50 = param_1;
-  lVar4 = std::
-          __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          ::__lower_bound<Json::Value::CZString>
-                    (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                       **)this,(CZString *)&local_58,*(__tree_node **)p_Var5,p_Var5);
+  p_Var5 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)std::
+              __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+              ::__lower_bound<Json::Value::CZString>(*(long *)this,&local_58,*plVar6,(long)plVar6);
   __ptr = local_58;
-  if (*(long *)this + 8 != lVar4) {
-    puVar6 = (undefined8 *)(lVar4 + 0x20);
-    if ((char *)*puVar6 == (char *)0x0) {
-      if (*(uint *)(lVar4 + 0x28) == local_50) goto joined_r0x00116e44;
+  if ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+       *)(*(long *)this + 8) != p_Var5) {
+    p_Var7 = p_Var5 + 0x20;
+    if (*(char **)p_Var7 == (char *)0x0) {
+      if (*(int *)(p_Var5 + 0x28) == local_50) goto joined_r0x00116e44;
     }
     else {
-      iVar3 = strcmp((char *)*puVar6,local_58);
+      iVar3 = strcmp(*(char **)p_Var7,local_58);
       if (iVar3 == 0) goto joined_r0x00116e44;
     }
   }
-  CZString::CZString((CZString *)&local_90,(CZString *)&local_58);
-  Value(aVStack_80,(Value *)&DAT_0010b47a);
-  lVar4 = std::
-          __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          ::
-          __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
-                    (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                       **)this,lVar4,&local_90,&local_90);
-  puVar6 = (undefined8 *)(lVar4 + 0x20);
+  CZString::CZString((CZString *)&local_90,(long *)&local_58);
+  Value(aVStack_80,(undefined8 *)&DAT_0010b47a);
+  plVar6 = std::
+           __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+           ::
+           __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
+                     (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                        **)this,p_Var5,&local_90,(long *)&local_90);
+  p_Var7 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)(plVar6 + 4);
   ~Value(aVStack_80);
   __ptr = local_58;
   if ((local_90 != (void *)0x0) && (local_88 == 1)) {
@@ -7790,11 +7825,11 @@ joined_r0x00116e44:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return puVar6 + 2;
+  return p_Var7 + 0x10;
 }
 
 
-// ==== 00116e8c  operator[]  size=72
+// ==== 00116e8c  Json::Value::operator[]  size=72
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::operator[](int) */
@@ -7819,23 +7854,27 @@ void __thiscall Json::Value::operator[](Value *this,int param_1)
 }
 
 
-// ==== 00116ed4  operator[]  size=200
+// ==== 00116ed4  Json::Value::operator[]  size=200
 
 /* Json::Value::operator[](unsigned int) const */
 
-undefined * __thiscall Json::Value::operator[](Value *this,uint param_1)
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall Json::Value::operator[](Value *this,int param_1)
 
 {
   long lVar1;
-  long lVar2;
-  undefined *puVar3;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var2;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var3;
   void *local_48;
-  uint local_40;
+  int local_40;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  puVar3 = &DAT_0010b47a;
+  p_Var3 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)&DAT_0010b47a;
   if (this[8] != (Value)0x0) {
     if (this[8] != (Value)0x6) {
       memcpy(&DAT_0000029a,"in Json::Value::operator[](ArrayIndex)const: requires arrayValue",0x41);
@@ -7844,27 +7883,28 @@ undefined * __thiscall Json::Value::operator[](Value *this,uint param_1)
     }
     local_48 = (void *)0x0;
     local_40 = param_1;
-    lVar2 = std::
-            __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-            ::find<Json::Value::CZString>
-                      (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                         **)this,(CZString *)&local_48);
-    if (*(long *)this + 8 != lVar2) {
-      puVar3 = (undefined *)(lVar2 + 0x30);
+    p_Var2 = std::
+             __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+             ::find<Json::Value::CZString>
+                       (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                          **)this,&local_48);
+    if ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+         *)(*(long *)this + 8) != p_Var2) {
+      p_Var3 = p_Var2 + 0x30;
     }
     if ((local_48 != (void *)0x0) && (local_40 == 1)) {
       free(local_48);
     }
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return puVar3;
+    return p_Var3;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00116f9c  operator[]  size=44
+// ==== 00116f9c  Json::Value::operator[]  size=44
 
 /* Json::Value::operator[](int) const */
 
@@ -7882,33 +7922,36 @@ void __thiscall Json::Value::operator[](Value *this,int param_1)
 }
 
 
-// ==== 00116fc8  operator[]  size=8
+// ==== 00116fc8  Json::Value::operator[]  size=8
 
 /* Json::Value::operator[](char const*) */
 
 void __thiscall Json::Value::operator[](Value *this,char *param_1)
 
 {
-  resolveReference(this,param_1,false);
+  resolveReference(this,param_1,0);
   return;
 }
 
 
-// ==== 00116fd0  resolveReference  size=480
+// ==== 00116fd0  Json::Value::resolveReference  size=480
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::resolveReference(char const*, bool) */
 
-undefined8 * __thiscall Json::Value::resolveReference(Value *this,char *param_1,bool param_2)
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall Json::Value::resolveReference(Value *this,char *param_1,ulong param_2)
 
 {
   ushort uVar1;
   long lVar2;
   int iVar3;
-  long lVar4;
-  __tree_end_node *p_Var5;
-  undefined4 uVar6;
-  undefined8 *puVar7;
+  undefined8 *puVar4;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var5;
+  long *plVar6;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var7;
   undefined8 local_b8;
   ushort local_b0;
   undefined8 local_a8;
@@ -7926,13 +7969,13 @@ undefined8 * __thiscall Json::Value::resolveReference(Value *this,char *param_1,
   uVar1 = *(ushort *)(this + 8);
   if ((uVar1 & 0xff) == 0) {
     local_a8 = 0;
-    puVar7 = (undefined8 *)operator_new(0x18);
-    puVar7[1] = 0;
-    puVar7[2] = 0;
-    *puVar7 = puVar7 + 1;
+    puVar4 = (undefined8 *)operator_new(0x18);
+    puVar4[1] = 0;
+    puVar4[2] = 0;
+    *puVar4 = puVar4 + 1;
     local_b8 = *(undefined8 *)this;
     local_b0 = uVar1 & 0x1ff;
-    *(undefined8 **)this = puVar7;
+    *(undefined8 **)this = puVar4;
     *(ushort *)(this + 8) = uVar1 & 0xfe00 | 7;
     uStack_98 = *(undefined8 *)(this + 0x20);
     local_a0 = *(undefined8 *)(this + 0x18);
@@ -7953,38 +7996,37 @@ undefined8 * __thiscall Json::Value::resolveReference(Value *this,char *param_1,
                     /* WARNING: Subroutine does not return */
     exit(0x7b);
   }
-  uVar6 = 0;
-  if (!param_2) {
-    uVar6 = 2;
+  iVar3 = 0;
+  if ((param_2 & 1) == 0) {
+    iVar3 = 2;
   }
-  CZString::CZString((CZString *)&local_58,param_1,uVar6);
-  p_Var5 = (__tree_end_node *)
-           (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-              **)this + 8);
-  lVar4 = std::
-          __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          ::__lower_bound<Json::Value::CZString>
-                    (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                       **)this,(CZString *)&local_58,*(__tree_node **)p_Var5,p_Var5);
-  if (*(long *)this + 8 != lVar4) {
-    puVar7 = (undefined8 *)(lVar4 + 0x20);
-    if ((char *)*puVar7 == (char *)0x0) {
-      if (*(int *)(lVar4 + 0x28) == local_50) goto LAB_00117168;
+  CZString::CZString((CZString *)&local_58,param_1,iVar3);
+  plVar6 = (long *)(*(long *)this + 8);
+  p_Var5 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)std::
+              __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+              ::__lower_bound<Json::Value::CZString>(*(long *)this,&local_58,*plVar6,(long)plVar6);
+  if ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+       *)(*(long *)this + 8) != p_Var5) {
+    p_Var7 = p_Var5 + 0x20;
+    if (*(char **)p_Var7 == (char *)0x0) {
+      if (*(int *)(p_Var5 + 0x28) == local_50) goto LAB_00117168;
     }
     else {
-      iVar3 = strcmp((char *)*puVar7,local_58);
+      iVar3 = strcmp(*(char **)p_Var7,local_58);
       if (iVar3 == 0) goto LAB_00117168;
     }
   }
-  CZString::CZString((CZString *)&local_90,(CZString *)&local_58);
-  Value(aVStack_80,(Value *)&DAT_0010b47a);
-  lVar4 = std::
-          __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          ::
-          __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
-                    (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                       **)this,lVar4,&local_90,&local_90);
-  puVar7 = (undefined8 *)(lVar4 + 0x20);
+  CZString::CZString((CZString *)&local_90,(long *)&local_58);
+  Value(aVStack_80,(undefined8 *)&DAT_0010b47a);
+  plVar6 = std::
+           __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+           ::
+           __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
+                     (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                        **)this,p_Var5,&local_90,(long *)&local_90);
+  p_Var7 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)(plVar6 + 4);
   ~Value(aVStack_80);
   if ((local_90 != (void *)0x0) && (local_88 == 1)) {
     free(local_90);
@@ -7997,31 +8039,33 @@ LAB_00117168:
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
-  return puVar7 + 2;
+  return p_Var7 + 0x10;
 }
 
 
-// ==== 001171b0  get  size=56
+// ==== 001171b0  Json::Value::get  size=56
 
 /* Json::Value::get(unsigned int, Json::Value const&) const */
 
-void Json::Value::get(uint param_1,Value *param_2)
+void Json::Value::get(Value *param_1,Value *param_2,int param_3,
+                     __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                     *param_4)
 
 {
-  Value *pVVar1;
-  Value *in_x2;
-  Value *in_x8;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var1;
   
-  pVVar1 = (Value *)operator[]((Value *)(ulong)param_1,(uint)param_2);
-  if (pVVar1 != (Value *)&DAT_0010b47a) {
-    in_x2 = pVVar1;
+  p_Var1 = operator[](param_2,param_3);
+  if (p_Var1 != (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                 *)&DAT_0010b47a) {
+    param_4 = p_Var1;
   }
-  Value(in_x8,in_x2);
+  Value(param_1,(undefined8 *)param_4);
   return;
 }
 
 
-// ==== 001171e8  isValidIndex  size=40
+// ==== 001171e8  Json::Value::isValidIndex  size=40
 
 /* Json::Value::isValidIndex(unsigned int) const */
 
@@ -8035,23 +8079,27 @@ bool __thiscall Json::Value::isValidIndex(Value *this,uint param_1)
 }
 
 
-// ==== 00117210  operator[]  size=200
+// ==== 00117210  Json::Value::operator[]  size=200
 
 /* Json::Value::operator[](char const*) const */
 
-undefined * __thiscall Json::Value::operator[](Value *this,char *param_1)
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall Json::Value::operator[](Value *this,void *param_1)
 
 {
   long lVar1;
-  long lVar2;
-  undefined *puVar3;
-  char *local_48;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var2;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var3;
+  void *local_48;
   int local_40;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  puVar3 = &DAT_0010b47a;
+  p_Var3 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)&DAT_0010b47a;
   if (this[8] != (Value)0x0) {
     if (this[8] != (Value)0x7) {
       memcpy(&DAT_0000029a,"in Json::Value::operator[](char const*)const: requires objectValue",0x43
@@ -8061,86 +8109,89 @@ undefined * __thiscall Json::Value::operator[](Value *this,char *param_1)
     }
     local_40 = 0;
     local_48 = param_1;
-    lVar2 = std::
-            __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-            ::find<Json::Value::CZString>
-                      (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                         **)this,(CZString *)&local_48);
-    if (*(long *)this + 8 != lVar2) {
-      puVar3 = (undefined *)(lVar2 + 0x30);
+    p_Var2 = std::
+             __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+             ::find<Json::Value::CZString>
+                       (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                          **)this,&local_48);
+    if ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+         *)(*(long *)this + 8) != p_Var2) {
+      p_Var3 = p_Var2 + 0x30;
     }
-    if ((local_48 != (char *)0x0) && (local_40 == 1)) {
+    if ((local_48 != (void *)0x0) && (local_40 == 1)) {
       free(local_48);
     }
   }
   if (*(long *)(lVar1 + 0x28) == local_38) {
-    return puVar3;
+    return p_Var3;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 001172d8  operator[]  size=24
+// ==== 001172d8  Json::Value::operator[]  size=24
 
 /* Json::Value::operator[](std::string const&) */
 
-void __thiscall Json::Value::operator[](Value *this,string *param_1)
+void __thiscall Json::Value::operator[](Value *this,byte *param_1)
 
 {
-  string *psVar1;
+  byte *pbVar1;
   
-  psVar1 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar1 = param_1 + 1;
+  pbVar1 = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    pbVar1 = param_1 + 1;
   }
-  resolveReference(this,(char *)psVar1,false);
+  resolveReference(this,(char *)pbVar1,0);
   return;
 }
 
 
-// ==== 001172f0  operator[]  size=20
+// ==== 001172f0  Json::Value::operator[]  size=20
 
 /* Json::Value::operator[](std::string const&) const */
 
-void __thiscall Json::Value::operator[](Value *this,string *param_1)
+void __thiscall Json::Value::operator[](Value *this,byte *param_1)
 
 {
-  string *psVar1;
+  byte *pbVar1;
   
-  psVar1 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar1 = param_1 + 1;
+  pbVar1 = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    pbVar1 = param_1 + 1;
   }
-  operator[](this,(char *)psVar1);
+  operator[](this,pbVar1);
   return;
 }
 
 
-// ==== 00117304  operator[]  size=12
+// ==== 00117304  Json::Value::operator[]  size=12
 
 /* Json::Value::operator[](Json::StaticString const&) */
 
-void __thiscall Json::Value::operator[](Value *this,StaticString *param_1)
+void __thiscall Json::Value::operator[](Value *this,undefined8 *param_1)
 
 {
-  resolveReference(this,*(char **)param_1,true);
+  resolveReference(this,(char *)*param_1,1);
   return;
 }
 
 
-// ==== 00117310  append  size=160
+// ==== 00117310  Json::Value::append  size=160
 
 /* Json::Value::append(Json::Value const&) */
 
-undefined8 * __thiscall Json::Value::append(Value *this,Value *param_1)
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall Json::Value::append(Value *this,undefined8 *param_1)
 
 {
   ushort uVar1;
   ushort uVar2;
   ushort uVar3;
-  uint uVar4;
-  undefined8 *puVar5;
+  int iVar4;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var5;
   undefined8 uVar6;
   undefined8 uVar7;
   undefined8 uVar8;
@@ -8150,83 +8201,87 @@ undefined8 * __thiscall Json::Value::append(Value *this,Value *param_1)
   undefined8 uStack_28;
   
   Value((Value *)&local_48,param_1);
-  uVar4 = size(this);
-  puVar5 = (undefined8 *)operator[](this,uVar4);
-  uVar1 = *(ushort *)(puVar5 + 1);
-  uVar6 = *puVar5;
-  *puVar5 = local_48;
+  iVar4 = size(this);
+  p_Var5 = operator[](this,iVar4);
+  uVar1 = *(ushort *)(p_Var5 + 8);
+  uVar6 = *(undefined8 *)p_Var5;
+  *(undefined8 *)p_Var5 = local_48;
   uVar2 = local_40 & 0x100;
   uVar3 = local_40 & 0xff;
   local_40 = local_40 & 0xfe00 | uVar1 & 0xff | uVar1 & 0x100;
-  *(ushort *)(puVar5 + 1) = uVar1 & 0xfe00 | uVar3 | uVar2;
-  uVar8 = puVar5[4];
-  uVar7 = puVar5[3];
-  puVar5[4] = uStack_28;
-  puVar5[3] = local_30;
+  *(ushort *)(p_Var5 + 8) = uVar1 & 0xfe00 | uVar3 | uVar2;
+  uVar8 = *(undefined8 *)(p_Var5 + 0x20);
+  uVar7 = *(undefined8 *)(p_Var5 + 0x18);
+  *(undefined8 *)(p_Var5 + 0x20) = uStack_28;
+  *(undefined8 *)(p_Var5 + 0x18) = local_30;
   local_48 = uVar6;
   local_30 = uVar7;
   uStack_28 = uVar8;
   ~Value((Value *)&local_48);
-  return puVar5;
+  return p_Var5;
 }
 
 
-// ==== 001173b0  get  size=56
+// ==== 001173b0  Json::Value::get  size=56
 
 /* Json::Value::get(char const*, Json::Value const&) const */
 
-void Json::Value::get(char *param_1,Value *param_2)
+void Json::Value::get(Value *param_1_00,Value *param_2,void *param_3,
+                     __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                     *param_4)
 
 {
-  Value *pVVar1;
-  Value *in_x2;
-  Value *in_x8;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var1;
   
-  pVVar1 = (Value *)operator[]((Value *)param_1,(char *)param_2);
-  if (pVVar1 != (Value *)&DAT_0010b47a) {
-    in_x2 = pVVar1;
+  p_Var1 = operator[](param_2,param_3);
+  if (p_Var1 != (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                 *)&DAT_0010b47a) {
+    param_4 = p_Var1;
   }
-  Value(in_x8,in_x2);
+  Value(param_1_00,(undefined8 *)param_4);
   return;
 }
 
 
-// ==== 001173e8  get  size=72
+// ==== 001173e8  Json::Value::get  size=72
 
 /* Json::Value::get(std::string const&, Json::Value const&) const */
 
-void Json::Value::get(string *param_1,Value *param_2)
+void Json::Value::get(Value *param_1_00,Value *param_2,byte *param_3,
+                     __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                     *param_4)
 
 {
-  Value *in_x2;
-  Value *in_x8;
-  Value *pVVar1;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var1;
+  byte *pbVar2;
   
-  pVVar1 = *(Value **)(param_2 + 0x10);
-  if (((byte)*param_2 & 1) == 0) {
-    pVVar1 = param_2 + 1;
+  pbVar2 = *(byte **)(param_3 + 0x10);
+  if ((*param_3 & 1) == 0) {
+    pbVar2 = param_3 + 1;
   }
-  pVVar1 = (Value *)operator[]((Value *)param_1,(char *)pVVar1);
-  if (pVVar1 != (Value *)&DAT_0010b47a) {
-    in_x2 = pVVar1;
+  p_Var1 = operator[](param_2,pbVar2);
+  if (p_Var1 != (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                 *)&DAT_0010b47a) {
+    param_4 = p_Var1;
   }
-  Value(in_x8,in_x2);
+  Value(param_1_00,(undefined8 *)param_4);
   return;
 }
 
 
-// ==== 00117430  removeMember  size=304
+// ==== 00117430  Json::Value::removeMember  size=304
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::removeMember(char const*) */
 
-void Json::Value::removeMember(char *param_1)
+void Json::Value::removeMember(Value *param_1_00,long *param_2,void *param_3)
 
 {
   long lVar1;
-  long lVar2;
-  void *in_x1;
-  Value *in_x8;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var2;
   Value aVStack_70 [40];
   void *local_48;
   int local_40;
@@ -8234,11 +8289,11 @@ void Json::Value::removeMember(char *param_1)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  if (param_1[8] == '\0') {
-    Value(in_x8,(Value *)&DAT_0010b47a);
+  if ((char)param_2[1] == '\0') {
+    Value(param_1_00,(undefined8 *)&DAT_0010b47a);
   }
   else {
-    if (param_1[8] != '\a') {
+    if ((char)param_2[1] != '\a') {
       _DAT_000002ca = s_in_Json__Value__removeMember____r_0010ae1e._48_5_;
       uRam00000000000002c2 = s_in_Json__Value__removeMember____r_0010ae1e._40_5_;
       _DAT_000002c7 = s_in_Json__Value__removeMember____r_0010ae1e._45_3_;
@@ -8251,22 +8306,23 @@ void Json::Value::removeMember(char *param_1)
       exit(0x7b);
     }
     local_40 = 0;
-    local_48 = in_x1;
-    lVar2 = std::
-            __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-            ::find<Json::Value::CZString>
-                      (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                         **)param_1,(CZString *)&local_48);
-    if (*(long *)param_1 + 8 == lVar2) {
-      Value(in_x8,(Value *)&DAT_0010b47a);
+    local_48 = param_3;
+    p_Var2 = std::
+             __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+             ::find<Json::Value::CZString>
+                       ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                         *)*param_2,&local_48);
+    if ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+         *)(*param_2 + 8) == p_Var2) {
+      Value(param_1_00,(undefined8 *)&DAT_0010b47a);
     }
     else {
-      Value(aVStack_70,(Value *)(lVar2 + 0x30));
+      Value(aVStack_70,(undefined8 *)(p_Var2 + 0x30));
       std::
       __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-      ::erase(*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                **)param_1,lVar2);
-      Value(in_x8,aVStack_70);
+      ::erase((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+               *)*param_2,(long *)p_Var2);
+      Value(param_1_00,(undefined8 *)aVStack_70);
       ~Value(aVStack_70);
     }
     if ((local_48 != (void *)0x0) && (local_40 == 1)) {
@@ -8281,65 +8337,73 @@ void Json::Value::removeMember(char *param_1)
 }
 
 
-// ==== 00117560  removeMember  size=20
+// ==== 00117560  Json::Value::removeMember  size=20
 
 /* Json::Value::removeMember(std::string const&) */
 
-void Json::Value::removeMember(string *param_1)
+void Json::Value::removeMember(Value *param_1_00,long *param_2,byte *param_3)
 
 {
-  removeMember((char *)param_1);
+  byte *pbVar1;
+  
+  pbVar1 = *(byte **)(param_3 + 0x10);
+  if ((*param_3 & 1) == 0) {
+    pbVar1 = param_3 + 1;
+  }
+  removeMember(param_1_00,param_2,pbVar1);
   return;
 }
 
 
-// ==== 00117574  isMember  size=36
+// ==== 00117574  Json::Value::isMember  size=36
 
 /* Json::Value::isMember(char const*) const */
 
-bool __thiscall Json::Value::isMember(Value *this,char *param_1)
+bool __thiscall Json::Value::isMember(Value *this,void *param_1)
 
 {
-  undefined *puVar1;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var1;
   
-  puVar1 = (undefined *)operator[](this,param_1);
-  return puVar1 != &DAT_0010b47a;
+  p_Var1 = operator[](this,param_1);
+  return p_Var1 != (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                    *)&DAT_0010b47a;
 }
 
 
-// ==== 00117598  isMember  size=52
+// ==== 00117598  Json::Value::isMember  size=52
 
 /* Json::Value::isMember(std::string const&) const */
 
-bool __thiscall Json::Value::isMember(Value *this,string *param_1)
+bool __thiscall Json::Value::isMember(Value *this,byte *param_1)
 
 {
-  undefined *puVar1;
-  string *psVar2;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var1;
+  byte *pbVar2;
   
-  psVar2 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar2 = param_1 + 1;
+  pbVar2 = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    pbVar2 = param_1 + 1;
   }
-  puVar1 = (undefined *)operator[](this,(char *)psVar2);
-  return puVar1 != &DAT_0010b47a;
+  p_Var1 = operator[](this,pbVar2);
+  return p_Var1 != (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                    *)&DAT_0010b47a;
 }
 
 
-// ==== 001175cc  getMemberNames  size=412
+// ==== 001175cc  Json::Value::getMemberNames  size=412
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* Json::Value::getMemberNames() const */
 
-void Json::Value::getMemberNames(void)
+void Json::Value::getMemberNames(undefined8 *param_1,long *param_2)
 
 {
   long lVar1;
   undefined8 uVar2;
   ulong *puVar3;
   bool bVar4;
-  long *in_x0;
-  undefined8 *in_x8;
   long *plVar5;
   long lVar6;
   undefined8 *puVar7;
@@ -8354,13 +8418,13 @@ void Json::Value::getMemberNames(void)
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  if ((char)in_x0[1] == '\0') {
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+  if ((char)param_2[1] == '\0') {
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
   }
   else {
-    if ((char)in_x0[1] != '\a') {
+    if ((char)param_2[1] != '\a') {
       uRam00000000000002ce = s_in_Json__Value__getMemberNames___0010b208._52_8_;
       _DAT_000002ca = s_in_Json__Value__getMemberNames___0010b208._48_4_;
       uRam00000000000002c2 = s_in_Json__Value__getMemberNames___0010b208._40_4_;
@@ -8378,8 +8442,8 @@ void Json::Value::getMemberNames(void)
     local_50 = 0;
     std::vector<std::string,std::allocator<std::string>>::reserve
               ((vector<std::string,std::allocator<std::string>> *)&local_50,
-               *(ulong *)(*in_x0 + 0x10));
-    puVar7 = (undefined8 *)*in_x0;
+               *(ulong *)(*param_2 + 0x10));
+    puVar7 = (undefined8 *)*param_2;
     plVar8 = (long *)*puVar7;
     while (puVar3 = puStack_48, uVar2 = local_50, plVar8 != puVar7 + 1) {
       std::string::string<decltype(nullptr)>((string *)&local_68,(char *)plVar8[4]);
@@ -8394,8 +8458,7 @@ void Json::Value::getMemberNames(void)
       }
       else {
         std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-                  ((vector<std::string,std::allocator<std::string>> *)&local_50,(string *)&local_68)
-        ;
+                  ((vector<std::string,std::allocator<std::string>> *)&local_50,&local_68);
         if ((local_68 & 1) != 0) {
           operator_delete(local_58);
         }
@@ -8422,9 +8485,9 @@ void Json::Value::getMemberNames(void)
     }
     local_50 = 0;
     puStack_48 = (ulong *)0x0;
-    in_x8[1] = puVar3;
-    *in_x8 = uVar2;
-    in_x8[2] = local_40;
+    param_1[1] = puVar3;
+    *param_1 = uVar2;
+    param_1[2] = local_40;
     local_40 = (ulong *)0x0;
     std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
               ((__vector_base<std::string,std::allocator<std::string>> *)&local_50);
@@ -8437,7 +8500,7 @@ void Json::Value::getMemberNames(void)
 }
 
 
-// ==== 00117768  reserve  size=244
+// ==== 00117768  std::vector<std::string,std::allocator<std::string>>::reserve  size=244
 
 /* std::vector<std::string, std::allocator<std::string > >::reserve(unsigned long) */
 
@@ -8461,8 +8524,7 @@ std::vector<std::string,std::allocator<std::string>>::reserve
   if ((ulong)((*(long *)(this + 0x10) - *(long *)this >> 3) * -0x5555555555555555) < param_1) {
     __split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
               ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_50,param_1,
-               (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555,
-               (allocator *)(this + 0x10));
+               (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555,this + 0x10);
     local_50 = *(long *)this;
     lVar2 = *(long *)(this + 8);
     if (lVar2 != local_50) {
@@ -8499,7 +8561,7 @@ std::vector<std::string,std::allocator<std::string>>::reserve
 }
 
 
-// ==== 0011785c  isBool  size=16
+// ==== 0011785c  Json::Value::isBool  size=16
 
 /* Json::Value::isBool() const */
 
@@ -8510,44 +8572,42 @@ bool __thiscall Json::Value::isBool(Value *this)
 }
 
 
-// ==== 0011786c  isIntegral  size=56
+// ==== 0011786c  Json::Value::isIntegral  size=56
 
 /* Json::Value::isIntegral() const */
 
-undefined8 __thiscall Json::Value::isIntegral(Value *this)
+uint __thiscall Json::Value::isIntegral(Value *this)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  uint uVar1;
   
   uVar1 = isInt64(this);
   if ((uVar1 & 1) != 0) {
     return 1;
   }
-  uVar2 = isUInt64(this);
-  return uVar2;
+  uVar1 = isUInt64(this);
+  return uVar1;
 }
 
 
-// ==== 001178a4  isDouble  size=68
+// ==== 001178a4  Json::Value::isDouble  size=68
 
 /* Json::Value::isDouble() const */
 
-undefined8 __thiscall Json::Value::isDouble(Value *this)
+uint __thiscall Json::Value::isDouble(Value *this)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  uint uVar1;
   
   if ((this[8] != (Value)0x3) && (uVar1 = isInt64(this), (uVar1 & 1) == 0)) {
-    uVar2 = isUInt64(this);
-    return uVar2;
+    uVar1 = isUInt64(this);
+    return uVar1;
   }
   return 1;
 }
 
 
-// ==== 001178e8  isString  size=16
+// ==== 001178e8  Json::Value::isString  size=16
 
 /* Json::Value::isString() const */
 
@@ -8558,11 +8618,11 @@ bool __thiscall Json::Value::isString(Value *this)
 }
 
 
-// ==== 001178f8  setComment  size=88
+// ==== 001178f8  Json::Value::setComment  size=88
 
 /* Json::Value::setComment(char const*, Json::CommentPlacement) */
 
-void __thiscall Json::Value::setComment(Value *this,char *param_1,uint param_3)
+void __thiscall Json::Value::setComment(Value *this,char *param_1,uint param_2)
 
 {
   undefined8 *puVar1;
@@ -8577,16 +8637,16 @@ void __thiscall Json::Value::setComment(Value *this,char *param_1,uint param_3)
     *puVar1 = 0;
     *(undefined8 **)(this + 0x10) = puVar1;
   }
-  CommentInfo::setComment((CommentInfo *)(puVar1 + param_3),param_1);
+  CommentInfo::setComment((CommentInfo *)(puVar1 + param_2),param_1);
   return;
 }
 
 
-// ==== 00117950  setComment  size=20
+// ==== 00117950  Json::Value::setComment  size=20
 
 /* Json::Value::setComment(std::string const&, Json::CommentPlacement) */
 
-void Json::Value::setComment(Value *param_1,byte *param_2)
+void Json::Value::setComment(Value *param_1,byte *param_2,uint param_3)
 
 {
   byte *pbVar1;
@@ -8595,26 +8655,26 @@ void Json::Value::setComment(Value *param_1,byte *param_2)
   if ((*param_2 & 1) == 0) {
     pbVar1 = param_2 + 1;
   }
-  setComment(param_1,pbVar1);
+  setComment(param_1,(char *)pbVar1,param_3);
   return;
 }
 
 
-// ==== 00117964  hasComment  size=32
+// ==== 00117964  Json::Value::hasComment  size=32
 
 /* Json::Value::hasComment(Json::CommentPlacement) const */
 
-bool __thiscall Json::Value::hasComment(Value *this,uint param_2)
+bool __thiscall Json::Value::hasComment(Value *this,uint param_1)
 
 {
   if (*(long *)(this + 0x10) != 0) {
-    return *(long *)(*(long *)(this + 0x10) + (ulong)param_2 * 8) != 0;
+    return *(long *)(*(long *)(this + 0x10) + (ulong)param_1 * 8) != 0;
   }
   return false;
 }
 
 
-// ==== 00117984  getComment  size=36
+// ==== 00117984  Json::Value::getComment  size=36
 
 /* Json::Value::getComment(Json::CommentPlacement) const */
 
@@ -8634,31 +8694,31 @@ void Json::Value::getComment(string *param_1,long param_2,ulong param_3)
 }
 
 
-// ==== 001179a8  setOffsetStart  size=8
+// ==== 001179a8  Json::Value::setOffsetStart  size=8
 
 /* Json::Value::setOffsetStart(unsigned long) */
 
-void __thiscall Json::Value::setOffsetStart(Value *this,ulong param_1)
+void __thiscall Json::Value::setOffsetStart(Value *this,undefined8 param_1)
 
 {
-  *(ulong *)(this + 0x18) = param_1;
+  *(undefined8 *)(this + 0x18) = param_1;
   return;
 }
 
 
-// ==== 001179b0  setOffsetLimit  size=8
+// ==== 001179b0  Json::Value::setOffsetLimit  size=8
 
 /* Json::Value::setOffsetLimit(unsigned long) */
 
-void __thiscall Json::Value::setOffsetLimit(Value *this,ulong param_1)
+void __thiscall Json::Value::setOffsetLimit(Value *this,undefined8 param_1)
 
 {
-  *(ulong *)(this + 0x20) = param_1;
+  *(undefined8 *)(this + 0x20) = param_1;
   return;
 }
 
 
-// ==== 001179b8  getOffsetStart  size=8
+// ==== 001179b8  Json::Value::getOffsetStart  size=8
 
 /* Json::Value::getOffsetStart() const */
 
@@ -8669,7 +8729,7 @@ undefined8 __thiscall Json::Value::getOffsetStart(Value *this)
 }
 
 
-// ==== 001179c0  getOffsetLimit  size=8
+// ==== 001179c0  Json::Value::getOffsetLimit  size=8
 
 /* Json::Value::getOffsetLimit() const */
 
@@ -8680,11 +8740,14 @@ undefined8 __thiscall Json::Value::getOffsetLimit(Value *this)
 }
 
 
-// ==== 001179c8  toStyledString  size=112
+// ==== 001179c8  Json::Value::toStyledString  size=112
 
 /* Json::Value::toStyledString() const */
 
-void Json::Value::toStyledString(void)
+void Json::Value::toStyledString
+               (string *param_1,Value *param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
   long lVar1;
@@ -8694,7 +8757,7 @@ void Json::Value::toStyledString(void)
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
   StyledWriter::StyledWriter(aSStack_98);
-  StyledWriter::write((Value *)aSStack_98);
+  StyledWriter::write(param_1,aSStack_98,param_2,param_4,param_5,param_6,param_7,param_8,param_9);
   StyledWriter::~StyledWriter(aSStack_98);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return;
@@ -8704,7 +8767,7 @@ void Json::Value::toStyledString(void)
 }
 
 
-// ==== 00117a38  ~StyledWriter  size=88
+// ==== 00117a38  Json::StyledWriter::~StyledWriter  size=88
 
 /* Json::StyledWriter::~StyledWriter() */
 
@@ -8720,12 +8783,12 @@ void __thiscall Json::StyledWriter::~StyledWriter(StyledWriter *this)
   }
   std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
             ((__vector_base<std::string,std::allocator<std::string>> *)(this + 8));
-  Writer::~Writer((Writer *)this);
+  Writer::~Writer();
   return;
 }
 
 
-// ==== 00117a90  begin  size=48
+// ==== 00117a90  Json::Value::begin  size=48
 
 /* Json::Value::begin() const */
 
@@ -8743,7 +8806,7 @@ undefined1  [16] __thiscall Json::Value::begin(Value *this)
 }
 
 
-// ==== 00117ac0  end  size=48
+// ==== 00117ac0  Json::Value::end  size=48
 
 /* Json::Value::end() const */
 
@@ -8761,55 +8824,51 @@ undefined1  [16] __thiscall Json::Value::end(Value *this)
 }
 
 
-// ==== 00117af0  begin  size=56
+// ==== 00117af0  Json::Value::begin  size=56
 
 /* Json::Value::begin() */
 
-void Json::Value::begin(void)
+void Json::Value::begin(undefined8 *param_1,long *param_2)
 
 {
-  long *in_x0;
-  undefined8 *in_x8;
   undefined1 uVar1;
   
-  if (((*(ushort *)(in_x0 + 1) & 0xfe) == 6) && ((undefined8 *)*in_x0 != (undefined8 *)0x0)) {
+  if (((*(ushort *)(param_2 + 1) & 0xfe) == 6) && ((undefined8 *)*param_2 != (undefined8 *)0x0)) {
     uVar1 = 0;
-    *in_x8 = *(undefined8 *)*in_x0;
+    *param_1 = *(undefined8 *)*param_2;
   }
   else {
     uVar1 = 1;
-    *in_x8 = 0;
+    *param_1 = 0;
   }
-  *(undefined1 *)(in_x8 + 1) = uVar1;
+  *(undefined1 *)(param_1 + 1) = uVar1;
   return;
 }
 
 
-// ==== 00117b28  end  size=56
+// ==== 00117b28  Json::Value::end  size=56
 
 /* Json::Value::end() */
 
-void Json::Value::end(void)
+void Json::Value::end(long *param_1,long *param_2)
 
 {
-  long *in_x0;
-  long *in_x8;
   undefined1 uVar1;
   
-  if (((*(ushort *)(in_x0 + 1) & 0xfe) == 6) && (*in_x0 != 0)) {
+  if (((*(ushort *)(param_2 + 1) & 0xfe) == 6) && (*param_2 != 0)) {
     uVar1 = 0;
-    *in_x8 = *in_x0 + 8;
+    *param_1 = *param_2 + 8;
   }
   else {
     uVar1 = 1;
-    *in_x8 = 0;
+    *param_1 = 0;
   }
-  *(undefined1 *)(in_x8 + 1) = uVar1;
+  *(undefined1 *)(param_1 + 1) = uVar1;
   return;
 }
 
 
-// ==== 00117b60  PathArgument  size=12
+// ==== 00117b60  Json::PathArgument::PathArgument  size=12
 
 /* Json::PathArgument::PathArgument() */
 
@@ -8824,23 +8883,23 @@ void __thiscall Json::PathArgument::PathArgument(PathArgument *this)
 }
 
 
-// ==== 00117b6c  PathArgument  size=20
+// ==== 00117b6c  Json::PathArgument::PathArgument  size=20
 
 /* Json::PathArgument::PathArgument(unsigned int) */
 
-void __thiscall Json::PathArgument::PathArgument(PathArgument *this,uint param_1)
+void __thiscall Json::PathArgument::PathArgument(PathArgument *this,undefined4 param_1)
 
 {
   *(undefined8 *)this = 0;
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  *(uint *)(this + 0x18) = param_1;
+  *(undefined4 *)(this + 0x18) = param_1;
   *(undefined4 *)(this + 0x1c) = 1;
   return;
 }
 
 
-// ==== 00117b80  PathArgument  size=44
+// ==== 00117b80  Json::PathArgument::PathArgument  size=44
 
 /* Json::PathArgument::PathArgument(char const*) */
 
@@ -8853,37 +8912,37 @@ void __thiscall Json::PathArgument::PathArgument(PathArgument *this,char *param_
 }
 
 
-// ==== 00117bac  PathArgument  size=60
+// ==== 00117bac  Json::PathArgument::PathArgument  size=60
 
 /* Json::PathArgument::PathArgument(std::string const&) */
 
-void __thiscall Json::PathArgument::PathArgument(PathArgument *this,string *param_1)
+void __thiscall Json::PathArgument::PathArgument(PathArgument *this,byte *param_1)
 
 {
-  string *psVar1;
+  byte *pbVar1;
   
-  psVar1 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar1 = param_1 + 1;
+  pbVar1 = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    pbVar1 = param_1 + 1;
   }
-  std::string::string<decltype(nullptr)>((string *)this,(char *)psVar1);
+  std::string::string<decltype(nullptr)>((string *)this,(char *)pbVar1);
   *(undefined8 *)(this + 0x18) = DAT_0010b430;
   return;
 }
 
 
-// ==== 00117be8  Path  size=376
+// ==== 00117be8  Json::Path::Path  size=376
 
 /* Json::Path::Path(std::string const&, Json::PathArgument const&, Json::PathArgument const&,
    Json::PathArgument const&, Json::PathArgument const&, Json::PathArgument const&) */
 
 void __thiscall
-Json::Path::Path(Path *this,string *param_1,PathArgument *param_2,PathArgument *param_3,
-                PathArgument *param_4,PathArgument *param_5,PathArgument *param_6)
+Json::Path::Path(Path *this,byte *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6)
 
 {
   long lVar1;
-  PathArgument *local_78;
+  undefined8 local_78;
   undefined8 *local_70;
   undefined8 *local_68;
   undefined8 *local_60;
@@ -8946,7 +9005,7 @@ Json::Path::Path(Path *this,string *param_1,PathArgument *param_2,PathArgument *
               ((vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>> *)
                &local_70,&local_78);
   }
-  makePath(this,param_1,(vector *)&local_70);
+  makePath(this,param_1,(long *)&local_70);
   if (local_70 != (undefined8 *)0x0) {
     local_68 = local_70;
     operator_delete(local_70);
@@ -8959,33 +9018,33 @@ Json::Path::Path(Path *this,string *param_1,PathArgument *param_2,PathArgument *
 }
 
 
-// ==== 00117d60  makePath  size=824
+// ==== 00117d60  Json::Path::makePath  size=824
 
 /* Json::Path::makePath(std::string const&, std::vector<Json::PathArgument const*,
    std::allocator<Json::PathArgument const*> > const&) */
 
-void __thiscall Json::Path::makePath(Path *this,string *param_1,vector *param_2)
+void __thiscall Json::Path::makePath(Path *this,byte *param_1,long *param_2)
 
 {
-  string *psVar1;
+  byte *pbVar1;
   ulong uVar2;
   undefined8 *puVar3;
   ulong *puVar4;
-  string *psVar5;
-  string sVar6;
+  byte *pbVar5;
+  byte bVar6;
   long lVar7;
   ulong uVar8;
   long lVar9;
-  string *psVar10;
-  int iVar11;
-  string *psVar12;
-  ulong uVar13;
-  string *psVar14;
-  ulong uVar15;
-  undefined8 local_b8;
+  byte *pbVar10;
+  ulong uVar11;
+  int iVar12;
+  byte *pbVar13;
+  ulong uVar14;
+  byte *pbVar15;
+  long local_b8;
   ulong local_b0;
   ulong local_a8;
-  string *local_a0;
+  byte *local_a0;
   ulong local_98;
   ulong uStack_90;
   void *local_88;
@@ -8996,55 +9055,56 @@ void __thiscall Json::Path::makePath(Path *this,string *param_1,vector *param_2)
   lVar7 = tpidr_el0;
   local_78 = *(long *)(lVar7 + 0x28);
   uVar2 = *(ulong *)(param_1 + 8);
-  psVar5 = *(string **)(param_1 + 0x10);
-  local_b8 = *(undefined8 *)param_2;
-  if (((byte)*param_1 & 1) == 0) {
-    psVar5 = param_1 + 1;
-    uVar2 = (ulong)((byte)*param_1 >> 1);
+  pbVar5 = *(byte **)(param_1 + 0x10);
+  local_b8 = *param_2;
+  if ((*param_1 & 1) == 0) {
+    pbVar5 = param_1 + 1;
+    uVar2 = (ulong)(*param_1 >> 1);
   }
   if (uVar2 != 0) {
-    psVar1 = psVar5 + uVar2;
-    psVar14 = psVar5;
+    pbVar1 = pbVar5 + uVar2;
+    pbVar15 = pbVar5;
     do {
-      sVar6 = *psVar14;
-      if (sVar6 == (string)0x25) {
-        addPathInArg(this,0x25,param_2,&local_b8,2);
+      bVar6 = *pbVar15;
+      uVar11 = (ulong)bVar6;
+      if (bVar6 == 0x25) {
+        addPathInArg(this,uVar11,(long)param_2,&local_b8,2);
 LAB_00117e3c:
-        psVar12 = psVar14 + 1;
+        pbVar13 = pbVar15 + 1;
       }
       else {
-        if (sVar6 == (string)0x2e) goto LAB_00117e3c;
-        if (sVar6 == (string)0x5b) {
-          psVar12 = psVar14 + 1;
-          sVar6 = *psVar12;
-          if ((byte)sVar6 == 0x25) {
-            addPathInArg(this,0x5b,param_2,&local_b8,1);
+        if (bVar6 == 0x2e) goto LAB_00117e3c;
+        if (bVar6 == 0x5b) {
+          pbVar13 = pbVar15 + 1;
+          bVar6 = *pbVar13;
+          if (bVar6 == 0x25) {
+            addPathInArg(this,uVar11,(long)param_2,&local_b8,1);
           }
           else {
-            if (psVar12 == psVar1) {
-              iVar11 = 0;
-              psVar12 = psVar1;
+            if (pbVar13 == pbVar1) {
+              iVar12 = 0;
+              pbVar13 = pbVar1;
             }
-            else if ((byte)sVar6 - 0x30 < 10) {
-              iVar11 = 0;
-              psVar14 = psVar14 + 2;
+            else if (bVar6 - 0x30 < 10) {
+              iVar12 = 0;
+              pbVar15 = pbVar15 + 2;
               do {
-                psVar10 = psVar14;
-                iVar11 = iVar11 * 10 + (uint)(byte)sVar6 + -0x30;
-                psVar12 = psVar1;
-                if (psVar1 == psVar10) break;
-                sVar6 = *psVar10;
-                psVar14 = psVar10 + 1;
-                psVar12 = psVar10;
-              } while ((byte)sVar6 - 0x30 < 10);
+                pbVar10 = pbVar15;
+                iVar12 = iVar12 * 10 + (uint)bVar6 + -0x30;
+                pbVar13 = pbVar1;
+                if (pbVar1 == pbVar10) break;
+                bVar6 = *pbVar10;
+                pbVar15 = pbVar10 + 1;
+                pbVar13 = pbVar10;
+              } while (bVar6 - 0x30 < 10);
             }
             else {
-              iVar11 = 0;
+              iVar12 = 0;
             }
             uStack_90 = 0;
             local_88 = (void *)0x0;
             local_98 = 0;
-            local_80 = CONCAT44(1,iVar11);
+            local_80 = CONCAT44(1,iVar12);
             puVar3 = *(undefined8 **)(this + 8);
             if (puVar3 < *(undefined8 **)(this + 0x10)) {
               puVar3[2] = 0;
@@ -9060,57 +9120,57 @@ LAB_00117e3c:
               std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::
               __push_back_slow_path<Json::PathArgument>
                         ((vector<Json::PathArgument,std::allocator<Json::PathArgument>> *)this,
-                         (PathArgument *)&local_98);
+                         &local_98);
               if ((local_98 & 1) != 0) {
                 operator_delete(local_88);
               }
             }
           }
-          if (psVar12 != psVar1) {
-            psVar12 = psVar12 + 1;
+          if (pbVar13 != pbVar1) {
+            pbVar13 = pbVar13 + 1;
           }
         }
         else {
-          psVar12 = psVar1;
-          if (psVar14 != psVar1) {
-            lVar9 = __strchr_chk(&DAT_0010aec8,sVar6,3);
-            for (psVar10 = psVar14;
-                (psVar12 = psVar10, lVar9 == 0 &&
-                (psVar12 = psVar1, psVar5 + (uVar2 - 1) != psVar10)); psVar10 = psVar10 + 1) {
-              lVar9 = __strchr_chk(&DAT_0010aec8,psVar10[1],3);
+          pbVar13 = pbVar1;
+          if (pbVar15 != pbVar1) {
+            lVar9 = __strchr_chk(&DAT_0010aec8,uVar11,3);
+            for (pbVar10 = pbVar15;
+                (pbVar13 = pbVar10, lVar9 == 0 &&
+                (pbVar13 = pbVar1, pbVar5 + (uVar2 - 1) != pbVar10)); pbVar10 = pbVar10 + 1) {
+              lVar9 = __strchr_chk(&DAT_0010aec8,pbVar10[1],3);
             }
           }
-          uVar15 = (long)psVar12 - (long)psVar14;
+          uVar11 = (long)pbVar13 - (long)pbVar15;
           local_a8 = 0;
-          local_a0 = (string *)0x0;
+          local_a0 = (byte *)0x0;
           local_b0 = 0;
-          if (0xffffffffffffffef < uVar15) {
+          if (0xffffffffffffffef < uVar11) {
                     /* WARNING: Subroutine does not return */
             std::__basic_string_common<true>::__throw_length_error();
           }
-          if (uVar15 < 0x17) {
-            local_b0 = (ulong)(byte)((int)uVar15 << 1);
-            psVar10 = (string *)((ulong)&local_b0 | 1);
-            uVar15 = 0;
+          if (uVar11 < 0x17) {
+            local_b0 = (ulong)(byte)((int)uVar11 << 1);
+            pbVar10 = (byte *)((ulong)&local_b0 | 1);
+            uVar11 = 0;
           }
           else {
-            uVar13 = uVar15 + 0x10 & 0xfffffffffffffff0;
-            psVar10 = (string *)operator_new(uVar13);
-            local_b0 = uVar13 | 1;
-            local_a0 = psVar10;
-            local_a8 = uVar15;
-            uVar15 = local_b0;
+            uVar14 = uVar11 + 0x10 & 0xfffffffffffffff0;
+            pbVar10 = (byte *)operator_new(uVar14);
+            local_b0 = uVar14 | 1;
+            local_a0 = pbVar10;
+            local_a8 = uVar11;
+            uVar11 = local_b0;
           }
-          for (; psVar14 != psVar12; psVar14 = psVar14 + 1) {
-            *psVar10 = *psVar14;
-            psVar10 = psVar10 + 1;
+          for (; pbVar15 != pbVar13; pbVar15 = pbVar15 + 1) {
+            *pbVar10 = *pbVar15;
+            pbVar10 = pbVar10 + 1;
           }
-          *psVar10 = (string)0x0;
-          psVar14 = (string *)((ulong)&local_b0 | 1);
-          if ((uVar15 & 1) != 0) {
-            psVar14 = local_a0;
+          *pbVar10 = 0;
+          pbVar15 = (byte *)((ulong)&local_b0 | 1);
+          if ((uVar11 & 1) != 0) {
+            pbVar15 = local_a0;
           }
-          std::string::string<decltype(nullptr)>((string *)&local_98,(char *)psVar14);
+          std::string::string<decltype(nullptr)>((string *)&local_98,(char *)pbVar15);
           local_80 = uVar8;
           puVar4 = *(ulong **)(this + 8);
           if (puVar4 < *(ulong **)(this + 0x10)) {
@@ -9127,7 +9187,7 @@ LAB_00117e3c:
             std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::
             __push_back_slow_path<Json::PathArgument>
                       ((vector<Json::PathArgument,std::allocator<Json::PathArgument>> *)this,
-                       (PathArgument *)&local_98);
+                       &local_98);
             if ((local_98 & 1) != 0) {
               operator_delete(local_88);
             }
@@ -9137,8 +9197,8 @@ LAB_00117e3c:
           }
         }
       }
-      psVar14 = psVar12;
-    } while (psVar12 != psVar1);
+      pbVar15 = pbVar13;
+    } while (pbVar13 != pbVar1);
   }
   if (*(long *)(lVar7 + 0x28) == local_78) {
     return;
@@ -9148,27 +9208,26 @@ LAB_00117e3c:
 }
 
 
-// ==== 00118098  addPathInArg  size=136
+// ==== 00118098  Json::Path::addPathInArg  size=136
 
 /* Json::Path::addPathInArg(std::string const&, std::vector<Json::PathArgument const*,
    std::allocator<Json::PathArgument const*> > const&, std::__wrap_iter<Json::PathArgument const*
    const*>&, Json::PathArgument::Kind) */
 
 void __thiscall
-Json::Path::addPathInArg(Path *this,undefined8 param_2_00,long param_2,long *param_3,int param_5)
+Json::Path::addPathInArg(Path *this,undefined8 param_2_00,long param_2,long *param_3,int param_4)
 
 {
   string *this_00;
   string *psVar1;
   
   if (((undefined8 *)*param_3 != *(undefined8 **)(param_2 + 8)) &&
-     (psVar1 = *(string **)*param_3, *(int *)(psVar1 + 0x1c) == param_5)) {
+     (psVar1 = *(string **)*param_3, *(int *)(psVar1 + 0x1c) == param_4)) {
     this_00 = *(string **)(this + 8);
     if (this_00 == *(string **)(this + 0x10)) {
       std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::
       __push_back_slow_path<Json::PathArgument_const&>
-                ((vector<Json::PathArgument,std::allocator<Json::PathArgument>> *)this,
-                 (PathArgument *)psVar1);
+                ((vector<Json::PathArgument,std::allocator<Json::PathArgument>> *)this,psVar1);
       return;
     }
     std::string::string(this_00,psVar1);
@@ -9179,18 +9238,18 @@ Json::Path::addPathInArg(Path *this,undefined8 param_2_00,long param_2,long *par
 }
 
 
-// ==== 00118120  invalidPath  size=4
+// ==== 00118120  Json::Path::invalidPath  size=4
 
 /* Json::Path::invalidPath(std::string const&, int) */
 
-void Json::Path::invalidPath(string *param_1,int param_2)
+void Json::Path::invalidPath(void)
 
 {
   return;
 }
 
 
-// ==== 00118124  resolve  size=112
+// ==== 00118124  Json::Path::resolve  size=112
 
 /* Json::Path::resolve(Json::Value const&) const */
 
@@ -9208,10 +9267,10 @@ void __thiscall Json::Path::resolve(Path *this,Value *param_1)
         if ((*pbVar2 & 1) == 0) {
           pbVar1 = pbVar2 + 1;
         }
-        param_1 = (Value *)Value::operator[](param_1,(char *)pbVar1);
+        param_1 = (Value *)Value::operator[](param_1,pbVar1);
       }
       else if (*(int *)(pbVar2 + 0x1c) == 1) {
-        param_1 = (Value *)Value::operator[](param_1,*(uint *)(pbVar2 + 0x18));
+        param_1 = (Value *)Value::operator[](param_1,*(int *)(pbVar2 + 0x18));
       }
       pbVar2 = pbVar2 + 0x20;
     } while (pbVar2 != *(byte **)(this + 8));
@@ -9220,53 +9279,57 @@ void __thiscall Json::Path::resolve(Path *this,Value *param_1)
 }
 
 
-// ==== 00118194  resolve  size=240
+// ==== 00118194  Json::Path::resolve  size=240
 
 /* Json::Path::resolve(Json::Value const&, Json::Value const&) const */
 
-void Json::Path::resolve(Value *param_1,Value *param_2)
+void Json::Path::resolve(Value *param_1_00,long *param_2,
+                        __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                        *param_3,__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                                 *param_4)
 
 {
   uint uVar1;
   uint uVar2;
-  Value *this;
-  Value *in_x2;
-  Value *in_x8;
-  byte *pbVar3;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var3;
   byte *pbVar4;
+  byte *pbVar5;
   
-  pbVar4 = *(byte **)param_1;
-  this = param_2;
-  if (pbVar4 != *(byte **)(param_1 + 8)) {
+  pbVar5 = (byte *)*param_2;
+  p_Var3 = param_3;
+  if (pbVar5 != (byte *)param_2[1]) {
     do {
-      param_2 = in_x2;
-      if (*(int *)(pbVar4 + 0x1c) == 2) {
-        if (this[8] != (Value)0x7) break;
-        pbVar3 = *(byte **)(pbVar4 + 0x10);
-        if ((*pbVar4 & 1) == 0) {
-          pbVar3 = pbVar4 + 1;
+      p_Var3 = param_4;
+      if (*(int *)(pbVar5 + 0x1c) == 2) {
+        if (((Value *)param_3)[8] != (Value)0x7) break;
+        pbVar4 = *(byte **)(pbVar5 + 0x10);
+        if ((*pbVar5 & 1) == 0) {
+          pbVar4 = pbVar5 + 1;
         }
-        this = (Value *)Value::operator[](this,(char *)pbVar3);
-        if (this == (Value *)&DAT_0010b47a) break;
+        param_3 = Value::operator[]((Value *)param_3,pbVar4);
+        if (param_3 ==
+            (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+             *)&DAT_0010b47a) break;
       }
-      else if (*(int *)(pbVar4 + 0x1c) == 1) {
-        if (this[8] != (Value)0x6) break;
-        uVar1 = *(uint *)(pbVar4 + 0x18);
-        uVar2 = Value::size(this);
+      else if (*(int *)(pbVar5 + 0x1c) == 1) {
+        if (((Value *)param_3)[8] != (Value)0x6) break;
+        uVar1 = *(uint *)(pbVar5 + 0x18);
+        uVar2 = Value::size((Value *)param_3);
         if (uVar2 <= uVar1) break;
-        this = (Value *)Value::operator[](this,uVar1);
+        param_3 = Value::operator[]((Value *)param_3,uVar1);
       }
-      param_2 = this;
-      pbVar4 = pbVar4 + 0x20;
-      this = param_2;
-    } while (pbVar4 != *(byte **)(param_1 + 8));
+      p_Var3 = param_3;
+      pbVar5 = pbVar5 + 0x20;
+      param_3 = p_Var3;
+    } while (pbVar5 != (byte *)param_2[1]);
   }
-  Value::Value(in_x8,param_2);
+  Value::Value(param_1_00,(undefined8 *)p_Var3);
   return;
 }
 
 
-// ==== 00118284  make  size=116
+// ==== 00118284  Json::Path::make  size=116
 
 /* Json::Path::make(Json::Value&) const */
 
@@ -9284,10 +9347,10 @@ void __thiscall Json::Path::make(Path *this,Value *param_1)
         if ((*pbVar2 & 1) == 0) {
           pbVar1 = pbVar2 + 1;
         }
-        param_1 = (Value *)Value::resolveReference(param_1,(char *)pbVar1,false);
+        param_1 = (Value *)Value::resolveReference(param_1,(char *)pbVar1,0);
       }
       else if (*(int *)(pbVar2 + 0x1c) == 1) {
-        param_1 = (Value *)Value::operator[](param_1,*(uint *)(pbVar2 + 0x18));
+        param_1 = (Value *)Value::operator[](param_1,*(int *)(pbVar2 + 0x18));
       }
       pbVar2 = pbVar2 + 0x20;
     } while (pbVar2 != *(byte **)(this + 8));
@@ -9296,7 +9359,7 @@ void __thiscall Json::Path::make(Path *this,Value *param_1)
 }
 
 
-// ==== 001182f8  destroy  size=76
+// ==== 001182f8  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -9308,16 +9371,16 @@ void __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::destroy(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
   undefined8 uVar1;
   
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    uVar1 = destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    uVar1 = destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>>>
-    ::__destroy<std::pair<Json::Value::CZString_const,Json::Value>>(uVar1,this + 8,param_1 + 0x20);
+    ::__destroy<std::pair<Json::Value::CZString_const,Json::Value>>(uVar1,this + 8,param_1 + 4);
     operator_delete(param_1);
     return;
   }
@@ -9325,7 +9388,7 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
 }
 
 
-// ==== 00118344  __destroy<std::pair<Json::Value::CZString_const,Json::Value>>  size=68
+// ==== 00118344  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>>>::__destroy<std::pair<Json::Value::CZString_const,Json::Value>>  size=68
 
 /* void 
    std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<Json::Value::CZString,
@@ -9349,7 +9412,7 @@ void std::
 }
 
 
-// ==== 00118388  ~__vector_base  size=56
+// ==== 00118388  std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base  size=56
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::~__vector_base() */
 
@@ -9367,7 +9430,7 @@ std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
 }
 
 
-// ==== 001183c0  clear  size=84
+// ==== 001183c0  std::__vector_base<std::string,std::allocator<std::string>>::clear  size=84
 
 /* std::__vector_base<std::string, std::allocator<std::string > >::clear() */
 
@@ -9393,7 +9456,7 @@ std::__vector_base<std::string,std::allocator<std::string>>::clear
 }
 
 
-// ==== 00118414  operator++  size=60
+// ==== 00118414  std::__tree_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>::operator++  size=60
 
 /* std::__tree_iterator<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*,
@@ -9430,7 +9493,7 @@ __tree_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree
 }
 
 
-// ==== 00118450  insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>  size=160
+// ==== 00118450  std::map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>::insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>  size=160
 
 /* void std::map<Json::Value::CZString, Json::Value, std::less<Json::Value::CZString>,
    std::allocator<std::pair<Json::Value::CZString const, Json::Value> >
@@ -9450,25 +9513,26 @@ map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allo
 ::
 insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>
           (map<Json::Value::CZString,Json::Value,std::less<Json::Value::CZString>,std::allocator<std::pair<Json::Value::CZString_const,Json::Value>>>
-           *this,long *param_2,long *param_3)
+           *this,long *param_1,long *param_2)
 
 {
   long *plVar1;
   long *plVar2;
   long lVar3;
   
-  if (param_2 != param_3) {
+  if (param_1 != param_2) {
     do {
       __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
       ::
       __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
                 ((__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                  *)this,this + 8,param_2 + 4,param_2 + 4);
-      plVar1 = (long *)param_2[1];
-      if ((long *)param_2[1] == (long *)0x0) {
-        plVar1 = param_2 + 2;
+                  *)this,(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                          *)(this + 8),param_1 + 4,param_1 + 4);
+      plVar1 = (long *)param_1[1];
+      if ((long *)param_1[1] == (long *)0x0) {
+        plVar1 = param_1 + 2;
         plVar2 = (long *)*plVar1;
-        if ((long *)*plVar2 != param_2) {
+        if ((long *)*plVar2 != param_1) {
           do {
             lVar3 = *plVar1;
             plVar1 = (long *)(lVar3 + 0x10);
@@ -9482,17 +9546,15 @@ insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Js
           plVar1 = (long *)*plVar2;
         } while ((long *)*plVar2 != (long *)0x0);
       }
-      param_2 = plVar2;
-    } while (plVar2 != param_3);
+      param_1 = plVar2;
+    } while (plVar2 != param_2);
   }
   return;
 }
 
 
-// ==== 001184f0  __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>  size=192
+// ==== 001184f0  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>  size=192
 
-/* WARNING: Heritage AFTER dead removal. Example location: x0 : 0x00118528 */
-/* WARNING: Restarted to delay deadcode elimination for space: register */
 /* std::__tree_iterator<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*, long>
    std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
@@ -9505,21 +9567,24 @@ insert<std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Js
    long>, Json::Value::CZString const&, std::pair<Json::Value::CZString const, Json::Value> const&)
     */
 
-__tree_node_base * __thiscall
+long * __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::
 __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZString_const,Json::Value>const&>
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,undefined8 param_2,undefined8 param_3,CZString *param_4)
+           *this,__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                 *param_1,undefined8 *param_2,long *param_3)
 
 {
   long lVar1;
-  __tree_node_base **pp_Var2;
-  __tree_node_base *p_Var3;
-  undefined1 auStack_70 [8];
-  __tree_end_node *local_68;
-  __tree_node_base *local_60;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var2;
+  long *plVar3;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  a_Stack_70 [8];
+  long local_68;
+  long *local_60;
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
   *p_Stack_58;
   undefined1 local_50;
@@ -9527,27 +9592,27 @@ __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZSt
   
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  pp_Var2 = __find_equal<Json::Value::CZString>(this,param_2,&local_68,auStack_70,param_3);
-  p_Var3 = *pp_Var2;
-  if (p_Var3 == (__tree_node_base *)0x0) {
-    p_Var3 = (__tree_node_base *)operator_new(0x58);
-    local_60 = p_Var3;
+  p_Var2 = __find_equal<Json::Value::CZString>(this,param_1,&local_68,a_Stack_70,param_2);
+  plVar3 = *(long **)p_Var2;
+  if (plVar3 == (long *)0x0) {
+    plVar3 = (long *)operator_new(0x58);
+    local_60 = plVar3;
     p_Stack_58 = this + 8;
-    Json::Value::CZString::CZString((CZString *)(p_Var3 + 0x20),param_4);
-    Json::Value::Value((Value *)(p_Var3 + 0x30),(Value *)(param_4 + 0x10));
-    p_Var3 = local_60;
+    Json::Value::CZString::CZString((CZString *)(plVar3 + 4),param_3);
+    Json::Value::Value((Value *)(plVar3 + 6),param_3 + 2);
+    plVar3 = local_60;
     local_50 = 1;
-    __insert_node_at(this,local_68,pp_Var2,local_60);
+    __insert_node_at(this,local_68,(undefined8 *)p_Var2,local_60);
   }
   if (*(long *)(lVar1 + 0x28) == local_48) {
-    return p_Var3;
+    return plVar3;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 001185b0  __find_equal<Json::Value::CZString>  size=496
+// ==== 001185b0  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__find_equal<Json::Value::CZString>  size=496
 
 /* std::__tree_node_base<void*>*& std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -9558,154 +9623,157 @@ __emplace_hint_unique_key_args<Json::Value::CZString,std::pair<Json::Value::CZSt
    long>, std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::__tree_node_base<void*>*&,
    Json::Value::CZString const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__find_equal<Json::Value::CZString>
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
            *this,__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                 *param_2,__tree_end_node **param_3,__tree_node_base **param_4,CZString *param_5)
+                 *param_1,long *param_2,
+          __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+          *param_3,undefined8 *param_4)
 
 {
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
   *p_Var1;
   bool bVar2;
   int iVar3;
-  __tree_node_base **pp_Var4;
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-  *p_Var5;
-  long lVar6;
+  *p_Var4;
+  long lVar5;
   char *__s1;
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-  *p_Var7;
+  *p_Var6;
   char *__s2;
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-  *p_Var8;
+  *p_Var7;
   
-  if (this + 8 == param_2) {
+  if (this + 8 == param_1) {
 LAB_00118644:
-    p_Var8 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-               **)param_2;
-    p_Var5 = param_2;
+    p_Var7 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+               **)param_1;
+    p_Var4 = param_1;
     if (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-          **)this != param_2) {
-      p_Var1 = p_Var8;
-      p_Var7 = param_2;
-      if (p_Var8 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+          **)this != param_1) {
+      p_Var1 = p_Var7;
+      p_Var6 = param_1;
+      if (p_Var7 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                      *)0x0) {
         do {
-          p_Var5 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                     **)(p_Var7 + 0x10);
+          p_Var4 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                     **)(p_Var6 + 0x10);
           bVar2 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                    **)p_Var5 == p_Var7;
-          p_Var7 = p_Var5;
+                    **)p_Var4 == p_Var6;
+          p_Var6 = p_Var4;
         } while (bVar2);
       }
       else {
         do {
-          p_Var5 = p_Var1;
+          p_Var4 = p_Var1;
           p_Var1 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                     **)(p_Var5 + 8);
+                     **)(p_Var4 + 8);
         } while (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                   **)(p_Var5 + 8) !=
+                   **)(p_Var4 + 8) !=
                  (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                   *)0x0);
       }
-      if (*(char **)(p_Var5 + 0x20) == (char *)0x0) {
-        if (*(uint *)(param_5 + 8) <= *(uint *)(p_Var5 + 0x28)) goto LAB_0011875c;
+      if (*(char **)(p_Var4 + 0x20) == (char *)0x0) {
+        if (*(uint *)(param_4 + 1) <= *(uint *)(p_Var4 + 0x28)) goto LAB_0011875c;
       }
       else {
-        iVar3 = strcmp(*(char **)(p_Var5 + 0x20),*(char **)param_5);
+        iVar3 = strcmp(*(char **)(p_Var4 + 0x20),(char *)*param_4);
         if (-1 < iVar3) goto LAB_0011875c;
       }
     }
-    if (p_Var8 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+    if (p_Var7 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                    *)0x0) {
-      *param_3 = (__tree_end_node *)param_2;
+      *param_2 = (long)param_1;
     }
     else {
-      *param_3 = (__tree_end_node *)p_Var5;
-      param_2 = p_Var5 + 8;
+      *param_2 = (long)p_Var4;
+      param_1 = p_Var4 + 8;
     }
   }
   else {
-    __s1 = *(char **)param_5;
+    __s1 = (char *)*param_4;
     if (__s1 == (char *)0x0) {
-      if (*(uint *)(param_5 + 8) < *(uint *)(param_2 + 0x28)) goto LAB_00118644;
-      __s2 = *(char **)(param_2 + 0x20);
+      if (*(uint *)(param_4 + 1) < *(uint *)(param_1 + 0x28)) goto LAB_00118644;
+      __s2 = *(char **)(param_1 + 0x20);
       if (__s2 == (char *)0x0) goto LAB_001186d4;
 LAB_00118608:
       iVar3 = strcmp(__s2,__s1);
       if (-1 < iVar3) {
 LAB_001186e4:
-        *param_3 = (__tree_end_node *)param_2;
-        *param_4 = (__tree_node_base *)param_2;
-        return param_4;
+        *param_2 = (long)param_1;
+        *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+          **)param_3 = param_1;
+        return param_3;
       }
     }
     else {
-      __s2 = *(char **)(param_2 + 0x20);
+      __s2 = *(char **)(param_1 + 0x20);
       iVar3 = strcmp(__s1,__s2);
       if (iVar3 < 0) goto LAB_00118644;
       if (__s2 != (char *)0x0) goto LAB_00118608;
 LAB_001186d4:
-      if (*(uint *)(param_5 + 8) <= *(uint *)(param_2 + 0x28)) goto LAB_001186e4;
+      if (*(uint *)(param_4 + 1) <= *(uint *)(param_1 + 0x28)) goto LAB_001186e4;
     }
-    p_Var5 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-               **)(param_2 + 8);
-    if (p_Var5 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+    p_Var4 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+               **)(param_1 + 8);
+    if (p_Var4 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                    *)0x0) {
-      p_Var5 = param_2 + 0x10;
-      p_Var8 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                 **)p_Var5;
+      p_Var4 = param_1 + 0x10;
+      p_Var7 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                 **)p_Var4;
       if (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-            **)p_Var8 != param_2) {
+            **)p_Var7 != param_1) {
         do {
-          lVar6 = *(long *)p_Var5;
-          p_Var5 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                    *)(lVar6 + 0x10);
-          p_Var8 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                     **)p_Var5;
-        } while (*(long *)p_Var8 != lVar6);
+          lVar5 = *(long *)p_Var4;
+          p_Var4 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                    *)(lVar5 + 0x10);
+          p_Var7 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                     **)p_Var4;
+        } while (*(long *)p_Var7 != lVar5);
       }
     }
     else {
       do {
-        p_Var8 = p_Var5;
-        p_Var5 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                   **)p_Var8;
+        p_Var7 = p_Var4;
+        p_Var4 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+                   **)p_Var7;
       } while (*(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                 **)p_Var8 !=
+                 **)p_Var7 !=
                (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                 *)0x0);
     }
-    if (p_Var8 != this + 8) {
+    if (p_Var7 != this + 8) {
       if (__s1 == (char *)0x0) {
-        if (*(uint *)(p_Var8 + 0x28) <= *(uint *)(param_5 + 8)) goto LAB_0011875c;
+        if (*(uint *)(p_Var7 + 0x28) <= *(uint *)(param_4 + 1)) goto LAB_0011875c;
       }
       else {
-        iVar3 = strcmp(__s1,*(char **)(p_Var8 + 0x20));
+        iVar3 = strcmp(__s1,*(char **)(p_Var7 + 0x20));
         if (-1 < iVar3) {
 LAB_0011875c:
-          pp_Var4 = __find_equal<Json::Value::CZString>(this,param_3,param_5);
-          return pp_Var4;
+          p_Var4 = __find_equal<Json::Value::CZString>(this,param_2,param_4);
+          return p_Var4;
         }
       }
     }
-    if (*(long *)(param_2 + 8) == 0) {
-      *param_3 = (__tree_end_node *)param_2;
-      param_2 = param_2 + 8;
+    if (*(long *)(param_1 + 8) == 0) {
+      *param_2 = (long)param_1;
+      param_1 = param_1 + 8;
     }
     else {
-      *param_3 = (__tree_end_node *)p_Var8;
-      param_2 = p_Var8;
+      *param_2 = (long)p_Var7;
+      param_1 = p_Var7;
     }
   }
-  return (__tree_node_base **)param_2;
+  return param_1;
 }
 
 
-// ==== 001187a0  __insert_node_at  size=84
+// ==== 001187a0  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__insert_node_at  size=84
 
 /* std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -9718,26 +9786,24 @@ void __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__insert_node_at(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-                   *this,__tree_end_node *param_1,__tree_node_base **param_2,
-                  __tree_node_base *param_3)
+                   *this,long param_1,undefined8 *param_2,long *param_3)
 
 {
-  *(undefined8 *)param_3 = 0;
-  *(undefined8 *)(param_3 + 8) = 0;
-  *(__tree_end_node **)(param_3 + 0x10) = param_1;
+  *param_3 = 0;
+  param_3[1] = 0;
+  param_3[2] = param_1;
   *param_2 = param_3;
   if (**(long **)this != 0) {
     *(long *)this = **(long **)this;
-    param_3 = *param_2;
+    param_3 = (long *)*param_2;
   }
-  __tree_balance_after_insert<std::__tree_node_base<void*>*>
-            (*(__tree_node_base **)(this + 8),param_3);
+  __tree_balance_after_insert<std::__tree_node_base<void*>*>(*(long **)(this + 8),param_3);
   *(long *)(this + 0x10) = *(long *)(this + 0x10) + 1;
   return;
 }
 
 
-// ==== 001187f4  __find_equal<Json::Value::CZString>  size=224
+// ==== 001187f4  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__find_equal<Json::Value::CZString>  size=224
 
 /* std::__tree_node_base<void*>*& std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -9746,12 +9812,13 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
    >::__find_equal<Json::Value::CZString>(std::__tree_end_node<std::__tree_node_base<void*>*>*&,
    Json::Value::CZString const&) */
 
-__tree_node_base ** __thiscall
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__find_equal<Json::Value::CZString>
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,__tree_end_node **param_1,CZString *param_2)
+           *this,long *param_1,undefined8 *param_2)
 
 {
   int iVar1;
@@ -9769,10 +9836,10 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
              **)p_Var2;
   if (p_Var3 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                  *)0x0) {
-    *param_1 = (__tree_end_node *)p_Var2;
+    *param_1 = (long)p_Var2;
   }
   else {
-    __s1 = *(char **)param_2;
+    __s1 = (char *)*param_2;
     p_Var2 = this + 8;
     if (__s1 == (char *)0x0) goto LAB_00118854;
 LAB_00118828:
@@ -9790,138 +9857,126 @@ LAB_00118828:
         while( true ) {
           if (__s1 != (char *)0x0) goto LAB_00118828;
 LAB_00118854:
-          if (*(uint *)(p_Var3 + 0x28) <= *(uint *)(param_2 + 8)) break;
+          if (*(uint *)(p_Var3 + 0x28) <= *(uint *)(param_2 + 1)) break;
 LAB_00118864:
           p_Var2 = p_Var3;
           p_Var3 = *(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                      **)p_Var2;
           if (p_Var3 == (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
                          *)0x0) {
-            *param_1 = (__tree_end_node *)p_Var2;
-            return (__tree_node_base **)p_Var2;
+            *param_1 = (long)p_Var2;
+            return p_Var2;
           }
         }
         __s2 = *(char **)(p_Var3 + 0x20);
         if (__s2 != (char *)0x0) break;
 LAB_0011887c:
         p_Var4 = p_Var3;
-        if (*(uint *)(param_2 + 8) <= *(uint *)(p_Var3 + 0x28)) goto LAB_001188a4;
+        if (*(uint *)(param_2 + 1) <= *(uint *)(p_Var3 + 0x28)) goto LAB_001188a4;
       }
     }
 LAB_001188a4:
-    *param_1 = (__tree_end_node *)p_Var4;
+    *param_1 = (long)p_Var4;
   }
-  return (__tree_node_base **)p_Var2;
+  return p_Var2;
 }
 
 
-// ==== 001188d4  __tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
+// ==== 001188d4  std::__tree_balance_after_insert<std::__tree_node_base<void*>*>  size=408
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void 
    std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
    std::__tree_node_base<void*>*) */
 
-void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>
-               (__tree_node_base *param_1,__tree_node_base *param_2)
+void std::__tree_balance_after_insert<std::__tree_node_base<void*>*>(long *param_1,long *param_2)
 
 {
-  __tree_node_base _Var1;
-  __tree_node_base *p_Var2;
-  __tree_node_base *p_Var3;
-  long *plVar4;
-  long lVar5;
-  __tree_node_base *p_Var6;
+  bool bVar1;
+  long *plVar2;
+  long *plVar3;
+  long lVar4;
+  long *plVar5;
   
-  _Var1 = (__tree_node_base)(param_2 == param_1);
-  param_2[0x18] = _Var1;
+  bVar1 = param_2 == param_1;
+  *(bool *)(param_2 + 3) = bVar1;
   do {
-    if (((bool)_Var1) ||
-       (p_Var3 = *(__tree_node_base **)(param_2 + 0x10), p_Var3[0x18] != (__tree_node_base)0x0)) {
+    if ((bVar1) || (plVar3 = (long *)param_2[2], (char)plVar3[3] != '\0')) {
       return;
     }
-    p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
-    p_Var6 = *(__tree_node_base **)p_Var2;
-    if (p_Var6 == p_Var3) {
-      if ((*(long *)(p_Var2 + 8) == 0) ||
-         (p_Var6 = (__tree_node_base *)(*(long *)(p_Var2 + 8) + 0x18),
-         *p_Var6 != (__tree_node_base)0x0)) {
-        if (*(__tree_node_base **)p_Var3 != param_2) {
-          p_Var6 = *(__tree_node_base **)(p_Var3 + 8);
-          lVar5 = *(long *)p_Var6;
-          *(long *)(p_Var3 + 8) = lVar5;
-          if (lVar5 != 0) {
-            *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-            p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    plVar2 = (long *)plVar3[2];
+    plVar5 = (long *)*plVar2;
+    if (plVar5 == plVar3) {
+      if ((plVar2[1] == 0) || (plVar5 = (long *)(plVar2[1] + 0x18), *(char *)plVar5 != '\0')) {
+        if ((long *)*plVar3 != param_2) {
+          plVar5 = (long *)plVar3[1];
+          lVar4 = *plVar5;
+          plVar3[1] = lVar4;
+          if (lVar4 != 0) {
+            *(long **)(lVar4 + 0x10) = plVar3;
+            plVar2 = (long *)plVar3[2];
           }
-          *(__tree_node_base **)(p_Var6 + 0x10) = p_Var2;
-          (*(undefined8 **)(p_Var3 + 0x10))
-          [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = p_Var6;
-          *(__tree_node_base **)p_Var6 = p_Var3;
-          *(__tree_node_base **)(p_Var3 + 0x10) = p_Var6;
-          p_Var2 = *(__tree_node_base **)(p_Var6 + 0x10);
-          p_Var3 = p_Var6;
+          plVar5[2] = (long)plVar2;
+          ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar5;
+          *plVar5 = (long)plVar3;
+          plVar3[2] = (long)plVar5;
+          plVar2 = (long *)plVar5[2];
+          plVar3 = plVar5;
         }
-        p_Var3[0x18] = (__tree_node_base)0x1;
-        plVar4 = *(long **)p_Var2;
-        p_Var2[0x18] = (__tree_node_base)0x0;
-        lVar5 = plVar4[1];
-        *(long *)p_Var2 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+        *(undefined1 *)(plVar3 + 3) = 1;
+        plVar3 = (long *)*plVar2;
+        *(undefined1 *)(plVar2 + 3) = 0;
+        lVar4 = plVar3[1];
+        *plVar2 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar2;
         }
-        plVar4[2] = *(long *)(p_Var2 + 0x10);
-        (*(undefined8 **)(p_Var2 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-        plVar4[1] = (long)p_Var2;
+        plVar3[2] = plVar2[2];
+        ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+        plVar3[1] = (long)plVar2;
 LAB_00118a64:
-        *(long **)(p_Var2 + 0x10) = plVar4;
+        plVar2[2] = (long)plVar3;
         return;
       }
     }
-    else if ((p_Var6 == (__tree_node_base *)0x0) ||
-            (p_Var6 = p_Var6 + 0x18, *p_Var6 != (__tree_node_base)0x0)) {
-      if (*(__tree_node_base **)p_Var3 == param_2) {
-        lVar5 = *(long *)(param_2 + 8);
-        *(long *)p_Var3 = lVar5;
-        if (lVar5 != 0) {
-          *(__tree_node_base **)(lVar5 + 0x10) = p_Var3;
-          p_Var2 = *(__tree_node_base **)(p_Var3 + 0x10);
+    else if ((plVar5 == (long *)0x0) || (plVar5 = plVar5 + 3, (char)*plVar5 != '\0')) {
+      if ((long *)*plVar3 == param_2) {
+        lVar4 = param_2[1];
+        *plVar3 = lVar4;
+        if (lVar4 != 0) {
+          *(long **)(lVar4 + 0x10) = plVar3;
+          plVar2 = (long *)plVar3[2];
         }
-        *(__tree_node_base **)(param_2 + 0x10) = p_Var2;
-        (*(undefined8 **)(p_Var3 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var3 + 0x10) != p_Var3] = param_2;
-        *(__tree_node_base **)(param_2 + 8) = p_Var3;
-        *(__tree_node_base **)(p_Var3 + 0x10) = param_2;
-        p_Var2 = *(__tree_node_base **)(param_2 + 0x10);
-        p_Var3 = param_2;
+        param_2[2] = (long)plVar2;
+        ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = param_2;
+        param_2[1] = (long)plVar3;
+        plVar3[2] = (long)param_2;
+        plVar2 = (long *)param_2[2];
+        plVar3 = param_2;
       }
-      p_Var3[0x18] = (__tree_node_base)0x1;
-      plVar4 = *(long **)(p_Var2 + 8);
-      p_Var2[0x18] = (__tree_node_base)0x0;
-      lVar5 = *plVar4;
-      *(long *)(p_Var2 + 8) = lVar5;
-      if (lVar5 != 0) {
-        *(__tree_node_base **)(lVar5 + 0x10) = p_Var2;
+      *(undefined1 *)(plVar3 + 3) = 1;
+      plVar3 = (long *)plVar2[1];
+      *(undefined1 *)(plVar2 + 3) = 0;
+      lVar4 = *plVar3;
+      plVar2[1] = lVar4;
+      if (lVar4 != 0) {
+        *(long **)(lVar4 + 0x10) = plVar2;
       }
-      plVar4[2] = *(long *)(p_Var2 + 0x10);
-      (*(undefined8 **)(p_Var2 + 0x10))
-      [(__tree_node_base *)**(undefined8 **)(p_Var2 + 0x10) != p_Var2] = plVar4;
-      *plVar4 = (long)p_Var2;
+      plVar3[2] = plVar2[2];
+      ((undefined8 *)plVar2[2])[*(long **)plVar2[2] != plVar2] = plVar3;
+      *plVar3 = (long)plVar2;
       goto LAB_00118a64;
     }
-    _Var1 = (__tree_node_base)(p_Var2 == param_1);
-    p_Var3[0x18] = (__tree_node_base)0x1;
-    p_Var2[0x18] = _Var1;
-    *p_Var6 = (__tree_node_base)0x1;
-    param_2 = p_Var2;
+    bVar1 = plVar2 == param_1;
+    *(undefined1 *)(plVar3 + 3) = 1;
+    *(bool *)(plVar2 + 3) = bVar1;
+    *(char *)plVar5 = '\x01';
+    param_2 = plVar2;
   } while( true );
 }
 
 
-// ==== 00118a6c  __lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>  size=476
+// ==== 00118a6c  std::__lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>  size=476
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* bool std::__lexicographical_compare<std::__less<std::pair<Json::Value::CZString const,
    Json::Value>, std::pair<Json::Value::CZString const, Json::Value> >&,
    std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,
@@ -9944,9 +9999,10 @@ LAB_00118a64:
    long> >, std::__less<std::pair<Json::Value::CZString const, Json::Value>,
    std::pair<Json::Value::CZString const, Json::Value> >&) */
 
-bool std::
-     __lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>
-               (long *param_1,long *param_2,long *param_3,long *param_4)
+undefined8
+std::
+__lexicographical_compare<std::__less<std::pair<Json::Value::CZString_const,Json::Value>,std::pair<Json::Value::CZString_const,Json::Value>>&,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>,std::__map_const_iterator<std::__tree_const_iterator<std::__value_type<Json::Value::CZString,Json::Value>,std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>*,long>>>
+          (long *param_1,long *param_2,long *param_3,long *param_4)
 
 {
   int iVar1;
@@ -9961,13 +10017,13 @@ bool std::
   if (param_3 != param_4) {
     do {
       if (param_1 == param_2) {
-        return true;
+        return 1;
       }
       pcVar7 = (char *)param_1[4];
       plVar3 = param_3 + 4;
       if (pcVar7 == (char *)0x0) {
         if (*(uint *)(param_1 + 5) < *(uint *)(param_3 + 5)) {
-          return true;
+          return 1;
         }
         __s2 = (char *)*plVar3;
         if (__s2 != (char *)0x0) goto LAB_00118ac8;
@@ -9976,13 +10032,13 @@ LAB_00118af4:
 LAB_00118b04:
           uVar2 = Json::Value::operator<((Value *)(param_1 + 6),(Value *)(param_3 + 6));
           if ((uVar2 & 1) != 0) {
-            return true;
+            return 1;
           }
           __s2 = (char *)*plVar3;
           if (__s2 != (char *)0x0) goto LAB_00118b1c;
         }
         if (*(uint *)(param_3 + 5) < *(uint *)(param_1 + 5)) {
-          return false;
+          return 0;
         }
         pcVar7 = (char *)param_1[4];
         __s2 = (char *)0x0;
@@ -9994,7 +10050,7 @@ LAB_00118b64:
         __s2 = (char *)*plVar3;
         iVar1 = strcmp(pcVar7,__s2);
         if (iVar1 < 0) {
-          return true;
+          return 1;
         }
         if (__s2 == (char *)0x0) goto LAB_00118af4;
 LAB_00118ac8:
@@ -10004,7 +10060,7 @@ LAB_00118b1c:
         pcVar7 = (char *)param_1[4];
         iVar1 = strcmp(__s2,pcVar7);
         if (iVar1 < 0) {
-          return false;
+          return 0;
         }
         if (pcVar7 == (char *)0x0) goto LAB_00118b64;
 LAB_00118b34:
@@ -10013,7 +10069,7 @@ LAB_00118b34:
 LAB_00118b74:
           uVar2 = Json::Value::operator<((Value *)(param_3 + 6),(Value *)(param_1 + 6));
           if ((uVar2 & 1) != 0) {
-            return false;
+            return 0;
           }
         }
       }
@@ -10057,11 +10113,11 @@ LAB_00118b74:
       param_1 = plVar4;
     } while (plVar5 != param_4);
   }
-  return false;
+  return 0;
 }
 
 
-// ==== 00118c48  __erase_unique<Json::Value::CZString>  size=68
+// ==== 00118c48  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__erase_unique<Json::Value::CZString>  size=68
 
 /* unsigned long std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -10069,27 +10125,26 @@ LAB_00118b74:
    std::allocator<std::__value_type<Json::Value::CZString, Json::Value> >
    >::__erase_unique<Json::Value::CZString>(Json::Value::CZString const&) */
 
-ulong __thiscall
+bool __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__erase_unique<Json::Value::CZString>
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,CZString *param_1)
+           *this,undefined8 *param_1)
 
 {
   __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
   *p_Var1;
   
-  p_Var1 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-            *)find<Json::Value::CZString>(this,param_1);
+  p_Var1 = find<Json::Value::CZString>(this,param_1);
   if (this + 8 != p_Var1) {
-    erase(this,p_Var1);
+    erase(this,(long *)p_Var1);
   }
-  return (ulong)(this + 8 != p_Var1);
+  return this + 8 != p_Var1;
 }
 
 
-// ==== 00118c8c  find<Json::Value::CZString>  size=112
+// ==== 00118c8c  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::find<Json::Value::CZString>  size=112
 
 /* std::__tree_iterator<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*, long>
@@ -10099,29 +10154,32 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
    std::allocator<std::__value_type<Json::Value::CZString, Json::Value> >
    >::find<Json::Value::CZString>(Json::Value::CZString const&) */
 
-__tree_end_node * __thiscall
+__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+* __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::find<Json::Value::CZString>
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,CZString *param_1)
+           *this,undefined8 *param_1)
 
 {
   int iVar1;
-  __tree_end_node *p_Var2;
-  __tree_end_node *p_Var3;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var2;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var3;
   
-  p_Var3 = (__tree_end_node *)(this + 8);
-  p_Var2 = (__tree_end_node *)
-           __lower_bound<Json::Value::CZString>(this,param_1,*(__tree_node **)p_Var3,p_Var3);
+  p_Var3 = this + 8;
+  p_Var2 = (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+            *)__lower_bound<Json::Value::CZString>(this,param_1,*(long *)p_Var3,(long)p_Var3);
   if (p_Var3 != p_Var2) {
-    if (*(char **)param_1 == (char *)0x0) {
-      if (*(uint *)(p_Var2 + 0x28) <= *(uint *)(param_1 + 8)) {
+    if ((char *)*param_1 == (char *)0x0) {
+      if (*(uint *)(p_Var2 + 0x28) <= *(uint *)(param_1 + 1)) {
         return p_Var2;
       }
     }
     else {
-      iVar1 = strcmp(*(char **)param_1,*(char **)(p_Var2 + 0x20));
+      iVar1 = strcmp((char *)*param_1,*(char **)(p_Var2 + 0x20));
       if (-1 < iVar1) {
         return p_Var2;
       }
@@ -10131,7 +10189,7 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
 }
 
 
-// ==== 00118cfc  erase  size=72
+// ==== 00118cfc  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::erase  size=72
 
 /* std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -10140,24 +10198,24 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
    >::erase(std::__tree_const_iterator<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*, long>) */
 
-undefined8 __thiscall
+long * __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::erase(__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-        *this,__tree_node *param_2)
+        *this,long *param_1)
 
 {
-  undefined8 uVar1;
+  long *plVar1;
   
-  uVar1 = __remove_node_pointer(this,param_2);
+  plVar1 = __remove_node_pointer(this,param_1);
   allocator_traits<std::allocator<std::__tree_node<std::__value_type<Json::Value::CZString,Json::Value>,void*>>>
-  ::__destroy<std::pair<Json::Value::CZString_const,Json::Value>>(uVar1,this + 8,param_2 + 0x20);
-  operator_delete(param_2);
-  return uVar1;
+  ::__destroy<std::pair<Json::Value::CZString_const,Json::Value>>(plVar1,this + 8,param_1 + 4);
+  operator_delete(param_1);
+  return plVar1;
 }
 
 
-// ==== 00118d44  __lower_bound<Json::Value::CZString>  size=116
+// ==== 00118d44  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__lower_bound<Json::Value::CZString>  size=116
 
 /* std::__tree_iterator<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*, long>
@@ -10169,39 +10227,38 @@ __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_com
    std::__tree_node<std::__value_type<Json::Value::CZString, Json::Value>, void*>*,
    std::__tree_end_node<std::__tree_node_base<void*>*>*) */
 
-__tree_node * __thiscall
+long __thiscall
 std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__lower_bound<Json::Value::CZString>
-          (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,CZString *param_1,__tree_node *param_2,__tree_end_node *param_3)
+          (undefined8 param_1_00,undefined8 *param_2,long param_3,long param_4)
 
 {
   long lVar1;
   uint uVar2;
   
-  if (param_2 != (__tree_node *)0x0) {
+  if (param_3 != 0) {
     do {
-      if (*(char **)(param_2 + 0x20) == (char *)0x0) {
-        uVar2 = (uint)(*(uint *)(param_2 + 0x28) < *(uint *)(param_1 + 8));
+      if (*(char **)(param_3 + 0x20) == (char *)0x0) {
+        uVar2 = (uint)(*(uint *)(param_3 + 0x28) < *(uint *)(param_2 + 1));
       }
       else {
-        uVar2 = strcmp(*(char **)(param_2 + 0x20),*(char **)param_1);
+        uVar2 = strcmp(*(char **)(param_3 + 0x20),(char *)*param_2);
         uVar2 = uVar2 >> 0x1f;
       }
       lVar1 = 8;
       if (uVar2 == 0) {
         lVar1 = 0;
-        param_3 = (__tree_end_node *)param_2;
+        param_4 = param_3;
       }
-      param_2 = *(__tree_node **)(param_2 + lVar1);
-    } while (param_2 != (__tree_node *)0x0);
+      param_3 = *(long *)(param_3 + lVar1);
+    } while (param_3 != 0);
   }
-  return (__tree_node *)param_3;
+  return param_4;
 }
 
 
-// ==== 00118db8  __remove_node_pointer  size=132
+// ==== 00118db8  std::__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>::__remove_node_pointer  size=132
 
 /* std::__tree<std::__value_type<Json::Value::CZString, Json::Value>,
    std::__map_value_compare<Json::Value::CZString, std::__value_type<Json::Value::CZString,
@@ -10215,293 +10272,280 @@ std::
 __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
 ::__remove_node_pointer
           (__tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
-           *this,__tree_node *param_1)
+           *this,long *param_1)
 
 {
   long *plVar1;
-  __tree_node *p_Var2;
-  long lVar3;
-  long *plVar4;
+  long lVar2;
+  long *plVar3;
   
-  plVar1 = *(long **)(param_1 + 8);
-  if (*(long **)(param_1 + 8) == (long *)0x0) {
-    p_Var2 = param_1 + 0x10;
-    plVar4 = *(long **)p_Var2;
-    if ((__tree_node *)*plVar4 != param_1) {
+  plVar1 = (long *)param_1[1];
+  if ((long *)param_1[1] == (long *)0x0) {
+    plVar1 = param_1 + 2;
+    plVar3 = (long *)*plVar1;
+    if ((long *)*plVar3 != param_1) {
       do {
-        lVar3 = *(long *)p_Var2;
-        p_Var2 = (__tree_node *)(lVar3 + 0x10);
-        plVar4 = *(long **)p_Var2;
-      } while (*plVar4 != lVar3);
+        lVar2 = *plVar1;
+        plVar1 = (long *)(lVar2 + 0x10);
+        plVar3 = (long *)*plVar1;
+      } while (*plVar3 != lVar2);
     }
   }
   else {
     do {
-      plVar4 = plVar1;
-      plVar1 = (long *)*plVar4;
-    } while ((long *)*plVar4 != (long *)0x0);
+      plVar3 = plVar1;
+      plVar1 = (long *)*plVar3;
+    } while ((long *)*plVar3 != (long *)0x0);
   }
-  if (*(__tree_node **)this == param_1) {
-    *(long **)this = plVar4;
+  if (*(long **)this == param_1) {
+    *(long **)this = plVar3;
   }
   *(long *)(this + 0x10) = *(long *)(this + 0x10) + -1;
-  __tree_remove<std::__tree_node_base<void*>*>
-            (*(__tree_node_base **)(this + 8),(__tree_node_base *)param_1);
-  return plVar4;
+  __tree_remove<std::__tree_node_base<void*>*>(*(long **)(this + 8),param_1);
+  return plVar3;
 }
 
 
-// ==== 00118e3c  __tree_remove<std::__tree_node_base<void*>*>  size=948
+// ==== 00118e3c  std::__tree_remove<std::__tree_node_base<void*>*>  size=948
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void std::__tree_remove<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*,
    std::__tree_node_base<void*>*) */
 
-void std::__tree_remove<std::__tree_node_base<void*>*>
-               (__tree_node_base *param_1,__tree_node_base *param_2)
+void std::__tree_remove<std::__tree_node_base<void*>*>(long *param_1,long *param_2)
 
 {
-  __tree_node_base _Var1;
-  bool bVar2;
-  undefined8 *puVar3;
-  __tree_node_base *p_Var4;
-  __tree_node_base *p_Var5;
-  __tree_node_base *p_Var6;
+  bool bVar1;
+  undefined8 *puVar2;
+  long *plVar3;
+  long *plVar4;
+  long lVar5;
+  long *plVar6;
   long *plVar7;
-  __tree_node_base *p_Var8;
-  long *plVar9;
-  long lVar10;
-  long lVar11;
+  long lVar8;
   
-  p_Var5 = *(__tree_node_base **)param_2;
-  p_Var6 = param_2;
-  if (p_Var5 == (__tree_node_base *)0x0) {
+  plVar4 = (long *)*param_2;
+  plVar7 = param_2;
+  if (plVar4 == (long *)0x0) {
 LAB_00118e5c:
-    p_Var5 = *(__tree_node_base **)(p_Var6 + 8);
-    if (p_Var5 != (__tree_node_base *)0x0) goto LAB_00118e70;
-    bVar2 = false;
+    plVar4 = (long *)plVar7[1];
+    if (plVar4 != (long *)0x0) goto LAB_00118e70;
+    bVar1 = false;
   }
   else {
-    p_Var4 = *(__tree_node_base **)(param_2 + 8);
-    if (*(__tree_node_base **)(param_2 + 8) != (__tree_node_base *)0x0) {
+    plVar3 = (long *)param_2[1];
+    if ((long *)param_2[1] != (long *)0x0) {
       do {
-        p_Var6 = p_Var4;
-        p_Var4 = *(__tree_node_base **)p_Var6;
-      } while (*(__tree_node_base **)p_Var6 != (__tree_node_base *)0x0);
+        plVar7 = plVar3;
+        plVar3 = (long *)*plVar7;
+      } while ((long *)*plVar7 != (long *)0x0);
       goto LAB_00118e5c;
     }
 LAB_00118e70:
-    bVar2 = true;
-    *(undefined8 *)(p_Var5 + 0x10) = *(undefined8 *)(p_Var6 + 0x10);
+    bVar1 = true;
+    plVar4[2] = plVar7[2];
   }
-  puVar3 = *(undefined8 **)(p_Var6 + 0x10);
-  if ((__tree_node_base *)*puVar3 == p_Var6) {
-    *puVar3 = p_Var5;
-    if (p_Var6 == param_1) {
-      p_Var4 = (__tree_node_base *)0x0;
-      param_1 = p_Var5;
+  puVar2 = (undefined8 *)plVar7[2];
+  if ((long *)*puVar2 == plVar7) {
+    *puVar2 = plVar4;
+    if (plVar7 == param_1) {
+      plVar3 = (long *)0x0;
+      param_1 = plVar4;
       goto LAB_00118eb0;
     }
-    puVar3 = (undefined8 *)(*(long *)(p_Var6 + 0x10) + 8);
+    puVar2 = (undefined8 *)(plVar7[2] + 8);
   }
   else {
-    puVar3[1] = p_Var5;
-    puVar3 = *(undefined8 **)(p_Var6 + 0x10);
+    puVar2[1] = plVar4;
+    puVar2 = (undefined8 *)plVar7[2];
   }
-  p_Var4 = (__tree_node_base *)*puVar3;
+  plVar3 = (long *)*puVar2;
 LAB_00118eb0:
-  _Var1 = p_Var6[0x18];
-  p_Var8 = param_1;
-  if (p_Var6 != param_2) {
-    lVar11 = *(long *)(param_2 + 0x10);
-    *(long *)(p_Var6 + 0x10) = lVar11;
-    *(__tree_node_base **)
-     (lVar11 + (ulong)((__tree_node_base *)**(undefined8 **)(param_2 + 0x10) != param_2) * 8) =
-         p_Var6;
-    lVar11 = *(long *)param_2;
-    *(long *)p_Var6 = lVar11;
-    *(__tree_node_base **)(lVar11 + 0x10) = p_Var6;
-    lVar11 = *(long *)(param_2 + 8);
-    *(long *)(p_Var6 + 8) = lVar11;
-    if (lVar11 != 0) {
-      *(__tree_node_base **)(lVar11 + 0x10) = p_Var6;
+  lVar5 = plVar7[3];
+  plVar6 = param_1;
+  if (plVar7 != param_2) {
+    lVar8 = param_2[2];
+    plVar7[2] = lVar8;
+    *(long **)(lVar8 + (ulong)(*(long **)param_2[2] != param_2) * 8) = plVar7;
+    lVar8 = *param_2;
+    *plVar7 = lVar8;
+    *(long **)(lVar8 + 0x10) = plVar7;
+    lVar8 = param_2[1];
+    plVar7[1] = lVar8;
+    if (lVar8 != 0) {
+      *(long **)(lVar8 + 0x10) = plVar7;
     }
-    p_Var8 = p_Var6;
+    plVar6 = plVar7;
     if (param_1 != param_2) {
-      p_Var8 = param_1;
+      plVar6 = param_1;
     }
-    p_Var6[0x18] = param_2[0x18];
+    *(char *)(plVar7 + 3) = (char)param_2[3];
   }
-  if ((_Var1 != (__tree_node_base)0x0) && (p_Var8 != (__tree_node_base *)0x0)) {
-    if (!bVar2) {
+  if (((char)lVar5 != '\0') && (plVar6 != (long *)0x0)) {
+    if (!bVar1) {
       while( true ) {
-        puVar3 = *(undefined8 **)(p_Var4 + 0x10);
-        p_Var6 = p_Var8;
-        if ((__tree_node_base *)*puVar3 == p_Var4) break;
-        if (p_Var4[0x18] == (__tree_node_base)0x0) {
-          p_Var4[0x18] = (__tree_node_base)0x1;
-          *(undefined1 *)(puVar3 + 3) = 0;
-          lVar11 = *(long *)(p_Var4 + 0x10);
-          plVar9 = *(long **)(lVar11 + 8);
-          lVar10 = *plVar9;
-          *(long *)(lVar11 + 8) = lVar10;
-          if (lVar10 != 0) {
-            *(long *)(lVar10 + 0x10) = lVar11;
+        puVar2 = (undefined8 *)plVar3[2];
+        plVar7 = plVar6;
+        if ((long *)*puVar2 == plVar3) break;
+        if ((char)plVar3[3] == '\0') {
+          *(undefined1 *)(plVar3 + 3) = 1;
+          *(undefined1 *)(puVar2 + 3) = 0;
+          lVar5 = plVar3[2];
+          plVar7 = *(long **)(lVar5 + 8);
+          lVar8 = *plVar7;
+          *(long *)(lVar5 + 8) = lVar8;
+          if (lVar8 != 0) {
+            *(long *)(lVar8 + 0x10) = lVar5;
           }
-          plVar9[2] = *(long *)(lVar11 + 0x10);
-          (*(long **)(lVar11 + 0x10))[**(long **)(lVar11 + 0x10) != lVar11] = (long)plVar9;
-          *plVar9 = lVar11;
-          *(long **)(lVar11 + 0x10) = plVar9;
-          p_Var6 = p_Var4;
-          if (p_Var8 != *(__tree_node_base **)p_Var4) {
-            p_Var6 = p_Var8;
+          plVar7[2] = *(long *)(lVar5 + 0x10);
+          (*(long **)(lVar5 + 0x10))[**(long **)(lVar5 + 0x10) != lVar5] = (long)plVar7;
+          *plVar7 = lVar5;
+          *(long **)(lVar5 + 0x10) = plVar7;
+          plVar7 = plVar3;
+          if (plVar6 != (long *)*plVar3) {
+            plVar7 = plVar6;
           }
-          p_Var4 = *(__tree_node_base **)(*(__tree_node_base **)p_Var4 + 8);
+          plVar3 = (long *)((long *)*plVar3)[1];
         }
-        lVar11 = *(long *)p_Var4;
-        if ((lVar11 != 0) && (*(char *)(lVar11 + 0x18) == '\0')) {
-          lVar10 = *(long *)(p_Var4 + 8);
-          if (lVar10 != 0) goto LAB_0011908c;
+        lVar5 = *plVar3;
+        if ((lVar5 != 0) && (*(char *)(lVar5 + 0x18) == '\0')) {
+          lVar8 = plVar3[1];
+          if (lVar8 != 0) goto LAB_0011908c;
 LAB_00119094:
-          *(undefined1 *)(lVar11 + 0x18) = 1;
-          p_Var6 = *(__tree_node_base **)p_Var4;
-          p_Var4[0x18] = (__tree_node_base)0x0;
-          lVar11 = *(long *)(p_Var6 + 8);
-          *(long *)p_Var4 = lVar11;
-          if (lVar11 != 0) {
-            *(__tree_node_base **)(lVar11 + 0x10) = p_Var4;
+          *(undefined1 *)(lVar5 + 0x18) = 1;
+          plVar7 = (long *)*plVar3;
+          *(undefined1 *)(plVar3 + 3) = 0;
+          lVar5 = plVar7[1];
+          *plVar3 = lVar5;
+          if (lVar5 != 0) {
+            *(long **)(lVar5 + 0x10) = plVar3;
           }
-          *(undefined8 *)(p_Var6 + 0x10) = *(undefined8 *)(p_Var4 + 0x10);
-          (*(undefined8 **)(p_Var4 + 0x10))
-          [(__tree_node_base *)**(undefined8 **)(p_Var4 + 0x10) != p_Var4] = p_Var6;
-          *(__tree_node_base **)(p_Var6 + 8) = p_Var4;
-          *(__tree_node_base **)(p_Var4 + 0x10) = p_Var6;
-          p_Var4 = p_Var6;
+          plVar7[2] = plVar3[2];
+          ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar7;
+          plVar7[1] = (long)plVar3;
+          plVar3[2] = (long)plVar7;
+          plVar3 = plVar7;
 LAB_00119194:
-          p_Var4[0x18] = *(__tree_node_base *)(*(long *)(p_Var4 + 0x10) + 0x18);
-          *(undefined1 *)(*(long *)(p_Var4 + 0x10) + 0x18) = 1;
-          *(undefined1 *)(*(long *)(p_Var4 + 8) + 0x18) = 1;
-          plVar9 = *(long **)(p_Var4 + 0x10);
-          plVar7 = (long *)plVar9[1];
-          lVar11 = *plVar7;
-          plVar9[1] = lVar11;
-          if (lVar11 != 0) {
-            *(long **)(lVar11 + 0x10) = plVar9;
+          *(undefined1 *)(plVar3 + 3) = *(undefined1 *)(plVar3[2] + 0x18);
+          *(undefined1 *)(plVar3[2] + 0x18) = 1;
+          *(undefined1 *)(plVar3[1] + 0x18) = 1;
+          plVar7 = (long *)plVar3[2];
+          plVar4 = (long *)plVar7[1];
+          lVar5 = *plVar4;
+          plVar7[1] = lVar5;
+          if (lVar5 != 0) {
+            *(long **)(lVar5 + 0x10) = plVar7;
           }
-          plVar7[2] = plVar9[2];
-          ((undefined8 *)plVar9[2])[*(long **)plVar9[2] != plVar9] = plVar7;
-          *plVar7 = (long)plVar9;
+          plVar4[2] = plVar7[2];
+          ((undefined8 *)plVar7[2])[*(long **)plVar7[2] != plVar7] = plVar4;
+          *plVar4 = (long)plVar7;
 LAB_001191e8:
-          plVar9[2] = (long)plVar7;
+          plVar7[2] = (long)plVar4;
           return;
         }
-        lVar10 = *(long *)(p_Var4 + 8);
-        if ((lVar10 != 0) && (*(char *)(lVar10 + 0x18) == '\0')) {
+        lVar8 = plVar3[1];
+        if ((lVar8 != 0) && (*(char *)(lVar8 + 0x18) == '\0')) {
 LAB_0011908c:
-          if (*(char *)(lVar10 + 0x18) != '\0') goto LAB_00119094;
+          if (*(char *)(lVar8 + 0x18) != '\0') goto LAB_00119094;
           goto LAB_00119194;
         }
-        p_Var8 = *(__tree_node_base **)(p_Var4 + 0x10);
-        p_Var4[0x18] = (__tree_node_base)0x0;
-        p_Var5 = p_Var6;
-        if (p_Var8 == p_Var6) goto LAB_00119078;
+        plVar6 = (long *)plVar3[2];
+        *(undefined1 *)(plVar3 + 3) = 0;
+        plVar4 = plVar7;
+        if (plVar6 == plVar7) goto LAB_00119078;
 LAB_00119048:
-        p_Var5 = p_Var8;
-        if (p_Var8[0x18] == (__tree_node_base)0x0) goto LAB_00119078;
-        p_Var4 = (__tree_node_base *)
-                 (*(undefined8 **)(p_Var8 + 0x10))
-                 [(__tree_node_base *)**(undefined8 **)(p_Var8 + 0x10) == p_Var8];
-        p_Var8 = p_Var6;
+        plVar4 = plVar6;
+        if ((char)plVar6[3] == '\0') goto LAB_00119078;
+        plVar3 = (long *)((undefined8 *)plVar6[2])[*(long **)plVar6[2] == plVar6];
+        plVar6 = plVar7;
       }
-      if (p_Var4[0x18] == (__tree_node_base)0x0) {
-        p_Var4[0x18] = (__tree_node_base)0x1;
-        *(undefined1 *)(puVar3 + 3) = 0;
-        plVar9 = *(long **)(p_Var4 + 0x10);
-        lVar11 = *plVar9;
-        lVar10 = *(long *)(lVar11 + 8);
-        *plVar9 = lVar10;
-        if (lVar10 != 0) {
-          *(long **)(lVar10 + 0x10) = plVar9;
+      if ((char)plVar3[3] == '\0') {
+        *(undefined1 *)(plVar3 + 3) = 1;
+        *(undefined1 *)(puVar2 + 3) = 0;
+        plVar7 = (long *)plVar3[2];
+        lVar5 = *plVar7;
+        lVar8 = *(long *)(lVar5 + 8);
+        *plVar7 = lVar8;
+        if (lVar8 != 0) {
+          *(long **)(lVar8 + 0x10) = plVar7;
         }
-        *(long *)(lVar11 + 0x10) = plVar9[2];
-        ((undefined8 *)plVar9[2])[*(long **)plVar9[2] != plVar9] = lVar11;
-        *(long **)(lVar11 + 8) = plVar9;
-        plVar9[2] = lVar11;
-        p_Var6 = p_Var4;
-        if (p_Var8 != *(__tree_node_base **)(p_Var4 + 8)) {
-          p_Var6 = p_Var8;
+        *(long *)(lVar5 + 0x10) = plVar7[2];
+        ((undefined8 *)plVar7[2])[*(long **)plVar7[2] != plVar7] = lVar5;
+        *(long **)(lVar5 + 8) = plVar7;
+        plVar7[2] = lVar5;
+        plVar7 = plVar3;
+        if (plVar6 != (long *)plVar3[1]) {
+          plVar7 = plVar6;
         }
-        p_Var4 = *(__tree_node_base **)*(__tree_node_base **)(p_Var4 + 8);
+        plVar3 = *(long **)plVar3[1];
       }
-      lVar11 = *(long *)p_Var4;
-      if ((lVar11 == 0) || (*(char *)(lVar11 + 0x18) != '\0')) {
-        lVar10 = *(long *)(p_Var4 + 8);
-        if ((lVar10 == 0) || (*(char *)(lVar10 + 0x18) != '\0')) {
-          p_Var8 = *(__tree_node_base **)(p_Var4 + 0x10);
-          p_Var4[0x18] = (__tree_node_base)0x0;
-          p_Var5 = p_Var8;
-          if (p_Var8 != p_Var6) goto LAB_00119048;
+      lVar5 = *plVar3;
+      if ((lVar5 == 0) || (*(char *)(lVar5 + 0x18) != '\0')) {
+        lVar8 = plVar3[1];
+        if ((lVar8 == 0) || (*(char *)(lVar8 + 0x18) != '\0')) {
+          plVar6 = (long *)plVar3[2];
+          *(undefined1 *)(plVar3 + 3) = 0;
+          plVar4 = plVar6;
+          if (plVar6 != plVar7) goto LAB_00119048;
 LAB_00119078:
-          p_Var5[0x18] = (__tree_node_base)0x1;
+          *(undefined1 *)(plVar4 + 3) = 1;
           return;
         }
-        if (lVar11 != 0) {
-          if (*(char *)(lVar11 + 0x18) == '\0') goto LAB_00119138;
-          lVar10 = *(long *)(p_Var4 + 8);
+        if (lVar5 != 0) {
+          if (*(char *)(lVar5 + 0x18) == '\0') goto LAB_00119138;
+          lVar8 = plVar3[1];
         }
-        *(undefined1 *)(lVar10 + 0x18) = 1;
-        p_Var6 = *(__tree_node_base **)(p_Var4 + 8);
-        p_Var4[0x18] = (__tree_node_base)0x0;
-        lVar11 = *(long *)p_Var6;
-        *(long *)(p_Var4 + 8) = lVar11;
-        if (lVar11 != 0) {
-          *(__tree_node_base **)(lVar11 + 0x10) = p_Var4;
+        *(undefined1 *)(lVar8 + 0x18) = 1;
+        plVar7 = (long *)plVar3[1];
+        *(undefined1 *)(plVar3 + 3) = 0;
+        lVar5 = *plVar7;
+        plVar3[1] = lVar5;
+        if (lVar5 != 0) {
+          *(long **)(lVar5 + 0x10) = plVar3;
         }
-        *(undefined8 *)(p_Var6 + 0x10) = *(undefined8 *)(p_Var4 + 0x10);
-        (*(undefined8 **)(p_Var4 + 0x10))
-        [(__tree_node_base *)**(undefined8 **)(p_Var4 + 0x10) != p_Var4] = p_Var6;
-        *(__tree_node_base **)p_Var6 = p_Var4;
-        *(__tree_node_base **)(p_Var4 + 0x10) = p_Var6;
-        p_Var4 = p_Var6;
+        plVar7[2] = plVar3[2];
+        ((undefined8 *)plVar3[2])[*(long **)plVar3[2] != plVar3] = plVar7;
+        *plVar7 = (long)plVar3;
+        plVar3[2] = (long)plVar7;
+        plVar3 = plVar7;
       }
 LAB_00119138:
-      p_Var4[0x18] = *(__tree_node_base *)(*(long *)(p_Var4 + 0x10) + 0x18);
-      *(undefined1 *)(*(long *)(p_Var4 + 0x10) + 0x18) = 1;
-      *(undefined1 *)(*(long *)p_Var4 + 0x18) = 1;
-      plVar9 = *(long **)(p_Var4 + 0x10);
-      plVar7 = (long *)*plVar9;
-      lVar11 = plVar7[1];
-      *plVar9 = lVar11;
-      if (lVar11 != 0) {
-        *(long **)(lVar11 + 0x10) = plVar9;
+      *(undefined1 *)(plVar3 + 3) = *(undefined1 *)(plVar3[2] + 0x18);
+      *(undefined1 *)(plVar3[2] + 0x18) = 1;
+      *(undefined1 *)(*plVar3 + 0x18) = 1;
+      plVar7 = (long *)plVar3[2];
+      plVar4 = (long *)*plVar7;
+      lVar5 = plVar4[1];
+      *plVar7 = lVar5;
+      if (lVar5 != 0) {
+        *(long **)(lVar5 + 0x10) = plVar7;
       }
-      plVar7[2] = plVar9[2];
-      ((undefined8 *)plVar9[2])[*(long **)plVar9[2] != plVar9] = plVar7;
-      plVar7[1] = (long)plVar9;
+      plVar4[2] = plVar7[2];
+      ((undefined8 *)plVar7[2])[*(long **)plVar7[2] != plVar7] = plVar4;
+      plVar4[1] = (long)plVar7;
       goto LAB_001191e8;
     }
-    p_Var5[0x18] = (__tree_node_base)0x1;
+    *(undefined1 *)(plVar4 + 3) = 1;
   }
   return;
 }
 
 
-// ==== 001191f0  __split_buffer  size=116
+// ==== 001191f0  std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer  size=116
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::__split_buffer(unsigned long,
    unsigned long, std::allocator<std::string >&) */
 
 void __thiscall
 std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
-          (__split_buffer<std::string,std::allocator<std::string>&> *this,ulong param_1,
-          ulong param_2,allocator *param_3)
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,ulong param_1,long param_2
+          ,undefined8 param_3)
 
 {
   void *pvVar1;
   void *pvVar2;
   
   *(undefined8 *)(this + 0x18) = 0;
-  *(allocator **)(this + 0x20) = param_3;
+  *(undefined8 *)(this + 0x20) = param_3;
   if (param_1 == 0) {
     pvVar1 = (void *)0x0;
   }
@@ -10521,7 +10565,7 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
 }
 
 
-// ==== 00119264  ~__split_buffer  size=56
+// ==== 00119264  std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer  size=56
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::~__split_buffer() */
 
@@ -10530,7 +10574,7 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
           (__split_buffer<std::string,std::allocator<std::string>&> *this)
 
 {
-  __destruct_at_end(this,*(string **)(this + 8));
+  __destruct_at_end(this,*(long *)(this + 8));
   if (*(void **)this != (void *)0x0) {
     operator_delete(*(void **)this);
     return;
@@ -10539,46 +10583,46 @@ std::__split_buffer<std::string,std::allocator<std::string>&>::~__split_buffer
 }
 
 
-// ==== 0011929c  __destruct_at_end  size=84
+// ==== 0011929c  std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end  size=84
 
 /* std::__split_buffer<std::string, std::allocator<std::string >&>::__destruct_at_end(std::string*)
     */
 
 void __thiscall
 std::__split_buffer<std::string,std::allocator<std::string>&>::__destruct_at_end
-          (__split_buffer<std::string,std::allocator<std::string>&> *this,string *param_1)
+          (__split_buffer<std::string,std::allocator<std::string>&> *this,long param_1)
 
 {
-  string *psVar1;
-  string *psVar2;
+  long lVar1;
+  long lVar2;
   
-  psVar2 = *(string **)(this + 0x10);
-  while (psVar1 = psVar2, psVar1 != param_1) {
-    *(string **)(this + 0x10) = psVar1 + -0x18;
-    psVar2 = psVar1 + -0x18;
-    if (((byte)psVar1[-0x18] & 1) != 0) {
-      operator_delete(*(void **)(psVar1 + -8));
-      psVar2 = *(string **)(this + 0x10);
+  lVar2 = *(long *)(this + 0x10);
+  while (lVar1 = lVar2, lVar1 != param_1) {
+    *(long *)(this + 0x10) = lVar1 + -0x18;
+    lVar2 = lVar1 + -0x18;
+    if ((*(byte *)(lVar1 + -0x18) & 1) != 0) {
+      operator_delete(*(void **)(lVar1 + -8));
+      lVar2 = *(long *)(this + 0x10);
     }
   }
   return;
 }
 
 
-// ==== 001192f0  __push_back_slow_path<std::string>  size=352
+// ==== 001192f0  std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>  size=352
 
 /* void std::vector<std::string, std::allocator<std::string > >::__push_back_slow_path<std::string
    >(std::string&&) */
 
 void __thiscall
 std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string>
-          (vector<std::string,std::allocator<std::string>> *this,string *param_1)
+          (vector<std::string,std::allocator<std::string>> *this,undefined8 *param_1)
 
 {
   ulong uVar1;
   undefined8 *puVar2;
   long lVar3;
-  ulong uVar4;
+  long lVar4;
   ulong uVar5;
   ulong uVar6;
   long lVar7;
@@ -10592,8 +10636,8 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
   
   lVar3 = tpidr_el0;
   local_38 = *(long *)(lVar3 + 0x28);
-  uVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
-  uVar1 = uVar4 + 1;
+  lVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
+  uVar1 = lVar4 + 1;
   if (uVar1 < 0xaaaaaaaaaaaaaab) {
     lVar7 = *(long *)(this + 0x10) - *(long *)this >> 3;
     uVar6 = 0xaaaaaaaaaaaaaaa;
@@ -10602,16 +10646,16 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
       uVar6 = uVar5;
     }
     __split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
-              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,uVar4,
-               (allocator *)(this + 0x10));
-    uVar9 = *(undefined8 *)(param_1 + 8);
-    uVar8 = *(undefined8 *)param_1;
-    local_50[2] = *(undefined8 *)(param_1 + 0x10);
+              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,lVar4,
+               this + 0x10);
+    uVar9 = param_1[1];
+    uVar8 = *param_1;
+    local_50[2] = param_1[2];
     local_50[1] = uVar9;
     *local_50 = uVar8;
-    *(undefined8 *)param_1 = 0;
-    *(undefined8 *)(param_1 + 8) = 0;
-    *(undefined8 *)(param_1 + 0x10) = 0;
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     puVar2 = local_50 + 3;
     local_60 = *(undefined8 **)this;
     local_50 = *(undefined8 **)(this + 8);
@@ -10651,7 +10695,7 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
 }
 
 
-// ==== 00119450  __push_back_slow_path<Json::PathArgument_const*>  size=284
+// ==== 00119450  std::vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>>::__push_back_slow_path<Json::PathArgument_const*>  size=284
 
 /* void std::vector<Json::PathArgument const*, std::allocator<Json::PathArgument const*>
    >::__push_back_slow_path<Json::PathArgument const*>(Json::PathArgument const*&&) */
@@ -10660,7 +10704,7 @@ void __thiscall
 std::vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>>::
 __push_back_slow_path<Json::PathArgument_const*>
           (vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>> *this,
-          PathArgument **param_1)
+          undefined8 *param_1)
 
 {
   long lVar1;
@@ -10710,7 +10754,7 @@ LAB_001194d4:
   local_58 = (void *)((long)local_70 + uVar5 * 8);
   local_60 = local_68 + 1;
   *local_68 = *param_1;
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  __swap_out_circular_buffer(this,&local_70);
   if ((long)local_60 - (long)local_68 != 0) {
     local_60 = local_60 + (((long)local_60 - (long)local_68) - 8U >> 3 ^ 0xffffffffffffffff);
   }
@@ -10726,7 +10770,7 @@ LAB_00119568:
 }
 
 
-// ==== 0011956c  __swap_out_circular_buffer  size=120
+// ==== 0011956c  std::vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>>::__swap_out_circular_buffer  size=120
 
 /* std::vector<Json::PathArgument const*, std::allocator<Json::PathArgument const*>
    >::__swap_out_circular_buffer(std::__split_buffer<Json::PathArgument const*,
@@ -10736,7 +10780,7 @@ void __thiscall
 std::vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>>::
 __swap_out_circular_buffer
           (vector<Json::PathArgument_const*,std::allocator<Json::PathArgument_const*>> *this,
-          __split_buffer *param_1)
+          undefined8 *param_1)
 
 {
   void *__src;
@@ -10746,27 +10790,27 @@ __swap_out_circular_buffer
   
   __src = *(void **)this;
   __n = *(long *)(this + 8) - (long)__src;
-  __dest = (void *)(*(long *)(param_1 + 8) - __n);
-  *(void **)(param_1 + 8) = __dest;
+  __dest = (void *)(param_1[1] - __n);
+  param_1[1] = __dest;
   if (0 < (long)__n) {
     memcpy(__dest,__src,__n);
-    __dest = *(void **)(param_1 + 8);
+    __dest = (void *)param_1[1];
   }
   uVar1 = *(undefined8 *)this;
   *(void **)this = __dest;
-  *(undefined8 *)(param_1 + 8) = uVar1;
+  param_1[1] = uVar1;
   uVar1 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar1;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar1;
   uVar1 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar1;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar1;
+  *param_1 = param_1[1];
   return;
 }
 
 
-// ==== 001195e4  __push_back_slow_path<Json::PathArgument>  size=276
+// ==== 001195e4  std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__push_back_slow_path<Json::PathArgument>  size=276
 
 /* void std::vector<Json::PathArgument, std::allocator<Json::PathArgument>
    >::__push_back_slow_path<Json::PathArgument>(Json::PathArgument&&) */
@@ -10774,8 +10818,7 @@ __swap_out_circular_buffer
 void __thiscall
 std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::
 __push_back_slow_path<Json::PathArgument>
-          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,PathArgument *param_1
-          )
+          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,undefined8 *param_1)
 
 {
   long lVar1;
@@ -10825,17 +10868,17 @@ LAB_00119668:
   }
   puStack_68 = (undefined8 *)((long)local_70 + lVar4 * 0x20);
   local_58 = (void *)((long)local_70 + uVar5 * 0x20);
-  uVar7 = *(undefined8 *)(param_1 + 8);
-  uVar6 = *(undefined8 *)param_1;
+  uVar7 = param_1[1];
+  uVar6 = *param_1;
   local_60 = puStack_68 + 4;
-  puStack_68[2] = *(undefined8 *)(param_1 + 0x10);
+  puStack_68[2] = param_1[2];
   puStack_68[1] = uVar7;
   *puStack_68 = uVar6;
-  *(undefined8 *)(param_1 + 8) = 0;
-  *(undefined8 *)(param_1 + 0x10) = 0;
-  *(undefined8 *)param_1 = 0;
-  puStack_68[3] = *(undefined8 *)(param_1 + 0x18);
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  param_1[1] = 0;
+  param_1[2] = 0;
+  *param_1 = 0;
+  puStack_68[3] = param_1[3];
+  __swap_out_circular_buffer(this,&local_70);
   __split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::~__split_buffer
             ((__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&> *)&local_70);
   if (*(long *)(lVar1 + 0x28) == local_48) {
@@ -10847,7 +10890,7 @@ LAB_001196f4:
 }
 
 
-// ==== 001196f8  __swap_out_circular_buffer  size=136
+// ==== 001196f8  std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__swap_out_circular_buffer  size=136
 
 /* std::vector<Json::PathArgument, std::allocator<Json::PathArgument>
    >::__swap_out_circular_buffer(std::__split_buffer<Json::PathArgument,
@@ -10855,8 +10898,7 @@ LAB_001196f4:
 
 void __thiscall
 std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__swap_out_circular_buffer
-          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,
-          __split_buffer *param_1)
+          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -10869,10 +10911,10 @@ std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__swap_out_c
   lVar2 = *(long *)this;
   lVar5 = *(long *)(this + 8);
   if (lVar5 == lVar2) {
-    lVar4 = *(long *)(param_1 + 8);
+    lVar4 = param_1[1];
   }
   else {
-    lVar4 = *(long *)(param_1 + 8);
+    lVar4 = param_1[1];
     do {
       uVar6 = *(undefined8 *)(lVar5 + -0x18);
       uVar3 = *(undefined8 *)(lVar5 + -0x20);
@@ -10885,25 +10927,25 @@ std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__swap_out_c
       *(undefined8 *)(lVar5 + -0x20) = 0;
       lVar5 = lVar5 + -0x20;
       *(undefined8 *)(lVar4 + -8) = *puVar1;
-      lVar4 = *(long *)(param_1 + 8) + -0x20;
-      *(long *)(param_1 + 8) = lVar4;
+      lVar4 = param_1[1] + -0x20;
+      param_1[1] = lVar4;
     } while (lVar2 != lVar5);
     lVar2 = *(long *)this;
   }
   *(long *)this = lVar4;
-  *(long *)(param_1 + 8) = lVar2;
+  param_1[1] = lVar2;
   uVar3 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar3;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar3;
   uVar3 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar3;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar3;
+  *param_1 = param_1[1];
   return;
 }
 
 
-// ==== 00119780  ~__split_buffer  size=56
+// ==== 00119780  std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::~__split_buffer  size=56
 
 /* std::__split_buffer<Json::PathArgument, std::allocator<Json::PathArgument>&>::~__split_buffer()
     */
@@ -10913,7 +10955,7 @@ std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::~__
           (__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&> *this)
 
 {
-  __destruct_at_end(this,*(PathArgument **)(this + 8));
+  __destruct_at_end(this,*(long *)(this + 8));
   if (*(void **)this != (void *)0x0) {
     operator_delete(*(void **)this);
     return;
@@ -10922,34 +10964,34 @@ std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::~__
 }
 
 
-// ==== 001197b8  __destruct_at_end  size=84
+// ==== 001197b8  std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::__destruct_at_end  size=84
 
 /* std::__split_buffer<Json::PathArgument,
    std::allocator<Json::PathArgument>&>::__destruct_at_end(Json::PathArgument*) */
 
 void __thiscall
 std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::__destruct_at_end
-          (__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&> *this,
-          PathArgument *param_1)
+          (__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&> *this,long param_1
+          )
 
 {
-  PathArgument *pPVar1;
-  PathArgument *pPVar2;
+  long lVar1;
+  long lVar2;
   
-  pPVar2 = *(PathArgument **)(this + 0x10);
-  while (pPVar1 = pPVar2, pPVar1 != param_1) {
-    *(PathArgument **)(this + 0x10) = pPVar1 + -0x20;
-    pPVar2 = pPVar1 + -0x20;
-    if (((byte)pPVar1[-0x20] & 1) != 0) {
-      operator_delete(*(void **)(pPVar1 + -0x10));
-      pPVar2 = *(PathArgument **)(this + 0x10);
+  lVar2 = *(long *)(this + 0x10);
+  while (lVar1 = lVar2, lVar1 != param_1) {
+    *(long *)(this + 0x10) = lVar1 + -0x20;
+    lVar2 = lVar1 + -0x20;
+    if ((*(byte *)(lVar1 + -0x20) & 1) != 0) {
+      operator_delete(*(void **)(lVar1 + -0x10));
+      lVar2 = *(long *)(this + 0x10);
     }
   }
   return;
 }
 
 
-// ==== 0011980c  __push_back_slow_path<Json::PathArgument_const&>  size=264
+// ==== 0011980c  std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::__push_back_slow_path<Json::PathArgument_const&>  size=264
 
 /* void std::vector<Json::PathArgument, std::allocator<Json::PathArgument>
    >::__push_back_slow_path<Json::PathArgument const&>(Json::PathArgument const&) */
@@ -10957,8 +10999,7 @@ std::__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::__d
 void __thiscall
 std::vector<Json::PathArgument,std::allocator<Json::PathArgument>>::
 __push_back_slow_path<Json::PathArgument_const&>
-          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,PathArgument *param_1
-          )
+          (vector<Json::PathArgument,std::allocator<Json::PathArgument>> *this,string *param_1)
 
 {
   string *this_00;
@@ -11008,10 +11049,10 @@ LAB_00119890:
   this_00 = (string *)((long)local_70 + lVar4 * 0x20);
   local_58 = (void *)((long)local_70 + uVar5 * 0x20);
   psStack_68 = this_00;
-  std::string::string(this_00,(string *)param_1);
+  std::string::string(this_00,param_1);
   local_60 = this_00 + 0x20;
   *(undefined8 *)(this_00 + 0x18) = *(undefined8 *)(param_1 + 0x18);
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  __swap_out_circular_buffer(this,&local_70);
   __split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&>::~__split_buffer
             ((__split_buffer<Json::PathArgument,std::allocator<Json::PathArgument>&> *)&local_70);
   if (*(long *)(lVar1 + 0x28) == local_48) {
@@ -11023,18 +11064,17 @@ LAB_00119910:
 }
 
 
-// ==== 00119914  valueToString  size=160
+// ==== 00119914  Json::valueToString  size=160
 
 /* Json::valueToString(long long) */
 
-void __thiscall Json::valueToString(Json *this,longlong param_1)
+void __thiscall Json::valueToString(string *param_1,Json *this)
 
 {
   bool bVar1;
   long lVar2;
   byte *pbVar3;
   byte *pbVar4;
-  string *in_x8;
   Json *pJVar5;
   byte local_2e [6];
   long local_28;
@@ -11058,7 +11098,7 @@ void __thiscall Json::valueToString(Json *this,longlong param_1)
     *pbVar3 = 0x2d;
     pbVar4 = pbVar3;
   }
-  std::string::string<decltype(nullptr)>(in_x8,(char *)pbVar4);
+  std::string::string<decltype(nullptr)>(param_1,(char *)pbVar4);
   if (*(long *)(lVar2 + 0x28) != local_28) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
@@ -11067,17 +11107,16 @@ void __thiscall Json::valueToString(Json *this,longlong param_1)
 }
 
 
-// ==== 001199b4  valueToString  size=132
+// ==== 001199b4  Json::valueToString  size=132
 
 /* Json::valueToString(unsigned long long) */
 
-void __thiscall Json::valueToString(Json *this,ulonglong param_1)
+void __thiscall Json::valueToString(string *param_1,Json *this)
 
 {
   bool bVar1;
   long lVar2;
   byte *pbVar3;
-  string *in_x8;
   byte local_2d [5];
   long local_28;
   
@@ -11091,7 +11130,7 @@ void __thiscall Json::valueToString(Json *this,ulonglong param_1)
     bVar1 = (Json *)0x9 < this;
     this = (Json *)((ulong)this / 10);
   } while (bVar1);
-  std::string::string<decltype(nullptr)>(in_x8,(char *)pbVar3);
+  std::string::string<decltype(nullptr)>(param_1,(char *)pbVar3);
   if (*(long *)(lVar2 + 0x28) == local_28) {
     return;
   }
@@ -11100,29 +11139,28 @@ void __thiscall Json::valueToString(Json *this,ulonglong param_1)
 }
 
 
-// ==== 00119a38  valueToString  size=8
+// ==== 00119a38  Json::valueToString  size=8
 
 /* Json::valueToString(int) */
 
-void __thiscall Json::valueToString(Json *this,int param_1)
+void __thiscall Json::valueToString(string *param_1,int param_2)
 
 {
-  valueToString((Json *)(long)(int)this,(ulong)(uint)param_1);
+  valueToString(param_1,(Json *)(long)param_2);
   return;
 }
 
 
-// ==== 00119a40  valueToString  size=136
+// ==== 00119a40  Json::valueToString  size=136
 
 /* Json::valueToString(unsigned int) */
 
-void __thiscall Json::valueToString(Json *this,uint param_1)
+void __thiscall Json::valueToString(string *param_1,uint param_2)
 
 {
   bool bVar1;
   long lVar2;
   byte *pbVar3;
-  string *in_x8;
   ulong uVar4;
   byte local_2d [5];
   long local_28;
@@ -11131,14 +11169,14 @@ void __thiscall Json::valueToString(Json *this,uint param_1)
   local_28 = *(long *)(lVar2 + 0x28);
   pbVar3 = local_2d + 1;
   local_2d[1] = 0;
-  uVar4 = (ulong)this & 0xffffffff;
+  uVar4 = (ulong)param_2;
   do {
     pbVar3 = pbVar3 + -1;
     *pbVar3 = (char)uVar4 + (char)(uVar4 / 10) * -10 | 0x30;
     bVar1 = 9 < uVar4;
     uVar4 = uVar4 / 10;
   } while (bVar1);
-  std::string::string<decltype(nullptr)>(in_x8,(char *)pbVar3);
+  std::string::string<decltype(nullptr)>(param_1,(char *)pbVar3);
   if (*(long *)(lVar2 + 0x28) == local_28) {
     return;
   }
@@ -11147,39 +11185,38 @@ void __thiscall Json::valueToString(Json *this,uint param_1)
 }
 
 
-// ==== 00119ac8  valueToString  size=232
+// ==== 00119ac8  Json::valueToString  size=232
 
 /* Json::valueToString(double) */
 
-void Json::valueToString(double param_1)
+void Json::valueToString(string *param_1_00,double param_2,undefined8 param_3,undefined8 param_4,
+                        undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                        undefined8 param_9,undefined8 param_10)
 
 {
   long lVar1;
   int iVar2;
-  ulong in_x1;
-  char *in_x2;
   char *pcVar3;
-  string *in_x8;
   long lVar4;
   char local_48 [32];
   long local_28;
   
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
-  if ((ABS(param_1) == INFINITY) || (NAN(ABS(param_1)))) {
-    if (NAN(param_1)) {
+  if ((ABS(param_2) == INFINITY) || (NAN(ABS(param_2)))) {
+    if (NAN(param_2)) {
       pcVar3 = "null";
     }
-    else if (0.0 <= param_1) {
+    else if (0.0 <= param_2) {
       pcVar3 = "1e+9999";
     }
     else {
       pcVar3 = "-1e+9999";
     }
-    iVar2 = snprintf(local_48,in_x1,in_x2,pcVar3);
+    iVar2 = snprintf(local_48,param_4,param_5,pcVar3,param_7,param_8,param_9,param_10);
   }
   else {
-    iVar2 = snprintf(local_48,in_x1,in_x2,"%.16g");
+    iVar2 = snprintf(local_48,param_4,param_5,"%.16g",param_7,param_8,param_9,param_10);
   }
   if (0 < iVar2) {
     lVar4 = (long)iVar2;
@@ -11192,7 +11229,7 @@ void Json::valueToString(double param_1)
       pcVar3 = pcVar3 + 1;
     } while (lVar4 != 0);
   }
-  std::string::string<decltype(nullptr)>(in_x8,local_48);
+  std::string::string<decltype(nullptr)>(param_1_00,local_48);
   if (*(long *)(lVar1 + 0x28) != local_28) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
@@ -11205,16 +11242,12 @@ void Json::valueToString(double param_1)
 
 /* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
 
-void snprintf(char *param_1,ulong param_2,char *param_3,...)
+void snprintf(char *param_1,undefined8 param_2,undefined8 param_3,char *param_4,undefined8 param_5,
+             undefined8 param_6,undefined8 param_7,undefined8 param_8,...)
 
 {
   long lVar1;
   int iVar2;
-  char *in_x3;
-  undefined8 in_x4;
-  undefined8 in_x5;
-  undefined8 in_x6;
-  undefined8 in_x7;
   long lVar3;
   undefined8 local_90;
   undefined8 uStack_88;
@@ -11230,12 +11263,12 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
   ppuStack_68 = &local_70;
   puStack_60 = &local_90;
   uStack_58 = 0xffffff80ffffffe0;
-  local_90 = in_x4;
-  uStack_88 = in_x5;
-  local_80 = in_x6;
-  uStack_78 = in_x7;
+  local_90 = param_5;
+  uStack_88 = param_6;
+  local_80 = param_7;
+  uStack_78 = param_8;
   local_70 = (undefined1 *)register0x00000008;
-  iVar2 = vsnprintf(param_1,0x20,in_x3,&local_70);
+  iVar2 = vsnprintf(param_1,0x20,param_4,&local_70);
   if (*(long *)(lVar1 + 0x28) == lVar3) {
     return;
   }
@@ -11244,30 +11277,29 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
 }
 
 
-// ==== 00119c48  valueToString  size=32
+// ==== 00119c48  Json::valueToString  size=32
 
 /* Json::valueToString(bool) */
 
-void __thiscall Json::valueToString(Json *this,bool param_1)
+void __thiscall Json::valueToString(string *param_1,Json *this)
 
 {
   char *pcVar1;
-  string *in_x8;
   
   pcVar1 = "true";
   if (((ulong)this & 1) == 0) {
     pcVar1 = "false";
   }
-  std::string::string<decltype(nullptr)>(in_x8,pcVar1);
+  std::string::string<decltype(nullptr)>(param_1,pcVar1);
   return;
 }
 
 
-// ==== 00119c68  valueToQuotedString  size=1060
+// ==== 00119c68  Json::valueToQuotedString  size=1060
 
 /* Json::valueToQuotedString(char const*) */
 
-void __thiscall Json::valueToQuotedString(Json *this,char *param_1)
+void __thiscall Json::valueToQuotedString(string *param_1,Json *this)
 
 {
   undefined *puVar1;
@@ -11280,11 +11312,10 @@ void __thiscall Json::valueToQuotedString(Json *this,char *param_1)
   ostream *this_00;
   undefined8 *puVar8;
   uint uVar9;
-  string *in_x8;
   Json *pJVar10;
   undefined8 uVar11;
   undefined8 uVar12;
-  byte local_1b0 [16];
+  ulong local_1b0 [2];
   void *local_1a0;
   ulong local_198;
   undefined8 uStack_190;
@@ -11322,9 +11353,9 @@ void __thiscall Json::valueToQuotedString(Json *this,char *param_1)
           puVar8 = (undefined8 *)std::string::append((char *)&local_180);
           uVar12 = puVar8[1];
           uVar11 = *puVar8;
-          *(undefined8 *)(in_x8 + 0x10) = puVar8[2];
-          *(undefined8 *)(in_x8 + 8) = uVar12;
-          *(undefined8 *)in_x8 = uVar11;
+          *(undefined8 *)(param_1 + 0x10) = puVar8[2];
+          *(undefined8 *)(param_1 + 8) = uVar12;
+          *(undefined8 *)param_1 = uVar11;
           puVar8[1] = 0;
           puVar8[2] = 0;
           *puVar8 = 0;
@@ -11379,7 +11410,7 @@ LAB_00119f8c:
       this = this + 1;
     } while( true );
   }
-  std::string::string<decltype(nullptr)>(in_x8,"");
+  std::string::string<decltype(nullptr)>(param_1,"");
 LAB_00119fd8:
   if (*(long *)(lVar6 + 0x28) == local_70) {
     return;
@@ -11405,7 +11436,7 @@ switchD_00119d88_caseD_1:
     local_118 = 0x10;
     puStack_178 = puVar1;
     this_00 = std::__put_character_sequence<char,std::char_traits<char>>
-                        ((ostream *)&local_180,"\\u",2);
+                        ((ostream *)&local_180,0x10ad65,2);
     *(uint *)(this_00 + *(long *)(*(long *)this_00 + -0x18) + 8) =
          *(uint *)(this_00 + *(long *)(*(long *)this_00 + -0x18) + 8) & 0xffffffb5 | 8;
     *(uint *)(this_00 + *(long *)(*(long *)this_00 + -0x18) + 8) =
@@ -11413,13 +11444,13 @@ switchD_00119d88_caseD_1:
     *(undefined4 *)(this_00 + *(long *)(*(long *)this_00 + -0x18) + 0x90) = 0x30;
     *(undefined8 *)(this_00 + *(long *)(*(long *)this_00 + -0x18) + 0x18) = 4;
     std::ostream::operator<<(this_00,(uint)(byte)*this);
-    std::stringbuf::str();
+    std::stringbuf::str(local_1b0,(long)&puStack_178);
     pvVar4 = (void *)((ulong)local_1b0 | 1);
-    if ((local_1b0[0] & 1) != 0) {
+    if (((byte)local_1b0[0] & 1) != 0) {
       pvVar4 = local_1a0;
     }
     std::string::append((char *)&local_198,(ulong)pvVar4);
-    if ((local_1b0[0] & 1) != 0) {
+    if (((byte)local_1b0[0] & 1) != 0) {
       operator_delete(local_1a0);
     }
     puStack_178 = PTR_vtable_0011eec8 + 0x10;
@@ -11438,14 +11469,14 @@ switchD_00119d88_caseD_1:
   goto LAB_00119f8c;
 switchD_00119d88_caseD_0:
   std::string::append((char *)&local_198);
-  *(undefined8 *)(in_x8 + 8) = uStack_190;
-  *(ulong *)in_x8 = local_198;
-  *(void **)(in_x8 + 0x10) = local_188;
+  *(undefined8 *)(param_1 + 8) = uStack_190;
+  *(ulong *)param_1 = local_198;
+  *(void **)(param_1 + 0x10) = local_188;
   goto LAB_00119fd8;
 }
 
 
-// ==== 0011a08c  ~ostringstream  size=132
+// ==== 0011a08c  std::ostringstream::~ostringstream  size=132
 
 /* std::ostringstream::~ostringstream() */
 
@@ -11470,22 +11501,22 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0011a110  ~Writer  size=4
+// ==== 0011a110  Json::Writer::~Writer  size=4
 
 /* Json::Writer::~Writer() */
 
-void __thiscall Json::Writer::~Writer(Writer *this)
+void __thiscall Json::Writer::~Writer(void)
 
 {
   return;
 }
 
 
-// ==== 0011a114  ~Writer  size=4
+// ==== 0011a114  Json::Writer::~Writer  size=4
 
 /* Json::Writer::~Writer() */
 
-void __thiscall Json::Writer::~Writer(Writer *this)
+void __thiscall Json::Writer::~Writer(void)
 
 {
   code *pcVar1;
@@ -11496,7 +11527,7 @@ void __thiscall Json::Writer::~Writer(Writer *this)
 }
 
 
-// ==== 0011a118  FastWriter  size=28
+// ==== 0011a118  Json::FastWriter::FastWriter  size=28
 
 /* Json::FastWriter::FastWriter() */
 
@@ -11515,7 +11546,7 @@ void __thiscall Json::FastWriter::FastWriter(FastWriter *this)
 }
 
 
-// ==== 0011a134  enableYAMLCompatibility  size=12
+// ==== 0011a134  Json::FastWriter::enableYAMLCompatibility  size=12
 
 /* Json::FastWriter::enableYAMLCompatibility() */
 
@@ -11527,7 +11558,7 @@ void __thiscall Json::FastWriter::enableYAMLCompatibility(FastWriter *this)
 }
 
 
-// ==== 0011a140  dropNullPlaceholders  size=12
+// ==== 0011a140  Json::FastWriter::dropNullPlaceholders  size=12
 
 /* Json::FastWriter::dropNullPlaceholders() */
 
@@ -11539,7 +11570,7 @@ void __thiscall Json::FastWriter::dropNullPlaceholders(FastWriter *this)
 }
 
 
-// ==== 0011a14c  omitEndingLineFeed  size=12
+// ==== 0011a14c  Json::FastWriter::omitEndingLineFeed  size=12
 
 /* Json::FastWriter::omitEndingLineFeed() */
 
@@ -11551,88 +11582,90 @@ void __thiscall Json::FastWriter::omitEndingLineFeed(FastWriter *this)
 }
 
 
-// ==== 0011a158  write  size=108
+// ==== 0011a158  Json::FastWriter::write  size=108
 
 /* Json::FastWriter::write(Json::Value const&) */
 
-void Json::FastWriter::write(Value *param_1)
+void Json::FastWriter::write
+               (string *param_1_00,FastWriter *param_2,Value *param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
   string *psVar1;
-  Value *in_x1;
-  string *in_x8;
   
-  psVar1 = (string *)(param_1 + 8);
+  psVar1 = (string *)(param_2 + 8);
   std::string::assign((char *)psVar1);
-  writeValue((FastWriter *)param_1,in_x1);
-  if (param_1[0x22] == (Value)0x0) {
+  writeValue(param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
+  if (param_2[0x22] == (FastWriter)0x0) {
     std::string::append((char *)psVar1);
   }
-  std::string::string(in_x8,psVar1);
+  std::string::string(param_1_00,psVar1);
   return;
 }
 
 
-// ==== 0011a1c4  writeValue  size=828
+// ==== 0011a1c4  Json::FastWriter::writeValue  size=828
 
 /* Json::FastWriter::writeValue(Json::Value const&) */
 
-void __thiscall Json::FastWriter::writeValue(FastWriter *this,Value *param_1)
+void __thiscall
+Json::FastWriter::writeValue
+          (FastWriter *this,Value *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  bool bVar1;
-  FastWriter *pFVar2;
+  FastWriter *pFVar1;
+  char *pcVar2;
   long lVar3;
   void *pvVar4;
-  char cVar5;
-  undefined4 uVar6;
-  int iVar7;
-  Json *this_00;
-  Value *pVVar8;
+  Value VVar5;
+  bool bVar6;
+  char cVar7;
+  int iVar8;
   ulong uVar9;
-  byte *pbVar10;
-  char *extraout_x1;
-  char *pcVar11;
-  char *extraout_x1_00;
-  char *extraout_x1_01;
-  string *psVar12;
-  string *psVar13;
+  undefined8 extraout_x0;
+  Json *pJVar10;
+  Value *pVVar11;
+  byte *pbVar12;
+  undefined8 extraout_x1;
+  byte *pbVar13;
   int iVar14;
-  double dVar15;
-  undefined1 auVar16 [16];
-  string local_90 [16];
+  undefined1 auVar15 [16];
+  string local_90 [8];
+  ulong local_88;
   void *local_80;
-  __vector_base<std::string,std::allocator<std::string>> local_78;
+  string local_78;
   undefined7 uStack_77;
-  string *local_70;
+  byte *local_70;
   undefined8 local_68;
   byte local_60 [8];
   long local_58;
   
   lVar3 = tpidr_el0;
   local_58 = *(long *)(lVar3 + 0x28);
-  uVar6 = Value::type(param_1);
-  switch(uVar6) {
-  case 0:
+  VVar5 = Value::type(param_1);
+  switch(VVar5) {
+  case (Value)0x0:
     if (this[0x21] == (FastWriter)0x0) {
       std::string::append((char *)(this + 8));
     }
     goto switchD_0011a21c_default;
-  case 1:
-    auVar16 = Value::asLargestInt();
-    valueToString(auVar16._0_8_,auVar16._8_8_);
+  case (Value)0x1:
+    pJVar10 = (Json *)Value::asLargestInt();
+    valueToString(&local_78,pJVar10);
     break;
-  case 2:
+  case (Value)0x2:
     uVar9 = Value::asLargestUInt();
-    pbVar10 = local_60;
+    pbVar12 = local_60;
     local_60[0] = 0;
     do {
-      pbVar10 = pbVar10 + -1;
-      *pbVar10 = (char)uVar9 + (char)(uVar9 / 10) * -10 | 0x30;
-      bVar1 = 9 < uVar9;
+      pbVar12 = pbVar12 + -1;
+      *pbVar12 = (char)uVar9 + (char)(uVar9 / 10) * -10 | 0x30;
+      bVar6 = 9 < uVar9;
       uVar9 = uVar9 / 10;
-    } while (bVar1);
-    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar10);
+    } while (bVar6);
+    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar12);
     pvVar4 = (void *)((ulong)local_90 | 1);
     if (((byte)local_90[0] & 1) != 0) {
       pvVar4 = local_80;
@@ -11640,79 +11673,80 @@ void __thiscall Json::FastWriter::writeValue(FastWriter *this,Value *param_1)
     std::string::append((char *)(this + 8),(ulong)pvVar4);
     if (((byte)local_90[0] & 1) == 0) goto switchD_0011a21c_default;
     goto LAB_0011a460;
-  case 3:
-    dVar15 = (double)Value::asDouble(param_1);
-    valueToString(dVar15);
+  case (Value)0x3:
+    auVar15 = Value::asDouble(param_1);
+    valueToString(&local_78,auVar15._0_8_,extraout_x0,extraout_x1,param_2,param_3,param_4,param_5,
+                  param_6,param_7);
     break;
-  case 4:
-    auVar16 = Value::asCString(param_1);
-    valueToQuotedString(auVar16._0_8_,auVar16._8_8_);
+  case (Value)0x4:
+    pJVar10 = (Json *)Value::asCString(param_1);
+    valueToQuotedString(&local_78,pJVar10);
     break;
-  case 5:
-    uVar9 = Value::asBool(param_1);
-    pcVar11 = "true";
-    if ((uVar9 & 1) == 0) {
-      pcVar11 = "false";
+  case (Value)0x5:
+    bVar6 = Value::asBool(param_1);
+    pcVar2 = "true";
+    if (!bVar6) {
+      pcVar2 = "false";
     }
-    std::string::string<decltype(nullptr)>((string *)&local_78,pcVar11);
+    std::string::string<decltype(nullptr)>(&local_78,pcVar2);
     break;
-  case 6:
-    cVar5 = (char)this + '\b';
-    std::string::push_back(cVar5);
-    iVar7 = Value::size(param_1);
-    if (0 < iVar7) {
+  case (Value)0x6:
+    cVar7 = (char)this + '\b';
+    std::string::push_back(cVar7);
+    iVar8 = Value::size(param_1);
+    if (0 < iVar8) {
       iVar14 = 0;
       do {
         if (iVar14 != 0) {
-          std::string::push_back(cVar5);
+          std::string::push_back(cVar7);
         }
-        pVVar8 = (Value *)Value::operator[](param_1,iVar14);
-        writeValue(this,pVVar8);
+        pVVar11 = (Value *)Value::operator[](param_1,iVar14);
+        writeValue(this,pVVar11,param_2,param_3,param_4,param_5,param_6,param_7);
         iVar14 = iVar14 + 1;
-      } while (iVar7 != iVar14);
+      } while (iVar8 != iVar14);
     }
-    std::string::push_back(cVar5);
+    std::string::push_back(cVar7);
     goto switchD_0011a21c_default;
-  case 7:
-    Value::getMemberNames();
-    pFVar2 = this + 8;
-    cVar5 = (char)pFVar2;
-    std::string::push_back(cVar5);
-    psVar12 = (string *)CONCAT71(uStack_77,local_78);
-    if (psVar12 != local_70) {
-      pcVar11 = extraout_x1;
-      psVar13 = psVar12;
+  case (Value)0x7:
+    Value::getMemberNames((undefined8 *)&local_78,(long *)param_1);
+    pFVar1 = this + 8;
+    cVar7 = (char)pFVar1;
+    std::string::push_back(cVar7);
+    pbVar12 = (byte *)CONCAT71(uStack_77,local_78);
+    if (pbVar12 != local_70) {
+      pbVar13 = pbVar12;
       while( true ) {
-        if (psVar13 != psVar12) {
-          std::string::push_back(cVar5);
-          pcVar11 = extraout_x1_00;
+        if (pbVar13 != pbVar12) {
+          std::string::push_back(cVar7);
         }
-        if (((byte)*psVar13 & 1) == 0) {
-          this_00 = (Json *)(psVar13 + 1);
+        if ((*pbVar13 & 1) == 0) {
+          pJVar10 = (Json *)(pbVar13 + 1);
         }
         else {
-          this_00 = *(Json **)(psVar13 + 0x10);
+          pJVar10 = *(Json **)(pbVar13 + 0x10);
         }
-        valueToQuotedString(this_00,pcVar11);
+        valueToQuotedString(local_90,pJVar10);
+        uVar9 = (ulong)((byte)local_90[0] >> 1);
         pvVar4 = (void *)((ulong)local_90 | 1);
         if (((byte)local_90[0] & 1) != 0) {
+          uVar9 = local_88;
           pvVar4 = local_80;
         }
-        std::string::append((char *)pFVar2,(ulong)pvVar4);
+        std::string::append((char *)pFVar1,(ulong)pvVar4);
         if (((byte)local_90[0] & 1) != 0) {
           operator_delete(local_80);
         }
-        std::string::append((char *)pFVar2);
-        pVVar8 = (Value *)Value::operator[](param_1,psVar13);
-        writeValue(this,pVVar8);
-        psVar13 = psVar13 + 0x18;
-        if (psVar13 == local_70) break;
-        psVar12 = (string *)CONCAT71(uStack_77,local_78);
-        pcVar11 = extraout_x1_01;
+        std::string::append((char *)pFVar1);
+        pVVar11 = (Value *)Value::operator[](param_1,pbVar13);
+        writeValue(this,pVVar11,uVar9,param_3,param_4,param_5,param_6,param_7);
+        pbVar13 = pbVar13 + 0x18;
+        if (pbVar13 == local_70) break;
+        pbVar12 = (byte *)CONCAT71(uStack_77,local_78);
       }
     }
-    std::string::push_back(cVar5);
-    std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base(&local_78);
+    std::string::push_back(cVar7);
+    std::__vector_base<std::string,std::allocator<std::string>>::~__vector_base
+              ((__vector_base<std::string,std::allocator<std::string>> *)&local_78);
   default:
     goto switchD_0011a21c_default;
   }
@@ -11735,7 +11769,7 @@ switchD_0011a21c_default:
 }
 
 
-// ==== 0011a500  StyledWriter  size=60
+// ==== 0011a500  Json::StyledWriter::StyledWriter  size=60
 
 /* Json::StyledWriter::StyledWriter() */
 
@@ -11763,31 +11797,32 @@ void __thiscall Json::StyledWriter::StyledWriter(StyledWriter *this)
 }
 
 
-// ==== 0011a53c  write  size=152
+// ==== 0011a53c  Json::StyledWriter::write  size=152
 
 /* Json::StyledWriter::write(Json::Value const&) */
 
-void Json::StyledWriter::write(Value *param_1)
+void Json::StyledWriter::write
+               (string *param_1_00,StyledWriter *param_2,Value *param_3,undefined8 param_4,
+               undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+               undefined8 param_9)
 
 {
   string *psVar1;
-  Value *in_x1;
-  string *in_x8;
   
-  psVar1 = (string *)(param_1 + 0x20);
+  psVar1 = (string *)(param_2 + 0x20);
   std::string::assign((char *)psVar1);
-  param_1[0x58] = (Value)0x0;
-  std::string::assign((char *)(param_1 + 0x38));
-  writeCommentBeforeValue((StyledWriter *)param_1,in_x1);
-  writeValue((StyledWriter *)param_1,in_x1);
-  writeCommentAfterValueOnSameLine((StyledWriter *)param_1,in_x1);
+  param_2[0x58] = (StyledWriter)0x0;
+  std::string::assign((char *)(param_2 + 0x38));
+  writeCommentBeforeValue(param_2,param_3);
+  writeValue(param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9);
+  writeCommentAfterValueOnSameLine(param_2,param_3);
   std::string::append((char *)psVar1);
-  std::string::string(in_x8,psVar1);
+  std::string::string(param_1_00,psVar1);
   return;
 }
 
 
-// ==== 0011a5d4  writeCommentBeforeValue  size=332
+// ==== 0011a5d4  Json::StyledWriter::writeCommentBeforeValue  size=332
 
 /* Json::StyledWriter::writeCommentBeforeValue(Json::Value const&) */
 
@@ -11795,39 +11830,38 @@ void __thiscall Json::StyledWriter::writeCommentBeforeValue(StyledWriter *this,V
 
 {
   StyledWriter *pSVar1;
-  long lVar2;
-  char *pcVar3;
-  bool bVar4;
-  ulong uVar5;
-  string *extraout_x1;
+  ulong uVar2;
+  long lVar3;
+  char *pcVar4;
+  bool bVar5;
   char *pcVar6;
-  StyledWriter local_78 [16];
+  string local_78 [16];
   void *local_68;
   byte local_60 [8];
   ulong local_58;
   char *local_50;
   long local_48;
   
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-  uVar5 = Value::hasComment(param_1,0);
-  if ((uVar5 & 1) != 0) {
+  lVar3 = tpidr_el0;
+  local_48 = *(long *)(lVar3 + 0x28);
+  bVar5 = Value::hasComment(param_1,0);
+  if (bVar5) {
     pSVar1 = this + 0x20;
     std::string::append((char *)pSVar1);
     writeIndent(this);
-    Value::getComment(local_78,param_1,0);
-    normalizeEOL(local_78,extraout_x1);
+    Value::getComment(local_78,(long)param_1,0);
+    normalizeEOL((undefined8 *)local_60,(StyledWriter *)local_78);
     if (((byte)local_78[0] & 1) != 0) {
       operator_delete(local_68);
     }
-    bVar4 = (local_60[0] & 1) != 0;
-    uVar5 = (ulong)(local_60[0] >> 1);
-    if (bVar4) {
-      uVar5 = local_58;
+    bVar5 = (local_60[0] & 1) != 0;
+    uVar2 = (ulong)(local_60[0] >> 1);
+    if (bVar5) {
+      uVar2 = local_58;
     }
-    if (uVar5 != 0) {
+    if (uVar2 != 0) {
       pcVar6 = (char *)((ulong)local_60 | 1);
-      if (bVar4) {
+      if (bVar5) {
         pcVar6 = local_50;
       }
       do {
@@ -11836,20 +11870,20 @@ void __thiscall Json::StyledWriter::writeCommentBeforeValue(StyledWriter *this,V
           writeIndent(this);
         }
         pcVar6 = pcVar6 + 1;
-        uVar5 = (ulong)(local_60[0] >> 1);
-        pcVar3 = (char *)((ulong)local_60 | 1);
+        uVar2 = (ulong)(local_60[0] >> 1);
+        pcVar4 = (char *)((ulong)local_60 | 1);
         if ((local_60[0] & 1) != 0) {
-          uVar5 = local_58;
-          pcVar3 = local_50;
+          uVar2 = local_58;
+          pcVar4 = local_50;
         }
-      } while (pcVar6 != pcVar3 + uVar5);
+      } while (pcVar6 != pcVar4 + uVar2);
     }
     std::string::append((char *)pSVar1);
     if ((local_60[0] & 1) != 0) {
       operator_delete(local_50);
     }
   }
-  if (*(long *)(lVar2 + 0x28) == local_48) {
+  if (*(long *)(lVar3 + 0x28) == local_48) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -11857,118 +11891,121 @@ void __thiscall Json::StyledWriter::writeCommentBeforeValue(StyledWriter *this,V
 }
 
 
-// ==== 0011a720  writeValue  size=748
+// ==== 0011a720  Json::StyledWriter::writeValue  size=748
 
 /* Json::StyledWriter::writeValue(Json::Value const&) */
 
-void __thiscall Json::StyledWriter::writeValue(StyledWriter *this,Value *param_1)
+void __thiscall
+Json::StyledWriter::writeValue
+          (StyledWriter *this,Value *param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  bool bVar1;
-  long lVar2;
-  undefined4 uVar3;
-  Value *pVVar4;
-  Json *this_00;
-  ulong uVar5;
-  byte *pbVar6;
-  char *extraout_x1;
-  char *pcVar7;
-  string *psVar8;
-  double dVar9;
-  undefined1 auVar10 [16];
+  long lVar1;
+  Value VVar2;
+  bool bVar3;
+  ulong uVar4;
+  undefined8 extraout_x0;
+  Value *pVVar5;
+  Json *pJVar6;
+  byte *pbVar7;
+  undefined8 extraout_x1;
+  char *pcVar8;
+  undefined1 auVar9 [16];
   string local_90 [16];
   void *local_80;
   string local_78;
   undefined7 uStack_77;
-  string *local_70;
+  byte *local_70;
   undefined8 local_68;
   byte local_60 [8];
   long local_58;
   
-  lVar2 = tpidr_el0;
-  local_58 = *(long *)(lVar2 + 0x28);
-  uVar3 = Value::type(param_1);
-  switch(uVar3) {
-  case 0:
-    pcVar7 = "null";
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  VVar2 = Value::type(param_1);
+  switch(VVar2) {
+  case (Value)0x0:
+    pcVar8 = "null";
     goto LAB_0011a93c;
-  case 1:
-    auVar10 = Value::asLargestInt();
-    valueToString(auVar10._0_8_,auVar10._8_8_);
+  case (Value)0x1:
+    pJVar6 = (Json *)Value::asLargestInt();
+    valueToString(&local_78,pJVar6);
     break;
-  case 2:
-    uVar5 = Value::asLargestUInt();
-    pbVar6 = local_60;
+  case (Value)0x2:
+    uVar4 = Value::asLargestUInt();
+    pbVar7 = local_60;
     local_60[0] = 0;
     do {
-      pbVar6 = pbVar6 + -1;
-      *pbVar6 = (char)uVar5 + (char)(uVar5 / 10) * -10 | 0x30;
-      bVar1 = 9 < uVar5;
-      uVar5 = uVar5 / 10;
-    } while (bVar1);
-    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar6);
+      pbVar7 = pbVar7 + -1;
+      *pbVar7 = (char)uVar4 + (char)(uVar4 / 10) * -10 | 0x30;
+      bVar3 = 9 < uVar4;
+      uVar4 = uVar4 / 10;
+    } while (bVar3);
+    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar7);
     pushValue(this,local_90);
     if (((byte)local_90[0] & 1) == 0) goto switchD_0011a778_default;
     goto LAB_0011a95c;
-  case 3:
-    dVar9 = (double)Value::asDouble(param_1);
-    valueToString(dVar9);
+  case (Value)0x3:
+    auVar9 = Value::asDouble(param_1);
+    valueToString(&local_78,auVar9._0_8_,extraout_x0,extraout_x1,param_2,param_3,param_4,param_5,
+                  param_6,param_7);
     break;
-  case 4:
-    auVar10 = Value::asCString(param_1);
-    valueToQuotedString(auVar10._0_8_,auVar10._8_8_);
+  case (Value)0x4:
+    pJVar6 = (Json *)Value::asCString(param_1);
+    valueToQuotedString(&local_78,pJVar6);
     break;
-  case 5:
-    uVar5 = Value::asBool(param_1);
-    pcVar7 = "true";
-    if ((uVar5 & 1) == 0) {
-      pcVar7 = "false";
+  case (Value)0x5:
+    bVar3 = Value::asBool(param_1);
+    pcVar8 = "true";
+    if (!bVar3) {
+      pcVar8 = "false";
     }
 LAB_0011a93c:
-    std::string::string<decltype(nullptr)>(&local_78,pcVar7);
+    std::string::string<decltype(nullptr)>(&local_78,pcVar8);
     break;
-  case 6:
-    writeArrayValue(this,param_1);
+  case (Value)0x6:
+    writeArrayValue(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
     goto switchD_0011a778_default;
-  case 7:
-    Value::getMemberNames();
-    if ((string *)CONCAT71(uStack_77,local_78) == local_70) {
+  case (Value)0x7:
+    Value::getMemberNames((undefined8 *)&local_78,(long *)param_1);
+    if ((byte *)CONCAT71(uStack_77,local_78) == local_70) {
       std::string::string<decltype(nullptr)>(local_90,"{}");
       pushValue(this,local_90);
     }
     else {
       std::string::string<decltype(nullptr)>(local_90,"{");
-      writeWithIndent(this,local_90);
+      writeWithIndent(this,(byte *)local_90);
       if (((byte)local_90[0] & 1) != 0) {
         operator_delete(local_80);
       }
       indent(this);
-      psVar8 = (string *)CONCAT71(uStack_77,local_78);
+      pbVar7 = (byte *)CONCAT71(uStack_77,local_78);
       while( true ) {
-        pVVar4 = (Value *)Value::operator[](param_1,psVar8);
-        writeCommentBeforeValue(this,pVVar4);
-        if (((byte)*psVar8 & 1) == 0) {
-          this_00 = (Json *)(psVar8 + 1);
+        pVVar5 = (Value *)Value::operator[](param_1,pbVar7);
+        writeCommentBeforeValue(this,pVVar5);
+        if ((*pbVar7 & 1) == 0) {
+          pJVar6 = (Json *)(pbVar7 + 1);
         }
         else {
-          this_00 = *(Json **)(psVar8 + 0x10);
+          pJVar6 = *(Json **)(pbVar7 + 0x10);
         }
-        valueToQuotedString(this_00,extraout_x1);
-        writeWithIndent(this,local_90);
+        valueToQuotedString(local_90,pJVar6);
+        writeWithIndent(this,(byte *)local_90);
         if (((byte)local_90[0] & 1) != 0) {
           operator_delete(local_80);
         }
         std::string::append((char *)(this + 0x20));
-        writeValue(this,pVVar4);
-        psVar8 = psVar8 + 0x18;
-        if (psVar8 == local_70) break;
+        writeValue(this,pVVar5,param_2,param_3,param_4,param_5,param_6,param_7);
+        pbVar7 = pbVar7 + 0x18;
+        if (pbVar7 == local_70) break;
         std::string::push_back((char)(this + 0x20));
-        writeCommentAfterValueOnSameLine(this,pVVar4);
+        writeCommentAfterValueOnSameLine(this,pVVar5);
       }
-      writeCommentAfterValueOnSameLine(this,pVVar4);
+      writeCommentAfterValueOnSameLine(this,pVVar5);
       unindent(this);
       std::string::string<decltype(nullptr)>(local_90,"}");
-      writeWithIndent(this,local_90);
+      writeWithIndent(this,(byte *)local_90);
     }
     if (((byte)local_90[0] & 1) != 0) {
       operator_delete(local_80);
@@ -11985,7 +12022,7 @@ LAB_0011a95c:
     operator_delete(local_80);
   }
 switchD_0011a778_default:
-  if (*(long *)(lVar2 + 0x28) != local_58) {
+  if (*(long *)(lVar1 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -11993,7 +12030,7 @@ switchD_0011a778_default:
 }
 
 
-// ==== 0011aa0c  writeCommentAfterValueOnSameLine  size=412
+// ==== 0011aa0c  Json::StyledWriter::writeCommentAfterValueOnSameLine  size=412
 
 /* Json::StyledWriter::writeCommentAfterValueOnSameLine(Json::Value const&) */
 
@@ -12004,13 +12041,11 @@ Json::StyledWriter::writeCommentAfterValueOnSameLine(StyledWriter *this,Value *p
   StyledWriter *pSVar1;
   long lVar2;
   void *pvVar3;
-  ulong uVar4;
+  bool bVar4;
   ulong *puVar5;
-  string *extraout_x1;
-  string *extraout_x1_00;
-  StyledWriter local_80 [16];
+  string local_80 [16];
   void *local_70;
-  StyledWriter local_68 [16];
+  string local_68 [16];
   void *local_58;
   ulong local_50;
   ulong uStack_48;
@@ -12019,10 +12054,10 @@ Json::StyledWriter::writeCommentAfterValueOnSameLine(StyledWriter *this,Value *p
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
-  uVar4 = Value::hasComment(param_1,1);
-  if ((uVar4 & 1) != 0) {
-    Value::getComment(local_80,param_1,1);
-    normalizeEOL(local_80,extraout_x1);
+  bVar4 = Value::hasComment(param_1,1);
+  if (bVar4) {
+    Value::getComment(local_80,(long)param_1,1);
+    normalizeEOL((undefined8 *)local_68,(StyledWriter *)local_80);
     puVar5 = (ulong *)std::string::insert((ulong)local_68,(char *)0x0);
     uStack_48 = puVar5[1];
     local_50 = *puVar5;
@@ -12045,12 +12080,12 @@ Json::StyledWriter::writeCommentAfterValueOnSameLine(StyledWriter *this,Value *p
       operator_delete(local_70);
     }
   }
-  uVar4 = Value::hasComment(param_1,2);
-  if ((uVar4 & 1) != 0) {
+  bVar4 = Value::hasComment(param_1,2);
+  if (bVar4) {
     pSVar1 = this + 0x20;
     std::string::append((char *)pSVar1);
-    Value::getComment(local_68,param_1,2);
-    normalizeEOL(local_68,extraout_x1_00);
+    Value::getComment(local_68,(long)param_1,2);
+    normalizeEOL(&local_50,(StyledWriter *)local_68);
     pvVar3 = (void *)((ulong)&local_50 | 1);
     if ((local_50 & 1) != 0) {
       pvVar3 = local_40;
@@ -12072,7 +12107,7 @@ Json::StyledWriter::writeCommentAfterValueOnSameLine(StyledWriter *this,Value *p
 }
 
 
-// ==== 0011aba8  pushValue  size=116
+// ==== 0011aba8  Json::StyledWriter::pushValue  size=116
 
 /* Json::StyledWriter::pushValue(std::string const&) */
 
@@ -12102,11 +12137,14 @@ void __thiscall Json::StyledWriter::pushValue(StyledWriter *this,string *param_1
 }
 
 
-// ==== 0011ac1c  writeArrayValue  size=552
+// ==== 0011ac1c  Json::StyledWriter::writeArrayValue  size=552
 
 /* Json::StyledWriter::writeArrayValue(Json::Value const&) */
 
-void __thiscall Json::StyledWriter::writeArrayValue(StyledWriter *this,Value *param_1)
+void __thiscall
+Json::StyledWriter::writeArrayValue
+          (StyledWriter *this,Value *param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   StyledWriter *pSVar1;
@@ -12115,72 +12153,74 @@ void __thiscall Json::StyledWriter::writeArrayValue(StyledWriter *this,Value *pa
   long lVar4;
   byte *pbVar5;
   long lVar6;
-  uint uVar7;
-  ulong uVar8;
-  Value *pVVar9;
-  long lVar10;
+  bool bVar7;
+  uint uVar8;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var9;
+  ulong uVar10;
+  long lVar11;
   string local_80 [16];
   void *local_70;
   long local_68;
   
   lVar6 = tpidr_el0;
   local_68 = *(long *)(lVar6 + 0x28);
-  uVar7 = Value::size(param_1);
-  if (uVar7 == 0) {
+  uVar8 = Value::size(param_1);
+  if (uVar8 == 0) {
     std::string::string<decltype(nullptr)>(local_80,"[]");
     pushValue(this,local_80);
   }
   else {
-    uVar8 = isMultineArray(this,param_1);
-    if ((uVar8 & 1) == 0) {
+    bVar7 = isMultineArray(this,param_1,param_2,param_3,param_4,param_5,param_6,param_7);
+    if (!bVar7) {
       pSVar1 = this + 0x20;
       std::string::append((char *)pSVar1);
-      lVar10 = 0;
+      lVar11 = 0;
       do {
-        if (lVar10 != 0) {
+        if (lVar11 != 0) {
           std::string::append((char *)pSVar1);
         }
-        pbVar2 = (byte *)(*(long *)(this + 8) + lVar10);
+        pbVar2 = (byte *)(*(long *)(this + 8) + lVar11);
         pbVar5 = *(byte **)(pbVar2 + 0x10);
         if ((*pbVar2 & 1) == 0) {
           pbVar5 = pbVar2 + 1;
         }
         std::string::append((char *)pSVar1,(ulong)pbVar5);
-        lVar10 = lVar10 + 0x18;
-      } while ((ulong)uVar7 * 0x18 - lVar10 != 0);
+        lVar11 = lVar11 + 0x18;
+      } while ((ulong)uVar8 * 0x18 - lVar11 != 0);
       std::string::append((char *)pSVar1);
       goto LAB_0011ae10;
     }
     std::string::string<decltype(nullptr)>(local_80,"[");
-    writeWithIndent(this,local_80);
+    writeWithIndent(this,(byte *)local_80);
     if (((byte)local_80[0] & 1) != 0) {
       operator_delete(local_70);
     }
     indent(this);
     lVar3 = *(long *)(this + 8);
     lVar4 = *(long *)(this + 0x10);
-    lVar10 = 0;
-    uVar8 = 0;
+    lVar11 = 0;
+    uVar10 = 0;
     while( true ) {
-      pVVar9 = (Value *)Value::operator[](param_1,(uint)uVar8);
-      writeCommentBeforeValue(this,pVVar9);
+      p_Var9 = Value::operator[](param_1,(int)uVar10);
+      writeCommentBeforeValue(this,(Value *)p_Var9);
       if (lVar3 == lVar4) {
         writeIndent(this);
-        writeValue(this,pVVar9);
+        writeValue(this,(Value *)p_Var9,param_2,param_3,param_4,param_5,param_6,param_7);
       }
       else {
-        writeWithIndent(this,(string *)(*(long *)(this + 8) + lVar10));
+        writeWithIndent(this,(byte *)(*(long *)(this + 8) + lVar11));
       }
-      if (uVar7 - 1 == uVar8) break;
+      if (uVar8 - 1 == uVar10) break;
       std::string::push_back((char)this + ' ');
-      writeCommentAfterValueOnSameLine(this,pVVar9);
-      uVar8 = uVar8 + 1;
-      lVar10 = lVar10 + 0x18;
+      writeCommentAfterValueOnSameLine(this,(Value *)p_Var9);
+      uVar10 = uVar10 + 1;
+      lVar11 = lVar11 + 0x18;
     }
-    writeCommentAfterValueOnSameLine(this,pVVar9);
+    writeCommentAfterValueOnSameLine(this,(Value *)p_Var9);
     unindent(this);
     std::string::string<decltype(nullptr)>(local_80,"]");
-    writeWithIndent(this,local_80);
+    writeWithIndent(this,(byte *)local_80);
   }
   if (((byte)local_80[0] & 1) != 0) {
     operator_delete(local_70);
@@ -12194,26 +12234,26 @@ LAB_0011ae10:
 }
 
 
-// ==== 0011ae44  writeWithIndent  size=64
+// ==== 0011ae44  Json::StyledWriter::writeWithIndent  size=64
 
 /* Json::StyledWriter::writeWithIndent(std::string const&) */
 
-void __thiscall Json::StyledWriter::writeWithIndent(StyledWriter *this,string *param_1)
+void __thiscall Json::StyledWriter::writeWithIndent(StyledWriter *this,byte *param_1)
 
 {
-  string *psVar1;
+  byte *pbVar1;
   
   writeIndent(this);
-  psVar1 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar1 = param_1 + 1;
+  pbVar1 = *(byte **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    pbVar1 = param_1 + 1;
   }
-  std::string::append((char *)(this + 0x20),(ulong)psVar1);
+  std::string::append((char *)(this + 0x20),(ulong)pbVar1);
   return;
 }
 
 
-// ==== 0011ae84  indent  size=248
+// ==== 0011ae84  Json::StyledWriter::indent  size=248
 
 /* Json::StyledWriter::indent() */
 
@@ -12272,7 +12312,7 @@ LAB_0011af14:
 }
 
 
-// ==== 0011af7c  unindent  size=40
+// ==== 0011af7c  Json::StyledWriter::unindent  size=40
 
 /* Json::StyledWriter::unindent() */
 
@@ -12294,11 +12334,14 @@ void __thiscall Json::StyledWriter::unindent(StyledWriter *this)
 }
 
 
-// ==== 0011afa4  isMultineArray  size=348
+// ==== 0011afa4  Json::StyledWriter::isMultineArray  size=348
 
 /* Json::StyledWriter::isMultineArray(Json::Value const&) */
 
-bool __thiscall Json::StyledWriter::isMultineArray(StyledWriter *this,Value *param_1)
+bool __thiscall
+Json::StyledWriter::isMultineArray
+          (StyledWriter *this,Value *param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   byte bVar1;
@@ -12306,8 +12349,8 @@ bool __thiscall Json::StyledWriter::isMultineArray(StyledWriter *this,Value *par
   uint uVar3;
   int iVar4;
   Value *pVVar5;
-  ulong uVar6;
-  uint uVar7;
+  uint uVar6;
+  ulong uVar7;
   bool bVar8;
   int iVar9;
   long lVar10;
@@ -12324,13 +12367,13 @@ bool __thiscall Json::StyledWriter::isMultineArray(StyledWriter *this,Value *par
       if (bVar2) {
         return true;
       }
-      uVar6 = Value::isArray(pVVar5);
-      if (((uVar6 & 1) == 0) && (uVar6 = Value::isObject(pVVar5), (uVar6 & 1) == 0)) {
-        bVar2 = false;
-      }
-      else {
+      bVar2 = Value::isArray(pVVar5);
+      if ((bVar2) || (bVar2 = Value::isObject(pVVar5), bVar2)) {
         iVar4 = Value::size(pVVar5);
         bVar2 = iVar4 != 0;
+      }
+      else {
+        bVar2 = false;
       }
       iVar9 = iVar9 + 1;
     } while ((iVar9 < (int)uVar3) && (!bVar2));
@@ -12343,21 +12386,21 @@ bool __thiscall Json::StyledWriter::isMultineArray(StyledWriter *this,Value *par
     iVar9 = uVar3 * 2 + 2;
     if (0 < (int)uVar3) {
       lVar10 = 0;
-      uVar6 = 0;
+      uVar7 = 0;
       do {
-        pVVar5 = (Value *)Value::operator[](param_1,(int)uVar6);
-        writeValue(this,pVVar5);
+        pVVar5 = (Value *)Value::operator[](param_1,(int)uVar7);
+        writeValue(this,pVVar5,param_2,param_3,param_4,param_5,param_6,param_7);
         bVar1 = *(byte *)(*(long *)(this + 8) + lVar10);
         if ((bVar1 & 1) == 0) {
-          uVar7 = (uint)(bVar1 >> 1);
+          uVar6 = (uint)(bVar1 >> 1);
         }
         else {
-          uVar7 = (uint)*(undefined8 *)(*(long *)(this + 8) + lVar10 + 8);
+          uVar6 = (uint)*(undefined8 *)(*(long *)(this + 8) + lVar10 + 8);
         }
-        uVar6 = uVar6 + 1;
-        iVar9 = iVar9 + uVar7;
+        uVar7 = uVar7 + 1;
+        iVar9 = iVar9 + uVar6;
         lVar10 = lVar10 + 0x18;
-      } while (uVar3 != uVar6);
+      } while (uVar3 != uVar7);
     }
     this[0x58] = (StyledWriter)0x0;
     bVar8 = *(int *)(this + 0x50) <= iVar9;
@@ -12366,7 +12409,7 @@ bool __thiscall Json::StyledWriter::isMultineArray(StyledWriter *this,Value *par
 }
 
 
-// ==== 0011b100  writeIndent  size=152
+// ==== 0011b100  Json::StyledWriter::writeIndent  size=152
 
 /* Json::StyledWriter::writeIndent() */
 
@@ -12408,23 +12451,22 @@ LAB_0011b168:
 }
 
 
-// ==== 0011b198  normalizeEOL  size=168
+// ==== 0011b198  Json::StyledWriter::normalizeEOL  size=168
 
 /* Json::StyledWriter::normalizeEOL(std::string const&) */
 
-void __thiscall Json::StyledWriter::normalizeEOL(StyledWriter *this,string *param_1)
+void __thiscall Json::StyledWriter::normalizeEOL(undefined8 *param_1,StyledWriter *this)
 
 {
   ulong uVar1;
   StyledWriter *pSVar2;
-  undefined8 *in_x8;
   StyledWriter *pSVar3;
   StyledWriter *pSVar4;
   
-  *in_x8 = 0;
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  std::string::reserve((ulong)in_x8);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  std::string::reserve((ulong)param_1);
   uVar1 = *(ulong *)(this + 8);
   pSVar2 = *(StyledWriter **)(this + 0x10);
   if (((byte)*this & 1) == 0) {
@@ -12438,7 +12480,7 @@ void __thiscall Json::StyledWriter::normalizeEOL(StyledWriter *this,string *para
       if ((*pSVar3 == (StyledWriter)0xd) && (pSVar4 = pSVar3 + 2, pSVar3[1] != (StyledWriter)0xa)) {
         pSVar4 = pSVar3 + 1;
       }
-      std::string::push_back((char)in_x8);
+      std::string::push_back((char)param_1);
       pSVar3 = pSVar4;
     } while (pSVar4 != pSVar2 + uVar1);
   }
@@ -12446,31 +12488,30 @@ void __thiscall Json::StyledWriter::normalizeEOL(StyledWriter *this,string *para
 }
 
 
-// ==== 0011b240  hasCommentForValue  size=84
+// ==== 0011b240  Json::StyledWriter::hasCommentForValue  size=84
 
 /* Json::StyledWriter::hasCommentForValue(Json::Value const&) */
 
-undefined8 __thiscall Json::StyledWriter::hasCommentForValue(StyledWriter *this,Value *param_1)
+bool __thiscall Json::StyledWriter::hasCommentForValue(undefined8 param_1_00,Value *param_2)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  bool bVar1;
   
-  uVar1 = Value::hasComment(param_1,0);
-  if (((uVar1 & 1) == 0) && (uVar1 = Value::hasComment(param_1,1), (uVar1 & 1) == 0)) {
-    uVar2 = Value::hasComment(param_1,2);
-    return uVar2;
+  bVar1 = Value::hasComment(param_2,0);
+  if ((!bVar1) && (bVar1 = Value::hasComment(param_2,1), !bVar1)) {
+    bVar1 = Value::hasComment(param_2,2);
+    return bVar1;
   }
-  return 1;
+  return true;
 }
 
 
-// ==== 0011b294  StyledStreamWriter  size=64
+// ==== 0011b294  Json::StyledStreamWriter::StyledStreamWriter  size=64
 
 /* Json::StyledStreamWriter::StyledStreamWriter(std::string) */
 
 void __thiscall
-Json::StyledStreamWriter::StyledStreamWriter(StyledStreamWriter *this,string *param_2)
+Json::StyledStreamWriter::StyledStreamWriter(StyledStreamWriter *this,string *param_1)
 
 {
   *(undefined8 *)(this + 0x30) = 0;
@@ -12481,33 +12522,38 @@ Json::StyledStreamWriter::StyledStreamWriter(StyledStreamWriter *this,string *pa
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)this = 0;
   *(undefined4 *)(this + 0x38) = 0x4a;
-  std::string::string((string *)(this + 0x40),param_2);
+  std::string::string((string *)(this + 0x40),param_1);
   this[0x58] = (StyledStreamWriter)0x0;
   return;
 }
 
 
-// ==== 0011b2d4  write  size=116
+// ==== 0011b2d4  Json::StyledStreamWriter::write  size=116
 
 /* Json::StyledStreamWriter::write(std::ostream&, Json::Value const&) */
 
 void __thiscall
-Json::StyledStreamWriter::write(StyledStreamWriter *this,ostream *param_1,Value *param_2)
+Json::StyledStreamWriter::write
+          (StyledStreamWriter *this,undefined8 param_1,Value *param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  *(ostream **)(this + 0x18) = param_1;
+  Value *pVVar1;
+  
+  *(undefined8 *)(this + 0x18) = param_1;
   this[0x58] = (StyledStreamWriter)0x0;
+  pVVar1 = param_2;
   std::string::assign((char *)(this + 0x20));
   writeCommentBeforeValue(this,param_2);
-  writeValue(this,param_2);
+  writeValue(this,param_2,pVVar1,param_3,param_4,param_5,param_6,param_7);
   writeCommentAfterValueOnSameLine(this,param_2);
-  std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),"\n",1);
+  std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),0x10b17b,1);
   *(undefined8 *)(this + 0x18) = 0;
   return;
 }
 
 
-// ==== 0011b348  writeCommentBeforeValue  size=220
+// ==== 0011b348  Json::StyledStreamWriter::writeCommentBeforeValue  size=220
 
 /* Json::StyledStreamWriter::writeCommentBeforeValue(Json::Value const&) */
 
@@ -12515,41 +12561,42 @@ void __thiscall
 Json::StyledStreamWriter::writeCommentBeforeValue(StyledStreamWriter *this,Value *param_1)
 
 {
-  long lVar1;
-  char *pcVar2;
-  ulong uVar3;
-  string *extraout_x1;
-  ostream *poVar4;
-  StyledStreamWriter local_68 [16];
+  ulong uVar1;
+  long lVar2;
+  void *pvVar3;
+  bool bVar4;
+  ostream *poVar5;
+  string local_68 [16];
   void *local_58;
   byte local_50 [8];
   ulong local_48;
-  char *local_40;
+  void *local_40;
   long local_38;
   
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  uVar3 = Value::hasComment(param_1,0);
-  if ((uVar3 & 1) != 0) {
-    poVar4 = *(ostream **)(this + 0x18);
-    Value::getComment(local_68,param_1,0);
-    normalizeEOL(local_68,extraout_x1);
-    uVar3 = (ulong)(local_50[0] >> 1);
-    pcVar2 = (char *)((ulong)local_50 | 1);
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  bVar4 = Value::hasComment(param_1,0);
+  if (bVar4) {
+    poVar5 = *(ostream **)(this + 0x18);
+    Value::getComment(local_68,(long)param_1,0);
+    normalizeEOL((undefined8 *)local_50,(StyledStreamWriter *)local_68);
+    uVar1 = (ulong)(local_50[0] >> 1);
+    pvVar3 = (void *)((ulong)local_50 | 1);
     if ((local_50[0] & 1) != 0) {
-      uVar3 = local_48;
-      pcVar2 = local_40;
+      uVar1 = local_48;
+      pvVar3 = local_40;
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(poVar4,pcVar2,uVar3);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar5,(long)pvVar3,uVar1);
     if ((local_50[0] & 1) != 0) {
       operator_delete(local_40);
     }
     if (((byte)local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),"\n",1);
+    std::__put_character_sequence<char,std::char_traits<char>>
+              (*(ostream **)(this + 0x18),0x10b17b,1);
   }
-  if (*(long *)(lVar1 + 0x28) != local_38) {
+  if (*(long *)(lVar2 + 0x28) != local_38) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -12557,125 +12604,130 @@ Json::StyledStreamWriter::writeCommentBeforeValue(StyledStreamWriter *this,Value
 }
 
 
-// ==== 0011b424  writeValue  size=788
+// ==== 0011b424  Json::StyledStreamWriter::writeValue  size=788
 
 /* Json::StyledStreamWriter::writeValue(Json::Value const&) */
 
-void __thiscall Json::StyledStreamWriter::writeValue(StyledStreamWriter *this,Value *param_1)
+void __thiscall
+Json::StyledStreamWriter::writeValue
+          (StyledStreamWriter *this,Value *param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  bool bVar1;
-  long lVar2;
-  StyledStreamWriter *pSVar3;
-  undefined4 uVar4;
-  Value *pVVar5;
-  Json *this_00;
-  ulong uVar6;
-  byte *pbVar7;
-  char *extraout_x1;
-  char *pcVar8;
-  string *psVar9;
-  double dVar10;
+  long lVar1;
+  StyledStreamWriter *pSVar2;
+  Value VVar3;
+  bool bVar4;
+  ulong uVar5;
+  undefined8 extraout_x0;
+  Value *pVVar6;
+  Json *pJVar7;
+  byte *pbVar8;
+  undefined8 extraout_x1;
+  char *pcVar9;
+  undefined8 uVar10;
   undefined1 auVar11 [16];
   string local_90 [16];
   void *local_80;
   string local_78;
   undefined7 uStack_77;
-  string *local_70;
+  byte *local_70;
   undefined8 local_68;
   byte local_60 [8];
   long local_58;
   
-  lVar2 = tpidr_el0;
-  local_58 = *(long *)(lVar2 + 0x28);
-  uVar4 = Value::type(param_1);
-  switch(uVar4) {
-  case 0:
-    pcVar8 = "null";
+  lVar1 = tpidr_el0;
+  local_58 = *(long *)(lVar1 + 0x28);
+  VVar3 = Value::type(param_1);
+  switch(VVar3) {
+  case (Value)0x0:
+    pcVar9 = "null";
     goto LAB_0011b668;
-  case 1:
-    auVar11 = Value::asLargestInt();
-    valueToString(auVar11._0_8_,auVar11._8_8_);
+  case (Value)0x1:
+    pJVar7 = (Json *)Value::asLargestInt();
+    valueToString(&local_78,pJVar7);
     break;
-  case 2:
-    uVar6 = Value::asLargestUInt();
-    pbVar7 = local_60;
+  case (Value)0x2:
+    uVar5 = Value::asLargestUInt();
+    pbVar8 = local_60;
     local_60[0] = 0;
     do {
-      pbVar7 = pbVar7 + -1;
-      *pbVar7 = (char)uVar6 + (char)(uVar6 / 10) * -10 | 0x30;
-      bVar1 = 9 < uVar6;
-      uVar6 = uVar6 / 10;
-    } while (bVar1);
-    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar7);
+      pbVar8 = pbVar8 + -1;
+      *pbVar8 = (char)uVar5 + (char)(uVar5 / 10) * -10 | 0x30;
+      bVar4 = 9 < uVar5;
+      uVar5 = uVar5 / 10;
+    } while (bVar4);
+    std::string::string<decltype(nullptr)>(local_90,(char *)pbVar8);
     pushValue(this,local_90);
     if (((byte)local_90[0] & 1) == 0) goto switchD_0011b47c_default;
     goto LAB_0011b688;
-  case 3:
-    dVar10 = (double)Value::asDouble(param_1);
-    valueToString(dVar10);
+  case (Value)0x3:
+    auVar11 = Value::asDouble(param_1);
+    valueToString(&local_78,auVar11._0_8_,extraout_x0,extraout_x1,param_2,param_3,param_4,param_5,
+                  param_6,param_7);
     break;
-  case 4:
-    auVar11 = Value::asCString(param_1);
-    valueToQuotedString(auVar11._0_8_,auVar11._8_8_);
+  case (Value)0x4:
+    pJVar7 = (Json *)Value::asCString(param_1);
+    valueToQuotedString(&local_78,pJVar7);
     break;
-  case 5:
-    uVar6 = Value::asBool(param_1);
-    pcVar8 = "true";
-    if ((uVar6 & 1) == 0) {
-      pcVar8 = "false";
+  case (Value)0x5:
+    bVar4 = Value::asBool(param_1);
+    pcVar9 = "true";
+    if (!bVar4) {
+      pcVar9 = "false";
     }
 LAB_0011b668:
-    std::string::string<decltype(nullptr)>(&local_78,pcVar8);
+    std::string::string<decltype(nullptr)>(&local_78,pcVar9);
     break;
-  case 6:
+  case (Value)0x6:
     writeArrayValue(this,param_1);
     goto switchD_0011b47c_default;
-  case 7:
-    Value::getMemberNames();
-    if ((string *)CONCAT71(uStack_77,local_78) == local_70) {
+  case (Value)0x7:
+    Value::getMemberNames((undefined8 *)&local_78,(long *)param_1);
+    if ((byte *)CONCAT71(uStack_77,local_78) == local_70) {
       std::string::string<decltype(nullptr)>(local_90,"{}");
       pushValue(this,local_90);
     }
     else {
       std::string::string<decltype(nullptr)>(local_90,"{");
-      writeWithIndent(this,local_90);
+      writeWithIndent(this,(byte *)local_90);
       if (((byte)local_90[0] & 1) != 0) {
         operator_delete(local_80);
       }
-      pSVar3 = this + 0x41;
+      pSVar2 = this + 0x41;
       if (((byte)this[0x40] & 1) != 0) {
-        pSVar3 = *(StyledStreamWriter **)(this + 0x50);
+        pSVar2 = *(StyledStreamWriter **)(this + 0x50);
       }
-      std::string::append((char *)(this + 0x20),(ulong)pSVar3);
-      psVar9 = (string *)CONCAT71(uStack_77,local_78);
+      std::string::append((char *)(this + 0x20),(ulong)pSVar2);
+      pbVar8 = (byte *)CONCAT71(uStack_77,local_78);
       while( true ) {
-        pVVar5 = (Value *)Value::operator[](param_1,psVar9);
-        writeCommentBeforeValue(this,pVVar5);
-        if (((byte)*psVar9 & 1) == 0) {
-          this_00 = (Json *)(psVar9 + 1);
+        pVVar6 = (Value *)Value::operator[](param_1,pbVar8);
+        writeCommentBeforeValue(this,pVVar6);
+        if ((*pbVar8 & 1) == 0) {
+          pJVar7 = (Json *)(pbVar8 + 1);
         }
         else {
-          this_00 = *(Json **)(psVar9 + 0x10);
+          pJVar7 = *(Json **)(pbVar8 + 0x10);
         }
-        valueToQuotedString(this_00,extraout_x1);
-        writeWithIndent(this,local_90);
+        valueToQuotedString(local_90,pJVar7);
+        writeWithIndent(this,(byte *)local_90);
         if (((byte)local_90[0] & 1) != 0) {
           operator_delete(local_80);
         }
+        uVar10 = 3;
         std::__put_character_sequence<char,std::char_traits<char>>
-                  (*(ostream **)(this + 0x18)," : ",3);
-        writeValue(this,pVVar5);
-        psVar9 = psVar9 + 0x18;
-        if (psVar9 == local_70) break;
-        std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),",",1)
-        ;
-        writeCommentAfterValueOnSameLine(this,pVVar5);
+                  (*(ostream **)(this + 0x18),0x10b30f,3);
+        writeValue(this,pVVar6,uVar10,param_3,param_4,param_5,param_6,param_7);
+        pbVar8 = pbVar8 + 0x18;
+        if (pbVar8 == local_70) break;
+        std::__put_character_sequence<char,std::char_traits<char>>
+                  (*(ostream **)(this + 0x18),0x10ae53,1);
+        writeCommentAfterValueOnSameLine(this,pVVar6);
       }
-      writeCommentAfterValueOnSameLine(this,pVVar5);
+      writeCommentAfterValueOnSameLine(this,pVVar6);
       unindent(this);
       std::string::string<decltype(nullptr)>(local_90,"}");
-      writeWithIndent(this,local_90);
+      writeWithIndent(this,(byte *)local_90);
     }
     if (((byte)local_90[0] & 1) != 0) {
       operator_delete(local_80);
@@ -12692,7 +12744,7 @@ LAB_0011b688:
     operator_delete(local_80);
   }
 switchD_0011b47c_default:
-  if (*(long *)(lVar2 + 0x28) == local_58) {
+  if (*(long *)(lVar1 + 0x28) == local_58) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -12700,7 +12752,7 @@ switchD_0011b47c_default:
 }
 
 
-// ==== 0011b738  writeCommentAfterValueOnSameLine  size=420
+// ==== 0011b738  Json::StyledStreamWriter::writeCommentAfterValueOnSameLine  size=420
 
 /* Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(Json::Value const&) */
 
@@ -12708,43 +12760,42 @@ void __thiscall
 Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(StyledStreamWriter *this,Value *param_1)
 
 {
-  long lVar1;
-  char *pcVar2;
-  ulong uVar3;
-  ulong *puVar4;
-  string *extraout_x1;
-  string *extraout_x1_00;
-  ostream *poVar5;
-  StyledStreamWriter local_80 [16];
+  ulong uVar1;
+  long lVar2;
+  void *pvVar3;
+  bool bVar4;
+  ulong *puVar5;
+  ostream *poVar6;
+  string local_80 [16];
   void *local_70;
-  StyledStreamWriter local_68 [16];
+  string local_68 [16];
   void *local_58;
   ulong local_50;
   ulong uStack_48;
-  char *local_40;
+  void *local_40;
   long local_38;
   
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  uVar3 = Value::hasComment(param_1,1);
-  if ((uVar3 & 1) != 0) {
-    poVar5 = *(ostream **)(this + 0x18);
-    Value::getComment(local_80,param_1,1);
-    normalizeEOL(local_80,extraout_x1);
-    puVar4 = (ulong *)std::string::insert((ulong)local_68,(char *)0x0);
-    uStack_48 = puVar4[1];
-    local_50 = *puVar4;
-    local_40 = (char *)puVar4[2];
-    puVar4[1] = 0;
-    puVar4[2] = 0;
-    *puVar4 = 0;
-    uVar3 = local_50 >> 1 & 0x7f;
-    pcVar2 = (char *)((ulong)&local_50 | 1);
+  lVar2 = tpidr_el0;
+  local_38 = *(long *)(lVar2 + 0x28);
+  bVar4 = Value::hasComment(param_1,1);
+  if (bVar4) {
+    poVar6 = *(ostream **)(this + 0x18);
+    Value::getComment(local_80,(long)param_1,1);
+    normalizeEOL((undefined8 *)local_68,(StyledStreamWriter *)local_80);
+    puVar5 = (ulong *)std::string::insert((ulong)local_68,(char *)0x0);
+    uStack_48 = puVar5[1];
+    local_50 = *puVar5;
+    local_40 = (void *)puVar5[2];
+    puVar5[1] = 0;
+    puVar5[2] = 0;
+    *puVar5 = 0;
+    uVar1 = local_50 >> 1 & 0x7f;
+    pvVar3 = (void *)((ulong)&local_50 | 1);
     if ((local_50 & 1) != 0) {
-      uVar3 = uStack_48;
-      pcVar2 = local_40;
+      uVar1 = uStack_48;
+      pvVar3 = local_40;
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(poVar5,pcVar2,uVar3);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(long)pvVar3,uVar1);
     if ((local_50 & 1) != 0) {
       operator_delete(local_40);
     }
@@ -12755,28 +12806,30 @@ Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(StyledStreamWriter *t
       operator_delete(local_70);
     }
   }
-  uVar3 = Value::hasComment(param_1,2);
-  if ((uVar3 & 1) != 0) {
-    std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),"\n",1);
-    poVar5 = *(ostream **)(this + 0x18);
-    Value::getComment(local_68,param_1,2);
-    normalizeEOL(local_68,extraout_x1_00);
-    uVar3 = local_50 >> 1 & 0x7f;
-    pcVar2 = (char *)((ulong)&local_50 | 1);
+  bVar4 = Value::hasComment(param_1,2);
+  if (bVar4) {
+    std::__put_character_sequence<char,std::char_traits<char>>
+              (*(ostream **)(this + 0x18),0x10b17b,1);
+    poVar6 = *(ostream **)(this + 0x18);
+    Value::getComment(local_68,(long)param_1,2);
+    normalizeEOL(&local_50,(StyledStreamWriter *)local_68);
+    uVar1 = local_50 >> 1 & 0x7f;
+    pvVar3 = (void *)((ulong)&local_50 | 1);
     if ((local_50 & 1) != 0) {
-      uVar3 = uStack_48;
-      pcVar2 = local_40;
+      uVar1 = uStack_48;
+      pvVar3 = local_40;
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(poVar5,pcVar2,uVar3);
+    std::__put_character_sequence<char,std::char_traits<char>>(poVar6,(long)pvVar3,uVar1);
     if ((local_50 & 1) != 0) {
       operator_delete(local_40);
     }
     if (((byte)local_68[0] & 1) != 0) {
       operator_delete(local_58);
     }
-    std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),"\n",1);
+    std::__put_character_sequence<char,std::char_traits<char>>
+              (*(ostream **)(this + 0x18),0x10b17b,1);
   }
-  if (*(long *)(lVar1 + 0x28) != local_38) {
+  if (*(long *)(lVar2 + 0x28) != local_38) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -12784,7 +12837,7 @@ Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(StyledStreamWriter *t
 }
 
 
-// ==== 0011b8dc  pushValue  size=116
+// ==== 0011b8dc  Json::StyledStreamWriter::pushValue  size=116
 
 /* Json::StyledStreamWriter::pushValue(std::string const&) */
 
@@ -12802,7 +12855,7 @@ void __thiscall Json::StyledStreamWriter::pushValue(StyledStreamWriter *this,str
       uVar1 = (ulong)((byte)*param_1 >> 1);
     }
     std::__put_character_sequence<char,std::char_traits<char>>
-              (*(ostream **)(this + 0x18),(char *)psVar2,uVar1);
+              (*(ostream **)(this + 0x18),(long)psVar2,uVar1);
   }
   else {
     if (*(string **)(this + 8) == *(string **)(this + 0x10)) {
@@ -12818,7 +12871,7 @@ void __thiscall Json::StyledStreamWriter::pushValue(StyledStreamWriter *this,str
 }
 
 
-// ==== 0011b950  writeArrayValue  size=596
+// ==== 0011b950  Json::StyledStreamWriter::writeArrayValue  size=596
 
 /* Json::StyledStreamWriter::writeArrayValue(Json::Value const&) */
 
@@ -12831,79 +12884,93 @@ void __thiscall Json::StyledStreamWriter::writeArrayValue(StyledStreamWriter *th
   byte *pbVar4;
   long lVar5;
   StyledStreamWriter *pSVar6;
-  uint uVar7;
-  ulong uVar8;
-  Value *pVVar9;
-  long lVar10;
+  bool bVar7;
+  uint uVar8;
+  __tree<std::__value_type<Json::Value::CZString,Json::Value>,std::__map_value_compare<Json::Value::CZString,std::__value_type<Json::Value::CZString,Json::Value>,std::less<Json::Value::CZString>,true>,std::allocator<std::__value_type<Json::Value::CZString,Json::Value>>>
+  *p_Var9;
+  ulong uVar10;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  ulong uVar11;
+  long lVar12;
   string local_80 [16];
   void *local_70;
   long local_68;
   
   lVar5 = tpidr_el0;
   local_68 = *(long *)(lVar5 + 0x28);
-  uVar7 = Value::size(param_1);
-  if (uVar7 == 0) {
+  uVar8 = Value::size(param_1);
+  if (uVar8 == 0) {
     std::string::string<decltype(nullptr)>(local_80,"[]");
     pushValue(this,local_80);
   }
   else {
-    uVar8 = isMultineArray(this,param_1);
-    if ((uVar8 & 1) == 0) {
-      std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),"[ ",2);
-      lVar10 = 0;
+    bVar7 = isMultineArray(this,param_1);
+    if (!bVar7) {
+      std::__put_character_sequence<char,std::char_traits<char>>
+                (*(ostream **)(this + 0x18),0x10add8,2);
+      lVar12 = 0;
       do {
-        if (lVar10 != 0) {
+        if (lVar12 != 0) {
           std::__put_character_sequence<char,std::char_traits<char>>
-                    (*(ostream **)(this + 0x18),", ",2);
+                    (*(ostream **)(this + 0x18),0x10b2a5,2);
         }
-        pbVar1 = (byte *)(*(long *)this + lVar10);
-        uVar8 = *(ulong *)(pbVar1 + 8);
+        pbVar1 = (byte *)(*(long *)this + lVar12);
+        uVar10 = *(ulong *)(pbVar1 + 8);
         pbVar4 = *(byte **)(pbVar1 + 0x10);
         if ((*pbVar1 & 1) == 0) {
           pbVar4 = pbVar1 + 1;
-          uVar8 = (ulong)(*pbVar1 >> 1);
+          uVar10 = (ulong)(*pbVar1 >> 1);
         }
         std::__put_character_sequence<char,std::char_traits<char>>
-                  (*(ostream **)(this + 0x18),(char *)pbVar4,uVar8);
-        lVar10 = lVar10 + 0x18;
-      } while ((ulong)uVar7 * 0x18 - lVar10 != 0);
-      std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18)," ]",2);
+                  (*(ostream **)(this + 0x18),(long)pbVar4,uVar10);
+        lVar12 = lVar12 + 0x18;
+      } while ((ulong)uVar8 * 0x18 - lVar12 != 0);
+      std::__put_character_sequence<char,std::char_traits<char>>
+                (*(ostream **)(this + 0x18),0x10b0da,2);
       goto LAB_0011bb70;
     }
     std::string::string<decltype(nullptr)>(local_80,"[");
-    writeWithIndent(this,local_80);
+    writeWithIndent(this,(byte *)local_80);
     if (((byte)local_80[0] & 1) != 0) {
       operator_delete(local_70);
     }
+    uVar10 = (ulong)((byte)this[0x40] >> 1);
     pSVar6 = this + 0x41;
     if (((byte)this[0x40] & 1) != 0) {
+      uVar10 = *(ulong *)(this + 0x48);
       pSVar6 = *(StyledStreamWriter **)(this + 0x50);
     }
     std::string::append((char *)(this + 0x20),(ulong)pSVar6);
     lVar2 = *(long *)this;
     lVar3 = *(long *)(this + 8);
-    lVar10 = 0;
-    uVar8 = 0;
+    lVar12 = 0;
+    uVar11 = 0;
     while( true ) {
-      pVVar9 = (Value *)Value::operator[](param_1,(uint)uVar8);
-      writeCommentBeforeValue(this,pVVar9);
+      p_Var9 = Value::operator[](param_1,(int)uVar11);
+      writeCommentBeforeValue(this,(Value *)p_Var9);
       if (lVar2 == lVar3) {
         writeIndent(this);
-        writeValue(this,pVVar9);
+        writeValue(this,(Value *)p_Var9,uVar10,in_x3,in_x4,in_x5,in_x6,in_x7);
       }
       else {
-        writeWithIndent(this,(string *)(*(long *)this + lVar10));
+        writeWithIndent(this,(byte *)(*(long *)this + lVar12));
       }
-      if (uVar7 - 1 == uVar8) break;
-      std::__put_character_sequence<char,std::char_traits<char>>(*(ostream **)(this + 0x18),",",1);
-      writeCommentAfterValueOnSameLine(this,pVVar9);
-      uVar8 = uVar8 + 1;
-      lVar10 = lVar10 + 0x18;
+      if (uVar8 - 1 == uVar11) break;
+      uVar10 = 1;
+      std::__put_character_sequence<char,std::char_traits<char>>
+                (*(ostream **)(this + 0x18),0x10ae53,1);
+      writeCommentAfterValueOnSameLine(this,(Value *)p_Var9);
+      uVar11 = uVar11 + 1;
+      lVar12 = lVar12 + 0x18;
     }
-    writeCommentAfterValueOnSameLine(this,pVVar9);
+    writeCommentAfterValueOnSameLine(this,(Value *)p_Var9);
     unindent(this);
     std::string::string<decltype(nullptr)>(local_80,"]");
-    writeWithIndent(this,local_80);
+    writeWithIndent(this,(byte *)local_80);
   }
   if (((byte)local_80[0] & 1) != 0) {
     operator_delete(local_70);
@@ -12917,34 +12984,34 @@ LAB_0011bb70:
 }
 
 
-// ==== 0011bba4  writeWithIndent  size=64
+// ==== 0011bba4  Json::StyledStreamWriter::writeWithIndent  size=64
 
 /* Json::StyledStreamWriter::writeWithIndent(std::string const&) */
 
-void __thiscall Json::StyledStreamWriter::writeWithIndent(StyledStreamWriter *this,string *param_1)
+void __thiscall Json::StyledStreamWriter::writeWithIndent(StyledStreamWriter *this,byte *param_1)
 
 {
   ulong uVar1;
-  string *psVar2;
+  byte *pbVar2;
   bool bVar3;
   
   writeIndent(this);
-  psVar2 = *(string **)(param_1 + 0x10);
-  bVar3 = ((byte)*param_1 & 1) == 0;
+  pbVar2 = *(byte **)(param_1 + 0x10);
+  bVar3 = (*param_1 & 1) == 0;
   if (bVar3) {
-    psVar2 = param_1 + 1;
+    pbVar2 = param_1 + 1;
   }
-  uVar1 = (ulong)((byte)*param_1 >> 1);
+  uVar1 = (ulong)(*param_1 >> 1);
   if (!bVar3) {
     uVar1 = *(ulong *)(param_1 + 8);
   }
   std::__put_character_sequence<char,std::char_traits<char>>
-            (*(ostream **)(this + 0x18),(char *)psVar2,uVar1);
+            (*(ostream **)(this + 0x18),(long)pbVar2,uVar1);
   return;
 }
 
 
-// ==== 0011bbe4  indent  size=40
+// ==== 0011bbe4  Json::StyledStreamWriter::indent  size=40
 
 /* Json::StyledStreamWriter::indent() */
 
@@ -12962,7 +13029,7 @@ void __thiscall Json::StyledStreamWriter::indent(StyledStreamWriter *this)
 }
 
 
-// ==== 0011bc0c  unindent  size=56
+// ==== 0011bc0c  Json::StyledStreamWriter::unindent  size=56
 
 /* Json::StyledStreamWriter::unindent() */
 
@@ -12991,7 +13058,7 @@ void __thiscall Json::StyledStreamWriter::unindent(StyledStreamWriter *this)
 }
 
 
-// ==== 0011bc44  isMultineArray  size=336
+// ==== 0011bc44  Json::StyledStreamWriter::isMultineArray  size=336
 
 /* Json::StyledStreamWriter::isMultineArray(Json::Value const&) */
 
@@ -13003,67 +13070,73 @@ bool __thiscall Json::StyledStreamWriter::isMultineArray(StyledStreamWriter *thi
   uint uVar3;
   int iVar4;
   Value *pVVar5;
-  ulong uVar6;
-  uint uVar7;
-  bool bVar8;
-  int iVar9;
+  undefined8 in_x2;
+  undefined8 in_x3;
+  undefined8 in_x4;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  uint uVar6;
+  bool bVar7;
+  int iVar8;
+  ulong uVar9;
   long lVar10;
   
   uVar3 = Value::size(param_1);
-  iVar9 = *(int *)(this + 0x38);
-  bVar2 = iVar9 <= (int)(uVar3 * 3);
+  iVar8 = *(int *)(this + 0x38);
+  bVar2 = iVar8 <= (int)(uVar3 * 3);
   std::__vector_base<std::string,std::allocator<std::string>>::clear
             ((__vector_base<std::string,std::allocator<std::string>> *)this);
-  if ((0 < (int)uVar3) && ((int)(uVar3 * 3) < iVar9)) {
-    iVar9 = 0;
+  if ((0 < (int)uVar3) && ((int)(uVar3 * 3) < iVar8)) {
+    iVar8 = 0;
     do {
-      pVVar5 = (Value *)Value::operator[](param_1,iVar9);
+      pVVar5 = (Value *)Value::operator[](param_1,iVar8);
       if (bVar2) {
         return true;
       }
-      uVar6 = Value::isArray(pVVar5);
-      if (((uVar6 & 1) == 0) && (uVar6 = Value::isObject(pVVar5), (uVar6 & 1) == 0)) {
-        bVar2 = false;
-      }
-      else {
+      bVar2 = Value::isArray(pVVar5);
+      if ((bVar2) || (bVar2 = Value::isObject(pVVar5), bVar2)) {
         iVar4 = Value::size(pVVar5);
         bVar2 = iVar4 != 0;
       }
-      iVar9 = iVar9 + 1;
-    } while ((iVar9 < (int)uVar3) && (!bVar2));
+      else {
+        bVar2 = false;
+      }
+      iVar8 = iVar8 + 1;
+    } while ((iVar8 < (int)uVar3) && (!bVar2));
   }
-  bVar8 = true;
+  bVar7 = true;
   if (!bVar2) {
     std::vector<std::string,std::allocator<std::string>>::reserve
               ((vector<std::string,std::allocator<std::string>> *)this,(long)(int)uVar3);
-    iVar9 = uVar3 * 2 + 2;
+    iVar8 = uVar3 * 2 + 2;
     this[0x58] = (StyledStreamWriter)0x1;
     if (0 < (int)uVar3) {
       lVar10 = 0;
-      uVar6 = 0;
+      uVar9 = 0;
       do {
-        pVVar5 = (Value *)Value::operator[](param_1,(int)uVar6);
-        writeValue(this,pVVar5);
+        pVVar5 = (Value *)Value::operator[](param_1,(int)uVar9);
+        writeValue(this,pVVar5,in_x2,in_x3,in_x4,in_x5,in_x6,in_x7);
         bVar1 = *(byte *)(*(long *)this + lVar10);
         if ((bVar1 & 1) == 0) {
-          uVar7 = (uint)(bVar1 >> 1);
+          uVar6 = (uint)(bVar1 >> 1);
         }
         else {
-          uVar7 = (uint)*(undefined8 *)(*(long *)this + lVar10 + 8);
+          uVar6 = (uint)*(undefined8 *)(*(long *)this + lVar10 + 8);
         }
-        uVar6 = uVar6 + 1;
-        iVar9 = iVar9 + uVar7;
+        uVar9 = uVar9 + 1;
+        iVar8 = iVar8 + uVar6;
         lVar10 = lVar10 + 0x18;
-      } while (uVar3 != uVar6);
+      } while (uVar3 != uVar9);
     }
     this[0x58] = (StyledStreamWriter)0x0;
-    bVar8 = *(int *)(this + 0x38) <= iVar9;
+    bVar7 = *(int *)(this + 0x38) <= iVar8;
   }
-  return bVar8;
+  return bVar7;
 }
 
 
-// ==== 0011bd94  writeIndent  size=124
+// ==== 0011bd94  Json::StyledStreamWriter::writeIndent  size=124
 
 /* Json::StyledStreamWriter::writeIndent() */
 
@@ -13074,21 +13147,21 @@ void __thiscall Json::StyledStreamWriter::writeIndent(StyledStreamWriter *this)
   long lVar2;
   StyledStreamWriter *pSVar3;
   ostream *poVar4;
-  char local_2c [4];
+  undefined1 local_2c [4];
   long local_28;
   
   lVar2 = tpidr_el0;
   local_28 = *(long *)(lVar2 + 0x28);
-  local_2c[0] = '\n';
+  local_2c[0] = 10;
   poVar4 = std::__put_character_sequence<char,std::char_traits<char>>
-                     (*(ostream **)(this + 0x18),local_2c,1);
+                     (*(ostream **)(this + 0x18),(long)local_2c,1);
   uVar1 = (ulong)((byte)this[0x20] >> 1);
   pSVar3 = this + 0x21;
   if (((byte)this[0x20] & 1) != 0) {
     uVar1 = *(ulong *)(this + 0x28);
     pSVar3 = *(StyledStreamWriter **)(this + 0x30);
   }
-  std::__put_character_sequence<char,std::char_traits<char>>(poVar4,(char *)pSVar3,uVar1);
+  std::__put_character_sequence<char,std::char_traits<char>>(poVar4,(long)pSVar3,uVar1);
   if (*(long *)(lVar2 + 0x28) != local_28) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
@@ -13097,23 +13170,22 @@ void __thiscall Json::StyledStreamWriter::writeIndent(StyledStreamWriter *this)
 }
 
 
-// ==== 0011be10  normalizeEOL  size=168
+// ==== 0011be10  Json::StyledStreamWriter::normalizeEOL  size=168
 
 /* Json::StyledStreamWriter::normalizeEOL(std::string const&) */
 
-void __thiscall Json::StyledStreamWriter::normalizeEOL(StyledStreamWriter *this,string *param_1)
+void __thiscall Json::StyledStreamWriter::normalizeEOL(undefined8 *param_1,StyledStreamWriter *this)
 
 {
   ulong uVar1;
   StyledStreamWriter *pSVar2;
-  undefined8 *in_x8;
   StyledStreamWriter *pSVar3;
   StyledStreamWriter *pSVar4;
   
-  *in_x8 = 0;
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  std::string::reserve((ulong)in_x8);
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  std::string::reserve((ulong)param_1);
   uVar1 = *(ulong *)(this + 8);
   pSVar2 = *(StyledStreamWriter **)(this + 0x10);
   if (((byte)*this & 1) == 0) {
@@ -13128,7 +13200,7 @@ void __thiscall Json::StyledStreamWriter::normalizeEOL(StyledStreamWriter *this,
          (pSVar4 = pSVar3 + 2, pSVar3[1] != (StyledStreamWriter)0xa)) {
         pSVar4 = pSVar3 + 1;
       }
-      std::string::push_back((char)in_x8);
+      std::string::push_back((char)param_1);
       pSVar3 = pSVar4;
     } while (pSVar4 != pSVar2 + uVar1);
   }
@@ -13136,31 +13208,31 @@ void __thiscall Json::StyledStreamWriter::normalizeEOL(StyledStreamWriter *this,
 }
 
 
-// ==== 0011beb8  hasCommentForValue  size=84
+// ==== 0011beb8  Json::StyledStreamWriter::hasCommentForValue  size=84
 
 /* Json::StyledStreamWriter::hasCommentForValue(Json::Value const&) */
 
-undefined8 __thiscall
-Json::StyledStreamWriter::hasCommentForValue(StyledStreamWriter *this,Value *param_1)
+bool __thiscall Json::StyledStreamWriter::hasCommentForValue(undefined8 param_1_00,Value *param_2)
 
 {
-  ulong uVar1;
-  undefined8 uVar2;
+  bool bVar1;
   
-  uVar1 = Value::hasComment(param_1,0);
-  if (((uVar1 & 1) == 0) && (uVar1 = Value::hasComment(param_1,1), (uVar1 & 1) == 0)) {
-    uVar2 = Value::hasComment(param_1,2);
-    return uVar2;
+  bVar1 = Value::hasComment(param_2,0);
+  if ((!bVar1) && (bVar1 = Value::hasComment(param_2,1), !bVar1)) {
+    bVar1 = Value::hasComment(param_2,2);
+    return bVar1;
   }
-  return 1;
+  return true;
 }
 
 
-// ==== 0011bf0c  operator<<  size=184
+// ==== 0011bf0c  Json::operator<<  size=184
 
 /* Json::TEMPNAMEPLACEHOLDERVALUE(std::ostream&, Json::Value const&) */
 
-ostream * Json::operator<<(ostream *param_1,Value *param_2)
+undefined8
+Json::operator<<(undefined8 param_1,Value *param_2,undefined8 param_3,undefined8 param_4,
+                undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8)
 
 {
   long lVar1;
@@ -13194,7 +13266,9 @@ ostream * Json::operator<<(ostream *param_1,Value *param_2)
   if (((byte)local_b8[0] & 1) != 0) {
     operator_delete(local_a8);
   }
-  StyledStreamWriter::write((StyledStreamWriter *)&local_a0,param_1,param_2);
+  StyledStreamWriter::write
+            ((StyledStreamWriter *)&local_a0,param_1,param_2,param_4,param_5,param_6,param_7,param_8
+            );
   StyledStreamWriter::~StyledStreamWriter((StyledStreamWriter *)&local_a0);
   if (*(long *)(lVar1 + 0x28) == local_38) {
     return param_1;
@@ -13204,7 +13278,7 @@ ostream * Json::operator<<(ostream *param_1,Value *param_2)
 }
 
 
-// ==== 0011bfc4  ~StyledStreamWriter  size=64
+// ==== 0011bfc4  Json::StyledStreamWriter::~StyledStreamWriter  size=64
 
 /* Json::StyledStreamWriter::~StyledStreamWriter() */
 
@@ -13223,7 +13297,7 @@ void __thiscall Json::StyledStreamWriter::~StyledStreamWriter(StyledStreamWriter
 }
 
 
-// ==== 0011c004  ~FastWriter  size=36
+// ==== 0011c004  Json::FastWriter::~FastWriter  size=36
 
 /* Json::FastWriter::~FastWriter() */
 
@@ -13239,7 +13313,7 @@ void __thiscall Json::FastWriter::~FastWriter(FastWriter *this)
 }
 
 
-// ==== 0011c028  ~FastWriter  size=64
+// ==== 0011c028  Json::FastWriter::~FastWriter  size=64
 
 /* Json::FastWriter::~FastWriter() */
 
@@ -13255,7 +13329,7 @@ void __thiscall Json::FastWriter::~FastWriter(FastWriter *this)
 }
 
 
-// ==== 0011c068  ~StyledWriter  size=36
+// ==== 0011c068  Json::StyledWriter::~StyledWriter  size=36
 
 /* Json::StyledWriter::~StyledWriter() */
 
@@ -13268,7 +13342,7 @@ void __thiscall Json::StyledWriter::~StyledWriter(StyledWriter *this)
 }
 
 
-// ==== 0011c08c  ~ostringstream  size=140
+// ==== 0011c08c  std::ostringstream::~ostringstream  size=140
 
 /* virtual thunk to std::ostringstream::~ostringstream() */
 
@@ -13295,7 +13369,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0011c118  ~ostringstream  size=140
+// ==== 0011c118  std::ostringstream::~ostringstream  size=140
 
 /* std::ostringstream::~ostringstream() */
 
@@ -13321,7 +13395,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0011c1a4  ~ostringstream  size=148
+// ==== 0011c1a4  std::ostringstream::~ostringstream  size=148
 
 /* virtual thunk to std::ostringstream::~ostringstream() */
 
@@ -13349,7 +13423,7 @@ void __thiscall std::ostringstream::~ostringstream(ostringstream *this)
 }
 
 
-// ==== 0011c238  ~stringbuf  size=64
+// ==== 0011c238  std::stringbuf::~stringbuf  size=64
 
 /* std::stringbuf::~stringbuf() */
 
@@ -13365,7 +13439,7 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 0011c278  ~stringbuf  size=72
+// ==== 0011c278  std::stringbuf::~stringbuf  size=72
 
 /* std::stringbuf::~stringbuf() */
 
@@ -13382,12 +13456,12 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 0011c2c0  seekoff  size=244
+// ==== 0011c2c0  std::stringbuf::seekoff  size=244
 
 /* std::stringbuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
 
 undefined1  [16] __thiscall
-std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
+std::stringbuf::seekoff(stringbuf *this,long param_1,int param_2,uint param_3)
 
 {
   ulong uVar1;
@@ -13405,10 +13479,10 @@ std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
     *(ulong *)(this + 0x58) = uVar5;
     uVar4 = uVar5;
   }
-  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
+  if (((param_3 & 0x18) != 0) && ((param_2 != 1 || ((param_3 & 0x18) != 0x18)))) {
     if (uVar4 == 0) {
       lVar7 = 0;
-      if (param_3 != 0) goto LAB_0011c324;
+      if (param_2 != 0) goto LAB_0011c324;
 LAB_0011c310:
       lVar8 = 0;
     }
@@ -13420,12 +13494,12 @@ LAB_0011c310:
         psVar6 = *(stringbuf **)(this + 0x50);
       }
       lVar7 = uVar4 - (long)psVar6;
-      if (param_3 == 0) goto LAB_0011c310;
+      if (param_2 == 0) goto LAB_0011c310;
 LAB_0011c324:
       lVar8 = lVar7;
-      if (param_3 != 2) {
-        if (param_3 != 1) goto LAB_0011c380;
-        if ((param_4 >> 3 & 1) == 0) {
+      if (param_2 != 2) {
+        if (param_2 != 1) goto LAB_0011c380;
+        if ((param_3 >> 3 & 1) == 0) {
           lVar8 = uVar5 - *(long *)(this + 0x28);
         }
         else {
@@ -13437,14 +13511,14 @@ LAB_0011c324:
     uVar3 = 0xffffffffffffffff;
     if (((long)uVar1 < 0) || (lVar7 < (long)uVar1)) goto LAB_0011c384;
     if ((uVar1 == 0) ||
-       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
-        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
-      if ((param_4 >> 3 & 1) != 0) {
+       ((((param_3 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
+        (((param_3 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
+      if ((param_3 >> 3 & 1) != 0) {
         *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar1;
         *(ulong *)(this + 0x20) = uVar4;
       }
       uVar3 = uVar1;
-      if ((param_4 >> 4 & 1) != 0) {
+      if ((param_3 >> 4 & 1) != 0) {
         *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar1;
       }
       goto LAB_0011c384;
@@ -13459,21 +13533,21 @@ LAB_0011c384:
 }
 
 
-// ==== 0011c3b4  seekpos  size=20
+// ==== 0011c3b4  std::stringbuf::seekpos  size=20
 
 /* std::stringbuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
 
-void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_2,undefined8 param_3)
+void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x0011c3c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)this + 0x20))(this,param_3,0);
+  (**(code **)(*(long *)this + 0x20))(this,param_2,0);
   return;
 }
 
 
-// ==== 0011c3c8  underflow  size=80
+// ==== 0011c3c8  std::stringbuf::underflow  size=80
 
 /* std::stringbuf::underflow() */
 
@@ -13503,11 +13577,11 @@ ulong __thiscall std::stringbuf::underflow(stringbuf *this)
 }
 
 
-// ==== 0011c418  pbackfail  size=112
+// ==== 0011c418  std::stringbuf::pbackfail  size=112
 
 /* std::stringbuf::pbackfail(int) */
 
-int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
+uint __thiscall std::stringbuf::pbackfail(stringbuf *this,uint param_1)
 
 {
   ulong uVar1;
@@ -13521,27 +13595,27 @@ int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
   }
   uVar2 = *(ulong *)(this + 0x18);
   if (*(ulong *)(this + 0x10) < uVar2) {
-    if (param_1 == -1) {
+    if (param_1 == 0xffffffff) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       return 0;
     }
-    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xffU))) {
+    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xff))) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       *(char *)(uVar2 - 1) = (char)param_1;
       return param_1;
     }
   }
-  return -1;
+  return 0xffffffff;
 }
 
 
-// ==== 0011c488  overflow  size=384
+// ==== 0011c488  std::stringbuf::overflow  size=384
 
 /* std::stringbuf::overflow(int) */
 
-ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
+ulong __thiscall std::stringbuf::overflow(stringbuf *this,uint param_1)
 
 {
   long lVar1;
@@ -13556,7 +13630,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
   long lVar10;
   stringbuf *local_58;
   
-  if (param_1 == -1) {
+  if (param_1 == 0xffffffff) {
     uVar3 = 0;
   }
   else {
@@ -13630,23 +13704,21 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
 }
 
 
-// ==== 0011c608  __put_character_sequence<char,std::char_traits<char>>  size=304
+// ==== 0011c608  std::__put_character_sequence<char,std::char_traits<char>>  size=304
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::ostream& std::__put_character_sequence<char, std::char_traits<char> >(std::ostream&, char
    const*, unsigned long) */
 
 ostream * std::__put_character_sequence<char,std::char_traits<char>>
-                    (ostream *param_1,char *param_2,ulong param_3)
+                    (ostream *param_1,long param_2,long param_3)
 
 {
   ostream *poVar1;
-  char *pcVar2;
+  long lVar2;
   long lVar3;
   uint uVar4;
   long *plVar5;
-  long lVar6;
-  undefined8 uVar7;
+  long *plVar6;
   sentry local_70 [16];
   id aiStack_60 [8];
   long local_58;
@@ -13656,21 +13728,23 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
   std::ostream::sentry::sentry(local_70,param_1);
   if (local_70[0] != (sentry)0x0) {
     poVar1 = param_1 + *(long *)(*(long *)param_1 + -0x18);
-    uVar7 = *(undefined8 *)(poVar1 + 0x28);
-    pcVar2 = param_2 + param_3;
+    uVar4 = *(uint *)(poVar1 + 0x90);
+    plVar6 = *(long **)(poVar1 + 0x28);
+    lVar2 = param_2 + param_3;
     if ((*(uint *)(poVar1 + 8) & 0xb0) != 0x20) {
-      pcVar2 = param_2;
+      lVar2 = param_2;
     }
-    if (*(int *)(poVar1 + 0x90) == -1) {
+    if (uVar4 == 0xffffffff) {
       std::ios_base::getloc();
       plVar5 = (long *)std::locale::use_facet(aiStack_60);
       uVar4 = (**(code **)(*plVar5 + 0x38))(plVar5,0x20);
       std::locale::~locale((locale *)aiStack_60);
-      *(uint *)(poVar1 + 0x90) = uVar4 & 0xff;
+      uVar4 = uVar4 & 0xff;
+      *(uint *)(poVar1 + 0x90) = uVar4;
     }
-    lVar6 = __pad_and_output<char,std::char_traits<char>>
-                      (uVar7,param_2,pcVar2,param_2 + param_3,poVar1);
-    if (lVar6 == 0) {
+    plVar6 = __pad_and_output<char,std::char_traits<char>>
+                       (plVar6,param_2,lVar2,param_2 + param_3,(long)poVar1,uVar4);
+    if (plVar6 == (long *)0x0) {
       std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
     }
   }
@@ -13683,7 +13757,7 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
 }
 
 
-// ==== 0011c738  __pad_and_output<char,std::char_traits<char>>  size=400
+// ==== 0011c738  std::__pad_and_output<char,std::char_traits<char>>  size=400
 
 /* std::ostreambuf_iterator<char, std::char_traits<char> > std::__pad_and_output<char,
    std::char_traits<char> >(std::ostreambuf_iterator<char, std::char_traits<char> >, char const*,
@@ -13741,9 +13815,9 @@ long * std::__pad_and_output<char,std::char_traits<char>>
       }
       if (uVar3 != __n) goto LAB_0011c88c;
     }
-    param_4 = param_4 - param_3;
-    if ((param_4 < 1) ||
-       (lVar4 = (**(code **)(*param_1 + 0x60))(param_1,param_3,param_4), lVar4 == param_4)) {
+    lVar4 = param_4 - param_3;
+    if ((lVar4 < 1) ||
+       (lVar2 = (**(code **)(*param_1 + 0x60))(param_1,param_3,lVar4), lVar2 == lVar4)) {
       *(undefined8 *)(param_5 + 0x18) = 0;
       goto LAB_0011c890;
     }
@@ -13759,33 +13833,31 @@ LAB_0011c890:
 }
 
 
-// ==== 0011c8c8  str  size=312
+// ==== 0011c8c8  std::stringbuf::str  size=312
 
 /* std::stringbuf::str() const */
 
-void std::stringbuf::str(void)
+void std::stringbuf::str(ulong *param_1,long param_2)
 
 {
-  long in_x0;
-  ulong *in_x8;
   undefined1 *puVar1;
   ulong uVar2;
   undefined1 *puVar3;
   undefined1 *puVar4;
   ulong uVar5;
   
-  if ((*(uint *)(in_x0 + 0x60) >> 4 & 1) == 0) {
-    if ((*(uint *)(in_x0 + 0x60) >> 3 & 1) == 0) {
-      *in_x8 = 0;
-      in_x8[1] = 0;
-      in_x8[2] = 0;
+  if ((*(uint *)(param_2 + 0x60) >> 4 & 1) == 0) {
+    if ((*(uint *)(param_2 + 0x60) >> 3 & 1) == 0) {
+      *param_1 = 0;
+      param_1[1] = 0;
+      param_1[2] = 0;
       return;
     }
-    puVar3 = *(undefined1 **)(in_x0 + 0x10);
-    puVar4 = *(undefined1 **)(in_x0 + 0x20);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar3 = *(undefined1 **)(param_2 + 0x10);
+    puVar4 = *(undefined1 **)(param_2 + 0x20);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar5 = (long)puVar4 - (long)puVar3;
     if (0xffffffffffffffef < uVar5) {
 LAB_0011c9f8:
@@ -13793,15 +13865,15 @@ LAB_0011c9f8:
       std::__basic_string_common<true>::__throw_length_error();
     }
     if (uVar5 < 0x17) {
-      puVar1 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar5 << 1);
+      puVar1 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar5 << 1);
     }
     else {
       uVar2 = uVar5 + 0x10 & 0xfffffffffffffff0;
       puVar1 = (undefined1 *)operator_new(uVar2);
-      in_x8[1] = uVar5;
-      in_x8[2] = (ulong)puVar1;
-      *in_x8 = uVar2 | 1;
+      param_1[1] = uVar5;
+      param_1[2] = (ulong)puVar1;
+      *param_1 = uVar2 | 1;
     }
     for (; puVar3 != puVar4; puVar3 = puVar3 + 1) {
       *puVar1 = *puVar3;
@@ -13809,28 +13881,28 @@ LAB_0011c9f8:
     }
   }
   else {
-    puVar4 = *(undefined1 **)(in_x0 + 0x30);
-    puVar3 = *(undefined1 **)(in_x0 + 0x58);
-    if (*(undefined1 **)(in_x0 + 0x58) < puVar4) {
-      *(undefined1 **)(in_x0 + 0x58) = puVar4;
+    puVar4 = *(undefined1 **)(param_2 + 0x30);
+    puVar3 = *(undefined1 **)(param_2 + 0x58);
+    if (*(undefined1 **)(param_2 + 0x58) < puVar4) {
+      *(undefined1 **)(param_2 + 0x58) = puVar4;
       puVar3 = puVar4;
     }
-    puVar4 = *(undefined1 **)(in_x0 + 0x28);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar4 = *(undefined1 **)(param_2 + 0x28);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar5 = (long)puVar3 - (long)puVar4;
     if (0xffffffffffffffef < uVar5) goto LAB_0011c9f8;
     if (uVar5 < 0x17) {
-      puVar1 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar5 << 1);
+      puVar1 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar5 << 1);
     }
     else {
       uVar2 = uVar5 + 0x10 & 0xfffffffffffffff0;
       puVar1 = (undefined1 *)operator_new(uVar2);
-      in_x8[1] = uVar5;
-      in_x8[2] = (ulong)puVar1;
-      *in_x8 = uVar2 | 1;
+      param_1[1] = uVar5;
+      param_1[2] = (ulong)puVar1;
+      *param_1 = uVar2 | 1;
     }
     for (; puVar4 != puVar3; puVar4 = puVar4 + 1) {
       *puVar1 = *puVar4;
@@ -13842,7 +13914,7 @@ LAB_0011c9f8:
 }
 
 
-// ==== 0011ca00  __push_back_slow_path<std::string_const&>  size=336
+// ==== 0011ca00  std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std::string_const&>  size=336
 
 /* void std::vector<std::string, std::allocator<std::string > >::__push_back_slow_path<std::string
    const&>(std::string const&) */
@@ -13855,7 +13927,7 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
   ulong uVar1;
   string *psVar2;
   long lVar3;
-  ulong uVar4;
+  long lVar4;
   ulong uVar5;
   ulong uVar6;
   long lVar7;
@@ -13869,8 +13941,8 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
   
   lVar3 = tpidr_el0;
   local_38 = *(long *)(lVar3 + 0x28);
-  uVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
-  uVar1 = uVar4 + 1;
+  lVar4 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
+  uVar1 = lVar4 + 1;
   if (uVar1 < 0xaaaaaaaaaaaaaab) {
     lVar7 = *(long *)(this + 0x10) - *(long *)this >> 3;
     uVar6 = 0xaaaaaaaaaaaaaaa;
@@ -13879,8 +13951,8 @@ std::vector<std::string,std::allocator<std::string>>::__push_back_slow_path<std:
       uVar6 = uVar5;
     }
     __split_buffer<std::string,std::allocator<std::string>&>::__split_buffer
-              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,uVar4,
-               (allocator *)(this + 0x10));
+              ((__split_buffer<std::string,std::allocator<std::string>&> *)&local_60,uVar6,lVar4,
+               this + 0x10);
     std::string::string(local_50,param_1);
     psVar2 = local_50 + 0x18;
     local_60 = *(string **)this;
@@ -13929,4 +14001,5 @@ void FUN_0011cb50(void)
   (*(code *)PTR_0011ef08)();
   return;
 }
+
 

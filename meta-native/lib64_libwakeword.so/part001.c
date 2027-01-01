@@ -19,7 +19,7 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00105038  getKWSEngineObject  size=108
+// ==== 00105038  WakeWord::getKWSEngineObject  size=108
 
 /* WakeWord::getKWSEngineObject(void (*)(facebook::langtech::kws::KWSEngineBase*,
    facebook::langtech::kws::KWSResult), int, char const*, double, void*, void
@@ -27,26 +27,25 @@ void __emutls_unregister_key(void)
 
 void __thiscall
 WakeWord::getKWSEngineObject
-          (WakeWord *this,_func_void_KWSEngineBase_ptr_KWSResult *param_1,int param_2,char *param_3,
-          double param_4,void *param_5,_func_void_KWSEngineBase_ptr_KWSResult *param_6)
+          (undefined8 *param_1,double param_2,WakeWord *this,uint param_4_00,char *param_5_00,
+          void *param_6,_func_void_KWSEngineBase_ptr_KWSResult *param_7)
 
 {
   undefined *puVar1;
   long lVar2;
   long *plVar3;
-  long *in_x8;
   
-  if ((uint)param_1 < 3) {
+  if (param_4_00 < 3) {
     lVar2 = facebook::langtech::kws::createKWSEngineObject
-                      ((&PTR_s__vendor_etc_assistant_kwsEngine__00108d48)[(int)(uint)param_1],
-                       (_func_void_KWSEngineBase_ptr_KWSResult *)this,(char *)(ulong)(uint)param_2,
-                       param_4,param_3,(_func_void_KWSEngineBase_ptr_KWSResult *)param_5);
-    *in_x8 = lVar2;
+                      ((&PTR_s__vendor_etc_assistant_kwsEngine__00108d48)[(int)param_4_00],
+                       (_func_void_KWSEngineBase_ptr_KWSResult *)this,param_5_00,param_2,param_6,
+                       param_7);
+    *param_1 = lVar2;
     plVar3 = (long *)operator_new(0x20);
     puVar1 = PTR_vtable_00108f60;
     plVar3[2] = 0;
     plVar3[3] = lVar2;
-    in_x8[1] = (long)plVar3;
+    param_1[1] = plVar3;
     *plVar3 = (long)(puVar1 + 0x10);
     plVar3[1] = 0;
     return;
@@ -56,16 +55,16 @@ WakeWord::getKWSEngineObject
 }
 
 
-// ==== 001050a4  fallbackKWSEngineInfo  size=120
+// ==== 001050a4  WakeWord::fallbackKWSEngineInfo  size=120
 
 /* WakeWord::fallbackKWSEngineInfo(char const*, char const*) */
 
-void WakeWord::fallbackKWSEngineInfo(char *param_1,char *param_2)
+void WakeWord::fallbackKWSEngineInfo(undefined8 *param_1_00,char *param_2,char *param_3)
 
 {
   long lVar1;
-  double local_48;
-  double local_40;
+  undefined8 local_48;
+  undefined8 local_40;
   char *pcStack_38;
   char *local_30;
   long local_28;
@@ -73,17 +72,17 @@ void WakeWord::fallbackKWSEngineInfo(char *param_1,char *param_2)
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
   local_30 = "unknown";
-  if (param_1 != (char *)0x0) {
-    local_30 = param_1;
+  if (param_2 != (char *)0x0) {
+    local_30 = param_2;
   }
   pcStack_38 = "unknown";
-  if (param_2 != (char *)0x0) {
-    pcStack_38 = param_2;
+  if (param_3 != (char *)0x0) {
+    pcStack_38 = param_3;
   }
-  local_40 = 0.0;
-  local_48 = 0.0;
+  local_40 = 0;
+  local_48 = 0;
   std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_const*,double,double>
-            (&local_30,&pcStack_38,&local_40,&local_48);
+            (param_1_00,&local_30,&pcStack_38,&local_40,&local_48);
   if (*(long *)(lVar1 + 0x28) == local_28) {
     return;
   }
@@ -92,67 +91,74 @@ void WakeWord::fallbackKWSEngineInfo(char *param_1,char *param_2)
 }
 
 
-// ==== 0010511c  getDoubleValue  size=168
+// ==== 0010511c  WakeWord::getDoubleValue  size=168
 
 /* WakeWord::getDoubleValue(char const*, char const*, Json::Value const&, char const*, double) */
 
 undefined1  [16]
-WakeWord::getDoubleValue(char *param_1,char *param_2,Value *param_3,char *param_4,double param_5)
+WakeWord::getDoubleValue
+          (undefined1 param_1_00 [16],undefined8 param_2,undefined8 param_3,char *param_4,
+          undefined8 param_5)
 
 {
-  ulong uVar1;
-  undefined8 in_register_00005008;
-  undefined1 auVar2 [16];
+  undefined1 auVar1 [16];
+  ulong uVar2;
+  undefined8 uVar3;
   
-  uVar1 = Json::Value::isMember((char *)param_3);
-  if ((uVar1 & 1) != 0) {
-    Json::Value::operator[]((char *)param_3);
-    uVar1 = Json::Value::isDouble();
-    if ((uVar1 & 1) != 0) {
-      Json::Value::operator[]((char *)param_3);
-      auVar2 = Json::Value::asDouble();
-      return auVar2;
+  uVar3 = param_1_00._8_8_;
+  uVar2 = Json::Value::isMember(param_4);
+  if ((uVar2 & 1) != 0) {
+    Json::Value::operator[](param_4);
+    uVar2 = Json::Value::isDouble();
+    if ((uVar2 & 1) != 0) {
+      Json::Value::operator[](param_4);
+      auVar1 = Json::Value::asDouble();
+      return auVar1;
     }
   }
   __android_log_print(5,"KWSWakeWord",
                       "KWSEngineInfo: %s locale \'%s\' does not have a valid value for \'%s\'",
-                      param_1,param_2,param_4);
-  auVar2._8_8_ = in_register_00005008;
-  auVar2._0_8_ = param_5;
-  return auVar2;
+                      param_2,param_3,param_5);
+  auVar1._8_8_ = uVar3;
+  auVar1._0_8_ = param_1_00._0_8_;
+  return auVar1;
 }
 
 
-// ==== 001051c4  getKWSEngineInfoFromFile  size=1388
+// ==== 001051c4  WakeWord::getKWSEngineInfoFromFile  size=1388
 
 /* WakeWord::getKWSEngineInfoFromFile(char const*, char const*, char const*, double) */
 
-void WakeWord::getKWSEngineInfoFromFile(char *param_1,char *param_2,char *param_3,double param_4)
+void WakeWord::getKWSEngineInfoFromFile
+               (undefined8 *param_1_00,undefined **param_2,char *param_3,undefined **param_4,
+               undefined **param_5)
 
 {
   long lVar1;
   undefined *puVar2;
   ulong uVar3;
-  Value *pVVar4;
+  char *pcVar4;
   undefined *puVar5;
-  char *pcVar6;
-  char *local_440 [2];
+  undefined **ppuVar6;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined **local_440 [2];
   void *local_430;
-  double local_428 [5];
-  double local_400 [2];
+  undefined8 local_428 [5];
+  ulong local_400 [2];
   char *local_3f0;
-  char *local_3e8;
-  char *pcStack_3e0;
-  double local_3d8;
-  double local_3d0;
-  char *local_3c8;
-  char *local_3c0 [6];
+  undefined **local_3e8;
+  undefined **ppuStack_3e0;
+  undefined8 local_3d8;
+  undefined8 local_3d0;
+  undefined **local_3c8;
+  undefined **local_3c0 [6];
   __deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>> a_Stack_390 [48];
   byte local_360;
   void *local_350;
   byte local_320;
   void *local_310;
-  char *local_300;
+  undefined **local_300;
   undefined8 uStack_2f8;
   undefined *local_2f0;
   undefined *local_2e8 [8];
@@ -164,7 +170,7 @@ void WakeWord::getKWSEngineInfoFromFile(char *param_1,char *param_2,char *param_
   undefined *local_280 [17];
   undefined8 local_1f8;
   undefined4 local_1f0;
-  char *local_1e0;
+  undefined **local_1e0;
   undefined8 uStack_1d8;
   filebuf afStack_1d0 [120];
   FILE *local_158;
@@ -176,43 +182,43 @@ void WakeWord::getKWSEngineInfoFromFile(char *param_1,char *param_2,char *param_
   
   lVar1 = tpidr_el0;
   local_88 = *(long *)(lVar1 + 0x28);
-  local_3e8 = param_3;
-  pcStack_3e0 = param_2;
-  if (param_1 == (char *)0x0) {
+  local_3e8 = param_5;
+  ppuStack_3e0 = param_4;
+  if (param_3 == (char *)0x0) {
     __android_log_print(6,"KWSWakeWord","Unable to read KWSEngineInfo: filename cannot be null");
-    local_300 = "unknown";
+    local_300 = (undefined **)0x10352d;
     local_1e0 = local_300;
-    if (param_2 != (char *)0x0) {
-      local_1e0 = param_2;
+    if (param_4 != (undefined **)0x0) {
+      local_1e0 = param_4;
     }
-    if (param_3 != (char *)0x0) {
-      local_300 = param_3;
+    if (param_5 != (undefined **)0x0) {
+      local_300 = param_5;
     }
   }
   else {
-    if (param_3 != (char *)0x0) {
+    if (param_5 != (undefined **)0x0) {
       local_128[0] = PTR_construction_vtable_00108f68 + 0x40;
-      local_1e0 = PTR_construction_vtable_00108f68 + 0x18;
+      local_1e0 = (undefined **)(PTR_construction_vtable_00108f68 + 0x18);
       uStack_1d8 = 0;
       std::ios_base::init((ios *)local_128);
       puVar5 = PTR_vtable_00108f70;
       local_98 = 0xffffffff;
-      local_1e0 = PTR_vtable_00108f70 + 0x18;
+      local_1e0 = (undefined **)(PTR_vtable_00108f70 + 0x18);
       local_128[0] = PTR_vtable_00108f70 + 0x40;
       local_a0 = 0;
       std::filebuf::filebuf(afStack_1d0);
-      if ((local_158 == (FILE *)0x0) && (local_158 = fopen(param_1,"r"), local_158 != (FILE *)0x0))
+      if ((local_158 == (FILE *)0x0) && (local_158 = fopen(param_3,"r"), local_158 != (FILE *)0x0))
       {
         local_138 = 8;
 LAB_001053b8:
         puVar2 = PTR_vtable_00108f78;
         local_280[0] = PTR_construction_vtable_00108f80 + 0x40;
-        local_300 = PTR_construction_vtable_00108f80 + 0x18;
+        local_300 = (undefined **)(PTR_construction_vtable_00108f80 + 0x18);
         puVar5 = PTR_vtable_00108f78 + 0x40;
         uStack_2f8 = 0;
         local_2f0 = puVar5;
         std::ios_base::init((ios *)local_280);
-        local_300 = puVar2 + 0x18;
+        local_300 = (undefined **)(puVar2 + 0x18);
         local_280[0] = puVar2 + 0x68;
         local_1f0 = 0xffffffff;
         local_1f8 = 0;
@@ -225,65 +231,69 @@ LAB_001053b8:
         local_298 = (void *)0x0;
         local_288 = 0x18;
         std::ostream::operator<<((ostream *)&local_2f0,(streambuf *)afStack_1d0);
-        std::stringbuf::str();
-        pcVar6 = (char *)((ulong)local_400 | 1);
-        if (((ulong)local_400[0] & 1) != 0) {
-          pcVar6 = local_3f0;
+        std::stringbuf::str(local_400,(long)local_2e8);
+        pcVar4 = (char *)((ulong)local_400 | 1);
+        if ((local_400[0] & 1) != 0) {
+          pcVar4 = local_3f0;
         }
         Json::Value::Value((Value *)local_428,0);
         Json::Reader::Reader((Reader *)local_3c0);
-        std::string::string<decltype(nullptr)>((string *)local_440,pcVar6);
+        std::string::string<decltype(nullptr)>((string *)local_440,pcVar4);
         uVar3 = Json::Reader::parse((string *)local_3c0,(Value *)local_440,SUB81(local_428,0));
         if (((byte)local_440[0]._0_1_ & 1) != 0) {
           operator_delete(local_430);
         }
         if (((uVar3 & 1) == 0) ||
-           (uVar3 = Json::Value::isObject(), pcVar6 = local_3e8, (uVar3 & 1) == 0)) {
+           (uVar3 = Json::Value::isObject(), ppuVar6 = local_3e8, (uVar3 & 1) == 0)) {
           __android_log_print(6,"KWSWakeWord","Unable to read KWSEngineInfo: %s is not a JSON file",
-                              param_1);
-          local_440[0] = "unknown";
-          if (local_3e8 != (char *)0x0) {
+                              param_3);
+          local_440[0] = (undefined **)"unknown";
+          if (local_3e8 != (undefined **)0x0) {
             local_440[0] = local_3e8;
           }
-          local_3c8 = "unknown";
-          if (pcStack_3e0 != (char *)0x0) {
-            local_3c8 = pcStack_3e0;
+          local_3c8 = (undefined **)"unknown";
+          if (ppuStack_3e0 != (undefined **)0x0) {
+            local_3c8 = ppuStack_3e0;
           }
-          local_3d0 = 0.0;
-          local_3d8 = 0.0;
+          local_3d0 = 0;
+          local_3d8 = 0;
           std::shared_ptr<WakeWord::KWSEngineInfo>::
           make_shared<char_const*,char_const*,double,double>
-                    (local_440,&local_3c8,&local_3d0,&local_3d8);
+                    (param_1_00,local_440,&local_3c8,&local_3d0,&local_3d8);
         }
         else {
-          local_440[0] = (char *)0x0;
-          local_3c8 = (char *)0x0;
+          local_440[0] = (undefined **)0x0;
+          local_3c8 = (undefined **)0x0;
           uVar3 = Json::Value::isMember((char *)local_428);
           if ((uVar3 & 1) == 0) {
 LAB_001055d0:
             __android_log_print(6,"KWSWakeWord",
                                 "Unable to read KWSEngineInfo: %s does not have \'%s\' entry",
-                                param_1,pcVar6);
+                                param_3,ppuVar6);
           }
           else {
             Json::Value::operator[]((char *)local_428);
             uVar3 = Json::Value::isObject();
-            pcVar6 = local_3e8;
+            ppuVar6 = local_3e8;
             if ((uVar3 & 1) == 0) goto LAB_001055d0;
-            pVVar4 = (Value *)Json::Value::operator[]((char *)local_428);
-            local_440[0] = (char *)getDoubleValue(param_1,local_3e8,pVVar4,
-                                                  *(char **)PTR_kDetectionThresholdKey_00108f90,
-                                                  (double)local_440[0]);
-            local_3c8 = (char *)getDoubleValue(param_1,local_3e8,pVVar4,
-                                               *(char **)PTR_kNearMissThresholdKey_00108f98,
-                                               (double)local_3c8);
+            pcVar4 = (char *)Json::Value::operator[]((char *)local_428);
+            auVar7._8_8_ = 0;
+            auVar7._0_8_ = local_440[0];
+            auVar7 = getDoubleValue(auVar7,param_3,local_3e8,pcVar4,
+                                    *(undefined8 *)PTR_kDetectionThresholdKey_00108f90);
+            local_440[0] = auVar7._0_8_;
+            auVar8._8_8_ = 0;
+            auVar8._0_8_ = local_3c8;
+            auVar7 = getDoubleValue(auVar8,param_3,local_3e8,pcVar4,
+                                    *(undefined8 *)PTR_kNearMissThresholdKey_00108f98);
+            local_3c8 = auVar7._0_8_;
           }
-          if (0.0 < param_4) {
-            local_440[0] = (char *)param_4;
+          if (0.0 < (double)param_2) {
+            local_440[0] = param_2;
           }
           std::shared_ptr<WakeWord::KWSEngineInfo>::
           make_shared<char_const*&,char_const*&,double&,double&>
-                    (&pcStack_3e0,&local_3e8,(double *)local_440,(double *)&local_3c8);
+                    (param_1_00,&ppuStack_3e0,&local_3e8,local_440,&local_3c8);
         }
         if ((local_320 & 1) != 0) {
           operator_delete(local_310);
@@ -296,10 +306,10 @@ LAB_001055d0:
         std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base
                   ((__deque_base<Json::Value*,std::allocator<Json::Value*>> *)local_3c0);
         Json::Value::~Value((Value *)local_428);
-        if (((ulong)local_400[0] & 1) != 0) {
+        if ((local_400[0] & 1) != 0) {
           operator_delete(local_3f0);
         }
-        local_300 = puVar2 + 0x18;
+        local_300 = (undefined **)(puVar2 + 0x18);
         local_2f0 = puVar2 + 0x40;
         local_280[0] = puVar2 + 0x68;
         local_2e8[0] = PTR_vtable_00108f88 + 0x10;
@@ -312,24 +322,24 @@ LAB_001055d0:
         puVar5 = PTR_vtable_00108f70;
       }
       else {
-        std::ios_base::clear((int)&local_1e0 + (int)*(undefined8 *)(local_1e0 + -0x18));
+        std::ios_base::clear((int)&local_1e0 + (int)local_1e0[-3]);
         if (local_158 != (FILE *)0x0) goto LAB_001053b8;
         __android_log_print(6,"KWSWakeWord","Unable to read KWSEngineInfo: Cannot open open %s",
-                            param_1);
-        local_300 = "unknown";
-        if (pcStack_3e0 != (char *)0x0) {
-          local_300 = pcStack_3e0;
+                            param_3);
+        local_300 = (undefined **)"unknown";
+        if (ppuStack_3e0 != (undefined **)0x0) {
+          local_300 = ppuStack_3e0;
         }
-        local_3c0[0] = "unknown";
-        if (local_3e8 != (char *)0x0) {
+        local_3c0[0] = (undefined **)"unknown";
+        if (local_3e8 != (undefined **)0x0) {
           local_3c0[0] = local_3e8;
         }
-        local_428[0] = 0.0;
-        local_400[0] = 0.0;
+        local_428[0] = 0;
+        local_400[0] = 0;
         std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_const*,double,double>
-                  (&local_300,local_3c0,local_428,local_400);
+                  (param_1_00,&local_300,local_3c0,local_428,local_400);
       }
-      local_1e0 = puVar5 + 0x18;
+      local_1e0 = (undefined **)(puVar5 + 0x18);
       local_128[0] = puVar5 + 0x40;
       std::filebuf::~filebuf(afStack_1d0);
       std::istream::~istream((istream *)&local_1e0);
@@ -337,16 +347,16 @@ LAB_001055d0:
       goto LAB_001056f8;
     }
     __android_log_print(6,"KWSWakeWord","Unable to read KWSEngineInfo: Locale cannot be null");
-    local_1e0 = "unknown";
-    if (param_2 != (char *)0x0) {
-      local_1e0 = param_2;
+    local_1e0 = (undefined **)0x10352d;
+    if (param_4 != (undefined **)0x0) {
+      local_1e0 = param_4;
     }
-    local_300 = "unknown";
+    local_300 = (undefined **)0x10352d;
   }
-  local_3c0[0] = (char *)0x0;
-  local_428[0] = 0.0;
+  local_3c0[0] = (undefined **)0x0;
+  local_428[0] = 0;
   std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_const*,double,double>
-            (&local_1e0,&local_300,(double *)local_3c0,local_428);
+            (param_1_00,&local_1e0,&local_300,local_3c0,local_428);
 LAB_001056f8:
   if (*(long *)(lVar1 + 0x28) == local_88) {
     return;
@@ -356,7 +366,7 @@ LAB_001056f8:
 }
 
 
-// ==== 00105730  string<decltype(nullptr)>  size=152
+// ==== 00105730  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -411,7 +421,7 @@ LAB_001057ac:
 }
 
 
-// ==== 001057c8  ~stringstream  size=140
+// ==== 001057c8  std::stringstream::~stringstream  size=140
 
 /* std::stringstream::~stringstream() */
 
@@ -439,7 +449,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105854  ~ifstream  size=84
+// ==== 00105854  std::ifstream::~ifstream  size=84
 
 /* std::ifstream::~ifstream() */
 
@@ -458,61 +468,64 @@ void __thiscall std::ifstream::~ifstream(ifstream *this)
 }
 
 
-// ==== 001058a8  getKWSEngineInfo  size=100
+// ==== 001058a8  WakeWord::getKWSEngineInfo  size=100
 
 /* WakeWord::getKWSEngineInfo(int, char const*, double) */
 
-void WakeWord::getKWSEngineInfo(int param_1,char *param_2,double param_3)
+void WakeWord::getKWSEngineInfo
+               (undefined8 *param_1_00,undefined **param_2,int param_3,undefined **param_4)
 
 {
-  if (param_1 == 2) {
-    getKWSEngineInfoFromFile("/vendor/etc/assistant/kwsEngine_ng.json","WWnextgen",param_2,param_3);
+  if (param_3 == 2) {
+    getKWSEngineInfoFromFile
+              (param_1_00,param_2,"/vendor/etc/assistant/kwsEngine_ng.json",
+               (undefined **)"WWnextgen",param_4);
     return;
   }
-  if (param_1 != 1) {
-    if (param_1 == 0) {
-      getKWSEngineInfoFromFile("/vendor/etc/assistant/kwsEngine_vad.json","",param_2,param_3);
+  if (param_3 != 1) {
+    if (param_3 == 0) {
+      getKWSEngineInfoFromFile
+                (param_1_00,param_2,"/vendor/etc/assistant/kwsEngine_vad.json",
+                 (undefined **)&DAT_00103662,param_4);
       return;
     }
                     /* WARNING: Subroutine does not return */
     exit(1);
   }
-  getKWSEngineInfoFromFile("/vendor/etc/assistant/kwsEngine.json","HEY_FACEBOOK",param_2,param_3);
+  getKWSEngineInfoFromFile
+            (param_1_00,param_2,"/vendor/etc/assistant/kwsEngine.json",(undefined **)"HEY_FACEBOOK",
+             param_4);
   return;
 }
 
 
-// ==== 0010590c  getKWSEngineObjectWithInfo  size=132
+// ==== 0010590c  WakeWord::getKWSEngineObjectWithInfo  size=132
 
 /* WakeWord::getKWSEngineObjectWithInfo(void (*)(facebook::langtech::kws::KWSEngineBase*,
    facebook::langtech::kws::KWSResult), int, char const*, double, void*, void
    (*)(facebook::langtech::kws::KWSEngineBase*, facebook::langtech::kws::KWSResult)) */
 
 void WakeWord::getKWSEngineObjectWithInfo
-               (_func_void_KWSEngineBase_ptr_KWSResult *param_1,int param_2,char *param_3,
-               double param_4,void *param_5,_func_void_KWSEngineBase_ptr_KWSResult *param_6)
+               (undefined8 *param_1_00,undefined **param_2,WakeWord *param_3,uint param_4,
+               undefined **param_5,void *param_6,_func_void_KWSEngineBase_ptr_KWSResult *param_7)
 
 {
   long lVar1;
-  _func_void_KWSEngineBase_ptr_KWSResult *in_x5;
-  undefined8 *in_x8;
-  long lVar2;
   undefined8 local_70;
   undefined8 uStack_68;
   undefined8 uStack_60;
   undefined8 uStack_58;
+  long local_48;
   
   lVar1 = tpidr_el0;
-  lVar2 = *(long *)(lVar1 + 0x28);
-  getKWSEngineObject((WakeWord *)param_1,
-                     (_func_void_KWSEngineBase_ptr_KWSResult *)(ulong)(uint)param_2,(int)param_3,
-                     (char *)param_5,param_4,param_6,in_x5);
-  getKWSEngineInfo(param_2,param_3,param_4);
-  in_x8[1] = uStack_68;
-  *in_x8 = local_70;
-  in_x8[3] = uStack_58;
-  in_x8[2] = uStack_60;
-  if (*(long *)(lVar1 + 0x28) == lVar2) {
+  local_48 = *(long *)(lVar1 + 0x28);
+  getKWSEngineObject(&local_70,(double)param_2,param_3,param_4,(char *)param_5,param_6,param_7);
+  getKWSEngineInfo(&uStack_60,param_2,param_4,param_5);
+  param_1_00[1] = uStack_68;
+  *param_1_00 = local_70;
+  param_1_00[3] = uStack_58;
+  param_1_00[2] = uStack_60;
+  if (*(long *)(lVar1 + 0x28) == local_48) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -520,7 +533,7 @@ void WakeWord::getKWSEngineObjectWithInfo
 }
 
 
-// ==== 00105990  deleteKWSEngineObject  size=4
+// ==== 00105990  WakeWord::deleteKWSEngineObject  size=4
 
 /* WakeWord::deleteKWSEngineObject(facebook::langtech::kws::KWSEngineBase*) */
 
@@ -532,7 +545,7 @@ void WakeWord::deleteKWSEngineObject(KWSEngineBase *param_1)
 }
 
 
-// ==== 00105994  ~__deque_base  size=72
+// ==== 00105994  std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::~__deque_base  size=72
 
 /* std::__deque_base<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>
    >::~__deque_base() */
@@ -557,7 +570,7 @@ std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo
 }
 
 
-// ==== 001059dc  clear  size=300
+// ==== 001059dc  std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo>>::clear  size=300
 
 /* std::__deque_base<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo> >::clear() */
 
@@ -619,7 +632,7 @@ std::__deque_base<Json::Reader::ErrorInfo,std::allocator<Json::Reader::ErrorInfo
 }
 
 
-// ==== 00105b08  ~__split_buffer  size=48
+// ==== 00105b08  std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorInfo*>>::~__split_buffer  size=48
 
 /* std::__split_buffer<Json::Reader::ErrorInfo*, std::allocator<Json::Reader::ErrorInfo*>
    >::~__split_buffer() */
@@ -644,7 +657,7 @@ std::__split_buffer<Json::Reader::ErrorInfo*,std::allocator<Json::Reader::ErrorI
 }
 
 
-// ==== 00105b38  ~__deque_base  size=72
+// ==== 00105b38  std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base  size=72
 
 /* std::__deque_base<Json::Value*, std::allocator<Json::Value*> >::~__deque_base() */
 
@@ -667,7 +680,7 @@ std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::~__deque_base
 }
 
 
-// ==== 00105b80  clear  size=224
+// ==== 00105b80  std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::clear  size=224
 
 /* std::__deque_base<Json::Value*, std::allocator<Json::Value*> >::clear() */
 
@@ -719,7 +732,7 @@ std::__deque_base<Json::Value*,std::allocator<Json::Value*>>::clear
 }
 
 
-// ==== 00105c60  ~__split_buffer  size=48
+// ==== 00105c60  std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::~__split_buffer  size=48
 
 /* std::__split_buffer<Json::Value**, std::allocator<Json::Value**> >::~__split_buffer() */
 
@@ -742,7 +755,7 @@ std::__split_buffer<Json::Value**,std::allocator<Json::Value**>>::~__split_buffe
 }
 
 
-// ==== 00105c90  ~stringstream  size=140
+// ==== 00105c90  std::stringstream::~stringstream  size=140
 
 /* non-virtual thunk to std::stringstream::~stringstream() */
 
@@ -768,7 +781,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105d1c  ~stringstream  size=148
+// ==== 00105d1c  std::stringstream::~stringstream  size=148
 
 /* virtual thunk to std::stringstream::~stringstream() */
 
@@ -797,7 +810,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105db0  ~stringstream  size=148
+// ==== 00105db0  std::stringstream::~stringstream  size=148
 
 /* std::stringstream::~stringstream() */
 
@@ -826,7 +839,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105e44  ~stringstream  size=148
+// ==== 00105e44  std::stringstream::~stringstream  size=148
 
 /* non-virtual thunk to std::stringstream::~stringstream() */
 
@@ -855,7 +868,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105ed8  ~stringstream  size=156
+// ==== 00105ed8  std::stringstream::~stringstream  size=156
 
 /* virtual thunk to std::stringstream::~stringstream() */
 
@@ -885,7 +898,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00105f74  ~stringbuf  size=64
+// ==== 00105f74  std::stringbuf::~stringbuf  size=64
 
 /* std::stringbuf::~stringbuf() */
 
@@ -901,7 +914,7 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 00105fb4  ~stringbuf  size=72
+// ==== 00105fb4  std::stringbuf::~stringbuf  size=72
 
 /* std::stringbuf::~stringbuf() */
 
@@ -918,12 +931,12 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 00105ffc  seekoff  size=244
+// ==== 00105ffc  std::stringbuf::seekoff  size=244
 
 /* std::stringbuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
 
 undefined1  [16] __thiscall
-std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
+std::stringbuf::seekoff(stringbuf *this,long param_1,int param_2,uint param_3)
 
 {
   ulong uVar1;
@@ -941,10 +954,10 @@ std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
     *(ulong *)(this + 0x58) = uVar5;
     uVar4 = uVar5;
   }
-  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
+  if (((param_3 & 0x18) != 0) && ((param_2 != 1 || ((param_3 & 0x18) != 0x18)))) {
     if (uVar4 == 0) {
       lVar7 = 0;
-      if (param_3 != 0) goto LAB_00106060;
+      if (param_2 != 0) goto LAB_00106060;
 LAB_0010604c:
       lVar8 = 0;
     }
@@ -956,12 +969,12 @@ LAB_0010604c:
         psVar6 = *(stringbuf **)(this + 0x50);
       }
       lVar7 = uVar4 - (long)psVar6;
-      if (param_3 == 0) goto LAB_0010604c;
+      if (param_2 == 0) goto LAB_0010604c;
 LAB_00106060:
       lVar8 = lVar7;
-      if (param_3 != 2) {
-        if (param_3 != 1) goto LAB_001060bc;
-        if ((param_4 >> 3 & 1) == 0) {
+      if (param_2 != 2) {
+        if (param_2 != 1) goto LAB_001060bc;
+        if ((param_3 >> 3 & 1) == 0) {
           lVar8 = uVar5 - *(long *)(this + 0x28);
         }
         else {
@@ -973,14 +986,14 @@ LAB_00106060:
     uVar3 = 0xffffffffffffffff;
     if (((long)uVar1 < 0) || (lVar7 < (long)uVar1)) goto LAB_001060c0;
     if ((uVar1 == 0) ||
-       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
-        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
-      if ((param_4 >> 3 & 1) != 0) {
+       ((((param_3 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
+        (((param_3 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
+      if ((param_3 >> 3 & 1) != 0) {
         *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar1;
         *(ulong *)(this + 0x20) = uVar4;
       }
       uVar3 = uVar1;
-      if ((param_4 >> 4 & 1) != 0) {
+      if ((param_3 >> 4 & 1) != 0) {
         *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar1;
       }
       goto LAB_001060c0;
@@ -995,21 +1008,21 @@ LAB_001060c0:
 }
 
 
-// ==== 001060f0  seekpos  size=20
+// ==== 001060f0  std::stringbuf::seekpos  size=20
 
 /* std::stringbuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
 
-void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_2,undefined8 param_3)
+void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x00106100. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)this + 0x20))(this,param_3,0);
+  (**(code **)(*(long *)this + 0x20))(this,param_2,0);
   return;
 }
 
 
-// ==== 00106104  underflow  size=80
+// ==== 00106104  std::stringbuf::underflow  size=80
 
 /* std::stringbuf::underflow() */
 
@@ -1039,11 +1052,11 @@ ulong __thiscall std::stringbuf::underflow(stringbuf *this)
 }
 
 
-// ==== 00106154  pbackfail  size=112
+// ==== 00106154  std::stringbuf::pbackfail  size=112
 
 /* std::stringbuf::pbackfail(int) */
 
-int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
+uint __thiscall std::stringbuf::pbackfail(stringbuf *this,uint param_1)
 
 {
   ulong uVar1;
@@ -1057,27 +1070,27 @@ int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
   }
   uVar2 = *(ulong *)(this + 0x18);
   if (*(ulong *)(this + 0x10) < uVar2) {
-    if (param_1 == -1) {
+    if (param_1 == 0xffffffff) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       return 0;
     }
-    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xffU))) {
+    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xff))) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       *(char *)(uVar2 - 1) = (char)param_1;
       return param_1;
     }
   }
-  return -1;
+  return 0xffffffff;
 }
 
 
-// ==== 001061c4  overflow  size=384
+// ==== 001061c4  std::stringbuf::overflow  size=384
 
 /* std::stringbuf::overflow(int) */
 
-ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
+ulong __thiscall std::stringbuf::overflow(stringbuf *this,uint param_1)
 
 {
   long lVar1;
@@ -1092,7 +1105,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
   long lVar10;
   stringbuf *local_58;
   
-  if (param_1 == -1) {
+  if (param_1 == 0xffffffff) {
     uVar3 = 0;
   }
   else {
@@ -1166,7 +1179,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
 }
 
 
-// ==== 00106344  ~ifstream  size=96
+// ==== 00106344  std::ifstream::~ifstream  size=96
 
 /* virtual thunk to std::ifstream::~ifstream() */
 
@@ -1187,7 +1200,7 @@ void __thiscall std::ifstream::~ifstream(ifstream *this)
 }
 
 
-// ==== 001063a4  ~ifstream  size=92
+// ==== 001063a4  std::ifstream::~ifstream  size=92
 
 /* std::ifstream::~ifstream() */
 
@@ -1207,7 +1220,7 @@ void __thiscall std::ifstream::~ifstream(ifstream *this)
 }
 
 
-// ==== 00106400  ~ifstream  size=104
+// ==== 00106400  std::ifstream::~ifstream  size=104
 
 /* virtual thunk to std::ifstream::~ifstream() */
 
@@ -1229,7 +1242,7 @@ void __thiscall std::ifstream::~ifstream(ifstream *this)
 }
 
 
-// ==== 00106468  ~filebuf  size=92
+// ==== 00106468  std::filebuf::~filebuf  size=92
 
 /* std::filebuf::~filebuf() */
 
@@ -1249,7 +1262,7 @@ void __thiscall std::filebuf::~filebuf(filebuf *this)
 }
 
 
-// ==== 001064c4  close  size=120
+// ==== 001064c4  std::filebuf::close  size=120
 
 /* std::filebuf::close() */
 
@@ -1280,7 +1293,7 @@ FILE * __thiscall std::filebuf::close(filebuf *this)
 }
 
 
-// ==== 0010653c  ~filebuf  size=36
+// ==== 0010653c  std::filebuf::~filebuf  size=36
 
 /* std::filebuf::~filebuf() */
 
@@ -1293,11 +1306,11 @@ void __thiscall std::filebuf::~filebuf(filebuf *this)
 }
 
 
-// ==== 00106560  imbue  size=240
+// ==== 00106560  std::filebuf::imbue  size=240
 
 /* std::filebuf::imbue(std::locale const&) */
 
-void __thiscall std::filebuf::imbue(filebuf *this,locale *param_1)
+void __thiscall std::filebuf::imbue(filebuf *this,id *param_1)
 
 {
   undefined8 uVar1;
@@ -1308,7 +1321,7 @@ void __thiscall std::filebuf::imbue(filebuf *this,locale *param_1)
   void *pvVar6;
   
   (**(code **)(*(long *)this + 0x30))();
-  plVar5 = (long *)std::locale::use_facet((id *)param_1);
+  plVar5 = (long *)std::locale::use_facet(param_1);
   *(long **)(this + 0x80) = plVar5;
   fVar3 = this[0xa2];
   bVar4 = (**(code **)(*plVar5 + 0x38))();
@@ -1355,11 +1368,11 @@ void __thiscall std::filebuf::imbue(filebuf *this,locale *param_1)
 }
 
 
-// ==== 00106650  setbuf  size=248
+// ==== 00106650  std::filebuf::setbuf  size=248
 
 /* std::filebuf::setbuf(char*, long) */
 
-filebuf * __thiscall std::filebuf::setbuf(filebuf *this,char *param_1,long param_2)
+filebuf * __thiscall std::filebuf::setbuf(filebuf *this,long param_1,ulong param_2)
 
 {
   filebuf fVar1;
@@ -1377,8 +1390,8 @@ filebuf * __thiscall std::filebuf::setbuf(filebuf *this,char *param_1,long param
   if ((this[0xa1] != (filebuf)0x0) && (*(void **)(this + 0x68) != (void *)0x0)) {
     operator_delete__(*(void **)(this + 0x68));
   }
-  *(long *)(this + 0x60) = param_2;
-  if ((ulong)param_2 < 9) {
+  *(ulong *)(this + 0x60) = param_2;
+  if (param_2 < 9) {
     fVar1 = this[0xa2];
     *(filebuf **)(this + 0x40) = this + 0x58;
     *(undefined8 *)(this + 0x60) = 8;
@@ -1386,8 +1399,8 @@ filebuf * __thiscall std::filebuf::setbuf(filebuf *this,char *param_1,long param
   }
   else {
     fVar1 = this[0xa2];
-    if ((param_1 != (char *)0x0) && (fVar1 != (filebuf)0x0)) {
-      *(char **)(this + 0x40) = param_1;
+    if ((param_1 != 0) && (fVar1 != (filebuf)0x0)) {
+      *(long *)(this + 0x40) = param_1;
       this[0xa0] = (filebuf)0x0;
       goto LAB_001066e0;
     }
@@ -1396,12 +1409,12 @@ filebuf * __thiscall std::filebuf::setbuf(filebuf *this,char *param_1,long param
     this[0xa0] = (filebuf)0x1;
   }
   if (fVar1 == (filebuf)0x0) {
-    if (param_2 < 9) {
+    if ((long)param_2 < 9) {
       param_2 = 8;
     }
-    *(long *)(this + 0x70) = param_2;
-    if (param_1 != (char *)0x0) {
-      *(char **)(this + 0x68) = param_1;
+    *(ulong *)(this + 0x70) = param_2;
+    if (param_1 != 0) {
+      *(long *)(this + 0x68) = param_1;
       this[0xa1] = (filebuf)0x0;
       return this;
     }
@@ -1418,7 +1431,7 @@ LAB_001066e0:
 }
 
 
-// ==== 00106748  seekoff  size=192
+// ==== 00106748  std::filebuf::seekoff  size=192
 
 /* std::filebuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
 
@@ -1464,31 +1477,31 @@ LAB_001067dc:
 }
 
 
-// ==== 00106808  seekpos  size=112
+// ==== 00106808  std::filebuf::seekpos  size=112
 
 /* std::filebuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
 
-undefined1  [16] __thiscall std::filebuf::seekpos(filebuf *this,undefined8 param_2,__off_t param_3)
+undefined1  [16] __thiscall std::filebuf::seekpos(filebuf *this,undefined8 param_1,__off_t param_2)
 
 {
   int iVar1;
   undefined1 auVar2 [16];
   
   if (((*(long *)(this + 0x78) == 0) || (iVar1 = (**(code **)(*(long *)this + 0x30))(), iVar1 != 0))
-     || (iVar1 = fseeko(*(FILE **)(this + 0x78),param_3,0), iVar1 != 0)) {
-    param_2 = 0;
-    param_3 = -1;
+     || (iVar1 = fseeko(*(FILE **)(this + 0x78),param_2,0), iVar1 != 0)) {
+    param_1 = 0;
+    param_2 = -1;
   }
   else {
-    *(undefined8 *)(this + 0x88) = param_2;
+    *(undefined8 *)(this + 0x88) = param_1;
   }
-  auVar2._8_8_ = param_3;
-  auVar2._0_8_ = param_2;
+  auVar2._8_8_ = param_2;
+  auVar2._0_8_ = param_1;
   return auVar2;
 }
 
 
-// ==== 00106878  sync  size=496
+// ==== 00106878  std::filebuf::sync  size=496
 
 /* std::filebuf::sync() */
 
@@ -1584,7 +1597,7 @@ LAB_00106a34:
 }
 
 
-// ==== 00106a68  underflow  size=632
+// ==== 00106a68  std::filebuf::underflow  size=632
 
 /* std::filebuf::underflow() */
 
@@ -1746,32 +1759,32 @@ LAB_00106ca8:
 }
 
 
-// ==== 00106ce0  pbackfail  size=96
+// ==== 00106ce0  std::filebuf::pbackfail  size=96
 
 /* std::filebuf::pbackfail(int) */
 
-int __thiscall std::filebuf::pbackfail(filebuf *this,int param_1)
+uint __thiscall std::filebuf::pbackfail(filebuf *this,uint param_1)
 
 {
   ulong uVar1;
   
   if ((*(long *)(this + 0x78) != 0) &&
      (uVar1 = *(ulong *)(this + 0x18), *(ulong *)(this + 0x10) < uVar1)) {
-    if (param_1 == -1) {
+    if (param_1 == 0xffffffff) {
       *(ulong *)(this + 0x18) = uVar1 - 1;
       return 0;
     }
-    if ((((byte)this[0x98] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar1 - 1) == (param_1 & 0xffU))) {
+    if ((((byte)this[0x98] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar1 - 1) == (param_1 & 0xff))) {
       *(ulong *)(this + 0x18) = uVar1 - 1;
       *(char *)(uVar1 - 1) = (char)param_1;
       return param_1;
     }
   }
-  return -1;
+  return 0xffffffff;
 }
 
 
-// ==== 00106d40  overflow  size=476
+// ==== 00106d40  std::filebuf::overflow  size=476
 
 /* std::filebuf::overflow(int) */
 
@@ -1882,9 +1895,8 @@ LAB_00106ed0:
 }
 
 
-// ==== 00106f1c  __throw_bad_cast  size=12
+// ==== 00106f1c  std::__throw_bad_cast  size=12
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_cast() */
 
 void std::__throw_bad_cast(void)
@@ -1895,7 +1907,7 @@ void std::__throw_bad_cast(void)
 }
 
 
-// ==== 00106f28  __write_mode  size=104
+// ==== 00106f28  std::filebuf::__write_mode  size=104
 
 /* std::filebuf::__write_mode() */
 
@@ -1931,7 +1943,7 @@ void __thiscall std::filebuf::__write_mode(filebuf *this)
 }
 
 
-// ==== 00106f90  ~__shared_ptr_pointer  size=36
+// ==== 00106f90  std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete<facebook::langtech::kws::KWSEngineBase>,std::allocator<facebook::langtech::kws::KWSEngineBase>>::~__shared_ptr_pointer  size=36
 
 /* std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,
    std::default_delete<facebook::langtech::kws::KWSEngineBase>,
@@ -1951,7 +1963,7 @@ __shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete
 }
 
 
-// ==== 00106fb4  __on_zero_shared  size=24
+// ==== 00106fb4  std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete<facebook::langtech::kws::KWSEngineBase>,std::allocator<facebook::langtech::kws::KWSEngineBase>>::__on_zero_shared  size=24
 
 /* std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,
    std::default_delete<facebook::langtech::kws::KWSEngineBase>,
@@ -1974,7 +1986,7 @@ __shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete
 }
 
 
-// ==== 00106fcc  __on_zero_shared_weak  size=4
+// ==== 00106fcc  std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete<facebook::langtech::kws::KWSEngineBase>,std::allocator<facebook::langtech::kws::KWSEngineBase>>::__on_zero_shared_weak  size=4
 
 /* std::__shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,
    std::default_delete<facebook::langtech::kws::KWSEngineBase>,
@@ -1993,32 +2005,42 @@ __shared_ptr_pointer<facebook::langtech::kws::KWSEngineBase*,std::default_delete
 }
 
 
-// ==== 00106fd0  make_shared<char_const*,char_const*,double,double>  size=168
+// ==== 00106fd0  std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_const*,double,double>  size=168
 
 /* std::shared_ptr<WakeWord::KWSEngineInfo>
    std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char const*, char const*, double,
    double>(char const*&&, char const*&&, double&&, double&&) */
 
 void std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_const*,double,double>
-               (char **param_1,char **param_2,double *param_3,double *param_4)
+               (undefined8 *param_1_00,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
   long lVar1;
   long *plVar2;
-  long *in_x8;
-  long lVar3;
+  undefined8 extraout_x1;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  long local_58;
   
   lVar1 = tpidr_el0;
-  lVar3 = *(long *)(lVar1 + 0x28);
+  local_58 = *(long *)(lVar1 + 0x28);
   plVar2 = (long *)operator_new(0x58);
   plVar2[2] = 0;
   *plVar2 = (long)(PTR_vtable_00108fc0 + 0x10);
   plVar2[1] = 0;
+  local_78 = param_2;
+  uStack_70 = param_3;
+  local_68 = param_4;
+  uStack_60 = param_5;
   __compressed_pair_elem<WakeWord::KWSEngineInfo,1,false>::
-  __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>(plVar2 + 3);
-  *in_x8 = (long)(plVar2 + 3);
-  in_x8[1] = (long)plVar2;
-  if (*(long *)(lVar1 + 0x28) == lVar3) {
+  __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>
+            ((string *)(plVar2 + 3),extraout_x1,&local_78);
+  *param_1_00 = (string *)(plVar2 + 3);
+  param_1_00[1] = plVar2;
+  if (*(long *)(lVar1 + 0x28) == local_58) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -2026,7 +2048,7 @@ void std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*,char_cons
 }
 
 
-// ==== 00107078  ~__shared_ptr_emplace  size=80
+// ==== 00107078  std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEngineInfo>>::~__shared_ptr_emplace  size=80
 
 /* std::__shared_ptr_emplace<WakeWord::KWSEngineInfo, std::allocator<WakeWord::KWSEngineInfo>
    >::~__shared_ptr_emplace() */
@@ -2050,7 +2072,7 @@ std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEn
 }
 
 
-// ==== 001070c8  ~__shared_ptr_emplace  size=88
+// ==== 001070c8  std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEngineInfo>>::~__shared_ptr_emplace  size=88
 
 /* std::__shared_ptr_emplace<WakeWord::KWSEngineInfo, std::allocator<WakeWord::KWSEngineInfo>
    >::~__shared_ptr_emplace() */
@@ -2075,7 +2097,7 @@ std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEn
 }
 
 
-// ==== 00107120  __on_zero_shared  size=68
+// ==== 00107120  std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEngineInfo>>::__on_zero_shared  size=68
 
 /* std::__shared_ptr_emplace<WakeWord::KWSEngineInfo, std::allocator<WakeWord::KWSEngineInfo>
    >::__on_zero_shared() */
@@ -2097,7 +2119,7 @@ __on_zero_shared(__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<Wak
 }
 
 
-// ==== 00107164  __on_zero_shared_weak  size=4
+// ==== 00107164  std::__shared_ptr_emplace<WakeWord::KWSEngineInfo,std::allocator<WakeWord::KWSEngineInfo>>::__on_zero_shared_weak  size=4
 
 /* std::__shared_ptr_emplace<WakeWord::KWSEngineInfo, std::allocator<WakeWord::KWSEngineInfo>
    >::__on_zero_shared_weak() */
@@ -2114,7 +2136,7 @@ __on_zero_shared_weak
 }
 
 
-// ==== 00107168  __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>  size=184
+// ==== 00107168  std::__compressed_pair_elem<WakeWord::KWSEngineInfo,1,false>::__compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>  size=184
 
 /* std::__compressed_pair_elem<WakeWord::KWSEngineInfo, 1, false>::__compressed_pair_elem<char
    const*&, char const*&, double&, double&, 0ul, 1ul, 2ul, 3ul>(std::piecewise_construct_t,
@@ -2159,7 +2181,7 @@ void std::__compressed_pair_elem<WakeWord::KWSEngineInfo,1,false>::
 }
 
 
-// ==== 00107220  filebuf  size=256
+// ==== 00107220  std::filebuf::filebuf  size=256
 
 /* std::filebuf::filebuf() */
 
@@ -2211,108 +2233,116 @@ void __thiscall std::filebuf::filebuf(filebuf *this)
 }
 
 
-// ==== 00107320  str  size=312
+// ==== 00107320  std::stringbuf::str  size=312
 
 /* std::stringbuf::str() const */
 
-void std::stringbuf::str(void)
+void std::stringbuf::str(ulong *param_1,long param_2)
 
 {
   long lVar1;
-  long in_x0;
   long *plVar2;
-  ulong *in_x8;
-  long *extraout_x8;
-  long lVar3;
-  undefined1 *puVar4;
-  ulong uVar5;
+  undefined8 extraout_x1;
+  undefined8 *extraout_x8;
+  undefined1 *puVar3;
+  ulong uVar4;
+  undefined1 *puVar5;
   undefined1 *puVar6;
-  undefined1 *puVar7;
-  ulong uVar8;
+  ulong uVar7;
+  undefined1 auVar8 [16];
+  undefined1 aauStack_b8 [2] [16];
+  long lStack_98;
+  undefined1 *puStack_90;
+  code *pcStack_88;
   
-  if ((*(uint *)(in_x0 + 0x60) >> 4 & 1) == 0) {
-    if ((*(uint *)(in_x0 + 0x60) >> 3 & 1) == 0) {
-      *in_x8 = 0;
-      in_x8[1] = 0;
-      in_x8[2] = 0;
+  if ((*(uint *)(param_2 + 0x60) >> 4 & 1) == 0) {
+    if ((*(uint *)(param_2 + 0x60) >> 3 & 1) == 0) {
+      *param_1 = 0;
+      param_1[1] = 0;
+      param_1[2] = 0;
       return;
     }
-    puVar6 = *(undefined1 **)(in_x0 + 0x10);
-    puVar7 = *(undefined1 **)(in_x0 + 0x20);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
-    uVar8 = (long)puVar7 - (long)puVar6;
-    if (0xffffffffffffffef < uVar8) {
+    puVar5 = *(undefined1 **)(param_2 + 0x10);
+    puVar6 = *(undefined1 **)(param_2 + 0x20);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    uVar7 = (long)puVar6 - (long)puVar5;
+    if (0xffffffffffffffef < uVar7) {
 LAB_00107450:
-      std::__basic_string_common<true>::__throw_length_error();
+      auVar8 = std::__basic_string_common<true>::__throw_length_error();
+      pcStack_88 = shared_ptr<WakeWord::KWSEngineInfo>::
+                   make_shared<char_const*&,char_const*&,double&,double&>;
       lVar1 = tpidr_el0;
-      lVar3 = *(long *)(lVar1 + 0x28);
+      lStack_98 = *(long *)(lVar1 + 0x28);
+      puStack_90 = &stack0xffffffffffffffc0;
       plVar2 = (long *)operator_new(0x58);
       plVar2[2] = 0;
       *plVar2 = (long)(PTR_vtable_00108fc0 + 0x10);
       plVar2[1] = 0;
+      aauStack_b8[0] = auVar8;
       __compressed_pair_elem<WakeWord::KWSEngineInfo,1,false>::
-      __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>(plVar2 + 3);
-      *extraout_x8 = (long)(plVar2 + 3);
-      extraout_x8[1] = (long)plVar2;
-      if (*(long *)(lVar1 + 0x28) != lVar3) {
+      __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>
+                ((string *)(plVar2 + 3),extraout_x1,(undefined8 *)aauStack_b8);
+      *extraout_x8 = (string *)(plVar2 + 3);
+      extraout_x8[1] = plVar2;
+      if (*(long *)(lVar1 + 0x28) != lStack_98) {
                     /* WARNING: Subroutine does not return */
         __stack_chk_fail();
       }
       return;
     }
-    if (uVar8 < 0x17) {
-      puVar4 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar8 << 1);
+    if (uVar7 < 0x17) {
+      puVar3 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar7 << 1);
     }
     else {
-      uVar5 = uVar8 + 0x10 & 0xfffffffffffffff0;
-      puVar4 = (undefined1 *)operator_new(uVar5);
-      in_x8[1] = uVar8;
-      in_x8[2] = (ulong)puVar4;
-      *in_x8 = uVar5 | 1;
+      uVar4 = uVar7 + 0x10 & 0xfffffffffffffff0;
+      puVar3 = (undefined1 *)operator_new(uVar4);
+      param_1[1] = uVar7;
+      param_1[2] = (ulong)puVar3;
+      *param_1 = uVar4 | 1;
     }
-    for (; puVar6 != puVar7; puVar6 = puVar6 + 1) {
-      *puVar4 = *puVar6;
-      puVar4 = puVar4 + 1;
+    for (; puVar5 != puVar6; puVar5 = puVar5 + 1) {
+      *puVar3 = *puVar5;
+      puVar3 = puVar3 + 1;
     }
   }
   else {
-    puVar7 = *(undefined1 **)(in_x0 + 0x30);
-    puVar6 = *(undefined1 **)(in_x0 + 0x58);
-    if (*(undefined1 **)(in_x0 + 0x58) < puVar7) {
-      *(undefined1 **)(in_x0 + 0x58) = puVar7;
-      puVar6 = puVar7;
+    puVar6 = *(undefined1 **)(param_2 + 0x30);
+    puVar5 = *(undefined1 **)(param_2 + 0x58);
+    if (*(undefined1 **)(param_2 + 0x58) < puVar6) {
+      *(undefined1 **)(param_2 + 0x58) = puVar6;
+      puVar5 = puVar6;
     }
-    puVar7 = *(undefined1 **)(in_x0 + 0x28);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
-    uVar8 = (long)puVar6 - (long)puVar7;
-    if (0xffffffffffffffef < uVar8) goto LAB_00107450;
-    if (uVar8 < 0x17) {
-      puVar4 = (undefined1 *)((long)in_x8 + 1);
-      *(char *)in_x8 = (char)((int)uVar8 << 1);
+    puVar6 = *(undefined1 **)(param_2 + 0x28);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    uVar7 = (long)puVar5 - (long)puVar6;
+    if (0xffffffffffffffef < uVar7) goto LAB_00107450;
+    if (uVar7 < 0x17) {
+      puVar3 = (undefined1 *)((long)param_1 + 1);
+      *(char *)param_1 = (char)((int)uVar7 << 1);
     }
     else {
-      uVar5 = uVar8 + 0x10 & 0xfffffffffffffff0;
-      puVar4 = (undefined1 *)operator_new(uVar5);
-      in_x8[1] = uVar8;
-      in_x8[2] = (ulong)puVar4;
-      *in_x8 = uVar5 | 1;
+      uVar4 = uVar7 + 0x10 & 0xfffffffffffffff0;
+      puVar3 = (undefined1 *)operator_new(uVar4);
+      param_1[1] = uVar7;
+      param_1[2] = (ulong)puVar3;
+      *param_1 = uVar4 | 1;
     }
-    for (; puVar7 != puVar6; puVar7 = puVar7 + 1) {
-      *puVar4 = *puVar7;
-      puVar4 = puVar4 + 1;
+    for (; puVar6 != puVar5; puVar6 = puVar6 + 1) {
+      *puVar3 = *puVar6;
+      puVar3 = puVar3 + 1;
     }
   }
-  *puVar4 = 0;
+  *puVar3 = 0;
   return;
 }
 
 
-// ==== 00107458  make_shared<char_const*&,char_const*&,double&,double&>  size=168
+// ==== 00107458  std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char_const*&,char_const*&,double&,double&>  size=168
 
 /* std::shared_ptr<WakeWord::KWSEngineInfo>
    std::shared_ptr<WakeWord::KWSEngineInfo>::make_shared<char const*&, char const*&, double&,
@@ -2320,25 +2350,35 @@ LAB_00107450:
 
 void std::shared_ptr<WakeWord::KWSEngineInfo>::
      make_shared<char_const*&,char_const*&,double&,double&>
-               (char **param_1,char **param_2,double *param_3,double *param_4)
+               (undefined8 *param_1_00,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+               undefined8 param_5)
 
 {
   long lVar1;
   long *plVar2;
-  long *in_x8;
-  long lVar3;
+  undefined8 extraout_x1;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  long local_58;
   
   lVar1 = tpidr_el0;
-  lVar3 = *(long *)(lVar1 + 0x28);
+  local_58 = *(long *)(lVar1 + 0x28);
   plVar2 = (long *)operator_new(0x58);
   plVar2[2] = 0;
   *plVar2 = (long)(PTR_vtable_00108fc0 + 0x10);
   plVar2[1] = 0;
+  local_78 = param_2;
+  uStack_70 = param_3;
+  local_68 = param_4;
+  uStack_60 = param_5;
   __compressed_pair_elem<WakeWord::KWSEngineInfo,1,false>::
-  __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>(plVar2 + 3);
-  *in_x8 = (long)(plVar2 + 3);
-  in_x8[1] = (long)plVar2;
-  if (*(long *)(lVar1 + 0x28) == lVar3) {
+  __compressed_pair_elem<char_const*&,char_const*&,double&,double&,0ul,1ul,2ul,3ul>
+            ((string *)(plVar2 + 3),extraout_x1,&local_78);
+  *param_1_00 = (string *)(plVar2 + 3);
+  param_1_00[1] = plVar2;
+  if (*(long *)(lVar1 + 0x28) == local_58) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -2354,4 +2394,5 @@ void FUN_00107500(void)
   (*(code *)PTR_00108fd8)();
   return;
 }
+
 

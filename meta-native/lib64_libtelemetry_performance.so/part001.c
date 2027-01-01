@@ -19,7 +19,7 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00102f20  ProcessingTimeMeasurer  size=28
+// ==== 00102f20  OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer  size=28
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer() */
 
@@ -40,19 +40,19 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer(ProcessingTim
 }
 
 
-// ==== 00102f3c  ProcessingTimeMeasurer  size=24
+// ==== 00102f3c  OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer  size=24
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer(unsigned long) */
 
 void __thiscall
 OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer
-          (ProcessingTimeMeasurer *this,ulong param_1)
+          (ProcessingTimeMeasurer *this,undefined8 param_1)
 
 {
   *(undefined8 *)this = 0;
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  *(ulong *)(this + 0x18) = param_1;
+  *(undefined8 *)(this + 0x18) = param_1;
   *(undefined8 *)(this + 0x28) = 0;
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x38) = 0;
@@ -62,7 +62,7 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::ProcessingTimeMeasurer
 }
 
 
-// ==== 00102f54  getCurrentTime  size=140
+// ==== 00102f54  OVR::OS::Telemetry::ProcessingTimeMeasurer::getCurrentTime  size=140
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::getCurrentTime() */
 
@@ -96,12 +96,12 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::getCurrentTime(void)
 }
 
 
-// ==== 00102fe0  getTimeDelta  size=180
+// ==== 00102fe0  OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta  size=180
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta(unsigned long) */
 
 long __thiscall
-OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta(ProcessingTimeMeasurer *this,ulong param_1)
+OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta(undefined8 param_1_00,ulong param_2)
 
 {
   long lVar1;
@@ -115,7 +115,7 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta(ProcessingTimeMeasurer 
   lVar1 = tpidr_el0;
   local_28 = *(long *)(lVar1 + 0x28);
   uVar3 = getCurrentTime();
-  if (uVar3 < param_1) {
+  if (uVar3 < param_2) {
     __android_log_print(6,0,"Cannot get time difference because endTime is before startTime");
   }
   iVar2 = clock_gettime(7,&local_38);
@@ -129,14 +129,14 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::getTimeDelta(ProcessingTimeMeasurer 
     local_38.tv_nsec = 0;
   }
   if (*(long *)(lVar1 + 0x28) == local_28) {
-    return local_38.tv_nsec - param_1;
+    return local_38.tv_nsec - param_2;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 00103094  maxEventsRecorded  size=88
+// ==== 00103094  OVR::OS::Telemetry::ProcessingTimeMeasurer::maxEventsRecorded  size=88
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::maxEventsRecorded() */
 
@@ -157,40 +157,40 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::maxEventsRecorded(ProcessingTimeMeas
 }
 
 
-// ==== 001030ec  recordTimeMeasure  size=184
+// ==== 001030ec  OVR::OS::Telemetry::ProcessingTimeMeasurer::recordTimeMeasure  size=184
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::recordTimeMeasure(unsigned long, unsigned long, bool)
     */
 
 void __thiscall
 OVR::OS::Telemetry::ProcessingTimeMeasurer::recordTimeMeasure
-          (ProcessingTimeMeasurer *this,ulong param_1,ulong param_2,bool param_3)
+          (ProcessingTimeMeasurer *this,undefined8 param_1,undefined8 param_2,byte param_3)
 
 {
-  ulong *puVar1;
+  undefined8 *puVar1;
   long lVar2;
-  ulong local_60;
-  ulong uStack_58;
-  undefined1 local_50;
+  undefined8 local_60;
+  undefined8 uStack_58;
+  byte local_50;
   undefined7 uStack_4f;
   long local_48;
   
   lVar2 = tpidr_el0;
   local_48 = *(long *)(lVar2 + 0x28);
   std::mutex::lock();
-  puVar1 = *(ulong **)(this + 8);
+  local_50 = param_3 & 1;
+  puVar1 = *(undefined8 **)(this + 8);
   local_60 = param_1;
   uStack_58 = param_2;
-  local_50 = param_3;
-  if (puVar1 == *(ulong **)(this + 0x10)) {
+  if (puVar1 == *(undefined8 **)(this + 0x10)) {
     std::
     vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
     ::__push_back_slow_path<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry_const&>
               ((vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
-                *)this,(EventMeasureEntry *)&local_60);
+                *)this,&local_60);
   }
   else {
-    puVar1[2] = CONCAT71(uStack_4f,param_3);
+    puVar1[2] = CONCAT71(uStack_4f,param_3) & 0xffffffffffffff01;
     puVar1[1] = param_2;
     *puVar1 = param_1;
     *(long *)(this + 8) = *(long *)(this + 8) + 0x18;
@@ -204,18 +204,17 @@ OVR::OS::Telemetry::ProcessingTimeMeasurer::recordTimeMeasure
 }
 
 
-// ==== 001031a4  createProcessingTimeEvent  size=1072
+// ==== 001031a4  OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent  size=1072
 
 /* OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent() */
 
-void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
+void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent
+               (PersistableBundle *param_1,long *param_2)
 
 {
   ulong *puVar1;
   long lVar2;
   long lVar3;
-  long *in_x0;
-  PersistableBundle *in_x8;
   ulong uVar4;
   ulong *puVar5;
   ulong uVar6;
@@ -270,7 +269,7 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
   
   lVar3 = tpidr_el0;
   local_70 = *(long *)(lVar3 + 0x28);
-  android::os::PersistableBundle::PersistableBundle(in_x8);
+  android::os::PersistableBundle::PersistableBundle(param_1);
   puStack_178 = &local_170;
   local_160 = &local_158;
   local_180 = PTR_vtable_00105188 + 0x10;
@@ -309,7 +308,7 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
   local_198 = 0;
   local_190 = 0;
   local_1a0 = 0;
-  lVar2 = in_x0[1] - *in_x0;
+  lVar2 = param_2[1] - *param_2;
   if (lVar2 != 0) {
     uVar12 = 0;
     local_1a0 = 0;
@@ -318,7 +317,7 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
     uVar4 = 0;
     lVar7 = 0;
     lVar15 = 0;
-    puVar5 = (ulong *)(*in_x0 + 8);
+    puVar5 = (ulong *)(*param_2 + 8);
     uVar9 = 0;
     uVar10 = 0;
     do {
@@ -409,9 +408,9 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
   android::String16::~String16(aSStack_188);
   android::String16::String16(aSStack_188,"arvr_native_telemetry_service_performance");
   android::os::PersistableBundle::putPersistableBundle
-            ((String16 *)in_x8,(PersistableBundle *)aSStack_188);
+            ((String16 *)param_1,(PersistableBundle *)aSStack_188);
   android::String16::~String16(aSStack_188);
-  in_x0[1] = *in_x0;
+  param_2[1] = *param_2;
   std::mutex::unlock();
   android::os::PersistableBundle::~PersistableBundle((PersistableBundle *)&local_180);
   if (*(long *)(lVar3 + 0x28) == local_70) {
@@ -422,7 +421,7 @@ void OVR::OS::Telemetry::ProcessingTimeMeasurer::createProcessingTimeEvent(void)
 }
 
 
-// ==== 001035d4  PersistableBundle  size=160
+// ==== 001035d4  android::os::PersistableBundle::PersistableBundle  size=160
 
 /* android::os::PersistableBundle::PersistableBundle() */
 
@@ -467,7 +466,7 @@ void __thiscall android::os::PersistableBundle::PersistableBundle(PersistableBun
 }
 
 
-// ==== 00103674  ~PersistableBundle  size=168
+// ==== 00103674  android::os::PersistableBundle::~PersistableBundle  size=168
 
 /* android::os::PersistableBundle::~PersistableBundle() */
 
@@ -478,52 +477,52 @@ void __thiscall android::os::PersistableBundle::~PersistableBundle(PersistableBu
   std::
   __tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::os::PersistableBundle>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::os::PersistableBundle>>>
   ::destroy((__tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::os::PersistableBundle>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::os::PersistableBundle>>>
-             *)(this + 0xf8),*(__tree_node **)(this + 0x100));
+             *)(this + 0xf8),*(undefined8 **)(this + 0x100));
   std::
   __tree<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>>>
   ::destroy((__tree<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>>>
-             *)(this + 0xe0),*(__tree_node **)(this + 0xe8));
+             *)(this + 0xe0),*(undefined8 **)(this + 0xe8));
   std::
   __tree<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>>>
   ::destroy((__tree<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>>>
-             *)(this + 200),*(__tree_node **)(this + 0xd0));
+             *)(this + 200),*(undefined8 **)(this + 0xd0));
   std::
   __tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>>>
   ::destroy((__tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>>>
-             *)(this + 0xb0),*(__tree_node **)(this + 0xb8));
+             *)(this + 0xb0),*(undefined8 **)(this + 0xb8));
   std::
   __tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>>>
   ::destroy((__tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>>>
-             *)(this + 0x98),*(__tree_node **)(this + 0xa0));
+             *)(this + 0x98),*(undefined8 **)(this + 0xa0));
   std::
   __tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>>>
   ::destroy((__tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>>>
-             *)(this + 0x80),*(__tree_node **)(this + 0x88));
+             *)(this + 0x80),*(undefined8 **)(this + 0x88));
   std::
   __tree<std::__value_type<android::String16,android::String16>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::String16>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::String16>>>
   ::destroy((__tree<std::__value_type<android::String16,android::String16>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::String16>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::String16>>>
-             *)(this + 0x68),*(__tree_node **)(this + 0x70));
+             *)(this + 0x68),*(undefined8 **)(this + 0x70));
   std::
   __tree<std::__value_type<android::String16,double>,std::__map_value_compare<android::String16,std::__value_type<android::String16,double>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,double>>>
   ::destroy((__tree<std::__value_type<android::String16,double>,std::__map_value_compare<android::String16,std::__value_type<android::String16,double>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,double>>>
-             *)(this + 0x50),*(__tree_node **)(this + 0x58));
+             *)(this + 0x50),*(undefined8 **)(this + 0x58));
   std::
   __tree<std::__value_type<android::String16,long>,std::__map_value_compare<android::String16,std::__value_type<android::String16,long>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,long>>>
   ::destroy((__tree<std::__value_type<android::String16,long>,std::__map_value_compare<android::String16,std::__value_type<android::String16,long>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,long>>>
-             *)(this + 0x38),*(__tree_node **)(this + 0x40));
+             *)(this + 0x38),*(undefined8 **)(this + 0x40));
   std::
   __tree<std::__value_type<android::String16,int>,std::__map_value_compare<android::String16,std::__value_type<android::String16,int>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,int>>>
   ::destroy((__tree<std::__value_type<android::String16,int>,std::__map_value_compare<android::String16,std::__value_type<android::String16,int>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,int>>>
-             *)(this + 0x20),*(__tree_node **)(this + 0x28));
+             *)(this + 0x20),*(undefined8 **)(this + 0x28));
   std::
   __tree<std::__value_type<android::String16,bool>,std::__map_value_compare<android::String16,std::__value_type<android::String16,bool>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,bool>>>
   ::destroy((__tree<std::__value_type<android::String16,bool>,std::__map_value_compare<android::String16,std::__value_type<android::String16,bool>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,bool>>>
-             *)(this + 8),*(__tree_node **)(this + 0x10));
+             *)(this + 8),*(undefined8 **)(this + 0x10));
   return;
 }
 
 
-// ==== 0010371c  destroy  size=84
+// ==== 0010371c  std::__tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::os::PersistableBundle>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::os::PersistableBundle>>>::destroy  size=84
 
 /* std::__tree<std::__value_type<android::String16, android::os::PersistableBundle>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16,
@@ -536,14 +535,14 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::os::PersistableBundle>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::os::PersistableBundle>>>
 ::destroy(__tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::os::PersistableBundle>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::os::PersistableBundle>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::os::PersistableBundle::~PersistableBundle((PersistableBundle *)(param_1 + 0x28));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::os::PersistableBundle::~PersistableBundle((PersistableBundle *)(param_1 + 5));
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -551,7 +550,7 @@ __tree<std::__value_type<android::String16,android::os::PersistableBundle>,std::
 }
 
 
-// ==== 00103770  destroy  size=84
+// ==== 00103770  std::__tree<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>>>::destroy  size=84
 
 /* std::__tree<std::__value_type<android::String16, std::vector<android::String16,
    std::allocator<android::String16> > >, std::__map_value_compare<android::String16,
@@ -566,16 +565,15 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>>>
 ::destroy(__tree<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<android::String16,std::allocator<android::String16>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
     __vector_base<android::String16,std::allocator<android::String16>>::~__vector_base
-              ((__vector_base<android::String16,std::allocator<android::String16>> *)
-               (param_1 + 0x28));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+              ((__vector_base<android::String16,std::allocator<android::String16>> *)(param_1 + 5));
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -583,7 +581,7 @@ __tree<std::__value_type<android::String16,std::vector<android::String16,std::al
 }
 
 
-// ==== 001037c4  ~__vector_base  size=108
+// ==== 001037c4  std::__vector_base<android::String16,std::allocator<android::String16>>::~__vector_base  size=108
 
 /* std::__vector_base<android::String16, std::allocator<android::String16> >::~__vector_base() */
 
@@ -615,7 +613,7 @@ std::__vector_base<android::String16,std::allocator<android::String16>>::~__vect
 }
 
 
-// ==== 00103830  destroy  size=76
+// ==== 00103830  std::__tree<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<android::String16, std::vector<double, std::allocator<double> > >,
    std::__map_value_compare<android::String16, std::__value_type<android::String16,
@@ -628,15 +626,15 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>>>
 ::destroy(__tree<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<double,std::allocator<double>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<double,std::allocator<double>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>>>
     ::destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>
-              ((allocator *)(this + 8),(pair *)(param_1 + 0x20));
+              (this + 8,(String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -644,7 +642,7 @@ __tree<std::__value_type<android::String16,std::vector<double,std::allocator<dou
 }
 
 
-// ==== 0010387c  destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>  size=48
+// ==== 0010387c  std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>>>::destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>  size=48
 
 /* void std::allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,
    std::vector<long, std::allocator<long> > >, void*> > >::destroy<std::pair<android::String16
@@ -656,7 +654,7 @@ __tree<std::__value_type<android::String16,std::vector<double,std::allocator<dou
 void std::
      allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>>>
      ::destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>
-               (allocator *param_1,pair *param_2)
+               (undefined8 param_1,String16 *param_2)
 
 {
   void *pvVar1;
@@ -666,12 +664,12 @@ void std::
     *(void **)(param_2 + 0x10) = pvVar1;
     operator_delete(pvVar1);
   }
-  android::String16::~String16((String16 *)param_2);
+  android::String16::~String16(param_2);
   return;
 }
 
 
-// ==== 001038ac  destroy  size=76
+// ==== 001038ac  std::__tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<android::String16, std::vector<long, std::allocator<long> > >,
    std::__map_value_compare<android::String16, std::__value_type<android::String16,
@@ -684,15 +682,15 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>>>
 ::destroy(__tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>>>
     ::destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>
-              ((allocator *)(this + 8),(pair *)(param_1 + 0x20));
+              (this + 8,(String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -700,7 +698,7 @@ __tree<std::__value_type<android::String16,std::vector<long,std::allocator<long>
 }
 
 
-// ==== 001038f8  destroy  size=76
+// ==== 001038f8  std::__tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>>>::destroy  size=76
 
 /* std::__tree<std::__value_type<android::String16, std::vector<int, std::allocator<int> > >,
    std::__map_value_compare<android::String16, std::__value_type<android::String16, std::vector<int,
@@ -713,15 +711,15 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>>>
 ::destroy(__tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<int,std::allocator<int>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
     allocator_traits<std::allocator<std::__tree_node<std::__value_type<android::String16,std::vector<long,std::allocator<long>>>,void*>>>
     ::destroy<std::pair<android::String16_const,std::vector<long,std::allocator<long>>>>
-              ((allocator *)(this + 8),(pair *)(param_1 + 0x20));
+              (this + 8,(String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -729,7 +727,7 @@ __tree<std::__value_type<android::String16,std::vector<int,std::allocator<int>>>
 }
 
 
-// ==== 00103944  destroy  size=84
+// ==== 00103944  std::__tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>>>::destroy  size=84
 
 /* std::__tree<std::__value_type<android::String16, std::vector<bool, std::allocator<bool> > >,
    std::__map_value_compare<android::String16, std::__value_type<android::String16,
@@ -742,16 +740,16 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>>>
 ::destroy(__tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::__map_value_compare<android::String16,std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>>>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    if (*(void **)(param_1 + 0x28) != (void *)0x0) {
-      operator_delete(*(void **)(param_1 + 0x28));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    if ((void *)param_1[5] != (void *)0x0) {
+      operator_delete((void *)param_1[5]);
     }
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -759,7 +757,7 @@ __tree<std::__value_type<android::String16,std::vector<bool,std::allocator<bool>
 }
 
 
-// ==== 00103998  destroy  size=84
+// ==== 00103998  std::__tree<std::__value_type<android::String16,android::String16>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::String16>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::String16>>>::destroy  size=84
 
 /* std::__tree<std::__value_type<android::String16, android::String16>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16,
@@ -771,14 +769,14 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,android::String16>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::String16>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::String16>>>
 ::destroy(__tree<std::__value_type<android::String16,android::String16>,std::__map_value_compare<android::String16,std::__value_type<android::String16,android::String16>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,android::String16>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::String16::~String16((String16 *)(param_1 + 0x28));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::String16::~String16((String16 *)(param_1 + 5));
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -786,7 +784,7 @@ __tree<std::__value_type<android::String16,android::String16>,std::__map_value_c
 }
 
 
-// ==== 001039ec  destroy  size=72
+// ==== 001039ec  std::__tree<std::__value_type<android::String16,double>,std::__map_value_compare<android::String16,std::__value_type<android::String16,double>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,double>>>::destroy  size=72
 
 /* std::__tree<std::__value_type<android::String16, double>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16, double>,
@@ -797,13 +795,13 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,double>,std::__map_value_compare<android::String16,std::__value_type<android::String16,double>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,double>>>
 ::destroy(__tree<std::__value_type<android::String16,double>,std::__map_value_compare<android::String16,std::__value_type<android::String16,double>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,double>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -811,7 +809,7 @@ __tree<std::__value_type<android::String16,double>,std::__map_value_compare<andr
 }
 
 
-// ==== 00103a34  destroy  size=72
+// ==== 00103a34  std::__tree<std::__value_type<android::String16,long>,std::__map_value_compare<android::String16,std::__value_type<android::String16,long>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,long>>>::destroy  size=72
 
 /* std::__tree<std::__value_type<android::String16, long>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16, long>,
@@ -822,13 +820,13 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,long>,std::__map_value_compare<android::String16,std::__value_type<android::String16,long>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,long>>>
 ::destroy(__tree<std::__value_type<android::String16,long>,std::__map_value_compare<android::String16,std::__value_type<android::String16,long>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,long>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -836,7 +834,7 @@ __tree<std::__value_type<android::String16,long>,std::__map_value_compare<androi
 }
 
 
-// ==== 00103a7c  destroy  size=72
+// ==== 00103a7c  std::__tree<std::__value_type<android::String16,int>,std::__map_value_compare<android::String16,std::__value_type<android::String16,int>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,int>>>::destroy  size=72
 
 /* std::__tree<std::__value_type<android::String16, int>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16, int>,
@@ -847,13 +845,13 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,int>,std::__map_value_compare<android::String16,std::__value_type<android::String16,int>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,int>>>
 ::destroy(__tree<std::__value_type<android::String16,int>,std::__map_value_compare<android::String16,std::__value_type<android::String16,int>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,int>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -861,7 +859,7 @@ __tree<std::__value_type<android::String16,int>,std::__map_value_compare<android
 }
 
 
-// ==== 00103ac4  destroy  size=72
+// ==== 00103ac4  std::__tree<std::__value_type<android::String16,bool>,std::__map_value_compare<android::String16,std::__value_type<android::String16,bool>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,bool>>>::destroy  size=72
 
 /* std::__tree<std::__value_type<android::String16, bool>,
    std::__map_value_compare<android::String16, std::__value_type<android::String16, bool>,
@@ -872,13 +870,13 @@ void __thiscall
 std::
 __tree<std::__value_type<android::String16,bool>,std::__map_value_compare<android::String16,std::__value_type<android::String16,bool>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,bool>>>
 ::destroy(__tree<std::__value_type<android::String16,bool>,std::__map_value_compare<android::String16,std::__value_type<android::String16,bool>,std::less<android::String16>,true>,std::allocator<std::__value_type<android::String16,bool>>>
-          *this,__tree_node *param_1)
+          *this,undefined8 *param_1)
 
 {
-  if (param_1 != (__tree_node *)0x0) {
-    destroy(this,*(__tree_node **)param_1);
-    destroy(this,*(__tree_node **)(param_1 + 8));
-    android::String16::~String16((String16 *)(param_1 + 0x20));
+  if (param_1 != (undefined8 *)0x0) {
+    destroy(this,(undefined8 *)*param_1);
+    destroy(this,(undefined8 *)param_1[1]);
+    android::String16::~String16((String16 *)(param_1 + 4));
     operator_delete(param_1);
     return;
   }
@@ -886,7 +884,7 @@ __tree<std::__value_type<android::String16,bool>,std::__map_value_compare<androi
 }
 
 
-// ==== 00103b0c  __push_back_slow_path<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry_const&>  size=300
+// ==== 00103b0c  std::vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>::__push_back_slow_path<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry_const&>  size=300
 
 /* void std::vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,
    std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>
@@ -898,12 +896,12 @@ std::
 vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
 ::__push_back_slow_path<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry_const&>
           (vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
-           *this,EventMeasureEntry *param_1)
+           *this,undefined8 *param_1)
 
 {
   ulong uVar1;
   long lVar2;
-  ulong uVar3;
+  long lVar3;
   ulong uVar4;
   ulong uVar5;
   long lVar6;
@@ -916,8 +914,8 @@ vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::alloca
   
   lVar2 = tpidr_el0;
   local_38 = *(long *)(lVar2 + 0x28);
-  uVar3 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
-  uVar1 = uVar3 + 1;
+  lVar3 = (*(long *)(this + 8) - *(long *)this >> 3) * -0x5555555555555555;
+  uVar1 = lVar3 + 1;
   if (uVar1 < 0xaaaaaaaaaaaaaab) {
     lVar6 = *(long *)(this + 0x10) - *(long *)this >> 3;
     uVar5 = 0xaaaaaaaaaaaaaaa;
@@ -927,14 +925,14 @@ vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::alloca
     }
     __split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>
     ::__split_buffer((__split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>
-                      *)&local_60,uVar5,uVar3,(allocator *)(this + 0x10));
-    uVar8 = *(undefined8 *)(param_1 + 8);
-    uVar7 = *(undefined8 *)param_1;
-    local_50[2] = *(undefined8 *)(param_1 + 0x10);
+                      *)&local_60,uVar5,lVar3,this + 0x10);
+    uVar8 = param_1[1];
+    uVar7 = *param_1;
+    local_50[2] = param_1[2];
     local_50[1] = uVar8;
     *local_50 = uVar7;
     local_50 = local_50 + 3;
-    __swap_out_circular_buffer(this,(__split_buffer *)&local_60);
+    __swap_out_circular_buffer(this,&local_60);
     if ((long)local_50 - local_58 != 0) {
       local_50 = local_50 + ((((long)local_50 - local_58) - 0x18U) / 0x18 ^ 0xffffffffffffffff) * 3;
     }
@@ -953,7 +951,7 @@ vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::alloca
 }
 
 
-// ==== 00103c38  __split_buffer  size=116
+// ==== 00103c38  std::__split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>::__split_buffer  size=116
 
 /* std::__split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,
    std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>::__split_buffer(unsigned
@@ -964,14 +962,14 @@ void __thiscall
 std::
 __split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>
 ::__split_buffer(__split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>&>
-                 *this,ulong param_1,ulong param_2,allocator *param_3)
+                 *this,ulong param_1,long param_2,undefined8 param_3)
 
 {
   void *pvVar1;
   void *pvVar2;
   
   *(undefined8 *)(this + 0x18) = 0;
-  *(allocator **)(this + 0x20) = param_3;
+  *(undefined8 *)(this + 0x20) = param_3;
   if (param_1 == 0) {
     pvVar1 = (void *)0x0;
   }
@@ -991,7 +989,7 @@ __split_buffer<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std
 }
 
 
-// ==== 00103cac  __swap_out_circular_buffer  size=120
+// ==== 00103cac  std::vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>::__swap_out_circular_buffer  size=120
 
 /* std::vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,
    std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>
@@ -1003,7 +1001,7 @@ std::
 vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
 ::__swap_out_circular_buffer
           (vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::allocator<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry>>
-           *this,__split_buffer *param_1)
+           *this,undefined8 *param_1)
 
 {
   void *__src;
@@ -1013,22 +1011,22 @@ vector<OVR::OS::Telemetry::ProcessingTimeMeasurer::EventMeasureEntry,std::alloca
   
   __src = *(void **)this;
   __n = *(long *)(this + 8) - (long)__src;
-  __dest = (void *)(*(long *)(param_1 + 8) - __n);
-  *(void **)(param_1 + 8) = __dest;
+  __dest = (void *)(param_1[1] - __n);
+  param_1[1] = __dest;
   if (0 < (long)__n) {
     memcpy(__dest,__src,__n);
-    __dest = *(void **)(param_1 + 8);
+    __dest = (void *)param_1[1];
   }
   uVar1 = *(undefined8 *)this;
   *(void **)this = __dest;
-  *(undefined8 *)(param_1 + 8) = uVar1;
+  param_1[1] = uVar1;
   uVar1 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar1;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar1;
   uVar1 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar1;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar1;
+  *param_1 = param_1[1];
   return;
 }
 
@@ -1041,4 +1039,5 @@ void FUN_00103d30(void)
   (*(code *)PTR_001051a0)();
   return;
 }
+
 

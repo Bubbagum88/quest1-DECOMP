@@ -19,39 +19,38 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00101738  isEnabled  size=80
+// ==== 00101738  OVR::OS::Telemetry::GatekeeperWrapper::isEnabled  size=80
 
 /* OVR::OS::Telemetry::GatekeeperWrapper::isEnabled(std::string const&) const */
 
 uint __thiscall
-OVR::OS::Telemetry::GatekeeperWrapper::isEnabled(GatekeeperWrapper *this,string *param_1)
+OVR::OS::Telemetry::GatekeeperWrapper::isEnabled(undefined8 param_1_00,string *param_2)
 
 {
   uint uVar1;
-  Gatekeeper *this_00;
+  Gatekeeper *this;
   
-  this_00 = (Gatekeeper *)operator_new(0x28);
-  OVR::OS::Gatekeeper::Gatekeeper(this_00,param_1);
+  this = (Gatekeeper *)operator_new(0x28);
+  OVR::OS::Gatekeeper::Gatekeeper(this,param_2);
   uVar1 = OVR::OS::Gatekeeper::isEnabled();
-  OVR::OS::Gatekeeper::~Gatekeeper(this_00);
-  operator_delete(this_00);
+  OVR::OS::Gatekeeper::~Gatekeeper(this);
+  operator_delete(this);
   return uVar1 & 1;
 }
 
 
-// ==== 00101788  ~IGatekeeperWrapper  size=4
+// ==== 00101788  OVR::OS::Telemetry::IGatekeeperWrapper::~IGatekeeperWrapper  size=4
 
 /* OVR::OS::Telemetry::IGatekeeperWrapper::~IGatekeeperWrapper() */
 
-void __thiscall
-OVR::OS::Telemetry::IGatekeeperWrapper::~IGatekeeperWrapper(IGatekeeperWrapper *this)
+void __thiscall OVR::OS::Telemetry::IGatekeeperWrapper::~IGatekeeperWrapper(void)
 
 {
   return;
 }
 
 
-// ==== 0010178c  ~GatekeeperWrapper  size=4
+// ==== 0010178c  OVR::OS::Telemetry::GatekeeperWrapper::~GatekeeperWrapper  size=4
 
 /* OVR::OS::Telemetry::GatekeeperWrapper::~GatekeeperWrapper() */
 
@@ -71,4 +70,5 @@ void FUN_00101790(void)
   (*(code *)PTR_00102a30)();
   return;
 }
+
 

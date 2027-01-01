@@ -5,7 +5,7 @@
 void _start(void)
 
 {
-  _start_main();
+  _start_main(&stack0x00000000);
   return;
 }
 
@@ -131,7 +131,7 @@ undefined8 main(void)
 }
 
 
-// ==== 00101cc0  DeviceCertService  size=108
+// ==== 00101cc0  vendor::oculus::hardware::devicecert::V1_0::implementation::DeviceCertService::DeviceCertService  size=108
 
 /* vendor::oculus::hardware::devicecert::V1_0::implementation::DeviceCertService::DeviceCertService()
     */
@@ -172,4 +172,5 @@ void FUN_00101d30(void)
   (*(code *)PTR_001030c8)();
   return;
 }
+
 

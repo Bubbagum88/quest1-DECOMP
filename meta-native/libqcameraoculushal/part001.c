@@ -1,7 +1,6 @@
-// vendor__lib64__libqcameraoculushal.so decompiled by Ghidra; functions in address order
+// libqcameraoculushal decompiled by Ghidra; functions in address order
 
 // ==== 0010354c  __on_dlclose  size=12
-
 
 void __on_dlclose(void)
 
@@ -13,7 +12,6 @@ void __on_dlclose(void)
 
 // ==== 00103558  __emutls_unregister_key  size=4
 
-
 void __emutls_unregister_key(void)
 
 {
@@ -22,7 +20,6 @@ void __emutls_unregister_key(void)
 
 
 // ==== 00103560  mmgr_open  size=128
-
 
 void mmgr_open(void)
 
@@ -54,7 +51,6 @@ void mmgr_open(void)
 
 // ==== 001035e0  mmgr_close  size=88
 
-
 void mmgr_close(int *param_1)
 
 {
@@ -84,7 +80,6 @@ void mmgr_close(int *param_1)
 
 
 // ==== 00103638  mmgr_alloc  size=324
-
 
 void mmgr_alloc(long param_1,long param_2)
 
@@ -159,7 +154,6 @@ LAB_00103754:
 
 // ==== 0010377c  mmgr_map_fd  size=220
 
-
 void mmgr_map_fd(long param_1,size_t param_2,int param_3)
 
 {
@@ -209,7 +203,6 @@ void mmgr_map_fd(long param_1,size_t param_2,int param_3)
 
 
 // ==== 00103858  mmgr_free  size=248
-
 
 int mmgr_free(undefined8 *param_1)
 
@@ -272,7 +265,6 @@ LAB_00103924:
 
 // ==== 00103950  mmgr_unmap  size=140
 
-
 undefined8 mmgr_unmap(undefined8 *param_1)
 
 {
@@ -317,8 +309,7 @@ undefined8 mmgr_unmap(undefined8 *param_1)
 
 // ==== 001039dc  mmgr_invalidate  size=12
 
-
-void mmgr_invalidate(undefined8 param_1)
+void mmgr_invalidate(undefined8 *param_1)
 
 {
   do_cache_op(param_1,0xc0184d01);
@@ -327,7 +318,6 @@ void mmgr_invalidate(undefined8 param_1)
 
 
 // ==== 001039e8  do_cache_op  size=156
-
 
 void do_cache_op(undefined8 *param_1,undefined4 param_2)
 
@@ -371,8 +361,7 @@ void do_cache_op(undefined8 *param_1,undefined4 param_2)
 
 // ==== 00103a84  mmgr_flush  size=12
 
-
-void mmgr_flush(undefined8 param_1)
+void mmgr_flush(undefined8 *param_1)
 
 {
   do_cache_op(param_1,0xc0184d02);
@@ -382,8 +371,7 @@ void mmgr_flush(undefined8 param_1)
 
 // ==== 00103a90  mmgr_clean  size=12
 
-
-void mmgr_clean(undefined8 param_1)
+void mmgr_clean(undefined8 *param_1)
 
 {
   do_cache_op(param_1,0xc0184d00);
@@ -392,7 +380,6 @@ void mmgr_clean(undefined8 param_1)
 
 
 // ==== 00103a9c  qcamera_open  size=268
-
 
 void * qcamera_open(int param_1)
 
@@ -433,7 +420,6 @@ void * qcamera_open(int param_1)
 
 // ==== 00103ba8  qcamera_close  size=112
 
-
 void qcamera_close(int *param_1)
 
 {
@@ -448,14 +434,13 @@ void qcamera_close(int *param_1)
   pthread_mutex_unlock(__mutex);
   iVar1 = pthread_mutex_destroy(__mutex);
   control_deinit(iVar1);
-  mmgr_close(*(undefined8 *)(param_1 + 0xc));
+  mmgr_close(*(int **)(param_1 + 0xc));
   free(param_1);
   return;
 }
 
 
 // ==== 00103c18  qcamera_num_sensors  size=24
-
 
 undefined1 qcamera_num_sensors(void)
 
@@ -468,7 +453,6 @@ undefined1 qcamera_num_sensors(void)
 
 
 // ==== 00103c30  qcamera_read_temperature  size=136
-
 
 undefined8 qcamera_read_temperature(long param_1)
 
@@ -499,7 +483,6 @@ undefined8 qcamera_read_temperature(long param_1)
 
 // ==== 00103cb8  qcamera_get_sensor  size=636
 
-
 long * qcamera_get_sensor(uint *param_1,ulong param_2)
 
 {
@@ -514,7 +497,7 @@ long * qcamera_get_sensor(uint *param_1,ulong param_2)
   int iVar8;
   undefined8 *puVar9;
   long *__ptr;
-  undefined8 uVar10;
+  long lVar10;
   ulong uVar11;
   pthread_condattr_t apStack_60 [2];
   long local_58;
@@ -544,11 +527,11 @@ long * qcamera_get_sensor(uint *param_1,ulong param_2)
           iVar3 = control_camera_open(param_2 & 0xffffffff);
           iVar4 = pthread_mutex_unlock(__mutex);
           if (iVar3 == 0) {
-            uVar10 = *(undefined8 *)(*__ptr + 0x30);
-            lVar7 = mmgr_alloc(uVar10,0x4b8);
+            lVar10 = *(long *)(*__ptr + 0x30);
+            lVar7 = mmgr_alloc(lVar10,0x4b8);
             __ptr[3] = lVar7;
             if (lVar7 != 0) {
-              lVar7 = mmgr_alloc(uVar10,1);
+              lVar7 = mmgr_alloc(lVar10,1);
               __ptr[4] = lVar7;
               if (lVar7 != 0) {
                 puVar9 = (undefined8 *)__ptr[3];
@@ -587,9 +570,9 @@ long * qcamera_get_sensor(uint *param_1,ulong param_2)
                   __android_log_print(6,"QCameraOculusHAL",
                                       "Camera %d: Unable to map capability buffer",(int)__ptr[1]);
                 }
-                mmgr_free(__ptr[4]);
+                mmgr_free((undefined8 *)__ptr[4]);
               }
-              mmgr_free(__ptr[3]);
+              mmgr_free((undefined8 *)__ptr[3]);
             }
 LAB_00103e80:
             control_camera_close(param_2 & 0xffffffff);
@@ -627,7 +610,6 @@ LAB_00103eb0:
 
 // ==== 00103f34  qcamera_get_sensor_dim  size=8
 
-
 long qcamera_get_sensor_dim(long param_1)
 
 {
@@ -636,7 +618,6 @@ long qcamera_get_sensor_dim(long param_1)
 
 
 // ==== 00103f3c  qcamera_release_sensor  size=240
-
 
 void qcamera_release_sensor(undefined8 *param_1)
 
@@ -658,8 +639,8 @@ void qcamera_release_sensor(undefined8 *param_1)
     }
     control_unmap_buf(uVar1,1);
     control_unmap_buf(*(undefined4 *)(param_1 + 1),0);
-    mmgr_free(param_1[4]);
-    mmgr_free(param_1[3]);
+    mmgr_free((undefined8 *)param_1[4]);
+    mmgr_free((undefined8 *)param_1[3]);
     control_camera_close(*(undefined4 *)(param_1 + 1));
     pthread_mutex_destroy((pthread_mutex_t *)(param_1 + 0xf));
     pthread_mutex_lock((pthread_mutex_t *)(puVar2 + 1));
@@ -674,18 +655,16 @@ void qcamera_release_sensor(undefined8 *param_1)
 
 // ==== 0010402c  qcamera_query_sensor_info  size=56
 
-
-undefined8 qcamera_query_sensor_info(long param_1,long param_2)
+undefined8 qcamera_query_sensor_info(long param_1,undefined4 *param_2)
 
 {
-  extract_sensor_info(**(undefined8 **)(param_1 + 0x18));
-  *(undefined4 *)(param_2 + 0x24) = *(undefined4 *)(param_1 + 8);
+  extract_sensor_info(**(long **)(param_1 + 0x18),param_2);
+  param_2[9] = *(undefined4 *)(param_1 + 8);
   return 0;
 }
 
 
 // ==== 00104064  qcamera_query_buffer_dimensions  size=140
-
 
 void qcamera_query_buffer_dimensions
                (undefined4 param_1,uint param_2,undefined4 *param_3,int *param_4)
@@ -700,7 +679,7 @@ void qcamera_query_buffer_dimensions
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
   control_get_capability(auStack_500,param_1);
-  extract_sensor_info(auStack_500,&local_590);
+  extract_sensor_info((long)auStack_500,&local_590);
   *param_3 = local_590;
   *param_4 = local_58c + (param_2 & 1);
   if (*(long *)(lVar1 + 0x28) == local_48) {
@@ -713,11 +692,10 @@ void qcamera_query_buffer_dimensions
 
 // ==== 001040f0  qcamera_start_sensor  size=284
 
-
 undefined8
 qcamera_start_sensor
-          (long *param_1,undefined8 *param_2,undefined8 param_3,undefined4 param_4,
-          undefined8 param_5,uint param_6)
+          (long *param_1,undefined8 *param_2,undefined8 *param_3,int param_4,void *param_5,
+          uint param_6)
 
 {
   int iVar1;
@@ -732,7 +710,7 @@ qcamera_start_sensor
     __android_log_assert("sensor->sensor_started","QCameraOculusHAL","Sensor already started!");
   }
   pthread_mutex_lock((pthread_mutex_t *)(*param_1 + 4));
-  iVar1 = qcamera_prepare_start_sensor_serial(param_1,&local_38,param_3,param_4,param_5);
+  iVar1 = qcamera_prepare_start_sensor_serial((long)param_1,&local_38,param_3,param_4,param_5);
   if (iVar1 == 0) {
     __android_log_print(4,"QCameraOculusHAL","Camera %d: Starting camera",(int)param_1[1]);
     iVar1 = control_start_streaming((int)param_1[1]);
@@ -742,7 +720,7 @@ qcamera_start_sensor
       goto LAB_001041b0;
     }
     __android_log_print(6,"QCameraOculusHAL","Camera %d: Unable to start camera",(int)param_1[1]);
-    del_stream(param_1 + 10);
+    del_stream((long)(param_1 + 10));
   }
   uVar2 = 0xffffffff;
   *(undefined4 *)((long)param_1 + 0xc) = 0;
@@ -754,16 +732,15 @@ LAB_001041b0:
 
 // ==== 0010420c  qcamera_start_all_sensors  size=376
 
-
 undefined8
 qcamera_start_all_sensors
-          (long param_1,long param_2,long param_3,undefined4 param_4,long param_5,uint param_6)
+          (long param_1,long param_2,undefined8 *param_3,int param_4,long param_5,uint param_6)
 
 {
   long lVar1;
   uint uVar2;
   ulong uVar3;
-  undefined8 uVar4;
+  void *pvVar4;
   long lVar5;
   ulong uVar6;
   undefined8 local_68;
@@ -792,20 +769,20 @@ qcamera_start_all_sensors
         local_68 = CONCAT44((int)((ulong)local_68 >> 0x20) + 1,(undefined4)local_68);
       }
       if (param_5 == 0) {
-        uVar4 = 0;
+        pvVar4 = (void *)0x0;
       }
       else {
-        uVar4 = *(undefined8 *)(param_5 + uVar6 * 8);
+        pvVar4 = *(void **)(param_5 + uVar6 * 8);
       }
       uVar3 = qcamera_prepare_start_sensor_serial
-                        (*(undefined8 *)(lVar1 + uVar6 * 8),&local_68,param_3,param_4,uVar4);
+                        (*(long *)(lVar1 + uVar6 * 8),&local_68,param_3,param_4,pvVar4);
       if ((int)uVar3 != 0) {
         uVar3 = __android_log_assert
                           ("rc != 0","QCameraOculusHAL","Preparation of starting sensor %d failed.",
                            uVar6 & 0xffffffff);
       }
       uVar6 = uVar6 + 1;
-      param_3 = param_3 + 0x1c;
+      param_3 = (undefined8 *)((long)param_3 + 0x1c);
     } while (uVar6 < *(byte *)(param_1 + 0x48));
   }
   control_start_streaming_all_sensors(uVar3);
@@ -815,7 +792,6 @@ qcamera_start_all_sensors
 
 
 // ==== 00104384  qcamera_prepare_start_sensor_serial  size=720
-
 
 void qcamera_prepare_start_sensor_serial
                (long param_1,undefined8 *param_2,undefined8 *param_3,int param_4,void *param_5)
@@ -828,12 +804,13 @@ void qcamera_prepare_start_sensor_serial
   int iVar5;
   undefined8 *puVar6;
   undefined4 *puVar7;
-  undefined8 uVar8;
+  long lVar8;
   void *__s;
   undefined8 uVar9;
   long *plVar10;
   undefined8 uVar11;
   undefined8 uVar12;
+  undefined8 uVar13;
   void *local_b8;
   undefined8 uStack_b0;
   undefined4 local_a8;
@@ -856,25 +833,25 @@ void qcamera_prepare_start_sensor_serial
   uVar2 = *(undefined4 *)(**(long **)(param_1 + 0x18) + 0x4a8);
   *(undefined8 *)(param_1 + 0x44) = *(undefined8 *)(**(long **)(param_1 + 0x18) + 0x4a0);
   *(undefined4 *)(param_1 + 0x4c) = uVar2;
-  uVar9 = param_3[1];
-  uVar8 = *param_3;
-  uVar12 = *(undefined8 *)((long)param_3 + 0x14);
-  uVar11 = *(undefined8 *)((long)param_3 + 0xc);
+  uVar11 = param_3[1];
+  uVar9 = *param_3;
+  uVar13 = *(undefined8 *)((long)param_3 + 0x14);
+  uVar12 = *(undefined8 *)((long)param_3 + 0xc);
   *(undefined4 *)(param_1 + 0xc) = 1;
-  *(undefined8 *)(param_1 + 0x30) = uVar9;
-  *(undefined8 *)(param_1 + 0x28) = uVar8;
-  *(undefined8 *)(param_1 + 0x3c) = uVar12;
-  *(undefined8 *)(param_1 + 0x34) = uVar11;
+  *(undefined8 *)(param_1 + 0x30) = uVar11;
+  *(undefined8 *)(param_1 + 0x28) = uVar9;
+  *(undefined8 *)(param_1 + 0x3c) = uVar13;
+  *(undefined8 *)(param_1 + 0x34) = uVar12;
   pthread_mutex_init((pthread_mutex_t *)(param_1 + 0x78),(pthread_mutexattr_t *)0x0);
   *(undefined4 *)(param_1 + 0xa0) = 0;
   plVar10 = *(long **)(param_1 + 0x70);
   *(undefined8 *)(param_1 + 0x10) = *param_2;
   uVar2 = *(undefined4 *)param_3;
   uVar9 = *param_2;
-  uVar8 = *(undefined8 *)(*plVar10 + 0x30);
+  lVar8 = *(long *)(*plVar10 + 0x30);
   uVar4 = control_add_stream((int)plVar10[1]);
   *(undefined4 *)(param_1 + 0x68) = uVar4;
-  puVar6 = (undefined8 *)mmgr_alloc(uVar8,0x2c8);
+  puVar6 = (undefined8 *)mmgr_alloc(lVar8,0x2c8);
   *(undefined8 **)(param_1 + 0x58) = puVar6;
   if (puVar6 == (undefined8 *)0x0) {
     puVar7 = (undefined4 *)__errno();
@@ -907,8 +884,8 @@ void qcamera_prepare_start_sensor_serial
         memcpy((void *)((long)__s + 0x1a0),param_5,(long)param_4 << 2);
       }
       *(uint *)((long)__s + 0x198) = (uint)(param_5 != (void *)0x0);
-      uVar8 = control_config_stream((int)plVar10[1],&local_b8);
-      if ((int)uVar8 == 0) goto LAB_00104620;
+      uVar9 = control_config_stream((int)plVar10[1],&local_b8);
+      if ((int)uVar9 == 0) goto LAB_00104620;
       puVar7 = (undefined4 *)__errno();
       *puVar7 = 5;
       pcVar1 = "rdi";
@@ -929,16 +906,16 @@ void qcamera_prepare_start_sensor_serial
       __android_log_print(6,"QCameraOculusHAL","Camera %d: Failed to map %s stream info",
                           (int)plVar10[1],pcVar1);
     }
-    mmgr_free(*(undefined8 *)(param_1 + 0x58));
+    mmgr_free(*(undefined8 **)(param_1 + 0x58));
     *(undefined8 *)(param_1 + 0x58) = 0;
   }
   control_del_stream((int)plVar10[1]);
-  uVar8 = 0xffffffff;
+  uVar9 = 0xffffffff;
   *(undefined4 *)(param_1 + 0x68) = 0;
 LAB_00104620:
   if (*(long *)(lVar3 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(uVar8);
+    __stack_chk_fail(uVar9);
   }
   return;
 }
@@ -946,13 +923,12 @@ LAB_00104620:
 
 // ==== 00104654  qcamera_stop_sensor  size=168
 
-
-undefined4 qcamera_stop_sensor(long *param_1)
+ulong qcamera_stop_sensor(long *param_1)
 
 {
   int iVar1;
-  undefined4 uVar2;
-  undefined4 *puVar3;
+  undefined4 *puVar2;
+  ulong uVar3;
   
   if (*(int *)((long)param_1 + 0xc) == 0) {
     __android_log_assert("!sensor->sensor_started","QCameraOculusHAL","Sensor already stopped");
@@ -960,70 +936,70 @@ undefined4 qcamera_stop_sensor(long *param_1)
   pthread_mutex_lock((pthread_mutex_t *)(*param_1 + 4));
   iVar1 = control_stop_streaming((int)param_1[1]);
   if (iVar1 == 0) {
-    uVar2 = qcamera_cleanup_sensor_serial(param_1);
+    uVar3 = qcamera_cleanup_sensor_serial((long)param_1);
+    uVar3 = uVar3 & 0xffffffff;
   }
   else {
-    puVar3 = (undefined4 *)__errno();
-    *puVar3 = 5;
+    puVar2 = (undefined4 *)__errno();
+    *puVar2 = 5;
     __android_log_print(6,"QCameraOculusHAL","Camera %d: Unable to stop camera",(int)param_1[1]);
-    uVar2 = 0xffffffff;
+    uVar3 = 0xffffffff;
   }
   pthread_mutex_unlock((pthread_mutex_t *)(*param_1 + 4));
-  return uVar2;
+  return uVar3;
 }
 
 
 // ==== 001046fc  qcamera_stop_all_sensors  size=344
 
-
-int qcamera_stop_all_sensors(long param_1)
+ulong qcamera_stop_all_sensors(long param_1)
 
 {
   long lVar1;
   int iVar2;
-  long lVar3;
-  ulong uVar4;
+  ulong uVar3;
+  long lVar4;
+  ulong uVar5;
   
   __android_log_print(4,"QCameraOculusHAL","Qcamera stopping all sensors with I2C broadcast...");
   iVar2 = pthread_mutex_lock((pthread_mutex_t *)(param_1 + 4));
-  iVar2 = control_stop_streaming_all_sensors(iVar2);
-  if (iVar2 != 0) {
+  uVar3 = control_stop_streaming_all_sensors(iVar2);
+  if ((int)uVar3 != 0) {
     __android_log_assert
               ("rc != 0","QCameraOculusHAL","Unable to stop all sensors through I2C broadcast.");
   }
   if (*(char *)(param_1 + 0x48) != '\0') {
-    uVar4 = 0;
+    uVar5 = 0;
     lVar1 = param_1 + 0x50;
     do {
-      lVar3 = *(long *)(lVar1 + uVar4 * 8);
-      if (lVar3 == 0) {
+      lVar4 = *(long *)(lVar1 + uVar5 * 8);
+      if (lVar4 == 0) {
         __android_log_assert
                   ("!hal->sensors[i]","QCameraOculusHAL","Sensor %d not initialized.",
-                   uVar4 & 0xffffffff);
-        lVar3 = *(long *)(lVar1 + uVar4 * 8);
+                   uVar5 & 0xffffffff);
+        lVar4 = *(long *)(lVar1 + uVar5 * 8);
       }
-      if (*(int *)(lVar3 + 0xc) == 0) {
+      if (*(int *)(lVar4 + 0xc) == 0) {
         __android_log_assert
                   ("!hal->sensors[i]->sensor_started","QCameraOculusHAL","Sensor %d not started!",
-                   uVar4 & 0xffffffff);
-        lVar3 = *(long *)(lVar1 + uVar4 * 8);
+                   uVar5 & 0xffffffff);
+        lVar4 = *(long *)(lVar1 + uVar5 * 8);
       }
-      iVar2 = qcamera_cleanup_sensor_serial(lVar3);
-      if (iVar2 != 0) {
+      uVar3 = qcamera_cleanup_sensor_serial(lVar4);
+      if ((int)uVar3 != 0) {
         __android_log_assert
                   ("rc != 0","QCameraOculusHAL","Cleanup of stopping sensor %d failed.",
-                   uVar4 & 0xffffffff);
+                   uVar5 & 0xffffffff);
       }
-      uVar4 = uVar4 + 1;
-    } while (uVar4 < *(byte *)(param_1 + 0x48));
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(byte *)(param_1 + 0x48));
   }
   pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 4));
-  return iVar2;
+  return uVar3 & 0xffffffff;
 }
 
 
 // ==== 00104854  qcamera_cleanup_sensor_serial  size=168
-
 
 undefined8 qcamera_cleanup_sensor_serial(long param_1)
 
@@ -1056,7 +1032,6 @@ undefined8 qcamera_cleanup_sensor_serial(long param_1)
 
 // ==== 001048fc  qcamera_get_fd  size=72
 
-
 void qcamera_get_fd(long param_1)
 
 {
@@ -1069,7 +1044,6 @@ void qcamera_get_fd(long param_1)
 
 
 // ==== 00104944  qcamera_dequeue_nonblocking  size=100
-
 
 void qcamera_dequeue_nonblocking(long param_1)
 
@@ -1089,7 +1063,6 @@ void qcamera_dequeue_nonblocking(long param_1)
 
 
 // ==== 001049a8  get_qframe_container  size=208
-
 
 long * get_qframe_container(long param_1,long param_2)
 
@@ -1128,7 +1101,6 @@ long * get_qframe_container(long param_1,long param_2)
 
 // ==== 00104a78  qcamera_dequeue  size=108
 
-
 void qcamera_dequeue(long param_1,undefined4 param_2)
 
 {
@@ -1147,7 +1119,6 @@ void qcamera_dequeue(long param_1,undefined4 param_2)
 
 
 // ==== 00104ae4  qcamera_enqueue  size=136
-
 
 undefined8 qcamera_enqueue(long param_1,long param_2)
 
@@ -1176,39 +1147,32 @@ undefined8 qcamera_enqueue(long param_1,long param_2)
 
 // ==== 00104b6c  qcamera_get_telemetry_stats  size=136
 
-
-char * qcamera_get_telemetry_stats(long param_1,undefined8 param_2,char *param_3,undefined8 param_4)
+char * qcamera_get_telemetry_stats(long param_1)
 
 {
-  undefined4 uVar1;
-  ulong uVar2;
-  uint extraout_w1;
-  undefined4 extraout_var;
-  char *pcVar3;
+  char *pcVar1;
+  undefined1 auVar2 [12];
   
   pthread_mutex_lock((pthread_mutex_t *)(param_1 + 0x78));
-  uVar1 = *(undefined4 *)(param_1 + 0xa0);
   *(undefined4 *)(param_1 + 0xa0) = 0;
   pthread_mutex_unlock((pthread_mutex_t *)(param_1 + 0x78));
-  uVar2 = get_telemetry_stats(*(undefined4 *)(param_1 + 8));
-  if ((extraout_w1 == 0 && (int)uVar2 == 0) && (int)(uVar2 >> 0x20) == 0) {
-    pcVar3 = (char *)0x0;
+  auVar2 = get_telemetry_stats(*(undefined4 *)(param_1 + 8));
+  if ((auVar2._8_4_ == 0 && auVar2._0_4_ == 0) && auVar2._4_4_ == 0) {
+    pcVar1 = (char *)0x0;
   }
   else {
-    pcVar3 = (char *)(param_1 + 0xa4);
-    snprintf(pcVar3,CONCAT44(extraout_var,extraout_w1),param_3,param_4,(ulong)*(uint *)(param_1 + 8)
-             ,uVar2,uVar2 >> 0x20,(ulong)extraout_w1,uVar1);
+    pcVar1 = (char *)(param_1 + 0xa4);
+    snprintf(pcVar1);
   }
-  return pcVar3;
+  return pcVar1;
 }
 
 
 // ==== 00104bf4  snprintf  size=156
 
-
 /* snprintf(char*, unsigned long pass_object_size1, char const*, ...) */
 
-void snprintf(char *param_1,ulong param_2,char *param_3,...)
+void snprintf(char *param_1,...)
 
 {
   long lVar1;
@@ -1250,7 +1214,6 @@ void snprintf(char *param_1,ulong param_2,char *param_3,...)
 
 // ==== 00104c90  del_stream  size=192
 
-
 undefined4 del_stream(long param_1)
 
 {
@@ -1265,7 +1228,7 @@ undefined4 del_stream(long param_1)
   uVar4 = 0xffffffff;
   iVar2 = control_unmap_stream_buf(*(undefined4 *)(lVar6 + 8),5,0,0xffffffff);
   if (iVar2 == 0) {
-    mmgr_free(*(undefined8 *)(param_1 + 8));
+    mmgr_free(*(undefined8 **)(param_1 + 8));
     iVar2 = control_del_stream(*(undefined4 *)(lVar6 + 8));
     uVar4 = 0;
     if (iVar2 == 0) {
@@ -1289,7 +1252,6 @@ undefined4 del_stream(long param_1)
 
 // ==== 00104d50  get_bufs  size=820
 
-
 undefined8
 get_bufs(uint *param_1,undefined1 *param_2,undefined8 *param_3,undefined8 *param_4,long *param_5)
 
@@ -1311,13 +1273,13 @@ get_bufs(uint *param_1,undefined1 *param_2,undefined8 *param_3,undefined8 *param
   size_t __nmemb;
   long *plVar14;
   long lVar15;
-  undefined8 uVar16;
+  long lVar16;
   size_t sVar17;
   int *piVar18;
   
   plVar14 = (long *)param_5[4];
   __nmemb = param_5[2];
-  uVar16 = *(undefined8 *)(*plVar14 + 0x30);
+  lVar16 = *(long *)(*plVar14 + 0x30);
   if (*param_5 != 0) {
     __android_log_assert("stream->buffers","QCameraOculusHAL","Buffers already allocated!");
   }
@@ -1343,8 +1305,8 @@ get_bufs(uint *param_1,undefined1 *param_2,undefined8 *param_3,undefined8 *param
         piVar18 = (int *)((long)__ptr + 0x3c);
         while( true ) {
           if (*(int *)(lVar15 + 0x198) == 1) {
-            uVar6 = mmgr_map_fd(uVar16,param_1[0x61],
-                                *(undefined4 *)(lVar15 + ((long)(sVar17 << 0x20) >> 0x1e) + 0x1a0));
+            uVar6 = mmgr_map_fd(lVar16,(ulong)param_1[0x61],
+                                *(int *)(lVar15 + ((long)(sVar17 << 0x20) >> 0x1e) + 0x1a0));
           }
           else {
             if (*(int *)(lVar15 + 0x198) != 0) {
@@ -1352,7 +1314,7 @@ get_bufs(uint *param_1,undefined1 *param_2,undefined8 *param_3,undefined8 *param
                     /* WARNING: Subroutine does not return */
               abort();
             }
-            uVar6 = mmgr_alloc(uVar16);
+            uVar6 = mmgr_alloc(lVar16,(ulong)param_1[0x61]);
           }
           *(undefined8 *)(*param_5 + sVar17 * 8) = uVar6;
           lVar11 = *param_5;
@@ -1393,7 +1355,7 @@ get_bufs(uint *param_1,undefined1 *param_2,undefined8 *param_3,undefined8 *param
           if (iVar4 != 0) {
             puVar7 = (undefined4 *)__errno();
             *puVar7 = 5;
-            delete_buffer(*(undefined8 *)(*param_5 + sVar17 * 8),*(undefined4 *)(lVar15 + 0x198));
+            delete_buffer(*(undefined8 **)(*param_5 + sVar17 * 8),*(int *)(lVar15 + 0x198));
             *(undefined8 *)(*param_5 + sVar17 * 8) = 0;
             __android_log_print(6,"QCameraOculusHAL","Camera %d: Unable to map buffer %zu",
                                 (int)plVar14[1],sVar17);
@@ -1415,7 +1377,7 @@ LAB_00104fb8:
         do {
           if (*(long *)(*param_5 + sVar17 * 8) == 0) break;
           (*(code *)param_4[1])(*puVar7,0xffffffff,4,param_4[2]);
-          delete_buffer(*(undefined8 *)(*param_5 + sVar17 * 8),*(undefined4 *)(lVar15 + 0x198));
+          delete_buffer(*(undefined8 **)(*param_5 + sVar17 * 8),*(int *)(lVar15 + 0x198));
           sVar17 = sVar17 + 1;
           puVar7 = puVar7 + 0x94;
         } while (__nmemb != sVar17);
@@ -1435,7 +1397,6 @@ LAB_00104fb8:
 
 // ==== 00105084  put_bufs  size=140
 
-
 undefined8 put_bufs(long param_1,long *param_2)
 
 {
@@ -1450,7 +1411,7 @@ undefined8 put_bufs(long param_1,long *param_2)
       lVar2 = *(long *)param_2[1];
       do {
         (**(code **)(param_1 + 8))(uVar1 & 0xffffffff,0xffffffff,4,*(undefined8 *)(param_1 + 0x10));
-        delete_buffer(*(undefined8 *)(*param_2 + uVar1 * 8),*(undefined4 *)(lVar2 + 0x198));
+        delete_buffer(*(undefined8 **)(*param_2 + uVar1 * 8),*(int *)(lVar2 + 0x198));
         uVar1 = uVar1 + 1;
       } while (uVar1 < (ulong)param_2[2]);
       __ptr = (void *)*param_2;
@@ -1464,7 +1425,6 @@ undefined8 put_bufs(long param_1,long *param_2)
 
 // ==== 00105110  invalidate_buf  size=128
 
-
 void invalidate_buf(uint param_1,long *param_2)
 
 {
@@ -1474,13 +1434,12 @@ void invalidate_buf(uint param_1,long *param_2)
   if ((ulong)param_2[2] <= (ulong)param_1) {
     __android_log_assert("index >= stream->num_buffers","QCameraOculusHAL","Invalid buffer index");
   }
-  mmgr_invalidate(*(undefined8 *)(*param_2 + (ulong)param_1 * 8));
+  mmgr_invalidate(*(undefined8 **)(*param_2 + (ulong)param_1 * 8));
   return;
 }
 
 
 // ==== 00105190  clean_invalidate_buf  size=128
-
 
 void clean_invalidate_buf(uint param_1,long *param_2)
 
@@ -1491,13 +1450,12 @@ void clean_invalidate_buf(uint param_1,long *param_2)
   if ((ulong)param_2[2] <= (ulong)param_1) {
     __android_log_assert("index >= stream->num_buffers","QCameraOculusHAL","Invalid buffer index");
   }
-  mmgr_flush(*(undefined8 *)(*param_2 + (ulong)param_1 * 8));
+  mmgr_flush(*(undefined8 **)(*param_2 + (ulong)param_1 * 8));
   return;
 }
 
 
 // ==== 00105210  clean_buf  size=128
-
 
 void clean_buf(uint param_1,long *param_2)
 
@@ -1508,24 +1466,26 @@ void clean_buf(uint param_1,long *param_2)
   if ((ulong)param_2[2] <= (ulong)param_1) {
     __android_log_assert("index >= stream->num_buffers","QCameraOculusHAL","Invalid buffer index");
   }
-  mmgr_clean(*(undefined8 *)(*param_2 + (ulong)param_1 * 8));
+  mmgr_clean(*(undefined8 **)(*param_2 + (ulong)param_1 * 8));
   return;
 }
 
 
 // ==== 00105290  delete_buffer  size=60
 
-
-void delete_buffer(undefined8 param_1,int param_2)
+ulong delete_buffer(undefined8 *param_1,int param_2)
 
 {
+  uint uVar1;
+  ulong uVar2;
+  
   if (param_2 == 1) {
-    mmgr_unmap();
-    return;
+    uVar2 = mmgr_unmap(param_1);
+    return uVar2;
   }
   if (param_2 == 0) {
-    mmgr_free();
-    return;
+    uVar1 = mmgr_free(param_1);
+    return (ulong)uVar1;
   }
   __android_log_assert(0,"QCameraOculusHAL","Invalid stream buf type: %d",param_2);
                     /* WARNING: Subroutine does not return */
@@ -1534,7 +1494,6 @@ void delete_buffer(undefined8 param_1,int param_2)
 
 
 // ==== 001052cc  extract_sensor_info  size=460
-
 
 void extract_sensor_info(long param_1,undefined4 *param_2)
 
@@ -1988,7 +1947,6 @@ switchD_00105400_caseD_60:
 
 
 // ==== 001054a0  FUN_001054a0  size=20
-
 
 void FUN_001054a0(void)
 

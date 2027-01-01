@@ -5,7 +5,7 @@
 void _start(void)
 
 {
-  _start_main();
+  _start_main(&stack0x00000000);
   return;
 }
 
@@ -20,17 +20,18 @@ void _start_main(undefined8 param_1)
   float fVar3;
   float fVar4;
   float fVar5;
-  undefined8 *puVar6;
+  uint uVar6;
   undefined8 *puVar7;
-  size_t sVar8;
-  ulong uVar9;
+  undefined8 *puVar8;
+  size_t sVar9;
   void *pvVar10;
   undefined **ppuVar11;
   char *pcVar12;
-  void *pvVar13;
-  long lVar14;
+  ulong uVar13;
+  void *pvVar14;
+  long lVar15;
   undefined4 extraout_s0;
-  float fVar15;
+  float fVar16;
   float afStack_d8 [2];
   undefined8 uStack_d0;
   size_t sStack_c8;
@@ -43,33 +44,33 @@ void _start_main(undefined8 param_1)
   pqStack_28 = &__INIT_ARRAY__;
   local_30 = &__PREINIT_ARRAY__;
   local_20 = &__FINI_ARRAY__;
-  puVar6 = (undefined8 *)__libc_init(param_1,0,PTR_main_001044e8,&local_30);
+  puVar7 = (undefined8 *)__libc_init(param_1,0,PTR_main_001044e8,&local_30);
   lVar2 = tpidr_el0;
   lStack_b8 = *(long *)(lVar2 + 0x28);
-  *puVar6 = &PTR__MontereyIadSensorHandler_00104210;
-  puVar6[1] = 0;
-  puVar6[6] = 0;
-  *(undefined1 *)((long)puVar6 + 0x6c) = 0;
-  puVar6[0xe] = 0;
-  *(undefined1 *)(puVar6 + 0xf) = 0;
-  puVar6[9] = 0;
-  puVar6[8] = 0;
-  puVar6[0xb] = 0;
-  puVar6[10] = 0;
-  *(undefined8 *)((long)puVar6 + 0x61) = 0;
-  *(undefined8 *)((long)puVar6 + 0x59) = 0;
+  *puVar7 = &PTR__MontereyIadSensorHandler_00104210;
+  puVar7[1] = 0;
+  puVar7[6] = 0;
+  *(undefined1 *)((long)puVar7 + 0x6c) = 0;
+  puVar7[0xe] = 0;
+  *(undefined1 *)(puVar7 + 0xf) = 0;
+  puVar7[9] = 0;
+  puVar7[8] = 0;
+  puVar7[0xb] = 0;
+  puVar7[10] = 0;
+  *(undefined8 *)((long)puVar7 + 0x61) = 0;
+  *(undefined8 *)((long)puVar7 + 0x59) = 0;
   vendor::oculus::hardware::sensors::V1_0::IadProperties::IadProperties
-            ((IadProperties *)((long)puVar6 + 0x7c));
-  puVar7 = (undefined8 *)operator_new__(0x10);
+            ((IadProperties *)((long)puVar7 + 0x7c));
+  puVar8 = (undefined8 *)operator_new__(0x10);
   fVar5 = DAT_001010c0;
   fVar4 = DAT_001010bc;
   fVar3 = DAT_001010b4;
-  lVar14 = 0;
-  pvVar13 = (void *)((ulong)&uStack_d0 | 1);
+  lVar15 = 0;
+  pvVar14 = (void *)((ulong)&uStack_d0 | 1);
   ppuVar11 = &PTR_s__persist_IAD_MIN_00104250;
-  *puVar7 = 0;
-  puVar7[1] = 0;
-  puVar6[0x13] = puVar7;
+  *puVar8 = 0;
+  puVar8[1] = 0;
+  puVar7[0x13] = puVar8;
   do {
     pcVar12 = ppuVar11[-1];
     afStack_d8[0] = 0.0;
@@ -77,33 +78,33 @@ void _start_main(undefined8 param_1)
     sStack_c8 = 0;
     pvStack_c0 = (void *)0x0;
     uStack_d0 = 0;
-    sVar8 = strlen(pcVar12);
-    if (0xffffffffffffffef < sVar8) {
+    sVar9 = strlen(pcVar12);
+    if (0xffffffffffffffef < sVar9) {
 LAB_001028cc:
       std::__basic_string_common<true>::__throw_length_error();
       goto LAB_001028d4;
     }
-    if (sVar8 < 0x17) {
-      uStack_d0 = CONCAT71(uStack_d0._1_7_,(char)((int)sVar8 << 1));
-      pvVar10 = pvVar13;
-      if (sVar8 != 0) goto LAB_00102744;
+    if (sVar9 < 0x17) {
+      uStack_d0 = CONCAT71(uStack_d0._1_7_,(char)((int)sVar9 << 1));
+      pvVar10 = pvVar14;
+      if (sVar9 != 0) goto LAB_00102744;
     }
     else {
-      uVar9 = sVar8 + 0x10 & 0xfffffffffffffff0;
-      pvVar10 = operator_new(uVar9);
-      uStack_d0 = uVar9 | 1;
-      sStack_c8 = sVar8;
+      uVar13 = sVar9 + 0x10 & 0xfffffffffffffff0;
+      pvVar10 = operator_new(uVar13);
+      uStack_d0 = uVar13 | 1;
+      sStack_c8 = sVar9;
       pvStack_c0 = pvVar10;
 LAB_00102744:
-      memcpy(pvVar10,pcVar12,sVar8);
+      memcpy(pvVar10,pcVar12,sVar9);
     }
-    *(undefined1 *)((long)pvVar10 + sVar8) = 0;
-    uVar9 = vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous_namespace)::
+    *(undefined1 *)((long)pvVar10 + sVar9) = 0;
+    uVar6 = vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous_namespace)::
             readFloatValueFromFile((string *)&uStack_d0,afStack_d8 + 1);
     if ((uStack_d0 & 1) != 0) {
       operator_delete(pvStack_c0);
     }
-    if ((uVar9 & 1) == 0) {
+    if ((uVar6 & 1) == 0) {
       __android_log_print(6,"vendor.oculus.hardware.sensors@1.0-iad",
                           "Unable to read calibration value from \"%s\"",pcVar12);
     }
@@ -111,43 +112,43 @@ LAB_00102744:
     sStack_c8 = 0;
     pvStack_c0 = (void *)0x0;
     uStack_d0 = 0;
-    sVar8 = strlen(pcVar12);
-    if (0xffffffffffffffef < sVar8) goto LAB_001028cc;
-    if (sVar8 < 0x17) {
-      uStack_d0 = CONCAT71(uStack_d0._1_7_,(char)((int)sVar8 << 1));
-      pvVar10 = pvVar13;
-      if (sVar8 != 0) goto LAB_001027ec;
+    sVar9 = strlen(pcVar12);
+    if (0xffffffffffffffef < sVar9) goto LAB_001028cc;
+    if (sVar9 < 0x17) {
+      uStack_d0 = CONCAT71(uStack_d0._1_7_,(char)((int)sVar9 << 1));
+      pvVar10 = pvVar14;
+      if (sVar9 != 0) goto LAB_001027ec;
     }
     else {
-      uVar9 = sVar8 + 0x10 & 0xfffffffffffffff0;
-      pvVar10 = operator_new(uVar9);
-      uStack_d0 = uVar9 | 1;
-      sStack_c8 = sVar8;
+      uVar13 = sVar9 + 0x10 & 0xfffffffffffffff0;
+      pvVar10 = operator_new(uVar13);
+      uStack_d0 = uVar13 | 1;
+      sStack_c8 = sVar9;
       pvStack_c0 = pvVar10;
 LAB_001027ec:
-      memcpy(pvVar10,pcVar12,sVar8);
+      memcpy(pvVar10,pcVar12,sVar9);
     }
-    *(undefined1 *)((long)pvVar10 + sVar8) = 0;
-    uVar9 = vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous_namespace)::
+    *(undefined1 *)((long)pvVar10 + sVar9) = 0;
+    uVar6 = vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous_namespace)::
             readFloatValueFromFile((string *)&uStack_d0,afStack_d8);
     if ((uStack_d0 & 1) != 0) {
       operator_delete(pvStack_c0);
     }
-    if ((uVar9 & 1) == 0) {
+    if ((uVar6 & 1) == 0) {
       __android_log_print(6,"vendor.oculus.hardware.sensors@1.0-iad",
                           "Unable to read calibration value from \"%s\"",pcVar12);
     }
     ppuVar11 = ppuVar11 + 2;
-    fVar15 = afStack_d8[1] * fVar5;
-    pfVar1 = (float *)(puVar6[0x13] + lVar14);
-    lVar14 = lVar14 + 8;
-    *pfVar1 = (fVar15 * fVar4) / (fVar3 - fVar15);
+    fVar16 = afStack_d8[1] * fVar5;
+    pfVar1 = (float *)(puVar7[0x13] + lVar15);
+    lVar15 = lVar15 + 8;
+    *pfVar1 = (fVar16 * fVar4) / (fVar3 - fVar16);
     pfVar1[1] = afStack_d8[0] * fVar5;
-  } while (lVar14 != 0x10);
-  uStack_d0 = CONCAT44(*(undefined4 *)(puVar6[0x13] + 4),extraout_s0);
-  sStack_c8 = (size_t)*(uint *)(puVar6[0x13] + 0xc);
+  } while (lVar15 != 0x10);
+  uStack_d0 = CONCAT44(*(undefined4 *)(puVar7[0x13] + 4),extraout_s0);
+  sStack_c8 = (size_t)*(uint *)(puVar7[0x13] + 0xc);
   vendor::oculus::hardware::sensors::V1_0::IadProperties::splitPanelIadProperties
-            ((SplitPanelIadProperties *)((long)puVar6 + 0x7c));
+            ((SplitPanelIadProperties *)((long)puVar7 + 0x7c));
   if (*(long *)(lVar2 + 0x28) == lStack_b8) {
     return;
   }
@@ -157,14 +158,14 @@ LAB_001028d4:
 }
 
 
-// ==== 00102624  MontereyIadSensorHandler  size=692
+// ==== 00102624  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::MontereyIadSensorHandler  size=692
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::MontereyIadSensorHandler(float)
     */
 
 void __thiscall
 vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::
-MontereyIadSensorHandler(MontereyIadSensorHandler *this,float param_1)
+MontereyIadSensorHandler(undefined4 param_1,MontereyIadSensorHandler *this)
 
 {
   float *pfVar1;
@@ -172,15 +173,16 @@ MontereyIadSensorHandler(MontereyIadSensorHandler *this,float param_1)
   float fVar3;
   float fVar4;
   float fVar5;
-  undefined8 *puVar6;
-  size_t sVar7;
-  ulong uVar8;
+  uint uVar6;
+  undefined8 *puVar7;
+  size_t sVar8;
   void *pvVar9;
   undefined **ppuVar10;
   char *pcVar11;
-  void *pvVar12;
-  long lVar13;
-  float fVar14;
+  ulong uVar12;
+  void *pvVar13;
+  long lVar14;
+  float fVar15;
   float local_a8 [2];
   undefined8 local_a0;
   size_t local_98;
@@ -203,16 +205,16 @@ MontereyIadSensorHandler(MontereyIadSensorHandler *this,float param_1)
   *(undefined8 *)(this + 0x59) = 0;
   vendor::oculus::hardware::sensors::V1_0::IadProperties::IadProperties
             ((IadProperties *)(this + 0x7c));
-  puVar6 = (undefined8 *)operator_new__(0x10);
+  puVar7 = (undefined8 *)operator_new__(0x10);
   fVar5 = DAT_001010c0;
   fVar4 = DAT_001010bc;
   fVar3 = DAT_001010b4;
-  lVar13 = 0;
-  pvVar12 = (void *)((ulong)&local_a0 | 1);
+  lVar14 = 0;
+  pvVar13 = (void *)((ulong)&local_a0 | 1);
   ppuVar10 = &PTR_s__persist_IAD_MIN_00104250;
-  *puVar6 = 0;
-  puVar6[1] = 0;
-  *(undefined8 **)(this + 0x98) = puVar6;
+  *puVar7 = 0;
+  puVar7[1] = 0;
+  *(undefined8 **)(this + 0x98) = puVar7;
   do {
     pcVar11 = ppuVar10[-1];
     local_a8[0] = 0.0;
@@ -220,32 +222,32 @@ MontereyIadSensorHandler(MontereyIadSensorHandler *this,float param_1)
     local_98 = 0;
     local_90 = (void *)0x0;
     local_a0 = 0;
-    sVar7 = strlen(pcVar11);
-    if (0xffffffffffffffef < sVar7) {
+    sVar8 = strlen(pcVar11);
+    if (0xffffffffffffffef < sVar8) {
 LAB_001028cc:
       std::__basic_string_common<true>::__throw_length_error();
       goto LAB_001028d4;
     }
-    if (sVar7 < 0x17) {
-      local_a0 = CONCAT71(local_a0._1_7_,(char)((int)sVar7 << 1));
-      pvVar9 = pvVar12;
-      if (sVar7 != 0) goto LAB_00102744;
+    if (sVar8 < 0x17) {
+      local_a0 = CONCAT71(local_a0._1_7_,(char)((int)sVar8 << 1));
+      pvVar9 = pvVar13;
+      if (sVar8 != 0) goto LAB_00102744;
     }
     else {
-      uVar8 = sVar7 + 0x10 & 0xfffffffffffffff0;
-      pvVar9 = operator_new(uVar8);
-      local_a0 = uVar8 | 1;
-      local_98 = sVar7;
+      uVar12 = sVar8 + 0x10 & 0xfffffffffffffff0;
+      pvVar9 = operator_new(uVar12);
+      local_a0 = uVar12 | 1;
+      local_98 = sVar8;
       local_90 = pvVar9;
 LAB_00102744:
-      memcpy(pvVar9,pcVar11,sVar7);
+      memcpy(pvVar9,pcVar11,sVar8);
     }
-    *(undefined1 *)((long)pvVar9 + sVar7) = 0;
-    uVar8 = (anonymous_namespace)::readFloatValueFromFile((string *)&local_a0,local_a8 + 1);
+    *(undefined1 *)((long)pvVar9 + sVar8) = 0;
+    uVar6 = (anonymous_namespace)::readFloatValueFromFile((string *)&local_a0,local_a8 + 1);
     if ((local_a0 & 1) != 0) {
       operator_delete(local_90);
     }
-    if ((uVar8 & 1) == 0) {
+    if ((uVar6 & 1) == 0) {
       __android_log_print(6,"vendor.oculus.hardware.sensors@1.0-iad",
                           "Unable to read calibration value from \"%s\"",pcVar11);
     }
@@ -253,38 +255,38 @@ LAB_00102744:
     local_98 = 0;
     local_90 = (void *)0x0;
     local_a0 = 0;
-    sVar7 = strlen(pcVar11);
-    if (0xffffffffffffffef < sVar7) goto LAB_001028cc;
-    if (sVar7 < 0x17) {
-      local_a0 = CONCAT71(local_a0._1_7_,(char)((int)sVar7 << 1));
-      pvVar9 = pvVar12;
-      if (sVar7 != 0) goto LAB_001027ec;
+    sVar8 = strlen(pcVar11);
+    if (0xffffffffffffffef < sVar8) goto LAB_001028cc;
+    if (sVar8 < 0x17) {
+      local_a0 = CONCAT71(local_a0._1_7_,(char)((int)sVar8 << 1));
+      pvVar9 = pvVar13;
+      if (sVar8 != 0) goto LAB_001027ec;
     }
     else {
-      uVar8 = sVar7 + 0x10 & 0xfffffffffffffff0;
-      pvVar9 = operator_new(uVar8);
-      local_a0 = uVar8 | 1;
-      local_98 = sVar7;
+      uVar12 = sVar8 + 0x10 & 0xfffffffffffffff0;
+      pvVar9 = operator_new(uVar12);
+      local_a0 = uVar12 | 1;
+      local_98 = sVar8;
       local_90 = pvVar9;
 LAB_001027ec:
-      memcpy(pvVar9,pcVar11,sVar7);
+      memcpy(pvVar9,pcVar11,sVar8);
     }
-    *(undefined1 *)((long)pvVar9 + sVar7) = 0;
-    uVar8 = (anonymous_namespace)::readFloatValueFromFile((string *)&local_a0,local_a8);
+    *(undefined1 *)((long)pvVar9 + sVar8) = 0;
+    uVar6 = (anonymous_namespace)::readFloatValueFromFile((string *)&local_a0,local_a8);
     if ((local_a0 & 1) != 0) {
       operator_delete(local_90);
     }
-    if ((uVar8 & 1) == 0) {
+    if ((uVar6 & 1) == 0) {
       __android_log_print(6,"vendor.oculus.hardware.sensors@1.0-iad",
                           "Unable to read calibration value from \"%s\"",pcVar11);
     }
     ppuVar10 = ppuVar10 + 2;
-    fVar14 = local_a8[1] * fVar5;
-    pfVar1 = (float *)(*(long *)(this + 0x98) + lVar13);
-    lVar13 = lVar13 + 8;
-    *pfVar1 = (fVar14 * fVar4) / (fVar3 - fVar14);
+    fVar15 = local_a8[1] * fVar5;
+    pfVar1 = (float *)(*(long *)(this + 0x98) + lVar14);
+    lVar14 = lVar14 + 8;
+    *pfVar1 = (fVar15 * fVar4) / (fVar3 - fVar15);
     pfVar1[1] = local_a8[0] * fVar5;
-  } while (lVar13 != 0x10);
+  } while (lVar14 != 0x10);
   local_a0 = CONCAT44(*(undefined4 *)(*(long *)(this + 0x98) + 4),param_1);
   local_98 = (size_t)*(uint *)(*(long *)(this + 0x98) + 0xc);
   vendor::oculus::hardware::sensors::V1_0::IadProperties::splitPanelIadProperties
@@ -298,7 +300,7 @@ LAB_001028d4:
 }
 
 
-// ==== 001028d8  readFloatValueFromFile  size=260
+// ==== 001028d8  vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous_namespace)::readFloatValueFromFile  size=260
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::(anonymous
    namespace)::readFloatValueFromFile(std::string const&, float*) */
@@ -362,7 +364,7 @@ LAB_001029a0:
 }
 
 
-// ==== 001029dc  ~MontereyIadSensorHandler  size=68
+// ==== 001029dc  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::~MontereyIadSensorHandler  size=68
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::~MontereyIadSensorHandler()
     */
@@ -387,7 +389,7 @@ vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandle
 }
 
 
-// ==== 00102a20  ~IadSensorHandler  size=100
+// ==== 00102a20  vendor::oculus::hardware::sensors::V1_0::implementation::IadSensorHandler::~IadSensorHandler  size=100
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::IadSensorHandler::~IadSensorHandler() */
 
@@ -413,12 +415,12 @@ vendor::oculus::hardware::sensors::V1_0::implementation::IadSensorHandler::~IadS
 LAB_00102a70:
   std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset
             ((unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>> *)
-             (this + 8),(PeriodicTask *)0x0);
+             (this + 8),0);
   return;
 }
 
 
-// ==== 00102a84  ~MontereyIadSensorHandler  size=36
+// ==== 00102a84  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::~MontereyIadSensorHandler  size=36
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::~MontereyIadSensorHandler()
     */
@@ -434,7 +436,7 @@ vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandle
 }
 
 
-// ==== 00102aa8  getIad  size=516
+// ==== 00102aa8  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getIad  size=516
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getIad() */
@@ -552,7 +554,7 @@ LAB_00102ba4:
 }
 
 
-// ==== 00102cac  getProperties  size=8
+// ==== 00102cac  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getProperties  size=8
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getProperties()
    const */
@@ -566,7 +568,7 @@ vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandle
 }
 
 
-// ==== 00102cb4  getDefaultIad  size=40
+// ==== 00102cb4  vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getDefaultIad  size=40
 
 /* vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::getDefaultIad()
    const */
@@ -582,7 +584,7 @@ float vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensor
 }
 
 
-// ==== 00102cdc  reset  size=60
+// ==== 00102cdc  std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset  size=60
 
 /* std::unique_ptr<OVR::OS::PeriodicTask, std::default_delete<OVR::OS::PeriodicTask>
    >::reset(OVR::OS::PeriodicTask*) */
@@ -590,13 +592,13 @@ float vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensor
 void __thiscall
 std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>>::reset
           (unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>> *this,
-          PeriodicTask *param_1)
+          undefined8 param_1)
 
 {
   PeriodicTask *this_00;
   
   this_00 = *(PeriodicTask **)this;
-  *(PeriodicTask **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (PeriodicTask *)0x0) {
     OVR::OS::PeriodicTask::~PeriodicTask(this_00);
     operator_delete(this_00);
@@ -606,7 +608,7 @@ std::unique_ptr<OVR::OS::PeriodicTask,std::default_delete<OVR::OS::PeriodicTask>
 }
 
 
-// ==== 00102d18  ~PeriodicTask  size=124
+// ==== 00102d18  OVR::OS::PeriodicTask::~PeriodicTask  size=124
 
 /* OVR::OS::PeriodicTask::~PeriodicTask() */
 
@@ -638,7 +640,7 @@ LAB_00102d70:
 }
 
 
-// ==== 00102d94  stop  size=160
+// ==== 00102d94  OVR::OS::PeriodicTask::stop  size=160
 
 /* OVR::OS::PeriodicTask::stop() */
 
@@ -692,7 +694,7 @@ undefined8 main(void)
   local_38 = *(long *)(lVar1 + 0x28);
   pMVar3 = (MontereyIadSensorHandler *)operator_new(0xa0);
   vendor::oculus::hardware::sensors::V1_0::implementation::MontereyIadSensorHandler::
-  MontereyIadSensorHandler(pMVar3,DAT_001010b0);
+  MontereyIadSensorHandler(DAT_001010b0,pMVar3);
   pIVar4 = (Iad *)operator_new(0x98);
   local_48 = pMVar3;
   vendor::oculus::hardware::sensors::V1_0::implementation::Iad::Iad(pIVar4,&local_48);
@@ -735,4 +737,5 @@ void FUN_00102fb0(void)
   (*(code *)PTR_00104508)();
   return;
 }
+
 

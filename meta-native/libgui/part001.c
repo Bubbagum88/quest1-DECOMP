@@ -1,12 +1,11 @@
-// lib64__libgui.so decompiled by Ghidra; functions in address order
+// libgui decompiled by Ghidra; functions in address order
 
 // ==== 001791b4  android::BufferQueueProducer::setOvrState  size=280
-
 
 /* android::BufferQueueProducer::setOvrState(OvrState) */
 
 undefined8 __thiscall
-android::BufferQueueProducer::setOvrState(BufferQueueProducer *this,undefined8 param_2)
+android::BufferQueueProducer::setOvrState(BufferQueueProducer *this,undefined8 param_1)
 
 {
   long lVar1;
@@ -27,9 +26,10 @@ android::BufferQueueProducer::setOvrState(BufferQueueProducer *this,undefined8 p
   }
   local_50 = (long *)0x0;
   std::mutex::lock();
-  *(undefined8 *)(*(long *)(this + 0x28) + 0x1468) = param_2;
+  *(undefined8 *)(*(long *)(this + 0x28) + 0x1468) = param_1;
   sp<android::IConsumerListener>::operator=
-            ((sp<android::IConsumerListener> *)&local_50,(sp *)(*(long *)(this + 0x28) + 0x40));
+            ((sp<android::IConsumerListener> *)&local_50,
+             (undefined8 *)(*(long *)(this + 0x28) + 0x40));
   std::mutex::unlock();
   if (local_50 != (long *)0x0) {
     (**(code **)(*local_50 + 0x40))();
@@ -53,11 +53,10 @@ android::BufferQueueProducer::setOvrState(BufferQueueProducer *this,undefined8 p
 
 // ==== 001792cc  android::BufferQueueProducer::setVrMuraCorrectionEnabled  size=284
 
-
 /* android::BufferQueueProducer::setVrMuraCorrectionEnabled(bool) */
 
 undefined8 __thiscall
-android::BufferQueueProducer::setVrMuraCorrectionEnabled(BufferQueueProducer *this,bool param_1)
+android::BufferQueueProducer::setVrMuraCorrectionEnabled(BufferQueueProducer *this,byte param_1)
 
 {
   long lVar1;
@@ -78,9 +77,10 @@ android::BufferQueueProducer::setVrMuraCorrectionEnabled(BufferQueueProducer *th
   }
   local_50 = (long *)0x0;
   std::mutex::lock();
-  *(bool *)(*(long *)(this + 0x28) + 0x1470) = param_1;
+  *(byte *)(*(long *)(this + 0x28) + 0x1470) = param_1 & 1;
   sp<android::IConsumerListener>::operator=
-            ((sp<android::IConsumerListener> *)&local_50,(sp *)(*(long *)(this + 0x28) + 0x40));
+            ((sp<android::IConsumerListener> *)&local_50,
+             (undefined8 *)(*(long *)(this + 0x28) + 0x40));
   std::mutex::unlock();
   if (local_50 != (long *)0x0) {
     (**(code **)(*local_50 + 0x40))();
@@ -103,7 +103,6 @@ android::BufferQueueProducer::setVrMuraCorrectionEnabled(BufferQueueProducer *th
 
 
 // ==== 0018552c  android::BpGraphicBufferProducer::setOvrState  size=196
-
 
 /* android::BpGraphicBufferProducer::setOvrState(OvrState) */
 
@@ -139,10 +138,9 @@ int android::BpGraphicBufferProducer::setOvrState(long param_1)
 
 // ==== 001855f0  android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled  size=196
 
-
 /* android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled(bool) */
 
-int android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled(bool param_1)
+int android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled(long param_1)
 
 {
   long lVar1;
@@ -157,8 +155,8 @@ int android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled(bool param_1)
   android::Parcel::Parcel(aPStack_128);
   android::Parcel::writeInterfaceToken((String16 *)aPStack_b0);
   android::Parcel::writeInt32((int)aPStack_b0);
-  iVar2 = (**(code **)(**(long **)((ulong)param_1 + 0x10) + 0x28))
-                    (*(long **)((ulong)param_1 + 0x10),0x1b,aPStack_b0,aPStack_128,0);
+  iVar2 = (**(code **)(**(long **)(param_1 + 0x10) + 0x28))
+                    (*(long **)(param_1 + 0x10),0x1b,aPStack_b0,aPStack_128,0);
   if (iVar2 == 0) {
     iVar2 = android::Parcel::readInt32();
   }
@@ -174,7 +172,6 @@ int android::BpGraphicBufferProducer::setVrMuraCorrectionEnabled(bool param_1)
 
 // ==== 001862c8  android::HpGraphicBufferProducer::setOvrState  size=16
 
-
 /* android::HpGraphicBufferProducer::setOvrState(OvrState) */
 
 void android::HpGraphicBufferProducer::setOvrState(long param_1)
@@ -189,40 +186,38 @@ void android::HpGraphicBufferProducer::setOvrState(long param_1)
 
 // ==== 001862d8  android::HpGraphicBufferProducer::setVrMuraCorrectionEnabled  size=20
 
-
 /* android::HpGraphicBufferProducer::setVrMuraCorrectionEnabled(bool) */
 
 void __thiscall
 android::HpGraphicBufferProducer::setVrMuraCorrectionEnabled
-          (HpGraphicBufferProducer *this,bool param_1)
+          (HpGraphicBufferProducer *this,uint param_1)
 
 {
                     /* WARNING: Could not recover jumptable at 0x001862e8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(**(long **)(this + 0x18) + 0xd8))(*(long **)(this + 0x18),param_1);
+  (**(code **)(**(long **)(this + 0x18) + 0xd8))(*(long **)(this + 0x18),param_1 & 1);
   return;
 }
 
 
 // ==== 001ba764  android::Surface::dispatchSetVrMuraCorrectionEnabled  size=92
 
-
 /* android::Surface::dispatchSetVrMuraCorrectionEnabled(std::__va_list) */
 
 undefined8 __thiscall
-android::Surface::dispatchSetVrMuraCorrectionEnabled(Surface *this,long *param_2)
+android::Surface::dispatchSetVrMuraCorrectionEnabled(Surface *this,long *param_1)
 
 {
   int iVar1;
   int *piVar2;
   
-  iVar1 = (int)param_2[3];
-  if ((iVar1 < 0) && (*(int *)(param_2 + 3) = iVar1 + 8, iVar1 + 8 < 1)) {
-    piVar2 = (int *)(param_2[1] + (long)iVar1);
+  iVar1 = (int)param_1[3];
+  if ((iVar1 < 0) && (*(int *)(param_1 + 3) = iVar1 + 8, iVar1 + 8 < 1)) {
+    piVar2 = (int *)(param_1[1] + (long)iVar1);
   }
   else {
-    piVar2 = (int *)*param_2;
-    *param_2 = (long)(piVar2 + 2);
+    piVar2 = (int *)*param_1;
+    *param_1 = (long)(piVar2 + 2);
   }
   (**(code **)(*(long *)this + 0xe8))(this,*piVar2 != 0);
   return 0;
@@ -231,10 +226,9 @@ android::Surface::dispatchSetVrMuraCorrectionEnabled(Surface *this,long *param_2
 
 // ==== 001bc434  android::Surface::setVrMuraCorrectionEnabled  size=240
 
-
 /* android::Surface::setVrMuraCorrectionEnabled(bool) */
 
-void __thiscall android::Surface::setVrMuraCorrectionEnabled(Surface *this,bool param_1)
+void __thiscall android::Surface::setVrMuraCorrectionEnabled(Surface *this,uint param_1)
 
 {
   undefined *puVar1;
@@ -251,12 +245,12 @@ void __thiscall android::Surface::setVrMuraCorrectionEnabled(Surface *this,bool 
     atrace_begin_body("setVrMuraCorrectionEnabled");
   }
   pthread_mutex_lock((pthread_mutex_t *)(this + 0xd84));
-  iVar3 = (**(code **)(**(long **)(this + 0xd0) + 0xd8))(*(long **)(this + 0xd0),param_1);
+  iVar3 = (**(code **)(**(long **)(this + 0xd0) + 0xd8))(*(long **)(this + 0xd0),param_1 & 1);
   if (iVar3 != 0) {
     pcVar4 = strerror(-iVar3);
     __android_log_print(6,"Surface",
-                        "IGraphicBufferProducer::setVrMuraCorrectionEnabled(%d) returned %s",param_1
-                        ,pcVar4);
+                        "IGraphicBufferProducer::setVrMuraCorrectionEnabled(%d) returned %s",
+                        param_1 & 1,pcVar4);
   }
   iVar3 = pthread_mutex_unlock((pthread_mutex_t *)(this + 0xd84));
   if ((*puVar1 & 1) == 0) {

@@ -1,7 +1,6 @@
-// vendor__lib64__libqcamerahal.so decompiled by Ghidra; functions in address order
+// libqcamerahal decompiled by Ghidra; functions in address order
 
 // ==== 00105b24  __on_dlclose  size=12
-
 
 void __on_dlclose(void)
 
@@ -13,7 +12,6 @@ void __on_dlclose(void)
 
 // ==== 00105b30  __emutls_unregister_key  size=4
 
-
 void __emutls_unregister_key(void)
 
 {
@@ -23,13 +21,12 @@ void __emutls_unregister_key(void)
 
 // ==== 00105b38  CameraHal::QCamera::QCamera::QCamera  size=196
 
-
 /* CameraHal::QCamera::QCamera::QCamera(unsigned int, unsigned int, qcamera_hal*,
    OSSDK::Sensors::v3::PixelFormat) */
 
 void __thiscall
 CameraHal::QCamera::QCamera::QCamera
-          (QCamera *this,undefined4 param_1,uint param_2,undefined8 param_3,undefined2 param_5)
+          (QCamera *this,undefined4 param_1,uint param_2,undefined8 param_3,undefined2 param_4)
 
 {
   undefined *puVar1;
@@ -41,7 +38,7 @@ CameraHal::QCamera::QCamera::QCamera
   uVar4 = (ulong)param_2;
   puVar1 = PTR_vtable_0010a2c8 + 0x10;
   *(undefined8 *)(this + 0x10) = param_3;
-  *(undefined2 *)(this + 0x18) = param_5;
+  *(undefined2 *)(this + 0x18) = param_4;
   *(undefined4 *)(this + 0xa8) = 0x3f800000;
   *(ulong *)(this + 0x50) = uVar4;
   *(undefined8 *)(this + 0x60) = 0;
@@ -90,7 +87,6 @@ CameraHal::QCamera::QCamera::QCamera
 
 // ==== 00105bfc  std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState>>>::vector  size=76
 
-
 /* std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,
    std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState> > >::vector(unsigned long)
     */
@@ -123,14 +119,13 @@ vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std
 
 // ==== 00105c48  CameraHal::QCamera::QCamera::Create  size=288
 
-
 /* CameraHal::QCamera::QCamera::Create(unsigned int, unsigned int, qcamera_hal*,
    OSSDK::Sensors::v3::PixelFormat) */
 
 void __thiscall
 CameraHal::QCamera::QCamera::Create
-          (undefined8 *param_1_00,undefined4 param_2,undefined4 param_1,undefined8 param_4,
-          undefined4 param_5)
+          (undefined8 *param_1_00,undefined4 param_2,uint param_3,undefined8 param_4,
+          undefined2 param_5)
 
 {
   undefined *puVar1;
@@ -139,7 +134,7 @@ CameraHal::QCamera::QCamera::Create
   long lVar3;
   
   this = (QCamera *)operator_new(0x160);
-  QCamera(this,param_2,param_1,param_4,param_5);
+  QCamera(this,param_2,param_3,param_4,param_5);
   iVar2 = Initialize(this);
   puVar1 = PTR_gCameraHalLog_0010a2d0;
   if (iVar2 != 0) {
@@ -170,20 +165,19 @@ CameraHal::QCamera::QCamera::Create
 
 // ==== 00105d68  CameraHal::QCamera::QCamera::Initialize  size=1032
 
-
 /* CameraHal::QCamera::QCamera::Initialize() */
 
 void __thiscall CameraHal::QCamera::QCamera::Initialize(QCamera *this)
 
 {
   undefined *puVar1;
-  long *plVar2;
-  uint uVar3;
-  long lVar4;
-  bool bVar5;
-  undefined *puVar6;
+  uint uVar2;
+  long lVar3;
+  bool bVar4;
+  undefined *puVar5;
   ImageBuffer *this_00;
-  long lVar7;
+  long lVar6;
+  long *plVar7;
   long *plVar8;
   undefined8 uVar9;
   long lVar10;
@@ -195,17 +189,17 @@ void __thiscall CameraHal::QCamera::QCamera::Initialize(QCamera *this)
   int *local_70;
   long local_68;
   
-  puVar6 = PTR_gCameraHalLog_0010a2d0;
-  lVar4 = tpidr_el0;
-  local_68 = *(long *)(lVar4 + 0x28);
+  puVar5 = PTR_gCameraHalLog_0010a2d0;
+  lVar3 = tpidr_el0;
+  local_68 = *(long *)(lVar3 + 0x28);
   if ((3 < *(int *)(PTR_gCameraHalLog_0010a2d0 + 4)) &&
      ((((*PTR_gCameraHalLog_0010a2d0 & 1) == 0 ||
        (__android_log_print(2,"libqcamerahal","%s %s:%s:%d Camera %u creating %zu buffers",
                             "CameraHalLog: ",
                             "vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp",
                             "Initialize",0x29,*(undefined4 *)(this + 8),*(undefined8 *)(this + 0x50)
-                           ), 3 < *(int *)(puVar6 + 4))) && (((byte)*puVar6 >> 1 & 1) != 0)))) {
-    fprintf(*(FILE **)(puVar6 + 8),"Verbose: %s %s:%s:%d Camera %u creating %zu buffers\n",
+                           ), 3 < *(int *)(puVar5 + 4))) && (((byte)*puVar5 >> 1 & 1) != 0)))) {
+    fprintf(*(FILE **)(puVar5 + 8),"Verbose: %s %s:%s:%d Camera %u creating %zu buffers\n",
             "CameraHalLog: ","vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp",
             "Initialize",0x29,(ulong)*(uint *)(this + 8),*(undefined8 *)(this + 0x50));
   }
@@ -216,31 +210,31 @@ void __thiscall CameraHal::QCamera::QCamera::Initialize(QCamera *this)
     uVar11 = 0;
     puVar1 = PTR_vtable_0010a2d8 + 0x10;
     do {
-      uVar3 = *(ushort *)(this + 0x18) - 1;
-      if ((0x10 < uVar3) || ((0x1ff7fU >> (ulong)(uVar3 & 0x1f) & 1) == 0)) {
+      uVar2 = *(ushort *)(this + 0x18) - 1;
+      if ((0x10 < uVar2) || ((0x1ff7fU >> (ulong)(uVar2 & 0x1f) & 1) == 0)) {
         __android_log_assert
                   (0,"libqcamerahal","%s:%d Invalid pixel format %d","pixelFormatToBpp",0xde);
                     /* WARNING: Subroutine does not return */
         abort();
       }
       qcamera_query_buffer_dimensions
-                (*(undefined4 *)(&DAT_001040cc + (long)(short)uVar3 * 4),1,auStack_7c,&local_80);
+                (*(undefined4 *)(&DAT_001040cc + (long)(short)uVar2 * 4),1,auStack_7c,&local_80);
       OVR::Sensors::ImageBuffer::Create
                 (&local_88,uVar11,auStack_7c[0],local_80,*(undefined2 *)(this + 0x18),0x20033);
       if (local_88 == (ImageBuffer *)0x0) {
-        if (0 < *(int *)(puVar6 + 4)) {
-          if ((((*puVar6 & 1) == 0) ||
+        if (0 < *(int *)(puVar5 + 4)) {
+          if ((((*puVar5 & 1) == 0) ||
               (__android_log_print(6,"libqcamerahal","%s %s:%s:%d image evaluated false",
                                    "CameraHalLog: ",
                                    "vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp"
-                                   ,"Initialize",0x31), 0 < *(int *)(puVar6 + 4))) &&
-             (((byte)*puVar6 >> 1 & 1) != 0)) {
-            fprintf(*(FILE **)(puVar6 + 8),"Error:   %s %s:%s:%d image evaluated false\n",
+                                   ,"Initialize",0x31), 0 < *(int *)(puVar5 + 4))) &&
+             (((byte)*puVar5 >> 1 & 1) != 0)) {
+            fprintf(*(FILE **)(puVar5 + 8),"Error:   %s %s:%s:%d image evaluated false\n",
                     "CameraHalLog: ",
                     "vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp","Initialize",
                     0x31);
           }
-          bVar5 = true;
+          bVar4 = true;
           goto LAB_00106064;
         }
         local_88 = (ImageBuffer *)0x0;
@@ -248,24 +242,24 @@ LAB_00106104:
         uVar9 = 0xffffffff;
         goto LAB_00106114;
       }
-      lVar7 = android::GraphicBuffer::getNativeBuffer();
-      if (lVar7 == 0) {
+      lVar6 = android::GraphicBuffer::getNativeBuffer();
+      if (lVar6 == 0) {
         __android_log_assert
                   ("nativeBuffer == nullptr","libqcamerahal","Failed to get native buffer");
       }
-      lVar10 = *(long *)(lVar7 + 0x60);
+      lVar10 = *(long *)(lVar6 + 0x60);
       if (*(int *)(lVar10 + 4) < 1) {
         __android_log_assert
                   ("nativeBuffer->handle->numFds <= 0","libqcamerahal",
                    "Failed to get file descriptor");
-        lVar10 = *(long *)(lVar7 + 0x60);
+        lVar10 = *(long *)(lVar6 + 0x60);
       }
       local_8c = *(int *)(lVar10 + 0xc);
-      lVar7 = std::
-              __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-              ::find<int>((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-                           *)(this + 0x88),&local_8c);
-      if (lVar7 != 0) {
+      plVar7 = std::
+               __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+               ::find<int>((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                            *)(this + 0x88),&local_8c);
+      if (plVar7 != (long *)0x0) {
         __android_log_assert
                   ("bufferFdIdMap_.find(bufferFd) != bufferFdIdMap_.end()","libqcamerahal",
                    "found duplicate buffer fd");
@@ -279,18 +273,18 @@ LAB_00106104:
         *(long *)(this + 0x78) = *(long *)(this + 0x78) + 4;
       }
       local_70 = &local_8c;
-      lVar7 = std::
-              __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-              ::
-              __emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>
-                        ((int *)(this + 0x88),(piecewise_construct_t *)&local_8c,
-                         (tuple *)&DAT_001040cb,(tuple *)&local_70);
-      *(uint *)(lVar7 + 0x14) = uVar11;
-      plVar2 = *(long **)(this + 0x60);
-      if (plVar2 < *(long **)(this + 0x68)) {
-        *plVar2 = (long)local_88;
+      plVar7 = std::
+               __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+               ::
+               __emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>
+                         ((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                           *)(this + 0x88),&local_8c,&DAT_001040cb,&local_70);
+      *(uint *)((long)plVar7 + 0x14) = uVar11;
+      plVar7 = *(long **)(this + 0x60);
+      if (plVar7 < *(long **)(this + 0x68)) {
+        *plVar7 = (long)local_88;
         if (local_88 == (ImageBuffer *)0x0) {
-          plVar2[1] = 0;
+          plVar7[1] = 0;
         }
         else {
           plVar8 = (long *)operator_new(0x20);
@@ -298,7 +292,7 @@ LAB_00106104:
           plVar8[3] = (long)local_88;
           *plVar8 = (long)puVar1;
           plVar8[1] = 0;
-          plVar2[1] = (long)plVar8;
+          plVar7[1] = (long)plVar8;
         }
         local_88 = (ImageBuffer *)0x0;
         *(long *)(this + 0x60) = *(long *)(this + 0x60) + 0x10;
@@ -309,9 +303,9 @@ LAB_00106104:
         ::
         __emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,std::default_delete<OVR::Sensors::ImageBuffer>>>
                   ((vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-                    *)(this + 0x58),(unique_ptr *)&local_88);
+                    *)(this + 0x58),(long *)&local_88);
       }
-      bVar5 = false;
+      bVar4 = false;
 LAB_00106064:
       this_00 = local_88;
       local_88 = (ImageBuffer *)0x0;
@@ -319,13 +313,13 @@ LAB_00106064:
         OVR::Sensors::ImageBuffer::~ImageBuffer(this_00);
         operator_delete(this_00);
       }
-      if (bVar5) goto LAB_00106104;
+      if (bVar4) goto LAB_00106104;
       uVar11 = uVar11 + 1;
     } while ((ulong)uVar11 < *(ulong *)(this + 0x50));
     uVar9 = 0;
   }
 LAB_00106114:
-  if (*(long *)(lVar4 + 0x28) == local_68) {
+  if (*(long *)(lVar3 + 0x28) == local_68) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -335,23 +329,21 @@ LAB_00106114:
 
 // ==== 00106170  CameraHal::QCamera::QCamera::SetupCallBack  size=8
 
-
 /* CameraHal::QCamera::QCamera::SetupCallBack(std::function<void (CameraHal::CameraBase::CameraFrame
    const&, CameraHal::CameraBase::CameraFrameData&)>) */
 
-void __thiscall CameraHal::QCamera::QCamera::SetupCallBack(QCamera *this,function *param_2)
+void __thiscall CameraHal::QCamera::QCamera::SetupCallBack(QCamera *this,long *param_1)
 
 {
   std::
   function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
   ::operator=((function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-               *)(this + 0xf0),param_2);
+               *)(this + 0xf0),param_1);
   return;
 }
 
 
 // ==== 00106178  std::function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::operator=  size=144
-
 
 /* std::function<void (CameraHal::CameraBase::CameraFrame const&,
    CameraHal::CameraBase::CameraFrameData&)>::TEMPNAMEPLACEHOLDERVALUE(std::function<void
@@ -362,7 +354,7 @@ __thiscall
 std::
 function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::
 operator=(function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-          *this,function *param_1)
+          *this,long *param_1)
 
 {
   long lVar1;
@@ -376,10 +368,12 @@ operator=(function<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::Cam
   local_38 = *(long *)(lVar1 + 0x28);
   __function::
   __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-  ::__value_func(a_Stack_70,(__value_func *)param_1);
+  ::__value_func(a_Stack_70,param_1);
   __function::
   __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-  ::swap(a_Stack_70,(__value_func *)this);
+  ::swap(a_Stack_70,
+         (__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+          *)this);
   if (a_Stack_70 ==
       (__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
        *)local_50) {
@@ -400,7 +394,6 @@ LAB_001061dc:
 
 
 // ==== 00106208  CameraHal::QCamera::QCamera::EnableCamera  size=376
-
 
 /* CameraHal::QCamera::QCamera::EnableCamera() */
 
@@ -465,7 +458,6 @@ LAB_00106328:
 
 // ==== 00106380  CameraHal::QCamera::QCamera::DisableCamera  size=264
 
-
 /* CameraHal::QCamera::QCamera::DisableCamera() */
 
 undefined8 __thiscall CameraHal::QCamera::QCamera::DisableCamera(QCamera *this)
@@ -503,7 +495,6 @@ LAB_00106468:
 
 
 // ==== 00106488  CameraHal::QCamera::QCamera::StartCamera  size=1128
-
 
 /* CameraHal::QCamera::QCamera::StartCamera() */
 
@@ -678,24 +669,22 @@ LAB_001068ac:
 
 // ==== 001068f0  CameraHal::QCamera::QCamera::StreamingThread  size=788
 
-
 /* CameraHal::QCamera::QCamera::StreamingThread() */
 
 void __thiscall CameraHal::QCamera::QCamera::StreamingThread(QCamera *this)
 
 {
   QCamera *pQVar1;
-  piecewise_construct_t *ppVar2;
+  int *piVar2;
   uint uVar3;
   char cVar4;
   bool bVar5;
   long lVar6;
   int iVar7;
-  long lVar8;
-  long *plVar9;
-  long lVar10;
+  long *plVar8;
+  long lVar9;
+  ulong uVar10;
   ulong uVar11;
-  ulong uVar12;
   undefined8 local_c0;
   undefined8 uStack_b8;
   ulong local_b0;
@@ -704,7 +693,7 @@ void __thiscall CameraHal::QCamera::QCamera::StreamingThread(QCamera *this)
   undefined8 uStack_98;
   undefined8 uStack_90;
   undefined8 uStack_88;
-  piecewise_construct_t *local_70;
+  int *local_70;
   long local_68;
   
   lVar6 = tpidr_el0;
@@ -718,55 +707,56 @@ void __thiscall CameraHal::QCamera::QCamera::StreamingThread(QCamera *this)
   uStack_b8 = 0;
   local_b0 = (ulong)*(uint *)(this + 8) << 0x20;
   if (((byte)this[0x128] & 1) != 0) {
-    uVar11 = 0;
+    uVar10 = 0;
     pQVar1 = this + 0x148;
     do {
       if (*(long *)(this + 0x50) != 0) {
-        uVar12 = 0;
+        uVar11 = 0;
         do {
-          if ((int)*(undefined8 *)(*(long *)(this + 0x130) + uVar12 * 4) == 2) {
-            lVar10 = *(long *)(*(long *)(this + 0xb0) + uVar12 * 8);
-            if (lVar10 == 0) {
+          if ((int)*(undefined8 *)(*(long *)(this + 0x130) + uVar11 * 4) == 2) {
+            lVar9 = *(long *)(*(long *)(this + 0xb0) + uVar11 * 8);
+            if (lVar9 == 0) {
               __android_log_assert
                         ("qframes_[bufferId] == nullptr","libqcamerahal",
-                         "Invalid buffer %u was marked for return:",uVar12);
-              lVar10 = *(long *)(*(long *)(this + 0xb0) + uVar12 * 8);
+                         "Invalid buffer %u was marked for return:",uVar11);
+              lVar9 = *(long *)(*(long *)(this + 0xb0) + uVar11 * 8);
             }
-            iVar7 = qcamera_enqueue(*(undefined8 *)(this + 0x20),lVar10);
-            *(undefined8 *)(*(long *)(this + 0xb0) + uVar12 * 8) = 0;
+            iVar7 = qcamera_enqueue(*(undefined8 *)(this + 0x20),lVar9);
+            *(undefined8 *)(*(long *)(this + 0xb0) + uVar11 * 8) = 0;
             if (iVar7 != 0) {
               __android_log_assert
                         ("rc != 0","libqcamerahal","cam %u: failed to return buffer %u",
-                         *(undefined4 *)(this + 8),uVar12);
+                         *(undefined4 *)(this + 8),uVar11);
             }
-            *(undefined4 *)(*(long *)(this + 0x130) + uVar12 * 4) = 0;
+            *(undefined4 *)(*(long *)(this + 0x130) + uVar11 * 4) = 0;
           }
-          uVar12 = (ulong)((int)uVar12 + 1);
-        } while (uVar12 < *(ulong *)(this + 0x50));
+          uVar11 = (ulong)((int)uVar11 + 1);
+        } while (uVar11 < *(ulong *)(this + 0x50));
       }
-      lVar10 = qcamera_dequeue(*(undefined8 *)(this + 0x20),0x21);
-      if (lVar10 == 0) {
+      lVar9 = qcamera_dequeue(*(undefined8 *)(this + 0x20),0x21);
+      if (lVar9 == 0) {
         __android_log_print(6,"libqcamerahal","cam %u: failed to dequeue frame",
                             *(undefined4 *)(this + 8));
       }
       else {
-        ppVar2 = (piecewise_construct_t *)(lVar10 + 0x38);
-        lVar8 = std::
-                __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-                ::find<int>((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-                             *)(this + 0x88),(int *)ppVar2);
-        if (lVar8 == 0) {
+        piVar2 = (int *)(lVar9 + 0x38);
+        plVar8 = std::
+                 __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                 ::find<int>((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                              *)(this + 0x88),piVar2);
+        if (plVar8 == (long *)0x0) {
           __android_log_assert
                     ("bufferFdIdMap_.find(qframe->buffer_fd) == bufferFdIdMap_.end()",
                      "libqcamerahal","failed to find buffer fd id mapping");
         }
-        local_70 = ppVar2;
-        lVar8 = std::
-                __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-                ::
-                __emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>
-                          ((int *)(this + 0x88),ppVar2,(tuple *)&DAT_001040cb,(tuple *)&local_70);
-        uVar3 = *(uint *)(lVar8 + 0x14);
+        local_70 = piVar2;
+        plVar8 = std::
+                 __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                 ::
+                 __emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>
+                           ((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                             *)(this + 0x88),piVar2,&DAT_001040cb,&local_70);
+        uVar3 = *(uint *)((long)plVar8 + 0x14);
         local_b0 = CONCAT44(local_b0._4_4_,uVar3);
         if ((int)*(undefined8 *)(*(long *)(this + 0x130) + (ulong)uVar3 * 4) != 0) {
           __android_log_assert
@@ -774,8 +764,8 @@ void __thiscall CameraHal::QCamera::QCamera::StreamingThread(QCamera *this)
                      "libqcamerahal","dequeued buffer should be available, id is %i, state is %i",
                      (ulong)uVar3,*(undefined8 *)(*(long *)(this + 0x130) + (ulong)uVar3 * 4));
         }
-        uStack_a8 = uVar11 & 0xff;
-        *(long *)(*(long *)(this + 0xb0) + (local_b0 & 0xffffffff) * 8) = lVar10;
+        uStack_a8 = uVar10 & 0xff;
+        *(long *)(*(long *)(this + 0xb0) + (local_b0 & 0xffffffff) * 8) = lVar9;
         do {
           cVar4 = '\x01';
           bVar5 = (bool)ExclusiveMonitorPass(pQVar1,0x10);
@@ -785,32 +775,32 @@ void __thiscall CameraHal::QCamera::QCamera::StreamingThread(QCamera *this)
           }
         } while (cVar4 != '\0');
         *(undefined4 *)(*(long *)(this + 0x130) + (local_b0 & 0xffffffff) * 4) = 1;
-        plVar9 = *(long **)(this + 0x110);
-        if (plVar9 == (long *)0x0) {
+        plVar8 = *(long **)(this + 0x110);
+        if (plVar8 == (long *)0x0) {
           std::__throw_bad_function_call();
           goto LAB_00106c00;
         }
-        uVar11 = (ulong)((int)uVar11 + 1);
-        (**(code **)(*plVar9 + 0x30))(plVar9,&local_b0,&local_c0);
+        uVar10 = (ulong)((int)uVar10 + 1);
+        (**(code **)(*plVar8 + 0x30))(plVar8,&local_b0,&local_c0);
       }
     } while (((byte)this[0x128] & 1) != 0);
   }
   if (*(long *)(this + 0x50) != 0) {
-    uVar11 = 0;
+    uVar10 = 0;
     do {
-      if ((int)*(undefined8 *)(*(long *)(this + 0x130) + uVar11 * 4) != 0) {
+      if ((int)*(undefined8 *)(*(long *)(this + 0x130) + uVar10 * 4) != 0) {
         iVar7 = qcamera_enqueue(*(undefined8 *)(this + 0x20),
-                                *(undefined8 *)(*(long *)(this + 0xb0) + uVar11 * 8));
-        *(undefined8 *)(*(long *)(this + 0xb0) + uVar11 * 8) = 0;
+                                *(undefined8 *)(*(long *)(this + 0xb0) + uVar10 * 8));
+        *(undefined8 *)(*(long *)(this + 0xb0) + uVar10 * 8) = 0;
         if (iVar7 != 0) {
           __android_log_assert
                     ("rc != 0","libqcamerahal","cam %u: failed to return buffer %u",
-                     *(undefined4 *)(this + 8),uVar11);
+                     *(undefined4 *)(this + 8),uVar10);
         }
-        *(undefined4 *)(*(long *)(this + 0x130) + uVar11 * 4) = 0;
+        *(undefined4 *)(*(long *)(this + 0x130) + uVar10 * 4) = 0;
       }
-      uVar11 = (ulong)((int)uVar11 + 1);
-    } while (uVar11 < *(ulong *)(this + 0x50));
+      uVar10 = (ulong)((int)uVar10 + 1);
+    } while (uVar10 < *(ulong *)(this + 0x50));
   }
   if (*(long *)(lVar6 + 0x28) == local_68) {
     return;
@@ -823,10 +813,9 @@ LAB_00106c00:
 
 // ==== 00106c04  CameraHal::QCamera::QCamera::StopCamera  size=684
 
-
 /* CameraHal::QCamera::QCamera::StopCamera(bool) */
 
-undefined8 __thiscall CameraHal::QCamera::QCamera::StopCamera(QCamera *this,bool param_1)
+undefined8 __thiscall CameraHal::QCamera::QCamera::StopCamera(QCamera *this,ulong param_1)
 
 {
   char *pcVar1;
@@ -839,7 +828,7 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::StopCamera(QCamera *this,bool
               ("numClientsStarted_ == 0","libqcamerahal",
                "Cannot stop camera when no clients have started it");
   }
-  if (!param_1) {
+  if ((param_1 & 1) == 0) {
     lVar2 = *(long *)(this + 0x150) + -1;
     *(long *)(this + 0x150) = lVar2;
     puVar3 = PTR_gCameraHalLog_0010a2d0;
@@ -879,7 +868,7 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::StopCamera(QCamera *this,bool
                       ,0xa7,(ulong)*(uint *)(this + 8)), 3 < *(int *)(puVar3 + 4))))) {
     if ((*puVar3 & 1) != 0) {
       pcVar1 = "Force Stopping";
-      if (!param_1) {
+      if ((param_1 & 1) == 0) {
         pcVar1 = "Stopping";
       }
       __android_log_print(2,"libqcamerahal","%s %s:%s:%d %s camera %u","CameraHalLog: ",
@@ -889,7 +878,7 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::StopCamera(QCamera *this,bool
     }
     if (((byte)*puVar3 >> 1 & 1) != 0) {
       pcVar1 = "Force Stopping";
-      if (!param_1) {
+      if ((param_1 & 1) == 0) {
         pcVar1 = "Stopping";
       }
       fprintf(*(FILE **)(puVar3 + 8),"Verbose: %s %s:%s:%d %s camera %u\n","CameraHalLog: ",
@@ -906,7 +895,6 @@ LAB_00106d44:
 
 
 // ==== 00106eb0  CameraHal::QCamera::QCamera::ValidateImage  size=236
-
 
 /* CameraHal::QCamera::QCamera::ValidateImage(unsigned int) */
 
@@ -936,7 +924,6 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ValidateImage(QCamera *this,u
 
 // ==== 00106f9c  CameraHal::QCamera::QCamera::ReturnFrameBuffer  size=924
 
-
 /* CameraHal::QCamera::QCamera::ReturnFrameBuffer(unsigned int) */
 
 undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *this,uint param_1)
@@ -947,16 +934,15 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
   char cVar3;
   bool bVar4;
   undefined *puVar5;
-  int iVar6;
+  undefined8 uVar6;
   FILE *__stream;
   char *__format;
-  undefined8 uVar7;
+  ulong uVar7;
   ulong uVar8;
   ulong uVar9;
-  ulong uVar10;
   
   puVar5 = PTR_gCameraHalLog_0010a2d0;
-  uVar10 = (ulong)param_1;
+  uVar9 = (ulong)param_1;
   if ((3 < *(int *)(PTR_gCameraHalLog_0010a2d0 + 4)) &&
      ((((*PTR_gCameraHalLog_0010a2d0 & 1) == 0 ||
        (__android_log_print(2,"libqcamerahal","%s %s:%s:%d cam %u: scheduled return %u",
@@ -966,10 +952,10 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
        3 < *(int *)(puVar5 + 4))) && (((byte)*puVar5 >> 1 & 1) != 0)))) {
     fprintf(*(FILE **)(puVar5 + 8),"Verbose: %s %s:%s:%d cam %u: scheduled return %u\n",
             "CameraHalLog: ","vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp",
-            "ReturnFrameBuffer",0xb7,(ulong)*(uint *)(this + 8),uVar10);
+            "ReturnFrameBuffer",0xb7,(ulong)*(uint *)(this + 8),uVar9);
   }
-  iVar6 = ValidateImage(this,param_1);
-  if (iVar6 != 0) {
+  uVar6 = ValidateImage(this,param_1);
+  if ((int)uVar6 != 0) {
     if (((0 < *(int *)(puVar5 + 4)) &&
         (((*puVar5 & 1) == 0 ||
          (__android_log_print(6,"libqcamerahal",
@@ -1004,7 +990,7 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
     __stream = *(FILE **)(puVar5 + 8);
     uVar2 = *(uint *)(this + 8);
     __format = "Verbose: %s %s:%s:%d cam %u: tried to return buffer %u after streaming stopped\n";
-    uVar7 = 0xbc;
+    uVar6 = 0xbc;
   }
   else {
     if ((int)*(undefined8 *)(*(long *)(this + 0x130) + (ulong)param_1 * 4) != 1) {
@@ -1016,7 +1002,7 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
                               "%s %s:%s:%d Buffer %u already returned for camera %u",
                               "CameraHalLog: ",
                               "vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp",
-                              "ReturnFrameBuffer",0xc1,uVar10,*(undefined4 *)(this + 8)),
+                              "ReturnFrameBuffer",0xc1,uVar9,*(undefined4 *)(this + 8)),
          *(int *)(puVar5 + 4) < 1)) {
         return 0;
       }
@@ -1024,10 +1010,10 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
         return 0;
       }
       __stream = *(FILE **)(puVar5 + 8);
-      uVar9 = (ulong)*(uint *)(this + 8);
+      uVar8 = (ulong)*(uint *)(this + 8);
       __format = "Error:   %s %s:%s:%d Buffer %u already returned for camera %u\n";
-      uVar7 = 0xc1;
-      uVar8 = uVar10;
+      uVar6 = 0xc1;
+      uVar7 = uVar9;
       goto LAB_0010731c;
     }
     *(undefined4 *)(*(long *)(this + 0x130) + (ulong)param_1 * 4) = 2;
@@ -1058,20 +1044,19 @@ undefined8 __thiscall CameraHal::QCamera::QCamera::ReturnFrameBuffer(QCamera *th
     __stream = *(FILE **)(puVar5 + 8);
     uVar2 = *(uint *)(this + 8);
     __format = "Verbose: %s %s:%s:%d cam %u: scheduled return %u, images still pending %u\n";
-    uVar7 = 0xca;
+    uVar6 = 0xca;
   }
-  uVar8 = (ulong)uVar2;
-  uVar9 = uVar10;
+  uVar7 = (ulong)uVar2;
+  uVar8 = uVar9;
 LAB_0010731c:
   fprintf(__stream,__format,"CameraHalLog: ",
           "vendor/oculus/device/monterey/camera/qcamerahal/src/QCamera.cpp","ReturnFrameBuffer",
-          uVar7,uVar8,uVar9);
+          uVar6,uVar7,uVar8);
   return 0;
 }
 
 
 // ==== 00107338  CameraHal::QCamera::QCamera::GetHardwareCameraId  size=8
-
 
 /* CameraHal::QCamera::QCamera::GetHardwareCameraId() */
 
@@ -1084,7 +1069,6 @@ undefined4 __thiscall CameraHal::QCamera::QCamera::GetHardwareCameraId(QCamera *
 
 // ==== 00107340  CameraHal::QCamera::QCamera::GetCameraType  size=8
 
-
 /* CameraHal::QCamera::QCamera::GetCameraType() */
 
 undefined8 CameraHal::QCamera::QCamera::GetCameraType(void)
@@ -1096,14 +1080,11 @@ undefined8 CameraHal::QCamera::QCamera::GetCameraType(void)
 
 // ==== 00107348  CameraHal::QCamera::QCamera::GetImageBufferMetadata  size=112
 
-
 /* CameraHal::QCamera::QCamera::GetImageBufferMetadata() */
 
-void CameraHal::QCamera::QCamera::GetImageBufferMetadata(void)
+void CameraHal::QCamera::QCamera::GetImageBufferMetadata(undefined8 *param_1,long param_2)
 
 {
-  long in_x0;
-  undefined8 *in_x8;
   long lVar1;
   undefined8 uVar2;
   undefined8 uVar3;
@@ -1112,48 +1093,44 @@ void CameraHal::QCamera::QCamera::GetImageBufferMetadata(void)
   undefined8 uVar6;
   undefined8 uVar7;
   
-  if (*(long *)(in_x0 + 0x50) == 0) {
+  if (*(long *)(param_2 + 0x50) == 0) {
     __android_log_assert("maxImages_ < 1","libqcamerahal","Camera does not have any buffers");
   }
-  lVar1 = *(long *)(**(long **)(in_x0 + 0x58) + 0x40);
+  lVar1 = *(long *)(**(long **)(param_2 + 0x58) + 0x40);
   uVar3 = *(undefined8 *)(lVar1 + 0x30);
   uVar2 = *(undefined8 *)(lVar1 + 0x28);
   uVar5 = *(undefined8 *)(lVar1 + 0x10);
   uVar4 = *(undefined8 *)(lVar1 + 8);
   uVar7 = *(undefined8 *)(lVar1 + 0x20);
   uVar6 = *(undefined8 *)(lVar1 + 0x18);
-  in_x8[6] = *(undefined8 *)(lVar1 + 0x38);
-  in_x8[1] = uVar5;
-  *in_x8 = uVar4;
-  in_x8[3] = uVar7;
-  in_x8[2] = uVar6;
-  in_x8[5] = uVar3;
-  in_x8[4] = uVar2;
+  param_1[6] = *(undefined8 *)(lVar1 + 0x38);
+  param_1[1] = uVar5;
+  *param_1 = uVar4;
+  param_1[3] = uVar7;
+  param_1[2] = uVar6;
+  param_1[5] = uVar3;
+  param_1[4] = uVar2;
   return;
 }
 
 
 // ==== 001073b8  CameraHal::QCamera::QCamera::GetBufferList  size=12
 
-
 /* CameraHal::QCamera::QCamera::GetBufferList() */
 
-void CameraHal::QCamera::QCamera::GetBufferList(void)
+void CameraHal::QCamera::QCamera::GetBufferList
+               (vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
+                *param_1,long param_2)
 
 {
-  long in_x0;
-  vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-  *in_x8;
-  
   std::
   vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-  ::vector(in_x8,(vector *)(in_x0 + 0x58));
+  ::vector(param_1,(long *)(param_2 + 0x58));
   return;
 }
 
 
 // ==== 001073c4  std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::vector  size=140
-
 
 /* std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> >
@@ -1164,7 +1141,7 @@ void __thiscall
 std::
 vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
 ::vector(vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-         *this,vector *param_1)
+         *this,long *param_1)
 
 {
   long *plVar1;
@@ -1178,10 +1155,10 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
   *(undefined8 *)this = 0;
   *(undefined8 *)(this + 8) = 0;
   *(undefined8 *)(this + 0x10) = 0;
-  if (*(long *)(param_1 + 8) - *(long *)param_1 != 0) {
-    __vallocate(this,*(long *)(param_1 + 8) - *(long *)param_1 >> 4);
-    puVar5 = *(undefined8 **)param_1;
-    puVar2 = *(undefined8 **)(param_1 + 8);
+  if (param_1[1] - *param_1 != 0) {
+    __vallocate(this,param_1[1] - *param_1 >> 4);
+    puVar5 = (undefined8 *)*param_1;
+    puVar2 = (undefined8 *)param_1[1];
     if (puVar5 != puVar2) {
       puVar6 = *(undefined8 **)(this + 8);
       do {
@@ -1211,7 +1188,6 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
 
 // ==== 00107450  CameraHal::QCamera::QCamera::isRunning  size=16
 
-
 /* CameraHal::QCamera::QCamera::isRunning() */
 
 byte __thiscall CameraHal::QCamera::QCamera::isRunning(QCamera *this)
@@ -1223,7 +1199,6 @@ byte __thiscall CameraHal::QCamera::QCamera::isRunning(QCamera *this)
 
 // ==== 00107460  CameraHal::QCamera::QCamera::DestroyCamera  size=4
 
-
 /* CameraHal::QCamera::QCamera::DestroyCamera() */
 
 void CameraHal::QCamera::QCamera::DestroyCamera(void)
@@ -1234,7 +1209,6 @@ void CameraHal::QCamera::QCamera::DestroyCamera(void)
 
 
 // ==== 00107464  CameraHal::QCamera::QCamera::~QCamera  size=164
-
 
 /* CameraHal::QCamera::QCamera::~QCamera() */
 
@@ -1287,7 +1261,6 @@ LAB_001074c8:
 
 // ==== 00107508  CameraHal::QCamera::QCamera::~QCamera  size=36
 
-
 /* CameraHal::QCamera::QCamera::~QCamera() */
 
 void __thiscall CameraHal::QCamera::QCamera::~QCamera(QCamera *this)
@@ -1301,23 +1274,19 @@ void __thiscall CameraHal::QCamera::QCamera::~QCamera(QCamera *this)
 
 // ==== 0010752c  CameraHal::CameraBase::GetStatsBufferList  size=12
 
-
 /* CameraHal::CameraBase::GetStatsBufferList() */
 
-void __thiscall CameraHal::CameraBase::GetStatsBufferList(CameraBase *this)
+void __thiscall CameraHal::CameraBase::GetStatsBufferList(undefined8 *param_1)
 
 {
-  undefined8 *in_x8;
-  
-  *in_x8 = 0;
-  in_x8[1] = 0;
-  in_x8[2] = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
   return;
 }
 
 
 // ==== 00107538  std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::~__hash_table  size=76
-
 
 /* std::__hash_table<std::__hash_value_type<int, unsigned int>, std::__unordered_map_hasher<int,
    std::__hash_value_type<int, unsigned int>, std::hash<int>, true>, std::__unordered_map_equal<int,
@@ -1351,7 +1320,6 @@ __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hashe
 
 
 // ==== 00107584  std::__vector_base<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::~__vector_base  size=108
-
 
 /* std::__vector_base<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> > >::~__vector_base() */
@@ -1387,7 +1355,6 @@ __vector_base<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::sha
 
 
 // ==== 001075f0  std::shared_ptr<OVR::Sensors::ImageBuffer>::~shared_ptr  size=88
-
 
 /* std::shared_ptr<OVR::Sensors::ImageBuffer>::~shared_ptr() */
 
@@ -1425,7 +1392,6 @@ std::shared_ptr<OVR::Sensors::ImageBuffer>::~shared_ptr(shared_ptr<OVR::Sensors:
 
 // ==== 00107648  std::vector<qframe*,std::allocator<qframe*>>::__vallocate  size=68
 
-
 /* std::vector<qframe*, std::allocator<qframe*> >::__vallocate(unsigned long) */
 
 void __thiscall
@@ -1448,7 +1414,6 @@ std::vector<qframe*,std::allocator<qframe*>>::__vallocate
 
 
 // ==== 0010768c  std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState>>>::__vallocate  size=68
-
 
 /* std::vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,
    std::allocator<std::atomic<CameraHal::QCamera::ImageCirculationState> > >::__vallocate(unsigned
@@ -1476,7 +1441,6 @@ vector<std::atomic<CameraHal::QCamera::ImageCirculationState>,std::allocator<std
 
 
 // ==== 001076d0  std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::find<int>  size=180
-
 
 /* std::__hash_iterator<std::__hash_node<std::__hash_value_type<int, unsigned int>, void*>*>
    std::__hash_table<std::__hash_value_type<int, unsigned int>, std::__unordered_map_hasher<int,
@@ -1565,12 +1529,11 @@ __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hashe
 
 // ==== 00107784  std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>  size=284
 
-
 /* void std::vector<int, std::allocator<int> >::__push_back_slow_path<int const&>(int const&) */
 
 void __thiscall
 std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>
-          (vector<int,std::allocator<int>> *this,int *param_1)
+          (vector<int,std::allocator<int>> *this,undefined4 *param_1)
 
 {
   long lVar1;
@@ -1579,8 +1542,8 @@ std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>
   long lVar4;
   ulong uVar5;
   void *local_70;
-  int *local_68;
-  int *local_60;
+  undefined4 *local_68;
+  undefined4 *local_60;
   void *local_58;
   vector<int,std::allocator<int>> *pvStack_50;
   long local_48;
@@ -1616,11 +1579,11 @@ std::vector<int,std::allocator<int>>::__push_back_slow_path<int_const&>
   local_58 = (void *)0x0;
   local_70 = operator_new(uVar5 << 2);
 LAB_00107810:
-  local_68 = (int *)((long)local_70 + lVar4 * 4);
+  local_68 = (undefined4 *)((long)local_70 + lVar4 * 4);
   local_58 = (void *)((long)local_70 + uVar5 * 4);
   local_60 = local_68 + 1;
   *local_68 = *param_1;
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  __swap_out_circular_buffer(this,&local_70);
   if ((long)local_60 - (long)local_68 != 0) {
     local_60 = local_60 + (((long)local_60 - (long)local_68) - 4U >> 2 ^ 0xffffffffffffffff);
   }
@@ -1637,13 +1600,12 @@ LAB_00107810:
 
 // ==== 001078a0  std::vector<int,std::allocator<int>>::__swap_out_circular_buffer  size=120
 
-
 /* std::vector<int, std::allocator<int> >::__swap_out_circular_buffer(std::__split_buffer<int,
    std::allocator<int>&>&) */
 
 void __thiscall
 std::vector<int,std::allocator<int>>::__swap_out_circular_buffer
-          (vector<int,std::allocator<int>> *this,__split_buffer *param_1)
+          (vector<int,std::allocator<int>> *this,undefined8 *param_1)
 
 {
   void *__src;
@@ -1653,28 +1615,27 @@ std::vector<int,std::allocator<int>>::__swap_out_circular_buffer
   
   __src = *(void **)this;
   __n = *(long *)(this + 8) - (long)__src;
-  __dest = (void *)(*(long *)(param_1 + 8) - __n);
-  *(void **)(param_1 + 8) = __dest;
+  __dest = (void *)(param_1[1] - __n);
+  param_1[1] = __dest;
   if (0 < (long)__n) {
     memcpy(__dest,__src,__n);
-    __dest = *(void **)(param_1 + 8);
+    __dest = (void *)param_1[1];
   }
   uVar1 = *(undefined8 *)this;
   *(void **)this = __dest;
-  *(undefined8 *)(param_1 + 8) = uVar1;
+  param_1[1] = uVar1;
   uVar1 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar1;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar1;
   uVar1 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar1;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar1;
+  *param_1 = param_1[1];
   return;
 }
 
 
 // ==== 00107918  std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>  size=504
-
 
 /* std::pair<std::__hash_iterator<std::__hash_node<std::__hash_value_type<int, unsigned int>,
    void*>*>, bool> std::__hash_table<std::__hash_value_type<int, unsigned int>,
@@ -1689,135 +1650,138 @@ long * std::
        __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
        ::
        __emplace_unique_key_args<int,std::piecewise_construct_t_const&,std::tuple<int_const&>,std::tuple<>>
-                 (int *param_1,piecewise_construct_t *param_2,tuple *param_3,tuple *param_4)
+                 (__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+                  *param_1,int *param_2,undefined8 param_3,undefined8 *param_4)
 
 {
   undefined4 uVar1;
   ulong uVar2;
   long *plVar3;
-  ulong uVar4;
-  long lVar5;
-  ulong uVar6;
-  long *plVar7;
-  ulong uVar8;
+  __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+  *p_Var4;
+  ulong uVar5;
+  long lVar6;
+  ulong uVar7;
+  long *plVar8;
   ulong uVar9;
+  ulong uVar10;
   ulong unaff_x24;
-  undefined2 uVar10;
-  undefined8 uVar11;
+  undefined2 uVar11;
+  undefined8 uVar12;
   
-  uVar8 = *(ulong *)(param_1 + 2);
-  uVar9 = (ulong)*(int *)param_2;
-  if (uVar8 != 0) {
-    uVar11 = CONCAT17(POPCOUNT((char)(uVar8 >> 0x38)),
-                      CONCAT16(POPCOUNT((char)(uVar8 >> 0x30)),
-                               CONCAT15(POPCOUNT((char)(uVar8 >> 0x28)),
-                                        CONCAT14(POPCOUNT((char)(uVar8 >> 0x20)),
-                                                 CONCAT13(POPCOUNT((char)(uVar8 >> 0x18)),
-                                                          CONCAT12(POPCOUNT((char)(uVar8 >> 0x10)),
-                                                                   CONCAT11(POPCOUNT((char)(uVar8 >>
+  uVar9 = *(ulong *)(param_1 + 8);
+  uVar10 = (ulong)*param_2;
+  if (uVar9 != 0) {
+    uVar12 = CONCAT17(POPCOUNT((char)(uVar9 >> 0x38)),
+                      CONCAT16(POPCOUNT((char)(uVar9 >> 0x30)),
+                               CONCAT15(POPCOUNT((char)(uVar9 >> 0x28)),
+                                        CONCAT14(POPCOUNT((char)(uVar9 >> 0x20)),
+                                                 CONCAT13(POPCOUNT((char)(uVar9 >> 0x18)),
+                                                          CONCAT12(POPCOUNT((char)(uVar9 >> 0x10)),
+                                                                   CONCAT11(POPCOUNT((char)(uVar9 >>
                                                                                            8)),
-                                                                            POPCOUNT((char)uVar8))))
+                                                                            POPCOUNT((char)uVar9))))
                                                 ))));
-    uVar10 = NEON_uaddlv(uVar11,1);
-    uVar4 = CONCAT62((int6)((ulong)uVar11 >> 0x10),uVar10) & 0xffffffff;
-    if (uVar4 < 2) {
-      unaff_x24 = uVar8 - 1 & uVar9;
+    uVar11 = NEON_uaddlv(uVar12,1);
+    uVar5 = CONCAT62((int6)((ulong)uVar12 >> 0x10),uVar11) & 0xffffffff;
+    if (uVar5 < 2) {
+      unaff_x24 = uVar9 - 1 & uVar10;
     }
     else {
-      unaff_x24 = uVar9;
-      if (uVar8 <= uVar9) {
-        uVar6 = 0;
-        if (uVar8 != 0) {
-          uVar6 = uVar9 / uVar8;
+      unaff_x24 = uVar10;
+      if (uVar9 <= uVar10) {
+        uVar7 = 0;
+        if (uVar9 != 0) {
+          uVar7 = uVar10 / uVar9;
         }
-        unaff_x24 = uVar9 - uVar6 * uVar8;
+        unaff_x24 = uVar10 - uVar7 * uVar9;
       }
     }
-    plVar7 = *(long **)(*(long *)param_1 + unaff_x24 * 8);
-    if (plVar7 != (long *)0x0) {
-      while (plVar7 = (long *)*plVar7, plVar7 != (long *)0x0) {
-        uVar6 = plVar7[1];
-        if (uVar6 != uVar9) {
-          if (uVar4 < 2) {
-            uVar6 = uVar6 & uVar8 - 1;
+    plVar8 = *(long **)(*(long *)param_1 + unaff_x24 * 8);
+    if (plVar8 != (long *)0x0) {
+      while (plVar8 = (long *)*plVar8, plVar8 != (long *)0x0) {
+        uVar7 = plVar8[1];
+        if (uVar7 != uVar10) {
+          if (uVar5 < 2) {
+            uVar7 = uVar7 & uVar9 - 1;
           }
-          else if (uVar8 <= uVar6) {
+          else if (uVar9 <= uVar7) {
             uVar2 = 0;
-            if (uVar8 != 0) {
-              uVar2 = uVar6 / uVar8;
+            if (uVar9 != 0) {
+              uVar2 = uVar7 / uVar9;
             }
-            uVar6 = uVar6 - uVar2 * uVar8;
+            uVar7 = uVar7 - uVar2 * uVar9;
           }
-          if (uVar6 != unaff_x24) break;
+          if (uVar7 != unaff_x24) break;
         }
-        if (*(int *)(plVar7 + 2) == *(int *)param_2) {
-          return plVar7;
+        if ((int)plVar8[2] == *param_2) {
+          return plVar8;
         }
       }
     }
   }
-  plVar7 = (long *)operator_new(0x18);
-  uVar1 = **(undefined4 **)param_4;
-  *plVar7 = 0;
-  plVar7[1] = uVar9;
-  *(undefined4 *)(plVar7 + 2) = uVar1;
-  *(undefined4 *)((long)plVar7 + 0x14) = 0;
-  if ((uVar8 == 0) || ((float)param_1[8] * (float)uVar8 < (float)(*(long *)(param_1 + 6) + 1))) {
-    uVar8 = (ulong)(uVar8 < 3 || (uVar8 & uVar8 - 1) != 0) | uVar8 << 1;
-    uVar4 = (ulong)((float)(*(long *)(param_1 + 6) + 1) / (float)param_1[8]);
-    if (uVar4 <= uVar8) {
-      uVar4 = uVar8;
+  plVar8 = (long *)operator_new(0x18);
+  uVar1 = *(undefined4 *)*param_4;
+  *plVar8 = 0;
+  plVar8[1] = uVar10;
+  *(undefined4 *)(plVar8 + 2) = uVar1;
+  *(undefined4 *)((long)plVar8 + 0x14) = 0;
+  if ((uVar9 == 0) ||
+     (*(float *)(param_1 + 0x20) * (float)uVar9 < (float)(*(long *)(param_1 + 0x18) + 1))) {
+    uVar9 = (ulong)(uVar9 < 3 || (uVar9 & uVar9 - 1) != 0) | uVar9 << 1;
+    uVar5 = (ulong)((float)(*(long *)(param_1 + 0x18) + 1) / *(float *)(param_1 + 0x20));
+    if (uVar5 <= uVar9) {
+      uVar5 = uVar9;
     }
-    rehash((__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
-            *)param_1,uVar4);
-    uVar8 = *(ulong *)(param_1 + 2);
-    if ((uVar8 & uVar8 - 1) == 0) {
-      unaff_x24 = uVar8 - 1 & uVar9;
+    rehash(param_1,uVar5);
+    uVar9 = *(ulong *)(param_1 + 8);
+    if ((uVar9 & uVar9 - 1) == 0) {
+      unaff_x24 = uVar9 - 1 & uVar10;
     }
     else {
-      unaff_x24 = uVar9;
-      if (uVar8 <= uVar9) {
-        uVar4 = 0;
-        if (uVar8 != 0) {
-          uVar4 = uVar9 / uVar8;
+      unaff_x24 = uVar10;
+      if (uVar9 <= uVar10) {
+        uVar5 = 0;
+        if (uVar9 != 0) {
+          uVar5 = uVar10 / uVar9;
         }
-        unaff_x24 = uVar9 - uVar4 * uVar8;
+        unaff_x24 = uVar10 - uVar5 * uVar9;
       }
     }
   }
-  lVar5 = *(long *)param_1;
-  plVar3 = *(long **)(lVar5 + unaff_x24 * 8);
+  lVar6 = *(long *)param_1;
+  plVar3 = *(long **)(lVar6 + unaff_x24 * 8);
   if (plVar3 == (long *)0x0) {
-    plVar3 = (long *)(param_1 + 4);
-    *plVar7 = *plVar3;
-    *plVar3 = (long)plVar7;
-    *(long **)(lVar5 + unaff_x24 * 8) = plVar3;
-    if (*plVar7 == 0) goto LAB_00107ae8;
-    uVar9 = *(ulong *)(*plVar7 + 8);
-    if ((uVar8 & uVar8 - 1) == 0) {
-      uVar9 = uVar9 & uVar8 - 1;
+    p_Var4 = param_1 + 0x10;
+    *plVar8 = *(long *)p_Var4;
+    *(long **)p_Var4 = plVar8;
+    *(__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>
+      **)(lVar6 + unaff_x24 * 8) = p_Var4;
+    if (*plVar8 == 0) goto LAB_00107ae8;
+    uVar10 = *(ulong *)(*plVar8 + 8);
+    if ((uVar9 & uVar9 - 1) == 0) {
+      uVar10 = uVar10 & uVar9 - 1;
     }
-    else if (uVar8 <= uVar9) {
-      uVar4 = 0;
-      if (uVar8 != 0) {
-        uVar4 = uVar9 / uVar8;
+    else if (uVar9 <= uVar10) {
+      uVar5 = 0;
+      if (uVar9 != 0) {
+        uVar5 = uVar10 / uVar9;
       }
-      uVar9 = uVar9 - uVar4 * uVar8;
+      uVar10 = uVar10 - uVar5 * uVar9;
     }
-    plVar3 = (long *)(*(long *)param_1 + uVar9 * 8);
+    plVar3 = (long *)(*(long *)param_1 + uVar10 * 8);
   }
   else {
-    *plVar7 = *plVar3;
+    *plVar8 = *plVar3;
   }
-  *plVar3 = (long)plVar7;
+  *plVar3 = (long)plVar8;
 LAB_00107ae8:
-  *(long *)(param_1 + 6) = *(long *)(param_1 + 6) + 1;
-  return plVar7;
+  *(long *)(param_1 + 0x18) = *(long *)(param_1 + 0x18) + 1;
+  return plVar8;
 }
 
 
 // ==== 00107b10  std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::rehash  size=228
-
 
 /* std::__hash_table<std::__hash_value_type<int, unsigned int>, std::__unordered_map_hasher<int,
    std::__hash_value_type<int, unsigned int>, std::hash<int>, true>, std::__unordered_map_equal<int,
@@ -1876,7 +1840,6 @@ LAB_00107bd4:
 
 
 // ==== 00107bf4  std::__hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hasher<int,std::__hash_value_type<int,unsigned_int>,std::hash<int>,true>,std::__unordered_map_equal<int,std::__hash_value_type<int,unsigned_int>,std::equal_to<int>,true>,std::allocator<std::__hash_value_type<int,unsigned_int>>>::__rehash  size=368
-
 
 /* std::__hash_table<std::__hash_value_type<int, unsigned int>, std::__unordered_map_hasher<int,
    std::__hash_value_type<int, unsigned int>, std::hash<int>, true>, std::__unordered_map_equal<int,
@@ -1999,7 +1962,6 @@ __hash_table<std::__hash_value_type<int,unsigned_int>,std::__unordered_map_hashe
 
 // ==== 00107d64  std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,std::default_delete<OVR::Sensors::ImageBuffer>>>  size=300
 
-
 /* void std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> >
    >::__emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,
@@ -2012,7 +1974,7 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
 ::
 __emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,std::default_delete<OVR::Sensors::ImageBuffer>>>
           (vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-           *this,unique_ptr *param_1)
+           *this,long *param_1)
 
 {
   long *plVar1;
@@ -2064,7 +2026,7 @@ __emplace_back_slow_path<std::unique_ptr<OVR::Sensors::ImageBuffer,std::default_
 LAB_00107df0:
   plVar1 = (long *)((long)local_70 + lVar7 * 0x10);
   local_58 = (void *)((long)local_70 + uVar8 * 0x10);
-  lVar7 = *(long *)param_1;
+  lVar7 = *param_1;
   *plVar1 = lVar7;
   plStack_68 = plVar1;
   if (lVar7 == 0) {
@@ -2081,8 +2043,8 @@ LAB_00107df0:
     plVar1[1] = (long)plVar4;
   }
   local_60 = plVar1 + 2;
-  *(undefined8 *)param_1 = 0;
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  *param_1 = 0;
+  __swap_out_circular_buffer(this,&local_70);
   __split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>&>
   ::~__split_buffer((__split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>&>
                      *)&local_70);
@@ -2095,7 +2057,6 @@ LAB_00107df0:
 
 
 // ==== 00107e90  std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::~__shared_ptr_pointer  size=36
-
 
 /* std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,
    std::default_delete<CameraHal::QCamera::QCamera>, std::allocator<CameraHal::QCamera::QCamera>
@@ -2116,7 +2077,6 @@ __shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal:
 
 
 // ==== 00107eb4  std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors::ImageBuffer>,std::allocator<OVR::Sensors::ImageBuffer>>::__on_zero_shared  size=56
-
 
 /* std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,
    std::default_delete<OVR::Sensors::ImageBuffer>, std::allocator<OVR::Sensors::ImageBuffer>
@@ -2143,7 +2103,6 @@ __shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors
 
 // ==== 00107eec  std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors::ImageBuffer>,std::allocator<OVR::Sensors::ImageBuffer>>::__on_zero_shared_weak  size=4
 
-
 /* std::__shared_ptr_pointer<OVR::Sensors::ImageBuffer*,
    std::default_delete<OVR::Sensors::ImageBuffer>, std::allocator<OVR::Sensors::ImageBuffer>
    >::__on_zero_shared_weak() */
@@ -2163,7 +2122,6 @@ __shared_ptr_pointer<OVR::Sensors::ImageBuffer*,std::default_delete<OVR::Sensors
 
 // ==== 00107ef0  std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__swap_out_circular_buffer  size=120
 
-
 /* std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> >
    >::__swap_out_circular_buffer(std::__split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,
@@ -2174,7 +2132,7 @@ std::
 vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
 ::__swap_out_circular_buffer
           (vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>
-           *this,__split_buffer *param_1)
+           *this,undefined8 *param_1)
 
 {
   undefined8 *puVar1;
@@ -2185,10 +2143,10 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
   
   puVar1 = *(undefined8 **)this;
   if (*(undefined8 **)(this + 8) == puVar1) {
-    lVar3 = *(long *)(param_1 + 8);
+    lVar3 = param_1[1];
   }
   else {
-    lVar3 = *(long *)(param_1 + 8);
+    lVar3 = param_1[1];
     puVar4 = *(undefined8 **)(this + 8);
     do {
       puVar5 = puVar4 + -2;
@@ -2196,27 +2154,26 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
       *(undefined8 *)(lVar3 + -8) = puVar4[-1];
       *puVar5 = 0;
       puVar4[-1] = 0;
-      lVar3 = *(long *)(param_1 + 8) + -0x10;
-      *(long *)(param_1 + 8) = lVar3;
+      lVar3 = param_1[1] + -0x10;
+      param_1[1] = lVar3;
       puVar4 = puVar5;
     } while (puVar1 != puVar5);
     puVar1 = *(undefined8 **)this;
   }
   *(long *)this = lVar3;
-  *(undefined8 **)(param_1 + 8) = puVar1;
+  param_1[1] = puVar1;
   uVar2 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar2;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar2;
   uVar2 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar2;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar2;
+  *param_1 = param_1[1];
   return;
 }
 
 
 // ==== 00107f68  std::__split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>&>::~__split_buffer  size=80
-
 
 /* std::__split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> >&>::~__split_buffer() */
@@ -2250,7 +2207,6 @@ __split_buffer<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::sh
 
 // ==== 00107fb8  std::__function::__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::__value_func  size=104
 
-
 /* std::__function::__value_func<void (CameraHal::CameraBase::CameraFrame const&,
    CameraHal::CameraBase::CameraFrameData&)>::__value_func(std::__function::__value_func<void
    (CameraHal::CameraBase::CameraFrame const&, CameraHal::CameraBase::CameraFrameData&)> const&) */
@@ -2259,26 +2215,26 @@ void __thiscall
 std::__function::
 __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
 ::__value_func(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-               *this,__value_func *param_1)
+               *this,long *param_1)
 
 {
   undefined8 uVar1;
-  __value_func *p_Var2;
+  long *plVar2;
   
-  p_Var2 = *(__value_func **)(param_1 + 0x20);
-  if (p_Var2 == (__value_func *)0x0) {
+  plVar2 = (long *)param_1[4];
+  if (plVar2 == (long *)0x0) {
     *(undefined8 *)(this + 0x20) = 0;
   }
   else {
-    if (param_1 == p_Var2) {
+    if (param_1 == plVar2) {
       *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
         **)(this + 0x20) = this;
                     /* WARNING: Could not recover jumptable at 0x0010801c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      (**(code **)(**(long **)(param_1 + 0x20) + 0x18))(*(long **)(param_1 + 0x20),this);
+      (**(code **)(*(long *)param_1[4] + 0x18))((long *)param_1[4],this);
       return;
     }
-    uVar1 = (**(code **)(*(long *)p_Var2 + 0x10))(p_Var2);
+    uVar1 = (**(code **)(*plVar2 + 0x10))(plVar2);
     *(undefined8 *)(this + 0x20) = uVar1;
   }
   return;
@@ -2286,7 +2242,6 @@ __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBas
 
 
 // ==== 00108020  std::__function::__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>::swap  size=352
-
 
 /* std::__function::__value_func<void (CameraHal::CameraBase::CameraFrame const&,
    CameraHal::CameraBase::CameraFrameData&)>::swap(std::__function::__value_func<void
@@ -2296,23 +2251,26 @@ void __thiscall
 std::__function::
 __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
 ::swap(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
-       *this,__value_func *param_1)
+       *this,__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+             *param_1)
 
 {
   long lVar1;
   __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
   *p_Var2;
-  __value_func *p_Var3;
+  __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+  *p_Var3;
   long local_60 [5];
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  if (param_1 != (__value_func *)this) {
+  if (param_1 != this) {
     p_Var2 = *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
                **)(this + 0x20);
     if (p_Var2 == this) {
-      if (*(__value_func **)(param_1 + 0x20) == param_1) {
+      if (*(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+            **)(param_1 + 0x20) == param_1) {
         (**(code **)(*(long *)p_Var2 + 0x18))(p_Var2,local_60);
         (**(code **)(**(long **)(this + 0x20) + 0x20))();
         *(undefined8 *)(this + 0x20) = 0;
@@ -2329,10 +2287,12 @@ __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBas
         (**(code **)(**(long **)(this + 0x20) + 0x20))();
         *(undefined8 *)(this + 0x20) = *(undefined8 *)(param_1 + 0x20);
       }
-      *(__value_func **)(param_1 + 0x20) = param_1;
+      *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+        **)(param_1 + 0x20) = param_1;
     }
     else {
-      p_Var3 = *(__value_func **)(param_1 + 0x20);
+      p_Var3 = *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+                 **)(param_1 + 0x20);
       if (param_1 == p_Var3) {
         (**(code **)(*(long *)p_Var3 + 0x18))(p_Var3,this);
         (**(code **)(**(long **)(param_1 + 0x20) + 0x20))();
@@ -2341,7 +2301,8 @@ __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBas
           **)(this + 0x20) = this;
       }
       else {
-        *(__value_func **)(this + 0x20) = p_Var3;
+        *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
+          **)(this + 0x20) = p_Var3;
         *(__value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBase::CameraFrameData&)>
           **)(param_1 + 0x20) = p_Var2;
       }
@@ -2357,15 +2318,14 @@ __value_func<void(CameraHal::CameraBase::CameraFrame_const&,CameraHal::CameraBas
 
 // ==== 00108180  std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(CameraHal::QCamera::QCamera::*)(),CameraHal::QCamera::QCamera*>>  size=100
 
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* void* std::__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,
    std::default_delete<std::__thread_struct> >, void (CameraHal::QCamera::QCamera::*)(),
    CameraHal::QCamera::QCamera*> >(void*) */
 
-void * std::
-       __thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(CameraHal::QCamera::QCamera::*)(),CameraHal::QCamera::QCamera*>>
-                 (void *param_1)
+undefined8
+std::
+__thread_proxy<std::tuple<std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>,void(CameraHal::QCamera::QCamera::*)(),CameraHal::QCamera::QCamera*>>
+          (unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *param_1)
 
 {
   pthread_key_t *ppVar1;
@@ -2373,26 +2333,22 @@ void * std::
   code *pcVar2;
   
   ppVar1 = (pthread_key_t *)std::__thread_local_data();
-                    /* WARNING: Load size is inaccurate */
-  __pointer = *param_1;
+  __pointer = *(void **)param_1;
   *(undefined8 *)param_1 = 0;
   pthread_setspecific(*ppVar1,__pointer);
-  pcVar2 = *(code **)((long)param_1 + 8);
-  if ((*(ulong *)((long)param_1 + 0x10) & 1) != 0) {
-    pcVar2 = *(code **)(pcVar2 + *(long *)(*(long *)((long)param_1 + 0x18) +
-                                          ((long)*(ulong *)((long)param_1 + 0x10) >> 1)));
+  pcVar2 = *(code **)(param_1 + 8);
+  if ((*(ulong *)(param_1 + 0x10) & 1) != 0) {
+    pcVar2 = *(code **)(pcVar2 + *(long *)(*(long *)(param_1 + 0x18) +
+                                          ((long)*(ulong *)(param_1 + 0x10) >> 1)));
   }
   (*pcVar2)();
-  unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
-            ((unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *)param_1,
-             (__thread_struct *)0x0);
+  unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset(param_1,0);
   operator_delete(param_1);
-  return (void *)0x0;
+  return 0;
 }
 
 
 // ==== 001081e4  std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset  size=60
-
 
 /* std::unique_ptr<std::__thread_struct, std::default_delete<std::__thread_struct>
    >::reset(std::__thread_struct*) */
@@ -2400,13 +2356,13 @@ void * std::
 void __thiscall
 std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>::reset
           (unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>> *this,
-          __thread_struct *param_1)
+          undefined8 param_1)
 
 {
   __thread_struct *this_00;
   
   this_00 = *(__thread_struct **)this;
-  *(__thread_struct **)this = param_1;
+  *(undefined8 *)this = param_1;
   if (this_00 != (__thread_struct *)0x0) {
     std::__thread_struct::~__thread_struct(this_00);
     operator_delete(this_00);
@@ -2417,7 +2373,6 @@ std::unique_ptr<std::__thread_struct,std::default_delete<std::__thread_struct>>:
 
 
 // ==== 00108220  std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer>>>::__vallocate  size=68
-
 
 /* std::vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,
    std::allocator<std::shared_ptr<OVR::Sensors::ImageBuffer> > >::__vallocate(unsigned long) */
@@ -2445,8 +2400,6 @@ vector<std::shared_ptr<OVR::Sensors::ImageBuffer>,std::allocator<std::shared_ptr
 
 // ==== 00108264  std::__throw_bad_function_call  size=12
 
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_function_call() */
 
 void std::__throw_bad_function_call(void)
@@ -2459,7 +2412,6 @@ void std::__throw_bad_function_call(void)
 
 // ==== 00108270  CameraHal::QCamera::QCameraHal::Initialize  size=520
 
-
 /* CameraHal::QCamera::QCameraHal::Initialize(std::unordered_map<unsigned int, unsigned int,
    std::hash<unsigned int>, std::equal_to<unsigned int>, std::allocator<std::pair<unsigned int
    const, unsigned int> > > const&, std::string) */
@@ -2471,96 +2423,97 @@ CameraHal::QCamera::QCameraHal::Initialize
           *param_2)
 
 {
-  undefined *puVar1;
-  char cVar2;
-  bool bVar3;
-  long lVar4;
-  int iVar5;
-  uint uVar6;
-  undefined8 uVar7;
-  long lVar8;
+  uint uVar1;
+  undefined *puVar2;
+  char cVar3;
+  bool bVar4;
+  long lVar5;
+  int iVar6;
+  uint uVar7;
+  undefined8 uVar8;
   long *plVar9;
-  undefined8 uVar10;
-  long *plVar11;
+  long *plVar10;
+  long lVar11;
+  undefined2 uVar12;
   long *local_78;
   uint local_6c;
   long local_68;
   
-  lVar4 = tpidr_el0;
-  local_68 = *(long *)(lVar4 + 0x28);
-  iVar5 = property_get_int32("persist.vendor.camera.bpp",8);
-  if (iVar5 == 8) {
-    uVar7 = 0;
-    uVar10 = 1;
+  lVar5 = tpidr_el0;
+  local_68 = *(long *)(lVar5 + 0x28);
+  iVar6 = property_get_int32("persist.vendor.camera.bpp",8);
+  if (iVar6 == 8) {
+    uVar8 = 0;
+    uVar12 = 1;
   }
   else {
-    if (iVar5 != 10) {
-      __android_log_assert(0,"libqcamerahal","%d: Invalid BPP configuration",iVar5);
+    if (iVar6 != 10) {
+      __android_log_assert(0,"libqcamerahal","%d: Invalid BPP configuration",iVar6);
                     /* WARNING: Subroutine does not return */
       abort();
     }
-    uVar10 = 7;
-    uVar7 = 1;
+    uVar12 = 7;
+    uVar8 = 1;
   }
-  uVar7 = qcamera_open(uVar7);
-  *(undefined8 *)(param_1 + 0xb0) = uVar7;
-  uVar6 = qcamera_num_sensors();
+  uVar8 = qcamera_open(uVar8);
+  *(undefined8 *)(param_1 + 0xb0) = uVar8;
+  uVar7 = qcamera_num_sensors();
   local_6c = 0;
-  if (uVar6 != 0) {
-    puVar1 = PTR_vtable_0010a2f0 + 0x10;
+  if (uVar7 != 0) {
+    puVar2 = PTR_vtable_0010a2f0 + 0x10;
     do {
-      lVar8 = std::
-              __hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_map_hasher<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::hash<unsigned_int>,true>,std::__unordered_map_equal<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::equal_to<unsigned_int>,true>,std::allocator<std::__hash_value_type<unsigned_int,unsigned_int>>>
-              ::find<unsigned_int>(param_2,&local_6c);
-      if (lVar8 == 0) {
+      plVar9 = std::
+               __hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_map_hasher<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::hash<unsigned_int>,true>,std::__unordered_map_equal<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::equal_to<unsigned_int>,true>,std::allocator<std::__hash_value_type<unsigned_int,unsigned_int>>>
+               ::find<unsigned_int>(param_2,&local_6c);
+      if (plVar9 == (long *)0x0) {
         __android_log_assert
                   ("numBuffIt == buffersConfig.end()","libqcamerahal",
                    "QCameraHal: no configuration recieved for camera=%u. ",local_6c);
       }
-      iVar5 = *(int *)(lVar8 + 0x14) + 3;
-      __android_log_print(4,"libqcamerahal","Camera %u using %u buffers",local_6c,iVar5);
-      QCamera::Create((QCamera *)&local_78,local_6c,iVar5,*(undefined8 *)(param_1 + 0xb0),uVar10);
-      plVar11 = local_78;
-      lVar8 = param_1 + (ulong)local_6c * 0x10;
+      uVar1 = *(int *)((long)plVar9 + 0x14) + 3;
+      __android_log_print(4,"libqcamerahal","Camera %u using %u buffers",local_6c,uVar1);
+      QCamera::Create(&local_78,local_6c,uVar1,*(undefined8 *)(param_1 + 0xb0),uVar12);
+      plVar9 = local_78;
+      lVar11 = param_1 + (ulong)local_6c * 0x10;
       if (local_78 == (long *)0x0) {
-        plVar9 = (long *)0x0;
+        plVar10 = (long *)0x0;
       }
       else {
-        plVar9 = (long *)operator_new(0x20);
-        *plVar9 = (long)puVar1;
-        plVar9[1] = 0;
-        plVar9[2] = 0;
-        plVar9[3] = (long)plVar11;
+        plVar10 = (long *)operator_new(0x20);
+        *plVar10 = (long)puVar2;
+        plVar10[1] = 0;
+        plVar10[2] = 0;
+        plVar10[3] = (long)plVar9;
       }
       local_78 = (long *)0x0;
-      *(long **)(lVar8 + 0x10) = plVar11;
-      plVar11 = *(long **)(lVar8 + 0x18);
-      *(long **)(lVar8 + 0x18) = plVar9;
-      if (plVar11 != (long *)0x0) {
-        plVar9 = plVar11 + 1;
+      *(long **)(lVar11 + 0x10) = plVar9;
+      plVar9 = *(long **)(lVar11 + 0x18);
+      *(long **)(lVar11 + 0x18) = plVar10;
+      if (plVar9 != (long *)0x0) {
+        plVar10 = plVar9 + 1;
         do {
-          lVar8 = *plVar9;
-          cVar2 = '\x01';
-          bVar3 = (bool)ExclusiveMonitorPass(plVar9,0x10);
-          if (bVar3) {
-            *plVar9 = lVar8 + -1;
-            cVar2 = ExclusiveMonitorsStatus();
+          lVar11 = *plVar10;
+          cVar3 = '\x01';
+          bVar4 = (bool)ExclusiveMonitorPass(plVar10,0x10);
+          if (bVar4) {
+            *plVar10 = lVar11 + -1;
+            cVar3 = ExclusiveMonitorsStatus();
           }
-        } while (cVar2 != '\0');
-        if (lVar8 == 0) {
-          (**(code **)(*plVar11 + 0x10))(plVar11);
+        } while (cVar3 != '\0');
+        if (lVar11 == 0) {
+          (**(code **)(*plVar9 + 0x10))(plVar9);
           std::__shared_weak_count::__release_weak();
         }
       }
-      plVar11 = local_78;
+      plVar9 = local_78;
       local_78 = (long *)0x0;
-      if (plVar11 != (long *)0x0) {
-        (**(code **)(*plVar11 + 8))();
+      if (plVar9 != (long *)0x0) {
+        (**(code **)(*plVar9 + 8))();
       }
       local_6c = local_6c + 1;
-    } while (local_6c < uVar6);
+    } while (local_6c < uVar7);
   }
-  if (*(long *)(lVar4 + 0x28) != local_68) {
+  if (*(long *)(lVar5 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -2570,10 +2523,9 @@ CameraHal::QCamera::QCameraHal::Initialize
 
 // ==== 00108478  CameraHal::QCamera::QCameraHal::CreateHal  size=104
 
-
 /* CameraHal::QCamera::QCameraHal::CreateHal(CameraHal::CameraHalInitData*) */
 
-undefined8 CameraHal::QCamera::QCameraHal::CreateHal(CameraHalInitData *param_1)
+undefined8 CameraHal::QCamera::QCameraHal::CreateHal(undefined8 *param_1)
 
 {
   long *__s;
@@ -2582,14 +2534,15 @@ undefined8 CameraHal::QCamera::QCameraHal::CreateHal(CameraHalInitData *param_1)
   memset(__s,0,0xb8);
   *__s = (long)(PTR_vtable_0010a2f8 + 0x10);
   memset(__s + 2,0,0xa0);
-  Initialize(__s,param_1 + 0x10);
-  *(long **)param_1 = __s;
+  Initialize((long)__s,
+             (__hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_map_hasher<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::hash<unsigned_int>,true>,std::__unordered_map_equal<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::equal_to<unsigned_int>,true>,std::allocator<std::__hash_value_type<unsigned_int,unsigned_int>>>
+              *)(param_1 + 2));
+  *param_1 = __s;
   return 0;
 }
 
 
 // ==== 001084e0  CameraHal::QCamera::QCameraHal::~QCameraHal  size=68
-
 
 /* CameraHal::QCamera::QCameraHal::~QCameraHal() */
 
@@ -2612,33 +2565,31 @@ void __thiscall CameraHal::QCamera::QCameraHal::~QCameraHal(QCameraHal *this)
 
 // ==== 00108524  CameraHal::QCamera::QCameraHal::GetSupportedCameraIds  size=172
 
-
 /* CameraHal::QCamera::QCameraHal::GetSupportedCameraIds() */
 
-void CameraHal::QCamera::QCameraHal::GetSupportedCameraIds(void)
+void CameraHal::QCamera::QCameraHal::GetSupportedCameraIds
+               (vector<unsigned_int,std::allocator<unsigned_int>> *param_1,long param_2)
 
 {
   long lVar1;
-  long in_x0;
-  vector<unsigned_int,std::allocator<unsigned_int>> *in_x8;
   uint local_3c;
   long local_38;
   
   lVar1 = tpidr_el0;
   local_38 = *(long *)(lVar1 + 0x28);
-  *(undefined8 *)in_x8 = 0;
-  *(undefined8 *)(in_x8 + 8) = 0;
-  *(undefined8 *)(in_x8 + 0x10) = 0;
+  *(undefined8 *)param_1 = 0;
+  *(undefined8 *)(param_1 + 8) = 0;
+  *(undefined8 *)(param_1 + 0x10) = 0;
   local_3c = 0;
   do {
-    if (*(long *)(in_x0 + (ulong)local_3c * 0x10 + 0x10) != 0) {
-      if (*(uint **)(in_x8 + 8) < *(uint **)(in_x8 + 0x10)) {
-        **(uint **)(in_x8 + 8) = local_3c;
-        *(long *)(in_x8 + 8) = *(long *)(in_x8 + 8) + 4;
+    if (*(long *)(param_2 + (ulong)local_3c * 0x10 + 0x10) != 0) {
+      if (*(uint **)(param_1 + 8) < *(uint **)(param_1 + 0x10)) {
+        **(uint **)(param_1 + 8) = local_3c;
+        *(long *)(param_1 + 8) = *(long *)(param_1 + 8) + 4;
       }
       else {
         std::vector<unsigned_int,std::allocator<unsigned_int>>::
-        __emplace_back_slow_path<unsigned_int&>(in_x8,&local_3c);
+        __emplace_back_slow_path<unsigned_int&>(param_1,&local_3c);
       }
     }
     local_3c = local_3c + 1;
@@ -2653,10 +2604,9 @@ void CameraHal::QCamera::QCameraHal::GetSupportedCameraIds(void)
 
 // ==== 001085d0  CameraHal::QCamera::QCameraHal::GetCamera  size=56
 
-
 /* CameraHal::QCamera::QCameraHal::GetCamera(unsigned int) */
 
-void CameraHal::QCamera::QCameraHal::GetCamera(uint param_1)
+void CameraHal::QCamera::QCameraHal::GetCamera(undefined8 *param_1,long param_2,uint param_3)
 
 {
   long lVar1;
@@ -2664,14 +2614,12 @@ void CameraHal::QCamera::QCameraHal::GetCamera(uint param_1)
   long lVar3;
   char cVar4;
   bool bVar5;
-  uint in_w1;
-  undefined8 *in_x8;
   
-  if (in_w1 < 10) {
-    lVar1 = (ulong)param_1 + (ulong)in_w1 * 0x10;
+  if (param_3 < 10) {
+    lVar1 = param_2 + (ulong)param_3 * 0x10;
     lVar3 = *(long *)(lVar1 + 0x18);
-    *in_x8 = *(undefined8 *)(lVar1 + 0x10);
-    in_x8[1] = lVar3;
+    *param_1 = *(undefined8 *)(lVar1 + 0x10);
+    param_1[1] = lVar3;
     if (lVar3 != 0) {
       plVar2 = (long *)(lVar3 + 8);
       do {
@@ -2685,19 +2633,18 @@ void CameraHal::QCamera::QCameraHal::GetCamera(uint param_1)
     }
     return;
   }
-  *in_x8 = 0;
-  in_x8[1] = 0;
+  *param_1 = 0;
+  param_1[1] = 0;
   return;
 }
 
 
 // ==== 00108608  CameraHal::QCamera::QCameraHal::ReturnFrameBuffer  size=360
 
-
 /* CameraHal::QCamera::QCameraHal::ReturnFrameBuffer(unsigned int, unsigned int) */
 
 undefined8 __thiscall
-CameraHal::QCamera::QCameraHal::ReturnFrameBuffer(QCameraHal *this,uint param_1,uint param_2)
+CameraHal::QCamera::QCameraHal::ReturnFrameBuffer(QCameraHal *this,uint param_1,undefined4 param_2)
 
 {
   undefined *puVar1;
@@ -2759,7 +2706,6 @@ CameraHal::QCamera::QCameraHal::ReturnFrameBuffer(QCameraHal *this,uint param_1,
 
 // ==== 00108770  CameraHal::QCamera::QCameraHal::~QCameraHal  size=36
 
-
 /* CameraHal::QCamera::QCameraHal::~QCameraHal() */
 
 void __thiscall CameraHal::QCamera::QCameraHal::~QCameraHal(QCameraHal *this)
@@ -2772,7 +2718,6 @@ void __thiscall CameraHal::QCamera::QCameraHal::~QCameraHal(QCameraHal *this)
 
 
 // ==== 00108794  std::shared_ptr<CameraHal::QCamera::QCamera>::~shared_ptr  size=88
-
 
 /* std::shared_ptr<CameraHal::QCamera::QCamera>::~shared_ptr() */
 
@@ -2810,7 +2755,6 @@ std::shared_ptr<CameraHal::QCamera::QCamera>::~shared_ptr
 
 
 // ==== 001087ec  std::__hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_map_hasher<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::hash<unsigned_int>,true>,std::__unordered_map_equal<unsigned_int,std::__hash_value_type<unsigned_int,unsigned_int>,std::equal_to<unsigned_int>,true>,std::allocator<std::__hash_value_type<unsigned_int,unsigned_int>>>::find<unsigned_int>  size=180
-
 
 /* std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned int, unsigned int>,
    void*>*> std::__hash_table<std::__hash_value_type<unsigned int, unsigned int>,
@@ -2904,7 +2848,6 @@ __hash_table<std::__hash_value_type<unsigned_int,unsigned_int>,std::__unordered_
 
 // ==== 001088a0  std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::__on_zero_shared  size=24
 
-
 /* std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,
    std::default_delete<CameraHal::QCamera::QCamera>, std::allocator<CameraHal::QCamera::QCamera>
    >::__on_zero_shared() */
@@ -2928,7 +2871,6 @@ __shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal:
 
 // ==== 001088b8  std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal::QCamera::QCamera>,std::allocator<CameraHal::QCamera::QCamera>>::__on_zero_shared_weak  size=4
 
-
 /* std::__shared_ptr_pointer<CameraHal::QCamera::QCamera*,
    std::default_delete<CameraHal::QCamera::QCamera>, std::allocator<CameraHal::QCamera::QCamera>
    >::__on_zero_shared_weak() */
@@ -2948,13 +2890,12 @@ __shared_ptr_pointer<CameraHal::QCamera::QCamera*,std::default_delete<CameraHal:
 
 // ==== 001088bc  std::vector<unsigned_int,std::allocator<unsigned_int>>::__emplace_back_slow_path<unsigned_int&>  size=284
 
-
 /* void std::vector<unsigned int, std::allocator<unsigned int> >::__emplace_back_slow_path<unsigned
    int&>(unsigned int&) */
 
 void __thiscall
 std::vector<unsigned_int,std::allocator<unsigned_int>>::__emplace_back_slow_path<unsigned_int&>
-          (vector<unsigned_int,std::allocator<unsigned_int>> *this,uint *param_1)
+          (vector<unsigned_int,std::allocator<unsigned_int>> *this,undefined4 *param_1)
 
 {
   long lVar1;
@@ -2963,8 +2904,8 @@ std::vector<unsigned_int,std::allocator<unsigned_int>>::__emplace_back_slow_path
   long lVar4;
   ulong uVar5;
   void *local_70;
-  uint *local_68;
-  uint *local_60;
+  undefined4 *local_68;
+  undefined4 *local_60;
   void *local_58;
   vector<unsigned_int,std::allocator<unsigned_int>> *pvStack_50;
   long local_48;
@@ -3000,11 +2941,11 @@ std::vector<unsigned_int,std::allocator<unsigned_int>>::__emplace_back_slow_path
   local_58 = (void *)0x0;
   local_70 = operator_new(uVar5 << 2);
 LAB_00108948:
-  local_68 = (uint *)((long)local_70 + lVar4 * 4);
+  local_68 = (undefined4 *)((long)local_70 + lVar4 * 4);
   local_58 = (void *)((long)local_70 + uVar5 * 4);
   local_60 = local_68 + 1;
   *local_68 = *param_1;
-  __swap_out_circular_buffer(this,(__split_buffer *)&local_70);
+  __swap_out_circular_buffer(this,&local_70);
   if ((long)local_60 - (long)local_68 != 0) {
     local_60 = local_60 + (((long)local_60 - (long)local_68) - 4U >> 2 ^ 0xffffffffffffffff);
   }
@@ -3021,14 +2962,13 @@ LAB_00108948:
 
 // ==== 001089d8  std::vector<unsigned_int,std::allocator<unsigned_int>>::__swap_out_circular_buffer  size=120
 
-
 /* std::vector<unsigned int, std::allocator<unsigned int>
    >::__swap_out_circular_buffer(std::__split_buffer<unsigned int, std::allocator<unsigned int>&>&)
     */
 
 void __thiscall
 std::vector<unsigned_int,std::allocator<unsigned_int>>::__swap_out_circular_buffer
-          (vector<unsigned_int,std::allocator<unsigned_int>> *this,__split_buffer *param_1)
+          (vector<unsigned_int,std::allocator<unsigned_int>> *this,undefined8 *param_1)
 
 {
   void *__src;
@@ -3038,28 +2978,27 @@ std::vector<unsigned_int,std::allocator<unsigned_int>>::__swap_out_circular_buff
   
   __src = *(void **)this;
   __n = *(long *)(this + 8) - (long)__src;
-  __dest = (void *)(*(long *)(param_1 + 8) - __n);
-  *(void **)(param_1 + 8) = __dest;
+  __dest = (void *)(param_1[1] - __n);
+  param_1[1] = __dest;
   if (0 < (long)__n) {
     memcpy(__dest,__src,__n);
-    __dest = *(void **)(param_1 + 8);
+    __dest = (void *)param_1[1];
   }
   uVar1 = *(undefined8 *)this;
   *(void **)this = __dest;
-  *(undefined8 *)(param_1 + 8) = uVar1;
+  param_1[1] = uVar1;
   uVar1 = *(undefined8 *)(this + 8);
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 0x10);
-  *(undefined8 *)(param_1 + 0x10) = uVar1;
+  *(undefined8 *)(this + 8) = param_1[2];
+  param_1[2] = uVar1;
   uVar1 = *(undefined8 *)(this + 0x10);
-  *(undefined8 *)(this + 0x10) = *(undefined8 *)(param_1 + 0x18);
-  *(undefined8 *)(param_1 + 0x18) = uVar1;
-  *(undefined8 *)param_1 = *(undefined8 *)(param_1 + 8);
+  *(undefined8 *)(this + 0x10) = param_1[3];
+  param_1[3] = uVar1;
+  *param_1 = param_1[1];
   return;
 }
 
 
 // ==== 00108a60  FUN_00108a60  size=20
-
 
 void FUN_00108a60(void)
 

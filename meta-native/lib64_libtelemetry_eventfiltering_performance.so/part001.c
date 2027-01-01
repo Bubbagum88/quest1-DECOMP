@@ -19,20 +19,20 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00103830  EventFilteringPerformance  size=44
+// ==== 00103830  OVR::OS::Telemetry::EventFilteringPerformance::EventFilteringPerformance  size=44
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::EventFilteringPerformance(std::shared_ptr<OVR::OS::Telemetry::IStorageCache>)
     */
 
 void __thiscall
 OVR::OS::Telemetry::EventFilteringPerformance::EventFilteringPerformance
-          (EventFilteringPerformance *this,undefined8 *param_2)
+          (EventFilteringPerformance *this,undefined8 *param_1)
 
 {
-  *(undefined8 *)this = *param_2;
-  *(undefined8 *)(this + 8) = param_2[1];
-  *param_2 = 0;
-  param_2[1] = 0;
+  *(undefined8 *)this = *param_1;
+  *(undefined8 *)(this + 8) = param_1[1];
+  *param_1 = 0;
+  param_1[1] = 0;
   this[0x10] = (EventFilteringPerformance)0x0;
   this[0x18] = (EventFilteringPerformance)0x0;
   *(undefined8 *)(this + 0x28) = 0;
@@ -44,14 +44,14 @@ OVR::OS::Telemetry::EventFilteringPerformance::EventFilteringPerformance
 }
 
 
-// ==== 0010385c  recordEventFiltered  size=412
+// ==== 0010385c  OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered  size=412
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered(std::string const&,
    OVR::OS::Telemetry::EventFilteringPerformance::FilteredReason) */
 
 void __thiscall
 OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
-          (EventFilteringPerformance *this,string *param_1,undefined4 param_3)
+          (EventFilteringPerformance *this,string *param_1,uint param_2)
 
 {
   long *plVar1;
@@ -66,7 +66,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
   void *local_a8;
   undefined8 local_a0;
   long *local_98;
-  byte local_90 [16];
+  string local_90 [16];
   char *local_80;
   KeyValueDispatch aKStack_78 [48];
   long local_48;
@@ -74,7 +74,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
   lVar4 = tpidr_el0;
   local_48 = *(long *)(lVar4 + 0x28);
   uVar5 = std::mutex::lock();
-  getFilteredReasonStr(local_90,uVar5,param_3);
+  getFilteredReasonStr(local_90,uVar5,param_2);
   local_a0 = *(undefined8 *)this;
   local_98 = *(long **)(this + 8);
   if (local_98 != (long *)0x0) {
@@ -105,7 +105,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
       std::__shared_weak_count::__release_weak();
     }
   }
-  if ((local_90[0] & 1) != 0) {
+  if (((byte)local_90[0] & 1) != 0) {
     operator_delete(local_80);
   }
   std::string::string<decltype(nullptr)>(local_b8,PTR_kLastPersistedEventNumDefault_001069d0);
@@ -114,7 +114,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
     operator_delete(local_a8);
   }
   __nptr = (char *)((ulong)local_90 | 1);
-  if ((local_90[0] & 1) != 0) {
+  if (((byte)local_90[0] & 1) != 0) {
     __nptr = local_80;
   }
   uVar6 = strtoul(__nptr,(char **)0x0,10);
@@ -123,7 +123,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
   if (((byte)local_b8[0] & 1) != 0) {
     operator_delete(local_a8);
   }
-  if ((local_90[0] & 1) != 0) {
+  if (((byte)local_90[0] & 1) != 0) {
     operator_delete(local_80);
   }
   KeyValueDispatch::~KeyValueDispatch(aKStack_78);
@@ -136,7 +136,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::recordEventFiltered
 }
 
 
-// ==== 001039f8  getFilteredReasonStr  size=40
+// ==== 001039f8  OVR::OS::Telemetry::EventFilteringPerformance::getFilteredReasonStr  size=40
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::getFilteredReasonStr(OVR::OS::Telemetry::EventFilteringPerformance::FilteredReason)
    const */
@@ -155,7 +155,7 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredReasonStr
 }
 
 
-// ==== 00103a20  ~shared_ptr  size=88
+// ==== 00103a20  std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr  size=88
 
 /* std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr() */
 
@@ -192,7 +192,7 @@ std::shared_ptr<OVR::OS::Telemetry::IStorageCache>::~shared_ptr
 }
 
 
-// ==== 00103a78  string<decltype(nullptr)>  size=152
+// ==== 00103a78  std::string::string<decltype(nullptr)>  size=152
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -236,7 +236,7 @@ LAB_00103af4:
 }
 
 
-// ==== 00103b10  ~KeyValueDispatch  size=48
+// ==== 00103b10  OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch  size=48
 
 /* OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch() */
 
@@ -252,7 +252,7 @@ void __thiscall OVR::OS::Telemetry::KeyValueDispatch::~KeyValueDispatch(KeyValue
 }
 
 
-// ==== 00103b40  isTimeToLog  size=112
+// ==== 00103b40  OVR::OS::Telemetry::EventFilteringPerformance::isTimeToLog  size=112
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::isTimeToLog() */
 
@@ -280,11 +280,13 @@ OVR::OS::Telemetry::EventFilteringPerformance::isTimeToLog(EventFilteringPerform
 }
 
 
-// ==== 00103bb0  getFilteredEventCounter  size=832
+// ==== 00103bb0  OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter  size=832
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter() */
 
-void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void)
+void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter
+               (__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
+                *param_1,undefined8 *param_2)
 
 {
   char *__nptr;
@@ -294,12 +296,12 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
   long lVar4;
   long *plVar5;
   undefined *puVar6;
-  undefined8 *in_x0;
-  ulong uVar7;
-  __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
-  *in_x8;
-  long lVar8;
-  int iVar9;
+  undefined8 uVar7;
+  ulong uVar8;
+  long *plVar9;
+  undefined8 extraout_x0;
+  long lVar10;
+  uint uVar11;
   byte local_198 [16];
   char *local_188;
   string local_180 [16];
@@ -330,18 +332,18 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
   
   lVar4 = tpidr_el0;
   local_78 = *(long *)(lVar4 + 0x28);
-  std::mutex::lock();
-  *(undefined8 *)(in_x8 + 8) = 0;
-  *(undefined8 *)in_x8 = 0;
-  *(undefined8 *)(in_x8 + 0x18) = 0;
-  *(undefined8 *)(in_x8 + 0x10) = 0;
-  *(undefined4 *)(in_x8 + 0x20) = 0x3f800000;
+  uVar7 = std::mutex::lock();
+  *(undefined8 *)(param_1 + 8) = 0;
+  *(undefined8 *)param_1 = 0;
+  *(undefined8 *)(param_1 + 0x18) = 0;
+  *(undefined8 *)(param_1 + 0x10) = 0;
+  *(undefined4 *)(param_1 + 0x20) = 0x3f800000;
   puVar6 = PTR_kLastPersistedEventNumDefault_001069d0;
-  iVar9 = 0;
+  uVar11 = 0;
   do {
-    getFilteredReasonStr(local_158);
-    local_168 = *in_x0;
-    local_160 = (long *)in_x0[1];
+    getFilteredReasonStr(local_158,uVar7,uVar11);
+    local_168 = *param_2;
+    local_160 = (long *)param_2[1];
     if (local_160 != (long *)0x0) {
       plVar5 = local_160 + 1;
       do {
@@ -357,15 +359,15 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
     if (local_160 != (long *)0x0) {
       plVar5 = local_160 + 1;
       do {
-        lVar8 = *plVar5;
+        lVar10 = *plVar5;
         cVar1 = '\x01';
         bVar2 = (bool)ExclusiveMonitorPass(plVar5,0x10);
         if (bVar2) {
-          *plVar5 = lVar8 + -1;
+          *plVar5 = lVar10 + -1;
           cVar1 = ExclusiveMonitorsStatus();
         }
       } while (cVar1 != '\0');
-      if (lVar8 == 0) {
+      if (lVar10 == 0) {
         (**(code **)(*local_160 + 0x10))(local_160);
         std::__shared_weak_count::__release_weak();
       }
@@ -375,8 +377,8 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
     local_b8 = 0;
     local_c0 = (long *)0x0;
     local_b0 = 0x3f800000;
-    uVar7 = OVR::OS::Telemetry::KeyValueDispatch::listKeys((unordered_set *)aKStack_a8);
-    if ((local_b8 != 0) && (plVar5 = local_c0, (uVar7 & 1) != 0)) {
+    uVar8 = OVR::OS::Telemetry::KeyValueDispatch::listKeys((unordered_set *)aKStack_a8);
+    if ((local_b8 != 0) && (plVar5 = local_c0, (uVar8 & 1) != 0)) {
       for (; plVar5 != (long *)0x0; plVar5 = (long *)*plVar5) {
         std::string::string(local_180,(string *)(plVar5 + 2));
         std::string::string<decltype(nullptr)>(local_140,puVar6);
@@ -388,23 +390,23 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
         if ((local_198[0] & 1) != 0) {
           __nptr = local_188;
         }
-        uVar7 = strtoul(__nptr,(char **)0x0,10);
-        lVar8 = std::
-                __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
-                ::find<std::string>(in_x8,local_180);
-        if (lVar8 == 0) {
+        uVar8 = strtoul(__nptr,(char **)0x0,10);
+        plVar9 = std::
+                 __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
+                 ::find<std::string>(param_1,(byte *)local_180);
+        if (plVar9 == (long *)0x0) {
           uStack_f8 = 0;
           local_100 = 0;
           lStack_e8 = 0;
           local_f0 = 0;
           local_e0 = 0x3f800000;
           std::string::string(local_140,local_158);
-          local_128 = uVar7;
+          local_128 = uVar8;
           std::
           __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
           ::__emplace_unique_key_args<std::string,std::pair<std::string_const,unsigned_long>>
                     ((__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-                      *)&local_100,local_140,(pair_conflict *)local_140);
+                      *)&local_100,(byte *)local_140,local_140);
           if (((byte)local_140[0] & 1) != 0) {
             operator_delete(local_130);
           }
@@ -417,18 +419,18 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
           local_110 = lStack_e8;
           local_108 = local_e0;
           if (lStack_e8 != 0) {
-            uVar7 = *(ulong *)(local_f0 + 8);
+            uVar8 = *(ulong *)(local_f0 + 8);
             if ((local_120 & local_120 - 1) == 0) {
-              uVar7 = uVar7 & local_120 - 1;
+              uVar8 = uVar8 & local_120 - 1;
             }
-            else if (local_120 <= uVar7) {
+            else if (local_120 <= uVar8) {
               uVar3 = 0;
               if (local_120 != 0) {
-                uVar3 = uVar7 / local_120;
+                uVar3 = uVar8 / local_120;
               }
-              uVar7 = uVar7 - uVar3 * local_120;
+              uVar8 = uVar8 - uVar3 * local_120;
             }
-            *(long **)(local_128 + uVar7 * 8) = &lStack_118;
+            *(long **)(local_128 + uVar8 * 8) = &lStack_118;
             local_f0 = 0;
             lStack_e8 = 0;
           }
@@ -436,7 +438,7 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
           __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
           ::
           __emplace_unique_key_args<std::string,std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>
-                    ((string *)in_x8,(pair_conflict *)local_140);
+                    (param_1,(byte *)local_140,local_140);
           std::
           __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
           ::~__hash_table((__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
@@ -451,12 +453,12 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
         }
         else {
           std::string::string(local_140,local_158);
-          local_128 = uVar7;
+          local_128 = uVar8;
           std::
           __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
           ::__emplace_unique_key_args<std::string,std::pair<std::string_const,unsigned_long>>
                     ((__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-                      *)(lVar8 + 0x28),local_140,(pair_conflict *)local_140);
+                      *)(plVar9 + 5),(byte *)local_140,local_140);
           if (((byte)local_140[0] & 1) != 0) {
             operator_delete(local_130);
           }
@@ -473,12 +475,13 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
     __hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>
     ::~__hash_table((__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>
                      *)&local_d0);
-    KeyValueDispatch::~KeyValueDispatch(aKStack_a8);
+    uVar7 = KeyValueDispatch::~KeyValueDispatch(aKStack_a8);
     if (((byte)local_158[0] & 1) != 0) {
       operator_delete(local_148);
+      uVar7 = extraout_x0;
     }
-    iVar9 = iVar9 + 1;
-  } while (iVar9 != 4);
+    uVar11 = uVar11 + 1;
+  } while (uVar11 != 4);
   std::mutex::unlock();
   if (*(long *)(lVar4 + 0x28) == local_78) {
     return;
@@ -488,7 +491,7 @@ void OVR::OS::Telemetry::EventFilteringPerformance::getFilteredEventCounter(void
 }
 
 
-// ==== 00103ef0  resetCounter  size=400
+// ==== 00103ef0  OVR::OS::Telemetry::EventFilteringPerformance::resetCounter  size=400
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::resetCounter() */
 
@@ -503,7 +506,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::resetCounter(EventFilteringPerfor
   undefined8 uVar5;
   ulong uVar6;
   long lVar7;
-  int iVar8;
+  uint uVar8;
   string local_c8 [16];
   void *local_b8;
   undefined8 local_b0;
@@ -519,9 +522,9 @@ OVR::OS::Telemetry::EventFilteringPerformance::resetCounter(EventFilteringPerfor
   lVar3 = tpidr_el0;
   local_48 = *(long *)(lVar3 + 0x28);
   uVar5 = std::mutex::lock();
-  iVar8 = 0;
+  uVar8 = 0;
   do {
-    getFilteredReasonStr(&local_a0,uVar5,iVar8);
+    getFilteredReasonStr((string *)&local_a0,uVar5,uVar8);
     local_b0 = *(undefined8 *)this;
     local_a8 = *(long **)(this + 8);
     if (local_a8 != (long *)0x0) {
@@ -575,8 +578,8 @@ OVR::OS::Telemetry::EventFilteringPerformance::resetCounter(EventFilteringPerfor
     ::~__hash_table((__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>
                      *)&local_a0);
     uVar5 = KeyValueDispatch::~KeyValueDispatch(aKStack_78);
-    iVar8 = iVar8 + 1;
-  } while (iVar8 != 4);
+    uVar8 = uVar8 + 1;
+  } while (uVar8 != 4);
   uVar5 = std::chrono::system_clock::now();
   *(undefined8 *)(this + 0x10) = uVar5;
   if (this[0x18] == (EventFilteringPerformance)0x0) {
@@ -591,7 +594,7 @@ OVR::OS::Telemetry::EventFilteringPerformance::resetCounter(EventFilteringPerfor
 }
 
 
-// ==== 00104080  overrideStartTs  size=12
+// ==== 00104080  OVR::OS::Telemetry::EventFilteringPerformance::overrideStartTs  size=12
 
 /* OVR::OS::Telemetry::EventFilteringPerformance::overrideStartTs(std::optional<std::chrono::time_point<std::chrono::system_clock,
    std::chrono::duration<long long, std::ratio<1l, 1000000l> > > >) */
@@ -606,9 +609,8 @@ void OVR::OS::Telemetry::EventFilteringPerformance::overrideStartTs
 }
 
 
-// ==== 0010408c  __throw_bad_optional_access  size=12
+// ==== 0010408c  std::__throw_bad_optional_access  size=12
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::__throw_bad_optional_access() */
 
 void std::__throw_bad_optional_access(void)
@@ -619,7 +621,7 @@ void std::__throw_bad_optional_access(void)
 }
 
 
-// ==== 00104098  __hash_table  size=116
+// ==== 00104098  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::__hash_table  size=116
 
 /* std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
    std::__unordered_map_hasher<std::string, std::__hash_value_type<std::string, unsigned long>,
@@ -636,7 +638,7 @@ void __thiscall
 std::
 __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
 ::__hash_table(__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-               *this,__hash_table *param_1)
+               *this,undefined8 *param_1)
 
 {
   ulong uVar1;
@@ -646,16 +648,16 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
   long lVar5;
   ulong uVar6;
   
-  uVar2 = *(undefined8 *)param_1;
-  *(undefined8 *)param_1 = 0;
+  uVar2 = *param_1;
+  *param_1 = 0;
   *(undefined8 *)this = uVar2;
-  *(undefined8 *)(this + 8) = *(undefined8 *)(param_1 + 8);
-  *(undefined8 *)(param_1 + 8) = 0;
-  lVar3 = *(long *)(param_1 + 0x10);
+  *(undefined8 *)(this + 8) = param_1[1];
+  param_1[1] = 0;
+  lVar3 = param_1[2];
   *(long *)(this + 0x10) = lVar3;
-  lVar5 = *(long *)(param_1 + 0x18);
+  lVar5 = param_1[3];
   *(long *)(this + 0x18) = lVar5;
-  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 0x20);
+  *(undefined4 *)(this + 0x20) = *(undefined4 *)(param_1 + 4);
   if (lVar5 != 0) {
     uVar6 = *(ulong *)(this + 8);
     uVar4 = *(ulong *)(lVar3 + 8);
@@ -671,14 +673,14 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
     }
     *(__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
       **)(*(long *)this + uVar4 * 8) = this + 0x10;
-    *(undefined8 *)(param_1 + 0x10) = 0;
-    *(undefined8 *)(param_1 + 0x18) = 0;
+    param_1[2] = 0;
+    param_1[3] = 0;
   }
   return;
 }
 
 
-// ==== 0010410c  ~__hash_table  size=60
+// ==== 0010410c  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::~__hash_table  size=60
 
 /* std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
    std::__unordered_map_hasher<std::string, std::__hash_value_type<std::string, unsigned long>,
@@ -695,7 +697,7 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
 {
   void *pvVar1;
   
-  __deallocate_node(this,*(__hash_node_base **)(this + 0x10));
+  __deallocate_node(this,*(undefined8 **)(this + 0x10));
   pvVar1 = *(void **)this;
   *(undefined8 *)this = 0;
   if (pvVar1 != (void *)0x0) {
@@ -706,7 +708,7 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
 }
 
 
-// ==== 00104148  __deallocate_node  size=68
+// ==== 00104148  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::__deallocate_node  size=68
 
 /* std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
    std::__unordered_map_hasher<std::string, std::__hash_value_type<std::string, unsigned long>,
@@ -719,27 +721,26 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
 void __thiscall
 std::
 __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-::__deallocate_node(__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-                    *this,__hash_node_base *param_1)
+::__deallocate_node(undefined8 param_1_00,undefined8 *param_2)
 
 {
-  __hash_node_base *p_Var1;
+  undefined8 *puVar1;
   
-  if (param_1 != (__hash_node_base *)0x0) {
+  if (param_2 != (undefined8 *)0x0) {
     do {
-      p_Var1 = *(__hash_node_base **)param_1;
-      if (((byte)param_1[0x10] & 1) != 0) {
-        operator_delete(*(void **)(param_1 + 0x20));
+      puVar1 = (undefined8 *)*param_2;
+      if ((*(byte *)(param_2 + 2) & 1) != 0) {
+        operator_delete((void *)param_2[4]);
       }
-      operator_delete(param_1);
-      param_1 = p_Var1;
-    } while (p_Var1 != (__hash_node_base *)0x0);
+      operator_delete(param_2);
+      param_2 = puVar1;
+    } while (puVar1 != (undefined8 *)0x0);
   }
   return;
 }
 
 
-// ==== 0010418c  ~__hash_table  size=60
+// ==== 0010418c  std::__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>::~__hash_table  size=60
 
 /* std::__hash_table<std::string, std::hash<std::string >, std::equal_to<std::string >,
    std::allocator<std::string > >::~__hash_table() */
@@ -753,7 +754,7 @@ __hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::
 {
   void *pvVar1;
   
-  __deallocate_node(this,*(__hash_node_base **)(this + 0x10));
+  __deallocate_node(this,*(undefined8 **)(this + 0x10));
   pvVar1 = *(void **)this;
   *(undefined8 *)this = 0;
   if (pvVar1 != (void *)0x0) {
@@ -764,7 +765,7 @@ __hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::
 }
 
 
-// ==== 001041c8  __deallocate_node  size=68
+// ==== 001041c8  std::__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>::__deallocate_node  size=68
 
 /* std::__hash_table<std::string, std::hash<std::string >, std::equal_to<std::string >,
    std::allocator<std::string >
@@ -773,27 +774,26 @@ __hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::
 void __thiscall
 std::
 __hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>
-::__deallocate_node(__hash_table<std::string,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::string>>
-                    *this,__hash_node_base *param_1)
+::__deallocate_node(undefined8 param_1_00,undefined8 *param_2)
 
 {
-  __hash_node_base *p_Var1;
+  undefined8 *puVar1;
   
-  if (param_1 != (__hash_node_base *)0x0) {
+  if (param_2 != (undefined8 *)0x0) {
     do {
-      p_Var1 = *(__hash_node_base **)param_1;
-      if (((byte)param_1[0x10] & 1) != 0) {
-        operator_delete(*(void **)(param_1 + 0x20));
+      puVar1 = (undefined8 *)*param_2;
+      if ((*(byte *)(param_2 + 2) & 1) != 0) {
+        operator_delete((void *)param_2[4]);
       }
-      operator_delete(param_1);
-      param_1 = p_Var1;
-    } while (p_Var1 != (__hash_node_base *)0x0);
+      operator_delete(param_2);
+      param_2 = puVar1;
+    } while (puVar1 != (undefined8 *)0x0);
   }
   return;
 }
 
 
-// ==== 0010420c  find<std::string>  size=448
+// ==== 0010420c  std::__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>::find<std::string>  size=448
 
 /* std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string,
    std::unordered_map<std::string, unsigned long, std::hash<std::string >, std::equal_to<std::string
@@ -815,147 +815,149 @@ long * __thiscall
 std::
 __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
 ::find<std::string>(__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
-                    *this,string *param_1)
+                    *this,byte *param_1)
 
 {
+  byte *__s2;
   size_t sVar1;
-  string *psVar2;
+  ulong *puVar2;
   byte bVar3;
   ulong uVar4;
   long lVar5;
   size_t __n;
   int iVar6;
   ulong uVar7;
-  long *plVar8;
+  undefined8 *puVar8;
   ulong uVar9;
-  string *psVar10;
-  string *psVar11;
+  byte *pbVar10;
+  byte *pbVar11;
   void *__s1;
-  ulong uVar12;
+  long *plVar12;
   ulong uVar13;
   ulong uVar14;
-  undefined2 uVar15;
-  undefined8 uVar16;
-  __murmur2_or_cityhash<unsigned_long,64ul> a_Stack_70 [8];
+  ulong uVar15;
+  undefined2 uVar16;
+  undefined8 uVar17;
+  undefined1 auStack_70 [8];
   long local_68;
   
   lVar5 = tpidr_el0;
   local_68 = *(long *)(lVar5 + 0x28);
   uVar7 = *(ulong *)(param_1 + 8);
-  psVar2 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar2 = param_1 + 1;
-    uVar7 = (ulong)((byte)*param_1 >> 1);
+  puVar2 = *(ulong **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    puVar2 = (ulong *)(param_1 + 1);
+    uVar7 = (ulong)(*param_1 >> 1);
   }
-  uVar7 = __murmur2_or_cityhash<unsigned_long,64ul>::operator()(a_Stack_70,psVar2,uVar7);
-  uVar12 = *(ulong *)(this + 8);
-  if (uVar12 != 0) {
-    uVar16 = CONCAT17(POPCOUNT((char)(uVar12 >> 0x38)),
-                      CONCAT16(POPCOUNT((char)(uVar12 >> 0x30)),
-                               CONCAT15(POPCOUNT((char)(uVar12 >> 0x28)),
-                                        CONCAT14(POPCOUNT((char)(uVar12 >> 0x20)),
-                                                 CONCAT13(POPCOUNT((char)(uVar12 >> 0x18)),
-                                                          CONCAT12(POPCOUNT((char)(uVar12 >> 0x10)),
-                                                                   CONCAT11(POPCOUNT((char)(uVar12 
-                                                  >> 8)),POPCOUNT((char)uVar12))))))));
-    uVar15 = NEON_uaddlv(uVar16,1);
-    uVar13 = CONCAT62((int6)((ulong)uVar16 >> 0x10),uVar15) & 0xffffffff;
-    if (uVar13 < 2) {
-      uVar14 = uVar12 - 1 & uVar7;
+  uVar7 = __murmur2_or_cityhash<unsigned_long,64ul>::operator()(auStack_70,puVar2,uVar7);
+  uVar13 = *(ulong *)(this + 8);
+  if (uVar13 != 0) {
+    uVar17 = CONCAT17(POPCOUNT((char)(uVar13 >> 0x38)),
+                      CONCAT16(POPCOUNT((char)(uVar13 >> 0x30)),
+                               CONCAT15(POPCOUNT((char)(uVar13 >> 0x28)),
+                                        CONCAT14(POPCOUNT((char)(uVar13 >> 0x20)),
+                                                 CONCAT13(POPCOUNT((char)(uVar13 >> 0x18)),
+                                                          CONCAT12(POPCOUNT((char)(uVar13 >> 0x10)),
+                                                                   CONCAT11(POPCOUNT((char)(uVar13 
+                                                  >> 8)),POPCOUNT((char)uVar13))))))));
+    uVar16 = NEON_uaddlv(uVar17,1);
+    uVar14 = CONCAT62((int6)((ulong)uVar17 >> 0x10),uVar16) & 0xffffffff;
+    if (uVar14 < 2) {
+      uVar15 = uVar13 - 1 & uVar7;
     }
     else {
-      uVar14 = uVar7;
-      if (uVar12 <= uVar7) {
-        uVar14 = 0;
-        if (uVar12 != 0) {
-          uVar14 = uVar7 / uVar12;
+      uVar15 = uVar7;
+      if (uVar13 <= uVar7) {
+        uVar15 = 0;
+        if (uVar13 != 0) {
+          uVar15 = uVar7 / uVar13;
         }
-        uVar14 = uVar7 - uVar14 * uVar12;
+        uVar15 = uVar7 - uVar15 * uVar13;
       }
     }
-    plVar8 = *(long **)(*(long *)this + uVar14 * 8);
-    if (plVar8 != (long *)0x0) {
-      plVar8 = (long *)*plVar8;
-      if (plVar8 != (long *)0x0) {
-        __n = (ulong)((byte)*param_1 >> 1);
-        psVar2 = param_1 + 1;
-        if (((byte)*param_1 & 1) != 0) {
+    puVar8 = *(undefined8 **)(*(long *)this + uVar15 * 8);
+    if (puVar8 != (undefined8 *)0x0) {
+      plVar12 = (long *)*puVar8;
+      if (plVar12 != (long *)0x0) {
+        __n = (ulong)(*param_1 >> 1);
+        __s2 = param_1 + 1;
+        if ((*param_1 & 1) != 0) {
           __n = *(size_t *)(param_1 + 8);
-          psVar2 = *(string **)(param_1 + 0x10);
+          __s2 = *(byte **)(param_1 + 0x10);
         }
         do {
-          uVar9 = plVar8[1];
+          uVar9 = plVar12[1];
           if (uVar9 == uVar7) {
-            bVar3 = *(byte *)(plVar8 + 2);
+            bVar3 = *(byte *)(plVar12 + 2);
             uVar9 = (ulong)(bVar3 >> 1);
             sVar1 = uVar9;
             if ((bVar3 & 1) != 0) {
-              sVar1 = plVar8[3];
+              sVar1 = plVar12[3];
             }
             if (sVar1 == __n) {
-              __s1 = (void *)plVar8[4];
+              __s1 = (void *)plVar12[4];
               if ((bVar3 & 1) == 0) {
-                __s1 = (void *)((long)plVar8 + 0x11);
+                __s1 = (void *)((long)plVar12 + 0x11);
               }
               if ((bVar3 & 1) == 0) {
                 if (__n == 0) break;
-                psVar10 = (string *)((long)plVar8 + 0x11);
-                psVar11 = psVar2;
-                while (*psVar10 == *psVar11) {
+                pbVar10 = (byte *)((long)plVar12 + 0x11);
+                pbVar11 = __s2;
+                while (*pbVar10 == *pbVar11) {
                   uVar9 = uVar9 - 1;
-                  psVar10 = psVar10 + 1;
-                  psVar11 = psVar11 + 1;
+                  pbVar10 = pbVar10 + 1;
+                  pbVar11 = pbVar11 + 1;
                   if (uVar9 == 0) goto LAB_00104394;
                 }
               }
-              else if ((__n == 0) || (iVar6 = memcmp(__s1,psVar2,__n), iVar6 == 0)) break;
+              else if ((__n == 0) || (iVar6 = memcmp(__s1,__s2,__n), iVar6 == 0)) break;
             }
           }
           else {
-            if (uVar13 < 2) {
-              uVar9 = uVar9 & uVar12 - 1;
+            if (uVar14 < 2) {
+              uVar9 = uVar9 & uVar13 - 1;
             }
-            else if (uVar12 <= uVar9) {
+            else if (uVar13 <= uVar9) {
               uVar4 = 0;
-              if (uVar12 != 0) {
-                uVar4 = uVar9 / uVar12;
+              if (uVar13 != 0) {
+                uVar4 = uVar9 / uVar13;
               }
-              uVar9 = uVar9 - uVar4 * uVar12;
+              uVar9 = uVar9 - uVar4 * uVar13;
             }
-            if (uVar9 != uVar14) goto LAB_00104390;
+            if (uVar9 != uVar15) goto LAB_00104390;
           }
-          plVar8 = (long *)*plVar8;
-        } while (plVar8 != (long *)0x0);
+          plVar12 = (long *)*plVar12;
+        } while (plVar12 != (long *)0x0);
       }
       goto LAB_00104394;
     }
   }
 LAB_00104390:
-  plVar8 = (long *)0x0;
+  plVar12 = (long *)0x0;
 LAB_00104394:
   if (*(long *)(lVar5 + 0x28) == local_68) {
-    return plVar8;
+    return plVar12;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
 }
 
 
-// ==== 001043cc  operator()  size=536
+// ==== 001043cc  std::__murmur2_or_cityhash<unsigned_long,64ul>::operator()  size=536
 
 /* std::__murmur2_or_cityhash<unsigned long, 64ul>::TEMPNAMEPLACEHOLDERVALUE(void const*, unsigned
    long) */
 
-long __thiscall
+ulong __thiscall
 std::__murmur2_or_cityhash<unsigned_long,64ul>::operator()
-          (__murmur2_or_cityhash<unsigned_long,64ul> *this,void *param_1,ulong param_2)
+          (undefined8 param_1_00,ulong *param_2,ulong param_3)
 
 {
-  ulong uVar1;
+  long lVar1;
   long lVar2;
-  long lVar3;
+  ulong uVar3;
   ulong uVar4;
-  long *plVar5;
+  ulong *puVar5;
   long lVar6;
   long lVar7;
   ulong uVar8;
@@ -963,137 +965,139 @@ std::__murmur2_or_cityhash<unsigned_long,64ul>::operator()
   ulong uVar10;
   ulong uVar11;
   ulong uVar12;
-  ulong uVar13;
+  long lVar13;
   long lVar14;
-  long lVar15;
+  ulong uVar15;
   
-  if (0x20 < param_2) {
-    if (param_2 < 0x41) {
-      lVar3 = __hash_len_33_to_64((char *)param_1,param_2);
-      return lVar3;
+  if (0x20 < param_3) {
+    if (param_3 < 0x41) {
+      uVar3 = __hash_len_33_to_64((long *)param_2,param_3);
+      return uVar3;
     }
-    lVar14 = *(long *)((long)param_1 + (param_2 - 0x30));
-    lVar2 = *(long *)((long)param_1 + (param_2 - 0x28));
-    lVar15 = *(long *)((long)param_1 + (param_2 - 0x38));
-    uVar13 = *(ulong *)((long)param_1 + (param_2 - 0x18));
-    lVar6 = *(long *)((long)param_1 + (param_2 - 0x10));
-    lVar3 = *(long *)((long)param_1 + (param_2 - 0x40)) + param_2;
-    uVar4 = (uVar13 ^ lVar14 + param_2) * -0x622015f714c7d297;
-    uVar9 = lVar3 + lVar15 + lVar14;
-    lVar7 = *(long *)((long)param_1 + (param_2 - 8));
-    uVar11 = lVar15 + lVar6;
-    lVar14 = uVar11 + *(long *)((long)param_1 + (param_2 - 0x20)) + -0x4b6d499041670d8d;
-    uVar10 = lVar14 + uVar13 + lVar6;
-    uVar12 = lVar14 + lVar2 + lVar7;
-                    /* WARNING: Load size is inaccurate */
-    plVar5 = (long *)((long)param_1 + 0x20);
-    lVar15 = *param_1;
-    uVar8 = uVar10 + lVar7;
-    uVar10 = (uVar10 >> 0x2c | uVar10 * 0x100000) + lVar14 + (uVar12 >> 0x15 | uVar12 << 0x2b);
-    uVar12 = uVar9 + lVar2;
-    lVar14 = lVar15 + lVar2 * -0x4b6d499041670d8d;
-    uVar13 = (uVar4 ^ uVar13 ^ uVar4 >> 0x2f) * -0x622015f714c7d297;
-    uVar4 = (uVar13 ^ uVar13 >> 0x2f) * -0x622015f714c7d297;
-    uVar13 = lVar2 + lVar3 + uVar4;
-    uVar9 = (uVar9 >> 0x2c | uVar9 * 0x100000) + lVar3 + (uVar13 >> 0x15 | uVar13 << 0x2b);
-    lVar3 = -(param_2 - 1 & 0xffffffffffffffc0);
+    lVar14 = *(long *)((long)param_2 + (param_3 - 0x30));
+    lVar1 = *(long *)((long)param_2 + (param_3 - 0x28));
+    lVar2 = *(long *)((long)param_2 + (param_3 - 0x38));
+    uVar12 = *(ulong *)((long)param_2 + (param_3 - 0x18));
+    lVar6 = *(long *)((long)param_2 + (param_3 - 0x10));
+    lVar13 = *(long *)((long)param_2 + (param_3 - 0x40)) + param_3;
+    uVar4 = (uVar12 ^ lVar14 + param_3) * -0x622015f714c7d297;
+    uVar3 = lVar13 + lVar2 + lVar14;
+    lVar7 = *(long *)((long)param_2 + (param_3 - 8));
+    uVar10 = lVar2 + lVar6;
+    lVar14 = uVar10 + *(long *)((long)param_2 + (param_3 - 0x20)) + -0x4b6d499041670d8d;
+    uVar9 = lVar14 + uVar12 + lVar6;
+    uVar11 = lVar14 + lVar1 + lVar7;
+    puVar5 = param_2 + 4;
+    uVar15 = *param_2;
+    uVar8 = uVar9 + lVar7;
+    uVar9 = (uVar9 >> 0x2c | uVar9 * 0x100000) + lVar14 + (uVar11 >> 0x15 | uVar11 << 0x2b);
+    uVar11 = uVar3 + lVar1;
+    lVar14 = uVar15 + lVar1 * -0x4b6d499041670d8d;
+    uVar12 = (uVar4 ^ uVar12 ^ uVar4 >> 0x2f) * -0x622015f714c7d297;
+    uVar4 = (uVar12 ^ uVar12 >> 0x2f) * -0x622015f714c7d297;
+    uVar12 = lVar1 + lVar13 + uVar4;
+    uVar3 = (uVar3 >> 0x2c | uVar3 * 0x100000) + lVar13 + (uVar12 >> 0x15 | uVar12 << 0x2b);
+    lVar13 = -(param_3 - 1 & 0xffffffffffffffc0);
     while( true ) {
-      lVar3 = lVar3 + 0x40;
-      lVar15 = lVar15 + uVar9 * -0x4b6d499041670d8d;
-      lVar2 = lVar14 + uVar12 + uVar11;
+      lVar13 = lVar13 + 0x40;
+      lVar7 = uVar15 + uVar3 * -0x4b6d499041670d8d;
+      lVar1 = lVar14 + uVar11 + uVar10;
       lVar14 = (uVar4 + uVar8 >> 0x21 | (uVar4 + uVar8) * 0x80000000) * -0x4b6d499041670d8d;
-      lVar6 = lVar14 + uVar10 + *plVar5;
-      uVar9 = uVar11 + uVar9 + plVar5[2];
-      uVar11 = plVar5[1] + uVar12 + (uVar9 >> 0x2a | uVar9 * 0x400000) * -0x4b6d499041670d8d;
-      lVar7 = lVar15 + uVar8;
-      uVar13 = lVar6 + plVar5[1] + plVar5[2];
-      uVar9 = lVar2 + plVar5[-3];
-      uVar1 = lVar15 + plVar5[-3] + plVar5[-2];
-      uVar12 = uVar1 + plVar5[-1];
-      uVar4 = (uVar9 >> 0x25 | uVar9 * 0x8000000) * -0x4b6d499041670d8d ^ uVar10;
-      uVar8 = uVar13 + plVar5[3];
-      uVar9 = lVar7 + plVar5[-1] + uVar4;
-      uVar10 = uVar11 + plVar5[-2] + lVar6 + plVar5[3];
-      uVar9 = (uVar1 >> 0x2c | uVar1 * 0x100000) + lVar15 + (uVar9 >> 0x15 | uVar9 << 0x2b);
-      uVar10 = (uVar13 >> 0x2c | uVar13 * 0x100000) + lVar6 + (uVar10 >> 0x15 | uVar10 << 0x2b);
-      if (lVar3 == 0) break;
-      lVar15 = plVar5[4];
-      plVar5 = plVar5 + 8;
+      lVar2 = lVar14 + uVar9 + *puVar5;
+      uVar3 = uVar10 + uVar3 + puVar5[2];
+      uVar10 = puVar5[1] + uVar11 + (uVar3 >> 0x2a | uVar3 * 0x400000) * -0x4b6d499041670d8d;
+      lVar6 = lVar7 + uVar8;
+      uVar12 = lVar2 + puVar5[1] + puVar5[2];
+      uVar3 = lVar1 + puVar5[-3];
+      uVar15 = lVar7 + puVar5[-3] + puVar5[-2];
+      uVar11 = uVar15 + puVar5[-1];
+      uVar4 = (uVar3 >> 0x25 | uVar3 * 0x8000000) * -0x4b6d499041670d8d ^ uVar9;
+      uVar8 = uVar12 + puVar5[3];
+      uVar3 = lVar6 + puVar5[-1] + uVar4;
+      uVar9 = uVar10 + puVar5[-2] + lVar2 + puVar5[3];
+      uVar3 = (uVar15 >> 0x2c | uVar15 * 0x100000) + lVar7 + (uVar3 >> 0x15 | uVar3 << 0x2b);
+      uVar9 = (uVar12 >> 0x2c | uVar12 * 0x100000) + lVar2 + (uVar9 >> 0x15 | uVar9 << 0x2b);
+      if (lVar13 == 0) break;
+      uVar15 = puVar5[4];
+      puVar5 = puVar5 + 8;
     }
-    uVar13 = (uVar8 ^ uVar12) * -0x622015f714c7d297;
-    uVar12 = (uVar10 ^ uVar9) * -0x622015f714c7d297;
-    uVar9 = (uVar13 ^ uVar8 ^ uVar13 >> 0x2f) * -0x622015f714c7d297;
-    uVar10 = (uVar12 ^ uVar10 ^ uVar12 >> 0x2f) * -0x622015f714c7d297;
-    uVar10 = lVar14 + (uVar10 ^ uVar10 >> 0x2f) * -0x622015f714c7d297;
-    uVar9 = (uVar10 ^ uVar4 + (uVar11 ^ uVar11 >> 0x2f) * -0x4b6d499041670d8d +
-                      (uVar9 ^ uVar9 >> 0x2f) * -0x622015f714c7d297) * -0x622015f714c7d297;
-    uVar9 = (uVar9 ^ uVar10 ^ uVar9 >> 0x2f) * -0x622015f714c7d297;
-    return (uVar9 ^ uVar9 >> 0x2f) * -0x622015f714c7d297;
+    uVar12 = (uVar8 ^ uVar11) * -0x622015f714c7d297;
+    uVar11 = (uVar9 ^ uVar3) * -0x622015f714c7d297;
+    uVar3 = (uVar12 ^ uVar8 ^ uVar12 >> 0x2f) * -0x622015f714c7d297;
+    uVar9 = (uVar11 ^ uVar9 ^ uVar11 >> 0x2f) * -0x622015f714c7d297;
+    uVar9 = lVar14 + (uVar9 ^ uVar9 >> 0x2f) * -0x622015f714c7d297;
+    uVar3 = (uVar9 ^ uVar4 + (uVar10 ^ uVar10 >> 0x2f) * -0x4b6d499041670d8d +
+                     (uVar3 ^ uVar3 >> 0x2f) * -0x622015f714c7d297) * -0x622015f714c7d297;
+    uVar3 = (uVar3 ^ uVar9 ^ uVar3 >> 0x2f) * -0x622015f714c7d297;
+    return (uVar3 ^ uVar3 >> 0x2f) * -0x622015f714c7d297;
   }
-  if (param_2 < 0x11) {
-    lVar3 = __hash_len_0_to_16((char *)param_1,param_2);
-    return lVar3;
+  if (param_3 < 0x11) {
+    uVar3 = __hash_len_0_to_16(param_2,param_3);
+    return uVar3;
   }
-  lVar3 = __hash_len_17_to_32((char *)param_1,param_2);
-  return lVar3;
+  uVar3 = __hash_len_17_to_32((long *)param_2,param_3);
+  return uVar3;
 }
 
 
-// ==== 001045e4  __hash_len_0_to_16  size=260
+// ==== 001045e4  std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_0_to_16  size=260
 
 /* std::__murmur2_or_cityhash<unsigned long, 64ul>::__hash_len_0_to_16(char const*, unsigned long)
     */
 
 ulong std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_0_to_16
-                (char *param_1,ulong param_2)
+                (ulong *param_1,ulong param_2)
 
 {
   ulong uVar1;
   ulong uVar2;
+  ulong uVar3;
   
   if (8 < param_2) {
-    uVar1 = *(ulong *)(param_1 + (param_2 - 8)) + param_2;
-    uVar2 = uVar1 << ((ulong)(uint)-(int)param_2 & 0x3f) | uVar1 >> (param_2 & 0x3f);
-    uVar1 = (uVar2 ^ *(ulong *)param_1) * -0x622015f714c7d297;
-    uVar1 = (uVar1 ^ uVar2 ^ uVar1 >> 0x2f) * -0x622015f714c7d297;
-    return (uVar1 ^ uVar1 >> 0x2f) * -0x622015f714c7d297 ^ *(ulong *)(param_1 + (param_2 - 8));
+    uVar2 = *(ulong *)((long)param_1 + (param_2 - 8));
+    uVar1 = uVar2 + param_2;
+    uVar3 = uVar1 << ((ulong)(uint)-(int)param_2 & 0x3f) | uVar1 >> (param_2 & 0x3f);
+    uVar1 = (uVar3 ^ *param_1) * -0x622015f714c7d297;
+    uVar1 = (uVar1 ^ uVar3 ^ uVar1 >> 0x2f) * -0x622015f714c7d297;
+    return (uVar1 ^ uVar1 >> 0x2f) * -0x622015f714c7d297 ^ uVar2;
   }
   if (3 < param_2) {
-    uVar1 = ((uint)(*(int *)param_1 << 3) + param_2 ^ (ulong)*(uint *)(param_1 + (param_2 - 4))) *
-            -0x622015f714c7d297;
-    uVar1 = (uVar1 ^ *(uint *)(param_1 + (param_2 - 4)) ^ uVar1 >> 0x2f) * -0x622015f714c7d297;
+    uVar1 = (ulong)*(uint *)((long)param_1 + (param_2 - 4));
+    uVar2 = ((uint)((int)*param_1 << 3) + param_2 ^ uVar1) * -0x622015f714c7d297;
+    uVar1 = (uVar2 ^ uVar1 ^ uVar2 >> 0x2f) * -0x622015f714c7d297;
     return (uVar1 ^ uVar1 >> 0x2f) * -0x622015f714c7d297;
   }
   uVar1 = 0x9ae16a3b2f90404f;
   if (param_2 != 0) {
-    uVar1 = (ulong)((int)param_2 + (uint)(byte)param_1[param_2 - 1] * 4) * -0x36b62838af619aa9 ^
-            (ulong)CONCAT11(param_1[param_2 >> 1],*param_1) * -0x651e95c4d06fbfb1;
+    uVar1 = (ulong)((int)param_2 + (uint)*(byte *)((long)param_1 + (param_2 - 1)) * 4) *
+            -0x36b62838af619aa9 ^
+            (ulong)CONCAT11(*(undefined1 *)((long)param_1 + (param_2 >> 1)),(char)*param_1) *
+            -0x651e95c4d06fbfb1;
     uVar1 = (uVar1 ^ uVar1 >> 0x2f) * -0x651e95c4d06fbfb1;
   }
   return uVar1;
 }
 
 
-// ==== 001046e8  __hash_len_17_to_32  size=184
+// ==== 001046e8  std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32  size=184
 
 /* std::__murmur2_or_cityhash<unsigned long, 64ul>::__hash_len_17_to_32(char const*, unsigned long)
     */
 
-long std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32
-               (char *param_1,ulong param_2)
+long std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32(long *param_1,long param_2)
 
 {
   long lVar1;
   ulong uVar2;
   ulong uVar3;
   
-  lVar1 = *(long *)(param_1 + (param_2 - 8));
-  uVar2 = *(ulong *)(param_1 + 8) ^ 0xc949d7c7509e6557;
-  uVar3 = *(long *)param_1 * -0x4b6d499041670d8d - *(ulong *)(param_1 + 8);
-  uVar2 = *(long *)param_1 * -0x4b6d499041670d8d + param_2 + lVar1 * 0x651e95c4d06fbfb1 +
+  lVar1 = *(long *)((long)param_1 + param_2 + -8);
+  uVar2 = param_1[1] ^ 0xc949d7c7509e6557;
+  uVar3 = *param_1 * -0x4b6d499041670d8d - param_1[1];
+  uVar2 = *param_1 * -0x4b6d499041670d8d + param_2 + lVar1 * 0x651e95c4d06fbfb1 +
           (uVar2 >> 0x14 | uVar2 << 0x2c);
   uVar3 = (uVar2 ^ (uVar3 >> 0x2b | uVar3 * 0x200000) +
-                   *(long *)(param_1 + (param_2 - 0x10)) * -0x3c5a37a36834ced9 +
+                   *(long *)((long)param_1 + param_2 + -0x10) * -0x3c5a37a36834ced9 +
                    (lVar1 * -0x41befec400000000 | (ulong)(lVar1 * -0x651e95c4d06fbfb1) >> 0x1e)) *
           -0x622015f714c7d297;
   uVar2 = (uVar3 ^ uVar2 ^ uVar3 >> 0x2f) * -0x622015f714c7d297;
@@ -1101,46 +1105,47 @@ long std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_17_to_32
 }
 
 
-// ==== 001047a0  __hash_len_33_to_64  size=192
+// ==== 001047a0  std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_33_to_64  size=192
 
 /* std::__murmur2_or_cityhash<unsigned long, 64ul>::__hash_len_33_to_64(char const*, unsigned long)
     */
 
-long std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_33_to_64
-               (char *param_1,ulong param_2)
+long std::__murmur2_or_cityhash<unsigned_long,64ul>::__hash_len_33_to_64(long *param_1,long param_2)
 
 {
   ulong uVar1;
   ulong uVar2;
-  ulong uVar3;
+  long lVar3;
   ulong uVar4;
   ulong uVar5;
-  long lVar6;
+  ulong uVar6;
   long lVar7;
-  ulong uVar8;
+  long lVar8;
   ulong uVar9;
+  ulong uVar10;
   
-  lVar7 = *(long *)(param_1 + 0x18);
-  uVar9 = *(long *)param_1 + (*(long *)(param_1 + (param_2 - 0x10)) + param_2) * -0x3c5a37a36834ced9
+  lVar7 = *(long *)((long)param_1 + param_2 + -0x10);
+  lVar8 = param_1[3];
+  uVar10 = *param_1 + (lVar7 + param_2) * -0x3c5a37a36834ced9;
+  uVar9 = uVar10 + param_1[1];
+  uVar1 = *(long *)((long)param_1 + param_2 + -0x20) + param_1[2];
+  uVar2 = uVar9 + param_1[2];
+  lVar3 = *(long *)((long)param_1 + param_2 + -8) + lVar8;
+  uVar4 = lVar3 + uVar1;
+  uVar5 = *(long *)((long)param_1 + param_2 + -0x18) + uVar1;
+  uVar6 = uVar5 + lVar7;
+  lVar7 = (uVar9 >> 7 | uVar9 << 0x39) + (uVar10 >> 0x25 | uVar10 * 0x8000000) +
+          (uVar10 + lVar8 >> 0x34 | (uVar10 + lVar8) * 0x1000) + (uVar2 >> 0x1f | uVar2 << 0x21);
+  uVar9 = (uVar6 + lVar3 + lVar7) * -0x3c5a37a36834ced9 +
+          (uVar2 + lVar8 + (uVar1 >> 0x25 | uVar1 * 0x8000000) + (uVar5 >> 7 | uVar5 << 0x39) +
+           (uVar4 >> 0x34 | uVar4 * 0x1000) + (uVar6 >> 0x1f | uVar6 << 0x21)) * -0x651e95c4d06fbfb1
   ;
-  uVar8 = uVar9 + *(long *)(param_1 + 8);
-  uVar1 = *(long *)(param_1 + (param_2 - 0x20)) + *(long *)(param_1 + 0x10);
-  uVar2 = uVar8 + *(long *)(param_1 + 0x10);
-  uVar3 = *(long *)(param_1 + (param_2 - 8)) + lVar7 + uVar1;
-  uVar4 = *(long *)(param_1 + (param_2 - 0x18)) + uVar1;
-  uVar5 = uVar4 + *(long *)(param_1 + (param_2 - 0x10));
-  lVar6 = (uVar8 >> 7 | uVar8 << 0x39) + (uVar9 >> 0x25 | uVar9 * 0x8000000) +
-          (uVar9 + lVar7 >> 0x34 | (uVar9 + lVar7) * 0x1000) + (uVar2 >> 0x1f | uVar2 << 0x21);
-  uVar8 = (uVar5 + *(long *)(param_1 + (param_2 - 8)) + lVar7 + lVar6) * -0x3c5a37a36834ced9 +
-          (uVar2 + lVar7 + (uVar1 >> 0x25 | uVar1 * 0x8000000) + (uVar4 >> 7 | uVar4 << 0x39) +
-           (uVar3 >> 0x34 | uVar3 * 0x1000) + (uVar5 >> 0x1f | uVar5 << 0x21)) * -0x651e95c4d06fbfb1
-  ;
-  uVar8 = lVar6 + (uVar8 ^ uVar8 >> 0x2f) * -0x3c5a37a36834ced9;
-  return (uVar8 ^ uVar8 >> 0x2f) * -0x651e95c4d06fbfb1;
+  uVar9 = lVar7 + (uVar9 ^ uVar9 >> 0x2f) * -0x3c5a37a36834ced9;
+  return (uVar9 ^ uVar9 >> 0x2f) * -0x651e95c4d06fbfb1;
 }
 
 
-// ==== 00104860  __emplace_unique_key_args<std::string,std::pair<std::string_const,unsigned_long>>  size=772
+// ==== 00104860  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::__emplace_unique_key_args<std::string,std::pair<std::string_const,unsigned_long>>  size=772
 
 /* std::pair<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string, unsigned
    long>, void*>*>, bool> std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
@@ -1156,11 +1161,12 @@ std::
 __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
 ::__emplace_unique_key_args<std::string,std::pair<std::string_const,unsigned_long>>
           (__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-           *this,string *param_1,pair_conflict *param_2)
+           *this,byte *param_1,string *param_2)
 
 {
+  byte *__s2;
   size_t sVar1;
-  string *psVar2;
+  ulong *puVar2;
   byte bVar3;
   ulong uVar4;
   long lVar5;
@@ -1187,13 +1193,12 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
   lVar5 = tpidr_el0;
   local_68 = *(long *)(lVar5 + 0x28);
   uVar7 = *(ulong *)(param_1 + 8);
-  psVar2 = *(string **)(param_1 + 0x10);
-  if (((byte)*param_1 & 1) == 0) {
-    psVar2 = param_1 + 1;
-    uVar7 = (ulong)((byte)*param_1 >> 1);
+  puVar2 = *(ulong **)(param_1 + 0x10);
+  if ((*param_1 & 1) == 0) {
+    puVar2 = (ulong *)(param_1 + 1);
+    uVar7 = (ulong)(*param_1 >> 1);
   }
-  uVar7 = __murmur2_or_cityhash<unsigned_long,64ul>::operator()
-                    ((__murmur2_or_cityhash<unsigned_long,64ul> *)&local_80,psVar2,uVar7);
+  uVar7 = __murmur2_or_cityhash<unsigned_long,64ul>::operator()(&local_80,puVar2,uVar7);
   uVar15 = *(ulong *)(this + 8);
   if (uVar15 != 0) {
     uVar8 = CONCAT17(POPCOUNT((char)(uVar15 >> 0x38)),
@@ -1223,11 +1228,11 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
     }
     puVar9 = *(undefined8 **)(*(long *)this + unaff_x27 * 8);
     if ((puVar9 != (undefined8 *)0x0) && (plVar14 = (long *)*puVar9, plVar14 != (long *)0x0)) {
-      __n = (ulong)((byte)*param_1 >> 1);
-      psVar2 = param_1 + 1;
-      if (((byte)*param_1 & 1) != 0) {
+      __n = (ulong)(*param_1 >> 1);
+      __s2 = param_1 + 1;
+      if ((*param_1 & 1) != 0) {
         __n = *(size_t *)(param_1 + 8);
-        psVar2 = *(string **)(param_1 + 0x10);
+        __s2 = *(byte **)(param_1 + 0x10);
       }
       do {
         uVar10 = plVar14[1];
@@ -1257,7 +1262,7 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
           if ((bVar3 & 1) == 0) {
             if (__n != 0) {
               uVar10 = 0;
-              while (*(string *)((long)plVar14 + uVar10 + 0x11) == psVar2[uVar10]) {
+              while (*(byte *)((long)plVar14 + uVar10 + 0x11) == __s2[uVar10]) {
                 uVar10 = uVar10 + 1;
                 if (bVar3 >> 1 == uVar10) goto LAB_00104a9c;
               }
@@ -1265,7 +1270,7 @@ __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_
             }
           }
           else if (__n != 0) {
-            uVar6 = memcmp(__s1,psVar2,__n);
+            uVar6 = memcmp(__s1,__s2,__n);
             __s1 = (void *)(ulong)uVar6;
             if (uVar6 != 0) goto LAB_001049e0;
           }
@@ -1281,7 +1286,7 @@ LAB_001049e0:
   plVar14 = (long *)operator_new(0x30);
   local_80 = plVar14;
   p_Stack_78 = this + 0x10;
-  __s1 = (void *)std::string::string((string *)(plVar14 + 2),(string *)param_2);
+  __s1 = (void *)std::string::string((string *)(plVar14 + 2),param_2);
   lVar11 = *(long *)(param_2 + 0x18);
   local_70 = 1;
   *plVar14 = 0;
@@ -1347,7 +1352,7 @@ LAB_00104b2c:
 }
 
 
-// ==== 00104b64  rehash  size=228
+// ==== 00104b64  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::rehash  size=228
 
 /* std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
    std::__unordered_map_hasher<std::string, std::__hash_value_type<std::string, unsigned long>,
@@ -1406,7 +1411,7 @@ LAB_00104c28:
 }
 
 
-// ==== 00104c48  __rehash  size=600
+// ==== 00104c48  std::__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>::__rehash  size=600
 
 /* std::__hash_table<std::__hash_value_type<std::string, unsigned long>,
    std::__unordered_map_hasher<std::string, std::__hash_value_type<std::string, unsigned long>,
@@ -1574,7 +1579,7 @@ LAB_00104e40:
 }
 
 
-// ==== 00104ea0  __emplace_unique_key_args<std::string,std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>  size=760
+// ==== 00104ea0  std::__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>::__emplace_unique_key_args<std::string,std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>  size=760
 
 /* std::pair<std::__hash_iterator<std::__hash_node<std::__hash_value_type<std::string,
    std::unordered_map<std::string, unsigned long, std::hash<std::string >, std::equal_to<std::string
@@ -1601,189 +1606,190 @@ long * std::
        __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
        ::
        __emplace_unique_key_args<std::string,std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>
-                 (string *param_1,pair_conflict *param_2)
+                 (__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
+                  *param_1,byte *param_2,string *param_3)
 
 {
-  pair_conflict *__s2;
+  byte *__s2;
   size_t sVar1;
-  byte bVar2;
-  long lVar3;
+  ulong *puVar2;
+  byte bVar3;
+  ulong uVar4;
+  long lVar5;
   size_t __n;
-  uint uVar4;
-  pair_conflict *ppVar5;
-  undefined8 uVar6;
-  undefined8 *puVar7;
-  pair_conflict *ppVar8;
-  string *psVar9;
+  uint uVar6;
+  ulong uVar7;
+  undefined8 uVar8;
+  undefined8 *puVar9;
   ulong uVar10;
+  __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
+  *p_Var11;
+  ulong uVar12;
   void *__s1;
-  long *plVar11;
-  pair_conflict *ppVar12;
-  pair_conflict *unaff_x27;
-  ulong uVar13;
-  undefined2 uVar14;
+  long *plVar13;
+  ulong uVar14;
+  ulong unaff_x27;
+  undefined2 uVar15;
   long *local_80 [3];
   long local_68;
   
-  lVar3 = tpidr_el0;
-  local_68 = *(long *)(lVar3 + 0x28);
-  uVar13 = *(ulong *)(param_2 + 8);
-  ppVar5 = *(pair_conflict **)(param_2 + 0x10);
-  if (((byte)*param_2 & 1) == 0) {
-    ppVar5 = param_2 + 1;
-    uVar13 = (ulong)((byte)*param_2 >> 1);
+  lVar5 = tpidr_el0;
+  local_68 = *(long *)(lVar5 + 0x28);
+  uVar7 = *(ulong *)(param_2 + 8);
+  puVar2 = *(ulong **)(param_2 + 0x10);
+  if ((*param_2 & 1) == 0) {
+    puVar2 = (ulong *)(param_2 + 1);
+    uVar7 = (ulong)(*param_2 >> 1);
   }
-  ppVar5 = (pair_conflict *)
-           __murmur2_or_cityhash<unsigned_long,64ul>::operator()
-                     ((__murmur2_or_cityhash<unsigned_long,64ul> *)local_80,ppVar5,uVar13);
-  ppVar12 = *(pair_conflict **)(param_1 + 8);
-  if (ppVar12 != (pair_conflict *)0x0) {
-    uVar6 = CONCAT17(POPCOUNT((char)((ulong)ppVar12 >> 0x38)),
-                     CONCAT16(POPCOUNT((char)((ulong)ppVar12 >> 0x30)),
-                              CONCAT15(POPCOUNT((char)((ulong)ppVar12 >> 0x28)),
-                                       CONCAT14(POPCOUNT((char)((ulong)ppVar12 >> 0x20)),
-                                                CONCAT13(POPCOUNT((char)((ulong)ppVar12 >> 0x18)),
-                                                         CONCAT12(POPCOUNT((char)((ulong)ppVar12 >>
-                                                                                 0x10)),
-                                                                  CONCAT11(POPCOUNT((char)((ulong)
-                                                  ppVar12 >> 8)),POPCOUNT((char)ppVar12))))))));
-    uVar14 = NEON_uaddlv(uVar6,1);
-    uVar13 = CONCAT62((int6)((ulong)uVar6 >> 0x10),uVar14) & 0xffffffff;
-    if (uVar13 < 2) {
-      unaff_x27 = (pair_conflict *)((ulong)(ppVar12 + -1) & (ulong)ppVar5);
+  uVar7 = __murmur2_or_cityhash<unsigned_long,64ul>::operator()(local_80,puVar2,uVar7);
+  uVar14 = *(ulong *)(param_1 + 8);
+  if (uVar14 != 0) {
+    uVar8 = CONCAT17(POPCOUNT((char)(uVar14 >> 0x38)),
+                     CONCAT16(POPCOUNT((char)(uVar14 >> 0x30)),
+                              CONCAT15(POPCOUNT((char)(uVar14 >> 0x28)),
+                                       CONCAT14(POPCOUNT((char)(uVar14 >> 0x20)),
+                                                CONCAT13(POPCOUNT((char)(uVar14 >> 0x18)),
+                                                         CONCAT12(POPCOUNT((char)(uVar14 >> 0x10)),
+                                                                  CONCAT11(POPCOUNT((char)(uVar14 >>
+                                                                                          8)),
+                                                                           POPCOUNT((char)uVar14))))
+                                               ))));
+    uVar15 = NEON_uaddlv(uVar8,1);
+    uVar12 = CONCAT62((int6)((ulong)uVar8 >> 0x10),uVar15) & 0xffffffff;
+    if (uVar12 < 2) {
+      unaff_x27 = uVar14 - 1 & uVar7;
     }
     else {
-      unaff_x27 = ppVar5;
-      if (ppVar12 <= ppVar5) {
+      unaff_x27 = uVar7;
+      if (uVar14 <= uVar7) {
         uVar10 = 0;
-        if (ppVar12 != (pair_conflict *)0x0) {
-          uVar10 = (ulong)ppVar5 / (ulong)ppVar12;
+        if (uVar14 != 0) {
+          uVar10 = uVar7 / uVar14;
         }
-        unaff_x27 = ppVar5 + -(uVar10 * (long)ppVar12);
+        unaff_x27 = uVar7 - uVar10 * uVar14;
       }
     }
-    puVar7 = *(undefined8 **)(*(long *)param_1 + (long)unaff_x27 * 8);
-    if ((puVar7 != (undefined8 *)0x0) && (plVar11 = (long *)*puVar7, plVar11 != (long *)0x0)) {
-      __n = (ulong)((byte)*param_2 >> 1);
+    puVar9 = *(undefined8 **)(*(long *)param_1 + unaff_x27 * 8);
+    if ((puVar9 != (undefined8 *)0x0) && (plVar13 = (long *)*puVar9, plVar13 != (long *)0x0)) {
+      __n = (ulong)(*param_2 >> 1);
       __s2 = param_2 + 1;
-      if (((byte)*param_2 & 1) != 0) {
+      if ((*param_2 & 1) != 0) {
         __n = *(size_t *)(param_2 + 8);
-        __s2 = *(pair_conflict **)(param_2 + 0x10);
+        __s2 = *(byte **)(param_2 + 0x10);
       }
       do {
-        ppVar8 = (pair_conflict *)plVar11[1];
-        if (ppVar8 != ppVar5) {
-          if (uVar13 < 2) {
-            ppVar8 = (pair_conflict *)((ulong)ppVar8 & (ulong)(ppVar12 + -1));
+        uVar10 = plVar13[1];
+        if (uVar10 != uVar7) {
+          if (uVar12 < 2) {
+            uVar10 = uVar10 & uVar14 - 1;
           }
-          else if (ppVar12 <= ppVar8) {
-            uVar10 = 0;
-            if (ppVar12 != (pair_conflict *)0x0) {
-              uVar10 = (ulong)ppVar8 / (ulong)ppVar12;
+          else if (uVar14 <= uVar10) {
+            uVar4 = 0;
+            if (uVar14 != 0) {
+              uVar4 = uVar10 / uVar14;
             }
-            ppVar8 = ppVar8 + -(uVar10 * (long)ppVar12);
+            uVar10 = uVar10 - uVar4 * uVar14;
           }
-          if (ppVar8 != unaff_x27) break;
+          if (uVar10 != unaff_x27) break;
         }
-        bVar2 = *(byte *)(plVar11 + 2);
-        sVar1 = (ulong)(bVar2 >> 1);
-        if ((bVar2 & 1) != 0) {
-          sVar1 = plVar11[3];
+        bVar3 = *(byte *)(plVar13 + 2);
+        sVar1 = (ulong)(bVar3 >> 1);
+        if ((bVar3 & 1) != 0) {
+          sVar1 = plVar13[3];
         }
         if (sVar1 == __n) {
-          __s1 = (void *)plVar11[4];
-          if ((bVar2 & 1) == 0) {
-            __s1 = (void *)((long)plVar11 + 0x11);
+          __s1 = (void *)plVar13[4];
+          if ((bVar3 & 1) == 0) {
+            __s1 = (void *)((long)plVar13 + 0x11);
           }
-          if ((bVar2 & 1) == 0) {
+          if ((bVar3 & 1) == 0) {
             if (__n != 0) {
               uVar10 = 0;
-              while (*(pair_conflict *)((long)plVar11 + uVar10 + 0x11) == __s2[uVar10]) {
+              while (*(byte *)((long)plVar13 + uVar10 + 0x11) == __s2[uVar10]) {
                 uVar10 = uVar10 + 1;
-                if (bVar2 >> 1 == uVar10) goto LAB_001050bc;
+                if (bVar3 >> 1 == uVar10) goto LAB_001050bc;
               }
               goto LAB_00105020;
             }
           }
           else if (__n != 0) {
-            uVar4 = memcmp(__s1,__s2,__n);
-            __s1 = (void *)(ulong)uVar4;
-            if (uVar4 != 0) goto LAB_00105020;
+            uVar6 = memcmp(__s1,__s2,__n);
+            __s1 = (void *)(ulong)uVar6;
+            if (uVar6 != 0) goto LAB_00105020;
           }
 LAB_001050bc:
-          uVar6 = 0;
-          local_80[0] = plVar11;
+          uVar8 = 0;
+          local_80[0] = plVar13;
           goto LAB_00105160;
         }
 LAB_00105020:
-        plVar11 = (long *)*plVar11;
-      } while (plVar11 != (long *)0x0);
+        plVar13 = (long *)*plVar13;
+      } while (plVar13 != (long *)0x0);
     }
   }
   __s1 = (void *)__construct_node_hash<std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>
-                           ((ulong)param_1,ppVar5);
-  if ((ppVar12 == (pair_conflict *)0x0) ||
-     (*(float *)(param_1 + 0x20) * (float)ppVar12 < (float)(*(long *)(param_1 + 0x18) + 1))) {
-    uVar13 = (ulong)(ppVar12 < (pair_conflict *)0x3 || ((ulong)ppVar12 & (ulong)(ppVar12 + -1)) != 0
-                    ) | (long)ppVar12 << 1;
-    uVar10 = (ulong)((float)(*(long *)(param_1 + 0x18) + 1) / *(float *)(param_1 + 0x20));
-    if (uVar10 <= uVar13) {
-      uVar10 = uVar13;
+                           (local_80,(long)param_1,uVar7,param_3);
+  if ((uVar14 == 0) ||
+     (*(float *)(param_1 + 0x20) * (float)uVar14 < (float)(*(long *)(param_1 + 0x18) + 1))) {
+    uVar14 = (ulong)(uVar14 < 3 || (uVar14 & uVar14 - 1) != 0) | uVar14 << 1;
+    uVar12 = (ulong)((float)(*(long *)(param_1 + 0x18) + 1) / *(float *)(param_1 + 0x20));
+    if (uVar12 <= uVar14) {
+      uVar12 = uVar14;
     }
-    __s1 = (void *)rehash((__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
-                           *)param_1,uVar10);
-    ppVar12 = *(pair_conflict **)(param_1 + 8);
-    if (((ulong)ppVar12 & (ulong)(ppVar12 + -1)) == 0) {
-      unaff_x27 = (pair_conflict *)((ulong)(ppVar12 + -1) & (ulong)ppVar5);
+    __s1 = (void *)rehash(param_1,uVar12);
+    uVar14 = *(ulong *)(param_1 + 8);
+    if ((uVar14 & uVar14 - 1) == 0) {
+      unaff_x27 = uVar14 - 1 & uVar7;
     }
     else {
-      unaff_x27 = ppVar5;
-      if (ppVar12 <= ppVar5) {
-        uVar13 = 0;
-        if (ppVar12 != (pair_conflict *)0x0) {
-          uVar13 = (ulong)ppVar5 / (ulong)ppVar12;
+      unaff_x27 = uVar7;
+      if (uVar14 <= uVar7) {
+        uVar12 = 0;
+        if (uVar14 != 0) {
+          uVar12 = uVar7 / uVar14;
         }
-        unaff_x27 = ppVar5 + -(uVar13 * (long)ppVar12);
+        unaff_x27 = uVar7 - uVar12 * uVar14;
       }
     }
   }
-  plVar11 = *(long **)(*(long *)param_1 + (long)unaff_x27 * 8);
-  if (plVar11 == (long *)0x0) {
-    psVar9 = param_1 + 0x10;
-    *local_80[0] = *(long *)psVar9;
-    *(long **)psVar9 = local_80[0];
-    *(string **)(*(long *)param_1 + (long)unaff_x27 * 8) = psVar9;
+  plVar13 = *(long **)(*(long *)param_1 + unaff_x27 * 8);
+  if (plVar13 == (long *)0x0) {
+    p_Var11 = param_1 + 0x10;
+    *local_80[0] = *(long *)p_Var11;
+    *(long **)p_Var11 = local_80[0];
+    *(__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
+      **)(*(long *)param_1 + unaff_x27 * 8) = p_Var11;
     if (*local_80[0] != 0) {
-      ppVar5 = *(pair_conflict **)(*local_80[0] + 8);
-      if (((ulong)ppVar12 & (ulong)(ppVar12 + -1)) == 0) {
-        ppVar5 = (pair_conflict *)((ulong)ppVar5 & (ulong)(ppVar12 + -1));
+      uVar7 = *(ulong *)(*local_80[0] + 8);
+      if ((uVar14 & uVar14 - 1) == 0) {
+        uVar7 = uVar7 & uVar14 - 1;
       }
-      else if (ppVar12 <= ppVar5) {
-        uVar13 = 0;
-        if (ppVar12 != (pair_conflict *)0x0) {
-          uVar13 = (ulong)ppVar5 / (ulong)ppVar12;
+      else if (uVar14 <= uVar7) {
+        uVar12 = 0;
+        if (uVar14 != 0) {
+          uVar12 = uVar7 / uVar14;
         }
-        ppVar5 = ppVar5 + -(uVar13 * (long)ppVar12);
+        uVar7 = uVar7 - uVar12 * uVar14;
       }
-      *(long **)(*(long *)param_1 + (long)ppVar5 * 8) = local_80[0];
+      *(long **)(*(long *)param_1 + uVar7 * 8) = local_80[0];
     }
   }
   else {
-    *local_80[0] = *plVar11;
-    *plVar11 = (long)local_80[0];
+    *local_80[0] = *plVar13;
+    *plVar13 = (long)local_80[0];
   }
-  uVar6 = 1;
+  uVar8 = 1;
   *(long *)(param_1 + 0x18) = *(long *)(param_1 + 0x18) + 1;
 LAB_00105160:
-  if (*(long *)(lVar3 + 0x28) != local_68) {
+  if (*(long *)(lVar5 + 0x28) != local_68) {
                     /* WARNING: Subroutine does not return */
-    __stack_chk_fail(__s1,uVar6);
+    __stack_chk_fail(__s1,uVar8);
   }
   return local_80[0];
 }
 
 
-// ==== 00105198  __construct_node_hash<std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>  size=108
+// ==== 00105198  std::__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>::__construct_node_hash<std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>  size=108
 
 /* std::unique_ptr<std::__hash_node<std::__hash_value_type<std::string,
    std::unordered_map<std::string, unsigned long, std::hash<std::string >, std::equal_to<std::string
@@ -1813,28 +1819,26 @@ void std::
      __hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>
      ::
      __construct_node_hash<std::pair<std::string_const,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>
-               (ulong param_1,pair_conflict *param_2)
+               (undefined8 *param_1_00,long param_2,undefined8 param_3,string *param_4)
 
 {
   undefined8 *puVar1;
-  string *in_x2;
-  undefined8 *in_x8;
   
   puVar1 = (undefined8 *)operator_new(0x50);
-  *in_x8 = puVar1;
-  in_x8[1] = param_1 + 0x10;
-  std::string::string((string *)(puVar1 + 2),in_x2);
+  *param_1_00 = puVar1;
+  param_1_00[1] = param_2 + 0x10;
+  std::string::string((string *)(puVar1 + 2),param_4);
   __hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
   ::__hash_table((__hash_table<std::__hash_value_type<std::string,unsigned_long>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,unsigned_long>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,unsigned_long>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,unsigned_long>>>
-                  *)(puVar1 + 5),(__hash_table *)(in_x2 + 0x18));
-  *(undefined1 *)(in_x8 + 2) = 1;
+                  *)(puVar1 + 5),(undefined8 *)(param_4 + 0x18));
+  *(undefined1 *)(param_1_00 + 2) = 1;
   *puVar1 = 0;
-  puVar1[1] = param_2;
+  puVar1[1] = param_3;
   return;
 }
 
 
-// ==== 00105204  rehash  size=228
+// ==== 00105204  std::__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>::rehash  size=228
 
 /* std::__hash_table<std::__hash_value_type<std::string, std::unordered_map<std::string, unsigned
    long, std::hash<std::string >, std::equal_to<std::string >, std::allocator<std::pair<std::string
@@ -1900,7 +1904,7 @@ LAB_001052c8:
 }
 
 
-// ==== 001052e8  __rehash  size=600
+// ==== 001052e8  std::__hash_table<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::__unordered_map_hasher<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::hash<std::string>,true>,std::__unordered_map_equal<std::string,std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>,std::equal_to<std::string>,true>,std::allocator<std::__hash_value_type<std::string,std::unordered_map<std::string,unsigned_long,std::hash<std::string>,std::equal_to<std::string>,std::allocator<std::pair<std::string_const,unsigned_long>>>>>>::__rehash  size=600
 
 /* std::__hash_table<std::__hash_value_type<std::string, std::unordered_map<std::string, unsigned
    long, std::hash<std::string >, std::equal_to<std::string >, std::allocator<std::pair<std::string
@@ -2083,4 +2087,5 @@ void FUN_00105540(void)
   (*(code *)PTR_001069e8)();
   return;
 }
+
 

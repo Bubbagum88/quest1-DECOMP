@@ -19,14 +19,14 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00101970  AccountCheckpointManager  size=56
+// ==== 00101970  OVR::OS::Telemetry::AccountCheckpointManager::AccountCheckpointManager  size=56
 
 /* OVR::OS::Telemetry::AccountCheckpointManager::AccountCheckpointManager(std::shared_ptr<OVR::OS::Telemetry::ITelemetrySettingsManager>)
     */
 
 void __thiscall
 OVR::OS::Telemetry::AccountCheckpointManager::AccountCheckpointManager
-          (AccountCheckpointManager *this,undefined8 *param_2)
+          (AccountCheckpointManager *this,undefined8 *param_1)
 
 {
   undefined *puVar1;
@@ -38,21 +38,21 @@ OVR::OS::Telemetry::AccountCheckpointManager::AccountCheckpointManager
   *(undefined8 *)(this + 0x20) = 0;
   *(undefined8 *)(this + 0x18) = 0;
   *(undefined **)this = puVar1 + 0x10;
-  *(undefined8 *)(this + 0x30) = *param_2;
-  *(undefined8 *)(this + 0x38) = param_2[1];
-  *param_2 = 0;
-  param_2[1] = 0;
+  *(undefined8 *)(this + 0x30) = *param_1;
+  *(undefined8 *)(this + 0x38) = param_1[1];
+  *param_1 = 0;
+  param_1[1] = 0;
   return;
 }
 
 
-// ==== 001019a8  isCheckpointed  size=128
+// ==== 001019a8  OVR::OS::Telemetry::AccountCheckpointManager::isCheckpointed  size=128
 
 /* OVR::OS::Telemetry::AccountCheckpointManager::isCheckpointed(unsigned int) */
 
 byte __thiscall
 OVR::OS::Telemetry::AccountCheckpointManager::isCheckpointed
-          (AccountCheckpointManager *this,uint param_1)
+          (AccountCheckpointManager *this,undefined4 param_1)
 
 {
   byte bVar1;
@@ -68,7 +68,7 @@ OVR::OS::Telemetry::AccountCheckpointManager::isCheckpointed
 }
 
 
-// ==== 00101a28  ~AccountCheckpointManager  size=56
+// ==== 00101a28  OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager  size=56
 
 /* OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager() */
 
@@ -85,7 +85,7 @@ OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager
 }
 
 
-// ==== 00101a60  ~AccountCheckpointManager  size=68
+// ==== 00101a60  OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager  size=68
 
 /* OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager() */
 
@@ -103,7 +103,7 @@ OVR::OS::Telemetry::AccountCheckpointManager::~AccountCheckpointManager
 }
 
 
-// ==== 00101aa4  ~shared_ptr  size=88
+// ==== 00101aa4  std::shared_ptr<OVR::OS::Telemetry::ITelemetrySettingsManager>::~shared_ptr  size=88
 
 /* std::shared_ptr<OVR::OS::Telemetry::ITelemetrySettingsManager>::~shared_ptr() */
 
@@ -148,4 +148,5 @@ void FUN_00101b00(void)
   (*(code *)PTR_00102e18)();
   return;
 }
+
 

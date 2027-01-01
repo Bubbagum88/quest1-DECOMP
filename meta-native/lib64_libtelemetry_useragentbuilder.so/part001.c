@@ -19,29 +19,30 @@ void __emutls_unregister_key(void)
 }
 
 
-// ==== 00102f00  sanitize  size=680
+// ==== 00102f00  OVR::OS::Telemetry::Helper::sanitize  size=680
 
 /* OVR::OS::Telemetry::Helper::sanitize(std::string const&) */
 
-void OVR::OS::Telemetry::Helper::sanitize(string *param_1)
+void OVR::OS::Telemetry::Helper::sanitize(ulong *param_1_00,string *param_2)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined *puVar3;
   undefined *puVar4;
-  string sVar5;
-  long lVar6;
-  char *pcVar7;
-  bool bVar8;
-  ostream *poVar9;
-  string *psVar10;
-  ulong uVar11;
-  ulong uVar12;
+  ulong uVar5;
+  string sVar6;
+  long lVar7;
+  void *pvVar8;
+  bool bVar9;
+  ostream *poVar10;
+  string *psVar11;
+  long lVar12;
+  ulong uVar13;
   string local_1b0 [8];
   ulong local_1a8;
-  char *local_1a0;
-  char local_194 [4];
+  void *local_1a0;
+  undefined1 local_194 [4];
   undefined *local_190;
   undefined8 uStack_188;
   undefined *local_180;
@@ -57,8 +58,8 @@ void OVR::OS::Telemetry::Helper::sanitize(string *param_1)
   long local_70;
   
   puVar3 = PTR_vtable_001055c8;
-  lVar6 = tpidr_el0;
-  local_70 = *(long *)(lVar6 + 0x28);
+  lVar7 = tpidr_el0;
+  local_70 = *(long *)(lVar7 + 0x28);
   local_190 = PTR_construction_vtable_001055d0 + 0x18;
   puVar1 = PTR_vtable_001055c8 + 0x40;
   local_110[0] = PTR_construction_vtable_001055d0 + 0x40;
@@ -80,63 +81,64 @@ void OVR::OS::Telemetry::Helper::sanitize(string *param_1)
   local_128 = (void *)0x0;
   local_118 = 0x18;
   local_178[0] = puVar4;
-  std::stringbuf::str((stringbuf *)local_178,param_1);
-  bVar8 = ((byte)*param_1 & 1) == 0;
-  uVar12 = (ulong)((byte)*param_1 >> 1);
-  if (!bVar8) {
-    uVar12 = *(ulong *)(param_1 + 8);
+  std::stringbuf::str((stringbuf *)local_178,param_2);
+  bVar9 = ((byte)*param_2 & 1) == 0;
+  uVar13 = (ulong)((byte)*param_2 >> 1);
+  if (!bVar9) {
+    uVar13 = *(ulong *)(param_2 + 8);
   }
-  if (uVar12 != 0) {
-    uVar12 = 0;
+  if (uVar13 != 0) {
+    uVar13 = 0;
     do {
-      psVar10 = param_1 + 1;
-      if (!bVar8) {
-        psVar10 = *(string **)(param_1 + 0x10);
+      psVar11 = param_2 + 1;
+      if (!bVar9) {
+        psVar11 = *(string **)(param_2 + 0x10);
       }
-      sVar5 = psVar10[uVar12];
-      if ((byte)sVar5 == 0x26) {
-        uVar11 = 5;
-        psVar10 = (string *)"&amp;";
+      sVar6 = psVar11[uVar13];
+      if ((byte)sVar6 == 0x26) {
+        lVar12 = 5;
+        psVar11 = (string *)"&amp;";
 LAB_0010306c:
         std::__put_character_sequence<char,std::char_traits<char>>
-                  ((ostream *)&local_180,(char *)psVar10,uVar11);
+                  ((ostream *)&local_180,(long)psVar11,lVar12);
       }
       else {
-        if ((byte)sVar5 - 0x20 < 0x5f) {
-          psVar10 = local_1b0;
-          uVar11 = 1;
-          local_1b0[0] = sVar5;
+        if ((byte)sVar6 - 0x20 < 0x5f) {
+          psVar11 = local_1b0;
+          lVar12 = 1;
+          local_1b0[0] = sVar6;
           goto LAB_0010306c;
         }
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>
-                           ((ostream *)&local_180,"&#",2);
-        psVar10 = param_1 + 1;
-        if (((byte)*param_1 & 1) != 0) {
-          psVar10 = *(string **)(param_1 + 0x10);
+        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
+                            ((ostream *)&local_180,0x101abe,2);
+        psVar11 = param_2 + 1;
+        if (((byte)*param_2 & 1) != 0) {
+          psVar11 = *(string **)(param_2 + 0x10);
         }
-        std::to_string((uint)(byte)psVar10[uVar12]);
-        uVar11 = (ulong)((byte)local_1b0[0] >> 1);
-        pcVar7 = (char *)((ulong)local_1b0 | 1);
+        std::to_string((uint)(byte)psVar11[uVar13]);
+        uVar5 = (ulong)((byte)local_1b0[0] >> 1);
+        pvVar8 = (void *)((ulong)local_1b0 | 1);
         if (((byte)local_1b0[0] & 1) != 0) {
-          uVar11 = local_1a8;
-          pcVar7 = local_1a0;
+          uVar5 = local_1a8;
+          pvVar8 = local_1a0;
         }
-        poVar9 = std::__put_character_sequence<char,std::char_traits<char>>(poVar9,pcVar7,uVar11);
-        local_194[0] = ';';
-        std::__put_character_sequence<char,std::char_traits<char>>(poVar9,local_194,1);
+        poVar10 = std::__put_character_sequence<char,std::char_traits<char>>
+                            (poVar10,(long)pvVar8,uVar5);
+        local_194[0] = 0x3b;
+        std::__put_character_sequence<char,std::char_traits<char>>(poVar10,(long)local_194,1);
         if (((byte)local_1b0[0] & 1) != 0) {
           operator_delete(local_1a0);
         }
       }
-      uVar12 = uVar12 + 1;
-      bVar8 = ((byte)*param_1 & 1) == 0;
-      uVar11 = (ulong)((byte)*param_1 >> 1);
-      if (!bVar8) {
-        uVar11 = *(ulong *)(param_1 + 8);
+      uVar13 = uVar13 + 1;
+      bVar9 = ((byte)*param_2 & 1) == 0;
+      uVar5 = (ulong)((byte)*param_2 >> 1);
+      if (!bVar9) {
+        uVar5 = *(ulong *)(param_2 + 8);
       }
-    } while (uVar12 < uVar11);
+    } while (uVar13 < uVar5);
   }
-  std::stringbuf::str();
+  std::stringbuf::str(param_1_00,(long)local_178);
   local_190 = puVar2;
   local_180 = puVar1;
   local_178[0] = puVar4;
@@ -147,7 +149,7 @@ LAB_0010306c:
   std::streambuf::~streambuf((streambuf *)local_178);
   std::iostream::~iostream((iostream *)&local_190);
   std::ios::~ios((ios *)local_110);
-  if (*(long *)(lVar6 + 0x28) == local_70) {
+  if (*(long *)(lVar7 + 0x28) == local_70) {
     return;
   }
                     /* WARNING: Subroutine does not return */
@@ -155,7 +157,7 @@ LAB_0010306c:
 }
 
 
-// ==== 001031a8  ~stringstream  size=140
+// ==== 001031a8  std::stringstream::~stringstream  size=140
 
 /* std::stringstream::~stringstream() */
 
@@ -183,21 +185,19 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00103234  UserAgentBuilder  size=8
+// ==== 00103234  OVR::OS::Telemetry::UserAgentBuilder  size=8
 
 /* OVR::OS::Telemetry::UserAgentBuilder() */
 
-void __thiscall OVR::OS::Telemetry::UserAgentBuilder(Telemetry *this)
+void __thiscall OVR::OS::Telemetry::UserAgentBuilder(UserAgentBuilderImpl<0> *param_1)
 
 {
-  UserAgentBuilderImpl<0> *in_x8;
-  
-  UserAgentBuilderImpl<0>::UserAgentBuilderImpl(in_x8);
+  UserAgentBuilderImpl<0>::UserAgentBuilderImpl(param_1);
   return;
 }
 
 
-// ==== 0010323c  UserAgentBuilderImpl  size=268
+// ==== 0010323c  OVR::OS::Telemetry::UserAgentBuilderImpl<0>::UserAgentBuilderImpl  size=268
 
 /* OVR::OS::Telemetry::UserAgentBuilderImpl<0>::UserAgentBuilderImpl() */
 
@@ -233,7 +233,7 @@ OVR::OS::Telemetry::UserAgentBuilderImpl<0>::UserAgentBuilderImpl(UserAgentBuild
 }
 
 
-// ==== 00103348  ~stringstream  size=140
+// ==== 00103348  std::stringstream::~stringstream  size=140
 
 /* non-virtual thunk to std::stringstream::~stringstream() */
 
@@ -259,7 +259,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 001033d4  ~stringstream  size=148
+// ==== 001033d4  std::stringstream::~stringstream  size=148
 
 /* virtual thunk to std::stringstream::~stringstream() */
 
@@ -288,7 +288,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00103468  ~stringstream  size=148
+// ==== 00103468  std::stringstream::~stringstream  size=148
 
 /* std::stringstream::~stringstream() */
 
@@ -317,7 +317,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 001034fc  ~stringstream  size=148
+// ==== 001034fc  std::stringstream::~stringstream  size=148
 
 /* non-virtual thunk to std::stringstream::~stringstream() */
 
@@ -346,7 +346,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 00103590  ~stringstream  size=156
+// ==== 00103590  std::stringstream::~stringstream  size=156
 
 /* virtual thunk to std::stringstream::~stringstream() */
 
@@ -376,7 +376,7 @@ void __thiscall std::stringstream::~stringstream(stringstream *this)
 }
 
 
-// ==== 0010362c  ~stringbuf  size=64
+// ==== 0010362c  std::stringbuf::~stringbuf  size=64
 
 /* std::stringbuf::~stringbuf() */
 
@@ -392,7 +392,7 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 0010366c  ~stringbuf  size=72
+// ==== 0010366c  std::stringbuf::~stringbuf  size=72
 
 /* std::stringbuf::~stringbuf() */
 
@@ -409,12 +409,12 @@ void __thiscall std::stringbuf::~stringbuf(stringbuf *this)
 }
 
 
-// ==== 001036b4  seekoff  size=244
+// ==== 001036b4  std::stringbuf::seekoff  size=244
 
 /* std::stringbuf::seekoff(long long, std::ios_base::seekdir, unsigned int) */
 
 undefined1  [16] __thiscall
-std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
+std::stringbuf::seekoff(stringbuf *this,long param_1,int param_2,uint param_3)
 
 {
   ulong uVar1;
@@ -432,10 +432,10 @@ std::stringbuf::seekoff(stringbuf *this,long param_1,int param_3,uint param_4)
     *(ulong *)(this + 0x58) = uVar5;
     uVar4 = uVar5;
   }
-  if (((param_4 & 0x18) != 0) && ((param_3 != 1 || ((param_4 & 0x18) != 0x18)))) {
+  if (((param_3 & 0x18) != 0) && ((param_2 != 1 || ((param_3 & 0x18) != 0x18)))) {
     if (uVar4 == 0) {
       lVar7 = 0;
-      if (param_3 != 0) goto LAB_00103718;
+      if (param_2 != 0) goto LAB_00103718;
 LAB_00103704:
       lVar8 = 0;
     }
@@ -447,12 +447,12 @@ LAB_00103704:
         psVar6 = *(stringbuf **)(this + 0x50);
       }
       lVar7 = uVar4 - (long)psVar6;
-      if (param_3 == 0) goto LAB_00103704;
+      if (param_2 == 0) goto LAB_00103704;
 LAB_00103718:
       lVar8 = lVar7;
-      if (param_3 != 2) {
-        if (param_3 != 1) goto LAB_00103774;
-        if ((param_4 >> 3 & 1) == 0) {
+      if (param_2 != 2) {
+        if (param_2 != 1) goto LAB_00103774;
+        if ((param_3 >> 3 & 1) == 0) {
           lVar8 = uVar5 - *(long *)(this + 0x28);
         }
         else {
@@ -464,14 +464,14 @@ LAB_00103718:
     uVar3 = 0xffffffffffffffff;
     if (((long)uVar1 < 0) || (lVar7 < (long)uVar1)) goto LAB_00103778;
     if ((uVar1 == 0) ||
-       ((((param_4 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
-        (((param_4 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
-      if ((param_4 >> 3 & 1) != 0) {
+       ((((param_3 >> 3 & 1) == 0 || (*(long *)(this + 0x18) != 0)) &&
+        (((param_3 >> 4 & 1) == 0 || (uVar5 != 0)))))) {
+      if ((param_3 >> 3 & 1) != 0) {
         *(ulong *)(this + 0x18) = *(long *)(this + 0x10) + uVar1;
         *(ulong *)(this + 0x20) = uVar4;
       }
       uVar3 = uVar1;
-      if ((param_4 >> 4 & 1) != 0) {
+      if ((param_3 >> 4 & 1) != 0) {
         *(long *)(this + 0x30) = *(long *)(this + 0x28) + (long)(int)uVar1;
       }
       goto LAB_00103778;
@@ -486,21 +486,21 @@ LAB_00103778:
 }
 
 
-// ==== 001037a8  seekpos  size=20
+// ==== 001037a8  std::stringbuf::seekpos  size=20
 
 /* std::stringbuf::seekpos(std::fpos<mbstate_t>, unsigned int) */
 
-void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_2,undefined8 param_3)
+void __thiscall std::stringbuf::seekpos(stringbuf *this,undefined8 param_1,undefined8 param_2)
 
 {
                     /* WARNING: Could not recover jumptable at 0x001037b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(*(long *)this + 0x20))(this,param_3,0);
+  (**(code **)(*(long *)this + 0x20))(this,param_2,0);
   return;
 }
 
 
-// ==== 001037bc  underflow  size=80
+// ==== 001037bc  std::stringbuf::underflow  size=80
 
 /* std::stringbuf::underflow() */
 
@@ -530,11 +530,11 @@ ulong __thiscall std::stringbuf::underflow(stringbuf *this)
 }
 
 
-// ==== 0010380c  pbackfail  size=112
+// ==== 0010380c  std::stringbuf::pbackfail  size=112
 
 /* std::stringbuf::pbackfail(int) */
 
-int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
+uint __thiscall std::stringbuf::pbackfail(stringbuf *this,uint param_1)
 
 {
   ulong uVar1;
@@ -548,27 +548,27 @@ int __thiscall std::stringbuf::pbackfail(stringbuf *this,int param_1)
   }
   uVar2 = *(ulong *)(this + 0x18);
   if (*(ulong *)(this + 0x10) < uVar2) {
-    if (param_1 == -1) {
+    if (param_1 == 0xffffffff) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       return 0;
     }
-    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xffU))) {
+    if ((((byte)this[0x60] >> 4 & 1) != 0) || ((uint)*(byte *)(uVar2 - 1) == (param_1 & 0xff))) {
       *(ulong *)(this + 0x18) = uVar2 - 1;
       *(ulong *)(this + 0x20) = uVar1;
       *(char *)(uVar2 - 1) = (char)param_1;
       return param_1;
     }
   }
-  return -1;
+  return 0xffffffff;
 }
 
 
-// ==== 0010387c  overflow  size=384
+// ==== 0010387c  std::stringbuf::overflow  size=384
 
 /* std::stringbuf::overflow(int) */
 
-ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
+ulong __thiscall std::stringbuf::overflow(stringbuf *this,uint param_1)
 
 {
   long lVar1;
@@ -583,7 +583,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
   long lVar10;
   stringbuf *local_58;
   
-  if (param_1 == -1) {
+  if (param_1 == 0xffffffff) {
     uVar3 = 0;
   }
   else {
@@ -657,7 +657,7 @@ ulong __thiscall std::stringbuf::overflow(stringbuf *this,int param_1)
 }
 
 
-// ==== 001039fc  str  size=308
+// ==== 001039fc  std::stringbuf::str  size=308
 
 /* std::stringbuf::str(std::string const&) */
 
@@ -731,23 +731,21 @@ void __thiscall std::stringbuf::str(stringbuf *this,string *param_1)
 }
 
 
-// ==== 00103b30  __put_character_sequence<char,std::char_traits<char>>  size=304
+// ==== 00103b30  std::__put_character_sequence<char,std::char_traits<char>>  size=304
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 /* std::ostream& std::__put_character_sequence<char, std::char_traits<char> >(std::ostream&, char
    const*, unsigned long) */
 
 ostream * std::__put_character_sequence<char,std::char_traits<char>>
-                    (ostream *param_1,char *param_2,ulong param_3)
+                    (ostream *param_1,long param_2,long param_3)
 
 {
   ostream *poVar1;
-  char *pcVar2;
+  long lVar2;
   long lVar3;
   uint uVar4;
   long *plVar5;
-  long lVar6;
-  undefined8 uVar7;
+  long *plVar6;
   sentry local_70 [16];
   id aiStack_60 [8];
   long local_58;
@@ -757,21 +755,23 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
   std::ostream::sentry::sentry(local_70,param_1);
   if (local_70[0] != (sentry)0x0) {
     poVar1 = param_1 + *(long *)(*(long *)param_1 + -0x18);
-    uVar7 = *(undefined8 *)(poVar1 + 0x28);
-    pcVar2 = param_2 + param_3;
+    uVar4 = *(uint *)(poVar1 + 0x90);
+    plVar6 = *(long **)(poVar1 + 0x28);
+    lVar2 = param_2 + param_3;
     if ((*(uint *)(poVar1 + 8) & 0xb0) != 0x20) {
-      pcVar2 = param_2;
+      lVar2 = param_2;
     }
-    if (*(int *)(poVar1 + 0x90) == -1) {
+    if (uVar4 == 0xffffffff) {
       std::ios_base::getloc();
       plVar5 = (long *)std::locale::use_facet(aiStack_60);
       uVar4 = (**(code **)(*plVar5 + 0x38))(plVar5,0x20);
       std::locale::~locale((locale *)aiStack_60);
-      *(uint *)(poVar1 + 0x90) = uVar4 & 0xff;
+      uVar4 = uVar4 & 0xff;
+      *(uint *)(poVar1 + 0x90) = uVar4;
     }
-    lVar6 = __pad_and_output<char,std::char_traits<char>>
-                      (uVar7,param_2,pcVar2,param_2 + param_3,poVar1);
-    if (lVar6 == 0) {
+    plVar6 = __pad_and_output<char,std::char_traits<char>>
+                       (plVar6,param_2,lVar2,param_2 + param_3,(long)poVar1,uVar4);
+    if (plVar6 == (long *)0x0) {
       std::ios_base::clear((int)param_1 + (int)*(undefined8 *)(*(long *)param_1 + -0x18));
     }
   }
@@ -784,7 +784,7 @@ ostream * std::__put_character_sequence<char,std::char_traits<char>>
 }
 
 
-// ==== 00103c60  __pad_and_output<char,std::char_traits<char>>  size=400
+// ==== 00103c60  std::__pad_and_output<char,std::char_traits<char>>  size=400
 
 /* std::ostreambuf_iterator<char, std::char_traits<char> > std::__pad_and_output<char,
    std::char_traits<char> >(std::ostreambuf_iterator<char, std::char_traits<char> >, char const*,
@@ -842,9 +842,9 @@ long * std::__pad_and_output<char,std::char_traits<char>>
       }
       if (uVar3 != __n) goto LAB_00103db4;
     }
-    param_4 = param_4 - param_3;
-    if ((param_4 < 1) ||
-       (lVar4 = (**(code **)(*param_1 + 0x60))(param_1,param_3,param_4), lVar4 == param_4)) {
+    lVar4 = param_4 - param_3;
+    if ((lVar4 < 1) ||
+       (lVar2 = (**(code **)(*param_1 + 0x60))(param_1,param_3,lVar4), lVar2 == lVar4)) {
       *(undefined8 *)(param_5 + 0x18) = 0;
       goto LAB_00103db8;
     }
@@ -860,17 +860,15 @@ LAB_00103db8:
 }
 
 
-// ==== 00103df0  str  size=312
+// ==== 00103df0  std::stringbuf::str  size=312
 
 /* std::stringbuf::str() const */
 
-void std::stringbuf::str(void)
+void std::stringbuf::str(ulong *param_1,long param_2)
 
 {
-  long in_x0;
   ulong *puVar1;
   size_t __n;
-  ulong *in_x8;
   undefined1 *puVar2;
   void *__dest;
   ulong uVar3;
@@ -879,30 +877,30 @@ void std::stringbuf::str(void)
   ulong uVar6;
   undefined1 auVar7 [16];
   
-  if ((*(uint *)(in_x0 + 0x60) >> 4 & 1) == 0) {
-    if ((*(uint *)(in_x0 + 0x60) >> 3 & 1) == 0) {
-      *in_x8 = 0;
-      in_x8[1] = 0;
-      in_x8[2] = 0;
+  if ((*(uint *)(param_2 + 0x60) >> 4 & 1) == 0) {
+    if ((*(uint *)(param_2 + 0x60) >> 3 & 1) == 0) {
+      *param_1 = 0;
+      param_1[1] = 0;
+      param_1[2] = 0;
       return;
     }
-    puVar4 = *(undefined1 **)(in_x0 + 0x10);
-    puVar5 = *(undefined1 **)(in_x0 + 0x20);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar4 = *(undefined1 **)(param_2 + 0x10);
+    puVar5 = *(undefined1 **)(param_2 + 0x20);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar6 = (long)puVar5 - (long)puVar4;
     if (uVar6 < 0xfffffffffffffff0) {
       if (uVar6 < 0x17) {
-        puVar2 = (undefined1 *)((long)in_x8 + 1);
-        *(char *)in_x8 = (char)((int)uVar6 << 1);
+        puVar2 = (undefined1 *)((long)param_1 + 1);
+        *(char *)param_1 = (char)((int)uVar6 << 1);
       }
       else {
         uVar3 = uVar6 + 0x10 & 0xfffffffffffffff0;
         puVar2 = (undefined1 *)operator_new(uVar3);
-        in_x8[1] = uVar6;
-        in_x8[2] = (ulong)puVar2;
-        *in_x8 = uVar3 | 1;
+        param_1[1] = uVar6;
+        param_1[2] = (ulong)puVar2;
+        *param_1 = uVar3 | 1;
       }
       for (; puVar4 != puVar5; puVar4 = puVar4 + 1) {
         *puVar2 = *puVar4;
@@ -914,28 +912,28 @@ LAB_00103f08:
     }
   }
   else {
-    puVar5 = *(undefined1 **)(in_x0 + 0x30);
-    puVar4 = *(undefined1 **)(in_x0 + 0x58);
-    if (*(undefined1 **)(in_x0 + 0x58) < puVar5) {
-      *(undefined1 **)(in_x0 + 0x58) = puVar5;
+    puVar5 = *(undefined1 **)(param_2 + 0x30);
+    puVar4 = *(undefined1 **)(param_2 + 0x58);
+    if (*(undefined1 **)(param_2 + 0x58) < puVar5) {
+      *(undefined1 **)(param_2 + 0x58) = puVar5;
       puVar4 = puVar5;
     }
-    puVar5 = *(undefined1 **)(in_x0 + 0x28);
-    *in_x8 = 0;
-    in_x8[1] = 0;
-    in_x8[2] = 0;
+    puVar5 = *(undefined1 **)(param_2 + 0x28);
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
     uVar6 = (long)puVar4 - (long)puVar5;
     if (uVar6 < 0xfffffffffffffff0) {
       if (uVar6 < 0x17) {
-        puVar2 = (undefined1 *)((long)in_x8 + 1);
-        *(char *)in_x8 = (char)((int)uVar6 << 1);
+        puVar2 = (undefined1 *)((long)param_1 + 1);
+        *(char *)param_1 = (char)((int)uVar6 << 1);
       }
       else {
         uVar3 = uVar6 + 0x10 & 0xfffffffffffffff0;
         puVar2 = (undefined1 *)operator_new(uVar3);
-        in_x8[1] = uVar6;
-        in_x8[2] = (ulong)puVar2;
-        *in_x8 = uVar3 | 1;
+        param_1[1] = uVar6;
+        param_1[2] = (ulong)puVar2;
+        *param_1 = uVar3 | 1;
       }
       for (; puVar5 != puVar4; puVar5 = puVar5 + 1) {
         *puVar2 = *puVar5;
@@ -974,7 +972,7 @@ LAB_00103fa4:
 }
 
 
-// ==== 00103f28  string<decltype(nullptr)>  size=172
+// ==== 00103f28  std::string::string<decltype(nullptr)>  size=172
 
 /* std::string::string<decltype(nullptr)>(char const*) */
 
@@ -1011,4 +1009,5 @@ LAB_00103fa4:
   __dest[__n] = (string)0x0;
   return;
 }
+
 
