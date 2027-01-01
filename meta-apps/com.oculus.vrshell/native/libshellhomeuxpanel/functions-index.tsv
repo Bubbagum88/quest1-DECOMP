@@ -1,345 +1,234 @@
-address	name	size	file
-000141a0	entry	24	part001.c
-000141b0	FUN_000141b0	4	part001.c
-000141b4	_FINI_0	4	part001.c
-000141f4	_INIT_0	68	part001.c
-00014250	_INIT_1	68	part001.c
-000142ac	_INIT_2	68	part001.c
-00014308	_INIT_3	68	part001.c
-00014364	_INIT_4	82	part001.c
-000143d0	_INIT_5	80	part001.c
-0001442c	src_ShellHomeUXPanel__0001442c	392	part001.c
-00014648	FUN_00014648	392	part001.c
-00014918	FUN_00014918	276	part001.c
-00014a50	FUN_00014a50	56	part001.c
-00014a80	FUN_00014a80	48	part001.c
-00014ab4	FUN_00014ab4	54	part001.c
-00014aea	FUN_00014aea	44	part001.c
-00014b0c	FUN_00014b0c	740	part001.c
-00014e9c	Java_com_oculus_panelapp_shellhomeux_ShellHomeUXPanelApp_nativeCreateInstance	42	part001.c
-00014ed4	FUN_00014ed4	8	part001.c
-00014edc	FUN_00014edc	284	part001.c
-0001500a	FUN_0001500a	34	part001.c
-00015034	FUN_00015034	208	part001.c
-00015174	FUN_00015174	46	part001.c
-000151a8	FUN_000151a8	270	part001.c
-000152b8	FUN_000152b8	152	part001.c
-00015368	FUN_00015368	66	part001.c
-000153aa	FUN_000153aa	14	part001.c
-000153c6	FUN_000153c6	4	part001.c
-000153f8	FUN_000153f8	46	part001.c
-0001542c	FUN_0001542c	208	part001.c
-000154fc	FUN_000154fc	40	part001.c
-00015528	FUN_00015528	46	part001.c
-0001555c	FUN_0001555c	208	part001.c
-0001562c	FUN_0001562c	40	part001.c
-00015658	FUN_00015658	46	part001.c
-0001568c	FUN_0001568c	182	part001.c
-00015770	FUN_00015770	46	part001.c
-000157a4	FUN_000157a4	236	part001.c
-00015890	FUN_00015890	92	part001.c
-000158ec	FUN_000158ec	28	part001.c
-00015908	src_RuntimeReflectIPC__00015908	618	part001.c
-00015c14	FUN_00015c14	1000	part001.c
-0001612a	FUN_0001612a	48	part001.c
-0001615a	FUN_0001615a	2	part001.c
-0001615c	FUN_0001615c	496	part001.c
-00016370	src_RuntimeReflectIPC__00016370	1182	part001.c
-000168d8	FUN_000168d8	76	part001.c
-00016930	FUN_00016930	82	part001.c
-000169a6	FUN_000169a6	162	part001.c
-00016a48	FUN_00016a48	50	part001.c
-00016a84	FUN_00016a84	18	part001.c
-00016a9c	FUN_00016a9c	42	part001.c
-00016af8	FUN_00016af8	60	part001.c
-00016b48	FUN_00016b48	54	part001.c
-00016b84	FUN_00016b84	172	part001.c
-00016c3c	FUN_00016c3c	436	part001.c
-00016e2a	FUN_00016e2a	538	part001.c
-0001704c	FUN_0001704c	32	part001.c
-0001708c	src_PanelUtil_JNI__0001708c	740	part001.c
-000173f4	FUN_000173f4	30	part001.c
-00017412	FUN_00017412	30	part001.c
-00017430	src_PanelUtil_JNI__00017430	230	part001.c
-00017554	FUN_00017554	30	part001.c
-00017574	FUN_00017574	128	part001.c
-00017634	FUN_00017634	346	part001.c
-000177c8	FUN_000177c8	200	part001.c
-000178d8	FUN_000178d8	54	part001.c
-00017978	FUN_00017978	132	part001.c
-00017a38	src_RuntimeReflect__00017a38	634	part001.c
-00017d20	FUN_00017d20	60	part001.c
-00017d60	FUN_00017d60	66	part001.c
-00017da8	FUN_00017da8	56	part001.c
-00017de0	FUN_00017de0	660	part001.c
-00018074	FUN_00018074	434	part001.c
-00018238	FUN_00018238	318	part001.c
-00018470	FUN_00018470	16	part001.c
-00018480	FUN_00018480	274	part001.c
-00018594	FUN_00018594	560	part001.c
-00018844	FUN_00018844	764	part001.c
-00018b5e	FUN_00018b5e	734	part001.c
-00018e44	_INIT_6	182	part001.c
-00018f38	FUN_00018f38	116	part001.c
-00018fe8	FUN_00018fe8	208	part001.c
-000190dc	FUN_000190dc	82	part001.c
-00019134	FUN_00019134	182	part001.c
-0001922c	FUN_0001922c	16	part001.c
-0001923c	FUN_0001923c	162	part001.c
-000192e0	_INIT_7	64	part001.c
-00019328	FUN_00019328	162	part001.c
-000193f8	FUN_000193f8	372	part001.c
-00019584	FUN_00019584	24	part001.c
-000195a8	FUN_000195a8	298	part001.c
-000196f4	FUN_000196f4	216	part001.c
-000197cc	FUN_000197cc	128	part001.c
-0001988c	FUN_0001988c	224	part001.c
-00019994	FUN_00019994	240	part001.c
-00019ac8	FUN_00019ac8	198	part001.c
-00019bdc	FUN_00019bdc	258	part001.c
-00019ce0	FUN_00019ce0	474	part001.c
-00019f14	FUN_00019f14	120	part001.c
-00019fc0	FUN_00019fc0	518	part001.c
-0001a220	FUN_0001a220	116	part001.c
-0001a2d0	FUN_0001a2d0	690	part001.c
-0001a5f8	FUN_0001a5f8	126	part001.c
-0001a6ac	FUN_0001a6ac	210	part001.c
-0001a7b4	FUN_0001a7b4	292	part001.c
-0001a8d8	FUN_0001a8d8	474	part001.c
-0001aaac	FUN_0001aaac	120	part001.c
-0001ab58	FUN_0001ab58	236	part001.c
-0001ac64	src_RuntimeIPCApi__0001ac64	164	part001.c
-0001ad54	FUN_0001ad54	58	part001.c
-0001adb8	FUN_0001adb8	58	part001.c
-0001ae1c	FUN_0001ae1c	62	part001.c
-0001ae84	FUN_0001ae84	62	part001.c
-0001aeec	FUN_0001aeec	80	part001.c
-0001af64	FUN_0001af64	70	part001.c
-0001afd4	FUN_0001afd4	70	part001.c
-0001b044	FUN_0001b044	72	part001.c
-0001b0b4	FUN_0001b0b4	72	part001.c
-0001b124	FUN_0001b124	72	part001.c
-0001b194	FUN_0001b194	72	part001.c
-0001b204	FUN_0001b204	68	part001.c
-0001b270	FUN_0001b270	72	part001.c
-0001b2e0	FUN_0001b2e0	68	part001.c
-0001b34c	FUN_0001b34c	72	part001.c
-0001b3bc	FUN_0001b3bc	68	part001.c
-0001b428	FUN_0001b428	64	part001.c
-0001b490	FUN_0001b490	68	part001.c
-0001b4fc	FUN_0001b4fc	60	part001.c
-0001b560	FUN_0001b560	68	part001.c
-0001b5cc	FUN_0001b5cc	60	part001.c
-0001b630	FUN_0001b630	80	part001.c
-0001b6a8	FUN_0001b6a8	64	part001.c
-0001b710	FUN_0001b710	60	part001.c
-0001b774	FUN_0001b774	60	part001.c
-0001b7d8	FUN_0001b7d8	68	part001.c
-0001b844	FUN_0001b844	886	part001.c
-0001bd34	FUN_0001bd34	9102	part001.c
-0001ed94	FUN_0001ed94	24	part001.c
-0001edb8	FUN_0001edb8	24	part001.c
-0001eddc	FUN_0001eddc	24	part001.c
-0001ee00	FUN_0001ee00	24	part001.c
-0001ee24	FUN_0001ee24	24	part001.c
-0001ee48	FUN_0001ee48	24	part001.c
-0001ee6c	FUN_0001ee6c	24	part001.c
-0001ee90	FUN_0001ee90	24	part001.c
-0001eeb4	FUN_0001eeb4	24	part001.c
-0001eed8	FUN_0001eed8	24	part001.c
-0001eefc	FUN_0001eefc	24	part001.c
-0001ef20	FUN_0001ef20	24	part001.c
-0001ef44	FUN_0001ef44	24	part001.c
-0001ef68	FUN_0001ef68	24	part001.c
-0001ef8c	FUN_0001ef8c	24	part001.c
-0001efb0	FUN_0001efb0	24	part001.c
-0001efd4	FUN_0001efd4	24	part001.c
-0001eff8	FUN_0001eff8	24	part001.c
-0001f01c	FUN_0001f01c	24	part001.c
-0001f040	FUN_0001f040	24	part001.c
-0001f064	FUN_0001f064	24	part001.c
-0001f088	FUN_0001f088	24	part001.c
-0001f0ac	FUN_0001f0ac	24	part001.c
-0001f0d0	FUN_0001f0d0	24	part001.c
-0001f0f4	FUN_0001f0f4	24	part001.c
-0001f118	FUN_0001f118	24	part001.c
-0001f13c	FUN_0001f13c	24	part001.c
-0001f160	FUN_0001f160	24	part001.c
-0001f184	FUN_0001f184	24	part001.c
-0001f1a8	FUN_0001f1a8	24	part001.c
-0001f1cc	FUN_0001f1cc	24	part001.c
-0001f1f0	FUN_0001f1f0	24	part001.c
-0001f214	FUN_0001f214	24	part001.c
-0001f238	FUN_0001f238	24	part001.c
-0001f25c	FUN_0001f25c	24	part001.c
-0001f280	FUN_0001f280	24	part001.c
-0001f2a4	FUN_0001f2a4	24	part001.c
-0001f2c8	FUN_0001f2c8	24	part001.c
-0001f2ec	FUN_0001f2ec	24	part001.c
-0001f310	FUN_0001f310	24	part001.c
-0001f334	FUN_0001f334	24	part001.c
-0001f358	FUN_0001f358	24	part001.c
-0001f37c	FUN_0001f37c	24	part001.c
-0001f3a0	FUN_0001f3a0	24	part001.c
-0001f3c4	FUN_0001f3c4	24	part001.c
-0001f3e8	FUN_0001f3e8	24	part001.c
-0001f40c	FUN_0001f40c	24	part001.c
-0001f430	FUN_0001f430	24	part001.c
-0001f454	FUN_0001f454	24	part001.c
-0001f478	FUN_0001f478	24	part001.c
-0001f49c	FUN_0001f49c	24	part001.c
-0001f4c0	FUN_0001f4c0	24	part001.c
-0001f4e4	FUN_0001f4e4	24	part001.c
-0001f508	FUN_0001f508	24	part001.c
-0001f52c	FUN_0001f52c	24	part001.c
-0001f550	FUN_0001f550	24	part001.c
-0001f574	FUN_0001f574	24	part001.c
-0001f598	FUN_0001f598	24	part001.c
-0001f5bc	FUN_0001f5bc	24	part001.c
-0001f5e0	FUN_0001f5e0	24	part001.c
-0001f604	FUN_0001f604	24	part001.c
-0001f628	FUN_0001f628	24	part001.c
-0001f64c	FUN_0001f64c	24	part001.c
-0001f670	FUN_0001f670	24	part001.c
-0001f694	FUN_0001f694	24	part001.c
-0001f6b8	FUN_0001f6b8	24	part001.c
-0001f6dc	FUN_0001f6dc	24	part001.c
-0001f700	FUN_0001f700	24	part001.c
-0001f724	FUN_0001f724	24	part001.c
-0001f748	FUN_0001f748	24	part001.c
-0001f76c	FUN_0001f76c	24	part001.c
-0001f790	FUN_0001f790	24	part001.c
-0001f7b4	FUN_0001f7b4	24	part001.c
-0001f7d8	FUN_0001f7d8	24	part001.c
-0001f7fc	FUN_0001f7fc	24	part001.c
-0001f840	FUN_0001f840	26	part001.c
-0001f908	FUN_0001f908	26	part001.c
-0001f930	FUN_0001f930	30	part001.c
-0001f97c	FUN_0001f97c	24	part001.c
-0001f9a0	FUN_0001f9a0	24	part001.c
-0001f9c4	FUN_0001f9c4	26	part001.c
-0001f9ec	FUN_0001f9ec	26	part001.c
-0001fa34	FUN_0001fa34	206	part001.c
-0001fb4c	FUN_0001fb4c	306	part001.c
-0001fc8c	FUN_0001fc8c	28	part001.c
-0001fca8	FUN_0001fca8	36	part001.c
-0001fccc	FUN_0001fccc	36	part001.c
-0001fcf0	memcpy	4	part001.c
-0001fd00	FUN_0001fd00	20	part001.c
-0001fd08	FUN_0001fd08	16	part001.c
-0001fd18	FUN_0001fd18	76	part001.c
-0001ff68	memcpy	12	part001.c
-0001ffb0	__cxa_atexit	12	part001.c
-0001ffd0	__wrap___cxa_guard_acquire	12	part001.c
-0001ffe0	__wrap___cxa_guard_release	12	part001.c
-0001fff0	AndroidPanelApp	12	part001.c
-00020000	__wrap__Znwj	12	part001.c
-00020010	__wrap__ZdlPv	12	part001.c
-00020020	__release_weak	12	part001.c
-00020030	__stack_chk_fail	12	part001.c
-00020040	~AndroidPanelApp	12	part001.c
-00020050	__wrap__Unwind_Resume	12	part001.c
-00020070	Destroy	12	part001.c
-00020090	__android_log_print	12	part001.c
-000200a0	__wrap__ZdaPv	12	part001.c
-000200b0	__wrap___cxa_begin_catch	12	part001.c
-000200c0	__wrap__ZSt9terminatev	12	part001.c
-000200e0	__wrap___cxa_allocate_exception	12	part001.c
-000200f0	__wrap___cxa_throw	12	part001.c
-00020100	__wrap__ZNSt9exceptionD2Ev	12	part001.c
-00020110	~__shared_weak_count	12	part001.c
-00020120	abort	12	part001.c
-00020140	strlen	12	part001.c
-00020150	__throw_length_error	12	part001.c
-00020160	__throw_length_error	12	part001.c
-00020170	__wrap___cxa_free_exception	12	part001.c
-00020180	__wrap__ZNSt11logic_errorC2EPKc	12	part001.c
-00020190	__wrap__Znaj	12	part001.c
-000201a0	ceilf	12	part001.c
-000201b0	__next_prime	12	part001.c
-000201c0	_Exit	12	part001.c
-000201d0	append	12	part001.c
-000201e0	strcmp	12	part001.c
-000201f0	append	12	part001.c
-00020200	basic_string	12	part001.c
-00020210	memcmp	12	part001.c
-00020220	getuid	12	part001.c
-00020230	to_string	12	part001.c
-00020240	insert	12	part001.c
-00020250	assign	12	part001.c
-00020260	mprotect	12	part001.c
-00020270	dlopen	12	part001.c
-00020280	dlsym	12	part001.c
-00020290	android_dlopen_ext	12	part001.c
-000202a0	vsnprintf	12	part001.c
-000202b0	__android_log_vprint	12	part001.c
-000202c0	malloc	12	part001.c
-000202d0	__android_log_write	12	part001.c
-000202e0	free	12	part001.c
-000202f0	__android_log_assert	12	part001.c
-00020300	__vsnprintf_chk	12	part001.c
-00020310	memcpy	12	part001.c
-00026000	__cxa_atexit	1	part001.c
-00026004	__cxa_finalize	1	part001.c
-00026008	__register_atfork	1	part001.c
-0002600c	_Exit	1	part001.c
-00026010	Java_frame	1	part001.c
-00026014	HandleGenericMessage	1	part001.c
-00026018	Frame	1	part001.c
-0002601c	Destroy	1	part001.c
-00026020	Configure	1	part001.c
-00026024	AndroidPanelApp	1	part001.c
-00026028	~AndroidPanelApp	1	part001.c
-0002602c	__get_deleter	1	part001.c
-00026030	__throw_length_error	1	part001.c
-00026034	__throw_length_error	1	part001.c
-00026038	__next_prime	1	part001.c
-0002603c	~basic_string	1	part001.c
-00026040	__release_weak	1	part001.c
-00026044	~__shared_weak_count	1	part001.c
-00026048	__android_log_print	1	part001.c
-0002604c	__stack_chk_fail	1	part001.c
-00026054	abort	1	part001.c
-00026058	ceilf	1	part001.c
-0002605c	strlen	1	part001.c
-00026060	append	1	part001.c
-00026064	append	1	part001.c
-00026068	basic_string	1	part001.c
-0002606c	memcmp	1	part001.c
-00026070	strcmp	1	part001.c
-00026074	assign	1	part001.c
-00026078	insert	1	part001.c
-0002607c	to_string	1	part001.c
-00026080	getuid	1	part001.c
-00026084	android_dlopen_ext	1	part001.c
-00026088	dlopen	1	part001.c
-0002608c	dlsym	1	part001.c
-00026090	mprotect	1	part001.c
-00026094	__android_log_assert	1	part001.c
-00026098	__android_log_vprint	1	part001.c
-0002609c	__android_log_write	1	part001.c
-000260a0	__vsnprintf_chk	1	part001.c
-000260a4	free	1	part001.c
-000260a8	malloc	1	part001.c
-000260ac	vsnprintf	1	part001.c
-000260b4	__wrap___cxa_begin_catch	1	part001.c
-000260c0	__wrap___cxa_allocate_exception	1	part001.c
-000260c4	__wrap___cxa_guard_release	1	part001.c
-000260c8	__wrap__ZdlPv	1	part001.c
-000260cc	__wrap__ZdaPv	1	part001.c
-000260d0	__wrap__ZNKSt9exception4whatEv	1	part001.c
-000260d4	__wrap__ZNSt9exceptionD2Ev	1	part001.c
-000260d8	__wrap___cxa_guard_abort	1	part001.c
-000260dc	__wrap___cxa_pure_virtual	1	part001.c
-000260e4	__wrap___gxx_personality_v0	1	part001.c
-000260e8	__wrap__Unwind_Resume	1	part001.c
-000260ec	__wrap___cxa_throw	1	part001.c
-000260f0	__wrap___cxa_free_exception	1	part001.c
-000260f4	__wrap__Znaj	1	part001.c
-000260f8	__wrap__Znwj	1	part001.c
-000260fc	__wrap__ZSt9terminatev	1	part001.c
-00026104	__wrap__ZNSt11logic_errorC2EPKc	1	part001.c
-00026108	__wrap__ZNSt12length_errorD1Ev	1	part001.c
-0002610c	__wrap___cxa_guard_acquire	1	part001.c
-00026110	memcpy	1	part001.c
-00026114	memset	1	part001.c
+address	name	size	chunk	strings_referenced
+000141a0	entry	24	part001.c	
+000141b0	FUN_000141b0	4	part001.c	
+000141f4	_INIT_0	68	part001.c	
+00014250	_INIT_1	68	part001.c	
+000142ac	_INIT_2	68	part001.c	
+00014308	_INIT_3	68	part001.c	
+00014364	_INIT_4	82	part001.c	
+000143d0	_INIT_5	80	part001.c	
+0001442c	src_ShellHomeUXPanel__0001442c	392	part001.c	"arvr/apps/SystemShell/PanelApps/ShellHomeUX/cpp/ShellHomeUXPanel.cpp" | "ShellEnvIPC connected" | "com/oculus/panelapp/shellhomeux/model/NametagDefinition" | "ShellEnvIPC failed to connect"
+00014648	FUN_00014648	392	part001.c	"setNametags" | "copresenceConnectionState" | "setCollisionShapes" | "activatePortal" | "setAnchors"
+00014918	FUN_00014918	276	part001.c	
+00014a50	FUN_00014a50	56	part001.c	
+00014a80	FUN_00014a80	48	part001.c	
+00014ab4	FUN_00014ab4	54	part001.c	
+00014aea	FUN_00014aea	44	part001.c	
+00014b0c	FUN_00014b0c	740	part001.c	"REFLECT [RUNTIMEIPC]" | "PollAndHandleClientEvents: Invalid version: %i"
+00014e9c	Java_com_oculus_panelapp_shellhomeux_ShellHomeUXPanelApp_nativeCreateInstance	42	part001.c	
+00014ed4	FUN_00014ed4	8	part001.c	
+00014edc	FUN_00014edc	284	part001.c	
+0001500a	FUN_0001500a	34	part001.c	
+00015034	FUN_00015034	208	part001.c	
+00015174	FUN_00015174	46	part001.c	
+000151a8	FUN_000151a8	270	part001.c	
+000152b8	FUN_000152b8	152	part001.c	"REFLECT [RUNTIMEIPC]" | "Not allowed to read past cursor offset: %zu required: %zu" | "Not allowed to write past cursor offset: %zu required: %zu" | "Buffer capacity is not large enough for serialized data. Capacity at: %zu and size required: %zu"
+00015368	FUN_00015368	38	part001.c	
+000153aa	FUN_000153aa	14	part001.c	
+000153c6	reflect::TypeInfo_StdArray<float,16u>::vfunction2	4	part001.c	
+000153f8	FUN_000153f8	46	part001.c	
+0001542c	FUN_0001542c	208	part001.c	
+000154fc	FUN_000154fc	40	part001.c	
+00015528	FUN_00015528	46	part001.c	
+0001555c	FUN_0001555c	208	part001.c	
+0001562c	FUN_0001562c	40	part001.c	
+00015658	FUN_00015658	46	part001.c	
+0001568c	FUN_0001568c	182	part001.c	
+00015770	FUN_00015770	46	part001.c	
+000157a4	FUN_000157a4	236	part001.c	
+00015890	FUN_00015890	92	part001.c	
+000158ec	FUN_000158ec	28	part001.c	
+00015908	src_RuntimeReflectIPC__00015908	618	part001.c	"requestUILayerContent" | "REFLECT [RUNTIMEIPC]" | "CallServerRPC FAILED: %s. Error Code: %d" | "!IsClientValid: %s" | "FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(2621): \"Header checksum failed. This m
+00015c14	FUN_00015c14	1000	part001.c	"NoResponse"
+000160c8	reflect::TypeInfo::vfunction3	1	part001.c	
+00016122	reflect::TypeInfo::vfunction4	4	part001.c	
+00016126	reflect::TypeInfo::vfunction5	4	part001.c	
+0001612a	FUN_0001612a	48	part001.c	
+0001615a	reflect::TypeInfo::vfunction1	2	part001.c	
+0001615c	FUN_0001615c	496	part001.c	
+00016370	src_RuntimeReflectIPC__00016370	1182	part001.c	"::RIPC_NS::InvalidResponse" | "REFLECT [RUNTIMEIPC]" | "FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflectIPC.h(530): \"CallServerRPC: Invalid Response
+000168d8	FUN_000168d8	76	part001.c	
+00016930	FUN_00016930	82	part001.c	
+000169a4	reflect::TypeInfo::vfunction2	2	part001.c	
+000169a6	FUN_000169a6	162	part001.c	
+00016a48	FUN_00016a48	36	part001.c	
+00016a84	FUN_00016a84	18	part001.c	
+00016a9c	FUN_00016a9c	42	part001.c	
+00016af8	FUN_00016af8	60	part001.c	
+00016b48	FUN_00016b48	54	part001.c	
+00016b84	FUN_00016b84	172	part001.c	
+00016c3c	FUN_00016c3c	436	part001.c	
+00016e2a	FUN_00016e2a	538	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+0001704c	FUN_0001704c	32	part001.c	
+0001708c	src_PanelUtil_JNI__0001708c	740	part001.c	"<init>" | "(Ljava/lang/String;Ljava/lang/String;ZZIJLjava/lang/String;)V" | "Check failed at %s:%d: %s" | "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h" | "methodId" | "updateNametags" | "([Lcom/oculus/panelapp/shellhomeux/model/NametagDefinition;Z)V"
+000173f4	FUN_000173f4	30	part001.c	
+00017412	FUN_00017412	30	part001.c	
+00017430	src_PanelUtil_JNI__00017430	230	part001.c	"java/lang/Thread" | "Check failed at %s:%d: %s" | "arvr/apps/SystemShell/SDK/headers/PanelUtil_JNI.h" | "threadClass" | "currentThread" | "()Ljava/lang/Thread;" | "methodIDCurrentThread" | "dispatchUncaughtException" | "(Ljava/lang/Throwable;)V" | "methodIDDispatchUncaughtException"
+00017554	FUN_00017554	30	part001.c	
+00017574	FUN_00017574	128	part001.c	"AnchorDefinition"
+00017634	reflect::TypeInfo_StdString::TypeInfo_StdString_Constructor_or_Destructor	346	part001.c	"transform" | "std::string"
+000177c8	reflect::TypeInfo_StdVector<shellenv_ipc::anchor::AnchorDefinition>::TypeInfo_StdVector<shellenv_ipc::anchor::AnchorDefinition>	200	part001.c	"AnchorDefinitions" | "anchors" | "std::vector<>"
+000178d8	FUN_000178d8	54	part001.c	
+00017978	reflect::TypeInfo_Struct::TypeInfo_Struct	132	part001.c	
+00017a38	src_RuntimeReflect__00017a38	634	part001.c	"REFLECT [RUNTIMEIPC]" | "Duplicate member names: struct = %s, member = %s" | "FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflect.h(678): \"Member already exists! Verify stru | "Hash collision in struct %s, members %s (hash = %x) and %s (hash = %x)" | "FATAL@ arvr/first-party/sdks/internal/RuntimeIPCApi/Include/RuntimeReflect.h(689): \"Member already exists! Rename to a
+00017d20	reflect::TypeInfo_Struct::TypeInfo_Struct	60	part001.c	
+00017d60	reflect::TypeInfo_Struct::TypeInfo_Struct_Constructor_or_Destructor	66	part001.c	
+00017da8	reflect::TypeInfo_Struct::vfunction4	56	part001.c	
+00017de0	reflect::TypeInfo_Struct::vfunction6	660	part001.c	
+00018074	FUN_00018074	434	part001.c	
+00018234	reflect::TypeInfo_StdString::vfunction4	4	part001.c	
+00018238	reflect::TypeInfo_StdString::vfunction6	318	part001.c	
+00018378	reflect::TypeInfo_StdVector<shellenv_ipc::collision::CollisionShapeDefinition>::vfunction3	180	part001.c	"std::vector<"
+00018470	reflect::TypeInfo_StdVector<shellenv_ipc::collision::CollisionShapeDefinition>::vfunction4	16	part001.c	
+00018480	reflect::TypeInfo_StdVector<shellenv_ipc::anchor::AnchorDefinition>::vfunction6	274	part001.c	
+00018594	FUN_00018594	560	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00018844	FUN_00018844	764	part001.c	
+00018b5e	FUN_00018b5e	734	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00018e44	_INIT_6	182	part001.c	
+00018f38	FUN_00018f38	116	part001.c	"Mat44"
+00018fe8	reflect::TypeInfo_StdArray<float,16u>::TypeInfo_StdArray<float,16u>_Constructor_or_Destructor	208	part001.c	"std::array<>" | "float"
+000190dc	FUN_000190dc	82	part001.c	
+00019134	reflect::TypeInfo_StdArray<float,16u>::vfunction3	182	part001.c	"std::array<"
+0001922c	reflect::TypeInfo_StdArray<float,16u>::vfunction4	16	part001.c	
+0001923c	reflect::TypeInfo_StdArray<float,16u>::vfunction6	162	part001.c	
+000192e0	_INIT_7	64	part001.c	
+00019328	FUN_00019328	162	part001.c	"shellenvipc-" | "com.oculus.shellenv"
+000193f8	FUN_000193f8	372	part001.c	"REFLECT [RUNTIMEIPC]" | "InitClientInternal: Already initialized" | "F\th\nj" | "FinalizeConnection: localClientId != ClientId: %u, %u"
+00019584	FUN_00019584	24	part001.c	
+000195a8	FUN_000195a8	298	part001.c	"REFLECT [RUNTIMEIPC]" | "HandleSystemEvent: ClientId already valid: %u, %u" | "ipc_GetCustomServerData failed" | "ipc_GetCustomServerData size mismatch: %i, %i" | "HandleSystemEvent: DetermineServerVersion FAILED: %u"
+000196f4	FUN_000196f4	216	part001.c	
+000197cc	FUN_000197cc	128	part001.c	"CollisionShapeID"
+0001988c	reflect::TypeInfo_StdString::TypeInfo_StdString_Constructor_or_Destructor	224	part001.c	"namespaceName" | "std::string"
+00019994	FUN_00019994	240	part001.c	"CollisionShapeDefinition" | "transform" | "shapeType" | "collisionShapeID" | "uint32_t"
+00019ac8	reflect::TypeInfo_StdVector<shellenv_ipc::collision::CollisionShapeDefinition>::TypeInfo_StdVector<shellenv_ipc::collision::CollisionShapeDefinition>	198	part001.c	"CollisionShapeDefinitions" | "shapes" | "std::vector<>"
+00019bdc	reflect::TypeInfo_StdVector<shellenv_ipc::collision::CollisionShapeDefinition>::vfunction6	258	part001.c	
+00019ce0	FUN_00019ce0	474	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+00019f14	FUN_00019f14	120	part001.c	
+00019fc0	reflect::TypeInfo_StdString::TypeInfo_StdString_Constructor_or_Destructor	518	part001.c	"needUIRendering" | "customAvatar" | "serverAssignedSpawnPoint" | "destinationConnectionGuid" | "destinationUri" | "connectionState" | "uint32_t" | "std::string"
+0001a220	FUN_0001a220	116	part001.c	
+0001a2d0	reflect::TypeInfo_StdString::TypeInfo_StdString_Constructor_or_Destructor	690	part001.c	"userId" | "content" | "aliasIcon" | "passthroughVisible" | "isCasting" | "handleText" | "aliasText" | "std::string" | "uint64_t"
+0001a5f8	FUN_0001a5f8	126	part001.c	"NametagDefinitions"
+0001a6ac	reflect::TypeInfo_StdVector<shellenv_ipc::copresence::NametagDefinition>::TypeInfo_StdVector<shellenv_ipc::copresence::NametagDefinition>_Constructor_or_Destructor	210	part001.c	"debugMode" | "nametags" | "std::vector<>"
+0001a7b4	reflect::TypeInfo_StdVector<shellenv_ipc::copresence::NametagDefinition>::vfunction6	292	part001.c	
+0001a8d8	FUN_0001a8d8	474	part001.c	"allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size"
+0001aaac	FUN_0001aaac	120	part001.c	"PortalActivation"
+0001ab58	reflect::TypeInfo_StdString::TypeInfo_StdString_Constructor_or_Destructor	236	part001.c	"launchingApp" | "package" | "std::string"
+0001ac64	src_RuntimeIPCApi__0001ac64	164	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: IPC Service API Loader Version: %s" | "38 Mar 11 2023 20:16:54" | "RuntimeIPC: Loader: libruntimeipcapi.so version doesn't match the RuntimeIPCApi.h header version (%d != %d). Please ens
+0001ad54	FUN_0001ad54	58	part001.c	
+0001adb8	FUN_0001adb8	58	part001.c	
+0001ae1c	FUN_0001ae1c	62	part001.c	
+0001ae84	FUN_0001ae84	62	part001.c	
+0001aeec	FUN_0001aeec	80	part001.c	
+0001af64	FUN_0001af64	70	part001.c	
+0001afd4	FUN_0001afd4	70	part001.c	
+0001b044	FUN_0001b044	72	part001.c	
+0001b0b4	FUN_0001b0b4	72	part001.c	
+0001b124	FUN_0001b124	72	part001.c	
+0001b194	FUN_0001b194	72	part001.c	
+0001b204	FUN_0001b204	68	part001.c	
+0001b270	FUN_0001b270	72	part001.c	
+0001b2e0	FUN_0001b2e0	68	part001.c	
+0001b34c	FUN_0001b34c	72	part001.c	
+0001b3bc	FUN_0001b3bc	68	part001.c	
+0001b428	FUN_0001b428	64	part001.c	
+0001b490	FUN_0001b490	68	part001.c	
+0001b4fc	FUN_0001b4fc	60	part001.c	
+0001b560	FUN_0001b560	68	part001.c	
+0001b5cc	FUN_0001b5cc	60	part001.c	
+0001b630	FUN_0001b630	80	part001.c	
+0001b6a8	FUN_0001b6a8	64	part001.c	
+0001b710	FUN_0001b710	60	part001.c	
+0001b774	FUN_0001b774	60	part001.c	
+0001b7d8	FUN_0001b7d8	68	part001.c	
+0001b844	FUN_0001b844	886	part001.c	"ipcLoader [RUNTIMEIPC]" | "Failed to make IPCVtable object read only" | "IPCVtable object is not page aligned"
+0001bd34	FUN_0001bd34	9102	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Fallback to dlopen: %s" | "libripcclient.oculus.so" | "ipc_Initialize" | "ipc_Shutdown" | "ipc_GetRuntimeVersion" | "ipc_EnsureServiceStarted" | "ipc_EnsureServiceStartedAsUser" | "ipc_RegisterServer" | "ipc_RegisterServerExt" | "ipc_UnregisterServer" | "ipc_ConnectToServer" | "ipc_ConnectToServerExt" | "ipc_DisconnectFromServer" | "ipc_CallServerRPC" | "ipc_CallServerRPC2" | "ipc_CallServerOneWayRPC" | "ipc_CallServerRPCAsync" | "ipc_GetCustomServerData" | "ipc_GetCustomClientData" | "ipc_SetCustomServerData" | "ipc_RegisterServerState" | "ipc_GetServerState" | "ipc_RegisterServerStateWithGroup" | "ipc_RegisterServerStateWithHistory" | "ipc_GetServerStateWithGroup" | "ipc_EnableServerStateGroup" | "ipc_SubscribeToServerStateNotifications" | "ipc_SubscribeToClientEventNotifications" | "ipc_SetServerStateCopyBegin" | "ipc_SetServerStateCopyEnd" | "ipc_SetServerStateCopy" | "ipc_SetServerStateHistoryCopyBegin" | "ipc_SetServerStateHistoryCopyEnd" | "ipc_SetServerStateHistoryCopy" | "ipc_GetServerStateHistoryIndex" | "ipc_IsServerStateWithHistory" | "ipc_GetServerStateCopy" | "ipc_GetServerStateHistoryCopy" | "ipc_GetServerStateMaxSize" | "ipc_GetServerStateHistorySize" | "ipc_GetServerStateBegin" | "ipc_GetServerStateEnd" | "ipc_RegisterClientState" | "ipc_FinalizeClientState" | "ipc_GetClientStateHandle" | "ipc_GetClientStateMaxSize" | "ipc_GetClientStateData" | "ipc_SetClientStateData" | "ipc_GetConnectedClientPackageName" | "ipc_RegisterServerSystemEventHandler" | "ipc_PostClientEvent" | "ipc_PollClientEvent" | "ipc_PostClientPrivateEvent" | "ipc_PollClientPrivateEvent" | "ipc_PollClientEvent2" | "ipc_SetFdAsClient" | "ipc_SetFdAsServer" | "ipc_GetFdAsClient" | "ipc_GetFdAsServer" | "ipc_SetSurfaceAsClient" | "ipc_SetSurfaceAsServer" | "ipc_GetSurfaceAsClient" | "ipc_GetSurfaceAsServer" | "ipc_SetBinderAsClient" | "ipc_SetBinderAsServer" | "ipc_GetBinderAsClient" | "ipc_GetBinderAsServer" | "ipc_FinalizeServerState" | "ipc_CheckClientPermission" | "ipc_SetClientOptions" | "ipc_GetClientOptions" | "ipc_SyncServerStateWithServer" | "ipc_GetServerStateName" | "ipc_GetServerStateGroupId" | "ipc_ServerConfigSetServerStateCapacity" | "ipc_IsClientConnected" | "ipc_IsThisRpcSampled" | "ipc_RecordRpcPerformance" | "ipc_GetTimestamp" | "ipc_SetSocketServerOptions" | "ipc_SetGlobalCustomOptions" | "ipc_SetServerPackageVersion" | "ipc_SetServerBuildType" | "ipc_SetClientBuildType" | "ipc_GetCpuTimestamp" | "ipc_GetCpuDurationNs" | "ipc_RecordRpcPerformance2" | "ipc_IsRpcTracingActive" | "ipc_IsRpcTracingForbidden" | "ipc_GetCurrentCallId" | "ipc_PushRpcTracingContext" | "ipc_PopRpcTracingContext" | "RuntimeIPC: Missing library: %s" | "RuntimeIPC: LibLoader: Missing API: %s"
+0001ed94	FUN_0001ed94	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_Initialize"
+0001edb8	FUN_0001edb8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_Shutdown"
+0001eddc	FUN_0001eddc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetRuntimeVersion"
+0001ee00	FUN_0001ee00	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_EnsureServiceStarted"
+0001ee24	FUN_0001ee24	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_EnsureServiceStartedAsUser"
+0001ee48	FUN_0001ee48	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServer"
+0001ee6c	FUN_0001ee6c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServerExt"
+0001ee90	FUN_0001ee90	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_UnregisterServer"
+0001eeb4	FUN_0001eeb4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_ConnectToServer"
+0001eed8	FUN_0001eed8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_ConnectToServerExt"
+0001eefc	FUN_0001eefc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_DisconnectFromServer"
+0001ef20	FUN_0001ef20	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_CallServerRPC"
+0001ef44	FUN_0001ef44	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_CallServerRPC2"
+0001ef68	FUN_0001ef68	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_CallServerOneWayRPC"
+0001ef8c	FUN_0001ef8c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_CallServerRPCAsync"
+0001efb0	FUN_0001efb0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetCustomServerData"
+0001efd4	FUN_0001efd4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetCustomClientData"
+0001eff8	FUN_0001eff8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetCustomServerData"
+0001f01c	FUN_0001f01c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServerState"
+0001f040	FUN_0001f040	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerState"
+0001f064	FUN_0001f064	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServerStateWithGroup"
+0001f088	FUN_0001f088	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServerStateWithHistory"
+0001f0ac	FUN_0001f0ac	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateWithGroup"
+0001f0d0	FUN_0001f0d0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_EnableServerStateGroup"
+0001f0f4	FUN_0001f0f4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SubscribeToServerStateNotifications"
+0001f118	FUN_0001f118	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SubscribeToClientEventNotifications"
+0001f13c	FUN_0001f13c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateCopyBegin"
+0001f160	FUN_0001f160	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateCopyEnd"
+0001f184	FUN_0001f184	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateCopy"
+0001f1a8	FUN_0001f1a8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateHistoryCopyBegin"
+0001f1cc	FUN_0001f1cc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateHistoryCopyEnd"
+0001f1f0	FUN_0001f1f0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetServerStateHistoryCopy"
+0001f214	FUN_0001f214	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateHistoryIndex"
+0001f238	FUN_0001f238	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_IsServerStateWithHistory"
+0001f25c	FUN_0001f25c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateCopy"
+0001f280	FUN_0001f280	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateHistoryCopy"
+0001f2a4	FUN_0001f2a4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateMaxSize"
+0001f2c8	FUN_0001f2c8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateHistorySize"
+0001f2ec	FUN_0001f2ec	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateBegin"
+0001f310	FUN_0001f310	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateEnd"
+0001f334	FUN_0001f334	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterClientState"
+0001f358	FUN_0001f358	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_FinalizeClientState"
+0001f37c	FUN_0001f37c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetClientStateHandle"
+0001f3a0	FUN_0001f3a0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetClientStateMaxSize"
+0001f3c4	FUN_0001f3c4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetClientStateData"
+0001f3e8	FUN_0001f3e8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetClientStateData"
+0001f40c	FUN_0001f40c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetConnectedClientPackageName"
+0001f430	FUN_0001f430	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_RegisterServerSystemEventHandler"
+0001f454	FUN_0001f454	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PostClientEvent"
+0001f478	FUN_0001f478	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PollClientEvent"
+0001f49c	FUN_0001f49c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PostClientPrivateEvent"
+0001f4c0	FUN_0001f4c0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PollClientPrivateEvent"
+0001f4e4	FUN_0001f4e4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PollClientEvent2"
+0001f508	FUN_0001f508	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetFdAsClient"
+0001f52c	FUN_0001f52c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetFdAsServer"
+0001f550	FUN_0001f550	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetFdAsClient"
+0001f574	FUN_0001f574	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetFdAsServer"
+0001f598	FUN_0001f598	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetSurfaceAsClient"
+0001f5bc	FUN_0001f5bc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetSurfaceAsServer"
+0001f5e0	FUN_0001f5e0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetSurfaceAsClient"
+0001f604	FUN_0001f604	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetSurfaceAsServer"
+0001f628	FUN_0001f628	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetBinderAsClient"
+0001f64c	FUN_0001f64c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetBinderAsServer"
+0001f670	FUN_0001f670	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetBinderAsClient"
+0001f694	FUN_0001f694	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetBinderAsServer"
+0001f6b8	FUN_0001f6b8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_FinalizeServerState"
+0001f6dc	FUN_0001f6dc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_CheckClientPermission"
+0001f700	FUN_0001f700	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SetClientOptions"
+0001f724	FUN_0001f724	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetClientOptions"
+0001f748	FUN_0001f748	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_SyncServerStateWithServer"
+0001f76c	FUN_0001f76c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateName"
+0001f790	FUN_0001f790	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetServerStateGroupId"
+0001f7b4	FUN_0001f7b4	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_ServerConfigSetServerStateCapacity"
+0001f7d8	FUN_0001f7d8	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_IsClientConnected"
+0001f7fc	FUN_0001f7fc	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_IsThisRpcSampled"
+0001f840	FUN_0001f840	26	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetTimestamp"
+0001f908	FUN_0001f908	26	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetCpuTimestamp"
+0001f930	FUN_0001f930	30	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetCpuDurationNs"
+0001f97c	FUN_0001f97c	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_IsRpcTracingActive"
+0001f9a0	FUN_0001f9a0	24	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_IsRpcTracingForbidden"
+0001f9c4	FUN_0001f9c4	26	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_GetCurrentCallId"
+0001f9ec	FUN_0001f9ec	26	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Loader: %s was called but missing from vtable!" | "ipc_PushRpcTracingContext"
+0001fa34	FUN_0001fa34	206	part001.c	"ipcLoader [RUNTIMEIPC]" | "RuntimeIPC: Using android_get_exported_namespace: %s" | "libripcclient.oculus.so" | "default" | "RuntimeIPC: android_get_exported_namespace SUCCESS: %s" | "RuntimeIPC: NOT using android_get_exported_namespace: %s" | "RuntimeIPC: android_get_exported_namespace FAILED: %s" | "android_get_exported_namespace"
+0001fb4c	FUN_0001fb4c	306	part001.c	"[SHUX] " | "Dropped message due to malloc(%d) failure."
+0001fc8c	FUN_0001fc8c	28	part001.c	
+0001fca8	FUN_0001fca8	36	part001.c	
+0001fccc	FUN_0001fccc	36	part001.c	
+0001fd00	FUN_0001fd00	20	part001.c	
+0001fd08	FUN_0001fd08	16	part001.c	
+0001fd18	FUN_0001fd18	76	part001.c	

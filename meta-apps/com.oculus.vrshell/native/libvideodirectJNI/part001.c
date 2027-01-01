@@ -1,4 +1,6 @@
-/* 00012600  entry */
+// libvideodirectJNI decompiled by Ghidra; functions in address order
+
+// ==== 00012600  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 00012610  FUN_00012610 */
+// ==== 00012610  FUN_00012610  size=4
 
 void FUN_00012610(void)
 
@@ -18,18 +19,7 @@ void FUN_00012610(void)
 }
 
 
-
-/* 00012614  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 00012654  FUN_00012654 */
+// ==== 00012654  FUN_00012654  size=370
 
 bool FUN_00012654(int param_1,int param_2)
 
@@ -149,8 +139,7 @@ bool FUN_00012654(int param_1,int param_2)
 }
 
 
-
-/* 000127e0  FUN_000127e0 */
+// ==== 000127e0  FUN_000127e0  size=180
 
 int FUN_000127e0(int param_1,int *param_2)
 
@@ -198,8 +187,7 @@ int FUN_000127e0(int param_1,int *param_2)
 }
 
 
-
-/* 000129a8  FUN_000129a8 */
+// ==== 000129a8  FUN_000129a8  size=22
 
 int FUN_000129a8(int param_1)
 
@@ -210,58 +198,58 @@ int FUN_000129a8(int param_1)
 }
 
 
+// ==== 000129be  FUN_000129be  size=26
 
-/* 000129be  FUN_000129be */
-
-int * FUN_000129be(int *param_1)
+undefined4 * FUN_000129be(undefined4 *param_1)
 
 {
+  void *pvVar1;
+  
   std::__ndk1::mutex::~mutex((mutex *)(param_1 + 4));
-  if (*param_1 != 0) {
-    param_1[1] = *param_1;
-    __wrap__ZdlPv();
+  pvVar1 = (void *)*param_1;
+  if (pvVar1 != (void *)0x0) {
+    param_1[1] = pvVar1;
+    operator_delete(pvVar1);
   }
   return param_1;
 }
 
 
+// ==== 000129d8  FUN_000129d8  size=54
 
-/* 000129d8  FUN_000129d8 */
-
-int * FUN_000129d8(int *param_1)
+undefined4 * FUN_000129d8(undefined4 *param_1)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = *param_1;
+  pvVar1 = (void *)*param_1;
   *param_1 = 0;
-  if (iVar1 != 0) {
-    if (*(int *)(iVar1 + 8) != 0) {
+  if (pvVar1 != (void *)0x0) {
+    if (*(int *)((int)pvVar1 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar1 + 8) = 0;
+      *(undefined4 *)((int)pvVar1 + 8) = 0;
     }
-    if (*(int *)(iVar1 + 0xc) != 0) {
+    if (*(int *)((int)pvVar1 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar1 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar1 + 0xc) = 0;
     }
-    if (*(int *)(iVar1 + 0x10) != 0) {
+    if (*(int *)((int)pvVar1 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar1);
+    operator_delete(pvVar1);
   }
   return param_1;
 }
 
 
-
-/* 00012a5c  FUN_00012a5c */
+// ==== 00012a5c  FUN_00012a5c  size=262
 
 int FUN_00012a5c(int param_1)
 
 {
-  uint uVar1;
+  void *pvVar1;
   uint uVar2;
-  int iVar3;
+  uint uVar3;
   undefined4 *puVar4;
   undefined4 *puVar6;
   bool bVar7;
@@ -271,41 +259,42 @@ int FUN_00012a5c(int param_1)
   std::__ndk1::mutex::~mutex((mutex *)(param_1 + 0x130));
   FUN_00014468(param_1 + 0x124,*(undefined4 **)(param_1 + 0x128));
   std::__ndk1::mutex::~mutex((mutex *)(param_1 + 0x120));
-  if (*(int *)(param_1 + 0x110) != 0) {
-    *(int *)(param_1 + 0x114) = *(int *)(param_1 + 0x110);
-    __wrap__ZdlPv();
+  pvVar1 = *(void **)(param_1 + 0x110);
+  if (pvVar1 != (void *)0x0) {
+    *(void **)(param_1 + 0x114) = pvVar1;
+    operator_delete(pvVar1);
   }
-  iVar3 = *(int *)(param_1 + 0x104);
+  pvVar1 = *(void **)(param_1 + 0x104);
   *(undefined4 *)(param_1 + 0x104) = 0;
-  if (iVar3 != 0) {
-    if (*(int *)(iVar3 + 8) != 0) {
+  if (pvVar1 != (void *)0x0) {
+    if (*(int *)((int)pvVar1 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar3 + 8) = 0;
+      *(undefined4 *)((int)pvVar1 + 8) = 0;
     }
-    if (*(int *)(iVar3 + 0xc) != 0) {
+    if (*(int *)((int)pvVar1 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar3 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar1 + 0xc) = 0;
     }
-    if (*(int *)(iVar3 + 0x10) != 0) {
+    if (*(int *)((int)pvVar1 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar3);
+    operator_delete(pvVar1);
   }
-  iVar3 = *(int *)(param_1 + 0x100);
+  pvVar1 = *(void **)(param_1 + 0x100);
   *(undefined4 *)(param_1 + 0x100) = 0;
-  if (iVar3 != 0) {
-    if (*(int *)(iVar3 + 8) != 0) {
+  if (pvVar1 != (void *)0x0) {
+    if (*(int *)((int)pvVar1 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar3 + 8) = 0;
+      *(undefined4 *)((int)pvVar1 + 8) = 0;
     }
-    if (*(int *)(iVar3 + 0xc) != 0) {
+    if (*(int *)((int)pvVar1 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar3 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar1 + 0xc) = 0;
     }
-    if (*(int *)(iVar3 + 0x10) != 0) {
+    if (*(int *)((int)pvVar1 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar3);
+    operator_delete(pvVar1);
   }
   std::__ndk1::mutex::~mutex((mutex *)(param_1 + 0x44));
   FUN_0001448c(param_1 + 0x2c);
@@ -314,24 +303,25 @@ int FUN_00012a5c(int param_1)
   if (*(undefined4 **)(param_1 + 0x30) != puVar6) {
     do {
       puVar5 = puVar4 + 1;
-      __wrap__ZdlPv(*puVar4);
+      operator_delete((void *)*puVar4);
       puVar4 = puVar5;
     } while (puVar6 != puVar5);
-    uVar2 = *(uint *)(param_1 + 0x30);
-    uVar1 = *(uint *)(param_1 + 0x34);
-    bVar7 = uVar1 != uVar2;
+    uVar3 = *(uint *)(param_1 + 0x30);
+    uVar2 = *(uint *)(param_1 + 0x34);
+    bVar7 = uVar2 != uVar3;
     if (bVar7) {
-      uVar2 = (uVar1 - uVar2) - 4;
+      uVar3 = (uVar2 - uVar3) - 4;
     }
     if (bVar7) {
-      uVar1 = uVar1 + ~(uVar2 >> 2) * 4;
+      uVar2 = uVar2 + ~(uVar3 >> 2) * 4;
     }
     if (bVar7) {
-      *(uint *)(param_1 + 0x34) = uVar1;
+      *(uint *)(param_1 + 0x34) = uVar2;
     }
   }
-  if (*(int *)(param_1 + 0x2c) != 0) {
-    __wrap__ZdlPv();
+  pvVar1 = *(void **)(param_1 + 0x2c);
+  if (pvVar1 != (void *)0x0) {
+    operator_delete(pvVar1);
   }
   std::__ndk1::thread::~thread((thread *)(param_1 + 0xc));
   std::__ndk1::thread::~thread((thread *)(param_1 + 8));
@@ -340,312 +330,18 @@ int FUN_00012a5c(int param_1)
 }
 
 
-
-/* 00012bb8  FUN_00012bb8 */
-
-/* WARNING: Switch with 1 destination removed at 0x00013342 */
+// ==== 00012bb8  FUN_00012bb8  size=8
 
 void FUN_00012bb8(void)
 
 {
-  longlong lVar1;
-  double dVar2;
-  int iVar3;
-  pthread_t __target_thread;
-  id_t __who;
-  undefined4 uVar4;
-  int iVar5;
-  void *__dest;
-  char *pcVar6;
-  int iVar7;
-  undefined4 extraout_r1;
-  void *__src;
-  uint uVar8;
-  char *pcVar9;
-  int iVar10;
-  int *piVar11;
-  int *piVar12;
-  undefined4 uVar13;
-  bool bVar14;
-  double dVar15;
-  double dVar16;
-  undefined8 uVar17;
-  undefined4 uStack_68;
-  char *pcStack_64;
-  int *local_60;
-  undefined4 uStack_5c;
-  timespec atStack_58 [3];
-  int iStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_1c;
-  int iStack_18;
-  pthread_t apStack_14 [4];
-  code *UNRECOVERED_JUMPTABLE;
-  
-  __wrap___cxa_begin_catch();
-  iVar3 = __wrap__ZSt9terminatev();
-  iVar10 = iRam00012c60;
-  do {
-    do {
-      do {
-        iVar5 = iVar3;
-        UNRECOVERED_JUMPTABLE = (code *)0x12bc1;
-        DataMemoryBarrier(0x1b);
-        iVar3 = *(int *)(iVar5 + 0x10);
-      } while (*(int *)(iVar5 + 0x10) != 2);
-      iVar3 = *(int *)(iVar5 + 0x104);
-    } while (iVar3 == 0);
-    iVar3 = *(int *)(iVar3 + 8);
-    bVar14 = iVar3 != 0;
-    if (bVar14) {
-      iVar3 = *(int *)(iVar5 + 0x108);
-    }
-  } while (!bVar14 || iVar3 == 0);
-  DataMemoryBarrier(0x1b);
-  *(undefined4 *)(iVar5 + 0x10) = 0;
-  DataMemoryBarrier(0x1b);
-  iStack_18 = iVar5;
-  FUN_00012c70(apStack_14,*(undefined4 *)(iVar10 + 0x12bf6),&iStack_18);
-  if (*(int *)(iVar5 + 8) == 0) {
-    *(pthread_t *)(iVar5 + 8) = apStack_14[0];
-    apStack_14[0] = 0;
-    std::__ndk1::thread::~thread((thread *)apStack_14);
-    iStack_18 = iVar5;
-    FUN_00012c70(apStack_14,*(undefined4 *)(iRam00012c64 + 0x12c1e),&iStack_18);
-    if (*(int *)(iVar5 + 0xc) == 0) {
-      *(pthread_t *)(iVar5 + 0xc) = apStack_14[0];
-      apStack_14[0] = 0;
-      std::__ndk1::thread::~thread((thread *)apStack_14);
-      iStack_18 = iVar5;
-      FUN_00012c70(apStack_14,*(undefined4 *)(iRam00012c68 + 0x12c40),&iStack_18);
-      if (*(int *)(iVar5 + 4) == 0) {
-        *(pthread_t *)(iVar5 + 4) = apStack_14[0];
-        apStack_14[0] = 0;
-        std::__ndk1::thread::~thread((thread *)apStack_14);
-                    /* WARNING: Could not recover jumptable at 0x00012c58. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-        (*UNRECOVERED_JUMPTABLE)();
-        return;
-      }
-    }
-  }
-  uVar13 = 0x12c5f;
-  iVar3 = __wrap__ZSt9terminatev();
-  iStack_3c = iVar5;
-  uStack_38 = 0;
-  do {
-    local_60 = *(int **)(iVar3 + 0x14);
-    pcVar9 = (char *)(DAT_0001354c + 0x131b0);
-    pcStack_64 = pcVar9;
-    uStack_1c = uVar13;
-    (**(code **)(*local_60 + 0x10))(local_60,&uStack_5c,0);
-    __target_thread = pthread_self();
-    pthread_setname_np(__target_thread,pcVar9);
-    __who = gettid();
-    setpriority(PRIO_PROCESS,__who,-0x14);
-    pcVar9 = *(char **)(iVar3 + 0x104);
-    if (*(int *)(pcVar9 + 0x10) == 0) {
-      if ((((*pcVar9 == '\0') && (pcVar6 = *(char **)(iVar3 + 0x100), pcVar6 != (char *)0x0)) &&
-          (*pcVar6 == '\0')) &&
-         ((*(int *)(pcVar6 + 0x10) != 0 && (bVar14 = FUN_00012654((int)pcVar6,(int)pcVar9), bVar14))
-         )) {
-        __android_log_print(3,DAT_00013638 + 0x13588,DAT_0001363c + 0x1358a);
-        iVar5 = AMediaCodec_flush(*(undefined4 *)(*(int *)(iVar3 + 0x100) + 0x10));
-        iVar10 = DAT_00013644;
-        if ((iVar5 != 0) && (*(int *)(iVar3 + 0x10c) == 0)) {
-          iVar7 = DAT_00013640 + 0x135aa;
-          *(int *)(iVar3 + 0x10c) = iVar5;
-          __android_log_print(3,iVar7,iVar10 + 0x135b0);
-        }
-        uVar13 = *(undefined4 *)(iVar3 + 0x100);
-        iVar10 = *(int *)(iVar3 + 0x104);
-        *(undefined4 *)(iVar3 + 0x100) = 0;
-        *(undefined4 *)(iVar3 + 0x104) = uVar13;
-        if (iVar10 != 0) {
-          if (*(int *)(iVar10 + 8) != 0) {
-            AMediaFormat_delete();
-            *(undefined4 *)(iVar10 + 8) = 0;
-          }
-          if (*(int *)(iVar10 + 0xc) != 0) {
-            AMediaCrypto_delete();
-            *(undefined4 *)(iVar10 + 0xc) = 0;
-          }
-          if (*(int *)(iVar10 + 0x10) != 0) {
-            AMediaCodec_delete();
-          }
-          __wrap__ZdlPv(iVar10);
-        }
-      }
-      else {
-        clock_gettime(1,atStack_58);
-        lVar1 = (longlong)atStack_58[0].tv_sec * 1000000000 + (longlong)atStack_58[0].tv_nsec;
-        dVar15 = FUN_00015a70((int)lVar1,(int)((ulonglong)lVar1 >> 0x20));
-        iVar10 = *(int *)(iVar3 + 0x100);
-        *(undefined4 *)(iVar3 + 0x100) = 0;
-        if (iVar10 != 0) {
-          if (*(int *)(iVar10 + 8) != 0) {
-            AMediaFormat_delete();
-            *(undefined4 *)(iVar10 + 8) = 0;
-          }
-          if (*(int *)(iVar10 + 0xc) != 0) {
-            AMediaCrypto_delete();
-            *(undefined4 *)(iVar10 + 0xc) = 0;
-          }
-          if (*(int *)(iVar10 + 0x10) != 0) {
-            AMediaCodec_delete();
-          }
-          __wrap__ZdlPv(iVar10);
-        }
-        uVar13 = ANativeWindow_fromSurface(uStack_5c,*(undefined4 *)(iVar3 + 0x108));
-        __android_log_print(3,DAT_00013550 + 0x13252,DAT_00013554 + 0x13254);
-        AMediaFormat_getString
-                  (*(undefined4 *)(*(int *)(iVar3 + 0x104) + 8),
-                   **(undefined4 **)(DAT_00013558 + 0x13262),&uStack_68);
-        uVar4 = AMediaCodec_createDecoderByType(uStack_68);
-        iVar5 = AMediaCodec_configure
-                          (uVar4,*(undefined4 *)(*(int *)(iVar3 + 0x104) + 8),uVar13,
-                           *(undefined4 *)(*(int *)(iVar3 + 0x104) + 0xc),0);
-        iVar10 = DAT_00013624;
-        if ((iVar5 != 0) && (*(int *)(iVar3 + 0x10c) == 0)) {
-          iVar7 = DAT_00013620 + 0x1329a;
-          *(int *)(iVar3 + 0x10c) = iVar5;
-          __android_log_print(3,iVar7,iVar10 + 0x132a0);
-        }
-        iVar5 = AMediaCodec_start(uVar4);
-        iVar10 = DAT_00013654;
-        if ((iVar5 != 0) && (*(int *)(iVar3 + 0x10c) == 0)) {
-          iVar7 = DAT_00013650 + 0x132bc;
-          *(int *)(iVar3 + 0x10c) = iVar5;
-          __android_log_print(3,iVar7,iVar10 + 0x132c2);
-        }
-        ANativeWindow_release(uVar13);
-        clock_gettime(1,atStack_58);
-        dVar2 = DAT_00013628;
-        uVar8 = (uint)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000);
-        dVar15 = (double)(((ulonglong)dVar15 & 0xffffffff00000000) +
-                         ((ulonglong)dVar15 & 0xffffffff)) * DAT_00013628;
-        dVar16 = FUN_00015a70(uVar8 + atStack_58[0].tv_nsec,
-                              (atStack_58[0].tv_sec >> 0x1f) * 1000000000 +
-                              (int)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000 >> 0x20) +
-                              (atStack_58[0].tv_nsec >> 0x1f) +
-                              (uint)CARRY4(uVar8,atStack_58[0].tv_nsec));
-        __android_log_print(4,DAT_00013658 + 0x1330c,DAT_0001365c + 0x1330e,
-                            (int)(longlong)
-                                 (((double)(((ulonglong)dVar16 & 0xffffffff00000000) +
-                                           ((ulonglong)dVar16 & 0xffffffff)) * dVar2 - dVar15) *
-                                 DAT_00013630));
-        *(undefined4 *)(*(int *)(iVar3 + 0x104) + 0x10) = uVar4;
-      }
-    }
-    DataMemoryBarrier(0x1b);
-    if (*(int *)(iVar3 + 0x10) == 0) {
-      piVar11 = (int *)(iVar3 + 0x48);
-      do {
-        std::__ndk1::mutex::lock();
-        iVar10 = *(int *)(iVar3 + 0x40);
-        std::__ndk1::mutex::unlock();
-        if (iVar10 == 0) {
-          atStack_58[0].tv_sec = 2000000;
-          atStack_58[0].tv_nsec = 0;
-          std::__ndk1::this_thread::sleep_for((duration *)atStack_58);
-        }
-        else {
-          uVar13 = *(undefined4 *)(*(int *)(iVar3 + 0x104) + 0x10);
-          iVar10 = AMediaCodec_dequeueInputBuffer(uVar13,extraout_r1,2000,0);
-          atStack_58[0].tv_sec = 0;
-          if (-1 < iVar10) {
-            uVar17 = AMediaCodec_getInputBuffer(uVar13,iVar10,atStack_58);
-            __dest = (void *)uVar17;
-            uVar8 = (uint)((ulonglong)uVar17 >> 0x20);
-            if (__dest != (void *)0x0) {
-              uVar8 = atStack_58[0].tv_sec;
-            }
-            if (__dest != (void *)0x0 && uVar8 != 0) {
-              uVar8 = *(uint *)(iVar3 + 0x3c) % 0x2e;
-              iVar5 = *(int *)(*(int *)(iVar3 + 0x30) + (*(uint *)(iVar3 + 0x3c) / 0x2e) * 4);
-              piVar12 = (int *)(uVar8 * 0x58 + iVar5);
-              __src = *(void **)(iVar5 + uVar8 * 0x58);
-              memcpy(__dest,__src,piVar12[1] - (int)__src);
-              if ((char)piVar12[7] == '\0') {
-                iVar5 = AMediaCodec_queueInputBuffer
-                                  (uVar13,iVar10,0,piVar12[1] - *piVar12,piVar12[4],piVar12[5],
-                                   piVar12[6]);
-                iVar10 = DAT_00013664;
-                if ((iVar5 != 0) && (*(int *)(iVar3 + 0x10c) == 0)) {
-                  iVar7 = DAT_00013660 + 0x1353e;
-                  *(int *)(iVar3 + 0x10c) = iVar5;
-                  __android_log_print(3,iVar7,iVar10 + 0x13544);
-                }
-              }
-              else {
-                uVar4 = AMediaCodecCryptoInfo_new
-                                  (piVar12[0x15],piVar12[0xb],piVar12[8],piVar12[0x14],piVar12[0xe],
-                                   piVar12[0x11]);
-                iVar5 = AMediaCodec_queueSecureInputBuffer
-                                  (uVar13,iVar10,0,uVar4,piVar12[4],piVar12[5],piVar12[6]);
-                iVar10 = DAT_0001364c;
-                if ((iVar5 != 0) && (*(int *)(iVar3 + 0x10c) == 0)) {
-                  iVar7 = DAT_00013648 + 0x1343e;
-                  *(int *)(iVar3 + 0x10c) = iVar5;
-                  __android_log_print(3,iVar7,iVar10 + 0x13444);
-                }
-                AMediaCodecCryptoInfo_delete(uVar4);
-              }
-              std::__ndk1::mutex::lock();
-              uVar8 = *(uint *)(iVar3 + 0x3c) % 0x2e;
-              iVar5 = *(int *)(*(int *)(iVar3 + 0x30) + (*(uint *)(iVar3 + 0x3c) / 0x2e) * 4);
-              iVar10 = uVar8 * 0x58 + iVar5;
-              if (*(int *)(iVar10 + 0x44) != 0) {
-                *(int *)(iVar10 + 0x48) = *(int *)(iVar10 + 0x44);
-                __wrap__ZdlPv();
-              }
-              if (*(int *)(iVar10 + 0x38) != 0) {
-                *(int *)(iVar10 + 0x3c) = *(int *)(iVar10 + 0x38);
-                __wrap__ZdlPv();
-              }
-              if (*(int *)(iVar10 + 0x2c) != 0) {
-                *(int *)(iVar10 + 0x30) = *(int *)(iVar10 + 0x2c);
-                __wrap__ZdlPv();
-              }
-              if (*(int *)(iVar10 + 0x20) != 0) {
-                *(int *)(iVar10 + 0x24) = *(int *)(iVar10 + 0x20);
-                __wrap__ZdlPv();
-              }
-              iVar5 = *(int *)(iVar5 + uVar8 * 0x58);
-              if (iVar5 != 0) {
-                *(int *)(iVar10 + 4) = iVar5;
-                __wrap__ZdlPv();
-              }
-              uVar8 = *(int *)(iVar3 + 0x3c) + 1;
-              *(uint *)(iVar3 + 0x3c) = uVar8;
-              *(int *)(iVar3 + 0x40) = *(int *)(iVar3 + 0x40) + -1;
-              if (0x5b < uVar8) {
-                __wrap__ZdlPv(**(undefined4 **)(iVar3 + 0x30));
-                *(int *)(iVar3 + 0x30) = *(int *)(iVar3 + 0x30) + 4;
-                *(int *)(iVar3 + 0x3c) = *(int *)(iVar3 + 0x3c) + -0x2e;
-              }
-              std::__ndk1::mutex::unlock();
-              DataMemoryBarrier(0x1b);
-              do {
-                ExclusiveAccess(piVar11);
-                bVar14 = (bool)hasExclusiveAccess(piVar11);
-              } while (!bVar14);
-              *piVar11 = *piVar11 + 1;
-              DataMemoryBarrier(0x1b);
-            }
-          }
-        }
-        DataMemoryBarrier(0x1b);
-      } while (*(int *)(iVar3 + 0x10) == 0);
-    }
-    uVar13 = 0x1333b;
-    iVar3 = (**(code **)(*local_60 + 0x14))();
-  } while( true );
+  __cxa_begin_catch();
+                    /* WARNING: Subroutine does not return */
+  std::terminate();
 }
 
 
-
-/* 00012c70  FUN_00012c70 */
+// ==== 00012c70  FUN_00012c70  size=92
 
 void FUN_00012c70(pthread_t *param_1,undefined4 param_2,undefined4 *param_3)
 
@@ -656,9 +352,9 @@ void FUN_00012c70(pthread_t *param_1,undefined4 param_2,undefined4 *param_3)
   int iVar2;
   __start_routine *__start_routine;
   
-  this = (__thread_struct *)__wrap__Znwj(4);
+  this = (__thread_struct *)operator_new(4);
   std::__ndk1::__thread_struct::__thread_struct(this);
-  __arg = (undefined4 *)__wrap__Znwj(0xc);
+  __arg = (undefined4 *)operator_new(0xc);
   uVar1 = *param_3;
   __start_routine = (__start_routine *)(DAT_00012cf8 + 0x12c96);
   *__arg = this;
@@ -668,22 +364,21 @@ void FUN_00012c70(pthread_t *param_1,undefined4 param_2,undefined4 *param_3)
   if (iVar2 != 0) {
     uVar1 = std::__ndk1::__throw_system_error(iVar2,(char *)(DAT_00012cfc + 0x12cb6));
     std::__ndk1::__thread_struct::~__thread_struct((__thread_struct *)0x0);
-    __wrap__ZdlPv(0);
+    operator_delete((void *)0x0);
                     /* WARNING: Subroutine does not return */
-    __wrap__Unwind_Resume(uVar1);
+    _Unwind_Resume(uVar1);
   }
   return;
 }
 
 
-
-/* 00012d08  FUN_00012d08 */
+// ==== 00012d08  FUN_00012d08  size=152
 
 void FUN_00012d08(int param_1)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  void *pvVar2;
   
   DataMemoryBarrier(0x1b);
   if (*(int *)(param_1 + 0x10) != 0) {
@@ -701,22 +396,22 @@ void FUN_00012d08(int param_1)
   if (*(int *)(param_1 + 0xc) != 0) {
     std::__ndk1::thread::join();
   }
-  iVar2 = *(int *)(param_1 + 0x100);
+  pvVar2 = *(void **)(param_1 + 0x100);
   uVar1 = 0;
   *(undefined4 *)(param_1 + 0x100) = 0;
-  if (iVar2 != 0) {
-    if (*(int *)(iVar2 + 8) != 0) {
+  if (pvVar2 != (void *)0x0) {
+    if (*(int *)((int)pvVar2 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar2 + 8) = 0;
+      *(undefined4 *)((int)pvVar2 + 8) = 0;
     }
-    if (*(int *)(iVar2 + 0xc) != 0) {
+    if (*(int *)((int)pvVar2 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar2 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar2 + 0xc) = 0;
     }
-    if (*(int *)(iVar2 + 0x10) != 0) {
+    if (*(int *)((int)pvVar2 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar2);
+    operator_delete(pvVar2);
     uVar1 = *(undefined4 *)(param_1 + 0x100);
   }
   *(undefined4 *)(param_1 + 0x100) = *(undefined4 *)(param_1 + 0x104);
@@ -729,41 +424,41 @@ void FUN_00012d08(int param_1)
 }
 
 
-
-/* 00012da4  FUN_00012da4 */
+// ==== 00012da4  FUN_00012da4  size=350
 
 void FUN_00012da4(int param_1)
 
 {
   int iVar1;
-  int iVar2;
+  void *pvVar2;
   int iVar3;
-  bool bVar4;
-  undefined4 uVar5;
+  int iVar4;
+  bool bVar5;
   undefined4 uVar6;
   undefined4 uVar7;
   undefined4 uVar8;
+  undefined4 uVar9;
   undefined4 local_30;
   undefined4 uStack_2c;
   undefined4 local_28;
   
   iVar1 = *(int *)(param_1 + 0x100);
-  bVar4 = iVar1 != 0;
-  if (bVar4) {
+  bVar5 = iVar1 != 0;
+  if (bVar5) {
     iVar1 = *(int *)(iVar1 + 0x10);
   }
-  if (((bVar4 && iVar1 != 0) && (iVar2 = AMediaCodec_flush(), iVar1 = DAT_00012f08, iVar2 != 0)) &&
+  if (((bVar5 && iVar1 != 0) && (iVar3 = AMediaCodec_flush(), iVar1 = DAT_00012f08, iVar3 != 0)) &&
      (*(int *)(param_1 + 0x10c) == 0)) {
-    iVar3 = DAT_00012f04 + 0x12ef8;
-    *(int *)(param_1 + 0x10c) = iVar2;
-    __android_log_print(3,iVar3,iVar1 + 0x12efe);
+    iVar4 = DAT_00012f04 + 0x12ef8;
+    *(int *)(param_1 + 0x10c) = iVar3;
+    __android_log_print(3,iVar4,iVar1 + 0x12efe);
   }
   DataMemoryBarrier(0x1b);
   *(undefined4 *)(param_1 + 0x48) = 0;
-  uVar5 = 0;
   uVar6 = 0;
   uVar7 = 0;
   uVar8 = 0;
+  uVar9 = 0;
   DataMemoryBarrier(0x1b);
   DataMemoryBarrier(0x1b);
   *(undefined4 *)(param_1 + 0x4c) = 0;
@@ -786,38 +481,38 @@ void FUN_00012da4(int param_1)
   *(undefined4 *)(param_1 + 0x28) = 0xf;
   local_28 = 0xf;
   FUN_00015798(0x10,(undefined4 *)(param_1 + 0x18),&local_30,5);
-  *(undefined4 *)(param_1 + 0x90) = uVar5;
-  *(undefined4 *)(param_1 + 0x94) = uVar6;
-  *(undefined4 *)(param_1 + 0xa0) = uVar7;
-  *(undefined4 *)(param_1 + 0xa4) = uVar8;
-  *(undefined4 *)(param_1 + 0x80) = uVar5;
-  *(undefined4 *)(param_1 + 0x84) = uVar6;
-  *(undefined4 *)(param_1 + 0x90) = uVar7;
-  *(undefined4 *)(param_1 + 0x94) = uVar8;
-  *(undefined4 *)(param_1 + 0xa0) = uVar5;
-  *(undefined4 *)(param_1 + 0xa4) = uVar6;
-  *(undefined4 *)(param_1 + 0xb0) = uVar7;
-  *(undefined4 *)(param_1 + 0xb4) = uVar8;
-  *(undefined4 *)(param_1 + 0xb0) = uVar5;
-  *(undefined4 *)(param_1 + 0xb4) = uVar6;
-  *(undefined4 *)(param_1 + 0xc0) = uVar7;
-  *(undefined4 *)(param_1 + 0xc4) = uVar8;
-  *(undefined4 *)(param_1 + 0xc0) = uVar5;
-  *(undefined4 *)(param_1 + 0xc4) = uVar6;
-  *(undefined4 *)(param_1 + 0xd0) = uVar7;
-  *(undefined4 *)(param_1 + 0xd4) = uVar8;
-  *(undefined4 *)(param_1 + 0xd0) = uVar5;
-  *(undefined4 *)(param_1 + 0xd4) = uVar6;
-  *(undefined4 *)(param_1 + 0xe0) = uVar7;
-  *(undefined4 *)(param_1 + 0xe4) = uVar8;
-  *(undefined4 *)(param_1 + 0xe0) = uVar5;
-  *(undefined4 *)(param_1 + 0xe4) = uVar6;
-  *(undefined4 *)(param_1 + 0xf0) = uVar7;
-  *(undefined4 *)(param_1 + 0xf4) = uVar8;
-  *(undefined4 *)(param_1 + 0xf0) = uVar5;
-  *(undefined4 *)(param_1 + 0xf4) = uVar6;
-  *(undefined4 *)(param_1 + 0x100) = uVar7;
-  *(undefined4 *)(param_1 + 0x104) = uVar8;
+  *(undefined4 *)(param_1 + 0x90) = uVar6;
+  *(undefined4 *)(param_1 + 0x94) = uVar7;
+  *(undefined4 *)(param_1 + 0xa0) = uVar8;
+  *(undefined4 *)(param_1 + 0xa4) = uVar9;
+  *(undefined4 *)(param_1 + 0x80) = uVar6;
+  *(undefined4 *)(param_1 + 0x84) = uVar7;
+  *(undefined4 *)(param_1 + 0x90) = uVar8;
+  *(undefined4 *)(param_1 + 0x94) = uVar9;
+  *(undefined4 *)(param_1 + 0xa0) = uVar6;
+  *(undefined4 *)(param_1 + 0xa4) = uVar7;
+  *(undefined4 *)(param_1 + 0xb0) = uVar8;
+  *(undefined4 *)(param_1 + 0xb4) = uVar9;
+  *(undefined4 *)(param_1 + 0xb0) = uVar6;
+  *(undefined4 *)(param_1 + 0xb4) = uVar7;
+  *(undefined4 *)(param_1 + 0xc0) = uVar8;
+  *(undefined4 *)(param_1 + 0xc4) = uVar9;
+  *(undefined4 *)(param_1 + 0xc0) = uVar6;
+  *(undefined4 *)(param_1 + 0xc4) = uVar7;
+  *(undefined4 *)(param_1 + 0xd0) = uVar8;
+  *(undefined4 *)(param_1 + 0xd4) = uVar9;
+  *(undefined4 *)(param_1 + 0xd0) = uVar6;
+  *(undefined4 *)(param_1 + 0xd4) = uVar7;
+  *(undefined4 *)(param_1 + 0xe0) = uVar8;
+  *(undefined4 *)(param_1 + 0xe4) = uVar9;
+  *(undefined4 *)(param_1 + 0xe0) = uVar6;
+  *(undefined4 *)(param_1 + 0xe4) = uVar7;
+  *(undefined4 *)(param_1 + 0xf0) = uVar8;
+  *(undefined4 *)(param_1 + 0xf4) = uVar9;
+  *(undefined4 *)(param_1 + 0xf0) = uVar6;
+  *(undefined4 *)(param_1 + 0xf4) = uVar7;
+  *(undefined4 *)(param_1 + 0x100) = uVar8;
+  *(undefined4 *)(param_1 + 0x104) = uVar9;
   FUN_0001448c(param_1 + 0x2c);
   std::__ndk1::mutex::lock();
   FUN_00014468(param_1 + 0x124,*(undefined4 **)(param_1 + 0x128));
@@ -826,9 +521,10 @@ void FUN_00012da4(int param_1)
   *(undefined4 *)(param_1 + 300) = 0;
   std::__ndk1::mutex::unlock();
   std::__ndk1::mutex::lock();
-  if (*(int *)(param_1 + 0x110) != 0) {
-    *(int *)(param_1 + 0x114) = *(int *)(param_1 + 0x110);
-    __wrap__ZdlPv();
+  pvVar2 = *(void **)(param_1 + 0x110);
+  if (pvVar2 != (void *)0x0) {
+    *(void **)(param_1 + 0x114) = pvVar2;
+    operator_delete(pvVar2);
   }
   *(undefined4 *)(param_1 + 0x110) = 0;
   *(undefined4 *)(param_1 + 0x114) = 0;
@@ -836,20 +532,19 @@ void FUN_00012da4(int param_1)
   std::__ndk1::mutex::unlock();
   *(undefined4 *)(param_1 + 0x158) = 0;
   *(undefined4 *)(param_1 + 0x15c) = 0;
-  *(undefined4 *)(param_1 + 0x148) = uVar5;
-  *(undefined4 *)(param_1 + 0x14c) = uVar6;
-  *(undefined4 *)(param_1 + 0x158) = uVar7;
-  *(undefined4 *)(param_1 + 0x15c) = uVar8;
-  *(undefined4 *)(param_1 + 0x138) = uVar5;
-  *(undefined4 *)(param_1 + 0x13c) = uVar6;
-  *(undefined4 *)(param_1 + 0x148) = uVar7;
-  *(undefined4 *)(param_1 + 0x14c) = uVar8;
+  *(undefined4 *)(param_1 + 0x148) = uVar6;
+  *(undefined4 *)(param_1 + 0x14c) = uVar7;
+  *(undefined4 *)(param_1 + 0x158) = uVar8;
+  *(undefined4 *)(param_1 + 0x15c) = uVar9;
+  *(undefined4 *)(param_1 + 0x138) = uVar6;
+  *(undefined4 *)(param_1 + 0x13c) = uVar7;
+  *(undefined4 *)(param_1 + 0x148) = uVar8;
+  *(undefined4 *)(param_1 + 0x14c) = uVar9;
   return;
 }
 
 
-
-/* 00012f0c  FUN_00012f0c */
+// ==== 00012f0c  FUN_00012f0c  size=602
 
 void FUN_00012f0c(byte *param_1)
 
@@ -1012,8 +707,250 @@ LAB_00012f8a:
 }
 
 
+// ==== 00013198  FUN_00013198  size=1090
 
-/* 00013668  FUN_00013668 */
+void FUN_00013198(int param_1)
+
+{
+  longlong lVar1;
+  double dVar2;
+  bool bVar3;
+  pthread_t __target_thread;
+  id_t __who;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  int iVar6;
+  char *pcVar7;
+  int iVar8;
+  undefined4 extraout_r1;
+  void *__src;
+  uint uVar9;
+  char *pcVar10;
+  int iVar11;
+  void *pvVar12;
+  int *piVar13;
+  int *piVar14;
+  double dVar15;
+  double dVar16;
+  undefined8 uVar17;
+  undefined4 local_50;
+  char *local_4c;
+  int *local_48;
+  undefined4 local_44;
+  timespec local_40;
+  
+  local_48 = *(int **)(param_1 + 0x14);
+  pcVar10 = (char *)(DAT_0001354c + 0x131b0);
+  local_4c = pcVar10;
+  (**(code **)(*local_48 + 0x10))(local_48,&local_44,0);
+  __target_thread = pthread_self();
+  pthread_setname_np(__target_thread,pcVar10);
+  __who = gettid();
+  setpriority(PRIO_PROCESS,__who,-0x14);
+  pcVar10 = *(char **)(param_1 + 0x104);
+  if (*(int *)(pcVar10 + 0x10) == 0) {
+    if ((((*pcVar10 == '\0') && (pcVar7 = *(char **)(param_1 + 0x100), pcVar7 != (char *)0x0)) &&
+        (*pcVar7 == '\0')) &&
+       ((*(int *)(pcVar7 + 0x10) != 0 && (bVar3 = FUN_00012654((int)pcVar7,(int)pcVar10), bVar3))))
+    {
+      __android_log_print(3,DAT_00013638 + 0x13588,DAT_0001363c + 0x1358a);
+      iVar6 = AMediaCodec_flush(*(undefined4 *)(*(int *)(param_1 + 0x100) + 0x10));
+      iVar11 = DAT_00013644;
+      if ((iVar6 != 0) && (*(int *)(param_1 + 0x10c) == 0)) {
+        iVar8 = DAT_00013640 + 0x135aa;
+        *(int *)(param_1 + 0x10c) = iVar6;
+        __android_log_print(3,iVar8,iVar11 + 0x135b0);
+      }
+      uVar4 = *(undefined4 *)(param_1 + 0x100);
+      pvVar12 = *(void **)(param_1 + 0x104);
+      *(undefined4 *)(param_1 + 0x100) = 0;
+      *(undefined4 *)(param_1 + 0x104) = uVar4;
+      if (pvVar12 != (void *)0x0) {
+        if (*(int *)((int)pvVar12 + 8) != 0) {
+          AMediaFormat_delete();
+          *(undefined4 *)((int)pvVar12 + 8) = 0;
+        }
+        if (*(int *)((int)pvVar12 + 0xc) != 0) {
+          AMediaCrypto_delete();
+          *(undefined4 *)((int)pvVar12 + 0xc) = 0;
+        }
+        if (*(int *)((int)pvVar12 + 0x10) != 0) {
+          AMediaCodec_delete();
+        }
+        operator_delete(pvVar12);
+      }
+    }
+    else {
+      clock_gettime(1,&local_40);
+      lVar1 = (longlong)local_40.tv_sec * 1000000000 + (longlong)local_40.tv_nsec;
+      dVar15 = FUN_00015a70((int)lVar1,(int)((ulonglong)lVar1 >> 0x20));
+      pvVar12 = *(void **)(param_1 + 0x100);
+      *(undefined4 *)(param_1 + 0x100) = 0;
+      if (pvVar12 != (void *)0x0) {
+        if (*(int *)((int)pvVar12 + 8) != 0) {
+          AMediaFormat_delete();
+          *(undefined4 *)((int)pvVar12 + 8) = 0;
+        }
+        if (*(int *)((int)pvVar12 + 0xc) != 0) {
+          AMediaCrypto_delete();
+          *(undefined4 *)((int)pvVar12 + 0xc) = 0;
+        }
+        if (*(int *)((int)pvVar12 + 0x10) != 0) {
+          AMediaCodec_delete();
+        }
+        operator_delete(pvVar12);
+      }
+      uVar4 = ANativeWindow_fromSurface(local_44,*(undefined4 *)(param_1 + 0x108));
+      __android_log_print(3,DAT_00013550 + 0x13252,DAT_00013554 + 0x13254);
+      AMediaFormat_getString
+                (*(undefined4 *)(*(int *)(param_1 + 0x104) + 8),
+                 **(undefined4 **)(DAT_00013558 + 0x13262),&local_50);
+      uVar5 = AMediaCodec_createDecoderByType(local_50);
+      iVar6 = AMediaCodec_configure
+                        (uVar5,*(undefined4 *)(*(int *)(param_1 + 0x104) + 8),uVar4,
+                         *(undefined4 *)(*(int *)(param_1 + 0x104) + 0xc),0);
+      iVar11 = DAT_00013624;
+      if ((iVar6 != 0) && (*(int *)(param_1 + 0x10c) == 0)) {
+        iVar8 = DAT_00013620 + 0x1329a;
+        *(int *)(param_1 + 0x10c) = iVar6;
+        __android_log_print(3,iVar8,iVar11 + 0x132a0);
+      }
+      iVar6 = AMediaCodec_start(uVar5);
+      iVar11 = DAT_00013654;
+      if ((iVar6 != 0) && (*(int *)(param_1 + 0x10c) == 0)) {
+        iVar8 = DAT_00013650 + 0x132bc;
+        *(int *)(param_1 + 0x10c) = iVar6;
+        __android_log_print(3,iVar8,iVar11 + 0x132c2);
+      }
+      ANativeWindow_release(uVar4);
+      clock_gettime(1,&local_40);
+      dVar2 = DAT_00013628;
+      uVar9 = (uint)((ulonglong)(uint)local_40.tv_sec * 1000000000);
+      dVar15 = (double)(((ulonglong)dVar15 & 0xffffffff00000000) + ((ulonglong)dVar15 & 0xffffffff))
+               * DAT_00013628;
+      dVar16 = FUN_00015a70(uVar9 + local_40.tv_nsec,
+                            (local_40.tv_sec >> 0x1f) * 1000000000 +
+                            (int)((ulonglong)(uint)local_40.tv_sec * 1000000000 >> 0x20) +
+                            (local_40.tv_nsec >> 0x1f) + (uint)CARRY4(uVar9,local_40.tv_nsec));
+      __android_log_print(4,DAT_00013658 + 0x1330c,DAT_0001365c + 0x1330e,
+                          (int)(longlong)
+                               (((double)(((ulonglong)dVar16 & 0xffffffff00000000) +
+                                         ((ulonglong)dVar16 & 0xffffffff)) * dVar2 - dVar15) *
+                               DAT_00013630));
+      *(undefined4 *)(*(int *)(param_1 + 0x104) + 0x10) = uVar5;
+    }
+  }
+  DataMemoryBarrier(0x1b);
+  if (*(int *)(param_1 + 0x10) == 0) {
+    piVar13 = (int *)(param_1 + 0x48);
+    do {
+      std::__ndk1::mutex::lock();
+      iVar11 = *(int *)(param_1 + 0x40);
+      std::__ndk1::mutex::unlock();
+      if (iVar11 == 0) {
+        local_40.tv_sec = 2000000;
+        local_40.tv_nsec = 0;
+        std::__ndk1::this_thread::sleep_for((duration *)&local_40);
+      }
+      else {
+        uVar4 = *(undefined4 *)(*(int *)(param_1 + 0x104) + 0x10);
+        iVar11 = AMediaCodec_dequeueInputBuffer(uVar4,extraout_r1,2000,0);
+        local_40.tv_sec = 0;
+        if (-1 < iVar11) {
+          uVar17 = AMediaCodec_getInputBuffer(uVar4,iVar11,&local_40);
+          pvVar12 = (void *)uVar17;
+          uVar9 = (uint)((ulonglong)uVar17 >> 0x20);
+          if (pvVar12 != (void *)0x0) {
+            uVar9 = local_40.tv_sec;
+          }
+          if (pvVar12 != (void *)0x0 && uVar9 != 0) {
+            uVar9 = *(uint *)(param_1 + 0x3c) % 0x2e;
+            iVar6 = *(int *)(*(int *)(param_1 + 0x30) + (*(uint *)(param_1 + 0x3c) / 0x2e) * 4);
+            piVar14 = (int *)(uVar9 * 0x58 + iVar6);
+            __src = *(void **)(iVar6 + uVar9 * 0x58);
+            memcpy(pvVar12,__src,piVar14[1] - (int)__src);
+            if ((char)piVar14[7] == '\0') {
+              iVar6 = AMediaCodec_queueInputBuffer
+                                (uVar4,iVar11,0,piVar14[1] - *piVar14,piVar14[4],piVar14[5],
+                                 piVar14[6]);
+              iVar11 = DAT_00013664;
+              if ((iVar6 != 0) && (*(int *)(param_1 + 0x10c) == 0)) {
+                iVar8 = DAT_00013660 + 0x1353e;
+                *(int *)(param_1 + 0x10c) = iVar6;
+                __android_log_print(3,iVar8,iVar11 + 0x13544);
+              }
+            }
+            else {
+              uVar5 = AMediaCodecCryptoInfo_new
+                                (piVar14[0x15],piVar14[0xb],piVar14[8],piVar14[0x14],piVar14[0xe],
+                                 piVar14[0x11]);
+              iVar6 = AMediaCodec_queueSecureInputBuffer
+                                (uVar4,iVar11,0,uVar5,piVar14[4],piVar14[5],piVar14[6]);
+              iVar11 = DAT_0001364c;
+              if ((iVar6 != 0) && (*(int *)(param_1 + 0x10c) == 0)) {
+                iVar8 = DAT_00013648 + 0x1343e;
+                *(int *)(param_1 + 0x10c) = iVar6;
+                __android_log_print(3,iVar8,iVar11 + 0x13444);
+              }
+              AMediaCodecCryptoInfo_delete(uVar5);
+            }
+            std::__ndk1::mutex::lock();
+            uVar9 = *(uint *)(param_1 + 0x3c) % 0x2e;
+            iVar6 = *(int *)(*(int *)(param_1 + 0x30) + (*(uint *)(param_1 + 0x3c) / 0x2e) * 4);
+            iVar11 = uVar9 * 0x58 + iVar6;
+            pvVar12 = *(void **)(iVar11 + 0x44);
+            if (pvVar12 != (void *)0x0) {
+              *(void **)(iVar11 + 0x48) = pvVar12;
+              operator_delete(pvVar12);
+            }
+            pvVar12 = *(void **)(iVar11 + 0x38);
+            if (pvVar12 != (void *)0x0) {
+              *(void **)(iVar11 + 0x3c) = pvVar12;
+              operator_delete(pvVar12);
+            }
+            pvVar12 = *(void **)(iVar11 + 0x2c);
+            if (pvVar12 != (void *)0x0) {
+              *(void **)(iVar11 + 0x30) = pvVar12;
+              operator_delete(pvVar12);
+            }
+            pvVar12 = *(void **)(iVar11 + 0x20);
+            if (pvVar12 != (void *)0x0) {
+              *(void **)(iVar11 + 0x24) = pvVar12;
+              operator_delete(pvVar12);
+            }
+            pvVar12 = *(void **)(iVar6 + uVar9 * 0x58);
+            if (pvVar12 != (void *)0x0) {
+              *(void **)(iVar11 + 4) = pvVar12;
+              operator_delete(pvVar12);
+            }
+            uVar9 = *(int *)(param_1 + 0x3c) + 1;
+            *(uint *)(param_1 + 0x3c) = uVar9;
+            *(int *)(param_1 + 0x40) = *(int *)(param_1 + 0x40) + -1;
+            if (0x5b < uVar9) {
+              operator_delete((void *)**(undefined4 **)(param_1 + 0x30));
+              *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + 4;
+              *(int *)(param_1 + 0x3c) = *(int *)(param_1 + 0x3c) + -0x2e;
+            }
+            std::__ndk1::mutex::unlock();
+            DataMemoryBarrier(0x1b);
+            do {
+              ExclusiveAccess(piVar13);
+              bVar3 = (bool)hasExclusiveAccess(piVar13);
+            } while (!bVar3);
+            *piVar13 = *piVar13 + 1;
+            DataMemoryBarrier(0x1b);
+          }
+        }
+      }
+      DataMemoryBarrier(0x1b);
+    } while (*(int *)(param_1 + 0x10) == 0);
+  }
+  (**(code **)(*local_48 + 0x14))();
+  return;
+}
+
+
+// ==== 00013668  FUN_00013668  size=852
 
 void FUN_00013668(int param_1)
 
@@ -1157,7 +1094,7 @@ LAB_00013848:
                   std::__ndk1::__vector_base_common<true>::__throw_length_error();
 LAB_000139b4:
                     /* WARNING: Subroutine does not return */
-                  FUN_00014570();
+                  FUN_00014570((char *)(DAT_000139ec + 0x139ba));
                 }
                 if (uVar18 <= (uint)((int)__n >> 2)) {
                   uVar18 = (int)__n >> 2;
@@ -1170,7 +1107,7 @@ LAB_000139b4:
                 }
                 else {
                   if (0x1fffffff < uVar18) goto LAB_000139b4;
-                  __dest = (void *)__wrap__Znwj(uVar18 << 3);
+                  __dest = operator_new(uVar18 << 3);
                 }
                 *(uint *)((int)__dest + uVar11 * 8) = uVar15;
                 *(uint *)((int)__dest + uVar11 * 8 + 4) = uVar16;
@@ -1183,7 +1120,7 @@ LAB_000139b4:
                 *(void **)(param_1 + 0x110) = __dest;
                 *(uint **)(param_1 + 0x114) = puVar9;
                 if (__src != (void *)0x0) {
-                  __wrap__ZdlPv(__src);
+                  operator_delete(__src);
                   puVar9 = *(uint **)(param_1 + 0x114);
                 }
               }
@@ -1264,8 +1201,7 @@ code_r0x000137b6:
 }
 
 
-
-/* 00013a00  FUN_00013a00 */
+// ==== 00013a00  FUN_00013a00  size=258
 
 void FUN_00013a00(int param_1,undefined1 param_2,undefined1 param_3,undefined4 param_4,
                  undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
@@ -1276,7 +1212,7 @@ void FUN_00013a00(int param_1,undefined1 param_2,undefined1 param_3,undefined4 p
   undefined4 uVar2;
   undefined1 *puVar3;
   undefined4 *puVar4;
-  int iVar5;
+  void *pvVar5;
   void *local_2c;
   void *local_28;
   undefined4 local_24;
@@ -1303,60 +1239,59 @@ void FUN_00013a00(int param_1,undefined1 param_2,undefined1 param_3,undefined4 p
     uVar2 = AMediaCrypto_new(DAT_00013b34 + 0x13aa4,local_2c,param_12);
     if (local_2c != (void *)0x0) {
       local_28 = local_2c;
-      __wrap__ZdlPv();
+      operator_delete(local_2c);
     }
   }
-  puVar3 = (undefined1 *)__wrap__Znwj(0x14);
+  puVar3 = (undefined1 *)operator_new(0x14);
   *(undefined4 *)(puVar3 + 4) = param_6;
   *(undefined4 *)(puVar3 + 8) = uVar1;
-  iVar5 = *(int *)(param_1 + 0x104);
+  pvVar5 = *(void **)(param_1 + 0x104);
   *(undefined4 *)(puVar3 + 0xc) = uVar2;
   *(undefined4 *)(puVar3 + 0x10) = 0;
   puVar3[1] = param_3;
   *puVar3 = param_2;
   *(undefined1 **)(param_1 + 0x104) = puVar3;
-  if (iVar5 != 0) {
-    if (*(int *)(iVar5 + 8) != 0) {
+  if (pvVar5 != (void *)0x0) {
+    if (*(int *)((int)pvVar5 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar5 + 8) = 0;
+      *(undefined4 *)((int)pvVar5 + 8) = 0;
     }
-    if (*(int *)(iVar5 + 0xc) != 0) {
+    if (*(int *)((int)pvVar5 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar5 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar5 + 0xc) = 0;
     }
-    if (*(int *)(iVar5 + 0x10) != 0) {
+    if (*(int *)((int)pvVar5 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar5);
+    operator_delete(pvVar5);
   }
   return;
 }
 
 
-
-/* 00013bba  FUN_00013bba */
+// ==== 00013bba  FUN_00013bba  size=82
 
 void FUN_00013bba(int param_1,int *param_2)
 
 {
-  int iVar1;
+  void *pvVar1;
   
   FUN_00012d08(param_1);
-  iVar1 = *(int *)(param_1 + 0x100);
+  pvVar1 = *(void **)(param_1 + 0x100);
   *(undefined4 *)(param_1 + 0x100) = 0;
-  if (iVar1 != 0) {
-    if (*(int *)(iVar1 + 8) != 0) {
+  if (pvVar1 != (void *)0x0) {
+    if (*(int *)((int)pvVar1 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar1 + 8) = 0;
+      *(undefined4 *)((int)pvVar1 + 8) = 0;
     }
-    if (*(int *)(iVar1 + 0xc) != 0) {
+    if (*(int *)((int)pvVar1 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar1 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar1 + 0xc) = 0;
     }
-    if (*(int *)(iVar1 + 0x10) != 0) {
+    if (*(int *)((int)pvVar1 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar1);
+    operator_delete(pvVar1);
   }
   if (*(int *)(param_1 + 0x108) != 0) {
     (**(code **)(*param_2 + 0x58))(param_2);
@@ -1366,8 +1301,7 @@ void FUN_00013bba(int param_1,int *param_2)
 }
 
 
-
-/* 00013c10  FUN_00013c10 */
+// ==== 00013c10  FUN_00013c10  size=52
 
 bool FUN_00013c10(int param_1)
 
@@ -1381,8 +1315,7 @@ bool FUN_00013c10(int param_1)
 }
 
 
-
-/* 00013cce  FUN_00013cce */
+// ==== 00013cce  FUN_00013cce  size=268
 
 void FUN_00013cce(undefined4 *param_1)
 
@@ -1468,8 +1401,7 @@ void FUN_00013cce(undefined4 *param_1)
 }
 
 
-
-/* 00013dda  FUN_00013dda */
+// ==== 00013dda  FUN_00013dda  size=120
 
 void FUN_00013dda(int *param_1,undefined4 param_2,uint param_3,int param_4)
 
@@ -1481,7 +1413,7 @@ void FUN_00013dda(int *param_1,undefined4 param_2,uint param_3,int param_4)
   int iVar5;
   
   std::__ndk1::mutex::lock();
-  piVar2 = (int *)__wrap__Znwj(0x18);
+  piVar2 = (int *)operator_new(0x18);
   piVar2[4] = param_3;
   piVar2[5] = param_4;
   piVar3 = param_1 + 1;
@@ -1517,8 +1449,7 @@ LAB_00013e24:
 }
 
 
-
-/* 00013e60  FUN_00013e60 */
+// ==== 00013e60  FUN_00013e60  size=32
 
 bool FUN_00013e60(int param_1)
 
@@ -1532,8 +1463,7 @@ bool FUN_00013e60(int param_1)
 }
 
 
-
-/* 00013e80  FUN_00013e80 */
+// ==== 00013e80  FUN_00013e80  size=228
 
 void FUN_00013e80(int param_1,void *param_2,uint param_3,undefined4 param_4,uint param_5,int param_6
                  ,int param_7,int param_8)
@@ -1594,72 +1524,70 @@ void FUN_00013e80(int param_1,void *param_2,uint param_3,undefined4 param_4,uint
   if (param_8 != 0) {
     FUN_00013dda((int *)(param_1 + 0x124),uVar1,local_78,iStack_74);
   }
-  FUN_00013faa((uint *)(param_1 + 0x2c),(int *)&local_88);
-  if (local_48._4_4_ != 0) {
+  FUN_00013faa((int *)(param_1 + 0x2c),(int *)&local_88);
+  if (local_48._4_4_ != (void *)0x0) {
     local_40 = CONCAT44(local_40._4_4_,local_48._4_4_);
-    __wrap__ZdlPv();
+    operator_delete(local_48._4_4_);
   }
-  if ((int)local_50 != 0) {
-    local_50 = CONCAT44((int)local_50,(int)local_50);
-    __wrap__ZdlPv();
+  if ((void *)local_50 != (void *)0x0) {
+    local_50 = CONCAT44((void *)local_50,(void *)local_50);
+    operator_delete((void *)local_50);
   }
-  if (uStack_60._4_4_ != 0) {
+  if (uStack_60._4_4_ != (void *)0x0) {
     local_58 = CONCAT44(local_58._4_4_,uStack_60._4_4_);
-    __wrap__ZdlPv();
+    operator_delete(uStack_60._4_4_);
   }
-  if ((int)local_68 != 0) {
-    local_68 = CONCAT44((int)local_68,(int)local_68);
-    __wrap__ZdlPv();
+  if ((void *)local_68 != (void *)0x0) {
+    local_68 = CONCAT44((void *)local_68,(void *)local_68);
+    operator_delete((void *)local_68);
   }
   if (local_88 != (void *)0x0) {
     local_84 = local_88;
-    __wrap__ZdlPv();
+    operator_delete(local_88);
   }
   return;
 }
 
 
+// ==== 00013faa  FUN_00013faa  size=140
 
-/* 00013faa  FUN_00013faa */
-
-void FUN_00013faa(uint *param_1,int *param_2)
+void FUN_00013faa(int *param_1,int *param_2)
 
 {
-  uint uVar1;
-  int *piVar2;
-  uint uVar3;
+  int iVar1;
+  undefined4 *puVar2;
+  int iVar3;
   uint uVar4;
   uint uVar5;
   
   std::__ndk1::mutex::lock();
-  uVar1 = param_1[1];
-  uVar3 = param_1[2];
-  uVar5 = uVar3 - uVar1;
+  iVar1 = param_1[1];
+  iVar3 = param_1[2];
+  uVar5 = iVar3 - iVar1;
   uVar4 = param_1[4] + param_1[5];
   if (uVar5 != 0) {
     uVar5 = ((int)uVar5 >> 2) * 0x2e - 1;
   }
   if (uVar5 == uVar4) {
     FUN_00014710(param_1);
-    uVar1 = param_1[1];
-    uVar3 = param_1[2];
+    iVar1 = param_1[1];
+    iVar3 = param_1[2];
     uVar4 = param_1[4] + param_1[5];
   }
-  if (uVar3 == uVar1) {
-    piVar2 = (int *)0x0;
+  if (iVar3 == iVar1) {
+    puVar2 = (undefined4 *)0x0;
   }
   else {
-    piVar2 = (int *)((uVar4 % 0x2e) * 0x58 + *(int *)(uVar1 + (uVar4 / 0x2e) * 4));
+    puVar2 = (undefined4 *)((uVar4 % 0x2e) * 0x58 + *(int *)(iVar1 + (uVar4 / 0x2e) * 4));
   }
-  FUN_00014b8c(piVar2,param_2);
+  FUN_00014b8c(puVar2,param_2);
   param_1[5] = param_1[5] + 1;
   (*(code *)PTR_unlock_000177ec)(param_1 + 6);
   return;
 }
 
 
-
-/* 00014038  FUN_00014038 */
+// ==== 00014038  FUN_00014038  size=422
 
 void FUN_00014038(int param_1,void *param_2,uint param_3,undefined4 param_4,uint param_5,int param_6
                  ,int param_7,int param_8,void *param_9,uint param_10,void *param_11,uint param_12,
@@ -1769,33 +1697,32 @@ void FUN_00014038(int param_1,void *param_2,uint param_3,undefined4 param_4,uint
     local_48 = (void *)((int)local_50._4_4_ + param_16 * 4);
   }
   memmove(local_50._4_4_,param_15,param_16 << 2);
-  FUN_00013faa((uint *)(param_1 + 0x2c),(int *)&local_90);
+  FUN_00013faa((int *)(param_1 + 0x2c),(int *)&local_90);
   if (local_50._4_4_ != (void *)0x0) {
     local_48 = local_50._4_4_;
-    __wrap__ZdlPv();
+    operator_delete(local_50._4_4_);
   }
   if ((void *)local_58 != (void *)0x0) {
     local_58 = CONCAT44((void *)local_58,(void *)local_58);
-    __wrap__ZdlPv();
+    operator_delete((void *)local_58);
   }
   if (uStack_68._4_4_ != (void *)0x0) {
     local_60 = CONCAT44(local_60._4_4_,uStack_68._4_4_);
-    __wrap__ZdlPv();
+    operator_delete(uStack_68._4_4_);
   }
   if ((void *)local_70 != (void *)0x0) {
     local_70 = CONCAT44((void *)local_70,(void *)local_70);
-    __wrap__ZdlPv();
+    operator_delete((void *)local_70);
   }
   if (local_90 != (void *)0x0) {
     local_8c = local_90;
-    __wrap__ZdlPv();
+    operator_delete(local_90);
   }
   return;
 }
 
 
-
-/* 00014224  FUN_00014224 */
+// ==== 00014224  FUN_00014224  size=222
 
 void FUN_00014224(int param_1)
 
@@ -1846,8 +1773,7 @@ void FUN_00014224(int param_1)
 }
 
 
-
-/* 0001431c  FUN_0001431c */
+// ==== 0001431c  FUN_0001431c  size=186
 
 undefined4 FUN_0001431c(int *param_1,undefined4 param_2,uint param_3,int param_4)
 
@@ -1912,7 +1838,7 @@ undefined4 FUN_0001431c(int *param_1,undefined4 param_2,uint param_3,int param_4
       }
       param_1[2] = param_1[2] + -1;
       FUN_00014d5a(piVar2,piVar8);
-      __wrap__ZdlPv(piVar8);
+      operator_delete(piVar8);
       uVar7 = 1;
     }
   }
@@ -1921,313 +1847,65 @@ undefined4 FUN_0001431c(int *param_1,undefined4 param_2,uint param_3,int param_4
 }
 
 
-
-/* 000143d6  FUN_000143d6 */
-
-/* WARNING: Switch with 1 destination removed at 0x00013342 */
+// ==== 000143d6  FUN_000143d6  size=26
 
 void FUN_000143d6(int param_1)
 
 {
-  longlong lVar1;
-  double dVar2;
-  int iVar3;
-  int iVar4;
-  pthread_t __target_thread;
-  id_t __who;
-  undefined4 uVar5;
-  int iVar6;
-  void *__dest;
-  char *pcVar7;
-  undefined4 uVar8;
-  int iVar9;
-  undefined4 extraout_r1;
-  void *__src;
-  uint uVar10;
-  char *pcVar11;
-  int *piVar12;
-  int *piVar13;
-  code *UNRECOVERED_JUMPTABLE_00;
-  bool bVar14;
-  double dVar15;
-  double dVar16;
-  undefined8 uVar17;
-  undefined4 uStack_68;
-  char *pcStack_64;
-  int *piStack_60;
-  undefined4 uStack_5c;
-  timespec atStack_58 [3];
-  int iStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_1c;
+  int iVar1;
+  int iVar2;
+  undefined4 uVar3;
+  bool bVar4;
   int iStack_18;
   pthread_t apStack_14 [2];
   
   FUN_00012d08(param_1);
-  uVar8 = *(undefined4 *)(param_1 + 0x100);
+  uVar3 = *(undefined4 *)(param_1 + 0x100);
   *(undefined4 *)(param_1 + 0x100) = *(undefined4 *)(param_1 + 0x104);
-  *(undefined4 *)(param_1 + 0x104) = uVar8;
-  iVar4 = iRam00012c60;
+  *(undefined4 *)(param_1 + 0x104) = uVar3;
+  iVar1 = DAT_00012c60;
   DataMemoryBarrier(0x1b);
   if ((*(int *)(param_1 + 0x10) == 2) && (*(int *)(param_1 + 0x104) != 0)) {
-    iVar3 = *(int *)(*(int *)(param_1 + 0x104) + 8);
-    bVar14 = iVar3 != 0;
-    if (bVar14) {
-      iVar3 = *(int *)(param_1 + 0x108);
+    iVar2 = *(int *)(*(int *)(param_1 + 0x104) + 8);
+    bVar4 = iVar2 != 0;
+    if (bVar4) {
+      iVar2 = *(int *)(param_1 + 0x108);
     }
-    if (bVar14 && iVar3 != 0) {
+    if (bVar4 && iVar2 != 0) {
       DataMemoryBarrier(0x1b);
       *(undefined4 *)(param_1 + 0x10) = 0;
       DataMemoryBarrier(0x1b);
       iStack_18 = param_1;
-      FUN_00012c70(apStack_14,*(undefined4 *)(iVar4 + 0x12bf6),&iStack_18);
+      FUN_00012c70(apStack_14,*(undefined4 *)(iVar1 + 0x12bf6),&iStack_18);
       if (*(int *)(param_1 + 8) == 0) {
         *(pthread_t *)(param_1 + 8) = apStack_14[0];
         apStack_14[0] = 0;
         std::__ndk1::thread::~thread((thread *)apStack_14);
         iStack_18 = param_1;
-        FUN_00012c70(apStack_14,*(undefined4 *)(iRam00012c64 + 0x12c1e),&iStack_18);
+        FUN_00012c70(apStack_14,*(undefined4 *)(DAT_00012c64 + 0x12c1e),&iStack_18);
         if (*(int *)(param_1 + 0xc) == 0) {
           *(pthread_t *)(param_1 + 0xc) = apStack_14[0];
           apStack_14[0] = 0;
           std::__ndk1::thread::~thread((thread *)apStack_14);
           iStack_18 = param_1;
-          FUN_00012c70(apStack_14,*(undefined4 *)(iRam00012c68 + 0x12c40),&iStack_18);
+          FUN_00012c70(apStack_14,*(undefined4 *)(DAT_00012c68 + 0x12c40),&iStack_18);
           if (*(int *)(param_1 + 4) == 0) {
             *(pthread_t *)(param_1 + 4) = apStack_14[0];
             apStack_14[0] = 0;
             std::__ndk1::thread::~thread((thread *)apStack_14);
-                    /* WARNING: Could not recover jumptable at 0x00012c58. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-            (*UNRECOVERED_JUMPTABLE_00)();
             return;
           }
         }
       }
-      uVar8 = 0x12c5f;
-      iVar4 = __wrap__ZSt9terminatev();
-      uStack_38 = 0;
-      do {
-        piStack_60 = *(int **)(iVar4 + 0x14);
-        pcVar11 = (char *)(DAT_0001354c + 0x131b0);
-        pcStack_64 = pcVar11;
-        iStack_3c = param_1;
-        uStack_1c = uVar8;
-        (**(code **)(*piStack_60 + 0x10))(piStack_60,&uStack_5c,0);
-        __target_thread = pthread_self();
-        pthread_setname_np(__target_thread,pcVar11);
-        __who = gettid();
-        setpriority(PRIO_PROCESS,__who,-0x14);
-        pcVar11 = *(char **)(iVar4 + 0x104);
-        if (*(int *)(pcVar11 + 0x10) == 0) {
-          if ((((*pcVar11 == '\0') && (pcVar7 = *(char **)(iVar4 + 0x100), pcVar7 != (char *)0x0))
-              && (*pcVar7 == '\0')) &&
-             ((*(int *)(pcVar7 + 0x10) != 0 &&
-              (bVar14 = FUN_00012654((int)pcVar7,(int)pcVar11), bVar14)))) {
-            __android_log_print(3,DAT_00013638 + 0x13588,DAT_0001363c + 0x1358a);
-            iVar6 = AMediaCodec_flush(*(undefined4 *)(*(int *)(iVar4 + 0x100) + 0x10));
-            iVar3 = DAT_00013644;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar9 = DAT_00013640 + 0x135aa;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar9,iVar3 + 0x135b0);
-            }
-            uVar8 = *(undefined4 *)(iVar4 + 0x100);
-            iVar3 = *(int *)(iVar4 + 0x104);
-            *(undefined4 *)(iVar4 + 0x100) = 0;
-            *(undefined4 *)(iVar4 + 0x104) = uVar8;
-            if (iVar3 != 0) {
-              if (*(int *)(iVar3 + 8) != 0) {
-                AMediaFormat_delete();
-                *(undefined4 *)(iVar3 + 8) = 0;
-              }
-              if (*(int *)(iVar3 + 0xc) != 0) {
-                AMediaCrypto_delete();
-                *(undefined4 *)(iVar3 + 0xc) = 0;
-              }
-              if (*(int *)(iVar3 + 0x10) != 0) {
-                AMediaCodec_delete();
-              }
-              __wrap__ZdlPv(iVar3);
-            }
-          }
-          else {
-            clock_gettime(1,atStack_58);
-            lVar1 = (longlong)atStack_58[0].tv_sec * 1000000000 + (longlong)atStack_58[0].tv_nsec;
-            dVar15 = FUN_00015a70((int)lVar1,(int)((ulonglong)lVar1 >> 0x20));
-            iVar3 = *(int *)(iVar4 + 0x100);
-            *(undefined4 *)(iVar4 + 0x100) = 0;
-            if (iVar3 != 0) {
-              if (*(int *)(iVar3 + 8) != 0) {
-                AMediaFormat_delete();
-                *(undefined4 *)(iVar3 + 8) = 0;
-              }
-              if (*(int *)(iVar3 + 0xc) != 0) {
-                AMediaCrypto_delete();
-                *(undefined4 *)(iVar3 + 0xc) = 0;
-              }
-              if (*(int *)(iVar3 + 0x10) != 0) {
-                AMediaCodec_delete();
-              }
-              __wrap__ZdlPv(iVar3);
-            }
-            uVar8 = ANativeWindow_fromSurface(uStack_5c,*(undefined4 *)(iVar4 + 0x108));
-            __android_log_print(3,DAT_00013550 + 0x13252,DAT_00013554 + 0x13254);
-            AMediaFormat_getString
-                      (*(undefined4 *)(*(int *)(iVar4 + 0x104) + 8),
-                       **(undefined4 **)(DAT_00013558 + 0x13262),&uStack_68);
-            uVar5 = AMediaCodec_createDecoderByType(uStack_68);
-            iVar6 = AMediaCodec_configure
-                              (uVar5,*(undefined4 *)(*(int *)(iVar4 + 0x104) + 8),uVar8,
-                               *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0xc),0);
-            iVar3 = DAT_00013624;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar9 = DAT_00013620 + 0x1329a;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar9,iVar3 + 0x132a0);
-            }
-            iVar6 = AMediaCodec_start(uVar5);
-            iVar3 = DAT_00013654;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar9 = DAT_00013650 + 0x132bc;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar9,iVar3 + 0x132c2);
-            }
-            ANativeWindow_release(uVar8);
-            clock_gettime(1,atStack_58);
-            dVar2 = DAT_00013628;
-            uVar10 = (uint)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000);
-            dVar15 = (double)(((ulonglong)dVar15 & 0xffffffff00000000) +
-                             ((ulonglong)dVar15 & 0xffffffff)) * DAT_00013628;
-            dVar16 = FUN_00015a70(uVar10 + atStack_58[0].tv_nsec,
-                                  (atStack_58[0].tv_sec >> 0x1f) * 1000000000 +
-                                  (int)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000 >> 0x20)
-                                  + (atStack_58[0].tv_nsec >> 0x1f) +
-                                    (uint)CARRY4(uVar10,atStack_58[0].tv_nsec));
-            __android_log_print(4,DAT_00013658 + 0x1330c,DAT_0001365c + 0x1330e,
-                                (int)(longlong)
-                                     (((double)(((ulonglong)dVar16 & 0xffffffff00000000) +
-                                               ((ulonglong)dVar16 & 0xffffffff)) * dVar2 - dVar15) *
-                                     DAT_00013630));
-            *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0x10) = uVar5;
-          }
-        }
-        DataMemoryBarrier(0x1b);
-        if (*(int *)(iVar4 + 0x10) == 0) {
-          piVar12 = (int *)(iVar4 + 0x48);
-          do {
-            std::__ndk1::mutex::lock();
-            iVar3 = *(int *)(iVar4 + 0x40);
-            std::__ndk1::mutex::unlock();
-            if (iVar3 == 0) {
-              atStack_58[0].tv_sec = 2000000;
-              atStack_58[0].tv_nsec = 0;
-              std::__ndk1::this_thread::sleep_for((duration *)atStack_58);
-            }
-            else {
-              uVar8 = *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0x10);
-              iVar3 = AMediaCodec_dequeueInputBuffer(uVar8,extraout_r1,2000,0);
-              atStack_58[0].tv_sec = 0;
-              if (-1 < iVar3) {
-                uVar17 = AMediaCodec_getInputBuffer(uVar8,iVar3,atStack_58);
-                __dest = (void *)uVar17;
-                uVar10 = (uint)((ulonglong)uVar17 >> 0x20);
-                if (__dest != (void *)0x0) {
-                  uVar10 = atStack_58[0].tv_sec;
-                }
-                if (__dest != (void *)0x0 && uVar10 != 0) {
-                  uVar10 = *(uint *)(iVar4 + 0x3c) % 0x2e;
-                  iVar6 = *(int *)(*(int *)(iVar4 + 0x30) + (*(uint *)(iVar4 + 0x3c) / 0x2e) * 4);
-                  piVar13 = (int *)(uVar10 * 0x58 + iVar6);
-                  __src = *(void **)(iVar6 + uVar10 * 0x58);
-                  memcpy(__dest,__src,piVar13[1] - (int)__src);
-                  if ((char)piVar13[7] == '\0') {
-                    iVar6 = AMediaCodec_queueInputBuffer
-                                      (uVar8,iVar3,0,piVar13[1] - *piVar13,piVar13[4],piVar13[5],
-                                       piVar13[6]);
-                    iVar3 = DAT_00013664;
-                    if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-                      iVar9 = DAT_00013660 + 0x1353e;
-                      *(int *)(iVar4 + 0x10c) = iVar6;
-                      __android_log_print(3,iVar9,iVar3 + 0x13544);
-                    }
-                  }
-                  else {
-                    uVar5 = AMediaCodecCryptoInfo_new
-                                      (piVar13[0x15],piVar13[0xb],piVar13[8],piVar13[0x14],
-                                       piVar13[0xe],piVar13[0x11]);
-                    iVar6 = AMediaCodec_queueSecureInputBuffer
-                                      (uVar8,iVar3,0,uVar5,piVar13[4],piVar13[5],piVar13[6]);
-                    iVar3 = DAT_0001364c;
-                    if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-                      iVar9 = DAT_00013648 + 0x1343e;
-                      *(int *)(iVar4 + 0x10c) = iVar6;
-                      __android_log_print(3,iVar9,iVar3 + 0x13444);
-                    }
-                    AMediaCodecCryptoInfo_delete(uVar5);
-                  }
-                  std::__ndk1::mutex::lock();
-                  uVar10 = *(uint *)(iVar4 + 0x3c) % 0x2e;
-                  iVar6 = *(int *)(*(int *)(iVar4 + 0x30) + (*(uint *)(iVar4 + 0x3c) / 0x2e) * 4);
-                  iVar3 = uVar10 * 0x58 + iVar6;
-                  if (*(int *)(iVar3 + 0x44) != 0) {
-                    *(int *)(iVar3 + 0x48) = *(int *)(iVar3 + 0x44);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x38) != 0) {
-                    *(int *)(iVar3 + 0x3c) = *(int *)(iVar3 + 0x38);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x2c) != 0) {
-                    *(int *)(iVar3 + 0x30) = *(int *)(iVar3 + 0x2c);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x20) != 0) {
-                    *(int *)(iVar3 + 0x24) = *(int *)(iVar3 + 0x20);
-                    __wrap__ZdlPv();
-                  }
-                  iVar6 = *(int *)(iVar6 + uVar10 * 0x58);
-                  if (iVar6 != 0) {
-                    *(int *)(iVar3 + 4) = iVar6;
-                    __wrap__ZdlPv();
-                  }
-                  uVar10 = *(int *)(iVar4 + 0x3c) + 1;
-                  *(uint *)(iVar4 + 0x3c) = uVar10;
-                  *(int *)(iVar4 + 0x40) = *(int *)(iVar4 + 0x40) + -1;
-                  if (0x5b < uVar10) {
-                    __wrap__ZdlPv(**(undefined4 **)(iVar4 + 0x30));
-                    *(int *)(iVar4 + 0x30) = *(int *)(iVar4 + 0x30) + 4;
-                    *(int *)(iVar4 + 0x3c) = *(int *)(iVar4 + 0x3c) + -0x2e;
-                  }
-                  std::__ndk1::mutex::unlock();
-                  DataMemoryBarrier(0x1b);
-                  do {
-                    ExclusiveAccess(piVar12);
-                    bVar14 = (bool)hasExclusiveAccess(piVar12);
-                  } while (!bVar14);
-                  *piVar12 = *piVar12 + 1;
-                  DataMemoryBarrier(0x1b);
-                }
-              }
-            }
-            DataMemoryBarrier(0x1b);
-          } while (*(int *)(iVar4 + 0x10) == 0);
-        }
-        uVar8 = 0x1333b;
-        iVar4 = (**(code **)(*piStack_60 + 0x14))();
-        param_1 = iStack_3c;
-      } while( true );
+                    /* WARNING: Subroutine does not return */
+      std::terminate();
     }
   }
-                    /* WARNING: Could not recover jumptable at 0x00012be6. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE_00)();
   return;
 }
 
 
-
-/* 000143f0  FUN_000143f0 */
+// ==== 000143f0  FUN_000143f0  size=16
 
 int FUN_000143f0(int param_1)
 
@@ -2238,8 +1916,7 @@ int FUN_000143f0(int param_1)
 }
 
 
-
-/* 00014410  FUN_00014410 */
+// ==== 00014410  FUN_00014410  size=88
 
 void FUN_00014410(undefined8 *param_1,int param_2)
 
@@ -2279,8 +1956,7 @@ void FUN_00014410(undefined8 *param_1,int param_2)
 }
 
 
-
-/* 00014468  FUN_00014468 */
+// ==== 00014468  FUN_00014468  size=36
 
 void FUN_00014468(undefined4 param_1,undefined4 *param_2)
 
@@ -2288,126 +1964,125 @@ void FUN_00014468(undefined4 param_1,undefined4 *param_2)
   if (param_2 != (undefined4 *)0x0) {
     FUN_00014468(param_1,(undefined4 *)*param_2);
     FUN_00014468(param_1,(undefined4 *)param_2[1]);
-    (*(code *)PTR___wrap__ZdlPv_000177ac)(param_2);
+    (*(code *)PTR_operator_delete_000177ac)(param_2);
     return;
   }
   return;
 }
 
 
-
-/* 0001448c  FUN_0001448c */
+// ==== 0001448c  FUN_0001448c  size=228
 
 void FUN_0001448c(int param_1)
 
 {
   undefined4 *puVar1;
-  undefined4 uVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  uint uVar5;
-  int *piVar6;
-  uint uVar7;
-  int *piVar8;
-  int *piVar9;
+  void *pvVar2;
+  undefined4 uVar3;
+  undefined4 *puVar4;
+  int iVar5;
+  uint uVar6;
+  int *piVar7;
+  uint uVar8;
+  undefined4 *puVar9;
+  undefined4 *puVar10;
   
-  uVar5 = *(uint *)(param_1 + 0x10);
+  uVar6 = *(uint *)(param_1 + 0x10);
   puVar1 = *(undefined4 **)(param_1 + 4);
-  puVar3 = *(undefined4 **)(param_1 + 8);
-  if (puVar3 != puVar1) {
-    uVar7 = *(int *)(param_1 + 0x14) + uVar5;
-    piVar9 = (int *)((uVar5 % 0x2e) * 0x58 + puVar1[uVar5 / 0x2e]);
-    piVar8 = (int *)((uVar7 % 0x2e) * 0x58 + puVar1[uVar7 / 0x2e]);
-    if (piVar9 != piVar8) {
-      piVar6 = puVar1 + uVar5 / 0x2e;
+  puVar4 = *(undefined4 **)(param_1 + 8);
+  if (puVar4 != puVar1) {
+    uVar8 = *(int *)(param_1 + 0x14) + uVar6;
+    puVar10 = (undefined4 *)((uVar6 % 0x2e) * 0x58 + puVar1[uVar6 / 0x2e]);
+    puVar9 = (undefined4 *)((uVar8 % 0x2e) * 0x58 + puVar1[uVar8 / 0x2e]);
+    if (puVar10 != puVar9) {
+      piVar7 = puVar1 + uVar6 / 0x2e;
       do {
-        if (piVar9[0x11] != 0) {
-          piVar9[0x12] = piVar9[0x11];
-          __wrap__ZdlPv();
+        pvVar2 = (void *)puVar10[0x11];
+        if (pvVar2 != (void *)0x0) {
+          puVar10[0x12] = pvVar2;
+          operator_delete(pvVar2);
         }
-        if (piVar9[0xe] != 0) {
-          piVar9[0xf] = piVar9[0xe];
-          __wrap__ZdlPv();
+        pvVar2 = (void *)puVar10[0xe];
+        if (pvVar2 != (void *)0x0) {
+          puVar10[0xf] = pvVar2;
+          operator_delete(pvVar2);
         }
-        if (piVar9[0xb] != 0) {
-          piVar9[0xc] = piVar9[0xb];
-          __wrap__ZdlPv();
+        pvVar2 = (void *)puVar10[0xb];
+        if (pvVar2 != (void *)0x0) {
+          puVar10[0xc] = pvVar2;
+          operator_delete(pvVar2);
         }
-        if (piVar9[8] != 0) {
-          piVar9[9] = piVar9[8];
-          __wrap__ZdlPv();
+        pvVar2 = (void *)puVar10[8];
+        if (pvVar2 != (void *)0x0) {
+          puVar10[9] = pvVar2;
+          operator_delete(pvVar2);
         }
-        if (*piVar9 != 0) {
-          piVar9[1] = *piVar9;
-          __wrap__ZdlPv();
+        pvVar2 = (void *)*puVar10;
+        if (pvVar2 != (void *)0x0) {
+          puVar10[1] = pvVar2;
+          operator_delete(pvVar2);
         }
-        piVar9 = piVar9 + 0x16;
-        if ((int)piVar9 - *piVar6 == 0xfd0) {
-          piVar6 = piVar6 + 1;
-          piVar9 = (int *)*piVar6;
+        puVar10 = puVar10 + 0x16;
+        if ((int)puVar10 - *piVar7 == 0xfd0) {
+          piVar7 = piVar7 + 1;
+          puVar10 = (undefined4 *)*piVar7;
         }
-      } while (piVar9 != piVar8);
+      } while (puVar10 != puVar9);
       puVar1 = *(undefined4 **)(param_1 + 4);
-      puVar3 = *(undefined4 **)(param_1 + 8);
+      puVar4 = *(undefined4 **)(param_1 + 8);
     }
   }
   *(undefined4 *)(param_1 + 0x14) = 0;
-  iVar4 = (int)puVar3 - (int)puVar1;
-  while (uVar5 = iVar4 >> 2, 2 < uVar5) {
-    __wrap__ZdlPv(*puVar1);
+  iVar5 = (int)puVar4 - (int)puVar1;
+  while (uVar6 = iVar5 >> 2, 2 < uVar6) {
+    operator_delete((void *)*puVar1);
     puVar1 = (undefined4 *)(*(int *)(param_1 + 4) + 4);
     *(undefined4 **)(param_1 + 4) = puVar1;
-    iVar4 = *(int *)(param_1 + 8) - (int)puVar1;
+    iVar5 = *(int *)(param_1 + 8) - (int)puVar1;
   }
-  if (uVar5 == 1) {
-    uVar2 = 0x17;
+  if (uVar6 == 1) {
+    uVar3 = 0x17;
   }
   else {
-    if (uVar5 != 2) {
+    if (uVar6 != 2) {
       return;
     }
-    uVar2 = 0x2e;
+    uVar3 = 0x2e;
   }
-  *(undefined4 *)(param_1 + 0x10) = uVar2;
+  *(undefined4 *)(param_1 + 0x10) = uVar3;
   return;
 }
 
 
+// ==== 00014570  FUN_00014570  size=36
 
-/* 00014570  FUN_00014570 */
-
-void FUN_00014570(void)
+void FUN_00014570(char *param_1)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  logic_error *plVar1;
   
-  uVar1 = __wrap___cxa_allocate_exception(8);
-  FUN_000145ac();
-  uVar2 = __wrap___cxa_throw(uVar1,*(undefined4 *)(DAT_000145a4 + 0x1458a),
-                             *(undefined4 *)(DAT_000145a8 + 0x1458c));
-  __wrap___cxa_free_exception(uVar1);
+  plVar1 = (logic_error *)__cxa_allocate_exception(8);
+  FUN_000145ac(plVar1,param_1);
                     /* WARNING: Subroutine does not return */
-  __wrap__Unwind_Resume(uVar2);
+  __cxa_throw(plVar1,*(undefined4 *)(DAT_000145a4 + 0x1458a),*(undefined4 *)(DAT_000145a8 + 0x1458c)
+             );
 }
 
 
+// ==== 000145ac  FUN_000145ac  size=18
 
-/* 000145ac  FUN_000145ac */
-
-void FUN_000145ac(void)
+void FUN_000145ac(logic_error *param_1,char *param_2)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)__wrap__ZNSt11logic_errorC2EPKc();
+  piVar1 = (int *)std::logic_error::logic_error(param_1,param_2);
   *piVar1 = *(int *)(DAT_000145c0 + 0x145b8) + 8;
   return;
 }
 
 
-
-/* 000145c4  FUN_000145c4 */
+// ==== 000145c4  FUN_000145c4  size=330
 
 void FUN_000145c4(int *param_1,int *param_2)
 
@@ -2520,86 +2195,88 @@ void FUN_000145c4(int *param_1,int *param_2)
 }
 
 
+// ==== 00014710  FUN_00014710  size=250
 
-/* 00014710  FUN_00014710 */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 
-void FUN_00014710(uint *param_1)
+void FUN_00014710(int *param_1)
 
 {
   int iVar1;
-  undefined4 *puVar2;
-  uint uVar3;
-  undefined4 *puVar4;
-  uint uVar5;
-  undefined4 *puVar6;
-  undefined4 local_2c;
-  uint local_28;
+  void *pvVar2;
+  undefined4 *puVar3;
+  uint uVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  undefined4 *puVar7;
+  void *local_2c;
+  void *local_28;
   undefined4 *local_24;
   undefined4 *local_20;
-  uint local_1c;
-  uint *local_18;
+  void *local_1c;
+  int *local_18;
   
-  if (0x2d < param_1[4]) {
+  if (0x2d < (uint)param_1[4]) {
     param_1[4] = param_1[4] - 0x2e;
 LAB_00014720:
-    local_28 = *(uint *)param_1[1];
-    param_1[1] = (uint)((uint *)param_1[1] + 1);
+    local_28 = *(void **)param_1[1];
+    param_1[1] = (int)((undefined4 *)param_1[1] + 1);
     func_0x00014844(param_1,&local_28);
     return;
   }
   iVar1 = param_1[3] - *param_1;
-  uVar3 = (int)(param_1[2] - param_1[1]) >> 2;
-  if (uVar3 < (uint)(iVar1 >> 2)) {
+  uVar4 = param_1[2] - param_1[1] >> 2;
+  if (uVar4 < (uint)(iVar1 >> 2)) {
     if (param_1[3] == param_1[2]) {
-      local_28 = __wrap__Znwj(0xfd0);
-      FUN_000149fc((int *)param_1,&local_28);
+      local_28 = operator_new(0xfd0);
+      FUN_000149fc(param_1,&local_28);
       goto LAB_00014720;
     }
-    local_28 = __wrap__Znwj(0xfd0);
+    local_28 = operator_new(0xfd0);
     func_0x00014844(param_1,&local_28);
   }
   else {
-    uVar5 = iVar1 >> 1;
+    uVar6 = iVar1 >> 1;
     local_18 = param_1 + 3;
     if (iVar1 == 0) {
-      uVar5 = 1;
+      uVar6 = 1;
     }
-    if (0x3fffffff < uVar5) {
+    if (0x3fffffff < uVar6) {
                     /* WARNING: Subroutine does not return */
-      FUN_00014570();
+      FUN_00014570((char *)(_LAB_00014840 + 0x14808));
     }
-    local_28 = __wrap__Znwj(uVar5 << 2);
-    local_24 = (undefined4 *)(local_28 + uVar3 * 4);
-    local_1c = local_28 + uVar5 * 4;
+    local_28 = operator_new(uVar6 << 2);
+    local_24 = (undefined4 *)((int)local_28 + uVar4 * 4);
+    local_1c = (void *)((int)local_28 + uVar6 * 4);
     local_20 = local_24;
-    local_2c = __wrap__Znwj(0xfd0);
+    local_2c = operator_new(0xfd0);
     func_0x00014844(&local_28,&local_2c);
-    puVar4 = (undefined4 *)param_1[2];
-    puVar6 = puVar4 + 1;
-    while (puVar4 != (undefined4 *)param_1[1]) {
-      puVar6 = puVar6 + -1;
-      puVar4 = puVar4 + -1;
-      FUN_000149fc((int *)&local_28,puVar4);
+    puVar5 = (undefined4 *)param_1[2];
+    puVar7 = puVar5 + 1;
+    while (puVar5 != (undefined4 *)param_1[1]) {
+      puVar7 = puVar7 + -1;
+      puVar5 = puVar5 + -1;
+      FUN_000149fc((int *)&local_28,puVar5);
     }
-    puVar2 = (undefined4 *)param_1[2];
-    uVar5 = param_1[3];
-    uVar3 = *param_1;
-    *param_1 = local_28;
-    param_1[1] = (uint)local_24;
-    param_1[2] = (uint)local_20;
-    param_1[3] = local_1c;
-    if (puVar2 != puVar4) {
-      local_28 = (int)puVar2 - (int)puVar6;
+    puVar3 = (undefined4 *)param_1[2];
+    iVar1 = param_1[3];
+    pvVar2 = (void *)*param_1;
+    *param_1 = (int)local_28;
+    param_1[1] = (int)local_24;
+    param_1[2] = (int)local_20;
+    param_1[3] = (int)local_1c;
+    if (puVar3 != puVar5) {
+      local_28 = (void *)((int)puVar3 - (int)puVar7);
     }
-    local_20 = puVar2;
-    if (puVar2 != puVar4) {
-      local_20 = puVar2 + ~(local_28 >> 2);
+    local_20 = puVar3;
+    if (puVar3 != puVar5) {
+      local_20 = puVar3 + ~((uint)local_28 >> 2);
     }
-    if (uVar3 != 0) {
-      local_28 = uVar3;
-      local_24 = puVar4;
-      local_1c = uVar5;
-      __wrap__ZdlPv();
+    if (pvVar2 != (void *)0x0) {
+      local_28 = pvVar2;
+      local_24 = puVar5;
+      local_1c = (void *)iVar1;
+      operator_delete(pvVar2);
       return;
     }
   }
@@ -2607,14 +2284,13 @@ LAB_00014720:
 }
 
 
-
-/* 000149fc  FUN_000149fc */
+// ==== 000149fc  FUN_000149fc  size=396
 
 void FUN_000149fc(int *param_1,undefined4 *param_2)
 
 {
   uint uVar1;
-  int iVar2;
+  void *pvVar2;
   undefined8 *puVar3;
   uint uVar4;
   size_t __n;
@@ -2640,15 +2316,15 @@ void FUN_000149fc(int *param_1,undefined4 *param_2)
   uVar1 = param_1[3];
   if (uVar6 < uVar1) {
     __n = uVar6 - (int)__src;
-    iVar2 = (((int)(uVar1 - uVar6) >> 2) + 1) / 2;
-    __dest = (undefined8 *)(uVar6 + iVar2 * 4);
+    iVar10 = (((int)(uVar1 - uVar6) >> 2) + 1) / 2;
+    __dest = (undefined8 *)(uVar6 + iVar10 * 4);
     if (__n != 0) {
       __dest = (undefined8 *)((int)__dest - __n);
       memmove(__dest,__src,__n);
       uVar6 = param_1[2];
     }
     param_1[1] = (int)__dest;
-    param_1[2] = uVar6 + iVar2 * 4;
+    param_1[2] = uVar6 + iVar10 * 4;
     goto LAB_00014b6c;
   }
   uVar9 = (int)(uVar1 - (int)__src) >> 1;
@@ -2657,12 +2333,12 @@ void FUN_000149fc(int *param_1,undefined4 *param_2)
   }
   if (0x3fffffff < uVar9) {
                     /* WARNING: Subroutine does not return */
-    FUN_00014570();
+    FUN_00014570((char *)(DAT_00014b88 + 0x14b86));
   }
   uVar1 = uVar6 - (int)__src;
   uVar5 = uVar9 + 3 >> 2;
-  iVar2 = __wrap__Znwj(uVar9 << 2);
-  __dest = (undefined8 *)(iVar2 + uVar5 * 4);
+  pvVar2 = operator_new(uVar9 << 2);
+  __dest = (undefined8 *)((int)pvVar2 + uVar5 * 4);
   puVar3 = __dest;
   if (uVar1 != 0) {
     puVar3 = (undefined8 *)((int)__dest + uVar1);
@@ -2690,8 +2366,8 @@ void FUN_000149fc(int *param_1,undefined4 *param_2)
       }
       iVar10 = uVar7 * (uVar15 >> 2);
       uVar7 = uVar9 + 3 & 0xfffffffc;
-      if (((undefined4 *)((int)__src + iVar10 * 4) <= (undefined4 *)(iVar2 + uVar7)) ||
-         ((undefined8 *)(uVar7 + iVar10 * 4 + iVar2) <= __src)) {
+      if (((undefined4 *)((int)__src + iVar10 * 4) <= (undefined4 *)((int)pvVar2 + uVar7)) ||
+         ((undefined8 *)(uVar7 + iVar10 * 4 + (int)pvVar2) <= __src)) {
         uVar7 = (uVar14 >> 2) + 1;
         uVar15 = uVar7 & 0xfffffffe;
         puVar8 = (undefined8 *)((int)__src + uVar15 * 4);
@@ -2721,15 +2397,15 @@ void FUN_000149fc(int *param_1,undefined4 *param_2)
       *(undefined4 *)puVar11 = *(undefined4 *)puVar8;
       puVar8 = (undefined8 *)((int)puVar8 + 4);
       puVar11 = puVar12;
-    } while ((undefined8 *)(uVar14 * (uVar1 >> 2) * 4 + uVar5 * 4 + iVar2) != puVar12);
+    } while ((undefined8 *)(uVar14 * (uVar1 >> 2) * 4 + uVar5 * 4 + (int)pvVar2) != puVar12);
   }
 LAB_00014b54:
-  *param_1 = iVar2;
+  *param_1 = (int)pvVar2;
   param_1[1] = (int)__dest;
   param_1[2] = (int)puVar3;
-  param_1[3] = iVar2 + uVar9 * 4;
+  param_1[3] = (int)((int)pvVar2 + uVar9 * 4);
   if (__src != (undefined8 *)0x0) {
-    __wrap__ZdlPv(__src);
+    operator_delete(__src);
     __dest = (undefined8 *)param_1[1];
   }
 LAB_00014b6c:
@@ -2739,157 +2415,160 @@ LAB_00014b6c:
 }
 
 
+// ==== 00014b8c  FUN_00014b8c  size=350
 
-/* 00014b8c  FUN_00014b8c */
-
-int * FUN_00014b8c(int *param_1,int *param_2)
+undefined4 * FUN_00014b8c(undefined4 *param_1,int *param_2)
 
 {
-  void *__dest;
-  undefined4 uVar1;
-  int *unaff_r5;
-  int iVar2;
-  size_t sVar3;
-  int *unaff_r8;
-  int *piVar4;
-  undefined8 uVar5;
-  undefined8 uVar6;
+  void *pvVar1;
+  undefined4 uVar2;
+  int iVar3;
+  undefined4 *unaff_r5;
+  uint uVar4;
+  size_t sVar5;
+  undefined4 *unaff_r8;
+  undefined4 *puVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
   
-  piVar4 = (int *)0x0;
+  puVar6 = (undefined4 *)0x0;
   *param_1 = 0;
   param_1[1] = 0;
   param_1[2] = 0;
-  iVar2 = param_2[1] - *param_2;
-  if (iVar2 == 0) {
+  uVar4 = param_2[1] - *param_2;
+  if (uVar4 == 0) {
 LAB_00014bd6:
-    uVar6 = *(undefined8 *)(param_2 + 4);
-    uVar5 = *(undefined8 *)((int)param_2 + 0x15);
+    uVar8 = *(undefined8 *)(param_2 + 4);
+    uVar7 = *(undefined8 *)((int)param_2 + 0x15);
     unaff_r8 = param_1 + 8;
     *unaff_r8 = 0;
-    *(undefined8 *)(param_1 + 4) = uVar6;
+    *(undefined8 *)(param_1 + 4) = uVar8;
     param_1[9] = 0;
     param_1[10] = 0;
-    *(undefined8 *)((int)param_1 + 0x15) = uVar5;
-    iVar2 = param_2[9] - param_2[8];
-    if (iVar2 != 0) {
-      if (iVar2 < 0) goto LAB_00014c9c;
-      unaff_r5 = (int *)__wrap__Znwj(iVar2);
-      param_1[8] = (int)unaff_r5;
-      param_1[9] = (int)unaff_r5;
-      param_1[10] = (int)unaff_r5 + iVar2;
-      sVar3 = param_2[9] - param_2[8];
-      if (0 < (int)sVar3) {
-        memcpy(unaff_r5,(void *)param_2[8],sVar3);
-        unaff_r5 = (int *)((int)unaff_r5 + sVar3);
+    *(undefined8 *)((int)param_1 + 0x15) = uVar7;
+    uVar4 = param_2[9] - param_2[8];
+    if (uVar4 != 0) {
+      if ((int)uVar4 < 0) goto LAB_00014c9c;
+      unaff_r5 = (undefined4 *)operator_new(uVar4);
+      param_1[8] = unaff_r5;
+      param_1[9] = unaff_r5;
+      param_1[10] = (int)unaff_r5 + uVar4;
+      sVar5 = param_2[9] - param_2[8];
+      if (0 < (int)sVar5) {
+        memcpy(unaff_r5,(void *)param_2[8],sVar5);
+        unaff_r5 = (undefined4 *)((int)unaff_r5 + sVar5);
       }
-      param_1[9] = (int)unaff_r5;
+      param_1[9] = unaff_r5;
     }
-    piVar4 = param_1 + 0xb;
-    *piVar4 = 0;
+    puVar6 = param_1 + 0xb;
+    *puVar6 = 0;
     param_1[0xc] = 0;
     param_1[0xd] = 0;
-    iVar2 = param_2[0xc] - param_2[0xb];
-    if (iVar2 != 0) {
-      if (iVar2 < 0) goto LAB_00014ca2;
-      __dest = (void *)__wrap__Znwj(iVar2);
-      param_1[0xb] = (int)__dest;
-      param_1[0xc] = (int)__dest;
-      param_1[0xd] = (int)__dest + iVar2;
-      sVar3 = param_2[0xc] - param_2[0xb];
-      if (0 < (int)sVar3) {
-        memcpy(__dest,(void *)param_2[0xb],sVar3);
-        __dest = (void *)((int)__dest + sVar3);
+    uVar4 = param_2[0xc] - param_2[0xb];
+    if (uVar4 != 0) {
+      if ((int)uVar4 < 0) goto LAB_00014ca2;
+      pvVar1 = operator_new(uVar4);
+      param_1[0xb] = pvVar1;
+      param_1[0xc] = pvVar1;
+      param_1[0xd] = (int)pvVar1 + uVar4;
+      sVar5 = param_2[0xc] - param_2[0xb];
+      if (0 < (int)sVar5) {
+        memcpy(pvVar1,(void *)param_2[0xb],sVar5);
+        pvVar1 = (void *)((int)pvVar1 + sVar5);
       }
-      param_1[0xc] = (int)__dest;
+      param_1[0xc] = pvVar1;
     }
     FUN_00014cf2(param_1 + 0xe,param_2 + 0xe);
     FUN_00014cf2(param_1 + 0x11,param_2 + 0x11);
-    iVar2 = param_2[0x15];
+    iVar3 = param_2[0x15];
     param_1[0x14] = param_2[0x14];
-    param_1[0x15] = iVar2;
+    param_1[0x15] = iVar3;
     return param_1;
   }
-  if (-1 < iVar2) {
-    unaff_r5 = (int *)__wrap__Znwj(iVar2);
-    *param_1 = (int)unaff_r5;
-    param_1[1] = (int)unaff_r5;
-    param_1[2] = (int)unaff_r5 + iVar2;
-    sVar3 = param_2[1] - *param_2;
-    if (0 < (int)sVar3) {
-      memcpy(unaff_r5,(void *)*param_2,sVar3);
-      unaff_r5 = (int *)((int)unaff_r5 + sVar3);
+  if (-1 < (int)uVar4) {
+    unaff_r5 = (undefined4 *)operator_new(uVar4);
+    *param_1 = unaff_r5;
+    param_1[1] = unaff_r5;
+    param_1[2] = (int)unaff_r5 + uVar4;
+    sVar5 = param_2[1] - *param_2;
+    if (0 < (int)sVar5) {
+      memcpy(unaff_r5,(void *)*param_2,sVar5);
+      unaff_r5 = (undefined4 *)((int)unaff_r5 + sVar5);
     }
-    param_1[1] = (int)unaff_r5;
+    param_1[1] = unaff_r5;
     goto LAB_00014bd6;
   }
   std::__ndk1::__vector_base_common<true>::__throw_length_error();
 LAB_00014c9c:
   std::__ndk1::__vector_base_common<true>::__throw_length_error();
 LAB_00014ca2:
-  uVar1 = std::__ndk1::__vector_base_common<true>::__throw_length_error();
-  if (*unaff_r5 != 0) {
-    param_1[0xf] = *unaff_r5;
-    __wrap__ZdlPv();
+  uVar2 = std::__ndk1::__vector_base_common<true>::__throw_length_error();
+  pvVar1 = (void *)*unaff_r5;
+  if (pvVar1 != (void *)0x0) {
+    param_1[0xf] = pvVar1;
+    operator_delete(pvVar1);
   }
-  if (*piVar4 != 0) {
-    param_1[0xc] = *piVar4;
-    __wrap__ZdlPv();
+  pvVar1 = (void *)*puVar6;
+  if (pvVar1 != (void *)0x0) {
+    param_1[0xc] = pvVar1;
+    operator_delete(pvVar1);
   }
-  if (*unaff_r8 != 0) {
-    param_1[9] = *unaff_r8;
-    __wrap__ZdlPv();
+  pvVar1 = (void *)*unaff_r8;
+  if (pvVar1 != (void *)0x0) {
+    param_1[9] = pvVar1;
+    operator_delete(pvVar1);
   }
-  if (*param_1 != 0) {
-    param_1[1] = *param_1;
-    __wrap__ZdlPv();
+  pvVar1 = (void *)*param_1;
+  if (pvVar1 != (void *)0x0) {
+    param_1[1] = pvVar1;
+    operator_delete(pvVar1);
   }
                     /* WARNING: Subroutine does not return */
-  __wrap__Unwind_Resume(uVar1);
+  _Unwind_Resume(uVar2);
 }
 
 
+// ==== 00014cf2  FUN_00014cf2  size=104
 
-/* 00014cf2  FUN_00014cf2 */
-
-int * FUN_00014cf2(int *param_1,int *param_2)
+undefined4 * FUN_00014cf2(undefined4 *param_1,int *param_2)
 
 {
-  void *__dest;
-  undefined4 uVar1;
+  void *pvVar1;
+  undefined4 uVar2;
   size_t __n;
-  int iVar2;
+  uint uVar3;
   
   *param_1 = 0;
   param_1[1] = 0;
   param_1[2] = 0;
-  iVar2 = param_2[1] - *param_2;
-  if (iVar2 != 0) {
-    if (iVar2 < 0) {
-      uVar1 = std::__ndk1::__vector_base_common<true>::__throw_length_error();
-      if (*param_1 != 0) {
-        param_1[1] = *param_1;
-        __wrap__ZdlPv();
+  uVar3 = param_2[1] - *param_2;
+  if (uVar3 != 0) {
+    if ((int)uVar3 < 0) {
+      uVar2 = std::__ndk1::__vector_base_common<true>::__throw_length_error();
+      pvVar1 = (void *)*param_1;
+      if (pvVar1 != (void *)0x0) {
+        param_1[1] = pvVar1;
+        operator_delete(pvVar1);
       }
                     /* WARNING: Subroutine does not return */
-      __wrap__Unwind_Resume(uVar1);
+      _Unwind_Resume(uVar2);
     }
-    __dest = (void *)__wrap__Znwj(iVar2);
-    *param_1 = (int)__dest;
-    param_1[1] = (int)__dest;
-    param_1[2] = (int)((int)__dest + (iVar2 >> 2) * 4);
+    pvVar1 = operator_new(uVar3);
+    *param_1 = pvVar1;
+    param_1[1] = pvVar1;
+    param_1[2] = (void *)((int)pvVar1 + ((int)uVar3 >> 2) * 4);
     __n = param_2[1] - *param_2;
     if (0 < (int)__n) {
-      memcpy(__dest,(void *)*param_2,__n);
-      __dest = (void *)((int)__dest + __n);
+      memcpy(pvVar1,(void *)*param_2,__n);
+      pvVar1 = (void *)((int)pvVar1 + __n);
     }
-    param_1[1] = (int)__dest;
+    param_1[1] = pvVar1;
   }
   return param_1;
 }
 
 
-
-/* 00014d5a  FUN_00014d5a */
+// ==== 00014d5a  FUN_00014d5a  size=656
 
 void FUN_00014d5a(int *param_1,int *param_2)
 
@@ -3170,34 +2849,32 @@ LAB_00014fb4:
 }
 
 
-
-/* 00014fea  FUN_00014fea */
+// ==== 00014fea  FUN_00014fea  size=52
 
 undefined4 FUN_00014fea(undefined4 *param_1)
 
 {
   pthread_key_t *ppVar1;
   __thread_struct *this;
-  void *__pointer;
+  void *pvVar2;
   
   ppVar1 = (pthread_key_t *)std::__ndk1::__thread_local_data();
-  __pointer = (void *)*param_1;
+  pvVar2 = (void *)*param_1;
   *param_1 = 0;
-  pthread_setspecific(*ppVar1,__pointer);
+  pthread_setspecific(*ppVar1,pvVar2);
   (*(code *)param_1[1])(param_1[2]);
   this = (__thread_struct *)*param_1;
   *param_1 = 0;
   if (this != (__thread_struct *)0x0) {
-    std::__ndk1::__thread_struct::~__thread_struct(this);
-    __wrap__ZdlPv();
+    pvVar2 = (void *)std::__ndk1::__thread_struct::~__thread_struct(this);
+    operator_delete(pvVar2);
   }
-  __wrap__ZdlPv(param_1);
+  operator_delete(param_1);
   return 0;
 }
 
 
-
-/* 00015042  FUN_00015042 */
+// ==== 00015042  FUN_00015042  size=162
 
 void FUN_00015042(undefined4 *param_1,uint param_2)
 
@@ -3245,7 +2922,7 @@ void FUN_00015042(undefined4 *param_1,uint param_2)
       std::__ndk1::__vector_base_common<true>::__throw_length_error();
 LAB_0001519a:
                     /* WARNING: Subroutine does not return */
-      FUN_00014570();
+      FUN_00014570((char *)(DAT_000151a4 + 0x151a0));
     }
     iVar4 = puVar3[2] - (int)__src;
     uVar1 = iVar4 >> 1;
@@ -3260,7 +2937,7 @@ LAB_0001519a:
     }
     else {
       if (0x3fffffff < uVar2) goto LAB_0001519a;
-      pvVar5 = (void *)__wrap__Znwj(uVar2 << 2);
+      pvVar5 = operator_new(uVar2 << 2);
     }
     pvVar6 = (void *)((int)pvVar5 + ((int)sVar8 >> 2) * 4);
     FUN_00015abc(pvVar6,uVar7 << 2);
@@ -3287,7 +2964,7 @@ LAB_0001519a:
       pvVar5 = (void *)0x0;
     }
     else {
-      pvVar5 = (void *)__wrap__Znwj(uVar7);
+      pvVar5 = operator_new(uVar7);
     }
     FUN_00015abc((void *)((int)pvVar5 + sVar8),param_2);
     if (0 < (int)sVar8) {
@@ -3301,13 +2978,12 @@ LAB_0001519a:
       return;
     }
   }
-  (*(code *)PTR___wrap__ZdlPv_000177ac)(__src);
+  (*(code *)PTR_operator_delete_000177ac)(__src);
   return;
 }
 
 
-
-/* 000150e4  FUN_000150e4 */
+// ==== 000150e4  FUN_000150e4  size=202
 
 void FUN_000150e4(undefined4 *param_1,uint param_2)
 
@@ -3336,7 +3012,7 @@ void FUN_000150e4(undefined4 *param_1,uint param_2)
     std::__ndk1::__vector_base_common<true>::__throw_length_error();
 LAB_0001519a:
                     /* WARNING: Subroutine does not return */
-    FUN_00014570();
+    FUN_00014570((char *)(DAT_000151a4 + 0x151a0));
   }
   iVar2 = param_1[2] - (int)__src;
   uVar1 = iVar2 >> 1;
@@ -3351,7 +3027,7 @@ LAB_0001519a:
   }
   else {
     if (0x3fffffff < uVar5) goto LAB_0001519a;
-    pvVar4 = (void *)__wrap__Znwj(uVar5 << 2);
+    pvVar4 = operator_new(uVar5 << 2);
   }
   pvVar3 = (void *)((int)pvVar4 + ((int)__n >> 2) * 4);
   FUN_00015abc(pvVar3,param_2 << 2);
@@ -3365,332 +3041,82 @@ LAB_0001519a:
   if (__src == (void *)0x0) {
     return;
   }
-  (*(code *)PTR___wrap__ZdlPv_000177ac)(__src);
+  (*(code *)PTR_operator_delete_000177ac)(__src);
   return;
 }
 
 
+// ==== 000151a8  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeCreate  size=26
 
-/* 000151a8  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeCreate */
-
-int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeCreate(int *param_1)
+void * Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeCreate(int *param_1)
 
 {
-  int iVar1;
+  void *pvVar1;
   
-  iVar1 = __wrap__Znwj(0x160);
-  FUN_000127e0(iVar1,param_1);
-  return iVar1;
+  pvVar1 = operator_new(0x160);
+  FUN_000127e0((int)pvVar1,param_1);
+  return pvVar1;
 }
 
 
-
-/* 000151d0  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStart */
-
-/* WARNING: Switch with 1 destination removed at 0x00013342 */
+// ==== 000151d0  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStart  size=172
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStart
                (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
 
 {
-  longlong lVar1;
-  double dVar2;
-  int iVar3;
-  int iVar4;
-  pthread_t __target_thread;
-  id_t __who;
-  undefined4 uVar5;
-  int iVar6;
-  void *__dest;
-  char *pcVar7;
-  int iVar8;
-  undefined4 extraout_r1;
-  void *__src;
-  uint uVar9;
-  char *pcVar10;
-  int *piVar11;
-  int *piVar12;
-  undefined4 uVar13;
-  code *UNRECOVERED_JUMPTABLE_00;
-  bool bVar14;
-  double dVar15;
-  double dVar16;
-  undefined8 uVar17;
-  undefined4 uStack_68;
-  char *pcStack_64;
-  int *piStack_60;
-  undefined4 uStack_5c;
-  timespec atStack_58 [3];
-  int iStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_1c;
-  int iStack_18;
-  pthread_t pStack_14;
+  int iVar1;
+  int iVar2;
+  bool bVar3;
+  int local_18;
+  pthread_t local_14;
   
-  iVar4 = iRam00012c60;
+  iVar1 = DAT_00012c60;
   if (param_3 == 0 && param_4 == 0) {
     return;
   }
   DataMemoryBarrier(0x1b);
   if ((*(int *)(param_3 + 0x10) == 2) && (*(int *)(param_3 + 0x104) != 0)) {
-    iVar3 = *(int *)(*(int *)(param_3 + 0x104) + 8);
-    bVar14 = iVar3 != 0;
-    if (bVar14) {
-      iVar3 = *(int *)(param_3 + 0x108);
+    iVar2 = *(int *)(*(int *)(param_3 + 0x104) + 8);
+    bVar3 = iVar2 != 0;
+    if (bVar3) {
+      iVar2 = *(int *)(param_3 + 0x108);
     }
-    if (bVar14 && iVar3 != 0) {
+    if (bVar3 && iVar2 != 0) {
       DataMemoryBarrier(0x1b);
       *(undefined4 *)(param_3 + 0x10) = 0;
       DataMemoryBarrier(0x1b);
-      iStack_18 = param_3;
-      FUN_00012c70(&pStack_14,*(undefined4 *)(iVar4 + 0x12bf6),&iStack_18);
+      local_18 = param_3;
+      FUN_00012c70(&local_14,*(undefined4 *)(iVar1 + 0x12bf6),&local_18);
       if (*(int *)(param_3 + 8) == 0) {
-        *(pthread_t *)(param_3 + 8) = pStack_14;
-        pStack_14 = 0;
-        std::__ndk1::thread::~thread((thread *)&pStack_14);
-        iStack_18 = param_3;
-        FUN_00012c70(&pStack_14,*(undefined4 *)(iRam00012c64 + 0x12c1e),&iStack_18);
+        *(pthread_t *)(param_3 + 8) = local_14;
+        local_14 = 0;
+        std::__ndk1::thread::~thread((thread *)&local_14);
+        local_18 = param_3;
+        FUN_00012c70(&local_14,*(undefined4 *)(DAT_00012c64 + 0x12c1e),&local_18);
         if (*(int *)(param_3 + 0xc) == 0) {
-          *(pthread_t *)(param_3 + 0xc) = pStack_14;
-          pStack_14 = 0;
-          std::__ndk1::thread::~thread((thread *)&pStack_14);
-          iStack_18 = param_3;
-          FUN_00012c70(&pStack_14,*(undefined4 *)(iRam00012c68 + 0x12c40),&iStack_18);
+          *(pthread_t *)(param_3 + 0xc) = local_14;
+          local_14 = 0;
+          std::__ndk1::thread::~thread((thread *)&local_14);
+          local_18 = param_3;
+          FUN_00012c70(&local_14,*(undefined4 *)(DAT_00012c68 + 0x12c40),&local_18);
           if (*(int *)(param_3 + 4) == 0) {
-            *(pthread_t *)(param_3 + 4) = pStack_14;
-            pStack_14 = 0;
-            std::__ndk1::thread::~thread((thread *)&pStack_14);
-                    /* WARNING: Could not recover jumptable at 0x00012c58. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-            (*UNRECOVERED_JUMPTABLE_00)();
+            *(pthread_t *)(param_3 + 4) = local_14;
+            local_14 = 0;
+            std::__ndk1::thread::~thread((thread *)&local_14);
             return;
           }
         }
       }
-      uVar13 = 0x12c5f;
-      iVar4 = __wrap__ZSt9terminatev();
-      uStack_38 = 0;
-      do {
-        piStack_60 = *(int **)(iVar4 + 0x14);
-        pcVar10 = (char *)(DAT_0001354c + 0x131b0);
-        pcStack_64 = pcVar10;
-        iStack_3c = param_3;
-        uStack_1c = uVar13;
-        (**(code **)(*piStack_60 + 0x10))(piStack_60,&uStack_5c,0);
-        __target_thread = pthread_self();
-        pthread_setname_np(__target_thread,pcVar10);
-        __who = gettid();
-        setpriority(PRIO_PROCESS,__who,-0x14);
-        pcVar10 = *(char **)(iVar4 + 0x104);
-        if (*(int *)(pcVar10 + 0x10) == 0) {
-          if ((((*pcVar10 == '\0') && (pcVar7 = *(char **)(iVar4 + 0x100), pcVar7 != (char *)0x0))
-              && (*pcVar7 == '\0')) &&
-             ((*(int *)(pcVar7 + 0x10) != 0 &&
-              (bVar14 = FUN_00012654((int)pcVar7,(int)pcVar10), bVar14)))) {
-            __android_log_print(3,DAT_00013638 + 0x13588,DAT_0001363c + 0x1358a);
-            iVar6 = AMediaCodec_flush(*(undefined4 *)(*(int *)(iVar4 + 0x100) + 0x10));
-            iVar3 = DAT_00013644;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar8 = DAT_00013640 + 0x135aa;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar8,iVar3 + 0x135b0);
-            }
-            uVar13 = *(undefined4 *)(iVar4 + 0x100);
-            iVar3 = *(int *)(iVar4 + 0x104);
-            *(undefined4 *)(iVar4 + 0x100) = 0;
-            *(undefined4 *)(iVar4 + 0x104) = uVar13;
-            if (iVar3 != 0) {
-              if (*(int *)(iVar3 + 8) != 0) {
-                AMediaFormat_delete();
-                *(undefined4 *)(iVar3 + 8) = 0;
-              }
-              if (*(int *)(iVar3 + 0xc) != 0) {
-                AMediaCrypto_delete();
-                *(undefined4 *)(iVar3 + 0xc) = 0;
-              }
-              if (*(int *)(iVar3 + 0x10) != 0) {
-                AMediaCodec_delete();
-              }
-              __wrap__ZdlPv(iVar3);
-            }
-          }
-          else {
-            clock_gettime(1,atStack_58);
-            lVar1 = (longlong)atStack_58[0].tv_sec * 1000000000 + (longlong)atStack_58[0].tv_nsec;
-            dVar15 = FUN_00015a70((int)lVar1,(int)((ulonglong)lVar1 >> 0x20));
-            iVar3 = *(int *)(iVar4 + 0x100);
-            *(undefined4 *)(iVar4 + 0x100) = 0;
-            if (iVar3 != 0) {
-              if (*(int *)(iVar3 + 8) != 0) {
-                AMediaFormat_delete();
-                *(undefined4 *)(iVar3 + 8) = 0;
-              }
-              if (*(int *)(iVar3 + 0xc) != 0) {
-                AMediaCrypto_delete();
-                *(undefined4 *)(iVar3 + 0xc) = 0;
-              }
-              if (*(int *)(iVar3 + 0x10) != 0) {
-                AMediaCodec_delete();
-              }
-              __wrap__ZdlPv(iVar3);
-            }
-            uVar13 = ANativeWindow_fromSurface(uStack_5c,*(undefined4 *)(iVar4 + 0x108));
-            __android_log_print(3,DAT_00013550 + 0x13252,DAT_00013554 + 0x13254);
-            AMediaFormat_getString
-                      (*(undefined4 *)(*(int *)(iVar4 + 0x104) + 8),
-                       **(undefined4 **)(DAT_00013558 + 0x13262),&uStack_68);
-            uVar5 = AMediaCodec_createDecoderByType(uStack_68);
-            iVar6 = AMediaCodec_configure
-                              (uVar5,*(undefined4 *)(*(int *)(iVar4 + 0x104) + 8),uVar13,
-                               *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0xc),0);
-            iVar3 = DAT_00013624;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar8 = DAT_00013620 + 0x1329a;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar8,iVar3 + 0x132a0);
-            }
-            iVar6 = AMediaCodec_start(uVar5);
-            iVar3 = DAT_00013654;
-            if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-              iVar8 = DAT_00013650 + 0x132bc;
-              *(int *)(iVar4 + 0x10c) = iVar6;
-              __android_log_print(3,iVar8,iVar3 + 0x132c2);
-            }
-            ANativeWindow_release(uVar13);
-            clock_gettime(1,atStack_58);
-            dVar2 = DAT_00013628;
-            uVar9 = (uint)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000);
-            dVar15 = (double)(((ulonglong)dVar15 & 0xffffffff00000000) +
-                             ((ulonglong)dVar15 & 0xffffffff)) * DAT_00013628;
-            dVar16 = FUN_00015a70(uVar9 + atStack_58[0].tv_nsec,
-                                  (atStack_58[0].tv_sec >> 0x1f) * 1000000000 +
-                                  (int)((ulonglong)(uint)atStack_58[0].tv_sec * 1000000000 >> 0x20)
-                                  + (atStack_58[0].tv_nsec >> 0x1f) +
-                                    (uint)CARRY4(uVar9,atStack_58[0].tv_nsec));
-            __android_log_print(4,DAT_00013658 + 0x1330c,DAT_0001365c + 0x1330e,
-                                (int)(longlong)
-                                     (((double)(((ulonglong)dVar16 & 0xffffffff00000000) +
-                                               ((ulonglong)dVar16 & 0xffffffff)) * dVar2 - dVar15) *
-                                     DAT_00013630));
-            *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0x10) = uVar5;
-          }
-        }
-        DataMemoryBarrier(0x1b);
-        if (*(int *)(iVar4 + 0x10) == 0) {
-          piVar11 = (int *)(iVar4 + 0x48);
-          do {
-            std::__ndk1::mutex::lock();
-            iVar3 = *(int *)(iVar4 + 0x40);
-            std::__ndk1::mutex::unlock();
-            if (iVar3 == 0) {
-              atStack_58[0].tv_sec = 2000000;
-              atStack_58[0].tv_nsec = 0;
-              std::__ndk1::this_thread::sleep_for((duration *)atStack_58);
-            }
-            else {
-              uVar13 = *(undefined4 *)(*(int *)(iVar4 + 0x104) + 0x10);
-              iVar3 = AMediaCodec_dequeueInputBuffer(uVar13,extraout_r1,2000,0);
-              atStack_58[0].tv_sec = 0;
-              if (-1 < iVar3) {
-                uVar17 = AMediaCodec_getInputBuffer(uVar13,iVar3,atStack_58);
-                __dest = (void *)uVar17;
-                uVar9 = (uint)((ulonglong)uVar17 >> 0x20);
-                if (__dest != (void *)0x0) {
-                  uVar9 = atStack_58[0].tv_sec;
-                }
-                if (__dest != (void *)0x0 && uVar9 != 0) {
-                  uVar9 = *(uint *)(iVar4 + 0x3c) % 0x2e;
-                  iVar6 = *(int *)(*(int *)(iVar4 + 0x30) + (*(uint *)(iVar4 + 0x3c) / 0x2e) * 4);
-                  piVar12 = (int *)(uVar9 * 0x58 + iVar6);
-                  __src = *(void **)(iVar6 + uVar9 * 0x58);
-                  memcpy(__dest,__src,piVar12[1] - (int)__src);
-                  if ((char)piVar12[7] == '\0') {
-                    iVar6 = AMediaCodec_queueInputBuffer
-                                      (uVar13,iVar3,0,piVar12[1] - *piVar12,piVar12[4],piVar12[5],
-                                       piVar12[6]);
-                    iVar3 = DAT_00013664;
-                    if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-                      iVar8 = DAT_00013660 + 0x1353e;
-                      *(int *)(iVar4 + 0x10c) = iVar6;
-                      __android_log_print(3,iVar8,iVar3 + 0x13544);
-                    }
-                  }
-                  else {
-                    uVar5 = AMediaCodecCryptoInfo_new
-                                      (piVar12[0x15],piVar12[0xb],piVar12[8],piVar12[0x14],
-                                       piVar12[0xe],piVar12[0x11]);
-                    iVar6 = AMediaCodec_queueSecureInputBuffer
-                                      (uVar13,iVar3,0,uVar5,piVar12[4],piVar12[5],piVar12[6]);
-                    iVar3 = DAT_0001364c;
-                    if ((iVar6 != 0) && (*(int *)(iVar4 + 0x10c) == 0)) {
-                      iVar8 = DAT_00013648 + 0x1343e;
-                      *(int *)(iVar4 + 0x10c) = iVar6;
-                      __android_log_print(3,iVar8,iVar3 + 0x13444);
-                    }
-                    AMediaCodecCryptoInfo_delete(uVar5);
-                  }
-                  std::__ndk1::mutex::lock();
-                  uVar9 = *(uint *)(iVar4 + 0x3c) % 0x2e;
-                  iVar6 = *(int *)(*(int *)(iVar4 + 0x30) + (*(uint *)(iVar4 + 0x3c) / 0x2e) * 4);
-                  iVar3 = uVar9 * 0x58 + iVar6;
-                  if (*(int *)(iVar3 + 0x44) != 0) {
-                    *(int *)(iVar3 + 0x48) = *(int *)(iVar3 + 0x44);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x38) != 0) {
-                    *(int *)(iVar3 + 0x3c) = *(int *)(iVar3 + 0x38);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x2c) != 0) {
-                    *(int *)(iVar3 + 0x30) = *(int *)(iVar3 + 0x2c);
-                    __wrap__ZdlPv();
-                  }
-                  if (*(int *)(iVar3 + 0x20) != 0) {
-                    *(int *)(iVar3 + 0x24) = *(int *)(iVar3 + 0x20);
-                    __wrap__ZdlPv();
-                  }
-                  iVar6 = *(int *)(iVar6 + uVar9 * 0x58);
-                  if (iVar6 != 0) {
-                    *(int *)(iVar3 + 4) = iVar6;
-                    __wrap__ZdlPv();
-                  }
-                  uVar9 = *(int *)(iVar4 + 0x3c) + 1;
-                  *(uint *)(iVar4 + 0x3c) = uVar9;
-                  *(int *)(iVar4 + 0x40) = *(int *)(iVar4 + 0x40) + -1;
-                  if (0x5b < uVar9) {
-                    __wrap__ZdlPv(**(undefined4 **)(iVar4 + 0x30));
-                    *(int *)(iVar4 + 0x30) = *(int *)(iVar4 + 0x30) + 4;
-                    *(int *)(iVar4 + 0x3c) = *(int *)(iVar4 + 0x3c) + -0x2e;
-                  }
-                  std::__ndk1::mutex::unlock();
-                  DataMemoryBarrier(0x1b);
-                  do {
-                    ExclusiveAccess(piVar11);
-                    bVar14 = (bool)hasExclusiveAccess(piVar11);
-                  } while (!bVar14);
-                  *piVar11 = *piVar11 + 1;
-                  DataMemoryBarrier(0x1b);
-                }
-              }
-            }
-            DataMemoryBarrier(0x1b);
-          } while (*(int *)(iVar4 + 0x10) == 0);
-        }
-        uVar13 = 0x1333b;
-        iVar4 = (**(code **)(*piStack_60 + 0x14))();
-        param_3 = iStack_3c;
-      } while( true );
+                    /* WARNING: Subroutine does not return */
+      std::terminate();
     }
   }
-                    /* WARNING: Could not recover jumptable at 0x00012be6. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE_00)();
   return;
 }
 
 
-
-/* 000151de  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStop */
+// ==== 000151de  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStop  size=32
 
 int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStop
               (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
@@ -3707,28 +3133,27 @@ int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeStop
 }
 
 
-
-/* 000151fe  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeDestroy */
+// ==== 000151fe  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeDestroy  size=46
 
 int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeDestroy
               (int *param_1,undefined4 param_2,int param_3,int param_4)
 
 {
   int iVar1;
+  void *pvVar2;
   
   if (param_3 != 0 || param_4 != 0) {
     iVar1 = FUN_000143f0(param_3);
     FUN_00013bba(param_3,param_1);
-    FUN_00012a5c(param_3);
-    __wrap__ZdlPv();
+    pvVar2 = (void *)FUN_00012a5c(param_3);
+    operator_delete(pvVar2);
     return iVar1;
   }
   return 0;
 }
 
 
-
-/* 0001522c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeOnPositionReset */
+// ==== 0001522c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeOnPositionReset  size=32
 
 int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeOnPositionReset
               (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
@@ -3745,8 +3170,7 @@ int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeOnPos
 }
 
 
-
-/* 0001524c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetFormat */
+// ==== 0001524c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetFormat  size=146
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetFormat
                (int *param_1,undefined4 param_2,int param_3,int param_4,int param_5,int param_6,
@@ -3781,8 +3205,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetF
 }
 
 
-
-/* 000152de  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetOutputSurface */
+// ==== 000152de  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetOutputSurface  size=60
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetOutputSurface
                (int *param_1,undefined4 param_2,int param_3,int param_4,int param_5)
@@ -3808,34 +3231,33 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeSetO
 }
 
 
-
-/* 000152f4  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeReleaseOutputSurface */
+// ==== 000152f4  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeReleaseOutputSurface  size=16
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeReleaseOutputSurface
                (int *param_1,undefined4 param_2,int param_3,int param_4)
 
 {
-  int iVar1;
+  void *pvVar1;
   
   if (param_3 == 0 && param_4 == 0) {
     return;
   }
   FUN_00012d08(param_3);
-  iVar1 = *(int *)(param_3 + 0x100);
+  pvVar1 = *(void **)(param_3 + 0x100);
   *(undefined4 *)(param_3 + 0x100) = 0;
-  if (iVar1 != 0) {
-    if (*(int *)(iVar1 + 8) != 0) {
+  if (pvVar1 != (void *)0x0) {
+    if (*(int *)((int)pvVar1 + 8) != 0) {
       AMediaFormat_delete();
-      *(undefined4 *)(iVar1 + 8) = 0;
+      *(undefined4 *)((int)pvVar1 + 8) = 0;
     }
-    if (*(int *)(iVar1 + 0xc) != 0) {
+    if (*(int *)((int)pvVar1 + 0xc) != 0) {
       AMediaCrypto_delete();
-      *(undefined4 *)(iVar1 + 0xc) = 0;
+      *(undefined4 *)((int)pvVar1 + 0xc) = 0;
     }
-    if (*(int *)(iVar1 + 0x10) != 0) {
+    if (*(int *)((int)pvVar1 + 0x10) != 0) {
       AMediaCodec_delete();
     }
-    __wrap__ZdlPv(iVar1);
+    operator_delete(pvVar1);
   }
   if (*(int *)(param_3 + 0x108) != 0) {
     (**(code **)(*param_1 + 0x58))(param_1);
@@ -3845,8 +3267,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeRele
 }
 
 
-
-/* 00015304  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBuffer */
+// ==== 00015304  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBuffer  size=76
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBuffer
                (int *param_1,undefined4 param_2,int param_3,int param_4,int param_5,uint param_6,
@@ -3877,8 +3298,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWrit
 }
 
 
-
-/* 00015350  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBufferWithCrypto */
+// ==== 00015350  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBufferWithCrypto  size=300
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteBufferWithCrypto
                (int *param_1,undefined4 param_2,int param_3,int param_4,int param_5,uint param_6,
@@ -3945,8 +3365,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWrit
 }
 
 
-
-/* 0001547c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteCsdBuffer */
+// ==== 0001547c  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteCsdBuffer  size=160
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWriteCsdBuffer
                (int *param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
@@ -3979,7 +3398,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWrit
     AMediaFormat_setBuffer(*(undefined4 *)(*(int *)(param_3 + 0x104) + 8),uVar1,local_20,__n);
     if (local_20 != (void *)0x0) {
       local_1c = local_20;
-      __wrap__ZdlPv();
+      operator_delete(local_20);
     }
     return;
   }
@@ -3987,8 +3406,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeWrit
 }
 
 
-
-/* 000154d4  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeRequestVideoBufferRelease */
+// ==== 000154d4  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeRequestVideoBufferRelease  size=86
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeRequestVideoBufferRelease
                (undefined4 param_1,undefined4 param_2,int param_3,int param_4,undefined4 param_5,
@@ -4019,8 +3437,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeRequ
 }
 
 
-
-/* 000154e8  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsOutputStreamEnded */
+// ==== 000154e8  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsOutputStreamEnded  size=20
 
 bool Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsOutputStreamEnded
                (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
@@ -4036,8 +3453,7 @@ bool Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsOu
 }
 
 
-
-/* 000154fc  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetNextRenderBufferPresentationTime */
+// ==== 000154fc  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetNextRenderBufferPresentationTime  size=94
 
 undefined8
 Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetNextRenderBufferPresentationTime
@@ -4070,8 +3486,7 @@ Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetNextRe
 }
 
 
-
-/* 00015512  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsExtractedBufferReady */
+// ==== 00015512  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsExtractedBufferReady  size=20
 
 bool Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsExtractedBufferReady
                (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
@@ -4087,8 +3502,7 @@ bool Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeIsEx
 }
 
 
-
-/* 00015526  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetBuffersInCodecCount */
+// ==== 00015526  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetBuffersInCodecCount  size=32
 
 int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetBuffersInCodecCount
               (undefined4 param_1,undefined4 param_2,int param_3,int param_4)
@@ -4103,8 +3517,7 @@ int Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeGetBu
 }
 
 
-
-/* 00015538  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeFetchLastRenderTextureSize */
+// ==== 00015538  Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeFetchLastRenderTextureSize  size=124
 
 void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeFetchLastRenderTextureSize
                (int *param_1,undefined4 param_2,int param_3,int param_4)
@@ -4139,8 +3552,7 @@ void Java_com_google_android_exoplayer2_ext_oculus_VideoDirectDecoder_nativeFetc
 }
 
 
-
-/* 000155b8  FUN_000155b8 */
+// ==== 000155b8  FUN_000155b8  size=40
 
 void FUN_000155b8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -4153,8 +3565,7 @@ void FUN_000155b8(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 }
 
 
-
-/* 000155e4  JNI_OnLoad */
+// ==== 000155e4  JNI_OnLoad  size=128
 
 undefined4 JNI_OnLoad(int *param_1)
 
@@ -4184,8 +3595,7 @@ undefined4 JNI_OnLoad(int *param_1)
 }
 
 
-
-/* 00015674  FUN_00015674 */
+// ==== 00015674  FUN_00015674  size=292
 
 void FUN_00015674(uint param_1,undefined8 *param_2,undefined8 *param_3)
 
@@ -4278,8 +3688,7 @@ LAB_0001574c:
 }
 
 
-
-/* 00015798  FUN_00015798 */
+// ==== 00015798  FUN_00015798  size=408
 
 void FUN_00015798(uint param_1,undefined4 *param_2,undefined4 *param_3,undefined4 param_4)
 
@@ -4366,8 +3775,7 @@ void FUN_00015798(uint param_1,undefined4 *param_2,undefined4 *param_3,undefined
 }
 
 
-
-/* 0001587c  FUN_0001587c */
+// ==== 0001587c  FUN_0001587c  size=20
 
 void FUN_0001587c(uint param_1)
 
@@ -4377,8 +3785,7 @@ void FUN_0001587c(uint param_1)
 }
 
 
-
-/* 00015894  FUN_00015894 */
+// ==== 00015894  FUN_00015894  size=20
 
 void FUN_00015894(uint param_1)
 
@@ -4388,8 +3795,7 @@ void FUN_00015894(uint param_1)
 }
 
 
-
-/* 000158ac  FUN_000158ac */
+// ==== 000158ac  FUN_000158ac  size=72
 
 void FUN_000158ac(uint param_1,uint param_2)
 
@@ -4418,8 +3824,7 @@ void FUN_000158ac(uint param_1,uint param_2)
 }
 
 
-
-/* 00015944  FUN_00015944 */
+// ==== 00015944  FUN_00015944  size=32
 
 undefined1 FUN_00015944(undefined1 *param_1)
 
@@ -4435,8 +3840,7 @@ undefined1 FUN_00015944(undefined1 *param_1)
 }
 
 
-
-/* 00015990  FUN_00015990 */
+// ==== 00015990  FUN_00015990  size=32
 
 undefined2 FUN_00015990(undefined2 *param_1)
 
@@ -4452,8 +3856,7 @@ undefined2 FUN_00015990(undefined2 *param_1)
 }
 
 
-
-/* 000159dc  FUN_000159dc */
+// ==== 000159dc  FUN_000159dc  size=32
 
 undefined4 FUN_000159dc(undefined4 *param_1)
 
@@ -4469,8 +3872,7 @@ undefined4 FUN_000159dc(undefined4 *param_1)
 }
 
 
-
-/* 00015a28  FUN_00015a28 */
+// ==== 00015a28  FUN_00015a28  size=36
 
 undefined8 FUN_00015a28(undefined8 *param_1)
 
@@ -4484,8 +3886,7 @@ undefined8 FUN_00015a28(undefined8 *param_1)
 }
 
 
-
-/* 00015a4c  FUN_00015a4c */
+// ==== 00015a4c  FUN_00015a4c  size=36
 
 void FUN_00015a4c(undefined4 *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -4498,8 +3899,7 @@ void FUN_00015a4c(undefined4 *param_1,undefined4 param_2,undefined4 param_3,unde
 }
 
 
-
-/* 00015a70  FUN_00015a70 */
+// ==== 00015a70  FUN_00015a70  size=40
 
 double FUN_00015a70(undefined4 param_1,int param_2)
 
@@ -4509,38 +3909,7 @@ double FUN_00015a70(undefined4 param_1,int param_2)
 }
 
 
-
-/* 00015aa8  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 00015aac  memmove */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memmove(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memmove(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 00015abc  FUN_00015abc */
+// ==== 00015abc  FUN_00015abc  size=20
 
 void FUN_00015abc(void *param_1,size_t param_2)
 
@@ -4550,8 +3919,7 @@ void FUN_00015abc(void *param_1,size_t param_2)
 }
 
 
-
-/* 00015ac4  FUN_00015ac4 */
+// ==== 00015ac4  FUN_00015ac4  size=20
 
 undefined8 FUN_00015ac4(uint param_1,uint param_2,uint param_3,uint param_4)
 
@@ -4564,8 +3932,7 @@ undefined8 FUN_00015ac4(uint param_1,uint param_2,uint param_3,uint param_4)
 }
 
 
-
-/* 00015ad8  FUN_00015ad8 */
+// ==== 00015ad8  FUN_00015ad8  size=540
 
 undefined8 FUN_00015ad8(uint param_1,uint param_2,uint param_3,uint param_4,uint *param_5)
 
@@ -4755,8 +4122,7 @@ LAB_00015ca2:
 }
 
 
-
-/* 00015cf4  FUN_00015cf4 */
+// ==== 00015cf4  FUN_00015cf4  size=60
 
 void FUN_00015cf4(uint param_1,uint param_2)
 
@@ -4778,8 +4144,7 @@ void FUN_00015cf4(uint param_1,uint param_2)
 }
 
 
-
-/* 00015ef4  FUN_00015ef4 */
+// ==== 00015ef4  FUN_00015ef4  size=2
 
 void FUN_00015ef4(void)
 
@@ -4788,8 +4153,7 @@ void FUN_00015ef4(void)
 }
 
 
-
-/* 00015ef8  FUN_00015ef8 */
+// ==== 00015ef8  FUN_00015ef8  size=16
 
 void FUN_00015ef8(uint param_1,uint param_2)
 
@@ -4801,8 +4165,7 @@ void FUN_00015ef8(uint param_1,uint param_2)
 }
 
 
-
-/* 00015f08  FUN_00015f08 */
+// ==== 00015f08  FUN_00015f08  size=74
 
 uint FUN_00015f08(uint param_1,uint param_2,uint *param_3)
 
@@ -4826,1657 +4189,5 @@ uint FUN_00015f08(uint param_1,uint param_2,uint *param_3)
   *param_3 = 0;
   return param_1;
 }
-
-
-
-/* 00016130  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 0001613c  memmove */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memmove(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memmove(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 000161b0  AMediaFormat_getInt32 */
-
-void AMediaFormat_getInt32(void)
-
-{
-  (*(code *)PTR_AMediaFormat_getInt32_00017798)();
-  return;
-}
-
-
-
-/* 000161c0  AMediaFormat_getString */
-
-void AMediaFormat_getString(void)
-
-{
-  (*(code *)PTR_AMediaFormat_getString_0001779c)();
-  return;
-}
-
-
-
-/* 000161d0  strcmp */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_strcmp_000177a0)(__s1);
-  return iVar1;
-}
-
-
-
-/* 000161e0  __android_log_print */
-
-void __android_log_print(void)
-
-{
-  (*(code *)PTR___android_log_print_000177a4)();
-  return;
-}
-
-
-
-/* 000161f0  ~mutex */
-
-void __thiscall std::__ndk1::mutex::~mutex(mutex *this)
-
-{
-  (*(code *)PTR__mutex_000177a8)(this);
-  return;
-}
-
-
-
-/* 00016200  __wrap__ZdlPv */
-
-void __wrap__ZdlPv(void)
-
-{
-  (*(code *)PTR___wrap__ZdlPv_000177ac)();
-  return;
-}
-
-
-
-/* 00016210  AMediaFormat_delete */
-
-void AMediaFormat_delete(void)
-
-{
-  (*(code *)PTR_AMediaFormat_delete_000177b0)();
-  return;
-}
-
-
-
-/* 00016220  AMediaCrypto_delete */
-
-void AMediaCrypto_delete(void)
-
-{
-  (*(code *)PTR_AMediaCrypto_delete_000177b4)();
-  return;
-}
-
-
-
-/* 00016230  AMediaCodec_delete */
-
-void AMediaCodec_delete(void)
-
-{
-  (*(code *)PTR_AMediaCodec_delete_000177b8)();
-  return;
-}
-
-
-
-/* 00016240  ~thread */
-
-void __thiscall std::__ndk1::thread::~thread(thread *this)
-
-{
-  (*(code *)PTR__thread_000177bc)(this);
-  return;
-}
-
-
-
-/* 00016250  __wrap__Unwind_Resume */
-
-void __wrap__Unwind_Resume(void)
-
-{
-  (*(code *)PTR___wrap__Unwind_Resume_000177c0)();
-  return;
-}
-
-
-
-/* 00016270  __wrap___cxa_begin_catch */
-
-void __wrap___cxa_begin_catch(void)
-
-{
-  (*(code *)PTR___wrap___cxa_begin_catch_000177c8)();
-  return;
-}
-
-
-
-/* 00016280  __wrap__ZSt9terminatev */
-
-void __wrap__ZSt9terminatev(void)
-
-{
-  (*(code *)PTR___wrap__ZSt9terminatev_000177cc)();
-  return;
-}
-
-
-
-/* 00016290  __wrap__Znwj */
-
-void __wrap__Znwj(void)
-
-{
-  (*(code *)PTR___wrap__Znwj_000177d0)();
-  return;
-}
-
-
-
-/* 000162a0  __thread_struct */
-
-void __thiscall std::__ndk1::__thread_struct::__thread_struct(__thread_struct *this)
-
-{
-  (*(code *)PTR___thread_struct_000177d4)(this);
-  return;
-}
-
-
-
-/* 000162b0  pthread_create */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_create(pthread_t *__newthread,pthread_attr_t *__attr,__start_routine *__start_routine,
-                  void *__arg)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_create_000177d8)(__newthread);
-  return iVar1;
-}
-
-
-
-/* 000162c0  __throw_system_error */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__throw_system_error(int param_1,char *param_2)
-
-{
-  (*(code *)PTR___throw_system_error_000177dc)(param_1);
-  return;
-}
-
-
-
-/* 000162d0  ~__thread_struct */
-
-void __thiscall std::__ndk1::__thread_struct::~__thread_struct(__thread_struct *this)
-
-{
-  (*(code *)PTR____thread_struct_000177e0)(this);
-  return;
-}
-
-
-
-/* 000162e0  join */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::thread::join(void)
-
-{
-  (*(code *)PTR_join_000177e4)();
-  return;
-}
-
-
-
-/* 000162f0  lock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::mutex::lock(void)
-
-{
-  (*(code *)PTR_lock_000177e8)();
-  return;
-}
-
-
-
-/* 00016300  unlock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::mutex::unlock(void)
-
-{
-  (*(code *)PTR_unlock_000177ec)();
-  return;
-}
-
-
-
-/* 00016310  AMediaCodec_flush */
-
-void AMediaCodec_flush(void)
-
-{
-  (*(code *)PTR_AMediaCodec_flush_000177f0)();
-  return;
-}
-
-
-
-/* 00016320  pthread_self */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-pthread_t pthread_self(void)
-
-{
-  pthread_t pVar1;
-  
-  pVar1 = (*(code *)PTR_pthread_self_000177f4)();
-  return pVar1;
-}
-
-
-
-/* 00016330  pthread_setname_np */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_setname_np(pthread_t __target_thread,char *__name)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_setname_np_000177f8)(__target_thread);
-  return iVar1;
-}
-
-
-
-/* 00016340  gettid */
-
-void gettid(void)
-
-{
-  (*(code *)PTR_gettid_000177fc)();
-  return;
-}
-
-
-
-/* 00016350  setpriority */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int setpriority(__priority_which_t __which,id_t __who,int __prio)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_setpriority_00017800)(__which);
-  return iVar1;
-}
-
-
-
-/* 00016360  sleep_for */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::this_thread::sleep_for(duration *param_1)
-
-{
-  (*(code *)PTR_sleep_for_00017804)(param_1);
-  return;
-}
-
-
-
-/* 00016370  AMediaCodec_releaseOutputBuffer */
-
-void AMediaCodec_releaseOutputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_releaseOutputBuffer_00017808)();
-  return;
-}
-
-
-
-/* 00016380  AMediaCodec_releaseOutputBufferAtTime */
-
-void AMediaCodec_releaseOutputBufferAtTime(void)
-
-{
-  (*(code *)PTR_AMediaCodec_releaseOutputBufferAtTime_0001780c)();
-  return;
-}
-
-
-
-/* 00016390  clock_gettime */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int clock_gettime(clockid_t __clock_id,timespec *__tp)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_clock_gettime_00017810)(__clock_id);
-  return iVar1;
-}
-
-
-
-/* 000163a0  ANativeWindow_fromSurface */
-
-void ANativeWindow_fromSurface(void)
-
-{
-  (*(code *)PTR_ANativeWindow_fromSurface_00017814)();
-  return;
-}
-
-
-
-/* 000163b0  AMediaCodec_createDecoderByType */
-
-void AMediaCodec_createDecoderByType(void)
-
-{
-  (*(code *)PTR_AMediaCodec_createDecoderByType_00017818)();
-  return;
-}
-
-
-
-/* 000163c0  AMediaCodec_configure */
-
-void AMediaCodec_configure(void)
-
-{
-  (*(code *)PTR_AMediaCodec_configure_0001781c)();
-  return;
-}
-
-
-
-/* 000163d0  AMediaCodec_start */
-
-void AMediaCodec_start(void)
-
-{
-  (*(code *)PTR_AMediaCodec_start_00017820)();
-  return;
-}
-
-
-
-/* 000163e0  ANativeWindow_release */
-
-void ANativeWindow_release(void)
-
-{
-  (*(code *)PTR_ANativeWindow_release_00017824)();
-  return;
-}
-
-
-
-/* 000163f0  AMediaCodec_dequeueInputBuffer */
-
-void AMediaCodec_dequeueInputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_dequeueInputBuffer_00017828)();
-  return;
-}
-
-
-
-/* 00016400  AMediaCodec_getInputBuffer */
-
-void AMediaCodec_getInputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_getInputBuffer_0001782c)();
-  return;
-}
-
-
-
-/* 00016410  AMediaCodecCryptoInfo_new */
-
-void AMediaCodecCryptoInfo_new(void)
-
-{
-  (*(code *)PTR_AMediaCodecCryptoInfo_new_00017830)();
-  return;
-}
-
-
-
-/* 00016420  AMediaCodec_queueSecureInputBuffer */
-
-void AMediaCodec_queueSecureInputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_queueSecureInputBuffer_00017834)();
-  return;
-}
-
-
-
-/* 00016430  AMediaCodecCryptoInfo_delete */
-
-void AMediaCodecCryptoInfo_delete(void)
-
-{
-  (*(code *)PTR_AMediaCodecCryptoInfo_delete_00017838)();
-  return;
-}
-
-
-
-/* 00016440  AMediaCodec_queueInputBuffer */
-
-void AMediaCodec_queueInputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_queueInputBuffer_0001783c)();
-  return;
-}
-
-
-
-/* 00016450  AMediaCodec_dequeueOutputBuffer */
-
-void AMediaCodec_dequeueOutputBuffer(void)
-
-{
-  (*(code *)PTR_AMediaCodec_dequeueOutputBuffer_00017840)();
-  return;
-}
-
-
-
-/* 00016460  __throw_length_error */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__vector_base_common<true>::__throw_length_error(void)
-
-{
-  (*(code *)PTR___throw_length_error_00017844)();
-  return;
-}
-
-
-
-/* 00016470  AMediaFormat_new */
-
-void AMediaFormat_new(void)
-
-{
-  (*(code *)PTR_AMediaFormat_new_00017848)();
-  return;
-}
-
-
-
-/* 00016480  AMediaFormat_setString */
-
-void AMediaFormat_setString(void)
-
-{
-  (*(code *)PTR_AMediaFormat_setString_0001784c)();
-  return;
-}
-
-
-
-/* 00016490  AMediaFormat_setInt32 */
-
-void AMediaFormat_setInt32(void)
-
-{
-  (*(code *)PTR_AMediaFormat_setInt32_00017850)();
-  return;
-}
-
-
-
-/* 000164a0  AMediaCrypto_new */
-
-void AMediaCrypto_new(void)
-
-{
-  (*(code *)PTR_AMediaCrypto_new_00017854)();
-  return;
-}
-
-
-
-/* 000164b0  AMediaFormat_setBuffer */
-
-void AMediaFormat_setBuffer(void)
-
-{
-  (*(code *)PTR_AMediaFormat_setBuffer_00017858)();
-  return;
-}
-
-
-
-/* 000164c0  AMediaCodec_getOutputFormat */
-
-void AMediaCodec_getOutputFormat(void)
-
-{
-  (*(code *)PTR_AMediaCodec_getOutputFormat_0001785c)();
-  return;
-}
-
-
-
-/* 000164d0  __wrap___cxa_allocate_exception */
-
-void __wrap___cxa_allocate_exception(void)
-
-{
-  (*(code *)PTR___wrap___cxa_allocate_exception_00017860)();
-  return;
-}
-
-
-
-/* 000164e0  __wrap___cxa_throw */
-
-void __wrap___cxa_throw(void)
-
-{
-  (*(code *)PTR___wrap___cxa_throw_00017864)();
-  return;
-}
-
-
-
-/* 000164f0  __wrap___cxa_free_exception */
-
-void __wrap___cxa_free_exception(void)
-
-{
-  (*(code *)PTR___wrap___cxa_free_exception_00017868)();
-  return;
-}
-
-
-
-/* 00016500  __wrap__ZNSt11logic_errorC2EPKc */
-
-void __wrap__ZNSt11logic_errorC2EPKc(void)
-
-{
-  (*(code *)PTR___wrap__ZNSt11logic_errorC2EPKc_0001786c)();
-  return;
-}
-
-
-
-/* 00016510  __thread_local_data */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__thread_local_data(void)
-
-{
-  (*(code *)PTR___thread_local_data_00017870)();
-  return;
-}
-
-
-
-/* 00016520  pthread_setspecific */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_setspecific(pthread_key_t __key,void *__pointer)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_setspecific_00017874)(__key);
-  return iVar1;
-}
-
-
-
-/* 00016530  __stack_chk_fail */
-
-void __stack_chk_fail(void)
-
-{
-  (*(code *)PTR___stack_chk_fail_00017878)();
-  return;
-}
-
-
-
-/* 00016540  __vsprintf_chk */
-
-void __vsprintf_chk(void)
-
-{
-  (*(code *)PTR___vsprintf_chk_0001787c)();
-  return;
-}
-
-
-
-/* 00016550  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*(code *)PTR_memcpy_00017880)(__dest);
-  return pvVar1;
-}
-
-
-
-/* 00016560  pthread_mutex_lock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_mutex_lock_00017884)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00016570  pthread_mutex_unlock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_mutex_unlock_00017888)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00016580  memmove */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memmove(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*(code *)PTR_memmove_0001788c)(__dest);
-  return pvVar1;
-}
-
-
-
-/* 0001a000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a024  AMediaCodecCryptoInfo_delete */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodecCryptoInfo_delete(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a028  AMediaCodecCryptoInfo_new */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodecCryptoInfo_new(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a02c  AMediaCodec_configure */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_configure(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a030  AMediaCodec_createDecoderByType */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_createDecoderByType(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a034  AMediaCodec_delete */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_delete(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a038  AMediaCodec_dequeueInputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_dequeueInputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a03c  AMediaCodec_dequeueOutputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_dequeueOutputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a040  AMediaCodec_flush */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_flush(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a044  AMediaCodec_getInputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_getInputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a048  AMediaCodec_getOutputFormat */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_getOutputFormat(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a04c  AMediaCodec_queueInputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_queueInputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a050  AMediaCodec_queueSecureInputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_queueSecureInputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a054  AMediaCodec_releaseOutputBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_releaseOutputBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a058  AMediaCodec_releaseOutputBufferAtTime */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_releaseOutputBufferAtTime(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a05c  AMediaCodec_start */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCodec_start(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a060  AMediaCrypto_delete */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCrypto_delete(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a064  AMediaCrypto_new */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaCrypto_new(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a068  AMediaFormat_delete */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_delete(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a06c  AMediaFormat_getInt32 */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_getInt32(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a070  AMediaFormat_getString */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_getString(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a074  AMediaFormat_new */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_new(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a078  AMediaFormat_setBuffer */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_setBuffer(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a07c  AMediaFormat_setInt32 */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_setInt32(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a080  AMediaFormat_setString */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AMediaFormat_setString(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a084  ANativeWindow_fromSurface */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void ANativeWindow_fromSurface(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a088  ANativeWindow_release */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void ANativeWindow_release(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a08c  __throw_length_error */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__vector_base_common<true>::__throw_length_error(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a090  sleep_for */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::this_thread::sleep_for(duration *param_1)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a094  __thread_struct */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall std::__ndk1::__thread_struct::__thread_struct(__thread_struct *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a098  ~__thread_struct */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall std::__ndk1::__thread_struct::~__thread_struct(__thread_struct *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a09c  __thread_local_data */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__thread_local_data(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0a0  __throw_system_error */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__throw_system_error(int param_1,char *param_2)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0a4  lock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::mutex::lock(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0a8  unlock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::mutex::unlock(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0ac  ~mutex */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall std::__ndk1::mutex::~mutex(mutex *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0b0  join */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::thread::join(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0b4  ~thread */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall std::__ndk1::thread::~thread(thread *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0b8  __android_log_print */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_print(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0bc  clock_gettime */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int clock_gettime(clockid_t __clock_id,timespec *__tp)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0c0  gettid */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void gettid(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0c4  pthread_create */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_create(pthread_t *__newthread,pthread_attr_t *__attr,__start_routine *__start_routine,
-                  void *__arg)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0c8  pthread_self */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-pthread_t pthread_self(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0cc  pthread_setname_np */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_setname_np(pthread_t __target_thread,char *__name)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0d0  pthread_setspecific */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_setspecific(pthread_key_t __key,void *__pointer)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0d4  setpriority */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int setpriority(__priority_which_t __which,id_t __who,int __prio)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0d8  strcmp */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0dc  __stack_chk_fail */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __stack_chk_fail(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0e4  __vsprintf_chk */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __vsprintf_chk(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0e8  memcpy */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0ec  pthread_mutex_lock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0f0  pthread_mutex_unlock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0f8  __wrap___cxa_begin_catch */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_begin_catch(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a0fc  __wrap___cxa_allocate_exception */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_allocate_exception(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a100  __wrap__ZdlPv */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZdlPv(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a108  __wrap___gxx_personality_v0 */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___gxx_personality_v0(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a10c  __wrap__Unwind_Resume */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Unwind_Resume(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a110  __wrap___cxa_throw */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_throw(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a114  __wrap___cxa_free_exception */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_free_exception(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a118  __wrap__Znwj */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Znwj(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a11c  __wrap__ZSt9terminatev */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZSt9terminatev(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a120  __wrap__ZNSt11logic_errorC2EPKc */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZNSt11logic_errorC2EPKc(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a124  __wrap__ZNSt12length_errorD1Ev */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZNSt12length_errorD1Ev(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a128  memmove */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memmove(void *__dest,void *__src,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001a12c  memset */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memset(void *__s,int __c,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 

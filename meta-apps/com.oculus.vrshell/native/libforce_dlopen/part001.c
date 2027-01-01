@@ -1,4 +1,6 @@
-/* 00010688  entry */
+// libforce_dlopen decompiled by Ghidra; functions in address order
+
+// ==== 00010688  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 00010698  FUN_00010698 */
+// ==== 00010698  FUN_00010698  size=4
 
 void FUN_00010698(void)
 
@@ -18,18 +19,7 @@ void FUN_00010698(void)
 }
 
 
-
-/* 0001069c  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 000106dc  android_linker_dlopen */
+// ==== 000106dc  android_linker_dlopen  size=238
 
 int android_linker_dlopen(undefined4 param_1,undefined4 param_2)
 
@@ -105,8 +95,7 @@ LAB_00010738:
 }
 
 
-
-/* 000107ec  FUN_000107ec */
+// ==== 000107ec  FUN_000107ec  size=162
 
 undefined4 FUN_000107ec(int *param_1,undefined4 param_2,undefined4 *param_3)
 
@@ -167,8 +156,7 @@ undefined4 FUN_000107ec(int *param_1,undefined4 param_2,undefined4 *param_3)
 }
 
 
-
-/* 00010890  error_aware_dlopen */
+// ==== 00010890  error_aware_dlopen  size=76
 
 int error_aware_dlopen(void)
 
@@ -202,8 +190,7 @@ int error_aware_dlopen(void)
 }
 
 
-
-/* 000108e4  FUN_000108e4 */
+// ==== 000108e4  FUN_000108e4  size=52
 
 void FUN_000108e4(undefined4 param_1)
 
@@ -231,8 +218,7 @@ void FUN_000108e4(undefined4 param_1)
 }
 
 
-
-/* 00010920  FUN_00010920 */
+// ==== 00010920  FUN_00010920  size=46
 
 void FUN_00010920(undefined4 param_1,char *param_2)
 
@@ -258,8 +244,7 @@ void FUN_00010920(undefined4 param_1,char *param_2)
 }
 
 
-
-/* 00010958  FUN_00010958 */
+// ==== 00010958  FUN_00010958  size=12
 
 void FUN_00010958(void)
 
@@ -273,8 +258,7 @@ void FUN_00010958(void)
 }
 
 
-
-/* 00010968  force_dlopen */
+// ==== 00010968  force_dlopen  size=244
 
 int force_dlopen(undefined4 param_1,undefined4 param_2)
 
@@ -343,8 +327,7 @@ LAB_00010a1e:
 }
 
 
-
-/* 00010a64  FUN_00010a64 */
+// ==== 00010a64  FUN_00010a64  size=14
 
 void FUN_00010a64(void)
 
@@ -354,8 +337,7 @@ void FUN_00010a64(void)
 }
 
 
-
-/* 00010a74  FUN_00010a74 */
+// ==== 00010a74  FUN_00010a74  size=16
 
 void FUN_00010a74(uint param_1,uint param_2)
 
@@ -367,8 +349,7 @@ void FUN_00010a74(uint param_1,uint param_2)
 }
 
 
-
-/* 00010a84  FUN_00010a84 */
+// ==== 00010a84  FUN_00010a84  size=76
 
 uint FUN_00010a84(uint param_1,uint param_2,uint *param_3)
 
@@ -391,373 +372,5 @@ uint FUN_00010a84(uint param_1,uint param_2,uint *param_3)
   *param_3 = 0;
   return param_1;
 }
-
-
-
-/* 00010cf0  pthread_mutex_lock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_mutex_lock_00011e94)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00010d00  dlsym */
-
-void dlsym(void)
-
-{
-  (*(code *)PTR_dlsym_00011e98)();
-  return;
-}
-
-
-
-/* 00010d10  pthread_mutex_unlock */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_pthread_mutex_unlock_00011e9c)(__mutex);
-  return iVar1;
-}
-
-
-
-/* 00010d20  strlen */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-size_t strlen(char *__s)
-
-{
-  size_t sVar1;
-  
-  sVar1 = (*(code *)PTR_strlen_00011ea0)(__s);
-  return sVar1;
-}
-
-
-
-/* 00010d30  strncmp */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strncmp(char *__s1,char *__s2,size_t __n)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_strncmp_00011ea4)(__s1);
-  return iVar1;
-}
-
-
-
-/* 00010d40  dlopen */
-
-void dlopen(void)
-
-{
-  (*(code *)PTR_dlopen_00011ea8)();
-  return;
-}
-
-
-
-/* 00010d50  dlerror */
-
-void dlerror(void)
-
-{
-  (*(code *)PTR_dlerror_00011eac)();
-  return;
-}
-
-
-
-/* 00010d60  strncpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-char * strncpy(char *__dest,char *__src,size_t __n)
-
-{
-  char *pcVar1;
-  
-  pcVar1 = (char *)(*(code *)PTR_strncpy_00011eb0)(__dest);
-  return pcVar1;
-}
-
-
-
-/* 00010d70  gai_strerror */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-char * gai_strerror(int __ecode)
-
-{
-  char *pcVar1;
-  
-  pcVar1 = (char *)(*(code *)PTR_gai_strerror_00011eb4)(__ecode);
-  return pcVar1;
-}
-
-
-
-/* 00010d80  getpagesize */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int getpagesize(void)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_getpagesize_00011eb8)();
-  return iVar1;
-}
-
-
-
-/* 00010d90  mprotect */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int mprotect(void *__addr,size_t __len,int __prot)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_mprotect_00011ebc)(__addr);
-  return iVar1;
-}
-
-
-
-/* 00010da0  __errno */
-
-void __errno(void)
-
-{
-  (*DAT_00011ec0)();
-  return;
-}
-
-
-
-/* 00013000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001300c  dlsym */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlsym(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013010  pthread_mutex_lock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_lock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013014  pthread_mutex_unlock */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int pthread_mutex_unlock(pthread_mutex_t *__mutex)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013018  strlen */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-size_t strlen(char *__s)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001301c  strncmp */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strncmp(char *__s1,char *__s2,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013020  dlerror */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlerror(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013024  dlopen */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlopen(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013028  strncpy */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-char * strncpy(char *__dest,char *__src,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001302c  __errno */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __errno(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013030  gai_strerror */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-char * gai_strerror(int __ecode)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013034  getpagesize */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int getpagesize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00013038  mprotect */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int mprotect(void *__addr,size_t __len,int __prot)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 

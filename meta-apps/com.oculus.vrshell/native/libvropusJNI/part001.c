@@ -1,4 +1,6 @@
-/* 00010c54  entry */
+// libvropusJNI decompiled by Ghidra; functions in address order
+
+// ==== 00010c54  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 00010c64  FUN_00010c64 */
+// ==== 00010c64  FUN_00010c64  size=4
 
 void FUN_00010c64(void)
 
@@ -18,18 +19,7 @@ void FUN_00010c64(void)
 }
 
 
-
-/* 00010c68  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 00010ca8  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusInit */
+// ==== 00010ca8  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusInit  size=202
 
 longlong Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusInit
                    (int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
@@ -71,8 +61,7 @@ longlong Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusInit
 }
 
 
-
-/* 00010d94  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusDecode */
+// ==== 00010d94  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusDecode  size=176
 
 uint Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusDecode
                (int *param_1,undefined4 param_2,undefined4 param_3)
@@ -112,8 +101,7 @@ uint Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusDecode
 }
 
 
-
-/* 00010e48  FUN_00010e48 */
+// ==== 00010e48  FUN_00010e48  size=30
 
 void FUN_00010e48(int *param_1)
 
@@ -123,8 +111,7 @@ void FUN_00010e48(int *param_1)
 }
 
 
-
-/* 00010e66  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusSecureDecode */
+// ==== 00010e66  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusSecureDecode  size=6
 
 undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusSecureDecode(void)
 
@@ -133,8 +120,7 @@ undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusSecureDec
 }
 
 
-
-/* 00010e6c  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusClose */
+// ==== 00010e6c  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusClose  size=18
 
 void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusClose
                (undefined4 param_1,undefined4 param_2,undefined4 param_3)
@@ -145,8 +131,7 @@ void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusClose
 }
 
 
-
-/* 00010e72  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusReset */
+// ==== 00010e72  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusReset  size=22
 
 void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusReset
                (undefined4 param_1,undefined4 param_2,undefined4 param_3)
@@ -157,8 +142,7 @@ void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusReset
 }
 
 
-
-/* 00010e7c  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorMessage */
+// ==== 00010e7c  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorMessage  size=30
 
 void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorMessage(int *param_1)
 
@@ -173,8 +157,7 @@ void Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorMessage
 }
 
 
-
-/* 00010ea0  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorCode */
+// ==== 00010ea0  Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorCode  size=8
 
 undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorCode(void)
 
@@ -183,8 +166,7 @@ undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusDecoder_opusGetErrorC
 }
 
 
-
-/* 00010eac  Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusIsSecureDecodeSupported */
+// ==== 00010eac  Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusIsSecureDecodeSupported  size=4
 
 undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusIsSecureDecodeSupported(void)
 
@@ -193,8 +175,7 @@ undefined4 Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusIsSecureD
 }
 
 
-
-/* 00010eb0  Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusGetVersion */
+// ==== 00010eb0  Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusGetVersion  size=24
 
 void Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusGetVersion(int *param_1)
 
@@ -209,8 +190,7 @@ void Java_com_google_android_exoplayer2_ext_opus_OpusLibrary_opusGetVersion(int 
 }
 
 
-
-/* 00010ec8  JNI_OnLoad */
+// ==== 00010ec8  JNI_OnLoad  size=188
 
 undefined4 JNI_OnLoad(int *param_1)
 
@@ -251,261 +231,5 @@ undefined4 JNI_OnLoad(int *param_1)
   }
   return 0xffffffff;
 }
-
-
-
-/* 00010f94  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 00010fb0  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 00011010  opus_multistream_decoder_create */
-
-void opus_multistream_decoder_create(void)
-
-{
-  (*(code *)PTR_opus_multistream_decoder_create_000121e8)();
-  return;
-}
-
-
-
-/* 00011020  opus_multistream_decoder_ctl */
-
-void opus_multistream_decoder_ctl(void)
-
-{
-  (*(code *)PTR_opus_multistream_decoder_ctl_000121ec)();
-  return;
-}
-
-
-
-/* 00011030  opus_strerror */
-
-void opus_strerror(void)
-
-{
-  (*(code *)PTR_opus_strerror_000121f0)();
-  return;
-}
-
-
-
-/* 00011040  __android_log_print */
-
-void __android_log_print(void)
-
-{
-  (*(code *)PTR___android_log_print_000121f4)();
-  return;
-}
-
-
-
-/* 00011050  opus_multistream_decode */
-
-void opus_multistream_decode(void)
-
-{
-  (*(code *)PTR_opus_multistream_decode_000121f8)();
-  return;
-}
-
-
-
-/* 00011070  opus_get_version_string */
-
-void opus_get_version_string(void)
-
-{
-  (*(code *)PTR_opus_get_version_string_00012200)();
-  return;
-}
-
-
-
-/* 00011080  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*DAT_00012204)(__dest);
-  return pvVar1;
-}
-
-
-
-/* 00014000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001400c  __android_log_print */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_print(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014010  opus_get_version_string */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_get_version_string(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014014  opus_multistream_decode */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_multistream_decode(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014018  opus_multistream_decoder_create */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_multistream_decoder_create(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001401c  opus_multistream_decoder_ctl */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_multistream_decoder_ctl(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014020  opus_multistream_decoder_destroy */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_multistream_decoder_destroy(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014024  opus_strerror */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void opus_strerror(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014028  memcpy */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 

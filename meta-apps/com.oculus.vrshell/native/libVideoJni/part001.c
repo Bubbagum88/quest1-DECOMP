@@ -1,4 +1,6 @@
-/* 00010f40  entry */
+// libVideoJni decompiled by Ghidra; functions in address order
+
+// ==== 00010f40  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 00010f50  FUN_00010f50 */
+// ==== 00010f50  FUN_00010f50  size=4
 
 void FUN_00010f50(void)
 
@@ -18,18 +19,7 @@ void FUN_00010f50(void)
 }
 
 
-
-/* 00010f54  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 00010f94  JNI_OnLoad */
+// ==== 00010f94  JNI_OnLoad  size=110
 
 undefined4 JNI_OnLoad(int *param_1)
 
@@ -58,8 +48,7 @@ undefined4 JNI_OnLoad(int *param_1)
 }
 
 
-
-/* 00011010  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit */
+// ==== 00011010  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit  size=82
 
 void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit(void)
 
@@ -74,7 +63,7 @@ void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit(voi
   
   piVar4 = *(int **)(DAT_00011084 + 0x1101a);
   local_14 = *piVar4;
-  pWVar1 = (WeightedMeanBandwidthEstimator *)__wrap__Znwj(0xa0);
+  pWVar1 = (WeightedMeanBandwidthEstimator *)operator_new(0xa0);
   local_30[0] = DAT_00011088 + 0x11036;
   local_20 = local_30;
   facebook::abr::WeightedMeanBandwidthEstimator::WeightedMeanBandwidthEstimator(pWVar1,local_30);
@@ -96,8 +85,7 @@ LAB_0001104e:
 }
 
 
-
-/* 0001108c  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorEnqueueSample */
+// ==== 0001108c  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorEnqueueSample  size=74
 
 void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorEnqueueSample
                (undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int param_5,
@@ -115,8 +103,7 @@ void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorEnqueueS
 }
 
 
-
-/* 000110d8  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorGetBandwidthEstimate */
+// ==== 000110d8  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorGetBandwidthEstimate  size=194
 
 undefined4
 Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorGetBandwidthEstimate
@@ -145,8 +132,7 @@ Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorGetBandwidthE
 }
 
 
-
-/* 000111a8  FUN_000111a8 */
+// ==== 000111a8  FUN_000111a8  size=30
 
 void FUN_000111a8(int *param_1)
 
@@ -156,8 +142,7 @@ void FUN_000111a8(int *param_1)
 }
 
 
-
-/* 000111c6  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorClose */
+// ==== 000111c6  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorClose  size=14
 
 void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorClose
                (undefined4 param_1,undefined4 param_2,int *param_3)
@@ -173,8 +158,7 @@ void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorClose
 }
 
 
-
-/* 000111d4  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorSetParams */
+// ==== 000111d4  Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorSetParams  size=106
 
 void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorSetParams
                (undefined4 param_1,undefined4 param_2,int param_3,undefined4 param_4,int param_5)
@@ -216,43 +200,56 @@ void Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorSetParam
 }
 
 
+// ==== 0001123e  std::__ndk1::__function::__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>::vfunction1  size=2
 
-/* 0001123e  FUN_0001123e */
-
-void FUN_0001123e(void)
+__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+* __thiscall
+std::__ndk1::__function::
+__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+::vfunction1(__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+             *this)
 
 {
-  return;
+  return this;
 }
 
 
+// ==== 00011244  std::__ndk1::__function::__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>::~__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>  size=18
 
-/* 00011240  __wrap__ZdlPv */
-
-void __wrap__ZdlPv(void)
-
-{
-  __wrap__ZdlPv();
-  return;
-}
-
-
-
-/* 00011244  FUN_00011244 */
-
-void FUN_00011244(void)
+void __thiscall
+std::__ndk1::__function::
+__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+::
+~__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+          (__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+           *this)
 
 {
   int *piVar1;
   
-  piVar1 = (int *)__wrap__Znwj(8);
+  piVar1 = (int *)operator_new(8);
   *piVar1 = DAT_00011258 + 0x1125a;
   return;
 }
 
 
+// ==== 0001125c  std::__ndk1::__function::__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>::__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>_Constructor_or_Destructor  size=10
 
-/* 00011274  FUN_00011274 */
+void __thiscall
+std::__ndk1::__function::
+__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::$_0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+::
+__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>_Constructor_or_Destructor
+          (__func<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0,std::__ndk1::allocator<Java_com_facebook_video_jni_VideoJni_weightedMeanBandwidthEstimatorInit::__0>,std::__ndk1::chrono::time_point<std::__ndk1::chrono::steady_clock,std::__ndk1::chrono::duration<long_long,std::__ndk1::ratio<1ll,1000000000ll>>>()>
+           *this,undefined4 *param_1)
+
+{
+  *param_1 = DAT_00011268 + 0x1126a;
+  return;
+}
+
+
+// ==== 00011274  FUN_00011274  size=34
 
 int FUN_00011274(int param_1,int param_2)
 
@@ -265,345 +262,5 @@ int FUN_00011274(int param_1,int param_2)
   }
   return param_1 + 4;
 }
-
-
-
-/* 000112ac  __wrap__ZdlPv */
-
-void __wrap__ZdlPv(void)
-
-{
-  __wrap__ZdlPv();
-  return;
-}
-
-
-
-/* 00011310  __wrap__Znwj */
-
-void __wrap__Znwj(void)
-
-{
-  (*(code *)PTR___wrap__Znwj_0001250c)();
-  return;
-}
-
-
-
-/* 00011320  WeightedMeanBandwidthEstimator */
-
-void __thiscall facebook::abr::WeightedMeanBandwidthEstimator::WeightedMeanBandwidthEstimator(void)
-
-{
-  (*(code *)PTR_WeightedMeanBandwidthEstimator_00012510)();
-  return;
-}
-
-
-
-/* 00011330  __stack_chk_fail */
-
-void __stack_chk_fail(void)
-
-{
-  (*(code *)PTR___stack_chk_fail_00012514)();
-  return;
-}
-
-
-
-/* 00011340  __wrap__ZdlPv */
-
-void __wrap__ZdlPv(void)
-
-{
-  (*(code *)PTR___wrap__ZdlPv_00012518)();
-  return;
-}
-
-
-
-/* 00011370  enqueueSample */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::enqueueSample
-               (ulonglong param_1,ulonglong param_2,ulonglong param_3)
-
-{
-  (*(code *)PTR_enqueueSample_00012524)
-            ((int)param_1,(int)(param_1 >> 0x20),(int)param_2,(int)(param_2 >> 0x20));
-  return;
-}
-
-
-
-/* 00011380  getNumOfSamples */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::getNumOfSamples(void)
-
-{
-  (*(code *)PTR_getNumOfSamples_00012528)();
-  return;
-}
-
-
-
-/* 00011390  useLowPassFilterWithMultiplier */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::useLowPassFilterWithMultiplier(double param_1)
-
-{
-  (*(code *)PTR_useLowPassFilterWithMultiplier_0001252c)(SUB84(param_1,0));
-  return;
-}
-
-
-
-/* 000113a0  getSettingsRef */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::getSettingsRef(void)
-
-{
-  (*(code *)PTR_getSettingsRef_00012530)();
-  return;
-}
-
-
-
-/* 000113b0  now */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::chrono::steady_clock::now(void)
-
-{
-  (*(code *)PTR_now_00012534)();
-  return;
-}
-
-
-
-/* 000113c0  strcmp */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-  int iVar1;
-  
-  iVar1 = (*DAT_00012538)(__s1);
-  return iVar1;
-}
-
-
-
-/* 00014000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001400c  enqueueSample */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::enqueueSample
-               (ulonglong param_1,ulonglong param_2,ulonglong param_3)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014010  getSettingsRef */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::getSettingsRef(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014014  getNumOfSamples */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::getNumOfSamples(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014018  useLowPassFilterWithMultiplier */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void facebook::abr::WeightedMeanBandwidthEstimator::useLowPassFilterWithMultiplier(double param_1)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001401c  WeightedMeanBandwidthEstimator */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall facebook::abr::WeightedMeanBandwidthEstimator::WeightedMeanBandwidthEstimator(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014020  now */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::chrono::steady_clock::now(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014024  __stack_chk_fail */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __stack_chk_fail(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001402c  strcmp */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014038  __wrap__ZdlPv */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZdlPv(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001403c  __wrap___gxx_personality_v0 */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___gxx_personality_v0(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014040  __wrap__Unwind_Resume */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Unwind_Resume(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00014044  __wrap__Znwj */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Znwj(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 

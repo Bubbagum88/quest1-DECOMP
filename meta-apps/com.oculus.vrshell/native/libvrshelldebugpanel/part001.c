@@ -1,4 +1,6 @@
-/* 0001168c  entry */
+// libvrshelldebugpanel decompiled by Ghidra; functions in address order
+
+// ==== 0001168c  entry  size=24
 
 void processEntry entry(void)
 
@@ -8,8 +10,7 @@ void processEntry entry(void)
 }
 
 
-
-/* 0001169c  FUN_0001169c */
+// ==== 0001169c  FUN_0001169c  size=4
 
 void FUN_0001169c(void)
 
@@ -18,18 +19,7 @@ void FUN_0001169c(void)
 }
 
 
-
-/* 000116a0  _FINI_0 */
-
-void _FINI_0(void)
-
-{
-  return;
-}
-
-
-
-/* 000116f4  Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeCreateInstance */
+// ==== 000116f4  Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeCreateInstance  size=54
 
 AndroidPanelApp *
 Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeCreateInstance
@@ -39,15 +29,14 @@ Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeCreateInstance
 {
   AndroidPanelApp *pAVar1;
   
-  pAVar1 = (AndroidPanelApp *)__wrap__Znwj(0x90);
+  pAVar1 = (AndroidPanelApp *)operator_new(0x90);
   AndroidPanelApp::AndroidPanelApp(pAVar1,param_1,param_2,param_3,param_5,2);
   *(undefined **)pAVar1 = &UNK_0001172a + DAT_00011738;
   return pAVar1;
 }
 
 
-
-/* 0001173c  Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeJNICrashTest */
+// ==== 0001173c  Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeJNICrashTest  size=152
 
 /* WARNING: Control flow encountered bad instruction data */
 
@@ -84,8 +73,7 @@ void Java_com_oculus_panelapp_debug_ShellDebugPanelApp_nativeJNICrashTest(int *p
 }
 
 
-
-/* 000117e8  FUN_000117e8 */
+// ==== 000117e8  FUN_000117e8  size=30
 
 void FUN_000117e8(int *param_1)
 
@@ -95,8 +83,7 @@ void FUN_000117e8(int *param_1)
 }
 
 
-
-/* 00011808  src_PanelUtil_JNI__00011808 */
+// ==== 00011808  src_PanelUtil_JNI__00011808  size=232
 
 /* WARNING: Control flow encountered bad instruction data */
 
@@ -143,8 +130,7 @@ void src_PanelUtil_JNI__00011808(int *param_1)
 }
 
 
-
-/* 0001192c  FUN_0001192c */
+// ==== 0001192c  FUN_0001192c  size=30
 
 void FUN_0001192c(int *param_1)
 
@@ -154,8 +140,7 @@ void FUN_0001192c(int *param_1)
 }
 
 
-
-/* 0001194c  FUN_0001194c */
+// ==== 0001194c  FUN_0001194c  size=138
 
 undefined4 * FUN_0001194c(int *param_1)
 
@@ -193,7 +178,7 @@ undefined4 * FUN_0001194c(int *param_1)
     iVar4 = DAT_00011a00 + 0x119aa;
     if (iVar2 != 0) {
       *param_1 = iVar2;
-      piVar3 = (int *)__wrap__Znwj(0x14);
+      piVar3 = (int *)operator_new(0x14);
       iVar1 = DAT_00011a04;
       param_1[1] = (int)piVar3;
       *piVar3 = iVar1 + 0x119ca;
@@ -210,10 +195,9 @@ undefined4 * FUN_0001194c(int *param_1)
 }
 
 
+// ==== 00011a08  FUN_00011a08  size=234
 
-/* 00011a08  FUN_00011a08 */
-
-undefined1 * FUN_00011a08(uint *param_1,char *param_2)
+void FUN_00011a08(uint *param_1,char *param_2)
 
 {
   code *pcVar1;
@@ -221,140 +205,75 @@ undefined1 * FUN_00011a08(uint *param_1,char *param_2)
   int iVar3;
   int *piVar4;
   int *piVar5;
-  char *pcVar6;
-  size_t sVar7;
-  undefined1 *puVar8;
-  undefined4 uVar9;
-  uint *puVar10;
-  undefined4 *puVar11;
-  int iVar12;
-  void *pvVar13;
-  uint uVar14;
-  undefined8 uVar15;
+  char *__s;
+  size_t __n;
+  undefined4 uVar6;
+  int iVar7;
+  void *__dest;
+  uint uVar8;
   
   if (*param_2 == '\0') {
 LAB_00011a70:
     *(undefined2 *)param_1 = 0;
-    return (undefined1 *)0x0;
+    return;
   }
   piVar4 = (int *)(**(code **)(**(int **)(param_2 + 4) + 8))();
-  iVar12 = iRam00011b20 + 0x11a24;
+  iVar7 = DAT_00011b20 + 0x11a24;
   if (piVar4 == (int *)0x0) goto LAB_00011a70;
-  piVar5 = (int *)__wrap__Znwj(0x14);
-  iVar3 = iRam00011b24;
-  piVar5[4] = iVar12;
+  piVar5 = (int *)operator_new(0x14);
+  iVar3 = DAT_00011b24;
+  piVar5[4] = iVar7;
   piVar5[2] = 0;
   piVar5[3] = (int)piVar4;
   *piVar5 = iVar3 + 0x11a46;
   pcVar1 = (code *)(piVar5 + 1);
   *(undefined4 *)pcVar1 = 0;
-  pcVar6 = (char *)(**(code **)(*piVar4 + 4))(piVar4);
-  sVar7 = strlen(pcVar6);
-  if (0xffffffef < sVar7) {
+  __s = (char *)(**(code **)(*piVar4 + 4))(piVar4);
+  __n = strlen(__s);
+  if (0xffffffef < __n) {
     std::__ndk1::__basic_string_common<true>::__throw_length_error();
-    __wrap___cxa_begin_catch();
+    __cxa_begin_catch();
     (*pcVar1)(piVar4);
-    uVar9 = __wrap___cxa_rethrow();
-    __wrap___cxa_end_catch();
-    uVar15 = __wrap__Unwind_Resume(uVar9);
-    pcVar6 = (char *)((ulonglong)uVar15 >> 0x20);
-    puVar10 = (uint *)uVar15;
-    if (*pcVar6 == '\0') {
-LAB_00011b90:
-      *(undefined2 *)puVar10 = 0;
-      return (undefined1 *)0x0;
-    }
-    puVar11 = (undefined4 *)(**(code **)(**(int **)(pcVar6 + 4) + 8))();
-    iVar12 = iRam00011c40 + 0x11b44;
-    if (puVar11 == (undefined4 *)0x0) goto LAB_00011b90;
-    piVar4 = (int *)__wrap__Znwj(0x14);
-    iVar3 = iRam00011c44;
-    piVar4[4] = iVar12;
-    piVar4[2] = 0;
-    piVar4[3] = (int)puVar11;
-    *piVar4 = iVar3 + 0x11b66;
-    pcVar1 = (code *)(piVar4 + 1);
-    *(undefined4 *)pcVar1 = 0;
-    pcVar6 = (char *)(**(code **)*puVar11)(puVar11);
-    sVar7 = strlen(pcVar6);
-    if (0xffffffef < sVar7) {
-      std::__ndk1::__basic_string_common<true>::__throw_length_error();
-      __wrap___cxa_begin_catch();
-      (*pcVar1)(puVar11);
-      uVar9 = __wrap___cxa_rethrow();
-      __wrap___cxa_end_catch();
-      __wrap__Unwind_Resume(uVar9);
-      puVar8 = (undefined1 *)__wrap__Znwj(0xc);
-      *puVar8 = 0;
-      FUN_0001194c((int *)(puVar8 + 4));
-      return puVar8;
-    }
-    if (sVar7 < 0xb) {
-      pvVar13 = (void *)((int)puVar10 + 1);
-      *(char *)puVar10 = (char)(sVar7 << 1);
-      if (sVar7 == 0) goto LAB_00011bba;
-    }
-    else {
-      uVar14 = sVar7 + 0x10 & 0xfffffff0;
-      pvVar13 = (void *)__wrap__Znwj(uVar14);
-      *puVar10 = uVar14 | 1;
-      puVar10[1] = sVar7;
-      puVar10[2] = (uint)pvVar13;
-    }
-    memcpy(pvVar13,pcVar6,sVar7);
-LAB_00011bba:
-    *(undefined1 *)((int)pvVar13 + sVar7) = 0;
-    DataMemoryBarrier(0x1b);
-    do {
-      ExclusiveAccess(pcVar1);
-      puVar8 = *(undefined1 **)pcVar1;
-      bVar2 = (bool)hasExclusiveAccess(pcVar1);
-    } while (!bVar2);
-    *(undefined1 **)pcVar1 = puVar8 + -1;
-    DataMemoryBarrier(0x1b);
-    if (puVar8 != (undefined1 *)0x0) {
-      return puVar8;
-    }
-    (**(code **)(*piVar4 + 8))(piVar4);
-    puVar8 = (undefined1 *)std::__ndk1::__shared_weak_count::__release_weak();
-    return puVar8;
+    uVar6 = __cxa_rethrow();
+    __cxa_end_catch();
+                    /* WARNING: Subroutine does not return */
+    _Unwind_Resume(uVar6);
   }
-  if (sVar7 < 0xb) {
-    pvVar13 = (void *)((int)param_1 + 1);
-    *(char *)param_1 = (char)(sVar7 << 1);
-    if (sVar7 == 0) goto LAB_00011a9a;
+  if (__n < 0xb) {
+    __dest = (void *)((int)param_1 + 1);
+    *(char *)param_1 = (char)(__n << 1);
+    if (__n == 0) goto LAB_00011a9a;
   }
   else {
-    uVar14 = sVar7 + 0x10 & 0xfffffff0;
-    pvVar13 = (void *)__wrap__Znwj(uVar14);
-    *param_1 = uVar14 | 1;
-    param_1[1] = sVar7;
-    param_1[2] = (uint)pvVar13;
+    uVar8 = __n + 0x10 & 0xfffffff0;
+    __dest = operator_new(uVar8);
+    *param_1 = uVar8 | 1;
+    param_1[1] = __n;
+    param_1[2] = (uint)__dest;
   }
-  memcpy(pvVar13,pcVar6,sVar7);
+  memcpy(__dest,__s,__n);
 LAB_00011a9a:
-  *(undefined1 *)((int)pvVar13 + sVar7) = 0;
+  *(undefined1 *)((int)__dest + __n) = 0;
   DataMemoryBarrier(0x1b);
   do {
     ExclusiveAccess(pcVar1);
-    puVar8 = *(undefined1 **)pcVar1;
+    iVar7 = *(int *)pcVar1;
     bVar2 = (bool)hasExclusiveAccess(pcVar1);
   } while (!bVar2);
-  *(undefined1 **)pcVar1 = puVar8 + -1;
+  *(int *)pcVar1 = iVar7 + -1;
   DataMemoryBarrier(0x1b);
-  if (puVar8 != (undefined1 *)0x0) {
-    return puVar8;
+  if (iVar7 != 0) {
+    return;
   }
   (**(code **)(*piVar5 + 8))(piVar5);
-  puVar8 = (undefined1 *)std::__ndk1::__shared_weak_count::__release_weak();
-  return puVar8;
+  std::__ndk1::__shared_weak_count::__release_weak();
+  return;
 }
 
 
+// ==== 00011b28  FUN_00011b28  size=234
 
-/* 00011b28  FUN_00011b28 */
-
-undefined1 * FUN_00011b28(uint *param_1,char *param_2)
+void FUN_00011b28(uint *param_1,char *param_2)
 
 {
   code *pcVar1;
@@ -364,23 +283,22 @@ undefined1 * FUN_00011b28(uint *param_1,char *param_2)
   int *piVar5;
   char *__s;
   size_t __n;
-  undefined1 *puVar6;
-  undefined4 uVar7;
-  int iVar8;
+  undefined4 uVar6;
+  int iVar7;
   void *__dest;
-  uint uVar9;
+  uint uVar8;
   
   if (*param_2 == '\0') {
 LAB_00011b90:
     *(undefined2 *)param_1 = 0;
-    return (undefined1 *)0x0;
+    return;
   }
   puVar4 = (undefined4 *)(**(code **)(**(int **)(param_2 + 4) + 8))();
-  iVar8 = iRam00011c40 + 0x11b44;
+  iVar7 = DAT_00011c40 + 0x11b44;
   if (puVar4 == (undefined4 *)0x0) goto LAB_00011b90;
-  piVar5 = (int *)__wrap__Znwj(0x14);
-  iVar3 = iRam00011c44;
-  piVar5[4] = iVar8;
+  piVar5 = (int *)operator_new(0x14);
+  iVar3 = DAT_00011c44;
+  piVar5[4] = iVar7;
   piVar5[2] = 0;
   piVar5[3] = (int)puVar4;
   *piVar5 = iVar3 + 0x11b66;
@@ -390,15 +308,12 @@ LAB_00011b90:
   __n = strlen(__s);
   if (0xffffffef < __n) {
     std::__ndk1::__basic_string_common<true>::__throw_length_error();
-    __wrap___cxa_begin_catch();
+    __cxa_begin_catch();
     (*pcVar1)(puVar4);
-    uVar7 = __wrap___cxa_rethrow();
-    __wrap___cxa_end_catch();
-    __wrap__Unwind_Resume(uVar7);
-    puVar6 = (undefined1 *)__wrap__Znwj(0xc);
-    *puVar6 = 0;
-    FUN_0001194c((int *)(puVar6 + 4));
-    return puVar6;
+    uVar6 = __cxa_rethrow();
+    __cxa_end_catch();
+                    /* WARNING: Subroutine does not return */
+    _Unwind_Resume(uVar6);
   }
   if (__n < 0xb) {
     __dest = (void *)((int)param_1 + 1);
@@ -406,9 +321,9 @@ LAB_00011b90:
     if (__n == 0) goto LAB_00011bba;
   }
   else {
-    uVar9 = __n + 0x10 & 0xfffffff0;
-    __dest = (void *)__wrap__Znwj(uVar9);
-    *param_1 = uVar9 | 1;
+    uVar8 = __n + 0x10 & 0xfffffff0;
+    __dest = operator_new(uVar8);
+    *param_1 = uVar8 | 1;
     param_1[1] = __n;
     param_1[2] = (uint)__dest;
   }
@@ -418,37 +333,35 @@ LAB_00011bba:
   DataMemoryBarrier(0x1b);
   do {
     ExclusiveAccess(pcVar1);
-    puVar6 = *(undefined1 **)pcVar1;
+    iVar7 = *(int *)pcVar1;
     bVar2 = (bool)hasExclusiveAccess(pcVar1);
   } while (!bVar2);
-  *(undefined1 **)pcVar1 = puVar6 + -1;
+  *(int *)pcVar1 = iVar7 + -1;
   DataMemoryBarrier(0x1b);
-  if (puVar6 != (undefined1 *)0x0) {
-    return puVar6;
+  if (iVar7 != 0) {
+    return;
   }
   (**(code **)(*piVar5 + 8))(piVar5);
-  puVar6 = (undefined1 *)std::__ndk1::__shared_weak_count::__release_weak();
-  return puVar6;
+  std::__ndk1::__shared_weak_count::__release_weak();
+  return;
 }
 
 
-
-/* 00011c48  Java_com_oculus_panelapp_debug_TrackingDebugInfo_nativeCreateInstance */
+// ==== 00011c48  Java_com_oculus_panelapp_debug_TrackingDebugInfo_nativeCreateInstance  size=26
 
 undefined1 * Java_com_oculus_panelapp_debug_TrackingDebugInfo_nativeCreateInstance(void)
 
 {
   undefined1 *puVar1;
   
-  puVar1 = (undefined1 *)__wrap__Znwj(0xc);
+  puVar1 = (undefined1 *)operator_new(0xc);
   *puVar1 = 0;
   FUN_0001194c((int *)(puVar1 + 4));
   return puVar1;
 }
 
 
-
-/* 00011c70  Java_com_oculus_panelapp_debug_TrackingDebugInfo_start */
+// ==== 00011c70  Java_com_oculus_panelapp_debug_TrackingDebugInfo_start  size=26
 
 undefined4
 Java_com_oculus_panelapp_debug_TrackingDebugInfo_start
@@ -466,8 +379,7 @@ Java_com_oculus_panelapp_debug_TrackingDebugInfo_start
 }
 
 
-
-/* 00011c8a  Java_com_oculus_panelapp_debug_TrackingDebugInfo_stop */
+// ==== 00011c8a  Java_com_oculus_panelapp_debug_TrackingDebugInfo_stop  size=28
 
 undefined4
 Java_com_oculus_panelapp_debug_TrackingDebugInfo_stop
@@ -485,8 +397,7 @@ Java_com_oculus_panelapp_debug_TrackingDebugInfo_stop
 }
 
 
-
-/* 00011ca6  Java_com_oculus_panelapp_debug_TrackingDebugInfo_get */
+// ==== 00011ca6  Java_com_oculus_panelapp_debug_TrackingDebugInfo_get  size=60
 
 undefined4
 Java_com_oculus_panelapp_debug_TrackingDebugInfo_get(int *param_1,undefined4 param_2,char *param_3)
@@ -505,14 +416,13 @@ Java_com_oculus_panelapp_debug_TrackingDebugInfo_get(int *param_1,undefined4 par
   }
   uVar1 = (**(code **)(*param_1 + 0x29c))(param_1,puVar2);
   if ((local_1c & 1) != 0) {
-    __wrap__ZdlPv(local_14);
+    operator_delete(local_14);
   }
   return uVar1;
 }
 
 
-
-/* 00011cf8  Java_com_oculus_panelapp_debug_TrackingDebugInfo_getType */
+// ==== 00011cf8  Java_com_oculus_panelapp_debug_TrackingDebugInfo_getType  size=60
 
 undefined4
 Java_com_oculus_panelapp_debug_TrackingDebugInfo_getType
@@ -532,14 +442,13 @@ Java_com_oculus_panelapp_debug_TrackingDebugInfo_getType
   }
   uVar1 = (**(code **)(*param_1 + 0x29c))(param_1,puVar2);
   if ((local_1c & 1) != 0) {
-    __wrap__ZdlPv(local_14);
+    operator_delete(local_14);
   }
   return uVar1;
 }
 
 
-
-/* 00011da8  FUN_00011da8 */
+// ==== 00011da8  FUN_00011da8  size=130
 
 void FUN_00011da8(void)
 
@@ -567,8 +476,7 @@ void FUN_00011da8(void)
 }
 
 
-
-/* 00011e50  FUN_00011e50 */
+// ==== 00011e50  FUN_00011e50  size=56
 
 void FUN_00011e50(undefined4 param_1)
 
@@ -593,8 +501,7 @@ void FUN_00011e50(undefined4 param_1)
 }
 
 
-
-/* 00011e90  FUN_00011e90 */
+// ==== 00011e90  FUN_00011e90  size=72
 
 void FUN_00011e90(undefined4 *param_1)
 
@@ -622,8 +529,7 @@ void FUN_00011e90(undefined4 *param_1)
 }
 
 
-
-/* 00011f02  FUN_00011f02 */
+// ==== 00011f02  FUN_00011f02  size=12
 
 void FUN_00011f02(int param_1)
 
@@ -633,8 +539,7 @@ void FUN_00011f02(int param_1)
 }
 
 
-
-/* 00011fb4  Java_com_oculus_panelapp_debug_XrspDebugInfo_getState */
+// ==== 00011fb4  Java_com_oculus_panelapp_debug_XrspDebugInfo_getState  size=98
 
 undefined4 Java_com_oculus_panelapp_debug_XrspDebugInfo_getState(void)
 
@@ -677,8 +582,7 @@ undefined4 Java_com_oculus_panelapp_debug_XrspDebugInfo_getState(void)
 }
 
 
-
-/* 00012050  Java_com_oculus_panelapp_debug_XrspDebugInfo_getStateAsByteArray */
+// ==== 00012050  Java_com_oculus_panelapp_debug_XrspDebugInfo_getStateAsByteArray  size=74
 
 undefined4 Java_com_oculus_panelapp_debug_XrspDebugInfo_getStateAsByteArray(int *param_1)
 
@@ -702,8 +606,7 @@ undefined4 Java_com_oculus_panelapp_debug_XrspDebugInfo_getStateAsByteArray(int 
 }
 
 
-
-/* 000120a4  FUN_000120a4 */
+// ==== 000120a4  FUN_000120a4  size=204
 
 void FUN_000120a4(int *param_1)
 
@@ -723,7 +626,7 @@ void FUN_000120a4(int *param_1)
   DataMemoryBarrier(0x1b);
   if ((*(byte *)(DAT_000121ac + 0x120b2) & 1) == 0) {
     iVar7 = DAT_000121b0 + 0x120e0;
-    iVar5 = __wrap___cxa_guard_acquire(iVar7);
+    iVar5 = __cxa_guard_acquire(iVar7);
     if (iVar5 != 0) {
       *(undefined4 *)(iVar3 + 0x120e4) = 0;
       *(undefined4 *)(iVar3 + 0x120e8) = 0;
@@ -764,7 +667,7 @@ void FUN_000120a4(int *param_1)
         }
       }
       __cxa_atexit(DAT_000121b4 + 0x12164,iVar3 + 0x120e4,DAT_000121b8 + 0x12166);
-      __wrap___cxa_guard_release(iVar7);
+      __cxa_guard_release(iVar7);
     }
   }
   iVar3 = *(int *)(iVar2 + 0x120ba);
@@ -782,8 +685,7 @@ void FUN_000120a4(int *param_1)
 }
 
 
-
-/* 000121f8  FUN_000121f8 */
+// ==== 000121f8  FUN_000121f8  size=138
 
 undefined4 * FUN_000121f8(int *param_1)
 
@@ -821,7 +723,7 @@ undefined4 * FUN_000121f8(int *param_1)
     iVar4 = DAT_000122ac + 0x12256;
     if (iVar2 != 0) {
       *param_1 = iVar2;
-      piVar3 = (int *)__wrap__Znwj(0x14);
+      piVar3 = (int *)operator_new(0x14);
       iVar1 = DAT_000122b0;
       param_1[1] = (int)piVar3;
       *piVar3 = iVar1 + 0x12276;
@@ -838,8 +740,7 @@ undefined4 * FUN_000121f8(int *param_1)
 }
 
 
-
-/* 000122b4  FUN_000122b4 */
+// ==== 000122b4  FUN_000122b4  size=72
 
 void FUN_000122b4(undefined4 *param_1)
 
@@ -867,8 +768,7 @@ void FUN_000122b4(undefined4 *param_1)
 }
 
 
-
-/* 00012310  FUN_00012310 */
+// ==== 00012310  FUN_00012310  size=56
 
 void FUN_00012310(undefined4 param_1)
 
@@ -893,8 +793,7 @@ void FUN_00012310(undefined4 param_1)
 }
 
 
-
-/* 00012350  FUN_00012350 */
+// ==== 00012350  FUN_00012350  size=72
 
 void FUN_00012350(undefined4 *param_1)
 
@@ -922,8 +821,7 @@ void FUN_00012350(undefined4 *param_1)
 }
 
 
-
-/* 000123ac  FUN_000123ac */
+// ==== 000123ac  FUN_000123ac  size=34
 
 int FUN_000123ac(int param_1,int param_2)
 
@@ -938,8 +836,7 @@ int FUN_000123ac(int param_1,int param_2)
 }
 
 
-
-/* 000123d4  FUN_000123d4 */
+// ==== 000123d4  FUN_000123d4  size=308
 
 /* WARNING: Control flow encountered bad instruction data */
 
@@ -1025,8 +922,7 @@ LAB_00012440:
 }
 
 
-
-/* 00012514  FUN_00012514 */
+// ==== 00012514  FUN_00012514  size=28
 
 void FUN_00012514(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
 
@@ -1036,8 +932,7 @@ void FUN_00012514(undefined4 param_1,undefined4 param_2,undefined4 param_3,undef
 }
 
 
-
-/* 00012530  FUN_00012530 */
+// ==== 00012530  FUN_00012530  size=36
 
 void FUN_00012530(char *param_1,char *param_2,undefined4 param_3,undefined4 param_4)
 
@@ -1052,8 +947,7 @@ void FUN_00012530(char *param_1,char *param_2,undefined4 param_3,undefined4 para
 }
 
 
-
-/* 00012554  FUN_00012554 */
+// ==== 00012554  FUN_00012554  size=36
 
 void FUN_00012554(char *param_1,char *param_2,undefined4 param_3,undefined4 param_4)
 
@@ -1066,994 +960,5 @@ void FUN_00012554(char *param_1,char *param_2,undefined4 param_3,undefined4 para
   FUN_000123d4(5,param_1,param_2,&local_8);
   return;
 }
-
-
-
-/* 00012578  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 00012594  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = memcpy(__dest,__src,__n);
-  return pvVar1;
-}
-
-
-
-/* 000125d0  __cxa_atexit */
-
-void __cxa_atexit(void)
-
-{
-  (*(code *)PTR___cxa_atexit_00013994)();
-  return;
-}
-
-
-
-/* 000125f0  ~AndroidPanelApp */
-
-void __thiscall AndroidPanelApp::~AndroidPanelApp(AndroidPanelApp *this)
-
-{
-  (*(code *)PTR__AndroidPanelApp_0001399c)(this);
-  return;
-}
-
-
-
-/* 00012600  __wrap__ZdlPv */
-
-void __wrap__ZdlPv(void)
-
-{
-  (*(code *)PTR___wrap__ZdlPv_000139a0)();
-  return;
-}
-
-
-
-/* 00012610  __wrap__Znwj */
-
-void __wrap__Znwj(void)
-
-{
-  (*(code *)PTR___wrap__Znwj_000139a4)();
-  return;
-}
-
-
-
-/* 00012620  AndroidPanelApp */
-
-void __thiscall AndroidPanelApp::AndroidPanelApp(void)
-
-{
-  (*(code *)PTR_AndroidPanelApp_000139a8)();
-  return;
-}
-
-
-
-/* 00012630  __wrap__Unwind_Resume */
-
-void __wrap__Unwind_Resume(void)
-
-{
-  (*(code *)PTR___wrap__Unwind_Resume_000139ac)();
-  return;
-}
-
-
-
-/* 00012650  _Exit */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void _Exit(int __status)
-
-{
-  (*(code *)PTR__Exit_000139b4)(__status);
-  return;
-}
-
-
-
-/* 00012660  __call_once */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__call_once(ulong *param_1,void *param_2,_func_void_void_ptr *param_3)
-
-{
-  (*(code *)PTR___call_once_000139b8)(param_1);
-  return;
-}
-
-
-
-/* 00012670  __wrap___cxa_begin_catch */
-
-void __wrap___cxa_begin_catch(void)
-
-{
-  (*(code *)PTR___wrap___cxa_begin_catch_000139bc)();
-  return;
-}
-
-
-
-/* 00012680  __wrap___cxa_rethrow */
-
-void __wrap___cxa_rethrow(void)
-
-{
-  (*(code *)PTR___wrap___cxa_rethrow_000139c0)();
-  return;
-}
-
-
-
-/* 00012690  __wrap___cxa_end_catch */
-
-void __wrap___cxa_end_catch(void)
-
-{
-  (*(code *)PTR___wrap___cxa_end_catch_000139c4)();
-  return;
-}
-
-
-
-/* 000126a0  strlen */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-size_t strlen(char *__s)
-
-{
-  size_t sVar1;
-  
-  sVar1 = (*(code *)PTR_strlen_000139c8)(__s);
-  return sVar1;
-}
-
-
-
-/* 000126b0  __release_weak */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__shared_weak_count::__release_weak(void)
-
-{
-  (*(code *)PTR___release_weak_000139cc)();
-  return;
-}
-
-
-
-/* 000126c0  __throw_length_error */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__basic_string_common<true>::__throw_length_error(void)
-
-{
-  (*(code *)PTR___throw_length_error_000139d0)();
-  return;
-}
-
-
-
-/* 000126d0  dlerror */
-
-void dlerror(void)
-
-{
-  (*(code *)PTR_dlerror_000139d4)();
-  return;
-}
-
-
-
-/* 000126e0  dlsym */
-
-void dlsym(void)
-
-{
-  (*(code *)PTR_dlsym_000139d8)();
-  return;
-}
-
-
-
-/* 000126f0  android_dlopen_ext */
-
-void android_dlopen_ext(void)
-
-{
-  (*(code *)PTR_android_dlopen_ext_000139dc)();
-  return;
-}
-
-
-
-/* 00012700  dlopen */
-
-void dlopen(void)
-
-{
-  (*(code *)PTR_dlopen_000139e0)();
-  return;
-}
-
-
-
-/* 00012710  __android_log_print */
-
-void __android_log_print(void)
-
-{
-  (*(code *)PTR___android_log_print_000139e4)();
-  return;
-}
-
-
-
-/* 00012730  ~__shared_weak_count */
-
-void __thiscall std::__ndk1::__shared_weak_count::~__shared_weak_count(__shared_weak_count *this)
-
-{
-  (*(code *)PTR____shared_weak_count_000139ec)(this);
-  return;
-}
-
-
-
-/* 00012740  __wrap___cxa_guard_acquire */
-
-void __wrap___cxa_guard_acquire(void)
-
-{
-  (*(code *)PTR___wrap___cxa_guard_acquire_000139f0)();
-  return;
-}
-
-
-
-/* 00012750  __wrap___cxa_guard_release */
-
-void __wrap___cxa_guard_release(void)
-
-{
-  (*(code *)PTR___wrap___cxa_guard_release_000139f4)();
-  return;
-}
-
-
-
-/* 00012770  strcmp */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_strcmp_000139fc)(__s1);
-  return iVar1;
-}
-
-
-
-/* 00012780  vsnprintf */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int vsnprintf(char *__s,size_t __maxlen,char *__format,__gnuc_va_list __arg)
-
-{
-  int iVar1;
-  
-  iVar1 = (*(code *)PTR_vsnprintf_00013a00)(__s);
-  return iVar1;
-}
-
-
-
-/* 00012790  __android_log_vprint */
-
-void __android_log_vprint(void)
-
-{
-  (*(code *)PTR___android_log_vprint_00013a04)();
-  return;
-}
-
-
-
-/* 000127a0  malloc */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * malloc(size_t __size)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*(code *)PTR_malloc_00013a08)(__size);
-  return pvVar1;
-}
-
-
-
-/* 000127b0  __android_log_write */
-
-void __android_log_write(void)
-
-{
-  (*(code *)PTR___android_log_write_00013a0c)();
-  return;
-}
-
-
-
-/* 000127c0  free */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void free(void *__ptr)
-
-{
-  (*(code *)PTR_free_00013a10)(__ptr);
-  return;
-}
-
-
-
-/* 000127d0  __stack_chk_fail */
-
-void __stack_chk_fail(void)
-
-{
-  (*(code *)PTR___stack_chk_fail_00013a14)();
-  return;
-}
-
-
-
-/* 000127e0  __android_log_assert */
-
-void __android_log_assert(void)
-
-{
-  (*(code *)PTR___android_log_assert_00013a18)();
-  return;
-}
-
-
-
-/* 000127f0  __vsnprintf_chk */
-
-void __vsnprintf_chk(void)
-
-{
-  (*(code *)PTR___vsnprintf_chk_00013a1c)();
-  return;
-}
-
-
-
-/* 00012800  memcpy */
-
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = (void *)(*DAT_00013a20)(__dest);
-  return pvVar1;
-}
-
-
-
-/* 00015000  __cxa_atexit */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_atexit(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015004  __cxa_finalize */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __cxa_finalize(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015008  __register_atfork */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __register_atfork(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001500c  _Exit */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void _Exit(int __status)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015010  Java_frame */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void AndroidPanelApp::Java_frame
-               (IVRShellMessageChannel *param_1,char *param_2,float param_3,float param_4,
-               longlong param_5,longlong param_6,float param_7,float param_8,float param_9)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015014  HandleGenericMessage */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void AndroidPanelApp::HandleGenericMessage(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015018  Frame */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void AndroidPanelApp::Frame(IVRShellMessageChannel *param_1)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001501c  Destroy */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void AndroidPanelApp::Destroy(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015020  Configure */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void AndroidPanelApp::Configure(ulong *param_1,ulong *param_2,ulong *param_3,PanelShape *param_4)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015024  AndroidPanelApp */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall AndroidPanelApp::AndroidPanelApp(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015028  ~AndroidPanelApp */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall AndroidPanelApp::~AndroidPanelApp(AndroidPanelApp *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001502c  __get_deleter */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__shared_weak_count::__get_deleter(type_info *param_1)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015030  __throw_length_error */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__basic_string_common<true>::__throw_length_error(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015034  __call_once */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__call_once(ulong *param_1,void *param_2,_func_void_void_ptr *param_3)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015038  __release_weak */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void std::__ndk1::__shared_weak_count::__release_weak(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001503c  ~__shared_weak_count */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __thiscall std::__ndk1::__shared_weak_count::~__shared_weak_count(__shared_weak_count *this)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015040  __android_log_print */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_print(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015044  android_dlopen_ext */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void android_dlopen_ext(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015048  dlerror */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlerror(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001504c  dlopen */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlopen(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015050  dlsym */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void dlsym(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015054  strlen */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-size_t strlen(char *__s)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001505c  strcmp */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int strcmp(char *__s1,char *__s2)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015060  __android_log_assert */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_assert(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015064  __android_log_vprint */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_vprint(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015068  __android_log_write */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __android_log_write(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001506c  __stack_chk_fail */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __stack_chk_fail(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015074  __vsnprintf_chk */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __vsnprintf_chk(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015078  free */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void free(void *__ptr)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001507c  malloc */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * malloc(size_t __size)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015080  vsnprintf */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-int vsnprintf(char *__s,size_t __maxlen,char *__format,__gnuc_va_list __arg)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015084  __wrap___cxa_begin_catch */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_begin_catch(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001508c  __wrap___cxa_guard_release */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_guard_release(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015090  __wrap__ZdlPv */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZdlPv(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015094  __wrap___cxa_guard_abort */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_guard_abort(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 00015098  __wrap___cxa_end_catch */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_end_catch(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 0001509c  __wrap___gxx_personality_v0 */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___gxx_personality_v0(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150a0  __wrap__Unwind_Resume */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Unwind_Resume(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150a4  __wrap__Znwj */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__Znwj(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150a8  __wrap__ZSt9terminatev */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap__ZSt9terminatev(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150ac  __wrap___cxa_guard_acquire */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_guard_acquire(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150b0  __wrap___cxa_rethrow */
-
-/* WARNING: Control flow encountered bad instruction data */
-
-void __wrap___cxa_rethrow(void)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
-
-
-/* 000150b4  memcpy */
-
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-
-void * memcpy(void *__dest,void *__src,size_t __n)
-
-{
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
-}
-
 
 
