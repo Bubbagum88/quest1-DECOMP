@@ -1,2701 +1,3692 @@
-// cxx-runtime-and-libs part 35 of 35. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// cxx-runtime-and-libs part 35 of 62. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
-//   0041ffcc  ~__shared_ptr_emplace  [symbol]
-//   00487a98  ~__shared_ptr_emplace  [symbol]
-//   00487aac  ~__shared_ptr_emplace  [symbol]
-//   004888e0  ~__shared_ptr_emplace  [symbol]
-//   004888f4  ~__shared_ptr_emplace  [symbol]
-//   00476cfc  ~__shared_ptr_pointer  [symbol]
-//   004877f8  ~__shared_ptr_pointer  [symbol]
-//   00488e40  ~__shared_ptr_pointer  [symbol]
-//   004e7c20  ~__shared_weak_count  [symbol]
-//   004e7c28  ~__shared_weak_count  [symbol]
-//   00406c98  ~__split_buffer  [symbol]
-//   00429a08  ~__split_buffer  [symbol]
-//   00433980  ~__split_buffer  [symbol]
-//   0044e850  ~__split_buffer  [symbol]
-//   004ef76c  ~__thread_struct  [symbol]
-//   004e24b8  ~__time_get  [symbol]
-//   004e4da8  ~__time_put  [symbol]
-//   00406c2c  ~__vector_base  [symbol]
-//   004297d0  ~__vector_base  [symbol]
-//   0042985c  ~__vector_base  [symbol]
-//   00439218  ~__vector_base  [symbol]
-//   0043f830  ~__vector_base  [symbol]
-//   0044e490  ~__vector_base  [symbol]
-//   004e0d24  ~__widen_from_utf8  [symbol]
-//   004e0d3c  ~__widen_from_utf8  [symbol]
-//   004e657c  ~__widen_from_utf8  [symbol]
-//   004ff948  ~bad_alloc  [symbol]
-//   004ff8e8  ~bad_array_new_length  [symbol]
-//   004ff980  ~bad_array_new_length  [symbol]
-//   004ff910  ~bad_exception  [symbol]
-//   004e8668  ~bad_optional_access  [symbol]
-//   004e866c  ~bad_optional_access  [symbol]
-//   004e8690  ~bad_optional_access  [symbol]
-//   004e8694  ~bad_optional_access  [symbol]
-//   004e7bf8  ~bad_weak_ptr  [symbol]
-//   004e7bfc  ~bad_weak_ptr  [symbol]
-//   004c7b90  ~basic_filebuf  [symbol]
-//   004c7c78  ~basic_filebuf  [symbol]
-//   004bd248  ~basic_ios  [symbol]
-//   004bd24c  ~basic_ios  [symbol]
-//   004bd2d4  ~basic_ios  [symbol]
-//   004bd2d8  ~basic_ios  [symbol]
-//   004c6754  ~basic_iostream  [symbol]
-//   004c6758  ~basic_iostream  [symbol]
-//   004c6760  ~basic_iostream  [symbol]
-//   004c6768  ~basic_iostream  [symbol]
-//   004c677c  ~basic_iostream  [symbol]
-//   004c6798  ~basic_iostream  [symbol]
-//   004c67b4  ~basic_iostream  [symbol]
-//   004be008  ~basic_istream  [symbol]
-//   004be00c  ~basic_istream  [symbol]
-//   004be014  ~basic_istream  [symbol]
-//   004be028  ~basic_istream  [symbol]
-//   004be044  ~basic_istream  [symbol]
-//   004c07f8  ~basic_istream  [symbol]
-//   004c07fc  ~basic_istream  [symbol]
-//   004c0804  ~basic_istream  [symbol]
-//   004c0818  ~basic_istream  [symbol]
-//   004c0834  ~basic_istream  [symbol]
-//   0049dac0  ~basic_memory_buffer  [symbol]
-//   004c3030  ~basic_ostream  [symbol]
-//   004c3034  ~basic_ostream  [symbol]
-//   004c303c  ~basic_ostream  [symbol]
-//   004c3050  ~basic_ostream  [symbol]
-//   004c306c  ~basic_ostream  [symbol]
-//   004c4b80  ~basic_ostream  [symbol]
-//   004c4b84  ~basic_ostream  [symbol]
-//   004c4b8c  ~basic_ostream  [symbol]
-//   004c4ba0  ~basic_ostream  [symbol]
-//   004c4bbc  ~basic_ostream  [symbol]
-//   004bd360  ~basic_streambuf  [symbol]
-//   004bd374  ~basic_streambuf  [symbol]
-//   004bd958  ~basic_streambuf  [symbol]
-//   004bd96c  ~basic_streambuf  [symbol]
-//   004e925c  ~basic_string  [symbol]
-//   004eae28  ~basic_string  [symbol]
-//   004dd72c  ~codecvt  [symbol]
-//   004dd8b4  ~codecvt  [symbol]
-//   004de018  ~codecvt  [symbol]
-//   004de7a8  ~codecvt  [symbol]
-//   004de8b4  ~codecvt  [symbol]
-//   004def54  ~codecvt  [symbol]
-//   004e63d8  ~codecvt  [symbol]
-//   004d9184  ~codecvt_byname  [symbol]
-//   004d9188  ~codecvt_byname  [symbol]
-//   004d91a0  ~codecvt_byname  [symbol]
-//   004d91a4  ~codecvt_byname  [symbol]
-//   004d91bc  ~codecvt_byname  [symbol]
-//   004d91c0  ~codecvt_byname  [symbol]
-//   004d91d8  ~codecvt_byname  [symbol]
-//   004d91dc  ~codecvt_byname  [symbol]
-//   004d91f4  ~codecvt_byname  [symbol]
-//   004d91f8  ~codecvt_byname  [symbol]
-//   004d9210  ~codecvt_byname  [symbol]
-//   004d9214  ~codecvt_byname  [symbol]
-//   004c9360  ~collate  [symbol]
-//   004c9364  ~collate  [symbol]
-//   004c94a0  ~collate  [symbol]
-//   004c94a4  ~collate  [symbol]
-//   004dbdbc  ~collate_byname  [symbol]
-//   004dbdec  ~collate_byname  [symbol]
-//   004dc2d4  ~collate_byname  [symbol]
-//   004dc304  ~collate_byname  [symbol]
-//   004bbf2c  ~condition_variable  [symbol]
-//   004ef478  ~error_category  [symbol]
-//   004ff8ec  ~exception  [symbol]
-//   004c9238  ~exception_ptr  [symbol]
-//   004dbba8  ~facet  [symbol]
-//   004bc7cc  ~failure  [symbol]
-//   004bc7d0  ~failure  [symbol]
-//   004a9560  ~function  [symbol]
-//   004f004c  ~future  [symbol]
-//   004efb58  ~future_error  [symbol]
-//   004efb5c  ~future_error  [symbol]
-//   00409090  ~gemm_blocking_space  [symbol]
-//   004bcb84  ~ios_base  [symbol]
-//   004bcc04  ~ios_base  [symbol]
-//   004db55c  ~locale  [symbol]
-//   004ff9a4  ~logic_error  [symbol]
-//   004ff9f0  ~logic_error  [symbol]
-//   004e8484  ~mutex  [symbol]
-//   004c92d8  ~nested_exception  [symbol]
-//   004c92ec  ~nested_exception  [symbol]
-//   004e0da8  ~numpunct  [symbol]
-//   004e0ddc  ~numpunct  [symbol]
-//   004e0e28  ~numpunct  [symbol]
-//   004e0df4  ~numpunct_byname  [symbol]
-//   004e113c  ~numpunct_byname  [symbol]
-//   004e141c  ~numpunct_byname  [symbol]
-//   004f00dc  ~promise  [symbol]
-//   004e88a0  ~random_device  [symbol]
-//   004e7fc0  ~recursive_mutex  [symbol]
-//   004e8190  ~recursive_timed_mutex  [symbol]
-//   004ffa10  ~runtime_error  [symbol]
-//   004ffa5c  ~runtime_error  [symbol]
-//   004c3128  ~sentry  [symbol]
-//   004c4c78  ~sentry  [symbol]
-//   004f02f0  ~shared_future  [symbol]
-//   004027f0  ~shared_ptr  [symbol]
-//   00412bb4  ~shared_ptr  [symbol]
-//   00476d8c  ~shared_ptr  [symbol]
-//   00487208  ~shared_ptr  [symbol]
-//   004ef4e8  ~thread  [symbol]
-//   004e803c  ~timed_mutex  [symbol]
+//   003dd4b4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>::~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>  [symbol]
+//   003dd4c4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>::~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>  [symbol]
+//   003d9d74  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>::~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>  [symbol]
+//   003d9d84  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>::~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>  [symbol]
+//   003e435c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>  [symbol]
+//   003e436c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>  [symbol]
+//   003e42bc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>  [symbol]
+//   003e42cc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>  [symbol]
+//   0030f80c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>  [symbol]
+//   0030f81c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>  [symbol]
+//   0030facc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>  [symbol]
+//   0030fadc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>  [symbol]
+//   00376b28  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  [symbol]
+//   00376b70  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  [symbol]
+//   00376b80  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  [symbol]
+//   003c77ec  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>  [symbol]
+//   003c77fc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>  [symbol]
+//   003dd13c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>::~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>  [symbol]
+//   003dd14c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>::~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>  [symbol]
+//   0030f428  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>  [symbol]
+//   0030f438  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>  [symbol]
+//   0030f178  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>  [symbol]
+//   0030f188  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>  [symbol]
+//   00376eb4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  [symbol]
+//   00376efc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  [symbol]
+//   00376f0c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  [symbol]
+//   003e3f64  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>  [symbol]
+//   003e3f74  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>  [symbol]
+//   00376dd4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  [symbol]
+//   00376e1c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  [symbol]
+//   00376e2c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  [symbol]
+//   003e6244  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>::~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>  [symbol]
+//   003e6254  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>::~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>  [symbol]
+//   003d3b5c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>  [symbol]
+//   003d3b6c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>  [symbol]
+//   003d3aa8  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>::~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>  [symbol]
+//   003d3ab8  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>::~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>  [symbol]
+//   00427e10  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  [symbol]
+//   002ebbe0  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>_Constructor_or_Destructor  [symbol]
+//   002ed240  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  [symbol]
+//   002ed250  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  [symbol]
+//   003c7554  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>  [symbol]
+//   003c7564  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>  [symbol]
+//   00487ae0  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__on_zero_shared  [symbol]
+//   00487ae8  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__on_zero_shared_weak  [symbol]
+//   004880b8  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  [symbol]
+//   004883b4  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  [symbol]
+//   00487a98  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  [symbol]
+//   00487aac  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  [symbol]
+//   00488928  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__on_zero_shared  [symbol]
+//   00488934  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__on_zero_shared_weak  [symbol]
+//   00488814  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  [symbol]
+//   004888e0  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  [symbol]
+//   004888f4  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  [symbol]
+//   003f974c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  [symbol]
+//   003fa29c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  [symbol]
+//   003fa348  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  [symbol]
+//   003f9820  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  [symbol]
+//   003f9830  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  [symbol]
+//   003f9cf4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  [symbol]
+//   003f9dc8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  [symbol]
+//   003f9dd8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  [symbol]
+//   003f3e14  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  [symbol]
+//   003f3ee8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  [symbol]
+//   003f3ef8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  [symbol]
+//   003f4a50  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003f4b24  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003f4b34  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003f43a8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003f447c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003f448c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  [symbol]
+//   003fa99c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  [symbol]
+//   003faa70  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  [symbol]
+//   003faa80  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  [symbol]
+//   003f0f9c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  [symbol]
+//   003f1070  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  [symbol]
+//   003f1080  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  [symbol]
+//   003f1b54  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  [symbol]
+//   003f1c28  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  [symbol]
+//   003f1c38  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  [symbol]
+//   003f6a4c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  [symbol]
+//   003f6b20  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  [symbol]
+//   003f6b30  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  [symbol]
+//   003f5064  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  [symbol]
+//   003f5138  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  [symbol]
+//   003f5148  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  [symbol]
+//   003f386c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  [symbol]
+//   003f3940  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  [symbol]
+//   003f3950  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  [symbol]
+//   003f8bb4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  [symbol]
+//   003f8c88  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  [symbol]
+//   003f8c98  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  [symbol]
+//   003f7a64  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  [symbol]
+//   003f7b38  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  [symbol]
+//   003f7b48  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  [symbol]
+//   003f6078  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  [symbol]
+//   003f614c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  [symbol]
+//   003f615c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  [symbol]
+//   003fa3f4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  [symbol]
+//   003faf58  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  [symbol]
+//   003fa4c8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  [symbol]
+//   003fa4d8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  [symbol]
+//   003f55f8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  [symbol]
+//   003f56cc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  [symbol]
+//   003f56dc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  [symbol]
+//   003f2aac  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  [symbol]
+//   003f2b80  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  [symbol]
+//   003f2b90  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  [symbol]
+//   003f2518  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  [symbol]
+//   003f37c0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  [symbol]
+//   003f49a4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  [symbol]
+//   003f25ec  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  [symbol]
+//   003f25fc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  [symbol]
+//   003f91a4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  [symbol]
+//   003f9278  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  [symbol]
+//   003f9288  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  [symbol]
+//   003f3054  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  [symbol]
+//   003f3668  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  [symbol]
+//   003f3714  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  [symbol]
+//   003f3128  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  [symbol]
+//   003f3138  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  [symbol]
+//   003f8034  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  [symbol]
+//   003f8108  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  [symbol]
+//   003f8118  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  [symbol]
+//   003f74bc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  [symbol]
+//   003f7590  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  [symbol]
+//   003f75a0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  [symbol]
+//   003f860c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  [symbol]
+//   003f86e0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  [symbol]
+//   003f86f0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  [symbol]
+//   002ef0a4  std::__ndk1::__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>::__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>  [symbol]
+//   002f7ec0  std::__ndk1::__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>::__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>  [symbol]
 
-// ==== 0041ffcc  ~__shared_ptr_emplace  size=52
-
-/* std::__ndk1::__shared_ptr_emplace<OVR::Guardian::GuardianData,
-   std::__ndk1::allocator<OVR::Guardian::GuardianData> >::~__shared_ptr_emplace() */
+// ==== 003dd4b4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>::~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>  size=16
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_emplace<OVR::Guardian::GuardianData,std::__ndk1::allocator<OVR::Guardian::GuardianData>>
-::~__shared_ptr_emplace
-          (__shared_ptr_emplace<OVR::Guardian::GuardianData,std::__ndk1::allocator<OVR::Guardian::GuardianData>>
+__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
+          (__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
            *this)
 
 {
-                    /* catch() { ... } // from try @ 0041fe90 with catch @ 0041ffcc */
-  *(undefined ***)this = &PTR____shared_ptr_emplace_00518238;
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003dd4c4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>::~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
+          (__shared_ptr_emplace<OVR::Guardian::SurfaceFoundState,std::__ndk1::allocator<OVR::Guardian::SurfaceFoundState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 00487a98  ~__shared_ptr_emplace  size=20
-
-/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
-   >::~__shared_ptr_emplace() */
+// ==== 003d9d74  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>::~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>  size=16
 
 void __thiscall
-std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
-~__shared_ptr_emplace(__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+          (__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+           *this)
 
 {
-  *(undefined ***)this = &PTR____shared_ptr_emplace_0051b5b8;
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 00487aac  ~__shared_ptr_emplace  size=52
-
-/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
-   >::~__shared_ptr_emplace() */
+// ==== 003d9d84  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>::~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>  size=48
 
 void __thiscall
-std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
-~__shared_ptr_emplace(__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+          (__shared_ptr_emplace<OVR::Guardian::SwitchingSpaceState,std::__ndk1::allocator<OVR::Guardian::SwitchingSpaceState>>
+           *this)
 
 {
-  *(undefined ***)this = &PTR____shared_ptr_emplace_0051b5b8;
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-                    /* catch() { ... } // from try @ 00487a74 with catch @ 00487adc */
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004888e0  ~__shared_ptr_emplace  size=20
-
-/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
-   std::__ndk1::allocator<TelemetryEventWrapper> >::~__shared_ptr_emplace() */
+// ==== 003e435c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>  size=16
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
-~__shared_ptr_emplace
-          (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::
+~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>
+          (__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>
            *this)
 
 {
-  *(undefined ***)this = &PTR____shared_ptr_emplace_0051b608;
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 004888f4  ~__shared_ptr_emplace  size=52
-
-/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
-   std::__ndk1::allocator<TelemetryEventWrapper> >::~__shared_ptr_emplace() */
+// ==== 003e436c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>  size=48
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
-~__shared_ptr_emplace
-          (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>::
+~__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>
+          (__shared_ptr_emplace<OVR::Guardian::TooBright,std::__ndk1::allocator<OVR::Guardian::TooBright>>
            *this)
 
 {
-  *(undefined ***)this = &PTR____shared_ptr_emplace_0051b608;
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 00476cfc  ~__shared_ptr_pointer  size=36
-
-/* std::__ndk1::__shared_ptr_pointer<reflect::EventHandler<MrEventDataBuffer>*,
-   std::__ndk1::shared_ptr<reflect::EventHandler<MrEventDataBuffer>
-   >::__shared_ptr_default_delete<reflect::EventHandler<MrEventDataBuffer>,
-   reflect::EventHandler<MrEventDataBuffer> >,
-   std::__ndk1::allocator<reflect::EventHandler<MrEventDataBuffer> > >::~__shared_ptr_pointer() */
+// ==== 003e42bc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>  size=16
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_pointer<reflect::EventHandler<MrEventDataBuffer>*,std::__ndk1::shared_ptr<reflect::EventHandler<MrEventDataBuffer>>::__shared_ptr_default_delete<reflect::EventHandler<MrEventDataBuffer>,reflect::EventHandler<MrEventDataBuffer>>,std::__ndk1::allocator<reflect::EventHandler<MrEventDataBuffer>>>
-::~__shared_ptr_pointer
-          (__shared_ptr_pointer<reflect::EventHandler<MrEventDataBuffer>*,std::__ndk1::shared_ptr<reflect::EventHandler<MrEventDataBuffer>>::__shared_ptr_default_delete<reflect::EventHandler<MrEventDataBuffer>,reflect::EventHandler<MrEventDataBuffer>>,std::__ndk1::allocator<reflect::EventHandler<MrEventDataBuffer>>>
+__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::
+~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>
+          (__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>
            *this)
 
 {
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-                    /* try { // try from 00476d18 to 00576d1b has its CatchHandler @ 00476d28 */
-                    /* try { // try from 00476d1c to 00576d3b has its CatchHandler @ 00476cf4 */
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003e42cc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>::
+~__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>
+          (__shared_ptr_emplace<OVR::Guardian::TooDark,std::__ndk1::allocator<OVR::Guardian::TooDark>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004877f8  ~__shared_ptr_pointer  size=36
-
-/* std::__ndk1::__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*, void
-   (*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*),
-   std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler> >::~__shared_ptr_pointer()
-    */
+// ==== 0030f80c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>  size=16
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*,void(*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>>
-::~__shared_ptr_pointer
-          (__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*,void(*)(OSSDK::UnifiedTelemetry::v8::ITelemetryHandler*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v8::ITelemetryHandler>>
+__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
            *this)
 
 {
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 0030f81c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostBlackState,std::__ndk1::allocator<OVR::Guardian::TrackingLostBlackState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 00488e40  ~__shared_ptr_pointer  size=36
-
-/* std::__ndk1::__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*, void
-   (*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),
-   std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent> >::~__shared_ptr_pointer()
-    */
+// ==== 0030facc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>  size=16
 
 void __thiscall
 std::__ndk1::
-__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
-::~__shared_ptr_pointer
-          (__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
            *this)
 
 {
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 0030fadc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostLimboState,std::__ndk1::allocator<OVR::Guardian::TrackingLostLimboState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004e7c20  ~__shared_weak_count  size=4
+// ==== 00376b28  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  size=52
 
-/* std::__ndk1::__shared_weak_count::~__shared_weak_count() */
-
-void __thiscall std::__ndk1::__shared_weak_count::~__shared_weak_count(__shared_weak_count *this)
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+::
+__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+           *this,undefined8 param_1,undefined8 *param_2)
 
 {
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 00376b4c to 00376b4f has its CatchHandler @ 00376b5c */
+  OVR::Guardian::TrackingLostStateMachine::TrackingLostStateMachine
+            ((TrackingLostStateMachine *)&(this->data).field_0x10,(long *)*param_2);
   return;
 }
 
 
-// ==== 004e7c28  ~__shared_weak_count  size=4
-
-/* std::__ndk1::__shared_weak_count::~__shared_weak_count() */
-
-void __thiscall std::__ndk1::__shared_weak_count::~__shared_weak_count(__shared_weak_count *this)
-
-{
-  code *pcVar1;
-  
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)SoftwareBreakpoint(1,0x4e7c2c);
-  (*pcVar1)();
-}
-
-
-// ==== 00406c98  ~__split_buffer  size=80
-
-/* std::__ndk1::__split_buffer<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,
-   std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>
-   >&>::~__split_buffer() */
+// ==== 00376b70  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  size=16
 
 void __thiscall
 std::__ndk1::
-__split_buffer<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>>&>
-::~__split_buffer(__split_buffer<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>>&>
-                  *this)
+__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+           *this)
 
 {
-  long lVar1;
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 00376b80  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::TrackingLostStateMachine,std::__ndk1::allocator<OVR::Guardian::TrackingLostStateMachine>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003c77ec  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+          (__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003c77fc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+          (__shared_ptr_emplace<OVR::Guardian::TwoNotifsShownState,std::__ndk1::allocator<OVR::Guardian::TwoNotifsShownState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003dd13c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>::~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+          (__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003dd14c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>::~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+          (__shared_ptr_emplace<OVR::Guardian::TwoPointDrawingState,std::__ndk1::allocator<OVR::Guardian::TwoPointDrawingState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0030f428  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+          (__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 0030f438  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+          (__shared_ptr_emplace<OVR::Guardian::UnmountToMountTransitionState,std::__ndk1::allocator<OVR::Guardian::UnmountToMountTransitionState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 0030f178  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+          (__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 0030f188  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>::~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+          (__shared_ptr_emplace<OVR::Guardian::UnmountedState,std::__ndk1::allocator<OVR::Guardian::UnmountedState>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00376eb4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  size=52
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+::
+__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+           *this,undefined8 param_1,undefined8 *param_2)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 00376ed8 to 00376edb has its CatchHandler @ 00376ee8 */
+  OVR::Guardian::UpsellStateMachine::UpsellStateMachine
+            ((UpsellStateMachine *)&(this->data).field_0x18,(long *)*param_2);
+  return;
+}
+
+
+// ==== 00376efc  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 00376f0c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::UpsellStateMachine,std::__ndk1::allocator<OVR::Guardian::UpsellStateMachine>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003e3f64  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>  size=16
+
+void __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+          (__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003e3f74  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>  size=48
+
+void __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+::~__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+          (__shared_ptr_emplace<OVR::Guardian::Valid,std::__ndk1::allocator<OVR::Guardian::Valid>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00376dd4  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  size=52
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+::
+__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+           *this,undefined8 param_1,undefined8 *param_2)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 00376df8 to 00376dfb has its CatchHandler @ 00376e08 */
+  OVR::Guardian::VerifyGuardianStateMachine::VerifyGuardianStateMachine
+            ((VerifyGuardianStateMachine *)&(this->data).field_0x10,(long *)*param_2);
+  return;
+}
+
+
+// ==== 00376e1c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 00376e2c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>::~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+::
+~__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+          (__shared_ptr_emplace<OVR::Guardian::VerifyGuardianStateMachine,std::__ndk1::allocator<OVR::Guardian::VerifyGuardianStateMachine>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003e6244  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>::~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+::
+~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+          (__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003e6254  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>::~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+::
+~__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+          (__shared_ptr_emplace<OVR::Guardian::VerifyingGuardian,std::__ndk1::allocator<OVR::Guardian::VerifyingGuardian>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003d3b5c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::
+~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>
+          (__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003d3b6c  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>::
+~__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>
+          (__shared_ptr_emplace<OVR::Guardian::Warning,std::__ndk1::allocator<OVR::Guardian::Warning>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003d3aa8  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>::~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+::
+~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+          (__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003d3ab8  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>::~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+::
+~__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+          (__shared_ptr_emplace<OVR::Guardian::WarningDuringSetup,std::__ndk1::allocator<OVR::Guardian::WarningDuringSetup>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 00427e10  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  size=68
+
+/* std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,
+   std::__ndk1::allocator<OVR::Guardian::WorkstreamData>
+   >::__shared_ptr_emplace<OVR::Guardian::WorkstreamData&>(std::__ndk1::allocator<OVR::Guardian::WorkstreamData>,
+   OVR::Guardian::WorkstreamData&) */
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+::
+__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+          (undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+          *this,undefined8 param_10,
+          __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+          *param_11)
+
+{
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined **)this = PTR_vtable_005232e0 + 0x10;
+  *(undefined8 *)(this + 8) = 0;
+  this[0x18] = *param_11;
+                    /* try { // try from 00427e44 to 00427e47 has its CatchHandler @ 00427e54 */
+  deque<OVR::Guardian::DataEvent,std::__ndk1::allocator<OVR::Guardian::DataEvent>>::deque
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+             (deque<OVR::Guardian::DataEvent,std::__ndk1::allocator<OVR::Guardian::DataEvent>> *)
+             (this + 0x20),(long)(param_11 + 8));
+  return;
+}
+
+
+// ==== 002ebbe0  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>_Constructor_or_Destructor  size=412
+
+void std::__ndk1::
+     __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+     ::
+     __shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>_Constructor_or_Destructor
+               (undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+               undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+               undefined8 param_8,mutex *param_9,ulong param_10,
+               basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+               *param_11,undefined1 *param_12,undefined8 param_13,undefined8 param_14,
+               undefined8 param_15,undefined8 param_16)
+
+{
+  char *pcVar1;
   long lVar2;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  int iVar7;
+  long *plVar8;
+  long lVar9;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *pbVar11;
+  __shared_weak_count **pp_Var12;
+  __shared_weak_count *this;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 uVar13;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 uVar14;
+  undefined8 uVar15;
+  __shared_weak_count *local_80;
+  __shared_weak_count *local_78;
+  ulong local_70;
+  ulong local_68 [2];
+  void *local_58;
+  ulong local_50;
+  long local_48;
+  __shared_weak_count *p_Var10;
   
-  lVar1 = *(long *)(this + 8);
-  lVar2 = *(long *)(this + 0x10);
-  while (lVar2 != lVar1) {
-    *(shared_ptr<OVR::Guardian::RoomEntityData> **)(this + 0x10) =
-         (shared_ptr<OVR::Guardian::RoomEntityData> *)(lVar2 + -0x10);
-    shared_ptr<OVR::Guardian::RoomEntityData>::~shared_ptr
-              ((shared_ptr<OVR::Guardian::RoomEntityData> *)(lVar2 + -0x10));
-    lVar2 = *(long *)(this + 0x10);
+  uVar13 = param_3._8_8_;
+  uVar15 = param_3._0_8_;
+  pp_Var12 = &local_80;
+  lVar2 = tpidr_el0;
+  local_48 = *(long *)(lVar2 + 0x28);
+  pbVar11 = param_11;
+  local_50 = param_10;
+  auVar3 = mutex::lock(param_1,param_2,uVar15,param_4,param_5,param_6,param_7,param_8,param_9,
+                       param_10,param_11,param_12,param_13,param_14,param_15,param_16);
+  local_68[0] = 0;
+  local_68[1] = 0;
+  local_58 = (void *)0x0;
+                    /* try { // try from 002ebc24 to 002ebc2b has its CatchHandler @ 002ebdc0 */
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::operator=
+            (auVar3,param_2,uVar15,param_4,param_5,param_6,param_7,param_8,
+             (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
+             local_68,param_11);
+  local_70 = *(ulong *)(param_9 + 0x50);
+                    /* try { // try from 002ebc38 to 002ebc43 has its CatchHandler @ 002ebdbc */
+  plVar8 = FUN_002ecef4((long *)(param_9 + 0x28),&local_50);
+  if (plVar8 == (long *)0x0) {
+    auVar3._8_8_ = extraout_var;
+    auVar3._0_8_ = extraout_d0;
+                    /* try { // try from 002ebc70 to 002ebc77 has its CatchHandler @ 002ebd80 */
+    local_78 = (__shared_weak_count *)
+               operator_new(auVar3,param_2,uVar15,param_4,param_5,param_6,param_7,param_8,0x50,
+                            extraout_x1,pbVar11,param_12,param_13,param_14,param_15,param_16);
+    local_78[1].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[2].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78->vftablePtr = (__shared_weak_count_vftable *)&vftable;
+    local_80 = local_78 + 3;
+    local_78[4].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_80->vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[9].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[6].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[5].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[8].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_78[7].vftablePtr = (__shared_weak_count_vftable *)0x0;
+                    /* try { // try from 002ebca8 to 002ebcc3 has its CatchHandler @ 002ebd84 */
+    auVar3 = FUN_002ece08(ZEXT816(0),param_2,uVar15,param_4,param_5,param_6,param_7,param_8,
+                          (long *)(local_78 + 4),&local_70,pbVar11,param_12,param_13,param_14,
+                          param_15,param_16);
+    pbVar11 = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
+              &local_50;
+    auVar6._8_8_ = uVar13;
+    auVar6._0_8_ = uVar15;
+    FUN_002ed3e0(auVar3,param_2,auVar6,param_4,param_5,param_6,param_7,param_8,
+                 (long *)(param_9 + 0x28),&local_50,(long *)pbVar11,(long *)&local_80,param_13,
+                 param_14,param_15,param_16);
+    this = local_78;
+LAB_002ebd0c:
+    if (this == (__shared_weak_count *)0x0) goto LAB_002ebd38;
+    p_Var10 = this + 1;
+    param_12 = (undefined1 *)pp_Var12;
   }
-  if (*(void **)this != (void *)0x0) {
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 00429a08  ~__split_buffer  size=56
-
-/* std::__ndk1::__split_buffer<OVR::Guardian::GuardianAnchor,
-   std::__ndk1::allocator<OVR::Guardian::GuardianAnchor>&>::~__split_buffer() */
-
-void __thiscall
-std::__ndk1::
-__split_buffer<OVR::Guardian::GuardianAnchor,std::__ndk1::allocator<OVR::Guardian::GuardianAnchor>&>
-::~__split_buffer(__split_buffer<OVR::Guardian::GuardianAnchor,std::__ndk1::allocator<OVR::Guardian::GuardianAnchor>&>
-                  *this)
-
-{
-  FUN_00429a40(this,*(undefined8 *)(this + 8));
-  if (*(void **)this != (void *)0x0) {
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 00433980  ~__split_buffer  size=80
-
-/* std::__ndk1::__split_buffer<folly::dynamic,
-   std::__ndk1::allocator<folly::dynamic>&>::~__split_buffer() */
-
-void __thiscall
-std::__ndk1::__split_buffer<folly::dynamic,std::__ndk1::allocator<folly::dynamic>&>::~__split_buffer
-          (__split_buffer<folly::dynamic,std::__ndk1::allocator<folly::dynamic>&> *this)
-
-{
-  long lVar1;
-  long lVar2;
-  
-  lVar1 = *(long *)(this + 8);
-  lVar2 = *(long *)(this + 0x10);
-  while (lVar2 != lVar1) {
-    *(dynamic **)(this + 0x10) = (dynamic *)(lVar2 + -0x30);
-    folly::dynamic::destroy((dynamic *)(lVar2 + -0x30));
-    lVar2 = *(long *)(this + 0x10);
-  }
-  if (*(void **)this != (void *)0x0) {
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 0044e850  ~__split_buffer  size=56
-
-/* std::__ndk1::__split_buffer<std::__ndk1::vector<unsigned long, std::__ndk1::allocator<unsigned
-   long> >, std::__ndk1::allocator<std::__ndk1::vector<unsigned long,
-   std::__ndk1::allocator<unsigned long> > >&>::~__split_buffer() */
-
-void __thiscall
-std::__ndk1::
-__split_buffer<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>,std::__ndk1::allocator<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>>&>
-::~__split_buffer(__split_buffer<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>,std::__ndk1::allocator<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>>&>
-                  *this)
-
-{
-                    /* try { // try from 0044e850 to 0054e89b has its CatchHandler @ 0044e1c0 */
-  FUN_002fb9f4(this,*(undefined8 *)(this + 8));
-  if (*(void **)this != (void *)0x0) {
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 004ef76c  ~__thread_struct  size=40
-
-/* std::__ndk1::__thread_struct::~__thread_struct() */
-
-void __thiscall std::__ndk1::__thread_struct::~__thread_struct(__thread_struct *this)
-
-{
-  void *pvVar1;
-  
-  pvVar1 = *(void **)this;
-  if (pvVar1 != (void *)0x0) {
-    FUN_004ef68c(pvVar1);
-    operator_delete(pvVar1);
-    return;
-  }
-  return;
-}
-
-
-// ==== 004e24b8  ~__time_get  size=20
-
-/* std::__ndk1::__time_get::~__time_get() */
-
-void __thiscall std::__ndk1::__time_get::~__time_get(__time_get *this)
-
-{
-  freelocale(*(__locale_t *)this);
-                    /* try { // try from 004e24c4 to 005e2543 has its CatchHandler @ 004e24c4
-                       catch() { ... } // from try @ 004e24c4 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2674 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e26d8 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2724 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2770 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e27bc with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2808 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e285c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e28d4 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2974 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2a0c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2aa4 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2b40 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2be8 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2c88 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2d28 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2dc8 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2e6c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2f04 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e2f9c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e3034 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e30d4 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e316c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e3204 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e329c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e333c with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e33d8 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e3474 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e3510 with catch @ 004e24c4
-                       catch() { ... } // from try @ 004e35b4 with catch @ 004e24c4 */
-  return;
-}
-
-
-// ==== 004e4da8  ~__time_put  size=48
-
-/* std::__ndk1::__time_put::~__time_put() */
-
-void __thiscall std::__ndk1::__time_put::~__time_put(__time_put *this)
-
-{
-  long lVar1;
-  long lVar2;
-  
-                    /* catch() { ... } // from try @ 004e4b40 with catch @ 004e4db0 */
-  lVar2 = *(long *)this;
-                    /* catch() { ... } // from try @ 004e4af4 with catch @ 004e4db8 */
-  lVar1 = __cloc();
-  if (lVar2 != lVar1) {
-    freelocale(*(__locale_t *)this);
-  }
-  return;
-}
-
-
-// ==== 00406c2c  ~__vector_base  size=108
-
-/* std::__ndk1::__vector_base<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,
-   std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData> >
-   >::~__vector_base() */
-
-void __thiscall
-std::__ndk1::
-__vector_base<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>>>
-::~__vector_base(__vector_base<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>>>
-                 *this)
-
-{
-  shared_ptr<OVR::Guardian::RoomEntityData> *psVar1;
-  shared_ptr<OVR::Guardian::RoomEntityData> *this_00;
-  shared_ptr<OVR::Guardian::RoomEntityData> *psVar2;
-  
-  psVar2 = *(shared_ptr<OVR::Guardian::RoomEntityData> **)this;
-  if (psVar2 == (shared_ptr<OVR::Guardian::RoomEntityData> *)0x0) {
-    return;
-  }
-  this_00 = *(shared_ptr<OVR::Guardian::RoomEntityData> **)(this + 8);
-  psVar1 = psVar2;
-  if (this_00 != psVar2) {
-    do {
-      this_00 = this_00 + -0x10;
-      shared_ptr<OVR::Guardian::RoomEntityData>::~shared_ptr(this_00);
-    } while (psVar2 != this_00);
-    psVar1 = *(shared_ptr<OVR::Guardian::RoomEntityData> **)this;
-  }
-  *(shared_ptr<OVR::Guardian::RoomEntityData> **)(this + 8) = psVar2;
-  operator_delete(psVar1);
-  return;
-}
-
-
-// ==== 004297d0  ~__vector_base  size=56
-
-/* std::__ndk1::__vector_base<OVR::Guardian::GuardianAnchor,
-   std::__ndk1::allocator<OVR::Guardian::GuardianAnchor> >::~__vector_base() */
-
-void __thiscall
-std::__ndk1::
-__vector_base<OVR::Guardian::GuardianAnchor,std::__ndk1::allocator<OVR::Guardian::GuardianAnchor>>::
-~__vector_base(__vector_base<OVR::Guardian::GuardianAnchor,std::__ndk1::allocator<OVR::Guardian::GuardianAnchor>>
-               *this)
-
-{
-                    /* catch() { ... } // from try @ 00429678 with catch @ 004297d0 */
-  if (*(long *)this != 0) {
-    FUN_00429808();
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 0042985c  ~__vector_base  size=56
-
-/* std::__ndk1::__vector_base<OVR::Guardian::SurfaceAnchor,
-   std::__ndk1::allocator<OVR::Guardian::SurfaceAnchor> >::~__vector_base() */
-
-void __thiscall
-std::__ndk1::
-__vector_base<OVR::Guardian::SurfaceAnchor,std::__ndk1::allocator<OVR::Guardian::SurfaceAnchor>>::
-~__vector_base(__vector_base<OVR::Guardian::SurfaceAnchor,std::__ndk1::allocator<OVR::Guardian::SurfaceAnchor>>
-               *this)
-
-{
-  if (*(long *)this != 0) {
-    FUN_00429808();
-                    /* try { // try from 00429880 to 005298cb has its CatchHandler @ 00429880
-                       catch() { ... } // from try @ 00429880 with catch @ 00429880
-                       catch() { ... } // from try @ 004299b4 with catch @ 00429880
-                       catch() { ... } // from try @ 00429ac8 with catch @ 00429880 */
-    operator_delete(*(void **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 00439218  ~__vector_base  size=108
-
-/* std::__ndk1::__vector_base<folly::dynamic, std::__ndk1::allocator<folly::dynamic>
-   >::~__vector_base() */
-
-void __thiscall
-std::__ndk1::__vector_base<folly::dynamic,std::__ndk1::allocator<folly::dynamic>>::~__vector_base
-          (__vector_base<folly::dynamic,std::__ndk1::allocator<folly::dynamic>> *this)
-
-{
-  dynamic *pdVar1;
-  dynamic *this_00;
-  dynamic *pdVar2;
-  
-  pdVar2 = *(dynamic **)this;
-  if (pdVar2 == (dynamic *)0x0) {
-    return;
-  }
-  this_00 = *(dynamic **)(this + 8);
-  pdVar1 = pdVar2;
-  if (this_00 != pdVar2) {
-    do {
-      this_00 = this_00 + -0x30;
-      folly::dynamic::destroy(this_00);
-    } while (pdVar2 != this_00);
-    pdVar1 = *(dynamic **)this;
-  }
-  *(dynamic **)(this + 8) = pdVar2;
-                    /* try { // try from 0043927c to 005392a7 has its CatchHandler @ 00439508 */
-  operator_delete(pdVar1);
-  return;
-}
-
-
-// ==== 0043f830  ~__vector_base  size=120
-
-/* std::__ndk1::__vector_base<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,
-   std::__ndk1::default_delete<dumpsys_log::DumpsysEvent> >,
-   std::__ndk1::allocator<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,
-   std::__ndk1::default_delete<dumpsys_log::DumpsysEvent> > > >::~__vector_base() */
-
-void __thiscall
-std::__ndk1::
-__vector_base<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,std::__ndk1::default_delete<dumpsys_log::DumpsysEvent>>,std::__ndk1::allocator<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,std::__ndk1::default_delete<dumpsys_log::DumpsysEvent>>>>
-::~__vector_base(__vector_base<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,std::__ndk1::default_delete<dumpsys_log::DumpsysEvent>>,std::__ndk1::allocator<std::__ndk1::unique_ptr<dumpsys_log::DumpsysEvent,std::__ndk1::default_delete<dumpsys_log::DumpsysEvent>>>>
-                 *this)
-
-{
-  long *plVar1;
-  long *plVar2;
-  long *plVar3;
-  
-  plVar2 = *(long **)this;
-  if (plVar2 == (long *)0x0) {
-    return;
-  }
-  plVar3 = *(long **)(this + 8);
-  plVar1 = plVar2;
-  if (plVar3 != plVar2) {
-    do {
-      plVar3 = plVar3 + -1;
-      plVar1 = (long *)*plVar3;
-      *plVar3 = 0;
-      if (plVar1 != (long *)0x0) {
-        (**(code **)(*plVar1 + 8))();
+  else {
+    pcVar1 = (char *)plVar8[3];
+    this = (__shared_weak_count *)plVar8[4];
+    if (this == (__shared_weak_count *)0x0) {
+      pp_Var12 = (__shared_weak_count **)param_12;
+      uVar13 = extraout_d0;
+      uVar14 = extraout_var;
+      if (pcVar1 == (char *)0x0) goto LAB_002ebd38;
+LAB_002ebcd0:
+      plVar8 = (long *)(pcVar1 + 8);
+      if (*(ulong *)(pcVar1 + 0x30) < 0x28) {
+                    /* try { // try from 002ebce0 to 002ebd0b has its CatchHandler @ 002ebd7c */
+        auVar5._8_8_ = uVar14;
+        auVar5._0_8_ = uVar13;
+        FUN_002ece08(auVar5,param_2,uVar15,param_4,param_5,param_6,param_7,param_8,plVar8,&local_70,
+                     pbVar11,pp_Var12,param_13,param_14,param_15,param_16);
       }
-    } while (plVar2 != plVar3);
-    plVar1 = *(long **)this;
+      else if (*pcVar1 == '\0') {
+        auVar4._8_8_ = uVar14;
+        auVar4._0_8_ = uVar13;
+        FUN_002ece08(auVar4,param_2,uVar15,param_4,param_5,param_6,param_7,param_8,plVar8,&local_70,
+                     pbVar11,pp_Var12,param_13,param_14,param_15,param_16);
+        FUN_002ece90((long)plVar8);
+      }
+      goto LAB_002ebd0c;
+    }
+    p_Var10 = this + 1;
+    FUN_00506170(1,(long *)p_Var10);
+    pp_Var12 = (__shared_weak_count **)param_12;
+    uVar13 = extraout_d0_00;
+    uVar14 = extraout_var_00;
+    if (pcVar1 != (char *)0x0) goto LAB_002ebcd0;
   }
-  *(long **)(this + 8) = plVar2;
-  operator_delete(plVar1);
+  lVar9 = FUN_005061a0(-1,(long *)p_Var10);
+  if (lVar9 == 0) {
+    (*this->vftablePtr->__cxa_pure_virtual)
+              (this,extraout_x1_00,pbVar11,param_12,param_13,param_14,param_15,param_16);
+    __shared_weak_count::__release_weak(this);
+  }
+LAB_002ebd38:
+  if ((local_68[0] & 1) != 0) {
+    operator_delete(local_58);
+  }
+  iVar7 = mutex::unlock(param_9);
+  if (*(long *)(lVar2 + 0x28) != local_48) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail(iVar7);
+  }
   return;
 }
 
 
-// ==== 0044e490  ~__vector_base  size=56
-
-/* std::__ndk1::__vector_base<std::__ndk1::vector<unsigned long, std::__ndk1::allocator<unsigned
-   long> >, std::__ndk1::allocator<std::__ndk1::vector<unsigned long,
-   std::__ndk1::allocator<unsigned long> > > >::~__vector_base() */
+// ==== 002ed240  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  size=16
 
 void __thiscall
 std::__ndk1::
-__vector_base<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>,std::__ndk1::allocator<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>>>
-::~__vector_base(__vector_base<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>,std::__ndk1::allocator<std::__ndk1::vector<unsigned_long,std::__ndk1::allocator<unsigned_long>>>>
-                 *this)
+__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+::
+~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+          (__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+           *this)
 
 {
-  if (*(long *)this != 0) {
-    FUN_002e53c8();
-                    /* try { // try from 0044e4ac to 0054e4b3 has its CatchHandler @ 0045247c */
-    operator_delete(*(void **)this);
-    return;
-  }
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 004e0d24  ~__widen_from_utf8  size=24
-
-/* std::__ndk1::__widen_from_utf8<16ul>::~__widen_from_utf8() */
+// ==== 002ed250  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>::~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>  size=48
 
 void __thiscall
-std::__ndk1::__widen_from_utf8<16ul>::~__widen_from_utf8(__widen_from_utf8<16ul> *this)
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+::
+~__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+          (__shared_ptr_emplace<OVR::Guardian::WorkstreamData,std::__ndk1::allocator<OVR::Guardian::WorkstreamData>>
+           *this)
 
 {
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004e0d3c  ~__widen_from_utf8  size=24
-
-/* std::__ndk1::__widen_from_utf8<32ul>::~__widen_from_utf8() */
+// ==== 003c7554  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>  size=16
 
 void __thiscall
-std::__ndk1::__widen_from_utf8<32ul>::~__widen_from_utf8(__widen_from_utf8<32ul> *this)
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+          (__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+           *this)
 
 {
-  ~__widen_from_utf8(this);
-  operator_delete(this);
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 004e657c  ~__widen_from_utf8  size=4
-
-/* std::__ndk1::__widen_from_utf8<32ul>::~__widen_from_utf8() */
+// ==== 003c7564  std::__ndk1::__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>::~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>  size=48
 
 void __thiscall
-std::__ndk1::__widen_from_utf8<32ul>::~__widen_from_utf8(__widen_from_utf8<32ul> *this)
+std::__ndk1::
+__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+::
+~__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+          (__shared_ptr_emplace<OVR::Guardian::ZeroNotifsShownState,std::__ndk1::allocator<OVR::Guardian::ZeroNotifsShownState>>
+           *this)
 
 {
-  return;
-}
-
-
-// ==== 004ff948  ~bad_alloc  size=24
-
-/* std::bad_alloc::~bad_alloc() */
-
-void __thiscall std::bad_alloc::~bad_alloc(bad_alloc *this)
-
-{
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-                    /* try { // try from 004ff954 to 005ff957 has its CatchHandler @ 004ff988 */
-                    /* try { // try from 004ff958 to 005ff9d7 has its CatchHandler @ 004ff860 */
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004ff8e8  ~bad_array_new_length  size=4
+// ==== 00487ae0  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__on_zero_shared  size=8
 
-/* std::bad_array_new_length::~bad_array_new_length() */
-
-void __thiscall std::bad_array_new_length::~bad_array_new_length(bad_array_new_length *this)
-
-{
-  return;
-}
-
-
-// ==== 004ff980  ~bad_array_new_length  size=24
-
-/* std::bad_array_new_length::~bad_array_new_length() */
-
-void __thiscall std::bad_array_new_length::~bad_array_new_length(bad_array_new_length *this)
-
-{
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff954 with catch @ 004ff988
-                        */
-  ~bad_array_new_length(this);
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff91c with catch @ 004ff98c
-                        */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004ff910  ~bad_exception  size=24
-
-/* std::bad_exception::~bad_exception() */
-
-void __thiscall std::bad_exception::~bad_exception(bad_exception *this)
-
-{
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-                    /* try { // try from 004ff91c to 005ff92b has its CatchHandler @ 004ff98c */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e8668  ~bad_optional_access  size=4
-
-/* std::bad_optional_access::~bad_optional_access() */
-
-void __thiscall std::bad_optional_access::~bad_optional_access(bad_optional_access *this)
-
-{
-  return;
-}
-
-
-// ==== 004e866c  ~bad_optional_access  size=24
-
-/* std::bad_optional_access::~bad_optional_access() */
-
-void __thiscall std::bad_optional_access::~bad_optional_access(bad_optional_access *this)
-
-{
-  ~bad_optional_access(this);
-                    /* try { // try from 004e8680 to 005e86d7 has its CatchHandler @ 004e85e8 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e8690  ~bad_optional_access  size=4
-
-/* std::experimental::bad_optional_access::~bad_optional_access() */
+/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
+   >::__on_zero_shared() */
 
 void __thiscall
-std::experimental::bad_optional_access::~bad_optional_access(bad_optional_access *this)
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__on_zero_shared
+          (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
 
 {
-  int iVar1;
+  OVR::JSON::~JSON((JSON *)&(this->data).offset_0x10);
+  return;
+}
+
+
+// ==== 00487ae8  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__on_zero_shared_weak  size=4
+
+/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
+   >::__on_zero_shared_weak() */
+
+void __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
+__on_zero_shared_weak(__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
+
+{
+  (*(code *)PTR_free_00524af0)();
+  return;
+}
+
+
+// ==== 004880b8  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  size=640
+
+/* OVR::JSON::parseArray(char const*, char const**) */
+
+__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> * __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
+__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>
+          (undefined1 param_1_00 [16],undefined8 param_2_00,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,JSON *this,
+          char *param_10,undefined8 *param_11,undefined8 param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  byte bVar1;
   long lVar2;
+  bool bVar3;
+  undefined *puVar4;
+  __shared_weak_count *p_Var5;
+  long lVar6;
+  byte *pbVar7;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  undefined8 uVar8;
+  undefined8 extraout_x1_03;
+  undefined8 *puVar9;
+  undefined8 *puVar10;
+  char *pcVar11;
+  __shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *p_Var12;
+  __shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *p_Var13;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 extraout_d0_01;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined1 auVar14 [16];
+  __shared_weak_count_vftable *local_88;
+  __shared_weak_count *local_80;
+  __shared_weak_count_vftable *local_78;
+  __shared_weak_count *local_70;
+  long local_68;
   
-  lVar2 = *(long *)(this + 8);
-  *(undefined ***)this = &PTR__logic_error_00522350;
-  iVar1 = FUN_00506140(0xffffffff,lVar2 + -8);
-  if (iVar1 + -1 < 0) {
-    operator_delete((void *)(lVar2 + -0x18));
-  }
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-  return;
-}
-
-
-// ==== 004e8694  ~bad_optional_access  size=24
-
-/* std::experimental::bad_optional_access::~bad_optional_access() */
-
-void __thiscall
-std::experimental::bad_optional_access::~bad_optional_access(bad_optional_access *this)
-
-{
-  ~bad_optional_access(this);
-                    /* catch() { ... } // from try @ 004e8660 with catch @ 004e86a4 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e7bf8  ~bad_weak_ptr  size=4
-
-/* std::__ndk1::bad_weak_ptr::~bad_weak_ptr() */
-
-void __thiscall std::__ndk1::bad_weak_ptr::~bad_weak_ptr(bad_weak_ptr *this)
-
-{
-  return;
-}
-
-
-// ==== 004e7bfc  ~bad_weak_ptr  size=24
-
-/* std::__ndk1::bad_weak_ptr::~bad_weak_ptr() */
-
-void __thiscall std::__ndk1::bad_weak_ptr::~bad_weak_ptr(bad_weak_ptr *this)
-
-{
-  ~bad_weak_ptr(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c7b90  ~basic_filebuf  size=96
-
-/* std::__ndk1::basic_filebuf<char, std::__ndk1::char_traits<char> >::~basic_filebuf() */
-
-void __thiscall
-std::__ndk1::basic_filebuf<char,std::__ndk1::char_traits<char>>::~basic_filebuf
-          (basic_filebuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  *(undefined ***)this = &PTR__basic_filebuf_0051c290;
-  close(this);
-                    /* try { // try from 004c7bac to 005c7bb7 has its CatchHandler @ 004c7ce4 */
-                    /* try { // try from 004c7bb8 to 005c7d03 has its CatchHandler @ 004c7a1c */
-  if ((this[0xa0] != (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0) &&
-     (*(void **)(this + 0x40) != (void *)0x0)) {
-    operator_delete__(*(void **)(this + 0x40));
-  }
-  if ((this[0xa1] != (basic_filebuf<char,std::__ndk1::char_traits<char>>)0x0) &&
-     (*(void **)(this + 0x68) != (void *)0x0)) {
-    operator_delete__(*(void **)(this + 0x68));
-  }
-  *(undefined ***)this = &PTR__basic_streambuf_0051bee0;
-  locale::~locale((locale *)(this + 8));
-  return;
-}
-
-
-// ==== 004c7c78  ~basic_filebuf  size=24
-
-/* std::__ndk1::basic_filebuf<char, std::__ndk1::char_traits<char> >::~basic_filebuf() */
-
-void __thiscall
-std::__ndk1::basic_filebuf<char,std::__ndk1::char_traits<char>>::~basic_filebuf
-          (basic_filebuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ~basic_filebuf(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004bd248  ~basic_ios  size=4
-
-/* std::__ndk1::basic_ios<char, std::__ndk1::char_traits<char> >::~basic_ios() */
-
-void __thiscall
-std::__ndk1::basic_ios<char,std::__ndk1::char_traits<char>>::~basic_ios
-          (basic_ios<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  long lVar1;
-  
-  *(undefined ***)this = &PTR__ios_base_0051be38;
-  if (*(long *)(this + 0x48) != 0) {
-    lVar1 = *(long *)(this + 0x48) + -1;
+  lVar2 = tpidr_el0;
+  local_68 = *(long *)(lVar2 + 0x28);
+  local_78 = (__shared_weak_count_vftable *)0x0;
+  local_70 = (__shared_weak_count *)0x0;
+  puVar10 = param_11;
+  if (*param_10 == '[') {
+    *(undefined4 *)(this + 0x18) = 5;
+    p_Var13 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)(param_10 + 1);
     do {
-      (**(code **)(*(long *)(this + 0x38) + lVar1 * 8))
-                (0,this,*(undefined4 *)(*(long *)(this + 0x40) + lVar1 * 4));
-      lVar1 = lVar1 + -1;
-    } while (lVar1 != -1);
-  }
-  locale::~locale((locale *)(this + 0x30));
-  free(*(void **)(this + 0x38));
-  free(*(void **)(this + 0x40));
-  free(*(void **)(this + 0x58));
-  free(*(void **)(this + 0x70));
-  return;
-}
-
-
-// ==== 004bd24c  ~basic_ios  size=24
-
-/* std::__ndk1::basic_ios<char, std::__ndk1::char_traits<char> >::~basic_ios() */
-
-void __thiscall
-std::__ndk1::basic_ios<char,std::__ndk1::char_traits<char>>::~basic_ios
-          (basic_ios<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ~basic_ios(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004bd2d4  ~basic_ios  size=4
-
-/* std::__ndk1::basic_ios<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_ios() */
-
-void __thiscall
-std::__ndk1::basic_ios<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ios
-          (basic_ios<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  long lVar1;
-  
-  *(undefined ***)this = &PTR__ios_base_0051be38;
-  if (*(long *)(this + 0x48) != 0) {
-    lVar1 = *(long *)(this + 0x48) + -1;
+      p_Var12 = p_Var13;
+      p_Var13 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)
+                ((long)&p_Var12->vftablePtr + 1);
+    } while (*(byte *)&p_Var12->vftablePtr - 1 < 0x20);
+    if (*(byte *)&p_Var12->vftablePtr == 0x5d) goto LAB_004882d0;
+    puVar9 = param_11;
+                    /* try { // try from 00488120 to 00488127 has its CatchHandler @ 00488338 */
+    local_70 = (__shared_weak_count *)
+               operator_new(param_1_00,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                            0x70,param_10,param_11,param_12,param_13,param_14,param_15,param_16);
+    puVar4 = PTR_vtable_00524050;
+    local_78 = (__shared_weak_count_vftable *)(local_70 + 3);
+    *(undefined4 *)&local_70[6].vftablePtr = 6;
+    local_70[0xd].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[2].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[3].vftablePtr = local_78;
+    local_70[4].vftablePtr = local_78;
+    local_70[5].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[8].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[7].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[10].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[9].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[0xc].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70[0xb].vftablePtr = (__shared_weak_count_vftable *)0x0;
+    local_70->vftablePtr = (__shared_weak_count_vftable *)(puVar4 + 0x10);
+    local_70[1].vftablePtr = (__shared_weak_count_vftable *)0x0;
+                    /* try { // try from 00488164 to 0048818f has its CatchHandler @ 0048833c */
+    auVar14 = list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+              ::push_back(ZEXT816(0),param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                          (list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                           *)this,(long *)&local_78,puVar9,param_12,param_13,param_14,param_15,
+                          param_16);
+    pbVar7 = (byte *)((long)&p_Var12[-1].data.offset_0x60 + 7);
     do {
-      (**(code **)(*(long *)(this + 0x38) + lVar1 * 8))
-                (0,this,*(undefined4 *)(*(long *)(this + 0x40) + lVar1 * 4));
-      lVar1 = lVar1 + -1;
-    } while (lVar1 != -1);
-  }
-  locale::~locale((locale *)(this + 0x30));
-  free(*(void **)(this + 0x38));
-  free(*(void **)(this + 0x40));
-  free(*(void **)(this + 0x58));
-  free(*(void **)(this + 0x70));
-  return;
-}
-
-
-// ==== 004bd2d8  ~basic_ios  size=24
-
-/* std::__ndk1::basic_ios<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_ios() */
-
-void __thiscall
-std::__ndk1::basic_ios<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ios
-          (basic_ios<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ~basic_ios(this);
-                    /* try { // try from 004bd2e8 to 005bd2f7 has its CatchHandler @ 004bd3a0 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c6754  ~basic_iostream  size=4
-
-/* std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char> >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c6758  ~basic_iostream  size=8
-
-/* std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char> >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 0x18));
-  return;
-}
-
-
-// ==== 004c6760  ~basic_iostream  size=8
-
-/* non-virtual thunk to std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char>
-   >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 8));
-  return;
-}
-
-
-// ==== 004c6768  ~basic_iostream  size=20
-
-/* virtual thunk to std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char>
-   >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + *(long *)(*(long *)this + -0x18) + 0x18));
-  return;
-}
-
-
-// ==== 004c677c  ~basic_iostream  size=28
-
-/* std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char> >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 0x18));
-                    /* try { // try from 004c6794 to 005c679b has its CatchHandler @ 004c6834 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c6798  ~basic_iostream  size=28
-
-/* non-virtual thunk to std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char>
-   >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-                    /* try { // try from 004c679c to 005c67a7 has its CatchHandler @ 004c681c */
-  ios_base::~ios_base((ios_base *)(this + 8));
-                    /* try { // try from 004c67ac to 005c67bb has its CatchHandler @ 004c6804 */
-  operator_delete(this + -0x10);
-  return;
-}
-
-
-// ==== 004c67b4  ~basic_iostream  size=36
-
-/* virtual thunk to std::__ndk1::basic_iostream<char, std::__ndk1::char_traits<char>
-   >::~basic_iostream() */
-
-void __thiscall
-std::__ndk1::basic_iostream<char,std::__ndk1::char_traits<char>>::~basic_iostream
-          (basic_iostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  long lVar1;
-  
-                    /* try { // try from 004c67bc to 005c6847 has its CatchHandler @ 004c6740 */
-  lVar1 = *(long *)(*(long *)this + -0x18);
-  ios_base::~ios_base((ios_base *)(this + lVar1 + 0x18));
-  operator_delete(this + lVar1);
-  return;
-}
-
-
-// ==== 004be008  ~basic_istream  size=4
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::~basic_istream
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  return;
-}
-
-
-// ==== 004be00c  ~basic_istream  size=8
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::~basic_istream
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 0x10));
-  return;
-}
-
-
-// ==== 004be014  ~basic_istream  size=20
-
-/* virtual thunk to std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char>
-   >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::~basic_istream
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + *(long *)(*(long *)this + -0x18) + 0x10));
-  return;
-}
-
-
-// ==== 004be028  ~basic_istream  size=28
-
-/* std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::~basic_istream
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-                    /* try { // try from 004be028 to 005be037 has its CatchHandler @ 004bf3a4 */
-  ios_base::~ios_base((ios_base *)(this + 0x10));
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004be044  ~basic_istream  size=36
-
-/* virtual thunk to std::__ndk1::basic_istream<char, std::__ndk1::char_traits<char>
-   >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<char,std::__ndk1::char_traits<char>>::~basic_istream
-          (basic_istream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  long lVar1;
-  
-                    /* try { // try from 004be048 to 005be057 has its CatchHandler @ 004bf50c */
-  lVar1 = *(long *)(*(long *)this + -0x18);
-  ios_base::~ios_base((ios_base *)(this + lVar1 + 0x10));
-  operator_delete(this + lVar1);
-  return;
-}
-
-
-// ==== 004c07f8  ~basic_istream  size=4
-
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_istream
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c07fc  ~basic_istream  size=8
-
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_istream
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-                    /* try { // try from 004c0800 to 005c0807 has its CatchHandler @ 004c0d80 */
-  ios_base::~ios_base((ios_base *)(this + 0x10));
-  return;
-}
-
-
-// ==== 004c0804  ~basic_istream  size=20
-
-/* virtual thunk to std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_istream
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + *(long *)(*(long *)this + -0x18) + 0x10));
-  return;
-}
-
-
-// ==== 004c0818  ~basic_istream  size=28
-
-/* std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_istream
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 0x10));
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c0834  ~basic_istream  size=36
-
-/* virtual thunk to std::__ndk1::basic_istream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::~basic_istream() */
-
-void __thiscall
-std::__ndk1::basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_istream
-          (basic_istream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  long lVar1;
-  
-                    /* try { // try from 004c083c to 005c0843 has its CatchHandler @ 004c0d7c */
-  lVar1 = *(long *)(*(long *)this + -0x18);
-                    /* try { // try from 004c0844 to 005c0857 has its CatchHandler @ 004c0d78 */
-  ios_base::~ios_base((ios_base *)(this + lVar1 + 0x10));
-  operator_delete(this + lVar1);
-  return;
-}
-
-
-// ==== 0049dac0  ~basic_memory_buffer  size=44
-
-/* fmt::v8::basic_memory_buffer<char, 500ul, std::__ndk1::allocator<char> >::~basic_memory_buffer()
-    */
-
-void __thiscall
-fmt::v8::basic_memory_buffer<char,500ul,std::__ndk1::allocator<char>>::~basic_memory_buffer
-          (basic_memory_buffer<char,500ul,std::__ndk1::allocator<char>> *this)
-
-{
-  *(undefined **)this = &DAT_00509f00;
-  if (*(basic_memory_buffer<char,500ul,std::__ndk1::allocator<char>> **)(this + 8) != this + 0x20) {
-    operator_delete(*(basic_memory_buffer<char,500ul,std::__ndk1::allocator<char>> **)(this + 8));
-    return;
-  }
-  return;
-}
-
-
-// ==== 004c3030  ~basic_ostream  size=4
-
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::~basic_ostream
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c3034  ~basic_ostream  size=8
-
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::~basic_ostream
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 8));
-  return;
-}
-
-
-// ==== 004c303c  ~basic_ostream  size=20
-
-/* virtual thunk to std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
-   >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::~basic_ostream
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + *(long *)(*(long *)this + -0x18) + 8));
-  return;
-}
-
-
-// ==== 004c3050  ~basic_ostream  size=28
-
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::~basic_ostream
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 8));
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c306c  ~basic_ostream  size=36
-
-/* virtual thunk to std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
-   >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::~basic_ostream
-          (basic_ostream<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  long lVar1;
-  
-  lVar1 = *(long *)(*(long *)this + -0x18);
-  ios_base::~ios_base((ios_base *)(this + lVar1 + 8));
-  operator_delete(this + lVar1);
-  return;
-}
-
-
-// ==== 004c4b80  ~basic_ostream  size=4
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ostream
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c4b84  ~basic_ostream  size=8
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ostream
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ios_base::~ios_base((ios_base *)(this + 8));
-  return;
-}
-
-
-// ==== 004c4b8c  ~basic_ostream  size=20
-
-/* virtual thunk to std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ostream
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-                    /* try { // try from 004c4b94 to 005c4b9f has its CatchHandler @ 004c4bdc */
-  ios_base::~ios_base((ios_base *)(this + *(long *)(*(long *)this + -0x18) + 8));
-  return;
-}
-
-
-// ==== 004c4ba0  ~basic_ostream  size=28
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ostream
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-                    /* try { // try from 004c4ba0 to 005c4c9f has its CatchHandler @ 004c48a4 */
-  ios_base::~ios_base((ios_base *)(this + 8));
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c4bbc  ~basic_ostream  size=36
-
-/* virtual thunk to std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t>
-   >::~basic_ostream() */
-
-void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_ostream
-          (basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  long lVar1;
-  
-  lVar1 = *(long *)(*(long *)this + -0x18);
-  ios_base::~ios_base((ios_base *)(this + lVar1 + 8));
-                    /* catch() { ... } // from try @ 004c4b94 with catch @ 004c4bdc */
-  operator_delete(this + lVar1);
-  return;
-}
-
-
-// ==== 004bd360  ~basic_streambuf  size=20
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::~basic_streambuf() */
-
-void __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::~basic_streambuf
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  *(undefined ***)this = &PTR__basic_streambuf_0051bee0;
-  locale::~locale((locale *)(this + 8));
-  return;
-}
-
-
-// ==== 004bd374  ~basic_streambuf  size=24
-
-/* std::__ndk1::basic_streambuf<char, std::__ndk1::char_traits<char> >::~basic_streambuf() */
-
-void __thiscall
-std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::~basic_streambuf
-          (basic_streambuf<char,std::__ndk1::char_traits<char>> *this)
-
-{
-  ~basic_streambuf(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004bd958  ~basic_streambuf  size=20
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_streambuf() */
-
-void __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_streambuf
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  *(undefined ***)this = &PTR__basic_streambuf_0051bf60;
-                    /* try { // try from 004bd968 to 005bd977 has its CatchHandler @ 004bf570 */
-  locale::~locale((locale *)(this + 8));
-  return;
-}
-
-
-// ==== 004bd96c  ~basic_streambuf  size=24
-
-/* std::__ndk1::basic_streambuf<wchar_t, std::__ndk1::char_traits<wchar_t> >::~basic_streambuf() */
-
-void __thiscall
-std::__ndk1::basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>>::~basic_streambuf
-          (basic_streambuf<wchar_t,std::__ndk1::char_traits<wchar_t>> *this)
-
-{
-  ~basic_streambuf(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e925c  ~basic_string  size=20
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char>
-   >::~basic_string() */
-
-void __thiscall
-std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-~basic_string(basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this)
-
-{
-  if (((byte)*this & 1) == 0) {
-    return;
-  }
-  operator_delete(*(void **)(this + 0x10));
-  return;
-}
-
-
-// ==== 004eae28  ~basic_string  size=20
-
-/* std::__ndk1::basic_string<wchar_t, std::__ndk1::char_traits<wchar_t>,
-   std::__ndk1::allocator<wchar_t> >::~basic_string() */
-
-void __thiscall
-std::__ndk1::basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-::~basic_string(basic_string<wchar_t,std::__ndk1::char_traits<wchar_t>,std::__ndk1::allocator<wchar_t>>
-                *this)
-
-{
-  if (((byte)*this & 1) == 0) {
-    return;
-  }
-  operator_delete(*(void **)(this + 0x10));
-  return;
-}
-
-
-// ==== 004dd72c  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<char, char, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<char,char,mbstate_t>::~codecvt(codecvt<char,char,mbstate_t> *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004dd8b4  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<wchar_t, char, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<wchar_t,char,mbstate_t>::~codecvt(codecvt<wchar_t,char,mbstate_t> *this)
-
-{
-  ~codecvt(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004de018  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<char16_t, char, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<char16_t,char,mbstate_t>::~codecvt(codecvt<char16_t,char,mbstate_t> *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004de7a8  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<char16_t, char8_t, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<char16_t,char8_t,mbstate_t>::~codecvt
-          (codecvt<char16_t,char8_t,mbstate_t> *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004de8b4  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<char32_t, char, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<char32_t,char,mbstate_t>::~codecvt(codecvt<char32_t,char,mbstate_t> *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004def54  ~codecvt  size=24
-
-/* std::__ndk1::codecvt<char32_t, char8_t, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<char32_t,char8_t,mbstate_t>::~codecvt
-          (codecvt<char32_t,char8_t,mbstate_t> *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e63d8  ~codecvt  size=68
-
-/* std::__ndk1::codecvt<wchar_t, char, mbstate_t>::~codecvt() */
-
-void __thiscall
-std::__ndk1::codecvt<wchar_t,char,mbstate_t>::~codecvt(codecvt<wchar_t,char,mbstate_t> *this)
-
-{
-  long lVar1;
-  long lVar2;
-  
-  lVar2 = *(long *)(this + 0x10);
-  *(undefined ***)this = &PTR__codecvt_0051ccd0;
-  lVar1 = __cloc();
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004e6398 with catch @ 004e6400
-                        */
-  if (lVar2 != lVar1) {
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004e6358 with catch @ 004e6404
-                        */
-    freelocale(*(__locale_t *)(this + 0x10));
-  }
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004d9184  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<char, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char,char,mbstate_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004d9188  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<char, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char,char,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004d91a0  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<wchar_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<wchar_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<wchar_t,char,mbstate_t> *this)
-
-{
-  long lVar1;
-  long lVar2;
-  
-  lVar2 = *(long *)(this + 0x10);
-  *(undefined ***)this = &PTR__codecvt_0051ccd0;
-  lVar1 = __cloc();
-  if (lVar2 != lVar1) {
-    freelocale(*(__locale_t *)(this + 0x10));
-  }
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004d91a4  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<wchar_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<wchar_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<wchar_t,char,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004d91bc  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<char16_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char16_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char16_t,char,mbstate_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004d91c0  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<char16_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char16_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char16_t,char,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004d91d8  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<char32_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char32_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char32_t,char,mbstate_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004d91dc  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<char32_t, char, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char32_t,char,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char32_t,char,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004d91f4  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<char16_t, char8_t, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char16_t,char8_t,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char16_t,char8_t,mbstate_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004d91f8  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<char16_t, char8_t, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char16_t,char8_t,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char16_t,char8_t,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-                    /* try { // try from 004d9208 to 005d935b has its CatchHandler @ 004d9208
-                       catch() { ... } // from try @ 004d9208 with catch @ 004d9208
-                       catch() { ... } // from try @ 004d9368 with catch @ 004d9208
-                       catch() { ... } // from try @ 004d93a4 with catch @ 004d9208 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004d9210  ~codecvt_byname  size=4
-
-/* std::__ndk1::codecvt_byname<char32_t, char8_t, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char32_t,char8_t,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char32_t,char8_t,mbstate_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004d9214  ~codecvt_byname  size=24
-
-/* std::__ndk1::codecvt_byname<char32_t, char8_t, mbstate_t>::~codecvt_byname() */
-
-void __thiscall
-std::__ndk1::codecvt_byname<char32_t,char8_t,mbstate_t>::~codecvt_byname
-          (codecvt_byname<char32_t,char8_t,mbstate_t> *this)
-
-{
-  ~codecvt_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c9360  ~collate  size=4
-
-/* std::__ndk1::collate<char>::~collate() */
-
-void __thiscall std::__ndk1::collate<char>::~collate(collate<char> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c9364  ~collate  size=24
-
-/* std::__ndk1::collate<char>::~collate() */
-
-void __thiscall std::__ndk1::collate<char>::~collate(collate<char> *this)
-
-{
-  ~collate(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c94a0  ~collate  size=4
-
-/* std::__ndk1::collate<wchar_t>::~collate() */
-
-void __thiscall std::__ndk1::collate<wchar_t>::~collate(collate<wchar_t> *this)
-
-{
-  return;
-}
-
-
-// ==== 004c94a4  ~collate  size=24
-
-/* std::__ndk1::collate<wchar_t>::~collate() */
-
-void __thiscall std::__ndk1::collate<wchar_t>::~collate(collate<wchar_t> *this)
-
-{
-  ~collate(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004dbdbc  ~collate_byname  size=44
-
-/* std::__ndk1::collate_byname<char>::~collate_byname() */
-
-void __thiscall std::__ndk1::collate_byname<char>::~collate_byname(collate_byname<char> *this)
-
-{
-  *(undefined ***)this = &PTR__collate_byname_0051caf8;
-  freelocale(*(__locale_t *)(this + 0x10));
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004dbdec  ~collate_byname  size=24
-
-/* std::__ndk1::collate_byname<char>::~collate_byname() */
-
-void __thiscall std::__ndk1::collate_byname<char>::~collate_byname(collate_byname<char> *this)
-
-{
-  ~collate_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004dc2d4  ~collate_byname  size=44
-
-/* std::__ndk1::collate_byname<wchar_t>::~collate_byname() */
-
-void __thiscall std::__ndk1::collate_byname<wchar_t>::~collate_byname(collate_byname<wchar_t> *this)
-
-{
-  *(undefined ***)this = &PTR__collate_byname_0051cb38;
-  freelocale(*(__locale_t *)(this + 0x10));
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004dc304  ~collate_byname  size=24
-
-/* std::__ndk1::collate_byname<wchar_t>::~collate_byname() */
-
-void __thiscall std::__ndk1::collate_byname<wchar_t>::~collate_byname(collate_byname<wchar_t> *this)
-
-{
-  ~collate_byname(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004bbf2c  ~condition_variable  size=16
-
-/* std::__ndk1::condition_variable::~condition_variable() */
-
-int __thiscall std::__ndk1::condition_variable::~condition_variable(condition_variable *this)
-
-{
-  int iVar1;
-  
-  iVar1 = pthread_cond_destroy((pthread_cond_t *)this);
-  return iVar1;
-}
-
-
-// ==== 004ef478  ~error_category  size=4
-
-/* std::__ndk1::error_category::~error_category() */
-
-void __thiscall std::__ndk1::error_category::~error_category(error_category *this)
-
-{
-  return;
-}
-
-
-// ==== 004ff8ec  ~exception  size=24
-
-/* std::exception::~exception() */
-
-void __thiscall std::exception::~exception(exception *this)
-
-{
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-                    /* try { // try from 004ff8fc to 005ff903 has its CatchHandler @ 004ff9a8 */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004c9238  ~exception_ptr  size=8
-
-/* std::exception_ptr::~exception_ptr() */
-
-void __thiscall std::exception_ptr::~exception_ptr(exception_ptr *this)
-
-{
-  __cxa_decrement_exception_refcount(*(undefined8 *)this);
-  return;
-}
-
-
-// ==== 004dbba8  ~facet  size=24
-
-/* std::__ndk1::locale::facet::~facet() */
-
-void __thiscall std::__ndk1::locale::facet::~facet(facet *this)
-
-{
-  __widen_from_utf8<32ul>::~__widen_from_utf8((__widen_from_utf8<32ul> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004bc7cc  ~failure  size=4
-
-/* std::__ndk1::ios_base::failure::~failure() */
-
-void __thiscall std::__ndk1::ios_base::failure::~failure(failure *this)
-
-{
-  int iVar1;
-  long lVar2;
-  
-  lVar2 = *(long *)(this + 8);
-  *(undefined ***)this = &PTR__runtime_error_00522378;
-  iVar1 = FUN_00506140(0xffffffff,lVar2 + -8);
-  if (iVar1 + -1 < 0) {
-    operator_delete((void *)(lVar2 + -0x18));
-  }
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-  return;
-}
-
-
-// ==== 004bc7d0  ~failure  size=24
-
-/* std::__ndk1::ios_base::failure::~failure() */
-
-void __thiscall std::__ndk1::ios_base::failure::~failure(failure *this)
-
-{
-  ~failure(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004a9560  ~function  size=48
-
-/* std::__ndk1::function<void (int)>::~function() */
-
-void __thiscall std::__ndk1::function<void(int)>::~function(function<void(int)> *this)
-
-{
-  function<void(int)> *pfVar1;
-  
-  pfVar1 = *(function<void(int)> **)(this + 0x20);
-  if (this == pfVar1) {
-                    /* WARNING: Could not recover jumptable at 0x004a9588. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    (**(code **)(*(long *)pfVar1 + 0x20))();
-    return;
-  }
-  if (pfVar1 != (function<void(int)> *)0x0) {
-                    /* WARNING: Could not recover jumptable at 0x004a957c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-    (**(code **)(*(long *)pfVar1 + 0x28))();
-    return;
-  }
-  return;
-}
-
-
-// ==== 004f004c  ~future  size=16
-
-/* std::__ndk1::future<void>::~future() */
-
-void __thiscall std::__ndk1::future<void>::~future(future<void> *this)
-
-{
-                    /* try { // try from 004f0050 to 005f016f has its CatchHandler @ 004efef4 */
-  if (*(__shared_count **)this != (__shared_count *)0x0) {
-    __shared_count::__release_shared(*(__shared_count **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 004efb58  ~future_error  size=4
-
-/* std::__ndk1::future_error::~future_error() */
-
-void __thiscall std::__ndk1::future_error::~future_error(future_error *this)
-
-{
-  int iVar1;
-  long lVar2;
-  
-  lVar2 = *(long *)(this + 8);
-  *(undefined ***)this = &PTR__logic_error_00522350;
-  iVar1 = FUN_00506140(0xffffffff,lVar2 + -8);
-  if (iVar1 + -1 < 0) {
-    operator_delete((void *)(lVar2 + -0x18));
-  }
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-  return;
-}
-
-
-// ==== 004efb5c  ~future_error  size=24
-
-/* std::__ndk1::future_error::~future_error() */
-
-void __thiscall std::__ndk1::future_error::~future_error(future_error *this)
-
-{
-  ~future_error(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 00409090  ~gemm_blocking_space  size=68
-
-/* Eigen::internal::gemm_blocking_space<0, double, double, 3, 3, -1, 1,
-   false>::~gemm_blocking_space() */
-
-void __thiscall
-Eigen::internal::gemm_blocking_space<0,double,double,3,3,-1,1,false>::~gemm_blocking_space
-          (gemm_blocking_space<0,double,double,3,3,_1,1,false> *this)
-
-{
-  if (*(long *)this != 0) {
-    free(*(void **)(*(long *)this + -8));
-  }
-  if (*(long *)(this + 8) != 0) {
-    free(*(void **)(*(long *)(this + 8) + -8));
-    return;
-  }
-  return;
-}
-
-
-// ==== 004bcb84  ~ios_base  size=124
-
-/* std::__ndk1::ios_base::~ios_base() */
-
-void __thiscall std::__ndk1::ios_base::~ios_base(ios_base *this)
-
-{
-  long lVar1;
-  
-  *(undefined ***)this = &PTR__ios_base_0051be38;
-  if (*(long *)(this + 0x48) != 0) {
-    lVar1 = *(long *)(this + 0x48) + -1;
-    do {
-      (**(code **)(*(long *)(this + 0x38) + lVar1 * 8))
-                (0,this,*(undefined4 *)(*(long *)(this + 0x40) + lVar1 * 4));
-      lVar1 = lVar1 + -1;
-    } while (lVar1 != -1);
-  }
-  locale::~locale((locale *)(this + 0x30));
-  free(*(void **)(this + 0x38));
-  free(*(void **)(this + 0x40));
-  free(*(void **)(this + 0x58));
-  free(*(void **)(this + 0x70));
-  return;
-}
-
-
-// ==== 004bcc04  ~ios_base  size=24
-
-/* std::__ndk1::ios_base::~ios_base() */
-
-void __thiscall std::__ndk1::ios_base::~ios_base(ios_base *this)
-
-{
-  ~ios_base(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004db55c  ~locale  size=8
-
-/* std::__ndk1::locale::~locale() */
-
-void __thiscall std::__ndk1::locale::~locale(locale *this)
-
-{
-  __shared_count::__release_shared(*(__shared_count **)this);
-  return;
-}
-
-
-// ==== 004ff9a4  ~logic_error  size=76
-
-/* std::logic_error::~logic_error() */
-
-void __thiscall std::logic_error::~logic_error(logic_error *this)
-
-{
-  int iVar1;
-  long lVar2;
-  
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff8fc with catch @ 004ff9a8
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff8bc with catch @ 004ff9b8
-                        */
-  lVar2 = *(long *)(this + 8);
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff8a4 with catch @ 004ff9bc
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff8c8 with catch @ 004ff9c4
-                        */
-  *(undefined ***)this = &PTR__logic_error_00522350;
-  iVar1 = FUN_00506140(0xffffffff,lVar2 + -8);
-  if (iVar1 + -1 < 0) {
-                    /* try { // try from 004ff9d8 to 005ff9db has its CatchHandler @ 004ff9e4 */
-                    /* try { // try from 004ff9dc to 005ff9e7 has its CatchHandler @ 004ff860 */
-    operator_delete((void *)(lVar2 + -0x18));
-  }
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004ff9d8 with catch @ 004ff9e4
-                        */
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-  return;
-}
-
-
-// ==== 004ff9f0  ~logic_error  size=24
-
-/* std::logic_error::~logic_error() */
-
-void __thiscall std::logic_error::~logic_error(logic_error *this)
-
-{
-  ~logic_error(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e8484  ~mutex  size=16
-
-/* std::__ndk1::mutex::~mutex() */
-
-int __thiscall std::__ndk1::mutex::~mutex(mutex *this)
-
-{
-  int iVar1;
-  
-  iVar1 = pthread_mutex_destroy((pthread_mutex_t *)this);
-  return iVar1;
-}
-
-
-// ==== 004c92d8  ~nested_exception  size=20
-
-/* std::nested_exception::~nested_exception() */
-
-void __thiscall std::nested_exception::~nested_exception(nested_exception *this)
-
-{
-                    /* try { // try from 004c92e4 to 005c9437 has its CatchHandler @ 004c92e4
-                       catch() { ... } // from try @ 004c92e4 with catch @ 004c92e4
-                       catch() { ... } // from try @ 004c9444 with catch @ 004c92e4
-                       catch() { ... } // from try @ 004c9480 with catch @ 004c92e4 */
-  *(undefined ***)this = &PTR__nested_exception_0051caa0;
-  exception_ptr::~exception_ptr((exception_ptr *)(this + 8));
-  return;
-}
-
-
-// ==== 004c92ec  ~nested_exception  size=24
-
-/* std::nested_exception::~nested_exception() */
-
-void __thiscall std::nested_exception::~nested_exception(nested_exception *this)
-
-{
-  ~nested_exception(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e0da8  ~numpunct  size=52
-
-/* std::__ndk1::numpunct<char>::~numpunct() */
-
-void __thiscall std::__ndk1::numpunct<char>::~numpunct(numpunct<char> *this)
-
-{
-  *(undefined ***)this = &PTR__numpunct_0051cd30;
-  if (((byte)this[0x18] & 1) != 0) {
-    operator_delete(*(void **)(this + 0x28));
-  }
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004e0ddc  ~numpunct  size=24
-
-/* std::__ndk1::numpunct<char>::~numpunct() */
-
-void __thiscall std::__ndk1::numpunct<char>::~numpunct(numpunct<char> *this)
-
-{
-  ~numpunct(this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e0e28  ~numpunct  size=24
-
-/* std::__ndk1::numpunct<wchar_t>::~numpunct() */
-
-void __thiscall std::__ndk1::numpunct<wchar_t>::~numpunct(numpunct<wchar_t> *this)
-
-{
-  numpunct_byname<wchar_t>::~numpunct_byname((numpunct_byname<wchar_t> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e0df4  ~numpunct_byname  size=52
-
-/* std::__ndk1::numpunct_byname<wchar_t>::~numpunct_byname() */
-
-void __thiscall
-std::__ndk1::numpunct_byname<wchar_t>::~numpunct_byname(numpunct_byname<wchar_t> *this)
-
-{
-  *(undefined ***)this = &PTR__numpunct_byname_0051cd80;
-  if (((byte)this[0x18] & 1) != 0) {
-    operator_delete(*(void **)(this + 0x28));
-  }
-  __shared_weak_count::~__shared_weak_count((__shared_weak_count *)this);
-  return;
-}
-
-
-// ==== 004e113c  ~numpunct_byname  size=24
-
-/* std::__ndk1::numpunct_byname<char>::~numpunct_byname() */
-
-void __thiscall std::__ndk1::numpunct_byname<char>::~numpunct_byname(numpunct_byname<char> *this)
-
-{
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004e11b0 with catch @ 004e1144
-                       catch(type#1 @ 00000000) { ... } // from try @ 004e1228 with catch @ 004e1144
-                        */
-  numpunct<char>::~numpunct((numpunct<char> *)this);
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004e141c  ~numpunct_byname  size=24
-
-/* std::__ndk1::numpunct_byname<wchar_t>::~numpunct_byname() */
-
-void __thiscall
-std::__ndk1::numpunct_byname<wchar_t>::~numpunct_byname(numpunct_byname<wchar_t> *this)
-
-{
-  ~numpunct_byname(this);
-                    /* try { // try from 004e1428 to 005e142f has its CatchHandler @ 004e1454 */
-                    /* try { // try from 004e1430 to 005e146f has its CatchHandler @ 004e13fc */
-  operator_delete(this);
-  return;
-}
-
-
-// ==== 004f00dc  ~promise  size=156
-
-/* std::__ndk1::promise<void>::~promise() */
-
-void __thiscall std::__ndk1::promise<void>::~promise(promise<void> *this)
-
-{
-  long lVar1;
-  __assoc_sub_state *p_Var2;
-  future_error afStack_48 [32];
-  exception_ptr aeStack_28 [8];
-  undefined8 local_18;
-  
-  lVar1 = *(long *)this;
-  if (lVar1 != 0) {
-    if ((*(byte *)(lVar1 + 0x70) & 1) == 0) {
-      lVar1 = *(long *)(lVar1 + 0x10);
-      local_18 = 0;
-      exception_ptr::~exception_ptr((exception_ptr *)&local_18);
-      if ((lVar1 == 0) && (p_Var2 = *(__assoc_sub_state **)this, 0 < *(long *)(p_Var2 + 8))) {
-        future_category();
-        future_error::future_error(afStack_48,4,&DAT_00565428);
-        FUN_004f017c(aeStack_28,afStack_48);
-        __assoc_sub_state::set_exception(p_Var2,aeStack_28);
-        exception_ptr::~exception_ptr(aeStack_28);
-                    /* catch() { ... } // from try @ 004f0048 with catch @ 004f0158 */
-        future_error::~future_error(afStack_48);
+      pbVar7 = pbVar7 + 1;
+    } while (*pbVar7 - 1 < 0x20);
+    lVar6 = OVR::JSON::parseValue
+                      (auVar14,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (JSON *)local_78,pbVar7,param_11,param_12,param_13,param_14,param_15,param_16
+                      );
+    auVar14._8_8_ = extraout_var;
+    auVar14._0_8_ = extraout_d0;
+    if (lVar6 != 0) {
+      pbVar7 = (byte *)(lVar6 + -1);
+      do {
+        pbVar7 = pbVar7 + 1;
+        bVar1 = *pbVar7;
+      } while (bVar1 - 1 < 0x20);
+      uVar8 = extraout_x1;
+      while (bVar1 == 0x2c) {
+                    /* try { // try from 004881c4 to 004881cb has its CatchHandler @ 00488340 */
+        local_80 = (__shared_weak_count *)
+                   operator_new(auVar14,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                                0x70,uVar8,puVar10,param_12,param_13,param_14,param_15,param_16);
+        local_88 = (__shared_weak_count_vftable *)(local_80 + 3);
+        local_80->vftablePtr = (__shared_weak_count_vftable *)(puVar4 + 0x10);
+        local_80[1].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        *(undefined4 *)&local_80[6].vftablePtr = 6;
+        local_80[8].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[7].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[10].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[9].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[0xc].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[0xb].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[0xd].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[2].vftablePtr = (__shared_weak_count_vftable *)0x0;
+        local_80[3].vftablePtr = local_88;
+        local_80[4].vftablePtr = local_88;
+        local_80[5].vftablePtr = (__shared_weak_count_vftable *)0x0;
+                    /* try { // try from 004881f8 to 00488223 has its CatchHandler @ 00488348 */
+        auVar14 = list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                  ::push_back(ZEXT816(0),param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                              (list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                               *)this,(long *)&local_88,puVar10,param_12,param_13,param_14,param_15,
+                              param_16);
+        do {
+          pbVar7 = pbVar7 + 1;
+        } while (*pbVar7 - 1 < 0x20);
+        puVar10 = param_11;
+        lVar6 = OVR::JSON::parseValue
+                          (auVar14,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                           (JSON *)local_88,pbVar7,param_11,param_12,param_13,param_14,param_15,
+                           param_16);
+        p_Var5 = local_80;
+        auVar14._8_8_ = extraout_var_00;
+        auVar14._0_8_ = extraout_d0_00;
+        if (lVar6 == 0) {
+          pbVar7 = (byte *)0x0;
+          bVar3 = false;
+          if (param_11 != (undefined8 *)0x0) {
+            *param_11 = "Error: Failed to allocate memory";
+          }
+        }
+        else {
+          pbVar7 = (byte *)(lVar6 + -1);
+          do {
+            pbVar7 = pbVar7 + 1;
+          } while (*pbVar7 - 1 < 0x20);
+          bVar3 = true;
+        }
+        uVar8 = extraout_x1_00;
+        if ((local_80 != (__shared_weak_count *)0x0) &&
+           (lVar6 = FUN_005061a0(-1,(long *)(local_80 + 1)), auVar14._8_8_ = extraout_var_01,
+           auVar14._0_8_ = extraout_d0_01, uVar8 = extraout_x1_01, lVar6 == 0)) {
+          (*p_Var5->vftablePtr->__cxa_pure_virtual)
+                    (p_Var5,extraout_x1_01,puVar10,param_12,param_13,param_14,param_15,param_16);
+          auVar14 = __shared_weak_count::__release_weak(p_Var5);
+          uVar8 = extraout_x1_02;
+        }
+        if (!bVar3) goto LAB_004882cc;
+        bVar1 = *pbVar7;
+      }
+      if (bVar1 == 0x5d) {
+        p_Var13 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)(pbVar7 + 1);
+        goto LAB_004882d0;
+      }
+      if (param_11 != (undefined8 *)0x0) {
+        pcVar11 = "Syntax Error: Missing ending bracket";
+        goto LAB_004882a0;
       }
     }
-    __shared_count::__release_shared(*(__shared_count **)this);
   }
-                    /* catch() { ... } // from try @ 004f0504 with catch @ 004f0170 */
-  return;
+  else if (param_11 != (undefined8 *)0x0) {
+    pcVar11 = "Syntax Error: Missing opening bracket";
+LAB_004882a0:
+    p_Var13 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)0x0;
+    *param_11 = pcVar11;
+    goto LAB_004882d0;
+  }
+LAB_004882cc:
+  p_Var13 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)0x0;
+LAB_004882d0:
+  p_Var5 = local_70;
+  if ((local_70 != (__shared_weak_count *)0x0) &&
+     (lVar6 = FUN_005061a0(-1,(long *)(local_70 + 1)), lVar6 == 0)) {
+    (*p_Var5->vftablePtr->__cxa_pure_virtual)
+              (p_Var5,extraout_x1_03,puVar10,param_12,param_13,param_14,param_15,param_16);
+    __shared_weak_count::__release_weak(p_Var5);
+  }
+  if (*(long *)(lVar2 + 0x28) == local_68) {
+    return p_Var13;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
 }
 
 
-// ==== 004e88a0  ~random_device  size=20
+// ==== 004883b4  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  size=852
 
-/* std::__ndk1::random_device::~random_device() */
+/* OVR::JSON::parseObject(char const*, char const**) */
 
-int __thiscall std::__ndk1::random_device::~random_device(random_device *this)
+__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> * __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
+__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>
+          (undefined1 param_1_00 [16],undefined8 param_2_00,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,JSON *this,
+          char *param_10,undefined8 *param_11,undefined8 param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  int iVar1;
+  __shared_weak_count *p_Var1;
+  long lVar2;
+  undefined1 auVar3 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined *puVar6;
+  __shared_weak_count *p_Var7;
+  long lVar8;
+  __shared_weak_count *p_Var9;
+  byte *pbVar10;
+  undefined8 extraout_x1;
+  undefined8 uVar11;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  undefined8 *puVar12;
+  uint uVar13;
+  char *pcVar14;
+  __shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *p_Var15;
+  __shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *p_Var16;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_02;
+  undefined8 extraout_d0_03;
+  undefined8 extraout_d0_00;
+  undefined8 uVar17;
+  undefined8 extraout_d0_01;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 uVar19;
+  undefined8 extraout_var_01;
+  undefined1 auVar18 [16];
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  __shared_weak_count_vftable *local_68;
+  __shared_weak_count *local_60;
+  long local_58;
   
-  iVar1 = close(*(int *)this);
-  return iVar1;
+  lVar2 = tpidr_el0;
+  local_58 = *(long *)(lVar2 + 0x28);
+  if (*param_10 != '{') {
+    p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)0x0;
+    if (param_11 != (undefined8 *)0x0) {
+      *param_11 = "Syntax Error: Missing opening brace";
+    }
+    goto LAB_004886d4;
+  }
+  *(undefined4 *)(this + 0x18) = 6;
+  p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)(param_10 + 1);
+  do {
+    p_Var15 = p_Var16;
+    p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)
+              ((long)&p_Var15->vftablePtr + 1);
+  } while (*(byte *)&p_Var15->vftablePtr - 1 < 0x20);
+  if (*(byte *)&p_Var15->vftablePtr == 0x7d) goto LAB_004886d4;
+  puVar12 = param_11;
+  local_60 = (__shared_weak_count *)
+             operator_new(param_1_00,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,0x70
+                          ,param_10,param_11,param_12,param_13,param_14,param_15,param_16);
+  puVar6 = PTR_vtable_00524050;
+  local_68 = (__shared_weak_count_vftable *)(local_60 + 3);
+  *(undefined4 *)&local_60[6].vftablePtr = 6;
+  local_60[0xd].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[2].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[3].vftablePtr = local_68;
+  local_60[4].vftablePtr = local_68;
+  local_60[5].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[8].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[7].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[10].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[9].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[0xc].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60[0xb].vftablePtr = (__shared_weak_count_vftable *)0x0;
+  local_60->vftablePtr = (__shared_weak_count_vftable *)(puVar6 + 0x10);
+  local_60[1].vftablePtr = (__shared_weak_count_vftable *)0x0;
+                    /* try { // try from 00488458 to 0048850f has its CatchHandler @ 0048870c */
+  auVar3 = list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+           ::push_back(ZEXT816(0),param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                        *)this,(long *)&local_68,puVar12,param_12,param_13,param_14,param_15,
+                       param_16);
+  pbVar10 = (byte *)((long)&p_Var15[-1].data.offset_0x60 + 7);
+  do {
+    pbVar10 = pbVar10 + 1;
+  } while (*pbVar10 - 1 < 0x20);
+  puVar12 = param_11;
+  pbVar10 = OVR::JSON::parseString
+                      (auVar3,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (JSON *)local_68,(char *)pbVar10,param_11);
+  if (pbVar10 == (byte *)0x0) {
+LAB_004886a0:
+    p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)0x0;
+  }
+  else {
+    pbVar10 = pbVar10 + -1;
+    do {
+      pbVar10 = pbVar10 + 1;
+    } while (*pbVar10 - 1 < 0x20);
+    auVar3._8_8_ = extraout_var;
+    auVar3._0_8_ = extraout_d0;
+    auVar3 = basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+             operator=(auVar3,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)&local_68->__cxa_pure_virtual,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)&local_68[1].__cxa_pure_virtual);
+    if (((ulong)local_68[1].__cxa_pure_virtual & 1) == 0) {
+      *(undefined2 *)&local_68[1].__cxa_pure_virtual = 0;
+    }
+    else {
+      *local_68[1].__cxa_pure_virtual = (__cxa_pure_virtual)0x0;
+      local_68[1].__get_deleter = (__get_deleter *)0x0;
+    }
+    if (*pbVar10 == 0x3a) {
+      do {
+        pbVar10 = pbVar10 + 1;
+      } while (*pbVar10 - 1 < 0x20);
+      puVar12 = param_11;
+      lVar8 = OVR::JSON::parseValue
+                        (auVar3,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                         (JSON *)local_68,pbVar10,param_11,param_12,param_13,param_14,param_15,
+                         param_16);
+      if (lVar8 != 0) {
+        pbVar10 = (byte *)(lVar8 + -1);
+        do {
+          pbVar10 = pbVar10 + 1;
+          uVar13 = (uint)*pbVar10;
+        } while (*pbVar10 - 1 < 0x20);
+        uVar11 = extraout_x1;
+        uVar17 = extraout_d0_00;
+        uVar19 = extraout_var_00;
+        while (uVar13 == 0x2c) {
+          auVar4._8_8_ = uVar19;
+          auVar4._0_8_ = uVar17;
+                    /* try { // try from 0048853c to 00488543 has its CatchHandler @ 00488708 */
+          p_Var9 = (__shared_weak_count *)
+                   operator_new(auVar4,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                                0x70,uVar11,puVar12,param_12,param_13,param_14,param_15,param_16);
+          p_Var7 = local_60;
+          local_68 = (__shared_weak_count_vftable *)(p_Var9 + 3);
+          auVar18 = ZEXT816(0);
+          p_Var9->vftablePtr = (__shared_weak_count_vftable *)(puVar6 + 0x10);
+          p_Var9[1].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          *(undefined4 *)&p_Var9[6].vftablePtr = 6;
+          p_Var9[8].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[7].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[10].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[9].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[2].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[3].vftablePtr = local_68;
+          p_Var9[4].vftablePtr = local_68;
+          p_Var9[5].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[0xc].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[0xb].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          p_Var9[0xd].vftablePtr = (__shared_weak_count_vftable *)0x0;
+          if (local_60 != (__shared_weak_count *)0x0) {
+            p_Var1 = local_60 + 1;
+            local_60 = p_Var9;
+            lVar8 = FUN_005061a0(-1,(long *)p_Var1);
+            auVar18._8_8_ = extraout_var_01;
+            auVar18._0_8_ = extraout_d0_01;
+            if (lVar8 == 0) {
+              (*p_Var7->vftablePtr->__cxa_pure_virtual)
+                        (p_Var7,extraout_x1_00,puVar12,param_12,param_13,param_14,param_15,param_16)
+              ;
+              auVar18 = __shared_weak_count::__release_weak(p_Var7);
+            }
+            p_Var9 = local_60;
+            if (local_68 == (__shared_weak_count_vftable *)0x0) goto LAB_004886a0;
+          }
+                    /* try { // try from 004885a8 to 00488647 has its CatchHandler @ 00488710 */
+          local_60 = p_Var9;
+          auVar3 = list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                   ::push_back(auVar18,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                               (list<std::__ndk1::shared_ptr<OVR::JSON>,std::__ndk1::allocator<std::__ndk1::shared_ptr<OVR::JSON>>>
+                                *)this,(long *)&local_68,puVar12,param_12,param_13,param_14,param_15
+                               ,param_16);
+          do {
+            pbVar10 = pbVar10 + 1;
+          } while (*pbVar10 - 1 < 0x20);
+          puVar12 = param_11;
+          pbVar10 = OVR::JSON::parseString
+                              (auVar3,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                               (JSON *)local_68,(char *)pbVar10,param_11);
+          if (pbVar10 == (byte *)0x0) goto LAB_004886a0;
+          pbVar10 = pbVar10 + -1;
+          do {
+            pbVar10 = pbVar10 + 1;
+          } while (*pbVar10 - 1 < 0x20);
+          auVar5._8_8_ = extraout_var_02;
+          auVar5._0_8_ = extraout_d0_02;
+          auVar3 = basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+                   operator=(auVar5,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                             (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                              *)&local_68->__cxa_pure_virtual,
+                             (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                              *)&local_68[1].__cxa_pure_virtual);
+          if (((ulong)local_68[1].__cxa_pure_virtual & 1) == 0) {
+            *(undefined2 *)&local_68[1].__cxa_pure_virtual = 0;
+          }
+          else {
+            *local_68[1].__cxa_pure_virtual = (__cxa_pure_virtual)0x0;
+            local_68[1].__get_deleter = (__get_deleter *)0x0;
+          }
+          if (*pbVar10 != 0x3a) goto LAB_00488664;
+          do {
+            pbVar10 = pbVar10 + 1;
+          } while (*pbVar10 - 1 < 0x20);
+          puVar12 = param_11;
+          lVar8 = OVR::JSON::parseValue
+                            (auVar3,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                             (JSON *)local_68,pbVar10,param_11,param_12,param_13,param_14,param_15,
+                             param_16);
+          if (lVar8 == 0) goto LAB_004886a0;
+          pbVar10 = (byte *)(lVar8 + -1);
+          do {
+            pbVar10 = pbVar10 + 1;
+            uVar13 = (uint)*pbVar10;
+            uVar11 = extraout_x1_01;
+            uVar17 = extraout_d0_03;
+            uVar19 = extraout_var_03;
+          } while (uVar13 - 1 < 0x20);
+        }
+        if (uVar13 == 0x7d) {
+          p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)
+                    (pbVar10 + 1);
+          goto LAB_004886a4;
+        }
+        if (param_11 != (undefined8 *)0x0) {
+          pcVar14 = "Syntax Error: Missing closing brace";
+          goto LAB_00488674;
+        }
+      }
+      goto LAB_004886a0;
+    }
+LAB_00488664:
+    if (param_11 == (undefined8 *)0x0) goto LAB_004886a0;
+    pcVar14 = "Syntax Error: Missing colon";
+LAB_00488674:
+    p_Var16 = (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *)0x0;
+    *param_11 = pcVar14;
+  }
+LAB_004886a4:
+  p_Var7 = local_60;
+  if ((local_60 != (__shared_weak_count *)0x0) &&
+     (lVar8 = FUN_005061a0(-1,(long *)(local_60 + 1)), lVar8 == 0)) {
+    (*p_Var7->vftablePtr->__cxa_pure_virtual)
+              (p_Var7,extraout_x1_02,puVar12,param_12,param_13,param_14,param_15,param_16);
+    __shared_weak_count::__release_weak(p_Var7);
+  }
+LAB_004886d4:
+  if (*(long *)(lVar2 + 0x28) != local_58) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return p_Var16;
 }
 
 
-// ==== 004e7fc0  ~recursive_mutex  size=16
+// ==== 00487a98  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  size=20
 
-/* std::__ndk1::recursive_mutex::~recursive_mutex() */
-
-int __thiscall std::__ndk1::recursive_mutex::~recursive_mutex(recursive_mutex *this)
-
-{
-  int iVar1;
-  
-  iVar1 = pthread_mutex_destroy((pthread_mutex_t *)this);
-  return iVar1;
-}
-
-
-// ==== 004e8190  ~recursive_timed_mutex  size=40
-
-/* std::__ndk1::recursive_timed_mutex::~recursive_timed_mutex() */
+/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
+   >::~__shared_ptr_emplace() */
 
 void __thiscall
-std::__ndk1::recursive_timed_mutex::~recursive_timed_mutex(recursive_timed_mutex *this)
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
+~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>
+          (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
 
 {
-  mutex::lock((mutex *)this);
-  pthread_mutex_unlock((pthread_mutex_t *)this);
-  condition_variable::~condition_variable((condition_variable *)(this + 0x28));
-  mutex::~mutex((mutex *)this);
+  this->vftablePtr =
+       (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>_vftable *)
+       (PTR_vtable_00524050 + 0x10);
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 004ffa10  ~runtime_error  size=76
+// ==== 00487aac  std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>  size=52
 
-/* std::runtime_error::~runtime_error() */
+/* std::__ndk1::__shared_ptr_emplace<OVR::JSON, std::__ndk1::allocator<OVR::JSON>
+   >::~__shared_ptr_emplace() */
 
-void __thiscall std::runtime_error::~runtime_error(runtime_error *this)
-
-{
-  int iVar1;
-  long lVar2;
-  
-  lVar2 = *(long *)(this + 8);
-  *(undefined ***)this = &PTR__runtime_error_00522378;
-  iVar1 = FUN_00506140(0xffffffff,lVar2 + -8);
-  if (iVar1 + -1 < 0) {
-    operator_delete((void *)(lVar2 + -0x18));
-  }
-  bad_array_new_length::~bad_array_new_length((bad_array_new_length *)this);
-  return;
-}
-
-
-// ==== 004ffa5c  ~runtime_error  size=24
-
-/* std::runtime_error::~runtime_error() */
-
-void __thiscall std::runtime_error::~runtime_error(runtime_error *this)
+void __thiscall
+std::__ndk1::__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>::
+~__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>
+          (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>> *this)
 
 {
-  ~runtime_error(this);
+  this->vftablePtr =
+       (__shared_ptr_emplace<OVR::JSON,std::__ndk1::allocator<OVR::JSON>>_vftable *)
+       (PTR_vtable_00524050 + 0x10);
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   operator_delete(this);
   return;
 }
 
 
-// ==== 004c3128  ~sentry  size=132
+// ==== 00488928  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__on_zero_shared  size=12
 
-/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >::sentry::~sentry() */
-
-void __thiscall
-std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::sentry::~sentry(sentry *this)
-
-{
-  ios_base *this_00;
-  int iVar1;
-  ulong uVar2;
-  long *plVar3;
-  long lVar4;
-  
-  plVar3 = *(long **)(this + 8);
-  lVar4 = *(long *)(*plVar3 + -0x18);
-  if ((((*(long *)((long)plVar3 + lVar4 + 0x28) != 0) &&
-       (*(int *)((long)plVar3 + lVar4 + 0x20) == 0)) &&
-      ((*(byte *)((long)plVar3 + lVar4 + 9) >> 5 & 1) != 0)) &&
-     ((uVar2 = uncaught_exception(), (uVar2 & 1) == 0 &&
-      (iVar1 = (**(code **)(**(long **)((long)*(long **)(this + 8) +
-                                       *(long *)(**(long **)(this + 8) + -0x18) + 0x28) + 0x30))(),
-      iVar1 == -1)))) {
-    this_00 = (ios_base *)((long)*(long **)(this + 8) + *(long *)(**(long **)(this + 8) + -0x18));
-    ios_base::clear(this_00,*(uint *)(this_00 + 0x20) | 1);
-  }
-  return;
-}
-
-
-// ==== 004c4c78  ~sentry  size=132
-
-/* std::__ndk1::basic_ostream<wchar_t, std::__ndk1::char_traits<wchar_t> >::sentry::~sentry() */
+/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
+   std::__ndk1::allocator<TelemetryEventWrapper> >::__on_zero_shared() */
 
 void __thiscall
-std::__ndk1::basic_ostream<wchar_t,std::__ndk1::char_traits<wchar_t>>::sentry::~sentry(sentry *this)
+std::__ndk1::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
+__on_zero_shared(__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+                 *this)
 
 {
-  ios_base *this_00;
-  int iVar1;
-  ulong uVar2;
-  long *plVar3;
-  long lVar4;
-  
-  plVar3 = *(long **)(this + 8);
-                    /* catch() { ... } // from try @ 004c4994 with catch @ 004c4c84 */
-  lVar4 = *(long *)(*plVar3 + -0x18);
-                    /* try { // try from 004c4ca0 to 005c4d0f has its CatchHandler @ 004c4ca0
-                       catch() { ... } // from try @ 004c4ca0 with catch @ 004c4ca0
-                       catch() { ... } // from try @ 004c4dd0 with catch @ 004c4ca0
-                       catch() { ... } // from try @ 004c4e70 with catch @ 004c4ca0
-                       catch() { ... } // from try @ 004c4ed8 with catch @ 004c4ca0
-                       catch() { ... } // from try @ 004c4f80 with catch @ 004c4ca0 */
-  if ((((*(long *)((long)plVar3 + lVar4 + 0x28) != 0) &&
-       (*(int *)((long)plVar3 + lVar4 + 0x20) == 0)) &&
-      ((*(byte *)((long)plVar3 + lVar4 + 9) >> 5 & 1) != 0)) &&
-     ((uVar2 = uncaught_exception(), (uVar2 & 1) == 0 &&
-      (iVar1 = (**(code **)(**(long **)((long)*(long **)(this + 8) +
-                                       *(long *)(**(long **)(this + 8) + -0x18) + 0x28) + 0x30))(),
-      iVar1 == -1)))) {
-    this_00 = (ios_base *)((long)*(long **)(this + 8) + *(long *)(**(long **)(this + 8) + -0x18));
-    ios_base::clear(this_00,*(uint *)(this_00 + 0x20) | 1);
-  }
+                    /* WARNING: Could not recover jumptable at 0x00488930. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)&(this->data).field_0x10 + 0x88))();
   return;
 }
 
 
-// ==== 004f02f0  ~shared_future  size=16
+// ==== 00488934  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__on_zero_shared_weak  size=4
 
-/* std::__ndk1::shared_future<void>::~shared_future() */
-
-void __thiscall std::__ndk1::shared_future<void>::~shared_future(shared_future<void> *this)
-
-{
-  if (*(__shared_count **)this != (__shared_count *)0x0) {
-    __shared_count::__release_shared(*(__shared_count **)this);
-    return;
-  }
-  return;
-}
-
-
-// ==== 004027f0  ~shared_ptr  size=80
-
-/* std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>::~shared_ptr() */
+/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
+   std::__ndk1::allocator<TelemetryEventWrapper> >::__on_zero_shared_weak() */
 
 void __thiscall
-std::__ndk1::shared_ptr<OVR::Guardian::RoomEntityData>::~shared_ptr
-          (shared_ptr<OVR::Guardian::RoomEntityData> *this)
+std::__ndk1::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
+__on_zero_shared_weak
+          (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+           *this)
 
 {
-  long lVar1;
-  __shared_weak_count *this_00;
-  
-  this_00 = *(__shared_weak_count **)(this + 8);
-  if ((this_00 != (__shared_weak_count *)0x0) &&
-     (lVar1 = FUN_005061a0(0xffffffffffffffff,this_00 + 8), lVar1 == 0)) {
-    (**(code **)(*(long *)this_00 + 0x10))(this_00);
-    __shared_weak_count::__release_weak(this_00);
-    return;
-  }
+  (*(code *)PTR_free_00524af0)();
   return;
 }
 
 
-// ==== 00412bb4  ~shared_ptr  size=80
+// ==== 00488814  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  size=56
 
-/* std::__ndk1::shared_ptr<OVR::Guardian::SpatialAnchorInterface>::~shared_ptr() */
+/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
+   std::__ndk1::allocator<TelemetryEventWrapper>
+   >::__shared_ptr_emplace<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
+   std::__ndk1::allocator<char> > const&>(std::__ndk1::allocator<TelemetryEventWrapper>,
+   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
+   const&) */
 
 void __thiscall
-std::__ndk1::shared_ptr<OVR::Guardian::SpatialAnchorInterface>::~shared_ptr
-          (shared_ptr<OVR::Guardian::SpatialAnchorInterface> *this)
+std::__ndk1::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+          (undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          __shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+          *this,undefined8 param_10,byte *param_11,undefined8 param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
-  long lVar1;
-  __shared_weak_count *this_00;
-  
-  this_00 = *(__shared_weak_count **)(this + 8);
-  if ((this_00 != (__shared_weak_count *)0x0) &&
-     (lVar1 = FUN_005061a0(0xffffffffffffffff,this_00 + 8), lVar1 == 0)) {
-    (**(code **)(*(long *)this_00 + 0x10))(this_00);
-    __shared_weak_count::__release_weak(this_00);
-    return;
-  }
+  *(undefined8 *)(this + 0x10) = 0;
+  *(undefined **)this = PTR_vtable_00524068 + 0x10;
+  *(undefined8 *)(this + 8) = 0;
+                    /* try { // try from 0048883c to 0048883f has its CatchHandler @ 0048884c */
+  TelemetryEventWrapper::TelemetryEventWrapper
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+             (TelemetryEventWrapper *)(this + 0x18),param_11,param_11,param_12,param_13,param_14,
+             param_15,param_16);
   return;
 }
 
 
-// ==== 00476d8c  ~shared_ptr  size=80
+// ==== 004888e0  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  size=20
 
-/* std::__ndk1::shared_ptr<reflect::EventHandler<MrEventDataBuffer> >::~shared_ptr() */
+/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
+   std::__ndk1::allocator<TelemetryEventWrapper> >::~__shared_ptr_emplace() */
 
 void __thiscall
-std::__ndk1::shared_ptr<reflect::EventHandler<MrEventDataBuffer>>::~shared_ptr
-          (shared_ptr<reflect::EventHandler<MrEventDataBuffer>> *this)
+std::__ndk1::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
+~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+          (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+           *this)
 
 {
-  long lVar1;
-  __shared_weak_count *this_00;
-  
-  this_00 = *(__shared_weak_count **)(this + 8);
-                    /* try { // try from 00476da0 to 00576da7 has its CatchHandler @ 00476dc0 */
-                    /* try { // try from 00476da8 to 00576dd3 has its CatchHandler @ 00476d7c */
-  if ((this_00 != (__shared_weak_count *)0x0) &&
-     (lVar1 = FUN_005061a0(0xffffffffffffffff,this_00 + 8), lVar1 == 0)) {
-                    /* catch() { ... } // from try @ 00476da0 with catch @ 00476dc0 */
-    (**(code **)(*(long *)this_00 + 0x10))(this_00);
-                    /* catch() { ... } // from try @ 00476dfc with catch @ 00476dd4 */
-    __shared_weak_count::__release_weak(this_00);
-    return;
-  }
+  this->vftablePtr =
+       (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>_vftable
+        *)(PTR_vtable_00524068 + 0x10);
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
   return;
 }
 
 
-// ==== 00487208  ~shared_ptr  size=80
+// ==== 004888f4  std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>  size=52
 
-/* std::__ndk1::shared_ptr<OVR::JSON>::~shared_ptr() */
+/* std::__ndk1::__shared_ptr_emplace<TelemetryEventWrapper,
+   std::__ndk1::allocator<TelemetryEventWrapper> >::~__shared_ptr_emplace() */
 
-void __thiscall std::__ndk1::shared_ptr<OVR::JSON>::~shared_ptr(shared_ptr<OVR::JSON> *this)
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>::
+~__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+          (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>
+           *this)
 
 {
-  long lVar1;
-  __shared_weak_count *this_00;
-  
-  this_00 = *(__shared_weak_count **)(this + 8);
-  if ((this_00 != (__shared_weak_count *)0x0) &&
-     (lVar1 = FUN_005061a0(0xffffffffffffffff,this_00 + 8), lVar1 == 0)) {
-    (**(code **)(*(long *)this_00 + 0x10))(this_00);
-    __shared_weak_count::__release_weak(this_00);
-    return;
-  }
+  this->vftablePtr =
+       (__shared_ptr_emplace<TelemetryEventWrapper,std::__ndk1::allocator<TelemetryEventWrapper>>_vftable
+        *)(PTR_vtable_00524068 + 0x10);
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
   return;
 }
 
 
-// ==== 004ef4e8  ~thread  size=24
+// ==== 003f974c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  size=56
 
-/* std::__ndk1::thread::~thread() */
-
-void __thiscall std::__ndk1::thread::~thread(thread *this)
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  if (*(long *)this == 0) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  terminate();
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f9774 to 003f9777 has its CatchHandler @ 003f9784 */
+  reflect::RPCHandler<bool,bool>::RPCHandler<bool,bool>
+            ((RPCHandler<bool,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
 }
 
 
-// ==== 004e803c  ~timed_mutex  size=40
+// ==== 003fa29c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  size=56
 
-/* std::__ndk1::timed_mutex::~timed_mutex() */
-
-void __thiscall std::__ndk1::timed_mutex::~timed_mutex(timed_mutex *this)
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
-  mutex::lock((mutex *)this);
-  pthread_mutex_unlock((pthread_mutex_t *)this);
-  condition_variable::~condition_variable((condition_variable *)(this + 0x28));
-                    /* catch() { ... } // from try @ 004e80f8 with catch @ 004e8060 */
-  mutex::~mutex((mutex *)this);
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003fa2c4 to 003fa2c7 has its CatchHandler @ 003fa2d4 */
+  reflect::RPCHandler<bool,bool>::RPCHandler<bool,bool>
+            ((RPCHandler<bool,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003fa348  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003fa370 to 003fa373 has its CatchHandler @ 003fa380 */
+  reflect::RPCHandler<bool,bool>::RPCHandler<bool,bool>
+            ((RPCHandler<bool,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f9820  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f9830  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,bool>,std::__ndk1::allocator<reflect::RPCHandler<bool,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f9cf4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f9d1c to 003f9d1f has its CatchHandler @ 003f9d2c */
+  reflect::RPCHandler<bool,int>::RPCHandler<bool,int>
+            ((RPCHandler<bool,int> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f9dc8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f9dd8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,int>,std::__ndk1::allocator<reflect::RPCHandler<bool,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f3e14  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f3e3c to 003f3e3f has its CatchHandler @ 003f3e4c */
+  reflect::RPCHandler<bool,reflect::NoResponse>::RPCHandler<bool,reflect::NoResponse>
+            ((RPCHandler<bool,reflect::NoResponse> *)&(this->data).field_0x18,param_2,
+             (ulong)*param_3,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f3ee8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f3ef8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<bool,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<bool,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f4a50  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f4a78 to 003f4a7b has its CatchHandler @ 003f4a88 */
+  reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>::
+  RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>
+            ((RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse> *)
+             &(this->data).field_0x18,auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,
+             unaff_x20,unaff_x19,param_6,param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f4b24  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f4b34  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::CrashReportResultWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f43a8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f43d0 to 003f43d3 has its CatchHandler @ 003f43e0 */
+  reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>::
+  RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>
+            ((RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse> *)&(this->data).field_0x18,
+             auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,
+             param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f447c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f448c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::DialogResultWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003fa99c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003fa9c4 to 003fa9c7 has its CatchHandler @ 003fa9d4 */
+  reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>::
+  RPCHandler<gssdk::ForceGuardianVisibleReq,bool>
+            ((RPCHandler<gssdk::ForceGuardianVisibleReq,bool> *)&(this->data).field_0x18,auVar1,
+             param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7
+             ,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003faa70  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003faa80  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::ForceGuardianVisibleReq,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f0f9c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f0fc4 to 003f0fc7 has its CatchHandler @ 003f0fd4 */
+  reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>::
+  RPCHandler<gssdk::GuardianSetConfigParamReq,int>
+            ((RPCHandler<gssdk::GuardianSetConfigParamReq,int> *)&(this->data).field_0x18,auVar1,
+             param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7
+             ,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f1070  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f1080  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f1b54  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f1b7c to 003f1b7f has its CatchHandler @ 003f1b8c */
+  reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>::
+  RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>
+            ((RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse> *)
+             &(this->data).field_0x18,auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,
+             unaff_x20,unaff_x19,param_6,param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f1c28  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f1c38  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSetConfigParamReq,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f6a4c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f6a74 to 003f6a77 has its CatchHandler @ 003f6a84 */
+  reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>::
+  RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>
+            ((RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int> *)&(this->data).field_0x18,
+             auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,
+             param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f6b20  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f6b30  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::GuardianSurfaceTransform,unsigned_int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f5064  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f508c to 003f508f has its CatchHandler @ 003f509c */
+  reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>::
+  RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>
+            ((RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse> *)
+             &(this->data).field_0x18,auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,
+             unaff_x20,unaff_x19,param_6,param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f5138  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f5148  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::OnShellVrModeChangeReq,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f386c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f3894 to 003f3897 has its CatchHandler @ 003f38a4 */
+  reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>::
+  RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>
+            ((RPCHandler<gssdk::PoseWrapper,reflect::NoResponse> *)&(this->data).field_0x18,auVar1,
+             param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7
+             ,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f3940  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f3950  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::PoseWrapper,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f8bb4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f8bdc to 003f8bdf has its CatchHandler @ 003f8bec */
+  reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>::
+  RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>
+            ((RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse> *)&(this->data).field_0x18,
+             auVar1,param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,
+             param_7,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f8c88  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f8c98  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequest,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f7a64  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f7a8c to 003f7a8f has its CatchHandler @ 003f7a9c */
+  reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>::
+  RPCHandler<gssdk::SceneCaptureRequestPayload,int>
+            ((RPCHandler<gssdk::SceneCaptureRequestPayload,int> *)&(this->data).field_0x18,auVar1,
+             param_2,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7
+             ,param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f7b38  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f7b48  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SceneCaptureRequestPayload,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f6078  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f60a0 to 003f60a3 has its CatchHandler @ 003f60b0 */
+  reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>::
+  RPCHandler<gssdk::SurfaceCreationParms,bool>
+            ((RPCHandler<gssdk::SurfaceCreationParms,bool> *)&(this->data).field_0x18,auVar1,param_2
+             ,param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7,
+             param_8,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f614c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f615c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>,std::__ndk1::allocator<reflect::RPCHandler<gssdk::SurfaceCreationParms,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003fa3f4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003fa41c to 003fa41f has its CatchHandler @ 003fa42c */
+  reflect::RPCHandler<int,bool>::RPCHandler<int,bool>
+            ((RPCHandler<int,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003faf58  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003faf80 to 003faf83 has its CatchHandler @ 003faf90 */
+  reflect::RPCHandler<int,bool>::RPCHandler<int,bool>
+            ((RPCHandler<int,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,
+             param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003fa4c8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003fa4d8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,bool>,std::__ndk1::allocator<reflect::RPCHandler<int,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f55f8  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+           *this,undefined1 param_1 [16],undefined4 *param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,char *param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,char *param_11,uint *param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *unaff_x19;
+  undefined8 unaff_x20;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar1 [16];
+  
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+  auVar1._8_4_ = *param_2;
+  auVar1._0_8_ = param_1._8_8_;
+  auVar1._12_4_ = 0;
+                    /* try { // try from 003f5620 to 003f5623 has its CatchHandler @ 003f5630 */
+  reflect::RPCHandler<int,gssdk::GuardianSurfaceData>::RPCHandler<int,gssdk::GuardianSurfaceData>
+            ((RPCHandler<int,gssdk::GuardianSurfaceData> *)&(this->data).field_0x18,auVar1,param_2,
+             param_3,param_4,param_5,unaff_x29,unaff_x30,unaff_x20,unaff_x19,param_6,param_7,param_8
+             ,param_9,param_10,param_11,param_12);
+  return;
+}
+
+
+// ==== 003f56cc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f56dc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>,std::__ndk1::allocator<reflect::RPCHandler<int,gssdk::GuardianSurfaceData>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f2aac  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f2ad4 to 003f2ad7 has its CatchHandler @ 003f2ae4 */
+  reflect::RPCHandler<int,int>::RPCHandler<int,int>
+            ((RPCHandler<int,int> *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,param_4
+             ,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f2b80  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f2b90  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,int>,std::__ndk1::allocator<reflect::RPCHandler<int,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f2518  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f2540 to 003f2543 has its CatchHandler @ 003f2550 */
+  reflect::RPCHandler<int,reflect::NoResponse>::RPCHandler<int,reflect::NoResponse>
+            ((RPCHandler<int,reflect::NoResponse> *)&(this->data).field_0x18,param_2,(ulong)*param_3
+             ,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f37c0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f37e8 to 003f37eb has its CatchHandler @ 003f37f8 */
+  reflect::RPCHandler<int,reflect::NoResponse>::RPCHandler<int,reflect::NoResponse>
+            ((RPCHandler<int,reflect::NoResponse> *)&(this->data).field_0x18,param_2,(ulong)*param_3
+             ,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f49a4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f49cc to 003f49cf has its CatchHandler @ 003f49dc */
+  reflect::RPCHandler<int,reflect::NoResponse>::RPCHandler<int,reflect::NoResponse>
+            ((RPCHandler<int,reflect::NoResponse> *)&(this->data).field_0x18,param_2,(ulong)*param_3
+             ,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f25ec  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f25fc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<int,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<int,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f91a4  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f91cc to 003f91cf has its CatchHandler @ 003f91dc */
+  reflect::RPCHandler<reflect::Void,bool>::RPCHandler<reflect::Void,bool>
+            ((RPCHandler<reflect::Void,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,
+             param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f9278  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f9288  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,bool>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f3054  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f307c to 003f307f has its CatchHandler @ 003f308c */
+  reflect::RPCHandler<reflect::Void,reflect::NoResponse>::
+  RPCHandler<reflect::Void,reflect::NoResponse>
+            ((RPCHandler<reflect::Void,reflect::NoResponse> *)&(this->data).field_0x18,param_2,
+             (ulong)*param_3,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f3668  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f3690 to 003f3693 has its CatchHandler @ 003f36a0 */
+  reflect::RPCHandler<reflect::Void,reflect::NoResponse>::
+  RPCHandler<reflect::Void,reflect::NoResponse>
+            ((RPCHandler<reflect::Void,reflect::NoResponse> *)&(this->data).field_0x18,param_2,
+             (ulong)*param_3,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f3714  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f373c to 003f373f has its CatchHandler @ 003f374c */
+  reflect::RPCHandler<reflect::Void,reflect::NoResponse>::
+  RPCHandler<reflect::Void,reflect::NoResponse>
+            ((RPCHandler<reflect::Void,reflect::NoResponse> *)&(this->data).field_0x18,param_2,
+             (ulong)*param_3,param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f3128  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f3138  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<reflect::Void,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<reflect::Void,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f8034  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f805c to 003f805f has its CatchHandler @ 003f806c */
+  reflect::
+  RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+  ::
+  RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+            ((RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>
+              *)&(this->data).field_0x18,param_2,(ulong)*param_3,param_3,param_4,param_5,param_6,
+             param_7);
+  return;
+}
+
+
+// ==== 003f8108  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f8118  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>::~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>,std::__ndk1::allocator<reflect::RPCHandler<std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>,reflect::NoResponse>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f74bc  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f74e4 to 003f74e7 has its CatchHandler @ 003f74f4 */
+  reflect::RPCHandler<unsigned_int,bool>::RPCHandler<unsigned_int,bool>
+            ((RPCHandler<unsigned_int,bool> *)&(this->data).field_0x18,param_2,(ulong)*param_3,
+             param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f7590  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f75a0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_int,bool>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_int,bool>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 003f860c  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  size=56
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+           *this,undefined8 param_1,char *param_2,uint *param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  (this->data).offset_0x0 = 0;
+  (this->data).offset_0x8 = 0;
+  this->vftablePtr = &vftable;
+                    /* try { // try from 003f8634 to 003f8637 has its CatchHandler @ 003f8644 */
+  reflect::RPCHandler<unsigned_long,int>::RPCHandler<unsigned_long,int>
+            ((RPCHandler<unsigned_long,int> *)&(this->data).field_0x18,param_2,(ulong)*param_3,
+             param_3,param_4,param_5,param_6,param_7);
+  return;
+}
+
+
+// ==== 003f86e0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  size=16
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  return;
+}
+
+
+// ==== 003f86f0  std::__ndk1::__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>::~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>  size=48
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+::
+~__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+          (__shared_ptr_emplace<reflect::RPCHandler<unsigned_long,int>,std::__ndk1::allocator<reflect::RPCHandler<unsigned_long,int>>>
+           *this)
+
+{
+  this->vftablePtr = &vftable;
+  __shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+  ::
+  ~__shared_ptr_pointer<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*,void(*)(OSSDK::UnifiedTelemetry::v6::ITelemetryEvent*),std::__ndk1::allocator<OSSDK::UnifiedTelemetry::v6::ITelemetryEvent>>
+            ();
+  operator_delete(this);
+  return;
+}
+
+
+// ==== 002ef0a4  std::__ndk1::__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>::__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>  size=80
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>
+::
+__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>
+          (__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>
+           *this,undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *puVar1;
+  undefined1 in_q0 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  this->vftablePtr =
+       (__shared_ptr_pointer<OSSDK::Input::v1::IInputHub*,void(*)(OSSDK::Input::v1::IInputHub*),std::__ndk1::allocator<OSSDK::Input::v1::IInputHub>>_vftable
+        *)param_1._0_8_;
+                    /* try { // try from 002ef0c4 to 002ef0cb has its CatchHandler @ 002ef0f4 */
+  puVar1 = (undefined8 *)
+           operator_new(in_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,0x28,param_1._0_8_,
+                        param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+  puVar1[2] = 0;
+  puVar1[3] = param_1._0_8_;
+  puVar1[4] = param_1._8_8_;
+  *puVar1 = &vftable;
+  puVar1[1] = 0;
+  (this->data).offset_0x0 = puVar1;
+  return;
+}
+
+
+// ==== 002f7ec0  std::__ndk1::__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>::__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>  size=80
+
+void __thiscall
+std::__ndk1::
+__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>
+::
+__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>
+          (__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>
+           *this,undefined1 param_1 [16],undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 *param_9,undefined8 param_10,undefined8 param_11,undefined8 param_12,
+          undefined8 param_13,undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  undefined8 *puVar1;
+  undefined1 in_q0 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  this->vftablePtr =
+       (__shared_ptr_pointer<OSSDK::Preferences::v4::IPreferencesManager*,void(*)(OSSDK::Preferences::v4::IPreferencesManager*),std::__ndk1::allocator<OSSDK::Preferences::v4::IPreferencesManager>>_vftable
+        *)param_1._0_8_;
+                    /* try { // try from 002f7ee0 to 002f7ee7 has its CatchHandler @ 002f7f10 */
+  puVar1 = (undefined8 *)
+           operator_new(in_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,0x28,param_1._0_8_,
+                        param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+  puVar1[2] = 0;
+  puVar1[3] = param_1._0_8_;
+  puVar1[4] = param_1._8_8_;
+  *puVar1 = &vftable;
+  puVar1[1] = 0;
+  (this->data).offset_0x0 = puVar1;
   return;
 }
 

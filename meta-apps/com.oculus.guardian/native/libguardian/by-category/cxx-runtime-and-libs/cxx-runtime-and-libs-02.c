@@ -1,93 +1,2633 @@
-// cxx-runtime-and-libs part 2 of 35. Verbatim Ghidra output, regrouped; see ../INDEX.md.
+// cxx-runtime-and-libs part 2 of 62. Verbatim Ghidra output, regrouped; see ../INDEX.md.
 // Names below are inferred (research/NAMING.md), not Meta symbols.
 // Functions:
+//   0040df90  Eigen::operator<<  [symbol]
+//   00485270  Eigen::operator<<  [symbol]
+//   00489a68  Eigen::operator<<  [symbol]
+//   00304874  Guardian::S3TrackingLostTick  [checklist]
+//   003049ec  Guardian::S3Enter  [checklist]
+//   00304ac8  Guardian::S4ProlongedTrackingLossTick  [checklist]
+//   00304bc4  Guardian::S4Enter  [checklist]
+//   00304efc  Guardian::S6OsDialogTick  [checklist]
+//   00304fc4  Guardian::S6Enter  [checklist]
+//   0030f84c  Guardian::BlackS3TrackingLostTick  [checklist]
+//   0030f9a4  Guardian::BlackS3Enter  [checklist]
+//   0030fb0c  Guardian::BlackS4ProlongedTrackingLossTick  [checklist]
+//   0030fbe4  Guardian::BlackS4Enter  [checklist]
+//   00354a14  Guardian::RoomCaptureDialogResultHandling  [checklist]
+//   0036fbf4  Guardian::FloorHeightOnEnteringFloorStep  [checklist]
+//   0037105c  Guardian::SetupEntryChooseFirstStep  [checklist]
+//   003792f4  Guardian::SetupTelemetryEdge  [checklist]
+//   003d3a3c  Guardian::WarningMachineW0Tick  [checklist]
+//   002f91fc  GuardianDataInjectionMgr__OVR::Guardian::GuardianDataInjectionMgr::vfunction4  [source]
 //   002f9994  GuardianDataInjectionMgr__FUN_002f9994  [neighbor]
-//   002f9ba4  GuardianDataInjectionMgr__FUN_002f9ba4  [source]
+//   002f9ba4  GuardianDataInjectionMgr__src_GuardianDataInjectionMgr__002f9ba4  [source]
 //   002fa834  GuardianEvents::PublishBoundaryOutlines  [checklist]
 //   00337124  GuardianMemory::OverridePressureLevel  [checklist]
 //   003373a4  GuardianMemory::StepPressure  [checklist]
-//   00337288  GuardianMemoryPressureHandler__FUN_00337288  [neighbor]
-//   003372f4  GuardianMemoryPressureHandler__FUN_003372f4  [neighbor]
-//   003372fc  GuardianMemoryPressureHandler__FUN_003372fc  [neighbor]
-//   004a1904  HandleSpecialValues  [symbol]
-//   0048ac84  Hash128  [symbol]
-//   0040c9ec  IOFormat  [symbol]
-//   00496384  Init  [symbol]
-//   00430430  InitFunctionPointers  [symbol]
-//   00477b18  InitTypeInfo  [symbol]
-//   00478cf0  InitTypeInfoDerived  [symbol]
-//   00479d10  InitTypeInfoDerived  [symbol]
-//   00479eec  InitTypeInfoDerived  [symbol]
-//   0047a038  InitTypeInfoDerived  [symbol]
-//   0047a184  InitTypeInfoDerived  [symbol]
-//   0047a2d0  InitTypeInfoDerived  [symbol]
-//   0047a41c  InitTypeInfoDerived  [symbol]
-//   0047a614  InitTypeInfoDerived  [symbol]
-//   0047a7f0  InitTypeInfoDerived  [symbol]
-//   0047b450  InitTypeInfoDerived  [symbol]
-//   00497a1c  InstallFailureFunction  [symbol]
-//   004a6cc4  IsClamped  [symbol]
-//   004208a0  IsComponentSupported  [symbol]
-//   00496348  LogMessage  [symbol]
-//   0049680c  LogMessage  [symbol]
-//   00496e5c  LogMessage  [symbol]
-//   00496e74  LogMessage  [symbol]
-//   00496e88  LogMessage  [symbol]
-//   00496f4c  LogMessage  [symbol]
-//   004970ac  LogMessage  [symbol]
-//   00496238  LogStream  [symbol]
-//   00498d30  LogToStderr  [symbol]
-//   0049c150  MakeCheckOpString<int,int>  [symbol]
-//   004976bc  MaybeLogToEmail  [symbol]
-//   004a751c  Multiply  [symbol]
-//   004a5b00  MultiplyByPowerOfTen  [symbol]
-//   004a6144  MultiplyByUInt32  [symbol]
-//   004a6208  MultiplyByUInt64  [symbol]
-//   00497138  MutexLock  [symbol]
-//   0047c40c  NoDestructorNonLiteralBase<char_const(&)[10],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   0047c2dc  NoDestructorNonLiteralBase<char_const(&)[11],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   0047c65c  NoDestructorNonLiteralBase<char_const(&)[34],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   0047c6f4  NoDestructorNonLiteralBase<char_const(&)[43],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   0047c78c  NoDestructorNonLiteralBase<char_const(&)[46],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   0047c374  NoDestructorNonLiteralBase<char_const(&)[8],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  [symbol]
-//   00408ad8  PlainObjectBase<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double,double>,Eigen::Matrix<double,3,-1,0,3,-1>const,Eigen::Replicate<Eigen::Matrix<double,3,1,0,3,1>,1,-1>const>>  [symbol]
-//   00408168  PlainObjectBase<Eigen::Matrix<double,-1,-1,0,-1,-1>>  [symbol]
-//   004a6b70  PlusCompare  [symbol]
-//   0040cbc4  Quat  [symbol]
-//   0043519c  ReadFloatsFromJsonArray  [symbol]
-//   004352c8  ReadFloatsFromJsonArray  [symbol]
-//   00435998  ReadGuardianObbFromJson  [symbol]
-//   00435b10  ReadGuardianObbFromJson  [symbol]
-//   00441c74  ReadHolder  [symbol]
-//   00441c80  ReadHolder  [symbol]
-//   00441d28  ReadHolder  [symbol]
-//   00441d84  ReadHolder  [symbol]
-//   00441d9c  ReadHolder  [symbol]
-//   00441ebc  ReadHolder  [symbol]
-//   00443070  ReadHolder  [symbol]
-//   0044307c  ReadHolder  [symbol]
-//   00443124  ReadHolder  [symbol]
-//   00443180  ReadHolder  [symbol]
-//   00443198  ReadHolder  [symbol]
-//   004432b8  ReadHolder  [symbol]
-//   00435c00  ReadOrientedBox2dFromJson  [symbol]
-//   00436058  ReadOrientexBox2dFromJson  [symbol]
-//   00436ac4  ReadPosefArrayFromJson  [symbol]
-//   00436d08  ReadPosefArrayFromJson  [symbol]
-//   0043575c  ReadPosefFromJson  [symbol]
-//   004358c8  ReadPosefFromJson  [symbol]
-//   00435594  ReadQuatfFromJson  [symbol]
-//   004356c0  ReadQuatfFromJson  [symbol]
-//   00436564  ReadRectfFromJson  [symbol]
-//   004366b0  ReadRectfFromJson  [symbol]
-//   00436734  ReadUint32ArrayFromJson  [symbol]
-//   00436948  ReadUint32ArrayFromJson  [symbol]
-//   00436e78  ReadVector3fArrayFromJson  [symbol]
-//   00437140  ReadVector3fArrayFromJson  [symbol]
-//   004353cc  ReadVector3fFromJson  [symbol]
-//   004354f0  ReadVector3fFromJson  [symbol]
-//   0049c0f8  ReaderMutexLock  [symbol]
-//   004979c4  RecordCrashReason  [symbol]
+//   00378654  GuardianStatsMgr::PrintStats  [checklist]
+//   004942ac  IPCVtable::ipc_CallServerOneWayRPC::{lambda(unsigned_int,unsigned_char_const*,int)#1}::__invoke  [symbol]
+//   00494278  IPCVtable::ipc_CallServerRPC2::{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*)#1}::__invoke  [symbol]
+//   00494244  IPCVtable::ipc_CallServerRPC::{lambda(unsigned_int,unsigned_char_const*,int,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   004942e0  IPCVtable::ipc_CallServerRPCAsync::{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*,void(*)(ipcMemoryHelperBase,void*),ipcMemoryHelperBase*)#1}::__invoke  [symbol]
+//   00494d70  IPCVtable::ipc_CheckClientPermission::{lambda(unsigned_int,unsigned_int,char_const*)#1}::__invoke  [symbol]
+//   004941a8  IPCVtable::ipc_ConnectToServer::{lambda(char_const*,char_const,char_const)#1}::__invoke  [symbol]
+//   004941dc  IPCVtable::ipc_ConnectToServerExt::{lambda(ipcConnectToServerParms_const*)#1}::__invoke  [symbol]
+//   00494210  IPCVtable::ipc_DisconnectFromServer::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   004944b4  IPCVtable::ipc_EnableServerStateGroup::{lambda(unsigned_int,unsigned_int,unsigned_int,bool)#1}::__invoke  [symbol]
+//   004940a4  IPCVtable::ipc_EnsureServiceStarted::{lambda(char_const*,char_const)#1}::__invoke  [symbol]
+//   004940d8  IPCVtable::ipc_EnsureServiceStartedAsUser::{lambda(char_const*,char_const,ipcEnsureServiceStartedUser)#1}::__invoke  [symbol]
+//   0049485c  IPCVtable::ipc_FinalizeClientState::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494d3c  IPCVtable::ipc_FinalizeServerState::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494cd4  IPCVtable::ipc_GetBinderAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494d08  IPCVtable::ipc_GetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494dd8  IPCVtable::ipc_GetClientOptions::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   004948f8  IPCVtable::ipc_GetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   00494890  IPCVtable::ipc_GetClientStateHandle::{lambda(unsigned_int,char_const*)#1}::__invoke  [symbol]
+//   004948c4  IPCVtable::ipc_GetClientStateMaxSize::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494960  IPCVtable::ipc_GetConnectedClientPackageName::{lambda(unsigned_int,unsigned_int,char*,int&)#1}::__invoke  [symbol]
+//   0049506c  IPCVtable::ipc_GetCpuDurationNs::{lambda(unsigned_long,unsigned_long)#1}::__invoke  [symbol]
+//   00495038  IPCVtable::ipc_GetCpuTimestamp::{lambda()#1}::__invoke  [symbol]
+//   00495128  IPCVtable::ipc_GetCurrentCallId::{lambda(unsigned_long)#1}::__invoke  [symbol]
+//   00494348  IPCVtable::ipc_GetCustomClientData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   00494314  IPCVtable::ipc_GetCustomServerData::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   00494b34  IPCVtable::ipc_GetFdAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494b68  IPCVtable::ipc_GetFdAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494070  IPCVtable::ipc_GetRuntimeVersion::{lambda()#1}::__invoke  [symbol]
+//   004943e4  IPCVtable::ipc_GetServerState::{lambda(unsigned_int,char_const*)#1}::__invoke  [symbol]
+//   004947c0  IPCVtable::ipc_GetServerStateBegin::{lambda(unsigned_int,unsigned_int&,IPCVtable::ipc_GetServerStateBegin)#1}::__invoke  [symbol]
+//   004946f0  IPCVtable::ipc_GetServerStateCopy::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   004947f4  IPCVtable::ipc_GetServerStateEnd::{lambda(unsigned_int,unsigned_int,bool&)#1}::__invoke  [symbol]
+//   00494e74  IPCVtable::ipc_GetServerStateGroupId::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494724  IPCVtable::ipc_GetServerStateHistoryCopy::{lambda(unsigned_int,unsigned_int&,unsigned_char*,int&)#1}::__invoke  [symbol]
+//   00494688  IPCVtable::ipc_GetServerStateHistoryIndex::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   0049478c  IPCVtable::ipc_GetServerStateHistorySize::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494758  IPCVtable::ipc_GetServerStateMaxSize::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   00494e40  IPCVtable::ipc_GetServerStateName::{lambda(unsigned_int,char*,int&)#1}::__invoke  [symbol]
+//   00494480  IPCVtable::ipc_GetServerStateWithGroup::{lambda(unsigned_int,char_const*,unsigned_int)#1}::__invoke  [symbol]
+//   00494c04  IPCVtable::ipc_GetSurfaceAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494c38  IPCVtable::ipc_GetSurfaceAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494f64  IPCVtable::ipc_GetTimestamp::{lambda()#1}::__invoke  [symbol]
+//   00494018  IPCVtable::ipc_Initialize::{lambda(ipcInitParms_const*)#1}::__invoke  [symbol]
+//   00494edc  IPCVtable::ipc_IsClientConnected::{lambda(unsigned_int)#1}::__invoke  [symbol]
+//   004950c0  IPCVtable::ipc_IsRpcTracingActive::{lambda()#1}::__invoke  [symbol]
+//   004950f4  IPCVtable::ipc_IsRpcTracingForbidden::{lambda()#1}::__invoke  [symbol]
+//   004946bc  IPCVtable::ipc_IsServerStateWithHistory::{lambda(unsigned_int,bool&)#1}::__invoke  [symbol]
+//   00494f10  IPCVtable::ipc_IsThisRpcSampled::{lambda(unsigned_long)#1}::__invoke  [symbol]
+//   00494a98  IPCVtable::ipc_PollClientEvent2::{lambda(unsigned_int,ipcMemoryHelperBase*,bool)#1}::__invoke  [symbol]
+//   004949fc  IPCVtable::ipc_PollClientEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke  [symbol]
+//   00494a64  IPCVtable::ipc_PollClientPrivateEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke  [symbol]
+//   00495190  IPCVtable::ipc_PopRpcTracingContext::{lambda()#1}::__invoke  [symbol]
+//   004949c8  IPCVtable::ipc_PostClientEvent::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  [symbol]
+//   00494a30  IPCVtable::ipc_PostClientPrivateEvent::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  [symbol]
+//   0049515c  IPCVtable::ipc_PushRpcTracingContext::{lambda(bool,unsigned_long)#1}::__invoke  [symbol]
+//   004950a0  IPCVtable::ipc_RecordRpcPerformance2::{lambda(RpcPerformanceSample_const&)#1}::__invoke  [symbol]
+//   00494f44  IPCVtable::ipc_RecordRpcPerformance::{lambda(unsigned_int,char_const*,unsigned_long,unsigned_long,unsigned_long,unsigned_long,unsigned_long)#1}::__invoke  [symbol]
+//   00494828  IPCVtable::ipc_RegisterClientState::{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke  [symbol]
+//   0049410c  IPCVtable::ipc_RegisterServer::{lambda(char_const*,char_const,void(*)(void*,unsigned_int,unsigned_int,unsigned_char_const*,int,void(*)(char_const*,unsigned_char_const,int),char_const*),char_const*)#1}::__invoke  [symbol]
+//   00494140  IPCVtable::ipc_RegisterServerExt::{lambda(ipcRegisterServerParms_const*)#1}::__invoke  [symbol]
+//   004943b0  IPCVtable::ipc_RegisterServerState::{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke  [symbol]
+//   00494418  IPCVtable::ipc_RegisterServerStateWithGroup::{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int)#1}::__invoke  [symbol]
+//   0049444c  IPCVtable::ipc_RegisterServerStateWithHistory::{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int,int)#1}::__invoke  [symbol]
+//   00494994  IPCVtable::ipc_RegisterServerSystemEventHandler::{lambda(unsigned_int,void(*)(unsigned_int,ipcSystemEventType,void_const*,unsigned_long,void*),void_const*)#1}::__invoke  [symbol]
+//   00494ea8  IPCVtable::ipc_ServerConfigSetServerStateCapacity::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   00494c6c  IPCVtable::ipc_SetBinderAsClient::{lambda(unsigned_int,unsigned_int,void_const*)#1}::__invoke  [symbol]
+//   00494ca0  IPCVtable::ipc_SetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int,void_const*)#1}::__invoke  [symbol]
+//   00495018  IPCVtable::ipc_SetClientBuildType::{lambda(unsigned_int,buildType)#1}::__invoke  [symbol]
+//   00494da4  IPCVtable::ipc_SetClientOptions::{lambda(unsigned_int,unsigned_int)#1}::__invoke  [symbol]
+//   0049492c  IPCVtable::ipc_SetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  [symbol]
+
+// ==== 0040df90  Eigen::operator<<  size=468
+
+/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >&
+   Eigen::TEMPNAMEPLACEHOLDERVALUE(std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
+   >&, Eigen::DenseBase<Eigen::Matrix<double, 3, 1, 0, 3, 1> > const&) */
+
+basic_ostream<char,std::__ndk1::char_traits<char>> *
+Eigen::operator<<(undefined1 param_1_00 [16],undefined8 param_2_00,undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,basic_ostream<char,std::__ndk1::char_traits<char>> *param_9,
+                 long param_10,undefined8 param_11,undefined8 param_12,undefined8 param_13,
+                 undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  basic_ostream<char,std::__ndk1::char_traits<char>> *pbVar2;
+  ulong *puVar3;
+  ulong *puVar4;
+  ulong *puVar5;
+  ulong *puVar6;
+  ulong *puVar7;
+  undefined1 auVar8 [16];
+  ulong local_190 [2];
+  void *local_180;
+  ulong local_178 [2];
+  void *local_168;
+  ulong local_160 [2];
+  void *local_150;
+  ulong local_148 [2];
+  void *local_138;
+  ulong local_130 [2];
+  void *local_120;
+  ulong local_118 [2];
+  void *local_108;
+  IOFormat local_100 [16];
+  void *local_f0;
+  byte local_e8;
+  void *local_d8;
+  byte local_d0;
+  void *local_c0;
+  byte local_b8;
+  void *local_a8;
+  byte local_a0;
+  void *local_90;
+  byte local_88;
+  void *local_78;
+  byte local_70;
+  void *local_60;
+  long local_48;
+  
+  lVar1 = tpidr_el0;
+  local_48 = *(long *)(lVar1 + 0x28);
+  auVar8 = FUN_002ca5f0(param_1_00,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                        local_118," ",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040dfcc to 0040dfdb has its CatchHandler @ 0040e254 */
+  auVar8 = FUN_002ca5f0(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_130,
+                        "\n",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040dfdc to 0040dfeb has its CatchHandler @ 0040e23c */
+  auVar8 = FUN_002ca5f0(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_148,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040dfec to 0040dffb has its CatchHandler @ 0040e224 */
+  auVar8 = FUN_002ca5f0(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_160,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040dffc to 0040e00b has its CatchHandler @ 0040e20c */
+  auVar8 = FUN_002ca5f0(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_178,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040e00c to 0040e01f has its CatchHandler @ 0040e1f4 */
+  auVar8 = FUN_002ca5f0(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_190,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 0040e020 to 0040e04f has its CatchHandler @ 0040e1dc */
+  puVar3 = local_118;
+  puVar4 = local_130;
+  puVar5 = local_148;
+  puVar6 = local_160;
+  puVar7 = local_178;
+  auVar8 = IOFormat::IOFormat(auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                              local_100,0xffffffff,0,(byte *)puVar3,(byte *)puVar4,(byte *)puVar5,
+                              (byte *)puVar6,(byte *)puVar7,(byte *)local_190,(IOFormat)0x20);
+                    /* try { // try from 0040e050 to 0040e05f has its CatchHandler @ 0040e164 */
+  pbVar2 = internal::print_matrix<Eigen::Matrix<double,3,1,0,3,1>>
+                     (auVar8,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
+                      param_10,(basic_ostream<char,std::__ndk1::char_traits<char>> *)local_100,
+                      (ulong)puVar3,(long)puVar4,(ulong)puVar5,puVar6,puVar7);
+  if ((local_70 & 1) != 0) {
+    operator_delete(local_60);
+  }
+  if ((local_88 & 1) != 0) {
+    operator_delete(local_78);
+  }
+  if ((local_a0 & 1) != 0) {
+    operator_delete(local_90);
+  }
+  if ((local_b8 & 1) != 0) {
+    operator_delete(local_a8);
+  }
+  if ((local_d0 & 1) != 0) {
+    operator_delete(local_c0);
+  }
+  if ((local_e8 & 1) != 0) {
+    operator_delete(local_d8);
+  }
+  if (((byte)local_100[0] & 1) != 0) {
+    operator_delete(local_f0);
+  }
+  if (((byte)local_190[0] & 1) != 0) {
+    operator_delete(local_180);
+  }
+  if (((byte)local_178[0] & 1) != 0) {
+    operator_delete(local_168);
+  }
+  if (((byte)local_160[0] & 1) != 0) {
+    operator_delete(local_150);
+  }
+  if (((byte)local_148[0] & 1) != 0) {
+    operator_delete(local_138);
+  }
+  if (((byte)local_130[0] & 1) != 0) {
+    operator_delete(local_120);
+  }
+  if (((byte)local_118[0] & 1) != 0) {
+    operator_delete(local_108);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_48) {
+    return pbVar2;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00485270  Eigen::operator<<  size=468
+
+/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >&
+   Eigen::TEMPNAMEPLACEHOLDERVALUE(std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
+   >&, Eigen::DenseBase<Eigen::Transpose<Eigen::Matrix<float, 4, 1, 0, 4, 1> > > const&) */
+
+basic_ostream<char,std::__ndk1::char_traits<char>> *
+Eigen::operator<<(undefined1 param_1_00 [16],undefined8 param_2_00,undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,basic_ostream<char,std::__ndk1::char_traits<char>> *param_9,
+                 undefined8 *param_10,undefined8 param_11,undefined8 param_12,undefined8 param_13,
+                 undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  basic_ostream<char,std::__ndk1::char_traits<char>> *pbVar3;
+  ulong *puVar4;
+  ulong *puVar5;
+  ulong *puVar6;
+  ulong *puVar7;
+  ulong *puVar8;
+  undefined1 (*pauVar9) [16];
+  ulong local_190 [2];
+  void *local_180;
+  ulong local_178 [2];
+  void *local_168;
+  ulong local_160 [2];
+  void *local_150;
+  ulong local_148 [2];
+  void *local_138;
+  ulong local_130 [2];
+  void *local_120;
+  ulong local_118 [2];
+  void *local_108;
+  undefined8 local_100;
+  undefined8 uStack_f8;
+  IOFormat local_f0 [16];
+  void *local_e0;
+  byte local_d8;
+  void *local_c8;
+  byte local_c0;
+  void *local_b0;
+  byte local_a8;
+  void *local_98;
+  byte local_90;
+  void *local_80;
+  byte local_78;
+  void *local_68;
+  byte local_60;
+  void *local_50;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pauVar9 = (undefined1 (*) [16])*param_10;
+  uStack_f8 = *(undefined8 *)(*pauVar9 + 8);
+  local_100 = *(undefined8 *)*pauVar9;
+  auVar2 = FUN_002ca5f0(*pauVar9,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                        local_118," ",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 004852b0 to 004852bf has its CatchHandler @ 00485534 */
+  auVar2 = FUN_002ca5f0(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_130,
+                        "\n",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 004852c0 to 004852cf has its CatchHandler @ 0048551c */
+  auVar2 = FUN_002ca5f0(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_148,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 004852d0 to 004852df has its CatchHandler @ 00485504 */
+  auVar2 = FUN_002ca5f0(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_160,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 004852e0 to 004852ef has its CatchHandler @ 004854ec */
+  auVar2 = FUN_002ca5f0(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_178,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 004852f0 to 00485303 has its CatchHandler @ 004854d4 */
+  auVar2 = FUN_002ca5f0(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,local_190,
+                        "",param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00485304 to 00485333 has its CatchHandler @ 004854bc */
+  puVar4 = local_118;
+  puVar5 = local_130;
+  puVar6 = local_148;
+  puVar7 = local_160;
+  puVar8 = local_178;
+  auVar2 = IOFormat::IOFormat(auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,
+                              local_f0,0xffffffff,0,(byte *)puVar4,(byte *)puVar5,(byte *)puVar6,
+                              (byte *)puVar7,(byte *)puVar8,(byte *)local_190,(IOFormat)0x20);
+                    /* try { // try from 00485334 to 00485343 has its CatchHandler @ 00485444 */
+  pbVar3 = internal::print_matrix<Eigen::Matrix<float,1,4,1,1,4>>
+                     (auVar2,param_2_00,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
+                      (float *)&local_100,
+                      (basic_ostream<char,std::__ndk1::char_traits<char>> *)local_f0,(ulong)puVar4,
+                      (long)puVar5,(ulong)puVar6,puVar7,puVar8);
+  if ((local_60 & 1) != 0) {
+    operator_delete(local_50);
+  }
+  if ((local_78 & 1) != 0) {
+    operator_delete(local_68);
+  }
+  if ((local_90 & 1) != 0) {
+    operator_delete(local_80);
+  }
+  if ((local_a8 & 1) != 0) {
+    operator_delete(local_98);
+  }
+  if ((local_c0 & 1) != 0) {
+    operator_delete(local_b0);
+  }
+  if ((local_d8 & 1) != 0) {
+    operator_delete(local_c8);
+  }
+  if (((byte)local_f0[0] & 1) != 0) {
+    operator_delete(local_e0);
+  }
+  if (((byte)local_190[0] & 1) != 0) {
+    operator_delete(local_180);
+  }
+  if (((byte)local_178[0] & 1) != 0) {
+    operator_delete(local_168);
+  }
+  if (((byte)local_160[0] & 1) != 0) {
+    operator_delete(local_150);
+  }
+  if (((byte)local_148[0] & 1) != 0) {
+    operator_delete(local_138);
+  }
+  if (((byte)local_130[0] & 1) != 0) {
+    operator_delete(local_120);
+  }
+  if (((byte)local_118[0] & 1) != 0) {
+    operator_delete(local_108);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return pbVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00489a68  Eigen::operator<<  size=476
+
+/* std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char> >&
+   Eigen::TEMPNAMEPLACEHOLDERVALUE(std::__ndk1::basic_ostream<char, std::__ndk1::char_traits<char>
+   >&, Eigen::DenseBase<Eigen::Transpose<Eigen::Matrix<double, 4, 1, 0, 4, 1> > > const&) */
+
+basic_ostream<char,std::__ndk1::char_traits<char>> *
+Eigen::operator<<(undefined1 param_1_00 [16],undefined1 param_2_00 [16],undefined8 param_3,
+                 undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+                 undefined8 param_8,basic_ostream<char,std::__ndk1::char_traits<char>> *param_9,
+                 long *param_10,undefined8 param_11,undefined8 param_12,undefined8 param_13,
+                 undefined8 param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  basic_ostream<char,std::__ndk1::char_traits<char>> *pbVar3;
+  ulong *puVar4;
+  ulong *puVar5;
+  ulong *puVar6;
+  ulong *puVar7;
+  ulong *puVar8;
+  undefined8 *puVar9;
+  undefined8 uVar10;
+  ulong local_1a8 [2];
+  void *local_198;
+  ulong local_190 [2];
+  void *local_180;
+  ulong local_178 [2];
+  void *local_168;
+  ulong local_160 [2];
+  void *local_150;
+  ulong local_148 [2];
+  void *local_138;
+  ulong local_130 [2];
+  void *local_120;
+  IOFormat local_118 [16];
+  void *local_108;
+  byte local_100;
+  void *local_f0;
+  byte local_e8;
+  void *local_d8;
+  byte local_d0;
+  void *local_c0;
+  byte local_b8;
+  void *local_a8;
+  byte local_a0;
+  void *local_90;
+  byte local_88;
+  void *local_78;
+  undefined8 local_60;
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined8 uStack_48;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  puVar9 = (undefined8 *)*param_10;
+  uStack_58 = puVar9[1];
+  uVar10 = *puVar9;
+  uStack_48 = puVar9[3];
+  uStack_50 = *(undefined8 *)*(undefined1 (*) [16])(puVar9 + 2);
+  local_60 = uVar10;
+  auVar2 = FUN_002ca5f0(*(undefined1 (*) [16])(puVar9 + 2),uVar10,param_3,param_4,param_5,param_6,
+                        param_7,param_8,local_130," ",param_11,param_12,param_13,param_14,param_15,
+                        param_16);
+                    /* try { // try from 00489ab0 to 00489abf has its CatchHandler @ 00489d34 */
+  auVar2 = FUN_002ca5f0(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,local_148,"\n"
+                        ,param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00489ac0 to 00489acf has its CatchHandler @ 00489d1c */
+  auVar2 = FUN_002ca5f0(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,local_160,"",
+                        param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00489ad0 to 00489adf has its CatchHandler @ 00489d04 */
+  auVar2 = FUN_002ca5f0(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,local_178,"",
+                        param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00489ae0 to 00489aef has its CatchHandler @ 00489cec */
+  auVar2 = FUN_002ca5f0(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,local_190,"",
+                        param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00489af0 to 00489b03 has its CatchHandler @ 00489cd4 */
+  auVar2 = FUN_002ca5f0(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,local_1a8,"",
+                        param_11,param_12,param_13,param_14,param_15,param_16);
+                    /* try { // try from 00489b04 to 00489b33 has its CatchHandler @ 00489cbc */
+  puVar4 = local_130;
+  puVar5 = local_148;
+  puVar6 = local_160;
+  puVar7 = local_178;
+  puVar8 = local_190;
+  auVar2 = IOFormat::IOFormat(auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,
+                              local_118,0xffffffff,0,(byte *)puVar4,(byte *)puVar5,(byte *)puVar6,
+                              (byte *)puVar7,(byte *)puVar8,(byte *)local_1a8,(IOFormat)0x20);
+                    /* try { // try from 00489b34 to 00489b43 has its CatchHandler @ 00489c44 */
+  pbVar3 = internal::print_matrix<Eigen::Matrix<double,1,4,1,1,4>>
+                     (auVar2,uVar10,param_3,param_4,param_5,param_6,param_7,param_8,param_9,
+                      &local_60,(basic_ostream<char,std::__ndk1::char_traits<char>> *)local_118,
+                      (ulong)puVar4,(long)puVar5,(ulong)puVar6,puVar7,puVar8);
+  if ((local_88 & 1) != 0) {
+    operator_delete(local_78);
+  }
+  if ((local_a0 & 1) != 0) {
+    operator_delete(local_90);
+  }
+  if ((local_b8 & 1) != 0) {
+    operator_delete(local_a8);
+  }
+  if ((local_d0 & 1) != 0) {
+    operator_delete(local_c0);
+  }
+  if ((local_e8 & 1) != 0) {
+    operator_delete(local_d8);
+  }
+  if ((local_100 & 1) != 0) {
+    operator_delete(local_f0);
+  }
+  if (((byte)local_118[0] & 1) != 0) {
+    operator_delete(local_108);
+  }
+  if (((byte)local_1a8[0] & 1) != 0) {
+    operator_delete(local_198);
+  }
+  if (((byte)local_190[0] & 1) != 0) {
+    operator_delete(local_180);
+  }
+  if (((byte)local_178[0] & 1) != 0) {
+    operator_delete(local_168);
+  }
+  if (((byte)local_160[0] & 1) != 0) {
+    operator_delete(local_150);
+  }
+  if (((byte)local_148[0] & 1) != 0) {
+    operator_delete(local_138);
+  }
+  if (((byte)local_130[0] & 1) != 0) {
+    operator_delete(local_120);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return pbVar3;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00304874  OVR::Guardian::EarlyPTTrackingLostPTState::vfunction3  size=376
+
+void __thiscall
+OVR::Guardian::EarlyPTTrackingLostPTState::vfunction3
+          (EarlyPTTrackingLostPTState *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  ~EarlyPTTrackingLostPTState *p_Var3;
+  vfunction6 *pvVar4;
+  ulong uVar5;
+  ulong uVar6;
+  char *pcVar7;
+  EarlyPTTrackingLostPTState_vftable *pEVar8;
+  deleting_destructor *pdVar9;
+  EarlyPTTrackingLostPTState_vftable *extraout_d0;
+  EarlyPTTrackingLostPTState_vftable *extraout_d0_00;
+  EarlyPTTrackingLostPTState_vftable *extraout_d0_01;
+  EarlyPTTrackingLostPTState_vftable *pEVar10;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 uVar11;
+  EarlyPTTrackingLostPTState_vftable *pEVar12;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined4 local_3c;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pEVar12 = this[3].vftablePtr;
+  this[2].vftablePtr =
+       (EarlyPTTrackingLostPTState_vftable *)
+       ((double)this[1].vftablePtr[4].vfunction6 - (double)pEVar12);
+  p_Var3 = this[1].vftablePtr[5].~EarlyPTTrackingLostPTState;
+  local_3c = 0;
+  (**(code **)(*(long *)p_Var3 + 0x160))
+            (p_Var3,&local_3c,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_)
+  ;
+  pvVar4 = this[1].vftablePtr[5].vfunction6;
+  (**(code **)(*(long *)pvVar4 + 0x60))(pvVar4,0x40);
+  uVar5 = (**(code **)(*(long *)this[1].vftablePtr[5].~EarlyPTTrackingLostPTState + 0x168))();
+  pEVar8 = this[1].vftablePtr;
+  pdVar9 = pEVar8[5].deleting_destructor;
+  pEVar10 = extraout_d0;
+  uVar11 = extraout_var;
+  if (pdVar9 == (deleting_destructor *)0x0) {
+LAB_00304940:
+    pcVar7 = "unmountEvent";
+  }
+  else {
+    uVar6 = (**(code **)(*(long *)pdVar9 + 0x18))(pdVar9);
+    if ((uVar6 & 1) == 0) {
+      pEVar8 = this[1].vftablePtr;
+      pEVar10 = extraout_d0_00;
+      uVar11 = extraout_var_00;
+      goto LAB_00304940;
+    }
+    uVar6 = (**(code **)(*(long *)this[1].vftablePtr[6].deleting_destructor + 0x70))();
+    pEVar10 = extraout_d0_01;
+    uVar11 = extraout_var_01;
+    if ((uVar6 & 1) == 0) {
+      if (((uVar5 & 0xff) == 0) || ((uVar5 & 0xff00) == 0)) {
+        if (((uVar5 & 0xff) == 0) || ((uVar5 & 0xff00) != 0)) {
+          uVar5 = (**(code **)(*(long *)this[1].vftablePtr[5].vfunction4 + 0x48))();
+          if ((uVar5 & 1) == 0) goto LAB_00304950;
+          pEVar10 = this[2].vftablePtr;
+          uVar11 = 0;
+          pEVar12 = (EarlyPTTrackingLostPTState_vftable *)0x3ff8000000000000;
+          if ((double)pEVar10 < 1.5) goto LAB_00304950;
+          pEVar8 = this[1].vftablePtr;
+          pcVar7 = "prolongedTrackingLossEvent";
+        }
+        else {
+          pEVar8 = this[1].vftablePtr;
+          pcVar7 = "gainedTrackingEvent";
+        }
+      }
+      else {
+        pEVar8 = this[1].vftablePtr;
+        pcVar7 = "relocalizingEvent";
+      }
+    }
+    else {
+      pEVar8 = this[1].vftablePtr;
+      pcVar7 = "osDialogDisplayingEvent";
+    }
+  }
+  auVar2._8_8_ = uVar11;
+  auVar2._0_8_ = pEVar10;
+  src_StateMachine__003dec5c
+            (auVar2,pEVar12,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pEVar8,pcVar7);
+LAB_00304950:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003049ec  OVR::Guardian::EarlyPTTrackingLostPTState::vfunction4  size=116
+
+void __thiscall
+OVR::Guardian::EarlyPTTrackingLostPTState::vfunction4
+          (EarlyPTTrackingLostPTState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,
+          undefined **param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 extraout_x1;
+  EarlyPTTrackingLostPTState_vftable *pEVar4;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pEVar4 = (EarlyPTTrackingLostPTState_vftable *)this[1].vftablePtr[4].vfunction6;
+  this[3].vftablePtr = pEVar4;
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = pEVar4;
+  auVar2 = FUN_002ca5f0(auVar2,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_40,
+                        "Headset Tracking Lost - force passthrough on without spinner",param_1._8_8_
+                        ,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  auVar3._8_8_ = in_register_00005048;
+  auVar3._0_8_ = in_d2;
+                    /* try { // try from 00304a24 to 00304a2b has its CatchHandler @ 00304a60 */
+  FUN_002eb95c(auVar2,in_d1,auVar3,in_d3,in_d4,in_d5,in_d6,in_d7,local_40,extraout_x1,
+               (undefined **)param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00304ac8  OVR::Guardian::EarlyPTTrackingLostLimboState::vfunction3  size=252
+
+void __thiscall
+OVR::Guardian::EarlyPTTrackingLostLimboState::vfunction3
+          (EarlyPTTrackingLostLimboState *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  ~EarlyPTTrackingLostLimboState *p_Var3;
+  vfunction6 *pvVar4;
+  ulong uVar5;
+  ulong uVar6;
+  char *pcVar7;
+  EarlyPTTrackingLostLimboState_vftable *pEVar8;
+  deleting_destructor *pdVar9;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 uVar10;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 uVar11;
+  EarlyPTTrackingLostLimboState_vftable *pEVar12;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined4 local_3c;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pEVar12 = this[3].vftablePtr;
+  this[2].vftablePtr =
+       (EarlyPTTrackingLostLimboState_vftable *)
+       ((double)this[1].vftablePtr[4].vfunction6 - (double)pEVar12);
+  p_Var3 = this[1].vftablePtr[5].~EarlyPTTrackingLostLimboState;
+  local_3c = 0;
+  (**(code **)(*(long *)p_Var3 + 0x160))
+            (p_Var3,&local_3c,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_)
+  ;
+  pvVar4 = this[1].vftablePtr[5].vfunction6;
+  (**(code **)(*(long *)pvVar4 + 0x68))(pvVar4,0x40);
+  uVar5 = (**(code **)(*(long *)this[1].vftablePtr[5].~EarlyPTTrackingLostLimboState + 0x168))();
+  pEVar8 = this[1].vftablePtr;
+  pdVar9 = pEVar8[5].deleting_destructor;
+  uVar10 = extraout_d0;
+  uVar11 = extraout_var;
+  if (pdVar9 == (deleting_destructor *)0x0) {
+LAB_00304b8c:
+    pcVar7 = "unmountEvent";
+  }
+  else {
+    uVar6 = (**(code **)(*(long *)pdVar9 + 0x18))(pdVar9);
+    uVar10 = extraout_d0_00;
+    uVar11 = extraout_var_00;
+    if ((uVar6 & 1) == 0) {
+      pEVar8 = this[1].vftablePtr;
+      goto LAB_00304b8c;
+    }
+    if (((uVar5 & 0xff) == 0) || ((uVar5 & 0xff00) != 0)) goto LAB_00304b9c;
+    pEVar8 = this[1].vftablePtr;
+    pcVar7 = "gainedTrackingEvent";
+  }
+  auVar2._8_8_ = uVar11;
+  auVar2._0_8_ = uVar10;
+  src_StateMachine__003dec5c
+            (auVar2,pEVar12,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pEVar8,pcVar7);
+LAB_00304b9c:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00304bc4  OVR::Guardian::EarlyPTTrackingLostLimboState::vfunction4  size=116
+
+void __thiscall
+OVR::Guardian::EarlyPTTrackingLostLimboState::vfunction4
+          (EarlyPTTrackingLostLimboState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,
+          undefined **param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 extraout_x1;
+  EarlyPTTrackingLostLimboState_vftable *pEVar4;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pEVar4 = (EarlyPTTrackingLostLimboState_vftable *)this[1].vftablePtr[4].vfunction6;
+  this[3].vftablePtr = pEVar4;
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = pEVar4;
+  auVar2 = FUN_002ca5f0(auVar2,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_40,
+                        "Headset TrackingLossDialog - VrShell pushing black",param_1._8_8_,param_2,
+                        param_3._0_8_,param_3._8_8_,param_4,param_5);
+  auVar3._8_8_ = in_register_00005048;
+  auVar3._0_8_ = in_d2;
+                    /* try { // try from 00304bfc to 00304c03 has its CatchHandler @ 00304c38 */
+  FUN_002eb95c(auVar2,in_d1,auVar3,in_d3,in_d4,in_d5,in_d6,in_d7,local_40,extraout_x1,
+               (undefined **)param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00304efc  OVR::Guardian::EarlyPTOSDialogDisplayingState::vfunction3  size=200
+
+void __thiscall
+OVR::Guardian::EarlyPTOSDialogDisplayingState::vfunction3
+          (EarlyPTOSDialogDisplayingState *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  ~EarlyPTOSDialogDisplayingState *p_Var2;
+  EarlyPTOSDialogDisplayingState_vftable *pEVar3;
+  ulong uVar4;
+  char *pcVar5;
+  deleting_destructor *pdVar6;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined1 auVar7 [16];
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  EarlyPTOSDialogDisplayingState_vftable *pEVar8;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined4 local_2c;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pEVar8 = this[3].vftablePtr;
+  this[2].vftablePtr =
+       (EarlyPTOSDialogDisplayingState_vftable *)
+       ((double)this[1].vftablePtr[4].vfunction6 - (double)pEVar8);
+  p_Var2 = this[1].vftablePtr[5].~EarlyPTOSDialogDisplayingState;
+  local_2c = 0;
+  auVar7 = (**(code **)(*(long *)p_Var2 + 0x160))
+                     (p_Var2,&local_2c,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,
+                      param_3._8_8_);
+  pEVar3 = this[1].vftablePtr;
+  pdVar6 = pEVar3[5].deleting_destructor;
+  if (pdVar6 == (deleting_destructor *)0x0) {
+LAB_00304f94:
+    pcVar5 = "unmountEvent";
+  }
+  else {
+    uVar4 = (**(code **)(*(long *)pdVar6 + 0x18))(pdVar6);
+    auVar7._8_8_ = extraout_var;
+    auVar7._0_8_ = extraout_d0;
+    if ((uVar4 & 1) == 0) {
+      pEVar3 = this[1].vftablePtr;
+      goto LAB_00304f94;
+    }
+    uVar4 = (**(code **)(*(long *)this[1].vftablePtr[6].deleting_destructor + 0x70))();
+    auVar7._8_8_ = extraout_var_00;
+    auVar7._0_8_ = extraout_d0_00;
+    if ((uVar4 & 1) != 0) goto LAB_00304fa0;
+    pEVar3 = this[1].vftablePtr;
+    pcVar5 = "osDialogNotDisplayingEvent";
+  }
+  src_StateMachine__003dec5c
+            (auVar7,pEVar8,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pEVar3,pcVar5);
+LAB_00304fa0:
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00304fc4  OVR::Guardian::EarlyPTOSDialogDisplayingState::vfunction4  size=116
+
+void __thiscall
+OVR::Guardian::EarlyPTOSDialogDisplayingState::vfunction4
+          (EarlyPTOSDialogDisplayingState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,
+          undefined **param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 extraout_x1;
+  EarlyPTOSDialogDisplayingState_vftable *pEVar4;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pEVar4 = (EarlyPTOSDialogDisplayingState_vftable *)this[1].vftablePtr[4].vfunction6;
+  this[3].vftablePtr = pEVar4;
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = pEVar4;
+  auVar2 = FUN_002ca5f0(auVar2,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_40,
+                        "OS Dialog Displaying - stop pushing black",param_1._8_8_,param_2,
+                        param_3._0_8_,param_3._8_8_,param_4,param_5);
+  auVar3._8_8_ = in_register_00005048;
+  auVar3._0_8_ = in_d2;
+                    /* try { // try from 00304ffc to 00305003 has its CatchHandler @ 00305038 */
+  FUN_002eb95c(auVar2,in_d1,auVar3,in_d3,in_d4,in_d5,in_d6,in_d7,local_40,extraout_x1,
+               (undefined **)param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0030f84c  OVR::Guardian::TrackingLostBlackState::vfunction3  size=344
+
+void __thiscall
+OVR::Guardian::TrackingLostBlackState::vfunction3
+          (TrackingLostBlackState *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  ushort uVar3;
+  ~TrackingLostBlackState *p_Var4;
+  ulong uVar5;
+  char *pcVar6;
+  TrackingLostBlackState_vftable *pTVar7;
+  vfunction3 *pvVar8;
+  TrackingLostBlackState_vftable *extraout_d0;
+  TrackingLostBlackState_vftable *extraout_d0_00;
+  TrackingLostBlackState_vftable *extraout_d0_01;
+  TrackingLostBlackState_vftable *pTVar9;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 uVar10;
+  TrackingLostBlackState_vftable *pTVar11;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined4 local_3c;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pTVar11 = this[3].vftablePtr;
+  this[2].vftablePtr =
+       (TrackingLostBlackState_vftable *)
+       ((double)this[1].vftablePtr[4].vfunction6 - (double)pTVar11);
+  p_Var4 = this[1].vftablePtr[5].~TrackingLostBlackState;
+  local_3c = 2;
+  (**(code **)(*(long *)p_Var4 + 0x160))
+            (p_Var4,&local_3c,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_)
+  ;
+  uVar3 = FUN_0030dc50((long)this[1].vftablePtr);
+  pTVar7 = this[1].vftablePtr;
+  pvVar8 = pTVar7[5].vfunction3;
+  pTVar9 = extraout_d0;
+  uVar10 = extraout_var;
+  if (pvVar8 == (vfunction3 *)0x0) {
+LAB_0030f8f8:
+    pcVar6 = "unmountEvent";
+  }
+  else {
+    uVar5 = (**(code **)(*(long *)pvVar8 + 0x18))(pvVar8);
+    if ((uVar5 & 1) == 0) {
+      pTVar7 = this[1].vftablePtr;
+      pTVar9 = extraout_d0_00;
+      uVar10 = extraout_var_00;
+      goto LAB_0030f8f8;
+    }
+    uVar5 = (**(code **)(*(long *)this[1].vftablePtr[6].~TrackingLostBlackState + 0x70))();
+    pTVar9 = extraout_d0_01;
+    uVar10 = extraout_var_01;
+    if ((uVar5 & 1) == 0) {
+      if (((uVar3 & 0xff) == 0) || ((uVar3 & 0xff00) == 0)) {
+        if (((uVar3 & 0xff) == 0) || ((uVar3 & 0xff00) != 0)) {
+          uVar5 = (**(code **)(*(long *)this[1].vftablePtr[5].vfunction5 + 0x48))();
+          if ((uVar5 & 1) == 0) goto LAB_0030f908;
+          pTVar9 = this[2].vftablePtr;
+          uVar10 = 0;
+          pTVar11 = (TrackingLostBlackState_vftable *)0x3ff8000000000000;
+          if ((double)pTVar9 < 1.5) goto LAB_0030f908;
+          pTVar7 = this[1].vftablePtr;
+          pcVar6 = "prolongedTrackingLossEvent";
+        }
+        else {
+          pTVar7 = this[1].vftablePtr;
+          pcVar6 = "gainedTrackingEvent";
+        }
+      }
+      else {
+        pTVar7 = this[1].vftablePtr;
+        pcVar6 = "relocalizingEvent";
+      }
+    }
+    else {
+      pTVar7 = this[1].vftablePtr;
+      pcVar6 = "osDialogDisplayingEvent";
+    }
+  }
+  auVar2._8_8_ = uVar10;
+  auVar2._0_8_ = pTVar9;
+  src_StateMachine__003dec5c
+            (auVar2,pTVar11,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pTVar7,pcVar6);
+LAB_0030f908:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0030f9a4  OVR::Guardian::TrackingLostBlackState::vfunction4  size=180
+
+void __thiscall
+OVR::Guardian::TrackingLostBlackState::vfunction4
+          (TrackingLostBlackState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,
+          undefined **param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  vfunction4 *pvVar4;
+  long *plVar5;
+  undefined8 extraout_x1;
+  TrackingLostBlackState_vftable *pTVar6;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pTVar6 = (TrackingLostBlackState_vftable *)this[1].vftablePtr[4].vfunction6;
+  this[3].vftablePtr = pTVar6;
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = pTVar6;
+  auVar2 = FUN_002ca5f0(auVar2,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_40,
+                        "Headset Tracking Lost - pushing black without spinner",param_1._8_8_,
+                        param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  auVar3._8_8_ = in_register_00005048;
+  auVar3._0_8_ = in_d2;
+                    /* try { // try from 0030f9e0 to 0030f9e7 has its CatchHandler @ 0030fa58 */
+  FUN_002eb95c(auVar2,in_d1,auVar3,in_d3,in_d4,in_d5,in_d6,in_d7,local_40,extraout_x1,
+               (undefined **)param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  pvVar4 = this[1].vftablePtr[5].vfunction4;
+  if (*(char *)&this[1].vftablePtr[6].deleting_destructor == '\0') {
+    (**(code **)(*(long *)pvVar4 + 0x108))(pvVar4,1);
+  }
+  else {
+    plVar5 = (long *)(**(code **)(*(long *)pvVar4 + 0x270))();
+    (**(code **)(*plVar5 + 0x78))();
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0030fb0c  OVR::Guardian::TrackingLostLimboState::vfunction3  size=216
+
+void __thiscall
+OVR::Guardian::TrackingLostLimboState::vfunction3
+          (TrackingLostLimboState *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  ushort uVar3;
+  ~TrackingLostLimboState *p_Var4;
+  ulong uVar5;
+  char *pcVar6;
+  TrackingLostLimboState_vftable *pTVar7;
+  vfunction3 *pvVar8;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 uVar9;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 uVar10;
+  TrackingLostLimboState_vftable *pTVar11;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined4 local_3c;
+  long local_38;
+  
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  pTVar11 = this[3].vftablePtr;
+  this[2].vftablePtr =
+       (TrackingLostLimboState_vftable *)
+       ((double)this[1].vftablePtr[4].vfunction6 - (double)pTVar11);
+  p_Var4 = this[1].vftablePtr[5].~TrackingLostLimboState;
+  local_3c = 0;
+  (**(code **)(*(long *)p_Var4 + 0x160))
+            (p_Var4,&local_3c,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_)
+  ;
+  uVar3 = FUN_0030dc50((long)this[1].vftablePtr);
+  pTVar7 = this[1].vftablePtr;
+  pvVar8 = pTVar7[5].vfunction3;
+  uVar9 = extraout_d0;
+  uVar10 = extraout_var;
+  if (pvVar8 == (vfunction3 *)0x0) {
+LAB_0030fbac:
+    pcVar6 = "unmountEvent";
+  }
+  else {
+    uVar5 = (**(code **)(*(long *)pvVar8 + 0x18))(pvVar8);
+    uVar9 = extraout_d0_00;
+    uVar10 = extraout_var_00;
+    if ((uVar5 & 1) == 0) {
+      pTVar7 = this[1].vftablePtr;
+      goto LAB_0030fbac;
+    }
+    if (((uVar3 & 0xff) == 0) || ((uVar3 & 0xff00) != 0)) goto LAB_0030fbbc;
+    pTVar7 = this[1].vftablePtr;
+    pcVar6 = "gainedTrackingEvent";
+  }
+  auVar2._8_8_ = uVar10;
+  auVar2._0_8_ = uVar9;
+  src_StateMachine__003dec5c
+            (auVar2,pTVar11,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pTVar7,pcVar6);
+LAB_0030fbbc:
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0030fbe4  OVR::Guardian::TrackingLostLimboState::vfunction4  size=116
+
+void __thiscall
+OVR::Guardian::TrackingLostLimboState::vfunction4
+          (TrackingLostLimboState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,
+          undefined **param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 extraout_x1;
+  TrackingLostLimboState_vftable *pTVar4;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_40 [16];
+  void *local_30;
+  long local_28;
+  
+  lVar1 = tpidr_el0;
+  local_28 = *(long *)(lVar1 + 0x28);
+  pTVar4 = (TrackingLostLimboState_vftable *)this[1].vftablePtr[4].vfunction6;
+  this[3].vftablePtr = pTVar4;
+  auVar2._8_8_ = 0;
+  auVar2._0_8_ = pTVar4;
+  auVar2 = FUN_002ca5f0(auVar2,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(ulong *)local_40,
+                        "Headset TrackingLossDialog - VrShell pushing black",param_1._8_8_,param_2,
+                        param_3._0_8_,param_3._8_8_,param_4,param_5);
+  auVar3._8_8_ = in_register_00005048;
+  auVar3._0_8_ = in_d2;
+                    /* try { // try from 0030fc1c to 0030fc23 has its CatchHandler @ 0030fc58 */
+  FUN_002eb95c(auVar2,in_d1,auVar3,in_d3,in_d4,in_d5,in_d6,in_d7,local_40,extraout_x1,
+               (undefined **)param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  if (((byte)local_40[0] & 1) != 0) {
+    operator_delete(local_30);
+  }
+  if (*(long *)(lVar1 + 0x28) == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 00354a14  OVR::Guardian::SelectFurnishingTypeState::vfunction3  size=1336
+
+void __thiscall
+OVR::Guardian::SelectFurnishingTypeState::vfunction3
+          (SelectFurnishingTypeState *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined1 param_3 [16],undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,undefined8 param_10,undefined8 param_11
+          ,undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
+
+{
+  deleting_destructor **this_00;
+  code *pcVar1;
+  byte bVar2;
+  long lVar3;
+  undefined1 auVar4 [16];
+  void *pvVar5;
+  uint uVar6;
+  int iVar7;
+  vfunction3 *pvVar8;
+  ulong uVar9;
+  code *pcVar10;
+  undefined8 extraout_x1;
+  char *pcVar11;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  undefined8 uVar14;
+  vfunction6 *pvVar15;
+  ~SelectFurnishingTypeState *p_Var16;
+  vfunction3 *pvVar17;
+  undefined4 uVar18;
+  vfunction3 *pvVar19;
+  deleting_destructor *pdVar20;
+  SelectFurnishingTypeState_vftable *pSVar21;
+  code *pcVar22;
+  undefined1 auVar23 [16];
+  undefined1 extraout_q0 [16];
+  undefined1 extraout_q0_00 [16];
+  undefined1 extraout_q0_01 [16];
+  undefined1 extraout_q0_02 [16];
+  undefined1 extraout_q0_03 [16];
+  undefined1 extraout_q0_04 [16];
+  undefined1 auVar24 [16];
+  undefined1 extraout_q0_05 [16];
+  undefined1 extraout_q0_06 [16];
+  undefined1 extraout_q0_07 [16];
+  undefined1 extraout_q0_08 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  ulong local_88 [2];
+  void *local_78;
+  void *local_70;
+  void *local_68;
+  char *local_60;
+  long local_58;
+  
+  lVar3 = tpidr_el0;
+  local_58 = *(long *)(lVar3 + 0x28);
+  pvVar8 = this[1].vftablePtr[6].vfunction3;
+  uVar9 = (**(code **)(*(long *)pvVar8 + 0x428))(pvVar8,param_1._0_8_,param_1._8_8_);
+  p_Var16 = this[1].vftablePtr[5].~SelectFurnishingTypeState;
+  uVar18 = 0x4e;
+  if ((uVar9 & 1) == 0) {
+    uVar18 = 0x4a;
+  }
+  uVar12 = 7;
+  auVar23 = (**(code **)(*(long *)p_Var16 + 0x60))(p_Var16,uVar18);
+  auVar24._8_8_ = in_register_00005048;
+  auVar24._0_8_ = in_d2;
+  FUN_00353568(auVar23,in_d1,auVar24,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)this[1].vftablePtr,
+               extraout_x1,uVar12,param_2,param_3._0_8_,param_3._8_8_,param_4,param_5);
+  pSVar21 = this[1].vftablePtr;
+  bVar2 = *(byte *)&pSVar21[7].deleting_destructor;
+  pvVar17 = pSVar21[7].vfunction3;
+  this_00 = &pSVar21[7].deleting_destructor;
+  pvVar19 = (vfunction3 *)(ulong)(bVar2 >> 1);
+  pvVar8 = pvVar19;
+  if ((bVar2 & 1) != 0) {
+    pvVar8 = pvVar17;
+  }
+  auVar24 = extraout_q0;
+  if (pvVar8 == (vfunction3 *)0x13) {
+                    /* try { // try from 00354aac to 00354ac7 has its CatchHandler @ 00354fc4 */
+    uVar6 = std::__ndk1::
+            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
+                      (extraout_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)this_00,0,0xffffffffffffffff,"listSelectionChange",0x13,param_3._8_8_,
+                       param_4,param_5);
+    if (uVar6 == 0) {
+      pvVar15 = (vfunction6 *)pSVar21[8].vfunction5;
+      if (pvVar15 != pSVar21[8].vfunction6) {
+        if (((byte)*pvVar15 & 1) == 0) {
+          pcVar22 = pvVar15 + 1;
+          uVar9 = (ulong)((byte)*pvVar15 >> 1);
+        }
+        else {
+          uVar9 = *(ulong *)(pvVar15 + 8);
+          pcVar22 = *(code **)(pvVar15 + 0x10);
+        }
+        if (0xe < (long)uVar9) {
+          pcVar1 = pcVar22 + uVar9;
+          pcVar10 = pcVar22;
+          while (pcVar10 = (code *)memchr(pcVar10,0x72,uVar9 - 0xe), pcVar10 != (code *)0x0) {
+            if (*(long *)pcVar10 == 0x747061436d6f6f72 &&
+                *(long *)(pcVar10 + 7) == 0x7761724465727574) {
+              if ((pcVar10 != pcVar1) && ((long)pcVar10 - (long)pcVar22 != -1)) {
+                local_88[0]._0_4_ = *(uint *)((long)&this[1].vftablePtr[0xe].vfunction4 + 4);
+                pvVar8 = this[1].vftablePtr[6].vfunction3;
+                uVar9 = (**(code **)(*(long *)pvVar8 + 0x428))(pvVar8);
+                local_70 = (void *)0x0;
+                local_68 = (void *)0x0;
+                local_60 = (char *)0x0;
+                p_Var16 = this[1].vftablePtr[0xf].~SelectFurnishingTypeState;
+                uVar18 = 0x4e;
+                if ((uVar9 & 1) == 0) {
+                  uVar18 = 0x4a;
+                }
+                    /* try { // try from 00354df8 to 00354e0f has its CatchHandler @ 00354f68 */
+                auVar24 = (**(code **)(*(long *)pvVar8 + 0x2b8))
+                                    (pvVar8,"oculus_guardian_room_capture_surface_start_setup",
+                                     local_88,uVar18,&local_70);
+                if (local_70 != (void *)0x0) {
+                  local_68 = local_70;
+                  operator_delete(local_70);
+                  auVar24 = extraout_q0_06;
+                }
+                uVar14 = 0xf;
+                uVar13 = 0xffffffffffffffff;
+                auVar24 = std::__ndk1::
+                          basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                          ::basic_string(auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                                         (ulong *)&local_70,(byte *)pvVar15,0xf,0xffffffffffffffff,
+                                         pvVar15,p_Var16,param_4,param_5);
+                pcVar11 = (char *)((ulong)&local_70 | 1);
+                uVar12 = extraout_x1_00;
+                pvVar5 = (void *)((ulong)local_70 >> 1 & 0x7f);
+                if (((ulong)local_70 & 1) != 0) {
+                  pcVar11 = local_60;
+                  pvVar5 = local_68;
+                }
+                for (; pvVar5 != (void *)0x0; pvVar5 = (void *)((long)pvVar5 - 1)) {
+                  iVar7 = tolower((int)*pcVar11);
+                  *pcVar11 = (char)iVar7;
+                  pcVar11 = pcVar11 + 1;
+                  uVar12 = extraout_x1_01;
+                  auVar24 = extraout_q0_07;
+                }
+                    /* try { // try from 00354e70 to 00354eab has its CatchHandler @ 00354f6c */
+                iVar7 = GetSurfaceTypeFromString
+                                  (auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                                   (byte *)&local_70,uVar12,uVar14,uVar13,pvVar15,p_Var16,param_4,
+                                   param_5);
+                if (iVar7 == -1) {
+                    /* try { // try from 00354f08 to 00354f33 has its CatchHandler @ 00354f6c */
+                  FUN_002d140c(4,
+                               "arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianRoomCaptureStateMachine.cpp"
+                               ,"SelectFurnishingTypeState received invalid surface type",uVar13,
+                               pvVar15,p_Var16,param_4,param_5);
+                }
+                else {
+                  (**(code **)(*(long *)this[1].vftablePtr[6].vfunction4 + 0xc0))();
+                  uVar9 = (**(code **)(*(long *)this[1].vftablePtr[6].vfunction3 + 0x410))();
+                  if ((uVar9 & 1) == 0) {
+                    auVar23._8_8_ = in_register_00005048;
+                    auVar23._0_8_ = in_d2;
+                    src_StateMachine__003dec5c
+                              (extraout_q0_08,in_d1,auVar23,in_d3,in_d4,in_d5,in_d6,in_d7,
+                               (long *)this[1].vftablePtr,"drawFurnishingStart");
+                  }
+                  else if (*(char *)((long)&this[1].vftablePtr[0xe].vfunction6 + 1) == '\0') {
+                    pdVar20 = this[1].vftablePtr[5].deleting_destructor;
+                    /* try { // try from 00354ec0 to 00354ecf has its CatchHandler @ 00354f64 */
+                    FUN_002ca5f0(extraout_q0_08,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,local_88,
+                                 "notif_max_surfaces_created",uVar14,uVar13,pvVar15,p_Var16,param_4,
+                                 param_5);
+                    /* try { // try from 00354ed8 to 00354ee7 has its CatchHandler @ 00354f4c */
+                    (**(code **)(*(long *)pdVar20 + 0x260))(pdVar20,local_88,0xffffffff);
+                    if (((uint)local_88[0] & 1) != 0) {
+                      operator_delete(local_78);
+                    }
+                    *(undefined1 *)((long)&this[1].vftablePtr[0xe].vfunction6 + 1) = 1;
+                  }
+                }
+                if (((ulong)local_70 & 1) != 0) {
+                  operator_delete(local_60);
+                }
+              }
+              break;
+            }
+            pcVar10 = pcVar10 + 1;
+            uVar9 = (long)pcVar1 - (long)pcVar10;
+            if ((long)uVar9 < 0xf) break;
+          }
+        }
+      }
+      goto LAB_00354d00;
+    }
+    bVar2 = *(byte *)&pSVar21[7].deleting_destructor;
+    pvVar17 = pSVar21[7].vfunction3;
+    pvVar19 = (vfunction3 *)(ulong)(bVar2 >> 1);
+    auVar24 = extraout_q0_00;
+  }
+  pvVar8 = pvVar19;
+  if ((bVar2 & 1) != 0) {
+    pvVar8 = pvVar17;
+  }
+  if (pvVar8 == (vfunction3 *)0x11) {
+                    /* try { // try from 00354aec to 00354b07 has its CatchHandler @ 00354fc0 */
+    uVar6 = std::__ndk1::
+            basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::compare
+                      (auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)this_00,0,0xffffffffffffffff,"finishRoomCapture",0x11,param_3._8_8_,
+                       param_4,param_5);
+    if (uVar6 != 0) {
+      bVar2 = *(byte *)&pSVar21[7].deleting_destructor;
+      pvVar17 = pSVar21[7].vfunction3;
+      pvVar19 = (vfunction3 *)(ulong)(bVar2 >> 1);
+      auVar24 = extraout_q0_01;
+      goto LAB_00354b1c;
+    }
+    pcVar11 = "showRoomCaptureKO";
+    *(undefined2 *)((long)&this[1].vftablePtr[0xe].vfunction4 + 2) = 0x101;
+    pSVar21 = this[1].vftablePtr;
+    auVar24 = extraout_q0_01;
+  }
+  else {
+LAB_00354b1c:
+    pvVar8 = pvVar19;
+    if ((bVar2 & 1) != 0) {
+      pvVar8 = pvVar17;
+    }
+    if (pvVar8 == (vfunction3 *)0x11) {
+                    /* try { // try from 00354b2c to 00354b47 has its CatchHandler @ 00354fbc */
+      uVar6 = std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+              compare(auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                      (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                       *)this_00,0,0xffffffffffffffff,"roomCaptureCancel",0x11,param_3._8_8_,param_4
+                      ,param_5);
+      if (uVar6 != 0) {
+        bVar2 = *(byte *)&pSVar21[7].deleting_destructor;
+        pvVar17 = pSVar21[7].vfunction3;
+        pvVar19 = (vfunction3 *)(ulong)(bVar2 >> 1);
+        auVar24 = extraout_q0_02;
+        goto LAB_00354b5c;
+      }
+      pSVar21 = this[1].vftablePtr;
+      local_88[0]._0_4_ = *(uint *)((long)&pSVar21[0xe].vfunction4 + 4);
+      local_70 = (void *)0x0;
+      local_68 = (void *)0x0;
+      local_60 = (char *)0x0;
+                    /* try { // try from 00354c88 to 00354c9f has its CatchHandler @ 00354f94 */
+      auVar24 = (**(code **)(*(long *)pSVar21[6].vfunction3 + 0x2b8))
+                          (pSVar21[6].vfunction3,"oculus_guardian_room_capture_cancel",local_88,0x4e
+                           ,&local_70,pSVar21[0xf].~SelectFurnishingTypeState);
+LAB_00354ce0:
+      if (local_70 != (void *)0x0) {
+        local_68 = local_70;
+        operator_delete(local_70);
+        auVar24 = extraout_q0_05;
+      }
+      pSVar21 = this[1].vftablePtr;
+      pcVar11 = "roomCaptureEnd";
+    }
+    else {
+LAB_00354b5c:
+      pvVar8 = pvVar19;
+      if ((bVar2 & 1) != 0) {
+        pvVar8 = pvVar17;
+      }
+      if (pvVar8 == (vfunction3 *)0x18) {
+                    /* try { // try from 00354b6c to 00354b87 has its CatchHandler @ 00354fb8 */
+        uVar6 = std::__ndk1::
+                basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+                compare(auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                        (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                         *)this_00,0,0xffffffffffffffff,"finishPartialRoomCapture",0x18,
+                        param_3._8_8_,param_4,param_5);
+        if (uVar6 == 0) {
+          pSVar21 = this[1].vftablePtr;
+          local_88[0]._0_4_ = *(uint *)((long)&pSVar21[0xe].vfunction4 + 4);
+          local_70 = (void *)0x0;
+          local_68 = (void *)0x0;
+          local_60 = (char *)0x0;
+                    /* try { // try from 00354cc8 to 00354cdf has its CatchHandler @ 00354f90 */
+          auVar24 = (**(code **)(*(long *)pSVar21[6].vfunction3 + 0x2b8))
+                              (pSVar21[6].vfunction3,"oculus_guardian_room_capture_complete",
+                               local_88,0x4e,&local_70,pSVar21[0xf].~SelectFurnishingTypeState);
+          goto LAB_00354ce0;
+        }
+        bVar2 = *(byte *)&pSVar21[7].deleting_destructor;
+        pvVar17 = pSVar21[7].vfunction3;
+        pvVar19 = (vfunction3 *)(ulong)(bVar2 >> 1);
+        auVar24 = extraout_q0_03;
+      }
+      if ((bVar2 & 1) != 0) {
+        pvVar19 = pvVar17;
+      }
+      if (pvVar19 != (vfunction3 *)0x8) goto LAB_00354d00;
+                    /* try { // try from 00354bac to 00354bc7 has its CatchHandler @ 00354fb4 */
+      pcVar11 = "drawWall";
+      uVar12 = 0xffffffffffffffff;
+      uVar14 = 8;
+      uVar6 = std::__ndk1::
+              basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+              compare(auVar24,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                      (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                       *)this_00,0,0xffffffffffffffff,"drawWall",8,param_3._8_8_,param_4,param_5);
+      if (uVar6 != 0) goto LAB_00354d00;
+      pvVar8 = this[1].vftablePtr[6].vfunction3;
+      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+      basic_string(extraout_q0_04,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                   (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *
+                   )&local_70,(byte *)&this[1].vftablePtr[8].deleting_destructor,uVar12,pcVar11,
+                   uVar14,param_3._8_8_,param_4,param_5);
+                    /* try { // try from 00354be8 to 00354bf3 has its CatchHandler @ 00354f7c */
+      (**(code **)(*(long *)pvVar8 + 0x318))(pvVar8,&local_70);
+      if (((ulong)local_70 & 1) != 0) {
+        operator_delete(local_60);
+      }
+      auVar24 = (**(code **)(*(long *)this[1].vftablePtr[6].vfunction3 + 0x310))();
+      pSVar21 = this[1].vftablePtr;
+      pcVar11 = "drawRoomboxStart";
+    }
+  }
+  auVar4._8_8_ = in_register_00005048;
+  auVar4._0_8_ = in_d2;
+  src_StateMachine__003dec5c
+            (auVar24,in_d1,auVar4,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pSVar21,pcVar11);
+LAB_00354d00:
+  if (*(long *)(lVar3 + 0x28) != local_58) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
+
+// ==== 0036fbf4  src_GuardianSetupStateMachine__0036fbf4  size=404
+
+void src_GuardianSetupStateMachine__0036fbf4
+               (undefined1 param_1 [16],undefined1 param_2 [16],undefined8 param_3,
+               undefined8 param_4,long param_5,undefined8 param_6,undefined8 param_7,
+               undefined8 param_8,undefined8 param_9,undefined8 param_10,undefined8 param_11,
+               undefined8 param_12)
+
+{
+  long lVar1;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  ulong uVar4;
+  long lVar5;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  char *pcVar6;
+  float fVar7;
+  undefined4 uVar8;
+  undefined4 uVar9;
+  undefined8 uVar10;
+  long local_58;
+  __shared_weak_count *local_50;
+  float local_44;
+  float local_3c;
+  long local_38;
+  
+  uVar9 = param_2._0_4_;
+  uVar8 = param_2._4_4_;
+  uVar10 = param_2._8_8_;
+  lVar1 = tpidr_el0;
+  local_38 = *(long *)(lVar1 + 0x28);
+  local_3c = 0.0;
+  uVar4 = (**(code **)(**(long **)(param_5 + 0x138) + 0x1f8))
+                    (param_1._0_4_,*(long **)(param_5 + 0x138),&local_3c);
+  if ((uVar4 & 1) == 0) {
+    (**(code **)(**(long **)(param_5 + 0x128) + 0xb0))(&local_58);
+    uVar9 = 0;
+    uVar10 = 0;
+    local_3c = local_44 + DAT_00233580;
+    pcVar6 = "getGroundPlaneHeight FAILED. HMD height: %2.2f";
+    fVar7 = DAT_00233580;
+    FUN_002d140c(4,
+                 "arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp"
+                 ,"getGroundPlaneHeight FAILED. HMD height: %2.2f",param_8,param_9,param_10,param_11
+                 ,param_12);
+    (**(code **)(**(long **)(param_5 + 0x138) + 0x150))(&local_58);
+    auVar2._4_4_ = uVar9;
+    auVar2._0_4_ = fVar7;
+    auVar2._8_8_ = uVar10;
+                    /* try { // try from 0036fd14 to 0036fd17 has its CatchHandler @ 0036fd88 */
+    FUN_002dfc5c(ZEXT416((uint)local_3c),auVar2,param_3,param_4,local_58);
+    if ((local_50 != (__shared_weak_count *)0x0) &&
+       (lVar5 = FUN_005061a0(-1,(long *)(local_50 + 1)), lVar5 == 0)) {
+      (*local_50->vftablePtr->__cxa_pure_virtual)
+                (local_50,extraout_x1_00,pcVar6,param_8,param_9,param_10,param_11,param_12);
+      std::__ndk1::__shared_weak_count::__release_weak(local_50);
+    }
+  }
+  else {
+    pcVar6 = "getGroundPlaneHeight SUCCESS. Auto height: %2.2f";
+    FUN_002d140c(4,
+                 "arvr/apps/VrGuardianService/Src/GuardianSystem/StateMachines/GuardianSetupStateMachine.cpp"
+                 ,"getGroundPlaneHeight SUCCESS. Auto height: %2.2f",param_8,param_9,param_10,
+                 param_11,param_12);
+    (**(code **)(**(long **)(param_5 + 0x138) + 0x150))(&local_58);
+    auVar3._4_4_ = uVar8;
+    auVar3._0_4_ = uVar9;
+    auVar3._8_8_ = uVar10;
+                    /* try { // try from 0036fc70 to 0036fc73 has its CatchHandler @ 0036fd8c */
+    FUN_002dfc5c(ZEXT416((uint)local_3c),auVar3,param_3,param_4,local_58);
+    if ((local_50 != (__shared_weak_count *)0x0) &&
+       (lVar5 = FUN_005061a0(-1,(long *)(local_50 + 1)), lVar5 == 0)) {
+      (*local_50->vftablePtr->__cxa_pure_virtual)
+                (local_50,extraout_x1,pcVar6,param_8,param_9,param_10,param_11,param_12);
+      std::__ndk1::__shared_weak_count::__release_weak(local_50);
+    }
+    std::__ndk1::__function::
+    __func<OVR::Guardian::GuardianSetupStateMachine::SubmitAutoFloorTelemetryLater(float)::$_1,std::__ndk1::allocator<OVR::Guardian::GuardianSetupStateMachine::SubmitAutoFloorTelemetryLater(float)::$_1>,void()>
+    ::
+    __func<OVR::Guardian::GuardianSetupStateMachine::SubmitAutoFloorTelemetryLater(float)::__1,std::__ndk1::allocator<OVR::Guardian::GuardianSetupStateMachine::SubmitAutoFloorTelemetryLater(float)::__1>,void()>_Constructor_or_Destructor
+              (local_3c,param_5);
+  }
+  (**(code **)(**(long **)(param_5 + 0x120) + 0x230))(*(long **)(param_5 + 0x120),0,0);
+  if (*(long *)(lVar1 + 0x28) == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 0037105c  OVR::Guardian::NotInSetupState::vfunction3  size=236
+
+void __thiscall
+OVR::Guardian::NotInSetupState::vfunction3
+          (NotInSetupState *this,undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+          undefined8 param_8,long param_9)
+
+{
+  byte bVar1;
+  uint uVar2;
+  ~NotInSetupState *p_Var3;
+  ulong uVar4;
+  NotInSetupState_vftable *pNVar5;
+  char *pcVar6;
+  vfunction3 *pvVar7;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  p_Var3 = this[1].vftablePtr[6].~NotInSetupState;
+  uVar2 = (**(code **)(*(long *)p_Var3 + 0x2d0))
+                    (p_Var3,param_1._0_8_,param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_);
+  pvVar7 = this[1].vftablePtr[5].vfunction3;
+  bVar1 = (**(code **)(*(long *)pvVar7 + 0x48))(pvVar7);
+  pvVar7 = this[1].vftablePtr[5].vfunction3;
+  uVar4 = (**(code **)(*(long *)pvVar7 + 0x40))(pvVar7);
+  if (((uVar2 & 1) != 0) && ((uVar4 & 1) != 0)) {
+    if (((uVar2 & 0x10) == 0 & bVar1) == 0) {
+      pNVar5 = this[1].vftablePtr;
+      pcVar6 = "roomscaleStart";
+    }
+    else if ((uVar2 >> 0x11 & 1) == 0) {
+      if ((uVar2 >> 10 & 1) == 0) {
+        pNVar5 = this[1].vftablePtr;
+        if ((uVar2 >> 5 & 1) == 0) {
+          pcVar6 = "defaultSetupStart";
+        }
+        else {
+          pcVar6 = "stationaryStart";
+        }
+      }
+      else {
+        pNVar5 = this[1].vftablePtr;
+        pcVar6 = "floorOnlyStart";
+      }
+    }
+    else {
+      pNVar5 = this[1].vftablePtr;
+      pcVar6 = "setupAdjust";
+    }
+    src_StateMachine__003dec5c
+              (extraout_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)pNVar5,pcVar6);
+    return;
+  }
+  return;
+}
+
+
+// ==== 003792f4  OVR::Guardian::GuardianStatsMgr::vfunction77  size=408
+
+void __thiscall
+OVR::Guardian::GuardianStatsMgr::vfunction77
+          (GuardianStatsMgr *this,ulong param_1,undefined8 param_2,undefined8 *param_3,
+          undefined8 param_4)
+
+{
+  long lVar1;
+  long *plVar2;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined1 *puVar3;
+  undefined8 in_x5;
+  undefined8 in_x6;
+  undefined8 in_x7;
+  long lVar4;
+  long lVar5;
+  GuardianStatsMgr_vftable *pGVar6;
+  __shared_weak_count *p_Var7;
+  undefined8 unaff_x23;
+  undefined8 unaff_x24;
+  undefined8 unaff_x29;
+  undefined8 unaff_x30;
+  undefined1 auVar8 [16];
+  undefined8 in_stack_ffffffffffffff90;
+  undefined8 in_stack_ffffffffffffff98;
+  undefined8 in_stack_ffffffffffffffa0;
+  undefined8 in_stack_ffffffffffffffa8;
+  undefined8 in_stack_ffffffffffffffb0;
+  
+  lVar1 = tpidr_el0;
+  lVar4 = *(long *)(lVar1 + 0x28);
+  lVar5 = (this->data).offset_0x1a8;
+  if ((lVar5 == 0) && ((param_1 & 1) != 0)) {
+    auVar8._8_8_ = param_2;
+    auVar8._0_8_ = param_1;
+    lVar5 = (*this->vftablePtr->vfunction75)
+                      (this,auVar8,param_3,param_4,in_x5,in_x6,in_x7,in_stack_ffffffffffffff90,
+                       in_stack_ffffffffffffff98,in_stack_ffffffffffffffa0,in_stack_ffffffffffffffa8
+                       ,in_stack_ffffffffffffffb0,lVar4,unaff_x29,unaff_x30,unaff_x24,unaff_x23);
+    pGVar6 = this->vftablePtr;
+    (this->data).offset_0x1a8 = lVar5;
+    plVar2 = (long *)(*pGVar6->vfunction79)(this);
+    p_Var7 = (__shared_weak_count *)param_3[1];
+    if (p_Var7 != (__shared_weak_count *)0x0) {
+      FUN_00506170(1,(long *)(p_Var7 + 1));
+    }
+                    /* try { // try from 00379380 to 0037939b has its CatchHandler @ 00379494 */
+    puVar3 = &stack0xffffffffffffffa8;
+    (**(code **)(*plVar2 + 0x48))(plVar2,"guardian_setup_start");
+    if ((p_Var7 != (__shared_weak_count *)0x0) &&
+       (lVar5 = FUN_005061a0(-1,(long *)(p_Var7 + 1)), lVar5 == 0)) {
+      (*p_Var7->vftablePtr->__cxa_pure_virtual)
+                (p_Var7,extraout_x1,param_2,puVar3,param_4,in_x5,in_x6,in_x7);
+      std::__ndk1::__shared_weak_count::__release_weak(p_Var7);
+    }
+  }
+  else if ((lVar5 != 0) && ((param_1 & 1) == 0)) {
+    plVar2 = (long *)(*this->vftablePtr->vfunction79)(this);
+    p_Var7 = (__shared_weak_count *)param_3[1];
+    if (p_Var7 != (__shared_weak_count *)0x0) {
+      FUN_00506170(1,(long *)(p_Var7 + 1));
+    }
+                    /* try { // try from 00379410 to 0037942b has its CatchHandler @ 0037948c */
+    puVar3 = &stack0xffffffffffffff98;
+    (**(code **)(*plVar2 + 0x48))(plVar2,"guardian_setup_completed");
+    if ((p_Var7 != (__shared_weak_count *)0x0) &&
+       (lVar5 = FUN_005061a0(-1,(long *)(p_Var7 + 1)), lVar5 == 0)) {
+      (*p_Var7->vftablePtr->__cxa_pure_virtual)
+                (p_Var7,extraout_x1_00,param_2,puVar3,param_4,in_x5,in_x6,in_x7);
+      std::__ndk1::__shared_weak_count::__release_weak(p_Var7);
+    }
+    (this->data).offset_0x1a8 = 0;
+  }
+  if (*(long *)(lVar1 + 0x28) == lVar4) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  __stack_chk_fail();
+}
+
+
+// ==== 003d3a3c  OVR::Guardian::NoWarning::vfunction3  size=96
+
+void __thiscall
+OVR::Guardian::NoWarning::vfunction3
+          (NoWarning *this,undefined1 param_1 [16],undefined8 param_2,undefined1 param_3 [16],
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7,
+          undefined8 param_8,long param_9)
+
+{
+  char *pcVar1;
+  uint uVar2;
+  deleting_destructor *pdVar3;
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined1 in_q2 [16];
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  
+  pdVar3 = this[1].vftablePtr[5].deleting_destructor;
+  uVar2 = (**(code **)(*(long *)pdVar3 + 0x2d0))
+                    (pdVar3,param_1._0_8_,param_1._8_8_,param_2,param_3._0_8_,param_3._8_8_);
+  if ((uVar2 >> 7 & 1) == 0) {
+    return;
+  }
+  pcVar1 = "warning";
+  if ((uVar2 & 1) != 0) {
+    pcVar1 = "warningDuringSetup";
+  }
+  src_StateMachine__003dec5c
+            (extraout_q0,in_d1,in_q2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)this[1].vftablePtr,pcVar1
+            );
+  return;
+}
+
+
+// ==== 002f91fc  OVR::Guardian::GuardianDataInjectionMgr::vfunction4  size=1704
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void __thiscall
+OVR::Guardian::GuardianDataInjectionMgr::vfunction4
+          (GuardianDataInjectionMgr *this,undefined1 param_1 [16],undefined1 param_2 [16],
+          undefined1 param_3 [16],undefined1 param_4 [16],undefined1 param_5 [16],undefined8 param_6
+          ,undefined8 param_7,undefined8 param_8,long param_9,byte *param_10,char **param_11,
+          char **param_12,char *param_13,ulong param_14,undefined8 param_15,undefined8 param_16)
+
+{
+  byte *pbVar1;
+  char *pcVar2;
+  long lVar3;
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  char *pcVar28;
+  long lVar29;
+  char *pcVar30;
+  ulong *puVar31;
+  uint uVar32;
+  undefined8 *__ptr;
+  char *extraout_x0;
+  char **extraout_x0_00;
+  char **ppcVar33;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  undefined8 extraout_x1_01;
+  undefined8 extraout_x1_02;
+  long lVar34;
+  undefined8 extraout_x1_03;
+  undefined8 extraout_x1_04;
+  undefined8 extraout_x1_05;
+  undefined8 extraout_x1_06;
+  undefined8 extraout_x1_07;
+  undefined8 uVar35;
+  undefined8 extraout_x1_08;
+  undefined8 extraout_x1_09;
+  undefined8 extraout_x1_10;
+  undefined8 extraout_x1_11;
+  undefined8 extraout_x1_12;
+  undefined8 extraout_x1_13;
+  undefined8 extraout_x1_14;
+  undefined8 extraout_x1_15;
+  undefined8 extraout_x1_16;
+  undefined8 extraout_x1_17;
+  undefined8 uVar36;
+  int iVar37;
+  char **ppcVar38;
+  char *pcVar39;
+  char *pcVar40;
+  byte *pbVar41;
+  char *pcVar42;
+  char **ppcVar43;
+  long *plVar44;
+  undefined8 *puVar45;
+  ulong *puVar46;
+  uint uVar47;
+  undefined4 extraout_s0;
+  float extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  float fVar48;
+  float extraout_s0_03;
+  float extraout_s0_04;
+  undefined4 extraout_s0_05;
+  float extraout_s0_06;
+  float extraout_s0_07;
+  undefined4 extraout_s0_08;
+  float fVar49;
+  float extraout_s0_09;
+  float extraout_s0_10;
+  float extraout_s0_11;
+  undefined4 extraout_s0_12;
+  float extraout_s0_13;
+  float extraout_s0_14;
+  undefined4 extraout_s0_15;
+  undefined4 extraout_s0_16;
+  undefined4 extraout_s0_17;
+  undefined4 extraout_s0_18;
+  undefined4 extraout_s0_19;
+  undefined4 extraout_s0_20;
+  undefined4 uVar50;
+  undefined4 extraout_s0_21;
+  undefined4 extraout_var;
+  undefined4 extraout_var_00;
+  undefined4 extraout_var_01;
+  undefined4 extraout_var_02;
+  undefined4 uVar51;
+  undefined4 extraout_var_03;
+  undefined4 extraout_var_04;
+  undefined4 extraout_var_05;
+  undefined4 extraout_var_06;
+  undefined4 extraout_var_07;
+  undefined4 extraout_var_08;
+  undefined4 extraout_var_09;
+  undefined4 extraout_var_10;
+  undefined4 extraout_var_11;
+  undefined4 extraout_var_12;
+  undefined4 extraout_var_13;
+  undefined4 extraout_var_14;
+  undefined4 extraout_var_15;
+  undefined4 extraout_var_16;
+  undefined4 extraout_var_17;
+  undefined4 extraout_var_18;
+  undefined4 extraout_var_19;
+  undefined4 extraout_var_20;
+  undefined4 extraout_var_21;
+  undefined8 extraout_var_22;
+  undefined8 extraout_var_23;
+  undefined8 extraout_var_24;
+  undefined8 extraout_var_25;
+  undefined8 extraout_var_26;
+  undefined8 extraout_var_27;
+  undefined8 extraout_var_28;
+  undefined8 extraout_var_29;
+  undefined8 extraout_var_30;
+  undefined8 extraout_var_31;
+  undefined8 uVar52;
+  undefined8 extraout_var_32;
+  undefined8 extraout_var_33;
+  undefined8 extraout_var_34;
+  undefined8 extraout_var_35;
+  undefined8 extraout_var_36;
+  undefined8 extraout_var_37;
+  undefined8 extraout_var_38;
+  undefined8 extraout_var_39;
+  undefined8 extraout_var_40;
+  undefined8 extraout_var_41;
+  undefined8 extraout_var_42;
+  undefined8 extraout_var_43;
+  undefined8 uVar53;
+  undefined8 extraout_var_44;
+  float in_s1;
+  undefined4 in_register_00005024;
+  undefined8 in_register_00005028;
+  undefined8 in_d2;
+  undefined8 in_register_00005048;
+  undefined8 in_d3;
+  undefined8 in_register_00005068;
+  undefined8 in_d4;
+  undefined8 in_register_00005088;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined1 auVar54 [16];
+  float local_194;
+  char *local_190;
+  char *pcStack_188;
+  char *local_180;
+  char *local_178;
+  undefined8 *puStack_170;
+  undefined8 local_168;
+  ulong *local_160;
+  ulong *local_158;
+  undefined8 local_150;
+  char *local_148;
+  char *local_140;
+  char *pcStack_138;
+  char *local_130;
+  char *local_108;
+  char **local_100;
+  char **local_f8;
+  void *local_e8;
+  void *local_e0;
+  ulong local_d0;
+  ulong uStack_c8;
+  ulong local_c0;
+  undefined8 local_b8;
+  undefined4 uStack_b0;
+  float fStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  undefined4 uStack_a0;
+  undefined1 local_9c;
+  ulong local_98 [2];
+  void *local_88;
+  undefined1 local_80;
+  long local_78;
+  
+  lVar3 = tpidr_el0;
+  local_78 = *(long *)(lVar3 + 0x28);
+  __ptr = (undefined8 *)calloc(1,0x20);
+  if (__ptr != (undefined8 *)0x0) {
+    __ptr[1] = "null";
+    *(undefined4 *)(__ptr + 2) = 1;
+  }
+  pcVar40 = *(char **)(param_1._0_8_ + 0x10);
+  if ((*(byte *)param_1._0_8_ & 1) == 0) {
+    pcVar40 = (char *)(param_1._0_8_ + 1);
+  }
+  uVar36 = extraout_x1;
+  uVar50 = extraout_s0;
+  uVar51 = extraout_var;
+  uVar53 = extraout_var_22;
+  if ((__ptr != (undefined8 *)0x0) && ((char **)pcVar40 != (char **)0x0)) {
+    FUN_002faa9c(__ptr);
+    param_2._0_8_ = &local_108;
+    local_108 = (char *)0x0;
+    FUN_002fabac((long)__ptr,0,(byte *)pcVar40,(long *)param_2._0_8_);
+    uVar53 = _UNK_0020f3a8;
+    uVar36 = _DAT_0020f3a0;
+    if (local_108 == (char *)0x0) {
+      local_160 = (ulong *)0x0;
+      local_158 = (ulong *)0x0;
+      local_150 = 0;
+      local_178 = (char *)0x0;
+      puStack_170 = (undefined8 *)0x0;
+      local_168 = 0;
+      local_190 = (char *)0x0;
+      pcStack_188 = (char *)0x0;
+      local_180 = (char *)0x0;
+      plVar44 = *(long **)(PTR_kSurfaceTypeAttributesMap_00522f00 + 0x10);
+      local_194 = 3.4028235e+38;
+      fVar49 = extraout_s0_00;
+      uVar50 = extraout_var_00;
+      uVar52 = extraout_var_23;
+      if (plVar44 != (long *)0x0) {
+        fVar48 = (float)_DAT_0020f3a0;
+        uVar51 = (undefined4)((ulong)_DAT_0020f3a0 >> 0x20);
+        puVar45 = (undefined8 *)((ulong)&local_108 | 4);
+        ppcVar38 = (char **)((ulong)&local_108 | 1);
+        uVar35 = extraout_x1_00;
+        fVar49 = fVar48;
+        uVar50 = uVar51;
+        uVar52 = _UNK_0020f3a8;
+        do {
+          if (*(char *)((long)plVar44 + 0x23) != '\0') {
+            auVar54._4_4_ = uVar50;
+            auVar54._0_4_ = fVar49;
+            auVar54._8_8_ = uVar52;
+                    /* try { // try from 002f93e0 to 002f93e3 has its CatchHandler @ 002f98e0 */
+            GetJsonRequestStringFromSurfaceType
+                      (auVar54,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,
+                       in_d7,(int)plVar44[2],uVar35,pcVar40,param_2._0_8_,param_2._8_8_,
+                       param_3._0_8_,param_3._8_8_,param_4._0_8_);
+            lVar29 = plVar44[2];
+            ppcVar43 = (char **)FUN_002f9994((long)__ptr,extraout_x0);
+            if (ppcVar43 == (char **)0x0) {
+              local_148 = 
+              "virtual void OVR::Guardian::GuardianDataInjectionMgr::HandleAddSceneDataViaJsonRequest(const std::string &)"
+              ;
+              local_140 = (char *)0x6b;
+                    /* try { // try from 002f9658 to 002f969b has its CatchHandler @ 002f98dc */
+              auVar4._4_4_ = extraout_var_03;
+              auVar4._0_4_ = extraout_s0_03;
+              auVar4._8_8_ = extraout_var_26;
+              auVar54 = FUN_002e2f90(auVar4,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,(long *)&local_148,extraout_x1_02,pcVar40,
+                                     param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                                     param_4._0_8_);
+              ppcVar43 = auVar54._8_8_;
+              if ((char **)0xffffffffffffffef < ppcVar43) {
+                    /* try { // try from 002f9890 to 002f9897 has its CatchHandler @ 002f98c4 */
+                auVar5._4_4_ = extraout_var_12;
+                auVar5._0_4_ = extraout_s0_12;
+                auVar5._8_8_ = extraout_var_35;
+                    /* WARNING: Subroutine does not return */
+                std::__ndk1::__basic_string_common<true>::__throw_length_error
+                          (auVar5,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6
+                           ,in_d7,&local_108,ppcVar43,pcVar40,param_2._0_8_,param_2._8_8_,
+                           param_3._0_8_,param_3._8_8_,param_4._0_8_);
+              }
+              if (ppcVar43 < (char **)0x17) {
+                local_108 = (char *)CONCAT71(local_108._1_7_,(char)(auVar54._8_4_ << 1));
+                ppcVar33 = ppcVar38;
+                if (ppcVar43 != (char **)0x0) goto LAB_002f96ac;
+              }
+              else {
+                auVar6._4_4_ = extraout_var_12;
+                auVar6._0_4_ = extraout_s0_12;
+                auVar6._8_8_ = extraout_var_35;
+                ppcVar33 = (char **)operator_new(auVar6,CONCAT44(in_register_00005024,in_s1),in_d2,
+                                                 in_d3,in_d4,in_d5,in_d6,in_d7,
+                                                 (ulong)(ppcVar43 + 2) & 0xfffffffffffffff0,ppcVar43
+                                                 ,pcVar40,param_2._0_8_,param_2._8_8_,param_3._0_8_,
+                                                 param_3._8_8_,param_4._0_8_);
+                local_108 = (char *)((ulong)(ppcVar43 + 2) & 0xfffffffffffffff0 | 1);
+                local_100 = ppcVar43;
+                local_f8 = ppcVar33;
+LAB_002f96ac:
+                memcpy(ppcVar33,auVar54._0_8_,(size_t)ppcVar43);
+              }
+              *(undefined1 *)((long)ppcVar33 + (long)ppcVar43) = 0;
+              param_2._0_8_ = ppcVar38;
+              if (((ulong)local_108 & 1) != 0) {
+                param_2._0_8_ = local_f8;
+              }
+                    /* try { // try from 002f96d4 to 002f96ef has its CatchHandler @ 002f98c8 */
+              pcVar40 = "[%s] No surface type of %s";
+              param_2._8_8_ = extraout_x0;
+              FUN_002d140c(4,
+                           "arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp"
+                           ,"[%s] No surface type of %s",param_2._0_8_,extraout_x0,param_3._0_8_,
+                           param_3._8_8_,param_4._0_8_);
+              uVar35 = extraout_x1_11;
+              fVar49 = extraout_s0_13;
+              uVar50 = extraout_var_13;
+              uVar52 = extraout_var_36;
+              if (((ulong)local_108 & 1) != 0) {
+                operator_delete(local_f8);
+                uVar35 = extraout_x1_12;
+                fVar49 = extraout_s0_14;
+                uVar50 = extraout_var_14;
+                uVar52 = extraout_var_37;
+              }
+            }
+            else {
+              iVar37 = *(int *)(ppcVar43 + 3);
+              uVar35 = extraout_x1_02;
+              fVar49 = extraout_s0_03;
+              uVar50 = extraout_var_03;
+              uVar52 = extraout_var_26;
+              if (0 < iVar37) {
+                uVar47 = 0;
+                ppcVar33 = ppcVar43;
+                do {
+                  lVar34 = 0;
+                  if ((*(int *)(ppcVar43 + 2) - 7U < 2) && ((int)uVar47 < iVar37)) {
+                    uVar32 = 0;
+                    if (uVar47 >> 4 != 0) {
+                      uVar32 = 0x20 - (int)LZCOUNT(uVar47 >> 4);
+                    }
+                    iVar37 = 0;
+                    if (uVar32 != 0) {
+                      iVar37 = -0x10 << (ulong)(uVar32 - 1 & 0x1f);
+                    }
+                    lVar34 = *(long *)(ppcVar43[1] + (ulong)uVar32 * 8) +
+                             (long)(int)(iVar37 + uVar47) * 0x20;
+                  }
+                  puVar45[3] = 0;
+                  puVar45[2] = 0;
+                  puVar45[5] = 0;
+                  puVar45[4] = 0;
+                  puVar45[1] = 0;
+                  *puVar45 = 0;
+                  auVar27._8_8_ = uVar53;
+                  auVar27._0_8_ = uVar36;
+                  *(undefined4 *)(puVar45 + 6) = 0;
+                  uStack_c8 = 0;
+                  local_c0 = 0;
+                  uStack_b0 = 0;
+                  local_b8 = 0;
+                  uStack_a4 = (undefined4)uVar53;
+                  uStack_a0 = (undefined4)((ulong)uVar53 >> 0x20);
+                  local_98[0] = 0;
+                  local_98[1] = 0;
+                  local_88 = (void *)0x0;
+                  local_108 = (char *)CONCAT44(local_108._4_4_,(int)lVar29);
+                    /* try { // try from 002f949c to 002f94a3 has its CatchHandler @ 002f9940 */
+                  pcVar40 = (char *)&local_108;
+                  fStack_ac = fVar48;
+                  uStack_a8 = uVar51;
+                  uVar32 = src_GuardianDataInjectionMgr__002f9ba4
+                                     (auVar27,(double)CONCAT44(in_register_00005024,in_s1),in_d2,
+                                      in_d3,in_d4,in_d5,in_d6,in_d7,ppcVar33,lVar34,(int *)pcVar40,
+                                      param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                                      param_4._0_8_);
+                  uVar35 = extraout_x1_03;
+                  fVar49 = extraout_s0_04;
+                  uVar50 = extraout_var_04;
+                  uVar52 = extraout_var_27;
+                  if ((uVar32 & 1) != 0) {
+                    /* try { // try from 002f94ac to 002f94b3 has its CatchHandler @ 002f993c */
+                    auVar7._4_4_ = extraout_var_04;
+                    auVar7._0_4_ = extraout_s0_04;
+                    auVar7._8_8_ = extraout_var_27;
+                    GetSurfaceTypeAttributes
+                              (&local_148,auVar7,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,
+                               in_d4,in_d5,in_d6,in_d7,(int)local_108,extraout_x1_03,pcVar40,
+                               param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4._0_8_
+                              );
+                    if ((int)local_148 == 1) {
+                    /* try { // try from 002f94c0 to 002f94db has its CatchHandler @ 002f9940 */
+                      auVar9._4_4_ = extraout_var_05;
+                      auVar9._0_4_ = extraout_s0_05;
+                      auVar9._8_8_ = extraout_var_28;
+                      FUN_002fa47c(auVar9,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                   in_d5,in_d6,in_d7,(long *)&local_178,&local_108,pcVar40,
+                                   param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                                   param_4._0_8_);
+                      uVar35 = extraout_x1_04;
+                      fVar49 = extraout_s0_06;
+                      uVar50 = extraout_var_06;
+                      uVar52 = extraout_var_29;
+                    }
+                    else {
+                      auVar8._4_4_ = extraout_var_05;
+                      auVar8._0_4_ = extraout_s0_05;
+                      auVar8._8_8_ = extraout_var_28;
+                      FUN_002fa47c(auVar8,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                   in_d5,in_d6,in_d7,(long *)&local_160,&local_108,pcVar40,
+                                   param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                                   param_4._0_8_);
+                      uVar35 = extraout_x1_05;
+                      fVar49 = extraout_s0_07;
+                      uVar50 = extraout_var_07;
+                      uVar52 = extraout_var_30;
+                    }
+                    pcVar2 = pcStack_188;
+                    if ((int)lVar29 == 4) {
+                      if (pcStack_188 == local_180) {
+                        lVar34 = (long)pcStack_188 - (long)local_190 >> 3;
+                        pcVar40 = (char *)(lVar34 * -0x5555555555555555);
+                        pbVar1 = (byte *)((long)pcVar40 + 1);
+                        if ((byte *)0xaaaaaaaaaaaaaaa < pbVar1) {
+                    /* try { // try from 002f9888 to 002f988f has its CatchHandler @ 002f98e4 */
+                          auVar10._4_4_ = uVar50;
+                          auVar10._0_4_ = fVar49;
+                          auVar10._8_8_ = uVar52;
+                    /* WARNING: Subroutine does not return */
+                          std::__ndk1::__vector_base_common<true>::__throw_length_error
+                                    (auVar10,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,&local_190,uVar35,pcVar40,param_2._0_8_,
+                                     param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4._0_8_);
+                        }
+                        pbVar41 = (byte *)(lVar34 * 0x5555555555555556);
+                        if (pbVar1 <= pbVar41) {
+                          pbVar1 = pbVar41;
+                        }
+                        if ((char **)0x555555555555554 < pcVar40) {
+                          pbVar1 = (byte *)0xaaaaaaaaaaaaaaa;
+                        }
+                    /* try { // try from 002f9550 to 002f955b has its CatchHandler @ 002f9940 */
+                        auVar11._4_4_ = uVar50;
+                        auVar11._0_4_ = fVar49;
+                        param_2._0_8_ = &local_180;
+                        auVar11._8_8_ = uVar52;
+                        FUN_002d2468(auVar11,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,&local_148,(ulong)pbVar1,(long)pcVar40,
+                                     &local_180,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                                     param_4._0_8_);
+                        auVar12._4_4_ = extraout_var_08;
+                        auVar12._0_4_ = extraout_s0_08;
+                        auVar12._8_8_ = extraout_var_31;
+                    /* try { // try from 002f9560 to 002f9567 has its CatchHandler @ 002f98e8 */
+                        FUN_002ce240(auVar12,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,(undefined8 *)pcStack_138,(long *)&local_100,
+                                     pcVar40,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_
+                                     ,param_4._0_8_);
+                        pcVar30 = local_180;
+                        pcVar2 = pcStack_138 + 0x18;
+                        pcStack_138 = local_190;
+                        pcVar28 = pcStack_188;
+                        pcVar39 = local_140;
+                        while (pcVar28 != local_190) {
+                          pcVar39[-0x18] = '\0';
+                          pcVar39[-0x17] = '\0';
+                          pcVar39[-0x16] = '\0';
+                          pcVar39[-0x15] = '\0';
+                          pcVar39[-0x14] = '\0';
+                          pcVar39[-0x13] = '\0';
+                          pcVar39[-0x12] = '\0';
+                          pcVar39[-0x11] = '\0';
+                          pcVar39[-0x10] = '\0';
+                          pcVar39[-0xf] = '\0';
+                          pcVar39[-0xe] = '\0';
+                          pcVar39[-0xd] = '\0';
+                          pcVar39[-0xc] = '\0';
+                          pcVar39[-0xb] = '\0';
+                          pcVar39[-10] = '\0';
+                          pcVar39[-9] = '\0';
+                          pcVar39[-8] = '\0';
+                          pcVar39[-7] = '\0';
+                          pcVar39[-6] = '\0';
+                          pcVar39[-5] = '\0';
+                          pcVar39[-4] = '\0';
+                          pcVar39[-3] = '\0';
+                          pcVar39[-2] = '\0';
+                          pcVar39[-1] = '\0';
+                          pcVar42 = pcVar28 + -0x18;
+                          *(undefined8 *)(pcVar39 + -0x18) = *(undefined8 *)pcVar42;
+                          *(undefined8 *)(pcVar39 + -0x10) = *(undefined8 *)(pcVar28 + -0x10);
+                          *(undefined8 *)(pcVar39 + -8) = *(undefined8 *)(pcVar28 + -8);
+                          pcVar42[0] = '\0';
+                          pcVar42[1] = '\0';
+                          pcVar42[2] = '\0';
+                          pcVar42[3] = '\0';
+                          pcVar42[4] = '\0';
+                          pcVar42[5] = '\0';
+                          pcVar42[6] = '\0';
+                          pcVar42[7] = '\0';
+                          pcVar28[-0x10] = '\0';
+                          pcVar28[-0xf] = '\0';
+                          pcVar28[-0xe] = '\0';
+                          pcVar28[-0xd] = '\0';
+                          pcVar28[-0xc] = '\0';
+                          pcVar28[-0xb] = '\0';
+                          pcVar28[-10] = '\0';
+                          pcVar28[-9] = '\0';
+                          pcVar28[-8] = '\0';
+                          pcVar28[-7] = '\0';
+                          pcVar28[-6] = '\0';
+                          pcVar28[-5] = '\0';
+                          pcVar28[-4] = '\0';
+                          pcVar28[-3] = '\0';
+                          pcVar28[-2] = '\0';
+                          pcVar28[-1] = '\0';
+                          pcVar39 = pcVar39 + -0x18;
+                          pcStack_138 = pcStack_188;
+                          pcVar28 = pcVar42;
+                        }
+                        local_140 = local_190;
+                        local_180 = local_130;
+                        local_130 = pcVar30;
+                        local_148 = local_190;
+                        local_190 = pcVar39;
+                        pcStack_188 = pcVar2;
+                        FUN_002fb9bc(&local_148);
+                        uVar35 = extraout_x1_07;
+                      }
+                      else {
+                        auVar13._4_4_ = uVar50;
+                        auVar13._0_4_ = fVar49;
+                        auVar13._8_8_ = uVar52;
+                    /* try { // try from 002f94f0 to 002f94fb has its CatchHandler @ 002f9930 */
+                        FUN_002ce240(auVar13,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,(undefined8 *)pcStack_188,(long *)&local_100,
+                                     pcVar40,param_2._0_8_,param_2._8_8_,param_3._0_8_,param_3._8_8_
+                                     ,param_4._0_8_);
+                        pcStack_188 = pcVar2 + 0x18;
+                        uVar35 = extraout_x1_06;
+                      }
+                      in_register_00005024 = 0;
+                      in_register_00005028 = 0;
+                      if ((float)local_d0 <= local_194) {
+                        local_194 = (float)local_d0;
+                      }
+                      uVar52 = 0;
+                      uVar50 = 0;
+                      fVar49 = local_194;
+                      in_s1 = (float)local_d0;
+                    }
+                  }
+                  if ((local_98[0] & 1) != 0) {
+                    operator_delete(local_88);
+                    uVar35 = extraout_x1_08;
+                    fVar49 = extraout_s0_09;
+                    uVar50 = extraout_var_09;
+                    uVar52 = extraout_var_32;
+                  }
+                  if (local_e8 != (void *)0x0) {
+                    local_e0 = local_e8;
+                    operator_delete(local_e8);
+                    uVar35 = extraout_x1_09;
+                    fVar49 = extraout_s0_10;
+                    uVar50 = extraout_var_10;
+                    uVar52 = extraout_var_33;
+                  }
+                  ppcVar33 = local_100;
+                  if (local_100 != (char **)0x0) {
+                    local_f8 = local_100;
+                    operator_delete(local_100);
+                    ppcVar33 = extraout_x0_00;
+                    uVar35 = extraout_x1_10;
+                    fVar49 = extraout_s0_11;
+                    uVar50 = extraout_var_11;
+                    uVar52 = extraout_var_34;
+                  }
+                  iVar37 = *(int *)(ppcVar43 + 3);
+                  uVar47 = uVar47 + 1;
+                } while ((int)uVar47 < iVar37);
+              }
+            }
+          }
+          plVar44 = (long *)*plVar44;
+        } while (plVar44 != (long *)0x0);
+      }
+                    /* try { // try from 002f9724 to 002f972b has its CatchHandler @ 002f98a4 */
+      auVar14._4_4_ = uVar50;
+      auVar14._0_4_ = fVar49;
+      pcVar40 = local_178;
+      puVar45 = puStack_170;
+      auVar14._8_8_ = uVar52;
+      FUN_002fa5c8(auVar14,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                   (long *)&local_160,local_158,(undefined8 *)local_178,puStack_170,param_2._8_8_,
+                   param_3._0_8_,param_3._8_8_,param_4._0_8_);
+      puVar31 = local_158;
+      uVar36 = extraout_x1_13;
+      uVar50 = extraout_s0_15;
+      uVar51 = extraout_var_15;
+      uVar53 = extraout_var_38;
+      if (local_160 != local_158) {
+        puVar46 = local_160;
+        do {
+          local_108 = (char *)*puVar46;
+          auVar15._4_4_ = uVar51;
+          auVar15._0_4_ = uVar50;
+          auVar15._8_8_ = uVar53;
+                    /* try { // try from 002f975c to 002f9767 has its CatchHandler @ 002f98f8 */
+          FUN_002ce240(auVar15,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,
+                       in_d7,&local_100,(long *)(puVar46 + 1),pcVar40,puVar45,param_2._8_8_,
+                       param_3._0_8_,param_3._8_8_,param_4._0_8_);
+          auVar16._4_4_ = extraout_var_16;
+          auVar16._0_4_ = extraout_s0_16;
+          auVar16._8_8_ = extraout_var_39;
+                    /* try { // try from 002f976c to 002f9777 has its CatchHandler @ 002f9900 */
+          FUN_002ce240(auVar16,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,
+                       in_d7,&local_e8,(long *)(puVar46 + 4),pcVar40,puVar45,param_2._8_8_,
+                       param_3._0_8_,param_3._8_8_,param_4._0_8_);
+          local_c0 = puVar46[9];
+          uStack_c8 = puVar46[8];
+          local_d0 = puVar46[7];
+          local_b8 = *(undefined8 *)*(undefined1 (*) [16])(puVar46 + 10);
+          uStack_b0 = (undefined4)puVar46[0xb];
+          fStack_ac = (float)(puVar46[0xb] >> 0x20);
+          uStack_a0 = (undefined4)puVar46[0xd];
+          uStack_a8 = (undefined4)puVar46[0xc];
+          uStack_a4 = (undefined4)(puVar46[0xc] >> 0x20);
+          local_9c = *(undefined1 *)((long)puVar46 + 0x6c);
+                    /* try { // try from 002f97ac to 002f97b7 has its CatchHandler @ 002f9908 */
+          std::__ndk1::
+          basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
+          basic_string(*(undefined1 (*) [16])(puVar46 + 10),CONCAT44(in_register_00005024,in_s1),
+                       in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+                       (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
+                        *)local_98,(byte *)(puVar46 + 0xe),pcVar40,puVar45,param_2._8_8_,
+                       param_3._0_8_,param_3._8_8_,param_4._0_8_);
+          local_80 = (undefined1)puVar46[0x11];
+                    /* try { // try from 002f97cc to 002f97d3 has its CatchHandler @ 002f9920 */
+          (**(code **)((this[1].vftablePtr)->~Valid + 0x1f0))(this[1].vftablePtr,&local_108);
+          uVar36 = extraout_x1_14;
+          uVar50 = extraout_s0_17;
+          uVar51 = extraout_var_17;
+          uVar53 = extraout_var_40;
+          if ((local_98[0] & 1) != 0) {
+            operator_delete(local_88);
+            uVar36 = extraout_x1_15;
+            uVar50 = extraout_s0_18;
+            uVar51 = extraout_var_18;
+            uVar53 = extraout_var_41;
+          }
+          if (local_e8 != (void *)0x0) {
+            local_e0 = local_e8;
+            operator_delete(local_e8);
+            uVar36 = extraout_x1_16;
+            uVar50 = extraout_s0_19;
+            uVar51 = extraout_var_19;
+            uVar53 = extraout_var_42;
+          }
+          if (local_100 != (char **)0x0) {
+            local_f8 = local_100;
+            operator_delete(local_100);
+            uVar36 = extraout_x1_17;
+            uVar50 = extraout_s0_20;
+            uVar51 = extraout_var_20;
+            uVar53 = extraout_var_43;
+          }
+          puVar46 = puVar46 + 0x12;
+        } while (puVar46 != puVar31);
+      }
+                    /* try { // try from 002f9810 to 002f9827 has its CatchHandler @ 002f98a8 */
+      auVar17._4_4_ = uVar51;
+      auVar17._0_4_ = uVar50;
+      auVar17._8_8_ = uVar53;
+      auVar22._4_4_ = in_register_00005024;
+      auVar22._0_4_ = in_s1;
+      auVar22._8_8_ = in_register_00005028;
+      src_GuardianSurfaceHelper__00388248
+                (auVar17,auVar22,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)&local_190,uVar36,
+                 pcVar40,puVar45,param_2._8_8_,param_3._0_8_,param_3._8_8_,param_4._0_8_);
+      auVar18._4_4_ = extraout_var_21;
+      auVar18._0_4_ = extraout_s0_21;
+      auVar18._8_8_ = extraout_var_44;
+      auVar23._4_4_ = in_register_00005024;
+      auVar23._0_4_ = in_s1;
+      auVar23._8_8_ = in_register_00005028;
+      auVar24._8_8_ = in_register_00005048;
+      auVar24._0_8_ = in_d2;
+      auVar25._8_8_ = in_register_00005068;
+      auVar25._0_8_ = in_d3;
+      auVar26._8_8_ = in_register_00005088;
+      auVar26._0_8_ = in_d4;
+      FUN_002fa834(auVar18,auVar23,auVar24,auVar25,auVar26,in_d5,in_d6,in_d7,(long)this,
+                   (long *)&local_190,&local_194,puVar45,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+                   param_4._0_8_);
+      FUN_002faa9c(__ptr);
+      free(__ptr);
+      FUN_002e5390((long *)&local_190);
+      FUN_002fb6a4(&local_178);
+      FUN_002fb6a4(&local_160);
+      goto LAB_002f9858;
+    }
+    FUN_002faa9c(__ptr);
+    uVar36 = extraout_x1_01;
+    param_1._8_8_ = pcVar40;
+    uVar50 = extraout_s0_01;
+    uVar51 = extraout_var_01;
+    uVar53 = extraout_var_24;
+  }
+  local_148 = 
+  "virtual void OVR::Guardian::GuardianDataInjectionMgr::HandleAddSceneDataViaJsonRequest(const std::string &)"
+  ;
+  local_140 = (char *)0x6b;
+  auVar19._4_4_ = uVar51;
+  auVar19._0_4_ = uVar50;
+  auVar19._8_8_ = uVar53;
+  auVar54 = FUN_002e2f90(auVar19,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,
+                         in_d7,(long *)&local_148,uVar36,param_1._8_8_,param_2._0_8_,param_2._8_8_,
+                         param_3._0_8_,param_3._8_8_,param_4._0_8_);
+  ppcVar38 = auVar54._8_8_;
+  if ((char **)0xffffffffffffffef < ppcVar38) {
+    auVar20._4_4_ = extraout_var_02;
+    auVar20._0_4_ = extraout_s0_02;
+    auVar20._8_8_ = extraout_var_25;
+                    /* WARNING: Subroutine does not return */
+    std::__ndk1::__basic_string_common<true>::__throw_length_error
+              (auVar20,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,
+               &local_108,ppcVar38,param_1._8_8_,param_2._0_8_,param_2._8_8_,param_3._0_8_,
+               param_3._8_8_,param_4._0_8_);
+  }
+  if (ppcVar38 < (char **)0x17) {
+    ppcVar43 = (char **)((ulong)&local_108 | 1);
+    local_108 = (char *)CONCAT71(local_108._1_7_,(char)(auVar54._8_4_ << 1));
+    if (ppcVar38 != (char **)0x0) goto LAB_002f930c;
+  }
+  else {
+    auVar21._4_4_ = extraout_var_02;
+    auVar21._0_4_ = extraout_s0_02;
+    auVar21._8_8_ = extraout_var_25;
+    ppcVar43 = (char **)operator_new(auVar21,CONCAT44(in_register_00005024,in_s1),in_d2,in_d3,in_d4,
+                                     in_d5,in_d6,in_d7,(ulong)(ppcVar38 + 2) & 0xfffffffffffffff0,
+                                     ppcVar38,param_1._8_8_,param_2._0_8_,param_2._8_8_,
+                                     param_3._0_8_,param_3._8_8_,param_4._0_8_);
+    local_108 = (char *)((ulong)(ppcVar38 + 2) & 0xfffffffffffffff0 | 1);
+    local_100 = ppcVar38;
+    local_f8 = ppcVar43;
+LAB_002f930c:
+    memcpy(ppcVar43,auVar54._0_8_,(size_t)ppcVar38);
+  }
+  *(undefined1 *)((long)ppcVar43 + (long)ppcVar38) = 0;
+  ppcVar38 = (char **)((ulong)&local_108 | 1);
+  if (((ulong)local_108 & 1) != 0) {
+    ppcVar38 = local_f8;
+  }
+                    /* try { // try from 002f9338 to 002f934f has its CatchHandler @ 002f98ac */
+  FUN_002d140c(6,
+               "arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp"
+               ,"[%s] Parse json file error",ppcVar38,param_2._8_8_,param_3._0_8_,param_3._8_8_,
+               param_4._0_8_);
+  if (((ulong)local_108 & 1) != 0) {
+    operator_delete(local_f8);
+  }
+LAB_002f9858:
+  if (*(long *)(lVar3 + 0x28) != local_78) {
+                    /* WARNING: Subroutine does not return */
+    __stack_chk_fail();
+  }
+  return;
+}
+
 
 // ==== 002f9994  FUN_002f9994  size=528
 
@@ -210,9 +2750,16 @@ LAB_002f9b90:
 }
 
 
-// ==== 002f9ba4  FUN_002f9ba4  size=2140
+// ==== 002f9ba4  src_GuardianDataInjectionMgr__002f9ba4  size=2140
 
-undefined4 FUN_002f9ba4(undefined8 param_1,undefined8 param_2,long param_3)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4
+src_GuardianDataInjectionMgr__002f9ba4
+          (undefined1 param_1 [16],double param_2,undefined8 param_3,undefined8 param_4,
+          undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+          undefined8 param_9,long param_10,int *param_11,undefined8 param_12,undefined8 param_13,
+          undefined8 param_14,undefined8 param_15,undefined8 param_16)
 
 {
   uint uVar1;
@@ -221,383 +2768,559 @@ undefined4 FUN_002f9ba4(undefined8 param_1,undefined8 param_2,long param_3)
   int iVar4;
   uint uVar5;
   long lVar6;
-  long lVar7;
-  long lVar8;
-  double *pdVar9;
-  long lVar10;
-  double *pdVar11;
-  long lVar12;
-  long lVar13;
-  undefined4 uVar14;
-  void *pvVar15;
-  ulong uVar16;
-  double dVar17;
-  double dVar18;
-  double dVar19;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
   undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined8 *puVar24;
+  undefined8 *puVar25;
+  long *plVar26;
+  double *pdVar27;
+  undefined8 extraout_x1;
+  undefined8 extraout_x1_00;
+  int *piVar28;
+  long lVar29;
+  long lVar30;
+  double *pdVar31;
+  long lVar32;
+  long lVar33;
+  void *pvVar34;
+  ulong uVar35;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 uVar36;
+  undefined4 extraout_s0_03;
+  undefined4 extraout_s0_04;
+  undefined4 extraout_s0_05;
+  undefined4 extraout_s0_06;
+  float fVar37;
+  undefined4 extraout_var;
+  undefined4 extraout_var_00;
+  undefined4 extraout_var_01;
+  undefined4 extraout_var_02;
+  undefined4 uVar38;
+  undefined4 extraout_var_03;
+  undefined4 extraout_var_04;
+  undefined4 extraout_var_05;
+  undefined4 extraout_var_06;
+  undefined8 extraout_var_07;
+  undefined8 extraout_var_08;
+  undefined8 extraout_var_09;
+  undefined8 extraout_var_10;
+  undefined8 uVar39;
+  undefined8 extraout_var_11;
+  undefined8 extraout_var_12;
+  undefined8 extraout_var_13;
+  undefined8 extraout_var_14;
+  void *pvVar40;
+  double dVar41;
+  double dVar42;
+  double dVar43;
+  void *pvVar44;
+  void *pvVar45;
+  undefined1 auVar46 [16];
   char *local_c0;
   undefined8 uStack_b8;
   double *local_b0;
   double *local_a8;
   double *local_a0;
-  double local_98;
-  double dStack_90;
+  void *local_98;
+  void *pvStack_90;
   void *local_88;
-  undefined8 uStack_80;
+  double dStack_80;
   long local_78;
   
   lVar6 = tpidr_el0;
   local_78 = *(long *)(lVar6 + 0x28);
-  lVar7 = FUN_002f9994(param_2,"dimensions");
-  lVar8 = FUN_002f9994(param_2,"transform");
-  if ((lVar7 == 0) || (lVar8 == 0)) {
+  piVar28 = param_11;
+  puVar24 = FUN_002f9994(param_10,"dimensions");
+  puVar25 = FUN_002f9994(param_10,"transform");
+  if ((puVar24 == (undefined8 *)0x0) || (puVar25 == (undefined8 *)0x0)) {
     local_b0 = (double *)0x22f245;
     local_a8 = (double *)0x80;
-    auVar20 = FUN_002e2f90(&local_b0);
-    dVar17 = auVar20._8_8_;
-    if (0xffffffffffffffef < (ulong)dVar17) {
+    auVar46._4_4_ = extraout_var;
+    auVar46._0_4_ = extraout_s0;
+    auVar46._8_8_ = extraout_var_07;
+    auVar46 = FUN_002e2f90(auVar46,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                           (long *)&local_b0,extraout_x1,piVar28,param_12,param_13,param_14,param_15
+                           ,param_16);
+    dVar42 = auVar46._8_8_;
+    uVar36 = extraout_s0_01;
+    uVar38 = extraout_var_01;
+    uVar39 = extraout_var_09;
+    if (0xffffffffffffffef < (ulong)dVar42) {
 LAB_002fa3ec:
+      auVar20._4_4_ = uVar38;
+      auVar20._0_4_ = uVar36;
+      auVar20._8_8_ = uVar39;
                     /* WARNING: Subroutine does not return */
-      std::__ndk1::__basic_string_common<true>::__throw_length_error();
+      std::__ndk1::__basic_string_common<true>::__throw_length_error
+                (auVar20,param_2,param_3,param_4,param_5,param_6,param_7,param_8,&local_98,dVar42,
+                 piVar28,param_12,param_13,param_14,param_15,param_16);
     }
-    if ((ulong)dVar17 < 0x17) {
-      pvVar15 = (void *)((ulong)&local_98 | 1);
-      local_98 = (double)CONCAT71(local_98._1_7_,(char)(auVar20._8_4_ << 1));
-      if (dVar17 != 0.0) goto LAB_002f9cd4;
+    if ((ulong)dVar42 < 0x17) {
+      pvVar34 = (void *)((ulong)&local_98 | 1);
+      local_98 = (void *)CONCAT71(local_98._1_7_,(char)(auVar46._8_4_ << 1));
+      if (dVar42 != 0.0) goto LAB_002f9cd4;
     }
     else {
-      uVar16 = (long)dVar17 + 0x10U & 0xfffffffffffffff0;
-      pvVar15 = operator_new(uVar16);
-      local_98 = (double)(uVar16 | 1);
-      dStack_90 = dVar17;
-      local_88 = pvVar15;
+      uVar35 = (long)dVar42 + 0x10U & 0xfffffffffffffff0;
+      auVar7._4_4_ = extraout_var_01;
+      auVar7._0_4_ = extraout_s0_01;
+      auVar7._8_8_ = extraout_var_09;
+      pvVar34 = operator_new(auVar7,param_2,param_3,param_4,param_5,param_6,param_7,param_8,uVar35,
+                             dVar42,piVar28,param_12,param_13,param_14,param_15,param_16);
+      local_98 = (void *)(uVar35 | 1);
+      pvStack_90 = (void *)dVar42;
+      local_88 = pvVar34;
 LAB_002f9cd4:
-      memcpy(pvVar15,auVar20._0_8_,(size_t)dVar17);
+      memcpy(pvVar34,auVar46._0_8_,(size_t)dVar42);
     }
-    *(undefined1 *)((long)pvVar15 + (long)dVar17) = 0;
-    pvVar15 = (void *)((ulong)&local_98 | 1);
+    *(undefined1 *)((long)pvVar34 + (long)dVar42) = 0;
+    pvVar34 = (void *)((ulong)&local_98 | 1);
     if (((ulong)local_98 & 1) != 0) {
-      pvVar15 = local_88;
+      pvVar34 = local_88;
     }
+                    /* try { // try from 002f9d00 to 002f9d17 has its CatchHandler @ 002fa44c */
     FUN_002d140c(5,
                  "arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp"
-                 ,"[%s] Dimensions and transform values are needed to create surfaces.",pvVar15);
+                 ,"[%s] Dimensions and transform values are needed to create surfaces.",pvVar34,
+                 param_13,param_14,param_15,param_16);
 LAB_002f9d80:
     if (((ulong)local_98 & 1) != 0) {
       operator_delete(local_88);
     }
-    uVar14 = 0;
-    pdVar11 = local_a8;
+    uVar36 = 0;
+    pdVar31 = local_a8;
     goto LAB_002f9d94;
   }
-  if ((*(int *)(lVar8 + 0x18) < 0x10) || (*(int *)(lVar7 + 0x18) < 3)) {
+  if ((*(int *)(puVar25 + 3) < 0x10) || (*(int *)(puVar24 + 3) < 3)) {
     local_b0 = (double *)0x22f245;
     local_a8 = (double *)0x80;
-    auVar20 = FUN_002e2f90(&local_b0);
-    dVar17 = auVar20._8_8_;
-    if (0xffffffffffffffef < (ulong)dVar17) goto LAB_002fa3ec;
-    if ((ulong)dVar17 < 0x17) {
-      pvVar15 = (void *)((ulong)&local_98 | 1);
-      local_98 = (double)CONCAT71(local_98._1_7_,(char)(auVar20._8_4_ << 1));
-      if (dVar17 != 0.0) goto LAB_002f9d3c;
+    auVar19._4_4_ = extraout_var;
+    auVar19._0_4_ = extraout_s0;
+    auVar19._8_8_ = extraout_var_07;
+    auVar46 = FUN_002e2f90(auVar19,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                           (long *)&local_b0,extraout_x1,piVar28,param_12,param_13,param_14,param_15
+                           ,param_16);
+    dVar42 = auVar46._8_8_;
+    uVar36 = extraout_s0_00;
+    uVar38 = extraout_var_00;
+    uVar39 = extraout_var_08;
+    if (0xffffffffffffffef < (ulong)dVar42) goto LAB_002fa3ec;
+    if ((ulong)dVar42 < 0x17) {
+      pvVar34 = (void *)((ulong)&local_98 | 1);
+      local_98 = (void *)CONCAT71(local_98._1_7_,(char)(auVar46._8_4_ << 1));
+      if (dVar42 != 0.0) goto LAB_002f9d3c;
     }
     else {
-      uVar16 = (long)dVar17 + 0x10U & 0xfffffffffffffff0;
-      pvVar15 = operator_new(uVar16);
-      local_98 = (double)(uVar16 | 1);
-      dStack_90 = dVar17;
-      local_88 = pvVar15;
+      uVar35 = (long)dVar42 + 0x10U & 0xfffffffffffffff0;
+      auVar21._4_4_ = extraout_var_00;
+      auVar21._0_4_ = extraout_s0_00;
+      auVar21._8_8_ = extraout_var_08;
+      pvVar34 = operator_new(auVar21,param_2,param_3,param_4,param_5,param_6,param_7,param_8,uVar35,
+                             dVar42,piVar28,param_12,param_13,param_14,param_15,param_16);
+      local_98 = (void *)(uVar35 | 1);
+      pvStack_90 = (void *)dVar42;
+      local_88 = pvVar34;
 LAB_002f9d3c:
-      memcpy(pvVar15,auVar20._0_8_,(size_t)dVar17);
+      memcpy(pvVar34,auVar46._0_8_,(size_t)dVar42);
     }
-    *(undefined1 *)((long)pvVar15 + (long)dVar17) = 0;
-    pvVar15 = (void *)((ulong)&local_98 | 1);
+    *(undefined1 *)((long)pvVar34 + (long)dVar42) = 0;
+    pvVar34 = (void *)((ulong)&local_98 | 1);
     if (((ulong)local_98 & 1) != 0) {
-      pvVar15 = local_88;
+      pvVar34 = local_88;
     }
+                    /* try { // try from 002f9d68 to 002f9d7f has its CatchHandler @ 002fa448 */
     FUN_002d140c(5,
                  "arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp"
                  ,
                  "[%s] Transform should contain at least 16 values and dimensions should contain at least three values."
-                 ,pvVar15);
+                 ,pvVar34,param_13,param_14,param_15,param_16);
     goto LAB_002f9d80;
   }
-  dVar17 = 0.0;
-  dVar18 = 0.0;
-  dVar19 = 0.0;
-  if (*(int *)(lVar7 + 0x10) - 7U < 2) {
-    dVar17 = 0.0;
-    dVar18 = 0.0;
-    lVar10 = **(long **)(lVar7 + 8);
-    if (lVar10 != 0) {
-      iVar4 = *(int *)(lVar10 + 0x10);
+  dVar42 = 0.0;
+  pvVar34 = (void *)0x0;
+  dVar43 = 0.0;
+  if (*(int *)(puVar24 + 2) - 7U < 2) {
+    dVar42 = 0.0;
+    dVar43 = 0.0;
+    lVar29 = *(long *)puVar24[1];
+    if (lVar29 != 0) {
+      iVar4 = *(int *)(lVar29 + 0x10);
       if (iVar4 == 3) {
-        dVar18 = (double)*(long *)(lVar10 + 8);
+        dVar43 = (double)*(long *)(lVar29 + 8);
       }
       else if (iVar4 == 4) {
-        dVar18 = (double)NEON_ucvtf(*(undefined8 *)(lVar10 + 8));
+        dVar43 = (double)NEON_ucvtf(*(undefined8 *)(lVar29 + 8));
       }
       else {
-        dVar18 = 0.0;
+        dVar43 = 0.0;
         if (iVar4 == 5) {
-          dVar18 = *(double *)(lVar10 + 8);
+          dVar43 = *(double *)(lVar29 + 8);
         }
       }
     }
-    lVar10 = **(long **)(lVar7 + 8);
-    iVar4 = *(int *)(lVar10 + 0x30);
+    param_3 = 0x3fe0000000000000;
+    lVar29 = *(long *)puVar24[1];
+    iVar4 = *(int *)(lVar29 + 0x30);
     if (iVar4 == 3) {
-      dVar17 = (double)*(long *)(lVar10 + 0x28);
+      dVar42 = (double)*(long *)(lVar29 + 0x28);
     }
     else if (iVar4 == 4) {
-      dVar17 = (double)NEON_ucvtf(*(undefined8 *)(lVar10 + 0x28));
+      dVar42 = (double)NEON_ucvtf(*(undefined8 *)(lVar29 + 0x28));
     }
     else if (iVar4 == 5) {
-      dVar17 = *(double *)(lVar10 + 0x28);
+      dVar42 = *(double *)(lVar29 + 0x28);
     }
-    dVar18 = dVar18 * 0.5;
-    dVar17 = dVar17 * 0.5;
-    lVar7 = **(long **)(lVar7 + 8);
-    iVar4 = *(int *)(lVar7 + 0x50);
+    pvVar34 = (void *)(dVar43 * 0.5);
+    param_2 = 0.5;
+    dVar42 = dVar42 * 0.5;
+    lVar29 = *(long *)puVar24[1];
+    iVar4 = *(int *)(lVar29 + 0x50);
     if (iVar4 == 3) {
-      dVar19 = (double)*(long *)(lVar7 + 0x48);
+      dVar43 = (double)*(long *)(lVar29 + 0x48);
     }
     else if (iVar4 == 4) {
-      dVar19 = (double)NEON_ucvtf(*(undefined8 *)(lVar7 + 0x48));
+      dVar43 = (double)NEON_ucvtf(*(undefined8 *)(lVar29 + 0x48));
     }
     else {
-      dVar19 = 0.0;
+      dVar43 = 0.0;
       if (iVar4 == 5) {
-        dVar19 = *(double *)(lVar7 + 0x48);
+        dVar43 = *(double *)(lVar29 + 0x48);
       }
     }
   }
   local_b0 = (double *)0x0;
   local_a8 = (double *)0x0;
   local_a0 = (double *)0x0;
-  lVar7 = FUN_002fbff8(OVR::Guardian::kSurfaceTypeAttributesMap,param_3);
-  if (*(uint *)(lVar7 + 0x18) < 5) {
-    pvVar15 = (void *)(dVar19 * 0.5);
-    switch(*(uint *)(lVar7 + 0x18)) {
+                    /* try { // try from 002f9ed4 to 002f9ee3 has its CatchHandler @ 002fa444 */
+  plVar26 = FUN_002fbff8((long *)PTR_kSurfaceTypeAttributesMap_00522f00,param_11);
+  dVar41 = _UNK_0020f3f8;
+  pvVar45 = _DAT_0020f3f0;
+  uVar36 = extraout_s0_02;
+  uVar38 = extraout_var_02;
+  uVar39 = extraout_var_10;
+  if (*(uint *)(plVar26 + 3) < 5) {
+    uVar36 = 0;
+    uVar38 = 0x3fe00000;
+    uVar39 = 0;
+    pvVar44 = (void *)(dVar43 * 0.5);
+    switch(*(uint *)(plVar26 + 3)) {
     case 0:
-      local_98 = -dVar18;
-      dVar19 = -dVar17;
-      uStack_80 = 0x3ff0000000000000;
-      local_88 = (void *)0x0;
+      local_98 = (void *)-(double)pvVar34;
+      dVar43 = -dVar42;
+      dStack_80 = _UNK_0020f3f8;
+      local_88 = _DAT_0020f3f0;
       if (local_a8 < local_a0) {
-        local_a8[1] = dVar19;
-        *local_a8 = local_98;
-        local_a8[3] = 1.0;
-        local_a8[2] = 0.0;
+        local_a8[1] = dVar43;
+        *local_a8 = (double)local_98;
+        local_a8[3] = dVar41;
+        local_a8[2] = (double)pvVar45;
+        pvVar44 = local_98;
         local_a8 = local_a8 + 4;
       }
       else {
-        dStack_90 = dVar19;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa08c to 002fa097 has its CatchHandler @ 002fa420 */
+        auVar18._8_8_ = 0;
+        auVar18._0_8_ = local_98;
+        pvVar44 = _DAT_0020f3f0;
+        pvStack_90 = (void *)dVar43;
+        FUN_002fc0ac(auVar18,_DAT_0020f3f0,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
-      uStack_80 = 0x3ff0000000000000;
-      local_88 = (void *)0x0;
+      auVar22._8_8_ = dVar41;
+      auVar22._0_8_ = pvVar45;
+      dStack_80 = dVar41;
+      local_88 = pvVar45;
       if (local_a8 < local_a0) {
-        local_a8[1] = dVar19;
-        *local_a8 = dVar18;
-        local_a8[3] = 1.0;
-        local_a8[2] = 0.0;
+        local_a8[1] = dVar43;
+        *local_a8 = (double)pvVar34;
+        local_a8[3] = dVar41;
+        local_a8[2] = (double)pvVar45;
         local_a8 = local_a8 + 4;
-        local_98 = dVar18;
-        dStack_90 = dVar19;
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar43;
       }
       else {
-        local_98 = dVar18;
-        dStack_90 = dVar19;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa17c to 002fa187 has its CatchHandler @ 002fa40c */
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar43;
+        FUN_002fc0ac(auVar22,pvVar44,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
-      dVar17 = dVar17 + dVar17;
+      dVar42 = dVar42 + dVar42;
       goto LAB_002fa1f4;
     case 1:
-      local_98 = -dVar18;
-      dStack_90 = -dVar17;
-      uStack_80 = 0x3ff0000000000000;
-      local_88 = (void *)0x0;
+      local_98 = (void *)-(double)pvVar34;
+      pvVar44 = (void *)-dVar42;
+      dStack_80 = _UNK_0020f3f8;
+      local_88 = _DAT_0020f3f0;
       if (local_a8 < local_a0) {
-        local_a8[1] = dStack_90;
-        *local_a8 = local_98;
-        local_a8[3] = 1.0;
-        local_a8[2] = 0.0;
+        local_a8[1] = (double)pvVar44;
+        *local_a8 = (double)local_98;
+        local_a8[3] = dVar41;
+        local_a8[2] = (double)pvVar45;
+        pvVar44 = local_98;
+        pvVar40 = pvVar45;
         local_a8 = local_a8 + 4;
       }
       else {
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa0c8 to 002fa0d3 has its CatchHandler @ 002fa41c */
+        auVar17._8_8_ = 0;
+        auVar17._0_8_ = local_98;
+        pvVar40 = _DAT_0020f3f0;
+        pvStack_90 = pvVar44;
+        FUN_002fc0ac(auVar17,pvVar44,_DAT_0020f3f0,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
-      uStack_80 = 0x3ff0000000000000;
-      local_88 = (void *)0x0;
+      auVar23._8_8_ = dVar41;
+      auVar23._0_8_ = pvVar45;
+      dStack_80 = dVar41;
+      local_88 = pvVar45;
       if (local_a8 < local_a0) {
-        local_a8[1] = dVar17;
-        *local_a8 = dVar18;
-        local_a8[3] = 1.0;
-        local_a8[2] = 0.0;
+        local_a8[1] = dVar42;
+        *local_a8 = (double)pvVar34;
+        local_a8[3] = dVar41;
+        local_a8[2] = (double)pvVar45;
         local_a8 = local_a8 + 4;
-        local_98 = dVar18;
-        dStack_90 = dVar17;
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar42;
       }
       else {
-        local_98 = dVar18;
-        dStack_90 = dVar17;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa190 to 002fa19b has its CatchHandler @ 002fa408 */
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar42;
+        FUN_002fc0ac(auVar23,pvVar44,pvVar40,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
       goto LAB_002fa1fc;
     case 2:
-      dVar19 = -dVar18;
-      dStack_90 = -dVar17;
-      uStack_80 = 0x3ff0000000000000;
+      pvVar45 = (void *)-(double)pvVar34;
+      pvStack_90 = (void *)-dVar42;
+      dStack_80 = 1.0;
       if (local_a8 < local_a0) {
-        local_a8[1] = dStack_90;
-        *local_a8 = dVar19;
+        uVar39 = 0x3ff0000000000000;
+        local_a8[1] = (double)pvStack_90;
+        *local_a8 = (double)pvVar45;
         local_a8[3] = 1.0;
-        local_a8[2] = (double)pvVar15;
+        local_a8[2] = (double)pvVar44;
+        param_2 = (double)pvVar45;
+        local_a8 = local_a8 + 4;
+        pvVar40 = pvVar44;
+      }
+      else {
+                    /* try { // try from 002fa04c to 002fa057 has its CatchHandler @ 002fa424 */
+        auVar13._8_8_ = 0;
+        auVar13._0_8_ = pvStack_90;
+        local_98 = pvVar45;
+        local_88 = pvVar44;
+        FUN_002fc0ac(auVar13,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
+        pvVar40 = (void *)CONCAT44(extraout_var_04,extraout_s0_04);
+        uVar39 = extraout_var_12;
+      }
+      dStack_80 = 1.0;
+      if (local_a8 < local_a0) {
+        uVar39 = 0x3ff0000000000000;
+        local_a8[1] = dVar42;
+        *local_a8 = (double)pvVar45;
+        local_a8[3] = 1.0;
+        local_a8[2] = (double)pvVar44;
+        param_2 = (double)pvVar45;
+        local_a8 = local_a8 + 4;
+        pvVar45 = pvVar44;
+      }
+      else {
+                    /* try { // try from 002fa13c to 002fa147 has its CatchHandler @ 002fa410 */
+        auVar14._8_8_ = uVar39;
+        auVar14._0_8_ = pvVar40;
+        local_98 = pvVar45;
+        pvStack_90 = (void *)dVar42;
+        local_88 = pvVar44;
+        FUN_002fc0ac(auVar14,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
+        pvVar45 = (void *)CONCAT44(extraout_var_06,extraout_s0_06);
+        uVar39 = extraout_var_14;
+      }
+      dStack_80 = 1.0;
+      if (local_a8 < local_a0) {
+        local_a8[1] = dVar42;
+        *local_a8 = (double)pvVar34;
+        local_a8[3] = 1.0;
+        local_a8[2] = (double)pvVar44;
+        param_2 = (double)pvVar34;
         local_a8 = local_a8 + 4;
       }
       else {
-        local_98 = dVar19;
-        local_88 = pvVar15;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa1a0 to 002fa1ab has its CatchHandler @ 002fa404 */
+        auVar15._8_8_ = uVar39;
+        auVar15._0_8_ = pvVar45;
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar42;
+        local_88 = pvVar44;
+        FUN_002fc0ac(auVar15,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
-      uStack_80 = 0x3ff0000000000000;
-      if (local_a8 < local_a0) {
-        local_a8[1] = dVar17;
-        *local_a8 = dVar19;
-        local_a8[3] = 1.0;
-        local_a8[2] = (double)pvVar15;
-        local_a8 = local_a8 + 4;
-      }
-      else {
-        local_98 = dVar19;
-        dStack_90 = dVar17;
-        local_88 = pvVar15;
-        FUN_002fc0ac(&local_b0,&local_98);
-      }
-      uStack_80 = 0x3ff0000000000000;
-      if (local_a8 < local_a0) {
-        local_a8[1] = dVar17;
-        *local_a8 = dVar18;
-        local_a8[3] = 1.0;
-        local_a8[2] = (double)pvVar15;
-        local_a8 = local_a8 + 4;
-      }
-      else {
-        local_98 = dVar18;
-        dStack_90 = dVar17;
-        local_88 = pvVar15;
-        FUN_002fc0ac(&local_b0,&local_98);
-      }
-      local_88 = (void *)-(double)pvVar15;
-      uStack_80 = 0x3ff0000000000000;
+      local_88 = (void *)-(double)pvVar44;
+      dStack_80 = 1.0;
       if (local_a8 < local_a0) {
 LAB_002fa1cc:
-        uStack_80 = 0x3ff0000000000000;
-        local_a8[1] = dVar17;
-        *local_a8 = dVar18;
+        dStack_80 = 1.0;
+        local_a8[1] = dVar42;
+        *local_a8 = (double)pvVar34;
         local_a8[3] = 1.0;
         local_a8[2] = (double)local_88;
         local_a8 = local_a8 + 4;
-        local_98 = dVar18;
-        dStack_90 = dVar17;
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar42;
       }
       else {
-        local_98 = dVar18;
-        dStack_90 = dVar17;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa1e4 to 002fa1ef has its CatchHandler @ 002fa400 */
+        auVar16._8_8_ = 0;
+        auVar16._0_8_ = local_88;
+        local_98 = pvVar34;
+        pvStack_90 = (void *)dVar42;
+        FUN_002fc0ac(auVar16,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
       }
       break;
     case 3:
       goto switchD_002f9f0c_caseD_3;
     case 4:
-      local_98 = -dVar18;
-      uStack_80 = 0x3ff0000000000000;
+      local_98 = (void *)-(double)pvVar34;
+      dStack_80 = 1.0;
       if (local_a8 < local_a0) {
-        local_a8[1] = dVar17;
-        *local_a8 = local_98;
+        uVar39 = 0x3ff0000000000000;
+        local_a8[1] = dVar42;
+        *local_a8 = (double)local_98;
         local_a8[3] = 1.0;
-        local_a8[2] = (double)pvVar15;
+        local_a8[2] = (double)pvVar44;
+        param_2 = (double)local_98;
         local_a8 = local_a8 + 4;
+        pvVar45 = pvVar44;
       }
       else {
-        dStack_90 = dVar17;
-        local_88 = pvVar15;
-        FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa104 to 002fa10f has its CatchHandler @ 002fa418 */
+        auVar8._8_8_ = 0;
+        auVar8._0_8_ = local_98;
+        pvStack_90 = (void *)dVar42;
+        local_88 = pvVar44;
+        FUN_002fc0ac(auVar8,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                     (long *)&local_b0,&local_98,piVar28,param_12,param_13,param_14,param_15,
+                     param_16);
+        pvVar45 = (void *)CONCAT44(extraout_var_05,extraout_s0_05);
+        uVar39 = extraout_var_13;
       }
-      uStack_80 = 0x3ff0000000000000;
-      local_88 = pvVar15;
+      dStack_80 = 1.0;
+      local_88 = pvVar44;
       if (local_a8 < local_a0) goto LAB_002fa1cc;
-      local_98 = dVar18;
-      dStack_90 = dVar17;
-      FUN_002fc0ac(&local_b0,&local_98);
+                    /* try { // try from 002fa12c to 002fa137 has its CatchHandler @ 002fa414 */
+      auVar9._8_8_ = uVar39;
+      auVar9._0_8_ = pvVar45;
+      local_98 = pvVar34;
+      pvStack_90 = (void *)dVar42;
+      FUN_002fc0ac(auVar9,param_2,param_3,param_4,param_5,param_6,param_7,param_8,(long *)&local_b0,
+                   &local_98,piVar28,param_12,param_13,param_14,param_15,param_16);
     }
-    dVar17 = (double)pvVar15 + (double)pvVar15;
+    dVar42 = (double)pvVar44 + (double)pvVar44;
 LAB_002fa1f4:
-    *(float *)(param_3 + 0x38) = (float)dVar17;
+    param_11[0xe] = (int)(float)dVar42;
 LAB_002fa1fc:
-    pdVar9 = local_a8;
+    pdVar27 = local_a8;
     if (local_a8 != local_b0) {
-      uVar16 = 0;
+      uVar35 = 0;
       do {
-        lVar7 = 0;
-        local_98 = 0.0;
-        dStack_90 = (double)((ulong)dStack_90 & 0xffffffff00000000);
+        lVar29 = 0;
+        local_98 = (void *)0x0;
+        pvStack_90 = (void *)((ulong)pvStack_90 & 0xffffffff00000000);
         do {
-          lVar10 = 0;
-          pdVar11 = local_b0 + uVar16 * 4;
+          lVar30 = 0;
+          pdVar31 = local_b0 + uVar35 * 4;
           do {
-            dVar17 = 0.0;
-            if ((*(int *)(lVar8 + 0x10) - 7U < 2) && (lVar7 + lVar10 < (long)*(int *)(lVar8 + 0x18))
-               ) {
-              uVar1 = (int)lVar7 + (int)lVar10;
+            dVar42 = 0.0;
+            if ((*(int *)(puVar25 + 2) - 7U < 2) &&
+               (dVar42 = 0.0, lVar29 + lVar30 < (long)*(int *)(puVar25 + 3))) {
+              uVar1 = (int)lVar29 + (int)lVar30;
               uVar5 = uVar1 >> 4;
               uVar3 = 0;
               if (uVar5 != 0) {
                 uVar3 = 0x20 - (int)LZCOUNT(uVar5);
               }
-              lVar12 = *(long *)(*(long *)(lVar8 + 8) + (ulong)uVar3 * 8);
+              lVar32 = *(long *)(puVar25[1] + (ulong)uVar3 * 8);
               iVar4 = 0;
               if (uVar3 != 0) {
                 iVar4 = -0x10 << (ulong)(uVar3 - 1 & 0x1f);
               }
-              if (lVar12 != 0) {
-                lVar13 = (long)(int)(uVar1 + iVar4);
-                lVar2 = lVar12 + lVar13 * 0x20;
+              dVar42 = 0.0;
+              if (lVar32 != 0) {
+                lVar33 = (long)(int)(uVar1 + iVar4);
+                lVar2 = lVar32 + lVar33 * 0x20;
                 iVar4 = *(int *)(lVar2 + 0x10);
                 if (iVar4 == 3) {
-                  dVar17 = (double)*(long *)(lVar2 + 8);
+                  dVar42 = (double)*(long *)(lVar2 + 8);
                 }
                 else if (iVar4 == 4) {
-                  dVar17 = (double)NEON_ucvtf(*(undefined8 *)(lVar12 + lVar13 * 0x20 + 8));
+                  dVar42 = (double)NEON_ucvtf(*(undefined8 *)(lVar32 + lVar33 * 0x20 + 8));
                 }
-                else if (iVar4 == 5) {
-                  dVar17 = *(double *)(lVar12 + lVar13 * 0x20 + 8);
+                else {
+                  dVar42 = 0.0;
+                  if (iVar4 == 5) {
+                    dVar42 = *(double *)(lVar32 + lVar33 * 0x20 + 8);
+                  }
                 }
               }
             }
-            lVar10 = lVar10 + 4;
-            *(float *)((long)&local_98 + lVar7 * 4) =
-                 (float)((double)*(float *)((long)&local_98 + lVar7 * 4) + *pdVar11 * dVar17);
-            pdVar11 = pdVar11 + 1;
-          } while (lVar10 != 0x10);
-          lVar7 = lVar7 + 1;
-        } while (lVar7 != 3);
-        pdVar11 = *(double **)(param_3 + 0x10);
-        if (pdVar11 == *(double **)(param_3 + 0x18)) {
-          FUN_002ce73c(param_3 + 8,&local_98);
+            dVar43 = *pdVar31;
+            lVar30 = lVar30 + 4;
+            dVar41 = (double)*(float *)((long)&local_98 + lVar29 * 4);
+            fVar37 = (float)(dVar41 + dVar43 * dVar42);
+            *(float *)((long)&local_98 + lVar29 * 4) = fVar37;
+            pdVar31 = pdVar31 + 1;
+          } while (lVar30 != 0x10);
+          lVar29 = lVar29 + 1;
+        } while (lVar29 != 3);
+        pdVar31 = *(double **)(param_11 + 4);
+        if (pdVar31 == *(double **)(param_11 + 6)) {
+                    /* try { // try from 002fa334 to 002fa33f has its CatchHandler @ 002fa460 */
+          FUN_002ce73c(ZEXT416((uint)fVar37),dVar43,dVar41,param_4,param_5,param_6,param_7,param_8,
+                       (long *)(param_11 + 2),&local_98,piVar28,param_12,param_13,param_14,param_15,
+                       param_16);
         }
         else {
-          *(undefined4 *)(pdVar11 + 1) = dStack_90._0_4_;
-          *pdVar11 = local_98;
-          *(long *)(param_3 + 0x10) = (long)pdVar11 + 0xc;
+          *(undefined4 *)(pdVar31 + 1) = pvStack_90._0_4_;
+          *pdVar31 = (double)local_98;
+          *(long *)(param_11 + 4) = (long)pdVar31 + 0xc;
         }
-        uVar16 = uVar16 + 1;
-        pdVar9 = local_b0;
-      } while (uVar16 < (ulong)((long)local_a8 - (long)local_b0 >> 5));
+        uVar35 = uVar35 + 1;
+        pdVar27 = local_b0;
+      } while (uVar35 < (ulong)((long)local_a8 - (long)local_b0 >> 5));
     }
-    uVar14 = 1;
-    pdVar11 = local_a8;
+    uVar36 = 1;
+    pdVar31 = local_a8;
   }
   else {
 switchD_002f9f0c_caseD_3:
@@ -605,50 +3328,69 @@ switchD_002f9f0c_caseD_3:
     "bool OVR::Guardian::GuardianDataInjectionMgr::ParseAndTransformSurfaceDataFromJson(const ksJson *, OVR::Guardian::SurfaceData &)"
     ;
     uStack_b8 = 0x80;
-    auVar20 = FUN_002e2f90(&local_c0);
-    dVar17 = auVar20._8_8_;
-    if (0xffffffffffffffef < (ulong)dVar17) {
+                    /* try { // try from 002fa014 to 002fa01b has its CatchHandler @ 002fa440 */
+    auVar10._4_4_ = uVar38;
+    auVar10._0_4_ = uVar36;
+    auVar10._8_8_ = uVar39;
+    auVar46 = FUN_002e2f90(auVar10,param_2,param_3,param_4,param_5,param_6,param_7,param_8,
+                           (long *)&local_c0,extraout_x1_00,piVar28,param_12,param_13,param_14,
+                           param_15,param_16);
+    dVar42 = auVar46._8_8_;
+    if (0xffffffffffffffef < (ulong)dVar42) {
+                    /* try { // try from 002fa3f4 to 002fa3fb has its CatchHandler @ 002fa440 */
+      auVar11._4_4_ = extraout_var_03;
+      auVar11._0_4_ = extraout_s0_03;
+      auVar11._8_8_ = extraout_var_11;
                     /* WARNING: Subroutine does not return */
-      std::__ndk1::__basic_string_common<true>::__throw_length_error();
+      std::__ndk1::__basic_string_common<true>::__throw_length_error
+                (auVar11,param_2,param_3,param_4,param_5,param_6,param_7,param_8,&local_98,dVar42,
+                 piVar28,param_12,param_13,param_14,param_15,param_16);
     }
-    if ((ulong)dVar17 < 0x17) {
-      pvVar15 = (void *)((ulong)&local_98 | 1);
-      local_98 = (double)CONCAT71(local_98._1_7_,(char)(auVar20._8_4_ << 1));
-      if (dVar17 != 0.0) goto LAB_002fa380;
+    if ((ulong)dVar42 < 0x17) {
+      pvVar34 = (void *)((ulong)&local_98 | 1);
+      local_98 = (void *)CONCAT71(local_98._1_7_,(char)(auVar46._8_4_ << 1));
+      if (dVar42 != 0.0) goto LAB_002fa380;
     }
     else {
-      uVar16 = (long)dVar17 + 0x10U & 0xfffffffffffffff0;
-      pvVar15 = operator_new(uVar16);
-      local_98 = (double)(uVar16 | 1);
-      dStack_90 = dVar17;
-      local_88 = pvVar15;
+      uVar35 = (long)dVar42 + 0x10U & 0xfffffffffffffff0;
+      auVar12._4_4_ = extraout_var_03;
+      auVar12._0_4_ = extraout_s0_03;
+      auVar12._8_8_ = extraout_var_11;
+                    /* try { // try from 002fa368 to 002fa36f has its CatchHandler @ 002fa440 */
+      pvVar34 = operator_new(auVar12,param_2,param_3,param_4,param_5,param_6,param_7,param_8,uVar35,
+                             dVar42,piVar28,param_12,param_13,param_14,param_15,param_16);
+      local_98 = (void *)(uVar35 | 1);
+      pvStack_90 = (void *)dVar42;
+      local_88 = pvVar34;
 LAB_002fa380:
-      memcpy(pvVar15,auVar20._0_8_,(size_t)dVar17);
+      memcpy(pvVar34,auVar46._0_8_,(size_t)dVar42);
     }
-    *(undefined1 *)((long)pvVar15 + (long)dVar17) = 0;
-    pvVar15 = (void *)((ulong)&local_98 | 1);
+    *(undefined1 *)((long)pvVar34 + (long)dVar42) = 0;
+    pvVar34 = (void *)((ulong)&local_98 | 1);
     if (((ulong)local_98 & 1) != 0) {
-      pvVar15 = local_88;
+      pvVar34 = local_88;
     }
+                    /* try { // try from 002fa3ac to 002fa3c3 has its CatchHandler @ 002fa428 */
     FUN_002d140c(5,
                  "arvr/apps/VrGuardianService/Src/GuardianSystem/MixedReality/GuardianDataInjectionMgr.cpp"
-                 ,"[%s] No corresponding surface type to transform",pvVar15);
+                 ,"[%s] No corresponding surface type to transform",pvVar34,param_13,param_14,
+                 param_15,param_16);
     if (((ulong)local_98 & 1) != 0) {
       operator_delete(local_88);
     }
-    uVar14 = 0;
-    pdVar9 = local_b0;
-    pdVar11 = local_a8;
+    uVar36 = 0;
+    pdVar27 = local_b0;
+    pdVar31 = local_a8;
   }
-  local_a8 = pdVar9;
+  local_a8 = pdVar27;
   if (local_a8 != (double *)0x0) {
     operator_delete(local_a8);
-    pdVar11 = local_a8;
+    pdVar31 = local_a8;
   }
 LAB_002f9d94:
-  local_a8 = pdVar11;
+  local_a8 = pdVar31;
   if (*(long *)(lVar6 + 0x28) == local_78) {
-    return uVar14;
+    return uVar36;
   }
                     /* WARNING: Subroutine does not return */
   __stack_chk_fail();
@@ -657,15 +3399,28 @@ LAB_002f9d94:
 
 // ==== 002fa834  FUN_002fa834  size=512
 
-void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_002fa834(undefined1 param_1 [16],undefined1 param_2 [16],undefined1 param_3 [16],
+                 undefined1 param_4 [16],undefined1 param_5 [16],undefined8 param_6,
+                 undefined8 param_7,undefined8 param_8,long param_9,long *param_10,float *param_11,
+                 undefined8 param_12,undefined8 param_13,ulong param_14,undefined8 param_15,
+                 undefined8 param_16)
 
 {
   long lVar1;
-  void *local_108;
-  void *local_100;
+  undefined1 auVar2 [16];
+  undefined1 auVar3 [16];
+  undefined8 **ppuVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 *local_108;
+  undefined8 *local_100;
   undefined8 local_f8;
-  void *local_f0;
-  void *local_e8;
+  undefined8 *local_f0;
+  undefined8 *local_e8;
   undefined8 local_e0;
   undefined4 local_d8;
   undefined4 local_d4;
@@ -681,7 +3436,7 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
   undefined4 uStack_ac;
   undefined4 uStack_a8;
   undefined4 local_a4;
-  undefined4 local_a0;
+  float local_a0;
   undefined8 local_98;
   undefined8 local_90;
   undefined8 uStack_88;
@@ -693,15 +3448,23 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
   void *local_58;
   long local_48;
   
+  uVar8 = param_5._0_8_;
+  uVar7 = param_4._0_8_;
+  uVar6 = param_3._0_8_;
+  uVar5 = param_2._0_8_;
   lVar1 = tpidr_el0;
   local_48 = *(long *)(lVar1 + 0x28);
-  local_f0 = (void *)0x0;
-  local_e8 = (void *)0x0;
+  local_f0 = (undefined8 *)0x0;
+  local_e8 = (undefined8 *)0x0;
   local_e0 = 0;
-  local_108 = (void *)0x0;
-  local_100 = (void *)0x0;
+  local_108 = (undefined8 *)0x0;
+  local_100 = (undefined8 *)0x0;
   local_f8 = 0;
-  FUN_00387af8(param_2,param_3,&local_f0,&local_108);
+                    /* try { // try from 002fa870 to 002fa883 has its CatchHandler @ 002faa70 */
+  ppuVar4 = &local_108;
+  src_GuardianSurfaceHelper__00387af8
+            (param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_10,param_11,
+             &local_f0,ppuVar4,param_13,param_14,param_15,param_16);
   if (2 < (ulong)(((long)local_e8 - (long)local_f0 >> 2) * -0x5555555555555555)) {
     uStack_ac = 0;
     uStack_a8 = 0;
@@ -715,20 +3478,24 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
     uStack_c8 = 0;
     local_d4 = 0;
     uStack_d0 = 0;
+    auVar2._8_8_ = _UNK_0020f3a8;
+    auVar2._0_8_ = _DAT_0020f3a0;
     local_a4 = 0;
     local_90 = 0;
     uStack_88 = 0;
     local_98 = 0;
     local_80 = 0;
-    uStack_74 = 0;
-    local_7c = 0x3f800000;
+    uStack_74 = _UNK_0020f3a8;
+    local_7c = _DAT_0020f3a0;
     local_d8 = 7;
     local_60 = 0;
     local_58 = (void *)0x0;
     local_68 = 0;
-    FUN_002fb4e8(&uStack_d0);
-    local_a0 = 0;
-    (**(code **)(**(long **)(param_1 + 8) + 0x1f0))(*(long **)(param_1 + 8),&local_d8);
+                    /* try { // try from 002fa8ec to 002fa907 has its CatchHandler @ 002faa38 */
+    FUN_002fb4e8(auVar2,uVar5,uVar6,uVar7,uVar8,param_6,param_7,param_8,(long *)&uStack_d0,local_f0,
+                 local_e8,ppuVar4,param_13,param_14,param_15,param_16);
+    local_a0 = 0.0;
+    (**(code **)(**(long **)(param_9 + 8) + 0x1f0))(*(long **)(param_9 + 8),&local_d8);
     if ((local_68 & 1) != 0) {
       operator_delete(local_58);
     }
@@ -756,20 +3523,24 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
     uStack_c8 = 0;
     local_d4 = 0;
     uStack_d0 = 0;
+    auVar3._8_8_ = _UNK_0020f3a8;
+    auVar3._0_8_ = _DAT_0020f3a0;
     local_a4 = 0;
     local_90 = 0;
     uStack_88 = 0;
     local_98 = 0;
     local_80 = 0;
-    uStack_74 = 0;
-    local_7c = 0x3f800000;
+    uStack_74 = _UNK_0020f3a8;
+    local_7c = _DAT_0020f3a0;
     local_60 = 0;
     local_58 = (void *)0x0;
     local_68 = 0;
     local_d8 = 6;
-    FUN_002fb4e8(&uStack_d0);
-    local_a0 = *param_3;
-    (**(code **)(**(long **)(param_1 + 8) + 0x1f0))(*(long **)(param_1 + 8),&local_d8);
+                    /* try { // try from 002fa994 to 002fa9b3 has its CatchHandler @ 002faa34 */
+    FUN_002fb4e8(auVar3,uVar5,uVar6,uVar7,uVar8,param_6,param_7,param_8,(long *)&uStack_d0,local_108
+                 ,local_100,ppuVar4,param_13,param_14,param_15,param_16);
+    local_a0 = *param_11;
+    (**(code **)(**(long **)(param_9 + 8) + 0x1f0))(*(long **)(param_9 + 8),&local_d8);
     if ((local_68 & 1) != 0) {
       operator_delete(local_58);
     }
@@ -784,11 +3555,11 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
       operator_delete((void *)CONCAT44(uStack_cc,uStack_d0));
     }
   }
-  if (local_108 != (void *)0x0) {
+  if (local_108 != (undefined8 *)0x0) {
     local_100 = local_108;
     operator_delete(local_108);
   }
-  if (local_f0 != (void *)0x0) {
+  if (local_f0 != (undefined8 *)0x0) {
     local_e8 = local_f0;
     operator_delete(local_f0);
   }
@@ -800,16 +3571,32 @@ void FUN_002fa834(long param_1,undefined8 param_2,undefined4 *param_3)
 }
 
 
-// ==== 00337124  FUN_00337124  size=328
+// ==== 00337124  OVR::Guardian::GuardianMemoryPressureHandler::vfunction2  size=328
 
-void FUN_00337124(long param_1,undefined4 param_2)
+void __thiscall
+OVR::Guardian::GuardianMemoryPressureHandler::vfunction2
+          (GuardianMemoryPressureHandler *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long param_9,ulong param_10,undefined8 param_11,
+          undefined8 param_12,undefined8 param_13,undefined8 param_14,undefined8 param_15,
+          undefined8 param_16)
 
 {
-  long lVar1;
+  int iVar1;
+  long lVar2;
   ulong __n;
-  void *pvVar2;
-  ulong uVar3;
-  undefined1 auVar4 [16];
+  void *pvVar3;
+  ulong uVar4;
+  undefined1 in_q0 [16];
+  undefined1 extraout_q0 [16];
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined1 auVar5 [16];
   char *local_80;
   undefined8 uStack_78;
   ulong local_70;
@@ -817,48 +3604,54 @@ void FUN_00337124(long param_1,undefined4 param_2)
   void *local_60;
   long local_58;
   
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
+  lVar2 = tpidr_el0;
+  local_58 = *(long *)(lVar2 + 0x28);
   local_80 = 
   "virtual void OVR::Guardian::GuardianMemoryPressureHandler::SetOverrideMemoryPressureState(MemoryPressure)"
   ;
   uStack_78 = 0x69;
-  auVar4 = FUN_002e2f90(&local_80);
-  __n = auVar4._8_8_;
+  auVar5 = FUN_002e2f90(in_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)&local_80,
+                        param_1._0_8_,param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+  __n = auVar5._8_8_;
   if (0xffffffffffffffef < __n) {
                     /* WARNING: Subroutine does not return */
-    std::__ndk1::__basic_string_common<true>::__throw_length_error();
+    std::__ndk1::__basic_string_common<true>::__throw_length_error
+              (extraout_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,&local_70,__n,param_1._8_8_,
+               param_2,param_3,param_4,param_5,param_6);
   }
   if (__n < 0x17) {
-    pvVar2 = (void *)((ulong)&local_70 | 1);
-    local_70 = CONCAT71(local_70._1_7_,(char)(auVar4._8_4_ << 1));
+    pvVar3 = (void *)((ulong)&local_70 | 1);
+    local_70 = CONCAT71(local_70._1_7_,(char)(auVar5._8_4_ << 1));
     if (__n == 0) goto LAB_003371cc;
   }
   else {
-    uVar3 = __n + 0x10 & 0xfffffffffffffff0;
-    pvVar2 = operator_new(uVar3);
-    local_70 = uVar3 | 1;
+    uVar4 = __n + 0x10 & 0xfffffffffffffff0;
+    pvVar3 = operator_new(extraout_q0,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,uVar4,__n,
+                          param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+    local_70 = uVar4 | 1;
     local_68 = __n;
-    local_60 = pvVar2;
+    local_60 = pvVar3;
   }
-  memcpy(pvVar2,auVar4._0_8_,__n);
+  memcpy(pvVar3,auVar5._0_8_,__n);
 LAB_003371cc:
-  *(undefined1 *)((long)pvVar2 + __n) = 0;
-  pvVar2 = (void *)((ulong)&local_70 | 1);
+  *(undefined1 *)((long)pvVar3 + __n) = 0;
+  pvVar3 = (void *)((ulong)&local_70 | 1);
   if ((local_70 & 1) != 0) {
-    pvVar2 = local_60;
+    pvVar3 = local_60;
   }
+                    /* try { // try from 003371e8 to 00337203 has its CatchHandler @ 0033726c */
   FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp",
-               "[%s] %d",pvVar2,param_2);
+               "[%s] %d",pvVar3,param_1._0_8_ & 0xffffffff,param_4,param_5,param_6);
   if ((local_70 & 1) != 0) {
     operator_delete(local_60);
   }
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  if (*(int *)(param_1 + 0x14) == -1) {
-    *(undefined4 *)(param_1 + 0x14) = 0;
+  iVar1 = *(int *)((long)&this[2].vftablePtr + 4);
+  *(int *)&this[2].vftablePtr = (int)param_1._0_8_;
+  if (iVar1 == -1) {
+    *(undefined4 *)((long)&this[2].vftablePtr + 4) = 0;
   }
-  *(undefined8 *)(param_1 + 8) = 0xc072c00000000000;
-  if (*(long *)(lVar1 + 0x28) != local_58) {
+  this[1].vftablePtr = (GuardianMemoryPressureHandler_vftable *)0xc072c00000000000;
+  if (*(long *)(lVar2 + 0x28) != local_58) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
@@ -866,110 +3659,161 @@ LAB_003371cc:
 }
 
 
-// ==== 003373a4  FUN_003373a4  size=608
+// ==== 003373a4  OVR::Guardian::GuardianMemoryPressureHandler::vfunction6  size=608
 
-void FUN_003373a4(long *param_1)
+void __thiscall
+OVR::Guardian::GuardianMemoryPressureHandler::vfunction6
+          (GuardianMemoryPressureHandler *this,undefined1 param_1 [16],undefined8 param_2,
+          undefined8 param_3,undefined8 param_4,undefined8 param_5,undefined8 param_6,
+          undefined8 param_7,undefined8 param_8,long *param_9,undefined8 param_10,
+          undefined8 param_11,undefined8 param_12,undefined8 param_13,undefined8 param_14,
+          undefined8 param_15,undefined8 param_16)
 
 {
   char *pcVar1;
   uint uVar2;
   long lVar3;
-  uint uVar4;
-  ulong uVar5;
-  void *pvVar6;
-  ulong uVar7;
-  undefined1 auVar8 [16];
+  undefined1 auVar4 [16];
+  undefined1 auVar5 [16];
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  bool bVar8;
+  uint uVar9;
+  undefined8 extraout_x1;
+  void *pvVar10;
+  ulong uVar11;
+  undefined8 extraout_d0;
+  undefined8 extraout_d0_00;
+  undefined8 extraout_d0_01;
+  undefined8 uVar12;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 uVar13;
+  undefined8 in_d1;
+  undefined8 in_d2;
+  undefined8 in_d3;
+  undefined8 in_d4;
+  undefined8 in_d5;
+  undefined8 in_d6;
+  undefined8 in_d7;
+  undefined1 auVar14 [16];
   char *local_70;
   undefined8 uStack_68;
   ulong local_60;
   ulong local_58;
   void *local_50;
   long local_48;
+  ulong __n;
   
   lVar3 = tpidr_el0;
   local_48 = *(long *)(lVar3 + 0x28);
-  uVar5 = (**(code **)(*param_1 + 0x20))();
-  if ((uVar5 & 1) == 0) goto LAB_003375d0;
-  uVar2 = *(uint *)(param_1 + 3);
-  uVar4 = (**(code **)(*param_1 + 0x10))(param_1);
-  *(uint *)(param_1 + 3) = uVar4;
-  if (uVar2 == uVar4) goto LAB_003375d0;
-  if (1 < uVar4) {
-    if (uVar4 != 3) goto LAB_003375d0;
+  bVar8 = (*this->vftablePtr->vfunction5)(this);
+  if (!bVar8) goto LAB_003375d0;
+  uVar2 = *(uint *)&this[3].vftablePtr;
+  uVar9 = (*this->vftablePtr->vfunction3)(this);
+  *(uint *)&this[3].vftablePtr = uVar9;
+  if (uVar2 == uVar9) goto LAB_003375d0;
+  if (1 < uVar9) {
+    if (uVar9 != 3) goto LAB_003375d0;
     local_70 = 
     "virtual void OVR::Guardian::GuardianMemoryPressureHandler::ProcessMemoryPressureState()";
     uStack_68 = 0x57;
-    auVar8 = FUN_002e2f90(&local_70);
-    uVar5 = auVar8._8_8_;
-    if (0xffffffffffffffef < uVar5) goto LAB_003375f8;
-    if (uVar5 < 0x17) {
-      pvVar6 = (void *)((ulong)&local_60 | 1);
-      local_60 = CONCAT71(local_60._1_7_,(char)(auVar8._8_4_ << 1));
-      if (uVar5 != 0) goto LAB_0033755c;
+    auVar14._8_8_ = extraout_var;
+    auVar14._0_8_ = extraout_d0;
+    auVar14 = FUN_002e2f90(auVar14,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)&local_70,
+                           extraout_x1,param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+    __n = auVar14._8_8_;
+    uVar12 = extraout_d0_01;
+    uVar13 = extraout_var_01;
+    if (0xffffffffffffffef < __n) goto LAB_003375f8;
+    if (__n < 0x17) {
+      pvVar10 = (void *)((ulong)&local_60 | 1);
+      local_60 = CONCAT71(local_60._1_7_,(char)(auVar14._8_4_ << 1));
+      if (__n != 0) goto LAB_0033755c;
     }
     else {
-      uVar7 = uVar5 + 0x10 & 0xfffffffffffffff0;
-      pvVar6 = operator_new(uVar7);
-      local_60 = uVar7 | 1;
-      local_58 = uVar5;
-      local_50 = pvVar6;
+      uVar11 = __n + 0x10 & 0xfffffffffffffff0;
+      auVar4._8_8_ = extraout_var_01;
+      auVar4._0_8_ = extraout_d0_01;
+      pvVar10 = operator_new(auVar4,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,uVar11,__n,
+                             param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+      local_60 = uVar11 | 1;
+      local_58 = __n;
+      local_50 = pvVar10;
 LAB_0033755c:
-      memcpy(pvVar6,auVar8._0_8_,uVar5);
+      memcpy(pvVar10,auVar14._0_8_,__n);
     }
-    *(undefined1 *)((long)pvVar6 + uVar5) = 0;
-    pvVar6 = (void *)((ulong)&local_60 | 1);
+    *(undefined1 *)((long)pvVar10 + __n) = 0;
+    pvVar10 = (void *)((ulong)&local_60 | 1);
     if ((local_60 & 1) != 0) {
-      pvVar6 = local_50;
+      pvVar10 = local_50;
     }
+                    /* try { // try from 00337588 to 0033759f has its CatchHandler @ 00337604 */
     FUN_002d140c(4,
                  "arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp",
-                 "[%s] Memory pressure changed to Critical",pvVar6);
+                 "[%s] Memory pressure changed to Critical",pvVar10,param_3,param_4,param_5,param_6)
+    ;
     if ((local_60 & 1) != 0) {
       operator_delete(local_50);
     }
-    *(undefined4 *)(param_1[5] + 0xc62c) = 1;
-    param_1[1] = *(long *)(param_1[5] + 0xc5d8);
+    *(undefined4 *)((long)&this[5].vftablePtr[0x318].vfunction6 + 4) = 1;
+    this[1].vftablePtr =
+         (GuardianMemoryPressureHandler_vftable *)this[5].vftablePtr[0x317].vfunction4;
     goto LAB_003375d0;
   }
   local_70 = 
   "virtual void OVR::Guardian::GuardianMemoryPressureHandler::ProcessMemoryPressureState()";
   uStack_68 = 0x57;
-  auVar8 = FUN_002e2f90(&local_70);
-  uVar5 = auVar8._8_8_;
-  if (0xffffffffffffffef < uVar5) {
+  auVar5._8_8_ = extraout_var;
+  auVar5._0_8_ = extraout_d0;
+  auVar14 = FUN_002e2f90(auVar5,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,(long *)&local_70,
+                         extraout_x1,param_1._8_8_,param_2,param_3,param_4,param_5,param_6);
+  __n = auVar14._8_8_;
+  uVar12 = extraout_d0_00;
+  uVar13 = extraout_var_00;
+  if (0xffffffffffffffef < __n) {
 LAB_003375f8:
+    auVar6._8_8_ = uVar13;
+    auVar6._0_8_ = uVar12;
                     /* WARNING: Subroutine does not return */
-    std::__ndk1::__basic_string_common<true>::__throw_length_error();
+    std::__ndk1::__basic_string_common<true>::__throw_length_error
+              (auVar6,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,&local_60,__n,param_1._8_8_,param_2,
+               param_3,param_4,param_5,param_6);
   }
-  if (uVar5 < 0x17) {
-    pvVar6 = (void *)((ulong)&local_60 | 1);
-    local_60 = CONCAT71(local_60._1_7_,(char)(auVar8._8_4_ << 1));
-    if (uVar5 != 0) goto LAB_003374bc;
+  if (__n < 0x17) {
+    pvVar10 = (void *)((ulong)&local_60 | 1);
+    local_60 = CONCAT71(local_60._1_7_,(char)(auVar14._8_4_ << 1));
+    if (__n != 0) goto LAB_003374bc;
   }
   else {
-    uVar7 = uVar5 + 0x10 & 0xfffffffffffffff0;
-    pvVar6 = operator_new(uVar7);
-    local_60 = uVar7 | 1;
-    local_58 = uVar5;
-    local_50 = pvVar6;
+    uVar11 = __n + 0x10 & 0xfffffffffffffff0;
+    auVar7._8_8_ = extraout_var_00;
+    auVar7._0_8_ = extraout_d0_00;
+    pvVar10 = operator_new(auVar7,in_d1,in_d2,in_d3,in_d4,in_d5,in_d6,in_d7,uVar11,__n,param_1._8_8_
+                           ,param_2,param_3,param_4,param_5,param_6);
+    local_60 = uVar11 | 1;
+    local_58 = __n;
+    local_50 = pvVar10;
 LAB_003374bc:
-    memcpy(pvVar6,auVar8._0_8_,uVar5);
+    memcpy(pvVar10,auVar14._0_8_,__n);
   }
-  *(undefined1 *)((long)pvVar6 + uVar5) = 0;
-  pvVar6 = (void *)((ulong)&local_60 | 1);
+  *(undefined1 *)((long)pvVar10 + __n) = 0;
+  pvVar10 = (void *)((ulong)&local_60 | 1);
   if ((local_60 & 1) != 0) {
-    pvVar6 = local_50;
+    pvVar10 = local_50;
   }
   pcVar1 = "None";
-  if ((int)param_1[3] != 0) {
+  if (*(int *)&this[3].vftablePtr != 0) {
     pcVar1 = "Some";
   }
+                    /* try { // try from 00337504 to 0033751b has its CatchHandler @ 00337608 */
   FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianSystem/GuardianMemoryPressureHandler.cpp",
-               "[%s] Memory pressure changed to %s",pvVar6,pcVar1);
+               "[%s] Memory pressure changed to %s",pvVar10,pcVar1,param_4,param_5,param_6);
   if ((local_60 & 1) != 0) {
     operator_delete(local_50);
   }
-  *(undefined4 *)(param_1[5] + 0xc62c) = 0;
+  *(undefined4 *)((long)&this[5].vftablePtr[0x318].vfunction6 + 4) = 0;
 LAB_003375d0:
   if (*(long *)(lVar3 + 0x28) != local_48) {
                     /* WARNING: Subroutine does not return */
@@ -979,5197 +3823,1422 @@ LAB_003375d0:
 }
 
 
-// ==== 00337288  FUN_00337288  size=108
-
-int FUN_00337288(long param_1)
-
-{
-  int iVar1;
-  bool bVar2;
-  bool bVar3;
-  int iVar4;
-  double dVar5;
-  
-  iVar4 = *(int *)(param_1 + 0x10);
-  if (*(int *)(param_1 + 0x10) == -1) {
-    iVar1 = *(int *)(param_1 + 0x14);
-    dVar5 = *(double *)(*(long *)(param_1 + 0x28) + 0xc5d8) - *(double *)(param_1 + 8);
-    iVar4 = (**(code **)(**(long **)(param_1 + 0x20) + 0x298))(*(long **)(param_1 + 0x20));
-    bVar2 = true;
-    bVar3 = false;
-    if (iVar4 == 1) {
-      bVar2 = false;
-      bVar3 = true;
-      if (!NAN(dVar5)) {
-        bVar2 = dVar5 < 300.0;
-        bVar3 = false;
-      }
-    }
-    iVar4 = 0;
-    if (bVar2 != bVar3) {
-      iVar4 = iVar1;
-    }
-  }
-  return iVar4;
-}
-
-
-// ==== 003372f4  FUN_003372f4  size=8
-
-void FUN_003372f4(long param_1,undefined4 param_2)
-
-{
-  *(undefined4 *)(param_1 + 0x14) = param_2;
-  return;
-}
-
-
-// ==== 003372fc  FUN_003372fc  size=168
-
-bool FUN_003372fc(long *param_1)
-
-{
-  int iVar1;
-  bool bVar2;
-  int iVar3;
-  int iVar4;
-  double dVar5;
-  double dVar6;
-  
-  iVar3 = (**(code **)(*param_1 + 0x10))();
-  iVar1 = (int)param_1[3];
-  dVar6 = (double)param_1[1];
-  dVar5 = *(double *)(param_1[5] + 0xc5d8);
-  iVar4 = (**(code **)(*(long *)param_1[4] + 0x298))((long *)param_1[4]);
-  if ((iVar3 == 3) && (iVar1 != 3)) {
-    bVar2 = true;
-  }
-  else {
-    bVar2 = 300.0 <= dVar5 - dVar6 && (iVar3 != iVar1 && iVar1 == 3 || iVar4 == 1);
-  }
-  return bVar2;
-}
-
-
-// ==== 004a1904  HandleSpecialValues  size=136
-
-/* double_conversion::DoubleToStringConverter::HandleSpecialValues(double,
-   double_conversion::StringBuilder*) const */
-
-undefined8 __thiscall
-double_conversion::DoubleToStringConverter::HandleSpecialValues
-          (DoubleToStringConverter *this,double param_1,StringBuilder *param_2)
-
-{
-  int iVar1;
-  long lVar2;
-  
-  if (ABS(param_1) == INFINITY) {
-    lVar2 = *(long *)(this + 8);
-    if (lVar2 == 0) {
-      return 0;
-    }
-    if (param_1 < 0.0) {
-      iVar1 = *(int *)(param_2 + 0x10);
-      *(int *)(param_2 + 0x10) = iVar1 + 1;
-      *(undefined1 *)(*(long *)param_2 + (long)iVar1) = 0x2d;
-      lVar2 = *(long *)(this + 8);
-    }
-  }
-  else {
-                    /* catch() { ... } // from try @ 004a18e4 with catch @ 004a1950 */
-    if ((~(ulong)param_1 & 0x7ff0000000000000) != 0) {
-      return 0;
-    }
-    if (((ulong)param_1 & 0xfffffffffffff) == 0) {
-      return 0;
-    }
-    lVar2 = *(long *)(this + 0x10);
-    if (lVar2 == 0) {
-      return 0;
-    }
-  }
-  FUN_004a198c(param_2,lVar2);
-  return 1;
-}
-
-
-// ==== 0048ac84  Hash128  size=1564
-
-/* folly::hash::SpookyHashV2::Hash128(void const*, unsigned long, unsigned long*, unsigned long*) */
-
-void folly::hash::SpookyHashV2::Hash128(void *param_1,ulong param_2,ulong *param_3,ulong *param_4)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  long *plVar4;
-  long lVar5;
-  long *plVar6;
-  ulong uVar7;
-  ulong uVar8;
-  ulong uVar9;
-  ulong uVar10;
-  ulong uVar11;
-  ulong uVar12;
-  ulong uVar13;
-  ulong uVar14;
-  ulong uVar15;
-  ulong uVar16;
-  ulong uVar17;
-  ulong uVar18;
-  long local_d0;
-  long lStack_c8;
-  long local_c0;
-  long lStack_b8;
-  long local_b0;
-  long lStack_a8;
-  long local_a0;
-  long lStack_98;
-  long local_90;
-  long lStack_88;
-  long local_80;
-  undefined7 uStack_78;
-  undefined1 local_71;
-  long local_70;
-  
-  lVar5 = tpidr_el0;
-  local_70 = *(long *)(lVar5 + 0x28);
-  if (param_2 < 0xc0) {
-    Short(param_1,param_2,param_3,param_4);
-    lVar5 = *(long *)(lVar5 + 0x28);
-    goto LAB_0048b270;
-  }
-  uVar3 = *param_3;
-  uVar15 = *param_4;
-  plVar4 = (long *)((long)param_1 + (param_2 / 0x60) * 0x60);
-  if (((ulong)param_1 & 7) == 0) {
-    uVar10 = 0xdeadbeefdeadbeef;
-    if (plVar4 <= param_1) goto LAB_0048afcc;
-                    /* try { // try from 0048aebc to 0058aec7 has its CatchHandler @ 0048b0f8 */
-    uVar16 = 0xdeadbeefdeadbeef;
-    uVar14 = 0xdeadbeefdeadbeef;
-    uVar17 = 0xdeadbeefdeadbeef;
-    plVar6 = param_1;
-    uVar13 = uVar15;
-    uVar7 = uVar3;
-    uVar12 = uVar3;
-    uVar8 = uVar15;
-    uVar2 = uVar15;
-    uVar18 = uVar3;
-    do {
-      uVar18 = *plVar6 + uVar18;
-      uVar9 = plVar6[1] + uVar8;
-      uVar8 = (uVar18 ^ uVar10) + uVar8;
-      uVar10 = plVar6[2] + (uVar2 ^ uVar17);
-      uVar18 = (uVar9 ^ (uVar18 >> 0x35 | uVar18 * 0x800)) + (uVar2 ^ uVar17);
-      uVar7 = uVar8 ^ uVar7;
-      uVar9 = (uVar10 ^ (uVar9 >> 0x20 | uVar9 << 0x20)) + uVar7;
-                    /* try { // try from 0048af14 to 0058af1f has its CatchHandler @ 0048b0f4 */
-      uVar7 = uVar7 + plVar6[3];
-      uVar13 = uVar18 ^ uVar13;
-      uVar14 = uVar9 ^ uVar14;
-      uVar11 = uVar13 + plVar6[4];
-      uVar17 = (uVar7 ^ (uVar10 >> 0x15 | uVar10 << 0x2b)) + uVar13;
-      uVar7 = (uVar11 ^ (uVar7 >> 0x21 | uVar7 * 0x80000000)) + uVar14;
-      uVar14 = uVar14 + plVar6[5];
-      uVar10 = (uVar17 ^ uVar12) + plVar6[6];
-      uVar13 = (uVar14 ^ (uVar11 >> 0x2f | uVar11 * 0x20000)) + (uVar17 ^ uVar12);
-      uVar14 = (uVar10 ^ (uVar14 >> 0x24 | uVar14 * 0x10000000)) + (uVar7 ^ uVar15);
-      uVar15 = (uVar7 ^ uVar15) + plVar6[7];
-      uVar11 = (uVar13 ^ uVar16) + plVar6[8];
-      uVar12 = (uVar15 ^ (uVar10 >> 0x19 | uVar10 << 0x27)) + (uVar13 ^ uVar16);
-                    /* try { // try from 0048af78 to 0058af83 has its CatchHandler @ 0048b0f0 */
-      uVar15 = (uVar11 ^ (uVar15 >> 7 | uVar15 << 0x39)) + (uVar14 ^ uVar3);
-      uVar3 = (uVar14 ^ uVar3) + plVar6[9];
-      uVar16 = (uVar3 ^ (uVar11 >> 9 | uVar11 << 0x37)) + (uVar12 ^ uVar2);
-      uVar2 = (uVar12 ^ uVar2) + plVar6[10];
-      uVar8 = uVar15 ^ uVar8;
-      uVar3 = (uVar2 ^ (uVar3 >> 10 | uVar3 << 0x36)) + uVar8;
-      uVar11 = uVar8 + plVar6[0xb];
-      plVar6 = plVar6 + 0xc;
-      uVar18 = uVar16 ^ uVar18;
-      uVar8 = uVar3 ^ uVar9;
-      uVar10 = uVar11 >> 0x12 | uVar11 << 0x2e;
-      uVar2 = (uVar11 ^ (uVar2 >> 0x2a | uVar2 * 0x400000)) + uVar18;
-    } while (plVar6 < plVar4);
-  }
-  else {
-    uVar10 = 0xdeadbeefdeadbeef;
-    if (param_1 < plVar4) {
-      uVar16 = 0xdeadbeefdeadbeef;
-      uVar14 = 0xdeadbeefdeadbeef;
-      uVar17 = 0xdeadbeefdeadbeef;
-      uVar13 = uVar15;
-      uVar7 = uVar3;
-      uVar12 = uVar3;
-      uVar8 = uVar15;
-      plVar6 = param_1;
-      uVar2 = uVar15;
-      uVar18 = uVar3;
-      do {
-        memcpy(&local_d0,plVar6,0x60);
-                    /* catch() { ... } // from try @ 0048b0b4 with catch @ 0048ad88 */
-        uVar18 = local_d0 + uVar18;
-        uVar9 = lStack_c8 + uVar8;
-        uVar8 = (uVar18 ^ uVar10) + uVar8;
-        uVar10 = local_c0 + (uVar2 ^ uVar17);
-        uVar18 = (uVar9 ^ (uVar18 >> 0x35 | uVar18 * 0x800)) + (uVar2 ^ uVar17);
-        uVar7 = uVar8 ^ uVar7;
-        uVar9 = (uVar10 ^ (uVar9 >> 0x20 | uVar9 << 0x20)) + uVar7;
-        uVar7 = uVar7 + lStack_b8;
-        uVar13 = uVar18 ^ uVar13;
-        uVar14 = uVar9 ^ uVar14;
-        uVar11 = uVar13 + local_b0;
-        uVar17 = (uVar7 ^ (uVar10 >> 0x15 | uVar10 << 0x2b)) + uVar13;
-        uVar7 = (uVar11 ^ (uVar7 >> 0x21 | uVar7 * 0x80000000)) + uVar14;
-        uVar14 = uVar14 + lStack_a8;
-        uVar13 = (uVar14 ^ (uVar11 >> 0x2f | uVar11 * 0x20000)) + (uVar17 ^ uVar12);
-        uVar10 = (uVar17 ^ uVar12) + local_a0;
-        uVar11 = (uVar7 ^ uVar15) + lStack_98;
-        uVar14 = (uVar10 ^ (uVar14 >> 0x24 | uVar14 * 0x10000000)) + (uVar7 ^ uVar15);
-        uVar12 = (uVar11 ^ (uVar10 >> 0x19 | uVar10 << 0x27)) + (uVar13 ^ uVar16);
-        uVar10 = (uVar13 ^ uVar16) + local_90;
-                    /* try { // try from 0048ae24 to 0058ae67 has its CatchHandler @ 0048b0fc */
-        uVar15 = (uVar10 ^ (uVar11 >> 7 | uVar11 << 0x39)) + (uVar14 ^ uVar3);
-        uVar3 = (uVar14 ^ uVar3) + lStack_88;
-        uVar16 = (uVar3 ^ (uVar10 >> 9 | uVar10 << 0x37)) + (uVar12 ^ uVar2);
-        uVar8 = uVar15 ^ uVar8;
-        uVar2 = (uVar12 ^ uVar2) + local_80;
-        uVar3 = (uVar2 ^ (uVar3 >> 10 | uVar3 << 0x36)) + uVar8;
-        uVar11 = uVar8 + CONCAT17(local_71,uStack_78);
-        plVar6 = plVar6 + 0xc;
-        uVar18 = uVar16 ^ uVar18;
-        uVar8 = uVar3 ^ uVar9;
-        uVar10 = uVar11 >> 0x12 | uVar11 << 0x2e;
-        uVar2 = (uVar11 ^ (uVar2 >> 0x2a | uVar2 * 0x400000)) + uVar18;
-      } while (plVar6 < plVar4);
-    }
-    else {
-LAB_0048afcc:
-      uVar10 = 0xdeadbeefdeadbeef;
-                    /* try { // try from 0048afd0 to 0058afdb has its CatchHandler @ 0048b0ec */
-      uVar17 = 0xdeadbeefdeadbeef;
-      uVar14 = 0xdeadbeefdeadbeef;
-      uVar16 = 0xdeadbeefdeadbeef;
-      uVar13 = uVar15;
-      uVar7 = uVar3;
-      uVar12 = uVar3;
-      uVar8 = uVar15;
-      uVar2 = uVar15;
-      uVar18 = uVar3;
-    }
-  }
-  lVar1 = (long)param_1 + (param_2 - (long)plVar4);
-                    /* try { // try from 0048b03c to 0058b047 has its CatchHandler @ 0048b0e8 */
-  __memcpy_chk(&local_d0,plVar4,lVar1,0x60);
-  memset((void *)((long)&local_d0 + lVar1),0,0x60 - lVar1);
-  local_71 = (undefined1)lVar1;
-  uVar8 = lStack_c8 + uVar8;
-  uVar10 = uVar8 + uVar10 + CONCAT17(local_71,uStack_78);
-  uVar17 = uVar10 ^ local_c0 + uVar17;
-  uVar18 = local_d0 + uVar18 + uVar17;
-                    /* try { // try from 0048b0a8 to 0058b0b3 has its CatchHandler @ 0048b0e4 */
-  uVar9 = uVar18 ^ lStack_b8 + uVar7;
-  uVar8 = uVar9 + (uVar8 >> 0x14 | uVar8 << 0x2c);
-                    /* try { // try from 0048b0b4 to 0058b117 has its CatchHandler @ 0048ad88 */
-  uVar13 = uVar8 ^ local_b0 + uVar13;
-  uVar7 = uVar13 + (uVar17 >> 0x31 | uVar17 << 0xf);
-  uVar11 = uVar7 ^ lStack_a8 + uVar14;
-  uVar17 = uVar11 + (uVar9 >> 0x1e | uVar9 << 0x22);
-  uVar12 = uVar17 ^ local_a0 + uVar12;
-  uVar14 = uVar12 + (uVar13 >> 0x2b | uVar13 << 0x15);
-                    /* catch() { ... } // from try @ 0048b0a8 with catch @ 0048b0e4 */
-  uVar9 = uVar14 ^ lStack_98 + uVar15;
-                    /* catch() { ... } // from try @ 0048b03c with catch @ 0048b0e8 */
-                    /* catch() { ... } // from try @ 0048afd0 with catch @ 0048b0ec */
-  uVar15 = uVar9 + (uVar11 >> 0x1a | uVar11 << 0x26);
-                    /* catch() { ... } // from try @ 0048af78 with catch @ 0048b0f0 */
-                    /* catch() { ... } // from try @ 0048af14 with catch @ 0048b0f4 */
-  uVar16 = uVar15 ^ local_90 + uVar16;
-                    /* catch() { ... } // from try @ 0048aebc with catch @ 0048b0f8 */
-                    /* catch() { ... } // from try @ 0048ae24 with catch @ 0048b0fc */
-  uVar13 = uVar16 + (uVar12 >> 0x1f | uVar12 << 0x21);
-  uVar11 = uVar13 ^ lStack_88 + uVar3;
-  uVar3 = uVar11 + (uVar9 >> 0x36 | uVar9 << 10);
-  uVar2 = uVar3 ^ local_80 + uVar2;
-  uVar12 = uVar2 + (uVar16 >> 0x33 | uVar16 << 0xd);
-                    /* try { // try from 0048b118 to 0058b1df has its CatchHandler @ 0048b118
-                       catch() { ... } // from try @ 0048b118 with catch @ 0048b118
-                       catch() { ... } // from try @ 0048b1ec with catch @ 0048b118 */
-  uVar10 = uVar12 ^ uVar10;
-  uVar16 = uVar10 + (uVar11 >> 0x1a | uVar11 << 0x26);
-  uVar18 = uVar16 ^ uVar18;
-  uVar2 = uVar18 + (uVar2 >> 0xb | uVar2 << 0x35);
-  uVar8 = uVar2 ^ uVar8;
-  uVar10 = uVar8 + (uVar10 >> 0x16 | uVar10 << 0x2a);
-  uVar7 = uVar10 ^ uVar7;
-  uVar18 = uVar7 + (uVar18 >> 10 | uVar18 << 0x36);
-  uVar17 = uVar18 ^ uVar17;
-  uVar8 = uVar17 + (uVar8 >> 0x14 | uVar8 << 0x2c);
-  uVar14 = uVar8 ^ uVar14;
-  uVar7 = uVar14 + (uVar7 >> 0x31 | uVar7 << 0xf);
-  uVar15 = uVar7 ^ uVar15;
-  uVar17 = uVar15 + (uVar17 >> 0x1e | uVar17 << 0x22);
-  uVar13 = uVar17 ^ uVar13;
-  uVar14 = uVar13 + (uVar14 >> 0x2b | uVar14 << 0x15);
-  uVar3 = uVar14 ^ uVar3;
-  uVar15 = uVar3 + (uVar15 >> 0x1a | uVar15 << 0x26);
-  uVar12 = uVar15 ^ uVar12;
-  uVar13 = uVar12 + (uVar13 >> 0x1f | uVar13 << 0x21);
-  uVar16 = uVar13 ^ uVar16;
-  uVar3 = uVar16 + (uVar3 >> 0x36 | uVar3 << 10);
-  uVar2 = uVar3 ^ uVar2;
-  uVar12 = uVar2 + (uVar12 >> 0x33 | uVar12 << 0xd);
-  uVar10 = uVar12 ^ uVar10;
-  uVar16 = uVar10 + (uVar16 >> 0x1a | uVar16 << 0x26);
-  uVar18 = uVar16 ^ uVar18;
-  uVar2 = uVar18 + (uVar2 >> 0xb | uVar2 << 0x35);
-  uVar8 = uVar2 ^ uVar8;
-  uVar10 = uVar8 + (uVar10 >> 0x16 | uVar10 << 0x2a);
-  uVar7 = uVar10 ^ uVar7;
-  uVar18 = uVar7 + (uVar18 >> 10 | uVar18 << 0x36);
-  uVar17 = uVar18 ^ uVar17;
-                    /* try { // try from 0048b1e0 to 0058b1eb has its CatchHandler @ 0048b21c */
-  uVar8 = uVar17 + (uVar8 >> 0x14 | uVar8 << 0x2c);
-  uVar14 = uVar8 ^ uVar14;
-                    /* try { // try from 0048b1ec to 0058b22f has its CatchHandler @ 0048b118 */
-  uVar15 = uVar14 + (uVar7 >> 0x31 | uVar7 << 0xf) ^ uVar15;
-  uVar13 = uVar15 + (uVar17 >> 0x1e | uVar17 << 0x22) ^ uVar13;
-  uVar3 = uVar13 + (uVar14 >> 0x2b | uVar14 << 0x15) ^ uVar3;
-  uVar12 = uVar3 + (uVar15 >> 0x1a | uVar15 << 0x26) ^ uVar12;
-                    /* catch() { ... } // from try @ 0048b1e0 with catch @ 0048b21c */
-  uVar16 = uVar12 + (uVar13 >> 0x1f | uVar13 << 0x21) ^ uVar16;
-  uVar2 = uVar16 + (uVar3 >> 0x36 | uVar3 << 10) ^ uVar2;
-  uVar18 = (uVar2 + (uVar12 >> 0x33 | uVar12 << 0xd) ^ uVar10) + (uVar16 >> 0x1a | uVar16 << 0x26) ^
-           uVar18;
-  *param_3 = uVar18 >> 10 | uVar18 << 0x36;
-  *param_4 = uVar18 + (uVar2 >> 0xb | uVar2 << 0x35) ^ uVar8;
-  lVar5 = *(long *)(lVar5 + 0x28);
-LAB_0048b270:
-  if (lVar5 != local_70) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-                    /* catch() { ... } // from try @ 0048b5c0 with catch @ 0048b298 */
-  return;
-}
-
-
-// ==== 0040c9ec  IOFormat  size=300
-
-/* Eigen::IOFormat::IOFormat(int, int, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&,
-   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
-   const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> > const&, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const&,
-   std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >
-   const&, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> > const&, char) */
+// ==== 00378654  OVR::Guardian::GuardianStatsMgr::vfunction61  size=2420
 
 void __thiscall
-Eigen::IOFormat::IOFormat
-          (IOFormat *this,int param_1,int param_2,basic_string *param_3,basic_string *param_4,
-          basic_string *param_5,basic_string *param_6,basic_string *param_7,basic_string *param_8,
-          char param_9)
-
-{
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *this_00;
-  uint uVar1;
-  long lVar2;
-  IOFormat *pIVar3;
-  
-                    /* try { // try from 0040c9ec to 0050ca1f has its CatchHandler @ 0040c9ec
-                       catch() { ... } // from try @ 0040c9ec with catch @ 0040c9ec
-                       catch() { ... } // from try @ 0040ca28 with catch @ 0040c9ec */
-                    /* try { // try from 0040ca20 to 0050ca27 has its CatchHandler @ 0040ca50 */
-                    /* try { // try from 0040ca28 to 0050ca6f has its CatchHandler @ 0040c9ec */
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               this,param_7);
-  this_00 = (basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-            (this + 0x18);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string(this_00,param_8);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               (this + 0x30),param_5);
-                    /* catch() { ... } // from try @ 0040ca20 with catch @ 0040ca50 */
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               (this + 0x48),param_6);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               (this + 0x60),param_4);
-                    /* try { // try from 0040ca70 to 0050cbd3 has its CatchHandler @ 0040ca70
-                       catch() { ... } // from try @ 0040ca70 with catch @ 0040ca70
-                       catch() { ... } // from try @ 0040cbdc with catch @ 0040ca70 */
-  FUN_002ca5f0((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               (this + 0x78),&DAT_00232a58);
-  std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-  basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-               (this + 0x90),param_3);
-  *(int *)(this + 0xac) = param_1;
-  *(int *)(this + 0xb0) = param_2;
-  this[0xa8] = (IOFormat)param_9;
-  if ((param_2 & 1U) == 0) {
-    if (((byte)*this_00 & 1) == 0) {
-      uVar1 = (uint)((byte)*this_00 >> 1);
-    }
-    else {
-      uVar1 = (uint)*(undefined8 *)(this + 0x20);
-    }
-    lVar2 = (long)(int)uVar1;
-    while (0 < lVar2) {
-      pIVar3 = this + 0x19;
-      if (((byte)*this_00 & 1) != 0) {
-        pIVar3 = *(IOFormat **)(this + 0x28);
-      }
-      if (pIVar3[lVar2 + -1] == (IOFormat)0xa) {
-        return;
-      }
-      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-      push_back((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-                (this + 0x78),' ');
-      lVar2 = lVar2 + -1;
-    }
-  }
-  return;
-}
-
-
-// ==== 00496384  Init  size=1140
-
-/* google::LogMessage::Init(char const*, int, int, void (google::LogMessage::*)()) */
-
-void google::LogMessage::Init(char *param_1,int param_2,int param_3,_func_void *param_4)
+OVR::Guardian::GuardianStatsMgr::vfunction61
+          (GuardianStatsMgr *this,undefined8 param_1,undefined8 param_2,undefined8 param_3,
+          undefined8 param_4,undefined8 param_5,undefined8 param_6,undefined8 param_7)
 
 {
   ulong uVar1;
-  long lVar2;
-  uint uVar3;
-  undefined4 *puVar4;
-  undefined8 uVar5;
-  basic_ostream *pbVar6;
-  basic_ostream<char,std::__ndk1::char_traits<char>> *this;
-  size_t sVar7;
-  undefined8 in_x4;
-  undefined8 in_x5;
-  long lVar8;
-  long *plVar9;
-  char *__s;
-  int iVar10;
-  void *pvVar11;
-  double dVar12;
-  MutexLock local_e8 [128];
-  long local_68;
   
-  lVar2 = tpidr_el0;
-  local_68 = *(long *)(lVar2 + 0x28);
-  param_1[0] = '\0';
-  param_1[1] = '\0';
-  param_1[2] = '\0';
-  param_1[3] = '\0';
-  param_1[4] = '\0';
-  param_1[5] = '\0';
-  param_1[6] = '\0';
-  param_1[7] = '\0';
-                    /* try { // try from 004963d8 to 005963df has its CatchHandler @ 00496494 */
-  if (((int)param_4 == 3) && (DAT_00527248 != '\0')) {
-    ::glog_internal_namespace_::MutexLock::MutexLock(local_e8,(Mutex *)&DAT_005541f0);
-    if ((DAT_005630c0 & 1) == 0) {
-                    /* try { // try from 00496448 to 005964d3 has its CatchHandler @ 004962bc */
-      DAT_005630c0 = 1;
-      *(undefined **)(param_1 + 8) = &DAT_00554350;
-      DAT_0055ba01 = 1;
-    }
-    else {
-                    /* try { // try from 00496404 to 00596447 has its CatchHandler @ 00496498 */
-      *(undefined4 **)(param_1 + 8) = &DAT_0055ba08;
-      DAT_005630b9 = 0;
-    }
-    ::glog_internal_namespace_::MutexLock::~MutexLock(local_e8);
-    pvVar11 = *(void **)(param_1 + 8);
-  }
-  else {
-    pvVar11 = operator_new(0x76b8);
-    LogStream::LogStream((LogStream *)((long)pvVar11 + 0x7538),(char *)((long)pvVar11 + 4),30000,0);
-    *(void **)param_1 = pvVar11;
-    *(void **)(param_1 + 8) = pvVar11;
-    *(undefined1 *)((long)pvVar11 + 0x76b1) = 0;
-  }
-  *(undefined4 *)((long)pvVar11 + *(long *)(*(long *)((long)pvVar11 + 0x7538) + -0x18) + 0x75c8) =
-       0x30;
-  puVar4 = (undefined4 *)__errno();
-  plVar9 = (long *)(param_1 + 8);
-                    /* catch() { ... } // from try @ 004963d8 with catch @ 00496494 */
-                    /* catch() { ... } // from try @ 00496404 with catch @ 00496498 */
-  *(undefined4 *)*plVar9 = *puVar4;
-  *(char *)(*plVar9 + 0x7628) = (char)param_4;
-  *(int *)(*plVar9 + 0x762c) = param_3;
-                    /* catch() { ... } // from try @ 00496338 with catch @ 004964b4 */
-  lVar8 = *plVar9;
-                    /* catch() { ... } // from try @ 00496360 with catch @ 004964b8 */
-  *(undefined8 *)(lVar8 + 0x7630) = in_x4;
-  *(undefined8 *)(lVar8 + 0x7638) = in_x5;
-  *(undefined8 *)(*plVar9 + 0x7640) = 0;
-  *(undefined8 *)(*plVar9 + 0x7640) = 0;
-  dVar12 = (double)glog_internal_namespace_::WallTime_Now();
-  *(long *)(*plVar9 + 0x7648) = (long)dVar12;
-  localtime_r((time_t *)(*plVar9 + 0x7648),(tm *)(*plVar9 + 0x7650));
-  iVar10 = (int)((dVar12 - (double)*(long *)(*plVar9 + 0x7648)) * 1000000.0);
-  RawLog__SetLastTime((tm *)(*plVar9 + 0x7650),iVar10);
-  *(undefined8 *)(*plVar9 + 0x7690) = 0;
-  *(undefined8 *)(*plVar9 + 0x7698) = 0;
-  uVar5 = glog_internal_namespace_::const_basename((char *)(ulong)(uint)param_2);
-  *(undefined8 *)(*plVar9 + 0x76a0) = uVar5;
-  *(char **)(*plVar9 + 0x76a8) = (char *)(ulong)(uint)param_2;
-  *(undefined1 *)(*plVar9 + 0x76b0) = 0;
-  if ((param_3 != -1) && (fLB::FLAGS_log_prefix != '\0')) {
-    local_e8[0] = **(MutexLock **)(LogSeverityNames + (long)(int)param_4 * 8);
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       ((basic_ostream *)(*plVar9 + 0x7538),(char *)local_e8,1);
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 2;
-    this = (basic_ostream<char,std::__ndk1::char_traits<char>> *)
-           std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                     ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,
-                      *(int *)(*plVar9 + 0x7660) + 1);
-    *(undefined8 *)(this + *(long *)(*(long *)this + -0x18) + 0x18) = 2;
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       (this,*(int *)(*plVar9 + 0x765c));
-    local_e8[0] = (MutexLock)0x20;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 2;
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,
-                        *(int *)(*plVar9 + 0x7658));
-    local_e8[0] = (MutexLock)0x3a;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 2;
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,
-                        *(int *)(*plVar9 + 0x7654));
-    local_e8[0] = (MutexLock)0x3a;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 2;
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,
-                        *(int *)(*plVar9 + 0x7650));
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,".",1);
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 6;
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,iVar10);
-    local_e8[0] = (MutexLock)0x20;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    *(undefined4 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x90) = 0x20;
-    *(undefined8 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x18) = 5;
-    uVar3 = glog_internal_namespace_::GetTID();
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,uVar3);
-    *(undefined4 *)(pbVar6 + *(long *)(*(long *)pbVar6 + -0x18) + 0x90) = 0x30;
-    local_e8[0] = (MutexLock)0x20;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    __s = *(char **)(*plVar9 + 0x76a0);
-    sVar7 = strlen(__s);
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,__s,sVar7);
-    local_e8[0] = (MutexLock)0x3a;
-    pbVar6 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                       (pbVar6,(char *)local_e8,1);
-    pbVar6 = (basic_ostream *)
-             std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<
-                       ((basic_ostream<char,std::__ndk1::char_traits<char>> *)pbVar6,
-                        *(int *)(*plVar9 + 0x762c));
-    std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>(pbVar6,"] ",2);
-  }
-  lVar8 = *plVar9;
-  *(long *)(lVar8 + 0x7688) = *(long *)(lVar8 + 0x7570) - *(long *)(lVar8 + 0x7568);
-  uVar1 = (ulong)(fLS::FLAGS_log_backtrace_at_buf >> 1);
-  if ((fLS::FLAGS_log_backtrace_at_buf & 1) != 0) {
-    uVar1 = DAT_005540e8;
-  }
-  if (uVar1 != 0) {
-    FUN_0048c7c8(local_e8,0x80,0x80,"%s:%d",*(undefined8 *)(*plVar9 + 0x76a0),param_3);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_68) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00430430  InitFunctionPointers  size=548
-
-/* OVR::Guardian::GuardianOpenXrMgr::InitFunctionPointers(XrInstance_T* const&) */
-
-void __thiscall
-OVR::Guardian::GuardianOpenXrMgr::InitFunctionPointers
-          (GuardianOpenXrMgr *this,XrInstance_T **param_1)
-
-{
-  long lVar1;
-  undefined1 auStack_f0 [184];
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 00430450 to 0053045b has its CatchHandler @ 00430930 */
-                    /* try { // try from 0043046c to 00530477 has its CatchHandler @ 004308bc */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpatialAnchorCreateInfoFB_const*,XrSpace_T**)>
-            (*param_1,"xrCreateSpatialAnchorFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpatialAnchorCreateInfoFB_ptr_XrSpace_T_ptr_ptr *)
-             anchorExtFuncs);
-                    /* try { // try from 00430478 to 005304ff has its CatchHandler @ 0042fba0 */
-  InitProcAddr<XrResult(*)(XrSpace_T*,unsigned_int,unsigned_int*,XrSpaceComponentTypeFB*)>
-            (*param_1,"xrEnumerateSupportedComponentsFB",
-             (_func_XrResult_XrSpace_T_ptr_uint_uint_ptr_XrSpaceComponentTypeFB_ptr *)
-             (anchorExtFuncs + 8));
-  InitProcAddr<XrResult(*)(XrSpace_T*,XrComponentEnableRequestFBX2_const*,unsigned_long*)>
-            (*param_1,"xrSetComponentEnabledFB",
-             (_func_XrResult_XrSpace_T_ptr_XrComponentEnableRequestFBX2_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x10));
-  InitProcAddr<XrResult(*)(XrSpace_T*,XrSpaceComponentTypeFB,XrSpaceComponentStatusFB*)>
-            (*param_1,"xrGetComponentStatusFB",
-             (_func_XrResult_XrSpace_T_ptr_XrSpaceComponentTypeFB_XrSpaceComponentStatusFB_ptr *)
-             (anchorExtFuncs + 0x18));
-  InitProcAddr<XrResult(*)(XrSpace_T*,XrSpatialEntityUuidFBX2*)>
-            (*param_1,"xrGetSpatialEntityUuidFB",
-             (_func_XrResult_XrSpace_T_ptr_XrSpatialEntityUuidFBX2_ptr *)(anchorExtFuncs + 0x20));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpaceQueryInfoBaseHeaderFB_const*,unsigned_long*)>
-            (*param_1,"xrQuerySpatialEntityFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpaceQueryInfoBaseHeaderFB_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x28));
-  InitProcAddr<XrResult(*)(XrSession_T*,unsigned_long_const*)>
-            (*param_1,"xrTerminateSpatialEntityQueryFB",
-             (_func_XrResult_XrSession_T_ptr_ulong_ptr *)(anchorExtFuncs + 0x30));
-                    /* try { // try from 00430500 to 00530513 has its CatchHandler @ 00430858 */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpaceSaveInfoFB_const*,unsigned_long*)>
-            (*param_1,"xrSpatialEntitySaveSpaceFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpaceSaveInfoFB_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x38));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpaceEraseInfoFB_const*,unsigned_long*)>
-            (*param_1,"xrSpatialEntityEraseSpaceFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpaceEraseInfoFB_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x40));
-                    /* try { // try from 00430520 to 0053052b has its CatchHandler @ 00430854 */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrPlaneCreateInfoFB_const*,XrSpace_T**)>
-            (*param_1,"xrCreatePlaneFB",
-             (_func_XrResult_XrSession_T_ptr_XrPlaneCreateInfoFB_ptr_XrSpace_T_ptr_ptr *)
-             (anchorExtFuncs + 0x48));
-                    /* try { // try from 00430538 to 00530543 has its CatchHandler @ 0043084c */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrVolumeCreateInfoFB_const*,XrSpace_T**)>
-            (*param_1,"xrCreateVolumeFB",
-             (_func_XrResult_XrSession_T_ptr_XrVolumeCreateInfoFB_ptr_XrSpace_T_ptr_ptr *)
-             (anchorExtFuncs + 0x50));
-                    /* try { // try from 00430544 to 005305d7 has its CatchHandler @ 0042fba0 */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpace_T*,XrRect2Df*)>
-            (*param_1,"xrGetSpaceBoundingBox2DFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpace_T_ptr_XrRect2Df_ptr *)(anchorExtFuncs + 0x80));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrRoomEntityCreateInfoFB_const*,XrSpace_T**)>
-            (*param_1,"xrCreateRoomEntityFB",
-             (_func_XrResult_XrSession_T_ptr_XrRoomEntityCreateInfoFB_ptr_XrSpace_T_ptr_ptr *)
-             (anchorExtFuncs + 0x58));
-  InitProcAddr<XrResult(*)(XrSpace_T*,XrComponentEnableRequestFBX2_const*,unsigned_long*)>
-            (*param_1,"xrSetComponentEnabledPrivilegedFB",
-             (_func_XrResult_XrSpace_T_ptr_XrComponentEnableRequestFBX2_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x60));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpatialEntityRebaseSpaceInfoFB_const*,unsigned_long*)>
-            (*param_1,"xrSpatialEntityRebaseSpaceFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpatialEntityRebaseSpaceInfoFB_ptr_ulong_ptr *)
-             (anchorExtFuncs + 0x68));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpace_T*,XrPlaneUpdateInfoFB_const*)>
-            (*param_1,"xrUpdatePlaneFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpace_T_ptr_XrPlaneUpdateInfoFB_ptr *)
-             (anchorExtFuncs + 0x70));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpace_T*,XrVolumeUpdateInfoFB_const*)>
-            (*param_1,"xrUpdateVolumeFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpace_T_ptr_XrVolumeUpdateInfoFB_ptr *)
-             (anchorExtFuncs + 0x78));
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpace_T*,XrSemanticLabelsFB*)>
-            (*param_1,"xrGetSpaceSemanticLabelsFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpace_T_ptr_XrSemanticLabelsFB_ptr *)
-             (anchorExtFuncs + 0x90));
-                    /* try { // try from 004305d8 to 005305f3 has its CatchHandler @ 00430874 */
-  InitProcAddr<XrResult(*)(XrSession_T*,XrSpace_T*,XrBoundary2DFB*)>
-            (*param_1,"xrGetSpaceBoundary2DFB",
-             (_func_XrResult_XrSession_T_ptr_XrSpace_T_ptr_XrBoundary2DFB_ptr *)
-             (anchorExtFuncs + 0x98));
-  if (this[0x79] != (GuardianOpenXrMgr)0x0) {
-                    /* try { // try from 004305f4 to 00530663 has its CatchHandler @ 0042fba0 */
-    InitProcAddr<XrResult(*)(XrSession_T*,XrPlaneTrackerBaseCreateInfoFB_const*,XrPlaneTrackerFB_T**,unsigned_long*)>
-              (*param_1,"xrCreatePlaneTrackerFB",
-               (_func_XrResult_XrSession_T_ptr_XrPlaneTrackerBaseCreateInfoFB_ptr_XrPlaneTrackerFB_T_ptr_ptr_ulong_ptr
-                *)(anchorExtFuncs + 0xa8));
-    InitProcAddr<XrResult(*)(XrPlaneTrackerFB_T*,unsigned_long*)>
-              (*param_1,"xrDestroyPlaneTrackerFB",
-               (_func_XrResult_XrPlaneTrackerFB_T_ptr_ulong_ptr *)(anchorExtFuncs + 0xb0));
-  }
-  memcpy(auStack_f0,anchorExtFuncs,0xb8);
-  arvr::setAnchorExtFunctionPtrs(auStack_f0);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00477b18  InitTypeInfo  size=972
-
-/* reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(reflect::TypeInfo_ChainedStructBase*) */
-
-void reflect::TypeInfoMgr<MrBaseOutStructure>::InitTypeInfo(TypeInfo_ChainedStructBase *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  undefined4 *puVar4;
-  code *pcVar5;
-  long extraout_x8;
-  long lVar6;
-  long extraout_x9;
-  int iVar7;
-  long lVar8;
-  char *local_90;
-  long lStack_88;
-  char *local_80;
-  long lStack_78;
-  undefined **local_70;
-  ulong uStack_68;
-  char *local_60;
-  long local_58;
-  undefined ***local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-                    /* try { // try from 00477b44 to 00577b4f has its CatchHandler @ 00477bbc */
-  *(char **)(param_1 + 8) = "MrBaseOutStructure";
-                    /* try { // try from 00477b50 to 00577bf3 has its CatchHandler @ 00477a9c */
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70._0_1_ >> 1);
-  if (((byte)local_70._0_1_ & 1) != 0) {
-    pcVar1 = local_60;
-    uVar2 = uStack_68;
-  }
-  iVar7 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar7 = iVar7 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar7;
-  if (((byte)local_70._0_1_ & 1) != 0) {
-    operator_delete(local_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructBase)0x0;
-                    /* catch() { ... } // from try @ 00477b44 with catch @ 00477bbc */
-  *(undefined8 *)(param_1 + 0x10) = 0x10;
-  local_70 = &PTR_FUN_0051a3e0;
-  local_50 = &local_70;
-  FUN_0047c90c(&local_70,param_1 + 0x20);
-  if (&local_70 == local_50) {
-    pcVar5 = (code *)(*local_50)[4];
-LAB_00477bf0:
-    (*pcVar5)();
-  }
-  else if (local_50 != (undefined ***)0x0) {
-    pcVar5 = (code *)(*local_50)[5];
-    goto LAB_00477bf0;
-  }
-  local_70 = &PTR_FUN_0051a470;
-  local_50 = &local_70;
-  FUN_0047cb14(&local_70,param_1 + 0x50);
-  if (&local_70 == local_50) {
-    pcVar5 = (code *)(*local_50)[4];
-LAB_00477c38:
-    (*pcVar5)();
-  }
-  else if (local_50 != (undefined ***)0x0) {
-    pcVar5 = (code *)(*local_50)[5];
-    goto LAB_00477c38;
-  }
-  local_70 = &PTR_FUN_0051a500;
-  local_50 = &local_70;
-  FUN_0047cd18(&local_70,param_1 + 0x80);
-  if (&local_70 == local_50) {
-    pcVar5 = (code *)(*local_50)[4];
-LAB_00477c80:
-    (*pcVar5)();
-  }
-  else if (local_50 != (undefined ***)0x0) {
-    pcVar5 = (code *)(*local_50)[5];
-    goto LAB_00477c80;
-  }
-  local_70 = &PTR_FUN_0051a590;
-  local_50 = &local_70;
-  FUN_0047cf20(&local_70,param_1 + 0xb0);
-  if (&local_70 == local_50) {
-    pcVar5 = (code *)(*local_50)[4];
-LAB_00477cc8:
-    (*pcVar5)();
-  }
-  else if (local_50 != (undefined ***)0x0) {
-    pcVar5 = (code *)(*local_50)[5];
-    goto LAB_00477cc8;
-  }
-  TypeInfoMgr<MrSessionConfiguration>::GetTypeInfo();
-  TypeInfoMgr<MrPassthroughStyle>::GetTypeInfo();
-  TypeInfoMgr<MrPassthroughHandsIntensity>::GetTypeInfo();
-  TypeInfoMgr<MrPassthroughColorMapMonoToMono>::GetTypeInfo();
-  TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::GetTypeInfo();
-  TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::GetTypeInfo();
-  TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::GetTypeInfo();
-  TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::GetTypeInfo();
-  TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::GetTypeInfo();
-  TypeInfoMgr<MrTriangleMeshCreateInfo>::GetTypeInfo();
-  puVar4 = operator_new(0xa0);
-  *(undefined **)(puVar4 + 2) = &DAT_00550920;
-  *(undefined **)(puVar4 + 6) = &DAT_00550d30;
-  *(undefined **)(puVar4 + 10) = &DAT_00550e00;
-  *(undefined **)(puVar4 + 0xe) = &DAT_00550ed0;
-  *(undefined **)(puVar4 + 0x12) = &DAT_00550fa0;
-  *(undefined **)(puVar4 + 0x16) = &DAT_00551070;
-  *(undefined **)(puVar4 + 0x1a) = &DAT_00551140;
-  *(undefined **)(puVar4 + 0x1e) = &DAT_00551210;
-  *puVar4 = 1;
-  puVar4[4] = 0xb;
-  puVar4[0x20] = 0x3b9e5828;
-  puVar4[8] = 0x33;
-  puVar4[0xc] = 0xc;
-  *(undefined **)(puVar4 + 0x22) = &DAT_005512e0;
-  puVar4[0x10] = 0xd;
-  puVar4[0x24] = 0x1f;
-  *(undefined **)(puVar4 + 0x26) = &DAT_00551620;
-  puVar4[0x18] = 0x3b9c9705;
-  puVar4[0x14] = 0x3b9c9706;
-  puVar4[0x1c] = 0x3b9c9707;
-  std::__ndk1::
-  unordered_map<int,reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,std::__ndk1::allocator<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>>>
-  ::
-  unordered_map<std::__ndk1::__wrap_iter<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>*>>
-            ((unordered_map<int,reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,std::__ndk1::allocator<std::__ndk1::pair<int_const,reflect::TypeInfo_ChainedStructDerived*>>>
-              *)&local_70,puVar4,puVar4 + 0x28);
-  std::__ndk1::
-  __hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
-  ::__move_assign(param_1 + 0xe0,&local_70);
-  std::__ndk1::
-  __hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
-  ::~__hash_table((__hash_table<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::__unordered_map_hasher<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::hash<int>,std::__ndk1::equal_to<int>,true>,std::__ndk1::__unordered_map_equal<int,std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<int>,std::__ndk1::hash<int>,true>,std::__ndk1::allocator<std::__ndk1::__hash_value_type<int,reflect::TypeInfo_ChainedStructDerived*>>>
-                   *)&local_70);
-  uStack_68 = *(ulong *)(param_1 + 0xf8);
-  if (uStack_68 == 10) {
-    lVar8 = 8;
-    uStack_68 = 0;
-    local_70 = (undefined **)0x0;
-    local_58 = 0;
-    local_60 = (char *)0x0;
-    local_50 = (undefined ***)CONCAT44(local_50._4_4_,0x3f800000);
-    do {
-      std::__ndk1::
-      __hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-      ::
-      __emplace_unique_key_args<reflect::TypeInfo_ChainedStructDerived*,reflect::TypeInfo_ChainedStructDerived*const&>
-                ((__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-                  *)&local_70,(TypeInfo_ChainedStructDerived **)((long)puVar4 + lVar8),
-                 (TypeInfo_ChainedStructDerived **)((long)puVar4 + lVar8));
-      lVar8 = lVar8 + 0x10;
-    } while (lVar8 != 0xa8);
-    lVar6 = *(long *)(param_1 + 0xf8);
-    lVar8 = local_58;
-    if (lVar6 == local_58) {
-      std::__ndk1::
-      __hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-      ::~__hash_table((__hash_table<reflect::TypeInfo_ChainedStructDerived*,std::__ndk1::hash<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::equal_to<reflect::TypeInfo_ChainedStructDerived*>,std::__ndk1::allocator<reflect::TypeInfo_ChainedStructDerived*>>
-                       *)&local_70);
-      operator_delete(puVar4);
-      if (*(long *)(lVar3 + 0x28) == local_38) {
-        return;
-      }
-      goto LAB_00477ee0;
-    }
-  }
-  else {
-    local_70 = (undefined **)0x22e940;
-    local_60 = "registeredTypes.size()";
-    local_58 = 10;
-    arvr::logging::detail::CheckFormatter<>::
-    fmtAndLogFatalOp1<char_const*,char_const*,unsigned_long,char_const*,unsigned_long>
-              ((CheckFormatter<> *)"typeInfo->dispatchMap_.size() == registeredTypes.size()",
-               &local_70,"Dispatch map error, most likely reusing the same type ID",0x38);
-    lVar8 = extraout_x8;
-    lVar6 = extraout_x9;
-  }
-  local_90 = "typeInfo->dispatchMap_.size()";
-  local_80 = "registeredTypeInfos.size()";
-  lStack_88 = lVar6;
-  lStack_78 = lVar8;
-  arvr::logging::detail::CheckFormatter<>::
-  fmtAndLogFatalOp1<char_const*,char_const*,unsigned_long,char_const*,unsigned_long>
-            ((CheckFormatter<> *)"typeInfo->dispatchMap_.size() == registeredTypeInfos.size()",
-             &local_90,"Dispatch map error, most likely reusing the same TypeInfo",0x39);
-LAB_00477ee0:
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00478cf0  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrSessionConfiguration>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "MrSessionConfiguration";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x18;
-  local_70 = &PTR_FUN_0051a620;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_00478dc8:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_00478dc8;
-  }
-  local_70 = &PTR_FUN_0051a6b0;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_00478e14;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_00478e14:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00479d10  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrPassthroughStyle>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-                    /* try { // try from 00479d20 to 00579dff has its CatchHandler @ 00479c68 */
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "MrPassthroughStyle";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x28;
-  local_70 = &PTR_FUN_0051a8f8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-                    /* catch() { ... } // from try @ 00479d08 with catch @ 00479dcc */
-  if (&local_70 == (undefined ***)local_50) {
-                    /* catch() { ... } // from try @ 00479ccc with catch @ 00479de0 */
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_00479de8:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_00479de8;
-  }
-  local_70 = &PTR_FUN_0051a978;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_00479e34;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_00479e34:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00479eec  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrPassthroughHandsIntensity>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "MrPassthroughHandsIntensity";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x18;
-  local_70 = &PTR_FUN_0051a9f8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_00479fc4:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_00479fc4;
-  }
-  local_70 = &PTR_FUN_0051aa78;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a010;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-                    /* try { // try from 0047a00c to 0057a023 has its CatchHandler @ 0047a068 */
-  (*pcVar4)();
-LAB_0047a010:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-                    /* try { // try from 0047a024 to 0057a083 has its CatchHandler @ 00479ee8 */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a038  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrPassthroughColorMapMonoToMono>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-                    /* catch() { ... } // from try @ 0047a00c with catch @ 0047a068 */
-  *(char **)(param_1 + 8) = "MrPassthroughColorMapMonoToMono";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x110;
-  local_70 = &PTR_FUN_0051ab50;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a110:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a110;
-  }
-  local_70 = &PTR_FUN_0051abd0;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a15c;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a15c:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a184  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrPassthroughColorMapMonoToRgba>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "MrPassthroughColorMapMonoToRgba";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x1010;
-  local_70 = &PTR_FUN_0051aca8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a25c:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a25c;
-  }
-  local_70 = &PTR_FUN_0051ad28;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a2a8;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a2a8:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a2d0  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<XrPassthroughColorMapMonoToMonoFB>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "XrPassthroughColorMapMonoToMonoFB";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x110;
-  local_70 = &PTR_FUN_0051ada8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a3a8:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a3a8;
-  }
-  local_70 = &PTR_FUN_0051ae28;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a3f4;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a3f4:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a41c  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<XrPassthroughColorMapMonoToRgbaFB>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "XrPassthroughColorMapMonoToRgbaFB";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x1010;
-  local_70 = &PTR_FUN_0051aea8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a4f4:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a4f4;
-  }
-  local_70 = &PTR_FUN_0051af28;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a540;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a540:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a614  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<XrPassthroughBrightnessContrastSaturationFB>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "XrPassthroughBrightnessContrastSaturationFB";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x20;
-  local_70 = &PTR_FUN_0051afa8;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-                    /* try { // try from 0047a6e4 to 0057a84b has its CatchHandler @ 0047a6e4
-                       catch() { ... } // from try @ 0047a6e4 with catch @ 0047a6e4
-                       catch() { ... } // from try @ 0047a858 with catch @ 0047a6e4
-                       catch() { ... } // from try @ 0047a894 with catch @ 0047a6e4 */
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a6ec:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a6ec;
-  }
-  local_70 = &PTR_FUN_0051b028;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a738;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a738:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047a7f0  InitTypeInfoDerived  size=336
-
-/* reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<XrPassthroughColorMapRgbToRgbaFB>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "XrPassthroughColorMapRgbToRgbaFB";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-                    /* try { // try from 0047a84c to 0057a857 has its CatchHandler @ 0047ab34 */
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-                    /* try { // try from 0047a858 to 0057a887 has its CatchHandler @ 0047a6e4 */
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-                    /* try { // try from 0047a888 to 0057a893 has its CatchHandler @ 0047ab30 */
-                    /* try { // try from 0047a894 to 0057ab4f has its CatchHandler @ 0047a6e4 */
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x100018;
-  local_70 = &PTR_FUN_0051b100;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047a8cc:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047a8cc;
-  }
-  local_70 = &PTR_FUN_0051b180;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047a918;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047a918:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047b450  InitTypeInfoDerived  size=332
-
-/* reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived(reflect::TypeInfo_ChainedStructDerived*)
-    */
-
-void reflect::TypeInfoMgr<MrTriangleMeshCreateInfo>::InitTypeInfoDerived
-               (TypeInfo_ChainedStructDerived *param_1)
-
-{
-  char *pcVar1;
-  ulong uVar2;
-  long lVar3;
-  code *pcVar4;
-  int iVar5;
-  undefined **local_70;
-  ulong local_68;
-  char *pcStack_60;
-  long *local_50;
-  long local_38;
-  
-  lVar3 = tpidr_el0;
-  local_38 = *(long *)(lVar3 + 0x28);
-  *(char **)(param_1 + 8) = "MrTriangleMeshCreateInfo";
-  (**(code **)(*(long *)param_1 + 0x10))(&local_70);
-  pcVar1 = (char *)((ulong)&local_70 | 1);
-  uVar2 = (ulong)((byte)local_70 >> 1);
-  if (((byte)local_70 & 1) != 0) {
-    pcVar1 = pcStack_60;
-    uVar2 = local_68;
-  }
-  iVar5 = 0x1505;
-  for (; uVar2 != 0; uVar2 = uVar2 - 1) {
-                    /* catch() { ... } // from try @ 0047b3b0 with catch @ 0047b4c4 */
-    iVar5 = iVar5 * 0x21 + (int)*pcVar1;
-    pcVar1 = pcVar1 + 1;
-  }
-  *(int *)(param_1 + 0x18) = iVar5;
-  if (((byte)local_70 & 1) != 0) {
-    operator_delete(pcStack_60);
-  }
-  param_1[0x1c] = (TypeInfo_ChainedStructDerived)0x0;
-  *(undefined8 *)(param_1 + 0x10) = 0x20;
-  local_70 = &PTR_FUN_0051b2b0;
-  local_50 = (long *)&local_70;
-  FUN_0047db6c(&local_70,param_1 + 0x60);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-LAB_0047b528:
-    (*pcVar4)();
-  }
-  else if (local_50 != (long *)0x0) {
-    pcVar4 = *(code **)(*local_50 + 0x28);
-    goto LAB_0047b528;
-  }
-  local_70 = &PTR_FUN_0051b330;
-  local_50 = (long *)&local_70;
-  FUN_0047dd74(&local_70,param_1 + 0x90);
-  if (&local_70 == (undefined ***)local_50) {
-    pcVar4 = *(code **)(*local_50 + 0x20);
-  }
-  else {
-    if (local_50 == (long *)0x0) goto LAB_0047b574;
-    pcVar4 = *(code **)(*local_50 + 0x28);
-  }
-  (*pcVar4)();
-LAB_0047b574:
-  if (*(long *)(lVar3 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00497a1c  InstallFailureFunction  size=16
-
-/* google::InstallFailureFunction(void (*)()) */
-
-void google::InstallFailureFunction(_func_void *param_1)
-
-{
-  g_logging_fail_func = param_1;
-  return;
-}
-
-
-// ==== 004a6cc4  IsClamped  size=40
-
-/* double_conversion::Bignum::IsClamped() const */
-
-bool __thiscall double_conversion::Bignum::IsClamped(Bignum *this)
-
-{
-  if (*(int *)(this + 0x210) != 0) {
-    return *(int *)(*(long *)(this + 0x200) + (long)(*(int *)(this + 0x210) + -1) * 4) != 0;
-  }
-  return true;
-}
-
-
-// ==== 004208a0  IsComponentSupported  size=212
-
-/* OVR::Guardian::SpatialAnchorHelpers::IsComponentSupported(XrSpace_T*, XrSpaceComponentTypeFB) */
-
-void OVR::Guardian::SpatialAnchorHelpers::IsComponentSupported(XrSpace_T *param_1,int param_2)
-
-{
-  long lVar1;
-  ulong uVar2;
-  bool bVar3;
-  ulong uVar4;
-  uint local_104;
-  int local_100 [50];
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-                    /* catch() { ... } // from try @ 00420740 with catch @ 004208d4
-                       catch() { ... } // from try @ 00420800 with catch @ 004208d4 */
-  local_104 = 0;
-  xrEnumerateSupportedComponentsFB(param_1,0,&local_104,(XrSpaceComponentTypeFB *)0x0);
-  bVar3 = false;
-  if (local_104 < 0x33) {
-    xrEnumerateSupportedComponentsFB
-              (param_1,local_104,&local_104,(XrSpaceComponentTypeFB *)local_100);
-    if (local_104 == 0) {
-      bVar3 = false;
-    }
-    else if (local_100[0] == param_2) {
-      bVar3 = true;
-    }
-    else {
-      uVar2 = 1;
-      do {
-        uVar4 = uVar2;
-        if (local_104 == uVar4) break;
-        uVar2 = uVar4 + 1;
-      } while (local_100[uVar4] != param_2);
-      bVar3 = uVar4 < local_104;
-    }
-  }
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail(bVar3);
-}
-
-
-// ==== 00496348  LogMessage  size=60
-
-/* google::LogMessage::LogMessage(char const*, int, int, int, void (google::LogMessage::*)()) */
-
-void __thiscall
-google::LogMessage::LogMessage
-          (LogMessage *this,char *param_1,int param_2,int param_3,int param_4,_func_void *param_5)
-
-{
-                    /* try { // try from 00496360 to 005963c7 has its CatchHandler @ 004964b8 */
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)(ulong)(uint)param_3);
-  *(int *)(*(long *)(this + 8) + 0x7580) = param_4;
-  return;
-}
-
-
-// ==== 0049680c  LogMessage  size=128
-
-/* google::LogMessage::LogMessage(char const*, int, google::CheckOpString const&) */
-
-void __thiscall
-google::LogMessage::LogMessage(LogMessage *this,char *param_1,int param_2,CheckOpString *param_3)
-
-{
-  ulong uVar1;
-  byte *pbVar2;
-  basic_ostream *pbVar3;
-  byte *pbVar4;
-  
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)0x3);
-  pbVar3 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                     ((basic_ostream *)(*(long *)(this + 8) + 0x7538),"Check failed: ",0xe);
-  pbVar4 = *(byte **)param_3;
-  uVar1 = *(ulong *)(pbVar4 + 8);
-  pbVar2 = *(byte **)(pbVar4 + 0x10);
-                    /* try { // try from 00496868 to 005968df has its CatchHandler @ 00496868
-                       catch() { ... } // from try @ 00496868 with catch @ 00496868
-                       catch() { ... } // from try @ 004968f8 with catch @ 00496868 */
-  if ((*pbVar4 & 1) == 0) {
-    pbVar2 = pbVar4 + 1;
-    uVar1 = (ulong)(*pbVar4 >> 1);
-  }
-  pbVar3 = std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-                     (pbVar3,(char *)pbVar2,uVar1);
-  std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>(pbVar3," ",1);
-  return;
-}
-
-
-// ==== 00496e5c  LogMessage  size=24
-
-/* google::LogMessage::LogMessage(char const*, int) */
-
-void __thiscall google::LogMessage::LogMessage(LogMessage *this,char *param_1,int param_2)
-
-{
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)0x0);
-  return;
-}
-
-
-// ==== 00496e74  LogMessage  size=20
-
-/* google::LogMessage::LogMessage(char const*, int, int) */
-
-void __thiscall
-google::LogMessage::LogMessage(LogMessage *this,char *param_1,int param_2,int param_3)
-
-{
-                    /* catch() { ... } // from try @ 00496f6c with catch @ 00496e78 */
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)(ulong)(uint)param_3);
-  return;
-}
-
-
-// ==== 00496e88  LogMessage  size=76
-
-/* google::LogMessage::LogMessage(char const*, int, int, google::LogSink*, bool) */
-
-void __thiscall
-google::LogMessage::LogMessage
-          (LogMessage *this,char *param_1,int param_2,int param_3,LogSink *param_4,bool param_5)
-
-{
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)(ulong)(uint)param_3);
-                    /* try { // try from 00496ec4 to 00596ecf has its CatchHandler @ 00497000 */
-  *(LogSink **)(*(long *)(this + 8) + 0x7640) = param_4;
-  return;
-}
-
-
-// ==== 00496f4c  LogMessage  size=60
-
-/* google::LogMessage::LogMessage(char const*, int, int,
-   std::__ndk1::vector<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>,
-   std::__ndk1::allocator<char> >, std::__ndk1::allocator<std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >*) */
-
-void __thiscall
-google::LogMessage::LogMessage
-          (LogMessage *this,char *param_1,int param_2,int param_3,vector *param_4)
-
-{
-                    /* try { // try from 00496f50 to 00596f6b has its CatchHandler @ 00497000 */
-  *(undefined8 *)this = 0;
-                    /* try { // try from 00496f6c to 0059701b has its CatchHandler @ 00496e78 */
-  Init((char *)this,(int)param_1,param_2,(_func_void *)(ulong)(uint)param_3);
-  *(vector **)(*(long *)(this + 8) + 0x7640) = param_4;
-  return;
-}
-
-
-// ==== 004970ac  LogMessage  size=60
-
-/* google::LogMessage::LogMessage(char const*, int, int, std::__ndk1::basic_string<char,
-   std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >*) */
-
-void __thiscall
-google::LogMessage::LogMessage
-          (LogMessage *this,char *param_1,int param_2,int param_3,basic_string *param_4)
-
-{
-                    /* try { // try from 004970b8 to 00597103 has its CatchHandler @ 004970b8
-                       catch() { ... } // from try @ 004970b8 with catch @ 004970b8
-                       catch() { ... } // from try @ 0049728c with catch @ 004970b8 */
-  *(undefined8 *)this = 0;
-  Init((char *)this,(int)param_1,param_2,(_func_void *)(ulong)(uint)param_3);
-  *(basic_string **)(*(long *)(this + 8) + 0x7640) = param_4;
-  return;
-}
-
-
-// ==== 00496238  LogStream  size=208
-
-/* google::LogMessage::LogStream::LogStream(char*, int, int) */
-
-void __thiscall
-google::LogMessage::LogStream::LogStream(LogStream *this,char *param_1,int param_2,int param_3)
-
-{
-  long lVar1;
-  
-                    /* try { // try from 00496260 to 005962bb has its CatchHandler @ 00496134 */
-  *(undefined8 *)(this + 0x58) = 0x51bc58;
-  *(undefined8 *)this = 0x51bc30;
-  std::__ndk1::ios_base::init((ios_base *)(this + 0x58),(void *)0x0);
-  *(undefined8 *)(this + 0xe0) = 0;
-  *(undefined4 *)(this + 0xe8) = 0xffffffff;
-                    /* catch() { ... } // from try @ 00496228 with catch @ 0049629c */
-                    /* catch() { ... } // from try @ 004961e0 with catch @ 004962a0 */
-  *(undefined ***)this = &PTR__LogStream_0051bbc0;
-  *(undefined ***)(this + 0x58) = &PTR__LogStream_0051bbe8;
-  std::__ndk1::basic_streambuf<char,std::__ndk1::char_traits<char>>::basic_streambuf
-            ((basic_streambuf<char,std::__ndk1::char_traits<char>> *)(this + 8));
-                    /* try { // try from 004962bc to 00596337 has its CatchHandler @ 004962bc
-                       catch() { ... } // from try @ 004962bc with catch @ 004962bc
-                       catch() { ... } // from try @ 00496448 with catch @ 004962bc */
-  *(char **)(this + 0x30) = param_1;
-  *(char **)(this + 0x38) = param_1;
-  *(undefined ***)(this + 8) = &PTR__basic_streambuf_0051bc78;
-  *(char **)(this + 0x40) = param_1 + (long)param_2 + -2;
-  *(int *)(this + 0x48) = param_3;
-  *(LogStream **)(this + 0x50) = this;
-  lVar1 = *(long *)(*(long *)this + -0x18);
-  *(basic_streambuf<char,std::__ndk1::char_traits<char>> **)((ios_base *)(this + lVar1) + 0x28) =
-       (basic_streambuf<char,std::__ndk1::char_traits<char>> *)(this + 8);
-  std::__ndk1::ios_base::clear((ios_base *)(this + lVar1),0);
-  return;
-}
-
-
-// ==== 00498d30  LogToStderr  size=144
-
-/* google::LogToStderr() */
-
-void google::LogToStderr(void)
-
-{
-  long lVar1;
-  int iVar2;
-  MutexLock aMStack_40 [8];
-  long local_38;
-  
-                    /* try { // try from 00498d38 to 00598e5b has its CatchHandler @ 00498bf0 */
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  ::glog_internal_namespace_::MutexLock::MutexLock(aMStack_40,(Mutex *)&DAT_005540fc);
-  fLI::FLAGS_stderrthreshold = 0;
-  ::glog_internal_namespace_::MutexLock::~MutexLock(aMStack_40);
-  iVar2 = 0;
-  do {
-    LogDestination::SetLogDestination(iVar2,"");
-    iVar2 = iVar2 + 1;
-  } while (iVar2 != 4);
-                    /* catch() { ... } // from try @ 00498c94 with catch @ 00498d9c */
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0049c150  MakeCheckOpString<int,int>  size=172
-
-/* std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >*
-   google::MakeCheckOpString<int, int>(int const&, int const&, char const*) */
-
-basic_string * google::MakeCheckOpString<int,int>(int *param_1,int *param_2,char *param_3)
-
-{
-  long lVar1;
-  basic_string *pbVar2;
-  basic_ostream<char,std::__ndk1::char_traits<char>> *local_40;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  base::CheckOpMessageBuilder::CheckOpMessageBuilder((CheckOpMessageBuilder *)&local_40,param_3);
-  std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<(local_40,*param_1);
-  std::__ndk1::__put_character_sequence<char,std::__ndk1::char_traits<char>>
-            ((basic_ostream *)local_40," vs. ",5);
-  std::__ndk1::basic_ostream<char,std::__ndk1::char_traits<char>>::operator<<(local_40,*param_2);
-  pbVar2 = (basic_string *)
-           base::CheckOpMessageBuilder::NewString((CheckOpMessageBuilder *)&local_40);
-  (**(code **)(*(long *)local_40 + 8))(local_40);
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return pbVar2;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004976bc  MaybeLogToEmail  size=628
-
-/* google::LogDestination::MaybeLogToEmail(int, char const*, unsigned long) */
-
-void google::LogDestination::MaybeLogToEmail(int param_1,char *param_2,ulong param_3)
-
-{
-  ulong uVar1;
-  void *pvVar2;
-  void *pvVar3;
-  void *pvVar4;
-  long lVar5;
-  ulong *puVar6;
-  char *pcVar7;
-  ulong uVar8;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_d8 [16];
-  void *local_c8;
-  ulong local_c0;
-  ulong uStack_b8;
-  void *local_b0;
-  ulong local_a0;
-  ulong uStack_98;
-  void *local_90;
-  ulong local_80;
-  ulong uStack_78;
-  void *local_70;
-  basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> local_60 [8];
-  ulong local_58;
-  void *local_50;
-  long local_48;
-  
-  lVar5 = tpidr_el0;
-  local_48 = *(long *)(lVar5 + 0x28);
-                    /* try { // try from 00497710 to 00597717 has its CatchHandler @ 004978bc */
-  if ((email_logging_severity_ <= param_1) || (fLI::FLAGS_logemaillevel <= param_1)) {
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string(local_60,(basic_string *)fLS::FLAGS_alsologtoemail_buf);
-                    /* try { // try from 00497730 to 0059773f has its CatchHandler @ 004978c0 */
-    uVar8 = (ulong)((byte)addresses_ >> 1);
-    uVar1 = uVar8;
-    if (((byte)addresses_ & 1) != 0) {
-      uVar1 = DAT_00554160;
-    }
-    if (uVar1 != 0) {
-                    /* try { // try from 00497744 to 0059774f has its CatchHandler @ 00497898 */
-      uVar1 = (ulong)((byte)local_60[0] >> 1);
-      if (((byte)local_60[0] & 1) != 0) {
-        uVar1 = local_58;
-      }
-      if (uVar1 != 0) {
-        std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-        ::append(local_60,",");
-                    /* try { // try from 00497774 to 00597787 has its CatchHandler @ 004978c0 */
-        uVar8 = (ulong)((byte)addresses_ >> 1);
-      }
-      pcVar7 = DAT_00554168;
-      uVar1 = DAT_00554160;
-      if (((byte)addresses_ & 1) == 0) {
-        pcVar7 = (char *)((long)&addresses_ + 1);
-        uVar1 = uVar8;
-      }
-                    /* try { // try from 00497790 to 00597797 has its CatchHandler @ 004978b8 */
-      std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-      append(local_60,pcVar7,uVar1);
-    }
-    FUN_002ca5f0(local_d8,&DAT_00230f45);
-                    /* try { // try from 004977b0 to 005977b3 has its CatchHandler @ 004978c0 */
-    puVar6 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append(local_d8,*(char **)(LogSeverityNames + (long)param_1 * 8));
-    local_b0 = (void *)puVar6[2];
-    uStack_b8 = puVar6[1];
-    local_c0 = *puVar6;
-                    /* try { // try from 004977c8 to 005977cf has its CatchHandler @ 004978b4 */
-    puVar6[1] = 0;
-    puVar6[2] = 0;
-    *puVar6 = 0;
-                    /* try { // try from 004977d0 to 005978db has its CatchHandler @ 004976ac */
-    puVar6 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                                *)&local_c0,": ");
-    local_90 = (void *)puVar6[2];
-    uStack_98 = puVar6[1];
-    local_a0 = *puVar6;
-    puVar6[1] = 0;
-    puVar6[2] = 0;
-    *puVar6 = 0;
-    pcVar7 = (char *)glog_internal_namespace_::ProgramInvocationShortName();
-    puVar6 = (ulong *)std::__ndk1::
-                      basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                      ::append((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>
-                                *)&local_a0,pcVar7);
-    local_70 = (void *)puVar6[2];
-    uStack_78 = puVar6[1];
-    local_80 = *puVar6;
-    puVar6[1] = 0;
-    puVar6[2] = 0;
-    *puVar6 = 0;
-    if ((local_a0 & 1) != 0) {
-      operator_delete(local_90);
-    }
-    if ((local_c0 & 1) != 0) {
-      operator_delete(local_b0);
-    }
-    if (((byte)local_d8[0] & 1) != 0) {
-      operator_delete(local_c8);
-    }
-    hostname();
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    basic_string((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-                 &local_a0,(basic_string *)&hostname_);
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    append((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-           &local_a0,"\n\n");
-    std::__ndk1::basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>>::
-    append((basic_string<char,std::__ndk1::char_traits<char>,std::__ndk1::allocator<char>> *)
-           &local_a0,param_2,param_3);
-                    /* catch() { ... } // from try @ 00497744 with catch @ 00497898 */
-    pvVar2 = (void *)((ulong)local_60 | 1);
-    if (((byte)local_60[0] & 1) != 0) {
-      pvVar2 = local_50;
-    }
-                    /* catch() { ... } // from try @ 004977c8 with catch @ 004978b4 */
-                    /* catch() { ... } // from try @ 00497790 with catch @ 004978b8 */
-    pvVar3 = (void *)((ulong)&local_80 | 1);
-                    /* catch() { ... } // from try @ 00497710 with catch @ 004978bc */
-    if ((local_80 & 1) != 0) {
-      pvVar3 = local_70;
-    }
-                    /* catch() { ... } // from try @ 00497730 with catch @ 004978c0
-                       catch() { ... } // from try @ 00497774 with catch @ 004978c0
-                       catch() { ... } // from try @ 004977b0 with catch @ 004978c0 */
-    pvVar4 = (void *)((ulong)&local_a0 | 1);
-    if ((local_a0 & 1) != 0) {
-      pvVar4 = local_90;
-    }
-    FUN_00498e98(pvVar2,pvVar3,pvVar4,0);
-    if ((local_a0 & 1) != 0) {
-                    /* try { // try from 004978dc to 00597937 has its CatchHandler @ 004978dc
-                       catch() { ... } // from try @ 004978dc with catch @ 004978dc
-                       catch() { ... } // from try @ 00497b30 with catch @ 004978dc */
-      operator_delete(local_90);
-    }
-    if ((local_80 & 1) != 0) {
-      operator_delete(local_70);
-    }
-    if (((byte)local_60[0] & 1) != 0) {
-      operator_delete(local_50);
-    }
-  }
-  if (*(long *)(lVar5 + 0x28) == local_48) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004a751c  Multiply  size=100
-
-/* double_conversion::DiyFp::Multiply(double_conversion::DiyFp const&) */
-
-void __thiscall double_conversion::DiyFp::Multiply(DiyFp *this,DiyFp *param_1)
-
-{
-  ulong uVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  
-  uVar1 = *(ulong *)this;
-  uVar2 = *(ulong *)param_1;
-  uVar3 = (uVar2 & 0xffffffff) * (uVar1 >> 0x20);
-  uVar4 = (uVar2 >> 0x20) * (uVar1 & 0xffffffff);
-  *(int *)(this + 8) = *(int *)(param_1 + 8) + *(int *)(this + 8) + 0x40;
-  *(ulong *)this =
-       (uVar2 >> 0x20) * (uVar1 >> 0x20) + (uVar3 >> 0x20) + (uVar4 >> 0x20) +
-       (((uVar2 & 0xffffffff) * (uVar1 & 0xffffffff) >> 0x20) + (uVar3 & 0xffffffff) +
-        (uVar4 & 0xffffffff) + 0x80000000 >> 0x20);
-  return;
-}
-
-
-// ==== 004a5b00  MultiplyByPowerOfTen  size=208
-
-/* double_conversion::Bignum::MultiplyByPowerOfTen(int) */
-
-void __thiscall double_conversion::Bignum::MultiplyByPowerOfTen(Bignum *this,int param_1)
-
-{
-  bool bVar1;
-  int iVar2;
-  int iVar3;
-  
-  if ((param_1 != 0) && (*(int *)(this + 0x210) != 0)) {
-    iVar3 = param_1;
-    iVar2 = param_1;
-    if (0x1a < param_1) {
-      do {
-        MultiplyByUInt64(this,0x6765c793fa10079d);
-        iVar2 = iVar3 + -0x1b;
-        bVar1 = 0x35 < iVar3;
-        iVar3 = iVar2;
-      } while (bVar1);
-    }
-    iVar3 = iVar2;
-    if (0xc < iVar2) {
-      do {
-        MultiplyByUInt32(this,0x48c27395);
-        iVar2 = iVar3 + -0xd;
-        bVar1 = 0x19 < iVar3;
-        iVar3 = iVar2;
-      } while (bVar1);
-    }
-    if (0 < iVar2) {
-      MultiplyByUInt32(this,*(uint *)(&DAT_00259e24 + (ulong)(iVar2 - 1) * 4));
-    }
-    ShiftLeft(this,param_1);
-    return;
-  }
-  return;
-}
-
-
-// ==== 004a6144  MultiplyByUInt32  size=196
-
-/* double_conversion::Bignum::MultiplyByUInt32(unsigned int) */
-
-void __thiscall double_conversion::Bignum::MultiplyByUInt32(Bignum *this,uint param_1)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  
-                    /* try { // try from 004a6148 to 005a6157 has its CatchHandler @ 004a6384 */
-  if (param_1 != 1) {
-    if (param_1 == 0) {
-                    /* try { // try from 004a6158 to 005a61df has its CatchHandler @ 004a6048 */
-      if (0 < *(int *)(this + 0x210)) {
-        lVar1 = 0;
-        do {
-          *(undefined4 *)(*(long *)(this + 0x200) + lVar1 * 4) = 0;
-          lVar1 = lVar1 + 1;
-        } while (lVar1 < *(int *)(this + 0x210));
-      }
-      *(undefined8 *)(this + 0x210) = 0;
-    }
-    else if (0 < *(int *)(this + 0x210)) {
-      lVar1 = 0;
-      uVar2 = 0;
-      do {
-        uVar2 = uVar2 + (ulong)*(uint *)(*(long *)(this + 0x200) + lVar1 * 4) * (ulong)param_1;
-        *(uint *)(*(long *)(this + 0x200) + lVar1 * 4) = (uint)uVar2 & 0xfffffff;
-        uVar3 = (ulong)*(int *)(this + 0x210);
-        lVar1 = lVar1 + 1;
-        uVar2 = uVar2 >> 0x1c;
-      } while (lVar1 < (long)uVar3);
-      for (; uVar2 != 0; uVar2 = uVar2 >> 0x1c) {
-        if (0x7f < (int)uVar3) {
-                    /* WARNING: Subroutine does not return */
-          abort();
-        }
-                    /* try { // try from 004a61e0 to 005a61ef has its CatchHandler @ 004a6348 */
-        *(uint *)(*(long *)(this + 0x200) + (long)(int)uVar3 * 4) = (uint)uVar2 & 0xfffffff;
-                    /* try { // try from 004a61f0 to 005a6277 has its CatchHandler @ 004a6048 */
-        uVar3 = (ulong)(*(int *)(this + 0x210) + 1U);
-        *(uint *)(this + 0x210) = *(int *)(this + 0x210) + 1U;
-      }
-    }
-  }
-  return;
-}
-
-
-// ==== 004a6208  MultiplyByUInt64  size=216
-
-/* double_conversion::Bignum::MultiplyByUInt64(unsigned long) */
-
-void __thiscall double_conversion::Bignum::MultiplyByUInt64(Bignum *this,ulong param_1)
-
-{
-  long lVar1;
-  ulong uVar2;
-  ulong uVar3;
-  ulong uVar4;
-  ulong uVar5;
-  
-  if (param_1 != 1) {
-    if (param_1 == 0) {
-      if (0 < *(int *)(this + 0x210)) {
-        lVar1 = 0;
-        do {
-          *(undefined4 *)(*(long *)(this + 0x200) + lVar1 * 4) = 0;
-          lVar1 = lVar1 + 1;
-        } while (lVar1 < *(int *)(this + 0x210));
-      }
-      *(undefined8 *)(this + 0x210) = 0;
-    }
-    else if (0 < *(int *)(this + 0x210)) {
-      lVar1 = 0;
-      uVar2 = 0;
-      do {
-                    /* try { // try from 004a6278 to 005a6287 has its CatchHandler @ 004a630c */
-        uVar4 = (ulong)*(uint *)(*(long *)(this + 0x200) + lVar1 * 4);
-        uVar5 = (uVar2 & 0xfffffff) + (param_1 & 0xffffffff) * uVar4;
-                    /* try { // try from 004a6288 to 005a6427 has its CatchHandler @ 004a6048 */
-        *(uint *)(*(long *)(this + 0x200) + lVar1 * 4) = (uint)uVar5 & 0xfffffff;
-        uVar3 = (ulong)*(int *)(this + 0x210);
-        lVar1 = lVar1 + 1;
-        uVar2 = (param_1 >> 0x1c & 0xffffffff0) * uVar4 + (uVar2 >> 0x1c) + (uVar5 >> 0x1c);
-      } while (lVar1 < (long)uVar3);
-      for (; uVar2 != 0; uVar2 = uVar2 >> 0x1c) {
-        if (0x7f < (int)uVar3) {
-                    /* WARNING: Subroutine does not return */
-          abort();
-        }
-        *(uint *)(*(long *)(this + 0x200) + (long)(int)uVar3 * 4) = (uint)uVar2 & 0xfffffff;
-        uVar3 = (ulong)(*(int *)(this + 0x210) + 1U);
-        *(uint *)(this + 0x210) = *(int *)(this + 0x210) + 1U;
-      }
-    }
-  }
-  return;
-}
-
-
-// ==== 00497138  MutexLock  size=44
-
-/* glog_internal_namespace_::MutexLock::MutexLock(glog_internal_namespace_::Mutex*) */
-
-void __thiscall glog_internal_namespace_::MutexLock::MutexLock(MutexLock *this,Mutex *param_1)
-
-{
-  int iVar1;
-  
-                    /* try { // try from 00497140 to 00597153 has its CatchHandler @ 00497304 */
-  *(Mutex **)this = param_1;
-  if ((param_1[0x38] != (Mutex)0x0) &&
-     (iVar1 = pthread_rwlock_wrlock((pthread_rwlock_t *)param_1), iVar1 != 0)) {
-                    /* WARNING: Subroutine does not return */
-    abort();
-  }
-  return;
-}
-
-
-// ==== 0047c40c  NoDestructorNonLiteralBase<char_const(&)[10],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [10], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [10], unsigned
-   long&&, bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[10],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-                    /* try { // try from 0047c444 to 0057c457 has its CatchHandler @ 0047cc48 */
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-                    /* try { // try from 0047c458 to 0057c463 has its CatchHandler @ 0047cb28 */
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-                    /* try { // try from 0047c464 to 0057c46f has its CatchHandler @ 0047cb10 */
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-                    /* try { // try from 0047c474 to 0057c4cb has its CatchHandler @ 0047c9ec */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047c2dc  NoDestructorNonLiteralBase<char_const(&)[11],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [11], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [11], unsigned
-   long&&, bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[11],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-                    /* try { // try from 0047c308 to 0057c357 has its CatchHandler @ 0047cb5c */
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047c65c  NoDestructorNonLiteralBase<char_const(&)[34],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [34], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [34], unsigned
-   long&&, bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[34],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 0047c678 to 0057c6a7 has its CatchHandler @ 0047c994 */
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-                    /* try { // try from 0047c6cc to 0057c6df has its CatchHandler @ 0047cc30 */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047c6f4  NoDestructorNonLiteralBase<char_const(&)[43],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [43], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [43], unsigned
-   long&&, bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[43],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-                    /* try { // try from 0047c6fc to 0057c753 has its CatchHandler @ 0047c94c */
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047c78c  NoDestructorNonLiteralBase<char_const(&)[46],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [46], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [46], unsigned
-   long&&, bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[46],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-                    /* try { // try from 0047c79c to 0057c7a7 has its CatchHandler @ 0047c948 */
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 0047c7a8 to 0057c7d7 has its CatchHandler @ 0047c944 */
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-                    /* try { // try from 0047c7fc to 0057c80f has its CatchHandler @ 0047cc2c */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 0047c374  NoDestructorNonLiteralBase<char_const(&)[8],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>  size=120
-
-/* reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::NoDestructorNonLiteralBase<char
-   const (&) [8], unsigned long, bool, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> > >(char const (&) [8], unsigned long&&,
-   bool&&, std::__ndk1::vector<reflect::TypeInfo_Struct::Member,
-   std::__ndk1::allocator<reflect::TypeInfo_Struct::Member> >&&) */
-
-void __thiscall
-reflect::utils::internal::NoDestructorNonLiteralBase<reflect::TypeInfo_Struct>::
-NoDestructorNonLiteralBase<char_const(&)[8],unsigned_long,bool,std::__ndk1::vector<reflect::TypeInfo_Struct::Member,std::__ndk1::allocator<reflect::TypeInfo_Struct::Member>>>
-          (NoDestructorNonLiteralBase<reflect::TypeInfo_Struct> *this,char *param_1,ulong *param_2,
-          bool *param_3,vector *param_4)
-
-{
-  bool bVar1;
-  long lVar2;
-  ulong uVar3;
-  void *local_40;
-  void *pvStack_38;
-  undefined8 local_30;
-  long local_28;
-  
-  lVar2 = tpidr_el0;
-  local_28 = *(long *)(lVar2 + 0x28);
-  pvStack_38 = *(void **)(param_4 + 8);
-  local_40 = *(void **)param_4;
-  uVar3 = *param_2;
-  bVar1 = *param_3;
-  local_30 = *(undefined8 *)(param_4 + 0x10);
-                    /* try { // try from 0047c3a4 to 0057c3af has its CatchHandler @ 0047cb58 */
-  *(undefined8 *)param_4 = 0;
-  *(undefined8 *)(param_4 + 8) = 0;
-  *(undefined8 *)(param_4 + 0x10) = 0;
-  FUN_003b3ae8(this,param_1,uVar3,bVar1,&local_40);
-  if (local_40 != (void *)0x0) {
-    pvStack_38 = local_40;
-    operator_delete(local_40);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00408ad8  PlainObjectBase<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double,double>,Eigen::Matrix<double,3,-1,0,3,-1>const,Eigen::Replicate<Eigen::Matrix<double,3,1,0,3,1>,1,-1>const>>  size=240
-
-/* Eigen::PlainObjectBase<Eigen::Matrix<double, 3, -1, 1, 3, -1>
-   >::PlainObjectBase<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>,
-   Eigen::Matrix<double, 3, -1, 0, 3, -1> const, Eigen::Replicate<Eigen::Matrix<double, 3, 1, 0, 3,
-   1>, 1, -1> const>
-   >(Eigen::DenseBase<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double, double>,
-   Eigen::Matrix<double, 3, -1, 0, 3, -1> const, Eigen::Replicate<Eigen::Matrix<double, 3, 1, 0, 3,
-   1>, 1, -1> const> > const&) */
-
-void __thiscall
-Eigen::PlainObjectBase<Eigen::Matrix<double,3,-1,1,3,-1>>::
-PlainObjectBase<Eigen::CwiseBinaryOp<Eigen::internal::scalar_difference_op<double,double>,Eigen::Matrix<double,3,_1,0,3,_1>const,Eigen::Replicate<Eigen::Matrix<double,3,1,0,3,1>,1,_1>const>>
-          (PlainObjectBase<Eigen::Matrix<double,3,_1,1,3,_1>> *this,DenseBase *param_1)
-
-{
-  bad_alloc *this_00;
-  long lVar1;
-  long lVar2;
-  long lVar3;
-  long lVar4;
-  long lVar5;
-  long lVar6;
-  double *pdVar7;
-  double *pdVar8;
-  
-  *(undefined8 *)this = 0;
-  *(undefined8 *)(this + 8) = 0;
-  lVar1 = *(long *)(param_1 + 0x18);
-  if (lVar1 != 0) {
-    lVar2 = 0;
-    if (lVar1 != 0) {
-      lVar2 = 0x7fffffffffffffff / lVar1;
-    }
-    if (lVar2 < 3) {
-      this_00 = (bad_alloc *)__cxa_allocate_exception(8);
-                    /* try { // try from 00408ba8 to 00508bab has its CatchHandler @ 00408bf4 */
-                    /* try { // try from 00408bac to 00508c0b has its CatchHandler @ 0040882c */
-      std::bad_alloc::bad_alloc(this_00);
-                    /* WARNING: Subroutine does not return */
-      __cxa_throw(this_00,&std::bad_alloc::typeinfo,std::bad_array_new_length::~bad_array_new_length
-                 );
-    }
-  }
-  resize(this,3,lVar1);
-  lVar2 = *(long *)(param_1 + 0x18);
-  lVar1 = *(long *)(param_1 + 8);
-  pdVar8 = (double *)**(long **)param_1;
-  if (*(long *)(this + 8) != lVar2) {
-    resize(this,3,lVar2);
-                    /* try { // try from 00408b3c to 00508b73 has its CatchHandler @ 00408c00 */
-    lVar2 = *(long *)(this + 8);
-  }
-  lVar4 = *(long *)this;
-  lVar3 = 0;
-  lVar5 = lVar2 * 8;
-  do {
-    if (0 < lVar2) {
-      lVar6 = 0;
-      pdVar7 = pdVar8;
-      do {
-        *(double *)(lVar4 + lVar6 * 8) = *pdVar7 - *(double *)(lVar1 + lVar3 * 8);
-        lVar2 = *(long *)(this + 8);
-        lVar6 = lVar6 + 1;
-                    /* try { // try from 00408b78 to 00508b87 has its CatchHandler @ 00408bfc */
-        pdVar7 = pdVar7 + 3;
-      } while (lVar6 < lVar2);
-    }
-    lVar3 = lVar3 + 1;
-    pdVar8 = pdVar8 + 1;
-                    /* try { // try from 00408b88 to 00508b97 has its CatchHandler @ 0040882c */
-    lVar4 = lVar4 + lVar5;
-  } while (lVar3 != 3);
-                    /* try { // try from 00408b98 to 00508ba3 has its CatchHandler @ 00408bfc */
-  return;
-}
-
-
-// ==== 00408168  PlainObjectBase<Eigen::Matrix<double,-1,-1,0,-1,-1>>  size=264
-
-/* Eigen::PlainObjectBase<Eigen::Matrix<double, 3, -1, 0, 3, -1>
-   >::PlainObjectBase<Eigen::Matrix<double, -1, -1, 0, -1, -1>
-   >(Eigen::DenseBase<Eigen::Matrix<double, -1, -1, 0, -1, -1> > const&) */
-
-void __thiscall
-Eigen::PlainObjectBase<Eigen::Matrix<double,3,-1,0,3,-1>>::
-PlainObjectBase<Eigen::Matrix<double,_1,_1,0,_1,_1>>
-          (PlainObjectBase<Eigen::Matrix<double,3,_1,0,3,_1>> *this,DenseBase *param_1)
-
-{
-  long lVar1;
-  ulong uVar2;
-  bad_alloc *this_00;
-  long lVar3;
-  long lVar4;
-  undefined8 *puVar5;
-  ulong uVar6;
-  undefined8 *puVar7;
-  undefined8 *puVar8;
-  undefined8 *puVar9;
-  undefined8 uVar10;
-  
-                    /* try { // try from 00408170 to 0050817b has its CatchHandler @ 00408268 */
-  *(undefined8 *)this = 0;
-  *(undefined8 *)(this + 8) = 0;
-  lVar3 = *(long *)(param_1 + 8);
-  lVar4 = *(long *)(param_1 + 0x10);
-  if ((lVar3 != 0) && (lVar4 != 0)) {
-    lVar1 = 0;
-    if (lVar4 != 0) {
-      lVar1 = 0x7fffffffffffffff / lVar4;
-    }
-    if (lVar1 < lVar3) {
-      this_00 = (bad_alloc *)__cxa_allocate_exception(8);
-                    /* catch() { ... } // from try @ 004081b0 with catch @ 00408250 */
-      std::bad_alloc::bad_alloc(this_00);
-                    /* catch() { ... } // from try @ 004081a4 with catch @ 00408260 */
-                    /* catch() { ... } // from try @ 0040812c with catch @ 00408264 */
-                    /* catch() { ... } // from try @ 00408170 with catch @ 00408268 */
-                    /* WARNING: Subroutine does not return */
-                    /* catch() { ... } // from try @ 004080e8 with catch @ 0040826c */
-      __cxa_throw(this_00,&std::bad_alloc::typeinfo,std::bad_array_new_length::~bad_array_new_length
-                 );
-    }
-  }
-                    /* try { // try from 004081a4 to 005081af has its CatchHandler @ 00408260 */
-  resize(this,lVar3,lVar4);
-  puVar7 = *(undefined8 **)param_1;
-                    /* try { // try from 004081b0 to 005081bb has its CatchHandler @ 00408250 */
-  lVar3 = *(long *)(param_1 + 0x10);
-                    /* try { // try from 004081c0 to 005081cf has its CatchHandler @ 00408234 */
-  if ((*(long *)(param_1 + 8) != 3) || (*(long *)(this + 8) != lVar3)) {
-    resize(this,*(long *)(param_1 + 8),lVar3);
-                    /* try { // try from 004081d0 to 0050827f has its CatchHandler @ 00408020 */
-    lVar3 = *(long *)(this + 8);
-  }
-  puVar5 = *(undefined8 **)this;
-  uVar2 = lVar3 * 3;
-  uVar6 = uVar2;
-  if ((long)uVar2 < 0) {
-    uVar6 = uVar2 + 1;
-  }
-  uVar6 = uVar6 & 0xfffffffffffffffe;
-  if (1 < (long)uVar2) {
-    lVar4 = 0;
-    puVar8 = puVar5;
-    puVar9 = puVar7;
-    do {
-      uVar10 = *puVar9;
-      lVar4 = lVar4 + 2;
-      puVar8[1] = puVar9[1];
-      *puVar8 = uVar10;
-      puVar8 = puVar8 + 2;
-      puVar9 = puVar9 + 2;
-    } while (lVar4 < (long)uVar6);
-  }
-  if ((long)uVar6 < (long)uVar2) {
-    lVar3 = lVar3 * 3 - uVar6;
-    puVar5 = puVar5 + uVar6;
-    puVar7 = puVar7 + uVar6;
-    do {
-      lVar3 = lVar3 + -1;
-      *puVar5 = *puVar7;
-      puVar5 = puVar5 + 1;
-      puVar7 = puVar7 + 1;
-                    /* catch() { ... } // from try @ 004081c0 with catch @ 00408234 */
-    } while (lVar3 != 0);
-  }
-  return;
-}
-
-
-// ==== 004a6b70  PlusCompare  size=340
-
-/* double_conversion::Bignum::PlusCompare(double_conversion::Bignum const&,
-   double_conversion::Bignum const&, double_conversion::Bignum const&) */
-
-int double_conversion::Bignum::PlusCompare(Bignum *param_1,Bignum *param_2,Bignum *param_3)
-
-{
-  int iVar1;
-  int iVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
-  Bignum *pBVar7;
-  long lVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int iVar12;
-  int iVar13;
-  int iVar14;
-  
-  iVar12 = *(int *)(param_1 + 0x210);
-  iVar4 = *(int *)(param_1 + 0x214);
-  do {
-    iVar13 = iVar4;
-    pBVar7 = param_2;
-    param_2 = param_1;
-    iVar1 = iVar13 + iVar12;
-    iVar12 = *(int *)(pBVar7 + 0x210);
-    iVar4 = *(int *)(pBVar7 + 0x214);
-    iVar2 = iVar4 + iVar12;
-    param_1 = pBVar7;
-  } while (iVar1 < iVar2);
-  iVar5 = *(int *)(param_3 + 0x214);
-  iVar12 = iVar5 + *(int *)(param_3 + 0x210);
-  if (iVar1 + 1 < iVar12) {
-    return -1;
-  }
-  if (iVar1 <= iVar12) {
-    if ((iVar2 <= iVar13) && (iVar1 < iVar12)) {
-      return -1;
-    }
-    iVar3 = iVar13;
-    if (iVar4 <= iVar13) {
-      iVar3 = iVar4;
-    }
-    if (iVar5 <= iVar3) {
-      iVar3 = iVar5;
-    }
-    if (iVar12 <= iVar3) {
-      return 0;
-    }
-    iVar14 = 0;
-    lVar8 = (long)iVar12;
-    while( true ) {
-      iVar9 = 0;
-      if ((iVar13 < lVar8) && (lVar8 <= iVar1)) {
-        iVar9 = *(int *)(*(long *)(param_2 + 0x200) + (long)iVar13 * -4 + -4 + lVar8 * 4);
-      }
-      iVar10 = 0;
-      if ((iVar4 < lVar8) && (lVar8 <= iVar2)) {
-                    /* try { // try from 004a6c6c to 005a6c73 has its CatchHandler @ 004a6f04 */
-        iVar10 = *(int *)(*(long *)(pBVar7 + 0x200) + (long)iVar4 * -4 + -4 + lVar8 * 4);
-      }
-                    /* try { // try from 004a6c74 to 005a6dab has its CatchHandler @ 004a6948 */
-      iVar11 = 0;
-      if ((iVar5 < lVar8) && (lVar8 <= iVar12)) {
-        iVar11 = *(int *)(*(long *)(param_3 + 0x200) + ~(long)iVar5 * 4 + lVar8 * 4);
-      }
-      uVar6 = (iVar11 + iVar14) - (iVar10 + iVar9);
-      if ((uint)(iVar11 + iVar14) < (uint)(iVar10 + iVar9)) break;
-      if (1 < uVar6) {
-        return -1;
-      }
-      lVar8 = lVar8 + -1;
-      iVar14 = uVar6 * 0x10000000;
-      if (lVar8 <= iVar3) {
-        return -(uint)(uVar6 != 0);
-      }
-    }
-  }
-  return 1;
-}
-
-
-// ==== 0040cbc4  Quat  size=412
-
-/* OVR::Quat<float>::Quat(OVR::Matrix3<float> const&) */
-
-void __thiscall OVR::Quat<float>::Quat(Quat<float> *this,Matrix3 *param_1)
-
-{
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  
-  fVar3 = *(float *)param_1;
-  fVar1 = *(float *)(param_1 + 0x10);
-  fVar2 = *(float *)(param_1 + 0x20);
-                    /* try { // try from 0040cbd4 to 0050cbdb has its CatchHandler @ 0040cce0 */
-  fVar4 = fVar3 + fVar1 + fVar2;
-                    /* try { // try from 0040cbdc to 0050ccf7 has its CatchHandler @ 0040ca70 */
-  if (fVar4 <= 0.0) {
-    if ((fVar3 <= fVar1) || (fVar3 <= fVar2)) {
-      if (fVar1 <= fVar2) {
-        fVar2 = SQRT(((fVar2 + 1.0) - fVar3) - fVar1);
-        fVar2 = fVar2 + fVar2;
-        *(float *)(this + 0xc) = (*(float *)(param_1 + 0xc) - *(float *)(param_1 + 4)) / fVar2;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 0040cdac with catch @ 0040cd3c
-                       catch(type#1 @ 00000000) { ... } // from try @ 0040ce24 with catch @ 0040cd3c
-                        */
-        *(float *)this = (*(float *)(param_1 + 8) + *(float *)(param_1 + 0x18)) / fVar2;
-        fVar1 = fVar2 * 0.25;
-        *(float *)(this + 4) = (*(float *)(param_1 + 0x14) + *(float *)(param_1 + 0x1c)) / fVar2;
-        goto LAB_0040ccfc;
-      }
-      fVar2 = SQRT(((fVar1 + 1.0) - fVar3) - fVar2);
-      fVar2 = fVar2 + fVar2;
-      *(float *)(this + 0xc) = (*(float *)(param_1 + 8) - *(float *)(param_1 + 0x18)) / fVar2;
-                    /* catch() { ... } // from try @ 0040cbd4 with catch @ 0040cce0 */
-      *(float *)this = (*(float *)(param_1 + 4) + *(float *)(param_1 + 0xc)) / fVar2;
-      *(float *)(this + 4) = fVar2 * 0.25;
-      fVar1 = *(float *)(param_1 + 0x14);
-      fVar3 = *(float *)(param_1 + 0x1c);
-    }
-    else {
-      fVar2 = SQRT(((fVar3 + 1.0) - fVar1) - fVar2);
-      fVar2 = fVar2 + fVar2;
-      *(float *)(this + 0xc) = (*(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0x14)) / fVar2;
-      *(float *)this = fVar2 * 0.25;
-      *(float *)(this + 4) = (*(float *)(param_1 + 4) + *(float *)(param_1 + 0xc)) / fVar2;
-      fVar1 = *(float *)(param_1 + 0x18);
-      fVar3 = *(float *)(param_1 + 8);
-    }
-    fVar1 = fVar1 + fVar3;
-  }
-  else {
-    fVar2 = SQRT(fVar4 + 1.0);
-    fVar2 = fVar2 + fVar2;
-    *(float *)(this + 0xc) = fVar2 * 0.25;
-    *(float *)this = (*(float *)(param_1 + 0x1c) - *(float *)(param_1 + 0x14)) / fVar2;
-    *(float *)(this + 4) = (*(float *)(param_1 + 8) - *(float *)(param_1 + 0x18)) / fVar2;
-    fVar1 = *(float *)(param_1 + 0xc) - *(float *)(param_1 + 4);
-  }
-  fVar1 = fVar1 / fVar2;
-LAB_0040ccfc:
-  *(float *)(this + 8) = fVar1;
-  return;
-}
-
-
-// ==== 0043519c  ReadFloatsFromJsonArray  size=296
-
-/* OVR::Guardian::JSONUtils::ReadFloatsFromJsonArray(folly::dynamic, float*, int) */
-
-void OVR::Guardian::JSONUtils::ReadFloatsFromJsonArray(int *param_1,long param_2,int param_3)
-
-{
-  long lVar1;
-  int *piVar2;
-  long lVar3;
-  ulong uVar4;
-  double dVar5;
-  uint local_7c;
-  long local_78 [3];
-  char local_60;
-  long local_58;
-  
-                    /* try { // try from 004351a0 to 005351ab has its CatchHandler @ 004352d4 */
-                    /* try { // try from 004351ac to 005351db has its CatchHandler @ 00435008 */
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  local_7c = 0;
-  if (0 < param_3) {
-                    /* try { // try from 004351dc to 005351e7 has its CatchHandler @ 004352d0 */
-                    /* try { // try from 004351e8 to 005352ef has its CatchHandler @ 00435008 */
-    do {
-      dVar5 = 0.0;
-      if (param_1 != (int *)0x0) {
-        if (*param_1 == 5) {
-          _ZN5folly3f146detail11F14BasicMapINS_7dynamicES3_NS_6detail13DynamicHasherENS4_15DynamicKeyEqualENSt6__ndk19allocatorINS7_4pairIKS3_S3_EEEEE9findLocalIKSD_iEENS_8OptionalIDTcldtfp_5beginLi0EEEEERT_RKT0_
-                    (local_78,param_1 + 2,&local_7c);
-          if ((local_60 != '\0') && (local_78[0] != 0)) {
-            piVar2 = (int *)(local_78[0] + 0x40);
-            goto LAB_00435264;
-          }
-        }
-        else if ((((*param_1 == 1) && (-1 < (int)local_7c)) &&
-                 (lVar3 = *(long *)(param_1 + 2), lVar3 != 0)) &&
-                (uVar4 = (*(long *)(param_1 + 4) - lVar3 >> 4) * -0x5555555555555555,
-                local_7c <= uVar4 && uVar4 - local_7c != 0)) {
-          piVar2 = (int *)(lVar3 + (ulong)local_7c * 0x30);
-LAB_00435264:
-          if (*piVar2 == 3) {
-            dVar5 = *(double *)(piVar2 + 2);
-          }
-        }
-      }
-      *(float *)(param_2 + (long)(int)local_7c * 4) = (float)dVar5;
-      local_7c = local_7c + 1;
-    } while ((int)local_7c < param_3);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_58) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004352c8  ReadFloatsFromJsonArray  size=260
-
-/* OVR::Guardian::JSONUtils::ReadFloatsFromJsonArray(ksJson*, float*, int) */
-
-void OVR::Guardian::JSONUtils::ReadFloatsFromJsonArray(ksJson *param_1,float *param_2,int param_3)
-
-{
-  long lVar1;
-  uint uVar2;
-  int iVar3;
-  ulong uVar4;
-  long lVar5;
-  long lVar6;
-  float fVar7;
-  float fVar8;
-  double dVar9;
-  
-  if (0 < param_3) {
-                    /* catch() { ... } // from try @ 004351dc with catch @ 004352d0 */
-                    /* catch() { ... } // from try @ 004351a0 with catch @ 004352d4 */
-    uVar4 = 0;
-    do {
-                    /* try { // try from 004352f0 to 0053537b has its CatchHandler @ 004352f0
-                       catch(type#1 @ 00000000) { ... } // from try @ 004352f0 with catch @ 004352f0
-                       catch(type#1 @ 00000000) { ... } // from try @ 004353f8 with catch @ 004352f0
-                       catch(type#1 @ 00000000) { ... } // from try @ 004354b4 with catch @ 004352f0
-                       catch(type#1 @ 00000000) { ... } // from try @ 00435588 with catch @ 004352f0
-                        */
-      fVar7 = 0.0;
-      fVar8 = 0.0;
-      if (((param_1 != (ksJson *)0x0) && (fVar8 = fVar7, *(int *)(param_1 + 0x10) - 7U < 2)) &&
-         ((long)uVar4 < (long)*(int *)(param_1 + 0x18))) {
-        uVar2 = 0;
-        if ((uVar4 >> 4 & 0xfffffff) != 0) {
-          uVar2 = 0x20 - (int)LZCOUNT((uint)(uVar4 >> 4) & 0xfffffff);
-        }
-        lVar5 = *(long *)(*(long *)(param_1 + 8) + (ulong)uVar2 * 8);
-        iVar3 = 0;
-        if (uVar2 != 0) {
-          iVar3 = -0x10 << (ulong)(uVar2 - 1 & 0x1f);
-        }
-        if (lVar5 != 0) {
-          lVar6 = (long)((int)uVar4 + iVar3);
-          lVar1 = lVar5 + lVar6 * 0x20;
-          iVar3 = *(int *)(lVar1 + 0x10);
-          if (iVar3 == 3) {
-            fVar8 = (float)*(long *)(lVar1 + 8);
-          }
-          else if (iVar3 == 4) {
-                    /* try { // try from 00435394 to 00535397 has its CatchHandler @ 00435554 */
-            fVar8 = (float)*(ulong *)(lVar5 + lVar6 * 0x20 + 8);
-          }
-          else if (iVar3 == 5) {
-            dVar9 = *(double *)(lVar5 + lVar6 * 0x20 + 8);
-            if (-3.4028234663852886e+38 <= dVar9) {
-              if (dVar9 <= 3.4028234663852886e+38) {
-                    /* try { // try from 004353b4 to 005353bb has its CatchHandler @ 004355d8 */
-                fVar8 = (float)dVar9;
-              }
-              else {
-                fVar8 = 3.4028235e+38;
-              }
-            }
-            else {
-                    /* try { // try from 0043537c to 00535387 has its CatchHandler @ 00435574 */
-              fVar8 = -3.4028235e+38;
-            }
-          }
-        }
-      }
-      param_2[uVar4] = fVar8;
-      uVar4 = uVar4 + 1;
-    } while ((uint)param_3 != uVar4);
-  }
-  return;
-}
-
-
-// ==== 00435998  ReadGuardianObbFromJson  size=352
-
-/* OVR::Guardian::JSONUtils::ReadGuardianObbFromJson(folly::dynamic&, char const*) */
-
-void __thiscall
-OVR::Guardian::JSONUtils::ReadGuardianObbFromJson(JSONUtils *this,dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  dynamic *pdVar2;
-  size_t sVar3;
-  long lVar4;
-  undefined8 *in_x8;
-  dynamic *pdVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  dynamic *local_a0;
-  dynamic *pdStack_98;
-  undefined8 local_90;
-  undefined4 local_88;
-  undefined8 local_78;
-  undefined4 local_70;
-  long local_68 [3];
-  char local_50;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 004359bc to 005359bf has its CatchHandler @ 00435a3c */
-                    /* try { // try from 004359c4 to 005359cb has its CatchHandler @ 00435a1c */
-  sVar3 = strlen((char *)param_1);
-                    /* try { // try from 004359cc to 00535a63 has its CatchHandler @ 00435890 */
-  pdStack_98 = param_1 + sVar3;
-  local_a0 = param_1;
-  if (*(int *)this == 5) {
-    FUN_002e4584(local_68,this + 8,&local_a0);
-    lVar4 = 0;
-    if (local_50 != '\0') {
-      lVar4 = local_68[0];
-    }
-    if (*(int *)this == 5) {
-                    /* catch() { ... } // from try @ 004359c4 with catch @ 00435a1c */
-      if (((lVar4 == 0) || (pdVar5 = (dynamic *)(lVar4 + 0x40), *(int *)pdVar5 != 5)) ||
-         (lVar4 = folly::dynamic::size(pdVar5), lVar4 != 2)) {
-        in_x8[3] = 0;
-        in_x8[4] = 0;
-        in_x8[2] = 0;
-        in_x8[1] = 0x3f80000000000000;
-        *in_x8 = 0;
-      }
-      else {
-        folly::dynamic::dynamic((dynamic *)local_68,pdVar5);
-                    /* catch() { ... } // from try @ 004359bc with catch @ 00435a3c */
-                    /* catch() { ... } // from try @ 0043598c with catch @ 00435a48 */
-        ReadPosefFromJson((dynamic *)local_68,"RawFromBox");
-        pdVar2 = pdStack_98;
-        pdVar5 = local_a0;
-        local_78 = local_90;
-        local_70 = local_88;
-        uVar7 = 0;
-        uVar8 = 0;
-        uVar6 = ReadVector3fFromJson(0,local_68,&DAT_00216844);
-        in_x8[1] = pdVar2;
-        *in_x8 = pdVar5;
-        *(undefined4 *)((long)in_x8 + 0x1c) = uVar6;
-        *(undefined4 *)(in_x8 + 4) = uVar7;
-        *(undefined4 *)(in_x8 + 3) = local_70;
-        in_x8[2] = local_78;
-        *(undefined4 *)((long)in_x8 + 0x24) = uVar8;
-        folly::dynamic::destroy((dynamic *)local_68);
-      }
-      if (*(long *)(lVar1 + 0x28) == local_38) {
-        return;
-      }
-                    /* WARNING: Subroutine does not return */
-      __stack_chk_fail();
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 00435b10  ReadGuardianObbFromJson  size=240
-
-/* OVR::Guardian::JSONUtils::ReadGuardianObbFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadGuardianObbFromJson(ksJson *param_1,char *param_2)
-
-{
-  long lVar1;
-  ksJson *pkVar2;
-  undefined8 *in_x8;
-  long lVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined8 local_78;
-  undefined8 uStack_70;
-  undefined8 local_68;
-  undefined4 local_60;
-  
-  lVar1 = tpidr_el0;
-  lVar3 = *(long *)(lVar1 + 0x28);
-  pkVar2 = (ksJson *)FUN_002f9994();
-  if (((pkVar2 == (ksJson *)0x0) || (*(int *)(pkVar2 + 0x10) != 7)) ||
-     (*(int *)(pkVar2 + 0x18) != 2)) {
-    in_x8[3] = 0;
-    in_x8[4] = 0;
-    in_x8[2] = 0;
-    in_x8[1] = 0x3f80000000000000;
-    *in_x8 = 0;
-  }
-  else {
-    ReadPosefFromJson(pkVar2,"RawFromBox");
-    uVar5 = 0;
-    uVar6 = 0;
-    uVar4 = ReadVector3fFromJson(0,pkVar2,&DAT_00216844);
-    *in_x8 = local_78;
-    in_x8[1] = uStack_70;
-    *(undefined4 *)((long)in_x8 + 0x1c) = uVar4;
-    *(undefined4 *)(in_x8 + 4) = uVar5;
-    *(undefined4 *)((long)in_x8 + 0x24) = uVar6;
-    in_x8[2] = local_68;
-    *(undefined4 *)(in_x8 + 3) = local_60;
-  }
-  if (*(long *)(lVar1 + 0x28) == lVar3) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00441c74  ReadHolder  size=12
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder() */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this)
-
-{
-  *(undefined8 *)this = 0;
-  *(undefined4 *)(this + 8) = 0;
-  return;
-}
-
-
-// ==== 00441c80  ReadHolder  size=96
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<true, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault> const*) */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,SharedMutexImpl *param_1)
-
-{
-  long lVar1;
-  undefined1 auStack_30 [8];
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  *(SharedMutexImpl **)this = param_1;
-  *(undefined4 *)(this + 8) = 0;
-  if (param_1 != (SharedMutexImpl *)0x0) {
-    FUN_00442934(param_1,this + 8,auStack_30);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00441d28  ReadHolder  size=92
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<true, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault> const&) */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,SharedMutexImpl *param_1)
-
-{
-  long lVar1;
-  undefined1 auStack_30 [8];
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  *(SharedMutexImpl **)this = param_1;
-  *(undefined4 *)(this + 8) = 0;
-  FUN_00442934(param_1,this + 8,auStack_30);
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00441d84  ReadHolder  size=24
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<true, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::ReadHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,ReadHolder *param_1)
-
-{
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined8 *)param_1 = 0;
-  return;
-}
-
-
-// ==== 00441d9c  ReadHolder  size=152
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<true, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::UpgradeHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,UpgradeHolder *param_1)
-
-{
-  long lVar1;
-  uint uVar2;
-  undefined8 uVar3;
-  SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> *this_00;
-  uint local_3c;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  uVar3 = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined8 *)this = uVar3;
-  *(undefined8 *)param_1 = 0;
-  this_00 = *(SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> **)this
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "GuardianStatsMgr::PrintStats()",param_3,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_setup_success_count = %u",(ulong)*(uint *)&this->data,
+               param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_skip_rs_to_stationary_without_painting_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x4,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_skip_rs_to_stationary_with_painting_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x8,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_setup_count = %u",(ulong)*(uint *)&(this->data).field_0xc,
+               param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_overall_trigger_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x10,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_controller_trigger_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x14,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_headset_trigger_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x18,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_overall_outside_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x1c,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_controller_outside_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x20,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_headset_outside_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x24,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_mapid_resuse_success_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x28,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x2c;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_mapid_resuse_fail_count = %u",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_setup_duration = %f",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_draw_duration = %f",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_verify_duration = %f",uVar1,param_4,param_5,param_6,param_7)
   ;
-  uVar2 = FUN_00506140(0x7e0,this_00);
-  local_3c = uVar2 + 0x7e0;
-  if ((uVar2 & 0xe) != 0) {
-    wakeRegisteredWaitersImpl(this_00,&local_3c,0xe);
-  }
-  *(undefined2 *)(this + 8) = 1;
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00441ebc  ReadHolder  size=60
-
-/* folly::SharedMutexImpl<true, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<true, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::WriteHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,WriteHolder *param_1)
-
-{
-  undefined8 uVar1;
-  
-  uVar1 = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined8 *)this = uVar1;
-  *(undefined8 *)param_1 = 0;
-  unlock_and_lock_shared
-            (*(SharedMutexImpl<true,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> **)
-              this);
-  *(undefined2 *)(this + 8) = 1;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_overall_trigger_duration = %f",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_controller_trigger_duration = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_headset_trigger_duration = %f",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_overall_outside_duration = %f",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_controller_outside_duration = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_headset_outside_duration = %f",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_roomscale_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x34,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.tracking_type_3dof_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x40,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x44;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.tracking_type_3dof_count = %u",uVar1,param_4,param_5,param_6,param_7)
+  ;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.tracking_type_3dof_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.tracking_type_6dof_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_environment_status_flags_too_dark = %u",
+               (ulong)*(uint *)&(this->data).field_0x50,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x54;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_environment_status_flags_too_bright = %u",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_environment_status_flags_too_dark_duration = %f",uVar1,
+               param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_environment_status_flags_too_bright_duration = %f",uVar1,
+               param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_manual_floor_level_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x5c,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x58;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_auto_floor_level_count = %u",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_manual_floor_height = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_auto_floor_height = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x68;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_paused_count = %u",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_paused_duration = %f",uVar1,param_4,param_5,param_6,param_7)
+  ;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_after_mount_in_black_reloc_duration = %f",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_config_parm_settings_basic_count = %u",
+               (ulong)*(uint *)&(this->data).field_0xa4,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0xa8;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_config_parm_settings_advanced_count = %u",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_hmd_trigger_distance_value = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_hand_trigger_distance_value = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.oculus_guardian_simple_setting_value = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_force_set_up_floor_count = %u",
+               (ulong)*(uint *)&(this->data).field_0xc0,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_tracking_type_3dof_in_mapped_space_count = %u",
+               (ulong)*(uint *)&(this->data).field_0xcc,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_clear_all_map_data_count = %u",
+               (ulong)*(uint *)&(this->data).field_0xd0,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0xd8;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_count = %u",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0xe0;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_ondemand_count = %u",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_ondemand_duration = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0xf4;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_environment_count = %u",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_environment_duration = %f",uVar1,param_4,param_5
+               ,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_time_warning_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x10c,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_dist_warning_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x110,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_passthrough_remove_headset_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x114,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_device_config_gk_success_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x118,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_device_config_gk_failure_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x11c,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_draw_count = %u",(ulong)*(uint *)&(this->data).field_0x120,
+               param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_verify_count = %u",(ulong)*(uint *)&(this->data).field_0x124
+               ,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_reloc_accept_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x128,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_reloc_reject_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x12c,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_draw_accept_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x130,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_draw_reject_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x134,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.oculus_quest_glanceable_bounds_enabled_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x138,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.oculus_quest_glanceable_bounds_triggered_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x13c,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0xfc;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_customization_color_count = %u",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_customization_color_teal_duration = %f",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_customization_color_yellow_duration = %f",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_customization_color_purple_duration = %f",uVar1,param_4,
+               param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_couch_enabled_count = %u",
+               (ulong)*(uint *)&(this->data).field_0x140,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x144;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_couch_disabled_count = %u",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_couch_active_duration = %f",uVar1,param_4,param_5,param_6,param_7)
+  ;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_desk_enabled_count = %u",(ulong)*(uint *)&(this->data).field_0x14c
+               ,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x150;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_desk_disabled_count = %u",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_desk_active_duration = %f",uVar1,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_distance_traveled = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).offset_0x160;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_count = %u",uVar1,param_4,param_5,param_6,param_7
+              );
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_durtion = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).offset_0x168;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_enabled_state = %u",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_area_sensitivity = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_boundary_sensitivity = %f",uVar1,param_4,param_5,
+               param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.intrusion_detection_distance = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  uVar1 = (ulong)*(uint *)&(this->data).field_0x30;
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_stationary_count = %u",uVar1,param_4,param_5,param_6,param_7
+              );
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_stationary_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_directional_passthrough_triggered_count = %u",
+               (ulong)*(uint *)&(this->data).offset_0x178,param_4,param_5,param_6,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_stationary_enabled_count = %u",
+               (ulong)*(uint *)((long)&(this->data).offset_0x178 + 4),param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_stationary_disabled_count = %u",
+               (ulong)*(uint *)&(this->data).offset_0x180,param_4,param_5,param_6,param_7);
+  uVar1 = (ulong)*(uint *)((long)&(this->data).offset_0x180 + 4);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.guardian_stationary_not_now_count = %u",uVar1,param_4,param_5,param_6
+               ,param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_couch_active_space_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.mr_desk_active_space_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.roomscale_active_space_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.stationary_active_space_duration = %f",uVar1,param_4,param_5,param_6,
+               param_7);
+  FUN_002d140c(4,"arvr/apps/VrGuardianService/Src/GuardianTelemetry/GuardianStatsMgr.cpp",
+               "statsPerClient.reality_tuner_value = %u",
+               (ulong)*(uint *)((long)&(this->data).offset_0x194 + 4),param_4,param_5,param_6,
+               param_7);
   return;
 }
 
 
-// ==== 00443070  ReadHolder  size=12
+// ==== 004942ac  IPCVtable::ipc_CallServerOneWayRPC::{lambda(unsigned_int,unsigned_char_const*,int)#1}::__invoke  size=52
 
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder() */
+/* IPCVtable::ipc_CallServerOneWayRPC::{lambda(unsigned int, unsigned char const*,
+   int)#1}::__invoke(unsigned int, unsigned char const, int) */
 
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this)
+undefined8
+IPCVtable::ipc_CallServerOneWayRPC::{lambda(unsigned_int,unsigned_char_const*,int)#1}::__invoke
+          (void)
 
 {
-  *(undefined8 *)this = 0;
-  *(undefined4 *)(this + 8) = 0;
-  return;
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_CallServerOneWayRPC");
+  return 0;
 }
 
 
-// ==== 0044307c  ReadHolder  size=96
+// ==== 00494278  IPCVtable::ipc_CallServerRPC2::{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*)#1}::__invoke  size=52
 
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<false, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault> const*) */
-
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,SharedMutexImpl *param_1)
-
-{
-  long lVar1;
-  undefined1 auStack_30 [8];
-  long local_28;
-  
-                    /* try { // try from 00443088 to 00543093 has its CatchHandler @ 00443250 */
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 00443094 to 005430c3 has its CatchHandler @ 00442f34 */
-  *(SharedMutexImpl **)this = param_1;
-  *(undefined4 *)(this + 8) = 0;
-  if (param_1 != (SharedMutexImpl *)0x0) {
-    FUN_00443c7c(param_1,this + 8,auStack_30);
-  }
-                    /* try { // try from 004430c4 to 005430cf has its CatchHandler @ 0044324c */
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-                    /* try { // try from 004430d0 to 0054326b has its CatchHandler @ 00442f34 */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00443124  ReadHolder  size=92
-
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<false, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault> const&) */
-
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,SharedMutexImpl *param_1)
-
-{
-  long lVar1;
-  undefined1 auStack_30 [8];
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  *(SharedMutexImpl **)this = param_1;
-  *(undefined4 *)(this + 8) = 0;
-  FUN_00443c7c(param_1,this + 8,auStack_30);
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00443180  ReadHolder  size=24
-
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<false, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::ReadHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,ReadHolder *param_1)
-
-{
-  *(undefined8 *)this = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = *(undefined4 *)(param_1 + 8);
-  *(undefined8 *)param_1 = 0;
-  return;
-}
-
-
-// ==== 00443198  ReadHolder  size=152
-
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<false, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::UpgradeHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,UpgradeHolder *param_1)
-
-{
-  long lVar1;
-  uint uVar2;
-  undefined8 uVar3;
-  SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> *this_00;
-  uint local_3c;
-  long local_38;
-  
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  uVar3 = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined8 *)this = uVar3;
-  *(undefined8 *)param_1 = 0;
-  this_00 = *(SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> **)
-             this;
-  uVar2 = FUN_00506140(0x7e0,this_00);
-  local_3c = uVar2 + 0x7e0;
-  if ((uVar2 & 0xe) != 0) {
-    wakeRegisteredWaitersImpl(this_00,&local_3c,0xe);
-  }
-  *(undefined2 *)(this + 8) = 1;
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 004432b8  ReadHolder  size=60
-
-/* folly::SharedMutexImpl<false, void, std::__ndk1::atomic,
-   folly::SharedMutexPolicyDefault>::ReadHolder::ReadHolder(folly::SharedMutexImpl<false, void,
-   std::__ndk1::atomic, folly::SharedMutexPolicyDefault>::WriteHolder&&) */
-
-void __thiscall
-folly::SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault>::ReadHolder::
-ReadHolder(ReadHolder *this,WriteHolder *param_1)
-
-{
-  undefined8 uVar1;
-  
-  uVar1 = *(undefined8 *)param_1;
-  *(undefined4 *)(this + 8) = 0;
-  *(undefined8 *)this = uVar1;
-  *(undefined8 *)param_1 = 0;
-  unlock_and_lock_shared
-            (*(SharedMutexImpl<false,void,std::__ndk1::atomic,folly::SharedMutexPolicyDefault> **)
-              this);
-  *(undefined2 *)(this + 8) = 1;
-  return;
-}
-
-
-// ==== 00435c00  ReadOrientedBox2dFromJson  size=1080
-
-/* OVR::Guardian::JSONUtils::ReadOrientedBox2dFromJson(folly::dynamic&, char const*) */
-
-void __thiscall
-OVR::Guardian::JSONUtils::ReadOrientedBox2dFromJson(JSONUtils *this,dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  long lVar2;
-  size_t sVar3;
-  float *in_x8;
-  float fVar4;
-  double dVar5;
-  double dVar6;
-  double dVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  undefined *local_d8;
-  undefined *puStack_d0;
-  undefined8 local_c8;
-  dynamic *pdStack_c0;
-  char local_b0;
-  int local_a8;
-  undefined4 uStack_a4;
-  undefined1 auStack_a0 [16];
-  char local_90;
-  long local_78;
-  
-  lVar2 = tpidr_el0;
-  local_78 = *(long *)(lVar2 + 0x28);
-  sVar3 = strlen((char *)param_1);
-  pdStack_c0 = param_1 + sVar3;
-  local_c8 = param_1;
-  if (*(int *)this != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-  FUN_002e4584(&local_a8,this + 8,&local_c8);
-                    /* try { // try from 00435c74 to 00535cc7 has its CatchHandler @ 00435c74
-                       catch() { ... } // from try @ 00435c74 with catch @ 00435c74
-                       catch() { ... } // from try @ 00435dbc with catch @ 00435c74 */
-  lVar1 = 0;
-  if (local_90 != '\0') {
-    lVar1 = CONCAT44(uStack_a4,local_a8);
-  }
-  if (*(int *)this == 5) {
-    if ((lVar1 == 0) || (*(int *)(lVar1 + 0x40) != 5)) {
-      *(undefined1 *)(in_x8 + 8) = 0;
-      in_x8[2] = 0.0;
-      in_x8[3] = 0.0;
-      in_x8[0] = 0.0;
-      in_x8[1] = 0.0;
-      in_x8[6] = 0.0;
-      in_x8[7] = 0.0;
-      in_x8[4] = 0.0;
-      in_x8[5] = 0.0;
-    }
-    else {
-      folly::dynamic::dynamic((dynamic *)&local_a8,(dynamic *)(lVar1 + 0x40));
-      local_d8 = &DAT_00212792;
-      puStack_d0 = &DAT_0021279a;
-                    /* try { // try from 00435cc8 to 00535dbb has its CatchHandler @ 00435e44 */
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        dVar5 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          dVar5 = *(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        dVar5 = 0.0;
-      }
-      local_d8 = &DAT_00212530;
-      puStack_d0 = &DAT_00212538;
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        dVar6 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          dVar6 = *(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        dVar6 = 0.0;
-      }
-      local_d8 = &DAT_00212789;
-      puStack_d0 = &DAT_00212791;
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        dVar7 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          dVar7 = *(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-                    /* try { // try from 00435dbc to 00535eaf has its CatchHandler @ 00435c74 */
-        dVar7 = 0.0;
-      }
-      local_d8 = &DAT_00212527;
-      puStack_d0 = &DAT_0021252f;
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        fVar8 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          fVar8 = (float)*(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        fVar8 = 0.0;
-      }
-      local_d8 = &DAT_002127ae;
-      puStack_d0 = &DAT_002127b3;
-                    /* catch() { ... } // from try @ 00435cc8 with catch @ 00435e44 */
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        fVar9 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          fVar9 = (float)*(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        fVar9 = 0.0;
-      }
-      local_d8 = &DAT_0021254c;
-      puStack_d0 = &DAT_00212551;
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        fVar10 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          fVar10 = (float)*(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        fVar10 = 0.0;
-      }
-      local_d8 = &DAT_00212773;
-      puStack_d0 = &DAT_00212778;
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        fVar11 = 0.0;
-                    /* try { // try from 00435f2c to 00535f6b has its CatchHandler @ 00435f2c
-                       catch() { ... } // from try @ 00435f2c with catch @ 00435f2c
-                       catch() { ... } // from try @ 0043604c with catch @ 00435f2c */
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          fVar11 = (float)*(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        fVar11 = 0.0;
-      }
-      local_d8 = &DAT_00212511;
-      puStack_d0 = &DAT_00212516;
-                    /* try { // try from 00435f6c to 0053604b has its CatchHandler @ 004360d4 */
-      if (((local_a8 == 5) && (FUN_002e4584(&local_c8,auStack_a0,&local_d8), local_b0 != '\0')) &&
-         (local_c8 != (dynamic *)0x0)) {
-        fVar4 = 0.0;
-        if (*(int *)(local_c8 + 0x40) == 3) {
-          fVar4 = (float)*(double *)(local_c8 + 0x48);
-        }
-      }
-      else {
-        fVar4 = 0.0;
-      }
-      *(undefined1 *)(in_x8 + 8) = 1;
-      in_x8[4] = fVar9;
-      in_x8[5] = fVar10;
-      in_x8[6] = fVar11;
-      in_x8[7] = fVar4;
-      *in_x8 = (float)dVar5;
-      in_x8[1] = (float)dVar6;
-      in_x8[2] = (float)dVar7;
-      in_x8[3] = fVar8;
-      *(undefined1 *)((long)in_x8 + 0x23) = local_c8._2_1_;
-      *(undefined2 *)((long)in_x8 + 0x21) = (undefined2)local_c8;
-      folly::dynamic::destroy((dynamic *)&local_a8);
-    }
-    if (*(long *)(lVar2 + 0x28) == local_78) {
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object",*(int *)this);
-}
-
-
-// ==== 00436058  ReadOrientexBox2dFromJson  size=1292
-
-/* OVR::Guardian::JSONUtils::ReadOrientexBox2dFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadOrientexBox2dFromJson(ksJson *param_1,char *param_2)
-
-{
-  int iVar1;
-  long lVar2;
-  long lVar3;
-  long lVar4;
-  float *in_x8;
-  long lVar5;
-  double dVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-  float fVar13;
-  float fVar14;
-  undefined2 local_7c;
-  undefined1 local_7a;
-  
-  lVar2 = tpidr_el0;
-  lVar5 = *(long *)(lVar2 + 0x28);
-  lVar3 = FUN_002f9994();
-  if ((lVar3 == 0) || (*(int *)(lVar3 + 0x10) != 7)) {
-    *(undefined1 *)(in_x8 + 8) = 0;
-    in_x8[2] = 0.0;
-    in_x8[3] = 0.0;
-    in_x8[0] = 0.0;
-    in_x8[1] = 0.0;
-    in_x8[6] = 0.0;
-    in_x8[7] = 0.0;
-    in_x8[4] = 0.0;
-    in_x8[5] = 0.0;
-  }
-  else {
-    lVar4 = FUN_002f9994(lVar3,"xaxis_x");
-    fVar8 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-      if (iVar1 == 3) {
-        fVar8 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar8 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-                    /* catch() { ... } // from try @ 00435f6c with catch @ 004360d4 */
-        fVar8 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar8 = (float)dVar6;
-            }
-            else {
-              fVar8 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar8 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar4 = FUN_002f9994(lVar3,"xaxis_y");
-    fVar7 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-      if (iVar1 == 3) {
-        fVar7 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar7 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar7 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar7 = (float)dVar6;
-            }
-            else {
-              fVar7 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar7 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar4 = FUN_002f9994(lVar3,"yaxis_x");
-    fVar10 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-      if (iVar1 == 3) {
-        fVar10 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar10 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar10 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-                    /* try { // try from 00436210 to 005362ff has its CatchHandler @ 00436388 */
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar10 = (float)dVar6;
-            }
-            else {
-              fVar10 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar10 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar4 = FUN_002f9994(lVar3,"yaxis_y");
-    fVar9 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-      if (iVar1 == 3) {
-        fVar9 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar9 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar9 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar9 = (float)dVar6;
-            }
-            else {
-              fVar9 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar9 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar4 = FUN_002f9994(lVar3,&DAT_002127ae);
-    fVar12 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-                    /* try { // try from 00436300 to 005363f3 has its CatchHandler @ 004361bc */
-      if (iVar1 == 3) {
-        fVar12 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar12 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar12 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar12 = (float)dVar6;
-            }
-            else {
-              fVar12 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar12 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar4 = FUN_002f9994(lVar3,&DAT_0021254c);
-    fVar11 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-                    /* catch() { ... } // from try @ 00436210 with catch @ 00436388 */
-      if (iVar1 == 3) {
-        fVar11 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar11 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar11 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar11 = (float)dVar6;
-            }
-            else {
-              fVar11 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar11 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-                    /* try { // try from 004363f4 to 00536433 has its CatchHandler @ 004363f4
-                       catch() { ... } // from try @ 004363f4 with catch @ 004363f4
-                       catch() { ... } // from try @ 004364e4 with catch @ 004363f4 */
-    lVar4 = FUN_002f9994(lVar3,&DAT_00212773);
-    fVar14 = 0.0;
-    if (lVar4 != 0) {
-      iVar1 = *(int *)(lVar4 + 0x10);
-      if (iVar1 == 3) {
-        fVar14 = (float)*(long *)(lVar4 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar14 = (float)*(ulong *)(lVar4 + 8);
-      }
-      else {
-        fVar14 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar4 + 8);
-                    /* try { // try from 00436434 to 005364e3 has its CatchHandler @ 0043656c */
-          if (-3.4028234663852886e+38 <= dVar6) {
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar14 = (float)dVar6;
-            }
-            else {
-              fVar14 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar14 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    lVar3 = FUN_002f9994(lVar3,&DAT_00212511);
-    fVar13 = 0.0;
-    if (lVar3 != 0) {
-      iVar1 = *(int *)(lVar3 + 0x10);
-      if (iVar1 == 3) {
-        fVar13 = (float)*(long *)(lVar3 + 8);
-      }
-      else if (iVar1 == 4) {
-        fVar13 = (float)*(ulong *)(lVar3 + 8);
-      }
-      else {
-        fVar13 = 0.0;
-        if (iVar1 == 5) {
-          dVar6 = *(double *)(lVar3 + 8);
-          if (-3.4028234663852886e+38 <= dVar6) {
-                    /* try { // try from 004364e4 to 005365d7 has its CatchHandler @ 004363f4 */
-            if (dVar6 <= 3.4028234663852886e+38) {
-              fVar13 = (float)dVar6;
-            }
-            else {
-              fVar13 = 3.4028235e+38;
-            }
-          }
-          else {
-            fVar13 = -3.4028235e+38;
-          }
-        }
-      }
-    }
-    *(undefined1 *)(in_x8 + 8) = 1;
-    *in_x8 = fVar8;
-    in_x8[1] = fVar7;
-    in_x8[2] = fVar10;
-    in_x8[3] = fVar9;
-    in_x8[4] = fVar12;
-    in_x8[5] = fVar11;
-    in_x8[6] = fVar14;
-    in_x8[7] = fVar13;
-    *(undefined1 *)((long)in_x8 + 0x23) = local_7a;
-    *(undefined2 *)((long)in_x8 + 0x21) = local_7c;
-  }
-  if (*(long *)(lVar2 + 0x28) == lVar5) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00436ac4  ReadPosefArrayFromJson  size=440
-
-/* OVR::Guardian::JSONUtils::ReadPosefArrayFromJson(folly::dynamic&, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadPosefArrayFromJson(dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  int iVar2;
-  size_t sVar3;
-  dynamic *pdVar4;
-  vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>> *in_x8;
-  undefined4 *puVar5;
-  long lVar6;
-  undefined4 uVar7;
-  undefined4 in_s1;
-  undefined4 in_s2;
-  undefined4 in_s3;
-  int local_ac;
-  char *local_a8;
-  char *pcStack_a0;
-  long local_78 [3];
-  char local_60;
-  long local_48;
-  
-                    /* try { // try from 00436ad4 to 00536adb has its CatchHandler @ 00436b04 */
-                    /* try { // try from 00436adc to 00536b07 has its CatchHandler @ 00436ab4 */
-  lVar1 = tpidr_el0;
-  local_48 = *(long *)(lVar1 + 0x28);
-  sVar3 = strlen(param_2);
-  pcStack_a0 = param_2 + sVar3;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00436ad4 with catch @ 00436b04
-                        */
-                    /* try { // try from 00436b08 to 00536b13 has its CatchHandler @ 00436b14 */
-  local_a8 = param_2;
-  if (*(int *)param_1 != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00436b08 with catch @ 00436b14
-                        */
-                    /* try { // try from 00436b18 to 00536b1b has its CatchHandler @ 00436b24 */
-                    /* try { // try from 00436b1c to 00536b27 has its CatchHandler @ 00436ab4 */
-  FUN_002e4584(local_78,param_1 + 8,&local_a8);
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00436b18 with catch @ 00436b24
-                        */
-  *(undefined8 *)in_x8 = 0;
-  *(undefined8 *)(in_x8 + 8) = 0;
-  *(undefined8 *)(in_x8 + 0x10) = 0;
-                    /* try { // try from 00436b38 to 00536b3b has its CatchHandler @ 00436b44 */
-  lVar6 = 0;
-  if (local_60 != '\0') {
-    lVar6 = local_78[0];
-  }
-  if (*(int *)param_1 != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00436b38 with catch @ 00436b44
-                        */
-  if ((lVar6 != 0) && (*(int *)(lVar6 + 0x40) == 1)) {
-    folly::dynamic::dynamic((dynamic *)local_78,(dynamic *)(lVar6 + 0x40));
-    iVar2 = folly::dynamic::size((dynamic *)local_78);
-    std::__ndk1::vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>>::resize
-              (in_x8,(long)iVar2);
-    if ((*(long *)in_x8 != *(long *)(in_x8 + 8)) && (local_ac = 0, 0 < iVar2)) {
-      do {
-        pdVar4 = (dynamic *)FUN_002e3048(local_78,&local_ac);
-        folly::dynamic::dynamic((dynamic *)&local_a8,pdVar4);
-        uVar7 = ReadQuatfFromJson((dynamic *)&local_a8,"Rotation");
-        puVar5 = (undefined4 *)(*(long *)in_x8 + (long)local_ac * 0x1c);
-        *puVar5 = uVar7;
-        puVar5[1] = in_s1;
-        puVar5[2] = in_s2;
-        puVar5[3] = in_s3;
-        in_s1 = 0;
-        in_s2 = 0;
-        uVar7 = ReadVector3fFromJson(0,&local_a8,"Translation");
-        lVar6 = *(long *)in_x8 + (long)local_ac * 0x1c;
-        *(undefined4 *)(lVar6 + 0x10) = uVar7;
-        *(undefined4 *)(lVar6 + 0x14) = in_s1;
-        *(undefined4 *)(lVar6 + 0x18) = in_s2;
-        folly::dynamic::destroy((dynamic *)&local_a8);
-        local_ac = local_ac + 1;
-      } while (local_ac < iVar2);
-    }
-    folly::dynamic::destroy((dynamic *)local_78);
-  }
-  if (*(long *)(lVar1 + 0x28) != local_48) {
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-  return;
-}
-
-
-// ==== 00436d08  ReadPosefArrayFromJson  size=336
-
-/* OVR::Guardian::JSONUtils::ReadPosefArrayFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadPosefArrayFromJson(ksJson *param_1,char *param_2)
-
-{
-  undefined4 *puVar1;
-  long lVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  long lVar6;
-  vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>> *in_x8;
-  ksJson *pkVar7;
-  long lVar8;
-  ulong uVar9;
-  undefined4 uVar10;
-  undefined4 in_s1;
-  undefined4 in_s2;
-  undefined4 in_s3;
-  
-  lVar6 = FUN_002f9994();
-  *(undefined8 *)(in_x8 + 8) = 0;
-  *(undefined8 *)(in_x8 + 0x10) = 0;
-  *(undefined8 *)in_x8 = 0;
-  if ((lVar6 != 0) && (*(int *)(lVar6 + 0x10) == 8)) {
-    uVar5 = *(uint *)(lVar6 + 0x18);
-    std::__ndk1::vector<OVR::Pose<float>,std::__ndk1::allocator<OVR::Pose<float>>>::resize
-              (in_x8,(long)(int)uVar5);
-    if (0 < (int)uVar5) {
-      lVar8 = 0;
-      uVar9 = 0;
-      do {
-        if ((*(int *)(lVar6 + 0x10) - 7U < 2) && ((long)uVar9 < (long)*(int *)(lVar6 + 0x18))) {
-          uVar3 = 0;
-          if ((uVar9 >> 4 & 0xfffffff) != 0) {
-            uVar3 = 0x20 - (int)LZCOUNT((uint)(uVar9 >> 4) & 0xfffffff);
-          }
-          iVar4 = 0;
-          if (uVar3 != 0) {
-            iVar4 = -0x10 << (ulong)(uVar3 - 1 & 0x1f);
-          }
-          pkVar7 = (ksJson *)
-                   (*(long *)(*(long *)(lVar6 + 8) + (ulong)uVar3 * 8) +
-                   (long)((int)uVar9 + iVar4) * 0x20);
-        }
-        else {
-          pkVar7 = (ksJson *)0x0;
-        }
-        uVar10 = ReadQuatfFromJson(pkVar7,"Rotation");
-                    /* try { // try from 00436df4 to 00536f47 has its CatchHandler @ 00436df4
-                       catch() { ... } // from try @ 00436df4 with catch @ 00436df4
-                       catch() { ... } // from try @ 00436f54 with catch @ 00436df4
-                       catch() { ... } // from try @ 00436f90 with catch @ 00436df4 */
-        puVar1 = (undefined4 *)(*(long *)in_x8 + lVar8);
-        *puVar1 = uVar10;
-        puVar1[1] = in_s1;
-        puVar1[2] = in_s2;
-        puVar1[3] = in_s3;
-        in_s1 = 0;
-        in_s2 = 0;
-        uVar10 = ReadVector3fFromJson(0,pkVar7,"Translation");
-        uVar9 = uVar9 + 1;
-        lVar2 = *(long *)in_x8 + lVar8;
-        lVar8 = lVar8 + 0x1c;
-        *(undefined4 *)(lVar2 + 0x10) = uVar10;
-        *(undefined4 *)(lVar2 + 0x14) = in_s1;
-        *(undefined4 *)(lVar2 + 0x18) = in_s2;
-      } while ((ulong)uVar5 * 0x1c - lVar8 != 0);
-    }
-  }
-  return;
-}
-
-
-// ==== 0043575c  ReadPosefFromJson  size=340
-
-/* OVR::Guardian::JSONUtils::ReadPosefFromJson(folly::dynamic&, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadPosefFromJson(dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  size_t sVar2;
-  long lVar3;
-  undefined8 *in_x8;
-  dynamic *this;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 in_s1;
-  undefined4 uVar6;
-  undefined4 in_s2;
-  undefined4 uVar7;
-  undefined4 in_s3;
-  char *local_98;
-  char *pcStack_90;
-  long local_88 [3];
-  char local_70;
-  long local_58;
-  
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  sVar2 = strlen(param_2);
-  pcStack_90 = param_2 + sVar2;
-  local_98 = param_2;
-  if (*(int *)param_1 == 5) {
-    FUN_002e4584(local_88,param_1 + 8,&local_98);
-    lVar3 = 0;
-    if (local_70 != '\0') {
-      lVar3 = local_88[0];
-    }
-    if (*(int *)param_1 == 5) {
-      if (((lVar3 == 0) || (this = (dynamic *)(lVar3 + 0x40), *(int *)this != 5)) ||
-         (lVar3 = folly::dynamic::size(this), lVar3 != 2)) {
-        in_x8[2] = 0;
-        *(undefined4 *)(in_x8 + 3) = 0;
-        in_x8[1] = 0x3f80000000000000;
-        *in_x8 = 0;
-      }
-      else {
-        folly::dynamic::dynamic((dynamic *)local_88,this);
-        uVar4 = ReadQuatfFromJson((dynamic *)local_88,"Rotation");
-        uVar6 = 0;
-        uVar7 = 0;
-        uVar5 = ReadVector3fFromJson(0,local_88,"Translation");
-        *(undefined4 *)in_x8 = uVar4;
-        *(undefined4 *)((long)in_x8 + 4) = in_s1;
-        *(undefined4 *)(in_x8 + 1) = in_s2;
-        *(undefined4 *)((long)in_x8 + 0xc) = in_s3;
-        *(undefined4 *)(in_x8 + 2) = uVar5;
-        *(undefined4 *)((long)in_x8 + 0x14) = uVar6;
-        *(undefined4 *)(in_x8 + 3) = uVar7;
-        folly::dynamic::destroy((dynamic *)local_88);
-      }
-      if (*(long *)(lVar1 + 0x28) == local_58) {
-                    /* try { // try from 00435890 to 0053598b has its CatchHandler @ 00435890
-                       catch() { ... } // from try @ 00435890 with catch @ 00435890
-                       catch() { ... } // from try @ 00435994 with catch @ 00435890
-                       catch() { ... } // from try @ 004359cc with catch @ 00435890 */
-        return;
-      }
-                    /* WARNING: Subroutine does not return */
-      __stack_chk_fail();
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 004358c8  ReadPosefFromJson  size=208
-
-/* OVR::Guardian::JSONUtils::ReadPosefFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadPosefFromJson(ksJson *param_1,char *param_2)
-
-{
-  ksJson *pkVar1;
-  undefined4 *in_x8;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 in_s3;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  
-  pkVar1 = (ksJson *)FUN_002f9994();
-  uVar8 = 0x3f800000;
-  uVar3 = 0;
-  if ((pkVar1 == (ksJson *)0x0) || (*(int *)(pkVar1 + 0x10) != 7)) {
-    uVar9 = 0;
-    uVar10 = 0;
-    uVar2 = 0;
-    uVar5 = 0;
-    uVar7 = 0;
-  }
-  else {
-    uVar2 = 0;
-    uVar4 = 0;
-    uVar6 = 0;
-    uVar5 = uVar4;
-    uVar7 = uVar6;
-    uVar3 = 0;
-    uVar9 = 0;
-    uVar10 = 0;
-    if (*(int *)(pkVar1 + 0x18) == 2) {
-      uVar8 = in_s3;
-      uVar3 = ReadQuatfFromJson(pkVar1,"Rotation");
-      uVar5 = 0;
-      uVar7 = 0;
-      uVar2 = ReadVector3fFromJson(0,pkVar1,"Translation");
-      uVar9 = uVar4;
-      uVar10 = uVar6;
-    }
-  }
-  *in_x8 = uVar3;
-  in_x8[1] = uVar9;
-  in_x8[2] = uVar10;
-  in_x8[3] = uVar8;
-  in_x8[4] = uVar2;
-  in_x8[5] = uVar5;
-  in_x8[6] = uVar7;
-                    /* try { // try from 0043598c to 00535993 has its CatchHandler @ 00435a48 */
-                    /* try { // try from 00435994 to 005359bb has its CatchHandler @ 00435890 */
-  return;
-}
-
-
-// ==== 00435594  ReadQuatfFromJson  size=300
-
-/* OVR::Guardian::JSONUtils::ReadQuatfFromJson(folly::dynamic&, char const*) */
-
-undefined1  [16] OVR::Guardian::JSONUtils::ReadQuatfFromJson(dynamic *param_1,char *param_2)
-
-{
-  ulong uVar1;
-  long lVar2;
-  size_t sVar3;
-  long lVar4;
-  dynamic *this;
-  undefined8 uVar5;
-  undefined8 extraout_d0;
-  undefined1 auVar6 [16];
-  undefined4 uVar7;
-  undefined4 uVar8;
-  ulong uVar9;
-  undefined8 uVar10;
-  char *local_b0;
-  char *pcStack_a8;
-  undefined8 local_a0;
-  undefined8 uStack_98;
-  char local_88;
-  dynamic adStack_78 [48];
-  long local_48;
-  
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-  sVar3 = strlen(param_2);
-  pcStack_a8 = param_2 + sVar3;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00435474 with catch @ 004355d4
-                        */
-  local_b0 = param_2;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004353b4 with catch @ 004355d8
-                        */
-  if (*(int *)param_1 == 5) {
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004353b0 with catch @ 004355dc
-                       catch(type#1 @ 00000000) { ... } // from try @ 0043546c with catch @ 004355dc
-                        */
-    uVar5 = FUN_002e4584(&local_a0,param_1 + 8,&local_b0);
-    uVar1 = 0;
-    if (local_88 != '\0') {
-      uVar1 = local_a0;
-    }
-    if (*(int *)param_1 == 5) {
-      uVar9 = 0;
-      uVar10 = 0;
-      if ((uVar1 == 0) || (this = (dynamic *)(uVar1 + 0x40), *(int *)this != 1)) {
-        uVar7 = 0;
-        uVar8 = 0;
-      }
-      else {
-        lVar4 = folly::dynamic::size(this);
-        uVar5 = extraout_d0;
-        uVar7 = 0;
-        uVar8 = 0;
-        if (lVar4 == 4) {
-          uStack_98 = 0x3f80000000000000;
-          local_a0 = 0;
-          folly::dynamic::dynamic(adStack_78,this);
-          ReadFloatsFromJsonArray(adStack_78,&local_a0,4);
-          uVar5 = folly::dynamic::destroy(adStack_78);
-          uVar9 = local_a0 & 0xffffffff;
-          uVar10 = 0;
-          uVar7 = local_a0._4_4_;
-          uVar8 = (undefined4)uStack_98;
-        }
-      }
-      if (*(long *)(lVar2 + 0x28) == local_48) {
-        auVar6._8_8_ = uVar10;
-        auVar6._0_8_ = uVar9;
-        return auVar6;
-      }
-                    /* WARNING: Subroutine does not return */
-      __stack_chk_fail(uVar5,uVar7,uVar8);
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 004356c0  ReadQuatfFromJson  size=156
-
-/* OVR::Guardian::JSONUtils::ReadQuatfFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadQuatfFromJson(ksJson *param_1,char *param_2)
-
-{
-  long lVar1;
-  ksJson *pkVar2;
-  ulong uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined8 local_40;
-  undefined8 uStack_38;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-  pkVar2 = (ksJson *)FUN_002f9994();
-  uVar6 = 0x3f800000;
-  uVar3 = 0;
-  if ((pkVar2 == (ksJson *)0x0) || (*(int *)(pkVar2 + 0x10) != 8)) {
-    uVar4 = 0;
-    uVar5 = 0;
-  }
-  else {
-    uVar4 = 0;
-    uVar5 = 0;
-    if (*(int *)(pkVar2 + 0x18) == 4) {
-      uStack_38 = 0x3f80000000000000;
-      local_40 = 0;
-      ReadFloatsFromJsonArray(pkVar2,(float *)&local_40,4);
-      uVar3 = local_40 & 0xffffffff;
-      uVar4 = local_40._4_4_;
-      uVar5 = (undefined4)uStack_38;
-      uVar6 = uStack_38._4_4_;
-    }
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail(uVar3,uVar4,uVar5,uVar6);
-}
-
-
-// ==== 00436564  ReadRectfFromJson  size=312
-
-/* OVR::Guardian::JSONUtils::ReadRectfFromJson(folly::dynamic&, char const*, OVR::Rect<float>
-   const&) */
-
-undefined4 OVR::Guardian::JSONUtils::ReadRectfFromJson(dynamic *param_1,char *param_2,Rect *param_3)
-
-{
-  long lVar1;
-  size_t sVar2;
-  long lVar3;
-  dynamic *this;
-  undefined4 uVar4;
-  char *local_c8;
-  char *local_c0;
-  dynamic adStack_b8 [48];
-  long local_88 [3];
-  char local_70;
-  long local_58;
-  
-                    /* catch() { ... } // from try @ 00436434 with catch @ 0043656c */
-  lVar1 = tpidr_el0;
-  local_58 = *(long *)(lVar1 + 0x28);
-  sVar2 = strlen(param_2);
-  local_c0 = param_2 + sVar2;
-  local_c8 = param_2;
-  if (*(int *)param_1 == 5) {
-    FUN_002e4584(local_88,param_1 + 8,&local_c8);
-    lVar3 = 0;
-    if (local_70 != '\0') {
-      lVar3 = local_88[0];
-    }
-    if (*(int *)param_1 == 5) {
-      if (((lVar3 == 0) || (this = (dynamic *)(lVar3 + 0x40), *(int *)this != 1)) ||
-         (lVar3 = folly::dynamic::size(this), lVar3 != 4)) {
-        uVar4 = *(undefined4 *)param_3;
-      }
-      else {
-        folly::dynamic::dynamic((dynamic *)local_88,this);
-        folly::dynamic::dynamic(adStack_b8,(dynamic *)local_88);
-        ReadFloatsFromJsonArray(adStack_b8,&local_c8,4);
-        folly::dynamic::destroy(adStack_b8);
-        uVar4 = local_c8._0_4_;
-        folly::dynamic::destroy((dynamic *)local_88);
-      }
-      if (*(long *)(lVar1 + 0x28) == local_58) {
-        return uVar4;
-      }
-                    /* WARNING: Subroutine does not return */
-      __stack_chk_fail();
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 004366b0  ReadRectfFromJson  size=132
-
-/* OVR::Guardian::JSONUtils::ReadRectfFromJson(ksJson*, char const*, OVR::Rect<float> const&) */
-
-void OVR::Guardian::JSONUtils::ReadRectfFromJson(ksJson *param_1,char *param_2,Rect *param_3)
-
-{
-  long lVar1;
-  ksJson *pkVar2;
-  float local_38;
-  undefined4 uStack_34;
-  undefined4 local_30;
-  undefined4 uStack_2c;
-  long local_28;
-  
-  lVar1 = tpidr_el0;
-  local_28 = *(long *)(lVar1 + 0x28);
-                    /* try { // try from 004366d0 to 0053672b has its CatchHandler @ 004366d0
-                       catch() { ... } // from try @ 004366d0 with catch @ 004366d0
-                       catch() { ... } // from try @ 00436764 with catch @ 004366d0 */
-  pkVar2 = (ksJson *)FUN_002f9994();
-  if (((pkVar2 == (ksJson *)0x0) || (*(int *)(pkVar2 + 0x10) != 8)) ||
-     (*(int *)(pkVar2 + 0x18) != 4)) {
-    local_38 = *(float *)param_3;
-    uStack_34 = *(undefined4 *)(param_3 + 4);
-    local_30 = *(undefined4 *)(param_3 + 8);
-    uStack_2c = *(undefined4 *)(param_3 + 0xc);
-  }
-  else {
-    ReadFloatsFromJsonArray(pkVar2,&local_38,4);
-  }
-  if (*(long *)(lVar1 + 0x28) == local_28) {
-                    /* try { // try from 0043672c to 00536763 has its CatchHandler @ 00436788 */
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail(local_38,uStack_34,local_30,uStack_2c);
-}
-
-
-// ==== 00436734  ReadUint32ArrayFromJson  size=480
-
-/* OVR::Guardian::JSONUtils::ReadUint32ArrayFromJson(folly::dynamic&, char const*) */
-
-void __thiscall
-OVR::Guardian::JSONUtils::ReadUint32ArrayFromJson(JSONUtils *this,dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  long lVar2;
-  int iVar3;
-  size_t sVar4;
-  long *in_x8;
-  dynamic *pdVar5;
-  undefined4 uVar6;
-  ulong uVar7;
-  uint local_9c;
-  dynamic *local_98;
-  dynamic *pdStack_90;
-  char local_80;
-  int local_78;
-  undefined4 uStack_74;
-  long local_70;
-  long local_68;
-  char local_60;
-  long local_48;
-  
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 00436764 to 005367a3 has its CatchHandler @ 004366d0 */
-  sVar4 = strlen((char *)param_1);
-  pdStack_90 = param_1 + sVar4;
-  local_98 = param_1;
-  if (*(int *)this != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-                    /* catch() { ... } // from try @ 0043672c with catch @ 00436788 */
-  FUN_002e4584(&local_78,this + 8,&local_98);
-  *in_x8 = 0;
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  lVar1 = 0;
-  if (local_60 != '\0') {
-    lVar1 = CONCAT44(uStack_74,local_78);
-  }
-  if (*(int *)this != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-  if ((lVar1 != 0) && (*(int *)(lVar1 + 0x40) == 1)) {
-    folly::dynamic::dynamic((dynamic *)&local_78,(dynamic *)(lVar1 + 0x40));
-    iVar3 = folly::dynamic::size((dynamic *)&local_78);
-    FUN_00397bb8();
-    if ((*in_x8 != in_x8[1]) && (local_9c = 0, 0 < iVar3)) {
-      do {
-        if (local_78 == 5) {
-          _ZN5folly3f146detail11F14BasicMapINS_7dynamicES3_NS_6detail13DynamicHasherENS4_15DynamicKeyEqualENSt6__ndk19allocatorINS7_4pairIKS3_S3_EEEEE9findLocalIKSD_iEENS_8OptionalIDTcldtfp_5beginLi0EEEEERT_RKT0_
-                    (&local_98,&local_70,&local_9c);
-          uVar6 = 0;
-          if ((local_80 != '\0') && (local_98 != (dynamic *)0x0)) {
-            pdVar5 = local_98 + 0x40;
-LAB_00436888:
-            if (*(int *)pdVar5 != 4) goto LAB_0043689c;
-            uVar6 = (undefined4)*(undefined8 *)(pdVar5 + 8);
-          }
-        }
-        else if ((local_78 == 1) && (-1 < (int)local_9c)) {
-          uVar6 = 0;
-          if ((local_70 != 0) &&
-             (uVar7 = (local_68 - local_70 >> 4) * -0x5555555555555555,
-             local_9c <= uVar7 && uVar7 - local_9c != 0)) {
-            pdVar5 = (dynamic *)(local_70 + (ulong)local_9c * 0x30);
-            goto LAB_00436888;
-          }
-        }
-        else {
-LAB_0043689c:
-          uVar6 = 0;
-        }
-        *(undefined4 *)(*in_x8 + (long)(int)local_9c * 4) = uVar6;
-        local_9c = local_9c + 1;
-      } while ((int)local_9c < iVar3);
-    }
-    folly::dynamic::destroy((dynamic *)&local_78);
-  }
-  if (*(long *)(lVar2 + 0x28) == local_48) {
-    return;
-  }
-                    /* WARNING: Subroutine does not return */
-  __stack_chk_fail();
-}
-
-
-// ==== 00436948  ReadUint32ArrayFromJson  size=348
-
-/* OVR::Guardian::JSONUtils::ReadUint32ArrayFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadUint32ArrayFromJson(ksJson *param_1,char *param_2)
-
-{
-  long lVar1;
-  uint uVar2;
-  int iVar3;
-  uint uVar4;
-  long lVar5;
-  long *in_x8;
-  ulong uVar6;
-  int iVar7;
-  long lVar8;
-  ulong uVar9;
-  long lVar10;
-  double dVar11;
-  
-  lVar5 = FUN_002f9994();
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  *in_x8 = 0;
-  if ((lVar5 != 0) && (*(int *)(lVar5 + 0x10) == 8)) {
-    uVar4 = *(uint *)(lVar5 + 0x18);
-    FUN_00397bb8();
-    if (0 < (int)uVar4) {
-      uVar6 = 0;
-      do {
-        if ((1 < *(int *)(lVar5 + 0x10) - 7U) || ((long)*(int *)(lVar5 + 0x18) <= (long)uVar6))
-        goto LAB_00436a60;
-        uVar2 = 0;
-        if ((uVar6 >> 4 & 0xfffffff) != 0) {
-          uVar2 = 0x20 - (int)LZCOUNT((uint)(uVar6 >> 4) & 0xfffffff);
-        }
-        lVar8 = *(long *)(*(long *)(lVar5 + 8) + (ulong)uVar2 * 8);
-        iVar3 = 0;
-        if (uVar2 != 0) {
-          iVar3 = -0x10 << (ulong)(uVar2 - 1 & 0x1f);
-        }
-        iVar7 = 0;
-        if (lVar8 != 0) {
-          lVar10 = (long)((int)uVar6 + iVar3);
-          lVar1 = lVar8 + lVar10 * 0x20;
-          iVar3 = *(int *)(lVar1 + 0x10);
-          if (iVar3 == 3) {
-            lVar8 = *(long *)(lVar1 + 8);
-            if (lVar8 < 0) goto LAB_00436a60;
-            iVar7 = (int)lVar8;
-            if (0xffffffff < lVar8) {
-              iVar7 = -1;
-            }
-          }
-          else if (iVar3 == 5) {
-            dVar11 = *(double *)(lVar8 + lVar10 * 0x20 + 8);
-            if (dVar11 < 0.0) goto LAB_00436a60;
-            if (dVar11 <= 4294967295.0) {
-              iVar7 = (int)dVar11;
-            }
-            else {
-              iVar7 = -1;
-            }
-          }
-          else if (iVar3 == 4) {
-            uVar9 = *(ulong *)(lVar8 + lVar10 * 0x20 + 8);
-            iVar7 = (int)uVar9;
-            if (uVar9 >> 0x20 != 0) {
-              iVar7 = -1;
-            }
-          }
-          else {
-LAB_00436a60:
-            iVar7 = 0;
-          }
-        }
-        *(int *)(*in_x8 + uVar6 * 4) = iVar7;
-        uVar6 = uVar6 + 1;
-      } while (uVar4 != uVar6);
-    }
-  }
-  return;
-}
-
-
-// ==== 00436e78  ReadVector3fArrayFromJson  size=484
-
-/* OVR::Guardian::JSONUtils::ReadVector3fArrayFromJson(folly::dynamic&, char const*) */
-
-void __thiscall
-OVR::Guardian::JSONUtils::ReadVector3fArrayFromJson(JSONUtils *this,dynamic *param_1,char *param_2)
-
-{
-  long lVar1;
-  long lVar2;
-  int iVar3;
-  size_t sVar4;
-  int *piVar5;
-  long *in_x8;
-  long lVar6;
-  ulong uVar7;
-  float fVar8;
-  dynamic *local_88;
-  dynamic *pdStack_80;
-  long local_78 [3];
-  char local_60;
-  long local_48;
-  
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-  sVar4 = strlen((char *)param_1);
-  pdStack_80 = param_1 + sVar4;
-  local_88 = param_1;
-  if (*(int *)this != 5) {
-                    /* WARNING: Subroutine does not return */
-    FUN_002e4490("object");
-  }
-  FUN_002e4584(local_78,this + 8,&local_88);
-  *in_x8 = 0;
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  lVar6 = 0;
-  if (local_60 != '\0') {
-    lVar6 = local_78[0];
-  }
-  if (*(int *)this == 5) {
-    if ((lVar6 != 0) && (*(int *)(lVar6 + 0x40) == 1)) {
-      folly::dynamic::dynamic((dynamic *)local_78,(dynamic *)(lVar6 + 0x40));
-      iVar3 = folly::dynamic::size((dynamic *)local_78);
-      if (iVar3 != 0) {
-                    /* try { // try from 00436f48 to 00536f53 has its CatchHandler @ 004370c0 */
-                    /* try { // try from 00436f54 to 00536f83 has its CatchHandler @ 00436df4 */
-        if ((iVar3 % 3 == 0) && (FUN_002db334(), 2 < iVar3)) {
-          lVar6 = 0;
-          uVar7 = (ulong)(uint)(iVar3 / 3);
-          do {
-            iVar3 = (int)lVar6;
-            local_88._0_4_ = iVar3;
-            piVar5 = (int *)folly::dynamic::operator[]<int>((dynamic *)local_78,(int *)&local_88);
-                    /* try { // try from 00436f84 to 00536f8f has its CatchHandler @ 004370bc */
-            local_88._0_4_ = iVar3 + 1;
-            fVar8 = (float)*(double *)(piVar5 + 2);
-                    /* try { // try from 00436f90 to 005370db has its CatchHandler @ 00436df4 */
-            if (*piVar5 != 3) {
-              fVar8 = 0.0;
-            }
-            *(float *)(*in_x8 + lVar6 * 4) = fVar8;
-            piVar5 = (int *)folly::dynamic::operator[]<int>((dynamic *)local_78,(int *)&local_88);
-            fVar8 = (float)*(double *)(piVar5 + 2);
-            if (*piVar5 != 3) {
-              fVar8 = 0.0;
-            }
-            *(float *)(*in_x8 + lVar6 * 4 + 4) = fVar8;
-            local_88 = (dynamic *)CONCAT44(local_88._4_4_,iVar3 + 2);
-            piVar5 = (int *)folly::dynamic::operator[]<int>((dynamic *)local_78,(int *)&local_88);
-            fVar8 = (float)*(double *)(piVar5 + 2);
-            lVar1 = lVar6 * 4;
-            if (*piVar5 != 3) {
-              fVar8 = 0.0;
-            }
-            uVar7 = uVar7 - 1;
-            lVar6 = lVar6 + 3;
-            *(float *)(*in_x8 + lVar1 + 8) = fVar8;
-          } while (uVar7 != 0);
-        }
-      }
-      folly::dynamic::destroy((dynamic *)local_78);
-    }
-    if (*(long *)(lVar2 + 0x28) == local_48) {
-      return;
-    }
-                    /* WARNING: Subroutine does not return */
-    __stack_chk_fail();
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 00437140  ReadVector3fArrayFromJson  size=820
-
-/* OVR::Guardian::JSONUtils::ReadVector3fArrayFromJson(ksJson*, char const*) */
-
-void OVR::Guardian::JSONUtils::ReadVector3fArrayFromJson(ksJson *param_1,char *param_2)
-
-{
-  long lVar1;
-  uint uVar2;
-  int iVar3;
-  ulong uVar4;
-  long lVar5;
-  int iVar6;
-  long *in_x8;
-  ulong uVar7;
-  ulong uVar8;
-  long lVar9;
-  long lVar10;
-  float fVar11;
-  float fVar12;
-  double dVar13;
-  
-  lVar5 = FUN_002f9994();
-  in_x8[1] = 0;
-  in_x8[2] = 0;
-  *in_x8 = 0;
-  if ((lVar5 != 0) && (*(int *)(lVar5 + 0x10) == 8)) {
-    iVar6 = *(int *)(lVar5 + 0x18);
-    if ((iVar6 == (iVar6 / 3) * 3) && (FUN_002db334(), 2 < iVar6)) {
-      uVar7 = 0;
-      uVar8 = (ulong)(uint)(iVar6 / 3);
-      do {
-        fVar11 = 0.0;
-        fVar12 = 0.0;
-        iVar6 = (int)uVar7;
-                    /* try { // try from 004371e8 to 00537203 has its CatchHandler @ 0043726c */
-        if ((*(int *)(lVar5 + 0x10) - 7U < 2) && (fVar12 = 0.0, iVar6 < *(int *)(lVar5 + 0x18))) {
-                    /* try { // try from 00437204 to 00537287 has its CatchHandler @ 00437124 */
-          uVar2 = 0;
-          if ((uVar7 >> 4 & 0xfffffff) != 0) {
-            uVar2 = 0x20 - (int)LZCOUNT((uint)(uVar7 >> 4) & 0xfffffff);
-          }
-          lVar9 = *(long *)(*(long *)(lVar5 + 8) + (ulong)uVar2 * 8);
-          iVar3 = 0;
-          if (uVar2 != 0) {
-            iVar3 = -0x10 << (ulong)(uVar2 - 1 & 0x1f);
-          }
-          fVar12 = 0.0;
-          if (lVar9 != 0) {
-            lVar10 = (long)(iVar6 + iVar3);
-            lVar1 = lVar9 + lVar10 * 0x20;
-            iVar3 = *(int *)(lVar1 + 0x10);
-            if (iVar3 == 3) {
-              fVar12 = (float)*(long *)(lVar1 + 8);
-            }
-            else if (iVar3 == 4) {
-              fVar12 = (float)*(ulong *)(lVar9 + lVar10 * 0x20 + 8);
-            }
-            else {
-              fVar12 = 0.0;
-              if (iVar3 == 5) {
-                dVar13 = *(double *)(lVar9 + lVar10 * 0x20 + 8);
-                if (-3.4028234663852886e+38 <= dVar13) {
-                  if (dVar13 <= 3.4028234663852886e+38) {
-                    fVar12 = (float)dVar13;
-                  }
-                  else {
-                    fVar12 = 3.4028235e+38;
-                  }
-                }
-                else {
-                  fVar12 = -3.4028235e+38;
-                    /* catch() { ... } // from try @ 004371e8 with catch @ 0043726c */
-                }
-              }
-            }
-          }
-        }
-        *(float *)(*in_x8 + uVar7 * 4) = fVar12;
-        fVar12 = 0.0;
-        if ((*(int *)(lVar5 + 0x10) - 7U < 2) &&
-           (fVar12 = fVar11, (int)(uVar7 + 1) < *(int *)(lVar5 + 0x18))) {
-          uVar4 = uVar7 + 1 >> 4;
-          uVar2 = 0;
-          if ((uVar4 & 0xfffffff) != 0) {
-            uVar2 = 0x20 - (int)LZCOUNT((uint)uVar4 & 0xfffffff);
-          }
-          lVar9 = *(long *)(*(long *)(lVar5 + 8) + (ulong)uVar2 * 8);
-          iVar3 = 0;
-          if (uVar2 != 0) {
-            iVar3 = -0x10 << (ulong)(uVar2 - 1 & 0x1f);
-          }
-          if (lVar9 != 0) {
-            lVar10 = (long)(iVar6 + iVar3 + 1);
-            lVar1 = lVar9 + lVar10 * 0x20;
-            iVar3 = *(int *)(lVar1 + 0x10);
-            if (iVar3 == 3) {
-              fVar12 = (float)*(long *)(lVar1 + 8);
-            }
-            else if (iVar3 == 4) {
-              fVar12 = (float)*(ulong *)(lVar9 + lVar10 * 0x20 + 8);
-            }
-            else if (iVar3 == 5) {
-              dVar13 = *(double *)(lVar9 + lVar10 * 0x20 + 8);
-              if (-3.4028234663852886e+38 <= dVar13) {
-                if (dVar13 <= 3.4028234663852886e+38) {
-                  fVar12 = (float)dVar13;
-                }
-                else {
-                  fVar12 = 3.4028235e+38;
-                }
-              }
-              else {
-                fVar12 = -3.4028235e+38;
-              }
-            }
-          }
-        }
-        *(float *)(*in_x8 + uVar7 * 4 + 4) = fVar12;
-        fVar11 = 0.0;
-        fVar12 = 0.0;
-        if ((*(int *)(lVar5 + 0x10) - 7U < 2) &&
-           (fVar12 = fVar11, (int)(uVar7 + 2) < *(int *)(lVar5 + 0x18))) {
-                    /* try { // try from 004373a4 to 00537503 has its CatchHandler @ 004373a4
-                       catch() { ... } // from try @ 004373a4 with catch @ 004373a4
-                       catch() { ... } // from try @ 0043751c with catch @ 004373a4
-                       catch() { ... } // from try @ 004375a0 with catch @ 004373a4 */
-          uVar4 = uVar7 + 2 >> 4;
-          uVar2 = 0;
-          if ((uVar4 & 0xfffffff) != 0) {
-            uVar2 = 0x20 - (int)LZCOUNT((uint)uVar4 & 0xfffffff);
-          }
-          lVar9 = *(long *)(*(long *)(lVar5 + 8) + (ulong)uVar2 * 8);
-          iVar3 = 0;
-          if (uVar2 != 0) {
-            iVar3 = -0x10 << (ulong)(uVar2 - 1 & 0x1f);
-          }
-          if (lVar9 != 0) {
-            lVar10 = (long)(iVar6 + iVar3 + 2);
-            lVar1 = lVar9 + lVar10 * 0x20;
-            iVar6 = *(int *)(lVar1 + 0x10);
-            if (iVar6 == 3) {
-              fVar12 = (float)*(long *)(lVar1 + 8);
-            }
-            else if (iVar6 == 4) {
-              fVar12 = (float)*(ulong *)(lVar9 + lVar10 * 0x20 + 8);
-            }
-            else if (iVar6 == 5) {
-              dVar13 = *(double *)(lVar9 + lVar10 * 0x20 + 8);
-              if (-3.4028234663852886e+38 <= dVar13) {
-                if (dVar13 <= 3.4028234663852886e+38) {
-                  fVar12 = (float)dVar13;
-                }
-                else {
-                  fVar12 = 3.4028235e+38;
-                }
-              }
-              else {
-                fVar12 = -3.4028235e+38;
-              }
-            }
-          }
-        }
-        uVar8 = uVar8 - 1;
-        lVar9 = uVar7 * 4;
-        uVar7 = uVar7 + 3;
-        *(float *)(*in_x8 + lVar9 + 8) = fVar12;
-      } while (uVar8 != 0);
-    }
-  }
-  return;
-}
-
-
-// ==== 004353cc  ReadVector3fFromJson  size=292
-
-/* OVR::Guardian::JSONUtils::ReadVector3fFromJson(folly::dynamic const&, char const*,
-   OVR::Vector3<float>) */
-
-undefined1  [16]
-OVR::Guardian::JSONUtils::ReadVector3fFromJson
-          (undefined1 param_1_00 [16],int *param_1,char *param_2)
-
-{
-  ulong uVar1;
-  long lVar2;
-  size_t sVar3;
-  long lVar4;
-  dynamic *this;
-  undefined1 auVar5 [16];
-  ulong uVar6;
-  undefined8 uVar7;
-  char *local_a8;
-  char *pcStack_a0;
-  ulong local_98;
-  undefined4 local_90;
-  char local_80;
-  dynamic adStack_78 [48];
-  long local_48;
-  
-  uVar7 = param_1_00._8_8_;
-  uVar6 = param_1_00._0_8_;
-                    /* try { // try from 004353dc to 005353e7 has its CatchHandler @ 00435558 */
-  lVar2 = tpidr_el0;
-  local_48 = *(long *)(lVar2 + 0x28);
-                    /* try { // try from 004353f4 to 005353f7 has its CatchHandler @ 00435550 */
-                    /* try { // try from 004353f8 to 0053546b has its CatchHandler @ 004352f0 */
-  sVar3 = strlen(param_2);
-  pcStack_a0 = param_2 + sVar3;
-  local_a8 = param_2;
-  if (*param_1 == 5) {
-    FUN_002e4584(&local_98,param_1 + 2,&local_a8);
-    uVar1 = 0;
-    if (local_80 != '\0') {
-      uVar1 = local_98;
-    }
-    if (*param_1 == 5) {
-                    /* try { // try from 0043546c to 0053546f has its CatchHandler @ 004355dc */
-      if (((uVar1 != 0) && (this = (dynamic *)(uVar1 + 0x40), *(int *)this == 1)) &&
-         (lVar4 = folly::dynamic::size(this), lVar4 == 3)) {
-                    /* try { // try from 00435474 to 00535483 has its CatchHandler @ 004355d4 */
-        local_98 = 0;
-        local_90 = 0;
-        folly::dynamic::dynamic(adStack_78,this);
-        ReadFloatsFromJsonArray(adStack_78,&local_98,3);
-        folly::dynamic::destroy(adStack_78);
-        uVar6 = local_98 & 0xffffffff;
-        uVar7 = 0;
-      }
-                    /* try { // try from 004354a4 to 005354b3 has its CatchHandler @ 00435590 */
-      if (*(long *)(lVar2 + 0x28) == local_48) {
-        auVar5._8_8_ = uVar7;
-        auVar5._0_8_ = uVar6;
-                    /* try { // try from 004354b4 to 00535567 has its CatchHandler @ 004352f0 */
-        return auVar5;
-      }
-                    /* WARNING: Subroutine does not return */
-      __stack_chk_fail();
-    }
-  }
-                    /* WARNING: Subroutine does not return */
-  FUN_002e4490("object");
-}
-
-
-// ==== 004354f0  ReadVector3fFromJson  size=164
-
-/* OVR::Guardian::JSONUtils::ReadVector3fFromJson(ksJson const*, char const*, OVR::Vector3<float>)
+/* IPCVtable::ipc_CallServerRPC2::{lambda(unsigned int, unsigned char const*, int,
+   ipcMemoryHelperBase*)#1}::__invoke(unsigned int, unsigned char const, int, ipcMemoryHelperBase)
     */
 
-undefined1  [16] OVR::Guardian::JSONUtils::ReadVector3fFromJson(undefined1 param_1 [16])
+undefined8
+IPCVtable::ipc_CallServerRPC2::
+{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*)#1}::__invoke(void)
 
 {
-  long lVar1;
-  ksJson *pkVar2;
-  undefined1 auVar3 [16];
-  ulong uVar4;
-  undefined8 uVar5;
-  ulong local_48;
-  undefined4 local_40;
-  long local_38;
-  
-  uVar5 = param_1._8_8_;
-  uVar4 = param_1._0_8_;
-  lVar1 = tpidr_el0;
-  local_38 = *(long *)(lVar1 + 0x28);
-  pkVar2 = (ksJson *)FUN_002f9994();
-  if (((pkVar2 != (ksJson *)0x0) && (*(int *)(pkVar2 + 0x10) == 8)) &&
-     (*(int *)(pkVar2 + 0x18) == 3)) {
-    local_48 = 0;
-    local_40 = 0;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004353f4 with catch @ 00435550
-                        */
-    ReadFloatsFromJsonArray(pkVar2,(float *)&local_48,3);
-    uVar4 = local_48 & 0xffffffff;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00435394 with catch @ 00435554
-                        */
-    uVar5 = 0;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004353dc with catch @ 00435558
-                        */
-  }
-                    /* try { // try from 00435568 to 0053556b has its CatchHandler @ 00435570 */
-  if (*(long *)(lVar1 + 0x28) == local_38) {
-    auVar3._8_8_ = uVar5;
-    auVar3._0_8_ = uVar4;
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00435568 with catch @ 00435570
-                        */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 0043537c with catch @ 00435574
-                        */
-                    /* try { // try from 00435584 to 00535587 has its CatchHandler @ 0043558c */
-                    /* try { // try from 00435588 to 00535617 has its CatchHandler @ 004352f0 */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 00435584 with catch @ 0043558c
-                        */
-    return auVar3;
-  }
-                    /* WARNING: Subroutine does not return */
-                    /* catch(type#1 @ 00000000) { ... } // from try @ 004354a4 with catch @ 00435590
-                        */
-  __stack_chk_fail();
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_CallServerRPC2");
+  return 0;
 }
 
 
-// ==== 0049c0f8  ReaderMutexLock  size=44
+// ==== 00494244  IPCVtable::ipc_CallServerRPC::{lambda(unsigned_int,unsigned_char_const*,int,unsigned_char*,int&)#1}::__invoke  size=52
 
-/* glog_internal_namespace_::ReaderMutexLock::ReaderMutexLock(glog_internal_namespace_::Mutex*) */
+/* IPCVtable::ipc_CallServerRPC::{lambda(unsigned int, unsigned char const*, int, unsigned char*,
+   int&)#1}::__invoke(unsigned int, unsigned char const, int, unsigned char const*, unsigned char*)
+    */
 
-void __thiscall
-glog_internal_namespace_::ReaderMutexLock::ReaderMutexLock(ReaderMutexLock *this,Mutex *param_1)
+undefined8
+IPCVtable::ipc_CallServerRPC::{lambda(unsigned_int,unsigned_char_const*,int,unsigned_char*,int&)#1}
+::__invoke(void)
 
 {
-  int iVar1;
-  
-  *(Mutex **)this = param_1;
-  if ((param_1[0x38] != (Mutex)0x0) &&
-     (iVar1 = pthread_rwlock_rdlock((pthread_rwlock_t *)param_1), iVar1 != 0)) {
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_CallServerRPC");
+  return 0;
+}
+
+
+// ==== 004942e0  IPCVtable::ipc_CallServerRPCAsync::{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*,void(*)(ipcMemoryHelperBase,void*),ipcMemoryHelperBase*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_CallServerRPCAsync::{lambda(unsigned int, unsigned char const*, int,
+   ipcMemoryHelperBase*, void (*)(ipcMemoryHelperBase, void*),
+   ipcMemoryHelperBase*)#1}::__invoke(unsigned int, unsigned char const, int, ipcMemoryHelperBase,
+   void (ipcMemoryHelperBase, void*), ipcMemoryHelperBase*) */
+
+undefined8
+IPCVtable::ipc_CallServerRPCAsync::
+{lambda(unsigned_int,unsigned_char_const*,int,ipcMemoryHelperBase*,void(*)(ipcMemoryHelperBase,void*),ipcMemoryHelperBase*)#1}
+::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_CallServerRPCAsync");
+  return 0;
+}
+
+
+// ==== 00494d70  IPCVtable::ipc_CheckClientPermission::{lambda(unsigned_int,unsigned_int,char_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_CheckClientPermission::{lambda(unsigned int, unsigned int, char
+   const*)#1}::__invoke(unsigned int, unsigned int, char const) */
+
+undefined8
+IPCVtable::ipc_CheckClientPermission::{lambda(unsigned_int,unsigned_int,char_const*)#1}::__invoke
+          (void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_CheckClientPermission");
+  return 0;
+}
+
+
+// ==== 004941a8  IPCVtable::ipc_ConnectToServer::{lambda(char_const*,char_const,char_const)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_ConnectToServer::{lambda(char const*, char const, char const)#1}::__invoke(char
+   const, char const, char const) */
+
+undefined8
+IPCVtable::ipc_ConnectToServer::{lambda(char_const*,char_const,char_const)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_ConnectToServer");
+  return 0;
+}
+
+
+// ==== 004941dc  IPCVtable::ipc_ConnectToServerExt::{lambda(ipcConnectToServerParms_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_ConnectToServerExt::{lambda(ipcConnectToServerParms
+   const*)#1}::__invoke(ipcConnectToServerParms const) */
+
+undefined8
+IPCVtable::ipc_ConnectToServerExt::{lambda(ipcConnectToServerParms_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_ConnectToServerExt");
+  return 0;
+}
+
+
+// ==== 00494210  IPCVtable::ipc_DisconnectFromServer::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_DisconnectFromServer::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_DisconnectFromServer::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_DisconnectFromServer");
+  return 0;
+}
+
+
+// ==== 004944b4  IPCVtable::ipc_EnableServerStateGroup::{lambda(unsigned_int,unsigned_int,unsigned_int,bool)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_EnableServerStateGroup::{lambda(unsigned int, unsigned int, unsigned int,
+   bool)#1}::__invoke(unsigned int, unsigned int, unsigned int, bool) */
+
+undefined8
+IPCVtable::ipc_EnableServerStateGroup::{lambda(unsigned_int,unsigned_int,unsigned_int,bool)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_EnableServerStateGroup");
+  return 0;
+}
+
+
+// ==== 004940a4  IPCVtable::ipc_EnsureServiceStarted::{lambda(char_const*,char_const)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_EnsureServiceStarted::{lambda(char const*, char const)#1}::__invoke(char const,
+   char const) */
+
+undefined8 IPCVtable::ipc_EnsureServiceStarted::{lambda(char_const*,char_const)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_EnsureServiceStarted");
+  return 0;
+}
+
+
+// ==== 004940d8  IPCVtable::ipc_EnsureServiceStartedAsUser::{lambda(char_const*,char_const,ipcEnsureServiceStartedUser)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_EnsureServiceStartedAsUser::{lambda(char const*, char const,
+   ipcEnsureServiceStartedUser)#1}::__invoke(char const, char const, char const*) */
+
+undefined8
+IPCVtable::ipc_EnsureServiceStartedAsUser::
+{lambda(char_const*,char_const,ipcEnsureServiceStartedUser)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_EnsureServiceStartedAsUser");
+  return 0;
+}
+
+
+// ==== 0049485c  IPCVtable::ipc_FinalizeClientState::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_FinalizeClientState::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_FinalizeClientState::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_FinalizeClientState");
+  return 0;
+}
+
+
+// ==== 00494d3c  IPCVtable::ipc_FinalizeServerState::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_FinalizeServerState::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_FinalizeServerState::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_FinalizeServerState");
+  return 0;
+}
+
+
+// ==== 00494cd4  IPCVtable::ipc_GetBinderAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetBinderAsClient::{lambda(unsigned int, unsigned int)#1}::__invoke(unsigned int,
+   unsigned int) */
+
+undefined8 IPCVtable::ipc_GetBinderAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetBinderAsClient");
+  return 0;
+}
+
+
+// ==== 00494d08  IPCVtable::ipc_GetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetBinderAsServer::{lambda(unsigned int, unsigned int, unsigned
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned int) */
+
+undefined8
+IPCVtable::ipc_GetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetBinderAsServer");
+  return 0;
+}
+
+
+// ==== 00494dd8  IPCVtable::ipc_GetClientOptions::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetClientOptions::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetClientOptions::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetClientOptions");
+  return 0;
+}
+
+
+// ==== 004948f8  IPCVtable::ipc_GetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetClientStateData::{lambda(unsigned int, unsigned int, unsigned char*,
+   int&)#1}::__invoke(unsigned int, unsigned int, IPCVtable::ipc_GetClientStateData, unsigned char*)
+    */
+
+undefined8
+IPCVtable::ipc_GetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetClientStateData");
+  return 0;
+}
+
+
+// ==== 00494890  IPCVtable::ipc_GetClientStateHandle::{lambda(unsigned_int,char_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetClientStateHandle::{lambda(unsigned int, char const*)#1}::__invoke(unsigned
+   int, char const) */
+
+undefined8 IPCVtable::ipc_GetClientStateHandle::{lambda(unsigned_int,char_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetClientStateHandle");
+  return 0;
+}
+
+
+// ==== 004948c4  IPCVtable::ipc_GetClientStateMaxSize::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetClientStateMaxSize::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetClientStateMaxSize::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetClientStateMaxSize");
+  return 0;
+}
+
+
+// ==== 00494960  IPCVtable::ipc_GetConnectedClientPackageName::{lambda(unsigned_int,unsigned_int,char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetConnectedClientPackageName::{lambda(unsigned int, unsigned int, char*,
+   int&)#1}::__invoke(unsigned int, unsigned int, IPCVtable::ipc_GetConnectedClientPackageName,
+   char*) */
+
+undefined8
+IPCVtable::ipc_GetConnectedClientPackageName::{lambda(unsigned_int,unsigned_int,char*,int&)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetConnectedClientPackageName");
+  return 0;
+}
+
+
+// ==== 0049506c  IPCVtable::ipc_GetCpuDurationNs::{lambda(unsigned_long,unsigned_long)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetCpuDurationNs::{lambda(unsigned long, unsigned long)#1}::__invoke(unsigned
+   long, unsigned long) */
+
+undefined8 IPCVtable::ipc_GetCpuDurationNs::{lambda(unsigned_long,unsigned_long)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetCpuDurationNs");
+  return 0xffffffffffffffff;
+}
+
+
+// ==== 00495038  IPCVtable::ipc_GetCpuTimestamp::{lambda()#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetCpuTimestamp::{lambda()#1}::__invoke() */
+
+undefined8 IPCVtable::ipc_GetCpuTimestamp::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetCpuTimestamp");
+  return 0;
+}
+
+
+// ==== 00495128  IPCVtable::ipc_GetCurrentCallId::{lambda(unsigned_long)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetCurrentCallId::{lambda(unsigned long)#1}::__invoke(unsigned long) */
+
+undefined8 IPCVtable::ipc_GetCurrentCallId::{lambda(unsigned_long)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetCurrentCallId");
+  return 0;
+}
+
+
+// ==== 00494348  IPCVtable::ipc_GetCustomClientData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetCustomClientData::{lambda(unsigned int, unsigned int, unsigned char*,
+   int&)#1}::__invoke(unsigned int, unsigned int, IPCVtable::ipc_GetCustomClientData, unsigned
+   char*) */
+
+undefined8
+IPCVtable::ipc_GetCustomClientData::{lambda(unsigned_int,unsigned_int,unsigned_char*,int&)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetCustomClientData");
+  return 0;
+}
+
+
+// ==== 00494314  IPCVtable::ipc_GetCustomServerData::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetCustomServerData::{lambda(unsigned int, unsigned char*,
+   int&)#1}::__invoke(unsigned int, IPCVtable::ipc_GetCustomServerData, unsigned char*) */
+
+undefined8
+IPCVtable::ipc_GetCustomServerData::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetCustomServerData");
+  return 0;
+}
+
+
+// ==== 00494b34  IPCVtable::ipc_GetFdAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetFdAsClient::{lambda(unsigned int, unsigned int)#1}::__invoke(unsigned int,
+   unsigned int) */
+
+undefined8 IPCVtable::ipc_GetFdAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetFdAsClient");
+  return 0;
+}
+
+
+// ==== 00494b68  IPCVtable::ipc_GetFdAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetFdAsServer::{lambda(unsigned int, unsigned int, unsigned
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned int) */
+
+undefined8
+IPCVtable::ipc_GetFdAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetFdAsServer");
+  return 0;
+}
+
+
+// ==== 00494070  IPCVtable::ipc_GetRuntimeVersion::{lambda()#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetRuntimeVersion::{lambda()#1}::__invoke() */
+
+undefined8 IPCVtable::ipc_GetRuntimeVersion::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetRuntimeVersion");
+  return 0;
+}
+
+
+// ==== 004943e4  IPCVtable::ipc_GetServerState::{lambda(unsigned_int,char_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerState::{lambda(unsigned int, char const*)#1}::__invoke(unsigned int, char
+   const) */
+
+undefined8 IPCVtable::ipc_GetServerState::{lambda(unsigned_int,char_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerState");
+  return 0;
+}
+
+
+// ==== 004947c0  IPCVtable::ipc_GetServerStateBegin::{lambda(unsigned_int,unsigned_int&,IPCVtable::ipc_GetServerStateBegin)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateBegin::{lambda(unsigned int, unsigned int&,
+   IPCVtable::ipc_GetServerStateBegin)#1}::__invoke(unsigned int,
+   IPCVtable::ipc_GetServerStateBegin, IPCVtable::ipc_GetServerStateBegin) */
+
+undefined8
+IPCVtable::ipc_GetServerStateBegin::
+{lambda(unsigned_int,unsigned_int&,IPCVtable::ipc_GetServerStateBegin)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateBegin");
+  return 0;
+}
+
+
+// ==== 004946f0  IPCVtable::ipc_GetServerStateCopy::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateCopy::{lambda(unsigned int, unsigned char*,
+   int&)#1}::__invoke(unsigned int, IPCVtable::ipc_GetServerStateCopy, unsigned char*) */
+
+undefined8
+IPCVtable::ipc_GetServerStateCopy::{lambda(unsigned_int,unsigned_char*,int&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateCopy");
+  return 0;
+}
+
+
+// ==== 004947f4  IPCVtable::ipc_GetServerStateEnd::{lambda(unsigned_int,unsigned_int,bool&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateEnd::{lambda(unsigned int, unsigned int,
+   bool&)#1}::__invoke(unsigned int, unsigned int, IPCVtable::ipc_GetServerStateEnd) */
+
+undefined8
+IPCVtable::ipc_GetServerStateEnd::{lambda(unsigned_int,unsigned_int,bool&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateEnd");
+  return 0;
+}
+
+
+// ==== 00494e74  IPCVtable::ipc_GetServerStateGroupId::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateGroupId::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetServerStateGroupId::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateGroupId");
+  return 0;
+}
+
+
+// ==== 00494724  IPCVtable::ipc_GetServerStateHistoryCopy::{lambda(unsigned_int,unsigned_int&,unsigned_char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateHistoryCopy::{lambda(unsigned int, unsigned int&, unsigned char*,
+   int&)#1}::__invoke(unsigned int, IPCVtable::ipc_GetServerStateHistoryCopy, unsigned int&,
+   unsigned char*) */
+
+undefined8
+IPCVtable::ipc_GetServerStateHistoryCopy::{lambda(unsigned_int,unsigned_int&,unsigned_char*,int&)#1}
+::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateHistoryCopy");
+  return 0;
+}
+
+
+// ==== 00494688  IPCVtable::ipc_GetServerStateHistoryIndex::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateHistoryIndex::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetServerStateHistoryIndex::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateHistoryIndex");
+  return 0;
+}
+
+
+// ==== 0049478c  IPCVtable::ipc_GetServerStateHistorySize::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateHistorySize::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetServerStateHistorySize::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateHistorySize");
+  return 0;
+}
+
+
+// ==== 00494758  IPCVtable::ipc_GetServerStateMaxSize::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateMaxSize::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_GetServerStateMaxSize::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateMaxSize");
+  return 0;
+}
+
+
+// ==== 00494e40  IPCVtable::ipc_GetServerStateName::{lambda(unsigned_int,char*,int&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateName::{lambda(unsigned int, char*, int&)#1}::__invoke(unsigned int,
+   IPCVtable::ipc_GetServerStateName, char*) */
+
+undefined8 IPCVtable::ipc_GetServerStateName::{lambda(unsigned_int,char*,int&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateName");
+  return 0;
+}
+
+
+// ==== 00494480  IPCVtable::ipc_GetServerStateWithGroup::{lambda(unsigned_int,char_const*,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetServerStateWithGroup::{lambda(unsigned int, char const*, unsigned
+   int)#1}::__invoke(unsigned int, char const, unsigned int) */
+
+undefined8
+IPCVtable::ipc_GetServerStateWithGroup::{lambda(unsigned_int,char_const*,unsigned_int)#1}::__invoke
+          (void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetServerStateWithGroup");
+  return 0;
+}
+
+
+// ==== 00494c04  IPCVtable::ipc_GetSurfaceAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetSurfaceAsClient::{lambda(unsigned int, unsigned int)#1}::__invoke(unsigned int,
+   unsigned int) */
+
+undefined8 IPCVtable::ipc_GetSurfaceAsClient::{lambda(unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetSurfaceAsClient");
+  return 0;
+}
+
+
+// ==== 00494c38  IPCVtable::ipc_GetSurfaceAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetSurfaceAsServer::{lambda(unsigned int, unsigned int, unsigned
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned int) */
+
+undefined8
+IPCVtable::ipc_GetSurfaceAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke
+          (void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetSurfaceAsServer");
+  return 0;
+}
+
+
+// ==== 00494f64  IPCVtable::ipc_GetTimestamp::{lambda()#1}::__invoke  size=52
+
+/* IPCVtable::ipc_GetTimestamp::{lambda()#1}::__invoke() */
+
+undefined8 IPCVtable::ipc_GetTimestamp::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_GetTimestamp");
+  return 0;
+}
+
+
+// ==== 00494018  IPCVtable::ipc_Initialize::{lambda(ipcInitParms_const*)#1}::__invoke  size=44
+
+/* IPCVtable::ipc_Initialize::{lambda(ipcInitParms const*)#1}::__invoke(ipcInitParms const) */
+
+void IPCVtable::ipc_Initialize::{lambda(ipcInitParms_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(7,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!","ipc_Initialize")
+  ;
                     /* WARNING: Subroutine does not return */
-    abort();
-  }
-                    /* try { // try from 0049c11c to 0059c123 has its CatchHandler @ 0049c22c */
+  abort();
+}
+
+
+// ==== 00494edc  IPCVtable::ipc_IsClientConnected::{lambda(unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_IsClientConnected::{lambda(unsigned int)#1}::__invoke(unsigned int) */
+
+undefined8 IPCVtable::ipc_IsClientConnected::{lambda(unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_IsClientConnected");
+  return 0;
+}
+
+
+// ==== 004950c0  IPCVtable::ipc_IsRpcTracingActive::{lambda()#1}::__invoke  size=52
+
+/* IPCVtable::ipc_IsRpcTracingActive::{lambda()#1}::__invoke() */
+
+undefined8 IPCVtable::ipc_IsRpcTracingActive::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_IsRpcTracingActive");
+  return 0;
+}
+
+
+// ==== 004950f4  IPCVtable::ipc_IsRpcTracingForbidden::{lambda()#1}::__invoke  size=52
+
+/* IPCVtable::ipc_IsRpcTracingForbidden::{lambda()#1}::__invoke() */
+
+undefined8 IPCVtable::ipc_IsRpcTracingForbidden::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_IsRpcTracingForbidden");
+  return 0;
+}
+
+
+// ==== 004946bc  IPCVtable::ipc_IsServerStateWithHistory::{lambda(unsigned_int,bool&)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_IsServerStateWithHistory::{lambda(unsigned int, bool&)#1}::__invoke(unsigned int,
+   IPCVtable::ipc_IsServerStateWithHistory) */
+
+undefined8 IPCVtable::ipc_IsServerStateWithHistory::{lambda(unsigned_int,bool&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_IsServerStateWithHistory");
+  return 0;
+}
+
+
+// ==== 00494f10  IPCVtable::ipc_IsThisRpcSampled::{lambda(unsigned_long)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_IsThisRpcSampled::{lambda(unsigned long)#1}::__invoke(unsigned long) */
+
+undefined8 IPCVtable::ipc_IsThisRpcSampled::{lambda(unsigned_long)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_IsThisRpcSampled");
+  return 0;
+}
+
+
+// ==== 00494a98  IPCVtable::ipc_PollClientEvent2::{lambda(unsigned_int,ipcMemoryHelperBase*,bool)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_PollClientEvent2::{lambda(unsigned int, ipcMemoryHelperBase*,
+   bool)#1}::__invoke(unsigned int, ipcMemoryHelperBase, bool) */
+
+undefined8
+IPCVtable::ipc_PollClientEvent2::{lambda(unsigned_int,ipcMemoryHelperBase*,bool)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PollClientEvent2");
+  return 0;
+}
+
+
+// ==== 004949fc  IPCVtable::ipc_PollClientEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_PollClientEvent::{lambda(unsigned int, unsigned char*, int)#1}::__invoke(unsigned
+   int, IPCVtable::ipc_PollClientEvent, int) */
+
+undefined8
+IPCVtable::ipc_PollClientEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PollClientEvent");
+  return 0;
+}
+
+
+// ==== 00494a64  IPCVtable::ipc_PollClientPrivateEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_PollClientPrivateEvent::{lambda(unsigned int, unsigned char*,
+   int)#1}::__invoke(unsigned int, IPCVtable::ipc_PollClientPrivateEvent, int) */
+
+undefined8
+IPCVtable::ipc_PollClientPrivateEvent::{lambda(unsigned_int,unsigned_char*,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PollClientPrivateEvent");
+  return 0;
+}
+
+
+// ==== 00495190  IPCVtable::ipc_PopRpcTracingContext::{lambda()#1}::__invoke  size=32
+
+/* IPCVtable::ipc_PopRpcTracingContext::{lambda()#1}::__invoke() */
+
+void IPCVtable::ipc_PopRpcTracingContext::{lambda()#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PopRpcTracingContext");
   return;
 }
 
 
-// ==== 004979c4  RecordCrashReason  size=52
+// ==== 004949c8  IPCVtable::ipc_PostClientEvent::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  size=52
 
-/* google::LogMessage::RecordCrashReason(google::glog_internal_namespace_::CrashReason*) */
+/* IPCVtable::ipc_PostClientEvent::{lambda(unsigned int, unsigned int, unsigned char const*,
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned char const, int) */
 
-void __thiscall google::LogMessage::RecordCrashReason(LogMessage *this,CrashReason *param_1)
+undefined8
+IPCVtable::ipc_PostClientEvent::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::
+__invoke(void)
 
 {
-  long lVar1;
-  
-  *(undefined8 *)param_1 = DAT_0055b9f8;
-  *(undefined4 *)(param_1 + 8) = DAT_0055b97c;
-  lVar1 = DAT_0055b9d8;
-  *(undefined4 *)(param_1 + 0x118) = 0;
-  *(undefined **)(param_1 + 0x10) = &DAT_00554354 + lVar1;
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PostClientEvent");
+  return 0;
+}
+
+
+// ==== 00494a30  IPCVtable::ipc_PostClientPrivateEvent::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_PostClientPrivateEvent::{lambda(unsigned int, unsigned int, unsigned char const*,
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned char const, int) */
+
+undefined8
+IPCVtable::ipc_PostClientPrivateEvent::
+{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PostClientPrivateEvent");
+  return 0;
+}
+
+
+// ==== 0049515c  IPCVtable::ipc_PushRpcTracingContext::{lambda(bool,unsigned_long)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_PushRpcTracingContext::{lambda(bool, unsigned long)#1}::__invoke(bool, unsigned
+   long) */
+
+undefined8 IPCVtable::ipc_PushRpcTracingContext::{lambda(bool,unsigned_long)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_PushRpcTracingContext");
+  return 0;
+}
+
+
+// ==== 004950a0  IPCVtable::ipc_RecordRpcPerformance2::{lambda(RpcPerformanceSample_const&)#1}::__invoke  size=32
+
+/* IPCVtable::ipc_RecordRpcPerformance2::{lambda(RpcPerformanceSample
+   const&)#1}::__invoke(RpcPerformanceSample const) */
+
+void IPCVtable::ipc_RecordRpcPerformance2::{lambda(RpcPerformanceSample_const&)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RecordRpcPerformance2");
   return;
+}
+
+
+// ==== 00494f44  IPCVtable::ipc_RecordRpcPerformance::{lambda(unsigned_int,char_const*,unsigned_long,unsigned_long,unsigned_long,unsigned_long,unsigned_long)#1}::__invoke  size=32
+
+/* IPCVtable::ipc_RecordRpcPerformance::{lambda(unsigned int, char const*, unsigned long, unsigned
+   long, unsigned long, unsigned long, unsigned long)#1}::__invoke(unsigned int, char const,
+   unsigned long, unsigned long, unsigned long, unsigned long, unsigned long) */
+
+void IPCVtable::ipc_RecordRpcPerformance::
+     {lambda(unsigned_int,char_const*,unsigned_long,unsigned_long,unsigned_long,unsigned_long,unsigned_long)#1}
+     ::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RecordRpcPerformance");
+  return;
+}
+
+
+// ==== 00494828  IPCVtable::ipc_RegisterClientState::{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterClientState::{lambda(unsigned int, char const*, unsigned char const*, int,
+   int)#1}::__invoke(unsigned int, char const, unsigned char const, int, int) */
+
+undefined8
+IPCVtable::ipc_RegisterClientState::
+{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterClientState");
+  return 0;
+}
+
+
+// ==== 0049410c  IPCVtable::ipc_RegisterServer::{lambda(char_const*,char_const,void(*)(void*,unsigned_int,unsigned_int,unsigned_char_const*,int,void(*)(char_const*,unsigned_char_const,int),char_const*),char_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServer::{lambda(char const*, char const, void (*)(void*, unsigned int,
+   unsigned int, unsigned char const*, int, void (*)(char const*, unsigned char const, int), char
+   const*), char const*)#1}::__invoke(char const, char const, void (void*, unsigned int, unsigned
+   int, unsigned char const*, int, void (*)(char const*, unsigned char const, int), char const*),
+   char const*) */
+
+undefined8
+IPCVtable::ipc_RegisterServer::
+{lambda(char_const*,char_const,void(*)(void*,unsigned_int,unsigned_int,unsigned_char_const*,int,void(*)(char_const*,unsigned_char_const,int),char_const*),char_const*)#1}
+::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServer");
+  return 0;
+}
+
+
+// ==== 00494140  IPCVtable::ipc_RegisterServerExt::{lambda(ipcRegisterServerParms_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServerExt::{lambda(ipcRegisterServerParms
+   const*)#1}::__invoke(ipcRegisterServerParms const) */
+
+undefined8
+IPCVtable::ipc_RegisterServerExt::{lambda(ipcRegisterServerParms_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServerExt");
+  return 0;
+}
+
+
+// ==== 004943b0  IPCVtable::ipc_RegisterServerState::{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServerState::{lambda(unsigned int, char const*, unsigned char const*, int,
+   int)#1}::__invoke(unsigned int, char const, unsigned char const, int, int) */
+
+undefined8
+IPCVtable::ipc_RegisterServerState::
+{lambda(unsigned_int,char_const*,unsigned_char_const*,int,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServerState");
+  return 0;
+}
+
+
+// ==== 00494418  IPCVtable::ipc_RegisterServerStateWithGroup::{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServerStateWithGroup::{lambda(unsigned int, char const*, unsigned int,
+   unsigned char const*, int, int)#1}::__invoke(unsigned int, char const, unsigned int, unsigned
+   char const, int, int) */
+
+undefined8
+IPCVtable::ipc_RegisterServerStateWithGroup::
+{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServerStateWithGroup");
+  return 0;
+}
+
+
+// ==== 0049444c  IPCVtable::ipc_RegisterServerStateWithHistory::{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServerStateWithHistory::{lambda(unsigned int, char const*, unsigned int,
+   unsigned char const*, int, int, int)#1}::__invoke(unsigned int, char const, unsigned int,
+   unsigned char const, int, int, int) */
+
+undefined8
+IPCVtable::ipc_RegisterServerStateWithHistory::
+{lambda(unsigned_int,char_const*,unsigned_int,unsigned_char_const*,int,int,int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServerStateWithHistory");
+  return 0;
+}
+
+
+// ==== 00494994  IPCVtable::ipc_RegisterServerSystemEventHandler::{lambda(unsigned_int,void(*)(unsigned_int,ipcSystemEventType,void_const*,unsigned_long,void*),void_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_RegisterServerSystemEventHandler::{lambda(unsigned int, void (*)(unsigned int,
+   ipcSystemEventType, void const*, unsigned long, void*), void const*)#1}::__invoke(unsigned int,
+   void (unsigned int, ipcSystemEventType, void const*, unsigned long, void*), void const*) */
+
+undefined8
+IPCVtable::ipc_RegisterServerSystemEventHandler::
+{lambda(unsigned_int,void(*)(unsigned_int,ipcSystemEventType,void_const*,unsigned_long,void*),void_const*)#1}
+::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_RegisterServerSystemEventHandler");
+  return 0;
+}
+
+
+// ==== 00494ea8  IPCVtable::ipc_ServerConfigSetServerStateCapacity::{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_ServerConfigSetServerStateCapacity::{lambda(unsigned int, unsigned int, unsigned
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned int) */
+
+undefined8
+IPCVtable::ipc_ServerConfigSetServerStateCapacity::
+{lambda(unsigned_int,unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_ServerConfigSetServerStateCapacity");
+  return 0;
+}
+
+
+// ==== 00494c6c  IPCVtable::ipc_SetBinderAsClient::{lambda(unsigned_int,unsigned_int,void_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_SetBinderAsClient::{lambda(unsigned int, unsigned int, void
+   const*)#1}::__invoke(unsigned int, unsigned int, void const) */
+
+undefined8
+IPCVtable::ipc_SetBinderAsClient::{lambda(unsigned_int,unsigned_int,void_const*)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_SetBinderAsClient");
+  return 0;
+}
+
+
+// ==== 00494ca0  IPCVtable::ipc_SetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int,void_const*)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_SetBinderAsServer::{lambda(unsigned int, unsigned int, unsigned int, void
+   const*)#1}::__invoke(unsigned int, unsigned int, unsigned int, void const) */
+
+undefined8
+IPCVtable::ipc_SetBinderAsServer::{lambda(unsigned_int,unsigned_int,unsigned_int,void_const*)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_SetBinderAsServer");
+  return 0;
+}
+
+
+// ==== 00495018  IPCVtable::ipc_SetClientBuildType::{lambda(unsigned_int,buildType)#1}::__invoke  size=32
+
+/* IPCVtable::ipc_SetClientBuildType::{lambda(unsigned int, buildType)#1}::__invoke(unsigned int,
+   IPCVtable::ipc_SetClientBuildType) */
+
+void IPCVtable::ipc_SetClientBuildType::{lambda(unsigned_int,buildType)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_SetClientBuildType");
+  return;
+}
+
+
+// ==== 00494da4  IPCVtable::ipc_SetClientOptions::{lambda(unsigned_int,unsigned_int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_SetClientOptions::{lambda(unsigned int, unsigned int)#1}::__invoke(unsigned int,
+   unsigned int) */
+
+undefined8 IPCVtable::ipc_SetClientOptions::{lambda(unsigned_int,unsigned_int)#1}::__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_SetClientOptions");
+  return 0;
+}
+
+
+// ==== 0049492c  IPCVtable::ipc_SetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::__invoke  size=52
+
+/* IPCVtable::ipc_SetClientStateData::{lambda(unsigned int, unsigned int, unsigned char const*,
+   int)#1}::__invoke(unsigned int, unsigned int, unsigned char const, int) */
+
+undefined8
+IPCVtable::ipc_SetClientStateData::{lambda(unsigned_int,unsigned_int,unsigned_char_const*,int)#1}::
+__invoke(void)
+
+{
+  __android_log_print(5,"ipcLoader [RUNTIMEIPC]",
+                      "RuntimeIPC: Loader: %s was called but missing from vtable!",
+                      "ipc_SetClientStateData");
+  return 0;
 }
 
 
