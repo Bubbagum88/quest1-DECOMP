@@ -158,6 +158,9 @@ native logic is **[not read]** throughout.
 - **Data [read]**: screen/camera video + optional mic audio to MP4
   (`FileCapture.startInternal` writes `<pkg>-<ts>.mp4`, `capture/FileCapture.java:368,175`).
   Livestreaming subsystem present.
+- **Update 2027-01-01:** `com.oculus.horizon` has a second abuse recorder
+  (`AbuseAVCapture`); see
+  [`modules/abuse-capture-block/`](modules/abuse-capture-block/) **[read]**.
 - **Silent abuse capture [read]**: `FileCapture.startAbuseCapture(String)`
   (`capture/FileCapture.java:335-347`) records screen+mic to
   `cacheDir/reports/rec/<uuid>/vid.mp4`, `Mode.ABUSE_CAPTURE`,

@@ -1,0 +1,6 @@
+id=abuse_capture_block
+name=Abuse-Capture Recording Block
+version=v1
+versionCode=1
+author=quest1-root-project
+description=Stops Meta's abuse-report screen+mic recorder (in both com.oculus.metacam and com.oculus.horizon) from writing its video, by holding each app's cache/reports path as a locked empty file. Normal screenshots, video capture and casting use other paths. Side effect: in-headset abuse reports cannot attach video. Removable.

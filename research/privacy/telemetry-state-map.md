@@ -43,6 +43,13 @@ fail-open ON state. The module is in
    **[read]**, so `telemetry_state=off` does not stop them. The crash-reporter
    leak is a separate concern with its own module (see "Scope" below).
 
+> **Update, 2027-01-01:** the native daemon observes the key live:
+> `TelemetrySettingsManager::syncSettings` registers an observer on
+> `telemetry_state` and `onSettingChange` re-reads it
+> (`meta-native/bin_telemetry/part001.c`, `001544c0` and `00154be0`) **[read]**.
+> So any later write of `on` takes effect without a reboot. The module now
+> re-checks every minute (v2).
+
 ---
 
 ## 1. Where `telemetry_state` is READ

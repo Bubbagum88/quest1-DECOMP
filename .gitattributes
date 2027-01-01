@@ -1,1 +1,4 @@
 *.sh text eol=lf
+
+# Magisk reads these on the headset; CRLF breaks them.
+module.prop text eol=lf
